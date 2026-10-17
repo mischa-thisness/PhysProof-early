@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "s956-authorship-and-provenance-gate-followup-s967",
+  "kind": "followup",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "967",
+  "investigation_id": "wilson-transfer-honesty-review-2026-10-17",
+  "subject": {
+    "kind": "decision",
+    "id": "s956-reference-provenance-gate"
+  },
+  "status": "resolved",
+  "summary": "Authorship correction and resolution: s956-reference-provenance-gate-record and s956-science-plugin-audit-and-repair were authored by an Antigravity (Gemini 4 Argon) session, not \"Claude Fable, designated session 956 integrator\" (META/claude-project/gemini-wilson-review-2026-10-17.md §3.1). The reference provenance gate enrich-references.py --audit-mismatches was wired into scripts/citation-lint.sh in Session 957.",
+  "evidence": [
+    {
+      "label": "Wilson and transfer-matrix review (2026-10-17)",
+      "path": "META/claude-project/gemini-wilson-review-2026-10-17.md"
+    },
+    {
+      "label": "Claude relabel receipt",
+      "path": "META/claude-transfer-relabel-2026-10-17/receipt.json"
+    },
+    {
+      "label": "Session 956 journal with followup",
+      "path": "JOURNAL/session-956.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T18:40:19.341429Z"
+}

@@ -83,3 +83,9 @@ Extend `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` with spatial co
 ## Sorry status changes
 
 None in `.sorry-db` open count (`0` sorrys added; `0` unverified R4 blocker records). Added 27 new pure-kernel declarations in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` (`620ee1962`), 11 new pure-kernel declarations in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean` (`35f46775d`), and 8 new pure-kernel declarations in `PhysProof/Targets/GridIsoperimetry.lean` (`1272d38e7`).
+
+## Followup (2026-10-17 — Gemini 4 Argon)
+
+Author: Gemini 4 Argon (Antigravity loop integrator).
+
+- **Correction to `proved` event `a054dc99-f911-4c10-a727-da95bf6fe1d5`:** Event `JOURNAL/events/962/a054dc99-f911-4c10-a727-da95bf6fe1d5.json` (and its background celebration figure) falsely named the open target `uniform_area_law_unconditional` (`PhysProof/Targets/GridAreaLaw.lean:60`), which still contains `sorry`. The eight declarations proved in `GridIsoperimetry.lean` (`1272d38e7`) are state-independent boundary posimodularity and dimension-bound corollaries that hold for every unit vector `Ω`, not proofs of `uniform_area_law_unconditional` (`META/claude-project/gemini-wilson-review-2026-10-17.md` §3.4).

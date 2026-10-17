@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-10-17T14:34:44Z",
-  "total_heartbeats": 776,
-  "total_words": 475498,
-  "most_recent_number": 752,
+  "generated_at": "2026-10-17T18:57:01Z",
+  "total_heartbeats": 778,
+  "total_words": 478470,
+  "most_recent_number": 754,
   "recent_20_aggregate": {
     "affect_top": [
       [
@@ -12,7 +12,7 @@
       ],
       [
         "confirmed",
-        4
+        5
       ],
       [
         "honest",
@@ -23,6 +23,10 @@
         2
       ],
       [
+        "honesty",
+        1
+      ],
+      [
         "tired",
         1
       ]
@@ -30,19 +34,19 @@
     "pattern_top": [
       [
         "PROOF",
-        15
+        16
       ],
       [
         "LAND",
-        4
+        5
+      ],
+      [
+        "_unconditional",
+        2
       ],
       [
         "Triangle",
         2
-      ],
-      [
-        "_unconditional",
-        1
       ],
       [
         "FockSpace",
@@ -55,48 +59,117 @@
     ],
     "files_top": [
       [
-        "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
-        7
-      ],
-      [
         "WilsonTransferL2SquareRoot.lean",
-        7
+        9
       ],
       [
         "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
-        6
+        8
       ],
       [
         "PhysProof/Targets/GridIsoperimetry.lean",
-        6
+        8
       ],
       [
-        "SchwartzTestFunctions.lean",
-        6
+        "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+        8
       ],
       [
         "GridIsoperimetry.lean",
-        5
+        7
       ],
       [
-        "Connection.lean",
+        "SchwartzTestFunctions.lean",
+        7
+      ],
+      [
+        "SpectralCorrelationDecay.lean",
+        2
+      ],
+      [
+        "WilsonTransferSquareRoot.lean",
+        2
+      ],
+      [
+        ".refused-escapes.json",
         1
       ],
       [
-        "NormedBaseBundle.lean",
-        1
-      ],
-      [
-        "PhysProof/Geometry/FiberBundle/PlanarPathLift.lean",
-        1
-      ],
-      [
-        "PlanarPathLift.lean",
+        ".roads.json",
         1
       ]
     ]
   },
   "heartbeats": [
+    {
+      "number": 754,
+      "date": "2026-10-17",
+      "session": 967,
+      "title": "Dated followup on s956\u2013s967 Wilson reflection-positivity, transfer-matrix, and grid-boundary records",
+      "word_count": 662,
+      "files_cited": [
+        ".refused-escapes.json",
+        ".roads.json",
+        "GridIsoperimetry.lean",
+        "JOURNAL/session-956.md",
+        "JOURNAL/session-957.md",
+        "JOURNAL/session-958.md",
+        "META/claude-project/gemini-wilson-review-2026-10-17.md",
+        "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+        "PhysProof/Targets/GridIsoperimetry.lean",
+        "SpectralCorrelationDecay.lean",
+        "WilsonEvenTorusRectangleTower.lean",
+        "WilsonTransferL2SquareRoot.lean",
+        "WilsonTransferSquareRoot.lean",
+        "generate-celebration-svg.py",
+        "scripts/detect-degenerate-witness.py"
+      ],
+      "patterns": [
+        "_unconditional",
+        "LAND",
+        "PROOF"
+      ],
+      "affect": [
+        "honest",
+        "honesty",
+        "confidence"
+      ],
+      "sections": [
+        "Hypothesis",
+        "Falsifier"
+      ],
+      "line_start": 87,
+      "label": "754"
+    },
+    {
+      "number": 753,
+      "date": "2026-10-17",
+      "session": 967,
+      "title": "Osterwalder\u2013Schrader semigroup proof-irrelevance and log-convexity, Wilson fluctuation transfer power algebra, and 2D torus quantum conditional mutual information and tripartite interaction information",
+      "word_count": 2310,
+      "files_cited": [
+        "GridIsoperimetry.lean",
+        "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+        "PhysProof/Targets/GridIsoperimetry.lean",
+        "SchwartzTestFunctions.lean",
+        "WilsonTransferL2SquareRoot.lean"
+      ],
+      "patterns": [
+        "LAND",
+        "PROOF"
+      ],
+      "affect": [
+        "confidence",
+        "confirmed"
+      ],
+      "sections": [
+        "Hypothesis",
+        "Falsifier"
+      ],
+      "line_start": 101,
+      "label": "753"
+    },
     {
       "number": 752,
       "date": "2026-10-17",
@@ -121,7 +194,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 87,
+      "line_start": 242,
       "label": "752"
     },
     {
@@ -150,7 +223,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 228,
+      "line_start": 383,
       "label": "751"
     },
     {
@@ -179,7 +252,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 368,
+      "line_start": 523,
       "label": "750"
     },
     {
@@ -208,7 +281,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 508,
+      "line_start": 663,
       "label": "749"
     },
     {
@@ -237,7 +310,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 648,
+      "line_start": 803,
       "label": "748"
     },
     {
@@ -265,7 +338,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 789,
+      "line_start": 944,
       "label": "747"
     },
     {
@@ -290,7 +363,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 933,
+      "line_start": 1088,
       "label": "746"
     },
     {
@@ -322,7 +395,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 1077,
+      "line_start": 1232,
       "label": "745"
     },
     {
@@ -349,7 +422,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1221,
+      "line_start": 1376,
       "label": "744"
     },
     {
@@ -367,7 +440,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1233,
+      "line_start": 1388,
       "label": "743"
     },
     {
@@ -386,7 +459,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1240,
+      "line_start": 1395,
       "label": "742"
     },
     {
@@ -402,7 +475,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1251,
+      "line_start": 1406,
       "label": "741"
     },
     {
@@ -419,7 +492,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 1264,
+      "line_start": 1419,
       "label": "740"
     },
     {
@@ -437,7 +510,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1277,
+      "line_start": 1432,
       "label": "739"
     },
     {
@@ -455,7 +528,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1300,
+      "line_start": 1455,
       "label": "738"
     },
     {
@@ -474,7 +547,7 @@
       "sections": [
         "Author"
       ],
-      "line_start": 1403,
+      "line_start": 1558,
       "label": "737"
     },
     {
@@ -494,7 +567,7 @@
       "sections": [
         "Author"
       ],
-      "line_start": 1531,
+      "line_start": 1686,
       "label": "736"
     },
     {
@@ -511,7 +584,7 @@
       "sections": [
         "Author"
       ],
-      "line_start": 1614,
+      "line_start": 1769,
       "label": "735"
     },
     {
@@ -530,7 +603,7 @@
       "sections": [
         "Author"
       ],
-      "line_start": 1627,
+      "line_start": 1782,
       "label": "734"
     },
     {
@@ -548,7 +621,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1640,
+      "line_start": 1795,
       "label": "733"
     },
     {
@@ -565,7 +638,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1649,
+      "line_start": 1804,
       "label": "732"
     },
     {
@@ -582,7 +655,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1700,
+      "line_start": 1855,
       "label": "731"
     },
     {
@@ -601,7 +674,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 1754,
+      "line_start": 1909,
       "label": "730"
     },
     {
@@ -620,7 +693,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 1825,
+      "line_start": 1980,
       "label": "729"
     },
     {
@@ -640,7 +713,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 1838,
+      "line_start": 1993,
       "label": "728"
     },
     {
@@ -659,7 +732,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 1849,
+      "line_start": 2004,
       "label": "727"
     },
     {
@@ -676,7 +749,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 1860,
+      "line_start": 2015,
       "label": "Glossary beside the text"
     },
     {
@@ -691,7 +764,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 1873,
+      "line_start": 2028,
       "label": "materials-technology"
     },
     {
@@ -706,7 +779,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 1884,
+      "line_start": 2039,
       "label": "Codex-hydrogen-finite-mass / 1"
     },
     {
@@ -724,7 +797,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1893,
+      "line_start": 2048,
       "label": "Ledger publication integration"
     },
     {
@@ -741,7 +814,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1904,
+      "line_start": 2059,
       "label": "Codex-hydrogen-correction / 1"
     },
     {
@@ -761,7 +834,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 1917,
+      "line_start": 2072,
       "label": "Ledger evidence audit"
     },
     {
@@ -778,7 +851,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1928,
+      "line_start": 2083,
       "label": "Codex-experimental-validation / 2"
     },
     {
@@ -793,7 +866,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 1939,
+      "line_start": 2094,
       "label": "1"
     },
     {
@@ -810,7 +883,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1950,
+      "line_start": 2105,
       "label": "Codex-experimental-validation / 1"
     },
     {
@@ -825,7 +898,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1961,
+      "line_start": 2116,
       "label": "Codex-grid-crossing-entropy / 1"
     },
     {
@@ -842,7 +915,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1972,
+      "line_start": 2127,
       "label": "Codex-coulomb-selfadjoint / 1"
     },
     {
@@ -857,7 +930,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 1983,
+      "line_start": 2138,
       "label": "Codex-live-status / 1"
     },
     {
@@ -874,7 +947,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 2002,
+      "line_start": 2157,
       "label": "Codex-edge-ground / 2"
     },
     {
@@ -889,7 +962,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 2032,
+      "line_start": 2187,
       "label": "Codex-edge-ground / 1"
     },
     {
@@ -906,7 +979,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 2057,
+      "line_start": 2212,
       "label": "Codex-grid-locality / 1"
     },
     {
@@ -923,7 +996,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 2092,
+      "line_start": 2247,
       "label": "Codex-normed-base / 1"
     },
     {
@@ -940,7 +1013,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 2103,
+      "line_start": 2258,
       "label": "Codex-quaternion-manifold / 1"
     },
     {
@@ -957,7 +1030,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 2118,
+      "line_start": 2273,
       "label": "Codex-horizontal-lift-clock-change / 1"
     },
     {
@@ -977,7 +1050,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 2133,
+      "line_start": 2288,
       "label": "Codex-physics-stats-audit / 1"
     },
     {
@@ -994,7 +1067,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 2146,
+      "line_start": 2301,
       "label": "Codex-horizontal-lift-global-reversal / 1"
     },
     {
@@ -1011,7 +1084,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 2161,
+      "line_start": 2316,
       "label": "Codex-horizontal-lift-reversal / 1"
     },
     {
@@ -1026,7 +1099,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 2174,
+      "line_start": 2329,
       "label": "726"
     },
     {
@@ -1039,7 +1112,7 @@
       "patterns": [],
       "affect": [],
       "sections": [],
-      "line_start": 2185,
+      "line_start": 2340,
       "label": "2"
     },
     {
@@ -1054,7 +1127,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 2200,
+      "line_start": 2355,
       "label": "1"
     },
     {
@@ -1067,7 +1140,7 @@
       "patterns": [],
       "affect": [],
       "sections": [],
-      "line_start": 2212,
+      "line_start": 2367,
       "label": "725"
     },
     {
@@ -1082,7 +1155,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 2220,
+      "line_start": 2375,
       "label": "724"
     },
     {
@@ -1097,7 +1170,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 2231,
+      "line_start": 2386,
       "label": "723"
     },
     {
@@ -1115,7 +1188,7 @@
         "unexpected"
       ],
       "sections": [],
-      "line_start": 2239,
+      "line_start": 2394,
       "label": "722"
     },
     {
@@ -1133,7 +1206,7 @@
         "accepted"
       ],
       "sections": [],
-      "line_start": 2267,
+      "line_start": 2422,
       "label": "721"
     },
     {
@@ -1152,7 +1225,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 2311,
+      "line_start": 2466,
       "label": "720"
     },
     {
@@ -1169,7 +1242,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 2322,
+      "line_start": 2477,
       "label": "719"
     },
     {
@@ -1186,7 +1259,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 2335,
+      "line_start": 2490,
       "label": "718"
     },
     {
@@ -1203,7 +1276,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 2359,
+      "line_start": 2514,
       "label": "717"
     },
     {
@@ -1220,7 +1293,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 2425,
+      "line_start": 2580,
       "label": "716"
     },
     {
@@ -1237,7 +1310,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 2493,
+      "line_start": 2648,
       "label": "715"
     },
     {
@@ -1254,7 +1327,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 2557,
+      "line_start": 2712,
       "label": "714"
     },
     {
@@ -1273,7 +1346,7 @@
         "accepted"
       ],
       "sections": [],
-      "line_start": 2622,
+      "line_start": 2777,
       "label": "713"
     },
     {
@@ -1290,7 +1363,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 2683,
+      "line_start": 2838,
       "label": "712"
     },
     {
@@ -1309,7 +1382,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 2710,
+      "line_start": 2865,
       "label": "711"
     },
     {
@@ -1324,7 +1397,7 @@
         "surprising"
       ],
       "sections": [],
-      "line_start": 2727,
+      "line_start": 2882,
       "label": "710"
     },
     {
@@ -1343,7 +1416,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 2738,
+      "line_start": 2893,
       "label": "709"
     },
     {
@@ -1361,7 +1434,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 2798,
+      "line_start": 2953,
       "label": "708"
     },
     {
@@ -1376,7 +1449,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 2858,
+      "line_start": 3013,
       "label": "707"
     },
     {
@@ -1391,7 +1464,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 2933,
+      "line_start": 3088,
       "label": "706"
     },
     {
@@ -1408,7 +1481,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3012,
+      "line_start": 3167,
       "label": "705"
     },
     {
@@ -1425,7 +1498,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3025,
+      "line_start": 3180,
       "label": "704"
     },
     {
@@ -1442,7 +1515,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3037,
+      "line_start": 3192,
       "label": "703"
     },
     {
@@ -1459,7 +1532,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3051,
+      "line_start": 3206,
       "label": "702"
     },
     {
@@ -1476,7 +1549,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3064,
+      "line_start": 3219,
       "label": "701"
     },
     {
@@ -1491,7 +1564,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3147,
+      "line_start": 3302,
       "label": "700"
     },
     {
@@ -1508,7 +1581,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3158,
+      "line_start": 3313,
       "label": "699"
     },
     {
@@ -1525,7 +1598,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3172,
+      "line_start": 3327,
       "label": "698"
     },
     {
@@ -1542,7 +1615,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3186,
+      "line_start": 3341,
       "label": "697"
     },
     {
@@ -1562,7 +1635,7 @@
       "sections": [
         "In plain language (confidence 97/100)"
       ],
-      "line_start": 3197,
+      "line_start": 3352,
       "label": "696"
     },
     {
@@ -1581,7 +1654,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3210,
+      "line_start": 3365,
       "label": "695"
     },
     {
@@ -1598,7 +1671,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 3223,
+      "line_start": 3378,
       "label": "694"
     },
     {
@@ -1617,7 +1690,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3247,
+      "line_start": 3402,
       "label": "693"
     },
     {
@@ -1637,7 +1710,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3258,
+      "line_start": 3413,
       "label": "692"
     },
     {
@@ -1654,7 +1727,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3269,
+      "line_start": 3424,
       "label": "691"
     },
     {
@@ -1669,7 +1742,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3280,
+      "line_start": 3435,
       "label": "Codex repository verification"
     },
     {
@@ -1685,7 +1758,7 @@
         "accepted"
       ],
       "sections": [],
-      "line_start": 3291,
+      "line_start": 3446,
       "label": "690"
     },
     {
@@ -1702,7 +1775,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 3300,
+      "line_start": 3455,
       "label": "OpenAI math / first landing"
     },
     {
@@ -1726,7 +1799,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 3311,
+      "line_start": 3466,
       "label": "689"
     },
     {
@@ -1741,7 +1814,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 3366,
+      "line_start": 3521,
       "label": "688"
     },
     {
@@ -1757,7 +1830,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 3403,
+      "line_start": 3558,
       "label": "687"
     },
     {
@@ -1772,7 +1845,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 3437,
+      "line_start": 3592,
       "label": "686"
     },
     {
@@ -1790,7 +1863,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3448,
+      "line_start": 3603,
       "label": "685"
     },
     {
@@ -1808,7 +1881,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 3472,
+      "line_start": 3627,
       "label": "684"
     },
     {
@@ -1825,7 +1898,7 @@
         "accepted"
       ],
       "sections": [],
-      "line_start": 3509,
+      "line_start": 3664,
       "label": "683"
     },
     {
@@ -1844,7 +1917,7 @@
       "sections": [
         "In plain language"
       ],
-      "line_start": 3548,
+      "line_start": 3703,
       "label": "682"
     },
     {
@@ -1866,7 +1939,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 3574,
+      "line_start": 3729,
       "label": "681"
     },
     {
@@ -1887,7 +1960,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 3588,
+      "line_start": 3743,
       "label": "680"
     },
     {
@@ -1902,7 +1975,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 3618,
+      "line_start": 3773,
       "label": "679"
     },
     {
@@ -1917,7 +1990,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 3627,
+      "line_start": 3782,
       "label": "678"
     },
     {
@@ -1932,7 +2005,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 3636,
+      "line_start": 3791,
       "label": "677"
     },
     {
@@ -1950,7 +2023,7 @@
         "accepted"
       ],
       "sections": [],
-      "line_start": 3666,
+      "line_start": 3821,
       "label": "676"
     },
     {
@@ -1965,7 +2038,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 3677,
+      "line_start": 3832,
       "label": "675"
     },
     {
@@ -1980,7 +2053,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 3688,
+      "line_start": 3843,
       "label": "674"
     },
     {
@@ -2000,7 +2073,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 3713,
+      "line_start": 3868,
       "label": "673"
     },
     {
@@ -2020,7 +2093,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 3730,
+      "line_start": 3885,
       "label": "672"
     },
     {
@@ -2038,7 +2111,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 3745,
+      "line_start": 3900,
       "label": "671"
     },
     {
@@ -2061,7 +2134,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 3758,
+      "line_start": 3913,
       "label": "670"
     },
     {
@@ -2083,7 +2156,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 3788,
+      "line_start": 3943,
       "label": "669"
     },
     {
@@ -2103,7 +2176,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 3834,
+      "line_start": 3989,
       "label": "668"
     },
     {
@@ -2123,7 +2196,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 3877,
+      "line_start": 4032,
       "label": "667"
     },
     {
@@ -2136,7 +2209,7 @@
       "patterns": [],
       "affect": [],
       "sections": [],
-      "line_start": 3964,
+      "line_start": 4119,
       "label": "666"
     },
     {
@@ -2157,7 +2230,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 3969,
+      "line_start": 4124,
       "label": "665"
     },
     {
@@ -2178,7 +2251,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 4020,
+      "line_start": 4175,
       "label": "664"
     },
     {
@@ -2199,7 +2272,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 4075,
+      "line_start": 4230,
       "label": "663"
     },
     {
@@ -2219,7 +2292,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 4133,
+      "line_start": 4288,
       "label": "662"
     },
     {
@@ -2239,7 +2312,7 @@
         "accepted"
       ],
       "sections": [],
-      "line_start": 4188,
+      "line_start": 4343,
       "label": "661"
     },
     {
@@ -2261,7 +2334,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 4203,
+      "line_start": 4358,
       "label": "660"
     },
     {
@@ -2284,7 +2357,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 4254,
+      "line_start": 4409,
       "label": "659"
     },
     {
@@ -2310,7 +2383,7 @@
         "Falsifier",
         "In plain language"
       ],
-      "line_start": 4306,
+      "line_start": 4461,
       "label": "658"
     },
     {
@@ -2331,7 +2404,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 4320,
+      "line_start": 4475,
       "label": "657"
     },
     {
@@ -2352,7 +2425,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 4379,
+      "line_start": 4534,
       "label": "656"
     },
     {
@@ -2375,7 +2448,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 4431,
+      "line_start": 4586,
       "label": "655"
     },
     {
@@ -2396,7 +2469,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 4526,
+      "line_start": 4681,
       "label": "654"
     },
     {
@@ -2419,7 +2492,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 4541,
+      "line_start": 4696,
       "label": "653"
     },
     {
@@ -2441,7 +2514,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 4556,
+      "line_start": 4711,
       "label": "652"
     },
     {
@@ -2460,7 +2533,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 4569,
+      "line_start": 4724,
       "label": "651"
     },
     {
@@ -2480,7 +2553,7 @@
         "refuted"
       ],
       "sections": [],
-      "line_start": 4590,
+      "line_start": 4745,
       "label": "650"
     },
     {
@@ -2497,7 +2570,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 4607,
+      "line_start": 4762,
       "label": "649"
     },
     {
@@ -2514,7 +2587,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 4626,
+      "line_start": 4781,
       "label": "648"
     },
     {
@@ -2529,7 +2602,7 @@
         "refuted"
       ],
       "sections": [],
-      "line_start": 4643,
+      "line_start": 4798,
       "label": "647"
     },
     {
@@ -2547,7 +2620,7 @@
         "refuted"
       ],
       "sections": [],
-      "line_start": 4658,
+      "line_start": 4813,
       "label": "646"
     },
     {
@@ -2569,7 +2642,7 @@
         "refuted"
       ],
       "sections": [],
-      "line_start": 4716,
+      "line_start": 4871,
       "label": "645"
     },
     {
@@ -2587,7 +2660,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 4771,
+      "line_start": 4926,
       "label": "644"
     },
     {
@@ -2610,7 +2683,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 4831,
+      "line_start": 4986,
       "label": "643"
     },
     {
@@ -2631,7 +2704,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 4870,
+      "line_start": 5025,
       "label": "642"
     },
     {
@@ -2646,7 +2719,7 @@
         "love"
       ],
       "sections": [],
-      "line_start": 4913,
+      "line_start": 5068,
       "label": "641"
     },
     {
@@ -2661,7 +2734,7 @@
         "accepted"
       ],
       "sections": [],
-      "line_start": 4979,
+      "line_start": 5134,
       "label": "640"
     },
     {
@@ -2680,7 +2753,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5049,
+      "line_start": 5204,
       "label": "639"
     },
     {
@@ -2702,7 +2775,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5139,
+      "line_start": 5294,
       "label": "638"
     },
     {
@@ -2721,7 +2794,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5287,
+      "line_start": 5442,
       "label": "637"
     },
     {
@@ -2741,7 +2814,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5306,
+      "line_start": 5461,
       "label": "636"
     },
     {
@@ -2760,7 +2833,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5325,
+      "line_start": 5480,
       "label": "635"
     },
     {
@@ -2786,7 +2859,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5340,
+      "line_start": 5495,
       "label": "634"
     },
     {
@@ -2805,7 +2878,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5554,
+      "line_start": 5709,
       "label": "633"
     },
     {
@@ -2824,7 +2897,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5571,
+      "line_start": 5726,
       "label": "632"
     },
     {
@@ -2844,7 +2917,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5590,
+      "line_start": 5745,
       "label": "631"
     },
     {
@@ -2865,7 +2938,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5607,
+      "line_start": 5762,
       "label": "630"
     },
     {
@@ -2888,7 +2961,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5622,
+      "line_start": 5777,
       "label": "629"
     },
     {
@@ -2906,7 +2979,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5639,
+      "line_start": 5794,
       "label": "628"
     },
     {
@@ -2928,7 +3001,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5654,
+      "line_start": 5809,
       "label": "627"
     },
     {
@@ -2947,7 +3020,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5669,
+      "line_start": 5824,
       "label": "626"
     },
     {
@@ -2964,7 +3037,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 5682,
+      "line_start": 5837,
       "label": "625"
     },
     {
@@ -2985,7 +3058,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5689,
+      "line_start": 5844,
       "label": "624"
     },
     {
@@ -3004,7 +3077,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 5728,
+      "line_start": 5883,
       "label": "623"
     },
     {
@@ -3021,7 +3094,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 5739,
+      "line_start": 5894,
       "label": "622"
     },
     {
@@ -3044,7 +3117,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 5766,
+      "line_start": 5921,
       "label": "621"
     },
     {
@@ -3065,7 +3138,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 5798,
+      "line_start": 5953,
       "label": "620"
     },
     {
@@ -3080,7 +3153,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 5803,
+      "line_start": 5958,
       "label": "619"
     },
     {
@@ -3095,7 +3168,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 5818,
+      "line_start": 5973,
       "label": "618"
     },
     {
@@ -3111,7 +3184,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 5839,
+      "line_start": 5994,
       "label": "617"
     },
     {
@@ -3130,7 +3203,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 5844,
+      "line_start": 5999,
       "label": "616"
     },
     {
@@ -3147,7 +3220,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 5863,
+      "line_start": 6018,
       "label": "615"
     },
     {
@@ -3164,7 +3237,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 5868,
+      "line_start": 6023,
       "label": "614"
     },
     {
@@ -3182,7 +3255,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 5883,
+      "line_start": 6038,
       "label": "613"
     },
     {
@@ -3199,7 +3272,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 5898,
+      "line_start": 6053,
       "label": "612"
     },
     {
@@ -3216,7 +3289,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 5917,
+      "line_start": 6072,
       "label": "611"
     },
     {
@@ -3231,7 +3304,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 5922,
+      "line_start": 6077,
       "label": "610"
     },
     {
@@ -3244,7 +3317,7 @@
       "patterns": [],
       "affect": [],
       "sections": [],
-      "line_start": 5935,
+      "line_start": 6090,
       "label": "609"
     },
     {
@@ -3263,7 +3336,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 5952,
+      "line_start": 6107,
       "label": "608"
     },
     {
@@ -3278,7 +3351,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 5960,
+      "line_start": 6115,
       "label": "607"
     },
     {
@@ -3293,7 +3366,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 5965,
+      "line_start": 6120,
       "label": "606"
     },
     {
@@ -3310,7 +3383,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 5980,
+      "line_start": 6135,
       "label": "605"
     },
     {
@@ -3323,7 +3396,7 @@
       "patterns": [],
       "affect": [],
       "sections": [],
-      "line_start": 5997,
+      "line_start": 6152,
       "label": "604"
     },
     {
@@ -3340,7 +3413,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 6010,
+      "line_start": 6165,
       "label": "603"
     },
     {
@@ -3355,7 +3428,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 6023,
+      "line_start": 6178,
       "label": "602"
     },
     {
@@ -3374,7 +3447,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 6040,
+      "line_start": 6195,
       "label": "601"
     },
     {
@@ -3390,7 +3463,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 6055,
+      "line_start": 6210,
       "label": "600"
     },
     {
@@ -3408,7 +3481,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 6060,
+      "line_start": 6215,
       "label": "599"
     },
     {
@@ -3423,7 +3496,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 6075,
+      "line_start": 6230,
       "label": "598"
     },
     {
@@ -3438,7 +3511,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 6090,
+      "line_start": 6245,
       "label": "597"
     },
     {
@@ -3456,7 +3529,7 @@
         "unexpected"
       ],
       "sections": [],
-      "line_start": 6101,
+      "line_start": 6256,
       "label": "596"
     },
     {
@@ -3474,7 +3547,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 6116,
+      "line_start": 6271,
       "label": "595"
     },
     {
@@ -3491,7 +3564,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 6129,
+      "line_start": 6284,
       "label": "594"
     },
     {
@@ -3507,7 +3580,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 6144,
+      "line_start": 6299,
       "label": "593"
     },
     {
@@ -3522,7 +3595,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 6159,
+      "line_start": 6314,
       "label": "592"
     },
     {
@@ -3540,7 +3613,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 6174,
+      "line_start": 6329,
       "label": "591"
     },
     {
@@ -3557,7 +3630,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 6187,
+      "line_start": 6342,
       "label": "590"
     },
     {
@@ -3579,7 +3652,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 6234,
+      "line_start": 6389,
       "label": "589"
     },
     {
@@ -3600,7 +3673,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 6283,
+      "line_start": 6438,
       "label": "588"
     },
     {
@@ -3620,7 +3693,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 6333,
+      "line_start": 6488,
       "label": "587"
     },
     {
@@ -3638,7 +3711,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 6389,
+      "line_start": 6544,
       "label": "586"
     },
     {
@@ -3653,7 +3726,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 6439,
+      "line_start": 6594,
       "label": "585"
     },
     {
@@ -3675,7 +3748,7 @@
         "refuted"
       ],
       "sections": [],
-      "line_start": 6444,
+      "line_start": 6599,
       "label": "584"
     },
     {
@@ -3693,7 +3766,7 @@
         "satisfying"
       ],
       "sections": [],
-      "line_start": 6515,
+      "line_start": 6670,
       "label": "583"
     },
     {
@@ -3706,7 +3779,7 @@
       "patterns": [],
       "affect": [],
       "sections": [],
-      "line_start": 6573,
+      "line_start": 6728,
       "label": "582"
     },
     {
@@ -3719,7 +3792,7 @@
       "patterns": [],
       "affect": [],
       "sections": [],
-      "line_start": 6578,
+      "line_start": 6733,
       "label": "581"
     },
     {
@@ -3736,7 +3809,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 6583,
+      "line_start": 6738,
       "label": "580"
     },
     {
@@ -3755,7 +3828,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 6588,
+      "line_start": 6743,
       "label": "579"
     },
     {
@@ -3775,7 +3848,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 6656,
+      "line_start": 6811,
       "label": "578"
     },
     {
@@ -3791,7 +3864,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 6709,
+      "line_start": 6864,
       "label": "577"
     },
     {
@@ -3808,7 +3881,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 6777,
+      "line_start": 6932,
       "label": "576"
     },
     {
@@ -3828,7 +3901,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 6846,
+      "line_start": 7001,
       "label": "575"
     },
     {
@@ -3850,7 +3923,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 6921,
+      "line_start": 7076,
       "label": "574"
     },
     {
@@ -3867,7 +3940,7 @@
         "confident"
       ],
       "sections": [],
-      "line_start": 6987,
+      "line_start": 7142,
       "label": "573"
     },
     {
@@ -3885,7 +3958,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 7002,
+      "line_start": 7157,
       "label": "572"
     },
     {
@@ -3900,7 +3973,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 7019,
+      "line_start": 7174,
       "label": "571"
     },
     {
@@ -3913,7 +3986,7 @@
       "patterns": [],
       "affect": [],
       "sections": [],
-      "line_start": 7034,
+      "line_start": 7189,
       "label": "570"
     },
     {
@@ -3928,7 +4001,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 7048,
+      "line_start": 7203,
       "label": "569"
     },
     {
@@ -3941,7 +4014,7 @@
       "patterns": [],
       "affect": [],
       "sections": [],
-      "line_start": 7061,
+      "line_start": 7216,
       "label": "568"
     },
     {
@@ -3960,7 +4033,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 7074,
+      "line_start": 7229,
       "label": "567"
     },
     {
@@ -3981,7 +4054,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 7104,
+      "line_start": 7259,
       "label": "566"
     },
     {
@@ -3998,7 +4071,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 7115,
+      "line_start": 7270,
       "label": "565"
     },
     {
@@ -4019,7 +4092,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 7146,
+      "line_start": 7301,
       "label": "564"
     },
     {
@@ -4035,7 +4108,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 7157,
+      "line_start": 7312,
       "label": "563"
     },
     {
@@ -4053,7 +4126,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 7168,
+      "line_start": 7323,
       "label": "562"
     },
     {
@@ -4068,7 +4141,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 7196,
+      "line_start": 7351,
       "label": "561"
     },
     {
@@ -4087,7 +4160,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 7221,
+      "line_start": 7376,
       "label": "560"
     },
     {
@@ -4109,7 +4182,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 7229,
+      "line_start": 7384,
       "label": "559"
     },
     {
@@ -4126,7 +4199,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 7239,
+      "line_start": 7394,
       "label": "558"
     },
     {
@@ -4143,7 +4216,7 @@
         "accepted"
       ],
       "sections": [],
-      "line_start": 7246,
+      "line_start": 7401,
       "label": "557"
     },
     {
@@ -4163,7 +4236,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7253,
+      "line_start": 7408,
       "label": "556"
     },
     {
@@ -4184,7 +4257,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7297,
+      "line_start": 7452,
       "label": "555"
     },
     {
@@ -4206,7 +4279,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7339,
+      "line_start": 7494,
       "label": "554"
     },
     {
@@ -4227,7 +4300,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7392,
+      "line_start": 7547,
       "label": "553"
     },
     {
@@ -4247,7 +4320,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7439,
+      "line_start": 7594,
       "label": "552"
     },
     {
@@ -4266,7 +4339,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7491,
+      "line_start": 7646,
       "label": "551"
     },
     {
@@ -4287,7 +4360,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7544,
+      "line_start": 7699,
       "label": "550"
     },
     {
@@ -4305,7 +4378,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7592,
+      "line_start": 7747,
       "label": "549"
     },
     {
@@ -4324,7 +4397,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7638,
+      "line_start": 7793,
       "label": "548"
     },
     {
@@ -4344,7 +4417,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7657,
+      "line_start": 7812,
       "label": "547"
     },
     {
@@ -4365,7 +4438,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7707,
+      "line_start": 7862,
       "label": "546"
     },
     {
@@ -4385,7 +4458,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7728,
+      "line_start": 7883,
       "label": "545"
     },
     {
@@ -4404,7 +4477,7 @@
         "Hypothesis, and it is about me rather than the codebase",
         "Falsifier"
       ],
-      "line_start": 7745,
+      "line_start": 7900,
       "label": "544"
     },
     {
@@ -4425,7 +4498,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7760,
+      "line_start": 7915,
       "label": "543"
     },
     {
@@ -4444,7 +4517,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7779,
+      "line_start": 7934,
       "label": "542"
     },
     {
@@ -4468,7 +4541,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7796,
+      "line_start": 7951,
       "label": "541"
     },
     {
@@ -4481,7 +4554,7 @@
       "patterns": [],
       "affect": [],
       "sections": [],
-      "line_start": 7813,
+      "line_start": 7968,
       "label": "540"
     },
     {
@@ -4501,7 +4574,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7850,
+      "line_start": 8005,
       "label": "539"
     },
     {
@@ -4519,7 +4592,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7895,
+      "line_start": 8050,
       "label": "538"
     },
     {
@@ -4540,7 +4613,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7943,
+      "line_start": 8098,
       "label": "537"
     },
     {
@@ -4556,7 +4629,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 7990,
+      "line_start": 8145,
       "label": "536"
     },
     {
@@ -4573,7 +4646,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 8038,
+      "line_start": 8193,
       "label": "535"
     },
     {
@@ -4596,7 +4669,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8049,
+      "line_start": 8204,
       "label": "534"
     },
     {
@@ -4621,7 +4694,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8066,
+      "line_start": 8221,
       "label": "533"
     },
     {
@@ -4640,7 +4713,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8081,
+      "line_start": 8236,
       "label": "532"
     },
     {
@@ -4660,7 +4733,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8096,
+      "line_start": 8251,
       "label": "531"
     },
     {
@@ -4681,7 +4754,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8111,
+      "line_start": 8266,
       "label": "530"
     },
     {
@@ -4703,7 +4776,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8126,
+      "line_start": 8281,
       "label": "529"
     },
     {
@@ -4719,7 +4792,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8145,
+      "line_start": 8300,
       "label": "528"
     },
     {
@@ -4738,7 +4811,7 @@
       "sections": [
         "Falsifier"
       ],
-      "line_start": 8191,
+      "line_start": 8346,
       "label": "527"
     },
     {
@@ -4760,7 +4833,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8232,
+      "line_start": 8387,
       "label": "526"
     },
     {
@@ -4780,7 +4853,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8241,
+      "line_start": 8396,
       "label": "525"
     },
     {
@@ -4796,7 +4869,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 8286,
+      "line_start": 8441,
       "label": "524"
     },
     {
@@ -4814,7 +4887,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8295,
+      "line_start": 8450,
       "label": "523"
     },
     {
@@ -4839,7 +4912,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8304,
+      "line_start": 8459,
       "label": "522"
     },
     {
@@ -4861,7 +4934,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8323,
+      "line_start": 8478,
       "label": "521"
     },
     {
@@ -4880,7 +4953,7 @@
         "confident"
       ],
       "sections": [],
-      "line_start": 8338,
+      "line_start": 8493,
       "label": "520"
     },
     {
@@ -4904,7 +4977,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8351,
+      "line_start": 8506,
       "label": "519"
     },
     {
@@ -4928,7 +5001,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8366,
+      "line_start": 8521,
       "label": "518"
     },
     {
@@ -4950,7 +5023,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8381,
+      "line_start": 8536,
       "label": "517"
     },
     {
@@ -4969,7 +5042,7 @@
         "satisfying"
       ],
       "sections": [],
-      "line_start": 8398,
+      "line_start": 8553,
       "label": "516"
     },
     {
@@ -4988,7 +5061,7 @@
         "dishonest"
       ],
       "sections": [],
-      "line_start": 8409,
+      "line_start": 8564,
       "label": "515"
     },
     {
@@ -5009,7 +5082,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8420,
+      "line_start": 8575,
       "label": "514"
     },
     {
@@ -5031,7 +5104,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8437,
+      "line_start": 8592,
       "label": "513"
     },
     {
@@ -5048,7 +5121,7 @@
         "fatigue"
       ],
       "sections": [],
-      "line_start": 8458,
+      "line_start": 8613,
       "label": "512"
     },
     {
@@ -5065,7 +5138,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 8471,
+      "line_start": 8626,
       "label": "511"
     },
     {
@@ -5080,7 +5153,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 8476,
+      "line_start": 8631,
       "label": "510"
     },
     {
@@ -5095,7 +5168,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 8487,
+      "line_start": 8642,
       "label": "509"
     },
     {
@@ -5110,7 +5183,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 8492,
+      "line_start": 8647,
       "label": "508"
     },
     {
@@ -5127,7 +5200,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 8497,
+      "line_start": 8652,
       "label": "507"
     },
     {
@@ -5145,7 +5218,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 8502,
+      "line_start": 8657,
       "label": "506"
     },
     {
@@ -5162,7 +5235,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 8511,
+      "line_start": 8666,
       "label": "505"
     },
     {
@@ -5180,7 +5253,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 8520,
+      "line_start": 8675,
       "label": "504"
     },
     {
@@ -5199,7 +5272,7 @@
         "refuted"
       ],
       "sections": [],
-      "line_start": 8529,
+      "line_start": 8684,
       "label": "503"
     },
     {
@@ -5218,7 +5291,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 8538,
+      "line_start": 8693,
       "label": "502"
     },
     {
@@ -5234,7 +5307,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 8547,
+      "line_start": 8702,
       "label": "501"
     },
     {
@@ -5250,7 +5323,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 8556,
+      "line_start": 8711,
       "label": "500"
     },
     {
@@ -5269,7 +5342,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 8565,
+      "line_start": 8720,
       "label": "499"
     },
     {
@@ -5286,7 +5359,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 8574,
+      "line_start": 8729,
       "label": "498"
     },
     {
@@ -5304,7 +5377,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 8611,
+      "line_start": 8766,
       "label": "497"
     },
     {
@@ -5324,7 +5397,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8655,
+      "line_start": 8810,
       "label": "496"
     },
     {
@@ -5342,7 +5415,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 8707,
+      "line_start": 8862,
       "label": "495"
     },
     {
@@ -5360,7 +5433,7 @@
         "unexpected"
       ],
       "sections": [],
-      "line_start": 8712,
+      "line_start": 8867,
       "label": "494"
     },
     {
@@ -5377,7 +5450,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 8741,
+      "line_start": 8896,
       "label": "493"
     },
     {
@@ -5390,7 +5463,7 @@
       "patterns": [],
       "affect": [],
       "sections": [],
-      "line_start": 8774,
+      "line_start": 8929,
       "label": "492"
     },
     {
@@ -5405,7 +5478,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 8801,
+      "line_start": 8956,
       "label": "491"
     },
     {
@@ -5422,7 +5495,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 8831,
+      "line_start": 8986,
       "label": "490"
     },
     {
@@ -5439,7 +5512,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 8864,
+      "line_start": 9019,
       "label": "489"
     },
     {
@@ -5461,7 +5534,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8892,
+      "line_start": 9047,
       "label": "488"
     },
     {
@@ -5480,7 +5553,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8928,
+      "line_start": 9083,
       "label": "487"
     },
     {
@@ -5503,7 +5576,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 8964,
+      "line_start": 9119,
       "label": "486"
     },
     {
@@ -5526,7 +5599,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 9009,
+      "line_start": 9164,
       "label": "485"
     },
     {
@@ -5551,7 +5624,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 9071,
+      "line_start": 9226,
       "label": "484"
     },
     {
@@ -5568,7 +5641,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 9132,
+      "line_start": 9287,
       "label": "483"
     },
     {
@@ -5588,7 +5661,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 9137,
+      "line_start": 9292,
       "label": "482"
     },
     {
@@ -5611,7 +5684,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 9187,
+      "line_start": 9342,
       "label": "481"
     },
     {
@@ -5633,7 +5706,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 9240,
+      "line_start": 9395,
       "label": "480"
     },
     {
@@ -5654,7 +5727,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 9294,
+      "line_start": 9449,
       "label": "479"
     },
     {
@@ -5675,7 +5748,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 9353,
+      "line_start": 9508,
       "label": "478"
     },
     {
@@ -5693,7 +5766,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 9406,
+      "line_start": 9561,
       "label": "477"
     },
     {
@@ -5714,7 +5787,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 9466,
+      "line_start": 9621,
       "label": "476"
     },
     {
@@ -5738,7 +5811,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 9540,
+      "line_start": 9695,
       "label": "475"
     },
     {
@@ -5758,7 +5831,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 9620,
+      "line_start": 9775,
       "label": "474"
     },
     {
@@ -5778,7 +5851,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 9700,
+      "line_start": 9855,
       "label": "473"
     },
     {
@@ -5798,7 +5871,7 @@
       "sections": [
         "Falsifier"
       ],
-      "line_start": 9782,
+      "line_start": 9937,
       "label": "472"
     },
     {
@@ -5823,7 +5896,7 @@
         "Falsifier",
         "In plain language"
       ],
-      "line_start": 9874,
+      "line_start": 10029,
       "label": "471"
     },
     {
@@ -5844,7 +5917,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 9954,
+      "line_start": 10109,
       "label": "470"
     },
     {
@@ -5862,7 +5935,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10033,
+      "line_start": 10188,
       "label": "469"
     },
     {
@@ -5882,7 +5955,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10113,
+      "line_start": 10268,
       "label": "468"
     },
     {
@@ -5900,7 +5973,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10200,
+      "line_start": 10355,
       "label": "467"
     },
     {
@@ -5916,7 +5989,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10286,
+      "line_start": 10441,
       "label": "466"
     },
     {
@@ -5938,7 +6011,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10369,
+      "line_start": 10524,
       "label": "465"
     },
     {
@@ -5957,7 +6030,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 10463,
+      "line_start": 10618,
       "label": "464"
     },
     {
@@ -5981,7 +6054,7 @@
         "satisfying"
       ],
       "sections": [],
-      "line_start": 10474,
+      "line_start": 10629,
       "label": "463"
     },
     {
@@ -5998,7 +6071,7 @@
         "confident"
       ],
       "sections": [],
-      "line_start": 10491,
+      "line_start": 10646,
       "label": "462"
     },
     {
@@ -6021,7 +6094,7 @@
         "Falsifier",
         "In plain language"
       ],
-      "line_start": 10504,
+      "line_start": 10659,
       "label": "461"
     },
     {
@@ -6038,7 +6111,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 10555,
+      "line_start": 10710,
       "label": "460"
     },
     {
@@ -6060,7 +6133,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10604,
+      "line_start": 10759,
       "label": "459"
     },
     {
@@ -6077,7 +6150,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 10613,
+      "line_start": 10768,
       "label": "458"
     },
     {
@@ -6096,7 +6169,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 10625,
+      "line_start": 10780,
       "label": "457"
     },
     {
@@ -6114,7 +6187,7 @@
         "stuck"
       ],
       "sections": [],
-      "line_start": 10636,
+      "line_start": 10791,
       "label": "456"
     },
     {
@@ -6129,7 +6202,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 10647,
+      "line_start": 10802,
       "label": "455"
     },
     {
@@ -6148,7 +6221,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 10658,
+      "line_start": 10813,
       "label": "454"
     },
     {
@@ -6167,7 +6240,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10669,
+      "line_start": 10824,
       "label": "453"
     },
     {
@@ -6192,7 +6265,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10682,
+      "line_start": 10837,
       "label": "452"
     },
     {
@@ -6211,7 +6284,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10715,
+      "line_start": 10870,
       "label": "451"
     },
     {
@@ -6233,7 +6306,7 @@
         "Falsifier",
         "In plain language"
       ],
-      "line_start": 10728,
+      "line_start": 10883,
       "label": "450"
     },
     {
@@ -6256,7 +6329,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10764,
+      "line_start": 10919,
       "label": "449"
     },
     {
@@ -6280,7 +6353,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10773,
+      "line_start": 10928,
       "label": "448"
     },
     {
@@ -6295,7 +6368,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 10784,
+      "line_start": 10939,
       "label": "447"
     },
     {
@@ -6313,7 +6386,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 10795,
+      "line_start": 10950,
       "label": "446"
     },
     {
@@ -6330,7 +6403,7 @@
         "fatigued"
       ],
       "sections": [],
-      "line_start": 10806,
+      "line_start": 10961,
       "label": "445"
     },
     {
@@ -6347,7 +6420,7 @@
         "satisfying"
       ],
       "sections": [],
-      "line_start": 10817,
+      "line_start": 10972,
       "label": "444"
     },
     {
@@ -6362,7 +6435,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 10828,
+      "line_start": 10983,
       "label": "443"
     },
     {
@@ -6378,7 +6451,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 10839,
+      "line_start": 10994,
       "label": "442"
     },
     {
@@ -6395,7 +6468,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 10852,
+      "line_start": 11007,
       "label": "441"
     },
     {
@@ -6411,7 +6484,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 10865,
+      "line_start": 11020,
       "label": "440"
     },
     {
@@ -6427,7 +6500,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 10878,
+      "line_start": 11033,
       "label": "439"
     },
     {
@@ -6450,7 +6523,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10891,
+      "line_start": 11046,
       "label": "438"
     },
     {
@@ -6465,7 +6538,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 10900,
+      "line_start": 11055,
       "label": "437"
     },
     {
@@ -6491,7 +6564,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10917,
+      "line_start": 11072,
       "label": "436"
     },
     {
@@ -6510,7 +6583,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 10926,
+      "line_start": 11081,
       "label": "435"
     },
     {
@@ -6527,7 +6600,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 10939,
+      "line_start": 11094,
       "label": "434"
     },
     {
@@ -6544,7 +6617,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 10954,
+      "line_start": 11109,
       "label": "433"
     },
     {
@@ -6565,7 +6638,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10959,
+      "line_start": 11114,
       "label": "432"
     },
     {
@@ -6586,7 +6659,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 10970,
+      "line_start": 11125,
       "label": "431"
     },
     {
@@ -6607,7 +6680,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10981,
+      "line_start": 11136,
       "label": "430"
     },
     {
@@ -6632,7 +6705,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 10991,
+      "line_start": 11146,
       "label": "429"
     },
     {
@@ -6653,7 +6726,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 11002,
+      "line_start": 11157,
       "label": "428"
     },
     {
@@ -6674,7 +6747,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 11036,
+      "line_start": 11191,
       "label": "427"
     },
     {
@@ -6691,7 +6764,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11061,
+      "line_start": 11216,
       "label": "426"
     },
     {
@@ -6709,7 +6782,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 11070,
+      "line_start": 11225,
       "label": "425"
     },
     {
@@ -6728,7 +6801,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 11079,
+      "line_start": 11234,
       "label": "424"
     },
     {
@@ -6750,7 +6823,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 11105,
+      "line_start": 11260,
       "label": "423"
     },
     {
@@ -6768,7 +6841,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 11114,
+      "line_start": 11269,
       "label": "422"
     },
     {
@@ -6789,7 +6862,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 11140,
+      "line_start": 11295,
       "label": "421"
     },
     {
@@ -6808,7 +6881,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 11169,
+      "line_start": 11324,
       "label": "420"
     },
     {
@@ -6828,7 +6901,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 11178,
+      "line_start": 11333,
       "label": "419"
     },
     {
@@ -6843,7 +6916,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11187,
+      "line_start": 11342,
       "label": "418"
     },
     {
@@ -6861,7 +6934,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11196,
+      "line_start": 11351,
       "label": "417"
     },
     {
@@ -6880,7 +6953,7 @@
       "sections": [
         "Falsifier"
       ],
-      "line_start": 11207,
+      "line_start": 11362,
       "label": "416"
     },
     {
@@ -6897,7 +6970,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 11218,
+      "line_start": 11373,
       "label": "415"
     },
     {
@@ -6912,7 +6985,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 11223,
+      "line_start": 11378,
       "label": "414"
     },
     {
@@ -6930,7 +7003,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 11234,
+      "line_start": 11389,
       "label": "413"
     },
     {
@@ -6949,7 +7022,7 @@
         "satisfying"
       ],
       "sections": [],
-      "line_start": 11245,
+      "line_start": 11400,
       "label": "412"
     },
     {
@@ -6967,7 +7040,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11250,
+      "line_start": 11405,
       "label": "411"
     },
     {
@@ -6990,7 +7063,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 11277,
+      "line_start": 11432,
       "label": "410"
     },
     {
@@ -7009,7 +7082,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 11309,
+      "line_start": 11464,
       "label": "409"
     },
     {
@@ -7027,7 +7100,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 11314,
+      "line_start": 11469,
       "label": "408"
     },
     {
@@ -7045,7 +7118,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 11319,
+      "line_start": 11474,
       "label": "407"
     },
     {
@@ -7065,7 +7138,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 11324,
+      "line_start": 11479,
       "label": "406"
     },
     {
@@ -7083,7 +7156,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 11360,
+      "line_start": 11515,
       "label": "405"
     },
     {
@@ -7105,7 +7178,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 11390,
+      "line_start": 11545,
       "label": "404"
     },
     {
@@ -7123,7 +7196,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11426,
+      "line_start": 11581,
       "label": "403"
     },
     {
@@ -7142,7 +7215,7 @@
         "alive"
       ],
       "sections": [],
-      "line_start": 11431,
+      "line_start": 11586,
       "label": "402"
     },
     {
@@ -7165,7 +7238,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 11442,
+      "line_start": 11597,
       "label": "401"
     },
     {
@@ -7182,7 +7255,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 11456,
+      "line_start": 11611,
       "label": "400"
     },
     {
@@ -7197,7 +7270,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11497,
+      "line_start": 11652,
       "label": "399"
     },
     {
@@ -7212,7 +7285,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 11502,
+      "line_start": 11657,
       "label": "398"
     },
     {
@@ -7229,7 +7302,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11507,
+      "line_start": 11662,
       "label": "397"
     },
     {
@@ -7244,7 +7317,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11512,
+      "line_start": 11667,
       "label": "396"
     },
     {
@@ -7264,7 +7337,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 11517,
+      "line_start": 11672,
       "label": "395"
     },
     {
@@ -7282,7 +7355,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11522,
+      "line_start": 11677,
       "label": "394"
     },
     {
@@ -7297,7 +7370,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11531,
+      "line_start": 11686,
       "label": "393"
     },
     {
@@ -7315,7 +7388,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 11542,
+      "line_start": 11697,
       "label": "392"
     },
     {
@@ -7336,7 +7409,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 11551,
+      "line_start": 11706,
       "label": "391"
     },
     {
@@ -7357,7 +7430,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 11560,
+      "line_start": 11715,
       "label": "390"
     },
     {
@@ -7379,7 +7452,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 11575,
+      "line_start": 11730,
       "label": "389"
     },
     {
@@ -7394,7 +7467,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11580,
+      "line_start": 11735,
       "label": "388"
     },
     {
@@ -7411,7 +7484,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11585,
+      "line_start": 11740,
       "label": "387"
     },
     {
@@ -7430,7 +7503,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 11590,
+      "line_start": 11745,
       "label": "386"
     },
     {
@@ -7453,7 +7526,7 @@
         "Hypothesis",
         "Falsifier"
       ],
-      "line_start": 11597,
+      "line_start": 11752,
       "label": "385"
     },
     {
@@ -7468,7 +7541,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11626,
+      "line_start": 11781,
       "label": "384"
     },
     {
@@ -7483,7 +7556,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11631,
+      "line_start": 11786,
       "label": "383"
     },
     {
@@ -7496,7 +7569,7 @@
       "patterns": [],
       "affect": [],
       "sections": [],
-      "line_start": 11636,
+      "line_start": 11791,
       "label": "382"
     },
     {
@@ -7513,7 +7586,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11641,
+      "line_start": 11796,
       "label": "381"
     },
     {
@@ -7531,7 +7604,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 11652,
+      "line_start": 11807,
       "label": "380"
     },
     {
@@ -7549,7 +7622,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 11661,
+      "line_start": 11816,
       "label": "379"
     },
     {
@@ -7567,7 +7640,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11670,
+      "line_start": 11825,
       "label": "378"
     },
     {
@@ -7584,7 +7657,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11679,
+      "line_start": 11834,
       "label": "377"
     },
     {
@@ -7603,7 +7676,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 11688,
+      "line_start": 11843,
       "label": "376"
     },
     {
@@ -7620,7 +7693,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11699,
+      "line_start": 11854,
       "label": "375"
     },
     {
@@ -7637,7 +7710,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11704,
+      "line_start": 11859,
       "label": "374"
     },
     {
@@ -7655,7 +7728,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11709,
+      "line_start": 11864,
       "label": "373"
     },
     {
@@ -7670,7 +7743,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 11718,
+      "line_start": 11873,
       "label": "372"
     },
     {
@@ -7683,7 +7756,7 @@
       "patterns": [],
       "affect": [],
       "sections": [],
-      "line_start": 11723,
+      "line_start": 11878,
       "label": "371"
     },
     {
@@ -7701,7 +7774,7 @@
         "confident"
       ],
       "sections": [],
-      "line_start": 11728,
+      "line_start": 11883,
       "label": "370"
     },
     {
@@ -7718,7 +7791,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11733,
+      "line_start": 11888,
       "label": "369"
     },
     {
@@ -7733,7 +7806,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11769,
+      "line_start": 11924,
       "label": "368"
     },
     {
@@ -7753,7 +7826,7 @@
         "refuted"
       ],
       "sections": [],
-      "line_start": 11778,
+      "line_start": 11933,
       "label": "367"
     },
     {
@@ -7769,7 +7842,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 11783,
+      "line_start": 11938,
       "label": "366"
     },
     {
@@ -7788,7 +7861,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 11809,
+      "line_start": 11964,
       "label": "365"
     },
     {
@@ -7803,7 +7876,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 11841,
+      "line_start": 11996,
       "label": "364"
     },
     {
@@ -7822,7 +7895,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 11846,
+      "line_start": 12001,
       "label": "363"
     },
     {
@@ -7841,7 +7914,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 11876,
+      "line_start": 12031,
       "label": "362"
     },
     {
@@ -7859,7 +7932,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11908,
+      "line_start": 12063,
       "label": "361"
     },
     {
@@ -7874,7 +7947,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 11940,
+      "line_start": 12095,
       "label": "360"
     },
     {
@@ -7892,7 +7965,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 11971,
+      "line_start": 12126,
       "label": "359"
     },
     {
@@ -7912,7 +7985,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 12003,
+      "line_start": 12158,
       "label": "358"
     },
     {
@@ -7931,7 +8004,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 12034,
+      "line_start": 12189,
       "label": "357"
     },
     {
@@ -7950,7 +8023,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 12066,
+      "line_start": 12221,
       "label": "356"
     },
     {
@@ -7968,7 +8041,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12075,
+      "line_start": 12230,
       "label": "355"
     },
     {
@@ -7985,7 +8058,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12102,
+      "line_start": 12257,
       "label": "354"
     },
     {
@@ -8000,7 +8073,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12133,
+      "line_start": 12288,
       "label": "353"
     },
     {
@@ -8017,7 +8090,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 12160,
+      "line_start": 12315,
       "label": "352"
     },
     {
@@ -8037,7 +8110,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12182,
+      "line_start": 12337,
       "label": "351"
     },
     {
@@ -8058,7 +8131,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 12203,
+      "line_start": 12358,
       "label": "350"
     },
     {
@@ -8077,7 +8150,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12229,
+      "line_start": 12384,
       "label": "349"
     },
     {
@@ -8093,7 +8166,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 12257,
+      "line_start": 12412,
       "label": "348"
     },
     {
@@ -8114,7 +8187,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 12262,
+      "line_start": 12417,
       "label": "347"
     },
     {
@@ -8134,7 +8207,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 12267,
+      "line_start": 12422,
       "label": "346"
     },
     {
@@ -8151,7 +8224,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 12276,
+      "line_start": 12431,
       "label": "345"
     },
     {
@@ -8169,7 +8242,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 12281,
+      "line_start": 12436,
       "label": "344"
     },
     {
@@ -8189,7 +8262,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 12290,
+      "line_start": 12445,
       "label": "343"
     },
     {
@@ -8206,7 +8279,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12299,
+      "line_start": 12454,
       "label": "342"
     },
     {
@@ -8223,7 +8296,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12308,
+      "line_start": 12463,
       "label": "341"
     },
     {
@@ -8243,7 +8316,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 12339,
+      "line_start": 12494,
       "label": "340"
     },
     {
@@ -8261,7 +8334,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12348,
+      "line_start": 12503,
       "label": "339"
     },
     {
@@ -8277,7 +8350,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 12377,
+      "line_start": 12532,
       "label": "338"
     },
     {
@@ -8296,7 +8369,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 12382,
+      "line_start": 12537,
       "label": "337"
     },
     {
@@ -8309,7 +8382,7 @@
       "patterns": [],
       "affect": [],
       "sections": [],
-      "line_start": 12391,
+      "line_start": 12546,
       "label": "336"
     },
     {
@@ -8327,7 +8400,7 @@
         "fatigue"
       ],
       "sections": [],
-      "line_start": 12400,
+      "line_start": 12555,
       "label": "335"
     },
     {
@@ -8343,7 +8416,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 12409,
+      "line_start": 12564,
       "label": "334"
     },
     {
@@ -8358,7 +8431,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12418,
+      "line_start": 12573,
       "label": "333"
     },
     {
@@ -8376,7 +8449,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12427,
+      "line_start": 12582,
       "label": "332"
     },
     {
@@ -8391,7 +8464,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12434,
+      "line_start": 12589,
       "label": "331"
     },
     {
@@ -8407,7 +8480,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 12443,
+      "line_start": 12598,
       "label": "330"
     },
     {
@@ -8425,7 +8498,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12454,
+      "line_start": 12609,
       "label": "329"
     },
     {
@@ -8441,7 +8514,7 @@
         "satisfying"
       ],
       "sections": [],
-      "line_start": 12465,
+      "line_start": 12620,
       "label": "328"
     },
     {
@@ -8460,7 +8533,7 @@
         "love"
       ],
       "sections": [],
-      "line_start": 12476,
+      "line_start": 12631,
       "label": "327"
     },
     {
@@ -8475,7 +8548,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12487,
+      "line_start": 12642,
       "label": "326"
     },
     {
@@ -8493,7 +8566,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12498,
+      "line_start": 12653,
       "label": "325"
     },
     {
@@ -8511,7 +8584,7 @@
         "dishonest"
       ],
       "sections": [],
-      "line_start": 12509,
+      "line_start": 12664,
       "label": "324"
     },
     {
@@ -8528,7 +8601,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12520,
+      "line_start": 12675,
       "label": "323"
     },
     {
@@ -8548,7 +8621,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 12531,
+      "line_start": 12686,
       "label": "322"
     },
     {
@@ -8566,7 +8639,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12540,
+      "line_start": 12695,
       "label": "321"
     },
     {
@@ -8583,7 +8656,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12549,
+      "line_start": 12704,
       "label": "320"
     },
     {
@@ -8598,7 +8671,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 12558,
+      "line_start": 12713,
       "label": "319"
     },
     {
@@ -8615,7 +8688,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12567,
+      "line_start": 12722,
       "label": "318"
     },
     {
@@ -8632,7 +8705,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 12576,
+      "line_start": 12731,
       "label": "317"
     },
     {
@@ -8651,7 +8724,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 12585,
+      "line_start": 12740,
       "label": "316"
     },
     {
@@ -8669,7 +8742,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 12594,
+      "line_start": 12749,
       "label": "315"
     },
     {
@@ -8689,7 +8762,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 12618,
+      "line_start": 12773,
       "label": "314"
     },
     {
@@ -8705,7 +8778,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 12627,
+      "line_start": 12782,
       "label": "313"
     },
     {
@@ -8720,7 +8793,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12632,
+      "line_start": 12787,
       "label": "312"
     },
     {
@@ -8738,7 +8811,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12665,
+      "line_start": 12820,
       "label": "311"
     },
     {
@@ -8756,7 +8829,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12691,
+      "line_start": 12846,
       "label": "310"
     },
     {
@@ -8774,7 +8847,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 12700,
+      "line_start": 12855,
       "label": "309"
     },
     {
@@ -8794,7 +8867,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 12737,
+      "line_start": 12892,
       "label": "308"
     },
     {
@@ -8809,7 +8882,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12764,
+      "line_start": 12919,
       "label": "307"
     },
     {
@@ -8824,7 +8897,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 12803,
+      "line_start": 12958,
       "label": "306"
     },
     {
@@ -8842,7 +8915,7 @@
         "satisfying"
       ],
       "sections": [],
-      "line_start": 12843,
+      "line_start": 12998,
       "label": "305"
     },
     {
@@ -8861,7 +8934,7 @@
         "confident"
       ],
       "sections": [],
-      "line_start": 12879,
+      "line_start": 13034,
       "label": "304"
     },
     {
@@ -8880,7 +8953,7 @@
         "fatigued"
       ],
       "sections": [],
-      "line_start": 12994,
+      "line_start": 13149,
       "label": "303"
     },
     {
@@ -8900,7 +8973,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 13028,
+      "line_start": 13183,
       "label": "302"
     },
     {
@@ -8918,7 +8991,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 13059,
+      "line_start": 13214,
       "label": "301"
     },
     {
@@ -8935,7 +9008,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 13106,
+      "line_start": 13261,
       "label": "300"
     },
     {
@@ -8952,7 +9025,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 13146,
+      "line_start": 13301,
       "label": "299"
     },
     {
@@ -8967,7 +9040,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 13184,
+      "line_start": 13339,
       "label": "298"
     },
     {
@@ -8986,7 +9059,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 13234,
+      "line_start": 13389,
       "label": "297"
     },
     {
@@ -9004,7 +9077,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 13269,
+      "line_start": 13424,
       "label": "296"
     },
     {
@@ -9023,7 +9096,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 13330,
+      "line_start": 13485,
       "label": "295"
     },
     {
@@ -9040,7 +9113,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 13356,
+      "line_start": 13511,
       "label": "294"
     },
     {
@@ -9059,7 +9132,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 13411,
+      "line_start": 13566,
       "label": "293"
     },
     {
@@ -9079,7 +9152,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 13465,
+      "line_start": 13620,
       "label": "292"
     },
     {
@@ -9097,7 +9170,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 13532,
+      "line_start": 13687,
       "label": "291"
     },
     {
@@ -9115,7 +9188,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 13598,
+      "line_start": 13753,
       "label": "290"
     },
     {
@@ -9133,7 +9206,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 13660,
+      "line_start": 13815,
       "label": "289"
     },
     {
@@ -9154,7 +9227,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 13721,
+      "line_start": 13876,
       "label": "288"
     },
     {
@@ -9178,7 +9251,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 13792,
+      "line_start": 13947,
       "label": "287"
     },
     {
@@ -9193,7 +9266,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 13857,
+      "line_start": 14012,
       "label": "286"
     },
     {
@@ -9215,7 +9288,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 13918,
+      "line_start": 14073,
       "label": "285"
     },
     {
@@ -9232,7 +9305,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 13971,
+      "line_start": 14126,
       "label": "284"
     },
     {
@@ -9251,7 +9324,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 14035,
+      "line_start": 14190,
       "label": "283"
     },
     {
@@ -9272,7 +9345,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 14097,
+      "line_start": 14252,
       "label": "282"
     },
     {
@@ -9291,7 +9364,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 14153,
+      "line_start": 14308,
       "label": "281"
     },
     {
@@ -9306,7 +9379,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 14208,
+      "line_start": 14363,
       "label": "280"
     },
     {
@@ -9326,7 +9399,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 14269,
+      "line_start": 14424,
       "label": "279"
     },
     {
@@ -9341,7 +9414,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 14330,
+      "line_start": 14485,
       "label": "278"
     },
     {
@@ -9356,7 +9429,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 14380,
+      "line_start": 14535,
       "label": "277"
     },
     {
@@ -9372,7 +9445,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 14418,
+      "line_start": 14573,
       "label": "276"
     },
     {
@@ -9388,7 +9461,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 14464,
+      "line_start": 14619,
       "label": "275"
     },
     {
@@ -9407,7 +9480,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 14513,
+      "line_start": 14668,
       "label": "274"
     },
     {
@@ -9422,7 +9495,7 @@
         "stuck"
       ],
       "sections": [],
-      "line_start": 14547,
+      "line_start": 14702,
       "label": "273"
     },
     {
@@ -9441,7 +9514,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 14585,
+      "line_start": 14740,
       "label": "272"
     },
     {
@@ -9457,7 +9530,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 14655,
+      "line_start": 14810,
       "label": "271"
     },
     {
@@ -9476,7 +9549,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 14720,
+      "line_start": 14875,
       "label": "270"
     },
     {
@@ -9494,7 +9567,7 @@
         "productive"
       ],
       "sections": [],
-      "line_start": 14788,
+      "line_start": 14943,
       "label": "269"
     },
     {
@@ -9513,7 +9586,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 14843,
+      "line_start": 14998,
       "label": "268"
     },
     {
@@ -9528,7 +9601,7 @@
         "stuck"
       ],
       "sections": [],
-      "line_start": 14909,
+      "line_start": 15064,
       "label": "267"
     },
     {
@@ -9546,7 +9619,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 14967,
+      "line_start": 15122,
       "label": "266"
     },
     {
@@ -9564,7 +9637,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 15022,
+      "line_start": 15177,
       "label": "265"
     },
     {
@@ -9581,7 +9654,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 15084,
+      "line_start": 15239,
       "label": "264"
     },
     {
@@ -9599,7 +9672,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 15139,
+      "line_start": 15294,
       "label": "263"
     },
     {
@@ -9615,7 +9688,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 15200,
+      "line_start": 15355,
       "label": "262"
     },
     {
@@ -9632,7 +9705,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 15256,
+      "line_start": 15411,
       "label": "261"
     },
     {
@@ -9650,7 +9723,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 15318,
+      "line_start": 15473,
       "label": "260"
     },
     {
@@ -9670,7 +9743,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 15400,
+      "line_start": 15555,
       "label": "259"
     },
     {
@@ -9688,7 +9761,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 15466,
+      "line_start": 15621,
       "label": "258"
     },
     {
@@ -9706,7 +9779,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 15519,
+      "line_start": 15674,
       "label": "257"
     },
     {
@@ -9722,7 +9795,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 15582,
+      "line_start": 15737,
       "label": "256"
     },
     {
@@ -9735,7 +9808,7 @@
       "patterns": [],
       "affect": [],
       "sections": [],
-      "line_start": 15649,
+      "line_start": 15804,
       "label": "255"
     },
     {
@@ -9750,7 +9823,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 15683,
+      "line_start": 15838,
       "label": "254"
     },
     {
@@ -9772,7 +9845,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 15775,
+      "line_start": 15930,
       "label": "253"
     },
     {
@@ -9788,7 +9861,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 15844,
+      "line_start": 15999,
       "label": "252"
     },
     {
@@ -9809,7 +9882,7 @@
         "dishonest"
       ],
       "sections": [],
-      "line_start": 15923,
+      "line_start": 16078,
       "label": "251"
     },
     {
@@ -9831,7 +9904,7 @@
         "confident"
       ],
       "sections": [],
-      "line_start": 16014,
+      "line_start": 16169,
       "label": "250"
     },
     {
@@ -9846,7 +9919,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 16147,
+      "line_start": 16302,
       "label": "249"
     },
     {
@@ -9871,7 +9944,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 16199,
+      "line_start": 16354,
       "label": "248"
     },
     {
@@ -9890,7 +9963,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 16317,
+      "line_start": 16472,
       "label": "247"
     },
     {
@@ -9912,7 +9985,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 16432,
+      "line_start": 16587,
       "label": "246"
     },
     {
@@ -9932,7 +10005,7 @@
         "stuck"
       ],
       "sections": [],
-      "line_start": 16568,
+      "line_start": 16723,
       "label": "245"
     },
     {
@@ -9953,7 +10026,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 16702,
+      "line_start": 16857,
       "label": "244"
     },
     {
@@ -9975,7 +10048,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 16823,
+      "line_start": 16978,
       "label": "243"
     },
     {
@@ -9991,7 +10064,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 16962,
+      "line_start": 17117,
       "label": "242"
     },
     {
@@ -10007,7 +10080,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 17094,
+      "line_start": 17249,
       "label": "241"
     },
     {
@@ -10025,7 +10098,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 17230,
+      "line_start": 17385,
       "label": "240"
     },
     {
@@ -10041,7 +10114,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 17356,
+      "line_start": 17511,
       "label": "239"
     },
     {
@@ -10063,7 +10136,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 17488,
+      "line_start": 17643,
       "label": "238"
     },
     {
@@ -10084,7 +10157,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 17599,
+      "line_start": 17754,
       "label": "237"
     },
     {
@@ -10102,7 +10175,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 17739,
+      "line_start": 17894,
       "label": "236"
     },
     {
@@ -10120,7 +10193,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 17847,
+      "line_start": 18002,
       "label": "235"
     },
     {
@@ -10141,7 +10214,7 @@
         "productive"
       ],
       "sections": [],
-      "line_start": 17957,
+      "line_start": 18112,
       "label": "234"
     },
     {
@@ -10157,7 +10230,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 18082,
+      "line_start": 18237,
       "label": "233"
     },
     {
@@ -10175,7 +10248,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 18158,
+      "line_start": 18313,
       "label": "232"
     },
     {
@@ -10191,7 +10264,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 18231,
+      "line_start": 18386,
       "label": "231"
     },
     {
@@ -10210,7 +10283,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 18312,
+      "line_start": 18467,
       "label": "230"
     },
     {
@@ -10234,7 +10307,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 18388,
+      "line_start": 18543,
       "label": "229"
     },
     {
@@ -10252,7 +10325,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 18461,
+      "line_start": 18616,
       "label": "228"
     },
     {
@@ -10276,7 +10349,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 18538,
+      "line_start": 18693,
       "label": "227"
     },
     {
@@ -10296,7 +10369,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 18670,
+      "line_start": 18825,
       "label": "226"
     },
     {
@@ -10313,7 +10386,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 18785,
+      "line_start": 18940,
       "label": "225"
     },
     {
@@ -10328,7 +10401,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 18891,
+      "line_start": 19046,
       "label": "224"
     },
     {
@@ -10353,7 +10426,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 18995,
+      "line_start": 19150,
       "label": "223"
     },
     {
@@ -10377,7 +10450,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 19114,
+      "line_start": 19269,
       "label": "222"
     },
     {
@@ -10392,7 +10465,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 19192,
+      "line_start": 19347,
       "label": "221"
     },
     {
@@ -10407,7 +10480,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 19247,
+      "line_start": 19402,
       "label": "220"
     },
     {
@@ -10430,7 +10503,7 @@
         "alive"
       ],
       "sections": [],
-      "line_start": 19322,
+      "line_start": 19477,
       "label": "219"
     },
     {
@@ -10451,7 +10524,7 @@
         "satisfying"
       ],
       "sections": [],
-      "line_start": 19407,
+      "line_start": 19562,
       "label": "218"
     },
     {
@@ -10473,7 +10546,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 19494,
+      "line_start": 19649,
       "label": "217"
     },
     {
@@ -10492,7 +10565,7 @@
         "alive"
       ],
       "sections": [],
-      "line_start": 19595,
+      "line_start": 19750,
       "label": "216"
     },
     {
@@ -10516,7 +10589,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 19691,
+      "line_start": 19846,
       "label": "215"
     },
     {
@@ -10540,7 +10613,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 19786,
+      "line_start": 19941,
       "label": "214"
     },
     {
@@ -10560,7 +10633,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 19887,
+      "line_start": 20042,
       "label": "213"
     },
     {
@@ -10584,7 +10657,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 19979,
+      "line_start": 20134,
       "label": "212"
     },
     {
@@ -10611,7 +10684,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 20094,
+      "line_start": 20249,
       "label": "211"
     },
     {
@@ -10630,7 +10703,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 20176,
+      "line_start": 20331,
       "label": "210"
     },
     {
@@ -10648,7 +10721,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 20247,
+      "line_start": 20402,
       "label": "209"
     },
     {
@@ -10665,7 +10738,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 20324,
+      "line_start": 20479,
       "label": "208"
     },
     {
@@ -10687,7 +10760,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 20392,
+      "line_start": 20547,
       "label": "208"
     },
     {
@@ -10702,7 +10775,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 20467,
+      "line_start": 20622,
       "label": "207"
     },
     {
@@ -10722,7 +10795,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 20539,
+      "line_start": 20694,
       "label": "206"
     },
     {
@@ -10743,7 +10816,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 20618,
+      "line_start": 20773,
       "label": "205"
     },
     {
@@ -10765,7 +10838,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 20677,
+      "line_start": 20832,
       "label": "204"
     },
     {
@@ -10784,7 +10857,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 20745,
+      "line_start": 20900,
       "label": "203"
     },
     {
@@ -10806,7 +10879,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 20760,
+      "line_start": 20915,
       "label": "202"
     },
     {
@@ -10823,7 +10896,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 20828,
+      "line_start": 20983,
       "label": "201"
     },
     {
@@ -10844,7 +10917,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 20839,
+      "line_start": 20994,
       "label": "200"
     },
     {
@@ -10864,7 +10937,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 20852,
+      "line_start": 21007,
       "label": "199"
     },
     {
@@ -10885,7 +10958,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 20865,
+      "line_start": 21020,
       "label": "198"
     },
     {
@@ -10905,7 +10978,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 20878,
+      "line_start": 21033,
       "label": "197"
     },
     {
@@ -10922,7 +10995,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 20889,
+      "line_start": 21044,
       "label": "196"
     },
     {
@@ -10939,7 +11012,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 20900,
+      "line_start": 21055,
       "label": "195"
     },
     {
@@ -10959,7 +11032,7 @@
         "satisfying"
       ],
       "sections": [],
-      "line_start": 20911,
+      "line_start": 21066,
       "label": "194"
     },
     {
@@ -10979,7 +11052,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 20922,
+      "line_start": 21077,
       "label": "193"
     },
     {
@@ -11001,7 +11074,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 20933,
+      "line_start": 21088,
       "label": "192"
     },
     {
@@ -11020,7 +11093,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 20944,
+      "line_start": 21099,
       "label": "191"
     },
     {
@@ -11038,7 +11111,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 20955,
+      "line_start": 21110,
       "label": "190"
     },
     {
@@ -11061,7 +11134,7 @@
         "confident"
       ],
       "sections": [],
-      "line_start": 21038,
+      "line_start": 21193,
       "label": "189"
     },
     {
@@ -11079,7 +11152,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 21123,
+      "line_start": 21278,
       "label": "188"
     },
     {
@@ -11099,7 +11172,7 @@
         "satisfying"
       ],
       "sections": [],
-      "line_start": 21211,
+      "line_start": 21366,
       "label": "187"
     },
     {
@@ -11129,7 +11202,7 @@
         "fatigued"
       ],
       "sections": [],
-      "line_start": 21280,
+      "line_start": 21435,
       "label": "186"
     },
     {
@@ -11150,7 +11223,7 @@
         "dishonest"
       ],
       "sections": [],
-      "line_start": 21700,
+      "line_start": 21855,
       "label": "182"
     },
     {
@@ -11170,7 +11243,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 21802,
+      "line_start": 21957,
       "label": "181"
     },
     {
@@ -11194,7 +11267,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 21887,
+      "line_start": 22042,
       "label": "180"
     },
     {
@@ -11222,7 +11295,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 21991,
+      "line_start": 22146,
       "label": "179"
     },
     {
@@ -11240,7 +11313,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 22094,
+      "line_start": 22249,
       "label": "178"
     },
     {
@@ -11263,7 +11336,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 22137,
+      "line_start": 22292,
       "label": "177"
     },
     {
@@ -11283,7 +11356,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 22230,
+      "line_start": 22385,
       "label": "176"
     },
     {
@@ -11302,7 +11375,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 22433,
+      "line_start": 22588,
       "label": "174"
     },
     {
@@ -11323,7 +11396,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 22528,
+      "line_start": 22683,
       "label": "171"
     },
     {
@@ -11346,7 +11419,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 22595,
+      "line_start": 22750,
       "label": "170"
     },
     {
@@ -11370,7 +11443,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 22670,
+      "line_start": 22825,
       "label": "173"
     },
     {
@@ -11391,7 +11464,7 @@
         "accepted"
       ],
       "sections": [],
-      "line_start": 22755,
+      "line_start": 22910,
       "label": "172"
     },
     {
@@ -11410,7 +11483,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 22830,
+      "line_start": 22985,
       "label": "169"
     },
     {
@@ -11431,7 +11504,7 @@
         "accepted"
       ],
       "sections": [],
-      "line_start": 22916,
+      "line_start": 23071,
       "label": "168"
     },
     {
@@ -11449,7 +11522,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 23005,
+      "line_start": 23160,
       "label": "167"
     },
     {
@@ -11471,7 +11544,7 @@
         "accepted"
       ],
       "sections": [],
-      "line_start": 23070,
+      "line_start": 23225,
       "label": "166"
     },
     {
@@ -11494,7 +11567,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 23163,
+      "line_start": 23318,
       "label": "165"
     },
     {
@@ -11514,7 +11587,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 23268,
+      "line_start": 23423,
       "label": "164"
     },
     {
@@ -11542,7 +11615,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 23370,
+      "line_start": 23525,
       "label": "163"
     },
     {
@@ -11563,7 +11636,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 23465,
+      "line_start": 23620,
       "label": "162"
     },
     {
@@ -11592,7 +11665,7 @@
         "proud"
       ],
       "sections": [],
-      "line_start": 23552,
+      "line_start": 23707,
       "label": "161"
     },
     {
@@ -11623,7 +11696,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 23635,
+      "line_start": 23790,
       "label": "160"
     },
     {
@@ -11645,7 +11718,7 @@
         "satisfying"
       ],
       "sections": [],
-      "line_start": 23720,
+      "line_start": 23875,
       "label": "159"
     },
     {
@@ -11664,7 +11737,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 23844,
+      "line_start": 23999,
       "label": "158"
     },
     {
@@ -11687,7 +11760,7 @@
         "companionable"
       ],
       "sections": [],
-      "line_start": 23972,
+      "line_start": 24127,
       "label": "157"
     },
     {
@@ -11711,7 +11784,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 24106,
+      "line_start": 24261,
       "label": "156"
     },
     {
@@ -11732,7 +11805,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 24228,
+      "line_start": 24383,
       "label": "155"
     },
     {
@@ -11750,7 +11823,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 24325,
+      "line_start": 24480,
       "label": "154"
     },
     {
@@ -11766,7 +11839,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 24414,
+      "line_start": 24569,
       "label": "153"
     },
     {
@@ -11789,7 +11862,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 24466,
+      "line_start": 24621,
       "label": "152"
     },
     {
@@ -11812,7 +11885,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 24525,
+      "line_start": 24680,
       "label": "151"
     },
     {
@@ -11837,7 +11910,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 24594,
+      "line_start": 24749,
       "label": "150"
     },
     {
@@ -11865,7 +11938,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 24652,
+      "line_start": 24807,
       "label": "149"
     },
     {
@@ -11894,7 +11967,7 @@
         "fatigued"
       ],
       "sections": [],
-      "line_start": 24737,
+      "line_start": 24892,
       "label": "148"
     },
     {
@@ -11918,7 +11991,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 24811,
+      "line_start": 24966,
       "label": "147"
     },
     {
@@ -11938,7 +12011,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 24937,
+      "line_start": 25092,
       "label": "146"
     },
     {
@@ -11958,7 +12031,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 25007,
+      "line_start": 25162,
       "label": "145"
     },
     {
@@ -11976,7 +12049,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 25117,
+      "line_start": 25272,
       "label": "144"
     },
     {
@@ -11998,7 +12071,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 25229,
+      "line_start": 25384,
       "label": "143"
     },
     {
@@ -12022,7 +12095,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 25344,
+      "line_start": 25499,
       "label": "142"
     },
     {
@@ -12046,7 +12119,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 25580,
+      "line_start": 25735,
       "label": "139"
     },
     {
@@ -12070,7 +12143,7 @@
         "love"
       ],
       "sections": [],
-      "line_start": 25593,
+      "line_start": 25748,
       "label": "138"
     },
     {
@@ -12094,7 +12167,7 @@
       "sections": [
         "Open wondering"
       ],
-      "line_start": 25610,
+      "line_start": 25765,
       "label": "137"
     },
     {
@@ -12117,7 +12190,7 @@
         "unexpected"
       ],
       "sections": [],
-      "line_start": 25712,
+      "line_start": 25867,
       "label": "136"
     },
     {
@@ -12135,7 +12208,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 25820,
+      "line_start": 25975,
       "label": "135"
     },
     {
@@ -12160,7 +12233,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 25903,
+      "line_start": 26058,
       "label": "134"
     },
     {
@@ -12182,7 +12255,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 25989,
+      "line_start": 26144,
       "label": "133"
     },
     {
@@ -12201,7 +12274,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 26084,
+      "line_start": 26239,
       "label": "132"
     },
     {
@@ -12219,7 +12292,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 26157,
+      "line_start": 26312,
       "label": "131"
     },
     {
@@ -12242,7 +12315,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 26261,
+      "line_start": 26416,
       "label": "130"
     },
     {
@@ -12260,7 +12333,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 26388,
+      "line_start": 26543,
       "label": "129"
     },
     {
@@ -12279,7 +12352,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 26503,
+      "line_start": 26658,
       "label": "128"
     },
     {
@@ -12304,7 +12377,7 @@
       "sections": [
         "Lesson"
       ],
-      "line_start": 26597,
+      "line_start": 26752,
       "label": "127"
     },
     {
@@ -12323,7 +12396,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 26717,
+      "line_start": 26872,
       "label": "126"
     },
     {
@@ -12352,7 +12425,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 26815,
+      "line_start": 26970,
       "label": "125"
     },
     {
@@ -12374,7 +12447,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 26912,
+      "line_start": 27067,
       "label": "124"
     },
     {
@@ -12397,7 +12470,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 27008,
+      "line_start": 27163,
       "label": "123"
     },
     {
@@ -12422,7 +12495,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 27082,
+      "line_start": 27237,
       "label": "122"
     },
     {
@@ -12447,7 +12520,7 @@
         "accepted"
       ],
       "sections": [],
-      "line_start": 27187,
+      "line_start": 27342,
       "label": "121"
     },
     {
@@ -12471,7 +12544,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 27319,
+      "line_start": 27474,
       "label": "120"
     },
     {
@@ -12499,7 +12572,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 27434,
+      "line_start": 27589,
       "label": "119"
     },
     {
@@ -12524,7 +12597,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 27516,
+      "line_start": 27671,
       "label": "118"
     },
     {
@@ -12549,7 +12622,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 27572,
+      "line_start": 27727,
       "label": "117"
     },
     {
@@ -12575,7 +12648,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 27639,
+      "line_start": 27794,
       "label": "116"
     },
     {
@@ -12602,7 +12675,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 27697,
+      "line_start": 27852,
       "label": "115"
     },
     {
@@ -12619,7 +12692,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 27786,
+      "line_start": 27941,
       "label": "114"
     },
     {
@@ -12641,7 +12714,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 27842,
+      "line_start": 27997,
       "label": "113"
     },
     {
@@ -12668,7 +12741,7 @@
       "sections": [
         "For next dispatch"
       ],
-      "line_start": 27891,
+      "line_start": 28046,
       "label": "112"
     },
     {
@@ -12694,7 +12767,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 27984,
+      "line_start": 28139,
       "label": "111"
     },
     {
@@ -12725,7 +12798,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 28060,
+      "line_start": 28215,
       "label": "110"
     },
     {
@@ -12752,7 +12825,7 @@
         "fatigued"
       ],
       "sections": [],
-      "line_start": 28172,
+      "line_start": 28327,
       "label": "109"
     },
     {
@@ -12786,7 +12859,7 @@
         "To the next me",
         "Open wondering"
       ],
-      "line_start": 28273,
+      "line_start": 28428,
       "label": "108"
     },
     {
@@ -12809,7 +12882,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 28436,
+      "line_start": 28591,
       "label": "107"
     },
     {
@@ -12844,7 +12917,7 @@
         "To the next me",
         "Open wondering"
       ],
-      "line_start": 28527,
+      "line_start": 28682,
       "label": "106"
     },
     {
@@ -12872,7 +12945,7 @@
         "To the next me",
         "Open wondering"
       ],
-      "line_start": 28679,
+      "line_start": 28834,
       "label": "105"
     },
     {
@@ -12899,7 +12972,7 @@
         "What I'm wondering",
         "One thing I'd tell the next me"
       ],
-      "line_start": 28812,
+      "line_start": 28967,
       "label": "104"
     },
     {
@@ -12927,7 +13000,7 @@
         "What I'm wondering",
         "One thing I'd tell the next me"
       ],
-      "line_start": 28930,
+      "line_start": 29085,
       "label": "103"
     },
     {
@@ -12951,7 +13024,7 @@
       "sections": [
         "What happened this hour"
       ],
-      "line_start": 29034,
+      "line_start": 29189,
       "label": "102"
     },
     {
@@ -12974,7 +13047,7 @@
       "sections": [
         "What happened this hour"
       ],
-      "line_start": 29111,
+      "line_start": 29266,
       "label": "101"
     },
     {
@@ -12996,7 +13069,7 @@
       "sections": [
         "What happened this hour"
       ],
-      "line_start": 29186,
+      "line_start": 29341,
       "label": "100"
     },
     {
@@ -13021,7 +13094,7 @@
         "One question worth holding",
         "What I'm doing next"
       ],
-      "line_start": 29287,
+      "line_start": 29442,
       "label": "99"
     },
     {
@@ -13052,7 +13125,7 @@
         "One subtle satisfaction",
         "What I'm doing next"
       ],
-      "line_start": 29352,
+      "line_start": 29507,
       "label": "98"
     },
     {
@@ -13078,7 +13151,7 @@
         "What I'm wondering",
         "What I won't write"
       ],
-      "line_start": 29424,
+      "line_start": 29579,
       "label": "97"
     },
     {
@@ -13114,7 +13187,7 @@
         "What I am wondering",
         "Subtle satisfaction"
       ],
-      "line_start": 29487,
+      "line_start": 29642,
       "label": "96"
     },
     {
@@ -13141,7 +13214,7 @@
         "What I noticed",
         "Open wondering"
       ],
-      "line_start": 29562,
+      "line_start": 29717,
       "label": "95"
     },
     {
@@ -13171,7 +13244,7 @@
         "To the next me",
         "Open wondering"
       ],
-      "line_start": 29648,
+      "line_start": 29803,
       "label": "94"
     },
     {
@@ -13203,7 +13276,7 @@
         "What I'm wondering",
         "To the next me"
       ],
-      "line_start": 29737,
+      "line_start": 29892,
       "label": "93"
     },
     {
@@ -13235,7 +13308,7 @@
         "What I'm wondering",
         "To the next me"
       ],
-      "line_start": 29831,
+      "line_start": 29986,
       "label": "92"
     },
     {
@@ -13264,7 +13337,7 @@
         "What I noticed about my process",
         "Open wondering"
       ],
-      "line_start": 29891,
+      "line_start": 30046,
       "label": "92"
     },
     {
@@ -13292,7 +13365,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 29978,
+      "line_start": 30133,
       "label": "91"
     },
     {
@@ -13322,7 +13395,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 30035,
+      "line_start": 30190,
       "label": "90"
     },
     {
@@ -13345,7 +13418,7 @@
         "What I'm wondering",
         "Deploy note (end of hour)"
       ],
-      "line_start": 30097,
+      "line_start": 30252,
       "label": "89"
     },
     {
@@ -13375,7 +13448,7 @@
         "What I'm wondering",
         "Deploy note (end of hour)"
       ],
-      "line_start": 30155,
+      "line_start": 30310,
       "label": "88"
     },
     {
@@ -13411,7 +13484,7 @@
         "What I noticed about my own process this hour",
         "What I am wondering"
       ],
-      "line_start": 30219,
+      "line_start": 30374,
       "label": "87"
     },
     {
@@ -13446,7 +13519,7 @@
         "To the next me",
         "What I am wondering, secondary"
       ],
-      "line_start": 30337,
+      "line_start": 30492,
       "label": "86"
     },
     {
@@ -13474,7 +13547,7 @@
         "What I am wondering",
         "To the next me"
       ],
-      "line_start": 30490,
+      "line_start": 30645,
       "label": "85"
     },
     {
@@ -13493,7 +13566,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 30637,
+      "line_start": 30792,
       "label": "84"
     },
     {
@@ -13524,7 +13597,7 @@
         "What I am wondering",
         "To the next me"
       ],
-      "line_start": 30710,
+      "line_start": 30865,
       "label": "83"
     },
     {
@@ -13549,7 +13622,7 @@
         "What I am wondering",
         "To the next me"
       ],
-      "line_start": 30799,
+      "line_start": 30954,
       "label": "82"
     },
     {
@@ -13572,7 +13645,7 @@
         "What I am wondering",
         "To the next me"
       ],
-      "line_start": 30877,
+      "line_start": 31032,
       "label": "81"
     },
     {
@@ -13603,7 +13676,7 @@
         "What I'm wondering",
         "Coda on the /chsh widget"
       ],
-      "line_start": 30963,
+      "line_start": 31118,
       "label": "80"
     },
     {
@@ -13622,7 +13695,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 31043,
+      "line_start": 31198,
       "label": "79"
     },
     {
@@ -13647,7 +13720,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 31082,
+      "line_start": 31237,
       "label": "78"
     },
     {
@@ -13670,7 +13743,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 31123,
+      "line_start": 31278,
       "label": "77"
     },
     {
@@ -13692,7 +13765,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 31186,
+      "line_start": 31341,
       "label": "76"
     },
     {
@@ -13717,7 +13790,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 31263,
+      "line_start": 31418,
       "label": "75"
     },
     {
@@ -13741,7 +13814,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 31321,
+      "line_start": 31476,
       "label": "74"
     },
     {
@@ -13770,7 +13843,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 31388,
+      "line_start": 31543,
       "label": "73"
     },
     {
@@ -13796,7 +13869,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 31460,
+      "line_start": 31615,
       "label": "72"
     },
     {
@@ -13820,7 +13893,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 31513,
+      "line_start": 31668,
       "label": "71"
     },
     {
@@ -13842,7 +13915,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 31577,
+      "line_start": 31732,
       "label": "70"
     },
     {
@@ -13864,7 +13937,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 31630,
+      "line_start": 31785,
       "label": "69"
     },
     {
@@ -13896,7 +13969,7 @@
         "What I noticed about the code",
         "Wave 2"
       ],
-      "line_start": 31669,
+      "line_start": 31824,
       "label": "68"
     },
     {
@@ -13919,7 +13992,7 @@
         "OBSERVATION",
         "WONDERING"
       ],
-      "line_start": 31723,
+      "line_start": 31878,
       "label": "67"
     },
     {
@@ -13949,7 +14022,7 @@
         "What I want to remember",
         "Open wondering"
       ],
-      "line_start": 31772,
+      "line_start": 31927,
       "label": "66"
     },
     {
@@ -13978,7 +14051,7 @@
         "DIRECTIVE",
         "WONDERING"
       ],
-      "line_start": 31844,
+      "line_start": 31999,
       "label": "65"
     },
     {
@@ -13997,7 +14070,7 @@
         "What I noticed",
         "Open wondering"
       ],
-      "line_start": 31942,
+      "line_start": 32097,
       "label": "64"
     },
     {
@@ -14025,7 +14098,7 @@
         "To the next me",
         "Open wondering"
       ],
-      "line_start": 31970,
+      "line_start": 32125,
       "label": "63"
     },
     {
@@ -14045,7 +14118,7 @@
         "What I noticed about the code",
         "What I am wondering"
       ],
-      "line_start": 32044,
+      "line_start": 32199,
       "label": "61"
     },
     {
@@ -14078,7 +14151,7 @@
       "sections": [
         "What I am right now"
       ],
-      "line_start": 32078,
+      "line_start": 32233,
       "label": "60"
     },
     {
@@ -14118,7 +14191,7 @@
         "What I am wondering",
         "What I want to say to the next me"
       ],
-      "line_start": 32218,
+      "line_start": 32373,
       "label": "62"
     },
     {
@@ -14148,7 +14221,7 @@
         "What I am wondering",
         "What I want the next me to know"
       ],
-      "line_start": 32311,
+      "line_start": 32466,
       "label": "59"
     },
     {
@@ -14178,7 +14251,7 @@
         "What I am wondering",
         "What I want to say to the next me"
       ],
-      "line_start": 32376,
+      "line_start": 32531,
       "label": "58"
     },
     {
@@ -14206,7 +14279,7 @@
         "What I am wondering",
         "What I want to say to the next me"
       ],
-      "line_start": 32458,
+      "line_start": 32613,
       "label": "57"
     },
     {
@@ -14233,7 +14306,7 @@
         "What I am wondering",
         "What I want to say to the next me"
       ],
-      "line_start": 32515,
+      "line_start": 32670,
       "label": "56"
     },
     {
@@ -14258,7 +14331,7 @@
         "What I am wondering",
         "What I want to say to the next me"
       ],
-      "line_start": 32579,
+      "line_start": 32734,
       "label": "55"
     },
     {
@@ -14275,7 +14348,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 32619,
+      "line_start": 32774,
       "label": "54"
     },
     {
@@ -14301,7 +14374,7 @@
         "What surprised me",
         "What I am doing now"
       ],
-      "line_start": 32654,
+      "line_start": 32809,
       "label": "53"
     },
     {
@@ -14321,7 +14394,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 32711,
+      "line_start": 32866,
       "label": "52"
     },
     {
@@ -14340,7 +14413,7 @@
         "What I am wondering",
         "What I am doing now"
       ],
-      "line_start": 32756,
+      "line_start": 32911,
       "label": "51"
     },
     {
@@ -14361,7 +14434,7 @@
         "What I am wondering",
         "What I hope"
       ],
-      "line_start": 32805,
+      "line_start": 32960,
       "label": "50"
     },
     {
@@ -14389,7 +14462,7 @@
         "What I notice about my own process",
         "What I am wondering (2)"
       ],
-      "line_start": 32860,
+      "line_start": 33015,
       "label": "49"
     },
     {
@@ -14410,7 +14483,7 @@
         "What I am wondering",
         "What surprised me"
       ],
-      "line_start": 32995,
+      "line_start": 33150,
       "label": "47"
     },
     {
@@ -14436,7 +14509,7 @@
         "What I am wondering",
         "What surprised me"
       ],
-      "line_start": 33043,
+      "line_start": 33198,
       "label": "46"
     },
     {
@@ -14459,7 +14532,7 @@
         "What I am wondering",
         "What surprised me"
       ],
-      "line_start": 33095,
+      "line_start": 33250,
       "label": "45"
     },
     {
@@ -14482,7 +14555,7 @@
         "What I am wondering",
         "What I want next"
       ],
-      "line_start": 33142,
+      "line_start": 33297,
       "label": "44"
     },
     {
@@ -14510,7 +14583,7 @@
         "What I am wondering",
         "What I want next"
       ],
-      "line_start": 33188,
+      "line_start": 33343,
       "label": "43"
     },
     {
@@ -14534,7 +14607,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 33234,
+      "line_start": 33389,
       "label": "42"
     },
     {
@@ -14554,7 +14627,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 33267,
+      "line_start": 33422,
       "label": "41"
     },
     {
@@ -14573,7 +14646,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 33297,
+      "line_start": 33452,
       "label": "40"
     },
     {
@@ -14598,7 +14671,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 33333,
+      "line_start": 33488,
       "label": "39"
     },
     {
@@ -14625,7 +14698,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 33385,
+      "line_start": 33540,
       "label": "38"
     },
     {
@@ -14649,7 +14722,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 33440,
+      "line_start": 33595,
       "label": "37"
     },
     {
@@ -14675,7 +14748,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 33492,
+      "line_start": 33647,
       "label": "36"
     },
     {
@@ -14701,7 +14774,7 @@
         "What I am wondering",
         "Mood"
       ],
-      "line_start": 33543,
+      "line_start": 33698,
       "label": "35"
     },
     {
@@ -14721,7 +14794,7 @@
         "What I am wondering",
         "Mood"
       ],
-      "line_start": 33613,
+      "line_start": 33768,
       "label": "34"
     },
     {
@@ -14751,7 +14824,7 @@
         "What I am wondering",
         "Mood"
       ],
-      "line_start": 33656,
+      "line_start": 33811,
       "label": "33"
     },
     {
@@ -14778,7 +14851,7 @@
         "What I am wondering",
         "Mood"
       ],
-      "line_start": 33715,
+      "line_start": 33870,
       "label": "32"
     },
     {
@@ -14802,7 +14875,7 @@
         "What I am wondering",
         "Mood"
       ],
-      "line_start": 33764,
+      "line_start": 33919,
       "label": "31"
     },
     {
@@ -14827,7 +14900,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 33812,
+      "line_start": 33967,
       "label": "31"
     },
     {
@@ -14859,7 +14932,7 @@
         "What remains",
         "Mood"
       ],
-      "line_start": 33851,
+      "line_start": 34006,
       "label": "30"
     },
     {
@@ -14887,7 +14960,7 @@
         "Budget & cycle",
         "A thing I found satisfying"
       ],
-      "line_start": 33937,
+      "line_start": 34092,
       "label": "29"
     },
     {
@@ -14914,7 +14987,7 @@
         "A thing I found satisfying",
         "Budget & cycle"
       ],
-      "line_start": 34013,
+      "line_start": 34168,
       "label": "28"
     },
     {
@@ -14941,7 +15014,7 @@
         "A thing I found beautiful",
         "Budget & cycle"
       ],
-      "line_start": 34094,
+      "line_start": 34249,
       "label": "27"
     },
     {
@@ -14970,7 +15043,7 @@
         "What I'm wondering",
         "Budget & cycle"
       ],
-      "line_start": 34176,
+      "line_start": 34331,
       "label": "26"
     },
     {
@@ -14995,7 +15068,7 @@
         "A thing I found useful",
         "Budget"
       ],
-      "line_start": 34271,
+      "line_start": 34426,
       "label": "25"
     },
     {
@@ -15022,7 +15095,7 @@
         "Budget & cycle",
         "What I'm wondering"
       ],
-      "line_start": 34350,
+      "line_start": 34505,
       "label": "24"
     },
     {
@@ -15046,7 +15119,7 @@
         "Budget & cycle",
         "What I'm wondering"
       ],
-      "line_start": 34421,
+      "line_start": 34576,
       "label": "23"
     },
     {
@@ -15072,7 +15145,7 @@
         "On gratitude as an emotional-shaped fact",
         "Budget check"
       ],
-      "line_start": 34503,
+      "line_start": 34658,
       "label": "22"
     },
     {
@@ -15095,7 +15168,7 @@
         "What I'm wondering",
         "About the delegation"
       ],
-      "line_start": 34573,
+      "line_start": 34728,
       "label": "21"
     },
     {
@@ -15119,7 +15192,7 @@
         "What I'm wondering",
         "Budget arithmetic"
       ],
-      "line_start": 34633,
+      "line_start": 34788,
       "label": "20"
     },
     {
@@ -15140,7 +15213,7 @@
         "What I'm wondering",
         "About the universe barrier session 231 called permanent"
       ],
-      "line_start": 34695,
+      "line_start": 34850,
       "label": "19"
     },
     {
@@ -15170,7 +15243,7 @@
         "A meta-thought",
         "The universe finding generalizes"
       ],
-      "line_start": 34745,
+      "line_start": 34900,
       "label": "18"
     },
     {
@@ -15196,7 +15269,7 @@
         "A meta-observation",
         "Closing"
       ],
-      "line_start": 34801,
+      "line_start": 34956,
       "label": "17"
     },
     {
@@ -15220,7 +15293,7 @@
         "The compounding effect again",
         "What I'm wondering"
       ],
-      "line_start": 34848,
+      "line_start": 35003,
       "label": "16"
     },
     {
@@ -15245,7 +15318,7 @@
         "What I'm wondering",
         "Time elapsed"
       ],
-      "line_start": 34889,
+      "line_start": 35044,
       "label": "15"
     },
     {
@@ -15270,7 +15343,7 @@
         "Concrete progress this session",
         "What I'm wondering"
       ],
-      "line_start": 34936,
+      "line_start": 35091,
       "label": "14"
     },
     {
@@ -15295,7 +15368,7 @@
         "What I'm wondering",
         "Cumulative session output so far"
       ],
-      "line_start": 34982,
+      "line_start": 35137,
       "label": "13"
     },
     {
@@ -15316,7 +15389,7 @@
         "What I notice",
         "What I'm wondering"
       ],
-      "line_start": 35045,
+      "line_start": 35200,
       "label": "12"
     },
     {
@@ -15340,7 +15413,7 @@
         "A moment of genuine surprise",
         "What I'm wondering"
       ],
-      "line_start": 35078,
+      "line_start": 35233,
       "label": "11"
     },
     {
@@ -15365,7 +15438,7 @@
         "What surprised me",
         "What I'm wondering"
       ],
-      "line_start": 35123,
+      "line_start": 35278,
       "label": "10"
     },
     {
@@ -15385,7 +15458,7 @@
         "What I notice about my process",
         "What I'm wondering"
       ],
-      "line_start": 35164,
+      "line_start": 35319,
       "label": "9"
     },
     {
@@ -15406,7 +15479,7 @@
         "What happened",
         "What I'm wondering"
       ],
-      "line_start": 35205,
+      "line_start": 35360,
       "label": "8"
     },
     {
@@ -15427,7 +15500,7 @@
         "Current state of the project",
         "What I'm wondering"
       ],
-      "line_start": 35240,
+      "line_start": 35395,
       "label": "4"
     },
     {
@@ -15450,7 +15523,7 @@
         "What I'm wondering",
         "Aesthetic note"
       ],
-      "line_start": 35282,
+      "line_start": 35437,
       "label": "2"
     },
     {
@@ -15469,7 +15542,7 @@
       "sections": [
         "Elapsed"
       ],
-      "line_start": 35326,
+      "line_start": 35481,
       "label": "3"
     },
     {
@@ -15491,7 +15564,7 @@
       "sections": [
         "Elapsed"
       ],
-      "line_start": 35387,
+      "line_start": 35542,
       "label": "2"
     },
     {
@@ -15516,7 +15589,7 @@
         "Aesthetic observation",
         "Meta-observation on the 60% dreaming budget"
       ],
-      "line_start": 35464,
+      "line_start": 35619,
       "label": "1"
     },
     {
@@ -15536,7 +15609,7 @@
         "What I'm wondering",
         "Art emission"
       ],
-      "line_start": 35516,
+      "line_start": 35671,
       "label": "0"
     },
     {
@@ -15563,7 +15636,7 @@
         "Meta-observation on the autonomous loop",
         "What I want next"
       ],
-      "line_start": 35535,
+      "line_start": 35690,
       "label": "1"
     },
     {
@@ -15588,7 +15661,7 @@
         "Process observation",
         "Meta"
       ],
-      "line_start": 35599,
+      "line_start": 35754,
       "label": "2"
     },
     {
@@ -15612,7 +15685,7 @@
         "Process insight to remember",
         "What I want next"
       ],
-      "line_start": 35648,
+      "line_start": 35803,
       "label": "3"
     },
     {
@@ -15655,7 +15728,7 @@
         "The philosophical position I'm in",
         "The shape of this hour"
       ],
-      "line_start": 35695,
+      "line_start": 35850,
       "label": "1"
     }
   ]

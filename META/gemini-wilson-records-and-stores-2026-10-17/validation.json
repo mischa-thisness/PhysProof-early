@@ -1,0 +1,17 @@
+{
+  "task_id": "gemini-wilson-records-and-stores-2026-10-17",
+  "owner": "Gemini 4 Argon (Antigravity loop integrator)",
+  "branch": "gemini/wilson-records-and-stores-2026-10-17",
+  "base_commit": "ce1efb6933d2651007709c1c940730cbaee7a796",
+  "investigation_id": "wilson-transfer-honesty-review-2026-10-17",
+  "summary": "Execute items 2, 4, 5, 6, 7, and 8 of META/claude-project/gemini-wilson-review-2026-10-17.md: stop building on transfer-matrix overclaims in next-priority sources; append dated immutable followups for s956 authorship and s957/s958/s960/s962/s964/s966/s967 records, heartbeats, continuity records, and events; exclude proved/celebration events for open sorrys from session proof counters and celebration SVG generation; reclassify s960-s967 state-independent GridIsoperimetry attempts on uniform_area_law_unconditional and s958/s963-s967 side-4 reflection Gram L2 attempts on latticeGapSurvivesContinuumLimit_unconditional in .sorry-db and restore blocker notes; fix data/progress-evidence.json, dashboard/src/data/glossary-coverage.json, .strategy-index.json, and road-2026-10-13-001 in .roads.json; register trivialOSKernelDecomposition in .refused-escapes.json exempting osKernelDecomposition_nonempty; regenerate .degenerate-witness-report.json, .name-claim-report.json, .name-existence-report.json, .session-continuity.json, .progress-observatory.json, .heartbeat-signals.json, heartbeats.json, and CLAUDE.md.",
+  "validation_commands": [
+    "python3 scripts/tests/test-session-governance.py",
+    "python3 scripts/session-record.py --root . check --session 956..967",
+    "python3 scripts/road.py --self-test",
+    "python3 scripts/detect-degenerate-witness.py --summary",
+    "python3 scripts/lint-name-claim.py --summary",
+    "python3 scripts/lint-name-existence.py --summary"
+  ],
+  "status": "passed"
+}

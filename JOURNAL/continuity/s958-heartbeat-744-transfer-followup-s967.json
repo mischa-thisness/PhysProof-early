@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "s958-heartbeat-744-transfer-followup-s967",
+  "kind": "followup",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "967",
+  "investigation_id": "wilson-transfer-honesty-review-2026-10-17",
+  "subject": {
+    "kind": "heartbeat",
+    "id": "heartbeat-744"
+  },
+  "status": "revised",
+  "summary": "Correction to Heartbeat 744 (and duplicate Heartbeat 1226): WilsonTransferSquareRoot.lean does not construct a positive operator square root of the Wilson transfer kernel on TorusPlaq d (2*m) (it takes a family of real sequences c and weights w >= 0 and defines d k i := sqrt(w k) * c k i), SpectralCorrelationDecay.lean takes exponential decay as an input hypothesis, and WilsonTransferL2.transfer is the side-4, d = 4 link-reflection Gram operator on HalfSpace rather than a one-step transfer matrix on SliceSpace.",
+  "evidence": [
+    {
+      "label": "Wilson and transfer-matrix review (2026-10-17)",
+      "path": "META/claude-project/gemini-wilson-review-2026-10-17.md"
+    },
+    {
+      "label": "Claude relabel receipt",
+      "path": "META/claude-transfer-relabel-2026-10-17/receipt.json"
+    },
+    {
+      "label": "Session 958 journal with followup",
+      "path": "JOURNAL/session-958.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T18:40:19.366398Z"
+}

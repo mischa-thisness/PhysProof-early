@@ -112,6 +112,16 @@ def iter_events(include_archive: bool = True,
     """
     allowed = set(event_types) if event_types else None
     current_session: Optional[int] = None
+    open_sorrys: set[str] = set()
+    try:
+        import json
+        sdb = PROJECT_ROOT / ".sorry-db"
+        if sdb.is_file():
+            for item in json.loads(sdb.read_text(encoding="utf-8")).get("sorrys", []):
+                if item.get("status") != "done" and item.get("decl_name"):
+                    open_sorrys.add(item["decl_name"])
+    except Exception:
+        pass
 
     for path in log_paths(include_archive):
         for event in _iter_raw_events(path):
@@ -126,6 +136,11 @@ def iter_events(include_archive: bool = True,
                     current_session = inferred
             event["session_id"] = current_session
             if since_session is not None and (current_session is None or current_session < since_session):
+                continue
+            target = event.get("target", "")
+            if etype == "proved" and target in open_sorrys:
+                continue
+            if etype == "figure" and target.startswith("celebration_") and target[len("celebration_"):] in open_sorrys:
                 continue
             if allowed is not None and etype not in allowed:
                 continue

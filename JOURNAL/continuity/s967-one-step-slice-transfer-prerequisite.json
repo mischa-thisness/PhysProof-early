@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "s967-one-step-slice-transfer-prerequisite",
+  "kind": "decision",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "967",
+  "investigation_id": "wilson-transfer-honesty-review-2026-10-17",
+  "decision_id": "s967-one-step-slice-transfer-prerequisite",
+  "text": "Before queueing work on transfer-operator spectral gaps, vacuum-preserving transfer operators, or Euclidean n-step correlation decay on the Wilson lattice, construct a genuine one-step slice-to-slice transfer operator (distinct from the side-4 link-reflection Gram operator WilsonTransferL2.transfer) and verify whether it fixes the constant state at beta > 0.",
+  "status": "open",
+  "falsifier": "WilsonTransferL2.transfer is the operator form of the side-4, d = 4 link-reflection pairing on HalfSpace and is not shown to fix unitState at beta > 0.",
+  "evidence": [
+    {
+      "label": "Wilson and transfer-matrix review (2026-10-17)",
+      "path": "META/claude-project/gemini-wilson-review-2026-10-17.md"
+    },
+    {
+      "label": "Claude relabel receipt",
+      "path": "META/claude-transfer-relabel-2026-10-17/receipt.json"
+    }
+  ],
+  "recorded_at": "2026-10-17T18:40:19.336145Z"
+}
