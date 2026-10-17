@@ -1,0 +1,261 @@
+{
+  "recorded_at_utc": "2026-10-17T16:58:33.698238+00:00",
+  "investigation": "neutron-gravity-phase-2026-10-17",
+  "agent": "codex-neutron-gravity",
+  "session_id": null,
+  "base_commit": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "branch": "codex/neutron-gravity-phase",
+  "worktree": "/home/mischa/.codex/worktrees/neutron-gravity-phase/PhysProof",
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "source_files": {
+    "PhysProof/Physics/Quantum/NeutronGravityPhase.lean": {
+      "sha256": "b7894288380ab5921b4e1b55cebf736331d4f85fe255ed6d2f28bc14c9e85c16",
+      "pure_kernel_guards": [
+        "rectangularPhase_from_energy",
+        "speedCorrection_bounds",
+        "energyFraction_from_energy",
+        "leadingPhase_deBroglie",
+        "wavelengthPhase_ratio",
+        "rectangularPhase_ratio_from_energy",
+        "observed_ratio",
+        "ratio_mem_of_bounded_offset",
+        "mass_ratio_bounds_with_correction",
+        "unbounded_offset_nonidentifiable",
+        "wavelengthPhase_zero_area",
+        "wavelengthPhase_zero_gravity",
+        "wavelengthPhase_reverse_area",
+        "declared_model_inputs_inhabited"
+      ]
+    },
+    "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean": {
+      "sha256": "e277bdd7199bca979175570b3c7ec6cfffc7cb61c3c39394a4fb283b51431376",
+      "pure_kernel_guards": [
+        "cow_neutron_phase_interval_exact",
+        "cow_mass_ratio_mem_of_phase_model",
+        "cow_mass_ratio_sensitivity_envelope",
+        "cow_ep_requires_negative_offset",
+        "cow_five_percent_mass_deficit_excluded",
+        "cow_ep_sensitivity_scenario_inhabited"
+      ]
+    }
+  },
+  "review": "review.json: two independent pre-signing passes, exact source hashes unchanged",
+  "checks": {
+    "targeted_build": "build-04: exit0, 8271 jobs; changed modules actually built; 20 pure-kernel guards",
+    "full_worker_build": "build-05-full: exit0, 9080 jobs; root actually built; 0 errors across 6 linters",
+    "source_preservation": "Old validation file exactly reconstructed from base after removing additive import and section",
+    "conditional_form": "27 theorems examined, no findings",
+    "plain_language": "valid via scripts/plg_lib.py; SVG XML parsed",
+    "dashboard_yaml": "499/499 valid; 0 errors; 26 existing warnings",
+    "scholarly_self_tests": "6 suites passed using Python3.13",
+    "reference_enrichment_self_tests": "20 tests passed",
+    "untitled_reference_advisory": "56 existing probable misgrafts, unresolved; not a clean audit",
+    "git_diff_check": "passed"
+  },
+  "builds": [
+    {
+      "name": "build-01",
+      "exit_code": 1,
+      "original_log": "build-01.log",
+      "uncompressed_bytes": 1146905,
+      "uncompressed_sha256": "cda2fb0ad880a68226581d1cc3f08ab8297077539d31081e800d63efd4b65c3c",
+      "archive": "build-01.log.gz",
+      "archive_sha256": "01458af2f52f2abdd7105c5b49d93f3b826f70fb7ed076d883fff2b93cb334a8",
+      "console_original": "build-01-console.log",
+      "console_sha256": "cda2fb0ad880a68226581d1cc3f08ab8297077539d31081e800d63efd4b65c3c",
+      "console_identical_to_log": true,
+      "excerpt": "build-01-excerpt.log"
+    },
+    {
+      "name": "build-02",
+      "exit_code": 0,
+      "original_log": "build-02.log",
+      "uncompressed_bytes": 1144612,
+      "uncompressed_sha256": "1c812ffa3b7c2fe5279ecaf5604e2e84b35c0ec285d047ea82daf345402f63c8",
+      "archive": "build-02.log.gz",
+      "archive_sha256": "9adeb38f4c3bfb32e7582b406ce6530758a7dda7f40094f7a71191cea91f45b8",
+      "console_original": "build-02-console.log",
+      "console_sha256": "1c812ffa3b7c2fe5279ecaf5604e2e84b35c0ec285d047ea82daf345402f63c8",
+      "console_identical_to_log": true,
+      "excerpt": "build-02-excerpt.log"
+    },
+    {
+      "name": "build-03",
+      "exit_code": 0,
+      "original_log": "build-03.log",
+      "uncompressed_bytes": 1567824,
+      "uncompressed_sha256": "a3c70af6da194e3f49a42a90fa211fc6c287343793577c179977310fb3a5c49e",
+      "archive": "build-03.log.gz",
+      "archive_sha256": "dc39fccfe483caa551a8d10e22977c2f7ff42a01c6ae27f86956d72d56296ea0",
+      "console_original": "build-03-console.log",
+      "console_sha256": "a3c70af6da194e3f49a42a90fa211fc6c287343793577c179977310fb3a5c49e",
+      "console_identical_to_log": true,
+      "excerpt": "build-03-excerpt.log"
+    },
+    {
+      "name": "build-04",
+      "exit_code": 0,
+      "original_log": "build-04.log",
+      "uncompressed_bytes": 1567536,
+      "uncompressed_sha256": "6073fdd6829bf3fb3d00ba9879ff6e9d20d0dc09e57cbff4ac3879b44102a6b4",
+      "archive": "build-04.log.gz",
+      "archive_sha256": "c5c5e9f9ade3d07d137a9f2bc327053cc3828547a4bf2c7c6c9b7fc5d58927c2",
+      "console_original": "build-04-console.log",
+      "console_sha256": "6073fdd6829bf3fb3d00ba9879ff6e9d20d0dc09e57cbff4ac3879b44102a6b4",
+      "console_identical_to_log": true,
+      "excerpt": "build-04-excerpt.log"
+    },
+    {
+      "name": "build-05-full",
+      "exit_code": 0,
+      "original_log": "build-05-full.log",
+      "uncompressed_bytes": 6064005,
+      "uncompressed_sha256": "5d19e286a3e07fb7ea25e005dc78992fc2f149dd831615dd87c609e67a1bab60",
+      "archive": "build-05-full.log.gz",
+      "archive_sha256": "b655440933ed9ccf6ada395060a66f473610922198b38c27f5d7b0c2995b40f1",
+      "console_original": "build-05-full-console.log",
+      "console_sha256": "5d19e286a3e07fb7ea25e005dc78992fc2f149dd831615dd87c609e67a1bab60",
+      "console_identical_to_log": true,
+      "excerpt": "build-05-full-excerpt.log"
+    }
+  ],
+  "evidence_files": {
+    "build-01-excerpt.log": {
+      "sha256": "a8ec5201b545d1d182731dcd1c71f45de9ee43e419af6f60cb5c2ebe26004ed9",
+      "bytes": 2216
+    },
+    "build-01.log.exit": {
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "bytes": 1
+    },
+    "build-01.log.gz": {
+      "sha256": "01458af2f52f2abdd7105c5b49d93f3b826f70fb7ed076d883fff2b93cb334a8",
+      "bytes": 50082
+    },
+    "build-01.log.target": {
+      "sha256": "4fcfb6329d2e9d819b62017dcf9bac5b115eb52b17a5ac113877431a1d1f56f6",
+      "bytes": 45
+    },
+    "build-02-excerpt.log": {
+      "sha256": "acbd910772876ab8176e6aab4534c265e67e183ca7989073be7d0c30d8736d8c",
+      "bytes": 1304
+    },
+    "build-02.log.exit": {
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "bytes": 1
+    },
+    "build-02.log.gz": {
+      "sha256": "9adeb38f4c3bfb32e7582b406ce6530758a7dda7f40094f7a71191cea91f45b8",
+      "bytes": 49541
+    },
+    "build-02.log.target": {
+      "sha256": "4fcfb6329d2e9d819b62017dcf9bac5b115eb52b17a5ac113877431a1d1f56f6",
+      "bytes": 45
+    },
+    "build-03-excerpt.log": {
+      "sha256": "ef3ca12f1991f1b1cacf9d34d4404f01b678b1e0f42a7bda927a38a115c22ca5",
+      "bytes": 1358
+    },
+    "build-03.log.exit": {
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "bytes": 1
+    },
+    "build-03.log.gz": {
+      "sha256": "dc39fccfe483caa551a8d10e22977c2f7ff42a01c6ae27f86956d72d56296ea0",
+      "bytes": 110822
+    },
+    "build-03.log.target": {
+      "sha256": "c8d81028df476491c35974ca0655d702e99d22b5cf58aec6e78f8331fc278f58",
+      "bytes": 109
+    },
+    "build-04-excerpt.log": {
+      "sha256": "ef3ca12f1991f1b1cacf9d34d4404f01b678b1e0f42a7bda927a38a115c22ca5",
+      "bytes": 1358
+    },
+    "build-04.log.exit": {
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "bytes": 1
+    },
+    "build-04.log.gz": {
+      "sha256": "c5c5e9f9ade3d07d137a9f2bc327053cc3828547a4bf2c7c6c9b7fc5d58927c2",
+      "bytes": 111350
+    },
+    "build-04.log.target": {
+      "sha256": "c8d81028df476491c35974ca0655d702e99d22b5cf58aec6e78f8331fc278f58",
+      "bytes": 109
+    },
+    "build-05-full-excerpt.log": {
+      "sha256": "3f754219a39cdd3198392f9f9763ca29a2db773f8be9ba99eab65802e787044a",
+      "bytes": 2441
+    },
+    "build-05-full.log.exit": {
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "bytes": 1
+    },
+    "build-05-full.log.gz": {
+      "sha256": "b655440933ed9ccf6ada395060a66f473610922198b38c27f5d7b0c2995b40f1",
+      "bytes": 475683
+    },
+    "build-05-full.log.target": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build-evidence.json": {
+      "sha256": "fe7b2d7338eddb0f44aeb42353378cce8c051ecca5e95af80f9dda9856a0254b",
+      "bytes": 3070
+    },
+    "dashboard-yaml-lint.log": {
+      "sha256": "089f40a98b30ce07510476f3cf23cf0985a64a8723888113d3e895db96a92034",
+      "bytes": 58
+    },
+    "handoff.md": {
+      "sha256": "a2dd69e9d22060b68c5bf065ee357de61d5b51bfc5e40b37e04516232ac06021",
+      "bytes": 8880
+    },
+    "journal-reflection.md": {
+      "sha256": "82b053db760905e799e9a85e8081720e0c6ac99d109b4fd71101c0a7958adf38",
+      "bytes": 4216
+    },
+    "littrell-lookup.json": {
+      "sha256": "e62a702df07e8456096ef114f4818697f3370c24646c4d7b2ffd96fd6f351bf1",
+      "bytes": 1803
+    },
+    "phase-source-lookup.json": {
+      "sha256": "96c21a76fc947e61172abb6b002eaf3cd0d51e410b9502d62d3aca25a03c2c03",
+      "bytes": 785
+    },
+    "primary-pdf-receipt.json": {
+      "sha256": "7a46d9a20c47a94c53b4d37ce146fc2592f94df4f83ead54604dc2319daafeb1",
+      "bytes": 593
+    },
+    "references-self-test.log": {
+      "sha256": "13d42cff42105ae0a20ef6c8c114ccae9957862836938ed7022c29c97758577e",
+      "bytes": 160
+    },
+    "references-untitled-audit.log": {
+      "sha256": "ba4041659dc0649a9edb2a17fde8e1ae299d6f50592d246c812fecee886d65bd",
+      "bytes": 7623
+    },
+    "review.json": {
+      "sha256": "ad8d7409aa3651bf518f04f3e36d0c4fb4f57936763468cc5d6102039d67ad2f",
+      "bytes": 1217
+    },
+    "scholarly-self-test.log": {
+      "sha256": "9970100022fcecfe821586f0062918339f00305b852ff4e2bcf56d1455b50c55",
+      "bytes": 58
+    },
+    "scoped-checks.json": {
+      "sha256": "d18a036e169cdb46bfbe5e1891b5ac8a3a8f9eae88c66c3f7649b5c6ab6791f6",
+      "bytes": 1546
+    }
+  },
+  "limitations": [
+    "Private-cache full worker build is not clean replay or integration build.",
+    "Full model assumes phase law, arm cancellation, uniform field, fixed geometry, nonrelativistic energy and de Broglie kinematics.",
+    "No apparatus-specific independent speed/offset calibration; 0.1% and 1% bounds are hypothetical sensitivity scenarios.",
+    "Legacy 1997 numerical value/uncertainty retained but not independently re-transcribed from full text.",
+    "Legacy unique causal attribution to crystal imperfections not established by new work.",
+    "No lifecycle, live emission, canonical regeneration, merge or deployment performed."
+  ],
+  "binding": "Registry submission binds these committed receipt bytes and reviewed Lean source hashes to the exact signed worker HEAD; final SHA is in that registry record."
+}
