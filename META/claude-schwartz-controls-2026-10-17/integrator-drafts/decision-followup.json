@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "",
+  "session_id": "",
+  "investigation_id": "claude-schwartz-controls-2026-10-17",
+  "subject": {
+    "kind": "decision",
+    "id": "s920-ostheory-test-function-restatement"
+  },
+  "status": "revised",
+  "summary": "Drafted by Claude (task claude-schwartz-controls-2026-10-17); re-measured and recorded by the integrator. Sessions 960-967 extended the decision's prototype module SchwartzTestFunctions.lean (18 -> 223 declarations) without a followup here. A read-only review on 2026-10-17 found the Lean sound but the acceptance items unchanged: item 1 met by the s920 prototype only; item 2 (inhabited full OS model, nonzero correlation, satisfying and failing mass-gap controls) not met; items 3 and 5 not applicable before migration; item 4 partly met by the 2026-10-07 inventory. From s963 the code adopted a per-order real bilinear IsOSReflectionPositive, which is not the reflected tensor-product form of PROTOTYPES item 3, and the prototype's only witness in SchwartzTestFunctions.lean, reflectedProductForm L, has a quotient of dimension at most 1 and, for translation-invariant L, identity time evolution. Mischa approved the review's recommendations on 2026-10-17 (Claude project thread 'Schwartz layer review': 'execute all recommendations'): pause generic OS-quotient lemmas until this specification review; make the next OS deliverable a positive control with real dynamics; queue no unconditional spectral-gap decay bridge. A Claude worker then supplied SchwartzPositiveControls.lean: timeKernelForm on Test 1 (rank-one quotient, T(t) = e^{-t} id), which is not an OS model in the sense of item 2, so item 2 remains unmet. The specification decision remains open.",
+  "evidence": [
+    {
+      "label": "Review",
+      "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+    },
+    {
+      "label": "Positive and negative controls",
+      "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+    },
+    {
+      "label": "Owner instruction",
+      "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+    },
+    {
+      "label": "Directive",
+      "path": "DIRECTIVES.md"
+    }
+  ]
+}
