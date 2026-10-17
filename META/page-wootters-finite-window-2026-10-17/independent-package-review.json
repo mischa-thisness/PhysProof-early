@@ -1,0 +1,108 @@
+{
+  "result": "PASS",
+  "reviewer": "Codex independent read-only evidence reviewer /root/dashboard_refresh_audit",
+  "review_utc": "2026-10-17T22:44:14.813952+00:00",
+  "scope": "Pre-commit evidence package; no signing, push or registry submission checked. No builds or packer execution.",
+  "worktree": "/home/mischa/.codex/worktrees/page-wootters-finite-window/PhysProof",
+  "base": "d96a5a63cf8f2767d92df261b32d028761e827a5",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean": "01cfca8e19a600edba6c876e1e528dc72ab85bec1fffcfae3076be0800bc9a9e",
+    "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean": "7bd3f84776e15f2f1b8263353fb9a5f71ed7366cc2d4dce2503780f2966389f0"
+  },
+  "verifier_sha256": "0ea52715c3611bbb48d1ce50ff28e94e451cce109d6015c4ba871b4ba7d93d73",
+  "verifier_loading": "AST imports and function definitions only; script body not executed",
+  "full_binding": {
+    "member": "build-full-01.log",
+    "raw_sha256": "d1b5d3a6ea675120d3086a682e1d7a1a2bcfb8d5efeacb3218109e0c2c0acc40",
+    "jobs": 9084,
+    "source_bound": true,
+    "frozen_source": true,
+    "explicit_targets_cover_sources": true
+  },
+  "archive_sha256": "1254f0e5c8d45727ac17648a3eb95ecd0d0b6b60dafc78184d9150d4001fd9a4",
+  "archive_members": 42,
+  "all_member_hashes_verified": true,
+  "final_source_snapshots_match": true,
+  "actual_wrapper_raw_log": "/home/mischa/.codex/worktrees/page-wootters-finite-window/PhysProof/META/page-wootters-finite-window-2026-10-17/build-full-01.log",
+  "actual_wrapper_raw_log_matches_archive": true,
+  "actual_exit_and_target_sidecars_match_archive": true,
+  "raw_log_selection": "LAKE_BUILD_LOG selects the named META log; independently inspected run-build.py and setup.md. No .last-build-output is expected.",
+  "independent_source_review_copied_unchanged": true,
+  "independent_review_sha256": "354c337f0603bdb69a1d912ab9183871cb975673239d965d36aa2480eb94eeec",
+  "attempts": [
+    {
+      "attempt": "build-01",
+      "exit": 1,
+      "snapshots_bound": true,
+      "actual_raw_and_sidecars_match_archive": true,
+      "console_equals_raw": true
+    },
+    {
+      "attempt": "build-02",
+      "exit": 1,
+      "snapshots_bound": true,
+      "actual_raw_and_sidecars_match_archive": true,
+      "console_equals_raw": true
+    },
+    {
+      "attempt": "build-03",
+      "exit": 1,
+      "snapshots_bound": true,
+      "actual_raw_and_sidecars_match_archive": true,
+      "console_equals_raw": true
+    },
+    {
+      "attempt": "build-04",
+      "exit": 1,
+      "snapshots_bound": true,
+      "actual_raw_and_sidecars_match_archive": true,
+      "console_equals_raw": true
+    },
+    {
+      "attempt": "build-05",
+      "exit": 0,
+      "snapshots_bound": true,
+      "actual_raw_and_sidecars_match_archive": true,
+      "console_equals_raw": true
+    },
+    {
+      "attempt": "build-full-01",
+      "exit": 0,
+      "snapshots_bound": true,
+      "actual_raw_and_sidecars_match_archive": true,
+      "console_equals_raw": true
+    }
+  ],
+  "guard_count": 13,
+  "owned_source_warnings": [],
+  "root_linter_lines": [
+    "info: PhysProof.lean:1377:0: -- Found 0 errors in 21840 declarations (plus 22241 automatically generated ones) in PhysProof with 6 linters",
+    "-- All linting checks passed!"
+  ],
+  "preserved_files_checked": [
+    "PhysProof/Physics/Quantum/PageWoottersConditioning.lean",
+    "PhysProof/Validation/PageWoottersConditioningBridge.lean",
+    "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+    "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+    "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean",
+    "PhysProof.lean",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "lean-toolchain",
+    "PhysProof/Physics/Quantum/PageWoottersClockPOVM.lean",
+    "PhysProof/Validation/PageWoottersClockPOVMBridge.lean",
+    ".enrich-untitled-audit.json",
+    "PhysProof/Physics/Quantum/PageWoottersTwoTimeInstrument.lean",
+    "PhysProof/Validation/PageWoottersTwoTimeBridge.lean"
+  ],
+  "limits": [
+    "Local incremental wrapper compilation, not independent clean replay, hosted CI, integration, publication or apparatus calibration.",
+    "Uniform continuous phase-window sampling and dimensionless length are supplied; no actual plate distribution or physical duration calibration is inferred.",
+    "The sufficient positive denominator condition and conservative ratio constant are not claimed optimal.",
+    "The Moreva v1 Eq11 mismatch and older empirical admissions remain preserved."
+  ],
+  "report_reflection_review": "Coherent with reviewed statements, all four failed targets and final target/full evidence. No unresolved findings.",
+  "audit_diagnostics": [
+    "Initial audit tried default .last-build-output and stopped at FileNotFoundError. Author clarified custom LAKE_BUILD_LOG; reviewer inspected runner and setup and then compared each named actual wrapper log and sidecars directly. No evidence was recreated."
+  ]
+}
