@@ -1,0 +1,74 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+11:54AM INF 0 commits scanned.
+11:54AM INF scanned ~138709 bytes (138.71 KB) in 40.7ms
+11:54AM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 1 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  sorry-db-guard: WARN                                  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Staged 2 .lean file(s), but `.sorry-db` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  cb3802cf → a74c1b83).
+  Your working-tree .sorry-db was NOT modified by this check.
+
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
+      git add .sorry-db && git commit --amend --no-edit
+
+  Or, if the drift is intended noise, proceed as-is — `make end` runs
+  the full scan+classify pipeline at close-out.
+
+  Bypass switches:
+      SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check
+      git commit --no-verify                  # skip all hooks
+      STRICT=1                                # escalates this WARN
+                                              # to a BLOCK in shell env
+
+✅ Pre-commit checks passed - proceeding with commit
+[codex/metrology-sensitivity 5956656a8] Derive photon-normalized metrology sensitivity from binary events
+ 30 files changed, 3232 insertions(+)
+ create mode 100644 META/metrology-sensitivity-2026-10-17/attempt-01.json
+ create mode 100644 META/metrology-sensitivity-2026-10-17/attempt-01.lean.txt
+ create mode 100644 META/metrology-sensitivity-2026-10-17/attempt-02.json
+ create mode 100644 META/metrology-sensitivity-2026-10-17/attempt-02.lean.txt
+ create mode 100644 META/metrology-sensitivity-2026-10-17/attempt-03-MetrologySensitivity.lean.txt
+ create mode 100644 META/metrology-sensitivity-2026-10-17/attempt-03-MetrologySensitivityBridge.lean.txt
+ create mode 100644 META/metrology-sensitivity-2026-10-17/attempt-03.json
+ create mode 100644 META/metrology-sensitivity-2026-10-17/attempt-04-MetrologySensitivity.lean.txt
+ create mode 100644 META/metrology-sensitivity-2026-10-17/attempt-04-MetrologySensitivityBridge.lean.txt
+ create mode 100644 META/metrology-sensitivity-2026-10-17/attempt-04.json
+ create mode 100644 META/metrology-sensitivity-2026-10-17/attempt-05-MetrologySensitivity.lean.txt
+ create mode 100644 META/metrology-sensitivity-2026-10-17/attempt-05-MetrologySensitivityBridge.lean.txt
+ create mode 100644 META/metrology-sensitivity-2026-10-17/attempt-05.json
+ create mode 100644 META/metrology-sensitivity-2026-10-17/check-preservation.py
+ create mode 100644 META/metrology-sensitivity-2026-10-17/full-build-receipt.json
+ create mode 100644 META/metrology-sensitivity-2026-10-17/independent-review.json
+ create mode 100644 META/metrology-sensitivity-2026-10-17/logs-manifest.json
+ create mode 100644 META/metrology-sensitivity-2026-10-17/plan.md
+ create mode 100644 META/metrology-sensitivity-2026-10-17/preservation.json
+ create mode 100644 META/metrology-sensitivity-2026-10-17/primary-inputs.json
+ create mode 100644 META/metrology-sensitivity-2026-10-17/reflections.md
+ create mode 100644 META/metrology-sensitivity-2026-10-17/report.md
+ create mode 100644 META/metrology-sensitivity-2026-10-17/scoped-audits-attempt-01.json
+ create mode 100644 META/metrology-sensitivity-2026-10-17/scoped-audits.json
+ create mode 100644 META/metrology-sensitivity-2026-10-17/source-audit.md
+ create mode 100644 META/metrology-sensitivity-2026-10-17/source-lookup.json
+ create mode 100644 META/metrology-sensitivity-2026-10-17/untitled-audit.json
+ create mode 100644 META/metrology-sensitivity-2026-10-17/validation.json
+ create mode 100644 PhysProof/Physics/Quantum/MetrologySensitivity.lean
+ create mode 100644 PhysProof/Validation/MetrologySensitivityBridge.lean
