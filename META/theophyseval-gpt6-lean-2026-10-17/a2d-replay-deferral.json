@@ -1,0 +1,35 @@
+{
+  "observed_utc": "2026-10-17T18:12:04.430243+00:00",
+  "outcome": "Replay deferred before lock acquisition or checker execution because another Lean process appeared between readiness check and launch.",
+  "process_metadata": [
+    {
+      "pid": "3383386",
+      "ppid": "3383355",
+      "executable_name": "lake",
+      "elapsed_seconds": "14",
+      "rss_kib": "934636"
+    },
+    {
+      "pid": "3383939",
+      "ppid": "3383386",
+      "executable_name": "lean",
+      "elapsed_seconds": "11",
+      "rss_kib": "3378876"
+    },
+    {
+      "pid": "3383943",
+      "ppid": "3383386",
+      "executable_name": "lean",
+      "elapsed_seconds": "11",
+      "rss_kib": "3377736"
+    },
+    {
+      "pid": "3383945",
+      "ppid": "3383386",
+      "executable_name": "lean",
+      "elapsed_seconds": "11",
+      "rss_kib": "3368084"
+    }
+  ],
+  "no_command_arguments_read": true
+}

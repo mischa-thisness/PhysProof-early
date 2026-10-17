@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-10-17T18:10:55.554632+00:00",
+  "investigation_id": "theophyseval-gpt6-lean-2026-10-17",
+  "author_model": "GPT-6-Astra",
+  "incident": "Overbroad local process-command filter while diagnosing own slow pre-commit hook.",
+  "timing": {
+    "observed_within_UTC_interval": {
+      "after_successful_A2d_build_log_last_write": "2026-10-17T18:08:35.656354+00:00",
+      "before_full_build_started": "2026-10-17T18:09:53.574428+00:00"
+    },
+    "precision": "Bounded from local build records; no claim of exact event second."
+  },
+  "A2d_completion_preceded_inspection": true,
+  "A2d_successful_build_log": "a2d-target-build.log",
+  "A2d_successful_build_log_sha256": "2f48b009284cbe556a1856746706ac2e2fe3d2f8650c604e6d99fe7c9c4ef4e5",
+  "A2d_source_commit": "229afc803f5072f52c9e5252529dab9e24865ca2",
+  "scope_exposed": "Running command-line arguments included unrelated official solver task prompts and another seat\u2019s in-progress numerical script command. The script text, beyond just its filename, was visible. No returned numerical answers or mathematical proof text were visible.",
+  "not_accessed": [
+    "Official tests, solutions or hidden graders",
+    "Task output files or grades",
+    "Other seats\u2019 result files"
+  ],
+  "usage_boundary": "The incidental content was not used in the already-completed A2d proof or other analysis, and was not passed to official solvers. No quoted foreign content is retained in this receipt.",
+  "context_boundary": "Local authoring is already audit-assisted. Fresh native official solver contexts remain separate and received none of this worker analysis.",
+  "correction": "Future process observation is restricted to PID, parent PID, executable name, elapsed time and resource metadata; no broad command-argument listing.",
+  "reported_to_coordinator": true
+}

@@ -615,6 +615,91 @@ theorem a3a_global_flow_answer : a3aFlowAlpha 2 = 7 / 19 := by
   · exact a3a_flow_initial_data.1
   · exact a3a_flow_initial_data.2
 
+/-!
+## A2d: certificate for the frozen finite matrix game
+
+This section checks only the explicitly supplied three-by-three payoff matrix.
+The interpretation of the narrative game, choice of prior, and reduction to this
+matrix remain outside the formal scope. Rows maximize and columns minimize the
+expected payoff. The strategies below inhabit the full probability simplex;
+the inequalities quantify over all simplex distributions, including its boundary.
+-/
+
+/-- The frozen local A2d payoff matrix; its narrative-game reduction is not proved. -/
+def a2dPayoffMatrix : Fin 3 → Fin 3 → ℝ :=
+  ![![1, 1 / 2, 1], ![0, 1, 0], ![0, 0, 1]]
+
+/-- A probability distribution on the three pure strategies. -/
+def a2dSimplex (p : Fin 3 → ℝ) : Prop :=
+  (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1
+
+/-- Expected payoff for independent row and column strategy distributions. -/
+def a2dExpectedPayoff (p q : Fin 3 → ℝ) : ℝ :=
+  ∑ i, ∑ j, p i * a2dPayoffMatrix i j * q j
+
+/-- Explicit candidate maximizing strategy. -/
+def a2dPStar : Fin 3 → ℝ := ![2 / 3, 1 / 3, 0]
+
+/-- Explicit candidate minimizing strategy. -/
+def a2dQStar : Fin 3 → ℝ := ![1 / 3, 2 / 3, 0]
+
+#check a2dPayoffMatrix
+#check a2dSimplex
+#check a2dExpectedPayoff
+
+/-- Expand the actual matrix expectation before certifying its saddle point. -/
+theorem a2d_payoff_expansion (p q : Fin 3 → ℝ) :
+    a2dExpectedPayoff p q =
+      p 0 * (q 0 + q 1 / 2 + q 2) + p 1 * q 1 + p 2 * q 2 := by
+  simp [a2dExpectedPayoff, a2dPayoffMatrix, Fin.sum_univ_succ]
+  ring
+
+/-- Both proposed saddle strategies are concrete valid probability distributions. -/
+theorem a2d_strategy_witnesses : a2dSimplex a2dPStar ∧ a2dSimplex a2dQStar := by
+  constructor
+  · constructor
+    · intro i
+      fin_cases i <;> norm_num [a2dPStar]
+    · norm_num [a2dPStar, Fin.sum_univ_succ]
+  · constructor
+    · intro i
+      fin_cases i <;> norm_num [a2dQStar]
+    · norm_num [a2dQStar, Fin.sum_univ_succ]
+
+/-- The maximizing strategy gives exactly `2/3` against every column distribution. -/
+theorem a2d_maximizer_constant_payoff (q : Fin 3 → ℝ) (hq : a2dSimplex q) :
+    a2dExpectedPayoff a2dPStar q = 2 / 3 := by
+  have hsum : q 0 + q 1 + q 2 = 1 := by
+    simpa [Fin.sum_univ_succ, add_assoc] using hq.2
+  rw [a2d_payoff_expansion]
+  simp only [a2dPStar, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val, zero_mul, add_zero]
+  linarith
+
+/-- The minimizing strategy limits every row distribution to payoff at most `2/3`. -/
+theorem a2d_minimizer_upper_bound (p : Fin 3 → ℝ) (hp : a2dSimplex p) :
+    a2dExpectedPayoff p a2dQStar ≤ 2 / 3 := by
+  have hsum : p 0 + p 1 + p 2 = 1 := by
+    simpa [Fin.sum_univ_succ, add_assoc] using hp.2
+  have hnonneg := hp.1 2
+  rw [a2d_payoff_expansion]
+  change p 0 * ((1 : ℝ) / 3 + (2 / 3) / 2 + 0) +
+    p 1 * (2 / 3) + p 2 * 0 ≤ 2 / 3
+  linarith
+
+/-- A nonvacuous saddle certificate and exact value for the explicit finite matrix. -/
+theorem a2d_saddle_certificate :
+    a2dSimplex a2dPStar ∧ a2dSimplex a2dQStar ∧
+    a2dExpectedPayoff a2dPStar a2dQStar = 2 / 3 ∧
+    (∀ q, a2dSimplex q → a2dExpectedPayoff a2dPStar q = 2 / 3) ∧
+    (∀ p, a2dSimplex p → a2dExpectedPayoff p a2dQStar ≤ 2 / 3) := by
+  exact ⟨a2d_strategy_witnesses.1, a2d_strategy_witnesses.2,
+    a2d_maximizer_constant_payoff _ a2d_strategy_witnesses.2,
+    a2d_maximizer_constant_payoff, a2d_minimizer_upper_bound⟩
+
+example : a2dExpectedPayoff a2dPStar a2dQStar = 2 / 3 :=
+  a2d_saddle_certificate.2.2.1
+
 /-! Every theorem is checked transitively for admitted gaps and nonstandard axioms. -/
 
 assert_no_sorry denominator_hasDerivAt
@@ -694,6 +779,19 @@ assert_no_sorry a3a_global_flow_witness
 assert_pure_kernel a3a_global_flow_witness
 assert_no_sorry a3a_global_flow_answer
 assert_pure_kernel a3a_global_flow_answer
+
+assert_no_sorry a2d_payoff_expansion
+assert_pure_kernel a2d_payoff_expansion
+assert_no_sorry a2d_strategy_witnesses
+assert_pure_kernel a2d_strategy_witnesses
+assert_no_sorry a2d_maximizer_constant_payoff
+assert_pure_kernel a2d_maximizer_constant_payoff
+assert_no_sorry a2d_minimizer_upper_bound
+assert_pure_kernel a2d_minimizer_upper_bound
+assert_no_sorry a2d_saddle_certificate
+assert_pure_kernel a2d_saddle_certificate
+
+#print axioms a2d_saddle_certificate
 
 #print axioms a3a_global_flow_witness
 
