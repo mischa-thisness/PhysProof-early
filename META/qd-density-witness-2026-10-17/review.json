@@ -1,0 +1,13 @@
+{
+  "reviewer": "Codex root agent",
+  "status": "PASS",
+  "recorded_at": "2026-10-17T21:07:42.815918+00:00",
+  "kind": "Independent read-only scientific and source comparison review",
+  "final_source_sha256": {
+    "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean": "3b41110f50ffb13eefdf328659a58fffece82115a3906193e974a79bde5ee987",
+    "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean": "a9ff8d53cbbe7e170828eb76c2685bc32f179e7d17aaf19523fc332388d5d3c7"
+  },
+  "comparison": "Root independently compared preserved build-04 candidates to final build-05: only sequential-tactic cleanup, no definitions or statements changed.",
+  "findings": "Actual PSD unit-trace mixture and normalized target POVM; direct matrix trace identity avoids admitted pure_inner. Explicit inhabited finite cut-product representation supplies a derived ceiling. Ideal negative witness, attained boundary, positive interval/heterocut mixtures and phase-flipped zero-fidelity nonconverse are substantive.",
+  "limits": "Excludes represented finite biseparability; low fidelity does not imply separability. Synthetic densities are not identified with experimental reconstruction. 729-setting tomography, calibration and statistical errors remain separate. Local incremental compilation is not clean replay, integration or publication."
+}

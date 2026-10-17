@@ -1,0 +1,33 @@
+{
+  "time": "2026-10-17T20:56:15.103130+00:00",
+  "method": "Primary full HTML reopened through web tool; previous byte receipts explicitly inherited rather than reauthenticated.",
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/1808.07388v2",
+      "locators": [
+        "Eq.1",
+        "Sec.III: rotation angles and 729 tomography settings",
+        "Supplementary Information: Pauli settings, eigenvalue renormalization, 100 bootstrap densities"
+      ],
+      "supports": "Normalized coherent branching target and reconstructed-density experimental fidelity; no direct global projector implementation claimed."
+    },
+    {
+      "url": "https://arxiv.org/html/quant-ph/0309043",
+      "locators": [
+        "Eqs.1-2",
+        "Eqs.3-4",
+        "Appendix Eq.13"
+      ],
+      "supports": "Witness alpha I minus target projector and separate need for local measurement decomposition."
+    }
+  ],
+  "inherited_receipt": "META/branching-state-fidelity-2026-10-17/primary-source-hashes.json",
+  "inherited_receipt_sha256": "541545236f8f5dcf013448cd5cdb873e3d4bc5fa1ffcdd1ffaf03e1f472445bb",
+  "no_measurement_edits": true,
+  "unresolved": [
+    "raw counts and reconstructed matrix not ingested",
+    "tomography forward map and reconstruction algorithm not formalized",
+    "calibration and bootstrap coverage not proved",
+    "no generic separability classification from one fidelity scalar"
+  ]
+}
