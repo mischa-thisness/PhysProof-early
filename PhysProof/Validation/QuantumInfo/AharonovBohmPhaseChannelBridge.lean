@@ -1,0 +1,259 @@
+/- @dashboard
+id: aharonov_bohm_phase_channel_bridge
+label: Equal path readouts and distinct joint records
+domain: quantum_info
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: aharonov_bohm_phase_channel
+desc: Compares specified coherent and classically flagged finite phase constructions.
+relevance: Access to a record changes which preparations can be distinguished.
+ref: Schwindt, Kwiat and Englert, Quantitative wave-particle duality (1999)
+url: https://arxiv.org/abs/quant-ph/9908072
+-/
+/- PLAIN
+Two preparations can have identical path readings and identical separate record
+readings while differing in correlations between them. Here an actual joint
+measurement separates a coherent record construction from a specified classical
+flag. Every outcome remains possible, so the comparison uses all recorded data.
+confidence: 90
+breaks: Requires access to the specified record basis; it does not identify an apparatus.
+-/
+import PhysProof.Physics.Quantum.AharonovBohmPhaseChannel
+import PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge
+
+/-! This finite model does not authenticate the predecessor's stored ±0.03
+uncertainty, reconstruct an apparatus, or identify a unique environment from a
+channel. Joint discrimination below is conditional on access to the specified
+record basis. All older source, observations and theorem types are preserved. -/
+
+namespace PhysProof.AharonovBohmPhaseChannelBridge
+noncomputable section
+open Matrix ComplexConjugate
+open scoped BigOperators ComplexOrder RealInnerProductSpace
+open AharonovBohmPhaseChannel AharonovBohmInterference AharonovBohmVisibility
+set_option autoImplicit false
+
+/-- A populated phase law with nonzero intermediate coherence. -/
+def partialLaw : PhaseLaw (Fin 2) where
+  weight := ![16/25, 9/25]
+  angle := ![0, Real.pi]
+  nonneg k := by fin_cases k <;> norm_num
+  normalized := by norm_num [Fin.sum_univ_two]
+
+theorem partialLaw_coherence : coherence partialLaw = 7/25 := by
+  norm_num [coherence, partialLaw, Fin.sum_univ_two, phase] <;>
+    apply Complex.ext <;> norm_num
+
+/-- A balanced pure path input, with an actual density matrix. -/
+def balancedState : MState (Fin 2) :=
+  Quantum.HOMMeasurementBridge.density (fun _ => ((Real.sqrt 2 / 2 : ℝ) : ℂ)) (by
+    simp only [Fin.sum_univ_two, Complex.normSq_ofReal]
+    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)])
+
+lemma balancedState_matrix (i j : Fin 2) : balancedState.M.mat i j = (1/2 : ℂ) := by
+  change ((Real.sqrt 2 / 2 : ℝ) : ℂ) * star ((Real.sqrt 2 / 2 : ℝ) : ℂ) = _
+  have h : (Real.sqrt 2 / 2 : ℝ) * (Real.sqrt 2 / 2) = 1/2 := by
+    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  simpa using congrArg Complex.ofReal h
+
+/-- Both extensions use the very same input and the very same finite phase law. -/
+def coherentControl : MState (Fin 2 × Fin 2) := recordChannel partialLaw balancedState
+def classicalControl : MState (Fin 2 × Fin 2) := flaggedChannel partialLaw balancedState
+
+/-- The path states coincide for all measurements, including any later recombiner. -/
+theorem control_path_marginals : coherentControl.traceRight = classicalControl.traceRight := by
+  rw [coherentControl, classicalControl, reduced_record_eq_phase, reduced_flagged_eq_phase]
+
+/-- Rational square-root amplitudes of the chosen phase branches. -/
+def controlAmplitude (ik : Fin 2 × Fin 2) : ℂ :=
+  if ik.2 = 0 then 4/5 else if ik.1 = 0 then 3/5 else -3/5
+
+lemma coherentControl_matrix (i j : Fin 2 × Fin 2) :
+    coherentControl.M.mat i j = controlAmplitude i * controlAmplitude j / 2 := by
+  rw [coherentControl, recordChannel_matrix]
+  rcases i with ⟨i,k⟩
+  rcases j with ⟨j,l⟩
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply,
+    recordIsometry, balancedState_matrix]
+  fin_cases i <;> fin_cases k <;> fin_cases j <;> fin_cases l <;>
+    norm_num [kraus, pathPhase, partialLaw, phase, controlAmplitude, Real.sqrt_div] <;>
+    apply Complex.ext <;> norm_num
+
+lemma classicalControl_matrix (i j : Fin 2 × Fin 2) :
+    classicalControl.M.mat i j =
+      if i.2 = j.2 then controlAmplitude i * controlAmplitude j / 2 else 0 := by
+  rw [classicalControl, flaggedChannel_matrix]
+  rcases i with ⟨i,k⟩
+  rcases j with ⟨j,l⟩
+  simp only [Matrix.sum_apply, Fin.sum_univ_two, Matrix.mul_apply,
+    Matrix.conjTranspose_apply, balancedState_matrix]
+  fin_cases i <;> fin_cases k <;> fin_cases j <;> fin_cases l <;>
+    norm_num [recordFlag, kraus, pathPhase, partialLaw, phase, controlAmplitude, Real.sqrt_div] <;>
+    apply Complex.ext <;> norm_num
+
+/-- Even the record density alone agrees; the difference is in joint correlations. -/
+theorem control_record_marginals : coherentControl.traceLeft = classicalControl.traceLeft := by
+  apply MState.ext_m
+  change coherentControl.M.mat.traceLeft = classicalControl.M.mat.traceLeft
+  ext i j
+  simp only [Matrix.traceLeft, Matrix.of_apply, Fin.sum_univ_two,
+    coherentControl_matrix, classicalControl_matrix]
+  fin_cases i <;> fin_cases j <;> norm_num [controlAmplitude]
+
+/-- Positive rank-one effects need no normalization premise. -/
+def rankOne {d : Type*} [Fintype d] (v : d → ℂ) : HermitianMat d ℂ :=
+  ⟨Matrix.vecMulVec v (star v), (Matrix.PosSemidef.outer_self_conj v).1⟩
+
+/-- Path Z and record X basis amplitudes before the factor one over square root two. -/
+def analysisVector (outcome ij : Fin 2 × Fin 2) : ℂ :=
+  if ij.1 = outcome.1 then
+    if outcome.2 = 0 ∨ ij.2 = 0 then 1 else -1
+  else 0
+
+/-- An actual four-outcome joint projective readout with coherent record access. -/
+def jointReadout : POVM (Fin 2 × Fin 2) (Fin 2 × Fin 2) where
+  mats outcome := (1/2 : ℝ) • rankOne (analysisVector outcome)
+  nonneg outcome := smul_nonneg (by norm_num)
+    (HermitianMat.zero_le_iff.mpr (Matrix.PosSemidef.outer_self_conj _))
+  normalized := by
+    apply HermitianMat.ext
+    simp only [HermitianMat.mat_finset_sum, HermitianMat.mat_one]
+    ext ⟨i,j⟩ ⟨k,l⟩
+    fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
+      norm_num [Fintype.sum_prod_type, Fin.sum_univ_two, rankOne, analysisVector,
+        Matrix.vecMulVec, Complex.real_smul, -HermitianMat.mat_apply]
+
+/-- A balanced recombiner readout on the path density itself. -/
+def portReadout : POVM (Fin 2) (Fin 2) where
+  mats o := (1/2 : ℝ) • rankOne (fun i => if o = 0 ∨ i = 0 then 1 else -1)
+  nonneg o := smul_nonneg (by norm_num)
+    (HermitianMat.zero_le_iff.mpr (Matrix.PosSemidef.outer_self_conj _))
+  normalized := by
+    apply HermitianMat.ext
+    simp only [HermitianMat.mat_finset_sum, HermitianMat.mat_one]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [Fin.sum_univ_two, rankOne, Matrix.vecMulVec, Complex.real_smul,
+        -HermitianMat.mat_apply]
+
+lemma control_path_matrix (i j : Fin 2) :
+    coherentControl.traceRight.M.mat i j = if i = j then 1/2 else 7/50 := by
+  change (coherentControl.M.mat.traceRight) i j = _
+  simp only [Matrix.traceRight, Matrix.of_apply, Fin.sum_univ_two, coherentControl_matrix]
+  fin_cases i <;> fin_cases j <;> norm_num [controlAmplitude]
+
+/-- Born probabilities from an actual density and POVM, not an assumed fringe. -/
+theorem control_port_probability (o : Fin 2) :
+    (portReadout.measure coherentControl.traceRight o : ℝ) =
+      if o = 0 then 16/25 else 9/25 := by
+  change ⟪portReadout.mats o, coherentControl.traceRight.M⟫ = _
+  rw [HermitianMat.inner_eq_re_trace]
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Fin.sum_univ_two,
+    control_path_matrix]
+  fin_cases o <;>
+    norm_num [portReadout, rankOne, Matrix.vecMulVec, Complex.real_smul,
+      -HermitianMat.mat_apply]
+
+/-- The predecessor's norm-derived port formula now uses the channel's actual records. -/
+theorem partial_fringe (α β : ℝ) :
+    born (recordA partialLaw) (recordB partialLaw) α β =
+      (1 + (7/25) * Real.cos (β - α)) / 2 := by
+  rw [record_fringe, partialLaw_coherence]
+  simp [phase, Complex.mul_re]
+  ring
+
+/-- The density/POVM reading agrees with the dilation amplitude reading at the origin. -/
+theorem port_amplitude_agreement :
+    (portReadout.measure coherentControl.traceRight 0 : ℝ) =
+      born (recordA partialLaw) (recordB partialLaw) 0 0 := by
+  rw [control_port_probability, partial_fringe]
+  norm_num
+
+/-- An attained intermediate fringe, with extrema determined by the record overlap. -/
+theorem partial_contrast :
+    contrast (recordA partialLaw) (recordB partialLaw) = 7/25 := by
+  apply contrast_eq_overlap _ _ (recordA_normalized partialLaw) (recordB_normalized partialLaw)
+    (7/25)
+  rw [record_overlap, partialLaw_coherence]
+  norm_num
+
+/-- The coherent construction has nonzero correlations in the joint readout. -/
+theorem coherent_joint_probability (o : Fin 2 × Fin 2) :
+    (jointReadout.measure coherentControl o : ℝ) =
+      if o.1 = o.2 then 49/100 else 1/100 := by
+  change ⟪jointReadout.mats o, coherentControl.M⟫ = _
+  rw [HermitianMat.inner_eq_re_trace]
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Fintype.sum_prod_type,
+    Fin.sum_univ_two, coherentControl_matrix]
+  rcases o with ⟨i,j⟩
+  fin_cases i <;> fin_cases j <;>
+    norm_num [jointReadout, rankOne, analysisVector, controlAmplitude,
+      Matrix.vecMulVec, Complex.real_smul, -HermitianMat.mat_apply]
+
+/-- The specified classical flag removes exactly these joint coherences. -/
+theorem classical_joint_probability (o : Fin 2 × Fin 2) :
+    (jointReadout.measure classicalControl o : ℝ) = 1/4 := by
+  change ⟪jointReadout.mats o, classicalControl.M⟫ = _
+  rw [HermitianMat.inner_eq_re_trace]
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Fintype.sum_prod_type,
+    Fin.sum_univ_two, classicalControl_matrix]
+  rcases o with ⟨i,j⟩
+  fin_cases i <;> fin_cases j <;>
+    norm_num [jointReadout, rankOne, analysisVector, controlAmplitude,
+      Matrix.vecMulVec, Complex.real_smul, -HermitianMat.mat_apply]
+
+/-- Both distributions are populated: no outcome was postselected or discarded. -/
+theorem populated_joint_control (o : Fin 2 × Fin 2) :
+    0 < (jointReadout.measure coherentControl o : ℝ) ∧
+    0 < (jointReadout.measure classicalControl o : ℝ) := by
+  rw [coherent_joint_probability, classical_joint_probability]
+  split_ifs <;> norm_num
+
+/-- A concrete accessible joint measurement separates the two specified states. -/
+theorem joint_states_distinct : coherentControl ≠ classicalControl := by
+  intro h
+  have hp := coherent_joint_probability (0,0)
+  rw [h, classical_joint_probability] at hp
+  norm_num at hp
+
+/-- Equal path and record marginals do not determine a joint state. -/
+theorem same_marginals_distinct_joint :
+    coherentControl.traceRight = classicalControl.traceRight ∧
+    coherentControl.traceLeft = classicalControl.traceLeft ∧
+    coherentControl ≠ classicalControl :=
+  ⟨control_path_marginals, control_record_marginals, joint_states_distinct⟩
+
+/-- The agreement extends to every finite POVM on the path subsystem. -/
+theorem control_all_path_readouts {X : Type*} [Fintype X] (M : POVM X (Fin 2)) :
+    M.measure coherentControl.traceRight = M.measure classicalControl.traceRight := by
+  rw [control_path_marginals]
+
+assert_pure_kernel portReadout
+assert_pure_kernel control_path_matrix
+assert_pure_kernel control_port_probability
+assert_pure_kernel partial_fringe
+assert_pure_kernel port_amplitude_agreement
+assert_pure_kernel partial_contrast
+assert_pure_kernel coherentControl_matrix
+assert_pure_kernel classicalControl_matrix
+assert_pure_kernel control_record_marginals
+assert_pure_kernel coherent_joint_probability
+assert_pure_kernel classical_joint_probability
+assert_pure_kernel populated_joint_control
+assert_pure_kernel joint_states_distinct
+assert_pure_kernel same_marginals_distinct_joint
+assert_pure_kernel control_all_path_readouts
+
+#check coherentControl
+#check classicalControl
+#check jointReadout
+
+assert_pure_kernel balancedState
+assert_pure_kernel balancedState_matrix
+assert_pure_kernel control_path_marginals
+assert_pure_kernel jointReadout
+
+assert_pure_kernel partialLaw_coherence
+end
+end PhysProof.AharonovBohmPhaseChannelBridge

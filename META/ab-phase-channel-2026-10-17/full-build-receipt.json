@@ -1,0 +1,26 @@
+{
+  "attempt": "build-full-10",
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof",
+    "PhysProof.Physics.Quantum.AharonovBohmPhaseChannel",
+    "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge"
+  ],
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.lean": "28c92b2b787515d9c331f3db26b012788083fada434bec10f647aa921a4ecdd6",
+    "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean": "e4917cb11d1c8b36b9eee166ab53d3f93a792203967420ef2dfc19b08b1d300e"
+  },
+  "started_at": "2026-10-17T21:14:31.090617+00:00",
+  "exit": 0,
+  "source_after_sha256": {
+    "PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.lean": "28c92b2b787515d9c331f3db26b012788083fada434bec10f647aa921a4ecdd6",
+    "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean": "e4917cb11d1c8b36b9eee166ab53d3f93a792203967420ef2dfc19b08b1d300e"
+  },
+  "source_frozen": true,
+  "finished_at": "2026-10-17T21:14:35.575056+00:00",
+  "jobs": 9085,
+  "raw_log": "build-full-10.log",
+  "raw_log_sha256": "261b7896f1280badd8fd838c5e468bbfa1df6c24d236f7852c88a7dbf761210c",
+  "root_linter_errors": 0
+}
