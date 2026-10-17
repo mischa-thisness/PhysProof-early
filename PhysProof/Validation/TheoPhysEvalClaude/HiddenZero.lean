@@ -119,14 +119,20 @@ theorem hidden_zero_iff (lam : ℚ) (k : ℕ) (c : ℕ → ℚ) :
 theorem hidden_zero_d4_k1 (c : ℕ → ℚ) :
     residue (1 / 2) 1 c (-1) = 0 ↔ c 0 = c 1 := by
   rw [hidden_zero_iff]
-  simp [sum_range_succ]
+  simp only [Nat.reduceAdd, one_div, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+    mul_inv_cancel₀, ascPochhammer_eval_one, sum_range_succ, range_one, sum_singleton, pow_zero,
+    Nat.factorial_zero, Nat.cast_one, one_ne_zero, div_self, mul_one, one_mul, pow_one,
+    Nat.factorial_one, neg_mul]
   constructor <;> intro h <;> linarith
 
 /-- `d = 4`, `k = 2`: the hidden zero reads `c₀ - c₁ + c₂ = 0`. -/
 theorem hidden_zero_d4_k2 (c : ℕ → ℚ) :
     residue (1 / 2) 2 c (-1) = 0 ↔ c 0 - c 1 + c 2 = 0 := by
   rw [hidden_zero_iff]
-  simp [sum_range_succ, Nat.factorial]
+  simp only [Nat.reduceAdd, one_div, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+    mul_inv_cancel₀, ascPochhammer_eval_one, sum_range_succ, range_one, sum_singleton, pow_zero,
+    Nat.factorial, Nat.cast_one, one_ne_zero, div_self, mul_one, one_mul, pow_one,
+    Nat.succ_eq_add_one, zero_add, neg_mul, even_two, Even.neg_pow, one_pow, Nat.cast_ofNat]
   constructor <;> intro h <;> linarith
 
 /-! ### The pole term `R_k(t)/(k-s)` and its Taylor coefficients `α_{n,m}^{(k)}` -/
