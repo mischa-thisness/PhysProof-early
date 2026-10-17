@@ -264,7 +264,7 @@ theorem re_inner_transfer_nonneg {β : ℝ} (hβ : 0 ≤ β) (f : State N ν) :
       (integrable_pairing ν hβ (s : State N ν) (s : State N ν))
     simp only [Complex.reCLM_apply] at hre
     erw [← hre]
-    have hp := wilsonTransferKernel_haar_complex_nonneg ν hβ hr hi
+    have hp := wilsonLinkReflectionGram_haar_complex_nonneg ν hβ hr hi
     convert hp using 1
     apply integral_congr_ae
     filter_upwards [Measure.quasiMeasurePreserving_fst.ae_eq_comp
