@@ -1,0 +1,430 @@
+{
+  "observed_at_utc": "2026-10-17T17:31:56.573445+00:00",
+  "result": "PASS",
+  "source_scopes_disjoint": true,
+  "lanes": [
+    {
+      "task": "sorkin-ensemble-estimator-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "25e179365b004e02aa838fea055f102403775f42",
+      "branch": "codex/sorkin-ensemble-estimator",
+      "worktree": "/home/mischa/.codex/worktrees/sorkin-ensemble-estimator/PhysProof",
+      "base": "1009a061d85b7de9e0a2eba192d5f32652cf825c",
+      "registry_dependencies": [
+        "sorkin-detector-response-2026-10-17"
+      ],
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "25e179365b004e02aa838fea055f102403775f42"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/SorkinEnsembleEstimator.lean",
+        "PhysProof/Validation/QuantumInfo/SorkinEnsembleBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/SorkinEnsembleEstimator.lean": "d0d66ca60b68da4444a690dc272f01841afb2818b32273b4c26738175482cf4d",
+        "PhysProof/Validation/QuantumInfo/SorkinEnsembleBridge.lean": "f85f561dfc16c7c8664a80d4e76d8d0fe9acc259c875e76713b049dbe4a2a7e0"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/sorkin-ensemble-estimator-2026-10-17/report.md",
+          "sha256": "3469898cdc848a1082c5262677e47d1cb7215cccc5622f25da92d24b6a684698"
+        },
+        {
+          "path": "META/sorkin-ensemble-estimator-2026-10-17/validation.json",
+          "sha256": "41ab144ea4bbaea2cae89ce740b353dcd43d854e325694897b7dfe6589cea948"
+        },
+        {
+          "path": "META/sorkin-ensemble-estimator-2026-10-17/source-check.json",
+          "sha256": "e0b94bd3cb388608aae07e33bf640883cc0c71d45cd96cfcf5bc71ed65a58783"
+        },
+        {
+          "path": "META/sorkin-ensemble-estimator-2026-10-17/review.json",
+          "sha256": "8cf90e4d903ba853ed9a1e27986ba3f02a46eb372a95be35a29e012259293702"
+        },
+        {
+          "path": "META/sorkin-ensemble-estimator-2026-10-17/build-logs.json",
+          "sha256": "2518de0d70e886d96cdf703b8a1a0b803ea99673a261a7ba7a3c6a26a52a5bcc"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/sorkin-ensemble-estimator-2026-10-17/build-01.log.gz",
+          "sha256": "c4e11037e69baff4c2c0673ea7c591f865813f4e2dcba6cc968eb7e5d648454d"
+        },
+        {
+          "path": "META/sorkin-ensemble-estimator-2026-10-17/build-02.log.gz",
+          "sha256": "49387d067958bde114e15fd6b2e8cc8ff0c599a2fea244cf8d39fa0652efbed3"
+        },
+        {
+          "path": "META/sorkin-ensemble-estimator-2026-10-17/build-03.log.gz",
+          "sha256": "d3b55adf1fa97db3a4c9390b0dcbaecb1de813fe0f0b2171f7f3f0e8632cb82d"
+        },
+        {
+          "path": "META/sorkin-ensemble-estimator-2026-10-17/build-04.log.gz",
+          "sha256": "aaa17930a38fa8e45c508cc030650617af00d1d305f67a1b94de9fdec5cdd255"
+        },
+        {
+          "path": "META/sorkin-ensemble-estimator-2026-10-17/build-full.log.gz",
+          "sha256": "5d21844c05c5b6f51d315cd10389467cc4bcc30bfb0571dc78f7ffc69c31f137"
+        }
+      ],
+      "full_logs": [
+        {
+          "archive": "META/sorkin-ensemble-estimator-2026-10-17/build-full.log.gz",
+          "member": null,
+          "raw_sha256": "d8adf9325e13e9eb7313fd168b80e5bf92f9c1d703b87a6c0b8f094212b16401",
+          "jobs": 9080
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    },
+    {
+      "task": "photon-counting-background-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "e86f26c4e16bdbe01a19322452ab3c454b2a8f22",
+      "branch": "codex/photon-counting-background",
+      "worktree": "/home/mischa/.codex/worktrees/photon-counting-background/PhysProof",
+      "base": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+      "registry_dependencies": [
+        "semiclassical-photon-counting-2026-10-17"
+      ],
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "e86f26c4e16bdbe01a19322452ab3c454b2a8f22"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/PhotonCountingBackground.lean",
+        "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/PhotonCountingBackground.lean": "72b86d02465886bf103429f00d5c54d062797bf580df1686992bb92feffab00c",
+        "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean": "051cb089e22b89fe5d447bd648aee42633aa5798302f88c65c263a42b1509ca4"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/photon-counting-background-2026-10-17/report.md",
+          "sha256": "c45ff00f8e3ed24e4fd1606f734bbf8dfe63a8bbe6542d0869e9cacfa45e256a"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/validation.json",
+          "sha256": "6227416feb2efc67737e3e0a70a611e211f13b6ec201d756d0e1774bb7bd4a84"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/preservation.json",
+          "sha256": "0f1263ed90ab37fb3ef70acecf5975d41d85d7f733da7cc0bceaad507f386da7"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/review.json",
+          "sha256": "d4a7de0b73f62176be03b72932cf8edbd26bb92b4f4802629d4f49e23b964151"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/primary-source.json",
+          "sha256": "f0cbf2cb6369799ca9b9adc407995a81bc1f7f78e8d2b196c636dc3d1905812f"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/build-04-full.log.gz",
+          "sha256": "e9983ad4aaab936547c867a45779157f6c398a777c32c1182bed6dcb8c6f12fb"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/evidence-index.json",
+          "sha256": "8f72265ea7abe5f786d7deb079d25e4a7f03e521683ad27e5034ee8c5f78b368"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/photon-counting-background-2026-10-17/build-01.console.log.gz",
+          "sha256": "0473e54a4ea05d64739920f538baea1ef51e2acc3ad9da117cc7c5081b713ad7"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/build-01.log.gz",
+          "sha256": "0473e54a4ea05d64739920f538baea1ef51e2acc3ad9da117cc7c5081b713ad7"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/build-02.console.log.gz",
+          "sha256": "e3df6c8d901ce260b6783e56e327aaeadaa118a5c4b91f2b9fac850d9216c8b1"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/build-02.log.gz",
+          "sha256": "e3df6c8d901ce260b6783e56e327aaeadaa118a5c4b91f2b9fac850d9216c8b1"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/build-03.console.log.gz",
+          "sha256": "e1c4aa6646a1295796bc2961dd9169f9c5b3aeb8c79eca137c5459ac2d7ff4b6"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/build-03.log.gz",
+          "sha256": "e1c4aa6646a1295796bc2961dd9169f9c5b3aeb8c79eca137c5459ac2d7ff4b6"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/build-04-full.console.log.gz",
+          "sha256": "e9983ad4aaab936547c867a45779157f6c398a777c32c1182bed6dcb8c6f12fb"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/build-04-full.log.gz",
+          "sha256": "e9983ad4aaab936547c867a45779157f6c398a777c32c1182bed6dcb8c6f12fb"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/references-self-test.log.gz",
+          "sha256": "65ec0fbdb82de8eb679dc0762319ec12febbcb27111b55df7b0f69975eaab165"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/scholarly-self-test.log.gz",
+          "sha256": "0225ffac7ed48a856e8d46191d739c5589d06779b8163c1c9ef475567f02bf93"
+        },
+        {
+          "path": "META/photon-counting-background-2026-10-17/untitled-audit.log.gz",
+          "sha256": "d60cbbd68e7b4354bafdaf6fb6b2d1521b515e036a471c4fbe66222e85d3d183"
+        }
+      ],
+      "full_logs": [
+        {
+          "archive": "META/photon-counting-background-2026-10-17/build-04-full.console.log.gz",
+          "member": null,
+          "raw_sha256": "8626598b52025fcdf5d882a6fde43bdc12fe7e1ea968d1bd3d75ae67642f9784",
+          "jobs": 9082
+        },
+        {
+          "archive": "META/photon-counting-background-2026-10-17/build-04-full.log.gz",
+          "member": null,
+          "raw_sha256": "8626598b52025fcdf5d882a6fde43bdc12fe7e1ea968d1bd3d75ae67642f9784",
+          "jobs": 9082
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    },
+    {
+      "task": "canonical-feedback-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "9760ebe64e0f6ee0b7a583dae898a21520b5b739",
+      "branch": "codex/canonical-feedback",
+      "worktree": "/home/mischa/.codex/worktrees/canonical-feedback/PhysProof",
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "registry_dependencies": [],
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "9760ebe64e0f6ee0b7a583dae898a21520b5b739",
+        "228e5b5100ef16a8612f96ec606977e9c352d18c"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Foundations/InformationThermodynamics/CanonicalFeedback.lean",
+        "PhysProof/Validation/InformationEngineTest.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Foundations/InformationThermodynamics/CanonicalFeedback.lean": "6046ba7ccfb6d69fbc8f11dd32a463bb918dfb16ef2e6ee3834c96df702d4385",
+        "PhysProof/Validation/InformationEngineTest.lean": "467977744803f6dfba73e72f432a6aa610feb0dd4b8901f3be2dbebce1d6ccfa"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/canonical-feedback-2026-10-17/report.md",
+          "sha256": "9685d7179568c7855874866087be6eb46ed35733ff1f616ca0f8fbf2a2dde2c4"
+        },
+        {
+          "path": "META/canonical-feedback-2026-10-17/validation.json",
+          "sha256": "2dd527c8c4e387c9231e9292600f3e348242e4d1ce9db75818e75172e244b9b4"
+        },
+        {
+          "path": "META/canonical-feedback-2026-10-17/preservation.json",
+          "sha256": "209e84956b909f530c768fdee8fdc498cb97fdbbf9ad87c9ecdabeff2e0436e9"
+        },
+        {
+          "path": "META/canonical-feedback-2026-10-17/handoff.json",
+          "sha256": "b76e14d868c26a1e2a51b68ec89c378d56644f070c726c95f6cc963fdebb185d"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/canonical-feedback-2026-10-17/logs.tar.gz",
+          "sha256": "66da708e3785fac6a6f7945cc8eccfe8c9d282ee2ab5c54eddfead68d7c911bd"
+        }
+      ],
+      "full_logs": [
+        {
+          "archive": "META/canonical-feedback-2026-10-17/logs.tar.gz",
+          "member": "build-full-01.log",
+          "raw_sha256": "e7fe5b8c66e6d0921ddcdc1c60a650ad2a9691a59c0d8d12198b15edc0fae580",
+          "jobs": 9080
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    },
+    {
+      "task": "ghz-fidelity-witness-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+      "branch": "codex/ghz-fidelity-witness",
+      "worktree": "/home/mischa/.codex/worktrees/ghz-fidelity-witness/PhysProof",
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "registry_dependencies": [],
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "a3ac18682e7bb443ddabf29cd5cb2b9f30591445"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+        "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/GHZFidelityWitness.lean": "990613d192c0f797da5879cbcb9f3e7e747e214aa411294ab74f9e74a773cb14",
+        "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean": "b37c371d1e6cc03a738eda0f3b30881e3eed6a5a71870e29900770de0daa500d"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/validation.json",
+          "sha256": "3937f4182ea0b0c18421524eac7827e9e4f3b7e1232dbd5f2cd288eb35fa379a"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/handoff.md",
+          "sha256": "b10d3acd8b5fa40565a334575aa5e5e72710fffe6258c1eb54254919522b6876"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/review.md",
+          "sha256": "cd97a61a2b08bbb3e712455ae04cf0b9181b8b3404cf0876ad2a8b5be0895fd6"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/source-audit.md",
+          "sha256": "2f0a3c630e37ea48cfab64ce05247498df6987898c69f5762a23f3dbd6b5cd41"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/preservation.json",
+          "sha256": "7e709660f85334028a5fae5a013ae88082228a406b1de186a57261332d19a124"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/primary-source-hashes.json",
+          "sha256": "541545236f8f5dcf013448cd5cdb873e3d4bc5fa1ffcdd1ffaf03e1f472445bb"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/log-archive-index.json",
+          "sha256": "bfe891f5e957c7af16e0d4233b75e24253a998741e5f539fe6841d4143aca522"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/build-full-01.log.gz",
+          "sha256": "a9bb9e15f80966d381ecfd4dc4ba683ab40dffc01f909bac0906710f1f5a33ce"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/conditional-form.json",
+          "sha256": "ada7eebcd22e78e22e6c62224901a043aa552373aaf59e91777c3bbb3cc73c67"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/axiom-discharge.json",
+          "sha256": "d5f313d512d66f2bee05acdf40415bb82d829b97885dc981515106f16bc540fc"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/exfalso-vacuous.json",
+          "sha256": "a4000389bb45cc0987b76bd7762a81e9f3d241946b810ea66e85de5db7b5bb2d"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/journal.md",
+          "sha256": "f8b365efd1199e55224e4206c6698114e69f54049f2037d7e60b3673d6ac2a16"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/bourennane-download.log.gz",
+          "sha256": "05e5e412fedb80a6ceff47a1d61bd9299b6b46b0814aad3ee3fc88a2c8a1e425"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/bourennane-lookup-stderr.log.gz",
+          "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/build-01-console.log.gz",
+          "sha256": "d8e97dae7e2623d4cbd56bbf06e70170aade027e8f33aa46b45e6c535b5b5a63"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/build-01.log.gz",
+          "sha256": "d8e97dae7e2623d4cbd56bbf06e70170aade027e8f33aa46b45e6c535b5b5a63"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/build-02-console.log.gz",
+          "sha256": "f7e84ff23635b99fadb98e369681275f2739ec0fde6a66a64590f88bfe91ff4c"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/build-02.log.gz",
+          "sha256": "f7e84ff23635b99fadb98e369681275f2739ec0fde6a66a64590f88bfe91ff4c"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/build-03-console.log.gz",
+          "sha256": "88facc0e4d420b48107037a9c5ad70dc4a05ef8c0d3a93f285de20640835b46f"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/build-03.log.gz",
+          "sha256": "88facc0e4d420b48107037a9c5ad70dc4a05ef8c0d3a93f285de20640835b46f"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/build-04-console.log.gz",
+          "sha256": "61c7e3a5ca20e134500fb89d5861dcc33ae2a6c0d6136d58b6ebe5284cd632c0"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/build-04.log.gz",
+          "sha256": "61c7e3a5ca20e134500fb89d5861dcc33ae2a6c0d6136d58b6ebe5284cd632c0"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/build-05-console.log.gz",
+          "sha256": "ded5e8c467b364e068693ba11dfe2c1947bc78f9fbe747e78e34937b5940dad0"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/build-05.log.gz",
+          "sha256": "ded5e8c467b364e068693ba11dfe2c1947bc78f9fbe747e78e34937b5940dad0"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/build-full-01-console.log.gz",
+          "sha256": "a9bb9e15f80966d381ecfd4dc4ba683ab40dffc01f909bac0906710f1f5a33ce"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/build-full-01.log.gz",
+          "sha256": "a9bb9e15f80966d381ecfd4dc4ba683ab40dffc01f909bac0906710f1f5a33ce"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/chen-source-download-02.log.gz",
+          "sha256": "0645099da3027291aa59fa81733401e393e439953224f33dc14207dcf0406292"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/chen-source-download.log.gz",
+          "sha256": "685d8555de19e5aae03305deca63953953f4aad53bd52ecc3b14f4add9a0a15b"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/reference-self-test.log.gz",
+          "sha256": "65ec0fbdb82de8eb679dc0762319ec12febbcb27111b55df7b0f69975eaab165"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/scholarly-self-test.log.gz",
+          "sha256": "0225ffac7ed48a856e8d46191d739c5589d06779b8163c1c9ef475567f02bf93"
+        },
+        {
+          "path": "META/ghz-fidelity-witness-2026-10-17/untitled-audit.log.gz",
+          "sha256": "a7111e9489cd5bc4033f7d8dc2ecaffd814f6cbd06788879fbe899125b9d176e"
+        }
+      ],
+      "full_logs": [
+        {
+          "archive": "META/ghz-fidelity-witness-2026-10-17/build-full-01-console.log.gz",
+          "member": null,
+          "raw_sha256": "9a6165dfcf87d89ba136138c2ab1c9733a66460e4cede1be6e12225891031728",
+          "jobs": 9080
+        },
+        {
+          "archive": "META/ghz-fidelity-witness-2026-10-17/build-full-01.log.gz",
+          "member": null,
+          "raw_sha256": "9a6165dfcf87d89ba136138c2ab1c9733a66460e4cede1be6e12225891031728",
+          "jobs": 9080
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    }
+  ],
+  "limits": [
+    "Four separately built submissions; combined integration remains unverified",
+    "New standalone bridge imports are integration work, checked explicitly in targeted builds",
+    "No fresh whole-environment kernel replay, hosted CI, publication or apparatus calibration",
+    "Registry, branch and remote states are observations and may change after this receipt"
+  ]
+}
