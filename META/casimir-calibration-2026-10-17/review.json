@@ -1,0 +1,23 @@
+{
+  "reviewer": "Root Codex experimental derivation coordinator",
+  "channel": "independent read-only collaboration review",
+  "result": "PASS",
+  "time": "2026-10-17T18:52:28.413386+00:00",
+  "reviewed_source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalCalibration.lean": "6f905f0f708bcd8d8e3669c4f086dbe09ea96175fdf03847a3db20136eebaf5b",
+    "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean": "2acce61b4b4f04361eb4643510d9e16f455c8cdd848b7c9a14245a08af0fda8b"
+  },
+  "final_source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalCalibration.lean": "6f905f0f708bcd8d8e3669c4f086dbe09ea96175fdf03847a3db20136eebaf5b",
+    "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean": "4ccaed1318a6ace0714839583ce06c02524d21f5fdf85b9d0662132c4a815413"
+  },
+  "findings": [
+    "Numerator decomposition, positive lever floor, m^4 denominator bound, nonzero-amplitude ODE connection and populated two-calibration controls sound.",
+    "Joint deterministic tolerance and angular-frequency assumptions explicit; gradient distinct from old force ratio."
+  ],
+  "requested_change": "Replace sign theorem docstring only-when language by sufficient-certificate wording.",
+  "change_applied": "A positive calibrated lower endpoint certifies the gradient sign.",
+  "proof_bodies_unchanged": true,
+  "final_hash_transfer_confirmed_by_reviewer": true,
+  "confirmation": "Root message confirmed unchanged theory and docstring-only bridge correction before full build."
+}
