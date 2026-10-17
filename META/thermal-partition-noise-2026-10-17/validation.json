@@ -1,0 +1,28 @@
+{
+  "base": "75afc2f4b4f125f24a91e1e3decd0d0d66684e9d",
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/ThermalPartitionNoise.lean": "158f3db4b60863ac2c55c8af3c7ddbd49bb1609605190d647ef414a828469133",
+    "PhysProof/Validation/CondensedMatter/ThermalPartitionBridge.lean": "a679418eb414f0483f9c44ff1c45317cc28b1914c1ef8d1ed0b19bfb80771ad5"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "worker_identity": "Codex thermal partition noise worker",
+  "investigation_id": "thermal-partition-noise-2026-10-17",
+  "session_id": null,
+  "LAKE_NO_EMIT": "1",
+  "targeted_command": "bash scripts/lake-build.sh PhysProof.Physics.CondensedMatter.ThermalPartitionNoise PhysProof.Validation.CondensedMatter.ThermalPartitionBridge",
+  "targeted_log": "build-05.log",
+  "targeted_exit": 0,
+  "targeted_jobs": 8273,
+  "full_build": "PASS",
+  "limits": [
+    "private incremental cache",
+    "not clean kernel replay",
+    "no hosted CI",
+    "not integrated or published"
+  ],
+  "full_command": "bash scripts/lake-build.sh PhysProof PhysProof.Physics.CondensedMatter.ThermalPartitionNoise PhysProof.Validation.CondensedMatter.ThermalPartitionBridge",
+  "full_log": "build-full-01.log",
+  "full_exit": 0,
+  "full_jobs": 9082,
+  "source_hashes_match_before_after_full_build": true
+}
