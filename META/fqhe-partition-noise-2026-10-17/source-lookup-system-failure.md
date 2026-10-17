@@ -1,0 +1,1 @@
+System Python 3.14 lookup failed before any query: argparse rejects the unescaped %PDF- help text at scripts/scholarly-search.py:2310 (ValueError: badly formed help string). The repository script was left unchanged. Bundled Python was then used successfully; see source-lookup-bundled.json.

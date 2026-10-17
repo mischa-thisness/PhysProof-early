@@ -203,6 +203,7 @@ PAPER: Tsui, Störmer, Gossard, "Two-dimensional magnetotransport in the extreme
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Physics.CondensedMatter.PartitionNoise
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -640,5 +641,69 @@ theorem dolev_fraction_matches_derived (e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0)
 #check mooreRead_half_flux_pumped_charge
 #check mooreRead_quarter_charge
 #check dolev_fraction_matches_derived
+
+/-! ## Conditional finite-window partition-noise bridge
+
+The imported statistical model derives the noise/current ratio from normalized
+Boolean trial weights and factorized pair moments. The following theorems place
+its ideal inferred charge in the existing stored intervals. They do not prove
+that an apparatus obeys that finite-trial law, that a finite-window variance equals
+its spectral density, or that the stored uncertainties have been source-audited.
+
+Charges below are expressed in units of elementary charge. The one-third and
+one-quarter carrier charges are inputs to this inference model; their microscopic
+origin and filling-factor assignment are not derived by these bridges. Agreement
+with the quarter-charge record alone does not select a Pfaffian topological order.
+The de Picciotto preprint's p.2 Eq.(2) uses a finite-temperature interpolation and
+separate transmission, thermal and amplifier calibration; its zero-temperature
+partition component is the limited operational model formalized here.
+-/
+
+section FQHEPartitionNoiseBridge
+open Physics.CondensedMatter.PartitionNoise
+variable {Ω ι : Type*} [Fintype Ω] [Fintype ι]
+
+/-- Under the ideal partition assumptions, one-third charge is reconstructed
+inside the unchanged stored de Picciotto interval. -/
+theorem fqhe_partition_third_in_stored_interval (M : Trials Ω ι)
+    (hn : 0 < Fintype.card ι) {T : ℝ} (hT : 0 < T)
+    (hp : 0 < M.p) (hp1 : M.p < 1) :
+    inferredCharge (M.windowNoise (1/3) T) (M.current (1/3) T) M.p ∈
+      depicciotto_1997_fqhe_quasiparticle_charge_third.interval := by
+  rw [M.inferred_charge_eq hn (by norm_num) hT hp hp1]
+  norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third]
+
+/-- The same conditional inference with quarter charge lies in the unchanged
+Dolev interval; this does not distinguish states having the same carrier charge. -/
+theorem fqhe_partition_quarter_in_stored_interval (M : Trials Ω ι)
+    (hn : 0 < Fintype.card ι) {T : ℝ} (hT : 0 < T)
+    (hp : 0 < M.p) (hp1 : M.p < 1) :
+    inferredCharge (M.windowNoise (1/4) T) (M.current (1/4) T) M.p ∈
+      dolev_2008_fqhe_quasiparticle_charge_quarter.interval := by
+  rw [M.inferred_charge_eq hn (by norm_num) hT hp hp1]
+  norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+
+/-- With the same model assumptions and calibrated transmission, whole-charge
+carriers are excluded by the stored one-third interval. Unknown transmission or
+correlated trials are genuine exceptions, witnessed in `PartitionNoise`. -/
+theorem fqhe_partition_full_charge_outside_stored_interval (M : Trials Ω ι)
+    (hn : 0 < Fintype.card ι) {T : ℝ} (hT : 0 < T)
+    (hp : 0 < M.p) (hp1 : M.p < 1) :
+    inferredCharge (M.windowNoise 1 T) (M.current 1 T) M.p ∉
+      depicciotto_1997_fqhe_quasiparticle_charge_third.interval := by
+  rw [M.inferred_charge_eq hn (by norm_num) hT hp hp1]
+  norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third]
+
+example :
+    let M := independentPair (1/2) (by norm_num) (by norm_num)
+    inferredCharge (M.windowNoise (1/3) 1) (M.current (1/3) 1) M.p ∈
+      depicciotto_1997_fqhe_quasiparticle_charge_third.interval := by
+  dsimp
+  apply fqhe_partition_third_in_stored_interval <;> norm_num [independentPair]
+
+assert_pure_kernel fqhe_partition_third_in_stored_interval
+assert_pure_kernel fqhe_partition_quarter_in_stored_interval
+assert_pure_kernel fqhe_partition_full_charge_outside_stored_interval
+end FQHEPartitionNoiseBridge
 
 end PhysProof
