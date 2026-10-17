@@ -61,8 +61,14 @@ theorem degreeBound_pos_of_two_le (hd : 2 ≤ d) : 0 < degreeBound d := by
 theorem degreeBound_real_pos_of_two_le (hd : 2 ≤ d) : (0 : ℝ) < degreeBound d := by
   exact_mod_cast degreeBound_pos_of_two_le hd
 
+/-- The plaquette-graph degree constant in two dimensions: `4·(2·(2-1)-1) = 4`.
+This is the smallest dimension where the constant is positive. -/
 theorem degreeBound_two : degreeBound 2 = 4 := by decide
+/-- The plaquette-graph degree constant in three dimensions: `4·(2·(3-1)-1) = 12`. -/
 theorem degreeBound_three : degreeBound 3 = 12 := by decide
+/-- The plaquette-graph degree constant in four dimensions: `4·(2·(4-1)-1) = 20`,
+the numeral that `WilsonStrongCouplingDecay` pins into `decayRate` and the
+thresholds `1/80 = 1/(4·20)` and `1/160 = 1/(8·20)`. -/
 theorem degreeBound_four : degreeBound 4 = 20 := by decide
 
 /-! ## The general exponential rate -/
