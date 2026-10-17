@@ -1,0 +1,9 @@
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "/tmp" (codex_home: AbsolutePathBuf("/tmp/codex-home"))
+Reading additional input from stdin...
+{"type":"thread.started","thread_id":"01a14ae6-9e7e-72b2-886d-06b319e06c9c"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll create `/app/smoke.txt` with the exact contents requested.\n"}}
+{"type":"item.started","item":{"id":"item_1","type":"command_execution","command":"/bin/bash -lc \"printf 'SMOKE_OK\\\\n' > /app/smoke.txt\"","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_1","type":"command_execution","command":"/bin/bash -lc \"printf 'SMOKE_OK\\\\n' > /app/smoke.txt\"","aggregated_output":"","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"Created `/app/smoke.txt` containing exactly `SMOKE_OK` followed by one newline."}}
+{"type":"turn.completed","usage":{"input_tokens":23415,"cached_input_tokens":11520,"cache_write_input_tokens":0,"output_tokens":92,"reasoning_output_tokens":0}}

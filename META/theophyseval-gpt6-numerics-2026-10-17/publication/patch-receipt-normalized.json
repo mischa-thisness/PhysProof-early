@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "action": "prepare_patch_only_no_application",
+  "checkout": "/home/mischa/.codex/worktrees/theophyseval-gpt6/PhysProof",
+  "input_sha256": {
+    "dashboard/src/index.js": "f390e73bab0dd5ecce0dc70a7d3b5020f0a3c203a00795dc5624dcb3c0a6f11a",
+    "dashboard/src/html/papers.js": "9c2f40bc74e161ae29feb3307791fe12c2554e86b48fbb0fafe57559d15b6ba8",
+    "dashboard/src/lib/site-registry.js": "47670084953dac78748331465d581e49716c605303518f6b096633ca9fd49d1d",
+    "dashboard/src/lib/reading-guide.js": "6e293ecae53ad7dbfdadfffd5b4f6176e3e69e2ebab8b349ef724e08a0b5f34c",
+    "dashboard/esbuild.config.mjs": "149c2c33a418de34fb07b4b00a214716df5c5923da3f7a5cbc618cc8c8965f46",
+    "dashboard/src/data/glossary-coverage.json": "d3d3d26affeb36acddf5752318a2adf35181f6b19848a167dc5c34c29ee11c6b",
+    "Papers/README.md": "e23e118ba50e6e2b9553ae6acc606c7448978a83add4837facc2422f656765ef"
+  },
+  "output_sha256": {
+    "dashboard/src/index.js": "8101333d831a94161786d1eeb5110d76b40b61378ff62528194fa725ae1bef13",
+    "dashboard/src/html/papers.js": "7a10748cdf446a6e2201827e5d0ef9c441da55f091192a3cb3a7c8d4eda80925",
+    "dashboard/src/lib/site-registry.js": "18bddb1ee0741a797cf88ef429ddc2abca03e8e353a50999df9cc7861e5e4906",
+    "dashboard/src/lib/reading-guide.js": "41bd8df05fa8a7d992d50e9e8c87e079bb269b12331111f78ec02af7c44213ab",
+    "dashboard/esbuild.config.mjs": "656d4ed1067de0b4df50acd6da4ba3ce42361383ad89415cd230355763b3f009",
+    "dashboard/src/data/glossary-coverage.json": "82a6c296073d1a2e57482115255d570fa872828508b7d7db718b9d19d28b6ca7",
+    "Papers/README.md": "a2bd3603adf83289f0dcee914db1f83edda6e44df121c5d25b1f5fe52d9499f4"
+  },
+  "patch_sha256": "36d527aacd4f0bce716999447527953cd082f961f25202c0c2ed421dcd5e56f9",
+  "requires_named_integrator_and_claim_resolution": true,
+  "publication_status": "unapplied_unbuilt_unpublished",
+  "public_inputs_required": [
+    "main.tex",
+    "index.html",
+    "build_web.py",
+    "web-receipt.json",
+    "publication-audit.json",
+    "source-audit.json"
+  ],
+  "limits": "This does not inspect paper evidence, authenticate results, build the complete Worker, compile Lean, or establish a successful deployment."
+}

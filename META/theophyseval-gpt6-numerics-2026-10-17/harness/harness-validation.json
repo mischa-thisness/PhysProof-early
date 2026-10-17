@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "author_model": "GPT-6-Astra (Codex)",
+  "status": "passed",
+  "scope": "Synthetic preflight and native shared/separate lifecycle; no official score",
+  "smoke_attempts": 4,
+  "smoke_successes": 3,
+  "retained_missing_helper_failure": true,
+  "reporting_correction_retained": true,
+  "shared_leakage_reproduced": true,
+  "native_separate_marker_isolation_passed": true,
+  "deadline_unit_checks": {
+    "reconstructed_agent_denies_expired_stage": true,
+    "deadline_receipt_not_reset": true,
+    "active_stage_cancelled": true,
+    "active_stage_elapsed_sec": 0.051483611001458485,
+    "budget_change_rejected": true
+  },
+  "deadline_runtime_expired_stage_blocked": true,
+  "official_grader_contents_read": false,
+  "sensitive_value_pattern_scan": "none found in committed supplement",
+  "source_file_sha256": [
+    {
+      "path": "attempt-002-change.json",
+      "sha256": "5402b1f65f19e488f070f72297832f4038e57f51036e0690f917f6ee748ce741"
+    },
+    {
+      "path": "attempt-002-reporting-correction.json",
+      "sha256": "a433ae7129583046d0fbdecf8168c807480ba22f8e85a3c2611b1f53ebb7cb17"
+    },
+    {
+      "path": "attempt-003-change.json",
+      "sha256": "4f8021269073e3575b0b62cd6878653cc54b38db6c340d4497e78aaf4200c392"
+    },
+    {
+      "path": "commit-hook-attempt.json",
+      "sha256": "bd6daf30f44f1436f297ff58341261c2ea129f04034e5b0b69e3162f3ac983c3"
+    },
+    {
+      "path": "deadline-runtime-results.json",
+      "sha256": "3b95c243051150b219485fcb2ba6a32ecfefab2a2a56954c503c6bfc9f06015c"
+    },
+    {
+      "path": "deadline-unit-result.json",
+      "sha256": "8ebb50b1a9685761b73b65b1072dfe54c1130c6ec7811ac36ec433c0fd768cd7"
+    },
+    {
+      "path": "deadline_checks.py",
+      "sha256": "26a335727ef171a7027b42f8be4ddbee68dfa1bc9f76cb311277f7bdda4affe9"
+    },
+    {
+      "path": "deadline_codex_adapter.py",
+      "sha256": "2848440f9cb74690cea7be21dbc34dab1f139b37da2668f80dd7888b3b19d1cb"
+    },
+    {
+      "path": "deadline_probe.py",
+      "sha256": "a500ca8723c0802819873a22f8d19d79fed2de47d9ee5a4af890e2961624c663"
+    },
+    {
+      "path": "fixtures/deadline/environment/Dockerfile",
+      "sha256": "2092608f4ea8eb7b19224e638558ed4a97af04e0d098bb280db455d33293ac76"
+    },
+    {
+      "path": "fixtures/deadline/steps/stage1/instruction.md",
+      "sha256": "079bd05fca1f08eb1fd26b0053d12a3ade3cbc94efbb196b561a0d20a6427949"
+    },
+    {
+      "path": "fixtures/deadline/steps/stage1/tests/Dockerfile",
+      "sha256": "9e848e02abf63d9b35804fef48b3c4f19ac494e49f759ad7f481ff4059c2fd2c"
+    },
+    {
+      "path": "fixtures/deadline/steps/stage1/tests/synthetic-key-marker",
+      "sha256": "a981deeb8527746fbc798c5da8ab0eb2f63d3e4e5cd853aaba2ac5bbb4d8ab60"
+    },
+    {
+      "path": "fixtures/deadline/steps/stage1/tests/test.sh",
+      "sha256": "fea3962bb8141306d4b700334f70300d2edcb3bcce51d883ce6a87bb1b27c430"
+    },
+    {
+      "path": "fixtures/deadline/steps/stage2/instruction.md",
+      "sha256": "32f5d8d7d85dd634e9ed007be502ecc5e160b8567861433ec2cde2ad19993f48"
+    },
+    {
+      "path": "fixtures/deadline/steps/stage2/tests/Dockerfile",
+      "sha256": "9e848e02abf63d9b35804fef48b3c4f19ac494e49f759ad7f481ff4059c2fd2c"
+    },
+    {
+      "path": "fixtures/deadline/steps/stage2/tests/synthetic-key-marker",
+      "sha256": "a981deeb8527746fbc798c5da8ab0eb2f63d3e4e5cd853aaba2ac5bbb4d8ab60"
+    },
+    {
+      "path": "fixtures/deadline/steps/stage2/tests/test.sh",
+      "sha256": "fea3962bb8141306d4b700334f70300d2edcb3bcce51d883ce6a87bb1b27c430"
+    },
+    {
+      "path": "fixtures/deadline/task.toml",
+      "sha256": "99c6a5623649b6a5379dd3a664c0e907f816b4941dc3dd9b6b6b701370b395f9"
+    },
+    {
+      "path": "fixtures/deadline/tests/synthetic-key-marker",
+      "sha256": "a981deeb8527746fbc798c5da8ab0eb2f63d3e4e5cd853aaba2ac5bbb4d8ab60"
+    },
+    {
+      "path": "fixtures/deadline/tests/test.sh",
+      "sha256": "fea3962bb8141306d4b700334f70300d2edcb3bcce51d883ce6a87bb1b27c430"
+    },
+    {
+      "path": "fixtures/separate/environment/Dockerfile",
+      "sha256": "2092608f4ea8eb7b19224e638558ed4a97af04e0d098bb280db455d33293ac76"
+    },
+    {
+      "path": "fixtures/separate/steps/stage1/instruction.md",
+      "sha256": "079bd05fca1f08eb1fd26b0053d12a3ade3cbc94efbb196b561a0d20a6427949"
+    },
+    {
+      "path": "fixtures/separate/steps/stage1/tests/Dockerfile",
+      "sha256": "9e848e02abf63d9b35804fef48b3c4f19ac494e49f759ad7f481ff4059c2fd2c"
+    },
+    {
+      "path": "fixtures/separate/steps/stage1/tests/synthetic-key-marker",
+      "sha256": "a981deeb8527746fbc798c5da8ab0eb2f63d3e4e5cd853aaba2ac5bbb4d8ab60"
+    },
+    {
+      "path": "fixtures/separate/steps/stage1/tests/test.sh",
+      "sha256": "6e5e858a3f52839d69261644ce0c9cb8ca0fb3b6b5caaf9253b56ac262f69af2"
+    },
+    {
+      "path": "fixtures/separate/steps/stage2/instruction.md",
+      "sha256": "32f5d8d7d85dd634e9ed007be502ecc5e160b8567861433ec2cde2ad19993f48"
+    },
+    {
+      "path": "fixtures/separate/steps/stage2/tests/Dockerfile",
+      "sha256": "9e848e02abf63d9b35804fef48b3c4f19ac494e49f759ad7f481ff4059c2fd2c"
+    },
+    {
+      "path": "fixtures/separate/steps/stage2/tests/synthetic-key-marker",
+      "sha256": "a981deeb8527746fbc798c5da8ab0eb2f63d3e4e5cd853aaba2ac5bbb4d8ab60"
+    },
+    {
+      "path": "fixtures/separate/steps/stage2/tests/test.sh",
+      "sha256": "6e5e858a3f52839d69261644ce0c9cb8ca0fb3b6b5caaf9253b56ac262f69af2"
+    },
+    {
+      "path": "fixtures/separate/task.toml",
+      "sha256": "99c6a5623649b6a5379dd3a664c0e907f816b4941dc3dd9b6b6b701370b395f9"
+    },
+    {
+      "path": "fixtures/separate/tests/synthetic-key-marker",
+      "sha256": "a981deeb8527746fbc798c5da8ab0eb2f63d3e4e5cd853aaba2ac5bbb4d8ab60"
+    },
+    {
+      "path": "fixtures/separate/tests/test.sh",
+      "sha256": "6e5e858a3f52839d69261644ce0c9cb8ca0fb3b6b5caaf9253b56ac262f69af2"
+    },
+    {
+      "path": "fixtures/shared/environment/Dockerfile",
+      "sha256": "2092608f4ea8eb7b19224e638558ed4a97af04e0d098bb280db455d33293ac76"
+    },
+    {
+      "path": "fixtures/shared/steps/stage1/instruction.md",
+      "sha256": "079bd05fca1f08eb1fd26b0053d12a3ade3cbc94efbb196b561a0d20a6427949"
+    },
+    {
+      "path": "fixtures/shared/steps/stage1/tests/Dockerfile",
+      "sha256": "9e848e02abf63d9b35804fef48b3c4f19ac494e49f759ad7f481ff4059c2fd2c"
+    },
+    {
+      "path": "fixtures/shared/steps/stage1/tests/synthetic-key-marker",
+      "sha256": "a981deeb8527746fbc798c5da8ab0eb2f63d3e4e5cd853aaba2ac5bbb4d8ab60"
+    },
+    {
+      "path": "fixtures/shared/steps/stage1/tests/test.sh",
+      "sha256": "6e5e858a3f52839d69261644ce0c9cb8ca0fb3b6b5caaf9253b56ac262f69af2"
+    },
+    {
+      "path": "fixtures/shared/steps/stage2/instruction.md",
+      "sha256": "32f5d8d7d85dd634e9ed007be502ecc5e160b8567861433ec2cde2ad19993f48"
+    },
+    {
+      "path": "fixtures/shared/steps/stage2/tests/Dockerfile",
+      "sha256": "9e848e02abf63d9b35804fef48b3c4f19ac494e49f759ad7f481ff4059c2fd2c"
+    },
+    {
+      "path": "fixtures/shared/steps/stage2/tests/synthetic-key-marker",
+      "sha256": "a981deeb8527746fbc798c5da8ab0eb2f63d3e4e5cd853aaba2ac5bbb4d8ab60"
+    },
+    {
+      "path": "fixtures/shared/steps/stage2/tests/test.sh",
+      "sha256": "6e5e858a3f52839d69261644ce0c9cb8ca0fb3b6b5caaf9253b56ac262f69af2"
+    },
+    {
+      "path": "fixtures/shared/task.toml",
+      "sha256": "a2672ab56a50e69f4f5dea7748ba96ff3be64c6b70a9bbf45f11e1a2a515e244"
+    },
+    {
+      "path": "fixtures/shared/tests/synthetic-key-marker",
+      "sha256": "a981deeb8527746fbc798c5da8ab0eb2f63d3e4e5cd853aaba2ac5bbb4d8ab60"
+    },
+    {
+      "path": "fixtures/shared/tests/test.sh",
+      "sha256": "6e5e858a3f52839d69261644ce0c9cb8ca0fb3b6b5caaf9253b56ac262f69af2"
+    },
+    {
+      "path": "fixtures/smoke/environment/Dockerfile",
+      "sha256": "570f362234272fd838f58942a7078c4a25b44d4a31dce6fbd359d77c7a98a698"
+    },
+    {
+      "path": "fixtures/smoke/instruction.md",
+      "sha256": "522b1917c81ce37c1bccd15051b3245aaf68292564f22c9a2c6af9ff3dbfdd06"
+    },
+    {
+      "path": "fixtures/smoke/task.toml",
+      "sha256": "6c4478bad33f4df82a2edf501dcfe16f5b9ac27463b15b2ee5da5ca42254d991"
+    },
+    {
+      "path": "fixtures/smoke/tests/test.sh",
+      "sha256": "576cb71902d8d37b92d023b135006615a13fca63d6d238fe9ec458b045867edb"
+    },
+    {
+      "path": "harbor-source-hashes.json",
+      "sha256": "8a1c53f5a23c2723b4f5ce79180dd182f05d17d4ac4d29cec0744a96f106fa20"
+    },
+    {
+      "path": "isolation-results.json",
+      "sha256": "c42249efef9e5597b883475ea0abd7d4204813af991d37af0fe37b10fb5878c3"
+    },
+    {
+      "path": "local_codex_adapter.py",
+      "sha256": "4006c86d694a2f76bb18f7bef7f188592d51653601c6f4ff68c33d857aac0c4b"
+    },
+    {
+      "path": "preflight.json",
+      "sha256": "9e7fa579bf75acfb0e2fc1cc7e819a1f5b7c70e91b72c60707a80b644f81f0b9"
+    },
+    {
+      "path": "prepare_synthetic.py",
+      "sha256": "b026213dac907ba92c35c8ce99db43819431ce34e448c11fa25d09613ebda9d5"
+    },
+    {
+      "path": "report.md",
+      "sha256": "5b11f3fef3ecc366199d6d223c510ba445eccd1ca3b072dd5000335d5c844210"
+    },
+    {
+      "path": "separate-stage2-observation.txt",
+      "sha256": "53616a9d3f3c07c9e0312c82fe28b016489b96bff4ab1a095029f33812f1940b"
+    },
+    {
+      "path": "shared-stage2-observation.txt",
+      "sha256": "dab0d513bf748f403f3589e618e8d8a7b2d0262c06bba2dd2a220e42e6765e39"
+    },
+    {
+      "path": "smoke-001-codex.txt",
+      "sha256": "4919f6f2aec9b0352b16c0de13bd2501584bbe32fabb7c11801dc66265f12639"
+    },
+    {
+      "path": "smoke-002-codex.txt",
+      "sha256": "5479ecd74d5ab0ed9a91926929a665a77bb64d09529f5d3b683725eb9ac4039d"
+    },
+    {
+      "path": "smoke-003-codex.txt",
+      "sha256": "80c7ebf893bde65a83d49b327be98ddd02513f2c89f5e6fcfdaf3ad1bb946320"
+    },
+    {
+      "path": "smoke-004-codex.txt",
+      "sha256": "747123181bc8fa2f0e31c0945ca00478131bbe2e90dd87129197142158ba0200"
+    },
+    {
+      "path": "smoke-results.json",
+      "sha256": "0d19d4b039e545dd007bf784f0717be141e7d20c29f2722a2d585557acf6680c"
+    },
+    {
+      "path": "synthetic_probe.py",
+      "sha256": "403bb31256a59cc9bdd8d6ad5582fb67adb66fad227809603ccd5b0f0d928dae"
+    }
+  ]
+}

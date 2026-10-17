@@ -1,0 +1,9 @@
+char numerator reduced: -16*(73*e - 19)**2*(289991578*z + 709956025)*(2218612578125000*e**4 + 1154894218750000*e**3 - 13779297716718750*e**2 - 3422641054028400*e + 20659484615601483)/4297625829703557649
+derivative 0 numerator remainder 0
+derivative 1 numerator remainder 0
+derivative 2 numerator remainder 75463038312330132*z/25
+Traceback (most recent call last):
+  File "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/symbolic-band-review.py", line 10, in <module>
+    field=s.QQ.alg_field(s.CRootOf(q,z,0))
+          ^^^^^^^^^^^^^^
+AttributeError: 'RationalField' object has no attribute 'alg_field'. Did you mean: 'get_field'?

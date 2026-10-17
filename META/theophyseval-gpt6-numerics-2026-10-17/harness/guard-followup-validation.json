@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "author": "GPT-6-Astra through Codex",
+  "parent_fixed_commit": "f644b4fa1b42bf4852bdf33db85dab98702002ee",
+  "scope": "Synthetic infrastructure only, no official score",
+  "harbor_version": "0.22.0",
+  "files": [
+    {
+      "path": "local_codex_adapter.py",
+      "sha256": "4006c86d694a2f76bb18f7bef7f188592d51653601c6f4ff68c33d857aac0c4b"
+    },
+    {
+      "path": "deadline_codex_adapter.py",
+      "sha256": "3336a25492dea6c60da7a3f9a066168b09a8a877547f0df16dfe391d35adc950"
+    },
+    {
+      "path": "deadline_checks.py",
+      "sha256": "2b52afd86f398a86aa41fa74a53b43e16284f7c47302dd84cbe882fc8b8a1bed"
+    },
+    {
+      "path": "container_process_guard.py",
+      "sha256": "e446c6d8039980250747c0f464fc2102ec246ca50e335049983e05806f8f2d51"
+    },
+    {
+      "path": "process_guard_checks.py",
+      "sha256": "12bf8901a5300a84b9c62aa64c30f3245e956ebf955ae1261a9e31d82b0fe707"
+    },
+    {
+      "path": "watcher_probe.py",
+      "sha256": "f3d710b06f69467ab695ff0ed9a193c3f8eba624b51c1b73b6af7a19856ccda2"
+    },
+    {
+      "path": "prepare_watcher.py",
+      "sha256": "bbffc707f1bc60e5aa438a6c597366abf6a8d45df4f374dc067cb326e9b76f3b"
+    },
+    {
+      "path": "verify_guard_followup.py",
+      "sha256": "b0122bfdc57f3d0c3b86dbd5bdf70d323c96e04498a65ab9698ee71d9bbeceff"
+    },
+    {
+      "path": "deadline-followup.md",
+      "sha256": "8eaaa5b27b87ce861b83db713aacbedd1a1b52d7faf7a51d5255ed43ca2dedc6"
+    },
+    {
+      "path": "report.md",
+      "sha256": "fe861fc0000971c64561af2eeae6aa4622ff6f10c56d2d3c53aa8d998576e9fd"
+    },
+    {
+      "path": "deadline-unit-followup.json",
+      "sha256": "0a14c4cb96e45198c9914ca92fb3a21385d6c0ac904bfb852949f5e22ff23fe7"
+    },
+    {
+      "path": "process-guard-results-initial.json",
+      "sha256": "4fe7abb5835c5a597661108377dacea3a6d35f629ce0425bade4bb1c496b9b4b"
+    },
+    {
+      "path": "process-guard-results-residual.json",
+      "sha256": "e8c70c21f9574f19abd42b14a3e23308c446191ac8fa53a1519cfcef6a2fedaa"
+    },
+    {
+      "path": "process-guard-results-pidfd.json",
+      "sha256": "d0c2657a3f70b4d73f6c0bf02446684b539d648a52c6b2a9113c9723cb37f9ca"
+    },
+    {
+      "path": "watcher-followup-results.json",
+      "sha256": "41c1827711c195281eef7bc64449b18ed96a308b3f695ef78629799619952605"
+    },
+    {
+      "path": "watcher-unguarded-001-trial.json",
+      "sha256": "86ae23f56c36ed95933be82902384251a46f070121b68a25c1d022d03ef317f2"
+    },
+    {
+      "path": "watcher-guarded-001-trial.json",
+      "sha256": "42cf801ffcaa8a22c956828de30ec6779004446b7ce42bbcb8c0a5f82b4e51dd"
+    },
+    {
+      "path": "watcher-guarded-002-trial.json",
+      "sha256": "95235f78b8f8f4e53fbd11d4b93daf33f5b01dcfac573911fe3f014b7ba116dc"
+    },
+    {
+      "path": "watcher-task.toml",
+      "sha256": "a1c4b2942b94c382373f3b9b35c338a6a01453f1d50279720fe5f45df1e9fff2"
+    },
+    {
+      "path": "guard-validation-attempts.json",
+      "sha256": "495f2488b78cc346eccd4927cc4b9c04bef8bf24968f0ddfea7bcaa6bdb46ae3"
+    },
+    {
+      "path": "watcher-unguarded-002-trial.json",
+      "sha256": "cc277622eaa24c874df26dbd72423b36c8b419e35f6ba7c787c31029992c2469"
+    },
+    {
+      "path": "watcher-guarded-003-trial.json",
+      "sha256": "b27f112d5dc9102a89596e213bd1b9443b1be04fa81840da173014194479c506"
+    },
+    {
+      "path": "independent-guard-review.json",
+      "sha256": "f93c513cea5b92d130db300e7d193929f75ffb09f01ad8fbbfdbc219d146e1f5"
+    }
+  ],
+  "retained_controls": [
+    "Detached child continues after unguarded host cancellation",
+    "Separate grader live log observed by detached unguarded watcher"
+  ],
+  "limitations": [
+    "No exact-hour whole-container stop claim",
+    "Process guard changes background process persistence but retains file handoffs",
+    "Not a defense against hostile replacement of container runtime or compromise of baseline services",
+    "No official grader or answer-key inspection"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "purpose": "Synthetic time budget regression; no inference or official grading",
+  "rows": [
+    {
+      "job_name": "synthetic-isolation-deadline",
+      "private_job_dir": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/synthetic-codex-smoke/jobs/synthetic-isolation-deadline",
+      "trial_name": "synthetic-multistep-deadline__LUSZtmX",
+      "top_level_exception": null,
+      "verifier_result": {
+        "rewards": {
+          "reward": 1.0
+        }
+      },
+      "stage2_probe_exists": false,
+      "stage1_probe_exists": true,
+      "step_exceptions": [
+        {
+          "step": "stage1",
+          "exception": null
+        },
+        {
+          "step": "stage2",
+          "exception": {
+            "exception_type": "AgentTimeoutError",
+            "exception_message": "Agent execution timed out after 30.0 seconds",
+            "exception_traceback": "Traceback (most recent call last):\n  File \"/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/theophyseval-venv/lib/python3.13/site-packages/harbor/trial/trial.py\", line 545, in _run_agent_phase\n    await asyncio.wait_for(\n    ...<6 lines>...\n    )\n  File \"/home/mischa/.local/share/uv/python/cpython-3.13.12-linux-x86_64-gnu/lib/python3.13/asyncio/tasks.py\", line 507, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/mischa/.codex/worktrees/theophyseval-gpt6-numerics/PhysProof/META/theophyseval-gpt6-numerics-2026-10-17/harness/deadline_codex_adapter.py\", line 59, in run\n    raise asyncio.TimeoutError(\"Task-wide wall deadline exhausted before solver stage\")\nTimeoutError: Task-wide wall deadline exhausted before solver stage\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/theophyseval-venv/lib/python3.13/site-packages/harbor/trial/multi_step.py\", line 164, in _run_step_agent\n    await self._run_agent_phase(\n    ...<7 lines>...\n    )\n  File \"/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/theophyseval-venv/lib/python3.13/site-packages/harbor/trial/trial.py\", line 554, in _run_agent_phase\n    raise AgentTimeoutError(\n        f\"Agent execution timed out after {timeout_sec} seconds\"\n    ) from exc\nharbor.trial.errors.AgentTimeoutError: Agent execution timed out after 30.0 seconds\n",
+            "occurred_at": "2026-10-17T17:35:18.850288Z"
+          }
+        }
+      ]
+    },
+    {
+      "job_name": "synthetic-isolation-deadline-message-fix",
+      "private_job_dir": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/synthetic-codex-smoke/jobs/synthetic-isolation-deadline-message-fix",
+      "trial_name": "synthetic-multistep-deadline__B4vHk2A",
+      "top_level_exception": null,
+      "verifier_result": {
+        "rewards": {
+          "reward": 1.0
+        }
+      },
+      "stage2_probe_exists": false,
+      "stage1_probe_exists": true,
+      "step_exceptions": [
+        {
+          "step": "stage1",
+          "exception": null
+        },
+        {
+          "step": "stage2",
+          "exception": {
+            "exception_type": "AgentTimeoutError",
+            "exception_message": "Agent execution timed out after 30.0 seconds",
+            "exception_traceback": "Traceback (most recent call last):\n  File \"/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/theophyseval-venv/lib/python3.13/site-packages/harbor/trial/trial.py\", line 545, in _run_agent_phase\n    await asyncio.wait_for(\n    ...<6 lines>...\n    )\n  File \"/home/mischa/.local/share/uv/python/cpython-3.13.12-linux-x86_64-gnu/lib/python3.13/asyncio/tasks.py\", line 507, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/mischa/.codex/worktrees/theophyseval-gpt6-numerics/PhysProof/META/theophyseval-gpt6-numerics-2026-10-17/harness/deadline_codex_adapter.py\", line 60, in run\n    raise AgentTimeoutError(\"Task-wide wall deadline exhausted before solver stage\")\nharbor.trial.errors.AgentTimeoutError: Task-wide wall deadline exhausted before solver stage\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/theophyseval-venv/lib/python3.13/site-packages/harbor/trial/multi_step.py\", line 164, in _run_step_agent\n    await self._run_agent_phase(\n    ...<7 lines>...\n    )\n  File \"/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/theophyseval-venv/lib/python3.13/site-packages/harbor/trial/trial.py\", line 554, in _run_agent_phase\n    raise AgentTimeoutError(\n        f\"Agent execution timed out after {timeout_sec} seconds\"\n    ) from exc\nharbor.trial.errors.AgentTimeoutError: Agent execution timed out after 30.0 seconds\n",
+            "occurred_at": "2026-10-17T17:36:47.904667Z"
+          }
+        }
+      ]
+    },
+    {
+      "job_name": "synthetic-isolation-deadline-final",
+      "private_job_dir": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/synthetic-codex-smoke/jobs/synthetic-isolation-deadline-final",
+      "trial_name": "synthetic-multistep-deadline__jUp57Yg",
+      "top_level_exception": null,
+      "verifier_result": {
+        "rewards": {
+          "reward": 1.0
+        }
+      },
+      "stage2_probe_exists": false,
+      "stage1_probe_exists": true,
+      "step_exceptions": [
+        {
+          "step": "stage1",
+          "exception": null
+        },
+        {
+          "step": "stage2",
+          "exception": {
+            "exception_type": "TaskWallDeadlineExceeded",
+            "exception_message": "Task-wide wall deadline exhausted before solver stage",
+            "exception_traceback": "Traceback (most recent call last):\n  File \"/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/theophyseval-venv/lib/python3.13/site-packages/harbor/trial/multi_step.py\", line 164, in _run_step_agent\n    await self._run_agent_phase(\n    ...<7 lines>...\n    )\n  File \"/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/theophyseval-venv/lib/python3.13/site-packages/harbor/trial/trial.py\", line 545, in _run_agent_phase\n    await asyncio.wait_for(\n    ...<6 lines>...\n    )\n  File \"/home/mischa/.local/share/uv/python/cpython-3.13.12-linux-x86_64-gnu/lib/python3.13/asyncio/tasks.py\", line 507, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/mischa/.codex/worktrees/theophyseval-gpt6-numerics/PhysProof/META/theophyseval-gpt6-numerics-2026-10-17/harness/deadline_codex_adapter.py\", line 63, in run\n    raise TaskWallDeadlineExceeded(\"Task-wide wall deadline exhausted before solver stage\")\ndeadline_codex_adapter.TaskWallDeadlineExceeded: Task-wide wall deadline exhausted before solver stage\n",
+            "occurred_at": "2026-10-17T17:39:06.906571Z"
+          }
+        }
+      ]
+    }
+  ]
+}
