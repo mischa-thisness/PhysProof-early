@@ -61,7 +61,12 @@ larger than the bound here allows, and is `⊤` across components). Nothing
 about the Wilson measure beyond what `WilsonStrongCouplingDecay` already
 proves: no new decay constant, no infinite-volume limit, no continuum limit,
 no mass gap. At `d = 1` there are no plaquettes and the graph statements are
-vacuous; at `L = 1` the bridge hypothesis is unsatisfiable.
+vacuous; at `L = 1` the bridge hypothesis is unsatisfiable. More generally,
+for nonempty `S` and `T`, `cyclicDist_le_half` (so `2 · siteDistSup ≤ L`)
+together with the bridge hypothesis `2 n + 2 ≤ siteDistSup` forces
+`4 n + 4 ≤ L`: at side `L` the exponent `n` of the two covariance corollaries
+is at most `L / 4 - 1`. This finite-volume cap of the torus is stated here,
+not proved as a lemma.
 -/
 
 import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay
@@ -89,10 +94,15 @@ are `|b - a|`. -/
 def cyclicDist {L : ℕ} (a b : ZMod L) : ℕ :=
   min (b - a).val (a - b).val
 
+/-- **Symmetry** of the cyclic distance: swapping `a` and `b` swaps the two
+residues `(b - a).val` and `(a - b).val`, and `min` is commutative. No
+hypothesis on `L`. -/
 theorem cyclicDist_comm {L : ℕ} (a b : ZMod L) : cyclicDist a b = cyclicDist b a := by
   unfold cyclicDist
   exact min_comm _ _
 
+/-- The cyclic distance vanishes on the diagonal: both residues of `a - a = 0`
+are `0`. No hypothesis on `L`. -/
 @[simp] theorem cyclicDist_self {L : ℕ} (a : ZMod L) : cyclicDist a a = 0 := by
   simp [cyclicDist]
 
@@ -134,8 +144,9 @@ theorem cyclicDist_triangle {L : ℕ} [NeZero L] (a b c : ZMod L) :
     rw [Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt hsub]
     omega
 
-/-- One unit step along the cycle has cyclic distance at most one (exactly one
-for `L ≥ 2`, zero for `L = 1`). -/
+/-- One unit step along the cycle has cyclic distance at most one. Only the
+bound `≤ 1` is proved (it is `(1 : ZMod L).val ≤ 1`), which is all the
+Lipschitz step `cyclicDist_succ_le` needs; the exact value is not claimed. -/
 theorem cyclicDist_succ_self_le {L : ℕ} (b : ZMod L) : cyclicDist b (b + 1) ≤ 1 := by
   calc cyclicDist b (b + 1) ≤ (b + 1 - b).val := cyclicDist_le_val_sub _ _
     _ = (1 : ZMod L).val := by congr 1; ring
@@ -157,18 +168,26 @@ one. -/
 def siteDistSup {d L : ℕ} (x y : Site d L) : ℕ :=
   Finset.univ.sup fun i => cyclicDist (x i) (y i)
 
+/-- Each coordinate's cyclic distance is bounded by the sup distance: the
+`Finset.sup` dominates every one of its terms. -/
 theorem cyclicDist_le_siteDistSup {d L : ℕ} (x y : Site d L) (i : Fin d) :
     cyclicDist (x i) (y i) ≤ siteDistSup x y :=
   Finset.le_sup (f := fun i => cyclicDist (x i) (y i)) (Finset.mem_univ i)
 
+/-- A bound holding in every coordinate bounds the sup distance: the
+introduction rule for `siteDistSup x y ≤ n`, used by every estimate below. -/
 theorem siteDistSup_le {d L : ℕ} {x y : Site d L} {n : ℕ}
     (h : ∀ i, cyclicDist (x i) (y i) ≤ n) : siteDistSup x y ≤ n :=
   Finset.sup_le fun i _ => h i
 
+/-- **Symmetry** of the sup distance, coordinatewise from `cyclicDist_comm`.
+No hypothesis on `L`. -/
 theorem siteDistSup_comm {d L : ℕ} (x y : Site d L) : siteDistSup x y = siteDistSup y x := by
   unfold siteDistSup
   simp only [cyclicDist_comm]
 
+/-- The sup distance of a site to itself is `0`: every coordinate cyclic
+distance vanishes. No hypothesis on `L`. -/
 @[simp] theorem siteDistSup_self {d L : ℕ} (x : Site d L) : siteDistSup x x = 0 :=
   Nat.le_zero.mp (siteDistSup_le fun i => by simp)
 
@@ -359,8 +378,11 @@ def originSite8 : Site 4 8 := fun _ => 0
 /-- The site four steps along direction `0`. -/
 def fourSite8 : Site 4 8 := ![4, 0, 0, 0]
 
-/-- The links `(0, μ̂₀)` and `(4 ê₀, μ̂₀)`. -/
+/-- The link `(0, μ̂₀)`: the origin site, direction `0`. -/
 def originLink8 : Edge 4 8 := (originSite8, 0)
+
+/-- The link `(4 ê₀, μ̂₀)`: the site four steps along direction `0`, again
+in direction `0`. The pair `originLink8`, `fourLink8` is the `L = 8` control. -/
 def fourLink8 : Edge 4 8 := (fourSite8, 0)
 
 /-- **Sup distance exactly `4`** between the origin and `4 ê₀`, by coordinate
