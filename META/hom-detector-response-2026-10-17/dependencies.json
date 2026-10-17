@@ -1,0 +1,56 @@
+{
+  "base_commit": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "dependency_files": [
+    {
+      "path": "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean",
+      "sha256": "efc14130d2638d163dfb384ef0ca18b58d104c4e66891b815beacaef225baece"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/HongOuMandel.lean",
+      "sha256": "e2b3ea21bb7f1655988ea0051cf1d5e5f5c48befc08f73da2e6b07af58f6abe3"
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/POVM.lean",
+      "sha256": "f446608f60035bc76ac6aeaffab826345c86144024df108382ae42cfdd52a5ef"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "75c2d2ebcabd43b6a4e15595d1aa73091893fc1dba50bb5bb2d48dfaa6511c73"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/ClassicalInfo/Distribution.lean",
+      "sha256": "c629dbcb45aedfa7159be59391bd25027691787c3f4e6ebbbad5660528b5a8ff"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/HermitianMat/Inner.lean",
+      "sha256": "a0a5ef7bcd4f3dd51a67c7fad7664c85d14007d9ae8cdd7c20fd6418091f4f67"
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "packages": {
+    "mathlib": {
+      "commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "tracked_changes": []
+    },
+    "quantumInfo": {
+      "commit": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "tracked_changes": []
+    }
+  }
+}
