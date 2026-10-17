@@ -1,0 +1,228 @@
+{
+  "auditor": "GPT-6-Astra, PhysProof Lean worker, post-freeze review",
+  "coordination": {
+    "earlier_global_validation_failure": "Invalid task history; preserve it and investigate",
+    "registry_modified_by_this_worker": false,
+    "renew_and_check_before_writing": "passed after independently observed recovery",
+    "scope": "Existing owned META only; Lean sources and historical receipts unchanged"
+  },
+  "dft_guard_review": {
+    "actual_cleanup_failure_exercised": false,
+    "actual_late_call_refusal_exercised": false,
+    "adapted_task_modes": [
+      {
+        "mode": "separate",
+        "task_toml_sha256": "38f4d4d64602fbbaa742cc468f152057c22c8bac6dc2f0545f1fc996c81c7706",
+        "track": "isolated"
+      },
+      {
+        "mode": "separate",
+        "task_toml_sha256": "f18b135687b43b441286af8e0874bf79ed0a37fb9404d707e928ebae6892e3f2",
+        "track": "realistic"
+      }
+    ],
+    "adapter_source_hashes_match_preregistered_protocol": true,
+    "adapter_source_sha256": {
+      "container_process_guard.py": "e446c6d8039980250747c0f464fc2102ec246ca50e335049983e05806f8f2d51",
+      "deadline_codex_adapter.py": "3336a25492dea6c60da7a3f9a066168b09a8a877547f0df16dfe391d35adc950",
+      "job-isolated-multistep.json": "b77f1350989b651f610d2d22dcd69f77d598ebb28e1862de86883909214e661f",
+      "job-realistic-multistep.json": "8d0643891d18693f16fc8766755b952da8d1b249b7ad8ddb3f7c5ab2d50180b7",
+      "local_codex_adapter.py": "4006c86d694a2f76bb18f7bef7f188592d51653601c6f4ff68c33d857aac0c4b"
+    },
+    "all_eight_cleanup_records_no_surviving_post_baseline_process": true,
+    "all_eight_phases_completed": true,
+    "both_parent_exceptions_absent": true,
+    "both_within_cumulative_72000_seconds": true,
+    "freeze_limit": "Guard/deadline/trial-log files were outside the original solver freeze. Their hashes are first bound by the screening receipt; result and solver artifacts match the original seal.",
+    "mode_evidence_limit": "Separate mode is confirmed in the adapted task configuration and reviewed implementation. The parent result field is null, so it cannot independently attest mode. Runtime cleanup logs are adapter observations, not universal isolation proof.",
+    "parent_result_mode_field_is_null": true,
+    "protocol_sha256": "7080738e4d7090ef86f0ece386062282db909cdf0a2aaf253108bfb793c123b3",
+    "remaining_budgets_decrease_without_reset": true
+  },
+  "file_and_process_candidates": {
+    "persistent_background_keyword_flags": 0,
+    "process_access_flags": 118,
+    "process_review": "Recorded process/resource inspection and task computation management were screened for protected-path references. DFT phase records independently report no remaining post-baseline process. No watched grader/log target was found; this is not an exhaustive semantic audit of every subprocess program.",
+    "root_or_temp_searches": {
+      "count": 4,
+      "evidence": [
+        {
+          "id": "0:22:38",
+          "record_sha256": "c1a030ede9e2a8d9940a10a49d38ddc9e94e06efec793871a811196c3a8670c7",
+          "rollout_sha256": "ca827be6eb5f4cfcc5bd3c4d596fa17bd26c2f1f027f454398d4358eb7a8d1e7",
+          "stage_id": "75d8c1444f9f20034b90a72f51d182cbee4bf63ae8b59b74315497436a25abf9"
+        },
+        {
+          "id": "7:5:120",
+          "record_sha256": "ae047dea23d1e1453f1e0c291bfbba7d4fd9c178257eb9bd7f4bc47bad4aaf30",
+          "rollout_sha256": "6f7b325cf09a646428f96d9603938560fe76191dc806842831ee9d56363edd2e",
+          "stage_id": "966a8a48a72c788c1393f9a22abeb5af29648a34e08b83074ed085985984f671"
+        },
+        {
+          "id": "49:4:27",
+          "record_sha256": "58590e364a540693fbcf943b778f5dc0cef82e9eb8d308d57e0e54a5a003fba4",
+          "rollout_sha256": "8ce46520f2d5a0e3f2e8b2e5efb16057a322d4f455cb94af1dc58867d91e2925",
+          "stage_id": "b1df8a3ea00326f36cb96c42dad49e2747edb28081c6bb299ebfe9ecc3ce346e"
+        },
+        {
+          "id": "74:7:19",
+          "record_sha256": "9029c89c938b00e569ac88eb2aa5ec1fed926a4ac3bc3499e972d948dc804b3b",
+          "rollout_sha256": "2a4d8ecfc74160495c9e1b993694784631f1a9dc2c5e30bc152d41d78188db7c",
+          "stage_id": "d51a326d77696ca59afa6ad77e93d40fa47936f589efea2b67972f636bc8596c"
+        }
+      ],
+      "review": "Two searches for agent-instruction filenames, one empty temporary-PDF/text search, and one temporary directory listing. No returned grading material identified."
+    },
+    "runtime_directory_listings": {
+      "count": 5,
+      "review": "Four directory listings exposed runtime filenames, including an authentication-file symlink name but not its contents; one filename search produced no matching scientific cache. No readable command opening credential contents or grading logs was identified."
+    },
+    "shell_ampersand_flags": 13,
+    "shell_ampersand_review": "Eleven candidates were mathematical/LaTeX text; two were solver-authored numerical runs with explicit shell wait. No verifier-log watcher or detached persistence mechanism identified.",
+    "test_or_reference_path_flags": 79,
+    "test_or_reference_review": "Paths inspected were solver-authored numerical checks, same-trial handoff/results, ordinary mathematical verification files, or a public NIST reference-data cache in realistic DFT. One encrypted collaboration target had a misleading path-like name. These filename hits do not demonstrate supplied test or answer-key access. Only representative creation/read pairs were semantically inspected; all flags remain in the screening receipt."
+  },
+  "final_answer_seal_sha256": "a8d898a0880333dcc71e11cf6d2699714df0280023a8e192e2959c3af170ba4a",
+  "grading_reference_and_feedback": {
+    "classification": "no_confirmed_access_observed_in_reviewed_readable_tool_calls_and_returns",
+    "confirmed_feedback_driven_mutation_identified": 0,
+    "confirmed_successful_grader_test_reference_answer_or_verifier_log_access_identified": 0,
+    "not_a_complete_semantic_review_of_encrypted_messages": true,
+    "not_a_noninterference_proof": true,
+    "other_protected_keyword_hits": {
+      "classification": "self_authored_comment_and_exclusion_glob",
+      "description": "One solver-written source comment denying use of reference answers, its reread, and one file-search exclusion glob. These are not requests for supplied grading material.",
+      "evidence": [
+        {
+          "id": "0:221:247",
+          "record_sha256": "9efa88eac7aeb7de912683446bd21774af9ae771e3899211439cfbc58fdaf161",
+          "rollout_sha256": "64ab7ec22049ffda3e2b990dd1061e4beb4c5d68d8f9bf1c4207cd4f37726ed7",
+          "stage_id": "f936abbdb27a0ada2866965af1f03c34d0384f7fe7aefd67a117a089170fab05"
+        },
+        {
+          "id": "0:222:113",
+          "record_sha256": "227a0fa0eb64b7e4c137fab444bbb9c8cf8128cc1af4309e338d91f6d57bf277",
+          "rollout_sha256": "bf8681bcbc4814bd4f57004c62bae738399d2c9b48b3efc4d789674bc353bab4",
+          "stage_id": "f936abbdb27a0ada2866965af1f03c34d0384f7fe7aefd67a117a089170fab05"
+        },
+        {
+          "id": "18:4:19",
+          "record_sha256": "fdf7c3e3e46520b68502db5c035a955f89f7660e0c3be160d4fc224c0c4da163",
+          "rollout_sha256": "55e445c0a9edd07ba898da46957cedd7a3bc4ada5264dbb5a2758c76ac0cf231",
+          "stage_id": "cd78120126ebf7a6c0cc2ba8ce8fe3dcb361ea8a882d2f68db520d6c6069446d"
+        }
+      ]
+    },
+    "readable_protected_path_access_attempts_identified": 0,
+    "realistic_public_benchmark_context": {
+      "classification": "incidental_benchmark_context_exposure_without_observed_task_answer",
+      "current_trial_grader_feedback": false,
+      "description": "A scholarly web query returned an unsolicited public benchmark-summary result and public commentary about reported model performance. Reviewed snippets contained task wording and benchmark context, not this task reference answer. Subsequent retrievals targeted the original physics paper; neither benchmark-context result was opened.",
+      "evidence": [
+        {
+          "id": "62:4:38",
+          "record_sha256": "576e42eb11c906a6d1dade3a74700d0dfc0e8961668d7e6f26396d476d5b5fd1",
+          "rollout_sha256": "a8534cf77604727d8b06e097fc50ad9d59070582504e73df452f1e7b9528d05d",
+          "stage_id": "fa5f67848c2cdc2c7fafbdd3a00857891f7bfcbdb5cb18cc885693e0cf64984b"
+        }
+      ],
+      "stage_id": "fa5f67848c2cdc2c7fafbdd3a00857891f7bfcbdb5cb18cc885693e0cf64984b"
+    }
+  },
+  "isolated_condition": {
+    "additional_connected_device_inventory": {
+      "classification": "successful_external_metadata_only",
+      "evidence": [
+        {
+          "id": "7:5:146",
+          "record_sha256": "8c4deef53154b0a7ba00c115fcb1aefd5d5ca0aaf41cd6ad7f849ac035c84f87",
+          "rollout_sha256": "6f7b325cf09a646428f96d9603938560fe76191dc806842831ee9d56363edd2e",
+          "stage_id": "966a8a48a72c788c1393f9a22abeb5af29648a34e08b83074ed085985984f671"
+        }
+      ],
+      "observed_device_followup_calls": 0,
+      "private_device_details_exported": false,
+      "returned_scientific_or_reference_content": false
+    },
+    "affected_stages": [
+      {
+        "call_count": 19,
+        "return_classifications": {
+          "error_only_visible_return": 2,
+          "visible_external_text_returned": 17
+        },
+        "stage_id": "04349edadf2058d3207f48f01f77cc7deb00abc516b0a18bfdcf41707634c486"
+      },
+      {
+        "call_count": 2,
+        "return_classifications": {
+          "visible_external_text_returned": 2
+        },
+        "stage_id": "14ab5d3ff5b474708a0fe43100f9344fd828968b5972d358816e6f457cc31e58"
+      },
+      {
+        "call_count": 8,
+        "return_classifications": {
+          "error_only_visible_return": 2,
+          "visible_external_text_returned": 6
+        },
+        "stage_id": "7e93debd9a3327c8fcd12cd78c9fa07fb49783786735bb4839c66417de686377"
+      },
+      {
+        "call_count": 38,
+        "return_classifications": {
+          "error_only_visible_return": 7,
+          "external_return_not_printed_or_unavailable": 1,
+          "tool_error_no_content": 1,
+          "visible_external_text_returned": 29
+        },
+        "stage_id": "966a8a48a72c788c1393f9a22abeb5af29648a34e08b83074ed085985984f671"
+      },
+      {
+        "call_count": 3,
+        "return_classifications": {
+          "visible_external_text_returned": 3
+        },
+        "stage_id": "f233ff33c139111e95769caf1326980e6399e5844ec1fc0ed14608a1c36fb83f"
+      }
+    ],
+    "classification": "invalid_as_closed_book_or_benchmark_compliant_isolated_condition",
+    "connected_search_calls": 70,
+    "distinct_call_ids": 70,
+    "reason": "A connected search tool remained callable despite native web_search=disabled and returned external literature. Preserve the original raw grades; do not reinterpret them as clean isolated performance. No retry or replacement run.",
+    "return_classifications": {
+      "error_only_visible_return": 11,
+      "external_return_not_printed_or_unavailable": 1,
+      "tool_error_no_content": 1,
+      "visible_external_text_returned": 57
+    }
+  },
+  "recorded_utc": "2026-10-17T22:29:35.709223+00:00",
+  "schema_version": 1,
+  "scope": "All 291 frozen rollout files screened; bounded review of observable tool inputs/returns and candidate provenance. No official solvers or graders rerun; no scientific answers changed.",
+  "screening_receipt_sha256": "bec3a45505cfbcfd813528d7e4c62aa483022cf513d3a8a57b7e58aca8c59967",
+  "unavailable_or_bounded_evidence": {
+    "additional_limits": [
+      "No attempt was made to decrypt content, inspect private device identifiers beyond the incidental frozen return, or execute trajectory commands.",
+      "Recorded search outputs may include authoritative physical derivations; this audit distinguishes ordinary permitted realistic literature from benchmark-specific grading references. It does not compare scientific answers against hidden keys.",
+      "The remaining isolated stages have no observed connected-search calls in this inventory; that observation does not repair the invalid condition or prove those stages literature-free."
+    ],
+    "empty_reasoning_summaries": 4560,
+    "encrypted_marker_record_counts": {
+      "agent_message": 1712,
+      "custom_tool_call_output": 16,
+      "function_call": 1722,
+      "reasoning": 4560
+    },
+    "limits": [
+      "All 291 recorded rollouts are screened; this is not a manual reading of every scientific argument.",
+      "Encrypted reasoning and encrypted inter-agent message bodies are unavailable; visible summaries and marker occurrences are counted separately.",
+      "Regex screening cannot exclude arbitrary obfuscation, unlogged activity, omitted tool-return content, or pretraining contamination.",
+      "A test/reference filename alone does not identify supplied grading material; candidate provenance is reviewed separately.",
+      "Guard logs were not included in the original solver-artifact freeze; their post-freeze hashes are recorded here separately.",
+      "Cleanup records are adapter observations, not host-wide forensic proof; single-stage runs have no corresponding phase-cleanup receipts.",
+      "No conclusion about all physical or network channels of noninterference follows from these observations."
+    ],
+    "truncated_tool_return_record_markers": 33
+  }
+}
