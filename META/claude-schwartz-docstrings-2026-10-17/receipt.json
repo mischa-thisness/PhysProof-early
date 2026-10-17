@@ -1,0 +1,76 @@
+{
+ "schema_version": 1,
+ "task": "claude-schwartz-docstrings-2026-10-17",
+ "investigation_id": "claude-schwartz-docstrings-2026-10-17",
+ "author": "Claude (project-thread Schwartz correction worker)",
+ "session_id": null,
+ "branch": "claude/schwartz-docstrings-2026-10-17",
+ "base": "61c71ef00c8fe9b5e93455103d22a255826f8d30",
+ "base_reason": "Dependency work: the corrected docstrings cite declarations in SchwartzPositiveControls.lean, which the predecessor task claude-schwartz-controls-2026-10-17 (submitted at 61c71ef00, base 887367aff) adds. Integrate that task first.",
+ "dependencies": [
+  "claude-schwartz-controls-2026-10-17"
+ ],
+ "recorded_at": "2026-10-17T23:21:49+00:00",
+ "authorization": "Mischa, 2026-10-17 22:00:15 UTC, Claude project thread \"Schwartz layer review\": \"execute all recommendations\". Recommendation 2 of the review was a level-1 docstring correction branch for SchwartzTestFunctions.lean; the DIRECTIVES.md entry \"Schwartz OS prototype: controls before more generic lemmas (2026-10-17)\", item 3, records docstring and hygiene corrections (no statement change) as approved. The file became claimable when the Gemini integrator released schwartz-os-semigroup-log-convexity-2026-10-17 at 23:17:15 UTC.",
+ "task_id_note": "The prompt for the Gemini loop and the controls receipt name this task claude-schwartz-relabel-2026-10-17. That id was claimed at 23:18:33 UTC from the controls branch by mistake (owner operations require the claim's branch) and released unused at 23:19:09 UTC, before any edit. This task replaces it with its own branch.",
+ "scope": "Docstring, comment and line-wrapping corrections to PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean from the review's worker list, plus one hygiene edit: the unused simp argument timeSpacetime_coord in osTimeTranslate_zero (review item C06). No statement, identifier, import or other proof changed.",
+ "owned_paths": [
+  "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+  "META/claude-schwartz-docstrings-2026-10-17/"
+ ],
+ "edit_source": {
+  "patch": "META/claude-schwartz-controls-2026-10-17/pending-relabel/SchwartzTestFunctions.docstrings.patch",
+  "patch_sha256": "4d08ca5d9b74fec58b863b4f41bbd0fe59c3d3aab9bf56cafb945f9680446f06",
+  "generator": "META/claude-schwartz-controls-2026-10-17/pending-relabel/relabel.py",
+  "applied_with": "git apply (clean), on blob sha256 58b6170274ebe4689de13400ce5efe92993068691bd3ecdfdc3b831f43e9707b, unchanged on origin/main through 6fae561c6",
+  "result_blob_sha256": "2cd4a66321e5f2b1fce81ee40920bd58ea12206e7f68ff83837736a833ae81b0",
+  "lines_added": 109,
+  "lines_removed": 54,
+  "hunks": 19
+ },
+ "statement_preservation": {
+  "method": "META/claude-schwartz-controls-2026-10-17/pending-relabel/strip_lean.py compares the non-comment token streams (block and line comments removed, string literals kept) of the base and edited file and prints every differing span.",
+  "result": "One span differs: in osTimeTranslate_zero, (by simp [timeSpacetime_coord]) becomes (by simp). The build no longer reports that simp argument as unused. Everything else is comments and docstrings.",
+  "review_basis": "The patch was reviewed by three skeptics (accuracy, fidelity, reader) before submission of the controls branch; their two blocking errors (a doubled reflection in the IsOSReflectionPositive docstring and a wrong 'same caveat' claim about PhysProof.ReflPos.pointReflectionPositive) were fixed in the patch.",
+  "honesty_detectors": "detect-conditional-form, detect-exfalso-vacuous and detect-unused-hypothesis run with --root on the base and edited file alone: identical (173 theorems, 0 conditional-form, 0 exfalso, 0 unused-hypothesis findings)."
+ },
+ "validation": [
+  {
+   "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls",
+   "started": "2026-10-17T23:19:39Z",
+   "exit_code": 0,
+   "jobs": 2728,
+   "warnings": "0 (the base had 5 in this file: four over-100-character lines at 1246, 1432, 1435, 1440 and the unused simp argument at 1716)",
+   "log": "META/claude-schwartz-docstrings-2026-10-17/module-build.log.gz",
+   "log_gz_sha256": "d51fca1cf6b25bd0952a059ddda7ccad3a6576e61b9cd38c91a5f8474ec62493",
+   "log_sha256_uncompressed": "6272e349fe7de94c848a501eb2274c7e84e6a6c475221b63b181a52daaca6709"
+  },
+  {
+   "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+   "started": "2026-10-17T23:20:12Z",
+   "exit_code": 0,
+   "jobs": 9079,
+   "log": "META/claude-schwartz-docstrings-2026-10-17/full-build.log.gz",
+   "log_gz_sha256": "cb6b61ef5951bbac061491f721c662c0b9dd13b0a2a0dab398e89e66049153c3",
+   "log_sha256_uncompressed": "9306abcaf9584eda9c674df18030438e688b95f27b067eeed4e24e601667c102"
+  },
+  {
+   "command": "lake env lean <probe importing PhysProof and PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls>",
+   "exit_code": 0,
+   "result": "no duplicate declaration; #print axioms PhysProof.OSSchwartz.osTimeTranslate_timeKernelForm = [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "build_notes": [
+  "The single sorryAx line in the full log is the pre-existing positive control in CompassionateDecisionAudit.lean.",
+  "Builds ran in the worker worktree with its own .lake/build; upstream package oleans resolve from the main checkout's .lake/packages (read-only, same pins). Local source-tree evidence, not an exact-commit replay."
+ ],
+ "integrator_requests": [
+  "Integrate claude-schwartz-controls-2026-10-17 (61c71ef00) first, including its PhysProof.lean import; this branch contains that commit.",
+  "Then integrate this branch at the submitted SHA (full wrapper build and smoke at integration) and close the task with coordination.py integrate.",
+  "Released task claude-schwartz-relabel-2026-10-17 needs no action; this task replaces it."
+ ],
+ "deferred": [
+  "Public renames (IsOSReflectionPositive, OSPreHilbert): level 2, deferred by the review.",
+  "Integrator-owned record corrections: META/claude-project/gemini-loop-prompt-schwartz-2026-10-17.md."
+ ]
+}
