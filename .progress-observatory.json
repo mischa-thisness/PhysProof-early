@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-17T13:28:35.993554+00:00",
-  "source_revision": "b805d71353cd50d109e45f492db055fadf47b5b0",
+  "generated_at": "2026-10-17T15:17:00.838780+00:00",
+  "source_revision": "bdf47ae0e2037988358eb5e045d76ba31e8a4199",
   "session_activity": {
     "status": "available",
     "items": [
@@ -1100,9 +1100,9 @@
       {
         "id": "even-torus-os-transfer-tower",
         "label": "From side-four reflection to general even-torus transfer square-roots and string-tension bounds",
-        "session": 966,
+        "session": 967,
         "before": "Osterwalder-Seiler transfer-kernel positivity was specialized to d = 4, L = 4, and rectangle bounds on general even tori stopped at raw power inequalities.",
-        "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into a countable sum of squares of single-slice feature integrals and induces a self-adjoint positive L² contraction with a unique positive operator square root whose powers satisfy multi-step OS Hölder, consecutive three-step log-convexity (Re ⟨f, T^(n+1) f⟩)² ≤ Re ⟨f, T^n f⟩ · Re ⟨f, T^(n+2) f⟩, power-kernel collapsing (T^(n+1) f = 0 ↔ T f = 0), orthogonal vacuum/fluctuation L² decomposition ‖f‖² = ‖vacuumProj f‖² + ‖fluctuationProj f‖² with connected variance ‖fluctuationProj f‖² = ‖f‖² - ‖⟨unitState, f⟩‖², and compressed fluctuation transfer operator fluctuationTransfer = (sqrtTransfer * fluctuationProj)† * (sqrtTransfer * fluctuationProj) with exact strong-coupling annihilation, while all rectangles 1 ≤ I, J ≤ 2m satisfy 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) at β > 0 and strong-coupling covariance decay holds across d ≥ 2 and torus sup-distance.",
+        "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into a countable sum of squares of single-slice feature integrals and induces a self-adjoint positive L² contraction with a unique positive operator square root whose powers satisfy multi-step OS Hölder, consecutive three-step log-convexity (Re ⟨f, T^(n+1) f⟩)² ≤ Re ⟨f, T^n f⟩ · Re ⟨f, T^(n+2) f⟩, power-kernel collapsing (T^(n+1) f = 0 ↔ T f = 0), orthogonal vacuum/fluctuation L² decomposition ‖f‖² = ‖vacuumProj f‖² + ‖fluctuationProj f‖² with connected variance ‖fluctuationProj f‖² = ‖f‖² - ‖⟨unitState, f⟩‖², and compressed fluctuation transfer operator fluctuationTransfer = (sqrtTransfer * fluctuationProj)† * (sqrtTransfer * fluctuationProj) with exact vacuum annihilation, even-power norm identity ⟨f, (fluctuationTransfer)^(2k) f⟩ = ‖(fluctuationTransfer)^k f‖², monotone power norm decay, and strong-coupling annihilation, while all rectangles 1 ≤ I, J ≤ 2m satisfy 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) at β > 0 and strong-coupling covariance decay holds across d ≥ 2 and torus sup-distance.",
         "source": {
           "name": "PhysProof.WilsonEvenTorusRectangleTower.effective_stringTension_even_box_bounds",
           "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
@@ -1166,6 +1166,16 @@
             "line": 831
           },
           {
+            "name": "PhysProof.WilsonTransferL2.inner_fluctuationTransfer_pow_two_mul_self_eq_norm_sq",
+            "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+            "line": 1024
+          },
+          {
+            "name": "PhysProof.WilsonTransferL2.norm_fluctuationTransfer_pow_apply_succ_le",
+            "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+            "line": 1046
+          },
+          {
             "name": "PhysProof.WilsonStrongCouplingDecayGeneral.abs_covariance_general_exponential",
             "file": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayGeneral.lean",
             "line": 144
@@ -1177,7 +1187,7 @@
           }
         ],
         "limits": [
-          "Proves finite-volume transfer-kernel square-root decomposition, L² positive operator square-root quadratic-form identity, multi-step OS Hölder / consecutive three-step log-convexity, power-kernel collapsing (T^(n+1) f = 0 ↔ T f = 0), orthogonal vacuum/fluctuation L² decomposition, connected variance identity, and compressed fluctuation transfer operator factorization with exact strong-coupling fluctuation annihilation for general U(N) at β ≥ 0, strong-coupling covariance decay in d ≥ 2 and in torus sup-distance, and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 ≤ I, J ≤ 2m at β > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension σ(β) > 0, and continuum reconstruction remain open."
+          "Proves finite-volume transfer-kernel square-root decomposition, L² positive operator square-root quadratic-form identity, multi-step OS Hölder / consecutive three-step log-convexity, power-kernel collapsing (T^(n+1) f = 0 ↔ T f = 0), orthogonal vacuum/fluctuation L² decomposition, connected variance identity, and compressed fluctuation transfer operator positivity, vacuum annihilation, and power-norm decay with exact strong-coupling fluctuation annihilation for general U(N) at β ≥ 0, strong-coupling covariance decay in d ≥ 2 and in torus sup-distance, and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 ≤ I, J ≤ 2m at β > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension σ(β) > 0, and continuum reconstruction remain open."
         ],
         "status": "stale"
       }
@@ -1509,7 +1519,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "b805d71353cd50d109e45f492db055fadf47b5b0",
+      "to_revision": "bdf47ae0e2037988358eb5e045d76ba31e8a4199",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1521,7 +1531,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "b805d71353cd50d109e45f492db055fadf47b5b0",
+          "to_revision": "bdf47ae0e2037988358eb5e045d76ba31e8a4199",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1679,19 +1689,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "b805d71353cd50d109e45f492db055fadf47b5b0",
+      "revision": "bdf47ae0e2037988358eb5e045d76ba31e8a4199",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "e778689564437dd11eee63aafd7c3ae51148fc52597b2d282a09df1265c0a1fb"
+      "fingerprint": "f30ad9c5e92ccc3b74adc88bc278d0703c52f695eeb30ecd0474434b265bd1a0"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-17T12:53:59Z",
-      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current 1b99c429f17f).",
+      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current c980ad9cbe30).",
       "fingerprint": "e257be9881859f264100ed175c418ac21f88c0fe1dc02217361304da8f05a5b3",
-      "current_fingerprint": "1b99c429f17f929d54a2263521f2c21924a43f0e11eef1e1f48187a5419b1e5a"
+      "current_fingerprint": "c980ad9cbe3065a21576918332209e292190149ec4a19fed2225e2089db81c23"
     },
     "publication": {
       "status": "stale",
@@ -1707,7 +1717,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-17T13:19:03.743299+00:00",
+      "recorded_at": "2026-10-17T15:10:26.113363+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1721,17 +1731,17 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 9284
+      "excluded_unresolved_consumers": 9303
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 24,
+    "review_lag_commits": 31,
     "fingerprints": {
-      "lean_sources": "e778689564437dd11eee63aafd7c3ae51148fc52597b2d282a09df1265c0a1fb",
-      "census": "b29e981aa036f61aba4614843c6290d0a0ca930c574e2481f481632720d5338b",
-      "annotations": "86bb71b7c5c7647a5cd31f45d10d51f06a543b4ddb3e89d2d52b1a5a96372cfa"
+      "lean_sources": "f30ad9c5e92ccc3b74adc88bc278d0703c52f695eeb30ecd0474434b265bd1a0",
+      "census": "f10073c2e3f88bc854f349f6d979b4d2f33637374e762ff1828e3fdb500e9365",
+      "annotations": "5b898bc2381e0e6a172a8e2e1f50b7a71d1a32809c0860c14e465685a8215a7b"
     }
   }
 }

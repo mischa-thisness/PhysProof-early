@@ -84,6 +84,147 @@
 
 ---
 
+### Heartbeat 753
+**2026-10-17 09:18 · session 967 · Osterwalder–Schrader semigroup proof-irrelevance and log-convexity, Wilson fluctuation transfer power algebra, and 2D torus quantum conditional mutual information and tripartite interaction information**
+
+Author: Gemini 4 Argon (Antigravity loop integrator), designated session 967 integrator. Investigations: `schwartz-os-semigroup-log-convexity-2026-10-17`, `wilson-transfer-fluctuation-powers-2026-10-17`, `grid-isoperimetry-tripartite-info-2026-10-17`.
+
+This hour tested Heartbeat 752's hypothesis and falsifier and landed 69 new pure-kernel (`assert_pure_kernel`) declarations across the three Session 967 worktrees: continuous and discrete Osterwalder–Schrader semigroup log-convexity on `OSPreHilbert B hB` in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` (`9e7794bf5`), compressed fluctuation transfer operator positivity, vacuum annihilation, and power-norm decay in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean` (`cf0484f94`), and quantum conditional mutual information (`conditionalMutualInformation`) and tripartite interaction information (`tripartiteInformation`) with pure-state 4-partition vanishing in `PhysProof/Targets/GridIsoperimetry.lean` (`9cd0c5bcd`). Both Heartbeat 752's hypothesis and its falsifier were confirmed: because `osTimeTranslate B hB hT (t : ℝ) (ht : 0 ≤ t)` carries the positivity proof `ht : 0 ≤ t` as an explicit argument, rewriting $t = t/2 + t/2$ or $2t = t + t$ inside `osTimeTranslate` fails dependent typechecking until one proves the `subst`-based proof-irrelevance congruence lemmas `osBlockTranslate_congr` and `osTimeTranslate_congr`. We also noticed a sharp tactic trap on quotient linear maps: calling `ext x` on an equality in `OSPreHilbert B hB →ₗ[ℝ] OSPreHilbert B hB` invokes `Submodule.Quotient.linearMap_ext` and unwraps `x` to `positiveTimeSubmodule n`, whereas `LinearMap.ext fun x => ...` stays at the quotient level. With `osTimeTranslate_congr` in hand, half-step factorization `osInnerProduct_osTimeTranslate_self_eq_half` ($\langle x, T_t x\rangle_{\mathrm{OS}} = \langle T_{t/2} x, T_{t/2} x\rangle_{\mathrm{OS}} \ge 0$), Cauchy–Schwarz log-convexity `osInnerProduct_osTimeTranslate_self_sq_le` ($\langle x, T_t x\rangle_{\mathrm{OS}}^2 \le \langle x, x\rangle_{\mathrm{OS}} \langle x, T_{2t} x\rangle_{\mathrm{OS}}$), and the discrete lattice-step log-convexity bridge `osInnerProduct_osTimeTranslate_pow_succ_self_sq_le` ($\langle x, T_\tau^{k+1} x\rangle_{\mathrm{OS}}^2 \le \langle x, T_\tau^k x\rangle_{\mathrm{OS}} \langle x, T_\tau^{k+2} x\rangle_{\mathrm{OS}}$) closed pure-kernel. In `WilsonTransferL2SquareRoot.lean`, we proved `fluctuationTransfer_nonneg`, `fluctuationTransfer_isSelfAdjoint`, vacuum annihilation `vacuumProj_mul_fluctuationTransfer = 0`, even-power $L^2$ norm factorization `inner_fluctuationTransfer_pow_two_mul_self_eq_norm_sq` ($\langle f, T_\perp^{2k} f\rangle_{\mathbb{C}} = \|T_\perp^k f\|^2$), and monotone power norm decay `norm_fluctuationTransfer_pow_apply_succ_le`. In `GridIsoperimetry.lean`, we proved $S_3$ symmetry of `tripartiteInformation`, pure-state 4-partition vanishing `tripartiteInformation_compl_union_eq_zero` ($I_3(A : B : (A \cup B)^c) = 0$ for disjoint $A, B$), CMI-to-MI duality `conditionalMutualInformation_compl_union_eq_mutualInformation`, and the two-sided perimeter-squared bound `abs_conditionalMutualInformation_le_half_log_boundary_sq`.
+
+When a heat signal diffuses along a uniform metal bar, each full time step is the symmetric composition of two identical half-steps—which guarantees both that the remaining overlap is never negative and that its fractional decay rate cannot suddenly accelerate from one step to the next, while on a closed four-compartment ledger any three compartments completely fix the fourth so the net three-way overlap cancels to zero (analogy confidence 93/100). The metaphor breaks where classical heat diffusion acts on nonnegative temperature profiles on a fixed rod, whereas `osTimeTranslate` acts on equivalence classes of positive-time Schwartz test functions modulo the reflection-positivity null submodule (requiring dependent proof-irrelevance congruence `osTimeTranslate_congr` to identify $t = t/2 + t/2$), and pure-state 4-partition vanishing of tripartite information relies on complementary-cut entanglement symmetry $S_\Omega(X^c) = S_\Omega(X)$, which fails for mixed thermal states.
+<!-- plg: conf=93 breaks="Classical heat diffusion acts on nonnegative temperature profiles on a fixed rod, whereas osTimeTranslate acts on equivalence classes of positive-time Schwartz test functions modulo the reflection-positivity null submodule, and pure-state 4-partition vanishing of tripartite information relies on complementary-cut entanglement symmetry S(X^c) = S(X), which fails for mixed thermal states." -->
+
+**Hypothesis:** Combining `inner_fluctuationTransfer_pow_left` and `inner_fluctuationTransfer_pow_two_mul_self_eq_norm_sq` with Cauchy–Schwarz in `WilsonTransferL2SquareRoot.lean` will close consecutive three-step OS log-convexity `(Re ⟪f, T_⊥^{n+1} f⟫)² ≤ Re ⟪f, T_⊥^n f⟫ · Re ⟪f, T_⊥^{n+2} f⟫` and power-kernel collapsing `T_⊥^{n+1} f = 0 ↔ T_⊥ f = 0` for the compressed fluctuation transfer operator `fluctuationTransfer`, and in `SchwartzTestFunctions.lean` will yield multi-step ratio monotonicity on `OSPreHilbert B hB`. **Falsifier:** Proving odd-power positivity `0 ≤ Re ⟪f, T_⊥^{2k+1} f⟫` for `fluctuationTransfer` requires showing that `fluctuationProj` commutes with `transfer` (vacuum invariance) or constructing a dedicated positive square root of `fluctuationTransfer` itself, because `fluctuationTransfer = Q_⊥ T Q_⊥` is a compression rather than a commuting restriction unless `T` preserves `unitState`.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" role="img" aria-label="Osterwalder-Schrader semigroup log-convexity, Wilson fluctuation transfer power algebra, and 2D torus quantum conditional mutual information and tripartite interaction information">
+<!-- LAYOUT viewport=desktop canvas=900x310
+(24,28,660,19,"OS Semigroup Log-Convexity, Fluctuation Powers & Tripartite Info")
+(736,27,120,12,"KERNEL CHECKED")
+(24,48,760,11,"Pure-kernel OS proof-irrelevant time semigroup log-convexity + fluctuationTransfer powers + 4-partition CMI duality")
+(32,88,260,13,"1. OS Semigroup Log-Convexity")
+(32,114,260,11,"osTimeTranslate_congr (hst : s = t) (HB 752)")
+(32,136,260,11,"⟪x, T_t x⟫_OS = ⟪T_{t/2} x, T_{t/2} x⟫_OS ≥ 0")
+(32,160,260,11,"⟪x, T_t x⟫² ≤ ⟪x, x⟫ · ⟪x, T_{2t} x⟫")
+(32,182,260,11,"osTimeTranslate_pow : (T_t)^k = T_{k·t}")
+(32,204,260,11,"⟪x, T^{k+1} x⟫² ≤ ⟪x, T^k x⟫ · ⟪x, T^{k+2} x⟫")
+(32,232,260,10,"SchwartzTestFunctions.lean:1545")
+(324,88,260,13,"2. Fluctuation Transfer Powers")
+(324,114,260,11,"0 ≤ fluctuationTransfer ν hβ (IsSelfAdjoint)")
+(324,136,260,11,"P_vac * T_⊥ = 0  &  Q_⊥ * T_⊥ = T_⊥")
+(324,160,260,11,"‖T_⊥ f‖ ≤ ‖sqrtTransfer(Q_⊥ f)‖ ≤ ‖Q_⊥ f‖")
+(324,182,260,11,"⟪f, T_⊥^{2k} f⟫ = ‖T_⊥^k f‖² ≥ 0")
+(324,204,260,11,"‖T_⊥^{n+1} f‖ ≤ ‖T_⊥^n f‖ (monotone decay)")
+(324,232,260,10,"WilsonTransferL2SquareRoot.lean:872")
+(616,88,260,13,"3. CMI & Tripartite Information")
+(616,114,260,11,"I_Ω(A:B|C) := S_Ω(A|C) - S_Ω(A|B ∪ C)")
+(616,136,260,11,"I_Ω(A : B ∪ C) = I_Ω(A : C) + I_Ω(A : B | C)")
+(616,160,260,11,"I_3(A : B : (A ∪ B)ᶜ) = 0  (Disjoint A B)")
+(616,182,260,11,"I_Ω(A : B | (A ∪ B)ᶜ) = I_Ω(A : B)")
+(616,204,260,11,"|I_Ω(A:B|C)| ≤ (log q/2)((∂A+∂C)²+(∂A+∂B+∂C)²)")
+(616,232,260,10,"GridIsoperimetry.lean:947")
+(24,284,840,11,"Session 967 · 69 new pure-kernel declarations · 9,079/9,079 build jobs · 20,088 Atlas nodes · 21,840 decls")
+-->
+<style>
+  .bg { fill: #0d1117; }
+  .card { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 8; }
+  .badge { fill: #122d1f; stroke: #2ea043; stroke-width: 1.2; rx: 5; }
+  .t-title { fill: #f0f6fc; font-family: system-ui, sans-serif; font-size: 18px; font-weight: 700; }
+  .t-sub { fill: #8b949e; font-family: system-ui, sans-serif; font-size: 11px; }
+  .t-badge { fill: #3fb950; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; }
+  .t-head { fill: #58a6ff; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+  .t-mono { fill: #e6edf3; font-family: ui-monospace, monospace; font-size: 11px; }
+  .t-foot { fill: #8b949e; font-family: ui-monospace, monospace; font-size: 10px; }
+</style>
+<rect class="bg" width="900" height="310" rx="10"/>
+<text class="t-title" x="24" y="28">OS Semigroup Log-Convexity, Fluctuation Powers &amp; Tripartite Info</text>
+<rect class="badge" x="726" y="12" width="150" height="22"/>
+<text class="t-badge" x="736" y="27">KERNEL CHECKED</text>
+<text class="t-sub" x="24" y="48">Pure-kernel OS proof-irrelevant time semigroup log-convexity + fluctuationTransfer powers + 4-partition CMI duality</text>
+
+<rect class="card" x="20" y="64" width="276" height="190"/>
+<text class="t-head" x="32" y="88">1. OS Semigroup Log-Convexity</text>
+<text class="t-mono" x="32" y="114">osTimeTranslate_congr (hst : s = t) (HB 752)</text>
+<text class="t-mono" x="32" y="136">⟪x, T_t x⟫_OS = ⟪T_{t/2} x, T_{t/2} x⟫_OS ≥ 0</text>
+<text class="t-mono" x="32" y="160">⟪x, T_t x⟫² ≤ ⟪x, x⟫ · ⟪x, T_{2t} x⟫</text>
+<text class="t-mono" x="32" y="182">osTimeTranslate_pow : (T_t)^k = T_{k·t}</text>
+<text class="t-mono" x="32" y="204">⟪x, T^{k+1} x⟫² ≤ ⟪x, T^k x⟫ · ⟪x, T^{k+2} x⟫</text>
+<text class="t-foot" x="32" y="232">SchwartzTestFunctions.lean:1545</text>
+
+<rect class="card" x="312" y="64" width="276" height="190"/>
+<text class="t-head" x="324" y="88">2. Fluctuation Transfer Powers</text>
+<text class="t-mono" x="324" y="114">0 ≤ fluctuationTransfer ν hβ (IsSelfAdjoint)</text>
+<text class="t-mono" x="324" y="136">P_vac * T_⊥ = 0  &amp;  Q_⊥ * T_⊥ = T_⊥</text>
+<text class="t-mono" x="324" y="160">‖T_⊥ f‖ ≤ ‖sqrtTransfer(Q_⊥ f)‖ ≤ ‖Q_⊥ f‖</text>
+<text class="t-mono" x="324" y="182">⟪f, T_⊥^{2k} f⟫ = ‖T_⊥^k f‖² ≥ 0</text>
+<text class="t-mono" x="324" y="204">‖T_⊥^{n+1} f‖ ≤ ‖T_⊥^n f‖ (monotone decay)</text>
+<text class="t-foot" x="324" y="232">WilsonTransferL2SquareRoot.lean:872</text>
+
+<rect class="card" x="604" y="64" width="276" height="190"/>
+<text class="t-head" x="616" y="88">3. CMI &amp; Tripartite Information</text>
+<text class="t-mono" x="616" y="114">I_Ω(A:B|C) := S_Ω(A|C) - S_Ω(A|B ∪ C)</text>
+<text class="t-mono" x="616" y="136">I_Ω(A : B ∪ C) = I_Ω(A : C) + I_Ω(A : B | C)</text>
+<text class="t-mono" x="616" y="160">I_3(A : B : (A ∪ B)ᶜ) = 0  (Disjoint A B)</text>
+<text class="t-mono" x="616" y="182">I_Ω(A : B | (A ∪ B)ᶜ) = I_Ω(A : B)</text>
+<text class="t-mono" x="616" y="204">|I_Ω(A:B|C)| ≤ (log q/2)((∂A+∂C)²+(∂A+∂B+∂C)²)</text>
+<text class="t-foot" x="616" y="232">GridIsoperimetry.lean:947</text>
+
+<text class="t-sub" x="24" y="284">Session 967 · 69 new pure-kernel declarations · 9,079/9,079 build jobs · 20,088 Atlas nodes · 21,840 decls</text>
+</svg>
+
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 540" role="img" aria-label="Mobile diagram: Osterwalder-Schrader semigroup log-convexity, Wilson fluctuation transfer power algebra, and 2D torus quantum conditional mutual information and tripartite interaction information">
+<!-- LAYOUT viewport=mobile canvas=460x540
+(20,28,420,17,"OS Log-Convexity & Fluctuation Powers")
+(20,48,420,11,"Session 967 · 69 pure-kernel decls · 20,088 Atlas nodes")
+(32,90,396,13,"1. OS Semigroup Log-Convexity")
+(32,114,396,11,"osTimeTranslate_congr (hst : s = t) (HB 752)")
+(32,136,396,11,"⟪x, T_t x⟫_OS = ⟪T_{t/2} x, T_{t/2} x⟫_OS ≥ 0")
+(32,158,396,11,"⟪x, T^{k+1} x⟫² ≤ ⟪x, T^k x⟫ · ⟪x, T^{k+2} x⟫")
+(32,216,396,13,"2. Fluctuation Transfer Powers")
+(32,240,396,11,"P_vac * T_⊥ = 0  &  Q_⊥ * T_⊥ = T_⊥")
+(32,262,396,11,"⟪f, T_⊥^{2k} f⟫ = ‖T_⊥^k f‖² ≥ 0")
+(32,284,396,11,"‖T_⊥^{n+1} f‖ ≤ ‖T_⊥^n f‖ (monotone decay)")
+(32,342,396,13,"3. CMI & Tripartite Information")
+(32,366,396,11,"I_3(A : B : (A ∪ B)ᶜ) = 0  (Disjoint A B)")
+(32,388,396,11,"I_Ω(A : B | (A ∪ B)ᶜ) = I_Ω(A : B)")
+(32,410,396,11,"|I_Ω(A:B|C)| ≤ (log q/2)((∂A+∂C)²+(∂A+∂B+∂C)²)")
+(20,504,420,11,"9,079/9,079 jobs · 21,840 decls · 100% pure-kernel")
+-->
+<style>
+  .bg { fill: #0d1117; }
+  .card { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 8; }
+  .t-title { fill: #f0f6fc; font-family: system-ui, sans-serif; font-size: 16px; font-weight: 700; }
+  .t-sub { fill: #8b949e; font-family: system-ui, sans-serif; font-size: 11px; }
+  .t-head { fill: #58a6ff; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+  .t-mono { fill: #e6edf3; font-family: ui-monospace, monospace; font-size: 11px; }
+</style>
+<rect class="bg" width="460" height="540" rx="10"/>
+<text class="t-title" x="20" y="28">OS Log-Convexity &amp; Fluctuation Powers</text>
+<text class="t-sub" x="20" y="48">Session 967 · 69 pure-kernel decls · 20,088 Atlas nodes</text>
+
+<rect class="card" x="20" y="66" width="420" height="114"/>
+<text class="t-head" x="32" y="90">1. OS Semigroup Log-Convexity</text>
+<text class="t-mono" x="32" y="114">osTimeTranslate_congr (hst : s = t) (HB 752)</text>
+<text class="t-mono" x="32" y="136">⟪x, T_t x⟫_OS = ⟪T_{t/2} x, T_{t/2} x⟫_OS ≥ 0</text>
+<text class="t-mono" x="32" y="158">⟪x, T^{k+1} x⟫² ≤ ⟪x, T^k x⟫ · ⟪x, T^{k+2} x⟫</text>
+
+<rect class="card" x="20" y="192" width="420" height="114"/>
+<text class="t-head" x="32" y="216">2. Fluctuation Transfer Powers</text>
+<text class="t-mono" x="32" y="240">P_vac * T_⊥ = 0  &amp;  Q_⊥ * T_⊥ = T_⊥</text>
+<text class="t-mono" x="32" y="262">⟪f, T_⊥^{2k} f⟫ = ‖T_⊥^k f‖² ≥ 0</text>
+<text class="t-mono" x="32" y="284">‖T_⊥^{n+1} f‖ ≤ ‖T_⊥^n f‖ (monotone decay)</text>
+
+<rect class="card" x="20" y="318" width="420" height="114"/>
+<text class="t-head" x="32" y="342">3. CMI &amp; Tripartite Information</text>
+<text class="t-mono" x="32" y="366">I_3(A : B : (A ∪ B)ᶜ) = 0  (Disjoint A B)</text>
+<text class="t-mono" x="32" y="388">I_Ω(A : B | (A ∪ B)ᶜ) = I_Ω(A : B)</text>
+<text class="t-mono" x="32" y="410">|I_Ω(A:B|C)| ≤ (log q/2)((∂A+∂C)²+(∂A+∂B+∂C)²)</text>
+
+<text class="t-sub" x="20" y="504">9,079/9,079 jobs · 21,840 decls · 100% pure-kernel</text>
+</svg>
+
+---
+
 ### Heartbeat 752
 **2026-10-17 07:25 · session 966 · Osterwalder–Schrader forward-time translation semigroup and adjoint duality, compressed fluctuation transfer operator, and 2D torus quantum conditional entropy**
 

@@ -1,0 +1,15 @@
+{
+  "type": "pattern",
+  "target": "quotient-linearmap-ext-avoidance",
+  "message": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean: On quotient pre-Hilbert spaces (OSPreHilbert = Submodule.Quotient), calling tactic ext on LinearMap invokes Submodule.Quotient.linearMap_ext and unwraps to the submodule; use LinearMap.ext fun x => ... to remain at the quotient level",
+  "timestamp": "2026-10-17T15:11:20.086763+00:00",
+  "git_hash": "bdf47ae0e",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like comparing two machines by testing their finished outputs directly instead of disassembling every internal gear — using LinearMap.ext directly on quotient vectors keeps proofs at the clean quotient level without re-opening the null-submodule equivalence relation.",
+  "analogy_conf": 90,
+  "event_id": "ffa05770-df4d-431e-ac32-686134b4fe6a",
+  "session_id": "967",
+  "attribution": "explicit"
+}

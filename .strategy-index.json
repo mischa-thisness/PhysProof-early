@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T07:31:16.924873",
+  "generated": "2026-10-17T09:23:04.415196",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40555,6 +40555,51 @@
         "fluctuationTransfer_eq_adjoint_mul",
         "fluctuationTransfer_adjoint_eq_self"
       ]
+    },
+    {
+      "description": "In `SchwartzTestFunctions.lean`, Heartbeat 752's falsifier was confirmed and cleanly resolved: because `osTimeTranslate B hB hT t ht` depends on the proof witness `ht : 0 \u2264 t`, rewriting `2 * t = t + ",
+      "session": 967,
+      "heading": "What worked",
+      "sorry_refs": [
+        "SchwartzTestFunctions.lean",
+        "osTimeTranslate B hB hT t ht",
+        "ht : 0 \u2264 t",
+        "2 * t = t + t",
+        "t / 2 + t / 2 = t",
+        "osTimeTranslate_congr",
+        "subst hst; rfl",
+        "osTimeTranslate",
+        "osInnerProduct_osTimeTranslate_self_eq_half",
+        "osInnerProduct_osTimeTranslate_self_sq_le",
+        "osInnerProduct_osTimeTranslate_pow_succ_self_sq_le"
+      ]
+    },
+    {
+      "description": "In `GridIsoperimetry.lean`, proving `A \u222a (A \u222a B)\u1d9c = B\u1d9c` and `B \u222a (A \u222a B)\u1d9c = A\u1d9c` for disjoint $A, B$ reduced `tripartiteInformation_compl_union_eq_zero` directly to four applications of `vonNeumannEntr",
+      "session": 967,
+      "heading": "What worked",
+      "sorry_refs": [
+        "GridIsoperimetry.lean",
+        "A \u222a (A \u222a B)\u1d9c = B\u1d9c",
+        "B \u222a (A \u222a B)\u1d9c = A\u1d9c",
+        "tripartiteInformation_compl_union_eq_zero",
+        "vonNeumannEntropy_compl",
+        "vonNeumannEntropy_univ"
+      ]
+    },
+    {
+      "description": "In `SchwartzTestFunctions.lean`, calling `ext x` on an equality in `OSPreHilbert B hB \u2192\u2097[\u211d] OSPreHilbert B hB` triggered `Submodule.Quotient.linearMap_ext`, replacing the quotient vector `x : OSPreHil",
+      "session": 967,
+      "heading": "What worked",
+      "sorry_refs": [
+        "SchwartzTestFunctions.lean",
+        "ext x",
+        "OSPreHilbert B hB \u2192\u2097[\u211d] OSPreHilbert B hB",
+        "Submodule.Quotient.linearMap_ext",
+        "x : OSPreHilbert B hB",
+        "x : positiveTimeSubmodule n",
+        "LinearMap.ext fun x => ..."
+      ]
     }
   ],
   "successful_strategies": [
@@ -44735,46 +44780,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "app-current-audit",
-      "description": "Public checks passed revised reading pages, mobile touch and Roadmap. Independent STOKE review found ambiguous generic source links; search refresh found the 10 MiB upload ceiling. Narrow linker and complete-index transport repairs are underway before final publication verification. || The main deli"
-    },
-    {
-      "type": "strategy",
-      "context": "lifecycle-runtime",
-      "description": "The reviewed lifecycle is now on main. This real session will check briefing and governance output, reuse of healthy monitors, observed shutdown, and fresh producer startup. Passing isolated fixtures alone does not establish those runtime outcomes."
-    },
-    {
-      "type": "discovery",
-      "context": "lifecycle-runtime",
-      "description": "All startup integrity waves completed with zero failures. The healthy metrics and inverter processes kept their identities and advancing heartbeats through the checks. The complete make result and the later observed shutdown will be recorded separately."
-    },
-    {
-      "type": "strategy",
-      "context": "session_955",
-      "description": "session 955: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "lifecycle-runtime",
-      "description": "Full startup exit 0. Verify ordinary closeout, one archived completion event, and fresh metric producers; then repair the observed prior-session elapsed telemetry before final publication. Codex document coverage remains unverified. || A clock must belong to the shift it measures. (plg 90/100)"
-    },
-    {
-      "type": "discovery",
-      "context": "kernel-replay",
-      "description": "Fresh local environment replay completed CLEAN:742 modules accepted. This is new kernel evidence after the opening journal checkpoint; hosted CI and final public release remain separate. || The new inspection has now returned; the old inspection was not used as its result. (plg 94/100)"
-    },
-    {
-      "type": "strategy",
-      "context": "scholarly_search_and_enrich_references",
-      "description": "Integrated Tier 1 (EuropePMC, PubMed, bioRxiv, OpenAlex, ChEMBL, UniProt, NCBI, arXiv-source) and Tier 5 (uv, credentials, science-audit skill) into scripts/scholarly-search.py (6/6 self-tests) and scripts/enrich-references.py (20/20 self-tests). || Like equipping a library archivist with direct cat"
-    },
-    {
-      "type": "discovery",
-      "context": "reference_corruption_audit_367_entries",
-      "description": "Repository-wide audit of 999 reference entries across 298 Lean files uncovered 367 corrupted entries across 117 files: 117 url_doi!=doi mismatches, 134 false title-search DOI grafts (book reviews, conference summaries, wrong papers), 41 unresolvable DOIs, and 38 folklore/Mathlib notes with hallucina"
-    },
-    {
       "type": "strategy",
       "context": "session_957",
       "description": "session 957: briefing ingested; specific strategy events to follow as work begins"
@@ -44988,6 +44993,46 @@
       "type": "discovery",
       "context": "Heartbeat 751 falsifier confirmed with spatial-parity refinement: general forward-time translation T_a (a_0 >= 0) has OS",
       "description": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean || Discovered that in Euclidean quantum field theory, shifting by a spacetime vector with nonzero spatial momentum reverses spatial momentum under the Osterwalder-Schrader adjoint, so only pure Euclidean time translations are self-adjoint. (plg"
+    },
+    {
+      "type": "strategy",
+      "context": "session_967",
+      "description": "session 967: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Execute 3 isolated worktrees: (1) schwartz-os-semigroup-log-convexity-2026-10-17 on PhysProof/Physics/QFT/Axioms/Schwart",
+      "description": "--plg"
+    },
+    {
+      "type": "strategy",
+      "context": "session_967",
+      "description": "session 967: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session-967",
+      "description": "Execute 3 isolated worktrees: (1) schwartz-os-semigroup-log-convexity-2026-10-17 on PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean, (2) wilson-transfer-fluctuation-powers-2026-10-17 on PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean, (3) grid-isoperimetry-tripartite-info-"
+    },
+    {
+      "type": "discovery",
+      "context": "osTimeTranslate_congr",
+      "description": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean || Like needing to verify that two boarding passes for the same flight time lead to the exact same seat regardless of which ticket agent stamped the time-check \u2014 proving that the OS time-translation operator depends only on the elapsed time t a"
+    },
+    {
+      "type": "pattern",
+      "context": "quotient-linearmap-ext-avoidance",
+      "description": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean || Like comparing two machines by testing their finished outputs directly instead of disassembling every internal gear \u2014 using LinearMap.ext directly on quotient vectors keeps proofs at the clean quotient level without re-opening the null-submo"
+    },
+    {
+      "type": "discovery",
+      "context": "osTimeTranslate_congr",
+      "description": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean: Confirmed Heartbeat 752 hypothesis and falsifier \u2014 osTimeTranslate depends on the positivity proof ht : 0 \u2264 t, so rewriting 2*t = t + t or t/2 + t/2 = t requires subst-based proof-irrelevance congruence osTimeTranslate_congr before applying os"
+    },
+    {
+      "type": "pattern",
+      "context": "quotient-linearmap-ext-avoidance",
+      "description": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean: On quotient pre-Hilbert spaces (OSPreHilbert = Submodule.Quotient), calling tactic ext on LinearMap invokes Submodule.Quotient.linearMap_ext and unwraps to the submodule; use LinearMap.ext fun x => ... to remain at the quotient level || Like c"
     }
   ],
   "effectiveness": [
@@ -50584,7 +50629,7 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5544,
+    "journal_insights": 5547,
     "successful_attempts": 332,
     "failed_attempts": 264,
     "activity_events": 51,

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+<!-- LAYOUT viewport=desktop canvas=1200x760
+(52,64,1148,24,"Session 967 — OS Semigroup Log-Convexity, Fluctuation Transfer Powers & Tripartite Info")
+(52,96,739,14,"+69 Pure-Kernel Declarations | 0 Sorrys Added | 0 Axioms Added | 3 Isolated Worktrees Integrated")
+(56,186,308,16,"1. OS Semigroup Log-Convexity (+22)")
+(44,230,244,12,"SchwartzTestFunctions.lean (169 pure)")
+(44,262,278,13,"Proof-irrelevant time-shift congruence:")
+(56,300,231,12,"osTimeTranslate_congr (hst : s = t)")
+(56,320,248,11,"T_{s+t} = T_s * T_t  &  (T_t)^k = T_{k*t}")
+(44,362,264,13,"Half-step factorization & positivity:")
+(56,400,303,12,"<x, T_t x>_OS = <T_{t/2} x, T_{t/2} x>_OS >= 0")
+(56,422,254,11,"osInnerProduct_osTimeTranslate_self_nonneg")
+(56,444,151,11,"T_{2t} x = 0 -> T_t x = 0")
+(44,486,257,13,"Continuous & discrete log-convexity:")
+(56,526,237,12,"<x, T_t x>^2 <= <x, x> <x, T_{2t} x>")
+(56,550,297,12,"<x, T^{k+1} x>^2 <= <x, T^k x> <x, T^{k+2} x>")
+(56,574,302,11,"osInnerProduct_osTimeTranslate_pow_succ_self_sq_le")
+(448,186,316,16,"2. Fluctuation Transfer Powers (+24)")
+(436,230,277,12,"WilsonTransferL2SquareRoot.lean (127 pure)")
+(436,262,235,13,"Positivity & vacuum annihilation:")
+(448,300,297,12,"0 <= fluctuationTransfer ν hβ (IsSelfAdjoint)")
+(448,320,211,11,"P_vac * T_⊥ = 0  &  Q_⊥ * T_⊥ = T_⊥")
+(436,362,271,13,"Contraction & kernel characterization:")
+(448,400,323,12,"||T_⊥ f|| <= ||sqrtTransfer(Q_⊥ f)|| <= ||Q_⊥ f||")
+(448,422,278,11,"norm_fluctuationTransfer_le_one : ||T_⊥|| <= 1")
+(448,444,223,11,"T_⊥ f = 0 <-> sqrtTransfer(Q_⊥ f) = 0")
+(436,486,264,13,"Even-power L^2 norm & monotone decay:")
+(448,526,320,11,"inner_fluctuationTransfer_pow_two_mul_self_eq_norm_sq")
+(448,550,237,12,"<f, T_⊥^{2k} f> = ||T_⊥^k f||^2 >= 0")
+(448,574,181,11,"||T_⊥^{n+1} f|| <= ||T_⊥^n f||")
+(840,186,325,16,"3. CMI & Tripartite Information (+23)")
+(828,230,211,12,"GridIsoperimetry.lean (108 pure)")
+(828,262,300,13,"Conditional mutual information I_Ω(A:B|C):")
+(840,300,244,12,"I_Ω(A:B|C) := S_Ω(A|C) - S_Ω(A|B ∪ C)")
+(840,320,266,11,"I_Ω(A : B ∪ C) = I_Ω(A : C) + I_Ω(A : B | C)")
+(828,362,336,13,"Tripartite information & 4-partition vanishing:")
+(840,400,277,12,"I_3(A : B : (A ∪ B)^c) = 0  (Disjoint A B)")
+(840,422,211,11,"I_Ω(A : B | (A ∪ B)^c) = I_Ω(A : B)")
+(840,444,290,11,"Full S_3 symmetry: comm_left, comm_right, rotate")
+(828,486,271,13,"Two-sided perimeter-squared CMI bound:")
+(840,526,266,11,"abs_conditionalMutualInformation_le_half_log")
+(840,550,389,12,"|I_Ω(A:B|C)| <= (log q/2)((|∂A|+|∂C|)^2+(|∂A|+|∂B|+|∂C|)^2)")
+(840,574,254,11,"tripartiteInformation_eq_vonNeumannEntropy")
+(52,676,642,16,"Heartbeat 752 Hypothesis & Falsifier Outcome (Verified in Lean 4 Kernel):")
+(52,706,1278,14,"Proving subst-based congruence osTimeTranslate_congr resolved dependent proof-witness mismatches for 2t = t+t and t = t/2+t/2, unlocking pure-kernel OS log-convexity.")
+-->
+  <rect x="0" y="0" width="1200" height="760" fill="#0b1020"/>
+  <rect x="24" y="24" width="1152" height="96" rx="14" fill="#131c36" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="52" y="64" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="700">Session 967 — OS Semigroup Log-Convexity, Fluctuation Transfer Powers &amp; Tripartite Info</text>
+  <text x="52" y="96" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="14">+69 Pure-Kernel Declarations | 0 Sorrys Added | 0 Axioms Added | 3 Isolated Worktrees Integrated</text>
+
+  <rect x="24" y="142" width="368" height="476" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="40" y="158" width="336" height="44" rx="8" fill="#0c4a6e"/>
+  <text x="56" y="186" fill="#e0f2fe" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">1. OS Semigroup Log-Convexity (+22)</text>
+  <text x="44" y="230" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="12">SchwartzTestFunctions.lean (169 pure)</text>
+  <text x="44" y="262" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13">Proof-irrelevant time-shift congruence:</text>
+  <rect x="44" y="276" width="328" height="58" rx="8" fill="#1e293b" stroke="#0284c7" stroke-width="1"/>
+  <text x="56" y="300" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="12">osTimeTranslate_congr (hst : s = t)</text>
+  <text x="56" y="320" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">T_{s+t} = T_s * T_t  &amp;  (T_t)^k = T_{k*t}</text>
+  <text x="44" y="362" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13">Half-step factorization &amp; positivity:</text>
+  <rect x="44" y="376" width="328" height="82" rx="8" fill="#1e293b" stroke="#0284c7" stroke-width="1"/>
+  <text x="56" y="400" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="12">&lt;x, T_t x&gt;_OS = &lt;T_{t/2} x, T_{t/2} x&gt;_OS &gt;= 0</text>
+  <text x="56" y="422" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11">osInnerProduct_osTimeTranslate_self_nonneg</text>
+  <text x="56" y="444" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="11">T_{2t} x = 0 -&gt; T_t x = 0</text>
+  <text x="44" y="486" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13">Continuous &amp; discrete log-convexity:</text>
+  <rect x="44" y="500" width="328" height="94" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="56" y="526" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="12">&lt;x, T_t x&gt;^2 &lt;= &lt;x, x&gt; &lt;x, T_{2t} x&gt;</text>
+  <text x="56" y="550" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12">&lt;x, T^{k+1} x&gt;^2 &lt;= &lt;x, T^k x&gt; &lt;x, T^{k+2} x&gt;</text>
+  <text x="56" y="574" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">osInnerProduct_osTimeTranslate_pow_succ_self_sq_le</text>
+
+  <rect x="416" y="142" width="368" height="476" rx="14" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+  <rect x="432" y="158" width="336" height="44" rx="8" fill="#4c1d95"/>
+  <text x="448" y="186" fill="#f3e8ff" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">2. Fluctuation Transfer Powers (+24)</text>
+  <text x="436" y="230" fill="#d8b4fe" font-family="JetBrains Mono, monospace" font-size="12">WilsonTransferL2SquareRoot.lean (127 pure)</text>
+  <text x="436" y="262" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13">Positivity &amp; vacuum annihilation:</text>
+  <rect x="436" y="276" width="328" height="58" rx="8" fill="#1e293b" stroke="#9333ea" stroke-width="1"/>
+  <text x="448" y="300" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="12">0 &lt;= fluctuationTransfer ν hβ (IsSelfAdjoint)</text>
+  <text x="448" y="320" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="11">P_vac * T_⊥ = 0  &amp;  Q_⊥ * T_⊥ = T_⊥</text>
+  <text x="436" y="362" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13">Contraction &amp; kernel characterization:</text>
+  <rect x="436" y="376" width="328" height="82" rx="8" fill="#1e293b" stroke="#9333ea" stroke-width="1"/>
+  <text x="448" y="400" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="12">||T_⊥ f|| &lt;= ||sqrtTransfer(Q_⊥ f)|| &lt;= ||Q_⊥ f||</text>
+  <text x="448" y="422" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11">norm_fluctuationTransfer_le_one : ||T_⊥|| &lt;= 1</text>
+  <text x="448" y="444" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="11">T_⊥ f = 0 &lt;-&gt; sqrtTransfer(Q_⊥ f) = 0</text>
+  <text x="436" y="486" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13">Even-power L^2 norm &amp; monotone decay:</text>
+  <rect x="436" y="500" width="328" height="94" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1"/>
+  <text x="448" y="526" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="11">inner_fluctuationTransfer_pow_two_mul_self_eq_norm_sq</text>
+  <text x="448" y="550" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12">&lt;f, T_⊥^{2k} f&gt; = ||T_⊥^k f||^2 &gt;= 0</text>
+  <text x="448" y="574" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">||T_⊥^{n+1} f|| &lt;= ||T_⊥^n f||</text>
+
+  <rect x="808" y="142" width="368" height="476" rx="14" fill="#111827" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="824" y="158" width="336" height="44" rx="8" fill="#065f46"/>
+  <text x="840" y="186" fill="#d1fae5" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">3. CMI &amp; Tripartite Information (+23)</text>
+  <text x="828" y="230" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="12">GridIsoperimetry.lean (108 pure)</text>
+  <text x="828" y="262" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13">Conditional mutual information I_Ω(A:B|C):</text>
+  <rect x="828" y="276" width="328" height="58" rx="8" fill="#1e293b" stroke="#059669" stroke-width="1"/>
+  <text x="840" y="300" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="12">I_Ω(A:B|C) := S_Ω(A|C) - S_Ω(A|B ∪ C)</text>
+  <text x="840" y="320" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11">I_Ω(A : B ∪ C) = I_Ω(A : C) + I_Ω(A : B | C)</text>
+  <text x="828" y="362" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13">Tripartite information &amp; 4-partition vanishing:</text>
+  <rect x="828" y="376" width="328" height="82" rx="8" fill="#1e293b" stroke="#059669" stroke-width="1"/>
+  <text x="840" y="400" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="12">I_3(A : B : (A ∪ B)^c) = 0  (Disjoint A B)</text>
+  <text x="840" y="422" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11">I_Ω(A : B | (A ∪ B)^c) = I_Ω(A : B)</text>
+  <text x="840" y="444" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Full S_3 symmetry: comm_left, comm_right, rotate</text>
+  <text x="828" y="486" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13">Two-sided perimeter-squared CMI bound:</text>
+  <rect x="828" y="500" width="328" height="94" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+  <text x="840" y="526" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="11">abs_conditionalMutualInformation_le_half_log</text>
+  <text x="840" y="550" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12">|I_Ω(A:B|C)| &lt;= (log q/2)((|∂A|+|∂C|)^2+(|∂A|+|∂B|+|∂C|)^2)</text>
+  <text x="840" y="574" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">tripartiteInformation_eq_vonNeumannEntropy</text>
+
+  <rect x="24" y="640" width="1152" height="96" rx="14" fill="#131c36" stroke="#64748b" stroke-width="1.5"/>
+  <text x="52" y="676" fill="#fde047" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">Heartbeat 752 Hypothesis &amp; Falsifier Outcome (Verified in Lean 4 Kernel):</text>
+  <text x="52" y="706" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14">Proving subst-based congruence osTimeTranslate_congr resolved dependent proof-witness mismatches for 2t = t+t and t = t/2+t/2, unlocking pure-kernel OS log-convexity.</text>
+</svg>

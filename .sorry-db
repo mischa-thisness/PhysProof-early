@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T07:31:15.856587",
+  "generated": "2026-10-17T09:23:03.334034",
   "stats": {
     "total": 9,
     "open": 8,
@@ -27708,9 +27708,9 @@
         "continuum",
         "digital_physics"
       ],
-      "attempts": 32,
-      "last_attempt": "2026-10-17T07:22:06.077323",
-      "last_attempt_notes": "[partial] Constructive OS forward-time block translation semigroup osBlockTranslate and Euclidean time translation osTimeTranslate on OSPreHilbert B hB: Proved 26 pure-kernel declarations lifting positiveTimeBlockTranslate across osNullSubmodule via Cauchy-Schwarz off-diagonal orthogonality and establishing osInnerProduct_osTimeTranslate_symm",
+      "attempts": 33,
+      "last_attempt": "2026-10-17T09:14:05.507310",
+      "last_attempt_notes": "[partial] Proved proof-irrelevant congruence osTimeTranslate_congr, half-step factorization osInnerProduct_osTimeTranslate_self_eq_half, continuous log-convexity osInnerProduct_osTimeTranslate_self_sq_le, and discrete lattice-step log-convexity osInnerProduct_osTimeTranslate_pow_succ_self_sq_le (+22 pure-kernel decls in SchwartzTestFunctions.lean): Continuous and discrete OS semigroup log-convexity closed; next step is connecting vacuum-orthogonal OS inner product decay to the spectral gap lower bound",
       "tags": [
         "likely-bug"
       ],
@@ -27951,6 +27951,14 @@
           "reason": "Proved 26 pure-kernel declarations lifting positiveTimeBlockTranslate across osNullSubmodule via Cauchy-Schwarz off-diagonal orthogonality and establishing osInnerProduct_osTimeTranslate_symm",
           "timestamp": "2026-10-17T07:22:06.077323",
           "lines_written": 275
+        },
+        {
+          "session": 967,
+          "strategy": "Proved proof-irrelevant congruence osTimeTranslate_congr, half-step factorization osInnerProduct_osTimeTranslate_self_eq_half, continuous log-convexity osInnerProduct_osTimeTranslate_self_sq_le, and discrete lattice-step log-convexity osInnerProduct_osTimeTranslate_pow_succ_self_sq_le (+22 pure-kernel decls in SchwartzTestFunctions.lean)",
+          "result": "partial",
+          "reason": "Continuous and discrete OS semigroup log-convexity closed; next step is connecting vacuum-orthogonal OS inner product decay to the spectral gap lower bound",
+          "timestamp": "2026-10-17T09:14:05.507310",
+          "lines_written": 316
         }
       ],
       "proof_kind": "open"
@@ -29163,9 +29171,9 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "attempts": 33,
-      "last_attempt": "2026-10-17T07:22:06.186533",
-      "last_attempt_notes": "[partial] Compressed fluctuation transfer operator fluctuationTransfer = fluctuationProj * transfer * fluctuationProj and connected variance identity: Proved 22 pure-kernel declarations including rank-one vacuum projection evaluation, connected variance identity, and A^dagger A factorization of fluctuationTransfer through sqrtTransfer * fluctuationProj",
+      "attempts": 34,
+      "last_attempt": "2026-10-17T09:14:05.619391",
+      "last_attempt_notes": "[partial] Proved fluctuationTransfer (Q T Q) positivity, self-adjointness, vacuum annihilation, L2 square-root factorization inner_fluctuationTransfer_self_eq_norm_sqrtTransfer_fluctuationProj_sq, even-power norm identity inner_fluctuationTransfer_pow_two_mul_self_eq_norm_sq, and monotone power norm decay norm_fluctuationTransfer_pow_apply_succ_le (+24 pure-kernel decls in WilsonTransferL2SquareRoot.lean): Vacuum-orthogonal fluctuation transfer power algebra and L2 square-root factorization closed; next step is spectral radius / Rayleigh quotient bound on fluctuationTransfer",
       "tags": [
         "honest-unconditional",
         "statement-bug",
@@ -29414,6 +29422,14 @@
           "reason": "Proved 22 pure-kernel declarations including rank-one vacuum projection evaluation, connected variance identity, and A^dagger A factorization of fluctuationTransfer through sqrtTransfer * fluctuationProj",
           "timestamp": "2026-10-17T07:22:06.186533",
           "lines_written": 218
+        },
+        {
+          "session": 967,
+          "strategy": "Proved fluctuationTransfer (Q T Q) positivity, self-adjointness, vacuum annihilation, L2 square-root factorization inner_fluctuationTransfer_self_eq_norm_sqrtTransfer_fluctuationProj_sq, even-power norm identity inner_fluctuationTransfer_pow_two_mul_self_eq_norm_sq, and monotone power norm decay norm_fluctuationTransfer_pow_apply_succ_le (+24 pure-kernel decls in WilsonTransferL2SquareRoot.lean)",
+          "result": "partial",
+          "reason": "Vacuum-orthogonal fluctuation transfer power algebra and L2 square-root factorization closed; next step is spectral radius / Rayleigh quotient bound on fluctuationTransfer",
+          "timestamp": "2026-10-17T09:14:05.619391",
+          "lines_written": 351
         }
       ],
       "proof_kind": "open"
@@ -35388,9 +35404,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 20,
-      "last_attempt": "2026-10-17T07:22:06.288452",
-      "last_attempt_notes": "[partial] Quantum conditional entropy conditionalEntropy S(A|B) = S(A union B) - S(B), chain rules, and two-sided boundary-squared bounds on 2D torus: Proved 15 pure-kernel declarations including mutual-information duality, pure-state complementary cut negativity S(A|A^c) = -S(A), tripartite chain rules, and |S(A|B)| <= (log q / 2)(|partial A| + |partial B|)^2",
+      "attempts": 21,
+      "last_attempt": "2026-10-17T09:14:05.737534",
+      "last_attempt_notes": "[partial] Proved quantum conditional mutual information conditionalMutualInformation, tripartite interaction information tripartiteInformation, 4-partition pure-state vanishing tripartiteInformation_compl_union_eq_zero, CMI-MI duality conditionalMutualInformation_compl_union_eq_mutualInformation, and boundary-squared CMI bound abs_conditionalMutualInformation_le_half_log_boundary_sq (+23 pure-kernel decls in GridIsoperimetry.lean): Pure-state 4-partition tripartite vanishing and boundary-squared CMI bounds closed; next step is Markov-approximate screening / linear boundary bound under conditional mutual information decay",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -35550,6 +35566,14 @@
           "reason": "Proved 15 pure-kernel declarations including mutual-information duality, pure-state complementary cut negativity S(A|A^c) = -S(A), tripartite chain rules, and |S(A|B)| <= (log q / 2)(|partial A| + |partial B|)^2",
           "timestamp": "2026-10-17T07:22:06.288452",
           "lines_written": 145
+        },
+        {
+          "session": 967,
+          "strategy": "Proved quantum conditional mutual information conditionalMutualInformation, tripartite interaction information tripartiteInformation, 4-partition pure-state vanishing tripartiteInformation_compl_union_eq_zero, CMI-MI duality conditionalMutualInformation_compl_union_eq_mutualInformation, and boundary-squared CMI bound abs_conditionalMutualInformation_le_half_log_boundary_sq (+23 pure-kernel decls in GridIsoperimetry.lean)",
+          "result": "partial",
+          "reason": "Pure-state 4-partition tripartite vanishing and boundary-squared CMI bounds closed; next step is Markov-approximate screening / linear boundary bound under conditional mutual information decay",
+          "timestamp": "2026-10-17T09:14:05.737534",
+          "lines_written": 230
         }
       ],
       "proof_kind": "open"

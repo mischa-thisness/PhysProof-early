@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 1120" width="460" height="1120">
+<!-- LAYOUT viewport=mobile canvas=460x1120
+(32,52,346,18,"Session 967 — 3 Constructive Bricks")
+(32,80,283,12,"+69 Pure-Kernel Decls | 0 Sorrys | 0 Axioms")
+(32,104,363,12,"OS Log-Convexity · Fluctuation Powers · Tripartite Info")
+(42,179,288,15,"1. OS Semigroup Log-Convexity (+22)")
+(32,218,223,11,"SchwartzTestFunctions.lean (169 pure)")
+(32,248,211,11,"osTimeTranslate_congr (hst : s = t)")
+(32,274,278,11,"<x, T_t x>_OS = <T_{t/2} x, T_{t/2} x>_OS >= 0")
+(32,300,235,11,"osTimeTranslate_pow : (T_t)^k = T_{k*t}")
+(32,326,217,11,"<x, T_t x>^2 <= <x, x> <x, T_{2t} x>")
+(32,352,297,12,"<x, T^{k+1} x>^2 <= <x, T^k x> <x, T^{k+2} x>")
+(32,382,254,11,"osTimeTranslate_eq_zero_of_two_mul_eq_zero")
+(42,465,297,15,"2. Fluctuation Transfer Powers (+24)")
+(32,504,254,11,"WilsonTransferL2SquareRoot.lean (127 pure)")
+(32,534,272,11,"0 <= fluctuationTransfer ν hβ (IsSelfAdjoint)")
+(32,560,211,11,"P_vac * T_⊥ = 0  &  Q_⊥ * T_⊥ = T_⊥")
+(32,586,296,11,"||T_⊥ f|| <= ||sqrtTransfer(Q_⊥ f)|| <= ||Q_⊥ f||")
+(32,612,223,11,"T_⊥ f = 0 <-> sqrtTransfer(Q_⊥ f) = 0")
+(32,638,217,11,"<f, T_⊥^{2k} f> = ||T_⊥^k f||^2 >= 0")
+(32,668,254,11,"norm_fluctuationTransfer_pow_apply_succ_le")
+(42,751,305,15,"3. CMI & Tripartite Information (+23)")
+(32,790,193,11,"GridIsoperimetry.lean (108 pure)")
+(32,820,223,11,"I_Ω(A:B|C) := S_Ω(A|C) - S_Ω(A|B ∪ C)")
+(32,846,266,11,"I_Ω(A : B ∪ C) = I_Ω(A : C) + I_Ω(A : B | C)")
+(32,872,254,11,"I_3(A : B : (A ∪ B)^c) = 0  (Disjoint A B)")
+(32,898,211,11,"I_Ω(A : B | (A ∪ B)^c) = I_Ω(A : B)")
+(32,924,296,11,"|I_Ω(A:B|C)| <= (log q/2)((∂A+∂C)^2+(∂A+∂B+∂C)^2)")
+(32,954,260,11,"tripartiteInformation_rotate (S_3 symmetry)")
+(32,1032,271,13,"Heartbeat 752 Outcome (Lean 4 Kernel):")
+(32,1058,336,12,"osTimeTranslate_congr resolves dependent positivity")
+(32,1082,382,12,"witnesses, closing continuous & discrete OS log-convexity.")
+-->
+  <rect x="0" y="0" width="460" height="1120" fill="#0b1020"/>
+  <rect x="16" y="16" width="428" height="110" rx="12" fill="#131c36" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="32" y="52" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700">Session 967 — 3 Constructive Bricks</text>
+  <text x="32" y="80" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="12">+69 Pure-Kernel Decls | 0 Sorrys | 0 Axioms</text>
+  <text x="32" y="104" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12">OS Log-Convexity · Fluctuation Powers · Tripartite Info</text>
+
+  <rect x="16" y="142" width="428" height="270" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="28" y="154" width="404" height="38" rx="8" fill="#0c4a6e"/>
+  <text x="42" y="179" fill="#e0f2fe" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">1. OS Semigroup Log-Convexity (+22)</text>
+  <text x="32" y="218" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="11">SchwartzTestFunctions.lean (169 pure)</text>
+  <text x="32" y="248" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11">osTimeTranslate_congr (hst : s = t)</text>
+  <text x="32" y="274" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11">&lt;x, T_t x&gt;_OS = &lt;T_{t/2} x, T_{t/2} x&gt;_OS &gt;= 0</text>
+  <text x="32" y="300" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="11">osTimeTranslate_pow : (T_t)^k = T_{k*t}</text>
+  <text x="32" y="326" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="11">&lt;x, T_t x&gt;^2 &lt;= &lt;x, x&gt; &lt;x, T_{2t} x&gt;</text>
+  <text x="32" y="352" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12">&lt;x, T^{k+1} x&gt;^2 &lt;= &lt;x, T^k x&gt; &lt;x, T^{k+2} x&gt;</text>
+  <text x="32" y="382" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">osTimeTranslate_eq_zero_of_two_mul_eq_zero</text>
+
+  <rect x="16" y="428" width="428" height="270" rx="12" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+  <rect x="28" y="440" width="404" height="38" rx="8" fill="#4c1d95"/>
+  <text x="42" y="465" fill="#f3e8ff" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">2. Fluctuation Transfer Powers (+24)</text>
+  <text x="32" y="504" fill="#d8b4fe" font-family="JetBrains Mono, monospace" font-size="11">WilsonTransferL2SquareRoot.lean (127 pure)</text>
+  <text x="32" y="534" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11">0 &lt;= fluctuationTransfer ν hβ (IsSelfAdjoint)</text>
+  <text x="32" y="560" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="11">P_vac * T_⊥ = 0  &amp;  Q_⊥ * T_⊥ = T_⊥</text>
+  <text x="32" y="586" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="11">||T_⊥ f|| &lt;= ||sqrtTransfer(Q_⊥ f)|| &lt;= ||Q_⊥ f||</text>
+  <text x="32" y="612" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="11">T_⊥ f = 0 &lt;-&gt; sqrtTransfer(Q_⊥ f) = 0</text>
+  <text x="32" y="638" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="11">&lt;f, T_⊥^{2k} f&gt; = ||T_⊥^k f||^2 &gt;= 0</text>
+  <text x="32" y="668" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">norm_fluctuationTransfer_pow_apply_succ_le</text>
+
+  <rect x="16" y="714" width="428" height="270" rx="12" fill="#111827" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="28" y="726" width="404" height="38" rx="8" fill="#065f46"/>
+  <text x="42" y="751" fill="#d1fae5" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">3. CMI &amp; Tripartite Information (+23)</text>
+  <text x="32" y="790" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11">GridIsoperimetry.lean (108 pure)</text>
+  <text x="32" y="820" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11">I_Ω(A:B|C) := S_Ω(A|C) - S_Ω(A|B ∪ C)</text>
+  <text x="32" y="846" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11">I_Ω(A : B ∪ C) = I_Ω(A : C) + I_Ω(A : B | C)</text>
+  <text x="32" y="872" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11">I_3(A : B : (A ∪ B)^c) = 0  (Disjoint A B)</text>
+  <text x="32" y="898" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11">I_Ω(A : B | (A ∪ B)^c) = I_Ω(A : B)</text>
+  <text x="32" y="924" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="11">|I_Ω(A:B|C)| &lt;= (log q/2)((∂A+∂C)^2+(∂A+∂B+∂C)^2)</text>
+  <text x="32" y="954" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">tripartiteInformation_rotate (S_3 symmetry)</text>
+
+  <rect x="16" y="1000" width="428" height="104" rx="12" fill="#131c36" stroke="#64748b" stroke-width="1.5"/>
+  <text x="32" y="1032" fill="#fde047" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">Heartbeat 752 Outcome (Lean 4 Kernel):</text>
+  <text x="32" y="1058" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12">osTimeTranslate_congr resolves dependent positivity</text>
+  <text x="32" y="1082" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12">witnesses, closing continuous &amp; discrete OS log-convexity.</text>
+</svg>

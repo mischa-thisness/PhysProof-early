@@ -1,0 +1,15 @@
+{
+  "type": "discovery",
+  "target": "osTimeTranslate_congr",
+  "message": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean: Confirmed Heartbeat 752 hypothesis and falsifier — osTimeTranslate depends on the positivity proof ht : 0 ≤ t, so rewriting 2*t = t + t or t/2 + t/2 = t requires subst-based proof-irrelevance congruence osTimeTranslate_congr before applying osTimeTranslate_add",
+  "timestamp": "2026-10-17T15:11:19.230908+00:00",
+  "git_hash": "bdf47ae0e",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like needing to verify that two boarding passes for the same flight time lead to the exact same seat regardless of which ticket agent stamped the time-check — proving that the OS time-translation operator depends only on the elapsed time t and not on the algebraic proof that t ≥ 0 unlocks half-step semigroup factorization.",
+  "analogy_conf": 93,
+  "event_id": "400d3bab-b838-41ef-9c57-3273c470ac02",
+  "session_id": "967",
+  "attribution": "explicit"
+}
