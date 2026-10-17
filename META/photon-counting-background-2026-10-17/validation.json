@@ -1,0 +1,412 @@
+{
+  "started_at": "2026-10-17T17:19:54.289566+00:00",
+  "base_commit": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+  "cwd": "/home/mischa/.codex/worktrees/photon-counting-background/PhysProof",
+  "session_id": null,
+  "command_argv": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Validation.QuantumInfo.AntibunchingBackgroundBridge",
+    "PhysProof"
+  ],
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/PhotonCountingBackground.lean": "72b86d02465886bf103429f00d5c54d062797bf580df1686992bb92feffab00c",
+    "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean": "051cb089e22b89fe5d447bd648aee42633aa5798302f88c65c263a42b1509ca4"
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "codex",
+    "PHYSPROOF_INVESTIGATION_ID": "photon-counting-background-2026-10-17",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LAKE_QUIET": "1",
+    "LAKE_BUILD_LOG": "META/photon-counting-background-2026-10-17/build-04-full.log"
+  },
+  "unset_environment": [
+    "PHYSPROOF_SESSION_ID"
+  ],
+  "scope": "Full root target plus explicit new bridge; no root import changes",
+  "finished_at": "2026-10-17T17:20:11.887321+00:00",
+  "exit_code": 0,
+  "source_sha256_after": {
+    "PhysProof/Physics/Quantum/PhotonCountingBackground.lean": "72b86d02465886bf103429f00d5c54d062797bf580df1686992bb92feffab00c",
+    "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean": "051cb089e22b89fe5d447bd648aee42633aa5798302f88c65c263a42b1509ca4"
+  },
+  "source_unchanged": true,
+  "recorded_at": "2026-10-17T17:21:45.008739+00:00",
+  "result": "PASS",
+  "job_count": 9082,
+  "new_source_warnings": [],
+  "new_pure_kernel_guard_count": 17,
+  "new_pure_kernel_guards": [
+    "PhysProof.Quantum.PhotonCountingBackground.jointWeight_hasSum",
+    "PhysProof.Quantum.PhotonCountingBackground.independent_first_hasSum",
+    "PhysProof.Quantum.PhotonCountingBackground.independent_second_hasSum",
+    "PhysProof.Quantum.PhotonCountingBackground.observed_mean_pos",
+    "PhysProof.Quantum.PhotonCountingBackground.poisson_background_dilution",
+    "PhysProof.Quantum.PhotonCountingBackground.poisson_background_inversion",
+    "PhysProof.Quantum.PhotonCountingBackground.observed_lt_one_iff",
+    "PhysProof.Quantum.PhotonCountingBackground.subunit_dilution_range",
+    "PhysProof.Quantum.PhotonCountingBackground.classical_background_floor",
+    "PhysProof.Quantum.PhotonCountingBackground.one_photon_with_background",
+    "PhysProof.Quantum.PhotonCountingBackground.zero_signal_control",
+    "PhysProof.Quantum.PhotonCountingBackground.zero_denominator_control",
+    "PhysProof.Quantum.PhotonCountingBackground.correlated_poisson_counterexample",
+    "PhysProof.Quantum.PhotonCountingBackground.correlated_mixed_moment",
+    "PhysProof.classical_counts_with_background_floor",
+    "PhysProof.somaschi2016_excludes_independent_poisson_background",
+    "PhysProof.subunit_observation_requires_subunit_signal"
+  ],
+  "declarations": {
+    "PhysProof/Physics/Quantum/PhotonCountingBackground.lean": [
+      {
+        "line": 59,
+        "kind": "def",
+        "name": "factorialCount"
+      },
+      {
+        "line": 61,
+        "kind": "theorem",
+        "name": "factorialCount_nonneg"
+      },
+      {
+        "line": 67,
+        "kind": "structure",
+        "name": "CountLaw"
+      },
+      {
+        "line": 74,
+        "kind": "def",
+        "name": "CountLaw.mean"
+      },
+      {
+        "line": 75,
+        "kind": "def",
+        "name": "CountLaw.second"
+      },
+      {
+        "line": 76,
+        "kind": "def",
+        "name": "CountLaw.g2"
+      },
+      {
+        "line": 78,
+        "kind": "theorem",
+        "name": "CountLaw.mean_nonneg"
+      },
+      {
+        "line": 81,
+        "kind": "theorem",
+        "name": "CountLaw.second_nonneg"
+      },
+      {
+        "line": 84,
+        "kind": "theorem",
+        "name": "CountLaw.g2_nonneg"
+      },
+      {
+        "line": 88,
+        "kind": "def",
+        "name": "jointWeight"
+      },
+      {
+        "line": 91,
+        "kind": "theorem",
+        "name": "jointWeight_nonneg"
+      },
+      {
+        "line": 94,
+        "kind": "theorem",
+        "name": "hasSum_product"
+      },
+      {
+        "line": 101,
+        "kind": "theorem",
+        "name": "jointWeight_hasSum"
+      },
+      {
+        "line": 105,
+        "kind": "theorem",
+        "name": "independent_first_hasSum"
+      },
+      {
+        "line": 117,
+        "kind": "theorem",
+        "name": "independent_second_hasSum"
+      },
+      {
+        "line": 132,
+        "kind": "def",
+        "name": "observedG2"
+      },
+      {
+        "line": 136,
+        "kind": "theorem",
+        "name": "observedG2_eq"
+      },
+      {
+        "line": 141,
+        "kind": "theorem",
+        "name": "observedG2_nonneg"
+      },
+      {
+        "line": 146,
+        "kind": "def",
+        "name": "poisson"
+      },
+      {
+        "line": 153,
+        "kind": "theorem",
+        "name": "poisson_mean"
+      },
+      {
+        "line": 156,
+        "kind": "theorem",
+        "name": "poisson_second"
+      },
+      {
+        "line": 159,
+        "kind": "def",
+        "name": "signalFraction"
+      },
+      {
+        "line": 162,
+        "kind": "theorem",
+        "name": "observed_mean_pos"
+      },
+      {
+        "line": 168,
+        "kind": "theorem",
+        "name": "signalFraction_range"
+      },
+      {
+        "line": 175,
+        "kind": "theorem",
+        "name": "poisson_background_dilution"
+      },
+      {
+        "line": 186,
+        "kind": "theorem",
+        "name": "poisson_background_inversion"
+      },
+      {
+        "line": 195,
+        "kind": "theorem",
+        "name": "observed_lt_one_iff"
+      },
+      {
+        "line": 203,
+        "kind": "theorem",
+        "name": "subunit_dilution_range"
+      },
+      {
+        "line": 218,
+        "kind": "def",
+        "name": "ofPoissonMixture"
+      },
+      {
+        "line": 225,
+        "kind": "theorem",
+        "name": "ofPoissonMixture_mean"
+      },
+      {
+        "line": 228,
+        "kind": "theorem",
+        "name": "ofPoissonMixture_g2"
+      },
+      {
+        "line": 232,
+        "kind": "theorem",
+        "name": "classical_background_floor"
+      },
+      {
+        "line": 243,
+        "kind": "theorem",
+        "name": "point_first"
+      },
+      {
+        "line": 249,
+        "kind": "theorem",
+        "name": "point_second"
+      },
+      {
+        "line": 257,
+        "kind": "def",
+        "name": "point"
+      },
+      {
+        "line": 264,
+        "kind": "theorem",
+        "name": "point_mean"
+      },
+      {
+        "line": 267,
+        "kind": "theorem",
+        "name": "point_second_eq"
+      },
+      {
+        "line": 271,
+        "kind": "theorem",
+        "name": "one_photon_with_background"
+      },
+      {
+        "line": 278,
+        "kind": "theorem",
+        "name": "zero_signal_control"
+      },
+      {
+        "line": 284,
+        "kind": "theorem",
+        "name": "zero_denominator_control"
+      },
+      {
+        "line": 297,
+        "kind": "def",
+        "name": "sameCountG2"
+      },
+      {
+        "line": 301,
+        "kind": "theorem",
+        "name": "sameCount_first_hasSum"
+      },
+      {
+        "line": 306,
+        "kind": "theorem",
+        "name": "sameCount_second_hasSum"
+      },
+      {
+        "line": 315,
+        "kind": "theorem",
+        "name": "correlated_poisson_counterexample"
+      },
+      {
+        "line": 327,
+        "kind": "theorem",
+        "name": "correlated_mixed_moment"
+      }
+    ],
+    "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean": [
+      {
+        "line": 46,
+        "kind": "theorem",
+        "name": "classical_counts_with_background_floor"
+      },
+      {
+        "line": 52,
+        "kind": "theorem",
+        "name": "somaschi2016_excludes_independent_poisson_background"
+      },
+      {
+        "line": 61,
+        "kind": "theorem",
+        "name": "subunit_observation_requires_subunit_signal"
+      }
+    ]
+  },
+  "explicit_axioms": {
+    "PhysProof.somaschi2016_excludes_independent_poisson_background": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "result": "FAIL",
+      "reason": "Successor-cast positivity tactic; transitive guards rejected sorryAx; source/log retained"
+    },
+    {
+      "n": 2,
+      "result": "PASS",
+      "jobs": 3287,
+      "target": "PhysProof.Physics.Quantum.PhotonCountingBackground"
+    },
+    {
+      "n": 3,
+      "result": "PASS",
+      "jobs": 8274,
+      "target": "PhysProof.Validation.QuantumInfo.AntibunchingBackgroundBridge",
+      "warnings": "Two header-only long lines subsequently shortened"
+    },
+    {
+      "n": 4,
+      "result": "PASS",
+      "jobs": 9082,
+      "target": "Explicit new bridge and full PhysProof root",
+      "source_unchanged": true
+    }
+  ],
+  "dependency_task": "semiclassical-photon-counting-2026-10-17",
+  "dependency_commit": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+  "metadata_preserved": true,
+  "all_previous_tracked_files_unchanged": true,
+  "logs": [
+    {
+      "path": "META/photon-counting-background-2026-10-17/build-01.console.log.gz",
+      "sha256": "0473e54a4ea05d64739920f538baea1ef51e2acc3ad9da117cc7c5081b713ad7",
+      "raw_sha256": "999d1358eed1ae842a6af95c70eb39875532e329059c4b441bb96243b3c3c92c",
+      "raw_bytes": 8058
+    },
+    {
+      "path": "META/photon-counting-background-2026-10-17/build-01.log.gz",
+      "sha256": "0473e54a4ea05d64739920f538baea1ef51e2acc3ad9da117cc7c5081b713ad7",
+      "raw_sha256": "999d1358eed1ae842a6af95c70eb39875532e329059c4b441bb96243b3c3c92c",
+      "raw_bytes": 8058
+    },
+    {
+      "path": "META/photon-counting-background-2026-10-17/build-02.console.log.gz",
+      "sha256": "e3df6c8d901ce260b6783e56e327aaeadaa118a5c4b91f2b9fac850d9216c8b1",
+      "raw_sha256": "4eab3737a0898f05c99d0b79a2ea4216da7355d2245cb4f9efa5c003b5d4b318",
+      "raw_bytes": 3992
+    },
+    {
+      "path": "META/photon-counting-background-2026-10-17/build-02.log.gz",
+      "sha256": "e3df6c8d901ce260b6783e56e327aaeadaa118a5c4b91f2b9fac850d9216c8b1",
+      "raw_sha256": "4eab3737a0898f05c99d0b79a2ea4216da7355d2245cb4f9efa5c003b5d4b318",
+      "raw_bytes": 3992
+    },
+    {
+      "path": "META/photon-counting-background-2026-10-17/build-03.console.log.gz",
+      "sha256": "e1c4aa6646a1295796bc2961dd9169f9c5b3aeb8c79eca137c5459ac2d7ff4b6",
+      "raw_sha256": "c24e7fb06c8f44aadb30ca5305af895e28fc211ef8cb966fe184a688d109d310",
+      "raw_bytes": 21634
+    },
+    {
+      "path": "META/photon-counting-background-2026-10-17/build-03.log.gz",
+      "sha256": "e1c4aa6646a1295796bc2961dd9169f9c5b3aeb8c79eca137c5459ac2d7ff4b6",
+      "raw_sha256": "c24e7fb06c8f44aadb30ca5305af895e28fc211ef8cb966fe184a688d109d310",
+      "raw_bytes": 21634
+    },
+    {
+      "path": "META/photon-counting-background-2026-10-17/build-04-full.console.log.gz",
+      "sha256": "e9983ad4aaab936547c867a45779157f6c398a777c32c1182bed6dcb8c6f12fb",
+      "raw_sha256": "8626598b52025fcdf5d882a6fde43bdc12fe7e1ea968d1bd3d75ae67642f9784",
+      "raw_bytes": 3318714
+    },
+    {
+      "path": "META/photon-counting-background-2026-10-17/build-04-full.log.gz",
+      "sha256": "e9983ad4aaab936547c867a45779157f6c398a777c32c1182bed6dcb8c6f12fb",
+      "raw_sha256": "8626598b52025fcdf5d882a6fde43bdc12fe7e1ea968d1bd3d75ae67642f9784",
+      "raw_bytes": 3318714
+    },
+    {
+      "path": "META/photon-counting-background-2026-10-17/references-self-test.log.gz",
+      "sha256": "65ec0fbdb82de8eb679dc0762319ec12febbcb27111b55df7b0f69975eaab165",
+      "raw_sha256": "13d42cff42105ae0a20ef6c8c114ccae9957862836938ed7022c29c97758577e",
+      "raw_bytes": 160
+    },
+    {
+      "path": "META/photon-counting-background-2026-10-17/scholarly-self-test.log.gz",
+      "sha256": "0225ffac7ed48a856e8d46191d739c5589d06779b8163c1c9ef475567f02bf93",
+      "raw_sha256": "9970100022fcecfe821586f0062918339f00305b852ff4e2bcf56d1455b50c55",
+      "raw_bytes": 58
+    },
+    {
+      "path": "META/photon-counting-background-2026-10-17/untitled-audit.log.gz",
+      "sha256": "d60cbbd68e7b4354bafdaf6fb6b2d1521b515e036a471c4fbe66222e85d3d183",
+      "raw_sha256": "ba4041659dc0649a9edb2a17fde8e1ae299d6f50592d246c812fecee886d65bd",
+      "raw_bytes": 7623
+    }
+  ],
+  "validation_grade": "Private incremental full root and explicit new bridge build; not cold kernel replay, hosted CI, integration, publication or empirical authentication"
+}
