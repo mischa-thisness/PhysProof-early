@@ -70,12 +70,16 @@ try {
         back:!!document.querySelector('.pp-back-papers[href="/papers"]'),
         related:!!document.querySelector('[aria-label="Continue reading"]'),
         citationGroups:document.querySelectorAll('.citation').length,
+        tableBodyRows:[...main.querySelectorAll('table')].map(t=>t.querySelectorAll('tbody tr').length),
+        expectedTableBodyRows:[...parsed.querySelectorAll('table')].map(t=>t.querySelectorAll('tbody tr').length),
         model:main.textContent.includes('GPT-6-Astra')};
     },source);
     assert.match(evidence.title,/From Physics Benchmark Answers to Lean Certificates/);
     assert(evidence.textLength>15000);
     assert.equal(evidence.math,evidence.expectedMath);
     assert(evidence.math>=160);
+    assert.deepEqual(evidence.expectedTableBodyRows,[8,2],'Expected local and raw-official result tables');
+    assert.deepEqual(evidence.tableBodyRows,evidence.expectedTableBodyRows,'Worker preserves both result tables');
     for(const heading of evidence.sourceHeadings)assert(evidence.actualHeadings.includes(heading),'Missing heading: '+heading);
     assert.deepEqual(evidence.broken,[]);
     assert.deepEqual(evidence.duplicateIds,[]);
