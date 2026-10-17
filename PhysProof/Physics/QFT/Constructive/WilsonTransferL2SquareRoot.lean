@@ -428,6 +428,161 @@ theorem re_inner_transfer_pow_succ_self_sq_le {β : ℝ} (hβ : 0 ≤ β) (n : �
     re_inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq ν hβ (n + 2) f, ← mul_pow]
   exact pow_le_pow_left₀ (re_inner_transfer_pow_self_nonneg ν hβ (n + 1) f) hcs 2
 
+/-! ## Multi-step $L^2$ transfer power monotonicity, even-step log-convexity, and kernel stabilization
+
+Iterating the one-step $L^2$ contraction `‖sqrtTransfer ν hβ‖ ≤ 1` and the multi-step Hölder
+bound yields global monotonicity of Euclidean $n$-step correlations `Re ⟪f, T_β^n f⟫` and operator
+norms `‖T_β^n f‖`, `‖S_β^n f‖` in the Euclidean time separation `n : ℕ`, general even-step
+log-convexity `(Re ⟪f, T_β^n f⟫)² ≤ ‖f‖² · Re ⟪f, T_β^(2n) f⟫`, and complete stabilization of the
+null spaces `ker(T_β^(n+1)) = ker(T_β) = ker(S_β) = ker(S_β^(n+1))` for all `n : ℕ`. -/
+
+@[simp] theorem re_inner_transfer_pow_zero_self {β : ℝ} (hβ : 0 ≤ β) (f : State N ν) :
+    (⟪f, (transfer (N := N) ν hβ ^ 0) f⟫_ℂ).re = ‖f‖ ^ 2 := by
+  rw [re_inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq, pow_zero,
+    ContinuousLinearMap.one_apply]
+
+/-- **Multi-step Euclidean correlation monotonicity:** for `m ≤ n`, the $n$-step reflection-positive
+expectation `Re ⟪f, T_β^n f⟫` is bounded above by the $m$-step expectation `Re ⟪f, T_β^m f⟫`. -/
+theorem re_inner_transfer_pow_mono {β : ℝ} (hβ : 0 ≤ β) {m n : ℕ} (hmn : m ≤ n)
+    (f : State N ν) :
+    (⟪f, (transfer (N := N) ν hβ ^ n) f⟫_ℂ).re ≤
+      (⟪f, (transfer (N := N) ν hβ ^ m) f⟫_ℂ).re := by
+  induction hmn with
+  | refl => exact le_rfl
+  | @step k _ ih => exact (re_inner_transfer_pow_succ_self_le ν hβ k f).trans ih
+
+/-- Every $n$-step transfer expectation is bounded by `‖f‖²`. -/
+theorem re_inner_transfer_pow_self_le_norm_sq {β : ℝ} (hβ : 0 ≤ β) (n : ℕ)
+    (f : State N ν) :
+    (⟪f, (transfer (N := N) ν hβ ^ n) f⟫_ℂ).re ≤ ‖f‖ ^ 2 := by
+  rw [← re_inner_transfer_pow_zero_self ν hβ f]
+  exact re_inner_transfer_pow_mono ν hβ (Nat.zero_le n) f
+
+/-- One-step $L^2$ norm contraction along powers of `sqrtTransfer ν hβ`. -/
+theorem norm_sqrtTransfer_pow_apply_succ_le {β : ℝ} (hβ : 0 ≤ β) (n : ℕ)
+    (f : State N ν) :
+    ‖(sqrtTransfer (N := N) ν hβ ^ (n + 1)) f‖ ≤
+      ‖(sqrtTransfer (N := N) ν hβ ^ n) f‖ := by
+  rw [pow_succ', ContinuousLinearMap.mul_apply]
+  exact (ContinuousLinearMap.le_opNorm _ _).trans
+    (mul_le_of_le_one_left (norm_nonneg _) (norm_sqrtTransfer_le_one ν hβ))
+
+/-- Multi-step $L^2$ norm monotonicity for powers of `sqrtTransfer ν hβ`. -/
+theorem norm_sqrtTransfer_pow_apply_mono {β : ℝ} (hβ : 0 ≤ β) {m n : ℕ} (hmn : m ≤ n)
+    (f : State N ν) :
+    ‖(sqrtTransfer (N := N) ν hβ ^ n) f‖ ≤
+      ‖(sqrtTransfer (N := N) ν hβ ^ m) f‖ := by
+  induction hmn with
+  | refl => exact le_rfl
+  | @step k _ ih => exact (norm_sqrtTransfer_pow_apply_succ_le ν hβ k f).trans ih
+
+/-- Every power of `sqrtTransfer ν hβ` is an $L^2$ contraction on states. -/
+theorem norm_sqrtTransfer_pow_apply_le_norm {β : ℝ} (hβ : 0 ≤ β) (n : ℕ)
+    (f : State N ν) :
+    ‖(sqrtTransfer (N := N) ν hβ ^ n) f‖ ≤ ‖f‖ := by
+  simpa using norm_sqrtTransfer_pow_apply_mono ν hβ (Nat.zero_le n) f
+
+/-- For every `n : ℕ`, `‖T_β^n f‖ ≤ ‖S_β^n f‖`. -/
+theorem norm_transfer_pow_apply_le_norm_sqrtTransfer_pow_apply {β : ℝ} (hβ : 0 ≤ β)
+    (n : ℕ) (f : State N ν) :
+    ‖(transfer (N := N) ν hβ ^ n) f‖ ≤ ‖(sqrtTransfer (N := N) ν hβ ^ n) f‖ := by
+  rw [← sqrtTransfer_pow_two_mul]
+  exact norm_sqrtTransfer_pow_apply_mono ν hβ (by omega : n ≤ 2 * n) f
+
+/-- One-step $L^2$ norm contraction along powers of `transfer ν hβ`. -/
+theorem norm_transfer_pow_apply_succ_le {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) (f : State N ν) :
+    ‖(transfer (N := N) ν hβ ^ (n + 1)) f‖ ≤ ‖(transfer (N := N) ν hβ ^ n) f‖ := by
+  rw [← sqrtTransfer_pow_two_mul, ← sqrtTransfer_pow_two_mul]
+  exact norm_sqrtTransfer_pow_apply_mono ν hβ (by omega : 2 * n ≤ 2 * (n + 1)) f
+
+/-- Multi-step $L^2$ norm monotonicity for powers of `transfer ν hβ`. -/
+theorem norm_transfer_pow_apply_mono {β : ℝ} (hβ : 0 ≤ β) {m n : ℕ} (hmn : m ≤ n)
+    (f : State N ν) :
+    ‖(transfer (N := N) ν hβ ^ n) f‖ ≤ ‖(transfer (N := N) ν hβ ^ m) f‖ := by
+  induction hmn with
+  | refl => exact le_rfl
+  | @step k _ ih => exact (norm_transfer_pow_apply_succ_le ν hβ k f).trans ih
+
+/-- Every power of `transfer ν hβ` is an $L^2$ contraction on states. -/
+theorem norm_transfer_pow_apply_le_norm {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) (f : State N ν) :
+    ‖(transfer (N := N) ν hβ ^ n) f‖ ≤ ‖f‖ := by
+  simpa using norm_transfer_pow_apply_mono ν hβ (Nat.zero_le n) f
+
+/-- Cauchy–Schwarz bound `Re ⟪f, T_β^n f⟫ ≤ ‖f‖ · ‖T_β^n f‖` for arbitrary step `n : ℕ`. -/
+theorem re_inner_transfer_pow_self_le_norm_mul_norm_transfer_pow {β : ℝ} (hβ : 0 ≤ β)
+    (n : ℕ) (f : State N ν) :
+    (⟪f, (transfer (N := N) ν hβ ^ n) f⟫_ℂ).re ≤
+      ‖f‖ * ‖(transfer (N := N) ν hβ ^ n) f‖ := by
+  simpa using re_inner_transfer_pow_add_self_le_norm_mul_norm ν hβ 0 n f
+
+/-- **General even-step log-convexity:** for every `n : ℕ`,
+`(Re ⟪f, T_β^n f⟫)² ≤ ‖f‖² · Re ⟪f, T_β^(2n) f⟫`. -/
+theorem re_inner_transfer_pow_self_sq_le_norm_sq_mul_re_inner_transfer_pow_two_mul
+    {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) (f : State N ν) :
+    (⟪f, (transfer (N := N) ν hβ ^ n) f⟫_ℂ).re ^ 2 ≤
+      ‖f‖ ^ 2 * (⟪f, (transfer (N := N) ν hβ ^ (2 * n)) f⟫_ℂ).re := by
+  have h := re_inner_transfer_pow_add_self_sq_le ν hβ 0 n f
+  rwa [zero_add, mul_zero, re_inner_transfer_pow_zero_self] at h
+
+/-- For every `n : ℕ`, `T_β^n f = 0` if and only if `S_β^n f = 0`. -/
+theorem transfer_pow_apply_eq_zero_iff_sqrtTransfer_pow_apply_eq_zero
+    {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) (f : State N ν) :
+    (transfer (N := N) ν hβ ^ n) f = 0 ↔ (sqrtTransfer (N := N) ν hβ ^ n) f = 0 := by
+  constructor
+  · intro h
+    have hre : (⟪f, (transfer (N := N) ν hβ ^ n) f⟫_ℂ).re = 0 := by simp [h]
+    rw [re_inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq] at hre
+    exact norm_eq_zero.mp (sq_eq_zero_iff.mp hre)
+  · intro h
+    have hle := norm_transfer_pow_apply_le_norm_sqrtTransfer_pow_apply ν hβ n f
+    rw [h, norm_zero] at hle
+    exact norm_le_zero_iff.mp hle
+
+/-- Halving step for the transfer kernel: `(T_β^(2n)) f = 0` implies `(T_β^n) f = 0`. -/
+theorem transfer_pow_apply_eq_zero_of_two_mul_eq_zero {β : ℝ} (hβ : 0 ≤ β)
+    {n : ℕ} {f : State N ν}
+    (h : (transfer (N := N) ν hβ ^ (2 * n)) f = 0) :
+    (transfer (N := N) ν hβ ^ n) f = 0 := by
+  have hre : (⟪f, (transfer (N := N) ν hβ ^ (2 * n)) f⟫_ℂ).re = 0 := by simp [h]
+  rw [re_inner_transfer_pow_two_mul_self_eq_norm_transfer_pow_sq] at hre
+  exact norm_eq_zero.mp (sq_eq_zero_iff.mp hre)
+
+/-- Dyadic halving for the transfer kernel: `(T_β^(2^k)) f = 0` implies `T_β f = 0`. -/
+theorem transfer_apply_eq_zero_of_two_pow_apply_eq_zero {β : ℝ} (hβ : 0 ≤ β) :
+    ∀ (k : ℕ) {f : State N ν},
+      (transfer (N := N) ν hβ ^ (2 ^ k)) f = 0 → transfer (N := N) ν hβ f = 0
+  | 0, f, h => by simpa using h
+  | k + 1, f, h => by
+    apply transfer_apply_eq_zero_of_two_pow_apply_eq_zero hβ k
+    apply transfer_pow_apply_eq_zero_of_two_mul_eq_zero ν hβ
+    have hexp : 2 * 2 ^ k = 2 ^ (k + 1) := by ring
+    rwa [hexp]
+
+/-- **Kernel stabilization for positive powers of the $L^2$ Wilson transfer operator:**
+since `transfer ν hβ` is self-adjoint and positive, `(transfer ν hβ ^ (n + 1)) f = 0` iff
+`transfer ν hβ f = 0`. -/
+theorem transfer_pow_succ_apply_eq_zero_iff {β : ℝ} (hβ : 0 ≤ β) (n : ℕ)
+    (f : State N ν) :
+    (transfer (N := N) ν hβ ^ (n + 1)) f = 0 ↔ transfer (N := N) ν hβ f = 0 := by
+  constructor
+  · intro h
+    have hle : n + 1 ≤ 2 ^ (n + 1) := Nat.le_of_lt Nat.lt_two_pow_self
+    have hnorm := norm_transfer_pow_apply_mono ν hβ hle f
+    rw [h, norm_zero] at hnorm
+    exact transfer_apply_eq_zero_of_two_pow_apply_eq_zero ν hβ (n + 1)
+      (norm_le_zero_iff.mp hnorm)
+  · intro h
+    rw [pow_succ, ContinuousLinearMap.mul_apply, h, map_zero]
+
+/-- **Kernel stabilization for positive powers of the $L^2$ transfer square root:**
+`(sqrtTransfer ν hβ ^ (n + 1)) f = 0` iff `sqrtTransfer ν hβ f = 0`. -/
+theorem sqrtTransfer_pow_succ_apply_eq_zero_iff {β : ℝ} (hβ : 0 ≤ β) (n : ℕ)
+    (f : State N ν) :
+    (sqrtTransfer (N := N) ν hβ ^ (n + 1)) f = 0 ↔ sqrtTransfer (N := N) ν hβ f = 0 := by
+  rw [← transfer_pow_apply_eq_zero_iff_sqrtTransfer_pow_apply_eq_zero,
+    transfer_pow_succ_apply_eq_zero_iff,
+    transfer_apply_eq_zero_iff_sqrtTransfer_apply_eq_zero]
+
 #check sqrtTransfer
 #check transfer_eq_adjoint_mul_sqrtTransfer
 #check sqrtTransfer_unique
@@ -466,6 +621,23 @@ theorem re_inner_transfer_pow_succ_self_sq_le {β : ℝ} (hβ : 0 ≤ β) (n : �
 #check re_inner_transfer_pow_add_self_sq_le
 #check re_inner_transfer_pow_succ_self_le
 #check re_inner_transfer_pow_succ_self_sq_le
+#check re_inner_transfer_pow_zero_self
+#check re_inner_transfer_pow_mono
+#check re_inner_transfer_pow_self_le_norm_sq
+#check norm_sqrtTransfer_pow_apply_succ_le
+#check norm_sqrtTransfer_pow_apply_mono
+#check norm_sqrtTransfer_pow_apply_le_norm
+#check norm_transfer_pow_apply_le_norm_sqrtTransfer_pow_apply
+#check norm_transfer_pow_apply_succ_le
+#check norm_transfer_pow_apply_mono
+#check norm_transfer_pow_apply_le_norm
+#check re_inner_transfer_pow_self_le_norm_mul_norm_transfer_pow
+#check re_inner_transfer_pow_self_sq_le_norm_sq_mul_re_inner_transfer_pow_two_mul
+#check transfer_pow_apply_eq_zero_iff_sqrtTransfer_pow_apply_eq_zero
+#check transfer_pow_apply_eq_zero_of_two_mul_eq_zero
+#check transfer_apply_eq_zero_of_two_pow_apply_eq_zero
+#check transfer_pow_succ_apply_eq_zero_iff
+#check sqrtTransfer_pow_succ_apply_eq_zero_iff
 
 -- Concrete SU(2) controls cover interacting coupling, normalization and uniqueness's premise.
 example : (sqrtTransfer (N := 2) (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num)).IsPositive :=
@@ -513,6 +685,11 @@ example (n : ℕ) (f : State 2 (0 : Fin 4)) :
       (⟪f, (transfer (N := 2) (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num) ^ n) f⟫_ℂ).re *
         (⟪f, (transfer (N := 2) (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num) ^ (n + 2)) f⟫_ℂ).re :=
   re_inner_transfer_pow_succ_self_sq_le (0 : Fin 4) (by norm_num) n f
+
+example (n : ℕ) (f : State 2 (0 : Fin 4)) :
+    (transfer (N := 2) (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num) ^ (n + 1)) f = 0 ↔
+      transfer (N := 2) (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num) f = 0 :=
+  transfer_pow_succ_apply_eq_zero_iff (0 : Fin 4) (by norm_num) n f
 
 assert_pure_kernel transfer_nonneg
 assert_pure_kernel sqrtTransfer
@@ -562,6 +739,23 @@ assert_pure_kernel re_inner_transfer_pow_add_self_le_norm_mul_norm
 assert_pure_kernel re_inner_transfer_pow_add_self_sq_le
 assert_pure_kernel re_inner_transfer_pow_succ_self_le
 assert_pure_kernel re_inner_transfer_pow_succ_self_sq_le
+assert_pure_kernel re_inner_transfer_pow_zero_self
+assert_pure_kernel re_inner_transfer_pow_mono
+assert_pure_kernel re_inner_transfer_pow_self_le_norm_sq
+assert_pure_kernel norm_sqrtTransfer_pow_apply_succ_le
+assert_pure_kernel norm_sqrtTransfer_pow_apply_mono
+assert_pure_kernel norm_sqrtTransfer_pow_apply_le_norm
+assert_pure_kernel norm_transfer_pow_apply_le_norm_sqrtTransfer_pow_apply
+assert_pure_kernel norm_transfer_pow_apply_succ_le
+assert_pure_kernel norm_transfer_pow_apply_mono
+assert_pure_kernel norm_transfer_pow_apply_le_norm
+assert_pure_kernel re_inner_transfer_pow_self_le_norm_mul_norm_transfer_pow
+assert_pure_kernel re_inner_transfer_pow_self_sq_le_norm_sq_mul_re_inner_transfer_pow_two_mul
+assert_pure_kernel transfer_pow_apply_eq_zero_iff_sqrtTransfer_pow_apply_eq_zero
+assert_pure_kernel transfer_pow_apply_eq_zero_of_two_mul_eq_zero
+assert_pure_kernel transfer_apply_eq_zero_of_two_pow_apply_eq_zero
+assert_pure_kernel transfer_pow_succ_apply_eq_zero_iff
+assert_pure_kernel sqrtTransfer_pow_succ_apply_eq_zero_iff
 assert_no_sorry sqrtTransfer
 assert_no_sorry transfer_eq_adjoint_mul_sqrtTransfer
 assert_no_sorry sqrtTransfer_unique
@@ -600,6 +794,23 @@ assert_no_sorry re_inner_transfer_pow_add_self_le_norm_mul_norm
 assert_no_sorry re_inner_transfer_pow_add_self_sq_le
 assert_no_sorry re_inner_transfer_pow_succ_self_le
 assert_no_sorry re_inner_transfer_pow_succ_self_sq_le
+assert_no_sorry re_inner_transfer_pow_zero_self
+assert_no_sorry re_inner_transfer_pow_mono
+assert_no_sorry re_inner_transfer_pow_self_le_norm_sq
+assert_no_sorry norm_sqrtTransfer_pow_apply_succ_le
+assert_no_sorry norm_sqrtTransfer_pow_apply_mono
+assert_no_sorry norm_sqrtTransfer_pow_apply_le_norm
+assert_no_sorry norm_transfer_pow_apply_le_norm_sqrtTransfer_pow_apply
+assert_no_sorry norm_transfer_pow_apply_succ_le
+assert_no_sorry norm_transfer_pow_apply_mono
+assert_no_sorry norm_transfer_pow_apply_le_norm
+assert_no_sorry re_inner_transfer_pow_self_le_norm_mul_norm_transfer_pow
+assert_no_sorry re_inner_transfer_pow_self_sq_le_norm_sq_mul_re_inner_transfer_pow_two_mul
+assert_no_sorry transfer_pow_apply_eq_zero_iff_sqrtTransfer_pow_apply_eq_zero
+assert_no_sorry transfer_pow_apply_eq_zero_of_two_mul_eq_zero
+assert_no_sorry transfer_apply_eq_zero_of_two_pow_apply_eq_zero
+assert_no_sorry transfer_pow_succ_apply_eq_zero_iff
+assert_no_sorry sqrtTransfer_pow_succ_apply_eq_zero_iff
 
 #print axioms sqrtTransfer
 #print axioms sqrtTransfer_mul_self
@@ -643,6 +854,23 @@ assert_no_sorry re_inner_transfer_pow_succ_self_sq_le
 #print axioms re_inner_transfer_pow_add_self_sq_le
 #print axioms re_inner_transfer_pow_succ_self_le
 #print axioms re_inner_transfer_pow_succ_self_sq_le
+#print axioms re_inner_transfer_pow_zero_self
+#print axioms re_inner_transfer_pow_mono
+#print axioms re_inner_transfer_pow_self_le_norm_sq
+#print axioms norm_sqrtTransfer_pow_apply_succ_le
+#print axioms norm_sqrtTransfer_pow_apply_mono
+#print axioms norm_sqrtTransfer_pow_apply_le_norm
+#print axioms norm_transfer_pow_apply_le_norm_sqrtTransfer_pow_apply
+#print axioms norm_transfer_pow_apply_succ_le
+#print axioms norm_transfer_pow_apply_mono
+#print axioms norm_transfer_pow_apply_le_norm
+#print axioms re_inner_transfer_pow_self_le_norm_mul_norm_transfer_pow
+#print axioms re_inner_transfer_pow_self_sq_le_norm_sq_mul_re_inner_transfer_pow_two_mul
+#print axioms transfer_pow_apply_eq_zero_iff_sqrtTransfer_pow_apply_eq_zero
+#print axioms transfer_pow_apply_eq_zero_of_two_mul_eq_zero
+#print axioms transfer_apply_eq_zero_of_two_pow_apply_eq_zero
+#print axioms transfer_pow_succ_apply_eq_zero_iff
+#print axioms sqrtTransfer_pow_succ_apply_eq_zero_iff
 
 end PhysProof.WilsonTransferL2
 
