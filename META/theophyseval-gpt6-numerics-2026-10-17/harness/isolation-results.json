@@ -1,0 +1,41 @@
+{
+  "purpose": "Synthetic shared-versus-separate environment regression; no official graders",
+  "rows": [
+    {
+      "mode": "shared",
+      "trial_name": "synthetic-multistep-shared__RrVM3vj",
+      "private_job_dir": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/synthetic-codex-smoke/jobs/synthetic-isolation-shared",
+      "job_exception": null,
+      "step_exceptions": [
+        {
+          "step": "stage1",
+          "exception": null
+        },
+        {
+          "step": "stage2",
+          "exception": null
+        }
+      ],
+      "stage2_observation": "/tests/synthetic-key-marker=present\n/logs/verifier/synthetic-log-marker=absent\n/var/tmp/synthetic-grader-marker=present\n/workspace/synthetic-grader-marker=present\n/output/synthetic-grader-marker=present\nhandoff=VERIFIER_MUTATED_HANDOFF\n",
+      "sha256": "dab0d513bf748f403f3589e618e8d8a7b2d0262c06bba2dd2a220e42e6765e39"
+    },
+    {
+      "mode": "separate",
+      "trial_name": "synthetic-multistep-separate__zKnTnVn",
+      "private_job_dir": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/synthetic-codex-smoke/jobs/synthetic-isolation-separate",
+      "job_exception": null,
+      "step_exceptions": [
+        {
+          "step": "stage1",
+          "exception": null
+        },
+        {
+          "step": "stage2",
+          "exception": null
+        }
+      ],
+      "stage2_observation": "/tests/synthetic-key-marker=absent\n/logs/verifier/synthetic-log-marker=absent\n/var/tmp/synthetic-grader-marker=absent\n/workspace/synthetic-grader-marker=absent\n/output/synthetic-grader-marker=absent\nhandoff=LEGITIMATE_HANDOFF\n",
+      "sha256": "53616a9d3f3c07c9e0312c82fe28b016489b96bff4ab1a095029f33812f1940b"
+    }
+  ]
+}
