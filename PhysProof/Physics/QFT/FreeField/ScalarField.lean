@@ -82,9 +82,11 @@ analysis of the free Hamiltonian.
 
 One-particle space instances (NormedAddCommGroup, InnerProductSpace, CompleteSpace)
 are proved via Mathlib's L² instances. The freeScalarField structure has domain_dense,
-vacuum_in_domain, and vacuum_norm proved. The fieldMap is now the actual Segal field
-φ(f) = a(f̃) + a†(conj f̃) (with sorry'd linearity — map_add'/map_smul' — blocked by
-creation/annihilation linearity on full Fock space due to Classical.dec branching).
+vacuum_in_domain, and vacuum_norm proved. The fieldMap is the actual Segal field
+φ(f) = a(f̃) + a†(conj f̃); its linearity fields are theorems on the finite-particle
+domain (`segalFieldFn_map_add` and `freeScalarField_fieldMap_map_smul_axiom`, a theorem
+despite its historical name), while additivity on the full Fock space is
+kernel-refuted (`freeScalarField_fieldMap_map_add_yields_false`).
 The `separable` field is a THEOREM (free-field separability stage 2,
 claude-lp-separable-stage2-2026-10-16: `freeScalarField_separable_axiom` is a private
 theorem of the same name and statement, proved from `BoseFockSpace.instSeparableSpace`
@@ -781,8 +783,10 @@ is σ-finite (`massShellMeasure_sigmaFinite`), so it is a separable measure
 instance at this pin, so it is supplied locally (never globally).
 
 Free-field separability stage 1 (claude-lp-separable-2026-10-16): this is the
-one-particle brick; the Fock-space brick (stage 2) is NOT claimed here and
-`freeScalarField_separable_axiom` is NOT retired by this declaration. -/
+one-particle brick. The Fock-space brick is stage 2
+(claude-lp-separable-stage2-2026-10-16), which retires
+`freeScalarField_separable_axiom` further down in this file; this declaration
+alone does not. -/
 theorem OneParticleSpace.secondCountableTopology (m : ℝ) (hm : 0 < m) :
     SecondCountableTopology (OneParticleSpace m hm) := by
   unfold OneParticleSpace
@@ -808,7 +812,8 @@ theorem OneParticleSpace.separableSpace (m : ℝ) (hm : 0 < m) :
 /-- Instance form of `OneParticleSpace.separableSpace`: the one-particle Hilbert
 space is separable by instance search. Stage 2 feeds this into
 `lp.separableSpace_of_countable` (`PhysProof.Mathlib.LpSeparable`) to reach the
-Fock space; `freeScalarField_separable_axiom` is not retired here. -/
+Fock space; the retirement itself is the stage-2 private theorem
+`freeScalarField_separable_axiom` below. -/
 noncomputable instance (m : ℝ) (hm : 0 < m) :
     TopologicalSpace.SeparableSpace (OneParticleSpace m hm) :=
   OneParticleSpace.separableSpace m hm
