@@ -1,0 +1,399 @@
+{
+  "observed_at_utc": "2026-10-17T23:26:28.683728+00:00",
+  "result": "PASS",
+  "source_scopes_disjoint": true,
+  "lanes": [
+    {
+      "task": "casimir-local-gap-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "c8bd35e64e511ade89afe43eb32f167160d89e14",
+      "branch": "codex/casimir-local-gap",
+      "worktree": "/home/mischa/.codex/worktrees/casimir-local-gap/PhysProof",
+      "base": "02e452de949a9f699c33cef178cdc9be141f1f5b",
+      "registry_dependencies": [
+        "casimir-potential-error-2026-10-17"
+      ],
+      "expected_dependency_verified": "casimir-potential-error-2026-10-17",
+      "base_ancestor_verified": true,
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "c8bd35e64e511ade89afe43eb32f167160d89e14"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/CondensedMatter/TorsionalLocalPotential.lean",
+        "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/CondensedMatter/TorsionalLocalPotential.lean": "10fa01b286bd51e7a58e9a905bbabbb1848aef8e197ad6245d776d8ceba10d0a",
+        "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean": "e6eff1740eee219c424e744adea6f66ddbc1ec901798fea547de1f1eb9712e43"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/casimir-local-gap-2026-10-17/all-predecessor-sources.json",
+          "sha256": "381f83cda16ed22562fa4d072069ee12b5a3bd2dab38742175f96543b8e4d046"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/build-01-before.json",
+          "sha256": "49d456ddbfaa83b7d9f04c5a6e5fca8741b3e8a223eae87fd655cf6a4343a392"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/build-01-receipt.json",
+          "sha256": "2af1245bb846897b0c6499e8ac983bdf9d3af3ce92129f34402e25221267ba05"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/build-02-before.json",
+          "sha256": "421e66a6c73378cb133842c0d67882acfcb4ba7516737b43893f9e3773b29f15"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/build-02-receipt.json",
+          "sha256": "e4a11e68c8ec80b42a5f403ce3de4c7489bb4e1cfdbbeb7a41c54126b368a3c2"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/build-full-01-before.json",
+          "sha256": "421e66a6c73378cb133842c0d67882acfcb4ba7516737b43893f9e3773b29f15"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/build-full-01-receipt.json",
+          "sha256": "5bdac8b504099e0da800b8b78db8194cc47bfabc1e3842f635f21753d92ad8fd"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/check-preservation.py",
+          "sha256": "07b12f946178b036a8c41b290676f3b8486420a5ddccb1901414d6dc0836a392"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/check-scoped-audits.py",
+          "sha256": "d5e83f40b03c3a4d849b6aef1b8cc57dd533c93f690d30bd78cc254978d6a966"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/draft-casimir-positive-gap-receipt.json",
+          "sha256": "5887508c765cc52ce985962e9afa8edf4e08520d6258fcc1e6408f545977e96e"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/draft-casimir-positive-gap-report.md",
+          "sha256": "6f4a06ff660dd2ba0da3861a83589cec2facf7ae7360a4daf68ad8a5f6317950"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/finalize-evidence.py",
+          "sha256": "fd847204c8d3f5167ad1b7c7a9c9997b0447601cafa6e157d62878647dab22fa"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/full-build-receipt.json",
+          "sha256": "fbc1bbf4f212da0110084d8c563b83c73962c2e96011b7453c2d6ceb06fa7645"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/identifier-lookup.json",
+          "sha256": "44e35db4de19ed2f9ab4a96835bb7c9dda0ca6c4085395622cecb99da3d0f499"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/independent-package-review.json",
+          "sha256": "6ad908d4b69edda6e981309797eb982e1af2b7f27244cfbf975b679fd1a17682"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/independent-review.json",
+          "sha256": "85b7ea63f1de621309430ad27ae5ea67191912b5538c8a8923972f911db0e1e5"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/integration-handoff.md",
+          "sha256": "5b0922e301ed3f06cd0863e7e78bdfd8f9e26ac66dae519467d6ef29b89fa2c4"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/logs-manifest.json",
+          "sha256": "59a60b06fdac8bd5dc4cb92ecc5888e534cb1e5ce1b0e9dc3fd959b0a507a54e"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/logs.tar.gz",
+          "sha256": "778ad7bf3f8ef543c09fa61c0f6d4f6b6062173bfd0b52e6c4acae059bb6b9f8"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/pack-evidence.py",
+          "sha256": "bb5a8a3b288500abce26abe60c25292dd40a526a85479e080e234bb6e76d6da2"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/preservation.json",
+          "sha256": "b47d28fe93527d86b08b058fccd7548cd0e29bce0ede3701e544cd65426d6dfb"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/primary-inputs.json",
+          "sha256": "3ff456b6aba9268a8d478dfa03b593df7b6271dea915961b50575cf16f6e9acd"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/private-cache.json",
+          "sha256": "07d5b638b6f6662152bc58a6a963f284f7a53aab45841097378c851539cb35f7"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/reflections.md",
+          "sha256": "75b06a6cbacd9dd510140e8a3fe15c7e100f54cf4259b5a4625244ec54ef59e8"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/registry.json",
+          "sha256": "141a13c1ada2af526b6171d9daae0ed27cb3c8288c8fa2d9254c80b1c1fcce91"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/report.md",
+          "sha256": "f7548f0abfa218bdc45b77b4f8770150c80f7bfdfc69b54885f3a9e8e1ac8858"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/run-build.py",
+          "sha256": "cc48b62f730145f46bc64d2e5747addc45cbcd0196da35318d73480d7e7a1a47"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/scoped-audits-01.json",
+          "sha256": "bb356d60aef478d105eb3ae0c8671480b012fe3d4a38f740adca84da3191919d"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/scoped-audits-final.json",
+          "sha256": "bb356d60aef478d105eb3ae0c8671480b012fe3d4a38f740adca84da3191919d"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/seats.json",
+          "sha256": "43d5aeed369ecbda42d8f19bc43aee77a192436b658bf5f5de4f0ddf4bdb1205"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/setup.md",
+          "sha256": "00875573d25b0437df27edbf5eb1c278c6ead0fc340c6def9e8066b50fce2df3"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/source-audit.md",
+          "sha256": "2e7a24ade1f18f3a5c2324e7e5830f142a5b58159d98e380a3caf1260d5ff5e3"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/target-build-receipt.json",
+          "sha256": "58fb2014280815b1d178704690ddd450c2df8ee7e1b68230fc5c7d85aae1245c"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/untitled-audit.json",
+          "sha256": "c9b839422687289b38f70879eaf91a850f86a52a65a7111e9afb49b96180552e"
+        },
+        {
+          "path": "META/casimir-local-gap-2026-10-17/validation.json",
+          "sha256": "66149ad6ce4a860ecdcbc0d6725453ce6fd6c18b94df6a5afe53e97264b1451e"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/casimir-local-gap-2026-10-17/logs.tar.gz",
+          "sha256": "778ad7bf3f8ef543c09fa61c0f6d4f6b6062173bfd0b52e6c4acae059bb6b9f8"
+        }
+      ],
+      "full_logs": [
+        {
+          "member": "build-full-01.log",
+          "raw_sha256": "806afb14f9759bbaa4aed937facadfab6b90d99c2ec9ad9cd95f6a99cf7c8aee",
+          "jobs": 9085,
+          "source_bound": true,
+          "frozen_source": true,
+          "explicit_targets_cover_sources": true,
+          "archive": "META/casimir-local-gap-2026-10-17/logs.tar.gz"
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    },
+    {
+      "task": "qd-attempted-trials-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "fce7bd55bf86fded64e34114e2f6bda82f4a89df",
+      "branch": "codex/qd-attempted-trials",
+      "worktree": "/home/mischa/.codex/worktrees/qd-attempted-trials/PhysProof",
+      "base": "71421ba110b188b795edb501827ab5ed47bee8de",
+      "registry_dependencies": [
+        "qd-readout-channel-2026-10-17"
+      ],
+      "expected_dependency_verified": "qd-readout-channel-2026-10-17",
+      "base_ancestor_verified": true,
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "fce7bd55bf86fded64e34114e2f6bda82f4a89df"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/AttemptedMeasurementTrials.lean",
+        "PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/AttemptedMeasurementTrials.lean": "c9605481ca87dd3cf1295db32d26c28ba67ed7a6ff1e075f6644c7f1b5985020",
+        "PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean": "8324384d8550ca98a44d42714607a414474352153fa0b5e9dd98a19591ea3841"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/attempt-summary.json",
+          "sha256": "1061b8840c014490d5d697dc1a6159907f4854f99560358bf7f868c4bf74f74c"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/attempts.json",
+          "sha256": "404deb915a62db84d760507d7692867d27b88889a44ef8068e7e5fd84dd6bdc8"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/authored-record-checks.json",
+          "sha256": "f5b8200753e53f5a07ade2c8e6d9861177d21c23dbabb991ea8f49714aaf92bf"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/cache-isolation.json",
+          "sha256": "0bb95dff3c8f6a22638349f9fcf38041f7a42153daa6cc03a3497102ac4a3808"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/claim-renewal.json",
+          "sha256": "8b86fab42932d69d466fffe49e6e8a364d73e43354fc062ff244560bfdf78af0"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/claim-snapshot.json",
+          "sha256": "048a6f9a075739dbdb9aeaa4a9e031146e20ad4d8ec9f5933f7befd95bb1f59b"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/finalize-evidence.py",
+          "sha256": "7050937d3f2468f6776b36a4e5f308c9b8eac9b5fccab7d01506cf099ad67c74"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/full-build-receipt.json",
+          "sha256": "658618770441983f994240144c6b7fb8ea8c0594d87c53d8141ee8676e393ef3"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/full01.json",
+          "sha256": "658618770441983f994240144c6b7fb8ea8c0594d87c53d8141ee8676e393ef3"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/independent-package-review.json",
+          "sha256": "d3e5709589d3f9d16a398b869ecc7858c4c8b59a937ffeff6e5fbdf9d620c013"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/independent-review.json",
+          "sha256": "50d3b14854167d7d98b534ab72b69f066a4b68b2c65a528c17411529f014db2e"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/instructions.json",
+          "sha256": "e9d66f5508df1c2075d5c0a33639017d44e4dced9d6118ebde018f62b7117c6f"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/journal.md",
+          "sha256": "18462b1cef4966e442af1bb2fe5d19e2e84292865263c61e48b5834b7674025d"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/logs-manifest.json",
+          "sha256": "8c7c49ab4e639de2efd19f89b8ef718efaa33eed833cb39ce758249b4e107e21"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/logs.tar.gz",
+          "sha256": "05ae8c1034d5acd0183eac587c9a39227fe12f506221f9ffd0d8ed3fb5729d98"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/preservation.json",
+          "sha256": "a7dea4e1d4b07ec463f4f5323807eb7a010d56a4f7d4f8a32c102ad64f46af4d"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/qd-attempted-loss-receipt.json",
+          "sha256": "e45692ab5416e386e72e028e314f834e9b0c718f1e93293171f7b93cb0233272"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/qd-attempted-loss-report.md",
+          "sha256": "b49983eb046de16d22eeb7f37d164b24ac1921ed045c0db4899f0acb33f98214"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/qd-five-attempt-followup.json",
+          "sha256": "4c3b9607be958f74e8b1cf7bd053df9372c1587ff4de1df49af56fa9a10dcadd"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/reflection.md",
+          "sha256": "d3242de94e9f94422a4ecfcaa7ef3daebca8695f46282e6e42e2991d9b24f627"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/report.md",
+          "sha256": "f514b0fd83b47211846ee0d164fae212d061d373a9cda3e006bcd458e95daa1b"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/run-build.py",
+          "sha256": "a8d108ca7e359a592f4aa064a32db6d29b31c20028febf1aab475ab54baf3dce"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/run-scoped-audits.py",
+          "sha256": "67db02645847a4829225ab7ea5facc4626027d32e06d9858793a96c38cf1c75b"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/scoped-audits.json",
+          "sha256": "3ec18dfaf32c6e2f6a47bf4cf661f3b6183c106ac16dd76135ad40379291720d"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/target01.json",
+          "sha256": "23249cdac2385fb721ade6f5cefe34abe20a1db7ecf32cfb964eb8c6737f69d3"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/target02.json",
+          "sha256": "11d95b5906bd8300a630a834cc960011451b98f6877bc18bdf44481fb6951bb1"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/target03.json",
+          "sha256": "7317fb6bd74945d1b2e9a462454915d6bdd562df49e2d8becd485ec73ba60674"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/target04.json",
+          "sha256": "ff602c500f7b6164fd41ea7946642c0eca68735bb8cf87f00e4af1ab1f96a588"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/target05.json",
+          "sha256": "ac7d93407f98e74ffc4062f8b4dfcad7af302ca76d82ef028cf0fe126621e0d4"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/target06.json",
+          "sha256": "d8d077ecfd8d5f7b162fa6553bfbb17dd021868ee34eee7bece8ecfd3cf18c09"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/target07.json",
+          "sha256": "abe04714994031be161cef88e6874e478550f7853a58f577e6106cffd1daed11"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/target08.json",
+          "sha256": "8e4d661bd058462caee36a350f770647a52242a3c1ebcfaaea9bcb42508a80cd"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/target09.json",
+          "sha256": "a42d5dc8b047f7c74056fcedcd39e1887617973399ad41d0e2eb0ba4ba525e60"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/target10.json",
+          "sha256": "355366394d535de63058a338078f85771fc48e0c05f518b02c832de70c5a10d0"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/target11.json",
+          "sha256": "1a068ae14a9be91460bfd694edbd51de3b492863f94b72d77db47b6b2889016e"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/untitled-audit-output.json",
+          "sha256": "3f15fb4a4436ef633f3203010ca4a702abb3a8952d94f6f821b643da1d2fa5d8"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/untitled-audit-preservation.json",
+          "sha256": "82ab1b1260d91ddba1edff135b01a14b0c1bdcae3e82f38bb6a58b3e08894eff"
+        },
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/validation.json",
+          "sha256": "d7a3c5b3dadcb09a242cd74753cd0e400e28c3199907ab8c4123ac89747a653c"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/qd-attempted-trials-2026-10-17/logs.tar.gz",
+          "sha256": "05ae8c1034d5acd0183eac587c9a39227fe12f506221f9ffd0d8ed3fb5729d98"
+        }
+      ],
+      "full_logs": [
+        {
+          "member": "full01.log",
+          "raw_sha256": "0979253ec0ce7ec16f9a401158508fda974f2a828c31b197246758bdda138fd5",
+          "jobs": 9093,
+          "source_bound": true,
+          "frozen_source": true,
+          "explicit_targets_cover_sources": true,
+          "archive": "META/qd-attempted-trials-2026-10-17/logs.tar.gz"
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    }
+  ],
+  "limits": [
+    "Two separately built submissions; combined integration remains unverified",
+    "New standalone bridge imports are integration work, checked explicitly in targeted builds",
+    "No fresh whole-environment kernel replay, hosted CI, publication or apparatus calibration",
+    "Registry, branch and remote states are observations and may change after this receipt"
+  ]
+}
