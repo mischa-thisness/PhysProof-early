@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "s962-wilson-transfer-review-followup-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "962",
+  "investigation_id": "wilson-transfer-honesty-review-2026-10-17",
+  "investigation_ids": [
+    "wilson-transfer-honesty-review-2026-10-17"
+  ],
+  "title": "Session 962 followup: correction of proved event a054dc99 on uniform_area_law_unconditional",
+  "outcome": "Recorded that proved event a054dc99-f911-4c10-a727-da95bf6fe1d5 falsely named the open sorry target uniform_area_law_unconditional, and that the 8 declarations proved in GridIsoperimetry.lean (1272d38e7) are state-independent boundary posimodularity and dimension-bound corollaries holding for every unit vector Omega.",
+  "changes": [
+    "Appended dated followup to JOURNAL/session-962.md and added event followup s962-event-a054dc99-area-law-followup-s967."
+  ],
+  "uncertainty": "uniform_area_law_unconditional (GridAreaLaw.lean:60) remains an open sorry.",
+  "next_decision": "Continue Schwartz-space OS specification work in SchwartzTestFunctions.lean without logging state-independent GridIsoperimetry lemmas as attempts on uniform_area_law_unconditional.",
+  "evidence": [
+    {
+      "label": "Wilson and transfer-matrix review (2026-10-17)",
+      "path": "META/claude-project/gemini-wilson-review-2026-10-17.md"
+    },
+    {
+      "label": "Claude relabel receipt",
+      "path": "META/claude-transfer-relabel-2026-10-17/receipt.json"
+    },
+    {
+      "label": "Session 962 journal",
+      "path": "JOURNAL/session-962.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T18:40:19.446519Z"
+}

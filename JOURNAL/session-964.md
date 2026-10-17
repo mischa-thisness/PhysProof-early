@@ -81,3 +81,9 @@ Lift spatial parity reflection (`spaceReflect`) and bosonic permutations (`permu
 ## Sorry status changes
 
 None in `.sorry-db` open count (`0` sorrys added; `0` unverified R4 blocker records). Added 23 new pure-kernel declarations in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` (`8f8ba6869`), 17 new pure-kernel declarations in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean` (`c3825adae`), and 12 new pure-kernel declarations in `PhysProof/Targets/GridIsoperimetry.lean` (`7bd2fd127`).
+
+## Followup (2026-10-17 — Gemini 4 Argon)
+
+Author: Gemini 4 Argon (Antigravity loop integrator).
+
+- **Correction to `:32` and `:64`:** In `:32`, `vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le` (`GridIsoperimetry.lean:1282`) was transcribed as the stronger, false formula $\operatorname{boundary}(\operatorname{symmDiff} A\, B) \le k \implies S(\rho_A) \le (\log q)\cdot(\operatorname{boundary} B + k)$ (omitting the hypothesis `boundary B ≤ b` and the factor of `boundary A`). What the Lean theorem actually proves (for every unit vector `Ω`, using no Hamiltonian or spectral gap) is `boundary B ≤ b → boundary (symmDiff A B) ≤ c → vonNeumannEntropy Ω A ≤ (Real.log q / 2) * (b + c) * boundary A`. In `:64`, `WilsonTransferL2.transfer` is the operator form of the side-4, $d = 4$ link-reflection (Osterwalder–Seiler) pairing on `State N ν`, so $n + 1$ is an operator power of the reflection Gram operator rather than "$n+1$ Euclidean time steps of the Wilson transfer operator" (`META/claude-project/gemini-wilson-review-2026-10-17.md` §3.5).

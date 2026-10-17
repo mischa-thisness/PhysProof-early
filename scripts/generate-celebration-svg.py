@@ -108,10 +108,14 @@ def main() -> int:
     # applies to the desktop viewport. --no-feature forces the standard 900x70.
     ap.add_argument("--feature", dest="feature", action="store_true", default=None)
     ap.add_argument("--no-feature", dest="feature", action="store_false")
+    ap.add_argument("--allow-open", action="store_true",
+                    help="Allow rendering a strip for an entry whose .sorry-db status is not done")
     args = ap.parse_args()
 
     db = C.load_db(args.db)
     entry = C.lookup_target(db, args.target)
+    if entry and entry.get("status") != "done" and not args.allow_open:
+        return 1
     content = _content_for(entry, args.target, args.level, args.unblock, args.diff)
     auto_feature = C.is_triumphant(entry) and C.is_keystone(entry)
     feature = (auto_feature if args.feature is None else args.feature) and args.viewport == "desktop"

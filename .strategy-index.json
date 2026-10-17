@@ -40207,14 +40207,15 @@
       ]
     },
     {
-      "description": "**What worked:** Factoring the general even-torus transfer kernel in `WilsonOSTransferKernel.lean` directly through `linkReflectionActionDecompEven` and `crossingActionEven_eq_sum_upper` from `WilsonE",
+      "description": "**What worked (corrected 2026-10-17):** Factoring the general even-torus link-reflection Gram kernel in `WilsonOSTransferKernel.lean` directly through `wilsonAction_link_split_even` and `crossingActionEven_glueEven` from `WilsonEvenTorusLinkReflection.lean` (`wilsonEvenOSKernel_kinetic_psd`).",
       "session": 957,
       "heading": "What worked",
       "sorry_refs": [
         "WilsonOSTransferKernel.lean",
-        "linkReflectionActionDecompEven",
-        "crossingActionEven_eq_sum_upper",
+        "wilsonAction_link_split_even",
+        "crossingActionEven_glueEven",
         "WilsonEvenTorusLinkReflection.lean",
+        "wilsonEvenOSKernel_kinetic_psd",
         "wilsonOSKernel_psd_of_factored_couplings"
       ]
     },

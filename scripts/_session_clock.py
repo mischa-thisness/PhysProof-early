@@ -91,8 +91,34 @@ def read_clock(root: Path, selected=None, now=None):
         return unknown('Session end precedes its first dated start')
     end, end_path = ends[0] if ends else (None, None)
     finish = end or now
+    revised_event_ids = set()
+    cdir = root / 'JOURNAL/continuity'
+    if cdir.is_dir() and not cdir.is_symlink():
+        for cpath in cdir.glob('*.json'):
+            try:
+                if cpath.is_symlink():
+                    continue
+                rec = json.loads(cpath.read_text())
+                if (rec.get('kind') == 'followup' and rec.get('status') == 'revised'
+                        and isinstance(rec.get('subject'), dict)
+                        and rec['subject'].get('kind') == 'event'
+                        and rec['subject'].get('id')):
+                    revised_event_ids.add(rec['subject']['id'])
+            except Exception:
+                pass
+    open_sorrys = set()
+    sdb = root / '.sorry-db'
+    if sdb.is_file() and not sdb.is_symlink():
+        try:
+            for item in json.loads(sdb.read_text()).get('sorrys', []):
+                if item.get('status') != 'done' and item.get('decl_name'):
+                    open_sorrys.add(item['decl_name'])
+        except Exception:
+            pass
     count = len({e['event_id'] for stamp, _, e in events
-                 if e['type'] == 'proved' and start <= stamp <= finish})
+                 if e['type'] == 'proved' and start <= stamp <= finish
+                 and e['event_id'] not in revised_event_ids
+                 and e.get('target') not in open_sorrys})
     result.update(session_state='completed' if end else 'active',
                   session_started_at=iso(start), session_ended_at=iso(end) if end else None,
                   session_elapsed_min=int((finish - start).total_seconds() // 60),

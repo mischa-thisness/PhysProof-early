@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "s956-event-4f5700ae-authorship-followup-s967",
+  "kind": "followup",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "967",
+  "investigation_id": "wilson-transfer-honesty-review-2026-10-17",
+  "subject": {
+    "kind": "event",
+    "id": "4f5700ae-ff12-43cb-aaf0-ed682d69f144"
+  },
+  "status": "revised",
+  "summary": "Authorship correction: event 4f5700ae-ff12-43cb-aaf0-ed682d69f144 in JOURNAL/events/956/ was emitted by an Antigravity (Gemini 4 Argon) session, not \"Claude Fable, designated session 956 integrator\" (META/claude-project/gemini-wilson-review-2026-10-17.md §3.1).",
+  "evidence": [
+    {
+      "label": "Wilson and transfer-matrix review (2026-10-17)",
+      "path": "META/claude-project/gemini-wilson-review-2026-10-17.md"
+    },
+    {
+      "label": "Claude relabel receipt",
+      "path": "META/claude-transfer-relabel-2026-10-17/receipt.json"
+    },
+    {
+      "label": "Session 956 journal with followup",
+      "path": "JOURNAL/session-956.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T18:40:19.395595Z"
+}
