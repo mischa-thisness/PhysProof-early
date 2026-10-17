@@ -1,0 +1,16 @@
+{
+  "task_id": "schwartz-os-time-translate-2026-10-17",
+  "session": 966,
+  "branch": "gemini/schwartz-os-time-translate",
+  "owned_paths": [
+    "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean"
+  ],
+  "validation_commands": [
+    "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions"
+  ],
+  "build_status": "passed",
+  "sorrys_added": 0,
+  "axioms_added": 0,
+  "new_pure_kernel_declarations": 26,
+  "summary": "Constructive OS forward-time block translation semigroup osBlockTranslate and Euclidean time translation osTimeTranslate on OSPreHilbert B hB, with reflection-pairing adjoint identity, Cauchy-Schwarz null-submodule stability, and symmetry under spaceReflectSpacetime a = a."
+}

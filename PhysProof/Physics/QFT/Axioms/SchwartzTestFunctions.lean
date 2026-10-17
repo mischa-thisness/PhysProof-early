@@ -1429,6 +1429,249 @@ Osterwalder–Schrader quotient inner product `osInnerProduct B hB`. -/
   rcases osQuotientMk_surjective B hB y with ⟨g, rfl⟩
   exact positiveTimeReflectionPairing_permute hP σ f g
 
+/-! ## 11. Forward-time block translation semigroup and symmetric OS time evolution on `OSPreHilbert`
+
+Unlike `spaceReflect` and `permute σ`, which commute with Euclidean time reflection `timeReflect`,
+a forward-time spacetime translation `blockTranslate a` (`a₀ ≥ 0`) intertwines with `timeReflect` via
+`timeReflect (blockTranslate a f) = blockTranslate (timeReflectSpacetime a) (timeReflect f)`.
+When `B` is translation-invariant (`IsBlockTranslateInvariant B`), shifting both arguments of `B` by
+`-timeReflectSpacetime a = spaceReflectSpacetime a` yields the reflection-pairing adjoint identity
+`⟨T_a f, g⟩_{θ, B} = ⟨f, T_{spaceReflectSpacetime a} g⟩_{θ, B}`.
+By Cauchy–Schwarz off-diagonal orthogonality (`IsOSReflectionPositive.apply_eq_zero_of_self_eq_zero`),
+`osNullSubmodule B hB` is stable under `positiveTimeBlockTranslate a ha`, inducing the quotient
+semigroup `osBlockTranslate B hB hT a ha` on `OSPreHilbert B hB`. For pure Euclidean time shifts
+`timeSpacetime t` (`t ≥ 0`), `spaceReflectSpacetime (timeSpacetime t) = timeSpacetime t`, so the
+quotient time-translation operator `osTimeTranslate B hB hT t ht` is symmetric with respect to
+`osInnerProduct B hB`. -/
+
+/-- Block spacetime translations compose additively on `Test n`. -/
+theorem blockTranslate_add {n : ℕ} (a b : Spacetime) (f : Test n) :
+    blockTranslate (a + b) f = blockTranslate a (blockTranslate b f) := by
+  ext x
+  simp [blockTranslate_apply, blockDisp_add, sub_sub]
+
+/-- Restriction of forward-time block spacetime translation `blockTranslate a` (`0 ≤ a₀`) to the
+positive-time Schwartz submodule `positiveTimeSubmodule n`. -/
+def positiveTimeBlockTranslate {n : ℕ} (a : Spacetime)
+    (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) a 0) :
+    positiveTimeSubmodule n →ₗ[ℝ] positiveTimeSubmodule n :=
+  (blockTranslate a).toLinearMap.restrict (fun _ hf => hf.blockTranslate_of_time_nonneg ha)
+
+@[simp] theorem coe_positiveTimeBlockTranslate {n : ℕ} (a : Spacetime)
+    (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) a 0) (f : positiveTimeSubmodule n) :
+    ((positiveTimeBlockTranslate a ha f : positiveTimeSubmodule n) : Test n) =
+      blockTranslate a (f : Test n) := rfl
+
+@[simp] theorem positiveTimeBlockTranslate_zero {n : ℕ}
+    (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) (0 : Spacetime) 0) (f : positiveTimeSubmodule n) :
+    positiveTimeBlockTranslate 0 ha f = f := by
+  ext x
+  exact congrArg (fun g : Test n => g x) (blockTranslate_zero (f : Test n))
+
+theorem positiveTimeBlockTranslate_add {n : ℕ} (a b : Spacetime)
+    (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) a 0)
+    (hb : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) b 0)
+    (hab : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) (a + b) 0)
+    (f : positiveTimeSubmodule n) :
+    positiveTimeBlockTranslate (a + b) hab f =
+      positiveTimeBlockTranslate a ha (positiveTimeBlockTranslate b hb f) := by
+  ext x
+  exact congrArg (fun g : Test n => g x) (blockTranslate_add a b (f : Test n))
+
+theorem time_nonneg_add {a b : Spacetime}
+    (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) a 0)
+    (hb : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) b 0) :
+    0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) (a + b) 0 :=
+  add_nonneg ha hb
+
+/-- Spatial parity reflection preserves non-negativity of the Euclidean time coordinate `a₀`. -/
+theorem time_nonneg_spaceReflectSpacetime {a : Spacetime}
+    (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) a 0) :
+    0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) (spaceReflectSpacetime a) 0 := by
+  simpa [spaceReflectSpacetime_coord] using ha
+
+/-- Negating the Euclidean time reflection of a spacetime vector `a ∈ ℝ⁴` equals its spatial
+parity reflection `spaceReflectSpacetime a`. -/
+@[simp] theorem neg_timeReflectSpacetime_eq_spaceReflectSpacetime (a : Spacetime) :
+    -timeReflectSpacetime a = spaceReflectSpacetime a := by
+  have h := timeReflectSpacetime_spaceReflectSpacetime (spaceReflectSpacetime a)
+  rw [spaceReflectSpacetime_involutive] at h
+  exact neg_eq_iff_eq_neg.mpr h
+
+/-- Simultaneous block translation invariance of a bilinear Schwinger pairing
+`B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ`. -/
+def IsBlockTranslateInvariant {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ) : Prop :=
+  ∀ (a : Spacetime) (f g : Test n), B (blockTranslate a f) (blockTranslate a g) = B f g
+
+theorem IsBlockTranslateInvariant.apply_left {n : ℕ}
+    {B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ} (hT : IsBlockTranslateInvariant B)
+    (a : Spacetime) (f g : Test n) :
+    B (blockTranslate a f) g = B f (blockTranslate (-a) g) := by
+  have h := hT (-a) (blockTranslate a f) g
+  rw [blockTranslate_inverse] at h
+  exact h.symm
+
+/-- **Reflection-pairing adjoint law for forward-time block translations:** under
+`IsBlockTranslateInvariant B`, `positiveTimeBlockTranslate a ha` in the left slot moves to
+`positiveTimeBlockTranslate (spaceReflectSpacetime a)` in the right slot. -/
+theorem positiveTimeReflectionPairing_blockTranslate {n : ℕ}
+    {B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ} (hT : IsBlockTranslateInvariant B)
+    (a : Spacetime) (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) a 0)
+    (f g : positiveTimeSubmodule n) :
+    positiveTimeReflectionPairing B (positiveTimeBlockTranslate a ha f) g =
+      positiveTimeReflectionPairing B f
+        (positiveTimeBlockTranslate (spaceReflectSpacetime a)
+          (time_nonneg_spaceReflectSpacetime ha) g) := by
+  simp only [positiveTimeReflectionPairing_apply, coe_positiveTimeBlockTranslate,
+    timeReflect_blockTranslate, hT.apply_left, neg_timeReflectSpacetime_eq_spaceReflectSpacetime]
+
+/-- **Stability of `osNullSubmodule B hB` under forward-time block translations:** combines the
+adjoint identity `positiveTimeReflectionPairing_blockTranslate` with Cauchy–Schwarz off-diagonal
+orthogonality `IsOSReflectionPositive.apply_eq_zero_of_self_eq_zero`. -/
+theorem osNullSubmodule_le_comap_positiveTimeBlockTranslate {n : ℕ}
+    (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ) (hB : IsOSReflectionPositive B)
+    (hT : IsBlockTranslateInvariant B) (a : Spacetime)
+    (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) a 0) :
+    osNullSubmodule B hB ≤
+      (osNullSubmodule B hB).comap (positiveTimeBlockTranslate a ha) := by
+  intro f hf
+  rw [Submodule.mem_comap, mem_osNullSubmodule_iff,
+    positiveTimeReflectionPairing_blockTranslate hT a ha]
+  exact hB.apply_eq_zero_of_self_eq_zero hf
+    (positiveTimeBlockTranslate (spaceReflectSpacetime a)
+      (time_nonneg_spaceReflectSpacetime ha) (positiveTimeBlockTranslate a ha f))
+
+/-- **Quotient forward-time block translation operator on `OSPreHilbert B hB`:** lifted from
+`positiveTimeBlockTranslate a ha` across `osNullSubmodule B hB` via `Submodule.mapQ`. -/
+def osBlockTranslate {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (a : Spacetime) (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) a 0) :
+    OSPreHilbert B hB →ₗ[ℝ] OSPreHilbert B hB :=
+  Submodule.mapQ (osNullSubmodule B hB) (osNullSubmodule B hB)
+    (positiveTimeBlockTranslate a ha)
+    (osNullSubmodule_le_comap_positiveTimeBlockTranslate B hB hT a ha)
+
+@[simp] theorem osBlockTranslate_mk {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (a : Spacetime) (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) a 0)
+    (f : positiveTimeSubmodule n) :
+    osBlockTranslate B hB hT a ha (osQuotientMk B hB f) =
+      osQuotientMk B hB (positiveTimeBlockTranslate a ha f) := rfl
+
+@[simp] theorem osBlockTranslate_zero {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) (0 : Spacetime) 0)
+    (x : OSPreHilbert B hB) :
+    osBlockTranslate B hB hT 0 ha x = x := by
+  rcases osQuotientMk_surjective B hB x with ⟨f, rfl⟩
+  simp [osBlockTranslate_mk]
+
+/-- Semigroup composition law for forward-time block translations on `OSPreHilbert B hB`. -/
+theorem osBlockTranslate_add {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (a b : Spacetime)
+    (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) a 0)
+    (hb : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) b 0)
+    (hab : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) (a + b) 0)
+    (x : OSPreHilbert B hB) :
+    osBlockTranslate B hB hT (a + b) hab x =
+      osBlockTranslate B hB hT a ha (osBlockTranslate B hB hT b hb x) := by
+  rcases osQuotientMk_surjective B hB x with ⟨f, rfl⟩
+  simp only [osBlockTranslate_mk]
+  rw [positiveTimeBlockTranslate_add a b ha hb hab f]
+
+/-- **Quotient inner-product adjoint identity for forward-time block translations:** the adjoint
+of `osBlockTranslate B hB hT a ha` with respect to `osInnerProduct B hB` is
+`osBlockTranslate B hB hT (spaceReflectSpacetime a) (time_nonneg_spaceReflectSpacetime ha)`. -/
+theorem osInnerProduct_osBlockTranslate_left {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (a : Spacetime) (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) a 0)
+    (x y : OSPreHilbert B hB) :
+    osInnerProduct B hB (osBlockTranslate B hB hT a ha x) y =
+      osInnerProduct B hB x
+        (osBlockTranslate B hB hT (spaceReflectSpacetime a)
+          (time_nonneg_spaceReflectSpacetime ha) y) := by
+  rcases osQuotientMk_surjective B hB x with ⟨f, rfl⟩
+  rcases osQuotientMk_surjective B hB y with ⟨g, rfl⟩
+  exact positiveTimeReflectionPairing_blockTranslate hT a ha f g
+
+/-- Whenever `spaceReflectSpacetime a = a` (pure Euclidean time displacement), `osBlockTranslate`
+is symmetric with respect to `osInnerProduct B hB`. -/
+theorem osInnerProduct_osBlockTranslate_symm_of_spaceReflectSpacetime_eq {n : ℕ}
+    (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ) (hB : IsOSReflectionPositive B)
+    (hT : IsBlockTranslateInvariant B) (a : Spacetime)
+    (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) a 0)
+    (has : spaceReflectSpacetime a = a)
+    (x y : OSPreHilbert B hB) :
+    osInnerProduct B hB (osBlockTranslate B hB hT a ha x) y =
+      osInnerProduct B hB x (osBlockTranslate B hB hT a ha y) := by
+  rw [osInnerProduct_osBlockTranslate_left B hB hT a ha x y]
+  congr 1
+  rcases osQuotientMk_surjective B hB y with ⟨g, rfl⟩
+  simp only [osBlockTranslate_mk]
+  congr 1
+  ext z
+  simp [coe_positiveTimeBlockTranslate, has]
+
+/-- Pure Euclidean time displacement `(t, 0, 0, 0) ∈ ℝ⁴`. -/
+def timeSpacetime (t : ℝ) : Spacetime :=
+  (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun j => if (j : ℕ) = 0 then t else 0)
+
+@[simp] theorem timeSpacetime_coord (t : ℝ) (j : Fin 4) :
+    WithLp.equiv 2 (Fin 4 → ℝ) (timeSpacetime t) j =
+      if (j : ℕ) = 0 then t else 0 := by
+  unfold timeSpacetime
+  rw [Equiv.apply_symm_apply]
+
+@[simp] theorem spaceReflectSpacetime_timeSpacetime (t : ℝ) :
+    spaceReflectSpacetime (timeSpacetime t) = timeSpacetime t := by
+  apply (WithLp.equiv 2 (Fin 4 → ℝ)).injective
+  funext j
+  rw [spaceReflectSpacetime_coord, timeSpacetime_coord]
+  split_ifs <;> ring
+
+/-- **Quotient Euclidean time-translation semigroup `osTimeTranslate` on `OSPreHilbert B hB`**
+for `t ≥ 0`. -/
+def osTimeTranslate {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (t : ℝ) (ht : 0 ≤ t) :
+    OSPreHilbert B hB →ₗ[ℝ] OSPreHilbert B hB :=
+  osBlockTranslate B hB hT (timeSpacetime t) (by simpa [timeSpacetime_coord] using ht)
+
+/-- **Symmetry of `osTimeTranslate` on `OSPreHilbert B hB`:** forward Euclidean time translation
+is symmetric with respect to `osInnerProduct B hB`. -/
+theorem osInnerProduct_osTimeTranslate_symm {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (t : ℝ) (ht : 0 ≤ t) (x y : OSPreHilbert B hB) :
+    osInnerProduct B hB (osTimeTranslate B hB hT t ht x) y =
+      osInnerProduct B hB x (osTimeTranslate B hB hT t ht y) :=
+  osInnerProduct_osBlockTranslate_symm_of_spaceReflectSpacetime_eq B hB hT
+    (timeSpacetime t) (by simpa [timeSpacetime_coord] using ht)
+    (spaceReflectSpacetime_timeSpacetime t) x y
+
+/-- The factorized reflection-positive pairing `reflectedProductForm (integral n)` is invariant
+under all block spacetime translations `blockTranslate a`. -/
+theorem isBlockTranslateInvariant_reflectedProductForm_integral (n : ℕ) :
+    IsBlockTranslateInvariant (reflectedProductForm (integral n)) := by
+  intro a f g
+  simp only [reflectedProductForm_apply, timeReflect_blockTranslate, integral_blockTranslate]
+
+/-- Any functional `L : Functional n` invariant under `spaceReflect` induces a spatial-parity
+invariant factorized pairing `reflectedProductForm L`. -/
+theorem isSpaceReflectInvariant_reflectedProductForm {n : ℕ} {L : Functional n}
+    (hL : ∀ f : Test n, L (spaceReflect f) = L f) :
+    IsSpaceReflectInvariant (reflectedProductForm L) := by
+  intro f g
+  simp [reflectedProductForm_apply, timeReflect_spaceReflect, hL]
+
+/-- Any functional `L : Functional n` invariant under bosonic permutations `permute σ` induces a
+permutation-invariant factorized pairing `reflectedProductForm L`. -/
+theorem isPermuteInvariant_reflectedProductForm {n : ℕ} {L : Functional n}
+    (hL : ∀ (σ : Equiv.Perm (Fin n)) (f : Test n), L (permute σ f) = L f) :
+    IsPermuteInvariant (reflectedProductForm L) := by
+  intro σ f g
+  simp [reflectedProductForm_apply, timeReflect_permute, hL]
+
 example : integral 1 (unitBump 1) = 1 := integral_unitBump 1
 example : integral 2 ≠ 0 := integral_ne_zero 2
 example (f : Test 2) : timeReflect (timeReflect f) = f := timeReflect_involutive f
@@ -1459,6 +1702,8 @@ example (f : positiveTimeSubmodule 2) :
 example (f : positiveTimeSubmodule 2) :
     positiveTimePermute (1 : Equiv.Perm (Fin 2)) f = f :=
   positiveTimePermute_one f
+example : IsBlockTranslateInvariant (reflectedProductForm (integral 2)) :=
+  isBlockTranslateInvariant_reflectedProductForm_integral 2
 
 #check Functional
 #check integral_translate
@@ -1503,6 +1748,10 @@ example (f : positiveTimeSubmodule 2) :
 #check osPermute
 #check osInnerProduct_osSpaceReflect
 #check osInnerProduct_osPermute
+#check osBlockTranslate
+#check osTimeTranslate
+#check osInnerProduct_osTimeTranslate_symm
+#check isBlockTranslateInvariant_reflectedProductForm_integral
 assert_pure_kernel translate_continuous
 assert_pure_kernel translate_inverse
 assert_pure_kernel integral_translate
@@ -1639,4 +1888,30 @@ assert_pure_kernel osPermute_symm_apply
 assert_pure_kernel osSpaceReflect_osPermute
 assert_pure_kernel osInnerProduct_osSpaceReflect
 assert_pure_kernel osInnerProduct_osPermute
+assert_pure_kernel blockTranslate_add
+assert_pure_kernel positiveTimeBlockTranslate
+assert_pure_kernel coe_positiveTimeBlockTranslate
+assert_pure_kernel positiveTimeBlockTranslate_zero
+assert_pure_kernel positiveTimeBlockTranslate_add
+assert_pure_kernel time_nonneg_add
+assert_pure_kernel time_nonneg_spaceReflectSpacetime
+assert_pure_kernel neg_timeReflectSpacetime_eq_spaceReflectSpacetime
+assert_pure_kernel IsBlockTranslateInvariant
+assert_pure_kernel IsBlockTranslateInvariant.apply_left
+assert_pure_kernel positiveTimeReflectionPairing_blockTranslate
+assert_pure_kernel osNullSubmodule_le_comap_positiveTimeBlockTranslate
+assert_pure_kernel osBlockTranslate
+assert_pure_kernel osBlockTranslate_mk
+assert_pure_kernel osBlockTranslate_zero
+assert_pure_kernel osBlockTranslate_add
+assert_pure_kernel osInnerProduct_osBlockTranslate_left
+assert_pure_kernel osInnerProduct_osBlockTranslate_symm_of_spaceReflectSpacetime_eq
+assert_pure_kernel timeSpacetime
+assert_pure_kernel timeSpacetime_coord
+assert_pure_kernel spaceReflectSpacetime_timeSpacetime
+assert_pure_kernel osTimeTranslate
+assert_pure_kernel osInnerProduct_osTimeTranslate_symm
+assert_pure_kernel isBlockTranslateInvariant_reflectedProductForm_integral
+assert_pure_kernel isSpaceReflectInvariant_reflectedProductForm
+assert_pure_kernel isPermuteInvariant_reflectedProductForm
 end PhysProof.OSSchwartz
