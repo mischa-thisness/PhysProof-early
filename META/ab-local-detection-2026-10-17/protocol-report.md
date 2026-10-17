@@ -1,0 +1,17 @@
+# AB local detection protocol audit
+
+Read-only mathematical/source audit. No source edits, builds, lifecycle, claims or Git mutations. Reviewed predecessor88695b37ac2cb99bcad4af8fefca83b9eda3fb00 and both initial successor draft modules; final source-bound review awaits successful frozen candidates.
+
+The substantive operational step is to construct P_a⊗I and I⊗Q_b as explicit local projector Kraus operators, prove their completeness and commutation, identify both sequential unnormalized branch maps with (P_a⊗Q_b)ρ(P_a⊗Q_b)† for every input matrix, and equate its trace with the predecessor joint-POVM Born law for every density. The current source implements that plan. It retains branch mass and does not assign normalized states to zero-probability branches. Local means separate tensor factors; it does not require distinct particles or imply spacelike separation.
+
+For the specified balanced controls, actual paired path-Z/record-X probabilities are49/100 on equal labels and1/100 on unequal labels for the coherent extension, versus1/4 on all four outcomes for the flagged extension. Thus agreement probabilities are49/50 and1/2, with all four elementary outcomes positive. The predecessor equal path marginal is an all-input channel fact; equality of record marginals is limited to this populated control. No unique environment follows from a reduced channel.
+
+Selected fixed finite protocol: prepare five fresh iid copies, retain every paired local outcome, and classify as the specified coherent model only when all five labels agree. The explicit product law gives exact false-positive probability(1/2)^5=1/32<1/20 and power(49/50)^5=282475249/312500000≈0.9039207968>0.9. Both false positives and false negatives remain strictly positive. The decision rule is fixed in advance, uses no postselection and has no optional stopping. Independence and fresh preparation are supplied assumptions. This compares exactly two specified hypotheses, not arbitrary environmental mechanisms; no optimality claim is needed.
+
+A stronger eight-copy at-most-one-mismatch design was considered during planning but is not the selected task. It is a design alternative, not a failed empirical model or required scope.
+
+The current record-Z control is scientifically useful: the complete path-Z/record-Z laws agree for both controls. The choice and accessibility of the coherent record basis therefore carries content. Path-only readouts also agree. Both controls prevent the local measurement theorem from implying that a fringe alone diagnoses decoherence.
+
+Primary source: Schwindt, Kwiat and Englert, Quantitative wave-particle duality and non-erasing quantum erasure, https://arxiv.org/html/quant-ph/9908072v1, DOI https://doi.org/10.1103/PhysRevA.60.4285. SectionsI andIII describe path/polarization access and distinguish degrees of freedom from particles. The experiment uses background and detector-efficiency corrections; the ideal finite model derives none of those calibrations. Its synthetic weights and five-copy decision rule are not attributed to the experiment. The stored AB phase-ratio ±0.03 provenance gap remains unchanged.
+
+Current two-module conceptual review: PASS. Explicit local CPTP completeness, commuting branch operations, all-density trace-to-POVM identity, fixed finite product law and basis/access controls are mathematically sound. No empirical calibration or final compiler success is asserted here.

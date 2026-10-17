@@ -1,0 +1,50 @@
+{
+  "reviewer": "Codex independent read-only source reviewer /root/dashboard_refresh_audit",
+  "review_utc": "2026-10-17T22:39:27.313027+00:00",
+  "result": "PASS",
+  "scope": "Final mathematical, constructor, protocol and primary-source review at exact frozen source bytes; package/full-build binding is a separate pending check.",
+  "base": "88695b37ac2cb99bcad4af8fefca83b9eda3fb00",
+  "worktree": "/home/mischa/.codex/worktrees/ab-local-detection/PhysProof",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/AharonovBohmLocalMeasurement.lean": "89c68212472ed9805a8ae24d6ceae0a073cec7885ce9e85e2d17eeb9ca91b349",
+    "PhysProof/Validation/QuantumInfo/AharonovBohmLocalDetectionBridge.lean": "614dd422fe2e366c727af777bbff46ad1bda0613bf25dfa9b7048d23097d7464"
+  },
+  "candidate_snapshot_sha256": {
+    "PhysProof/Physics/Quantum/AharonovBohmLocalMeasurement.lean": "89c68212472ed9805a8ae24d6ceae0a073cec7885ce9e85e2d17eeb9ca91b349",
+    "PhysProof/Validation/QuantumInfo/AharonovBohmLocalDetectionBridge.lean": "614dd422fe2e366c727af777bbff46ad1bda0613bf25dfa9b7048d23097d7464"
+  },
+  "findings": [
+    "Explicit path-Z and record-X Kronecker projector Kraus matrices are complete and give actual CPTP nonselective maps.",
+    "Both measurement orders have the same unnormalized joint branch for every input matrix; trace-to-POVM identity and predecessor joint-effect identification hold for every density.",
+    "The coarse-grained agreement distribution is normalized and the five-copy product law explicitly models fresh iid preparation; all-five-agreements is a fixed event.",
+    "The two specified control laws yield agreement49/50 versus1/2, exact false-positive1/32<1/20, power(49/50)^5>9/10 and a positive false-negative probability.",
+    "The record-Z control is explicitly a tensor product of local Z projectors; complete control distributions coincide in that basis. All path-only distributions also coincide.",
+    "No null-branch conditional density, postselection, optional stopping, universal environment diagnosis or empirical calibration is asserted.",
+    "All778 predecessor tracked source files are unchanged relative to the exact base; two new sources are additive, with27 strict guards and no sorry/axiom/admit/native_decide tokens in executable text."
+  ],
+  "scope_limits": [
+    "The five-copy law assumes independent fresh inputs and fixed settings; it is not inferred from apparatus data.",
+    "Local denotes tensor-factor operations, not a claim about separated particles or spacelike measurement.",
+    "Synthetic finite weights, ideal projectors, accessible record basis and decision rule are supplied; the prior phase-ratio uncertainty provenance gap remains open.",
+    "The same reduced path channel does not identify a unique environment; separation concerns the two named joint extensions."
+  ],
+  "primary_source": {
+    "url": "https://arxiv.org/html/quant-ph/9908072v1",
+    "doi": "10.1103/PhysRevA.60.4285",
+    "cache_sha256": "ba56cb99a984f61cd9377c5c2e7dabf87ff1653a2a037033ec7cecd5d8eb1b77",
+    "audit": "Primary source reopened and cached input rehashed in this batch; report limits match optical basis-access and detector-correction scope."
+  },
+  "observed_target_evidence": {
+    "attempt": "target04",
+    "exit": 0,
+    "jobs": 8324,
+    "source_frozen": true,
+    "log_sha256": "b025241c0897de127b741bba189cb02c6a65d305160313ed76f5d164350cc7fe",
+    "guards": 27,
+    "owned_source_warnings": [],
+    "reviewer_ran_build": false
+  },
+  "full_build_reviewed": false,
+  "package_binding_reviewed": false,
+  "actions": "Read source, retained snapshots, target receipt/log and predecessor source diff; wrote only this private audit receipt."
+}
