@@ -1,0 +1,128 @@
+{
+  "task": "claude-wilson-lattice-separation-2026-10-16: Torus ℓ∞ site distance lower-bounds plaquette-graph separation; M2 decay restated in lattice distance",
+  "author": "Claude Fable worker loop",
+  "session_id": null,
+  "base": "3479d4c7cdfd03d268be539c6ee3ae0a54bd839b",
+  "branch": "claude/wilson-lattice-separation",
+  "scope": [
+    "PhysProof/Physics/QFT/Constructive/WilsonLatticeSeparation.lean",
+    "META/claude-wilson-lattice-separation-2026-10-16"
+  ],
+  "files_changed": [
+    "PhysProof/Physics/QFT/Constructive/WilsonLatticeSeparation.lean",
+    "META/claude-wilson-lattice-separation-2026-10-16/validation.json",
+    "META/claude-wilson-lattice-separation-2026-10-16/README.md",
+    "META/claude-wilson-lattice-separation-2026-10-16/build-WilsonLatticeSeparation.log.gz"
+  ],
+  "declarations": [
+    "PhysProof.WilsonLatticeSeparation.cyclicDist (def : ZMod L → ZMod L → ℕ)",
+    "PhysProof.WilsonLatticeSeparation.cyclicDist_comm",
+    "PhysProof.WilsonLatticeSeparation.cyclicDist_self",
+    "PhysProof.WilsonLatticeSeparation.cyclicDist_le_val_sub",
+    "PhysProof.WilsonLatticeSeparation.cyclicDist_eq_min_sub",
+    "PhysProof.WilsonLatticeSeparation.cyclicDist_le_half",
+    "PhysProof.WilsonLatticeSeparation.cyclicDist_triangle",
+    "PhysProof.WilsonLatticeSeparation.cyclicDist_succ_self_le",
+    "PhysProof.WilsonLatticeSeparation.cyclicDist_succ_le",
+    "PhysProof.WilsonLatticeSeparation.siteDistSup (def : Site d L → Site d L → ℕ)",
+    "PhysProof.WilsonLatticeSeparation.cyclicDist_le_siteDistSup",
+    "PhysProof.WilsonLatticeSeparation.siteDistSup_le",
+    "PhysProof.WilsonLatticeSeparation.siteDistSup_comm",
+    "PhysProof.WilsonLatticeSeparation.siteDistSup_self",
+    "PhysProof.WilsonLatticeSeparation.siteDistSup_triangle",
+    "PhysProof.WilsonLatticeSeparation.siteDistSup_shiftBy_le",
+    "PhysProof.WilsonLatticeSeparation.siteDistSup_shift_self_le",
+    "PhysProof.WilsonLatticeSeparation.siteDistSup_plaqEdge_le",
+    "PhysProof.WilsonLatticeSeparation.siteDistSup_adj_le",
+    "PhysProof.WilsonLatticeSeparation.siteDistSup_le_walk_length",
+    "PhysProof.WilsonLatticeSeparation.le_edist_of_siteDist",
+    "PhysProof.WilsonLatticeSeparation.edist_ge_siteDistSup",
+    "PhysProof.WilsonLatticeSeparation.separatedAt_of_siteDist",
+    "PhysProof.WilsonLatticeSeparation.abs_covariance_four_exponential_of_siteDist",
+    "PhysProof.WilsonLatticeSeparation.abs_covariance_four_uniform_of_siteDist",
+    "PhysProof.WilsonLatticeSeparation.siteDistSup_eq_zero_of_L_one",
+    "PhysProof.WilsonLatticeSeparation.not_siteDist_hyp_of_L_one",
+    "PhysProof.WilsonLatticeSeparation.originSite8 (def, control)",
+    "PhysProof.WilsonLatticeSeparation.fourSite8 (def, control)",
+    "PhysProof.WilsonLatticeSeparation.originLink8 (def, control)",
+    "PhysProof.WilsonLatticeSeparation.fourLink8 (def, control)",
+    "PhysProof.WilsonLatticeSeparation.siteDistSup_origin_four (control)",
+    "PhysProof.WilsonLatticeSeparation.separated_origin_four (control)"
+  ],
+  "build_commands": [
+    "cd /home/mischa/projects/PhysProof/.worktrees/claude-wilson-lattice-separation && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonLatticeSeparation"
+  ],
+  "build_exit": 0,
+  "build_log": {
+    "path": "META/claude-wilson-lattice-separation-2026-10-16/build-WilsonLatticeSeparation.log.gz",
+    "sha256": "0de8a3f931bb963d22fd92bb614c356a2d9c1cc9115d4a4cbd89f6df2ff21d58",
+    "note": "Final green build (3367 jobs) after the docstring-only polish; the module was re-elaborated (job line 'Built ... (6.1s)'), 17 '#print axioms' lines unchanged, 0 sorryAx, the same two longLine warnings at lines 13-14 (the desc:/ref: header lines). Five builds were run in total across the task: the first failed on two tactic errors (a reversed Nat.mod_eq_sub_mod rewrite and a Nat.add_le_add_left shape mismatch), both fixed; builds two to four were green during proving; the fifth is this polish build."
+  },
+  "axioms": [
+    "'PhysProof.WilsonLatticeSeparation.cyclicDist_le_half' depends on axioms: [propext, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.cyclicDist_triangle' depends on axioms: [propext, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.cyclicDist_succ_le' depends on axioms: [propext, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.siteDistSup_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.siteDistSup_shiftBy_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.siteDistSup_plaqEdge_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.siteDistSup_adj_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.siteDistSup_le_walk_length' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.le_edist_of_siteDist' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.edist_ge_siteDistSup' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.separatedAt_of_siteDist' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.abs_covariance_four_exponential_of_siteDist' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.abs_covariance_four_uniform_of_siteDist' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.siteDistSup_eq_zero_of_L_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.not_siteDist_hyp_of_L_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.siteDistSup_origin_four' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonLatticeSeparation.separated_origin_four' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "pins": {
+    "assert_no_sorry": 17,
+    "assert_pure_kernel": 24,
+    "sorry_tokens_in_source": 0,
+    "native_decide": 0
+  },
+  "constants_verified": {
+    "touching_offset": "1 per side: a link e ∈ plaqEdges p starts at p.1, p.1 + μ̂, p.1 + ν̂ or p.1 (read off mem_plaqEdges), so siteDistSup e.1 p.1 ≤ 1 (siteDistSup_plaqEdge_le). Hence +2 in separatedAt_of_siteDist.",
+    "adjacency_step": "2 per edge of plaqGraph: adjacent plaquettes share a link within 1 of each base site (siteDistSup_adj_le), so a walk of length n moves the base by ≤ 2n (siteDistSup_le_walk_length).",
+    "worked_L8_example": "d = 4, L = 8, e₀ = ((0,0,0,0), 0), e₄ = ((4,0,0,0), 0): siteDistSup = 4 = 2·1 + 2, so the bridge gives SeparatedAt {e₀} {e₄} 1 (kernel control separated_origin_four). By hand: plaquettes touching e₀ have bases in {0, −β̂} (coordinates in {0, 7}), those touching e₄ have bases with first coordinate 4 or 4 and some coordinate 7; every pair differs by ≥ 2 in sup distance, so they are distinct plaquettes and edist ≥ 1, consistent with the bound (which is loose: the true distance is ≥ 2 by the same count)."
+  },
+  "remaining_work": "None of the planned items (1)-(10) is open. Possible follow-ups outside this task: a sharper lower bound using the number of planes a walk must cross, a kernel-checked independent (non-bridge) computation of the touching sets at L = 8 (decide on TorusPlaq 4 8 is too large: 24576 plaquettes), and a Lipschitz-in-the-first-argument variant of siteDistSup_shiftBy_le if a consumer needs it (it follows from siteDistSup_comm).",
+  "limits": [
+    "Only a LOWER bound on (plaqGraph d L).edist in terms of siteDistSup is proved; no equality and no upper bound. The graph distance can be much larger than siteDistSup / 2 and is ⊤ across components.",
+    "No new decay constant: the two d = 4 corollaries are abs_covariance_four_exponential / abs_covariance_four_uniform with SeparatedAt discharged by separatedAt_of_siteDist; prefactors and rates are those of WilsonStrongCouplingDecay.",
+    "Finite volume only: nothing about an infinite-volume limit, a continuum limit, or a mass gap.",
+    "L = 1: every siteDistSup is 0 (siteDistSup_eq_zero_of_L_one), so the bridge hypothesis 2n+2 ≤ siteDistSup is unsatisfiable for nonempty supports (not_siteDist_hyp_of_L_one). This is stated; no [Fact (1 < L)] is assumed anywhere.",
+    "L = 0 (ZMod 0 = ℤ): cyclicDist is defined but the NeZero-dependent lemmas (cyclicDist_le_half, triangle, Lipschitz, everything downstream) require [NeZero L], as do the consumed frozen interfaces.",
+    "d = 1: DirPair 1 is empty, so TorusPlaq is empty and the graph statements are vacuous; the lattice-distance statements are not.",
+    "The L = 8 control separated_origin_four goes THROUGH the bridge theorem; it is a kernel check that the hypothesis is met and the theorem applies, not an independent enumeration of the touching sets."
+  ],
+  "integrator_requests": [
+    "PhysProof.lean: add `import PhysProof.Physics.QFT.Constructive.WilsonLatticeSeparation` next to the existing `import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay` line (currently line 370 at base).",
+    "Dashboard: the file carries a `@dashboard` header with id `wilson_lattice_separation`, blockedBy `wilson_plaquette_graph`; register it if the dashboard ledger needs a manual entry.",
+    "Sorry/ledger: no sorry in the new file; no .sorry-db change required.",
+    "Freeze on landing: cyclicDist : ZMod L → ZMod L → ℕ, siteDistSup : Site d L → Site d L → ℕ, separatedAt_of_siteDist (signature as printed by #check in the build log).",
+    "Lint: the two `@dashboard` header lines `desc:` and `ref:` (file lines 13-14, 1055 and 134 chars) exceed the 100-character style linter; the `label:` line is 95 chars. The sibling WilsonPlaquetteGraph.lean header has the same shape (its desc: line is 820 chars), so the lines were left as they are. No code line is over 100."
+  ],
+  "polish": {
+    "on_commit": "ffbfc31d54045f11dc80f25da797cb16008732b0",
+    "lean_change": "Docstrings and comments only. Verified by stripping every /- ... -/ block and -- comment from the committed and polished versions: the remaining 269 non-comment lines are identical. No statement, proof, pin, #check or example changed. File grew from 468 to 490 lines.",
+    "fixed": [
+      "Docstrings added to the seven public declarations the scope/contract lens listed without one: cyclicDist_comm, cyclicDist_self, cyclicDist_le_siteDistSup, siteDistSup_le, siteDistSup_comm, siteDistSup_self, fourLink8 (the docstring that named both links now sits on originLink8 alone, and fourLink8 has its own).",
+      "cyclicDist_succ_self_le docstring no longer asserts the unproved exact value ('exactly one for L >= 2, zero for L = 1'); it states that only the bound <= 1 is proved.",
+      "Module docstring: the finite-volume cap is explicit. For nonempty S and T, cyclicDist_le_half (2 * siteDistSup <= L) and the bridge hypothesis 2 n + 2 <= siteDistSup force 4 n + 4 <= L, so the exponent n of the two d = 4 corollaries is at most L / 4 - 1 at side L; stated, not proved as a lemma.",
+      "Receipt: the lint remark mislabelled the two over-long header lines as label/desc; they are desc:/ref: (label is 95 chars). Corrected here and in README.md.",
+      "README.md: line count 468 -> 490; the cyclicDist row no longer says all five properties need [NeZero L] (symmetry and the diagonal hold for every L; the half-circumference bound, triangle inequality and Lipschitz step need [NeZero L]).",
+      "Build log regenerated from the polish build (gzip -n), sha256 and recorded_at updated."
+    ],
+    "skipped": [
+      "@dashboard desc:/ref: lines over 100 chars: left unchanged, the sibling WilsonPlaquetteGraph.lean header has the same shape and the verifier marked it 'no change required'.",
+      "The 15 #check lines: kept, inline checks are house style.",
+      "session_id: left null; the authoring session number is not recoverable from this worktree and 13 other receipts under META/ use null.",
+      "The cap 4 n + 4 <= L is stated in the module docstring, not added as a lemma: a new declaration is outside a docstring-only polish.",
+      "PhysProof.lean import line: outside the allowed paths; remains an integrator request."
+    ]
+  },
+  "recorded_at": "2026-10-17T04:41:03Z"
+}
