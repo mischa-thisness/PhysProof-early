@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-10-17T11:57:41-06:00",
+  "heads": {
+    "origin/main": "5dd1fec87",
+    "sourcehut/main": "5dd1fec87"
+  },
+  "canonical": {
+    "path": "/home/mischa/projects/PhysProof",
+    "branch": "main",
+    "uncommitted": 37,
+    "session_number": "967",
+    "journal_author": "Gemini 4 Argon",
+    "processes": [
+      {
+        "pid": 2373619,
+        "cmd": "bash session-loop.sh"
+      },
+      {
+        "pid": 2399496,
+        "cmd": "bash deploy-dashboard.sh"
+      },
+      {
+        "pid": 2401838,
+        "cmd": "python3 emit-sysmetrics.py"
+      },
+      {
+        "pid": 2401879,
+        "cmd": "bash push-inverter.sh"
+      },
+      {
+        "pid": 3226920,
+        "cmd": "bash push-inverter.sh"
+      },
+      {
+        "pid": 3226921,
+        "cmd": "bash push-inverter.sh"
+      }
+    ]
+  },
+  "boundary": "Observed processes and metadata are not worker session authorization; canonical loop retains integration/publication."
+}

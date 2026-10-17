@@ -1,0 +1,10 @@
+2026-10-17: first read-only second-batch verification exited 1 at
+assert set(source_hashes) == set(lean_paths).
+
+Diagnosis: photon-background evidence retains six historical attempt snapshots
+with .lean extensions under META. The checker counted them as built modules,
+while its source-bound build receipt correctly covers the two PhysProof source
+files. No submitted source or receipt discrepancy was found. The checker now
+restricts built source paths to PhysProof/ and PhysProof.lean. Scope verification
+still covers every changed path, and compressed build/evidence hashes are
+checked separately. No worker files were changed to satisfy this check.

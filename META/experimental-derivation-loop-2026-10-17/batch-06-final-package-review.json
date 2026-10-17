@@ -1,0 +1,17 @@
+{
+  "observed_at_utc": "2026-10-17T20:40:14.289110+00:00",
+  "reviewer": "Codex finite motion Casimir worker (/root/gemini_presence_check)",
+  "result": "PASS; no blocker",
+  "reviewed_sha256": {
+    "batch-2026-10-17-1925.md": "f8c22b5f75f4159241d0cc50a8d5bc0566953ef896ddf62ded91fcb03e65d385",
+    "batch-2026-10-17-1925-verification.json": "c8002a7f779177400b2609a503a9d97dc35315bc84696a0c2f3ea21a6b53aeb6"
+  },
+  "checks": [
+    "All four fixed submission heads and full-log job counts agree with final table",
+    "Independently read committed source objects: all eight source hashes agree",
+    "Actual strict-guard counts agree with table: 38,29,25,16",
+    "Completed outcomes distinguished from historical failures and superseded diagnostic attributions",
+    "Evidence grades consistently separate incremental local checks from combined integration, clean replay, hosted CI, calibration and publication"
+  ],
+  "limits": "Read-only source/evidence review; no new compiler execution or integration/publication action."
+}

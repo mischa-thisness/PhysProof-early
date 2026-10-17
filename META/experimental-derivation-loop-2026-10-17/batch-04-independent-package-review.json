@@ -1,0 +1,35 @@
+{
+  "observed_at_utc": "2026-10-17T18:31:50.469548+00:00",
+  "reviewer": "Codex metrology optimal-phase worker (/root/publication_verifier_review)",
+  "verifier": "verify-batch-04.py",
+  "verifier_sha256": "4fd6a2f1bff5c0126c2fd80ff8e93a2f54649d829d5470b065920748f075439b",
+  "verdict": "PASS after two repaired findings",
+  "findings": [
+    {
+      "issue": "Historical successful full log could satisfy old verifier without binding final source/full receipt",
+      "reproduction": "Keep a historical successful root/lint log while current full receipt has changed hashes or exit1",
+      "resolution": "Require exit0, frozen final source hashes, explicit root and every new module, exact named full log, matching archive and member hashes, and matching job count",
+      "status": "fixed"
+    },
+    {
+      "issue": "Initial import-coverage helper scanned comment text as imports",
+      "reproduction": "Source A contains only a block comment with import PhysProof.B; command targets root+A; source set includes A+B",
+      "resolution": "Require every changed module as an explicit target; no inferred import parsing",
+      "status": "fixed"
+    }
+  ],
+  "selftest": "verify-batch-04-selftest.json: valid fixture accepted, ten negative fixtures rejected",
+  "casimir_package": {
+    "tip": "11b542e2f4a7848289ad23fda4866c709219723f",
+    "result": "PASS",
+    "checks": [
+      "Clean signed committed tip and final source/full/validation/handoff hash agreement",
+      "Final source equals attempt04 snapshot",
+      "Archive SHA and all eight archived member hashes",
+      "Exact full log PASS9081 with root lint result",
+      "Old CasimirQHETest22397bytes match base and preservation receipt",
+      "Scope boundaries and unresolved historical source defects retained"
+    ]
+  },
+  "limits": "Read-only package review; actual four-lane registry/remote/signature audit occurs after all submissions are fixed."
+}
