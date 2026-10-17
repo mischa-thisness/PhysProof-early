@@ -1,0 +1,87 @@
+{
+  "source_commit": "11b542e2f4a7848289ad23fda4866c709219723f",
+  "primary_url": "https://arxiv.org/html/quant-ph/0306136v2",
+  "entries": [
+    {
+      "theorem": "square_error",
+      "derived_assertion": "Exact finite square difference bounded by \u03b4(2|x|+\u03b4).",
+      "assumptions": "nonnegative \u03b4 and actual scalar error bound",
+      "scope": "Pure scalar mathematics",
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalCalibration.lean",
+      "line": 85,
+      "source_sha256": "6f905f0f708bcd8d8e3669c4f086dbe09ea96175fdf03847a3db20136eebaf5b"
+    },
+    {
+      "theorem": "numerator_error",
+      "derived_assertion": "Joint stiffness/inertia/frequency bounds imply numerator error E.",
+      "assumptions": "Within nominal actual tolerance",
+      "scope": "No noise independence or normality",
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalCalibration.lean",
+      "line": 95,
+      "source_sha256": "6f905f0f708bcd8d8e3669c4f086dbe09ea96175fdf03847a3db20136eebaf5b"
+    },
+    {
+      "theorem": "gradient_difference",
+      "derived_assertion": "Exact quotient difference separates numerator and lever contributions.",
+      "assumptions": "Both levers nonzero",
+      "scope": "No empirical assumptions",
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalCalibration.lean",
+      "line": 128,
+      "source_sha256": "6f905f0f708bcd8d8e3669c4f086dbe09ea96175fdf03847a3db20136eebaf5b"
+    },
+    {
+      "theorem": "calibration_error_certified",
+      "derived_assertion": "Four-input gradient error bound with nominal positive floor b\u2212\u03b4b.",
+      "assumptions": "Within and \u03b4b<b",
+      "scope": "A supplied deterministic enclosure, not a laboratory confidence interval",
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalCalibration.lean",
+      "line": 171,
+      "source_sha256": "6f905f0f708bcd8d8e3669c4f086dbe09ea96175fdf03847a3db20136eebaf5b"
+    },
+    {
+      "theorem": "gradient_from_dynamics",
+      "derived_assertion": "Nonzero harmonic ODE implies inverse gradient.",
+      "assumptions": "Actual positive inertia, nonzero lever and amplitude",
+      "scope": "Undamped tangent model from predecessor",
+      "path": "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean",
+      "line": 41,
+      "source_sha256": "4ccaed1318a6ace0714839583ce06c02524d21f5fdf85b9d0662132c4a815413"
+    },
+    {
+      "theorem": "calibrated_gradient_interval",
+      "derived_assertion": "Actual ODE and calibration bounds imply gradient membership.",
+      "assumptions": "Combined actual ODE, amplitude and bounds",
+      "scope": "Not old absolute-force ratio",
+      "path": "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean",
+      "line": 53,
+      "source_sha256": "4ccaed1318a6ace0714839583ce06c02524d21f5fdf85b9d0662132c4a815413"
+    },
+    {
+      "theorem": "calibration_nonidentifiable",
+      "derived_assertion": "Same populated trajectory with distinct gradients and positive calibrations.",
+      "assumptions": "Concrete synthetic values",
+      "scope": "Falsifies inference from frequency alone",
+      "path": "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean",
+      "line": 74,
+      "source_sha256": "4ccaed1318a6ace0714839583ce06c02524d21f5fdf85b9d0662132c4a815413"
+    },
+    {
+      "theorem": "four_error_dynamics",
+      "derived_assertion": "The nonzero four-error example satisfies an actual ODE at all times.",
+      "assumptions": "Concrete synthetic values",
+      "scope": "No experimental measurements",
+      "path": "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean",
+      "line": 108,
+      "source_sha256": "4ccaed1318a6ace0714839583ce06c02524d21f5fdf85b9d0662132c4a815413"
+    },
+    {
+      "theorem": "small_lever_amplification",
+      "derived_assertion": "Stiffness error b yields gradient error 1/b.",
+      "assumptions": "b>0",
+      "scope": "Shows why quantitative lever floor matters",
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalCalibration.lean",
+      "line": 184,
+      "source_sha256": "6f905f0f708bcd8d8e3669c4f086dbe09ea96175fdf03847a3db20136eebaf5b"
+    }
+  ]
+}
