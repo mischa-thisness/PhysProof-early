@@ -21,7 +21,7 @@ Nine of fifty differ substantively from the dataset's own prompts, and one print
 
 The agent track then measured what I had marked as uncertain. Fresh Opus 5.5 sub-agents, one per task,
 scored 46 of 50 on the isolated track, the paper's own number for this model, and missed three of the
-same four problems. In every miss the agent's notes had already named the reading that sank it. What I
+same four problems. In three of the four misses the agent's notes named an alternative reading, though whether it is the one the key uses stays unknown; in the fourth, the convergence verdict, the agent called its answer robust. What I
 had not expected was the harness lesson: given a shared Docker daemon, seven agents stopped containers
 they believed were theirs, some by pattern. Isolation that lives in the prompt is a request, not a wall.
 

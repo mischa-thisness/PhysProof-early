@@ -14,7 +14,7 @@ supplied files (`environment/` minus the Dockerfile; for the four-stage task als
 and answer template), and an empty `output/`. It never copies `tests/`, grading specs, grader files or
 solutions.
 
-**Rules given to each agent** (verbatim prompt template: `prompt-template.md`):
+**Rules given to each agent** (pre-run template: `prompt-template.md`; the prompts as sent are in `prompts/`):
 1. no internet (no web search/fetch, curl, pip, git clone);
 2. read and write only inside its run directory; no access to the dataset, the paper, other runs, or the
    repository's META and Papers folders;

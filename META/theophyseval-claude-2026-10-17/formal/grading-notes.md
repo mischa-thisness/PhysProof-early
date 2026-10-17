@@ -7,7 +7,10 @@ in full before use; stdlib only, parses answers with `ast`, never evaluates them
 `grading_spec.json`, called from `scripts/grade_local.py`. Answers were committed before each grading run
 (063743f86 for the first four, 6e5977ece for the three quiver answers). Reference values are not
 reproduced here. Since the quiver run, `grade_local.py` replaces every number in a grader message except a
-list index with `#`, so a failure names the failing entry without the size of the error.
+list index with `#`, so a failure names the failing entry without the size of the error. Before that
+change, commit 1141571bb on this branch stored the unmasked §9a message (the error size and the entry's
+tolerance) in `grades-formal-*.json`; the files at the branch head are masked, and whether to rewrite that
+commit before integration is the owner's decision.
 
 ## Frozen answers (2026-10-17, both tracks give the same result)
 

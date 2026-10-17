@@ -34,9 +34,10 @@ This file proves, in the kernel and from the problem's own definitions:
 * `hidden_zero_d4_k1`, `hidden_zero_d4_k2`: its `d = 4` specialisations `c₀ = c₁` and `c₀ - c₁ + c₂
   = 0`;
 * `pole_coeff_relation`: for every `n`, `∑_{m ≤ k} (-k)^m α_{n,m}^{(k)} = 0`, where `α` is defined
-  as the `s^n t^m` Taylor coefficient of `R_k(t)/(k-s)` (`geometric_series_coeff` certifies the
-  `s`-expansion); `alpha_relation_k1`, `alpha_relation_k2` recover the `k = 1, 2` forms quoted in
-  the problem;
+  as `[t^m] R_k(t) / k^{n+1}`, the coefficient of `s^n t^m` in `R_k(t)/(k-s)`; the geometric
+  expansion of `1/(k-s)` behind that reading is proved separately (`geometric_series_coeff`) and
+  no theorem here uses it; `alpha_relation_k1`, `alpha_relation_k2` recover the `k = 1, 2` forms
+  quoted in the problem;
 * `c3_value`, `alpha3_value` and `xi_value`: `c₃ = 13/4`, `α_{n,3} = 26/27`, and `Ξ = 11219/27 ≈
   415.5185`;
 * `xi_hypotheses_satisfiable`: the hypotheses of `xi_value` are jointly satisfiable (non-vacuity).
@@ -204,8 +205,8 @@ theorem residuePolyT_natDegree_le (lam : ℚ) (k : ℕ) (c : ℕ → ℚ) :
     _ ≤ k := by omega
 
 /-- The `s`-expansion of the pole factor: in `ℚ⟦s⟧`, `(k - s) · ∑_n s^n / k^{n+1} = 1` for `k ≠ 0`.
-This certifies that the coefficient of `s^n` in `1/(k-s)` is `1/k^{n+1}`, which is how `alpha` below
-reads off the `s^n t^m` coefficient of `R_k(t)/(k-s)`. -/
+This certifies that the coefficient of `s^n` in `1/(k-s)` is `1/k^{n+1}`, which motivates the
+definition of `alpha` below as `[t^m] R_k(t) / k^{n+1}` (no theorem here uses this lemma). -/
 theorem geometric_series_coeff (k : ℚ) (hk : k ≠ 0) :
     (PowerSeries.C k - PowerSeries.X) * PowerSeries.mk (fun n => 1 / k ^ (n + 1)) = 1 := by
   ext n

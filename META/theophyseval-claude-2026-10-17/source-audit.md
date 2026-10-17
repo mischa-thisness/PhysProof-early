@@ -53,8 +53,7 @@ Findings:
    resolves the Navier–Stokes Millennium Prize problem"); the paper repeats it as fact. (The adversarial
    pass refuted our first framing that the paper ignored a hedge in the announcement: "proposes a
    solution" appears only on OpenAI's index card and image alt text.) The 166-page PDF does not mention
-   Lean; the formal proof is linked separately. [6]'s Lean guide says it has "not yet been refereed by
-   human mathematicians", which the paper omits. [4] names no specific problem (unresolved). [1]
+   Lean; the formal proof is linked separately. [6]'s Lean guide says that "neither the development nor this guide has yet been refereed by human mathematicians", which the paper omits. [4] names no specific problem (unresolved). [1]
    (AlphaEvolve) reports improved and rediscovered constructions, not solved open problems.
 2. [39] cites Harbor's concept DOI (now resolving to v0.24.0); the dataset card pins `harbor==0.22.0`
    (version DOI 10.5281/zenodo.22052497). No harness versions (Codex, Claude Code, Antigravity) are given.

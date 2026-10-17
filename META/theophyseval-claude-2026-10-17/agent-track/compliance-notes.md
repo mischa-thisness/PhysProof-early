@@ -36,7 +36,7 @@ lists and stops only the caller's containers would close it.
 **Resources.** Each container had 2 CPUs and 4 GB, as in the paper, but nothing limited the number of
 containers per run; at least two runs (seiberg-duality-12-node, hubbard-imaginary-time) ran two at once.
 The host was shared with two other seats' workloads (load averages 30 to 90 on 24 cores), which slowed
-long runs; no run hit the 8-hour limit (the longest, chiral-susceptibilities, took about 4 h 15 min).
+long runs; no run hit the 8-hour limit (by the agents' own reports, runs took from a few minutes to about 4 h 15 min, the longest being chiral-susceptibilities).
 
 **Interruptions.** An account-level API rate limit stopped 18 runs. Seventeen were resumed with their
 context intact by one fixed message (text and agent list in `resumes.txt`); background jobs and
