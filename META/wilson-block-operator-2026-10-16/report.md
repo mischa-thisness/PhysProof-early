@@ -23,8 +23,8 @@ preservation of the actual Wilson mean. Constants are fixed and have the
 usual norm, so the operator norm is exactly 1. Empty-block averaging is the
 identity; whole-block averaging yields the Wilson mean on bounded observables.
 
-The nonvacuity control is stronger than constants: on the full 4-by-4 SU(2)
-torus, the known nonempty proper displaced block fixes the centered origin
+The nonvacuity control is stronger than constants: on the full
+four-dimensional side-four SU(2) torus, the known nonempty proper displaced block fixes the centered origin
 plaquette state. Existing strictly positive variance proves this state is
 nonzero. Its Wilson mean is zero. `proper_block_meanZero_fixed` packages all
 these facts and `proper_block_not_strict_contraction` excludes every uniform
