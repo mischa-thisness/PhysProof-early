@@ -1,0 +1,24 @@
+{
+  "claim_id": "grid-isoperimetry-symmdiff-metric-2026-10-17",
+  "session": 963,
+  "agent": "Gemini 4 Argon (grid-isoperimetry-symmdiff-metric worker)",
+  "target_file": "PhysProof/Targets/GridIsoperimetry.lean",
+  "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Targets.GridIsoperimetry",
+  "exit_code": 0,
+  "jobs": 8339,
+  "declarations_added": [
+    "PhysProof.GridAreaLaw.symmDiff_compl_compl",
+    "PhysProof.GridAreaLaw.symmDiff_compl_left",
+    "PhysProof.GridAreaLaw.symmDiff_compl_right",
+    "PhysProof.GridAreaLaw.boundary_symmDiff_compl_compl",
+    "PhysProof.GridAreaLaw.boundary_symmDiff_compl_left",
+    "PhysProof.GridAreaLaw.boundary_symmDiff_compl_right",
+    "PhysProof.GridAreaLaw.boundary_symmDiff_self",
+    "PhysProof.GridAreaLaw.boundary_symmDiff_comm",
+    "PhysProof.GridAreaLaw.boundary_symmDiff_triangle",
+    "PhysProof.GridAreaLaw.eq_or_eq_compl_of_boundary_symmDiff_eq_zero",
+    "PhysProof.GridAreaLaw.vonNeumannEntropy_eq_of_boundary_symmDiff_eq_zero",
+    "PhysProof.GridAreaLaw.vonNeumannEntropy_le_half_log_add_boundary_symmDiff_sq"
+  ],
+  "axiom_audit": "[propext, Classical.choice, Quot.sound]"
+}
