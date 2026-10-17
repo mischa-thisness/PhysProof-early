@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 1120" width="460" height="1120">
+  <rect x="0" y="0" width="460" height="1120" fill="#0b1020"/>
+  <rect x="16" y="16" width="428" height="110" rx="12" fill="#131c36" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="32" y="52" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700">Session 966 — 3 Constructive Bricks</text>
+  <text x="32" y="80" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="12">+63 Pure-Kernel Decls | 0 Sorrys | 0 Axioms</text>
+  <text x="32" y="104" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12">OS Time Shifts · Fluctuation Transfer · Cond. Entropy</text>
+
+  <rect x="16" y="142" width="428" height="270" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="28" y="154" width="404" height="38" rx="8" fill="#0c4a6e"/>
+  <text x="42" y="179" fill="#e0f2fe" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">1. OS Quotient Time Semigroup (+26)</text>
+  <text x="32" y="218" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="11">SchwartzTestFunctions.lean (147 pure)</text>
+  <text x="32" y="248" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11">positiveTimeBlockTranslate a ha (a_0 &gt;= 0)</text>
+  <text x="32" y="274" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11">&lt;T_a x, y&gt;_OS = &lt;x, T_{spaceReflect a} y&gt;_OS</text>
+  <text x="32" y="300" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="11">osNullSubmodule_le_comap_positiveTimeBlockTranslate</text>
+  <text x="32" y="326" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="11">osInnerProduct_osTimeTranslate_symm</text>
+  <text x="32" y="352" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12">&lt;osTimeTranslate t x, y&gt; = &lt;x, osTimeTranslate t y&gt;</text>
+  <text x="32" y="382" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">isBlockTranslateInvariant_reflectedProductForm</text>
+
+  <rect x="16" y="428" width="428" height="270" rx="12" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+  <rect x="28" y="440" width="404" height="38" rx="8" fill="#4c1d95"/>
+  <text x="42" y="465" fill="#f3e8ff" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">2. Fluctuation Transfer Operator (+22)</text>
+  <text x="32" y="504" fill="#d8b4fe" font-family="JetBrains Mono, monospace" font-size="11">WilsonTransferL2SquareRoot.lean (103 pure)</text>
+  <text x="32" y="534" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11">vacuumProj ν f = &lt;unitState ν, f&gt; • unitState ν</text>
+  <text x="32" y="560" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="11">||Q_⊥ f||^2 = ||f||^2 - ||&lt;unitState ν, f&gt;||^2</text>
+  <text x="32" y="586" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="11">fluctuationTransfer := Q_⊥ * transfer * Q_⊥</text>
+  <text x="32" y="612" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="11">= (sqrtTransfer * Q_⊥).adjoint * (sqrtTransfer * Q_⊥)</text>
+  <text x="32" y="638" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="11">Re &lt;Q_⊥ f, T_β^n (Q_⊥ f)&gt; &lt;= ||f||^2 - |&lt;1, f&gt;|^2</text>
+  <text x="32" y="668" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">fluctuationTransfer_zero : T_⊥(β=0) = 0</text>
+
+  <rect x="16" y="714" width="428" height="270" rx="12" fill="#111827" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="28" y="726" width="404" height="38" rx="8" fill="#065f46"/>
+  <text x="42" y="751" fill="#d1fae5" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">3. Quantum Conditional Entropy (+15)</text>
+  <text x="32" y="790" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11">GridIsoperimetry.lean (85 pure)</text>
+  <text x="32" y="820" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11">S_Ω(A | B) := S_Ω(A ∪ B) - S_Ω(B)</text>
+  <text x="32" y="846" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11">S_Ω(A | B) + I_Ω(A : B) = S_Ω(A)</text>
+  <text x="32" y="872" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11">S_Ω(A | A^c) = S_Ω(A^c | A) = -S_Ω(A)</text>
+  <text x="32" y="898" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11">S_Ω(A ∪ B | C) = S_Ω(A | B ∪ C) + S_Ω(B | C)</text>
+  <text x="32" y="924" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="11">|S_Ω(A | B)| &lt;= (log q / 2) (|∂A| + |∂B|)^2</text>
+  <text x="32" y="954" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">mutualInformation_chain_rule</text>
+
+  <rect x="16" y="1000" width="428" height="104" rx="12" fill="#131c36" stroke="#64748b" stroke-width="1.5"/>
+  <text x="32" y="1032" fill="#fde047" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">Falsifier Refinement (Lean 4 Kernel):</text>
+  <text x="32" y="1058" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12">OS adjoint of T_a is T_{spaceReflectSpacetime a},</text>
+  <text x="32" y="1082" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12">so T_a is symmetric iff spaceReflectSpacetime a = a.</text>
+</svg>
