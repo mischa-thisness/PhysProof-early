@@ -1,0 +1,13 @@
+warning: PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean:123:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+info: PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean:283:0: PhysProof.cow_mass_ratio_sensitivity_envelope {ratio factor offset observed : ℝ} (hratio : 0 ≤ ratio)
+  (hfactor : 1 ≤ factor ∧ factor ≤ 1 + 1 / 1000) (hmodel : observed = ratio * factor + offset)
+  (hobs : observed ∈ cow_neutron_phase_ratio.interval) (hoffset : |offset| ≤ 1 / 100) :
+  ratio ∈ Set.Icc (981 / 1001) (1003 / 1000)
+info: PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean:284:0: PhysProof.cow_ep_requires_negative_offset {v u observed offset : ℝ} (hv : 0 < v) (hu : 0 ≤ u) (huv : u ≤ v)
+  (hmodel : observed = speedCorrection v u + offset) (hobs : observed ∈ cow_neutron_phase_ratio.interval) :
+  offset ≤ -7 / 1000
+info: PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean:285:0: PhysProof.cow_five_percent_mass_deficit_excluded {ratio factor offset observed : ℝ} (hratio : 0 ≤ ratio)
+  (hdeficit : ratio ≤ 95 / 100) (hfactor : 1 ≤ factor ∧ factor ≤ 1 + 1 / 1000)
+  (hmodel : observed = ratio * factor + offset) (hoffset : |offset| ≤ 1 / 100) :
+  observed ∉ cow_neutron_phase_ratio.interval
+Build completed successfully (8271 jobs).
