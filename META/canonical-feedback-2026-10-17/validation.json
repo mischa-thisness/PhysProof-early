@@ -1,0 +1,62 @@
+{
+  "investigation": "canonical-feedback-2026-10-17",
+  "author": "Codex canonical feedback worker",
+  "recorded_at": "2026-10-17T17:22:24.421927+00:00",
+  "session_id": null,
+  "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "branch": "codex/canonical-feedback",
+  "source_sha256": {
+    "PhysProof/Foundations/InformationThermodynamics/CanonicalFeedback.lean": "6046ba7ccfb6d69fbc8f11dd32a463bb918dfb16ef2e6ee3834c96df702d4385",
+    "PhysProof/Validation/InformationEngineTest.lean": "467977744803f6dfba73e72f432a6aa610feb0dd4b8901f3be2dbebce1d6ccfa"
+  },
+  "source_frozen_during_builds": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_revision": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "build_env": {
+    "LAKE_NO_EMIT": "1",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "PHYSPROOF_SESSION_ID": "unset"
+  },
+  "checks": [
+    {
+      "name": "build-05",
+      "command": "bash scripts/lake-build.sh PhysProof.Foundations.InformationThermodynamics.CanonicalFeedback PhysProof.Validation.InformationEngineTest",
+      "exit_code": 0,
+      "completion": [
+        "Build completed successfully (8275 jobs)."
+      ],
+      "log_archive": "logs.tar.gz",
+      "log_member": "build-05.log",
+      "log_sha256": "b7b3944e6c11574b9bf9183f1c83d826edb4e0592585f731375154849306c4ff"
+    },
+    {
+      "name": "build-full-01",
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "completion": [
+        "info: PhysProof.lean:1377:0: -- Found 0 errors in 21873 declarations (plus 22260 automatically generated ones) in PhysProof with 6 linters",
+        "Build completed successfully (9080 jobs)."
+      ],
+      "log_archive": "logs.tar.gz",
+      "log_member": "build-full-01.log",
+      "log_sha256": "e7fe5b8c66e6d0921ddcdc1c60a650ad2a9691a59c0d8d12198b15edc0fae580"
+    }
+  ],
+  "independent_review": {
+    "reviewer": "Parent Codex root agent",
+    "result": "PASS",
+    "source_sha256": {
+      "PhysProof/Foundations/InformationThermodynamics/CanonicalFeedback.lean": "6046ba7ccfb6d69fbc8f11dd32a463bb918dfb16ef2e6ee3834c96df702d4385",
+      "PhysProof/Validation/InformationEngineTest.lean": "467977744803f6dfba73e72f432a6aa610feb0dd4b8901f3be2dbebce1d6ccfa"
+    },
+    "scope": "KL identity, absolute continuity, positive beta, work convention, positive engine, reset and support counterexamples, calibration caveats"
+  },
+  "preservation": "preservation.json",
+  "scientific_limits": [
+    "Finite equally weighted microscopic states, ideal nondisturbing classical measurement and outcome-dependent permutation dynamics",
+    "Terminal Gibbs law is a reference; actual thermalization not assumed",
+    "Controller costs, bath dynamics, continuum realization and apparatus calibration not derived",
+    "Toyabe efficiency-versus-work and Koski source defects preserved"
+  ],
+  "verification_grade": "Local incremental wrapper builds and strict kernel axiom closure; no clean replay, hosted CI, integration or publication"
+}
