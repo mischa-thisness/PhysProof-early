@@ -25,7 +25,7 @@ open scoped InnerProductSpace
 
 variable {N : ℕ} (ν : Fin 4)
 
-/-- The interacting transfer operator is nonnegative in the Loewner order. -/
+/-- The reflection Gram operator `transfer` is nonnegative in the Loewner order. -/
 theorem transfer_nonneg {β : ℝ} (hβ : 0 ≤ β) :
     0 ≤ transfer (N := N) ν hβ :=
   (ContinuousLinearMap.nonneg_iff_isPositive _).mpr (transfer_isPositive ν hβ)
@@ -49,19 +49,19 @@ theorem sqrtTransfer_isSelfAdjoint {β : ℝ} (hβ : 0 ≤ β) :
     IsSelfAdjoint (sqrtTransfer (N := N) ν hβ) :=
   (sqrtTransfer_nonneg ν hβ).isSelfAdjoint
 
-/-- The constructed square root squares to the actual interacting operator. -/
+/-- The constructed square root squares to the actual reflection Gram operator. -/
 theorem sqrtTransfer_mul_self {β : ℝ} (hβ : 0 ≤ β) :
     sqrtTransfer (N := N) ν hβ * sqrtTransfer ν hβ = transfer ν hβ :=
   CFC.sqrt_mul_sqrt_self _ (transfer_nonneg ν hβ)
 
-/-- The Wilson operator has the bounded-operator factorization `T = A† * A`. -/
+/-- The reflection Gram operator has the bounded-operator factorization `T = A† * A`. -/
 theorem transfer_eq_adjoint_mul_sqrtTransfer {β : ℝ} (hβ : 0 ≤ β) :
     transfer (N := N) ν hβ =
       (sqrtTransfer ν hβ).adjoint * sqrtTransfer ν hβ := by
   rw [← ContinuousLinearMap.star_eq_adjoint,
     (sqrtTransfer_isSelfAdjoint ν hβ).star_eq, sqrtTransfer_mul_self]
 
-/-- The norm is exactly the square root of the interacting operator norm. -/
+/-- The norm is exactly the square root of the reflection Gram operator norm. -/
 theorem norm_sqrtTransfer {β : ℝ} (hβ : 0 ≤ β) :
     ‖sqrtTransfer (N := N) ν hβ‖ = Real.sqrt ‖transfer (N := N) ν hβ‖ :=
   CFC.norm_sqrt _ (transfer_nonneg ν hβ)
@@ -111,7 +111,7 @@ theorem neg_transfer_zero_not_isPositive :
   rw [hzero, norm_zero] at hnorm
   norm_num at hnorm
 
-/-- The L² quadratic form of the glued Wilson transfer operator equals the
+/-- The L² quadratic form of the reflection Gram operator `transfer` equals the
 squared norm of its positive square root. -/
 theorem inner_transfer_self_eq_norm_sqrtTransfer_sq {β : ℝ} (hβ : 0 ≤ β)
     (f : State N ν) :
@@ -120,7 +120,7 @@ theorem inner_transfer_self_eq_norm_sqrtTransfer_sq {β : ℝ} (hβ : 0 ≤ β)
     ContinuousLinearMap.adjoint_inner_right, inner_self_eq_norm_sq_to_K]
   rfl
 
-/-- Real part of the L² transfer quadratic form equals the real squared norm
+/-- Real part of the L² quadratic form of `transfer` equals the real squared norm
 of the positive square root applied to the state. -/
 theorem re_inner_transfer_self_eq_norm_sqrtTransfer_sq {β : ℝ} (hβ : 0 ≤ β)
     (f : State N ν) :
@@ -128,7 +128,7 @@ theorem re_inner_transfer_self_eq_norm_sqrtTransfer_sq {β : ℝ} (hβ : 0 ≤ �
   rw [inner_transfer_self_eq_norm_sqrtTransfer_sq, sq, ← Complex.ofReal_mul,
     Complex.ofReal_re, ← sq]
 
-/-- The nullspace of the glued Wilson L² transfer operator coincides with the
+/-- The nullspace of the reflection Gram operator `transfer` coincides with the
 nullspace of its positive square root. -/
 theorem transfer_apply_eq_zero_iff_sqrtTransfer_apply_eq_zero {β : ℝ} (hβ : 0 ≤ β)
     (f : State N ν) :
@@ -141,8 +141,8 @@ theorem transfer_apply_eq_zero_iff_sqrtTransfer_apply_eq_zero {β : ℝ} (hβ : 
   · intro hsqrt
     rw [← sqrtTransfer_mul_self, ContinuousLinearMap.mul_apply, hsqrt, map_zero]
 
-/-- One full two-step transfer cannot exceed the norm of a single half-step
-square-root application. -/
+/-- Applying the reflection Gram operator `transfer` cannot exceed the norm of applying its
+positive square root `sqrtTransfer`. -/
 theorem norm_transfer_apply_le_norm_sqrtTransfer_apply {β : ℝ} (hβ : 0 ≤ β)
     (f : State N ν) :
     ‖transfer ν hβ f‖ ≤ ‖sqrtTransfer ν hβ f‖ := by
@@ -155,13 +155,13 @@ theorem norm_transfer_apply_le_norm_sqrtTransfer_apply {β : ℝ} (hβ : 0 ≤ �
       mul_le_mul_of_nonneg_right (norm_sqrtTransfer_le_one ν hβ) (norm_nonneg _)
     _ = ‖sqrtTransfer ν hβ f‖ := one_mul _
 
-/-- Even powers `2 * n` of the positive square-root operator equal `n`-step
-powers of the glued Wilson L² transfer operator. -/
+/-- Even powers `2 * n` of the positive square-root operator equal `n`-th
+powers of the reflection Gram operator `transfer`. -/
 theorem sqrtTransfer_pow_two_mul {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) :
     sqrtTransfer (N := N) ν hβ ^ (2 * n) = transfer (N := N) ν hβ ^ n := by
   rw [pow_mul, sq, sqrtTransfer_mul_self]
 
-/-- The polarized L² transfer bilinear form factors as the inner product of the
+/-- The polarized L² bilinear form of `transfer` factors as the inner product of the
 positive square-root operator applied to both slice states. -/
 theorem inner_transfer_eq_inner_sqrtTransfer {β : ℝ} (hβ : 0 ≤ β)
     (f g : State N ν) :
@@ -169,22 +169,22 @@ theorem inner_transfer_eq_inner_sqrtTransfer {β : ℝ} (hβ : 0 ≤ β)
   rw [transfer_eq_adjoint_mul_sqrtTransfer, ContinuousLinearMap.mul_apply,
     ContinuousLinearMap.adjoint_inner_right]
 
-/-- The imaginary part of the L² transfer quadratic form vanishes on every slice state. -/
+/-- The imaginary part of the L² quadratic form of `transfer` vanishes on every slice state. -/
 theorem im_inner_transfer_self_eq_zero {β : ℝ} (hβ : 0 ≤ β)
     (f : State N ν) :
     (⟪f, transfer ν hβ f⟫_ℂ).im = 0 := by
   rw [inner_transfer_self_eq_norm_sqrtTransfer_sq, sq, ← Complex.ofReal_mul,
     Complex.ofReal_im]
 
-/-- Cauchy–Schwarz bound for the L² transfer bilinear form in terms of the
-half-step square-root norms. -/
+/-- Cauchy–Schwarz bound for the L² bilinear form of `transfer` in terms of the
+positive square-root norms. -/
 theorem norm_inner_transfer_le_mul_norm_sqrtTransfer {β : ℝ} (hβ : 0 ≤ β)
     (f g : State N ν) :
     ‖⟪f, transfer ν hβ g⟫_ℂ‖ ≤ ‖sqrtTransfer ν hβ f‖ * ‖sqrtTransfer ν hβ g‖ := by
   rw [inner_transfer_eq_inner_sqrtTransfer]
   exact norm_inner_le_norm _ _
 
-/-- Quadratic L² transfer Cauchy–Schwarz inequality:
+/-- Quadratic L² Cauchy–Schwarz inequality for the reflection Gram operator:
 `‖⟪f, T_β g⟫‖² ≤ Re ⟪f, T_β f⟫ · Re ⟪g, T_β g⟫`. -/
 theorem norm_inner_transfer_sq_le_re_inner_mul_re_inner {β : ℝ} (hβ : 0 ≤ β)
     (f g : State N ν) :
@@ -195,14 +195,14 @@ theorem norm_inner_transfer_sq_le_re_inner_mul_re_inner {β : ℝ} (hβ : 0 ≤ 
   exact pow_le_pow_left₀ (norm_nonneg _)
     (norm_inner_transfer_le_mul_norm_sqrtTransfer ν hβ f g) 2
 
-/-- The positive square root commutes with the glued Wilson L² transfer operator. -/
+/-- The positive square root commutes with the reflection Gram operator `transfer`. -/
 theorem sqrtTransfer_comm_transfer {β : ℝ} (hβ : 0 ≤ β) :
     sqrtTransfer (N := N) ν hβ * transfer (N := N) ν hβ =
       transfer (N := N) ν hβ * sqrtTransfer (N := N) ν hβ := by
   rw [← sqrtTransfer_mul_self, mul_assoc]
 
-/-- Odd powers `2 * n + 1` of the positive square-root operator factor into `n`
-full transfer steps followed by one half-step square-root application. -/
+/-- Odd powers `2 * n + 1` of the positive square-root operator factor into the `n`-th
+power of `transfer` followed by one `sqrtTransfer` application. -/
 theorem sqrtTransfer_pow_two_mul_add_one {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) :
     sqrtTransfer (N := N) ν hβ ^ (2 * n + 1) =
       transfer (N := N) ν hβ ^ n * sqrtTransfer (N := N) ν hβ := by
@@ -213,7 +213,7 @@ theorem sqrtTransfer_adjoint_eq_self {β : ℝ} (hβ : 0 ≤ β) :
     (sqrtTransfer (N := N) ν hβ).adjoint = sqrtTransfer ν hβ := by
   rw [← ContinuousLinearMap.star_eq_adjoint, (sqrtTransfer_isSelfAdjoint ν hβ).star_eq]
 
-/-- Hilbert-space adjoint of the glued Wilson L² transfer operator equals itself. -/
+/-- Hilbert-space adjoint of the reflection Gram operator `transfer` equals itself. -/
 theorem transfer_adjoint_eq_self {β : ℝ} (hβ : 0 ≤ β) :
     (transfer (N := N) ν hβ).adjoint = transfer ν hβ := by
   rw [← ContinuousLinearMap.star_eq_adjoint, (transfer_isSelfAdjoint ν hβ).star_eq]
@@ -228,7 +228,8 @@ theorem inner_transfer_left {β : ℝ} (hβ : 0 ≤ β) (f g : State N ν) :
     ⟪transfer ν hβ f, g⟫_ℂ = ⟪f, transfer ν hβ g⟫_ℂ := by
   rw [← ContinuousLinearMap.adjoint_inner_right, transfer_adjoint_eq_self]
 
-/-- The two-step L² transfer quadratic form `⟪f, T_β² f⟫` equals the squared L² norm of `T_β f`. -/
+/-- The second-power L² quadratic form `⟪f, T_β² f⟫` of the reflection Gram operator equals the
+squared L² norm of `T_β f`. -/
 theorem inner_transfer_pow_two_self_eq_norm_transfer_sq {β : ℝ} (hβ : 0 ≤ β)
     (f : State N ν) :
     ⟪f, (transfer ν hβ ^ 2) f⟫_ℂ = ((‖transfer ν hβ f‖ : ℂ) ^ 2) := by
@@ -236,7 +237,7 @@ theorem inner_transfer_pow_two_self_eq_norm_transfer_sq {β : ℝ} (hβ : 0 ≤ 
     inner_self_eq_norm_sq_to_K]
   rfl
 
-/-- Real part of the two-step L² transfer quadratic form equals `‖T_β f‖²`. -/
+/-- Real part of the second-power L² quadratic form `Re ⟪f, T_β² f⟫` equals `‖T_β f‖²`. -/
 theorem re_inner_transfer_pow_two_self_eq_norm_transfer_sq {β : ℝ} (hβ : 0 ≤ β)
     (f : State N ν) :
     (⟪f, (transfer ν hβ ^ 2) f⟫_ℂ).re = ‖transfer ν hβ f‖ ^ 2 := by
@@ -251,14 +252,15 @@ theorem norm_inner_transfer_self_eq_re_inner_transfer_self {β : ℝ} (hβ : 0 �
     inner_transfer_self_eq_norm_sqrtTransfer_sq,
     norm_pow, Complex.norm_real, Real.norm_of_nonneg (norm_nonneg _)]
 
-/-- Cauchy–Schwarz upper bound `Re ⟪f, T_β f⟫ ≤ ‖f‖ · ‖T_β f‖` on the one-step quadratic form. -/
+/-- Cauchy–Schwarz upper bound `Re ⟪f, T_β f⟫ ≤ ‖f‖ · ‖T_β f‖` on the quadratic form of the
+reflection Gram operator. -/
 theorem re_inner_transfer_self_le_norm_mul_norm_transfer {β : ℝ} (hβ : 0 ≤ β)
     (f : State N ν) :
     (⟪f, transfer ν hβ f⟫_ℂ).re ≤ ‖f‖ * ‖transfer ν hβ f‖ := by
   rw [← norm_inner_transfer_self_eq_re_inner_transfer_self]
   exact norm_inner_le_norm f (transfer ν hβ f)
 
-/-- **OS reflection-positivity two-step log-convexity / Rayleigh-quotient monotonicity:**
+/-- **Second-power Cauchy–Schwarz / log-convexity inequality for the reflection Gram operator:**
 `(Re ⟪f, T_β f⟫)² ≤ ‖f‖² · Re ⟪f, T_β² f⟫`. -/
 theorem re_inner_transfer_self_sq_le_norm_sq_mul_re_inner_transfer_pow_two {β : ℝ}
     (hβ : 0 ≤ β) (f : State N ν) :
@@ -268,7 +270,8 @@ theorem re_inner_transfer_self_sq_le_norm_sq_mul_re_inner_transfer_pow_two {β :
   exact pow_le_pow_left₀ (re_inner_transfer_nonneg ν hβ f)
     (re_inner_transfer_self_le_norm_mul_norm_transfer ν hβ f) 2
 
-/-- Every one-step Wilson L² quadratic form is bounded by the state norm squared `‖f‖²`. -/
+/-- Every quadratic form `Re ⟪f, T_β f⟫` of the reflection Gram operator is bounded by the state
+norm squared `‖f‖²`. -/
 theorem re_inner_transfer_self_le_norm_sq {β : ℝ} (hβ : 0 ≤ β) (f : State N ν) :
     (⟪f, transfer ν hβ f⟫_ℂ).re ≤ ‖f‖ ^ 2 := by
   rw [re_inner_transfer_self_eq_norm_sqrtTransfer_sq]
@@ -281,8 +284,8 @@ theorem re_inner_transfer_self_le_norm_sq {β : ℝ} (hβ : 0 ≤ β) (f : State
       _ = ‖f‖ := one_mul _
   exact pow_le_pow_left₀ (norm_nonneg _) hle 2
 
-/-- Monotone quadratic-form decay from one step to two steps:
-`Re ⟪f, T_β² f⟫ ≤ Re ⟪f, T_β f⟫`. -/
+/-- Monotone quadratic-form inequality from the first power to the second power of the reflection
+Gram operator: `Re ⟪f, T_β² f⟫ ≤ Re ⟪f, T_β f⟫`. -/
 theorem re_inner_transfer_pow_two_self_le_re_inner_transfer_self {β : ℝ} (hβ : 0 ≤ β)
     (f : State N ν) :
     (⟪f, (transfer ν hβ ^ 2) f⟫_ℂ).re ≤ (⟪f, transfer ν hβ f⟫_ℂ).re := by
@@ -311,8 +314,8 @@ theorem inner_transfer_pow_left {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) (f g : Sta
     rw [pow_succ', ContinuousLinearMap.mul_apply, inner_transfer_left, ih,
       ← ContinuousLinearMap.mul_apply, ← pow_succ', ← pow_succ]
 
-/-- The `n`-step transfer matrix element `⟪f, T_β^n g⟫` factors symmetrically through
-`sqrtTransfer^n`. -/
+/-- The `n`-th power inner product `⟪f, T_β^n g⟫` of the reflection Gram operator factors
+symmetrically through `sqrtTransfer^n`. -/
 theorem inner_transfer_pow_eq_inner_sqrtTransfer_pow {β : ℝ} (hβ : 0 ≤ β) (n : ℕ)
     (f g : State N ν) :
     ⟪f, (transfer (N := N) ν hβ ^ n) g⟫_ℂ =
@@ -320,7 +323,8 @@ theorem inner_transfer_pow_eq_inner_sqrtTransfer_pow {β : ℝ} (hβ : 0 ≤ β)
   rw [inner_sqrtTransfer_pow_left, ← ContinuousLinearMap.mul_apply, ← pow_add, ← two_mul,
     sqrtTransfer_pow_two_mul]
 
-/-- For every `n : ℕ`, the `n`-step quadratic form `⟪f, T_β^n f⟫` equals `‖sqrtTransfer^n f‖²`. -/
+/-- For every `n : ℕ`, the `n`-th power quadratic form `⟪f, T_β^n f⟫` of the reflection Gram
+operator equals `‖sqrtTransfer^n f‖²`. -/
 theorem inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq {β : ℝ} (hβ : 0 ≤ β) (n : ℕ)
     (f : State N ν) :
     ⟪f, (transfer (N := N) ν hβ ^ n) f⟫_ℂ =
@@ -328,7 +332,8 @@ theorem inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq {β : ℝ} (hβ : 0 
   rw [inner_transfer_pow_eq_inner_sqrtTransfer_pow, inner_self_eq_norm_sq_to_K]
   rfl
 
-/-- Real part of the `n`-step quadratic form equals `‖sqrtTransfer^n f‖²`. -/
+/-- Real part of the `n`-th power quadratic form `Re ⟪f, T_β^n f⟫` of the reflection Gram operator
+equals `‖sqrtTransfer^n f‖²`. -/
 theorem re_inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq {β : ℝ} (hβ : 0 ≤ β) (n : ℕ)
     (f : State N ν) :
     (⟪f, (transfer (N := N) ν hβ ^ n) f⟫_ℂ).re =
@@ -336,7 +341,8 @@ theorem re_inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq {β : ℝ} (hβ :
   rw [inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq, sq, ← Complex.ofReal_mul,
     Complex.ofReal_re, ← sq]
 
-/-- Every `n`-step Wilson L² quadratic form `Re ⟪f, T_β^n f⟫` is non-negative. -/
+/-- Every `n`-th power quadratic form `Re ⟪f, T_β^n f⟫` of the reflection Gram operator is
+non-negative. -/
 theorem re_inner_transfer_pow_self_nonneg {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) (f : State N ν) :
     0 ≤ (⟪f, (transfer (N := N) ν hβ ^ n) f⟫_ℂ).re := by
   rw [re_inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq]
@@ -351,21 +357,23 @@ theorem norm_inner_transfer_pow_self_eq_re {β : ℝ} (hβ : 0 ≤ β) (n : ℕ)
     inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq,
     norm_pow, Complex.norm_real, Real.norm_of_nonneg (norm_nonneg _)]
 
-/-- Even-step quadratic form `Re ⟪f, T_β^(2n) f⟫ = ‖T_β^n f‖²`. -/
+/-- Even-power quadratic form `Re ⟪f, T_β^(2n) f⟫ = ‖T_β^n f‖²` of the reflection Gram operator. -/
 theorem re_inner_transfer_pow_two_mul_self_eq_norm_transfer_pow_sq {β : ℝ} (hβ : 0 ≤ β)
     (n : ℕ) (f : State N ν) :
     (⟪f, (transfer (N := N) ν hβ ^ (2 * n)) f⟫_ℂ).re =
       ‖(transfer (N := N) ν hβ ^ n) f‖ ^ 2 := by
   rw [re_inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq, sqrtTransfer_pow_two_mul]
 
-/-- Splitting the `(n + m)`-step quadratic form across `T_β^n f` and `T_β^m f`. -/
+/-- Splitting the `(n + m)`-th power quadratic form of the reflection Gram operator across `T_β^n f`
+and `T_β^m f`. -/
 theorem inner_transfer_pow_add_self_eq_inner_transfer_pow {β : ℝ} (hβ : 0 ≤ β) (n m : ℕ)
     (f : State N ν) :
     ⟪f, (transfer (N := N) ν hβ ^ (n + m)) f⟫_ℂ =
       ⟪(transfer (N := N) ν hβ ^ n) f, (transfer (N := N) ν hβ ^ m) f⟫_ℂ := by
   rw [pow_add, ContinuousLinearMap.mul_apply, inner_transfer_pow_left]
 
-/-- Cauchy–Schwarz upper bound `Re ⟪f, T_β^(n+m) f⟫ ≤ ‖T_β^n f‖ · ‖T_β^m f‖`. -/
+/-- Cauchy–Schwarz upper bound `Re ⟪f, T_β^(n+m) f⟫ ≤ ‖T_β^n f‖ · ‖T_β^m f‖` for powers of the
+reflection Gram operator. -/
 theorem re_inner_transfer_pow_add_self_le_norm_mul_norm {β : ℝ} (hβ : 0 ≤ β) (n m : ℕ)
     (f : State N ν) :
     (⟪f, (transfer (N := N) ν hβ ^ (n + m)) f⟫_ℂ).re ≤
@@ -375,7 +383,7 @@ theorem re_inner_transfer_pow_add_self_le_norm_mul_norm {β : ℝ} (hβ : 0 ≤ 
     ((transfer (N := N) ν hβ ^ n) f)
     ((transfer (N := N) ν hβ ^ m) f)
 
-/-- **Multi-step Osterwalder–Schrader Hölder / log-convexity inequality:**
+/-- **Multi-power Cauchy–Schwarz / log-convexity inequality for the reflection Gram operator:**
 `(Re ⟪f, T_β^(n+m) f⟫)² ≤ Re ⟪f, T_β^(2n) f⟫ · Re ⟪f, T_β^(2m) f⟫`. -/
 theorem re_inner_transfer_pow_add_self_sq_le {β : ℝ} (hβ : 0 ≤ β) (n m : ℕ)
     (f : State N ν) :
@@ -387,7 +395,7 @@ theorem re_inner_transfer_pow_add_self_sq_le {β : ℝ} (hβ : 0 ≤ β) (n m : 
   exact pow_le_pow_left₀ (re_inner_transfer_pow_self_nonneg ν hβ (n + m) f)
     (re_inner_transfer_pow_add_self_le_norm_mul_norm ν hβ n m f) 2
 
-/-- **General `n`-step monotone correlation decay:**
+/-- **Monotonicity of the `n`-th power quadratic form `Re ⟪f, T_β^n f⟫` of the reflection Gram operator:**
 `Re ⟪f, T_β^(n+1) f⟫ ≤ Re ⟪f, T_β^n f⟫` for every `n : ℕ`. -/
 theorem re_inner_transfer_pow_succ_self_le {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) (f : State N ν) :
     (⟪f, (transfer (N := N) ν hβ ^ (n + 1)) f⟫_ℂ).re ≤
@@ -407,7 +415,8 @@ theorem re_inner_transfer_pow_succ_self_le {β : ℝ} (hβ : 0 ≤ β) (n : ℕ)
       _ = ‖(sqrtTransfer (N := N) ν hβ ^ n) f‖ := one_mul _
   exact pow_le_pow_left₀ (norm_nonneg _) hle 2
 
-/-- **Consecutive three-step OS log-convexity (effective-mass monotonicity) at step `n`:**
+/-- **Consecutive three-power log-convexity of the `n`-th power quadratic form `Re ⟪f, T_β^n f⟫` of
+the reflection Gram operator:**
 `(Re ⟪f, T_β^(n+1) f⟫)² ≤ Re ⟪f, T_β^n f⟫ · Re ⟪f, T_β^(n+2) f⟫`. -/
 theorem re_inner_transfer_pow_succ_self_sq_le {β : ℝ} (hβ : 0 ≤ β) (n : ℕ)
     (f : State N ν) :
@@ -428,21 +437,24 @@ theorem re_inner_transfer_pow_succ_self_sq_le {β : ℝ} (hβ : 0 ≤ β) (n : �
     re_inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq ν hβ (n + 2) f, ← mul_pow]
   exact pow_le_pow_left₀ (re_inner_transfer_pow_self_nonneg ν hβ (n + 1) f) hcs 2
 
-/-! ## Multi-step $L^2$ transfer power monotonicity, even-step log-convexity, and kernel stabilization
+/-! ## Operator-power monotonicity, even-power log-convexity, and kernel stabilization
 
-Iterating the one-step $L^2$ contraction `‖sqrtTransfer ν hβ‖ ≤ 1` and the multi-step Hölder
-bound yields global monotonicity of Euclidean $n$-step correlations `Re ⟪f, T_β^n f⟫` and operator
-norms `‖T_β^n f‖`, `‖S_β^n f‖` in the Euclidean time separation `n : ℕ`, general even-step
+Iterating the $L^2$ contraction `‖sqrtTransfer ν hβ‖ ≤ 1` and the multi-power Cauchy–Schwarz
+bound yields monotonicity of the $n$-th power quadratic form `Re ⟪f, T_β^n f⟫` of the reflection
+Gram operator and of the norms `‖T_β^n f‖`, `‖S_β^n f‖` in the exponent `n : ℕ`, general even-power
 log-convexity `(Re ⟪f, T_β^n f⟫)² ≤ ‖f‖² · Re ⟪f, T_β^(2n) f⟫`, and complete stabilization of the
-null spaces `ker(T_β^(n+1)) = ker(T_β) = ker(S_β) = ker(S_β^(n+1))` for all `n : ℕ`. -/
+null spaces `ker(T_β^(n+1)) = ker(T_β) = ker(S_β) = ker(S_β^(n+1))` for all `n : ℕ`. Here `T_β` is
+the side-4 link-reflection Gram operator on `State N ν`, so `n` is an operator power rather than a
+lattice time separation. -/
 
 @[simp] theorem re_inner_transfer_pow_zero_self {β : ℝ} (hβ : 0 ≤ β) (f : State N ν) :
     (⟪f, (transfer (N := N) ν hβ ^ 0) f⟫_ℂ).re = ‖f‖ ^ 2 := by
   rw [re_inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq, pow_zero,
     ContinuousLinearMap.one_apply]
 
-/-- **Multi-step Euclidean correlation monotonicity:** for `m ≤ n`, the $n$-step reflection-positive
-expectation `Re ⟪f, T_β^n f⟫` is bounded above by the $m$-step expectation `Re ⟪f, T_β^m f⟫`. -/
+/-- **Monotonicity of the `n`-th power quadratic form of the reflection Gram operator:** for `m ≤ n`,
+the `n`-th power quadratic form `Re ⟪f, T_β^n f⟫` is bounded above by the `m`-th power quadratic
+form `Re ⟪f, T_β^m f⟫`. -/
 theorem re_inner_transfer_pow_mono {β : ℝ} (hβ : 0 ≤ β) {m n : ℕ} (hmn : m ≤ n)
     (f : State N ν) :
     (⟪f, (transfer (N := N) ν hβ ^ n) f⟫_ℂ).re ≤
@@ -451,14 +463,15 @@ theorem re_inner_transfer_pow_mono {β : ℝ} (hβ : 0 ≤ β) {m n : ℕ} (hmn 
   | refl => exact le_rfl
   | @step k _ ih => exact (re_inner_transfer_pow_succ_self_le ν hβ k f).trans ih
 
-/-- Every $n$-step transfer expectation is bounded by `‖f‖²`. -/
+/-- Every `n`-th power quadratic form `Re ⟪f, T_β^n f⟫` of the reflection Gram operator is bounded
+by `‖f‖²`. -/
 theorem re_inner_transfer_pow_self_le_norm_sq {β : ℝ} (hβ : 0 ≤ β) (n : ℕ)
     (f : State N ν) :
     (⟪f, (transfer (N := N) ν hβ ^ n) f⟫_ℂ).re ≤ ‖f‖ ^ 2 := by
   rw [← re_inner_transfer_pow_zero_self ν hβ f]
   exact re_inner_transfer_pow_mono ν hβ (Nat.zero_le n) f
 
-/-- One-step $L^2$ norm contraction along powers of `sqrtTransfer ν hβ`. -/
+/-- Single-power $L^2$ norm contraction along powers of `sqrtTransfer ν hβ`. -/
 theorem norm_sqrtTransfer_pow_apply_succ_le {β : ℝ} (hβ : 0 ≤ β) (n : ℕ)
     (f : State N ν) :
     ‖(sqrtTransfer (N := N) ν hβ ^ (n + 1)) f‖ ≤
@@ -467,7 +480,7 @@ theorem norm_sqrtTransfer_pow_apply_succ_le {β : ℝ} (hβ : 0 ≤ β) (n : ℕ
   exact (ContinuousLinearMap.le_opNorm _ _).trans
     (mul_le_of_le_one_left (norm_nonneg _) (norm_sqrtTransfer_le_one ν hβ))
 
-/-- Multi-step $L^2$ norm monotonicity for powers of `sqrtTransfer ν hβ`. -/
+/-- Power $L^2$ norm monotonicity for powers of `sqrtTransfer ν hβ`. -/
 theorem norm_sqrtTransfer_pow_apply_mono {β : ℝ} (hβ : 0 ≤ β) {m n : ℕ} (hmn : m ≤ n)
     (f : State N ν) :
     ‖(sqrtTransfer (N := N) ν hβ ^ n) f‖ ≤
@@ -489,13 +502,13 @@ theorem norm_transfer_pow_apply_le_norm_sqrtTransfer_pow_apply {β : ℝ} (hβ :
   rw [← sqrtTransfer_pow_two_mul]
   exact norm_sqrtTransfer_pow_apply_mono ν hβ (by omega : n ≤ 2 * n) f
 
-/-- One-step $L^2$ norm contraction along powers of `transfer ν hβ`. -/
+/-- Single-power $L^2$ norm contraction along powers of `transfer ν hβ`. -/
 theorem norm_transfer_pow_apply_succ_le {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) (f : State N ν) :
     ‖(transfer (N := N) ν hβ ^ (n + 1)) f‖ ≤ ‖(transfer (N := N) ν hβ ^ n) f‖ := by
   rw [← sqrtTransfer_pow_two_mul, ← sqrtTransfer_pow_two_mul]
   exact norm_sqrtTransfer_pow_apply_mono ν hβ (by omega : 2 * n ≤ 2 * (n + 1)) f
 
-/-- Multi-step $L^2$ norm monotonicity for powers of `transfer ν hβ`. -/
+/-- Power $L^2$ norm monotonicity for powers of `transfer ν hβ`. -/
 theorem norm_transfer_pow_apply_mono {β : ℝ} (hβ : 0 ≤ β) {m n : ℕ} (hmn : m ≤ n)
     (f : State N ν) :
     ‖(transfer (N := N) ν hβ ^ n) f‖ ≤ ‖(transfer (N := N) ν hβ ^ m) f‖ := by
@@ -508,14 +521,15 @@ theorem norm_transfer_pow_apply_le_norm {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) (f
     ‖(transfer (N := N) ν hβ ^ n) f‖ ≤ ‖f‖ := by
   simpa using norm_transfer_pow_apply_mono ν hβ (Nat.zero_le n) f
 
-/-- Cauchy–Schwarz bound `Re ⟪f, T_β^n f⟫ ≤ ‖f‖ · ‖T_β^n f‖` for arbitrary step `n : ℕ`. -/
+/-- Cauchy–Schwarz bound `Re ⟪f, T_β^n f⟫ ≤ ‖f‖ · ‖T_β^n f‖` for the `n`-th power quadratic form of
+the reflection Gram operator. -/
 theorem re_inner_transfer_pow_self_le_norm_mul_norm_transfer_pow {β : ℝ} (hβ : 0 ≤ β)
     (n : ℕ) (f : State N ν) :
     (⟪f, (transfer (N := N) ν hβ ^ n) f⟫_ℂ).re ≤
       ‖f‖ * ‖(transfer (N := N) ν hβ ^ n) f‖ := by
   simpa using re_inner_transfer_pow_add_self_le_norm_mul_norm ν hβ 0 n f
 
-/-- **General even-step log-convexity:** for every `n : ℕ`,
+/-- **General even-power log-convexity of the reflection Gram operator:** for every `n : ℕ`,
 `(Re ⟪f, T_β^n f⟫)² ≤ ‖f‖² · Re ⟪f, T_β^(2n) f⟫`. -/
 theorem re_inner_transfer_pow_self_sq_le_norm_sq_mul_re_inner_transfer_pow_two_mul
     {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) (f : State N ν) :
@@ -538,7 +552,8 @@ theorem transfer_pow_apply_eq_zero_iff_sqrtTransfer_pow_apply_eq_zero
     rw [h, norm_zero] at hle
     exact norm_le_zero_iff.mp hle
 
-/-- Halving step for the transfer kernel: `(T_β^(2n)) f = 0` implies `(T_β^n) f = 0`. -/
+/-- Halving step for the reflection Gram operator kernel: `(T_β^(2n)) f = 0` implies
+`(T_β^n) f = 0`. -/
 theorem transfer_pow_apply_eq_zero_of_two_mul_eq_zero {β : ℝ} (hβ : 0 ≤ β)
     {n : ℕ} {f : State N ν}
     (h : (transfer (N := N) ν hβ ^ (2 * n)) f = 0) :
@@ -547,7 +562,8 @@ theorem transfer_pow_apply_eq_zero_of_two_mul_eq_zero {β : ℝ} (hβ : 0 ≤ β
   rw [re_inner_transfer_pow_two_mul_self_eq_norm_transfer_pow_sq] at hre
   exact norm_eq_zero.mp (sq_eq_zero_iff.mp hre)
 
-/-- Dyadic halving for the transfer kernel: `(T_β^(2^k)) f = 0` implies `T_β f = 0`. -/
+/-- Dyadic halving for the reflection Gram operator kernel: `(T_β^(2^k)) f = 0` implies
+`T_β f = 0`. -/
 theorem transfer_apply_eq_zero_of_two_pow_apply_eq_zero {β : ℝ} (hβ : 0 ≤ β) :
     ∀ (k : ℕ) {f : State N ν},
       (transfer (N := N) ν hβ ^ (2 ^ k)) f = 0 → transfer (N := N) ν hβ f = 0
@@ -558,7 +574,7 @@ theorem transfer_apply_eq_zero_of_two_pow_apply_eq_zero {β : ℝ} (hβ : 0 ≤ 
     have hexp : 2 * 2 ^ k = 2 ^ (k + 1) := by ring
     rwa [hexp]
 
-/-- **Kernel stabilization for positive powers of the $L^2$ Wilson transfer operator:**
+/-- **Kernel stabilization for positive powers of the reflection Gram operator `transfer`:**
 since `transfer ν hβ` is self-adjoint and positive, `(transfer ν hβ ^ (n + 1)) f = 0` iff
 `transfer ν hβ f = 0`. -/
 theorem transfer_pow_succ_apply_eq_zero_iff {β : ℝ} (hβ : 0 ≤ β) (n : ℕ)
@@ -574,7 +590,7 @@ theorem transfer_pow_succ_apply_eq_zero_iff {β : ℝ} (hβ : 0 ≤ β) (n : ℕ
   · intro h
     rw [pow_succ, ContinuousLinearMap.mul_apply, h, map_zero]
 
-/-- **Kernel stabilization for positive powers of the $L^2$ transfer square root:**
+/-- **Kernel stabilization for positive powers of the positive square root `sqrtTransfer`:**
 `(sqrtTransfer ν hβ ^ (n + 1)) f = 0` iff `sqrtTransfer ν hβ f = 0`. -/
 theorem sqrtTransfer_pow_succ_apply_eq_zero_iff {β : ℝ} (hβ : 0 ≤ β) (n : ℕ)
     (f : State N ν) :
@@ -583,24 +599,27 @@ theorem sqrtTransfer_pow_succ_apply_eq_zero_iff {β : ℝ} (hβ : 0 ≤ β) (n :
     transfer_pow_succ_apply_eq_zero_iff,
     transfer_apply_eq_zero_iff_sqrtTransfer_apply_eq_zero]
 
-/-! ## Orthogonal vacuum/fluctuation decomposition, strong-coupling projection, and Rayleigh lower bounds
+/-! ## Orthogonal β = 0 mean/mean-zero projection decomposition and Rayleigh lower bounds
 
-At zero coupling (`β = 0`), the Wilson transfer operator `vacuumProj ν := transfer ν (le_refl 0)` is
-the rank-one orthogonal projection onto the constant unit state `unitState ν`, and its complement
-`fluctuationProj ν := 1 - vacuumProj ν` is the orthogonal projection onto mean-zero fluctuations.
-They satisfy the Pythagorean norm decomposition `‖f‖² = ‖vacuumProj ν f‖² + ‖fluctuationProj ν f‖²`,
-exact multi-step collapse `T_0^(n+1) = vacuumProj ν`, and complete annihilation of fluctuations
-`T_0^(n+1) (fluctuationProj ν f) = 0` for all `n : ℕ`. For general coupling `β ≥ 0`, log-convexity
-propagates any `n`-step Rayleigh lower bound `c * ‖f‖² ≤ Re ⟪f, T_β^n f⟫` (`c ≥ 0`) to the
-doubled-step bound `c² * ‖f‖² ≤ Re ⟪f, T_β^(2n) f⟫`. -/
+The projections `vacuumProj` and `fluctuationProj` (and `fluctuationTransfer` below) are defined
+relative to `β = 0`: `vacuumProj ν := transfer ν (le_refl 0)` is the β = 0 rank-one orthogonal
+projection onto the constant Haar unit state `unitState ν`, and `fluctuationProj ν := 1 - vacuumProj ν`
+is the complementary orthogonal projection onto mean-zero states. At `β > 0`, `transfer ν hβ` is
+not normalized and is not shown to preserve `unitState ν`, so `fluctuationTransfer` is a compression
+to the β = 0 mean-zero subspace rather than a restriction to an invariant subspace. What earlier
+notes called a "projection gap" or "strong-coupling mass gap" at `β = 0` is simply idempotence of
+the β = 0 rank-one projection (`T_0^(n+1) = vacuumProj ν` and `T_0^(n+1) (fluctuationProj ν f) = 0`).
+For general `β ≥ 0`, log-convexity of the reflection Gram operator propagates any `n`-th power
+Rayleigh lower bound `c * ‖f‖² ≤ Re ⟪f, T_β^n f⟫` (`c ≥ 0`) to the doubled-power bound
+`c² * ‖f‖² ≤ Re ⟪f, T_β^(2n) f⟫`. -/
 
-/-- The orthogonal projection onto the constant gauge-invariant vacuum line in `State N ν`, defined
-as the zero-coupling Wilson transfer operator `transfer ν (le_refl 0)`. -/
+/-- The β = 0 rank-one orthogonal projection onto the constant state `unitState ν` in `State N ν`,
+defined relative to `β = 0` as `transfer ν (le_refl 0)`. -/
 def vacuumProj : State N ν →L[ℂ] State N ν :=
   transfer (N := N) ν (le_refl (0 : ℝ))
 
-/-- The complementary orthogonal projection `1 - vacuumProj ν` onto mean-zero fluctuations in
-`State N ν`. -/
+/-- The complementary orthogonal projection `1 - vacuumProj ν` onto states orthogonal to
+`unitState ν` (defined relative to `β = 0`). -/
 def fluctuationProj : State N ν →L[ℂ] State N ν :=
   1 - vacuumProj (N := N) ν
 
@@ -656,23 +675,23 @@ theorem fluctuationProj_adjoint_eq_self :
     (fluctuationProj (N := N) ν).adjoint = fluctuationProj (N := N) ν := by
   rw [← ContinuousLinearMap.star_eq_adjoint, (fluctuationProj_isSelfAdjoint ν).star_eq]
 
-/-- The vacuum projection of any state `f` is orthogonal in $L^2$ to the fluctuation projection of
-any state `g`. -/
+/-- The β = 0 constant-state projection `vacuumProj ν f` is orthogonal in $L^2$ to the mean-zero
+projection `fluctuationProj ν g`. -/
 @[simp] theorem inner_vacuumProj_fluctuationProj (f g : State N ν) :
     ⟪vacuumProj ν f, fluctuationProj ν g⟫_ℂ = 0 := by
   rw [← ContinuousLinearMap.adjoint_inner_right, vacuumProj_adjoint_eq_self,
     ← ContinuousLinearMap.mul_apply, vacuumProj_mul_fluctuationProj,
     ContinuousLinearMap.zero_apply, inner_zero_right]
 
-/-- The fluctuation projection of any state `f` is orthogonal in $L^2$ to the vacuum projection of
-any state `g`. -/
+/-- The mean-zero projection `fluctuationProj ν f` is orthogonal in $L^2$ to the β = 0
+constant-state projection `vacuumProj ν g`. -/
 @[simp] theorem inner_fluctuationProj_vacuumProj (f g : State N ν) :
     ⟪fluctuationProj ν f, vacuumProj ν g⟫_ℂ = 0 := by
   rw [← ContinuousLinearMap.adjoint_inner_right, fluctuationProj_adjoint_eq_self,
     ← ContinuousLinearMap.mul_apply, fluctuationProj_mul_vacuumProj,
     ContinuousLinearMap.zero_apply, inner_zero_right]
 
-/-- **Pythagorean $L^2$ vacuum/fluctuation norm decomposition:**
+/-- **Pythagorean $L^2$ norm decomposition relative to the β = 0 projection:**
 `‖f‖² = ‖vacuumProj ν f‖² + ‖fluctuationProj ν f‖²` for every state `f : State N ν`. -/
 theorem norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq (f : State N ν) :
     ‖f‖ ^ 2 = ‖vacuumProj ν f‖ ^ 2 + ‖fluctuationProj ν f‖ ^ 2 := by
@@ -681,8 +700,8 @@ theorem norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq (f : State N �
     map_zero, mul_zero, add_zero] at h
   exact h
 
-/-- At strong coupling `β = 0`, every positive power `n + 1` of the Wilson transfer operator equals
-the rank-one vacuum projection `vacuumProj ν`. -/
+/-- Idempotence of the β = 0 rank-one projection: every positive power `n + 1` of
+`transfer ν (le_refl 0)` equals `vacuumProj ν`. -/
 @[simp] theorem transfer_zero_pow_succ_eq_vacuumProj :
     ∀ n : ℕ, transfer (N := N) ν (le_refl (0 : ℝ)) ^ (n + 1) = vacuumProj (N := N) ν
   | 0 => pow_one _
@@ -690,15 +709,16 @@ the rank-one vacuum projection `vacuumProj ν`. -/
     rw [pow_succ, transfer_zero_pow_succ_eq_vacuumProj n]
     exact vacuumProj_mul_self ν
 
-/-- At strong coupling `β = 0`, every positive transfer step `n + 1` annihilates the fluctuation
-component `fluctuationProj ν f` (infinite strong-coupling mass gap on the fluctuation subspace). -/
+/-- By idempotence of the β = 0 rank-one projection, every positive power `n + 1` of
+`transfer ν (le_refl 0)` annihilates `fluctuationProj ν f` (formerly described as a "projection gap"
+or "strong-coupling mass gap"). -/
 @[simp] theorem transfer_zero_pow_succ_fluctuationProj (n : ℕ) (f : State N ν) :
     (transfer (N := N) ν (le_refl (0 : ℝ)) ^ (n + 1)) (fluctuationProj ν f) = 0 := by
   rw [transfer_zero_pow_succ_eq_vacuumProj, ← ContinuousLinearMap.mul_apply,
     vacuumProj_mul_fluctuationProj, ContinuousLinearMap.zero_apply]
 
-/-- At strong coupling `β = 0`, the `(n + 1)`-step Euclidean correlation `Re ⟪f, T_0^(n+1) f⟫`
-equals the squared vacuum norm `‖vacuumProj ν f‖²`. -/
+/-- At `β = 0`, the `(n + 1)`-th power quadratic form `Re ⟪f, T_0^(n+1) f⟫` of the reflection Gram
+operator equals `‖vacuumProj ν f‖²` by idempotence of the β = 0 rank-one projection. -/
 @[simp] theorem re_inner_transfer_zero_pow_succ_self_eq_norm_vacuumProj_sq
     (n : ℕ) (f : State N ν) :
     (⟪f, (transfer (N := N) ν (le_refl (0 : ℝ)) ^ (n + 1)) f⟫_ℂ).re =
@@ -708,7 +728,7 @@ equals the squared vacuum norm `‖vacuumProj ν f‖²`. -/
   rw [re_inner_transfer_self_eq_norm_sqrtTransfer_sq, sqrtTransfer_zero_eq_transfer]
   rfl
 
-/-- Cauchy–Schwarz bridge between the half-step square root and full transfer step:
+/-- Cauchy–Schwarz inequality between the positive square root and the reflection Gram operator:
 `‖sqrtTransfer ν hβ f‖² ≤ ‖f‖ · ‖transfer ν hβ f‖`. -/
 theorem norm_sqrtTransfer_sq_le_norm_mul_norm_transfer {β : ℝ} (hβ : 0 ≤ β)
     (f : State N ν) :
@@ -716,7 +736,7 @@ theorem norm_sqrtTransfer_sq_le_norm_mul_norm_transfer {β : ℝ} (hβ : 0 ≤ �
   rw [← re_inner_transfer_self_eq_norm_sqrtTransfer_sq]
   exact re_inner_transfer_self_le_norm_mul_norm_transfer ν hβ f
 
-/-- **Doubled-step Rayleigh lower bound from reflection-positivity log-convexity:**
+/-- **Doubled-power Rayleigh lower bound from log-convexity of the reflection Gram operator:**
 if `0 ≤ c` and `c * ‖f‖² ≤ Re ⟪f, T_β^n f⟫`, then `c² * ‖f‖² ≤ Re ⟪f, T_β^(2n) f⟫`. -/
 theorem sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le {β : ℝ} (hβ : 0 ≤ β)
     (n : ℕ) {c : ℝ} (hc0 : 0 ≤ c) {f : State N ν}
@@ -736,15 +756,17 @@ theorem sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le {β : ℝ} (hβ : 
         _ ≤ ‖f‖ ^ 2 * (⟪f, (transfer (N := N) ν hβ ^ (2 * n)) f⟫_ℂ).re := h2
     exact le_of_mul_le_mul_left h3 hpos
 
-/-! ## Compressed fluctuation-subspace transfer operator and connected variance bounds
+/-! ## Compression of the reflection Gram operator to the β = 0 mean-zero subspace
 
-Expressing `vacuumProj ν` as the rank-one projection onto `unitState ν` identifies the squared
-fluctuation norm `‖fluctuationProj ν f‖²` with the connected $L^2$ variance
-`‖f‖² - ‖⟪unitState ν, f⟫_ℂ‖²`. Compressing `transfer ν hβ` to the fluctuation subspace via
-`fluctuationTransfer ν hβ := fluctuationProj ν * transfer ν hβ * fluctuationProj ν` yields a
-self-adjoint positive contraction on mean-zero states that vanishes identically at strong coupling
-(`β = 0`), annihilates `unitState ν` at all couplings `β ≥ 0`, and bounds multi-step connected
-correlations by the connected variance `‖f‖² - ‖⟪unitState ν, f⟫_ℂ‖²`. -/
+Expressing the β = 0 projection `vacuumProj ν` as the rank-one projection onto `unitState ν`
+identifies `‖fluctuationProj ν f‖²` with the Haar variance `‖f‖² - ‖⟪unitState ν, f⟫_ℂ‖²`. Because
+`vacuumProj` and `fluctuationProj` are defined relative to `β = 0` and `transfer ν hβ` does not
+preserve `unitState ν` at `β > 0`, the operator
+`fluctuationTransfer ν hβ := fluctuationProj ν * transfer ν hβ * fluctuationProj ν` is a compression
+of the reflection Gram operator at `β > 0` (not a restriction to an invariant subspace). It is a
+self-adjoint positive contraction that vanishes at `β = 0` by idempotence of the β = 0 rank-one
+projection, annihilates `unitState ν`, and satisfies
+`Re ⟪fluctuationProj ν f, T_β^n (fluctuationProj ν f)⟫ ≤ ‖f‖² - ‖⟪unitState ν, f⟫_ℂ‖²`. -/
 
 theorem vacuumProj_eq_rankOne :
     vacuumProj (N := N) ν = InnerProductSpace.rankOne ℂ (unitState ν) (unitState ν) :=
@@ -780,8 +802,8 @@ theorem fluctuationProj_eq_self_iff_inner_unitState_eq_zero (f : State N ν) :
   rw [← vacuumProj_eq_zero_iff_inner_unitState_eq_zero, fluctuationProj,
     ContinuousLinearMap.sub_apply, ContinuousLinearMap.one_apply, sub_eq_self]
 
-/-- **Connected $L^2$ variance identity:** the squared norm of the fluctuation component
-`fluctuationProj ν f` equals `‖f‖² - ‖⟪unitState ν, f⟫_ℂ‖²`. -/
+/-- **Haar variance identity relative to `unitState ν`:** the squared norm of the β = 0 mean-zero
+component `fluctuationProj ν f` equals `‖f‖² - ‖⟪unitState ν, f⟫_ℂ‖²`. -/
 theorem norm_fluctuationProj_sq_eq_norm_sq_sub_norm_inner_unitState_sq (f : State N ν) :
     ‖fluctuationProj ν f‖ ^ 2 = ‖f‖ ^ 2 - ‖⟪unitState ν, f⟫_ℂ‖ ^ 2 := by
   have h1 := norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq ν f
@@ -803,8 +825,9 @@ theorem norm_fluctuationProj_le (f : State N ν) :
       sq_nonneg ‖vacuumProj ν f‖]
   exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp h
 
-/-- Compression of the interacting $L^2$ Wilson transfer operator `transfer ν hβ` to the orthogonal
-fluctuation subspace `fluctuationProj ν`. -/
+/-- Compression of the reflection Gram operator `transfer ν hβ` to the β = 0 mean-zero subspace
+`fluctuationProj ν`. Because `vacuumProj` and `fluctuationProj` are defined relative to `β = 0`,
+this is a compression at `β > 0` rather than a restriction to an invariant subspace. -/
 def fluctuationTransfer {β : ℝ} (hβ : 0 ≤ β) : State N ν →L[ℂ] State N ν :=
   fluctuationProj (N := N) ν * transfer (N := N) ν hβ * fluctuationProj (N := N) ν
 
@@ -812,16 +835,16 @@ def fluctuationTransfer {β : ℝ} (hβ : 0 ≤ β) : State N ν →L[ℂ] State
     fluctuationTransfer ν hβ f =
       fluctuationProj ν (transfer ν hβ (fluctuationProj ν f)) := rfl
 
-/-- At strong coupling `β = 0`, the compressed fluctuation transfer operator vanishes
-identically. -/
+/-- At `β = 0`, the compression `fluctuationTransfer` vanishes identically by idempotence of the
+β = 0 rank-one projection. -/
 @[simp] theorem fluctuationTransfer_zero :
     fluctuationTransfer (N := N) ν (le_refl (0 : ℝ)) = 0 := by
   unfold fluctuationTransfer
   change fluctuationProj ν * vacuumProj ν * fluctuationProj ν = 0
   rw [fluctuationProj_mul_vacuumProj, zero_mul]
 
-/-- The compressed fluctuation transfer operator annihilates the constant vacuum `unitState ν` at
-every coupling `β ≥ 0`. -/
+/-- The compression `fluctuationTransfer` annihilates the constant state `unitState ν` (which lies
+in the kernel of the β = 0 projection `fluctuationProj ν`). -/
 @[simp] theorem fluctuationTransfer_unitState {β : ℝ} (hβ : 0 ≤ β) :
     fluctuationTransfer (N := N) ν hβ (unitState ν) = 0 := by
   simp [fluctuationTransfer_apply]
@@ -871,9 +894,10 @@ theorem re_inner_fluctuationTransfer_self_le_norm_fluctuationProj_sq {β : ℝ} 
   rw [inner_fluctuationTransfer_eq_inner_transfer_fluctuationProj]
   exact re_inner_transfer_self_le_norm_sq ν hβ (fluctuationProj ν f)
 
-/-- **Multi-step connected correlation bound by connected variance:** for every step `n : ℕ` and
-coupling `β ≥ 0`,
-`Re ⟪fluctuationProj ν f, T_β^n (fluctuationProj ν f)⟫ ≤ ‖f‖² - ‖⟪unitState ν, f⟫_ℂ‖²`. -/
+/-- **Power quadratic-form bound on the β = 0 mean-zero projection:** for every power `n : ℕ` and
+coupling `β ≥ 0`, the `n`-th power quadratic form
+`Re ⟪fluctuationProj ν f, T_β^n (fluctuationProj ν f)⟫` of the reflection Gram operator is bounded
+by `‖f‖² - ‖⟪unitState ν, f⟫_ℂ‖²`. -/
 theorem re_inner_transfer_pow_fluctuationProj_le_sub_norm_inner_unitState_sq
     {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) (f : State N ν) :
     (⟪fluctuationProj ν f, (transfer (N := N) ν hβ ^ n) (fluctuationProj ν f)⟫_ℂ).re ≤
@@ -881,18 +905,19 @@ theorem re_inner_transfer_pow_fluctuationProj_le_sub_norm_inner_unitState_sq
   rw [← norm_fluctuationProj_sq_eq_norm_sq_sub_norm_inner_unitState_sq]
   exact re_inner_transfer_pow_self_le_norm_sq ν hβ n (fluctuationProj ν f)
 
-/-- The compressed fluctuation transfer operator is nonnegative in the Loewner order. -/
+/-- The compression `fluctuationTransfer` of the reflection Gram operator is nonnegative in the
+Loewner order. -/
 theorem fluctuationTransfer_nonneg {β : ℝ} (hβ : 0 ≤ β) :
     0 ≤ fluctuationTransfer (N := N) ν hβ := by
   rw [fluctuationTransfer_eq_adjoint_mul, ← ContinuousLinearMap.star_eq_adjoint]
   exact star_mul_self_nonneg (sqrtTransfer ν hβ * fluctuationProj ν)
 
-/-- The compressed fluctuation transfer operator is a positive bounded operator on $L^2$. -/
+/-- The compression `fluctuationTransfer` is a positive bounded operator on $L^2$. -/
 theorem fluctuationTransfer_isPositive {β : ℝ} (hβ : 0 ≤ β) :
     (fluctuationTransfer (N := N) ν hβ).IsPositive :=
   (ContinuousLinearMap.nonneg_iff_isPositive _).mp (fluctuationTransfer_nonneg ν hβ)
 
-/-- The compressed fluctuation transfer operator is self-adjoint. -/
+/-- The compression `fluctuationTransfer` is self-adjoint. -/
 theorem fluctuationTransfer_isSelfAdjoint {β : ℝ} (hβ : 0 ≤ β) :
     IsSelfAdjoint (fluctuationTransfer (N := N) ν hβ) :=
   (fluctuationTransfer_nonneg ν hβ).isSelfAdjoint
@@ -979,14 +1004,14 @@ theorem norm_fluctuationTransfer_apply_le_norm {β : ℝ} (hβ : 0 ≤ β)
   (norm_fluctuationTransfer_apply_le_norm_fluctuationProj ν hβ f).trans
     (norm_fluctuationProj_le ν f)
 
-/-- The compressed fluctuation transfer operator is an $L^2$ contraction (`‖fluctuationTransfer‖ ≤ 1`). -/
+/-- The compression `fluctuationTransfer` is an $L^2$ contraction (`‖fluctuationTransfer‖ ≤ 1`). -/
 theorem norm_fluctuationTransfer_le_one {β : ℝ} (hβ : 0 ≤ β) :
     ‖fluctuationTransfer (N := N) ν hβ‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun f => by
     simpa only [one_mul] using norm_fluctuationTransfer_apply_le_norm ν hβ f)
 
-/-- **Exact nullspace preservation under fluctuation projection:** `fluctuationTransfer ν hβ f = 0`
-if and only if `sqrtTransfer ν hβ (fluctuationProj ν f) = 0`. -/
+/-- **Nullspace characterization of the compression `fluctuationTransfer`:**
+`fluctuationTransfer ν hβ f = 0` if and only if `sqrtTransfer ν hβ (fluctuationProj ν f) = 0`. -/
 theorem fluctuationTransfer_apply_eq_zero_iff_sqrtTransfer_fluctuationProj_eq_zero
     {β : ℝ} (hβ : 0 ≤ β) (f : State N ν) :
     fluctuationTransfer ν hβ f = 0 ↔
@@ -1001,9 +1026,11 @@ theorem fluctuationTransfer_apply_eq_zero_iff_sqrtTransfer_fluctuationProj_eq_ze
       (transfer_apply_eq_zero_iff_sqrtTransfer_apply_eq_zero ν hβ _).mpr hsqrt
     rw [fluctuationTransfer_apply, htr, map_zero]
 
-/-- **Exact nullspace equivalence with `transfer` on the fluctuation subspace:** projecting
-`transfer ν hβ (fluctuationProj ν f)` onto the fluctuation subspace never annihilates a non-zero
-image vector (`fluctuationTransfer ν hβ f = 0 ↔ transfer ν hβ (fluctuationProj ν f) = 0`). -/
+/-- **Nullspace equivalence of `fluctuationTransfer` with `transfer` on `fluctuationProj`:**
+compressing `transfer ν hβ (fluctuationProj ν f)` by `fluctuationProj ν` has the same kernel as
+`transfer ν hβ` on `fluctuationProj ν f` (`fluctuationTransfer ν hβ f = 0 ↔ transfer ν hβ (fluctuationProj ν f) = 0`).
+Note that `fluctuationTransfer` is a compression at `β > 0`, so `(fluctuationTransfer ν hβ)^n` is
+not `fluctuationProj ν * (transfer ν hβ)^n * fluctuationProj ν`. -/
 theorem fluctuationTransfer_apply_eq_zero_iff_transfer_fluctuationProj_eq_zero
     {β : ℝ} (hβ : 0 ≤ β) (f : State N ν) :
     fluctuationTransfer ν hβ f = 0 ↔
