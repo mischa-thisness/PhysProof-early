@@ -1,0 +1,17 @@
+{
+  "audit_utc": "2026-10-17T22:32:26.792280+00:00",
+  "result": "Conceptual PASS, compiler/final source binding pending",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean": "b44326a3732a108465bf39997340a065e134eb164db9c1a08f6f6f61715ceff0",
+    "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean": "4a9c96469c83ae6e9f27e10290f9a1509d7c3a54277a34b5c8ef93a439ee8655"
+  },
+  "findings": [
+    "Read complete draft bridge; length32 has clock mass at least31/128 and conservative conditional error at most17/248 for all starts/delays/outcomes.",
+    "Two full periods recover predecessor raw joint probability.",
+    "Short window [0,pi/4], delay0, has raw HV=3/16+1/(2pi), clock H=1/4+1/(2pi), clock V=1/4-1/(2pi)>0. Conditional HV=(3pi+8)/(4pi+8)>3/4.",
+    "No substantive issue. All-four strictly positive outcome control is optional; current both-clock positivity already excludes null conditioning.",
+    "Uniform continuous window and dimensionless phase remain explicit supplied model assumptions; existing empirical/source mismatch limits unchanged."
+  ],
+  "no_builds": true,
+  "no_source_writes": true
+}
