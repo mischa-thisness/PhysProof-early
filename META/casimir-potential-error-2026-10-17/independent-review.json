@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-10-17T22:06:32.495947+00:00",
+  "stage": "final conceptual review after parser API and whitespace repairs",
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalPotentialError.lean": "238218abe292031c31b127d39c30753400fa7ddce9c2c5f3087bd0df725bbd0e",
+    "PhysProof/Validation/CondensedMatter/CasimirPotentialBridge.lean": "ef91b3ad8680c19cb08b75e02c8787a8f6d810093bf28ae7974af0e1704839f5"
+  },
+  "result": "PASS",
+  "findings": [
+    "Full separation slab covers every intermediate torque excursion; no trajectory confinement is assumed for static error estimate.",
+    "Orientation-safe integral norm estimate produces cubic absolute potential error on either sign of displacement.",
+    "Initial energy upper and endpoint lower estimates derive actual barriers, then reuse dynamical conservation and IVT.",
+    "Positive-gap nonzero-velocity polynomial example instantiates full criterion; sharpness holds for both signs.",
+    "Stronger curvature keeps tangent stiffness positive but violates actual endpoint barrier; explicit local moving solution witnesses non-vacuity.",
+    "Full diff from initially reviewed sources changes only absolute-value lexer spacing and root namespace resolution of integral_id/integral_pow; no theorem statement or assumption weakening."
+  ],
+  "limits": [
+    "Normal full-root build remains a separate receipt; targeted build03 passed 3345 jobs on these final bytes.",
+    "Global C2 regularity inherited and explicit; not a positive-gap extension for singular inverse powers.",
+    "Failed sufficient criterion does not prove escape; neither local existence nor confinement extends lifetime or establishes period.",
+    "All example constants synthetic, not measured calibration."
+  ]
+}
