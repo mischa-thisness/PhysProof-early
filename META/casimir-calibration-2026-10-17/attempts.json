@@ -1,0 +1,30 @@
+[
+  {
+    "attempt": "build-01",
+    "outcome_or_correction": "Parser rejected adjacent absolute-value/multiplication tokens; product nonnegativity premise mismatched."
+  },
+  {
+    "attempt": "build-02",
+    "outcome_or_correction": "Triangle-inequality lemma name and explicit tolerance nonnegativity needed."
+  },
+  {
+    "attempt": "build-03",
+    "outcome_or_correction": "Theory passed; bridge gradient name conflicted with imported mathematical gradient."
+  },
+  {
+    "attempt": "build-04",
+    "outcome_or_correction": "Targeted theory and bridge passed; one whitespace warning."
+  },
+  {
+    "attempt": "build-05",
+    "outcome_or_correction": "Targeted pass after whitespace correction."
+  },
+  {
+    "attempt": "build-full-06",
+    "outcome_or_correction": "Targeted-only pass: run-build.py called without --full despite the attempt label. Command receipt records actual targets. This is not full-build evidence."
+  },
+  {
+    "attempt": "build-full-07",
+    "outcome_or_correction": "Final invocation explicitly includes PhysProof and both new modules; use final receipt."
+  }
+]
