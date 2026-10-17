@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-10-17T17:03:44.572935+00:00",
+  "investigation_id": "theophyseval-gpt6-lean-2026-10-17",
+  "author": {
+    "model": "GPT-6-Astra",
+    "harness": "Codex",
+    "role": "Lean proof worker",
+    "identity_evidence": "Parent task current-turn model context confirms GPT-6-Astra; inherited model."
+  },
+  "base_commit": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "verified_source_commit": "364407774e2064677abe243ed54a2f669faf33ff",
+  "branch": "codex/theophyseval-gpt6-lean-2026-10-17",
+  "owned_scopes": [
+    "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+    "META/theophyseval-gpt6-lean-2026-10-17"
+  ],
+  "source": {
+    "path": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+    "sha256": "f40e01ebfc8f2e3c65a3c70d1c800bd1f12989952546fd41a14a6459df097aec",
+    "git_blob": "c96c15c9b4364189d4df9fc03e8fbf72d5258d9b",
+    "unchanged_from_verified_source_commit": true
+  },
+  "public_paper": {
+    "url": "https://arxiv.org/pdf/2610.16733",
+    "sha256": "720423de39bcab14b31fc3a746ba0215c6ae6feaf9dda8708584560ad55995cb",
+    "sections_used": [
+      "Appendix A.3.a",
+      "Appendix A.11.a"
+    ],
+    "access": "Public problem statements only; no official answers or graders read."
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "build": {
+    "command": "PHYSPROOF_AGENT=\"Codex GPT-6-Astra Lean worker\" PHYSPROOF_INVESTIGATION_ID=theophyseval-gpt6-lean-2026-10-17 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Validation.TheoPhysEvalGPT6Test",
+    "exit_code": 0,
+    "jobs": 3290,
+    "fresh_guarded_elaboration_log": "META/theophyseval-gpt6-lean-2026-10-17/guard-build.log",
+    "committed_source_incremental_check_log": "META/theophyseval-gpt6-lean-2026-10-17/committed-source-build.log",
+    "cache": "Private writable copy-on-write .lake from canonical cache; root is not a symlink. Lake post-commit Replayed is cached diagnostic replay, not an independent kernel replay."
+  },
+  "proof_closure": {
+    "theorem_count": 30,
+    "assert_no_sorry": 30,
+    "assert_pure_kernel": 30,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "new_sorry": 0,
+    "new_axiom": 0,
+    "native_decide": 0
+  },
+  "principal_results": {
+    "A3a": "Finite-particle B1 component dynamics plus nonzero norm on [0,2], alpha(0)=3/4 and alpha derivative at 0=1/4 imply alpha(2)=7/19. Coupled-ODE uniqueness proved.",
+    "A11a": "Declared discrete curvature domain excludes numeric k=3,ktilde=2. Under real-coefficient scalar equations the large quadratic root gives positive squared radii; the other root gives negative ellSq."
+  },
+  "limits": [
+    "No official held-out benchmark score.",
+    "No independent lean4checker replay or clean dependency rebuild.",
+    "No root import or canonical-registry changes: integration owner must add import and run combined full build.",
+    "A11a equations are an explicit algebraic model, not a derivation from an Einstein-matter action.",
+    "Physical particle-flow existence is not proved; the theorem concerns any such finite three-dimensional flow with the stated hypotheses.",
+    "The positive-mass one-particle initial witness certifies nondegenerate initial data, not a whole flow."
+  ],
+  "log_sha256": {
+    "guard-build.log": "122858f10bebe46b66be09e7e90170b96574e07e4dbaf40cccd9b6dbed7578e4",
+    "committed-source-build.log": "7bb14c8227b7b91300a205e2637ad58434fa8966b45ce0ca716e20bacea45e8b"
+  }
+}
