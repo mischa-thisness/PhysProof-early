@@ -1,0 +1,109 @@
+{
+  "task": "casimir-finite-motion-2026-10-17",
+  "recorded_at": "2026-10-17T20:01:04.281855+00:00",
+  "attempts": [
+    {
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.CondensedMatter.TorsionalFiniteMotion",
+        "PhysProof.Validation.CondensedMatter.CasimirFiniteMotionBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean": "6a673cd6e1ccaafed92db7d4419bedd78cafe0a1c46891eddaadf10de52e36c1",
+        "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean": "87abf7ddb3c0bf16027de06feaa3552a622212405e01e4926cdcfc4d6a028620"
+      },
+      "source_frozen": true,
+      "time": "2026-10-17T19:36:48.353914+00:00",
+      "attempt": "build-01",
+      "log": "build-01.log",
+      "exit": 1,
+      "log_sha256": "6462db002322322d7150f14085c14eb86ad524075a3a670bfcdee2999bb36af1",
+      "interpretation": "Failed derivWithin/ordinary-derivative simplification and token spacing; unchanged mathematical statements.",
+      "jobs": null
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.CondensedMatter.TorsionalFiniteMotion",
+        "PhysProof.Validation.CondensedMatter.CasimirFiniteMotionBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean": "9e4c46eaab89059ed53d517838ecb4320fe40e7e4f1b444a96018b6c5abe3ff3",
+        "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean": "6af976a44c10870d95411f3da749a284632c0a006470f7f2df63d9c4f235ceb5"
+      },
+      "source_frozen": true,
+      "time": "2026-10-17T19:47:02.263539+00:00",
+      "attempt": "build-02",
+      "log": "build-02.log",
+      "exit": 0,
+      "log_sha256": "705a4602537cabf3a9292e1fa96b9259fd0fee878de74db0c08949ec757223e6",
+      "interpretation": "PASS with local style warnings. Preserved warning log and candidate bytes.",
+      "jobs": 3320
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.CondensedMatter.TorsionalFiniteMotion",
+        "PhysProof.Validation.CondensedMatter.CasimirFiniteMotionBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+        "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean": "a86c07b931f1494482a293aab435ff0d2834b16f259f9d31f9ee075bc86607bd"
+      },
+      "source_frozen": true,
+      "time": "2026-10-17T19:56:14.393939+00:00",
+      "attempt": "build-03",
+      "log": "build-03.log",
+      "exit": 0,
+      "log_sha256": "b8e431536e5ffc09bd7e7845212b6ca740483ed9d993063972b2094b8d528d3c",
+      "interpretation": "Final targeted PASS after warning-only cleanup; zero new-module warnings.",
+      "jobs": 3320
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "--no-build",
+        "PhysProof",
+        "PhysProof.Physics.CondensedMatter.TorsionalFiniteMotion",
+        "PhysProof.Validation.CondensedMatter.CasimirFiniteMotionBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+        "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean": "a86c07b931f1494482a293aab435ff0d2834b16f259f9d31f9ee075bc86607bd"
+      },
+      "source_frozen": true,
+      "time": "2026-10-17T19:57:07.058821+00:00",
+      "attempt": "preflight-04",
+      "log": "preflight-04.log",
+      "exit": 0,
+      "log_sha256": "7d81bcf069f70e5f874333fba7bbdaa463cfb67ff2d5cf9e917d93011ec3d29b",
+      "interpretation": "Separate no-build full-root preflight: all targets up-to-date. Not used as the full-build receipt.",
+      "jobs": 9082
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof",
+        "PhysProof.Physics.CondensedMatter.TorsionalFiniteMotion",
+        "PhysProof.Validation.CondensedMatter.CasimirFiniteMotionBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+        "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean": "a86c07b931f1494482a293aab435ff0d2834b16f259f9d31f9ee075bc86607bd"
+      },
+      "source_frozen": true,
+      "time": "2026-10-17T19:57:32.111866+00:00",
+      "attempt": "build-full-05",
+      "log": "build-full-05.log",
+      "exit": 0,
+      "log_sha256": "56d0f0b80d8fb1e42688c0171aa7c01f00bdf71aaf9cbfa683486cd284d381d0",
+      "interpretation": "Final normal wrapper full-root plus both explicit new targets PASS; no source edits after freeze.",
+      "jobs": 9082
+    }
+  ]
+}

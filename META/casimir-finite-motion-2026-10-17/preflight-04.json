@@ -1,0 +1,20 @@
+{
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "--no-build",
+    "PhysProof",
+    "PhysProof.Physics.CondensedMatter.TorsionalFiniteMotion",
+    "PhysProof.Validation.CondensedMatter.CasimirFiniteMotionBridge"
+  ],
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+    "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean": "a86c07b931f1494482a293aab435ff0d2834b16f259f9d31f9ee075bc86607bd"
+  },
+  "source_frozen": true,
+  "time": "2026-10-17T19:57:07.058821+00:00",
+  "attempt": "preflight-04",
+  "log": "preflight-04.log",
+  "exit": 0,
+  "log_sha256": "7d81bcf069f70e5f874333fba7bbdaa463cfb67ff2d5cf9e917d93011ec3d29b"
+}
