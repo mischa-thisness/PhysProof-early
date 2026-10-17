@@ -1,0 +1,14 @@
+{
+  "task": "claude-lp-separable-stage2-2026-10-16",
+  "author": "Claude Fable worker loop",
+  "kind": "full-build-receipt",
+  "worktree": "/home/mischa/projects/PhysProof/.worktrees/claude-lp-separable-stage2",
+  "source_head": "7633454ce61d819bc41f45310e04c0c47307e5ae",
+  "receipt_head_note": "source_head is the commit whose tree was built; later commits on this branch (if any) are documentation-only polish and are named in the commit log",
+  "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 nice -n 10 bash scripts/lake-build.sh",
+  "exit": 0,
+  "jobs": 9073,
+  "log": {"path": "META/claude-lp-separable-stage2-2026-10-16/full-build.log.gz", "sha256": "6810049b844059637ac6ad1d91520410dee2c704a8e3efefa60e3be77b59a290"},
+  "limits": "Full wrapper build of the whole library in this worktree at source_head; upstream modules replay from the reflinked cache. It is a local build receipt, not a kernel replay (envcheck) and not an integration receipt.",
+  "recorded_at": "2026-10-17T05:11:43Z"
+}
