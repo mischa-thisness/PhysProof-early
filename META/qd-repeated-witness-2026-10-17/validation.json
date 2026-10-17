@@ -1,0 +1,66 @@
+{
+  "task": "qd-repeated-witness-2026-10-17",
+  "base": "69cb9b0055949cbc57e5e49e806dafa6996071e1",
+  "dependency": "qd-density-witness-2026-10-17",
+  "recorded_at": "2026-10-17T21:37:43.816073+00:00",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean": "3924fa410062eb93abc82f306eb659925278cc36862a9f61dccafcd3e09d6b38",
+    "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean": "a91d8788cb45b2fdc519ad240ea1c229f0b1f1bde1445a036dce34805fb3bc0f"
+  },
+  "source_frozen": true,
+  "targeted_build": {
+    "attempt": "target03",
+    "exit": 0,
+    "jobs": 8358,
+    "source_sha256": {
+      "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean": "3924fa410062eb93abc82f306eb659925278cc36862a9f61dccafcd3e09d6b38",
+      "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean": "1617f82716422d10e757a329863d828cde003a6f565d5def910b5481530f173c"
+    },
+    "new_module_warnings": 3,
+    "final_delta": "Two whitespace-only bridge lines; final normal full rebuild below."
+  },
+  "preflight": null,
+  "full_build": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof",
+      "PhysProof.Physics.Quantum.RepeatedMeasurementWitness",
+      "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge"
+    ],
+    "source_sha256": {
+      "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean": "3924fa410062eb93abc82f306eb659925278cc36862a9f61dccafcd3e09d6b38",
+      "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean": "a91d8788cb45b2fdc519ad240ea1c229f0b1f1bde1445a036dce34805fb3bc0f"
+    },
+    "source_frozen": true,
+    "time": "2026-10-17T21:35:15.563999+00:00",
+    "attempt": "full04",
+    "log": "full04.log",
+    "exit": 0,
+    "log_sha256": "6c1bb85bc9178c5ef9eb71bb9b90380c040455ffe03d9235f67d650aabbc7201",
+    "jobs": 9089,
+    "root_linter_errors": 0,
+    "root_linter_declarations": 21861,
+    "root_linter_automatic_declarations": 22245,
+    "root_linters": 6,
+    "new_module_warnings": 0
+  },
+  "strict_pure_kernel_guards": 25,
+  "no_new_sorry_tokens": true,
+  "scoped_source_audits": "PASS: scoped-audits.json",
+  "preservation": {
+    "named_files": 9,
+    "all_old_tracked_files_unchanged": true
+  },
+  "independent_review": {
+    "status": "PASS",
+    "receipt": "review.json"
+  },
+  "source_tools": {
+    "scholarly_suites": 6,
+    "reference_checks": 20,
+    "offline_audit_report": "untitled-audit-output.json",
+    "original_report_restored": true
+  },
+  "evidence_grade": "Local incremental wrapper compilation and strict axiom closure; not clean replay, hosted CI, integration, publication or calibration."
+}

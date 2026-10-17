@@ -1,0 +1,183 @@
+/- @dashboard
+id: qd_repeated_witness_bridge
+label: Fixed finite-data target-witness certification
+domain: quantum_info
+phase: 3
+difficulty: medium
+blocks:
+blockedBy: repeated_measurement_witness, qd_density_witness_bridge
+desc: Derives a calibrated false-positive bound for a fixed all-success test from the actual target POVM and represented-mixture ceiling.
+relevance: Separates a hypothetical repeated binary test from reconstructed tomography fidelity and its reported uncertainty.
+ref: Chen et al. (2019), branching state B and tomography; repeated-test extension derived here
+url: https://arxiv.org/html/1808.07388v2
+-/
+/- PLAIN
+Fix the target and the number of independent copies before observing outcomes.
+Requiring forty yes outcomes has a false-positive bound below five percent in
+the stated calibration model. Passing is possible even for a separable control;
+the result is a testing guarantee, not a certain conclusion about one sample.
+confidence: 100
+breaks: The actual experiment uses tomography; this hypothetical binary procedure does not certify its existing data.
+-/
+import PhysProof.Physics.Quantum.RepeatedMeasurementWitness
+import PhysProof.Validation.QuantumInfo.QDDensityWitnessBridge
+
+/-!
+The original target, values, uncertainties and finite-mixture notion are unchanged.
+The 40-copy rule and 0.01 absolute probability tolerance below are synthetic
+protocol parameters, not the paper's trial count or reported error bar.
+The target projector may be a global measurement: local implementation is not
+proved. The null is finite represented mixtures across physical bipartitions.
+The sampling law requires independently and identically prepared copies.
+-/
+set_option linter.style.longLine false
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+open scoped BigOperators
+noncomputable section
+namespace PhysProof.Validation.QDRepeatedWitnessBridge
+open FiniteEnsembleWitness RepeatedMeasurementWitness GHZBipartitionMap
+open QDBranchingBBridge QDBiseparableBridge QDDensityWitnessBridge
+
+/-- A calibrated actual binary POVM, with a mathematically derived null bound. -/
+theorem represented_false_positive (ρ : MState (Fin 6 → Bool))
+    (hρ : RepresentedBiseparable ρ) (Λ : POVM Bool (Fin 6 → Bool))
+    (delta : ℝ) (hcal : |(Λ.measure ρ true : ℝ) - acceptance targetB targetB_norm ρ| ≤ delta)
+    (n : ℕ) : allSuccess (Λ.measure ρ) n ≤ (cutCeiling+delta)^n :=
+  calibrated_bound _ n _ cutCeiling delta (represented_acceptance_bound ρ hρ) hcal
+
+theorem ceiling_lt_91 : cutCeiling < (91/100 : ℝ) := by
+  have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+  have hn := Real.sqrt_nonneg (5 : ℝ)
+  unfold cutCeiling
+  nlinarith
+
+/-- Positive trial count and a useful radius are explicit in this populated protocol. -/
+theorem forty_trial_false_positive (ρ : MState (Fin 6 → Bool))
+    (hρ : RepresentedBiseparable ρ) (Λ : POVM Bool (Fin 6 → Bool))
+    (hcal : |(Λ.measure ρ true : ℝ) - acceptance targetB targetB_norm ρ| ≤ 1 / 100) :
+    allSuccess (Λ.measure ρ) 40 < (1/20 : ℝ) := by
+  have hb := represented_false_positive ρ hρ Λ (1/100) hcal 40
+  have hc : cutCeiling + (1/100 : ℝ) ≤ 23/25 := by linarith [ceiling_lt_91]
+  have hp := pow_le_pow_left₀ (show 0 ≤ cutCeiling+(1/100 : ℝ) by
+    linarith [cutCeiling_pos]) hc 40
+  have hr : (23/25 : ℝ)^40 < 1/20 := by norm_num
+  linarith
+
+/-- The actual normalized target density has detection probability one. -/
+theorem ideal_allSuccess (n : ℕ) :
+    allSuccess ((targetPOVM targetB targetB_norm).measure (density targetB targetB_norm)) n = 1 := by
+  rw [allSuccess_eq]
+  change (acceptance targetB targetB_norm (density targetB targetB_norm))^n = 1
+  rw [acceptance_pure, ideal_target_above_cut_ceiling.1, one_pow]
+
+def boundaryEnsemble : CutEnsemble 6 1 where
+  cut _ := ⟨photon5Cut, photon5Cut_nontrivial⟩
+  weight _ := 1
+  left _ := productLeft
+  right _ := productRight 0
+  nonneg _ := by norm_num
+  normalized := by simp
+  left_unit _ := productLeft_norm
+  right_unit _ := productRight_norm 0
+
+def boundaryDensity := boundaryEnsemble.toDensity
+
+theorem boundary_represented : RepresentedBiseparable boundaryDensity :=
+  ⟨1, boundaryEnsemble, rfl⟩
+
+theorem boundary_acceptance : acceptance targetB targetB_norm boundaryDensity = cutCeiling := by
+  rw [boundaryDensity, CutEnsemble.acceptance]
+  simpa [GHZFidelityWitness.ensembleFidelity, boundaryEnsemble, CutEnsemble.vector,
+    productState] using attaining_product_fidelity
+
+/-- The null bound is attained with positive probability: a pass is not a logical proof. -/
+theorem boundary_allSuccess (n : ℕ) :
+    allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) n = cutCeiling^n ∧
+    0 < allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) n := by
+  have he : allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) n =
+      cutCeiling^n := by rw [allSuccess_eq]; change (acceptance _ _ _)^n = _; rw [boundary_acceptance]
+  exact ⟨he, he.symm ▸ pow_pos cutCeiling_pos n⟩
+
+/-- An explicit nondegenerate mixed preparation; it is not identified with laboratory data. -/
+def highPowerDensity : MState (Fin 6 → Bool) :=
+  mixture (fun j : Fin 2 => if j=0 then 99/100 else 1/100)
+    (fun j => if j=0 then density targetB targetB_norm else density flippedTarget flippedTarget_norm)
+    (by intro j; dsimp; split_ifs <;> norm_num) (by norm_num [Fin.sum_univ_two])
+
+theorem highPower_acceptance : acceptance targetB targetB_norm highPowerDensity = 99/100 := by
+  rw [highPowerDensity, acceptance_mixture]
+  have hi : acceptance targetB targetB_norm (density targetB targetB_norm) = 1 := by
+    rw [acceptance_pure, ideal_target_above_cut_ceiling.1]
+  simp [Fin.sum_univ_two, hi, flipped_target_zero_acceptance]
+
+theorem nondegenerate_sample :
+    0 < allSuccess ((targetPOVM targetB targetB_norm).measure highPowerDensity) 40 ∧
+    allSuccess ((targetPOVM targetB targetB_norm).measure highPowerDensity) 40 = (99/100 : ℝ)^40 ∧
+    (99/100 : ℝ)^40 < 1 := by
+  have he : allSuccess ((targetPOVM targetB targetB_norm).measure highPowerDensity) 40 =
+      (99/100 : ℝ)^40 := by
+    rw [allSuccess_eq]; change (acceptance _ _ _)^40 = _; rw [highPower_acceptance]
+  rw [he]
+  norm_num
+
+theorem calibration_failure :
+    allSuccess (alwaysYes.measure boundaryDensity) 40 = 1 ∧
+    ¬ |(alwaysYes.measure boundaryDensity true : ℝ)-
+      acceptance targetB targetB_norm boundaryDensity| ≤ (1/100 : ℝ) := by
+  rw [allSuccess_eq, alwaysYes_probability, one_pow, boundary_acceptance]
+  constructor
+  · rfl
+  · have h := ceiling_lt_91
+    rw [abs_of_pos (by linarith : 0 < (1 : ℝ)-cutCeiling)]
+    linarith
+
+theorem boundary_correlation_control :
+    allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 2 <
+      eventMass (copiedLaw ((targetPOVM targetB targetB_norm).measure boundaryDensity) 1)
+        (fun s => s = constantSample 2 true) := by
+  apply copied_two_exceeds_independent
+  · change 0 < acceptance _ _ _; rw [boundary_acceptance]; exact cutCeiling_pos
+  · change acceptance _ _ _ < 1; rw [boundary_acceptance]; exact ideal_target_above_cut_ceiling.2
+
+/-- Repeating the testing opportunity changes the null error; the fixed plan matters. -/
+theorem boundary_two_chances :
+    allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40 <
+      eventMass
+        ((trials ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40).prod
+          (trials ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40))
+        (fun s => s.1 = constantSample 40 true ∨ s.2 = constantSample 40 true) := by
+  apply two_chances_increase
+  · exact (boundary_allSuccess 40).2
+  · rw [(boundary_allSuccess 40).1]
+    exact pow_lt_one₀ cutCeiling_pos.le ideal_target_above_cut_ceiling.2 (by decide)
+
+/-- A nonrepresented state can have zero power for this fixed target test. -/
+theorem nonrepresented_zero_power (n : ℕ) :
+    ¬ RepresentedBiseparable (density flippedTarget flippedTarget_norm) ∧
+    allSuccess ((targetPOVM targetB targetB_norm).measure
+      (density flippedTarget flippedTarget_norm)) (n+1) = 0 := by
+  refine ⟨flipped_density_not_represented, ?_⟩
+  rw [allSuccess_eq]
+  change (acceptance targetB targetB_norm (density flippedTarget flippedTarget_norm))^(n+1) = 0
+  rw [flipped_target_zero_acceptance, zero_pow (Nat.succ_ne_zero n)]
+
+example : allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 0 = 1 := by
+  rw [allSuccess_eq, pow_zero]
+
+#check represented_false_positive
+#check forty_trial_false_positive
+assert_pure_kernel represented_false_positive
+assert_pure_kernel ceiling_lt_91
+assert_pure_kernel forty_trial_false_positive
+assert_pure_kernel ideal_allSuccess
+assert_pure_kernel boundary_represented
+assert_pure_kernel boundary_acceptance
+assert_pure_kernel boundary_allSuccess
+assert_pure_kernel highPower_acceptance
+assert_pure_kernel nondegenerate_sample
+assert_pure_kernel calibration_failure
+assert_pure_kernel boundary_correlation_control
+assert_pure_kernel boundary_two_chances
+assert_pure_kernel nonrepresented_zero_power
+end PhysProof.Validation.QDRepeatedWitnessBridge

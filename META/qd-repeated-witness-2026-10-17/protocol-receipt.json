@@ -1,0 +1,83 @@
+{
+  "audit": "qd-repeated-protocol-audit-2026-10-17",
+  "created_utc": "2026-10-17T21:32:24.085928+00:00",
+  "auditor": "Codex dashboard_refresh_audit worker",
+  "worktree": "/home/mischa/.codex/worktrees/qd-density-witness/PhysProof",
+  "head": "69cb9b0055949cbc57e5e49e806dafa6996071e1",
+  "status_porcelain": "",
+  "mode": "Read-only source and protocol audit; only this private Git-administration directory written. No claims, builds, source edits, lifecycle, emissions, or integration.",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean": "3b41110f50ffb13eefdf328659a58fffece82115a3906193e974a79bde5ee987",
+    "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean": "a9ff8d53cbbe7e170828eb76c2685bc32f179e7d17aaf19523fc332388d5d3c7",
+    "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean": "bb0ee9a23c497cae5c83475d368e9f195b9e3ed80b059a879e49f90a2b3fd697",
+    "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "7c80622569fd9d3292e2777b626af959ab64c1485721349991277261531be69d",
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean": "b37c371d1e6cc03a738eda0f3b30881e3eed6a5a71870e29900770de0daa500d",
+    "META/qd-density-witness-2026-10-17/primary-source-receipt.json": "713a73c6b494034e723890b911c9e94b5f6e70d5d7f03747e4362a833d9abd6d",
+    "META/ghz-fidelity-witness-2026-10-17/chen-lookup.json": "a5d02c6a6021b4c0d0974760687c0584092f86811a909ddaa4c005d6514cdf24",
+    "META/ghz-fidelity-witness-2026-10-17/bourennane-lookup.json": "17ee3c008a0b78aea84d4d5e93a43d900d5f11f49851ad8bebbe0cce23efb91e",
+    "scripts/scholarly-search.py": "603118fb8a9cc81e55321515512763fce2a01ce6ec91dc95eea8d652c4799124"
+  },
+  "primary_caches": [
+    {
+      "path": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof37/ghz-primary-source-cache/chen-source-local/Quantum_Darwinism_main.tex",
+      "bytes": 26654,
+      "sha256": "07ee8979ca9b006ad058c547d3dd32ec49a2920fa8957102e0d55b45a629a608"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof37/ghz-primary-source-cache/bourennane-local.pdf",
+      "bytes": 281307,
+      "sha256": "a244d02711c6b2c06ccc42e4c1cd88d4feee65737fe1ae4d04a62e6389134852"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof37/ghz-primary-source-cache/bourennane-local.txt",
+      "bytes": 32365,
+      "sha256": "e3c15ff3b0f53d882da96399aa98e888b3e2550af46796c8a2fb7eaab43d1caf"
+    }
+  ],
+  "primary_live_reads": [
+    {
+      "url": "https://arxiv.org/html/1808.07388v2",
+      "locators": [
+        "Eq. (1)",
+        "Section III",
+        "Fig. 2 caption"
+      ],
+      "method": "web open; independently compared with cached TeX; no fresh full-source download"
+    },
+    {
+      "url": "https://arxiv.org/html/quant-ph/0309043",
+      "locators": [
+        "Eqs. (1)\u2013(4)",
+        "Appendix Eq. (13) and following paragraph",
+        "footnote 6"
+      ],
+      "method": "web open; primary full text read"
+    }
+  ],
+  "chen_supplement": {
+    "cache": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof37/ghz-primary-source-cache/chen-source-local/Quantum_Darwinism_main.tex",
+    "lines": [
+      184,
+      187
+    ],
+    "heading": "Quantum states measurement and post-processing",
+    "url": "https://arxiv.org/src/1808.07388v2"
+  },
+  "identifier_resolution": "Existing unchanged scholarly lookup receipts reused and their exact hashes retained; primary title/identifier corroborated live. No CLI or resolver rerun, no new Python 3.14 diagnostic generated.",
+  "numerical_checks": {
+    "method": "Python decimal, precision 50; diagnostic arithmetic, not Lean certification",
+    "c": "0.90450849718747371205114670859140952943007729495144",
+    "one_minus_c": "0.09549150281252628794885329140859047056992270504856",
+    "c_pow_29": "0.054446113179162771378420017203243961866304477888939",
+    "c_pow_30": "0.049246972009383625002303813282449636918960572645566",
+    "hypothetical_0_703_pow_30": "0.000025624756701044416117948016194405887693897780379832"
+  },
+  "limitations": [
+    "No experimental raw counts or reconstructed density matrix ingested.",
+    "No claim that tomography implements a target-projector binary measurement.",
+    "No iid, calibration delta, or bootstrap coverage established for apparatus.",
+    "Existing finite mixture representation scope retained; no generic density separability completeness added.",
+    "No worktree source changes or Lean builds in this audit."
+  ],
+  "report_sha256": "c4a22a5727f4504b9236b1fec13f0908f5d27643b046796cc7a9e876f002bb51"
+}
