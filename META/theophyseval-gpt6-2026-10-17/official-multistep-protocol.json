@@ -1,0 +1,37 @@
+{
+  "created_utc": "2026-10-17T18:01:45.822297+00:00",
+  "status": "preregistered_before_multistep_runs",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "ultra",
+  "dataset_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+  "reviewed_adapter_commit": "947c4bcbf064387e7b741144e60929b81b7479cc",
+  "task_directories_per_track": 1,
+  "stages_per_task": 4,
+  "attempts": 1,
+  "retries": 0,
+  "task_payload_changes": "Private copies change only verifier.environment_mode to separate; all other payload bytes match the pin. Original snapshot unchanged.",
+  "total_wall_timeout_seconds": 72000,
+  "outer_harbor_per_stage_timeout_seconds": 72060,
+  "clock_scope": "One host-persisted monotonic clock starts immediately before first solver invocation after initial setup/baseline snapshot. Later grading/setup consume elapsed time. Active calls expire and later solver calls are refused. Grading/cleanup may finish later.",
+  "process_scope": "Before artifact collection/grading, stop live post-baseline processes only inside the dedicated solver container, retaining baseline processes and legitimate handoff files. Cleanup failure stops the task environment and invalidates the attempt.",
+  "isolation_scope": "Separate verifier plus phase-end cleanup addresses demonstrated shared verifier-log watcher channel; native archive empties log directory before next stage. Tested behavior, not universal information-flow isolation.",
+  "conditions": [
+    "Fresh native Codex contexts; no parent history, skills, local audit answers, grading references or HF credential.",
+    "Realistic native web search live; isolated disabled. Both allow provider domains specified in job configs.",
+    "Official background papers in isolated DFT image preserved despite README wording.",
+    "Maximum four task containers concurrently: one single-stage and one DFT trial per track; each solver has release2CPU/4GiB limits.",
+    "No hidden grading feedback inspected until all94task submissions across both tracks are frozen.",
+    "A parent-level DFT exception conservatively invalidates accepted scores for all its stages, while raw step outcomes are retained.",
+    "Single-stage jobs and their installer/configuration are unchanged."
+  ],
+  "source_sha256": {
+    "local_codex_adapter.py": "4006c86d694a2f76bb18f7bef7f188592d51653601c6f4ff68c33d857aac0c4b",
+    "deadline_codex_adapter.py": "3336a25492dea6c60da7a3f9a066168b09a8a877547f0df16dfe391d35adc950",
+    "container_process_guard.py": "e446c6d8039980250747c0f464fc2102ec246ca50e335049983e05806f8f2d51",
+    "job-realistic-multistep.json": "8d0643891d18693f16fc8766755b952da8d1b249b7ad8ddb3f7c5ab2d50180b7",
+    "job-isolated-multistep.json": "b77f1350989b651f610d2d22dcd69f77d598ebb28e1862de86883909214e661f"
+  },
+  "adaptation_receipt_sha256": "f5f024c5e1a4499bbf04764879e2123582ebb5602d84524d3dcbffa17d74bd3b",
+  "validation": "Portable review validates23hashes, deadline units,4Docker process cases,5native Harbor watcher cases; independent static review found no blocker.",
+  "scientific_status": "Local harness adaptation; official task graders retained; no official acceptance or exact paper reproduction claimed."
+}

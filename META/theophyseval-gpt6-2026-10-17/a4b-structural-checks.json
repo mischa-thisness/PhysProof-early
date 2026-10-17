@@ -1,0 +1,82 @@
+{
+  "scope": "Small-graph estimator and basis checks only; N100 numerical triple uncomputed.",
+  "production_problem_solved": false,
+  "mu": 6.41,
+  "beta": 10.0,
+  "basis_errors": {
+    "orthogonality": 1.1102230246251565e-16,
+    "Q_diagonalization": 1.6787176640898415e-17,
+    "P_rank_one": 0.0,
+    "R_transform": 2.220446049250313e-16,
+    "temporal_transfer": 1.1102230246251565e-16
+  },
+  "degenerate_zero_frequency_check": "passed",
+  "checks": [
+    {
+      "sites": 1,
+      "Hilbert_dimension": 3,
+      "undirected_bonds": [],
+      "illustrative_graph_only": true,
+      "chi": 0.31201248049922,
+      "Ft": 0.30904312114834986,
+      "Fx": 0.31201248049922,
+      "spectral_vs_quadrature_max_error": 1.637578961322106e-14,
+      "static_source_absolute_errors_h_002_001": [
+        4.1939091088849523e-10,
+        2.9115182487160496e-10
+      ],
+      "time_source_midpoint_40_80_160": [
+        0.3084341687068191,
+        0.3088859851643654,
+        0.30900351470406234
+      ],
+      "time_source_final_absolute_error": 3.9606444287521025e-05
+    },
+    {
+      "sites": 2,
+      "Hilbert_dimension": 9,
+      "undirected_bonds": [],
+      "illustrative_graph_only": true,
+      "chi": 0.31201248049922,
+      "Ft": 0.30904312114834986,
+      "Fx": 0.31201248049922,
+      "spectral_vs_quadrature_max_error": 3.275157922644212e-14,
+      "static_source_absolute_errors_h_002_001": [
+        4.1939091088849523e-10,
+        2.9115182487160496e-10
+      ],
+      "time_source_midpoint_40_80_160": [
+        0.3084341685860457,
+        0.30888598367354425,
+        0.3090035151208642
+      ],
+      "time_source_final_absolute_error": 3.960602748565023e-05
+    },
+    {
+      "sites": 2,
+      "Hilbert_dimension": 9,
+      "undirected_bonds": [
+        [
+          0,
+          1,
+          1.0
+        ]
+      ],
+      "illustrative_graph_only": true,
+      "chi": 0.4309921339225936,
+      "Ft": 0.4253457185948788,
+      "Fx": 0.2312602868723101,
+      "spectral_vs_quadrature_max_error": 3.7414515929867775e-14,
+      "static_source_absolute_errors_h_002_001": [
+        2.649733937820642e-08,
+        5.891600041163514e-09
+      ],
+      "time_source_midpoint_40_80_160": [
+        0.42449823792556257,
+        0.42512881217792153,
+        0.4252911622547524
+      ],
+      "time_source_final_absolute_error": 5.455634012641042e-05
+    }
+  ]
+}

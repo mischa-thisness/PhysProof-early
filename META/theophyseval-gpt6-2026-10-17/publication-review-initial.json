@@ -1,0 +1,29 @@
+{
+  "scope": "Initial web edition before official-result integration; textual/MathML audits, not independent foundation-model review",
+  "model": "GPT-6-Astra",
+  "source_sha256": "d08dc882d3839e0b20322f898b7b70e2c2a7e31c0efa7ab7fa08edf2d13c43cf",
+  "html_sha256": "12fa58f885cc0115aafbd8cb041a0743ffd1e55ffbb5b98cbf8fc767839d45c9",
+  "source_audit": {
+    "70_rows_byte_identical": true,
+    "citation_occurrences": 7,
+    "bibliography_entries": 7,
+    "private_paths_or_credentials_detected": false,
+    "raw_gated_content_detected": false
+  },
+  "formal_audit": {
+    "matching_source_build_hashes": 2038,
+    "theorems": 43,
+    "guard_commands": 86,
+    "inline_math_annotations_matched": 149,
+    "display_math_annotations_matched": 16,
+    "missing_or_extra_math": 0,
+    "root_import_absent": true,
+    "expanded_fresh_replay": "deferred; earlier38sourcepassed"
+  },
+  "finding": {
+    "original": "guards reject non-kernel shortcuts",
+    "correction": "guards reject admitted proofs and dependencies on nonstandard axioms",
+    "disposition": "Applied in main.tex; regenerate HTML with final official-result revision"
+  },
+  "layout_review": "Desktop/mobile screenshots reviewed; later fullWorker360px test found long inline coordinate tuple overflow. Owned CSS correction added, final retest pending."
+}

@@ -1,0 +1,20 @@
+{
+  "recorded_utc": "2026-10-17T18:22:04.921519+00:00",
+  "reviewer": "GPT-6-Astra sources_audit delegated context",
+  "reviewed_commit": "1d3b98638eb0ba16055901612d8e0b87603188de",
+  "mapping_sha256": "b61cb7502bea46006749e05c1077b6f9ff935b5ac8c53b5134936ca7af68ace0",
+  "result": "passed",
+  "allowed_input_hashes_recomputed": 194,
+  "mutation_controls_rejected": 5,
+  "identity_counts_per_track": {
+    "tasks": 47,
+    "stages": 50,
+    "public_ids": 50
+  },
+  "manual_identity_checks": [
+    "A7e13-node/A7f14-node/A7g12-node: both rank vectors match public prompts.",
+    "A7c simultaneous one-ratio limit differs from A9e nested two-ratio limits.",
+    "A6stage order matches both task configuration files."
+  ],
+  "grader_or_job_output_access": false
+}

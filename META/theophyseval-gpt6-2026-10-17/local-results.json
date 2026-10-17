@@ -1,0 +1,443 @@
+{
+  "author": "GPT-6-Astra (Codex)",
+  "mode": "audit-assisted public-appendix calculation",
+  "official_verifier_run": false,
+  "official_score": null,
+  "source_sha256": "77c9571ec635392766013d2c28012dcc6b03048a007e96e77d898a7a693b702f",
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "A3a": {
+    "answer_rational": "7/19",
+    "answer_decimal": 0.3684210526315789,
+    "C0": 0.75,
+    "C1": 0.25,
+    "b": 1.375,
+    "ode_comparison": [
+      {
+        "rtol": 1e-08,
+        "success": true,
+        "max_grid_error": 7.2791664917915e-09,
+        "alpha_2": 0.3684210525817807
+      },
+      {
+        "rtol": 1e-10,
+        "success": true,
+        "max_grid_error": 8.719447386340562e-11,
+        "alpha_2": 0.3684210526307689
+      },
+      {
+        "rtol": 1e-12,
+        "success": true,
+        "max_grid_error": 1.2384537839693621e-12,
+        "alpha_2": 0.3684210526315646
+      }
+    ],
+    "scope": "closed-form moment system, with Lean verification supplied separately"
+  },
+  "A11a": {
+    "branches": [
+      {
+        "R_squared": 5.070367516975993,
+        "L_squared": 8.437601569801833,
+        "positive": true,
+        "L": 2.9047549930763235,
+        "R": 2.25174765837027,
+        "equation_residual": 0.0
+      },
+      {
+        "R_squared": 0.26296581635734045,
+        "L_squared": -0.43760156980183296,
+        "positive": false,
+        "L": null,
+        "R": 0.5128019270218672,
+        "equation_residual": 1.7763568394002505e-15
+      }
+    ],
+    "scope": "algebraic conditional result for real curvature coefficients; not a derivation from Einstein equations",
+    "prompt_issue": "The same prompt requires k and ktilde in {-1,0,1} then sets them to 3 and 2. The numerical calculation extends their domain explicitly."
+  },
+  "A5c": [
+    {
+      "grid": 33,
+      "nodes": [
+        {
+          "uv": [
+            0.0,
+            0.2827348580302276
+          ],
+          "energy": 0.26027397260273755,
+          "residual_gap": 2.015054789694659e-14,
+          "berry_checks": [
+            {
+              "radius": 0.002,
+              "points": 256,
+              "phase_mod_2pi": 3.1415926535897953
+            },
+            {
+              "radius": 0.001,
+              "points": 512,
+              "phase_mod_2pi": 3.1415926535897793
+            }
+          ]
+        },
+        {
+          "uv": [
+            0.0,
+            0.7172651419697638
+          ],
+          "energy": 0.26027397260273266,
+          "residual_gap": 5.972999872483342e-14,
+          "berry_checks": [
+            {
+              "radius": 0.002,
+              "points": 256,
+              "phase_mod_2pi": 3.1415926535898233
+            },
+            {
+              "radius": 0.001,
+              "points": 512,
+              "phase_mod_2pi": 3.1415926535897727
+            }
+          ]
+        },
+        {
+          "uv": [
+            0.2827348580302276,
+            0.0
+          ],
+          "energy": 0.26027397260273755,
+          "residual_gap": 1.992850329202156e-14,
+          "berry_checks": [
+            {
+              "radius": 0.002,
+              "points": 256,
+              "phase_mod_2pi": 3.141592653589818
+            },
+            {
+              "radius": 0.001,
+              "points": 512,
+              "phase_mod_2pi": 3.141592653589796
+            }
+          ]
+        },
+        {
+          "uv": [
+            0.28273485803023424,
+            0.7172651419697623
+          ],
+          "energy": 0.26027397260273283,
+          "residual_gap": 5.873079800267078e-14,
+          "berry_checks": [
+            {
+              "radius": 0.002,
+              "points": 256,
+              "phase_mod_2pi": 3.1415926535897585
+            },
+            {
+              "radius": 0.001,
+              "points": 512,
+              "phase_mod_2pi": 3.141592653589824
+            }
+          ]
+        },
+        {
+          "uv": [
+            0.7172651419697638,
+            0.0
+          ],
+          "energy": 0.26027397260273294,
+          "residual_gap": 5.984102102729594e-14,
+          "berry_checks": [
+            {
+              "radius": 0.002,
+              "points": 256,
+              "phase_mod_2pi": 3.141592653589804
+            },
+            {
+              "radius": 0.001,
+              "points": 512,
+              "phase_mod_2pi": 3.141592653589797
+            }
+          ]
+        },
+        {
+          "uv": [
+            0.7172651419697623,
+            0.28273485803023424
+          ],
+          "energy": 0.26027397260273333,
+          "residual_gap": 5.845324224651449e-14,
+          "berry_checks": [
+            {
+              "radius": 0.002,
+              "points": 256,
+              "phase_mod_2pi": 3.1415926535898295
+            },
+            {
+              "radius": 0.001,
+              "points": 512,
+              "phase_mod_2pi": 3.141592653589802
+            }
+          ]
+        }
+      ],
+      "completeness": "finite-grid discovery plus local refinement; not a certified global count"
+    },
+    {
+      "grid": 65,
+      "nodes": [
+        {
+          "uv": [
+            0.0,
+            0.2827348580302251
+          ],
+          "energy": 0.2602739726027388,
+          "residual_gap": 9.43689570931383e-15,
+          "berry_checks": [
+            {
+              "radius": 0.002,
+              "points": 256,
+              "phase_mod_2pi": 3.141592653589792
+            },
+            {
+              "radius": 0.001,
+              "points": 512,
+              "phase_mod_2pi": 3.141592653589801
+            }
+          ]
+        },
+        {
+          "uv": [
+            0.0,
+            0.717265141969772
+          ],
+          "energy": 0.2602739726027369,
+          "residual_gap": 2.2426505097428162e-14,
+          "berry_checks": [
+            {
+              "radius": 0.002,
+              "points": 256,
+              "phase_mod_2pi": 3.1415926535897762
+            },
+            {
+              "radius": 0.001,
+              "points": 512,
+              "phase_mod_2pi": 3.141592653589804
+            }
+          ]
+        },
+        {
+          "uv": [
+            0.2827348580302251,
+            0.0
+          ],
+          "energy": 0.260273972602739,
+          "residual_gap": 9.71445146547012e-15,
+          "berry_checks": [
+            {
+              "radius": 0.002,
+              "points": 256,
+              "phase_mod_2pi": 3.1415926535897896
+            },
+            {
+              "radius": 0.001,
+              "points": 512,
+              "phase_mod_2pi": 3.1415926535897207
+            }
+          ]
+        },
+        {
+          "uv": [
+            0.2827348580302112,
+            0.7172651419697826
+          ],
+          "energy": 0.2602739726027441,
+          "residual_gap": 4.2577052994374753e-14,
+          "berry_checks": [
+            {
+              "radius": 0.002,
+              "points": 256,
+              "phase_mod_2pi": 3.141592653589758
+            },
+            {
+              "radius": 0.001,
+              "points": 512,
+              "phase_mod_2pi": 3.141592653589787
+            }
+          ]
+        },
+        {
+          "uv": [
+            0.717265141969772,
+            0.0
+          ],
+          "energy": 0.26027397260273677,
+          "residual_gap": 2.2926105458509483e-14,
+          "berry_checks": [
+            {
+              "radius": 0.002,
+              "points": 256,
+              "phase_mod_2pi": 3.1415926535897807
+            },
+            {
+              "radius": 0.001,
+              "points": 512,
+              "phase_mod_2pi": 3.1415926535897674
+            }
+          ]
+        },
+        {
+          "uv": [
+            0.7172651419697826,
+            0.2827348580302112
+          ],
+          "energy": 0.2602739726027443,
+          "residual_gap": 4.29101199017623e-14,
+          "berry_checks": [
+            {
+              "radius": 0.002,
+              "points": 256,
+              "phase_mod_2pi": 3.1415926535897922
+            },
+            {
+              "radius": 0.001,
+              "points": 512,
+              "phase_mod_2pi": 3.141592653589861
+            }
+          ]
+        }
+      ],
+      "completeness": "finite-grid discovery plus local refinement; not a certified global count"
+    }
+  ],
+  "A5d": {
+    "chern_convergence": [
+      {
+        "mesh": 21,
+        "chern": 3.0,
+        "mesh_minimum_gap": 0.06739028744439338,
+        "maximum_plaquette_flux": 2.630797433657261
+      },
+      {
+        "mesh": 41,
+        "chern": 3.0000000000000004,
+        "mesh_minimum_gap": 0.01724530289599968,
+        "maximum_plaquette_flux": 1.5610006456278087
+      },
+      {
+        "mesh": 81,
+        "chern": 3.0,
+        "mesh_minimum_gap": 0.01261235681359335,
+        "maximum_plaquette_flux": 0.8637374477769872
+      },
+      {
+        "mesh": 121,
+        "chern": 3.0,
+        "mesh_minimum_gap": 0.014628726391297087,
+        "maximum_plaquette_flux": 0.9613473124033914
+      }
+    ],
+    "time_reversal_control": {
+      "mesh": 61,
+      "chern": -3.0,
+      "mesh_minimum_gap": 0.036909732698480135,
+      "maximum_plaquette_flux": 2.001591906579732
+    },
+    "extrema": {
+      "direct": [
+        {
+          "seed": 16733,
+          "uv": [
+            0.2709678281777033,
+            0.999999998719165
+          ],
+          "value": 0.012279019620336895,
+          "success": true
+        },
+        {
+          "seed": 16734,
+          "uv": [
+            0.729032172310562,
+            0.27096782898610144
+          ],
+          "value": 0.012279019620337062,
+          "success": true
+        },
+        {
+          "seed": 16735,
+          "uv": [
+            0.2709678292779345,
+            0.9999999994152897
+          ],
+          "value": 0.012279019620337173,
+          "success": true
+        }
+      ],
+      "conduction": [
+        {
+          "seed": 16733,
+          "uv": [
+            0.2715989752354173,
+            2.5476041831673513e-09
+          ],
+          "value": 0.2679174314341313,
+          "success": true
+        },
+        {
+          "seed": 16734,
+          "uv": [
+            0.2715989822932016,
+            0.7284010251932774
+          ],
+          "value": 0.2679174314341388,
+          "success": true
+        },
+        {
+          "seed": 16735,
+          "uv": [
+            0.27159897594319,
+            0.7284010229767302
+          ],
+          "value": 0.2679174314341308,
+          "success": true
+        }
+      ],
+      "negative_valence": [
+        {
+          "seed": 16733,
+          "uv": [
+            0.270337101714486,
+            0.7296629024633513
+          ],
+          "value": -0.2559570659906222,
+          "success": true
+        },
+        {
+          "seed": 16734,
+          "uv": [
+            0.27033709128094285,
+            0.7296629049731344
+          ],
+          "value": -0.25595706599063295,
+          "success": true
+        },
+        {
+          "seed": 16735,
+          "uv": [
+            0.2703370953591402,
+            0.9999999961831884
+          ],
+          "value": -0.25595706599063156,
+          "success": true
+        }
+      ]
+    },
+    "direct_gap": 0.012279019620336895,
+    "indirect_gap": 0.011960365443497878,
+    "matrix_control_max_error": 2.198129442157285e-15,
+    "scope": "floating-point convergence evidence, without interval certification or official grading"
+  }
+}

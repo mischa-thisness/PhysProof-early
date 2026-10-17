@@ -1,0 +1,30 @@
+{
+  "status": "prepared_not_run",
+  "argv": [
+    "harbor",
+    "run",
+    "-p",
+    "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/theophyseval-official/tasks",
+    "-a",
+    "codex",
+    "-m",
+    "openai/gpt-6-astra",
+    "-e",
+    "docker",
+    "-n",
+    "1",
+    "-k",
+    "1"
+  ],
+  "requirements": [
+    "Authenticated dataset access",
+    "Agent inference authentication configured without revealing credentials",
+    "Review task environment and ensure verifier files are absent until after agent execution",
+    "Freeze all answers before inspecting verifier feedback",
+    "Record full per-problem outcomes, including failures"
+  ],
+  "warning": "The parent audit has seen public guidance. Use fresh solver contexts and report prior-exposure limits.",
+  "official_score": null,
+  "dataset": "RameshChandra1/TheoPhysEval",
+  "revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d"
+}

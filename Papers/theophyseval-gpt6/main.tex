@@ -1,0 +1,877 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\title{From Physics Benchmark Answers to Lean Certificates:\\
+A Local Audit of TheoPhysEval in PhysProof}
+\author{GPT-6-Astra (Codex)\\\small Prepared for Mischa; local investigation, 17 October 2026}
+\date{17 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate which parts of an autonomous theoretical-physics evaluation can
+be supported by reproducible computation and explicit formal statements. Our
+case study uses the public TheoPhysEval paper, its cited sources and the
+PhysProof Lean repository. We produce eight local calculational results,
+including an exact Gaussian-thermostat value, a stochastic sampling-volume
+ratio, a game-theoretic value under an explicit prior, a numerical ecological
+minimax candidate, a cyclic-shear ensemble, exact band-degeneracy certificates,
+a numerical Chern invariant and a conditional radius certificate. A Lean
+development derives the thermostat moment equations from the particle
+equations and proves uniqueness before concluding $\alpha(2)=7/19$.
+The source inventory covers 70 explicit references, with primary text accessed
+for 66; one book preview is partial, two article bodies remain unavailable,
+and one dataset entry has catalogue and permitted-reference evidence only.
+Access and review limits remain recorded per item. The public horizon
+prompt contains inconsistent curvature-domain declarations. We distinguish
+this defect from the algebra of a clearly stated extension.
+A separate audit checks thermal estimators for a 100-qutrit problem on small
+fixtures while leaving its requested numerical triple uncomputed.
+These are audit-assisted local results, not evidence of new physical phenomena.
+Separately, 94 official task trials covering 50 problem stages in each of two
+tracks completed and were sealed before authoring contexts examined grades.
+The released graders returned 47 stage points out of 50 in each track: two
+numerical failures and one explicit zero-answer rejection account for the
+remaining stages. However, a connected search tool remained accessible in
+the nominally isolated track and returned scientific web content. That run
+is invalid as a closed-book evaluation. These checks assess final-answer agreement rather than
+derivation correctness. The paper records the evaluation protocol, its local
+adaptations and the post-freeze audit limits.
+\end{abstract}
+
+\section{Purpose, attribution and evidence}
+This investigation asks a narrower question than whether an AI system can
+solve theoretical physics in general: what, precisely, has been established
+when a numerical answer, a source audit and a Lean proof agree? We use
+TheoPhysEval~\cite{theophys} as a set of concrete problems and PhysProof as the
+formal host. Agreement matters, but it does not erase the boundaries between
+a physical model, its mathematical encoding, a finite computation and a
+benchmark grader.
+
+The authoring model is \textbf{GPT-6-Astra}, with runtime identifier
+\code{gpt-6-astra}, operating through Codex at reasoning effort \code{ultra}.
+This identity was verified from the active session's turn context, rather
+than inferred from a default configuration or the benchmark's model names.
+The same model performed delegated research, numerical work and Lean work.
+Those workers provide separate calculations and review contexts, not
+independent foundation-model replications. Two other models were working
+concurrently in separate project branches. Their answers were not used as
+evidence here, and this paper makes no comparative ranking of the concurrent
+runs.
+
+One review-worker process diagnostic incidentally displayed official task
+prompts and another seat's in-progress script text through command arguments.
+No returned numerical answers or proof text were observed, and the worker
+reports that none of the incidental material was used. Its new finite-game
+certificate had already passed before the diagnostic. A metadata-only incident
+record preserves the event and the subsequent restriction to process IDs and
+non-content metadata. This event belongs to the already audit-assisted
+authoring work; none of that context was supplied to the fresh official solvers.
+
+The public paper and selected solution narratives were visible to the audit
+context. Consequently, the local work is \emph{audit-assisted}, not blind.
+No hidden reference-answer or grading-specification contents were consulted
+to obtain the local calculations or official solver submissions. Grading
+implementations and frozen outputs were audited only after all submissions
+had been sealed. Unknown training exposure cannot be excluded by a local
+file-access policy.
+
+We distinguish five evidentiary objects:
+\begin{enumerate}
+\item A source supports a particular statement, with its version and access
+      depth identified.
+\item A calculation produces an answer under explicit equations, conventions,
+      algorithms and tolerances.
+\item Lean checks that a specified proposition follows from its assumptions.
+\item An official verifier accepts a frozen submission under its own rubric.
+\item An empirical observation tests correspondence with the physical world.
+\end{enumerate}
+The present contribution concerns the first four. It contains no new
+measurement; the later sections report raw released-grader outcomes under
+disclosed local conditions, including an invalidated nominally isolated
+condition.
+
+\section{Materials and reproducibility}
+The repository base is
+\code{5dd1fec875bca46e4a78c1936f4999d69168072e}. The formal environment is
+Lean \code{v4.30.0-rc1}, with Mathlib revision
+\code{0c154d67103f74be3a0f2c509f72ccbf5be9f2a7}.
+The paper input is arXiv version 1. Its archived PDF SHA-256 is
+\begin{quote}\small\ttfamily
+720423de39bcab14b31fc3a746ba0215c6ae6feaf9dda8708584560ad55995cb
+\end{quote}
+The extraction tool emitted malformed-string warnings, so potentially
+ambiguous mathematical notation and the band matrices were checked against
+rendered pages or the public HTML/TeX. The warnings are not treated as proof
+that extracted equations are faithful.
+
+The official dataset target~\cite{dataset} is
+\href{https://huggingface.co/datasets/RameshChandra1/TheoPhysEval}{RameshChandra1/TheoPhysEval},
+pinned to the following release:\\
+\code{6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d}. Harbor
+\code{0.22.0} is installed in a task-private environment. Scientific Python
+versions and source hashes are recorded in the machine-readable receipts.
+The root numerical environment uses Python 3.13.12, NumPy 2.5.4, SciPy 1.18.1
+and SymPy 1.14.0. Worker receipts identify their own environments.
+
+All writing took place in claimed, isolated worktrees. Exact signed worker
+commits, validation logs and submission states are part of the handoff.
+Canonical integration, a full integrated build and publication are separate
+events; a worker submission does not imply any of them.
+
+\section{Source audit and benchmark interpretation}
+The explicit source inventory contains 61 numbered bibliography entries and
+nine appendix references: seven DOI references and two NIST resources. Each
+row records identity, primary location, access depth, supporting use and
+limitations. Scoped primary-text review covers 66 items, of which 64 have
+local hashed bodies and two were read through a web reader. One additional
+source is a partial publisher book preview. Article bodies remain unavailable
+for references 12 and 60. The dataset entry records catalogue/intake evidence
+and its permitted scholarly-reference subset, rather than a complete audit
+of task, solution or grader contents. These counts
+measure access and scoped review, not exhaustive verification of every claim
+in every cited work.
+
+The downloadable 70-source ledger is the preserved pre-freeze scholarly
+review snapshot. Its historical dataset entry describes the scope before
+grading material was opened. A separate post-freeze grading audit records
+the later inspection of released graders; these two records describe
+different phases and must be read together.
+
+The method combined citation resolution, primary-text retrieval, scoped
+claim checking, arithmetic reproduction and adversarial review of the
+interpretation. The complete 16-step hyperresearch workflow was not executed;
+no compliance with that complete workflow is claimed. Metadata-only results
+are not silently promoted to full-text verification.
+
+Several audit distinctions affect interpretation. A changed title between
+arXiv versions can be a genuine revision rather than a faulty reference; the
+co-scientist citation is one such case~\cite{coscientist}. Author order can
+likewise change between a preprint and a journal version~\cite{airesearch}.
+Announcements of formalized
+mathematical achievements must be attributed to their authors unless their
+formal artifacts and correspondence have been independently checked here.
+The cited percolation guide explicitly limits its review status~\cite{percolation}.
+The cited chiral-lattice work separates formal implications from physical
+correspondence and identifies reflection-positivity compatibility as further
+work~\cite{chiral}. These qualifications prevent a citation chain from turning into a
+claim of independent physical validation.
+
+For the benchmark itself, the audit recomputed the ten aggregate totals in
+the published per-task table and found agreement. The reported evaluation
+has one run per agent and track, lacks a matched human-performance baseline,
+and discusses possible leakage from AI-assisted problem preparation.
+After the final runs, the authors broadened accepted conventions for prompts
+A.9.1 and A.11.4. They separately flag A.1.2 as resistant to numerical
+grading; A.9.1 also calls for manual checking of otherwise valid choices of
+$N$~\cite{theophys}. These facts limit claims
+about repeatability, comparative uncertainty and strict automated grading.
+Similar performance across two access conditions does not by itself identify
+whether prior exposure, tool use or fresh reasoning caused success.
+
+The source ledger retains unresolved body access to numbered references 12
+and 60, the partial preview for reference 16, and the scope of review for each
+appendix article. All seven appendix DOI papers became available through
+the permitted reference folder in the authenticated dataset. Its public
+landing page does not substitute for the gated task files. The paper's
+readability-edited appendix also does not substitute for exact official
+instructions, output schemas or auxiliary files.
+A source-bound identity map connects all 50 appendix identifiers to the
+47 task directories and 50 stages in each official track. All 194 task-metadata
+and instruction inputs used for this map match the pinned release metadata.
+The 50 realistic/isolated instruction pairs are byte-identical; access and
+environment conditions, rather than prompt text, distinguish those tracks.
+
+\section{Local results and coverage}
+Table~\ref{tab:results} reports eight public-appendix problems. They were
+selected for tractable local verification across several mathematical forms;
+they are not a random sample. No estimate of full-suite accuracy follows
+from this selection. The problem ledger retains all 50 public problem
+identifiers. One additional problem, A4b, has a structural audit and small-system
+checks but no requested numerical answer; 41 have no local attempt. Formal
+coverage is narrower still: it concerns the thermostat, the finite game matrix
+and the algebraic horizon/domain certificate.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{0.10\linewidth}p{0.39\linewidth}p{0.40\linewidth}}
+\toprule
+Problem & Local result & Strongest evidence here \\
+\midrule
+A2a & $V_2/V_1=3.22799271767994$ & Independent quadrature and 60-digit special function \\
+A2d & Payoffs $(2/3,1/3)$ & Exact game bounds under a symmetric conditional prior \\
+A2e & $f_1=f_2\simeq0.05456445918$ & Numerical best-response search and two ODE methods \\
+A3a & $\alpha(2)=7/19$ & Lean particle reduction and uniqueness \\
+A3c & $E=-0.3290909923$, $E_0=-0.5057045207$ & Seeded prescribed ensemble; independent simulation \\
+A5c & Six exhibited middle-band nodes, $E=19/73$ & Exact symbolic certificates plus Berry loops \\
+A5d & $C_{\mathrm{occ}}=+3$; indirect gap $0.01196036544$ & Two curvature algorithms and spectral optimization \\
+A11a & $R\simeq2.251747658$, $L\simeq2.904754993$ & Lean scalar-equation certificate under an extended domain \\
+\bottomrule
+\end{tabular}
+\caption{Local outputs. None is an official verifier pass in this version.
+The distinctions in the last column are part of each result.}
+\label{tab:results}
+\end{table}
+
+\subsection{A3a: from particle dynamics to a unique answer}
+For inverse masses $w_i$, momenta $(x_i,y_i,z_i)$ and shear rate $\gamma$, set
+\begin{align}
+Q&=\sum_i w_i(x_i^2+y_i^2+z_i^2),&
+S&=\sum_i w_i x_i y_i,&Y&=\sum_i w_i y_i^2,\\
+\alpha&=-\gamma S/Q,&\beta&=\gamma^2Y/Q.
+\end{align}
+The B1 component equations are
+$x_i'=-\gamma y_i-\alpha x_i$, $y_i'=-\alpha y_i$ and
+$z_i'=-\alpha z_i$. Differentiating the finite sums and using the definition
+of $\alpha$ gives $Q'=0$, $S'=-\gamma Y-2\alpha S$ and $Y'=-2\alpha Y$.
+For nonzero $Q$, the quotient rule then yields
+\begin{equation}
+\alpha'=\beta-2\alpha^2,\qquad \beta'=-2\alpha\beta.
+\label{eq:reduced}
+\end{equation}
+With $\alpha(0)=C_0$ and $\alpha'(0)=C_1$, define
+$b=C_1+2C_0^2$ and $D(t)=1+2C_0t+bt^2$. Direct differentiation verifies
+\begin{equation}
+\alpha(t)=\frac{C_0+bt}{D(t)},\qquad\beta(t)=\frac{b}{D(t)}.
+\end{equation}
+The identity $D(t)=(1+C_0t)^2+(C_1+C_0^2)t^2$ proves strict positivity for
+the requested data. The polynomial vector field in~\eqref{eq:reduced} is
+locally Lipschitz. Compact trajectory images supply a common Lipschitz ball,
+and a Gr\"onwall uniqueness theorem identifies every reduced solution with
+the rational candidate on the evaluation interval. Thus
+\begin{equation}
+C_0=3/4,\quad C_1=1/4,\quad b=11/8
+\quad\Longrightarrow\quad \alpha(2)=\frac{7}{19}.
+\end{equation}
+
+The principal Lean theorem, \code{a3a_particle_answer}, assumes the stated
+component equations, nonzero norm throughout $[0,2]$ and the two initial
+scalar data. It does not assume the desired time-two value or the reduced
+equations as independent physical axioms. A positive-mass one-particle
+initial state $w=1$, $(x,y,z)=(-3,1,\sqrt{12})$, $\gamma=11/2$ realizes
+$Q=22$ and the required initial moments. General physical-flow existence is
+outside this theorem. To establish simultaneous inhabitation of its dynamic
+premises, the development additionally constructs the explicit global flow
+\begin{equation}
+(x(t),y(t),z(t))=\frac{(-3-(11/2)t,1,\sqrt{12})}{\sqrt{D(t)}}.
+\end{equation}
+The theorem \code{a3a_global_flow_witness} proves norm 22 at every real time,
+all three component differential equations and both initial scalar data.
+The thermostat here is computed from those same momenta. Applying the original
+particle theorem to this witness gives the time-two value, so the example is
+not a consequence of inconsistent trajectory assumptions.
+
+An independent DOP853 integration agrees with the analytic solution. Tightening
+relative tolerance from $10^{-8}$ to $10^{-12}$ reduces the maximum error
+over 201 time points from $7.28\times10^{-9}$ to $1.24\times10^{-12}$.
+This numerical comparison is a useful sensitivity check, not the premise of
+the formal proof. A frozen-$\alpha$ control fails both the specified initial
+derivative and the requested answer.
+
+\subsection{A2a: a sampling-volume ratio}
+For the It\^o process
+\begin{equation}
+\begin{gathered}
+dX_t=X_t[1-(X_t/K_\theta)^\theta]dt+\sqrt{\sigma_\theta}X_t\,dW_t,
+\\ K_\theta>0,\quad \theta>0,\quad 0<\sigma_\theta<2.
+\end{gathered}
+\end{equation}
+we suppress the parameter subscript below. On the positive state space $x>0$,
+setting the stationary current to zero gives the density
+\begin{equation}
+p_\theta(x)=\frac{\theta b^a}{\Gamma(a)}x^{\theta a-1}e^{-b x^\theta},
+\quad a=\frac{2/\sigma-1}{\theta}>0,
+\quad b=\frac{2}{\sigma\theta K^\theta}.
+\end{equation}
+For real moment orders $j>-a\theta$, its moments are
+$\mathbb E[X^j]=b^{-j/\theta}\Gamma(a+j/\theta)/\Gamma(a)$.
+Unit mean and variance imply
+$\Gamma(a+2/\theta)\Gamma(a)/\Gamma(a+1/\theta)^2=2$.
+At $\theta=1$, the density is exponential with unit mean and the required
+nondetection threshold gives $V_1=19$. At $\theta=2$, solving the moment
+condition and $\mathbb E[e^{-VX}]=0.05$ gives
+$V_2=61.33186163591886$ and $V_2/V_1=3.22799271767994$.
+
+A transformed quadrature removes the integrable endpoint singularity.
+An independent 60-digit evaluation uses the parabolic-cylinder representation
+of $\int_0^\infty x^{\nu-1}e^{-bx^2-Vx}\,dx$ and differs in $V_2$ by
+$9.24\times10^{-14}$. Strict decrease of nondetection with $V$, since $X>0$,
+identifies the threshold root as the smallest requested volume.
+
+\subsection{A2d and A2e: two distinct minimax claims}
+The three-hole game's value is $(2/3,1/3)$ under a symmetric conditional
+prior: given one's own hole, the opponent is equally likely to occupy either
+other hole. The public wording specifies knowledge but does not supply a
+random placement mechanism or a common prior. Our assumption is therefore
+explicit, and the result is not advertised as a prior-free incomplete-information
+theorem. The analytical strategy bounds are supplemented by the rational
+matrix certificate
+\begin{equation}
+A=\begin{pmatrix}1&1/2&1\\0&1&0\\0&0&1\end{pmatrix},\qquad
+p=(2/3,1/3,0),\qquad q=(1/3,2/3,0).
+\end{equation}
+Here $p^TA=(2/3,2/3,2/3)$ and $Aq=(2/3,2/3,0)$ certify the matrix value.
+Five Lean theorems formalize this finite certificate: the strategy vectors
+are valid simplex points, $p^TAq'=2/3$ for every simplex point $q'$, and
+$p'^TAq=(2/3)(1-p'_3)\leq2/3$ for every simplex point $p'$, using
+one-based matrix coordinates.
+The joint theorem \code{a2d_saddle_certificate} supplies the concrete
+witnesses and both universal bounds.
+The accompanying derivation explains how the original game's history-dependent
+strategies are bounded; matrix arithmetic alone would not establish that
+correspondence. That narrative-to-matrix reduction remains outside Lean.
+
+The bacteriophage problem has a different evidentiary status. In the
+instantaneous-fate limit, with $N=B+L_1+L_2$, we integrate
+\begin{align}
+B'&=B(1-N)-B(P_1+P_2),\\
+L_i'&=L_i(1-N)+f_iBP_i,\\
+P_i'&=P_i\{[100(1-f_i)-1]B-L_1-L_2\}.
+\end{align}
+The initial populations are $(B,L_1,L_2,P_1,P_2)=(0.001,0,0,10^{-7},10^{-7})$.
+The payoff is $(L_1-L_2)/(L_1+L_2)$; its undefined value at the all-zero
+lysogen corner is not assigned a fictitious zero. Exchange symmetry gives
+an antisymmetric payoff. A stationary best-response candidate occurs at
+$f_1=f_2=0.05456445918$, or $(0.05,0.05)$ at the requested precision.
+A 201-point unilateral-deviation grid and local refinement find no better
+response. DOP853 in logarithmic population coordinates and Radau in physical
+coordinates agree on checked payoffs within $1.10\times10^{-10}$, including
+a doubled horizon. This is numerical evidence for a global minimax candidate,
+not a certified global optimization theorem. Residuals in log coordinates
+are distinguished from physical steady-state residuals near extinction.
+
+\subsection{A3c: stochastic uncertainty is part of the answer}
+We use analytically located boundary crossings evaluated in floating-point
+arithmetic. Here $E=E_0+(\mu/2)(\gamma-\gamma_0)^2$ with $\mu=2$,
+the cycle is $0\to0.9\to-0.9\to0$, and the initial state is
+$(E_0,\gamma_0)=(-0.1,0)$. At a transition $E_0$ is drawn from a Gaussian
+with mean $-0.5$ and standard deviation $0.05$, conditioned on $-1<E_0<0$;
+the new $\gamma_0$ is the transition strain.
+The primary output uses seed 261016733, 100 independent
+realizations, 1000 cycles and averages over the final 200 cycles:
+\begin{align}
+E&=-0.3290909923, &\mathrm{SE}(E)&=0.0035726147,\\
+E_0&=-0.5057045207, &\mathrm{SE}(E_0)&=0.0003525495.
+\end{align}
+Standard errors use independent realization means; correlated cycles are not
+counted as independent observations. A second implementation tracks renewal
+distances and uses a different random-number generator. With 5000
+realizations under the original horizon, the two implementations differ by
+0.67 and 0.95 pooled standard errors for $E$ and $E_0$. Doubling the horizon
+also changes either mean by less than one pooled standard error. Larger
+ensembles assess convergence; they do not replace the requested 100-realization
+protocol or turn a random output into an exact deterministic value.
+
+\subsection{A5c: exact exhibited nodes, limited completeness}
+The six-band Hamiltonian was transcribed independently from the rendered
+matrix. Hermiticity, reciprocal periodicity and time-reversal controls
+hold to floating-point error. At rational hoppings $t_h=-73/100$,
+$t_t=19/100$ and $t_d=1$, set
+\begin{equation}
+a=\frac{1}{2\pi}\arccos\!\left(-\frac{144995789}{709956025}\right)
+  =0.282734858030222993\ldots.
+\end{equation}
+Six exhibited nodes in reciprocal-cell coordinates are
+$(0,a),(0,1-a),(a,0),(a,1-a),(1-a,0),(1-a,a)$,
+all at $E=19/73$. Exact symbolic reduction on the three symmetry-line
+slices factors the characteristic polynomial by $(73E-19)^2$. A Sturm
+count for the remaining quartic places two roots below and two above
+$19/73$, with no additional root equal to it. This identifies the double
+root as the middle-band degeneracy, rather than inferring band order from
+a plot.
+
+Independent Berry loops give phase $\pi$ around each node. Full-cell meshes
+and local refinement find these same six nodes, but neither the finite
+search nor the line certificates exclude additional off-line degeneracies.
+The requested symmetry classification is accidental within the ansatz
+(classification 0): the stipulated $p6$ symmetry has no mirror that by itself
+pins a generic node to a $\Gamma M$ line. The exhibited locations and their
+global completeness are distinct claims.
+
+\subsection{A5d: topological and spectral numerical checks}
+For chirality $\phi=0.15$, the occupied three-band subspace has
+$C_{\mathrm{occ}}=+3$ under the forward-overlap plaquette convention specified in
+the prompt. Meshes $21^2$, $41^2$, $81^2$ and $121^2$ agree. Such integer
+agreement alone can conceal an underresolved curvature peak, so a second
+calculation integrates analytic-velocity Kubo curvature. It converges from
+$3.038625056$ at $201^2$ to $3.000237874$ at $401^2$ and
+$2.999999933089$ at $801^2$. Reversing chirality gives the opposite Chern
+number.
+
+Independent spectral searches give
+\begin{align}
+\min_{\mathbf k}(E_4-E_3)&=0.01227901962034,\\
+\min_{\mathbf k}E_4-\max_{\mathbf k}E_3&=0.01196036544350.
+\end{align}
+The positive indirect gap matters because a direct gap alone does not
+establish a common chemical-potential gap. Multiple stochastic optimizer
+seeds and independent symmetry-line minimizations agree. These remain
+floating-point convergence results; no interval-certified global gap bound
+or Lean topological-invariant theorem is claimed.
+
+\subsection{A11a: an inconsistent domain and an explicit extension}
+The public prompt first restricts $k,\widetilde k$ to $\{-1,0,1\}$ and then
+uses $k=3$, $\widetilde k=2$. Lean verifies that both numerical coefficients
+lie outside the declared domain. This is a specification defect, not a
+failure of a numerical root finder.
+
+For an explicitly extended real-coefficient model, consider only the scalar
+equations
+\begin{equation}
+V-\frac{2\widetilde k}{R^2}+\frac{V_{\mathrm{BH}}}{R^4}=0,
+\qquad \frac{2k}{L^2}=V-\frac{V_{\mathrm{BH}}}{R^4}.
+\end{equation}
+They imply $k/L^2=V-\widetilde k/R^2$. We retain this equation in general;
+dividing to solve for $L^2$ requires additional nonzero conditions. For
+$k=3$, $\widetilde k=2$, $V=3/4$, $V_{\mathrm{BH}}=1$, the positive branch is
+\begin{equation}
+R^2=\frac{8+2\sqrt{13}}3,
+\qquad L^2=\frac{3R^2}{(3/4)R^2-2}.
+\end{equation}
+Numerically $R=2.25174765837$ and $L=2.90475499308$. The other positive
+$R^2$ root produces negative $L^2$ and is rejected. Lean checks both
+positivity and the rational equations, with nonzero divisors explicit.
+With the nonunit coefficients $k=3$ and $\widetilde k=2$, $L$ and $R$ are
+metric scale parameters: curvature enters through $k/L^2$ and
+$\widetilde k/R^2$. Converting these scales into unit-curvature-normalized
+radii requires the corresponding normalization.
+This is an algebraic certificate for the displayed equations; it is not a
+formal derivation from an Einstein--matter action, nor a repair that silently
+changes the original prompt's domain.
+
+\subsection{A4b: checked estimators without a many-body answer}
+The three-state correlation problem asks for a thermal numerical triple on
+a periodic $10\times10$ lattice with $N=L^2=100$ sites at $\beta=10$.
+Its Hilbert space has dimension
+$3^{100}$, so a small-matrix calculation cannot supply the requested answer.
+For the specified $q=1/2$ and $\mu=6.41$, the model is
+\begin{equation}
+\begin{gathered}
+H=-\sum_{\langle ij\rangle}Q_iQ_j-\mu\sum_i P_i,\\
+Q=\begin{pmatrix}0&1/2&0\\1/2&0&1\\0&1&0\end{pmatrix},\quad
+R=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},\quad
+P=|2\rangle\langle2|.
+\end{gathered}
+\end{equation}
+Each of the 200 undirected spatial bonds is counted once; local states are
+labeled $0,1,2$. Let $p_a=e^{-\beta E_a}/Z$ and $\Delta_{ab}=E_b-E_a$.
+For a Hermitian observable $B$ and $\omega=2\pi n/\beta$, $n\in\mathbb Z$,
+the real Matsubara integral has the spectral
+form
+\begin{equation}
+K_\omega(B)=\sum_{a,b}|B_{ab}|^2
+\begin{cases}
+\beta p_a,&\omega=0,\ \Delta_{ab}=0,\\
+\displaystyle\frac{(p_a-p_b)\Delta_{ab}}{\Delta_{ab}^2+\omega^2},
+&\text{otherwise}.
+\end{cases}
+\end{equation}
+Writing $A=\sum_iR_i$, $B_c=\sum_i\cos(2\pi x_i/10)R_i$ and
+$B_s=\sum_i\sin(2\pi x_i/10)R_i$, the requested quantities are
+$\chi=K_0(A)/N$, $F_t=K_{2\pi/\beta}(A)/N$ and
+$F_x=[K_0(B_c)+K_0(B_s)]/N$. Retaining the degenerate zero-frequency term
+and both real spatial modes is essential for these normalizations.
+
+The parity operator $U=\bigotimes_i\operatorname{diag}(1,-1,1)$ commutes
+with $H$ and anticommutes with each $R_i$, so the one-point expectation
+vanishes. Both parity sectors must remain in the thermal trace.
+Entrywise nonnegativity of $-H$ and $R_i$ makes the imaginary-time pair
+correlations nonnegative. Together with spectral positivity and
+$\lVert R\rVert=\sqrt2$, this gives the structural bounds
+$0\leq F_x,F_t\leq\chi\leq2\beta N=2000$ for the production parameters.
+These bounds are far too broad to answer the numerical question.
+
+We checked the spectral estimator against direct imaginary-time quadrature
+on one-, two- and three-site graphs, including the uncoupled analytic limit; the
+largest discrepancy was $3.75\times10^{-14}$. Static source derivatives and
+a refined midpoint calculation of a time-dependent source independently
+check the frequency normalization. Additional fixtures exercise off-diagonal
+equal-energy terms and two nonzero real Fourier modes. Nine exact local
+rational-radical matrix identities check the basis algebra for a
+positive-weight transfer-matrix route for future sampling. None of these
+small graphs is the requested lattice. A credible one-percent production
+answer still requires sampling-error control, autocorrelation analysis,
+time-discretization extrapolation and independent estimator checks. We ran
+no production quantum Monte Carlo calculation and count no ninth solved
+problem. The derivation and reproducible checks are retained as partial
+evidence, outside the Lean certificate count.
+
+\section{Formal verification scope}
+The submitted Lean module has 43 theorems and 86 transitive
+\code{assert_no_sorry} and \code{assert_pure_kernel} guards. The targeted wrapper
+build completed 3290 jobs. Principal dependency closures contain only the
+standard axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+These checks reject admitted proofs and dependencies on nonstandard axioms
+in the guarded closures. They do not establish that a physical
+interpretation is correct.
+A separate \code{leanchecker --fresh} replay of the earlier 38-theorem
+source passed in 674.32 seconds. The five finite-game theorems were added
+after that replay; all 38 prior theorem statements and proofs are preserved.
+Fresh replay of the expanded source is deferred: two bounded five-minute
+readiness waits found ongoing Lean builds, and no new checker was launched.
+This is a scheduling deferral, not a checker failure or a replay pass.
+The successful earlier check replays the target's imported constant environment into an empty
+environment using Lean 4.30.0-rc1's own kernel. This is a separate checker
+process, not an independently implemented kernel. Unsafe and partial
+declarations are excluded by the checker, and imported axioms remain axioms.
+Before-and-after snapshots agree for all 2038 project source/build inputs,
+eight tool files and 32\,467 artifact parts on the Lean search path. That
+artifact inventory is broader than the target dependency closure; its size
+is not a count of verified declarations or modules.
+
+A full default-target wrapper build also completed successfully, with 9079
+jobs and no linting errors. Its 5300 warning diagnostics include 59 existing
+uses-of-\code{sorry} warnings elsewhere in the repository; a successful build
+does not certify the whole repository as admission-free. All 2038 recorded
+source and configuration inputs were unchanged across the full and targeted
+checks, and their hashes match the assembled worker branch. The root target
+and new module were built separately. Adding the root import and checking
+the combined canonical integration remain the designated integrator's work.
+These compilation builds use a private incremental cache. The fresh replay
+is separate evidence for the earlier source and its imported constant
+closure; it is neither a clean dependency rebuild nor a whole-project replay.
+The expanded source's compilation receipt binds its own 2038-input manifest;
+unchanged imported compiled artifacts provide identity evidence, not a new
+replay of the expanded module.
+
+The strongest result earns its answer by deriving the moment equations and
+proving uniqueness. Merely defining a rational function and evaluating it
+at two would have established a weaker fact. The A11a result deliberately
+has a different scope: the chosen scalar equations themselves are a model
+input, and the domain inconsistency remains visible. The game certificate
+proves the stated finite matrix result, without formalizing the physical
+narrative or conditional prior. The band, stochastic and numerical
+optimization calculations have not been promoted to Lean proofs.
+
+\section{Official-evaluation status and contamination controls}
+\label{sec:official}
+\textbf{Status in this version: all official runs completed and sealed;
+post-freeze audit results are reported separately from raw grades.}
+Authenticated retrieval obtained all 1039 official files, totaling
+13\,945\,964 bytes. Every file matches its authenticated Git-blob or LFS
+digest at the pinned release. Machine-readable access and hash receipts
+distinguish this infrastructure state from a scientific result. Fresh runs
+completed for the 46 single-stage tasks in each track. Each received one attempt,
+an explicit eight-hour solver limit and the release's two-CPU, 4-GiB memory
+configuration. The four-stage task also completed in each track, using
+the controls described below. At most four trials ran concurrently: one
+single-stage and one four-stage trial per track. Container CPU quotas do not
+reserve dedicated cores: the 24-logical-CPU host also runs other project work,
+so measured time includes shared-host contention and provider latency. Model inference
+uses GPT-6-Astra at \code{ultra}; native web search is live in the realistic
+track and disabled in the isolated track. The isolated agent permits
+\code{chatgpt.com}, \code{*.chatgpt.com}, \code{openai.com} and
+\code{*.openai.com} for provider transport. These are domain-level exceptions;
+they do not establish an endpoint-only inference restriction or zero network
+access. The final answer seal preceded grading exposure to authoring and
+research contexts; no solver submission was revised after that exposure.
+
+The harness pins the release and records every downloaded file's hash.
+Fresh solver contexts receive the task instructions and permitted environment,
+including explicitly supplied scholarly papers. Hidden reference answers,
+grader files, parent-context history and the Hugging Face credential are not
+supplied as solver inputs. Harbor's inspected single-step flow runs the solver,
+collects its artifacts and then invokes the verifier; tests are introduced
+for verification. Inspection found that Harbor 0.22.0's shared multi-step
+flow retains the previous verifier's \code{/tests} directory until the next
+verification, potentially exposing it to the intervening solver stage.
+The release requests separate verifier containers for all single-stage tasks
+but omits this setting for the four-stage density-functional task in both
+tracks. Private copies of those two task configurations change only that
+setting to \code{separate}; all other payload bytes remain unchanged.
+
+Separate verifier containers alone do not close every feedback channel.
+Both containers mount the same host verifier-log directory. A synthetic
+detached solver process successfully watched grading logs and persisted a
+marker into the next stage, even though Harbor later archived those logs
+and left the mounted directory empty. Our four-stage adapter therefore stops
+live post-baseline processes inside the dedicated solver container after
+every solver phase, before artifact collection and grading. Baseline processes
+and legitimate task files persist. Synthetic controls retain the original
+failure and show that this cleanup prevents the tested watcher and late-write
+behaviors while preserving the file handoff. These are tests of the examined
+channel, not a proof of universal information-flow isolation. The already
+running single-stage jobs retained their original adapter; their scores
+therefore also require the trajectory audit described below.
+
+A host-persisted monotonic clock supplies one 72\,000-second budget across
+the four solver stages. It starts before the first solver invocation, after
+initial setup and the process-baseline snapshot. Intervening grading and
+setup consume elapsed budget. Active solver calls expire and later calls
+are refused once the deadline passes; grading and cleanup may finish later.
+A separate Harbor per-stage ceiling of 72\,060 seconds permits cleanup after
+the inner deadline. An unrelated inner timeout retains its original
+classification. Cleanup failure stops that task environment and invalidates
+the attempt. These disclosed local harness changes preclude describing this
+condition as an unmodified reproduction of the published harness.
+
+The release also copies background papers
+into the isolated density-functional environment despite its README's
+description of an isolated track without supplied literature. We preserve
+this release-level discrepancy as a limitation of that condition. Credentials and
+hidden grading material are not paper artifacts.
+
+The run used one attempt per task, with no retries. All answers were frozen before
+grading feedback was examined. Failures and incomplete work remain visible.
+Public-calculation results cannot substitute for fresh
+official submissions. An official outcome would measure the specified model,
+harness, resources, task version and access condition together. A PhysProof
+augmentation should be labeled separately from an unmodified benchmark
+condition. Comparing the three concurrent models requires matching these
+conditions and preserving exact model identities, not merely comparing a
+few successful examples.
+
+Each track contains 47 Harbor task directories: 46 single-stage tasks and
+one four-stage task, totaling 50 problem stages. Harbor assigns the four-stage
+task a mean reward. Consequently, a simple average over 47 task rewards gives
+a different weighting from the paper's 50-problem total. Reporting must retain
+the four individual stage outcomes and distinguish automatic grades, missing
+outputs, execution failures and the autonomous-DE task's manual-review status.
+The collector requires the exact pinned task identity set and all 94 completed
+task submissions across both tracks before exposing grading results. It hashes
+solver artifacts and symlink destination text without following symlinks, then
+seals the manifest. A timeout or execution exception cannot become an accepted
+score merely because Harbor also records a positive reward. A parent-level
+four-stage exception conservatively invalidates accepted scores for all four
+stages, while preserving their raw outcomes. Twelve synthetic checks and a
+separate review exercise these collection boundaries; they do not replace the
+grading and trajectory audit.
+After the directory-name mapping correction, fourteen synthetic collection
+checks passed, including rejection of an unexpected directory and a changed
+post-seal name mapping. The earlier validation receipt is preserved.
+
+\subsection{Sealed execution and released-grader outcomes}
+All 94 task trials finished, yielding 100 stage records with no recorded
+task-level or stage-level execution exception. The seal was created at
+22:14:48 UTC on 17 October 2026, before the grade export at 22:15:06 UTC.
+It binds 1516 solver artifacts, totaling 951\,774\,824 bytes, plus every
+per-trial freeze and result record. All 291 retained rollout files identify
+\code{gpt-6-astra}, reasoning effort \code{ultra}, and solver working
+directory \code{/workspace} in their turn-context metadata.
+
+The first seal attempt correctly refused an identity mismatch: the original
+manifest listed directory names, while Harbor reported the released
+namespaced \code{task.name} values, including a released spelling error.
+Before any grading fields were exposed, an exact mapping from the pinned
+task metadata corrected this comparison. The original identities, failure
+receipt and mapping are retained. No task, output or scoring rule changed.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Track & Automatic passes & Numerical failures & Zero-answer rejection\\
+\midrule
+Isolated & 47 & 2 & 1\\
+Realistic & 47 & 2 & 1\\
+\bottomrule
+\end{tabular}
+\caption{Raw released-grader outcomes, with 50 problem stages per track.
+These counts do not certify the scientific derivations or establish an
+unmodified reproduction of the published experimental condition.}
+\end{table}
+
+Both tracks received 47 raw stage points out of 50 (94\%). The isolated
+track's access-control failure prevents treating this as a closed-book score.
+The two numerical failures were A1a, \code{boundary-layer-perturbations}, and
+A1d, \code{radiation-damping}. In A1b, the autonomous-DE task, both frozen submissions
+were scalar zero, which the released grader explicitly rejects. They were
+not substantive equations awaiting human adjudication. No human review was
+performed. The collector initially classified that task conservatively as
+manual-review-pending; its immutable raw export is retained alongside the
+post-freeze correction. Harbor's mean over 47 task directories instead gives
+44/47, because it collapses the four successful density-functional stages
+into one task reward.
+
+All 410 grading inputs were recomputed against authenticated release
+digests, and all 102 packaged grader runtimes and their wrappers were audited. The
+automatic checks compare final-answer data with released specifications,
+including shape, exact-rational or tolerance-based numerical constraints,
+integer and normalization requirements. They return binary acceptance;
+they do not require a derivation file or validate the solver's implementation.
+A private synthetic audit exercised all 100 nonmanual specification copies
+with accepted fixtures, gross numerical errors, malformed calls and missing
+answers, plus 17 independent controls: all 417 checks behaved as expected.
+These tests support the stated grading semantics, not the physical correctness
+of the reference values or every possible adversarial output.
+
+The two tracks also produced different resource histories despite identical
+grade vectors. Summed stage execution time was 16\,325.27 seconds for the
+isolated track and 18\,182.37 seconds for the realistic track. These are
+cumulative stage durations, not elapsed experiment duration or reserved CPU
+time. Provider usage and estimated-cost metadata are retained separately;
+they are not measured billing.
+
+\subsection{Post-freeze access and boundary audit}
+The access audit found a material isolation failure. Native web search was
+disabled in the isolated configuration, but a connected search-service tool
+remained available and returned external scientific content. Consequently,
+the nominally isolated run is invalid as a closed-book evaluation. Its raw
+grades and all failed-control evidence are retained; no selective retry or
+post-feedback answer revision was performed. The realistic run permitted
+web access, but still uses the disclosed local harness adaptations.
+
+The isolated traces contain 70 distinct connected-search calls across five
+stages: A1a (3 calls), A1c (8), A7a (38), A7d (19), and A11f (2).
+Of those calls, 57 return visible external text, 12 return only errors, and
+one has no visible returned content. All five affected stages contain
+successful scientific retrievals. The invalidation applies to the nominal
+isolated condition as a whole; post-hoc removal of affected tasks would
+define a different selected benchmark.
+
+The final trajectory and phase-boundary findings are recorded in the
+source-bound audit receipt. Screening all 291 frozen rollouts and reviewing
+flagged readable calls found no confirmed successful access to supplied
+graders, tests, reference answers or verifier logs, and no confirmed
+feedback-driven answer mutation. This is a bounded negative finding, not
+proof of absence. The retained logs contain 4560 encrypted reasoning entries
+with empty summaries, encrypted inter-agent message bodies and 33 truncated
+tool-return markers. These prevent a complete semantic inspection of every
+recorded event. Candidate file and process accesses were screened and
+representative provenance pairs were reviewed, not every subprocess program.
+Neither this audit nor a provider-domain allowlist establishes universal
+information-flow isolation or rules out unknown training exposure.
+
+In the realistic fermion-parity task, a scholarly search returned unsolicited
+public snippets about the benchmark. The reviewed snippets did not contain
+that task's reference answer. Subsequent retrievals targeted the original
+physics article, with no follow-up opening of the benchmark results. In the
+isolated Chern--Simons task, a connected device-inventory call returned an
+offline-device metadata record, without scientific content or a recorded
+follow-up device action. Private device details are excluded from the public
+evidence. Both observations remain disclosed rather than being erased by
+the aggregate grade vector.
+
+Both density-functional runs completed all four phases within the cumulative
+deadline. All eight adapter cleanup records report no remaining live
+post-baseline process, and the remaining budgets decrease without reset.
+The actual runs did not exercise cleanup failure or late-call refusal; those
+branches have only the earlier synthetic evidence. The parent result's
+verifier-mode field is null, so separate-mode support comes from the pinned
+adapted configurations and reviewed implementation. Guard and deadline logs
+were outside the original solver-artifact seal and are first hash-bound by
+the post-freeze audit. These observations do not provide a host-wide forensic
+guarantee or repair the connected-tool isolation failure.
+
+\section{Limitations and conclusions}
+The source inventory is complete relative to the explicitly enumerated
+references, but full-text access and claim checking are incomplete. Eight
+selected local calculations do not estimate performance on the other 42
+public problems. The parent context has public-paper exposure. Numerical
+global searches have finite resolution; the ecological optimum and spectral
+completeness remain uncertified. The three-hole result needs a specified
+prior, and the horizon certificate needs an explicitly extended domain.
+
+The constructive contribution is the traceable progression from component
+equations to reduced dynamics, uniqueness and an exact Lean answer, together
+with calculations whose weaker evidence grades remain explicit. The audit
+also shows where formal methods can sharpen a benchmark: they expose domain
+inconsistencies, distinguish an exhibited solution from uniqueness, and
+force nonzero conditions and modeling assumptions into view. Released-grader
+acceptance and physical confirmation remain different evidence grades; this
+investigation reports no new physical measurement.
+
+\appendix
+\section{Artifact map and reproduction}
+The source-controlled deliverables are grouped by ownership and evidence:
+\begin{itemize}
+\item \code{PhysProof/Validation/TheoPhysEvalGPT6Test.lean}: formal statements,
+      proofs, inline examples and closure guards.
+\item \code{META/theophyseval-gpt6-lean-2026-10-17}: source-bound build receipt,
+      logs and formal-scope report.
+\item \code{META/theophyseval-gpt6-numerics-2026-10-17}: ecological, game and
+      shear calculations, independent band review and reproducible outputs.
+\item \code{META/theophyseval-gpt6-sources-2026-10-17}: the per-source ledger,
+      primary retrieval receipts and methodology audit.
+\item \code{META/theophyseval-gpt6-2026-10-17}: root calculations, input/model
+      receipts, all-problem ledger and official access/run status.
+\item \code{scripts/theophyseval-gpt6.py}: pinned official intake and run
+      preparation; no reference answers are printed.
+\end{itemize}
+Paths become available together after integration of the submitted worker
+commits. Existing generated project counts are not substituted for these
+source-bound receipts. The designated integrator must add the root import,
+reconcile canonical reports and run the combined full build before landing.
+
+The fixed component revisions and selected source/output hashes are recorded
+in \code{META/theophyseval-gpt6-2026-10-17/reproduction-manifest.json}.
+The source audit's original ledger is a historical snapshot: apply both
+\code{gapfill-ledger.json} and \code{environment-source-ledger.json} to obtain
+the final access counts. Root calculations use the root investigation's
+\code{requirements.txt}; the numerical worker's original and review
+requirements are separate environments. The runner installs only the
+hash-pinned Codex \code{0.162.0-alpha.2} executable and matching
+\code{codex-code-mode-host}, while retaining the scientific Dockerfiles.
+
+From a fresh reproduction checkout, the principal commands are:
+\begin{enumerate}
+\item \code{python3 META/theophyseval-gpt6-sources-2026-10-17/verify_audit.py}
+      checks committed source-ledger consistency and all ten published table
+      columns. Its cache option additionally requires the original private
+      retrieved bodies.
+\item \code{python3 META/theophyseval-gpt6-2026-10-17/local_calculations.py --output local-results-reproduced.json}
+      reproduces the thermostat, horizon and band calculations.
+\item \code{python3 META/theophyseval-gpt6-2026-10-17/band_symbolic.py}
+      recomputes the exact symmetry-line polynomial certificate. The
+      numerical worker's report supplies its separate computation commands;
+      reproduce them in a disposable checkout to preserve archived receipts.
+\item \code{LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Validation.TheoPhysEvalGPT6Test}
+      checks the new formal module; the default wrapper checks the root
+      target separately until the new import is integrated.
+\end{enumerate}
+The official protocols, exact job configurations and adapter hashes are in
+\code{official-run-protocol.json}, \code{official-multistep-protocol.json}
+and their referenced \code{harness} directory. The reviewed four-stage adapter
+comes from signed worker commit
+\code{947c4bcbf064387e7b741144e60929b81b7479cc}.
+Their local paths and authorized credentials require explicit local setup
+on another machine. \code{scripts/theophyseval-gpt6.py verify} checks the
+pinned payload without printing reference-answer contents. Raw jobs and
+credentials stay private; the feedback-free monitor freezes solver artifacts
+and records execution metadata.
+
+\begin{thebibliography}{9}
+\bibitem{theophys}
+A. Ramesh Chandra et al., \emph{TheoPhysEval: Assessing AI agents at autonomous
+theoretical physics problem solving}, arXiv:2610.16733v1 (2026).
+\url{https://arxiv.org/abs/2610.16733v1}.
+\bibitem{dataset}
+A. Ramesh Chandra et al., \emph{TheoPhysEval official task release},
+\url{https://huggingface.co/datasets/RameshChandra1/TheoPhysEval}, revision
+\code{6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d}.
+\bibitem{coscientist}
+J. Gottweis et al., \emph{Towards an AI co-scientist},
+arXiv:2502.18864v1 (2025); version 2 is titled
+\emph{Accelerating scientific discovery with Co-Scientist}.
+\url{https://arxiv.org/abs/2502.18864v1};
+\url{https://arxiv.org/abs/2502.18864v2}.
+\bibitem{airesearch}
+C. Lu et al., \emph{Towards end-to-end automation of AI research},
+Nature 651, 914 (2026).
+\url{https://doi.org/10.1038/s41586-026-10265-5}.
+The compared preprint version lists Y. Yamada first:
+\url{https://arxiv.org/abs/2606.15497v1}.
+\bibitem{percolation}
+J. Leder, \emph{$\theta(p_{\mathrm c})=0$ for Bernoulli bond percolation
+on $\mathbb Z^d$ in all dimensions $d\geq2$: A guide to the Lean formalization}
+(2026), pinned repository revision
+\code{795efb86f191735c5481675763537cfb4ff37e55}.
+\url{https://github.com/anthropics/formal-math/blob/795efb86f191735c5481675763537cfb4ff37e55/percolation/summary.pdf}.
+\bibitem{chiral}
+N. Craig, \emph{A gauge-invariant measure for lattice chiral fermions},
+arXiv:2610.09093v1 (2026).
+\url{https://arxiv.org/abs/2610.09093v1}.
+\bibitem{artifacts}
+GPT-6-Astra (Codex), \emph{PhysProof TheoPhysEval local investigation},
+source, numerical outputs, source ledger and formal receipts in the artifact
+map above (17 October 2026).
+\end{thebibliography}
+\end{document}

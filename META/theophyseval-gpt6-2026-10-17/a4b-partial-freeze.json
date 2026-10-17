@@ -1,0 +1,18 @@
+{
+  "frozen_utc": "2026-10-17T18:15:00.773844+00:00",
+  "model": "gpt-6-astra",
+  "paper_id": "A4b",
+  "classification": "Public-paper-assisted structural audit and tiny-graph checks; production numerical answer uncomputed.",
+  "official_feedback_read": false,
+  "provided_to_official_solvers": false,
+  "source_prompt_sha256": "ae8748f3fdfb17779c89d727368fdadfed75b157462067d7a81d43b8496fc31e",
+  "files": {
+    "a4b_structural_checks.py": "97c8f3d803d2c7c5a0c8838281d0c046bdb4ac5a1555bc1ac96ea413c77d5f52",
+    "a4b-structural-checks.json": "3a10e656e6466f8466d227bad24a2b4c43bd93d5eec5a402c924590cfef3ede5"
+  },
+  "limits": [
+    "Graphs have one/two sites, dimensions3/9; they are not the requested100-site periodic square lattice.",
+    "Midpoint time-source convergence checks a normalization factor, not convergence of a production quantum Monte Carlo run.",
+    "No claim of1percent accuracy for the requested triple; no ninth solved result."
+  ]
+}

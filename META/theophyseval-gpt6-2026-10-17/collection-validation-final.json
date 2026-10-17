@@ -1,0 +1,24 @@
+{
+  "scope": "Synthetic fixtures only; no official grader results read.",
+  "checks": {
+    "feedback_requires_prior_final_seal": true,
+    "missing_job_rejected": true,
+    "wrong_task_identity_rejected": true,
+    "wrong_task_directory_rejected": true,
+    "unfinished_job_rejected": true,
+    "all_94_submissions_frozen_without_feedback": true,
+    "repeat_freeze_is_immutable": true,
+    "four_stage_expansion_produces_50_per_track": true,
+    "positive_timeout_reward_not_accepted": true,
+    "manual_review_excluded_from_automatic_acceptance": true,
+    "exception_messages_not_exported": true,
+    "post_freeze_declared_name_mapping_change_rejected": true,
+    "post_freeze_symlink_retarget_rejected": true,
+    "post_freeze_artifact_change_rejected": true
+  },
+  "source_sha256": {
+    "collect_official.py": "f4c22fd3d0af19af4d177033a61c670cb7b9d13f1b77a1b9b36fd54d131d3c8f",
+    "monitor_official.py": "fd076527df22f514e738ae3f9ffe56bb0324f87ab8196ba7e4df9cc3bd991502",
+    "validate_collection.py": "a35f8bcecc708e76c2cfdd7222cc0d84c79ded612aeee989fb671aa79f1937e5"
+  }
+}
