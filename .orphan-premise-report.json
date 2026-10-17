@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T11:16:59.708059+00:00",
+  "generated": "2026-10-17T12:24:33.827894+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -467,6 +467,64 @@
       "signature_preview": "(m C : \u211d) (\u03b7 : \u211d \u2192 \u211d) (hclust : ExponentialClustering m \u03b7) (hC : 0 < C) : \u2200 r, 0 < r \u2192 C * \u03b7 r ^ 2 \u2264 petzRecoveryBound m C r := by intro r hr unfold petzRecoveryBound exact mul_le_mul_of_nonneg_left (clustering_squared_b"
     },
     {
+      "name": "PhysProof.OSSchwartz.positiveTimeReflectionPairing_spaceReflect",
+      "file": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+      "line": 1308,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.OSSchwartz.IsSpaceReflectInvariant"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.OSSchwartz.IsSpaceReflectInvariant",
+          "base": "IsSpaceReflectInvariant",
+          "bracket": "(",
+          "binder": "hS : IsSpaceReflectInvariant B",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:1298",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{n : \u2115} {B : Test n \u2192\u2097[\u211d] Test n \u2192\u2097[\u211d] \u211d} (hS : IsSpaceReflectInvariant B) (f g : positiveTimeSubmodule n) : positiveTimeReflectionPairing B (positiveTimeSpaceReflect f) (positiveTimeSpaceReflect g) = positiveTimeReflect"
+    },
+    {
+      "name": "PhysProof.OSSchwartz.positiveTimeReflectionPairing_permute",
+      "file": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+      "line": 1319,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.OSSchwartz.IsPermuteInvariant"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.OSSchwartz.IsPermuteInvariant",
+          "base": "IsPermuteInvariant",
+          "bracket": "(",
+          "binder": "hP : IsPermuteInvariant B",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:1303",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{n : \u2115} {B : Test n \u2192\u2097[\u211d] Test n \u2192\u2097[\u211d] \u211d} (hP : IsPermuteInvariant B) (\u03c3 : Equiv.Perm (Fin n)) (f g : positiveTimeSubmodule n) : positiveTimeReflectionPairing B (positiveTimePermute \u03c3 f) (positiveTimePermute \u03c3 g) = posit"
+    },
+    {
       "name": "PhysProof.WilsonEvenTorusLinkReflection.crossingPlaqEven_not_positive",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
       "line": 691,
@@ -804,7 +862,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 92,
+          "producer_count": 94,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -893,7 +951,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 92,
+          "producer_count": 94,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -952,7 +1010,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 92,
+          "producer_count": 94,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -1403,7 +1461,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 92,
+          "producer_count": 94,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -1482,7 +1540,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 92,
+          "producer_count": 94,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -1707,6 +1765,56 @@
         }
       ],
       "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 "
+    },
+    {
+      "name": "PhysProof.OSSchwartz.osSpaceReflect_osPermute",
+      "file": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+      "line": 1402,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.OSSchwartz.IsSpaceReflectInvariant",
+        "PhysProof.OSSchwartz.IsPermuteInvariant"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.OSSchwartz.IsOSReflectionPositive",
+          "base": "IsOSReflectionPositive",
+          "bracket": "(",
+          "binder": "hB : IsOSReflectionPositive B",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:887",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.OSSchwartz.IsSpaceReflectInvariant",
+          "base": "IsSpaceReflectInvariant",
+          "bracket": "(",
+          "binder": "hS : IsSpaceReflectInvariant B",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:1298",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.OSSchwartz.IsPermuteInvariant",
+          "base": "IsPermuteInvariant",
+          "bracket": "(",
+          "binder": "hP : IsPermuteInvariant B",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:1303",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{n : \u2115} (B : Test n \u2192\u2097[\u211d] Test n \u2192\u2097[\u211d] \u211d) (hB : IsOSReflectionPositive B) (hS : IsSpaceReflectInvariant B) (hP : IsPermuteInvariant B) (\u03c3 : Equiv.Perm (Fin n)) (x : OSPreHilbert B hB) : osSpaceReflect B hB hS (osPermute "
     },
     {
       "name": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.fixed_eq_state_of_mem_closed_convex_orbit",
@@ -2111,7 +2219,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 92,
+          "producer_count": 94,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3353,7 +3461,7 @@
           "bracket": "(",
           "binder": "hsa : H_crystal.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 92,
+          "producer_count": 94,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3399,6 +3507,357 @@
         }
       ],
       "signature_preview": "{H_space : Type*} [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (H_crystal : UnboundedOperator H_space) (hsa : H_crystal.IsSelfAdjoint) (E : SpectralMeasure H_crystal hsa) (\u0394 : \u211d) (hg"
+    },
+    {
+      "name": "PhysProof.OSSchwartz.osNullSubmodule_le_comap_positiveTimeSpaceReflect",
+      "file": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+      "line": 1330,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.OSSchwartz.IsSpaceReflectInvariant"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.OSSchwartz.IsOSReflectionPositive",
+          "base": "IsOSReflectionPositive",
+          "bracket": "(",
+          "binder": "hB : IsOSReflectionPositive B",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:887",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.OSSchwartz.IsSpaceReflectInvariant",
+          "base": "IsSpaceReflectInvariant",
+          "bracket": "(",
+          "binder": "hS : IsSpaceReflectInvariant B",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:1298",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{n : \u2115} (B : Test n \u2192\u2097[\u211d] Test n \u2192\u2097[\u211d] \u211d) (hB : IsOSReflectionPositive B) (hS : IsSpaceReflectInvariant B) : osNullSubmodule B hB \u2264 (osNullSubmodule B hB).comap positiveTimeSpaceReflect := by intro f hf rw [Submodule.mem"
+    },
+    {
+      "name": "PhysProof.OSSchwartz.osNullSubmodule_le_comap_positiveTimePermute",
+      "file": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+      "line": 1341,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.OSSchwartz.IsPermuteInvariant"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.OSSchwartz.IsOSReflectionPositive",
+          "base": "IsOSReflectionPositive",
+          "bracket": "(",
+          "binder": "hB : IsOSReflectionPositive B",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:887",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.OSSchwartz.IsPermuteInvariant",
+          "base": "IsPermuteInvariant",
+          "bracket": "(",
+          "binder": "hP : IsPermuteInvariant B",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:1303",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{n : \u2115} (B : Test n \u2192\u2097[\u211d] Test n \u2192\u2097[\u211d] \u211d) (hB : IsOSReflectionPositive B) (hP : IsPermuteInvariant B) (\u03c3 : Equiv.Perm (Fin n)) : osNullSubmodule B hB \u2264 (osNullSubmodule B hB).comap (positiveTimePermute \u03c3) := by intro f h"
+    },
+    {
+      "name": "PhysProof.OSSchwartz.osSpaceReflect_mk",
+      "file": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+      "line": 1358,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.OSSchwartz.IsSpaceReflectInvariant"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.OSSchwartz.IsOSReflectionPositive",
+          "base": "IsOSReflectionPositive",
+          "bracket": "(",
+          "binder": "hB : IsOSReflectionPositive B",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:887",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.OSSchwartz.IsSpaceReflectInvariant",
+          "base": "IsSpaceReflectInvariant",
+          "bracket": "(",
+          "binder": "hS : IsSpaceReflectInvariant B",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:1298",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{n : \u2115} (B : Test n \u2192\u2097[\u211d] Test n \u2192\u2097[\u211d] \u211d) (hB : IsOSReflectionPositive B) (hS : IsSpaceReflectInvariant B) (f : positiveTimeSubmodule n) : osSpaceReflect B hB hS (osQuotientMk B hB f) = osQuotientMk B hB (positiveTimeSpa"
+    },
+    {
+      "name": "PhysProof.OSSchwartz.osSpaceReflect_involutive",
+      "file": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+      "line": 1364,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.OSSchwartz.IsSpaceReflectInvariant"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.OSSchwartz.IsOSReflectionPositive",
+          "base": "IsOSReflectionPositive",
+          "bracket": "(",
+          "binder": "hB : IsOSReflectionPositive B",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:887",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.OSSchwartz.IsSpaceReflectInvariant",
+          "base": "IsSpaceReflectInvariant",
+          "bracket": "(",
+          "binder": "hS : IsSpaceReflectInvariant B",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:1298",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{n : \u2115} (B : Test n \u2192\u2097[\u211d] Test n \u2192\u2097[\u211d] \u211d) (hB : IsOSReflectionPositive B) (hS : IsSpaceReflectInvariant B) (x : OSPreHilbert B hB) : osSpaceReflect B hB hS (osSpaceReflect B hB hS x) = x := by rcases osQuotientMk_surject"
+    },
+    {
+      "name": "PhysProof.OSSchwartz.osPermute_mk",
+      "file": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+      "line": 1380,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.OSSchwartz.IsPermuteInvariant"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.OSSchwartz.IsOSReflectionPositive",
+          "base": "IsOSReflectionPositive",
+          "bracket": "(",
+          "binder": "hB : IsOSReflectionPositive B",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:887",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.OSSchwartz.IsPermuteInvariant",
+          "base": "IsPermuteInvariant",
+          "bracket": "(",
+          "binder": "hP : IsPermuteInvariant B",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:1303",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{n : \u2115} (B : Test n \u2192\u2097[\u211d] Test n \u2192\u2097[\u211d] \u211d) (hB : IsOSReflectionPositive B) (hP : IsPermuteInvariant B) (\u03c3 : Equiv.Perm (Fin n)) (f : positiveTimeSubmodule n) : osPermute B hB hP \u03c3 (osQuotientMk B hB f) = osQuotientMk B hB"
+    },
+    {
+      "name": "PhysProof.OSSchwartz.osPermute_one",
+      "file": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+      "line": 1386,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.OSSchwartz.IsPermuteInvariant"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.OSSchwartz.IsOSReflectionPositive",
+          "base": "IsOSReflectionPositive",
+          "bracket": "(",
+          "binder": "hB : IsOSReflectionPositive B",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:887",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.OSSchwartz.IsPermuteInvariant",
+          "base": "IsPermuteInvariant",
+          "bracket": "(",
+          "binder": "hP : IsPermuteInvariant B",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:1303",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{n : \u2115} (B : Test n \u2192\u2097[\u211d] Test n \u2192\u2097[\u211d] \u211d) (hB : IsOSReflectionPositive B) (hP : IsPermuteInvariant B) (x : OSPreHilbert B hB) : osPermute B hB hP (1 : Equiv.Perm (Fin n)) x = x := by rcases osQuotientMk_surjective B hB x"
+    },
+    {
+      "name": "PhysProof.OSSchwartz.osPermute_symm_apply",
+      "file": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+      "line": 1393,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.OSSchwartz.IsPermuteInvariant"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.OSSchwartz.IsOSReflectionPositive",
+          "base": "IsOSReflectionPositive",
+          "bracket": "(",
+          "binder": "hB : IsOSReflectionPositive B",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:887",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.OSSchwartz.IsPermuteInvariant",
+          "base": "IsPermuteInvariant",
+          "bracket": "(",
+          "binder": "hP : IsPermuteInvariant B",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:1303",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{n : \u2115} (B : Test n \u2192\u2097[\u211d] Test n \u2192\u2097[\u211d] \u211d) (hB : IsOSReflectionPositive B) (hP : IsPermuteInvariant B) (\u03c3 : Equiv.Perm (Fin n)) (x : OSPreHilbert B hB) : osPermute B hB hP \u03c3.symm (osPermute B hB hP \u03c3 x) = x := by rcases o"
+    },
+    {
+      "name": "PhysProof.OSSchwartz.osInnerProduct_osSpaceReflect",
+      "file": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+      "line": 1412,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.OSSchwartz.IsSpaceReflectInvariant"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.OSSchwartz.IsOSReflectionPositive",
+          "base": "IsOSReflectionPositive",
+          "bracket": "(",
+          "binder": "hB : IsOSReflectionPositive B",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:887",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.OSSchwartz.IsSpaceReflectInvariant",
+          "base": "IsSpaceReflectInvariant",
+          "bracket": "(",
+          "binder": "hS : IsSpaceReflectInvariant B",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:1298",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{n : \u2115} (B : Test n \u2192\u2097[\u211d] Test n \u2192\u2097[\u211d] \u211d) (hB : IsOSReflectionPositive B) (hS : IsSpaceReflectInvariant B) (x y : OSPreHilbert B hB) : osInnerProduct B hB (osSpaceReflect B hB hS x) (osSpaceReflect B hB hS y) = osInnerPr"
+    },
+    {
+      "name": "PhysProof.OSSchwartz.osInnerProduct_osPermute",
+      "file": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+      "line": 1423,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.OSSchwartz.IsPermuteInvariant"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.OSSchwartz.IsOSReflectionPositive",
+          "base": "IsOSReflectionPositive",
+          "bracket": "(",
+          "binder": "hB : IsOSReflectionPositive B",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:887",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.OSSchwartz.IsPermuteInvariant",
+          "base": "IsPermuteInvariant",
+          "bracket": "(",
+          "binder": "hP : IsPermuteInvariant B",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:1303",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{n : \u2115} (B : Test n \u2192\u2097[\u211d] Test n \u2192\u2097[\u211d] \u211d) (hB : IsOSReflectionPositive B) (hP : IsPermuteInvariant B) (\u03c3 : Equiv.Perm (Fin n)) (x y : OSPreHilbert B hB) : osInnerProduct B hB (osPermute B hB hP \u03c3 x) (osPermute B hB hP \u03c3 "
     },
     {
       "name": "PhysProof.WightmanTheory.isNonGaussian_implies_field_nonzero",
@@ -3510,7 +3969,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 92,
+          "producer_count": 94,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3589,7 +4048,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 92,
+          "producer_count": 94,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3658,7 +4117,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 92,
+          "producer_count": 94,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3727,7 +4186,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 92,
+          "producer_count": 94,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3891,6 +4350,26 @@
       "defined_kind": "def",
       "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:151",
       "consumer_count": 7,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
+      "symbol": "PhysProof.OSSchwartz.IsPermuteInvariant",
+      "base": "IsPermuteInvariant",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:1303",
+      "consumer_count": 7,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
+      "symbol": "PhysProof.OSSchwartz.IsSpaceReflectInvariant",
+      "base": "IsSpaceReflectInvariant",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:1298",
+      "consumer_count": 6,
       "producer_count": 0,
       "is_opaque_prop": false
     },
@@ -4287,7 +4766,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 292,
-    "total_occurrences": 10809,
+    "total_occurrences": 10831,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -4300,7 +4779,7 @@
       ],
       [
         "Finset",
-        762
+        774
       ],
       [
         "Set",
@@ -4356,7 +4835,7 @@
       ],
       [
         "NeZero",
-        166
+        167
       ],
       [
         "Continuous",
@@ -4414,7 +4893,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 149,
-    "total_occurrences": 4092,
+    "total_occurrences": 4132,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4435,7 +4914,7 @@
       ],
       [
         "State",
-        163
+        185
       ],
       [
         "K",
@@ -4518,6 +4997,10 @@
         35
       ],
       [
+        "positiveTimeSubmodule",
+        34
+      ],
+      [
         "HalfConfig",
         33
       ],
@@ -4532,10 +5015,6 @@
       [
         "BoseFockSpace",
         28
-      ],
-      [
-        "Spacetime",
-        25
       ]
     ]
   },
@@ -4598,26 +5077,26 @@
   },
   "stats": {
     "files_scanned": 761,
-    "declarations_parsed": 21119,
+    "declarations_parsed": 21184,
     "prop_valued_defs": 125,
     "prop_def_unfoldings": 143,
-    "definition_sites": 4934,
+    "definition_sites": 4943,
     "producer_symbols": 1677,
-    "theorems_with_premises": 8557,
+    "theorems_with_premises": 8599,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 4092,
+    "data_alias_premises_skipped": 4132,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
-    "findings_total": 87,
+    "findings_total": 99,
     "by_tier": {
-      "unreachable_theorem": 24,
-      "premise_currently_unsuppliable": 63
+      "unreachable_theorem": 26,
+      "premise_currently_unsuppliable": 73
     },
     "by_severity": {
-      "high": 24,
-      "medium": 63
+      "high": 26,
+      "medium": 73
     },
-    "closed_unreachable": 24,
+    "closed_unreachable": 26,
     "done_and_unreachable": 6
   }
 }

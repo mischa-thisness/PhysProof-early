@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "s966-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "966",
+  "investigation_id": "schwartz-os-time-translate-2026-10-17",
+  "investigation_ids": [
+    "schwartz-os-time-translate-2026-10-17",
+    "wilson-transfer-fluctuation-gap-2026-10-17",
+    "grid-isoperimetry-conditional-entropy-2026-10-17"
+  ],
+  "title": "Osterwalder-Schrader forward-time translation semigroup and adjoint duality, compressed fluctuation transfer operator, and 2D torus quantum conditional entropy",
+  "outcome": "Proved 26 pure-kernel Osterwalder-Schrader forward-time translation declarations (positiveTimeBlockTranslate, neg_timeReflectSpacetime_eq_spaceReflectSpacetime, positiveTimeReflectionPairing_blockTranslate, osNullSubmodule_le_comap_positiveTimeBlockTranslate, osBlockTranslate, osInnerProduct_osBlockTranslate_left, osTimeTranslate, osInnerProduct_osTimeTranslate_symm, isBlockTranslateInvariant_reflectedProductForm_integral) in SchwartzTestFunctions.lean (1f25f2285, confirming Heartbeat 751's falsifier with the spatial-parity adjoint refinement), proved 22 pure-kernel compressed fluctuation transfer declarations (vacuumProj_eq_rankOne, norm_fluctuationProj_sq_eq_norm_sq_sub_norm_inner_unitState_sq, fluctuationTransfer, fluctuationTransfer_eq_adjoint_mul, re_inner_transfer_pow_fluctuationProj_le_sub_norm_inner_unitState_sq) in WilsonTransferL2SquareRoot.lean (512d2542f), proved 15 pure-kernel quantum conditional entropy declarations (conditionalEntropy, conditionalEntropy_add_mutualInformation, conditionalEntropy_compl_right, conditionalEntropy_chain_rule, mutualInformation_chain_rule, abs_conditionalEntropy_le_half_log_add_boundary_sq) in GridIsoperimetry.lean (6baa03b4a), verified a full 9,079-job build (21,771 declarations), and rebuilt the Proof Atlas (20,019 nodes).",
+  "changes": [
+    "Proved blockTranslate_add, positiveTimeBlockTranslate, coe_positiveTimeBlockTranslate, positiveTimeBlockTranslate_zero, positiveTimeBlockTranslate_add, time_nonneg_add, time_nonneg_spaceReflectSpacetime, neg_timeReflectSpacetime_eq_spaceReflectSpacetime, IsBlockTranslateInvariant, IsBlockTranslateInvariant.apply_left, positiveTimeReflectionPairing_blockTranslate, osNullSubmodule_le_comap_positiveTimeBlockTranslate, osBlockTranslate, osBlockTranslate_mk, osBlockTranslate_zero, osBlockTranslate_add, osInnerProduct_osBlockTranslate_left, osInnerProduct_osBlockTranslate_symm_of_spaceReflectSpacetime_eq, timeSpacetime, timeSpacetime_coord, spaceReflectSpacetime_timeSpacetime, osTimeTranslate, osInnerProduct_osTimeTranslate_symm, isBlockTranslateInvariant_reflectedProductForm_integral, isSpaceReflectInvariant_reflectedProductForm, and isPermuteInvariant_reflectedProductForm in PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean.",
+    "Proved vacuumProj_eq_rankOne, vacuumProj_apply, norm_vacuumProj_apply, vacuumProj_unitState, fluctuationProj_unitState, inner_unitState_fluctuationProj, vacuumProj_eq_zero_iff_inner_unitState_eq_zero, fluctuationProj_eq_self_iff_inner_unitState_eq_zero, norm_fluctuationProj_sq_eq_norm_sq_sub_norm_inner_unitState_sq, norm_vacuumProj_le, norm_fluctuationProj_le, fluctuationTransfer, fluctuationTransfer_apply, fluctuationTransfer_zero, fluctuationTransfer_unitState, fluctuationTransfer_eq_adjoint_mul, fluctuationTransfer_adjoint_eq_self, inner_fluctuationTransfer_eq_inner_transfer_fluctuationProj, re_inner_fluctuationTransfer_self_eq_norm_sqrtTransfer_fluctuationProj_sq, re_inner_fluctuationTransfer_self_nonneg, re_inner_fluctuationTransfer_self_le_norm_fluctuationProj_sq, and re_inner_transfer_pow_fluctuationProj_le_sub_norm_inner_unitState_sq in PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean.",
+    "Proved conditionalEntropy, conditionalEntropy_add_mutualInformation, mutualInformation_eq_vonNeumannEntropy_sub_conditionalEntropy, conditionalEntropy_empty_left, conditionalEntropy_empty_right, conditionalEntropy_self, conditionalEntropy_subset, conditionalEntropy_compl_right, conditionalEntropy_compl_left, conditionalEntropy_chain_rule, mutualInformation_chain_rule, conditionalEntropy_le_vonNeumannEntropy_union, neg_conditionalEntropy_le_vonNeumannEntropy, conditionalEntropy_le_half_log_add_boundary_sq, and abs_conditionalEntropy_le_half_log_add_boundary_sq in PhysProof/Targets/GridIsoperimetry.lean."
+  ],
+  "uncertainty": "Establishing the OS contraction semigroup positivity and Cauchy-Schwarz log-convexity inequality (<x, T_t x>^2 <= <x, x><x, T_{2t} x>) for osTimeTranslate on OSPreHilbert B hB and relating fluctuationTransfer powers to transfer powers under vacuum invariance remain open.",
+  "next_decision": "Prove semigroup laws, positivity (<x, osTimeTranslate t x>_OS >= 0 via half-time shift t/2), and Cauchy-Schwarz log-convexity for osTimeTranslate in SchwartzTestFunctions.lean, and prove fluctuation-subspace invariance and power commutation under unitState-preserving transfer operators in WilsonTransferL2SquareRoot.lean.",
+  "evidence": [
+    {
+      "label": "Schwartz OS time-translation semigroup validation receipt",
+      "path": "META/schwartz-os-time-translate-2026-10-17/validation.json"
+    },
+    {
+      "label": "Wilson L2 compressed fluctuation transfer validation receipt",
+      "path": "META/wilson-transfer-fluctuation-gap-2026-10-17/validation.json"
+    },
+    {
+      "label": "Grid quantum conditional entropy validation receipt",
+      "path": "META/grid-isoperimetry-conditional-entropy-2026-10-17/validation.json"
+    },
+    {
+      "label": "Session 966 journal",
+      "path": "JOURNAL/session-966.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T13:23:00.000000Z"
+}

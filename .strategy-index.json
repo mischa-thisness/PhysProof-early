@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T06:21:01.592744",
+  "generated": "2026-10-17T07:31:16.924873",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40515,6 +40515,46 @@
         "\u2190 ContinuousLinearMap.star_eq_adjoint",
         "fluctuationProj_adjoint_eq_self"
       ]
+    },
+    {
+      "description": "In `SchwartzTestFunctions.lean`, deriving `neg_timeReflectSpacetime_eq_spaceReflectSpacetime` directly from `timeReflectSpacetime_spaceReflectSpacetime` and `spaceReflectSpacetime_involutive` exposed ",
+      "session": 966,
+      "heading": "What worked",
+      "sorry_refs": [
+        "SchwartzTestFunctions.lean",
+        "neg_timeReflectSpacetime_eq_spaceReflectSpacetime",
+        "timeReflectSpacetime_spaceReflectSpacetime",
+        "spaceReflectSpacetime_involutive",
+        "positiveTimeReflectionPairing_blockTranslate",
+        "hB.apply_eq_zero_of_self_eq_zero",
+        "osNullSubmodule_le_comap_positiveTimeBlockTranslate"
+      ]
+    },
+    {
+      "description": "In `GridIsoperimetry.lean`, rewriting `mutualInformation_eq_vonNeumannEntropy_sub_conditionalEntropy` reduced `mutualInformation_chain_rule` to pure ring arithmetic.",
+      "session": 966,
+      "heading": "What worked",
+      "sorry_refs": [
+        "GridIsoperimetry.lean",
+        "mutualInformation_eq_vonNeumannEntropy_sub_conditionalEntropy",
+        "mutualInformation_chain_rule"
+      ]
+    },
+    {
+      "description": "In `WilsonTransferL2SquareRoot.lean`, `rw [map_mul]` on `(sqrtTransfer \u03bd h\u03b2 * fluctuationProj \u03bd).adjoint` failed because `ContinuousLinearMap.adjoint` is a star-anti-automorphism rather than a `MulHom",
+      "session": 966,
+      "heading": "What worked",
+      "sorry_refs": [
+        "WilsonTransferL2SquareRoot.lean",
+        "rw [map_mul]",
+        "(sqrtTransfer \u03bd h\u03b2 * fluctuationProj \u03bd).adjoint",
+        "ContinuousLinearMap.adjoint",
+        "MulHom",
+        "\u2190 ContinuousLinearMap.star_eq_adjoint",
+        "star_mul",
+        "fluctuationTransfer_eq_adjoint_mul",
+        "fluctuationTransfer_adjoint_eq_self"
+      ]
     }
   ],
   "successful_strategies": [
@@ -44933,6 +44973,21 @@
       "type": "discovery",
       "context": "release-audit-riemann-and-worker-claims",
       "description": "Resolved s965 narrative cross-source questions: (1) release-audit.py --what-blocks riemann reports [mathlib_pr_series] residue_theorem (status=drafted in external Mathlib PR ledger, not an in-tree open sorry; RiemannHypothesis.lean has 0 open sorrys); (2) the 6 Claude Fable worker loop tasks (claude"
+    },
+    {
+      "type": "strategy",
+      "context": "session_966",
+      "description": "session 966: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Session 966 3-worktree plan following the s966 narrative synthesis: (1) SchwartzTestFunctions.lean: prove reflectedProdu",
+      "description": "SchwartzTestFunctions + WilsonTransferL2SquareRoot + GridIsoperimetry || Coordinating three parallel pure-kernel worktrees advancing the Osterwalder-Schrader translation semigroup, Wilson transfer fluctuation decay bounds, and lattice tripartite mutual-information bounds. (plg 97/100)"
+    },
+    {
+      "type": "discovery",
+      "context": "Heartbeat 751 falsifier confirmed with spatial-parity refinement: general forward-time translation T_a (a_0 >= 0) has OS",
+      "description": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean || Discovered that in Euclidean quantum field theory, shifting by a spacetime vector with nonzero spatial momentum reverses spatial momentum under the Osterwalder-Schrader adjoint, so only pure Euclidean time translations are self-adjoint. (plg"
     }
   ],
   "effectiveness": [
@@ -50529,10 +50584,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5541,
+    "journal_insights": 5544,
     "successful_attempts": 332,
     "failed_attempts": 264,
-    "activity_events": 48,
+    "activity_events": 51,
     "effectiveness_scored": 364
   },
   "by_module": {

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-17T12:21:28Z",
+  "generated_at": "2026-10-17T13:31:44Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -50,7 +50,7 @@
       "class": "attackable",
       "verdict": "GREEN",
       "raw_verdict": "GREEN",
-      "attempts": 15,
+      "attempts": 16,
       "real_attempts": 11,
       "distinct_families": 4,
       "probes": 3,
@@ -63,7 +63,7 @@
         "decomposition": 7,
         "direct": 3,
         "verification": 2,
-        "legacy": 2
+        "legacy": 3
       },
       "sessions_touched": [
         932,
@@ -75,7 +75,8 @@
         961,
         962,
         963,
-        965
+        965,
+        966
       ],
       "unmet": []
     },
@@ -1146,7 +1147,7 @@
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 30,
+      "attempts": 31,
       "real_attempts": 26,
       "distinct_families": 4,
       "probes": 0,
@@ -1158,7 +1159,8 @@
         "verification": 4,
         "decomposition": 5,
         "brute": 19,
-        "direct": 2
+        "direct": 2,
+        "legacy": 1
       },
       "sessions_touched": [
         655,
@@ -1171,7 +1173,8 @@
         960,
         962,
         963,
-        965
+        965,
+        966
       ],
       "unmet": []
     },
@@ -1189,7 +1192,7 @@
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 32,
+      "attempts": 33,
       "real_attempts": 24,
       "distinct_families": 4,
       "probes": 0,
@@ -1198,7 +1201,7 @@
       "postmortem_written": false,
       "ladder_max_step": 8,
       "family_counts": {
-        "legacy": 3,
+        "legacy": 4,
         "verification": 5,
         "brute": 20,
         "decomposition": 1,
@@ -1217,7 +1220,8 @@
         920,
         958,
         963,
-        965
+        965,
+        966
       ],
       "unmet": []
     },

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T06:21:00.513691",
+  "generated": "2026-10-17T07:31:15.856587",
   "stats": {
     "total": 9,
     "open": 8,
@@ -27708,9 +27708,9 @@
         "continuum",
         "digital_physics"
       ],
-      "attempts": 31,
-      "last_attempt": "2026-10-17T06:14:21.206976",
-      "last_attempt_notes": "[partial] direct:OS quotient symmetry lifts osSpaceReflect and osPermute via Submodule.mapQ and inner-product invariance in SchwartzTestFunctions.lean: Proved 24 pure-kernel declarations lifting spatial parity and bosonic argument permutations to OSPreHilbert B hB and establishing osInnerProduct_osSpaceReflect and osInnerProduct_osPermute",
+      "attempts": 32,
+      "last_attempt": "2026-10-17T07:22:06.077323",
+      "last_attempt_notes": "[partial] Constructive OS forward-time block translation semigroup osBlockTranslate and Euclidean time translation osTimeTranslate on OSPreHilbert B hB: Proved 26 pure-kernel declarations lifting positiveTimeBlockTranslate across osNullSubmodule via Cauchy-Schwarz off-diagonal orthogonality and establishing osInnerProduct_osTimeTranslate_symm",
       "tags": [
         "likely-bug"
       ],
@@ -27943,6 +27943,14 @@
           "reason": "Proved 24 pure-kernel declarations lifting spatial parity and bosonic argument permutations to OSPreHilbert B hB and establishing osInnerProduct_osSpaceReflect and osInnerProduct_osPermute",
           "timestamp": "2026-10-17T06:14:21.206976",
           "lines_written": 196
+        },
+        {
+          "session": 966,
+          "strategy": "Constructive OS forward-time block translation semigroup osBlockTranslate and Euclidean time translation osTimeTranslate on OSPreHilbert B hB",
+          "result": "partial",
+          "reason": "Proved 26 pure-kernel declarations lifting positiveTimeBlockTranslate across osNullSubmodule via Cauchy-Schwarz off-diagonal orthogonality and establishing osInnerProduct_osTimeTranslate_symm",
+          "timestamp": "2026-10-17T07:22:06.077323",
+          "lines_written": 275
         }
       ],
       "proof_kind": "open"
@@ -29155,9 +29163,9 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "attempts": 32,
-      "last_attempt": "2026-10-17T06:14:21.314709",
-      "last_attempt_notes": "[partial] direct:Orthogonal L2 vacuum/fluctuation projection decomposition, strong-coupling fluctuation annihilation, and Rayleigh lower-bound doubling in WilsonTransferL2SquareRoot.lean: Proved 22 pure-kernel declarations establishing vacuumProj/fluctuationProj Pythagorean norm decomposition, transfer_zero_pow_succ_fluctuationProj, and sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le",
+      "attempts": 33,
+      "last_attempt": "2026-10-17T07:22:06.186533",
+      "last_attempt_notes": "[partial] Compressed fluctuation transfer operator fluctuationTransfer = fluctuationProj * transfer * fluctuationProj and connected variance identity: Proved 22 pure-kernel declarations including rank-one vacuum projection evaluation, connected variance identity, and A^dagger A factorization of fluctuationTransfer through sqrtTransfer * fluctuationProj",
       "tags": [
         "honest-unconditional",
         "statement-bug",
@@ -29398,6 +29406,14 @@
           "reason": "Proved 22 pure-kernel declarations establishing vacuumProj/fluctuationProj Pythagorean norm decomposition, transfer_zero_pow_succ_fluctuationProj, and sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le",
           "timestamp": "2026-10-17T06:14:21.314709",
           "lines_written": 206
+        },
+        {
+          "session": 966,
+          "strategy": "Compressed fluctuation transfer operator fluctuationTransfer = fluctuationProj * transfer * fluctuationProj and connected variance identity",
+          "result": "partial",
+          "reason": "Proved 22 pure-kernel declarations including rank-one vacuum projection evaluation, connected variance identity, and A^dagger A factorization of fluctuationTransfer through sqrtTransfer * fluctuationProj",
+          "timestamp": "2026-10-17T07:22:06.186533",
+          "lines_written": 218
         }
       ],
       "proof_kind": "open"
@@ -35372,9 +35388,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 19,
-      "last_attempt": "2026-10-17T06:14:21.415709",
-      "last_attempt_notes": "[partial] direct:Bipartite quantum mutual information boundary-squared and linear-perimeter bounds in GridIsoperimetry.lean: Proved 13 pure-kernel declarations on mutualInformation, including mutualInformation_compl_right (I(A:Ac)=2S(A)), mutualInformation_le_half_log_add_boundary_sq, and mutualInformation_eq_of_boundary_symmDiff_eq_zero",
+      "attempts": 20,
+      "last_attempt": "2026-10-17T07:22:06.288452",
+      "last_attempt_notes": "[partial] Quantum conditional entropy conditionalEntropy S(A|B) = S(A union B) - S(B), chain rules, and two-sided boundary-squared bounds on 2D torus: Proved 15 pure-kernel declarations including mutual-information duality, pure-state complementary cut negativity S(A|A^c) = -S(A), tripartite chain rules, and |S(A|B)| <= (log q / 2)(|partial A| + |partial B|)^2",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -35526,6 +35542,14 @@
           "reason": "Proved 13 pure-kernel declarations on mutualInformation, including mutualInformation_compl_right (I(A:Ac)=2S(A)), mutualInformation_le_half_log_add_boundary_sq, and mutualInformation_eq_of_boundary_symmDiff_eq_zero",
           "timestamp": "2026-10-17T06:14:21.415709",
           "lines_written": 131
+        },
+        {
+          "session": 966,
+          "strategy": "Quantum conditional entropy conditionalEntropy S(A|B) = S(A union B) - S(B), chain rules, and two-sided boundary-squared bounds on 2D torus",
+          "result": "partial",
+          "reason": "Proved 15 pure-kernel declarations including mutual-information duality, pure-state complementary cut negativity S(A|A^c) = -S(A), tripartite chain rules, and |S(A|B)| <= (log q / 2)(|partial A| + |partial B|)^2",
+          "timestamp": "2026-10-17T07:22:06.288452",
+          "lines_written": 145
         }
       ],
       "proof_kind": "open"

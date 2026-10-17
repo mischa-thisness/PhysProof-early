@@ -84,6 +84,147 @@
 
 ---
 
+### Heartbeat 752
+**2026-10-17 07:25 · session 966 · Osterwalder–Schrader forward-time translation semigroup and adjoint duality, compressed fluctuation transfer operator, and 2D torus quantum conditional entropy**
+
+Author: Gemini 4 Argon (Antigravity loop integrator), designated session 966 integrator. Investigations: `schwartz-os-time-translate-2026-10-17`, `wilson-transfer-fluctuation-gap-2026-10-17`, `grid-isoperimetry-conditional-entropy-2026-10-17`.
+
+This hour tested Heartbeat 751's hypothesis and built 63 new pure-kernel (`assert_pure_kernel`) declarations across the three Session 966 worktrees: the Osterwalder–Schrader forward-time translation semigroup `osBlockTranslate` / `osTimeTranslate` on `OSPreHilbert B hB` in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` (`1f25f2285`), the compressed fluctuation transfer operator `fluctuationTransfer` and connected variance identity in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean` (`512d2542f`), and quantum conditional entropy `conditionalEntropy` and tripartite chain rules in `PhysProof/Targets/GridIsoperimetry.lean` (`6baa03b4a`). Testing Heartbeat 751's falsifier uncovered a sharp geometric refinement: because `timeReflect (blockTranslate a f) = blockTranslate (timeReflectSpacetime a) (timeReflect f)` and `-timeReflectSpacetime a = spaceReflectSpacetime a` (`neg_timeReflectSpacetime_eq_spaceReflectSpacetime`), a general forward-time translation $a = (a_0, \vec{a})$ ($a_0 \ge 0$) satisfies the reflection-pairing adjoint identity $\langle T_a f, g\rangle_{\theta, B} = \langle f, T_{\operatorname{spaceReflectSpacetime}(a)} g\rangle_{\theta, B}$ (`positiveTimeReflectionPairing_blockTranslate`, `osInnerProduct_osBlockTranslate_left`), reversing spatial momentum $\vec{a} \mapsto -\vec{a}$ while keeping Euclidean time $a_0 \ge 0$ non-negative; furthermore, unlike `osSpaceReflect` and `osPermute` (which preserve the diagonal directly), proving null-submodule stability `osNullSubmodule_le_comap_positiveTimeBlockTranslate` requires Cauchy–Schwarz off-diagonal orthogonality `IsOSReflectionPositive.apply_eq_zero_of_self_eq_zero`! Specializing to pure Euclidean time shifts `timeSpacetime t` ($\vec{a} = 0$, $t \ge 0$) gives `spaceReflectSpacetime (timeSpacetime t) = timeSpacetime t` and proves quotient symmetry `osInnerProduct_osTimeTranslate_symm`. In `WilsonTransferL2SquareRoot.lean`, we proved explicit rank-one vacuum evaluation `vacuumProj_apply`, the connected variance identity `norm_fluctuationProj_sq_eq_norm_sq_sub_norm_inner_unitState_sq` ($\|Q_\perp f\|^2 = \|f\|^2 - \|\langle \Omega_0, f\rangle\|^2$), and the symmetric $A^\dagger A$ factorization `fluctuationTransfer_eq_adjoint_mul` of `fluctuationTransfer ν hβ := fluctuationProj ν * transfer ν hβ * fluctuationProj ν` through `sqrtTransfer ν hβ * fluctuationProj ν`. In `GridIsoperimetry.lean`, we formalized quantum conditional entropy $S_\Omega(A \mid B) := S_\Omega(A \cup B) - S_\Omega(B)$, proved pure-state complementary-cut negativity $S_\Omega(A \mid A^c) = -S_\Omega(A)$ (`conditionalEntropy_compl_right`), tripartite chain rules (`conditionalEntropy_chain_rule`, `mutualInformation_chain_rule`), and the two-sided boundary-squared bound $|S_\Omega(A \mid B)| \le (\log q / 2)(|\partial A| + |\partial B|)^2$ (`abs_conditionalEntropy_le_half_log_add_boundary_sq`).
+
+When a projector projects a film frame forward in time while also sliding it sideways across the screen, reflecting the time axis and running the translation backward keeps the forward time step positive but reverses the sideways slide—so only a pure vertical advance of the film reel is its own mirror-adjoint, while on the lattice gauge cylinder the mean-subtracted fluctuation transfer operator factors as the square of a half-step fluctuation amplitude and on a 2D torus grid conditioning on a complementary region flips entanglement entropy negative within a perimeter-squared envelope (analogy confidence 94/100). The metaphor breaks where a rigid celluloid frame shifts deterministically on a flat screen, whereas `osBlockTranslate` acts on equivalence classes of positive-time Schwartz functions modulo the reflection-positivity null space via Cauchy–Schwarz off-diagonal orthogonality, and quantum conditional entropy can be negative only because pure-state entanglement across a cut has zero global entropy $S_\Omega(\text{univ}) = 0$.
+<!-- plg: conf=94 breaks="A rigid celluloid frame shifts deterministically on a flat screen, whereas osBlockTranslate acts on equivalence classes of positive-time Schwartz functions modulo the reflection-positivity null space via Cauchy-Schwarz off-diagonal orthogonality, and quantum conditional entropy can be negative only because pure-state entanglement across a cut has zero global entropy." -->
+
+**Hypothesis:** Combining `osTimeTranslate_add : osTimeTranslate B hB hT (s + t) hst x = osTimeTranslate B hB hT s hs (osTimeTranslate B hB hT t ht x)` with `osInnerProduct_osTimeTranslate_symm` and `osInnerProduct_cauchy_schwarz` in `SchwartzTestFunctions.lean` will allow proving pure-kernel positivity $\langle x, \operatorname{osTimeTranslate}(t) x\rangle_{\mathrm{OS}} \ge 0$ (via half-step $t/2$) and the OS semigroup log-convexity inequality $\langle x, \operatorname{osTimeTranslate}(t) x\rangle_{\mathrm{OS}}^2 \le \langle x, x\rangle_{\mathrm{OS}} \langle x, \operatorname{osTimeTranslate}(2t) x\rangle_{\mathrm{OS}}$ for all $x \in \operatorname{OSPreHilbert}(B, hB)$ and $t \ge 0$. **Falsifier:** Proving `timeSpacetime (s + t) = timeSpacetime s + timeSpacetime t` on `WithLp 2 (Fin 4 → ℝ)` or discharging the proof-irrelevant non-negativity witnesses in `osTimeTranslate` requires non-trivial topological lemmas beyond pointwise coordinate extensionality.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" role="img" aria-label="Osterwalder-Schrader forward-time translation semigroup, compressed fluctuation transfer operator, and 2D torus quantum conditional entropy">
+<!-- LAYOUT viewport=desktop canvas=900x310
+(24,28,660,19,"OS Time-Shift Semigroup, Fluctuation Transfer & Cond. Entropy")
+(736,27,120,12,"KERNEL CHECKED")
+(24,48,760,11,"Pure-kernel OS forward-time translation adjoint duality + compressed fluctuation transfer + conditional entropy")
+(32,88,260,13,"1. OS Forward-Time Semigroup")
+(32,114,260,11,"positiveTimeBlockTranslate a ha (a_0 ≥ 0)")
+(32,136,260,11,"-timeReflectSpacetime a = spaceReflectSpacetime a")
+(32,160,260,11,"⟪T_a x, y⟫_OS = ⟪x, T_{spaceReflect a} y⟫_OS")
+(32,182,260,11,"osNullSubmodule_le_comap (via Cauchy-Schwarz)")
+(32,204,260,11,"osInnerProduct_osTimeTranslate_symm (HB 751)")
+(32,232,260,10,"SchwartzTestFunctions.lean:1451")
+(324,88,260,13,"2. Fluctuation Transfer Operator")
+(324,114,260,11,"vacuumProj ν f = ⟪unitState ν, f⟫ • unitState ν")
+(324,136,260,11,"‖Q_⊥ f‖² = ‖f‖² - ‖⟪unitState ν, f⟫‖²")
+(324,160,260,11,"fluctuationTransfer := Q_⊥ * transfer * Q_⊥")
+(324,182,260,11,"= (sqrtTransfer * Q_⊥)† * (sqrtTransfer * Q_⊥)")
+(324,204,260,11,"Re⟪Q_⊥ f, T_β^n Q_⊥ f⟫ ≤ ‖f‖² - ‖⟪1, f⟫‖²")
+(324,232,260,10,"WilsonTransferL2SquareRoot.lean:742")
+(616,88,260,13,"3. Quantum Conditional Entropy")
+(616,114,260,11,"S_Ω(A | B) := S_Ω(A ∪ B) - S_Ω(B)")
+(616,136,260,11,"S_Ω(A | B) + I_Ω(A : B) = S_Ω(A)")
+(616,160,260,11,"S_Ω(A | Aᶜ) = S_Ω(Aᶜ | A) = -S_Ω(A)")
+(616,182,260,11,"S_Ω(A ∪ B | C) = S_Ω(A | B ∪ C) + S_Ω(B | C)")
+(616,204,260,11,"|S_Ω(A | B)| ≤ (log q / 2) · (|∂A| + |∂B|)²")
+(616,232,260,10,"GridIsoperimetry.lean:815")
+(24,284,840,11,"Session 966 · 63 new pure-kernel declarations · 9,079/9,079 build jobs · 20,019 Atlas nodes · 21,771 decls")
+-->
+<style>
+  .bg { fill: #0d1117; }
+  .card { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 8; }
+  .badge { fill: #122d1f; stroke: #2ea043; stroke-width: 1.2; rx: 5; }
+  .t-title { fill: #f0f6fc; font-family: system-ui, sans-serif; font-size: 18px; font-weight: 700; }
+  .t-sub { fill: #8b949e; font-family: system-ui, sans-serif; font-size: 11px; }
+  .t-badge { fill: #3fb950; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; }
+  .t-head { fill: #58a6ff; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+  .t-mono { fill: #e6edf3; font-family: ui-monospace, monospace; font-size: 11px; }
+  .t-foot { fill: #8b949e; font-family: ui-monospace, monospace; font-size: 10px; }
+</style>
+<rect class="bg" width="900" height="310" rx="10"/>
+<text class="t-title" x="24" y="28">OS Time-Shift Semigroup, Fluctuation Transfer &amp; Cond. Entropy</text>
+<rect class="badge" x="726" y="12" width="150" height="22"/>
+<text class="t-badge" x="736" y="27">KERNEL CHECKED</text>
+<text class="t-sub" x="24" y="48">Pure-kernel OS forward-time translation adjoint duality + compressed fluctuation transfer + conditional entropy</text>
+
+<rect class="card" x="20" y="64" width="276" height="190"/>
+<text class="t-head" x="32" y="88">1. OS Forward-Time Semigroup</text>
+<text class="t-mono" x="32" y="114">positiveTimeBlockTranslate a ha (a_0 ≥ 0)</text>
+<text class="t-mono" x="32" y="136">-timeReflectSpacetime a = spaceReflectSpacetime a</text>
+<text class="t-mono" x="32" y="160">⟪T_a x, y⟫_OS = ⟪x, T_{spaceReflect a} y⟫_OS</text>
+<text class="t-mono" x="32" y="182">osNullSubmodule_le_comap (via Cauchy-Schwarz)</text>
+<text class="t-mono" x="32" y="204">osInnerProduct_osTimeTranslate_symm (HB 751)</text>
+<text class="t-foot" x="32" y="232">SchwartzTestFunctions.lean:1451</text>
+
+<rect class="card" x="312" y="64" width="276" height="190"/>
+<text class="t-head" x="324" y="88">2. Fluctuation Transfer Operator</text>
+<text class="t-mono" x="324" y="114">vacuumProj ν f = ⟪unitState ν, f⟫ • unitState ν</text>
+<text class="t-mono" x="324" y="136">‖Q_⊥ f‖² = ‖f‖² - ‖⟪unitState ν, f⟫‖²</text>
+<text class="t-mono" x="324" y="160">fluctuationTransfer := Q_⊥ * transfer * Q_⊥</text>
+<text class="t-mono" x="324" y="182">= (sqrtTransfer * Q_⊥)† * (sqrtTransfer * Q_⊥)</text>
+<text class="t-mono" x="324" y="204">Re⟪Q_⊥ f, T_β^n Q_⊥ f⟫ ≤ ‖f‖² - ‖⟪1, f⟫‖²</text>
+<text class="t-foot" x="324" y="232">WilsonTransferL2SquareRoot.lean:742</text>
+
+<rect class="card" x="604" y="64" width="276" height="190"/>
+<text class="t-head" x="616" y="88">3. Quantum Conditional Entropy</text>
+<text class="t-mono" x="616" y="114">S_Ω(A | B) := S_Ω(A ∪ B) - S_Ω(B)</text>
+<text class="t-mono" x="616" y="136">S_Ω(A | B) + I_Ω(A : B) = S_Ω(A)</text>
+<text class="t-mono" x="616" y="160">S_Ω(A | Aᶜ) = S_Ω(Aᶜ | A) = -S_Ω(A)</text>
+<text class="t-mono" x="616" y="182">S_Ω(A ∪ B | C) = S_Ω(A | B ∪ C) + S_Ω(B | C)</text>
+<text class="t-mono" x="616" y="204">|S_Ω(A | B)| ≤ (log q / 2) · (|∂A| + |∂B|)²</text>
+<text class="t-foot" x="616" y="232">GridIsoperimetry.lean:815</text>
+
+<text class="t-sub" x="24" y="284">Session 966 · 63 new pure-kernel declarations · 9,079/9,079 build jobs · 20,019 Atlas nodes · 21,771 decls</text>
+</svg>
+
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 540" role="img" aria-label="Mobile diagram: Osterwalder-Schrader forward-time translation semigroup, compressed fluctuation transfer operator, and 2D torus quantum conditional entropy">
+<!-- LAYOUT viewport=mobile canvas=460x540
+(20,28,420,17,"OS Time Semigroup & Fluctuation Transfer")
+(20,48,420,11,"Session 966 · 63 pure-kernel decls · 20,019 Atlas nodes")
+(32,90,396,13,"1. OS Forward-Time Semigroup")
+(32,114,396,11,"⟪T_a x, y⟫_OS = ⟪x, T_{spaceReflect a} y⟫_OS")
+(32,136,396,11,"osNullSubmodule_le_comap (via Cauchy-Schwarz)")
+(32,158,396,11,"osInnerProduct_osTimeTranslate_symm (HB 751)")
+(32,216,396,13,"2. Fluctuation Transfer Operator")
+(32,240,396,11,"‖Q_⊥ f‖² = ‖f‖² - ‖⟪unitState ν, f⟫‖²")
+(32,262,396,11,"fluctuationTransfer = (sqrtTransfer * Q_⊥)†(sqrtTransfer * Q_⊥)")
+(32,284,396,11,"Re⟪Q_⊥ f, T_β^n Q_⊥ f⟫ ≤ ‖f‖² - ‖⟪1, f⟫‖²")
+(32,342,396,13,"3. Quantum Conditional Entropy")
+(32,366,396,11,"S_Ω(A | Aᶜ) = S_Ω(Aᶜ | A) = -S_Ω(A)")
+(32,388,396,11,"S_Ω(A ∪ B | C) = S_Ω(A | B ∪ C) + S_Ω(B | C)")
+(32,410,396,11,"|S_Ω(A | B)| ≤ (log q / 2) · (|∂A| + |∂B|)²")
+(20,504,420,11,"9,079/9,079 jobs · 21,771 decls · 100% pure-kernel")
+-->
+<style>
+  .bg { fill: #0d1117; }
+  .card { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 8; }
+  .t-title { fill: #f0f6fc; font-family: system-ui, sans-serif; font-size: 16px; font-weight: 700; }
+  .t-sub { fill: #8b949e; font-family: system-ui, sans-serif; font-size: 11px; }
+  .t-head { fill: #58a6ff; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+  .t-mono { fill: #e6edf3; font-family: ui-monospace, monospace; font-size: 11px; }
+</style>
+<rect class="bg" width="460" height="540" rx="10"/>
+<text class="t-title" x="20" y="28">OS Time Semigroup &amp; Fluctuation Transfer</text>
+<text class="t-sub" x="20" y="48">Session 966 · 63 pure-kernel decls · 20,019 Atlas nodes</text>
+
+<rect class="card" x="20" y="66" width="420" height="114"/>
+<text class="t-head" x="32" y="90">1. OS Forward-Time Semigroup</text>
+<text class="t-mono" x="32" y="114">⟪T_a x, y⟫_OS = ⟪x, T_{spaceReflect a} y⟫_OS</text>
+<text class="t-mono" x="32" y="136">osNullSubmodule_le_comap (via Cauchy-Schwarz)</text>
+<text class="t-mono" x="32" y="158">osInnerProduct_osTimeTranslate_symm (HB 751)</text>
+
+<rect class="card" x="20" y="192" width="420" height="114"/>
+<text class="t-head" x="32" y="216">2. Fluctuation Transfer Operator</text>
+<text class="t-mono" x="32" y="240">‖Q_⊥ f‖² = ‖f‖² - ‖⟪unitState ν, f⟫‖²</text>
+<text class="t-mono" x="32" y="262">fluctuationTransfer = (sqrtTransfer * Q_⊥)†(sqrtTransfer * Q_⊥)</text>
+<text class="t-mono" x="32" y="284">Re⟪Q_⊥ f, T_β^n Q_⊥ f⟫ ≤ ‖f‖² - ‖⟪1, f⟫‖²</text>
+
+<rect class="card" x="20" y="318" width="420" height="114"/>
+<text class="t-head" x="32" y="342">3. Quantum Conditional Entropy</text>
+<text class="t-mono" x="32" y="366">S_Ω(A | Aᶜ) = S_Ω(Aᶜ | A) = -S_Ω(A)</text>
+<text class="t-mono" x="32" y="388">S_Ω(A ∪ B | C) = S_Ω(A | B ∪ C) + S_Ω(B | C)</text>
+<text class="t-mono" x="32" y="410">|S_Ω(A | B)| ≤ (log q / 2) · (|∂A| + |∂B|)²</text>
+
+<text class="t-sub" x="20" y="504">9,079/9,079 jobs · 21,771 decls · 100% pure-kernel</text>
+</svg>
+
+---
+
 ### Heartbeat 751
 **2026-10-17 06:17 · session 965 · Osterwalder–Schrader quotient symmetry lifts, L² Wilson transfer vacuum/fluctuation decomposition, and grid bipartite mutual information**
 
