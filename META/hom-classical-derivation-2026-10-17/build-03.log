@@ -1,0 +1,22 @@
+ℹ [3286/3286] Built PhysProof.Physics.Quantum.ClassicalHOM (2.4s)
+info: PhysProof/Physics/Quantum/ClassicalHOM.lean:90:0: PhysProof.Quantum.ClassicalHOM.Pulse.plus (p : Pulse) (φ : ℝ) : ℝ
+info: PhysProof/Physics/Quantum/ClassicalHOM.lean:91:0: PhysProof.Quantum.ClassicalHOM.Pulse.minus (p : Pulse) (φ : ℝ) : ℝ
+info: PhysProof/Physics/Quantum/ClassicalHOM.lean:228:0: PhysProof.Quantum.ClassicalHOM.Mixture.coincidence.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  (m : Mixture ι κ) : ℝ
+info: PhysProof/Physics/Quantum/ClassicalHOM.lean:229:0: PhysProof.Quantum.ClassicalHOM.Mixture.Randomized.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  (m : Mixture ι κ) : Prop
+info: PhysProof/Physics/Quantum/ClassicalHOM.lean:418:0: PhysProof.Quantum.ClassicalHOM.Mixture.visibility_bounds.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  [Fintype κ] (m : Mixture ι κ) (h : m.Randomized) (hD : 0 < m.baseline) : 0 ≤ m.visibility ∧ m.visibility ≤ 1 / 2
+info: PhysProof/Physics/Quantum/ClassicalHOM.lean:419:0: PhysProof.Quantum.ClassicalHOM.fourPhases_attains_half :
+  (singlePulse unitPulse fourPhases).Randomized ∧
+    (singlePulse unitPulse fourPhases).baseline = 1 ∧ (singlePulse unitPulse fourPhases).visibility = 1 / 2
+info: PhysProof/Physics/Quantum/ClassicalHOM.lean:420:0: PhysProof.Quantum.ClassicalHOM.first_moment_alone_counterexample :
+  oppositePhases.mean Real.cos = 0 ∧
+    ¬oppositePhases.Randomized ∧
+      (singlePulse unitPulse oppositePhases).baseline = 1 ∧ (singlePulse unitPulse oppositePhases).visibility = 1
+info: PhysProof/Physics/Quantum/ClassicalHOM.lean:421:0: PhysProof.Quantum.ClassicalHOM.marginal_randomization_counterexample :
+  ∑ i, energyPhaseCorrelated.weight i * (energyPhaseCorrelated.phaseLaw i).mean Real.cos = 0 ∧
+    (∑ i, energyPhaseCorrelated.weight i * (energyPhaseCorrelated.phaseLaw i).mean fun φ ↦ Real.cos φ ^ 2) = 1 / 2 ∧
+      energyPhaseCorrelated.baseline = 5 / 8 ∧
+        energyPhaseCorrelated.coincidence = 1 / 8 ∧ energyPhaseCorrelated.visibility = 4 / 5
+Build completed successfully (3286 jobs).
