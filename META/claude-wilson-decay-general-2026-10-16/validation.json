@@ -1,0 +1,109 @@
+{
+  "task": "claude-wilson-decay-general-2026-10-16",
+  "title": "General-dimension strong-coupling decay (decayRateGen, derived thresholds, d >= 2)",
+  "author": "Claude Fable worker loop",
+  "session_id": null,
+  "base": "3479d4c7cdfd03d268be539c6ee3ae0a54bd839b",
+  "branch": "claude/wilson-decay-general",
+  "scope": [
+    "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayGeneral.lean",
+    "META/claude-wilson-decay-general-2026-10-16"
+  ],
+  "files_changed": [
+    "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayGeneral.lean",
+    "META/claude-wilson-decay-general-2026-10-16/validation.json",
+    "META/claude-wilson-decay-general-2026-10-16/README.md",
+    "META/claude-wilson-decay-general-2026-10-16/build-WilsonStrongCouplingDecayGeneral.log.gz"
+  ],
+  "declarations": [
+    "PhysProof.WilsonStrongCouplingDecayGeneral.degreeBound_pos_of_two_le",
+    "PhysProof.WilsonStrongCouplingDecayGeneral.degreeBound_real_pos_of_two_le",
+    "PhysProof.WilsonStrongCouplingDecayGeneral.degreeBound_two",
+    "PhysProof.WilsonStrongCouplingDecayGeneral.degreeBound_three",
+    "PhysProof.WilsonStrongCouplingDecayGeneral.degreeBound_four",
+    "PhysProof.WilsonStrongCouplingDecayGeneral.decayRateGen",
+    "PhysProof.WilsonStrongCouplingDecayGeneral.decayRateGen_four_eq_decayRate",
+    "PhysProof.WilsonStrongCouplingDecayGeneral.small_coupling_of_lt_threshold",
+    "PhysProof.WilsonStrongCouplingDecayGeneral.small_coupling_half_of_le_threshold",
+    "PhysProof.WilsonStrongCouplingDecayGeneral.geometric_eq_exp_rateGen",
+    "PhysProof.WilsonStrongCouplingDecayGeneral.ratio_pos",
+    "PhysProof.WilsonStrongCouplingDecayGeneral.decayRateGen_pos",
+    "PhysProof.WilsonStrongCouplingDecayGeneral.abs_covariance_general_exponential",
+    "PhysProof.WilsonStrongCouplingDecayGeneral.general_prefactor_le",
+    "PhysProof.WilsonStrongCouplingDecayGeneral.abs_covariance_general_uniform"
+  ],
+  "build_commands": [
+    "cd /home/mischa/projects/PhysProof/.worktrees/claude-wilson-decay-general && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayGeneral"
+  ],
+  "build_exit": 0,
+  "build_result_line": "Build completed successfully (3367 jobs).",
+  "build_log": {
+    "path": "META/claude-wilson-decay-general-2026-10-16/build-WilsonStrongCouplingDecayGeneral.log.gz",
+    "sha256": "6300b0dbf49801c16e0974ae61ca982e92053f188bc61866792c882d843cab34",
+    "note": "gzip of the wrapper's .last-build-output for the polish rebuild after the docstring-only edit; the new module was genuinely recompiled ('Built ... (3.0s)', not 'Replayed'), every upstream module was replayed from cache"
+  },
+  "axioms": {
+    "'PhysProof.WilsonStrongCouplingDecayGeneral.decayRateGen_four_eq_decayRate' depends on axioms": "[propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayGeneral.decayRateGen_pos' depends on axioms": "[propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayGeneral.abs_covariance_general_exponential' depends on axioms": "[propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayGeneral.general_prefactor_le' depends on axioms": "[propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayGeneral.abs_covariance_general_uniform' depends on axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  "axioms_note": "The five '#print axioms' lines above are copied from the build output. All 14 theorems in the file carry assert_pure_kernel (14 pins; the def decayRateGen is not pinned), and 11 of them also carry assert_no_sorry (the three one-line 'decide' value lemmas degreeBound_two/three/four are pinned by assert_pure_kernel only); the build passed with those pins in place.",
+  "sorry_count": 0,
+  "warnings_on_new_file": 0,
+  "polish": {
+    "commit_polished": "4ea9cca9a928387e4671a5aa696fe0b7adf2ce9e",
+    "fixed": [
+      "Added docstrings to the three undocumented public theorems degreeBound_two, degreeBound_three, degreeBound_four (docstring lines only; every statement, proof, pin, #check and example is byte-identical to the accepted commit).",
+      "Corrected README.md and this file's axioms_note: 'every theorem carries assert_no_sorry' overstated the pins; the accurate count is 14 assert_pure_kernel pins and 11 assert_no_sorry pins (degreeBound_two/three/four carry only assert_pure_kernel).",
+      "Added the missing trailing newline to validation.json.",
+      "Rebuilt the module after the docstring edit; the source hash changed so Lake recompiled it instead of replaying the cached olean, which answers the verifier note that its own re-run was a cache hit. Exit 0, 3367 jobs, zero warnings on the new file, same five axiom lines. The archived log and sha256 are from this rebuild."
+    ],
+    "skipped": [
+      "The unused binder _hβ : 0 ≤ β in small_coupling_of_lt_threshold and small_coupling_half_of_le_threshold is left as is: removing it changes a theorem statement, which the polish contract forbids; it mirrors the frozen sibling four_prefactor_le.",
+      "session_id stays null: the worker loop that produced this receipt is not a numbered journal session and no session identity was recorded; several sibling receipts use null for the same reason, and inventing a number would be fabrication.",
+      "No @dashboard annotation exists in the file, so there is no desc count to correct.",
+      "The verifier remark that assert_pure_kernel emits no info line on success describes the pin utility, not this file; nothing to change here."
+    ]
+  },
+  "controls": [
+    "example : decayRateGen 4 (1/200) = decayRate (1/200) (two names, one number)",
+    "example : 1/(4*degreeBound 4) = 1/80 and 1/(8*degreeBound 4) = 1/160 (derived thresholds reproduce the d=4 numerals)",
+    "example : 2*K*(2*(4-1))/degreeBound 4 = 3*K/5 (general prefactor reproduces four_prefactor_le's constant at d=4)",
+    "example : 0 < decayRateGen d beta for (d,beta) = (2,1/20), (3,1/50), (4,1/160)",
+    "example : decayRateGen 1 beta = 0 and degreeBound 1 = degreeBound 0 = 0 (degeneracy control: d <= 1 excluded, not vacuously closed)",
+    "example : geometric-to-exponential identity at d = 3, beta = 1/100, m = 2",
+    "#check of the two main theorems instantiated at d = 2 and d = 3"
+  ],
+  "remaining_work": "None inside this scope. Not attempted (out of scope / not requested): a separate restatement of covariance_zero_coupling (the zero endpoint is already covered inside abs_covariance_general_uniform via hβ : 0 ≤ β); a d = 2 or d = 3 concrete-torus numerical control analogous to square_covariance_le_one_over_36.",
+  "limits": [
+    "Finite torus only (TorusPlaq d L, fixed L, fixed N); no infinite-volume limit, no continuum limit.",
+    "Strong coupling only: positive rate needs 0 < β < 1/(4·degreeBound d), the log 2 rate needs β ≤ 1/(8·degreeBound d).",
+    "No spectral, transfer-matrix or mass-gap statement; no positivity of any covariance; the bounds are on |cov| only.",
+    "d ≤ 1 is excluded: degreeBound d = 4·(2(d-1)-1) is 0 by ℕ truncation, so decayRateGen d β = -log 0 = 0 (recorded by the control example).",
+    "The uniform prefactor 2·K·(2(d-1))/degreeBound d bounds the support-cardinality-weighted prefactor; it is uniform in N and L but grows linearly in K and tends to 1/2·K as d → ∞ (it is (d-1)K/(2d-3) after cancellation).",
+    "The separation hypothesis SeparatedAt S T m is the extended plaquette-graph distance cutoff defined upstream; nothing here relates it to Euclidean lattice distance."
+  ],
+  "integrator_requests": [
+    "Add to PhysProof.lean, next to the existing line 'import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay' (line ~370 at base): import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayGeneral",
+    "Build the root module after wiring (the new module is a leaf; it imports only WilsonStrongCouplingDecay, PhysProof.Util.AssertPureKernel and Mathlib.Util.AssertNoSorry).",
+    "No .sorry-db / ledger edits are needed: the file contains no sorry and no axiom.",
+    "Optional glossary/atlas entry for decayRateGen (general-dimension strong-coupling decay rate) if the proof atlas tracks WilsonStrongCouplingDecay.decayRate."
+  ],
+  "frozen_interfaces_consumed": [
+    "abs_covariance_geometric",
+    "decayRate",
+    "union_activity_pos",
+    "half_pow_eq_exp",
+    "degreeBound",
+    "SeparatedAt",
+    "activationBound",
+    "activationBound_le_two_mul",
+    "activationBound_nonneg",
+    "touching",
+    "card_touching_le",
+    "covariance_zero_coupling"
+  ],
+  "recorded_at": "2026-10-17T04:37:12Z"
+}
