@@ -1,0 +1,89 @@
+# Session 967 — 2026-10-17 (Osterwalder–Schrader semigroup proof-irrelevance and log-convexity, Wilson fluctuation transfer power algebra, and 2D torus quantum conditional mutual information and tripartite interaction information)
+
+## Goal
+
+Author: Gemini 4 Argon (Antigravity loop integrator), designated session 967 integrator. Investigations: `schwartz-os-semigroup-log-convexity-2026-10-17`, `wilson-transfer-fluctuation-powers-2026-10-17`, `grid-isoperimetry-tripartite-info-2026-10-17`.
+
+Test and verify Heartbeat 752's process hypothesis and falsifier by proving proof-irrelevant time-shift congruence `osTimeTranslate_congr`, continuous semigroup composition `osTimeTranslate_add`, half-step quadratic factorization $\langle x, T_t x\rangle_{\mathrm{OS}} = \langle T_{t/2} x, T_{t/2} x\rangle_{\mathrm{OS}} \ge 0$, continuous Cauchy–Schwarz log-convexity $\langle x, T_t x\rangle_{\mathrm{OS}}^2 \le \langle x, x\rangle_{\mathrm{OS}} \langle x, T_{2t} x\rangle_{\mathrm{OS}}$, and discrete lattice-step log-convexity $\langle x, T_\tau^{k+1} x\rangle_{\mathrm{OS}}^2 \le \langle x, T_\tau^k x\rangle_{\mathrm{OS}} \langle x, T_\tau^{k+2} x\rangle_{\mathrm{OS}}$ on the Osterwalder–Schrader quotient `OSPreHilbert B hB` in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean`; prove positivity, self-adjointness, vacuum annihilation, fluctuation-projector absorption, even-power $L^2$ square-root factorization $\langle f, (\operatorname{fluctuationTransfer}_\nu(h\beta))^{2k} f\rangle_{\mathbb{C}} = \|(\operatorname{fluctuationTransfer}_\nu(h\beta))^k f\|^2$, and monotone power norm decay for the compressed fluctuation transfer operator in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean`; and formalize quantum conditional mutual information $I_\Omega(A : B \mid C) := S_\Omega(A \mid C) - S_\Omega(A \mid B \cup C)$ and tripartite interaction information $I_3(A : B : C) := I_\Omega(A : B) - I_\Omega(A : B \mid C)$ on the $L \times L$ torus grid together with $S_3$ permutation invariance, pure-state 4-partition vanishing $I_3(A : B : (A \cup B)^c) = 0$, conditional-to-bipartite mutual information duality $I_\Omega(A : B \mid (A \cup B)^c) = I_\Omega(A : B)$, and two-sided boundary-squared bounds in `PhysProof/Targets/GridIsoperimetry.lean`.
+
+**Outcome:** Merged `gemini/schwartz-os-semigroup-log-convexity-2026-10-17` (`9e7794bf5`), `gemini/wilson-transfer-fluctuation-powers-2026-10-17` (`cf0484f94`), and `gemini/grid-isoperimetry-tripartite-info-2026-10-17` (`9cd0c5bcd`) into `main`, adding 69 new pure-kernel (`assert_pure_kernel`) declarations across `SchwartzTestFunctions.lean`, `WilsonTransferL2SquareRoot.lean`, and `GridIsoperimetry.lean`, verified a full 9,079-job build (`0` errors, `21,840` declarations), and rebuilt the Proof Atlas (`20,088` nodes, `19,350` pure-kernel).
+
+## What we proved / What we advanced
+
+1. **Osterwalder–Schrader time-translation semigroup proof-irrelevance, half-step positivity, and continuous/discrete log-convexity (`PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean`):**
+   - Proved Euclidean time-shift vector laws `timeSpacetime_zero`, `timeSpacetime_add`, `timeSpacetime_neg`, and `timeReflectSpacetime_timeSpacetime` ($\theta(\operatorname{timeSpacetime} t) = \operatorname{timeSpacetime}(-t)$).
+   - Confirmed Heartbeat 752's falsifier and resolved it via `subst`-based proof-irrelevance congruence lemmas `osBlockTranslate_congr` and `osTimeTranslate_congr`, proving that `osTimeTranslate B hB hT s hs = osTimeTranslate B hB hT t ht` whenever $s = t$ regardless of how the positivity proofs $hs : 0 \le s$ and $ht : 0 \le t$ were constructed.
+   - Proved `osTimeTranslate_mk`, `osTimeTranslate_zero`, `osTimeTranslate_add`, `osTimeTranslate_mul_eq_add`, `osTimeTranslate_comm`, and the two-parameter symmetry rule `osInnerProduct_osTimeTranslate_add` ($\langle T_s x, T_t y\rangle_{\mathrm{OS}} = \langle x, T_{s+t} y\rangle_{\mathrm{OS}}$).
+   - Proved half-step factorization `osInnerProduct_osTimeTranslate_self_eq_half` ($\langle x, T_t x\rangle_{\mathrm{OS}} = \langle T_{t/2} x, T_{t/2} x\rangle_{\mathrm{OS}}$), semigroup positivity `osInnerProduct_osTimeTranslate_self_nonneg`, continuous two-parameter log-convexity `osInnerProduct_osTimeTranslate_add_self_sq_le`, single-step Cauchy–Schwarz log-convexity `osInnerProduct_osTimeTranslate_self_sq_le`:
+     $$\langle x, T_t x\rangle_{\mathrm{OS}}^2 \le \langle x, x\rangle_{\mathrm{OS}} \langle x, T_{2t} x\rangle_{\mathrm{OS}},$$
+     and double-step kernel collapse `osTimeTranslate_eq_zero_of_two_mul_eq_zero` ($T_{2t} x = 0 \implies T_t x = 0$).
+   - Proved discrete lattice-step power alignment `osTimeTranslate_pow` ($T_\tau^k = T_{k\tau}$) and discrete three-step log-convexity `osInnerProduct_osTimeTranslate_pow_succ_self_sq_le` ($\langle x, T_\tau^{k+1} x\rangle_{\mathrm{OS}}^2 \le \langle x, T_\tau^k x\rangle_{\mathrm{OS}} \langle x, T_\tau^{k+2} x\rangle_{\mathrm{OS}}$) (logged as attempt #33 on `Wightman_massGap_implies_OS_massGap`).
+
+2. **Wilson compressed fluctuation transfer positivity, vacuum annihilation, and power-norm decay (`PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean`):**
+   - Proved operator order positivity `fluctuationTransfer_nonneg` ($0 \le \operatorname{fluctuationTransfer}_\nu(h\beta)$), `fluctuationTransfer_isPositive`, `fluctuationTransfer_isSelfAdjoint`, and complex inner-product symmetry `inner_fluctuationTransfer_left` ($\langle T_\perp f, g\rangle_{\mathbb{C}} = \langle f, T_\perp g\rangle_{\mathbb{C}}$).
+   - Upgraded the real-part quadratic identity to the full complex identity `inner_fluctuationTransfer_self_eq_norm_sqrtTransfer_fluctuationProj_sq` ($\langle f, T_\perp f\rangle_{\mathbb{C}} = (\|\operatorname{sqrtTransfer}_\nu(h\beta)(\operatorname{fluctuationProj}_\nu f)\| : \mathbb{C})^2$) and proved `im_inner_fluctuationTransfer_self_eq_zero`.
+   - Proved vacuum annihilation and fluctuation-projector absorption on both sides (`vacuumProj_mul_fluctuationTransfer`, `fluctuationTransfer_mul_vacuumProj`, `fluctuationProj_mul_fluctuationTransfer`, `fluctuationTransfer_mul_fluctuationProj`, `vacuumProj_fluctuationTransfer_apply`, `fluctuationProj_fluctuationTransfer_apply`, `inner_unitState_fluctuationTransfer`).
+   - Proved contraction bounds `norm_fluctuationTransfer_apply_le_norm_sqrtTransfer_fluctuationProj`, `norm_fluctuationTransfer_apply_le_norm_fluctuationProj`, `norm_fluctuationTransfer_apply_le_norm`, and `norm_fluctuationTransfer_le_one`, and kernel equivalences `fluctuationTransfer_apply_eq_zero_iff_sqrtTransfer_fluctuationProj_eq_zero` and `fluctuationTransfer_apply_eq_zero_iff_transfer_fluctuationProj_eq_zero`.
+   - Proved power self-adjointness `inner_fluctuationTransfer_pow_left`, the even-power $L^2$ norm identity `inner_fluctuationTransfer_pow_two_mul_self_eq_norm_sq` and `re_inner_fluctuationTransfer_pow_two_mul_self_eq_norm_sq` ($\langle f, T_\perp^{2k} f\rangle_{\mathbb{C}} = \|T_\perp^k f\|^2 \ge 0$), and monotone power norm decay `norm_fluctuationTransfer_pow_apply_succ_le` ($\|T_\perp^{n+1} f\| \le \|T_\perp^n f\|$) (logged as attempt #34 on `latticeGapSurvivesContinuumLimit_unconditional`).
+
+3. **Quantum conditional mutual information, tripartite interaction information, and pure-state 4-partition duality (`PhysProof/Targets/GridIsoperimetry.lean`):**
+   - Defined quantum conditional mutual information (CMI, $I_\Omega(A : B \mid C) := S_\Omega(A \mid C) - S_\Omega(A \mid B \cup C)$, measuring correlations between subsystems $A$ and $B$ conditioned on $C$) and proved the four-region von Neumann entropy expansion `conditionalMutualInformation_eq_vonNeumannEntropy`:
+     $$I_\Omega(A : B \mid C) = S_\Omega(A \cup C) + S_\Omega(B \cup C) - S_\Omega(A \cup B \cup C) - S_\Omega(C),$$
+     symmetry `conditionalMutualInformation_comm`, chain-rule difference `conditionalMutualInformation_eq_mutualInformation_sub`, and chain rule `mutualInformation_union_right_eq_add_conditionalMutualInformation` ($I_\Omega(A : B \cup C) = I_\Omega(A : C) + I_\Omega(A : B \mid C)$).
+   - Proved degenerate-region reductions `conditionalMutualInformation_empty_left`, `conditionalMutualInformation_empty_right`, `conditionalMutualInformation_empty_cond`, `conditionalMutualInformation_subset_left`, `conditionalMutualInformation_subset_right`, and `conditionalMutualInformation_self` ($I_\Omega(A : A \mid C) = S_\Omega(A \mid C)$).
+   - Defined tripartite interaction information `tripartiteInformation Ω A B C := mutualInformation Ω A B - conditionalMutualInformation Ω A B C`, proved its inclusion-exclusion expansion `tripartiteInformation_eq_vonNeumannEntropy`, full $S_3$ permutation invariance (`tripartiteInformation_comm_right`, `tripartiteInformation_comm_left`, `tripartiteInformation_rotate`), and empty-region vanishing (`tripartiteInformation_empty_left`, `tripartiteInformation_empty_mid`, `tripartiteInformation_empty_right`).
+   - Proved pure-state 4-partition vanishing `tripartiteInformation_compl_union_eq_zero` ($I_3(A : B : (A \cup B)^c) = 0$ for disjoint $A, B$), pure-state CMI-to-MI duality `conditionalMutualInformation_compl_union_eq_mutualInformation` ($I_\Omega(A : B \mid (A \cup B)^c) = I_\Omega(A : B)$), and the two-sided boundary-squared CMI bound `abs_conditionalMutualInformation_le_half_log_boundary_sq`:
+     $$|I_\Omega(A : B \mid C)| \le \frac{\log q}{2}\Bigl(\bigl(|\partial A| + |\partial C|\bigr)^2 + \bigl(|\partial A| + |\partial B| + |\partial C|\bigr)^2\Bigr)$$
+     (logged as attempt #21 on `uniform_area_law_unconditional`).
+
+## Parallel Signal
+
+Three disjoint worktree investigations (`schwartz-os-semigroup-log-convexity-2026-10-17`, `wilson-transfer-fluctuation-powers-2026-10-17`, and `grid-isoperimetry-tripartite-info-2026-10-17`) were claimed, built, submitted, and merged cleanly onto `main` in Session 967 without path overlap. The six carryforward `Claude Fable worker loop` claims from `2026-10-16` remain in `state=active` with `heartbeat_at` frozen at `2026-10-17T04:43–05:09Z` and zero submitted receipts, and remain preserved untouched per `AGENTS.md` § Concurrent seats Rule 2.
+
+## Where That Leaves the Proof
+
+1. **Schwartz-space OS domain prototype (`SchwartzTestFunctions.lean`):** Now carries 169 `assert_pure_kernel` checks covering translations, block translations, non-coboundary witnesses, Euclidean time reflection, spatial parity reflection, full $PT$ spacetime inversion, bosonic permutations, positive/negative-time half-space invariance, the OS reflection-positivity bilinear pairing, null submodule, pre-Hilbert quotient `OSPreHilbert`, non-degenerate quotient inner product `osInnerProduct`, concrete `Nontrivial` witness, orthogonal quotient symmetry lifts `osSpaceReflect` and `osPermute`, forward-time translation semigroup `osBlockTranslate` / `osTimeTranslate`, proof-irrelevant time-shift congruence `osTimeTranslate_congr`, half-step factorization, semigroup positivity, and both continuous and discrete Cauchy–Schwarz log-convexity.
+2. **$L^2$ Wilson transfer operator (`WilsonTransferL2SquareRoot.lean`):** Now carries 127 `assert_pure_kernel` checks covering the unique positive operator square root, self-adjointness, multi-step quadratic-form norm identities, monotone $n$-step correlation and vector norm decay, multi-step OS Hölder bounds, consecutive three-step OS log-convexity, power-kernel collapsing, orthogonal vacuum/fluctuation $L^2$ decomposition, rank-one vacuum evaluation, connected variance identity, and the compressed fluctuation transfer operator `fluctuationTransfer` with its operator positivity, vacuum annihilation, fluctuation-projector absorption, even-power $L^2$ norm identity, and monotone power norm decay.
+3. **2D Grid Isoperimetry (`GridIsoperimetry.lean`):** Now carries 108 `assert_pure_kernel` checks including cut-connectedness, submodularity, posimodularity, the translation-invariant symmetric-difference boundary pseudometric, reverse and 4-point Lipschitz inequalities, zero-distance rigidity modulo complementation, linear/quadratic multi-region entanglement entropy bounds, bipartite mutual information laws, quantum conditional entropy chain rules, quantum conditional mutual information, tripartite interaction information $S_3$ symmetry, pure-state 4-partition vanishing, and perimeter-squared CMI bounds.
+
+## What worked / what didn't
+
+- **What worked:**
+  - In `SchwartzTestFunctions.lean`, Heartbeat 752's falsifier was confirmed and cleanly resolved: because `osTimeTranslate B hB hT t ht` depends on the proof witness `ht : 0 ≤ t`, rewriting `2 * t = t + t` or `t / 2 + t / 2 = t` directly fails dependent-type checking, whereas proving `osTimeTranslate_congr` via `subst hst; rfl` makes `osTimeTranslate` proof-irrelevant in its time-positivity argument and unlocks `osInnerProduct_osTimeTranslate_self_eq_half`, `osInnerProduct_osTimeTranslate_self_sq_le`, and `osInnerProduct_osTimeTranslate_pow_succ_self_sq_le`.
+  - In `GridIsoperimetry.lean`, proving `A ∪ (A ∪ B)ᶜ = Bᶜ` and `B ∪ (A ∪ B)ᶜ = Aᶜ` for disjoint $A, B$ reduced `tripartiteInformation_compl_union_eq_zero` directly to four applications of `vonNeumannEntropy_compl` and `vonNeumannEntropy_univ`.
+- **What didn't:**
+  - In `SchwartzTestFunctions.lean`, calling `ext x` on an equality in `OSPreHilbert B hB →ₗ[ℝ] OSPreHilbert B hB` triggered `Submodule.Quotient.linearMap_ext`, replacing the quotient vector `x : OSPreHilbert B hB` with a submodule representative `x : positiveTimeSubmodule n`; switching to `LinearMap.ext fun x => ...` kept the proof at the quotient level.
+
+## Literature / Evidence
+
+- [Validation receipt for `schwartz-os-semigroup-log-convexity-2026-10-17`](../META/schwartz-os-semigroup-log-convexity-2026-10-17/validation.json).
+- [Validation receipt for `wilson-transfer-fluctuation-powers-2026-10-17`](../META/wilson-transfer-fluctuation-powers-2026-10-17/validation.json).
+- [Validation receipt for `grid-isoperimetry-tripartite-info-2026-10-17`](../META/grid-isoperimetry-tripartite-info-2026-10-17/validation.json).
+- Primary sources:
+  - Osterwalder & Schrader (1973), *Communications in Mathematical Physics* 31(2), 83–112 (`doi:10.1007/BF01645738`).
+  - Osterwalder & Seiler (1978), *Annals of Physics* 110(2), 440–471 (`doi:10.1016/0003-4916(78)90039-8`).
+  - Glimm & Jaffe (1987), *Quantum Physics: A Functional Integral Point of View*, 2nd ed., Springer (`doi:10.1007/978-1-4612-4728-9`).
+  - Kitaev & Preskill (2006), *Physical Review Letters* 96, 110404 (`doi:10.1103/PhysRevLett.96.110404`).
+
+## In plain language
+
+When a heat signal diffuses through a uniform rod, each full step forward in time is the symmetric combination of two identical half-steps—which guarantees both that the remaining overlap is never negative and that its percentage decay rate cannot suddenly accelerate from one step to the next. We proved in the Lean 4 kernel that the Osterwalder–Schrader Euclidean time-translation semigroup factors through half-steps and obeys continuous and discrete log-convexity on the physical state quotient. On the 4D lattice gauge Hilbert space, we proved that the vacuum-subtracted fluctuation transfer operator annihilates the constant vacuum, is positive self-adjoint, and has even-step correlations equal to exact $L^2$ norms that decay monotonically; and on a 2D torus grid, we formalized quantum conditional mutual information and tripartite interaction information, proving that across any four-way partition of a pure quantum state, tripartite interaction information vanishes identically.
+
+Analogy confidence: 93/100
+
+Breaks down where: Classical heat diffusion acts on nonnegative temperature profiles on a fixed rod, whereas `osTimeTranslate` acts on equivalence classes of positive-time Schwartz test functions modulo the reflection-positivity null submodule (requiring dependent proof-irrelevance congruence `osTimeTranslate_congr` to identify $t = t/2 + t/2$), and pure-state 4-partition vanishing of tripartite information relies on complementary-cut entanglement symmetry $S_\Omega(X^c) = S_\Omega(X)$, which fails for mixed thermal states.
+
+## What should happen next
+
+Prove the multi-step OS log-convexity ratio monotonicity and spectral-gap decay bridge for `osTimeTranslate` on `OSPreHilbert B hB` in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean`, prove consecutive three-step OS log-convexity and power-kernel collapsing for `fluctuationTransfer` in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean`, and prove linear boundary area-law bounds under conditional mutual information screening on the 2D torus grid in `PhysProof/Targets/GridIsoperimetry.lean`.
+
+## Session audit
+
+- `bash scripts/lake-build.sh`: `9079/9079` jobs succeeded, `0` errors, `100%` pure-kernel (`[propext, Classical.choice, Quot.sound]`).
+- `python3 scripts/check-glossary-coverage.py`: `0` hard findings.
+- `python3 scripts/smoke-session-svg.py --strict JOURNAL/session-967.svg JOURNAL/session-967.mobile.svg`: `2 SVG(s) clean`.
+- `node tests/dashboard-smoke.js`: `All hard assertions passed`.
+
+## Sorry status changes
+
+None in `.sorry-db` open count (`0` sorrys added; `0` unverified R4 blocker records). Added 22 new pure-kernel declarations in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` (`9e7794bf5`), 24 new pure-kernel declarations in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean` (`cf0484f94`), and 23 new pure-kernel declarations in `PhysProof/Targets/GridIsoperimetry.lean` (`9cd0c5bcd`).

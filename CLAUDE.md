@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-17T07:33:17-06:00 -->
+<!-- Last updated: 2026-10-17T09:25:07-06:00 -->
 
 ## Current Project State
 
@@ -50,12 +50,12 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       966 sessions
+       967 sessions
 
 ### Next Priority
-From `JOURNAL/session-966.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-967.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-Prove the semigroup composition laws `timeSpacetime_add` and `osTimeTranslate_add`, non-negativity $\langle x, \operatorname{osTimeTranslate}(t) x\rangle_{\mathrm{OS}} \ge 0$, and Cauchy–Schwarz log-convexity $\langle x, \operatorname{osTimeTranslate}(t) x\rangle_{\mathrm{OS}}^2 \le \langle x, x\rangle_{\mathrm{OS}} \langle x, \operatorname{osTimeTranslate}(2t) x\rangle_{\mathrm{OS}}$ in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean`, and prove fluctuation-subspace invariance and power commutation under vacuum-preserving transfer operators in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean`.
+Prove the multi-step OS log-convexity ratio monotonicity and spectral-gap decay bridge for `osTimeTranslate` on `OSPreHilbert B hB` in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean`, prove consecutive three-step OS log-convexity and power-kernel collapsing for `fluctuationTransfer` in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean`, and prove linear boundary area-law bounds under conditional mutual information screening on the 2D torus grid in `PhysProof/Targets/GridIsoperimetry.lean`.
 
-No open decision is recorded for session 966 in `JOURNAL/continuity/`.
+No open decision is recorded for session 967 in `JOURNAL/continuity/`.
 49 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

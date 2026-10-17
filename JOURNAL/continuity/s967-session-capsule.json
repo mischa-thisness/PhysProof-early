@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "s967-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "967",
+  "investigation_id": "schwartz-os-semigroup-log-convexity-2026-10-17",
+  "investigation_ids": [
+    "schwartz-os-semigroup-log-convexity-2026-10-17",
+    "wilson-transfer-fluctuation-powers-2026-10-17",
+    "grid-isoperimetry-tripartite-info-2026-10-17"
+  ],
+  "title": "Osterwalder-Schrader semigroup proof-irrelevance and log-convexity, Wilson fluctuation transfer power algebra, and 2D torus quantum conditional mutual information and tripartite interaction information",
+  "outcome": "Proved 22 pure-kernel Osterwalder-Schrader time-translation semigroup declarations (osBlockTranslate_congr, osTimeTranslate_congr, osTimeTranslate_add, osInnerProduct_osTimeTranslate_self_eq_half, osInnerProduct_osTimeTranslate_self_nonneg, osInnerProduct_osTimeTranslate_self_sq_le, osTimeTranslate_pow, osInnerProduct_osTimeTranslate_pow_succ_self_sq_le) in SchwartzTestFunctions.lean (9e7794bf5, confirming both Heartbeat 752's hypothesis and its dependent-witness falsifier), proved 24 pure-kernel Wilson fluctuation transfer power declarations (fluctuationTransfer_nonneg, fluctuationTransfer_isSelfAdjoint, vacuumProj_mul_fluctuationTransfer, inner_fluctuationTransfer_pow_two_mul_self_eq_norm_sq, norm_fluctuationTransfer_pow_apply_succ_le) in WilsonTransferL2SquareRoot.lean (cf0484f94), proved 23 pure-kernel quantum conditional mutual information and tripartite interaction information declarations (conditionalMutualInformation, tripartiteInformation, tripartiteInformation_compl_union_eq_zero, conditionalMutualInformation_compl_union_eq_mutualInformation, abs_conditionalMutualInformation_le_half_log_boundary_sq) in GridIsoperimetry.lean (9cd0c5bcd), verified a full 9,079-job build (21,840 declarations), and rebuilt the Proof Atlas (20,088 nodes, 19,350 pure-kernel).",
+  "changes": [
+    "Proved timeSpacetime_zero, timeSpacetime_add, timeSpacetime_neg, timeReflectSpacetime_timeSpacetime, osBlockTranslate_congr, osTimeTranslate_congr, osTimeTranslate_mk, osTimeTranslate_zero, osTimeTranslate_add, osTimeTranslate_mul_eq_add, osTimeTranslate_comm, osInnerProduct_osTimeTranslate_add, osInnerProduct_osTimeTranslate_self_eq_half, osInnerProduct_osTimeTranslate_self_nonneg, osInnerProduct_osTimeTranslate_add_self_sq_le, osInnerProduct_osTimeTranslate_self_sq_le, osTimeTranslate_eq_zero_of_two_mul_eq_zero, osTimeTranslate_pow, osInnerProduct_osTimeTranslate_pow_symm, osInnerProduct_osTimeTranslate_pow_self_nonneg, osInnerProduct_osTimeTranslate_pow_add_self_sq_le, and osInnerProduct_osTimeTranslate_pow_succ_self_sq_le in PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean.",
+    "Proved fluctuationTransfer_nonneg, fluctuationTransfer_isPositive, fluctuationTransfer_isSelfAdjoint, inner_fluctuationTransfer_left, inner_fluctuationTransfer_self_eq_norm_sqrtTransfer_fluctuationProj_sq, im_inner_fluctuationTransfer_self_eq_zero, vacuumProj_mul_fluctuationTransfer, fluctuationTransfer_mul_vacuumProj, fluctuationProj_mul_fluctuationTransfer, fluctuationTransfer_mul_fluctuationProj, vacuumProj_fluctuationTransfer_apply, fluctuationProj_fluctuationTransfer_apply, inner_unitState_fluctuationTransfer, norm_fluctuationTransfer_apply_le_norm_sqrtTransfer_fluctuationProj, norm_fluctuationTransfer_apply_le_norm_fluctuationProj, norm_fluctuationTransfer_apply_le_norm, norm_fluctuationTransfer_le_one, fluctuationTransfer_apply_eq_zero_iff_sqrtTransfer_fluctuationProj_eq_zero, fluctuationTransfer_apply_eq_zero_iff_transfer_fluctuationProj_eq_zero, inner_fluctuationTransfer_pow_left, inner_fluctuationTransfer_pow_two_mul_self_eq_norm_sq, re_inner_fluctuationTransfer_pow_two_mul_self_eq_norm_sq, re_inner_fluctuationTransfer_pow_two_mul_self_nonneg, and norm_fluctuationTransfer_pow_apply_succ_le in PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean.",
+    "Proved conditionalMutualInformation, conditionalMutualInformation_eq_vonNeumannEntropy, conditionalMutualInformation_comm, conditionalMutualInformation_eq_mutualInformation_sub, mutualInformation_union_right_eq_add_conditionalMutualInformation, conditionalMutualInformation_empty_left, conditionalMutualInformation_empty_right, conditionalMutualInformation_empty_cond, conditionalMutualInformation_subset_left, conditionalMutualInformation_subset_right, conditionalMutualInformation_self, tripartiteInformation, tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation, tripartiteInformation_eq_vonNeumannEntropy, tripartiteInformation_comm_right, tripartiteInformation_comm_left, tripartiteInformation_rotate, tripartiteInformation_empty_left, tripartiteInformation_empty_mid, tripartiteInformation_empty_right, tripartiteInformation_compl_union_eq_zero, conditionalMutualInformation_compl_union_eq_mutualInformation, and abs_conditionalMutualInformation_le_half_log_boundary_sq in PhysProof/Targets/GridIsoperimetry.lean."
+  ],
+  "uncertainty": "Connecting discrete OS log-convexity to monotone ratio decay and spectral-gap bounds on OSPreHilbert B hB, establishing consecutive three-step OS log-convexity and power-kernel collapsing for fluctuationTransfer, and proving linear boundary area-law bounds under conditional mutual information screening remain open.",
+  "next_decision": "Prove multi-step OS log-convexity ratio monotonicity and spectral-gap decay bounds for osTimeTranslate in SchwartzTestFunctions.lean, prove consecutive three-step OS log-convexity and power-kernel collapsing for fluctuationTransfer in WilsonTransferL2SquareRoot.lean, and prove linear boundary area-law bounds under conditional mutual information screening in GridIsoperimetry.lean.",
+  "evidence": [
+    {
+      "label": "Schwartz OS semigroup log-convexity validation receipt",
+      "path": "META/schwartz-os-semigroup-log-convexity-2026-10-17/validation.json"
+    },
+    {
+      "label": "Wilson L2 fluctuation transfer powers validation receipt",
+      "path": "META/wilson-transfer-fluctuation-powers-2026-10-17/validation.json"
+    },
+    {
+      "label": "Grid conditional mutual information & tripartite information validation receipt",
+      "path": "META/grid-isoperimetry-tripartite-info-2026-10-17/validation.json"
+    },
+    {
+      "label": "Session 967 journal",
+      "path": "JOURNAL/session-967.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T15:16:00.000000Z"
+}
