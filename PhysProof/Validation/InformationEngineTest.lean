@@ -209,6 +209,7 @@ PAPER: Bennett, "Logical Reversibility of Computation", IBM J. Res. Dev. 17, 525
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Foundations.InformationThermodynamics.CanonicalFeedback
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -553,5 +554,62 @@ theorem toyabe_long_chain_via_szilard_ceiling :
   norm_num
 
 #check toyabe_long_chain_via_szilard_ceiling
+
+end PhysProof
+
+/-! ## Additive finite canonical feedback bridge (2026-10-17)
+
+The earlier numerical statements and source admissions above are preserved.
+The imported model now derives a work-information inequality for finite
+canonical preparation, ideal nondisturbing measurement and outcome-dependent
+permutations. Its terminal canonical law is a reference; it need not be the
+actual final state. This restricted model does not derive the full continuum
+Szilard cycle or assert saturation of its binary upper bound.
+
+These bridges concern model predictions in thermal units. They do not identify
+the model with the Toyabe or Koski apparatus. In particular, Toyabe's stored
+0.28 is conversion efficiency, not work divided by kT; its recorded uncertainty
+and the Koski admission remain unresolved. The old `isConsistent` declarations
+continue to be arithmetic facts about the stored rows, not new calibrations.
+-/
+
+namespace PhysProof
+
+open CanonicalFeedback InformationTheory
+
+/-- The derived finite binary cyclic work bound lies below the recorded
+Szilard ceiling's upper endpoint; extraction need not approach that endpoint. -/
+theorem canonical_binary_work_below_recorded_szilard_upper
+    {X : Type*} [Fintype X] [Nonempty X] (β : ℝ) (hβ : 0 < β)
+    (E₀ : X → ℝ) (K : X → FinDist Bool) (f : Bool → X ≃ X) :
+    β * -meanWork (joint β E₀ K) E₀ (fun _ => E₀) f ≤
+      (szilard_theoretical_ceiling.value : ℝ) +
+        (szilard_theoretical_ceiling.uncertainty : ℝ) := by
+  have hw := (le_div_iff₀ hβ).mp (cyclic_binary_work_bound β hβ E₀ K f)
+  have hl := szilard_ceiling_in_ln2_band.2
+  simp only [szilard_theoretical_ceiling]
+  norm_num at *
+  nlinarith
+
+/-- If this model extracts nonnegative mean work, its thermal-unit prediction
+lies in the existing broad engine band. This is not a statement that the
+stored Toyabe row measures that quantity. -/
+theorem canonical_binary_extraction_in_information_engine_band
+    {X : Type*} [Fintype X] [Nonempty X] (β : ℝ) (hβ : 0 < β)
+    (E₀ : X → ℝ) (K : X → FinDist Bool) (f : Bool → X ≃ X)
+    (hextract : 0 ≤ -meanWork (joint β E₀ K) E₀ (fun _ => E₀) f) :
+    β * -meanWork (joint β E₀ K) E₀ (fun _ => E₀) f ∈
+      TestablePrediction.theoreticalBound (alpha := ToyabeInfoEngineTest) := by
+  change _ ∈ Set.Icc (0 : ℝ) (7 / 10)
+  refine ⟨mul_nonneg hβ.le hextract, ?_⟩
+  have h := canonical_binary_work_below_recorded_szilard_upper β hβ E₀ K f
+  norm_num [szilard_theoretical_ceiling] at h
+  linarith
+
+#check canonical_binary_work_below_recorded_szilard_upper
+#check canonical_binary_extraction_in_information_engine_band
+
+assert_pure_kernel canonical_binary_work_below_recorded_szilard_upper
+assert_pure_kernel canonical_binary_extraction_in_information_engine_band
 
 end PhysProof

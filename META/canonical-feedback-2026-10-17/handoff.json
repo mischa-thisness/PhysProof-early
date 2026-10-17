@@ -1,0 +1,35 @@
+{
+  "task": "canonical-feedback-2026-10-17",
+  "author": "Codex canonical feedback worker",
+  "branch": "codex/canonical-feedback",
+  "source_commit": "228e5b5100ef16a8612f96ec606977e9c352d18c",
+  "source_commit_signature": "git verify-commit passed; git log signature status G",
+  "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "source_sha256": {
+    "PhysProof/Foundations/InformationThermodynamics/CanonicalFeedback.lean": "6046ba7ccfb6d69fbc8f11dd32a463bb918dfb16ef2e6ee3834c96df702d4385",
+    "PhysProof/Validation/InformationEngineTest.lean": "467977744803f6dfba73e72f432a6aa610feb0dd4b8901f3be2dbebce1d6ccfa"
+  },
+  "preserved": "Original InformationEngineTest source byte-for-byte; old values, types and source admissions unchanged",
+  "checks": [
+    "Targeted wrapper PASS 8275 jobs",
+    "Full wrapper PASS 9080 jobs and zero root-linter errors",
+    "Strict pure-kernel guards on principal declarations and bridges",
+    "Independent root review PASS",
+    "Normal pre-commit checks and signing passed"
+  ],
+  "evidence": [
+    "report.md",
+    "validation.json",
+    "preservation.json",
+    "check-preservation.py",
+    "logs.tar.gz",
+    "logs-manifest.json"
+  ],
+  "archive_sha256": "66da708e3785fac6a6f7945cc8eccfe8c9d282ee2ab5c54eddfead68d7c911bd",
+  "remaining": [
+    "Integrator review and merge of exact submitted tip",
+    "Combined build and canonical publication gates",
+    "Separate experimental calibration/source-correction decisions"
+  ],
+  "status": "Source committed and verified; exact final submission SHA will be pinned by registry"
+}
