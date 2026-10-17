@@ -1,0 +1,147 @@
+/- @dashboard
+id: metrology_confidence_bridge
+label: Calibrated finite-trial phase confidence and branch restriction
+domain: validation
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: metrology_confidence
+desc: Specializes finite-sample coverage to the loss-channel fringe and proves its inverse on an explicit phase branch, with populated sample and alias controls.
+relevance: Confidence coverage, calibration and global identifiability are different claims.
+ref: Okamoto et al. (2008), equations 1-5; finite-sample extension derived here
+url: https://arxiv.org/abs/0804.0087
+-/
+
+/- PLAIN
+For 500 independent trials the conservative confidence procedure covers the
+true phase with probability at least 95 percent, if the supplied calibration
+error is at most 0.01 in event probability. The curve has an inverse only on a
+stated phase branch. This is a model prediction, not a reported measurement.
+confidence: 94
+breaks: The detector registration and calibration tolerance are synthetic; apparatus errors, independence and the phase branch must be established separately.
+-/
+
+import PhysProof.Physics.Quantum.MetrologyConfidence
+import PhysProof.Validation.MetrologyEstimatorBridge
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+
+/-!
+Preserves all earlier data and uncertainties. The nominal fringe uses the
+predecessor's intrinsic efficiency 3/4 and visibility 41/50, synthetic detector
+registration 1/2 and zero false positives. Calibration tolerance 1/100 is a
+synthetic absolute probability tolerance, not the paper's visibility uncertainty.
+The result needs an externally justified bound relating the actual event law
+to that nominal curve. A confidence set need not be a singleton or nonempty on
+every sample. A restricted branch resolves this curve's aliases, not unknown
+apparatus phases or other nuisance parameters.
+-/
+set_option autoImplicit false
+set_option linter.style.longLine false
+noncomputable section
+namespace PhysProof.MetrologyConfidenceBridge
+open PhysProof.MetrologySensitivity PhysProof.FiniteMetrologyEstimator
+open PhysProof.MetrologyConfidence PhysProof.MetrologyEstimatorBridge
+
+def phaseBranch : Set ℝ := Set.Icc (-Real.pi/8) (Real.pi/8)
+def inversePhase (q : ℝ) : ℝ := Real.arcsin ((q-3/16)/(123/800))/4
+
+theorem nominal_fringe (phi : ℝ) :
+    detectorProbability phi = 3/16+(123/800)*Real.sin (4*phi) := by
+  unfold detectorProbability PhysProof.MetrologyDetectionChannel.observedProbability
+    PhysProof.MetrologyDetectionChannel.clickProbability
+    PhysProof.MetrologyDetectionChannel.responseGain eventProbability
+  ring
+
+theorem branch_angle (phi : ℝ) (h : phi ∈ phaseBranch) :
+    -(Real.pi/2) ≤ 4*phi ∧ 4*phi ≤ Real.pi/2 := by
+  rcases h with ⟨hl, hu⟩
+  constructor <;> linarith
+
+theorem branch_inverse (phi : ℝ) (h : phi ∈ phaseBranch) :
+    inversePhase (detectorProbability phi) = phi := by
+  unfold inversePhase
+  rw [nominal_fringe]
+  have hr : ((3/16+(123/800)*Real.sin (4*phi)-3/16)/(123/800)) =
+      Real.sin (4*phi) := by ring
+  rw [hr, Real.arcsin_sin (branch_angle phi h).1 (branch_angle phi h).2]
+  ring
+
+theorem branch_identifiable : Set.InjOn detectorProbability phaseBranch := by
+  intro a ha b hb hab
+  have h := congrArg inversePhase hab
+  simpa only [branch_inverse a ha, branch_inverse b hb] using h
+
+/-- 95 percent lower coverage under the stated, fixed probability calibration tolerance. -/
+theorem coverage_500 (p truth : ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1)
+    (htruth : truth ∈ phaseBranch) (hcal : |p - detectorProbability truth| ≤ 1 / 100) :
+    (19/20 : ℝ) ≤ eventMass p 500
+      (fun s => truth ∈ confidenceSet detectorProbability phaseBranch 500 (1/10) (1/100) s) := by
+  have h := calibrated_coverage p truth (1/10) (1/100) detectorProbability phaseBranch 500
+    (by norm_num) hp hp1 (by norm_num) htruth hcal
+  norm_num at h ⊢
+  exact h
+
+theorem exact_model_coverage_500 (truth : ℝ) (htruth : truth ∈ phaseBranch) :
+    (19/20 : ℝ) ≤ eventMass (detectorProbability truth) 500
+      (fun s => truth ∈ confidenceSet detectorProbability phaseBranch 500 (1/10) (1/100) s) :=
+  coverage_500 _ _ (probability_regular truth).1.le (probability_regular truth).2.le
+    htruth (by norm_num)
+
+def sample16 : Sample 16 := (true, (true, (true, constantSample 13 false)))
+
+theorem sample16_frequency : frequency 16 sample16 = 3/16 := by
+  change (1+(1+(1+count 13 (constantSample 13 false))))/16 = 3/16
+  rw [count_constant]
+  norm_num
+
+theorem sample16_positive : 0 < weight (detectorProbability 0) 16 sample16 :=
+  weight_pos _ (probability_regular 0).1 (probability_regular 0).2 16 sample16
+
+theorem populated_confidence_set :
+    (0 : ℝ) ∈ confidenceSet detectorProbability phaseBranch 16 (1/10) (1/100) sample16 ∧
+      Real.pi/8 ∉ confidenceSet detectorProbability phaseBranch 16 (1/10) (1/100) sample16 := by
+  constructor
+  · refine ⟨⟨by linarith [Real.pi_pos],
+      by linarith [Real.pi_pos]⟩, ?_⟩
+    rw [central_calibration.1, sample16_frequency]
+    norm_num
+  · intro h
+    have hh := h.2
+    rw [nominal_fringe, sample16_frequency] at hh
+    have heq : 4*(Real.pi/8) = Real.pi/2 := by ring
+    rw [heq, Real.sin_pi_div_two] at hh
+    norm_num at hh
+
+/-- Without a branch restriction every sample treats these two phases identically. -/
+theorem unrestricted_alias (n : ℕ) (eps delta : ℝ) (s : Sample n) :
+    (0 : ℝ) ∈ confidenceSet detectorProbability Set.univ n eps delta s ↔
+      Real.pi/2 ∈ confidenceSet detectorProbability Set.univ n eps delta s :=
+  aliases_share_membership _ _ _ _ _ _ _ aliased_probability.symm
+
+theorem alias_outside_branch : Real.pi/2 ∉ phaseBranch := by
+  intro h
+  have hh := h.2
+  linarith [Real.pi_pos]
+
+example : (19/20 : ℝ) ≤ eventMass (3/16) 500
+    (fun s => (0 : ℝ) ∈ confidenceSet detectorProbability phaseBranch 500 (1/10) (1/100) s) := by
+  have h0 : (0 : ℝ) ∈ phaseBranch := by
+    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
+  simpa only [central_calibration.1] using exact_model_coverage_500 0 h0
+
+example : inversePhase (3/16) = 0 := by norm_num [inversePhase]
+example : 0 < weight (detectorProbability 0) 16 sample16 := sample16_positive
+#check coverage_500
+#check populated_confidence_set
+assert_pure_kernel nominal_fringe
+assert_pure_kernel branch_angle
+assert_pure_kernel branch_inverse
+assert_pure_kernel branch_identifiable
+assert_pure_kernel coverage_500
+assert_pure_kernel exact_model_coverage_500
+assert_pure_kernel sample16_frequency
+assert_pure_kernel sample16_positive
+assert_pure_kernel populated_confidence_set
+assert_pure_kernel unrestricted_alias
+assert_pure_kernel alias_outside_branch
+end PhysProof.MetrologyConfidenceBridge

@@ -1,0 +1,12 @@
+{
+  "reviewer": "Codex QD density witness worker",
+  "status": "PASS",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/MetrologyConfidence.lean": "3e01ffdb157d736c3a2c7e759851ce8aeac1de2c1326742b6b8eca5add230e9b",
+    "PhysProof/Validation/MetrologyConfidenceBridge.lean": "7a2463cda95912acbf56ca582a0d5905a04dd6cd7779bda6b7d5c8df2f1e845f"
+  },
+  "comparison": "Independently compared build-01 gzip candidates to current bytes: only whitespace and unused/no-progress tactic cleanup; every declaration statement preserved. Read current phase-zero 500-trial example as well.",
+  "findings": "Finite normalized independent Bernoulli weights support the second-moment tail bound. n>0, eps>0 and p in [0,1] are explicit. Triangle enlargement handles fixed probability calibration mismatch without assuming coverage. 500 trials/epsilon0.1 give 19/20. Positive-mass sample16 inhabits a nontrivial confidence set; the concrete phase-zero 500-trial law also instantiates coverage. Copying one fair bit defeats independence, while wrong calibration can exclude truth on a probability-one outcome. Arcsin inverse is valid only on [-pi/8,pi/8]; unrestricted aliases persist.",
+  "source_boundary": "Source audit and headers correctly attribute only the fringe/local error propagation to Okamoto. Finite coverage and 0.01 probability tolerance are derived/synthetic, not reported experimental precision; local registration, independence, calibration and branch knowledge remain supplied assumptions. No fresh raw-data/calibration authentication performed by this review.",
+  "blockers": []
+}

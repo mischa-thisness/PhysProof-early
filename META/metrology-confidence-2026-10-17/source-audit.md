@@ -1,0 +1,13 @@
+# Source audit — finite metrology confidence
+
+Primary: Okamoto et al., Beating the standard quantum limit: phase super-sensitivity of N-photon interferometers (2008), arXiv:0804.0087v1. The full primary HTML was opened this wake; exact cached bytes and hash are in primary-inputs.json. Equations 1–5 give the event fringe, local propagated phase error and sensitivity. The paper's intrinsic efficiency excludes detector and optical losses. The old repository attribution to 2007 and stored uncertainty remain unchanged.
+
+The normalized finite product trial distribution and synthetic registration 1/2 were derived in reviewed predecessor modules. This batch adds a conservative finite coverage theorem, not a reported result of the experiment. The synthetic tolerance 1/100 bounds absolute event-probability calibration error. It is not the paper's visibility uncertainty. The proof permits mismatch between actual probability p and nominal q(truth), then widens the acceptance radius by that mismatch bound.
+
+Non-vacuity: every product sample has positive mass when 0<p<1. The detector model is strictly regular for all phases. A concrete sample of three successes and thirteen failures has positive mass, contains phase zero and excludes pi/8 for the stated radius. Independent repetitions are essential: a single fair bit copied 500 times misses the nominal probability by 1/2 with certainty, violating the independent coverage conclusion. A wrong nominal constant calibration also excludes a deterministic attained outcome. The unrestricted curve retains exact aliases at zero and pi/2; a proved inverse is limited to the explicit phase branch [-pi/8,pi/8].
+
+Fresh scholarly CLI lookup failed before requests because Python 3.14 argparse rejects the existing percent-PDF help string. The exact traceback is retained in okamoto-lookup.log; no shared tool was edited. lookup-direct.py invokes the same existing resolver API with its usual rate limiter, bypassing only the failing CLI parser. Its outcome is retained separately. Scholarly self-tests and reference-enrichment self-tests pass. The offline audit's default root write was captured and restored exactly; its suspects do not establish new citation defects in owned files.
+
+A local wrapper build and strict axiom-closure guards will establish the mathematical derivation's local check. They do not establish physical calibration, iid sampling, clean independent replay, combined integration, deployment or public readback.
+
+The direct resolver succeeded: arXiv, OpenAlex and Semantic Scholar metadata identify DOI 10.1088/1367-2630/10/7/073033 and the exact title/year. This is identifier resolution, not a new experimental calibration. The CLI failure and successful API fallback remain separate records.
