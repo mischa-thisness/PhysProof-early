@@ -1,0 +1,99 @@
+{
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+    "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "7c80622569fd9d3292e2777b626af959ab64c1485721349991277261531be69d"
+  },
+  "guards": [
+    "PhysProof.BranchingStateCuts.productVector_inner",
+    "PhysProof.BranchingStateCuts.productVector_norm",
+    "PhysProof.BranchingStateCuts.rotatedProduct_norm",
+    "PhysProof.BranchingStateCuts.zero_rotated_inner",
+    "PhysProof.BranchingStateCuts.cut_productVector",
+    "PhysProof.BranchingStateCuts.overlap_le",
+    "PhysProof.BranchingStateCuts.zero_rotated_orthonormal",
+    "PhysProof.BranchingStateCuts.cut_branchingVector",
+    "PhysProof.BranchingStateCuts.branch_fidelity_swap",
+    "PhysProof.BranchingStateCuts.all_cut_product_fidelity_le",
+    "PhysProof.BranchingStateCuts.all_cut_mixture_fidelity_le",
+    "PhysProof.Validation.QDBiseparableBridge.system_overlap_zero",
+    "PhysProof.Validation.QDBiseparableBridge.local_overlap_bounds",
+    "PhysProof.Validation.QDBiseparableBridge.rotatedProduct_halfAngles",
+    "PhysProof.Validation.QDBiseparableBridge.branchingVector_eq_targetB",
+    "PhysProof.Validation.QDBiseparableBridge.targetB_all_cut_product_bound",
+    "PhysProof.Validation.QDBiseparableBridge.targetB_biseparable_bound",
+    "PhysProof.Validation.QDBiseparableBridge.all_cut_ceiling_attained",
+    "PhysProof.Validation.QDBiseparableBridge.zero_product_fidelity",
+    "PhysProof.Validation.QDBiseparableBridge.mixed_factors_normalized",
+    "PhysProof.Validation.QDBiseparableBridge.mixedState_one",
+    "PhysProof.Validation.QDBiseparableBridge.heterogeneous_mixture_control",
+    "PhysProof.Validation.QDBiseparableBridge.targetB_not_product",
+    "PhysProof.Validation.QDBiseparableBridge.empty_rotated_branch",
+    "PhysProof.Validation.QDBiseparableBridge.empty_cut_control"
+  ],
+  "guard_count": 25,
+  "conditional": {
+    "exit": 0,
+    "json": "conditional.json",
+    "stderr": "conditional.stderr.log"
+  },
+  "axiom-discharge": {
+    "exit": 0,
+    "json": "axiom-discharge.json",
+    "stderr": "axiom-discharge.stderr.log"
+  },
+  "exfalso": {
+    "exit": 0,
+    "json": "exfalso.json",
+    "stderr": "exfalso.stderr.log"
+  },
+  "preserved_files": {
+    "PhysProof/Physics/Quantum/GHZFidelityWitness.lean": {
+      "base_sha256": "990613d192c0f797da5879cbcb9f3e7e747e214aa411294ab74f9e74a773cb14",
+      "current_sha256": "990613d192c0f797da5879cbcb9f3e7e747e214aa411294ab74f9e74a773cb14",
+      "identical": true
+    },
+    "PhysProof/Physics/Quantum/GHZBipartitionMap.lean": {
+      "base_sha256": "0633c765a3003d359c99092d4c1b340a00818174e5e37a6df431a1f665469f15",
+      "current_sha256": "0633c765a3003d359c99092d4c1b340a00818174e5e37a6df431a1f665469f15",
+      "identical": true
+    },
+    "PhysProof/Physics/Quantum/BranchingStateFidelity.lean": {
+      "base_sha256": "7f41a00125c059456130e1aabf8da3e76c98dad6101fd13b0f323b30b672239a",
+      "current_sha256": "7f41a00125c059456130e1aabf8da3e76c98dad6101fd13b0f323b30b672239a",
+      "identical": true
+    },
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean": {
+      "base_sha256": "b37c371d1e6cc03a738eda0f3b30881e3eed6a5a71870e29900770de0daa500d",
+      "current_sha256": "b37c371d1e6cc03a738eda0f3b30881e3eed6a5a71870e29900770de0daa500d",
+      "identical": true
+    },
+    "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean": {
+      "base_sha256": "bb0ee9a23c497cae5c83475d368e9f195b9e3ed80b059a879e49f90a2b3fd697",
+      "current_sha256": "bb0ee9a23c497cae5c83475d368e9f195b9e3ed80b059a879e49f90a2b3fd697",
+      "identical": true
+    },
+    "PhysProof.lean": {
+      "base_sha256": "396c62d9fa10c9921194d888c2342cd922ec4dfdc888346f2d171bda24321c3f",
+      "current_sha256": "396c62d9fa10c9921194d888c2342cd922ec4dfdc888346f2d171bda24321c3f",
+      "identical": true
+    },
+    "lake-manifest.json": {
+      "base_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "current_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "identical": true
+    },
+    "lean-toolchain": {
+      "base_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "current_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "identical": true
+    }
+  },
+  "tracked_diff": [],
+  "metadata": {
+    "exit": 0,
+    "stdout": "dashboard-yaml-lint: 2/2 valid, 0 errors, 0 warnings\n",
+    "stderr": "",
+    "scope": "exact two-file private snapshot"
+  },
+  "runner_syntax": "PASS"
+}
