@@ -13,6 +13,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -235,6 +236,23 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(report["checks"][0]["status"], "matched")
         self.assertEqual(report["unrelated_reference_changes"], [])
         self.assertIn(str(shared), report["reference_changes_affecting_selection"])
+
+    def test_repeated_reference_capture_cannot_replace_the_first_hash(self):
+        shared = self.root / "heartbeats.md"
+        original = CHECK.source
+        changed = False
+        def racing_source(path, references):
+            nonlocal changed
+            text = original(path, references)
+            if path.resolve() == shared and not changed:
+                shared.write_text("### Heartbeat 9\nNew reflection.\n\n" + HB)
+                changed = True
+            return text
+        with patch.object(CHECK, "source", side_effect=racing_source):
+            report, requests = self.run_check(journal=shared, heartbeats=shared)
+        self.assertEqual(report["exit_code"], 2)
+        self.assertIn("reference changed between captures", report["input_error"])
+        self.assertEqual(requests, [])
 
     def test_receipt_cannot_create_an_absent_reference_svg(self):
         artwork = self.journal.with_suffix(".mobile.svg")
