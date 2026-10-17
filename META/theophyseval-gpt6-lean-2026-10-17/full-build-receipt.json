@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-10-17T17:17:17.682261+00:00",
+  "investigation_id": "theophyseval-gpt6-lean-2026-10-17",
+  "author_model": "GPT-6-Astra",
+  "verified_source_commit": "d05cddbda317f4115da9a52e1cb2878ebdf70fb9",
+  "source_commit_with_latest_Lean_edit": "1c36d531d216d4552493e689cad840f7de4e08fc",
+  "branch": "codex/theophyseval-gpt6-lean-2026-10-17",
+  "tracked_inputs": {
+    "manifest": "META/theophyseval-gpt6-lean-2026-10-17/full-build-source-manifest.json",
+    "count": 2038,
+    "combined_sha256": "9b83d5236b9cd7431e34d0aa75642a14fc38e40791498d762d6bed9c09fc27fa",
+    "Lean_file_count": 2035,
+    "Lean_only_combined_sha256": "157cfe4543ce4fe1bab2a369e19fe4965bcc31a6b4fe9b643615ab7ee02b2cfa",
+    "all_hashes_unchanged_after_both_builds": true
+  },
+  "worker_cache": "Private writable COW .lake; no symlink root; incremental dependency checking. Lake Replayed entries are cached diagnostic replay, not independent kernel replay.",
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex GPT-6-Astra Lean worker",
+    "PHYSPROOF_INVESTIGATION_ID": "theophyseval-gpt6-lean-2026-10-17",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LAKE_QUIET": "1"
+  },
+  "builds": [
+    {
+      "command": "bash scripts/lake-build.sh",
+      "LAKE_BUILD_LOG": "META/theophyseval-gpt6-lean-2026-10-17/full-build.log",
+      "exit_code": 0,
+      "jobs": 9079,
+      "coverage": "Default PhysProof root target at the recorded source commit; root does not import the new evaluation module.",
+      "root_lint_summary": "Found 0 errors in 21840 declarations (plus 22241 automatically generated ones) in PhysProof with 6 linters; all linting checks passed.",
+      "warning_diagnostic_count": 5300,
+      "uses_sorry_warning_count": 59,
+      "archived_log": "META/theophyseval-gpt6-lean-2026-10-17/full-build.log.gz",
+      "archive_format": "gzip; decompression preserves every byte of original wrapper log, including diagnostic trailing whitespace."
+    },
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Validation.TheoPhysEvalGPT6Test",
+      "LAKE_BUILD_LOG": "META/theophyseval-gpt6-lean-2026-10-17/post-full-target-build.log",
+      "exit_code": 0,
+      "jobs": 3290,
+      "coverage": "New evaluation module and its dependencies separately; cached module diagnostics retain six printed axiom closures. All 38 paired no-sorry and pure-kernel guards passed during prior fresh elaboration, recorded in flow-build-receipt.json."
+    }
+  ],
+  "log_sha256": {
+    "full-build.log": "24f0b15671691a4d73677feeeb29f325227622900a708f7ab197a9a0e4826dde",
+    "full-build.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "full-build.log.target": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "post-full-target-build.log": "a2fa78012b8e1c5071d255bb810f674cb6f9977fd2c9786dbe03772ed4dd5353",
+    "post-full-target-build.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "post-full-target-build.log.target": "0f3ca7972d78fcab3ef1b55e91b0f7e8ce7e73e300106a8eed4559e0ff19d95c",
+    "full-build.log.gz": "a1eaa5c18fff4bf2f77739d09ddd5b49f031f7134779e2f5cfb70fb262a1642d"
+  },
+  "prior_receipt": "META/theophyseval-gpt6-lean-2026-10-17/flow-build-receipt.json",
+  "limits": [
+    "Default root and new module were checked separately. Named integrator must add the root import and run the combined integration build.",
+    "No Lean source or build configuration changed during this follow-up.",
+    "Incremental full wrapper success is not a clean dependency rebuild or independent lean4checker kernel replay.",
+    "Existing repository warnings and admitted proofs are preserved; a successful build does not certify the entire repository as sorry-free.",
+    "No official held-out benchmark score, main integration, hosted CI, publication or empirical model validity is claimed."
+  ],
+  "log_sha256_description": "full-build.log hash refers to decompressed original bytes; gzip archive has a separate hash. Other listed files are direct committed bytes."
+}
