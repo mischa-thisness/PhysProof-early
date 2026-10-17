@@ -62,5 +62,5 @@ are ignored solely to avoid duplicating the committed archive; extracting it
 into this META directory restores the input to the evidence packaging helper. Downloaded copyrighted
 full text remains private; only URLs, locators and hashes are committed.
 
-Normal signed worker submission is the next handoff step. Integration, clean
+The source/evidence commit is `6117bbfe6275468a1c4d69207dee68990eb53392`, with a verified good signature and normal hooks passed. The catalogue guard reported non-blocking drift and left its working copy unchanged; regeneration stays with the integrator. A metadata receipt commit and registry submission complete the worker handoff. Integration, clean
 replay, hosted CI, deployment and public readback remain separate and pending.
