@@ -1,0 +1,315 @@
+/- @dashboard
+id: sorkin_three_slit_test
+label: Sorkin Three-Slit Parameter — No Third-Order Interference
+domain: quantum_info
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: measurement, consistency, testable_prediction, born_rule_from_bits
+desc: The Sorkin third-order interference parameter. Because the Born rule is a quadratic form in the amplitude, the three-slit term I_ABC = P_ABC - P_AB - P_AC - P_BC + P_A + P_B + P_C vanishes identically — pairwise interference already exhausts all interference. Kauten et al. (2017) bound the normalized parameter to (0.0 pm 3.1)e-5 in a five-path interferometer; Sinha et al. (2010) reported the first three-slit test at the e-2 level.
+relevance: This is a rare benchmark where the theoretical side is DERIVED rather than asserted — `sorkin_third_order_vanishes` in Foundations/Probability/BornRuleFromBits.lean proves the third-order term is exactly zero by sesquilinearity, with no normalization hypothesis, and the experiments bound the measured parameter against that exact zero. Sorkin proposed the measurement as a test of quantum mechanics itself within the wider space of generalized measure theories, where a nonzero kappa would signal a genuinely third-order (post-quantum) measure. Domain quantum_info gains 2 benchmarks.
+diffRationale: Two Measurements (Kauten 2017 five-path bound, Sinha 2010 three-slit) + two TestablePrediction instances + two consistency theorems + a derived-value lock conjoining the kernel-checked identity with the band membership + a falsifier excluding third-order interference above the Kauten resolution. No sorrys; the theory side is a proved theorem, not a literal.
+ref: Sorkin (1994); Sinha et al. (2010); Kauten et al. (2017)
+url: https://doi.org/10.1088/1367-2630/aa5d98
+links:
+  - Kauten, Keil, Kaufmann, Pressl, Brukner, Weihs 2017: Obtaining tight bounds on higher-order interferences with a 5-path interferometer | https://doi.org/10.1088/1367-2630/aa5d98 | paper
+  - Sinha, Couteau, Jennewein, Laflamme, Weihs 2010: Ruling Out Multi-Order Interference in Quantum Mechanics | https://doi.org/10.1126/science.1190545 | paper
+  - Sorkin 1994: Quantum mechanics as quantum measure theory | https://arxiv.org/abs/gr-qc/9401003 | paper
+integrity: 100
+findings: 0
+contagion: 0
+-/
+
+/- PLAIN
+Send light through three open slits and the pattern you get is fully accounted for by the three two-slit patterns plus the three one-slit patterns — there is no leftover "all three at once" ripple. This file proves that leftover is exactly zero in quantum mechanics (because the Born rule squares an amplitude, and squaring only ever pairs things up), then records two experiments that went looking for it anyway and found nothing, the tighter one down to about three parts in a hundred thousand. It is like checking whether three people talking together produce a chord that no pair of them could produce: quantum mechanics says no such chord exists, and the microphones agree.
+confidence: 88
+breaks: The chord image suggests the experiments measured the same quantity the theorem proves, but the theorem is about the raw third-order term while the experiments quote it divided by the size of the two-slit interferences (and subtract a dark-count background); a real detector's nonlinearity, not the physics, sets the final error bar.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="10" cy="40" r="2.5" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="26" y1="12" x2="26" y2="26" stroke="var(--text2)"/>
+  <line x1="26" y1="32" x2="26" y2="36" stroke="var(--text2)"/>
+  <line x1="26" y1="44" x2="26" y2="48" stroke="var(--text2)"/>
+  <line x1="26" y1="54" x2="26" y2="68" stroke="var(--text2)"/>
+  <path d="M13 40 L26 29" stroke="var(--green)"/>
+  <path d="M13 40 L26 40" stroke="var(--green)"/>
+  <path d="M13 40 L26 51" stroke="var(--green)"/>
+  <path d="M26 29 Q46 34 60 40" stroke="var(--green)"/>
+  <path d="M26 40 Q46 40 60 40" stroke="var(--green)"/>
+  <path d="M26 51 Q46 46 60 40" stroke="var(--green)"/>
+  <circle cx="64" cy="40" r="8" stroke="var(--amber)" stroke-width="2.2"/>
+  <line x1="59" y1="46" x2="69" y2="34" stroke="var(--amber)" stroke-width="2.2"/>
+</svg>
+-/
+/- @experiment
+- name: sorkin_kappa_kauten2017
+  display_name: "Sorkin third-order parameter kappa (Kauten 2017, five-path, classical regime)"
+  lean_def: sorkin_kappa_kauten2017
+  value: 0.0
+  uncertainty: 0.000031
+  unit: "dimensionless (normalized third-order interference parameter)"
+  theory_bound: "[-0.0001, 0.0001]"
+  theory_bound_name: "Born-rule quadratic form: third-order term exactly zero (sorkin_third_order_vanishes)"
+  pass: true
+  reference: "Kauten, Keil, Kaufmann, Pressl, Brukner, Weihs, New J. Phys. 19, 033017 (2017)"
+  doi: "10.1088/1367-2630/aa5d98"
+  year: 2017
+  lab: "Innsbruck five-path interferometer (classical regime, Si-photodiode power detector)"
+  witness_level: intended
+- name: sorkin_kappa_sinha2010
+  display_name: "Sorkin third-order parameter kappa (Sinha 2010, heralded single photons)"
+  lean_def: sorkin_kappa_sinha2010
+  value: 0.0064
+  uncertainty: 0.0119
+  unit: "dimensionless (normalized third-order interference parameter)"
+  theory_bound: "[-0.025, 0.025]"
+  theory_bound_name: "Born-rule quadratic form: third-order term exactly zero (sorkin_third_order_vanishes)"
+  pass: true
+  reference: "Sinha, Couteau, Jennewein, Laflamme, Weihs, Science 329, 418 (2010)"
+  doi: "10.1126/science.1190545"
+  year: 2010
+  lab: "IQC Waterloo three-slit (heralded single-photon source, APD)"
+  witness_level: intended
+-/
+import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.Falsifiability
+import PhysProof.Foundations.Probability.BornRuleFromBits
+import PhysProof.Physics.Quantum.SorkinDetectorResponse
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+-- The @dashboard / @experiment YAML blocks above carry long prose lines (session 269).
+set_option linter.style.longLine false
+namespace PhysProof
+
+/-! # The Sorkin third-order interference parameter (Sinha 2010, Kauten 2017)
+
+Sorkin (1994) observed that quantum mechanics lives at a definite *order* in a hierarchy of
+generalized measure theories. Classical probability is first-order: the three-slit
+distribution is the sum of the single-slit ones. Quantum mechanics is second-order: the
+three-slit distribution is *not* the sum of singles, but the excess is entirely accounted
+for by the three pairwise interferences. A theory of third order would leave a residue
+
+    I_ABC := P_ABC − P_AB − P_AC − P_BC + P_A + P_B + P_C   (− P₀, experimentally)
+
+that no pair can explain. Quantum mechanics predicts `I_ABC = 0` *identically* — not as a
+numerical coincidence but because the Born rule is a quadratic form in the amplitude, so
+every cross-term appears once with each sign and cancels. That is
+`sorkin_third_order_vanishes` (`Foundations/Probability/BornRuleFromBits.lean`), proved with
+no normalization or unit-vector hypothesis.
+
+Experiments quote the *normalized* parameter `κ := ε / δ`, where `ε` is the residue above
+(with the all-blocked background `P₀` subtracted) and `δ := |I_AB| + |I_AC| + |I_BC|` is the
+scale set by the pairwise interferences. Since the derived numerator is exactly zero, the
+derived `κ` is zero too (`sorkin_kappa_normalized_zero`); the experiments measure how close
+to zero the world actually is.
+
+**Honest scope.** The kernel-checked statement concerns the raw residue `I_ABC` of the Born
+probability. The normalization by `δ` is the experiments' convention, and the background
+subtraction `P₀` is a detector matter (ideally zero — `bornProbability_zero_right`). The
+Kauten bound's error bar is set by characterized detector *nonlinearity*, not by quantum
+physics: the quoted `κ̃₃` is the nonlinearity-corrected quantity `⟨κ₃⟩ − κ_th`. Kauten's own
+prose calls this term "second-order interference" (counting two-path as first order); the
+Sorkin/Sinha path-counting convention used here calls it third-order — the same quantity.
+
+## Main definitions
+- `sorkin_kappa_kauten2017` : `0.0 ± 3.1×10⁻⁵`, five-path interferometer, classical regime.
+- `sorkin_kappa_sinha2010` : `0.0064 ± 0.0119`, three-slit, heralded single photons.
+
+## Theorems
+- `sorkin_kappa_normalized_zero` : the normalized parameter derived from the Born rule is
+  zero for *any* normalization, since its numerator vanishes identically.
+- `sorkinKautenTest_consistent` / `sorkinSinhaTest_consistent` : both measurements lie in
+  the bands pre-registered around the derived zero.
+- `sorkin_kappa_kauten_matches_derived` : the three-conjunct lock — the derived residue is
+  exactly zero, that zero lies in the tested band, and the measurement is consistent with it.
+- `third_order_interference_theory_falsified` : any theory predicting a third-order residue
+  outside the Kauten band is refuted by the measurement.
+-/
+
+/-! ## The derived theory value -/
+
+/-- **The derived Sorkin parameter is zero under any normalization.**
+
+    The experiments divide the third-order residue by `δ = |I_AB| + |I_AC| + |I_BC|`. Since
+    `sorkin_third_order_vanishes` makes the numerator identically zero, the quotient is zero
+    for every `delta` — the derived prediction the measurements are tested against. -/
+theorem sorkin_kappa_normalized_zero {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] (φ ψA ψB ψC : H) (delta : ℝ) :
+    (bornProbability φ (ψA + ψB + ψC)
+      - bornProbability φ (ψA + ψB)
+      - bornProbability φ (ψA + ψC)
+      - bornProbability φ (ψB + ψC)
+      + bornProbability φ ψA + bornProbability φ ψB + bornProbability φ ψC) / delta = 0 := by
+  rw [sorkin_third_order_vanishes, zero_div]
+
+/-! ## Measurements -/
+
+/-- Sorkin third-order interference parameter, Kauten et al. 2017: `κ̃₃ = (0.0 ± 3.1)×10⁻⁵`.
+
+    Measured in a five-path interferometer (which bounds several interference orders at
+    once) in the classical regime — a laser source read by a silicon-photodiode power
+    detector characterised to below 35 ppm nonlinearity. The quoted quantity is the
+    nonlinearity-corrected `κ̃₃ := ⟨κ₃⟩ − κ_th` of the paper's Table 3; the correction, not
+    the quantum physics, dominates the error bar. Normalization `κ₃ = ε₃/δ₃` with
+    `δ₃ = |I_AB| + |I_AC| + |I_BC|`, matching Sinha 2010. -/
+def sorkin_kappa_kauten2017 : Measurement where
+  experimentName := "Sorkin third-order interference parameter (five-path, classical regime)"
+  source := "Kauten, Keil, Kaufmann, Pressl, Brukner, Weihs, New J. Phys. 19, 033017 (2017)"
+  doi := "10.1088/1367-2630/aa5d98"
+  year := 2017
+  value := 0 -- 0.0 (consistent with the derived exact zero)
+  uncertainty := 31 / 10 ^ 6 -- ± 3.1e-5 (dominated by detector-nonlinearity correction)
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Sorkin third-order interference parameter, Sinha et al. 2010: `κ = 0.0064 ± 0.0119`.
+
+    The first dedicated three-slit test, in the heralded-single-photon configuration (HSPS
+    source read by an APD) — the row of the paper's Fig. 3 caption. The same paper's
+    concluding text re-quotes this uncertainty as `0.0120`; we encode the Fig. 3 caption
+    value `0.0119`, and the one-digit discrepancy is internal to the paper. The laser and
+    attenuated-laser configurations of the same figure give `0.0073 ± 0.0018` and
+    `0.0034 ± 0.0038`. -/
+-- hygiene-ok: this is a NULL RESULT and its interval is supposed to contain zero — the
+-- derived prediction is exactly 0 (`sorkin_third_order_vanishes`), so σ ≥ |value| is the
+-- expected shape of a successful measurement here, not an over-claimed positive anchor.
+def sorkin_kappa_sinha2010 : Measurement where
+  experimentName := "Sorkin third-order interference parameter (three-slit, heralded photons)"
+  source := "Sinha, Couteau, Jennewein, Laflamme, Weihs, Science 329, 418 (2010)"
+  doi := "10.1126/science.1190545"
+  year := 2010
+  value := 64 / 10 ^ 4 -- 0.0064
+  uncertainty := 119 / 10 ^ 4 -- ± 0.0119 (Fig. 3 caption, heralded single-photon row)
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## TestablePrediction instances -/
+
+inductive SorkinKautenTest : Type
+
+/-- Kauten's measurement is tested against a band three times its own half-width around the
+    derived zero — tight enough that a third-order residue at the `10⁻⁴` level would show. -/
+noncomputable instance : TestablePrediction SorkinKautenTest where
+  theoreticalBound := Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4)
+  measurement := sorkin_kappa_kauten2017
+
+inductive SorkinSinhaTest : Type
+
+/-- Sinha's 2010 measurement, tested against the `±0.025` band appropriate to its
+    order-of-magnitude-coarser resolution. -/
+noncomputable instance : TestablePrediction SorkinSinhaTest where
+  theoreticalBound := Set.Icc (-(1 : ℝ) / 40) (1 / 40)
+  measurement := sorkin_kappa_sinha2010
+
+/-! ## Consistency proofs -/
+
+theorem sorkinKautenTest_consistent :
+    TestablePrediction.isConsistent (alpha := SorkinKautenTest) := by
+  change sorkin_kappa_kauten2017.consistentWith (Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [sorkin_kappa_kauten2017] <;> norm_num
+
+theorem sorkinSinhaTest_consistent :
+    TestablePrediction.isConsistent (alpha := SorkinSinhaTest) := by
+  change sorkin_kappa_sinha2010.consistentWith (Set.Icc (-(1 : ℝ) / 40) (1 / 40))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [sorkin_kappa_sinha2010] <;> norm_num
+
+/-! ## The derived lock -/
+
+/-- **The Kauten bound tests a derived zero, not an asserted one.**
+
+    Three conjuncts: (1) the third-order residue of the Born probability vanishes
+    identically — instantiated here at `H = ℂ`, so the universally quantified theorem is
+    witnessed at a concrete inner-product space and cannot be vacuous; (2) that derived
+    value `0` lies in the tested band; (3) the Kauten measurement is consistent with the
+    same band. Conjunct (1) is what makes this a lock rather than a coincidence: if the
+    Born rule were not quadratic, the theory side would move. -/
+theorem sorkin_kappa_kauten_matches_derived :
+    (∀ φ a b c : ℂ,
+      bornProbability φ (a + b + c)
+        - bornProbability φ (a + b)
+        - bornProbability φ (a + c)
+        - bornProbability φ (b + c)
+        + bornProbability φ a + bornProbability φ b + bornProbability φ c = 0)
+    ∧ (0 : ℝ) ∈ Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4)
+    ∧ sorkin_kappa_kauten2017.consistentWith (Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4)) := by
+  refine ⟨fun φ a b c => sorkin_third_order_vanishes φ a b c, ?_, ?_⟩
+  · rw [Set.mem_Icc]; norm_num
+  · exact sorkinKautenTest_consistent
+
+/-! ## Falsifier -/
+
+/-- **Falsifier.** Any theory `T` predicting that the normalized third-order parameter lies
+    outside `[−10⁻⁴, 10⁻⁴]` — a genuinely third-order (post-quantum) measure theory in
+    Sorkin's hierarchy — is refuted by the Kauten measurement, which is consistent with the
+    band. This is the modus tollens the benchmark exists to supply. -/
+theorem third_order_interference_theory_falsified (T : Prop)
+    (hT : T → ¬ sorkin_kappa_kauten2017.consistentWith
+      (Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4))) : ¬ T := by
+  intro h
+  exact absurd sorkinKautenTest_consistent (hT h)
+
+/-- **The two experiments agree.** Sinha's 2010 interval contains Kauten's 2017 interval's
+    centre and both contain the derived zero: seven years of tightening, same answer. The
+    ratio of half-widths is the resolution gain — a factor of about 384. -/
+theorem sorkin_measurements_both_contain_derived_zero :
+    (0 : ℝ) ∈ sorkin_kappa_kauten2017.interval ∧ (0 : ℝ) ∈ sorkin_kappa_sinha2010.interval := by
+  constructor <;>
+    · rw [Measurement.interval, Set.mem_Icc]
+      constructor <;> simp [sorkin_kappa_kauten2017, sorkin_kappa_sinha2010] <;> norm_num
+
+#check sorkin_kappa_kauten2017
+#check sorkin_kappa_sinha2010
+#check sorkin_kappa_normalized_zero
+#check SorkinKautenTest
+#check SorkinSinhaTest
+#check sorkinKautenTest_consistent
+#check sorkinSinhaTest_consistent
+#check sorkin_kappa_kauten_matches_derived
+#check third_order_interference_theory_falsified
+#check sorkin_measurements_both_contain_derived_zero
+
+/-! ## Detector-level prediction and independently calibrated error budget
+
+The model uses the same path amplitudes and one affine detector response in all
+eight shutter settings, including the blocked reference. Its normalization is
+computed from those actual readings and is required positive. The existing
+recorded values and uncertainties remain unchanged. The calibration inequalities
+below are sufficient conditions supplied independently; the stored experimental
+uncertainty is not a proof that each individual reading satisfies them.
+-/
+
+/-- The actual affine-detector null prediction belongs to both stored intervals. -/
+theorem sorkin_affine_detector_in_recorded_intervals (a b c : ℂ) (g d : ℝ)
+    (hg : 0 < g)
+    (hδ : 0 < (Quantum.SorkinDetectorResponse.ideal a b c).pairScale) :
+    ((Quantum.SorkinDetectorResponse.ideal a b c).affine g d).kappa ∈
+        sorkin_kappa_kauten2017.interval ∧
+      ((Quantum.SorkinDetectorResponse.ideal a b c).affine g d).kappa ∈
+        sorkin_kappa_sinha2010.interval := by
+  rw [(Quantum.SorkinDetectorResponse.affine_ideal_zero a b c g d hg hδ).2]
+  exact sorkin_measurements_both_contain_derived_zero
+
+/-- A sufficient independent calibration budget for membership in the Kauten
+record's interval; it does not extract or authenticate that budget from data. -/
+theorem sorkin_calibrated_detector_in_kauten_interval (a b c : ℂ) (g d η : ℝ)
+    (m : Quantum.SorkinDetectorResponse.Readings)
+    (h : Quantum.SorkinDetectorResponse.ErrorBounds
+      ((Quantum.SorkinDetectorResponse.ideal a b c).affine g d) m η)
+    (hδ : 0 < m.pairScale) (hbudget : 8 * η / m.pairScale ≤ 31 / 10^6) :
+    m.kappa ∈ sorkin_kappa_kauten2017.interval := by
+  have hb := Quantum.SorkinDetectorResponse.calibrated_kappa_bound a b c g d η m h hδ
+  have hi := abs_le.mp (le_trans hb hbudget)
+  simp only [Measurement.interval, Set.mem_Icc]
+  norm_num [sorkin_kappa_kauten2017]
+  norm_num at hi
+  exact hi
+
+#check sorkin_affine_detector_in_recorded_intervals
+#check sorkin_calibrated_detector_in_kauten_interval
+
+end PhysProof
+
+assert_pure_kernel PhysProof.sorkin_affine_detector_in_recorded_intervals
+assert_pure_kernel PhysProof.sorkin_calibrated_detector_in_kauten_interval

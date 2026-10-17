@@ -73,6 +73,7 @@ breaks: The chord image suggests the experiments measured the same quantity the 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 import PhysProof.Foundations.Probability.BornRuleFromBits
+import PhysProof.Physics.Quantum.SorkinDetectorResponse
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -269,4 +270,49 @@ theorem sorkin_measurements_both_contain_derived_zero :
 #check third_order_interference_theory_falsified
 #check sorkin_measurements_both_contain_derived_zero
 
+/-! ## Detector-level prediction and independently calibrated error budget
+
+The model uses the same path amplitudes and one affine detector response in all
+eight shutter settings, including the blocked reference. Its normalization is
+computed from those actual readings and is required positive. The existing
+recorded values and uncertainties remain unchanged. The calibration inequalities
+below are sufficient conditions supplied independently; the stored experimental
+uncertainty is not a proof that each individual reading satisfies them.
+The model below uses a single-cycle ratio, whereas the published Kauten result
+uses a ratio of averages and a calibrated nonlinearity correction. Membership
+in its stored numerical interval does not establish equivalence of estimators.
+-/
+
+/-- The actual affine-detector null prediction belongs to both stored intervals. -/
+theorem sorkin_affine_detector_in_recorded_intervals (a b c : ℂ) (g d : ℝ)
+    (hg : 0 < g)
+    (hδ : 0 < (Quantum.SorkinDetectorResponse.ideal a b c).pairScale) :
+    ((Quantum.SorkinDetectorResponse.ideal a b c).affine g d).kappa ∈
+        sorkin_kappa_kauten2017.interval ∧
+      ((Quantum.SorkinDetectorResponse.ideal a b c).affine g d).kappa ∈
+        sorkin_kappa_sinha2010.interval := by
+  rw [(Quantum.SorkinDetectorResponse.affine_ideal_zero a b c g d hg hδ).2]
+  exact sorkin_measurements_both_contain_derived_zero
+
+/-- A sufficient independent calibration budget for membership in the Kauten
+record's interval; it does not extract or authenticate that budget from data. -/
+theorem sorkin_calibrated_detector_in_kauten_interval (a b c : ℂ) (g d η : ℝ)
+    (m : Quantum.SorkinDetectorResponse.Readings)
+    (h : Quantum.SorkinDetectorResponse.ErrorBounds
+      ((Quantum.SorkinDetectorResponse.ideal a b c).affine g d) m η)
+    (hδ : 0 < m.pairScale) (hbudget : 8 * η / m.pairScale ≤ 31 / 10^6) :
+    m.kappa ∈ sorkin_kappa_kauten2017.interval := by
+  have hb := Quantum.SorkinDetectorResponse.calibrated_kappa_bound a b c g d η m h hδ
+  have hi := abs_le.mp (le_trans hb hbudget)
+  simp only [Measurement.interval, Set.mem_Icc]
+  norm_num [sorkin_kappa_kauten2017]
+  norm_num at hi
+  exact hi
+
+#check sorkin_affine_detector_in_recorded_intervals
+#check sorkin_calibrated_detector_in_kauten_interval
+
 end PhysProof
+
+assert_pure_kernel PhysProof.sorkin_affine_detector_in_recorded_intervals
+assert_pure_kernel PhysProof.sorkin_calibrated_detector_in_kauten_interval
