@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-16T21:39:01.008655",
+  "generated": "2026-10-16T22:54:19.826448",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -14034,7 +14034,7 @@
           ]
         }
       ],
-      "narrative": "Spin(10) is the most elegant grand unified theory because one generation of fermions\n-- including a predicted right-handed neutrino -- fits into a single irreducible\n16-dimensional chiral spinor representation. The 16 decomposes as 10 + 5-bar + 1\nunder SU(5), with the singlet being the right-handed neutrino that Spin(10) requires\nto exist. Both SU(5) and Pati-Salam embed as subgroups, and the Baez-Huerta\ncommutative diagram shows that all embedding paths (SM -> SU(5) -> Spin(10) and\nSM -> PS -> Spin(10)) yield the same result. In this library the two inclusion\naxioms are, since s919, registered degenerate: they are bare homomorphisms that\nthe trivial hom inhabits, so the embeddings are not yet stated. As a compact simple Lie group, Spin(10)\nsatisfies CompactSimpleLieGroup and the Yang-Mills mass gap theorem applies directly.\nThis file axiomatizes Spin(10), defines the spinor representation, and states the\ncommutative diagram theorem.",
+      "narrative": "Spin(10) is the most elegant grand unified theory because one generation of fermions\n-- including a predicted right-handed neutrino -- fits into a single irreducible\n16-dimensional chiral spinor representation. The 16 decomposes as 10 + 5-bar + 1\nunder SU(5), with the singlet being the right-handed neutrino that Spin(10) requires\nto exist. Both SU(5) and Pati-Salam embed as subgroups, and the Baez-Huerta\ncommutative diagram shows that all embedding paths (SM -> SU(5) -> Spin(10) and\nSM -> PS -> Spin(10)) yield the same result. In this library the 7 axioms include\nboth inclusion homomorphisms, which are, since s919, registered degenerate: they are bare homomorphisms that\nthe trivial hom inhabits, so the embeddings are not yet stated. As a compact simple Lie group, Spin(10)\nsatisfies CompactSimpleLieGroup and the Yang-Mills mass gap theorem applies directly.\nThis file axiomatizes Spin(10), defines the spinor representation, and states the\ncommutative diagram theorem.",
       "plain": {
         "text": "Picture a set of nesting gift boxes: the Standard Model box fits inside the SU(5) box, which fits inside the big **Spin(10)** box, and there are two routes inward that the file declares always end up in the exact same place. One special drawer inside holds a four-by-four grid of exactly sixteen slots (2\u2074 = 16) for one family of particles \u2014 and the highlighted sixteenth slot, the one that demands a right-handed neutrino, is what makes the set fit snugly. What this file genuinely checks, though, is mostly the slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of machinery); the boxes themselves and the promise that both routes agree are taken on trust.",
         "confidence": 80,

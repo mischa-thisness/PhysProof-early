@@ -41,16 +41,6 @@
       "poisons": []
     },
     {
-      "id": "latticeGapSurvivesContinuumLimit_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "heat": 0.45,
-      "score": 40,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
       "id": "uv_stability",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "heat": 0.45,
@@ -63,8 +53,18 @@
     {
       "id": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "heat": 0.29,
-      "score": 8,
+      "heat": 0.305,
+      "score": 11,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "heat": 0.27,
+      "score": 4,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -73,13 +73,13 @@
     {
       "id": "uniform_area_law_unconditional",
       "file": "PhysProof/Targets/GridAreaLaw.lean",
-      "heat": 0.27,
-      "score": 4,
+      "heat": 0.22,
+      "score": -6,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
       "poisons": []
     }
   ],
-  "generated": "2026-10-16T21:39:20.725430"
+  "generated": "2026-10-16T22:54:44.637198"
 }

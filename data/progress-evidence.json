@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_revision": "b1b15403c776e0e309f3e50c28265933c1612d93",
+  "reviewed_revision": "4c055d711d9803bb8f7a33ba64110cd4963d199e",
   "description": "Reviewed mathematical annotations. Counts, trust closures, dependency edges, and availability are computed from machine evidence; prose does not override missing or stale measurements.",
   "comparisons": [
     {
@@ -378,10 +378,10 @@
     },
     {
       "id": "even-torus-os-transfer-tower",
-      "label": "From side-four reflection to general even-torus transfer kernels and string-tension bounds",
-      "session": 957,
+      "label": "From side-four reflection to general even-torus transfer square-roots and string-tension bounds",
+      "session": 958,
       "before": "Osterwalder-Seiler transfer-kernel positivity was specialized to d = 4, L = 4, and rectangle bounds on general even tori stopped at raw power inequalities.",
-      "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into boundary-damped half-actions and a positive-semidefinite kinetic kernel, while all rectangles 1 ≤ I, J ≤ 2m satisfy 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) at β > 0.",
+      "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into a countable sum of squares of single-slice feature integrals and induces a self-adjoint positive L² contraction with a unique positive operator square root, while all rectangles 1 ≤ I, J ≤ 2m satisfy 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) at β > 0.",
       "source": {
         "name": "PhysProof.WilsonEvenTorusRectangleTower.effective_stringTension_even_box_bounds",
         "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
@@ -394,9 +394,19 @@
           "line": 760
         },
         {
-          "name": "PhysProof.WilsonOSTransferKernel.wilsonEvenTransferKernel_haar_complex_nonneg",
-          "file": "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean",
-          "line": 796
+          "name": "PhysProof.WilsonTransferSquareRoot.doubledWeightEven_scalarPairing_eq_tsum_sq",
+          "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean",
+          "line": 737
+        },
+        {
+          "name": "PhysProof.WilsonTransferL2.sqrtTransfer_unique",
+          "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+          "line": 76
+        },
+        {
+          "name": "PhysProof.SpectralCorrelationDecay.laplaceOp_eq_comp_sqrt",
+          "file": "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean",
+          "line": 309
         },
         {
           "name": "PhysProof.WilsonEvenTorusRectangleTower.wilsonW_even_box_pos",
@@ -404,7 +414,7 @@
           "line": 501
         }
       ],
-      "limits": "Proves finite-volume transfer-kernel positive-semidefiniteness for general U(N) at β ≥ 0 and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 ≤ I, J ≤ 2m at β > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension σ(β) > 0, and continuum reconstruction remain open."
+      "limits": "Proves finite-volume transfer-kernel square-root decomposition and L² positive operator square-root uniqueness for general U(N) at β ≥ 0, self-adjoint Borel-PVM Laplace semigroup/square-root factorization, and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 ≤ I, J ≤ 2m at β > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension σ(β) > 0, and continuum reconstruction remain open."
     }
   ],
   "reuse_candidates": [
@@ -472,7 +482,7 @@
         "file": ".roads.json",
         "line": 361
       },
-      "limits": "The road unit that would have given this interface a constructed instance, U4b-iii, was superseded on 2026-10-13 (Mischa's decision \"reflect\"; road-2026-08-26-003 is recorded as landed at its proven scope). For SU(2) on the side-4, d = 4 torus with the full action, all-rectangle positivity fails: W(5,5) = −β⁷/65536 + O(β⁹), at evidence grade, not kernel-checked (META/claude-project/m1-route-options-2026-10-12.md). Stage A of road-2026-10-13-001 (reflection positivity and positivity of rectangles on an even torus for 1 ≤ I, J ≤ 2m) is now proved in WilsonEvenTorusRectangleTower.lean (wilsonW_even_box_pos, effective_stringTension_even_box_bounds) together with the general even-torus Osterwalder-Seiler transfer-kernel decomposition (WilsonOSTransferKernel.lean); infinite-volume and continuum limits remain open."
+      "limits": "The road unit that would have given this interface a constructed instance, U4b-iii, was superseded on 2026-10-13 (Mischa's decision \"reflect\"; road-2026-08-26-003 is recorded as landed at its proven scope). For SU(2) on the side-4, d = 4 torus with the full action, all-rectangle positivity fails: W(5,5) = −β⁷/65536 + O(β⁹), at evidence grade, not kernel-checked (META/claude-project/m1-route-options-2026-10-12.md). Stage A of road-2026-10-13-001 (reflection positivity and positivity of rectangles on an even torus for 1 ≤ I, J ≤ 2m) is now proved in WilsonEvenTorusRectangleTower.lean, with countable square-root feature decomposition on TorusPlaq d (2*m) in WilsonTransferSquareRoot.lean, L² positive transfer contraction and square-root uniqueness in WilsonTransferL2SquareRoot.lean, and Borel-PVM Laplace transfer semigroup/square-root decay in SpectralCorrelationDecay.lean; infinite-volume and continuum limits remain open."
     }
   ],
   "dead_ends": [

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T03:33:19.200907+00:00",
+  "generated": "2026-10-17T04:42:07.742619+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2056,8 +2056,10 @@
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockDynamics": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockKernel": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockL2": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockOperator": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockTower": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonConfiguration": "kernel-pure",
@@ -2097,6 +2099,8 @@
     "PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusReflection": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonTransferL2": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockSpace": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness": "kernel-pure",
@@ -2308,9 +2312,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 754,
-    "modules": 754,
-    "import_edges": 1704,
+    "files_scanned": 758,
+    "modules": 758,
+    "import_edges": 1710,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2329,14 +2333,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 679,
+      "kernel-pure": 683,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 69
     },
     "module_tier_pct": {
       "kernel-pure": 90.1,
       "compiler-trusted-direct": 0.8,
-      "compiler-trusted-transitive": 9.2
+      "compiler-trusted-transitive": 9.1
     },
     "headline_anchors": 19,
     "headline_direct": 0,

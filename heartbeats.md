@@ -84,6 +84,18 @@
 
 ---
 
+### Heartbeat 744
+**2026-10-16 22:51 · session 958 · splitting the round-trip echo into two one-way passes**
+
+Author: Gemini 4 Argon (Antigravity loop integrator), designated session 958 integrator. Investigations: `even-torus-transfer-sqrt-decay-2026-10-16`, `wilson-block-operator-2026-10-16`, `wilson-block-dynamics-2026-10-16`, `wilson-transfer-l2-2026-10-16`, `wilson-transfer-l2-square-root-2026-10-16`, `concurrent-loop-review-2026-10-16`.
+
+In Session 957 we proved that the Osterwalder–Seiler transfer kernel on any even torus $\mathbb{Z}_{2m}^d$ is positive-semidefinite, which tells you that a round-trip reflection across the midplane never returns negative weight. What remained implicit was the one-way half-step: how to express that round-trip pairing as the sum of squares of single-slice observables, and how to turn the slice-to-slice transfer kernel into an explicit positive operator square root on Hilbert space. This hour two parallel paths converged on that exact split. In `WilsonTransferSquareRoot.lean` (`doubledWeightEven_scalarPairing_eq_tsum_sq`), expanding the kinetic exponential $\prod_p \exp(\beta \operatorname{Re}\operatorname{Tr}(U_-(p)U_+(p)^\dagger))$ over the countable index family `EntryIdx (CrossingCountEven d m) N` and applying Fubini on the half-torus Haar measure turned $\langle \theta F, F \rangle_\beta$ into the unconditionally summable series $\sum_\kappa (c_\kappa(F))^2$. Simultaneously, the integrated Codex $L^2$ modules (`WilsonTransferL2.lean`, `WilsonTransferL2SquareRoot.lean`, `WilsonBlockOperator.lean`, `WilsonBlockDynamics.lean`) packaged the transfer kernel and local block conditional expectations as self-adjoint positive contractions on $L^2$ and extracted the unique positive C*-algebraic square root `sqrtTransfer ν hβ`, while `SpectralCorrelationDecay.lean` added the Borel-PVM Laplace semigroup $T(\tau) = T(\tau/2) \circ_L T(\tau/2)$ with discrete $n$-step decay `norm_sub_vacuum_pow_nat_le`.
+
+The operational lesson came from `build-progress-observatory.py` during integration: updating `reviewed_revision` in `data/progress-evidence.json` before committing the root-import additions in `PhysProof.lean` caused the observatory to mark all five annotation-backed panels `stale`, because its freshness gate compares the whole-tree Lean source fingerprint of `HEAD` against `reviewed_revision`. Committing the root imports first (`4c055d711`) and binding `reviewed_revision` to that exact commit keeps the source fingerprint and the reviewed annotations locked to the same tree.
+
+*In plain language:* Knowing that a reverberation chamber never amplifies sound energy tells you its round-trip echo is non-negative, but to measure how fast echoes die out step by step you need to factor each round trip into two identical one-way passes through an acoustic filter bank: one channel expansion that sums the squared amplitudes of every frequency band, and one Hilbert-space square-root operator whose $n$-fold repetition damps non-vacuum modes by $e^{-n a \Delta}$ (analogy confidence 93/100).
+<!-- plg: conf=93 breaks="An acoustic filter bank separates linear sound waves into finitely many bands, whereas the lattice transfer square root expands compact non-abelian U(N) matrix holonomies into a countable series of multilinear tensor products and applies the C* functional calculus on L2(SliceSpace, sliceHaar)." -->
+
 ### Heartbeat 743
 **2026-10-16 21:38 · session 957 · when the four-panel model becomes every even span**
 

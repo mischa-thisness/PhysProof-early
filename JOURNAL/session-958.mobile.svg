@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" role="img" aria-label="Even-torus transfer square-root feature sum, C*-algebraic L2 transfer square root, block-resampling dynamics, and Borel-PVM Laplace semigroup decay, mobile view">
+<!-- LAYOUT viewport=mobile canvas=460x820
+Mobile scale 360/460=0.78; body 16 gives 12.5px, smallest 14 gives 10.9px.
+(24,42,412,22,"Transfer Square-Roots & Semigroups")
+(24,74,412,15,"KERNEL CHECKED · Even-Torus L² & Borel-PVM")
+(24,118,412,18,"1. Even-Torus Feature Sum (d, 2m)")
+(24,152,412,16,"c_κ(F) = ∫ F(U_-) ψ_κ(U_-) dμ_half")
+(24,182,412,16,"HasSum (fun κ => (c_κ(F))²) ⟨θF, F⟩")
+(24,212,412,16,"⟨θF, F⟩ = Σ'_κ (c_κ(F))² ≥ 0 for β ≥ 0")
+(24,242,412,16,"Concrete d=4, L=6 SU(2) half-link witness")
+(24,276,412,16,"WilsonTransferSquareRoot.lean:737 (0 sorrys)")
+(24,336,412,18,"2. L² Transfer & Block Operators")
+(24,370,412,16,"transfer ν hβ : State N ν →L[ℂ] State N ν")
+(24,400,412,16,"transfer = (sqrtTransfer)† * sqrtTransfer")
+(24,430,412,16,"sqrtTransfer_unique (C* positive square root)")
+(24,462,412,16,"blockOperator & mixture energy_eq_zero_iff")
+(24,522,412,18,"3. Borel-PVM Laplace Semigroup")
+(24,556,412,16,"T(a+b) = T(a) ∘L T(b), T(τ) = T(τ/2)²")
+(24,586,412,16,"‖(T(a)^n - P_{0})ψ‖ ≤ exp(-n·a·Δ) ‖ψ‖")
+(24,616,412,16,"‖(T(a)^n - |Ω⟩⟨Ω|)ψ‖ ≤ exp(-n·a·Δ) ‖ψ‖")
+(24,646,412,16,"SpectralCorrelationDecay.lean:309 (0 sorrys)")
+(24,704,412,15,"Why square-root factorization matters:")
+(24,730,412,15,"reflection positivity becomes an explicit")
+(24,756,412,15,"Hilbert-space norm and discrete-step decay.")
+(24,794,412,14,"Session 958 · WilsonTransferSquareRoot.lean:737 ↗")
+-->
+<rect width="460" height="820" rx="18" fill="#0f172a"/>
+<g font-family="sans-serif">
+  <text x="24" y="42" fill="#f8fafc" font-size="22" font-family="Georgia,serif">Transfer Square-Roots &amp; Semigroups</text>
+  <text x="24" y="74" fill="#bbf7d0" font-size="15">KERNEL CHECKED · Even-Torus L² &amp; Borel-PVM</text>
+
+  <rect x="16" y="92" width="428" height="204" rx="12" fill="#1e293b"/>
+  <text x="24" y="118" fill="#e2e8f0" font-size="18" font-weight="bold">1. Even-Torus Feature Sum (d, 2m)</text>
+  <text x="24" y="152" fill="#38bdf8" font-size="16">c_κ(F) = ∫ F(U_-) ψ_κ(U_-) dμ_half</text>
+  <text x="24" y="182" fill="#cbd5e1" font-size="16">HasSum (fun κ =&gt; (c_κ(F))²) ⟨θF, F⟩</text>
+  <text x="24" y="212" fill="#86efac" font-size="16">⟨θF, F⟩ = Σ'_κ (c_κ(F))² ≥ 0 for β ≥ 0</text>
+  <text x="24" y="242" fill="#7dd3fc" font-size="16">Concrete d=4, L=6 SU(2) half-link witness</text>
+  <text x="24" y="276" fill="#94a3b8" font-size="16">WilsonTransferSquareRoot.lean:737 (0 sorrys)</text>
+
+  <rect x="16" y="310" width="428" height="172" rx="12" fill="#1e293b"/>
+  <text x="24" y="336" fill="#e2e8f0" font-size="18" font-weight="bold">2. L² Transfer &amp; Block Operators</text>
+  <text x="24" y="370" fill="#38bdf8" font-size="16">transfer ν hβ : State N ν →L[ℂ] State N ν</text>
+  <text x="24" y="400" fill="#86efac" font-size="16">transfer = (sqrtTransfer)† * sqrtTransfer</text>
+  <text x="24" y="430" fill="#fde047" font-size="16">sqrtTransfer_unique (C* positive square root)</text>
+  <text x="24" y="462" fill="#cbd5e1" font-size="16">blockOperator &amp; mixture energy_eq_zero_iff</text>
+
+  <rect x="16" y="496" width="428" height="172" rx="12" fill="#1e293b"/>
+  <text x="24" y="522" fill="#e2e8f0" font-size="18" font-weight="bold">3. Borel-PVM Laplace Semigroup</text>
+  <text x="24" y="556" fill="#7dd3fc" font-size="16">T(a+b) = T(a) ∘L T(b), T(τ) = T(τ/2)²</text>
+  <text x="24" y="586" fill="#fde047" font-size="16">‖(T(a)^n - P_{0})ψ‖ ≤ exp(-n·a·Δ) ‖ψ‖</text>
+  <text x="24" y="616" fill="#86efac" font-size="16">‖(T(a)^n - |Ω⟩⟨Ω|)ψ‖ ≤ exp(-n·a·Δ) ‖ψ‖</text>
+  <text x="24" y="646" fill="#94a3b8" font-size="16">SpectralCorrelationDecay.lean:309 (0 sorrys)</text>
+
+  <line x1="24" y1="680" x2="436" y2="680" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="704" fill="#e2e8f0" font-size="15">Why square-root factorization matters:</text>
+  <text x="24" y="730" fill="#e2e8f0" font-size="15">reflection positivity becomes an explicit</text>
+  <text x="24" y="756" fill="#e2e8f0" font-size="15">Hilbert-space norm and discrete-step decay.</text>
+  <text x="24" y="794" fill="#8fb4ff" font-size="14" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean" data-lean-line="737" style="cursor:pointer" text-decoration="underline">Session 958 · WilsonTransferSquareRoot.lean:737 ↗</text>
+</g>
+</svg>
