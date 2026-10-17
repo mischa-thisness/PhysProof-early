@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "task": "branching-state-fidelity-2026-10-17",
+  "base_commit": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+  "dependency_task": "ghz-bipartition-map-2026-10-17",
+  "branch": "codex/branching-state-fidelity",
+  "owned_paths": [
+    "PhysProof/Physics/Quantum/BranchingStateFidelity.lean",
+    "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean",
+    "META/branching-state-fidelity-2026-10-17/"
+  ],
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/BranchingStateFidelity.lean": "7f41a00125c059456130e1aabf8da3e76c98dad6101fd13b0f323b30b672239a",
+    "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean": "bb0ee9a23c497cae5c83475d368e9f195b9e3ed80b059a879e49f90a2b3fd697"
+  },
+  "target_build": {
+    "attempt": "build-15",
+    "exit": 0,
+    "jobs": 8351,
+    "note": "Before dashboard-header-only correction; proof bodies identical, final headers covered by full16."
+  },
+  "full_build": {
+    "attempt": "build-16-full",
+    "command": "bash scripts/lake-build.sh PhysProof PhysProof.Physics.Quantum.BranchingStateFidelity PhysProof.Validation.QuantumInfo.QDBranchingBBridge",
+    "argv": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof",
+      "PhysProof.Physics.Quantum.BranchingStateFidelity",
+      "PhysProof.Validation.QuantumInfo.QDBranchingBBridge"
+    ],
+    "exit": 0,
+    "jobs": 9083,
+    "source_sha256": {
+      "PhysProof/Physics/Quantum/BranchingStateFidelity.lean": "7f41a00125c059456130e1aabf8da3e76c98dad6101fd13b0f323b30b672239a",
+      "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean": "bb0ee9a23c497cae5c83475d368e9f195b9e3ed80b059a879e49f90a2b3fd697"
+    },
+    "source_after_sha256": {
+      "PhysProof/Physics/Quantum/BranchingStateFidelity.lean": "7f41a00125c059456130e1aabf8da3e76c98dad6101fd13b0f323b30b672239a",
+      "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean": "bb0ee9a23c497cae5c83475d368e9f195b9e3ed80b059a879e49f90a2b3fd697"
+    },
+    "source_frozen": true,
+    "raw_log": "build-16-full.log",
+    "raw_log_sha256": "683de56351fbbd89fc7f232f90b3e8d4eb659b889558696263ccd761ab9bf903"
+  },
+  "full_build_receipt": "full-build-receipt.json",
+  "log_archive": "logs.tar.gz",
+  "logs_manifest": "logs-manifest.json",
+  "guard_count": 29,
+  "guards": [
+    "PhysProof.BranchingStateFidelity.schmidtPair_orthonormal",
+    "PhysProof.BranchingStateFidelity.oppositePair_orthonormal",
+    "PhysProof.BranchingStateFidelity.coefficient_squares",
+    "PhysProof.BranchingStateFidelity.branchTarget_schmidt",
+    "PhysProof.BranchingStateFidelity.branchTarget_norm",
+    "PhysProof.BranchingStateFidelity.product_fidelity_le",
+    "PhysProof.BranchingStateFidelity.attaining_product",
+    "PhysProof.BranchingStateFidelity.cross_product_fidelity_zero",
+    "PhysProof.BranchingStateFidelity.product_mixture_fidelity_le",
+    "PhysProof.BranchingStateFidelity.rotated_norm",
+    "PhysProof.BranchingStateFidelity.inner_first_rotated",
+    "PhysProof.BranchingStateFidelity.zero_overlap_control",
+    "PhysProof.BranchingStateFidelity.identical_branch_control",
+    "PhysProof.Validation.QDBranchingBBridge.leftBasis_orthonormal",
+    "PhysProof.Validation.QDBranchingBBridge.restBasis_orthonormal",
+    "PhysProof.Validation.QDBranchingBBridge.restPair_orthonormal",
+    "PhysProof.Validation.QDBranchingBBridge.targetB_cut",
+    "PhysProof.Validation.QDBranchingBBridge.photon5Cut_nontrivial",
+    "PhysProof.Validation.QDBranchingBBridge.overlap5_domain",
+    "PhysProof.Validation.QDBranchingBBridge.targetB_norm",
+    "PhysProof.Validation.QDBranchingBBridge.targetB_cut_product_bound",
+    "PhysProof.Validation.QDBranchingBBridge.productState_norm",
+    "PhysProof.Validation.QDBranchingBBridge.attaining_product_fidelity",
+    "PhysProof.Validation.QDBranchingBBridge.crossed_product_fidelity",
+    "PhysProof.Validation.QDBranchingBBridge.recorded_interval_below_product",
+    "PhysProof.Validation.QDBranchingBBridge.recorded_interval_reproduced",
+    "PhysProof.Validation.QDBranchingBBridge.recorded_center_reproduced",
+    "PhysProof.Validation.QDBranchingBBridge.ideal_target_above_cut_ceiling",
+    "PhysProof.Validation.QDBranchingBBridge.targetB_not_cut_product"
+  ],
+  "scoped_checks": "scoped-checks.json",
+  "review": "review.md",
+  "failed_attempts": 12,
+  "attempt_history": "attempt-history.json",
+  "scholarly_self_test": "6 suites PASS",
+  "reference_self_test": "20 tests PASS",
+  "offline_untitled_audit": {
+    "exit": 0,
+    "preexisting_suspected_misgrafts": 56,
+    "receipt": "reference-untitled-audit.json"
+  },
+  "preserved_source": "All previously tracked sources unchanged; four predecessor theory/validation files separately byte-compared with base in scoped-checks.json.",
+  "cache": {
+    "kind": "private reflink copy under donor .lake-build.lock",
+    "donor": "/home/mischa/.codex/worktrees/ghz-bipartition-map/PhysProof/.lake",
+    "clean_room_replay": false,
+    "replayed_legacy_trace_paths": true
+  },
+  "claims": {
+    "constructed_schmidt": true,
+    "sharp_single_cut_bound": true,
+    "actual_six_qubit_target_and_cut": true,
+    "every_recorded_scalar_reproduced_by_product_mixture": true,
+    "global_all_cut_upper_bound": false,
+    "experimental_density_reconstruction": false,
+    "statistical_coverage": false
+  },
+  "new_sorry": 0,
+  "new_axiom": 0,
+  "native_decide": false,
+  "session_id": null,
+  "LAKE_NO_EMIT": "1",
+  "integration": false,
+  "publication": false,
+  "limitations": [
+    "Real overlap r in [0,1), orthogonal opposite branch pair and balanced coefficients are explicit model premises.",
+    "The B bridge computes a sharp photon-5-cut ceiling only; the global all-cut upper bound is unproved here.",
+    "The scalar-matching mixture does not identify the experimental state or prove it separable.",
+    "Mixed-density representation, apparatus calibration, tomography and statistical confidence are not reconstructed.",
+    "Private cached local build, not a clean-room replay or hosted CI. Historical replay warnings remain in complete logs.",
+    "Exact failed source snapshots are retained from attempt 11, while earlier failures retain complete logs only."
+  ]
+}

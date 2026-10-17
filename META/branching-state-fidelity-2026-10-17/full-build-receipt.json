@@ -1,0 +1,39 @@
+{
+  "attempt": "build-16-full",
+  "command": "bash scripts/lake-build.sh PhysProof PhysProof.Physics.Quantum.BranchingStateFidelity PhysProof.Validation.QuantumInfo.QDBranchingBBridge",
+  "argv": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof",
+    "PhysProof.Physics.Quantum.BranchingStateFidelity",
+    "PhysProof.Validation.QuantumInfo.QDBranchingBBridge"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/branching-state-fidelity/PhysProof",
+  "environment": {
+    "PHYSPROOF_AGENT": "codex-branching-fidelity",
+    "PHYSPROOF_INVESTIGATION_ID": "branching-state-fidelity-2026-10-17",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LAKE_BUILD_LOG": "META/branching-state-fidelity-2026-10-17/build-16-full.log"
+  },
+  "PHYSPROOF_SESSION_ID": "unset",
+  "base_commit": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+  "started_at": "2026-10-17T18:31:43.094869+00:00",
+  "finished_at": "2026-10-17T18:32:16.428830+00:00",
+  "exit": 0,
+  "jobs": 9083,
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/BranchingStateFidelity.lean": "7f41a00125c059456130e1aabf8da3e76c98dad6101fd13b0f323b30b672239a",
+    "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean": "bb0ee9a23c497cae5c83475d368e9f195b9e3ed80b059a879e49f90a2b3fd697"
+  },
+  "source_after_sha256": {
+    "PhysProof/Physics/Quantum/BranchingStateFidelity.lean": "7f41a00125c059456130e1aabf8da3e76c98dad6101fd13b0f323b30b672239a",
+    "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean": "bb0ee9a23c497cae5c83475d368e9f195b9e3ed80b059a879e49f90a2b3fd697"
+  },
+  "source_frozen": true,
+  "raw_log": "build-16-full.log",
+  "raw_log_sha256": "683de56351fbbd89fc7f232f90b3e8d4eb659b889558696263ccd761ab9bf903",
+  "raw_console_log": "build-16-full-console.log",
+  "local_cached_build": true,
+  "clean_room_replay": false
+}
