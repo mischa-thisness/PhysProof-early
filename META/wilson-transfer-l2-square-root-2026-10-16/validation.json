@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "investigation": "wilson-transfer-l2-square-root-2026-10-16",
+  "author": "Codex Wilson L2 square-root worker",
+  "session_id": null,
+  "recorded_at": "2026-10-17T03:54:45.285673+00:00",
+  "source_commit": "307aeb721b0297adec867eaac5dae03ca77e8ce1",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+  "source_sha256": "a98ead7fa29c9ae0f391e505a81a838136e28fa63775ee5171bca0090ceba561",
+  "source_commit_signature_status": "G",
+  "base": "565bbe2c168bf7b79f5a7404e28a71965b5c5c44",
+  "base_reason": "Exact pushed/submitted predecessor accepted by coordinator after source and 38 hash review; accepted dependency, not integrated",
+  "dependency_task": "wilson-transfer-l2-2026-10-16",
+  "branch": "codex/wilson-transfer-l2-square-root-2026-10-16",
+  "scope": [
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+    "META/wilson-transfer-l2-square-root-2026-10-16"
+  ],
+  "validation": {
+    "kind": "local targeted wrapper build and elaborated source guards",
+    "command": "PHYSPROOF_AGENT=\"Codex Wilson L2 square-root worker\" PHYSPROOF_INVESTIGATION_ID=wilson-transfer-l2-square-root-2026-10-16 PHYSPROOF_ROLE=worker LAKE_NO_EMIT=1 LAKE_QUIET=1 LAKE_BUILD_LOG=META/wilson-transfer-l2-square-root-2026-10-16/build-02.log bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
+    "exit_code": 0,
+    "final_line": "Build completed successfully (3515 jobs).",
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+    "theorems": 14,
+    "definitions": 1,
+    "pure_kernel_guards": 13,
+    "no_sorry_guards": 3,
+    "concrete_examples": 3,
+    "printed_axiom_closures": 7,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "dependency_hashes": {
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2.lean": "c53401adf932c093cbce0ae691b9eefe3c9bd4bb2a7540e24cf3779b9511de28",
+    "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean": "6add931c47756255a1464cda3ebc198796105efa2d70ade971076f70b198821f",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "artifact_hashes": {
+    "META/wilson-transfer-l2-square-root-2026-10-16/attempt-01-source.lean.txt": "7babc24e885105530efa6b880255748427c0673e071946933ecc0c55aa4a23ac",
+    "META/wilson-transfer-l2-square-root-2026-10-16/attempt-02-source.lean.txt": "a98ead7fa29c9ae0f391e505a81a838136e28fa63775ee5171bca0090ceba561",
+    "META/wilson-transfer-l2-square-root-2026-10-16/attempts.jsonl": "825c93e83438dc6ddbf993c1c913d6bc4fe774d9d4ce3d79527e9554a9a680bc",
+    "META/wilson-transfer-l2-square-root-2026-10-16/build-01.log": "fadce69dbe34dfef473f04b042d459ed6eb9de16d799c5bb510bcbd07f8eca79",
+    "META/wilson-transfer-l2-square-root-2026-10-16/build-01.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/wilson-transfer-l2-square-root-2026-10-16/build-01.log.target": "643e9f30dca42d41bb1dc291a56ae94ca630eaf5f8b463f520345b4ac6dfe599",
+    "META/wilson-transfer-l2-square-root-2026-10-16/build-02.log": "22e3cef4f9785cc81eb9242775b56971ec56e5f7915d7f27973bef98527f3529",
+    "META/wilson-transfer-l2-square-root-2026-10-16/build-02.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "META/wilson-transfer-l2-square-root-2026-10-16/build-02.log.target": "643e9f30dca42d41bb1dc291a56ae94ca630eaf5f8b463f520345b4ac6dfe599",
+    "META/wilson-transfer-l2-square-root-2026-10-16/final-axioms.log": "a1d573bf16bdd9df581c82ecee33a0bd1eec9ee2797747210281eb1c31fcba94",
+    "META/wilson-transfer-l2-square-root-2026-10-16/report.md": "27bc799c148be21c0afc65f11d3b58c3523bfdc43b886c2f0ede16bf18302d21",
+    "META/wilson-transfer-l2-square-root-2026-10-16/scope.json": "808223734029d3e13af0f7f47faeb9e22730c36bc8581eb45b1c2bc2df9ea604"
+  },
+  "cache": "Private writable CoW copy of idle predecessor .lake; no writable symlink. Local incremental build, not fresh independent dependency kernel replay.",
+  "review": {
+    "reviewer": "Codex wilson_l2 subagent",
+    "source_sha256": "a98ead7fa29c9ae0f391e505a81a838136e28fa63775ee5171bca0090ceba561",
+    "result": "Read all 153 source lines, compared final snapshot and unchanged predecessor, and checked successful log; no mathematical or scope findings."
+  },
+  "preservation": "New module only; no old statement modified, no custom axiom, admission, root import, lifecycle or canonical-store write.",
+  "limitations": [
+    "Raw side-four Wilson glued kernel under probability Haar; no partition-function-normalized contraction",
+    "No physical time-evolution, strict coercivity, spectral/mass gap or continuum claim",
+    "No full combined integration build, smoke, clean independent kernel replay, hosted CI or deployment by this worker",
+    "Predecessor accepted only for dependency use; integrator retains landing/publication responsibility"
+  ],
+  "hook_observation": "Normal signed source commit passed; catalogue drift warning explicitly did not modify .sorry-db."
+}
