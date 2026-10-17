@@ -1,0 +1,27 @@
+{
+  "checked_utc": "2026-10-17T17:45:07.659535+00:00",
+  "source_sha256": "e75dca5084dc5ac64c211ce77e5afc151625691b8ecff16751ab4702bbb8aae9",
+  "command": [
+    "/usr/lib/chatgpt/resources/tectonic/tectonic",
+    "--untrusted",
+    "--outfmt",
+    "xdv",
+    "--keep-logs",
+    "--outdir",
+    "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check",
+    "/home/mischa/.codex/worktrees/theophyseval-gpt6/PhysProof/Papers/theophyseval-gpt6/main.tex"
+  ],
+  "exit_code": 0,
+  "pdf_created": false,
+  "outputs": [
+    "main.log",
+    "main.xdv",
+    "compiler.log"
+  ],
+  "editor_compiler": "unavailable: TeXbundlefetchfailed",
+  "scope": "HostcachedXDVtypesettingcheck; notbuilt-inpreviewconfirmation; noPDFexport",
+  "TeX_warnings": [
+    "warning: main.tex:255: Overfull \\hbox (3.21404pt too wide) in paragraph at lines 252--255",
+    "warning: main.tex:255: Overfull \\hbox (3.21404pt too wide) in paragraph at lines 252--255"
+  ]
+}
