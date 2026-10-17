@@ -1,0 +1,46 @@
+{
+  "task": "casimir-resonance-2026-10-17",
+  "base": "d1d7beb7a16a9aa600d00af2b56832863a43916d",
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalResonance.lean": "023929ca60fc1985a7a868486be71f0c0c4634dba037fd10ad236554613cb284",
+    "PhysProof/Validation/CondensedMatter/CasimirResonanceBridge.lean": "768bb1fc14bc5c7f5745e113ed6fcec0ef246b41090d2405a4e91e9b91ceeab0"
+  },
+  "targeted_build": {
+    "attempt": "build-04",
+    "exit": 0,
+    "jobs": 8296
+  },
+  "full_build": {
+    "attempt": "build-full-01",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof",
+      "PhysProof.Physics.CondensedMatter.TorsionalResonance",
+      "PhysProof.Validation.CondensedMatter.CasimirResonanceBridge"
+    ],
+    "exit": 0,
+    "jobs": 9081,
+    "root_linter_errors": 0
+  },
+  "pure_kernel_guards": 17,
+  "source_frozen": true,
+  "preservation": {
+    "base": "d1d7beb7a16a9aa600d00af2b56832863a43916d",
+    "path": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+    "bytes": 22397,
+    "sha256": "a166d8fa808a86b3130730daf0ed6469ce64bc20b6e3511923aa75ca2dda919e"
+  },
+  "review": "Independent Page-Wootters worker PASS; independent-review.json",
+  "scholarly_selftest": "6 suites PASS",
+  "enrichment_selftest": "20/20 PASS",
+  "untitled_audit": "56 existing suspects; no owned source matches",
+  "scoped_conditional_form_findings": 0,
+  "evidence_grade": "Local incremental wrapper build in private cache and strict axiom-closure guards; no fresh whole-environment kernel replay, hosted CI, integration or publication",
+  "remaining": [
+    "Integrator adds standalone bridge/root imports and combined checks",
+    "Apparatus calibration and finite-motion/damping response",
+    "Material force prediction and geometry conversion",
+    "Archived source title/range/uncertainty provenance"
+  ]
+}
