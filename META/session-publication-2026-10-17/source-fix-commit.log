@@ -1,0 +1,20 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+9:08AM INF 0 commits scanned.
+9:08AM INF scanned ~1127 bytes (1.13 KB) in 24.8ms
+9:08AM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+✅ Pre-commit checks passed - proceeding with commit
+[codex/session-publication 11af014fd] fix: preserve strict reference identity across shared record reads
+ 2 files changed, 23 insertions(+), 1 deletion(-)
