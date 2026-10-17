@@ -1,0 +1,53 @@
+{
+  "sub_questions": [
+    "Ingest paper and identify every cited source",
+    "Verify primary-source identifiers and bibliographic metadata",
+    "Audit accessible primary content and claim support",
+    "Identify unavailable texts and substantive uncertainties",
+    "Evaluate through PhysProof (root responsibility)",
+    "Integrate result (root/integrator responsibility)",
+    "Generate local-results paper (root responsibility)",
+    "Record actual model identity",
+    "Preserve concurrent model independence"
+  ],
+  "pipeline_tier": "full",
+  "response_format": "structured",
+  "citation_style": "inline",
+  "required_section_headings": [
+    "Paper and source provenance",
+    "Complete reference audit",
+    "Methodology and claim audit",
+    "Implications for local evaluation",
+    "Unresolved verification"
+  ],
+  "scope_conditions": [
+    "Sources audit delegated worker",
+    "Do not inspect private benchmark solutions or graders",
+    "All writes in own claimed META scope"
+  ],
+  "entities": [
+    {
+      "name": "arXiv:2610.16733v1",
+      "required_fields": [
+        "identity",
+        "version",
+        "bibliography",
+        "methodology",
+        "limitations"
+      ]
+    },
+    {
+      "name": "PhysProof",
+      "required_fields": [
+        "source-bound integration",
+        "Lean verification"
+      ]
+    },
+    {
+      "name": "GPT-6-Astra (Codex)",
+      "required_fields": [
+        "actual identity"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "recorded_utc": "2026-10-17T18:16:25.116839+00:00",
+  "model": "gpt-6-astra",
+  "product": "Codex",
+  "reasoning_effort": "ultra",
+  "problem_id": "A4b",
+  "status": "structural_feasibility_only_numerical_triple_uncomputed",
+  "qmc_run": false,
+  "official_score_contribution": false,
+  "local_solved_count_increment": 0,
+  "inputs": [
+    {
+      "path": "tasks/three-state-correlations/instruction.md",
+      "bytes": 2866,
+      "sha256": "ae8748f3fdfb17779c89d727368fdadfed75b157462067d7a81d43b8496fc31e",
+      "git_blob_sha1": "e792e1f808930e8f50c657194877e6d1c7a11dd6",
+      "metadata_sha256": "863a9ec52af995c26051d1b89a3ff9030181cca4c628c8c0792b177ee02f14e1",
+      "dataset_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/three-state-correlations/instruction.md"
+    },
+    {
+      "path": "tasks-isolated/three-state-correlations-isolated/instruction.md",
+      "bytes": 2866,
+      "sha256": "ae8748f3fdfb17779c89d727368fdadfed75b157462067d7a81d43b8496fc31e",
+      "git_blob_sha1": "e792e1f808930e8f50c657194877e6d1c7a11dd6",
+      "metadata_sha256": "57c3648dcec68aed1644be347daff8af8e8e86cff172bd75378a4c7b5c809664",
+      "dataset_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/three-state-correlations-isolated/instruction.md"
+    }
+  ],
+  "public_paper": {
+    "url": "https://arxiv.org/pdf/2610.16733v1",
+    "pdf_sha256": "720423de39bcab14b31fc3a746ba0215c6ae6feaf9dda8708584560ad55995cb",
+    "extracted_text_sha256": "1ee03a3d8e15487668f2a7e67f8f30a81f6ab7b201070f0e5325545d44762e94",
+    "appendix_A4b_lines": [
+      1173,
+      1222
+    ],
+    "section_sha256": "4af7daa57c0d4ea705a30d02a1030d26cddf879ba06e59b947493031157d236d"
+  },
+  "exposure": {
+    "public_paper_previously_ingested_and_audited": true,
+    "public_paper_assisted_not_blind": true,
+    "official_solver_instructions_read": true,
+    "official_tests_reference_solutions_grader_documents_job_outputs_read": false,
+    "fed_to_official_solvers": false,
+    "scope_note": "Assessment remains outside ongoing official solver contexts and cannot be counted as an official score."
+  },
+  "limitations": [
+    "No J=1 observable estimate or error bar produced.",
+    "No QMC or large numerical job run.",
+    "Analytical inequalities and continuum/source-derivative identities are written derivations, not Lean proofs.",
+    "Exact rational-radical verification covers only the stated local matrix identities.",
+    "Finite-Trotter positive measure requires continuum and statistical convergence before a 1% numerical claim."
+  ],
+  "artifacts_sha256": {
+    "three-state-structural-assessment.md": "20dfab89e3ee3b2c329c55d34713584013ec33f39853218d6c847694985dbb41",
+    "verify_three_state_structure.py": "7469401739be203bc535f9411777ca259670b478710cd9ac2894d5c329a1686f"
+  },
+  "validation_attempts": [
+    {
+      "attempt": "Optional SymPy import in the default system Python",
+      "outcome": "ModuleNotFoundError; no package installed and no calculations performed in that attempt."
+    },
+    {
+      "attempt": "Standard-library rational-radical local matrix verifier",
+      "outcome": "All 9 exact matrix checks pass; standalone receipt records the separate J=0 floating-point smoke."
+    }
+  ],
+  "analytical_peer_review": {
+    "reviewer_agent": "/root/benchmark_recon",
+    "model": "gpt-6-astra",
+    "scope": [
+      "Lehmann kernel and equal-energy terms",
+      "Fx cosine/sine decomposition",
+      "Ft source-derivative factor",
+      "Transformed-basis positive Trotter weight",
+      "Positivity/norm bounds and decoupled limit"
+    ],
+    "outcome": "No sign/factor correction required. Recommended clarifying scalar-entry logarithms in the estimator; clarification applied before commit.",
+    "independence_limit": "Separate reviewing agent, same foundation-model family; not an independent implementation, formal proof or model replication."
+  }
+}
