@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+  <!-- LAYOUT
+    (20, 26, 520, 12, "SESSION 960 · SCHWARTZ OS BLOCK SYMMETRIES & L² TRANSFER CAUCHY-SCHWARZ")
+    (20, 42, 540, 10, "Pure-kernel OS test-function symmetries (SchwartzTestFunctions) + L² transfer CS (WilsonTransferL2SquareRoot)")
+    (32, 72, 230, 10, "1. SCHWARTZ OS BLOCK SYMMETRIES")
+    (32, 90, 210, 9.5, "Test n = SchwartzMap (ℝ^{4n}) ℝ")
+    (32, 108, 240, 9, "• blockTranslate a : Test n →L[ℝ] Test n")
+    (32, 124, 245, 9, "• unitBump_not_blockCoboundary (S_n ≠ 0)")
+    (32, 140, 245, 9, "• timeReflect θ² = id, permute σ⁻¹∘σ = id")
+    (32, 156, 220, 9, "• positiveTimeSubmodule (τ_k > 0):")
+    (32, 172, 240, 9, "  invariant under permute σ & a₀ ≥ 0 shift")
+    (32, 190, 235, 9, "16 pure-kernel pins · R4 unit 1/4 logged")
+    (317, 72, 245, 10, "2. WILSON L² TRANSFER CAUCHY-SCHWARZ")
+    (317, 90, 220, 9.5, "⟪f, T_β g⟫ = ⟪√T_β f, √T_β g⟫_ℂ")
+    (317, 108, 250, 9, "• im_inner_transfer_self_eq_zero: Im ⟪f,T_β f⟫ = 0")
+    (317, 124, 220, 9, "• ‖⟪f, T_β g⟫‖ ≤ ‖√T_β f‖ · ‖√T_β g‖")
+    (317, 140, 250, 9, "• ‖⟪f, T_β g⟫‖² ≤ Re⟪f,T_β f⟫ · Re⟪g,T_β g⟫")
+    (317, 156, 210, 9, "• √T_β * T_β = T_β * √T_β")
+    (317, 172, 210, 9, "• (√T_β)^{2n+1} = T_β^n * √T_β")
+    (317, 190, 240, 9, "6 new pure-kernel theorems (24 total pins)")
+    (32, 235, 530, 10, "Build: 9079/9079 jobs (0 errors, 21449 decls) · Atlas: 19701 nodes (#29443aaf42e3) · Axioms: 131 (2 debt)")
+  -->
+  <rect x="0" y="0" width="600" height="260" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <text x="20" y="26" fill="#e6edf3" font-size="12" font-weight="bold">SESSION 960 · SCHWARTZ OS BLOCK SYMMETRIES &amp; L² TRANSFER CAUCHY-SCHWARZ</text>
+  <text x="20" y="42" fill="#8b949e" font-size="10">Pure-kernel OS test-function symmetries (SchwartzTestFunctions) + L² transfer CS (WilsonTransferL2SquareRoot)</text>
+
+  <!-- Left panel: Schwartz OS Block Symmetries -->
+  <rect x="20" y="54" width="275" height="150" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="32" y="72" fill="#3fb950" font-size="10" font-weight="bold">1. SCHWARTZ OS BLOCK SYMMETRIES</text>
+  <text x="32" y="90" fill="#e6edf3" font-size="9.5">Test n = SchwartzMap (ℝ^{4n}) ℝ</text>
+  <text x="32" y="108" fill="#8b949e" font-size="9">• blockTranslate a : Test n →L[ℝ] Test n</text>
+  <text x="32" y="124" fill="#8b949e" font-size="9">• unitBump_not_blockCoboundary (S_n ≠ 0)</text>
+  <text x="32" y="140" fill="#8b949e" font-size="9">• timeReflect θ² = id, permute σ⁻¹∘σ = id</text>
+  <text x="32" y="156" fill="#58a6ff" font-size="9">• positiveTimeSubmodule (τ_k &gt; 0):</text>
+  <text x="32" y="172" fill="#58a6ff" font-size="9">  invariant under permute σ &amp; a₀ ≥ 0 shift</text>
+  <text x="32" y="190" fill="#3fb950" font-size="9" font-weight="bold">16 pure-kernel pins · R4 unit 1/4 logged</text>
+
+  <!-- Right panel: Wilson L2 Transfer Cauchy-Schwarz -->
+  <rect x="305" y="54" width="275" height="150" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+  <text x="317" y="72" fill="#58a6ff" font-size="10" font-weight="bold">2. WILSON L² TRANSFER CAUCHY-SCHWARZ</text>
+  <text x="317" y="90" fill="#e6edf3" font-size="9.5">⟪f, T_β g⟫ = ⟪√T_β f, √T_β g⟫_ℂ</text>
+  <text x="317" y="108" fill="#8b949e" font-size="9">• im_inner_transfer_self_eq_zero: Im ⟪f,T_β f⟫ = 0</text>
+  <text x="317" y="124" fill="#8b949e" font-size="9">• ‖⟪f, T_β g⟫‖ ≤ ‖√T_β f‖ · ‖√T_β g‖</text>
+  <text x="317" y="140" fill="#d29922" font-size="9" font-weight="bold">• ‖⟪f, T_β g⟫‖² ≤ Re⟪f,T_β f⟫ · Re⟪g,T_β g⟫</text>
+  <text x="317" y="156" fill="#8b949e" font-size="9">• √T_β * T_β = T_β * √T_β</text>
+  <text x="317" y="172" fill="#8b949e" font-size="9">• (√T_β)^{2n+1} = T_β^n * √T_β</text>
+  <text x="317" y="190" fill="#3fb950" font-size="9" font-weight="bold">6 new pure-kernel theorems (24 total pins)</text>
+
+  <!-- Bottom summary bar -->
+  <rect x="20" y="214" width="560" height="34" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="32" y="235" fill="#e6edf3" font-size="10">Build: 9079/9079 jobs (0 errors, 21449 decls) · Atlas: 19701 nodes (#29443aaf42e3) · Axioms: 131 (2 debt)</text>
+</svg>

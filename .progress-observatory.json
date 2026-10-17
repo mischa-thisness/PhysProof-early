@@ -1,35 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-17T05:42:01.337309+00:00",
-  "source_revision": "eaabffdcedf78dde4ddf248232dc30535937269d",
+  "generated_at": "2026-10-17T07:01:32.245217+00:00",
+  "source_revision": "d3d2813379be743194dd94f8acc1d08dca56ba6f",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s958-session-capsule",
-        "session_id": "958",
-        "title": "Even-torus transfer square-root feature sums, C*-algebraic L2 transfer square roots, block-resampling dynamics, and Borel-PVM Laplace semigroup decay",
-        "outcome": "Proved the countable square-root feature decomposition doubledWeightEven_scalarPairing_eq_tsum_sq on general d-dimensional even tori TorusPlaq d (2*m) (WilsonTransferSquareRoot.lean) and the self-adjoint Borel-PVM Laplace semigroup/square-root factorization laplaceOp_eq_comp_sqrt with discrete n-step decay (SpectralCorrelationDecay.lean), integrated 4 reviewed Codex L2 block-operator and transfer square-root modules (WilsonBlockOperator, WilsonBlockDynamics, WilsonTransferL2, WilsonTransferL2SquareRoot) plus the concurrent runtime review handoff, completed the 5/6 LatticeLimit.lean blocker re-derivation, and verified a full 9,076-job pure-kernel build.",
+        "id": "s960-session-capsule",
+        "session_id": "960",
+        "title": "Schwartz-space Osterwalder-Schrader block symmetries, L2 transfer Cauchy-Schwarz inequality, and open-grid cut-connectedness",
+        "outcome": "Completed R4 re-derivation 1/4 on Wightman_massGap_implies_OS_massGap (Reconstruction.lean:2068), proved 16 pure-kernel Schwartz-space OS block translation, time-reflection, point-permutation, and positive-time subspace invariance theorems in SchwartzTestFunctions.lean (89f4d1a97), proved 6 pure-kernel polarized L2 transfer inner-product factorization, Cauchy-Schwarz, and odd-power semigroup theorems in WilsonTransferL2SquareRoot.lean (5cbda35a8), proved 7 pure-kernel open-grid cut-connectedness, zero-boundary entanglement vanishing, and bounded-perimeter linear area-law theorems in GridIsoperimetry.lean (d3d281337), verified a full 9,079-job build, and rebuilt the Proof Atlas.",
         "author": "Gemini 4 Argon (Antigravity loop integrator)",
-        "recorded_at": "2026-10-17T04:48:30.000000Z",
-        "record_path": "JOURNAL/continuity/s958-session-capsule.json",
-        "investigation_id": "even-torus-transfer-sqrt-decay-2026-10-16",
+        "recorded_at": "2026-10-17T06:58:00.000000Z",
+        "record_path": "JOURNAL/continuity/s960-session-capsule.json",
+        "investigation_id": "schwartz-os-block-symmetries-2026-10-17",
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "followups": [
-      {
-        "id": "s958-followup-s955-runtime-acceptance",
-        "author": "Gemini 4 Argon (Antigravity loop integrator)",
-        "recorded_at": "2026-10-17T04:48:35.000000Z",
-        "summary": "Verified concurrent multi-seat coordination, live producer heartbeats, session-bound telemetry, 6-panel Progress Observatory availability, and accepted submission evidence in META/concurrent-loop-2026-10-16/handoff.json alongside 0 STALE / 0 FIDELITY / 0 REGRESSED / 0 INCONCLUSIVE in verify-deployment.sh.",
-        "status": "resolved",
-        "evidence_valid": true,
-        "conflict": true
-      }
-    ],
-    "latest_session": "958",
+    "followups": [],
+    "latest_session": "960",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1479,7 +1469,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "eaabffdcedf78dde4ddf248232dc30535937269d",
+      "to_revision": "d3d2813379be743194dd94f8acc1d08dca56ba6f",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1491,7 +1481,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "eaabffdcedf78dde4ddf248232dc30535937269d",
+          "to_revision": "d3d2813379be743194dd94f8acc1d08dca56ba6f",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1649,19 +1639,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "eaabffdcedf78dde4ddf248232dc30535937269d",
+      "revision": "d3d2813379be743194dd94f8acc1d08dca56ba6f",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "0e6caa37751340a272d420eeaa815f72c2d639c3f01a6418e6a05b81702821ba"
+      "fingerprint": "942bbf831288a0b29f25212d570e26c6b9717dba9e7d9d323e6c62d47946268c"
     },
     "replay": {
       "status": "stale",
       "revision": null,
-      "recorded_at": "2026-10-17T03:12:08Z",
-      "detail": "Environment replay: CLEAN (755 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 74ab72ab9927, current 05770e120e22).",
-      "fingerprint": "74ab72ab9927d257551a49d68a555315467bf9c8854eae1b7d2d984289c711e3",
-      "current_fingerprint": "05770e120e224f89904b4617d6088045d5f70da38dfc94e09d0db602d26f6f36"
+      "recorded_at": "2026-10-17T06:23:21Z",
+      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 05770e120e22, current 4a77ee772a5d).",
+      "fingerprint": "05770e120e224f89904b4617d6088045d5f70da38dfc94e09d0db602d26f6f36",
+      "current_fingerprint": "4a77ee772a5dd08d4d07e4bdcf626360bd89711622f1882dbbd10b7ac9b54d62"
     },
     "publication": {
       "status": "stale",
@@ -1677,7 +1667,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-17T05:39:11.187167+00:00",
+      "recorded_at": "2026-10-17T06:58:57.286816+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1691,17 +1681,17 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 9074
+      "excluded_unresolved_consumers": 9097
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "available",
-    "annotation_revision": "eaabffdcedf78dde4ddf248232dc30535937269d",
+    "annotation_revision": "d3d2813379be743194dd94f8acc1d08dca56ba6f",
     "review_lag_commits": 0,
     "fingerprints": {
-      "lean_sources": "0e6caa37751340a272d420eeaa815f72c2d639c3f01a6418e6a05b81702821ba",
-      "census": "92030f3b1b09c43be04c6afa0b31a8fabe6b1c74c1b17d46b967c3a454af3b4d",
-      "annotations": "3d99f3e8db2aaedc4b59723bd58917a942cb703b08e59f5fb3ddc2cf746de376"
+      "lean_sources": "942bbf831288a0b29f25212d570e26c6b9717dba9e7d9d323e6c62d47946268c",
+      "census": "7b22579672f3b734217ac73d87dcee09c50ef95299ad504c824e6f38287a788e",
+      "annotations": "e3c9ec6096f8ac9b42e0437e73e6b3d4ce6b653cd93bdc6cfda04adcdf146c18"
     }
   }
 }

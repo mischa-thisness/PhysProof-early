@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T04:42:04.754872+00:00",
+  "generated": "2026-10-17T05:52:47.655865+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4286,13 +4286,13 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 291,
-    "total_occurrences": 10646,
+    "distinct_symbols": 292,
+    "total_occurrences": 10743,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        865
+        868
       ],
       [
         "List",
@@ -4300,27 +4300,27 @@
       ],
       [
         "Finset",
-        708
+        715
       ],
       [
         "Set",
-        533
+        534
       ],
       [
         "Measurable",
-        501
+        509
+      ],
+      [
+        "NormedAddCommGroup",
+        350
       ],
       [
         "Nat",
         346
       ],
       [
-        "NormedAddCommGroup",
-        345
-      ],
-      [
         "InnerProductSpace",
-        321
+        324
       ],
       [
         "Fintype",
@@ -4335,16 +4335,16 @@
         258
       ],
       [
+        "CompleteSpace",
+        230
+      ],
+      [
         "TopologicalSpace",
         228
       ],
       [
-        "CompleteSpace",
-        227
-      ],
-      [
         "h",
-        223
+        225
       ],
       [
         "MeasurableSet",
@@ -4356,7 +4356,7 @@
       ],
       [
         "NeZero",
-        151
+        166
       ],
       [
         "Continuous",
@@ -4414,24 +4414,24 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 145,
-    "total_occurrences": 3886,
+    "total_occurrences": 3917,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        1123
+        1135
       ],
       [
         "L",
         303
       ],
       [
-        "ConfigSpace",
-        212
+        "Site",
+        215
       ],
       [
-        "Site",
-        207
+        "ConfigSpace",
+        212
       ],
       [
         "K",
@@ -4439,7 +4439,7 @@
       ],
       [
         "State",
-        99
+        104
       ],
       [
         "Stmt",
@@ -4447,7 +4447,7 @@
       ],
       [
         "TorusPlaq",
-        84
+        89
       ],
       [
         "GaugeGroup",
@@ -4455,7 +4455,7 @@
       ],
       [
         "Edge",
-        75
+        76
       ],
       [
         "F",
@@ -4597,15 +4597,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 758,
-    "declarations_parsed": 20743,
+    "files_scanned": 761,
+    "declarations_parsed": 20856,
     "prop_valued_defs": 125,
     "prop_def_unfoldings": 143,
-    "definition_sites": 4894,
-    "producer_symbols": 1671,
-    "theorems_with_premises": 8299,
+    "definition_sites": 4902,
+    "producer_symbols": 1672,
+    "theorems_with_premises": 8356,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 3886,
+    "data_alias_premises_skipped": 3917,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 87,

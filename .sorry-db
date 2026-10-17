@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-16T23:49:17.394255",
+  "generated": "2026-10-17T01:03:37.113315",
   "stats": {
     "total": 9,
     "open": 8,
@@ -27687,9 +27687,9 @@
         "continuum",
         "digital_physics"
       ],
-      "attempts": 27,
-      "last_attempt": "2026-10-06T19:12:07.469604",
-      "last_attempt_notes": "[fail] verification:s920-statement-reverify (kernel probes + 2 skeptics): STATEMENT: PROVABLE_AS_STATED_DEGENERATE. OSTheory has exactly one inhabitant (OSTheoryCollapse.OSTheory_eq_trivial: schwinger_linear over all functions + one fixed time translation force S_n = 0 for n >= 1), so the conclusion is exactly 0 < Delta (exists_hasMassGap_iff) and the Wightman hypotheses play no part. Do not land the degenerate close. Repair starts with OSTheory over Schwartz test functions (decision s920-ostheory-test-function-restatement). Evidence: PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean, META/s920-wall-reverify/Wightman_massGap_implies_OS_massGap/.",
+      "attempts": 28,
+      "last_attempt": "2026-10-17T00:23:42.655044",
+      "last_attempt_notes": "[partial] verification:rederivation: s960 R4 re-derivation (unit 1/4): inspected Reconstruction.lean:2068, OSTheoryCollapse.lean, and SchwartzTestFunctions.lean. Legacy OSTheory remains a subsingleton (OSTheory_eq_trivial: all-functions linearity + unit time-shift invariance force S_n = 0 for n >= 1, so exists_hasMassGap_iff reduces the conclusion to 0 < Delta independent of _qft). Meanwhile PhysProof.OSSchwartz (SchwartzTestFunctions.lean) provides the pure-kernel non-collapsing domain Test n := SchwartzMap (Configuration n) R ->L[R] R (unitBump_not_coboundary), awaiting joint migration of block E(4) covariance, reflection positivity, clustering, and connected two-point decay across 143 direct OSTheory consumers (docs/STATEMENT-REPAIR-PROTOTYPES.md).",
       "tags": [
         "likely-bug"
       ],
@@ -27891,6 +27891,13 @@
           "result": "fail",
           "reason": "STATEMENT: PROVABLE_AS_STATED_DEGENERATE. OSTheory has exactly one inhabitant (OSTheoryCollapse.OSTheory_eq_trivial: schwinger_linear over all functions + one fixed time translation force S_n = 0 for n >= 1), so the conclusion is exactly 0 < Delta (exists_hasMassGap_iff) and the Wightman hypotheses play no part. Do not land the degenerate close. Repair starts with OSTheory over Schwartz test functions (decision s920-ostheory-test-function-restatement). Evidence: PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean, META/s920-wall-reverify/Wightman_massGap_implies_OS_massGap/.",
           "timestamp": "2026-10-06T19:12:07.469604"
+        },
+        {
+          "session": 960,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "s960 R4 re-derivation (unit 1/4): inspected Reconstruction.lean:2068, OSTheoryCollapse.lean, and SchwartzTestFunctions.lean. Legacy OSTheory remains a subsingleton (OSTheory_eq_trivial: all-functions linearity + unit time-shift invariance force S_n = 0 for n >= 1, so exists_hasMassGap_iff reduces the conclusion to 0 < Delta independent of _qft). Meanwhile PhysProof.OSSchwartz (SchwartzTestFunctions.lean) provides the pure-kernel non-collapsing domain Test n := SchwartzMap (Configuration n) R ->L[R] R (unitBump_not_coboundary), awaiting joint migration of block E(4) covariance, reflection positivity, clustering, and connected two-point decay across 143 direct OSTheory consumers (docs/STATEMENT-REPAIR-PROTOTYPES.md).",
+          "timestamp": "2026-10-17T00:23:42.655044"
         }
       ],
       "proof_kind": "open"
@@ -35304,9 +35311,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 13,
-      "last_attempt": "2026-10-16T22:14:29.415787",
-      "last_attempt_notes": "[fail] verification:triage-open-problem-status: Session 958 triage resolution (per s958 briefing & s937-area-law-port-route): UniformAreaLaw (GridAreaLaw.lean:60) quantifies over all frustrated 2D square-grid Hamiltonians with FullSystemGap Delta > 0; remains an open research problem in refereed literature (Anshu-Arad-Gosset STOC 2022, arXiv:2103.02492) and unclosed in upstream openai/math adc7f124 / LionSR/TNLean #8735. Recording 3rd fail verdict so triage-statements.py resolves UNKNOWN -> FATIGUED.",
+      "attempts": 14,
+      "last_attempt": "2026-10-17T00:57:18.108295",
+      "last_attempt_notes": "[partial] decomposition:open-grid cut-connectedness, zero-boundary entropy vanishing, and bounded-perimeter linear area law: Proved 7 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (d3d281337): boundary_nonneg, boundary_compl, card_crossingEdge_eq_zero_iff, min_card_eq_zero_of_boundary_eq_zero, eq_empty_or_eq_univ_of_boundary_eq_zero (cut-connectedness of grid L), vonNeumannEntropy_eq_zero_of_boundary_eq_zero, and vonNeumannEntropy_le_linear_boundary_of_boundary_le (S(A) <= (log q / 2 * B) * boundary A uniformly in L for regions with boundary A <= B).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -35410,6 +35417,14 @@
           "result": "fail",
           "reason": "Session 958 triage resolution (per s958 briefing & s937-area-law-port-route): UniformAreaLaw (GridAreaLaw.lean:60) quantifies over all frustrated 2D square-grid Hamiltonians with FullSystemGap Delta > 0; remains an open research problem in refereed literature (Anshu-Arad-Gosset STOC 2022, arXiv:2103.02492) and unclosed in upstream openai/math adc7f124 / LionSR/TNLean #8735. Recording 3rd fail verdict so triage-statements.py resolves UNKNOWN -> FATIGUED.",
           "timestamp": "2026-10-16T22:14:29.415787"
+        },
+        {
+          "session": 960,
+          "strategy": "decomposition:open-grid cut-connectedness, zero-boundary entropy vanishing, and bounded-perimeter linear area law",
+          "result": "partial",
+          "reason": "Proved 7 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (d3d281337): boundary_nonneg, boundary_compl, card_crossingEdge_eq_zero_iff, min_card_eq_zero_of_boundary_eq_zero, eq_empty_or_eq_univ_of_boundary_eq_zero (cut-connectedness of grid L), vonNeumannEntropy_eq_zero_of_boundary_eq_zero, and vonNeumannEntropy_le_linear_boundary_of_boundary_le (S(A) <= (log q / 2 * B) * boundary A uniformly in L for regions with boundary A <= B).",
+          "timestamp": "2026-10-17T00:57:18.108295",
+          "lines_written": 79
         }
       ],
       "proof_kind": "open"

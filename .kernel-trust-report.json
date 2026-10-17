@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T04:42:07.742619+00:00",
+  "generated": "2026-10-17T05:52:50.266295+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1981,6 +1981,7 @@
     "PhysProof.Linter": "kernel-pure",
     "PhysProof.Mathlib.HilbertTensorProduct": "kernel-pure",
     "PhysProof.Mathlib.IteratedTensor": "kernel-pure",
+    "PhysProof.Mathlib.LpSeparable": "kernel-pure",
     "PhysProof.Mathlib.MatrixMeasurableSpace": "kernel-pure",
     "PhysProof.Mathlib.PermanentPosSemidef": "kernel-pure",
     "PhysProof.Mathlib.SchurHadamard": "kernel-pure",
@@ -2071,6 +2072,7 @@
     "PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonLatticeSeparation": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonLinkAction": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonLinkHaar": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonLinkInteraction": "kernel-pure",
@@ -2093,6 +2095,7 @@
     "PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonReflectionPositivity": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayGeneral": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure": "kernel-pure",
@@ -2312,9 +2315,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 758,
-    "modules": 758,
-    "import_edges": 1710,
+    "files_scanned": 761,
+    "modules": 761,
+    "import_edges": 1716,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2333,7 +2336,7 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 683,
+      "kernel-pure": 686,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 69
     },
