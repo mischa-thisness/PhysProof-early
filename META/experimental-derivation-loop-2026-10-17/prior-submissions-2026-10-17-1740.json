@@ -1,0 +1,74 @@
+{
+  "observed_at_utc": "2026-10-17T17:55:59.924257+00:00",
+  "tasks": [
+    {
+      "task": "canonical-feedback-2026-10-17",
+      "state": "submitted",
+      "head": "9760ebe64e0f6ee0b7a583dae898a21520b5b739",
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "branch": "codex/canonical-feedback",
+      "dependencies": []
+    },
+    {
+      "task": "fqhe-partition-noise-2026-10-17",
+      "state": "submitted",
+      "head": "75afc2f4b4f125f24a91e1e3decd0d0d66684e9d",
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "branch": "codex/fqhe-partition-noise",
+      "dependencies": []
+    },
+    {
+      "task": "ghz-fidelity-witness-2026-10-17",
+      "state": "submitted",
+      "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "branch": "codex/ghz-fidelity-witness",
+      "dependencies": []
+    },
+    {
+      "task": "neutron-gravity-phase-2026-10-17",
+      "state": "submitted",
+      "head": "498764ff6c19395f0a6e06cd11894c6f24f85f2e",
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "branch": "codex/neutron-gravity-phase",
+      "dependencies": []
+    },
+    {
+      "task": "photon-counting-background-2026-10-17",
+      "state": "submitted",
+      "head": "e86f26c4e16bdbe01a19322452ab3c454b2a8f22",
+      "base": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+      "branch": "codex/photon-counting-background",
+      "dependencies": [
+        "semiclassical-photon-counting-2026-10-17"
+      ]
+    },
+    {
+      "task": "semiclassical-photon-counting-2026-10-17",
+      "state": "submitted",
+      "head": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "branch": "codex/semiclassical-photon-counting",
+      "dependencies": []
+    },
+    {
+      "task": "sorkin-detector-response-2026-10-17",
+      "state": "submitted",
+      "head": "1009a061d85b7de9e0a2eba192d5f32652cf825c",
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "branch": "codex/sorkin-detector-response",
+      "dependencies": []
+    },
+    {
+      "task": "sorkin-ensemble-estimator-2026-10-17",
+      "state": "submitted",
+      "head": "25e179365b004e02aa838fea055f102403775f42",
+      "base": "1009a061d85b7de9e0a2eba192d5f32652cf825c",
+      "branch": "codex/sorkin-ensemble-estimator",
+      "dependencies": [
+        "sorkin-detector-response-2026-10-17"
+      ]
+    }
+  ],
+  "purpose": "Refresh registry states without rebuilding unchanged prior results"
+}

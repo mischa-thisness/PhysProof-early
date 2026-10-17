@@ -1,0 +1,428 @@
+{
+  "observed_at_utc": "2026-10-17T17:57:17.602757+00:00",
+  "result": "PASS",
+  "source_scopes_disjoint": true,
+  "lanes": [
+    {
+      "task": "metrology-sensitivity-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "5aec9778ee47590ecaa2292ae9c04258097fce77",
+      "branch": "codex/metrology-sensitivity",
+      "worktree": "/home/mischa/.codex/worktrees/metrology-sensitivity/PhysProof",
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "registry_dependencies": [],
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "5aec9778ee47590ecaa2292ae9c04258097fce77",
+        "e586d0ef9c52ba87993f402a5fe4bcbffa84766e",
+        "5956656a8a08c605d75ceef5d1232339f537f67b"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
+        "PhysProof/Validation/MetrologySensitivityBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/MetrologySensitivity.lean": "9246f468a45c40d69344187a7dc44812ed1bc25c1b75b0306c937a8b237b3935",
+        "PhysProof/Validation/MetrologySensitivityBridge.lean": "5a8ff829b59bfb0281302d507bae786788fbefc65a519ca1f76f502ff044920e"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/metrology-sensitivity-2026-10-17/report.md",
+          "sha256": "499331b8c4cbd28969ade8bc8a5c2396c227f7aa920cf5a602dd8cade24732fe"
+        },
+        {
+          "path": "META/metrology-sensitivity-2026-10-17/validation.json",
+          "sha256": "69028de756d27d8477e3d2416e1ea75561c304e4a29cb34065903c89c7cefbab"
+        },
+        {
+          "path": "META/metrology-sensitivity-2026-10-17/source-audit.md",
+          "sha256": "8afd66a1b268ce3809e84fe7728f2b718768e01358711ea4ba972b89456d07a7"
+        },
+        {
+          "path": "META/metrology-sensitivity-2026-10-17/preservation.json",
+          "sha256": "0a27f182f444b3c995794b719da2a8a34b28a4386ae97dee857bb2b6ea52909b"
+        },
+        {
+          "path": "META/metrology-sensitivity-2026-10-17/independent-review.json",
+          "sha256": "00e7a2f871ee1e52de6eb0ee446a10b56374e7685e0a1232b48bf8afdabd3b19"
+        },
+        {
+          "path": "META/metrology-sensitivity-2026-10-17/handoff.json",
+          "sha256": "5edd07434c472294e544067ed28488af932ce2e2e8241f252557d56862f7a172"
+        },
+        {
+          "path": "META/metrology-sensitivity-2026-10-17/logs.tar.gz",
+          "sha256": "673004f81a8efc6664dc3102cf623688d9a92f63f8486a9acca4c525c1071ba3"
+        },
+        {
+          "path": "META/metrology-sensitivity-2026-10-17/logs-manifest.json",
+          "sha256": "8ff882b9c17b617f2610d3cd40e6717000ce845127536722a5fa70c183bd91d7"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/metrology-sensitivity-2026-10-17/logs.tar.gz",
+          "sha256": "673004f81a8efc6664dc3102cf623688d9a92f63f8486a9acca4c525c1071ba3"
+        }
+      ],
+      "full_logs": [
+        {
+          "archive": "META/metrology-sensitivity-2026-10-17/logs.tar.gz",
+          "member": "build-full-01.log",
+          "raw_sha256": "7b9899d6ba4822078ed0e65af91e97ca0bb094d63ca813448186135bca25ab92",
+          "jobs": 9081
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    },
+    {
+      "task": "ghz-bipartition-map-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+      "branch": "codex/ghz-bipartition-map",
+      "worktree": "/home/mischa/.codex/worktrees/ghz-bipartition-map/PhysProof",
+      "base": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+      "registry_dependencies": [
+        "ghz-fidelity-witness-2026-10-17"
+      ],
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+        "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/GHZBipartitionMap.lean": "0633c765a3003d359c99092d4c1b340a00818174e5e37a6df431a1f665469f15",
+        "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean": "c1756158b13495e49f5c7ce4e77ab38dba19e4a5e745dd355ab7a5a0d3d8b4f0"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/validation.json",
+          "sha256": "6471acb9922d77ab574b5cb8463ace8ffaadf9667a3dc622d2a10272814452e7"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/handoff.md",
+          "sha256": "a64e3a0599742f2b27c93513db59bad018b825883f7d04a7c36c6b79257a0145"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/review.md",
+          "sha256": "f485cb3e55e741258d770175b2d96e65f293223f925a4df3653f26ee2e7456d6"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/source-audit.md",
+          "sha256": "455301a64c91bb4cc027fe4193ea49ae2ac1156e26b709acb471d8be6a07163d"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/source-before-full.json",
+          "sha256": "52969eec0e5905b7237c134cb186afd0a244de16adf9d090f1086f95a7ffe93a"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/log-archive-index.json",
+          "sha256": "d62a9eb4930b76771a1217d691a8114cee83134a4ff8489f3befcc67d556860c"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-full-01.log.gz",
+          "sha256": "f6d2ff3750fc310151a4a8d66674682b2fcbc2a643ed03f1fba6da74eb55cd97"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/conditional-form.json",
+          "sha256": "3e486919317910586a330052fc31e89b66a5b81043ee56d33c174017d4b5d4aa"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/axiom-discharge.json",
+          "sha256": "672592703ad45d7e532a0093159af6935ec49be3472c39d07be24da7b2a6deb2"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/exfalso-vacuous.json",
+          "sha256": "bef0b64c1204fa127748a57866e60768a61c1a07e19185d568b359ffa8419afd"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/journal.md",
+          "sha256": "f6b8ff32c096e69774f19f745cb9f1b17b932b98e7f754b6ab64196d1ab5ea2f"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-01-console.log.gz",
+          "sha256": "52f564bd0e0a24653e446498d7e7a6613b35977a435aab4dcb73a7d20694be67"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-01.log.gz",
+          "sha256": "52f564bd0e0a24653e446498d7e7a6613b35977a435aab4dcb73a7d20694be67"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-02-console.log.gz",
+          "sha256": "e17a6a1c3c5616f5b111b8e8c38c83b78e63fbe9ef36664ef9061439c14dfc02"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-02.log.gz",
+          "sha256": "e17a6a1c3c5616f5b111b8e8c38c83b78e63fbe9ef36664ef9061439c14dfc02"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-03-console.log.gz",
+          "sha256": "dcecff8f2c963493356269014d0b49589b6a75558d3a168e6ab8895e164e3a75"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-03.log.gz",
+          "sha256": "dcecff8f2c963493356269014d0b49589b6a75558d3a168e6ab8895e164e3a75"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-04-console.log.gz",
+          "sha256": "1e102d625d21335aa93ecb05904d1bbcec74b70061572b8160546b91822d5349"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-04.log.gz",
+          "sha256": "1e102d625d21335aa93ecb05904d1bbcec74b70061572b8160546b91822d5349"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-05-console.log.gz",
+          "sha256": "be4b977e50b87fdf2ce6e9e766f10b7ed50e4053832e271c5193d83f8798c11a"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-05.log.gz",
+          "sha256": "be4b977e50b87fdf2ce6e9e766f10b7ed50e4053832e271c5193d83f8798c11a"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-06-console.log.gz",
+          "sha256": "9b7a85e5d014b71adc84adb1383fcc4d1549f41af315bc3269292c53b31f38c5"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-06.log.gz",
+          "sha256": "9b7a85e5d014b71adc84adb1383fcc4d1549f41af315bc3269292c53b31f38c5"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-07-console.log.gz",
+          "sha256": "078c349c4ed340c34c11fc1f0f276c779dc54c6ff9e0a4e60b365374110bf0cb"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-07.log.gz",
+          "sha256": "078c349c4ed340c34c11fc1f0f276c779dc54c6ff9e0a4e60b365374110bf0cb"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-full-01-console.log.gz",
+          "sha256": "f6d2ff3750fc310151a4a8d66674682b2fcbc2a643ed03f1fba6da74eb55cd97"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/build-full-01.log.gz",
+          "sha256": "f6d2ff3750fc310151a4a8d66674682b2fcbc2a643ed03f1fba6da74eb55cd97"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/reference-self-test.log.gz",
+          "sha256": "65ec0fbdb82de8eb679dc0762319ec12febbcb27111b55df7b0f69975eaab165"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/scholarly-self-test.log.gz",
+          "sha256": "0225ffac7ed48a856e8d46191d739c5589d06779b8163c1c9ef475567f02bf93"
+        },
+        {
+          "path": "META/ghz-bipartition-map-2026-10-17/untitled-audit.log.gz",
+          "sha256": "a7111e9489cd5bc4033f7d8dc2ecaffd814f6cbd06788879fbe899125b9d176e"
+        }
+      ],
+      "full_logs": [
+        {
+          "archive": "META/ghz-bipartition-map-2026-10-17/build-full-01-console.log.gz",
+          "member": null,
+          "raw_sha256": "6d17b7d151a20aba1c963714c9a921b4eed5fc6e86c4aba86a1bbefb558b4287",
+          "jobs": 9082
+        },
+        {
+          "archive": "META/ghz-bipartition-map-2026-10-17/build-full-01.log.gz",
+          "member": null,
+          "raw_sha256": "6d17b7d151a20aba1c963714c9a921b4eed5fc6e86c4aba86a1bbefb558b4287",
+          "jobs": 9082
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    },
+    {
+      "task": "thermal-partition-noise-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "159262fe373ed8a59b973a73ea4158d5febcf98d",
+      "branch": "codex/thermal-partition-noise",
+      "worktree": "/home/mischa/.codex/worktrees/thermal-partition-noise/PhysProof",
+      "base": "75afc2f4b4f125f24a91e1e3decd0d0d66684e9d",
+      "registry_dependencies": [
+        "fqhe-partition-noise-2026-10-17"
+      ],
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "159262fe373ed8a59b973a73ea4158d5febcf98d",
+        "d06fef52a1f38f8d9d62ddc5132e231533b2bbd6"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/CondensedMatter/ThermalPartitionNoise.lean",
+        "PhysProof/Validation/CondensedMatter/ThermalPartitionBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/CondensedMatter/ThermalPartitionNoise.lean": "158f3db4b60863ac2c55c8af3c7ddbd49bb1609605190d647ef414a828469133",
+        "PhysProof/Validation/CondensedMatter/ThermalPartitionBridge.lean": "a679418eb414f0483f9c44ff1c45317cc28b1914c1ef8d1ed0b19bfb80771ad5"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/thermal-partition-noise-2026-10-17/report.md",
+          "sha256": "ed7d32cf0a4c94d87546f16d740666acba7d99384eecf4161c64ff6bfbff10c5"
+        },
+        {
+          "path": "META/thermal-partition-noise-2026-10-17/validation.json",
+          "sha256": "b0dbae4fb8a35b381150138d1f95880eaa3368539d6e4010231104ef84b41b9c"
+        },
+        {
+          "path": "META/thermal-partition-noise-2026-10-17/preservation.json",
+          "sha256": "3130713829f5c30c8de6fde7b56845da3ffd4845269ba7ba89680f5d6fd03981"
+        },
+        {
+          "path": "META/thermal-partition-noise-2026-10-17/handoff.json",
+          "sha256": "e7f58abf8d56d0c1e6a03f89fda2e2405dea48aa856cc70858503c7c04e478b4"
+        },
+        {
+          "path": "META/thermal-partition-noise-2026-10-17/independent-review.json",
+          "sha256": "0858bfc1e3279045852eeb417354d48aec061ad7bdc07a2aaa73230be879a007"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/thermal-partition-noise-2026-10-17/logs.tar.gz",
+          "sha256": "8f435b7f310ea91df3217809a8a82882b50b096e70c78e29f067cec6e8a5ee21"
+        }
+      ],
+      "full_logs": [
+        {
+          "archive": "META/thermal-partition-noise-2026-10-17/logs.tar.gz",
+          "member": "build-full-01.log",
+          "raw_sha256": "4f13f809651d7ebe50235e759cefc380a0b94e136419bd44de59c7dc5016c32e",
+          "jobs": 9082
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    },
+    {
+      "task": "josephson-two-mode-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "9dd80f921c395412bedee5054053ef1baa2cd43b",
+      "branch": "codex/josephson-two-mode",
+      "worktree": "/home/mischa/.codex/worktrees/josephson-two-mode/PhysProof",
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "registry_dependencies": [],
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "9dd80f921c395412bedee5054053ef1baa2cd43b"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
+        "PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean": "ee0e2aadf2693349d0b9413a1e3a8f81d1683cccee65b311427dd07af60dd881",
+        "PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean": "f6fefe7fb44ac2d5b4321aad8b9d65e60f23c47f84792d41ce2b2f0e882d89a6"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/josephson-two-mode-2026-10-17/validation.json",
+          "sha256": "adb563b2fa0955f3d6b10460056835822295135460c63be28b20c2959f4c05b1"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/report.md",
+          "sha256": "f55d33dcd856842a5f3c01421e87f409ff0aef0889e43a807d6d40c2f907f6d8"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/independent-review.json",
+          "sha256": "f3beb887b65d57c9cab6f6de3ccb8890001d1af9015378e9e61e4cae06c9add8"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/preservation.json",
+          "sha256": "172625d67f39f3a3f0a5c70936ca542a1a0c467dff4f8698a0044bfeb2098841"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/primary-sources.json",
+          "sha256": "2a80d1b7b5d4512318d8dae28452465b9bf1913326f3c009e5e52566d1a78596"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/evidence-index.json",
+          "sha256": "de931420205170385dc0d2a2c6339bc68895c23637966c6058a29cbc3d6b1ba2"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/josephson-two-mode-2026-10-17/build-01.console.log.gz",
+          "sha256": "aa8741c5a5e175e0baed5c810db7ce8dc572d50f8ddfe870068d7a011daa7746"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/build-01.log.gz",
+          "sha256": "aa8741c5a5e175e0baed5c810db7ce8dc572d50f8ddfe870068d7a011daa7746"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/build-02.console.log.gz",
+          "sha256": "7763432ef9411ac2bc115c18c34a1ed55487911a558c1dc88ba4df313ccac954"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/build-02.log.gz",
+          "sha256": "7763432ef9411ac2bc115c18c34a1ed55487911a558c1dc88ba4df313ccac954"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/build-03.console.log.gz",
+          "sha256": "51ba3fb50bbf85de0e18360f171d91287e8dfe7699999856624db30824e4311f"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/build-03.log.gz",
+          "sha256": "51ba3fb50bbf85de0e18360f171d91287e8dfe7699999856624db30824e4311f"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/build-04.console.log.gz",
+          "sha256": "7c95fd483f869c470ebcb57a7cc1f066d58eb0dad5be2d21578aa312dda4eaa9"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/build-04.log.gz",
+          "sha256": "7c95fd483f869c470ebcb57a7cc1f066d58eb0dad5be2d21578aa312dda4eaa9"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/build-05.console.log.gz",
+          "sha256": "5874d1957c390a375ce577f3da481ef9f22f7ceb9d5b995ac5b792e9516126b5"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/build-05.log.gz",
+          "sha256": "5874d1957c390a375ce577f3da481ef9f22f7ceb9d5b995ac5b792e9516126b5"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/build-06-full.console.log.gz",
+          "sha256": "2996ce7343d40f65b4aa62905d425b77f5458a1c4203c3da912a1497f5cb14e6"
+        },
+        {
+          "path": "META/josephson-two-mode-2026-10-17/build-06-full.log.gz",
+          "sha256": "2996ce7343d40f65b4aa62905d425b77f5458a1c4203c3da912a1497f5cb14e6"
+        }
+      ],
+      "full_logs": [
+        {
+          "archive": "META/josephson-two-mode-2026-10-17/build-06-full.console.log.gz",
+          "member": null,
+          "raw_sha256": "3a29ee9c8857427eab944a48a7697e3351e08bbcf93b00c145f2a49f6766f7a4",
+          "jobs": 9081
+        },
+        {
+          "archive": "META/josephson-two-mode-2026-10-17/build-06-full.log.gz",
+          "member": null,
+          "raw_sha256": "3a29ee9c8857427eab944a48a7697e3351e08bbcf93b00c145f2a49f6766f7a4",
+          "jobs": 9081
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    }
+  ],
+  "limits": [
+    "Four separately built submissions; combined integration remains unverified",
+    "New standalone bridge imports are integration work, checked explicitly in targeted builds",
+    "No fresh whole-environment kernel replay, hosted CI, publication or apparatus calibration",
+    "Registry, branch and remote states are observations and may change after this receipt"
+  ]
+}
