@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-17T15:09:59.060232+00:00",
+  "author": "Codex (GPT-6), session publication verifier worker",
+  "investigation_id": "session-publication-2026-10-17",
+  "session_id": null,
+  "branch": "codex/session-publication",
+  "base": "b081eccee6a7c244c355dc8c832e99184b5d12cb",
+  "source_commit": "11af014fd72bbbe31f0290225243ea0558350ca9",
+  "source_signature": "G",
+  "source_sha256": {
+    "scripts/check-session-publication.py": "a8a4ee5076477720ed1ac0efb3b6476413bd6da4b4fe2b21296ad4479c12d728",
+    "tests/test-session-publication.py": "df1834e74ce42749a94332aeb76d7eaae3a1f5392c5a8e1626b0720b718a8cad"
+  },
+  "checks": [
+    {
+      "command": "python3 tests/test-session-publication.py",
+      "exit_code": 0,
+      "tests_passed": 25,
+      "log": "tests-05.log"
+    },
+    {
+      "command": "python3 tests/test-heartbeat-publication.py",
+      "exit_code": 0,
+      "tests_passed": 5,
+      "log": "existing-heartbeat-tests.log"
+    },
+    {
+      "command": "python3 -m py_compile scripts/check-session-publication.py tests/test-session-publication.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 scripts/check-session-publication.py --session 966 --heartbeat 752 --output META/session-publication-2026-10-17/public-readback-verified.json",
+      "exit_code": 0,
+      "status": "matched",
+      "receipt": "public-readback-verified.json"
+    }
+  ],
+  "review": {
+    "agent": "publication_verifier_review",
+    "status": "no remaining actionable finding after strict-role and first-hash fixes",
+    "focused_tests_passed": 3
+  },
+  "limits": [
+    "Standalone tool not wired into running lifecycle",
+    "No main integration, tooling deployment, Lean build or kernel replay",
+    "Per-response content equality, not atomic snapshot or browser rendering",
+    "Derived journal goal/count metadata and live feed events outside contract"
+  ],
+  "evidence_sha256": {
+    "README.md": "93d54343d057f6db7565e92e92f7023c381be2cf3cf4932dc07b0fec406278cd",
+    "existing-heartbeat-tests.log": "a491c39feaac96bd2d3ac82cc97c40b4a24be410b9c9d6634345e4798c34454b",
+    "public-readback-01.json": "697cbd240974c49bfa631923724ac9e59af459b612a334579b13fff5b7eee3e5",
+    "public-readback-01.stdout.json": "697cbd240974c49bfa631923724ac9e59af459b612a334579b13fff5b7eee3e5",
+    "public-readback-final.json": "ab3a0612d132c14fa37deda7fdffbd5875f75204906d6e766a7c494e95752ca1",
+    "public-readback-final.stdout.json": "ab3a0612d132c14fa37deda7fdffbd5875f75204906d6e766a7c494e95752ca1",
+    "public-readback-verified.json": "ac65afee8eea3d8a5d4f587191796e8908a645162a04da07c776e8813549b4b6",
+    "public-readback-verified.stdout.json": "ac65afee8eea3d8a5d4f587191796e8908a645162a04da07c776e8813549b4b6",
+    "source-commit.log": "2393dd4ee3a266ad43a3f5be3ac579bd02d39e2125d0084f2550bbd575bb60fb",
+    "source-fix-commit.log": "8edda07a6b839a404fe021ae0ef0b3597cdead5945e53e55cad356b4cb96d9eb",
+    "tests-01.log": "2690e70d0bd8108fa0d4db7bd0f4e5748727078833e588fa2d6537e124b13bcd",
+    "tests-02.log": "7e0e860c037f0891e2ae806ff065b2294df3a3e4f6f3da6b6d7f3da760944113",
+    "tests-03.log": "8a4a7a089bbe04fda69dc10f2029f3e256f3cb6b00bbb49f2bac83318f6178c2",
+    "tests-04.log": "6990872860fe117238f21fcc3b7e3edc324d174bba2d1bf3d386fddffad0d326",
+    "tests-05.log": "b6d1b69a4630542b7e0f78b5a51482404718aa6aed83a7c1f9ac1e9e09475b88"
+  }
+}
