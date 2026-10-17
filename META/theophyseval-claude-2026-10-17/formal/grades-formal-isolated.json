@@ -1,0 +1,52 @@
+{
+ "track": "isolated",
+ "summary": {
+  "PASS": 3,
+  "FAIL": 1,
+  "ERROR": 0,
+  "MANUAL_REVIEW": 0,
+  "SKIPPED": 0
+ },
+ "results": {
+  "dispersion-pi-series": {
+   "task": "dispersion-pi-series",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "a513db574656ac118a625632204788fc9e984a84f7ce5b542eadc7a8503f748d"
+   },
+   "status": "FAIL",
+   "message": "answer[0]: absolute error 1 exceeds tolerance 1e-08"
+  },
+  "hidden-zero-constraints": {
+   "task": "hidden-zero-constraints",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "0e227386a68717bc052dcf7b730c6543971d0128616ba1872ed03e705758ca30"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "sllod-thermostat": {
+   "task": "sllod-thermostat",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "c30595afe840fd8645aff2f4a7611316300606b5d8daf56539a2f5d6703b24f3"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "three-hole-minimax": {
+   "task": "three-hole-minimax",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "e57c5dc08b530883ee4c9c9656e09cffd8c75857e5b48c3d201d210dafaf2b68"
+   },
+   "status": "PASS",
+   "message": ""
+  }
+ }
+}

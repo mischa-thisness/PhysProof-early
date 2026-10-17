@@ -1,0 +1,129 @@
+======================================================================
+AXIOM-DISCHARGE SCANNER — 61 theorems flagged
+  Project axioms: 134
+======================================================================
+
+  PhysProof/Algebra/LieGroup/CompactSimple.lean:335  killingForm_negative_definite
+    discharges → KillingFormNegativeDefinite.placeholder   (axiom at PhysProof/Algebra/LieGroup/CompactSimple.lean:320)
+  PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1230  simply_connected
+    discharges → su_n_simply_connected_axiom   (axiom at PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1227)
+  PhysProof/Algebra/LieGroup/SOConnectivity.lean:2789  psu_simple
+    discharges → psu_simple_axiom   (axiom at PhysProof/Algebra/LieGroup/SOConnectivity.lean:2776)
+  PhysProof/Algebra/LieGroup/SOConnectivity.lean:3174  son_simple
+    discharges → son_simple_axiom   (axiom at PhysProof/Algebra/LieGroup/SOConnectivity.lean:3164)
+  PhysProof/Algebra/LieGroup/SU2Irreps.lean:386  clebschGordanDecomp_unconditional
+    discharges → clebschGordan_equivariant_iso_inhabited_axiom   (axiom at PhysProof/Algebra/LieGroup/SU2Irreps.lean:366)
+  PhysProof/Analysis/SpectralTheory/PVMBridge.lean:576  spectralPVM_exists
+    discharges → spectralPVM_exists_axiom   (axiom at PhysProof/Analysis/SpectralTheory/PVMBridge.lean:561)
+  PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean:212  margolus_levitin_action_lower_bound
+    discharges → margolus_levitin_action_lower_bound_axiom   (axiom at PhysProof/Axioms/MathLibDebt.lean:1971)
+  PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean:314  bdAction_continuum_limit
+    discharges → BDActionContinuumLimitHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean:312)
+  PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:300  cdtPhaseStructure
+    discharges → CdtPhaseStructureHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:298)
+  PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:323  cdtSpectralDimensionReduction
+    discharges → CdtSpectralDimensionReductionHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:321)
+  PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean:305  rideoutSorkinClassification
+    discharges → RideoutSorkinClassificationHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean:303)
+  PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:186  spontaneous_dimensional_reduction
+    discharges → SpontaneousDimensionalReductionHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:175)
+  PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:255  law_without_law
+    discharges → LawWithoutLawHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:243)
+  PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:276  bit_count_determines_dimension
+    discharges → BitCountDeterminesDimensionHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:264)
+  PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:164  hauptvermutung
+    discharges → HauptvermutungHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:151)
+  PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:190  malament_theorem
+    discharges → MalamentTheoremHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:176)
+  PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:216  kleitman_rothschild_statement
+    discharges → KleitmanRothschildHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:203)
+  PhysProof/Foundations/Pregeometry/ReggeCalculus.lean:414  cheeger_muller_schrader
+    discharges → CheegerMullerSchraderHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/ReggeCalculus.lean:403)
+  PhysProof/Foundations/Pregeometry/ReggeCalculus.lean:439  regge_parallels_wilson
+    discharges → ReggeParallelsWilsonHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/ReggeCalculus.lean:422)
+  PhysProof/Foundations/Pregeometry/SpinNetwork.lean:374  volumeOperator_selfAdjoint
+    discharges → VolumeOperatorSelfAdjointHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/SpinNetwork.lean:365)
+  PhysProof/Foundations/Pregeometry/SpinNetwork.lean:401  spinNetwork_from_triangulation
+    discharges → SpinNetworkFromTriangulationHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/SpinNetwork.lean:387)
+  PhysProof/Foundations/Pregeometry/SpinNetwork.lean:424  spinNetwork_holonomy
+    discharges → SpinNetworkHolonomyHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/SpinNetwork.lean:410)
+  PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:265  spinfoamBoundary
+    discharges → SpinfoamBoundaryHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:251)
+  PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:295  barrettCraneAmplitude
+    discharges → BarrettCraneAmplitudeHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:278)
+  PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:322  EPRLAmplitude
+    discharges → EPRLAmplitudeHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:303)
+  PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:353  spinfoamReggeLimit
+    discharges → SpinfoamReggeLimitHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:334)
+  PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:383  spinfoamPartitionFunction_exists
+    discharges → SpinfoamPartitionFunctionHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:365)
+  PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:404  spinfoam_cosmological_constant
+    discharges → SpinfoamCosmologicalConstantHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:392)
+  PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:428  spinfoamComposition
+    discharges → SpinfoamCompositionHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:416)
+  PhysProof/Foundations/Pregeometry/Sprinkling.lean:242  sprinklingExpectedCount
+    discharges → SprinklingExpectedCountHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/Sprinkling.lean:236)
+  PhysProof/Foundations/Pregeometry/Sprinkling.lean:298  myrheimMeyerDimension
+    discharges → MyrheimMeyerDimensionHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/Sprinkling.lean:296)
+  PhysProof/Foundations/Pregeometry/Sprinkling.lean:316  myrheimMeyer_2d
+    discharges → MyrheimMeyer2dHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/Sprinkling.lean:306)
+  PhysProof/Foundations/Pregeometry/TensorNetwork.lean:291  mera_entanglement_area_law
+    discharges → MeraEntanglementAreaLawHolds.placeholder   (axiom at PhysProof/Foundations/Pregeometry/TensorNetwork.lean:279)
+  PhysProof/Foundations/Pregeometry/TensorNetwork.lean:337  bond_dimension_is_bekenstein
+    discharges → BondIsBekenstein.placeholder   (axiom at PhysProof/Foundations/Pregeometry/TensorNetwork.lean:328)
+  PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:768  gribov_no_global_gauge
+    discharges → gribov_no_global_gauge_axiom   (axiom at PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:695)
+  PhysProof/Physics/GUT/AnomalyCancellation.lean:369  anomaly_cancels_spin10_spinor
+    discharges → Spin10SpinorAnomalyFreeHolds.placeholder   (axiom at PhysProof/Physics/GUT/AnomalyCancellation.lean:362)
+  PhysProof/Physics/GUT/PatiSalam.lean:644  patiSalam_spin_isomorphism
+    discharges → PatiSalamSpinIsomorphismHolds.placeholder   (axiom at PhysProof/Physics/GUT/PatiSalam.lean:642)
+  PhysProof/Physics/GUT/Spin10Model.lean:328  baez_huerta_commutative
+    discharges → baez_huerta_commutative_axiom   (axiom at PhysProof/Physics/GUT/Spin10Model.lean:307)
+  PhysProof/Physics/GUT/SymmetryBreaking.lean:689  elitzur_theorem_statement
+    discharges → ElitzurTheoremHolds.placeholder   (axiom at PhysProof/Physics/GUT/SymmetryBreaking.lean:687)
+  PhysProof/Physics/GUT/SymmetryBreaking.lean:714  fms_mechanism_statement
+    discharges → FmsMechanismHolds.placeholder   (axiom at PhysProof/Physics/GUT/SymmetryBreaking.lean:712)
+  PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:1427  BargmannHallWightmanProperty.feeds_wightman_reconstruction
+    discharges → wightman_reconstruction_antiunitary_axiom   (axiom at PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:1284)
+  PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:277  wilsonAction_classical_limit
+    discharges → WilsonActionClassicalLimitHolds.placeholder   (axiom at PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:275)
+  PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:306  continuum_limit_implies_poincare
+    discharges → ContinuumLimitImpliesPoincareHolds.placeholder   (axiom at PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:303)
+  PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:531  it_from_bit_handles_continuous_symmetries
+    discharges → ItFromBitHandlesContinuousSymmetriesHolds.placeholder   (axiom at PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:528)
+  PhysProof/Physics/Quantum/JacobsonDerivation.lean:742  verlinde_entropic_gravity
+    discharges → VerlindeEntropicGravityHolds.placeholder   (axiom at PhysProof/Physics/Quantum/JacobsonDerivation.lean:732)
+  PhysProof/Physics/Quantum/WheelerDeWitt.lean:231  wdw_vs_stone
+    discharges → WdwVsStoneHolds.placeholder   (axiom at PhysProof/Physics/Quantum/WheelerDeWitt.lean:229)
+  PhysProof/Physics/Quantum/WheelerDeWitt.lean:251  page_wootters_mechanism
+    discharges → PageWoottersMechanismHolds.placeholder   (axiom at PhysProof/Physics/Quantum/WheelerDeWitt.lean:239)
+  PhysProof/Physics/Quantum/WheelerDeWitt.lean:274  hartle_hawking_no_boundary
+    discharges → HartleHawkingNoBoundaryHolds.placeholder   (axiom at PhysProof/Physics/Quantum/WheelerDeWitt.lean:272)
+  PhysProof/Targets/HolographicEntropy.lean:210  bousso_covariant_entropy_bound
+    discharges → BoussoBoundHolds.placeholder   (axiom at PhysProof/Targets/HolographicEntropy.lean:194)
+  PhysProof/Targets/HolographicEntropy.lean:245  casini_bekenstein_from_relative_entropy
+    discharges → CasiniBoundHolds.placeholder   (axiom at PhysProof/Targets/HolographicEntropy.lean:228)
+  PhysProof/Targets/HolographicEntropy.lean:272  holographic_principle
+    discharges → HolographicPrincipleHolds.placeholder   (axiom at PhysProof/Targets/HolographicEntropy.lean:258)
+  PhysProof/Targets/HolographicEntropy.lean:291  entanglement_is_geometry
+    discharges → EntanglementIsGeometryHolds.placeholder   (axiom at PhysProof/Targets/HolographicEntropy.lean:281)
+  PhysProof/Targets/PregeometryTarget.lean:185  pregeometry_thesis
+    discharges → PregeometryThesisHolds.placeholder   (axiom at PhysProof/Targets/PregeometryTarget.lean:133)
+  PhysProof/Targets/PregeometryTarget.lean:202  bits_to_geometry
+    discharges → BitsToGeometryHolds.placeholder   (axiom at PhysProof/Targets/PregeometryTarget.lean:140)
+  PhysProof/Targets/PregeometryTarget.lean:213  geometry_to_gravity
+    discharges → GeometryToGravityHolds.placeholder   (axiom at PhysProof/Targets/PregeometryTarget.lean:145)
+  PhysProof/Targets/PregeometryTarget.lean:224  gravity_to_matter
+    discharges → GravityToMatterHolds.placeholder   (axiom at PhysProof/Targets/PregeometryTarget.lean:150)
+  PhysProof/Targets/PregeometryTarget.lean:241  the_bootstrap
+    discharges → BootstrapHolds.placeholder   (axiom at PhysProof/Targets/PregeometryTarget.lean:156)
+  PhysProof/Targets/PregeometryTarget.lean:261  universe_bit_count_bound
+    discharges → UniverseBitCountBoundHolds.placeholder   (axiom at PhysProof/Targets/PregeometryTarget.lean:161)
+  PhysProof/Targets/RiemannHypothesis.lean:1101  montgomeryPairCorrelation
+    discharges → MontgomeryPairCorrelationHolds.placeholder   (axiom at PhysProof/Targets/RiemannHypothesis.lean:1099)
+  PhysProof/Targets/RiemannHypothesis.lean:1129  connesTraceFormula
+    discharges → ConnesTraceFormulaHolds.placeholder   (axiom at PhysProof/Targets/RiemannHypothesis.lean:1127)
+  PhysProof/Targets/SpectralGapUndecidability.lean:1185  finite_lattice_gap_decidable
+    discharges → finite_lattice_gap_decidable_axiom   (axiom at PhysProof/Targets/SpectralGapUndecidability.lean:1181)
+
+======================================================================
