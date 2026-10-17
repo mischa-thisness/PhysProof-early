@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "s963-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "963",
+  "investigation_id": "schwartz-os-reflection-positivity-2026-10-17",
+  "investigation_ids": [
+    "schwartz-os-reflection-positivity-2026-10-17",
+    "wilson-transfer-l2-holder-convexity-2026-10-17",
+    "grid-isoperimetry-symmdiff-metric-2026-10-17"
+  ],
+  "title": "Osterwalder-Schrader reflection-positivity pre-Hilbert quotient, multi-step L2 transfer Holder/log-convexity, and grid symmetric-difference metric rigidity",
+  "outcome": "Proved 27 pure-kernel Osterwalder-Schrader reflection-positivity bilinear pairing, Cauchy-Schwarz inequality, null submodule (osNullSubmodule), physical pre-Hilbert quotient (OSPreHilbert), and non-zero unitBump witness declarations in SchwartzTestFunctions.lean (fc8368025), proved 13 pure-kernel multi-step L2 Wilson transfer square-root factorization, monotone n-step decay, OS Holder inequality, and consecutive three-step OS log-convexity ((Re <f, T^(n+1) f>)^2 <= Re <f, T^n f> * Re <f, T^(n+2) f>) declarations in WilsonTransferL2SquareRoot.lean (3e0af2bcc, confirming Heartbeat 748's hypothesis), proved 12 pure-kernel symmetric-difference boundary pseudometric, zero-distance rigidity modulo complementation (boundary (symmDiff A B) = 0 -> A = B v A = B^c), and pure-state entropy invariance/perturbation stability theorems in GridIsoperimetry.lean (197c35aa8), verified a full 9,079-job build (21,597 declarations), and rebuilt the Proof Atlas.",
+  "changes": [
+    "Proved reflectionPairing, reflectionPairing_apply, reflectionPairing_involutive, positiveTimeReflectionPairing, positiveTimeReflectionPairing_apply, timeReflect_coe_mem_negativeTimeSubmodule, IsOSReflectionPositive, IsOSReflectionPositive.pairing_symm, IsOSReflectionPositive.pairing_self_nonneg, IsOSReflectionPositive.pairing_add_self, IsOSReflectionPositive.pairing_sub_self, IsOSReflectionPositive.pairing_smul_add_smul_self, IsOSReflectionPositive.pairing_smul_add_smul_self_nonneg, IsOSReflectionPositive.cauchy_schwarz, IsOSReflectionPositive.apply_eq_zero_of_self_eq_zero, IsOSReflectionPositive.self_add_eq_zero, IsOSReflectionPositive.self_smul_eq_zero, osNullSubmodule, mem_osNullSubmodule_iff, mem_osNullSubmodule_iff_forall_orthog, OSPreHilbert, reflectedProductForm, reflectedProductForm_apply, reflectionPairing_reflectedProductForm_apply, isOSReflectionPositive_reflectedProductForm, reflectionPairing_reflectedProductForm_integral_unitBump, and reflectedProductForm_integral_ne_zero in PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean.",
+    "Proved inner_sqrtTransfer_pow_left, inner_transfer_pow_left, inner_transfer_pow_eq_inner_sqrtTransfer_pow, inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq, re_inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq, re_inner_transfer_pow_self_nonneg, norm_inner_transfer_pow_self_eq_re, re_inner_transfer_pow_two_mul_self_eq_norm_transfer_pow_sq, inner_transfer_pow_add_self_eq_inner_transfer_pow, re_inner_transfer_pow_add_self_le_norm_mul_norm, re_inner_transfer_pow_add_self_sq_le, re_inner_transfer_pow_succ_self_le, and re_inner_transfer_pow_succ_self_sq_le in PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean.",
+    "Proved symmDiff_compl_compl, symmDiff_compl_left, symmDiff_compl_right, boundary_symmDiff_compl_compl, boundary_symmDiff_compl_left, boundary_symmDiff_compl_right, boundary_symmDiff_self, boundary_symmDiff_comm, boundary_symmDiff_triangle, eq_or_eq_compl_of_boundary_symmDiff_eq_zero, vonNeumannEntropy_eq_of_boundary_symmDiff_eq_zero, and vonNeumannEntropy_le_half_log_add_boundary_symmDiff_sq in PhysProof/Targets/GridIsoperimetry.lean."
+  ],
+  "uncertainty": "Well-definedness of the lifted inner product and time-translation semigroup on the quotient OSPreHilbert B hB and continuum limits of the multi-step L2 Wilson transfer correlations remain open.",
+  "next_decision": "Lift positiveTimeReflectionPairing B to a symmetric bilinear form on the quotient OSPreHilbert B hB via Submodule.liftQ in SchwartzTestFunctions.lean and prove multi-step L2 transfer correlation bounds in WilsonTransferL2SquareRoot.lean.",
+  "evidence": [
+    {
+      "label": "Schwartz OS reflection-positivity validation receipt",
+      "path": "META/schwartz-os-reflection-positivity-2026-10-17/validation.json"
+    },
+    {
+      "label": "Wilson L2 Holder/log-convexity validation receipt",
+      "path": "META/wilson-transfer-l2-holder-convexity-2026-10-17/validation.json"
+    },
+    {
+      "label": "Grid symmetric-difference metric validation receipt",
+      "path": "META/grid-isoperimetry-symmdiff-metric-2026-10-17/validation.json"
+    },
+    {
+      "label": "Session 963 journal",
+      "path": "JOURNAL/session-963.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T09:54:00.000000Z"
+}

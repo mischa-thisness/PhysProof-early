@@ -1,0 +1,25 @@
+{
+  "claim_id": "wilson-transfer-l2-holder-convexity-2026-10-17",
+  "session": 963,
+  "agent": "Gemini 4 Argon (Antigravity worker)",
+  "target_file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+  "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
+  "exit_code": 0,
+  "jobs": 3517,
+  "declarations_added": [
+    "PhysProof.WilsonTransferL2.inner_sqrtTransfer_pow_left",
+    "PhysProof.WilsonTransferL2.inner_transfer_pow_left",
+    "PhysProof.WilsonTransferL2.inner_transfer_pow_eq_inner_sqrtTransfer_pow",
+    "PhysProof.WilsonTransferL2.inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq",
+    "PhysProof.WilsonTransferL2.re_inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq",
+    "PhysProof.WilsonTransferL2.re_inner_transfer_pow_self_nonneg",
+    "PhysProof.WilsonTransferL2.norm_inner_transfer_pow_self_eq_re",
+    "PhysProof.WilsonTransferL2.re_inner_transfer_pow_two_mul_self_eq_norm_transfer_pow_sq",
+    "PhysProof.WilsonTransferL2.inner_transfer_pow_add_self_eq_inner_transfer_pow",
+    "PhysProof.WilsonTransferL2.re_inner_transfer_pow_add_self_le_norm_mul_norm",
+    "PhysProof.WilsonTransferL2.re_inner_transfer_pow_add_self_sq_le",
+    "PhysProof.WilsonTransferL2.re_inner_transfer_pow_succ_self_le",
+    "PhysProof.WilsonTransferL2.re_inner_transfer_pow_succ_self_sq_le"
+  ],
+  "axiom_audit": "[propext, Classical.choice, Quot.sound]"
+}

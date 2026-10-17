@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-17T08:45:13Z",
+  "generated_at": "2026-10-17T10:00:33Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -50,8 +50,8 @@
       "class": "attackable",
       "verdict": "GREEN",
       "raw_verdict": "GREEN",
-      "attempts": 12,
-      "real_attempts": 9,
+      "attempts": 14,
+      "real_attempts": 10,
       "distinct_families": 4,
       "probes": 3,
       "mathlib_searches": 1,
@@ -61,9 +61,9 @@
       "family_counts": {
         "mathlib-lookup": 1,
         "decomposition": 7,
-        "direct": 1,
+        "direct": 2,
         "verification": 2,
-        "legacy": 1
+        "legacy": 2
       },
       "sessions_touched": [
         932,
@@ -73,7 +73,8 @@
         958,
         960,
         961,
-        962
+        962,
+        963
       ],
       "unmet": []
     },
@@ -1092,45 +1093,6 @@
       "unmet": []
     },
     {
-      "name": "theorem Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2068,
-      "status": "open",
-      "difficulty": "very-hard",
-      "tags": [
-        "likely-bug"
-      ],
-      "class": "statement_finding",
-      "verdict": "N/A",
-      "raw_verdict": "N/A",
-      "attempts": 28,
-      "real_attempts": 24,
-      "distinct_families": 4,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 3,
-      "postmortem_written": true,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "verification": 4,
-        "decomposition": 4,
-        "brute": 19,
-        "direct": 1
-      },
-      "sessions_touched": [
-        655,
-        674,
-        711,
-        790,
-        826,
-        904,
-        920,
-        960,
-        962
-      ],
-      "unmet": []
-    },
-    {
       "name": "theorem uv_stability",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "line": 403,
@@ -1172,6 +1134,46 @@
       "unmet": []
     },
     {
+      "name": "theorem Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 2068,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "likely-bug"
+      ],
+      "class": "statement_finding",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 29,
+      "real_attempts": 25,
+      "distinct_families": 4,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 3,
+      "postmortem_written": true,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "verification": 4,
+        "decomposition": 5,
+        "brute": 19,
+        "direct": 1
+      },
+      "sessions_touched": [
+        655,
+        674,
+        711,
+        790,
+        826,
+        904,
+        920,
+        960,
+        962,
+        963
+      ],
+      "unmet": []
+    },
+    {
       "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
       "line": 198,
@@ -1185,7 +1187,7 @@
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 30,
+      "attempts": 31,
       "real_attempts": 23,
       "distinct_families": 4,
       "probes": 0,
@@ -1194,7 +1196,7 @@
       "postmortem_written": false,
       "ladder_max_step": 8,
       "family_counts": {
-        "legacy": 2,
+        "legacy": 3,
         "verification": 5,
         "brute": 20,
         "decomposition": 1,
@@ -1211,7 +1213,8 @@
         856,
         904,
         920,
-        958
+        958,
+        963
       ],
       "unmet": []
     },

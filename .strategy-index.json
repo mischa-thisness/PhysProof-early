@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T02:44:42.991865",
+  "generated": "2026-10-17T03:59:59.109318",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40389,6 +40389,47 @@
         "have h := boundary_symmDiff_le B (symmDiff A B)",
         "rwa [hid] at h"
       ]
+    },
+    {
+      "description": "**What worked:** Factoring $\\langle f, T_\\beta^{n+1} f\\rangle = \\langle (\\sqrt{T_\\beta})^n f, (\\sqrt{T_\\beta})^{n+2} f\\rangle$ via `sqrtTransfer_pow_two_mul` at $2(n+1) = n + (n+2)$ allowed `re_inner_",
+      "session": 963,
+      "heading": "What worked",
+      "sorry_refs": [
+        "sqrtTransfer_pow_two_mul",
+        "re_inner_transfer_pow_succ_self_sq_le"
+      ]
+    },
+    {
+      "description": "In `WilsonTransferL2SquareRoot.lean`, writing `(transfer \u03bd h\u03b2 ^ n) f` without `(N := N)` failed with `failed to synthesize HPow (\u21a5(State ?m.15 \u03bd) \u2192L[\u2102] \u21a5(State ?m.15 \u03bd)) \u2115 ?m.21` because `Mathlib.Anal",
+      "session": 963,
+      "heading": "What worked",
+      "sorry_refs": [
+        "WilsonTransferL2SquareRoot.lean",
+        "(transfer \u03bd h\u03b2 ^ n) f",
+        "(N := N)",
+        "failed to synthesize HPow (\u21a5(State ?m.15 \u03bd) \u2192L[\u2102] \u21a5(State ?m.15 \u03bd)) \u2115 ?m.21",
+        "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric",
+        "HPow",
+        "N",
+        "transfer",
+        "State N \u03bd",
+        "(N := N)",
+        "transfer (N := N) \u03bd h\u03b2 ^ n",
+        "HPow"
+      ]
+    },
+    {
+      "description": "In `re_inner_transfer_pow_succ_self_le`, an unannotated `rw [pow_succ']` matched the outer exponent `^ 2` (`= ^ (1 + 1)`) on the norm rather than `sqrtTransfer \u03bd h\u03b2 ^ (n + 1)`; passing `pow_succ' (sqr",
+      "session": 963,
+      "heading": "What worked",
+      "sorry_refs": [
+        "re_inner_transfer_pow_succ_self_le",
+        "rw [pow_succ']",
+        "^ 2",
+        "= ^ (1 + 1)",
+        "sqrtTransfer \u03bd h\u03b2 ^ (n + 1)",
+        "pow_succ' (sqrtTransfer (N := N) \u03bd h\u03b2) n"
+      ]
     }
   ],
   "successful_strategies": [
@@ -44727,6 +44768,31 @@
       "type": "discovery",
       "context": "latticeGapSurvivesContinuumLimit_unconditional",
       "description": "Proved 11 pure-kernel L2 Wilson transfer self-adjointness, two-step norm identity (Re <f, T^2 f> = ||T f||^2), monotone decay (Re <f, T^2 f> <= Re <f, T f> <= ||f||^2), and OS reflection-positivity log-convexity / Rayleigh-quotient Cauchy-Schwarz bound ((Re <f, T f>)^2 <= ||f||^2 Re <f, T^2 f>) in W"
+    },
+    {
+      "type": "strategy",
+      "context": "session_963",
+      "description": "session 963: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Wightman_massGap_implies_OS_massGap",
+      "description": "decomposition:schwartz-os-reflection-positivity-pairing || Building the reflection-positivity inner product on positive-time test functions, testing Heartbeat 748's multi-step transfer log-convexity hypothesis, and proving triangle inequalities for grid boundary symmetric differences (plg 95/100)"
+    },
+    {
+      "type": "discovery",
+      "context": "Wightman_massGap_implies_OS_massGap",
+      "description": "Proved 27 pure-kernel OS reflection-positivity bilinear pairing declarations on positiveTimeSubmodule in SchwartzTestFunctions.lean (fc8368025): reflectionPairing, positiveTimeReflectionPairing, IsOSReflectionPositive.cauchy_schwarz, osNullSubmodule, OSPreHilbert quotient, and non-zero witness refle"
+    },
+    {
+      "type": "discovery",
+      "context": "Proved 13 multi-step L\u00b2 transfer operator H\u00f6lder and consecutive 3-step OS log-convexity theorems in WilsonTransferL2Squ",
+      "description": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean || WilsonTransferL2SquareRoot.lean (plg 97/100)"
+    },
+    {
+      "type": "discovery",
+      "context": "Proved 12 open-grid symmetric-difference boundary pseudometric, zero-distance rigidity (A = B \u2228 A = B\u1d9c), and pure-state",
+      "description": "PhysProof/Targets/GridIsoperimetry.lean || GridIsoperimetry.lean (plg 97/100)"
     }
   ],
   "effectiveness": [
@@ -50323,10 +50389,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5532,
+    "journal_insights": 5535,
     "successful_attempts": 332,
     "failed_attempts": 264,
-    "activity_events": 32,
+    "activity_events": 37,
     "effectiveness_scored": 364
   },
   "by_module": {
