@@ -1,0 +1,20 @@
+{
+  "method": "cp -a --reflink=auto under donor .lake-build.lock",
+  "donor": "/home/mischa/.codex/worktrees/metrology-finite-sample/PhysProof/.lake",
+  "private": "/home/mischa/.codex/worktrees/metrology-confidence/PhysProof/.lake",
+  "samples": [
+    {
+      "path": "packages/mathlib/Mathlib/Analysis/SpecialFunctions/Trigonometric/Inverse.lean",
+      "donor_inode": 159374130,
+      "private_inode": 160448062,
+      "private_links": 1
+    },
+    {
+      "path": "build/lib/lean/PhysProof/Physics/Quantum/FiniteMetrologyEstimator.olean",
+      "donor_inode": 159916926,
+      "private_inode": 160566642,
+      "private_links": 1
+    }
+  ],
+  "limitation": "inode samples, not full inode census"
+}
