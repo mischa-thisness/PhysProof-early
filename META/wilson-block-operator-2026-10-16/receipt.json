@@ -1,0 +1,80 @@
+{
+  "task": "wilson-block-operator-2026-10-16",
+  "author": "Codex GPT-6 worker",
+  "role": "worker",
+  "session_id": null,
+  "investigation_id": "wilson-block-operator-2026-10-16",
+  "branch": "codex/wilson-block-operator-2026-10-16",
+  "worktree": "/home/mischa/.codex/worktrees/wilson-block-operator/PhysProof",
+  "base": "09ba3f42d462c26f9fa892b0b7081db919c942f0",
+  "source_commit": "8b4d47c89edeb44542027b5aaee63f9cb17f7698",
+  "source_commit_signature": "G",
+  "source_commit_note": "The final submission commit additionally contains evidence only; registry pins that head.",
+  "source": {
+    "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockOperator.lean",
+    "sha256": "9eaac3be5ffff458d31476d28405e82cd3131d805ff006462a71eb18d1a1116e",
+    "blob": "aa52a7552afa5aa074d072d56fd64a8e6476db03"
+  },
+  "owned_paths": [
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockOperator.lean",
+    "META/wilson-block-operator-2026-10-16"
+  ],
+  "pinned_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "actual_toolchain": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "private_cache": {
+    "root": "/home/mischa/.codex/worktrees/wilson-block-operator/PhysProof/.lake",
+    "symlink": false,
+    "seed": "private CoW copy via scripts/setup-worktree.sh; no shared writable cache"
+  },
+  "validation_command": "PHYSPROOF_AGENT='Codex Wilson block operator worker' PHYSPROOF_INVESTIGATION_ID=wilson-block-operator-2026-10-16 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LAKE_QUIET=1 LAKE_BUILD_LOG=META/wilson-block-operator-2026-10-16/build-03.log bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonBlockOperator",
+  "validation": [
+    {
+      "log": "build-01.log",
+      "exit_code": 1,
+      "result": "Initial local elaboration failure; full diagnostics retained. Intermediate source hash was not captured."
+    },
+    {
+      "log": "build-02.log",
+      "exit_code": 0,
+      "result": "All proofs pass; local long-line warnings only."
+    },
+    {
+      "log": "build-03.log",
+      "exit_code": 0,
+      "result": "Final source passes, 3478 jobs; no warnings from new module. Inherited warnings retained.",
+      "source_sha256": "9eaac3be5ffff458d31476d28405e82cd3131d805ff006462a71eb18d1a1116e"
+    }
+  ],
+  "standard_axioms_only": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_evidence": "32 assert_pure_kernel commands (all new theorems), four assert_no_sorry checks, five printed headline axiom closures, and two concrete examples in source; checked by build-03.",
+  "scientific_scope": "Real L2 of actual finite wilsonGibbs for every real beta. Orthogonal projection properties, normalized bounded heat-bath agreement, expectation preservation, norm exactly one. Explicit proper block on actual 4x4 SU(2) torus fixes nonzero mean-zero L2 state at every real beta, hence no uniform strict mean-zero contraction for that block.",
+  "limits": [
+    "No full aggregate build: integrator responsibility.",
+    "No independent kernel replay or hosted CI claimed.",
+    "No mixing, spectral gap, strict contraction of multiblock dynamics, or continuum result.",
+    "No canonical root import or state-store updates; integrator handles aggregate import.",
+    "Normal source commit hook warned about global sorry catalogue drift and restored the original file; no canonical store changed."
+  ],
+  "dependencies": [
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockL2",
+    "Mathlib.Analysis.InnerProductSpace.Positive"
+  ],
+  "timestamp_utc": "2026-10-17T03:41:55.901305+00:00",
+  "files": {
+    "build-01.log": "a11f19f4fe2d57f59cea7532ca4396d14b8e8e080afa436b3153270b29fad8ea",
+    "build-01.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "build-01.log.target": "f89f8a8b15e6826faf708e0b2de0de526b616c05fc3f949cd31877da74e0580a",
+    "build-02.log": "50a21e027c47b299275670220ae60092703fc938ce682bf5653e65385986c571",
+    "build-02.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "build-02.log.target": "f89f8a8b15e6826faf708e0b2de0de526b616c05fc3f949cd31877da74e0580a",
+    "build-03.log": "1d7a237668f5fc83a7aa1729274316b70969e142393103ac94390f6ea63b2fb6",
+    "build-03.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "build-03.log.target": "f89f8a8b15e6826faf708e0b2de0de526b616c05fc3f949cd31877da74e0580a",
+    "source-commit.log": "ccb4bdc18790dfa4894c868baec867e65e8ecaa5e1495890f0feb37b1ce53d92"
+  }
+}
