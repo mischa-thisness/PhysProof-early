@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-10-17T18:25:34.445982+00:00",
+  "task": "theophyseval-gpt6-lean-2026-10-17",
+  "event": "Existing claim became stale during the extended verification/readiness period.",
+  "sequence": [
+    "A pre-submission ownership check reported that the owner must renew.",
+    "The same orchestration cell continued to the evidence commit despite the check returning a nonzero command status; commit 34ad16ed3 completed.",
+    "The existing owner renewed the same task/token for two hours and the ownership check then passed before push or registry resubmission."
+  ],
+  "scope": "Only the existing owned Lean module and META directory were written. No ownership transfer, claim takeover, foreign checkout edit or main integration occurred.",
+  "correction": "Dependent mutations must be gated on the preceding command return code, not merely sequential tool completion. Renew the existing claim before additional work when stale.",
+  "source_proofs_and_validation_effect": "None. No theorem or build input changed during this administrative correction."
+}
