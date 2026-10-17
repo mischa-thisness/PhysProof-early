@@ -79,8 +79,8 @@ Spin(10) is the most elegant grand unified theory because one generation of ferm
 under SU(5), with the singlet being the right-handed neutrino that Spin(10) requires
 to exist. Both SU(5) and Pati-Salam embed as subgroups, and the Baez-Huerta
 commutative diagram shows that all embedding paths (SM -> SU(5) -> Spin(10) and
-SM -> PS -> Spin(10)) yield the same result. In this library the two inclusion
-axioms are, since s919, registered degenerate: they are bare homomorphisms that
+SM -> PS -> Spin(10)) yield the same result. In this library the 7 axioms include
+both inclusion homomorphisms, which are, since s919, registered degenerate: they are bare homomorphisms that
 the trivial hom inhabits, so the embeddings are not yet stated. As a compact simple Lie group, Spin(10)
 satisfies CompactSimpleLieGroup and the Yang-Mills mass gap theorem applies directly.
 This file axiomatizes Spin(10), defines the spinor representation, and states the

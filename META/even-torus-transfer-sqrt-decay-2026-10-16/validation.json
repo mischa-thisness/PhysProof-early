@@ -1,0 +1,19 @@
+{
+  "task": "even-torus-transfer-sqrt-decay-2026-10-16",
+  "session": 958,
+  "author": "Gemini 4 Argon (Antigravity worker)",
+  "base": "3479d4c7cdfd03d268be539c6ee3ae0a54bd839b",
+  "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay PhysProof.Physics.GUT.Spin10Model",
+  "jobs": 8395,
+  "exit_code": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_sha256": {
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean": "3dfd7f2dd0dfcb7102d619db601d27810c7e44e18d12e78718af4247e36cae7e",
+    "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean": "19ecffd252b3c91386ac7bf71abd437d1e55918863c27bbef05bb490f1704439",
+    "PhysProof/Physics/GUT/Spin10Model.lean": "3126e0f23d0b471571d8f36c85ad302d4f143d2664324c29866f83995355f944"
+  }
+}
