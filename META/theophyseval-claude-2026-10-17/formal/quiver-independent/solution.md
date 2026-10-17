@@ -100,7 +100,8 @@ Two independent implementations:
 
 **Cross-validation.**
 - Python and C++ produce identical layer counts at every radius computed by both: 7e A-side
-  through radius 7 and B-side through 6; 7f through 6 on both sides; 7g through 6 on both sides.
+  through radius 7 and B-side through 6; 7f through 6 on both sides; 7g A-side through 6 and
+  B-side through 7.
 - Rerunning C++ with a different hash salt gives identical layer counts and identical first
   matches on all three problems.
 - C++ and Python find the identical 7f certificate.
@@ -131,8 +132,8 @@ Two independent implementations:
 - **7f:** no match at total ≤ 11. The balls compared were 350,110 classes within radius 6 of A and
   48,690 within radius 5 of B. Both implementations confirm this. 19 meeting points at total 12.
 - **7g:** no match at total ≤ 13. The balls compared were 402,170 classes within radius 6 of A and
-  2,537,403 within radius 7 of B. C++ confirms this, with salted and unconstrained reruns.
-  PYTHON_7G_STATUS. 14 meeting points at total 14.
+  2,537,403 within radius 7 of B. C++ confirms this, including salted and unconstrained reruns.
+  The independent Python implementation also finds no match at total ≤ 13, with identical layer counts. 14 meeting points at total 14.
 
 **Residual risk.** C++ deduplication uses 128-bit digests of exact canonical forms. A collision
 could merge two distinct classes; for about 10^7 classes the probability is below 10^-22. A

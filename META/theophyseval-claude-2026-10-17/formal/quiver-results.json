@@ -61,8 +61,57 @@
   },
   "two_cycles_A": [],
   "two_cycles_B": [],
-  "dual": null,
-  "note": "not found within searched bounds"
+  "dual": true,
+  "note": "not found by quiver_search.py within bound 12 (consistent with d = 14)",
+  "distance": 14,
+  "sequence_0based": [
+   9,
+   8,
+   6,
+   4,
+   5,
+   10,
+   9,
+   8,
+   7,
+   9,
+   6,
+   9,
+   10,
+   6
+  ],
+  "sequence_1based": [
+   10,
+   9,
+   7,
+   5,
+   6,
+   11,
+   10,
+   9,
+   8,
+   10,
+   7,
+   10,
+   11,
+   7
+  ],
+  "perm_A_node_to_B_node_0based": [
+   9,
+   10,
+   11,
+   12,
+   0,
+   5,
+   2,
+   1,
+   4,
+   3,
+   6,
+   7,
+   8
+  ],
+  "source": "f-quiver agent (independent C++/Python meet-in-the-middle); my IDA* reached only bound 12"
  },
  "7f": {
   "lower_bound_multiset": 5,
@@ -183,7 +232,41 @@
    1
   ],
   "distance_equals_lower_bound": false,
-  "recheck_ok": true
+  "recheck_ok": true,
+  "independent_confirmation": {
+   "source": "f-quiver agent",
+   "sequence_0based": [
+    9,
+    6,
+    5,
+    4,
+    6,
+    5,
+    2,
+    12,
+    13,
+    0,
+    1,
+    10
+   ],
+   "perm": [
+    5,
+    4,
+    7,
+    6,
+    9,
+    11,
+    8,
+    10,
+    13,
+    12,
+    1,
+    0,
+    3,
+    2
+   ],
+   "distance": 12
+  }
  },
  "7g": {
   "lower_bound_multiset": 4,
@@ -247,7 +330,55 @@
   },
   "two_cycles_A": [],
   "two_cycles_B": [],
-  "dual": null,
-  "note": "not found within searched bounds"
+  "dual": true,
+  "note": "not found by quiver_search.py within bound 12 (consistent with d = 14)",
+  "distance": 14,
+  "sequence_0based": [
+   7,
+   8,
+   4,
+   8,
+   7,
+   5,
+   2,
+   10,
+   6,
+   4,
+   5,
+   7,
+   11,
+   5
+  ],
+  "sequence_1based": [
+   8,
+   9,
+   5,
+   9,
+   8,
+   6,
+   3,
+   11,
+   7,
+   5,
+   6,
+   8,
+   12,
+   6
+  ],
+  "perm_A_node_to_B_node_0based": [
+   11,
+   10,
+   1,
+   0,
+   3,
+   2,
+   5,
+   7,
+   8,
+   6,
+   9,
+   4
+  ],
+  "source": "f-quiver agent (independent C++/Python meet-in-the-middle); my IDA* reached only bound 12"
  }
 }

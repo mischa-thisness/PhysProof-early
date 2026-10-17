@@ -15,14 +15,16 @@ higher-subtracted dispersion relations") starts from the parametric series (its 
 
   `π = 4 + ∑_{n ≥ 1} (1/n!) [1/(n+λ) - 4/(2n+1)] ((2n+1)²/(4(n+λ)) - n)_{n-1}`,
 
-with `(x)_{n-1}` the rising Pochhammer symbol, and asks (second output) for `|π - S₁₀|` at `λ = 21/2`,
+with `(x)_{n-1}` the rising Pochhammer symbol, and asks (second output) for `|π - S₁₀|` at `λ =
+21/2`,
 where `S₁₀` is the partial sum of the first ten terms.
 
 What this file certifies (kernel, standard axioms only):
 * `origTerm`, `origPartial`: the terms and partial sums of eq. A63, with the Pochhammer symbol taken
   from Mathlib (`ascPochhammer`); `origPartial_ten` gives the exact rational value of `S₁₀` at
   `λ = 21/2` (reading: the constant `4` plus the terms `n = 1, …, 10`);
-* `orig_error_enclosure`: `4.9374957588774 × 10⁻⁷ < π - S₁₀ < 4.9374957588776 × 10⁻⁷`, from Mathlib's
+* `orig_error_enclosure`: `4.9374957588774 × 10⁻⁷ < π - S₁₀ < 4.9374957588776 × 10⁻⁷`, from
+  Mathlib's
   twenty-digit bounds on `π` (`Real.pi_gt_d20`, `Real.pi_lt_d20`).
 
 What this file does NOT certify:

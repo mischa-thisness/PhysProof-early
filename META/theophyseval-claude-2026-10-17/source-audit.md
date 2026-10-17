@@ -29,8 +29,8 @@ tables are internally consistent (52 of 53 scripted checks). The substantive fin
 sources are used: the introduction states AI "solved" results that the sources themselves hedge, two
 benchmark comparisons are looser than the text says, problem §6d's Monkhorst–Pack wording is
 self-contradictory for an even mesh, and problem §11a's numerical instance uses values outside the
-domain the problem defines. The adversarial re-check of these findings is in
-`sources/adversarial-verification.md`.
+domain the problem defines. An independent adversarial pass (fresh downloads, then comparison) confirmed 10 of the 11 headline
+findings, softened one (§6d) and split one (the "solved" claims): `sources/adversarial-verification.md`.
 
 ## Layer 1 — arXiv identifiers (32/32 resolve)
 
@@ -49,11 +49,13 @@ Two record-level oddities, neither the paper's fault:
 
 All of [4], [5], [6], [11], [17], [18], [30], [32], [38], [39], [41]–[46], [49], [54], [55] resolve and match.
 Findings:
-1. **"Solved" claims stated as fact, hedged at the source.** [5] OpenAI's page claims Navier–Stokes is
-   resolved but its own card says a model "proposes a solution"; the 166-page PDF does not mention Lean
-   (the formal proof is linked separately). [6]'s Lean guide says it has not been refereed. [4]'s README
-   says results are at different stages of verification. [1] (AlphaEvolve) reports improved and
-   rediscovered constructions, not solved open problems.
+1. **"Solved" claims stated as established fact.** [5] is OpenAI's own unrefereed announcement ("This
+   resolves the Navier–Stokes Millennium Prize problem"); the paper repeats it as fact. (The adversarial
+   pass refuted our first framing that the paper ignored a hedge in the announcement: "proposes a
+   solution" appears only on OpenAI's index card and image alt text.) The 166-page PDF does not mention
+   Lean; the formal proof is linked separately. [6]'s Lean guide says it has "not yet been refereed by
+   human mathematicians", which the paper omits. [4] names no specific problem (unresolved). [1]
+   (AlphaEvolve) reports improved and rediscovered constructions, not solved open problems.
 2. [39] cites Harbor's concept DOI (now resolving to v0.24.0); the dataset card pins `harbor==0.22.0`
    (version DOI 10.5281/zenodo.22052497). No harness versions (Codex, Claude Code, Antigravity) are given.
 3. [11] is a commissioned post (the author was compensated) describing a run in the Claude Science
@@ -91,8 +93,10 @@ Findings:
 ## Layer 5 — sources inside the problems (9/9 resolve) — `sources/prompt-sources.jsonl`
 
 * **§6d Monkhorst–Pack.** "A zone-centred uniform 8×8×8 mesh with no offset, in the sense of Monkhorst
-  and Pack": the original Monkhorst–Pack points for an even mesh are offset (they exclude Γ). The
-  Γ-centred reading is the likely intent; the count of Fermi-level crossings depends on it.
+  and Pack" is inconsistent with the cited 1976 construction for an even mesh: its points
+  `(2r − q − 1)/(2q)` are ±1/16 … ±7/16 for q = 8, so neither Γ nor the (½,½,½) point the problem asks
+  about lies on that mesh. In Quantum ESPRESSO usage the phrase means the Γ-centred grid, and Part B makes
+  that intent clear; the count of Fermi-level crossings depends on the reading.
 * **§1d constants.** `m_e` is CODATA 2022 exactly; `k_e = 8.987 551 786 17e9` is `1/(4πε₀)` with the 2022
   `ε₀`, rounded to 12 digits. The derived `R₀, Ω, ν₀, a_u(0)` and "`k_e = 1500` in scaled units" are
   reproduced only with the unrounded `k_e`; mismatch ≈ 9e-14 relative, negligible for the 4-decimal answer.
@@ -111,8 +115,12 @@ the isolated track, which the prose never mentions (it names §9a and §7d).
 
 ## Layer 7 — problem statements (found while formalizing)
 
-* §11a's final instance sets `k = 3, k̃ = 2` although the problem defines `k, k̃ ∈ {−1, 0, +1}`
-  (to be confirmed against the rendered PDF by the adversarial pass).
+* **§11a: the paper and the benchmark disagree.** The paper's Appendix A (PDF page 46, confirmed on the
+  rendered page) prints the final instance as `k = 3, k̃ = 2`, outside the domain `{−1, 0, +1}` the problem
+  defines; the official Hugging Face prompt (`topological-near-horizons*/instruction.md`) says
+  `k = 1, k̃ = 1`. Only `k/L²` and `k̃/R²` enter, so the paper's version changes `L` and `R` by factors of
+  `√3` and `√2`: a reader reproducing from the paper gets a different answer. A systematic comparison of all
+  50 printed problems with the official prompts is in `sources/prompt-diff.md`.
 * §9b gives `c`-data and `α`-data that cannot come from one residue; the problem asks for them to be used
   separately, so this is a feature of the numerical modification, not an error.
 * §9a leaves the number of subtractions unspecified (the paper's footnote accepts N = 1 and N = 2) and
