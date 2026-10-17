@@ -1,0 +1,185 @@
+/- @dashboard
+id: antibunching_source_test
+label: Quantum-dot antibunching — classical intensity mixtures excluded
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: testable_prediction, hbt_coherence_test
+witness_level: intended
+domain: quantum_info
+desc: The Somaschi 2016 QD3 measurement g2(0) = 0.0028 ± 0.0012 is strictly below the classical intensity bound one. That bound is derived from a nonnegative weighted variance, for every finite intensity mixture of positive mean. The ideal Fock and Poisson references are imported derivations; the measured impurity stays an input.
+relevance: Converts a quantum-optics observation into exclusion of an explicit class of classical intensity models rather than merely comparing it to an arbitrary engineering tolerance.
+diffRationale: Exact rational data plus a weighted-variance identity and nonnegative squares. No microscopic quantum-dot model is claimed.
+ref: Somaschi et al., Nature Photonics 10, 340-345 (2016)
+url: https://doi.org/10.1038/nphoton.2016.23
+-/
+
+/- @experiment
+- name: somaschi2016_g2
+  display_name: "Resonantly excited QD3 photon antibunching (Somaschi 2016)"
+  lean_def: somaschi2016_g2
+  value: 0.0028
+  uncertainty: 0.0012
+  unit: "dimensionless (g2(0))"
+  theory_bound: "[0, 1)"
+  theory_bound_name: "Nonclassical witness window below the derived classical intensity floor"
+  pass: true
+  reference: "Somaschi et al., Nature Photonics 10, 340-345 (2016); arXiv:1510.06499, QD3 at 0.75 P_pi, Fig. 3"
+  doi: "10.1038/nphoton.2016.23"
+  year: 2016
+  lab: "C2N / CNRS / Paris-Saclay"
+  witness_level: intended
+  note: "Reported uncertainty, confidence convention not established here. This is g2(0), not the distinct HOM indistinguishability. [0,1) characterizes antibunching, not all quantum light; detector response and the semiclassical intensity-to-counting bridge remain applicability assumptions."
+-/
+
+/- NARRATIVE
+The classical g2 floor comes from a mathematical constraint: nonnegative
+variance forces the second intensity moment to be at least the squared mean.
+At positive mean their ratio is at least one. This file proves that fact for
+finite probability mixtures and proves that no such ratio lies in the
+Somaschi QD3 measurement's reported interval [0.0016, 0.0040]. The small
+positive measured impurity is not equated to the ideal Fock value zero.
+-/
+
+/- PLAIN
+A lamp that flickers has at least as much squared brightness on average as
+a perfectly steady lamp with the same mean brightness. That gives classical
+intensity models a floor. The recorded photon coincidences fall well below
+it, even across the whole reported error interval.
+confidence: 86
+breaks: A detector records photon coincidences, not brightness itself; relating those records to classical intensity moments is an experimental modeling assumption.
+-/
+
+/- REFERENCES
+PAPER: Somaschi et al., "Near-optimal single-photon sources in the solid state", Nature Photonics 10, 340-345 (2016)
+  url: https://arxiv.org/abs/1510.06499
+  doi: 10.1038/nphoton.2016.23
+  "QD3 under resonant excitation: g2(0) = 0.0028 ± 0.0012 at 0.75 P_pi."
+-/
+
+import PhysProof.Validation.QuantumInfo.HBTCoherenceTest
+import PhysProof.Util.AssertPureKernel
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.style.longLine false
+
+open scoped BigOperators
+
+namespace PhysProof
+
+/-- A finite classical random intensity with normalized probability weights.
+Positive mean prevents division by zero in the correlation ratio. -/
+structure FiniteIntensityModel (n : ℕ) where
+  weight : Fin n → ℝ
+  weight_nonneg : ∀ i, 0 ≤ weight i
+  weight_sum : ∑ i, weight i = 1
+  intensity : Fin n → ℝ
+  intensity_nonneg : ∀ i, 0 ≤ intensity i
+  mean_pos : 0 < ∑ i, weight i * intensity i
+
+/-- The normalized zero-delay second intensity moment. -/
+noncomputable def FiniteIntensityModel.g2 {n : ℕ} (m : FiniteIntensityModel n) : ℝ :=
+  (∑ i, m.weight i * m.intensity i ^ 2) / (∑ i, m.weight i * m.intensity i) ^ 2
+
+/-- Weighted nonnegative variance derives the classical intensity floor. -/
+theorem FiniteIntensityModel.one_le_g2 {n : ℕ} (m : FiniteIntensityModel n) :
+    1 ≤ m.g2 := by
+  let μ := ∑ i, m.weight i * m.intensity i
+  have hv : 0 ≤ ∑ i, m.weight i * (m.intensity i - μ) ^ 2 :=
+    Finset.sum_nonneg fun i _ => mul_nonneg (m.weight_nonneg i) (sq_nonneg _)
+  have heq : (∑ i, m.weight i * (m.intensity i - μ) ^ 2) =
+      (∑ i, m.weight i * m.intensity i ^ 2) - 2 * μ * μ + μ ^ 2 := by
+    calc
+      _ = ∑ i, (m.weight i * m.intensity i ^ 2 -
+          2 * μ * (m.weight i * m.intensity i) + m.weight i * μ ^ 2) := by
+        apply Finset.sum_congr rfl
+        intro i _
+        ring
+      _ = _ := by
+        rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+          ← Finset.sum_mul, m.weight_sum, one_mul]
+  rw [heq] at hv
+  have hden : 0 < μ ^ 2 := sq_pos_of_pos m.mean_pos
+  change 1 ≤ (∑ i, m.weight i * m.intensity i ^ 2) / μ ^ 2
+  apply (le_div_iff₀ hden).mpr
+  nlinarith
+
+/-- A steady, unit-intensity source inhabits the classical model and attains one. -/
+def steadyIntensity : FiniteIntensityModel 1 where
+  weight := fun _ => 1
+  weight_nonneg := by intros; norm_num
+  weight_sum := by simp
+  intensity := fun _ => 1
+  intensity_nonneg := by intros; norm_num
+  mean_pos := by simp
+
+example : steadyIntensity.g2 = 1 := by norm_num [FiniteIntensityModel.g2, steadyIntensity]
+
+/-- QD3 at 0.75 P_pi; the printed ± width is retained without assigning a CI. -/
+def somaschi2016_g2 : Measurement where
+  experimentName := "Somaschi 2016 QD3 zero-delay photon correlation"
+  source := "Somaschi et al., Nature Photonics 10, 340 (2016), Fig. 3"
+  doi := "10.1038/nphoton.2016.23"
+  year := 2016
+  value := 28 / 10000
+  uncertainty := 12 / 10000
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+inductive Somaschi2016AntibunchingTest : Type
+
+noncomputable instance : TestablePrediction Somaschi2016AntibunchingTest where
+  theoreticalBound := Set.Ico 0 1
+  measurement := somaschi2016_g2
+
+/-- The whole reported interval has nonnegative g2 strictly below one. -/
+theorem somaschi2016AntibunchingTest_consistent :
+    TestablePrediction.isConsistent (alpha := Somaschi2016AntibunchingTest) := by
+  change somaschi2016_g2.interval ⊆ Set.Ico 0 1
+  intro v hv
+  norm_num [Measurement.interval, somaschi2016_g2] at hv
+  constructor <;> linarith [hv.1, hv.2]
+
+/-- Every finite classical intensity model misses every point of the recorded band. -/
+theorem somaschi2016_excludes_classical_intensity :
+    ∀ n (m : FiniteIntensityModel n), m.g2 ∉ somaschi2016_g2.interval := by
+  intro n m hmem
+  exact (not_lt_of_ge m.one_le_g2) ((somaschi2016AntibunchingTest_consistent hmem).2)
+
+theorem somaschi2016_refutes_classical_band :
+    ¬ somaschi2016_g2.consistentWith (Set.Ici 1) := by
+  intro h
+  have hh := h somaschi2016_g2.value_mem_interval
+  norm_num [somaschi2016_g2] at hh
+
+/-- Both reference levels are derived in-house; measured g2 is not set to zero. -/
+theorem somaschi2016_window_matches_derived :
+    g2ofDist (fun n => if n = 1 then (1 : ℝ) else 0) = 0 ∧
+    (∀ n (m : FiniteIntensityModel n), 1 ≤ m.g2) ∧
+    somaschi2016_g2.consistentWith (Set.Ico 0 1) :=
+  ⟨g2_fock_one_eq_zero, fun _ m => m.one_le_g2, somaschi2016AntibunchingTest_consistent⟩
+
+/-- Scope exported to the unified theorem: derived floor, band, and exclusion. -/
+def AntibunchingSourceCertificate : Prop :=
+  (∀ n (m : FiniteIntensityModel n), 1 ≤ m.g2) ∧
+  somaschi2016_g2.consistentWith (Set.Ico 0 1) ∧
+  ∀ n (m : FiniteIntensityModel n), m.g2 ∉ somaschi2016_g2.interval
+
+theorem antibunching_source_certificate : AntibunchingSourceCertificate :=
+  ⟨fun _ m => m.one_le_g2, somaschi2016AntibunchingTest_consistent,
+    somaschi2016_excludes_classical_intensity⟩
+
+#check FiniteIntensityModel.one_le_g2
+#check somaschi2016_window_matches_derived
+#check antibunching_source_certificate
+
+example : steadyIntensity.g2 ∉ somaschi2016_g2.interval :=
+  somaschi2016_excludes_classical_intensity 1 _
+
+assert_no_sorry antibunching_source_certificate
+assert_pure_kernel antibunching_source_certificate
+assert_pure_kernel somaschi2016_window_matches_derived
+assert_pure_kernel somaschi2016_refutes_classical_band
+
+end PhysProof
