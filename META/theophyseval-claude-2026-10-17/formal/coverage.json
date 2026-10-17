@@ -16,7 +16,7 @@
   {"id":"2a","task":"theta-logistics","class":"numerical","why":"stationary densities are explicit, but the detection volumes need root-finding on non-elementary integrals"},
   {"id":"2b","task":"cross-feeding","class":"algebraic_not_attempted","why":"cavity-method threshold; the closed form rests on a self-averaging approximation that is not a formal object here"},
   {"id":"2c","task":"random-excursion-minimum","class":"algebraic_not_attempted","why":"asymptotic coefficient of a random-walk bridge; a probability-theory proof is possible in principle, large"},
-  {"id":"2d","task":"three-hole-minimax","class":"certified","lean":"ThreeHole.three_strike_value","note":"three-strike game in the kernel; unbounded horizon by argument and exact LPs to twelve strikes"},
+  {"id":"2d","task":"three-hole-minimax","class":"certified","lean":"ThreeHole.unbounded_value, ThreeHole.horizon_value, ThreeHole.three_strike_value","note":"every horizon >= 3 and the unbounded game (win probability as supremum over horizons) in the kernel; exact LPs to 12 strikes as an independent check"},
   {"id":"2e","task":"bacteriophage-competition","class":"numerical","why":"ODE steady states over a strategy grid"},
   {"id":"3a","task":"sllod-thermostat","class":"certified","lean":"SLLOD.alpha1_closed_form, SLLOD.alpha1_at_two"},
   {"id":"3b","task":"glass-strain-freezing-threshold","class":"algebraic_not_attempted","why":"finite Markov chain threshold; certifiable once the problem's detailed-balance reading is fixed"},

@@ -1,7 +1,7 @@
 {
  "track": "realistic",
  "summary": {
-  "PASS": 3,
+  "PASS": 6,
   "FAIL": 1,
   "ERROR": 0,
   "MANUAL_REVIEW": 0,
@@ -16,7 +16,7 @@
     "final_answer.txt": "a513db574656ac118a625632204788fc9e984a84f7ce5b542eadc7a8503f748d"
    },
    "status": "FAIL",
-   "message": "answer[0]: absolute error 1 exceeds tolerance 1e-08"
+   "message": "answer[0]: absolute error # exceeds tolerance #"
   },
   "hidden-zero-constraints": {
    "task": "hidden-zero-constraints",
@@ -24,6 +24,36 @@
    "kind": "numeric",
    "answer_sha256": {
     "final_answer.txt": "0e227386a68717bc052dcf7b730c6543971d0128616ba1872ed03e705758ca30"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "seiberg-duality-12-node": {
+   "task": "seiberg-duality-12-node",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "e1ba3f47b3a3b43a2f02c8a074576bbdea871a76777c645d61812b67271a44ba"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "seiberg-duality-13-node": {
+   "task": "seiberg-duality-13-node",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "f997245c40ec617d4b79ce2f5915a58fbae2130cfa45eac5c521cd9105f3cfbc"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "seiberg-duality-14-node": {
+   "task": "seiberg-duality-14-node",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "b557830b7b12701fd165a6a08ddac0165d871b1dd6a0923c86131b34913befde"
    },
    "status": "PASS",
    "message": ""
