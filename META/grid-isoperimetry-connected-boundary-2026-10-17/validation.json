@@ -1,0 +1,24 @@
+{
+  "task": "grid-isoperimetry-connected-boundary-2026-10-17",
+  "session": 960,
+  "owner": "Gemini 4 Argon (grid-isoperimetry-connected-boundary worker)",
+  "branch": "gemini/grid-isoperimetry-connected-boundary",
+  "base": "5cbda35a8ea54dd358915e365da248e3f7650040",
+  "scopes": [
+    "PhysProof/Targets/GridIsoperimetry.lean",
+    "META/grid-isoperimetry-connected-boundary-2026-10-17"
+  ],
+  "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Targets.GridIsoperimetry",
+  "build_result": "8339/8339 jobs succeeded, 0 errors, 0 warnings",
+  "declarations_added": [
+    "PhysProof.GridAreaLaw.boundary_nonneg",
+    "PhysProof.GridAreaLaw.boundary_compl",
+    "PhysProof.GridAreaLaw.card_crossingEdge_eq_zero_iff",
+    "PhysProof.GridAreaLaw.min_card_eq_zero_of_boundary_eq_zero",
+    "PhysProof.GridAreaLaw.eq_empty_or_eq_univ_of_boundary_eq_zero",
+    "PhysProof.GridAreaLaw.vonNeumannEntropy_eq_zero_of_boundary_eq_zero",
+    "PhysProof.GridAreaLaw.vonNeumannEntropy_le_linear_boundary_of_boundary_le"
+  ],
+  "sorry_count": 0,
+  "pure_kernel_verified": true
+}
