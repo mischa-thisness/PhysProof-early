@@ -45,3 +45,13 @@ design and is reported as such.
 
 **Time limit.** The paper cut tasks at 8 hours (20 hours for the four-stage task); our agents were told
 the same limits.
+
+**What actually happened (added after the run).** All 47 tasks were run once each with the template
+prompt, the four §7e–§7g/§2d/§9a tasks with the formal-overlap wording already in the template (no
+reading of `PhysProof/Validation`). An account-level API rate limit stopped 18 runs mid-task; they were
+resumed with their context by one fixed message (`resumes.txt`). One run that had done no work was
+re-dispatched fresh. Answers were frozen in four commits (`freeze_agent_answers.py`, manifest with the
+SHA-256 of each agent's original bytes), the last at `f4b7b2442`, and only then graded
+(`grades-agent-isolated.json`); a post-freeze check found no frozen file changed afterwards. Rule
+compliance, including the harness weaknesses the run exposed (agents could list and stop host containers;
+the number of containers per run was unlimited), is in `compliance-notes.md`.
