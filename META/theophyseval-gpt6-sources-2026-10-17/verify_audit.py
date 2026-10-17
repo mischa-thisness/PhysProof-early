@@ -82,11 +82,39 @@ def main():
         for page in read(ROOT/'evidence/gap-E03-visual-review.json')['rendered_pages']:
             assert hashlib.sha256(pathlib.Path(page['private_path']).read_bytes()).hexdigest()==page['sha256']
             nrendered+=1
+    environment=read(ROOT/'environment-source-ledger.json')
+    assert hashlib.sha256((ROOT/'gapfill-ledger.json').read_bytes()).hexdigest()==environment['prior_overlay_sha256']
+    assert environment['baseline_ledger_sha256']==addendum['baseline_ledger_sha256']
+    assert len(environment['updates'])==8 and {r['source_id'] for r in environment['updates']}=={'38',*[f'E{n:02}' for n in range(1,8)]}
+    nenvraw=0;nenvtext=0
+    for row in environment['updates']:
+        assert row['prior_review']==reviews[row['source_id']]
+        assert not row['independent_result_replication'] and row['scope'] and row['assessment']
+        reviews[row['source_id']]=row['review']
+        if row['source_id']=='38':continue
+        evidence=row['new_primary_evidence'];receipt=read(ROOT/evidence['receipt'])
+        assert receipt['raw_sha256']==evidence['raw_fulltext_sha256']
+        assert receipt['release']==environment['release'] and receipt['extraction_exit_code']==0
+        assert environment['allowed_dataset_subdirectory'] in receipt['source_path']
+        assert environment['allowed_dataset_subdirectory'] in receipt['source_url']
+        assert receipt['word_count']>0 and receipt['pdf_pages']>0
+        if args.verify_cache:
+            raw=pathlib.Path(receipt['private_cache']).read_bytes()
+            assert len(raw)==receipt['bytes'] and hashlib.sha256(raw).hexdigest()==receipt['raw_sha256']
+            txt=pathlib.Path(receipt['text_path']).read_text(errors='replace').encode()
+            assert hashlib.sha256(txt).hexdigest()==receipt['text_sha256']
+            nenvraw+=1;nenvtext+=1
+    final_counts=dict(collections.Counter(reviews.values()))
+    assert final_counts==environment['updated_review_counts']
+    assert final_counts['scoped_primary_text']+final_counts['primary_text_via_web']==66
+    assert {sid for sid,review in reviews.items() if review in ('metadata_only','metadata_and_abstract')}==set(environment['remaining_body_gaps'])
+    assert final_counts['dataset_reference_subset']==1 and final_counts['partial_primary_preview']==1
     result={'status':'passed','source_count':70,'numbered':61,'appendix':9,
-            'baseline_review_counts':ledger['counts'],'updated_review_counts':updated_counts,
-            'scoped_primary_text_count':64,'partial_book_preview_count':1,'remaining_body_gaps':addendum['remaining_body_gaps'],
+            'baseline_review_counts':ledger['counts'],'gapfill_review_counts':updated_counts,'updated_review_counts':final_counts,
+            'scoped_primary_text_count':66,'partial_book_preview_count':1,'remaining_body_gaps':environment['remaining_body_gaps'],
+            'authenticated_reference_pdfs_checked':7,'authenticated_reference_raw_hashes_checked':nenvraw,'authenticated_reference_text_hashes_checked':nenvtext,
             'rendered_page_hashes_checked':nrendered,'retrieval_attempts_checked':nreceipts,
-            'raw_hashes_checked':nraw,'text_hashes_checked':ntext,
+            'raw_hashes_checked':nraw+nenvraw,'text_hashes_checked':ntext+nenvtext,
             'cache_checked':args.verify_cache,'table4_totals_match':True,
             'table4_columns_recomputed':10,
             'scope':'Source evidence consistency and public arithmetic; no scientific result replication or hidden-key regrading.'}
