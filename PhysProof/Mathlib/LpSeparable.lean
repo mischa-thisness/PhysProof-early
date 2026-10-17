@@ -10,7 +10,7 @@ phase: 1
 difficulty: easy
 blocks: fock, free_field
 blockedBy:
-desc: Upstream-candidate shim (claude-lp-separable-2026-10-16, free-field separability stage 1): Mathlib at our pin has no SeparableSpace instance for lp E p. Proves that lp E p is separable (and second countable) whenever the index type is countable, every fibre E i is separable and 1 ≤ p < ∞. One theorem, one instance, one self-test on ℓ²(ℕ, ℂ).
+desc: Upstream-candidate shim (claude-lp-separable-2026-10-16, free-field separability stage 1): Mathlib at our pin has no SeparableSpace instance for lp E p. Proves that lp E p is separable (and second countable) whenever the index type is countable, every fibre E i is separable and 1 ≤ p < ∞. Two theorems (separable, second countable), two instance forms under [Fact (p ≠ ∞)], four build-time self-tests (ℓ²(ℕ, ℂ) three ways and a dependent family).
 relevance: The bosonic Fock space F₊(h) = lp (BosonNParticleSpace h) 2 is an lp over ℕ; its separability (needed to retire freeScalarField_separable_axiom) reduces through this theorem to separability of each n-particle sector. The theorem is generic in p with hp : p ≠ ∞ so FockSpace.lean can consume it unchanged.
 ref: Reed & Simon Vol. I, Thm II.7 (ℓ² is separable); Mathlib lp.hasSum_single
 url: https://en.wikipedia.org/wiki/Sequence_space
@@ -61,10 +61,13 @@ currently carried by `freeScalarField_separable_axiom`) reduces through this
 file to separability of each `n`-particle sector. The statement is kept
 generic in `p` so `FockSpace.lean` can consume it unchanged (stage 2).
 ## Where it breaks
-Nothing here is admitted: zero sorrys, zero axioms, every theorem pinned
-`assert_pure_kernel`. What is NOT claimed: separability of any particular
-Fock sector (that is stage 2), anything about `p = ∞`, and anything about an
-uncountable index type (`lp (fun _ : ℝ => ℂ) 2` is not separable).
+Nothing here is admitted: zero sorrys, no project axioms (`#print axioms`
+shows only `propext`, `Classical.choice`, `Quot.sound`), both theorems pinned
+`assert_no_sorry` and `assert_pure_kernel`; the two instance forms are one-line
+wrappers of those theorems and carry no pins of their own. What is NOT
+claimed: separability of any particular Fock sector (that is stage 2),
+anything about `p = ∞`, and anything about an uncountable index type
+(`lp (fun _ : ℝ => ℂ) 2` is not separable).
 Provenance: claude-lp-separable-2026-10-16, free-field separability stage 1. -/
 
 set_option autoImplicit false

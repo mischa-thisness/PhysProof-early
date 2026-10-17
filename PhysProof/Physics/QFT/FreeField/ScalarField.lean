@@ -785,6 +785,10 @@ theorem OneParticleSpace.secondCountableTopology (m : ℝ) (hm : 0 < m) :
   haveI : Fact ((2 : ENNReal) ≠ ⊤) := ⟨ENNReal.ofNat_ne_top⟩
   exact MeasureTheory.Lp.SecondCountableTopology
 
+/-- Instance form of `OneParticleSpace.secondCountableTopology`: instance search
+finds second countability of the one-particle space `L²(ℝ³, dΩ_m)` directly on
+the type synonym, so a downstream file (stage 2, the Fock space over it) needs
+no `unfold`. -/
 noncomputable instance (m : ℝ) (hm : 0 < m) :
     SecondCountableTopology (OneParticleSpace m hm) :=
   OneParticleSpace.secondCountableTopology m hm
@@ -797,6 +801,10 @@ theorem OneParticleSpace.separableSpace (m : ℝ) (hm : 0 < m) :
     TopologicalSpace.SeparableSpace (OneParticleSpace m hm) :=
   TopologicalSpace.SecondCountableTopology.to_separableSpace
 
+/-- Instance form of `OneParticleSpace.separableSpace`: the one-particle Hilbert
+space is separable by instance search. Stage 2 feeds this into
+`lp.separableSpace_of_countable` (`PhysProof.Mathlib.LpSeparable`) to reach the
+Fock space; `freeScalarField_separable_axiom` is not retired here. -/
 noncomputable instance (m : ℝ) (hm : 0 < m) :
     TopologicalSpace.SeparableSpace (OneParticleSpace m hm) :=
   OneParticleSpace.separableSpace m hm
