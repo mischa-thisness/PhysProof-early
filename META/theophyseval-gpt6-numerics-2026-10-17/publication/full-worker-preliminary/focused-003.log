@@ -1,0 +1,18 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /From Physics Benchmark Answers to Lean Certificates/. Input:
+
+'From Physics Benchmark Answersto Lean Certificates'
+
+    at file:///home/mischa/.codex/worktrees/theophyseval-gpt6-numerics/PhysProof/META/theophyseval-gpt6-numerics-2026-10-17/publication/worker_browser_check.mjs:75:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'From Physics Benchmark Answersto Lean Certificates',
+  expected: /From Physics Benchmark Answers to Lean Certificates/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v26.11.1
