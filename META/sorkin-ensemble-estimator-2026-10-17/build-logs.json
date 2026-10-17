@@ -1,0 +1,92 @@
+[
+  {
+    "path": "META/sorkin-ensemble-estimator-2026-10-17/build-01.log.gz",
+    "sha256": "c4e11037e69baff4c2c0673ea7c591f865813f4e2dcba6cc968eb7e5d648454d",
+    "raw_sha256": "642f703a0f3a470bb322c567b5fb231a7130c08e6e4210b7367dce9f279ec368",
+    "raw_bytes": 7833,
+    "exit_code": 1,
+    "target": "PhysProof.Physics.Quantum.SorkinEnsembleEstimator",
+    "tail": [
+      "error: PhysProof/Physics/Quantum/SorkinEnsembleEstimator.lean:230:0: assert_pure_kernel failed: 'PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble.constant_scale' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: PhysProof/Physics/Quantum/SorkinEnsembleEstimator.lean:231:0: assert_pure_kernel failed: 'PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble.affine_ideal_null' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: PhysProof/Physics/Quantum/SorkinEnsembleEstimator.lean:232:0: assert_pure_kernel failed: 'PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble.calibrated_residual_bound' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: PhysProof/Physics/Quantum/SorkinEnsembleEstimator.lean:233:0: assert_pure_kernel failed: 'PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble.calibrated_ratio_bound' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: Lean exited with code 1",
+      "Some required targets logged failures:",
+      "- PhysProof.Physics.Quantum.SorkinEnsembleEstimator",
+      "error: build failed"
+    ]
+  },
+  {
+    "path": "META/sorkin-ensemble-estimator-2026-10-17/build-02.log.gz",
+    "sha256": "49387d067958bde114e15fd6b2e8cc8ff0c599a2fea244cf8d39fa0652efbed3",
+    "raw_sha256": "9a209b98dbc7c2bb169b5f913643aa56f4f6677422d9fb91386a2315feb66ebd",
+    "raw_bytes": 2646,
+    "exit_code": 0,
+    "target": "PhysProof.Physics.Quantum.SorkinEnsembleEstimator",
+    "tail": [
+      "  (hscale : 0 < e.scaleMean) : |e.ratioOfMeans| \u2264 8 * e.average eta / e.scaleMean",
+      "info: PhysProof/Physics/Quantum/SorkinEnsembleEstimator.lean:225:0: PhysProof.Quantum.SorkinEnsembleEstimator.averaging_order_counterexample :",
+      "  twoCycles.residualMean = 0 \u2227",
+      "    twoCycles.scaleMean = 9 \u2227",
+      "      twoCycles.ratioOfMeans = 0 \u2227 twoCycles.meanOfRatios = 1 / 24 \u2227 twoCycles.scaleCovariance = -(3 / 8)",
+      "info: PhysProof/Physics/Quantum/SorkinEnsembleEstimator.lean:226:0: PhysProof.Quantum.SorkinEnsembleEstimator.finite_sample_ratio_bias :",
+      "  twoCycles.ratioOfMeans = 0 \u2227 \u2211 sample, 1 / 4 * (twoDrawBatch sample).ratioOfMeans = 1 / 48",
+      "Build completed successfully (3287 jobs)."
+    ]
+  },
+  {
+    "path": "META/sorkin-ensemble-estimator-2026-10-17/build-03.log.gz",
+    "sha256": "d3b55adf1fa97db3a4c9390b0dcbaecb1de813fe0f0b2171f7f3f0e8632cb82d",
+    "raw_sha256": "ead755adf9975c5378ec74f63c68a79b53cc7d6359fd20888e0e44c98903b89b",
+    "raw_bytes": 182542,
+    "exit_code": 0,
+    "target": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
+    "tail": [
+      "  e.ratioOfMeans \u2208 sorkin_kappa_kauten2017.interval",
+      "warning: PhysProof/Validation/QuantumInfo/SorkinEnsembleBridge.lean:9:100: This line exceeds the 100 character limit, please shorten it!",
+      "",
+      "Note: This linter can be disabled with `set_option linter.style.longLine false`",
+      "warning: PhysProof/Validation/QuantumInfo/SorkinEnsembleBridge.lean:19:100: This line exceeds the 100 character limit, please shorten it!",
+      "",
+      "Note: This linter can be disabled with `set_option linter.style.longLine false`",
+      "Build completed successfully (8288 jobs)."
+    ]
+  },
+  {
+    "path": "META/sorkin-ensemble-estimator-2026-10-17/build-04.log.gz",
+    "sha256": "aaa17930a38fa8e45c508cc030650617af00d1d305f67a1b94de9fdec5cdd255",
+    "raw_sha256": "1ccd8c9d0d084bfceec0d1d83df6c7bee7d1a91d7dc9646b15fe4b0198ed534c",
+    "raw_bytes": 181847,
+    "exit_code": 0,
+    "target": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
+    "tail": [
+      "  (hscale : 0 < e.scaleMean) :",
+      "  e.ratioOfMeans \u2208 sorkin_kappa_kauten2017.interval \u2227 e.ratioOfMeans \u2208 sorkin_kappa_sinha2010.interval",
+      "info: PhysProof/Validation/QuantumInfo/SorkinEnsembleBridge.lean:73:0: PhysProof.sorkin_ensemble_calibrated_in_kauten_interval.{u_1} {\u03b9 : Type u_1} [Fintype \u03b9] (e : Ensemble \u03b9)",
+      "  (a b c : \u03b9 \u2192 \u2102) (g background eta : \u03b9 \u2192 \u211d)",
+      "  (herror : \u2200 (i : \u03b9), ErrorBounds ((ideal (a i) (b i) (c i)).affine (g i) (background i)) (e.cycle i) (eta i))",
+      "  (hscale : 0 < e.scaleMean) (hbudget : 8 * e.average eta / e.scaleMean \u2264 31 / 10 ^ 6) :",
+      "  e.ratioOfMeans \u2208 sorkin_kappa_kauten2017.interval",
+      "Build completed successfully (8288 jobs)."
+    ]
+  },
+  {
+    "path": "META/sorkin-ensemble-estimator-2026-10-17/build-full.log.gz",
+    "sha256": "5d21844c05c5b6f51d315cd10389467cc4bcc30bfb0571dc78f7ffc69c31f137",
+    "raw_sha256": "d8adf9325e13e9eb7313fd168b80e5bf92f9c1d703b87a6c0b8f094212b16401",
+    "raw_bytes": 3314729,
+    "exit_code": 0,
+    "target": "",
+    "tail": [
+      "warning: PhysProof.lean:1275:100: This line exceeds the 100 character limit, please shorten it!",
+      "",
+      "Note: This linter can be disabled with `set_option linter.style.longLine false`",
+      "info: PhysProof.lean:1377:0: -- Found 0 errors in 21886 declarations (plus 22267 automatically generated ones) in PhysProof with 6 linters",
+      "",
+      "",
+      "-- All linting checks passed!",
+      "Build completed successfully (9080 jobs)."
+    ]
+  }
+]

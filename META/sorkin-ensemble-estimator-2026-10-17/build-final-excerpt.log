@@ -1,0 +1,19 @@
+META/sorkin-ensemble-estimator-2026-10-17/build-04.log.gz
+  (hscale : 0 < e.scaleMean) :
+  e.ratioOfMeans ∈ sorkin_kappa_kauten2017.interval ∧ e.ratioOfMeans ∈ sorkin_kappa_sinha2010.interval
+info: PhysProof/Validation/QuantumInfo/SorkinEnsembleBridge.lean:73:0: PhysProof.sorkin_ensemble_calibrated_in_kauten_interval.{u_1} {ι : Type u_1} [Fintype ι] (e : Ensemble ι)
+  (a b c : ι → ℂ) (g background eta : ι → ℝ)
+  (herror : ∀ (i : ι), ErrorBounds ((ideal (a i) (b i) (c i)).affine (g i) (background i)) (e.cycle i) (eta i))
+  (hscale : 0 < e.scaleMean) (hbudget : 8 * e.average eta / e.scaleMean ≤ 31 / 10 ^ 6) :
+  e.ratioOfMeans ∈ sorkin_kappa_kauten2017.interval
+Build completed successfully (8288 jobs).
+
+META/sorkin-ensemble-estimator-2026-10-17/build-full.log.gz
+warning: PhysProof.lean:1275:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1377:0: -- Found 0 errors in 21886 declarations (plus 22267 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (9080 jobs).
