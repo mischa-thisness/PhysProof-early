@@ -1,0 +1,51 @@
+{
+  "audit": "qd-readout-audit-2154",
+  "created_utc": "2026-10-17T21:58:36.537956+00:00",
+  "worktree": "/home/mischa/.codex/worktrees/qd-repeated-witness/PhysProof",
+  "head": "6d0d674d53bcc5f07a83af736a1411d8d5c7c5f0",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean": "3924fa410062eb93abc82f306eb659925278cc36862a9f61dccafcd3e09d6b38",
+    "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean": "a91d8788cb45b2fdc519ad240ea1c229f0b1f1bde1445a036dce34805fb3bc0f",
+    "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean": "3b41110f50ffb13eefdf328659a58fffece82115a3906193e974a79bde5ee987",
+    "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean": "a9ff8d53cbbe7e170828eb76c2685bc32f179e7d17aaf19523fc332388d5d3c7",
+    "PhysProof/Physics/Quantum/PostselectedTeleportation.lean": "9de37430603f126bbc249293c1e2e20bb8677a391b2980c7998bb0c72ed38d54",
+    ".lake/packages/quantumInfo/QuantumInfo/Finite/POVM.lean": "f446608f60035bc76ac6aeaffab826345c86144024df108382ae42cfdd52a5ef",
+    ".lake/packages/quantumInfo/ClassicalInfo/Distribution.lean": "c629dbcb45aedfa7159be59391bd25027691787c3f4e6ebbbad5660528b5a8ff"
+  },
+  "primary_audit_receipt": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof25/qd-repeated-protocol-audit-2026-10-17/receipt.json",
+  "primary_audit_receipt_sha256": "89f7abb12a9887e9d1cc2e9490f0cabded34d54d77df5c2ce40da9fc872395b9",
+  "primary_caches": [
+    {
+      "path": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof37/ghz-primary-source-cache/chen-source-local/Quantum_Darwinism_main.tex",
+      "bytes": 26654,
+      "sha256": "07ee8979ca9b006ad058c547d3dd32ec49a2920fa8957102e0d55b45a629a608"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof37/ghz-primary-source-cache/bourennane-local.pdf",
+      "bytes": 281307,
+      "sha256": "a244d02711c6b2c06ccc42e4c1cd88d4feee65737fe1ae4d04a62e6389134852"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof37/ghz-primary-source-cache/bourennane-local.txt",
+      "bytes": 32365,
+      "sha256": "e3c15ff3b0f53d882da96399aa98e888b3e2550af46796c8a2fb7eaab43d1caf"
+    }
+  ],
+  "primary_hashes_reverified": true,
+  "report_sha256": "908ac5a856d22ef5770f19bb0ae36cea626dabc6eade2a967448e4262395d496",
+  "read_only_source_status": "",
+  "numerical_diagnostics": {
+    "precision": 50,
+    "c": "0.90450849718747371205114670859140952943007729495144",
+    "retention": "0.81501256249685160372552057064635448119276879250679",
+    "retained_acceptance": "0.99882834317890780767019277941044007928260938877635",
+    "forty_successes": "0.95418877485509107926828831490247726974393044376271",
+    "0_99_pow_40": "0.66897175856968051393833859880371221146543227691484"
+  },
+  "limitations": [
+    "Mathematical recommendations not compiled or proved in Lean by this audit.",
+    "No apparatus confusion/efficiency calibration inferred.",
+    "No fresh papers fetched; unchanged primary caches rehashed and prior audit reused.",
+    "No stopping-time or attempted-versus-retained-count equivalence proved."
+  ]
+}
