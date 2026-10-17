@@ -148,3 +148,33 @@ private grader. Private fixture directories are removed after each case.
 The safe report contains source/specification hashes, identity mapping,
 summarized semantics, scalar outcomes and uncertainty, without source bodies,
 reference values, solver text, credentials or absolute private paths.
+
+## Portable-verifier follow-up
+
+The initial 17-check receipt above is retained unchanged in
+`postfreeze-grading-validation.json`. Independent review then found that its
+portable checker accepted four altered reports: a changed independent-control
+outcome, an inflated automatic-pass subtotal, swapped pass/fail classifications
+with unchanged raw rewards, and a substituted instruction digest. These were
+checker coverage defects; the peer's independent join of all 100 reported rows
+to the frozen identity map and raw export found no actual report discrepancy.
+That review is preserved in the benchmark worker's fixed commit
+`b96020bdf582d9f854d2914a7a776da01ce4f520`.
+
+The strengthened checker has **34 portable checks**, including **21 mutation
+controls**. It verifies each automatic classification and collector score
+against its raw reward, enforces the manual zero-sentinel constraints,
+recomputes every published subtotal from the rows, and checks all 17 named
+independent-control outcomes. Its task aggregate is recomputed by averaging
+the present stage rewards within each of the 47 tasks, then averaging tasks;
+this calculation applies to this frozen run, in which no result is missing.
+
+Identity fields and source digests are additionally bound to a fixed hash of
+the reviewed public identity projection. This detects receipt changes without
+requiring private files; it does not independently recompute the private
+source digests. The new receipt is
+`postfreeze-grading-validation-followup.json`. The original audited report
+remains byte-identical, with SHA-256
+`6f5728aeaa3a5a9448c13865588752dbfd89da65cc7b991a02c00bc10ed339a3`.
+No official submission was rerun or changed, no new grading fixture was run,
+and no clean-score status was promoted by this follow-up.
