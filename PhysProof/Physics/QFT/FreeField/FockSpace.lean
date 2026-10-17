@@ -198,6 +198,7 @@ import PhysProof.Mathlib.PermanentPosSemidef
 import PhysProof.Mathlib.IteratedTensor
 import PhysProof.Mathlib.HilbertTensorProduct
 import PhysProof.Mathlib.SymMapDescent
+import PhysProof.Mathlib.LpSeparable
 import PhysProof.Axioms.MathLibDebt
 import PhysProof.Util.AssertPureKernel
 
@@ -3045,6 +3046,213 @@ private lemma bosonSectorInner_tprod_tprod (n : ℕ) (g k : Fin n → h) :
   cases n with
   | zero => exact bosonSectorInner_tprod_tprod_zero h g k
   | succ m => exact bosonSectorInner_tprod_tprod_succ h m g k
+
+/-! ### Separability of the bosonic sectors and of the Fock space
+(claude-lp-separable-stage2-2026-10-16, free-field separability stage 2)
+
+Chain: the pure symmetric tensors `tprod g` are bounded by `n! * ∏ ‖g i‖` in
+the sector norm (`norm_tprodAlg_le`, from the Gram-permanent bound
+`bosonGramPerm_abs_le`), so `tprod` is a continuous multilinear map
+(`continuous_tprodAlg`); the range of a continuous map out of a separable
+space is separable, the `ℂ`-span of a separable set is separable, and the span
+of the pure tensors is everything (`SymmetricPower.span_tprod_eq_top`), so the
+algebraic sector `BosonNParticleSpaceAlg h n` is separable
+(`BosonNParticleSpaceAlg.separableSpace`); its completion
+`BosonNParticleSpace h n` is separable (`BosonNParticleSpace.instSeparableSpace`,
+through `UniformSpace.Completion.separableSpace_completion`); and the `l²`
+direct sum over `ℕ` of separable sectors is separable
+(`BoseFockSpace.instSeparableSpace`, through the stage-1 theorem
+`PhysProof.lp.separableSpace_of_countable`).
+
+Binder note (honesty): every declaration in this block carries
+`[CompleteSpace h]`. It is inherited from the `variable` line of
+`namespace BoseFockSpace`, through the private pure-tensor inner-product lemma
+`bosonSectorInner_tprod_tprod` that `norm_tprodAlg_le` consumes; it is not used
+mathematically for the sector results. Every consumer in this project
+(`BoseFockSpace`, `OneParticleSpace`) is complete, so nothing is blocked.
+
+Not claimed here: an orthonormal basis, a dimension count, or any sharper
+constant than `n!` (the operator norm of `tprod` is `√(n!)`; `n!` is a crude
+upper bound that suffices for continuity). `SecondCountableTopology` of the
+sectors and of the Fock space follows automatically from these instances through
+Mathlib's `UniformSpace.secondCountable_of_separable` and is not declared
+again here. -/
+
+/-- The symmetric-tensor map `SymmetricPower.tprod ℂ`, typed as a multilinear map
+    into the sector type `BosonNParticleSpaceAlg h n` (so its codomain carries the
+    sector's `NormedAddCommGroup` / `NormedSpace ℂ` instances, which are
+    definitionally the `AddCon` / `SymmetricPower.module` instances of the
+    symmetric power — see the two `rfl` controls below). Interface plumbing only. -/
+private noncomputable def tprodAlg (n : ℕ) :
+    MultilinearMap ℂ (fun _ : Fin n => h) (BosonNParticleSpaceAlg h n) :=
+  SymmetricPower.tprod ℂ
+
+-- Controls (claude-lp-separable-stage2-2026-10-16, hazard H1): the sector's
+-- normed instances unfold to the symmetric power's algebraic instances, so
+-- `tprodAlg` is `SymmetricPower.tprod ℂ` on the nose.
+example (n : ℕ) : (BosonNParticleSpaceAlg.instNormedAddCommGroup h n).toAddCommGroup =
+    AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin n) h)) := rfl
+example (n : ℕ) : (BosonNParticleSpaceAlg.instInnerProductSpace h n).toNormedSpace.toModule =
+    SymmetricPower.module ℂ (Fin n) h := rfl
+example (n : ℕ) (g : Fin n → h) :
+    tprodAlg h n g = (SymmetricPower.tprod ℂ g : Sym[ℂ]^n h) := rfl
+
+/-- Norm bound on pure symmetric tensors: `‖tprod g‖ ≤ n! * ∏ i, ‖g i‖`.
+
+    Proof: `‖x‖² = re ⟪x, x⟫` (`inner_self_eq_norm_sq`), the sector inner product
+    on pure tensors is the Gram permanent (`bosonSectorInner_tprod_tprod`), and
+    `‖bosonGramPerm g g‖ ≤ n! * (∏ ‖g i‖)²` (`bosonGramPerm_abs_le`); since
+    `1 ≤ n!` this is `≤ (n! * ∏ ‖g i‖)²`, and taking square roots gives the
+    bound. The constant `n!` is NOT the operator norm of `tprod` (that is
+    `√(n!)`); it is a crude bound sufficient for continuity. -/
+private lemma norm_tprodAlg_le (n : ℕ) (g : Fin n → h) :
+    ‖tprodAlg h n g‖ ≤ (n.factorial : ℝ) * ∏ i, ‖g i‖ := by
+  have hP : 0 ≤ ∏ i, ‖g i‖ := Finset.prod_nonneg (fun _ _ => norm_nonneg _)
+  have hfac : (1 : ℝ) ≤ n.factorial := Nat.one_le_cast.2 (Nat.factorial_pos n)
+  have hre : RCLike.re (@inner ℂ (BosonNParticleSpaceAlg h n) _ (tprodAlg h n g) (tprodAlg h n g))
+      ≤ (n.factorial : ℝ) * (∏ i, ‖g i‖) * (∏ i, ‖g i‖) := by
+    rw [BosonNParticleSpaceAlg.inner_eq h n]
+    change RCLike.re (bosonSectorInner h n (SymmetricPower.tprod ℂ g)
+      (SymmetricPower.tprod ℂ g)) ≤ _
+    rw [bosonSectorInner_tprod_tprod h n g g]
+    exact (RCLike.re_le_norm _).trans (bosonGramPerm_abs_le h g g)
+  have h1 : ‖tprodAlg h n g‖ ^ 2 ≤ ((n.factorial : ℝ) * ∏ i, ‖g i‖) ^ 2 := by
+    rw [← inner_self_eq_norm_sq (𝕜 := ℂ)]
+    calc _ ≤ (n.factorial : ℝ) * (∏ i, ‖g i‖) * (∏ i, ‖g i‖) := hre
+      _ ≤ ((n.factorial : ℝ) * ∏ i, ‖g i‖) ^ 2 := by nlinarith
+  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 h1
+
+/-- The symmetric-tensor map `(g₁, …, gₙ) ↦ g₁ ⊗ₛ ⋯ ⊗ₛ gₙ` is continuous into the
+    algebraic sector: a multilinear map with a norm bound `C * ∏ ‖g i‖` is
+    continuous (`MultilinearMap.continuous_of_bound`, with `C = n!` from
+    `norm_tprodAlg_le`). -/
+private lemma continuous_tprodAlg (n : ℕ) : Continuous (tprodAlg h n) :=
+  MultilinearMap.continuous_of_bound (tprodAlg h n) (n.factorial : ℝ) (norm_tprodAlg_le h n)
+
+/-- **Separability of the algebraic bosonic sector.** If the one-particle space
+    `h` is separable then the `n`-fold symmetric tensor power
+    `BosonNParticleSpaceAlg h n = Sym[ℂ]^n h`, with the norm induced by the
+    sector inner product, is separable.
+
+    Proof: `Fin n → h` is separable (countable product of separable spaces), so
+    the range of the continuous map `tprodAlg` is separable
+    (`TopologicalSpace.isSeparable_range`); the `ℂ`-span of a separable set is
+    separable (`TopologicalSpace.IsSeparable.span`, `ℂ` being separable); and
+    that span is the whole sector (`SymmetricPower.span_tprod_eq_top`).
+
+    Binder note: `[CompleteSpace h]` is inherited from the section variable of
+    `namespace BoseFockSpace` through the private pure-tensor inner-product lemma
+    `bosonSectorInner_tprod_tprod` consumed by `norm_tprodAlg_le`; it is not used
+    mathematically. Not claimed: an orthonormal basis or a dimension count.
+    `SecondCountableTopology` follows from this instance through Mathlib's
+    `UniformSpace.secondCountable_of_separable` and is not restated here.
+    (claude-lp-separable-stage2-2026-10-16.) -/
+theorem _root_.PhysProof.BosonNParticleSpaceAlg.separableSpace
+    [TopologicalSpace.SeparableSpace h] (n : ℕ) :
+    TopologicalSpace.SeparableSpace (BosonNParticleSpaceAlg h n) := by
+  have hr : TopologicalSpace.IsSeparable (Set.range (tprodAlg h n)) :=
+    TopologicalSpace.isSeparable_range (continuous_tprodAlg h n)
+  have hs : TopologicalSpace.IsSeparable ((Submodule.span ℂ (Set.range (tprodAlg h n)) :
+        Submodule ℂ (BosonNParticleSpaceAlg h n)) : Set (BosonNParticleSpaceAlg h n)) :=
+    hr.span
+  -- Term-mode on purpose (hazard H2): `span_tprod_eq_top` is stated with the
+  -- `SymmetricPower.module` instance, the goal with the sector's TC-found
+  -- `Module` instance; they are defeq (control above) but not syntactic, so
+  -- `rw [SymmetricPower.span_tprod_eq_top]` would fail where `have := ...` unifies.
+  have htop : (Submodule.span ℂ (Set.range (tprodAlg h n)) :
+        Submodule ℂ (BosonNParticleSpaceAlg h n)) = ⊤ :=
+    SymmetricPower.span_tprod_eq_top ℂ (Fin n) h
+  rw [htop, Submodule.top_coe] at hs
+  exact TopologicalSpace.isSeparable_univ_iff.1 hs
+
+/-- **Separability of the bosonic `n`-particle Hilbert sector.** The completion
+    `BosonNParticleSpace h n` of a separable algebraic sector is separable
+    (`UniformSpace.Completion.separableSpace_completion`), for separable `h`.
+
+    Binder note: `[CompleteSpace h]` is inherited through
+    `BosonNParticleSpaceAlg.separableSpace` (see its docstring); it is not used
+    mathematically. `SecondCountableTopology` follows automatically through
+    `UniformSpace.secondCountable_of_separable` and is not restated.
+    (claude-lp-separable-stage2-2026-10-16.) -/
+instance _root_.PhysProof.BosonNParticleSpace.instSeparableSpace
+    [TopologicalSpace.SeparableSpace h] (n : ℕ) :
+    TopologicalSpace.SeparableSpace (BosonNParticleSpace h n) :=
+  haveI := BosonNParticleSpaceAlg.separableSpace h n
+  inferInstanceAs (TopologicalSpace.SeparableSpace
+    (UniformSpace.Completion (BosonNParticleSpaceAlg h n)))
+
+/-- Named theorem alias of `BosonNParticleSpace.instSeparableSpace` (for the
+    `assert_no_sorry` / `assert_pure_kernel` pins and `#print axioms`). -/
+theorem _root_.PhysProof.BosonNParticleSpace.separableSpace
+    [TopologicalSpace.SeparableSpace h] (n : ℕ) :
+    TopologicalSpace.SeparableSpace (BosonNParticleSpace h n) :=
+  BosonNParticleSpace.instSeparableSpace h n
+
+/-- **Separability of the bosonic Fock space.** For a separable one-particle
+    Hilbert space `h`, the Fock space `F₊(h) = l²(ℕ, n ↦ BosonNParticleSpace h n)`
+    is separable: every sector is separable
+    (`BosonNParticleSpace.instSeparableSpace`) and an `l²` direct sum over the
+    countable index `ℕ` of separable spaces is separable
+    (`PhysProof.lp.separableSpace_of_countable`, stage 1; the hypothesis
+    `2 ≠ ∞` is supplied explicitly, there being no global
+    `Fact ((2 : ℝ≥0∞) ≠ ∞)` instance at this Mathlib pin).
+
+    Not claimed: an orthonormal basis of the Fock space. `SecondCountableTopology`
+    follows automatically through `UniformSpace.secondCountable_of_separable`.
+    (claude-lp-separable-stage2-2026-10-16.) -/
+instance instSeparableSpace [TopologicalSpace.SeparableSpace h] :
+    TopologicalSpace.SeparableSpace (BoseFockSpace h) := by
+  delta BoseFockSpace
+  exact PhysProof.lp.separableSpace_of_countable ENNReal.ofNat_ne_top
+
+/-- Named theorem alias of `BoseFockSpace.instSeparableSpace` (for the pins and
+    `#print axioms`). -/
+theorem separableSpace [TopologicalSpace.SeparableSpace h] :
+    TopologicalSpace.SeparableSpace (BoseFockSpace h) :=
+  instSeparableSpace h
+
+-- Controls (claude-lp-separable-stage2-2026-10-16). Hazard H3: the
+-- `SeparableSpace` instance on the completion sector is found by resolution
+-- along BOTH topology paths (the metric one through
+-- `BosonNParticleSpace.instNormedAddCommGroup` and the uniform one through
+-- `BosonNParticleSpace.instUniformSpace`), i.e. there is no topology diamond.
+example [TopologicalSpace.SeparableSpace h] (n : ℕ) :
+    TopologicalSpace.SeparableSpace (BosonNParticleSpaceAlg h n) :=
+  BosonNParticleSpaceAlg.separableSpace h n
+example [TopologicalSpace.SeparableSpace h] (n : ℕ) :
+    TopologicalSpace.SeparableSpace (BosonNParticleSpace h n) := inferInstance
+example [TopologicalSpace.SeparableSpace h] (n : ℕ) :
+    @TopologicalSpace.SeparableSpace (BosonNParticleSpace h n)
+      (@UniformSpace.toTopologicalSpace _ (@PseudoMetricSpace.toUniformSpace _
+        (@SeminormedAddCommGroup.toPseudoMetricSpace _
+          (@NormedAddCommGroup.toSeminormedAddCommGroup _
+            (BosonNParticleSpace.instNormedAddCommGroup h n))))) :=
+  inferInstance
+example [TopologicalSpace.SeparableSpace h] (n : ℕ) :
+    @TopologicalSpace.SeparableSpace (BosonNParticleSpace h n)
+      (BosonNParticleSpace.instUniformSpace h n).toTopologicalSpace :=
+  inferInstance
+example [TopologicalSpace.SeparableSpace h] :
+    TopologicalSpace.SeparableSpace (BoseFockSpace h) := inferInstance
+example [TopologicalSpace.SeparableSpace h] :
+    SecondCountableTopology (BoseFockSpace h) := inferInstance
+
+-- Receipt for the binder note: the private pure-tensor lemma carries
+-- `[CompleteSpace h]` (section variable), which is why the block above does.
+#check @bosonSectorInner_tprod_tprod
+#check @PhysProof.BosonNParticleSpaceAlg.separableSpace
+#check @PhysProof.BosonNParticleSpace.instSeparableSpace
+#check @PhysProof.BoseFockSpace.instSeparableSpace
+
+#print axioms PhysProof.BosonNParticleSpaceAlg.separableSpace
+#print axioms PhysProof.BosonNParticleSpace.separableSpace
+#print axioms PhysProof.BoseFockSpace.separableSpace
+assert_no_sorry PhysProof.BosonNParticleSpaceAlg.separableSpace
+assert_no_sorry PhysProof.BosonNParticleSpace.separableSpace
+assert_no_sorry PhysProof.BoseFockSpace.separableSpace
+assert_pure_kernel PhysProof.BosonNParticleSpaceAlg.separableSpace
+assert_pure_kernel PhysProof.BosonNParticleSpace.separableSpace
+assert_pure_kernel PhysProof.BoseFockSpace.separableSpace
 
 /-- Sesquilinearity: `bosonSectorInner` is additive in its first argument.
     For n = 0: directly from `bosonZeroCore`. For n = k+1: from `conjGramOnSym_left.map_add`. -/
