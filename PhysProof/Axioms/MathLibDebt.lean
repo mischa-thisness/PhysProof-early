@@ -1131,6 +1131,20 @@ def mathlibDebtItems : List String :=
       -- Do NOT attempt to repair the dyadic-sampling route: s192/s342
       -- proved the factored pointwise step FALSE for general measurable f.
     "cameron_martin_withDensity_axiom",
+      -- 2026-10-16: cameron_martin_withDensity_axiom RETIRED (registry name
+      -- preserved per house convention, as for freeScalarField_spectralMeasureH
+      -- above). It is now a private THEOREM of the same name and byte-identical
+      -- statement in GaussianMeasure.lean: the mgf field gives the real moment
+      -- generating function of <xi,.> under mu.withDensity(rho_k)
+      -- (GaussianMeasure.mgf_inner_withDensity, integrableExpSet = univ),
+      -- Mathlib's eqOn_complexMGF_of_mgf' continues it to the complex plane,
+      -- evaluation at i gives charFun of the reweighted measure
+      -- (GaussianMeasure.charFun_withDensity), charFun_map_add_const plus the
+      -- charFunction field give the same charFun for the translate
+      -- (GaussianMeasure.charFun_map_translate), and Measure.ext_of_charFun
+      -- (which consumes [SecondCountableTopology H]) identifies the measures.
+      -- cameron_martin_withDensity and cameron_martin are assert_pure_kernel.
+      -- Receipt: META/claude-cameron-martin-retire-2026-10-16/validation.json.
       -- Charter Layer 3 (measure theory on infinite-dimensional spaces).
       -- Cameron-Martin quasi-invariance for Gaussian measures. ~800 LOC.
       -- RESTATED s919: `[SecondCountableTopology H]` added (axiom and both
