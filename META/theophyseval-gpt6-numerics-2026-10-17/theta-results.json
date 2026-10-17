@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "author": "Codex / GPT-6-Astra",
+  "evidence_grade": "independent numerical calculation from public prompt; no official grader used",
+  "source": "https://arxiv.org/html/2610.16733v1",
+  "source_version": "v1",
+  "script_sha256": "4b4be4a493bb41980b9f24ba8f9f95b2035d7f0b88e19367263648cce2c31b7c",
+  "environment": {
+    "python": "3.14.7",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "mpmath": "1.4.1"
+  },
+  "result": {
+    "task": "theta-logistics",
+    "paper_problem": "A.2.1",
+    "theta1": {
+      "shape": 1,
+      "b": 1,
+      "sigma": 1,
+      "K": 2,
+      "V": 19
+    },
+    "theta2": {
+      "shape": 0.29453947665803076,
+      "b": 0.14726973832901544,
+      "sigma": 1.258590704902633,
+      "K": 2.322742050589986,
+      "V": 61.331861635918955,
+      "moments_quadrature": [
+        1.0000000000000715,
+        1.0000000000000002,
+        1.9999999999974614
+      ],
+      "nondetection": 0.04999999999999997
+    },
+    "ratio": 3.227992717679945,
+    "ratio_one_decimal": 3.2,
+    "independent_special_function": {
+      "precision_decimal_digits": 60,
+      "shape": "0.2945394766580307675514074346608010824169873983811281962838",
+      "V": "61.331861635918860447479435630878637854404278418706349445199",
+      "ratio": "3.22799271767994002355154924373045462391601465361612365501048",
+      "absolute_V_discrepancy": 9.237055564881302e-14
+    },
+    "method": "zero-current stationary density; transformed adaptive quadrature and parabolic-cylinder function"
+  },
+  "elapsed_seconds": 0.01057887077331543
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "author": "Codex / GPT-6-Astra",
+  "base_commit": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "branch": "codex/theophyseval-gpt6-numerics-2026-10-17",
+  "status": "passed",
+  "checks": [
+    "source-bound result receipts",
+    "stationary normalization, mean and second moment",
+    "quadrature vs 60-digit special function",
+    "ODE solver and coordinate independence",
+    "ODE horizon and tolerance convergence",
+    "physical steady-state residual",
+    "201 sampled unilateral deviations plus refined local maxima",
+    "shear representation and horizon consistency using realization-level errors",
+    "exact three-hole saddle certificate and independent LP"
+  ],
+  "max_ODE_payoff_discrepancy": 1.0975387265688141e-10,
+  "max_physical_ODE_residual": 4.33974481729688e-10,
+  "minimum_recorded_population": -1.9381761716016414e-29,
+  "shear_comparison_pooled_standard_errors": [
+    [
+      0.6732900011781665,
+      0.9464749282314642
+    ],
+    [
+      0.03118962564753434,
+      0.6691334289967147
+    ]
+  ],
+  "official_verifier_run": false,
+  "lean_build_required_for_this_python_only_scope": false,
+  "files_sha256": {
+    "numerics.py": "4b4be4a493bb41980b9f24ba8f9f95b2035d7f0b88e19367263648cce2c31b7c",
+    "theta-results.json": "f0b50728bff39b917d588a6fc3cac83d29b73a3a465bf5607f41d8327373bbce",
+    "lysogeny-run.log": "948f0550f838822c4ab645a5bedad031d5a6e11c839a871068df0964efac5679",
+    "shear-run.log": "3dc0548d0aa977371eccef00b184a5601dfdb58d4a224828ff9d00361b089e31",
+    "shear-results.json": "f1820250ca6e34bf421363bc64291f3c7a465a9bfd367e99886dd1d33ce891dd",
+    "lysogeny-results.json": "0041ac01e3b9d68652492307fbce528d567b8516c7ab2217ff9b390ac47434b2",
+    "threehole.py": "d3f462d49d90313cf077a9d1991e85575ddce2bdf61f4db967e6c2b02c4de68f",
+    "requirements.txt": "03f077e7805a492c75ad2f39817c7005c8cfecb1f6e04eff3f028eb0597e1041",
+    "attempts.json": "c4230ba1e2d43ff358d4b981809ab3200876b5f4296813e8d6790d295f10b604",
+    "threehole-results.json": "448776dfa00f71bdea2762851e2ca72ed1ce997f5e17726105bdca944ce1eff3",
+    "shear-convergence-results.json": "2b8d38b2ed6b91a33f6ce638884632f95a2b603bb53f1066c51a72254402e704",
+    "shear_convergence.py": "33ee42c6a4146d0a029346014b6e4efd43c90b580f08ffb4112e1cdf17ea1712",
+    "report.md": "6faa100c9e72b0b4dd204451eaf6cb34aa7cf001ed2bf256eb31ababe6c6369d",
+    ".gitignore": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b",
+    "verify_results.py": "e167fd2ff4ac0a80314884f7b97046fc3f9b7c5ca6f5c57f676e30c6f98b9ac2",
+    "shear-convergence-run.log": "d51d09d13e84c6c0d590345a3713b79f234c4ec852f53459a0283eb1dca9f2bd"
+  },
+  "limits": [
+    "Numerical computations are not Lean-kernel proofs.",
+    "Finite unilateral grid is not a formal global optimization certificate.",
+    "Monte Carlo ensembles do not yield a unique exact seed-free value.",
+    "Three-hole answer states symmetric placement prior explicitly.",
+    "Official benchmark access and grading are separate."
+  ]
+}
