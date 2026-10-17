@@ -1,0 +1,14 @@
+✖ [1909/2289] Running Mathlib.Analysis.Real.Sqrt
+error: no such file or directory (error code: 4294967294)
+  file: /home/mischa/.codex/worktrees/hom-classical-derivation/PhysProof/.lake/packages/mathlib/Mathlib/Analysis/Real/Sqrt.lean
+✖ [1910/2289] Running Mathlib.Data.Matrix.Notation
+error: no such file or directory (error code: 4294967294)
+  file: /home/mischa/.codex/worktrees/hom-classical-derivation/PhysProof/.lake/packages/mathlib/Mathlib/Data/Matrix/Notation.lean
+✖ [3288/3288] Running PhysProof.Physics.Quantum.ClassicalHOM
+error: PhysProof/Physics/Quantum/ClassicalHOM.lean: bad import 'Mathlib.Analysis.Real.Sqrt'
+error: PhysProof/Physics/Quantum/ClassicalHOM.lean: bad import 'Mathlib.Data.Matrix.Notation'
+Some required targets logged failures:
+- Mathlib.Analysis.Real.Sqrt
+- Mathlib.Data.Matrix.Notation
+- PhysProof.Physics.Quantum.ClassicalHOM
+error: build failed
