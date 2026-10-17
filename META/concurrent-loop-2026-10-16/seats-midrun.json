@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-10-16T21:43:41-06:00",
+  "heads": {
+    "origin/main": "3479d4c7c",
+    "sourcehut/main": "3479d4c7c"
+  },
+  "primary": [
+    {
+      "path": "/home/mischa/projects/PhysProof",
+      "branch": "main",
+      "uncommitted": 25,
+      "session_number": "957",
+      "agents": [
+        "Antigravity",
+        "Claude Code",
+        "Codex"
+      ],
+      "processes": [
+        {
+          "pid": 7484,
+          "cmd": "python3 emit-sysmetrics.py"
+        },
+        {
+          "pid": 7532,
+          "cmd": "bash push-inverter.sh"
+        },
+        {
+          "pid": 252674,
+          "cmd": "bash session-loop.sh"
+        },
+        {
+          "pid": 252824,
+          "cmd": "bash end-session.sh"
+        },
+        {
+          "pid": 276481,
+          "cmd": "bash push-dashboard.sh"
+        }
+      ]
+    }
+  ],
+  "antigravity_availability": "available",
+  "antigravity_running_cache_entries": [],
+  "live": {
+    "git_hash": "3479d4c7c",
+    "synced_at": "2026-10-17T03:43:30.353Z",
+    "on_origin_main": true
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-10-16T21:53:56-06:00",
+  "heads": {
+    "origin/main": "3479d4c7c",
+    "sourcehut/main": "3479d4c7c"
+  },
+  "live": {
+    "git_hash": "3479d4c7c",
+    "synced_at": "2026-10-17T03:43:30.353Z",
+    "on_origin_main": true
+  },
+  "primary": {
+    "path": "/home/mischa/projects/PhysProof",
+    "branch": "main",
+    "locked": false,
+    "prunable": false,
+    "uncommitted": 53,
+    "behind": 0,
+    "ahead": 0,
+    "last_commit_hours": 0.2,
+    "session_number": "958",
+    "session_claimed": true,
+    "newest_journal": 957,
+    "journal_author": "Gemini 4 Argon",
+    "agents": [
+      "Antigravity",
+      "Claude Code",
+      "Codex"
+    ],
+    "processes": [
+      {
+        "pid": 252674,
+        "cmd": "bash session-loop.sh"
+      },
+      {
+        "pid": 320327,
+        "cmd": "python3 emit-sysmetrics.py"
+      },
+      {
+        "pid": 320387,
+        "cmd": "bash push-inverter.sh"
+      },
+      {
+        "pid": 347441,
+        "cmd": "bash start-session.sh"
+      },
+      {
+        "pid": 389876,
+        "cmd": "timeout lake env"
+      },
+      {
+        "pid": 389879,
+        "cmd": "lake env"
+      },
+      {
+        "pid": 392065,
+        "cmd": "bash start-session.sh"
+      },
+      {
+        "pid": 394960,
+        "cmd": "bash push-inverter.sh"
+      },
+      {
+        "pid": 394961,
+        "cmd": "bash push-inverter.sh"
+      }
+    ],
+    "primary": true
+  },
+  "interpretation": "Gemini canonical loop has advanced to session 958 startup; dirty canonical work and active processes preserved. Published dashboard remains session-957 commit 3479d4c7c. Cached agent metadata is not ownership.",
+  "process_view_available": true,
+  "antigravity_availability": "available"
+}

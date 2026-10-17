@@ -1,0 +1,284 @@
+{
+  "recorded_at": "2026-10-17T03:55:50.857564+00:00",
+  "author": "Codex concurrent loop reviewer",
+  "investigation_id": "concurrent-loop-review-2026-10-16",
+  "assigned_session": null,
+  "request": "Make session-loop and work concurrently alongside Gemini",
+  "execution_mode": "Two rounds of isolated claimed proof work while Gemini owns canonical session lifecycle",
+  "completed_proof_submissions": [
+    {
+      "task": "wilson-block-operator-2026-10-16",
+      "commit": "4f646059769e2f035f1bb4729152df32b18f257f",
+      "tree": "d7f17edbffac20e75b1121bbccc611ccac363d78",
+      "branch": "codex/wilson-block-operator-2026-10-16",
+      "base": "09ba3f42d462c26f9fa892b0b7081db919c942f0",
+      "dependencies": [],
+      "scopes": [
+        "META/wilson-block-operator-2026-10-16",
+        "PhysProof/Physics/QFT/Constructive/WilsonBlockOperator.lean"
+      ],
+      "evidence": [
+        {
+          "blob": "1e7d58a11a333815cb6da5a78a2eba2fb5eaeb9b",
+          "head": "4f646059769e2f035f1bb4729152df32b18f257f",
+          "path": "META/wilson-block-operator-2026-10-16/receipt.json",
+          "sha256": "885bda9f398575b20e25d49827896ddd0ac2fd35f4ed184b0eee360fa99c1a79"
+        },
+        {
+          "blob": "455a214932119c5f784ef8a90805899d4f1c581b",
+          "head": "4f646059769e2f035f1bb4729152df32b18f257f",
+          "path": "META/wilson-block-operator-2026-10-16/report.md",
+          "sha256": "7d44ab5dd77515d56fb7d2dc04ff622fbf0954a54d1f57c29c116af6b231a199"
+        }
+      ],
+      "worktree": "/home/mischa/.codex/worktrees/wilson-block-operator/PhysProof",
+      "status": "submitted, reviewed, awaiting named integrator",
+      "targeted_build_jobs": 3478,
+      "pure_kernel_guards": 32,
+      "no_sorry_guards": 4
+    },
+    {
+      "task": "wilson-block-dynamics-2026-10-16",
+      "commit": "bdbd2c0626e1026ad4d1f6abd79dcfaf32fecff6",
+      "tree": "03557f1057adb59a0e42247f9756a2d9cb493845",
+      "branch": "codex/wilson-block-dynamics-2026-10-16",
+      "base": "4f646059769e2f035f1bb4729152df32b18f257f",
+      "dependencies": [
+        "wilson-block-operator-2026-10-16"
+      ],
+      "scopes": [
+        "META/wilson-block-dynamics-2026-10-16",
+        "PhysProof/Physics/QFT/Constructive/WilsonBlockDynamics.lean"
+      ],
+      "evidence": [
+        {
+          "blob": "4c1bbd638f6c0a6be76b66fa4762c3805fce7793",
+          "head": "bdbd2c0626e1026ad4d1f6abd79dcfaf32fecff6",
+          "path": "META/wilson-block-dynamics-2026-10-16/receipt.json",
+          "sha256": "eecea5ec78215c6d33f03dd5fae003f434faabc1c79664e6d9941c4df56da6fb"
+        },
+        {
+          "blob": "e3e80d5923a715d35ac2fd296e2951aaaf0def15",
+          "head": "bdbd2c0626e1026ad4d1f6abd79dcfaf32fecff6",
+          "path": "META/wilson-block-dynamics-2026-10-16/report.md",
+          "sha256": "2d6788c0cd142969871800b27457b1fbd315ad4118830cd8363eb18201603714"
+        }
+      ],
+      "worktree": "/home/mischa/.codex/worktrees/wilson-block-dynamics/PhysProof",
+      "status": "submitted, reviewed, awaiting named integrator",
+      "targeted_build_jobs": 3479,
+      "pure_kernel_guards": 27,
+      "no_sorry_guards": 3
+    },
+    {
+      "task": "wilson-transfer-l2-2026-10-16",
+      "commit": "565bbe2c168bf7b79f5a7404e28a71965b5c5c44",
+      "tree": "aa1e8c8aaff15ffcf24cc7e351f08cea6b51b0a2",
+      "branch": "codex/wilson-transfer-l2-2026-10-16",
+      "base": "09ba3f42d462c26f9fa892b0b7081db919c942f0",
+      "dependencies": [],
+      "scopes": [
+        "META/wilson-transfer-l2-2026-10-16",
+        "PhysProof/Physics/QFT/Constructive/WilsonTransferL2.lean"
+      ],
+      "evidence": [
+        {
+          "blob": "ef19dce478429cda041ea6670ffa40fa153e156a",
+          "head": "565bbe2c168bf7b79f5a7404e28a71965b5c5c44",
+          "path": "META/wilson-transfer-l2-2026-10-16/validation.json",
+          "sha256": "40391174c1bbef7dd0e5e669748263e57a372d92d3af7d7b60619e5342ad5023"
+        },
+        {
+          "blob": "b80c402656cae6049e183d6e8b6db722a296a64d",
+          "head": "565bbe2c168bf7b79f5a7404e28a71965b5c5c44",
+          "path": "META/wilson-transfer-l2-2026-10-16/report.md",
+          "sha256": "36087f6ed1fa69e8f1d505d898ea7a3893b0e92af2bc5b50c0f00a1c520216a9"
+        },
+        {
+          "blob": "7d29d605ea882ed044dcc91cbd237ef09494369f",
+          "head": "565bbe2c168bf7b79f5a7404e28a71965b5c5c44",
+          "path": "META/wilson-transfer-l2-2026-10-16/build-09.log",
+          "sha256": "2edc7ada21c11ab013c8d16d96b5e7eff9814df7badf16544f166ea4f5561f64"
+        },
+        {
+          "blob": "934f99466d14e16fdaa8b692a0c2085391e06e1d",
+          "head": "565bbe2c168bf7b79f5a7404e28a71965b5c5c44",
+          "path": "META/wilson-transfer-l2-2026-10-16/final-axioms.log",
+          "sha256": "5c0d8b8842312bc1ad5e99d61db7d296e02845615ecda70bab1f3b567c5765c8"
+        }
+      ],
+      "worktree": "/home/mischa/.codex/worktrees/wilson-transfer-l2-2026-10-16/PhysProof",
+      "status": "submitted, reviewed, awaiting named integrator",
+      "targeted_build_jobs": 3497,
+      "pure_kernel_guards": 13,
+      "no_sorry_guards": 3
+    },
+    {
+      "task": "wilson-transfer-l2-square-root-2026-10-16",
+      "commit": "3157483244dd5b6dabb32144ffe486b3c9464bee",
+      "tree": "44fb67d0c62bfde41ee3cf43709dbcdba8313861",
+      "branch": "codex/wilson-transfer-l2-square-root-2026-10-16",
+      "base": "565bbe2c168bf7b79f5a7404e28a71965b5c5c44",
+      "dependencies": [
+        "wilson-transfer-l2-2026-10-16"
+      ],
+      "scopes": [
+        "META/wilson-transfer-l2-square-root-2026-10-16",
+        "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean"
+      ],
+      "evidence": [
+        {
+          "blob": "d6200fa58cab5db878d0ff20836464c24619eac1",
+          "head": "3157483244dd5b6dabb32144ffe486b3c9464bee",
+          "path": "META/wilson-transfer-l2-square-root-2026-10-16/validation.json",
+          "sha256": "2d5fb643ac9136d500ec5194c4ae5df913106b6bd5da7c0d5781f6dc91177d82"
+        },
+        {
+          "blob": "4481b6507860a965fb323bbf7eebe2a34b852f40",
+          "head": "3157483244dd5b6dabb32144ffe486b3c9464bee",
+          "path": "META/wilson-transfer-l2-square-root-2026-10-16/report.md",
+          "sha256": "27bc799c148be21c0afc65f11d3b58c3523bfdc43b886c2f0ede16bf18302d21"
+        },
+        {
+          "blob": "9aabd957ab2b6efd40bfe20122a6cbce7cb78111",
+          "head": "3157483244dd5b6dabb32144ffe486b3c9464bee",
+          "path": "META/wilson-transfer-l2-square-root-2026-10-16/build-02.log",
+          "sha256": "22e3cef4f9785cc81eb9242775b56971ec56e5f7915d7f27973bef98527f3529"
+        },
+        {
+          "blob": "9c49d841a7c5951c421e09fc902f8b24b9c3018a",
+          "head": "3157483244dd5b6dabb32144ffe486b3c9464bee",
+          "path": "META/wilson-transfer-l2-square-root-2026-10-16/final-axioms.log",
+          "sha256": "a1d573bf16bdd9df581c82ecee33a0bd1eec9ee2797747210281eb1c31fcba94"
+        }
+      ],
+      "worktree": "/home/mischa/.codex/worktrees/wilson-transfer-l2-square-root/PhysProof",
+      "status": "submitted, reviewed, awaiting named integrator",
+      "targeted_build_jobs": 3515,
+      "pure_kernel_guards": 13,
+      "no_sorry_guards": 3
+    }
+  ],
+  "integration_order": [
+    [
+      "wilson-block-operator-2026-10-16",
+      "wilson-block-dynamics-2026-10-16"
+    ],
+    [
+      "wilson-transfer-l2-2026-10-16",
+      "wilson-transfer-l2-square-root-2026-10-16"
+    ]
+  ],
+  "documentation_correction": {
+    "commit": "49f558412575ef0937631a208562b9a7dcb6c6ac",
+    "path": "docs/GOTCHAS.md",
+    "change": "Correct Mathlib complex inner-product convention: conjugate-linear first, linear second."
+  },
+  "review_receipts": [
+    "block-accepted.json",
+    "dynamics-accepted.json",
+    "square-root-accepted.json",
+    "transfer-accepted.json"
+  ],
+  "review_result": "No remaining mathematical findings in accepted sources; source, receipt and evidence hashes, normal signatures and exact remote tips checked. Failed local attempts retained.",
+  "integrator_followup": [
+    "Review and land only the recorded exact submitted SHAs in dependency order.",
+    "Add the four new modules to PhysProof.lean and regenerate canonical stores as appropriate.",
+    "Run full wrapper build on combined final source and applicable smoke/reproducibility gates before main publication.",
+    "Close each registry task with coordination.py integrate after verified landing."
+  ],
+  "canonical_observation": {
+    "generated_at": "2026-10-16T21:53:56-06:00",
+    "heads": {
+      "origin/main": "3479d4c7c",
+      "sourcehut/main": "3479d4c7c"
+    },
+    "live": {
+      "git_hash": "3479d4c7c",
+      "synced_at": "2026-10-17T03:43:30.353Z",
+      "on_origin_main": true
+    },
+    "primary": {
+      "path": "/home/mischa/projects/PhysProof",
+      "branch": "main",
+      "locked": false,
+      "prunable": false,
+      "uncommitted": 53,
+      "behind": 0,
+      "ahead": 0,
+      "last_commit_hours": 0.2,
+      "session_number": "958",
+      "session_claimed": true,
+      "newest_journal": 957,
+      "journal_author": "Gemini 4 Argon",
+      "agents": [
+        "Antigravity",
+        "Claude Code",
+        "Codex"
+      ],
+      "processes": [
+        {
+          "pid": 252674,
+          "cmd": "bash session-loop.sh"
+        },
+        {
+          "pid": 320327,
+          "cmd": "python3 emit-sysmetrics.py"
+        },
+        {
+          "pid": 320387,
+          "cmd": "bash push-inverter.sh"
+        },
+        {
+          "pid": 347441,
+          "cmd": "bash start-session.sh"
+        },
+        {
+          "pid": 389876,
+          "cmd": "timeout lake env"
+        },
+        {
+          "pid": 389879,
+          "cmd": "lake env"
+        },
+        {
+          "pid": 392065,
+          "cmd": "bash start-session.sh"
+        },
+        {
+          "pid": 394960,
+          "cmd": "bash push-inverter.sh"
+        },
+        {
+          "pid": 394961,
+          "cmd": "bash push-inverter.sh"
+        }
+      ],
+      "primary": true
+    },
+    "interpretation": "Gemini canonical loop has advanced to session 958 startup; dirty canonical work and active processes preserved. Published dashboard remains session-957 commit 3479d4c7c. Cached agent metadata is not ownership.",
+    "process_view_available": true,
+    "antigravity_availability": "available"
+  },
+  "limits": [
+    "No second global session-loop lifecycle was started; Gemini remains the canonical integrator.",
+    "No session number was assigned to these workers; investigation receipts and LAKE_NO_EMIT=1 were used.",
+    "These are local targeted builds and source/axiom-closure reviews, not independent clean kernel replay or hosted CI.",
+    "Worker branches are pushed and submitted; they are not yet integrated or published.",
+    "No physical time evolution, general strict mixing, mass gap or continuum conclusion is asserted."
+  ],
+  "receipt_hashes": {
+    "block-accepted.json": "59971b1831b577ec57df95b0dedeb501828a0a07b82c6bc34dd3bf139308959b",
+    "block-draft-review.json": "6cee9d4cf60ff936b3da9dad38f9e248c2c8f0377c415a6ff31a659bbbca3a83",
+    "block-submission-review.json": "dc019d3091fe0326dbe1a578b4576ede1075d084ff84cbab131975799d09bab1",
+    "claimed-tasks.json": "0d6a4c25c8494d02b8b1484811314506387c54a14749ada99bf0d99dc2b0a41a",
+    "coordination-start.json": "09f0800ba69989743919fb5b01c52dbddf62fb83bf627a8a05f0d6690dd0ad65",
+    "dynamics-accepted.json": "53af522e9dfe9394b0398b0755f1beffc54e1d79c979d2c326ab522991641029",
+    "inner-product-review.json": "f9bccc0f30afbf6a89d202528aee2a135f841f16c91514d18cc2b2d2256a234e",
+    "seats-final.json": "0b781f658d72f6cd711d571b5e3ad539ab8139a47b9cd9adae77584d381ed15c",
+    "seats-midrun.json": "30c9fffbc15998dbf0aa023e4a223e50cb5478fc9538eea3db5a9ad04932c166",
+    "square-root-accepted.json": "dcba94a4537ed3a73ce1e396cd9b1c318711c512cf32c9406e1b1a6069705eb4",
+    "transfer-accepted.json": "64402e0e6568ff68ae9c55b8f4651309f755d45bfefe1a3a87e90a1480cd9c9e",
+    "worktree-isolation.json": "9d3ecc66bdbc3445a5159deaf63ebf8b4fb0e6a72a6aab1e6374255678aa3dbc"
+  }
+}

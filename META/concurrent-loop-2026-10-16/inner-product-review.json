@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-10-17T03:35:42.617473+00:00",
+  "author": "Codex concurrent loop reviewer",
+  "investigation_id": "concurrent-loop-review-2026-10-16",
+  "assigned_session": null,
+  "base": "09ba3f42d462c26f9fa892b0b7081db919c942f0",
+  "change": "Correct inner-product convention: conjugate-linear first, linear second.",
+  "verification": {
+    "mathlib_revision": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+    "source": "Mathlib/Analysis/InnerProductSpace/Defs.lean",
+    "source_sha256": "a023749056eb8415f074b7b0a66bc21dc3f1491db27c78b64997be21d48c3013",
+    "lines": [
+      53,
+      54,
+      248,
+      249,
+      250,
+      251,
+      252
+    ],
+    "method": "Read pinned Mathlib implementation notes and inner_smul_left / inner_smul_right statements."
+  },
+  "scope": "Documentation only; no Lean statements changed and no new build or kernel replay claimed."
+}
