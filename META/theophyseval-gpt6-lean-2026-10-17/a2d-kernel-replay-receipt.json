@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-10-17T18:24:05.892873+00:00",
+  "author_model": "GPT-6-Astra",
+  "investigation_id": "theophyseval-gpt6-lean-2026-10-17",
+  "verified_compilation_source_commit": "229afc803f5072f52c9e5252529dab9e24865ca2",
+  "module": "PhysProof.Validation.TheoPhysEvalGPT6Test",
+  "module_source_sha256": "753ddacc4d69b90ccf6818336b6f0b420b6e0a293bc63ccb5abb4a33fe268c34",
+  "current_theorem_count": 43,
+  "outcome": "deferred",
+  "checker_started": false,
+  "kernel_replay_verified_for_current_source": false,
+  "reason": "No idle Lean-build window appeared during two bounded five-minute readiness waits; the documented replay/build overlap precaution was preserved. This is a scheduling deferral, not a theorem or checker failure.",
+  "planned_command": [
+    "flock",
+    "-n",
+    ".lake-build.lock",
+    "flock",
+    "-n",
+    ".envcheck.lock",
+    "timeout",
+    "-k",
+    "30",
+    "900",
+    "lake",
+    "env",
+    "leanchecker",
+    "--fresh",
+    "--verbose",
+    "PhysProof.Validation.TheoPhysEvalGPT6Test"
+  ],
+  "planned_environment": {
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "attempts": [
+    {
+      "kind": "initial launch readiness check",
+      "outcome": "aborted before checker execution when another Lean process appeared",
+      "evidence": "a2d-replay-deferral.json"
+    },
+    {
+      "kind": "first bounded readiness wait",
+      "exit_code": 75,
+      "checker_started": false,
+      "duration_limit_seconds": 300,
+      "evidence": "a2d-replay-wait-attempt-1-result.json"
+    },
+    {
+      "kind": "second bounded readiness wait",
+      "exit_code": 75,
+      "checker_started": false,
+      "duration_limit_seconds": 300,
+      "evidence": "a2d-replay-wait-attempt-2-result.json"
+    }
+  ],
+  "input_identity": {
+    "compiled_artifact_inventory_count": 32467,
+    "compiled_artifact_inventory_bytes": 7546764728,
+    "artifact_map_sha256": "607ee74169f9f44afd663af35b9a8b1c85489bf4d30d77ae7d71375a2bdf3de7",
+    "inventory_scope": "All .olean, .olean.server and .olean.private files on the resolved Lean search path; overinclusive of target dependency closure.",
+    "all_tracked_source_hashes_unchanged_since_compilation": true,
+    "artifact_changes_since_prior_38_theorem_replay": {
+      "$WORKTREE/.lake/build/lib/lean/PhysProof/Validation/TheoPhysEvalGPT6Test.olean": {
+        "before": {
+          "bytes": 1601360,
+          "sha256": "6a3346aa9437fd59799fbb5d2132aba6ab059ab9cf1554b582108789fb9e2dbc"
+        },
+        "after": {
+          "bytes": 1834864,
+          "sha256": "d33d3057a007e89aedda5ad0782b87e3c73d5a20154f2f7d8636d943dac25825"
+        }
+      }
+    },
+    "checker_tool_files_identical_to_prior_snapshot": true,
+    "after_replay_snapshot": "Not applicable: no new checker process ran."
+  },
+  "prior_successful_replay": {
+    "receipt": "kernel-replay-receipt.json",
+    "source_commit": "e406a6acf90521d720c70c37b23d5b4999ed1713",
+    "module_source_sha256": "1608563417b0590f4e995f3034722b62c130819a6f37398c32211f2f7fdb8604",
+    "theorem_count": 38,
+    "exit_code": 0,
+    "scope": "The earlier 38-theorem source and its imported environment; it must not be relabeled as a replay of the expanded 43-theorem module."
+  },
+  "current_compilation_evidence": "a2d-build-receipt.json",
+  "limits": [
+    "All 43 named theorems passed compilation and paired no-sorry/pure-kernel guards; fresh replay for this expanded source remains outstanding.",
+    "The prior replay used Lean own kernel, not an independently implemented checker.",
+    "Unchanged imported compiled artifacts are recorded as identity evidence, not as a newly executed replay.",
+    "The finite matrix narrative/prior reduction, official scores, main integration and publication remain separate."
+  ],
+  "evidence_sha256": {
+    "a2d-replay-inputs-before.json.gz": "b36ad2ea2a214710b6902549414b28a1d67bd30ca58a51a4e7996675f9929586",
+    "a2d-replay-deferral.json": "746133cfa0507b249a5c6e772e5ca29e2ecc28536894eaaf00e2837c35dec4a4",
+    "a2d-replay-launch-wait-attempt-1.json": "d5e34b201ba4e680a7c2957252c029193ca1420c7c16735289ed00c5b6f344c2",
+    "a2d-replay-wait-attempt-1-result.json": "2d525a38a31b476c8d2d237f37f56041fd2b8bfb213b55f0e046726cfedae618",
+    "a2d-replay-launch-wait-attempt-2.json": "9adbec1e9ae8929d28a573a29c6786a6f27c24e3308460afa69d447f170e6fe2",
+    "a2d-replay-wait-attempt-2-result.json": "08cc79c4b104c31f49b1cf288f05e6aba7c82bb7f8269c2bb836849bb0e7a1dc",
+    "run_a2d_fresh_replay.py": "40a6104eaabe13d5455084b2f9a19745388910c7dd7265becb3faa2567c9e51f",
+    "a2d-build-receipt.json": "eb096e45f4d2e888c3390ab16113c8e824993a4f20329f9fda6cf71166cc49c1",
+    "a2d-process-observation-incident.json": "d7fce0133ed92d2ad1cb0996bfec7826c511d6b82d202c9d97082041c1873a9f",
+    "kernel-replay-receipt.json": "08e99bb65d17b170d63b21778bb610557bf4362aec9316a3c56c7bfac42255d2"
+  }
+}
