@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-10-17T18:11:38.321619+00:00",
+  "author_model": "GPT-6-Astra",
+  "investigation_id": "theophyseval-gpt6-lean-2026-10-17",
+  "verified_source_commit": "229afc803f5072f52c9e5252529dab9e24865ca2",
+  "module_source_sha256": "753ddacc4d69b90ccf6818336b6f0b420b6e0a293bc63ccb5abb4a33fe268c34",
+  "previous_source_evidence_commit": "b1c9844579e2f0b4c74c796c7fe168d9f5c4309d",
+  "original_38_theorem_blocks_preserved": true,
+  "theorem_count": 43,
+  "paired_no_sorry_and_pure_kernel_guard_command_count": 86,
+  "new_theorem_names": [
+    "a2d_payoff_expansion",
+    "a2d_strategy_witnesses",
+    "a2d_maximizer_constant_payoff",
+    "a2d_minimizer_upper_bound",
+    "a2d_saddle_certificate"
+  ],
+  "printed_saddle_axiom_closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "tracked_inputs": {
+    "count": 2038,
+    "all_hashes_unchanged_after_builds": true,
+    "manifest": "a2d-build-source-manifest.json",
+    "combined_sha256": "681f3ca5248bfe0af1356f7040e2caebab9cd818ca33ffff0003b77e3d7669aa",
+    "Lean_file_count": 2035,
+    "Lean_only_combined_sha256": "e37d8e619ca50ed05e47e21937b78eebc0b1eda5d4e7afff5caf1ee16d15a22b"
+  },
+  "builds": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Validation.TheoPhysEvalGPT6Test",
+      "environment": "LAKE_NO_EMIT=1 LAKE_QUIET=1 with explicit worker identity",
+      "initial_fresh_module_elaboration_exit_code": 0,
+      "committed_source_incremental_exit_code": 0,
+      "jobs": 3290,
+      "source_warning_count": 0
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "environment": "LAKE_NO_EMIT=1 LAKE_QUIET=1 with explicit worker identity",
+      "exit_code": 0,
+      "jobs": 9079,
+      "root_lint": "Found 0 errors in 21840 declarations plus 22241 automatically generated declarations with 6 linters; all linting checks passed.",
+      "warning_diagnostic_count": 5300,
+      "uses_sorry_warning_count": 59,
+      "coverage": "Default root at the stated commit; root does not yet import this worker module."
+    }
+  ],
+  "retained_failed_attempts": {
+    "count": 2,
+    "cause": "Third Fin 3 vector coordinate did not simplify in the initial upper-bound proof; fixed by explicit definitional reduction. Guards rejected the incomplete elaborations. No sorry was added to source."
+  },
+  "normal_hooks": {
+    "secret_scan": "passed",
+    "bound_widening": "passed",
+    "sorry_db_guard": "warned that the canonical catalogue would change; did not modify it. Catalogue regeneration remains integrator-owned.",
+    "signature": "G"
+  },
+  "scope": "Explicit finite matrix/prior certificate only; narrative-to-matrix reduction remains unformalized. No official score or physical interpretation is derived by this theorem.",
+  "limitations": [
+    "Full root and new module were checked separately; the named integrator must add the root import and run the combined build.",
+    "Full default build used the private incremental cache and retains unrelated existing repository warnings.",
+    "A new separately named fresh replay receipt will report kernel replay; these compilation results alone do not establish replay.",
+    "The process-observation incident is documented separately without foreign content; no official solver context received this analysis."
+  ],
+  "full_log_decompressed_sha256": "01db0846a6a561ed3f2a74e4b0763a7b9f52d5f4b318cd6077051fb8f8b9d4fe",
+  "evidence_sha256": {
+    "a2d-build-source-manifest.json": "6f64f5058257d5010f694a8f218d34996386029ba492057e30c54f4588b41939",
+    "a2d-full-build-run.json": "fed02f89ef221a1e2655f84f638f6943c0eb5a63be4df4a94b3ed2d283bbcda6",
+    "a2d-full-build.log.gz": "1a9e0d9814df2a3db98f649300d61611254e9433ba37e71feabb2a07e111458e",
+    "a2d-full-build.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "a2d-full-build.log.target": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "a2d-target-build.log": "2f48b009284cbe556a1856746706ac2e2fe3d2f8650c604e6d99fe7c9c4ef4e5",
+    "a2d-target-build.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "a2d-target-build.log.target": "0f3ca7972d78fcab3ef1b55e91b0f7e8ce7e73e300106a8eed4559e0ff19d95c",
+    "a2d-committed-target-build.log": "9a07c55cca211b77eb5df67505035083f9e4142f39f1f04eee963a2854d954be",
+    "a2d-committed-target-build.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "a2d-committed-target-build.log.target": "0f3ca7972d78fcab3ef1b55e91b0f7e8ce7e73e300106a8eed4559e0ff19d95c",
+    "a2d-target-build-attempt-1.log": "9aaae9d4ca0fccfd6f466ca8201cb9fe95ded8889490b6c01cc0d33643c2a945",
+    "a2d-target-build-attempt-1.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "a2d-target-build-attempt-1.log.target": "0f3ca7972d78fcab3ef1b55e91b0f7e8ce7e73e300106a8eed4559e0ff19d95c",
+    "a2d-target-build-attempt-2.log": "45e2350c53642622e4d77ba5d417a1914fc2c6e7aeeb965c681dbd4e19203590",
+    "a2d-target-build-attempt-2.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "a2d-target-build-attempt-2.log.target": "0f3ca7972d78fcab3ef1b55e91b0f7e8ce7e73e300106a8eed4559e0ff19d95c",
+    "a2d-preservation-check.json": "e65f34f6c9828ad7517e72cf53ce5d32fc64579fe5c3417c9313093f28471d77",
+    "a2d-process-observation-incident.json": "d7fce0133ed92d2ad1cb0996bfec7826c511d6b82d202c9d97082041c1873a9f"
+  }
+}
