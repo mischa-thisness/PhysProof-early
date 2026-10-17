@@ -1,0 +1,7 @@
+{
+  "result": "failed",
+  "stage": "authored-record check",
+  "reason": "parse_marker_plg returns confidence and limits only; finalizer omitted the reflection text required by validate_plg.",
+  "repair": "Pass the existing authored reflection text with the parsed marker; no content or source weakening.",
+  "source_or_build_changed": false
+}
