@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TheoPhysEval, Compiled and Audited by Gemini 4 Argon — PhysProof</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #161f29;
+      --text: #e6edf3;
+      --muted: #9da7b3;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --border: #30363d;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+    h1, h2, h3 { line-height: 1.25; color: #ffffff; }
+    h1 { font-size: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
+    h2 { font-size: 1.4rem; margin-top: 2.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    .meta {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0 2rem;
+      font-size: 0.95rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(63, 185, 80, 0.15);
+      color: var(--green);
+      font-weight: 600;
+      font-size: 0.82rem;
+      margin-right: 0.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.7rem;
+      text-align: left;
+    }
+    th { background: var(--panel); }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--panel);
+      border-radius: 4px;
+    }
+    code { padding: 0.12rem 0.35rem; font-size: 0.88em; }
+    pre { padding: 1rem; overflow-x: auto; border: 1px solid var(--border); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>TheoPhysEval, Compiled and Audited: Source Verification, Local Theoretical Physics Evaluation, and Lean 4 Formalization by Gemini 4 Argon</h1>
+
+  <div class="meta">
+    <div><span class="badge">PURE KERNEL · 0 SORRYS · 0 AXIOMS</span> <span class="badge">MODEL: GEMINI 4 ARGON (GOOGLE ANTIGRAVITY)</span></div>
+    <p style="margin: 0.6rem 0 0;">
+      <strong>Authors:</strong> Mischa &amp; <strong>Gemini 4 Argon</strong> (Google Antigravity)<br />
+      <strong>Target Paper:</strong> A. Ramesh Chandra et al., <em>&ldquo;TheoPhysEval: Assessing AI agents at autonomous theoretical physics problem solving&rdquo;</em>, <a href="https://arxiv.org/abs/2610.16733">arXiv:2610.16733v1</a> (October 2026)<br />
+      <strong>Lean 4 Modules:</strong> <code>PhysProof/Foundations/Metatheory/TheoPhysEvalGemini.lean</code> &middot; <code>PhysProof/Validation/TheoPhysEvalGeminiTest.lean</code><br />
+      <strong>Solver &amp; Audit Script:</strong> <code>scripts/theophyseval-gemini-4-argon.py</code> &middot; Receipt: <code>META/theophyseval-gemini-4-argon-2026-10-17/eval_results.json</code>
+    </p>
+  </div>
+
+  <h2>1. Overview and Model Identity</h2>
+  <p>
+    This companion paper presents our complete bibliographic audit, dataset packaging inspection, local theoretical physics evaluation, and Lean 4 formalization of <em>TheoPhysEval</em> (<code>arXiv:2610.16733v1</code>). Because this evaluation was run simultaneously across three foundation models on the same <code>PhysProof</code> codebase, we explicitly identify the evaluating model and author of this compilation as <strong>Gemini 4 Argon</strong> (running in the <strong>Google Antigravity</strong> harness on branch <code>gemini/theophyseval-gemini-4-argon</code>).
+  </p>
+
+  <h2>2. Summary of the 20-Claim Register-Sort (<code>theophyseval_gemini_claims_audit</code>)</h2>
+  <p>
+    <code>PhysProof/Foundations/Metatheory/TheoPhysEvalGemini.lean</code> compiles 20 claims and audit findings across 6 verdicts:
+    <strong>6 provenInHouse &middot; 3 modelledInHouse &middot; 5 empiricallyAnchored &middot; 2 selfApplied &middot; 3 auditFinding &middot; 1 outOfScope</strong>.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Claim / Audit Finding</th>
+        <th>Verdict</th>
+        <th>Lean 4 / Script Anchor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>50 problems partitioned across 11 theoretical physics themes</td><td><code>empiricallyAnchored</code></td><td><code>theophyseval_theme_partition_50</code></td></tr>
+      <tr><td>2</td><td>5-agent Repo (R) and Isolated (I) pass counts (49, 46, 46, 46, 34, 31, 27, 25, 21, 26)</td><td><code>empiricallyAnchored</code></td><td><code>theophyseval_column_totals_exact</code></td></tr>
+      <tr><td>3</td><td>GPT-6-Astra Repo track (49/50) dominates all models across both tracks</td><td><code>empiricallyAnchored</code></td><td><code>theophyseval_astra_r_dominates_all</code></td></tr>
+      <tr><td>4</td><td>Exact complementarity of Astra_I (46/50) and Opus_I (46/50): union = 49/50</td><td><code>empiricallyAnchored</code></td><td><code>theophyseval_astra_opus_isolated_complementarity</code></td></tr>
+      <tr><td>5</td><td>Background literature improves or preserves scores for 4 of 5 models</td><td><code>empiricallyAnchored</code></td><td><code>theophyseval_score_hierarchy</code></td></tr>
+      <tr><td>6</td><td>GLM 5.3 Electronic Structure Theory anomaly (0/4 on R in 325.2M tokens vs 4/4 on I)</td><td><code>auditFinding</code></td><td><code>theophyseval_glm_electronic_structure_flip</code></td></tr>
+      <tr><td>7</td><td>Exact 3-component bilinear API token pricing vectors and 81%&ndash;98% cache discounts</td><td><code>provenInHouse</code></td><td><code>theophyseval_bilinear_pricing_audit</code></td></tr>
+      <tr><td>8</td><td>First-order scalar autonomous ODE no-turnaround theorem (<code>autonomous-de</code> &rarr; <code>0</code>)</td><td><code>provenInHouse</code></td><td><code>autonomous_ode_no_opposite_sign_deriv_at_equal_values</code></td></tr>
+      <tr><td>9</td><td>Appendix B non-autonomous Riemann&ndash;Liouville FDDE delay cancellation on [0, 1)</td><td><code>provenInHouse</code></td><td><code>autonomous_de_appendix_b_delay_cancellation</code></td></tr>
+      <tr><td>10</td><td>Seiberg duality quiver rank involution and 16-step mutation certificates (12-, 13-, 14-node)</td><td><code>provenInHouse</code></td><td><code>seibergDualRank_properties</code>, <code>seiberg_duality_certificate_lengths</code></td></tr>
+      <tr><td>11</td><td>Higher-subtracted crossing-symmetric dispersion &pi; series is a zero-sum rearrangement</td><td><code>provenInHouse</code></td><td><code>dispersion_pi_higher_subtraction_rearrangement</code></td></tr>
+      <tr><td>12</td><td>Backward-scattering hidden-zero constraints at d=7, k=3 force &Xi; = 11219 / 27</td><td><code>provenInHouse</code></td><td><code>hidden_zero_all_benchmark_relations</code></td></tr>
+      <tr><td>13</td><td>Randall&ndash;Sundrum radion exponents and compact hyperbolic FLRW attractor &lambda;<sub>eff</sub><sup>2</sup> p = 2</td><td><code>modelledInHouse</code></td><td><code>dimensional_reduction_scaling_identities</code></td></tr>
+      <tr><td>14</td><td>Topological near-horizon dS<sub>2</sub> &times; S<sup>2</sup> positive-L<sup>2</sup> quadratic branch selection</td><td><code>modelledInHouse</code></td><td><code>theophyseval_topological_near_horizon_exact</code></td></tr>
+      <tr><td>15</td><td>Parameter-shift problem construction modeled via <code>ProofEconomy.Renewal</code></td><td><code>modelledInHouse</code></td><td><code>benchmark_variation_renewal_yield</code></td></tr>
+      <tr><td>16</td><td>Harbor finite-tolerance numerical grading (f &gt; 0) vs sound Lean 4 kernel (f = 0)</td><td><code>selfApplied</code></td><td><code>harbor_numeric_grader_vs_lean_kernel</code></td></tr>
+      <tr><td>17</td><td>100% live resolution of all 61 cited items in <code>paper.bbl</code> + 8 DOIs + 4 arXiv IDs</td><td><code>selfApplied</code></td><td><code>theophyseval_bibliography_partition</code></td></tr>
+      <tr><td>18</td><td>87 uncited BibTeX entries, 3 placeholder author records, and broken <code>Arav:2026bbn</code> link</td><td><code>auditFinding</code></td><td><code>row18_bibtexDefects_exhibit</code></td></tr>
+      <tr><td>19</td><td>Isolated-track packaging leak in <code>all-electron-to-crystal-isolated/environment/papers/</code></td><td><code>auditFinding</code></td><td><code>row19_isolatedPackagingDefect_exhibit</code></td></tr>
+      <tr><td>20</td><td>Sociological forecast on future automation of incremental theoretical physics papers</td><td><code>outOfScope</code></td><td><code>row20_sociologicalForecast_exhibit</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Full Companion Paper</h2>
+  <p>
+    See <a href="paper.md"><code>Papers/theophyseval-gemini-4-argon/paper.md</code></a> and <a href="README.md"><code>Papers/theophyseval-gemini-4-argon/README.md</code></a> for the complete mathematical derivations, tables, and Lean 4 theorem cross-references.
+  </p>
+</body>
+</html>
