@@ -1,0 +1,123 @@
+import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
+import Mathlib.Probability.Moments.ComplexMGF
+import Mathlib.Probability.Distributions.Gaussian.Real
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+
+open MeasureTheory ProbabilityTheory Complex
+open scoped InnerProductSpace ENNReal NNReal
+
+namespace PhysProof
+
+#check @ProbabilityTheory.eqOn_complexMGF_of_mgf'
+#check @ProbabilityTheory.complexMGF_id_gaussianReal
+#check @ProbabilityTheory.mgf_id_gaussianReal
+#check @MeasureTheory.charFun_map_add_const
+#check @MeasureTheory.Measure.ext_of_charFun
+#check @integral_withDensity_eq_integral_toReal_smul
+#check @MeasureTheory.integrable_withDensity_iff_integrable_smul'
+#check @ProbabilityTheory.complexMGF_ofReal
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+  [MeasurableSpace H]
+
+theorem cameronMartinDensity_toReal (μ : GaussianMeasure H) (k x : H) :
+    (cameronMartinDensity μ k x).toReal =
+      Real.exp (⟪k, x⟫_ℝ - ⟪k, μ.mean⟫_ℝ - (1 / 2) * ⟪k, μ.covariance k⟫_ℝ) := by
+  simp [cameronMartinDensity, ENNReal.toReal_ofReal (Real.exp_nonneg _)]
+
+theorem cameronMartinDensity_lt_top (μ : GaussianMeasure H) (k x : H) :
+    cameronMartinDensity μ k x < ∞ :=
+  ENNReal.ofReal_lt_top
+
+theorem cameronMartinDensity_toReal_mul_exp (μ : GaussianMeasure H) (k ξ : H) (t : ℝ) (x : H) :
+    (cameronMartinDensity μ k x).toReal • Real.exp (t * ⟪ξ, x⟫_ℝ) =
+      Real.exp (-⟪k, μ.mean⟫_ℝ - (1 / 2) * ⟪k, μ.covariance k⟫_ℝ) *
+        Real.exp (⟪k + t • ξ, x⟫_ℝ) := by
+  rw [cameronMartinDensity_toReal, smul_eq_mul, ← Real.exp_add, ← Real.exp_add,
+    inner_add_left, real_inner_smul_left]
+  congr 1
+  ring
+
+theorem isProbabilityMeasure_withDensity_cameronMartinDensity [BorelSpace H]
+    (μ : GaussianMeasure H) (k : H) :
+    IsProbabilityMeasure (μ.measure.withDensity (cameronMartinDensity μ k)) :=
+  ⟨by rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
+    cameronMartinDensity_integral_one]⟩
+
+theorem GaussianMeasure.mgf_inner_withDensity [BorelSpace H] [SecondCountableTopology H]
+    (μ : GaussianMeasure H) (k ξ : H) (t : ℝ) :
+    ProbabilityTheory.mgf (fun x => ⟪ξ, x⟫_ℝ) (μ.measure.withDensity (cameronMartinDensity μ k)) t =
+      Real.exp (⟪ξ, μ.mean + μ.covariance k⟫_ℝ * t + ⟪ξ, μ.covariance ξ⟫_ℝ * t ^ 2 / 2) := by
+  rw [ProbabilityTheory.mgf, integral_withDensity_eq_integral_toReal_smul (cameronMartinDensity_measurable μ k)
+    (ae_of_all _ fun x => cameronMartinDensity_lt_top μ k x)]
+  simp_rw [cameronMartinDensity_toReal_mul_exp]
+  rw [integral_const_mul, (μ.mgf (k + t • ξ)).2, ← Real.exp_add]
+  congr 1
+  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
+    map_add, map_smul]
+  rw [μ.covariance_symm k ξ, real_inner_comm (μ.covariance k) ξ]
+  ring
+
+theorem GaussianMeasure.integrableExpSet_inner_withDensity [BorelSpace H]
+    [SecondCountableTopology H] (μ : GaussianMeasure H) (k ξ : H) :
+    integrableExpSet (fun x => ⟪ξ, x⟫_ℝ) (μ.measure.withDensity (cameronMartinDensity μ k)) =
+      Set.univ := by
+  ext t
+  simp only [integrableExpSet, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+  rw [integrable_withDensity_iff_integrable_smul' (cameronMartinDensity_measurable μ k)
+    (ae_of_all _ fun x => cameronMartinDensity_lt_top μ k x)]
+  simp_rw [cameronMartinDensity_toReal_mul_exp]
+  exact (μ.mgf (k + t • ξ)).1.const_mul _
+
+theorem GaussianMeasure.charFun_withDensity [BorelSpace H] [SecondCountableTopology H]
+    (μ : GaussianMeasure H) (k ξ : H) :
+    charFun (μ.measure.withDensity (cameronMartinDensity μ k)) ξ =
+      Complex.exp ((⟪ξ, μ.mean + μ.covariance k⟫_ℝ : ℂ) * I -
+        (⟪ξ, μ.covariance ξ⟫_ℝ : ℂ) / 2) := by
+  set ν := μ.measure.withDensity (cameronMartinDensity μ k) with hν
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_withDensity_cameronMartinDensity μ k
+  set m' : ℝ := ⟪ξ, μ.mean + μ.covariance k⟫_ℝ with hm'
+  set v : ℝ≥0 := ⟨⟪ξ, μ.covariance ξ⟫_ℝ, μ.covariance_pos ξ⟩ with hv
+  have hvcoe : (v : ℝ) = ⟪ξ, μ.covariance ξ⟫_ℝ := rfl
+  have hmgf : ProbabilityTheory.mgf (fun x => ⟪ξ, x⟫_ℝ) ν = ProbabilityTheory.mgf id (gaussianReal m' v) := by
+    ext t
+    rw [GaussianMeasure.mgf_inner_withDensity, mgf_id_gaussianReal, hvcoe]
+  have hne : ν = 0 ↔ gaussianReal m' v = 0 := by
+    simp [IsProbabilityMeasure.ne_zero]
+  have heq := eqOn_complexMGF_of_mgf' hmgf hne
+  rw [GaussianMeasure.integrableExpSet_inner_withDensity, interior_univ] at heq
+  have hI := heq (show I ∈ {z : ℂ | z.re ∈ Set.univ} by simp)
+  rw [complexMGF_id_gaussianReal] at hI
+  rw [charFun_apply]
+  have hcf : (∫ x, Complex.exp ((⟪x, ξ⟫_ℝ : ℂ) * I) ∂ν) = complexMGF (fun x => ⟪ξ, x⟫_ℝ) ν I := by
+    simp only [complexMGF]
+    congr with x
+    rw [real_inner_comm, mul_comm]
+  rw [hcf, hI, hvcoe]
+  congr 1
+  rw [I_sq]
+  ring
+
+theorem GaussianMeasure.charFun_map_translate [BorelSpace H]
+    (μ : GaussianMeasure H) (k ξ : H) :
+    charFun (μ.measure.map (· + μ.covariance k)) ξ =
+      Complex.exp ((⟪ξ, μ.mean + μ.covariance k⟫_ℝ : ℂ) * I -
+        (⟪ξ, μ.covariance ξ⟫_ℝ : ℂ) / 2) := by
+  rw [charFun_map_add_const, μ.charFunction ξ, ← Complex.exp_add]
+  congr 1
+  rw [inner_add_right, real_inner_comm (μ.covariance k) ξ]
+  push_cast
+  ring
+
+theorem cm_test [BorelSpace H] [SecondCountableTopology H] [MeasurableAdd H]
+    (μ : GaussianMeasure H) (k : H) :
+    μ.measure.map (· + μ.covariance k) = μ.measure.withDensity (cameronMartinDensity μ k) := by
+  haveI := μ.isProbability
+  haveI : IsProbabilityMeasure (μ.measure.withDensity (cameronMartinDensity μ k)) :=
+    isProbabilityMeasure_withDensity_cameronMartinDensity μ k
+  exact Measure.ext_of_charFun (funext fun ξ => by
+    rw [GaussianMeasure.charFun_map_translate, GaussianMeasure.charFun_withDensity])
+
+#print axioms cm_test
+
+end PhysProof
