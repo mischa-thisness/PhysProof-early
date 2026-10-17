@@ -15,13 +15,13 @@ conversion. No PDF import, download route, or PDF compiler is added.
 ## Changes prepared
 
 `integration.patch` was generated against the parent's checkout. Its seven
-input hashes are in `patch-receipt-normalized.json`; those files matched canonical main
+input hashes are in `patch-receipt-web-receipt.json`; those files matched canonical main
 `ce1efb6933d2651007709c1c940730cbaee7a796` at inspection.
 
-1. `dashboard/src/index.js`: import the HTML, TeX and two public JSON files;
+1. `dashboard/src/index.js`: import the HTML, TeX and three public JSON files;
    serve `/theophyseval-gpt6` and its trailing-slash form; serve attachment
    downloads at `/theophyseval-gpt6/main.tex`, `/publication-audit.json`, and
-   `/source-audit.json` under that same prefix, using the existing security
+   `/source-audit.json` and `/web-receipt.json` under that same prefix, using the existing security
    headers. TeX is returned as text; JSON is deterministically reserialized,
    so its payload, rather than source whitespace, is the download contract.
 2. `dashboard/src/html/papers.js`: add an idempotent, uniquely named helper
@@ -107,7 +107,11 @@ This packet deliberately does not run that operation on a real checkout.
 source-audit download was added. `validation-with-source-audit.json` retains
 the first passing extended run. `validation-final.json` binds the first frozen
 scripts by SHA-256. The subsequent `validation-normalized.json` is the final
-receipt after patch-context whitespace normalization described below.
+receipt after patch-context whitespace normalization described below. The
+subsequent `validation-web-receipt.json` binds the final web-receipt-download
+follow-up. It also explicitly asserts GPT-6-Astra in the card and registry
+labels; `gpt6` in paths and JavaScript identifiers is a stable route/code slug,
+not a different model attribution.
 
 The initial commit `24bee3b4d` retained a passing applicable patch, but
 `git diff --cached --check` reported nine lone-space context lines inside that
@@ -131,7 +135,7 @@ gallery script. Executing the gallery helper twice leaves exactly one GPT-6
 card; the existing sentinel and Gemini helper/card remain intact. Extracted
 route branches, with synthetic HTML/TeX/audit objects and stubbed chrome/link
 transforms, passed HTML and trailing-slash responses, exact TeX text,
-attachment/security headers, both JSON payloads, and absent PDF routes.
+attachment/security headers, all three JSON payloads, and absent PDF routes.
 Across three fixtures, nine negative controls rejected a missing route
 anchor, missing `lean4` glossary concept, and partial existing registration.
 Repeat generation after application was also rejected in each fixture.
@@ -173,7 +177,7 @@ Add a focused browser/Worker contract patterned after
 360 pixels: complete manuscript and MathML, no page errors or horizontal
 overflow, working anchors, return/related-reading links, one searchable
 `data-paper="/theophyseval-gpt6"` card, matching TeX SHA-256, semantic equality
-for both JSON downloads, and 404 for `/paper.pdf` and `/main.pdf` under the
+for all three JSON downloads, and 404 for `/paper.pdf` and `/main.pdf` under the
 paper route. Do not infer this from the synthetic route tests.
 
 Publication then uses the existing integrator-owned `make deploy` path, which

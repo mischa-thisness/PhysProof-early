@@ -39,12 +39,13 @@ def transform(originals, glossary_ids):
     # Refuse partial pre-existing registration; never guess how to reconcile it.
     present = [SLUG in originals[name] for name in FILES]
     if any(present):
-        raise ValueError('A TheoPhysEval GPT-6 registration already exists; review it manually.')
+        raise ValueError('A TheoPhysEval GPT-6-Astra registration already exists; review it manually.')
     out = dict(originals)
     imports = ("import THEOPHYSEVAL_GPT6_HTML from '../../Papers/theophyseval-gpt6/index.html';\n"
                "import THEOPHYSEVAL_GPT6_TEX from '../../Papers/theophyseval-gpt6/main.tex';\n"
                "import THEOPHYSEVAL_GPT6_AUDIT from '../../Papers/theophyseval-gpt6/publication-audit.json';\n"
-               "import THEOPHYSEVAL_GPT6_SOURCES from '../../Papers/theophyseval-gpt6/source-audit.json';\n")
+               "import THEOPHYSEVAL_GPT6_SOURCES from '../../Papers/theophyseval-gpt6/source-audit.json';\n"
+               "import THEOPHYSEVAL_GPT6_WEB_RECEIPT from '../../Papers/theophyseval-gpt6/web-receipt.json';\n")
     f = FILES[0]
     anchor = "import STOCHASTIC_SUPEROPTIMIZATION_HTML"
     out[f] = once(out[f], anchor, imports + anchor)
@@ -78,6 +79,15 @@ def transform(originals, glossary_ids):
           headers: withSecurityHeaders({
             "Content-Type": "application/json; charset=utf-8",
             "Content-Disposition": 'attachment; filename="theophyseval-gpt6-source-audit.json"',
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path === "/theophyseval-gpt6/web-receipt.json") {
+        return new Response(JSON.stringify(THEOPHYSEVAL_GPT6_WEB_RECEIPT, null, 2) + '\\n', {
+          headers: withSecurityHeaders({
+            "Content-Type": "application/json; charset=utf-8",
+            "Content-Disposition": 'attachment; filename="theophyseval-gpt6-web-receipt.json"',
             "Cache-Control": "public, max-age=300"
           })
         });
