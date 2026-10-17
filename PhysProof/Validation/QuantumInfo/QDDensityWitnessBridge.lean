@@ -1,0 +1,239 @@
+/- @dashboard
+id: qd_density_witness_bridge
+label: Density-operator witness for the six-photon branching target
+domain: quantum_info
+phase: 3
+difficulty: hard
+blocks:
+blockedBy: finite_ensemble_witness
+desc: Derives the target witness at actual densities and constructs low-fidelity controls.
+relevance: Distinguishes a negative witness from an inconclusive low target fidelity.
+ref: Chen et al. (2019), Eq.1 and tomography supplement; Bourennane et al. (2004), Eq.1
+url: https://arxiv.org/html/1808.07388v2
+-/
+/- PLAIN
+The ideal target test has a precise probability for every normalized density
+operator. All finite mixtures of products across genuine photon cuts obey a
+sharp ceiling. Exceeding it rules out that representation. The recorded scalar
+interval is also realized by explicitly constructed product mixtures; this does
+not identify the experiment's reconstructed density with any of those mixtures.
+confidence: 100
+breaks: Local tomography, reconstruction, calibration and uncertainty coverage remain separate.
+-/
+import PhysProof.Physics.Quantum.FiniteEnsembleWitness
+import PhysProof.Validation.QuantumInfo.QDBiseparableBridge
+
+/-!
+The primary experiment reconstructs a density matrix using 729 local Pauli
+settings (Chen et al., arXiv:1808.07388v2, supplementary tomography section).
+The binary projector here models the fidelity functional of that density, not
+the actual laboratory instrument. No reconstruction or error-bar theorem is
+asserted. Bourennane et al., arXiv:quant-ph/0309043, Eq.1 and Appendix Eq.13,
+motivate the witness; their local measurement decomposition is also separate.
+-/
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+open scoped BigOperators ComplexConjugate RealInnerProductSpace
+
+namespace PhysProof.Validation.QDDensityWitnessBridge
+
+open GHZBipartitionMap BranchingStateCuts FiniteEnsembleWitness
+open QDBranchingBBridge QDBiseparableBridge
+
+/-- The former ensemble overlap bound now applies to an actual Born probability. -/
+theorem cutEnsemble_acceptance_bound {N : ℕ} (E : CutEnsemble 6 N) :
+    acceptance targetB targetB_norm E.toDensity ≤ cutCeiling := by
+  rw [E.acceptance]
+  exact targetB_biseparable_bound E.cut E.weight E.left E.right E.nonneg
+    E.normalized E.left_unit E.right_unit
+
+theorem represented_acceptance_bound (ρ : MState (Fin 6 → Bool))
+    (hρ : RepresentedBiseparable ρ) : acceptance targetB targetB_norm ρ ≤ cutCeiling := by
+  rcases hρ with ⟨N, E, rfl⟩
+  exact cutEnsemble_acceptance_bound E
+
+theorem represented_witness_nonneg (ρ : MState (Fin 6 → Bool))
+    (hρ : RepresentedBiseparable ρ) :
+    0 ≤ ⟪witness targetB targetB_norm cutCeiling, ρ.M⟫ := by
+  rw [witness_expectation]
+  exact sub_nonneg.mpr (represented_acceptance_bound ρ hρ)
+
+/-- A negative witness excludes every finite mixture of normalized cut products. -/
+theorem negative_witness_excludes_representation (ρ : MState (Fin 6 → Bool))
+    (h : ⟪witness targetB targetB_norm cutCeiling, ρ.M⟫ < 0) :
+    ¬ RepresentedBiseparable ρ := fun hρ =>
+  (not_lt_of_ge (represented_witness_nonneg ρ hρ)) h
+
+/-- The normalized ideal state is an inhabited strict detection control. -/
+theorem ideal_density_detected :
+    ⟪witness targetB targetB_norm cutCeiling, (density targetB targetB_norm).M⟫ < 0 ∧
+    ¬ RepresentedBiseparable (density targetB targetB_norm) := by
+  have h : ⟪witness targetB targetB_norm cutCeiling,
+      (density targetB targetB_norm).M⟫ < 0 := by
+    rw [witness_expectation, acceptance_pure, ideal_target_above_cut_ceiling.1]
+    linarith [ideal_target_above_cut_ceiling.2]
+  exact ⟨h, negative_witness_excludes_representation _ h⟩
+
+theorem attaining_density_boundary :
+    ⟪witness targetB targetB_norm cutCeiling,
+      (density (productState 0) (productState_norm 0)).M⟫ = 0 := by
+  rw [witness_expectation, acceptance_pure, attaining_product_fidelity, sub_self]
+
+/-- Explicit normalized preparation realizing any scalar in the preserved interval. -/
+noncomputable def intervalEnsemble (f : ℝ)
+    (hf : f ∈ qdPhotonicBranchingFidelityB.interval) : CutEnsemble 6 2 where
+  cut _ := ⟨photon5Cut, photon5Cut_nontrivial⟩
+  weight := mixtureWeight f
+  left _ := productLeft
+  right := productRight
+  nonneg := (recorded_interval_reproduced f hf).1
+  normalized := (recorded_interval_reproduced f hf).2.1
+  left_unit _ := productLeft_norm
+  right_unit := productRight_norm
+
+theorem interval_density_control (f : ℝ)
+    (hf : f ∈ qdPhotonicBranchingFidelityB.interval) :
+    RepresentedBiseparable (intervalEnsemble f hf).toDensity ∧
+    acceptance targetB targetB_norm (intervalEnsemble f hf).toDensity = f ∧
+    0 < ⟪witness targetB targetB_norm cutCeiling, (intervalEnsemble f hf).toDensity.M⟫ := by
+  have ha : acceptance targetB targetB_norm (intervalEnsemble f hf).toDensity = f := by
+    rw [CutEnsemble.acceptance]
+    exact (recorded_interval_reproduced f hf).2.2.2
+  refine ⟨⟨2, intervalEnsemble f hf, rfl⟩, ha, ?_⟩
+  rw [witness_expectation, ha]
+  exact sub_pos.mpr (recorded_interval_below_product f hf)
+
+/-- A density represented with two different assigned cuts; no claim that it
+lacks another representation using a common cut is made. -/
+noncomputable def heterogeneousEnsemble : CutEnsemble 6 2 where
+  cut := mixedCuts
+  weight _ := 1 / 2
+  left := mixedLeft
+  right := mixedRight
+  nonneg _ := by norm_num
+  normalized := by norm_num
+  left_unit i := (mixed_factors_normalized i).1
+  right_unit i := (mixed_factors_normalized i).2
+
+theorem heterogeneous_density_control :
+    RepresentedBiseparable heterogeneousEnsemble.toDensity ∧
+    acceptance targetB targetB_norm heterogeneousEnsemble.toDensity =
+      (9 + Real.sqrt 5) / 16 ∧
+    (9 + Real.sqrt 5) / 16 ∈ qdPhotonicBranchingFidelityB.interval := by
+  refine ⟨⟨2, heterogeneousEnsemble, rfl⟩, ?_, heterogeneous_mixture_control.2.2.2.2.2⟩
+  rw [CutEnsemble.acceptance]
+  exact heterogeneous_mixture_control.2.2.2.2.1
+
+/-- Reverse the sign of the first excited local branch. The local cosine
+overlaps, and therefore every cut ceiling, are unchanged. -/
+noncomputable def flippedAngles (i : Fin 6) : ℝ :=
+  if i = 0 then -(Real.pi / 2) else halfAngles i
+
+theorem flipped_cos (i : Fin 6) : Real.cos (flippedAngles i) = Real.cos (halfAngles i) := by
+  by_cases hi : i = 0
+  · subst i
+    norm_num [flippedAngles, halfAngles, Fin.ext_iff]
+  · simp [flippedAngles, hi]
+
+theorem flipped_rotated : rotatedProduct flippedAngles = -rotatedProduct halfAngles := by
+  ext z : 1
+  simp only [rotatedProduct, productVector, PiLp.neg_apply]
+  change (∏ i, localRotation (flippedAngles i) (z i)) =
+    -(∏ i, localRotation (halfAngles i) (z i))
+  rw [Fin.prod_univ_succ (fun i : Fin 6 => localRotation (flippedAngles i) (z i)),
+    Fin.prod_univ_succ (fun i : Fin 6 => localRotation (halfAngles i) (z i))]
+  have ht : (∏ i : Fin 5, localRotation (flippedAngles i.succ) (z i.succ)) =
+      ∏ i : Fin 5, localRotation (halfAngles i.succ) (z i.succ) := by
+    apply Finset.prod_congr rfl
+    intro i _
+    simp [flippedAngles, Fin.succ_ne_zero]
+  rw [ht]
+  cases z 0 <;> simp [flippedAngles, halfAngles, localRotation, Fin.ext_iff]
+
+noncomputable def flippedTarget : Register 6 := branchingVector flippedAngles
+
+theorem branches_orthogonal :
+    inner ℂ (zeroVector (Fin 6)) (rotatedProduct halfAngles) = 0 := by
+  rw [zero_rotated_inner]
+  change (overlap halfAngles : ℂ) = 0
+  rw [overlap_eq_zero halfAngles 0 system_overlap_zero]
+  norm_num
+
+theorem flippedTarget_norm : ‖flippedTarget‖ = 1 := by
+  have hr : inner ℂ (rotatedProduct halfAngles) (zeroVector (Fin 6)) = 0 := by
+    rw [← inner_conj_symm, branches_orthogonal]
+    simp
+  have hi : inner ℂ flippedTarget flippedTarget = 1 := by
+    simp only [flippedTarget, branchingVector, flipped_rotated]
+    rw [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_add_right]
+    simp only [inner_neg_left, inner_neg_right, inner_self_eq_norm_sq_to_K,
+      zeroVector_norm, branches_orthogonal, hr]
+    norm_num [Complex.star_def]
+    field_simp
+    norm_cast
+    norm_num [Real.sq_sqrt, rotatedProduct_norm]
+  have hn : ‖flippedTarget‖ ^ 2 = 1 := by
+    rw [← inner_self_eq_norm_sq (𝕜 := ℂ), hi]
+    norm_num
+  nlinarith [norm_nonneg flippedTarget]
+
+theorem flipped_target_zero_acceptance :
+    acceptance targetB targetB_norm (density flippedTarget flippedTarget_norm) = 0 := by
+  have hr : inner ℂ (rotatedProduct halfAngles) (zeroVector (Fin 6)) = 0 := by
+    rw [← inner_conj_symm, branches_orthogonal]
+    simp
+  rw [acceptance_pure]
+  simp [GHZFidelityWitness.pureFidelity, ← branchingVector_eq_targetB,
+    flippedTarget, branchingVector, flipped_rotated, inner_smul_left, inner_smul_right,
+    inner_add_left, inner_add_right, inner_self_eq_norm_sq_to_K,
+    zeroVector_norm, rotatedProduct_norm, branches_orthogonal, hr]
+
+/-- The orthogonal phase-flipped target also violates its own all-cut ceiling. -/
+theorem flipped_density_not_represented :
+    ¬ RepresentedBiseparable (density flippedTarget flippedTarget_norm) := by
+  rintro ⟨N, E, heq⟩
+  have hb : acceptance flippedTarget flippedTarget_norm E.toDensity ≤ cutCeiling := by
+    rw [CutEnsemble.acceptance, ← cutCeiling_eq]
+    exact all_cut_mixture_fidelity_le flippedAngles 0 (Real.cos angle5)
+      (by rw [flipped_cos]; exact system_overlap_zero)
+      (fun i => by rw [flipped_cos]; exact (local_overlap_bounds i).1)
+      (fun i => by rw [flipped_cos]; exact (local_overlap_bounds i).2)
+      overlap5_domain.2 E.cut E.weight E.left E.right E.nonneg E.normalized
+      E.left_unit E.right_unit
+  rw [heq, acceptance_pure] at hb
+  have hs : GHZFidelityWitness.pureFidelity flippedTarget flippedTarget = 1 := by
+    simp [GHZFidelityWitness.pureFidelity, inner_self_eq_norm_sq_to_K, flippedTarget_norm]
+  rw [hs] at hb
+  exact (not_le_of_gt ideal_target_above_cut_ceiling.2) hb
+
+/-- Zero acceptance of this one target does not imply biseparable representation. -/
+theorem low_fidelity_not_converse :
+    ∃ ρ : MState (Fin 6 → Bool), acceptance targetB targetB_norm ρ = 0 ∧
+      ¬ RepresentedBiseparable ρ :=
+  ⟨density flippedTarget flippedTarget_norm, flipped_target_zero_acceptance,
+    flipped_density_not_represented⟩
+
+example : RepresentedBiseparable
+    (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+      (by norm_num [Measurement.interval, qdPhotonicBranchingFidelityB])).toDensity :=
+  (interval_density_control _ _).1
+
+#check negative_witness_excludes_representation
+#check low_fidelity_not_converse
+assert_pure_kernel cutEnsemble_acceptance_bound
+assert_pure_kernel represented_witness_nonneg
+assert_pure_kernel negative_witness_excludes_representation
+assert_pure_kernel ideal_density_detected
+assert_pure_kernel attaining_density_boundary
+assert_pure_kernel interval_density_control
+assert_pure_kernel heterogeneous_density_control
+assert_pure_kernel flipped_cos
+assert_pure_kernel flipped_rotated
+assert_pure_kernel flippedTarget_norm
+assert_pure_kernel flipped_target_zero_acceptance
+assert_pure_kernel flipped_density_not_represented
+assert_pure_kernel low_fidelity_not_converse
+
+end PhysProof.Validation.QDDensityWitnessBridge

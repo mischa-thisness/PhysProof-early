@@ -1,0 +1,118 @@
+{
+  "base": "a391c4ea24c8fb1200fdec6910a891fd1af4dc67",
+  "source_receipt": "primary-source-receipt.json",
+  "entries": [
+    {
+      "path": "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean",
+      "theorem": "rankOne_trace",
+      "line": 55,
+      "source_sha256": "3b41110f50ffb13eefdf328659a58fffece82115a3906193e974a79bde5ee987",
+      "derived_assertion": "Trace of two rank-one matrices is squared amplitude overlap.",
+      "assumptions": "Finite complex register; no normalization required."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean",
+      "theorem": "density_inner",
+      "line": 68,
+      "source_sha256": "3b41110f50ffb13eefdf328659a58fffece82115a3906193e974a79bde5ee987",
+      "derived_assertion": "Real Born overlap equals predecessor pure fidelity.",
+      "assumptions": "Both Euclidean vectors have norm one."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean",
+      "theorem": "acceptance_bounds",
+      "line": 90,
+      "source_sha256": "3b41110f50ffb13eefdf328659a58fffece82115a3906193e974a79bde5ee987",
+      "derived_assertion": "Target measurement is a normalized [0,1] probability.",
+      "assumptions": "Actual positive trace-one MState and unit target."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean",
+      "theorem": "acceptance_mixture",
+      "line": 120,
+      "source_sha256": "3b41110f50ffb13eefdf328659a58fffece82115a3906193e974a79bde5ee987",
+      "derived_assertion": "Born probability is linear in the actual density mixture.",
+      "assumptions": "Finite nonnegative weights summing to one; component MStates."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean",
+      "theorem": "acceptance_ensemble",
+      "line": 126,
+      "source_sha256": "3b41110f50ffb13eefdf328659a58fffece82115a3906193e974a79bde5ee987",
+      "derived_assertion": "Predecessor ensemble scalar equals actual POVM probability.",
+      "assumptions": "Unit component vectors and normalized weights."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean",
+      "theorem": "witness_expectation",
+      "line": 138,
+      "source_sha256": "3b41110f50ffb13eefdf328659a58fffece82115a3906193e974a79bde5ee987",
+      "derived_assertion": "Witness expectation equals ceiling minus target acceptance.",
+      "assumptions": "Arbitrary actual MState; real ceiling."
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+      "theorem": "cutEnsemble_acceptance_bound",
+      "line": 46,
+      "source_sha256": "a9ff8d53cbbe7e170828eb76c2685bc32f179e7d17aaf19523fc332388d5d3c7",
+      "derived_assertion": "All normalized finite cut-product mixture densities obey sharp ceiling.",
+      "assumptions": "Nonempty proper physical cut per component; normalized factors."
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+      "theorem": "negative_witness_excludes_representation",
+      "line": 64,
+      "source_sha256": "a9ff8d53cbbe7e170828eb76c2685bc32f179e7d17aaf19523fc332388d5d3c7",
+      "derived_assertion": "Negative witness excludes all finite cut-product representations.",
+      "assumptions": "Negative actual Hermitian expectation, not assumed entanglement."
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+      "theorem": "ideal_density_detected",
+      "line": 70,
+      "source_sha256": "a9ff8d53cbbe7e170828eb76c2685bc32f179e7d17aaf19523fc332388d5d3c7",
+      "derived_assertion": "Ideal density has strictly negative witness and no allowed representation.",
+      "assumptions": "Explicit normalized target; ceiling strictly below one."
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+      "theorem": "attaining_density_boundary",
+      "line": 79,
+      "source_sha256": "a9ff8d53cbbe7e170828eb76c2685bc32f179e7d17aaf19523fc332388d5d3c7",
+      "derived_assertion": "Actual product density attains zero witness.",
+      "assumptions": "Explicit normalized photon-5 product."
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+      "theorem": "interval_density_control",
+      "line": 96,
+      "source_sha256": "a9ff8d53cbbe7e170828eb76c2685bc32f179e7d17aaf19523fc332388d5d3c7",
+      "derived_assertion": "Each recorded scalar is realized by an explicit normalized represented density.",
+      "assumptions": "Scalar membership in preserved measurement interval; no equality to laboratory reconstruction."
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+      "theorem": "heterogeneous_density_control",
+      "line": 120,
+      "source_sha256": "a9ff8d53cbbe7e170828eb76c2685bc32f179e7d17aaf19523fc332388d5d3c7",
+      "derived_assertion": "Actual mixture with two different assigned cuts has fidelity in interval.",
+      "assumptions": "Predecessor explicit normalized local factors; no exclusion of another common-cut representation."
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+      "theorem": "flippedTarget_norm",
+      "line": 164,
+      "source_sha256": "a9ff8d53cbbe7e170828eb76c2685bc32f179e7d17aaf19523fc332388d5d3c7",
+      "derived_assertion": "Sign-reversed excited branch produces a normalized target.",
+      "assumptions": "Explicit rotated local amplitudes and orthogonal system branch."
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+      "theorem": "low_fidelity_not_converse",
+      "line": 212,
+      "source_sha256": "a9ff8d53cbbe7e170828eb76c2685bc32f179e7d17aaf19523fc332388d5d3c7",
+      "derived_assertion": "A normalized density of zero original-target fidelity is not represented biseparable.",
+      "assumptions": "Explicit phase-flipped target; own all-cut ceiling provides contradiction."
+    }
+  ]
+}

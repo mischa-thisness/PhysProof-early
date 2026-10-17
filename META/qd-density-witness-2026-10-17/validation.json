@@ -1,0 +1,86 @@
+{
+  "task": "qd-density-witness-2026-10-17",
+  "base": "a391c4ea24c8fb1200fdec6910a891fd1af4dc67",
+  "dependency": "branching-state-cuts-2026-10-17",
+  "recorded_at": "2026-10-17T21:08:48.092644+00:00",
+  "source_frozen": true,
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean": "3b41110f50ffb13eefdf328659a58fffece82115a3906193e974a79bde5ee987",
+    "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean": "a9ff8d53cbbe7e170828eb76c2685bc32f179e7d17aaf19523fc332388d5d3c7"
+  },
+  "targeted_build": {
+    "attempt": "build-05",
+    "exit": 0,
+    "jobs": 8356,
+    "new_module_warnings": 0
+  },
+  "preflight": {
+    "attempt": "preflight-06",
+    "exit": 0,
+    "jobs": 9087,
+    "all_up_to_date": true,
+    "qualifies_as_full_build": false
+  },
+  "full_build": {
+    "attempt": "build-full-07",
+    "log": "build-full-07.log",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof",
+      "PhysProof.Physics.Quantum.FiniteEnsembleWitness",
+      "PhysProof.Validation.QuantumInfo.QDDensityWitnessBridge"
+    ],
+    "exit": 0,
+    "jobs": 9087,
+    "root_linter_errors": 0,
+    "root_linter_declarations": 21861,
+    "root_linter_automatic_declarations": 22245,
+    "root_linters": 6,
+    "source_frozen": true,
+    "source_sha256": {
+      "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean": "3b41110f50ffb13eefdf328659a58fffece82115a3906193e974a79bde5ee987",
+      "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean": "a9ff8d53cbbe7e170828eb76c2685bc32f179e7d17aaf19523fc332388d5d3c7"
+    },
+    "log_sha256": "c55506762b69733b4ac11a05007ade004d9335ab33fbf0c400fb83a6228f5178"
+  },
+  "strict_pure_kernel_guards": 24,
+  "no_new_sorry_tokens": true,
+  "scoped_source_audits": {
+    "conditional_form_findings": 0,
+    "direct_axiom_discharge_findings": 0,
+    "exfalso_findings": 0,
+    "plain_language_blocks": "PASS",
+    "receipt": "scoped-audits.json"
+  },
+  "authored_records": {
+    "journal_content_gate": "PASS",
+    "reflection_plg": "PASS",
+    "session_id": null
+  },
+  "source_tool_selftests": {
+    "scholarly_search": "6/6 suites PASS",
+    "enrich_references": "20/20 PASS"
+  },
+  "untitled_audit": {
+    "report": "untitled-audit.json",
+    "existing_suspects": 56,
+    "default_report_unchanged": true
+  },
+  "preservation": {
+    "named_source_data_root_pin_files": 8,
+    "all_previous_tracked_files_unchanged_from_base": true
+  },
+  "independent_review": {
+    "status": "PASS",
+    "reviewer": "Codex root agent",
+    "receipt": "review.json"
+  },
+  "evidence_grade": "Local incremental wrapper compilation with a locked private cache and strict axiom closure; not a fresh-environment replay, hosted CI, integration or publication.",
+  "remaining_obligations": [
+    "Named integrator must add intended imports and run combined checks.",
+    "Finite represented biseparability is the explicit predicate; no general reconstruction classification.",
+    "Local tomography, reconstruction, calibration and statistical coverage remain separate.",
+    "Measured low fidelity does not imply separability or identify a constructed control density."
+  ]
+}
