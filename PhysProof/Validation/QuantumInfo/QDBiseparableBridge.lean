@@ -1,0 +1,257 @@
+/- @dashboard
+id: qd_biseparable_bridge
+label: QD setting B — sharp all-cut biseparable ceiling
+domain: quantum_info
+phase: 3
+difficulty: hard
+blocks:
+blockedBy: branching_state_cuts, qd_branching_b_bridge
+witness_level: declared
+desc: Computes a common fidelity ceiling for the actual six-qubit B target across all nontrivial physical cuts, with attainment by the previously constructed photon-5 product.
+relevance: Completes the all-cut obligation while preserving the measured interval and separating a model-dependent witness from experimental reconstruction.
+ref: Chen et al., Science Bulletin 64, 580–585 (2019), Eq.1 and §III; Bourennane et al., PRL 92, 087902 (2004), Appendix
+url: https://doi.org/10.1016/j.scib.2019.03.032
+-/
+
+/- PLAIN
+The system qubit makes one side of every physical split orthogonal.
+The other side's branch overlap is a product of local cosines, bounded
+by the photon-5 cosine. Thus every finite mixture of products, even
+using different splits, has fidelity at most (5+sqrt(5))/8 with the
+ideal B target. The photon-5 product attains that value.
+confidence: 100
+breaks: The result uses the source's ideal balanced six-qubit state and
+rotations. It does not reconstruct the measured density matrix or turn
+the stored uncertainty into a statistical confidence guarantee.
+-/
+
+import PhysProof.Physics.Quantum.BranchingStateCuts
+import PhysProof.Validation.QuantumInfo.QDBranchingBBridge
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.style.longLine false
+
+open scoped BigOperators TensorProduct
+
+namespace PhysProof.Validation.QDBiseparableBridge
+
+open GHZBipartitionMap BranchingStateCuts QDBranchingBBridge
+
+/-- The system bit and first three environmental bits have orthogonal branches;
+the weak half-angles are the source's 36 and 50 degrees. -/
+noncomputable def halfAngles (i : Fin 6) : ℝ :=
+  if i = 4 then angle5 else if i = 5 then angle6 else Real.pi / 2
+
+theorem system_overlap_zero : Real.cos (halfAngles 0) = 0 := by
+  norm_num [halfAngles, Fin.ext_iff]
+
+theorem local_overlap_bounds (i : Fin 6) :
+    0 ≤ Real.cos (halfAngles i) ∧ Real.cos (halfAngles i) ≤ Real.cos angle5 := by
+  have h5 := overlap5_domain
+  have h6nonneg : 0 ≤ Real.cos angle6 := Real.cos_nonneg_of_mem_Icc (by
+    unfold angle6
+    constructor <;> linarith [Real.pi_pos])
+  have h65 : Real.cos angle6 ≤ Real.cos angle5 := by
+    apply Real.cos_le_cos_of_nonneg_of_le_pi
+    · unfold angle5
+      positivity
+    · unfold angle6
+      linarith [Real.pi_pos]
+    · unfold angle5 angle6
+      linarith [Real.pi_pos]
+  fin_cases i <;> norm_num [halfAngles, Fin.ext_iff] <;> first | exact h5.1 | exact ⟨h6nonneg, h65⟩
+
+/-- Exact identification of the general product branch with the four excited
+basis amplitudes already used for the published source model. -/
+theorem rotatedProduct_halfAngles : rotatedProduct halfAngles =
+    ((Real.cos angle5 : ℂ) * (Real.cos angle6 : ℂ)) •
+      EuclideanSpace.basisFun (Fin 6 → Bool) ℂ (excitedAssignment false false) +
+    ((Real.cos angle5 : ℂ) * (Real.sin angle6 : ℂ)) •
+      EuclideanSpace.basisFun (Fin 6 → Bool) ℂ (excitedAssignment false true) +
+    ((Real.sin angle5 : ℂ) * (Real.cos angle6 : ℂ)) •
+      EuclideanSpace.basisFun (Fin 6 → Bool) ℂ (excitedAssignment true false) +
+    ((Real.sin angle5 : ℂ) * (Real.sin angle6 : ℂ)) •
+      EuclideanSpace.basisFun (Fin 6 → Bool) ℂ (excitedAssignment true true) := by
+  classical
+  ext z : 1
+  simp only [rotatedProduct, productVector, EuclideanSpace.basisFun_apply,
+    PiLp.add_apply, PiLp.smul_apply, PiLp.single_apply, smul_eq_mul]
+  simp only [Fin.prod_univ_succ]
+  simp only [funext_iff, Fin.forall_fin_succ]
+  norm_num [halfAngles, localRotation, excitedAssignment, Fin.ext_iff]
+  simp only [show (2 : Fin 5).succ = 3 from rfl,
+    show (2 : Fin 4).succ.succ = 4 from rfl,
+    show (2 : Fin 3).succ.succ.succ = 5 from rfl]
+  by_cases h0 : z 0 = true <;> simp [h0]
+  by_cases h1 : z 1 = true <;> simp [h1]
+  by_cases h2 : z 2 = true <;> simp [h2]
+  by_cases h3 : z 3 = true <;> simp [h3]
+  cases z 4 <;> cases z 5 <;> simp
+
+theorem branchingVector_eq_targetB : branchingVector halfAngles = targetB := by
+  rw [branchingVector, rotatedProduct_halfAngles]
+  simp only [zeroVector, targetB]
+  module
+
+/-- Every nonempty proper physical split obeys the same exact ceiling. -/
+theorem targetB_all_cut_product_bound (S : NontrivialCut 6)
+    (x : LeftSpace S.val) (y : RightSpace S.val) (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) :
+    GHZFidelityWitness.pureFidelity targetB (cutProduct S.val x y) ≤ cutCeiling := by
+  rw [← branchingVector_eq_targetB, ← cutCeiling_eq]
+  exact all_cut_product_fidelity_le halfAngles 0 (Real.cos angle5) system_overlap_zero
+    (fun i => (local_overlap_bounds i).1) (fun i => (local_overlap_bounds i).2)
+    overlap5_domain.2 S x y hx hy
+
+/-- The finite biseparable bound allows a distinct physical cut for each
+component. The target and every cut map have been constructed, not supplied
+as decomposition hypotheses. -/
+theorem targetB_biseparable_bound {J : Type*} [Fintype J]
+    (cuts : J → NontrivialCut 6) (weight : J → ℝ)
+    (x : ∀ j, LeftSpace (cuts j).val) (y : ∀ j, RightSpace (cuts j).val)
+    (hw : ∀ j, 0 ≤ weight j) (hsum : ∑ j, weight j = 1)
+    (hx : ∀ j, ‖x j‖ = 1) (hy : ∀ j, ‖y j‖ = 1) :
+    GHZFidelityWitness.ensembleFidelity targetB weight
+      (fun j => cutProduct (cuts j).val (x j) (y j)) ≤ cutCeiling := by
+  rw [← branchingVector_eq_targetB, ← cutCeiling_eq]
+  exact all_cut_mixture_fidelity_le halfAngles 0 (Real.cos angle5) system_overlap_zero
+    (fun i => (local_overlap_bounds i).1) (fun i => (local_overlap_bounds i).2)
+    overlap5_domain.2 cuts weight x y hw hsum hx hy
+
+/-- Sharpness across all cuts is witnessed by the actual photon-5 product. -/
+theorem all_cut_ceiling_attained :
+    ∃ (S : NontrivialCut 6) (x : LeftSpace S.val) (y : RightSpace S.val),
+      ‖x‖ = 1 ∧ ‖y‖ = 1 ∧
+      GHZFidelityWitness.pureFidelity targetB (cutProduct S.val x y) = cutCeiling := by
+  exact ⟨⟨photon5Cut, photon5Cut_nontrivial⟩, productLeft, productRight 0,
+    productLeft_norm, productRight_norm 0, attaining_product_fidelity⟩
+
+/-- All-zero global product fidelity, derived from the orthogonal system factor. -/
+theorem zero_product_fidelity :
+    GHZFidelityWitness.pureFidelity targetB (zeroVector (Fin 6)) = 1 / 2 := by
+  have hz : inner ℂ (zeroVector (Fin 6)) (rotatedProduct halfAngles) = 0 := by
+    rw [zero_rotated_inner]
+    change (overlap halfAngles : ℂ) = 0
+    rw [overlap_eq_zero halfAngles 0 system_overlap_zero]
+    norm_num
+  have hr : inner ℂ (rotatedProduct halfAngles) (zeroVector (Fin 6)) = 0 := by
+    rw [← inner_conj_symm, hz]
+    simp
+  rw [← branchingVector_eq_targetB]
+  simp only [GHZFidelityWitness.pureFidelity, branchingVector, inner_smul_left,
+    inner_add_left, inner_self_eq_norm_sq_to_K, zeroVector_norm, hr]
+  norm_num [norm_inv, norm_star, abs_of_nonneg (Real.sqrt_nonneg 2),
+    inv_pow, Real.sq_sqrt]
+
+/-- Two genuinely different nontrivial cuts: photon 5 and the system. -/
+def mixedCuts : Fin 2 → NontrivialCut 6 :=
+  ![⟨photon5Cut, photon5Cut_nontrivial⟩, ⟨{0}, by exact ⟨by simp, ⟨1, by decide⟩⟩⟩]
+
+noncomputable def mixedLeft : (i : Fin 2) → LeftSpace (mixedCuts i).val :=
+  Fin.cases productLeft (Fin.cases (zeroVector _) (fun i => Fin.elim0 i))
+
+noncomputable def mixedRight : (i : Fin 2) → RightSpace (mixedCuts i).val :=
+  Fin.cases (productRight 0) (Fin.cases (zeroVector _) (fun i => Fin.elim0 i))
+
+noncomputable def mixedState (i : Fin 2) : Register 6 :=
+  cutProduct (mixedCuts i).val (mixedLeft i) (mixedRight i)
+
+theorem mixedCuts_distinct : (mixedCuts 0).val ≠ (mixedCuts 1).val := by decide
+
+theorem mixed_factors_normalized (i : Fin 2) : ‖mixedLeft i‖ = 1 ∧ ‖mixedRight i‖ = 1 := by
+  fin_cases i
+  · exact ⟨productLeft_norm, productRight_norm 0⟩
+  · exact ⟨zeroVector_norm, zeroVector_norm⟩
+
+theorem mixedState_zero : mixedState 0 = productState 0 := rfl
+
+theorem mixedState_one : mixedState 1 = zeroVector (Fin 6) := by
+  change cutProduct ({0} : Finset (Fin 6)) (zeroVector _) (zeroVector _) = _
+  exact cutProduct_branch _ 0
+
+/-- Both positive-weight components use actual normalized products at different
+cuts. Their fidelity lies inside the archived B interval, without asserting
+that this constructed ensemble is the experimental density operator. -/
+theorem heterogeneous_mixture_control :
+    (mixedCuts 0).val ≠ (mixedCuts 1).val ∧
+    (∀ i, ‖mixedLeft i‖ = 1 ∧ ‖mixedRight i‖ = 1) ∧
+    (∀ _i : Fin 2, (0 : ℝ) < 1 / 2) ∧ (∑ _i : Fin 2, (1 : ℝ) / 2) = 1 ∧
+    GHZFidelityWitness.ensembleFidelity targetB (fun _ : Fin 2 => (1 : ℝ) / 2)
+      mixedState = (9 + Real.sqrt 5) / 16 ∧
+    (9 + Real.sqrt 5) / 16 ∈ qdPhotonicBranchingFidelityB.interval := by
+  refine ⟨mixedCuts_distinct, mixed_factors_normalized, by norm_num, by norm_num, ?_, ?_⟩
+  · unfold GHZFidelityWitness.ensembleFidelity
+    rw [Fin.sum_univ_two, mixedState_zero, mixedState_one, attaining_product_fidelity,
+      zero_product_fidelity]
+    unfold cutCeiling
+    ring
+  · norm_num [Measurement.interval, qdPhotonicBranchingFidelityB]
+    have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+    constructor <;> nlinarith [Real.sqrt_nonneg 5]
+
+/-- The ideal target is not a product at any nontrivial physical cut. -/
+theorem targetB_not_product (S : NontrivialCut 6) :
+    ¬ ∃ (x : LeftSpace S.val) (y : RightSpace S.val),
+      ‖x‖ = 1 ∧ ‖y‖ = 1 ∧ targetB = cutProduct S.val x y := by
+  rintro ⟨x, y, hx, hy, heq⟩
+  have hb := targetB_all_cut_product_bound S x y hx hy
+  rw [← heq, ideal_target_above_cut_ceiling.1] at hb
+  exact (not_le_of_gt ideal_target_above_cut_ceiling.2) hb
+
+/-- Empty-side rotations collapse to the unique basis vector. -/
+theorem empty_rotated_branch :
+    rotatedProduct (fun i : {i : Fin 6 // i ∈ (∅ : Finset (Fin 6))} => halfAngles i) =
+      zeroVector {i : Fin 6 // i ∈ (∅ : Finset (Fin 6))} := by
+  classical
+  ext z : 1
+  have hz : z = fun _ => false := by
+    funext i
+    exact False.elim (Finset.notMem_empty i.val i.property)
+  subst z
+  simp [rotatedProduct, productVector, zeroVector, EuclideanSpace.basisFun_apply]
+
+/-- The empty split admits the ideal target itself as a normalized product of
+fidelity one. This falsifies the ceiling if the nontrivial-cut domain is dropped. -/
+theorem empty_cut_control :
+    ∃ (x : LeftSpace (∅ : Finset (Fin 6))) (y : RightSpace (∅ : Finset (Fin 6))),
+      ‖x‖ = 1 ∧ ‖y‖ = 1 ∧ targetB = cutProduct ∅ x y ∧
+      GHZFidelityWitness.pureFidelity targetB (cutProduct ∅ x y) = 1 := by
+  let x := zeroVector {i : Fin 6 // i ∈ (∅ : Finset (Fin 6))}
+  let y := (Real.sqrt 2 : ℂ)⁻¹ •
+    (zeroVector {i : Fin 6 // i ∉ (∅ : Finset (Fin 6))} +
+      rotatedProduct (fun i : {i : Fin 6 // i ∉ (∅ : Finset (Fin 6))} => halfAngles i))
+  have hc : cutIsometry ∅ targetB = x ⊗ₜ[ℂ] y := by
+    rw [← branchingVector_eq_targetB, cut_branchingVector, empty_rotated_branch]
+    simp [BranchingStateFidelity.branchTarget, x, y, TensorProduct.tmul_add,
+      TensorProduct.tmul_smul]
+  have hx : ‖x‖ = 1 := zeroVector_norm
+  have hy : ‖y‖ = 1 := by
+    have hn : ‖x ⊗ₜ[ℂ] y‖ = 1 := by rw [← hc]; simpa using targetB_norm
+    simpa [TensorProduct.norm_tmul, hx] using hn
+  have heq : targetB = cutProduct ∅ x y := by
+    apply (cutIsometry ∅).injective
+    simpa [cutProduct] using hc
+  exact ⟨x, y, hx, hy, heq, by rw [← heq]; exact ideal_target_above_cut_ceiling.1⟩
+
+example : ¬ (∅ : Finset (Fin 6)).Nonempty := by simp
+example : ‖targetB‖ = 1 := targetB_norm
+example : (mixedCuts 0).val ≠ (mixedCuts 1).val := mixedCuts_distinct
+
+#check branchingVector_eq_targetB
+#check targetB_biseparable_bound
+assert_pure_kernel system_overlap_zero
+assert_pure_kernel local_overlap_bounds
+assert_pure_kernel rotatedProduct_halfAngles
+assert_pure_kernel branchingVector_eq_targetB
+assert_pure_kernel targetB_all_cut_product_bound
+assert_pure_kernel targetB_biseparable_bound
+assert_pure_kernel all_cut_ceiling_attained
+assert_pure_kernel zero_product_fidelity
+assert_pure_kernel mixed_factors_normalized
+assert_pure_kernel mixedState_one
+assert_pure_kernel heterogeneous_mixture_control
+assert_pure_kernel targetB_not_product
+assert_pure_kernel empty_rotated_branch
+assert_pure_kernel empty_cut_control
+
+end PhysProof.Validation.QDBiseparableBridge

@@ -1,0 +1,22 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/scholarly-search.py",
+      "--self-test"
+    ],
+    "exit": 0,
+    "stdout": "scholarly-search.py --self-test: ALL 6 TEST SUITES PASSED\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/enrich-references.py",
+      "--self-test"
+    ],
+    "exit": 0,
+    "stdout": "enrich-references self-test: 20/20 OK (rejects the s738 mis-grafts, book reviews & folklore notes, keeps legitimate book enrichment, verifies Tier 1 resolvers)\n",
+    "stderr": ""
+  }
+]
