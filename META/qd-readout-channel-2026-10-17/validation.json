@@ -1,0 +1,73 @@
+{
+  "task": "qd-readout-channel-2026-10-17",
+  "base": "6d0d674d53bcc5f07a83af736a1411d8d5c7c5f0",
+  "dependency": "qd-repeated-witness-2026-10-17",
+  "recorded_at": "2026-10-17T22:09:42.699502+00:00",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean": "7f32e124a5aeb4cfc3d0355ef64a8e90e04f7a20d360789547879cd25a5ae99b",
+    "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean": "9a80cb7e9841b63d2ce7e2ff30a43908a9f4328f168b601d30e417eb72f1f4f5"
+  },
+  "source_frozen": true,
+  "targeted_build": {
+    "attempt": "target04",
+    "exit": 0,
+    "jobs": 8360,
+    "source_sha256": {
+      "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean": "016bbd20ed62e2fc1d88173c0d6e41195269d02182befedccb5d442c894f6ad7",
+      "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean": "284df9b74535532acd0a84deecfaa32f2741702ef294b0019f111e9b15532b04"
+    },
+    "new_module_warnings": 2,
+    "final_delta": "One whitespace edit and unnecessary tactic sequencing removed; final normal full validates current bytes."
+  },
+  "preflight": null,
+  "full_build": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof",
+      "PhysProof.Physics.Quantum.BinaryReadoutChannel",
+      "PhysProof.Validation.QuantumInfo.QDReadoutBridge"
+    ],
+    "source_sha256": {
+      "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean": "7f32e124a5aeb4cfc3d0355ef64a8e90e04f7a20d360789547879cd25a5ae99b",
+      "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean": "9a80cb7e9841b63d2ce7e2ff30a43908a9f4328f168b601d30e417eb72f1f4f5"
+    },
+    "source_frozen": true,
+    "time": "2026-10-17T22:06:20.189076+00:00",
+    "attempt": "full05",
+    "log": "full05.log",
+    "exit": 0,
+    "log_sha256": "b4b6393283d5efef2f13d4404048846d2423f1600b6c63ddfb86e7b0b9a63b37",
+    "jobs": 9091,
+    "root_linter_errors": 0,
+    "root_linter_declarations": 21861,
+    "root_linter_automatic_declarations": 22245,
+    "root_linters": 6,
+    "new_module_warnings": 0
+  },
+  "strict_pure_kernel_guards": 30,
+  "constructor_guards": [
+    "reportGiven",
+    "confused",
+    "lossy",
+    "retained"
+  ],
+  "no_new_sorry_tokens": true,
+  "scoped_source_audits": "PASS: scoped-audits.json",
+  "preservation": {
+    "named_files": 9,
+    "all_old_tracked_files_unchanged": true
+  },
+  "independent_review": {
+    "status": "PASS",
+    "receipt": "independent-review.json"
+  },
+  "source_tools": {
+    "scholarly_suites": 6,
+    "reference_checks": 20,
+    "offline_audit_report": "untitled-audit-output.json",
+    "default_report_unchanged": true
+  },
+  "resource_note": "Full05 launched under root grant; crossed messages briefly overlapped Casimir target03. Independent caches; no source changes. Local journal retains observation.",
+  "evidence_grade": "Local incremental wrapper compilation and strict axiom closure; not clean replay, hosted CI, integration, publication or calibration."
+}

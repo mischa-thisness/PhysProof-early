@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-10-17T22:04:06.031063+00:00",
+  "stage": "final conceptual review of target04 candidate",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean": "016bbd20ed62e2fc1d88173c0d6e41195269d02182befedccb5d442c894f6ad7",
+    "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean": "284df9b74535532acd0a84deecfaa32f2741702ef294b0019f111e9b15532b04"
+  },
+  "result": "PASS",
+  "findings": [
+    "Confusion effects positive and normalized with rates in [0,1]; true input probability is from actual Born distribution.",
+    "Affine acceptance and uniform max-rate discrepancy derive the former calibration premise.",
+    "Fixed retention rates define one three-outcome POVM; normalized selected law explicitly requires positive Born denominator.",
+    "Boundary product density populates all three outcomes yet selected forty-trial product acceptance exceeds one half.",
+    "Direct constructor guards now cover reporting law, noisy POVM, lossy POVM and retained probability law.",
+    "Normalized classical reportGiven plus Born-to-classical-postprocessing identity makes confusion-channel semantics explicit.",
+    "Compared every final change with initially reviewed candidate: only proof/API repairs, added reporting/zero-retention results, guards and style cleanup; no weakened statement."
+  ],
+  "limits": [
+    "Target04 and full-root validation remain separate receipts; this review establishes mathematical statement and scope assessment.",
+    "Parameters are model inputs; no measured calibration or local apparatus.",
+    "Retained iid law does not derive a stopping process over attempted measurements."
+  ]
+}

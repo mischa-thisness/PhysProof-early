@@ -1,0 +1,172 @@
+/- @dashboard
+id: qd_readout_bridge
+label: Derived calibration for a noisy target-witness readout
+domain: quantum_info
+phase: 3
+difficulty: medium
+blocks:
+blockedBy: binary_readout_channel, qd_repeated_witness_bridge
+desc: Derives the repeated-test calibration premise from a fixed confusion channel and exhibits selection bias from asymmetric loss.
+relevance: Noisy readout can be bounded uniformly; retaining selected detections requires a separate denominator.
+ref: Chen et al. (2019), tomography supplement; detector model derived here
+url: https://arxiv.org/html/1808.07388v2
+-/
+/- PLAIN
+A one-percent error in either report direction gives a proved error envelope
+for the fixed forty-copy test. Those percentages are model parameters, not
+measurements from the paper. Keeping yes reports more often than no reports
+can make a product-state control appear to pass almost always.
+confidence: 100
+breaks: Fixed channel rates, independent copies and the target instrument are supplied; this does not calibrate or reanalyse the existing tomography experiment.
+-/
+import PhysProof.Physics.Quantum.BinaryReadoutChannel
+import PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge
+
+/-!
+The original paper reconstructs a density from 729 local Pauli settings and
+reports a resampling uncertainty. It supplies neither the fixed confusion
+rates below nor a uniform target-POVM calibration or fair-loss guarantee.
+The current results preserve those stored values and distinguish the ideal
+global projector, classical reporting channel, and retained conditional law.
+Forty retained copies are a different resource protocol from forty attempted
+copies; no fixed-attempt success count or postselection-free guarantee follows.
+-/
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.style.longLine false
+open scoped BigOperators
+noncomputable section
+namespace PhysProof.Validation.QDReadoutBridge
+open BinaryReadoutChannel FiniteEnsembleWitness RepeatedMeasurementWitness
+open QDBranchingBBridge QDDensityWitnessBridge QDRepeatedWitnessBridge
+
+def onePercent : Confusion where
+  alpha := 1/100
+  beta := 1/100
+  alpha_nonneg := by norm_num
+  alpha_le_one := by norm_num
+  beta_nonneg := by norm_num
+  beta_le_one := by norm_num
+
+/-- Uniform calibration is derived from the actual measurement effects. -/
+theorem one_percent_uniform (ρ : MState (Fin 6 → Bool)) :
+    |yesProbability (confused (targetPOVM targetB targetB_norm) onePercent) ρ -
+      acceptance targetB targetB_norm ρ| ≤ 1/100 := by
+  exact calibrated_to_delta _ ρ onePercent (1/100) (by norm_num [onePercent])
+    (by norm_num [onePercent])
+
+/-- No final calibration premise is assumed by this finite-test bridge. -/
+theorem one_percent_false_positive (ρ : MState (Fin 6 → Bool))
+    (hρ : RepresentedBiseparable ρ) :
+    allSuccess ((confused (targetPOVM targetB targetB_norm) onePercent).measure ρ) 40 < 1/20 :=
+  forty_trial_false_positive ρ hρ _ (one_percent_uniform ρ)
+
+theorem one_percent_null_sharp (ρ : MState (Fin 6 → Bool))
+    (hρ : RepresentedBiseparable ρ) (n : ℕ) :
+    allSuccess ((confused (targetPOVM targetB targetB_norm) onePercent).measure ρ) n ≤
+      (1/100 + (98/100)*cutCeiling)^n := by
+  apply allSuccess_bound
+  have h := monotone_ceiling (targetPOVM targetB targetB_norm) ρ
+    onePercent cutCeiling (by norm_num [onePercent]) (represented_acceptance_bound ρ hρ)
+  convert h using 1
+  norm_num [onePercent]
+
+/-- Both endpoint errors are attained by explicit normalized densities. -/
+theorem endpoints_attained :
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      (density targetB targetB_norm) = 99/100 ∧
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      (density flippedTarget flippedTarget_norm) = 1/100 := by
+  have hi : yesProbability (targetPOVM targetB targetB_norm)
+      (density targetB targetB_norm) = 1 := by
+    change acceptance targetB targetB_norm (density targetB targetB_norm) = 1
+    rw [acceptance_pure, ideal_target_above_cut_ceiling.1]
+  have hz : yesProbability (targetPOVM targetB targetB_norm)
+      (density flippedTarget flippedTarget_norm) = 0 := flipped_target_zero_acceptance
+  constructor <;> rw [confused_probability] <;> norm_num [hi,hz,onePercent]
+
+theorem noisy_ideal_power :
+    allSuccess ((confused (targetPOVM targetB targetB_norm) onePercent).measure
+      (density targetB targetB_norm)) 40 = (99/100 : ℝ)^40 ∧
+    (1/2 : ℝ) < (99/100 : ℝ)^40 ∧ (99/100 : ℝ)^40 < 1 := by
+  constructor
+  · rw [allSuccess_eq]; change (yesProbability _ _)^40 = _; rw [endpoints_attained.1]
+  · norm_num
+
+def biasedRetention : Retention where
+  yes := 9/10
+  no := 1/100
+  yes_nonneg := by norm_num
+  yes_le_one := by norm_num
+  no_nonneg := by norm_num
+  no_le_one := by norm_num
+
+theorem ceiling_gt_nine_tenths : (9/10 : ℝ) < cutCeiling := by
+  have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+  have hn := Real.sqrt_nonneg (5 : ℝ)
+  unfold cutCeiling
+  nlinarith
+
+theorem boundary_retention_positive :
+    0 < retention (targetPOVM targetB targetB_norm) boundaryDensity biasedRetention := by
+  rw [retention_eq]
+  change 0 < biasedRetention.yes * acceptance _ _ _ + biasedRetention.no * (1-acceptance _ _ _)
+  rw [boundary_acceptance]
+  norm_num [biasedRetention]
+  linarith [cutCeiling_pos]
+
+def selectedBoundary : ProbDistribution Bool :=
+  retained (targetPOVM targetB targetB_norm) boundaryDensity biasedRetention boundary_retention_positive
+
+/-- All three raw outcomes have positive mass; no denominator-zero trick is used. -/
+theorem all_loss_outcomes_populated :
+    ∀ o : Option Bool, 0 < ((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure
+      boundaryDensity o : ℝ) := by
+  intro o
+  have hc : yesProbability (targetPOVM targetB targetB_norm) boundaryDensity = cutCeiling :=
+    boundary_acceptance
+  cases o with
+  | none =>
+    rw [loss_discard, hc]
+    norm_num [biasedRetention]
+    nlinarith [cutCeiling_pos, ideal_target_above_cut_ceiling.2]
+  | some b =>
+    cases b
+    · rw [loss_no,hc]
+      exact mul_pos (by norm_num [biasedRetention])
+        (sub_pos.mpr ideal_target_above_cut_ceiling.2)
+    · rw [loss_yes,hc]
+      exact mul_pos (by norm_num [biasedRetention]) cutCeiling_pos
+
+theorem selection_exceeds_99 : (99/100 : ℝ) < (selectedBoundary true : ℝ) := by
+  rw [selectedBoundary, retained_yes]
+  apply (lt_div_iff₀ boundary_retention_positive).2
+  rw [retention_eq]
+  change (99/100 : ℝ)*(biasedRetention.yes*acceptance _ _ _ +
+    biasedRetention.no*(1-acceptance _ _ _)) < biasedRetention.yes*acceptance _ _ _
+  rw [boundary_acceptance]
+  norm_num [biasedRetention]
+  linarith [ceiling_gt_nine_tenths]
+
+/-- A represented product input can pass forty retained trials with probability above one half. -/
+theorem selection_false_positive_control :
+    RepresentedBiseparable boundaryDensity ∧ (1/2 : ℝ) < allSuccess selectedBoundary 40 := by
+  refine ⟨boundary_represented, ?_⟩
+  rw [allSuccess_eq]
+  have h := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 99/100) selection_exceeds_99.le 40
+  have hnum : (1/2 : ℝ) < (99/100 : ℝ)^40 := by norm_num
+  linarith
+
+#check one_percent_false_positive
+#check selection_false_positive_control
+assert_pure_kernel one_percent_uniform
+assert_pure_kernel one_percent_false_positive
+assert_pure_kernel one_percent_null_sharp
+assert_pure_kernel endpoints_attained
+assert_pure_kernel noisy_ideal_power
+assert_pure_kernel ceiling_gt_nine_tenths
+assert_pure_kernel boundary_retention_positive
+assert_pure_kernel all_loss_outcomes_populated
+assert_pure_kernel selection_exceeds_99
+assert_pure_kernel selection_false_positive_control
+end PhysProof.Validation.QDReadoutBridge
