@@ -1,0 +1,30 @@
+{
+  "donor": "/home/mischa/.codex/worktrees/qd-readout-channel/PhysProof",
+  "method": "cp -a --reflink=always",
+  "donor_lock": "/home/mischa/.codex/worktrees/qd-readout-channel/PhysProof/.lake-build.lock",
+  "destination": "/home/mischa/.codex/worktrees/qd-attempted-trials/PhysProof/.lake",
+  "shared_writable_symlink": false,
+  "time": "2026-10-17T22:58:14.624544+00:00",
+  "directory_checks": {
+    ".lake": {
+      "is_symlink": false,
+      "inode_distinct": true
+    },
+    ".lake/build": {
+      "is_symlink": false,
+      "inode_distinct": true
+    },
+    ".lake/packages": {
+      "is_symlink": false,
+      "inode_distinct": true
+    },
+    ".lake/packages/mathlib": {
+      "is_symlink": false,
+      "inode_distinct": true
+    },
+    ".lake/packages/mathlib/.lake/build": {
+      "is_symlink": false,
+      "inode_distinct": true
+    }
+  }
+}
