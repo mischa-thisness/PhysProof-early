@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+  <!-- LAYOUT
+    (20, 26, 540, 12, "SESSION 965 · OS QUOTIENT SYMMETRIES, L2 VACUUM PROJ & MUTUAL INFO")
+    (20, 42, 540, 10, "Pure-kernel OS quotient symmetries + L2 vacuum/fluctuation split + Grid mutual info")
+    (32, 72, 235, 10, "1. SCHWARTZ OS QUOTIENT SYMMETRIES")
+    (32, 90, 235, 9.5, "osSpaceReflect & osPermute on OSPreHilbert B hB")
+    (32, 108, 240, 9, "• osNullSubmodule_le_comap_positiveTimeSpaceReflect")
+    (32, 124, 240, 9, "• osNullSubmodule_le_comap_positiveTimePermute")
+    (32, 140, 240, 9, "• osSpaceReflect_involutive & osPermute_symm_apply")
+    (32, 156, 240, 9, "• osSpaceReflect_osPermute (commutation on quotient)")
+    (32, 172, 240, 9, "• osInnerProduct_osSpaceReflect & _osPermute")
+    (32, 190, 240, 9, "24 pure-kernel declarations in SchwartzTestFunctions")
+    (317, 72, 245, 10, "2. L2 VACUUM PROJ & GRID MUTUAL INFO")
+    (317, 90, 245, 9.5, "‖f‖² = ‖vacuumProj f‖² + ‖fluctuationProj f‖²")
+    (317, 108, 245, 9, "• inner_vacuumProj_fluctuationProj = 0")
+    (317, 124, 245, 9, "• transfer_zero_pow_succ_fluctuationProj = 0")
+    (317, 140, 245, 9, "• sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul")
+    (317, 156, 245, 9, "• mutualInformation_compl_right : I(A:Aᶜ) = 2 S(A)")
+    (317, 172, 245, 9, "• mutualInformation_le_half_log_add_boundary_sq")
+    (317, 190, 245, 9, "35 new pure-kernel theorems (59 total in s965)")
+    (32, 235, 530, 10, "Build: 9079/9079 jobs (0 errors, 21708 decls) · R4 queue: 0 unverified · Axioms: 131 (2 debt)")
+  -->
+  <rect x="0" y="0" width="600" height="260" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <text x="20" y="26" fill="#e6edf3" font-size="12" font-weight="bold">SESSION 965 · OS QUOTIENT SYMMETRIES, L2 VACUUM PROJ &amp; MUTUAL INFO</text>
+  <text x="20" y="42" fill="#8b949e" font-size="10">Pure-kernel OS quotient symmetries + L2 vacuum/fluctuation split + Grid mutual info</text>
+
+  <!-- Left panel: Schwartz OS Quotient Symmetries -->
+  <rect x="20" y="54" width="275" height="150" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="32" y="72" fill="#3fb950" font-size="10" font-weight="bold">1. SCHWARTZ OS QUOTIENT SYMMETRIES</text>
+  <text x="32" y="90" fill="#e6edf3" font-size="9.5">osSpaceReflect &amp; osPermute on OSPreHilbert B hB</text>
+  <text x="32" y="108" fill="#8b949e" font-size="9">• osNullSubmodule_le_comap_positiveTimeSpaceReflect</text>
+  <text x="32" y="124" fill="#8b949e" fill-opacity="1" font-size="9">• osNullSubmodule_le_comap_positiveTimePermute</text>
+  <text x="32" y="140" fill="#58a6ff" font-size="9">• osSpaceReflect_involutive &amp; osPermute_symm_apply</text>
+  <text x="32" y="156" fill="#8b949e" font-size="9">• osSpaceReflect_osPermute (commutation on quotient)</text>
+  <text x="32" y="172" fill="#58a6ff" font-size="9">• osInnerProduct_osSpaceReflect &amp; _osPermute</text>
+  <text x="32" y="190" fill="#3fb950" font-size="9" font-weight="bold">24 pure-kernel declarations in SchwartzTestFunctions</text>
+
+  <!-- Right panel: L2 Vacuum Projection & Grid Mutual Info -->
+  <rect x="305" y="54" width="275" height="150" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+  <text x="317" y="72" fill="#58a6ff" font-size="10" font-weight="bold">2. L2 VACUUM PROJ &amp; GRID MUTUAL INFO</text>
+  <text x="317" y="90" fill="#e6edf3" font-size="9.5">‖f‖² = ‖vacuumProj f‖² + ‖fluctuationProj f‖²</text>
+  <text x="317" y="108" fill="#8b949e" font-size="9">• inner_vacuumProj_fluctuationProj = 0</text>
+  <text x="317" y="124" fill="#8b949e" font-size="9">• transfer_zero_pow_succ_fluctuationProj = 0</text>
+  <text x="317" y="140" fill="#d29922" font-size="9" font-weight="bold">• sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul</text>
+  <text x="317" y="156" fill="#8b949e" font-size="9">• mutualInformation_compl_right : I(A:Aᶜ) = 2 S(A)</text>
+  <text x="317" y="172" fill="#8b949e" font-size="9">• mutualInformation_le_half_log_add_boundary_sq</text>
+  <text x="317" y="190" fill="#3fb950" font-size="9" font-weight="bold">35 new pure-kernel theorems (59 total in s965)</text>
+
+  <!-- Bottom summary bar -->
+  <rect x="20" y="214" width="560" height="34" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="32" y="235" fill="#e6edf3" font-size="10">Build: 9079/9079 jobs (0 errors, 21708 decls) · R4 queue: 0 unverified · Axioms: 131 (2 debt)</text>
+</svg>

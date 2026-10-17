@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "s965-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "965",
+  "investigation_id": "schwartz-os-quotient-symmetries-2026-10-17",
+  "investigation_ids": [
+    "schwartz-os-quotient-symmetries-2026-10-17",
+    "wilson-transfer-l2-projection-gap-2026-10-17",
+    "grid-isoperimetry-mutual-info-2026-10-17"
+  ],
+  "title": "Osterwalder-Schrader quotient symmetry lifts, L2 Wilson transfer vacuum/fluctuation projection decomposition, and grid bipartite mutual information bounds",
+  "outcome": "Proved 24 pure-kernel Osterwalder-Schrader quotient symmetry declarations (positiveTimeSpaceReflect, positiveTimePermute, osSpaceReflect, osPermute, osSpaceReflect_osPermute, osInnerProduct_osSpaceReflect, osInnerProduct_osPermute) in SchwartzTestFunctions.lean (2570cfbcf, confirming Heartbeat 750's hypothesis), proved 22 pure-kernel orthogonal L2 vacuum/fluctuation projection declarations (vacuumProj, fluctuationProj, norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq, transfer_zero_pow_succ_fluctuationProj, sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le) in WilsonTransferL2SquareRoot.lean (dd54f36f3), proved 13 pure-kernel bipartite quantum mutual information declarations (mutualInformation, mutualInformation_compl_right, mutualInformation_le_half_log_add_boundary_sq, mutualInformation_eq_of_boundary_symmDiff_eq_zero, mutualInformation_le_linear_boundary_of_boundary_le) in GridIsoperimetry.lean (0311917b5), verified a full 9,079-job build (21,708 declarations), and rebuilt the Proof Atlas.",
+  "changes": [
+    "Proved positiveTimeSpaceReflect, coe_positiveTimeSpaceReflect, positiveTimeSpaceReflect_involutive, positiveTimePermute, coe_positiveTimePermute, positiveTimePermute_one, positiveTimePermute_symm_apply, positiveTimeSpaceReflect_positiveTimePermute, IsSpaceReflectInvariant, IsPermuteInvariant, positiveTimeReflectionPairing_spaceReflect, positiveTimeReflectionPairing_permute, osNullSubmodule_le_comap_positiveTimeSpaceReflect, osNullSubmodule_le_comap_positiveTimePermute, osSpaceReflect, osSpaceReflect_mk, osSpaceReflect_involutive, osPermute, osPermute_mk, osPermute_one, osPermute_symm_apply, osSpaceReflect_osPermute, osInnerProduct_osSpaceReflect, and osInnerProduct_osPermute in PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean.",
+    "Proved vacuumProj, fluctuationProj, vacuumProj_add_fluctuationProj, vacuumProj_apply_add_fluctuationProj_apply, vacuumProj_idempotent, vacuumProj_mul_self, fluctuationProj_idempotent, fluctuationProj_mul_self, vacuumProj_mul_fluctuationProj, fluctuationProj_mul_vacuumProj, vacuumProj_isSelfAdjoint, fluctuationProj_isSelfAdjoint, vacuumProj_adjoint_eq_self, fluctuationProj_adjoint_eq_self, inner_vacuumProj_fluctuationProj, inner_fluctuationProj_vacuumProj, norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq, transfer_zero_pow_succ_eq_vacuumProj, transfer_zero_pow_succ_fluctuationProj, re_inner_transfer_zero_pow_succ_self_eq_norm_vacuumProj_sq, norm_sqrtTransfer_sq_le_norm_mul_norm_transfer, and sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le in PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean.",
+    "Proved mutualInformation, mutualInformation_comm, mutualInformation_empty_left, mutualInformation_empty_right, mutualInformation_self, mutualInformation_compl_right, mutualInformation_compl_left, mutualInformation_subset_right, mutualInformation_subset_left, mutualInformation_le_add_vonNeumannEntropy, mutualInformation_le_half_log_add_boundary_sq, mutualInformation_eq_of_boundary_symmDiff_eq_zero, and mutualInformation_le_linear_boundary_of_boundary_le in PhysProof/Targets/GridIsoperimetry.lean."
+  ],
+  "uncertainty": "Lifting positive-time Euclidean translations (blockTranslate a with a_0 >= 0) to symmetric contraction operators on OSPreHilbert B hB and establishing positive-coupling fluctuation-subspace decay for WilsonTransferL2.transfer remain open.",
+  "next_decision": "Prove IsSpaceReflectInvariant and IsPermuteInvariant for reflectedProductForm (integral n) and lift positive-time Euclidean translations to OSPreHilbert B hB in SchwartzTestFunctions.lean, and prove fluctuation-subspace transfer correlation identities in WilsonTransferL2SquareRoot.lean.",
+  "evidence": [
+    {
+      "label": "Schwartz OS quotient symmetries validation receipt",
+      "path": "META/schwartz-os-quotient-symmetries-2026-10-17/validation.json"
+    },
+    {
+      "label": "Wilson L2 vacuum/fluctuation projection validation receipt",
+      "path": "META/wilson-transfer-l2-projection-gap-2026-10-17/validation.json"
+    },
+    {
+      "label": "Grid bipartite mutual information validation receipt",
+      "path": "META/grid-isoperimetry-mutual-info-2026-10-17/validation.json"
+    },
+    {
+      "label": "Session 965 journal",
+      "path": "JOURNAL/session-965.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T12:17:00.000000Z"
+}
