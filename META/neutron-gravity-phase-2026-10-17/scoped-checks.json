@@ -1,0 +1,41 @@
+{
+  "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "existing_validation_source_preserved_except_additions": true,
+  "scanned_theorems": 27,
+  "conditional_form_findings": [],
+  "new_plain_language_valid": true,
+  "new_svg_xml_valid": true,
+  "source_files": {
+    "PhysProof/Physics/Quantum/NeutronGravityPhase.lean": {
+      "sha256": "b7894288380ab5921b4e1b55cebf736331d4f85fe255ed6d2f28bc14c9e85c16",
+      "pure_kernel_guards": [
+        "rectangularPhase_from_energy",
+        "speedCorrection_bounds",
+        "energyFraction_from_energy",
+        "leadingPhase_deBroglie",
+        "wavelengthPhase_ratio",
+        "rectangularPhase_ratio_from_energy",
+        "observed_ratio",
+        "ratio_mem_of_bounded_offset",
+        "mass_ratio_bounds_with_correction",
+        "unbounded_offset_nonidentifiable",
+        "wavelengthPhase_zero_area",
+        "wavelengthPhase_zero_gravity",
+        "wavelengthPhase_reverse_area",
+        "declared_model_inputs_inhabited"
+      ]
+    },
+    "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean": {
+      "sha256": "e277bdd7199bca979175570b3c7ec6cfffc7cb61c3c39394a4fb283b51431376",
+      "pure_kernel_guards": [
+        "cow_neutron_phase_interval_exact",
+        "cow_mass_ratio_mem_of_phase_model",
+        "cow_mass_ratio_sensitivity_envelope",
+        "cow_ep_requires_negative_offset",
+        "cow_five_percent_mass_deficit_excluded",
+        "cow_ep_sensitivity_scenario_inhabited"
+      ]
+    }
+  },
+  "new_module_reachable_via_existing_validation_import": true
+}

@@ -1,0 +1,25 @@
+error: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:86:2: linarith failed to find a contradiction
+error: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:108:6: Tactic `apply` failed: could not unify the conclusion of `(le_div_iff₀ hv2).mp`
+warning: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:142:6: this tactic is never executed
+warning: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:142:6: 'ring' tactic does nothing
+warning: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:163:6: this tactic is never executed
+warning: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:163:6: 'ring' tactic does nothing
+error: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:217:0: assert_pure_kernel failed: 'PhysProof.NeutronGravityPhase.rectangularPhase_from_energy' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:218:0: assert_pure_kernel failed: 'PhysProof.NeutronGravityPhase.speedCorrection_bounds' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+warning: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+warning: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+warning: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+error: Lean exited with code 1
+error: build failed
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.Quantum.NeutronGravityPhase
+error: build failed

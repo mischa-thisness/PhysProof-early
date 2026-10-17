@@ -55,6 +55,7 @@ breaks: The interferometer rhombus shows one neutron split over two heights, but
   lab: "University of Missouri neutron interferometer (COW geometry)"
 -/
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Physics.Quantum.NeutronGravityPhase
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -170,5 +171,126 @@ theorem cow_neutron_phase_ep_deficit_falsified :
 #check CowNeutronPhaseTest
 #check cowNeutronPhaseTest_consistent
 #check cow_neutron_phase_ep_deficit_falsified
+
+/-! ## From a declared phase model to a conditional mass-ratio bound
+
+`NeutronGravityPhase` derives the rectangular-arm phase using the spatial
+phase law, uniform-field energy balance, fixed geometry, cancellation of the
+other path segments and de Broglie kinematics. It keeps the exact speed factor
+`2*v/(v+u)`. These are explicit model inputs, not full crystal/interferometer
+dynamics. The reference phase uses the same inertial mass and geometry under
+`mg = mi`, and must be nonzero.
+
+The pre-existing measurement, interval, theorem types and provenance above
+are preserved. The 1997 primary abstract supports a roughly one-percent
+discrepancy and roughly one-part-in-a-thousand statistical precision; this
+addition does not independently re-transcribe `0.992 ± 0.001` from its full
+text. Nor does it establish the older prose's unique systematic explanation.
+
+The `eta = 0.001`, `epsilon = 0.01` bounds below are conditional sensitivity
+scenarios, not new measurements or inferred uncertainty estimates. Applying
+them to the apparatus requires an independent calibration of the speed/energy
+fraction and of the residual normalized phase offset. A free fitted offset
+does not determine the gravitational-to-inertial mass ratio.
+-/
+
+open NeutronGravityPhase
+
+/-- The stored statistical interval, used without changing its endpoints. -/
+theorem cow_neutron_phase_interval_exact :
+    cow_neutron_phase_ratio.interval = Set.Icc ((991 : ℝ) / 1000) (993 / 1000) := by
+  norm_num [Measurement.interval, cow_neutron_phase_ratio]
+
+/-- Conditional mass-ratio inference from the exact rectangular-phase model.
+The measured normalized phase and independently bounded apparatus offset are
+connected to the physical path integral, not to a pre-assumed mass ratio. -/
+theorem cow_mass_ratio_mem_of_phase_model
+    (mi mg g length height v u hbar wavelength h observed offset eta epsilon : ℝ)
+    (hmi : 0 < mi) (hmg : 0 ≤ mg) (hlam : wavelength ≠ 0) (hh : h ≠ 0)
+    (hv : 0 < v) (hu : 0 ≤ u) (huv : u ≤ v) (hhbar : hbar ≠ 0)
+    (hkin : v = deBroglieSpeed mi wavelength h)
+    (hplanck : hbar = h / (2 * Real.pi))
+    (henergy : mi * v ^ 2 / 2 - mi * u ^ 2 / 2 = mg * g * height)
+    (href : wavelengthPhase mi mi g (length * height) wavelength h ≠ 0)
+    (heta : 0 ≤ eta) (hsmall : energyFraction v u ≤ eta)
+    (hmodel : observed = rectangularPhase mi length v u hbar /
+      wavelengthPhase mi mi g (length * height) wavelength h + offset)
+    (hobs : observed ∈ cow_neutron_phase_ratio.interval)
+    (hoffset : |offset| ≤ epsilon) :
+    mg / mi ∈ Set.Icc ((991 / 1000 - epsilon) / (1 + eta)) (993 / 1000 + epsilon) := by
+  have hsum : v + u ≠ 0 := ne_of_gt (by linarith)
+  have hratio := rectangularPhase_ratio_from_energy mi mg g length height v u hbar wavelength h
+    (ne_of_gt hmi) hlam hh (ne_of_gt hv) hsum hhbar hkin hplanck henergy href
+  rw [hratio] at hmodel
+  rw [cow_neutron_phase_interval_exact] at hobs
+  exact mass_ratio_bounds_with_correction (div_nonneg hmg (le_of_lt hmi)) heta
+    (speedCorrection_bounds hv hu huv hsmall) hmodel hobs hoffset
+
+/-- A sensitivity scenario: if the speed correction is at most 0.1% and an
+independently calibrated residual phase offset is at most 1%, the compatible
+nonnegative mass ratio lies in this interval. Neither bound is established
+for the physical experiment by this theorem. -/
+theorem cow_mass_ratio_sensitivity_envelope {ratio factor offset observed : ℝ}
+    (hratio : 0 ≤ ratio) (hfactor : 1 ≤ factor ∧ factor ≤ 1 + 1 / 1000)
+    (hmodel : observed = ratio * factor + offset)
+    (hobs : observed ∈ cow_neutron_phase_ratio.interval)
+    (hoffset : |offset| ≤ 1 / 100) :
+    ratio ∈ Set.Icc ((981 : ℝ) / 1001) (1003 / 1000) := by
+  rw [cow_neutron_phase_interval_exact] at hobs
+  have hb := mass_ratio_bounds_with_correction hratio (by norm_num : (0 : ℝ) ≤ 1 / 1000)
+    hfactor hmodel hobs hoffset
+  norm_num at hb ⊢
+  exact hb
+
+/-- Sign control: under EP, the slower upper arm raises the normalized
+model phase. Matching the stored interval therefore needs a negative
+apparatus offset of magnitude at least 0.007; the speed correction alone
+cannot account for the deficit. This does not identify its physical cause. -/
+theorem cow_ep_requires_negative_offset {v u observed offset : ℝ}
+    (hv : 0 < v) (hu : 0 ≤ u) (huv : u ≤ v)
+    (hmodel : observed = speedCorrection v u + offset)
+    (hobs : observed ∈ cow_neutron_phase_ratio.interval) :
+    offset ≤ -(7 : ℝ) / 1000 := by
+  have hf := (speedCorrection_bounds hv hu huv (le_refl (energyFraction v u))).1
+  rw [cow_neutron_phase_interval_exact] at hobs
+  linarith [hobs.2]
+
+/-- Falsifying control: a five-percent mass-ratio deficit stays excluded
+even with the explicitly assumed 0.1% speed and 1% offset allowances. -/
+theorem cow_five_percent_mass_deficit_excluded {ratio factor offset observed : ℝ}
+    (hratio : 0 ≤ ratio) (hdeficit : ratio ≤ 95 / 100)
+    (hfactor : 1 ≤ factor ∧ factor ≤ 1 + 1 / 1000)
+    (hmodel : observed = ratio * factor + offset)
+    (hoffset : |offset| ≤ 1 / 100) :
+    observed ∉ cow_neutron_phase_ratio.interval := by
+  intro hobs
+  have hb := cow_mass_ratio_sensitivity_envelope hratio hfactor hmodel hobs hoffset
+  linarith [hb.1]
+
+/-- Inhabited sensitivity scenario: nonzero unequal speeds permit EP and
+the stored central value under the stated offset envelope. The constructed
+offset demonstrates compatibility only; it is not an independent calibration. -/
+theorem cow_ep_sensitivity_scenario_inhabited :
+    ∃ offset : ℝ,
+      energyFraction 2001 2000 ≤ 1 / 1000 ∧
+      1 ≤ speedCorrection 2001 2000 ∧ speedCorrection 2001 2000 ≤ 1 + 1 / 1000 ∧
+      |offset| ≤ 1 / 100 ∧
+      (cow_neutron_phase_ratio.value : ℝ) = 1 * speedCorrection 2001 2000 + offset := by
+  refine ⟨992 / 1000 - speedCorrection 2001 2000, ?_⟩
+  norm_num [energyFraction, speedCorrection, cow_neutron_phase_ratio]
+
+#check cow_mass_ratio_mem_of_phase_model
+#check cow_mass_ratio_sensitivity_envelope
+#check cow_ep_requires_negative_offset
+#check cow_five_percent_mass_deficit_excluded
+
+example : (1 : ℝ) ∈ Set.Icc ((981 : ℝ) / 1001) (1003 / 1000) := by norm_num
+
+assert_pure_kernel cow_neutron_phase_interval_exact
+assert_pure_kernel cow_mass_ratio_mem_of_phase_model
+assert_pure_kernel cow_mass_ratio_sensitivity_envelope
+assert_pure_kernel cow_ep_requires_negative_offset
+assert_pure_kernel cow_five_percent_mass_deficit_excluded
+assert_pure_kernel cow_ep_sensitivity_scenario_inhabited
 
 end PhysProof
