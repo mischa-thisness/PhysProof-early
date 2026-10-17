@@ -1,0 +1,95 @@
+{
+  "task": "casimir-finite-motion-2026-10-17",
+  "base": "e76c7643cae0e37f63fb7825da4b9fc24dcbb730",
+  "dependency": "casimir-calibration-2026-10-17",
+  "recorded_at": "2026-10-17T20:01:04.281855+00:00",
+  "source_frozen": true,
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+    "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean": "a86c07b931f1494482a293aab435ff0d2834b16f259f9d31f9ee075bc86607bd"
+  },
+  "targeted_build": {
+    "attempt": "build-03",
+    "exit": 0,
+    "jobs": 3320,
+    "new_module_warnings": 0
+  },
+  "preflight": {
+    "attempt": "preflight-04",
+    "exit": 0,
+    "jobs": 9082,
+    "all_up_to_date": true,
+    "qualifies_as_full_build": false
+  },
+  "full_build": {
+    "attempt": "build-full-05",
+    "log": "build-full-05.log",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof",
+      "PhysProof.Physics.CondensedMatter.TorsionalFiniteMotion",
+      "PhysProof.Validation.CondensedMatter.CasimirFiniteMotionBridge"
+    ],
+    "exit": 0,
+    "jobs": 9082,
+    "root_linter_errors": 0,
+    "root_linter_declarations": 21840,
+    "root_linter_automatic_declarations": 22241,
+    "root_linters": 6,
+    "source_frozen": true
+  },
+  "strict_pure_kernel_guards": 16,
+  "no_new_sorry_tokens": true,
+  "scoped_source_audits": {
+    "conditional_form_findings": 0,
+    "direct_axiom_discharge_findings": 0,
+    "exfalso_findings": 0,
+    "plain_language_blocks": "PASS",
+    "receipt": "scoped-audits.json"
+  },
+  "authored_records": {
+    "journal_content_gate": "PASS",
+    "reflection_plg": "PASS",
+    "session_id": null
+  },
+  "source_tool_selftests": {
+    "scholarly_search": "6/6 suites PASS",
+    "enrich_references": "20/20 PASS"
+  },
+  "untitled_audit": {
+    "report": "untitled-audit.json",
+    "existing_suspects": 56,
+    "default_report_unchanged": true,
+    "new_source_provenance_claims": "No new empirical numbers or metadata replacements."
+  },
+  "preservation": {
+    "named_source_data_root_pin_files": 8,
+    "all_previous_tracked_files_unchanged_from_base": true,
+    "receipt": "preservation.json"
+  },
+  "independent_review": {
+    "status": "PASS",
+    "reviewer": "Codex root agent",
+    "receipt": "review.json",
+    "final_source_sha256": {
+      "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+      "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean": "a86c07b931f1494482a293aab435ff0d2834b16f259f9d31f9ee075bc86607bd"
+    },
+    "comparison": "Reviewer independently compared preserved build-02 snapshots to frozen final source."
+  },
+  "evidence_grade": "Local incremental wrapper compilation against a locked private reflink cache, plus strict pure-kernel axiom guards; not a fresh checkout replay, hosted CI, integration or publication.",
+  "retained_attempts": [
+    "build-01 failed",
+    "build-02 passed with warnings",
+    "build-03 final targeted",
+    "preflight-04 no-build",
+    "build-full-05 final full"
+  ],
+  "remaining_obligations": [
+    "Named integrator must add intended imports and run combined checks.",
+    "Curvature envelope and torque readout require empirical calibration.",
+    "Nonlinear orbit/period, damping and resonance estimator bridges remain unproved.",
+    "Linear lever geometry, materials, sphere-plane/PFA and prior measurement provenance remain separate."
+  ]
+}
