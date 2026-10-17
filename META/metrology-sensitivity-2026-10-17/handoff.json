@@ -1,0 +1,21 @@
+{
+  "task": "metrology-sensitivity-2026-10-17",
+  "author": "Codex metrology sensitivity worker",
+  "branch": "codex/metrology-sensitivity",
+  "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "source_commit": "5956656a8a08c605d75ceef5d1232339f537f67b",
+  "signature": "git verify-commit PASS; normal pre-commit hooks passed",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/MetrologySensitivity.lean": "9246f468a45c40d69344187a7dc44812ed1bc25c1b75b0306c937a8b237b3935",
+    "PhysProof/Validation/MetrologySensitivityBridge.lean": "5a8ff829b59bfb0281302d507bae786788fbefc65a519ca1f76f502ff044920e"
+  },
+  "validation": "Target8274 and full9081 PASS;22 strict guards; independent review PASS",
+  "preservation": "Original HeisenbergMetrologyTest 46893 bytes unchanged",
+  "limits": [
+    "No fresh clean replay or hosted CI",
+    "No integration or publication",
+    "Source attribution/uncertainty defect retained, not repaired",
+    "New standalone bridge requires canonical root import by integrator"
+  ],
+  "final_sha": "Pinned by registry submission after this evidence commit"
+}
