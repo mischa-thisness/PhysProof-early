@@ -1,0 +1,21 @@
+{
+  "reviewer": "/root/dashboard_refresh_audit",
+  "mode": "Independent read-only mathematical/source review; no builds or writes",
+  "result": "PASS",
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalPotentialError.lean": "238218abe292031c31b127d39c30753400fa7ddce9c2c5f3087bd0df725bbd0e",
+    "PhysProof/Validation/CondensedMatter/CasimirPotentialBridge.lean": "ef91b3ad8680c19cb08b75e02c8787a8f6d810093bf28ae7974af0e1704839f5"
+  },
+  "scope": [
+    "Full slab to all intermediate subsegments",
+    "Orientation-safe integral and factor1/6",
+    "Actual initial upper/endpoints lower estimates and derived barriers",
+    "Positive-gap constructed trajectory",
+    "Both-sign sharpness and inhabited strong-curvature control"
+  ],
+  "limits": [
+    "Global C2 remains explicit",
+    "No lifetime, period, escape or calibration inference"
+  ],
+  "attribution": "Reviewer collaboration message on2026-10-17; hashes independently confirmed"
+}
