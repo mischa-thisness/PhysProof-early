@@ -250,8 +250,8 @@ dX_t=X_t[1-(X_t/K_\theta)^\theta]dt+\sqrt{\sigma_\theta}X_t\,dW_t,
 \\ K_\theta>0,\quad \theta>0,\quad 0<\sigma_\theta<2.
 \end{gathered}
 \end{equation}
-we suppress the parameter subscript below. The zero-current stationary
-equation gives a generalized-gamma density
+we suppress the parameter subscript below. Setting the stationary current
+to zero gives the density
 \begin{equation}
 p_\theta(x)=\frac{\theta b^a}{\Gamma(a)}x^{\theta a-1}e^{-b x^\theta},
 \quad a=\frac{2/\sigma-1}{\theta}>0,
@@ -444,7 +444,9 @@ digest at the pinned release. Machine-readable access and hash receipts
 distinguish this infrastructure state from a scientific result. Fresh runs
 started for the 46 single-stage tasks in each track. Each receives one attempt,
 an explicit eight-hour solver limit and the release's two-CPU, 4-GiB memory
-configuration. Two trials run concurrently, one per track. Model inference
+configuration. The four-stage task has now also started in each track, using
+the controls described below. At most four trials run concurrently: one
+single-stage and one four-stage trial per track. Model inference
 uses GPT-6-Astra at \code{ultra}; native web search is live in the realistic
 track and disabled in the isolated track. The isolated agent permits
 \code{chatgpt.com}, \code{*.chatgpt.com}, \code{openai.com} and
@@ -452,26 +454,52 @@ track and disabled in the isolated track. The isolated agent permits
 they do not establish an endpoint-only inference restriction or zero network
 access. No grading feedback has been examined by the authoring context.
 
-The prepared harness pins the release and records every downloaded file's
-hash. Hidden reference answers and grading material remain outside solver
-contexts; explicitly supplied scholarly papers remain permitted environment
-inputs. Official
-solver contexts must be fresh and receive only the task instructions and
-permitted environment. Harbor's inspected single-step flow runs the solver,
+The harness pins the release and records every downloaded file's hash.
+Fresh solver contexts receive the task instructions and permitted environment,
+including explicitly supplied scholarly papers. Hidden reference answers,
+grader files, parent-context history and the Hugging Face credential are not
+supplied as solver inputs. Harbor's inspected single-step flow runs the solver,
 collects its artifacts and then invokes the verifier; tests are introduced
 for verification. Inspection found that Harbor 0.22.0's shared multi-step
 flow retains the previous verifier's \code{/tests} directory until the next
 verification, potentially exposing it to the intervening solver stage.
 The release requests separate verifier containers for all single-stage tasks
 but omits this setting for the four-stage density-functional task in both
-tracks. That multi-stage task is held pending a tested isolation correction
-and a cumulative 20-hour limit. The release also copies background papers
+tracks. Private copies of those two task configurations change only that
+setting to \code{separate}; all other payload bytes remain unchanged.
+
+Separate verifier containers alone do not close every feedback channel.
+Both containers mount the same host verifier-log directory. A synthetic
+detached solver process successfully watched grading logs and persisted a
+marker into the next stage, even though Harbor later archived those logs
+and left the mounted directory empty. Our four-stage adapter therefore stops
+live post-baseline processes inside the dedicated solver container after
+every solver phase, before artifact collection and grading. Baseline processes
+and legitimate task files persist. Synthetic controls retain the original
+failure and show that this cleanup prevents the tested watcher and late-write
+behaviors while preserving the file handoff. These are tests of the examined
+channel, not a proof of universal information-flow isolation. The already
+running single-stage jobs retain their original adapter; interpreting their
+eventual scores also requires checking trajectories for feedback access.
+
+A host-persisted monotonic clock supplies one 72\,000-second budget across
+the four solver stages. It starts before the first solver invocation, after
+initial setup and the process-baseline snapshot. Intervening grading and
+setup consume elapsed budget. Active solver calls expire and later calls
+are refused once the deadline passes; grading and cleanup may finish later.
+A separate Harbor per-stage ceiling of 72\,060 seconds permits cleanup after
+the inner deadline. An unrelated inner timeout retains its original
+classification. Cleanup failure stops that task environment and invalidates
+the attempt. These disclosed local harness changes preclude describing this
+condition as an unmodified reproduction of the published harness.
+
+The release also copies background papers
 into the isolated density-functional environment despite its README's
 description of an isolated track without supplied literature. We preserve
 this release-level discrepancy as a limitation of that condition. Credentials and
 hidden grading material are not paper artifacts.
 
-The planned run is one attempt per task. All answers must be frozen before
+The run uses one attempt per task, with no retries. All answers must be frozen before
 grading feedback is examined, and failures, timeouts and unattempted tasks
 must remain visible. Public-calculation results cannot substitute for fresh
 official submissions. An official outcome would measure the specified model,
@@ -487,6 +515,15 @@ task a mean reward. Consequently, a simple average over 47 task rewards gives
 a different weighting from the paper's 50-problem total. Reporting must retain
 the four individual stage outcomes and distinguish automatic grades, missing
 outputs, execution failures and the autonomous-DE task's manual-review status.
+The collector requires the exact pinned task identity set and all 94 completed
+task submissions across both tracks before exposing grading results. It hashes
+solver artifacts and symlink destination text without following symlinks, then
+seals the manifest. A timeout or execution exception cannot become an accepted
+score merely because Harbor also records a positive reward. A parent-level
+four-stage exception conservatively invalidates accepted scores for all four
+stages, while preserving their raw outcomes. Twelve synthetic checks and a
+separate review exercise these collection boundaries; they do not replace the
+later grading and trajectory audit.
 
 \section{Limitations and conclusions}
 The source inventory is complete relative to the explicitly enumerated
@@ -553,8 +590,11 @@ From a fresh reproduction checkout, the principal commands are:
       checks the new formal module; the default wrapper checks the root
       target separately until the new import is integrated.
 \end{enumerate}
-The official protocol, exact job configurations and adapter hash are in
-\code{official-run-protocol.json} and its referenced \code{harness} directory.
+The official protocols, exact job configurations and adapter hashes are in
+\code{official-run-protocol.json}, \code{official-multistep-protocol.json}
+and their referenced \code{harness} directory. The reviewed four-stage adapter
+comes from signed worker commit
+\code{947c4bcbf064387e7b741144e60929b81b7479cc}.
 Their local paths and authorized credentials require explicit local setup
 on another machine. \code{scripts/theophyseval-gpt6.py verify} checks the
 pinned payload without printing reference-answer contents. Raw jobs and
