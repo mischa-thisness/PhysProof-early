@@ -1,0 +1,36 @@
+{
+  "investigation": "schwartz-os-time-reflect-intertwining-2026-10-17",
+  "session": 961,
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "base_commit": "829d517a4847344ec3766190b184a8aad9e80a81",
+  "paths": [
+    "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+    "META/schwartz-os-time-reflect-intertwining-2026-10-17"
+  ],
+  "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions",
+  "build_status": "pass",
+  "declarations_added": [
+    "PhysProof.OSSchwartz.timeReflectSpacetime",
+    "PhysProof.OSSchwartz.timeReflectSpacetime_coord",
+    "PhysProof.OSSchwartz.timeReflectSpacetime_involutive",
+    "PhysProof.OSSchwartz.timeReflectSpacetime_zero",
+    "PhysProof.OSSchwartz.timeReflectSpacetime_neg",
+    "PhysProof.OSSchwartz.timeReflectConfig_sub",
+    "PhysProof.OSSchwartz.timeReflectConfig_blockDisp",
+    "PhysProof.OSSchwartz.timeReflect_blockTranslate",
+    "PhysProof.OSSchwartz.timeReflectConfig_blockPermConfig",
+    "PhysProof.OSSchwartz.timeReflect_permute",
+    "PhysProof.OSSchwartz.blockPermConfig_sub",
+    "PhysProof.OSSchwartz.blockPermConfig_blockDisp",
+    "PhysProof.OSSchwartz.permute_blockTranslate",
+    "PhysProof.OSSchwartz.SupportedInNegativeTime",
+    "PhysProof.OSSchwartz.negativeTimeSubmodule",
+    "PhysProof.OSSchwartz.mem_negativeTimeSubmodule",
+    "PhysProof.OSSchwartz.SupportedInPositiveTime.timeReflect",
+    "PhysProof.OSSchwartz.SupportedInNegativeTime.timeReflect",
+    "PhysProof.OSSchwartz.supportedInNegativeTime_timeReflect_iff",
+    "PhysProof.OSSchwartz.SupportedInNegativeTime.blockTranslate_of_time_nonpos"
+  ],
+  "pure_kernel": true,
+  "sorrys_added": 0
+}
