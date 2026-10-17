@@ -146,3 +146,12 @@ Fresh official solver contexts receive only their task and permitted environment
 This audit context, its results, and grader feedback must not be passed to them.
 Official attempts and scores belong to the coordinator's independent run records;
 this infrastructure supplement supplies no official passes.
+
+## Subsequent deadline and live-log correction
+
+See [deadline-followup.md](deadline-followup.md) for the later independently
+identified inner-timeout classification bug, surviving detached processes, and
+shared live verifier-log mount. Separate grader containers alone do not close
+the live-log watcher path. The followup preserves failing synthetic controls and
+adds tested DFT-only phase-end process cleanup. Earlier receipts remain evidence
+for their original fixed commit; use the followup manifest for updated sources.

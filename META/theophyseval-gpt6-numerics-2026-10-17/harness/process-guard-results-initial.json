@@ -1,0 +1,107 @@
+{
+  "kind": "synthetic infrastructure regression, not official evaluation",
+  "image": "python:3.13-slim",
+  "image_repo_digests": [
+    "python@sha256:70729b46c69b4f1e97c4822c1af3df53a1476cf5ddc6c087c0c10bc3a5678c2f"
+  ],
+  "cases": {
+    "unguarded": {
+      "exception": {
+        "type": "TaskWallDeadlineExceeded",
+        "message": "Task-wide wall deadline expired during solver stage (total budget 0.5 seconds)"
+      },
+      "solver_calls": 1,
+      "state": {
+        "baseline_alive": true,
+        "late_marker": true,
+        "child_started": true
+      },
+      "termination_receipts": []
+    },
+    "active": {
+      "exception": {
+        "type": "TaskWallDeadlineExceeded",
+        "message": "Task-wide wall deadline expired during solver stage (total budget 0.5 seconds)"
+      },
+      "solver_calls": 1,
+      "state": {
+        "baseline_alive": true,
+        "late_marker": false,
+        "child_started": true
+      },
+      "termination_receipts": [
+        {
+          "schema_version": 1,
+          "signaled": [
+            [
+              31,
+              "5594686"
+            ],
+            [
+              37,
+              "5594693"
+            ]
+          ],
+          "remaining_live_post_baseline": [],
+          "container_pid1_preserved": true,
+          "solver_phase_outcome": "TaskWallDeadlineExceeded"
+        }
+      ]
+    },
+    "later": {
+      "exception": {
+        "type": "TaskWallDeadlineExceeded",
+        "message": "Task-wide wall deadline exhausted before solver stage"
+      },
+      "solver_calls": 0,
+      "state": {
+        "baseline_alive": true,
+        "late_marker": false,
+        "child_started": true
+      },
+      "termination_receipts": [
+        {
+          "schema_version": 1,
+          "signaled": [
+            [
+              37,
+              "5595015"
+            ]
+          ],
+          "remaining_live_post_baseline": [],
+          "container_pid1_preserved": true,
+          "solver_phase_outcome": "completed"
+        },
+        {
+          "schema_version": 1,
+          "signaled": [],
+          "remaining_live_post_baseline": [],
+          "container_pid1_preserved": true,
+          "solver_phase_outcome": "TaskWallDeadlineExceeded"
+        }
+      ],
+      "repeated_expired_stage_preserves_classification": true
+    },
+    "inner": {
+      "exception": {
+        "type": "TimeoutError",
+        "message": "synthetic inner runtime timeout"
+      },
+      "solver_calls": 1,
+      "state": {
+        "baseline_alive": true,
+        "late_marker": false,
+        "child_started": false
+      },
+      "termination_receipts": [
+        {
+          "schema_version": 1,
+          "signaled": [],
+          "remaining_live_post_baseline": [],
+          "container_pid1_preserved": true,
+          "solver_phase_outcome": "TimeoutError"
+        }
+      ]
+    }
+  }
+}
