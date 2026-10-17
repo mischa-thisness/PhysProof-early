@@ -1,0 +1,84 @@
+{
+  "task": "claude-wilson-decay-rate-2026-10-16: Intrinsic strong-coupling correlation-decay rate as a defined ℝ≥0∞ object (M3 brick)",
+  "author": "Claude Fable worker loop",
+  "session_id": null,
+  "base": "3479d4c7cdfd03d268be539c6ee3ae0a54bd839b",
+  "branch": "claude/wilson-decay-rate",
+  "scope": [
+    "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayRate.lean",
+    "META/claude-wilson-decay-rate-2026-10-16"
+  ],
+  "files_changed": [
+    "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayRate.lean",
+    "META/claude-wilson-decay-rate-2026-10-16/README.md",
+    "META/claude-wilson-decay-rate-2026-10-16/validation.json",
+    "META/claude-wilson-decay-rate-2026-10-16/build-WilsonStrongCouplingDecayRate.log.gz"
+  ],
+  "declarations": [
+    "PhysProof.WilsonStrongCouplingDecayRate.ValidDecayRate (def, ℝ → ℝ → Prop)",
+    "PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_antitone",
+    "PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_four_log_two",
+    "PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_zero",
+    "PhysProof.WilsonStrongCouplingDecayRate.strongCouplingDecayRate (noncomputable def, ℝ → ℝ≥0∞)",
+    "PhysProof.WilsonStrongCouplingDecayRate.ofReal_le_strongCouplingDecayRate",
+    "PhysProof.WilsonStrongCouplingDecayRate.log_two_le_strongCouplingDecayRate",
+    "PhysProof.WilsonStrongCouplingDecayRate.strongCouplingDecayRate_pos",
+    "PhysProof.WilsonStrongCouplingDecayRate.strongCouplingDecayRate_le_iff",
+    "PhysProof.WilsonStrongCouplingDecayRate.strongCouplingDecayRate_zero",
+    "PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_decayRate (optional STEP 9)",
+    "PhysProof.WilsonStrongCouplingDecayRate.decayRate_le_strongCouplingDecayRate (optional STEP 9)"
+  ],
+  "build_commands": [
+    "cd /home/mischa/projects/PhysProof/.worktrees/claude-wilson-decay-rate && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayRate"
+  ],
+  "build_exit": 0,
+  "build_log": {
+    "path": "META/claude-wilson-decay-rate-2026-10-16/build-WilsonStrongCouplingDecayRate.log.gz",
+    "sha256": "3817cbc9a89689d7659dce73c03b7a944246df72aa46631dd76de241e459a2f2"
+  },
+  "axioms": [
+    "'PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_four_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.ofReal_le_strongCouplingDecayRate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.log_two_le_strongCouplingDecayRate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.strongCouplingDecayRate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.strongCouplingDecayRate_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.strongCouplingDecayRate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_decayRate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.decayRate_le_strongCouplingDecayRate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "guards": {
+    "assert_no_sorry": 10,
+    "assert_pure_kernel": 10,
+    "print_axioms": 10,
+    "inline_checks": 4,
+    "inline_examples": 5,
+    "sorry_count": 0
+  },
+  "plan_fixes_applied": [
+    "module docstring and ValidDecayRate docstring cite the landed sibling m2_four_uniform and state ValidDecayRate is its inner body at K := S.card (the M2 hypothesis class, no new class); the Example file is NOT imported",
+    "explicit imports PhysProof.Util.AssertPureKernel and Mathlib.Util.AssertNoSorry",
+    "STEP 6/7/8 use the `unfold strongCouplingDecayRate` fallback before le_iSup₂_of_le / iSup₂_le_iff / iSup₂_eq_top; STEP 8 closes the final natCast goal with `simpa using hn`",
+    "non-claims: nothing proved for β < 0 or β > 1/160; finiteness (≠ ⊤) not proved at any positive coupling; lower bound is one-sided; decayRate β is a different explicit object",
+    "N/L wording: 'every N and every nonzero L as in abs_covariance_four_uniform' (includes N = 0, N = 1, L = 1 exactly as M2)",
+    "STEP 9 optional theorems pass hβ : 0 < β and (by linarith : β < 1/80) to abs_covariance_four_exponential"
+  ],
+  "remaining_work": "None inside the brick scope: all eight required theorems plus the two optional STEP 9 theorems are closed with no sorry and pure-kernel axioms. Integrator wiring of the root import is outstanding (see integrator_requests). A later brick may lift ValidDecayRate to general d once WilsonStrongCouplingDecayGeneral lands; that sibling is not imported here.",
+  "limits": [
+    "strongCouplingDecayRate is a finite-volume correlation-decay rate in the extended plaquette-graph separation SeparatedAt; it is not a mass gap, not a spectral gap, not a transfer-matrix quantity, and not the referent of latticeGapSurvivesContinuumLimit_unconditional or uv_stability.",
+    "No infinite-volume limit, continuum limit or physical-distance conversion is asserted. m = 0 is always SeparatedAt, so that instance is only the prefactor bound.",
+    "Finiteness (strongCouplingDecayRate β ≠ ⊤) is NOT proved at any positive coupling; the lower bound ENNReal.ofReal (log 2) on [0,1/160] is one-sided. It could be ⊤ on the whole interval for all this brick proves.",
+    "Nothing is proved for β < 0 or β > 1/160.",
+    "strongCouplingDecayRate 0 = ⊤ is a zero-coupling feature (zero disjoint-support covariance), not a gap statement.",
+    "ValidDecayRate is a universal Prop; non-vacuity is inherited from M2's satisfiable hypothesis class and no nonzero-covariance instance is exhibited here, so no statement says the rate is attained.",
+    "Restricted to d = 4 at this pin.",
+    "The ℝ≥0∞ iSup is load-bearing; a real sSup would invert strongCouplingDecayRate_zero."
+  ],
+  "integrator_requests": [
+    "Add `import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayRate` to PhysProof.lean next to line 370 (after `import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay`).",
+    "If the M3 road entry in .roads.json is updated, keep the wording 'correlation-decay rate' and do not reuse docs/STRATEGY.md:59's phrase 'the defined lattice gap'.",
+    "Push the branch claude/wilson-decay-rate (worker did not push)."
+  ],
+  "recorded_at": "2026-10-17T04:47:39Z"
+}
