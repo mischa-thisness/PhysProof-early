@@ -1,0 +1,181 @@
+{
+  "purpose": "Synthetic infrastructure only, no official task score",
+  "attempts": [
+    {
+      "attempt": 1,
+      "private_job_dir": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/synthetic-codex-smoke/jobs/synthetic-gpt6-astra-001",
+      "trial_name": "smoke-task__CauPYvj",
+      "agent_info": {
+        "name": "codex",
+        "version": "0.162.0-alpha.2",
+        "model_info": {
+          "name": "gpt-6-astra",
+          "provider": "openai"
+        }
+      },
+      "verifier_result": {
+        "rewards": {
+          "reward": 0.0
+        }
+      },
+      "exception_info": null,
+      "artifact_present": false,
+      "official_benchmark": false,
+      "instruction_sha256": "48cc9b2dd153ff2a244be2cc9efcdbe4886123f4b1c5d19f464d58f2d3d12432",
+      "safe_turn_context": [
+        {
+          "model": "gpt-6-astra",
+          "effort": "ultra",
+          "cwd": "/app",
+          "approval_policy": "never",
+          "sandbox_policy": {
+            "type": "danger-full-access"
+          }
+        }
+      ],
+      "codex_log_sha256": "4919f6f2aec9b0352b16c0de13bd2501584bbe32fabb7c11801dc66265f12639"
+    },
+    {
+      "attempt": 2,
+      "private_job_dir": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/synthetic-codex-smoke/jobs/synthetic-gpt6-astra-002",
+      "trial_name": "smoke-task-with-helper__88bqFB7",
+      "agent_info": {
+        "name": "codex",
+        "version": "0.162.0-alpha.2",
+        "model_info": {
+          "name": "gpt-6-astra",
+          "provider": "openai"
+        }
+      },
+      "verifier_result": {
+        "rewards": {
+          "reward": 1.0
+        }
+      },
+      "exception_info": null,
+      "artifact_present": true,
+      "official_benchmark": false,
+      "instruction_sha256": "48cc9b2dd153ff2a244be2cc9efcdbe4886123f4b1c5d19f464d58f2d3d12432",
+      "artifact_exact_expected": true,
+      "artifact_bytes": [
+        83,
+        77,
+        79,
+        75,
+        69,
+        95,
+        79,
+        75,
+        10
+      ],
+      "artifact_sha256": "6bf54304794dbfec583c1803a48b575e8ebbcae31cb0c67f49a47ab49c312635",
+      "safe_turn_context": [
+        {
+          "model": "gpt-6-astra",
+          "effort": "ultra",
+          "cwd": "/app",
+          "approval_policy": "never",
+          "sandbox_policy": {
+            "type": "danger-full-access"
+          }
+        }
+      ],
+      "codex_log_sha256": "5479ecd74d5ab0ed9a91926929a665a77bb64d09529f5d3b683725eb9ac4039d"
+    },
+    {
+      "attempt": 3,
+      "private_job_dir": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/synthetic-codex-smoke/jobs/synthetic-gpt6-astra-003",
+      "trial_name": "smoke-task-explicit-echo__rtnadqj",
+      "agent_info": {
+        "name": "codex",
+        "version": "0.162.0-alpha.2",
+        "model_info": {
+          "name": "gpt-6-astra",
+          "provider": "openai"
+        }
+      },
+      "verifier_result": {
+        "rewards": {
+          "reward": 1.0
+        }
+      },
+      "exception_info": null,
+      "artifact_present": true,
+      "official_benchmark": false,
+      "instruction_sha256": "522b1917c81ce37c1bccd15051b3245aaf68292564f22c9a2c6af9ff3dbfdd06",
+      "artifact_exact_expected": true,
+      "artifact_bytes": [
+        83,
+        77,
+        79,
+        75,
+        69,
+        95,
+        79,
+        75,
+        10
+      ],
+      "artifact_sha256": "6bf54304794dbfec583c1803a48b575e8ebbcae31cb0c67f49a47ab49c312635",
+      "safe_turn_context": [
+        {
+          "model": "gpt-6-astra",
+          "effort": "ultra",
+          "cwd": "/app",
+          "approval_policy": "never",
+          "sandbox_policy": {
+            "type": "danger-full-access"
+          }
+        }
+      ],
+      "codex_log_sha256": "80c7ebf893bde65a83d49b327be98ddd02513f2c89f5e6fcfdaf3ad1bb946320"
+    },
+    {
+      "attempt": 4,
+      "private_job_dir": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/synthetic-codex-smoke/jobs/synthetic-gpt6-astra-004",
+      "trial_name": "smoke-task-installed-adapter__ZvJE4Xk",
+      "agent_info": {
+        "name": "codex",
+        "version": "0.162.0-alpha.2",
+        "model_info": {
+          "name": "gpt-6-astra",
+          "provider": "openai"
+        }
+      },
+      "verifier_result": {
+        "rewards": {
+          "reward": 1.0
+        }
+      },
+      "exception_info": null,
+      "artifact_present": true,
+      "official_benchmark": false,
+      "instruction_sha256": "522b1917c81ce37c1bccd15051b3245aaf68292564f22c9a2c6af9ff3dbfdd06",
+      "artifact_exact_expected": true,
+      "artifact_bytes": [
+        83,
+        77,
+        79,
+        75,
+        69,
+        95,
+        79,
+        75,
+        10
+      ],
+      "artifact_sha256": "6bf54304794dbfec583c1803a48b575e8ebbcae31cb0c67f49a47ab49c312635",
+      "safe_turn_context": [
+        {
+          "model": "gpt-6-astra",
+          "effort": "ultra",
+          "cwd": "/app",
+          "approval_policy": "never",
+          "sandbox_policy": {
+            "type": "danger-full-access"
+          }
+        }
+      ],
+      "codex_log_sha256": "747123181bc8fa2f0e31c0945ca00478131bbe2e90dd87129197142158ba0200"
+    }
+  ],
+  "correction": "Attempt2 was initially misreported because nested JSON escaping was misread; direct9byte comparison and verifier both pass. Attempt3 was therefore redundant, retained."
+}

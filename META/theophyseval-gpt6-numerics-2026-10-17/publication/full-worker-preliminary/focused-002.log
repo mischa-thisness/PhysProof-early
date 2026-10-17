@@ -1,0 +1,16 @@
+/home/mischa/projects/PhysProof/tests/node_modules/@puppeteer/browsers/lib/cjs/launch.js:314
+                reject(new Error([
+                       ^
+
+Error: Failed to launch the browser process!
+[1017/161610.369556:WARNING:chrome/app/chrome_main_linux.cc:84] Read channel stable from /opt/google/chrome/CHROME_VERSION_EXTRA
+[2455371:2455371:1017/161610.374935:FATAL:chrome/browser/process_singleton_posix.cc:313] Socket path too long: /home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/bt-almq4icb/com.google.Chrome.60c4db/SingletonSocket.
+
+
+TROUBLESHOOTING: https://pptr.dev/troubleshooting
+
+    at ChildProcess.onClose (/home/mischa/projects/PhysProof/tests/node_modules/@puppeteer/browsers/lib/cjs/launch.js:314:24)
+    at ChildProcess.emit (node:events:526:24)
+    at ChildProcess._handle.onexit (node:internal/child_process:323:12)
+
+Node.js v26.11.1

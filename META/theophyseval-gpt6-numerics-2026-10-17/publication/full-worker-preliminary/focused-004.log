@@ -1,0 +1,15 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Page overflow at 360: 384
+    at file:///home/mischa/.codex/worktrees/theophyseval-gpt6-numerics/PhysProof/META/theophyseval-gpt6-numerics-2026-10-17/publication/worker_browser_check.mjs:83:5 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.11.1

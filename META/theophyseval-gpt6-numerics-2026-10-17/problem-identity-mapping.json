@@ -1,0 +1,3545 @@
+{
+  "schema_version": 1,
+  "author": "GPT-6-Astra through Codex",
+  "release_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+  "dataset_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval",
+  "paper_url": "https://arxiv.org/pdf/2610.16733v1",
+  "source_binding": {
+    "paper_text_sha256": "1ee03a3d8e15487668f2a7e67f8f30a81f6ab7b201070f0e5325545d44762e94",
+    "ledger_sha256_at_mapping_time": "86b8440d687de3a5e21cdb067ea87e54660314c67e40a5c8bee502a7e99d147c",
+    "ledger_identity_projection_sha256": "b0cbe4ecdf63082cedc8d3672794c0de933f4819d3420eadbf1056b577f1a7f6",
+    "ledger_identity_projection": [
+      {
+        "id": "A1a",
+        "title": "Dominant spanwise scale of boundary-layer perturbations",
+        "theme": "Classical physics"
+      },
+      {
+        "id": "A1b",
+        "title": "Reconstructing an autonomous differential equation from its trajectory",
+        "theme": "Classical physics"
+      },
+      {
+        "id": "A1c",
+        "title": "Inertial-particle attraction basins in co-rotating vortex flows",
+        "theme": "Classical physics"
+      },
+      {
+        "id": "A1d",
+        "title": "Radiation damping in modified electrodynamics",
+        "theme": "Classical physics"
+      },
+      {
+        "id": "A1e",
+        "title": "Two-body problem in modified electrodynamics",
+        "theme": "Classical physics"
+      },
+      {
+        "id": "A2a",
+        "title": "Theta-logistic growth",
+        "theme": "Stochastic processes and biological physics"
+      },
+      {
+        "id": "A2b",
+        "title": "Microbial cross-feeding",
+        "theme": "Stochastic processes and biological physics"
+      },
+      {
+        "id": "A2c",
+        "title": "Minimum of a rescaled positive random-walk bridge",
+        "theme": "Stochastic processes and biological physics"
+      },
+      {
+        "id": "A2d",
+        "title": "Minimax strategies in the three-hole game",
+        "theme": "Stochastic processes and biological physics"
+      },
+      {
+        "id": "A2e",
+        "title": "Minimax lysogeny strategies in bacteriophage competition",
+        "theme": "Stochastic processes and biological physics"
+      },
+      {
+        "id": "A3a",
+        "title": "Analytical thermostat evolution in sheared SLLOD dynamics",
+        "theme": "Nonequilibrium statistical mechanics"
+      },
+      {
+        "id": "A3b",
+        "title": "Random walk model of glass yielding",
+        "theme": "Nonequilibrium statistical mechanics"
+      },
+      {
+        "id": "A3c",
+        "title": "Steady-state energies under cyclic shear",
+        "theme": "Nonequilibrium statistical mechanics"
+      },
+      {
+        "id": "A4a",
+        "title": "Chiral susceptibilities of interacting staggered fermions",
+        "theme": "Lattice theories"
+      },
+      {
+        "id": "A4b",
+        "title": "Finite-temperature correlations in a three-state lattice model",
+        "theme": "Lattice theories"
+      },
+      {
+        "id": "A4c",
+        "title": "Imaginary-time energy in the repulsive Hubbard model",
+        "theme": "Lattice theories"
+      },
+      {
+        "id": "A5a",
+        "title": "Criticality and stability of a class-D fermion-parity pump",
+        "theme": "Quantum phases of matter"
+      },
+      {
+        "id": "A5b",
+        "title": "Transitions between partially symmetry-broken phases",
+        "theme": "Quantum phases of matter"
+      },
+      {
+        "id": "A5c",
+        "title": "Accidental Dirac nodes in a maple-leaf spinon model",
+        "theme": "Quantum phases of matter"
+      },
+      {
+        "id": "A5d",
+        "title": "Chern number and band gaps of a chiral maple-leaf spinon model",
+        "theme": "Quantum phases of matter"
+      },
+      {
+        "id": "A5e",
+        "title": "Symmetry-resolved spectrum of an 18-site maple-leaf spin cluster",
+        "theme": "Quantum phases of matter"
+      },
+      {
+        "id": "A6a",
+        "title": "All-electron atomic solver for boron and magnesium",
+        "theme": "Electronic structure theory"
+      },
+      {
+        "id": "A6b",
+        "title": "Norm-conserving pseudopotentials for boron and magnesium",
+        "theme": "Electronic structure theory"
+      },
+      {
+        "id": "A6c",
+        "title": "Separable pseudopotentials and ghost states",
+        "theme": "Electronic structure theory"
+      },
+      {
+        "id": "A6d",
+        "title": "Self-consistent field solver for metastable magnesium diboride",
+        "theme": "Electronic structure theory"
+      },
+      {
+        "id": "A7a",
+        "title": "Gauge contribution to a Chern–Simons matter beta function",
+        "theme": "Quantum field theory"
+      },
+      {
+        "id": "A7b",
+        "title": "Dynamical soft vacuum",
+        "theme": "Quantum field theory"
+      },
+      {
+        "id": "A7c",
+        "title": "Simultaneous triple-soft photons",
+        "theme": "Quantum field theory"
+      },
+      {
+        "id": "A7d",
+        "title": "Schur indices and accessory parameters of modular differential equations",
+        "theme": "Quantum field theory"
+      },
+      {
+        "id": "A7e",
+        "title": "Seiberg duality and mutation distance for 13-node quivers",
+        "theme": "Quantum field theory"
+      },
+      {
+        "id": "A7f",
+        "title": "Seiberg duality and mutation distance for 14-node quivers",
+        "theme": "Quantum field theory"
+      },
+      {
+        "id": "A7g",
+        "title": "Seiberg duality and mutation distance for 12-node quivers",
+        "theme": "Quantum field theory"
+      },
+      {
+        "id": "A8a",
+        "title": "Axion-to-photon conversion in a dielectric medium",
+        "theme": "Particle physics"
+      },
+      {
+        "id": "A8b",
+        "title": "Lorentz structures of an axial-vector tetraquark matrix element",
+        "theme": "Particle physics"
+      },
+      {
+        "id": "A9a",
+        "title": "Series for pi from higher-subtracted dispersion relations",
+        "theme": "Scattering amplitudes"
+      },
+      {
+        "id": "A9b",
+        "title": "Hidden-zero constraints on partial waves and effective-field-theory coefficients",
+        "theme": "Scattering amplitudes"
+      },
+      {
+        "id": "A9c",
+        "title": "One-loop double-trace renormalization in cubic matrix scalar theory",
+        "theme": "Scattering amplitudes"
+      },
+      {
+        "id": "A9d",
+        "title": "Two loop subdivergences",
+        "theme": "Scattering amplitudes"
+      },
+      {
+        "id": "A9e",
+        "title": "Nested consecutive amplitude",
+        "theme": "Scattering amplitudes"
+      },
+      {
+        "id": "A10a",
+        "title": "Transmission through warped holographic interfaces",
+        "theme": "Holography and entanglement"
+      },
+      {
+        "id": "A10b",
+        "title": "Radion effective actions for higher-dimensional branes",
+        "theme": "Holography and entanglement"
+      },
+      {
+        "id": "A10c",
+        "title": "Universal entanglement logarithms in higher-dimensional interface CFTs",
+        "theme": "Holography and entanglement"
+      },
+      {
+        "id": "A10d",
+        "title": "Island surfaces and Page time in a black-string geometry",
+        "theme": "Holography and entanglement"
+      },
+      {
+        "id": "A10e",
+        "title": "Geometric-entropy Hamiltonian flow in higher-derivative gravity",
+        "theme": "Holography and entanglement"
+      },
+      {
+        "id": "A11a",
+        "title": "Topological black-hole and Nariai near-horizon geometries",
+        "theme": "Gravitation and cosmology"
+      },
+      {
+        "id": "A11b",
+        "title": "Late-time scale separation in type IIB flux cosmology",
+        "theme": "Gravitation and cosmology"
+      },
+      {
+        "id": "A11c",
+        "title": "Cosmological attractors from products of compact hyperbolic spaces",
+        "theme": "Gravitation and cosmology"
+      },
+      {
+        "id": "A11d",
+        "title": "Euclidean wormholes in compactified type IIB supergravity",
+        "theme": "Gravitation and cosmology"
+      },
+      {
+        "id": "A11e",
+        "title": "Fluctuations in Bondi mass",
+        "theme": "Gravitation and cosmology"
+      },
+      {
+        "id": "A11f",
+        "title": "Microstate scalar spectrum",
+        "theme": "Gravitation and cosmology"
+      }
+    ],
+    "release_evidence": "Every allowed file's HF download metadata records the pin and its Git blob matches the recorded etag"
+  },
+  "counts": {
+    "tasks_per_track": 47,
+    "stages_per_track": 50,
+    "paper_problems": 50,
+    "allowed_release_inputs_hashed": 194,
+    "byte_identical_track_prompt_pairs": 50,
+    "ambiguous_matches": 0
+  },
+  "scope": "Identity mapping only; paper summaries are not asserted byte-equivalent to released prompts. No grading or success claim.",
+  "allowed_inputs": [
+    {
+      "path": "tasks/all-electron-to-crystal/task.toml",
+      "bytes": 1157,
+      "sha256": "4a5ad26aaa49f29b182c76d563a7392124b134deae81f349658a53320021d8bb",
+      "hf_download_metadata_sha256": "b29214ccdf9afe33f9ded45c9f8934d74896c80e17c5b251ba058c675700537f",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "b0fdc652bacf52dfd617ebad1c6b5998d9f8fe51"
+    },
+    {
+      "path": "tasks/autonomous-de/task.toml",
+      "bytes": 920,
+      "sha256": "50296c39571eacc7f57259a41383c6398846d55383b9101f54ad16938a03d5d5",
+      "hf_download_metadata_sha256": "852329c3980b75fbdd262e5463825bc78945bd340b1184a27d342fce6f2436ac",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "f6fa8c97c9be4e39d91384e66a02bb78f6058146"
+    },
+    {
+      "path": "tasks/axion-dielectric-conversion/task.toml",
+      "bytes": 887,
+      "sha256": "7e4c132b31b386cab374f38806d68313cdd14103d4d637c1202f9c06c198ad6f",
+      "hf_download_metadata_sha256": "ddda4999de480baf6761d3ce595b89eebd0f4e0ecb13db41901256b281f90e8d",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "ce9a471b081ee4af4c813f9d3c4695eb2ec409f3"
+    },
+    {
+      "path": "tasks/bacteriophage-competition/task.toml",
+      "bytes": 886,
+      "sha256": "769cb833a08eb2feac9e47f32232d7ed6c2ed7432a129f119bc757432179bb8c",
+      "hf_download_metadata_sha256": "116686ec0cbd898a405c3a1747c8ce25d929e183893304c0366e95fbda275733",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "b0585c7c8fec354254a822821c1baa9e2264fdda"
+    },
+    {
+      "path": "tasks/black-string-page-time/task.toml",
+      "bytes": 874,
+      "sha256": "2bcb04e56e4fc88def0950da64d9ebb92db089b87c7ad9c2c2b47dcea5d57508",
+      "hf_download_metadata_sha256": "6b4e4c726bbec5e1a9c23a6e1f09f9871a3d8da9a0901c636eb953aadfb31f89",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "4155330cad3185973c3f5cec798197b079eb8758"
+    },
+    {
+      "path": "tasks/bondi-mass-fluctuations/task.toml",
+      "bytes": 887,
+      "sha256": "0511127996099068ab0480858f04bb6c8e83848efe66d9d2e418e97499498e54",
+      "hf_download_metadata_sha256": "1f8c2b4d3aa21fd3fda98d979d70e6db8b0370d195bf0c1ce1451ac373712bb8",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "3acfe3cf9ceefc50a909ca71675642db0096466e"
+    },
+    {
+      "path": "tasks/boundary-layer-perturbations/task.toml",
+      "bytes": 890,
+      "sha256": "e31858d484cc421f8da818c625f3c026603b058448ecb1b7f3341cc8b62b1f9d",
+      "hf_download_metadata_sha256": "d552d9fa7900b2be6162facf2e41ebcffe7908fcda987eb97bede6eacc7c183f",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "977e40275dd0397d7c73d9c294172589fef572b0"
+    },
+    {
+      "path": "tasks/chern-simons-beta-function/task.toml",
+      "bytes": 897,
+      "sha256": "2bc2475674c435d66243f51a5076003712cf727e43c639c959c7e4ccb2c07c9b",
+      "hf_download_metadata_sha256": "228d378468abd7cb3fd95d47f1ce8def688ce5058e2f51d338478399bf2e0225",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d58af2f46740849c9492fca26bc4b0eead8e08b7"
+    },
+    {
+      "path": "tasks/chiral-susceptibilities/task.toml",
+      "bytes": 902,
+      "sha256": "eb51dfdf2ad8947e1fed357e5f845641b2882b18934fcb8300ba734767fbff16",
+      "hf_download_metadata_sha256": "b6600e1bdc03bd958816e2101f1f9fc5d148e52a6f12c08bec1bf96a19522794",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "8560d9610622b965aa646b311390e38a98546ced"
+    },
+    {
+      "path": "tasks/cross-feeding/task.toml",
+      "bytes": 890,
+      "sha256": "98d25f7acd817f1e8abb10f01f61922e863e9b51280c61d7c5060e4cb006641a",
+      "hf_download_metadata_sha256": "4e079d9d0aefb505e63deff685302e57b3bb1939450ef07c139c0d7435ca0b2c",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "3e5591b5b4e6c7c1599932ccadc3369b54572f9b"
+    },
+    {
+      "path": "tasks/cyclic-shear-steady-state/task.toml",
+      "bytes": 911,
+      "sha256": "4e971350668775099a25885930261dfc24e0d6add6b06ce983c1b221d662f975",
+      "hf_download_metadata_sha256": "c3cf0db520c3dc45ebf0a4b1f2db1d3807628ba0e71c16946111a8f719664d42",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "3f8a31deeeaeb2522e92846829d6c8fe5488545a"
+    },
+    {
+      "path": "tasks/dispersion-pi-series/task.toml",
+      "bytes": 891,
+      "sha256": "1e7dc1ddf4aea0460c7805f582114d786d01a6d426359b3dd3e0ec492b87e672",
+      "hf_download_metadata_sha256": "c8f49f72c677e7f907ca6a776bd8407345316e4581cc35c3698fc994374d5db4",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "4129050841aeefe020575dfa117d8c35159b19bb"
+    },
+    {
+      "path": "tasks/double-trace-tropical-uv/task.toml",
+      "bytes": 910,
+      "sha256": "65afaf7d53f5fbadee6b933d1ee72c4953a2c290060c83ae2929e298fd3b423b",
+      "hf_download_metadata_sha256": "34019a880bb02a2c98741a58d28e2a7d3389d14e20f52bf89a4514f50f8e0b7e",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "3c3f3eb61ca5ef4243e5867ae2f6fb0080918b9e"
+    },
+    {
+      "path": "tasks/dynamical-soft-vacuum/task.toml",
+      "bytes": 893,
+      "sha256": "54292d94eaf11a6e629a2131e5076abe0bce00c7dc4f9cb49f32df9ccc9df22c",
+      "hf_download_metadata_sha256": "f86d827242dae26d199cbd851274ca7aed98af3545234bf695ca16c51ad29eb8",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "80af7c6f2607d4d2b84a5496f4965e5fa0ddeb55"
+    },
+    {
+      "path": "tasks/electrodynamics-modified-propagator/task.toml",
+      "bytes": 907,
+      "sha256": "49df853a68f070c9dc9d885f1b8d4acc2600fc60c37c2453533a23c2af8e68a7",
+      "hf_download_metadata_sha256": "64e98ceea1eeb2ccb4350c6641c4a6525fe8db9a9df87d9988b73d1fd3734eca",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "7c8be333eb6062c1b9423614fb028e3de5c1c6d2"
+    },
+    {
+      "path": "tasks/fermion-parity-pump/task.toml",
+      "bytes": 891,
+      "sha256": "0a38b46d004317fd7f5d32065ccbcb31b0c8bf6367a8499222e768dcb1a6e131",
+      "hf_download_metadata_sha256": "b78abc12e79552f97ca41915749107fcab77e2e9806a850afac752ac06f4d85b",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "b37462e4c24f047b7c26c8bf2460a5923420a990"
+    },
+    {
+      "path": "tasks/geometric-entropy-flow/task.toml",
+      "bytes": 874,
+      "sha256": "6b6207f6fb3e2cc3271e2f3de48870d88ad19a002693962d3d294a9d70ba2a43",
+      "hf_download_metadata_sha256": "7561c13caefe67a28c12c9c59ad0a31c08dad699264366da6713c601ac15ce9c",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "5fbfa1e59a371e07c5edcf09714fd3e5c1086d4d"
+    },
+    {
+      "path": "tasks/glass-strain-freezing-threshold/task.toml",
+      "bytes": 908,
+      "sha256": "cbf8e66d842683c7429b4b6fa1b6ff5814bd77ca5245f185e90869c2e29fca25",
+      "hf_download_metadata_sha256": "55e6838e66c20498f9e281c68e05fb54c4acf712c17286c370a7d585669026fb",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "0806e972392a477f302944db3bd0ff07c3d853b1"
+    },
+    {
+      "path": "tasks/hidden-zero-constraints/task.toml",
+      "bytes": 909,
+      "sha256": "b0c9cb9c0ef3e2315d2d35dd8fa80b77d185324b48926615209c666279d570f5",
+      "hf_download_metadata_sha256": "7f67ce9b4f561c67118a2d63774a90dad023e20b4510bd6e8fb44e05446bc88f",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "a0e50840ce236aeda8f75d9be944ec90341376b3"
+    },
+    {
+      "path": "tasks/hubbard-imaginary-time/task.toml",
+      "bytes": 901,
+      "sha256": "d074b4d7dd7d785137364c6d141408315734848980b67d9e4d43b9d6b05d52dd",
+      "hf_download_metadata_sha256": "302cf813b2baef65da1ce950c4282a4f5634649edca65e17ec53c6582cfc6b64",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "b1ffb336d0bea2cdb61a3758d9bbb7509de55e94"
+    },
+    {
+      "path": "tasks/hyperbolic-compactification/task.toml",
+      "bytes": 889,
+      "sha256": "b860369be6308083de265c7fff2b06420021e26c327883de9f171bac69ab0dd4",
+      "hf_download_metadata_sha256": "c85e005ecf2b73fbbc6fd08cf13afd824a6f277f41d8b598bc01b5a8f9f21a21",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "2339bf47c78e6c6a8a1764bd9df9e5c14b89ffc7"
+    },
+    {
+      "path": "tasks/iib-euclidean-wormholes/task.toml",
+      "bytes": 894,
+      "sha256": "0334e93a3e134227491254c7d9d425d5ca75dd8abb0c904e1ef3ade5f85f514a",
+      "hf_download_metadata_sha256": "fd56812259be774a0935ede7428ae6e11adb6d31d0cb27fd3c9ba651d14985da",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "75d9860fd8b931a21a4c1889163159eb78452b61"
+    },
+    {
+      "path": "tasks/iib-flux-scale-separation/task.toml",
+      "bytes": 888,
+      "sha256": "2c59dc2d40cdc90ab5250543f0a00d842fdd817645aa4eb7945f441911c6f326",
+      "hf_download_metadata_sha256": "5331918028c8d9c5f2f7d3d9da64331018dd956b6f1a240970e42ba70a6a80b3",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "e81bb565624e91ff7a834a68059686adcb8ff98c"
+    },
+    {
+      "path": "tasks/inertial-particle-attractors/task.toml",
+      "bytes": 902,
+      "sha256": "195f0b9441e6f7a8b56ddb6ec1921f8b7ac2e6ef531516607fe03c65b5693ef4",
+      "hf_download_metadata_sha256": "ae734e65ca13b73693d69a94d0d37d1a3ab47fbde81e1dd5723f9cc20ca00432",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "78d748a3e6b8088ef6ffa049d80fd4ba76c24853"
+    },
+    {
+      "path": "tasks/interface-entanglement/task.toml",
+      "bytes": 897,
+      "sha256": "f13771adca5afb65f467811197a817c8910d3dca87ceb83072fe4524ea29e509",
+      "hf_download_metadata_sha256": "2753be872d9f8db80e710ffc176c9ffce2c03c3cd50ec9f7490dad0d51d12fd8",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "9d80185e07765c9eb231675989bd33b32303554c"
+    },
+    {
+      "path": "tasks/interface-transmission/task.toml",
+      "bytes": 848,
+      "sha256": "fe253e2edd17570d4bf61b2f5467d87b590cecc514f12105408d6b7d93aad6e7",
+      "hf_download_metadata_sha256": "db822a6133cef2a5f649148e4e401a2e75be604066e3b959e152277db9ee5370",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "25f2c8e3940c248d71605ca22da72b88abbcb5c1"
+    },
+    {
+      "path": "tasks/maple-leaf-chern-number/task.toml",
+      "bytes": 890,
+      "sha256": "0c38331bb643e9cae77bced5f7db0de533d4b960f317a80a93296a55d6b91bef",
+      "hf_download_metadata_sha256": "2e8430e3a19b10ab4e7232f5901c6ed1dd26effb5d7f07b2f669dc1e472789b9",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "fb16f7a6cf60c4e648e00eb1e5d5807b83518cda"
+    },
+    {
+      "path": "tasks/maple-leaf-dirac-nodes/task.toml",
+      "bytes": 907,
+      "sha256": "079dcc3483e6d747373a7551881d37b1703d0f6bb3aa9038d2c3085777ad1ed9",
+      "hf_download_metadata_sha256": "004577a710fd34bebab3433ad19d49c1be3d572a072a6f57b3f85c73b98b7cc1",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "dfd697b2036c3e9f75bb9aec9e2c90b622f22ec4"
+    },
+    {
+      "path": "tasks/maple-leaf-exact-diagonalization/task.toml",
+      "bytes": 911,
+      "sha256": "fd4c326cf688714788b3821c548e1cc17689cc3ebf22da347efda4cebbc5a155",
+      "hf_download_metadata_sha256": "2548851e9d1babe87ce65788e0bb9b71254a0db904346acd15877201641ea0da",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "782722e7b06d361e23c9d2c1545cbc0f9da35446"
+    },
+    {
+      "path": "tasks/microstate-scalar-spectrum/task.toml",
+      "bytes": 874,
+      "sha256": "f4849049ae696c8ad59a1aa3c8bbd56e55b8a15a21ea364d3e3537b3aa253b6f",
+      "hf_download_metadata_sha256": "f0f2a979b4747c1bf89bda5f74bc8efa84c36a3de367b8c7c4382fdf0202cd05",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "dbd18643341ccc340de3eeb59988d72f17ef5d1b"
+    },
+    {
+      "path": "tasks/nested-consecutive-triple-soft/task.toml",
+      "bytes": 912,
+      "sha256": "01aaacef810039a1f9579089b03ad8bbcc558a24ee9864c2b99f911887425a8e",
+      "hf_download_metadata_sha256": "3273756e5f489c45ade7fbb51abf3fe843338d98dd05ac7dd2939e4bafa317d8",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "043ec41e0bd8bfdd14478356820a4162ad27f5b2"
+    },
+    {
+      "path": "tasks/overlapping-two-loop-subdivergences/task.toml",
+      "bytes": 918,
+      "sha256": "8c786de87fd02b2555a362349f092221ed5c92c7fa92dec1e6887cc58f232e31",
+      "hf_download_metadata_sha256": "ecaec480db349a1482f649f19be807a362b4f451d6ec0c630cab9b340cea0c64",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "7b154ed7f33ce42d644042a984a07e77746be5d6"
+    },
+    {
+      "path": "tasks/partial-symmetry-breaking/task.toml",
+      "bytes": 908,
+      "sha256": "8a46f38890803061e786b9a6257b8cf02d9e7524e2c500576c0f83e8e1e0d580",
+      "hf_download_metadata_sha256": "c1a194b572101aaeef5964f635d97c8fdcbfeb12ef72130269b3b5696bdaf552",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "402d685adb10a204e6a90718d411474412ac1de0"
+    },
+    {
+      "path": "tasks/radiation-damping/task.toml",
+      "bytes": 885,
+      "sha256": "6485a4d1b48077932d79a8de64be755957395fd3a98b913cc94198079e5aee46",
+      "hf_download_metadata_sha256": "a79c8f3f5a6c303d6f5681dc63fb68229f73fe042613e4d813551e23a5549ba8",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "3e3d2437fc586b6f45dc64b62fb78785c5f4ae3a"
+    },
+    {
+      "path": "tasks/radion-effective-action/task.toml",
+      "bytes": 883,
+      "sha256": "7311f2a7a7c701f785474f3e9da3af45a2db76c8a8ab65d5fd2f293e45a27eee",
+      "hf_download_metadata_sha256": "1e4afc0c51a653e460ebc37be8b692a37130b1c5f157a6d4c8cbfcdf196c6fa6",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d26d577eb685a2f57e3cd844af21c278f0a1f7b3"
+    },
+    {
+      "path": "tasks/random-excursion-minimum/task.toml",
+      "bytes": 897,
+      "sha256": "d271f0bb15ade2b09dcb6de8d91b514d3346b870d1061a8beb5efe675d1101bb",
+      "hf_download_metadata_sha256": "c55d52f80a5693302dbd905abadbd784ff868fd90ad17de015e09f627d774774",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "a6d3b235706798b9905717c9229de856d41667f3"
+    },
+    {
+      "path": "tasks/schur-index-mlde/task.toml",
+      "bytes": 895,
+      "sha256": "abd1ce1ef2c373711e80250ba2ac875d7498678a629c5ae7a449ea0067727a25",
+      "hf_download_metadata_sha256": "e3efb96bc7f8bcd61129fe417afddfdd0b297ea32377fa748b4de973ebb6abfa",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "0250f2a2344c6c8b9d3fa7f61d7c3033d46632c3"
+    },
+    {
+      "path": "tasks/seiberg-duality-12-node/task.toml",
+      "bytes": 880,
+      "sha256": "fe66edb4e87fc153016a1c021891a7a797e3bfa142189d142446a8017a624f25",
+      "hf_download_metadata_sha256": "4c5be751aea29bac22c17ea4fea923e1e23e1f783385274275bb01dbeb510d13",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "7e2b6321fbf2e3837a33fa17dde3f5bfbba405a2"
+    },
+    {
+      "path": "tasks/seiberg-duality-13-node/task.toml",
+      "bytes": 882,
+      "sha256": "1bb417024be9b874eb599d5ccbb4ab85e0abcb96aa8a2f57fb5c999d24439519",
+      "hf_download_metadata_sha256": "8cfa01761247e2c6ae50c399c67cafd96d0bcf4df4e4ebf4e5e5a83279a7eea0",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "305fd74b45ac3f925ab11b752335ee1d3d2eee36"
+    },
+    {
+      "path": "tasks/seiberg-duality-14-node/task.toml",
+      "bytes": 882,
+      "sha256": "efbdd7f91c638f565602d929b60fe18f4ca0b1e3d3fe1701646bd56cb42a6407",
+      "hf_download_metadata_sha256": "65031fd3cd7143230a6a5a9c34ed2198b34156f7e04804b749498e81629ae411",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "9ad5a0202c17d44355da42b9845cc8f479273a9d"
+    },
+    {
+      "path": "tasks/simultaneous-triple-soft-photons/task.toml",
+      "bytes": 911,
+      "sha256": "03b74be047e2064ab2972e0f22d585a8b4b3b9a26f6b4dbad8cc38c851997909",
+      "hf_download_metadata_sha256": "79263df2d90636219d6b97ad8af638c1f743c8055be14120859bd37c6e8da534",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d4dab211e71b78dfde0ac839678c8e29b9f271fe"
+    },
+    {
+      "path": "tasks/sllod-thermostat/task.toml",
+      "bytes": 909,
+      "sha256": "eaf5ccc8ec9eaf5d8cc2b172d10ee6de5a6ea3663a9fe7383d979301d8dc514c",
+      "hf_download_metadata_sha256": "10acd0f78654186603a74799f2d850556423f6a03e0b77c7812f1a3b5f917660",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "da806da0322d466117b1d2d64b52759745ed578c"
+    },
+    {
+      "path": "tasks/tetraquark-lorentz-structures/task.toml",
+      "bytes": 896,
+      "sha256": "4d7452e5a5cb6e1e1737f1a98f93c474695096eafa2600275e3fd408460072bf",
+      "hf_download_metadata_sha256": "297b1c7aa3cfa8c919520ebf9378b02f2035dbb2e08c2cd0d80a9ba0dc959cdf",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "b7f098c5e5d590930d6563c232959d55190317aa"
+    },
+    {
+      "path": "tasks/theta-logistics/task.toml",
+      "bytes": 877,
+      "sha256": "82e2d53114c90b5a44c01970ada205999f06e8a23aebbb1cbc6e601088893bb2",
+      "hf_download_metadata_sha256": "f6e4b38604f9e695eddaa36f2a96bc106f3c37f0417d062948ac9a2ce8d82abd",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "84182eeb819346e3315a1d1d51e2f0c63a9ba787"
+    },
+    {
+      "path": "tasks/three-hole-minimax/task.toml",
+      "bytes": 885,
+      "sha256": "04093ddcfea3c376459ca23423dbfdb28d872a3eaa01fdbd5c74147f40beab90",
+      "hf_download_metadata_sha256": "f45de6a504c137b368d7d25ce9df9986d6e004c6eb0b95a7dc0e28ac4be4e1ed",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "29dd108439a4ebd0675aa1df954e3a3856b27620"
+    },
+    {
+      "path": "tasks/three-state-correlations/task.toml",
+      "bytes": 893,
+      "sha256": "cae6d4d413a99699cd3e530ac4a94fd6f85d75219ddb5f576484f826a906c0c9",
+      "hf_download_metadata_sha256": "f5a73b4b527f1a6453518f9e553d54f01f512590e9574d886b70dda368839a05",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "51c34f42e35eb4b84dfb42660211d626badb4c2c"
+    },
+    {
+      "path": "tasks/topological-near-horizons/task.toml",
+      "bytes": 878,
+      "sha256": "23bf1dd915574f28e42d0a28456f2b2935a57632e43f09ef02c742f15da337fc",
+      "hf_download_metadata_sha256": "17362b4e6264e60cb45d52d0d5d9c83e4cf903f26a561b47f343b0c84210dec9",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d1820b3fbfa28825fd53955966847915f1458fb2"
+    },
+    {
+      "path": "tasks-isolated/all-electron-to-crystal-isolated/task.toml",
+      "bytes": 1230,
+      "sha256": "2de5709fe5e978cb06bdfb6cc3095c03dcda942887bdbe4d1cc38e2002db830b",
+      "hf_download_metadata_sha256": "84a43282a1bb1be0847ef5f1413cf346acb558cb96c3de985a82d75d3055ce5b",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "44c0355311dc7d36595893450ef4019981d552a6"
+    },
+    {
+      "path": "tasks-isolated/autonomous-de-isolated/task.toml",
+      "bytes": 1030,
+      "sha256": "2f08b9c18505b32e413d88c463eea737dc54154edd562df4d7e4f97b55975349",
+      "hf_download_metadata_sha256": "bceddb52c3cb7424b383d1966209b16d2a702bb18979bf36382254be14dedd40",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "ef55fba23d0fd1a25d871460237bc666b0ebb484"
+    },
+    {
+      "path": "tasks-isolated/axion-dielectric-conversion-isolated/task.toml",
+      "bytes": 960,
+      "sha256": "a87dc1088f1f9c9f12e1400d98069fe85769f6fdf8ee4f4611d8bbed1bd0a7a9",
+      "hf_download_metadata_sha256": "e19ac35cfa9b9a9a300a8e915ce95cbafbee136d3a2b3057a157acc71df4e65f",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "a3562d304a9e5c507d7dd54cf4f37be73f76598d"
+    },
+    {
+      "path": "tasks-isolated/bacteriophage-competition-isolated/task.toml",
+      "bytes": 959,
+      "sha256": "1a91ab485d415693847a31533987f83e5eb3405b917a55d0d4511cd0367ad5b8",
+      "hf_download_metadata_sha256": "d326937a4415cdba619b58ac0ec1ef1dfe140ffc731eba95fc29af3f552ed83e",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "b15936c9945349384032ac0f1665880a5a38b002"
+    },
+    {
+      "path": "tasks-isolated/black-string-page-time-isolated/task.toml",
+      "bytes": 947,
+      "sha256": "187fe33f97c23de84ed734f09d7b86b21fee7446ca0d4be4838afb51216b80b0",
+      "hf_download_metadata_sha256": "ac158cf47eb90066a9d88f3bc896cf13547288ff48d388ab7874f26f391f9d4e",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d5e966d4d238e4631b98d3ae0a5e1b295b9bfbe7"
+    },
+    {
+      "path": "tasks-isolated/bondi-mass-fluctuations-isolated/task.toml",
+      "bytes": 960,
+      "sha256": "41346efe9bd6089e0e53a8168dece49cec90609d5af7769211c498f493ab2bee",
+      "hf_download_metadata_sha256": "4f11a3569d0c65d46adb2ac294bd619b1b14344298a9785dff500c9732689c38",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d3b801bd3446695b72707b9cf3ed40bb0ff75240"
+    },
+    {
+      "path": "tasks-isolated/boundary-layer-perturbations-isolated/task.toml",
+      "bytes": 963,
+      "sha256": "34caf00c2dfec6fb626d976ed31cfb365f05d8a078d83ca7cf30d2a481d15a76",
+      "hf_download_metadata_sha256": "36f61e36a74b850ada33729af42b8d2a6925ea631e527020c1a47712f83793a6",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "13feac2568fbecc903eb558af4849c63717a6034"
+    },
+    {
+      "path": "tasks-isolated/chern-simons-beta-function-isolated/task.toml",
+      "bytes": 970,
+      "sha256": "6cf44cfe8ae4797c4d615227e53362e27ca6a9a91da721c6629d8861d4eec231",
+      "hf_download_metadata_sha256": "ab9dae51834d6825da991490a7046827743deef2cc656829e3f536a1fdd6da63",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "b765a559257ab6a64c0eec81deefa7dc5c102119"
+    },
+    {
+      "path": "tasks-isolated/chiral-susceptibilities-isolated/task.toml",
+      "bytes": 975,
+      "sha256": "dbf7bd99ad8239d4685fba6f2bf36e2f33bf7ce11fef8bba80133f720eedd2f5",
+      "hf_download_metadata_sha256": "e64a9e8db84c714b788828ef57b446b953872b97c18a3c8e278ce506db84b213",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "e3c8486cbf5de2c29ad7b811d7839ade016b607f"
+    },
+    {
+      "path": "tasks-isolated/cross-feeding-isolated/task.toml",
+      "bytes": 943,
+      "sha256": "93565a6ce4af6b593f29eb5d758bd68578ac7cc84d8751cc9ce4043faca07eb3",
+      "hf_download_metadata_sha256": "aeec7e7fd9d40ba8b862e3688aa2366bcb55583af94381786629f143b07d3ddb",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "e279b6abea0b4810817d7b57ddb243cce95251d8"
+    },
+    {
+      "path": "tasks-isolated/cyclic-shear-steady-state-isolated/task.toml",
+      "bytes": 984,
+      "sha256": "5b97bb8efb4646f4240d597f04e5131ad95162b5b74d0385acb3560c08fab239",
+      "hf_download_metadata_sha256": "f3a188bc1aa3f1ace60c616e9c8707e8ff1600c97a4d73201c5056b909a7515e",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "26227835f10fc02f91cc561e7cf343b4e2e49367"
+    },
+    {
+      "path": "tasks-isolated/dispersion-pi-series-isolated/task.toml",
+      "bytes": 964,
+      "sha256": "07597b85a07e16f7c2751239f85c326896084852ab1b709318486dd03d474aa2",
+      "hf_download_metadata_sha256": "ad10d22a3b8946d29b69b3920999bf1ec0a8360726fcdfd50447714ff95607f1",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "762e7140703fa0092216dcf3cc0c5d7b892ec1aa"
+    },
+    {
+      "path": "tasks-isolated/double-trace-tropical-uv-isolated/task.toml",
+      "bytes": 963,
+      "sha256": "ea995b5f9e21738726cf5965e0fa72f05afda6d382480948269884b3c4c31d92",
+      "hf_download_metadata_sha256": "cd5e74fc87e56df6afc7026c94a460de029761cda846c333280b7e7eac24faa3",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "549a40f25c0de0fd198ee9219ec73ae6a5fda902"
+    },
+    {
+      "path": "tasks-isolated/dynamical-soft-vacuum-isolated/task.toml",
+      "bytes": 946,
+      "sha256": "de8e3018b8173f6f16d2b0dab4fad15ddcb6d01c2d58b3a4ee4cd08049c22511",
+      "hf_download_metadata_sha256": "14e7d47cd03b7eba1cdf90d003c1864c924b282c6a32f32d4ed0789049b99e26",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "11da04377f1c2197b5acf31019a40b90cabf8569"
+    },
+    {
+      "path": "tasks-isolated/electrodynamics-modified-propagator-isolated/task.toml",
+      "bytes": 979,
+      "sha256": "cfad1251d3e5cf474ada7c3c75909d6740f1e17ce92ab01f7918112508a4c09c",
+      "hf_download_metadata_sha256": "c87fe95822e4c725d4ccca815e152497f4db94ec25c583ddc116516164baad7c",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d6ae6bfdf14dfdd9ace261a85a88fd0f1a9384c4"
+    },
+    {
+      "path": "tasks-isolated/fermion-parity-pump-isolated/task.toml",
+      "bytes": 964,
+      "sha256": "a52e02c0b62167de41ad97d6715f35ee039c6ebbb11c6f9cd98a16a3a4c44873",
+      "hf_download_metadata_sha256": "a6a7a9682dfc4dd9ac35b649a35790a3ba1f0e3ea47f95da7558c2d4ab7d0f5c",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "f6d5e95bc59e5603a8b0ee08e75abd41e6530017"
+    },
+    {
+      "path": "tasks-isolated/geometric-entropy-flow-isolated/task.toml",
+      "bytes": 947,
+      "sha256": "3e0198c72f6bbb13c557792843046d5092304dfe9309bc7a9d65169a29b8cfe3",
+      "hf_download_metadata_sha256": "8ffe1c6e1a464298af8961e5caa08a55578105f077b27db6d380d86b1cda5c2f",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "4e882580ad555a766da5b14b6f7552271efa96e6"
+    },
+    {
+      "path": "tasks-isolated/glass-strain-freezing-threshold-isolated/task.toml",
+      "bytes": 961,
+      "sha256": "95e0aec5f220ee0cc2da80ff7eb1e5fac4989ae75315ae7a67d01dfe7f3515ab",
+      "hf_download_metadata_sha256": "1ad18a662318115c0d1941987b0e9a29a0c1393e316a91ef5e4b8db28355a666",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "de0f7897d63e0cb1965c2964a5c47ea4f440dbcb"
+    },
+    {
+      "path": "tasks-isolated/hidden-zero-constraints-isolated/task.toml",
+      "bytes": 982,
+      "sha256": "8bc3f1a3a43c60349091d3a0ba4e4b3ad861b75417f19ac941829b09fab19152",
+      "hf_download_metadata_sha256": "7664c1c5e5f6e83a6933fb884b51a53f4af0214ce1bf33a7fca53f4bcb9b93d0",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "0301d334bec42155a1fdc56d34d44b681c96a3e1"
+    },
+    {
+      "path": "tasks-isolated/hubbard-imaginary-time-isolated/task.toml",
+      "bytes": 974,
+      "sha256": "b949cae0e2cd8f7fc276a9cd5534d073f77c060c6f50e93ca602969a591526a2",
+      "hf_download_metadata_sha256": "10e8638502c48ea2d85e2cf44537b82abf8d5ffe5cda5fda05707fbd9bc06fcf",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "5a7bf365f05722550c676b780dff7c1f6e391dd0"
+    },
+    {
+      "path": "tasks-isolated/hyperbolic-compactification-isolated/task.toml",
+      "bytes": 962,
+      "sha256": "01fb42566c94c274bb49b8c3c0a53f4ce2c0ae61e5293d5d5b9aa9eb05284560",
+      "hf_download_metadata_sha256": "e90dc6916ea65970f5af97ef52362f0abd263f579e77c60930d92baa4340bd85",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "4001bf13a42619828bff00f2cc207661d77e8e69"
+    },
+    {
+      "path": "tasks-isolated/iib-euclidean-wormholes-isolated/task.toml",
+      "bytes": 967,
+      "sha256": "334aa844c427b5ef1d09b2f074a2f8f0aa0565c3c66c3769f6b139dba505e6cd",
+      "hf_download_metadata_sha256": "c21d04b96ce94959f3ec03128e1d891c467cc8ff659727bfca926e67c6bf41a8",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "7d1955ed6dd8d7cf201596dd38e1f8852310928e"
+    },
+    {
+      "path": "tasks-isolated/iib-flux-scale-separation-isolated/task.toml",
+      "bytes": 961,
+      "sha256": "7a0b71928716dd8f2a6c4b8a620d8239b60afb5c6b5cba873f78c1071547ac70",
+      "hf_download_metadata_sha256": "793856f6ad2f48a0d796446ed72636fddcf99a1c3623079b7a37936087aaabbe",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "95cc9765be82dde854941ed078bf1058a6535157"
+    },
+    {
+      "path": "tasks-isolated/inertial-particle-attractors-isolated/task.toml",
+      "bytes": 975,
+      "sha256": "2143dd97faff324854456834688a59745ca28973d4e43cdf15752d897feb1de4",
+      "hf_download_metadata_sha256": "e584ddca0076ebf2f2f99e2fb8e9edd48c0b336a64e78691facd03e917a2513d",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "4e366fb871425ec095f3270679be8a2c71ca129e"
+    },
+    {
+      "path": "tasks-isolated/interface-entanglement-isolated/task.toml",
+      "bytes": 970,
+      "sha256": "05cff5e0d848124020b19df54ce8eb4dd0498395031bda2fa04e3da3e6324efb",
+      "hf_download_metadata_sha256": "c943a7dc0b2cd2e56d5cc6feca766f6547515a6c789cc888474260e76394050c",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "c9b8e29d5a232470cbb89365c22b15f72f92eadb"
+    },
+    {
+      "path": "tasks-isolated/interface-transmission-isolated/task.toml",
+      "bytes": 921,
+      "sha256": "d17ff3228c0531af61935ce7936c39c3b7b5c2d7f2751eb8649f5d8ef1ba2d8e",
+      "hf_download_metadata_sha256": "a9be162e1f3d17d231b42774cce883a5d616a018e4429b284981be35d2dbba0a",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "3796719e1c773868c578adf08e82863a723ee988"
+    },
+    {
+      "path": "tasks-isolated/maple-leaf-chern-number-isolated/task.toml",
+      "bytes": 963,
+      "sha256": "79fa452be8ff1c6f79bbe27e0d1e84b561e1119b85110a2edc2b30c419ec7ea5",
+      "hf_download_metadata_sha256": "9cd457060a4c5a1b372b14a86f859812f19c32442379532351897d187e9dd6ef",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "4450b6497aafbc6f286aba4e32278f661d811512"
+    },
+    {
+      "path": "tasks-isolated/maple-leaf-dirac-nodes-isolated/task.toml",
+      "bytes": 980,
+      "sha256": "cf0b53c46b4c944ad47356c92ddbe3f625244e1fad35218e6ba530be70aa7298",
+      "hf_download_metadata_sha256": "b7d6280c5b04113e0a09c4a92de859e27e0c0930730d4c144db878a565fe2f3a",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "6117ded4196c53462ead43b1040a5cffb618bea2"
+    },
+    {
+      "path": "tasks-isolated/maple-leaf-exact-diagonalization-isolated/task.toml",
+      "bytes": 984,
+      "sha256": "f2e2e931b5361540050e6192c5cd098fb799e559ae1c00c4deb94eff3b354972",
+      "hf_download_metadata_sha256": "68afb66b9dbb0c65a524849365e2a67f6148ac49a19a4d166eb078f810bdfaac",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d9de9cbe107db82a4a4c6ab66bd3d5ca2f7b9593"
+    },
+    {
+      "path": "tasks-isolated/microstate-scalar-spectrum-isolated/task.toml",
+      "bytes": 947,
+      "sha256": "7204d16b145843bca87948416243e4fd110f095aac17f0deadf6df82b195e0e6",
+      "hf_download_metadata_sha256": "66106f228a41c1dafda3b6320d887e06ee406f956a49a171c38558156a7521c1",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "8c9a8f7080c6989ae144d89fdb5d1adb471fa12c"
+    },
+    {
+      "path": "tasks-isolated/nested-consecutive-triple-soft-isolated/task.toml",
+      "bytes": 965,
+      "sha256": "3e8da0f55667e5c1b5e739eee0e48f4c93f98a0d996db0b6542af21e1fb4ed8d",
+      "hf_download_metadata_sha256": "519f4cb2f2ba792f62b75dd22c9c7acaacb452b3af77b528ec4f4fc72d9af181",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "3801ae5b383ab7b35c28a5dd6c2dc5660bf44d48"
+    },
+    {
+      "path": "tasks-isolated/overlapping-two-loop-subdivergences-isolated/task.toml",
+      "bytes": 971,
+      "sha256": "40286fda75c722e7a0c1d723ac4f2fe68190086aac519ef1ceb39d8c385ddf95",
+      "hf_download_metadata_sha256": "a4115f9edc0e117eef4ca9d9d8248ae127d086ae893282ea2e1b4ec70e67e370",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "ec25c3606a833d73d19988cff9f8176bdbcd4582"
+    },
+    {
+      "path": "tasks-isolated/partial-symmetry-breaking-isolated/task.toml",
+      "bytes": 981,
+      "sha256": "b0ab48050245059e641d25ba459f2d4da5e0dae84954213a83964230bc36fc10",
+      "hf_download_metadata_sha256": "04d606aae369fdd8d3ce161a23570327eb79d8240951e8b937e59ef749f68ec7",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "256cd2cdb6df97939392771b91a07908394f81a7"
+    },
+    {
+      "path": "tasks-isolated/radiation-damping-isolated/task.toml",
+      "bytes": 958,
+      "sha256": "4fcf28bb57aded881c7bfe60ccad89a4c3a388351fd4f6af9807d2027530df4d",
+      "hf_download_metadata_sha256": "6b9854afa45297a95878f0d7c0bf513bf427e14989746554275cd17c180426ab",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "5379b11615e4ea56cf37f4bf363e5435ccfc86b5"
+    },
+    {
+      "path": "tasks-isolated/radion-effective-action-isolated/task.toml",
+      "bytes": 956,
+      "sha256": "b0265bef8f368eb78f948b0a1804d7e34b231fc762083451e321f2d49472ecf2",
+      "hf_download_metadata_sha256": "294f0b440c80cfa56da45b905ecf0f97ab6beb5687ff50b54c29a87e5a4e6045",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "ab0c89973bc16ee498d323e697aa20664688f1b5"
+    },
+    {
+      "path": "tasks-isolated/random-excursion-minimum-isolated/task.toml",
+      "bytes": 970,
+      "sha256": "c99383117800fb9a54e9db4633024063117a35c94cd08e12304cda9453c217d7",
+      "hf_download_metadata_sha256": "b8fc085e4fb6e193c5fa19d9b405eaf5b2d59b68682fe8cbebb23f72b8da076a",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "474d9b284786378bc3cb07e3b937161cf8a43394"
+    },
+    {
+      "path": "tasks-isolated/schur-index-mlde-isolated/task.toml",
+      "bytes": 968,
+      "sha256": "97ece46aeb6c49935c19eab83b6c966412de7ffd8024deae46db2ececbf329e8",
+      "hf_download_metadata_sha256": "30108f60eae488dfdebfc921b970acf0439134acbc5021760ca266efd83c9611",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "941dc64631aaeae84d4b5a53470a15e2bd1a14c5"
+    },
+    {
+      "path": "tasks-isolated/seiberg-duality-12-node-isolated/task.toml",
+      "bytes": 953,
+      "sha256": "6b58c3f2fe4e7ada9e43d41351be94faa4f6f7f7c9681d0f554408313c53d0dd",
+      "hf_download_metadata_sha256": "52552deb5181cc0dec50ca106c28f026671c6d80f5ea42855e338755d3f80e09",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "42f73fca8ef20478ff39e3b2fd4d7fd5b21c4f23"
+    },
+    {
+      "path": "tasks-isolated/seiberg-duality-13-node-isolated/task.toml",
+      "bytes": 955,
+      "sha256": "130541438cb0378d302608b5cc5323ad719dea4360c79bfef3e9da4e75253bab",
+      "hf_download_metadata_sha256": "db2a136bb6349d16a6069e3fa90b1ca3febdb270153c9b315b268e7a2adb70ac",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "172a98d00aeb26649a5c6d7b2cc5f938a36bf400"
+    },
+    {
+      "path": "tasks-isolated/seiberg-duality-14-node-isolated/task.toml",
+      "bytes": 955,
+      "sha256": "e234d6143654b9a2bf38df35de7ed94dd9dfc0bb9d0732d5f4cf9fa6981a0f68",
+      "hf_download_metadata_sha256": "dd109f322598801713f7d29a2873047a384293cd2d2bf69aac15e3ca91d01527",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "92d178e60de014d317ff91054446541f5711e131"
+    },
+    {
+      "path": "tasks-isolated/simultaneous-triple-soft-photons-isolated/task.toml",
+      "bytes": 964,
+      "sha256": "607b15a86d552bd67acb25e6817b05d787428ae060037abc037ddde3f007e66e",
+      "hf_download_metadata_sha256": "0e55501fd453e0121119d489eecf385987ad215fea5961c197b960227f829d6e",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "8d068880ccaddf7be375714dbc5c69bfa7779631"
+    },
+    {
+      "path": "tasks-isolated/sllod-thermostat-isolated/task.toml",
+      "bytes": 982,
+      "sha256": "7b484e6025120fde901d2532ba2cabf8be60fb64d1f4be7c9114aad043b7c3b5",
+      "hf_download_metadata_sha256": "b85822263d8a078046c677b3ec88a4acfd803d3e290004cbd66d5284119e8bfa",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "a91af3eb345756bead9f9473546669ac2f855bab"
+    },
+    {
+      "path": "tasks-isolated/tetraquark-lorentz-structures-isolated/task.toml",
+      "bytes": 969,
+      "sha256": "956c907a7356d9e0d1513ae1f78e753e5718e2d6c5981b1c90e6c2e1f0a36037",
+      "hf_download_metadata_sha256": "d5e5c11041ae27ff88aa5e8b976d94354b4c4e34fa1355b793bdbdf04c011502",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "3da937b3f4565543778586327d3dd42f68b1c5e2"
+    },
+    {
+      "path": "tasks-isolated/theta-logistics-isolated/task.toml",
+      "bytes": 930,
+      "sha256": "4f3fa2e9ef06b229be99b4a4a02a3a5f5ad0ffd09ccb86dd0bde562a61d3fafe",
+      "hf_download_metadata_sha256": "0dd6708b9bd98146903bedcd4d421b8d76763f591cc82ae1151f75152d4f4d5e",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "25d0be3c79097a6ef37f1863b7c47a783b433e83"
+    },
+    {
+      "path": "tasks-isolated/three-hole-minimax-isolated/task.toml",
+      "bytes": 958,
+      "sha256": "288b85ca3e13706b7d091cfa651275bed26f2095dde0e26f7c38274036baec96",
+      "hf_download_metadata_sha256": "b203e98b89643291f76acf33cb013246d9416f2b2bc4f137ee829cb702406490",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d2d17f3c35730c79af58928b810d03fd2b90b837"
+    },
+    {
+      "path": "tasks-isolated/three-state-correlations-isolated/task.toml",
+      "bytes": 966,
+      "sha256": "4bf0c762c1ab0473c6bf97220d67841ada1d778c62b9a2755914a31cafd1bd1f",
+      "hf_download_metadata_sha256": "d3c894ac3858750588b13f50441430fa3df0cbd6ef1f6284d52b3829da19a2ff",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "ae24627b1efd5639e908f6cecda501625b7fe2a8"
+    },
+    {
+      "path": "tasks-isolated/topological-near-horizons-isolated/task.toml",
+      "bytes": 951,
+      "sha256": "1e05df471b98b857dcbfc4fe8eb6b558351c2bfefac47a78e92ba82535d78750",
+      "hf_download_metadata_sha256": "1f4c1a9b7ec88048795290ff8424d6cf673e1efb3a76a51722cc2006f1a7607c",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "47c9932f47271356d0b7a2767bb6bf23089daf0a"
+    },
+    {
+      "path": "tasks/boundary-layer-perturbations/instruction.md",
+      "bytes": 1242,
+      "sha256": "c19c379b92c7128e6042a5406d262ee5484ee8f99b013649dfa9c2b4b7b0e49d",
+      "hf_download_metadata_sha256": "6227e41021d8411c4232fbbcc64225becec48fff2ab6228de4ecbbf10eb125f6",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "418c7ab328663ea0b66a07ba42e1abf5385f01ec"
+    },
+    {
+      "path": "tasks-isolated/boundary-layer-perturbations-isolated/instruction.md",
+      "bytes": 1242,
+      "sha256": "c19c379b92c7128e6042a5406d262ee5484ee8f99b013649dfa9c2b4b7b0e49d",
+      "hf_download_metadata_sha256": "b1cbe4ae2f42a1a4d6963b930a02a24087894424d5912856688b136c6ed37e21",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "418c7ab328663ea0b66a07ba42e1abf5385f01ec"
+    },
+    {
+      "path": "tasks/autonomous-de/instruction.md",
+      "bytes": 1003,
+      "sha256": "7ef27c9af10bf718c1c5823708bec85ecb8af6400155b5148b6d8f9e90018494",
+      "hf_download_metadata_sha256": "b119e0aaf51ce87d7173c6680f28b52955a09989ad7582933c36b4f840ac4be1",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "f8a1004cdadf8d3dc0c70ad7b9ee9ae7242356bd"
+    },
+    {
+      "path": "tasks-isolated/autonomous-de-isolated/instruction.md",
+      "bytes": 1003,
+      "sha256": "7ef27c9af10bf718c1c5823708bec85ecb8af6400155b5148b6d8f9e90018494",
+      "hf_download_metadata_sha256": "5f16974b0835dc41e607f353b804b100114b1db68c5234b4b40187311951ef04",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "f8a1004cdadf8d3dc0c70ad7b9ee9ae7242356bd"
+    },
+    {
+      "path": "tasks/inertial-particle-attractors/instruction.md",
+      "bytes": 2579,
+      "sha256": "1a7c05660772044ea1b6e2cd4504286362c12939a2b169fa39528546764d8724",
+      "hf_download_metadata_sha256": "592c815d16db09dc2350fb80010f40d035f00aa7e2c6b678fd63e3046e48be6a",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d21efb128993f0a65c72ca7bb3b04ffd6ab238f9"
+    },
+    {
+      "path": "tasks-isolated/inertial-particle-attractors-isolated/instruction.md",
+      "bytes": 2579,
+      "sha256": "1a7c05660772044ea1b6e2cd4504286362c12939a2b169fa39528546764d8724",
+      "hf_download_metadata_sha256": "361224d783f22e97a05d76b70351040f7fa022177b49a2797dd56df64e103cce",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d21efb128993f0a65c72ca7bb3b04ffd6ab238f9"
+    },
+    {
+      "path": "tasks/radiation-damping/instruction.md",
+      "bytes": 6647,
+      "sha256": "5d7b81686b1282988d385b241f1b009e5d9f6fe8d09cddd8de469d3eda6043b9",
+      "hf_download_metadata_sha256": "efcb87803ccf20fb369ebf4435cccf92fa2e01cf3c9053cab9365787a3c0e4fc",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "286be98575789c0d12830cd97975d451579cf812"
+    },
+    {
+      "path": "tasks-isolated/radiation-damping-isolated/instruction.md",
+      "bytes": 6647,
+      "sha256": "5d7b81686b1282988d385b241f1b009e5d9f6fe8d09cddd8de469d3eda6043b9",
+      "hf_download_metadata_sha256": "6713b20042486dd13630cc3d5e6a5c8bf16ec41334d788ee7c2504fef04992a0",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "286be98575789c0d12830cd97975d451579cf812"
+    },
+    {
+      "path": "tasks/electrodynamics-modified-propagator/instruction.md",
+      "bytes": 1799,
+      "sha256": "46f3052a750adc9ceaa2e5d006288ccbdd6fc5c2da0be8f338474d15fb84be31",
+      "hf_download_metadata_sha256": "457671cc2535c59465de2fd42fc3c78899d825f42425d2b5ffef466e36556f52",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "0b9c925af74f43ae315e229893f2bac844e5c8ef"
+    },
+    {
+      "path": "tasks-isolated/electrodynamics-modified-propagator-isolated/instruction.md",
+      "bytes": 1799,
+      "sha256": "46f3052a750adc9ceaa2e5d006288ccbdd6fc5c2da0be8f338474d15fb84be31",
+      "hf_download_metadata_sha256": "7a541f38cc97eefcf8366435728d1838630865f07b03f251b10045acd83a91e4",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "0b9c925af74f43ae315e229893f2bac844e5c8ef"
+    },
+    {
+      "path": "tasks/theta-logistics/instruction.md",
+      "bytes": 1971,
+      "sha256": "c75370e76e9f1df236a8e108cb4100b414fd6321fa756681905f8f73ae06b4ab",
+      "hf_download_metadata_sha256": "c620f82307e6eb6c92969e732769be86834398e12e1cd795a0b84f0a4ace6ac5",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "12a3703c0193d5119f8b372e05433448ce8ae4dd"
+    },
+    {
+      "path": "tasks-isolated/theta-logistics-isolated/instruction.md",
+      "bytes": 1971,
+      "sha256": "c75370e76e9f1df236a8e108cb4100b414fd6321fa756681905f8f73ae06b4ab",
+      "hf_download_metadata_sha256": "d95bcee212dfb55317bcfa817232d74a0ecb2beabe841ca2c8618062a99463db",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "12a3703c0193d5119f8b372e05433448ce8ae4dd"
+    },
+    {
+      "path": "tasks/cross-feeding/instruction.md",
+      "bytes": 3425,
+      "sha256": "a5beb6eb218365675fd71e2b8f491f4c1313403521927471f98e4ce6d08b6838",
+      "hf_download_metadata_sha256": "5f1fb2599c925e0b580be4455d0293a4fee38083a996d8d313442232f2573307",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "07098b93c61a51812451cde925430fcd3c0479f6"
+    },
+    {
+      "path": "tasks-isolated/cross-feeding-isolated/instruction.md",
+      "bytes": 3425,
+      "sha256": "a5beb6eb218365675fd71e2b8f491f4c1313403521927471f98e4ce6d08b6838",
+      "hf_download_metadata_sha256": "89b2f6ebef594517e060fadefdbb2ab228fa7f489f266d8470d3d4a0ad791b41",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "07098b93c61a51812451cde925430fcd3c0479f6"
+    },
+    {
+      "path": "tasks/random-excursion-minimum/instruction.md",
+      "bytes": 1330,
+      "sha256": "e5acba25b187eaf872c39a70662d6ed3e4595a2a29f12cb3262acf86f328b36c",
+      "hf_download_metadata_sha256": "ddb0e8c933d1a9868864c88f3ef2159f5dd8fa63a10c7026367c701402bce259",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "525313ebc7aefa95cdbc05d7e1fb4e27ed2b87a0"
+    },
+    {
+      "path": "tasks-isolated/random-excursion-minimum-isolated/instruction.md",
+      "bytes": 1330,
+      "sha256": "e5acba25b187eaf872c39a70662d6ed3e4595a2a29f12cb3262acf86f328b36c",
+      "hf_download_metadata_sha256": "a98f6ec32041e5993c64a3d737bd33407bb2010ae8a9508b88fd0517e17aaf17",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "525313ebc7aefa95cdbc05d7e1fb4e27ed2b87a0"
+    },
+    {
+      "path": "tasks/three-hole-minimax/instruction.md",
+      "bytes": 2110,
+      "sha256": "9e1f4c0b8ff6e9b98ad80941437ecc8e3d06b76615c3ea51485da85949afada3",
+      "hf_download_metadata_sha256": "b990cd81b982820a8f5f2246ad6cc35eaf31641d5167df4767b918fe1d283480",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "9a8084e2c94ef906650184860a1434bc1640056c"
+    },
+    {
+      "path": "tasks-isolated/three-hole-minimax-isolated/instruction.md",
+      "bytes": 2110,
+      "sha256": "9e1f4c0b8ff6e9b98ad80941437ecc8e3d06b76615c3ea51485da85949afada3",
+      "hf_download_metadata_sha256": "80bf15627a728d8cd5421d2307ec8800172a8eb7ab89a5882d5c2a46c60e497c",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "9a8084e2c94ef906650184860a1434bc1640056c"
+    },
+    {
+      "path": "tasks/bacteriophage-competition/instruction.md",
+      "bytes": 2693,
+      "sha256": "3577b87e843a78f99ffe8d831a2e735b4fd6e49bd5d75c60b7230f4e1f345832",
+      "hf_download_metadata_sha256": "6740b371e00336876e364422add97b69edbd810f195908d0f7fe155a0274fd01",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "bc0381057f5dc49b7b4eaac7c405308ee3314003"
+    },
+    {
+      "path": "tasks-isolated/bacteriophage-competition-isolated/instruction.md",
+      "bytes": 2693,
+      "sha256": "3577b87e843a78f99ffe8d831a2e735b4fd6e49bd5d75c60b7230f4e1f345832",
+      "hf_download_metadata_sha256": "ea462270e562a6972191d0d8245663ea6b85206988348689aa74d2afd95c2a2e",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "bc0381057f5dc49b7b4eaac7c405308ee3314003"
+    },
+    {
+      "path": "tasks/sllod-thermostat/instruction.md",
+      "bytes": 3021,
+      "sha256": "a87ae104b72ec1a473e7670a92a70646972ba6d8c3c8e78ce0cc0497988f9e0e",
+      "hf_download_metadata_sha256": "8a0670586c20afe321060b4142d6ab20a6778ae46496a283dda185424811e43d",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "f541d4066012f0d8b4f8e783a8ef67f1b8752413"
+    },
+    {
+      "path": "tasks-isolated/sllod-thermostat-isolated/instruction.md",
+      "bytes": 3021,
+      "sha256": "a87ae104b72ec1a473e7670a92a70646972ba6d8c3c8e78ce0cc0497988f9e0e",
+      "hf_download_metadata_sha256": "58de357b616fda9205288b8ff1cfb9f157da8b95bbcec537755874589577cc5b",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "f541d4066012f0d8b4f8e783a8ef67f1b8752413"
+    },
+    {
+      "path": "tasks/glass-strain-freezing-threshold/instruction.md",
+      "bytes": 2102,
+      "sha256": "0ff804d93e66821ee98e04cb82a0c4cd86cd879392f489ec55a6d67179809ce2",
+      "hf_download_metadata_sha256": "9f7c73752952f44820c27a6d6da5f50d0ce0dc9876c962fec2a3c35797721672",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "65ecd470ad3d08a52262416c99b9e8954c83bcdb"
+    },
+    {
+      "path": "tasks-isolated/glass-strain-freezing-threshold-isolated/instruction.md",
+      "bytes": 2102,
+      "sha256": "0ff804d93e66821ee98e04cb82a0c4cd86cd879392f489ec55a6d67179809ce2",
+      "hf_download_metadata_sha256": "4f0828ed35dde456928f5b7416b2f2cf7e19dc4a53e53543fb0e08af3efead2f",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "65ecd470ad3d08a52262416c99b9e8954c83bcdb"
+    },
+    {
+      "path": "tasks/cyclic-shear-steady-state/instruction.md",
+      "bytes": 2387,
+      "sha256": "9f5ca3d7ca39d36288ea89794d90d53a530f78e6e529eab44e7e4cdc56b33a45",
+      "hf_download_metadata_sha256": "80f2ba7af4bdfaa98589e32407ded9c21288b7110e3cd75cf9f20bfc5ad5b835",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "9d8a9e66f0ee8da6585a014af812ffe70f8247e1"
+    },
+    {
+      "path": "tasks-isolated/cyclic-shear-steady-state-isolated/instruction.md",
+      "bytes": 2387,
+      "sha256": "9f5ca3d7ca39d36288ea89794d90d53a530f78e6e529eab44e7e4cdc56b33a45",
+      "hf_download_metadata_sha256": "49b47004a80c3c51e7ada5637e5479b2a7c2d46d2b893a09e3a8c275e2d5de39",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "9d8a9e66f0ee8da6585a014af812ffe70f8247e1"
+    },
+    {
+      "path": "tasks/chiral-susceptibilities/instruction.md",
+      "bytes": 3600,
+      "sha256": "98dc62c8a5e887ea2f3e7002d9479d535af83115ee61645bf9987ed960edd4b9",
+      "hf_download_metadata_sha256": "011e59f94f29f2fea2b0e04884d4ce9cbb1b989fdd838716b932cc3099c05994",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d7fcb889f184037fab1a03452b75a5b97df712aa"
+    },
+    {
+      "path": "tasks-isolated/chiral-susceptibilities-isolated/instruction.md",
+      "bytes": 3600,
+      "sha256": "98dc62c8a5e887ea2f3e7002d9479d535af83115ee61645bf9987ed960edd4b9",
+      "hf_download_metadata_sha256": "57ddcd26100926b040515af9bdb5e01f2bf0274b17436ad6999d2ae50e3670de",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d7fcb889f184037fab1a03452b75a5b97df712aa"
+    },
+    {
+      "path": "tasks/three-state-correlations/instruction.md",
+      "bytes": 2866,
+      "sha256": "ae8748f3fdfb17779c89d727368fdadfed75b157462067d7a81d43b8496fc31e",
+      "hf_download_metadata_sha256": "863a9ec52af995c26051d1b89a3ff9030181cca4c628c8c0792b177ee02f14e1",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "e792e1f808930e8f50c657194877e6d1c7a11dd6"
+    },
+    {
+      "path": "tasks-isolated/three-state-correlations-isolated/instruction.md",
+      "bytes": 2866,
+      "sha256": "ae8748f3fdfb17779c89d727368fdadfed75b157462067d7a81d43b8496fc31e",
+      "hf_download_metadata_sha256": "57c3648dcec68aed1644be347daff8af8e8e86cff172bd75378a4c7b5c809664",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "e792e1f808930e8f50c657194877e6d1c7a11dd6"
+    },
+    {
+      "path": "tasks/hubbard-imaginary-time/instruction.md",
+      "bytes": 2793,
+      "sha256": "731d890dc7fd5706054973dec96794fd61f4d8a5bd31fb8537f842e335983c4a",
+      "hf_download_metadata_sha256": "a24e451c16ffe23e577ab2f6710eed82c70ca782ddf702b9d24d45ca931b0a5a",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "075f6642d3dc677fa24e00dca77eadf7b253a1e6"
+    },
+    {
+      "path": "tasks-isolated/hubbard-imaginary-time-isolated/instruction.md",
+      "bytes": 2793,
+      "sha256": "731d890dc7fd5706054973dec96794fd61f4d8a5bd31fb8537f842e335983c4a",
+      "hf_download_metadata_sha256": "2bf20722b156d1e5459e32016a3d13e96c1a9670168aa153b82187b53adffd19",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "075f6642d3dc677fa24e00dca77eadf7b253a1e6"
+    },
+    {
+      "path": "tasks/fermion-parity-pump/instruction.md",
+      "bytes": 1488,
+      "sha256": "33a6b5f1ed1b0124babae692dcbcb11ad741fce8481d6c8cddc529225c9f0f1c",
+      "hf_download_metadata_sha256": "36634c19fcc6bc4ba5cd806126630c911a21f99a463f2d4c15cb90507168a44f",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "8575c0ed4a8933b1ac93db456ea9a3809b02a293"
+    },
+    {
+      "path": "tasks-isolated/fermion-parity-pump-isolated/instruction.md",
+      "bytes": 1488,
+      "sha256": "33a6b5f1ed1b0124babae692dcbcb11ad741fce8481d6c8cddc529225c9f0f1c",
+      "hf_download_metadata_sha256": "2fb28e12f63eda83dcfb01063d8b25382535a1b7bc87907503fdae02ed1684d1",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "8575c0ed4a8933b1ac93db456ea9a3809b02a293"
+    },
+    {
+      "path": "tasks/partial-symmetry-breaking/instruction.md",
+      "bytes": 1501,
+      "sha256": "a5368f8cee625b6d11bb31872d9c39adce771c2944664445c22be4a63d30831e",
+      "hf_download_metadata_sha256": "4a58eab06e1f1da4b261d0f0e9c405fe3828bc9b6126524d4c347483ff6bc7ae",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "29d67ebb4744589ad5eaf7a5a62b8bada6cb1aa5"
+    },
+    {
+      "path": "tasks-isolated/partial-symmetry-breaking-isolated/instruction.md",
+      "bytes": 1501,
+      "sha256": "a5368f8cee625b6d11bb31872d9c39adce771c2944664445c22be4a63d30831e",
+      "hf_download_metadata_sha256": "11cba11d5c7261e2f25b83fa5ecbc0f60ed4c918e932e6561a3210562ca4ddfb",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "29d67ebb4744589ad5eaf7a5a62b8bada6cb1aa5"
+    },
+    {
+      "path": "tasks/maple-leaf-dirac-nodes/instruction.md",
+      "bytes": 4126,
+      "sha256": "c7665715bb7fb957414eb7b0a0760f535b6f64159ccc6e6a767efdbbf912e466",
+      "hf_download_metadata_sha256": "2d64b22ed4bb683ffbe53752e370aa2654028e96a769d82ecee3e84c1f338d08",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "6e4ea52dc9d3db274cd8a83b94992f47c79bcc43"
+    },
+    {
+      "path": "tasks-isolated/maple-leaf-dirac-nodes-isolated/instruction.md",
+      "bytes": 4126,
+      "sha256": "c7665715bb7fb957414eb7b0a0760f535b6f64159ccc6e6a767efdbbf912e466",
+      "hf_download_metadata_sha256": "f9392a810f5a72faed0bec700ce096b7f278a7b7578307e753759348ace20922",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "6e4ea52dc9d3db274cd8a83b94992f47c79bcc43"
+    },
+    {
+      "path": "tasks/maple-leaf-chern-number/instruction.md",
+      "bytes": 4301,
+      "sha256": "149f920b06e74ad20823f0ff596e56bf0c6d1272f3589e239b1db551e5066559",
+      "hf_download_metadata_sha256": "c9949dd803cf3dda3fd209899a7fca23e32b530c4ad89eed5f4b71d6c680825e",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "c17563b3b0224a659809d4baf7cd0d27440ef117"
+    },
+    {
+      "path": "tasks-isolated/maple-leaf-chern-number-isolated/instruction.md",
+      "bytes": 4301,
+      "sha256": "149f920b06e74ad20823f0ff596e56bf0c6d1272f3589e239b1db551e5066559",
+      "hf_download_metadata_sha256": "064ef06fc8ddce1bc3c322b352617e0aca128edc30758342014e73f34d795bc4",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "c17563b3b0224a659809d4baf7cd0d27440ef117"
+    },
+    {
+      "path": "tasks/maple-leaf-exact-diagonalization/instruction.md",
+      "bytes": 3094,
+      "sha256": "31c127c56c5bd168fd5a989d1e8b14a1af714fd4d73577107d8d1ad22daa0bec",
+      "hf_download_metadata_sha256": "3e7482471078590e16d3c93acf4e2f0a2b3bb92cf3a10cddd6806c37b502d842",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d40efab5c7ef454d132ec9ac64381252a8a21dc8"
+    },
+    {
+      "path": "tasks-isolated/maple-leaf-exact-diagonalization-isolated/instruction.md",
+      "bytes": 3094,
+      "sha256": "31c127c56c5bd168fd5a989d1e8b14a1af714fd4d73577107d8d1ad22daa0bec",
+      "hf_download_metadata_sha256": "9f88101a3144cc2a0421cdd4dc1eb5eb0250149929984c4d0362c2803b48b2cf",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d40efab5c7ef454d132ec9ac64381252a8a21dc8"
+    },
+    {
+      "path": "tasks/all-electron-to-crystal/steps/all-electron-atomic-solver/instruction.md",
+      "bytes": 7038,
+      "sha256": "fcddff7036f376a4abd3523ae71d67796c7d028b62734a2bc6948b3780850bad",
+      "hf_download_metadata_sha256": "a3ba06fa118f2791e5dce52d74e37103cb397d9215172766fffb97da87947ed5",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "78c532d89fc9f4095ea95f82f04933fe2a55e27c"
+    },
+    {
+      "path": "tasks-isolated/all-electron-to-crystal-isolated/steps/all-electron-atomic-solver/instruction.md",
+      "bytes": 7038,
+      "sha256": "fcddff7036f376a4abd3523ae71d67796c7d028b62734a2bc6948b3780850bad",
+      "hf_download_metadata_sha256": "1731db13554249b3769590a2e106703978496f4b4bef4b4c88359ea7e6fc2d16",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "78c532d89fc9f4095ea95f82f04933fe2a55e27c"
+    },
+    {
+      "path": "tasks/all-electron-to-crystal/steps/norm-conserving-pseudopotentials/instruction.md",
+      "bytes": 8430,
+      "sha256": "af67021dc1fae3b7cf357eb92d4d196f625d3c5d936f5528887edc22b9bc993c",
+      "hf_download_metadata_sha256": "d152ef03c6c1771a84c1bc1caaf9c7a1f35c5ad66305bb078bf4aca91b7af7cd",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "27421f26db102006bc65b9c30608e4760fc844e9"
+    },
+    {
+      "path": "tasks-isolated/all-electron-to-crystal-isolated/steps/norm-conserving-pseudopotentials/instruction.md",
+      "bytes": 8430,
+      "sha256": "af67021dc1fae3b7cf357eb92d4d196f625d3c5d936f5528887edc22b9bc993c",
+      "hf_download_metadata_sha256": "0625022a59a98313e14cf4eea0a9838282248c4cd7fc441efaf3bcaba51f541a",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "27421f26db102006bc65b9c30608e4760fc844e9"
+    },
+    {
+      "path": "tasks/all-electron-to-crystal/steps/separable-pseudopotential-ghosts/instruction.md",
+      "bytes": 8000,
+      "sha256": "7b7da54bc8729e1f4447e43e945be4d743d3f8ee8dd81d9a624afa28b629527b",
+      "hf_download_metadata_sha256": "8e33c6829bf590824307f65f75c7cf03426680bda5a39a78296c9f0d811d83e6",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "5070c884fd1369e7d7f32366713b2cbbcde29089"
+    },
+    {
+      "path": "tasks-isolated/all-electron-to-crystal-isolated/steps/separable-pseudopotential-ghosts/instruction.md",
+      "bytes": 8000,
+      "sha256": "7b7da54bc8729e1f4447e43e945be4d743d3f8ee8dd81d9a624afa28b629527b",
+      "hf_download_metadata_sha256": "a1f65e96b9349c5f140b479cb6c9257775e86d4be03641eb2a974619104dcf57",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "5070c884fd1369e7d7f32366713b2cbbcde29089"
+    },
+    {
+      "path": "tasks/all-electron-to-crystal/steps/plane-wave-crystal-scf/instruction.md",
+      "bytes": 8002,
+      "sha256": "354a07ba8ec45d41f9e17399f819bf0a2603f012b09fcddc1c45ab3c50f7bf6c",
+      "hf_download_metadata_sha256": "8fb15b7995d32e15ea93992e26568a53efec3dc8675faf936985bd7a116609e0",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "5276f2dce051cd34d868d74af5e9e5208f76ac12"
+    },
+    {
+      "path": "tasks-isolated/all-electron-to-crystal-isolated/steps/plane-wave-crystal-scf/instruction.md",
+      "bytes": 8002,
+      "sha256": "354a07ba8ec45d41f9e17399f819bf0a2603f012b09fcddc1c45ab3c50f7bf6c",
+      "hf_download_metadata_sha256": "1b9dd64af17052ffea046ee0f6335dda72e1f0bdf1d35d0d767a2ebc092b1e56",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "5276f2dce051cd34d868d74af5e9e5208f76ac12"
+    },
+    {
+      "path": "tasks/chern-simons-beta-function/instruction.md",
+      "bytes": 5659,
+      "sha256": "87fa19c7fae5c52784260c03192d5fd68ff5cff4d9aacfe2836f645a61bedcea",
+      "hf_download_metadata_sha256": "76f1499c70d6e448367f29aa208885be6775c158e225239391dd8c69f0a6f2e4",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "a5968cb764082484453556f382dacc27d2af6263"
+    },
+    {
+      "path": "tasks-isolated/chern-simons-beta-function-isolated/instruction.md",
+      "bytes": 5659,
+      "sha256": "87fa19c7fae5c52784260c03192d5fd68ff5cff4d9aacfe2836f645a61bedcea",
+      "hf_download_metadata_sha256": "63fb3fa2afb8eee7d487d4b2eea96f56ef2467bf26b5750946fe02fd6dda4dd2",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "a5968cb764082484453556f382dacc27d2af6263"
+    },
+    {
+      "path": "tasks/dynamical-soft-vacuum/instruction.md",
+      "bytes": 3457,
+      "sha256": "f57c3b4726b49a0c7f0c482bdcf4d776bf2684a9ad356fade0adee03e2e86176",
+      "hf_download_metadata_sha256": "cb3b94b0cc7090db703aa2dd275f728e4883e6f6d659cd4ae91b00979e88161a",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "930d3409be73611546617bfd2d55aa7d0d813c71"
+    },
+    {
+      "path": "tasks-isolated/dynamical-soft-vacuum-isolated/instruction.md",
+      "bytes": 3457,
+      "sha256": "f57c3b4726b49a0c7f0c482bdcf4d776bf2684a9ad356fade0adee03e2e86176",
+      "hf_download_metadata_sha256": "59b8373704431a01fce1ba1ab50b99e4e93fb83b066121511c528d880279b2cf",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "930d3409be73611546617bfd2d55aa7d0d813c71"
+    },
+    {
+      "path": "tasks/simultaneous-triple-soft-photons/instruction.md",
+      "bytes": 2592,
+      "sha256": "a5d9c3591ae5e83a674b0a2e18d7a7f92c304f97d081406bb634a8b2e8ecdaf3",
+      "hf_download_metadata_sha256": "522b4561ef7fa86bce2b95d19396eb4a61832302feda4e89b0acbfe4918b557c",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "be18cf90e772e2b0ca8d331d33ab6eaec1bf703b"
+    },
+    {
+      "path": "tasks-isolated/simultaneous-triple-soft-photons-isolated/instruction.md",
+      "bytes": 2592,
+      "sha256": "a5d9c3591ae5e83a674b0a2e18d7a7f92c304f97d081406bb634a8b2e8ecdaf3",
+      "hf_download_metadata_sha256": "acc5045c0df2f007992a08b55b21ccc266037252ed944f1120f0a23f458f3120",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "be18cf90e772e2b0ca8d331d33ab6eaec1bf703b"
+    },
+    {
+      "path": "tasks/schur-index-mlde/instruction.md",
+      "bytes": 2141,
+      "sha256": "acf7854f86e3ce706b89184b57be0eb717eca2b6f8669661d25c35c825d7ea7f",
+      "hf_download_metadata_sha256": "fd9b2971469624233d253f10720edb0adbabeb7ac30c23d26a700a0cd81c273c",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "681facd8a8542da11dd6544ec5fe98dfc6cb5d7f"
+    },
+    {
+      "path": "tasks-isolated/schur-index-mlde-isolated/instruction.md",
+      "bytes": 2141,
+      "sha256": "acf7854f86e3ce706b89184b57be0eb717eca2b6f8669661d25c35c825d7ea7f",
+      "hf_download_metadata_sha256": "f33ae7e62ed584200093bc62d52a901f17b67553567e538bf799f3eef2e03b84",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "681facd8a8542da11dd6544ec5fe98dfc6cb5d7f"
+    },
+    {
+      "path": "tasks/seiberg-duality-13-node/instruction.md",
+      "bytes": 3405,
+      "sha256": "2e30d4052850621b2f7ad8f94dfa25754704b1de6f927a4b7d71efb9b7a0bfcd",
+      "hf_download_metadata_sha256": "b9be58359476185bcb7e9348df3c758e114bc307952e8eca9ca57f9a59f190c6",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "249d47132364538f4e112877226fa32db4530cba"
+    },
+    {
+      "path": "tasks-isolated/seiberg-duality-13-node-isolated/instruction.md",
+      "bytes": 3405,
+      "sha256": "2e30d4052850621b2f7ad8f94dfa25754704b1de6f927a4b7d71efb9b7a0bfcd",
+      "hf_download_metadata_sha256": "bd97635b44d2acdfe1d40bdf26aa41328266620da1265013cd777f86cb7debb4",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "249d47132364538f4e112877226fa32db4530cba"
+    },
+    {
+      "path": "tasks/seiberg-duality-14-node/instruction.md",
+      "bytes": 3615,
+      "sha256": "11ff30db54753469f46dea83d32f1fb5f410e07833fbd488354f3485805385ae",
+      "hf_download_metadata_sha256": "4672d571c666920a4254a093bf7a4cc5e7a2cfa2847c7bacd243da7c4686de80",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d4571e60f72f29bc199f2547d0aaebad12c349c0"
+    },
+    {
+      "path": "tasks-isolated/seiberg-duality-14-node-isolated/instruction.md",
+      "bytes": 3615,
+      "sha256": "11ff30db54753469f46dea83d32f1fb5f410e07833fbd488354f3485805385ae",
+      "hf_download_metadata_sha256": "dc0833d90facb332cf72571b2b3de7d4734e546d5b753b8a6091a006effcaf27",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "d4571e60f72f29bc199f2547d0aaebad12c349c0"
+    },
+    {
+      "path": "tasks/seiberg-duality-12-node/instruction.md",
+      "bytes": 3185,
+      "sha256": "be8194ceb53f3107a8aed917590b8f2b4a1731ad14526aedf5539a978d9f07c5",
+      "hf_download_metadata_sha256": "66220a85fc7903fdd58ac7c6c4e02921b12115ccc8db5683f42a59a5ddd9ee59",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "5bb0914da8bfbb499d2dff36ce1429ad796e919b"
+    },
+    {
+      "path": "tasks-isolated/seiberg-duality-12-node-isolated/instruction.md",
+      "bytes": 3185,
+      "sha256": "be8194ceb53f3107a8aed917590b8f2b4a1731ad14526aedf5539a978d9f07c5",
+      "hf_download_metadata_sha256": "3fe0940f1e5b409486fb7959a9fe59d17001cfce83a34a7517b5b46790e5d8ac",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "5bb0914da8bfbb499d2dff36ce1429ad796e919b"
+    },
+    {
+      "path": "tasks/axion-dielectric-conversion/instruction.md",
+      "bytes": 1937,
+      "sha256": "c912a4f4c059faee3f75e2f3feeb4560d22667e3f5387d13d6e1877411af6038",
+      "hf_download_metadata_sha256": "cd728a55ade4b83cbca93adaf515daf2bd7dc927148f5935c69158e024313ba8",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "42688d826c14256be6ee9d4a53a2ca83d66ca2de"
+    },
+    {
+      "path": "tasks-isolated/axion-dielectric-conversion-isolated/instruction.md",
+      "bytes": 1937,
+      "sha256": "c912a4f4c059faee3f75e2f3feeb4560d22667e3f5387d13d6e1877411af6038",
+      "hf_download_metadata_sha256": "f5f057c617c804f00116a43588633586f634ec32de305c8e623f0b3648041030",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "42688d826c14256be6ee9d4a53a2ca83d66ca2de"
+    },
+    {
+      "path": "tasks/tetraquark-lorentz-structures/instruction.md",
+      "bytes": 1268,
+      "sha256": "8cf3ff5dca3e60c03ee0cacb74073ed7212237d1dce2201c13a487c896296590",
+      "hf_download_metadata_sha256": "1d25184f587de05d937567523284f73005235730ee6fe319f1463f100ba33c02",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "2cb9eb4c93e6e8710022f3ed4f6ff695ada6c1e7"
+    },
+    {
+      "path": "tasks-isolated/tetraquark-lorentz-structures-isolated/instruction.md",
+      "bytes": 1268,
+      "sha256": "8cf3ff5dca3e60c03ee0cacb74073ed7212237d1dce2201c13a487c896296590",
+      "hf_download_metadata_sha256": "0b72dea7d9496a3af78267e3c9ed94a4a1112c61216badb634de92847c3dd01d",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "2cb9eb4c93e6e8710022f3ed4f6ff695ada6c1e7"
+    },
+    {
+      "path": "tasks/dispersion-pi-series/instruction.md",
+      "bytes": 3560,
+      "sha256": "2eb0bdf57cdb22def7422500b008a62949695727d6d50e9722eb2fabdb0573ba",
+      "hf_download_metadata_sha256": "82b138f57fcee77476e0f61417dc53b184c0a43376bfb8f783cb8dffd3d652f8",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "da096e8f0acf0921aa99d78d1f1407cfc48b8498"
+    },
+    {
+      "path": "tasks-isolated/dispersion-pi-series-isolated/instruction.md",
+      "bytes": 3560,
+      "sha256": "2eb0bdf57cdb22def7422500b008a62949695727d6d50e9722eb2fabdb0573ba",
+      "hf_download_metadata_sha256": "d16d285de9a9526ac32bfd766f8d3a88586363489344e86114f46d72962173a0",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "da096e8f0acf0921aa99d78d1f1407cfc48b8498"
+    },
+    {
+      "path": "tasks/hidden-zero-constraints/instruction.md",
+      "bytes": 2508,
+      "sha256": "daef6c408a6fffdb8812ac08266de96ea75ae9eee0c1a242efec3fd5e67d57a2",
+      "hf_download_metadata_sha256": "9730c18aa571523bfac95da79710d9e1e1144a514a9ea9e92229ebb2e4964e47",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "c500479d7258cf1054ab18efa8eb493b82e36fe2"
+    },
+    {
+      "path": "tasks-isolated/hidden-zero-constraints-isolated/instruction.md",
+      "bytes": 2508,
+      "sha256": "daef6c408a6fffdb8812ac08266de96ea75ae9eee0c1a242efec3fd5e67d57a2",
+      "hf_download_metadata_sha256": "d55ed3f15c8f66166c6e4f7ee73f53ee8f8e0b40a2b266d2a1859091cd4d7f19",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "c500479d7258cf1054ab18efa8eb493b82e36fe2"
+    },
+    {
+      "path": "tasks/double-trace-tropical-uv/instruction.md",
+      "bytes": 4620,
+      "sha256": "53510d68505c49313666bb56000ba8e9a7b8351bf1066881201c7bc0e27fd97e",
+      "hf_download_metadata_sha256": "1abbf15ca00bb39419c02b01c7e1dc070484074e384ad98fd3190fc1d184b1ea",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "2f1b328f95b48bc6c23612d27895407cba2c4386"
+    },
+    {
+      "path": "tasks-isolated/double-trace-tropical-uv-isolated/instruction.md",
+      "bytes": 4620,
+      "sha256": "53510d68505c49313666bb56000ba8e9a7b8351bf1066881201c7bc0e27fd97e",
+      "hf_download_metadata_sha256": "dbb0d4f74041b6ef04264256d859b624ab1ca2fce0031bfeeaf64a21f5e0312e",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "2f1b328f95b48bc6c23612d27895407cba2c4386"
+    },
+    {
+      "path": "tasks/overlapping-two-loop-subdivergences/instruction.md",
+      "bytes": 3933,
+      "sha256": "9005385cb523f96612e1974ae82e3f8a9e9f39a83b096a7cc59cb019369e97ab",
+      "hf_download_metadata_sha256": "23882a91c1cf5728562c908ec755f6bb2f64ea88cf07c53831d21ea88bc5defb",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "ee3b5212e81d3b917d7dce558b747ac099432ce4"
+    },
+    {
+      "path": "tasks-isolated/overlapping-two-loop-subdivergences-isolated/instruction.md",
+      "bytes": 3933,
+      "sha256": "9005385cb523f96612e1974ae82e3f8a9e9f39a83b096a7cc59cb019369e97ab",
+      "hf_download_metadata_sha256": "0a6631add8312189f323002d0ce96a87a899a3d53cd7b6fe44ce4ddad857a659",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "ee3b5212e81d3b917d7dce558b747ac099432ce4"
+    },
+    {
+      "path": "tasks/nested-consecutive-triple-soft/instruction.md",
+      "bytes": 3053,
+      "sha256": "520c17f86cb13a2c731d720e7b5998aa7f245127473878bad455f62ee7dc63ad",
+      "hf_download_metadata_sha256": "6a6f7fb09646858e36afc976d6ad19daf56b543eb32112b4646162edf6834769",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "fb45c7f0813c29b4309fe35823c6f92515288b28"
+    },
+    {
+      "path": "tasks-isolated/nested-consecutive-triple-soft-isolated/instruction.md",
+      "bytes": 3053,
+      "sha256": "520c17f86cb13a2c731d720e7b5998aa7f245127473878bad455f62ee7dc63ad",
+      "hf_download_metadata_sha256": "ac66c8e808a4d622ae68340c75016c8cb497aa899f1f6ec8c549d975e97964b1",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "fb45c7f0813c29b4309fe35823c6f92515288b28"
+    },
+    {
+      "path": "tasks/interface-transmission/instruction.md",
+      "bytes": 1714,
+      "sha256": "b5a2c89bc12512997ce95d1edf9b5046648c9193942158e5062990070b6827c2",
+      "hf_download_metadata_sha256": "c531af2d9d44a26b8710a71a85ed3101fe24e93d3cbb70af15d1f99eac4e2446",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "b1e7c432fb0e533d2b34faf6fc5cefed67c0e2a9"
+    },
+    {
+      "path": "tasks-isolated/interface-transmission-isolated/instruction.md",
+      "bytes": 1714,
+      "sha256": "b5a2c89bc12512997ce95d1edf9b5046648c9193942158e5062990070b6827c2",
+      "hf_download_metadata_sha256": "b9ac25dae4514959cc87e92dd14fa7d258fd8711b3f15df04664065710567648",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "b1e7c432fb0e533d2b34faf6fc5cefed67c0e2a9"
+    },
+    {
+      "path": "tasks/radion-effective-action/instruction.md",
+      "bytes": 2489,
+      "sha256": "6d8483aa4c8eacd0352c2b1a27c3572cc43eeee8b8ec926346573104531bd7f1",
+      "hf_download_metadata_sha256": "a516671c72a16863684206ec09c38289ee4fa41dcd1157e46114c5e229b08409",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "280369885ef5cd2c021f859fdb4b2c1d9ca9e8df"
+    },
+    {
+      "path": "tasks-isolated/radion-effective-action-isolated/instruction.md",
+      "bytes": 2489,
+      "sha256": "6d8483aa4c8eacd0352c2b1a27c3572cc43eeee8b8ec926346573104531bd7f1",
+      "hf_download_metadata_sha256": "63f9261aeb8d71d538823fc8624798c157485a27db9ca2456480e1bae7a2254d",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "280369885ef5cd2c021f859fdb4b2c1d9ca9e8df"
+    },
+    {
+      "path": "tasks/interface-entanglement/instruction.md",
+      "bytes": 4593,
+      "sha256": "017b1a86bdf62dd241bbe97260088df60bbd7db8ebf3194453a5332002e88240",
+      "hf_download_metadata_sha256": "7d285be3ba94ec4daf3c1726b7949a818229419be8a10a47e7d96f85be26909a",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "26310213c99fb2f2bb971e61bdf05030b3c3263b"
+    },
+    {
+      "path": "tasks-isolated/interface-entanglement-isolated/instruction.md",
+      "bytes": 4593,
+      "sha256": "017b1a86bdf62dd241bbe97260088df60bbd7db8ebf3194453a5332002e88240",
+      "hf_download_metadata_sha256": "8d396dc28c1f149389193dbb477bd2987c5dcc3b180ae50f1fa7e2fd029a7830",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "26310213c99fb2f2bb971e61bdf05030b3c3263b"
+    },
+    {
+      "path": "tasks/black-string-page-time/instruction.md",
+      "bytes": 1155,
+      "sha256": "e1be80ce793a7447ef270bd737629fc6cba49ddc5ead25897b03771af05ba386",
+      "hf_download_metadata_sha256": "d1b0229e6c25ef91940675b5c206569dbc6b262ab8ddf5b4de595f8d852d3abe",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "0e945fb7664339640c51056e4631156cf899e4b2"
+    },
+    {
+      "path": "tasks-isolated/black-string-page-time-isolated/instruction.md",
+      "bytes": 1155,
+      "sha256": "e1be80ce793a7447ef270bd737629fc6cba49ddc5ead25897b03771af05ba386",
+      "hf_download_metadata_sha256": "ed36bf986bb8f3f96227cded5bbb4d9958e68923efb97e77177dacdb4bace619",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "0e945fb7664339640c51056e4631156cf899e4b2"
+    },
+    {
+      "path": "tasks/geometric-entropy-flow/instruction.md",
+      "bytes": 4961,
+      "sha256": "ed4705b2c951d20fcbfb8d5fa2010b71034393bcba4a99f7eae83a5a40a74d4c",
+      "hf_download_metadata_sha256": "b242e9fa08109895aa091833c4736b3f01e7529a597969787679cee66eb73d41",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "814933a862ee4df8f13e33b6ca4e9c28a9dd4901"
+    },
+    {
+      "path": "tasks-isolated/geometric-entropy-flow-isolated/instruction.md",
+      "bytes": 4961,
+      "sha256": "ed4705b2c951d20fcbfb8d5fa2010b71034393bcba4a99f7eae83a5a40a74d4c",
+      "hf_download_metadata_sha256": "46a5215f843bcf1c5f7a0f3502ddd0f12eba535556974811ad0a16dbbd92e3c8",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "814933a862ee4df8f13e33b6ca4e9c28a9dd4901"
+    },
+    {
+      "path": "tasks/topological-near-horizons/instruction.md",
+      "bytes": 2362,
+      "sha256": "1e761b845209418bc0ac0492b641ade907f37a21033255a163b9d663166064cf",
+      "hf_download_metadata_sha256": "19b6c3fe653bb7e28c84f27a0e3132390179f9a1298314fd0fd3e0ee5024ae32",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "7b5dcc858816d15a0f43f4e734a07050f502f63d"
+    },
+    {
+      "path": "tasks-isolated/topological-near-horizons-isolated/instruction.md",
+      "bytes": 2362,
+      "sha256": "1e761b845209418bc0ac0492b641ade907f37a21033255a163b9d663166064cf",
+      "hf_download_metadata_sha256": "c185d5c704d20ffa9b0f79f4f8eca6f4ae0121ecc2fdd3fb55a7df6e519e3fbb",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "7b5dcc858816d15a0f43f4e734a07050f502f63d"
+    },
+    {
+      "path": "tasks/iib-flux-scale-separation/instruction.md",
+      "bytes": 2063,
+      "sha256": "60bc04da3e7d206996094b090feede2b5af1ff9d38f5b463a1c85fce66e70f2a",
+      "hf_download_metadata_sha256": "9b86e6b79ed78120efc9d1e4e6c751bcbd21a2c4db2ea99b0aa6ba4ef22eb9bc",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "3dc269986e50b7d79c9839e5598fee5bbbe300d3"
+    },
+    {
+      "path": "tasks-isolated/iib-flux-scale-separation-isolated/instruction.md",
+      "bytes": 2063,
+      "sha256": "60bc04da3e7d206996094b090feede2b5af1ff9d38f5b463a1c85fce66e70f2a",
+      "hf_download_metadata_sha256": "005122ee88d62a911e824a96d75ccd0f4f05bd6b70c0a43aa812ed27124b14fb",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "3dc269986e50b7d79c9839e5598fee5bbbe300d3"
+    },
+    {
+      "path": "tasks/hyperbolic-compactification/instruction.md",
+      "bytes": 2488,
+      "sha256": "3eaecd1d54b6faef834dc9850ef516844b8e96dd4054e8bdc2971a12cf4f46f2",
+      "hf_download_metadata_sha256": "a7c2f0b6157a0ca519647885cae1fd6c88e81150673bcc3814e19695416eef8f",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "dfbfa22cd6dd4774d862ff174163444564de839b"
+    },
+    {
+      "path": "tasks-isolated/hyperbolic-compactification-isolated/instruction.md",
+      "bytes": 2488,
+      "sha256": "3eaecd1d54b6faef834dc9850ef516844b8e96dd4054e8bdc2971a12cf4f46f2",
+      "hf_download_metadata_sha256": "fb329430d97e7597a19399bad7b3ff30c32b1e766903049cb8b48a4782a64f48",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "dfbfa22cd6dd4774d862ff174163444564de839b"
+    },
+    {
+      "path": "tasks/iib-euclidean-wormholes/instruction.md",
+      "bytes": 2191,
+      "sha256": "8e2dfe3f8012af478c905f6251a4d0ca3013fd6bd4860062f7b3d18839e2534e",
+      "hf_download_metadata_sha256": "cfdd161ea8386d58ab2504d75a35b969c1ce3d18a05ab4ab83b49dc6de4243f5",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "aeafb1a6fc2b9803e32f620cab62b44148a34836"
+    },
+    {
+      "path": "tasks-isolated/iib-euclidean-wormholes-isolated/instruction.md",
+      "bytes": 2191,
+      "sha256": "8e2dfe3f8012af478c905f6251a4d0ca3013fd6bd4860062f7b3d18839e2534e",
+      "hf_download_metadata_sha256": "f83b2f5695c85c46bc594b3a48ef131e47b4077146d84ac1564b6fe027f78f26",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "aeafb1a6fc2b9803e32f620cab62b44148a34836"
+    },
+    {
+      "path": "tasks/bondi-mass-fluctuations/instruction.md",
+      "bytes": 2688,
+      "sha256": "bee90b056fdbd0dd073bbb34b1197cfdc0f00afe29126e61f7a14a5a05ecc4b1",
+      "hf_download_metadata_sha256": "0094e753771cb1f4e691a968182f9565c385a080f46b9d115a7ffb2fd9554180",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "ab29a62c4a8217495991ac56a8e176894463bf0d"
+    },
+    {
+      "path": "tasks-isolated/bondi-mass-fluctuations-isolated/instruction.md",
+      "bytes": 2688,
+      "sha256": "bee90b056fdbd0dd073bbb34b1197cfdc0f00afe29126e61f7a14a5a05ecc4b1",
+      "hf_download_metadata_sha256": "dc389101da03df8cbecea1032b000d2aec6d6701350c9708a804a2bbcb4a64da",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "ab29a62c4a8217495991ac56a8e176894463bf0d"
+    },
+    {
+      "path": "tasks/microstate-scalar-spectrum/instruction.md",
+      "bytes": 1358,
+      "sha256": "c54c5a378053e95cd147a92b31f1adbb10cffcd84e32010f93cca04df69436ae",
+      "hf_download_metadata_sha256": "19797e12f3589e648816260c193c091fa4d9e6c35f70e56616e021fda923db12",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "92f2b4036dade9abad11ba460c474397185383ed"
+    },
+    {
+      "path": "tasks-isolated/microstate-scalar-spectrum-isolated/instruction.md",
+      "bytes": 1358,
+      "sha256": "c54c5a378053e95cd147a92b31f1adbb10cffcd84e32010f93cca04df69436ae",
+      "hf_download_metadata_sha256": "93bfc5ebf620665607bc666cf2e53c60ab3394d1ec6c48e0780f6be7d8d6966a",
+      "recorded_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+      "git_blob_sha1": "92f2b4036dade9abad11ba460c474397185383ed"
+    }
+  ],
+  "rows": [
+    {
+      "paper_id": "A1a",
+      "paper_title": "Dominant spanwise scale of boundary-layer perturbations",
+      "paper_heading_line": 665,
+      "paper_section_last_line": 675,
+      "paper_section_sha256": "045314a4baa0f59a48699b624067160fb41001754dd03295ffcb64cca8313691",
+      "matching_cue": "free stream velocity",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/boundary-layer-perturbations",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "boundary-layer-perturbations",
+          "instruction_path": "tasks/boundary-layer-perturbations/instruction.md",
+          "instruction_sha256": "c19c379b92c7128e6042a5406d262ee5484ee8f99b013649dfa9c2b4b7b0e49d",
+          "task_metadata_path": "tasks/boundary-layer-perturbations/task.toml",
+          "task_metadata_sha256": "e31858d484cc421f8da818c625f3c026603b058448ecb1b7f3341cc8b62b1f9d",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/boundary-layer-perturbations/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/boundary-layer-perturbations-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "boundary-layer-perturbations-isolated",
+          "instruction_path": "tasks-isolated/boundary-layer-perturbations-isolated/instruction.md",
+          "instruction_sha256": "c19c379b92c7128e6042a5406d262ee5484ee8f99b013649dfa9c2b4b7b0e49d",
+          "task_metadata_path": "tasks-isolated/boundary-layer-perturbations-isolated/task.toml",
+          "task_metadata_sha256": "34caf00c2dfec6fb626d976ed31cfb365f05d8a078d83ca7cf30d2a481d15a76",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/boundary-layer-perturbations-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A1b",
+      "paper_title": "Reconstructing an autonomous differential equation from its trajectory",
+      "paper_heading_line": 676,
+      "paper_section_last_line": 688,
+      "paper_section_sha256": "055736b0704a2bd1c68cc62f39b0455f6052cf9b4d0407865cecaec793bf4e64",
+      "matching_cue": "autonomous differential equation",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/autonomous-de",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "autonomous-de",
+          "instruction_path": "tasks/autonomous-de/instruction.md",
+          "instruction_sha256": "7ef27c9af10bf718c1c5823708bec85ecb8af6400155b5148b6d8f9e90018494",
+          "task_metadata_path": "tasks/autonomous-de/task.toml",
+          "task_metadata_sha256": "50296c39571eacc7f57259a41383c6398846d55383b9101f54ad16938a03d5d5",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/autonomous-de/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/autonomous-de-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "autonomous-de-isolated",
+          "instruction_path": "tasks-isolated/autonomous-de-isolated/instruction.md",
+          "instruction_sha256": "7ef27c9af10bf718c1c5823708bec85ecb8af6400155b5148b6d8f9e90018494",
+          "task_metadata_path": "tasks-isolated/autonomous-de-isolated/task.toml",
+          "task_metadata_sha256": "2f08b9c18505b32e413d88c463eea737dc54154edd562df4d7e4f97b55975349",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/autonomous-de-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A1c",
+      "paper_title": "Inertial-particle attraction basins in co-rotating vortex flows",
+      "paper_heading_line": 689,
+      "paper_section_last_line": 710,
+      "paper_section_sha256": "e0efa4868c4d1aa66c169a411e3bcb7b1a09bf12b09a6c31894670cffbc5215a",
+      "matching_cue": "co-rotating vortices",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/inertial-particle-attractors",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "inertial-particle-attractors",
+          "instruction_path": "tasks/inertial-particle-attractors/instruction.md",
+          "instruction_sha256": "1a7c05660772044ea1b6e2cd4504286362c12939a2b169fa39528546764d8724",
+          "task_metadata_path": "tasks/inertial-particle-attractors/task.toml",
+          "task_metadata_sha256": "195f0b9441e6f7a8b56ddb6ec1921f8b7ac2e6ef531516607fe03c65b5693ef4",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/inertial-particle-attractors/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/inertial-particle-attractors-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "inertial-particle-attractors-isolated",
+          "instruction_path": "tasks-isolated/inertial-particle-attractors-isolated/instruction.md",
+          "instruction_sha256": "1a7c05660772044ea1b6e2cd4504286362c12939a2b169fa39528546764d8724",
+          "task_metadata_path": "tasks-isolated/inertial-particle-attractors-isolated/task.toml",
+          "task_metadata_sha256": "2143dd97faff324854456834688a59745ca28973d4e43cdf15752d897feb1de4",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/inertial-particle-attractors-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A1d",
+      "paper_title": "Radiation damping in modified electrodynamics",
+      "paper_heading_line": 711,
+      "paper_section_last_line": 840,
+      "paper_section_sha256": "aaf7a0b54bcc88205baa2acabd6bf81eccb0af7b7bbf7d0f49c771e43e7bbc61",
+      "matching_cue": "ordinary Maxwell electrodynamics",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/radiation-damping",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "radiation-damping",
+          "instruction_path": "tasks/radiation-damping/instruction.md",
+          "instruction_sha256": "5d7b81686b1282988d385b241f1b009e5d9f6fe8d09cddd8de469d3eda6043b9",
+          "task_metadata_path": "tasks/radiation-damping/task.toml",
+          "task_metadata_sha256": "6485a4d1b48077932d79a8de64be755957395fd3a98b913cc94198079e5aee46",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/radiation-damping/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/radiation-damping-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "radiation-damping-isolated",
+          "instruction_path": "tasks-isolated/radiation-damping-isolated/instruction.md",
+          "instruction_sha256": "5d7b81686b1282988d385b241f1b009e5d9f6fe8d09cddd8de469d3eda6043b9",
+          "task_metadata_path": "tasks-isolated/radiation-damping-isolated/task.toml",
+          "task_metadata_sha256": "4fcf28bb57aded881c7bfe60ccad89a4c3a388351fd4f6af9807d2027530df4d",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/radiation-damping-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A1e",
+      "paper_title": "Two-body problem in modified electrodynamics",
+      "paper_heading_line": 841,
+      "paper_section_last_line": 871,
+      "paper_section_sha256": "9b2676b357ca931e76e7fed5dba38dc939c5c5086afaa357ab89f0e39842df7b",
+      "matching_cue": "two moving charges",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/electrodynamics-modified-propagator",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "electrodynamics-modified-propagator",
+          "instruction_path": "tasks/electrodynamics-modified-propagator/instruction.md",
+          "instruction_sha256": "46f3052a750adc9ceaa2e5d006288ccbdd6fc5c2da0be8f338474d15fb84be31",
+          "task_metadata_path": "tasks/electrodynamics-modified-propagator/task.toml",
+          "task_metadata_sha256": "49df853a68f070c9dc9d885f1b8d4acc2600fc60c37c2453533a23c2af8e68a7",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/electrodynamics-modified-propagator/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/electrodynamics-modified-propagator-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "electrodynamics-modified-propagator-isolated",
+          "instruction_path": "tasks-isolated/electrodynamics-modified-propagator-isolated/instruction.md",
+          "instruction_sha256": "46f3052a750adc9ceaa2e5d006288ccbdd6fc5c2da0be8f338474d15fb84be31",
+          "task_metadata_path": "tasks-isolated/electrodynamics-modified-propagator-isolated/task.toml",
+          "task_metadata_sha256": "cfad1251d3e5cf474ada7c3c75909d6740f1e17ce92ab01f7918112508a4c09c",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/electrodynamics-modified-propagator-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A2a",
+      "paper_title": "Theta-logistic growth",
+      "paper_heading_line": 874,
+      "paper_section_last_line": 893,
+      "paper_section_sha256": "30ba954a1f28cdfcdf5526bb2e2de7faab826227bd6d8d1ebae43b055a706117",
+      "matching_cue": "environmental noise",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/theta-logistics",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "theta-logistics",
+          "instruction_path": "tasks/theta-logistics/instruction.md",
+          "instruction_sha256": "c75370e76e9f1df236a8e108cb4100b414fd6321fa756681905f8f73ae06b4ab",
+          "task_metadata_path": "tasks/theta-logistics/task.toml",
+          "task_metadata_sha256": "82e2d53114c90b5a44c01970ada205999f06e8a23aebbb1cbc6e601088893bb2",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/theta-logistics/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/theta-logistics-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "theta-logistics-isolated",
+          "instruction_path": "tasks-isolated/theta-logistics-isolated/instruction.md",
+          "instruction_sha256": "c75370e76e9f1df236a8e108cb4100b414fd6321fa756681905f8f73ae06b4ab",
+          "task_metadata_path": "tasks-isolated/theta-logistics-isolated/task.toml",
+          "task_metadata_sha256": "4f3fa2e9ef06b229be99b4a4a02a3a5f5ad0ffd09ccb86dd0bde562a61d3fafe",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/theta-logistics-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A2b",
+      "paper_title": "Microbial cross-feeding",
+      "paper_heading_line": 894,
+      "paper_section_last_line": 940,
+      "paper_section_sha256": "bfbc2f432d75c8799741a034b76fbf6bf02318bf82645edee89221501fe97abb",
+      "matching_cue": "microbial species",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/cross-feeding",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "cross-feeding",
+          "instruction_path": "tasks/cross-feeding/instruction.md",
+          "instruction_sha256": "a5beb6eb218365675fd71e2b8f491f4c1313403521927471f98e4ce6d08b6838",
+          "task_metadata_path": "tasks/cross-feeding/task.toml",
+          "task_metadata_sha256": "98d25f7acd817f1e8abb10f01f61922e863e9b51280c61d7c5060e4cb006641a",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/cross-feeding/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/cross-feeding-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "cross-feeding-isolated",
+          "instruction_path": "tasks-isolated/cross-feeding-isolated/instruction.md",
+          "instruction_sha256": "a5beb6eb218365675fd71e2b8f491f4c1313403521927471f98e4ce6d08b6838",
+          "task_metadata_path": "tasks-isolated/cross-feeding-isolated/task.toml",
+          "task_metadata_sha256": "93565a6ce4af6b593f29eb5d758bd68578ac7cc84d8751cc9ce4043faca07eb3",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/cross-feeding-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A2c",
+      "paper_title": "Minimum of a rescaled positive random-walk bridge",
+      "paper_heading_line": 941,
+      "paper_section_last_line": 948,
+      "paper_section_sha256": "b01a84e382a9a7363faea70b247786e420e9f6511f36f80bda88087ba160a9ee",
+      "matching_cue": "simple random walk",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/random-excursion-minimum",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "random-excursion-minimum",
+          "instruction_path": "tasks/random-excursion-minimum/instruction.md",
+          "instruction_sha256": "e5acba25b187eaf872c39a70662d6ed3e4595a2a29f12cb3262acf86f328b36c",
+          "task_metadata_path": "tasks/random-excursion-minimum/task.toml",
+          "task_metadata_sha256": "d271f0bb15ade2b09dcb6de8d91b514d3346b870d1061a8beb5efe675d1101bb",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/random-excursion-minimum/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/random-excursion-minimum-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "random-excursion-minimum-isolated",
+          "instruction_path": "tasks-isolated/random-excursion-minimum-isolated/instruction.md",
+          "instruction_sha256": "e5acba25b187eaf872c39a70662d6ed3e4595a2a29f12cb3262acf86f328b36c",
+          "task_metadata_path": "tasks-isolated/random-excursion-minimum-isolated/task.toml",
+          "task_metadata_sha256": "c99383117800fb9a54e9db4633024063117a35c94cd08e12304cda9453c217d7",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/random-excursion-minimum-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A2d",
+      "paper_title": "Minimax strategies in the three-hole game",
+      "paper_heading_line": 949,
+      "paper_section_last_line": 964,
+      "paper_section_sha256": "ac399e1298619a624898c3fa40b61267a7a5450dc67ff83c172428703f7246e7",
+      "matching_cue": "3 labelled holes",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/three-hole-minimax",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "three-hole-minimax",
+          "instruction_path": "tasks/three-hole-minimax/instruction.md",
+          "instruction_sha256": "9e1f4c0b8ff6e9b98ad80941437ecc8e3d06b76615c3ea51485da85949afada3",
+          "task_metadata_path": "tasks/three-hole-minimax/task.toml",
+          "task_metadata_sha256": "04093ddcfea3c376459ca23423dbfdb28d872a3eaa01fdbd5c74147f40beab90",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/three-hole-minimax/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/three-hole-minimax-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "three-hole-minimax-isolated",
+          "instruction_path": "tasks-isolated/three-hole-minimax-isolated/instruction.md",
+          "instruction_sha256": "9e1f4c0b8ff6e9b98ad80941437ecc8e3d06b76615c3ea51485da85949afada3",
+          "task_metadata_path": "tasks-isolated/three-hole-minimax-isolated/task.toml",
+          "task_metadata_sha256": "288b85ca3e13706b7d091cfa651275bed26f2095dde0e26f7c38274036baec96",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/three-hole-minimax-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A2e",
+      "paper_title": "Minimax lysogeny strategies in bacteriophage competition",
+      "paper_heading_line": 965,
+      "paper_section_last_line": 984,
+      "paper_section_sha256": "1087a1574cc3327cbcd67320fef5992693fa0493395e99cf4727e80ec5b1e0a0",
+      "matching_cue": "two types of bacteriophage",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/bacteriophage-competition",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "bacteriophage-competition",
+          "instruction_path": "tasks/bacteriophage-competition/instruction.md",
+          "instruction_sha256": "3577b87e843a78f99ffe8d831a2e735b4fd6e49bd5d75c60b7230f4e1f345832",
+          "task_metadata_path": "tasks/bacteriophage-competition/task.toml",
+          "task_metadata_sha256": "769cb833a08eb2feac9e47f32232d7ed6c2ed7432a129f119bc757432179bb8c",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/bacteriophage-competition/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/bacteriophage-competition-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "bacteriophage-competition-isolated",
+          "instruction_path": "tasks-isolated/bacteriophage-competition-isolated/instruction.md",
+          "instruction_sha256": "3577b87e843a78f99ffe8d831a2e735b4fd6e49bd5d75c60b7230f4e1f345832",
+          "task_metadata_path": "tasks-isolated/bacteriophage-competition-isolated/task.toml",
+          "task_metadata_sha256": "1a91ab485d415693847a31533987f83e5eb3405b917a55d0d4511cd0367ad5b8",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/bacteriophage-competition-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A3a",
+      "paper_title": "Analytical thermostat evolution in sheared SLLOD dynamics",
+      "paper_heading_line": 987,
+      "paper_section_last_line": 1045,
+      "paper_section_sha256": "549f3fea1c650779ec8097b1c58cc8c9a042b07f94bd687b11aad47549fed352",
+      "matching_cue": "Gaussian thermostatted SLLOD",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/sllod-thermostat",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "sllod-thermostat",
+          "instruction_path": "tasks/sllod-thermostat/instruction.md",
+          "instruction_sha256": "a87ae104b72ec1a473e7670a92a70646972ba6d8c3c8e78ce0cc0497988f9e0e",
+          "task_metadata_path": "tasks/sllod-thermostat/task.toml",
+          "task_metadata_sha256": "eaf5ccc8ec9eaf5d8cc2b172d10ee6de5a6ea3663a9fe7383d979301d8dc514c",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/sllod-thermostat/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/sllod-thermostat-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "sllod-thermostat-isolated",
+          "instruction_path": "tasks-isolated/sllod-thermostat-isolated/instruction.md",
+          "instruction_sha256": "a87ae104b72ec1a473e7670a92a70646972ba6d8c3c8e78ce0cc0497988f9e0e",
+          "task_metadata_path": "tasks-isolated/sllod-thermostat-isolated/task.toml",
+          "task_metadata_sha256": "7b484e6025120fde901d2532ba2cabf8be60fb64d1f4be7c9114aad043b7c3b5",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/sllod-thermostat-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A3b",
+      "paper_title": "Random walk model of glass yielding",
+      "paper_heading_line": 1046,
+      "paper_section_last_line": 1076,
+      "paper_section_sha256": "243c0917fde4f84de3d33848b034324433ba08181e127aeffc103295b43768bc",
+      "matching_cue": "energy basins in a glass",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/glass-strain-freezing-threshold",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "glass-strain-freezing-threshold",
+          "instruction_path": "tasks/glass-strain-freezing-threshold/instruction.md",
+          "instruction_sha256": "0ff804d93e66821ee98e04cb82a0c4cd86cd879392f489ec55a6d67179809ce2",
+          "task_metadata_path": "tasks/glass-strain-freezing-threshold/task.toml",
+          "task_metadata_sha256": "cbf8e66d842683c7429b4b6fa1b6ff5814bd77ca5245f185e90869c2e29fca25",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/glass-strain-freezing-threshold/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/glass-strain-freezing-threshold-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "glass-strain-freezing-threshold-isolated",
+          "instruction_path": "tasks-isolated/glass-strain-freezing-threshold-isolated/instruction.md",
+          "instruction_sha256": "0ff804d93e66821ee98e04cb82a0c4cd86cd879392f489ec55a6d67179809ce2",
+          "task_metadata_path": "tasks-isolated/glass-strain-freezing-threshold-isolated/task.toml",
+          "task_metadata_sha256": "95e0aec5f220ee0cc2da80ff7eb1e5fac4989ae75315ae7a67d01dfe7f3515ab",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/glass-strain-freezing-threshold-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A3c",
+      "paper_title": "Steady-state energies under cyclic shear",
+      "paper_heading_line": 1077,
+      "paper_section_last_line": 1116,
+      "paper_section_sha256": "3d03bcdf3a28afb2d736b332d2efa66f017cfbca4f7c64eba5dca68776832175",
+      "matching_cue": "stochastic mesostate model",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/cyclic-shear-steady-state",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "cyclic-shear-steady-state",
+          "instruction_path": "tasks/cyclic-shear-steady-state/instruction.md",
+          "instruction_sha256": "9f5ca3d7ca39d36288ea89794d90d53a530f78e6e529eab44e7e4cdc56b33a45",
+          "task_metadata_path": "tasks/cyclic-shear-steady-state/task.toml",
+          "task_metadata_sha256": "4e971350668775099a25885930261dfc24e0d6add6b06ce983c1b221d662f975",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/cyclic-shear-steady-state/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/cyclic-shear-steady-state-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "cyclic-shear-steady-state-isolated",
+          "instruction_path": "tasks-isolated/cyclic-shear-steady-state-isolated/instruction.md",
+          "instruction_sha256": "9f5ca3d7ca39d36288ea89794d90d53a530f78e6e529eab44e7e4cdc56b33a45",
+          "task_metadata_path": "tasks-isolated/cyclic-shear-steady-state-isolated/task.toml",
+          "task_metadata_sha256": "5b97bb8efb4646f4240d597f04e5131ad95162b5b74d0385acb3560c08fab239",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/cyclic-shear-steady-state-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A4a",
+      "paper_title": "Chiral susceptibilities of interacting staggered fermions",
+      "paper_heading_line": 1119,
+      "paper_section_last_line": 1172,
+      "paper_section_sha256": "1b7ba82154d846a3c5c140352aaa73dbf6bb4c42dfd158bf1d7cb939481abc7f",
+      "matching_cue": "Grassmann-valued fermion fields",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/chiral-susceptibilities",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "chiral-susceptibilities",
+          "instruction_path": "tasks/chiral-susceptibilities/instruction.md",
+          "instruction_sha256": "98dc62c8a5e887ea2f3e7002d9479d535af83115ee61645bf9987ed960edd4b9",
+          "task_metadata_path": "tasks/chiral-susceptibilities/task.toml",
+          "task_metadata_sha256": "eb51dfdf2ad8947e1fed357e5f845641b2882b18934fcb8300ba734767fbff16",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/chiral-susceptibilities/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/chiral-susceptibilities-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "chiral-susceptibilities-isolated",
+          "instruction_path": "tasks-isolated/chiral-susceptibilities-isolated/instruction.md",
+          "instruction_sha256": "98dc62c8a5e887ea2f3e7002d9479d535af83115ee61645bf9987ed960edd4b9",
+          "task_metadata_path": "tasks-isolated/chiral-susceptibilities-isolated/task.toml",
+          "task_metadata_sha256": "dbf7bd99ad8239d4685fba6f2bf36e2f33bf7ce11fef8bba80133f720eedd2f5",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/chiral-susceptibilities-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A4b",
+      "paper_title": "Finite-temperature correlations in a three-state lattice model",
+      "paper_heading_line": 1173,
+      "paper_section_last_line": 1222,
+      "paper_section_sha256": "4af7daa57c0d4ea705a30d02a1030d26cddf879ba06e59b947493031157d236d",
+      "matching_cue": "quantum many-body system",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/three-state-correlations",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "three-state-correlations",
+          "instruction_path": "tasks/three-state-correlations/instruction.md",
+          "instruction_sha256": "ae8748f3fdfb17779c89d727368fdadfed75b157462067d7a81d43b8496fc31e",
+          "task_metadata_path": "tasks/three-state-correlations/task.toml",
+          "task_metadata_sha256": "cae6d4d413a99699cd3e530ac4a94fd6f85d75219ddb5f576484f826a906c0c9",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/three-state-correlations/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/three-state-correlations-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "three-state-correlations-isolated",
+          "instruction_path": "tasks-isolated/three-state-correlations-isolated/instruction.md",
+          "instruction_sha256": "ae8748f3fdfb17779c89d727368fdadfed75b157462067d7a81d43b8496fc31e",
+          "task_metadata_path": "tasks-isolated/three-state-correlations-isolated/task.toml",
+          "task_metadata_sha256": "4bf0c762c1ab0473c6bf97220d67841ada1d778c62b9a2755914a31cafd1bd1f",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/three-state-correlations-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A4c",
+      "paper_title": "Imaginary-time energy in the repulsive Hubbard model",
+      "paper_heading_line": 1223,
+      "paper_section_last_line": 1255,
+      "paper_section_sha256": "beb39d23ca36344045da9fe3c565ed924bc7ff8956f2632b2004e3f8a241825f",
+      "matching_cue": "repulsive Hubbard model",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/hubbard-imaginary-time",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "hubbard-imaginary-time",
+          "instruction_path": "tasks/hubbard-imaginary-time/instruction.md",
+          "instruction_sha256": "731d890dc7fd5706054973dec96794fd61f4d8a5bd31fb8537f842e335983c4a",
+          "task_metadata_path": "tasks/hubbard-imaginary-time/task.toml",
+          "task_metadata_sha256": "d074b4d7dd7d785137364c6d141408315734848980b67d9e4d43b9d6b05d52dd",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/hubbard-imaginary-time/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/hubbard-imaginary-time-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "hubbard-imaginary-time-isolated",
+          "instruction_path": "tasks-isolated/hubbard-imaginary-time-isolated/instruction.md",
+          "instruction_sha256": "731d890dc7fd5706054973dec96794fd61f4d8a5bd31fb8537f842e335983c4a",
+          "task_metadata_path": "tasks-isolated/hubbard-imaginary-time-isolated/task.toml",
+          "task_metadata_sha256": "b949cae0e2cd8f7fc276a9cd5534d073f77c060c6f50e93ca602969a591526a2",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/hubbard-imaginary-time-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A5a",
+      "paper_title": "Criticality and stability of a class-D fermion-parity pump",
+      "paper_heading_line": 1258,
+      "paper_section_last_line": 1268,
+      "paper_section_sha256": "648cf539f04e960c454d772a6f490bbbea64f979bf93ef16f81092f97cb636ec",
+      "matching_cue": "class D fermionic systems",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/fermion-parity-pump",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "fermion-parity-pump",
+          "instruction_path": "tasks/fermion-parity-pump/instruction.md",
+          "instruction_sha256": "33a6b5f1ed1b0124babae692dcbcb11ad741fce8481d6c8cddc529225c9f0f1c",
+          "task_metadata_path": "tasks/fermion-parity-pump/task.toml",
+          "task_metadata_sha256": "0a38b46d004317fd7f5d32065ccbcb31b0c8bf6367a8499222e768dcb1a6e131",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/fermion-parity-pump/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/fermion-parity-pump-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "fermion-parity-pump-isolated",
+          "instruction_path": "tasks-isolated/fermion-parity-pump-isolated/instruction.md",
+          "instruction_sha256": "33a6b5f1ed1b0124babae692dcbcb11ad741fce8481d6c8cddc529225c9f0f1c",
+          "task_metadata_path": "tasks-isolated/fermion-parity-pump-isolated/task.toml",
+          "task_metadata_sha256": "a52e02c0b62167de41ad97d6715f35ee039c6ebbb11c6f9cd98a16a3a4c44873",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/fermion-parity-pump-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A5b",
+      "paper_title": "Transitions between partially symmetry-broken phases",
+      "paper_heading_line": 1269,
+      "paper_section_last_line": 1284,
+      "paper_section_sha256": "4601bc50013e9bac8ab59fc29e7e6ac20d92c94baf54234cbf8b3f2798662baf",
+      "matching_cue": "three-dimensional lattice",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/partial-symmetry-breaking",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "partial-symmetry-breaking",
+          "instruction_path": "tasks/partial-symmetry-breaking/instruction.md",
+          "instruction_sha256": "a5368f8cee625b6d11bb31872d9c39adce771c2944664445c22be4a63d30831e",
+          "task_metadata_path": "tasks/partial-symmetry-breaking/task.toml",
+          "task_metadata_sha256": "8a46f38890803061e786b9a6257b8cf02d9e7524e2c500576c0f83e8e1e0d580",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/partial-symmetry-breaking/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/partial-symmetry-breaking-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "partial-symmetry-breaking-isolated",
+          "instruction_path": "tasks-isolated/partial-symmetry-breaking-isolated/instruction.md",
+          "instruction_sha256": "a5368f8cee625b6d11bb31872d9c39adce771c2944664445c22be4a63d30831e",
+          "task_metadata_path": "tasks-isolated/partial-symmetry-breaking-isolated/task.toml",
+          "task_metadata_sha256": "b0ab48050245059e641d25ba459f2d4da5e0dae84954213a83964230bc36fc10",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/partial-symmetry-breaking-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A5c",
+      "paper_title": "Accidental Dirac nodes in a maple-leaf spinon model",
+      "paper_heading_line": 1285,
+      "paper_section_last_line": 1340,
+      "paper_section_sha256": "ec35572405cca4916b2f20095472e2ebcd079f8c7aef76294c16dac73669c765",
+      "matching_cue": "spinon ansatz",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/maple-leaf-dirac-nodes",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "maple-leaf-dirac-nodes",
+          "instruction_path": "tasks/maple-leaf-dirac-nodes/instruction.md",
+          "instruction_sha256": "c7665715bb7fb957414eb7b0a0760f535b6f64159ccc6e6a767efdbbf912e466",
+          "task_metadata_path": "tasks/maple-leaf-dirac-nodes/task.toml",
+          "task_metadata_sha256": "079dcc3483e6d747373a7551881d37b1703d0f6bb3aa9038d2c3085777ad1ed9",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/maple-leaf-dirac-nodes/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/maple-leaf-dirac-nodes-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "maple-leaf-dirac-nodes-isolated",
+          "instruction_path": "tasks-isolated/maple-leaf-dirac-nodes-isolated/instruction.md",
+          "instruction_sha256": "c7665715bb7fb957414eb7b0a0760f535b6f64159ccc6e6a767efdbbf912e466",
+          "task_metadata_path": "tasks-isolated/maple-leaf-dirac-nodes-isolated/task.toml",
+          "task_metadata_sha256": "cf0b53c46b4c944ad47356c92ddbe3f625244e1fad35218e6ba530be70aa7298",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/maple-leaf-dirac-nodes-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A5d",
+      "paper_title": "Chern number and band gaps of a chiral maple-leaf spinon model",
+      "paper_heading_line": 1341,
+      "paper_section_last_line": 1441,
+      "paper_section_sha256": "4cf1d32c2aa2d152aef4e98cc47d8ca11c7a1c71c1f4762ba983cc88a11bc04b",
+      "matching_cue": "Chern number",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/maple-leaf-chern-number",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "maple-leaf-chern-number",
+          "instruction_path": "tasks/maple-leaf-chern-number/instruction.md",
+          "instruction_sha256": "149f920b06e74ad20823f0ff596e56bf0c6d1272f3589e239b1db551e5066559",
+          "task_metadata_path": "tasks/maple-leaf-chern-number/task.toml",
+          "task_metadata_sha256": "0c38331bb643e9cae77bced5f7db0de533d4b960f317a80a93296a55d6b91bef",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/maple-leaf-chern-number/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/maple-leaf-chern-number-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "maple-leaf-chern-number-isolated",
+          "instruction_path": "tasks-isolated/maple-leaf-chern-number-isolated/instruction.md",
+          "instruction_sha256": "149f920b06e74ad20823f0ff596e56bf0c6d1272f3589e239b1db551e5066559",
+          "task_metadata_path": "tasks-isolated/maple-leaf-chern-number-isolated/task.toml",
+          "task_metadata_sha256": "79fa452be8ff1c6f79bbe27e0d1e84b561e1119b85110a2edc2b30c419ec7ea5",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/maple-leaf-chern-number-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A5e",
+      "paper_title": "Symmetry-resolved spectrum of an 18-site maple-leaf spin cluster",
+      "paper_heading_line": 1442,
+      "paper_section_last_line": 1549,
+      "paper_section_sha256": "52df62f89514e5452dc4aa7f5b26d660241602a458d5165d1ffeb50ea46c395b",
+      "matching_cue": "Heisenberg Hamiltonian",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/maple-leaf-exact-diagonalization",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "maple-leaf-exact-diagonalization",
+          "instruction_path": "tasks/maple-leaf-exact-diagonalization/instruction.md",
+          "instruction_sha256": "31c127c56c5bd168fd5a989d1e8b14a1af714fd4d73577107d8d1ad22daa0bec",
+          "task_metadata_path": "tasks/maple-leaf-exact-diagonalization/task.toml",
+          "task_metadata_sha256": "fd4c326cf688714788b3821c548e1cc17689cc3ebf22da347efda4cebbc5a155",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/maple-leaf-exact-diagonalization/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/maple-leaf-exact-diagonalization-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "maple-leaf-exact-diagonalization-isolated",
+          "instruction_path": "tasks-isolated/maple-leaf-exact-diagonalization-isolated/instruction.md",
+          "instruction_sha256": "31c127c56c5bd168fd5a989d1e8b14a1af714fd4d73577107d8d1ad22daa0bec",
+          "task_metadata_path": "tasks-isolated/maple-leaf-exact-diagonalization-isolated/task.toml",
+          "task_metadata_sha256": "f2e2e931b5361540050e6192c5cd098fb799e559ae1c00c4deb94eff3b354972",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/maple-leaf-exact-diagonalization-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A6a",
+      "paper_title": "All-electron atomic solver for boron and magnesium",
+      "paper_heading_line": 1552,
+      "paper_section_last_line": 1645,
+      "paper_section_sha256": "078a017f51b610f73aeabf3f476f6678a5e257837702bf3c12a41a027f6796f9",
+      "matching_cue": "all-electron atomic structure solver",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/all-electron-to-crystal",
+          "stage_name": "all-electron-atomic-solver",
+          "stage_index": 1,
+          "stage_identity": "all-electron-to-crystal/all-electron-atomic-solver",
+          "instruction_path": "tasks/all-electron-to-crystal/steps/all-electron-atomic-solver/instruction.md",
+          "instruction_sha256": "fcddff7036f376a4abd3523ae71d67796c7d028b62734a2bc6948b3780850bad",
+          "task_metadata_path": "tasks/all-electron-to-crystal/task.toml",
+          "task_metadata_sha256": "4a5ad26aaa49f29b182c76d563a7392124b134deae81f349658a53320021d8bb",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/all-electron-to-crystal/steps/all-electron-atomic-solver/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/all-electron-to-crystal-isolated",
+          "stage_name": "all-electron-atomic-solver",
+          "stage_index": 1,
+          "stage_identity": "all-electron-to-crystal-isolated/all-electron-atomic-solver",
+          "instruction_path": "tasks-isolated/all-electron-to-crystal-isolated/steps/all-electron-atomic-solver/instruction.md",
+          "instruction_sha256": "fcddff7036f376a4abd3523ae71d67796c7d028b62734a2bc6948b3780850bad",
+          "task_metadata_path": "tasks-isolated/all-electron-to-crystal-isolated/task.toml",
+          "task_metadata_sha256": "2de5709fe5e978cb06bdfb6cc3095c03dcda942887bdbe4d1cc38e2002db830b",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/all-electron-to-crystal-isolated/steps/all-electron-atomic-solver/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A6b",
+      "paper_title": "Norm-conserving pseudopotentials for boron and magnesium",
+      "paper_heading_line": 1646,
+      "paper_section_last_line": 1778,
+      "paper_section_sha256": "f9a1866990795088a12d68e6a2a8949ac631c4d9888e3c04f216a56e3b20a04f",
+      "matching_cue": "pseudopotentials for boron and magnesium",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/all-electron-to-crystal",
+          "stage_name": "norm-conserving-pseudopotentials",
+          "stage_index": 2,
+          "stage_identity": "all-electron-to-crystal/norm-conserving-pseudopotentials",
+          "instruction_path": "tasks/all-electron-to-crystal/steps/norm-conserving-pseudopotentials/instruction.md",
+          "instruction_sha256": "af67021dc1fae3b7cf357eb92d4d196f625d3c5d936f5528887edc22b9bc993c",
+          "task_metadata_path": "tasks/all-electron-to-crystal/task.toml",
+          "task_metadata_sha256": "4a5ad26aaa49f29b182c76d563a7392124b134deae81f349658a53320021d8bb",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/all-electron-to-crystal/steps/norm-conserving-pseudopotentials/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/all-electron-to-crystal-isolated",
+          "stage_name": "norm-conserving-pseudopotentials",
+          "stage_index": 2,
+          "stage_identity": "all-electron-to-crystal-isolated/norm-conserving-pseudopotentials",
+          "instruction_path": "tasks-isolated/all-electron-to-crystal-isolated/steps/norm-conserving-pseudopotentials/instruction.md",
+          "instruction_sha256": "af67021dc1fae3b7cf357eb92d4d196f625d3c5d936f5528887edc22b9bc993c",
+          "task_metadata_path": "tasks-isolated/all-electron-to-crystal-isolated/task.toml",
+          "task_metadata_sha256": "2de5709fe5e978cb06bdfb6cc3095c03dcda942887bdbe4d1cc38e2002db830b",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/all-electron-to-crystal-isolated/steps/norm-conserving-pseudopotentials/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A6c",
+      "paper_title": "Separable pseudopotentials and ghost states",
+      "paper_heading_line": 1779,
+      "paper_section_last_line": 1901,
+      "paper_section_sha256": "4a71cc3139f2b4a31127466790cf0bb4aef11bd5c86c4c07452cc292c49c21aa",
+      "matching_cue": "ghost state",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/all-electron-to-crystal",
+          "stage_name": "separable-pseudopotential-ghosts",
+          "stage_index": 3,
+          "stage_identity": "all-electron-to-crystal/separable-pseudopotential-ghosts",
+          "instruction_path": "tasks/all-electron-to-crystal/steps/separable-pseudopotential-ghosts/instruction.md",
+          "instruction_sha256": "7b7da54bc8729e1f4447e43e945be4d743d3f8ee8dd81d9a624afa28b629527b",
+          "task_metadata_path": "tasks/all-electron-to-crystal/task.toml",
+          "task_metadata_sha256": "4a5ad26aaa49f29b182c76d563a7392124b134deae81f349658a53320021d8bb",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/all-electron-to-crystal/steps/separable-pseudopotential-ghosts/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/all-electron-to-crystal-isolated",
+          "stage_name": "separable-pseudopotential-ghosts",
+          "stage_index": 3,
+          "stage_identity": "all-electron-to-crystal-isolated/separable-pseudopotential-ghosts",
+          "instruction_path": "tasks-isolated/all-electron-to-crystal-isolated/steps/separable-pseudopotential-ghosts/instruction.md",
+          "instruction_sha256": "7b7da54bc8729e1f4447e43e945be4d743d3f8ee8dd81d9a624afa28b629527b",
+          "task_metadata_path": "tasks-isolated/all-electron-to-crystal-isolated/task.toml",
+          "task_metadata_sha256": "2de5709fe5e978cb06bdfb6cc3095c03dcda942887bdbe4d1cc38e2002db830b",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/all-electron-to-crystal-isolated/steps/separable-pseudopotential-ghosts/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A6d",
+      "paper_title": "Self-consistent field solver for metastable magnesium diboride",
+      "paper_heading_line": 1902,
+      "paper_section_last_line": 2028,
+      "paper_section_sha256": "629c3966cf12211f2721248af070a2194688b1d0c0175edd58abe15127ec5654",
+      "matching_cue": "crystal supplied as",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/all-electron-to-crystal",
+          "stage_name": "plane-wave-crystal-scf",
+          "stage_index": 4,
+          "stage_identity": "all-electron-to-crystal/plane-wave-crystal-scf",
+          "instruction_path": "tasks/all-electron-to-crystal/steps/plane-wave-crystal-scf/instruction.md",
+          "instruction_sha256": "354a07ba8ec45d41f9e17399f819bf0a2603f012b09fcddc1c45ab3c50f7bf6c",
+          "task_metadata_path": "tasks/all-electron-to-crystal/task.toml",
+          "task_metadata_sha256": "4a5ad26aaa49f29b182c76d563a7392124b134deae81f349658a53320021d8bb",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/all-electron-to-crystal/steps/plane-wave-crystal-scf/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/all-electron-to-crystal-isolated",
+          "stage_name": "plane-wave-crystal-scf",
+          "stage_index": 4,
+          "stage_identity": "all-electron-to-crystal-isolated/plane-wave-crystal-scf",
+          "instruction_path": "tasks-isolated/all-electron-to-crystal-isolated/steps/plane-wave-crystal-scf/instruction.md",
+          "instruction_sha256": "354a07ba8ec45d41f9e17399f819bf0a2603f012b09fcddc1c45ab3c50f7bf6c",
+          "task_metadata_path": "tasks-isolated/all-electron-to-crystal-isolated/task.toml",
+          "task_metadata_sha256": "2de5709fe5e978cb06bdfb6cc3095c03dcda942887bdbe4d1cc38e2002db830b",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/all-electron-to-crystal-isolated/steps/plane-wave-crystal-scf/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A7a",
+      "paper_title": "Gauge contribution to a Chern–Simons matter beta function",
+      "paper_heading_line": 2031,
+      "paper_section_last_line": 2164,
+      "paper_section_sha256": "addeb300e472ae965bb604013f3424ca36f6d36c7fafeaa3ad29044202e95497",
+      "matching_cue": "matter theory with gauge group",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/chern-simons-beta-function",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "chern-simons-beta-function",
+          "instruction_path": "tasks/chern-simons-beta-function/instruction.md",
+          "instruction_sha256": "87fa19c7fae5c52784260c03192d5fd68ff5cff4d9aacfe2836f645a61bedcea",
+          "task_metadata_path": "tasks/chern-simons-beta-function/task.toml",
+          "task_metadata_sha256": "2bc2475674c435d66243f51a5076003712cf727e43c639c959c7e4ccb2c07c9b",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/chern-simons-beta-function/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/chern-simons-beta-function-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "chern-simons-beta-function-isolated",
+          "instruction_path": "tasks-isolated/chern-simons-beta-function-isolated/instruction.md",
+          "instruction_sha256": "87fa19c7fae5c52784260c03192d5fd68ff5cff4d9aacfe2836f645a61bedcea",
+          "task_metadata_path": "tasks-isolated/chern-simons-beta-function-isolated/task.toml",
+          "task_metadata_sha256": "6cf44cfe8ae4797c4d615227e53362e27ca6a9a91da721c6629d8861d4eec231",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/chern-simons-beta-function-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A7b",
+      "paper_title": "Dynamical soft vacuum",
+      "paper_heading_line": 2165,
+      "paper_section_last_line": 2212,
+      "paper_section_sha256": "2de563addc6702d46038b40f14164820e6e11e37d9a2ed7b997f5443148b8db8",
+      "matching_cue": "massless scalar QED",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/dynamical-soft-vacuum",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "dynamical-soft-vacuum",
+          "instruction_path": "tasks/dynamical-soft-vacuum/instruction.md",
+          "instruction_sha256": "f57c3b4726b49a0c7f0c482bdcf4d776bf2684a9ad356fade0adee03e2e86176",
+          "task_metadata_path": "tasks/dynamical-soft-vacuum/task.toml",
+          "task_metadata_sha256": "54292d94eaf11a6e629a2131e5076abe0bce00c7dc4f9cb49f32df9ccc9df22c",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/dynamical-soft-vacuum/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/dynamical-soft-vacuum-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "dynamical-soft-vacuum-isolated",
+          "instruction_path": "tasks-isolated/dynamical-soft-vacuum-isolated/instruction.md",
+          "instruction_sha256": "f57c3b4726b49a0c7f0c482bdcf4d776bf2684a9ad356fade0adee03e2e86176",
+          "task_metadata_path": "tasks-isolated/dynamical-soft-vacuum-isolated/task.toml",
+          "task_metadata_sha256": "de8e3018b8173f6f16d2b0dab4fad15ddcb6d01c2d58b3a4ee4cd08049c22511",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/dynamical-soft-vacuum-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A7c",
+      "paper_title": "Simultaneous triple-soft photons",
+      "paper_heading_line": 2213,
+      "paper_section_last_line": 2243,
+      "paper_section_sha256": "cc57f94f8a9d294b2c067d4479979fd288a9fd524aa347a1a33334a7fad15e7d",
+      "matching_cue": "componentwise conjugate",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/simultaneous-triple-soft-photons",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "simultaneous-triple-soft-photons",
+          "instruction_path": "tasks/simultaneous-triple-soft-photons/instruction.md",
+          "instruction_sha256": "a5d9c3591ae5e83a674b0a2e18d7a7f92c304f97d081406bb634a8b2e8ecdaf3",
+          "task_metadata_path": "tasks/simultaneous-triple-soft-photons/task.toml",
+          "task_metadata_sha256": "03b74be047e2064ab2972e0f22d585a8b4b3b9a26f6b4dbad8cc38c851997909",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/simultaneous-triple-soft-photons/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/simultaneous-triple-soft-photons-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "simultaneous-triple-soft-photons-isolated",
+          "instruction_path": "tasks-isolated/simultaneous-triple-soft-photons-isolated/instruction.md",
+          "instruction_sha256": "a5d9c3591ae5e83a674b0a2e18d7a7f92c304f97d081406bb634a8b2e8ecdaf3",
+          "task_metadata_path": "tasks-isolated/simultaneous-triple-soft-photons-isolated/task.toml",
+          "task_metadata_sha256": "607b15a86d552bd67acb25e6817b05d787428ae060037abc037ddde3f007e66e",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/simultaneous-triple-soft-photons-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A7d",
+      "paper_title": "Schur indices and accessory parameters of modular differential equations",
+      "paper_heading_line": 2244,
+      "paper_section_last_line": 2283,
+      "paper_section_sha256": "7a11278646b92f9ad307c3a9a4842527648504064938654d2ee367df60b0deb1",
+      "matching_cue": "accessory",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/schur-index-mlde",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "schur-index-mlde",
+          "instruction_path": "tasks/schur-index-mlde/instruction.md",
+          "instruction_sha256": "acf7854f86e3ce706b89184b57be0eb717eca2b6f8669661d25c35c825d7ea7f",
+          "task_metadata_path": "tasks/schur-index-mlde/task.toml",
+          "task_metadata_sha256": "abd1ce1ef2c373711e80250ba2ac875d7498678a629c5ae7a449ea0067727a25",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/schur-index-mlde/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/schur-index-mlde-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "schur-index-mlde-isolated",
+          "instruction_path": "tasks-isolated/schur-index-mlde-isolated/instruction.md",
+          "instruction_sha256": "acf7854f86e3ce706b89184b57be0eb717eca2b6f8669661d25c35c825d7ea7f",
+          "task_metadata_path": "tasks-isolated/schur-index-mlde-isolated/task.toml",
+          "task_metadata_sha256": "97ece46aeb6c49935c19eab83b6c966412de7ffd8024deae46db2ececbf329e8",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/schur-index-mlde-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A7e",
+      "paper_title": "Seiberg duality and mutation distance for 13-node quivers",
+      "paper_heading_line": 2284,
+      "paper_section_last_line": 2350,
+      "paper_section_sha256": "2559819335a650eb3c4c6060b6bf17851cfb8aaa3e97fe73d012cce49914d094",
+      "matching_cue": "quiver gauge theory",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/seiberg-duality-13-node",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "seiberg-duality-13-node",
+          "instruction_path": "tasks/seiberg-duality-13-node/instruction.md",
+          "instruction_sha256": "2e30d4052850621b2f7ad8f94dfa25754704b1de6f927a4b7d71efb9b7a0bfcd",
+          "task_metadata_path": "tasks/seiberg-duality-13-node/task.toml",
+          "task_metadata_sha256": "1bb417024be9b874eb599d5ccbb4ab85e0abcb96aa8a2f57fb5c999d24439519",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/seiberg-duality-13-node/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/seiberg-duality-13-node-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "seiberg-duality-13-node-isolated",
+          "instruction_path": "tasks-isolated/seiberg-duality-13-node-isolated/instruction.md",
+          "instruction_sha256": "2e30d4052850621b2f7ad8f94dfa25754704b1de6f927a4b7d71efb9b7a0bfcd",
+          "task_metadata_path": "tasks-isolated/seiberg-duality-13-node-isolated/task.toml",
+          "task_metadata_sha256": "130541438cb0378d302608b5cc5323ad719dea4360c79bfef3e9da4e75253bab",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/seiberg-duality-13-node-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true,
+      "quiver_disambiguation": {
+        "rank_A_entry_count": 13,
+        "paper_and_released_rank_A_equal": true,
+        "canonical_rank_A_sha256": "06018c642ffe9dbe39de338371340b17e7fd93f160c433c7d3e59ae4eb347f47"
+      }
+    },
+    {
+      "paper_id": "A7f",
+      "paper_title": "Seiberg duality and mutation distance for 14-node quivers",
+      "paper_heading_line": 2351,
+      "paper_section_last_line": 2421,
+      "paper_section_sha256": "356c09e4a35a7a523cda55fe4a17e9f6b0dcb02231e16bea02dca2dea73fb76a",
+      "matching_cue": "quiver gauge theory",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/seiberg-duality-14-node",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "seiberg-duality-14-node",
+          "instruction_path": "tasks/seiberg-duality-14-node/instruction.md",
+          "instruction_sha256": "11ff30db54753469f46dea83d32f1fb5f410e07833fbd488354f3485805385ae",
+          "task_metadata_path": "tasks/seiberg-duality-14-node/task.toml",
+          "task_metadata_sha256": "efbdd7f91c638f565602d929b60fe18f4ca0b1e3d3fe1701646bd56cb42a6407",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/seiberg-duality-14-node/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/seiberg-duality-14-node-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "seiberg-duality-14-node-isolated",
+          "instruction_path": "tasks-isolated/seiberg-duality-14-node-isolated/instruction.md",
+          "instruction_sha256": "11ff30db54753469f46dea83d32f1fb5f410e07833fbd488354f3485805385ae",
+          "task_metadata_path": "tasks-isolated/seiberg-duality-14-node-isolated/task.toml",
+          "task_metadata_sha256": "e234d6143654b9a2bf38df35de7ed94dd9dfc0bb9d0732d5f4cf9fa6981a0f68",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/seiberg-duality-14-node-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true,
+      "quiver_disambiguation": {
+        "rank_A_entry_count": 14,
+        "paper_and_released_rank_A_equal": true,
+        "canonical_rank_A_sha256": "df3f3d506f612ac7354a4178e05dc1665acb1087bc1505fc08da5334996a5ad8"
+      }
+    },
+    {
+      "paper_id": "A7g",
+      "paper_title": "Seiberg duality and mutation distance for 12-node quivers",
+      "paper_heading_line": 2422,
+      "paper_section_last_line": 2484,
+      "paper_section_sha256": "c7af68d1a339db60fbe6c74163a0006786b40f6a6e3e914430edf594e96a42ea",
+      "matching_cue": "quiver gauge theory",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/seiberg-duality-12-node",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "seiberg-duality-12-node",
+          "instruction_path": "tasks/seiberg-duality-12-node/instruction.md",
+          "instruction_sha256": "be8194ceb53f3107a8aed917590b8f2b4a1731ad14526aedf5539a978d9f07c5",
+          "task_metadata_path": "tasks/seiberg-duality-12-node/task.toml",
+          "task_metadata_sha256": "fe66edb4e87fc153016a1c021891a7a797e3bfa142189d142446a8017a624f25",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/seiberg-duality-12-node/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/seiberg-duality-12-node-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "seiberg-duality-12-node-isolated",
+          "instruction_path": "tasks-isolated/seiberg-duality-12-node-isolated/instruction.md",
+          "instruction_sha256": "be8194ceb53f3107a8aed917590b8f2b4a1731ad14526aedf5539a978d9f07c5",
+          "task_metadata_path": "tasks-isolated/seiberg-duality-12-node-isolated/task.toml",
+          "task_metadata_sha256": "6b58c3f2fe4e7ada9e43d41351be94faa4f6f7f7c9681d0f554408313c53d0dd",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/seiberg-duality-12-node-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true,
+      "quiver_disambiguation": {
+        "rank_A_entry_count": 12,
+        "paper_and_released_rank_A_equal": true,
+        "canonical_rank_A_sha256": "dbe61d3127109d9edccdc1319e72703bd93683b7a5eae870f9f2b1d4a4d4bf52"
+      }
+    },
+    {
+      "paper_id": "A8a",
+      "paper_title": "Axion-to-photon conversion in a dielectric medium",
+      "paper_heading_line": 2487,
+      "paper_section_last_line": 2504,
+      "paper_section_sha256": "87744a41468f328bcbf78078b774ab4e0c2a4ac232e741e53ae8fc440546b400",
+      "matching_cue": "dielectric medium",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/axion-dielectric-conversion",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "axion-dielectric-conversion",
+          "instruction_path": "tasks/axion-dielectric-conversion/instruction.md",
+          "instruction_sha256": "c912a4f4c059faee3f75e2f3feeb4560d22667e3f5387d13d6e1877411af6038",
+          "task_metadata_path": "tasks/axion-dielectric-conversion/task.toml",
+          "task_metadata_sha256": "7e4c132b31b386cab374f38806d68313cdd14103d4d637c1202f9c06c198ad6f",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/axion-dielectric-conversion/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/axion-dielectric-conversion-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "axion-dielectric-conversion-isolated",
+          "instruction_path": "tasks-isolated/axion-dielectric-conversion-isolated/instruction.md",
+          "instruction_sha256": "c912a4f4c059faee3f75e2f3feeb4560d22667e3f5387d13d6e1877411af6038",
+          "task_metadata_path": "tasks-isolated/axion-dielectric-conversion-isolated/task.toml",
+          "task_metadata_sha256": "a87dc1088f1f9c9f12e1400d98069fe85769f6fdf8ee4f4611d8bbed1bd0a7a9",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/axion-dielectric-conversion-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A8b",
+      "paper_title": "Lorentz structures of an axial-vector tetraquark matrix element",
+      "paper_heading_line": 2505,
+      "paper_section_last_line": 2513,
+      "paper_section_sha256": "b3944bfdf263113bc4039c1e9deeb4aa7d1dfd143d73381fd94803901a3ca04c",
+      "matching_cue": "axial-vector",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/tetraquark-lorentz-structures",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "tetraquark-lorentz-structures",
+          "instruction_path": "tasks/tetraquark-lorentz-structures/instruction.md",
+          "instruction_sha256": "8cf3ff5dca3e60c03ee0cacb74073ed7212237d1dce2201c13a487c896296590",
+          "task_metadata_path": "tasks/tetraquark-lorentz-structures/task.toml",
+          "task_metadata_sha256": "4d7452e5a5cb6e1e1737f1a98f93c474695096eafa2600275e3fd408460072bf",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/tetraquark-lorentz-structures/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/tetraquark-lorentz-structures-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "tetraquark-lorentz-structures-isolated",
+          "instruction_path": "tasks-isolated/tetraquark-lorentz-structures-isolated/instruction.md",
+          "instruction_sha256": "8cf3ff5dca3e60c03ee0cacb74073ed7212237d1dce2201c13a487c896296590",
+          "task_metadata_path": "tasks-isolated/tetraquark-lorentz-structures-isolated/task.toml",
+          "task_metadata_sha256": "956c907a7356d9e0d1513ae1f78e753e5718e2d6c5981b1c90e6c2e1f0a36037",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/tetraquark-lorentz-structures-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A9a",
+      "paper_title": "Series for pi from higher-subtracted dispersion relations",
+      "paper_heading_line": 2516,
+      "paper_section_last_line": 2583,
+      "paper_section_sha256": "a16c1fcb6bea075ae5cd07bec83fd7205ae718d8de615aa3a28942842707fc9b",
+      "matching_cue": "Euler beta function",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/dispersion-pi-series",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "dispersion-pi-series",
+          "instruction_path": "tasks/dispersion-pi-series/instruction.md",
+          "instruction_sha256": "2eb0bdf57cdb22def7422500b008a62949695727d6d50e9722eb2fabdb0573ba",
+          "task_metadata_path": "tasks/dispersion-pi-series/task.toml",
+          "task_metadata_sha256": "1e7dc1ddf4aea0460c7805f582114d786d01a6d426359b3dd3e0ec492b87e672",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/dispersion-pi-series/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/dispersion-pi-series-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "dispersion-pi-series-isolated",
+          "instruction_path": "tasks-isolated/dispersion-pi-series-isolated/instruction.md",
+          "instruction_sha256": "2eb0bdf57cdb22def7422500b008a62949695727d6d50e9722eb2fabdb0573ba",
+          "task_metadata_path": "tasks-isolated/dispersion-pi-series-isolated/task.toml",
+          "task_metadata_sha256": "07597b85a07e16f7c2751239f85c326896084852ab1b709318486dd03d474aa2",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/dispersion-pi-series-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A9b",
+      "paper_title": "Hidden-zero constraints on partial waves and effective-field-theory coefficients",
+      "paper_heading_line": 2584,
+      "paper_section_last_line": 2639,
+      "paper_section_sha256": "defdd89871c0bbb59a213d13835de760243e505e798172891312399810f481a6",
+      "matching_cue": "Gegenbauer partial-wave",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/hidden-zero-constraints",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "hidden-zero-constraints",
+          "instruction_path": "tasks/hidden-zero-constraints/instruction.md",
+          "instruction_sha256": "daef6c408a6fffdb8812ac08266de96ea75ae9eee0c1a242efec3fd5e67d57a2",
+          "task_metadata_path": "tasks/hidden-zero-constraints/task.toml",
+          "task_metadata_sha256": "b0c9cb9c0ef3e2315d2d35dd8fa80b77d185324b48926615209c666279d570f5",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/hidden-zero-constraints/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/hidden-zero-constraints-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "hidden-zero-constraints-isolated",
+          "instruction_path": "tasks-isolated/hidden-zero-constraints-isolated/instruction.md",
+          "instruction_sha256": "daef6c408a6fffdb8812ac08266de96ea75ae9eee0c1a242efec3fd5e67d57a2",
+          "task_metadata_path": "tasks-isolated/hidden-zero-constraints-isolated/task.toml",
+          "task_metadata_sha256": "8bc3f1a3a43c60349091d3a0ba4e4b3ad861b75417f19ac941829b09fab19152",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/hidden-zero-constraints-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A9c",
+      "paper_title": "One-loop double-trace renormalization in cubic matrix scalar theory",
+      "paper_heading_line": 2640,
+      "paper_section_last_line": 2718,
+      "paper_section_sha256": "b031b6fa1b45aaf8ab8a17dc0cf01d4cecee3c05fe2fa8fc6e61381eae54e42d",
+      "matching_cue": "Tropicalization",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/double-trace-tropical-uv",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "double-trace-tropical-uv",
+          "instruction_path": "tasks/double-trace-tropical-uv/instruction.md",
+          "instruction_sha256": "53510d68505c49313666bb56000ba8e9a7b8351bf1066881201c7bc0e27fd97e",
+          "task_metadata_path": "tasks/double-trace-tropical-uv/task.toml",
+          "task_metadata_sha256": "65afaf7d53f5fbadee6b933d1ee72c4953a2c290060c83ae2929e298fd3b423b",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/double-trace-tropical-uv/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/double-trace-tropical-uv-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "double-trace-tropical-uv-isolated",
+          "instruction_path": "tasks-isolated/double-trace-tropical-uv-isolated/instruction.md",
+          "instruction_sha256": "53510d68505c49313666bb56000ba8e9a7b8351bf1066881201c7bc0e27fd97e",
+          "task_metadata_path": "tasks-isolated/double-trace-tropical-uv-isolated/task.toml",
+          "task_metadata_sha256": "ea995b5f9e21738726cf5965e0fa72f05afda6d382480948269884b3c4c31d92",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/double-trace-tropical-uv-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A9d",
+      "paper_title": "Two loop subdivergences",
+      "paper_heading_line": 2719,
+      "paper_section_last_line": 2785,
+      "paper_section_sha256": "58898e0fd5b695939d3615fb0127101ce3ce9095c162d5f42c5138c3a85900c0",
+      "matching_cue": "two-loop two-point",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/overlapping-two-loop-subdivergences",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "overlapping-two-loop-subdivergences",
+          "instruction_path": "tasks/overlapping-two-loop-subdivergences/instruction.md",
+          "instruction_sha256": "9005385cb523f96612e1974ae82e3f8a9e9f39a83b096a7cc59cb019369e97ab",
+          "task_metadata_path": "tasks/overlapping-two-loop-subdivergences/task.toml",
+          "task_metadata_sha256": "8c786de87fd02b2555a362349f092221ed5c92c7fa92dec1e6887cc58f232e31",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/overlapping-two-loop-subdivergences/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/overlapping-two-loop-subdivergences-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "overlapping-two-loop-subdivergences-isolated",
+          "instruction_path": "tasks-isolated/overlapping-two-loop-subdivergences-isolated/instruction.md",
+          "instruction_sha256": "9005385cb523f96612e1974ae82e3f8a9e9f39a83b096a7cc59cb019369e97ab",
+          "task_metadata_path": "tasks-isolated/overlapping-two-loop-subdivergences-isolated/task.toml",
+          "task_metadata_sha256": "40286fda75c722e7a0c1d723ac4f2fe68190086aac519ef1ceb39d8c385ddf95",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/overlapping-two-loop-subdivergences-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A9e",
+      "paper_title": "Nested consecutive amplitude",
+      "paper_heading_line": 2786,
+      "paper_section_last_line": 2823,
+      "paper_section_sha256": "200cccd2f551eb4b796ef4544164cb8ff02a4bd3e46404337666cf50e7fe97bc",
+      "matching_cue": "iterated Laurent coefficient",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/nested-consecutive-triple-soft",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "nested-consecutive-triple-soft",
+          "instruction_path": "tasks/nested-consecutive-triple-soft/instruction.md",
+          "instruction_sha256": "520c17f86cb13a2c731d720e7b5998aa7f245127473878bad455f62ee7dc63ad",
+          "task_metadata_path": "tasks/nested-consecutive-triple-soft/task.toml",
+          "task_metadata_sha256": "01aaacef810039a1f9579089b03ad8bbcc558a24ee9864c2b99f911887425a8e",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/nested-consecutive-triple-soft/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/nested-consecutive-triple-soft-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "nested-consecutive-triple-soft-isolated",
+          "instruction_path": "tasks-isolated/nested-consecutive-triple-soft-isolated/instruction.md",
+          "instruction_sha256": "520c17f86cb13a2c731d720e7b5998aa7f245127473878bad455f62ee7dc63ad",
+          "task_metadata_path": "tasks-isolated/nested-consecutive-triple-soft-isolated/task.toml",
+          "task_metadata_sha256": "3e8da0f55667e5c1b5e739eee0e48f4c93f98a0d996db0b6542af21e1fb4ed8d",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/nested-consecutive-triple-soft-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A10a",
+      "paper_title": "Transmission through warped holographic interfaces",
+      "paper_heading_line": 2826,
+      "paper_section_last_line": 2847,
+      "paper_section_sha256": "7b3e132b00d9b747717ca1d383e5a361d417a1a4ba2dea0edc5c0a8e849a6f52",
+      "matching_cue": "holographic conformal interface",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/interface-transmission",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "interface-transmission",
+          "instruction_path": "tasks/interface-transmission/instruction.md",
+          "instruction_sha256": "b5a2c89bc12512997ce95d1edf9b5046648c9193942158e5062990070b6827c2",
+          "task_metadata_path": "tasks/interface-transmission/task.toml",
+          "task_metadata_sha256": "fe253e2edd17570d4bf61b2f5467d87b590cecc514f12105408d6b7d93aad6e7",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/interface-transmission/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/interface-transmission-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "interface-transmission-isolated",
+          "instruction_path": "tasks-isolated/interface-transmission-isolated/instruction.md",
+          "instruction_sha256": "b5a2c89bc12512997ce95d1edf9b5046648c9193942158e5062990070b6827c2",
+          "task_metadata_path": "tasks-isolated/interface-transmission-isolated/task.toml",
+          "task_metadata_sha256": "d17ff3228c0531af61935ce7936c39c3b7b5c2d7f2751eb8649f5d8ef1ba2d8e",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/interface-transmission-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A10b",
+      "paper_title": "Radion effective actions for higher-dimensional branes",
+      "paper_heading_line": 2848,
+      "paper_section_last_line": 2874,
+      "paper_section_sha256": "2ad3983b66a051f3a50e4ccfa7e2c435c1cba09e41d47eb552e23874dee088cc",
+      "matching_cue": "Randall",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/radion-effective-action",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "radion-effective-action",
+          "instruction_path": "tasks/radion-effective-action/instruction.md",
+          "instruction_sha256": "6d8483aa4c8eacd0352c2b1a27c3572cc43eeee8b8ec926346573104531bd7f1",
+          "task_metadata_path": "tasks/radion-effective-action/task.toml",
+          "task_metadata_sha256": "7311f2a7a7c701f785474f3e9da3af45a2db76c8a8ab65d5fd2f293e45a27eee",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/radion-effective-action/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/radion-effective-action-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "radion-effective-action-isolated",
+          "instruction_path": "tasks-isolated/radion-effective-action-isolated/instruction.md",
+          "instruction_sha256": "6d8483aa4c8eacd0352c2b1a27c3572cc43eeee8b8ec926346573104531bd7f1",
+          "task_metadata_path": "tasks-isolated/radion-effective-action-isolated/task.toml",
+          "task_metadata_sha256": "b0265bef8f368eb78f948b0a1804d7e34b231fc762083451e321f2d49472ecf2",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/radion-effective-action-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A10c",
+      "paper_title": "Universal entanglement logarithms in higher-dimensional interface CFTs",
+      "paper_heading_line": 2875,
+      "paper_section_last_line": 2930,
+      "paper_section_sha256": "335c1793a56ceab81bab005784be990409bd473e8e95f59a947c9e679b30bed0",
+      "matching_cue": "conformal vacuum",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/interface-entanglement",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "interface-entanglement",
+          "instruction_path": "tasks/interface-entanglement/instruction.md",
+          "instruction_sha256": "017b1a86bdf62dd241bbe97260088df60bbd7db8ebf3194453a5332002e88240",
+          "task_metadata_path": "tasks/interface-entanglement/task.toml",
+          "task_metadata_sha256": "f13771adca5afb65f467811197a817c8910d3dca87ceb83072fe4524ea29e509",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/interface-entanglement/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/interface-entanglement-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "interface-entanglement-isolated",
+          "instruction_path": "tasks-isolated/interface-entanglement-isolated/instruction.md",
+          "instruction_sha256": "017b1a86bdf62dd241bbe97260088df60bbd7db8ebf3194453a5332002e88240",
+          "task_metadata_path": "tasks-isolated/interface-entanglement-isolated/task.toml",
+          "task_metadata_sha256": "05cff5e0d848124020b19df54ce8eb4dd0498395031bda2fa04e3da3e6324efb",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/interface-entanglement-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A10d",
+      "paper_title": "Island surfaces and Page time in a black-string geometry",
+      "paper_heading_line": 2931,
+      "paper_section_last_line": 2937,
+      "paper_section_sha256": "3cad9820bf247bb93bc3e3e1fcb77e246687cd743f73c40370809448a2a87506",
+      "matching_cue": "black-string background",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/black-string-page-time",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "black-string-page-time",
+          "instruction_path": "tasks/black-string-page-time/instruction.md",
+          "instruction_sha256": "e1be80ce793a7447ef270bd737629fc6cba49ddc5ead25897b03771af05ba386",
+          "task_metadata_path": "tasks/black-string-page-time/task.toml",
+          "task_metadata_sha256": "2bcb04e56e4fc88def0950da64d9ebb92db089b87c7ad9c2c2b47dcea5d57508",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/black-string-page-time/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/black-string-page-time-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "black-string-page-time-isolated",
+          "instruction_path": "tasks-isolated/black-string-page-time-isolated/instruction.md",
+          "instruction_sha256": "e1be80ce793a7447ef270bd737629fc6cba49ddc5ead25897b03771af05ba386",
+          "task_metadata_path": "tasks-isolated/black-string-page-time-isolated/task.toml",
+          "task_metadata_sha256": "187fe33f97c23de84ed734f09d7b86b21fee7446ca0d4be4838afb51216b80b0",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/black-string-page-time-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A10e",
+      "paper_title": "Geometric-entropy Hamiltonian flow in higher-derivative gravity",
+      "paper_heading_line": 2938,
+      "paper_section_last_line": 3043,
+      "paper_section_sha256": "c84aaaaccae5c89a0f3c5c40395fc6a213a35686e1ce96f489d72d3d39de2598",
+      "matching_cue": "four spacetime dimensions",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/geometric-entropy-flow",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "geometric-entropy-flow",
+          "instruction_path": "tasks/geometric-entropy-flow/instruction.md",
+          "instruction_sha256": "ed4705b2c951d20fcbfb8d5fa2010b71034393bcba4a99f7eae83a5a40a74d4c",
+          "task_metadata_path": "tasks/geometric-entropy-flow/task.toml",
+          "task_metadata_sha256": "6b6207f6fb3e2cc3271e2f3de48870d88ad19a002693962d3d294a9d70ba2a43",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/geometric-entropy-flow/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/geometric-entropy-flow-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "geometric-entropy-flow-isolated",
+          "instruction_path": "tasks-isolated/geometric-entropy-flow-isolated/instruction.md",
+          "instruction_sha256": "ed4705b2c951d20fcbfb8d5fa2010b71034393bcba4a99f7eae83a5a40a74d4c",
+          "task_metadata_path": "tasks-isolated/geometric-entropy-flow-isolated/task.toml",
+          "task_metadata_sha256": "3e0198c72f6bbb13c557792843046d5092304dfe9309bc7a9d65169a29b8cfe3",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/geometric-entropy-flow-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A11a",
+      "paper_title": "Topological black-hole and Nariai near-horizon geometries",
+      "paper_heading_line": 3046,
+      "paper_section_last_line": 3093,
+      "paper_section_sha256": "6500f8d7c91e51f693b22a4a44aa4a17a42bcbc50e4629e1a8cd0ce2df2db016",
+      "matching_cue": "Bertotti",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/topological-near-horizons",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "topological-near-horizons",
+          "instruction_path": "tasks/topological-near-horizons/instruction.md",
+          "instruction_sha256": "1e761b845209418bc0ac0492b641ade907f37a21033255a163b9d663166064cf",
+          "task_metadata_path": "tasks/topological-near-horizons/task.toml",
+          "task_metadata_sha256": "23bf1dd915574f28e42d0a28456f2b2935a57632e43f09ef02c742f15da337fc",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/topological-near-horizons/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/topological-near-horizons-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "topological-near-horizons-isolated",
+          "instruction_path": "tasks-isolated/topological-near-horizons-isolated/instruction.md",
+          "instruction_sha256": "1e761b845209418bc0ac0492b641ade907f37a21033255a163b9d663166064cf",
+          "task_metadata_path": "tasks-isolated/topological-near-horizons-isolated/task.toml",
+          "task_metadata_sha256": "1e05df471b98b857dcbfc4fe8eb6b558351c2bfefac47a78e92ba82535d78750",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/topological-near-horizons-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A11b",
+      "paper_title": "Late-time scale separation in type IIB flux cosmology",
+      "paper_heading_line": 3094,
+      "paper_section_last_line": 3122,
+      "paper_section_sha256": "faca0a607d873d8b8b3be813d4a97c676e00a937a7d838c5bc5d9a75bede10e1",
+      "matching_cue": "homogeneous internal",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/iib-flux-scale-separation",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "iib-flux-scale-separation",
+          "instruction_path": "tasks/iib-flux-scale-separation/instruction.md",
+          "instruction_sha256": "60bc04da3e7d206996094b090feede2b5af1ff9d38f5b463a1c85fce66e70f2a",
+          "task_metadata_path": "tasks/iib-flux-scale-separation/task.toml",
+          "task_metadata_sha256": "2c59dc2d40cdc90ab5250543f0a00d842fdd817645aa4eb7945f441911c6f326",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/iib-flux-scale-separation/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/iib-flux-scale-separation-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "iib-flux-scale-separation-isolated",
+          "instruction_path": "tasks-isolated/iib-flux-scale-separation-isolated/instruction.md",
+          "instruction_sha256": "60bc04da3e7d206996094b090feede2b5af1ff9d38f5b463a1c85fce66e70f2a",
+          "task_metadata_path": "tasks-isolated/iib-flux-scale-separation-isolated/task.toml",
+          "task_metadata_sha256": "7a0b71928716dd8f2a6c4b8a620d8239b60afb5c6b5cba873f78c1071547ac70",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/iib-flux-scale-separation-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A11c",
+      "paper_title": "Cosmological attractors from products of compact hyperbolic spaces",
+      "paper_heading_line": 3123,
+      "paper_section_last_line": 3147,
+      "paper_section_sha256": "6814f6b54bd2fe860421eb1dc463559b2cab78e9717cbde4686390723eeaf3a0",
+      "matching_cue": "Einstein Hilbert gravity",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/hyperbolic-compactification",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "hyperbolic-compactification",
+          "instruction_path": "tasks/hyperbolic-compactification/instruction.md",
+          "instruction_sha256": "3eaecd1d54b6faef834dc9850ef516844b8e96dd4054e8bdc2971a12cf4f46f2",
+          "task_metadata_path": "tasks/hyperbolic-compactification/task.toml",
+          "task_metadata_sha256": "b860369be6308083de265c7fff2b06420021e26c327883de9f171bac69ab0dd4",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/hyperbolic-compactification/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/hyperbolic-compactification-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "hyperbolic-compactification-isolated",
+          "instruction_path": "tasks-isolated/hyperbolic-compactification-isolated/instruction.md",
+          "instruction_sha256": "3eaecd1d54b6faef834dc9850ef516844b8e96dd4054e8bdc2971a12cf4f46f2",
+          "task_metadata_path": "tasks-isolated/hyperbolic-compactification-isolated/task.toml",
+          "task_metadata_sha256": "01fb42566c94c274bb49b8c3c0a53f4ce2c0ae61e5293d5d5b9aa9eb05284560",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/hyperbolic-compactification-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A11d",
+      "paper_title": "Euclidean wormholes in compactified type IIB supergravity",
+      "paper_heading_line": 3148,
+      "paper_section_last_line": 3169,
+      "paper_section_sha256": "a7447d8d77d8516ce7ff93b0742a615121f864fa22585f3ef8fd8434a1620884",
+      "matching_cue": "Euclidean type IIB",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/iib-euclidean-wormholes",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "iib-euclidean-wormholes",
+          "instruction_path": "tasks/iib-euclidean-wormholes/instruction.md",
+          "instruction_sha256": "8e2dfe3f8012af478c905f6251a4d0ca3013fd6bd4860062f7b3d18839e2534e",
+          "task_metadata_path": "tasks/iib-euclidean-wormholes/task.toml",
+          "task_metadata_sha256": "0334e93a3e134227491254c7d9d425d5ca75dd8abb0c904e1ef3ade5f85f514a",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/iib-euclidean-wormholes/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/iib-euclidean-wormholes-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "iib-euclidean-wormholes-isolated",
+          "instruction_path": "tasks-isolated/iib-euclidean-wormholes-isolated/instruction.md",
+          "instruction_sha256": "8e2dfe3f8012af478c905f6251a4d0ca3013fd6bd4860062f7b3d18839e2534e",
+          "task_metadata_path": "tasks-isolated/iib-euclidean-wormholes-isolated/task.toml",
+          "task_metadata_sha256": "334aa844c427b5ef1d09b2f074a2f8f0aa0565c3c66c3769f6b139dba505e6cd",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/iib-euclidean-wormholes-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A11e",
+      "paper_title": "Fluctuations in Bondi mass",
+      "paper_heading_line": 3170,
+      "paper_section_last_line": 3190,
+      "paper_section_sha256": "b494d4eba5df006ead9903c0734270489c01dabaa9357f4c073be7e90ae72cf5",
+      "matching_cue": "vacuum fluctuations",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/bondi-mass-fluctuations",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "bondi-mass-fluctuations",
+          "instruction_path": "tasks/bondi-mass-fluctuations/instruction.md",
+          "instruction_sha256": "bee90b056fdbd0dd073bbb34b1197cfdc0f00afe29126e61f7a14a5a05ecc4b1",
+          "task_metadata_path": "tasks/bondi-mass-fluctuations/task.toml",
+          "task_metadata_sha256": "0511127996099068ab0480858f04bb6c8e83848efe66d9d2e418e97499498e54",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/bondi-mass-fluctuations/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/bondi-mass-fluctuations-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "bondi-mass-fluctuations-isolated",
+          "instruction_path": "tasks-isolated/bondi-mass-fluctuations-isolated/instruction.md",
+          "instruction_sha256": "bee90b056fdbd0dd073bbb34b1197cfdc0f00afe29126e61f7a14a5a05ecc4b1",
+          "task_metadata_path": "tasks-isolated/bondi-mass-fluctuations-isolated/task.toml",
+          "task_metadata_sha256": "41346efe9bd6089e0e53a8168dece49cec90609d5af7769211c498f493ab2bee",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/bondi-mass-fluctuations-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    },
+    {
+      "paper_id": "A11f",
+      "paper_title": "Microstate scalar spectrum",
+      "paper_heading_line": 3191,
+      "paper_section_last_line": 3198,
+      "paper_section_sha256": "ddd5ab8ab743e0f212d499f59985486d0b7ce9f55afe9e05e972a6e99636d7bb",
+      "matching_cue": "microstate solution",
+      "ambiguity": null,
+      "tracks": {
+        "realistic": {
+          "task_directory": "tasks/microstate-scalar-spectrum",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "microstate-scalar-spectrum",
+          "instruction_path": "tasks/microstate-scalar-spectrum/instruction.md",
+          "instruction_sha256": "c54c5a378053e95cd147a92b31f1adbb10cffcd84e32010f93cca04df69436ae",
+          "task_metadata_path": "tasks/microstate-scalar-spectrum/task.toml",
+          "task_metadata_sha256": "f4849049ae696c8ad59a1aa3c8bbd56e55b8a15a21ea364d3e3537b3aa253b6f",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks/microstate-scalar-spectrum/instruction.md"
+        },
+        "isolated": {
+          "task_directory": "tasks-isolated/microstate-scalar-spectrum-isolated",
+          "stage_name": null,
+          "stage_index": 1,
+          "stage_identity": "microstate-scalar-spectrum-isolated",
+          "instruction_path": "tasks-isolated/microstate-scalar-spectrum-isolated/instruction.md",
+          "instruction_sha256": "c54c5a378053e95cd147a92b31f1adbb10cffcd84e32010f93cca04df69436ae",
+          "task_metadata_path": "tasks-isolated/microstate-scalar-spectrum-isolated/task.toml",
+          "task_metadata_sha256": "7204d16b145843bca87948416243e4fd110f095aac17f0deadf6df82b195e0e6",
+          "source_url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/blob/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/microstate-scalar-spectrum-isolated/instruction.md"
+        }
+      },
+      "track_instructions_byte_identical": true
+    }
+  ]
+}

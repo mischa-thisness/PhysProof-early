@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "author": "Codex / GPT-6-Astra independent review subagent",
+  "previous_submission": "c716317c87483a64d8ef8605bddb2383d7e3c105",
+  "status": "passed",
+  "reviewed_parent_source_sha256": "77c9571ec635392766013d2c28012dcc6b03048a007e96e77d898a7a693b702f",
+  "checks": {
+    "visual_PDF_pages": [
+      21,
+      22,
+      23,
+      46
+    ],
+    "literal_matrix_max_error": 4.0029660424867215e-16,
+    "six_exact_candidate_points": 6,
+    "maximum_numeric_middle_eigenvalue_residual": 8.881784197001252e-16,
+    "independent_Kubo_convergence": [
+      [
+        201,
+        3.0386250563715285
+      ],
+      [
+        401,
+        3.0002378742766034
+      ],
+      [
+        801,
+        2.9999999330891156
+      ]
+    ],
+    "all_three_exact_characteristic_reductions": true,
+    "Sturm_roots_below_and_above_19_over_73": [
+      2,
+      2
+    ],
+    "original_submission_files_unchanged": true,
+    "python_syntax": true
+  },
+  "retained_failed_attempts": [
+    "symbolic-band-review-first-attempt.log",
+    "symbolic-six-nodes-first-attempt.log"
+  ],
+  "limits": [
+    "Same foundation model separate subagent, not external model review.",
+    "Exact symbolic algebra is not Lean verification.",
+    "Six explicit crossings certified algebraically; global completeness not established.",
+    "Gap global optimality remains floating point search evidence.",
+    "Three-hole expected payoffs require stated symmetric placement prior.",
+    "No official verifier or hidden answer exposure."
+  ],
+  "files_sha256": {
+    "band-review-final.log": "8e74efe32da6d278a00d43f1199d80223bdee8224d44b1c758ed2b577259c7ba",
+    "band-review-initial.log": "8e74efe32da6d278a00d43f1199d80223bdee8224d44b1c758ed2b577259c7ba",
+    "band-review.md": "1422b6fea05600d33d240bad2852000ff2b07bad67da6e665f0f0973a598f8fa",
+    "band_review.py": "4fe06496ab9bf321688fe4abc6eac857374e77f3a0c77dce33f8c45a9df1a5d6",
+    "review-requirements.txt": "13f257631f46d3c774495c6b22351899a825afb226410856b2c549535022632f",
+    "symbolic-band-review-final.log": "781eb5a67c68039a340ece9dad44e72ccbdbae118448755ee3ede1cc44390f5c",
+    "symbolic-band-review-first-attempt.log": "84e2a3bf7a0489e53b2c26fffdc98062253f78da5206ecdb0db350e31bc5b640",
+    "symbolic-band-review-fixed.log": "781eb5a67c68039a340ece9dad44e72ccbdbae118448755ee3ede1cc44390f5c",
+    "symbolic-six-nodes-final.log": "2ecea78972b00c40bfaa34e0b236c054d45e1834617d4af7d4ee3fbfe9b6e78c",
+    "symbolic-six-nodes-first-attempt.log": "6a7571bb9114bf67d3710fc529c418127a50c886d9a934744bd5f74c77ba5db0",
+    "symbolic-six-nodes-fixed.log": "2ecea78972b00c40bfaa34e0b236c054d45e1834617d4af7d4ee3fbfe9b6e78c",
+    "symbolic_band_review.py": "3ed461048e21bf03e7fa396a729f0f40ec56dcc94e9b9eb45a9857cf089a804a",
+    "symbolic_six_nodes.py": "6ea414404e2fc78631efd27b057abca39f0ae5a77d859bbd5fcfe35437dacf89"
+  }
+}

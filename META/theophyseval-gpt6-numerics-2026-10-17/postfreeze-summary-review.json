@@ -1,0 +1,72 @@
+{
+  "artifact_metadata_entries_counted": 1516,
+  "findings": "No current report row, denominator, aggregation, or manual-status mismatch found. Portable checker mutation gaps are retained and reported to its owner; source digest binding requires external input or a pinned report hash.",
+  "identity_map_sha256": "b61cb7502bea46006749e05c1077b6f9ff935b5ac8c53b5134936ca7af68ace0",
+  "interpretation": "These are raw automatic reference comparisons, not independent scientific replications or valid closed-book scores. The separate trajectory audit is required; the parent reports actual isolated connected-search access. This review does not independently recount those calls.",
+  "ok": true,
+  "per_track_totals": {
+    "isolated": {
+      "automatic_fail_ids": [
+        "A1a",
+        "A1d"
+      ],
+      "manual_sentinel_rejections": 1,
+      "stage_denominator": 50,
+      "stage_sum": 47,
+      "task_denominator": 47,
+      "task_sum": 44
+    },
+    "realistic": {
+      "automatic_fail_ids": [
+        "A1a",
+        "A1d"
+      ],
+      "manual_sentinel_rejections": 1,
+      "stage_denominator": 50,
+      "stage_sum": 47,
+      "task_denominator": 47,
+      "task_sum": 44
+    }
+  },
+  "per_trial_freeze_manifest_hashes_verified": 94,
+  "portable_adversarial_findings": {
+    "aggregate_pass_count": "accepted_by_portable_verifier",
+    "independent_control_outcome": "accepted_by_portable_verifier",
+    "swapped_row_statuses": "accepted_by_portable_verifier",
+    "unbound_source_digest": "accepted_by_portable_verifier"
+  },
+  "portable_replay": {
+    "checks": [
+      "94_trial_1516_artifact_seal_counts",
+      "50_public_ids_100_stage_mapping",
+      "47_task_vs_50_stage_denominators",
+      "102_grader_inventory",
+      "98_automatic_stage_rules_plus_2_manual_stages",
+      "417_synthetic_cases",
+      "original_collector_status_preserved",
+      "manual_zero_sentinel_disambiguated",
+      "private_content_scan",
+      "reject_missing_public_id",
+      "reject_inflated_stage_total",
+      "reject_clean_score_promotion",
+      "reject_manual_status_erasure",
+      "reject_changed_raw_scalar",
+      "reject_partial_synthetic_pass",
+      "reject_private_path",
+      "reject_answer_body_field"
+    ],
+    "checks_passed": 17,
+    "ok": true,
+    "report_sha256": "6f5728aeaa3a5a9448c13865588752dbfd89da65cc7b991a02c00bc10ed339a3",
+    "scope": "Portable report consistency and privacy, not rerunning private grading or independently proving reference answers.",
+    "verifier_sha256": "8e16d1047f2b408f8a17fc9462b6b8f8db63aa069ed22bf18923fa740dee3f89"
+  },
+  "raw_export_sha256": "4de9addb1236a56cbf77010beb1602b4a22da3e59cf3a487e3ee614050064905",
+  "report_sha256": "6f5728aeaa3a5a9448c13865588752dbfd89da65cc7b991a02c00bc10ed339a3",
+  "reviewer": "GPT-6-Astra, separate subagent review",
+  "scope": "Independent scalar, identity, aggregation and freeze-manifest review; no answer bodies, trajectories, grader inputs, or artifact bodies opened. Manual sentinel independently corroborated by sealed answer hash of disclosed zero-newline bytes; CTRF interpretation relies on signed source audit.",
+  "script_sha256": "37f0404bcb81dfc9c1928786d6cd0d0f866667fbfc8fd9aa9e2771b0a4f941aa",
+  "seal_sha256": "a8d898a0880333dcc71e11cf6d2699714df0280023a8e192e2959c3af170ba4a",
+  "source_bound_rows_verified": 100,
+  "source_commit": "20eab7b7c7e0d8b80063a0c0cbf5268e7cddd0a6"
+}
