@@ -24,8 +24,9 @@ They yield `α' = β - 2α²`, `β' = -2αβ` for `β = γ²Y/Q`.
 The rational functions checked here satisfy that coupled ODE and the requested
 initial data wherever their denominator is nonzero. The specified numerical
 case has a strictly positive denominator at every real time and yields `7/19`.
-Uniqueness of the reduced ODE is proved on compact time intervals. Existence
-of a full physical particle flow is not asserted. This file adds no experimental
+Uniqueness of the reduced ODE is proved on compact time intervals. A concrete
+global one-particle flow supplies simultaneous dynamic premises; no general
+particle-flow existence theorem is asserted. This file adds no experimental
 `Measurement` row.
 -/
 
@@ -486,6 +487,134 @@ theorem a3a_initial_value_as_answer_rejected : analyticAlpha (3 / 4) (1 / 4) 2 �
   rw [a3a_exact_answer]
   norm_num
 
+/-! ## A concrete global particle flow
+
+The following explicit one-particle trajectory supplies simultaneous witnesses
+for the differential-equation premises, including every time in `[0,2]`.
+It is one constructed flow, not a general particle-flow existence theorem.
+-/
+
+/-- Common normalization factor for the concrete A3a momentum trajectory. -/
+def a3aFlowScale (t : ℝ) : ℝ :=
+  (Real.sqrt (thermostatDenominator (3 / 4) (1 / 4) t))⁻¹
+
+/-- The flow's momentum component parallel to the shear direction. -/
+def a3aFlowX (t : ℝ) : ℝ := (-3 - (11 / 2) * t) * a3aFlowScale t
+
+/-- The flow's momentum component in the velocity-gradient direction. -/
+def a3aFlowY (t : ℝ) : ℝ := a3aFlowScale t
+
+/-- The flow's third momentum component. -/
+def a3aFlowZ (t : ℝ) : ℝ := Real.sqrt 12 * a3aFlowScale t
+
+/-- The actual Gaussian thermostat computed from the concrete particle state. -/
+def a3aFlowAlpha (t : ℝ) : ℝ :=
+  particleAlpha (fun _ : Unit => 1) (11 / 2)
+    (fun _ => a3aFlowX t) (fun _ => a3aFlowY t) (fun _ => a3aFlowZ t)
+
+#check a3aFlowAlpha
+
+/-- The squared normalization factor is exactly the reciprocal norm denominator. -/
+theorem a3aFlowScale_sq (t : ℝ) :
+    a3aFlowScale t ^ 2 = 1 / thermostatDenominator (3 / 4) (1 / 4) t := by
+  unfold a3aFlowScale
+  rw [inv_pow, Real.sq_sqrt (le_of_lt (a3a_denominator_pos t))]
+  exact (one_div _).symm
+
+/-- The normalized one-particle trajectory has constant, nonzero kinetic norm. -/
+theorem a3a_flow_norm (t : ℝ) :
+    weightedNormSq (fun _ : Unit => 1) (fun _ => a3aFlowX t)
+      (fun _ => a3aFlowY t) (fun _ => a3aFlowZ t) = 22 := by
+  simp only [weightedNormSq, Finset.univ_unique, Finset.sum_singleton, one_mul,
+    a3aFlowX, a3aFlowY, a3aFlowZ, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 12)]
+  calc
+    _ = 22 * thermostatDenominator (3 / 4) (1 / 4) t * a3aFlowScale t ^ 2 := by
+      unfold thermostatDenominator initialBeta
+      ring
+    _ = 22 := by
+      rw [a3aFlowScale_sq]
+      rw [mul_assoc, mul_one_div_cancel (ne_of_gt (a3a_denominator_pos t)), mul_one]
+
+/-- Computing the thermostat from the flow reproduces the analytic solution. -/
+theorem a3a_flow_alpha (t : ℝ) : a3aFlowAlpha t = analyticAlpha (3 / 4) (1 / 4) t := by
+  unfold a3aFlowAlpha particleAlpha
+  rw [a3a_flow_norm]
+  simp only [shearMoment, Finset.univ_unique, Finset.sum_singleton, one_mul,
+    a3aFlowX, a3aFlowY]
+  rw [mul_assoc, ← pow_two, a3aFlowScale_sq]
+  unfold analyticAlpha initialBeta
+  ring
+
+/-- The normalization derivative has exactly the Gaussian damping coefficient. -/
+theorem a3aFlowScale_hasDerivAt (t : ℝ) :
+    HasDerivAt a3aFlowScale (-analyticAlpha (3 / 4) (1 / 4) t * a3aFlowScale t) t := by
+  have hD := a3a_denominator_pos t
+  have hs : Real.sqrt (thermostatDenominator (3 / 4) (1 / 4) t) ≠ 0 :=
+    ne_of_gt (Real.sqrt_pos.2 hD)
+  have h := ((denominator_hasDerivAt (3 / 4) (1 / 4) t).sqrt (ne_of_gt hD)).inv hs
+  convert h using 1
+  unfold analyticAlpha a3aFlowScale
+  have hsq := Real.sq_sqrt (le_of_lt hD)
+  field_simp
+  rw [hsq]
+
+/-- All three concrete momentum components satisfy the B1 equations at every
+real time, with the thermostat computed from those same momenta. -/
+theorem a3a_flow_component_equations (t : ℝ) :
+    HasDerivAt a3aFlowX (-(11 / 2) * a3aFlowY t - a3aFlowAlpha t * a3aFlowX t) t ∧
+    HasDerivAt a3aFlowY (-a3aFlowAlpha t * a3aFlowY t) t ∧
+    HasDerivAt a3aFlowZ (-a3aFlowAlpha t * a3aFlowZ t) t := by
+  rw [a3a_flow_alpha]
+  have hs := a3aFlowScale_hasDerivAt t
+  refine ⟨?_, hs, ?_⟩
+  · have hn : HasDerivAt (fun s : ℝ => -3 - (11 / 2) * s) (-(11 / 2)) t := by
+      simpa only [zero_sub, mul_one] using
+        (hasDerivAt_const t (-3 : ℝ)).sub ((hasDerivAt_id t).const_mul (11 / 2))
+    convert hn.mul hs using 1
+    unfold a3aFlowX a3aFlowY
+    ring
+  · convert hs.const_mul (Real.sqrt 12) using 1
+    unfold a3aFlowZ
+    ring
+
+/-- The concrete global flow has exactly the two scalar initial data in A3a. -/
+theorem a3a_flow_initial_data :
+    a3aFlowAlpha 0 = 3 / 4 ∧ HasDerivAt a3aFlowAlpha (1 / 4) 0 := by
+  refine ⟨?_, ?_⟩
+  · rw [a3a_flow_alpha]
+    exact (analytic_initial_data _ _).1
+  · have heq : a3aFlowAlpha = analyticAlpha (3 / 4) (1 / 4) := funext a3a_flow_alpha
+    rw [heq]
+    exact analyticAlpha_initial_derivative _ _
+
+/-- One explicit global flow simultaneously inhabits every dynamic premise
+of `a3a_particle_answer`, with positive unit mass and nonzero norm. -/
+theorem a3a_global_flow_witness :
+    (∀ t, weightedNormSq (fun _ : Unit => 1) (fun _ => a3aFlowX t)
+      (fun _ => a3aFlowY t) (fun _ => a3aFlowZ t) = 22) ∧
+    (∀ t, HasDerivAt a3aFlowX
+      (-(11 / 2) * a3aFlowY t - a3aFlowAlpha t * a3aFlowX t) t ∧
+      HasDerivAt a3aFlowY (-a3aFlowAlpha t * a3aFlowY t) t ∧
+      HasDerivAt a3aFlowZ (-a3aFlowAlpha t * a3aFlowZ t) t) ∧
+    a3aFlowAlpha 0 = 3 / 4 ∧ HasDerivAt a3aFlowAlpha (1 / 4) 0 :=
+  ⟨a3a_flow_norm, a3a_flow_component_equations, a3a_flow_initial_data⟩
+
+/-- The full particle-level result applies to the constructed global flow. -/
+theorem a3a_global_flow_answer : a3aFlowAlpha 2 = 7 / 19 := by
+  apply a3a_particle_answer (fun _ : Unit => 1) (fun _ => a3aFlowX)
+    (fun _ => a3aFlowY) (fun _ => a3aFlowZ) (11 / 2)
+  · intro t _
+    rw [a3a_flow_norm]
+    norm_num
+  · intro t _ _
+    exact (a3a_flow_component_equations t).1
+  · intro t _ _
+    exact (a3a_flow_component_equations t).2.1
+  · intro t _ _
+    exact (a3a_flow_component_equations t).2.2
+  · exact a3a_flow_initial_data.1
+  · exact a3a_flow_initial_data.2
+
 /-! Every theorem is checked transitively for admitted gaps and nonstandard axioms. -/
 
 assert_no_sorry denominator_hasDerivAt
@@ -548,6 +677,27 @@ assert_no_sorry a3a_frozen_thermostat_rejected
 assert_pure_kernel a3a_frozen_thermostat_rejected
 assert_no_sorry a3a_initial_value_as_answer_rejected
 assert_pure_kernel a3a_initial_value_as_answer_rejected
+
+assert_no_sorry a3aFlowScale_sq
+assert_pure_kernel a3aFlowScale_sq
+assert_no_sorry a3a_flow_norm
+assert_pure_kernel a3a_flow_norm
+assert_no_sorry a3a_flow_alpha
+assert_pure_kernel a3a_flow_alpha
+assert_no_sorry a3aFlowScale_hasDerivAt
+assert_pure_kernel a3aFlowScale_hasDerivAt
+assert_no_sorry a3a_flow_component_equations
+assert_pure_kernel a3a_flow_component_equations
+assert_no_sorry a3a_flow_initial_data
+assert_pure_kernel a3a_flow_initial_data
+assert_no_sorry a3a_global_flow_witness
+assert_pure_kernel a3a_global_flow_witness
+assert_no_sorry a3a_global_flow_answer
+assert_pure_kernel a3a_global_flow_answer
+
+#print axioms a3a_global_flow_witness
+
+#print axioms a3a_global_flow_answer
 
 #print axioms a3a_particle_answer
 
