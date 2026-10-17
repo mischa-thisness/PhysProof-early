@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel
 import PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection
+import PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection
 import PhysProof.Physics.QFT.Constructive.WilsonBlockTower
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import PhysProof.Util.AssertNotAxiom
@@ -13,7 +14,7 @@ import PhysProof.Util.AssertNotAxiom
 
 This module advances the Constructive Yang–Mills transfer-matrix and reflection-positivity
 program (`road-2026-10-13-001`) by constructing explicit, pure-kernel square-root (`T = A^* A`)
-and Gram factorizations across three layers of the lattice gauge theory stack:
+and Gram factorizations across four layers of the lattice gauge theory stack:
 
 1. **Exponential Kernel Gram / Square-Root Feature Expansion (`expFeature`, `expFeatureCoeff`):**
    Building on `WilsonPositiveKernel`, we define the normalized degree-`n` tensor feature
@@ -26,7 +27,8 @@ and Gram factorizations across three layers of the lattice gauge theory stack:
    $$\int_{X \times X} f(p_1)\,f(p_2)\,\exp(t\,\operatorname{dotKernel}\,\varphi\,p_1\,p_2)
        \,d(\mu \otimes \mu)(p)
      = \sum'_{n : \mathbb{N}} \sum_{s : \mathrm{Fin}\,n \to I} \left(c_{t, \varphi, \mu}(f, s)\right)^2$$
-   for every $t \ge 0$.
+   for every $t \ge 0$, together with the $SU(N)$ crossing-plaquette specialization
+   (`hasSum_exp_sum_normalizedTrace_eq_sq`, `integral_exp_sum_normalizedTrace_eq_tsum_sq`).
 
 2. **Linear, Positive, Self-Adjoint Square Root of Wilson Block Heat-Bath Operators:**
    Building on `WilsonBlockResampling`, `WilsonBlockL2`, and `WilsonEvenTorusReflection`, we prove
@@ -47,6 +49,13 @@ and Gram factorizations across three layers of the lattice gauge theory stack:
    (`separatedTransferSqrt_comp_self`) and `TransferMatrixSquareRootProperty`
    (`separatedTransferMatrix_squareRootProperty`) without invoking the custom axiom
    `transferMatrix_spectral_square_root_exists` (`assert_not_axiom` + `assert_pure_kernel`).
+
+4. **General Even-Torus ($L = 2m$) Osterwalder–Seiler Transfer Pairing Feature Expansion:**
+   Combining Part 1 with `WilsonEvenTorusLinkReflection`, we express the doubled-coordinate
+   Wilson reflection/transfer pairing `scalarPairing (halfMeasureEven N m ν) (doubledWeightEven ν β) F F`
+   on `TorusPlaq d (2 * m)` as an unconditionally convergent `HasSum` / `tsum` of squares of
+   explicit linear half-configuration feature coefficients `evenTorusTransferFeatureCoeff`
+   (`hasSum_evenTorusTransferFeatureCoeff_sq`, `doubledWeightEven_scalarPairing_eq_tsum_sq`).
 -/
 
 set_option autoImplicit false
@@ -57,7 +66,7 @@ namespace PhysProof.WilsonTransferSquareRoot
 open MeasureTheory ProbabilityTheory
 open WilsonConfiguration WilsonGibbs LatticeRectangle WilsonPlaquetteGraph
 open WilsonTorusSymmetry WilsonReflectionPairing WilsonPositiveKernel
-open WilsonEvenTorusReflection
+open WilsonEvenTorusReflection WilsonEvenTorusLinkReflection
 open WilsonBlockResampling WilsonBlockConditionalExpectation WilsonBlockL2 WilsonBlockTower
 open scoped BigOperators MeasureTheory
 
@@ -255,6 +264,49 @@ theorem integral_exp_dotKernel_eq_tsum_sq (μ : Measure X) [IsFiniteMeasure μ]
     (∫ p : X × X, f p.1 * f p.2 * Real.exp (t * dotKernel φ p.1 p.2) ∂μ.prod μ) =
       ∑' n : ℕ, ∑ s : Fin n → I, (expFeatureCoeff μ φ t f s) ^ 2 :=
   (hasSum_expFeatureCoeff_sq μ hf hfb hφm hφb ht).tsum_eq.symm
+
+omit [MeasurableSpace X] [Fintype I] in
+/-- Real matrix-entry feature family associated with a family `A : J → X → GaugeGroup N`
+of $SU(N)$ crossing features. -/
+def realEntryFamily {N : ℕ} {J : Type*} (A : J → X → GaugeGroup N) :
+    (J × (Fin N × Fin N × Bool)) → X → ℝ :=
+  fun i x => realEntry i.2 (A i.1 x)
+
+omit [Fintype I] in
+/-- Dominated-convergence `HasSum` factorization of the $SU(N)$ crossing-plaquette
+exponential kernel into degree-`n` sums of squared linear feature projections. -/
+theorem hasSum_exp_sum_normalizedTrace_eq_sq {N : ℕ} {J : Type*} [Fintype J]
+    (μ : Measure X) [IsFiniteMeasure μ]
+    {f : X → ℝ} (hf : Measurable f) (hfb : ∃ M, ∀ x, |f x| ≤ M)
+    (A : J → X → GaugeGroup N) (hA : ∀ j, Measurable (A j)) {t : ℝ} (ht : 0 ≤ t) :
+    HasSum (fun n : ℕ => ∑ s : Fin n → J × (Fin N × Fin N × Bool),
+      (expFeatureCoeff μ (realEntryFamily A) (t / (N : ℝ)) f s) ^ 2)
+      (∫ p : X × X, f p.1 * f p.2 *
+        Real.exp (t * ∑ j, normalizedTrace (A j p.1 * (A j p.2)⁻¹)) ∂μ.prod μ) := by
+  have hφm : ∀ i : J × (Fin N × Fin N × Bool), Measurable (realEntryFamily A i) :=
+    fun i => (continuous_realEntry i.2).measurable.comp (hA i.1)
+  have hφb : ∃ R, ∀ i x, |realEntryFamily A i x| ≤ R :=
+    ⟨1, fun i x => abs_realEntry_le_one i.2 (A i.1 x)⟩
+  have heq (p : X × X) : (t * ∑ j, normalizedTrace (A j p.1 * (A j p.2)⁻¹)) =
+      (t / (N : ℝ)) * dotKernel (realEntryFamily A) p.1 p.2 := by
+    simp only [normalizedTrace_mul_inv_realEntry, dotKernel, Fintype.sum_prod_type,
+      realEntryFamily, ← Finset.mul_sum]
+    ring
+  simpa only [heq] using hasSum_expFeatureCoeff_sq μ hf hfb hφm hφb
+    (div_nonneg ht (Nat.cast_nonneg N))
+
+omit [Fintype I] in
+/-- Exact `tsum` Gram / square-root factorization of the $SU(N)$ crossing-plaquette
+exponential kernel integral. -/
+theorem integral_exp_sum_normalizedTrace_eq_tsum_sq {N : ℕ} {J : Type*} [Fintype J]
+    (μ : Measure X) [IsFiniteMeasure μ]
+    {f : X → ℝ} (hf : Measurable f) (hfb : ∃ M, ∀ x, |f x| ≤ M)
+    (A : J → X → GaugeGroup N) (hA : ∀ j, Measurable (A j)) {t : ℝ} (ht : 0 ≤ t) :
+    (∫ p : X × X, f p.1 * f p.2 *
+      Real.exp (t * ∑ j, normalizedTrace (A j p.1 * (A j p.2)⁻¹)) ∂μ.prod μ) =
+      ∑' n : ℕ, ∑ s : Fin n → J × (Fin N × Fin N × Bool),
+        (expFeatureCoeff μ (realEntryFamily A) (t / (N : ℝ)) f s) ^ 2 :=
+  (hasSum_exp_sum_normalizedTrace_eq_sq μ hf hfb A hA ht).tsum_eq.symm
 
 end ExponentialKernelSquareRoot
 
@@ -539,12 +591,181 @@ theorem separatedTransferMatrix_squareRootProperty (L : ℕ) (β : ℝ) (μ : Me
 
 end SeparatedTransferSquareRoot
 
+/-! ## Part 4: General Even-Torus ($L = 2m$) Osterwalder–Seiler Feature Expansion -/
+
+section EvenTorusTransferFeatureExpansion
+
+variable {N d m : ℕ} [NeZero m]
+
+/-- Real matrix-entry feature family for the crossing plaquettes on `TorusPlaq d (2 * m)`. -/
+def evenTorusRealFeature (ν : Fin d) :
+    (CrossingPlaquetteEven (d := d) m ν × (Fin N × Fin N × Bool)) →
+      HalfConfigEven N (d := d) m ν → ℝ :=
+  realEntryFamily (crossingFeatureEven ν)
+
+/-- Half-action damped observable $\exp(-\beta S_{\mathrm{half}}(X)) F(X)$
+on `HalfConfigEven N m ν`. -/
+def evenTorusDampedObservable (ν : Fin d) (β : ℝ)
+    (F : HalfConfigEven N (d := d) m ν → ℝ) (X : HalfConfigEven N (d := d) m ν) : ℝ :=
+  Real.exp (-β * halfActionEven ν X) * F X
+
+/-- Overall positive normalization factor
+$Z_{d, 2m}(\beta)^{-1} \exp(-\beta |\mathrm{CrossingPlaquetteEven}\,m\,\nu|)$
+appearing in `doubledWeightEven`. -/
+def evenTorusScale (N d m : ℕ) [NeZero m] (ν : Fin d) (β : ℝ) : ℝ :=
+  (partitionZ (configMeasure N (Edge d (2 * m)))
+    (wilsonGibbsAction (torusPlaquettes d (2 * m))) β)⁻¹ *
+    Real.exp (-β * (Fintype.card (CrossingPlaquetteEven (d := d) m ν) : ℝ))
+
+theorem evenTorusScale_nonneg (N d m : ℕ) [NeZero m] (ν : Fin d) (β : ℝ) :
+    0 ≤ evenTorusScale N d m ν β :=
+  mul_nonneg (inv_nonneg.mpr (le_of_lt (wilsonPartitionZ_pos _ _)))
+    (le_of_lt (Real.exp_pos _))
+
+/-- Normalized degree-`n` linear feature projection for the general even-torus transfer pairing
+on `HalfConfigEven N (d := d) m ν`. -/
+def evenTorusTransferFeatureCoeff (ν : Fin d) (β : ℝ)
+    (F : HalfConfigEven N (d := d) m ν → ℝ) {n : ℕ}
+    (s : Fin n → CrossingPlaquetteEven (d := d) m ν × (Fin N × Fin N × Bool)) : ℝ :=
+  Real.sqrt (evenTorusScale N d m ν β) *
+    expFeatureCoeff (halfMeasureEven N m ν) (evenTorusRealFeature ν) (β / (N : ℝ))
+      (evenTorusDampedObservable ν β F) s
+
+/-- Scalar homogeneity of `evenTorusTransferFeatureCoeff` in the half-configuration
+observable `F`. -/
+theorem evenTorusTransferFeatureCoeff_smul (ν : Fin d) (β c : ℝ)
+    (F : HalfConfigEven N (d := d) m ν → ℝ) {n : ℕ}
+    (s : Fin n → CrossingPlaquetteEven (d := d) m ν × (Fin N × Fin N × Bool)) :
+    evenTorusTransferFeatureCoeff ν β (fun X => c * F X) s =
+      c * evenTorusTransferFeatureCoeff ν β F s := by
+  unfold evenTorusTransferFeatureCoeff
+  have hdamp : evenTorusDampedObservable ν β (fun X => c * F X) =
+      fun X => c * evenTorusDampedObservable ν β F X := by
+    funext X
+    unfold evenTorusDampedObservable
+    ring
+  rw [hdamp, expFeatureCoeff_smul]
+  ring
+
+/-- **Unconditional `HasSum` Square-Root Feature Expansion on `TorusPlaq d (2 * m)`:**
+For every gauge rank `N`, spacetime dimension `d`, half-period `m` (`[NeZero m]`),
+reflection direction `ν : Fin d`, nonnegative coupling `0 ≤ β`, and bounded measurable
+half-configuration observable `F : HalfConfigEven N (d := d) m ν → ℝ`, the doubled-coordinate
+Wilson reflection/transfer pairing
+`scalarPairing (halfMeasureEven N m ν) (doubledWeightEven ν β) F F`
+is the unconditionally convergent sum of squares of `evenTorusTransferFeatureCoeff ν β F s`. -/
+theorem hasSum_evenTorusTransferFeatureCoeff_sq (ν : Fin d) {β : ℝ} (hβ : 0 ≤ β)
+    {F : HalfConfigEven N (d := d) m ν → ℝ}
+    (hF : WilsonPositivePairing.BoundedMeasurable F) :
+    HasSum
+      (fun n : ℕ =>
+        ∑ s : Fin n → CrossingPlaquetteEven (d := d) m ν × (Fin N × Fin N × Bool),
+          (evenTorusTransferFeatureCoeff ν β F s) ^ 2)
+      (WilsonPositivePairing.scalarPairing (halfMeasureEven N m ν)
+        (doubledWeightEven ν β) F F) := by
+  let f : HalfConfigEven N (d := d) m ν → ℝ := evenTorusDampedObservable ν β F
+  have hfm : Measurable f :=
+    (((continuous_halfActionEven (N := N) (d := d) (m := m) ν).measurable.const_mul (-β)).exp).mul
+      hF.1
+  obtain ⟨D, _, hD⟩ := exists_abs_le (halfActionEven (N := N) (d := d) (m := m) ν)
+    (continuous_halfActionEven ν)
+  obtain ⟨M, hM⟩ := hF.2
+  have hfb : ∃ B, ∀ X, |f X| ≤ B := by
+    refine ⟨Real.exp (|β| * D) * |M|, fun X => ?_⟩
+    dsimp only [f, evenTorusDampedObservable]
+    rw [abs_mul, abs_of_pos (Real.exp_pos _)]
+    apply mul_le_mul _ ((hM X).trans (le_abs_self M)) (abs_nonneg _)
+      (le_of_lt (Real.exp_pos _))
+    apply Real.exp_le_exp.mpr
+    calc
+      -β * halfActionEven ν X ≤ |-β * halfActionEven ν X| := le_abs_self _
+      _ = |β| * |halfActionEven ν X| := by rw [abs_mul, abs_neg]
+      _ ≤ |β| * D := mul_le_mul_of_nonneg_left (hD X) (abs_nonneg _)
+  have hbase := hasSum_exp_sum_normalizedTrace_eq_sq (halfMeasureEven N m ν) hfm hfb
+    (crossingFeatureEven ν) (fun q => (continuous_crossingFeatureEven ν q).measurable) hβ
+  have hmul := hbase.mul_left (evenTorusScale N d m ν β)
+  have hterm (n : ℕ) :
+      evenTorusScale N d m ν β *
+        (∑ s : Fin n → CrossingPlaquetteEven (d := d) m ν × (Fin N × Fin N × Bool),
+          (expFeatureCoeff (halfMeasureEven N m ν) (realEntryFamily (crossingFeatureEven ν))
+            (β / (N : ℝ)) f s) ^ 2) =
+      ∑ s : Fin n → CrossingPlaquetteEven (d := d) m ν × (Fin N × Fin N × Bool),
+        (evenTorusTransferFeatureCoeff ν β F s) ^ 2 := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro s _
+    unfold evenTorusTransferFeatureCoeff evenTorusRealFeature
+    rw [mul_pow, Real.sq_sqrt (evenTorusScale_nonneg N d m ν β)]
+  have hid (p : HalfConfigEven N (d := d) m ν × HalfConfigEven N (d := d) m ν) :
+      doubledWeightEven ν β p * F p.1 * F p.2 =
+        evenTorusScale N d m ν β *
+          (f p.1 * f p.2 * Real.exp (β * ∑ q : CrossingPlaquetteEven (d := d) m ν,
+            normalizedTrace (crossingFeatureEven ν q p.1 *
+              (crossingFeatureEven ν q p.2)⁻¹))) := by
+    dsimp only [doubledWeightEven, evenTorusScale, f, evenTorusDampedObservable]
+    rw [wilsonAction_glueEven]
+    rw [show -β * ((Fintype.card (CrossingPlaquetteEven (d := d) m ν) : ℝ) +
+          halfActionEven ν p.1 + halfActionEven ν p.2 -
+          ∑ q : CrossingPlaquetteEven (d := d) m ν,
+            normalizedTrace (crossingFeatureEven ν q p.1 *
+              (crossingFeatureEven ν q p.2)⁻¹)) =
+        -β * (Fintype.card (CrossingPlaquetteEven (d := d) m ν) : ℝ) +
+          (-β * halfActionEven ν p.1) + (-β * halfActionEven ν p.2) +
+          β * ∑ q : CrossingPlaquetteEven (d := d) m ν,
+            normalizedTrace (crossingFeatureEven ν q p.1 *
+              (crossingFeatureEven ν q p.2)⁻¹) by ring]
+    simp only [Real.exp_add]
+    ring
+  have hint :
+      WilsonPositivePairing.scalarPairing (halfMeasureEven N m ν)
+        (doubledWeightEven ν β) F F =
+      evenTorusScale N d m ν β *
+        (∫ p : HalfConfigEven N (d := d) m ν × HalfConfigEven N (d := d) m ν,
+          f p.1 * f p.2 * Real.exp (β * ∑ q : CrossingPlaquetteEven (d := d) m ν,
+            normalizedTrace (crossingFeatureEven ν q p.1 *
+              (crossingFeatureEven ν q p.2)⁻¹))
+          ∂(halfMeasureEven N m ν).prod (halfMeasureEven N m ν)) := by
+    unfold WilsonPositivePairing.scalarPairing
+    simp_rw [hid]
+    exact integral_const_mul _ _
+  rw [hint]
+  simpa only [hterm] using hmul
+
+/-- **Exact `tsum` Square-Root Feature Factorization on `TorusPlaq d (2 * m)`:**
+Expresses `scalarPairing (halfMeasureEven N m ν) (doubledWeightEven ν β) F F` as an
+infinite series of squared linear feature coefficients `evenTorusTransferFeatureCoeff ν β F s`. -/
+theorem doubledWeightEven_scalarPairing_eq_tsum_sq (ν : Fin d) {β : ℝ} (hβ : 0 ≤ β)
+    {F : HalfConfigEven N (d := d) m ν → ℝ}
+    (hF : WilsonPositivePairing.BoundedMeasurable F) :
+    WilsonPositivePairing.scalarPairing (halfMeasureEven N m ν)
+      (doubledWeightEven ν β) F F =
+      ∑' n : ℕ, ∑ s : Fin n → CrossingPlaquetteEven (d := d) m ν × (Fin N × Fin N × Bool),
+        (evenTorusTransferFeatureCoeff ν β F s) ^ 2 :=
+  (hasSum_evenTorusTransferFeatureCoeff_sq ν hβ hF).tsum_eq.symm
+
+/-- Concrete `d = 4, m = 3` (`L = 6`) instantiation of `doubledWeightEven_scalarPairing_eq_tsum_sq`
+on the nonconstant $SU(2)$ half-link trace observable `halfLinkTraceEven`. -/
+example (ν : Fin 4) {β : ℝ} (hβ : 0 ≤ β) :
+    WilsonPositivePairing.scalarPairing (halfMeasureEven 2 3 ν)
+      (doubledWeightEven (m := 3) ν β)
+      (halfLinkTraceEven (m := 3) ν) (halfLinkTraceEven (m := 3) ν) =
+      ∑' n : ℕ, ∑ s : Fin n → CrossingPlaquetteEven (d := 4) 3 ν × (Fin 2 × Fin 2 × Bool),
+        (evenTorusTransferFeatureCoeff ν β (halfLinkTraceEven (m := 3) ν) s) ^ 2 := by
+  obtain ⟨M, _, hM⟩ := exists_abs_le _ (continuous_halfLinkTraceEven (d := 4) (m := 3) ν)
+  exact doubledWeightEven_scalarPairing_eq_tsum_sq ν hβ
+    ⟨(continuous_halfLinkTraceEven ν).measurable, ⟨M, hM⟩⟩
+
+end EvenTorusTransferFeatureExpansion
+
 #check @expFeature
 #check @expFeatureCoeff
 #check @integral_exp_term_eq_sum_mul_expFeatureCoeff
 #check @integral_exp_term_eq_sum_sq_expFeatureCoeff
 #check @hasSum_expFeatureCoeff_sq
 #check @integral_exp_dotKernel_eq_tsum_sq
+#check @realEntryFamily
+#check @hasSum_exp_sum_normalizedTrace_eq_sq
+#check @integral_exp_sum_normalizedTrace_eq_tsum_sq
 #check @heatBath_smul
 #check @heatBath_add
 #check @integral_mul_heatBath_eq_inner_heatBath
@@ -557,6 +778,10 @@ end SeparatedTransferSquareRoot
 #check @separatedTransferSqrt_smul
 #check @separatedTransferSqrt_comp_self
 #check @separatedTransferMatrix_squareRootProperty
+#check @evenTorusTransferFeatureCoeff
+#check @evenTorusTransferFeatureCoeff_smul
+#check @hasSum_evenTorusTransferFeatureCoeff_sq
+#check @doubledWeightEven_scalarPairing_eq_tsum_sq
 
 assert_no_sorry expFeature
 assert_no_sorry expFeatureCoeff
@@ -568,6 +793,9 @@ assert_no_sorry integral_exp_term_eq_sum_mul_expFeatureCoeff
 assert_no_sorry integral_exp_term_eq_sum_sq_expFeatureCoeff
 assert_no_sorry hasSum_expFeatureCoeff_sq
 assert_no_sorry integral_exp_dotKernel_eq_tsum_sq
+assert_no_sorry realEntryFamily
+assert_no_sorry hasSum_exp_sum_normalizedTrace_eq_sq
+assert_no_sorry integral_exp_sum_normalizedTrace_eq_tsum_sq
 assert_no_sorry heatBath_smul
 assert_no_sorry heatBath_add
 assert_no_sorry integral_mul_heatBath_eq_inner_heatBath
@@ -586,6 +814,14 @@ assert_no_sorry separatedTransferSqrt
 assert_no_sorry separatedTransferSqrt_smul
 assert_no_sorry separatedTransferSqrt_comp_self
 assert_no_sorry separatedTransferMatrix_squareRootProperty
+assert_no_sorry evenTorusRealFeature
+assert_no_sorry evenTorusDampedObservable
+assert_no_sorry evenTorusScale
+assert_no_sorry evenTorusScale_nonneg
+assert_no_sorry evenTorusTransferFeatureCoeff
+assert_no_sorry evenTorusTransferFeatureCoeff_smul
+assert_no_sorry hasSum_evenTorusTransferFeatureCoeff_sq
+assert_no_sorry doubledWeightEven_scalarPairing_eq_tsum_sq
 
 assert_not_axiom separatedTransferMatrix_squareRootProperty
   uses Constructive.transferMatrix_spectral_square_root_exists
@@ -600,6 +836,9 @@ assert_pure_kernel integral_exp_term_eq_sum_mul_expFeatureCoeff
 assert_pure_kernel integral_exp_term_eq_sum_sq_expFeatureCoeff
 assert_pure_kernel hasSum_expFeatureCoeff_sq
 assert_pure_kernel integral_exp_dotKernel_eq_tsum_sq
+assert_pure_kernel realEntryFamily
+assert_pure_kernel hasSum_exp_sum_normalizedTrace_eq_sq
+assert_pure_kernel integral_exp_sum_normalizedTrace_eq_tsum_sq
 assert_pure_kernel heatBath_smul
 assert_pure_kernel heatBath_add
 assert_pure_kernel integral_mul_heatBath_eq_inner_heatBath
@@ -618,5 +857,13 @@ assert_pure_kernel separatedTransferSqrt
 assert_pure_kernel separatedTransferSqrt_smul
 assert_pure_kernel separatedTransferSqrt_comp_self
 assert_pure_kernel separatedTransferMatrix_squareRootProperty
+assert_pure_kernel evenTorusRealFeature
+assert_pure_kernel evenTorusDampedObservable
+assert_pure_kernel evenTorusScale
+assert_pure_kernel evenTorusScale_nonneg
+assert_pure_kernel evenTorusTransferFeatureCoeff
+assert_pure_kernel evenTorusTransferFeatureCoeff_smul
+assert_pure_kernel hasSum_evenTorusTransferFeatureCoeff_sq
+assert_pure_kernel doubledWeightEven_scalarPairing_eq_tsum_sq
 
 end PhysProof.WilsonTransferSquareRoot

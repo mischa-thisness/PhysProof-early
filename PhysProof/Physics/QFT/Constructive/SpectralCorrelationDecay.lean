@@ -249,6 +249,122 @@ theorem norm_sub_vacuum_le (E : BorelPVM H) (Ω : H) (_hΩnorm : ‖Ω‖ = 1)
   simpa only [centered, hΩ, inner_smul_right, mul_comm (inner ℂ Ω v)] using
     norm_sub_zeroEnergy_le E hΔ hτ hneg hgap u v
 
+/-! ## Semigroup Law, Self-Adjoint Square Root, and Discrete Transfer-Step Decay -/
+
+/-- At Euclidean time `τ = 0`, the clamped Laplace symbol is identically `1`. -/
+theorem laplaceKernelC_zero : laplaceKernelC 0 = fun _ : ℝ => (1 : ℂ) := by
+  funext x
+  simp [laplaceKernelC]
+
+/-- Exact multiplicative semigroup law for the clamped Laplace symbol on all of `ℝ`. -/
+theorem laplaceKernelC_add (τ₁ τ₂ : ℝ) :
+    (fun x : ℝ => laplaceKernelC τ₂ x * laplaceKernelC τ₁ x) =
+      laplaceKernelC (τ₁ + τ₂) := by
+  funext x
+  simp only [laplaceKernelC, ← Complex.ofReal_mul, ← Real.exp_add]
+  congr 2
+  ring
+
+/-- At Euclidean time `τ = 0`, the Borel-grade Laplace operator is the identity `1`. -/
+theorem laplaceOp_zero (E : BorelPVM H) :
+    laplaceOp E 0 (le_refl 0) = 1 := by
+  unfold laplaceOp
+  rw [offDiagOpB_congr E laplaceKernelC_zero
+    (laplaceKernelC_continuous 0).measurable (norm_laplaceKernelC_le_one (le_refl 0))
+    measurable_const (C₂ := 1) (fun _ => by simp)]
+  exact offDiagOpB_one E measurable_const (fun _ => by simp)
+
+/-- **Borel-Grade Laplace Semigroup Composition (`T(τ₁) ∘ T(τ₂) = T(τ₁ + τ₂)`):**
+By multiplicativity of the bounded Borel functional calculus (`offDiagOpB_mul`), composing
+two Laplace operators adds their Euclidean times. -/
+theorem laplaceOp_add (E : BorelPVM H) {τ₁ τ₂ : ℝ} (hτ₁ : 0 ≤ τ₁) (hτ₂ : 0 ≤ τ₂) :
+    (laplaceOp E τ₁ hτ₁).comp (laplaceOp E τ₂ hτ₂) =
+      laplaceOp E (τ₁ + τ₂) (add_nonneg hτ₁ hτ₂) := by
+  unfold laplaceOp
+  have hmp : Measurable (fun x : ℝ => laplaceKernelC τ₂ x * laplaceKernelC τ₁ x) :=
+    (laplaceKernelC_continuous τ₂).measurable.mul (laplaceKernelC_continuous τ₁).measurable
+  have hbp : ∀ x : ℝ, ‖laplaceKernelC τ₂ x * laplaceKernelC τ₁ x‖ ≤ 1 := by
+    intro x
+    rw [congrFun (laplaceKernelC_add τ₁ τ₂) x]
+    exact norm_laplaceKernelC_le_one (add_nonneg hτ₁ hτ₂) x
+  rw [offDiagOpB_mul E (laplaceKernelC τ₁) (laplaceKernelC τ₂)
+    (laplaceKernelC_continuous τ₁).measurable (norm_laplaceKernelC_le_one hτ₁)
+    (laplaceKernelC_continuous τ₂).measurable (norm_laplaceKernelC_le_one hτ₂)
+    hmp hbp]
+  exact offDiagOpB_congr E (laplaceKernelC_add τ₁ τ₂) hmp hbp
+    (laplaceKernelC_continuous (τ₁ + τ₂)).measurable
+    (norm_laplaceKernelC_le_one (add_nonneg hτ₁ hτ₂))
+
+/-- Every Borel-grade Laplace operator is self-adjoint since `laplaceKernelC τ` is real-valued. -/
+theorem laplaceOp_isSelfAdjoint (E : BorelPVM H) (τ : ℝ) (hτ : 0 ≤ τ) :
+    IsSelfAdjoint (laplaceOp E τ hτ) := by
+  unfold laplaceOp
+  exact offDiagOpB_isSelfAdjoint E (laplaceKernelC τ)
+    (laplaceKernelC_continuous τ).measurable (norm_laplaceKernelC_le_one hτ)
+    (fun _ => Complex.conj_ofReal _)
+
+/-- **Explicit Half-Step Square-Root Factorization (`T(τ) = T(τ/2) ∘ T(τ/2)`):**
+The self-adjoint operator `laplaceOp E (τ / 2) (div_nonneg hτ zero_le_two)` is an exact
+Borel-grade square root of `laplaceOp E τ hτ`. -/
+theorem laplaceOp_eq_comp_sqrt (E : BorelPVM H) (τ : ℝ) (hτ : 0 ≤ τ) :
+    laplaceOp E τ hτ =
+      (laplaceOp E (τ / 2) (div_nonneg hτ zero_le_two)).comp
+        (laplaceOp E (τ / 2) (div_nonneg hτ zero_le_two)) := by
+  rw [laplaceOp_add E (div_nonneg hτ zero_le_two) (div_nonneg hτ zero_le_two)]
+  congr 1
+  ring
+
+/-- **Discrete Transfer-Step Power Identity (`(T(a))^n = T(n · a)`):**
+Iterating the single-step transfer operator `laplaceOp E a ha` `n` times equals the
+Laplace operator at Euclidean time `(n : ℝ) * a`. -/
+theorem laplaceOp_pow_nat (E : BorelPVM H) {a : ℝ} (ha : 0 ≤ a) (n : ℕ) :
+    (laplaceOp E a ha) ^ n =
+      laplaceOp E ((n : ℝ) * a) (mul_nonneg (Nat.cast_nonneg n) ha) := by
+  induction n with
+  | zero =>
+    simp only [pow_zero, Nat.cast_zero, zero_mul]
+    exact (laplaceOp_zero E).symm
+  | succ k ih =>
+    rw [pow_succ', ih]
+    change (laplaceOp E a ha).comp
+      (laplaceOp E ((k : ℝ) * a) (mul_nonneg (Nat.cast_nonneg k) ha)) = _
+    rw [laplaceOp_add E ha (mul_nonneg (Nat.cast_nonneg k) ha)]
+    congr 1
+    push_cast
+    ring
+
+/-- **Discrete `n`-Step Geometric Correlation Decay After Zero-Energy Subtraction:**
+At `n` discrete transfer steps of lattice spacing `a ≥ 0`, the zero-energy-subtracted
+two-state matrix element of `(laplaceOp E a ha) ^ n` contracts by `(Real.exp (-Δ * a)) ^ n`. -/
+theorem norm_sub_zeroEnergy_pow_nat_le (E : BorelPVM H) {Δ a : ℝ} (hΔ : 0 < Δ) (ha : 0 ≤ a)
+    (hneg : E.proj (Iio 0) measurableSet_Iio = OrthogonalProjection.zero)
+    (hgap : E.proj (Ioo 0 Δ) measurableSet_Ioo = OrthogonalProjection.zero)
+    (n : ℕ) (u v : H) :
+    ‖inner ℂ u (((laplaceOp E a ha) ^ n) v) - inner ℂ u (zeroProjection E v)‖ ≤
+      (Real.exp (-Δ * a)) ^ n * ‖centered E u‖ * ‖centered E v‖ := by
+  rw [laplaceOp_pow_nat E ha n]
+  have h := norm_sub_zeroEnergy_le E hΔ (mul_nonneg (Nat.cast_nonneg n) ha) hneg hgap u v
+  unfold correlation at h
+  have hexp : Real.exp (-Δ * ((n : ℝ) * a)) = (Real.exp (-Δ * a)) ^ n := by
+    rw [← Real.exp_nat_mul]
+    congr 1
+    ring
+  rwa [hexp] at h
+
+/-- **Discrete `n`-Step Geometric Correlation Decay After Rank-One Vacuum Subtraction:**
+At `n` discrete transfer steps of spacing `a ≥ 0`, the vacuum-subtracted two-state
+matrix element of `(laplaceOp E a ha) ^ n` contracts by `(Real.exp (-Δ * a)) ^ n`. -/
+theorem norm_sub_vacuum_pow_nat_le (E : BorelPVM H) (Ω : H) (hΩnorm : ‖Ω‖ = 1)
+    (hΩ : ∀ v, zeroProjection E v = (inner ℂ Ω v) • Ω)
+    {Δ a : ℝ} (hΔ : 0 < Δ) (ha : 0 ≤ a)
+    (hneg : E.proj (Iio 0) measurableSet_Iio = OrthogonalProjection.zero)
+    (hgap : E.proj (Ioo 0 Δ) measurableSet_Ioo = OrthogonalProjection.zero)
+    (n : ℕ) (u v : H) :
+    ‖inner ℂ u (((laplaceOp E a ha) ^ n) v) - inner ℂ u Ω * inner ℂ Ω v‖ ≤
+      (Real.exp (-Δ * a)) ^ n * ‖u - (inner ℂ Ω u) • Ω‖ * ‖v - (inner ℂ Ω v) • Ω‖ := by
+  simpa only [centered, hΩ, inner_smul_right, mul_comm (inner ℂ Ω v)] using
+    norm_sub_zeroEnergy_pow_nat_le E hΔ ha hneg hgap n u v
+
 /-! ## A genuine two-level spectral model and a negative control
 
 The model has orthogonal unit states at energies zero and one. All support and
@@ -444,6 +560,13 @@ example (u v : Space) (τ : ℝ) (hτ : 0 ≤ τ) :
   simpa using norm_sub_vacuum_le pvm vacuum vacuum_norm zeroProjection_eq_vacuum
     zero_lt_one hτ nonnegative_support open_gap u v
 
+example (u v : Space) (n : ℕ) :
+    ‖inner ℂ u (((laplaceOp pvm 1 zero_le_one) ^ n) v) - inner ℂ u vacuum * inner ℂ vacuum v‖ ≤
+      (Real.exp (-1)) ^ n * ‖u - (inner ℂ vacuum u) • vacuum‖ *
+        ‖v - (inner ℂ vacuum v) • vacuum‖ := by
+  simpa using norm_sub_vacuum_pow_nat_le pvm vacuum vacuum_norm zeroProjection_eq_vacuum
+    zero_lt_one zero_le_one nonnegative_support open_gap n u v
+
 end TwoLevel
 
 #check correlation_diag
@@ -452,8 +575,23 @@ end TwoLevel
 #check centered_supported
 #check norm_sub_zeroEnergy_le
 #check norm_sub_vacuum_le
+#check laplaceOp_zero
+#check laplaceOp_add
+#check laplaceOp_isSelfAdjoint
+#check laplaceOp_eq_comp_sqrt
+#check laplaceOp_pow_nat
+#check norm_sub_zeroEnergy_pow_nat_le
+#check norm_sub_vacuum_pow_nat_le
 #check TwoLevel.connected_mixed
 #check TwoLevel.unsubtracted_decay_false
+
+assert_no_sorry laplaceOp_zero
+assert_no_sorry laplaceOp_add
+assert_no_sorry laplaceOp_isSelfAdjoint
+assert_no_sorry laplaceOp_eq_comp_sqrt
+assert_no_sorry laplaceOp_pow_nat
+assert_no_sorry norm_sub_zeroEnergy_pow_nat_le
+assert_no_sorry norm_sub_vacuum_pow_nat_le
 
 assert_pure_kernel correlation_diag
 assert_pure_kernel correlation_diag_eq_schwingerTwoPointB
@@ -466,6 +604,15 @@ assert_pure_kernel zeroProjection_laplaceOp
 assert_pure_kernel sub_zeroEnergy_eq_centered
 assert_pure_kernel norm_sub_zeroEnergy_le
 assert_pure_kernel norm_sub_vacuum_le
+assert_pure_kernel laplaceKernelC_zero
+assert_pure_kernel laplaceKernelC_add
+assert_pure_kernel laplaceOp_zero
+assert_pure_kernel laplaceOp_add
+assert_pure_kernel laplaceOp_isSelfAdjoint
+assert_pure_kernel laplaceOp_eq_comp_sqrt
+assert_pure_kernel laplaceOp_pow_nat
+assert_pure_kernel norm_sub_zeroEnergy_pow_nat_le
+assert_pure_kernel norm_sub_vacuum_pow_nat_le
 assert_pure_kernel TwoLevel.nonnegative_support
 assert_pure_kernel TwoLevel.open_gap
 assert_pure_kernel TwoLevel.excited_supported
@@ -479,6 +626,11 @@ assert_pure_kernel TwoLevel.unsubtracted_decay_false
 #print axioms norm_correlation_le_of_gapped
 #print axioms norm_sub_zeroEnergy_le
 #print axioms norm_sub_vacuum_le
+#print axioms laplaceOp_add
+#print axioms laplaceOp_eq_comp_sqrt
+#print axioms laplaceOp_pow_nat
+#print axioms norm_sub_zeroEnergy_pow_nat_le
+#print axioms norm_sub_vacuum_pow_nat_le
 #print axioms TwoLevel.hasGap
 #print axioms TwoLevel.connected_mixed
 #print axioms TwoLevel.unsubtracted_decay_false
