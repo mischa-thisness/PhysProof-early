@@ -368,6 +368,8 @@ import PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectionBound
 import PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison
 import PhysProof.Physics.QFT.Constructive.WilsonTorusGauge
 import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay
+import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayGeneral
+import PhysProof.Physics.QFT.Constructive.WilsonLatticeSeparation
 import PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate
 import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample
 import PhysProof.Physics.QFT.Constructive.WilsonLoopSelection
@@ -617,6 +619,7 @@ import PhysProof.Mathlib.SchurHadamard
 import PhysProof.Mathlib.PermanentPosSemidef
 import PhysProof.Mathlib.IteratedTensor
 import PhysProof.Mathlib.HilbertTensorProduct
+import PhysProof.Mathlib.LpSeparable
 
 -- Axiom Layer (Mathlib debt tracking)
 import PhysProof.Axioms.MathLibDebt
@@ -1271,8 +1274,16 @@ assert_axiom_retired "PhysProof.RiemannHypothesis.berry_keating_operator_existen
 assert_pure_kernel PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional
 assert_pure_kernel PhysProof.RiemannHypothesis.berryKeatingOperatorExistenceProperty_iff_riemannHypothesis
 -- Cameron–Martin: restated with `[SecondCountableTopology H]` (the unrestricted form
--- rules out real-valued-measurable cardinals). No sorry anywhere in its closure.
+-- rules out real-valued-measurable cardinals), and retired by proof in s959
+-- (`claude-cameron-martin-retire-2026-10-16`). Pure kernel, no sorry.
+assert_axiom_retired "PhysProof.cameron_martin_withDensity_axiom"
 assert_no_sorry PhysProof.cameron_martin
+assert_pure_kernel PhysProof.cameron_martin
+assert_pure_kernel PhysProof.cameron_martin_withDensity
+-- Free-scalar Fock-space separability: retired by proof in s959
+-- (`claude-lp-separable-2026-10-16` + `claude-lp-separable-stage2-2026-10-16`).
+assert_axiom_retired "PhysProof.freeScalarField_separable_axiom"
+assert_pure_kernel PhysProof.OneParticleSpace.separableSpace
 
 -- ============================================================
 -- Retirement by proof: nine axioms from the s919 soundness sweep,
