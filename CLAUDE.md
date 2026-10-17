@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-17T02:47:03-06:00 -->
+<!-- Last updated: 2026-10-17T04:02:32-06:00 -->
 
 ## Current Project State
 
@@ -50,12 +50,12 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       962 sessions
+       963 sessions
 
 ### Next Priority
-From `JOURNAL/session-962.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-963.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-Extend `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` with spatial coordinate permutations (`Equiv.Perm (Fin 3)` embedded into `Fin 4` fixing time coordinate $0$) and reflection-positivity bilinear pairings on `positiveTimeSubmodule`, and review/integrate the six active Claude Fable Constructive QFT and Minlos worker branches once they transition to `submitted`.
+Lift the reflection-positive bilinear pairing `(positiveTimeReflectionPairing B)` and positive-time semigroup operators explicitly to the quotient module `OSPreHilbert B hB` via `Submodule.liftQ` in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean`, and prove telescope/ratio bounds for the multi-step $L^2$ transfer correlations in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean`.
 
-No open decision is recorded for session 962 in `JOURNAL/continuity/`.
+No open decision is recorded for session 963 in `JOURNAL/continuity/`.
 49 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

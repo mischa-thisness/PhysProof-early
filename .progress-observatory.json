@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-17T08:42:44.563177+00:00",
-  "source_revision": "5d42020b1cb6c012cc86b17e5c40e4c23fe41047",
+  "generated_at": "2026-10-17T09:52:56.454861+00:00",
+  "source_revision": "260bc90cc00bee5094121f5653333de888e22897",
   "session_activity": {
     "status": "available",
     "items": [
@@ -1100,9 +1100,9 @@
       {
         "id": "even-torus-os-transfer-tower",
         "label": "From side-four reflection to general even-torus transfer square-roots and string-tension bounds",
-        "session": 962,
+        "session": 963,
         "before": "Osterwalder-Seiler transfer-kernel positivity was specialized to d = 4, L = 4, and rectangle bounds on general even tori stopped at raw power inequalities.",
-        "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into a countable sum of squares of single-slice feature integrals and induces a self-adjoint positive L² contraction with a unique positive operator square root whose squared norm equals the transfer quadratic form and satisfies OS two-step log-convexity (Re ⟨f, T f⟩)² ≤ ‖f‖² Re ⟨f, T² f⟩, while all rectangles 1 ≤ I, J ≤ 2m satisfy 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) at β > 0 and strong-coupling covariance decay holds across d ≥ 2 and torus sup-distance.",
+        "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into a countable sum of squares of single-slice feature integrals and induces a self-adjoint positive L² contraction with a unique positive operator square root whose powers satisfy multi-step OS Hölder and consecutive three-step log-convexity (Re ⟨f, T^(n+1) f⟩)² ≤ Re ⟨f, T^n f⟩ · Re ⟨f, T^(n+2) f⟩, while all rectangles 1 ≤ I, J ≤ 2m satisfy 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) at β > 0 and strong-coupling covariance decay holds across d ≥ 2 and torus sup-distance.",
         "source": {
           "name": "PhysProof.WilsonEvenTorusRectangleTower.effective_stringTension_even_box_bounds",
           "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
@@ -1131,6 +1131,11 @@
             "line": 263
           },
           {
+            "name": "PhysProof.WilsonTransferL2.re_inner_transfer_pow_succ_self_sq_le",
+            "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+            "line": 412
+          },
+          {
             "name": "PhysProof.WilsonStrongCouplingDecayGeneral.abs_covariance_general_exponential",
             "file": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayGeneral.lean",
             "line": 144
@@ -1142,7 +1147,7 @@
           }
         ],
         "limits": [
-          "Proves finite-volume transfer-kernel square-root decomposition, L² positive operator square-root quadratic-form identity, and OS two-step log-convexity / Rayleigh-quotient monotonicity for general U(N) at β ≥ 0, strong-coupling covariance decay in d ≥ 2 and in torus sup-distance, and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 ≤ I, J ≤ 2m at β > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension σ(β) > 0, and continuum reconstruction remain open."
+          "Proves finite-volume transfer-kernel square-root decomposition, L² positive operator square-root quadratic-form identity, and multi-step OS Hölder / consecutive three-step log-convexity for general U(N) at β ≥ 0, strong-coupling covariance decay in d ≥ 2 and in torus sup-distance, and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 ≤ I, J ≤ 2m at β > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension σ(β) > 0, and continuum reconstruction remain open."
         ],
         "status": "stale"
       }
@@ -1474,7 +1479,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "5d42020b1cb6c012cc86b17e5c40e4c23fe41047",
+      "to_revision": "260bc90cc00bee5094121f5653333de888e22897",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1486,7 +1491,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "5d42020b1cb6c012cc86b17e5c40e4c23fe41047",
+          "to_revision": "260bc90cc00bee5094121f5653333de888e22897",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1644,19 +1649,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "5d42020b1cb6c012cc86b17e5c40e4c23fe41047",
+      "revision": "260bc90cc00bee5094121f5653333de888e22897",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": false,
-      "fingerprint": "3fc5fc11caf756852d4573cefcfb5d46e7724b983510bdc68ddf98b1a0c7f7a7"
+      "fingerprint": "9eff7534b1f3201b628f6281378954d5feb6058c11a5988c8498958d65e27283"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-17T06:23:21Z",
-      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 05770e120e22, current 00b01e91ec6f).",
+      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 05770e120e22, current 21fd3b6d4a36).",
       "fingerprint": "05770e120e224f89904b4617d6088045d5f70da38dfc94e09d0db602d26f6f36",
-      "current_fingerprint": "00b01e91ec6fee6cb0508f6790021e78c7f587ecf0053c465a3e47ed8f77cdff"
+      "current_fingerprint": "21fd3b6d4a36993f2013b094e61024435c1f0c708dd777dba47ea60d0c8f796e"
     },
     "publication": {
       "status": "stale",
@@ -1672,7 +1677,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-17T08:39:50.116938+00:00",
+      "recorded_at": "2026-10-17T09:48:25.173187+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1686,17 +1691,17 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 9150
+      "excluded_unresolved_consumers": 9192
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 1,
+    "review_lag_commits": 5,
     "fingerprints": {
-      "lean_sources": "3fc5fc11caf756852d4573cefcfb5d46e7724b983510bdc68ddf98b1a0c7f7a7",
-      "census": "f793f9d5cf06b9d61ba72ad8797a8c98a88729e71ea9e7a8102a8e4b3854e1d6",
-      "annotations": "db5d23af2c841983f7e189648397d97ec4d6cd148b23400a0562ae8e6acfc5d7"
+      "lean_sources": "9eff7534b1f3201b628f6281378954d5feb6058c11a5988c8498958d65e27283",
+      "census": "c7015db46654415c76a704fac94850d3cfc430a8c57052d0b50de739b35eada0",
+      "annotations": "cf5dda98c7e9fd5131662616e0c80cb5d0170d45f55f18a407939d51bffc62dd"
     }
   }
 }

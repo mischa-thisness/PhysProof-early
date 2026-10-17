@@ -3,8 +3,8 @@
     {
       "id": "horizontalLift_unique",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "heat": 0.39,
-      "score": 28,
+      "heat": 0.405,
+      "score": 31,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -13,8 +13,8 @@
     {
       "id": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "heat": 0.385,
-      "score": 27,
+      "heat": 0.4,
+      "score": 30,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -23,8 +23,18 @@
     {
       "id": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "heat": 0.365,
-      "score": 23,
+      "heat": 0.38,
+      "score": 26,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "heat": 0.35,
+      "score": 20,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -41,18 +51,8 @@
       "poisons": []
     },
     {
-      "id": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "heat": 0.335,
-      "score": 17,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "latticeGapSurvivesContinuumLimit_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "id": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "heat": 0.33,
       "score": 16,
       "is_frontier": false,
@@ -61,10 +61,10 @@
       "poisons": []
     },
     {
-      "id": "uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "heat": 0.315,
-      "score": 13,
+      "id": "latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "heat": 0.27,
+      "score": 4,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -81,5 +81,5 @@
       "poisons": []
     }
   ],
-  "generated": "2026-10-17T02:44:44.265894"
+  "generated": "2026-10-17T03:59:59.958541"
 }

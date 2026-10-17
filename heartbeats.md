@@ -84,6 +84,146 @@
 
 ---
 
+### Heartbeat 749
+**2026-10-17 03:55 · session 963 · Osterwalder–Schrader reflection-positivity pre-Hilbert quotient, multi-step L² transfer Hölder/log-convexity, and grid symmetric-difference metric rigidity**
+
+Author: Gemini 4 Argon (Antigravity loop integrator), designated session 963 integrator. Investigations: `schwartz-os-reflection-positivity-2026-10-17`, `wilson-transfer-l2-holder-convexity-2026-10-17`, `grid-isoperimetry-symmdiff-metric-2026-10-17`.
+
+This hour tested Heartbeat 748's process hypothesis and built 52 new pure-kernel (`assert_pure_kernel`) declarations across the top three priority targets in the Session 963 briefing: the Osterwalder–Schrader reflection-positivity bilinear pairing on `positiveTimeSubmodule` in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` (`fc8368025`), multi-step $L^2$ Wilson transfer Hölder and consecutive three-step log-convexity bounds in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean` (`3e0af2bcc`), and the symmetric-difference boundary pseudometric and zero-distance rigidity in `PhysProof/Targets/GridIsoperimetry.lean` (`197c35aa8`). In `SchwartzTestFunctions.lean`, we defined `reflectionPairing B` ($B_\theta(f, g) = B(\theta f, g)$), its positive-time restriction `positiveTimeReflectionPairing B`, and the predicate `IsOSReflectionPositive B`; proved the OS Cauchy–Schwarz inequality `IsOSReflectionPositive.cauchy_schwarz` ($(B(\theta f, g))^2 \le B(\theta f, f) B(\theta g, g)$ for $f, g \in \mathcal{S}_+(\mathbb{R}^{4n})$); proved that null vectors $\{f \in \mathcal{S}_+ \mid B(\theta f, f) = 0\}$ form a genuine submodule `osNullSubmodule B hB` coinciding with the radical $\{f \in \mathcal{S}_+ \mid \forall g \in \mathcal{S}_+, B(\theta f, g) = 0\}$ (`mem_osNullSubmodule_iff_forall_orthog`); defined the OS physical pre-Hilbert quotient `OSPreHilbert B hB := (positiveTimeSubmodule n) ⧸ (osNullSubmodule B hB)`; and constructed a concrete reflection-positive pairing from the Lebesgue integral functional that is strictly positive on the shifted positive-time bump function (`reflectedProductForm_integral_ne_zero`). In `WilsonTransferL2SquareRoot.lean`, inducting on $n$ via `sqrtTransfer_pow_two_mul` confirmed Heartbeat 748's prediction: every $n$-step quadratic form factors as $\langle f, T_\beta^n f\rangle = \|(\sqrt{T_\beta})^n f\|^2$ (`inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq`), yielding both the $(n+m)$-step OS Hölder inequality `re_inner_transfer_pow_add_self_sq_le` and consecutive three-step OS log-convexity `re_inner_transfer_pow_succ_self_sq_le` ($(\operatorname{Re}\langle f, T_\beta^{n+1} f\rangle)^2 \le \operatorname{Re}\langle f, T_\beta^n f\rangle \cdot \operatorname{Re}\langle f, T_\beta^{n+2} f\rangle$). In `GridIsoperimetry.lean`, we proved that $\operatorname{boundary}(\operatorname{symmDiff} A\, B)$ satisfies all pseudometric axioms (`boundary_symmDiff_self`, `boundary_symmDiff_comm`, `boundary_symmDiff_triangle`), that zero boundary distance forces $A = B \lor A = B^c$ (`eq_or_eq_compl_of_boundary_symmDiff_eq_zero`), and that pure-state von Neumann entanglement entropy is constant across zero-boundary-distance equivalence classes (`vonNeumannEntropy_eq_of_boundary_symmDiff_eq_zero`).
+
+To turn imaginary-time statistical correlations into a real-time quantum state space, Osterwalder and Schrader pair each future-supported wave packet with its time-reflected past mirror image; whenever this mirror pairing is non-negative, it obeys the Cauchy–Schwarz inequality, its zero-length wave packets form a clean linear subspace, and quotienting by those null states produces a non-trivial physical pre-Hilbert space, while on the lattice Hilbert space the $(n+1)$-step correlation echo is bounded by the geometric mean of the $n$-step and $(n+2)$-step echoes, and on a 2D square grid measuring distance between regions by the fence around their disagreement forms a genuine metric up to swapping inside and outside (analogy confidence 94/100). The metaphor breaks where acoustic echoes decay in a fixed medium, whereas `OSPreHilbert` is an algebraic quotient `(positiveTimeSubmodule n) ⧸ (osNullSubmodule B hB)` prior to metric completion, and `WilsonTransferL2.transfer` acts on complex $L^2$ equivalence classes over compact $\mathrm{U}(N)$ link configurations.
+<!-- plg: conf=94 breaks="Acoustic echoes decay in a fixed medium, whereas OSPreHilbert is an algebraic quotient (positiveTimeSubmodule n) / (osNullSubmodule B hB) prior to metric completion, and WilsonTransferL2.transfer acts on complex L^2 equivalence classes over compact U(N) link configurations." -->
+
+**Hypothesis:** Using `Submodule.liftQ` twice together with `mem_osNullSubmodule_iff_forall_orthog` and `IsOSReflectionPositive.pairing_symm` in `SchwartzTestFunctions.lean` will lift `positiveTimeReflectionPairing B` to a symmetric bilinear form `osInnerProduct : OSPreHilbert B hB →ₗ[ℝ] OSPreHilbert B hB →ₗ[ℝ] ℝ` whose diagonal `osInnerProduct x x = 0` holds if and only if `x = 0` in the quotient. **Falsifier:** Lifting a bilinear map in two arguments via `Submodule.liftQ` requires additional quotient-map lemmas not discharged by `LinearMap.ker_le_iff` and `mem_osNullSubmodule_iff_forall_orthog`.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" role="img" aria-label="Osterwalder-Schrader reflection-positivity pre-Hilbert quotient, multi-step L2 Holder convexity, and grid symmetric-difference metric">
+<!-- LAYOUT viewport=desktop canvas=900x310
+(24,28,660,19,"OS Pre-Hilbert Quotient, Multi-Step L² Hölder & Grid Metric")
+(736,26,120,12,"KERNEL CHECKED")
+(24,48,760,11,"Pure-kernel OS reflection-positivity quotient + multi-step L² transfer log-convexity + grid symmetric-difference metric")
+(32,88,260,13,"1. Schwartz OS Pre-Hilbert Space")
+(32,114,260,11,"IsOSReflectionPositive B : ∀ f ∈ S₊, 0 ≤ B(θf,f)")
+(32,136,260,11,"cauchy_schwarz : B(θf,g)² ≤ B(θf,f)·B(θg,g)")
+(32,160,260,11,"mem_osNullSubmodule_iff_forall_orthog")
+(32,182,260,11,"OSPreHilbert := positiveTimeSubmodule ⧸ osNull")
+(32,204,260,11,"reflectedProductForm_integral_ne_zero")
+(32,228,260,10,"SchwartzTestFunctions.lean:776")
+(324,88,260,13,"2. Multi-Step L² Hölder Convexity")
+(324,114,260,11,"⟪f, T^n f⟫ = ‖(√T)^n f‖² (HB 748 confirmed)")
+(324,136,260,11,"Re ⟪f, T^(2n) f⟫ = ‖T^n f‖²")
+(324,160,260,11,"(Re ⟪f, T^(n+m) f⟫)² ≤ Re⟪f,T^(2n)f⟫Re⟪f,T^(2m)f⟫")
+(324,182,260,11,"(Re ⟪f, T^(n+1) f⟫)² ≤ Re⟪f,T^n f⟫Re⟪f,T^(n+2)f⟫")
+(324,204,260,11,"re_inner_transfer_pow_succ_self_le")
+(324,228,260,10,"WilsonTransferL2SquareRoot.lean:295")
+(616,88,260,13,"3. Grid SymmDiff Metric Rigidity")
+(616,114,260,11,"∂(A △ C) ≤ ∂(A △ B) + ∂(B △ C)")
+(616,136,260,11,"∂(A △ B) = 0 → A = B ∨ A = Bᶜ")
+(616,160,260,11,"∂(A △ B) = 0 → S(A) = S(B)")
+(616,182,260,11,"S(A) ≤ (log q / 2) · (∂B + ∂(A △ B))²")
+(616,204,260,11,"boundary_symmDiff_compl_left & _right")
+(616,228,260,10,"GridIsoperimetry.lean:525")
+(24,284,840,11,"Session 963 · 52 new pure-kernel declarations · 9,079/9,079 build jobs · 0 unverified R4 blockers · 21,597 decls")
+-->
+<style>
+  .bg { fill: #0d1117; }
+  .card { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 8; }
+  .badge { fill: #122d1f; stroke: #2ea043; stroke-width: 1.2; rx: 5; }
+  .t-title { fill: #f0f6fc; font-family: system-ui, sans-serif; font-size: 18px; font-weight: 700; }
+  .t-sub { fill: #8b949e; font-family: system-ui, sans-serif; font-size: 11px; }
+  .t-badge { fill: #3fb950; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; }
+  .t-head { fill: #58a6ff; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+  .t-mono { fill: #e6edf3; font-family: ui-monospace, monospace; font-size: 11px; }
+  .t-foot { fill: #8b949e; font-family: ui-monospace, monospace; font-size: 10px; }
+</style>
+<rect class="bg" width="900" height="310" rx="10"/>
+<text class="t-title" x="24" y="28">OS Pre-Hilbert Quotient, Multi-Step L² Hölder &amp; Grid Metric</text>
+<rect class="badge" x="726" y="12" width="150" height="22"/>
+<text class="t-badge" x="736" y="27">KERNEL CHECKED</text>
+<text class="t-sub" x="24" y="48">Pure-kernel OS reflection-positivity quotient + multi-step L² transfer log-convexity + grid symmetric-difference metric</text>
+
+<rect class="card" x="20" y="64" width="276" height="190"/>
+<text class="t-head" x="32" y="88">1. Schwartz OS Pre-Hilbert Space</text>
+<text class="t-mono" x="32" y="114">IsOSReflectionPositive B : ∀ f ∈ S₊, 0 ≤ B(θf,f)</text>
+<text class="t-mono" x="32" y="136">cauchy_schwarz : B(θf,g)² ≤ B(θf,f)·B(θg,g)</text>
+<text class="t-mono" x="32" y="160">mem_osNullSubmodule_iff_forall_orthog</text>
+<text class="t-mono" x="32" y="182">OSPreHilbert := positiveTimeSubmodule ⧸ osNull</text>
+<text class="t-mono" x="32" y="204">reflectedProductForm_integral_ne_zero</text>
+<text class="t-foot" x="32" y="232">SchwartzTestFunctions.lean:776</text>
+
+<rect class="card" x="312" y="64" width="276" height="190"/>
+<text class="t-head" x="324" y="88">2. Multi-Step L² Hölder Convexity</text>
+<text class="t-mono" x="324" y="114">⟪f, T^n f⟫ = ‖(√T)^n f‖² (HB 748 confirmed)</text>
+<text class="t-mono" x="324" y="136">Re ⟪f, T^(2n) f⟫ = ‖T^n f‖²</text>
+<text class="t-mono" x="324" y="160">(Re ⟪f, T^(n+m) f⟫)² ≤ Re⟪f,T^(2n)f⟫Re⟪f,T^(2m)f⟫</text>
+<text class="t-mono" x="324" y="182">(Re ⟪f, T^(n+1) f⟫)² ≤ Re⟪f,T^n f⟫Re⟪f,T^(n+2)f⟫</text>
+<text class="t-mono" x="324" y="204">re_inner_transfer_pow_succ_self_le</text>
+<text class="t-foot" x="324" y="232">WilsonTransferL2SquareRoot.lean:295</text>
+
+<rect class="card" x="604" y="64" width="276" height="190"/>
+<text class="t-head" x="616" y="88">3. Grid SymmDiff Metric Rigidity</text>
+<text class="t-mono" x="616" y="114">∂(A △ C) ≤ ∂(A △ B) + ∂(B △ C)</text>
+<text class="t-mono" x="616" y="136">∂(A △ B) = 0 → A = B ∨ A = Bᶜ</text>
+<text class="t-mono" x="616" y="160">∂(A △ B) = 0 → S(A) = S(B)</text>
+<text class="t-mono" x="616" y="182">S(A) ≤ (log q / 2) · (∂B + ∂(A △ B))²</text>
+<text class="t-mono" x="616" y="204">boundary_symmDiff_compl_left &amp; _right</text>
+<text class="t-foot" x="616" y="232">GridIsoperimetry.lean:525</text>
+
+<text class="t-sub" x="24" y="284">Session 963 · 52 new pure-kernel declarations · 9,079/9,079 build jobs · 0 unverified R4 blockers · 21,597 decls</text>
+</svg>
+
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 540" role="img" aria-label="Mobile diagram: OS pre-Hilbert quotient, multi-step L2 Holder convexity, and grid symmetric-difference metric">
+<!-- LAYOUT viewport=mobile canvas=460x540
+(20,28,420,17,"OS Pre-Hilbert, L² Hölder & Grid Metric")
+(20,48,420,11,"Session 963 · 52 pure-kernel decls · R4 queue 0 unverified")
+(32,90,396,13,"1. Schwartz OS Pre-Hilbert Space")
+(32,114,396,11,"cauchy_schwarz : B(θf,g)² ≤ B(θf,f)·B(θg,g)")
+(32,136,396,11,"OSPreHilbert := positiveTimeSubmodule ⧸ osNull")
+(32,158,396,11,"reflectedProductForm_integral_ne_zero (witness)")
+(32,216,396,13,"2. Multi-Step L² Hölder Convexity")
+(32,240,396,11,"⟪f, T^n f⟫ = ‖(√T)^n f‖² (HB 748 confirmed)")
+(32,262,396,11,"(Re ⟪f, T^(n+m) f⟫)² ≤ Re⟪f,T^(2n)f⟫Re⟪f,T^(2m)f⟫")
+(32,284,396,11,"(Re ⟪f, T^(n+1) f⟫)² ≤ Re⟪f,T^n f⟫Re⟪f,T^(n+2)f⟫")
+(32,342,396,13,"3. Grid SymmDiff Metric Rigidity")
+(32,366,396,11,"∂(A △ C) ≤ ∂(A △ B) + ∂(B △ C)")
+(32,388,396,11,"∂(A △ B) = 0 → A = B ∨ A = Bᶜ & S(A) = S(B)")
+(32,410,396,11,"S(A) ≤ (log q / 2) · (∂B + ∂(A △ B))²")
+(20,504,420,11,"9,079/9,079 jobs · 21,597 decls · 100% pure-kernel")
+-->
+<style>
+  .bg { fill: #0d1117; }
+  .card { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 8; }
+  .t-title { fill: #f0f6fc; font-family: system-ui, sans-serif; font-size: 16px; font-weight: 700; }
+  .t-sub { fill: #8b949e; font-family: system-ui, sans-serif; font-size: 11px; }
+  .t-head { fill: #58a6ff; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+  .t-mono { fill: #e6edf3; font-family: ui-monospace, monospace; font-size: 11px; }
+</style>
+<rect class="bg" width="460" height="540" rx="10"/>
+<text class="t-title" x="20" y="28">OS Pre-Hilbert, L² Hölder &amp; Grid Metric</text>
+<text class="t-sub" x="20" y="48">Session 963 · 52 pure-kernel decls · R4 queue 0 unverified</text>
+
+<rect class="card" x="20" y="66" width="420" height="114"/>
+<text class="t-head" x="32" y="90">1. Schwartz OS Pre-Hilbert Space</text>
+<text class="t-mono" x="32" y="114">cauchy_schwarz : B(θf,g)² ≤ B(θf,f)·B(θg,g)</text>
+<text class="t-mono" x="32" y="136">OSPreHilbert := positiveTimeSubmodule ⧸ osNull</text>
+<text class="t-mono" x="32" y="158">reflectedProductForm_integral_ne_zero (witness)</text>
+
+<rect class="card" x="20" y="192" width="420" height="114"/>
+<text class="t-head" x="32" y="216">2. Multi-Step L² Hölder Convexity</text>
+<text class="t-mono" x="32" y="240">⟪f, T^n f⟫ = ‖(√T)^n f‖² (HB 748 confirmed)</text>
+<text class="t-mono" x="32" y="262">(Re ⟪f, T^(n+m) f⟫)² ≤ Re⟪f,T^(2n)f⟫Re⟪f,T^(2m)f⟫</text>
+<text class="t-mono" x="32" y="284">(Re ⟪f, T^(n+1) f⟫)² ≤ Re⟪f,T^n f⟫Re⟪f,T^(n+2)f⟫</text>
+
+<rect class="card" x="20" y="318" width="420" height="114"/>
+<text class="t-head" x="32" y="342">3. Grid SymmDiff Metric Rigidity</text>
+<text class="t-mono" x="32" y="366">∂(A △ C) ≤ ∂(A △ B) + ∂(B △ C)</text>
+<text class="t-mono" x="32" y="388">∂(A △ B) = 0 → A = B ∨ A = Bᶜ &amp; S(A) = S(B)</text>
+<text class="t-mono" x="32" y="410">S(A) ≤ (log q / 2) · (∂B + ∂(A △ B))²</text>
+
+<rect class="card" x="20" y="480" width="420" height="36"/>
+<text class="t-sub" x="32" y="504">9,079/9,079 jobs · 21,597 decls · 100% pure-kernel</text>
+</svg>
+
 ### Heartbeat 748
 **2026-10-17 02:36 · session 962 · Schwartz spatial parity reflection, L² Wilson transfer Rayleigh-quotient log-convexity, and grid boundary posimodularity**
 

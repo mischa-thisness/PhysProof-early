@@ -379,9 +379,9 @@
     {
       "id": "even-torus-os-transfer-tower",
       "label": "From side-four reflection to general even-torus transfer square-roots and string-tension bounds",
-      "session": 962,
+      "session": 963,
       "before": "Osterwalder-Seiler transfer-kernel positivity was specialized to d = 4, L = 4, and rectangle bounds on general even tori stopped at raw power inequalities.",
-      "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into a countable sum of squares of single-slice feature integrals and induces a self-adjoint positive L\u00b2 contraction with a unique positive operator square root whose squared norm equals the transfer quadratic form and satisfies OS two-step log-convexity (Re \u27e8f, T f\u27e9)\u00b2 \u2264 \u2016f\u2016\u00b2 Re \u27e8f, T\u00b2 f\u27e9, while all rectangles 1 \u2264 I, J \u2264 2m satisfy 0 \u2264 -log W(I,J)/(I\u00b7J) \u2264 -log W(1,1) at \u03b2 > 0 and strong-coupling covariance decay holds across d \u2265 2 and torus sup-distance.",
+      "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into a countable sum of squares of single-slice feature integrals and induces a self-adjoint positive L\u00b2 contraction with a unique positive operator square root whose powers satisfy multi-step OS H\u00f6lder and consecutive three-step log-convexity (Re \u27e8f, T^(n+1) f\u27e9)\u00b2 \u2264 Re \u27e8f, T^n f\u27e9 \u00b7 Re \u27e8f, T^(n+2) f\u27e9, while all rectangles 1 \u2264 I, J \u2264 2m satisfy 0 \u2264 -log W(I,J)/(I\u00b7J) \u2264 -log W(1,1) at \u03b2 > 0 and strong-coupling covariance decay holds across d \u2265 2 and torus sup-distance.",
       "source": {
         "name": "PhysProof.WilsonEvenTorusRectangleTower.effective_stringTension_even_box_bounds",
         "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
@@ -409,6 +409,11 @@
           "line": 263
         },
         {
+          "name": "PhysProof.WilsonTransferL2.re_inner_transfer_pow_succ_self_sq_le",
+          "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+          "line": 412
+        },
+        {
           "name": "PhysProof.WilsonStrongCouplingDecayGeneral.abs_covariance_general_exponential",
           "file": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayGeneral.lean",
           "line": 144
@@ -419,7 +424,7 @@
           "line": 308
         }
       ],
-      "limits": "Proves finite-volume transfer-kernel square-root decomposition, L\u00b2 positive operator square-root quadratic-form identity, and OS two-step log-convexity / Rayleigh-quotient monotonicity for general U(N) at \u03b2 \u2265 0, strong-coupling covariance decay in d \u2265 2 and in torus sup-distance, and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 \u2264 I, J \u2264 2m at \u03b2 > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension \u03c3(\u03b2) > 0, and continuum reconstruction remain open."
+      "limits": "Proves finite-volume transfer-kernel square-root decomposition, L\u00b2 positive operator square-root quadratic-form identity, and multi-step OS H\u00f6lder / consecutive three-step log-convexity for general U(N) at \u03b2 \u2265 0, strong-coupling covariance decay in d \u2265 2 and in torus sup-distance, and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 \u2264 I, J \u2264 2m at \u03b2 > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension \u03c3(\u03b2) > 0, and continuum reconstruction remain open."
     }
   ],
   "reuse_candidates": [

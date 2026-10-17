@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T07:57:11.438882+00:00",
+  "generated": "2026-10-17T08:48:38.459559+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -11544,6 +11544,23 @@
       "reading": "advertised as 4 components but only 3 distinct values are supplied"
     },
     {
+      "name": "spaceReflectLinearEquiv",
+      "file": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+      "line": 686,
+      "assigned_fields": 4,
+      "distinct_values": 3,
+      "duplicates": [
+        {
+          "value": "spaceReflectConfig n",
+          "fields": [
+            "toFun",
+            "invFun"
+          ]
+        }
+      ],
+      "reading": "advertised as 4 components but only 3 distinct values are supplied"
+    },
+    {
       "name": "oneLoopCouplingRecursion",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "line": 524,
@@ -11803,7 +11820,7 @@
   ],
   "stats": {
     "files_scanned": 761,
-    "declarations_scanned": 19101,
+    "declarations_scanned": 19147,
     "predicates_with_arity_ge_3": 137,
     "arity_earned": 1,
     "arity_partially_earned": 0,
@@ -11811,7 +11828,7 @@
     "predicates_with_suspicious_pairs": 10,
     "theorem_conjunctions_seen": 472,
     "theorem_conjunctions_flagged": 20,
-    "instance_duplicate_components": 56,
-    "total_findings": 86
+    "instance_duplicate_components": 57,
+    "total_findings": 87
   }
 }
