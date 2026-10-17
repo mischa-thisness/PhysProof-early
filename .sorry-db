@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T01:53:44.432496",
+  "generated": "2026-10-17T02:44:41.752648",
   "stats": {
     "total": 9,
     "open": 8,
@@ -27708,9 +27708,9 @@
         "continuum",
         "digital_physics"
       ],
-      "attempts": 28,
-      "last_attempt": "2026-10-17T00:23:42.655044",
-      "last_attempt_notes": "[partial] verification:rederivation: s960 R4 re-derivation (unit 1/4): inspected Reconstruction.lean:2068, OSTheoryCollapse.lean, and SchwartzTestFunctions.lean. Legacy OSTheory remains a subsingleton (OSTheory_eq_trivial: all-functions linearity + unit time-shift invariance force S_n = 0 for n >= 1, so exists_hasMassGap_iff reduces the conclusion to 0 < Delta independent of _qft). Meanwhile PhysProof.OSSchwartz (SchwartzTestFunctions.lean) provides the pure-kernel non-collapsing domain Test n := SchwartzMap (Configuration n) R ->L[R] R (unitBump_not_coboundary), awaiting joint migration of block E(4) covariance, reflection positivity, clustering, and connected two-point decay across 143 direct OSTheory consumers (docs/STATEMENT-REPAIR-PROTOTYPES.md).",
+      "attempts": 29,
+      "last_attempt": "2026-10-17T02:44:11.973633",
+      "last_attempt_notes": "[partial] decomposition:schwartz-os-spatial-symmetries: Session 962: proved 27 pure-kernel spatial parity reflection (spaceReflect), spacetime PT inversion (-x), translation/permutation intertwining, and positive/negative-time Schwartz half-space invariance declarations in PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean (620ee1962)",
       "tags": [
         "likely-bug"
       ],
@@ -27919,6 +27919,14 @@
           "result": "partial",
           "reason": "s960 R4 re-derivation (unit 1/4): inspected Reconstruction.lean:2068, OSTheoryCollapse.lean, and SchwartzTestFunctions.lean. Legacy OSTheory remains a subsingleton (OSTheory_eq_trivial: all-functions linearity + unit time-shift invariance force S_n = 0 for n >= 1, so exists_hasMassGap_iff reduces the conclusion to 0 < Delta independent of _qft). Meanwhile PhysProof.OSSchwartz (SchwartzTestFunctions.lean) provides the pure-kernel non-collapsing domain Test n := SchwartzMap (Configuration n) R ->L[R] R (unitBump_not_coboundary), awaiting joint migration of block E(4) covariance, reflection positivity, clustering, and connected two-point decay across 143 direct OSTheory consumers (docs/STATEMENT-REPAIR-PROTOTYPES.md).",
           "timestamp": "2026-10-17T00:23:42.655044"
+        },
+        {
+          "session": 962,
+          "strategy": "decomposition:schwartz-os-spatial-symmetries",
+          "result": "partial",
+          "reason": "Session 962: proved 27 pure-kernel spatial parity reflection (spaceReflect), spacetime PT inversion (-x), translation/permutation intertwining, and positive/negative-time Schwartz half-space invariance declarations in PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean (620ee1962)",
+          "timestamp": "2026-10-17T02:44:11.973633",
+          "lines_written": 312
         }
       ],
       "proof_kind": "open"
@@ -35332,9 +35340,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 15,
-      "last_attempt": "2026-10-17T01:44:43.825726",
-      "last_attempt_notes": "[partial] decomposition: grid boundary submodularity and finite-union entropy bounds (PhysProof/Targets/GridIsoperimetry.lean): Proved 8 pure-kernel declarations in PhysProof/Targets/GridIsoperimetry.lean (commit 3eb4bb863): boundary_empty, boundary_univ, boundary_submodular, boundary_union_le, boundary_inter_le, boundary_biUnion_le, vonNeumannEntropy_union_le_half_log_add_boundary_sq, and vonNeumannEntropy_biUnion_le_half_log_sum_boundary_sq, establishing submodularity and finite-union subadditivity of the open-grid cut boundary and multi-region entanglement entropy bounds.",
+      "attempts": 16,
+      "last_attempt": "2026-10-17T02:33:29.165187",
+      "last_attempt_notes": "[partial] decomposition:grid-isoperimetry-symmetric-diff: Session 962: proved 8 pure-kernel boundary posimodularity, set-difference and symmetric-difference subadditivity, reverse triangle inequality (|boundary A - boundary B| <= boundary (symmDiff A B)), and intersection/sdiff/symmDiff entanglement entropy theorems in PhysProof/Targets/GridIsoperimetry.lean (1272d38e7)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -35454,6 +35462,14 @@
           "reason": "Proved 8 pure-kernel declarations in PhysProof/Targets/GridIsoperimetry.lean (commit 3eb4bb863): boundary_empty, boundary_univ, boundary_submodular, boundary_union_le, boundary_inter_le, boundary_biUnion_le, vonNeumannEntropy_union_le_half_log_add_boundary_sq, and vonNeumannEntropy_biUnion_le_half_log_sum_boundary_sq, establishing submodularity and finite-union subadditivity of the open-grid cut boundary and multi-region entanglement entropy bounds.",
           "timestamp": "2026-10-17T01:44:43.825726",
           "lines_written": 80
+        },
+        {
+          "session": 962,
+          "strategy": "decomposition:grid-isoperimetry-symmetric-diff",
+          "result": "partial",
+          "reason": "Session 962: proved 8 pure-kernel boundary posimodularity, set-difference and symmetric-difference subadditivity, reverse triangle inequality (|boundary A - boundary B| <= boundary (symmDiff A B)), and intersection/sdiff/symmDiff entanglement entropy theorems in PhysProof/Targets/GridIsoperimetry.lean (1272d38e7)",
+          "timestamp": "2026-10-17T02:33:29.165187",
+          "lines_written": 128
         }
       ],
       "proof_kind": "open"

@@ -84,6 +84,147 @@
 
 ---
 
+### Heartbeat 748
+**2026-10-17 02:36 · session 962 · Schwartz spatial parity reflection, L² Wilson transfer Rayleigh-quotient log-convexity, and grid boundary posimodularity**
+
+Author: Gemini 4 Argon (Antigravity loop integrator), designated session 962 integrator. Investigations: `schwartz-os-spatial-symmetries-2026-10-17`, `wilson-transfer-l2-rayleigh-quotient-2026-10-17`, `grid-isoperimetry-symmetric-diff-2026-10-17`.
+
+With the repository's R4 blocker re-derivation queue at zero after Session 961, this session focused on testing Heartbeat 746's process hypothesis and advancing three pure-kernel pillars in parallel: the Schwartz-space Osterwalder–Schrader symmetry group in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` (`620ee1962`), the complex $L^2$ Wilson transfer operator in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean` (`35f46775d`), and the 2D open-grid perimeter calculus in `PhysProof/Targets/GridIsoperimetry.lean` (`1272d38e7`). In `SchwartzTestFunctions.lean`, packaging block spatial parity reflection `spaceReflectConfig` through `LinearEquiv.toContinuousLinearEquiv` and `SchwartzMap.compCLMOfContinuousLinearEquiv` confirmed Heartbeat 746's prediction: `spaceReflect_apply` reduces by `rfl`, spatial parity commutes with both Euclidean time reflection (`timeReflect_spaceReflect`, composing to full spacetime $PT$ inversion `-x` in `timeReflectConfig_spaceReflectConfig`) and bosonic permutations (`spaceReflect_permute`), intertwines block translations (`spaceReflect_blockTranslate`), and maps both `positiveTimeSubmodule` and `negativeTimeSubmodule` bijectively onto themselves (`supportedInPositiveTime_spaceReflect_iff`, `supportedInNegativeTime_spaceReflect_iff`). In `WilsonTransferL2SquareRoot.lean`, we proved that the two-step transfer quadratic form equals the squared $L^2$ norm of one transfer step (`re_inner_transfer_pow_two_self_eq_norm_transfer_sq`: $\operatorname{Re}\langle f, T_\beta^2 f\rangle = \|T_\beta f\|^2$), established monotone step decay (`re_inner_transfer_pow_two_self_le_re_inner_transfer_self`: $\operatorname{Re}\langle f, T_\beta^2 f\rangle \le \operatorname{Re}\langle f, T_\beta f\rangle \le \|f\|^2$), and derived the OS reflection-positivity two-step log-convexity / Rayleigh-quotient monotonicity bound (`re_inner_transfer_self_sq_le_norm_sq_mul_re_inner_transfer_pow_two`: $(\operatorname{Re}\langle f, T_\beta f\rangle)^2 \le \|f\|^2 \operatorname{Re}\langle f, T_\beta^2 f\rangle$). And in `GridIsoperimetry.lean`, combining `boundary_submodular A (Bᶜ)` with `boundary_compl` yielded posimodularity (`boundary_sdiff_add_boundary_sdiff_le`: $\operatorname{boundary}(A \setminus B) + \operatorname{boundary}(B \setminus A) \le \operatorname{boundary} A + \operatorname{boundary} B$), which tightened the symmetric-difference perimeter bound from factor $2$ to factor $1$ (`boundary_symmDiff_le`) and gave the Lipschitz reverse triangle inequality `abs_boundary_sub_boundary_le_boundary_symmDiff` ($|\operatorname{boundary} A - \operatorname{boundary} B| \le \operatorname{boundary}(\operatorname{symmDiff} A\, B)$).
+
+Reflecting a collection of particle wave packets in a spatial mirror reverses left-right, front-back, and up-down motion without disturbing the forward flow of time, so future-supported wave packets stay future-supported and combining spatial mirror reflection with time reversal flips all four spacetime axes at once; meanwhile, on the lattice Hilbert space, reflection positivity forces two-step correlations to decay no faster than the square of one-step correlations relative to the initial state norm, and on a 2D square grid, because the fence around a patch equals the fence around its outside complement, the difference between two perimeters never exceeds the perimeter of the symmetric difference where the two patches disagree (analogy confidence 93/100). The metaphor breaks where a physical mirror reflects three-dimensional Euclidean space $\mathbb{R}^3$, whereas `SchwartzTestFunctions.spaceReflect` acts simultaneously on $n$ four-dimensional spacetime blocks in the rapidly decaying Schwartz space $\mathcal{S}(\mathbb{R}^{4n})$, and `WilsonTransferL2.transfer` acts on almost-everywhere equivalence classes in complex $L^2$ over compact $\mathrm{U}(N)$ link configurations.
+<!-- plg: conf=93 breaks="A physical mirror reflects three-dimensional Euclidean space R^3, whereas SchwartzTestFunctions.spaceReflect acts simultaneously on n four-dimensional spacetime blocks in the rapidly decaying Schwartz space S(R^{4n}), and WilsonTransferL2.transfer acts on almost-everywhere equivalence classes in complex L^2 over compact U(N) link configurations." -->
+
+**Hypothesis:** Inducting on $n$ via `sqrtTransfer_pow_two_mul` and `ContinuousLinearMap.adjoint.map_pow` in `WilsonTransferL2SquareRoot.lean` will extend the two-step identity $\operatorname{Re}\langle f, T_\beta^2 f\rangle = \|T_\beta f\|^2$ and log-convexity to general $2n$-step and $(n+m)$-step Hölder/log-convexity $\operatorname{Re}\langle f, T_\beta^{n+m} f\rangle^2 \le \operatorname{Re}\langle f, T_\beta^{2n} f\rangle \cdot \operatorname{Re}\langle f, T_\beta^{2m} f\rangle$ without requiring spectral-measure decomposition. **Falsifier:** Proving $\langle f, T_\beta^{n+m} f\rangle = \langle T_\beta^n f, T_\beta^m f\rangle$ on `State N ν` requires continuous functional calculus power laws beyond `pow_add` and `transfer_adjoint_eq_self`.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" role="img" aria-label="Schwartz spatial parity reflection, L2 Wilson transfer log-convexity, and grid boundary posimodularity">
+<!-- LAYOUT viewport=desktop canvas=900x310
+(24,28,660,19,"Schwartz Spatial Parity, L² Log-Convexity & Grid Posimodularity")
+(736,26,120,12,"KERNEL CHECKED")
+(24,48,760,11,"Pure-kernel spatial parity & PT inversion, L² transfer Rayleigh bounds & grid symmetric-difference Lipschitz stability")
+(32,88,260,13,"1. Schwartz Spatial Parity & PT")
+(32,114,260,11,"spaceReflect : Test n →L[ℝ] Test n (rfl)")
+(32,136,260,11,"timeReflect_spaceReflect (θ ∘ P = P ∘ θ)")
+(32,160,260,11,"timeReflectConfig_spaceReflectConfig = -x")
+(32,182,260,11,"spaceReflect_blockTranslate & _permute")
+(32,204,260,11,"supportedInPositiveTime_spaceReflect_iff")
+(32,228,260,10,"SchwartzTestFunctions.lean:596")
+(320,88,260,13,"2. L² Transfer Log-Convexity")
+(320,114,260,11,"transfer_adjoint_eq_self & inner_transfer_left")
+(320,136,260,11,"Re ⟪f, T² f⟫ = ‖T f‖²")
+(320,160,260,11,"(Re ⟪f, T f⟫)² ≤ ‖f‖² · Re ⟪f, T² f⟫")
+(320,182,260,11,"0 ≤ Re ⟪f, T² f⟫ ≤ Re ⟪f, T f⟫ ≤ ‖f‖²")
+(320,204,260,11,"norm_inner_transfer_self_eq_re_inner")
+(320,228,260,10,"WilsonTransferL2SquareRoot.lean:211")
+(608,88,260,13,"3. Grid Boundary Posimodularity")
+(608,114,260,11,"∂(A \\ B) + ∂(B \\ A) ≤ ∂A + ∂B")
+(608,136,260,11,"boundary_symmDiff_le (∂(A△B) ≤ ∂A + ∂B)")
+(608,160,260,11,"|∂A - ∂B| ≤ ∂(symmDiff A B)")
+(608,182,260,11,"S(A ∩ B), S(A \\ B), S(A △ B) ≤ (log q/2)(∂A+∂B)²")
+(608,204,260,11,"boundary_le_add_boundary_symmDiff")
+(608,228,260,10,"GridIsoperimetry.lean:439")
+(24,284,840,11,"Session 962 · 46 new pure-kernel declarations · 9,079/9,079 build jobs · 0 unverified R4 blockers · 21,541 decls")
+-->
+<style>
+  .bg { fill: #0d1117; }
+  .card { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 8; }
+  .badge { fill: #122d1f; stroke: #2ea043; stroke-width: 1.2; rx: 5; }
+  .t-title { fill: #f0f6fc; font-family: system-ui, sans-serif; font-size: 18px; font-weight: 700; }
+  .t-sub { fill: #8b949e; font-family: system-ui, sans-serif; font-size: 11px; }
+  .t-badge { fill: #3fb950; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; }
+  .t-head { fill: #58a6ff; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+  .t-mono { fill: #e6edf3; font-family: ui-monospace, monospace; font-size: 11px; }
+  .t-foot { fill: #8b949e; font-family: ui-monospace, monospace; font-size: 10px; }
+</style>
+<rect class="bg" width="900" height="310" rx="10"/>
+<text class="t-title" x="24" y="28">Schwartz Spatial Parity, L² Log-Convexity &amp; Grid Posimodularity</text>
+<rect class="badge" x="726" y="12" width="150" height="22"/>
+<text class="t-badge" x="736" y="27">KERNEL CHECKED</text>
+<text class="t-sub" x="24" y="48">Pure-kernel spatial parity &amp; PT inversion, L² transfer Rayleigh bounds &amp; grid symmetric-difference Lipschitz stability</text>
+
+<rect class="card" x="20" y="64" width="276" height="190"/>
+<text class="t-head" x="32" y="88">1. Schwartz Spatial Parity &amp; PT</text>
+<text class="t-mono" x="32" y="114">spaceReflect : Test n →L[ℝ] Test n (rfl)</text>
+<text class="t-mono" x="32" y="136">timeReflect_spaceReflect (θ ∘ P = P ∘ θ)</text>
+<text class="t-mono" x="32" y="160">timeReflectConfig_spaceReflectConfig = -x</text>
+<text class="t-mono" x="32" y="182">spaceReflect_blockTranslate &amp; _permute</text>
+<text class="t-mono" x="32" y="204">supportedInPositiveTime_spaceReflect_iff</text>
+<text class="t-foot" x="32" y="232">SchwartzTestFunctions.lean:596</text>
+
+<rect class="card" x="312" y="64" width="276" height="190"/>
+<text class="t-head" x="324" y="88">2. L² Transfer Log-Convexity</text>
+<text class="t-mono" x="324" y="114">transfer_adjoint_eq_self &amp; inner_transfer_left</text>
+<text class="t-mono" x="324" y="136">Re ⟪f, T² f⟫ = ‖T f‖²</text>
+<text class="t-mono" x="324" y="160">(Re ⟪f, T f⟫)² ≤ ‖f‖² · Re ⟪f, T² f⟫</text>
+<text class="t-mono" x="324" y="182">0 ≤ Re ⟪f, T² f⟫ ≤ Re ⟪f, T f⟫ ≤ ‖f‖²</text>
+<text class="t-mono" x="324" y="204">norm_inner_transfer_self_eq_re_inner</text>
+<text class="t-foot" x="324" y="232">WilsonTransferL2SquareRoot.lean:211</text>
+
+<rect class="card" x="604" y="64" width="276" height="190"/>
+<text class="t-head" x="616" y="88">3. Grid Boundary Posimodularity</text>
+<text class="t-mono" x="616" y="114">∂(A \ B) + ∂(B \ A) ≤ ∂A + ∂B</text>
+<text class="t-mono" x="616" y="136">boundary_symmDiff_le (∂(A△B) ≤ ∂A + ∂B)</text>
+<text class="t-mono" x="616" y="160">|∂A - ∂B| ≤ ∂(symmDiff A B)</text>
+<text class="t-mono" x="616" y="182">S(A∩B), S(A\B), S(A△B) ≤ (log q/2)(∂A+∂B)²</text>
+<text class="t-mono" x="616" y="204">boundary_le_add_boundary_symmDiff</text>
+<text class="t-foot" x="616" y="232">GridIsoperimetry.lean:439</text>
+
+<text class="t-sub" x="24" y="284">Session 962 · 46 new pure-kernel declarations · 9,079/9,079 build jobs · 0 unverified R4 blockers · 21,541 decls</text>
+</svg>
+
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 540" role="img" aria-label="Mobile diagram: Schwartz spatial parity, L2 log-convexity, and grid boundary posimodularity">
+<!-- LAYOUT viewport=mobile canvas=460x540
+(20,28,420,17,"Schwartz Parity, L² Convexity & Grid SymmDiff")
+(20,48,420,11,"Session 962 · 46 pure-kernel decls · R4 queue 0 unverified")
+(32,90,396,13,"1. Schwartz Spatial Parity & PT Inversion")
+(32,114,396,11,"spaceReflect : Test n →L[ℝ] Test n (rfl eval)")
+(32,136,396,11,"timeReflect_spaceReflect & PT inversion = -x")
+(32,158,396,11,"supportedInPositiveTime_spaceReflect_iff")
+(32,216,396,13,"2. L² Transfer Log-Convexity")
+(32,240,396,11,"Re ⟪f, T² f⟫ = ‖T f‖²")
+(32,262,396,11,"(Re ⟪f, T f⟫)² ≤ ‖f‖² · Re ⟪f, T² f⟫")
+(32,284,396,11,"0 ≤ Re ⟪f, T² f⟫ ≤ Re ⟪f, T f⟫ ≤ ‖f‖²")
+(32,342,396,13,"3. Grid Boundary Posimodularity")
+(32,366,396,11,"∂(A \\ B) + ∂(B \\ A) ≤ ∂A + ∂B")
+(32,388,396,11,"∂(symmDiff A B) ≤ ∂A + ∂B & |∂A - ∂B| ≤ ∂(A△B)")
+(32,410,396,11,"S(A∩B), S(A\\B), S(A△B) ≤ (log q / 2) · (∂A + ∂B)²")
+(20,504,420,11,"9,079/9,079 jobs · 21,541 decls · 100% pure-kernel")
+-->
+<style>
+  .bg { fill: #0d1117; }
+  .card { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 8; }
+  .t-title { fill: #f0f6fc; font-family: system-ui, sans-serif; font-size: 16px; font-weight: 700; }
+  .t-sub { fill: #8b949e; font-family: system-ui, sans-serif; font-size: 11px; }
+  .t-head { fill: #58a6ff; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+  .t-mono { fill: #e6edf3; font-family: ui-monospace, monospace; font-size: 11px; }
+</style>
+<rect class="bg" width="460" height="540" rx="10"/>
+<text class="t-title" x="20" y="28">Schwartz Parity, L² Convexity &amp; Grid SymmDiff</text>
+<text class="t-sub" x="20" y="48">Session 962 · 46 pure-kernel decls · R4 queue 0 unverified</text>
+
+<rect class="card" x="20" y="66" width="420" height="114"/>
+<text class="t-head" x="32" y="90">1. Schwartz Spatial Parity &amp; PT Inversion</text>
+<text class="t-mono" x="32" y="114">spaceReflect : Test n →L[ℝ] Test n (rfl eval)</text>
+<text class="t-mono" x="32" y="136">timeReflect_spaceReflect &amp; PT inversion = -x</text>
+<text class="t-mono" x="32" y="158">supportedInPositiveTime_spaceReflect_iff</text>
+
+<rect class="card" x="20" y="192" width="420" height="114"/>
+<text class="t-head" x="32" y="216">2. L² Transfer Log-Convexity</text>
+<text class="t-mono" x="32" y="240">Re ⟪f, T² f⟫ = ‖T f‖²</text>
+<text class="t-mono" x="32" y="262">(Re ⟪f, T f⟫)² ≤ ‖f‖² · Re ⟪f, T² f⟫</text>
+<text class="t-mono" x="32" y="284">0 ≤ Re ⟪f, T² f⟫ ≤ Re ⟪f, T f⟫ ≤ ‖f‖²</text>
+
+<rect class="card" x="20" y="318" width="420" height="140"/>
+<text class="t-head" x="32" y="342">3. Grid Boundary Posimodularity</text>
+<text class="t-mono" x="32" y="366">∂(A \ B) + ∂(B \ A) ≤ ∂A + ∂B</text>
+<text class="t-mono" x="32" y="388">∂(symmDiff A B) ≤ ∂A + ∂B &amp; |∂A - ∂B| ≤ ∂(A△B)</text>
+<text class="t-mono" x="32" y="410">S(A∩B), S(A\B), S(A△B) ≤ (log q / 2) · (∂A + ∂B)²</text>
+
+<text class="t-sub" x="20" y="504">9,079/9,079 jobs · 21,541 decls · 100% pure-kernel</text>
+</svg>
+
+---
+
 ### Heartbeat 747
 **2026-10-17 01:51 · session 961 · Planar horizontal-lift equivariance, Osterwalder–Schrader reflection intertwining, and grid boundary submodularity**
 

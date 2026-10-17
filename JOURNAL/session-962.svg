@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+  <!-- LAYOUT
+    (20, 26, 540, 12, "SESSION 962 · SCHWARTZ SPATIAL PARITY, L2 LOG-CONVEXITY & GRID POSIMODULARITY")
+    (20, 42, 540, 10, "Pure-kernel spatial parity (SchwartzTestFunctions) + L2 Rayleigh bounds + Grid symmDiff")
+    (32, 72, 235, 10, "1. SCHWARTZ SPATIAL PARITY & PT INVERSION")
+    (32, 90, 235, 9.5, "spaceReflect : Test n →L[ℝ] Test n (rfl eval)")
+    (32, 108, 240, 9, "• timeReflect_spaceReflect (θ ∘ P = P ∘ θ)")
+    (32, 124, 240, 9, "• timeReflectConfig_spaceReflectConfig = -x")
+    (32, 140, 240, 9, "• spaceReflect_blockTranslate & spaceReflect_permute")
+    (32, 156, 240, 9, "• supportedInPositiveTime_spaceReflect_iff")
+    (32, 172, 240, 9, "• supportedInNegativeTime_spaceReflect_iff")
+    (32, 190, 240, 9, "27 pure-kernel declarations · Heartbeat 746 confirmed")
+    (317, 72, 245, 10, "2. L2 TRANSFER CONVEXITY & GRID SYMMDIFF")
+    (317, 90, 245, 9.5, "(Re ⟪f, T f⟫)² ≤ ‖f‖² Re ⟪f, T² f⟫")
+    (317, 108, 245, 9, "• re_inner_transfer_pow_two_self_eq_norm_transfer_sq")
+    (317, 124, 245, 9, "• re_inner_transfer_pow_two_self_le_re_inner_transfer")
+    (317, 140, 245, 9, "• boundary_sdiff_add_boundary_sdiff_le (posimodular)")
+    (317, 156, 245, 9, "• boundary_symmDiff_le (∂(A△B) ≤ ∂A + ∂B)")
+    (317, 172, 245, 9, "• abs_boundary_sub_boundary_le_boundary_symmDiff")
+    (317, 190, 245, 9, "19 new pure-kernel theorems (46 total in s962)")
+    (32, 235, 530, 10, "Build: 9079/9079 jobs (0 errors, 21541 decls) · R4 queue: 0 unverified · Axioms: 131 (2 debt)")
+  -->
+  <rect x="0" y="0" width="600" height="260" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <text x="20" y="26" fill="#e6edf3" font-size="12" font-weight="bold">SESSION 962 · SCHWARTZ SPATIAL PARITY, L2 LOG-CONVEXITY &amp; GRID POSIMODULARITY</text>
+  <text x="20" y="42" fill="#8b949e" font-size="10">Pure-kernel spatial parity (SchwartzTestFunctions) + L2 Rayleigh bounds + Grid symmDiff</text>
+
+  <!-- Left panel: Schwartz Spatial Parity & PT Inversion -->
+  <rect x="20" y="54" width="275" height="150" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="32" y="72" fill="#3fb950" font-size="10" font-weight="bold">1. SCHWARTZ SPATIAL PARITY &amp; PT INVERSION</text>
+  <text x="32" y="90" fill="#e6edf3" font-size="9.5">spaceReflect : Test n →L[ℝ] Test n (rfl eval)</text>
+  <text x="32" y="108" fill="#8b949e" font-size="9">• timeReflect_spaceReflect (θ ∘ P = P ∘ θ)</text>
+  <text x="32" y="124" fill="#8b949e" font-size="9">• timeReflectConfig_spaceReflectConfig = -x</text>
+  <text x="32" y="140" fill="#58a6ff" font-size="9">• spaceReflect_blockTranslate &amp; spaceReflect_permute</text>
+  <text x="32" y="156" fill="#8b949e" font-size="9">• supportedInPositiveTime_spaceReflect_iff</text>
+  <text x="32" y="172" fill="#58a6ff" font-size="9">• supportedInNegativeTime_spaceReflect_iff</text>
+  <text x="32" y="190" fill="#3fb950" font-size="9" font-weight="bold">27 pure-kernel declarations · Heartbeat 746 confirmed</text>
+
+  <!-- Right panel: L2 Transfer Convexity & Grid SymmDiff -->
+  <rect x="305" y="54" width="275" height="150" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+  <text x="317" y="72" fill="#58a6ff" font-size="10" font-weight="bold">2. L2 TRANSFER CONVEXITY &amp; GRID SYMMDIFF</text>
+  <text x="317" y="90" fill="#e6edf3" font-size="9.5">(Re ⟪f, T f⟫)² ≤ ‖f‖² Re ⟪f, T² f⟫</text>
+  <text x="317" y="108" fill="#8b949e" font-size="9">• re_inner_transfer_pow_two_self_eq_norm_transfer_sq</text>
+  <text x="317" y="124" fill="#8b949e" font-size="9">• re_inner_transfer_pow_two_self_le_re_inner_transfer</text>
+  <text x="317" y="140" fill="#d29922" font-size="9" font-weight="bold">• boundary_sdiff_add_boundary_sdiff_le (posimodular)</text>
+  <text x="317" y="156" fill="#8b949e" font-size="9">• boundary_symmDiff_le (∂(A△B) ≤ ∂A + ∂B)</text>
+  <text x="317" y="172" fill="#8b949e" font-size="9">• abs_boundary_sub_boundary_le_boundary_symmDiff</text>
+  <text x="317" y="190" fill="#3fb950" font-size="9" font-weight="bold">19 new pure-kernel theorems (46 total in s962)</text>
+
+  <!-- Bottom summary bar -->
+  <rect x="20" y="214" width="560" height="34" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="32" y="235" fill="#e6edf3" font-size="10">Build: 9079/9079 jobs (0 errors, 21541 decls) · R4 queue: 0 unverified · Axioms: 131 (2 debt)</text>
+</svg>

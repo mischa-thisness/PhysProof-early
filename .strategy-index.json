@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T01:53:45.489197",
+  "generated": "2026-10-17T02:44:42.991865",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40349,6 +40349,46 @@
         "ContinuousPlanarConnection.HorizontalAlong.mul_const",
         "(P.horizontalAlong_onInterval_iff \u03b3 T g).mpr"
       ]
+    },
+    {
+      "description": "**What worked:** Combining `boundary_submodular A (B\u1d9c)` with `boundary_compl (A \u222a B\u1d9c)` and `(A \u222a B\u1d9c)\u1d9c = B \\ A` yielded posimodularity (`boundary (A \\ B) + boundary (B \\ A) \u2264 boundary A + boundary B`) ",
+      "session": 962,
+      "heading": "What worked",
+      "sorry_refs": [
+        "boundary_submodular A (B\u1d9c)",
+        "boundary_compl (A \u222a B\u1d9c)",
+        "(A \u222a B\u1d9c)\u1d9c = B \\ A",
+        "boundary (A \\ B) + boundary (B \\ A) \u2264 boundary A + boundary B",
+        "boundary (symmDiff A B)",
+        "|boundary A - boundary B| \u2264 boundary (symmDiff A B)"
+      ]
+    },
+    {
+      "description": "In `norm_inner_transfer_self_eq_re_inner_transfer_self`, rewriting `inner_transfer_self_eq_norm_sqrtTransfer_sq` first rewrote `\u27eaf, transfer \u03bd h\u03b2 f\u27eb_\u2102` on both sides of `\u2016\u27eaf, T f\u27eb\u2016 = (\u27eaf, T f\u27eb).re`, p",
+      "session": 962,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_inner_transfer_self_eq_re_inner_transfer_self",
+        "inner_transfer_self_eq_norm_sqrtTransfer_sq",
+        "\u27eaf, transfer \u03bd h\u03b2 f\u27eb_\u2102",
+        "\u2016\u27eaf, T f\u27eb\u2016 = (\u27eaf, T f\u27eb).re",
+        "re_inner_transfer_self_eq_norm_sqrtTransfer_sq"
+      ]
+    },
+    {
+      "description": "In `boundary_le_add_boundary_symmDiff`, `rw [\u2190 hid]` (`symmDiff B (symmDiff A B) = A`) rewrote both `A` on the left-hand side and the occurrence of `A` inside `symmDiff A B` on the right-hand side; bi",
+      "session": 962,
+      "heading": "What worked",
+      "sorry_refs": [
+        "boundary_le_add_boundary_symmDiff",
+        "rw [\u2190 hid]",
+        "symmDiff B (symmDiff A B) = A",
+        "A",
+        "A",
+        "symmDiff A B",
+        "have h := boundary_symmDiff_le B (symmDiff A B)",
+        "rwa [hid] at h"
+      ]
     }
   ],
   "successful_strategies": [
@@ -44667,6 +44707,26 @@
       "type": "discovery",
       "context": "HorizontalLiftChoice.live_pair_unsat",
       "description": "Completed s961 R4 re-derivations clearing all 3 unverified blocker records (horizontalLift_exists_unconditional, horizontalLift_unique, haagKastler_is_lcqft_on_minkowski_unconditional): verified choice-dependence and joint unsatisfiability in HorizontalLiftChoice.lean and pure-kernel genuine-derivat"
+    },
+    {
+      "type": "strategy",
+      "context": "session_962",
+      "description": "session 962: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Wightman_massGap_implies_OS_massGap",
+      "description": "Session 962 plan: (1) prove pure-kernel spatial parity reflection spaceReflect on SchwartzTestFunctions.lean and test Heartbeat 746 hypothesis (rfl evaluation + positive-time invariance), (2) prove L2 Wilson transfer power positivity and Rayleigh-quotient Cauchy-Schwarz log-convexity step on WilsonT"
+    },
+    {
+      "type": "discovery",
+      "context": "Wightman_massGap_implies_OS_massGap",
+      "description": "Proved 27 pure-kernel spatial parity (spaceReflect), spacetime PT inversion (-x), translation/permutation intertwining, and positive/negative-time Schwartz half-space invariance declarations in SchwartzTestFunctions.lean (620ee1962), confirming Heartbeat 746's rfl evaluation hypothesis || Flipping a"
+    },
+    {
+      "type": "discovery",
+      "context": "latticeGapSurvivesContinuumLimit_unconditional",
+      "description": "Proved 11 pure-kernel L2 Wilson transfer self-adjointness, two-step norm identity (Re <f, T^2 f> = ||T f||^2), monotone decay (Re <f, T^2 f> <= Re <f, T f> <= ||f||^2), and OS reflection-positivity log-convexity / Rayleigh-quotient Cauchy-Schwarz bound ((Re <f, T f>)^2 <= ||f||^2 Re <f, T^2 f>) in W"
     }
   ],
   "effectiveness": [
@@ -50263,10 +50323,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5529,
+    "journal_insights": 5532,
     "successful_attempts": 332,
     "failed_attempts": 264,
-    "activity_events": 28,
+    "activity_events": 32,
     "effectiveness_scored": 364
   },
   "by_module": {

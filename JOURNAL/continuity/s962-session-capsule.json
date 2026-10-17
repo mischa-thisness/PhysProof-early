@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "s962-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "962",
+  "investigation_id": "schwartz-os-spatial-symmetries-2026-10-17",
+  "investigation_ids": [
+    "schwartz-os-spatial-symmetries-2026-10-17",
+    "wilson-transfer-l2-rayleigh-quotient-2026-10-17",
+    "grid-isoperimetry-symmetric-diff-2026-10-17"
+  ],
+  "title": "Schwartz spatial parity reflection, L2 Wilson transfer Rayleigh-quotient log-convexity, and grid boundary posimodularity",
+  "outcome": "Proved 27 pure-kernel spatial parity reflection (spaceReflect), spacetime PT inversion (-x), translation/permutation intertwining, and positive/negative-time Schwartz half-space invariance declarations in SchwartzTestFunctions.lean (620ee1962, confirming Heartbeat 746's rfl evaluation hypothesis), proved 11 pure-kernel L2 Wilson transfer self-adjointness, two-step norm identity, monotone quadratic-form decay, and OS reflection-positivity two-step log-convexity ((Re <f, T f>)^2 <= ||f||^2 Re <f, T^2 f>) declarations in WilsonTransferL2SquareRoot.lean (35f46775d), proved 8 pure-kernel grid boundary posimodularity, set-difference and symmetric-difference subadditivity, reverse triangle inequality (|boundary A - boundary B| <= boundary (symmDiff A B)), and entanglement entropy bounds in GridIsoperimetry.lean (1272d38e7), verified a full 9,079-job build (21,541 declarations), and rebuilt the Proof Atlas.",
+  "changes": [
+    "Proved spaceReflectSpacetime, spaceReflectSpacetime_coord, spaceReflectSpacetime_involutive, spaceReflectSpacetime_zero, spaceReflectSpacetime_neg, timeReflectSpacetime_spaceReflectSpacetime, spaceReflectSpacetime_timeReflectSpacetime, spaceReflectConfig, spaceReflectConfig_coord, spaceReflectConfig_involutive, spaceReflectLinearEquiv, spaceReflectCLE, spaceReflect, spaceReflect_apply, spaceReflect_involutive, spaceReflectConfig_sub, spaceReflectConfig_blockDisp, spaceReflect_blockTranslate, spaceReflectConfig_blockPermConfig, spaceReflect_permute, timeReflectConfig_spaceReflectConfig, spaceReflectConfig_timeReflectConfig, timeReflect_spaceReflect, SupportedInPositiveTime.spaceReflect, supportedInPositiveTime_spaceReflect_iff, SupportedInNegativeTime.spaceReflect, and supportedInNegativeTime_spaceReflect_iff in PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean.",
+    "Proved sqrtTransfer_adjoint_eq_self, transfer_adjoint_eq_self, inner_sqrtTransfer_left, inner_transfer_left, inner_transfer_pow_two_self_eq_norm_transfer_sq, re_inner_transfer_pow_two_self_eq_norm_transfer_sq, norm_inner_transfer_self_eq_re_inner_transfer_self, re_inner_transfer_self_le_norm_mul_norm_transfer, re_inner_transfer_self_sq_le_norm_sq_mul_re_inner_transfer_pow_two, re_inner_transfer_self_le_norm_sq, and re_inner_transfer_pow_two_self_le_re_inner_transfer_self in PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean.",
+    "Proved boundary_sdiff_add_boundary_sdiff_le, boundary_sdiff_le, boundary_symmDiff_le, boundary_le_add_boundary_symmDiff, abs_boundary_sub_boundary_le_boundary_symmDiff, vonNeumannEntropy_inter_le_half_log_add_boundary_sq, vonNeumannEntropy_sdiff_le_half_log_add_boundary_sq, and vonNeumannEntropy_symmDiff_le_half_log_add_boundary_sq in PhysProof/Targets/GridIsoperimetry.lean."
+  ],
+  "uncertainty": "Full continuous SO(4) Euclidean rotational invariance on SchwartzTestFunctions.lean and infinite-volume / continuum limits of the L2 Wilson transfer operator remain open.",
+  "next_decision": "Extend SchwartzTestFunctions.lean with spatial coordinate permutations and reflection-positivity bilinear pairings on positiveTimeSubmodule, and review/integrate the six active Claude Fable Constructive QFT and Minlos worker branches once submitted.",
+  "evidence": [
+    {
+      "label": "Schwartz spatial symmetries validation receipt",
+      "path": "META/schwartz-os-spatial-symmetries-2026-10-17/validation.json"
+    },
+    {
+      "label": "Wilson L2 Rayleigh-quotient validation receipt",
+      "path": "META/wilson-transfer-l2-rayleigh-quotient-2026-10-17/validation.json"
+    },
+    {
+      "label": "Grid symmetric-difference validation receipt",
+      "path": "META/grid-isoperimetry-symmetric-diff-2026-10-17/validation.json"
+    },
+    {
+      "label": "Session 962 journal",
+      "path": "JOURNAL/session-962.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T08:36:00.000000Z"
+}
