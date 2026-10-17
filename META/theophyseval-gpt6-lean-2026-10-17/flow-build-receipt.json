@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-10-17T17:11:05.416750+00:00",
+  "investigation_id": "theophyseval-gpt6-lean-2026-10-17",
+  "author": {
+    "model": "GPT-6-Astra",
+    "harness": "Codex",
+    "role": "Lean proof worker",
+    "identity_evidence": "Parent task current-turn model context confirms GPT-6-Astra; inherited model."
+  },
+  "base_commit": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "verified_source_commit": "1c36d531d216d4552493e689cad840f7de4e08fc",
+  "branch": "codex/theophyseval-gpt6-lean-2026-10-17",
+  "owned_scopes": [
+    "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+    "META/theophyseval-gpt6-lean-2026-10-17"
+  ],
+  "source": {
+    "path": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+    "sha256": "1608563417b0590f4e995f3034722b62c130819a6f37398c32211f2f7fdb8604",
+    "git_blob": "1c5ff7f072b4bcef0d5c99f8d317ea28e33ca49a",
+    "unchanged_from_verified_source_commit": true
+  },
+  "public_paper": {
+    "url": "https://arxiv.org/pdf/2610.16733",
+    "sha256": "720423de39bcab14b31fc3a746ba0215c6ae6feaf9dda8708584560ad55995cb",
+    "sections_used": [
+      "Appendix A.3.a",
+      "Appendix A.11.a"
+    ],
+    "access": "Public problem statements only; no official answers or graders read."
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "build": {
+    "command": "PHYSPROOF_AGENT=\"Codex GPT-6-Astra Lean worker\" PHYSPROOF_INVESTIGATION_ID=theophyseval-gpt6-lean-2026-10-17 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Validation.TheoPhysEvalGPT6Test",
+    "exit_code": 0,
+    "jobs": 3290,
+    "fresh_guarded_elaboration_log": "META/theophyseval-gpt6-lean-2026-10-17/flow-guard-build.log",
+    "committed_source_incremental_check_log": "META/theophyseval-gpt6-lean-2026-10-17/flow-committed-source-build.log",
+    "cache": "Private writable copy-on-write .lake from canonical cache; root is not a symlink. Lake post-commit Replayed is cached diagnostic replay, not an independent kernel replay."
+  },
+  "proof_closure": {
+    "theorem_count": 38,
+    "assert_no_sorry": 38,
+    "assert_pure_kernel": 38,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "new_sorry": 0,
+    "new_axiom": 0,
+    "native_decide": 0
+  },
+  "principal_results": {
+    "A3a": "Finite-particle B1 component dynamics plus nonzero norm on [0,2], alpha(0)=3/4 and alpha derivative at 0=1/4 imply alpha(2)=7/19. Coupled-ODE uniqueness proved.",
+    "A11a": "Declared discrete curvature domain excludes numeric k=3,ktilde=2. Under real-coefficient scalar equations the large quadratic root gives positive squared radii; the other root gives negative ellSq.",
+    "A3a_flow": "Explicit unit-mass one-particle global flow with gamma=11/2 satisfies norm22, all three actual B1 component equations, alpha(0)=3/4 and alpha derivative at0=1/4. Its actual thermostat equals analyticAlpha, and the original full particle theorem is applied to obtain7/19."
+  },
+  "limits": [
+    "No official held-out benchmark score.",
+    "No independent lean4checker replay or clean dependency rebuild.",
+    "No root import or canonical-registry changes: integration owner must add import and run combined full build.",
+    "A11a equations are an explicit algebraic model, not a derivation from an Einstein-matter action.",
+    "One explicit global B1 flow is constructed. No general physical-flow existence theorem, arbitrary-force dynamics, or empirical model validity is claimed."
+  ],
+  "log_sha256": {
+    "flow-attempt-1.log": "f89f710d4c9afa0bbfe84271d0ba96958642fe7d8e78bb9e000747dd301189f9",
+    "flow-attempt-2.log": "a9de75f3aa5dd0b6c1068ed669f6b6958a6631a890f86c87eb2e65fb8cdb82c5",
+    "flow-guard-build.log": "6ff019988626a24ef1429a9cdc3ce829b2b39c0bd17acf9f821b2e5ccf33228c",
+    "flow-committed-source-build.log": "a2fa78012b8e1c5071d255bb810f674cb6f9977fd2c9786dbe03772ed4dd5353"
+  },
+  "prior_receipt": "META/theophyseval-gpt6-lean-2026-10-17/build-receipt.json",
+  "original_statement_preservation": {
+    "source_commit": "364407774e2064677abe243ed54a2f669faf33ff",
+    "original_theorem_count": 30,
+    "all_original_statement_text_identical": true
+  }
+}
