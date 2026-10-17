@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "94_trial_1516_artifact_seal_counts",
+    "50_public_ids_100_stage_mapping",
+    "47_task_vs_50_stage_denominators",
+    "102_grader_inventory",
+    "98_automatic_stage_rules_plus_2_manual_stages",
+    "417_synthetic_cases",
+    "original_collector_status_preserved",
+    "manual_zero_sentinel_disambiguated",
+    "private_content_scan",
+    "reject_missing_public_id",
+    "reject_inflated_stage_total",
+    "reject_clean_score_promotion",
+    "reject_manual_status_erasure",
+    "reject_changed_raw_scalar",
+    "reject_partial_synthetic_pass",
+    "reject_private_path",
+    "reject_answer_body_field"
+  ],
+  "checks_passed": 17,
+  "ok": true,
+  "report_sha256": "6f5728aeaa3a5a9448c13865588752dbfd89da65cc7b991a02c00bc10ed339a3",
+  "scope": "Portable report consistency and privacy, not rerunning private grading or independently proving reference answers.",
+  "verifier_sha256": "8e16d1047f2b408f8a17fc9462b6b8f8db63aa069ed22bf18923fa740dee3f89"
+}
