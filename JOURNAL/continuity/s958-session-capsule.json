@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "s958-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "958",
+  "investigation_id": "even-torus-transfer-sqrt-decay-2026-10-16",
+  "investigation_ids": [
+    "even-torus-transfer-sqrt-decay-2026-10-16",
+    "wilson-block-operator-2026-10-16",
+    "wilson-block-dynamics-2026-10-16",
+    "wilson-transfer-l2-2026-10-16",
+    "wilson-transfer-l2-square-root-2026-10-16",
+    "concurrent-loop-review-2026-10-16"
+  ],
+  "title": "Even-torus transfer square-root feature sums, C*-algebraic L2 transfer square roots, block-resampling dynamics, and Borel-PVM Laplace semigroup decay",
+  "outcome": "Proved the countable square-root feature decomposition doubledWeightEven_scalarPairing_eq_tsum_sq on general d-dimensional even tori TorusPlaq d (2*m) (WilsonTransferSquareRoot.lean) and the self-adjoint Borel-PVM Laplace semigroup/square-root factorization laplaceOp_eq_comp_sqrt with discrete n-step decay (SpectralCorrelationDecay.lean), integrated 4 reviewed Codex L2 block-operator and transfer square-root modules (WilsonBlockOperator, WilsonBlockDynamics, WilsonTransferL2, WilsonTransferL2SquareRoot) plus the concurrent runtime review handoff, completed the 5/6 LatticeLimit.lean blocker re-derivation, and verified a full 9,076-job pure-kernel build.",
+  "changes": [
+    "Added Part 4 to PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean proving hasSum_evenTorusTransferFeatureCoeff_sq and doubledWeightEven_scalarPairing_eq_tsum_sq on TorusPlaq d (2*m) for arbitrary d, m >= 1, N, and beta >= 0.",
+    "Added laplaceOp_zero, laplaceOp_add, laplaceOp_isSelfAdjoint, laplaceOp_eq_comp_sqrt, laplaceOp_pow_nat, norm_sub_zeroEnergy_pow_nat_le, and norm_sub_vacuum_pow_nat_le to PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean.",
+    "Integrated 4 reviewed Codex Constructive QFT modules (WilsonBlockOperator.lean, WilsonBlockDynamics.lean, WilsonTransferL2.lean, WilsonTransferL2SquareRoot.lean) and added root imports in PhysProof.lean and module reviews in dashboard/src/data/glossary-coverage.json.",
+    "Completed blocker re-derivation 5/6 on latticeGapSurvivesContinuumLimit_unconditional (LatticeLimit.lean:198), recorded process experiments pexp-913-01/02 and pexp-920-01, and resolved s955-runtime-acceptance via META/concurrent-loop-2026-10-16/handoff.json."
+  ],
+  "uncertainty": "Finite-volume transfer-kernel square-root expansions, C*-algebraic L2 transfer square roots, and abstract Borel-PVM Laplace semigroup decay are proved in pure kernel, but a uniform lower bound on the finite-volume spectral gap Delta(beta, a) >= m_phys > 0 along the weak-coupling scaling trajectory beta -> infinity remains open.",
+  "next_decision": "Connect the L2 block-operator Dirichlet energy identity (WilsonBlockDynamics.energy_eq_sum_residual) and slice transfer square root (WilsonTransferL2SquareRoot.sqrtTransfer) with the Dobrushin-Poincare covariance comparison (WilsonCovarianceComparison.lean).",
+  "evidence": [
+    {
+      "label": "Session 958 even-torus transfer square-root validation receipt",
+      "path": "META/even-torus-transfer-sqrt-decay-2026-10-16/validation.json"
+    },
+    {
+      "label": "Even-torus transfer square-root module",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean"
+    },
+    {
+      "label": "Borel-PVM Laplace semigroup and correlation decay module",
+      "path": "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean"
+    },
+    {
+      "label": "L2 Wilson transfer positive square-root module",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean"
+    },
+    {
+      "label": "Concurrent loop runtime review handoff",
+      "path": "META/concurrent-loop-2026-10-16/handoff.json"
+    },
+    {
+      "label": "Session 958 journal",
+      "path": "JOURNAL/session-958.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T04:48:30.000000Z"
+}

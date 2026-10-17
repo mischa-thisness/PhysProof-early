@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T03:41:23.028454+00:00",
+  "generated": "2026-10-17T04:57:07.508752+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -2414,7 +2414,7 @@
     {
       "name": "integral_exp_term_eq_sum_mul_expFeatureCoeff",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean",
-      "line": 151,
+      "line": 160,
       "unused": [
         "ht"
       ],
@@ -2880,6 +2880,18 @@
       "proof_preview": "by   set N : \u211d := \u2016(1 : \ud835\udd38)\u2016 with hN   set E : \u211d := N * Real.exp m with hEdef   have hNnn : 0 \u2264 N := by rw [hN]; exact norm_nonneg _   have hEnn : 0 \u2264 E := by po"
     },
     {
+      "name": "norm_sub_vacuum_pow_nat_le",
+      "file": "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean",
+      "line": 357,
+      "unused": [
+        "h\u03a9norm"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   simpa only [centered, h\u03a9, inner_smul_right, mul_comm (inner \u2102 \u03a9 v)] using     norm_sub_zeroEnergy_pow_nat_le E h\u0394 ha hneg hgap n u v"
+    },
+    {
       "name": "norm_unbOpB_id\u2102_sub_smul_le_of_band",
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
       "line": 1681,
@@ -3190,6 +3202,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   intro q hq   cases q with   | code q v =>     change q\u2208A at hq     have hs := hsub q hq     cases q with     | push k f q => exact hs (by simp [TM2.stmts\u2081,"
+    },
+    {
+      "name": "proper_block_not_strict_contraction",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockOperator.lean",
+      "line": 314,
+      "unused": [
+        "hr"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "2) (torusPlaquettes 4 4) \u03b2,       (\u222b U, f U \u2202wilsonGibbs (torusPlaquettes 4 4) \u03b2) = 0 \u2192       \u2016blockOperator (torusPlaquettes 4 4) retainedBlock \u03b2 f\u2016 \u2264 r * \u2016f\u2016 "
     },
     {
       "name": "put",
@@ -4069,10 +4093,10 @@
     }
   ],
   "stats": {
-    "total_findings": 330,
+    "total_findings": 332,
     "findings_with_3plus": 17,
     "high_confidence": 14,
-    "low_confidence": 316,
+    "low_confidence": 318,
     "high_confidence_3plus": 3
   }
 }

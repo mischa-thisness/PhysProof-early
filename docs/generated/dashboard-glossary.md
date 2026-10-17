@@ -163,7 +163,7 @@ Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison 
 <p>Source: <code>docs/SESSION-CONTINUITY.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## session regime {#regime}
 
@@ -3543,7 +3543,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The full entry correctly 
 <p>Under the coordination contract, the named integrator owns this global workflow. A worker supplies scoped changes and evidence from its own worktree rather than invoking supersession independently.</p>
 <p>Like an opening inspection, it records the checks that ran; a completed checklist does not guarantee every mathematical statement or physical interpretation is correct.</p>
 
-Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. The changed Makefile only adds telemetry regressions to test recipes. The supersession definition, integrator ownership and checklist limits remain accurate; its supporting recipe is byte-identical. Source review only; runtime repair and publication are separate evidence.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## TestablePrediction {#testable-prediction}
 
@@ -3651,7 +3651,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The script reads expected
 <p>Source: <code>DIRECTIVES.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## directives {#directives}
 
@@ -3734,7 +3734,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Narrowed absence findings
 <p>It is a plan to be revised as evidence changes, not proof that a selected statement is true or a license to reserve a session independently of the integrator.</p>
 <p>Like naming a destination before setting out, it helps explain a change of route without treating the original route as guaranteed.</p>
 
-Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Passing the resolved session to both budget-capsule calls corrects telemetry identity without changing objective ranking, regime handling, fallbacks or blocker presentation. The current entry accurately treats the objective as revisable planning, not a proof or authority to allocate a session. Source review only; runtime repair and publication are separate evidence.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## priority ranking {#priority-ranking}
 
@@ -3811,7 +3811,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed a universal accou
 <p>Its SHAPED or RELEASE_READY verdict means those configured checks passed on those inputs. It does not certify every theorem, replace a build and semantic review, or authorize a worker to publish.</p>
 <p>It is one reviewed checklist in a release process, not a universal certificate of correctness.</p>
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## honesty self-test {#honesty-self-test}
 
@@ -3839,7 +3839,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Concrete mutants and admi
 <p>The named integrator assigns sessions and owns global lifecycle, integration and publication. An unassigned investigation keeps local evidence rather than borrowing the canonical session number. Claims coordinate cooperating checkouts; they are not a universal writer fence.</p>
 <p>Separate workbenches prevent accidental overlap, while a shared assembly plan is still needed to combine the parts.</p>
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## worktree isolation {#worktree-isolation}
 
@@ -3847,7 +3847,7 @@ Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, s
 <p>Use a separate writable build cache and coordinate shared interfaces. Worktrees still share resources such as Git administration and external services; they do not grant independent authority over integration or publication.</p>
 <p>A separate desk protects local papers, but does not create a separate building or an independent release process.</p>
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## sorry2lemma / disprove {#sorry2lemma}
 
@@ -6034,7 +6034,7 @@ Source reviewed 2026-10-11 at revision 87d6d9e4a339 · Direct inspection of the 
 <!--P:coordination-integrator--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">An editor can assemble independently reviewed chapters into one edition. Accepting a chapter does not certify that the printed edition is correct; assembly and final verification still matter.</p></div></details><!--/P-->
 <p>Sources: <code>docs/COORDINATION.md</code> and <code>scripts/coordination.py</code>.</p>
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## Path claim {#path-claim}
 
@@ -6043,7 +6043,7 @@ Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, s
 <!--P:path-claim--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">A sign-out ledger identifies who is working on a shared drawing. An overdue entry prompts contact with the owner; it does not mean the drawing may be discarded.</p></div></details><!--/P-->
 <p>Sources: <code>docs/COORDINATION.md</code> and <code>scripts/coordination.py</code>.</p>
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## Verified worktree handoff {#verified-handoff}
 
@@ -6052,7 +6052,7 @@ Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, s
 <!--P:verified-handoff--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Passing a labeled laboratory notebook preserves which experiment and unfinished step the next researcher receives. The transfer itself neither repeats the experiment nor confirms the result.</p></div></details><!--/P-->
 <p>Sources: <code>docs/COORDINATION.md</code> and <code>scripts/coordination.py</code>.</p>
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## Plain-language gloss (PLG) {#plain-language-gloss}
 

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T03:41:16.760833+00:00",
+  "generated": "2026-10-17T04:57:01.510415+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -506,8 +506,10 @@
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockDynamics",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockKernel",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockL2",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockOperator",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockTower",
     "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
@@ -547,6 +549,8 @@
     "PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusReflection",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry",
+    "PhysProof.Physics.QFT.Constructive.WilsonTransferL2",
+    "PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
     "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
     "PhysProof.Physics.QFT.FreeField.FockSpace",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
@@ -4735,12 +4739,20 @@
       "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockDynamics",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockOperator"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockKernel",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockL2"
     },
     {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockL2",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockOperator",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockL2"
     },
     {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling",
@@ -5095,12 +5107,28 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel"
     },
     {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection"
     },
     {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
@@ -7576,12 +7604,12 @@
     }
   ],
   "stats": {
-    "node_count": 754,
-    "edge_count": 1704,
-    "external_count": 441,
-    "total_bytes": 22069899,
-    "avg_bytes_per_module": 29270.4,
-    "root_count": 130,
+    "node_count": 758,
+    "edge_count": 1710,
+    "external_count": 443,
+    "total_bytes": 22153431,
+    "avg_bytes_per_module": 29226.2,
+    "root_count": 131,
     "leaf_count": 59,
     "max_fan_in": 253,
     "max_fan_out": 88,
@@ -7598,7 +7626,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 182,
+      "Physics": 186,
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
@@ -7643,15 +7671,15 @@
         15
       ],
       [
+        "Mathlib.Analysis.InnerProductSpace.StarOrder",
+        12
+      ],
+      [
         "Mathlib.MeasureTheory.Integral.Bochner.Basic",
         11
       ],
       [
         "Mathlib.Analysis.InnerProductSpace.PiL2",
-        11
-      ],
-      [
-        "Mathlib.Analysis.InnerProductSpace.StarOrder",
         11
       ],
       [
@@ -7667,15 +7695,15 @@
         10
       ],
       [
-        "Mathlib.Analysis.Convolution",
-        9
-      ],
-      [
         "Mathlib.MeasureTheory.Function.L2Space",
-        9
+        10
       ],
       [
         "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        10
+      ],
+      [
+        "Mathlib.Analysis.Convolution",
         9
       ],
       [
@@ -8030,11 +8058,12 @@
     "PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay",
     "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockDynamics",
     "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower",
     "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionBounds",
     "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
-    "PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample",
+    "PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
     "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",

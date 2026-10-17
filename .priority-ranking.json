@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-16T21:39:20.724924",
+  "generated": "2026-10-16T22:54:44.636296",
   "total_scored": 8,
   "frontier_count": 0,
   "targets": [
@@ -84,26 +84,6 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "latticeGapSurvivesContinuumLimit_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 198,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 40,
-      "components": {
-        "base": 50,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
       "name": "uv_stability",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "line": 403,
@@ -129,9 +109,29 @@
       "line": 574,
       "kind": "theorem",
       "difficulty": "very-hard",
-      "score": 8,
+      "score": 11,
       "components": {
-        "base": 18,
+        "base": 21,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
+      "name": "latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "line": 198,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 4,
+      "components": {
+        "base": 14,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -149,19 +149,19 @@
       "line": 60,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 4,
+      "score": -6,
       "components": {
         "base": 4,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
-        "triage_adjustment": 0,
+        "triage_adjustment": -10,
         "cascade_estimate": 0
       },
       "is_frontier": false,
       "cascade_count": 0,
       "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
+      "triage_verdict": "FATIGUED"
     }
   ]
 }

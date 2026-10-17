@@ -1,9 +1,8 @@
 {
-  "generated": "2026-10-16T21:39:19.618339",
+  "generated": "2026-10-16T22:54:42.982146",
   "total_triaged": 8,
   "verdicts": {
-    "FATIGUED": 7,
-    "UNKNOWN": 1
+    "FATIGUED": 8
   },
   "results": [
     {
@@ -104,7 +103,7 @@
       "line": 198,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 29,
+      "attempts": 30,
       "verdict": "FATIGUED",
       "findings": [
         {
@@ -142,9 +141,15 @@
       "line": 60,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 12,
-      "verdict": "UNKNOWN",
-      "findings": [],
+      "attempts": 13,
+      "verdict": "FATIGUED",
+      "findings": [
+        {
+          "check": "fatigue",
+          "verdict": "FATIGUED",
+          "reason": "3 failed attempts. Reasons: TRIED: statement audit, literature status, three probes, and a uniform boundary-squared law (GridIsoperimetry.lean, 4660db7a2) on top of the s932-s933 grid entropy, product-ground and local-action infrastructure. ERRORED: no step from the full-system gap to a linear entropy bound exists in the repo or in refereed literature; the target is the frustrated, global-gap 2D area-law conjecture (Anshu-Arad-Gosset arXiv:2103.02492 Discussion lists it as open; their strongest 2D result needs frustration-freeness plus a local gap and is only near-linear). WOULD UNBLOCK: a verified proof. The unrefereed OpenAI family-265 preprint (openai/math adc7f124, public 2026-10-06) claims one; LionSR/TNLean is formalising it (#8735, 12 of 24 subtasks on 2026-10-11). Porting that formalisation once complete is the concrete route. NEXT SESSION: check TNLean #8735 status; meanwhile do not swing tactically at this target.; Session 957 statement verification (per s937 POSTMORTEM): 2D frustrated global-gap area-law conjecture (Anshu-Arad-Gosset arXiv:2103.02492) remains an open problem awaiting LionSR/TNLean #8735 approximate ground-state polynomial infrastructure; marking fail #2 toward fatigued/open-problem classification; Session 958 triage resolution (per s958 briefing & s937-area-law-port-route): UniformAreaLaw (GridAreaLaw.lean:60) quantifies over all frustrated 2D square-grid Hamiltonians with FullSystemGap Delta > 0; remains an open research problem in refereed literature (Anshu-Arad-Gosset STOC 2022, arXiv:2103.02492) and unclosed in upstream openai/math adc7f124 / LionSR/TNLean #8735. Recording 3rd fail verdict so triage-statements.py resolves UNKNOWN -> FATIGUED."
+        }
+      ],
       "good_patterns": [],
       "blocks_count": 0
     }

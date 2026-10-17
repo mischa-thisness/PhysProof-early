@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-16T21:39:17.763870",
+  "generated": "2026-10-16T22:54:40.745727",
   "stats": {
     "total": 9,
     "open": 8,
@@ -29103,9 +29103,9 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "attempts": 29,
-      "last_attempt": "2026-10-06T19:12:08.019532",
-      "last_attempt_notes": "[fail] verification:s920-statement-reverify (kernel probes + 2 skeptics): STATEMENT: PROVABLE_AS_STATED_DEGENERATE, live <-> (exists x : R, 0 < x) <-> True; the existing statement-bug tag and refused-escape entry are accurate. Landing the degenerate proof only as inhabitation_only, if the owner wants parity with yang_mills_continuum_limit_unconditional. Evidence: META/s920-wall-reverify/latticeGapSurvivesContinuumLimit_unconditional/.",
+      "attempts": 30,
+      "last_attempt": "2026-10-16T22:12:34.612747",
+      "last_attempt_notes": "[partial] verification:rederivation: Re-derived blocker (unit 5/6, LatticeLimit.lean:198 & LatticeLimitStatementAudit.lean): Rung-1 constant-witness escape (targetConclusion_iff_exists_pos) remains refused, and fixed-beta transfer eigenvalues give C/a (s904 lgscl_probe6). RECORD REFINEMENT after s954-s957: the finite-volume 4D/even-torus positive-semidefinite OS transfer kernel (WilsonOSTransferKernel.lean), square-root factorization (WilsonTransferSquareRoot.lean), and spectral correlation decay (SpectralCorrelationDecay.lean) are now proved in pure kernel without transferMatrix_spectral_square_root_exists; the remaining honest rung-3 blocker is specifically the spacing-dependent asymptotic-freedom trajectory beta(a) (Balaban UV stability, charter Layer 14) and uniform infinite-volume spectral gap control Delta_lat(beta(a))/a >= m_phys > 0.",
       "tags": [
         "honest-unconditional",
         "statement-bug",
@@ -29323,6 +29323,13 @@
           "result": "fail",
           "reason": "STATEMENT: PROVABLE_AS_STATED_DEGENERATE, live <-> (exists x : R, 0 < x) <-> True; the existing statement-bug tag and refused-escape entry are accurate. Landing the degenerate proof only as inhabitation_only, if the owner wants parity with yang_mills_continuum_limit_unconditional. Evidence: META/s920-wall-reverify/latticeGapSurvivesContinuumLimit_unconditional/.",
           "timestamp": "2026-10-06T19:12:08.019532"
+        },
+        {
+          "session": 958,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "Re-derived blocker (unit 5/6, LatticeLimit.lean:198 & LatticeLimitStatementAudit.lean): Rung-1 constant-witness escape (targetConclusion_iff_exists_pos) remains refused, and fixed-beta transfer eigenvalues give C/a (s904 lgscl_probe6). RECORD REFINEMENT after s954-s957: the finite-volume 4D/even-torus positive-semidefinite OS transfer kernel (WilsonOSTransferKernel.lean), square-root factorization (WilsonTransferSquareRoot.lean), and spectral correlation decay (SpectralCorrelationDecay.lean) are now proved in pure kernel without transferMatrix_spectral_square_root_exists; the remaining honest rung-3 blocker is specifically the spacing-dependent asymptotic-freedom trajectory beta(a) (Balaban UV stability, charter Layer 14) and uniform infinite-volume spectral gap control Delta_lat(beta(a))/a >= m_phys > 0.",
+          "timestamp": "2026-10-16T22:12:34.612747"
         }
       ],
       "proof_kind": "open"
@@ -35290,9 +35297,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 12,
-      "last_attempt": "2026-10-16T21:29:55.227803",
-      "last_attempt_notes": "[fail] triage:calibration-open-problem: Session 957 statement verification (per s937 POSTMORTEM): 2D frustrated global-gap area-law conjecture (Anshu-Arad-Gosset arXiv:2103.02492) remains an open problem awaiting LionSR/TNLean #8735 approximate ground-state polynomial infrastructure; marking fail #2 toward fatigued/open-problem classification",
+      "attempts": 13,
+      "last_attempt": "2026-10-16T22:14:29.415787",
+      "last_attempt_notes": "[fail] verification:triage-open-problem-status: Session 958 triage resolution (per s958 briefing & s937-area-law-port-route): UniformAreaLaw (GridAreaLaw.lean:60) quantifies over all frustrated 2D square-grid Hamiltonians with FullSystemGap Delta > 0; remains an open research problem in refereed literature (Anshu-Arad-Gosset STOC 2022, arXiv:2103.02492) and unclosed in upstream openai/math adc7f124 / LionSR/TNLean #8735. Recording 3rd fail verdict so triage-statements.py resolves UNKNOWN -> FATIGUED.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -35389,6 +35396,13 @@
           "result": "fail",
           "reason": "Session 957 statement verification (per s937 POSTMORTEM): 2D frustrated global-gap area-law conjecture (Anshu-Arad-Gosset arXiv:2103.02492) remains an open problem awaiting LionSR/TNLean #8735 approximate ground-state polynomial infrastructure; marking fail #2 toward fatigued/open-problem classification",
           "timestamp": "2026-10-16T21:29:55.227803"
+        },
+        {
+          "session": 958,
+          "strategy": "verification:triage-open-problem-status",
+          "result": "fail",
+          "reason": "Session 958 triage resolution (per s958 briefing & s937-area-law-port-route): UniformAreaLaw (GridAreaLaw.lean:60) quantifies over all frustrated 2D square-grid Hamiltonians with FullSystemGap Delta > 0; remains an open research problem in refereed literature (Anshu-Arad-Gosset STOC 2022, arXiv:2103.02492) and unclosed in upstream openai/math adc7f124 / LionSR/TNLean #8735. Recording 3rd fail verdict so triage-statements.py resolves UNKNOWN -> FATIGUED.",
+          "timestamp": "2026-10-16T22:14:29.415787"
         }
       ],
       "proof_kind": "open"

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Even-torus transfer square-root feature sum, C*-algebraic L2 transfer square root, block-resampling dynamics, and Borel-PVM Laplace semigroup decay">
+<!-- LAYOUT viewport=desktop canvas=900x300
+(24,28,580,19,"Transfer Square-Roots, L² Block Dynamics & Laplace Semigroup")
+(736,26,120,12,"KERNEL CHECKED")
+(24,48,740,11,"General even-torus Σ_κ c_κ(F)² feature expansion, C*-algebraic L² sqrtTransfer, block operators, and Borel-PVM T(τ/2)²")
+(36,86,380,14,"Stage A · Even-Torus Feature Sum & L² Square Root")
+(36,112,380,12,"TorusPlaq d (2*m): c_κ(F) = ∫ F(U_-) ψ_κ(U_-) dμ_half")
+(36,136,380,12,"⟨θF, F⟩ = Σ'_κ (c_κ(F))² ≥ 0 (WilsonTransferSquareRoot:737)")
+(36,162,380,12,"transfer ν hβ = (sqrtTransfer ν hβ)† * sqrtTransfer ν hβ")
+(36,186,380,12,"sqrtTransfer_unique + blockOperator energy_eq_zero_iff")
+(36,214,380,10,"Concrete d=4, L=6 SU(2) witness + 4 L² operator modules")
+(484,86,380,14,"Stage B · Self-Adjoint Borel-PVM Laplace Semigroup")
+(484,112,380,12,"laplaceOp E (a+b) = laplaceOp E a ∘L laplaceOp E b")
+(484,136,380,12,"laplaceOp E τ = laplaceOp E (τ/2) ∘L laplaceOp E (τ/2)")
+(484,162,380,12,"‖(T(a)^n - P_{0})ψ‖ ≤ exp(-n·a·Δ) ‖ψ‖ (n ∈ ℕ)")
+(484,186,380,12,"‖(T(a)^n - |Ω⟩⟨Ω|)ψ‖ ≤ exp(-n·a·Δ) ‖ψ‖")
+(484,214,380,10,"SpectralCorrelationDecay.lean:309 · TwoLevel witness")
+(24,268,850,13,"Why square-root factorization matters: reflection positivity becomes an explicit Hilbert-space norm ‖T^{1/2}ψ‖² and semigroup decay.")
+(24,290,560,10,"Session 958 · WilsonTransferSquareRoot.lean:737 ↗")
+-->
+<rect width="900" height="300" rx="12" fill="#0f172a"/>
+<text x="24" y="28" fill="#f8fafc" font-size="19" font-family="Georgia,serif">Transfer Square-Roots, L² Block Dynamics &amp; Laplace Semigroup</text>
+<rect x="724" y="10" width="152" height="24" rx="12" fill="#14532d"/>
+<text x="736" y="26" fill="#bbf7d0" font-size="12" font-family="sans-serif">KERNEL CHECKED</text>
+<text x="24" y="48" fill="#94a3b8" font-size="11" font-family="sans-serif">General even-torus Σ_κ c_κ(F)² feature expansion, C*-algebraic L² sqrtTransfer, block operators, and Borel-PVM T(τ/2)²</text>
+
+<rect x="20" y="62" width="414" height="172" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<circle cx="450" cy="148" r="10" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+<path d="M 436 148 L 464 148" stroke="#93c5fd" stroke-width="2"/>
+<polygon points="464,148 458,144 458,152" fill="#93c5fd"/>
+<rect x="468" y="62" width="412" height="172" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+
+<g font-family="sans-serif">
+  <text x="36" y="86" fill="#e2e8f0" font-size="14" font-weight="bold">Stage A · Even-Torus Feature Sum &amp; L² Square Root</text>
+  <text x="36" y="112" fill="#cbd5e1" font-size="12">TorusPlaq d (2*m): c_κ(F) = ∫ F(U_-) ψ_κ(U_-) dμ_half</text>
+  <text x="36" y="136" fill="#86efac" font-size="12">⟨θF, F⟩ = Σ'_κ (c_κ(F))² ≥ 0 (WilsonTransferSquareRoot:737)</text>
+  <text x="36" y="162" fill="#38bdf8" font-size="12">transfer ν hβ = (sqrtTransfer ν hβ)† * sqrtTransfer ν hβ</text>
+  <text x="36" y="186" fill="#fde047" font-size="12">sqrtTransfer_unique + blockOperator energy_eq_zero_iff</text>
+  <text x="36" y="214" fill="#94a3b8" font-size="10">Concrete d=4, L=6 SU(2) witness + 4 L² operator modules</text>
+
+  <text x="484" y="86" fill="#e2e8f0" font-size="14" font-weight="bold">Stage B · Self-Adjoint Borel-PVM Laplace Semigroup</text>
+  <text x="484" y="112" fill="#7dd3fc" font-size="12">laplaceOp E (a+b) = laplaceOp E a ∘L laplaceOp E b</text>
+  <text x="484" y="136" fill="#f9a8d4" font-size="12">laplaceOp E τ = laplaceOp E (τ/2) ∘L laplaceOp E (τ/2)</text>
+  <text x="484" y="162" fill="#fde047" font-size="12">‖(T(a)^n - P_{0})ψ‖ ≤ exp(-n·a·Δ) ‖ψ‖ (n ∈ ℕ)</text>
+  <text x="484" y="186" fill="#86efac" font-size="12">‖(T(a)^n - |Ω⟩⟨Ω|)ψ‖ ≤ exp(-n·a·Δ) ‖ψ‖</text>
+  <text x="484" y="214" fill="#94a3b8" font-size="10">SpectralCorrelationDecay.lean:309 · TwoLevel witness</text>
+
+  <line x1="24" y1="248" x2="876" y2="248" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="268" fill="#e2e8f0" font-size="13">Why square-root factorization matters: reflection positivity becomes an explicit Hilbert-space norm ‖T^{1/2}ψ‖² and semigroup decay.</text>
+  <text x="24" y="290" fill="#8fb4ff" font-size="10" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean" data-lean-line="737" style="cursor:pointer" text-decoration="underline">Session 958 · WilsonTransferSquareRoot.lean:737 ↗</text>
+</g>
+</svg>

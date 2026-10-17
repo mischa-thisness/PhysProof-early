@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T03:33:15.785690+00:00",
+  "generated": "2026-10-17T04:42:04.754872+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -804,7 +804,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 85,
+          "producer_count": 92,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -893,7 +893,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 85,
+          "producer_count": 92,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -952,7 +952,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 85,
+          "producer_count": 92,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -1403,7 +1403,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 85,
+          "producer_count": 92,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -1482,7 +1482,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 85,
+          "producer_count": 92,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -2111,7 +2111,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 85,
+          "producer_count": 92,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3353,7 +3353,7 @@
           "bracket": "(",
           "binder": "hsa : H_crystal.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 85,
+          "producer_count": 92,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3510,7 +3510,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 85,
+          "producer_count": 92,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3589,7 +3589,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 85,
+          "producer_count": 92,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3658,7 +3658,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 85,
+          "producer_count": 92,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3727,7 +3727,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 85,
+          "producer_count": 92,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -4286,13 +4286,13 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 290,
-    "total_occurrences": 10537,
+    "distinct_symbols": 291,
+    "total_occurrences": 10646,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        860
+        865
       ],
       [
         "List",
@@ -4300,7 +4300,7 @@
       ],
       [
         "Finset",
-        619
+        708
       ],
       [
         "Set",
@@ -4308,7 +4308,7 @@
       ],
       [
         "Measurable",
-        494
+        501
       ],
       [
         "Nat",
@@ -4324,7 +4324,7 @@
       ],
       [
         "Fintype",
-        319
+        321
       ],
       [
         "Matrix",
@@ -4356,7 +4356,7 @@
       ],
       [
         "NeZero",
-        150
+        151
       ],
       [
         "Continuous",
@@ -4371,12 +4371,12 @@
         119
       ],
       [
-        "Bool",
-        110
+        "Measure",
+        111
       ],
       [
-        "Measure",
-        109
+        "Bool",
+        110
       ],
       [
         "P",
@@ -4399,31 +4399,31 @@
         88
       ],
       [
+        "IsFiniteMeasure",
+        81
+      ],
+      [
         "C",
         81
       ],
       [
         "toStarSubalgebra",
         80
-      ],
-      [
-        "EuclideanSpace",
-        79
       ]
     ]
   },
   "data_alias_premises": {
     "distinct_symbols": 145,
-    "total_occurrences": 3836,
+    "total_occurrences": 3886,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        1120
+        1123
       ],
       [
         "L",
-        302
+        303
       ],
       [
         "ConfigSpace",
@@ -4438,6 +4438,10 @@
         125
       ],
       [
+        "State",
+        99
+      ],
+      [
         "Stmt",
         90
       ],
@@ -4447,7 +4451,7 @@
       ],
       [
         "GaugeGroup",
-        78
+        80
       ],
       [
         "Edge",
@@ -4456,10 +4460,6 @@
       [
         "F",
         69
-      ],
-      [
-        "State",
-        66
       ],
       [
         "QuaternionSphere",
@@ -4495,7 +4495,7 @@
       ],
       [
         "Space",
-        36
+        37
       ],
       [
         "Itinerary",
@@ -4512,6 +4512,10 @@
       [
         "QuantumState",
         35
+      ],
+      [
+        "HalfConfig",
+        33
       ],
       [
         "SourceSpinBasis",
@@ -4532,10 +4536,6 @@
       [
         "Operator",
         25
-      ],
-      [
-        "Cfg",
-        24
       ]
     ]
   },
@@ -4597,15 +4597,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 754,
-    "declarations_parsed": 20594,
+    "files_scanned": 758,
+    "declarations_parsed": 20743,
     "prop_valued_defs": 125,
     "prop_def_unfoldings": 143,
-    "definition_sites": 4876,
-    "producer_symbols": 1666,
-    "theorems_with_premises": 8219,
+    "definition_sites": 4894,
+    "producer_symbols": 1671,
+    "theorems_with_premises": 8299,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 3836,
+    "data_alias_premises_skipped": 3886,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 87,

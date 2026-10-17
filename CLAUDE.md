@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-16T21:41:51-06:00 -->
+<!-- Last updated: 2026-10-16T22:57:34-06:00 -->
 
 ## Current Project State
 
@@ -50,12 +50,12 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       957 sessions
+       958 sessions
 
 ### Next Priority
-From `JOURNAL/session-957.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-958.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-Connect `wilsonEvenTransferKernel_haar_complex_nonneg` (`WilsonOSTransferKernel.lean`) with `SpectralCorrelationDecay.lean` and `WilsonTransferSquareRoot.lean` to derive explicit spectral-gap / transfer-operator contraction bounds on `TorusPlaq d (2 * m)` in terms of the ratio of top to subleading transfer eigenvalues, and continue primary-source LaTeX table audits across `PhysProof/Validation/`.
+Connect the $L^2$ block-operator Dirichlet form (`WilsonBlockDynamics.energy_eq_sum_residual`) and slice transfer contraction (`WilsonTransferL2SquareRoot.sqrtTransfer`) with the activated-plaquette Dobrushin–Poincaré covariance comparison (`WilsonCovarianceComparison.lean`) to bound the finite-block spectral gap in the strong-coupling regime.
 
-No open decision is recorded for session 957 in `JOURNAL/continuity/`.
-49 decisions from other sessions are still pending, 6 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.
+No open decision is recorded for session 958 in `JOURNAL/continuity/`.
+49 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.
