@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-10-17",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "ultra",
+  "baseline_commit": "abbf0c30be0dcd84cb9ee92e02d36ab93a8b2528",
+  "baseline_ledger_sha256": "8f9f704ae3b0030a428ba000f59a64617f2b2a8f3f8436094cfc4814884ef603",
+  "paper_version": "arXiv:2610.16733v1",
+  "method": "One focused lawful gap-fill pass after the initial audit; not the full Hyperresearch pipeline. Retain original receipts and apply only these source-status overlays.",
+  "source_count": 70,
+  "updated_review_counts": {
+    "scoped_primary_text": 60,
+    "metadata_and_abstract": 3,
+    "primary_text_via_web": 4,
+    "partial_primary_preview": 1,
+    "public_landing_only": 1,
+    "metadata_only": 1
+  },
+  "scoped_primary_text_count": 64,
+  "partial_book_previews": 1,
+  "remaining_body_gaps": [
+    "12",
+    "60",
+    "E05",
+    "E06"
+  ],
+  "dataset_landing_only": [
+    "38"
+  ],
+  "updates": [
+    {
+      "source_id": "12",
+      "prior_review": "metadata_and_abstract",
+      "review": "metadata_and_abstract",
+      "scope": "Author/institutional discovery pass; no article body obtained.",
+      "assessment": "Drexel JavaScript shell and Maryland bibliography page are leads, not the cited article. Publisher abstract and metadata remain the strongest inspected evidence.",
+      "independent_result_replication": false,
+      "identity_basis": "Original publisher-deposited DOI metadata plus title-page authors/year where a body or preview was obtained.",
+      "access_receipts": [
+        "evidence/gap-12-drexel.json",
+        "evidence/gap-12-umd.json"
+      ]
+    },
+    {
+      "source_id": "16",
+      "prior_review": "metadata_only",
+      "review": "partial_primary_preview",
+      "scope": "Title/copyright pages, contents, preface and selected early problems; partial publisher preview.",
+      "assessment": "The preview matches the five authors and 1991 copyright. Its preface describes a purposively selected collection of Princeton examination problems, not a random problem sample. Electronic publication metadata dated 2015 is compatible with the cited original edition; complete solutions were not reviewed.",
+      "independent_result_replication": false,
+      "identity_basis": "Original publisher-deposited DOI metadata plus title-page authors/year where a body or preview was obtained.",
+      "new_primary_evidence": {
+        "receipt": "evidence/gap-16-preview.json",
+        "url": "https://api.pageplace.de/preview/DT0400.9781400873142_A24657320/preview-9781400873142_A24657320.pdf",
+        "raw_fulltext_sha256": "8f9e9b5f4e7505281c272f8aa88c9deb3364a8c07bb32467bcca128c4c671779"
+      },
+      "access_receipts": [
+        "evidence/gap-16-preview.json"
+      ]
+    },
+    {
+      "source_id": "E01",
+      "prior_review": "metadata_and_abstract",
+      "review": "primary_text_via_web",
+      "scope": "Official six-page PDF: title, abstract, functional formulation, local approximation and limitations in Section II, Appendix discussion.",
+      "assessment": "Kohn and Sham derive self-consistent effective-potential equations while distinguishing the unknown exact functional from a local homogeneous-electron approximation. The stated validity limits prevent treating use of the named method as exact many-electron physics. The benchmark implementation and convergence were not reproduced.",
+      "independent_result_replication": false,
+      "identity_basis": "Original publisher-deposited DOI metadata plus title-page authors/year where a body or preview was obtained.",
+      "new_primary_evidence": {
+        "receipt": "evidence/gap-web-reader-reviews.json",
+        "url": "https://journals.aps.org/pr/pdf/10.1103/PhysRev.140.A1133",
+        "raw_fulltext_sha256": null
+      },
+      "access_receipts": [
+        "evidence/gap-E01-aps-pdf.json",
+        "evidence/gap-E01-ucsc.json"
+      ]
+    },
+    {
+      "source_id": "E02",
+      "prior_review": "metadata_and_abstract",
+      "review": "scoped_primary_text",
+      "scope": "Title, grid construction, integration/convergence discussion and cubic-lattice appendix in the five-page article.",
+      "assessment": "Monkhorst and Pack provide systematic special-point grids and relate approximation error to Fourier behavior. They advise monitoring convergence as the grid changes. A citation validates the method identity, not the accuracy of an arbitrarily chosen finite grid or the benchmark code.",
+      "independent_result_replication": false,
+      "identity_basis": "Original publisher-deposited DOI metadata plus title-page authors/year where a body or preview was obtained.",
+      "new_primary_evidence": {
+        "receipt": "evidence/gap-E02-trieste.json",
+        "url": "https://moodle2.units.it/pluginfile.php/770015/mod_folder/content/0/Important%20papers/MonkhorstPack-PhysRevB1976.pdf?forcedownload=1",
+        "raw_fulltext_sha256": "e529ee24651d63eb58fea85b899effc00cc625b19ce4ee48bf4ec2967018001a"
+      },
+      "access_receipts": [
+        "evidence/gap-E02-trieste.json"
+      ]
+    },
+    {
+      "source_id": "E03",
+      "prior_review": "metadata_and_abstract",
+      "review": "scoped_primary_text",
+      "scope": "All four scanned pages visually inspected; title, selenium example, equations (1)-(5), criterion and concluding discussion.",
+      "assessment": "Gonze, Käckell and Scheffler identify spurious low-energy states in separable norm-conserving pseudopotentials. The sign-dependent criterion compares a reference level to the local Hamiltonian lowest levels; detailed proof is deferred to unpublished reference 2. Absence of a lower ghost still leaves higher-energy scattering checks. The scan supports the warning and stated criterion, not an independent proof or benchmark ghost-state exclusion.",
+      "independent_result_replication": false,
+      "identity_basis": "Original publisher-deposited DOI metadata plus title-page authors/year where a body or preview was obtained.",
+      "new_primary_evidence": {
+        "receipt": "evidence/gap-E03-nomad.json",
+        "url": "https://nomad-laboratory.de/uploads/publications/th/PRB-41-12264-1990.pdf",
+        "raw_fulltext_sha256": "057ee1bba92f91e96dad81f6ce466389c4ad4104886669e458b15bbe32685210"
+      },
+      "access_receipts": [
+        "evidence/gap-E03-nomad.json"
+      ]
+    },
+    {
+      "source_id": "E04",
+      "prior_review": "metadata_and_abstract",
+      "review": "scoped_primary_text",
+      "scope": "Title/abstract, introduction, Section IV recipe, Section V comparison passages and Section VI conclusions.",
+      "assessment": "Troullier and Martins specify norm conservation, matching derivatives at a core radius and a smoothness condition, then compare practical plane-wave convergence across example systems. Their gains depend substantially on core-radius choice and assessed transferability. This supports the cited construction, not universal convergence or accuracy of a separate implementation.",
+      "independent_result_replication": false,
+      "identity_basis": "Original publisher-deposited DOI metadata plus title-page authors/year where a body or preview was obtained.",
+      "new_primary_evidence": {
+        "receipt": "evidence/gap-E04-wfu.json",
+        "url": "https://users.wfu.edu/natalie/f15phy752/lecturenote/PhysRevB.43.1993.pdf",
+        "raw_fulltext_sha256": "f15c70d4deca7eb820d9f9a941bfe287a0c59076e151b92eddb8799534ee2f21"
+      },
+      "access_receipts": [
+        "evidence/gap-E04-wfu.json"
+      ]
+    },
+    {
+      "source_id": "E05",
+      "prior_review": "metadata_and_abstract",
+      "review": "metadata_and_abstract",
+      "scope": "Publisher metadata/abstract; focused author/institutional open-copy search unsuccessful.",
+      "assessment": "No exact-identity primary body was obtained. Later papers discussing the separable construction were not substituted for the cited Kleinman–Bylander paper.",
+      "independent_result_replication": false,
+      "identity_basis": "Original publisher-deposited DOI metadata plus title-page authors/year where a body or preview was obtained.",
+      "access_receipts": []
+    },
+    {
+      "source_id": "E06",
+      "prior_review": "metadata_and_abstract",
+      "review": "metadata_and_abstract",
+      "scope": "Publisher metadata/abstract; focused author/institutional open-copy search unsuccessful.",
+      "assessment": "No exact-identity primary body was obtained. The failed Cambridge URL and other citing-paper search leads do not establish text access.",
+      "independent_result_replication": false,
+      "identity_basis": "Original publisher-deposited DOI metadata plus title-page authors/year where a body or preview was obtained.",
+      "access_receipts": [
+        "evidence/gap-E06-cambridge-list.json"
+      ]
+    },
+    {
+      "source_id": "E07",
+      "prior_review": "metadata_and_abstract",
+      "review": "primary_text_via_web",
+      "scope": "UC repository PDF: cover/title/abstract, electron-gas criteria, Sections 3-4 interpolation discussion and Section 5 conclusions.",
+      "assessment": "Vosko, Wilk and Nusair construct and compare electron-gas correlation parametrizations using numerical data, limits and spin interpolation. Their fit and interpolation accuracy should be distinguished from LSDA errors when applied to inhomogeneous matter. No independent reconstruction of the fit or benchmark implementation was performed.",
+      "independent_result_replication": false,
+      "identity_basis": "Original publisher-deposited DOI metadata plus title-page authors/year where a body or preview was obtained.",
+      "new_primary_evidence": {
+        "receipt": "evidence/gap-web-reader-reviews.json",
+        "url": "https://escholarship.org/content/qt23j4q7zm/qt23j4q7zm.pdf",
+        "raw_fulltext_sha256": null
+      },
+      "access_receipts": [
+        "evidence/gap-E07-uc-canonical.json",
+        "evidence/gap-E07-uc.json"
+      ]
+    },
+    {
+      "source_id": "60",
+      "prior_review": "metadata_only",
+      "review": "metadata_only",
+      "scope": "Author homepage/CV and publisher collection metadata discovery; no original article body.",
+      "assessment": "Mermin’s original column remains inaccessible in this pass. A collection table of contents confirms the essay identity but cannot verify the slogan attribution or its original context.",
+      "independent_result_replication": false,
+      "identity_basis": "Original publisher-deposited DOI metadata plus title-page authors/year where a body or preview was obtained.",
+      "access_receipts": []
+    }
+  ]
+}

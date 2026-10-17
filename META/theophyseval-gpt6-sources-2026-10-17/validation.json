@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "verified_utc": "2026-10-17T17:10:14.917734+00:00",
+  "base_commit": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "worker_branch": "codex/theophyseval-gpt6-sources-2026-10-17",
+  "scope": [
+    "META/theophyseval-gpt6-sources-2026-10-17"
+  ],
+  "model": "gpt-6-astra",
+  "reasoning_effort": "ultra",
+  "commands": [
+    {
+      "command": "python3 META/theophyseval-gpt6-sources-2026-10-17/verify_audit.py",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"source_count\": 70,\n  \"numbered\": 61,\n  \"appendix\": 9,\n  \"review_counts\": {\n    \"scoped_primary_text\": 57,\n    \"metadata_and_abstract\": 8,\n    \"primary_text_via_web\": 2,\n    \"metadata_only\": 2,\n    \"public_landing_only\": 1\n  },\n  \"retrieval_attempts_checked\": 163,\n  \"raw_hashes_checked\": 0,\n  \"text_hashes_checked\": 0,\n  \"cache_checked\": false,\n  \"table4_totals_match\": true,\n  \"scope\": \"Source evidence consistency and public arithmetic; no scientific result replication or hidden-key regrading.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 META/theophyseval-gpt6-sources-2026-10-17/verify_audit.py --verify-cache",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"source_count\": 70,\n  \"numbered\": 61,\n  \"appendix\": 9,\n  \"review_counts\": {\n    \"scoped_primary_text\": 57,\n    \"metadata_and_abstract\": 8,\n    \"primary_text_via_web\": 2,\n    \"metadata_only\": 2,\n    \"public_landing_only\": 1\n  },\n  \"retrieval_attempts_checked\": 163,\n  \"raw_hashes_checked\": 160,\n  \"text_hashes_checked\": 137,\n  \"cache_checked\": true,\n  \"table4_totals_match\": true,\n  \"scope\": \"Source evidence consistency and public arithmetic; no scientific result replication or hidden-key regrading.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "python_syntax": "All five owned Python scripts parsed with ast.parse",
+  "scientific_limitations": [
+    "No hidden benchmark payload read",
+    "No independent grading or result replication",
+    "No external Lean project replay",
+    "Full 16-step hyperresearch sequence not completed"
+  ],
+  "lean_build": "Not applicable: only source audit documentation, receipts and public-table verification scripts changed"
+}
