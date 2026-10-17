@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T13:34:49.825109+00:00",
+  "generated": "2026-10-17T22:25:47.978092+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -804,7 +804,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 94,
+          "producer_count": 95,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -893,7 +893,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 94,
+          "producer_count": 95,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -952,7 +952,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 94,
+          "producer_count": 95,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -1403,7 +1403,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 94,
+          "producer_count": 95,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -1482,7 +1482,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 94,
+          "producer_count": 95,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -2111,7 +2111,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 94,
+          "producer_count": 95,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3353,7 +3353,7 @@
           "bracket": "(",
           "binder": "hsa : H_crystal.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 94,
+          "producer_count": 95,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3510,7 +3510,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 94,
+          "producer_count": 95,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3589,7 +3589,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 94,
+          "producer_count": 95,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3658,7 +3658,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 94,
+          "producer_count": 95,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3727,7 +3727,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 94,
+          "producer_count": 95,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -4287,7 +4287,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 292,
-    "total_occurrences": 10846,
+    "total_occurrences": 10869,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -4300,7 +4300,7 @@
       ],
       [
         "Finset",
-        788
+        809
       ],
       [
         "Set",
@@ -4414,7 +4414,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 149,
-    "total_occurrences": 4187,
+    "total_occurrences": 4240,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4426,12 +4426,12 @@
         303
       ],
       [
-        "Site",
-        215
+        "State",
+        250
       ],
       [
-        "State",
-        213
+        "Site",
+        215
       ],
       [
         "ConfigSpace",
@@ -4495,11 +4495,11 @@
       ],
       [
         "positiveTimeSubmodule",
-        39
+        40
       ],
       [
         "Spacetime",
-        38
+        39
       ],
       [
         "Activation",
@@ -4534,8 +4534,8 @@
         32
       ],
       [
-        "SchwartzSpace4",
-        29
+        "OSPreHilbert",
+        31
       ]
     ]
   },
@@ -4598,14 +4598,14 @@
   },
   "stats": {
     "files_scanned": 761,
-    "declarations_parsed": 21250,
+    "declarations_parsed": 21323,
     "prop_valued_defs": 125,
     "prop_def_unfoldings": 143,
-    "definition_sites": 4949,
-    "producer_symbols": 1680,
-    "theorems_with_premises": 8646,
+    "definition_sites": 4951,
+    "producer_symbols": 1681,
+    "theorems_with_premises": 8702,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 4187,
+    "data_alias_premises_skipped": 4240,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 87,
