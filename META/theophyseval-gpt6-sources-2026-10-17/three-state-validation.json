@@ -1,0 +1,29 @@
+{
+  "scope": "Exact 3x3 algebra over rational radical coefficients; floating-point decoupled-limit smoke only.",
+  "checks": {
+    "basis_is_orthogonal": true,
+    "Q_transformation": true,
+    "R_transformation": true,
+    "P_over_mu_transformation": true,
+    "c_normalized": true,
+    "Q_parity_odd": true,
+    "R_parity_odd": true,
+    "P_parity_even": true,
+    "R_cubic_identity": true
+  },
+  "hilbert_dimension": 515377520732011331036461129765621272702107522001,
+  "J0_only_not_requested_J1_answer": [
+    0.31201248049922,
+    0.31201248049922,
+    0.30904312114834986
+  ],
+  "J1_numerical_triple": null,
+  "qmc_run": false,
+  "lean_checked": false,
+  "official_grader_or_results_read": false,
+  "source_sha256": {
+    "three-state-structural-assessment.md": "20dfab89e3ee3b2c329c55d34713584013ec33f39853218d6c847694985dbb41",
+    "verify_three_state_structure.py": "7469401739be203bc535f9411777ca259670b478710cd9ac2894d5c329a1686f"
+  },
+  "provenance_sha256": "20a2f57ff161bbb87061c140dfb92cc619dbf271fdb612861e857d23ec0f3d7a"
+}
