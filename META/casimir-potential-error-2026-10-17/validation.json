@@ -1,0 +1,57 @@
+{
+  "task": "casimir-potential-error-2026-10-17",
+  "base": "88db613c3e43deca41adb476e3a67f99060afdd5",
+  "dependency_task": "casimir-energy-confinement-2026-10-17",
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalPotentialError.lean": "238218abe292031c31b127d39c30753400fa7ddce9c2c5f3087bd0df725bbd0e",
+    "PhysProof/Validation/CondensedMatter/CasimirPotentialBridge.lean": "ef91b3ad8680c19cb08b75e02c8787a8f6d810093bf28ae7974af0e1704839f5"
+  },
+  "source_frozen": true,
+  "targeted_build": {
+    "attempt": "build-03",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.CondensedMatter.TorsionalPotentialError",
+      "PhysProof.Validation.CondensedMatter.CasimirPotentialBridge"
+    ],
+    "exit": 0,
+    "jobs": 3345,
+    "owned_warnings": 0
+  },
+  "full_build": {
+    "attempt": "build-full-01",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof",
+      "PhysProof.Physics.CondensedMatter.TorsionalPotentialError",
+      "PhysProof.Validation.CondensedMatter.CasimirPotentialBridge"
+    ],
+    "exit": 0,
+    "jobs": 9085,
+    "root_linter_errors": 0
+  },
+  "preflight": {
+    "status": "not run",
+    "reason": "Coordinator granted normal full directly after successful final targeted build; no preflight result claimed"
+  },
+  "pure_kernel_guards": 11,
+  "preservation": "preservation.json and check-preservation.py: fourteen old source/data/root/toolchain/report files",
+  "review": "independent-review.json: exact-hash mathematical/source PASS",
+  "scholarly_selftest": "6 suites PASS",
+  "enrichment_selftest": "20/20 PASS",
+  "honesty_audits": "scoped-audits-final.json: no conditional-form, axiom-discharge, exfalso or sorry findings; valid PLAIN blocks",
+  "failed_attempts": [
+    "build-01"
+  ],
+  "evidence_grade": "Incremental private-cache wrapper validation and strict axiom-closure guards; not independent clean replay, hosted CI, integration or publication",
+  "remaining": [
+    "Integrator dependency ordering and combined landing validation; root imports unchanged",
+    "Local lifetime only; no continuation, return time, period or fitted resonance",
+    "Global C2 is inherited from the Taylor estimate; no local Taylor bridge for singular inverse powers is claimed",
+    "Material force, geometry/pressure sign conversion, drive/damping and apparatus uncertainty calibration remain separate",
+    "Failure of a sufficient criterion is not a proof of escape",
+    "All old observations, signatures and admissions preserved"
+  ]
+}

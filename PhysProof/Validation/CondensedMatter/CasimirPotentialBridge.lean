@@ -1,0 +1,133 @@
+/- @dashboard
+id: casimir_potential_bridge
+label: Sharp potential error and populated barrier certificate
+domain: validation
+phase: 10
+difficulty: hard
+blocks:
+blockedBy: torsional_potential_error
+desc: A moving nonlinear control satisfies the cubic certificate; a tangent-only test can fail.
+relevance: The curvature correction is attained and changes what an energy test can certify.
+ref: Decca et al. (2003), geometry and equation 2
+url: https://arxiv.org/html/quant-ph/0306136v2
+-/
+
+/- PLAIN
+The cubic error is attained by a curved force. With modest curvature, its
+energy budget certifies a moving nonlinear trajectory. A second force has
+the same tangent stiffness but enough curvature to lower one actual barrier
+below the initial energy. A failed certificate alone does not prove escape.
+confidence: 90
+breaks: Synthetic conservative controls, supplied curvature; no material or apparatus calibration.
+-/
+
+import PhysProof.Physics.CondensedMatter.TorsionalPotentialError
+import PhysProof.Validation.CondensedMatter.CasimirEnergyBridge
+
+/-!
+All constants below are synthetic rational units. The inherited experimental
+observations and admissions are unchanged. Global C² holds for these polynomial
+controls; no claim extends a singular inverse-power force smoothly through
+contact. Decca's finite-amplitude resonance calibration is not derived here.
+-/
+
+set_option autoImplicit false
+noncomputable section
+namespace PhysProof.CasimirPotentialBridge
+open Set TorsionalResonance TorsionalFiniteMotion TorsionalEnergy TorsionalPotentialError
+open CasimirEnergyBridge
+
+lemma synthetic_uniform (A : ℝ) : UniformCurvature syntheticForce 1 1 A 2 := by
+  refine ⟨by norm_num,fun y _ => ?_⟩
+  norm_num [syntheticForce,quadratic_curvature]
+
+lemma synthetic_stiffness : stiffness 4 1 (deriv syntheticForce 1) = 3 := by
+  rw [show syntheticForce = quadraticForce 0 1 2 1 from rfl,
+    (quadratic_force_derivative 0 1 2 1 1).deriv]
+  norm_num [stiffness]
+
+/-- Both signs of displacement attain the cubic error; the factor 1/6 is not slack. -/
+theorem cubic_sharpness (x : ℝ) :
+    |potential 4 1 1 syntheticForce x - 3*x^2/2| = budget 2 1 x := by
+  rw [synthetic_potential]
+  have he : 3*x^2/2+x^3/3-3*x^2/2 = x^3/3 := by ring
+  rw [he,abs_div,abs_pow]
+  norm_num [budget]
+  ring
+
+/-- The actual initial energy upper bound is below both certified endpoint lower bounds. -/
+theorem populated_criterion :
+    BarrierCriterion 1 3 2 1 (1/5) (1/10) (1/10) ∧
+    (1 : ℝ)*(1/10)^2/2 + 3*(1/10)^2/2 + budget 2 1 (1/10) = 61/3000 ∧
+    3*(1/5 : ℝ)^2/2 - budget 2 1 (1/5) = 43/750 := by
+  norm_num [BarrierCriterion,budget]
+
+/-- The general sufficient criterion constructs a moving nonlinear trajectory. -/
+theorem certified_moving_solution :
+    ∃ ε > 0, ∃ q v : ℝ → ℝ, q 0 = 1/10 ∧ v 0 = 1/10 ∧
+      ∀ t ∈ Ioo (-ε) ε, q t ∈ GapDomain 1 1 ∧ Dynamics 1 4 1 1 syntheticForce q v t ∧
+        energy 1 4 1 1 syntheticForce (q t) (v t) = 61/3000 ∧ |q t| < 1/5 := by
+  obtain ⟨ε,hε,q,v,hq,hv,hd⟩ := exists_confined_trajectory syntheticForce
+    1 4 1 1 (1/5) 2 (1/10) (1/10) (by norm_num)
+    (quadratic_regularity 0 1 2 1) (synthetic_uniform _) (by norm_num)
+    (by rw [synthetic_stiffness]; exact populated_criterion.1)
+  refine ⟨ε,hε,q,v,hq,hv,fun t ht => ⟨(hd t ht).1,(hd t ht).2.1,?_,(hd t ht).2.2.2⟩⟩
+  exact (hd t ht).2.2.1.trans (by norm_num [energy,synthetic_potential])
+
+/-- Same tangent stiffness, stronger curvature; the true left barrier is below zero. -/
+def strongForce : ℝ → ℝ := quadraticForce 0 1 60 1
+
+theorem strong_potential (x : ℝ) :
+    potential 4 1 1 strongForce x = 3*x^2/2+10*x^3 := by
+  have ht (s : ℝ) : torque 4 1 1 strongForce s = -3*s-30*s^2 := by
+    unfold torque strongForce quadraticForce
+    ring
+  have hp (s : ℝ) : HasDerivAt (fun y : ℝ => -3*y^2/2-10*y^3)
+      (torque 4 1 1 strongForce s) s := by
+    convert ((((hasDerivAt_id s).pow 2).const_mul (-3)).div_const 2).sub
+      (((hasDerivAt_id s).pow 3).const_mul 10) using 1
+    rw [ht]
+    simp only [id_eq]
+    ring
+  have hc : Continuous (torque 4 1 1 strongForce) := by
+    unfold torque strongForce quadraticForce
+    fun_prop
+  rw [potential,intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun s _ => hp s) (hc.intervalIntegrable 0 x)]
+  norm_num
+  ring
+
+/-- A harmonic energy test can pass while one actual barrier fails. This is not
+a proof of escape; negating a sufficient criterion does not establish escape. -/
+theorem tangent_only_certificate_fails :
+    stiffness 4 1 (deriv strongForce 1) = 3 ∧
+    (0 : ℝ) < 1-|1| *(1/5) ∧
+    (1 : ℝ)*(1/10)^2/2 < 3*(1/5)^2/2 ∧
+    potential 4 1 1 strongForce (-1/5) = -1/50 ∧
+    energy 1 4 1 1 strongForce 0 (1/10) = 1/200 ∧
+    ¬ energy 1 4 1 1 strongForce 0 (1/10) < potential 4 1 1 strongForce (-1/5) ∧
+    ¬ BarrierCriterion 1 3 60 1 (1/5) 0 (1/10) := by
+  have hk : stiffness 4 1 (deriv strongForce 1) = 3 := by
+    rw [show strongForce = quadraticForce 0 1 60 1 from rfl,
+      (quadratic_force_derivative 0 1 60 1 1).deriv]
+    norm_num [stiffness]
+  exact ⟨hk,by norm_num [energy,strong_potential,BarrierCriterion,budget]⟩
+
+/-- This failing certificate still has an inhabited moving positive-gap dynamics model. -/
+theorem strong_moving_solution :
+    ∃ ε > 0, ∃ q v : ℝ → ℝ, q 0 = 0 ∧ v 0 = 1/10 ∧
+      ∀ t ∈ Ioo (-ε) ε, q t ∈ GapDomain 1 1 ∧ Dynamics 1 4 1 1 strongForce q v t := by
+  exact exists_local_trajectory 1 4 1 1 0 (1/10) strongForce
+    ((quadratic_regularity 0 1 60 1).of_le (by norm_num)).contDiffOn (by norm_num)
+
+#check certified_moving_solution
+#check tangent_only_certificate_fails
+example : budget 2 1 (-1/5) = (1/375 : ℝ) := by norm_num [budget]
+assert_pure_kernel cubic_sharpness
+assert_pure_kernel populated_criterion
+assert_pure_kernel certified_moving_solution
+assert_pure_kernel strong_potential
+assert_pure_kernel tangent_only_certificate_fails
+assert_pure_kernel strong_moving_solution
+
+end PhysProof.CasimirPotentialBridge
