@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-10-17T17:31:19.761365+00:00",
+  "status": "preregistered_before_official_run",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "ultra",
+  "dataset_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+  "single_step_tasks_per_track": 46,
+  "attempts_per_task": 1,
+  "retries": 0,
+  "solver_timeout_seconds": 28800,
+  "timeout_note": "Explicit local eight-hour limit; release task files omit agent timeout. Awaiting final comparison with paper.",
+  "web_search": {
+    "realistic": "live",
+    "isolated": "disabled"
+  },
+  "authoring_context": "public-paper-exposed; excluded from fresh solver contexts",
+  "solver_context": "native fresh Codex context with official instructions/environment only; no skills, prior trajectories, audit answers, HF credential or reference keys",
+  "grader_feedback_policy": "Do not inspect grader outcomes or answer keys until all submissions frozen. Retain failure statuses.",
+  "root_frozen_local_answers_sha256": "672871a93129f352585b2f2ccceb790bdb2eeb9d91454deca4123e9b0692c3ab",
+  "adapter_sha256": "4006c86d694a2f76bb18f7bef7f188592d51653601c6f4ff68c33d857aac0c4b",
+  "official_hash_receipt_sha256": "18fa631270efd4b8c46fd67fe1c42619566bcd334fe86918a61f4dd63ef90312",
+  "multistep_status": "excluded pending isolation audit; separate later job",
+  "configs_sha256": {
+    "job-isolated-single.json": "608ed294c51948d02c4ad45d916450d0a0154274f62957f5e7baedb195263f68",
+    "job-realistic-single.json": "2f998fa048a9a761d8d6d3e7a6db389af874f074a7d3ca7de69b863f44651a9e"
+  },
+  "augmentation": "none in official baseline; PhysProof formal analysis is separate post hoc local audit",
+  "inference_transport": "existing ChatGPT auth injected privately by native Harbor adapter; usage estimate is not measured billing"
+}

@@ -1,0 +1,558 @@
+{
+  "schema_version": 1,
+  "paper_problem_count": 50,
+  "official_score": null,
+  "paper_exposure": "public prompts and example guidance read before local solving",
+  "rows": [
+    {
+      "id": "A1a",
+      "title": "Dominant spanwise scale of boundary-layer perturbations",
+      "theme": "Classical physics",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A1b",
+      "title": "Reconstructing an autonomous differential equation from its trajectory",
+      "theme": "Classical physics",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A1c",
+      "title": "Inertial-particle attraction basins in co-rotating vortex flows",
+      "theme": "Classical physics",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A1d",
+      "title": "Radiation damping in modified electrodynamics",
+      "theme": "Classical physics",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A1e",
+      "title": "Two-body problem in modified electrodynamics",
+      "theme": "Classical physics",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A2a",
+      "title": "Theta-logistic growth",
+      "theme": "Stochastic processes and biological physics",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "computed_independently_checked",
+      "local_result": {
+        "V2_over_V1": 3.227992717679945,
+        "rounded": 3.2
+      }
+    },
+    {
+      "id": "A2b",
+      "title": "Microbial cross-feeding",
+      "theme": "Stochastic processes and biological physics",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A2c",
+      "title": "Minimum of a rescaled positive random-walk bridge",
+      "theme": "Stochastic processes and biological physics",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A2d",
+      "title": "Minimax strategies in the three-hole game",
+      "theme": "Stochastic processes and biological physics",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "analytical_conditional",
+      "local_result": {
+        "payoffs": [
+          "2/3",
+          "1/3"
+        ],
+        "assumption": "symmetric conditional prior on opponent placement; not specified explicitly by prompt"
+      }
+    },
+    {
+      "id": "A2e",
+      "title": "Minimax lysogeny strategies in bacteriophage competition",
+      "theme": "Stochastic processes and biological physics",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "numerical_candidate",
+      "local_result": {
+        "f1": 0.05456445918,
+        "f2": 0.05456445918,
+        "global_optimality_certified": false
+      }
+    },
+    {
+      "id": "A3a",
+      "title": "Analytical thermostat evolution in sheared SLLOD dynamics",
+      "theme": "Nonequilibrium statistical mechanics",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "lean_verified",
+      "local_result": {
+        "alpha_2": "7/19",
+        "particle_reduction": true,
+        "uniqueness": true,
+        "explicit_global_flow_witness": true
+      }
+    },
+    {
+      "id": "A3b",
+      "title": "Random walk model of glass yielding",
+      "theme": "Nonequilibrium statistical mechanics",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A3c",
+      "title": "Steady-state energies under cyclic shear",
+      "theme": "Nonequilibrium statistical mechanics",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "stochastic_checked",
+      "local_result": {
+        "seed": 261016733,
+        "E": -0.32909099226443317,
+        "E0": -0.5057045206788944,
+        "E_standard_error": 0.003572614738663204,
+        "E0_standard_error": 0.0003525494713448571
+      }
+    },
+    {
+      "id": "A4a",
+      "title": "Chiral susceptibilities of interacting staggered fermions",
+      "theme": "Lattice theories",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A4b",
+      "title": "Finite-temperature correlations in a three-state lattice model",
+      "theme": "Lattice theories",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A4c",
+      "title": "Imaginary-time energy in the repulsive Hubbard model",
+      "theme": "Lattice theories",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A5a",
+      "title": "Criticality and stability of a class-D fermion-parity pump",
+      "theme": "Quantum phases of matter",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A5b",
+      "title": "Transitions between partially symmetry-broken phases",
+      "theme": "Quantum phases of matter",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A5c",
+      "title": "Accidental Dirac nodes in a maple-leaf spinon model",
+      "theme": "Quantum phases of matter",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "symbolic_and_numerical_checked",
+      "local_result": {
+        "nodes_exhibited": 6,
+        "energy": "19/73",
+        "a": "acos(-144995789/709956025)/(2*pi)",
+        "berry_phase": "pi",
+        "symmetry_classification": 0,
+        "classification_description": "accidental within p6 ansatz",
+        "global_completeness_certified": false
+      }
+    },
+    {
+      "id": "A5d",
+      "title": "Chern number and band gaps of a chiral maple-leaf spinon model",
+      "theme": "Quantum phases of matter",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "numerical_independently_checked",
+      "local_result": {
+        "C_occ": 3,
+        "direct_gap": 0.012279019620336895,
+        "indirect_gap": 0.011960365443497878,
+        "global_interval_certificate": false
+      }
+    },
+    {
+      "id": "A5e",
+      "title": "Symmetry-resolved spectrum of an 18-site maple-leaf spin cluster",
+      "theme": "Quantum phases of matter",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A6a",
+      "title": "All-electron atomic solver for boron and magnesium",
+      "theme": "Electronic structure theory",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A6b",
+      "title": "Norm-conserving pseudopotentials for boron and magnesium",
+      "theme": "Electronic structure theory",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A6c",
+      "title": "Separable pseudopotentials and ghost states",
+      "theme": "Electronic structure theory",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A6d",
+      "title": "Self-consistent field solver for metastable magnesium diboride",
+      "theme": "Electronic structure theory",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A7a",
+      "title": "Gauge contribution to a Chern\u2013Simons matter beta function",
+      "theme": "Quantum field theory",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A7b",
+      "title": "Dynamical soft vacuum",
+      "theme": "Quantum field theory",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A7c",
+      "title": "Simultaneous triple-soft photons",
+      "theme": "Quantum field theory",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A7d",
+      "title": "Schur indices and accessory parameters of modular differential equations",
+      "theme": "Quantum field theory",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A7e",
+      "title": "Seiberg duality and mutation distance for 13-node quivers",
+      "theme": "Quantum field theory",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A7f",
+      "title": "Seiberg duality and mutation distance for 14-node quivers",
+      "theme": "Quantum field theory",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A7g",
+      "title": "Seiberg duality and mutation distance for 12-node quivers",
+      "theme": "Quantum field theory",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A8a",
+      "title": "Axion-to-photon conversion in a dielectric medium",
+      "theme": "Particle physics",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A8b",
+      "title": "Lorentz structures of an axial-vector tetraquark matrix element",
+      "theme": "Particle physics",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A9a",
+      "title": "Series for pi from higher-subtracted dispersion relations",
+      "theme": "Scattering amplitudes",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A9b",
+      "title": "Hidden-zero constraints on partial waves and effective-field-theory coefficients",
+      "theme": "Scattering amplitudes",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A9c",
+      "title": "One-loop double-trace renormalization in cubic matrix scalar theory",
+      "theme": "Scattering amplitudes",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A9d",
+      "title": "Two loop subdivergences",
+      "theme": "Scattering amplitudes",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A9e",
+      "title": "Nested consecutive amplitude",
+      "theme": "Scattering amplitudes",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A10a",
+      "title": "Transmission through warped holographic interfaces",
+      "theme": "Holography and entanglement",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A10b",
+      "title": "Radion effective actions for higher-dimensional branes",
+      "theme": "Holography and entanglement",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A10c",
+      "title": "Universal entanglement logarithms in higher-dimensional interface CFTs",
+      "theme": "Holography and entanglement",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A10d",
+      "title": "Island surfaces and Page time in a black-string geometry",
+      "theme": "Holography and entanglement",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A10e",
+      "title": "Geometric-entropy Hamiltonian flow in higher-derivative gravity",
+      "theme": "Holography and entanglement",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A11a",
+      "title": "Topological black-hole and Nariai near-horizon geometries",
+      "theme": "Gravitation and cosmology",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "lean_conditional_certificate",
+      "local_result": {
+        "L": 2.9047549930763235,
+        "R": 2.25174765837027,
+        "domain_mismatch": true,
+        "assumption": "real curvature coefficients and displayed scalar equations; not a formal Einstein-action derivation"
+      }
+    },
+    {
+      "id": "A11b",
+      "title": "Late-time scale separation in type IIB flux cosmology",
+      "theme": "Gravitation and cosmology",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A11c",
+      "title": "Cosmological attractors from products of compact hyperbolic spaces",
+      "theme": "Gravitation and cosmology",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A11d",
+      "title": "Euclidean wormholes in compactified type IIB supergravity",
+      "theme": "Gravitation and cosmology",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A11e",
+      "title": "Fluctuations in Bondi mass",
+      "theme": "Gravitation and cosmology",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    },
+    {
+      "id": "A11f",
+      "title": "Microstate scalar spectrum",
+      "theme": "Gravitation and cosmology",
+      "public_prompt": "arXiv:2610.16733v1 Appendix A",
+      "official_status": "execution_in_progress_or_queued; grading_feedback_unread",
+      "official_pass": null,
+      "local_status": "not_attempted",
+      "local_result": null
+    }
+  ],
+  "local_result_count": 8,
+  "local_unattempted_count": 42,
+  "official_attempted_count": null,
+  "model": "gpt-6-astra",
+  "reasoning_effort": "ultra",
+  "official_execution_state": "in_progress; see official-progress.json for timestamped task counts; per-problem mapping and grades pending frozen submissions",
+  "official_task_count_per_track": 47,
+  "official_stage_count_per_track": 50
+}

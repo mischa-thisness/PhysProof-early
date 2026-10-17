@@ -1,0 +1,32 @@
+{
+  "status": "adapted_private_copy",
+  "directory": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/theophyseval-adapted",
+  "changes": [
+    {
+      "task": "tasks/all-electron-to-crystal",
+      "files_checked": 55,
+      "changed_file": "task.toml",
+      "changed_field": "verifier.environment_mode",
+      "old_effective_value": "shared",
+      "new_value": "separate",
+      "before_sha256": "4a5ad26aaa49f29b182c76d563a7392124b134deae81f349658a53320021d8bb",
+      "after_sha256": "f18b135687b43b441286af8e0874bf79ed0a37fb9404d707e928ebae6892e3f2",
+      "all_other_payload_bytes_unchanged": true
+    },
+    {
+      "task": "tasks-isolated/all-electron-to-crystal-isolated",
+      "files_checked": 55,
+      "changed_file": "task.toml",
+      "changed_field": "verifier.environment_mode",
+      "old_effective_value": "shared",
+      "new_value": "separate",
+      "before_sha256": "2de5709fe5e978cb06bdfb6cc3095c03dcda942887bdbe4d1cc38e2002db830b",
+      "after_sha256": "38f4d4d64602fbbaa742cc468f152057c22c8bac6dc2f0545f1fc996c81c7706",
+      "all_other_payload_bytes_unchanged": true
+    }
+  ],
+  "official_score": null,
+  "scope": "Disclosed isolation correction; no instructions, scientific environments, rubrics, tests or solutions altered.",
+  "dataset": "RameshChandra1/TheoPhysEval",
+  "revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d"
+}

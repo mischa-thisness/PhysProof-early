@@ -1,0 +1,70 @@
+{
+  "created_at": "2026-10-17T17:14:49.098046+00:00",
+  "model": "gpt-6-astra",
+  "mode": "audit-assisted public-appendix calculation",
+  "official_grader_read": false,
+  "official_score": null,
+  "answers": {
+    "A2a": {
+      "V2_over_V1": 3.227992717679945,
+      "rounded": 3.2
+    },
+    "A2d": {
+      "payoffs": [
+        "2/3",
+        "1/3"
+      ],
+      "assumption": "symmetric conditional prior on opponent placement; not specified explicitly by prompt"
+    },
+    "A2e": {
+      "f1": 0.05456445918,
+      "f2": 0.05456445918,
+      "global_optimality_certified": false
+    },
+    "A3a": {
+      "alpha_2": "7/19",
+      "particle_reduction": true,
+      "uniqueness": true,
+      "explicit_global_flow_witness": true
+    },
+    "A3c": {
+      "seed": 261016733,
+      "E": -0.32909099226443317,
+      "E0": -0.5057045206788944,
+      "E_standard_error": 0.003572614738663204,
+      "E0_standard_error": 0.0003525494713448571
+    },
+    "A5c": {
+      "nodes_exhibited": 6,
+      "energy": "19/73",
+      "a": "acos(-144995789/709956025)/(2*pi)",
+      "berry_phase": "pi",
+      "symmetry_classification": 0,
+      "classification_description": "accidental within p6 ansatz",
+      "global_completeness_certified": false
+    },
+    "A5d": {
+      "C_occ": 3,
+      "direct_gap": 0.012279019620336895,
+      "indirect_gap": 0.011960365443497878,
+      "global_interval_certificate": false
+    },
+    "A11a": {
+      "L": 2.9047549930763235,
+      "R": 2.25174765837027,
+      "domain_mismatch": true,
+      "assumption": "real curvature coefficients and displayed scalar equations; not a formal Einstein-action derivation"
+    }
+  },
+  "source_files": {
+    "META/theophyseval-gpt6-2026-10-17/local_calculations.py": "77c9571ec635392766013d2c28012dcc6b03048a007e96e77d898a7a693b702f",
+    "META/theophyseval-gpt6-2026-10-17/local-results.json": "5ec65775415d73d567a62686180b74a34a6bc5c36da03ca47ec21a17f32f0ba2",
+    "META/theophyseval-gpt6-2026-10-17/band_symbolic.py": "fb4ab3fb88b8607cd861c79e001f8c13ad0192b408d3b95e7b99b5994f0e2e71",
+    "META/theophyseval-gpt6-2026-10-17/band-symbolic-results.json": "bca0426999f63bb72d4b78c5458032a2ffac48ffe2288639edbe11d718b2efaa"
+  },
+  "dependency_commits": {
+    "lean": "d05cddbda317f4115da9a52e1cb2878ebdf70fb9",
+    "numerics": "295752de1ebb76b3437663ae418e52eb73765293"
+  },
+  "policy": "This frozen local response set is not a blind official submission. Retain subsequent amendments separately."
+}

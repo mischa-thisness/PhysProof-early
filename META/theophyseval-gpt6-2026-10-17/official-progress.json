@@ -1,0 +1,145 @@
+{
+  "observed_utc": "2026-10-17T17:45:14.724726+00:00",
+  "jobs": [
+    {
+      "job": "theophyseval-gpt6-astra-isolated-single-v1",
+      "planned_trials": 46,
+      "job_finished": false,
+      "completed_trials": 3,
+      "created_trial_dirs": 4,
+      "exception_counts": {},
+      "step_exception_counts": {},
+      "trials": [
+        {
+          "trial": "autonomous-de-isolated__SPqtqM9",
+          "finished": true,
+          "started_at": "2026-10-17T17:31:40.025297Z",
+          "finished_at": "2026-10-17T17:36:27.001604Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T17:34:31.466528Z",
+            "finished_at": "2026-10-17T17:35:58.937243Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 7
+        },
+        {
+          "trial": "axion-dielectric-conversion-isol__p5qtG6v",
+          "finished": true,
+          "started_at": "2026-10-17T17:36:27.011163Z",
+          "finished_at": "2026-10-17T17:40:07.038586Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T17:36:31.547166Z",
+            "finished_at": "2026-10-17T17:39:42.696660Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 8
+        },
+        {
+          "trial": "bacteriophage-competition-isolat__m5rfpLA",
+          "finished": true,
+          "started_at": "2026-10-17T17:40:07.045360Z",
+          "finished_at": "2026-10-17T17:45:10.747220Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T17:40:11.372038Z",
+            "finished_at": "2026-10-17T17:44:45.931713Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 10
+        },
+        {
+          "trial": "black-string-page-time-isolated__tmn4EhJ",
+          "finished": false
+        }
+      ]
+    },
+    {
+      "job": "theophyseval-gpt6-astra-realistic-single-v1",
+      "planned_trials": 46,
+      "job_finished": false,
+      "completed_trials": 3,
+      "created_trial_dirs": 4,
+      "exception_counts": {},
+      "step_exception_counts": {},
+      "trials": [
+        {
+          "trial": "autonomous-de__KXnTVma",
+          "finished": true,
+          "started_at": "2026-10-17T17:31:39.662062Z",
+          "finished_at": "2026-10-17T17:36:04.041983Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T17:34:29.806397Z",
+            "finished_at": "2026-10-17T17:35:36.794549Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 7
+        },
+        {
+          "trial": "axion-dielectric-conversion__JXmjNEL",
+          "finished": true,
+          "started_at": "2026-10-17T17:36:04.048854Z",
+          "finished_at": "2026-10-17T17:39:16.980402Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T17:36:06.868750Z",
+            "finished_at": "2026-10-17T17:38:51.948064Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 8
+        },
+        {
+          "trial": "bacteriophage-competition__TruQrUh",
+          "finished": true,
+          "started_at": "2026-10-17T17:39:16.986841Z",
+          "finished_at": "2026-10-17T17:44:22.229155Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T17:39:20.046342Z",
+            "finished_at": "2026-10-17T17:43:55.981940Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 10
+        },
+        {
+          "trial": "black-string-page-time__m9ZQwmL",
+          "finished": false
+        }
+      ]
+    }
+  ],
+  "feedback_exposed_by_monitor": false,
+  "official_score": null
+}
