@@ -1,0 +1,18 @@
+{
+  "task": "wilson-transfer-l2-sqrt-rayleigh-2026-10-16",
+  "owner": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": 959,
+  "base": "f45cd1e00e2362c8768ef6c7320577d1d42d0934",
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
+  "theorems_added": [
+    "PhysProof.WilsonTransferL2.inner_transfer_self_eq_norm_sqrtTransfer_sq",
+    "PhysProof.WilsonTransferL2.re_inner_transfer_self_eq_norm_sqrtTransfer_sq",
+    "PhysProof.WilsonTransferL2.transfer_apply_eq_zero_iff_sqrtTransfer_apply_eq_zero",
+    "PhysProof.WilsonTransferL2.norm_transfer_apply_le_norm_sqrtTransfer_apply",
+    "PhysProof.WilsonTransferL2.sqrtTransfer_pow_two_mul"
+  ],
+  "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
+  "jobs": "3517/3517",
+  "sorrys": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
