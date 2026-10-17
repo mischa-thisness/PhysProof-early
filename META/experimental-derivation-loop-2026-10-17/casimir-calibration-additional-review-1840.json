@@ -1,0 +1,18 @@
+{
+  "reviewer": "Codex branching-state cuts worker /root/dashboard_refresh_audit",
+  "result": "PASS",
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalCalibration.lean": "6f905f0f708bcd8d8e3669c4f086dbe09ea96175fdf03847a3db20136eebaf5b",
+    "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean": "4ccaed1318a6ace0714839583ce06c02524d21f5fdf85b9d0662132c4a815413"
+  },
+  "checks": [
+    "Finite numerator decomposition",
+    "Positive b-delta_b denominator floor and inverse fourth power term",
+    "Nonzero-mode derivative inversion",
+    "Populated distinct calibration and four-error controls",
+    "Primary Decca Eq2 and calibration paragraph versus exact tangent model limits"
+  ],
+  "findings": [],
+  "execution": "Read-only review; no writes/builds in reviewed tree",
+  "status": "Additional review recorded here after fixed CAS submission; source submission unchanged"
+}

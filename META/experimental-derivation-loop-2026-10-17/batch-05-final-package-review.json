@@ -1,0 +1,34 @@
+{
+  "recorded_at_utc": "2026-10-17T19:23:17.636380+00:00",
+  "reviewer": "Codex metrology-detection worker (/root/publication_verifier_review)",
+  "review_mode": "read-only source and archive inspection; no Lean builds or reviewer writes",
+  "verifier_sha256": "6d4ecfa0c798795303a2b11c2d43bd360080302ae3106427107f201e3da695bf",
+  "result": "PASS",
+  "new_consistency_fields": [
+    "raw_log",
+    "raw_log_sha256",
+    "source_after_sha256"
+  ],
+  "independent_actual_package_mutations": "All three mismatches rejected using branching final receipt",
+  "accepted_current_packages": {
+    "aharonov-bohm-interference": 9081,
+    "casimir-calibration": 9083,
+    "metrology-detection": 9085,
+    "branching-state-cuts": 9085
+  },
+  "branching": {
+    "head": "a391c4ea24c8fb1200fdec6910a891fd1af4dc67",
+    "signed_clean_head_verified": true,
+    "archive_members": 119,
+    "archive_sha256": "495f71ca956a27b21d4647b40aa4fedec83aa60ef0de6a633f18387ccc4c7921",
+    "full_log": "build-17-full.log",
+    "full_log_sha256": "bea870479dfc05d335fe88dab781fb3ce50b32f3aa57bc6cf80872a95f2667ba",
+    "full_exit": 0,
+    "full_jobs": 9085,
+    "root_lint": "PASS",
+    "explicit_root_and_both_targets": true,
+    "before_after_committed_current_archived_source_match": true,
+    "registry_state_at_reviewer_observation": "active; fixed submission/remote state checked separately by final root batch audit"
+  },
+  "scope_limit": "This focused follow-up reviews new receipt aliases and the final branching package; earlier independent reviews remain separate hash-bound records."
+}
