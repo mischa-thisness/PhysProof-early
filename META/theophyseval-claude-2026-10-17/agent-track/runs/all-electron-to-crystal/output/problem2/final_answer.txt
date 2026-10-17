@@ -1,0 +1,61 @@
+=====================================================================
+PROBLEM 2 ANSWER SHEET
+=====================================================================
+Fill in the value on every line. Do not add, remove, rename or
+reorder any line. Potentials in hartree, charges dimensionless,
+coefficients in the units implied by r in bohr. Signed values, at
+least eight digits after the decimal point (or scientific notation
+with at least seven significant digits).
+
+--- RESULT 4a : TM COEFFICIENTS -------------------------------------
+B    s    c2    +5.413286546186e-01
+B    s    c6    -3.498210321926e-01
+B    s    c8    +2.274252532496e-01
+B    s    c10    -5.821766207467e-02
+B    s    c12    +5.543374197992e-03
+B    p    c2    -1.097410570192e+00
+B    p    c6    +4.715742099060e-01
+B    p    c8    -2.535609503708e-01
+B    p    c10    +6.053833268758e-02
+B    p    c12    -5.571829690774e-03
+Mg   s    c2    +3.274663557634e-01
+Mg   s    c6    -1.989445542733e-02
+Mg   s    c8    +4.900786442481e-03
+Mg   s    c10    -4.584986238598e-04
+Mg   s    c12    +1.582986215316e-05
+Mg   p    c2    -1.072371354461e-01
+Mg   p    c6    +1.701794007562e-03
+Mg   p    c8    -5.450746402533e-04
+Mg   p    c10    +6.571365409718e-05
+Mg   p    c12    -2.740594478921e-06
+
+--- RESULT 4b : LOCAL (p) POTENTIAL AT THE ORIGIN ------------------
+B    p    Vion_0    -7.118469952240e+00
+Mg   p    Vion_0    -1.101508323709e+00
+
+--- RESULT 4c : AE CHARGE INSIDE THE CORE RADIUS --------------------
+B    s    Q_AE_rc    +3.334102414520e-01
+B    p    Q_AE_rc    +2.952413501538e-01
+Mg   s    Q_AE_rc    +3.464743197677e-01
+
+--- RESULT 4d : POTENTIAL AT THE CORE RADIUS ------------------------
+B         Vion_rc_plus_Zval_over_rc    -3.685694608300e-04
+Mg        Vion_rc_plus_Zval_over_rc    -3.057597527013e-03
+=====================================================================
+
+Notes.
+
+cK
+    Troullier-Martins coefficient of r^K in the exponent of the pseudo
+    radial function R = r^l exp(c0 + c2 r^2 + ... + c12 r^12) inside
+    r_c. c0 and c4 are not asked for.
+
+Vion_0
+    Unscreened p-channel (local) pseudopotential at r = 0.
+
+Q_AE_rc
+    All-electron reference charge inside the core radius,
+    int_0^rc P_AE^2 dr with int_0^inf P_AE^2 dr = 1, no occupation.
+
+Vion_rc_plus_Zval_over_rc
+    Unscreened pseudopotential at r_c plus Z_val / r_c.
