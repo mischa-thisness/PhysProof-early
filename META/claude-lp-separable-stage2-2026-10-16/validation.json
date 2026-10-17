@@ -1,0 +1,117 @@
+{
+  "task": "claude-lp-separable-stage2-2026-10-16",
+  "author": "Claude Fable worker loop",
+  "session_id": null,
+  "base": "8db949941d1a60cb4592add8e0ecf68059735c9e",
+  "base_note": "Tip of the stage-1 branch claude/lp-separable (task claude-lp-separable-2026-10-16, reviewed predecessor). Reason: this stage consumes its lp separability theorem PhysProof.lp.separableSpace_of_countable (PhysProof/Mathlib/LpSeparable.lean) and its SeparableSpace (OneParticleSpace m hm) instance (ScalarField.lean).",
+  "branch": "claude/lp-separable-stage2",
+  "scope": [
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean (new declarations only)",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean (cross-claim note: this file was held by the stage-1 claim; stage 2 is sequenced on the stage-1 tip and edits ONLY the freeScalarField_separable_axiom declaration, its pins/control, and the prose the change falsified — module docstring, session-239 axiom-block docstring, three audit-trace comments)",
+    "META/claude-lp-separable-stage2-2026-10-16"
+  ],
+  "files_changed": [
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean (+208 lines, 0 deletions: import PhysProof.Mathlib.LpSeparable; block after bosonSectorInner_tprod_tprod inside namespace BoseFockSpace)",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean (axiom -> same-name same-statement private theorem with pins and an explicit-instance-path control; prose corrections only elsewhere)",
+    "META/claude-lp-separable-stage2-2026-10-16/README.md (new)",
+    "META/claude-lp-separable-stage2-2026-10-16/validation.json (new)",
+    "META/claude-lp-separable-stage2-2026-10-16/build-FockSpace.log.gz (new)",
+    "META/claude-lp-separable-stage2-2026-10-16/build-ScalarField.log.gz (new)"
+  ],
+  "declarations": [
+    "PhysProof.BoseFockSpace.tprodAlg (private def; SymmetricPower.tprod ℂ typed as MultilinearMap ℂ (fun _ : Fin n => h) (BosonNParticleSpaceAlg h n))",
+    "PhysProof.BoseFockSpace.norm_tprodAlg_le (private lemma; ‖tprodAlg h n g‖ ≤ n! * ∏ i, ‖g i‖)",
+    "PhysProof.BoseFockSpace.continuous_tprodAlg (private lemma; Continuous (tprodAlg h n))",
+    "PhysProof.BosonNParticleSpaceAlg.separableSpace (theorem)",
+    "PhysProof.BosonNParticleSpace.instSeparableSpace (instance)",
+    "PhysProof.BosonNParticleSpace.separableSpace (theorem alias of the instance, pinned)",
+    "PhysProof.BoseFockSpace.instSeparableSpace (instance)",
+    "PhysProof.BoseFockSpace.separableSpace (theorem alias of the instance, pinned)",
+    "PhysProof.freeScalarField_separable_axiom (private axiom -> private theorem, same name, byte-identical statement)"
+  ],
+  "signatures_as_built": {
+    "BosonNParticleSpaceAlg.separableSpace": "∀ (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] [TopologicalSpace.SeparableSpace h] (n : ℕ), TopologicalSpace.SeparableSpace (BosonNParticleSpaceAlg h n)",
+    "BosonNParticleSpace.instSeparableSpace": "∀ (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] [TopologicalSpace.SeparableSpace h] (n : ℕ), TopologicalSpace.SeparableSpace (BosonNParticleSpace h n)",
+    "BoseFockSpace.instSeparableSpace": "∀ (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] [TopologicalSpace.SeparableSpace h], TopologicalSpace.SeparableSpace (BoseFockSpace h)",
+    "freeScalarField_separable_axiom": "private theorem freeScalarField_separable_axiom (m : ℝ) (hm : 0 < m) : TopologicalSpace.SeparableSpace (ScalarFockSpace m hm)"
+  },
+  "plan_fixes_and_hazards": {
+    "line_anchors_drift": "applied: every ScalarField edit anchored by exact-string replacement on the landed stage-1 tip, never by line number",
+    "b4_naming": "applied: b3 and b4 declared inside namespace BoseFockSpace with _root_.PhysProof. prefixes; #check receipt in the build log shows PhysProof.BosonNParticleSpaceAlg.separableSpace / PhysProof.BosonNParticleSpace.instSeparableSpace",
+    "root_pin": "not done here (PhysProof.lean out of scope): integrator request below for assert_axiom_retired; the assert_pure_kernel pin sits next to the private theorem in ScalarField.lean",
+    "mathlibdebt_claimed": "not touched; ledger entry request deferred to the integrator after that claim releases",
+    "step0_completespace": "settled by the #check receipt: bosonSectorInner_tprod_tprod carries [CompleteSpace h]; every stage-2 declaration in FockSpace.lean inherits it; documented in the block header and in both public docstrings; no omit attempted",
+    "b1_cosmetic": "applied: rw [← inner_self_eq_norm_sq (𝕜 := ℂ)] (explicit 𝕜 needed, found by probe)",
+    "docstring_second_countable": "applied: no SecondCountableTopology instance declared; docstrings say it follows from UniformSpace.secondCountable_of_separable; one control example checks SecondCountableTopology (BoseFockSpace h) := inferInstance",
+    "H1": "two rfl controls in-file (toAddCommGroup = AddCon.addCommGroup, toNormedSpace.toModule = SymmetricPower.module) plus tprodAlg h n g = SymmetricPower.tprod ℂ g := rfl",
+    "H2": "span_tprod_eq_top consumed in term mode via have htop : (... : Submodule ℂ (BosonNParticleSpaceAlg h n)) = ⊤ := SymmetricPower.span_tprod_eq_top ℂ (Fin n) h; rw [htop, Submodule.top_coe] at hs",
+    "H3": "two explicit-instance-path examples (metric path through BosonNParticleSpace.instNormedAddCommGroup, uniform path through BosonNParticleSpace.instUniformSpace) resolve by inferInstance",
+    "H4": "freeScalarField_separable_axiom proved by inferInstanceAs on BoseFockSpace (OneParticleSpace m hm); control example states SeparableSpace at the explicit metric topology of the anonymous NormedAddCommGroup instance on ScalarFockSpace and closes by the theorem",
+    "private_chain_binders": "norm_tprodAlg_le consumes BosonNParticleSpaceAlg.inner_eq h n (explicit h n), bosonSectorInner_tprod_tprod h n g g and bosonGramPerm_abs_le h g g (implicit {n}); all three read-only",
+    "no_fact_instance": "ENNReal.ofNat_ne_top passed as the explicit hypothesis to PhysProof.lp.separableSpace_of_countable; no global Fact ((2:ℝ≥0∞) ≠ ⊤) added",
+    "name_resolution": "brick (c) names PhysProof.lp.separableSpace_of_countable explicitly"
+  },
+  "build_commands": [
+    "cd /home/mischa/projects/PhysProof/.worktrees/claude-lp-separable-stage2 && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Mathlib.LpSeparable",
+    "cd /home/mischa/projects/PhysProof/.worktrees/claude-lp-separable-stage2 && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.FockSpace",
+    "cd /home/mischa/projects/PhysProof/.worktrees/claude-lp-separable-stage2 && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.ScalarField"
+  ],
+  "build_exit": {
+    "PhysProof.Mathlib.LpSeparable": 0,
+    "PhysProof.Physics.QFT.FreeField.FockSpace": 0,
+    "PhysProof.Physics.QFT.FreeField.ScalarField": 0
+  },
+  "build_history": "FockSpace: first build failed on one control example (unknown constant TopologicalSpace.SecondCountableTopology — the class is root-level SecondCountableTopology); every proof and pin had already passed in that run; renamed and rebuilt, exit 0. ScalarField: built once (exit 0) to measure the #print axioms traces, then the three audit-trace comments were rewritten with the measured count and the H4 control sharpened, then rebuilt (exit 0); the archived log is the final build.",
+  "build_log": [
+    {
+      "path": "META/claude-lp-separable-stage2-2026-10-16/build-FockSpace.log.gz",
+      "module": "PhysProof.Physics.QFT.FreeField.FockSpace",
+      "sha256": "0908b0075bc1c0f37cf01b846da651ad152cc75d372e11c93e49c17ae1c4644f",
+      "tail": "Build completed successfully (8273 jobs)."
+    },
+    {
+      "path": "META/claude-lp-separable-stage2-2026-10-16/build-ScalarField.log.gz",
+      "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "sha256": "128104915b617c880e4a336173f45554a87800d08d5b063f17eb3b8b4878703c",
+      "tail": "Build completed successfully (8314 jobs)."
+    }
+  ],
+  "build_warnings": "No warnings or errors on any added line of FockSpace.lean (block lines 3048-3256) or on any edited line of ScalarField.lean; the pre-existing warnings in both files (unused section variables on sibling private lemmas, longLine on pre-existing lines, push_neg deprecation) are unchanged.",
+  "axioms": [
+    "'PhysProof.BosonNParticleSpaceAlg.separableSpace' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.BosonNParticleSpace.separableSpace' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.BoseFockSpace.separableSpace' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.freeScalarField_isWightman' depends on axioms: [propext, Classical.choice, Quot.sound] + 14 named project axioms: freeScalarField_covariance_axiom, freeScalarField_energyMomentumOp_axiom, freeScalarField_jointSpectralMeasure_axiom, freeScalarField_locality_axiom, freeScalarField_momentum_selfAdjoint_axiom, freeScalarField_poincareRep_axiom, freeScalarField_poincareRep_domain_axiom, freeScalarField_poincareRep_mul_axiom, freeScalarField_poincareRep_one_axiom, freeScalarField_poincareRep_unitary_axiom, freeScalarField_spectralCondition_axiom, freeScalarField_translations_generated_axiom, freeScalarField_vacuum_invariant_axiom, freeScalarField_vacuum_unique_axiom (no sorryAx)",
+    "'PhysProof.freeScalarField_massGap' depends on axioms: same 17 as freeScalarField_isWightman (3 standard + the same 14 named; no sorryAx)",
+    "'PhysProof.freeScalarField_twoPoint' depends on axioms: same 17 as freeScalarField_isWightman (3 standard + the same 14 named; no sorryAx)"
+  ],
+  "axiom_count_measurement": "Stage-1 base (META/claude-lp-separable-2026-10-16/build-ScalarField.log.gz): freeScalarField_isWightman / _massGap / _twoPoint each depend on 15 named project axioms including freeScalarField_separable_axiom. After this change: 14, the same list minus freeScalarField_separable_axiom. The pre-existing audit-trace comments said 16 (s904); that number was already stale at the stage-1 base (one retirement between s904 and now is not this task's). Rewritten with the measured 14 and the provenance of both earlier numbers.",
+  "pins": [
+    "assert_no_sorry + assert_pure_kernel on PhysProof.BosonNParticleSpaceAlg.separableSpace, PhysProof.BosonNParticleSpace.separableSpace, PhysProof.BoseFockSpace.separableSpace (FockSpace.lean, after the block)",
+    "assert_no_sorry + assert_pure_kernel on freeScalarField_separable_axiom (ScalarField.lean, directly after the theorem)"
+  ],
+  "controls": [
+    "FockSpace.lean: H1 rfl x3; BosonNParticleSpaceAlg.separableSpace h n as a term; inferInstance on BosonNParticleSpace h n; H3 explicit metric path; H3 explicit uniform path; inferInstance on BoseFockSpace h; SecondCountableTopology (BoseFockSpace h) by inferInstance; #check receipts on bosonSectorInner_tprod_tprod and the three public declarations",
+    "ScalarField.lean: H4 explicit-instance-path example closed by freeScalarField_separable_axiom m hm"
+  ],
+  "sorry_count": 0,
+  "axiom_retired": "freeScalarField_separable_axiom (ScalarField.lean) — same name, byte-identical statement, now a private theorem; ScalarField.lean declares 14 private axioms (15 before)",
+  "remaining_work": "None for the proof. Integrator items below. A later task could drop the mathematically unused [CompleteSpace h] binder from the sector results by restating the private tprod inner-product lemma chain outside the BoseFockSpace section (frozen here).",
+  "limits": [
+    "[CompleteSpace h] on every stage-2 FockSpace declaration is a section-binder artifact (documented), not a mathematical hypothesis.",
+    "The constant n! in norm_tprodAlg_le is a crude bound; the operator norm of tprod is √(n!); nothing sharper is claimed.",
+    "No orthonormal basis, dimension count, or SecondCountableTopology declaration; second countability follows from Mathlib's global UniformSpace.secondCountable_of_separable (one control example).",
+    "The name freeScalarField_separable_axiom on a theorem is naming debt kept on purpose (downstream field reference unchanged); docstring and prose say THEOREM and name the task.",
+    "ScalarField.lean still carries 14 private axioms; nothing is claimed about them.",
+    "Nothing pushed; no root wiring; no dotfile stores touched."
+  ],
+  "integrator_requests": [
+    "PhysProof.lean: add `assert_axiom_retired \"PhysProof.freeScalarField_separable_axiom\"` (house convention for retirement-by-proof, next to the stones_theorem_bijection_nontrivial_axiom precedent at ~:1129) and `import PhysProof.Mathlib.LpSeparable` next to the other PhysProof.Mathlib.* imports (FockSpace.lean now imports it, so the shim is already root-reachable; the explicit root import is the stage-1 request, still open).",
+    "PhysProof/Axioms/MathLibDebt.lean (~:863-876, held by claim claude-cameron-martin-retire-2026-10-16 at planning time): drop or annotate the ledger string \"freeScalarField_separable_axiom\" per the file's own convention for retired names, after that claim releases.",
+    "PhysProof/Util/AxiomCooccurrence.lean (~:365-369) prose '17 declared axioms each (16 since s904 ...)': re-measure with its own instrument; measured here: 14 named project axioms on freeScalarField_isWightman / _massGap / _twoPoint.",
+    "Regenerate the dotfile stores (.sorry-db, .axiom-*.json, .contagion-db, census) via the normal lifecycle; none were touched here.",
+    "Push branch claude/lp-separable-stage2 (coordinator pushes; nothing was pushed from the worktree). Merge after stage 1 (its tip is this branch's base)."
+  ],
+  "recorded_at": "2026-10-17T05:00:02Z"
+}
