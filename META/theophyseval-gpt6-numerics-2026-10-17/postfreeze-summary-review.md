@@ -51,3 +51,17 @@ private scratch directory, and an explicit output receipt path. No network
 or official job directory is required. The resulting receipt binds all input
 digests and this review script. The source report and earlier validation
 records remain unchanged.
+
+## Portable-checker correction
+
+The independent review was repeated against signed source-worker followup
+`fde6224a0692627aaca22e8c0006832b8db0b09d`. The report remains byte-identical.
+The revised verifier recomputes row-derived aggregate fields, relates each
+automatic status and collector score to its raw reward, enforces all 17
+synthetic control names/outcomes, and binds a fixed reviewed identity projection.
+All four original mutation probes are now rejected, and the unchanged report
+passes all 34 portable checks (including 21 mutation controls). The independent
+100-row/freeze-manifest review also passes again. Evidence is appended as
+`postfreeze-summary-review-followup.json`; the original accepted-mutation
+receipt is preserved. The projection hash guards this reviewed report's source
+identities; it does not substitute for hashing private source bytes.
