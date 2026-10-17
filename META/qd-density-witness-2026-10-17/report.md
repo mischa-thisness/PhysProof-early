@@ -1,0 +1,29 @@
+# QD density witness derivation
+
+Worker: Codex density witness worker. Investigation qd-density-witness-2026-10-17; session unassigned. Dependency base `a391c4ea24c8fb1200fdec6910a891fd1af4dc67` is the reviewed all-cut branching-state submission. The new modules extend its explicit finite ensemble statement to positive trace-one density operators and their Born measurement. No predecessor source or measurement metadata is edited.
+
+The target projector and its complement form a binary POVM. The matrix trace of two rank-one densities is calculated directly, avoiding the pinned dependency's unproved `MState.pure_inner`. Finite nonnegative normalized mixtures yield genuine density operators; measurement linearity is then derived at those densities. The witness `cutCeiling I - |targetB><targetB|` is nonnegative on every density with a finite representation by normalized products across nonempty proper cuts. Negative expectation excludes that representation. The predicate deliberately names finite representability; no theorem silently identifies arbitrary reconstructed laboratory matrices with a product ensemble.
+
+Controls include the ideal target, an attaining cut product, product-mixture densities realizing every scalar in the archived interval, and the predecessor's two different assigned cuts. Different assigned cuts are a property of this representation, not a proof that no common-cut representation exists. A phase-flipped branching target tests the false converse: it has zero fidelity to the original target while its own target witness excludes every allowed cut-product mixture.
+
+## Primary-source boundary
+
+[Chen et al., arXiv:1808.07388v2](https://arxiv.org/html/1808.07388v2), Eq.1 supplies the branch structure. Section III and the supplement report local Pauli tomography, 729 settings, eigenvalue post-processing and Monte Carlo error bars. Our binary ideal projector computes the fidelity functional; it is not asserted to be the laboratory instrument. Raw-count ingestion, local measurement decomposition, reconstruction, detector calibration and confidence coverage remain open. Existing values and uncertainties stay bytewise unchanged.
+
+[Bourennane et al., arXiv:quant-ph/0309043](https://arxiv.org/html/quant-ph/0309043), Eqs.1-2 and Appendix Eq.13 motivate the witness and all-cut ceiling. Eqs.3-4 explicitly separate its implementation through local measurements. This lane proves the finite ideal observable, not that experimental implementation. Neither the synthetic product densities nor the phase-flipped control are claims about the measured density.
+
+The science-audit deterministic self-tests pass (6 suites; 20 enrichment checks). Its offline untitled audit retains 56 pre-existing suspect entries; it was redirected to owned META before invocation. No broad citation repair is undertaken.
+
+## Bounded Casimir continuation, not a theorem of this lane
+
+The finite-motion predecessor `f7ce094cc74d7854cf049028f54d04eed69dda11` proves a torque/secant remainder, not a nonlinear oscillation period. A useful next step defines `U(x) = - integral_0^x torque(s) ds`. If `|torque(x)+K*x| <= D*x^2`, with `D = C*|b|^3/2` throughout the excursion, one can aim to derive `|U(x)-K*x^2/2| <= D*|x|^3/3`. Along an actual solution `q'=v`, `I*v'=torque(q)`, the corresponding energy should be conserved. A barrier at both ends, initial interior position and continuity can then certify confinement on the solution's already-established interval.
+
+A sufficient barrier condition for initial bounds A,V and radius R is `K*A^2/2 + D*A^3/3 + I*V^2/2 < K*R^2/2 - D*R^3/3`. Useful existing routes include `IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt`, `intervalIntegral.integral_deriv_eq_sub`, `PhysProof.time_translation_implies_energy_conservation` and `PhysProof.hamiltonian_energy_conservation`. Mathlib's `dist_le_of_approx_trajectories_ODE_of_mem` itself requires confinement. A nonlinear inhabited trajectory and turning/return-time arguments remain necessary before a finite-amplitude period bound; damping and fitted experimental resonance are separate again. Decca's [primary Eq.2](https://arxiv.org/html/quant-ph/0306136v2) is a small-amplitude/high-Q relation and does not authenticate a curvature envelope. These are future-work notes only.
+
+## Verification and handoff
+
+Final targeted build-05 passed 8,356 jobs with 24 strict pure-kernel guards and no new-module warnings. Separate preflight-06 found all 9,087 jobs up to date; it is not the full-build receipt. Normal full build-full-07 explicitly named PhysProof and both new modules, passed 9,087 jobs, and replayed the root linter result with zero errors. Source hashes stayed frozen across both invocations. This is local incremental private-cache evidence, not a new whole-environment kernel replay or hosted CI.
+
+Root independently reviewed the final source hashes and compared the successful earlier candidate to final bytes. Only sequential-tactic cleanup followed the mathematical review. The archive preserves three failed candidates, the first passing candidate's style warnings, final targeted run, preflight and actual full run. Scoped statement, axiom-discharge, vacuity and PLAIN checks pass. Eight named predecessor/data/root/pin files and every previously tracked file remain unchanged.
+
+Integration must add desired imports separately; this worker preserves PhysProof.lean. The branch is prepared for normal signed push and fixed registry submission, distinct from integration and publication. Final machine receipts are validation.json, full-build-receipt.json, claim-ledger.json, review.json and logs-manifest.json. Experimental reconstruction, local readout implementation, calibration, statistical coverage and general finite-representation equivalence remain owner decisions.
