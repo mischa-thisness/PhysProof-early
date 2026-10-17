@@ -28,6 +28,7 @@ EXPECTED_STEPS = (
     'plane-wave-crystal-scf',
 )
 IDENTITIES = Path(__file__).resolve().parent / 'official-task-identities.json'
+TASK_NAMES = Path(__file__).resolve().parent / 'official-task-name-map.json'
 
 
 def sha256(path):
@@ -36,6 +37,9 @@ def sha256(path):
 
 def completed_snapshot(jobs_dir, freezes):
     expected_names = json.loads(IDENTITIES.read_text())['jobs']
+    names = json.loads(TASK_NAMES.read_text())
+    if names['identity_manifest_sha256'] != sha256(IDENTITIES):
+        raise ValueError('Declared-name mapping is not bound to pinned identities')
     snapshots = []
     for name, (track, count) in sorted(EXPECTED_JOBS.items()):
         job = jobs_dir / name
@@ -46,11 +50,18 @@ def completed_snapshot(jobs_dir, freezes):
                 or state['completed_trials'] != count
                 or state['created_trial_dirs'] != count):
             raise ValueError('Required job is incomplete or has unexpected attempts: ' + name)
-        actual_names = [json.loads((job / trial['trial'] / 'result.json').read_text())['task_name']
-                        for trial in state['trials']]
+        results = [json.loads((job / trial['trial'] / 'result.json').read_text())
+                   for trial in state['trials']]
+        # The preregistered manifest names directories. Harbor reports released
+        # task.name values, including a namespace and a pinned 'specturm' typo.
+        # Verify both independently instead of fuzzy-normalizing either name.
+        actual_names = [Path(result['config']['task']['path']).name for result in results]
         if len(set(actual_names)) != count or set(actual_names) != set(expected_names[name]):
             raise ValueError('Completed task identities differ from the pinned task set: ' + name)
-        for trial in state['trials']:
+        for identity, result in zip(actual_names, results):
+            if result['task_name'] != names['jobs'][name][identity]['declared_task_name']:
+                raise ValueError('Reported task name differs from pinned metadata: ' + identity)
+        for trial, identity in zip(state['trials'], actual_names):
             if name.endswith('-multistep-v1'):
                 steps = tuple(s['step_name'] for s in trial.get('steps', []))
                 # Early infrastructure failure may prevent later stages from being
@@ -59,6 +70,7 @@ def completed_snapshot(jobs_dir, freezes):
                     raise ValueError('Unexpected multi-step order: ' + trial['trial'])
             freeze = freezes / (name + '--' + trial['trial'] + '.json')
             snapshots.append({'job': name, 'track': track, 'trial': trial['trial'],
+                              'task_identity': identity,
                               'freeze_file': freeze.name, 'freeze_sha256': sha256(freeze),
                               'result_sha256': sha256(job / trial['trial'] / 'result.json')})
     return snapshots
@@ -69,11 +81,13 @@ def freeze_all(jobs_dir, freezes, seal):
     value = {'sealed_utc': datetime.now(timezone.utc).isoformat(),
              'scope': 'All 94 task submissions across both tracks; grader feedback not exposed.',
              'expected_task_identities_sha256': sha256(IDENTITIES),
+             'declared_task_names_sha256': sha256(TASK_NAMES),
              'trials': snapshot}
     if seal.exists():
         prior = json.loads(seal.read_text())
         if (prior['trials'] != snapshot
-                or prior['expected_task_identities_sha256'] != value['expected_task_identities_sha256']):
+                or prior['expected_task_identities_sha256'] != value['expected_task_identities_sha256']
+                or prior['declared_task_names_sha256'] != value['declared_task_names_sha256']):
             raise ValueError('Existing final submission seal does not match')
         return prior
     with seal.open('x') as handle:
@@ -110,6 +124,7 @@ def collect_scores(jobs_dir, freezes, seal):
         raise ValueError('Final answer freeze must be created before feedback access')
     frozen = json.loads(seal.read_text())
     if (frozen['expected_task_identities_sha256'] != sha256(IDENTITIES)
+            or frozen['declared_task_names_sha256'] != sha256(TASK_NAMES)
             or frozen['trials'] != completed_snapshot(jobs_dir, freezes)):
         raise ValueError('Final answer freeze no longer matches')
     rows = []
@@ -118,7 +133,7 @@ def collect_scores(jobs_dir, freezes, seal):
     for entry in frozen['trials']:
         path = jobs_dir / entry['job'] / entry['trial'] / 'result.json'
         result = json.loads(path.read_text())
-        task = result['task_name']
+        task = entry['task_identity']
         parent_exception = (result.get('exception_info') or {}).get('exception_type')
         task_rewards.append({'track': entry['track'], 'task_name': task,
                              'raw_task_rewards': scalar_rewards(result.get('verifier_result')),

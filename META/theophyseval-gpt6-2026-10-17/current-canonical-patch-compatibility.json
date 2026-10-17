@@ -1,0 +1,67 @@
+{
+  "checked_utc": "2026-10-17T22:39:17.295154+00:00",
+  "canonical_head": "887367aff38d5ed8a8522d038aa3d182ac965094",
+  "root_head_before_final_publication_commit": "e3dfcc93e53696c8817e2f85d13688079453cdab",
+  "scope": "Read-only current canonical compatibility check: generated private patches and git apply --check only. No route, import, index, canonical checkout, or claim mutated. Combined integration build still required.",
+  "checks": [
+    {
+      "name": "publication",
+      "check_exit_code": 0,
+      "prepared_patch_sha256": "c5b6db8198eda1724b2abc763c8543bb4657f77b80db749b459794d59191abd3",
+      "preparation": {
+        "schema_version": 1,
+        "action": "prepare_patch_only_no_application",
+        "checkout": "/home/mischa/projects/PhysProof",
+        "input_sha256": {
+          "dashboard/src/index.js": "f390e73bab0dd5ecce0dc70a7d3b5020f0a3c203a00795dc5624dcb3c0a6f11a",
+          "dashboard/src/html/papers.js": "9c2f40bc74e161ae29feb3307791fe12c2554e86b48fbb0fafe57559d15b6ba8",
+          "dashboard/src/lib/site-registry.js": "47670084953dac78748331465d581e49716c605303518f6b096633ca9fd49d1d",
+          "dashboard/src/lib/reading-guide.js": "6e293ecae53ad7dbfdadfffd5b4f6176e3e69e2ebab8b349ef724e08a0b5f34c",
+          "dashboard/esbuild.config.mjs": "149c2c33a418de34fb07b4b00a214716df5c5923da3f7a5cbc618cc8c8965f46",
+          "dashboard/src/data/glossary-coverage.json": "94bfea5d586e79198435442ca4134e40fb0469bb1360eb66dad5b071e5928fa8",
+          "Papers/README.md": "e23e118ba50e6e2b9553ae6acc606c7448978a83add4837facc2422f656765ef"
+        },
+        "output_sha256": {
+          "dashboard/src/index.js": "ab19bb4058f83232251687f019990e348df55b5008d3a7917861738d61861607",
+          "dashboard/src/html/papers.js": "7a10748cdf446a6e2201827e5d0ef9c441da55f091192a3cb3a7c8d4eda80925",
+          "dashboard/src/lib/site-registry.js": "18bddb1ee0741a797cf88ef429ddc2abca03e8e353a50999df9cc7861e5e4906",
+          "dashboard/src/lib/reading-guide.js": "41bd8df05fa8a7d992d50e9e8c87e079bb269b12331111f78ec02af7c44213ab",
+          "dashboard/esbuild.config.mjs": "656d4ed1067de0b4df50acd6da4ba3ce42361383ad89415cd230355763b3f009",
+          "dashboard/src/data/glossary-coverage.json": "bec1ae8695277062c743dfa9ea0b7ce8bdb804a227c1b184380e9e4f15beed52",
+          "Papers/README.md": "a2bd3603adf83289f0dcee914db1f83edda6e44df121c5d25b1f5fe52d9499f4"
+        },
+        "patch_sha256": "c5b6db8198eda1724b2abc763c8543bb4657f77b80db749b459794d59191abd3",
+        "requires_named_integrator_and_claim_resolution": true,
+        "publication_status": "unapplied_unbuilt_unpublished",
+        "public_inputs_required": [
+          "main.tex",
+          "index.html",
+          "build_web.py",
+          "web-receipt.json",
+          "publication-audit.json",
+          "source-audit.json"
+        ],
+        "limits": "This does not inspect paper evidence, authenticate results, build the complete Worker, compile Lean, or establish a successful deployment."
+      }
+    },
+    {
+      "name": "supplement",
+      "check_exit_code": 0,
+      "prepared_patch_sha256": "4fca4835df9bcb5adebcf3924e64e018a5bc055d6bef0ca6c621d782e81a2b75",
+      "preparation": {
+        "scope": "Prepared changes only; integrator must review/apply and run combined full build",
+        "patch_sha256": "4fca4835df9bcb5adebcf3924e64e018a5bc055d6bef0ca6c621d782e81a2b75",
+        "files": {
+          "PhysProof.lean": {
+            "before_sha256": "396c62d9fa10c9921194d888c2342cd922ec4dfdc888346f2d171bda24321c3f",
+            "after_sha256": "83ae6dca48ed9c4b6032953749166524c76ecb3a048ca61f8b5e6271d0559320"
+          },
+          ".agents/skills/papers-index/SKILL.md": {
+            "before_sha256": "60586efeb6f0b1f3bbbc2760f4e55115565c31d427396c0b5510071bdfbe69ec",
+            "after_sha256": "c95157bd906ef144d35c1a511392726a0228dde15cebda8d725646a0694dd3fb"
+          }
+        }
+      }
+    }
+  ]
+}

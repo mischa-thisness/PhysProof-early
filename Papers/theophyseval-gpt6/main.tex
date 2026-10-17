@@ -35,10 +35,16 @@ prompt contains inconsistent curvature-domain declarations. We distinguish
 this defect from the algebra of a clearly stated extension.
 A separate audit checks thermal estimators for a 100-qutrit problem on small
 fixtures while leaving its requested numerical triple uncomputed.
-These are audit-assisted local results, not an official benchmark score or
-evidence of new physical phenomena. Official authenticated execution is in
-progress in this version; no score is reported. The paper supplies a protocol for comparing future
-model runs without passing reference answers to their solver contexts.
+These are audit-assisted local results, not evidence of new physical phenomena.
+Separately, 94 official task trials covering 50 problem stages in each of two
+tracks completed and were sealed before authoring contexts examined grades.
+The released graders returned 47 stage points out of 50 in each track: two
+numerical failures and one explicit zero-answer rejection account for the
+remaining stages. However, a connected search tool remained accessible in
+the nominally isolated track and returned scientific web content. That run
+is invalid as a closed-book evaluation. These checks assess final-answer agreement rather than
+derivation correctness. The paper records the evaluation protocol, its local
+adaptations and the post-freeze audit limits.
 \end{abstract}
 
 \section{Purpose, attribution and evidence}
@@ -73,8 +79,10 @@ authoring work; none of that context was supplied to the fresh official solvers.
 The public paper and selected solution narratives were visible to the audit
 context. Consequently, the local work is \emph{audit-assisted}, not blind.
 No hidden reference-answer or grading-specification contents were consulted
-to obtain the results reported here. Unknown training exposure cannot be
-excluded by a local file-access policy.
+to obtain the local calculations or official solver submissions. Grading
+implementations and frozen outputs were audited only after all submissions
+had been sealed. Unknown training exposure cannot be excluded by a local
+file-access policy.
 
 We distinguish five evidentiary objects:
 \begin{enumerate}
@@ -86,8 +94,10 @@ We distinguish five evidentiary objects:
 \item An official verifier accepts a frozen submission under its own rubric.
 \item An empirical observation tests correspondence with the physical world.
 \end{enumerate}
-The present contribution principally concerns the first three. It contains
-no new measurement and no official score.
+The present contribution concerns the first four. It contains no new
+measurement; the later sections report raw released-grader outcomes under
+disclosed local conditions, including an invalidated nominally isolated
+condition.
 
 \section{Materials and reproducibility}
 The repository base is
@@ -129,6 +139,12 @@ and its permitted scholarly-reference subset, rather than a complete audit
 of task, solution or grader contents. These counts
 measure access and scoped review, not exhaustive verification of every claim
 in every cited work.
+
+The downloadable 70-source ledger is the preserved pre-freeze scholarly
+review snapshot. Its historical dataset entry describes the scope before
+grading material was opened. A separate post-freeze grading audit records
+the later inspection of released graders; these two records describe
+different phases and must be read together.
 
 The method combined citation resolution, primary-text retrieval, scoped
 claim checking, arithmetic reproduction and adversarial review of the
@@ -196,7 +212,7 @@ A2e & $f_1=f_2\simeq0.05456445918$ & Numerical best-response search and two ODE 
 A3a & $\alpha(2)=7/19$ & Lean particle reduction and uniqueness \\
 A3c & $E=-0.3290909923$, $E_0=-0.5057045207$ & Seeded prescribed ensemble; independent simulation \\
 A5c & Six exhibited middle-band nodes, $E=19/73$ & Exact symbolic certificates plus Berry loops \\
-A5d & $C_{\rm occ}=+3$; indirect gap $0.01196036544$ & Two curvature algorithms and spectral optimization \\
+A5d & $C_{\mathrm{occ}}=+3$; indirect gap $0.01196036544$ & Two curvature algorithms and spectral optimization \\
 A11a & $R\simeq2.251747658$, $L\simeq2.904754993$ & Lean scalar-equation certificate under an extended domain \\
 \bottomrule
 \end{tabular}
@@ -382,7 +398,7 @@ global completeness are distinct claims.
 
 \subsection{A5d: topological and spectral numerical checks}
 For chirality $\phi=0.15$, the occupied three-band subspace has
-$C_{\rm occ}=+3$ under the forward-overlap plaquette convention specified in
+$C_{\mathrm{occ}}=+3$ under the forward-overlap plaquette convention specified in
 the prompt. Meshes $21^2$, $41^2$, $81^2$ and $121^2$ agree. Such integer
 agreement alone can conceal an underresolved curvature peak, so a second
 calculation integrates analytic-velocity Kubo curvature. It converges from
@@ -410,12 +426,12 @@ failure of a numerical root finder.
 For an explicitly extended real-coefficient model, consider only the scalar
 equations
 \begin{equation}
-V-\frac{2\widetilde k}{R^2}+\frac{V_{\rm BH}}{R^4}=0,
-\qquad \frac{2k}{L^2}=V-\frac{V_{\rm BH}}{R^4}.
+V-\frac{2\widetilde k}{R^2}+\frac{V_{\mathrm{BH}}}{R^4}=0,
+\qquad \frac{2k}{L^2}=V-\frac{V_{\mathrm{BH}}}{R^4}.
 \end{equation}
 They imply $k/L^2=V-\widetilde k/R^2$. We retain this equation in general;
 dividing to solve for $L^2$ requires additional nonzero conditions. For
-$k=3$, $\widetilde k=2$, $V=3/4$, $V_{\rm BH}=1$, the positive branch is
+$k=3$, $\widetilde k=2$, $V=3/4$, $V_{\mathrm{BH}}=1$, the positive branch is
 \begin{equation}
 R^2=\frac{8+2\sqrt{13}}3,
 \qquad L^2=\frac{3R^2}{(3/4)R^2-2}.
@@ -493,8 +509,9 @@ The submitted Lean module has 43 theorems and 86 transitive
 \code{assert_no_sorry} and \code{assert_pure_kernel} guards. The targeted wrapper
 build completed 3290 jobs. Principal dependency closures contain only the
 standard axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
-These checks reject admitted proofs and non-kernel shortcuts in the guarded
-closures. They do not establish that a physical interpretation is correct.
+These checks reject admitted proofs and dependencies on nonstandard axioms
+in the guarded closures. They do not establish that a physical
+interpretation is correct.
 A separate \code{leanchecker --fresh} replay of the earlier 38-theorem
 source passed in 674.32 seconds. The five finite-game theorems were added
 after that replay; all 38 prior theorem statements and proofs are preserved.
@@ -536,15 +553,16 @@ optimization calculations have not been promoted to Lean proofs.
 
 \section{Official-evaluation status and contamination controls}
 \label{sec:official}
-\textbf{Status in this version: official runs in progress; no score reported.}
+\textbf{Status in this version: all official runs completed and sealed;
+post-freeze audit results are reported separately from raw grades.}
 Authenticated retrieval obtained all 1039 official files, totaling
 13\,945\,964 bytes. Every file matches its authenticated Git-blob or LFS
 digest at the pinned release. Machine-readable access and hash receipts
 distinguish this infrastructure state from a scientific result. Fresh runs
-started for the 46 single-stage tasks in each track. Each receives one attempt,
+completed for the 46 single-stage tasks in each track. Each received one attempt,
 an explicit eight-hour solver limit and the release's two-CPU, 4-GiB memory
-configuration. The four-stage task has now also started in each track, using
-the controls described below. At most four trials run concurrently: one
+configuration. The four-stage task also completed in each track, using
+the controls described below. At most four trials ran concurrently: one
 single-stage and one four-stage trial per track. Container CPU quotas do not
 reserve dedicated cores: the 24-logical-CPU host also runs other project work,
 so measured time includes shared-host contention and provider latency. Model inference
@@ -553,7 +571,8 @@ track and disabled in the isolated track. The isolated agent permits
 \code{chatgpt.com}, \code{*.chatgpt.com}, \code{openai.com} and
 \code{*.openai.com} for provider transport. These are domain-level exceptions;
 they do not establish an endpoint-only inference restriction or zero network
-access. No grading feedback has been examined by the authoring context.
+access. The final answer seal preceded grading exposure to authoring and
+research contexts; no solver submission was revised after that exposure.
 
 The harness pins the release and records every downloaded file's hash.
 Fresh solver contexts receive the task instructions and permitted environment,
@@ -580,8 +599,8 @@ and legitimate task files persist. Synthetic controls retain the original
 failure and show that this cleanup prevents the tested watcher and late-write
 behaviors while preserving the file handoff. These are tests of the examined
 channel, not a proof of universal information-flow isolation. The already
-running single-stage jobs retain their original adapter; interpreting their
-eventual scores also requires checking trajectories for feedback access.
+running single-stage jobs retained their original adapter; their scores
+therefore also require the trajectory audit described below.
 
 A host-persisted monotonic clock supplies one 72\,000-second budget across
 the four solver stages. It starts before the first solver invocation, after
@@ -600,9 +619,9 @@ description of an isolated track without supplied literature. We preserve
 this release-level discrepancy as a limitation of that condition. Credentials and
 hidden grading material are not paper artifacts.
 
-The run uses one attempt per task, with no retries. All answers must be frozen before
-grading feedback is examined, and failures, timeouts and unattempted tasks
-must remain visible. Public-calculation results cannot substitute for fresh
+The run used one attempt per task, with no retries. All answers were frozen before
+grading feedback was examined. Failures and incomplete work remain visible.
+Public-calculation results cannot substitute for fresh
 official submissions. An official outcome would measure the specified model,
 harness, resources, task version and access condition together. A PhysProof
 augmentation should be labeled separately from an unmodified benchmark
@@ -624,7 +643,123 @@ score merely because Harbor also records a positive reward. A parent-level
 four-stage exception conservatively invalidates accepted scores for all four
 stages, while preserving their raw outcomes. Twelve synthetic checks and a
 separate review exercise these collection boundaries; they do not replace the
-later grading and trajectory audit.
+grading and trajectory audit.
+After the directory-name mapping correction, fourteen synthetic collection
+checks passed, including rejection of an unexpected directory and a changed
+post-seal name mapping. The earlier validation receipt is preserved.
+
+\subsection{Sealed execution and released-grader outcomes}
+All 94 task trials finished, yielding 100 stage records with no recorded
+task-level or stage-level execution exception. The seal was created at
+22:14:48 UTC on 17 October 2026, before the grade export at 22:15:06 UTC.
+It binds 1516 solver artifacts, totaling 951\,774\,824 bytes, plus every
+per-trial freeze and result record. All 291 retained rollout files identify
+\code{gpt-6-astra}, reasoning effort \code{ultra}, and solver working
+directory \code{/workspace} in their turn-context metadata.
+
+The first seal attempt correctly refused an identity mismatch: the original
+manifest listed directory names, while Harbor reported the released
+namespaced \code{task.name} values, including a released spelling error.
+Before any grading fields were exposed, an exact mapping from the pinned
+task metadata corrected this comparison. The original identities, failure
+receipt and mapping are retained. No task, output or scoring rule changed.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Track & Automatic passes & Numerical failures & Zero-answer rejection\\
+\midrule
+Isolated & 47 & 2 & 1\\
+Realistic & 47 & 2 & 1\\
+\bottomrule
+\end{tabular}
+\caption{Raw released-grader outcomes, with 50 problem stages per track.
+These counts do not certify the scientific derivations or establish an
+unmodified reproduction of the published experimental condition.}
+\end{table}
+
+Both tracks received 47 raw stage points out of 50 (94\%). The isolated
+track's access-control failure prevents treating this as a closed-book score.
+The two numerical failures were A1a, \code{boundary-layer-perturbations}, and
+A1d, \code{radiation-damping}. In A1b, the autonomous-DE task, both frozen submissions
+were scalar zero, which the released grader explicitly rejects. They were
+not substantive equations awaiting human adjudication. No human review was
+performed. The collector initially classified that task conservatively as
+manual-review-pending; its immutable raw export is retained alongside the
+post-freeze correction. Harbor's mean over 47 task directories instead gives
+44/47, because it collapses the four successful density-functional stages
+into one task reward.
+
+All 410 grading inputs were recomputed against authenticated release
+digests, and all 102 packaged grader runtimes and their wrappers were audited. The
+automatic checks compare final-answer data with released specifications,
+including shape, exact-rational or tolerance-based numerical constraints,
+integer and normalization requirements. They return binary acceptance;
+they do not require a derivation file or validate the solver's implementation.
+A private synthetic audit exercised all 100 nonmanual specification copies
+with accepted fixtures, gross numerical errors, malformed calls and missing
+answers, plus 17 independent controls: all 417 checks behaved as expected.
+These tests support the stated grading semantics, not the physical correctness
+of the reference values or every possible adversarial output.
+
+The two tracks also produced different resource histories despite identical
+grade vectors. Summed stage execution time was 16\,325.27 seconds for the
+isolated track and 18\,182.37 seconds for the realistic track. These are
+cumulative stage durations, not elapsed experiment duration or reserved CPU
+time. Provider usage and estimated-cost metadata are retained separately;
+they are not measured billing.
+
+\subsection{Post-freeze access and boundary audit}
+The access audit found a material isolation failure. Native web search was
+disabled in the isolated configuration, but a connected search-service tool
+remained available and returned external scientific content. Consequently,
+the nominally isolated run is invalid as a closed-book evaluation. Its raw
+grades and all failed-control evidence are retained; no selective retry or
+post-feedback answer revision was performed. The realistic run permitted
+web access, but still uses the disclosed local harness adaptations.
+
+The isolated traces contain 70 distinct connected-search calls across five
+stages: A1a (3 calls), A1c (8), A7a (38), A7d (19), and A11f (2).
+Of those calls, 57 return visible external text, 12 return only errors, and
+one has no visible returned content. All five affected stages contain
+successful scientific retrievals. The invalidation applies to the nominal
+isolated condition as a whole; post-hoc removal of affected tasks would
+define a different selected benchmark.
+
+The final trajectory and phase-boundary findings are recorded in the
+source-bound audit receipt. Screening all 291 frozen rollouts and reviewing
+flagged readable calls found no confirmed successful access to supplied
+graders, tests, reference answers or verifier logs, and no confirmed
+feedback-driven answer mutation. This is a bounded negative finding, not
+proof of absence. The retained logs contain 4560 encrypted reasoning entries
+with empty summaries, encrypted inter-agent message bodies and 33 truncated
+tool-return markers. These prevent a complete semantic inspection of every
+recorded event. Candidate file and process accesses were screened and
+representative provenance pairs were reviewed, not every subprocess program.
+Neither this audit nor a provider-domain allowlist establishes universal
+information-flow isolation or rules out unknown training exposure.
+
+In the realistic fermion-parity task, a scholarly search returned unsolicited
+public snippets about the benchmark. The reviewed snippets did not contain
+that task's reference answer. Subsequent retrievals targeted the original
+physics article, with no follow-up opening of the benchmark results. In the
+isolated Chern--Simons task, a connected device-inventory call returned an
+offline-device metadata record, without scientific content or a recorded
+follow-up device action. Private device details are excluded from the public
+evidence. Both observations remain disclosed rather than being erased by
+the aggregate grade vector.
+
+Both density-functional runs completed all four phases within the cumulative
+deadline. All eight adapter cleanup records report no remaining live
+post-baseline process, and the remaining budgets decrease without reset.
+The actual runs did not exercise cleanup failure or late-call refusal; those
+branches have only the earlier synthetic evidence. The parent result's
+verifier-mode field is null, so separate-mode support comes from the pinned
+adapted configurations and reviewed implementation. Guard and deadline logs
+were outside the original solver-artifact seal and are first hash-bound by
+the post-freeze audit. These observations do not provide a host-wide forensic
+guarantee or repair the connected-tool isolation failure.
 
 \section{Limitations and conclusions}
 The source inventory is complete relative to the explicitly enumerated
@@ -640,8 +775,9 @@ equations to reduced dynamics, uniqueness and an exact Lean answer, together
 with calculations whose weaker evidence grades remain explicit. The audit
 also shows where formal methods can sharpen a benchmark: they expose domain
 inconsistencies, distinguish an exhibited solution from uniqueness, and
-force nonzero conditions and modeling assumptions into view. Official
-benchmark acceptance and physical confirmation remain separate future tests.
+force nonzero conditions and modeling assumptions into view. Released-grader
+acceptance and physical confirmation remain different evidence grades; this
+investigation reports no new physical measurement.
 
 \appendix
 \section{Artifact map and reproduction}

@@ -1,0 +1,32 @@
+{
+  "checked_utc": "2026-10-17T22:36:24.522230+00:00",
+  "source_sha256": "dbaa152b47d1c3006cb3b90e369843612d2b0e0563ad3a530df3cf5ed3b0e926",
+  "command": [
+    "/usr/lib/chatgpt/resources/tectonic/tectonic",
+    "--untrusted",
+    "--outfmt",
+    "xdv",
+    "--keep-logs",
+    "--outdir",
+    "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-final-typeset-20261017T223624",
+    "/home/mischa/.codex/worktrees/theophyseval-gpt6/PhysProof/Papers/theophyseval-gpt6/main.tex"
+  ],
+  "exit_code": 0,
+  "xdv_files_generated": 1,
+  "pdf_files_generated": 0,
+  "overfull_or_error_lines": [
+    "warning: main.tex:752: Overfull \\hbox (11.92343pt too wide) in paragraph at lines 743--752",
+    "warning: main.tex:752: Overfull \\hbox (11.92343pt too wide) in paragraph at lines 743--752"
+  ],
+  "builtin_compiler": "Unavailable: uncached v33 bundle fetch failure",
+  "environment_overrides": {
+    "FONTCONFIG_FILE": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T183207/fonts.conf",
+    "FONTCONFIG_PATH": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T183207"
+  },
+  "output_sha256": {
+    "main.log": "1410af4bf13de6d9cfd87bfec9d50aac4420c889c5d04398b6791fb4ee42969f",
+    "main.xdv": "5aa19bcf5303921c69785eafe8ed4d5e0a20b50dec37b3475883f1ae835cb256",
+    "compiler.log": "33c3ee466ffdf828a5e36c399f69af4a5475055b504d1c569be3ade7b14df002"
+  },
+  "scope": "XDV source typesetting only; no replacement document or PDF; does not repair editor compiler"
+}

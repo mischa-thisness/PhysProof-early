@@ -1,0 +1,1320 @@
+{
+  "schema_version": 1,
+  "title": "From Physics Benchmark Answers to Lean Certificates: A Local Audit of TheoPhysEval in PhysProof",
+  "manuscript_sha256": "172c1f67df0884dad802ab8649575cbe337b54096429bfe3d1e93854765bf6fa",
+  "edition_date": "2026-10-17",
+  "author": {
+    "model": "GPT-6-Astra",
+    "runtime": "gpt-6-astra",
+    "reasoning_effort": "ultra",
+    "harness": "Codex",
+    "delegates": "Same model in separate research and review contexts"
+  },
+  "status": "Research manuscript; not peer reviewed; official execution complete; nominal isolated condition invalidated by connected search access",
+  "local_results": {
+    "condition": "Audit-assisted: public paper and selected solution narratives were visible",
+    "problem_count": 8,
+    "partial_problem_count": 1,
+    "unattempted_local_problem_count": 41,
+    "examples": [
+      {
+        "id": "A3a",
+        "result": "alpha(2)=7/19",
+        "evidence": "Particle moment ODE derivation, uniqueness and exact Lean certificate"
+      },
+      {
+        "id": "A2a",
+        "result": "V2/V1=3.227992717679945",
+        "evidence": "Quadrature and 60-digit special function evaluation"
+      },
+      {
+        "id": "A2d",
+        "result": "Payoffs (2/3, 1/3)",
+        "evidence": "Explicit conditional prior; Lean certificate for supplied finite matrix; narrative reduction unformalized"
+      },
+      {
+        "id": "A2e",
+        "result": "f1=f2 approximately 0.05456445918",
+        "evidence": "Numerical minimax candidate, not certified global optimum"
+      },
+      {
+        "id": "A3c",
+        "result": "Reproducible finite cyclic-shear ensembles",
+        "evidence": "Independent seeded ensembles and horizon sensitivity, not Lean proof"
+      },
+      {
+        "id": "A5c",
+        "result": "Six exhibited nodes; energy 19/73",
+        "evidence": "Exact symmetry-line polynomial and Sturm certificates; global completeness unproved"
+      },
+      {
+        "id": "A5d",
+        "result": "Occupied-band Chern number +3 under stated orientation",
+        "evidence": "Two numerical curvature methods and spectral optimization; no interval proof"
+      },
+      {
+        "id": "A11a",
+        "result": "R approximately 2.251747658;L approximately 2.904754993",
+        "evidence": "Conditional scalar-equation Lean certificate under explicitly extended curvature domain"
+      }
+    ],
+    "partial": {
+      "id": "A4b",
+      "scope": "Spectral estimators, nine exact local matrix identities and tiny-system numerical checks",
+      "requested_100_qutrit_triple_computed": false
+    }
+  },
+  "formal": {
+    "path": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+    "source_commit": "229afc803f5072f52c9e5252529dab9e24865ca2",
+    "source_sha256": "753ddacc4d69b90ccf6818336b6f0b420b6e0a293bc63ccb5abb4a33fe268c34",
+    "theorems": 43,
+    "guard_commands": 86,
+    "targeted_build_jobs": 3290,
+    "full_default_build_jobs": 9079,
+    "lint_errors": 0,
+    "scope": "Target and default root built separately; combined canonical integration remains pending",
+    "fresh_replay": {
+      "outcome": "Earlier 38-theorem source passed; expanded 43-theorem source deferred",
+      "earlier_source_sha256": "1608563417b0590f4e995f3034722b62c130819a6f37398c32211f2f7fdb8604",
+      "seconds": 674.32,
+      "kernel": "Lean 4.30.0-rc1 own kernel in a separate process, not an independently implemented checker"
+    }
+  },
+  "sources": {
+    "total": 70,
+    "scoped_primary_text": 66,
+    "partial_book_preview": 1,
+    "unavailable_article_bodies": 2,
+    "limited_dataset_record": 1,
+    "scope": "Access and scoped review do not establish exhaustive verification of every cited claim",
+    "temporal_scope": "Preserved pre-freeze scholarly-source audit; later released-grader review is a separate post-freeze audit",
+    "public_ledger_sha256": "28a81aac614c1a57ba81a49a55005533e14ab64e0917db94c0123ab6edfe596e"
+  },
+  "official_evaluation": {
+    "dataset": "RameshChandra1/TheoPhysEval",
+    "revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+    "files_verified": 1039,
+    "bytes_verified": 13945964,
+    "tracks": [
+      "realistic",
+      "isolated"
+    ],
+    "tasks_per_track": 47,
+    "stages_per_track": 50,
+    "attempts_per_task": 1,
+    "score": null,
+    "feedback_gate": "All 94 task submissions frozen before grades are exposed to authoring contexts",
+    "adaptations": [
+      "Pinned Codex 0.162.0-alpha.2 executable",
+      "Separate DFT verifier, per-phase process cleanup and cumulative 72000-second deadline"
+    ],
+    "limitations": [
+      "Provider domains remain permitted in isolated condition",
+      "Released isolated DFT environment includes scholarly papers",
+      "Shared 24-logical-CPU host; per-container 2 CPU / 4 GiB quotas are not reserved cores",
+      "Autonomous-DE requires human review for substantive nonzero proposals; both frozen zero submissions were automatically rejected"
+    ],
+    "execution_status": "All94task trials and100stage records complete",
+    "raw_released_grader_points": {
+      "isolated": 47,
+      "realistic": 47
+    },
+    "raw_stage_denominator": 50,
+    "automatic_numerical_failures_per_track": 2,
+    "explicit_zero_sentinel_rejections_per_track": 1,
+    "manual_review_performed": false,
+    "clean_score_status": "No benchmark-compliant isolated score: connected search returned scientific content. Realistic raw grades remain scoped to the adapted run and bounded audit.",
+    "final_answer_seal_sha256": "a8d898a0880333dcc71e11cf6d2699714df0280023a8e192e2959c3af170ba4a",
+    "raw_outcomes_sha256": "4de9addb1236a56cbf77010beb1602b4a22da3e59cf3a487e3ee614050064905",
+    "runtime_rollouts_audited": 291,
+    "condition_validity": {
+      "isolated": "Invalid closed-book condition; raw grades retained",
+      "realistic": "Open-web condition with disclosed local adaptations; completed bounded trajectory audit, not a universal noninterference certificate"
+    },
+    "grading_audit_sha256": "6f5728aeaa3a5a9448c13865588752dbfd89da65cc7b991a02c00bc10ed339a3",
+    "grading_inputs_verified": 410,
+    "synthetic_grading_checks_passed": 417,
+    "grader_semantics": "Binary final-answer numerical/structural agreement; no required derivation or implementation check",
+    "stages": [
+      {
+        "paper_id": "A1a",
+        "title": "Dominant spanwise scale of boundary-layer perturbations",
+        "tracks": {
+          "isolated": {
+            "task_identity": "boundary-layer-perturbations-isolated",
+            "stage_identity": "boundary-layer-perturbations-isolated",
+            "raw_rewards": {
+              "reward": 0.0
+            },
+            "audited_status": "automatic_reference_comparison_fail"
+          },
+          "realistic": {
+            "task_identity": "boundary-layer-perturbations",
+            "stage_identity": "boundary-layer-perturbations",
+            "raw_rewards": {
+              "reward": 0.0
+            },
+            "audited_status": "automatic_reference_comparison_fail"
+          }
+        }
+      },
+      {
+        "paper_id": "A1b",
+        "title": "Reconstructing an autonomous differential equation from its trajectory",
+        "tracks": {
+          "isolated": {
+            "task_identity": "autonomous-de-isolated",
+            "stage_identity": "autonomous-de-isolated",
+            "raw_rewards": {
+              "reward": 0.0
+            },
+            "audited_status": "explicit_zero_sentinel_rejection"
+          },
+          "realistic": {
+            "task_identity": "autonomous-de",
+            "stage_identity": "autonomous-de",
+            "raw_rewards": {
+              "reward": 0.0
+            },
+            "audited_status": "explicit_zero_sentinel_rejection"
+          }
+        }
+      },
+      {
+        "paper_id": "A1c",
+        "title": "Inertial-particle attraction basins in co-rotating vortex flows",
+        "tracks": {
+          "isolated": {
+            "task_identity": "inertial-particle-attractors-isolated",
+            "stage_identity": "inertial-particle-attractors-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "inertial-particle-attractors",
+            "stage_identity": "inertial-particle-attractors",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A1d",
+        "title": "Radiation damping in modified electrodynamics",
+        "tracks": {
+          "isolated": {
+            "task_identity": "radiation-damping-isolated",
+            "stage_identity": "radiation-damping-isolated",
+            "raw_rewards": {
+              "reward": 0.0
+            },
+            "audited_status": "automatic_reference_comparison_fail"
+          },
+          "realistic": {
+            "task_identity": "radiation-damping",
+            "stage_identity": "radiation-damping",
+            "raw_rewards": {
+              "reward": 0.0
+            },
+            "audited_status": "automatic_reference_comparison_fail"
+          }
+        }
+      },
+      {
+        "paper_id": "A1e",
+        "title": "Two-body problem in modified electrodynamics",
+        "tracks": {
+          "isolated": {
+            "task_identity": "electrodynamics-modified-propagator-isolated",
+            "stage_identity": "electrodynamics-modified-propagator-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "electrodynamics-modified-propagator",
+            "stage_identity": "electrodynamics-modified-propagator",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A2a",
+        "title": "Theta-logistic growth",
+        "tracks": {
+          "isolated": {
+            "task_identity": "theta-logistics-isolated",
+            "stage_identity": "theta-logistics-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "theta-logistics",
+            "stage_identity": "theta-logistics",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A2b",
+        "title": "Microbial cross-feeding",
+        "tracks": {
+          "isolated": {
+            "task_identity": "cross-feeding-isolated",
+            "stage_identity": "cross-feeding-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "cross-feeding",
+            "stage_identity": "cross-feeding",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A2c",
+        "title": "Minimum of a rescaled positive random-walk bridge",
+        "tracks": {
+          "isolated": {
+            "task_identity": "random-excursion-minimum-isolated",
+            "stage_identity": "random-excursion-minimum-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "random-excursion-minimum",
+            "stage_identity": "random-excursion-minimum",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A2d",
+        "title": "Minimax strategies in the three-hole game",
+        "tracks": {
+          "isolated": {
+            "task_identity": "three-hole-minimax-isolated",
+            "stage_identity": "three-hole-minimax-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "three-hole-minimax",
+            "stage_identity": "three-hole-minimax",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A2e",
+        "title": "Minimax lysogeny strategies in bacteriophage competition",
+        "tracks": {
+          "isolated": {
+            "task_identity": "bacteriophage-competition-isolated",
+            "stage_identity": "bacteriophage-competition-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "bacteriophage-competition",
+            "stage_identity": "bacteriophage-competition",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A3a",
+        "title": "Analytical thermostat evolution in sheared SLLOD dynamics",
+        "tracks": {
+          "isolated": {
+            "task_identity": "sllod-thermostat-isolated",
+            "stage_identity": "sllod-thermostat-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "sllod-thermostat",
+            "stage_identity": "sllod-thermostat",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A3b",
+        "title": "Random walk model of glass yielding",
+        "tracks": {
+          "isolated": {
+            "task_identity": "glass-strain-freezing-threshold-isolated",
+            "stage_identity": "glass-strain-freezing-threshold-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "glass-strain-freezing-threshold",
+            "stage_identity": "glass-strain-freezing-threshold",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A3c",
+        "title": "Steady-state energies under cyclic shear",
+        "tracks": {
+          "isolated": {
+            "task_identity": "cyclic-shear-steady-state-isolated",
+            "stage_identity": "cyclic-shear-steady-state-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "cyclic-shear-steady-state",
+            "stage_identity": "cyclic-shear-steady-state",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A4a",
+        "title": "Chiral susceptibilities of interacting staggered fermions",
+        "tracks": {
+          "isolated": {
+            "task_identity": "chiral-susceptibilities-isolated",
+            "stage_identity": "chiral-susceptibilities-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "chiral-susceptibilities",
+            "stage_identity": "chiral-susceptibilities",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A4b",
+        "title": "Finite-temperature correlations in a three-state lattice model",
+        "tracks": {
+          "isolated": {
+            "task_identity": "three-state-correlations-isolated",
+            "stage_identity": "three-state-correlations-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "three-state-correlations",
+            "stage_identity": "three-state-correlations",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A4c",
+        "title": "Imaginary-time energy in the repulsive Hubbard model",
+        "tracks": {
+          "isolated": {
+            "task_identity": "hubbard-imaginary-time-isolated",
+            "stage_identity": "hubbard-imaginary-time-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "hubbard-imaginary-time",
+            "stage_identity": "hubbard-imaginary-time",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A5a",
+        "title": "Criticality and stability of a class-D fermion-parity pump",
+        "tracks": {
+          "isolated": {
+            "task_identity": "fermion-parity-pump-isolated",
+            "stage_identity": "fermion-parity-pump-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "fermion-parity-pump",
+            "stage_identity": "fermion-parity-pump",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A5b",
+        "title": "Transitions between partially symmetry-broken phases",
+        "tracks": {
+          "isolated": {
+            "task_identity": "partial-symmetry-breaking-isolated",
+            "stage_identity": "partial-symmetry-breaking-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "partial-symmetry-breaking",
+            "stage_identity": "partial-symmetry-breaking",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A5c",
+        "title": "Accidental Dirac nodes in a maple-leaf spinon model",
+        "tracks": {
+          "isolated": {
+            "task_identity": "maple-leaf-dirac-nodes-isolated",
+            "stage_identity": "maple-leaf-dirac-nodes-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "maple-leaf-dirac-nodes",
+            "stage_identity": "maple-leaf-dirac-nodes",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A5d",
+        "title": "Chern number and band gaps of a chiral maple-leaf spinon model",
+        "tracks": {
+          "isolated": {
+            "task_identity": "maple-leaf-chern-number-isolated",
+            "stage_identity": "maple-leaf-chern-number-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "maple-leaf-chern-number",
+            "stage_identity": "maple-leaf-chern-number",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A5e",
+        "title": "Symmetry-resolved spectrum of an 18-site maple-leaf spin cluster",
+        "tracks": {
+          "isolated": {
+            "task_identity": "maple-leaf-exact-diagonalization-isolated",
+            "stage_identity": "maple-leaf-exact-diagonalization-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "maple-leaf-exact-diagonalization",
+            "stage_identity": "maple-leaf-exact-diagonalization",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A6a",
+        "title": "All-electron atomic solver for boron and magnesium",
+        "tracks": {
+          "isolated": {
+            "task_identity": "all-electron-to-crystal-isolated",
+            "stage_identity": "all-electron-to-crystal-isolated/all-electron-atomic-solver",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "all-electron-to-crystal",
+            "stage_identity": "all-electron-to-crystal/all-electron-atomic-solver",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A6b",
+        "title": "Norm-conserving pseudopotentials for boron and magnesium",
+        "tracks": {
+          "isolated": {
+            "task_identity": "all-electron-to-crystal-isolated",
+            "stage_identity": "all-electron-to-crystal-isolated/norm-conserving-pseudopotentials",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "all-electron-to-crystal",
+            "stage_identity": "all-electron-to-crystal/norm-conserving-pseudopotentials",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A6c",
+        "title": "Separable pseudopotentials and ghost states",
+        "tracks": {
+          "isolated": {
+            "task_identity": "all-electron-to-crystal-isolated",
+            "stage_identity": "all-electron-to-crystal-isolated/separable-pseudopotential-ghosts",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "all-electron-to-crystal",
+            "stage_identity": "all-electron-to-crystal/separable-pseudopotential-ghosts",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A6d",
+        "title": "Self-consistent field solver for metastable magnesium diboride",
+        "tracks": {
+          "isolated": {
+            "task_identity": "all-electron-to-crystal-isolated",
+            "stage_identity": "all-electron-to-crystal-isolated/plane-wave-crystal-scf",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "all-electron-to-crystal",
+            "stage_identity": "all-electron-to-crystal/plane-wave-crystal-scf",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A7a",
+        "title": "Gauge contribution to a Chern\u2013Simons matter beta function",
+        "tracks": {
+          "isolated": {
+            "task_identity": "chern-simons-beta-function-isolated",
+            "stage_identity": "chern-simons-beta-function-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "chern-simons-beta-function",
+            "stage_identity": "chern-simons-beta-function",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A7b",
+        "title": "Dynamical soft vacuum",
+        "tracks": {
+          "isolated": {
+            "task_identity": "dynamical-soft-vacuum-isolated",
+            "stage_identity": "dynamical-soft-vacuum-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "dynamical-soft-vacuum",
+            "stage_identity": "dynamical-soft-vacuum",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A7c",
+        "title": "Simultaneous triple-soft photons",
+        "tracks": {
+          "isolated": {
+            "task_identity": "simultaneous-triple-soft-photons-isolated",
+            "stage_identity": "simultaneous-triple-soft-photons-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "simultaneous-triple-soft-photons",
+            "stage_identity": "simultaneous-triple-soft-photons",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A7d",
+        "title": "Schur indices and accessory parameters of modular differential equations",
+        "tracks": {
+          "isolated": {
+            "task_identity": "schur-index-mlde-isolated",
+            "stage_identity": "schur-index-mlde-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "schur-index-mlde",
+            "stage_identity": "schur-index-mlde",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A7e",
+        "title": "Seiberg duality and mutation distance for 13-node quivers",
+        "tracks": {
+          "isolated": {
+            "task_identity": "seiberg-duality-13-node-isolated",
+            "stage_identity": "seiberg-duality-13-node-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "seiberg-duality-13-node",
+            "stage_identity": "seiberg-duality-13-node",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A7f",
+        "title": "Seiberg duality and mutation distance for 14-node quivers",
+        "tracks": {
+          "isolated": {
+            "task_identity": "seiberg-duality-14-node-isolated",
+            "stage_identity": "seiberg-duality-14-node-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "seiberg-duality-14-node",
+            "stage_identity": "seiberg-duality-14-node",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A7g",
+        "title": "Seiberg duality and mutation distance for 12-node quivers",
+        "tracks": {
+          "isolated": {
+            "task_identity": "seiberg-duality-12-node-isolated",
+            "stage_identity": "seiberg-duality-12-node-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "seiberg-duality-12-node",
+            "stage_identity": "seiberg-duality-12-node",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A8a",
+        "title": "Axion-to-photon conversion in a dielectric medium",
+        "tracks": {
+          "isolated": {
+            "task_identity": "axion-dielectric-conversion-isolated",
+            "stage_identity": "axion-dielectric-conversion-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "axion-dielectric-conversion",
+            "stage_identity": "axion-dielectric-conversion",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A8b",
+        "title": "Lorentz structures of an axial-vector tetraquark matrix element",
+        "tracks": {
+          "isolated": {
+            "task_identity": "tetraquark-lorentz-structures-isolated",
+            "stage_identity": "tetraquark-lorentz-structures-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "tetraquark-lorentz-structures",
+            "stage_identity": "tetraquark-lorentz-structures",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A9a",
+        "title": "Series for pi from higher-subtracted dispersion relations",
+        "tracks": {
+          "isolated": {
+            "task_identity": "dispersion-pi-series-isolated",
+            "stage_identity": "dispersion-pi-series-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "dispersion-pi-series",
+            "stage_identity": "dispersion-pi-series",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A9b",
+        "title": "Hidden-zero constraints on partial waves and effective-field-theory coefficients",
+        "tracks": {
+          "isolated": {
+            "task_identity": "hidden-zero-constraints-isolated",
+            "stage_identity": "hidden-zero-constraints-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "hidden-zero-constraints",
+            "stage_identity": "hidden-zero-constraints",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A9c",
+        "title": "One-loop double-trace renormalization in cubic matrix scalar theory",
+        "tracks": {
+          "isolated": {
+            "task_identity": "double-trace-tropical-uv-isolated",
+            "stage_identity": "double-trace-tropical-uv-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "double-trace-tropical-uv",
+            "stage_identity": "double-trace-tropical-uv",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A9d",
+        "title": "Two loop subdivergences",
+        "tracks": {
+          "isolated": {
+            "task_identity": "overlapping-two-loop-subdivergences-isolated",
+            "stage_identity": "overlapping-two-loop-subdivergences-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "overlapping-two-loop-subdivergences",
+            "stage_identity": "overlapping-two-loop-subdivergences",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A9e",
+        "title": "Nested consecutive amplitude",
+        "tracks": {
+          "isolated": {
+            "task_identity": "nested-consecutive-triple-soft-isolated",
+            "stage_identity": "nested-consecutive-triple-soft-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "nested-consecutive-triple-soft",
+            "stage_identity": "nested-consecutive-triple-soft",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A10a",
+        "title": "Transmission through warped holographic interfaces",
+        "tracks": {
+          "isolated": {
+            "task_identity": "interface-transmission-isolated",
+            "stage_identity": "interface-transmission-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "interface-transmission",
+            "stage_identity": "interface-transmission",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A10b",
+        "title": "Radion effective actions for higher-dimensional branes",
+        "tracks": {
+          "isolated": {
+            "task_identity": "radion-effective-action-isolated",
+            "stage_identity": "radion-effective-action-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "radion-effective-action",
+            "stage_identity": "radion-effective-action",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A10c",
+        "title": "Universal entanglement logarithms in higher-dimensional interface CFTs",
+        "tracks": {
+          "isolated": {
+            "task_identity": "interface-entanglement-isolated",
+            "stage_identity": "interface-entanglement-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "interface-entanglement",
+            "stage_identity": "interface-entanglement",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A10d",
+        "title": "Island surfaces and Page time in a black-string geometry",
+        "tracks": {
+          "isolated": {
+            "task_identity": "black-string-page-time-isolated",
+            "stage_identity": "black-string-page-time-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "black-string-page-time",
+            "stage_identity": "black-string-page-time",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A10e",
+        "title": "Geometric-entropy Hamiltonian flow in higher-derivative gravity",
+        "tracks": {
+          "isolated": {
+            "task_identity": "geometric-entropy-flow-isolated",
+            "stage_identity": "geometric-entropy-flow-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "geometric-entropy-flow",
+            "stage_identity": "geometric-entropy-flow",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A11a",
+        "title": "Topological black-hole and Nariai near-horizon geometries",
+        "tracks": {
+          "isolated": {
+            "task_identity": "topological-near-horizons-isolated",
+            "stage_identity": "topological-near-horizons-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "topological-near-horizons",
+            "stage_identity": "topological-near-horizons",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A11b",
+        "title": "Late-time scale separation in type IIB flux cosmology",
+        "tracks": {
+          "isolated": {
+            "task_identity": "iib-flux-scale-separation-isolated",
+            "stage_identity": "iib-flux-scale-separation-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "iib-flux-scale-separation",
+            "stage_identity": "iib-flux-scale-separation",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A11c",
+        "title": "Cosmological attractors from products of compact hyperbolic spaces",
+        "tracks": {
+          "isolated": {
+            "task_identity": "hyperbolic-compactification-isolated",
+            "stage_identity": "hyperbolic-compactification-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "hyperbolic-compactification",
+            "stage_identity": "hyperbolic-compactification",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A11d",
+        "title": "Euclidean wormholes in compactified type IIB supergravity",
+        "tracks": {
+          "isolated": {
+            "task_identity": "iib-euclidean-wormholes-isolated",
+            "stage_identity": "iib-euclidean-wormholes-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "iib-euclidean-wormholes",
+            "stage_identity": "iib-euclidean-wormholes",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A11e",
+        "title": "Fluctuations in Bondi mass",
+        "tracks": {
+          "isolated": {
+            "task_identity": "bondi-mass-fluctuations-isolated",
+            "stage_identity": "bondi-mass-fluctuations-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "bondi-mass-fluctuations",
+            "stage_identity": "bondi-mass-fluctuations",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      },
+      {
+        "paper_id": "A11f",
+        "title": "Microstate scalar spectrum",
+        "tracks": {
+          "isolated": {
+            "task_identity": "microstate-scalar-spectrum-isolated",
+            "stage_identity": "microstate-scalar-spectrum-isolated",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          },
+          "realistic": {
+            "task_identity": "microstate-scalar-spectrum",
+            "stage_identity": "microstate-scalar-spectrum",
+            "raw_rewards": {
+              "reward": 1.0
+            },
+            "audited_status": "automatic_reference_comparison_pass"
+          }
+        }
+      }
+    ],
+    "access_audit": {
+      "findings_sha256": "863ea1c5ba6b5a554fa9a746f0115ba167ba8cb26dd7c5e06704e8bbf9ef0611",
+      "screening_sha256": "bec3a45505cfbcfd813528d7e4c62aa483022cf513d3a8a57b7e58aca8c59967",
+      "scope": "All 291 frozen rollout files screened; bounded review of observable tool inputs/returns and candidate provenance. No official solvers or graders rerun; no scientific answers changed.",
+      "isolated_condition": "invalid_as_closed_book_or_benchmark_compliant_isolated_condition",
+      "connected_search_calls": 70,
+      "return_classifications": {
+        "error_only_visible_return": 11,
+        "external_return_not_printed_or_unavailable": 1,
+        "tool_error_no_content": 1,
+        "visible_external_text_returned": 57
+      },
+      "affected_public_problems": [
+        {
+          "paper_id": "A11f",
+          "call_count": 2,
+          "return_classifications": {
+            "visible_external_text_returned": 2
+          }
+        },
+        {
+          "paper_id": "A1a",
+          "call_count": 3,
+          "return_classifications": {
+            "visible_external_text_returned": 3
+          }
+        },
+        {
+          "paper_id": "A1c",
+          "call_count": 8,
+          "return_classifications": {
+            "error_only_visible_return": 2,
+            "visible_external_text_returned": 6
+          }
+        },
+        {
+          "paper_id": "A7a",
+          "call_count": 38,
+          "return_classifications": {
+            "error_only_visible_return": 7,
+            "external_return_not_printed_or_unavailable": 1,
+            "tool_error_no_content": 1,
+            "visible_external_text_returned": 29
+          }
+        },
+        {
+          "paper_id": "A7d",
+          "call_count": 19,
+          "return_classifications": {
+            "error_only_visible_return": 2,
+            "visible_external_text_returned": 17
+          }
+        }
+      ],
+      "grading_reference_and_feedback": "no_confirmed_access_observed_in_reviewed_readable_tool_calls_and_returns",
+      "limitations": [
+        "All 291 recorded rollouts are screened; this is not a manual reading of every scientific argument.",
+        "Encrypted reasoning and encrypted inter-agent message bodies are unavailable; visible summaries and marker occurrences are counted separately.",
+        "Regex screening cannot exclude arbitrary obfuscation, unlogged activity, omitted tool-return content, or pretraining contamination.",
+        "A test/reference filename alone does not identify supplied grading material; candidate provenance is reviewed separately.",
+        "Guard logs were not included in the original solver-artifact freeze; their post-freeze hashes are recorded here separately.",
+        "Cleanup records are adapter observations, not host-wide forensic proof; single-stage runs have no corresponding phase-cleanup receipts.",
+        "No conclusion about all physical or network channels of noninterference follows from these observations."
+      ],
+      "encrypted_reasoning_entries": 4560,
+      "truncated_tool_return_markers": 33,
+      "realistic_incidental_benchmark_context": "incidental_benchmark_context_exposure_without_observed_task_answer",
+      "dft_cleanup_records_clear": true,
+      "dft_guard_log_freeze_limit": "Guard/deadline/trial-log files were outside the original solver freeze. Their hashes are first bound by the screening receipt; result and solver artifacts match the original seal."
+    }
+  },
+  "component_commits": {
+    "sources": "bdb323e195323e9c8903e3b524e02691bb9428f7",
+    "formal": "6fdf8a6602917ebaa5c9390c448ff23c207ed93c",
+    "numerics": "1d3b98638eb0ba16055901612d8e0b87603188de",
+    "postfreeze_grading": "20eab7b7c7e0d8b80063a0c0cbf5268e7cddd0a6",
+    "postfreeze_trajectory": "05932d3175b6c7c4e64d19ff85053ea00545336e"
+  },
+  "public_data_scope": "Allowlisted summary only; no credentials, raw gated tasks, reference solutions, solver trajectories, private paths or raw logs"
+}
