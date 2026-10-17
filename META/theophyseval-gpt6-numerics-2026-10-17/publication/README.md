@@ -131,7 +131,7 @@ and matched all expected output hashes. Existing lines survived in order;
 the sole modified original line is the addition of `.tex` to the loader map.
 
 Node syntax checks passed for all changed JavaScript and for the emitted
-gallery script. Executing the gallery helper twice leaves exactly one GPT-6
+gallery script. Executing the gallery helper twice leaves exactly one GPT-6-Astra
 card; the existing sentinel and Gemini helper/card remain intact. Extracted
 route branches, with synthetic HTML/TeX/audit objects and stubbed chrome/link
 transforms, passed HTML and trailing-slash responses, exact TeX text,
@@ -187,3 +187,37 @@ Finally repeat the focused page/download checks against the live URL and
 record the exact landed source revision and returned artifact hashes.
 Submission, canonical integration, deployment and public readback remain four
 separate outcomes.
+
+## Full local Worker validation
+
+`full-worker-final/receipt.json` records a fresh private fixture based on root
+worker HEAD `66a212223a6b6508b4dd546c71ab94a65cd4e87a`, the proposed integration
+patch, and the complete current paper directory. The tested manuscript hash is
+`172c1f67df0884dad802ab8649575cbe337b54096429bfe3d1e93854765bf6fa`;
+the tested HTML hash is
+`e67453fe49abaf97deb93370058583cdcb9ba1b0a5255003babd00c33fc4db98`.
+The fixture has its own Git HEAD/index and reads source objects and installed
+Node dependencies without modifying them. Two historical archive symlinks
+were omitted safely. All generated stores and bundle writes stayed private.
+
+The normal dashboard build, JavaScript gate, 26-route/130-script reader
+contract, and full standard dashboard smoke all pass. The standard smoke
+retains one D3 fallback soft warning with external dependencies blocked.
+The focused real-Worker browser contract passes at 1440, 768 and 360 pixels:
+165 MathML nodes, eight local-result rows and two raw-track-result rows,
+working anchors, no browser errors, one correctly labeled searchable card,
+all four downloads, and no PDF route. TeX bytes match exactly; the three
+JSON downloads match semantically. The web receipt binds the canonical HTML.
+Native MathML also renders with JavaScript disabled. Mobile screenshots were
+visually inspected. The private server was stopped by its recorded PID/start
+identity and process group.
+
+The earlier 360-pixel overflow failure remains unchanged in
+`full-worker-preliminary/`. The paper owner's inline-MathML scrolling fix
+resolves it in this final candidate without changing shared chrome. An initial
+final-candidate copy was refreshed after a typesetting-only prose correction;
+both input manifests and both build logs are retained. These checks do not
+claim full Lean replay, deployment, public readback, or valid isolated benchmark
+conditions. The build correctly reports that its whole-repository Lean surface
+receipt is unavailable. The evidence supports the local publication integration
+and leaves the named integrator's final gates intact.
