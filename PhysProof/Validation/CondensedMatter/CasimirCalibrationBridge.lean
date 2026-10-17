@@ -1,0 +1,126 @@
+/- @dashboard
+id: casimir_calibration_bridge
+label: Calibrated force-gradient interval
+domain: validation
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: torsional_calibration
+desc: Derives an interval from actual oscillator dynamics and bounded apparatus calibration errors.
+relevance: Same resonance can hide different gradients when apparatus parameters differ.
+ref: Decca et al. (2003), equation 2 and calibration paragraph
+url: https://arxiv.org/html/quant-ph/0306136v2
+-/
+
+/- PLAIN
+Two oscillators can tick at the same rate while responding to different force
+gradients. Calibrating their inertia, spring and lever distinguishes them.
+This interval tracks bounded errors in those calibrations and the clock reading.
+confidence: 95
+breaks: The bound does not certify laboratory tolerances, material theory or absolute force.
+-/
+
+import PhysProof.Physics.CondensedMatter.TorsionalCalibration
+import PhysProof.Validation.CondensedMatter.CasimirResonanceBridge
+
+/-!
+The actual nonzero harmonic trajectory forces the squared-frequency relation;
+its gradient is not a premise of the propagation theorem. Calibration error
+bounds are premises. No archived measurement or band is changed. In particular,
+a gradient interval is not the existing absolute-force ratio in CasimirQHETest.
+The primary source's finite-amplitude, high-Q and PFA approximations remain
+separate from deterministic propagation through the undamped tangent model.
+-/
+
+set_option autoImplicit false
+noncomputable section
+namespace PhysProof.CasimirCalibrationBridge
+open TorsionalResonance TorsionalCalibration
+
+/-- A populated harmonic ODE determines the gradient for an actual calibration. -/
+theorem gradient_from_dynamics (a : Readout) (g A : ℝ)
+    (hI : 0 < a.inertia) (hb : a.lever ≠ 0) (hA : A ≠ 0)
+    (h : OscillatorAt a.inertia (stiffness a.spring a.lever g)
+      (mode A a.omega) (modeVelocity A a.omega) 0) : gradient a = g := by
+  have he := harmonic_frequency_forced a.inertia (stiffness a.spring a.lever g)
+    A a.omega hA h
+  have hI0 := ne_of_gt hI
+  unfold TorsionalCalibration.gradient inferredGradient stiffness at *
+  field_simp at he ⊢
+  nlinarith
+
+/-- The oscillator connection and the four-input calibration bound compose. -/
+theorem calibrated_gradient_interval (c a : Readout) (e : Tolerance) (g A : ℝ)
+    (herr : Within c a e) (hfloor : e.lever < c.lever)
+    (hI : 0 < a.inertia) (hA : A ≠ 0)
+    (h : OscillatorAt a.inertia (stiffness a.spring a.lever g)
+      (mode A a.omega) (modeVelocity A a.omega) 0) :
+    g ∈ Set.Icc (gradient c-errorBound c e (c.lever - e.lever))
+      (gradient c+errorBound c e (c.lever - e.lever)) := by
+  have hb : 0 < a.lever := lt_of_lt_of_le (sub_pos.mpr hfloor) (lever_floor c a e herr).2
+  have he := calibration_error_certified c a e herr hfloor
+  rw [gradient_from_dynamics a g A hI (ne_of_gt hb) hA h] at he
+  have he' := abs_le.mp he
+  constructor <;> linarith
+
+/-- A positive calibrated lower endpoint certifies the gradient sign. -/
+theorem positive_gradient_of_margin (c a : Readout) (e : Tolerance)
+    (herr : Within c a e) (hfloor : e.lever < c.lever)
+    (hmargin : errorBound c e (c.lever - e.lever) < gradient c) : 0 < gradient a := by
+  have he := (abs_le.mp (calibration_error_certified c a e herr hfloor)).1
+  linarith
+
+/-- Positive stable calibrations can share populated trajectories but have distinct gradients. -/
+theorem calibration_nonidentifiable :
+    inferredGradient 1 4 1 1 = 3 ∧ inferredGradient 2 10 2 1 = 2 ∧
+    (3 : ℝ) ≠ 2 ∧
+    (∀ t, OscillatorAt 1 (stiffness 4 1 3) (mode 1 1) (modeVelocity 1 1) t) ∧
+    (∀ t, OscillatorAt 2 (stiffness 10 2 2) (mode 1 1) (modeVelocity 1 1) t) := by
+  refine ⟨by norm_num [inferredGradient], by norm_num [inferredGradient],
+    by norm_num, populated_stable_control.2.2, ?_⟩
+  intro t
+  have hf : frequency 2 (stiffness 10 2 2) = 1 := by norm_num [frequency, stiffness]
+  convert harmonic_solution 2 (stiffness 10 2 2) 1 t (by norm_num)
+    (by norm_num [stiffness]) using 1 <;> rw [hf]
+
+/-- Exact frequency agreement cannot replace bounds on the three apparatus calibrations. -/
+theorem frequency_only_control :
+    |(1 : ℝ)-1| = 0 ∧ |inferredGradient 2 10 2 1-inferredGradient 1 4 1 1| = 1 := by
+  norm_num [inferredGradient]
+
+def exampleNominal : Readout := ⟨1,4,1,1⟩
+def exampleActual : Readout := ⟨11/10,41/10,11/10,11/10⟩
+def exampleTolerance : Tolerance :=
+  ⟨1/10,1/10,1/10,1/10,by norm_num,by norm_num,by norm_num,by norm_num⟩
+
+/-- All four tolerances are nonzero and attained in this synthetic calibration. -/
+theorem four_error_example :
+    Within exampleNominal exampleActual exampleTolerance ∧
+    exampleTolerance.lever < exampleNominal.lever ∧
+    gradient exampleActual = 2769/1210 ∧
+    |gradient exampleActual-gradient exampleNominal| = 861/1210 ∧
+    errorBound exampleNominal exampleTolerance (9/10) = 97911/65610 ∧
+    (861/1210 : ℝ) < 97911/65610 := by
+  norm_num [Within, exampleNominal, exampleActual, exampleTolerance,
+    TorsionalCalibration.gradient, inferredGradient, errorBound, numeratorError, numerator]
+
+/-- The actual example is a nonzero solution, not just a compatible tuple of numbers. -/
+theorem four_error_dynamics (t : ℝ) :
+    OscillatorAt (11/10) (stiffness (41/10) (11/10) (2769/1210))
+      (mode 1 (11/10)) (modeVelocity 1 (11/10)) t := by
+  have hf : frequency (11/10) (stiffness (41/10) (11/10) (2769/1210)) = 11/10 := by
+    norm_num [frequency, stiffness, Real.sqrt_div]
+  convert harmonic_solution (11/10) (stiffness (41/10) (11/10) (2769/1210))
+    1 t (by norm_num) (by norm_num [stiffness]) using 1 <;> rw [hf]
+
+example : mode 1 (11/10) 0 = 1 := by simp [mode]
+#check casimir_matches_qft
+#check calibrated_gradient_interval
+assert_pure_kernel gradient_from_dynamics
+assert_pure_kernel calibrated_gradient_interval
+assert_pure_kernel positive_gradient_of_margin
+assert_pure_kernel calibration_nonidentifiable
+assert_pure_kernel frequency_only_control
+assert_pure_kernel four_error_example
+assert_pure_kernel four_error_dynamics
+end PhysProof.CasimirCalibrationBridge
