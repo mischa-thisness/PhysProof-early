@@ -375,6 +375,67 @@ theorem vonNeumannEntropy_le_linear_boundary_of_boundary_le {q : ℕ} (Ω : Stat
         mul_le_mul_of_nonneg_left hsq (by positivity)
     _ = (Real.log q / 2 * B) * boundary A := by ring
 
+/-- The empty grid region has zero boundary. -/
+@[simp] theorem boundary_empty : boundary (∅ : Finset (Vertex L)) = 0 :=
+  Targets.HolographicEntropyCone.cut_empty (grid L)
+
+/-- The full grid `Finset.univ` has zero boundary. -/
+@[simp] theorem boundary_univ : boundary (Finset.univ : Finset (Vertex L)) = 0 := by
+  rw [← Finset.compl_empty, boundary_compl, boundary_empty]
+
+/-- **Submodularity of the grid boundary.** For any two grid regions `A, B`,
+`boundary (A ∪ B) + boundary (A ∩ B) ≤ boundary A + boundary B`. -/
+theorem boundary_submodular (A B : Finset (Vertex L)) :
+    boundary (A ∪ B) + boundary (A ∩ B) ≤ boundary A + boundary B :=
+  Targets.HolographicEntropyCone.cut_submodular (grid L) A B
+
+/-- **Union subadditivity of the grid boundary.** -/
+theorem boundary_union_le (A B : Finset (Vertex L)) :
+    boundary (A ∪ B) ≤ boundary A + boundary B := by
+  linarith [boundary_submodular A B, boundary_nonneg (A ∩ B)]
+
+/-- **Intersection subadditivity of the grid boundary.** -/
+theorem boundary_inter_le (A B : Finset (Vertex L)) :
+    boundary (A ∩ B) ≤ boundary A + boundary B := by
+  linarith [boundary_submodular A B, boundary_nonneg (A ∪ B)]
+
+/-- **Finite indexed-union subadditivity of the grid boundary.** -/
+theorem boundary_biUnion_le {ι : Type*} (s : Finset ι)
+    (f : ι → Finset (Vertex L)) :
+    boundary (s.biUnion f) ≤ ∑ i ∈ s, boundary (f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    simp [boundary_empty]
+  | @insert a s ha ih =>
+    rw [Finset.biUnion_insert, Finset.sum_insert ha]
+    linarith [boundary_union_le (f a) (s.biUnion f), ih]
+
+/-- **Two-region union entropy bound.** The entanglement entropy of `A ∪ B` is bounded by
+`(log q / 2) * (boundary A + boundary B)²`. -/
+theorem vonNeumannEntropy_union_le_half_log_add_boundary_sq {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) :
+    vonNeumannEntropy Ω (A ∪ B) ≤ (Real.log q / 2) * (boundary A + boundary B) ^ 2 := by
+  have hsub : boundary (A ∪ B) ≤ boundary A + boundary B := boundary_union_le A B
+  have h0 : 0 ≤ boundary (A ∪ B) := boundary_nonneg (A ∪ B)
+  have hsq : boundary (A ∪ B) ^ 2 ≤ (boundary A + boundary B) ^ 2 :=
+    sq_le_sq' (by linarith [boundary_nonneg A, boundary_nonneg B]) hsub
+  exact (vonNeumannEntropy_le_half_log_boundary_sq Ω hΩ (A ∪ B)).trans
+    (mul_le_mul_of_nonneg_left hsq (by positivity))
+
+/-- **Multi-region union entropy bound.** For any finite family `f : ι → Finset (Vertex L)`,
+`vonNeumannEntropy Ω (s.biUnion f) ≤ (log q / 2) * (∑ i ∈ s, boundary (f i))²`. -/
+theorem vonNeumannEntropy_biUnion_le_half_log_sum_boundary_sq {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) {ι : Type*} (s : Finset ι)
+    (f : ι → Finset (Vertex L)) :
+    vonNeumannEntropy Ω (s.biUnion f) ≤ (Real.log q / 2) * (∑ i ∈ s, boundary (f i)) ^ 2 := by
+  have hsub : boundary (s.biUnion f) ≤ ∑ i ∈ s, boundary (f i) := boundary_biUnion_le s f
+  have h0 : 0 ≤ boundary (s.biUnion f) := boundary_nonneg (s.biUnion f)
+  have hsq : boundary (s.biUnion f) ^ 2 ≤ (∑ i ∈ s, boundary (f i)) ^ 2 :=
+    sq_le_sq' (by linarith) hsub
+  exact (vonNeumannEntropy_le_half_log_boundary_sq Ω hΩ (s.biUnion f)).trans
+    (mul_le_mul_of_nonneg_left hsq (by positivity))
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -402,6 +463,10 @@ example : vonNeumannEntropy bellGridState ({(0, 1)} : Finset (Vertex 2)) ≤
 example : vonNeumannEntropy bellGridState (∅ : Finset (Vertex 2)) = 0 :=
   vonNeumannEntropy_eq_zero_of_boundary_eq_zero bellGridState bellGridState_norm
     (by simp [boundary, Targets.HolographicEntropyCone.cut_empty])
+
+example : boundary (({(0, 0)} : Finset (Vertex 2)) ∪ {(0, 1)}) ≤
+    boundary ({(0, 0)} : Finset (Vertex 2)) + boundary ({(0, 1)} : Finset (Vertex 2)) :=
+  boundary_union_le _ _
 
 -- PROBE 1 (verbatim)
 set_option linter.style.longLine false in
@@ -433,6 +498,9 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 #check vonNeumannEntropy_le_half_log_boundary_sq
 #check eq_empty_or_eq_univ_of_boundary_eq_zero
 #check vonNeumannEntropy_le_linear_boundary_of_boundary_le
+#check boundary_submodular
+#check boundary_biUnion_le
+#check vonNeumannEntropy_biUnion_le_half_log_sum_boundary_sq
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -455,5 +523,13 @@ assert_pure_kernel min_card_eq_zero_of_boundary_eq_zero
 assert_pure_kernel eq_empty_or_eq_univ_of_boundary_eq_zero
 assert_pure_kernel vonNeumannEntropy_eq_zero_of_boundary_eq_zero
 assert_pure_kernel vonNeumannEntropy_le_linear_boundary_of_boundary_le
+assert_pure_kernel boundary_empty
+assert_pure_kernel boundary_univ
+assert_pure_kernel boundary_submodular
+assert_pure_kernel boundary_union_le
+assert_pure_kernel boundary_inter_le
+assert_pure_kernel boundary_biUnion_le
+assert_pure_kernel vonNeumannEntropy_union_le_half_log_add_boundary_sq
+assert_pure_kernel vonNeumannEntropy_biUnion_le_half_log_sum_boundary_sq
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw
