@@ -1,0 +1,30 @@
+{
+  "task": "metrology-finite-sample-2026-10-17",
+  "author": "Codex finite sample metrology worker",
+  "branch": "codex/metrology-finite-sample",
+  "base": "51894a42b0259dbec636b91243cf975e6e67364b",
+  "dependency": "metrology-detection-2026-10-17",
+  "source_commit": "0e17c7c8060cb1b753130d4efdd203576ceefaf5",
+  "signature": "git verify-commit PASS; normal hooks passed",
+  "hook_warning": "sorry-db drift WARN; guard did not modify the catalogue. Canonical scan+classification retained for integrator; no bypass used.",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean": "64f4b43e615657862a4b0246f37f13dd3b080c4b48b3ce7e34bc7848b3cd44c4",
+    "PhysProof/Validation/MetrologyEstimatorBridge.lean": "377b594426584ded4596043f046264c8007a7cfac606b0b574ddd3853a8c607e"
+  },
+  "validation": "Target8280 and full9087 PASS; 25 strict guards; independent final source review PASS",
+  "owned_paths": [
+    "PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean",
+    "PhysProof/Validation/MetrologyEstimatorBridge.lean",
+    "META/metrology-finite-sample-2026-10-17"
+  ],
+  "preserved": "10 old predecessor/data/root/toolchain files; preservation.json",
+  "limits": [
+    "Integrator dependency ordering, combined build and root imports",
+    "Apparatus calibration and independent-repeat assumption",
+    "Restricted-phase estimator or other settings for global phase inference",
+    "Historical attribution/uncertainty remain unresolved",
+    "Local incremental private-cache wrapper builds and pure-kernel axiom-closure guards; no new clean-environment replay, hosted CI, integration or publication"
+  ],
+  "final_sha": "Pinned by registry submission after this evidence commit",
+  "time": "2026-10-17T19:51:36.508542+00:00"
+}
