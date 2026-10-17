@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-17T20:21:45.847448+00:00",
+  "pid": 226019,
+  "process": "    PID     ELAPSED     TIME   RSS S\n 226019       10:21 00:04:23 2212808 R\n",
+  "threads": "    PID     TID     TIME S WCHAN\n 226019  226019 00:02:37 R -\n 226019  226021 00:00:00 S io_sq_thread\n 226019  226022 00:00:00 S do_epoll_wait\n 226019  226039 00:00:10 S futex_wait\n 226019  226913 00:00:07 S futex_wait\n 226019  226916 00:00:00 S futex_wait\n 226019  226934 00:00:04 S futex_wait\n 226019  226935 00:00:01 S futex_wait\n 226019  226936 00:00:00 S futex_wait\n 226019  226937 00:00:06 S futex_wait\n 226019  226938 00:00:02 S futex_wait\n 226019  226939 00:00:00 S futex_wait\n 226019  226940 00:00:00 S futex_wait\n 226019  226941 00:01:08 S futex_wait\n 226019  226942 00:00:01 S futex_wait\n 226019  226943 00:00:01 S futex_wait\n",
+  "io": "rchar: 9485192\nwchar: 193737\nsyscr: 41630\nsyscw: 71\nread_bytes: 156954624\nwrite_bytes: 45056\ncancelled_write_bytes: 0\n",
+  "last_checkpoint": "before guard sixthTurn_joint_positive",
+  "stage": "Unknown final guard versus post-command work; no success/export claim. gdb sample denied by existing Yama policy; no policy change requested."
+}
