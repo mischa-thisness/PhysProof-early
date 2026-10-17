@@ -927,7 +927,7 @@
         "holonomy",
         "curvature-2form"
       ],
-      "scope": "Bundle geometry, path transport and audited local/global existence distinctions."
+      "scope": "Bundle geometry, path transport, normed-base atlas and bundle charts (NormedBaseAtlas, NormedBaseBundle), and audited local/global existence distinctions."
     },
     "PhysProof/Geometry/Riemannian": {
       "terms": [
@@ -1005,7 +1005,7 @@
         "higgs-mechanism",
         "coupling-unification"
       ],
-      "scope": "Group embeddings, symmetry breaking and unification model assumptions."
+      "scope": "Group embeddings, symmetry breaking, electroweak Higgs and Yukawa fermion-mass mechanisms (ElectroweakHiggs, YukawaFermionMasses), and unification model assumptions."
     },
     "PhysProof/Physics/QFT": {
       "terms": [
@@ -1047,7 +1047,7 @@
         "orthogonal-projection",
         "probability-expectation"
       ],
-      "scope": "Actual finite-volume lattice configurations, normalized Wilson and activation laws, graph-based covariance decay, gauge transport, Gibbs response, block heat-bath kernels and conditional-expectation/L2/tower identities. The mapped vocabulary is reviewed against 21 added modules in META/wilson-glossary-maintenance-2026-10-12/module-review.json; infinite-volume, continuum, mixing and mass-gap obligations remain distinct. The subsequent aggregate-sign module is separately reviewed in META/glossary-stable-living-proof-2026-10-12/module-review.json: finite-action expectation/variance response, and fixed SU(2), four-dimensional, side-four Haar anchor and aggregate/existential signs. The aggregate result alone does not give individual signs. The further spatial review in META/glossary-stable-living-proof-2026-10-12/spatial-extension/module-review.json covers actual translation and coordinate-permutation preservation of the full Wilson law and equality of genuine plaquette expectations. Combined with the aggregate result, it yields individual unit-plaquette signs for SU(2), dimension four, side four; arbitrary rectangle positivity remains separate. Session 954 review (META/session-954-glossary-review/module-review.json) adds actual site/link reflection, exact Haar pushforward, integrable matrix pairings and finite rectangle bounds. Site positivity holds at every real coupling, link positivity at nonnegative coupling, and strict SU(2), dimension-four, side-four bounds at positive coupling for extents at most four. General sizes, arbitrary rectangle bounds, continuum reconstruction and mass gap remain separate."
+      "scope": "Actual finite-volume lattice configurations, normalized Wilson and activation laws, graph-based covariance decay, gauge transport, Gibbs response, block heat-bath kernels and conditional-expectation/L2/tower identities. The mapped vocabulary is reviewed against 21 added modules in META/wilson-glossary-maintenance-2026-10-12/module-review.json; infinite-volume, continuum, mixing and mass-gap obligations remain distinct. The subsequent aggregate-sign module is separately reviewed in META/glossary-stable-living-proof-2026-10-12/module-review.json: finite-action expectation/variance response, and fixed SU(2), four-dimensional, side-four Haar anchor and aggregate/existential signs. The aggregate result alone does not give individual signs. The further spatial review in META/glossary-stable-living-proof-2026-10-12/spatial-extension/module-review.json covers actual translation and coordinate-permutation preservation of the full Wilson law and equality of genuine plaquette expectations. Combined with the aggregate result, it yields individual unit-plaquette signs for SU(2), dimension four, side four; arbitrary rectangle positivity remains separate. Session 954 review (META/session-954-glossary-review/module-review.json) adds actual site/link reflection, exact Haar pushforward, integrable matrix pairings and finite rectangle bounds. Site positivity holds at every real coupling, link positivity at nonnegative coupling, and strict SU(2), dimension-four, side-four bounds at positive coupling for extents at most four. General sizes, arbitrary rectangle bounds, continuum reconstruction and mass gap remain separate. Session 957 review adds general even-torus site and link reflection (WilsonEvenTorusReflection, WilsonEvenTorusLinkReflection), full 2m x 2m rectangle-tower Cauchy-Schwarz and logarithmic string-tension bounds on TorusPlaq d (2*m) (WilsonEvenTorusRectangleTower), the Osterwalder-Seiler transfer-kernel decomposition and positive-semidefiniteness for general d and L=2m along with square-root and spectral correlation decay bridges (WilsonOSTransferKernel, WilsonTransferSquareRoot, SpectralCorrelationDecay), and finite-torus sign structure (WilsonFiniteTorusSign)."
     },
     "PhysProof/Physics/QFT/FreeField": {
       "terms": [
@@ -1100,7 +1100,7 @@
         "entanglement",
         "trace"
       ],
-      "scope": "Quantum mechanics, finite circuits, Bell bounds, Coulomb spectral work and explicitly scoped finite-mass spectral models. Session 954 adds finite-spectrum Margolus-Levitin bounds with normalized-state and orthogonality hypotheses and an attaining witness, and optimal universal common fidelity for deterministic CPTP qubit-to-two-qubit maps. The constructor-form no-cloning entry is not the formalization anchor for this CPTP result. The three reviewed quantum-information modules add the sharp six-Pauli-input finite classical teleportation benchmark, explicit finite two-mode HOM state evolution and polarization overlap, and the sharp single-use four-message dense-coding protocol. Born/POVM rules and specified channel/state resources are model assumptions. The HOM observation windows remain unreviewed as derived bounds; postselected apparatus identification, losses, continuous spectra and general noisy/asymptotic capacities remain outside these results."
+      "scope": "Quantum mechanics, finite circuits, Bell bounds, Coulomb spectral work and explicitly scoped finite-mass spectral models. Session 954 adds finite-spectrum Margolus-Levitin bounds with normalized-state and orthogonality hypotheses and an attaining witness, and optimal universal common fidelity for deterministic CPTP qubit-to-two-qubit maps. The constructor-form no-cloning entry is not the formalization anchor for this CPTP result. The three reviewed quantum-information modules add the sharp six-Pauli-input finite classical teleportation benchmark, explicit finite two-mode HOM state evolution and polarization overlap, and the sharp single-use four-message dense-coding protocol. Born/POVM rules and specified channel/state resources are model assumptions. The HOM observation windows remain unreviewed as derived bounds; postselected apparatus identification, losses, continuous spectra and general noisy/asymptotic capacities remain outside these results. Session 957 also inventories the explicit HOM measurement bridge and postselected teleportation modules (HOMMeasurementBridge, PostselectedTeleportation)."
     },
     "PhysProof/Targets": {
       "terms": [
@@ -2082,6 +2082,8 @@
     "PhysProof/Geometry/FiberBundle/KillingForm.lean",
     "PhysProof/Geometry/FiberBundle/LocalTriviality.lean",
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+    "PhysProof/Geometry/FiberBundle/NormedBaseAtlas.lean",
+    "PhysProof/Geometry/FiberBundle/NormedBaseBundle.lean",
     "PhysProof/Geometry/FiberBundle/NormedBaseFrame.lean",
     "PhysProof/Geometry/FiberBundle/NormedBaseGeometry.lean",
     "PhysProof/Geometry/FiberBundle/NormedBasePullback.lean",
@@ -2140,11 +2142,13 @@
     "PhysProof/Physics/Cosmology/CyclicUniverse/TimeSymmetry.lean",
     "PhysProof/Physics/GUT/AnomalyCancellation.lean",
     "PhysProof/Physics/GUT/CouplingUnification.lean",
+    "PhysProof/Physics/GUT/ElectroweakHiggs.lean",
     "PhysProof/Physics/GUT/GeorgiGlashow.lean",
     "PhysProof/Physics/GUT/PatiSalam.lean",
     "PhysProof/Physics/GUT/Spin10Model.lean",
     "PhysProof/Physics/GUT/StandardModelGroup.lean",
     "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+    "PhysProof/Physics/GUT/YukawaFermionMasses.lean",
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
     "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
     "PhysProof/Physics/QFT/Axioms/CausalStructure.lean",
@@ -2174,6 +2178,7 @@
     "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+    "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean",
     "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
     "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
@@ -2192,6 +2197,10 @@
     "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonCovarianceComparison.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonFiniteTorusSign.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean",
@@ -2203,6 +2212,7 @@
     "PhysProof/Physics/QFT/Constructive/WilsonLinkReflectionBounds.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonLinkReflectionPositivity.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonLoopSelection.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonOpenPathSelection.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
@@ -2222,6 +2232,7 @@
     "PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean",
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
     "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -2270,6 +2281,7 @@
     "PhysProof/Physics/Quantum/GridState.lean",
     "PhysProof/Physics/Quantum/GridUnitaryGround.lean",
     "PhysProof/Physics/Quantum/GroverThreeQubit.lean",
+    "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean",
     "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
     "PhysProof/Physics/Quantum/HongOuMandel.lean",
@@ -2284,6 +2296,7 @@
     "PhysProof/Physics/Quantum/MerminGHZ.lean",
     "PhysProof/Physics/Quantum/Pauli.lean",
     "PhysProof/Physics/Quantum/PauliCHSH.lean",
+    "PhysProof/Physics/Quantum/PostselectedTeleportation.lean",
     "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
     "PhysProof/Physics/Quantum/SingletBorn.lean",
     "PhysProof/Physics/Quantum/SuperdenseCoding.lean",

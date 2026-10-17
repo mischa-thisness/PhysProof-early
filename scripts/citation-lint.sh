@@ -99,8 +99,16 @@ else
     DOC_PCT=0
 fi
 
+# Reference provenance gate (s956-reference-provenance-gate):
+# Verify offline that no /- REFERENCES -/ entry has a https://doi.org/<DOI1>
+# URL that disagrees with its doi: <DOI2> field.
+MISMATCH_OUT=$(python3 scripts/enrich-references.py --audit-mismatches 2>/dev/null || true)
+MISMATCH_COUNT=$(printf '%s\n' "$MISMATCH_OUT" | sed -nE 's/.*entries where url:.*!= doi:.*: ([0-9]+).*/\1/p' | head -1)
+MISMATCH_COUNT="${MISMATCH_COUNT:-0}"
+
 if $SUMMARY_MODE; then
-    echo "citation-lint: ${CITED_SORRYS}/${TOTAL_SORRYS} sorrys cited (${CITE_PCT}%), ${DOCUMENTED_SORRYS}/${TOTAL_SORRYS} documented (${DOC_PCT}%)"
+    echo "citation-lint: ${CITED_SORRYS}/${TOTAL_SORRYS} sorrys cited (${CITE_PCT}%), ${DOCUMENTED_SORRYS}/${TOTAL_SORRYS} documented (${DOC_PCT}%), ${MISMATCH_COUNT} url/doi mismatches"
+    [[ "$MISMATCH_COUNT" -eq 0 ]] || exit 1
     exit 0
 fi
 
@@ -110,7 +118,14 @@ echo "Sorry tokens scanned: $TOTAL_SORRYS"
 echo "  With REFERENCE:     $CITED_SORRYS ($CITE_PCT%)"
 echo "  With SORRY STATUS:  $DOCUMENTED_SORRYS ($DOC_PCT%)"
 echo "  Missing citation:   $UNCITED_COUNT"
+echo "  URL/DOI mismatches: $MISMATCH_COUNT"
 echo
+
+if [[ "$MISMATCH_COUNT" -gt 0 ]]; then
+    echo "ERROR: Reference URL-DOI vs DOI-field mismatch detected:"
+    printf '%s\n' "$MISMATCH_OUT"
+    exit 1
+fi
 
 if [[ -s "$TMPFILE" ]]; then
     echo "FILES WITH UNCITED SORRYS:"
