@@ -593,9 +593,251 @@ theorem SupportedInNegativeTime.blockTranslate_of_time_nonpos {n : ℕ} {a : Spa
   rw [hmod]
   linarith
 
+/-! ### Spatial parity reflection, PT spacetime inversion, and half-space invariance -/
+
+/-- Spatial parity reflection on a single spacetime vector `a ∈ ℝ⁴`: preserves Euclidean time
+coordinate `0` and negates spatial coordinates `1, 2, 3`. -/
+def spaceReflectSpacetime (a : Spacetime) : Spacetime :=
+  (WithLp.equiv 2 (Fin 4 → ℝ)).symm
+    (fun j =>
+      if (j : ℕ) = 0 then WithLp.equiv 2 (Fin 4 → ℝ) a j
+      else -(WithLp.equiv 2 (Fin 4 → ℝ) a j))
+
+@[simp] theorem spaceReflectSpacetime_coord (a : Spacetime) (j : Fin 4) :
+    WithLp.equiv 2 (Fin 4 → ℝ) (spaceReflectSpacetime a) j =
+      if (j : ℕ) = 0 then WithLp.equiv 2 (Fin 4 → ℝ) a j
+      else -(WithLp.equiv 2 (Fin 4 → ℝ) a j) := by
+  unfold spaceReflectSpacetime
+  rw [Equiv.apply_symm_apply]
+
+@[simp] theorem spaceReflectSpacetime_involutive (a : Spacetime) :
+    spaceReflectSpacetime (spaceReflectSpacetime a) = a := by
+  apply (WithLp.equiv 2 (Fin 4 → ℝ)).injective
+  funext j
+  rw [spaceReflectSpacetime_coord, spaceReflectSpacetime_coord]
+  split_ifs <;> ring
+
+@[simp] theorem spaceReflectSpacetime_zero :
+    spaceReflectSpacetime 0 = 0 := by
+  apply (WithLp.equiv 2 (Fin 4 → ℝ)).injective
+  funext j
+  rw [spaceReflectSpacetime_coord]
+  change (if (j : ℕ) = 0 then (0 : ℝ) else -(0 : ℝ)) = 0
+  split_ifs <;> ring
+
+@[simp] theorem spaceReflectSpacetime_neg (a : Spacetime) :
+    spaceReflectSpacetime (-a) = -spaceReflectSpacetime a := by
+  apply (WithLp.equiv 2 (Fin 4 → ℝ)).injective
+  funext j
+  rw [spaceReflectSpacetime_coord]
+  change (if (j : ℕ) = 0 then -(WithLp.equiv 2 (Fin 4 → ℝ) a j)
+    else -(-(WithLp.equiv 2 (Fin 4 → ℝ) a j))) =
+    -(WithLp.equiv 2 (Fin 4 → ℝ) (spaceReflectSpacetime a) j)
+  rw [spaceReflectSpacetime_coord]
+  split_ifs <;> ring
+
+/-- Composing Euclidean time reflection and spatial parity gives full spacetime PT
+inversion `-a`. -/
+@[simp] theorem timeReflectSpacetime_spaceReflectSpacetime (a : Spacetime) :
+    timeReflectSpacetime (spaceReflectSpacetime a) = -a := by
+  apply (WithLp.equiv 2 (Fin 4 → ℝ)).injective
+  funext j
+  rw [timeReflectSpacetime_coord, spaceReflectSpacetime_coord]
+  change (if (j : ℕ) = 0 then -(if (j : ℕ) = 0 then WithLp.equiv 2 (Fin 4 → ℝ) a j
+      else -(WithLp.equiv 2 (Fin 4 → ℝ) a j))
+    else if (j : ℕ) = 0 then WithLp.equiv 2 (Fin 4 → ℝ) a j
+      else -(WithLp.equiv 2 (Fin 4 → ℝ) a j)) = -(WithLp.equiv 2 (Fin 4 → ℝ) a j)
+  split_ifs <;> ring
+
+@[simp] theorem spaceReflectSpacetime_timeReflectSpacetime (a : Spacetime) :
+    spaceReflectSpacetime (timeReflectSpacetime a) = -a := by
+  apply (WithLp.equiv 2 (Fin 4 → ℝ)).injective
+  funext j
+  rw [spaceReflectSpacetime_coord, timeReflectSpacetime_coord]
+  change (if (j : ℕ) = 0 then if (j : ℕ) = 0 then -(WithLp.equiv 2 (Fin 4 → ℝ) a j)
+      else WithLp.equiv 2 (Fin 4 → ℝ) a j
+    else -(if (j : ℕ) = 0 then -(WithLp.equiv 2 (Fin 4 → ℝ) a j)
+      else WithLp.equiv 2 (Fin 4 → ℝ) a j)) = -(WithLp.equiv 2 (Fin 4 → ℝ) a j)
+  split_ifs <;> ring
+
+/-- Simultaneous spatial parity reflection on `Configuration n`: preserves the Euclidean time
+coordinate (`i % 4 = 0`) of each 4-block and negates the three spatial coordinates (`i % 4 ≠ 0`). -/
+def spaceReflectConfig (n : ℕ) (x : Configuration n) : Configuration n :=
+  (WithLp.equiv 2 (Fin (4 * n) → ℝ)).symm
+    (fun i =>
+      if (i : ℕ) % 4 = 0 then WithLp.equiv 2 (Fin (4 * n) → ℝ) x i
+      else -(WithLp.equiv 2 (Fin (4 * n) → ℝ) x i))
+
+@[simp] theorem spaceReflectConfig_coord (n : ℕ) (x : Configuration n) (i : Fin (4 * n)) :
+    WithLp.equiv 2 (Fin (4 * n) → ℝ) (spaceReflectConfig n x) i =
+      if (i : ℕ) % 4 = 0 then WithLp.equiv 2 (Fin (4 * n) → ℝ) x i
+      else -(WithLp.equiv 2 (Fin (4 * n) → ℝ) x i) := by
+  unfold spaceReflectConfig
+  rw [Equiv.apply_symm_apply]
+
+@[simp] theorem spaceReflectConfig_involutive (n : ℕ) (x : Configuration n) :
+    spaceReflectConfig n (spaceReflectConfig n x) = x := by
+  apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+  funext i
+  rw [spaceReflectConfig_coord, spaceReflectConfig_coord]
+  split_ifs <;> ring
+
+/-- Block spatial parity reflection packaged as a linear equivalence on `Configuration n`. -/
+def spaceReflectLinearEquiv (n : ℕ) : Configuration n ≃ₗ[ℝ] Configuration n where
+  toFun := spaceReflectConfig n
+  invFun := spaceReflectConfig n
+  left_inv := spaceReflectConfig_involutive n
+  right_inv := spaceReflectConfig_involutive n
+  map_add' x y := by
+    apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+    funext i
+    rw [spaceReflectConfig_coord]
+    change (if (i : ℕ) % 4 = 0 then
+        WithLp.equiv 2 (Fin (4 * n) → ℝ) x i + WithLp.equiv 2 (Fin (4 * n) → ℝ) y i
+      else -(WithLp.equiv 2 (Fin (4 * n) → ℝ) x i + WithLp.equiv 2 (Fin (4 * n) → ℝ) y i)) =
+      WithLp.equiv 2 (Fin (4 * n) → ℝ) (spaceReflectConfig n x) i +
+        WithLp.equiv 2 (Fin (4 * n) → ℝ) (spaceReflectConfig n y) i
+    rw [spaceReflectConfig_coord, spaceReflectConfig_coord]
+    split_ifs <;> ring
+  map_smul' c x := by
+    apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+    funext i
+    rw [spaceReflectConfig_coord]
+    change (if (i : ℕ) % 4 = 0 then c * WithLp.equiv 2 (Fin (4 * n) → ℝ) x i
+      else -(c * WithLp.equiv 2 (Fin (4 * n) → ℝ) x i)) =
+      c * WithLp.equiv 2 (Fin (4 * n) → ℝ) (spaceReflectConfig n x) i
+    rw [spaceReflectConfig_coord]
+    split_ifs <;> ring
+
+/-- Continuous linear equivalence on `Configuration n` induced by block spatial parity
+reflection. -/
+def spaceReflectCLE (n : ℕ) : Configuration n ≃L[ℝ] Configuration n :=
+  (spaceReflectLinearEquiv n).toContinuousLinearEquiv
+
+/-- Simultaneous spatial parity reflection as a continuous linear map on Schwartz test
+functions `Test n`. -/
+def spaceReflect {n : ℕ} : Test n →L[ℝ] Test n :=
+  pullback (spaceReflectCLE n)
+
+@[simp] theorem spaceReflect_apply {n : ℕ} (f : Test n) (x : Configuration n) :
+    spaceReflect f x = f (spaceReflectConfig n x) := rfl
+
+@[simp] theorem spaceReflect_involutive {n : ℕ} (f : Test n) :
+    spaceReflect (spaceReflect f) = f := by
+  ext x
+  simp [spaceReflect_apply, spaceReflectConfig_involutive]
+
+theorem spaceReflectConfig_sub (n : ℕ) (x y : Configuration n) :
+    spaceReflectConfig n (x - y) = spaceReflectConfig n x - spaceReflectConfig n y :=
+  (spaceReflectLinearEquiv n).map_sub x y
+
+theorem spaceReflectConfig_blockDisp (n : ℕ) (a : Spacetime) :
+    spaceReflectConfig n (blockDisp n a) = blockDisp n (spaceReflectSpacetime a) := by
+  apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+  funext i
+  rw [spaceReflectConfig_coord, blockDisp_coord, blockDisp_coord, spaceReflectSpacetime_coord]
+
+/-- **Spatial-parity / translation intertwining on `Test n`.** Reflecting spatial coordinates
+after translating by `a ∈ ℝ⁴` equals translating by `spaceReflectSpacetime a` after reflecting
+spatial coordinates. -/
+theorem spaceReflect_blockTranslate {n : ℕ} (a : Spacetime) (f : Test n) :
+    spaceReflect (blockTranslate a f) =
+      blockTranslate (spaceReflectSpacetime a) (spaceReflect f) := by
+  ext x
+  simp only [spaceReflect_apply, blockTranslate_apply, spaceReflectConfig_sub,
+    spaceReflectConfig_blockDisp, spaceReflectSpacetime_involutive]
+
+theorem spaceReflectConfig_blockPermConfig (n : ℕ) (σ : Equiv.Perm (Fin n))
+    (x : Configuration n) :
+    spaceReflectConfig n (blockPermConfig n σ x) =
+      blockPermConfig n σ (spaceReflectConfig n x) := by
+  apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+  funext i
+  rw [spaceReflectConfig_coord, blockPermConfig_coord, blockPermConfig_coord,
+    spaceReflectConfig_coord]
+  have hmod : (4 * (σ.symm ⟨(i : ℕ) / 4, by omega⟩ : ℕ) + (i : ℕ) % 4) % 4 = (i : ℕ) % 4 := by
+    omega
+  simp only [hmod]
+
+/-- **Spatial-parity / point-permutation commutation on `Test n`.** Simultaneous spatial parity
+reflection commutes with bosonic argument permutation `permute σ`. -/
+theorem spaceReflect_permute {n : ℕ} (σ : Equiv.Perm (Fin n)) (f : Test n) :
+    spaceReflect (permute σ f) = permute σ (spaceReflect f) := by
+  ext x
+  simp only [spaceReflect_apply, permute_apply, spaceReflectConfig_blockPermConfig]
+
+/-- Composing block time reflection and block spatial parity gives full configuration PT
+inversion `-x`. -/
+@[simp] theorem timeReflectConfig_spaceReflectConfig (n : ℕ) (x : Configuration n) :
+    timeReflectConfig n (spaceReflectConfig n x) = -x := by
+  apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+  funext i
+  rw [timeReflectConfig_coord, spaceReflectConfig_coord]
+  change (if (i : ℕ) % 4 = 0 then -(if (i : ℕ) % 4 = 0 then WithLp.equiv 2 (Fin (4 * n) → ℝ) x i
+      else -(WithLp.equiv 2 (Fin (4 * n) → ℝ) x i))
+    else if (i : ℕ) % 4 = 0 then WithLp.equiv 2 (Fin (4 * n) → ℝ) x i
+      else -(WithLp.equiv 2 (Fin (4 * n) → ℝ) x i)) = -(WithLp.equiv 2 (Fin (4 * n) → ℝ) x i)
+  split_ifs <;> ring
+
+@[simp] theorem spaceReflectConfig_timeReflectConfig (n : ℕ) (x : Configuration n) :
+    spaceReflectConfig n (timeReflectConfig n x) = -x := by
+  apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+  funext i
+  rw [spaceReflectConfig_coord, timeReflectConfig_coord]
+  change (if (i : ℕ) % 4 = 0 then if (i : ℕ) % 4 = 0 then -(WithLp.equiv 2 (Fin (4 * n) → ℝ) x i)
+      else WithLp.equiv 2 (Fin (4 * n) → ℝ) x i
+    else -(if (i : ℕ) % 4 = 0 then -(WithLp.equiv 2 (Fin (4 * n) → ℝ) x i)
+      else WithLp.equiv 2 (Fin (4 * n) → ℝ) x i)) = -(WithLp.equiv 2 (Fin (4 * n) → ℝ) x i)
+  split_ifs <;> ring
+
+/-- **Time-reflection / spatial-parity commutation on `Test n`.** Euclidean time reflection
+commutes with spatial parity reflection. -/
+theorem timeReflect_spaceReflect {n : ℕ} (f : Test n) :
+    timeReflect (spaceReflect f) = spaceReflect (timeReflect f) := by
+  ext x
+  simp only [timeReflect_apply, spaceReflect_apply, timeReflectConfig_spaceReflectConfig,
+    spaceReflectConfig_timeReflectConfig]
+
+/-- Spatial parity reflection preserves the positive-time Schwartz subspace. -/
+theorem SupportedInPositiveTime.spaceReflect {n : ℕ} {f : Test n}
+    (hf : SupportedInPositiveTime f) :
+    SupportedInPositiveTime (spaceReflect f) := by
+  intro x ⟨k, hk⟩
+  rw [spaceReflect_apply]
+  apply hf
+  refine ⟨k, ?_⟩
+  rw [spaceReflectConfig_coord]
+  have hmod : (4 * (k : ℕ)) % 4 = 0 := by omega
+  simp only [hmod, ↓reduceIte]
+  exact hk
+
+@[simp] theorem supportedInPositiveTime_spaceReflect_iff {n : ℕ} (f : Test n) :
+    SupportedInPositiveTime (spaceReflect f) ↔ SupportedInPositiveTime f :=
+  ⟨fun h => by simpa using h.spaceReflect, fun h => h.spaceReflect⟩
+
+/-- Spatial parity reflection preserves the negative-time Schwartz subspace. -/
+theorem SupportedInNegativeTime.spaceReflect {n : ℕ} {f : Test n}
+    (hf : SupportedInNegativeTime f) :
+    SupportedInNegativeTime (spaceReflect f) := by
+  intro x ⟨k, hk⟩
+  rw [spaceReflect_apply]
+  apply hf
+  refine ⟨k, ?_⟩
+  rw [spaceReflectConfig_coord]
+  have hmod : (4 * (k : ℕ)) % 4 = 0 := by omega
+  simp only [hmod, ↓reduceIte]
+  exact hk
+
+@[simp] theorem supportedInNegativeTime_spaceReflect_iff {n : ℕ} (f : Test n) :
+    SupportedInNegativeTime (spaceReflect f) ↔ SupportedInNegativeTime f :=
+  ⟨fun h => by simpa using h.spaceReflect, fun h => h.spaceReflect⟩
+
 example : integral 1 (unitBump 1) = 1 := integral_unitBump 1
 example : integral 2 ≠ 0 := integral_ne_zero 2
 example (f : Test 2) : timeReflect (timeReflect f) = f := timeReflect_involutive f
+example (f : Test 2) : spaceReflect (spaceReflect f) = f := spaceReflect_involutive f
+example (f : Test 2) : timeReflect (spaceReflect f) = spaceReflect (timeReflect f) :=
+  timeReflect_spaceReflect f
 example (f : Test 2) : permute (Equiv.swap (0 : Fin 2) 1) (permute (Equiv.swap 0 1) f) = f := by
   simpa using permute_symm_apply (Equiv.swap (0 : Fin 2) 1) f
 example : (0 : Test 2) ∈ positiveTimeSubmodule 2 := (positiveTimeSubmodule 2).zero_mem
@@ -603,6 +845,10 @@ example : (0 : Test 2) ∈ negativeTimeSubmodule 2 := (negativeTimeSubmodule 2).
 example (a : Spacetime) (f : Test 2) :
     timeReflect (blockTranslate a f) = blockTranslate (timeReflectSpacetime a) (timeReflect f) :=
   timeReflect_blockTranslate a f
+example (a : Spacetime) (f : Test 2) :
+    spaceReflect (blockTranslate a f) =
+      blockTranslate (spaceReflectSpacetime a) (spaceReflect f) :=
+  spaceReflect_blockTranslate a f
 
 #check Functional
 #check integral_translate
@@ -610,6 +856,7 @@ example (a : Spacetime) (f : Test 2) :
 #check blockTranslate_inverse
 #check unitBump_not_blockCoboundary
 #check timeReflect_involutive
+#check spaceReflect_involutive
 #check permute_symm_apply
 #check positiveTimeSubmodule
 #check SupportedInPositiveTime.permute
@@ -620,6 +867,11 @@ example (a : Spacetime) (f : Test 2) :
 #check negativeTimeSubmodule
 #check supportedInNegativeTime_timeReflect_iff
 #check SupportedInNegativeTime.blockTranslate_of_time_nonpos
+#check spaceReflect_blockTranslate
+#check spaceReflect_permute
+#check timeReflect_spaceReflect
+#check supportedInPositiveTime_spaceReflect_iff
+#check supportedInNegativeTime_spaceReflect_iff
 assert_pure_kernel translate_continuous
 assert_pure_kernel translate_inverse
 assert_pure_kernel integral_translate
@@ -660,4 +912,26 @@ assert_pure_kernel SupportedInPositiveTime.timeReflect
 assert_pure_kernel SupportedInNegativeTime.timeReflect
 assert_pure_kernel supportedInNegativeTime_timeReflect_iff
 assert_pure_kernel SupportedInNegativeTime.blockTranslate_of_time_nonpos
+assert_pure_kernel spaceReflectSpacetime
+assert_pure_kernel spaceReflectSpacetime_involutive
+assert_pure_kernel spaceReflectSpacetime_zero
+assert_pure_kernel spaceReflectSpacetime_neg
+assert_pure_kernel timeReflectSpacetime_spaceReflectSpacetime
+assert_pure_kernel spaceReflectSpacetime_timeReflectSpacetime
+assert_pure_kernel spaceReflectConfig
+assert_pure_kernel spaceReflectConfig_involutive
+assert_pure_kernel spaceReflect
+assert_pure_kernel spaceReflect_involutive
+assert_pure_kernel spaceReflectConfig_sub
+assert_pure_kernel spaceReflectConfig_blockDisp
+assert_pure_kernel spaceReflect_blockTranslate
+assert_pure_kernel spaceReflectConfig_blockPermConfig
+assert_pure_kernel spaceReflect_permute
+assert_pure_kernel timeReflectConfig_spaceReflectConfig
+assert_pure_kernel spaceReflectConfig_timeReflectConfig
+assert_pure_kernel timeReflect_spaceReflect
+assert_pure_kernel SupportedInPositiveTime.spaceReflect
+assert_pure_kernel supportedInPositiveTime_spaceReflect_iff
+assert_pure_kernel SupportedInNegativeTime.spaceReflect
+assert_pure_kernel supportedInNegativeTime_spaceReflect_iff
 end PhysProof.OSSchwartz
