@@ -1,0 +1,11 @@
+{
+  "target01": {
+    "frozen_sources": true,
+    "original_wrapper_console": true,
+    "exit_receipt": true,
+    "separate_actual_raw_log_verified_before_overwrite": false,
+    "wrapper_exit_target_sidecars_retained": false,
+    "limit": "Target01 preserves frozen sources, original console and exit/hash receipt. Its separate wrapper raw log and exit/target sidecars were not captured before target02 overwrote them. Do not infer identical raw-log binding for this failed attempt."
+  },
+  "target02_onward": "Actual wrapper log verified against captured console; wrapper exit/target sidecars retained. Later runner captures actual raw log directly and preserves a distinct console if it differs."
+}

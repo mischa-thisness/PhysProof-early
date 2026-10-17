@@ -1,0 +1,28 @@
+{
+  "method": "cp -a --reflink=always under donor .lake-build.lock",
+  "donor": "/home/mischa/.codex/worktrees/ab-phase-channel/PhysProof/.lake",
+  "sampled_files": [
+    {
+      "path": "build/lib/lean/PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.olean",
+      "donor_inode": 160573329,
+      "worker_inode": 161642460,
+      "worker_nlink": 1,
+      "sha256": "fcba794d33b713fb51841629b7640ae70a6ba69d52d8eecc642b7deedb3c445a"
+    },
+    {
+      "path": "build/lib/lean/PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.olean",
+      "donor_inode": 160573352,
+      "worker_inode": 161645101,
+      "worker_nlink": 1,
+      "sha256": "73ba2910e8820a4517fb3c996ba1f74441681ffb197e4034304713cbc591e2d6"
+    },
+    {
+      "path": "packages/mathlib/Mathlib/LinearAlgebra/Matrix/Kronecker.lean",
+      "donor_inode": 160184859,
+      "worker_inode": 161438875,
+      "worker_nlink": 1,
+      "sha256": "21677bef1ed3ce63be1263e7d0e416bf28339b15a3108cc15dd93598f5717131"
+    }
+  ],
+  "no_top_level_symlink": true
+}
