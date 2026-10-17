@@ -38,6 +38,15 @@ quantum field theory and the path integral formulation.
 * `PhysProof.GaussianMeasure` -- Gaussian measure on a Hilbert space
 * `PhysProof.GaussianMeasure.covariance` -- covariance operator
 * `PhysProof.CameronMartinSpace` -- Cameron-Martin space
+* `PhysProof.cameronMartinDensity` -- the Cameron-Martin density `ρ_k`
+* `PhysProof.GaussianMeasure.mgf_inner_withDensity`,
+  `PhysProof.GaussianMeasure.integrableExpSet_inner_withDensity` -- real
+  moment generating function of `⟨ξ, ·⟩` under `μ.withDensity ρ_k`
+* `PhysProof.GaussianMeasure.charFun_withDensity`,
+  `PhysProof.GaussianMeasure.charFun_map_translate` -- characteristic
+  functions of the reweighted and of the translated measure (both Gaussian
+  with mean `m + Ck` and covariance `C`)
+* `PhysProof.cameron_martin_withDensity` -- `μ(· + Ck) = μ.withDensity ρ_k`
 * `PhysProof.cameron_martin` -- Cameron-Martin theorem
 
 ## Connection to Yang-Mills
@@ -55,6 +64,20 @@ measure (for the free part e^{-S_0}) perturbed by the interaction. Making this
 rigorous requires Gaussian measures on infinite-dimensional function spaces.
 The Cameron-Martin theorem characterises which translations preserve absolute
 continuity -- essential for understanding symmetries of the path integral.
+
+## What is and is not claimed
+
+Every Cameron-Martin statement in this file is for a **separable** real
+Hilbert space (`[SecondCountableTopology H]`, session 919): on some
+non-separable `H` the identity fails in any model of ZFC with a
+real-valued-measurable cardinal, and separability is genuinely consumed by
+`Measure.ext_of_charFun`. Not claimed: the singularity converse (translations
+outside `Set.range C` are singular), the Feldman-Hajek dichotomy, or the
+existence of a Gaussian measure with a prescribed trace-class covariance; a
+`GaussianMeasure` is consumed as given, and only its `mgf` and `charFunction`
+fields enter the Cameron-Martin proof. The `[MeasurableAdd H]` binder on the
+Cameron-Martin theorems is kept for statement stability and is not used by
+the proof.
 -/
 
 /- PLAIN
@@ -628,6 +651,11 @@ noncomputable def trivialGaussianMeasure {H : Type*} [NormedAddCommGroup H]
     rw [integral_dirac' _ _ hmeas]
     simp
 
+/-- `GaussianMeasure H` is inhabited for every real Hilbert space `H` whose measurable
+    structure contains the Borel sets (`[OpensMeasurableSpace H]`): the degenerate
+    zero-covariance Gaussian `trivialGaussianMeasure m` (the Dirac mass at `m`) is a
+    witness. This is the non-vacuity control for every theorem in this file that
+    quantifies over a `GaussianMeasure H`. -/
 theorem gaussianMeasure_nonempty {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
     [OpensMeasurableSpace H] (m : H) : Nonempty (GaussianMeasure H) :=
@@ -1118,7 +1146,6 @@ assert_no_sorry GaussianMeasure
 -- s940 (2026-10-12): the historical skip reasons below are superseded by
 -- current dependency analysis. Restore only the no-sorry regression checks;
 -- axioms and conditional hypotheses in these declarations remain unchanged.
--- assert_no_sorry cameron_martin  -- skip: transitive sorry via cameron_martin_withDensity
 assert_no_sorry cameron_martin
 assert_no_sorry cameronMartinDensity_measurable
 assert_no_sorry cameronMartinDensity_integral_one

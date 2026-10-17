@@ -19,7 +19,8 @@
     "META/claude-cameron-martin-retire-2026-10-16/build-Cylindrical.log.gz",
     "META/claude-cameron-martin-retire-2026-10-16/build-GaussianMeasure.log.gz",
     "META/claude-cameron-martin-retire-2026-10-16/build-MathLibDebt.log.gz",
-    "META/claude-cameron-martin-retire-2026-10-16/build-ReflectionPositivity.log.gz"
+    "META/claude-cameron-martin-retire-2026-10-16/build-ReflectionPositivity.log.gz",
+    "META/claude-cameron-martin-retire-2026-10-16/build-GaussianMeasure-polish.log.gz"
   ],
   "declarations": [
     "PhysProof.cameronMartinDensity_toReal (new theorem)",
@@ -45,8 +46,10 @@
     "GaussianMeasure": 0,
     "MathLibDebt": 0,
     "ReflectionPositivity": 0,
-    "Cylindrical": 0
+    "Cylindrical": 0,
+    "GaussianMeasure (polish rebuild)": 0
   },
+  "build_scope_note": "ReflectionPositivity.lean (:80) is the only PhysProof module that imports GaussianMeasure. Cylindrical.lean does NOT import it (it only cites the file in its frontmatter ref: line), so the Cylindrical build is a control that exercises nothing downstream of the change; its log is archived but is not evidence about the retirement.",
   "build_log": [
     {
       "path": "META/claude-cameron-martin-retire-2026-10-16/build-Cylindrical.log.gz",
@@ -63,9 +66,14 @@
     {
       "path": "META/claude-cameron-martin-retire-2026-10-16/build-ReflectionPositivity.log.gz",
       "sha256": "b3de7d4fbb6bfef0eee4c8320f8d639a652eeedb784014427bf58dffa83ff241"
+    },
+    {
+      "path": "META/claude-cameron-martin-retire-2026-10-16/build-GaussianMeasure-polish.log.gz",
+      "sha256": "e7c44aa6589c6e2aee05b09c8bda327fd2f11085bc0a0c289bbb2ebf8f0558f1",
+      "note": "Fresh GaussianMeasure rebuild after the docstring/comment-only polish pass; the earlier build-GaussianMeasure.log.gz (pre-polish source) is kept because the axioms section cites its line numbers."
     }
   ],
-  "build_warnings": "11 warnings in the GaussianMeasure build, all pre-existing at base (two `show` linter hits at lines 446/474 inside placeholder_unconditional, nine >100-char frontmatter/prose lines; the set of long lines is identical to base shifted by the three new import lines). No warning originates in the new code.",
+  "build_warnings": "Pre-polish GaussianMeasure build: 11 warnings, all pre-existing at base (two `show` linter hits inside placeholder_unconditional, nine >100-char frontmatter/prose lines; the set of long lines is identical to base shifted by the three new import lines). Polish rebuild (META/claude-cameron-martin-retire-2026-10-16/build-GaussianMeasure-polish.log.gz): 11 warnings, the same set (the `show` hits now at lines 469 and 497 after the header docstring grew); the polish added no line over 100 characters and no warning originates in the new code.",
   "axioms": {
     "cameron_martin_withDensity_axiom (private theorem)": "'_private.PhysProof.Analysis.FunctionalIntegral.GaussianMeasure.0.PhysProof.cameron_martin_withDensity_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]",
     "GaussianMeasure.mgf_inner_withDensity": "'PhysProof.GaussianMeasure.mgf_inner_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -78,13 +86,33 @@
   },
   "sorry_count": 0,
   "pins": "assert_no_sorry + assert_pure_kernel on cameron_martin_withDensity_axiom; assert_pure_kernel on the eight new theorems and on cameron_martin_withDensity and cameron_martin; two inline `example` controls (measure equality applied to a set; k = 0 collapses charFun_withDensity to the charFunction field).",
+  "pins_note": "assert_pure_kernel (PhysProof/Util/AssertPureKernel.lean) is an elaborator that throws on failure and prints nothing on success, so a green build carries no 'info lines' for these pins; the exit-0 build is the gate.",
   "remaining_work": "None in the Lean scope. Integrator follow-ups: regenerate the dotfile stores that still list the name as an axiom (.axiom-dependency-matrix.json, .axiom-stratification.json, .axiom-discharge-report.json, .axiom-closure-census.json, .genuine-closure-report.json, .file-confidence-shards/E.*); docs/YANG-MILLS-CONSTRUCTION.md prose and dashboard numbers (frontmatter integrity/findings fields untouched).",
   "limits": "NOT claimed: any Cameron-Martin statement on non-separable H (the s919 countermodel stands; [SecondCountableTopology H] is genuinely consumed by Measure.ext_of_charFun). NOT claimed: the converse (translations outside Set.range C are singular), Feldman-Hajek, or existence of Gaussian measures with a given trace-class covariance; the structure GaussianMeasure is consumed as given, its mgf and charFunction fields are the only inputs. NOT claimed: that the [MeasurableAdd H] binder is needed (it is retained for byte-identical statement; the proof does not use it). The frontmatter integrity/findings/contagion numbers were not edited.",
   "integrator_requests": [
     "No PhysProof.lean change needed: the module is already imported at the root (no new module was created).",
     "Shared-ledger edit to accept or redo: PhysProof/Axioms/MathLibDebt.lean, the single entry \"cameron_martin_withDensity_axiom\" (registry string kept; a dated RETIRED comment added following the freeScalarField_spectralMeasureH_axiom precedent).",
     "Regenerate axiom census / stratification / closure-report dotfiles so the name is reclassified from axiom to theorem.",
-    "Update docs/YANG-MILLS-CONSTRUCTION.md prose and any dashboard count that still describes the identity as an axiom."
+    "Update docs/YANG-MILLS-CONSTRUCTION.md prose and any dashboard count that still describes the identity as an axiom.",
+    "MathLibDebt.lean prose nit (not fixed in the polish pass because any byte change there forces a repository-wide rebuild): the RETIRED comment under the cameron_martin_withDensity_axiom entry cites its precedent as 'freeScalarField_spectralMeasureH above'; the registry string is 'freeScalarField_spectralMeasureH_axiom'.",
+    "MathLibDebt.lean ordering nit (same reason, not fixed): the RETIRED comment sits between the registry string and the entry's pre-existing description comment, so the old description now reads below the retirement note."
   ],
-  "recorded_at": "2026-10-17T04:28:58Z"
+  "recorded_at": "2026-10-17T04:41:41Z",
+  "polish": {
+    "date": "2026-10-17T04:41:41Z",
+    "scope": "docstrings, comments and receipt prose only; no statement, proof term, pin, example, import or frontmatter number changed; MathLibDebt.lean untouched",
+    "fixed": [
+      "GaussianMeasure.lean module header: Main definitions now lists cameronMartinDensity, the mgf_inner_withDensity / integrableExpSet_inner_withDensity, charFun_withDensity / charFun_map_translate bricks and cameron_martin_withDensity; new \"What is and is not claimed\" section states the non-claims (separable H only; no converse, no Feldman-Hajek, no Gaussian existence; [MeasurableAdd H] unused).",
+      "GaussianMeasure.lean: docstring added to the previously undocumented public theorem gaussianMeasure_nonempty.",
+      "GaussianMeasure.lean: removed the stale commented-out guard \"-- assert_no_sorry cameron_martin -- skip: transitive sorry via cameron_martin_withDensity\" that sat directly above the live assert_no_sorry cameron_martin (pre-existing at base; now doubly wrong).",
+      "README.md and this receipt: Cylindrical is no longer called a consumer (build_scope_note); noted that assert_pure_kernel prints nothing on success (pins_note); the two MathLibDebt.lean nits are recorded for the integrator; validation.json now ends with a newline.",
+      "Fresh GaussianMeasure rebuild archived as META/claude-cameron-martin-retire-2026-10-16/build-GaussianMeasure-polish.log.gz (exit 0, 3045 jobs, sha256 e7c44aa6589c6e2aee05b09c8bda327fd2f11085bc0a0c289bbb2ebf8f0558f1)."
+    ],
+    "skipped": [
+      "PhysProof/Axioms/MathLibDebt.lean precedent-name and ordering nits: left for the integrator (byte change forces a repository-wide rebuild).",
+      "Frontmatter integrity/findings/contagion/auditDate and dotfile census stores: not in scope (integrator follow-up, unchanged).",
+      "The dangling \"-- skip: honest sorry'd companion (session 346 iter 18 retirement)\" comment at the end of the auto-generated guard block: pre-existing, unrelated to this retirement, provenance not re-traced; left as is.",
+      "@dashboard desc: carries no count, nothing to correct."
+    ]
+  }
 }
