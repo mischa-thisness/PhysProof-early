@@ -1,0 +1,512 @@
+{
+  "01": {
+    "role": "Prior AI mathematics",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, introduction, reported results and limitations",
+    "assessment": "Supports AI-assisted explicit constructions and counterexample searches across many mathematical problems. Optimization of numerical or combinatorial objectives is a narrower accomplishment than arbitrary autonomous theorem discovery.",
+    "discrepancies": []
+  },
+  "02": {
+    "role": "Prior AI mathematics",
+    "review": "scoped_primary_text",
+    "scope": "Abstract and provenance of the informal and formal proof",
+    "assessment": "The writeup attributes the informal proof to GPT-5.2 Pro and formalization to Aristotle, operated by Kevin Barreto. This audit did not replay the Lean artifact or verify its correspondence independently.",
+    "discrepancies": []
+  },
+  "03": {
+    "role": "Prior AI mathematics",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, introduction and human-verification account",
+    "assessment": "Supports a specific AI-assisted counterexample with human mathematical verification and exposition. Human interaction and use of earlier methods are part of the result.",
+    "discrepancies": []
+  },
+  "04": {
+    "role": "Prior AI mathematics",
+    "review": "scoped_primary_text",
+    "scope": "Official announcement and current update",
+    "assessment": "A provider announcement reports mathematical progress and links proof artifacts. It establishes what OpenAI claimed, not independent replication of every linked theorem.",
+    "discrepancies": [
+      "The live page was updated October 15, after the benchmark paper's October 9 version; this audit hashes the retrieved page, not the original announcement snapshot."
+    ]
+  },
+  "05": {
+    "role": "Prior AI physics/mathematics",
+    "review": "scoped_primary_text",
+    "scope": "Preprint abstract, Theorem 1.1 and official announcement",
+    "assessment": "The result concerns finite-time blowup with smooth compactly supported forcing, zero initial data and bounded energy. The current announcement explicitly claims resolution of forced Clay alternatives. External formal artifacts and independent acceptance were not verified here; its large multi-agent research run is not a consumer single-agent baseline.",
+    "discrepancies": []
+  },
+  "06": {
+    "role": "Prior AI mathematics",
+    "review": "scoped_primary_text",
+    "scope": "Pinned guide: introduction, provenance and verification limitations",
+    "assessment": "The guide reports a Lean proof and standard-axiom/kernel checks. It expressly states that independent human mathematical refereeing has not occurred and that informal-to-formal correspondence is not machine checked. Treat this as an unreplicated proof claim.",
+    "discrepancies": []
+  },
+  "07": {
+    "role": "Prior AI mathematics",
+    "review": "scoped_primary_text",
+    "scope": "Abstract and discovery/verification narrative",
+    "assessment": "Supports an AI-assisted counterexample led by an author without formal mathematical training, with exact symbolic checks and expert feedback. The account includes human choice of direction and verification.",
+    "discrepancies": []
+  },
+  "08": {
+    "role": "Prior AI theoretical physics",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, setting and AI acknowledgement",
+    "assessment": "The critical-exponent identity is developed within the infinite-dimensional full replica-symmetry-breaking description of jamming, with human mathematical verification. It does not establish the identity for every finite-dimensional physical system.",
+    "discrepancies": []
+  },
+  "09": {
+    "role": "Prior AI theoretical physics",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, theorem setting and AI acknowledgement",
+    "assessment": "Supports a mathematical positivity result for the bosonic Veneziano amplitude in the stated dimensional range and acknowledgement of GPT assistance. It is not empirical confirmation of string theory.",
+    "discrepancies": []
+  },
+  "10": {
+    "role": "Prior AI theoretical physics/formalization",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, Lean verification discussion, conclusions and future work",
+    "assessment": "The paper distinguishes formal implications from the physical interpretation of its assumptions. Reflection positivity compatible with admissibility is left for future work. Reported Lean compilation does not certify a complete nonperturbative physical chiral-gauge construction, continuum limit, or PhysProof's Yang-Mills target.",
+    "discrepancies": []
+  },
+  "11": {
+    "role": "Prior AI theoretical physics",
+    "review": "scoped_primary_text",
+    "scope": "Article, validation account, conclusion and Dixon addendum",
+    "assessment": "Describes a nine-loop planar N=4 super-Yang-Mills amplitude calculation using existing methods and physicist validation. Payment to the guest author and usage credits to Dixon are disclosed. No code or amplitude was independently recomputed here.",
+    "discrepancies": [
+      "The cited editorial title is 'Yes, Claude can do Nine Loops'; the current page title is 'Claude computes a nine-loop amplitude in N=4 super-Yang-Mills'. The URL and article subject match."
+    ]
+  },
+  "12": {
+    "role": "Physics education context",
+    "review": "metadata_and_abstract",
+    "scope": "Publisher-deposited Crossref metadata and abstract",
+    "assessment": "Title, authors and DOI match the bibliography. The resource-letter context supports studying problem solving in education; the full subscription text was not obtained and cannot substantiate additional detailed claims in this audit.",
+    "discrepancies": []
+  },
+  "13": {
+    "role": "Physics education context",
+    "review": "scoped_primary_text",
+    "scope": "APS full-text abstract and problem-solving discussion",
+    "assessment": "A broad synthesis of physics education research supports problem solving as an educational topic. It does not equate a correct final numerical answer with expert research judgement.",
+    "discrepancies": []
+  },
+  "14": {
+    "role": "Physics Olympiad context",
+    "review": "primary_text_via_web",
+    "scope": "Entire short publisher article through web reader",
+    "assessment": "Describes the International Physics Olympiad, including theory and practical examinations and grading. This is appropriate historical context, not a controlled human comparison for TheoPhysEval. Direct requests failed TLS validation; the web tool obtained the publisher PDF.",
+    "discrepancies": [
+      "The complete article locator is 17, 7-A5; the bibliography abbreviates it to 17, 7."
+    ]
+  },
+  "15": {
+    "role": "Admissions-testing context",
+    "review": "scoped_primary_text",
+    "scope": "Correct PMC full-text abstract and results context",
+    "assessment": "The study reports limited predictive value of selected admission measures for doctoral completion; some GPA and quantitative-GRE associations remain. It supports caution about tests as proxies, not a claim that all tests measure scientific ability poorly.",
+    "discrepancies": [
+      "An initial guessed PMC identifier returned an unrelated article and was rejected. Correct DOI resolution gives PMID 30746441 and PMC6357727; only that full text supports this row."
+    ]
+  },
+  "16": {
+    "role": "Physics examination context",
+    "review": "metadata_only",
+    "scope": "Publisher/DOI catalogue metadata",
+    "assessment": "The five named authors and book title match. The linked DOI identifies a later electronic edition. The original 1991 edition's full text was not obtained.",
+    "discrepancies": [
+      "The citation gives 1991, while DOI 10.2307/j.ctv3f8r5s metadata gives the 2015 electronic publication. Edition/date ambiguity remains, not evidence of a nonexistent book."
+    ]
+  },
+  "17": {
+    "role": "Normative scientific-community statement",
+    "review": "scoped_primary_text",
+    "scope": "Declaration values, risks, recommendations and endorsement context",
+    "assessment": "A signed normative declaration about attribution, transparency, verification and the mathematical community. It documents concerns and recommendations; it is not empirical evidence for a model's measured competence.",
+    "discrepancies": []
+  },
+  "18": {
+    "role": "Normative scientific-community statement",
+    "review": "scoped_primary_text",
+    "scope": "Complete short declaration and signatories",
+    "assessment": "The named mathematicians' statement documents concern about incentives, understanding and mathematical practice. It is a normative source, not a benchmark or a refutation of particular computed results.",
+    "discrepancies": []
+  },
+  "19": {
+    "role": "Prior physics benchmark",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, task scope and limitations",
+    "assessment": "PhysQA evaluates school-level word problems and explanations. Its model generation, prompts and educational domain differ from the research tasks here, so historical accuracy cannot be treated as a matched comparison.",
+    "discrepancies": []
+  },
+  "20": {
+    "role": "Prior physics benchmark",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, originality rationale, grading description and conclusion",
+    "assessment": "PHYBench uses original physics problems and expression-edit-distance assessment. Originality reduces direct answer reuse but does not certify the absence of training exposure or evaluate unrestricted research discovery.",
+    "discrepancies": []
+  },
+  "21": {
+    "role": "Prior physics benchmark",
+    "review": "scoped_primary_text",
+    "scope": "Official conference PDF abstract and benchmark design",
+    "assessment": "OlympiadBench contains bilingual, multimodal mathematics and physics competition problems. It supports the education-to-research distinction; its scores are not directly comparable across different models and grading setups.",
+    "discrepancies": []
+  },
+  "22": {
+    "role": "Prior physics benchmark",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, evaluation design and conclusion",
+    "assessment": "HiPhO uses recent Olympiad examinations and step-level grading with human medal thresholds. Its process-sensitive and human-referenced assessment differs from a final-answer-only research benchmark.",
+    "discrepancies": []
+  },
+  "23": {
+    "role": "Prior physics benchmark",
+    "review": "scoped_primary_text",
+    "scope": "PMLR metadata and official PDF abstract/design",
+    "assessment": "UGPhysics covers undergraduate reasoning with a specialized answer judge across many subject areas. It is relevant baseline context, not evidence that research-level tasks have no remaining challenge.",
+    "discrepancies": []
+  },
+  "24": {
+    "role": "Prior physics benchmark",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, introduction and scope",
+    "assessment": "TPBench spans undergraduate through research tasks. The heterogeneous task mix is a valid distinction, but a quantitative claim that TheoPhysEval is harder needs a common model, budget and scoring comparison.",
+    "discrepancies": []
+  },
+  "25": {
+    "role": "Prior scientific-code benchmark",
+    "review": "scoped_primary_text",
+    "scope": "Proceedings PDF title page, abstract and task design",
+    "assessment": "SciCode evaluates scientist-curated research coding with main problems and subproblems across several disciplines. A characterization as merely recalling classroom facts would miss its stated design.",
+    "discrepancies": []
+  },
+  "26": {
+    "role": "Prior scientific benchmark",
+    "review": "scoped_primary_text",
+    "scope": "Abstract and research/Olympiad rubric design",
+    "assessment": "FrontierScience explicitly includes PhD-level research subtasks and granular process rubrics, alongside Olympiad questions. Its cited research scores use older models. It is not evidence of a uniquely research-level status for TheoPhysEval.",
+    "discrepancies": []
+  },
+  "27": {
+    "role": "Prior physics benchmark",
+    "review": "scoped_primary_text",
+    "scope": "Abstract and source-construction method",
+    "assessment": "PRL-Bench reconstructs workflows from recent published papers. Its research focus is clear, while publication creates an exposure route. Different task construction and older model results do not establish a common difficulty scale.",
+    "discrepancies": [
+      "Minor wording differs between arXiv metadata and the rendered full-text title, with the same identifier and authors."
+    ]
+  },
+  "28": {
+    "role": "Prior physics benchmark",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, introduction and scope criteria",
+    "assessment": "QMBench directly targets quantum-materials research, including density-functional computations. Its narrower physical scope is established; narrower scope alone does not imply lower difficulty.",
+    "discrepancies": []
+  },
+  "29": {
+    "role": "Prior physics benchmark",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, task construction and evaluation discussion",
+    "assessment": "CritPt contains unpublished research-level composite problems with intermediate checkpoints. It is an especially relevant comparator. Claims of TheoPhysEval's greater depth are qualitative expert judgements rather than a matched empirical comparison.",
+    "discrepancies": []
+  },
+  "30": {
+    "role": "Prior scientific-agent benchmark",
+    "review": "scoped_primary_text",
+    "scope": "Zenodo record and public repository README",
+    "assessment": "Terminal-Bench-Science describes executable research workflows across scientific domains. Its broad remit supports a scope distinction, but its mutable repository and later models require version pinning before comparative scoring.",
+    "discrepancies": []
+  },
+  "31": {
+    "role": "Research-mathematics benchmark",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, release design and assessment description",
+    "assessment": "First Proof uses research mathematical problems with known proofs initially withheld. It supports studying proof construction as a distinct capability; this audit did not grade submitted proofs.",
+    "discrepancies": []
+  },
+  "32": {
+    "role": "Research-mathematics assessment",
+    "review": "scoped_primary_text",
+    "scope": "Official solutions/comments PDF introduction and assessment description",
+    "assessment": "The first batch did not formally grade submitted solutions; the document anticipates formal referee-style grading in the next batch. Human mathematical review should not be conflated with a uniform scored evaluation of every first-batch submission.",
+    "discrepancies": [
+      "The abstract says release on February 5, 2025; the introduction says February 5, 2026, consistent with this February 2026 document. This is an internal source typo."
+    ]
+  },
+  "33": {
+    "role": "Research-mathematics benchmark",
+    "review": "scoped_primary_text",
+    "scope": "Abstract and second-batch assessment method",
+    "assessment": "The second batch supplies a more explicit human-refereeing protocol for research proofs. It supports the distinction between numerical answer grading and proof assessment.",
+    "discrepancies": []
+  },
+  "34": {
+    "role": "Research-mathematics agent",
+    "review": "scoped_primary_text",
+    "scope": "Abstract and expert-assessment caveats",
+    "assessment": "Aletheia reports majority expert assessment of six First Proof solutions, with disagreement on one problem. Majority informal expert acceptance is not unanimous acceptance or kernel verification of all proofs.",
+    "discrepancies": []
+  },
+  "35": {
+    "role": "Physics problem background",
+    "review": "scoped_primary_text",
+    "scope": "Abstract and gravitating-bath model setting",
+    "assessment": "Supports the conceptual gravitating-bath/Page-time setting. Changed parameters and dimensions in a benchmark adaptation require a fresh derivation; the original paper is not a numerical answer key for every adaptation.",
+    "discrepancies": []
+  },
+  "36": {
+    "role": "Physics problem background",
+    "review": "scoped_primary_text",
+    "scope": "Abstract and symmetry-class setting",
+    "assessment": "The source studies charge-conserving class-A featureless insulators. Applying its ideas to a class-D benchmark problem changes the physical assumptions and cannot be justified by citation alone.",
+    "discrepancies": []
+  },
+  "37": {
+    "role": "Numerical-method background",
+    "review": "scoped_primary_text",
+    "scope": "Author-hosted second-edition title pages and Chapter 17 introduction/shooting-method discussion",
+    "assessment": "The author-hosted title pages verify the authors, second edition and 1992 date. Chapter 17 supports shooting and relaxation as standard boundary-value techniques and discusses sensitivity/instability. This is method background, not a benchmark-specific convergence or accuracy certificate. No licensed source code was copied.",
+    "discrepancies": []
+  },
+  "38": {
+    "role": "Official benchmark data",
+    "review": "public_landing_only",
+    "scope": "Public Hugging Face landing page; no gated payload",
+    "assessment": "Confirms the public dataset location and publisher. It does not establish data completeness, grader correctness or reproducibility. Solver/answer-key separation is owned by the parent task; this source worker did not inspect hidden dataset solutions.",
+    "discrepancies": []
+  },
+  "39": {
+    "role": "Evaluation infrastructure",
+    "review": "scoped_primary_text",
+    "scope": "Zenodo software record and release metadata",
+    "assessment": "The cited Harbor record resolves to version 0.24.0, published October 5, 2026. Framework identity is established, while reproduction still needs task archive, container digest, model snapshot, agent configuration and exact command.",
+    "discrepancies": []
+  },
+  "40": {
+    "role": "Evaluation infrastructure/context",
+    "review": "scoped_primary_text",
+    "scope": "Abstract and task/environment evaluation design",
+    "assessment": "Terminal-Bench documents realistic terminal tasks and executable environments. It supports use of a terminal-agent harness; its general-task results are not physics competence measurements.",
+    "discrepancies": []
+  },
+  "41": {
+    "role": "Model provenance",
+    "review": "scoped_primary_text",
+    "scope": "Official system-card title, release/change log and overview",
+    "assessment": "The card confirms GPT-6 Astra identity and describes provider evaluations and limitations. A live, updated card does not pin the exact serving snapshot used by TheoPhysEval or independently verify its results.",
+    "discrepancies": []
+  },
+  "42": {
+    "role": "Agent-harness provenance",
+    "review": "primary_text_via_web",
+    "scope": "Official Codex general-availability announcement",
+    "assessment": "Confirms the existence and product identity of Codex. A 2025 launch announcement does not identify the precise 2026 executable version, defaults or tool behavior used in the experiment.",
+    "discrepancies": []
+  },
+  "43": {
+    "role": "Model provenance",
+    "review": "scoped_primary_text",
+    "scope": "Official announcement, settings and benchmarking notes",
+    "assessment": "Confirms Opus 5.5 and its announced release. Provider benchmarks use their own settings and sometimes safeguards/fallbacks; those numbers do not independently corroborate TheoPhysEval's scores.",
+    "discrepancies": []
+  },
+  "44": {
+    "role": "Agent-harness provenance",
+    "review": "scoped_primary_text",
+    "scope": "Claude Code introduction and product description",
+    "assessment": "The 2025 Claude 3.7 announcement introduces Claude Code, not Opus 5.5. It is a valid generic harness citation but cannot pin the tested harness version or current defaults.",
+    "discrepancies": []
+  },
+  "45": {
+    "role": "Model provenance",
+    "review": "scoped_primary_text",
+    "scope": "Official model-card identity, release and training-cutoff statements",
+    "assessment": "Confirms Gemini 3.8 Flash and provider-declared release/cutoff information. Training-cutoff declarations alone cannot exclude later post-training exposure to a benchmark.",
+    "discrepancies": []
+  },
+  "46": {
+    "role": "Agent-harness provenance",
+    "review": "scoped_primary_text",
+    "scope": "Official Antigravity introduction",
+    "assessment": "Confirms Antigravity's agent-development environment. A launch blog does not reproduce the tested runtime configuration or separate model effects from harness effects.",
+    "discrepancies": []
+  },
+  "47": {
+    "role": "Model provenance",
+    "review": "scoped_primary_text",
+    "scope": "Technical-report abstract and model identity",
+    "assessment": "The DeepSeek-V4.1-Flash report supports model-family and architecture identification. It does not independently establish the exact API snapshot, hidden test data or task-level results in TheoPhysEval.",
+    "discrepancies": []
+  },
+  "48": {
+    "role": "Model provenance",
+    "review": "scoped_primary_text",
+    "scope": "GLM-5 technical-report abstract and conclusion",
+    "assessment": "This is a GLM-5 family report. The GLM-5.3-specific card in reference 49 is needed to identify the tested derivative; the family report alone is insufficient.",
+    "discrepancies": []
+  },
+  "49": {
+    "role": "Model provenance",
+    "review": "scoped_primary_text",
+    "scope": "Official GLM-5.3 model card and inference-setting notes",
+    "assessment": "Confirms GLM-5.3 and its relationship to prior family versions. The current mutable card and weight/API references need an exact revision for reproduction.",
+    "discrepancies": []
+  },
+  "50": {
+    "role": "Grading-validity evidence",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, sampling/review methods, corrected-score denominators and appendices B/F",
+    "assessment": "Strong evidence that expert review can uncover defective benchmark questions and graders. Reported corrected scores use repaired/retained subsets and different pass/mean metrics; rejected-attempt sampling does not estimate the defect rate of all questions. Reviewers saw preliminary AI reviews, and some cases had a single human review. These results justify auditing TheoPhysEval's keys, not presuming that all failures or the 98% headline are correct.",
+    "discrepancies": []
+  },
+  "51": {
+    "role": "Physics problem background",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, model equations and parameter/initial-condition setting",
+    "assessment": "Supports inertial-particle trapping in a rotating vortex pair with history forces. Benchmark changes to initial conditions require a new solution; the cited paper alone cannot verify a run that reused its original initial conditions.",
+    "discrepancies": []
+  },
+  "52": {
+    "role": "Physics problem background",
+    "review": "scoped_primary_text",
+    "scope": "Abstract and supersymmetric geometry setting",
+    "assessment": "The horizonless-geometry result has a specific D1-D5-P/supersymmetric setting. It supplies background for the spectral problem, not a general demonstration about all black holes or an independently validated benchmark answer.",
+    "discrepancies": []
+  },
+  "53": {
+    "role": "Specialized scientific-agent harness",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, agent workflow and physics application",
+    "assessment": "Demonstrates a specialized theoretical-physics workflow with persistent records and critique. It supports a hypothesis that specialized scaffolding could help, but does not measure a controlled TheoPhysEval improvement.",
+    "discrepancies": []
+  },
+  "54": {
+    "role": "Specialized scientific-agent harness",
+    "review": "scoped_primary_text",
+    "scope": "Toolkit description and method/workflow overview",
+    "assessment": "BootLoops describes a toolkit for exact quantitative calculations using established methods. The living site does not pin the source revision cited as version 1.0; no tool-assisted TheoPhysEval gain was reproduced here.",
+    "discrepancies": []
+  },
+  "55": {
+    "role": "Scientific-agent product context",
+    "review": "scoped_primary_text",
+    "scope": "Official Claude Science availability and workflow announcement",
+    "assessment": "A provider product announcement establishes availability and intended use. It is not independent evidence of robust autonomous scientific discovery or matched benchmark superiority.",
+    "discrepancies": []
+  },
+  "56": {
+    "role": "Scientific-agent context",
+    "review": "scoped_primary_text",
+    "scope": "Cited v1 PDF abstract, human-directed workflow and validation scope; latest-version metadata",
+    "assessment": "The cited original paper describes a human-directed co-scientist with selected biomedical validation. Its scope does not directly establish theoretical-physics capability.",
+    "discrepancies": [
+      "Unversioned arXiv resolves to v2, retitled 'Accelerating scientific discovery with Co-Scientist'. The bibliography's 'Towards an AI co-scientist' matches v1, which was separately retrieved. Author ordering also changes between versions."
+    ]
+  },
+  "57": {
+    "role": "Scientific-agent context",
+    "review": "scoped_primary_text",
+    "scope": "Nature abstract/methods and linked arXiv metadata",
+    "assessment": "The AI-research automation study reports a limited workshop-submission outcome, including one accepted submission among three. This is a useful demonstration, not evidence of general independent scientific reliability or unrestricted physics discovery.",
+    "discrepancies": [
+      "The Nature author order begins Chris Lu, Cong Lu, Robert Lange, Yutaro Yamada, matching the bibliography; the linked arXiv version begins Yamada, Lange, Cong Lu, Chris Lu. This is a version difference, not a nonexistent or misattributed Nature article."
+    ]
+  },
+  "58": {
+    "role": "Research-mathematics agent",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, evaluation outcomes and failure/interpretation limitations",
+    "assessment": "ProofCouncil reports author/critic-agent results judged by mathematicians, including partial, pending and incorrect outcomes. Reported success is not equivalent to kernel-checked proof of every attempted open problem.",
+    "discrepancies": []
+  },
+  "59": {
+    "role": "Formal mathematical research agent",
+    "review": "scoped_primary_text",
+    "scope": "Abstract, research-problem yields and resource setting",
+    "assessment": "Reports formal proof search on selected Erd\u0151s and OEIS problems with substantial computation. Formal verification strengthens typed conclusions but still requires checking that statements express the intended mathematics.",
+    "discrepancies": []
+  },
+  "60": {
+    "role": "Rhetorical/history attribution",
+    "review": "metadata_only",
+    "scope": "Publisher/Crossref title, author, date and locator",
+    "assessment": "The article exists with matching bibliographic metadata. Its full text was not retrieved, so the specific slogan attribution in TheoPhysEval remains unverified by this audit.",
+    "discrepancies": []
+  },
+  "61": {
+    "role": "Physics problem background and exposure route",
+    "review": "scoped_primary_text",
+    "scope": "Abstract and holographic-interface model setting",
+    "assessment": "Provides the later public holographic interface result in a specific AdS/domain-wall setting. Its availability after the original evaluation creates a concrete exposure route for a present-day rerun; a fresh run must not be described as unseen merely because the original authors withheld the answer.",
+    "discrepancies": []
+  },
+  "E01": {
+    "role": "Electronic-structure foundation",
+    "review": "metadata_and_abstract",
+    "scope": "Publisher-deposited metadata and APS abstract",
+    "assessment": "Kohn-Sham self-consistent equations provide the formal computational framework. The original full article was not obtained; a density-functional calculation remains dependent on its functional and numerical approximations.",
+    "discrepancies": []
+  },
+  "E02": {
+    "role": "Electronic-structure foundation",
+    "review": "metadata_and_abstract",
+    "scope": "Publisher-deposited metadata and accessible APS record",
+    "assessment": "Monkhorst-Pack supports Brillouin-zone sampling. Identity is verified; the full derivation and benchmark-specific convergence are not.",
+    "discrepancies": []
+  },
+  "E03": {
+    "role": "Electronic-structure foundation",
+    "review": "metadata_and_abstract",
+    "scope": "Publisher-deposited metadata and accessible APS record",
+    "assessment": "Gonze, K\u00e4ckell and Scheffler treat ghost states in separable norm-conserving pseudopotentials. This is directly relevant to checking a chosen pseudopotential, not a guarantee that a benchmark implementation is ghost-free.",
+    "discrepancies": [
+      "Deposited title metadata contains malformed markup around 'ab initio'; the identifier and scientific title are identifiable."
+    ]
+  },
+  "E04": {
+    "role": "Electronic-structure foundation",
+    "review": "metadata_and_abstract",
+    "scope": "Publisher-deposited metadata and APS abstract",
+    "assessment": "Troullier-Martins supports construction of efficient norm-conserving pseudopotentials. Full-text derivation and particular parameter choices were not verified.",
+    "discrepancies": []
+  },
+  "E05": {
+    "role": "Electronic-structure foundation",
+    "review": "metadata_and_abstract",
+    "scope": "Publisher-deposited metadata and APS abstract",
+    "assessment": "Kleinman-Bylander supports the separable pseudopotential form. Applicability and absence of ghost states remain implementation-specific; full text required authentication.",
+    "discrepancies": []
+  },
+  "E06": {
+    "role": "Electronic-structure foundation",
+    "review": "metadata_and_abstract",
+    "scope": "Publisher-deposited metadata and APS abstract",
+    "assessment": "Payne and colleagues review iterative total-energy minimization. The citation supports the methodological lineage; it does not verify convergence of the benchmark's calculation. Full text required authentication.",
+    "discrepancies": []
+  },
+  "E07": {
+    "role": "Electronic-structure foundation",
+    "review": "metadata_and_abstract",
+    "scope": "Publisher-deposited Crossref metadata and abstract",
+    "assessment": "Vosko-Wilk-Nusair is the specified spin-dependent electron-liquid correlation parametrization. The full article was unavailable, and choosing this approximation is not an experimental validation of density-functional theory.",
+    "discrepancies": []
+  },
+  "E08": {
+    "role": "Atomic reference data",
+    "review": "scoped_primary_text",
+    "scope": "Complete short NIST magnesium atomic-reference page",
+    "assessment": "A primary computational reference table for a specified atomic electronic-structure model. Agreement checks an implementation against that model; it is not by itself comparison against measured laboratory data.",
+    "discrepancies": []
+  },
+  "E09": {
+    "role": "Atomic reference data",
+    "review": "scoped_primary_text",
+    "scope": "Complete short NIST boron atomic-reference page",
+    "assessment": "A primary computational reference table for a specified atomic electronic-structure model. Its stated conventions must match those in any comparison. No numerical answer values are reproduced in this audit.",
+    "discrepancies": []
+  }
+}
