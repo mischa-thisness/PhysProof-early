@@ -1,0 +1,383 @@
+{
+  "observed_at_utc": "2026-10-17T22:45:46.466659+00:00",
+  "result": "PASS",
+  "source_scopes_disjoint": true,
+  "lanes": [
+    {
+      "task": "page-wootters-finite-window-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "08efb90dd9c2a27e2efe9da8b602b626268dacca",
+      "branch": "codex/page-wootters-finite-window",
+      "worktree": "/home/mischa/.codex/worktrees/page-wootters-finite-window/PhysProof",
+      "base": "d96a5a63cf8f2767d92df261b32d028761e827a5",
+      "registry_dependencies": [
+        "page-wootters-two-time-2026-10-17"
+      ],
+      "expected_dependency_verified": "page-wootters-two-time-2026-10-17",
+      "base_ancestor_verified": true,
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "08efb90dd9c2a27e2efe9da8b602b626268dacca"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean",
+        "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean": "01cfca8e19a600edba6c876e1e528dc72ab85bec1fffcfae3076be0800bc9a9e",
+        "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean": "7bd3f84776e15f2f1b8263353fb9a5f71ed7366cc2d4dce2503780f2966389f0"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/build-01-before.json",
+          "sha256": "48baf74ba7bc35ffd160afa136e0920faa3bb31b5bf713a51de7fb5cb6bf9ede"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/build-01-receipt.json",
+          "sha256": "f9a79a19f16fac499112b7cb3e81a9ae3e8cee9479f21700abd6844fe2bdf8a3"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/build-02-before.json",
+          "sha256": "798f348f09f5de291681b0c7d9c2afb8ee6ca852bf01a0c1eb556739f0edddb8"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/build-02-receipt.json",
+          "sha256": "a9722d7668ffce6b3066a082a81db6fb717a0be94664e0d2b893c3c0dfbdaab3"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/build-03-before.json",
+          "sha256": "a821b7325af28854e413c461aec689e353d7d655429bb2fa94feaab12115ec6c"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/build-03-receipt.json",
+          "sha256": "b95ee1df6ad3f5c7aef3544efa043c7fce56488938e838ac9c7278545dff50d3"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/build-04-before.json",
+          "sha256": "038e50cc528a8f61124c04dbcb6de3d281b270c7b1c17e0e1499b7f6dcd30b27"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/build-04-receipt.json",
+          "sha256": "cfcc52bdf77562acd41645e99b88ed206d4cb6863c8358105254f68a310009c2"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/build-05-before.json",
+          "sha256": "91d55803bd17183adc4273c7af846fe35728b7ddfae9a84e8b5f6dad3c65b17a"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/build-05-receipt.json",
+          "sha256": "c031b9bed0b16618373488cb63a0738b7fad27a88f9d6863a65e1c23965500bc"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/build-full-01-before.json",
+          "sha256": "91d55803bd17183adc4273c7af846fe35728b7ddfae9a84e8b5f6dad3c65b17a"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/build-full-01-receipt.json",
+          "sha256": "90efb56dd6a4806b465efc45653026e0e884d7a06718516ae9b2179056629cdb"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/check-preservation.py",
+          "sha256": "8423b40c2cde4a4d2189a0cc96113439e877aeff81afcbc2e11b505fe47c57b8"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/check-scoped-audits.py",
+          "sha256": "ac1407a62d922bf91e3f7ed781989b9a5bb986b727b0a9eb85b07d931ba99fc7"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/draft-page-wootters-bridge-followup.json",
+          "sha256": "9ebc73fa978a876e25531ae18a2193e146f73829154349cb7573afeac9856006"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/draft-page-wootters-receipt.json",
+          "sha256": "967bf51bee68bb2bbeacf8cae8308f598b9e48891c76a25789e4f1b29d7725fa"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/draft-page-wootters-report.md",
+          "sha256": "a7ca73fa260fb7b06f6e12431f71a281cafbad68d77d5ee14bef4dd9b6a9f012"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/finalize-evidence.py",
+          "sha256": "62c43a6216f14d88fd52cc44d6827ede8a591e50746c0d79c092f1f164becb9c"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/full-build-receipt.json",
+          "sha256": "d130991e620ec62c68dfaeb93c85db0a8596247517f374cb93aaec7d59e55518"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/identifier-lookup.json",
+          "sha256": "cb64fffa8fddd3df19e555604c3c83d28eefaba86d36d3ab0770b26b8d1b0139"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/independent-package-review.json",
+          "sha256": "f3aa4a6c32ed81aface2f984e96f636633d131a1701d32ff5b63d5f702197fed"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/independent-review.json",
+          "sha256": "354c337f0603bdb69a1d912ab9183871cb975673239d965d36aa2480eb94eeec"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/logs-manifest.json",
+          "sha256": "124844821ffd0e85fd09a9f29013e00b701fe0217c49b90e433f79e0b910658e"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/logs.tar.gz",
+          "sha256": "1254f0e5c8d45727ac17648a3eb95ecd0d0b6b60dafc78184d9150d4001fd9a4"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/pack-evidence.py",
+          "sha256": "bb5a8a3b288500abce26abe60c25292dd40a526a85479e080e234bb6e76d6da2"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/preservation.json",
+          "sha256": "3a0e298c194f36910354f7b24ae6f82bd445b1ccbe7ceb53bbc19fe489d58aad"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/primary-inputs.json",
+          "sha256": "d17d4981f68d0bc71f3cb6b0991af77231d0d52db9db3b067e34ba1c72283a4a"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/private-cache.json",
+          "sha256": "2d7d7188129e31b224702c5a368e8d24db530bfcc9343b79ac412eaaa85a0ebf"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/reflections.md",
+          "sha256": "b193fa6643a78b90161c7e2fd09483217342c4081658369e45025d01e4cb6da0"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/registry.json",
+          "sha256": "0981b07f3c4810441e79c67af4a824b6dac0d736245db4e280426f9cc5bac1dc"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/report.md",
+          "sha256": "3b4d627163d9b651a7b38c7f29ada0f67284e890ab68abda0f12d42bc5f27f4f"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/run-build.py",
+          "sha256": "3d8e57ed43feb31e6fa2e3f9db6a3fc960e8af5d8e28e044dc291e2b6a586780"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/scoped-audits-01.json",
+          "sha256": "a8a72993cc0e2e915f00346c55b31b093355106ee7e6dbbcb394b2ed83cac706"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/scoped-audits-final.json",
+          "sha256": "a8a72993cc0e2e915f00346c55b31b093355106ee7e6dbbcb394b2ed83cac706"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/seats.json",
+          "sha256": "4ca7b79384a59077dd30112633c39d954d492f0dd83ac0aa238c09f7b5c68657"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/setup.md",
+          "sha256": "ccabe67e32fafc54307ad9244b57555bbdb82d00d24a0917bd78ee51dca0fb53"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/source-audit.md",
+          "sha256": "23d83f05535102baed15bbaac38a1224477069eeaf9b7042e1b28da63cd26a81"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/target-build-receipt.json",
+          "sha256": "96438d5292552f16d2ac9ce1d0de81ce0ea280deda114f74009c19d9977f8d29"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/untitled-audit.json",
+          "sha256": "c219f84b0c9d9bab6e1292160e9d541a0033fde11a3f16dc6a436ace1f2b46f2"
+        },
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/validation.json",
+          "sha256": "01b681642f0fed70aefa8c83c8b0bc3450d463e0177db74b1a5bc71a4c771192"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/page-wootters-finite-window-2026-10-17/logs.tar.gz",
+          "sha256": "1254f0e5c8d45727ac17648a3eb95ecd0d0b6b60dafc78184d9150d4001fd9a4"
+        }
+      ],
+      "full_logs": [
+        {
+          "member": "build-full-01.log",
+          "raw_sha256": "d1b5d3a6ea675120d3086a682e1d7a1a2bcfb8d5efeacb3218109e0c2c0acc40",
+          "jobs": 9084,
+          "source_bound": true,
+          "frozen_source": true,
+          "explicit_targets_cover_sources": true,
+          "archive": "META/page-wootters-finite-window-2026-10-17/logs.tar.gz"
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    },
+    {
+      "task": "ab-local-detection-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "2946920f7e6095ad789e15afcb209c8a8ac3f417",
+      "branch": "codex/ab-local-detection",
+      "worktree": "/home/mischa/.codex/worktrees/ab-local-detection/PhysProof",
+      "base": "88695b37ac2cb99bcad4af8fefca83b9eda3fb00",
+      "registry_dependencies": [
+        "ab-phase-channel-2026-10-17"
+      ],
+      "expected_dependency_verified": "ab-phase-channel-2026-10-17",
+      "base_ancestor_verified": true,
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "2946920f7e6095ad789e15afcb209c8a8ac3f417"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/AharonovBohmLocalMeasurement.lean",
+        "PhysProof/Validation/QuantumInfo/AharonovBohmLocalDetectionBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/AharonovBohmLocalMeasurement.lean": "89c68212472ed9805a8ae24d6ceae0a073cec7885ce9e85e2d17eeb9ca91b349",
+        "PhysProof/Validation/QuantumInfo/AharonovBohmLocalDetectionBridge.lean": "614dd422fe2e366c727af777bbff46ad1bda0613bf25dfa9b7048d23097d7464"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/ab-local-detection-2026-10-17/attempts.json",
+          "sha256": "5f82fe6f01b49aa95d8dd787a2ceda3c263d3d037c33ea9b4b86c4347f17a89d"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/authored-record-checks.json",
+          "sha256": "f5b8200753e53f5a07ade2c8e6d9861177d21c23dbabb991ea8f49714aaf92bf"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/cache-isolation.json",
+          "sha256": "2a446f17b68578d26a25ad9e980fbf76e1b14cf8cc876c861c793395a8f9d548"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/claim-ledger.json",
+          "sha256": "7d322f123358c60a4aa32e12406373e0cdf493c8c3b30688661ab925993fbdd0"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/claim-snapshot.json",
+          "sha256": "74eccb16c6cab1e98cd958e33c1f2febc85966355ab1d0d49c9c460fe88f3877"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/evidence-binding-check.json",
+          "sha256": "6c9706261377d647658b19da4048d3ec79feca4a14e33c2608bedabdbd25052e"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/failed-attempt-evidence-limits.json",
+          "sha256": "93342d4002364b8c64940804bf94b82b399aeaf0ace54b6d490a0c7acaa8fa19"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/full-build-receipt.json",
+          "sha256": "fb7c0296fdff1635b2fec288bc0d70c6fba8c6df58856a61a0b2e1b4eb434fd2"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/full05.json",
+          "sha256": "fb7c0296fdff1635b2fec288bc0d70c6fba8c6df58856a61a0b2e1b4eb434fd2"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/independent-package-review.json",
+          "sha256": "56a1b558a30ac969e8b1cfcdca527389ad4b0f7847f926ede4510f8a71d1a687"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/independent-review.json",
+          "sha256": "74d528d08064344a8a0a5b44039dc1d7a4b07aebd114ad151adb554e93e99f3b"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/instructions.json",
+          "sha256": "0cdc91a4429826d0a67dcbff7ccce4ff8030b5a93332de46218edd7f6bec1538"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/journal.md",
+          "sha256": "e3306bcfa4dc9795aa1ee06986946ec66c7a45c21b87d8aebf94baff70e6ef8d"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/logs-manifest.json",
+          "sha256": "ba65049edaa4da990ea8b01c478373cc1e5bf8e73c42d22bddc7fabef3c73899"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/logs.tar.gz",
+          "sha256": "df0ae663ea467589990bd8f0732ee21dc0280d1fdb0ea71e5a2863c3c667ff0a"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/preservation.json",
+          "sha256": "4b98b197228bbf45ed834a94c56c3abfd44fa5abf8bcbab0a08d7c72ab50a18b"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/protocol-receipt.json",
+          "sha256": "490f52fc5c76a4427abe61c1109d372da5d7dfd89f04304d2161cd65abc56663"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/protocol-report.md",
+          "sha256": "9160052b2648b518a040599ed14e448bebccfd97b0064f27038d34c27469c0df"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/reflection.md",
+          "sha256": "08fb023adf92cb76df1e1251566534efa87e12dd38484317c2ef94ebd939e3f9"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/report.md",
+          "sha256": "9e3b9437f4abb4e75ae49ee6d12e753ee9f1ff8abd9ed1293a275965fd330b62"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/scoped-audits.json",
+          "sha256": "a1ac069a24072fa866b31e8155d54c7738a824e83cfd80049945c429787c32e1"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/source-audit.md",
+          "sha256": "f066d14dbcf651da44f38e65109f169a0fde61beb493ab01f9076cb2d289315f"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/target01.json",
+          "sha256": "c0c4c5b7f05ee319db947fd7afdbcb62286de587db859bf5ccde75e41f249edd"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/target02.json",
+          "sha256": "9b3ff527e8d73bdc3f6d1d24fb972ec21a6656cb7e46cb9ec2fafe2a7a51e8aa"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/target03.json",
+          "sha256": "b981d2025e1d8620050690a554315ce6e88819344509d29e47c01599575e7b9f"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/target04.json",
+          "sha256": "9088d33d71c8cd2a382ae9057aa498815378f96d5139c26698df4637a90f970b"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/untitled-audit-output.json",
+          "sha256": "e8d483009f31ff3e81f877eb83125d93251c387443da37746130860ed5e1598c"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/untitled-audit-preservation.json",
+          "sha256": "e4ed0e5e415b23313dd549fafc0cd470f42fa417ca28a08729492d7eee744e2e"
+        },
+        {
+          "path": "META/ab-local-detection-2026-10-17/validation.json",
+          "sha256": "f81838fe272fe452d0976d6cfb911b57091a4f62f43fa0e7d19bc6f9923642a2"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/ab-local-detection-2026-10-17/logs.tar.gz",
+          "sha256": "df0ae663ea467589990bd8f0732ee21dc0280d1fdb0ea71e5a2863c3c667ff0a"
+        }
+      ],
+      "full_logs": [
+        {
+          "member": "full05.log",
+          "raw_sha256": "65ea427123173f3d720662c2fb0042d17cdacd4f55efc1a818a695527fef9669",
+          "jobs": 9087,
+          "source_bound": true,
+          "frozen_source": true,
+          "explicit_targets_cover_sources": true,
+          "archive": "META/ab-local-detection-2026-10-17/logs.tar.gz"
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    }
+  ],
+  "limits": [
+    "Two separately built submissions; combined integration remains unverified",
+    "New standalone bridge imports are integration work, checked explicitly in targeted builds",
+    "No fresh whole-environment kernel replay, hosted CI, publication or apparatus calibration",
+    "Registry, branch and remote states are observations and may change after this receipt"
+  ]
+}
