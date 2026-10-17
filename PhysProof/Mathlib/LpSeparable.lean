@@ -57,8 +57,9 @@ under `[Fact (p ≠ ∞)]`.
 The bosonic Fock space over a one-particle Hilbert space `h` is
 `lp (BosonNParticleSpace h) 2`, an `lp` over `ℕ`. Separability of the free
 scalar field's Hilbert space (the Wightman "separable Hilbert space" clause,
-currently carried by `freeScalarField_separable_axiom`) reduces through this
-file to separability of each `n`-particle sector. The statement is kept
+formerly the axiom `freeScalarField_separable_axiom`, since stage 2 a private
+theorem of the same name in `ScalarField.lean`) reduces through this file to
+separability of each `n`-particle sector. The statement is kept
 generic in `p` so `FockSpace.lean` can consume it unchanged (stage 2).
 ## Where it breaks
 Nothing here is admitted: zero sorrys, no project axioms (`#print axioms`
