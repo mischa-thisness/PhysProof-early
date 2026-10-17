@@ -10,52 +10,91 @@ import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import PhysProof.Util.AssertNotAxiom
 
 /-!
-# Explicit Square-Root Factorizations for Wilson Kernels, Block Heat Baths, and Transfer Matrices
+# Gram Factorizations of Wilson Kernels and Degenerate Operator Square Roots
 
-This module advances the Constructive Yang–Mills transfer-matrix and reflection-positivity
-program (`road-2026-10-13-001`) by constructing explicit, pure-kernel square-root (`T = A^* A`)
-and Gram factorizations across four layers of the lattice gauge theory stack:
+Despite the module name, no declaration here is a square root of a Wilson transfer operator,
+and nothing here retires the axiom `transferMatrix_spectral_square_root_exists` or removes it
+from `transferMatrix_positive_unconditional`; Part 3 proves the axiom's bare-function conclusion
+without it only for a decoupled action `s(U) + s(V)` with positive slice norm.
+The module contains Gram (sum-of-squares) factorizations of the exponential kernel and of the
+Wilson link-reflection pairing (Parts 1 and 4), and two degenerate operator square roots: the
+idempotent block heat bath is its own square root (Part 2), and a rescaling of the generic
+`transferMatrix` of a decoupled action `s(U) + s(V)`, which has rank at most one, squares to it
+when the slice norm $Z_2$ is positive (Part 3). Every theorem below is pinned by
+`assert_no_sorry` and `assert_pure_kernel` (standard axioms only).
 
-1. **Exponential Kernel Gram / Square-Root Feature Expansion (`expFeature`, `expFeatureCoeff`):**
+A related operator lives elsewhere: `WilsonTransferL2.sqrtTransfer` (in
+`WilsonTransferL2SquareRoot.lean`) is, for $\beta \ge 0$, the CFC square root of the positive
+self-adjoint contraction on L² with kernel $\exp(-\beta S(\mathrm{glue}\,\nu\,X\,Y))$, the
+unnormalized side-four (`d = 4`) analogue of the Part 4 link-reflection kernel. That is also a
+reflection-positivity kernel and is not identified with a transfer matrix. The four parts:
+
+1. **Exponential Kernel Gram (Sum-of-Squares) Expansion (`expFeature`, `expFeatureCoeff`):**
    Building on `WilsonPositiveKernel`, we define the normalized degree-`n` tensor feature
    basis $\psi_{t, n, s}(x) = \sqrt{t^n / n!}\,\operatorname{monomial}\,\varphi\,s\,x$ and the
-   linear feature projection $c_{t, \varphi, \mu}(f, s) = \int_X f(x)\,\psi_{t, n, s}(x)\,d\mu(x)$.
-   We prove linearity in the observable $f$, the exact degree-$n$ bilinear Gram identity
-   (`integral_exp_term_eq_sum_mul_expFeatureCoeff`), the degree-$n$ quadratic square-root
+   feature projection $c_{t, \varphi, \mu}(f, s) = \int_X f(x)\,\psi_{t, n, s}(x)\,d\mu(x)$.
+   We prove homogeneity in the observable $f$ (`expFeatureCoeff_smul`) and additivity on
+   bounded measurable observables (`expFeatureCoeff_add`), the exact degree-$n$ bilinear Gram
+   identity (`integral_exp_term_eq_sum_mul_expFeatureCoeff`), the degree-$n$ sum-of-squares
    identity (`integral_exp_term_eq_sum_sq_expFeatureCoeff`), and the dominated-convergence
    series factorization (`hasSum_expFeatureCoeff_sq`, `integral_exp_dotKernel_eq_tsum_sq`):
    $$\int_{X \times X} f(p_1)\,f(p_2)\,\exp(t\,\operatorname{dotKernel}\,\varphi\,p_1\,p_2)
        \,d(\mu \otimes \mu)(p)
      = \sum'_{n : \mathbb{N}} \sum_{s : \mathrm{Fin}\,n \to I} \left(c_{t, \varphi, \mu}(f, s)\right)^2$$
-   for every $t \ge 0$, together with the $SU(N)$ crossing-plaquette specialization
+   for every $t \ge 0$, bounded measurable $f$ and $\varphi$, and finite $\mu$, together with
+   the $SU(N)$ crossing-plaquette specialization
    (`hasSum_exp_sum_normalizedTrace_eq_sq`, `integral_exp_sum_normalizedTrace_eq_tsum_sq`).
 
-2. **Linear, Positive, Self-Adjoint Square Root of Wilson Block Heat-Bath Operators:**
-   Building on `WilsonBlockResampling`, `WilsonBlockL2`, and `WilsonEvenTorusReflection`, we prove
-   that for any finite plaquette set $P$, link block $B$, and real coupling $\beta$, the actual
-   Wilson block heat-bath operator `heatBath P B β` is linear (`heatBath_smul`, `heatBath_add`),
-   self-adjoint (`detailed_balance`), idempotent (`heatBath_idempotent`), positive
-   (`integral_mul_heatBath_nonneg`), and satisfies the bilinear $L^2(\operatorname{wilsonGibbs} P \beta)$
-   Gram identity (`integral_mul_heatBath_eq_inner_heatBath`). Specializing $B$ to the open-halves
-   block `openHalvesBlock d m ν` on the general even-length torus $(\mathbb{Z}/2m\mathbb{Z})^d$,
-   we prove that its complement is the reflection boundary `{e | BoundaryEven m ν e}`
-   (`coe_openHalvesBlock_compl`) and that every boundary observable is fixed pointwise
-   (`heatBath_openHalvesBlock_fixes_boundary`).
+2. **Wilson Block Heat Bath as a Self-Adjoint Idempotent (Degenerate Square Root):**
+   For any finite plaquette set $P$, link block $B$, and real coupling $\beta$, the actual
+   Wilson block heat-bath operator `heatBath P B β` is already known to be idempotent
+   (`heatBath_idempotent`) and, on bounded measurable observables, self-adjoint
+   (`detailed_balance`), both from `WilsonBlockResampling`. Here we record homogeneity
+   (`heatBath_smul`) and additivity on bounded measurable observables (`heatBath_add`), both
+   directly from the Bochner integral, and, for bounded measurable observables, positivity
+   (`integral_mul_heatBath_nonneg`, from `integral_mul_heatBath_eq_sq` in `WilsonBlockL2`) and
+   the bilinear $L^2(\operatorname{wilsonGibbs} P \beta)$ Gram identity
+   (`integral_mul_heatBath_eq_inner_heatBath`, from `detailed_balance` and
+   `heatBath_idempotent`). Being idempotent, the heat bath is its own square root; on bounded
+   measurable observables it agrees a.e. with an L² conditional expectation
+   (`WilsonBlockL2.heatBath_ae_eq_condExpL2`). This degenerate projection case is not a square
+   root of any transfer operator. Specializing $B$ to the open-halves block
+   `openHalvesBlock d m ν` on the general even-length torus $(\mathbb{Z}/2m\mathbb{Z})^d$,
+   we prove that its complement is the reflection boundary `{e | BoundaryEven m ν e}` of
+   `WilsonEvenTorusReflection` (`coe_openHalvesBlock_compl`) and that every boundary observable
+   is fixed pointwise (`heatBath_openHalvesBlock_fixes_boundary`). The bundled statement
+   `openHalvesBlock_heatBath_squareRoot` uses nothing about the open-halves block.
 
-3. **Axiom-Free $\mathbb{C}$-Linear Square Root for Separated Transfer Matrices:**
-   For separated Osterwalder–Seiler transfer actions $S_{\mathrm{temp}}(U, V) = s(U) + s(V)$ on
-   `SpatialLatticeHilbert d L G`, we construct the explicit $\mathbb{C}$-homogeneous/linear
-   square-root operator `separatedTransferSqrt` and prove $A(A\psi) = T\psi$
-   (`separatedTransferSqrt_comp_self`) and `TransferMatrixSquareRootProperty`
-   (`separatedTransferMatrix_squareRootProperty`) without invoking the custom axiom
-   `transferMatrix_spectral_square_root_exists` (`assert_not_axiom` + `assert_pure_kernel`).
+3. **$\mathbb{C}$-Homogeneous Square Root of a Separated (Rank $\le 1$) Transfer Matrix:**
+   For a decoupled temporal action $S_{\mathrm{temp}}(U, V) = s(U) + s(V)$, which has no
+   coupling between adjacent slices, the generic `transferMatrix` on the raw function type
+   `SpatialLatticeHilbert d L G` has rank at most one (`transferMatrix_separated_apply`) and
+   satisfies $T \circ T = Z_2\,T$ (`transferMatrix_separated_comp_self`), where
+   $Z_2 = \int \exp(-2\beta\,s)$ is `separatedSliceNorm`. We construct the
+   $\mathbb{C}$-homogeneous map `separatedTransferSqrt` $= Z_2^{-1/2}\,T$ (the rescaled form of
+   the idempotent case `transferMatrix_squareRoot_idempotent_iff`) and prove, when $Z_2 > 0$,
+   $A(A\psi) = T\psi$ (`separatedTransferSqrt_comp_self`) and `TransferMatrixSquareRootProperty`
+   (`separatedTransferMatrix_squareRootProperty`). Only homogeneity is proved; additivity need
+   not hold on raw functions, where the Bochner integral is 0 on non-integrable integrands.
+   The Wilson temporal action, which couples adjacent slices, is not covered. The discharged
+   property is the bare-function existential that the s919 scope note on
+   `TransferMatrixSquareRootProperty` records as holding for every action, so this does not
+   retire `transferMatrix_spectral_square_root_exists`, which
+   `transferMatrix_positive_unconditional` still uses; the `assert_not_axiom` below only shows
+   that this theorem does not use it.
 
-4. **General Even-Torus ($L = 2m$) Osterwalder–Seiler Transfer Pairing Feature Expansion:**
-   Combining Part 1 with `WilsonEvenTorusLinkReflection`, we express the doubled-coordinate
-   Wilson reflection/transfer pairing `scalarPairing (halfMeasureEven N m ν) (doubledWeightEven ν β) F F`
-   on `TorusPlaq d (2 * m)` as an unconditionally convergent `HasSum` / `tsum` of squares of
-   explicit linear half-configuration feature coefficients `evenTorusTransferFeatureCoeff`
-   (`hasSum_evenTorusTransferFeatureCoeff_sq`, `doubledWeightEven_scalarPairing_eq_tsum_sq`).
+4. **Gram Expansion of the Even-Torus ($L = 2m$) Wilson Link-Reflection Pairing:**
+   Combining Part 1 with `WilsonEvenTorusLinkReflection`, we express, for $0 \le \beta$ and
+   bounded measurable $F$, the doubled-coordinate Wilson link-reflection pairing
+   `scalarPairing (halfMeasureEven N m ν) (doubledWeightEven ν β) F F`
+   on `TorusPlaq d (2 * m)`, whose kernel is the reflection-positivity Gram kernel
+   $Z^{-1}\exp(-\beta S(\mathrm{glueEven}\,\nu\,X\,Y))$, as an unconditionally convergent
+   `HasSum` / `tsum` of squares of explicit half-configuration feature coefficients
+   `evenTorusTransferFeatureCoeff` (`hasSum_evenTorusTransferFeatureCoeff_sq`,
+   `doubledWeightEven_scalarPairing_eq_tsum_sq`). This refines the nonnegativity
+   `actual_scalar_positive_even` and follows its proof. It is a quadratic-form identity for a
+   reflection pairing, not a transfer-operator factorization; despite its name,
+   `evenTorusTransferFeatureCoeff` has no transfer-matrix content.
 -/
 
 set_option autoImplicit false
@@ -70,7 +109,7 @@ open WilsonEvenTorusReflection WilsonEvenTorusLinkReflection
 open WilsonBlockResampling WilsonBlockConditionalExpectation WilsonBlockL2 WilsonBlockTower
 open scoped BigOperators MeasureTheory
 
-/-! ## Part 1: Exponential Kernel Gram / Square-Root Feature Factorization -/
+/-! ## Part 1: Exponential Kernel Gram (Sum-of-Squares) Feature Factorization -/
 
 section ExponentialKernelSquareRoot
 
@@ -81,7 +120,7 @@ $\psi_{t, n, s}(x) = \sqrt{t^n / n!}\,\operatorname{monomial}\,\varphi\,s\,x$. -
 def expFeature (φ : I → X → ℝ) (t : ℝ) {n : ℕ} (s : Fin n → I) (x : X) : ℝ :=
   Real.sqrt (t ^ n / n.factorial) * monomial φ s x
 
-/-- Linear feature projection
+/-- Feature projection
 $c_{t, \varphi, \mu}(f, s) = \int_X f(x)\,\psi_{t, n, s}(x)\,d\mu(x)$. -/
 def expFeatureCoeff (μ : Measure X) (φ : I → X → ℝ) (t : ℝ)
     (f : X → ℝ) {n : ℕ} (s : Fin n → I) : ℝ :=
@@ -187,7 +226,7 @@ theorem integral_exp_term_eq_sum_mul_expFeatureCoeff (μ : Measure X) [IsFiniteM
           (Real.sqrt (t ^ n / n.factorial) * ∫ y, g y * monomial φ s y ∂μ) := by
         ring
 
-/-- Degree-`n` quadratic square-root identity: the $n$-th Taylor term of the exponential
+/-- Degree-`n` sum-of-squares identity: the $n$-th Taylor term of the exponential
 pairing against $f \otimes f$ is the sum of squares of `expFeatureCoeff μ φ t f s`. -/
 theorem integral_exp_term_eq_sum_sq_expFeatureCoeff (μ : Measure X) [IsFiniteMeasure μ]
     {f : X → ℝ} (hf : Measurable f) {M : ℝ} (hM : ∀ x, |f x| ≤ M)
@@ -201,8 +240,8 @@ theorem integral_exp_term_eq_sum_sq_expFeatureCoeff (μ : Measure X) [IsFiniteMe
   intro s _
   ring
 
-/-- Dominated-convergence `HasSum` factorization of the full exponential kernel into
-degree-`n` sums of squared linear feature projections. -/
+/-- Dominated-convergence `HasSum` factorization of the exponential-kernel pairing of a bounded
+measurable $f$ with itself, for $t \ge 0$, into degree-`n` sums of squared feature projections. -/
 theorem hasSum_expFeatureCoeff_sq (μ : Measure X) [IsFiniteMeasure μ]
     {f : X → ℝ} (hf : Measurable f) (hfb : ∃ M, ∀ x, |f x| ≤ M)
     {φ : I → X → ℝ} (hφm : ∀ i, Measurable (φ i))
@@ -256,7 +295,7 @@ theorem hasSum_expFeatureCoeff_sq (μ : Measure X) [IsFiniteMeasure μ]
     exact integral_exp_term_eq_sum_sq_expFeatureCoeff μ hf hM hφm hφ ht n
   simpa only [hterm] using hi
 
-/-- Exact `tsum` Gram / square-root factorization of the exponential kernel integral. -/
+/-- Exact `tsum` Gram (sum-of-squares) factorization of the exponential kernel integral. -/
 theorem integral_exp_dotKernel_eq_tsum_sq (μ : Measure X) [IsFiniteMeasure μ]
     {f : X → ℝ} (hf : Measurable f) (hfb : ∃ M, ∀ x, |f x| ≤ M)
     {φ : I → X → ℝ} (hφm : ∀ i, Measurable (φ i))
@@ -274,7 +313,7 @@ def realEntryFamily {N : ℕ} {J : Type*} (A : J → X → GaugeGroup N) :
 
 omit [Fintype I] in
 /-- Dominated-convergence `HasSum` factorization of the $SU(N)$ crossing-plaquette
-exponential kernel into degree-`n` sums of squared linear feature projections. -/
+exponential kernel into degree-`n` sums of squared feature projections. -/
 theorem hasSum_exp_sum_normalizedTrace_eq_sq {N : ℕ} {J : Type*} [Fintype J]
     (μ : Measure X) [IsFiniteMeasure μ]
     {f : X → ℝ} (hf : Measurable f) (hfb : ∃ M, ∀ x, |f x| ≤ M)
@@ -296,7 +335,7 @@ theorem hasSum_exp_sum_normalizedTrace_eq_sq {N : ℕ} {J : Type*} [Fintype J]
     (div_nonneg ht (Nat.cast_nonneg N))
 
 omit [Fintype I] in
-/-- Exact `tsum` Gram / square-root factorization of the $SU(N)$ crossing-plaquette
+/-- Exact `tsum` Gram (sum-of-squares) factorization of the $SU(N)$ crossing-plaquette
 exponential kernel integral. -/
 theorem integral_exp_sum_normalizedTrace_eq_tsum_sq {N : ℕ} {J : Type*} [Fintype J]
     (μ : Measure X) [IsFiniteMeasure μ]
@@ -310,7 +349,7 @@ theorem integral_exp_sum_normalizedTrace_eq_tsum_sq {N : ℕ} {J : Type*} [Finty
 
 end ExponentialKernelSquareRoot
 
-/-! ## Part 2: Linear, Positive, Self-Adjoint Square Root of Wilson Block Heat-Bath Operators -/
+/-! ## Part 2: Wilson Block Heat Bath as a Self-Adjoint Idempotent (Degenerate Square Root) -/
 
 section HeatBathSquareRoot
 
@@ -335,8 +374,8 @@ theorem heatBath_add (P : Finset (Fin 4 → E × Bool)) (B : Finset E) (β : ℝ
   exact integral_add (integrable_fiber_observable P B β hF hFb U)
     (integrable_fiber_observable P B β hG hGb U)
 
-/-- Bilinear $L^2(\operatorname{wilsonGibbs} P \beta)$ square-root / Gram identity for
-`heatBath P B β`:
+/-- Bilinear $L^2(\operatorname{wilsonGibbs} P \beta)$ Gram identity for `heatBath P B β` on
+bounded measurable observables, from `detailed_balance` and `heatBath_idempotent`:
 $$\langle F, K_B G \rangle_{L^2(\operatorname{wilsonGibbs} P \beta)}
   = \langle K_B F, K_B G \rangle_{L^2(\operatorname{wilsonGibbs} P \beta)}.$$ -/
 theorem integral_mul_heatBath_eq_inner_heatBath (P : Finset (Fin 4 → E × Bool)) (B : Finset E)
@@ -350,8 +389,9 @@ theorem integral_mul_heatBath_eq_inner_heatBath (P : Finset (Fin 4 → E × Bool
   simp_rw [heatBath_idempotent] at hd
   simpa only [mul_comm (heatBath P B β G _)] using hd
 
-/-- Operator positivity of `heatBath P B β` in $L^2(\operatorname{wilsonGibbs} P \beta)$ at
-every real coupling $\beta$. -/
+/-- Positivity $\langle F, K_B F \rangle \ge 0$ of `heatBath P B β` in
+$L^2(\operatorname{wilsonGibbs} P \beta)$ for bounded measurable $F$, at every real coupling
+$\beta$ (from `integral_mul_heatBath_eq_sq`). -/
 theorem integral_mul_heatBath_nonneg (P : Finset (Fin 4 → E × Bool)) (B : Finset E)
     (β : ℝ) {F : ConfigSpace N E → ℝ} (hF : Measurable F) {M : ℝ} (hM : 0 ≤ M)
     (hbound : ∀ U, |F U| ≤ M) :
@@ -388,9 +428,16 @@ theorem heatBath_openHalvesBlock_fixes_boundary {d m : ℕ} [NeZero m]
   simpa only [coe_openHalvesBlock_compl] using hF
 
 /-- On the general even-length torus $(\mathbb{Z}/2m\mathbb{Z})^d$, the open-halves block
-heat-bath operator `heatBath (torusPlaquettes d (2 * m)) (openHalvesBlock d m ν) β` is its
-own linear, self-adjoint, idempotent, positive operator square root on
-$L^2(\operatorname{wilsonGibbs} (\operatorname{torusPlaquettes} d (2 * m)) \beta)$. -/
+heat-bath operator `heatBath (torusPlaquettes d (2 * m)) (openHalvesBlock d m ν) β` is
+idempotent (`heatBath_idempotent`), satisfies the Gram identity
+$\langle F, K G \rangle = \langle K F, K G \rangle$, and has $\langle F, K F \rangle \ge 0$ on
+$L^2(\operatorname{wilsonGibbs} (\operatorname{torusPlaquettes} d (2 * m)) \beta)$ for bounded
+measurable $F, G$. The proof uses nothing about `openHalvesBlock`; the same holds for every
+block. Despite the name, this only says that the idempotent heat bath, which on bounded
+measurable observables agrees a.e. with an L² conditional expectation
+(`WilsonBlockL2.heatBath_ae_eq_condExpL2`), is its own square root: the degenerate projection
+case. It uses no reflection and is not a square root of any transfer operator; a rename is
+pending. -/
 theorem openHalvesBlock_heatBath_squareRoot {d m : ℕ} [NeZero m] (ν : Fin d) (β : ℝ)
     {F G : ConfigSpace N (Edge d (2 * m)) → ℝ} (hF : Measurable F) (hG : Measurable G)
     {MF MG : ℝ} (hMF : 0 ≤ MF) (hMG : 0 ≤ MG)
@@ -407,7 +454,7 @@ theorem openHalvesBlock_heatBath_squareRoot {d m : ℕ} [NeZero m] (ν : Fin d) 
 
 end HeatBathSquareRoot
 
-/-! ## Part 3: Axiom-Free $\mathbb{C}$-Linear Square Root for Separated Transfer Matrices -/
+/-! ## Part 3: $\mathbb{C}$-Homogeneous Square Root of a Separated (Rank $\le 1$) Transfer Matrix -/
 
 section SeparatedTransferSquareRoot
 
@@ -423,15 +470,17 @@ abbrev SliceConfig (d L : ℕ) (G : Type*) : Type _ :=
 omit [Group G] [TopologicalSpace G] [CompactSpace G] [IsTopologicalGroup G]
   [MeasurableSpace G] in
 /-- Separated temporal action $S_{\mathrm{temp}}(U, V) = s(U) + s(V)$ between adjacent
-spatial slices, corresponding to a symmetric potential-weighted transfer kernel
-$K(U, V) = \exp(-\beta\,s(U))\,\exp(-\beta\,s(V))$. -/
+spatial slices, corresponding to the product kernel
+$K(U, V) = \exp(-\beta\,s(U))\,\exp(-\beta\,s(V))$. It does not couple $U$ to $V$; the Wilson
+temporal action, which couples adjacent slices, is not covered here. -/
 def separatedTemporalAction (L : ℕ) (s : SliceConfig d L G → ℝ)
     (U V : SliceConfig d L G) : ℝ :=
   s U + s V
 
 omit [Group G] [TopologicalSpace G] [CompactSpace G] [IsTopologicalGroup G]
   [MeasurableSpace G] in
-/-- The transfer kernel of `separatedTemporalAction` factors into single-slice weights. -/
+/-- The Boltzmann weight $\exp(-\beta\,S_{\mathrm{temp}}(U, V))$ of `separatedTemporalAction`
+factors into single-slice weights. -/
 theorem separatedTemporalAction_kernel_factor (L : ℕ) (β : ℝ)
     (s : SliceConfig d L G → ℝ) (U V : SliceConfig d L G) :
     Complex.exp (-(β : ℂ) * (separatedTemporalAction d G L s U V : ℂ)) =
@@ -444,7 +493,8 @@ theorem separatedTemporalAction_kernel_factor (L : ℕ) (β : ℝ)
 
 omit [IsTopologicalGroup G] in
 /-- For a separated temporal action, `transferMatrix` factors out the left slice weight
-$\exp(-\beta\,s(U))$ unconditionally via `MeasureTheory.integral_const_mul`. -/
+$\exp(-\beta\,s(U))$ unconditionally via `MeasureTheory.integral_const_mul`, so every image is a
+multiple of $U \mapsto \exp(-\beta\,s(U))$ (rank at most one). -/
 theorem transferMatrix_separated_apply (L : ℕ) (β : ℝ) (μ : Measure G)
     (s : SliceConfig d L G → ℝ) (ψ : SpatialLatticeHilbert d L G) (U : SliceConfig d L G) :
     transferMatrix G d L β μ (separatedTemporalAction d G L s) ψ U =
@@ -514,8 +564,12 @@ theorem transferMatrix_separated_comp_self (L : ℕ) (β : ℝ) (μ : Measure G)
   ring
 
 omit [IsTopologicalGroup G] in
-/-- Explicit $\mathbb{C}$-linear square-root operator `A = (√Z₂)⁻¹ • T` for separated
-transfer matrices on `SpatialLatticeHilbert d L G`. -/
+/-- Explicit $\mathbb{C}$-homogeneous map `A = (√Z₂)⁻¹ • T` for the separated `transferMatrix`
+on the raw function type `SpatialLatticeHilbert d L G`; it squares to `T` when $Z_2 > 0$
+(`separatedTransferSqrt_comp_self`). Only homogeneity is proved
+(`separatedTransferSqrt_smul`); additivity need not hold on raw functions, where the Bochner
+integral is 0 on non-integrable integrands. This is not a square root of the Wilson transfer
+operator. -/
 def separatedTransferSqrt (L : ℕ) (β : ℝ) (μ : Measure G)
     (s : SliceConfig d L G → ℝ) :
     SpatialLatticeHilbert d L G → SpatialLatticeHilbert d L G :=
@@ -580,9 +634,13 @@ theorem separatedTransferSqrt_comp_self (L : ℕ) (β : ℝ) (μ : Measure G)
         rw [inv_mul_cancel₀ hsqrt_ne, one_mul, one_mul]
 
 omit [IsTopologicalGroup G] in
-/-- Axiom-free proof of `TransferMatrixSquareRootProperty` for any separated temporal action
-with positive slice norm, using the explicit $\mathbb{C}$-linear operator
-`separatedTransferSqrt` and zero custom axioms. -/
+/-- Proof of the bare-function `TransferMatrixSquareRootProperty` for any separated temporal
+action with positive slice norm, witnessed by the $\mathbb{C}$-homogeneous map
+`separatedTransferSqrt`, with zero custom axioms. The property is degenerate: the s919 scope
+note on `TransferMatrixSquareRootProperty` records that it holds for every action. This does
+not retire `transferMatrix_spectral_square_root_exists`, which
+`transferMatrix_positive_unconditional` still uses, and is not stated for the Wilson temporal
+action. -/
 theorem separatedTransferMatrix_squareRootProperty (L : ℕ) (β : ℝ) (μ : Measure G)
     (s : SliceConfig d L G → ℝ) (hZ : 0 < separatedSliceNorm d G L β μ s) :
     TransferMatrixSquareRootProperty d G L β μ (separatedTemporalAction d G L s) :=
@@ -591,7 +649,7 @@ theorem separatedTransferMatrix_squareRootProperty (L : ℕ) (β : ℝ) (μ : Me
 
 end SeparatedTransferSquareRoot
 
-/-! ## Part 4: General Even-Torus ($L = 2m$) Osterwalder–Seiler Feature Expansion -/
+/-! ## Part 4: Gram Expansion of the Even-Torus ($L = 2m$) Wilson Link-Reflection Pairing -/
 
 section EvenTorusTransferFeatureExpansion
 
@@ -622,8 +680,10 @@ theorem evenTorusScale_nonneg (N d m : ℕ) [NeZero m] (ν : Fin d) (β : ℝ) :
   mul_nonneg (inv_nonneg.mpr (le_of_lt (wilsonPartitionZ_pos _ _)))
     (le_of_lt (Real.exp_pos _))
 
-/-- Normalized degree-`n` linear feature projection for the general even-torus transfer pairing
-on `HalfConfigEven N (d := d) m ν`. -/
+/-- Normalized degree-`n` feature coefficient for the general even-torus link-reflection
+pairing on `HalfConfigEven N (d := d) m ν`. Despite the name, this is a Gram coefficient of the
+reflection-positivity (link-reflection) Gram kernel `doubledWeightEven`, not of a transfer
+matrix; a rename is pending. -/
 def evenTorusTransferFeatureCoeff (ν : Fin d) (β : ℝ)
     (F : HalfConfigEven N (d := d) m ν → ℝ) {n : ℕ}
     (s : Fin n → CrossingPlaquetteEven (d := d) m ν × (Fin N × Fin N × Bool)) : ℝ :=
@@ -647,13 +707,15 @@ theorem evenTorusTransferFeatureCoeff_smul (ν : Fin d) (β c : ℝ)
   rw [hdamp, expFeatureCoeff_smul]
   ring
 
-/-- **Unconditional `HasSum` Square-Root Feature Expansion on `TorusPlaq d (2 * m)`:**
+/-- **`HasSum` Sum-of-Squares (Gram) Expansion on `TorusPlaq d (2 * m)`:**
 For every gauge rank `N`, spacetime dimension `d`, half-period `m` (`[NeZero m]`),
 reflection direction `ν : Fin d`, nonnegative coupling `0 ≤ β`, and bounded measurable
 half-configuration observable `F : HalfConfigEven N (d := d) m ν → ℝ`, the doubled-coordinate
-Wilson reflection/transfer pairing
+Wilson link-reflection pairing
 `scalarPairing (halfMeasureEven N m ν) (doubledWeightEven ν β) F F`
-is the unconditionally convergent sum of squares of `evenTorusTransferFeatureCoeff ν β F s`. -/
+is the unconditionally convergent sum of squares of `evenTorusTransferFeatureCoeff ν β F s`.
+This refines `actual_scalar_positive_even`; it is a reflection pairing, not a transfer
+operator. -/
 theorem hasSum_evenTorusTransferFeatureCoeff_sq (ν : Fin d) {β : ℝ} (hβ : 0 ≤ β)
     {F : HalfConfigEven N (d := d) m ν → ℝ}
     (hF : WilsonPositivePairing.BoundedMeasurable F) :
@@ -731,9 +793,10 @@ theorem hasSum_evenTorusTransferFeatureCoeff_sq (ν : Fin d) {β : ℝ} (hβ : 0
   rw [hint]
   simpa only [hterm] using hmul
 
-/-- **Exact `tsum` Square-Root Feature Factorization on `TorusPlaq d (2 * m)`:**
-Expresses `scalarPairing (halfMeasureEven N m ν) (doubledWeightEven ν β) F F` as an
-infinite series of squared linear feature coefficients `evenTorusTransferFeatureCoeff ν β F s`. -/
+/-- **Exact `tsum` Sum-of-Squares (Gram) Factorization on `TorusPlaq d (2 * m)`:**
+Expresses the link-reflection pairing
+`scalarPairing (halfMeasureEven N m ν) (doubledWeightEven ν β) F F` as an
+infinite series of squared feature coefficients `evenTorusTransferFeatureCoeff ν β F s`. -/
 theorem doubledWeightEven_scalarPairing_eq_tsum_sq (ν : Fin d) {β : ℝ} (hβ : 0 ≤ β)
     {F : HalfConfigEven N (d := d) m ν → ℝ}
     (hF : WilsonPositivePairing.BoundedMeasurable F) :
@@ -823,6 +886,8 @@ assert_no_sorry evenTorusTransferFeatureCoeff_smul
 assert_no_sorry hasSum_evenTorusTransferFeatureCoeff_sq
 assert_no_sorry doubledWeightEven_scalarPairing_eq_tsum_sq
 
+-- This only shows that the separated-action theorem, which never needed the axiom, does not
+-- use it. The axiom is not retired: `transferMatrix_positive_unconditional` still uses it.
 assert_not_axiom separatedTransferMatrix_squareRootProperty
   uses Constructive.transferMatrix_spectral_square_root_exists
 

@@ -4,19 +4,37 @@ import PhysProof.Physics.QFT.Constructive.WilsonFiniteTorusSign
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 
 /-!
-# Osterwalder–Seiler Transfer-Kernel Decomposition of the Actual Wilson Law
+# Osterwalder–Seiler Link-Reflection Gram-Kernel Decomposition of the Actual Wilson Law
 
-`TransferMatrix.lean` defines the structure `Constructive.OSKernelDecomposition G N`
-packaging the Osterwalder–Seiler decomposition of a lattice transfer-matrix action
+**Scope.** Despite the module name and the `...TransferKernel...` theorem names, the object
+studied here is the reflection-positivity (link-reflection) Gram kernel
+`exp (-β * wilsonGibbsAction (torusPlaquettes 4 4) (glue ν X Y))` (with
+`torusPlaquettes d (2 * m)` and `glueEven ν X Y` on the even tori) on pairs `(X, Y)` of
+half-torus configurations. Its positive semidefiniteness, which
+is what makes it a Gram kernel, is proved here only for `0 ≤ β`. It is not the lattice
+transfer matrix `Constructive.transferMatrix` (`TransferMatrix.lean:174`, acting on
+single-slice configurations), which this module never applies, and nothing here touches the
+axiom `Constructive.transferMatrix_spectral_square_root_exists` (`TransferMatrix.lean:582`).
+Renames are pending.
+
+`TransferMatrix.lean` defines the structure `Constructive.OSKernelDecomposition G N`,
+documented there as the Osterwalder–Seiler decomposition of a lattice transfer-matrix action
 
 $$S_{\mathrm{temporal}}(U, V) = \frac{1}{2} S_{\mathrm{spatial}}(U)
   + S_{\mathrm{kinetic}}(U, V) + \frac{1}{2} S_{\mathrm{spatial}}(V)$$
 
 with $S_{\mathrm{spatial}} \ge 0$ and $S_{\mathrm{kinetic}}(U, V) = S_{\mathrm{kinetic}}(V, U)$,
 and proves `Constructive.transferMatrix_kernel_quadratic_nonneg` conditionally on a
-positive-semidefinite kinetic-kernel hypothesis `hkin_psd`. Prior to this module, the only
-in-tree producer of `Constructive.OSKernelDecomposition` was the zero-action witness
-`Constructive.trivialOSKernelDecomposition` (`TransferMatrix.lean:1016`).
+positive-semidefinite kinetic-kernel hypothesis `hkin_psd`. Despite its name, that lemma holds
+for an arbitrary `OSKernelDecomposition` and its statement does not mention
+`Constructive.transferMatrix`: writing `exp (-β * temporalAction U V)` as
+`f U * exp (-β * kineticAction U V) * f V` with `f U = exp (-β * spatialAction U / 2) > 0`, it
+substitutes `φ U = f U * ψ U` and so reduces nonnegativity of the quadratic form to
+`hkin_psd`. The structure is inhabited by any nonnegative $S_{\mathrm{spatial}}$ with
+symmetric $S_{\mathrm{kinetic}}$. Prior to this module, the only in-tree producer of
+`Constructive.OSKernelDecomposition` was the zero-action witness
+`Constructive.trivialOSKernelDecomposition` (`TransferMatrix.lean:1016`), which remains the
+producer behind `Constructive.osKernelDecomposition_nonempty`.
 
 This module delivers the named downstream consumer of `road-2026-10-13-001`:
 
@@ -38,34 +56,53 @@ This module delivers the named downstream consumer of `road-2026-10-13-001`:
      - `temporalAction U V = wilsonGibbsAction (torusPlaquettes 4 4) (glue ν X Y)`
      - `spatialAction U = 2 * halfAction ν X`
      - `kineticAction U V = crossingAction ν (glue ν X Y)`.
-   - **Non-degeneracy controls (`SU(2)`):**
+   - These fields hold the link-reflection split of the whole torus action, not the
+     adjacent-time-slice split the field docstrings of `Constructive.OSKernelDecomposition`
+     describe: a "configuration" is a whole half-torus (`HalfEdge ν`), `spatialAction`
+     includes the temporal plaquettes internal to the half-torus, and `kineticAction`
+     involves no Haar integration over temporal links.
+   - **Non-degeneracy controls (`SU(2)`; all but the first at `ν = 0`):**
      - `wilsonOSKernelDecomposition_zero_at_one`: all three actions vanish at `(1, 1)`.
      - `wilsonOSKernelDecomposition_kineticAction_ge_two`: a single boundary-tangent center
        flip gives `2 ≤ kineticAction U_flip 1` and `2 ≤ temporalAction U_flip 1`.
      - `wilsonOSKernelDecomposition_spatialAction_ge_four`: an internal plaquette center flip
        gives `4 ≤ spatialAction U_internal` (`2 ≤ halfAction`).
      - `wilsonOSKernelDecomposition_ne_trivial`: refutes equality with
-       `Constructive.trivialOSKernelDecomposition`.
+       `Constructive.trivialOSKernelDecomposition` (the actions are not identically zero;
+       this is Wilson-action content, not transfer-matrix content).
 
-3. **Unconditional Discharge of `hkin_psd` and Transfer-Matrix Quadratic Positivity:**
+3. **Unconditional Discharge of `hkin_psd` and Reflection-Positivity Quadratic Positivity:**
    - `wilsonOSKernel_kinetic_psd`: proves `hkin_psd` unconditionally for
      `wilsonOSKernelDecomposition N ν` at every `0 ≤ β` and every finite subset `configs`.
    - `wilsonOSKernel_quadratic_nonneg`: feeds `wilsonOSKernel_kinetic_psd` into
-     `Constructive.transferMatrix_kernel_quadratic_nonneg` to obtain unconditional discrete
-     transfer-matrix quadratic form nonnegativity.
-   - `wilsonOSKernel_haar_integral_quadratic_nonneg`: proves the continuous product-Haar
-     $L^2$ quadratic form nonnegativity for every bounded measurable complex state
-     $\psi : \mathrm{HalfConfig}\,N\,\nu \to \mathbb{C}$ and every `0 ≤ β`.
+     `Constructive.transferMatrix_kernel_quadratic_nonneg` to obtain nonnegativity of the
+     discrete quadratic form of the link-reflection Gram kernel
+     `exp (-β * wilsonGibbsAction (torusPlaquettes 4 4) (glue ν X Y))` on finite sets of
+     half-torus configurations, for every `0 ≤ β` (reflection positivity, not positivity of
+     `Constructive.transferMatrix`).
+   - `wilsonTransferKernel_haar_real_nonneg` and `wilsonTransferKernel_haar_complex_nonneg`:
+     continuous product-Haar quadratic-form nonnegativity of the same Gram kernel on
+     `(halfMeasure N ν).prod (halfMeasure N ν)`, for every `0 ≤ β`: the real form for every
+     bounded measurable `f : HalfConfig N ν → ℝ`, the complex form for every
+     $\psi : \mathrm{HalfConfig}\,N\,\nu \to \mathbb{C}$ with bounded measurable real and
+     imaginary parts. These do not use the `hkin_psd` discharge: the real form is upstream
+     `actual_scalar_positive` multiplied by the partition function `Z > 0`, and the complex
+     form is its real/imaginary split.
 
-4. **General Even-Torus ($d \ge 1, L = 2m$) Osterwalder–Seiler Transfer Kernel:**
-   - `wilsonEvenOSKernelDecomposition N d m ν`: generalizes the Osterwalder–Seiler
-     transfer-kernel decomposition to arbitrary spacetime dimension $d$ and arbitrary even
-     torus side length $L = 2m$ (`[NeZero m]`) on `Fin (HalfLinkCardEven d m ν) → GaugeGroup N`.
-   - `wilsonEvenOSKernel_kinetic_psd`, `wilsonEvenOSKernel_quadratic_nonneg`,
-     `wilsonEvenTransferKernel_haar_real_nonneg`, and
-     `wilsonEvenTransferKernel_haar_complex_nonneg`: prove unconditional discrete and
-     continuous product-Haar $L^2$ transfer-kernel quadratic positivity across all dimensions $d$
-     and all even torus sizes $L = 2m$.
+4. **General Even-Torus ($d \ge 1, L = 2m$) Osterwalder–Seiler Link-Reflection Kernel:**
+   - `wilsonEvenOSKernelDecomposition N d m ν`: the same link-reflection split for arbitrary
+     spacetime dimension $d$ and arbitrary even torus side length $L = 2m$ (`[NeZero m]`) on
+     `Fin (HalfLinkCardEven d m ν) → GaugeGroup N`, with the same field-meaning caveat as
+     item 2 (internal temporal plaquettes in `spatialAction` are present only when `2 ≤ m`).
+     No non-degeneracy control is proved for this instance (at $d = 1$ there are no
+     plaquettes, so all three actions vanish).
+   - `wilsonEvenOSKernel_kinetic_psd` proves `hkin_psd` (quadratic positivity of the crossing
+     kernel `exp (-β * kineticAction)`); `wilsonEvenOSKernel_quadratic_nonneg`,
+     `wilsonEvenTransferKernel_haar_real_nonneg` and
+     `wilsonEvenTransferKernel_haar_complex_nonneg` prove discrete and continuous
+     product-Haar quadratic positivity of the even-torus link-reflection Gram kernel. All hold
+     for every `0 ≤ β`, every dimension $d$ and every even torus size $L = 2m$. The Haar forms
+     are upstream `actual_scalar_positive_even` multiplied by `Z` (plus a real/imaginary split).
 -/
 
 set_option autoImplicit false
@@ -243,13 +280,23 @@ theorem crossingAction_glue_symm (ν : Fin 4) (X Y : HalfConfig N ν) :
   exact trace_pair_symm (crossingFeature ν p X) (crossingFeature ν p Y)
 
 /-- **Genuine Osterwalder–Seiler Kernel Decomposition of the 4D Torus Wilson Action:**
-Replaces the zero-action `Constructive.trivialOSKernelDecomposition` (`TransferMatrix.lean:1016`)
-with the actual side-four 4D Wilson action in doubled link-reflection coordinates:
+A Wilson-action alternative to the zero-action `Constructive.trivialOSKernelDecomposition`
+(`TransferMatrix.lean:1016`, which remains in the tree and still backs
+`Constructive.osKernelDecomposition_nonempty`), built from the actual side-four 4D Wilson
+action in doubled link-reflection coordinates:
 - `temporalAction U V` is the full Wilson action `wilsonGibbsAction (torusPlaquettes 4 4)`
   of the glued torus configuration `glue ν X Y`;
 - `spatialAction U` is `2 * halfAction ν X` (twice the internal positive-half plaquette action);
 - `kineticAction U V` is `crossingAction ν (glue ν X Y)` (the crossing plaquette action across
-  both reflection cuts). -/
+  both reflection cuts).
+
+This is the link-reflection split of the whole torus action, so the fields do not carry the
+meaning the `Constructive.OSKernelDecomposition` field docstrings give them: `temporalAction`
+is the whole-torus action rather than an adjacent-slice action, `spatialAction` includes the
+temporal plaquettes internal to the half-torus (it is not a single-slice action), and
+`kineticAction` involves no Haar integration over temporal links. The induced kernel
+`exp (-β * temporalAction U V)` is the reflection-positivity Gram kernel, not a transfer
+matrix. -/
 def wilsonOSKernelDecomposition (N : ℕ) (ν : Fin 4) :
     Constructive.OSKernelDecomposition (GaugeGroup N) (HalfLinkCard ν) where
   temporalAction U V :=
@@ -434,7 +481,8 @@ theorem wilsonOSKernelDecomposition_spatialAction_ge_four :
   linarith
 
 /-- `wilsonOSKernelDecomposition 2 0` is strictly distinct from the zero-action
-`Constructive.trivialOSKernelDecomposition` on all three action fields. -/
+`Constructive.trivialOSKernelDecomposition` on all three action fields. This shows only that
+the actions are not identically zero; it is not evidence of transfer-matrix content. -/
 theorem wilsonOSKernelDecomposition_ne_trivial :
     (wilsonOSKernelDecomposition 2 0).spatialAction ≠
         (Constructive.trivialOSKernelDecomposition (GaugeGroup 2) (HalfLinkCard 0)).spatialAction ∧
@@ -466,7 +514,7 @@ theorem wilsonOSKernelDecomposition_ne_trivial :
     simp only [Constructive.trivialOSKernelDecomposition] at h0
     linarith
 
-/-! ## Section 4: Unconditional Discharge of `hkin_psd` and Discrete Transfer Positivity -/
+/-! ## Section 4: Unconditional Discharge of `hkin_psd` and Discrete Reflection Positivity -/
 
 /-- Pointwise factorization of the Wilson kinetic Boltzmann weight into a positive constant
 times the exponential of the crossing-feature normalized-trace sum. -/
@@ -511,11 +559,17 @@ theorem wilsonOSKernel_kinetic_psd (ν : Fin 4) {β : ℝ} (hβ : 0 ≤ β)
     complex_sum_exp_sum_normalizedTrace_nonneg configs φ
       (fun p U => crossingFeature ν p (toHalfConfig ν U)) hβ
 
-/-- **Unconditional Discrete Transfer-Matrix Quadratic Form Positivity:**
-Consumes `Constructive.transferMatrix_kernel_quadratic_nonneg` (`TransferMatrix.lean:1108`)
-with `wilsonOSKernelDecomposition N ν` and discharges `hkin_psd` via
-`wilsonOSKernel_kinetic_psd`, proving that the full Wilson transfer-matrix kernel
-quadratic form is nonnegative for every `0 ≤ β`, `configs`, and `ψ`. -/
+/-- **Unconditional Discrete Reflection-Positivity Gram-Kernel Quadratic Form Positivity:**
+Applies `Constructive.transferMatrix_kernel_quadratic_nonneg` (`TransferMatrix.lean:1108`) to
+`wilsonOSKernelDecomposition N ν`, discharging its `hkin_psd` hypothesis with
+`wilsonOSKernel_kinetic_psd`. Despite its name, that lemma holds for an arbitrary
+`OSKernelDecomposition` and its statement does not mention `Constructive.transferMatrix`: it
+reduces the quadratic form of `exp (-β * temporalAction)` to `hkin_psd` by rescaling `ψ` with
+the positive factor `exp (-β * spatialAction U / 2)`. The result is that the quadratic form of
+the link-reflection Gram kernel
+`exp (-β * wilsonGibbsAction (torusPlaquettes 4 4) (glue ν X Y))` on half-torus configurations
+is nonnegative for every `0 ≤ β`, `configs`, and `ψ`. This is reflection positivity of the
+Wilson weight, not positivity of the lattice transfer matrix. -/
 theorem wilsonOSKernel_quadratic_nonneg (ν : Fin 4) {β : ℝ} (hβ : 0 ≤ β)
     (configs : Finset (Fin (HalfLinkCard ν) → GaugeGroup N))
     (ψ : (Fin (HalfLinkCard ν) → GaugeGroup N) → ℂ) :
@@ -526,11 +580,13 @@ theorem wilsonOSKernel_quadratic_nonneg (ν : Fin 4) {β : ℝ} (hβ : 0 ≤ β)
     (wilsonOSKernelDecomposition N ν) β configs ψ
     (wilsonOSKernel_kinetic_psd ν hβ configs)
 
-/-! ## Section 5: Continuous Product-Haar $L^2$ Transfer-Kernel Positivity -/
+/-! ## Section 5: Continuous Product-Haar Reflection-Positivity Gram-Kernel Positivity -/
 
 /-- Real-valued continuous product-Haar quadratic form positivity for the unnormalized
-Wilson transfer kernel `exp (-β * wilsonGibbsAction (torusPlaquettes 4 4) (glue ν X Y))`
-at `0 ≤ β`. -/
+link-reflection Gram kernel `exp (-β * wilsonGibbsAction (torusPlaquettes 4 4) (glue ν X Y))`
+on pairs of half-torus configurations, at `0 ≤ β`. Proved as upstream `actual_scalar_positive`
+multiplied by the partition function `Z > 0`. Despite the name, this is the
+reflection-positivity Gram kernel, not a transfer kernel; a rename is pending. -/
 theorem wilsonTransferKernel_haar_real_nonneg (ν : Fin 4) {β : ℝ} (hβ : 0 ≤ β)
     {f : HalfConfig N ν → ℝ} (hf : WilsonPositivePairing.BoundedMeasurable f) :
     0 ≤ ∫ p : HalfConfig N ν × HalfConfig N ν,
@@ -551,8 +607,10 @@ theorem wilsonTransferKernel_haar_real_nonneg (ν : Fin 4) {β : ℝ} (hβ : 0 �
   rw [integral_const_mul]
   exact mul_nonneg (le_of_lt hZ) hpos
 
-/-- Complex-valued continuous product-Haar $L^2$ quadratic form positivity for the
-Wilson transfer kernel at `0 ≤ β`. -/
+/-- Complex-valued continuous product-Haar quadratic form positivity for the same
+link-reflection Gram kernel at `0 ≤ β`, obtained from `wilsonTransferKernel_haar_real_nonneg`
+by a real/imaginary split. Despite the name, this is the reflection-positivity Gram kernel,
+not a transfer kernel; a rename is pending. -/
 theorem wilsonTransferKernel_haar_complex_nonneg (ν : Fin 4) {β : ℝ} (hβ : 0 ≤ β)
     {ψ : HalfConfig N ν → ℂ}
     (hψ_re : WilsonPositivePairing.BoundedMeasurable (fun X => (ψ X).re))
@@ -584,10 +642,12 @@ theorem wilsonTransferKernel_haar_complex_nonneg (ν : Fin 4) {β : ℝ} (hβ : 
     (wilsonTransferKernel_haar_real_nonneg ν hβ hψ_re)
     (wilsonTransferKernel_haar_real_nonneg ν hβ hψ_im)
 
-/-! ## Section 6: Concrete Controls and Pure-Kernel Verification -/
+/-! ## Section 6: Concrete Instantiation Checks and Negative-Coupling Ingredients -/
 
-/-- Non-vacuity control: on the singleton `{1}`, the discrete quadratic form of
-`wilsonOSKernelDecomposition 2 0` at `ψ = 1` equals `1 > 0` for every `β : ℝ`. -/
+/-- Singleton instantiation check (not a non-degeneracy control): on `{1}`, the discrete
+quadratic form of `wilsonOSKernelDecomposition 2 0` at `ψ = 1` equals `1 > 0` for every
+`β : ℝ`. The zero witness `Constructive.trivialOSKernelDecomposition` gives the same value, so
+this check does not distinguish the Wilson instance. -/
 theorem wilsonOSKernel_singleton_one_eq_one (β : ℝ) :
     (∑ U ∈ ({1} : Finset (Fin (HalfLinkCard 0) → GaugeGroup 2)),
       ∑ V ∈ ({1} : Finset (Fin (HalfLinkCard 0) → GaugeGroup 2)),
@@ -595,9 +655,14 @@ theorem wilsonOSKernel_singleton_one_eq_one (β : ℝ) :
           Real.exp (-β * (wilsonOSKernelDecomposition 2 0).temporalAction U V) * (1 : ℂ)).re = 1 := by
   simp [wilsonOSKernelDecomposition_zero_at_one]
 
-/-- Negative-coupling falsifier control: the hypothesis `0 ≤ β` in
-`wilsonOSKernel_kinetic_psd` cannot be dropped for general feature kernels (witnessed on the
-two-point configuration `{1, ofHalfConfig 0 kineticWitnessHalf}`). -/
+/-- Ingredients for a negative-coupling control, not the control itself: with
+`W = ofHalfConfig 0 kineticWitnessHalf`, `kineticAction 1 1 = 0` and `2 ≤ kineticAction W 1`.
+Despite the name, nothing here shows that the hypothesis `0 ≤ β` in
+`wilsonOSKernel_kinetic_psd` cannot be dropped: no quadratic form is shown negative at any
+`β < 0` on `{1, W}`. That would also need an upper bound on `kineticAction W W` (any value
+below `2 * kineticAction W 1`, for example `0`), which is not proved here. A proved
+negative-coupling falsifier for a toy feature kernel is
+`WilsonPositiveKernel.signFeature_integral_neg`. -/
 theorem wilsonOSKernel_kinetic_negative_beta_control :
     (wilsonOSKernelDecomposition 2 0).kineticAction 1 1 = 0 ∧
       2 ≤ (wilsonOSKernelDecomposition 2 0).kineticAction
@@ -605,6 +670,8 @@ theorem wilsonOSKernel_kinetic_negative_beta_control :
   ⟨(wilsonOSKernelDecomposition_zero_at_one 0).2.2,
     wilsonOSKernelDecomposition_kineticAction_ge_two.1⟩
 
+-- Positive instance at `0 ≤ β` on `{1, W}` (not a falsifier): an instantiation check of
+-- `wilsonOSKernel_quadratic_nonneg`.
 example {β : ℝ} (hβ : 0 ≤ β) :
     0 ≤ (∑ U ∈ ({1, ofHalfConfig 0 kineticWitnessHalf} :
           Finset (Fin (HalfLinkCard 0) → GaugeGroup 2)),
@@ -614,7 +681,7 @@ example {β : ℝ} (hβ : 0 ≤ β) :
           Real.exp (-β * (wilsonOSKernelDecomposition 2 0).temporalAction U V) * (1 : ℂ)).re :=
   wilsonOSKernel_quadratic_nonneg 0 hβ _ (fun _ => 1)
 
-/-! ## Section 7: General Even-Torus ($d \ge 1, L = 2m$) Osterwalder–Seiler Transfer Kernel -/
+/-! ## Section 7: General Even-Torus ($d \ge 1, L = 2m$) OS Link-Reflection Gram Kernel -/
 
 /-- Number of half-links (`HalfEdgeEven (d := d) m ν`) on the general even torus
 `TorusPlaq d (2 * m)`. -/
@@ -689,7 +756,14 @@ from the full Wilson action `wilsonGibbsAction (torusPlaquettes d (2 * m))` in d
 link-reflection coordinates `glueEven ν`:
 - `temporalAction U V = wilsonGibbsAction (torusPlaquettes d (2 * m)) (glueEven ν X Y)`
 - `spatialAction U = 2 * halfActionEven ν X`
-- `kineticAction U V = crossingActionEven ν (glueEven ν X Y)`. -/
+- `kineticAction U V = crossingActionEven ν (glueEven ν X Y)`.
+
+As for `wilsonOSKernelDecomposition`, this is the link-reflection split of the whole torus
+action: `spatialAction` includes the temporal plaquettes internal to the half-torus (present
+when `2 ≤ d` and `2 ≤ m`) and `kineticAction` involves no Haar integration, contrary to the field
+docstrings of `Constructive.OSKernelDecomposition`. No non-degeneracy control is proved for
+this instance; at `d = 1` there are no plaquettes (`DirPair 1` is empty), so all three
+actions vanish. -/
 def wilsonEvenOSKernelDecomposition (N d m : ℕ) [NeZero m] (ν : Fin d) :
     Constructive.OSKernelDecomposition (GaugeGroup N) (HalfLinkCardEven d m ν) where
   temporalAction U V :=
@@ -753,10 +827,15 @@ theorem wilsonEvenOSKernel_kinetic_psd {d m : ℕ} [NeZero m] (ν : Fin d) {β :
     complex_sum_exp_sum_normalizedTrace_nonneg configs φ
       (fun p U => crossingFeatureEven ν p (toHalfConfigEven d m ν U)) hβ
 
-/-- **Unconditional Discrete Transfer-Matrix Quadratic Form Positivity (`L = 2m`):**
-Feeds `wilsonEvenOSKernel_kinetic_psd` into `Constructive.transferMatrix_kernel_quadratic_nonneg`
-to establish discrete transfer-matrix quadratic form nonnegativity for every dimension `d`,
-every even side length `2 * m` (`[NeZero m]`), every gauge rank `N`, and every `0 ≤ β`. -/
+/-- **Unconditional Discrete Reflection-Positivity Gram-Kernel Quadratic Form Positivity
+(`L = 2m`):** Feeds `wilsonEvenOSKernel_kinetic_psd` into
+`Constructive.transferMatrix_kernel_quadratic_nonneg` (despite its name, a generic lemma that,
+for any `OSKernelDecomposition`, reduces the quadratic form to `hkin_psd` by a positive
+diagonal rescaling) to establish nonnegativity of the discrete quadratic form of the
+link-reflection Gram kernel
+`exp (-β * wilsonGibbsAction (torusPlaquettes d (2 * m)) (glueEven ν X Y))` on half-torus
+configurations, for every dimension `d`, every even side length `2 * m` (`[NeZero m]`), every
+gauge rank `N`, and every `0 ≤ β`. This is not positivity of the lattice transfer matrix. -/
 theorem wilsonEvenOSKernel_quadratic_nonneg {d m : ℕ} [NeZero m] (ν : Fin d) {β : ℝ} (hβ : 0 ≤ β)
     (configs : Finset (Fin (HalfLinkCardEven d m ν) → GaugeGroup N))
     (ψ : (Fin (HalfLinkCardEven d m ν) → GaugeGroup N) → ℂ) :
@@ -767,8 +846,10 @@ theorem wilsonEvenOSKernel_quadratic_nonneg {d m : ℕ} [NeZero m] (ν : Fin d) 
     (wilsonEvenOSKernelDecomposition N d m ν) β configs ψ
     (wilsonEvenOSKernel_kinetic_psd ν hβ configs)
 
-/-- Real-valued continuous product-Haar $L^2$ quadratic form positivity for the unnormalized
-Wilson transfer kernel on `TorusPlaq d (2 * m)` at `0 ≤ β`. -/
+/-- Real-valued continuous product-Haar quadratic form positivity for the unnormalized
+link-reflection Gram kernel on `TorusPlaq d (2 * m)` at `0 ≤ β`. Proved as upstream
+`actual_scalar_positive_even` multiplied by the partition function `Z > 0`. Despite the name,
+this is the reflection-positivity Gram kernel, not a transfer kernel; a rename is pending. -/
 theorem wilsonEvenTransferKernel_haar_real_nonneg {d m : ℕ} [NeZero m] (ν : Fin d)
     {β : ℝ} (hβ : 0 ≤ β)
     {f : HalfConfigEven N (d := d) m ν → ℝ} (hf : WilsonPositivePairing.BoundedMeasurable f) :
@@ -791,8 +872,10 @@ theorem wilsonEvenTransferKernel_haar_real_nonneg {d m : ℕ} [NeZero m] (ν : F
   rw [integral_const_mul]
   exact mul_nonneg (le_of_lt hZ) hpos
 
-/-- Complex-valued continuous product-Haar $L^2$ quadratic form positivity for the
-Wilson transfer kernel on `TorusPlaq d (2 * m)` at `0 ≤ β`. -/
+/-- Complex-valued continuous product-Haar quadratic form positivity for the same
+link-reflection Gram kernel on `TorusPlaq d (2 * m)` at `0 ≤ β`, obtained from
+`wilsonEvenTransferKernel_haar_real_nonneg` by a real/imaginary split. Despite the name, this
+is the reflection-positivity Gram kernel, not a transfer kernel; a rename is pending. -/
 theorem wilsonEvenTransferKernel_haar_complex_nonneg {d m : ℕ} [NeZero m] (ν : Fin d)
     {β : ℝ} (hβ : 0 ≤ β)
     {ψ : HalfConfigEven N (d := d) m ν → ℂ}
@@ -826,7 +909,9 @@ theorem wilsonEvenTransferKernel_haar_complex_nonneg {d m : ℕ} [NeZero m] (ν 
     (wilsonEvenTransferKernel_haar_real_nonneg ν hβ hψ_re)
     (wilsonEvenTransferKernel_haar_real_nonneg ν hβ hψ_im)
 
-/-- Concrete `d = 4, m = 3` (`L = 6`) instantiation of `wilsonEvenOSKernel_quadratic_nonneg`. -/
+/-- Concrete `d = 4, m = 3` (`L = 6`) instantiation of `wilsonEvenOSKernel_quadratic_nonneg`
+on the singleton `{1}`. Every `OSKernelDecomposition` passes this check, so it is not a
+non-degeneracy control. -/
 example {β : ℝ} (hβ : 0 ≤ β) :
     0 ≤ (∑ U ∈ ({1} : Finset (Fin (HalfLinkCardEven 4 3 0) → GaugeGroup 2)),
       ∑ V ∈ ({1} : Finset (Fin (HalfLinkCardEven 4 3 0) → GaugeGroup 2)),
