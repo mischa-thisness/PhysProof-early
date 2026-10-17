@@ -1,0 +1,30 @@
+test_correct_heartbeat_label_with_wrong_body_fails (__main__.PublicationTests.test_correct_heartbeat_label_with_wrong_body_fails) ... ok
+test_duplicate_selected_label_is_ambiguous_even_if_identical (__main__.PublicationTests.test_duplicate_selected_label_is_ambiguous_even_if_identical) ... ok
+test_heartbeat_metadata_art_and_gloss_are_compared (__main__.PublicationTests.test_heartbeat_metadata_art_and_gloss_are_compared) ... ok
+test_heartbeat_tolerance_does_not_relax_overlapping_journal_reference (__main__.PublicationTests.test_heartbeat_tolerance_does_not_relax_overlapping_journal_reference) ... ok
+test_http_failure_and_invalid_shapes_fail_closed (__main__.PublicationTests.test_http_failure_and_invalid_shapes_fail_closed) ... ok
+test_invalid_or_empty_selection_is_rejected (__main__.PublicationTests.test_invalid_or_empty_selection_is_rejected) ... ok
+test_later_entries_and_timestamp_changes_are_allowed (__main__.PublicationTests.test_later_entries_and_timestamp_changes_are_allowed) ... ok
+test_local_prepend_keeps_matching_selected_entry_valid (__main__.PublicationTests.test_local_prepend_keeps_matching_selected_entry_valid) ... ok
+test_local_selected_heartbeat_change_invalidates_old_match (__main__.PublicationTests.test_local_selected_heartbeat_change_invalidates_old_match) ... ok
+test_match_checks_authored_content_and_only_sends_gets (__main__.PublicationTests.test_match_checks_authored_content_and_only_sends_gets) ... ok
+test_missing_local_record_does_not_make_network_requests (__main__.PublicationTests.test_missing_local_record_does_not_make_network_requests) ... ok
+test_missing_records_are_distinct_from_unavailable (__main__.PublicationTests.test_missing_records_are_distinct_from_unavailable) ... ok
+test_multiple_selected_heartbeats_share_one_get (__main__.PublicationTests.test_multiple_selected_heartbeats_share_one_get) ... ok
+test_numeric_alias_and_crlf_follow_publisher_semantics (__main__.PublicationTests.test_numeric_alias_and_crlf_follow_publisher_semantics) ... ok
+test_receipt_cannot_create_an_absent_reference_svg (__main__.PublicationTests.test_receipt_cannot_create_an_absent_reference_svg) ... ok
+test_receipt_is_create_only_and_reference_files_unchanged (__main__.PublicationTests.test_receipt_is_create_only_and_reference_files_unchanged) ... ok
+test_redirect_is_not_followed (__main__.PublicationTests.test_redirect_is_not_followed) ... ok
+test_reference_change_during_request_invalidates_currency (__main__.PublicationTests.test_reference_change_during_request_invalidates_currency) ... ok
+test_repeated_reference_capture_cannot_replace_the_first_hash (__main__.PublicationTests.test_repeated_reference_capture_cannot_replace_the_first_hash) ... ok
+test_stale_journal_is_not_verified_by_http_200 (__main__.PublicationTests.test_stale_journal_is_not_verified_by_http_200) ... ok
+test_subagent_namespace_is_distinct (__main__.PublicationTests.test_subagent_namespace_is_distinct) ... ok
+test_timeout_is_unavailable (__main__.PublicationTests.test_timeout_is_unavailable) ... ok
+test_valid_gzip_is_decoded_and_hashed (__main__.PublicationTests.test_valid_gzip_is_decoded_and_hashed) ... ok
+test_wire_and_decoded_limits_and_malformed_gzip (__main__.PublicationTests.test_wire_and_decoded_limits_and_malformed_gzip) ... ok
+test_wrong_id_and_artwork_are_detected (__main__.PublicationTests.test_wrong_id_and_artwork_are_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 17.337s
+
+OK

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-10-17T15:08:02.934967+00:00",
+  "base_url": "https://physproof.thisness.us",
+  "scope": "Selected authored journal Markdown/SVGs and canonical heartbeat entry fields; not derived journal goal/counts, rendering, an atomic snapshot, or scientific validation.",
+  "checks": [
+    {
+      "kind": "journal",
+      "selector": "966",
+      "status": "matched",
+      "different_fields": [],
+      "expected_sha256": "efadd10a13b26fdd04bf54ec5a2a541f47885ab0d9951ee34d0a04ec05f654f9",
+      "observed_sha256": "efadd10a13b26fdd04bf54ec5a2a541f47885ab0d9951ee34d0a04ec05f654f9",
+      "compared_fields": [
+        "id",
+        "markdown",
+        "svg",
+        "svg_mobile"
+      ]
+    },
+    {
+      "kind": "heartbeat",
+      "selector": "752",
+      "subagent": "",
+      "status": "matched",
+      "different_fields": [],
+      "expected_sha256": "749e93e93d9e7c9b18e49050cccd336af6f49dc833b39f4af278380b188ee7c6",
+      "observed_sha256": "749e93e93d9e7c9b18e49050cccd336af6f49dc833b39f4af278380b188ee7c6",
+      "compared_fields": [
+        "authorship",
+        "body_md",
+        "date",
+        "haiku",
+        "label",
+        "n",
+        "plg",
+        "session",
+        "subagent",
+        "svg",
+        "svg_mobile",
+        "time",
+        "title"
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "url": "https://physproof.thisness.us/api/session/966?readback=d3773cad553a46378b99ea1eaed17428",
+      "started_at": "2026-10-17T15:08:03.014379+00:00",
+      "http_status": 200,
+      "content_encoding": "identity",
+      "wire_bytes": 30876,
+      "wire_sha256": "877ad48644a38a22887f83cf684dd672393e2840e197bed5f992ac5a0ba5bffc",
+      "decoded_bytes": 30876,
+      "decoded_sha256": "877ad48644a38a22887f83cf684dd672393e2840e197bed5f992ac5a0ba5bffc",
+      "completed_at": "2026-10-17T15:08:03.250862+00:00"
+    },
+    {
+      "url": "https://physproof.thisness.us/api/heartbeats?readback=07eec8362c0f4dbf82326ca746b3a0e2",
+      "started_at": "2026-10-17T15:08:03.251702+00:00",
+      "http_status": 200,
+      "content_encoding": "identity",
+      "wire_bytes": 3126046,
+      "wire_sha256": "dcdbb13aef0fdd5ec2c292d19df278e8bdb487a5e12e3e4a781a63d5c7fd4ad3",
+      "decoded_bytes": 3126046,
+      "decoded_sha256": "dcdbb13aef0fdd5ec2c292d19df278e8bdb487a5e12e3e4a781a63d5c7fd4ad3",
+      "completed_at": "2026-10-17T15:08:04.600204+00:00"
+    }
+  ],
+  "reference_root": "/home/mischa/.codex/worktrees/session-publication/PhysProof",
+  "reference_commit": "0a116a33480660dfa9a230330e5ab9dc49f7b584",
+  "references": [
+    {
+      "path": "/home/mischa/.codex/worktrees/session-publication/PhysProof/scripts/check-session-publication.py",
+      "sha256": "a8a4ee5076477720ed1ac0efb3b6476413bd6da4b4fe2b21296ad4479c12d728"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/session-publication/PhysProof/JOURNAL/session-966.md",
+      "sha256": "4b5b348461689c1493a064adbbdff60ae389fa836d12537e010b5a0b12d9ca1c"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/session-publication/PhysProof/JOURNAL/session-966.svg",
+      "sha256": "10e2d082fd2c7151da812c3fd1eed616579bc0ca29cc20e6148d5ae999948e2e"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/session-publication/PhysProof/JOURNAL/session-966.mobile.svg",
+      "sha256": "bbfffa127297d00d4023a3d6494f1472455581c8a22608c2b4b3a02556de7d33"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/session-publication/PhysProof/scripts/extract-heartbeats.py",
+      "sha256": "253be3ad343d485e11fd7604d8a01ae1ca48a6d63037778c21dd79d9538d8011"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/session-publication/PhysProof/scripts/_heartbeat_re.py",
+      "sha256": "2c17564a6c0a224bb4a4e0f6dc8c3ee4cfe1ed1400fbfe377f1f54d09e8da4ca"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/session-publication/PhysProof/scripts/plg_lib.py",
+      "sha256": "9912c4e57093f445f564b35ad109a896476080c9997d146980c1231358ce8dd6"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/session-publication/PhysProof/heartbeats.md",
+      "sha256": "9c85d756623569af66735fa662760cb63bffd7c1c4d37f0951758c98831db54a"
+    }
+  ],
+  "references_changed_during_check": [],
+  "unrelated_reference_changes": [],
+  "reference_changes_affecting_selection": [],
+  "status": "matched",
+  "exit_code": 0,
+  "finished_at": "2026-10-17T15:08:04.612971+00:00"
+}
