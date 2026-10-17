@@ -1,0 +1,9 @@
+# Local investigation journal and reflection
+
+2026-10-17 — Read the next-cut-map queue and latest reviewed batch, refreshed live seats and registry, checked unchanged routed core/proof instructions, and claimed exact new-only paths from the reviewed GHZ dependency. The old submitted scopes remain untouched. Seeded a separate writable cache by reflink under the completed donor's build lock.
+
+The initial proof route succeeded for the basis split, tensor-basis isometry, target identity and convex ceiling. Attempt 01 exposed a missing decidable-equality instance; attempt 02 compiled the core. Attempts 03–06 preserved an empty-subtype simplification failure and one outdated theorem spelling. An explicit contradiction from `Finset.notMem_empty` resolved the domain control without changing its statement. Attempt 07 compiled both modules. Final full root plus explicit bridge passed with unchanged source hashes.
+
+Independent root review passed. The worker also performed a disjoint read-only review of the root metrology lane, reporting the frozen source hashes and primary-source correspondence without writing or building that tree. All own failed logs and source-bound evidence are retained; session/global continuity remains with Gemini's designated integration loop.
+
+Reflection: the generic witness's target-map assumption was a concrete missing construction, not an unavoidable physical axiom. Restricting basis assignments and using the tensor orthonormal basis closes that finite ideal-model gap economically. The empty-cut counterexample is as important as the positive theorem: it proves why the domain cannot be silently widened. Experimental tomography, fidelity calibration and statistical uncertainty remain different obligations even after every ideal bipartition is constructed.

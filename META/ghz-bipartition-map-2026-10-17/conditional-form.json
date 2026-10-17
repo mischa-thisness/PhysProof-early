@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "scripts/detect-conditional-form.py",
+    "--root",
+    "<private exact two-file snapshot>",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"generated\": \"2026-10-17T17:51:56.077352+00:00\",\n  \"conditional_form\": [],\n  \"tautological\": [],\n  \"stats\": {\n    \"total_theorems\": 20,\n    \"conditional_count\": 0,\n    \"tautological_count\": 0,\n    \"done_counted\": 0,\n    \"done_counted_undisclosed\": 0,\n    \"done_counted_allowlisted\": 0\n  },\n  \"undisclosed\": [],\n  \"allowlisted\": [],\n  \"done_count_adjustment\": \"0 theorems counted as 'done' are actually conditional-form\"\n}\n",
+  "stderr": "",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/GHZBipartitionMap.lean": "0633c765a3003d359c99092d4c1b340a00818174e5e37a6df431a1f665469f15",
+    "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean": "c1756158b13495e49f5c7ce4e77ab38dba19e4a5e745dd355ab7a5a0d3d8b4f0"
+  }
+}
