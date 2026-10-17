@@ -1,0 +1,25 @@
+{
+  "reviewer": "/root",
+  "author": "Codex independent root reviewer",
+  "result": "PASS",
+  "mode": "read-only source and mathematical review; no reviewer builds or edits",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/PageWoottersTwoTimeInstrument.lean": "8e8634c7f3f36e750b7f8fd4db914db6aacf8b9ca474aa1a7f56973d059fd040",
+    "PhysProof/Validation/PageWoottersTwoTimeBridge.lean": "e03cdf48e81f080184b60c9502e8c3257ee0a210c5909667342426832d5c1bff"
+  },
+  "scope": [
+    "Actual ordered eight-branch completely positive trace-preserving instrument",
+    "Normalized positive semidefinite input density",
+    "Raw initial selection mass 1/2 and averaged final clock mass 1/4",
+    "Direct trace-to-Born identity and exact normalized full-period integrals",
+    "Conditional curves and populated no-initial-measurement and averaging-order falsifiers",
+    "Source-matched finite protocol, retained Moreva v1 Eq.11 mismatch, no new measurement or unconstrained GPPT claim"
+  ],
+  "final_diff": "Only removed an unreachable ring and replaced simp with norm_num in attained_extrema relative to reviewed PW04 source",
+  "limits": [
+    "Uniform phase sampling and phase-delay correspondence are supplied model assumptions",
+    "No unbounded GPPT integral cancellation, apparatus calibration or uncertainty reconstruction",
+    "Compilation, full-source binding, signing, integration and publication remain separate gates"
+  ],
+  "attribution": "Parent collaboration messages: conceptual PW04 review and final exact-hash review on 2026-10-17"
+}
