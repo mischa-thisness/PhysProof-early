@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "investigation": "hom-detector-response-2026-10-17",
+  "session_id": null,
+  "agent": "codex",
+  "role": "worker",
+  "base_commit": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "branch": "codex/hom-detector-response",
+  "source_path": "PhysProof/Physics/Quantum/HOMDetectionResponse.lean",
+  "source_sha256": "d42c9991a75aaf9ae2a113029d256901594c2e1ece7b228f2f3c565d7eb91728",
+  "source_snapshot": "attempt-04.lean.txt",
+  "recorded_at": "2026-10-17T15:42:09.381040+00:00",
+  "command_argv": [
+    "env",
+    "-u",
+    "PHYSPROOF_SESSION_ID",
+    "PHYSPROOF_AGENT=codex",
+    "PHYSPROOF_INVESTIGATION_ID=hom-detector-response-2026-10-17",
+    "PHYSPROOF_COORDINATION_ROLE=worker",
+    "LAKE_NO_EMIT=1",
+    "LAKE_QUIET=1",
+    "LAKE_BUILD_LOG=META/hom-detector-response-2026-10-17/build-04.log",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Physics.Quantum.HOMDetectionResponse"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hom-detector-response/PhysProof",
+  "exit_code": 0,
+  "result": "PASS",
+  "job_count": 8310,
+  "target": "PhysProof.Physics.Quantum.HOMDetectionResponse",
+  "target_warnings": [],
+  "pure_kernel_guards": [
+    "PhysProof.Quantum.HOMDetectionResponse.inefficientMeasurement",
+    "PhysProof.Quantum.HOMDetectionResponse.inefficient_probability",
+    "PhysProof.Quantum.HOMDetectionResponse.measured_visibility_same_efficiency",
+    "PhysProof.Quantum.HOMDetectionResponse.detected_coincidence_after_channel",
+    "PhysProof.Quantum.HOMDetectionResponse.balanced_detector_response",
+    "PhysProof.Quantum.HOMDetectionResponse.independentClicks",
+    "PhysProof.Quantum.HOMDetectionResponse.independent_detected_probability",
+    "PhysProof.Quantum.HOMDetectionResponse.detected_polarization_visibility",
+    "PhysProof.Quantum.HOMDetectionResponse.background_visibility_formula",
+    "PhysProof.Quantum.HOMDetectionResponse.background_suppresses_visibility",
+    "PhysProof.Quantum.HOMDetectionResponse.background_strictly_suppresses_visibility",
+    "PhysProof.Quantum.HOMDetectionResponse.setting_dependent_response_counterexample"
+  ],
+  "explicit_axiom_output": {
+    "PhysProof.Quantum.HOMDetectionResponse.detected_polarization_visibility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.Quantum.HOMDetectionResponse.background_suppresses_visibility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.Quantum.HOMDetectionResponse.setting_dependent_response_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "dependency_hashes_rechecked": true,
+  "checks": {
+    "no_new_sorry_axiom_or_native_decide": true,
+    "inline_positive_and_negative_controls_compiled": true,
+    "git_diff_check": {
+      "all_staged_files": {
+        "exit_code": 2,
+        "reason": "raw dependency build logs retain whitespace-only lines",
+        "output": "diff-check-raw.log"
+      },
+      "excluding_raw_logs": {
+        "command_argv": [
+          "git",
+          "diff",
+          "--cached",
+          "--check",
+          "--",
+          ".",
+          ":(exclude)*.log"
+        ],
+        "exit_code": 0
+      }
+    }
+  },
+  "review": {
+    "agent": "publication_verifier_review",
+    "result": "No substantive theorem or normalization defect found",
+    "requested_change": "Replace claim that fixed response is necessary with statement that the cancellation theorem uses fixed response and positive reference",
+    "change_applied": true
+  },
+  "not_established": [
+    "empirical calibration",
+    "full project build",
+    "fresh whole environment kernel replay",
+    "hosted CI",
+    "integration",
+    "publication"
+  ],
+  "evidence_files": [
+    {
+      "path": "META/hom-detector-response-2026-10-17/attempt-01.json",
+      "sha256": "239527c6b1be98c79bf20474826bf1bdc178b0a4844085d9603758751fc572a7"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/attempt-01.lean.txt",
+      "sha256": "82154b3b8ecc7749b17a49b426a96fe79060d50f796c3dd22c7edb125347ac61"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/attempt-02.json",
+      "sha256": "2a64648fa3969d5980d8b331c0d98a5605b6d76e05953650fa6773f194aec043"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/attempt-02.lean.txt",
+      "sha256": "ea54de28b760fbf1a144cc63f708a2dc0d0fab8fd5863750781518ea8b8ab8a6"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/attempt-03.json",
+      "sha256": "c4d2153f99af75a510299c3b925d2de0dce242498c106fb3adf739229947e10a"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/attempt-03.lean.txt",
+      "sha256": "ae39290c5de8c57becce64d10097500064b361e3277776eda516571e16862e6d"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/attempt-04.lean.txt",
+      "sha256": "d42c9991a75aaf9ae2a113029d256901594c2e1ece7b228f2f3c565d7eb91728"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/build-01.log",
+      "sha256": "2c956442364d877a268c08dcf65a093cbd0ea1c68558a58b214e75ead1af733a"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/build-01.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/build-01.log.target",
+      "sha256": "d9c1284d2d61b362421dbf9ab40a6d6776f1ec93f01f24e8a5f490fa34be270b"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/build-02.console.log",
+      "sha256": "da34f61b6c3ac6b77afe3745122b20e454d5b294ebee859ca84d61dd8845dd42"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/build-02.log",
+      "sha256": "da34f61b6c3ac6b77afe3745122b20e454d5b294ebee859ca84d61dd8845dd42"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/build-02.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/build-02.log.target",
+      "sha256": "d9c1284d2d61b362421dbf9ab40a6d6776f1ec93f01f24e8a5f490fa34be270b"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/build-03.console.log",
+      "sha256": "a14bd5a2be902899521d2f677853ad79a08c75ad669a6c056c6a32a8a95f3b4a"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/build-03.log",
+      "sha256": "a14bd5a2be902899521d2f677853ad79a08c75ad669a6c056c6a32a8a95f3b4a"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/build-03.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/build-03.log.target",
+      "sha256": "d9c1284d2d61b362421dbf9ab40a6d6776f1ec93f01f24e8a5f490fa34be270b"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/build-04.console.log",
+      "sha256": "f9b8af8ed45a25b4d9594abb47dae0bd50e134560a2723bfcacaee48a5160588"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/build-04.log",
+      "sha256": "f9b8af8ed45a25b4d9594abb47dae0bd50e134560a2723bfcacaee48a5160588"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/build-04.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/build-04.log.target",
+      "sha256": "d9c1284d2d61b362421dbf9ab40a6d6776f1ec93f01f24e8a5f490fa34be270b"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/cache-snapshot.json",
+      "sha256": "030dbd62a92bf5eeb27fd3133224c2ae1988c3ece5f479a07f33b8e8c360aac1"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/dependencies.json",
+      "sha256": "161b06718b855ee07b4103ff928294d4dac33ac671f075c8d048467d1e25e82a"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/diff-check-raw.log",
+      "sha256": "77eea1a6f4599ecbcc318439fc016305f47b41f537940248de9aeb1630826d06"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/reflection.md",
+      "sha256": "227a85545ae95ba3b5b03ffece129fc7aeee6557068b3af6345f7d23f1afd399"
+    },
+    {
+      "path": "META/hom-detector-response-2026-10-17/report.md",
+      "sha256": "d9e2c314de36eacf35605034f3854d61798ef8519be8582f71a0288932c60319"
+    }
+  ]
+}
