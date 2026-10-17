@@ -1,0 +1,193 @@
+/- @dashboard
+id: qd_attempted_trials_bridge
+label: Attempted-copy budgets and retained witness outcomes
+domain: quantum_info
+phase: 3
+difficulty: medium
+blocks:
+blockedBy: attempted_measurement_trials
+desc: Derives count events and fair versus selective-loss controls for lossy target measurements.
+relevance: Retained-sample success and sample availability are separate quantities.
+ref: Chen et al. (2019), supplementary tomography and detector discussion
+url: https://arxiv.org/html/1808.07388v2
+-/
+/- PLAIN
+Five attempts can produce fewer than five detections. A fixed example accepts
+only if at least three are retained and every retained result is yes.
+Equal losses reduce availability; selective losses can change acceptance sharply.
+confidence: 100
+breaks: These synthetic instruments do not calibrate the published tomography or target measurement.
+-/
+import PhysProof.Physics.Quantum.AttemptedMeasurementTrials
+import PhysProof.Validation.QuantumInfo.QDReadoutBridge
+
+/-!
+This derived model preserves the original 729-setting tomography, reconstruction
+and error records. A single-photon detector efficiency is not an efficiency
+calibration for the ideal six-photon target POVM. The represented-biseparable
+ceiling remains (5+sqrt(5))/8; the product-state p=1/2 control below does not
+replace that null by 1/2. No waiting-until-k-retained or adaptive protocol is
+identified with the fixed five-attempt event.
+-/
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+open scoped BigOperators
+noncomputable section
+namespace PhysProof.Validation.QDAttemptedTrialsBridge
+open AttemptedMeasurementTrials BinaryReadoutChannel RepeatedMeasurementWitness
+open FiniteEnsembleWitness QDBranchingBBridge QDBiseparableBridge QDDensityWitnessBridge
+open QDReadoutBridge QDRepeatedWitnessBridge BranchingStateCuts
+
+/-- This rule is fixed before sampling and excludes vacuous zero-retention passes. -/
+def acceptFive (D : ProbDistribution (Option Bool)) : ℝ :=
+  eventMass (attempts D 5) (fun s => 3 ≤ retainedCount s ∧ noRetainedFalse s)
+
+theorem acceptFive_counts (D : ProbDistribution (Option Bool)) :
+    acceptFive D = cleanMass D 5 3 + cleanMass D 5 4 + cleanMass D 5 5 := by
+  classical
+  unfold acceptFive cleanMass eventMass
+  rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro s _
+  have hb := retainedCount_le s
+  by_cases h : noRetainedFalse s
+  · by_cases h3 : retainedCount s = 3
+    · simp [h,h3]
+    · by_cases h4 : retainedCount s = 4
+      · simp [h,h4]
+      · by_cases h5 : retainedCount s = 5
+        · simp [h,h5]
+        · have hn : ¬ 3 ≤ retainedCount s := by omega
+          simp [h,h3,h4,h5,hn]
+  · simp [h]
+
+theorem acceptFive_formula (D : ProbDistribution (Option Bool)) :
+    acceptFive D = 10*(D (some true) : ℝ)^3*(D none : ℝ)^2 +
+      5*(D (some true) : ℝ)^4*(D none : ℝ) + (D (some true) : ℝ)^5 := by
+  rw [acceptFive_counts]
+  norm_num [cleanMass_eq, countWeight_binomial, Nat.choose]
+
+/-- Positive count mass is needed only when taking this conditional ratio. -/
+theorem conditional_count_law (ρ : MState (Fin 6 → Bool)) (r : Retention)
+    (hD : 0 < retention (targetPOVM targetB targetB_norm) ρ r)
+    (hD1 : retention (targetPOVM targetB targetB_norm) ρ r < 1)
+    (n k : ℕ) (hk : k ≤ n) :
+    cleanMass ((lossy (targetPOVM targetB targetB_norm) r).measure ρ) n k /
+      countMass ((lossy (targetPOVM targetB targetB_norm) r).measure ρ) n k =
+        (retained (targetPOVM targetB targetB_norm) ρ r hD true : ℝ)^k := by
+  rw [retained_factorization _ _ _ hD]
+  exact mul_div_cancel_left₀ _ (ne_of_gt (count_positive _ _ _ hD hD1 n k hk))
+
+def fairHalf : Retention where
+  yes := 1/2
+  no := 1/2
+  yes_nonneg := by norm_num
+  yes_le_one := by norm_num
+  no_nonneg := by norm_num
+  no_le_one := by norm_num
+
+def halfEnsemble : CutEnsemble 6 1 where
+  cut _ := mixedCuts 1
+  weight _ := 1
+  left _ := mixedLeft 1
+  right _ := mixedRight 1
+  nonneg _ := by norm_num
+  normalized := by simp
+  left_unit _ := (mixed_factors_normalized 1).1
+  right_unit _ := (mixed_factors_normalized 1).2
+
+def halfDensity := halfEnsemble.toDensity
+
+theorem half_represented : RepresentedBiseparable halfDensity :=
+  ⟨1, halfEnsemble, rfl⟩
+
+theorem half_acceptance : acceptance targetB targetB_norm halfDensity = 1/2 := by
+  rw [halfDensity, CutEnsemble.acceptance]
+  simp only [GHZFidelityWitness.ensembleFidelity, Fin.sum_univ_one,
+    halfEnsemble, one_mul]
+  change GHZFidelityWitness.pureFidelity targetB (mixedState 1) = 1/2
+  rw [mixedState_one, zero_product_fidelity]
+
+theorem fair_half_control :
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) =
+      51/1024 ∧ (51/1024 : ℝ) < 1/20 := by
+  have hp : yesProbability (targetPOVM targetB targetB_norm) halfDensity = 1/2 := half_acceptance
+  rw [acceptFive_formula, loss_yes, loss_discard, hp]
+  norm_num [fairHalf]
+
+theorem unfair_half_control :
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity) =
+      3206871/8000000 ∧ (2/5 : ℝ) < 3206871/8000000 := by
+  have hp : yesProbability (targetPOVM targetB targetB_norm) halfDensity = 1/2 := half_acceptance
+  rw [acceptFive_formula, loss_yes, loss_discard, hp]
+  norm_num [biasedRetention]
+
+theorem ideal_fair_power :
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+      (density targetB targetB_norm)) = 1/2 := by
+  rw [acceptFive_formula, loss_yes, loss_discard]
+  have hp : yesProbability (targetPOVM targetB targetB_norm)
+      (density targetB targetB_norm) = 1 := by
+    change acceptance targetB targetB_norm (density targetB targetB_norm) = 1
+    rw [acceptance_pure, ideal_target_above_cut_ceiling.1]
+  rw [hp]
+  norm_num [fairHalf]
+
+/-- The actual B null boundary does not have the half-state's small pass rate. -/
+theorem actual_boundary_fair_control :
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+      boundaryDensity) =
+      (10*cutCeiling^3+5*cutCeiling^4+cutCeiling^5)/32 ∧
+      (1/4 : ℝ) <
+        acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+          boundaryDensity) := by
+  have hp : yesProbability (targetPOVM targetB targetB_norm) boundaryDensity = cutCeiling :=
+    boundary_acceptance
+  have he : acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+      boundaryDensity) = (10*cutCeiling^3+5*cutCeiling^4+cutCeiling^5)/32 := by
+    rw [acceptFive_formula, loss_yes, loss_discard, hp]
+    simp only [fairHalf]
+    ring
+  refine ⟨he, ?_⟩
+  rw [he]
+  have h3 := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 9/10)
+    ceiling_gt_nine_tenths.le 3
+  have h4 := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 9/10)
+    ceiling_gt_nine_tenths.le 4
+  have h5 := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 9/10)
+    ceiling_gt_nine_tenths.le 5
+  norm_num at h3 h4 h5
+  linarith
+
+theorem half_all_raw_outcomes_positive (o : Option Bool) :
+    0 < ((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity o : ℝ) := by
+  have hp : yesProbability (targetPOVM targetB targetB_norm) halfDensity = 1/2 := half_acceptance
+  cases o with
+  | none => rw [loss_discard, hp]; norm_num [biasedRetention]
+  | some b => cases b
+              · rw [loss_no, hp]; norm_num [biasedRetention]
+              · rw [loss_yes, hp]; norm_num [biasedRetention]
+
+/-- Counts below the acceptance threshold cannot be relabelled as a pass. -/
+theorem zero_retention_rejects (ρ : MState (Fin 6 → Bool)) (r : Retention)
+    (hy : r.yes = 0) (hn : r.no = 0) :
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) r).measure ρ) = 0 ∧
+    countMass ((lossy (targetPOVM targetB targetB_norm) r).measure ρ) 5 0 = 1 := by
+  rw [acceptFive_formula, loss_yes, hy, no_detection, zero_retention _ _ _ hy hn]
+  norm_num
+
+#check conditional_count_law
+#check unfair_half_control
+assert_pure_kernel acceptFive_counts
+assert_pure_kernel acceptFive_formula
+assert_pure_kernel conditional_count_law
+assert_pure_kernel halfEnsemble
+assert_pure_kernel half_represented
+assert_pure_kernel half_acceptance
+assert_pure_kernel fair_half_control
+assert_pure_kernel unfair_half_control
+assert_pure_kernel ideal_fair_power
+assert_pure_kernel actual_boundary_fair_control
+assert_pure_kernel half_all_raw_outcomes_positive
+assert_pure_kernel zero_retention_rejects
+end PhysProof.Validation.QDAttemptedTrialsBridge
