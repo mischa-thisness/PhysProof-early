@@ -51,15 +51,44 @@ def main():
     assert len(bad['rejected_retrievals'])==1
     assert all('supp-15-pmc.json'!=r['receipt'].split('/')[-1] for r in bad['successful_retrievals'])
     table=read(ROOT/'table4-arithmetic.json')
-    assert table['n']==50 and table['models']['Astra']['realistic']==49
+    from check_table4 import compute_rows
+    public_rows=read(ROOT/'public-table4-rows.json')
+    assert public_rows['html_sha256']==read(ROOT/'evidence/paper-html.json')['sha256']
+    assert compute_rows(public_rows)==table, 'All ten public grade-column totals and discordances must match'
     if args.verify_cache:
-        from check_table4 import compute
+        from check_table4 import compute, extract_rows
         html=pathlib.Path(read(ROOT/'evidence/paper-html.json')['private_cache'])
+        assert extract_rows(html)==public_rows, 'Committed rows must match the cached public source table'
         assert compute(html)==table
+    addendum=read(ROOT/'gapfill-ledger.json')
+    assert hashlib.sha256((ROOT/'source-audit-ledger.json').read_bytes()).hexdigest()==addendum['baseline_ledger_sha256']
+    updates=addendum['updates']
+    assert len(updates)==10 and {r['source_id'] for r in updates}=={'12','16','60',*[f'E{n:02}' for n in range(1,8)]}
+    reviews={r['source_id']:r['review'] for r in rows}
+    for row in updates:
+        assert row['prior_review']==reviews[row['source_id']]
+        assert not row['independent_result_replication'] and row['scope'] and row['assessment']
+        reviews[row['source_id']]=row['review']
+        evidence=row.get('new_primary_evidence')
+        if evidence and evidence['raw_fulltext_sha256']:
+            assert read(ROOT/evidence['receipt'])['sha256']==evidence['raw_fulltext_sha256']
+    updated_counts=dict(collections.Counter(reviews.values()))
+    assert updated_counts==addendum['updated_review_counts']
+    assert updated_counts['scoped_primary_text']+updated_counts['primary_text_via_web']==64
+    assert updated_counts['partial_primary_preview']==1
+    assert {sid for sid,review in reviews.items() if review in ('metadata_only','metadata_and_abstract')}==set(addendum['remaining_body_gaps'])
+    nrendered=0
+    if args.verify_cache:
+        for page in read(ROOT/'evidence/gap-E03-visual-review.json')['rendered_pages']:
+            assert hashlib.sha256(pathlib.Path(page['private_path']).read_bytes()).hexdigest()==page['sha256']
+            nrendered+=1
     result={'status':'passed','source_count':70,'numbered':61,'appendix':9,
-            'review_counts':ledger['counts'],'retrieval_attempts_checked':nreceipts,
+            'baseline_review_counts':ledger['counts'],'updated_review_counts':updated_counts,
+            'scoped_primary_text_count':64,'partial_book_preview_count':1,'remaining_body_gaps':addendum['remaining_body_gaps'],
+            'rendered_page_hashes_checked':nrendered,'retrieval_attempts_checked':nreceipts,
             'raw_hashes_checked':nraw,'text_hashes_checked':ntext,
             'cache_checked':args.verify_cache,'table4_totals_match':True,
+            'table4_columns_recomputed':10,
             'scope':'Source evidence consistency and public arithmetic; no scientific result replication or hidden-key regrading.'}
     print(json.dumps(result,indent=2))
 

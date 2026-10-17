@@ -1,0 +1,99 @@
+{
+  "portable": {
+    "status": "passed",
+    "source_count": 70,
+    "numbered": 61,
+    "appendix": 9,
+    "baseline_review_counts": {
+      "scoped_primary_text": 57,
+      "metadata_and_abstract": 8,
+      "primary_text_via_web": 2,
+      "metadata_only": 2,
+      "public_landing_only": 1
+    },
+    "updated_review_counts": {
+      "scoped_primary_text": 60,
+      "metadata_and_abstract": 3,
+      "primary_text_via_web": 4,
+      "partial_primary_preview": 1,
+      "public_landing_only": 1,
+      "metadata_only": 1
+    },
+    "scoped_primary_text_count": 64,
+    "partial_book_preview_count": 1,
+    "remaining_body_gaps": [
+      "12",
+      "60",
+      "E05",
+      "E06"
+    ],
+    "rendered_page_hashes_checked": 0,
+    "retrieval_attempts_checked": 174,
+    "raw_hashes_checked": 0,
+    "text_hashes_checked": 0,
+    "cache_checked": false,
+    "table4_totals_match": true,
+    "table4_columns_recomputed": 10,
+    "scope": "Source evidence consistency and public arithmetic; no scientific result replication or hidden-key regrading."
+  },
+  "cache": {
+    "status": "passed",
+    "source_count": 70,
+    "numbered": 61,
+    "appendix": 9,
+    "baseline_review_counts": {
+      "scoped_primary_text": 57,
+      "metadata_and_abstract": 8,
+      "primary_text_via_web": 2,
+      "metadata_only": 2,
+      "public_landing_only": 1
+    },
+    "updated_review_counts": {
+      "scoped_primary_text": 60,
+      "metadata_and_abstract": 3,
+      "primary_text_via_web": 4,
+      "partial_primary_preview": 1,
+      "public_landing_only": 1,
+      "metadata_only": 1
+    },
+    "scoped_primary_text_count": 64,
+    "partial_book_preview_count": 1,
+    "remaining_body_gaps": [
+      "12",
+      "60",
+      "E05",
+      "E06"
+    ],
+    "rendered_page_hashes_checked": 4,
+    "retrieval_attempts_checked": 174,
+    "raw_hashes_checked": 170,
+    "text_hashes_checked": 147,
+    "cache_checked": true,
+    "table4_totals_match": true,
+    "table4_columns_recomputed": 10,
+    "scope": "Source evidence consistency and public arithmetic; no scientific result replication or hidden-key regrading."
+  },
+  "grade_column_mutation_test": {
+    "status": "passed",
+    "independently_flipped_columns_rejected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "mutation": "Flip the first public row grade in each of the ten columns separately; all must fail expected-total checks."
+  },
+  "verification_script_sha256": "1d28d362ff47210cedb5074b5df4a1f1798cc171ce77ddf85543b6ebdf6684ed",
+  "table_script_sha256": "406f2515d42e17dbb0caa3cd0682bb935a075587c140e1640586bc6b64c48ddf",
+  "failure_preserved": {
+    "critic_observed": "Extracted-text SHA mismatch on in-flight evidence/gap-12-umd.json",
+    "correction_record": "evidence/gap-12-umd.json:normalization_correction",
+    "raw_body_changed": false
+  }
+}
