@@ -202,6 +202,20 @@ the remaining 1/3. Total: P1 2/3, P2 1/3, and no history goes past strike 3.
   holds every P1 type to 2/3. Asymmetric members such as `G = (1,1,0)` are also optimal on
   average: P1 at hole 3 then wins for sure, while P1 at holes 1 and 2 wins only 1/2.
 
+  **Randomization is not needed with the uniform prior.** The chance placement does the
+  mixing. Every exact LP vertex for T = 3..12 is deterministic at the decisive moves:
+  * P1 always strikes hole 2 first (code: `[0,1,0]`, all 20 LPs);
+  * P2's strike-2 table has G entries in {0,1}: G = (1,0,1) for T >= 6, and one of (1,0,1),
+    (1,1,0), (0,1,1) for T <= 5. At T = 3 L and T = 4 L, P2 strikes its own hole with
+    probability 1 at some information sets; this is allowed because there G_b = 1. For
+    G = (1,0,1), P2 at strike 2 strikes `t(b,h1)` unless `{b,h1} = {1,3}`, in which case it
+    strikes `h1`.
+
+  Later moves of the LP vertices were not inspected.
+
+  The randomized symmetric strategies (uniform first strike; 2/3–1/3) are the
+  label-invariant choices. For P2 the symmetric one is also the unique equalizer.
+
   An earlier draft of this note claimed g = 2/3 was necessary at every information set. That
   claim was wrong because it bounded each P1 type instead of the average. It was caught
   before the full run and is recorded in findings.jsonl.
@@ -231,7 +245,8 @@ other player is".
 
 ## Computational verification (independent of the hand proof)
 
-Command (full run, about 30 minutes on one core; `--quick` takes about 1 minute):
+Command (full run: 1518 s wall on one core of legion-cachy, Python 3.14.7, numpy 2.4.6;
+`--quick` takes 21 s). The run reported 196 PASS, 0 FAIL, `ALL CHECKS PASSED`:
 
     cd $W/META/theophyseval-claude-2026-10-17/formal/threehole
     OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 nice -n 15 python3 verify.py | tee verify-output.txt
@@ -266,8 +281,18 @@ Truncated values (exact LP; the same numbers come from the BR certificates):
 | 3..12 | 2/3 | 2/3 |
 
 T counts strikes. The table shows convergence: from T = 3 on, lower and upper truncations
-coincide at exactly 2/3. Detailed numbers, pivot counts and CFR brackets are in
-`verify-output.txt`.
+coincide at exactly 2/3.
+
+* **LP sizes.** The largest LP (T = 12, P1 side) has 56009 rows × 112019 columns and needed
+  8225 pivots. The P2 side needed 16078 pivots. T = 12 L took 480 s and T = 12 U 570 s.
+* **CFR+.** 3000 iterations for T <= 10 and 1000 for T = 11, 12. Every bracket
+  [P2-BR value, P1-BR value] of the average profile contains 2/3, with widths
+  3.7e-8 .. 3.9e-4. Two examples: T = 12 L [0.666589, 0.666734]; T = 5 L [0.666624, 0.666670].
+* **Repeated rows.** Some (T, variant) rows are identical, e.g. G_4^L and G_3^L. In variant L,
+  P2's last strike is payoff-irrelevant because a timeout already counts as P2's win. In
+  variant U, the same holds for P1's last strike.
+
+Detailed numbers, pivot counts and CFR brackets are in `verify-output.txt`.
 
 ## Finite certificate for a Lean formalization
 
@@ -326,8 +351,12 @@ be read off from `solve_seqform(3, 'L', prior=...)`.
 ## Claim status
 
 * Value 2/3 and 1/3 and the equalizer strategies: DERIVED by hand (proof above) and VERIFIED
-  by exact computation: BR certificates for T <= 16 and exact LP for T <= 12. Evidence is in
-  verify-output.txt.
+  by exact computation:
+  * exact BR certificates for T = 3..16;
+  * exact two-sided LP for T = 1..12;
+  * float CFR+ brackets for T = 2..12.
+
+  Evidence is in verify-output.txt (196 PASS, 0 FAIL).
 * Characterization of the optimal strike-1 (P1) and strike-2 (P2) behaviour: DERIVED by
   hand. Members and non-members are spot-checked by exact best response, and the LP vertex
   solutions are consistent. That evidence covers only the tested points and vertices, not

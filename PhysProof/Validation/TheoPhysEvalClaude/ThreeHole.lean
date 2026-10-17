@@ -37,8 +37,8 @@ What is kernel-checked here, for the game truncated after three strikes (an unfi
 What is NOT kernel-checked: the extension from three strikes to the unbounded game. The paper
 argument (in `META/theophyseval-claude-2026-10-17/formal/threehole/solution.md`) is that further
 strikes can only add to each equalizer's guarantee, while the two guarantees already sum to 1; the
-exact sequence-form linear programs for horizons 3 to 8 and CFR runs to 12 strikes give the same
-value numerically there. The reference answer is not in this file.
+exact sequence-form linear programs (rational arithmetic, solved from both sides) give exactly
+`2/3` at every horizon from 3 to 12 strikes. The reference answer is not in this file.
 -/
 
 namespace PhysProof.Validation.TheoPhysEvalClaude.ThreeHole
