@@ -1,0 +1,118 @@
+/- @dashboard
+id: page_wootters_clock_povm_bridge
+label: Attained finite clock contrast and response ambiguity
+domain: validation
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: page_wootters_clock_povm
+desc: Proves attained contrast from phase moments with positive clock normalization.
+relevance: Reduced contrast is conditional on a response law and cannot uniquely locate noise.
+ref: Moreva et al., Time from quantum entanglement: an experimental illustration (2014)
+url: https://arxiv.org/html/1310.4691v1
+-/
+
+/- PLAIN
+A weaker pattern is not by itself a diagnosis of a bad clock. This model derives
+its highest and lowest readings from a finite clock response, then calculates
+their contrast. A concrete response gives contrast one half with every detector
+outcome populated. A different mixed input gives the same readings with a sharp
+clock, so independent preparation or clock calibration is needed to tell them apart.
+confidence: 83
+breaks: The historical error bars and two-time experimental calibration remain unresolved.
+-/
+
+import PhysProof.Physics.Quantum.PageWoottersClockPOVM
+import PhysProof.Validation.PageWoottersConditioningBridge
+
+/-! # Finite clock response and attained fringe contrast
+
+These are conditional model conclusions, not a fit or recalibration of historical
+measurements. The predecessor's unauthenticated 0.85 ± 0.10 and 0.95 ± 0.05,
+observer-label reversal, global-tomography distinction, and open GPPT two-time
+calibration remain unchanged. A finite random setting offset is a specified
+apparatus-response model, not a reconstruction of Moreva's experimental kernel.
+-/
+
+namespace PhysProof.PageWoottersClockPOVMBridge
+
+noncomputable section
+open Quantum.PageWoottersConditioning Quantum.PageWoottersClockPOVM
+open PageWoottersConditioningBridge
+set_option autoImplicit false
+variable {ι : Type*} [Fintype ι]
+
+/-- These two settings are actual extrema when the doubled sine moment vanishes
+and the doubled cosine moment is nonnegative. Without those premises, two fixed
+readings are not in general the full fringe visibility. -/
+theorem attained_extrema (R : Response ι) (hS : sineMoment R = 0)
+    (hC : 0 ≤ cosineMoment R) (θ : ℝ) :
+    conditional R 0 false 0 (stateDensity singlet singlet_normalized) ≤
+      conditional R θ false 0 (stateDensity singlet singlet_normalized) ∧
+    conditional R θ false 0 (stateDensity singlet singlet_normalized) ≤
+      conditional R (Real.pi/2) false 0 (stateDensity singlet singlet_normalized) := by
+  simp only [phase_moment_law, hS, zero_mul, add_zero]
+  have h₀ := Real.neg_one_le_cos (2*θ)
+  have h₁ := Real.cos_le_one (2*θ)
+  have hp : 2*(Real.pi/2)=Real.pi := by ring
+  simp only [mul_zero, Real.cos_zero, mul_one, hp, Real.cos_pi, mul_neg_one]
+  constructor <;> nlinarith [mul_nonneg hC (sub_nonneg.mpr h₁),
+    mul_nonneg hC (by linarith : 0 ≤ 1 + Real.cos (2*θ))]
+
+/-- Derived contrast, with its normalizer equal to one. -/
+theorem contrast_eq_moment (R : Response ι) (hS : sineMoment R = 0)
+    (hC : 0 ≤ cosineMoment R) :
+    readoutContrast (fun θ => conditional R θ false 0
+      (stateDensity singlet singlet_normalized)) = cosineMoment R := by
+  unfold readoutContrast
+  simp only [phase_moment_law, hS, zero_mul, add_zero]
+  have hp : 2*(Real.pi/2)=Real.pi := by ring
+  simp only [mul_zero, Real.cos_zero, mul_one, hp, Real.cos_pi, mul_neg_one]
+  have hd : (1-cosineMoment R * -1)/2 + (1-cosineMoment R)/2 = 1 := by ring
+  have hn : (1-cosineMoment R * -1)/2 - (1-cosineMoment R)/2 = cosineMoment R := by ring
+  simp only [mul_neg_one] at hd hn
+  rw [hd, hn, abs_of_nonneg hC, div_one]
+
+/-- A normalized, nonzero finite clock response has attained contrast one half. -/
+theorem sixthTurn_contrast :
+    readoutContrast (fun θ => conditional sixthTurn θ false 0
+      (stateDensity singlet singlet_normalized)) = 1/2 := by
+  rw [contrast_eq_moment sixthTurn sixthTurn_moments.2
+    (by rw [sixthTurn_moments.1]; norm_num), sixthTurn_moments.1]
+
+/-- Every conditioned setting retains probability one half; no zero-event
+normalizer is being used to manufacture the reduced contrast. -/
+theorem sixthTurn_positive_clock (θ : ℝ) (b : Bool) :
+    0 < clockProbability sixthTurn θ b (stateDensity singlet singlet_normalized) := by
+  rw [singlet_clock_probability]
+  norm_num
+
+/-- A populated response falsifies the claim that every finite clock retains
+unit singlet contrast; no historical measurement is attributed to this example. -/
+theorem finite_clock_need_not_have_unit_contrast :
+    readoutContrast (fun θ => conditional sixthTurn θ false 0
+      (stateDensity singlet singlet_normalized)) ≠ 1 := by
+  rw [sixthTurn_contrast]
+  norm_num
+
+/-- All four joint probabilities agree at every setting despite distinct states. -/
+theorem readout_does_not_identify_clock_noise :
+    noisyState ≠ stateDensity singlet singlet_normalized ∧
+    ∀ θ bj, ((jointPOVM sixthTurn θ).measure
+      (stateDensity singlet singlet_normalized) bj : ℝ) =
+      (jointPOVM sharp θ).measure noisyState bj :=
+  ⟨noisyState_ne_singlet, clock_state_noise_identical⟩
+
+#check sixthTurn_contrast
+#check readout_does_not_identify_clock_noise
+
+assert_pure_kernel attained_extrema
+assert_pure_kernel contrast_eq_moment
+assert_pure_kernel sixthTurn_contrast
+assert_pure_kernel sixthTurn_positive_clock
+assert_pure_kernel finite_clock_need_not_have_unit_contrast
+assert_pure_kernel readout_does_not_identify_clock_noise
+
+end
+
+end PhysProof.PageWoottersClockPOVMBridge
