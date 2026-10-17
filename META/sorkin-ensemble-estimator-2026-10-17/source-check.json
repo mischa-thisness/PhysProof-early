@@ -1,0 +1,114 @@
+{
+  "result": "PASS",
+  "base": "1009a061d85b7de9e0a2eba192d5f32652cf825c",
+  "source": {
+    "PhysProof/Physics/Quantum/SorkinEnsembleEstimator.lean": {
+      "sha256": "d0d66ca60b68da4444a690dc272f01841afb2818b32273b4c26738175482cf4d",
+      "build_snapshot_matches": true,
+      "plain_language_valid": true,
+      "pure_kernel_guards": [
+        "Ensemble.scaleMean_pos",
+        "Ensemble.residualMean_eq_scaled_ratios",
+        "Ensemble.ratioOfMeans_eq_mean_add_covariance",
+        "Ensemble.constant_scale",
+        "Ensemble.affine_ideal_null",
+        "Ensemble.calibrated_residual_bound",
+        "Ensemble.calibrated_ratio_bound",
+        "Ensemble.affine_ratioOfMeans",
+        "normalization_order_counterexample",
+        "averaging_order_counterexample",
+        "finite_sample_ratio_bias"
+      ],
+      "theorems_scanned": 13,
+      "conditional_findings": []
+    },
+    "PhysProof/Validation/QuantumInfo/SorkinEnsembleBridge.lean": {
+      "sha256": "f85f561dfc16c7c8664a80d4e76d8d0fe9acc259c875e76713b049dbe4a2a7e0",
+      "build_snapshot_matches": true,
+      "plain_language_valid": true,
+      "pure_kernel_guards": [
+        "sorkin_ensemble_null_in_recorded_intervals",
+        "sorkin_ensemble_calibrated_in_kauten_interval",
+        "sorkin_two_draw_control_outside_kauten_interval"
+      ],
+      "theorems_scanned": 3,
+      "conditional_findings": []
+    }
+  },
+  "preserved": {
+    "PhysProof/Physics/Quantum/SorkinDetectorResponse.lean": {
+      "sha256": "95d4c62fdadb7cf13d4da837b03881da9e01c62f00f1c6aeb6550c72bdaa5a72",
+      "byte_preserved": true
+    },
+    "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean": {
+      "sha256": "563c35dd225fdbbbb0d6ad795de16e0166ec37ad14719fcdba8aa6c5a14dcc31",
+      "byte_preserved": true
+    },
+    "PhysProof.lean": {
+      "sha256": "396c62d9fa10c9921194d888c2342cd922ec4dfdc888346f2d171bda24321c3f",
+      "byte_preserved": true
+    },
+    "lake-manifest.json": {
+      "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "byte_preserved": true
+    },
+    "lean-toolchain": {
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "byte_preserved": true
+    }
+  },
+  "dependencies": [
+    {
+      "name": "quantumInfo",
+      "expected": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "actual": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773"
+    },
+    {
+      "name": "mathlib",
+      "expected": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "actual": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7"
+    },
+    {
+      "name": "plausible",
+      "expected": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "actual": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3"
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "actual": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843"
+    },
+    {
+      "name": "importGraph",
+      "expected": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "actual": "86503d416c875fdcf3b6b6c54c22581e96c6bda7"
+    },
+    {
+      "name": "proofwidgets",
+      "expected": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "actual": "82d457fb3bdd9efadbae06608ff337d689efdddf"
+    },
+    {
+      "name": "aesop",
+      "expected": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "actual": "f74c7555aaa94eadd7b7bff9170f7983f92aac21"
+    },
+    {
+      "name": "Qq",
+      "expected": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "actual": "7aa86cb20b8458748dc24d55dab2d7ea01161057"
+    },
+    {
+      "name": "batteries",
+      "expected": "bf597c77bf9b8e66720d724928207f5911533113",
+      "actual": "bf597c77bf9b8e66720d724928207f5911533113"
+    },
+    {
+      "name": "Cli",
+      "expected": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "actual": "f7d0ca7c926cdde0562af20394dd25d028b839a5"
+    }
+  ],
+  "pure_kernel_guard_count": 14,
+  "cache_is_private_directory": true
+}
