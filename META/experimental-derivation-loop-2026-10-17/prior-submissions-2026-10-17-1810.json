@@ -1,0 +1,902 @@
+{
+  "observed_at_utc": "2026-10-17T18:25:05.357778+00:00",
+  "prior_submissions": [
+    {
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "branch": "codex/canonical-feedback",
+      "created_at": "2026-10-17T17:12:32.194233+00:00",
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "9863429f39d06cbda38616cf47bfc70dc1fa9573",
+          "head": "9760ebe64e0f6ee0b7a583dae898a21520b5b739",
+          "path": "META/canonical-feedback-2026-10-17/report.md",
+          "sha256": "9685d7179568c7855874866087be6eb46ed35733ff1f616ca0f8fbf2a2dde2c4"
+        },
+        {
+          "blob": "0f1b91afeb55b6a2535cb1b390fdf77affda3800",
+          "head": "9760ebe64e0f6ee0b7a583dae898a21520b5b739",
+          "path": "META/canonical-feedback-2026-10-17/validation.json",
+          "sha256": "2dd527c8c4e387c9231e9292600f3e348242e4d1ce9db75818e75172e244b9b4"
+        },
+        {
+          "blob": "54452fe632cdc93d155998898b1874cd203a7396",
+          "head": "9760ebe64e0f6ee0b7a583dae898a21520b5b739",
+          "path": "META/canonical-feedback-2026-10-17/preservation.json",
+          "sha256": "209e84956b909f530c768fdee8fdc498cb97fdbbf9ad87c9ecdabeff2e0436e9"
+        },
+        {
+          "blob": "1f76ebce4a67ef031b6d453de7b80edc96d69e64",
+          "head": "9760ebe64e0f6ee0b7a583dae898a21520b5b739",
+          "path": "META/canonical-feedback-2026-10-17/handoff.json",
+          "sha256": "b76e14d868c26a1e2a51b68ec89c378d56644f070c726c95f6cc963fdebb185d"
+        }
+      ],
+      "expires_at": 1792258952.1942568,
+      "head": "9760ebe64e0f6ee0b7a583dae898a21520b5b739",
+      "heartbeat_at": "2026-10-17T17:12:32.194251+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-17T17:23:43.743558+00:00",
+          "head": "9760ebe64e0f6ee0b7a583dae898a21520b5b739",
+          "owner": "Codex canonical feedback worker",
+          "worktree": "/home/mischa/.codex/worktrees/canonical-feedback/PhysProof"
+        }
+      ],
+      "owner": "Codex canonical feedback worker",
+      "scopes": [
+        "META/canonical-feedback-2026-10-17",
+        "PhysProof/Foundations/InformationThermodynamics/CanonicalFeedback.lean",
+        "PhysProof/Validation/InformationEngineTest.lean"
+      ],
+      "session_id": null,
+      "state": "submitted",
+      "task": "canonical-feedback-2026-10-17",
+      "tree": "26777ed80a87350233a66c8cc664ddbc954d099d",
+      "worktree": "/home/mischa/.codex/worktrees/canonical-feedback/PhysProof",
+      "stale": true
+    },
+    {
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "branch": "codex/fqhe-partition-noise",
+      "created_at": "2026-10-17T16:43:04.752172+00:00",
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "5312d187b870daa33cb029a64254afd1f89b3709",
+          "head": "75afc2f4b4f125f24a91e1e3decd0d0d66684e9d",
+          "path": "META/fqhe-partition-noise-2026-10-17/report.md",
+          "sha256": "03fe8b76cafc56e53bfc866859925c1e88397301ce8930ee06cd790862a733bd"
+        },
+        {
+          "blob": "fcd34e8088cfdbf4a0e5a9a103971fb2a3d9b01b",
+          "head": "75afc2f4b4f125f24a91e1e3decd0d0d66684e9d",
+          "path": "META/fqhe-partition-noise-2026-10-17/build-receipt.json",
+          "sha256": "020f71ad7812d4b20d8ab98343af270c304778a1da77dc18743afe899f79956b"
+        },
+        {
+          "blob": "2f0a1fc8e0e1832c438f5c31f688c295c3ef53a9",
+          "head": "75afc2f4b4f125f24a91e1e3decd0d0d66684e9d",
+          "path": "META/fqhe-partition-noise-2026-10-17/preservation.json",
+          "sha256": "d4b7459ee1fbc0dcde415ae2c36b260af232e32bd98aa352b017a86c501b80e3"
+        },
+        {
+          "blob": "904c59ba31e941a0de7a2ab13286eec260ffc636",
+          "head": "75afc2f4b4f125f24a91e1e3decd0d0d66684e9d",
+          "path": "META/fqhe-partition-noise-2026-10-17/review.json",
+          "sha256": "7569fd75e12237de6bb7946d8b8d4651d15323cd486a93edf4c8d2c68ec4a729"
+        },
+        {
+          "blob": "d363ab4b626b5200129e832c12496058df1f2b07",
+          "head": "75afc2f4b4f125f24a91e1e3decd0d0d66684e9d",
+          "path": "META/fqhe-partition-noise-2026-10-17/handoff.json",
+          "sha256": "4787beada2102954abe1d4209b8c249a3ed4dc72bdec44db39a26554ae8de538"
+        }
+      ],
+      "expires_at": 1792257184.7521858,
+      "head": "75afc2f4b4f125f24a91e1e3decd0d0d66684e9d",
+      "heartbeat_at": "2026-10-17T16:43:04.752183+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-17T16:54:28.228001+00:00",
+          "head": "75afc2f4b4f125f24a91e1e3decd0d0d66684e9d",
+          "owner": "codex-fqhe-partition-noise",
+          "worktree": "/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof"
+        }
+      ],
+      "owner": "codex-fqhe-partition-noise",
+      "scopes": [
+        "META/fqhe-partition-noise-2026-10-17",
+        "PhysProof/Physics/CondensedMatter/PartitionNoise.lean",
+        "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean"
+      ],
+      "session_id": null,
+      "state": "submitted",
+      "task": "fqhe-partition-noise-2026-10-17",
+      "tree": "b9eba72f47dc46e3f5a1cff572f7fd92a90b0b93",
+      "worktree": "/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof",
+      "stale": true
+    },
+    {
+      "base": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+      "branch": "codex/ghz-bipartition-map",
+      "created_at": "2026-10-17T17:42:26.698138+00:00",
+      "dependencies": [
+        "ghz-fidelity-witness-2026-10-17"
+      ],
+      "evidence": [
+        {
+          "blob": "bc217a8586dbb3bac2e42c6a5a98ef1fc22d80d2",
+          "head": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+          "path": "META/ghz-bipartition-map-2026-10-17/validation.json",
+          "sha256": "6471acb9922d77ab574b5cb8463ace8ffaadf9667a3dc622d2a10272814452e7"
+        },
+        {
+          "blob": "255a3cee6f7e56cd402e2413c0ae6339da33888e",
+          "head": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+          "path": "META/ghz-bipartition-map-2026-10-17/handoff.md",
+          "sha256": "a64e3a0599742f2b27c93513db59bad018b825883f7d04a7c36c6b79257a0145"
+        },
+        {
+          "blob": "310ec64646c92d1ee724dbabadd2051e4b921eb7",
+          "head": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+          "path": "META/ghz-bipartition-map-2026-10-17/review.md",
+          "sha256": "f485cb3e55e741258d770175b2d96e65f293223f925a4df3653f26ee2e7456d6"
+        },
+        {
+          "blob": "78e08a5c799285f3a58aea6b9fb6156c4a5b5c7f",
+          "head": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+          "path": "META/ghz-bipartition-map-2026-10-17/source-audit.md",
+          "sha256": "455301a64c91bb4cc027fe4193ea49ae2ac1156e26b709acb471d8be6a07163d"
+        },
+        {
+          "blob": "8035659009b7745f34e96664a7e96cdd643724d1",
+          "head": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+          "path": "META/ghz-bipartition-map-2026-10-17/source-before-full.json",
+          "sha256": "52969eec0e5905b7237c134cb186afd0a244de16adf9d090f1086f95a7ffe93a"
+        },
+        {
+          "blob": "62c39e58c2c27f98bb3c87d23af43f1a20771860",
+          "head": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+          "path": "META/ghz-bipartition-map-2026-10-17/log-archive-index.json",
+          "sha256": "d62a9eb4930b76771a1217d691a8114cee83134a4ff8489f3befcc67d556860c"
+        },
+        {
+          "blob": "570471ef4ea0d60e23aaa7b975fcd44e23cc7b69",
+          "head": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+          "path": "META/ghz-bipartition-map-2026-10-17/build-full-01.log.gz",
+          "sha256": "f6d2ff3750fc310151a4a8d66674682b2fcbc2a643ed03f1fba6da74eb55cd97"
+        },
+        {
+          "blob": "d9b894945f1f616bda3f5f2178b111399335f219",
+          "head": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+          "path": "META/ghz-bipartition-map-2026-10-17/conditional-form.json",
+          "sha256": "3e486919317910586a330052fc31e89b66a5b81043ee56d33c174017d4b5d4aa"
+        },
+        {
+          "blob": "ddd75dc7ea482706acf0ce4eacb4f1e38f612dc7",
+          "head": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+          "path": "META/ghz-bipartition-map-2026-10-17/axiom-discharge.json",
+          "sha256": "672592703ad45d7e532a0093159af6935ec49be3472c39d07be24da7b2a6deb2"
+        },
+        {
+          "blob": "6874faf27cdcc11b8d9515b18ae401d0091a8af0",
+          "head": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+          "path": "META/ghz-bipartition-map-2026-10-17/exfalso-vacuous.json",
+          "sha256": "bef0b64c1204fa127748a57866e60768a61c1a07e19185d568b359ffa8419afd"
+        },
+        {
+          "blob": "6997a32ffee89355e762f5e39773364b5ea5e3dc",
+          "head": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+          "path": "META/ghz-bipartition-map-2026-10-17/journal.md",
+          "sha256": "f6b8ff32c096e69774f19f745cb9f1b17b932b98e7f754b6ab64196d1ab5ea2f"
+        }
+      ],
+      "expires_at": 1792273346.6981544,
+      "head": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+      "heartbeat_at": "2026-10-17T17:42:26.698150+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-17T17:55:05.261908+00:00",
+          "head": "fb5104bd273bf8963cfdf2a7aeea486ae4fd73ea",
+          "owner": "Codex GHZ bipartition map worker",
+          "worktree": "/home/mischa/.codex/worktrees/ghz-bipartition-map/PhysProof"
+        }
+      ],
+      "owner": "Codex GHZ bipartition map worker",
+      "scopes": [
+        "META/ghz-bipartition-map-2026-10-17",
+        "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+        "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean"
+      ],
+      "session_id": null,
+      "state": "submitted",
+      "task": "ghz-bipartition-map-2026-10-17",
+      "tree": "bbec7f6166e236f8930314e3df5c4d790acef319",
+      "worktree": "/home/mischa/.codex/worktrees/ghz-bipartition-map/PhysProof",
+      "stale": false
+    },
+    {
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "branch": "codex/ghz-fidelity-witness",
+      "created_at": "2026-10-17T17:13:41.646350+00:00",
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "8e1c7c999c944ce9c913f321a483d2b370656a94",
+          "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+          "path": "META/ghz-fidelity-witness-2026-10-17/validation.json",
+          "sha256": "3937f4182ea0b0c18421524eac7827e9e4f3b7e1232dbd5f2cd288eb35fa379a"
+        },
+        {
+          "blob": "155bb3e8c133cd45d500c4ad49a2cb4e78ed9379",
+          "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+          "path": "META/ghz-fidelity-witness-2026-10-17/handoff.md",
+          "sha256": "b10d3acd8b5fa40565a334575aa5e5e72710fffe6258c1eb54254919522b6876"
+        },
+        {
+          "blob": "cdfb31625d548680439eb4ef977896bb16084b12",
+          "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+          "path": "META/ghz-fidelity-witness-2026-10-17/review.md",
+          "sha256": "cd97a61a2b08bbb3e712455ae04cf0b9181b8b3404cf0876ad2a8b5be0895fd6"
+        },
+        {
+          "blob": "a85954945dbdb1f0e1f43c98dbbef311a3c4b998",
+          "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+          "path": "META/ghz-fidelity-witness-2026-10-17/source-audit.md",
+          "sha256": "2f0a3c630e37ea48cfab64ce05247498df6987898c69f5762a23f3dbd6b5cd41"
+        },
+        {
+          "blob": "52b9a11bb564a247b2317d9b5afc1170c56354b0",
+          "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+          "path": "META/ghz-fidelity-witness-2026-10-17/preservation.json",
+          "sha256": "7e709660f85334028a5fae5a013ae88082228a406b1de186a57261332d19a124"
+        },
+        {
+          "blob": "1ca6cfb6abb9fa57ca2cbc2fdac56c0c24252d92",
+          "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+          "path": "META/ghz-fidelity-witness-2026-10-17/primary-source-hashes.json",
+          "sha256": "541545236f8f5dcf013448cd5cdb873e3d4bc5fa1ffcdd1ffaf03e1f472445bb"
+        },
+        {
+          "blob": "d09743a87f864d6ade7f9858e12d13d62624a0b6",
+          "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+          "path": "META/ghz-fidelity-witness-2026-10-17/log-archive-index.json",
+          "sha256": "bfe891f5e957c7af16e0d4233b75e24253a998741e5f539fe6841d4143aca522"
+        },
+        {
+          "blob": "24c7d6affcae34e56c534737b10b414e6dce2063",
+          "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+          "path": "META/ghz-fidelity-witness-2026-10-17/build-full-01.log.gz",
+          "sha256": "a9bb9e15f80966d381ecfd4dc4ba683ab40dffc01f909bac0906710f1f5a33ce"
+        },
+        {
+          "blob": "aa6567e0d66cf224a84378a6f43b54a2f27b9ca8",
+          "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+          "path": "META/ghz-fidelity-witness-2026-10-17/conditional-form.json",
+          "sha256": "ada7eebcd22e78e22e6c62224901a043aa552373aaf59e91777c3bbb3cc73c67"
+        },
+        {
+          "blob": "f03367b3d0b9a6fba6b8c1f5c1a4f93d904cd9dc",
+          "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+          "path": "META/ghz-fidelity-witness-2026-10-17/axiom-discharge.json",
+          "sha256": "d5f313d512d66f2bee05acdf40415bb82d829b97885dc981515106f16bc540fc"
+        },
+        {
+          "blob": "bf8bbb116da4305183379fcd7351af627a8c72ba",
+          "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+          "path": "META/ghz-fidelity-witness-2026-10-17/exfalso-vacuous.json",
+          "sha256": "a4000389bb45cc0987b76bd7762a81e9f3d241946b810ea66e85de5db7b5bb2d"
+        },
+        {
+          "blob": "b8522b2d2baddfc59b65402f163906eac9e2562a",
+          "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+          "path": "META/ghz-fidelity-witness-2026-10-17/journal.md",
+          "sha256": "f8b365efd1199e55224e4206c6698114e69f54049f2037d7e60b3673d6ac2a16"
+        }
+      ],
+      "expires_at": 1792271621.6463654,
+      "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+      "heartbeat_at": "2026-10-17T17:13:41.646362+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-17T17:31:12.334872+00:00",
+          "head": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+          "owner": "Codex GHZ fidelity witness worker",
+          "worktree": "/home/mischa/.codex/worktrees/ghz-fidelity-witness/PhysProof"
+        }
+      ],
+      "owner": "Codex GHZ fidelity witness worker",
+      "scopes": [
+        "META/ghz-fidelity-witness-2026-10-17",
+        "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+        "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean"
+      ],
+      "session_id": null,
+      "state": "submitted",
+      "task": "ghz-fidelity-witness-2026-10-17",
+      "tree": "f4d2eda757bbe4b03cc0d220ffce3228f0cc5418",
+      "worktree": "/home/mischa/.codex/worktrees/ghz-fidelity-witness/PhysProof",
+      "stale": false
+    },
+    {
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "branch": "codex/josephson-two-mode",
+      "created_at": "2026-10-17T17:43:46.735705+00:00",
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "ab8aa1ee538e78fcbad1055f9e2dc874516c0945",
+          "head": "9dd80f921c395412bedee5054053ef1baa2cd43b",
+          "path": "META/josephson-two-mode-2026-10-17/validation.json",
+          "sha256": "adb563b2fa0955f3d6b10460056835822295135460c63be28b20c2959f4c05b1"
+        },
+        {
+          "blob": "e295c05a74d7a50080e5006539a4b0544772f764",
+          "head": "9dd80f921c395412bedee5054053ef1baa2cd43b",
+          "path": "META/josephson-two-mode-2026-10-17/report.md",
+          "sha256": "f55d33dcd856842a5f3c01421e87f409ff0aef0889e43a807d6d40c2f907f6d8"
+        },
+        {
+          "blob": "8a09876aaa16b1845b4c6e92fb5ddd4af20ab30b",
+          "head": "9dd80f921c395412bedee5054053ef1baa2cd43b",
+          "path": "META/josephson-two-mode-2026-10-17/independent-review.json",
+          "sha256": "f3beb887b65d57c9cab6f6de3ccb8890001d1af9015378e9e61e4cae06c9add8"
+        },
+        {
+          "blob": "c2dbf5590b873d59a37ada0e364d4de482c0be48",
+          "head": "9dd80f921c395412bedee5054053ef1baa2cd43b",
+          "path": "META/josephson-two-mode-2026-10-17/preservation.json",
+          "sha256": "172625d67f39f3a3f0a5c70936ca542a1a0c467dff4f8698a0044bfeb2098841"
+        },
+        {
+          "blob": "bd6a8790d4a817556d7657a133037164899f0825",
+          "head": "9dd80f921c395412bedee5054053ef1baa2cd43b",
+          "path": "META/josephson-two-mode-2026-10-17/primary-sources.json",
+          "sha256": "2a80d1b7b5d4512318d8dae28452465b9bf1913326f3c009e5e52566d1a78596"
+        },
+        {
+          "blob": "fa80fe32b5a6e68d75b840622235973fb41bcff9",
+          "head": "9dd80f921c395412bedee5054053ef1baa2cd43b",
+          "path": "META/josephson-two-mode-2026-10-17/evidence-index.json",
+          "sha256": "de931420205170385dc0d2a2c6339bc68895c23637966c6058a29cbc3d6b1ba2"
+        }
+      ],
+      "expires_at": 1792273426.7357185,
+      "head": "9dd80f921c395412bedee5054053ef1baa2cd43b",
+      "heartbeat_at": "2026-10-17T17:43:46.735715+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-17T17:57:02.174886+00:00",
+          "head": "9dd80f921c395412bedee5054053ef1baa2cd43b",
+          "owner": "Codex Josephson two-mode worker",
+          "worktree": "/home/mischa/.codex/worktrees/josephson-two-mode/PhysProof"
+        }
+      ],
+      "owner": "Codex Josephson two-mode worker",
+      "scopes": [
+        "META/josephson-two-mode-2026-10-17",
+        "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
+        "PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean"
+      ],
+      "session_id": null,
+      "state": "submitted",
+      "task": "josephson-two-mode-2026-10-17",
+      "tree": "d74520c206399df09ee8ffcd0166d88a091ff126",
+      "worktree": "/home/mischa/.codex/worktrees/josephson-two-mode/PhysProof",
+      "stale": false
+    },
+    {
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "branch": "codex/metrology-sensitivity",
+      "created_at": "2026-10-17T17:44:45.392146+00:00",
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "bde36a9047a483d3b6e24ff46fb71927a0e5a313",
+          "head": "5aec9778ee47590ecaa2292ae9c04258097fce77",
+          "path": "META/metrology-sensitivity-2026-10-17/report.md",
+          "sha256": "499331b8c4cbd28969ade8bc8a5c2396c227f7aa920cf5a602dd8cade24732fe"
+        },
+        {
+          "blob": "5acbebbb99fdf62cdb2234933cdb16288f45b950",
+          "head": "5aec9778ee47590ecaa2292ae9c04258097fce77",
+          "path": "META/metrology-sensitivity-2026-10-17/validation.json",
+          "sha256": "69028de756d27d8477e3d2416e1ea75561c304e4a29cb34065903c89c7cefbab"
+        },
+        {
+          "blob": "9a29f1288096ac0c7fe2148858fb286ffc175228",
+          "head": "5aec9778ee47590ecaa2292ae9c04258097fce77",
+          "path": "META/metrology-sensitivity-2026-10-17/source-audit.md",
+          "sha256": "8afd66a1b268ce3809e84fe7728f2b718768e01358711ea4ba972b89456d07a7"
+        },
+        {
+          "blob": "00903b3a66037270d60c678be05223b82f15a501",
+          "head": "5aec9778ee47590ecaa2292ae9c04258097fce77",
+          "path": "META/metrology-sensitivity-2026-10-17/preservation.json",
+          "sha256": "0a27f182f444b3c995794b719da2a8a34b28a4386ae97dee857bb2b6ea52909b"
+        },
+        {
+          "blob": "5cee2db04a7caec227d3e19d8827fb9168063620",
+          "head": "5aec9778ee47590ecaa2292ae9c04258097fce77",
+          "path": "META/metrology-sensitivity-2026-10-17/independent-review.json",
+          "sha256": "00e7a2f871ee1e52de6eb0ee446a10b56374e7685e0a1232b48bf8afdabd3b19"
+        },
+        {
+          "blob": "50569a50310f33a4a4897bf3c0b9501ca2409637",
+          "head": "5aec9778ee47590ecaa2292ae9c04258097fce77",
+          "path": "META/metrology-sensitivity-2026-10-17/handoff.json",
+          "sha256": "5edd07434c472294e544067ed28488af932ce2e2e8241f252557d56862f7a172"
+        },
+        {
+          "blob": "3e636290baa549d0643abccf984994aecd993c55",
+          "head": "5aec9778ee47590ecaa2292ae9c04258097fce77",
+          "path": "META/metrology-sensitivity-2026-10-17/logs.tar.gz",
+          "sha256": "673004f81a8efc6664dc3102cf623688d9a92f63f8486a9acca4c525c1071ba3"
+        },
+        {
+          "blob": "e4a669e3f62c9a629c64efea9342cbab6fa32c34",
+          "head": "5aec9778ee47590ecaa2292ae9c04258097fce77",
+          "path": "META/metrology-sensitivity-2026-10-17/logs-manifest.json",
+          "sha256": "8ff882b9c17b617f2610d3cd40e6717000ce845127536722a5fa70c183bd91d7"
+        }
+      ],
+      "expires_at": 1792273485.3921618,
+      "head": "5aec9778ee47590ecaa2292ae9c04258097fce77",
+      "heartbeat_at": "2026-10-17T17:44:45.392158+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-17T17:55:02.542769+00:00",
+          "head": "5aec9778ee47590ecaa2292ae9c04258097fce77",
+          "owner": "Codex metrology sensitivity worker",
+          "worktree": "/home/mischa/.codex/worktrees/metrology-sensitivity/PhysProof"
+        }
+      ],
+      "owner": "Codex metrology sensitivity worker",
+      "scopes": [
+        "META/metrology-sensitivity-2026-10-17",
+        "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
+        "PhysProof/Validation/MetrologySensitivityBridge.lean"
+      ],
+      "session_id": null,
+      "state": "submitted",
+      "task": "metrology-sensitivity-2026-10-17",
+      "tree": "f7f4ffdf494e6065b90b01958344247339279c6a",
+      "worktree": "/home/mischa/.codex/worktrees/metrology-sensitivity/PhysProof",
+      "stale": false
+    },
+    {
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "branch": "codex/neutron-gravity-phase",
+      "created_at": "2026-10-17T16:42:40.938299+00:00",
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "62153e8ef81bf9143c1b4b43520d35daa6ffd48e",
+          "head": "498764ff6c19395f0a6e06cd11894c6f24f85f2e",
+          "path": "META/neutron-gravity-phase-2026-10-17/validation.json",
+          "sha256": "944665feeb6334e8aaa563411c446dd4463dcd8c0ba62304a38960cc42161d26"
+        },
+        {
+          "blob": "ae81bedc662c119bbf456cb6b0286bad1b63b7a0",
+          "head": "498764ff6c19395f0a6e06cd11894c6f24f85f2e",
+          "path": "META/neutron-gravity-phase-2026-10-17/handoff.md",
+          "sha256": "a2dd69e9d22060b68c5bf065ee357de61d5b51bfc5e40b37e04516232ac06021"
+        },
+        {
+          "blob": "152801128dca9c107c67a99cbdc4ee1a5e0d5c61",
+          "head": "498764ff6c19395f0a6e06cd11894c6f24f85f2e",
+          "path": "META/neutron-gravity-phase-2026-10-17/review.json",
+          "sha256": "ad8d7409aa3651bf518f04f3e36d0c4fb4f57936763468cc5d6102039d67ad2f"
+        },
+        {
+          "blob": "2e9f890f05dac57fd87b2b7b3b9c67f62c7d32ba",
+          "head": "498764ff6c19395f0a6e06cd11894c6f24f85f2e",
+          "path": "META/neutron-gravity-phase-2026-10-17/build-evidence.json",
+          "sha256": "fe7b2d7338eddb0f44aeb42353378cce8c051ecca5e95af80f9dda9856a0254b"
+        },
+        {
+          "blob": "b25859f2f42be19a1941ae49724cf83719a01a3f",
+          "head": "498764ff6c19395f0a6e06cd11894c6f24f85f2e",
+          "path": "META/neutron-gravity-phase-2026-10-17/build-05-full.log.gz",
+          "sha256": "b655440933ed9ccf6ada395060a66f473610922198b38c27f5d7b0c2995b40f1"
+        },
+        {
+          "blob": "3216f7f74494e93751b6e3e97d46db34acb60c7a",
+          "head": "498764ff6c19395f0a6e06cd11894c6f24f85f2e",
+          "path": "META/neutron-gravity-phase-2026-10-17/scoped-checks.json",
+          "sha256": "d18a036e169cdb46bfbe5e1891b5ac8a3a8f9eae88c66c3f7649b5c6ab6791f6"
+        }
+      ],
+      "expires_at": 1792269760.9383128,
+      "head": "498764ff6c19395f0a6e06cd11894c6f24f85f2e",
+      "heartbeat_at": "2026-10-17T16:42:40.938309+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-17T17:00:22.993448+00:00",
+          "head": "498764ff6c19395f0a6e06cd11894c6f24f85f2e",
+          "owner": "Codex neutron gravity phase worker",
+          "worktree": "/home/mischa/.codex/worktrees/neutron-gravity-phase/PhysProof"
+        }
+      ],
+      "owner": "Codex neutron gravity phase worker",
+      "scopes": [
+        "META/neutron-gravity-phase-2026-10-17",
+        "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
+        "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean"
+      ],
+      "session_id": null,
+      "state": "submitted",
+      "task": "neutron-gravity-phase-2026-10-17",
+      "tree": "f71f2c604e70194f0a2502eb12cb36308652c860",
+      "worktree": "/home/mischa/.codex/worktrees/neutron-gravity-phase/PhysProof",
+      "stale": false
+    },
+    {
+      "base": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+      "branch": "codex/photon-counting-background",
+      "created_at": "2026-10-17T17:12:46.149865+00:00",
+      "dependencies": [
+        "semiclassical-photon-counting-2026-10-17"
+      ],
+      "evidence": [
+        {
+          "blob": "b1bf2e7808b005a78d74f37c0dd5cb1ace5dfbf2",
+          "head": "e86f26c4e16bdbe01a19322452ab3c454b2a8f22",
+          "path": "META/photon-counting-background-2026-10-17/report.md",
+          "sha256": "c45ff00f8e3ed24e4fd1606f734bbf8dfe63a8bbe6542d0869e9cacfa45e256a"
+        },
+        {
+          "blob": "1f2a53844f4edc65c815cc1a75d64fe287992988",
+          "head": "e86f26c4e16bdbe01a19322452ab3c454b2a8f22",
+          "path": "META/photon-counting-background-2026-10-17/validation.json",
+          "sha256": "6227416feb2efc67737e3e0a70a611e211f13b6ec201d756d0e1774bb7bd4a84"
+        },
+        {
+          "blob": "2564b218f5d41081b15159dd9b9451092d91b2f5",
+          "head": "e86f26c4e16bdbe01a19322452ab3c454b2a8f22",
+          "path": "META/photon-counting-background-2026-10-17/preservation.json",
+          "sha256": "0f1263ed90ab37fb3ef70acecf5975d41d85d7f733da7cc0bceaad507f386da7"
+        },
+        {
+          "blob": "2520cfc3afcb11fbc22f9b4a341caf9a441a5b2a",
+          "head": "e86f26c4e16bdbe01a19322452ab3c454b2a8f22",
+          "path": "META/photon-counting-background-2026-10-17/review.json",
+          "sha256": "d4a7de0b73f62176be03b72932cf8edbd26bb92b4f4802629d4f49e23b964151"
+        },
+        {
+          "blob": "855e99726d0360c8d7cf0c94aed9ec86cbe04a86",
+          "head": "e86f26c4e16bdbe01a19322452ab3c454b2a8f22",
+          "path": "META/photon-counting-background-2026-10-17/primary-source.json",
+          "sha256": "f0cbf2cb6369799ca9b9adc407995a81bc1f7f78e8d2b196c636dc3d1905812f"
+        },
+        {
+          "blob": "0128ecb01619668ad13cbeb4ec2873b102707bc4",
+          "head": "e86f26c4e16bdbe01a19322452ab3c454b2a8f22",
+          "path": "META/photon-counting-background-2026-10-17/build-04-full.log.gz",
+          "sha256": "e9983ad4aaab936547c867a45779157f6c398a777c32c1182bed6dcb8c6f12fb"
+        },
+        {
+          "blob": "6f46003f55a0906a1a1f144d1e73fd586054a8dd",
+          "head": "e86f26c4e16bdbe01a19322452ab3c454b2a8f22",
+          "path": "META/photon-counting-background-2026-10-17/evidence-index.json",
+          "sha256": "8f72265ea7abe5f786d7deb079d25e4a7f03e521683ad27e5034ee8c5f78b368"
+        }
+      ],
+      "expires_at": 1792271566.149891,
+      "head": "e86f26c4e16bdbe01a19322452ab3c454b2a8f22",
+      "heartbeat_at": "2026-10-17T17:12:46.149885+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-17T17:23:05.187233+00:00",
+          "head": "e86f26c4e16bdbe01a19322452ab3c454b2a8f22",
+          "owner": "Codex photon background worker",
+          "worktree": "/home/mischa/.codex/worktrees/photon-counting-background/PhysProof"
+        }
+      ],
+      "owner": "Codex photon background worker",
+      "scopes": [
+        "META/photon-counting-background-2026-10-17",
+        "PhysProof/Physics/Quantum/PhotonCountingBackground.lean",
+        "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean"
+      ],
+      "session_id": null,
+      "state": "submitted",
+      "task": "photon-counting-background-2026-10-17",
+      "tree": "44427c0eedb2c653de1c3037430d390c53a86e92",
+      "worktree": "/home/mischa/.codex/worktrees/photon-counting-background/PhysProof",
+      "stale": false
+    },
+    {
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "branch": "codex/semiclassical-photon-counting",
+      "created_at": "2026-10-17T16:41:20.033397+00:00",
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "ff2a2d9ed7ec123d2ca9d535ec6c95015faaf78e",
+          "head": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+          "path": "META/semiclassical-photon-counting-2026-10-17/report.md",
+          "sha256": "7576f57670bd718d0c362cf8b4d6d1c58f2368bdbfe465006f15bdd68bbf25c0"
+        },
+        {
+          "blob": "0e6bf94096a9de3f7248f96fa0aa15dee87e116c",
+          "head": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+          "path": "META/semiclassical-photon-counting-2026-10-17/validation.json",
+          "sha256": "59e7db8a4ef984a38e9cbea26117da1664741d1acfd35c33cd020ab4b9405fe2"
+        },
+        {
+          "blob": "c18e33ef1c275d1308fb6206793154751a0750ba",
+          "head": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+          "path": "META/semiclassical-photon-counting-2026-10-17/preservation.json",
+          "sha256": "43365cbb3d7a81c42ce6c094566cbcb64b6cfdc82a141a21c08fd9945a54e19a"
+        },
+        {
+          "blob": "45f7030a3fc53ad0feed0fe7a2e397e1a0881903",
+          "head": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+          "path": "META/semiclassical-photon-counting-2026-10-17/source-review.json",
+          "sha256": "5818ae5c49a794d56b2bd0cd4b1623d4982551920c0f2b9d4bf39ff0e899dea0"
+        },
+        {
+          "blob": "e9d3dae0aceb4d0b02a972f125630634deff525a",
+          "head": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+          "path": "META/semiclassical-photon-counting-2026-10-17/build-05.log",
+          "sha256": "637efb9397e1478343d808ad2562d5214df89bf170571b780b0f861f2379ded6"
+        },
+        {
+          "blob": "a4e9f1179bc8a0425f040f403a570118af246863",
+          "head": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+          "path": "META/semiclassical-photon-counting-2026-10-17/full-build-followup.md",
+          "sha256": "c57580c5c60a6bb32d353c601d40a034adc7d755ffdddef2727f5f2e8f29542a"
+        },
+        {
+          "blob": "6cda618f27e7562d40abbcca491f6514ae707399",
+          "head": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+          "path": "META/semiclassical-photon-counting-2026-10-17/full-build-followup.json",
+          "sha256": "7ee8a1ad03c3c50fddedf6674da323d6ab7dbe63418c9a24e14fd9e922c2f664"
+        },
+        {
+          "blob": "d195e3d96d89473cfd1c301efe199ed80c6d1516",
+          "head": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+          "path": "META/semiclassical-photon-counting-2026-10-17/full-build-06.log.gz",
+          "sha256": "993a669e6fa3bd9bd1e833fce69666aa2fafb8c5568bf5c54d8d24957ef8d99c"
+        }
+      ],
+      "expires_at": 1792269680.033409,
+      "head": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+      "heartbeat_at": "2026-10-17T16:41:20.033406+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-17T16:53:27.931711+00:00",
+          "head": "59b4301982d097bb930e75f41a34ff37f5f03e60",
+          "owner": "Codex photon counting worker",
+          "worktree": "/home/mischa/.codex/worktrees/semiclassical-photon-counting/PhysProof"
+        },
+        {
+          "action": "submit",
+          "at": "2026-10-17T16:58:29.563900+00:00",
+          "head": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+          "owner": "Codex photon counting worker",
+          "worktree": "/home/mischa/.codex/worktrees/semiclassical-photon-counting/PhysProof"
+        }
+      ],
+      "owner": "Codex photon counting worker",
+      "scopes": [
+        "META/semiclassical-photon-counting-2026-10-17",
+        "PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean",
+        "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean"
+      ],
+      "session_id": null,
+      "state": "submitted",
+      "task": "semiclassical-photon-counting-2026-10-17",
+      "tree": "8a3308bc94304b3f46cc2015f8192f0b49d5b264",
+      "worktree": "/home/mischa/.codex/worktrees/semiclassical-photon-counting/PhysProof",
+      "stale": false
+    },
+    {
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "branch": "codex/sorkin-detector-response",
+      "created_at": "2026-10-17T16:43:02.595807+00:00",
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "9307046d997e58c4a08963ee78b0c4437d298eb3",
+          "head": "1009a061d85b7de9e0a2eba192d5f32652cf825c",
+          "path": "META/sorkin-detector-response-2026-10-17/report.md",
+          "sha256": "71767e0cd2adcb685712a6ac6a13ddb455a091e12082a3b08cefa6653cd8def8"
+        },
+        {
+          "blob": "dbdb17146b2bca62a5b306a6a5193de6ac62bca7",
+          "head": "1009a061d85b7de9e0a2eba192d5f32652cf825c",
+          "path": "META/sorkin-detector-response-2026-10-17/validation.json",
+          "sha256": "1b4bb8ff9ae72d39b4176a58f846716f1fc45292c492a8f9d41fb13435bb8975"
+        },
+        {
+          "blob": "4bdba79a0ce9d302eae294212d7daf67581e00e8",
+          "head": "1009a061d85b7de9e0a2eba192d5f32652cf825c",
+          "path": "META/sorkin-detector-response-2026-10-17/review.json",
+          "sha256": "ea07be66dda9dd794b6a2bba74ffe5b34effef5c12c8f614f074418bf43a8547"
+        },
+        {
+          "blob": "9312c03c4d4f79513ed50a6a3cd7ad039433ea0a",
+          "head": "1009a061d85b7de9e0a2eba192d5f32652cf825c",
+          "path": "META/sorkin-detector-response-2026-10-17/preservation.json",
+          "sha256": "a172322c14e613dabfed0e70ba5fdab8de69218d7c630c46bc514922136985a4"
+        },
+        {
+          "blob": "8aff387925c281f457014ceb0b58e45f7c77f1e6",
+          "head": "1009a061d85b7de9e0a2eba192d5f32652cf825c",
+          "path": "META/sorkin-detector-response-2026-10-17/reflection.md",
+          "sha256": "8a56685f4795dfbd54440ee855be62a5588efc70c75c9c3584ab0fd26b439675"
+        }
+      ],
+      "expires_at": 1792270379.9851692,
+      "head": "1009a061d85b7de9e0a2eba192d5f32652cf825c",
+      "heartbeat_at": "2026-10-17T16:52:59.985166+00:00",
+      "history": [
+        {
+          "action": "renew",
+          "at": "2026-10-17T16:52:59.985154+00:00",
+          "owner": "Codex Sorkin detector response worker",
+          "worktree": "/home/mischa/.codex/worktrees/sorkin-detector-response/PhysProof"
+        },
+        {
+          "action": "submit",
+          "at": "2026-10-17T16:58:15.471909+00:00",
+          "head": "1009a061d85b7de9e0a2eba192d5f32652cf825c",
+          "owner": "Codex Sorkin detector response worker",
+          "worktree": "/home/mischa/.codex/worktrees/sorkin-detector-response/PhysProof"
+        }
+      ],
+      "owner": "Codex Sorkin detector response worker",
+      "scopes": [
+        "META/sorkin-detector-response-2026-10-17",
+        "PhysProof/Physics/Quantum/SorkinDetectorResponse.lean",
+        "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean"
+      ],
+      "session_id": null,
+      "state": "submitted",
+      "task": "sorkin-detector-response-2026-10-17",
+      "tree": "ec87155365f305e967c85358df6be210940597b7",
+      "worktree": "/home/mischa/.codex/worktrees/sorkin-detector-response/PhysProof",
+      "stale": false
+    },
+    {
+      "base": "1009a061d85b7de9e0a2eba192d5f32652cf825c",
+      "branch": "codex/sorkin-ensemble-estimator",
+      "created_at": "2026-10-17T17:12:30.034302+00:00",
+      "dependencies": [
+        "sorkin-detector-response-2026-10-17"
+      ],
+      "evidence": [
+        {
+          "blob": "8a7ec13018afe9e90a8f42099bd463b2a154d01f",
+          "head": "25e179365b004e02aa838fea055f102403775f42",
+          "path": "META/sorkin-ensemble-estimator-2026-10-17/report.md",
+          "sha256": "3469898cdc848a1082c5262677e47d1cb7215cccc5622f25da92d24b6a684698"
+        },
+        {
+          "blob": "6d24056120b415f1d73bb741b14efaa66853e695",
+          "head": "25e179365b004e02aa838fea055f102403775f42",
+          "path": "META/sorkin-ensemble-estimator-2026-10-17/validation.json",
+          "sha256": "41ab144ea4bbaea2cae89ce740b353dcd43d854e325694897b7dfe6589cea948"
+        },
+        {
+          "blob": "2f14a86b4b3cd8056c1e12800b11c8f916fb3e1c",
+          "head": "25e179365b004e02aa838fea055f102403775f42",
+          "path": "META/sorkin-ensemble-estimator-2026-10-17/source-check.json",
+          "sha256": "e0b94bd3cb388608aae07e33bf640883cc0c71d45cd96cfcf5bc71ed65a58783"
+        },
+        {
+          "blob": "16e30db85461cfd67ac3a703eef3373afbb14729",
+          "head": "25e179365b004e02aa838fea055f102403775f42",
+          "path": "META/sorkin-ensemble-estimator-2026-10-17/review.json",
+          "sha256": "8cf90e4d903ba853ed9a1e27986ba3f02a46eb372a95be35a29e012259293702"
+        },
+        {
+          "blob": "df1f187be16fe75c3d171b26a963f2a463aaf143",
+          "head": "25e179365b004e02aa838fea055f102403775f42",
+          "path": "META/sorkin-ensemble-estimator-2026-10-17/build-logs.json",
+          "sha256": "2518de0d70e886d96cdf703b8a1a0b803ea99673a261a7ba7a3c6a26a52a5bcc"
+        }
+      ],
+      "expires_at": 1792271550.0343254,
+      "head": "25e179365b004e02aa838fea055f102403775f42",
+      "heartbeat_at": "2026-10-17T17:12:30.034320+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-17T17:24:43.031072+00:00",
+          "head": "25e179365b004e02aa838fea055f102403775f42",
+          "owner": "Codex Sorkin ensemble estimator worker",
+          "worktree": "/home/mischa/.codex/worktrees/sorkin-ensemble-estimator/PhysProof"
+        }
+      ],
+      "owner": "Codex Sorkin ensemble estimator worker",
+      "scopes": [
+        "META/sorkin-ensemble-estimator-2026-10-17",
+        "PhysProof/Physics/Quantum/SorkinEnsembleEstimator.lean",
+        "PhysProof/Validation/QuantumInfo/SorkinEnsembleBridge.lean"
+      ],
+      "session_id": null,
+      "state": "submitted",
+      "task": "sorkin-ensemble-estimator-2026-10-17",
+      "tree": "4d2c963f5178af068d9529e117c2b9dbc689d207",
+      "worktree": "/home/mischa/.codex/worktrees/sorkin-ensemble-estimator/PhysProof",
+      "stale": false
+    },
+    {
+      "base": "75afc2f4b4f125f24a91e1e3decd0d0d66684e9d",
+      "branch": "codex/thermal-partition-noise",
+      "created_at": "2026-10-17T17:43:02.410212+00:00",
+      "dependencies": [
+        "fqhe-partition-noise-2026-10-17"
+      ],
+      "evidence": [
+        {
+          "blob": "5dea8053e85deae1064dabc27d042b59590eb4b4",
+          "head": "159262fe373ed8a59b973a73ea4158d5febcf98d",
+          "path": "META/thermal-partition-noise-2026-10-17/report.md",
+          "sha256": "ed7d32cf0a4c94d87546f16d740666acba7d99384eecf4161c64ff6bfbff10c5"
+        },
+        {
+          "blob": "163bfc01dddd2c1c701b9d30857a00fe50b6c61f",
+          "head": "159262fe373ed8a59b973a73ea4158d5febcf98d",
+          "path": "META/thermal-partition-noise-2026-10-17/validation.json",
+          "sha256": "b0dbae4fb8a35b381150138d1f95880eaa3368539d6e4010231104ef84b41b9c"
+        },
+        {
+          "blob": "5643b8919afef0afe1319f4412846840a916bddd",
+          "head": "159262fe373ed8a59b973a73ea4158d5febcf98d",
+          "path": "META/thermal-partition-noise-2026-10-17/preservation.json",
+          "sha256": "3130713829f5c30c8de6fde7b56845da3ffd4845269ba7ba89680f5d6fd03981"
+        },
+        {
+          "blob": "c6fb9c6da62feb4a2b29d09781754abdbccf35d4",
+          "head": "159262fe373ed8a59b973a73ea4158d5febcf98d",
+          "path": "META/thermal-partition-noise-2026-10-17/handoff.json",
+          "sha256": "e7f58abf8d56d0c1e6a03f89fda2e2405dea48aa856cc70858503c7c04e478b4"
+        },
+        {
+          "blob": "5d62430e0ebfa9794ff710f834cee68a65e81166",
+          "head": "159262fe373ed8a59b973a73ea4158d5febcf98d",
+          "path": "META/thermal-partition-noise-2026-10-17/independent-review.json",
+          "sha256": "0858bfc1e3279045852eeb417354d48aec061ad7bdc07a2aaa73230be879a007"
+        }
+      ],
+      "expires_at": 1792260782.4102366,
+      "head": "159262fe373ed8a59b973a73ea4158d5febcf98d",
+      "heartbeat_at": "2026-10-17T17:43:02.410230+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-17T17:55:51.417454+00:00",
+          "head": "159262fe373ed8a59b973a73ea4158d5febcf98d",
+          "owner": "Codex thermal partition noise worker",
+          "worktree": "/home/mischa/.codex/worktrees/thermal-partition-noise/PhysProof"
+        }
+      ],
+      "owner": "Codex thermal partition noise worker",
+      "scopes": [
+        "META/thermal-partition-noise-2026-10-17",
+        "PhysProof/Physics/CondensedMatter/ThermalPartitionNoise.lean",
+        "PhysProof/Validation/CondensedMatter/ThermalPartitionBridge.lean"
+      ],
+      "session_id": null,
+      "state": "submitted",
+      "task": "thermal-partition-noise-2026-10-17",
+      "tree": "687b3e0da29ba56a909f7e4023c1f851c9f39b74",
+      "worktree": "/home/mischa/.codex/worktrees/thermal-partition-noise/PhysProof",
+      "stale": true
+    }
+  ]
+}
