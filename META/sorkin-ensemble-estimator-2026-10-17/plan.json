@@ -1,0 +1,18 @@
+{
+  "task": "sorkin-ensemble-estimator-2026-10-17",
+  "session_id": null,
+  "agent": "Codex ensemble estimator worker",
+  "base": "1009a061d85b7de9e0a2eba192d5f32652cf825c",
+  "dependency": "sorkin-detector-response-2026-10-17",
+  "reason": "Reuse reviewed eight-readout definitions and calibration theorem not yet landed onmain",
+  "steps": [
+    "Derive finite ratio-of-averages identities and independent deterministic calibration envelope",
+    "Check nonzero normalizers and explicit averaging/covariance/finite-sample controls",
+    "Add numerical bridge without editing original validation or source data",
+    "Independent review, targeted and full wrapper validation, signed fixed-SHA submission"
+  ],
+  "preserved_files": [
+    "PhysProof/Physics/Quantum/SorkinDetectorResponse.lean",
+    "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean"
+  ]
+}

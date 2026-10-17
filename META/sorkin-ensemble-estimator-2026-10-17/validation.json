@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "investigation": "sorkin-ensemble-estimator-2026-10-17",
+  "role": "worker",
+  "agent": "Codex Sorkin ensemble estimator worker",
+  "session_id": null,
+  "recorded_at": "2026-10-17T17:24:01.847837+00:00",
+  "base_commit": "1009a061d85b7de9e0a2eba192d5f32652cf825c",
+  "required_dependency": {
+    "task": "sorkin-detector-response-2026-10-17",
+    "head": "1009a061d85b7de9e0a2eba192d5f32652cf825c"
+  },
+  "branch": "codex/sorkin-ensemble-estimator",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/SorkinEnsembleEstimator.lean": "d0d66ca60b68da4444a690dc272f01841afb2818b32273b4c26738175482cf4d",
+    "PhysProof/Validation/QuantumInfo/SorkinEnsembleBridge.lean": "f85f561dfc16c7c8664a80d4e76d8d0fe9acc259c875e76713b049dbe4a2a7e0"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "environment": {
+    "PHYSPROOF_SESSION_ID": "unset",
+    "PHYSPROOF_AGENT": "Codex Sorkin ensemble estimator worker",
+    "PHYSPROOF_INVESTIGATION_ID": "sorkin-ensemble-estimator-2026-10-17",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1"
+  },
+  "result": "PASS",
+  "builds": [
+    {
+      "name": "build-04",
+      "argv": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge"
+      ],
+      "exit_code": 0,
+      "finished_at": "2026-10-17T17:18:32.743734+00:00"
+    },
+    {
+      "name": "build-full",
+      "argv": [
+        "bash",
+        "scripts/lake-build.sh"
+      ],
+      "exit_code": 0,
+      "finished_at": "2026-10-17T17:18:40.007470+00:00"
+    }
+  ],
+  "new_pure_kernel_guards": 14,
+  "preservation": "PASS byte for byte",
+  "dependencies": "All ten actual package heads match pinned manifest; private writable cache",
+  "scoped_conditional_form": "No findings in either new source",
+  "dashboard_metadata_lint": {
+    "exit_code": 0,
+    "valid_files": 501,
+    "errors": 0,
+    "preexisting_warnings": 26,
+    "owned_findings": 0
+  },
+  "independent_review": "review.json",
+  "integration_actions": [
+    "Land dependency first",
+    "Add root import for PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
+    "Run full build on exact integrated tree and regenerate canonical stores",
+    "Publish and read back only under integrator authority"
+  ],
+  "unestablished": [
+    "Apparatus calibration and detector correction",
+    "Published statistical confidence coverage",
+    "Fresh whole-environment kernel replay",
+    "Hosted CI",
+    "Integration",
+    "Publication and live webapp readback"
+  ],
+  "evidence_files": [
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/attempt-01.json",
+      "sha256": "539cd0bcb3c6d5273d5c53f45d4ddd48956371133f135d489494a74fbd3183a1"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/attempt-01.lean.txt",
+      "sha256": "fcc45c6f3a51f364ea1e862dbc54d2407a6e6fbac9a3fe2a264cd2eae48c95bf"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/attempt-02.json",
+      "sha256": "2824fee2513ce60c54725ee107d9ed3c93ae65e57fe3919527e4bcae6b66a234"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/attempt-02.lean.txt",
+      "sha256": "b0d7d85870292cbaa8cdccd9ac80aced7bf626c81917b987df8cd9e5a231ba5b"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/attempt-03-SorkinEnsembleBridge.lean.txt",
+      "sha256": "f2e46d2bb02bb8fe3d33357736c0e8130cf25ddb9a97341d8a3b2ad89d8e6d25"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/attempt-03-SorkinEnsembleEstimator.lean.txt",
+      "sha256": "d0d66ca60b68da4444a690dc272f01841afb2818b32273b4c26738175482cf4d"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/attempt-03.json",
+      "sha256": "aa5bc9f9416450f3f06b3f072e22cd2d2bfa1efa2337246824232c0abf4eb891"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/attempt-04-SorkinEnsembleBridge.lean.txt",
+      "sha256": "f85f561dfc16c7c8664a80d4e76d8d0fe9acc259c875e76713b049dbe4a2a7e0"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/attempt-04-SorkinEnsembleEstimator.lean.txt",
+      "sha256": "d0d66ca60b68da4444a690dc272f01841afb2818b32273b4c26738175482cf4d"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/attempt-04.json",
+      "sha256": "a930b6f07dfd1d2c5b22d6288142358ed01b6b8e7d214b27ac2b98f417e9ce74"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-01.log.exit",
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-01.log.gz",
+      "sha256": "c4e11037e69baff4c2c0673ea7c591f865813f4e2dcba6cc968eb7e5d648454d"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-01.log.target",
+      "sha256": "cc57c8352fbc6a6ef150919595a8871785249d424d68206d001c8cc2368c5a96"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-02.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-02.log.gz",
+      "sha256": "49387d067958bde114e15fd6b2e8cc8ff0c599a2fea244cf8d39fa0652efbed3"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-02.log.target",
+      "sha256": "cc57c8352fbc6a6ef150919595a8871785249d424d68206d001c8cc2368c5a96"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-03.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-03.log.gz",
+      "sha256": "d3b55adf1fa97db3a4c9390b0dcbaecb1de813fe0f0b2171f7f3f0e8632cb82d"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-03.log.target",
+      "sha256": "271de49cc3c2b191f7771c8ce4b1ba6d5913be572a24cb88e9c427ec686ed096"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-04.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-04.log.gz",
+      "sha256": "aaa17930a38fa8e45c508cc030650617af00d1d305f67a1b94de9fdec5cdd255"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-04.log.target",
+      "sha256": "271de49cc3c2b191f7771c8ce4b1ba6d5913be572a24cb88e9c427ec686ed096"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-final-excerpt.log",
+      "sha256": "a36514a81bd0155269d2469208f24e9a9a7b2043edcc13b66de8060591d84427"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-full.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-full.log.gz",
+      "sha256": "5d21844c05c5b6f51d315cd10389467cc4bcc30bfb0571dc78f7ffc69c31f137"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-full.log.target",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/build-logs.json",
+      "sha256": "2518de0d70e886d96cdf703b8a1a0b803ea99673a261a7ba7a3c6a26a52a5bcc"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/check-evidence.py",
+      "sha256": "037afd236a68d822fd2d1fe89ebc99a37ecd9c05a50831f50434ba7eab742435"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/diff-check.log",
+      "sha256": "04ad0a1f794c9e5fab08f369e8d2eef587ee83dfb8757c7d8a6fa5b6142c3a58"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/final-build-results.json",
+      "sha256": "6db99f10616e7412f1d8ec7740bfcad0a60e706692a1e7681ca8d61f88342d3b"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/plan.json",
+      "sha256": "95864d7a60bda69bf00cfc37bd64b2b50d4fc597e65f3f819c562d5ebe694478"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/reference-check-reuse.json",
+      "sha256": "7083c110558684dd52e3058a5c7900f8820519cedff7ac6102f3da8a8b1d1a36"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/reflection.md",
+      "sha256": "179a56daf8c3447e8ee61a9ba91098147e2d0564bf520557c0760ae685fb7df4"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/report.md",
+      "sha256": "3469898cdc848a1082c5262677e47d1cb7215cccc5622f25da92d24b6a684698"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/review.json",
+      "sha256": "8cf90e4d903ba853ed9a1e27986ba3f02a46eb372a95be35a29e012259293702"
+    },
+    {
+      "path": "META/sorkin-ensemble-estimator-2026-10-17/source-check.json",
+      "sha256": "e0b94bd3cb388608aae07e33bf640883cc0c71d45cd96cfcf5bc71ed65a58783"
+    }
+  ]
+}

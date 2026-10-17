@@ -1,0 +1,17 @@
+{
+  "reviewer": "Codex photon-background worker (/root/gemini_presence_check)",
+  "scope": "Independent read-only mathematical, scientific-domain and control review",
+  "result": "PASS",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/SorkinEnsembleEstimator.lean": "d0d66ca60b68da4444a690dc272f01841afb2818b32273b4c26738175482cf4d",
+    "PhysProof/Validation/QuantumInfo/SorkinEnsembleBridge.lean": "f85f561dfc16c7c8664a80d4e76d8d0fe9acc259c875e76713b049dbe4a2a7e0"
+  },
+  "findings": [],
+  "notes": [
+    "Normalized nonnegative weights; positive actual scales; covariance sign correct",
+    "Deterministic calibration propagation needs no independence or square-root sample-size claim",
+    "Common gain cancels; cycle-specific gain used only for cyclewise nulls",
+    "Recomputed mean1/24, ratio0, covariance-3/8, independent-two-draw bias1/48",
+    "Opposite-phase normalization control2versus0 and calibration caveats correct"
+  ]
+}
