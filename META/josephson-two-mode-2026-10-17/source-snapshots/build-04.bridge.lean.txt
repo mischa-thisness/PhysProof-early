@@ -1,0 +1,116 @@
+/- @dashboard
+id: josephson_dynamics_bridge
+label: Conditional two-mode voltage inference
+domain: condensed_matter
+phase: 10
+difficulty: medium
+blockedBy: josephson_two_mode
+blocks:
+desc: Derives voltage inference and a calibrated correction bound from actual two-mode phase derivatives.
+relevance: Separates energy-to-voltage calibration from the finite-population correction.
+ref: Josephson (1962); Smerzi et al. (1997), equations 2–3
+url: https://arxiv.org/abs/cond-mat/9706221
+integrity: 100
+findings: 0
+contagion: 0
+-/
+
+/- PLAIN
+Reading voltage from a phase rate requires a physical calibration between the
+energy bias and voltage. Even after that calibration, this finite two-mode model
+has a population-dependent correction. We derive the corrected inference and a
+bound on the error made by omitting it. No published voltage measurement is
+replaced or newly authenticated by these conditional results.
+confidence: 92
+breaks: The calibrated energy bias, carrier charge, and two-mode description
+must apply independently; a macroscopic voltage-clamped junction is separate.
+-/
+
+import PhysProof.Physics.CondensedMatter.JosephsonTwoMode
+
+/-!
+# Energy calibration and observable inference
+
+The independent calibration premise is `EL - ER = q * V`. `q` is a real
+nonzero carrier charge in a specified sign convention; choosing `q = 2e` for
+Cooper pairs is a separate physical identification. Positive ℏ and smooth local
+phase charts ensure a meaningful inverse relation. This module introduces no
+measurement values, source rows, confidence bands or experimental discharge.
+
+The exact correction and its bound follow from the complex ODE in
+`JosephsonTwoMode`. Setting the correction to zero is valid for equal
+populations, but the explicit unequal-population solution in that module refutes
+an unrestricted inference. This does not refute the macroscopic Josephson
+relation with an appropriately defined electrochemical potential difference.
+-/
+
+set_option autoImplicit false
+
+namespace PhysProof.Validation.JosephsonDynamicsBridge
+
+open Complex
+open PhysProof.CondensedMatter.JosephsonTwoMode
+
+/-- Voltage obtained by applying the bare phase-rate conversion. -/
+noncomputable def bareVoltage (h q : ℝ) (a b : ℝ → ℂ) (t : ℝ) : ℝ :=
+  h / q * deriv (fun s => (b s).arg - (a s).arg) t
+
+/-- Correction to the bare voltage, oriented to match the energy-bias calibration. -/
+noncomputable def voltageCorrection (q K : ℝ) (a b : ℂ) : ℝ :=
+  K / q * (coherence a b).re * (1 / population b - 1 / population a)
+
+#check bareVoltage
+#check voltageCorrection
+
+/-- ODE dynamics plus an independent energy calibration determine corrected voltage. -/
+theorem calibrated_voltage {h EL ER K q V t : ℝ} {a b : ℝ → ℂ}
+    (hh : 0 < h) (hq : q ≠ 0) (hab : CoupledAt h EL ER K a b t)
+    (ha : a t ∈ slitPlane) (hb : b t ∈ slitPlane) (hcal : EL - ER = q * V) :
+    V = bareVoltage h q a b t - voltageCorrection q K (a t) (b t) := by
+  unfold bareVoltage voltageCorrection
+  rw [(relative_phase_hasDerivAt hab ha hb).deriv, hcal]
+  field_simp
+  <;> ring
+
+/-- A separately bounded correction bounds the error of the bare inference. -/
+theorem bare_voltage_error_bound {h EL ER K q V t ε : ℝ} {a b : ℝ → ℂ}
+    (hh : 0 < h) (hq : q ≠ 0) (hab : CoupledAt h EL ER K a b t)
+    (ha : a t ∈ slitPlane) (hb : b t ∈ slitPlane) (hcal : EL - ER = q * V)
+    (herror : |voltageCorrection q K (a t) (b t)| ≤ ε) :
+    |bareVoltage h q a b t - V| ≤ ε := by
+  rw [calibrated_voltage hh hq hab ha hb hcal]
+  simpa only [sub_sub_cancel] using herror
+
+/-- Equal populations remove the correction locally; no global balance is inferred. -/
+theorem balanced_voltage {h EL ER K q V t : ℝ} {a b : ℝ → ℂ}
+    (hh : 0 < h) (hq : q ≠ 0) (hab : CoupledAt h EL ER K a b t)
+    (ha : a t ∈ slitPlane) (hb : b t ∈ slitPlane) (hcal : EL - ER = q * V)
+    (heq : population (a t) = population (b t)) :
+    V = bareVoltage h q a b t := by
+  simpa [voltageCorrection, heq] using calibrated_voltage hh hq hab ha hb hcal
+
+/-- The calibration holds with V=0, but omitting the finite-mode correction gives -3/2. -/
+theorem populated_bare_voltage_counterexample :
+    CoupledAt 1 0 0 1 (resonant 1 2) (resonant 2 1) 0 ∧
+    (0 : ℝ) - 0 = 1 * 0 ∧
+    bareVoltage 1 1 (resonant 1 2) (resonant 2 1) 0 = -3 / 2 ∧
+    voltageCorrection 1 1 (resonant 1 2 0) (resonant 2 1 0) = -3 / 2 := by
+  refine ⟨resonant_solution _ _ _, by norm_num, ?_, ?_⟩
+  · simp only [bareVoltage, div_self (one_ne_zero), one_mul,
+      imbalance_counterexample.2.2.2.deriv]
+  · norm_num [voltageCorrection, coherence, population, normSq_apply]
+
+example : bareVoltage 1 1 (resonant 1 2) (resonant 2 1) 0 ≠ 0 := by
+  rw [populated_bare_voltage_counterexample.2.2.1]
+  norm_num
+
+#check calibrated_voltage
+#check bare_voltage_error_bound
+#check populated_bare_voltage_counterexample
+
+end PhysProof.Validation.JosephsonDynamicsBridge
+
+assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.calibrated_voltage
+assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.bare_voltage_error_bound
+assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.balanced_voltage
+assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.populated_bare_voltage_counterexample

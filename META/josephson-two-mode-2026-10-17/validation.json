@@ -1,0 +1,41 @@
+{
+  "task": "josephson-two-mode-2026-10-17",
+  "recorded_utc": "2026-10-17T17:55:55.875013+00:00",
+  "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "branch": "codex/josephson-two-mode",
+  "session_id": null,
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean": "ee0e2aadf2693349d0b9413a1e3a8f81d1683cccee65b311427dd07af60dd881",
+    "PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean": "f6fefe7fb44ac2d5b4321aad8b9d65e60f23c47f84792d41ce2b2f0e882d89a6"
+  },
+  "scope": [
+    "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
+    "PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean",
+    "META/josephson-two-mode-2026-10-17"
+  ],
+  "targeted": {
+    "log": "META/josephson-two-mode-2026-10-17/build-05.log.gz",
+    "uncompressed_sha256": "70dae15423a8765a9d757b6c8549d81ac0a131441fc93ce17b1dcd85dab1f328",
+    "exit": 0,
+    "target": "PhysProof.Validation.CondensedMatter.JosephsonDynamicsBridge",
+    "jobs": 3295,
+    "source_receipt": "META/josephson-two-mode-2026-10-17/build-05.source.sha256",
+    "new_source_warnings": 0
+  },
+  "full": {
+    "log": "META/josephson-two-mode-2026-10-17/build-06-full.log.gz",
+    "uncompressed_sha256": "3a29ee9c8857427eab944a48a7697e3351e08bbcf93b00c145f2a49f6766f7a4",
+    "exit": 0,
+    "target": "PhysProof PhysProof.Validation.CondensedMatter.JosephsonDynamicsBridge",
+    "jobs": 9081,
+    "source_receipt": "META/josephson-two-mode-2026-10-17/build-06-full.source.sha256",
+    "new_source_warnings": 0
+  },
+  "pure_kernel_guards": 18,
+  "independent_review": "independent-review.json",
+  "preservation": "preservation.json",
+  "sources": "primary-sources.json",
+  "source_scope": "conditional closed linear two-mode model; no microscopic BCS, real-junction calibration or old data authentication",
+  "integrator_action": "Review fixed submitted SHA; add new bridge import to root if accepted; verify integrated build and publication separately.",
+  "old_files_unchanged": true
+}
