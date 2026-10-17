@@ -7,7 +7,7 @@ blocks: refl_pos
 blockedBy:
 desc: Probability measures on infinite-dimensional spaces; basis for path integrals
 relevance: The Euclidean path integral for Yang-Mills is formally a Gaussian measure perturbed by the interaction. Constructive QFT builds the Yang-Mills measure as a limit of Gaussians on finite-dimensional approximations.
-diffRationale: 2 sorrys (charFunction, cameron_martin). Degenne's Brownian motion project has formalized Gaussian measures on Banach/Hilbert spaces in Lean4 but this is not yet in Mathlib.
+diffRationale: Gaussian measures on infinite-dimensional Hilbert spaces are not in Mathlib (Degenne's Brownian motion project has formalized pieces upstream). The Cameron-Martin density identity is proved in-house from the structure's mgf and charFunction fields by complex-MGF continuation and Measure.ext_of_charFun.
 ref: Glimm & Jaffe, Ch. 3
 url: https://en.wikipedia.org/wiki/Gaussian_measure
 links:
@@ -58,9 +58,9 @@ continuity -- essential for understanding symmetries of the path integral.
 -/
 
 /- PLAIN
-Picture a dartboard where darts cluster near the bullseye in concentric bell-curve rings — this file builds that same haze, but over a space whose 'points' are entire shapes (functions) instead of single spots, and shows that nudging the whole haze sideways by an **allowed** amount still describes the **same** kind of cloud, just reweighted. The proven core is the exact reweighting recipe and the fact that it conserves total probability (the haze always sums to 100%); the sideways nudge itself rests on one Cameron–Martin identity still carried as an upstream axiom.
+Picture a dartboard where darts cluster near the bullseye in concentric bell-curve rings — this file builds that same haze, but over a space whose 'points' are entire shapes (functions) instead of single spots, and shows that nudging the whole haze sideways by an **allowed** amount still describes the **same** kind of cloud, just reweighted. The proven core is the exact reweighting recipe, the fact that it conserves total probability (the haze always sums to 100%), and the sideways nudge itself: the nudged cloud and the reweighted cloud have the same Fourier fingerprint, and on a separable space a fingerprint pins the cloud down.
 confidence: 80
-breaks: A flat dartboard hides that the haze lives over an infinite-dimensional function space, where only special Cameron–Martin shifts keep the two clouds comparable (Feldman–Hájek) and the reweighting identity itself is still an axiom.
+breaks: A flat dartboard hides that the haze lives over an infinite-dimensional function space, where only special Cameron–Martin shifts keep the two clouds comparable (Feldman–Hájek) and the fingerprint argument needs the space to be separable.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="22" cy="40" r="16" stroke="var(--green)" stroke-width="1.1"/>
   <circle cx="22" cy="40" r="11" stroke="var(--green)"/>
@@ -87,6 +87,9 @@ import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Probability.Distributions.Gaussian.Multivariate
+import Mathlib.Probability.Distributions.Gaussian.Real
+import Mathlib.Probability.Moments.ComplexMGF
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
@@ -139,7 +142,7 @@ PAPER: [Bogachev, Gaussian Measures, Thm 2.6.1](https://bookstore.ams.org/surv-6
 -/
 
 /- NARRATIVE
-This file formalizes Gaussian measures on real Hilbert spaces and the Cameron-Martin theorem, the mathematical bedrock for making sense of the path integrals of quantum field theory, where the free-field Euclidean measure is a Gaussian with covariance C = (-Delta + m^2)^{-1}. Following Bogachev's Gaussian Measures (AMS 1998) and the original Cameron-Martin paper (1944), the structure GaussianMeasure bundles a mean, a positive self-adjoint covariance operator, an underlying probability measure, a concrete characteristic-function field charFunction (the predicate GaussianCharFunctionHolds, asserting Mathlib's charFun equals exp(i⟪ξ,m⟫ - ⟪ξ,Cξ⟫/2)), and an mgf identity. That predicate is genuinely discharged in two regimes: dirac_zero_covariance for the degenerate Dirac case and, notably, GaussianCharFunctionHolds.placeholder_unconditional, which on finite-dimensional H constructs an honest witness by pulling Mathlib's multivariateGaussian back along an orthonormal basis (covarianceMatrix, its isHermitian/posSemidef lemmas, gaussianMeasureOnH, charFun_multivariateGaussian). The Cameron-Martin space (Set.range covariance) is proved a subspace; cameronMartinDensity is proved measurable and proved to integrate to 1 via the MGF. Physically this density governs how external source insertions translate the field measure. Formalization status: the file has zero sorry proof-terms; every theorem carries a real proof. The single open ingredient — the measure-level identity μ(·+Ck) = μ.withDensity(ρ_k) — is isolated as one named private axiom, cameron_martin_withDensity_axiom, which cameron_martin_withDensity and the corollary cameron_martin invoke; its docstring documents the Mathlib gap and citations. Since session 919 all three are stated for separable H only (SecondCountableTopology H): a non-separable countermodel showed that the unrestricted statement forbids real-valued-measurable cardinals, so ZFC does not prove it if measurable cardinals are consistent, and it could never have been retired by a proof.
+This file formalizes Gaussian measures on real Hilbert spaces and the Cameron-Martin theorem, the mathematical bedrock for making sense of the path integrals of quantum field theory, where the free-field Euclidean measure is a Gaussian with covariance C = (-Delta + m^2)^{-1}. Following Bogachev's Gaussian Measures (AMS 1998) and the original Cameron-Martin paper (1944), the structure GaussianMeasure bundles a mean, a positive self-adjoint covariance operator, an underlying probability measure, a concrete characteristic-function field charFunction (the predicate GaussianCharFunctionHolds, asserting Mathlib's charFun equals exp(i⟪ξ,m⟫ - ⟪ξ,Cξ⟫/2)), and an mgf identity. That predicate is genuinely discharged in two regimes: dirac_zero_covariance for the degenerate Dirac case and, notably, GaussianCharFunctionHolds.placeholder_unconditional, which on finite-dimensional H constructs an honest witness by pulling Mathlib's multivariateGaussian back along an orthonormal basis (covarianceMatrix, its isHermitian/posSemidef lemmas, gaussianMeasureOnH, charFun_multivariateGaussian). The Cameron-Martin space (Set.range covariance) is proved a subspace; cameronMartinDensity is proved measurable and proved to integrate to 1 via the MGF. Physically this density governs how external source insertions translate the field measure. Formalization status: the file has zero sorry proof-terms and no local axiom; every theorem carries a real proof. The measure-level identity μ(·+Ck) = μ.withDensity(ρ_k), carried from session 239 to 2026-10-16 as the private axiom cameron_martin_withDensity_axiom, is now a private theorem of the same name and statement: the mgf field gives the real moment generating function of the linear functional ⟪ξ,·⟫ under the reweighted measure (mgf_inner_withDensity, integrableExpSet_inner_withDensity), Mathlib's eqOn_complexMGF_of_mgf' continues it to the complex plane where it is the Gaussian complexMGF_id_gaussianReal, evaluation at i gives the characteristic function of the reweighted measure (charFun_withDensity), the charFunction field plus charFun_map_add_const give the same characteristic function for the translate (charFun_map_translate), and Measure.ext_of_charFun identifies the two measures; cameron_martin_withDensity and the corollary cameron_martin are pure-kernel. Since session 919 all three are stated for separable H only (SecondCountableTopology H): a non-separable countermodel showed that the unrestricted statement forbids real-valued-measurable cardinals, so ZFC does not prove it if measurable cardinals are consistent; separability is genuinely consumed by Measure.ext_of_charFun in the proof.
 -/
 
 noncomputable section
@@ -771,46 +774,181 @@ theorem cameronMartinDensity_integral_one {H : Type*} [NormedAddCommGroup H]
   rw [hcancel, Real.exp_zero, ENNReal.ofReal_one]
   -- REFERENCE: Bogachev, Gaussian Measures, Thm 2.4.1
 
-/-- **Mathlib debt axiom (session 239):** Cameron-Martin density identity for
-    Gaussian measures on a Hilbert space.
+section CameronMartinCharFun
 
-    **Mathematical content.** For a Gaussian measure `μ` on `H` with
-    covariance operator `C` and any `k ∈ H`, the measure translated by
-    `C k` coincides with `μ` reweighted by the Cameron-Martin density:
+open ProbabilityTheory Complex
+open scoped InnerProductSpace ENNReal NNReal
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+  [MeasurableSpace H]
+
+/-- The real value of the Cameron-Martin density: `ENNReal.toReal ∘ ENNReal.ofReal`
+    is the identity on the (positive) exponential, so the density read back as a
+    real number is exactly `exp(⟨k, x⟩ − ⟨k, m⟩ − ½⟨k, Ck⟩)`. -/
+theorem cameronMartinDensity_toReal (μ : GaussianMeasure H) (k x : H) :
+    (cameronMartinDensity μ k x).toReal =
+      Real.exp (⟪k, x⟫_ℝ - ⟪k, μ.mean⟫_ℝ - (1 / 2) * ⟪k, μ.covariance k⟫_ℝ) := by
+  simp [cameronMartinDensity, ENNReal.toReal_ofReal (Real.exp_nonneg _)]
+
+/-- The Cameron-Martin density is finite at every point (it is `ENNReal.ofReal` of a
+    real number), which is what the `withDensity` integral and integrability lemmas
+    need as an almost-everywhere hypothesis. -/
+theorem cameronMartinDensity_lt_top (μ : GaussianMeasure H) (k x : H) :
+    cameronMartinDensity μ k x < ∞ :=
+  ENNReal.ofReal_lt_top
+
+/-- **Exponential tilting.** Multiplying the Cameron-Martin density by the moment
+    generating integrand `exp(t⟨ξ, x⟩)` gives a constant times the moment generating
+    integrand of `μ` at the shifted direction `k + tξ`:
+    `ρ_k(x) · exp(t⟨ξ, x⟩) = exp(−⟨k, m⟩ − ½⟨k, Ck⟩) · exp(⟨k + tξ, x⟩)`.
+    This is the pointwise identity that lets the `mgf` field of the structure
+    compute every real moment of `⟨ξ, ·⟩` under the reweighted measure. -/
+theorem cameronMartinDensity_toReal_mul_exp (μ : GaussianMeasure H) (k ξ : H) (t : ℝ)
+    (x : H) :
+    (cameronMartinDensity μ k x).toReal • Real.exp (t * ⟪ξ, x⟫_ℝ) =
+      Real.exp (-⟪k, μ.mean⟫_ℝ - (1 / 2) * ⟪k, μ.covariance k⟫_ℝ) *
+        Real.exp (⟪k + t • ξ, x⟫_ℝ) := by
+  rw [cameronMartinDensity_toReal, smul_eq_mul, ← Real.exp_add, ← Real.exp_add,
+    inner_add_left, real_inner_smul_left]
+  congr 1
+  ring
+
+/-- The reweighted measure `μ.withDensity ρ_k` is a probability measure: its total
+    mass is `∫⁻ ρ_k dμ = 1` by `cameronMartinDensity_integral_one`. -/
+theorem isProbabilityMeasure_withDensity_cameronMartinDensity [BorelSpace H]
+    (μ : GaussianMeasure H) (k : H) :
+    IsProbabilityMeasure (μ.measure.withDensity (cameronMartinDensity μ k)) :=
+  ⟨by rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
+    cameronMartinDensity_integral_one]⟩
+
+/-- **Moment generating function of a linear functional under the reweighted
+    measure.** For the Gaussian `μ` with mean `m` and covariance `C`, the real random
+    variable `x ↦ ⟨ξ, x⟩` on `μ.withDensity ρ_k` has moment generating function
+    `t ↦ exp(t⟨ξ, m + Ck⟩ + ½ t²⟨ξ, Cξ⟩)` — the moment generating function of a real
+    Gaussian with mean `⟨ξ, m + Ck⟩` and variance `⟨ξ, Cξ⟫`. It is computed from the
+    structure's `mgf` field at the tilted direction `k + tξ` via
+    `cameronMartinDensity_toReal_mul_exp`, using the symmetry of `C` to identify
+    `⟨k, Cξ⟩` with `⟨ξ, Ck⟩`. Physically: an external source `k` shifts the mean of
+    every one-point function by `Ck` and leaves the fluctuations unchanged. -/
+theorem GaussianMeasure.mgf_inner_withDensity [BorelSpace H] [SecondCountableTopology H]
+    (μ : GaussianMeasure H) (k ξ : H) (t : ℝ) :
+    ProbabilityTheory.mgf (fun x => ⟪ξ, x⟫_ℝ)
+        (μ.measure.withDensity (cameronMartinDensity μ k)) t =
+      Real.exp (⟪ξ, μ.mean + μ.covariance k⟫_ℝ * t + ⟪ξ, μ.covariance ξ⟫_ℝ * t ^ 2 / 2) := by
+  rw [ProbabilityTheory.mgf,
+    integral_withDensity_eq_integral_toReal_smul (cameronMartinDensity_measurable μ k)
+      (ae_of_all _ fun x => cameronMartinDensity_lt_top μ k x)]
+  simp_rw [cameronMartinDensity_toReal_mul_exp]
+  rw [integral_const_mul, (μ.mgf (k + t • ξ)).2, ← Real.exp_add]
+  congr 1
+  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
+    map_add, map_smul]
+  rw [μ.covariance_symm k ξ, real_inner_comm (μ.covariance k) ξ]
+  ring
+
+/-- Every real exponential moment of `⟨ξ, ·⟩` under the reweighted measure is finite:
+    the `integrableExpSet` is all of `ℝ`. This is the hypothesis under which Mathlib's
+    `eqOn_complexMGF_of_mgf'` continues an equality of real moment generating functions
+    to the whole complex plane. Proved from the integrability half of the `mgf` field at
+    the tilted direction `k + tξ`. -/
+theorem GaussianMeasure.integrableExpSet_inner_withDensity [BorelSpace H]
+    [SecondCountableTopology H] (μ : GaussianMeasure H) (k ξ : H) :
+    integrableExpSet (fun x => ⟪ξ, x⟫_ℝ) (μ.measure.withDensity (cameronMartinDensity μ k)) =
+      Set.univ := by
+  ext t
+  simp only [integrableExpSet, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+  rw [integrable_withDensity_iff_integrable_smul' (cameronMartinDensity_measurable μ k)
+    (ae_of_all _ fun x => cameronMartinDensity_lt_top μ k x)]
+  simp_rw [cameronMartinDensity_toReal_mul_exp]
+  exact (μ.mgf (k + t • ξ)).1.const_mul _
+
+/-- **Characteristic function of the reweighted measure.** The Fourier transform of
+    `μ.withDensity ρ_k` at `ξ` is `exp(i⟨ξ, m + Ck⟩ − ½⟨ξ, Cξ⟩)`: the characteristic
+    function of a Gaussian with the same covariance and mean shifted by `Ck`.
+
+    Proof: `mgf_inner_withDensity` says the real moment generating function of
+    `⟨ξ, ·⟩` under the reweighted measure equals that of Mathlib's
+    `gaussianReal ⟨ξ, m + Ck⟩ ⟨ξ, Cξ⟩` (`mgf_id_gaussianReal`); both measures are
+    probability measures, and `integrableExpSet_inner_withDensity` makes the strip of
+    analyticity the whole plane, so `eqOn_complexMGF_of_mgf'` gives equality of the
+    complex moment generating functions everywhere; evaluating at `z = i` turns the left
+    side into Mathlib's `charFun` and the right side into `complexMGF_id_gaussianReal`. -/
+theorem GaussianMeasure.charFun_withDensity [BorelSpace H] [SecondCountableTopology H]
+    (μ : GaussianMeasure H) (k ξ : H) :
+    charFun (μ.measure.withDensity (cameronMartinDensity μ k)) ξ =
+      Complex.exp ((⟪ξ, μ.mean + μ.covariance k⟫_ℝ : ℂ) * I -
+        (⟪ξ, μ.covariance ξ⟫_ℝ : ℂ) / 2) := by
+  set ν := μ.measure.withDensity (cameronMartinDensity μ k) with hν
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_withDensity_cameronMartinDensity μ k
+  set m' : ℝ := ⟪ξ, μ.mean + μ.covariance k⟫_ℝ with hm'
+  set v : ℝ≥0 := ⟨⟪ξ, μ.covariance ξ⟫_ℝ, μ.covariance_pos ξ⟩ with hv
+  have hvcoe : (v : ℝ) = ⟪ξ, μ.covariance ξ⟫_ℝ := rfl
+  have hmgf : ProbabilityTheory.mgf (fun x => ⟪ξ, x⟫_ℝ) ν =
+      ProbabilityTheory.mgf id (gaussianReal m' v) := by
+    ext t
+    rw [GaussianMeasure.mgf_inner_withDensity, mgf_id_gaussianReal, hvcoe]
+  have hne : ν = 0 ↔ gaussianReal m' v = 0 := by
+    simp [IsProbabilityMeasure.ne_zero]
+  have heq := eqOn_complexMGF_of_mgf' hmgf hne
+  rw [GaussianMeasure.integrableExpSet_inner_withDensity, interior_univ] at heq
+  have hI := heq (show I ∈ {z : ℂ | z.re ∈ Set.univ} by simp)
+  rw [complexMGF_id_gaussianReal] at hI
+  rw [charFun_apply]
+  have hcf : (∫ x, Complex.exp ((⟪x, ξ⟫_ℝ : ℂ) * I) ∂ν) =
+      complexMGF (fun x => ⟪ξ, x⟫_ℝ) ν I := by
+    simp only [complexMGF]
+    congr with x
+    rw [real_inner_comm, mul_comm]
+  rw [hcf, hI, hvcoe]
+  congr 1
+  rw [I_sq]
+  ring
+
+/-- **Characteristic function of the translated measure.** The Fourier transform of
+    `μ(· + Ck)` at `ξ` is `exp(i⟨ξ, m + Ck⟩ − ½⟨ξ, Cξ⟩)`, the same closed form as
+    `charFun_withDensity`. Proof: Mathlib's `charFun_map_add_const` factors the
+    translation as the phase `exp(i⟨Ck, ξ⟩)`, and the structure's `charFunction` field
+    supplies `charFun μ ξ`. -/
+theorem GaussianMeasure.charFun_map_translate [BorelSpace H]
+    (μ : GaussianMeasure H) (k ξ : H) :
+    charFun (μ.measure.map (· + μ.covariance k)) ξ =
+      Complex.exp ((⟪ξ, μ.mean + μ.covariance k⟫_ℝ : ℂ) * I -
+        (⟪ξ, μ.covariance ξ⟫_ℝ : ℂ) / 2) := by
+  rw [charFun_map_add_const, μ.charFunction ξ, ← Complex.exp_add]
+  congr 1
+  rw [inner_add_right, real_inner_comm (μ.covariance k) ξ]
+  push_cast
+  ring
+
+end CameronMartinCharFun
+
+/-- **Cameron-Martin density identity (private theorem; formerly a Mathlib-debt
+    axiom, session 239 to 2026-10-16).** For a Gaussian measure `μ` on `H` with
+    covariance operator `C` and any `k ∈ H`, the measure translated by `C k`
+    coincides with `μ` reweighted by the Cameron-Martin density:
     `μ(· + C k) = μ.withDensity(ρ_k)` where
-    `ρ_k(x) = exp(⟨k, x⟩ − ⟨k, m⟩ − ½⟨k, C k⟩)`. This is Cameron-Martin
-    (1944); it's the Hilbert-space analogue of the finite-dimensional
-    Gaussian change-of-variables formula, and the key input to almost
-    everything about Euclidean QFT path integrals.
+    `ρ_k(x) = exp(⟨k, x⟩ − ⟨k, m⟩ − ½⟨k, C k⟩)`. This is Cameron-Martin (1944),
+    the Hilbert-space analogue of the finite-dimensional Gaussian
+    change-of-variables formula, and the key input to almost everything about
+    Euclidean QFT path integrals.
 
-    **Mathlib gap.** Mathlib v4.30 has Gaussian measures on
-    finite-dimensional spaces (`MeasureTheory.Measure.gaussian`) and a
-    generic `MeasureTheory.ProbabilityTheory.GaussianPDF`, but does not
-    have the Hilbert-space Cameron-Martin identity. Degenne's Brownian
-    motion project has formalized pieces of this upstream of Mathlib.
-    The in-tree proof is blocked because PhysProof's `GaussianMeasure`
-    structure carries an unbundled `(mean, covariance)` pair without a
-    canonical realization map back to an `IsGaussian` instance — the
-    finite-dim approximation argument would need either the
-    `multivariateGaussian` bridge or a Hilbert-space Kolmogorov-extension
-    construction (Bogachev Thm 2.2.4), neither of which is currently
-    available. The `charFunction` field is now a real
-    `GaussianCharFunctionHolds` predicate (session 346 iter 18); the
-    open ingredient is the Hilbert-space-valued Gaussian constructor.
-
-    **Why axiom not proof.** The identity is a fundamental theorem of
-    probability; Bogachev proves it for Radon Gaussian measures in
-    *Gaussian Measures* (AMS 1998). Using it conditionally (and tracking
-    the upstream debt explicitly) lets downstream QFT consequences proceed
-    without a `sorry` token at the identity's site.
+    **Proof.** Both sides are finite measures on the separable Hilbert space
+    `H` with the same characteristic function
+    `ξ ↦ exp(i⟨ξ, m + Ck⟩ − ½⟨ξ, Cξ⟩)` — `GaussianMeasure.charFun_map_translate`
+    for the translate (from the `charFunction` field) and
+    `GaussianMeasure.charFun_withDensity` for the reweighted measure (from the
+    `mgf` field, continued to the complex plane by Mathlib's
+    `eqOn_complexMGF_of_mgf'`) — so Mathlib's `Measure.ext_of_charFun`
+    identifies them. The name and statement are byte-identical to the retired
+    axiom so that every ledger string and consumer keeps resolving (the s797
+    and s904 retirement convention); only the keyword and body changed.
 
     **Separability hypothesis (session 919).** `[SecondCountableTopology H]`
-    was added in s919. Before it, the axiom quantified over every complete
+    was added in s919 and is genuinely consumed here by `Measure.ext_of_charFun`
+    (uniqueness of a Borel measure from its characteristic functional is a
+    separable theorem). Before s919 the axiom quantified over every complete
     real inner product space, separable or not, and in that generality ZFC
-    does not prove it (if measurable cardinals are consistent). Uniqueness
-    of a Borel measure from its characteristic functional is a separable
-    theorem (Mathlib's `Measure.ext_of_charFun` assumes
-    `SecondCountableTopology`) and can fail without it. The s919
+    does not prove it (if measurable cardinals are consistent). The s919
     countermodel takes `H = ℓ²(Option κ)` and any diffuse probability `ν`
     on the full power set of `κ`, and mixes over `a ∼ ν` the law of
     `g • (e_none + e_some a)` with `g` standard normal. The result is a
@@ -825,21 +963,29 @@ theorem cameronMartinDensity_integral_one {H : Type*} [NormedAddCommGroup H]
     `cm_ac_statement_forbids_rvm` (the same for the pre-s919
     `cameron_martin`). ZFC does not prove that conclusion if measurable
     cardinals are consistent (Solovay 1971), so the unrestricted axiom
-    could never be retired by a proof. On a separable `H` every Borel
+    could never have been retired by a proof. On a separable `H` every Borel
     probability measure is Radon, which is the textbook setting (Da Prato
     and Zabczyk work on separable Hilbert spaces throughout). Record:
     `META/s919-scope/repair/cameron-martin/CameronMartinNonseparable.lean`.
+    The `[MeasurableAdd H]` binder is retained from the axiom's statement
+    and is not used by the proof (`charFun_map_add_const` needs only
+    `[BorelSpace H]`).
 
     **References.**
     * Cameron & Martin (1944), *Ann. of Math.*, Vol 45 no 2, pp. 386-396.
     * Bogachev, *Gaussian Measures* (AMS Monographs 62, 1998), Thm 2.6.1.
     * Da Prato & Zabczyk, *Stochastic Equations in Infinite Dimensions*,
       (2nd ed., Cambridge 2014), §1.2. -/
-private axiom cameron_martin_withDensity_axiom {H : Type*}
+private theorem cameron_martin_withDensity_axiom {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     [MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H] [MeasurableAdd H]
     (μ : GaussianMeasure H) (k : H) :
-    μ.measure.map (· + μ.covariance k) = μ.measure.withDensity (cameronMartinDensity μ k)
+    μ.measure.map (· + μ.covariance k) = μ.measure.withDensity (cameronMartinDensity μ k) := by
+  haveI := μ.isProbability
+  haveI : IsProbabilityMeasure (μ.measure.withDensity (cameronMartinDensity μ k)) :=
+    isProbabilityMeasure_withDensity_cameronMartinDensity μ k
+  exact Measure.ext_of_charFun (funext fun ξ => by
+    rw [GaussianMeasure.charFun_map_translate, GaussianMeasure.charFun_withDensity])
 
 /-- The translated Gaussian measure equals the original with Cameron-Martin density.
 
@@ -850,9 +996,11 @@ private axiom cameron_martin_withDensity_axiom {H : Type*}
     This is the precise form of the Cameron-Martin theorem. The absolute
     continuity result (cameron_martin below) is an immediate corollary.
 
-    Discharged in session 239 via `cameron_martin_withDensity_axiom`
-    (Mathlib-debt; see that axiom's docstring for the upstream-gap
-    analysis and citations).
+    From session 239 to 2026-10-16 this invoked the private Mathlib-debt
+    axiom `cameron_martin_withDensity_axiom`; that name is now a private
+    theorem of the same statement (characteristic functions of both sides
+    agree, `Measure.ext_of_charFun`), so this theorem and the corollary
+    `cameron_martin` are pure-kernel (pinned below).
 
     `H` is separable (`[SecondCountableTopology H]`, session 919). On some
     non-separable `H` (e.g. `ℓ²(Option κ)` with `κ` carrying a diffuse
@@ -860,7 +1008,7 @@ private axiom cameron_martin_withDensity_axiom {H : Type*}
     ZFC with a real-valued-measurable cardinal it does. The s919
     countermodel shows the unrestricted statement rules such cardinals
     out, which ZFC does not prove if measurable cardinals are consistent
-    (see the axiom's docstring). -/
+    (see the private theorem's docstring). -/
 theorem cameron_martin_withDensity {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
     [BorelSpace H] [SecondCountableTopology H] [MeasurableAdd H]
@@ -895,7 +1043,8 @@ theorem cameron_martin_withDensity {H : Type*} [NormedAddCommGroup H]
     translate gives it mass `1` (the kernel-checked witness is the open
     complement of a closed set), so the unrestricted statement
     also implies that no real-valued-measurable cardinal exists
-    (`cm_ac_statement_forbids_rvm`, see the axiom's docstring). -/
+    (`cm_ac_statement_forbids_rvm`, see the docstring of the private
+    theorem `cameron_martin_withDensity_axiom`). -/
 theorem cameron_martin {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
     [BorelSpace H] [SecondCountableTopology H] [MeasurableAdd H]
@@ -907,14 +1056,58 @@ theorem cameron_martin {H : Type*} [NormedAddCommGroup H]
   rw [cameron_martin_withDensity μ k]
   -- withDensity is always absolutely continuous w.r.t. the base measure
   exact withDensity_absolutelyContinuous μ.measure (cameronMartinDensity μ k)
-  -- STATUS: Proved modulo cameron_martin_withDensity, which is NOT a sorry —
-  -- it is an axiom-discharged theorem (body = the named Mathlib-debt axiom
-  -- cameron_martin_withDensity_axiom, session 239; axiom-discharged bucket).
-  -- The dependency is the core density identity:
-  -- μ.map(·+Ck) = μ.withDensity(exp(⟨k,·⟩ - ½⟨k,Ck⟩)).
-  -- Given that identity, absolute continuity follows immediately
-  -- from Mathlib's withDensity_absolutelyContinuous.
+  -- STATUS: pure kernel (2026-10-16). cameron_martin_withDensity is proved
+  -- from the structure's mgf and charFunction fields via complex-MGF
+  -- continuation and Measure.ext_of_charFun; the density identity
+  -- μ.map(·+Ck) = μ.withDensity(exp(⟨k,·⟩ - ⟨k,m⟩ - ½⟨k,Ck⟩)) is a theorem,
+  -- and absolute continuity follows from Mathlib's
+  -- withDensity_absolutelyContinuous.
   -- REFERENCE: Bogachev, Gaussian Measures, Thm 2.6.1
+
+-- Pins for the 2026-10-16 retirement of `cameron_martin_withDensity_axiom`
+-- (now a private theorem of the same name and statement). `assert_pure_kernel`
+-- fails compilation if anything but propext, Classical.choice and Quot.sound
+-- is ever reintroduced beneath these declarations.
+assert_no_sorry cameron_martin_withDensity_axiom
+assert_pure_kernel cameron_martin_withDensity_axiom
+assert_pure_kernel cameronMartinDensity_toReal
+assert_pure_kernel cameronMartinDensity_lt_top
+assert_pure_kernel cameronMartinDensity_toReal_mul_exp
+assert_pure_kernel isProbabilityMeasure_withDensity_cameronMartinDensity
+assert_pure_kernel GaussianMeasure.mgf_inner_withDensity
+assert_pure_kernel GaussianMeasure.integrableExpSet_inner_withDensity
+assert_pure_kernel GaussianMeasure.charFun_withDensity
+assert_pure_kernel GaussianMeasure.charFun_map_translate
+assert_pure_kernel cameron_martin_withDensity
+assert_pure_kernel cameron_martin
+
+#print axioms cameron_martin_withDensity_axiom
+#print axioms GaussianMeasure.mgf_inner_withDensity
+#print axioms GaussianMeasure.integrableExpSet_inner_withDensity
+#print axioms GaussianMeasure.charFun_withDensity
+#print axioms GaussianMeasure.charFun_map_translate
+#print axioms cameron_martin_withDensity
+#print axioms cameron_martin
+
+/-- Control: the translated and reweighted measures are literally the same
+    measure, so any measurable set has the same mass under both. -/
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    [MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H] [MeasurableAdd H]
+    (μ : GaussianMeasure H) (k : H) (s : Set H) :
+    μ.measure.map (· + μ.covariance k) s =
+      μ.measure.withDensity (cameronMartinDensity μ k) s := by
+  rw [cameron_martin_withDensity]
+
+/-- Control: at `k = 0` the reweighted measure is `μ` itself, so the characteristic
+    function formula collapses to the `charFunction` field. -/
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    [MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H]
+    (μ : GaussianMeasure H) (ξ : H) :
+    charFun (μ.measure.withDensity (cameronMartinDensity μ 0)) ξ =
+      Complex.exp (((@inner ℝ H _ ξ μ.mean : ℝ) : ℂ) * Complex.I -
+        ((@inner ℝ H _ ξ (μ.covariance ξ) : ℝ) : ℂ) / 2) := by
+  rw [GaussianMeasure.charFun_withDensity]
+  simp
 
 end PhysProof
 
