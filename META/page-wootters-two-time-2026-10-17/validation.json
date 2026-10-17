@@ -1,0 +1,54 @@
+{
+  "task": "page-wootters-two-time-2026-10-17",
+  "base": "4146707f2b7e3c0435868c1a5ac41627a6825257",
+  "dependency_task": "page-wootters-clock-povm-2026-10-17",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/PageWoottersTwoTimeInstrument.lean": "8e8634c7f3f36e750b7f8fd4db914db6aacf8b9ca474aa1a7f56973d059fd040",
+    "PhysProof/Validation/PageWoottersTwoTimeBridge.lean": "e03cdf48e81f080184b60c9502e8c3257ee0a210c5909667342426832d5c1bff"
+  },
+  "source_frozen": true,
+  "targeted_build": {
+    "attempt": "build-05",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.Quantum.PageWoottersTwoTimeInstrument",
+      "PhysProof.Validation.PageWoottersTwoTimeBridge"
+    ],
+    "exit": 0,
+    "jobs": 8313,
+    "owned_warnings": 0
+  },
+  "full_build": {
+    "attempt": "build-full-01",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof",
+      "PhysProof.Physics.Quantum.PageWoottersTwoTimeInstrument",
+      "PhysProof.Validation.PageWoottersTwoTimeBridge"
+    ],
+    "exit": 0,
+    "jobs": 9083,
+    "root_linter_errors": 0
+  },
+  "preflight": {
+    "attempt": "build-preflight-01",
+    "kind": "no-build plan check, separate from normal full build",
+    "exit": 0
+  },
+  "pure_kernel_guards": 21,
+  "preservation": "preservation.json and check-preservation.py: twelve exact predecessor, old-data, root, toolchain and canonical-report files",
+  "review": "independent-review.json: exact-hash independent mathematical/source PASS",
+  "scholarly_selftest": "6 suites PASS",
+  "enrichment_selftest": "20/20 PASS",
+  "honesty_audits": "scoped-audits-final.json: zero conditional-form, axiom-discharge or exfalso findings; both PLAIN blocks valid",
+  "failed_attempts": "01 through 04 retained with source snapshots and wrapper receipts; 04 theory passed but bridge arithmetic remained",
+  "evidence_grade": "Local incremental private-cache wrapper builds and strict axiom-closure checks, not independent clean replay, hosted CI, integration or publication",
+  "remaining": [
+    "Integrator dependency ordering and combined landing validation; root imports unchanged",
+    "Uniform full-period sampling and phase-delay correspondence remain model inputs, not experimental calibration",
+    "No unbounded GPPT integral cancellation or general constrained-clock theorem",
+    "Original observations, uncertainty provenance, observer-label and tomography admissions remain unchanged"
+  ]
+}
