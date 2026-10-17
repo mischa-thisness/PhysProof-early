@@ -708,6 +708,106 @@ theorem vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_eq_zero {q : �
     vonNeumannEntropy Ω A ≤ ((Real.log q / 2) * b) * boundary A := by
   simpa using vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le Ω hΩ hB (le_of_eq hd)
 
+/-! ## (8) Bipartite mutual information on the open grid and boundary-squared bounds -/
+
+/-- **Bipartite quantum mutual information on the `L × L` grid:**
+`I_Ω(A : B) := S_Ω(A) + S_Ω(B) - S_Ω(A ∪ B)`. -/
+def mutualInformation {q : ℕ} (Ω : State L q) (A B : Finset (Vertex L)) : ℝ :=
+  vonNeumannEntropy Ω A + vonNeumannEntropy Ω B - vonNeumannEntropy Ω (A ∪ B)
+
+theorem mutualInformation_comm {q : ℕ} (Ω : State L q) (A B : Finset (Vertex L)) :
+    mutualInformation Ω A B = mutualInformation Ω B A := by
+  unfold mutualInformation
+  rw [Finset.union_comm, add_comm]
+
+@[simp] theorem mutualInformation_empty_left {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A : Finset (Vertex L)) :
+    mutualInformation Ω ∅ A = 0 := by
+  unfold mutualInformation
+  simp [vonNeumannEntropy_empty Ω hΩ]
+
+@[simp] theorem mutualInformation_empty_right {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A : Finset (Vertex L)) :
+    mutualInformation Ω A ∅ = 0 := by
+  rw [mutualInformation_comm, mutualInformation_empty_left Ω hΩ]
+
+@[simp] theorem mutualInformation_self {q : ℕ} (Ω : State L q)
+    (A : Finset (Vertex L)) :
+    mutualInformation Ω A A = vonNeumannEntropy Ω A := by
+  unfold mutualInformation
+  rw [Finset.union_idempotent]
+  ring
+
+/-- **Pure-state bipartite mutual information across a complementary cut:**
+`I_Ω(A : Aᶜ) = 2 * S_Ω(A)` for any normalized pure state `Ω`. -/
+@[simp] theorem mutualInformation_compl_right {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A : Finset (Vertex L)) :
+    mutualInformation Ω A Aᶜ = 2 * vonNeumannEntropy Ω A := by
+  unfold mutualInformation
+  rw [Finset.union_compl, vonNeumannEntropy_univ Ω hΩ, vonNeumannEntropy_compl Ω hΩ A]
+  ring
+
+@[simp] theorem mutualInformation_compl_left {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A : Finset (Vertex L)) :
+    mutualInformation Ω Aᶜ A = 2 * vonNeumannEntropy Ω A := by
+  rw [mutualInformation_comm, mutualInformation_compl_right Ω hΩ]
+
+/-- When `A ⊆ B`, the bipartite mutual information `I_Ω(A : B)` equals `S_Ω(A)`. -/
+theorem mutualInformation_subset_right {q : ℕ} (Ω : State L q)
+    {A B : Finset (Vertex L)} (hAB : A ⊆ B) :
+    mutualInformation Ω A B = vonNeumannEntropy Ω A := by
+  unfold mutualInformation
+  rw [Finset.union_eq_right.mpr hAB]
+  ring
+
+/-- When `B ⊆ A`, the bipartite mutual information `I_Ω(A : B)` equals `S_Ω(B)`. -/
+theorem mutualInformation_subset_left {q : ℕ} (Ω : State L q)
+    {A B : Finset (Vertex L)} (hBA : B ⊆ A) :
+    mutualInformation Ω A B = vonNeumannEntropy Ω B := by
+  rw [mutualInformation_comm, mutualInformation_subset_right Ω hBA]
+
+/-- Since `vonNeumannEntropy Ω (A ∪ B) ≥ 0` on normalized states, `I_Ω(A : B)` is bounded above by
+`S_Ω(A) + S_Ω(B)`. -/
+theorem mutualInformation_le_add_vonNeumannEntropy {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B : Finset (Vertex L)) :
+    mutualInformation Ω A B ≤ vonNeumannEntropy Ω A + vonNeumannEntropy Ω B := by
+  unfold mutualInformation
+  linarith [vonNeumannEntropy_nonneg Ω hΩ (A ∪ B)]
+
+/-- **Uniform boundary-squared upper bound on bipartite mutual information:**
+`I_Ω(A : B) ≤ (log q / 2) * (boundary A² + boundary B²)` for every normalized pure state `Ω`. -/
+theorem mutualInformation_le_half_log_add_boundary_sq {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) :
+    mutualInformation Ω A B ≤
+      (Real.log q / 2) * (boundary A ^ 2 + boundary B ^ 2) := by
+  linarith [mutualInformation_le_add_vonNeumannEntropy Ω hΩ A B,
+    vonNeumannEntropy_le_half_log_boundary_sq Ω hΩ A,
+    vonNeumannEntropy_le_half_log_boundary_sq Ω hΩ B]
+
+/-- **Rigidity of mutual information at zero symmetric-difference boundary distance (`[NeZero L]`):**
+if `boundary (symmDiff A B) = 0`, then either `A = B` (`I_Ω(A : B) = S_Ω(A)`) or `A = Bᶜ`
+(`I_Ω(A : B) = 2 * S_Ω(A)`). -/
+theorem mutualInformation_eq_of_boundary_symmDiff_eq_zero [NeZero L] {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) {A B : Finset (Vertex L)}
+    (hb : boundary (symmDiff A B) = 0) :
+    mutualInformation Ω A B = vonNeumannEntropy Ω A ∨
+      mutualInformation Ω A B = 2 * vonNeumannEntropy Ω A := by
+  rcases eq_or_eq_compl_of_boundary_symmDiff_eq_zero hb with rfl | rfl
+  · exact Or.inl (mutualInformation_self Ω A)
+  · rw [mutualInformation_compl_left Ω hΩ, vonNeumannEntropy_compl Ω hΩ]
+    exact Or.inr rfl
+
+/-- **Bounded-perimeter linear mutual-information bound:** if `boundary A ≤ bA` and `boundary B ≤ bB`,
+then `I_Ω(A : B) ≤ (log q / 2 * bA) * boundary A + (log q / 2 * bB) * boundary B`. -/
+theorem mutualInformation_le_linear_boundary_of_boundary_le {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) {A B : Finset (Vertex L)} {bA bB : ℝ}
+    (hA : boundary A ≤ bA) (hB : boundary B ≤ bB) :
+    mutualInformation Ω A B ≤
+      (Real.log q / 2 * bA) * boundary A + (Real.log q / 2 * bB) * boundary B := by
+  linarith [mutualInformation_le_add_vonNeumannEntropy Ω hΩ A B,
+    vonNeumannEntropy_le_linear_boundary_of_boundary_le Ω hΩ hA,
+    vonNeumannEntropy_le_linear_boundary_of_boundary_le Ω hΩ hB]
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -763,6 +863,18 @@ example : vonNeumannEntropy bellGridState ({(0, 1)} : Finset (Vertex 2)) ≤
       (boundary ({(0, 0)} : Finset (Vertex 2)) +
         boundary (symmDiff ({(0, 1)} : Finset (Vertex 2)) {(0, 0)})) ^ 2 :=
   vonNeumannEntropy_le_half_log_add_boundary_symmDiff_sq bellGridState bellGridState_norm _ _
+
+example : mutualInformation bellGridState ({(0, 1)} : Finset (Vertex 2))
+    ({(0, 1)} : Finset (Vertex 2))ᶜ =
+    2 * vonNeumannEntropy bellGridState ({(0, 1)} : Finset (Vertex 2)) :=
+  mutualInformation_compl_right bellGridState bellGridState_norm _
+
+example : mutualInformation bellGridState ({(0, 0)} : Finset (Vertex 2))
+    ({(0, 1)} : Finset (Vertex 2)) ≤
+    (Real.log (2 : ℕ) / 2) *
+      (boundary ({(0, 0)} : Finset (Vertex 2)) ^ 2 +
+        boundary ({(0, 1)} : Finset (Vertex 2)) ^ 2) :=
+  mutualInformation_le_half_log_add_boundary_sq bellGridState bellGridState_norm _ _
 
 -- PROBE 1 (verbatim)
 set_option linter.style.longLine false in
@@ -829,6 +941,12 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 #check boundary_eq_of_boundary_symmDiff_eq_zero
 #check vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le
 #check vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_eq_zero
+#check mutualInformation
+#check mutualInformation_comm
+#check mutualInformation_compl_right
+#check mutualInformation_le_half_log_add_boundary_sq
+#check mutualInformation_eq_of_boundary_symmDiff_eq_zero
+#check mutualInformation_le_linear_boundary_of_boundary_le
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -891,5 +1009,18 @@ assert_pure_kernel abs_boundary_symmDiff_sub_boundary_symmDiff_le_add
 assert_pure_kernel boundary_eq_of_boundary_symmDiff_eq_zero
 assert_pure_kernel vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le
 assert_pure_kernel vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_eq_zero
+assert_pure_kernel mutualInformation
+assert_pure_kernel mutualInformation_comm
+assert_pure_kernel mutualInformation_empty_left
+assert_pure_kernel mutualInformation_empty_right
+assert_pure_kernel mutualInformation_self
+assert_pure_kernel mutualInformation_compl_right
+assert_pure_kernel mutualInformation_compl_left
+assert_pure_kernel mutualInformation_subset_right
+assert_pure_kernel mutualInformation_subset_left
+assert_pure_kernel mutualInformation_le_add_vonNeumannEntropy
+assert_pure_kernel mutualInformation_le_half_log_add_boundary_sq
+assert_pure_kernel mutualInformation_eq_of_boundary_symmDiff_eq_zero
+assert_pure_kernel mutualInformation_le_linear_boundary_of_boundary_le
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw
