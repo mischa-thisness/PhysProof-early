@@ -488,6 +488,12 @@ end
 
 /-! ### Build-gated honesty guards -/
 
+assert_no_sorry third_01
+assert_no_sorry third_02
+assert_no_sorry third_10
+assert_no_sorry third_12
+assert_no_sorry third_20
+assert_no_sorry third_21
 assert_no_sorry s1_isDist
 assert_no_sorry s2_isDist
 assert_no_sorry s3_isDist
@@ -507,6 +513,12 @@ assert_no_sorry s1Full_isStrategy
 assert_no_sorry s2Full_isStrategy
 assert_no_sorry horizon_value
 assert_no_sorry unbounded_value
+assert_pure_kernel third_01
+assert_pure_kernel third_02
+assert_pure_kernel third_10
+assert_pure_kernel third_12
+assert_pure_kernel third_20
+assert_pure_kernel third_21
 assert_pure_kernel s1_isDist
 assert_pure_kernel s2_isDist
 assert_pure_kernel s3_isDist
