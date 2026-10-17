@@ -1,0 +1,110 @@
+/- @dashboard
+id: casimir_resonance_bridge
+label: Casimir gradient readout and approximation bounds
+domain: validation
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: torsional_resonance
+desc: Connects a calibrated torsional oscillator to gradient inference, bounded frequency error and a force-offset counterexample.
+relevance: Separates what a resonance determines from the archived absolute-force interval check.
+ref: Decca et al. (2003), equation 2
+url: https://arxiv.org/abs/quant-ph/0306136
+-/
+
+/- PLAIN
+A resonance frequency can determine a force gradient once the oscillator's
+inertia, spring strength and lever arm are calibrated. Frequency error produces
+a bounded gradient error. Two different absolute forces can nevertheless give
+exactly the same resonance, so the stored force interval needs further physics.
+confidence: 94
+breaks: Calibration parameters are exact inputs here; material corrections, damping, force curvature, geometry and experimental error attribution remain separate.
+-/
+
+import PhysProof.Physics.CondensedMatter.TorsionalResonance
+import PhysProof.Validation.CondensedMatter.CasimirQHETest
+
+/-!
+The Decca 2003 primary source Eq.2 is a small-amplitude, high-Q force-gradient
+readout. This bridge handles its undamped tangent model, and does not derive
+the material Casimir force or the sphere-plane conversion. The existing
+`casimir_matches_qft` interval theorem and every archived number are unchanged.
+Synthetic controls below are not additional experimental measurements.
+-/
+
+set_option autoImplicit false
+set_option linter.style.longLine false
+noncomputable section
+namespace PhysProof.CasimirResonanceBridge
+open TorsionalResonance
+
+/-- Frequency error only, conditional on exact inertia, stiffness and lever calibration. -/
+theorem frequency_error_to_gradient (I k b g wm δ : ℝ)
+    (hI : 0 < I) (hb : b ≠ 0) (hK : 0 ≤ stiffness k b g) (hδ : 0 ≤ δ)
+    (herr : |wm-frequency I (stiffness k b g)| ≤ δ) :
+    |inferredGradient I k b wm-g| ≤
+      (I/b^2)*δ*(2*frequency I (stiffness k b g)+δ) := by
+  let w := frequency I (stiffness k b g)
+  have hw : 0 ≤ w := Real.sqrt_nonneg _
+  have hc : 0 ≤ I/b^2 := div_nonneg (le_of_lt hI) (sq_nonneg b)
+  have he : inferredGradient I k b wm-g = -(I/b^2)*(wm-w)*(wm+w) := by
+    have hg := gradient_recovered I k b g hI hb hK
+    calc
+      inferredGradient I k b wm-g = inferredGradient I k b wm-inferredGradient I k b w := by rw [hg]
+      _ = -(I/b^2)*(wm-w)*(wm+w) := by unfold inferredGradient; ring
+  have hs : |wm+w| ≤ δ+2*w := by
+    calc
+      |wm+w| = |(wm-w)+2*w| := by ring_nf
+      _ ≤ |wm-w|+|2*w| := abs_add_le _ _
+      _ ≤ δ+2*w := by rw [abs_of_nonneg (by positivity : 0 ≤ 2*w)]; linarith
+  rw [he, abs_mul, abs_mul, abs_neg, abs_of_nonneg hc]
+  calc
+    I/b^2 * |wm-w| * |wm+w| ≤ I/b^2*δ*(δ+2*w) :=
+      mul_le_mul (mul_le_mul_of_nonneg_left herr hc) hs (abs_nonneg _) (by positivity)
+    _ = _ := by ring
+
+/-- An explicit one-sided error bound for the paper's first-order frequency formula. -/
+theorem first_order_readout_error (I k b g : ℝ) (hI : 0 < I) (hk : 0 < k)
+    (hK : 0 ≤ stiffness k b g) (hε : 0 ≤ perturbation k b g)
+    (hε1 : perturbation k b g ≤ 1) :
+    frequency I k*(perturbation k b g)^2/8 ≤
+        frequency I k*(1-perturbation k b g/2)-frequency I (stiffness k b g) ∧
+      frequency I k*(1-perturbation k b g/2)-frequency I (stiffness k b g) ≤
+        frequency I k*(perturbation k b g)^2/2 := by
+  have hw : 0 < frequency I k := Real.sqrt_pos.mpr (div_pos hk hI)
+  have he := frequency_ratio I k b g hI hk hK
+  have he' := (div_eq_iff (ne_of_gt hw)).mp he
+  have h := sqrt_remainder_bounds (perturbation k b g) hε hε1
+  constructor <;> nlinarith [mul_le_mul_of_nonneg_left h.1 (le_of_lt hw),
+    mul_le_mul_of_nonneg_left h.2 (le_of_lt hw)]
+
+/-- Both nonzero-gradient models have inhabited stable dynamics, yet opposite interval verdicts. -/
+theorem force_interval_unidentifiable :
+    (∀ x : ℝ, torque 4 1 0 (affineForce (-1) 3) x =
+      torque 4 1 0 (affineForce (-2) 3) x) ∧
+    frequency 1 (stiffness 4 1 3) = 1 ∧
+    affineForce (-1) 3 0 / (-1) ∈ Set.Icc (99/100 : ℝ) (101/100) ∧
+    affineForce (-2) 3 0 / (-1) ∉ Set.Icc (99/100 : ℝ) (101/100) := by
+  refine ⟨?_, populated_stable_control.2.1, ?_, ?_⟩
+  · intro x; rw [affine_torque, affine_torque]
+  · norm_num [affineForce, Set.mem_Icc]
+  · norm_num [affineForce, Set.mem_Icc]
+
+/-- A populated frequency-error scenario: actual frequency 1, readout 11/10. -/
+theorem frequency_error_example :
+    |inferredGradient 1 4 1 (11/10)-3| = (21/100 : ℝ) ∧
+    (1 : ℝ)/(1 : ℝ)^2*(1/10)*(2*frequency 1 (stiffness 4 1 3)+1/10) = 21/100 := by
+  norm_num [inferredGradient, frequency, stiffness]
+
+example : ∀ t, OscillatorAt 1 (stiffness 4 1 3) (mode 1 1) (modeVelocity 1 1) t :=
+  populated_stable_control.2.2
+
+#check casimir_matches_qft
+#check frequency_error_to_gradient
+#check first_order_readout_error
+assert_pure_kernel frequency_error_to_gradient
+assert_pure_kernel first_order_readout_error
+assert_pure_kernel force_interval_unidentifiable
+assert_pure_kernel frequency_error_example
+
+end PhysProof.CasimirResonanceBridge
