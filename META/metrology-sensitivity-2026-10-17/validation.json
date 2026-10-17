@@ -1,0 +1,34 @@
+{
+  "task": "metrology-sensitivity-2026-10-17",
+  "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/MetrologySensitivity.lean": "9246f468a45c40d69344187a7dc44812ed1bc25c1b75b0306c937a8b237b3935",
+    "PhysProof/Validation/MetrologySensitivityBridge.lean": "5a8ff829b59bfb0281302d507bae786788fbefc65a519ca1f76f502ff044920e"
+  },
+  "targeted_build": {
+    "attempt": "build-05",
+    "exit": 0,
+    "jobs": 8274
+  },
+  "full_build": {
+    "attempt": "build-full-01",
+    "command": "bash scripts/lake-build.sh PhysProof PhysProof.Physics.Quantum.MetrologySensitivity PhysProof.Validation.MetrologySensitivityBridge",
+    "exit": 0,
+    "jobs": 9081,
+    "root_linter_errors": 0
+  },
+  "pure_kernel_guards": 22,
+  "source_frozen": true,
+  "preservation": "All 46893 bytes of HeisenbergMetrologyTest unchanged",
+  "review": "Independent GHZ worker PASS; see independent-review.json",
+  "scholarly_selftest": "6 suites PASS",
+  "enrichment_selftest": "20/20 PASS",
+  "untitled_audit": "56 existing suspects; zero in owned files",
+  "scoped_conditional_form_findings": 0,
+  "evidence_grade": "Local incremental wrapper build with private cache and strict axiom-closure guards; no fresh whole-environment replay, hosted CI, integration or publication",
+  "remaining": [
+    "Integrator adds new standalone root bridge import and combined-build gates",
+    "Source attribution and sensitivity uncertainty correction decision",
+    "Optical model, detector losses and estimator performance"
+  ]
+}
