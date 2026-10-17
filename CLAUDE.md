@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-16T22:57:34-06:00 -->
+<!-- Last updated: 2026-10-16T23:51:15-06:00 -->
 
 ## Current Project State
 
@@ -28,7 +28,7 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - Open: 8 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 32 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 40 (= open + permanent)
-- Done: 651 — 560 genuine · 70 axiom-discharged · 21 specified (conditional-form)
+- Done: 651 — 561 genuine · 69 axiom-discharged · 21 specified (conditional-form)
 - Done (historical): 822 — 157 excluded as stale: 132 vanished, 23 missing-file, 2 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 8
@@ -50,12 +50,12 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       958 sessions
+       959 sessions
 
 ### Next Priority
-From `JOURNAL/session-958.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-959.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-Connect the $L^2$ block-operator Dirichlet form (`WilsonBlockDynamics.energy_eq_sum_residual`) and slice transfer contraction (`WilsonTransferL2SquareRoot.sqrtTransfer`) with the activated-plaquette Dobrushin–Poincaré covariance comparison (`WilsonCovarianceComparison.lean`) to bound the finite-block spectral gap in the strong-coupling regime.
+Review and integrate the remaining active Claude Fable Constructive QFT and Minlos worker branches (`claude-wilson-decay-rate`, `claude-wilson-loop-clustering`, `claude-wilson-axis-two-point`, `claude-wilson-link-entry-selection`, `claude-su2-sphere`, `claude-minlos-stage-a`) as they submit validated receipts, and connect the $L^2$ transfer square-root quadratic form (`WilsonTransferL2SquareRoot.inner_transfer_self_eq_norm_sqrtTransfer_sq`) with the block-dynamics Dirichlet gap.
 
-No open decision is recorded for session 958 in `JOURNAL/continuity/`.
+No open decision is recorded for session 959 in `JOURNAL/continuity/`.
 49 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

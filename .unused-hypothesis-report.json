@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T04:57:07.508752+00:00",
+  "generated": "2026-10-17T05:50:51.598799+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1740,6 +1740,18 @@
       "proof_preview": "by   obtain \u27e8J, hJ\u27e9 := exists_nat_ge ((2 * \u03b3 - 1) / (1 - \u03b3))   refine \u27e8J, fun j hj h => ?_\u27e9   have h1' : 0 < 1 - \u03b3 := by linarith   have h2 : 2 * \u03b3 - 1 \u2264 J * (1"
     },
     {
+      "name": "degreeBound_pos_of_two_le",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayGeneral.lean",
+      "line": 56,
+      "unused": [
+        "hd"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold degreeBound   omega"
+    },
+    {
       "name": "degree_weight_lt_one_sharp",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
       "line": 361,
@@ -2566,6 +2578,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "G) (N := _N) _\u03b2 a trace n htrace \u2265 \u0394\u2080) := by   intro hall      set C : \u211d := -Real.log (transferMatrix_secondEigenvalue (G := G) (N := _N) _\u03b2 trace n htrace /   "
+    },
+    {
+      "name": "le_edist_of_siteDist",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonLatticeSeparation.lean",
+      "line": 261,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold SimpleGraph.edist   refine le_iInf fun w => ?_   have hw := siteDistSup_le_walk_length w   exact_mod_cast (show m \u2264 w.length by omega)"
     },
     {
       "name": "le_exp_of_log_one_add_le",
@@ -4093,10 +4117,10 @@
     }
   ],
   "stats": {
-    "total_findings": 332,
+    "total_findings": 334,
     "findings_with_3plus": 17,
     "high_confidence": 14,
-    "low_confidence": 318,
+    "low_confidence": 320,
     "high_confidence_3plus": 3
   }
 }

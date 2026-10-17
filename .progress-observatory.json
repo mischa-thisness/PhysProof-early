@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-17T04:53:02.688923+00:00",
-  "source_revision": "4c055d711d9803bb8f7a33ba64110cd4963d199e",
+  "generated_at": "2026-10-17T05:42:01.337309+00:00",
+  "source_revision": "eaabffdcedf78dde4ddf248232dc30535937269d",
   "session_activity": {
     "status": "available",
     "items": [
@@ -664,7 +664,7 @@
         "declaration": {
           "name": "PhysProof.freeScalarField_isWightman",
           "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-          "line": 1492,
+          "line": 1599,
           "kind": "theorem"
         },
         "summary": "The constructed free-field package satisfies the formal Wightman interface under its explicit project axioms.",
@@ -687,12 +687,12 @@
           "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom": "mathematical_debt"
         },
         "limits": [
-          "Positive mass and the finite-particle common domain are part of the model. Remaining covariance, locality, representation, spectrum, and Fock-space assumptions must stay visible; sorry-free does not mean axiom-free."
+          "Positive mass and the finite-particle common domain are part of the model. Separability of the Fock space is now a pure-kernel theorem (freeScalarField_separable_axiom, s959). Remaining covariance, locality, representation, and spectrum assumptions must stay visible; sorry-free does not mean axiom-free."
         ],
         "annotation_status": "available",
         "status": "assumptions_remaining",
         "kernel_pure": false,
-        "assumption_count": 15,
+        "assumption_count": 14,
         "assumptions": [
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom",
@@ -700,7 +700,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_covariance_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1222,
+              "line": 1329,
               "kind": "axiom"
             }
           },
@@ -710,7 +710,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_energyMomentumOp_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 932,
+              "line": 1039,
               "kind": "axiom"
             }
           },
@@ -720,7 +720,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 981,
+              "line": 1088,
               "kind": "axiom"
             }
           },
@@ -730,7 +730,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_locality_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1278,
+              "line": 1385,
               "kind": "axiom"
             }
           },
@@ -740,7 +740,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 937,
+              "line": 1044,
               "kind": "axiom"
             }
           },
@@ -750,7 +750,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 894,
+              "line": 1001,
               "kind": "axiom"
             }
           },
@@ -760,7 +760,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_domain_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1053,
+              "line": 1160,
               "kind": "axiom"
             }
           },
@@ -770,7 +770,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_mul_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 898,
+              "line": 1005,
               "kind": "axiom"
             }
           },
@@ -780,7 +780,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_one_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 905,
+              "line": 1012,
               "kind": "axiom"
             }
           },
@@ -790,17 +790,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_unitary_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 909,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom",
-            "category": "mathematical_debt",
-            "reference": {
-              "name": "PhysProof.freeScalarField_separable_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 889,
+              "line": 1016,
               "kind": "axiom"
             }
           },
@@ -810,7 +800,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_spectralCondition_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 988,
+              "line": 1095,
               "kind": "axiom"
             }
           },
@@ -820,7 +810,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_translations_generated_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1263,
+              "line": 1370,
               "kind": "axiom"
             }
           },
@@ -830,7 +820,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_vacuum_invariant_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 917,
+              "line": 1024,
               "kind": "axiom"
             }
           },
@@ -840,7 +830,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_vacuum_unique_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 925,
+              "line": 1032,
               "kind": "axiom"
             }
           }
@@ -1120,9 +1110,9 @@
       {
         "id": "even-torus-os-transfer-tower",
         "label": "From side-four reflection to general even-torus transfer square-roots and string-tension bounds",
-        "session": 958,
+        "session": 959,
         "before": "Osterwalder-Seiler transfer-kernel positivity was specialized to d = 4, L = 4, and rectangle bounds on general even tori stopped at raw power inequalities.",
-        "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into a countable sum of squares of single-slice feature integrals and induces a self-adjoint positive L² contraction with a unique positive operator square root, while all rectangles 1 ≤ I, J ≤ 2m satisfy 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) at β > 0.",
+        "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into a countable sum of squares of single-slice feature integrals and induces a self-adjoint positive L² contraction with a unique positive operator square root whose squared norm equals the transfer quadratic form, while all rectangles 1 ≤ I, J ≤ 2m satisfy 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) at β > 0 and strong-coupling covariance decay holds across d ≥ 2 and torus sup-distance.",
         "source": {
           "name": "PhysProof.WilsonEvenTorusRectangleTower.effective_stringTension_even_box_bounds",
           "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
@@ -1141,23 +1131,23 @@
             "line": 737
           },
           {
-            "name": "PhysProof.WilsonTransferL2.sqrtTransfer_unique",
+            "name": "PhysProof.WilsonTransferL2.inner_transfer_self_eq_norm_sqrtTransfer_sq",
             "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
-            "line": 76
+            "line": 116
           },
           {
-            "name": "PhysProof.SpectralCorrelationDecay.laplaceOp_eq_comp_sqrt",
-            "file": "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean",
-            "line": 309
+            "name": "PhysProof.WilsonStrongCouplingDecayGeneral.abs_covariance_general_exponential",
+            "file": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayGeneral.lean",
+            "line": 144
           },
           {
-            "name": "PhysProof.WilsonEvenTorusRectangleTower.wilsonW_even_box_pos",
-            "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
-            "line": 501
+            "name": "PhysProof.WilsonLatticeSeparation.abs_covariance_four_exponential_of_siteDist",
+            "file": "PhysProof/Physics/QFT/Constructive/WilsonLatticeSeparation.lean",
+            "line": 308
           }
         ],
         "limits": [
-          "Proves finite-volume transfer-kernel square-root decomposition and L² positive operator square-root uniqueness for general U(N) at β ≥ 0, self-adjoint Borel-PVM Laplace semigroup/square-root factorization, and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 ≤ I, J ≤ 2m at β > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension σ(β) > 0, and continuum reconstruction remain open."
+          "Proves finite-volume transfer-kernel square-root decomposition and L² positive operator square-root quadratic-form identity for general U(N) at β ≥ 0, strong-coupling covariance decay in d ≥ 2 and in torus sup-distance, and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 ≤ I, J ≤ 2m at β > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension σ(β) > 0, and continuum reconstruction remain open."
         ],
         "status": "verified"
       }
@@ -1489,7 +1479,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "4c055d711d9803bb8f7a33ba64110cd4963d199e",
+      "to_revision": "eaabffdcedf78dde4ddf248232dc30535937269d",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1501,7 +1491,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "4c055d711d9803bb8f7a33ba64110cd4963d199e",
+          "to_revision": "eaabffdcedf78dde4ddf248232dc30535937269d",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1659,19 +1649,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "4c055d711d9803bb8f7a33ba64110cd4963d199e",
+      "revision": "eaabffdcedf78dde4ddf248232dc30535937269d",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "8d8204bcad96527a14f38dde1f0c997ee6fc4036dfba7edaa42d3b64eb5dfbb8"
+      "fingerprint": "0e6caa37751340a272d420eeaa815f72c2d639c3f01a6418e6a05b81702821ba"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-17T03:12:08Z",
-      "detail": "Environment replay: CLEAN (755 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 74ab72ab9927, current e0771a1dfecf).",
+      "detail": "Environment replay: CLEAN (755 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 74ab72ab9927, current 05770e120e22).",
       "fingerprint": "74ab72ab9927d257551a49d68a555315467bf9c8854eae1b7d2d984289c711e3",
-      "current_fingerprint": "e0771a1dfecfe77d89871266e674b6d4c81605e1dd679f2ceb24abfddfb50363"
+      "current_fingerprint": "05770e120e224f89904b4617d6088045d5f70da38dfc94e09d0db602d26f6f36"
     },
     "publication": {
       "status": "stale",
@@ -1687,7 +1677,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-17T04:34:21.754176+00:00",
+      "recorded_at": "2026-10-17T05:39:11.187167+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1697,21 +1687,21 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 759,
+      "modules_measured": 762,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 9003
+      "excluded_unresolved_consumers": 9074
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "available",
-    "annotation_revision": "4c055d711d9803bb8f7a33ba64110cd4963d199e",
+    "annotation_revision": "eaabffdcedf78dde4ddf248232dc30535937269d",
     "review_lag_commits": 0,
     "fingerprints": {
-      "lean_sources": "8d8204bcad96527a14f38dde1f0c997ee6fc4036dfba7edaa42d3b64eb5dfbb8",
-      "census": "126359cecd1d2bdd9bc3b52225249584cf030e962842aa41dd344e54002e2972",
-      "annotations": "0ecd17ec3b7af7144276b8c3811ec5b068665363116d4fdde7dfd5f136ddc32a"
+      "lean_sources": "0e6caa37751340a272d420eeaa815f72c2d639c3f01a6418e6a05b81702821ba",
+      "census": "92030f3b1b09c43be04c6afa0b31a8fabe6b1c74c1b17d46b967c3a454af3b4d",
+      "annotations": "3d99f3e8db2aaedc4b59723bd58917a942cb703b08e59f5fb3ddc2cf746de376"
     }
   }
 }
