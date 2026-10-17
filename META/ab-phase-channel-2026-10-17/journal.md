@@ -40,3 +40,8 @@ borrowed; no live-feed emitter or global lifecycle operation was invoked.
 - Scoped metadata and honesty scans passed. Three non-material Lean style
   warnings are disclosed. All seven failed attempts and their snapshots remain
   retained in the exact-member archive; no source evidence was silently replaced.
+
+- Normal signing/hooks created source commit `6117bbfe6275468a1c4d69207dee68990eb53392`. Signature verified good;
+  worktree observed clean. Gitleaks and bound checks passed. The catalogue guard
+  emitted a non-blocking drift warning without modifying the catalogue; no hook
+  was bypassed, and integrator-owned regeneration was deferred.
