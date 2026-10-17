@@ -39,8 +39,8 @@
   "build_result_line": "Build completed successfully (3367 jobs).",
   "build_log": {
     "path": "META/claude-wilson-decay-general-2026-10-16/build-WilsonStrongCouplingDecayGeneral.log.gz",
-    "sha256": "35a572e09a165a591125cb6057c7bd7e8530c0034f6b8e89730a9fbc1084489a",
-    "note": "gzip of the wrapper's .last-build-output for the final (second) wrapper run; only the new module was compiled, every upstream module was replayed from cache"
+    "sha256": "6300b0dbf49801c16e0974ae61ca982e92053f188bc61866792c882d843cab34",
+    "note": "gzip of the wrapper's .last-build-output for the polish rebuild after the docstring-only edit; the new module was genuinely recompiled ('Built ... (3.0s)', not 'Replayed'), every upstream module was replayed from cache"
   },
   "axioms": {
     "'PhysProof.WilsonStrongCouplingDecayGeneral.decayRateGen_four_eq_decayRate' depends on axioms": "[propext, Classical.choice, Quot.sound]",
@@ -49,9 +49,24 @@
     "'PhysProof.WilsonStrongCouplingDecayGeneral.general_prefactor_le' depends on axioms": "[propext, Classical.choice, Quot.sound]",
     "'PhysProof.WilsonStrongCouplingDecayGeneral.abs_covariance_general_uniform' depends on axioms": "[propext, Classical.choice, Quot.sound]"
   },
-  "axioms_note": "The five '#print axioms' lines above are copied from the build output. Every theorem in the file additionally carries assert_pure_kernel (rules out everything but propext/Classical.choice/Quot.sound) and the theorems carry assert_no_sorry; the build passed with those pins in place.",
+  "axioms_note": "The five '#print axioms' lines above are copied from the build output. All 14 theorems in the file carry assert_pure_kernel (14 pins; the def decayRateGen is not pinned), and 11 of them also carry assert_no_sorry (the three one-line 'decide' value lemmas degreeBound_two/three/four are pinned by assert_pure_kernel only); the build passed with those pins in place.",
   "sorry_count": 0,
   "warnings_on_new_file": 0,
+  "polish": {
+    "commit_polished": "4ea9cca9a928387e4671a5aa696fe0b7adf2ce9e",
+    "fixed": [
+      "Added docstrings to the three undocumented public theorems degreeBound_two, degreeBound_three, degreeBound_four (docstring lines only; every statement, proof, pin, #check and example is byte-identical to the accepted commit).",
+      "Corrected README.md and this file's axioms_note: 'every theorem carries assert_no_sorry' overstated the pins; the accurate count is 14 assert_pure_kernel pins and 11 assert_no_sorry pins (degreeBound_two/three/four carry only assert_pure_kernel).",
+      "Added the missing trailing newline to validation.json.",
+      "Rebuilt the module after the docstring edit; the source hash changed so Lake recompiled it instead of replaying the cached olean, which answers the verifier note that its own re-run was a cache hit. Exit 0, 3367 jobs, zero warnings on the new file, same five axiom lines. The archived log and sha256 are from this rebuild."
+    ],
+    "skipped": [
+      "The unused binder _hβ : 0 ≤ β in small_coupling_of_lt_threshold and small_coupling_half_of_le_threshold is left as is: removing it changes a theorem statement, which the polish contract forbids; it mirrors the frozen sibling four_prefactor_le.",
+      "session_id stays null: the worker loop that produced this receipt is not a numbered journal session and no session identity was recorded; several sibling receipts use null for the same reason, and inventing a number would be fabrication.",
+      "No @dashboard annotation exists in the file, so there is no desc count to correct.",
+      "The verifier remark that assert_pure_kernel emits no info line on success describes the pin utility, not this file; nothing to change here."
+    ]
+  },
   "controls": [
     "example : decayRateGen 4 (1/200) = decayRate (1/200) (two names, one number)",
     "example : 1/(4*degreeBound 4) = 1/80 and 1/(8*degreeBound 4) = 1/160 (derived thresholds reproduce the d=4 numerals)",
@@ -90,5 +105,5 @@
     "card_touching_le",
     "covariance_zero_coupling"
   ],
-  "recorded_at": "2026-10-17T04:26:42Z"
+  "recorded_at": "2026-10-17T04:37:12Z"
 }

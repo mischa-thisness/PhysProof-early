@@ -25,7 +25,9 @@ New file: `PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayGeneral.l
 - `abs_covariance_general_uniform`: rate `log 2`, prefactor uniform in rank and
   volume, zero-coupling endpoint included via `covariance_zero_coupling`.
 
-Every theorem carries `assert_no_sorry` and `assert_pure_kernel`; the five
+All 14 theorems carry `assert_pure_kernel`; 11 of them also carry
+`assert_no_sorry` (the three one-line `decide` value lemmas
+`degreeBound_two/three/four` are pinned by `assert_pure_kernel` only). The five
 `#print axioms` lines show only `propext, Classical.choice, Quot.sound`.
 
 ## What is NOT claimed
