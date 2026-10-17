@@ -26,3 +26,7 @@ Breaks down where: The guarantee requires fresh independent copies, a fixed plan
 ## Final compilation
 
 Normal full04 passed9,089 jobs, zero new-module warnings and zero root-linter errors at the final source hashes, including all25 strict guards. Independent review matched the final theory exactly and checked the bridge whitespace-only delta from target03. No further source edits or rebuilds are planned. This is local incremental compilation, not clean replay, integration or publication.
+
+## Signed source and evidence packaging
+
+The source/report commit16a8a34ad completed normal hooks and signing. The sorry-db guard issued a non-blocking catalogue-drift warning and left the catalogue unchanged; its canonical classification remains integrator work. The raw evidence archive matches its manifest and is explicitly added despite the repository archive ignore rule. No hook or signing check was bypassed.
