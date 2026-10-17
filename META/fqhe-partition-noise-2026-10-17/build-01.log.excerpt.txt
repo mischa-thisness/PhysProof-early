@@ -1,0 +1,63 @@
+✖ [3286/3286] Building PhysProof.Physics.CondensedMatter.PartitionNoise (5.5s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/PhysProof/Physics/CondensedMatter/PartitionNoise.lean -o /home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/build/lib/lean/PhysProof/Physics/CondensedMatter/PartitionNoise.olean -i /home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/build/lib/lean/PhysProof/Physics/CondensedMatter/PartitionNoise.ilean -c /home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/build/ir/PhysProof/Physics/CondensedMatter/PartitionNoise.c --setup /home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/build/ir/PhysProof/Physics/CondensedMatter/PartitionNoise.setup.json --json
+error: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:77:2: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  (μ.mean fun ω ↦ (q * f ω - μ.mean fun ω ↦ q * f ω) ^ 2) = q ^ 2 * μ.mean fun ω ↦ (f ω - μ.mean f) ^ 2
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.4049.1174} {β : α → Sort ?u.4049.1173} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+Ω : Type u_1
+inst✝ : Fintype Ω
+μ : Ensemble Ω
+q : ℝ
+f : Ω → ℝ
+⊢ (μ.mean fun ω ↦ (q * f ω - μ.mean fun ω ↦ q * f ω) ^ 2) = q ^ 2 * μ.mean fun ω ↦ (f ω - μ.mean f) ^ 2
+error: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:107:6: Failed to rewrite using equation theorems for `count`
+error: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:115:6: failed to synthesize instance of type class
+  Decidable (i = j)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:129:2: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+Ω : Type u_1
+ι : Type u_2
+inst✝¹ : Fintype Ω
+inst✝ : Fintype ι
+M : Trials Ω ι
+i j : ι
+hexpand :
+  (M.law.mean fun ω ↦ M.centered i ω * M.centered j ω) =
+    (M.law.mean fun ω ↦ indicator (M.transmitted i ω) * indicator (M.transmitted j ω)) - M.p ^ 2
+⊢ (M.law.mean fun ω ↦ indicator (M.transmitted i ω) * indicator (M.transmitted j ω)) - M.p ^ 2 = sorry
+error: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:140:63: unsolved goals
+Ω : Type u_1
+ι : Type u_2
+inst✝¹ : Fintype Ω
+inst✝ : Fintype ι
+M : Trials Ω ι
+hcenter : ∀ (ω : Ω), M.count ω - M.law.mean M.count = ∑ i, M.centered i ω
+⊢ ↑(Fintype.card ι) * sorry () = M.p * (1 - M.p) ∨ Fintype.card ι = 0
+error: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:163:6: Failed to rewrite using equation theorems for `charge`
+error: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:167:6: Failed to rewrite using equation theorems for `charge`
+warning: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:195:6: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:195:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+info: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:198:0: PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.variance_count.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2}
+  [Fintype Ω] [Fintype ι] (M : Trials Ω ι) : M.law.variance M.count = ↑(Fintype.card ι) * M.p * (1 - M.p)
+info: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:199:0: PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.partition_noise.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2}
+  [Fintype Ω] [Fintype ι] (M : Trials Ω ι) (q T : ℝ) : M.windowNoise q T = 2 * q * M.current q T * (1 - M.p)
+info: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:200:0: PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.inferred_charge_eq.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2}
+  [Fintype Ω] [Fintype ι] (M : Trials Ω ι) (hn : 0 < Fintype.card ι) {q T : ℝ} (hq : 0 < q) (hT : 0 < T) (hp : 0 < M.p)
+  (hp1 : M.p < 1) : inferredCharge (M.windowNoise q T) (M.current q T) M.p = q
+error: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:201:0: assert_pure_kernel failed: 'PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.variance_count' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:202:0: assert_pure_kernel failed: 'PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.partition_noise' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:203:0: assert_pure_kernel failed: 'PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.inferred_charge_eq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.CondensedMatter.PartitionNoise
+error: build failed

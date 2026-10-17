@@ -1,0 +1,74 @@
+{
+  "recorded_at_utc": "2026-10-17T16:51:28.718925+00:00",
+  "worktree": "/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof",
+  "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "agent": "codex-fqhe-partition-noise",
+  "session_id": null,
+  "environment": {
+    "LAKE_NO_EMIT": "1",
+    "PHYSPROOF_COORDINATION_ROLE": "worker"
+  },
+  "commands": {
+    "build-01.log": "bash scripts/lake-build.sh PhysProof.Physics.CondensedMatter.PartitionNoise",
+    "build-02.log": "bash scripts/lake-build.sh PhysProof.Physics.CondensedMatter.PartitionNoise",
+    "build-03.log": "bash scripts/lake-build.sh PhysProof.Physics.CondensedMatter.PartitionNoise",
+    "build-04.log": "bash scripts/lake-build.sh PhysProof.Validation.CondensedMatter.FQHEFractionalChargeTest",
+    "build-full-01.log": "bash scripts/lake-build.sh"
+  },
+  "final_source_hashes": {
+    "PhysProof/Physics/CondensedMatter/PartitionNoise.lean": "e7a028d834e73d1dd92f3d27fd6691b7d01907a37accf067311705d118be0763",
+    "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean": "0bcdf2d8b90116e716b0697c1691f87ba4a487e373f4cbdbb26b58c1d2bdf590",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "source_check": "Final inputs match checkpoint during full build; source unchanged since successful build-04. Earlier builds are development evidence, not the final source receipt.",
+  "logs": [
+    {
+      "raw_name": "build-01.log",
+      "gzip_file": "build-01.log.gz",
+      "raw_sha256": "3df04bdcc0825515df6386f5018cc6f459da1dd9a0d52d93d5d6a706c8710890",
+      "raw_bytes": 1205467,
+      "gzip_sha256": "9b9673cf13c594e229107b36b77f8ce3d9a42dafe4515d9dbdfc89aa8990c10c",
+      "result": "fail",
+      "readable_excerpt": "build-01.log.excerpt.txt"
+    },
+    {
+      "raw_name": "build-02.log",
+      "gzip_file": "build-02.log.gz",
+      "raw_sha256": "2162f24fc0552e120a9173dc4a232f39649228d523dc0dcb35e2ba567037b74f",
+      "raw_bytes": 1202296,
+      "gzip_sha256": "78812e3d94dce009367878037ac209a61b6d23d6443293fe0d7e1ce83f66d890",
+      "result": "pass",
+      "readable_excerpt": "build-02.log.excerpt.txt"
+    },
+    {
+      "raw_name": "build-03.log",
+      "gzip_file": "build-03.log.gz",
+      "raw_sha256": "515391695f540474a07c3305446ad95fec0068b5edbcfd65e09f6ccf45d23bdd",
+      "raw_bytes": 1202411,
+      "gzip_sha256": "3de9240aa703df00aa4ea9b7165c4a750fe51fb1c74a21c8fefbed2b678010c4",
+      "result": "pass",
+      "readable_excerpt": "build-03.log.excerpt.txt"
+    },
+    {
+      "raw_name": "build-04.log",
+      "gzip_file": "build-04.log.gz",
+      "raw_sha256": "6c979d14ebad487e42bc1d6bed4c46492082951c2cb5a9275aecf263d1234287",
+      "raw_bytes": 1569177,
+      "gzip_sha256": "6ab7ba38ce02f29c58912f20f01c2448a3e02762c9633fa9a157fe715e4669b3",
+      "result": "pass",
+      "readable_excerpt": "build-04.log.excerpt.txt"
+    },
+    {
+      "raw_name": "build-full-01.log",
+      "gzip_file": "build-full-01.log.gz",
+      "raw_sha256": "67c3ac8629fe8d6d9c0d4b4439031cd83fd25d42bd0d658110390cbbf01c3107",
+      "raw_bytes": 6060592,
+      "gzip_sha256": "de0a197d37aeaae511e2e98462aa7a8eafa109cdcf76e1da3c162917e1e98797",
+      "result": "pass",
+      "readable_excerpt": "build-full-01.log.excerpt.txt"
+    }
+  ],
+  "scope": "Local wrapper elaboration and full-root linting with new pure-kernel guards. No fresh external kernel replay, hosted CI, integration or publication claimed."
+}
