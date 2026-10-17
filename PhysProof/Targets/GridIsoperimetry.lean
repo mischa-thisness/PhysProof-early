@@ -521,6 +521,107 @@ theorem vonNeumannEntropy_symmDiff_le_half_log_add_boundary_sq {q : ℕ} (Ω : S
   exact (vonNeumannEntropy_le_half_log_boundary_sq Ω hΩ (symmDiff A B)).trans
     (mul_le_mul_of_nonneg_left hsq (by positivity))
 
+/-- Symmetric difference is invariant under simultaneous complementation of both regions. -/
+theorem symmDiff_compl_compl (A B : Finset (Vertex L)) :
+    symmDiff Aᶜ Bᶜ = symmDiff A B := by
+  ext v
+  simp only [Finset.mem_symmDiff, Finset.mem_compl]
+  tauto
+
+/-- Complementing the left argument complements the symmetric difference. -/
+theorem symmDiff_compl_left (A B : Finset (Vertex L)) :
+    symmDiff Aᶜ B = (symmDiff A B)ᶜ := by
+  ext v
+  simp only [Finset.mem_symmDiff, Finset.mem_compl]
+  tauto
+
+/-- Complementing the right argument complements the symmetric difference. -/
+theorem symmDiff_compl_right (A B : Finset (Vertex L)) :
+    symmDiff A Bᶜ = (symmDiff A B)ᶜ := by
+  ext v
+  simp only [Finset.mem_symmDiff, Finset.mem_compl]
+  tauto
+
+/-- The boundary of `symmDiff Aᶜ Bᶜ` equals the boundary of `symmDiff A B`. -/
+theorem boundary_symmDiff_compl_compl (A B : Finset (Vertex L)) :
+    boundary (symmDiff Aᶜ Bᶜ) = boundary (symmDiff A B) := by
+  rw [symmDiff_compl_compl]
+
+/-- Complementing the left region leaves the symmetric-difference boundary invariant. -/
+theorem boundary_symmDiff_compl_left (A B : Finset (Vertex L)) :
+    boundary (symmDiff Aᶜ B) = boundary (symmDiff A B) := by
+  rw [symmDiff_compl_left, boundary_compl]
+
+/-- Complementing the right region leaves the symmetric-difference boundary invariant. -/
+theorem boundary_symmDiff_compl_right (A B : Finset (Vertex L)) :
+    boundary (symmDiff A Bᶜ) = boundary (symmDiff A B) := by
+  rw [symmDiff_compl_right, boundary_compl]
+
+/-- **Pseudometric reflexivity:** `boundary (symmDiff A A) = 0`. -/
+@[simp] theorem boundary_symmDiff_self (A : Finset (Vertex L)) :
+    boundary (symmDiff A A) = 0 := by
+  simp [boundary_empty]
+
+/-- **Pseudometric symmetry:** `boundary (symmDiff A B) = boundary (symmDiff B A)`. -/
+theorem boundary_symmDiff_comm (A B : Finset (Vertex L)) :
+    boundary (symmDiff A B) = boundary (symmDiff B A) := by
+  rw [symmDiff_comm]
+
+/-- **Pseudometric triangle inequality on grid regions:**
+`boundary (symmDiff A C) ≤ boundary (symmDiff A B) + boundary (symmDiff B C)`. -/
+theorem boundary_symmDiff_triangle (A B C : Finset (Vertex L)) :
+    boundary (symmDiff A C) ≤ boundary (symmDiff A B) + boundary (symmDiff B C) := by
+  have hid : symmDiff (symmDiff A B) (symmDiff B C) = symmDiff A C := by
+    ext v
+    simp only [Finset.mem_symmDiff]
+    tauto
+  have h := boundary_symmDiff_le (symmDiff A B) (symmDiff B C)
+  rwa [hid] at h
+
+/-- **Zero-distance rigidity of the symmetric-difference boundary pseudometric:**
+On a non-empty `L × L` open grid (`[NeZero L]`), `boundary (symmDiff A B) = 0` forces
+`A = B` or `A = Bᶜ`. Thus `boundary (symmDiff · ·)` is a genuine metric on the quotient of
+grid regions modulo global complementation `{B, Bᶜ}`. -/
+theorem eq_or_eq_compl_of_boundary_symmDiff_eq_zero {A B : Finset (Vertex L)}
+    (hb : boundary (symmDiff A B) = 0) : A = B ∨ A = Bᶜ := by
+  rcases eq_empty_or_eq_univ_of_boundary_eq_zero hb with h0 | huniv
+  · left
+    ext v
+    have hv : v ∉ symmDiff A B := by simp [h0]
+    simp only [Finset.mem_symmDiff] at hv
+    tauto
+  · right
+    ext v
+    have hv : v ∈ symmDiff A B := by simp [huniv]
+    simp only [Finset.mem_symmDiff, Finset.mem_compl] at hv ⊢
+    tauto
+
+/-- **Pure-state entanglement entropy is constant on zero-boundary-distance equivalence classes:**
+If `boundary (symmDiff A B) = 0`, then `vonNeumannEntropy Ω A = vonNeumannEntropy Ω B` for
+every normalized pure state `Ω`. -/
+theorem vonNeumannEntropy_eq_of_boundary_symmDiff_eq_zero {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) {A B : Finset (Vertex L)}
+    (hb : boundary (symmDiff A B) = 0) :
+    vonNeumannEntropy Ω A = vonNeumannEntropy Ω B := by
+  rcases eq_or_eq_compl_of_boundary_symmDiff_eq_zero hb with rfl | rfl
+  · rfl
+  · exact vonNeumannEntropy_compl Ω hΩ B
+
+/-- **Perturbation stability of the boundary-squared entropy bound:**
+For any reference region `B`, the entanglement entropy of `A` is bounded by
+`(log q / 2) * (boundary B + boundary (symmDiff A B))²`. -/
+theorem vonNeumannEntropy_le_half_log_add_boundary_symmDiff_sq {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) :
+    vonNeumannEntropy Ω A ≤
+      (Real.log q / 2) * (boundary B + boundary (symmDiff A B)) ^ 2 := by
+  have hsub : boundary A ≤ boundary B + boundary (symmDiff A B) :=
+    boundary_le_add_boundary_symmDiff A B
+  have hsq : boundary A ^ 2 ≤ (boundary B + boundary (symmDiff A B)) ^ 2 :=
+    sq_le_sq'
+      (by linarith [boundary_nonneg A, boundary_nonneg B, boundary_nonneg (symmDiff A B)]) hsub
+  exact (vonNeumannEntropy_le_half_log_boundary_sq Ω hΩ A).trans
+    (mul_le_mul_of_nonneg_left hsq (by positivity))
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -560,6 +661,17 @@ example : boundary (symmDiff ({(0, 0)} : Finset (Vertex 2)) {(0, 1)}) ≤
 example : |boundary ({(0, 0)} : Finset (Vertex 2)) - boundary ({(0, 1)} : Finset (Vertex 2))| ≤
     boundary (symmDiff ({(0, 0)} : Finset (Vertex 2)) {(0, 1)}) :=
   abs_boundary_sub_boundary_le_boundary_symmDiff _ _
+
+example : boundary (symmDiff ({(0, 0)} : Finset (Vertex 2)) {(1, 1)}) ≤
+    boundary (symmDiff ({(0, 0)} : Finset (Vertex 2)) {(0, 1)}) +
+      boundary (symmDiff ({(0, 1)} : Finset (Vertex 2)) {(1, 1)}) :=
+  boundary_symmDiff_triangle _ _ _
+
+example : vonNeumannEntropy bellGridState ({(0, 1)} : Finset (Vertex 2)) ≤
+    (Real.log (2 : ℕ) / 2) *
+      (boundary ({(0, 0)} : Finset (Vertex 2)) +
+        boundary (symmDiff ({(0, 1)} : Finset (Vertex 2)) {(0, 0)})) ^ 2 :=
+  vonNeumannEntropy_le_half_log_add_boundary_symmDiff_sq bellGridState bellGridState_norm _ _
 
 -- PROBE 1 (verbatim)
 set_option linter.style.longLine false in
@@ -602,6 +714,18 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 #check vonNeumannEntropy_inter_le_half_log_add_boundary_sq
 #check vonNeumannEntropy_sdiff_le_half_log_add_boundary_sq
 #check vonNeumannEntropy_symmDiff_le_half_log_add_boundary_sq
+#check symmDiff_compl_compl
+#check symmDiff_compl_left
+#check symmDiff_compl_right
+#check boundary_symmDiff_compl_compl
+#check boundary_symmDiff_compl_left
+#check boundary_symmDiff_compl_right
+#check boundary_symmDiff_self
+#check boundary_symmDiff_comm
+#check boundary_symmDiff_triangle
+#check eq_or_eq_compl_of_boundary_symmDiff_eq_zero
+#check vonNeumannEntropy_eq_of_boundary_symmDiff_eq_zero
+#check vonNeumannEntropy_le_half_log_add_boundary_symmDiff_sq
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -640,5 +764,17 @@ assert_pure_kernel abs_boundary_sub_boundary_le_boundary_symmDiff
 assert_pure_kernel vonNeumannEntropy_inter_le_half_log_add_boundary_sq
 assert_pure_kernel vonNeumannEntropy_sdiff_le_half_log_add_boundary_sq
 assert_pure_kernel vonNeumannEntropy_symmDiff_le_half_log_add_boundary_sq
+assert_pure_kernel symmDiff_compl_compl
+assert_pure_kernel symmDiff_compl_left
+assert_pure_kernel symmDiff_compl_right
+assert_pure_kernel boundary_symmDiff_compl_compl
+assert_pure_kernel boundary_symmDiff_compl_left
+assert_pure_kernel boundary_symmDiff_compl_right
+assert_pure_kernel boundary_symmDiff_self
+assert_pure_kernel boundary_symmDiff_comm
+assert_pure_kernel boundary_symmDiff_triangle
+assert_pure_kernel eq_or_eq_compl_of_boundary_symmDiff_eq_zero
+assert_pure_kernel vonNeumannEntropy_eq_of_boundary_symmDiff_eq_zero
+assert_pure_kernel vonNeumannEntropy_le_half_log_add_boundary_symmDiff_sq
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw
