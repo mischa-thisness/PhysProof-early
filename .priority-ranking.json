@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-16T23:49:19.446466",
+  "generated": "2026-10-17T01:03:39.592410",
   "total_scored": 8,
   "frontier_count": 0,
   "targets": [
@@ -44,26 +44,6 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2068,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 54,
-      "components": {
-        "base": 64,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
       "line": 587,
@@ -84,14 +64,34 @@
       "triage_verdict": "FATIGUED"
     },
     {
+      "name": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 2068,
+      "kind": "theorem",
+      "difficulty": "very-hard",
+      "score": 18,
+      "components": {
+        "base": 28,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
       "name": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
       "line": 574,
       "kind": "theorem",
       "difficulty": "very-hard",
-      "score": 14,
+      "score": 17,
       "components": {
-        "base": 24,
+        "base": 27,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -109,9 +109,9 @@
       "line": 198,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 7,
+      "score": 10,
       "components": {
-        "base": 17,
+        "base": 20,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -129,9 +129,9 @@
       "line": 403,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 4,
+      "score": 7,
       "components": {
-        "base": 14,
+        "base": 17,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -149,9 +149,9 @@
       "line": 60,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": -3,
+      "score": -6,
       "components": {
-        "base": 7,
+        "base": 4,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,

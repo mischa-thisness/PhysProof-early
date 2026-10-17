@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "s960-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "960",
+  "investigation_id": "schwartz-os-block-symmetries-2026-10-17",
+  "investigation_ids": [
+    "schwartz-os-block-symmetries-2026-10-17",
+    "wilson-transfer-l2-sqrt-cs-2026-10-17",
+    "grid-isoperimetry-connected-boundary-2026-10-17"
+  ],
+  "title": "Schwartz-space Osterwalder-Schrader block symmetries, L2 transfer Cauchy-Schwarz inequality, and open-grid cut-connectedness",
+  "outcome": "Completed R4 re-derivation 1/4 on Wightman_massGap_implies_OS_massGap (Reconstruction.lean:2068), proved 16 pure-kernel Schwartz-space OS block translation, time-reflection, point-permutation, and positive-time subspace invariance theorems in SchwartzTestFunctions.lean (89f4d1a97), proved 6 pure-kernel polarized L2 transfer inner-product factorization, Cauchy-Schwarz, and odd-power semigroup theorems in WilsonTransferL2SquareRoot.lean (5cbda35a8), proved 7 pure-kernel open-grid cut-connectedness, zero-boundary entanglement vanishing, and bounded-perimeter linear area-law theorems in GridIsoperimetry.lean (d3d281337), verified a full 9,079-job build, and rebuilt the Proof Atlas.",
+  "changes": [
+    "Proved blockDisp_zero, blockDisp_neg, blockDisp_add, blockTranslate_zero, blockTranslate_inverse, integral_blockTranslate, unitBump_not_blockCoboundary, timeReflectConfig_involutive, timeReflect_involutive, blockPermConfig_one, blockPermConfig_symm_apply, permute_one, permute_symm_apply, positiveTimeSubmodule, SupportedInPositiveTime.permute, and SupportedInPositiveTime.blockTranslate_of_time_nonneg in PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean.",
+    "Proved inner_transfer_eq_inner_sqrtTransfer, im_inner_transfer_self_eq_zero, norm_inner_transfer_le_mul_norm_sqrtTransfer, norm_inner_transfer_sq_le_re_inner_mul_re_inner, sqrtTransfer_comm_transfer, and sqrtTransfer_pow_two_mul_add_one in PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean.",
+    "Proved boundary_nonneg, boundary_compl, card_crossingEdge_eq_zero_iff, min_card_eq_zero_of_boundary_eq_zero, eq_empty_or_eq_univ_of_boundary_eq_zero, vonNeumannEntropy_eq_zero_of_boundary_eq_zero, and vonNeumannEntropy_le_linear_boundary_of_boundary_le in PhysProof/Targets/GridIsoperimetry.lean.",
+    "Completed R4 re-derivation 1/4 on Wightman_massGap_implies_OS_massGap (Reconstruction.lean:2068) and updated data/progress-evidence.json reviewed_revision to d3d2813379be743194dd94f8acc1d08dca56ba6f."
+  ],
+  "uncertainty": "Legacy OSTheory remains a subsingleton (OSTheoryCollapse.OSTheory_eq_trivial) until block O(4) rotations, positive-time tensor-product reflection positivity, clustering, and connected two-point decay are jointly migrated across the 143 direct OSTheory consumers.",
+  "next_decision": "Extend SchwartzTestFunctions.lean with block O(4) rotations and time-reflection/translation intertwining, and review/integrate the six active Claude Fable Constructive QFT and Minlos worker branches once submitted.",
+  "evidence": [
+    {
+      "label": "Schwartz-space OS block symmetries validation receipt",
+      "path": "META/schwartz-os-block-symmetries-2026-10-17/validation.json"
+    },
+    {
+      "label": "Wilson L2 transfer Cauchy-Schwarz validation receipt",
+      "path": "META/wilson-transfer-l2-sqrt-cs-2026-10-17/validation.json"
+    },
+    {
+      "label": "Grid isoperimetry cut-connectedness validation receipt",
+      "path": "META/grid-isoperimetry-connected-boundary-2026-10-17/validation.json"
+    },
+    {
+      "label": "Session 960 journal",
+      "path": "JOURNAL/session-960.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T06:58:00.000000Z"
+}

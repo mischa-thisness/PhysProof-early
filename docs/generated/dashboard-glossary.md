@@ -153,7 +153,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed the analogy equat
 <p>Source: <code>docs/WITNESS-DEPTH.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
+Source review needs renewal · source changed: docs/WITNESS-DEPTH.md
 
 ## session {#session}
 
@@ -3515,7 +3515,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Replaced fixed line-count
 <p>A registry entry records work to do; it does not prove the result or make every consumer depend on it. An admitted axiom appears in #print axioms only when that declaration’s measured dependency closure reaches it.</p>
 <p>The ledger is a labelled unpaid construction obligation, not a receipt showing it has been paid.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Qualified the claim that every ledger entry appears under every axiom report.
+Source review needs renewal · source changed: PhysProof/Axioms/MathLibDebt.lean
 
 ## axiom-discharge {#axiom-discharge}
 

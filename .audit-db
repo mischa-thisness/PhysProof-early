@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-16T23:17:12.861240",
+  "generated": "2026-10-17T00:08:14.667976",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 758,
+    "files_audited": 761,
     "files_with_findings": 15,
-    "files_clean": 743,
+    "files_clean": 746,
     "integrity_avg": 97
   },
   "findings": [
@@ -170,21 +170,21 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1735,
+      "line": 1842,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1737,
+      "line": 1846,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1739,
+      "line": 1850,
       "declaration": "freeScalarField_twoPoint"
     },
     {
@@ -1960,7 +1960,7 @@
       "phase": 10,
       "integrity": 100,
       "findings": 1,
-      "auditDate": "2026-10-16"
+      "auditDate": "2026-10-17"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -2768,6 +2768,16 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Mathlib/LpSeparable.lean",
+      "id": "lp_separable",
+      "label": "Separability of lp over a countable index",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-16"
+    },
+    {
       "file": "PhysProof/Mathlib/MatrixMeasurableSpace.lean",
       "id": "matrix_measurable_space",
       "label": "Borel measurable structure on complex matrices",
@@ -3453,6 +3463,14 @@
       "auditDate": "2026-08-26"
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonLatticeSeparation.lean",
+      "id": "wilson_lattice_separation",
+      "label": "Torus sup-distance lower-bounds plaquette-graph separation; M2 decay in lattice distance",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
       "id": "wilson_plaquette_bounds",
       "label": "The Wilson plaquette action lies in [0,2] and its weight factorises",
@@ -3791,7 +3809,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-10-16"
+      "auditDate": "2026-10-17"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -3904,7 +3922,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-10-16"
+      "auditDate": "2026-10-17"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

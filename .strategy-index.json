@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-16T23:49:18.559237",
+  "generated": "2026-10-17T01:03:38.541685",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40293,6 +40293,37 @@
         "transfer (N := N) \u03bd h\u03b2 ^ n",
         "3517/3517"
       ]
+    },
+    {
+      "description": "**What worked:** Using `LinearEquiv.toContinuousLinearEquiv` on the finite-dimensional space `Configuration n = EuclideanSpace \u211d (Fin (4 * n))` in `SchwartzTestFunctions.lean` converted coordinatewise",
+      "session": 960,
+      "heading": "What worked",
+      "sorry_refs": [
+        "LinearEquiv.toContinuousLinearEquiv",
+        "Configuration n = EuclideanSpace \u211d (Fin (4 * n))",
+        "SchwartzTestFunctions.lean",
+        "timeReflectLinearEquiv",
+        "blockPermLinearEquiv",
+        "Configuration n \u2243L[\u211d] Configuration n",
+        "SchwartzMap.compCLMOfContinuousLinearEquiv",
+        "Test n",
+        "rfl"
+      ]
+    },
+    {
+      "description": "**What didn't:** In `SupportedInPositiveTime.permute`, rewriting `hblk : (\u27e8(4 * (\u03c3 k : \u2115)) / 4, _\u27e9 : Fin n) = \u03c3 k` before `ext` failed with a dependent-motive error because the `Fin (4 * n)` bound pro",
+      "session": 960,
+      "heading": "What worked",
+      "sorry_refs": [
+        "SupportedInPositiveTime.permute",
+        "hblk : (\u27e8(4 * (\u03c3 k : \u2115)) / 4, _\u27e9 : Fin n) = \u03c3 k",
+        "ext",
+        "Fin (4 * n)",
+        "Fin n",
+        "ext",
+        "\u2115",
+        "simp [hmod]"
+      ]
     }
   ],
   "successful_strategies": [
@@ -44581,6 +44612,21 @@
       "type": "discovery",
       "context": "RenormalizationGroup.uv_stability",
       "description": "Completed s959 R4 re-derivation (unit 5/5) of uv_stability: s958 landed explicit block-spin kinematics (WilsonBlockOperator.blockSpinOperator, WilsonBlockDynamics.energy_eq_sum_residual), narrowing the gap to Charter Layer 11, but BlockSpinTransformation.effectiveCoupling is still a free function fi"
+    },
+    {
+      "type": "strategy",
+      "context": "session_960",
+      "description": "session 960: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Wightman_massGap_implies_OS_massGap",
+      "description": "Session 960: complete R4 re-derivation unit (1/4) on Wightman_massGap_implies_OS_massGap, build a new pure-kernel brick extending the SchwartzTestFunctions OS repair prototype (block time-reflection and block translation on Schwartz test functions), and integrate submitted worker branches || We begi"
+    },
+    {
+      "type": "discovery",
+      "context": "Reconstruction.Wightman_massGap_implies_OS_massGap",
+      "description": "Completed s960 R4 re-derivation (unit 1/4) of Wightman_massGap_implies_OS_massGap: OSTheoryCollapse.OSTheory_eq_trivial still forces S_n = 0 on all-functions Schwinger functionals, while SchwartzTestFunctions.lean supplies the pure-kernel non-collapsing domain Test n := SchwartzMap (Configuration n)"
     }
   ],
   "effectiveness": [
@@ -50177,10 +50223,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5525,
+    "journal_insights": 5527,
     "successful_attempts": 332,
     "failed_attempts": 264,
-    "activity_events": 22,
+    "activity_events": 25,
     "effectiveness_scored": 364
   },
   "by_module": {
