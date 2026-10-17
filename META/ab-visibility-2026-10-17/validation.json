@@ -1,0 +1,75 @@
+{
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/AharonovBohmVisibility.lean": "478a8f7a9a02f430cc31368b361f00ef20c57950bc74a68ad55141208f742abc",
+    "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean": "e12e2e249d7ee2d70473839b21d4fb014d9d07e235f5e16c44f6978c9380a2e9"
+  },
+  "targeted_build": {
+    "attempt": "build-07",
+    "exit": 0,
+    "jobs": 8275
+  },
+  "full_build": {
+    "attempt": "build-full-09",
+    "exit": 0,
+    "jobs": 9083,
+    "kind": "incremental private writable cache; root and both new modules explicitly named"
+  },
+  "strict_axiom_guards": 29,
+  "guard_list": {
+    "PhysProof/Physics/Quantum/AharonovBohmVisibility.lean": [
+      "norm_phase",
+      "pathState_normalized",
+      "splitter_link",
+      "born_overlap",
+      "common_phase_invisible",
+      "ports_normalized",
+      "outputState_normalized",
+      "born_bounds",
+      "orthogonal_flat",
+      "real_overlap_fringe",
+      "real_overlap_bound",
+      "attained_extrema",
+      "contrast_eq_overlap",
+      "referenceRecord_norm",
+      "tiltedRecord_norm",
+      "records_overlap",
+      "intermediate_control",
+      "orthogonal_control",
+      "complex_overlap_control"
+    ],
+    "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean": [
+      "flux_readout",
+      "path_record_to_flux",
+      "ideal_recovered",
+      "unbiased_orientation_ambiguity",
+      "orientation_difference",
+      "quadrature_readout",
+      "biased_reference_control",
+      "recorded_flux_flat",
+      "one_fluxon_partial_fringe",
+      "stored_measurement_preserved"
+    ]
+  },
+  "new_module_warnings": 0,
+  "failed_attempts": [
+    {
+      "attempt": "build-01",
+      "exit": 1,
+      "source_frozen": true
+    },
+    {
+      "attempt": "build-02",
+      "exit": 1,
+      "source_frozen": true
+    },
+    {
+      "attempt": "build-03",
+      "exit": 1,
+      "source_frozen": true
+    }
+  ],
+  "kernel_replay": "Not performed; strict local axiom closure and cached compilation are separate evidence.",
+  "source_provenance": "Primary optical record model and visibility convention; inherited AB phase audit; electron uncertainty unresolved.",
+  "preservation": "Eight original source/root/pin files byte-identical; see preserved-source.json.",
+  "independent_review": "See independent-review.json for exact source binding and scope."
+}
