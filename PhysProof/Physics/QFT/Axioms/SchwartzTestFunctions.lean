@@ -1649,6 +1649,287 @@ theorem osInnerProduct_osTimeTranslate_symm {n : ℕ} (B : Test n →ₗ[ℝ] Te
     (timeSpacetime t) (by simpa [timeSpacetime_coord] using ht)
     (spaceReflectSpacetime_timeSpacetime t) x y
 
+@[simp] theorem timeSpacetime_zero : timeSpacetime 0 = 0 := by
+  apply (WithLp.equiv 2 (Fin 4 → ℝ)).injective
+  funext j
+  simp [timeSpacetime_coord]
+
+theorem timeSpacetime_add (s t : ℝ) :
+    timeSpacetime (s + t) = timeSpacetime s + timeSpacetime t := by
+  apply (WithLp.equiv 2 (Fin 4 → ℝ)).injective
+  funext j
+  change WithLp.equiv 2 (Fin 4 → ℝ) (timeSpacetime (s + t)) j =
+    WithLp.equiv 2 (Fin 4 → ℝ) (timeSpacetime s) j +
+      WithLp.equiv 2 (Fin 4 → ℝ) (timeSpacetime t) j
+  rw [timeSpacetime_coord, timeSpacetime_coord, timeSpacetime_coord]
+  split_ifs <;> ring
+
+theorem timeSpacetime_neg (t : ℝ) :
+    timeSpacetime (-t) = -timeSpacetime t := by
+  apply (WithLp.equiv 2 (Fin 4 → ℝ)).injective
+  funext j
+  change WithLp.equiv 2 (Fin 4 → ℝ) (timeSpacetime (-t)) j =
+    -WithLp.equiv 2 (Fin 4 → ℝ) (timeSpacetime t) j
+  rw [timeSpacetime_coord, timeSpacetime_coord]
+  split_ifs <;> ring
+
+@[simp] theorem timeReflectSpacetime_timeSpacetime (t : ℝ) :
+    timeReflectSpacetime (timeSpacetime t) = timeSpacetime (-t) := by
+  rw [← neg_inj, neg_timeReflectSpacetime_eq_spaceReflectSpacetime,
+    spaceReflectSpacetime_timeSpacetime, ← timeSpacetime_neg, neg_neg]
+
+/-- Congruence for `osBlockTranslate` across equal forward-time spacetime displacements and
+proof-irrelevant non-negativity witnesses. -/
+theorem osBlockTranslate_congr {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    {a b : Spacetime} (hab : a = b)
+    (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) a 0)
+    (hb : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) b 0) :
+    osBlockTranslate B hB hT a ha = osBlockTranslate B hB hT b hb := by
+  subst hab
+  rfl
+
+/-- Congruence for `osTimeTranslate` across equal Euclidean times `s = t` and proof-irrelevant
+non-negativity witnesses `hs : 0 ≤ s`, `ht : 0 ≤ t`. -/
+theorem osTimeTranslate_congr {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    {s t : ℝ} (hst : s = t) (hs : 0 ≤ s) (ht : 0 ≤ t) :
+    osTimeTranslate B hB hT s hs = osTimeTranslate B hB hT t ht := by
+  subst hst
+  rfl
+
+@[simp] theorem osTimeTranslate_mk {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (t : ℝ) (ht : 0 ≤ t) (f : positiveTimeSubmodule n) :
+    osTimeTranslate B hB hT t ht (osQuotientMk B hB f) =
+      osQuotientMk B hB
+        (positiveTimeBlockTranslate (timeSpacetime t)
+          (by simpa [timeSpacetime_coord] using ht) f) :=
+  rfl
+
+@[simp] theorem osTimeTranslate_zero {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (h0 : 0 ≤ (0 : ℝ) := le_rfl) (x : OSPreHilbert B hB) :
+    osTimeTranslate B hB hT 0 h0 x = x := by
+  unfold osTimeTranslate
+  rw [osBlockTranslate_congr B hB hT timeSpacetime_zero
+    (by simp [timeSpacetime_coord]) (by simp)]
+  exact osBlockTranslate_zero B hB hT (by simp) x
+
+/-- **Semigroup composition law for `osTimeTranslate` on `OSPreHilbert B hB`:**
+`T(s + t) x = T(s) (T(t) x)` for all `s, t ≥ 0`. -/
+theorem osTimeTranslate_add {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (s t : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ t)
+    (hst : 0 ≤ s + t := add_nonneg hs ht) (x : OSPreHilbert B hB) :
+    osTimeTranslate B hB hT (s + t) hst x =
+      osTimeTranslate B hB hT s hs (osTimeTranslate B hB hT t ht x) := by
+  unfold osTimeTranslate
+  rw [osBlockTranslate_congr B hB hT (timeSpacetime_add s t)
+    (by simpa [timeSpacetime_coord] using hst)
+    (time_nonneg_add (by simpa [timeSpacetime_coord] using hs)
+      (by simpa [timeSpacetime_coord] using ht))]
+  exact osBlockTranslate_add B hB hT (timeSpacetime s) (timeSpacetime t)
+    (by simpa [timeSpacetime_coord] using hs)
+    (by simpa [timeSpacetime_coord] using ht)
+    (time_nonneg_add (by simpa [timeSpacetime_coord] using hs)
+      (by simpa [timeSpacetime_coord] using ht)) x
+
+theorem osTimeTranslate_mul_eq_add {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (s t : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ t)
+    (hst : 0 ≤ s + t := add_nonneg hs ht) :
+    osTimeTranslate B hB hT s hs * osTimeTranslate B hB hT t ht =
+      osTimeTranslate B hB hT (s + t) hst :=
+  LinearMap.ext fun x => (osTimeTranslate_add B hB hT s t hs ht hst x).symm
+
+theorem osTimeTranslate_comm {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (s t : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ t) (x : OSPreHilbert B hB) :
+    osTimeTranslate B hB hT s hs (osTimeTranslate B hB hT t ht x) =
+      osTimeTranslate B hB hT t ht (osTimeTranslate B hB hT s hs x) := by
+  rw [← osTimeTranslate_add B hB hT s t hs ht (add_nonneg hs ht) x,
+    ← osTimeTranslate_add B hB hT t s ht hs (add_nonneg ht hs) x,
+    osTimeTranslate_congr B hB hT (add_comm s t) (add_nonneg hs ht) (add_nonneg ht hs)]
+
+theorem osInnerProduct_osTimeTranslate_add {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (s t : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ t)
+    (hst : 0 ≤ s + t := add_nonneg hs ht) (x y : OSPreHilbert B hB) :
+    osInnerProduct B hB x (osTimeTranslate B hB hT (s + t) hst y) =
+      osInnerProduct B hB (osTimeTranslate B hB hT s hs x)
+        (osTimeTranslate B hB hT t ht y) := by
+  rw [osTimeTranslate_add B hB hT s t hs ht hst y,
+    ← osInnerProduct_osTimeTranslate_symm B hB hT s hs x]
+
+/-- **Half-step square-root factorization of `osTimeTranslate` on `OSPreHilbert B hB`:**
+`⟪x, T(t) x⟫_OS = ⟪T(t/2) x, T(t/2) x⟫_OS` for every `t ≥ 0`. -/
+theorem osInnerProduct_osTimeTranslate_self_eq_half {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (t : ℝ) (ht : 0 ≤ t) (x : OSPreHilbert B hB) :
+    osInnerProduct B hB x (osTimeTranslate B hB hT t ht x) =
+      osInnerProduct B hB
+        (osTimeTranslate B hB hT (t / 2) (by linarith) x)
+        (osTimeTranslate B hB hT (t / 2) (by linarith) x) := by
+  have hhalf : 0 ≤ t / 2 := by linarith
+  rw [← osInnerProduct_osTimeTranslate_add B hB hT (t / 2) (t / 2) hhalf hhalf
+    (add_nonneg hhalf hhalf) x x,
+    osTimeTranslate_congr B hB hT (add_halves t) (add_nonneg hhalf hhalf) ht]
+
+/-- **Positivity of the Euclidean time-translation semigroup `osTimeTranslate`:**
+`0 ≤ ⟪x, T(t) x⟫_OS` for every `t ≥ 0` and `x ∈ OSPreHilbert B hB`. -/
+theorem osInnerProduct_osTimeTranslate_self_nonneg {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (t : ℝ) (ht : 0 ≤ t) (x : OSPreHilbert B hB) :
+    0 ≤ osInnerProduct B hB x (osTimeTranslate B hB hT t ht x) := by
+  rw [osInnerProduct_osTimeTranslate_self_eq_half B hB hT t ht x]
+  exact osInnerProduct_self_nonneg B hB _
+
+/-- **Additive OS semigroup Cauchy–Schwarz log-convexity:** for all `s, t ≥ 0`,
+`⟪x, T(s + t) x⟫_OS ^ 2 ≤ ⟪x, T(2 * s) x⟫_OS * ⟪x, T(2 * t) x⟫_OS`. -/
+theorem osInnerProduct_osTimeTranslate_add_self_sq_le {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (s t : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ t)
+    (hst : 0 ≤ s + t := add_nonneg hs ht)
+    (h2s : 0 ≤ 2 * s := by linarith) (h2t : 0 ≤ 2 * t := by linarith)
+    (x : OSPreHilbert B hB) :
+    osInnerProduct B hB x (osTimeTranslate B hB hT (s + t) hst x) ^ 2 ≤
+      osInnerProduct B hB x (osTimeTranslate B hB hT (2 * s) h2s x) *
+        osInnerProduct B hB x (osTimeTranslate B hB hT (2 * t) h2t x) := by
+  rw [osInnerProduct_osTimeTranslate_add B hB hT s t hs ht hst x x]
+  have hcs := osInnerProduct_cauchy_schwarz B hB
+    (osTimeTranslate B hB hT s hs x) (osTimeTranslate B hB hT t ht x)
+  have hs2 : osInnerProduct B hB (osTimeTranslate B hB hT s hs x)
+      (osTimeTranslate B hB hT s hs x) =
+      osInnerProduct B hB x (osTimeTranslate B hB hT (2 * s) h2s x) := by
+    rw [← osInnerProduct_osTimeTranslate_add B hB hT s s hs hs (add_nonneg hs hs) x x,
+      osTimeTranslate_congr B hB hT (by ring : s + s = 2 * s) (add_nonneg hs hs) h2s]
+  have ht2 : osInnerProduct B hB (osTimeTranslate B hB hT t ht x)
+      (osTimeTranslate B hB hT t ht x) =
+      osInnerProduct B hB x (osTimeTranslate B hB hT (2 * t) h2t x) := by
+    rw [← osInnerProduct_osTimeTranslate_add B hB hT t t ht ht (add_nonneg ht ht) x x,
+      osTimeTranslate_congr B hB hT (by ring : t + t = 2 * t) (add_nonneg ht ht) h2t]
+  rwa [hs2, ht2] at hcs
+
+/-- **OS semigroup Cauchy–Schwarz log-convexity:** for every `t ≥ 0` and `x ∈ OSPreHilbert B hB`,
+`⟪x, T(t) x⟫_OS ^ 2 ≤ ⟪x, x⟫_OS * ⟪x, T(2 * t) x⟫_OS`. -/
+theorem osInnerProduct_osTimeTranslate_self_sq_le {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (t : ℝ) (ht : 0 ≤ t) (h2t : 0 ≤ 2 * t := by linarith)
+    (x : OSPreHilbert B hB) :
+    osInnerProduct B hB x (osTimeTranslate B hB hT t ht x) ^ 2 ≤
+      osInnerProduct B hB x x *
+        osInnerProduct B hB x (osTimeTranslate B hB hT (2 * t) h2t x) := by
+  have h := osInnerProduct_osTimeTranslate_add_self_sq_le B hB hT 0 t le_rfl ht
+    (by linarith) (by linarith) h2t x
+  rw [osTimeTranslate_congr B hB hT (zero_add t) (by linarith) ht,
+    osTimeTranslate_congr B hB hT (mul_zero 2) (by linarith) le_rfl,
+    osTimeTranslate_zero B hB hT le_rfl x] at h
+  exact h
+
+/-- **Dyadic kernel halving for `osTimeTranslate`:** if `T(2t) x = 0` in `OSPreHilbert B hB`,
+then `T(t) x = 0`. -/
+theorem osTimeTranslate_eq_zero_of_two_mul_eq_zero {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (t : ℝ) (ht : 0 ≤ t) (h2t : 0 ≤ 2 * t := by linarith)
+    {x : OSPreHilbert B hB}
+    (h : osTimeTranslate B hB hT (2 * t) h2t x = 0) :
+    osTimeTranslate B hB hT t ht x = 0 := by
+  rw [← osInnerProduct_self_eq_zero_iff B hB]
+  rw [← osInnerProduct_osTimeTranslate_add B hB hT t t ht ht (add_nonneg ht ht) x x,
+    osTimeTranslate_congr B hB hT (by ring : t + t = 2 * t) (add_nonneg ht ht) h2t,
+    h, map_zero]
+
+/-- **Discrete lattice-step iterate identity:** the `k`-th operator power of the single-step
+Euclidean time translation `osTimeTranslate B hB hT a ha` equals translation by `k * a`. -/
+theorem osTimeTranslate_pow {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (a : ℝ) (ha : 0 ≤ a) (k : ℕ) :
+    osTimeTranslate B hB hT a ha ^ k =
+      osTimeTranslate B hB hT ((k : ℝ) * a) (mul_nonneg (Nat.cast_nonneg k) ha) := by
+  induction k with
+  | zero =>
+    exact LinearMap.ext fun x => by simp [osTimeTranslate_zero]
+  | succ k ih =>
+    rw [pow_succ', ih, osTimeTranslate_mul_eq_add]
+    exact osTimeTranslate_congr B hB hT (by push_cast; ring) _ _
+
+theorem osInnerProduct_osTimeTranslate_pow_symm {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (hT : IsBlockTranslateInvariant B)
+    (a : ℝ) (ha : 0 ≤ a) (k : ℕ) (x y : OSPreHilbert B hB) :
+    osInnerProduct B hB ((osTimeTranslate B hB hT a ha ^ k) x) y =
+      osInnerProduct B hB x ((osTimeTranslate B hB hT a ha ^ k) y) := by
+  rw [osTimeTranslate_pow B hB hT a ha k]
+  exact osInnerProduct_osTimeTranslate_symm B hB hT ((k : ℝ) * a)
+    (mul_nonneg (Nat.cast_nonneg k) ha) x y
+
+theorem osInnerProduct_osTimeTranslate_pow_self_nonneg {n : ℕ}
+    (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ) (hB : IsOSReflectionPositive B)
+    (hT : IsBlockTranslateInvariant B) (a : ℝ) (ha : 0 ≤ a) (k : ℕ)
+    (x : OSPreHilbert B hB) :
+    0 ≤ osInnerProduct B hB x ((osTimeTranslate B hB hT a ha ^ k) x) := by
+  rw [osTimeTranslate_pow B hB hT a ha k]
+  exact osInnerProduct_osTimeTranslate_self_nonneg B hB hT ((k : ℝ) * a)
+    (mul_nonneg (Nat.cast_nonneg k) ha) x
+
+/-- **Discrete lattice-step OS log-convexity bridge (additive steps `j + k`):**
+for any lattice spacing `a ≥ 0` and discrete steps `j, k : ℕ`,
+`⟪x, T(a)^(j+k) x⟫_OS ^ 2 ≤ ⟪x, T(a)^(2j) x⟫_OS * ⟪x, T(a)^(2k) x⟫_OS`,
+matching `re_inner_transfer_pow_add_self_sq_le` in `WilsonTransferL2SquareRoot.lean`. -/
+theorem osInnerProduct_osTimeTranslate_pow_add_self_sq_le {n : ℕ}
+    (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ) (hB : IsOSReflectionPositive B)
+    (hT : IsBlockTranslateInvariant B) (a : ℝ) (ha : 0 ≤ a) (j k : ℕ)
+    (x : OSPreHilbert B hB) :
+    osInnerProduct B hB x ((osTimeTranslate B hB hT a ha ^ (j + k)) x) ^ 2 ≤
+      osInnerProduct B hB x ((osTimeTranslate B hB hT a ha ^ (2 * j)) x) *
+        osInnerProduct B hB x ((osTimeTranslate B hB hT a ha ^ (2 * k)) x) := by
+  rw [osTimeTranslate_pow B hB hT a ha (j + k),
+    osTimeTranslate_pow B hB hT a ha (2 * j),
+    osTimeTranslate_pow B hB hT a ha (2 * k)]
+  have hj : 0 ≤ (j : ℝ) * a := mul_nonneg (Nat.cast_nonneg j) ha
+  have hk : 0 ≤ (k : ℝ) * a := mul_nonneg (Nat.cast_nonneg k) ha
+  have h := osInnerProduct_osTimeTranslate_add_self_sq_le B hB hT
+    ((j : ℝ) * a) ((k : ℝ) * a) hj hk (add_nonneg hj hk) (by linarith) (by linarith) x
+  rw [osTimeTranslate_congr B hB hT
+    (by push_cast; ring : (j : ℝ) * a + (k : ℝ) * a = ((j + k : ℕ) : ℝ) * a)
+    (add_nonneg hj hk) (mul_nonneg (Nat.cast_nonneg (j + k)) ha),
+    osTimeTranslate_congr B hB hT
+    (by push_cast; ring : 2 * ((j : ℝ) * a) = ((2 * j : ℕ) : ℝ) * a)
+    (by linarith) (mul_nonneg (Nat.cast_nonneg (2 * j)) ha),
+    osTimeTranslate_congr B hB hT
+    (by push_cast; ring : 2 * ((k : ℝ) * a) = ((2 * k : ℕ) : ℝ) * a)
+    (by linarith) (mul_nonneg (Nat.cast_nonneg (2 * k)) ha)] at h
+  exact h
+
+/-- **Three-step consecutive discrete OS log-convexity on `OSPreHilbert B hB`:**
+`⟪x, T(a)^(k+1) x⟫_OS ^ 2 ≤ ⟪x, T(a)^k x⟫_OS * ⟪x, T(a)^(k+2) x⟫_OS`,
+matching `re_inner_transfer_pow_succ_self_sq_le` in `WilsonTransferL2SquareRoot.lean`. -/
+theorem osInnerProduct_osTimeTranslate_pow_succ_self_sq_le {n : ℕ}
+    (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ) (hB : IsOSReflectionPositive B)
+    (hT : IsBlockTranslateInvariant B) (a : ℝ) (ha : 0 ≤ a) (k : ℕ)
+    (x : OSPreHilbert B hB) :
+    osInnerProduct B hB x ((osTimeTranslate B hB hT a ha ^ (k + 1)) x) ^ 2 ≤
+      osInnerProduct B hB x ((osTimeTranslate B hB hT a ha ^ k) x) *
+        osInnerProduct B hB x ((osTimeTranslate B hB hT a ha ^ (k + 2)) x) := by
+  rw [osTimeTranslate_pow B hB hT a ha (k + 1),
+    osTimeTranslate_pow B hB hT a ha k,
+    osTimeTranslate_pow B hB hT a ha (k + 2)]
+  have hs : 0 ≤ (k : ℝ) * (a / 2) := mul_nonneg (Nat.cast_nonneg k) (by linarith)
+  have ht : 0 ≤ ((k + 2 : ℕ) : ℝ) * (a / 2) := mul_nonneg (Nat.cast_nonneg (k + 2)) (by linarith)
+  have h := osInnerProduct_osTimeTranslate_add_self_sq_le B hB hT
+    ((k : ℝ) * (a / 2)) (((k + 2 : ℕ) : ℝ) * (a / 2)) hs ht
+    (add_nonneg hs ht) (by linarith) (by linarith) x
+  rw [osTimeTranslate_congr B hB hT
+    (by push_cast; ring : (k : ℝ) * (a / 2) + ((k + 2 : ℕ) : ℝ) * (a / 2) = ((k + 1 : ℕ) : ℝ) * a)
+    (add_nonneg hs ht) (mul_nonneg (Nat.cast_nonneg (k + 1)) ha),
+    osTimeTranslate_congr B hB hT
+    (by ring : 2 * ((k : ℝ) * (a / 2)) = (k : ℝ) * a)
+    (by linarith) (mul_nonneg (Nat.cast_nonneg k) ha),
+    osTimeTranslate_congr B hB hT
+    (by ring : 2 * (((k + 2 : ℕ) : ℝ) * (a / 2)) = ((k + 2 : ℕ) : ℝ) * a)
+    (by linarith) (mul_nonneg (Nat.cast_nonneg (k + 2)) ha)] at h
+  exact h
+
 /-- The factorized reflection-positive pairing `reflectedProductForm (integral n)` is invariant
 under all block spacetime translations `blockTranslate a`. -/
 theorem isBlockTranslateInvariant_reflectedProductForm_integral (n : ℕ) :
@@ -1704,6 +1985,15 @@ example (f : positiveTimeSubmodule 2) :
   positiveTimePermute_one f
 example : IsBlockTranslateInvariant (reflectedProductForm (integral 2)) :=
   isBlockTranslateInvariant_reflectedProductForm_integral 2
+example (t : ℝ) (ht : 0 ≤ t)
+    (x : OSPreHilbert (reflectedProductForm (integral 2))
+      (isOSReflectionPositive_reflectedProductForm (integral 2))) :
+    0 ≤ osInnerProduct (reflectedProductForm (integral 2))
+      (isOSReflectionPositive_reflectedProductForm (integral 2)) x
+      (osTimeTranslate (reflectedProductForm (integral 2))
+        (isOSReflectionPositive_reflectedProductForm (integral 2))
+        (isBlockTranslateInvariant_reflectedProductForm_integral 2) t ht x) :=
+  osInnerProduct_osTimeTranslate_self_nonneg _ _ _ t ht x
 
 #check Functional
 #check integral_translate
@@ -1751,6 +2041,10 @@ example : IsBlockTranslateInvariant (reflectedProductForm (integral 2)) :=
 #check osBlockTranslate
 #check osTimeTranslate
 #check osInnerProduct_osTimeTranslate_symm
+#check osTimeTranslate_add
+#check osInnerProduct_osTimeTranslate_self_nonneg
+#check osInnerProduct_osTimeTranslate_self_sq_le
+#check osInnerProduct_osTimeTranslate_pow_succ_self_sq_le
 #check isBlockTranslateInvariant_reflectedProductForm_integral
 assert_pure_kernel translate_continuous
 assert_pure_kernel translate_inverse
@@ -1911,6 +2205,28 @@ assert_pure_kernel timeSpacetime_coord
 assert_pure_kernel spaceReflectSpacetime_timeSpacetime
 assert_pure_kernel osTimeTranslate
 assert_pure_kernel osInnerProduct_osTimeTranslate_symm
+assert_pure_kernel timeSpacetime_zero
+assert_pure_kernel timeSpacetime_add
+assert_pure_kernel timeSpacetime_neg
+assert_pure_kernel timeReflectSpacetime_timeSpacetime
+assert_pure_kernel osBlockTranslate_congr
+assert_pure_kernel osTimeTranslate_congr
+assert_pure_kernel osTimeTranslate_mk
+assert_pure_kernel osTimeTranslate_zero
+assert_pure_kernel osTimeTranslate_add
+assert_pure_kernel osTimeTranslate_mul_eq_add
+assert_pure_kernel osTimeTranslate_comm
+assert_pure_kernel osInnerProduct_osTimeTranslate_add
+assert_pure_kernel osInnerProduct_osTimeTranslate_self_eq_half
+assert_pure_kernel osInnerProduct_osTimeTranslate_self_nonneg
+assert_pure_kernel osInnerProduct_osTimeTranslate_add_self_sq_le
+assert_pure_kernel osInnerProduct_osTimeTranslate_self_sq_le
+assert_pure_kernel osTimeTranslate_eq_zero_of_two_mul_eq_zero
+assert_pure_kernel osTimeTranslate_pow
+assert_pure_kernel osInnerProduct_osTimeTranslate_pow_symm
+assert_pure_kernel osInnerProduct_osTimeTranslate_pow_self_nonneg
+assert_pure_kernel osInnerProduct_osTimeTranslate_pow_add_self_sq_le
+assert_pure_kernel osInnerProduct_osTimeTranslate_pow_succ_self_sq_le
 assert_pure_kernel isBlockTranslateInvariant_reflectedProductForm_integral
 assert_pure_kernel isSpaceReflectInvariant_reflectedProductForm
 assert_pure_kernel isPermuteInvariant_reflectedProductForm
