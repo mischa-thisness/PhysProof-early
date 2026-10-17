@@ -1,0 +1,93 @@
+{
+ "schema_version": 1,
+ "task": "claude-schwartz-controls-2026-10-17",
+ "investigation_id": "claude-schwartz-controls-2026-10-17",
+ "author": "Claude (project-thread Schwartz correction worker)",
+ "session_id": null,
+ "branch": "claude/schwartz-controls-2026-10-17",
+ "base": "887367aff38d5ed8a8522d038aa3d182ac965094",
+ "recorded_at": "2026-10-17T22:45:40+00:00",
+ "authorization": "Mischa, 2026-10-17 22:00:15 UTC, Claude project thread \"Schwartz layer review\": \"execute all recommendations\", answering the review's three recommendations (pause the OS prototype until its specification review, with a model with real dynamics next; approve a level-1 docstring correction branch; replace the Next Priority's OS clause with the repair registry's next step). Quoted in META/claude-schwartz-controls-2026-10-17/owner-instruction.md. Integrator = Gemini loop (docs/COORDINATION.md, 'Roles and scope').",
+ "scope": "One new Lean module of positive and negative controls for the Schwartz OS prototype, not imported by PhysProof.lean (root wiring is the integrator's); one new DIRECTIVES.md entry recording Mischa's instruction; durable records under META/claude-project/ and this folder (owner instruction, integrator draft, integrator prompt, review mirror, the pending docstring patch for SchwartzTestFunctions.lean, build logs). No existing Lean file, statement, identifier, proof or import changed.",
+ "owned_paths": [
+  "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean",
+  "DIRECTIVES.md",
+  "META/claude-project/gemini-loop-prompt-schwartz-2026-10-17.md",
+  "META/claude-project/schwartz-layer-review-2026-10-17.md",
+  "META/claude-schwartz-controls-2026-10-17/"
+ ],
+ "statement_preservation": {
+  "method": "git diff --stat against the base: the only tracked file modified is DIRECTIVES.md; every other path is new. The new module adds declarations in namespace PhysProof.OSSchwartz and changes nothing in SchwartzTestFunctions.lean.",
+  "new_module": {
+   "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean",
+   "assert_pure_kernel_guards": 52,
+   "theorem_and_def_declarations": 54,
+   "sorry": 0,
+   "axiom": 0,
+   "kernel_axioms": "every guarded constant depends only on propext, Classical.choice, Quot.sound (assert_pure_kernel; the build fails otherwise)",
+   "root_collision_check": "lake env lean on a probe importing PhysProof and PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls together, after the full root build below: exit 0, no duplicate declaration; #print axioms PhysProof.OSSchwartz.osTimeTranslate_timeKernelForm = [propext, Classical.choice, Quot.sound]"
+  }
+ },
+ "review_basis": {
+  "report": "META/claude-project/schwartz-layer-review-2026-10-17.md",
+  "edit_process": "Module, docstring patch and records each reviewed by three independent skeptics (accuracy, fidelity to the approved recommendations, reader). Their blocking items were applied before the builds below: among them a doubled reflection in the IsOSReflectionPositive docstring of the patch, an unapproved strategy-event naming policy and an unapproved free-field next step in the records (both removed), and stale Next Priority sourcing in the integrator prompt (rewritten for 887367aff)."
+ },
+ "honesty_detectors": {
+  "commands": [
+   "python3 scripts/detect-conditional-form.py",
+   "python3 scripts/detect-axiom-discharge.py",
+   "python3 scripts/detect-exfalso-vacuous.py",
+   "python3 scripts/detect-unused-hypothesis.py"
+  ],
+  "result": "Run on the whole tree (report-file churn reverted) and with --root on the new module alone: conditional-form 0 of 45 theorems, axiom-discharge 0, exfalso 0. Unused-hypothesis flags one low-confidence item, hD in abs_le_one_of_pow_le_poly; it is a false positive (the positivity call in that proof needs 0 ≤ D)."
+ },
+ "validation": [
+  {
+   "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls",
+   "started": "2026-10-17T22:41:47Z",
+   "exit_code": 0,
+   "jobs": 2728,
+   "log": "META/claude-schwartz-controls-2026-10-17/module-build.log.gz",
+   "log_gz_sha256": "22b80d88f8cd2b1adad9f036b58ce465a20d0b622fd1da9b8b7fa307f929b028",
+   "log_sha256_uncompressed": "d1bfb5bd0a7e4f45e897d136bb6d411c1bd55c33ab75ae10d665ba0e4aa14a39"
+  },
+  {
+   "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+   "started": "2026-10-17T22:44:46Z",
+   "exit_code": 0,
+   "jobs": 9079,
+   "log": "META/claude-schwartz-controls-2026-10-17/full-build.log.gz",
+   "log_gz_sha256": "6cf89b7ff4edb6fedafb45c8e5b61643417a3790ee9f692b42aa113670cfb80f",
+   "log_sha256_uncompressed": "fb6a239ebe10c70b1c186f8820a84469aa0c848c06db3c8bd0f4d5ff44681adb",
+   "note": "The root does not yet import the new module, so this build shows only that the base still builds in this worktree. The new module is covered by the module build above and the root collision check."
+  }
+ ],
+ "build_notes": [
+  "Warnings in the module build are all in SchwartzTestFunctions.lean and pre-existing at the base: four over-100-character lines (1246, 1432, 1435, 1440) and the unused simp argument at 1716. The new module produces no warning.",
+  "The single sorryAx line in the full log is the pre-existing positive control in CompassionateDecisionAudit.lean.",
+  "Builds ran in the worker worktree with its own .lake/build; upstream package oleans resolve from the main checkout's .lake/packages (read-only, same pins). Local source-tree evidence, not an exact-commit replay."
+ ],
+ "pending_relabel": {
+  "task": "claude-schwartz-relabel-2026-10-17 (not yet claimed: SchwartzTestFunctions.lean is reserved by the submitted Gemini task schwartz-os-semigroup-log-convexity-2026-10-17)",
+  "patch": "META/claude-schwartz-controls-2026-10-17/pending-relabel/SchwartzTestFunctions.docstrings.patch",
+  "patch_sha256": "4d08ca5d9b74fec58b863b4f41bbd0fe59c3d3aab9bf56cafb945f9680446f06",
+  "applies_to_blob_sha256": "58b6170274ebe4689de13400ce5efe92993068691bd3ecdfdc3b831f43e9707b",
+  "hunks": 19,
+  "lines_added": 109,
+  "lines_removed": 54,
+  "token_check": "python3 META/claude-schwartz-controls-2026-10-17/pending-relabel/strip_lean.py BASE PATCHED: the only code difference is (by simp [timeSpacetime_coord]) -> (by simp) in osTimeTranslate_zero (review item C06, the unused simp argument). Every other change is in comments and docstrings.",
+  "compile_check": "the patched file compiled with lean against the main checkout's oleans: exit 0, 0 warnings.",
+  "ordering": "The patched docstrings cite declarations in SchwartzPositiveControls.lean, so it lands after this branch is integrated and the s967 task is released."
+ },
+ "integrator_requests": [
+  "Add `import PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls` to PhysProof.lean on the line after `import PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions` (line 342 at 887367aff); root wiring is the integrator's.",
+  "Integrate this branch at the submitted SHA (full wrapper build and smoke at integration), then close the task with coordination.py integrate.",
+  "Release the stale submitted task schwartz-os-semigroup-log-convexity-2026-10-17 (its commits 2f42c4b77 and ea2e05ebb are already on main) so the docstring relabel can be claimed.",
+  "Carry out the integrator items in META/claude-project/gemini-loop-prompt-schwartz-2026-10-17.md: the Next Priority OS clause (written through the next journal's 'What should happen next'), the .sorry-db note on Wightman_massGap_implies_OS_massGap, the decision followup (draft in integrator-drafts/decision-followup.json, author and session_id deliberately blank), the record corrections and the derived stores."
+ ],
+ "deferred": [
+  "Docstring and hygiene corrections to SchwartzTestFunctions.lean: prepared in pending-relabel/, blocked on the s967 task release and this branch's integration.",
+  "Public renames (IsOSReflectionPositive, OSPreHilbert): level 2, deferred by the review.",
+  "The reflection-positivity specification ruling and the two policy questions (attempt logging for repair-prototype work; second-seat review): Mischa's."
+ ]
+}

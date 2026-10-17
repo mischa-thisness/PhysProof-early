@@ -16,7 +16,7 @@
 > across `memory/feedback_*.md` files; this is the consolidated,
 > user-facing view. The memory files remain as Claude's private rationale.
 
-Last updated: 2026-10-06 s920 (header-stats freshness directive added from Mischa's direct instruction); prior: 2026-09-25 s911 (the s837 "authorization covers the ROAD" entry marked SUPERSEDED — the road it extended is complete and the s826 authorization it interprets was superseded at s906; no directive text changed); prior: 2026-09-19 s906 (the s826 refuted-axiom-retirement standing authorization marked SUPERSEDED — programme complete, `.refuted-axioms.json` `axioms[]` now empty; its unobservable retirement trigger replaced by the build-gated `assert_axiom_retired`); prior: 2026-08-13 s837 (four autonomy widenings from Mischa: standing authorization reads as the ROAD not the list; horizontalLift ODE pair is the next proof target; correct the published done count now; blanket L2 for infra/tooling); prior: 2026-08-12 s826 (refuted-axiom retirement standing authorization + the horizontalLift-before-Clay ordering, both from Mischa in s826); prior: 2026-08-12 s815 (run-until-context-full directive added); prior: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
+Last updated: 2026-10-17 (Schwartz OS prototype "controls before more generic lemmas" entry, from Mischa's instruction in the Claude project thread; no session reserved); prior: 2026-10-06 s920 (header-stats freshness directive added from Mischa's direct instruction); prior: 2026-09-25 s911 (the s837 "authorization covers the ROAD" entry marked SUPERSEDED — the road it extended is complete and the s826 authorization it interprets was superseded at s906; no directive text changed); prior: 2026-09-19 s906 (the s826 refuted-axiom-retirement standing authorization marked SUPERSEDED — programme complete, `.refuted-axioms.json` `axioms[]` now empty; its unobservable retirement trigger replaced by the build-gated `assert_axiom_retired`); prior: 2026-08-13 s837 (four autonomy widenings from Mischa: standing authorization reads as the ROAD not the list; horizontalLift ODE pair is the next proof target; correct the published done count now; blanket L2 for infra/tooling); prior: 2026-08-12 s826 (refuted-axiom retirement standing authorization + the horizontalLift-before-Clay ordering, both from Mischa in s826); prior: 2026-08-12 s815 (run-until-context-full directive added); prior: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
 
 ## Active
 
@@ -33,6 +33,45 @@ Last updated: 2026-10-06 s920 (header-stats freshness directive added from Misch
   specifications, regression evidence and acceptance gates; migration of live
   QFT/geometry statements is a separate reviewed change.
 
+### Schwartz OS prototype: controls before more generic lemmas (2026-10-17)
+
+- [2026-10-17, no session assigned (none fabricated); direct user instruction in the Claude
+  project thread "Schwartz layer review"] Mischa answered the review's three
+  recommendations with "execute all recommendations" (22:00 UTC). In force:
+  1. **Pause generic OS-quotient lemmas**: further statements about `OSPreHilbert` /
+     `osTimeTranslate` for an arbitrary `B`, in `SchwartzTestFunctions.lean` or any new
+     module, conditional decay bridges included. The pause lasts until the specification
+     review that decision `s920-ostheory-test-function-restatement` requires. The next OS
+     deliverable is a positive control with nontrivial dynamics.
+     `SchwartzPositiveControls.lean` supplies a first one: a positive-time witness at every
+     n, and a time-kernel form on `Test 1` with T(t) = e^{-t}·id (rank-one quotient, a
+     toy). The review also describes an n = 1 free-field control but did not build or
+     recommend it. Whether one is required before the specification ruling is Mischa's call.
+  2. **Do not queue or claim an unconditional "spectral-gap decay bridge"** for
+     `osTimeTranslate`. For an arbitrary `B` such a bridge is false: the theorem
+     `reflectedProductForm_integral_not_exponential_decay` (in `SchwartzPositiveControls.lean`)
+     refutes it at every n. Its vacuum-subtracted form is vacuous on every model
+     `SchwartzTestFunctions.lean` builds. The repair registry's next step replaces the OS
+     clause of the Next Priority: "specify reflection positivity, clustering and
+     nondegenerate mass-gap controls before joint consumer migration". That clause is the
+     s967 "spectral-gap decay bridge", restated at 524f11810 as "multi-step log-convexity
+     ratio monotonicity for `osTimeTranslate`". Write the replacement through the next
+     journal's "What should happen next" section, from which CLAUDE.md is regenerated.
+  3. **Docstring and hygiene corrections to `SchwartzTestFunctions.lean` are approved**
+     (level 1, no statement change). The one code edit drops an unused `simp` argument
+     (review item C06). Renaming public declarations stays deferred.
+
+  **Why:** the 2026-10-17 review
+  (`META/claude-project/schwartz-layer-review-2026-10-17.md`) found the Lean sound. But
+  until `SchwartzPositiveControls.lean` the only reflection-positive witness in the tree was
+  `reflectedProductForm L`, whose quotient has dimension at most one and whose time
+  evolution, for translation-invariant L, is the identity. So nothing in sections 9-11 had
+  been checked on a model where it could fail.
+  **How to apply:** treat OS-layer work as repair project `os-test-functions` (decision
+  `s920-ostheory-test-function-restatement`). This entry does not decide whether that work
+  is logged as `.sorry-db` attempts on `Wightman_massGap_implies_OS_massGap`; that is still
+  Mischa's open question. Mark item 1 superseded when Mischa rules on the
+  reflection-positivity specification. Items 2 and 3 stand until Mischa changes them.
 
 ### Yang-Mills construction commitment (session 397)
 
