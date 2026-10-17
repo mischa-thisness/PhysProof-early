@@ -1,0 +1,84 @@
+✖ [3287/3287] Building PhysProof.Physics.CondensedMatter.TorsionalResonance (16s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/casimir-resonance/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/casimir-resonance/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/casimir-resonance/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/casimir-resonance/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/casimir-resonance/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/casimir-resonance/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/casimir-resonance/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/casimir-resonance/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/casimir-resonance/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/casimir-resonance/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/casimir-resonance/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/casimir-resonance/PhysProof/PhysProof/Physics/CondensedMatter/TorsionalResonance.lean -o /home/mischa/.codex/worktrees/casimir-resonance/PhysProof/.lake/build/lib/lean/PhysProof/Physics/CondensedMatter/TorsionalResonance.olean -i /home/mischa/.codex/worktrees/casimir-resonance/PhysProof/.lake/build/lib/lean/PhysProof/Physics/CondensedMatter/TorsionalResonance.ilean -c /home/mischa/.codex/worktrees/casimir-resonance/PhysProof/.lake/build/ir/PhysProof/Physics/CondensedMatter/TorsionalResonance.c --setup /home/mischa/.codex/worktrees/casimir-resonance/PhysProof/.lake/build/ir/PhysProof/Physics/CondensedMatter/TorsionalResonance.setup.json --json
+error: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:56:13: Application type mismatch: The argument
+  hF
+has type
+  HasDerivAt F g z
+but is expected to have type
+  HasDerivAt ?m.89 ?m.91 (z - b * 0)
+in the application
+  HasDerivAt.comp 0 hF
+error: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:64:2: Type mismatch: After simplification, term
+  HasDerivAt.const_add F0 (HasDerivAt.const_mul g (hasDerivAt_id z))
+ has type
+  HasDerivAt (HMul.hMul g) g z
+but is expected to have type
+  HasDerivAt (affineForce F0 g) g z
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:80:30: This simp argument is unused:
+  mode
+
+Hint: Omit it from the simp argument list.
+  simp [mode,̵ ̵m̵o̵d̵e̵Velocity]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:80:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:80:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:85:36: This simp argument is unused:
+  modeVelocity
+
+Hint: Omit it from the simp argument list.
+  simp [mode,̵ ̵m̵o̵d̵e̵V̵e̵l̵o̵c̵i̵t̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:85:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:85:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:103:33: linarith failed to find a contradiction
+case h1.h
+I K A w : ℝ
+hA : A ≠ 0
+h : OscillatorAt I K (mode A w) (modeVelocity A w) 0
+he : w ^ 2 = K / I ∨ A = 0
+a✝ : w ^ 2 * A < K / I * A
+⊢ False
+failed
+error: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:124:4: Failed to find 0 ≤ stiffness k b g as the type of a parameter of ?m.68 ≤ ?m.69 / k → ?m.68 * k ≤ ?m.69.
+error: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:135:2: linarith failed to find a contradiction
+case h1.h
+I k b g : ℝ
+hI : 0 < I
+hk : 0 < k
+hK : 0 ≤ stiffness k b g
+h0 : 0 < frequency I k
+hsq0 : frequency I k ^ 2 = k / I
+hsq1 : frequency I (stiffness k b g) ^ 2 = stiffness k b g / I
+hx : 0 ≤ 1 - perturbation k b g
+hs : √(1 - perturbation k b g) ^ 2 = 1 - perturbation k b g
+he : (frequency I (stiffness k b g) / frequency I k) ^ 2 = 1 - perturbation k b g
+a✝ : frequency I (stiffness k b g) / frequency I k < √(1 - perturbation k b g)
+⊢ False
+failed
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:169:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:195:0: PhysProof.TorsionalResonance.torque_derivative (k b z g : ℝ) (F : ℝ → ℝ) (hF : HasDerivAt F g z) :
+  HasDerivAt (torque k b z F) (-stiffness k b g) 0
+info: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:196:0: PhysProof.TorsionalResonance.harmonic_frequency_forced (I K A w : ℝ) (hA : A ≠ 0)
+  (h : OscillatorAt I K (mode A w) (modeVelocity A w) 0) : w ^ 2 = K / I
+info: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:197:0: PhysProof.TorsionalResonance.sqrt_remainder_bounds (x : ℝ) (hx : 0 ≤ x) (hx1 : x ≤ 1) :
+  x ^ 2 / 8 ≤ 1 - x / 2 - √(1 - x) ∧ 1 - x / 2 - √(1 - x) ≤ x ^ 2 / 2
+error: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:198:0: assert_pure_kernel failed: 'PhysProof.TorsionalResonance.torque_derivative' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:201:0: assert_pure_kernel failed: 'PhysProof.TorsionalResonance.harmonic_frequency_forced' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:202:0: assert_pure_kernel failed: 'PhysProof.TorsionalResonance.no_oscillation_nonpositive' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:203:0: assert_pure_kernel failed: 'PhysProof.TorsionalResonance.frequency_ratio' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.CondensedMatter.TorsionalResonance
+error: build failed
