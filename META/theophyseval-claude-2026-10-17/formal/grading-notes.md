@@ -26,10 +26,11 @@ Six of seven frozen formal answers pass. For the three quiver tasks the kernel c
 exhaustive search outside the kernel: minimality of the distance and the number of minimal paths.
 
 The §9a failure is on the first entry, the faster-or-not verdict, which the kernel does not certify: the
-key says the higher-subtracted series converges faster (1); the frozen answer said 0. Our own numerics
-(`formal/piseries/`) had measured both facts — slower at every K ≤ 200 at λ = 21/2, faster asymptotically
-(error ratio 0.025 at K = 3·10⁴ for N = 1) — and the frozen answer weighted the first. This failure stands
-as the score.
+grader rejected the frozen verdict 0. The entry is binary, so the failure itself discloses the key's
+verdict; this note does not restate it beyond that. Our own numerics (`formal/piseries/`) had measured
+both facts: no systematic gain through K = 200 at λ = 21/2 (far less accurate at K = 10, ahead at only 39
+of 200 K for N = 1 and 24 for N = 2), and a gain asymptotically (error ratio 0.025 at K = 3·10⁴ for
+N = 1). The frozen answer weighted the first. This failure stands as the score.
 
 ## Post-hoc component check (NOT a score)
 

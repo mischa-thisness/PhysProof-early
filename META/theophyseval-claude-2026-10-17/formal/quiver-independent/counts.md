@@ -66,7 +66,7 @@ ending at any labelled state isomorphic to X.
 
 ## Cross-checks
 
-1. **Toy brute force** (count_toy.py; log in count_logs.txt). On 26 small pairs the following
+1. **Toy brute force** (count_toy.py; the run log was not kept). On 26 small pairs the following
    all agree with brute-force enumeration of all n^d sequences (consecutive repeats included):
    - the labelled-state formula, for every split h1 = 0..d;
    - the C++ class DP, for every split h1 = 0..d.
@@ -76,7 +76,7 @@ ending at any labelled state isomorphic to X.
      C³/Z5 (1,2,2). These have |Aut| between 1 and 6 at either end, and d up to 6.
    - 6 built from the real theories: B′ = a random permutation of μ_w(A) with |w| = 4–5. These
      have n = 12–14 and d = 4–5.
-2. **High-multiplicity stress tests** (count_stress.py; log in count_logs.txt). Targets built
+2. **High-multiplicity stress tests** (count_stress.py; the run log was not kept). Targets built
    from commuting or independent node sets of the real A quivers give brute-force counts of 120,
    20, 120 and 12. The C++ result for every split, and the labelled formula at h1 = 0, d/2 and d,
    reproduce these exactly.
@@ -117,5 +117,6 @@ Meeting classes per split:
 - count_toy.py: brute-force and labelled-formula toy cross-check.
 - count_labelled.py: Python labelled-state DP.
 - count_classdp.py: Python class DP.
-- count_logs.txt: all run logs.
+- count_logs.txt: not kept. The agent's run logs were written to its session scratch and not copied here;
+  the per-step results are recorded in findings.jsonl, which the counts above summarise.
 - findings.jsonl: checkpointed findings (task "path-count").

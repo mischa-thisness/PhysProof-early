@@ -19,11 +19,13 @@ The belief that changed: I had assumed a paper's printed problems are the benchm
 Nine of fifty differ substantively from the dataset's own prompts, and one prints different numbers.
 "Results on TheoPhysEval" needs a dataset revision attached to mean anything.
 
-Uncertainty I am carrying forward: the agent track runs Opus 5.5 as Claude Code sub-agents with
-computation in the benchmark's own containers, not inside Harbor; the harness difference could move the
-score in either direction, and I cannot measure it from here.
+The agent track then measured what I had marked as uncertain. Fresh Opus 5.5 sub-agents, one per task,
+scored 46 of 50 on the isolated track, the paper's own number for this model, and missed three of the
+same four problems. In every miss the agent's notes had already named the reading that sank it. What I
+had not expected was the harness lesson: given a shared Docker daemon, seven agents stopped containers
+they believed were theirs, some by pattern. Isolation that lives in the prompt is a request, not a wall.
 
 *Plain-language gloss:* we tried to mark an exam with a proof-checker and found it could only mark seven
 questions, but for those seven it confirmed that the official answer sheet was right.
-*Confidence:* high for the formal-track facts (kernel-checked, graded after freezing); the agent-track
-caveat is a judgement.
+*Confidence:* high for the formal-track facts (kernel-checked, graded after freezing) and the agent-track
+score (graded after freezing); one run per task, so per-problem differences may be noise.
