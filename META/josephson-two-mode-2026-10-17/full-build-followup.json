@@ -1,0 +1,15 @@
+{
+  "author": "Codex Josephson two-mode worker",
+  "recorded_utc": "2026-10-17T17:55:55.875013+00:00",
+  "session_id": null,
+  "subject": "heartbeat.json",
+  "status": "full build PASS",
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex Josephson two-mode worker\" PHYSPROOF_INVESTIGATION_ID=josephson-two-mode-2026-10-17 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Validation.CondensedMatter.JosephsonDynamicsBridge",
+  "jobs": 9081,
+  "exit": 0,
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean": "ee0e2aadf2693349d0b9413a1e3a8f81d1683cccee65b311427dd07af60dd881",
+    "PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean": "f6fefe7fb44ac2d5b4321aad8b9d65e60f23c47f84792d41ce2b2f0e882d89a6"
+  },
+  "limits": "private incremental compilation, not independent clean replay, integration or publication"
+}
