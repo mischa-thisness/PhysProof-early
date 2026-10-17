@@ -1,0 +1,7 @@
+# Primary-source and model audit
+
+Read Okamoto et al., “Beating the standard quantum limit: phase super-sensitivity of N-photon interferometers”, arXiv:0804.0087, full HTML https://arxiv.org/html/0804.0087v1, equations 1–5 and surrounding discussion. The source gives a binary fringe, independent repetition moments, and local error propagation; its ideal comparison excludes detector efficiency and optical loss. Its central intrinsic efficiency 3/4 and visibility 0.82 are preserved predecessor inputs.
+
+This batch adds an explicitly calibrated finite outcome estimator and computes its exact mean-square error. The arbitrary-estimator alias floor and correlated-trial counterexample are mathematical extensions of that stated model, not source-reported experimental measurements or global estimator-optimality claims. Registration 1/2 and zero dark events are a synthetic scenario inherited from the previous submitted branch. Phase error is ordinary real squared loss; phase prior restrictions or additional settings are outside the present alias theorem.
+
+The historical 2007 attribution and stored ±0.1 precision uncertainty remain unresolved. No measurement value, uncertainty, calibration label or historical theorem was edited. The new result does not authenticate those records. Source hashes in primary-inputs.json identify locally rechecked primary material and its predecessor provenance receipts. A fresh identifier lookup is retained separately.
