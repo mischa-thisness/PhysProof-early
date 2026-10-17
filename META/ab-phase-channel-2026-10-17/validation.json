@@ -1,0 +1,111 @@
+{
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.lean": "28c92b2b787515d9c331f3db26b012788083fada434bec10f647aa921a4ecdd6",
+    "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean": "e4917cb11d1c8b36b9eee166ab53d3f93a792203967420ef2dfc19b08b1d300e"
+  },
+  "targeted_build": {
+    "attempt": "build-08",
+    "exit": 0,
+    "jobs": 8322
+  },
+  "full_build": {
+    "attempt": "build-full-10",
+    "exit": 0,
+    "jobs": 9085,
+    "kind": "incremental private writable cache; root and both new modules explicitly named"
+  },
+  "strict_axiom_guards": 40,
+  "guard_list": {
+    "PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.lean": [
+      "recordFlag_square",
+      "flaggedChannel",
+      "flaggedChannel_matrix",
+      "flag_trace",
+      "reduced_flagged_eq_phase",
+      "coherent_flagged_path_readouts",
+      "kraus_square",
+      "kraus_complete",
+      "phaseChannel",
+      "record_isometry",
+      "recordChannel",
+      "phaseChannel_matrix",
+      "recordChannel_matrix",
+      "reduced_record_eq_phase",
+      "every_path_readout",
+      "recordA_normalized",
+      "recordB_normalized",
+      "record_overlap",
+      "record_fringe",
+      "record_amplitudes"
+    ],
+    "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean": [
+      "portReadout",
+      "control_path_matrix",
+      "control_port_probability",
+      "partial_fringe",
+      "port_amplitude_agreement",
+      "partial_contrast",
+      "coherentControl_matrix",
+      "classicalControl_matrix",
+      "control_record_marginals",
+      "coherent_joint_probability",
+      "classical_joint_probability",
+      "populated_joint_control",
+      "joint_states_distinct",
+      "same_marginals_distinct_joint",
+      "control_all_path_readouts",
+      "balancedState",
+      "balancedState_matrix",
+      "control_path_marginals",
+      "jointReadout",
+      "partialLaw_coherence"
+    ]
+  },
+  "new_module_warnings": 3,
+  "warning_lines": [
+    "warning: PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.lean:184:4: 'simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, recordIsometry, kraus,",
+    "warning: PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.lean:190:4: 'simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, recordIsometry, kraus,",
+    "warning: PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean:45:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+  ],
+  "failed_attempts": [
+    {
+      "attempt": "build-01",
+      "exit": 1,
+      "source_frozen": true
+    },
+    {
+      "attempt": "build-02",
+      "exit": 1,
+      "source_frozen": true
+    },
+    {
+      "attempt": "build-03",
+      "exit": 1,
+      "source_frozen": true
+    },
+    {
+      "attempt": "build-04",
+      "exit": 1,
+      "source_frozen": true
+    },
+    {
+      "attempt": "build-05",
+      "exit": 1,
+      "source_frozen": true
+    },
+    {
+      "attempt": "build-06",
+      "exit": 1,
+      "source_frozen": true
+    },
+    {
+      "attempt": "build-07",
+      "exit": 1,
+      "source_frozen": true
+    }
+  ],
+  "kernel_replay": "Not performed; strict local axiom closure and cached compilation are separate evidence.",
+  "source_provenance": "Primary optical record, phase averaging and accessible joint readout scope; specified finite synthetic law; inherited electron uncertainty unresolved.",
+  "preservation": "Ten original source/root/pin files byte-identical; see preserved-source.json.",
+  "independent_review": "See independent-review.json for exact source binding and scope."
+}

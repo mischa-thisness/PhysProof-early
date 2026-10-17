@@ -1,0 +1,29 @@
+{
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.lean": "28c92b2b787515d9c331f3db26b012788083fada434bec10f647aa921a4ecdd6",
+    "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean": "e4917cb11d1c8b36b9eee166ab53d3f93a792203967420ef2dfc19b08b1d300e"
+  },
+  "reviewer": "/root/gemini_presence_check",
+  "mode": "Independent read-only source and archived-candidate review; no builds or writes.",
+  "result": "PASS",
+  "targeted_evidence": "build-08: exit 0, 8322 jobs, source_frozen true; final files independently matched archived gzip snapshots.",
+  "guards": 40,
+  "findings": [],
+  "verified": [
+    "Explicit Kraus CPTP completeness",
+    "Coherent and classical-flag partial-trace identities for every input density",
+    "Equality of every finite path-only POVM distribution",
+    "Equal record marginals for the balanced synthetic control",
+    "Complete positive joint Z/X POVM with probabilities 49/100 or 1/100 versus 1/4; all four positive",
+    "Actual port POVM probabilities 16/25 and 9/25",
+    "Density-to-amplitude port agreement at the origin; separate amplitude fringe for all phases"
+  ],
+  "limitations": [
+    "No unique environment follows from a reduced channel.",
+    "Joint discrimination concerns specified accessible record extensions.",
+    "Record marginal equality is a control-specific statement, not asserted for arbitrary input.",
+    "No new apparatus calibration or authentication of old uncertainty.",
+    "Three non-material style warnings retained."
+  ],
+  "root_coordination": "Root acknowledged and accepted the exact-hash review and scope, with no additional source edits requested."
+}
