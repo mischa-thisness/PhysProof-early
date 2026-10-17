@@ -1,0 +1,102 @@
+import PhysProof.Physics.Quantum.PageWoottersConditioning
+import PhysProof.Validation.PageWoottersTimeEmergenceTest
+
+/-!
+# Conditional probabilities and observable contrast for the finite clock model
+
+The ideal internal-observer fringe is derived from clock projection and Born
+normalization in `PageWoottersConditioning`, not postulated as a cosine. This
+bridge identifies its extrema and its contrast with the preserved ceiling row.
+The external super-observer's ideal pure-state fidelity is a different observable.
+
+The older `PageWoottersTimeEmergenceTest` reverses these observer labels and
+calls the fidelity a reduced-state test. Moreva et al., arXiv:1310.4691,
+abstract and Fig. 3 describe internal conditional evolution and external GLOBAL
+state tomography. We preserve that older file bytewise, including all numerical
+measurements. Neither its 0.85 ± 0.10 nor its 0.95 ± 0.05 has been authenticated
+by this derivation; their precise source provenance remains an owner decision.
+
+The continuous ideal projections here implement the finite model in equations
+(1–2). They do not reproduce the GPPT two-time estimator or the experimental
+clock's coarse resolution, losses, tomography, and separately calibrated delays.
+The forgotten-clock control proves why a low observed contrast alone cannot
+falsify every instance of this model without a response/resolution assumption.
+Primary source: https://arxiv.org/html/1310.4691v1 .
+-/
+
+set_option autoImplicit false
+
+namespace PhysProof.PageWoottersConditioningBridge
+
+open Quantum.PageWoottersConditioning
+
+noncomputable section
+
+/-- Absolute contrast between two nonnegative readings. A positive sum is required
+for an operational reading. These two angles are proved to be the ideal extrema. -/
+def readoutContrast (f : ℝ → ℝ) : ℝ :=
+  |f (Real.pi / 2) - f 0| / (f (Real.pi / 2) + f 0)
+
+/-- A generic intensity bound, separate from the model-specific saturation result. -/
+theorem contrast_range (f : ℝ → ℝ) (h₁ : 0 ≤ f (Real.pi / 2))
+    (h₀ : 0 ≤ f 0) (hpos : 0 < f (Real.pi / 2) + f 0) :
+    0 ≤ readoutContrast f ∧ readoutContrast f ≤ 1 := by
+  refine ⟨div_nonneg (abs_nonneg _) hpos.le, ?_⟩
+  apply (div_le_one hpos).2
+  exact abs_le.2 ⟨by linarith, by linarith⟩
+
+/-- Probabilities at every clock angle lie between the attained endpoint values. -/
+theorem ideal_fringe_extrema (θ : ℝ) :
+    conditionalProb singlet (clockKet 0) 0 ≤ conditionalProb singlet (clockKet θ) 0 ∧
+    conditionalProb singlet (clockKet θ) 0 ≤
+      conditionalProb singlet (clockKet (Real.pi / 2)) 0 := by
+  simp only [singlet_prob_H, Real.sin_zero, Real.sin_pi_div_two, zero_pow (by decide : 2 ≠ 0),
+    one_pow]
+  constructor
+  · positivity
+  · nlinarith [Real.sin_sq_add_cos_sq θ, sq_nonneg (Real.cos θ)]
+
+/-- The empirical metadata is untouched; this equality links only its theoretical
+ceiling to the contrast derived from the ideal singlet's conditional probabilities. -/
+theorem ideal_contrast_matches_preserved_ceiling :
+    readoutContrast (fun θ => conditionalProb singlet (clockKet θ) 0) =
+      (page_wootters_qm_ceiling.value : ℝ) := by
+  norm_num [readoutContrast, singlet_prob_H, page_wootters_qm_ceiling]
+
+/-- The ideal external/global observable is fidelity with the initial singlet. -/
+theorem external_global_stationarity (θ : ℝ) :
+    fidelity singlet (evolve (rotation θ) (rotation θ) singlet) = 1 :=
+  stationary_fidelity θ
+
+/-- Coarsening the two clock outcomes removes the contrast while preserving
+both a normalized populated state and exact global stationarity. -/
+theorem coarse_clock_zero_contrast :
+    mass singlet = 1 ∧
+    (∀ θ : ℝ, evolve (rotation θ) (rotation θ) singlet = singlet) ∧
+    readoutContrast (fun θ => forgottenClockProb singlet θ 0) = 0 := by
+  refine ⟨singlet_normalized, singlet_stationary, ?_⟩
+  norm_num [readoutContrast, forgotten_clock_flat]
+
+/-- The coarse readout still has positive normalization and a positive contrast
+normalizer; its zero contrast is not caused by a zero-count denominator. -/
+theorem coarse_clock_nonzero_denominators (θ : ℝ) :
+    clockMass singlet (clockKet θ) + clockMass singlet (systemKet θ) = 1 ∧
+    forgottenClockProb singlet (Real.pi / 2) 0 + forgottenClockProb singlet 0 0 = 1 := by
+  norm_num [singlet_clockMass, second_clockMass, forgotten_clock_flat]
+
+example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
+  norm_num [readoutContrast]
+
+#check ideal_contrast_matches_preserved_ceiling
+#check coarse_clock_zero_contrast
+
+assert_pure_kernel contrast_range
+assert_pure_kernel ideal_fringe_extrema
+assert_pure_kernel ideal_contrast_matches_preserved_ceiling
+assert_pure_kernel external_global_stationarity
+assert_pure_kernel coarse_clock_zero_contrast
+assert_pure_kernel coarse_clock_nonzero_denominators
+
+end
+
+end PhysProof.PageWoottersConditioningBridge
