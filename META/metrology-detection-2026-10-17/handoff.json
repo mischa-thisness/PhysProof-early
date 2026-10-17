@@ -1,0 +1,29 @@
+{
+  "task": "metrology-detection-2026-10-17",
+  "author": "Codex metrology detection worker",
+  "branch": "codex/metrology-detection",
+  "base": "041bd989e0bb8e2780211c532a48d170544996ee",
+  "dependency": "metrology-optimal-phase-2026-10-17",
+  "source_commit": "cce09b2e132d5dca221c6775452953c19228befd",
+  "signature": "git verify-commit PASS; normal hooks passed",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/MetrologyDetectionChannel.lean": "c777e1e0796d772ccf259ca7ca69efbef8e5a6c55e257855550f9d834d28be63",
+    "PhysProof/Validation/MetrologyDetectionBridge.lean": "81b9e516b5a8259339642e0d5ebdae3d1bbfd5513ca982fc7d7920451eba943c"
+  },
+  "validation": "Target 8278 and full 9085 PASS; 35 strict guards; independent review PASS",
+  "owned_paths": [
+    "PhysProof/Physics/Quantum/MetrologyDetectionChannel.lean",
+    "PhysProof/Validation/MetrologyDetectionBridge.lean",
+    "META/metrology-detection-2026-10-17"
+  ],
+  "preserved": "All old predecessor/data/root/toolchain bytes; preservation.json and check-preservation.py",
+  "limits": [
+    "Phase-independent independent binary event channel; event registration is not automatic per-photon efficiency",
+    "Synthetic half-registration scenario, no apparatus calibration or estimator performance",
+    "Positive-support score interpretation; zero-weight totalization is not a regular limit",
+    "Historical attribution and \u00b10.1 uncertainty remain unresolved",
+    "Local private-cache validation; no fresh clean replay, hosted CI, integration or publication"
+  ],
+  "final_sha": "Pinned by registry submission after this evidence commit",
+  "time": "2026-10-17T18:58:36.192164+00:00"
+}
