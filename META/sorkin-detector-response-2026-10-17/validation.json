@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "investigation": "sorkin-detector-response-2026-10-17",
+  "role": "worker",
+  "agent": "Codex Sorkin detector response worker",
+  "session_id": null,
+  "recorded_at": "2026-10-17T16:57:01.404120+00:00",
+  "base_commit": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "branch": "codex/sorkin-detector-response",
+  "cwd": "/home/mischa/.codex/worktrees/sorkin-detector-response/PhysProof",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/SorkinDetectorResponse.lean": "95d4c62fdadb7cf13d4da837b03881da9e01c62f00f1c6aeb6550c72bdaa5a72",
+    "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean": "563c35dd225fdbbbb0d6ad795de16e0166ec37ad14719fcdba8aa6c5a14dcc31"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "command_argv": [
+    "env",
+    "-u",
+    "PHYSPROOF_SESSION_ID",
+    "PHYSPROOF_AGENT=Codex Sorkin detector response worker",
+    "PHYSPROOF_INVESTIGATION_ID=sorkin-detector-response-2026-10-17",
+    "PHYSPROOF_COORDINATION_ROLE=worker",
+    "LAKE_NO_EMIT=1",
+    "LAKE_QUIET=1",
+    "LAKE_BUILD_LOG=META/sorkin-detector-response-2026-10-17/build-final-full.log",
+    "bash",
+    "scripts/lake-build.sh"
+  ],
+  "result": "PASS",
+  "exit_code": 0,
+  "full_build_jobs": 9080,
+  "linters": {
+    "count": 6,
+    "errors": 0,
+    "declarations": 21886,
+    "automatically_generated": 22267
+  },
+  "new_pure_kernel_guards": [
+    "PhysProof.Quantum.SorkinDetectorResponse.ideal_residual",
+    "PhysProof.Quantum.SorkinDetectorResponse.Readings.residual_affine",
+    "PhysProof.Quantum.SorkinDetectorResponse.Readings.kappa_affine",
+    "PhysProof.Quantum.SorkinDetectorResponse.affine_ideal_zero",
+    "PhysProof.Quantum.SorkinDetectorResponse.residual_error_bound",
+    "PhysProof.Quantum.SorkinDetectorResponse.calibrated_kappa_bound",
+    "PhysProof.Quantum.SorkinDetectorResponse.quadratic_false_positive",
+    "PhysProof.Quantum.SorkinDetectorResponse.quadratic_counterexample",
+    "PhysProof.Quantum.SorkinDetectorResponse.omitted_background_counterexample",
+    "PhysProof.Quantum.SorkinDetectorResponse.shutter_context_counterexample",
+    "PhysProof.Quantum.SorkinDetectorResponse.error_bound_attained",
+    "PhysProof.sorkin_affine_detector_in_recorded_intervals",
+    "PhysProof.sorkin_calibrated_detector_in_kauten_interval"
+  ],
+  "code_preservation": "PASS byte for byte",
+  "experiment_metadata_preservation": "PASS byte for byte",
+  "dependency_receipt": "dependencies.json",
+  "independent_review": "review.json",
+  "unestablished": [
+    "Experimental calibration of eight error bounds",
+    "Estimator equivalence with published ratio of ensemble means",
+    "Fresh whole-environment kernel replay",
+    "Hosted CI",
+    "Integration",
+    "Publication or live webapp readback"
+  ],
+  "failed_attempts_retained": {
+    "build-01.log.gz": "Missing noncomputable on real quotient",
+    "build-02.log.gz": "Numeral normalization in interval bridge"
+  },
+  "evidence_files": [
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/attempt-01.json",
+      "sha256": "54b07be85e339ab55b58c062153525065c430d82680f0793b8d5a0af9870bbfc"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/attempt-01.lean.txt",
+      "sha256": "a06d0e777abd895f1ddfeed9f6bf36e18dcdd5dbec79f2064e298249c178f7b9"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/attempt-02-SorkinDetectorResponse.lean.txt",
+      "sha256": "8c83d3a0906d8e1176d7bf235b53ebfe233bf0d3e3277819d277d77f04466211"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/attempt-02-SorkinThreeSlitTest.lean.txt",
+      "sha256": "8f1f30a2bb8803daf12235fa636a093c0ebe4d32eba03f04c63f5cc11438d927"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/attempt-02.json",
+      "sha256": "74f3cd2d9469215c45c0db98193b740437b932fafe06dc97856ec3f65c07336f"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/attempt-03-SorkinDetectorResponse.lean.txt",
+      "sha256": "867086873ab5dd2959c93c811469fba7e19595d8d53d3eb193bb3adca45af4f8"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/attempt-03-SorkinThreeSlitTest.lean.txt",
+      "sha256": "6477fc09212fa09597913445d520dddd2d85aecd0c7ac2a2a45f2165bed35ea3"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/attempt-03.json",
+      "sha256": "15a3c1def40dae0d78d401de0f9436b909c7069dfc5fd27dadaefdad756b288c"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-01.log.exit",
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-01.log.gz",
+      "sha256": "a9e35d7b79affe0ce14ba3d25249075251fbae19295c163c6556558b24398429"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-01.log.target",
+      "sha256": "925508fcfd4f6521e6a70732e7ac69a947aa70addfc5b9fd92767ee7fbfa93d7"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-02.log.exit",
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-02.log.gz",
+      "sha256": "c5e0a666c9c20f75bdd1adc15bbe17516c67c4e68a4c40670aa351f63fd8bee5"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-02.log.target",
+      "sha256": "f56aa7f03fde308e556705d322f7cac03a19237b6e958d136140dff2fd98d0ce"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-03.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-03.log.gz",
+      "sha256": "5ba2b9a7379f4dbcd1e50bbd14557f67fa0569d901897fa47937c8a0a596813a"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-03.log.target",
+      "sha256": "f56aa7f03fde308e556705d322f7cac03a19237b6e958d136140dff2fd98d0ce"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-final-excerpt.log",
+      "sha256": "a218ca1ad96f16cc5d2365cdc415d51864f9ba39c295caa2d6cf97b7ad38efae"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-final-full.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-final-full.log.gz",
+      "sha256": "61424733da46ef331eedefda950bed0f5418458dcf977152b280949fc0d2a7cc"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-final-full.log.target",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-full.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-full.log.gz",
+      "sha256": "82cafd6aa3c0caa5279a1fa3c019b902023e02c94eab75dad57e7ca7166324ca"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-full.log.target",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/build-logs.json",
+      "sha256": "a38f29995242788deb94fa7fce88367555b609cc5dd3794cc7aac9a08e33ab39"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/check-preservation.py",
+      "sha256": "74feaf1af635f9276fdb21e540dde949f6b5b5201fb080d86627e212cc786ff9"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/conditional-form.json",
+      "sha256": "895f552969e114f7476e36615bd956a88fc5d98e46c6ee9f4bc9ff6a7e64c8ca"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/dependencies.json",
+      "sha256": "815d98898ea4f8e36f802b92754b5deb37447ed48655adf5f43677d1339d3bc5"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/diff-check.log",
+      "sha256": "75ebccfc18cc5b1a8b32589edccfa2e9f53d9f4dcde857010b3235519655e37f"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/enrich-self-test.log",
+      "sha256": "13d42cff42105ae0a20ef6c8c114ccae9957862836938ed7022c29c97758577e"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/final-source-before-build.json",
+      "sha256": "b919ae43fa40b7a7311f7b8dbce05c56aca43e18eedf52a19a2c8e937d5b1747"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/kauten-lookup.json",
+      "sha256": "dbcf55694a0905bf7374f7e84b5a3879f5e611f81d6cd1ccabbc09fd603baae2"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/kauten-lookup.stderr.log",
+      "sha256": "10db2ecb51eee22b5f4312e5d1f6a8bee3d3274a14b023e1b490a5271714c2f3"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/preservation.json",
+      "sha256": "a172322c14e613dabfed0e70ba5fdab8de69218d7c630c46bc514922136985a4"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/reference-tool-checks.json",
+      "sha256": "33c6909e8260c7fb96ed01a6ab21e5114212e333d2b17b7b0c43cd09a11fbeb6"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/reflection.md",
+      "sha256": "8a56685f4795dfbd54440ee855be62a5588efc70c75c9c3584ab0fd26b439675"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/report.md",
+      "sha256": "71767e0cd2adcb685712a6ac6a13ddb455a091e12082a3b08cefa6653cd8def8"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/review.json",
+      "sha256": "ea07be66dda9dd794b6a2bba74ffe5b34effef5c12c8f614f074418bf43a8547"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/scholarly-self-test.log",
+      "sha256": "9970100022fcecfe821586f0062918339f00305b852ff4e2bcf56d1455b50c55"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/untitled-audit.json",
+      "sha256": "15cdfc41ccf2c6efc8a5e23537b64dc27157745b53748e196606b1a3c529e68e"
+    },
+    {
+      "path": "META/sorkin-detector-response-2026-10-17/untitled-audit.log",
+      "sha256": "ba4041659dc0649a9edb2a17fde8e1ae299d6f50592d246c812fecee886d65bd"
+    }
+  ],
+  "conditional_form_scan": {
+    "scope": [
+      "PhysProof/Physics/Quantum/SorkinDetectorResponse.lean",
+      "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean"
+    ],
+    "theorems_scanned": 20,
+    "findings": []
+  }
+}
