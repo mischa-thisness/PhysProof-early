@@ -37,6 +37,11 @@ export const LEAN_REFS_JS = String.raw`
   var byBase = null;       // "Core.lean" -> full path, or null when ambiguous
   var pathSet = null;      // full path -> 1
   var waiters = [];
+  var requestId = 0;
+  var loading = false;
+  var retryAt = 0;
+  var originalAttrs = new WeakMap();
+  var linkAttrs = ['data-lean-file', 'data-lean-line', 'role', 'tabindex', 'title'];
 
   var KIND_LABEL = {
     t: 'theorem', l: 'lemma', d: 'def', a: 'abbrev', s: 'structure',
@@ -45,35 +50,39 @@ export const LEAN_REFS_JS = String.raw`
 
   // ---------------------------------------------------------------- index
 
-  function addName(name, fi, line, kind, fullName) {
-    var cur = byName[name];
-    if (cur === undefined) { byName[name] = [fi, line, kind, fullName]; return; }
+  function addName(names, name, fi, line, kind, fullName) {
+    var cur = names[name];
+    if (cur === undefined) { names[name] = [fi, line, kind, fullName]; return; }
     // Distinct declarations can share a file or even a source line. Only an
     // exact repeated index entry is harmless; ambiguous names stay plain text.
-    if (cur && (cur[0] !== fi || cur[1] !== line || cur[2] !== kind || cur[3] !== fullName)) byName[name] = null;
+    if (cur && (cur[0] !== fi || cur[1] !== line || cur[2] !== kind || cur[3] !== fullName)) names[name] = null;
   }
 
   function buildMaps(j) {
-    byName = Object.create(null);
-    byBase = Object.create(null);
-    pathSet = Object.create(null);
+    var names = Object.create(null);
+    var bases = Object.create(null);
+    var paths = Object.create(null);
     var files = j.f || [], ns = j.ns || [], outlines = j.o || [];
     for (var i = 0; i < files.length; i++) {
-      pathSet[files[i]] = 1;
+      paths[files[i]] = 1;
       var base = files[i].split('/').pop();
       // A basename shared by two files is not resolvable; refuse rather than
       // pick one. Three currently collide (Basic, Spectrum, QuantumInfoBridge).
-      byBase[base] = (byBase[base] === undefined) ? files[i] : null;
+      bases[base] = (bases[base] === undefined) ? files[i] : null;
     }
     for (var fi = 0; fi < outlines.length; fi++) {
       var list = outlines[fi];
+      if (!Array.isArray(list) || fi >= files.length) throw new Error('Invalid declaration outline');
       for (var k = 0; k < list.length; k++) {
         var d = list[k];
+        if (!Array.isArray(d) || !Number.isFinite(d[0]) || typeof d[1] !== 'string'
+            || typeof d[2] !== 'string') throw new Error('Invalid declaration row');
         var fullName = d.length > 3 && ns[d[3]] ? ns[d[3]] + '.' + d[2] : d[2];
-        addName(d[2], fi, d[0], d[1], fullName);
-        if (fullName !== d[2]) addName(fullName, fi, d[0], d[1], fullName);
+        addName(names, d[2], fi, d[0], d[1], fullName);
+        if (fullName !== d[2]) addName(names, fullName, fi, d[0], d[1], fullName);
       }
     }
+    return {names: names, bases: bases, paths: paths};
   }
 
   function flush(ok) {
@@ -81,24 +90,58 @@ export const LEAN_REFS_JS = String.raw`
     for (var i = 0; i < w.length; i++) { try { w[i](ok); } catch (e) {} }
   }
 
-  function load(cb) {
-    if (state === 'ready') { if (cb) cb(true); return; }
-    if (state === 'failed') { if (cb) cb(false); return; }
+  function resetLinks() {
+    var nodes = document.body.querySelectorAll('[data-lr]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i], attrs = originalAttrs.get(el);
+      if (attrs) {
+        el.classList.remove('lean-ref');
+        linkAttrs.forEach(function(k) {
+          if (attrs[k] === null) el.removeAttribute(k); else el.setAttribute(k, attrs[k]);
+        });
+        originalAttrs.delete(el);
+      }
+      el.removeAttribute('data-lr');
+    }
+  }
+
+  function load(cb, force, retry) {
+    if (!force && state === 'ready') { if (cb) cb(true); return; }
+    if (!force && state === 'failed' && Date.now() < retryAt) { if (cb) cb(false); return; }
     if (cb) waiters.push(cb);
-    if (state === 'loading') return;
-    state = 'loading';
-    fetch('/api/decl-index').then(function (r) {
+    if (loading && !force) return;
+    loading = true;
+    if (!idx) state = 'loading';
+    var current = ++requestId;
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var timeout = controller ? setTimeout(function() { controller.abort(); }, 15000) : null;
+    fetch('/api/decl-index', {cache: force ? 'no-cache' : 'default', signal: controller ? controller.signal : undefined}).then(function (r) {
       if (!r.ok) throw new Error('decl-index ' + r.status);
       return r.json();
     }).then(function (j) {
-      idx = j; buildMaps(j); state = 'ready';
+      if (current !== requestId) return;
+      if (!j || !Array.isArray(j.f) || !Array.isArray(j.o)) throw new Error('Invalid declaration index');
+      // Validate and build off to the side. A malformed refresh must not
+      // partially replace the last usable name/path maps.
+      var maps = buildMaps(j);
+      idx = j; byName = maps.names; byBase = maps.bases; pathSet = maps.paths;
+      state = 'ready';
+      loading = false; retryAt = 0;
+      try { resetLinks(); } catch (e) {}
       flush(true);
       try { enhance(document.body); } catch (e) {}
     }).catch(function () {
-      state = 'failed';
-      if (window.console && console.warn) console.warn('[lean-refs] index unavailable; references stay plain text');
-      flush(false);
-    });
+      if (current !== requestId) return;
+      loading = false;
+      state = idx ? 'ready' : 'failed';
+      retryAt = Date.now() + 30000;
+      if (window.console && console.warn) console.warn('[lean-refs] index refresh unavailable; retaining prior references');
+      if (!retry) {
+        // One retry per publication, including a cold-load failure. Keep the
+        // refresh callbacks until it settles so an open panel also repaints.
+        setTimeout(function() { if (current === requestId) load(null, true, true); }, 5000);
+      } else flush(false);
+    }).finally(function() { if (timeout !== null) clearTimeout(timeout); });
   }
 
   // ------------------------------------------------------------- resolving
@@ -202,6 +245,9 @@ export const LEAN_REFS_JS = String.raw`
       if (el.closest && el.closest('.lean-source, .lrv-body, .lean-lines')) continue;
       var hit = resolveToken(el.textContent);
       if (!hit) continue;
+      var attrs = {};
+      linkAttrs.forEach(function(k) { attrs[k] = el.getAttribute(k); });
+      originalAttrs.set(el, attrs);
       el.classList.add('lean-ref');
       el.setAttribute('data-lean-file', hit.file);
       if (hit.line) el.setAttribute('data-lean-line', String(hit.line));
@@ -427,6 +473,7 @@ export const LEAN_REFS_JS = String.raw`
 
   window.PPLeanRefs = {
     load: load, enhance: enhance, resolveToken: resolveToken,
+    refresh: function(cb) { load(cb, true); },
     resolveDecl: resolveDecl, resolvePath: resolvePath, open: open,
     isReady: function () { return state === 'ready'; },
     index: function () { return idx; },
