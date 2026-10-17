@@ -1,0 +1,16 @@
+{
+  "task_id": "grid-isoperimetry-conditional-entropy-2026-10-17",
+  "session": 966,
+  "branch": "gemini/grid-isoperimetry-conditional-entropy",
+  "owned_paths": [
+    "PhysProof/Targets/GridIsoperimetry.lean"
+  ],
+  "validation_commands": [
+    "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Targets.GridIsoperimetry"
+  ],
+  "build_status": "passed",
+  "sorrys_added": 0,
+  "axioms_added": 0,
+  "new_pure_kernel_declarations": 15,
+  "summary": "Constructive quantum conditional entropy conditionalEntropy on 2D torus subsystem lattices, mutual-information duality, negative complementary-cut identity, tripartite chain rules, and two-sided boundary-squared bounds."
+}
