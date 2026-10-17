@@ -85,9 +85,13 @@ are proved via Mathlib's L² instances. The freeScalarField structure has domain
 vacuum_in_domain, and vacuum_norm proved. The fieldMap is now the actual Segal field
 φ(f) = a(f̃) + a†(conj f̃) (with sorry'd linearity — map_add'/map_smul' — blocked by
 creation/annihilation linearity on full Fock space due to Classical.dec branching).
-The remaining sorry'd fields (separable, poincareRep, vacuum_invariant,
-energyMomentumOp, spectralCondition, covariance, locality) require Fock space and
-Poincare infrastructure not yet built.
+The `separable` field is a THEOREM (free-field separability stage 2,
+claude-lp-separable-stage2-2026-10-16: `freeScalarField_separable_axiom` is a private
+theorem of the same name and statement, proved from `BoseFockSpace.instSeparableSpace`
+over the separable one-particle space). The remaining fields (poincareRep,
+vacuum_invariant, energyMomentumOp, spectralCondition, covariance, locality) are
+carried by named private axioms below and require Poincare infrastructure not yet
+built.
 
 ### On-shell energy infrastructure (SORRY-FREE)
 
@@ -930,29 +934,62 @@ noncomputable def segalFieldFn (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
 /-! ### Mathlib-debt axioms for the free-scalar Wightman theory (session 239)
 
 The sorry'd fields of `freeScalarField` below are each a well-known QFT
-fact that is blocked upstream by missing Mathlib infrastructure (Fock-space
-separability, one-particle Poincare representation, second-quantization
-machinery). Rather than `sorry` in the `def` body (which is the most
-dangerous contagion pattern — see CLAUDE.md §Contagion Awareness), we
-lift each unused W-axiom field into a named `private axiom` with citation.
+fact that is blocked upstream by missing Mathlib infrastructure (one-particle
+Poincare representation, second-quantization machinery). Rather than `sorry`
+in the `def` body (which is the most dangerous contagion pattern — see
+CLAUDE.md §Contagion Awareness), we lift each unused W-axiom field into a
+named `private axiom` with citation. Fock-space separability was in this
+list from session 239 until free-field separability stage 2
+(claude-lp-separable-stage2-2026-10-16): `freeScalarField_separable_axiom`
+below is now a private THEOREM of the same name and statement.
 
 The `.vacuum`, `.fieldMap`, `.vacuum_in_domain`, `.commonDomain`, and
 `.vacuum_norm` fields remain concrete (they are used explicitly by
-downstream proofs like `freeScalarField_isWightman`). The 7 unused
-Poincare-invariance fields below are axiomatized — they are required to
-satisfy `WightmanTheory`'s signature but no downstream proof depends on
-their specific values.
+downstream proofs like `freeScalarField_isWightman`). The unused
+Poincare-invariance fields below (`poincareRep`, `vacuum_invariant`,
+`energyMomentumOp`, `spectralCondition`, `covariance`, `locality`) are
+axiomatized — they are required to satisfy `WightmanTheory`'s signature but
+no downstream proof depends on their specific values. The `separable` field
+is no longer among them: it is proved (`freeScalarField_separable_axiom`, a
+theorem since stage 2).
 
 References:
-  * Reed & Simon, Vol. I Thm II.6 (separability of Fock space).
+  * Reed & Simon, Vol. I Thm II.6 (separability of Fock space; the reference
+    for the theorem `freeScalarField_separable_axiom`).
   * Reed & Simon, Vol. II Ch. X.7, Prop X.41, Thm X.41 (Poincare rep).
   * Folland, *Quantum Field Theory*, Ch. 4 (one-particle Wigner rep).
   * Streater & Wightman, *PCT*, Ch. 3, Thm 3-5 (vacuum uniqueness).
 -/
 
-/-- **Mathlib debt axiom:** separability of the free-scalar Fock space. -/
-private axiom freeScalarField_separable_axiom (m : ℝ) (hm : 0 < m) :
-    TopologicalSpace.SeparableSpace (ScalarFockSpace m hm)
+/-- **Separability of the free-scalar Fock space** `Γ(L²(H_m, dΩ_m))` — a
+    THEOREM since free-field separability stage 2
+    (claude-lp-separable-stage2-2026-10-16; an axiom from session 239 until
+    then). Proof: `BoseFockSpace.instSeparableSpace` (FockSpace.lean) over
+    the stage-1 `SeparableSpace (OneParticleSpace m hm)` instance
+    (claude-lp-separable-2026-10-16); reference Reed & Simon Vol. I Thm II.6.
+
+    The name keeps its historical `_axiom` suffix so that every downstream
+    reference (the `separable` field of `freeScalarField`) is unchanged; it is
+    NOT an axiom. The `ScalarFockSpace` instances are the `BoseFockSpace`
+    instances under anonymous names (defeq, not syntactic), so the instance is
+    reached by `inferInstanceAs` on the unfolded type. -/
+private theorem freeScalarField_separable_axiom (m : ℝ) (hm : 0 < m) :
+    TopologicalSpace.SeparableSpace (ScalarFockSpace m hm) :=
+  inferInstanceAs (TopologicalSpace.SeparableSpace (BoseFockSpace (OneParticleSpace m hm)))
+
+-- Controls (claude-lp-separable-stage2-2026-10-16, hazard H4): the theorem
+-- elaborates against the SAME topology the anonymous `NormedAddCommGroup`
+-- instance on the type synonym `ScalarFockSpace` declares (explicit instance
+-- path, no diamond), and it is pure kernel.
+example (m : ℝ) (hm : 0 < m) :
+    @TopologicalSpace.SeparableSpace (ScalarFockSpace m hm)
+      (@UniformSpace.toTopologicalSpace _ (@PseudoMetricSpace.toUniformSpace _
+        (@SeminormedAddCommGroup.toPseudoMetricSpace _
+          (@NormedAddCommGroup.toSeminormedAddCommGroup _ inferInstance)))) :=
+  freeScalarField_separable_axiom m hm
+#print axioms freeScalarField_separable_axiom
+assert_no_sorry freeScalarField_separable_axiom
+assert_pure_kernel freeScalarField_separable_axiom
 
 /-- **Mathlib debt axiom:** Poincare representation on the free-scalar Fock space,
     constructed via second quantization Γ(U) of the one-particle rep. -/
@@ -1797,11 +1834,17 @@ theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
   rw [h_add, h_smul, hvac_sq, mul_one, hY_zero, add_zero]
   -- REFERENCE: Reed & Simon Vol. II, Prop X.44; Folland, QFT, §4.3
 
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice + 16 named project axioms, no sorryAx (s904)
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice + 14 named project axioms,
+--   no sorryAx (re-measured claude-lp-separable-stage2-2026-10-16: 15 at the stage-1 base per its
+--   build log, 14 after freeScalarField_separable_axiom became a theorem; the s904 trace said 16)
 #print axioms freeScalarField_isWightman
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice + 16 named project axioms, no sorryAx (s904)
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice + 14 named project axioms,
+--   no sorryAx (re-measured claude-lp-separable-stage2-2026-10-16: 15 at the stage-1 base per its
+--   build log, 14 after freeScalarField_separable_axiom became a theorem; the s904 trace said 16)
 #print axioms freeScalarField_massGap
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice + 16 named project axioms, no sorryAx (s904)
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice + 14 named project axioms,
+--   no sorryAx (re-measured claude-lp-separable-stage2-2026-10-16: 15 at the stage-1 base per its
+--   build log, 14 after freeScalarField_separable_axiom became a theorem; the s904 trace said 16)
 #print axioms freeScalarField_twoPoint
 #print axioms freeScalarField_fieldMap_map_add_yields_false
 
