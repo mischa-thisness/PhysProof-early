@@ -1,0 +1,154 @@
+{
+  "base": "6d0d674d53bcc5f07a83af736a1411d8d5c7c5f0",
+  "claims": [
+    {
+      "path": "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean",
+      "line": 64,
+      "declaration": "reportGiven",
+      "claim": "Normalized state-independent classical conditional report law",
+      "assumptions": "alpha and beta each in [0,1]",
+      "source_sha256": "7f32e124a5aeb4cfc3d0355ef64a8e90e04f7a20d360789547879cd25a5ae99b",
+      "grade": "derived formal model; not a new empirical measurement"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean",
+      "line": 77,
+      "declaration": "confused",
+      "claim": "Actual positive normalized noisy POVM",
+      "assumptions": "A binary POVM and fixed Confusion rates",
+      "source_sha256": "7f32e124a5aeb4cfc3d0355ef64a8e90e04f7a20d360789547879cd25a5ae99b",
+      "grade": "derived formal model; not a new empirical measurement"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean",
+      "line": 108,
+      "declaration": "classical_postprocessing",
+      "claim": "Noisy Born yes law equals classical postprocessing of the ideal Born law",
+      "assumptions": "Every input density; rates fixed across states",
+      "source_sha256": "7f32e124a5aeb4cfc3d0355ef64a8e90e04f7a20d360789547879cd25a5ae99b",
+      "grade": "derived formal model; not a new empirical measurement"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean",
+      "line": 118,
+      "declaration": "calibration_bound",
+      "claim": "Uniform discrepancy at most max(alpha,beta)",
+      "assumptions": "Valid rates and density; no empirical calibration input",
+      "source_sha256": "7f32e124a5aeb4cfc3d0355ef64a8e90e04f7a20d360789547879cd25a5ae99b",
+      "grade": "derived formal model; not a new empirical measurement"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean",
+      "line": 135,
+      "declaration": "monotone_ceiling",
+      "claim": "Sharper affine ceiling transfer",
+      "assumptions": "alpha+beta\u22641 and a proved ideal acceptance ceiling",
+      "source_sha256": "7f32e124a5aeb4cfc3d0355ef64a8e90e04f7a20d360789547879cd25a5ae99b",
+      "grade": "derived formal model; not a new empirical measurement"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean",
+      "line": 163,
+      "declaration": "lossy",
+      "claim": "Positive normalized three-outcome loss POVM",
+      "assumptions": "Fixed retention rates in [0,1]; discarded outcome retained in law",
+      "source_sha256": "7f32e124a5aeb4cfc3d0355ef64a8e90e04f7a20d360789547879cd25a5ae99b",
+      "grade": "derived formal model; not a new empirical measurement"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean",
+      "line": 214,
+      "declaration": "retained",
+      "claim": "Positive normalized conditional distribution",
+      "assumptions": "Strictly positive actual Born retention denominator",
+      "source_sha256": "7f32e124a5aeb4cfc3d0355ef64a8e90e04f7a20d360789547879cd25a5ae99b",
+      "grade": "derived formal model; not a new empirical measurement"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean",
+      "line": 227,
+      "declaration": "retained_bias",
+      "claim": "Exact conditioning bias p(1-p)(yes-no)/D",
+      "assumptions": "D>0; not a claim of affine conditioning",
+      "source_sha256": "7f32e124a5aeb4cfc3d0355ef64a8e90e04f7a20d360789547879cd25a5ae99b",
+      "grade": "derived formal model; not a new empirical measurement"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean",
+      "line": 238,
+      "declaration": "equal_retention",
+      "claim": "Outcome-blind retention leaves the yes probability unchanged",
+      "assumptions": "Equal fixed rates and positive denominator",
+      "source_sha256": "7f32e124a5aeb4cfc3d0355ef64a8e90e04f7a20d360789547879cd25a5ae99b",
+      "grade": "derived formal model; not a new empirical measurement"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean",
+      "line": 246,
+      "declaration": "zero_retention",
+      "claim": "All-zero efficiencies give zero denominator",
+      "assumptions": "Both rates zero; conditional interpretation unavailable",
+      "source_sha256": "7f32e124a5aeb4cfc3d0355ef64a8e90e04f7a20d360789547879cd25a5ae99b",
+      "grade": "derived formal model; not a new empirical measurement"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
+      "line": 59,
+      "declaration": "one_percent_false_positive",
+      "claim": "Forty-copy null error below 1/20 without assuming final hcal",
+      "assumptions": "Explicit one-percent confusion model; represented finite cut-product mixture; independent product trial law",
+      "source_sha256": "9a80cb7e9841b63d2ce7e2ff30a43908a9f4328f168b601d30e417eb72f1f4f5",
+      "grade": "derived formal model; not a new empirical measurement"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
+      "line": 64,
+      "declaration": "one_percent_null_sharp",
+      "claim": "Sharper (1/100+(98/100)c)^n null bound",
+      "assumptions": "Same model and represented null",
+      "source_sha256": "9a80cb7e9841b63d2ce7e2ff30a43908a9f4328f168b601d30e417eb72f1f4f5",
+      "grade": "derived formal model; not a new empirical measurement"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
+      "line": 75,
+      "declaration": "endpoints_attained",
+      "claim": "Actual target and orthogonal target attain .99 and .01",
+      "assumptions": "Explicit normalized endpoint densities",
+      "source_sha256": "9a80cb7e9841b63d2ce7e2ff30a43908a9f4328f168b601d30e417eb72f1f4f5",
+      "grade": "derived formal model; not a new empirical measurement"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
+      "line": 88,
+      "declaration": "noisy_ideal_power",
+      "claim": "Noisy ideal forty-copy acceptance exactly .99^40, between 1/2 and1",
+      "assumptions": "Explicit target density, fixed confusion, independent copies",
+      "source_sha256": "9a80cb7e9841b63d2ce7e2ff30a43908a9f4328f168b601d30e417eb72f1f4f5",
+      "grade": "derived formal model; not a new empirical measurement"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
+      "line": 122,
+      "declaration": "all_loss_outcomes_populated",
+      "claim": "All three raw loss outcomes positive on boundary product density",
+      "assumptions": "Fixed efficiencies .9 and .01; proved c in(.9,1)",
+      "source_sha256": "9a80cb7e9841b63d2ce7e2ff30a43908a9f4328f168b601d30e417eb72f1f4f5",
+      "grade": "derived formal model; not a new empirical measurement"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
+      "line": 152,
+      "declaration": "selection_false_positive_control",
+      "claim": "Represented boundary input passes forty retained trials with probability above1/2",
+      "assumptions": "Explicit normalized retained product law; not a stopping/count theorem for attempts",
+      "source_sha256": "9a80cb7e9841b63d2ce7e2ff30a43908a9f4328f168b601d30e417eb72f1f4f5",
+      "grade": "derived formal model; not a new empirical measurement"
+    }
+  ],
+  "source_audit": "protocol-report.md",
+  "urls": [
+    "https://arxiv.org/html/1808.07388v2",
+    "https://arxiv.org/html/quant-ph/0309043"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-10-17T22:04:59.757393+00:00",
+  "stage": "final conceptual review after whitespace and tactic-sequencing cleanup",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean": "7f32e124a5aeb4cfc3d0355ef64a8e90e04f7a20d360789547879cd25a5ae99b",
+    "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean": "9a80cb7e9841b63d2ce7e2ff30a43908a9f4328f168b601d30e417eb72f1f4f5"
+  },
+  "result": "PASS",
+  "findings": [
+    "Confusion effects positive and normalized with rates in [0,1]; true input probability is from actual Born distribution.",
+    "Affine acceptance and uniform max-rate discrepancy derive the former calibration premise.",
+    "Fixed retention rates define one three-outcome POVM; normalized selected law explicitly requires positive Born denominator.",
+    "Boundary product density populates all three outcomes yet selected forty-trial product acceptance exceeds one half.",
+    "Direct constructor guards now cover reporting law, noisy POVM, lossy POVM and retained probability law.",
+    "Normalized classical reportGiven plus Born-to-classical-postprocessing identity makes confusion-channel semantics explicit.",
+    "Compared every final change with initially reviewed candidate: only proof/API repairs, added reporting/zero-retention results, guards and style cleanup; no weakened statement.",
+    "Target04 source hashes matched prior reviewed candidate; final diff is spacing plus replacement of unnecessary tactic <;> sequencing. All mathematical statements and models unchanged."
+  ],
+  "limits": [
+    "Final normal full-root validation remains a separate receipt; target04 passed 8360 jobs and 30 strict guards on preserved pre-cleanup sources.",
+    "Parameters are model inputs; no measured calibration or local apparatus.",
+    "Retained iid law does not derive a stopping process over attempted measurements."
+  ]
+}
