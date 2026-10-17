@@ -583,6 +583,159 @@ theorem sqrtTransfer_pow_succ_apply_eq_zero_iff {β : ℝ} (hβ : 0 ≤ β) (n :
     transfer_pow_succ_apply_eq_zero_iff,
     transfer_apply_eq_zero_iff_sqrtTransfer_apply_eq_zero]
 
+/-! ## Orthogonal vacuum/fluctuation decomposition, strong-coupling projection, and Rayleigh lower bounds
+
+At zero coupling (`β = 0`), the Wilson transfer operator `vacuumProj ν := transfer ν (le_refl 0)` is
+the rank-one orthogonal projection onto the constant unit state `unitState ν`, and its complement
+`fluctuationProj ν := 1 - vacuumProj ν` is the orthogonal projection onto mean-zero fluctuations.
+They satisfy the Pythagorean norm decomposition `‖f‖² = ‖vacuumProj ν f‖² + ‖fluctuationProj ν f‖²`,
+exact multi-step collapse `T_0^(n+1) = vacuumProj ν`, and complete annihilation of fluctuations
+`T_0^(n+1) (fluctuationProj ν f) = 0` for all `n : ℕ`. For general coupling `β ≥ 0`, log-convexity
+propagates any `n`-step Rayleigh lower bound `c * ‖f‖² ≤ Re ⟪f, T_β^n f⟫` (`c ≥ 0`) to the
+doubled-step bound `c² * ‖f‖² ≤ Re ⟪f, T_β^(2n) f⟫`. -/
+
+/-- The orthogonal projection onto the constant gauge-invariant vacuum line in `State N ν`, defined
+as the zero-coupling Wilson transfer operator `transfer ν (le_refl 0)`. -/
+def vacuumProj : State N ν →L[ℂ] State N ν :=
+  transfer (N := N) ν (le_refl (0 : ℝ))
+
+/-- The complementary orthogonal projection `1 - vacuumProj ν` onto mean-zero fluctuations in
+`State N ν`. -/
+def fluctuationProj : State N ν →L[ℂ] State N ν :=
+  1 - vacuumProj (N := N) ν
+
+@[simp] theorem vacuumProj_add_fluctuationProj :
+    vacuumProj (N := N) ν + fluctuationProj (N := N) ν = 1 := by
+  unfold fluctuationProj
+  abel
+
+@[simp] theorem vacuumProj_apply_add_fluctuationProj_apply (f : State N ν) :
+    vacuumProj ν f + fluctuationProj ν f = f := by
+  rw [← ContinuousLinearMap.add_apply, vacuumProj_add_fluctuationProj,
+    ContinuousLinearMap.one_apply]
+
+/-- `vacuumProj ν` is idempotent on `State N ν`. -/
+theorem vacuumProj_idempotent : IsIdempotentElem (vacuumProj (N := N) ν) :=
+  transfer_zero_idempotent (N := N) ν
+
+@[simp] theorem vacuumProj_mul_self :
+    vacuumProj (N := N) ν * vacuumProj (N := N) ν = vacuumProj (N := N) ν :=
+  vacuumProj_idempotent ν
+
+/-- `fluctuationProj ν` is idempotent on `State N ν`. -/
+theorem fluctuationProj_idempotent : IsIdempotentElem (fluctuationProj (N := N) ν) :=
+  (vacuumProj_idempotent (N := N) ν).one_sub
+
+@[simp] theorem fluctuationProj_mul_self :
+    fluctuationProj (N := N) ν * fluctuationProj (N := N) ν = fluctuationProj (N := N) ν :=
+  fluctuationProj_idempotent ν
+
+@[simp] theorem vacuumProj_mul_fluctuationProj :
+    vacuumProj (N := N) ν * fluctuationProj (N := N) ν = 0 := by
+  unfold fluctuationProj
+  rw [mul_sub, mul_one, vacuumProj_mul_self, sub_self]
+
+@[simp] theorem fluctuationProj_mul_vacuumProj :
+    fluctuationProj (N := N) ν * vacuumProj (N := N) ν = 0 := by
+  unfold fluctuationProj
+  rw [sub_mul, one_mul, vacuumProj_mul_self, sub_self]
+
+theorem vacuumProj_isSelfAdjoint :
+    IsSelfAdjoint (vacuumProj (N := N) ν) :=
+  transfer_isSelfAdjoint ν (le_refl (0 : ℝ))
+
+theorem fluctuationProj_isSelfAdjoint :
+    IsSelfAdjoint (fluctuationProj (N := N) ν) :=
+  (IsSelfAdjoint.one _).sub (vacuumProj_isSelfAdjoint ν)
+
+theorem vacuumProj_adjoint_eq_self :
+    (vacuumProj (N := N) ν).adjoint = vacuumProj (N := N) ν :=
+  transfer_adjoint_eq_self ν (le_refl (0 : ℝ))
+
+theorem fluctuationProj_adjoint_eq_self :
+    (fluctuationProj (N := N) ν).adjoint = fluctuationProj (N := N) ν := by
+  rw [← ContinuousLinearMap.star_eq_adjoint, (fluctuationProj_isSelfAdjoint ν).star_eq]
+
+/-- The vacuum projection of any state `f` is orthogonal in $L^2$ to the fluctuation projection of
+any state `g`. -/
+@[simp] theorem inner_vacuumProj_fluctuationProj (f g : State N ν) :
+    ⟪vacuumProj ν f, fluctuationProj ν g⟫_ℂ = 0 := by
+  rw [← ContinuousLinearMap.adjoint_inner_right, vacuumProj_adjoint_eq_self,
+    ← ContinuousLinearMap.mul_apply, vacuumProj_mul_fluctuationProj,
+    ContinuousLinearMap.zero_apply, inner_zero_right]
+
+/-- The fluctuation projection of any state `f` is orthogonal in $L^2$ to the vacuum projection of
+any state `g`. -/
+@[simp] theorem inner_fluctuationProj_vacuumProj (f g : State N ν) :
+    ⟪fluctuationProj ν f, vacuumProj ν g⟫_ℂ = 0 := by
+  rw [← ContinuousLinearMap.adjoint_inner_right, fluctuationProj_adjoint_eq_self,
+    ← ContinuousLinearMap.mul_apply, fluctuationProj_mul_vacuumProj,
+    ContinuousLinearMap.zero_apply, inner_zero_right]
+
+/-- **Pythagorean $L^2$ vacuum/fluctuation norm decomposition:**
+`‖f‖² = ‖vacuumProj ν f‖² + ‖fluctuationProj ν f‖²` for every state `f : State N ν`. -/
+theorem norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq (f : State N ν) :
+    ‖f‖ ^ 2 = ‖vacuumProj ν f‖ ^ 2 + ‖fluctuationProj ν f‖ ^ 2 := by
+  have h := norm_add_sq (𝕜 := ℂ) (vacuumProj ν f) (fluctuationProj ν f)
+  rw [vacuumProj_apply_add_fluctuationProj_apply, inner_vacuumProj_fluctuationProj,
+    map_zero, mul_zero, add_zero] at h
+  exact h
+
+/-- At strong coupling `β = 0`, every positive power `n + 1` of the Wilson transfer operator equals
+the rank-one vacuum projection `vacuumProj ν`. -/
+@[simp] theorem transfer_zero_pow_succ_eq_vacuumProj :
+    ∀ n : ℕ, transfer (N := N) ν (le_refl (0 : ℝ)) ^ (n + 1) = vacuumProj (N := N) ν
+  | 0 => pow_one _
+  | n + 1 => by
+    rw [pow_succ, transfer_zero_pow_succ_eq_vacuumProj n]
+    exact vacuumProj_mul_self ν
+
+/-- At strong coupling `β = 0`, every positive transfer step `n + 1` annihilates the fluctuation
+component `fluctuationProj ν f` (infinite strong-coupling mass gap on the fluctuation subspace). -/
+@[simp] theorem transfer_zero_pow_succ_fluctuationProj (n : ℕ) (f : State N ν) :
+    (transfer (N := N) ν (le_refl (0 : ℝ)) ^ (n + 1)) (fluctuationProj ν f) = 0 := by
+  rw [transfer_zero_pow_succ_eq_vacuumProj, ← ContinuousLinearMap.mul_apply,
+    vacuumProj_mul_fluctuationProj, ContinuousLinearMap.zero_apply]
+
+/-- At strong coupling `β = 0`, the `(n + 1)`-step Euclidean correlation `Re ⟪f, T_0^(n+1) f⟫`
+equals the squared vacuum norm `‖vacuumProj ν f‖²`. -/
+@[simp] theorem re_inner_transfer_zero_pow_succ_self_eq_norm_vacuumProj_sq
+    (n : ℕ) (f : State N ν) :
+    (⟪f, (transfer (N := N) ν (le_refl (0 : ℝ)) ^ (n + 1)) f⟫_ℂ).re =
+      ‖vacuumProj ν f‖ ^ 2 := by
+  rw [transfer_zero_pow_succ_eq_vacuumProj]
+  change (⟪f, transfer ν (le_refl (0 : ℝ)) f⟫_ℂ).re = ‖vacuumProj ν f‖ ^ 2
+  rw [re_inner_transfer_self_eq_norm_sqrtTransfer_sq, sqrtTransfer_zero_eq_transfer]
+  rfl
+
+/-- Cauchy–Schwarz bridge between the half-step square root and full transfer step:
+`‖sqrtTransfer ν hβ f‖² ≤ ‖f‖ · ‖transfer ν hβ f‖`. -/
+theorem norm_sqrtTransfer_sq_le_norm_mul_norm_transfer {β : ℝ} (hβ : 0 ≤ β)
+    (f : State N ν) :
+    ‖sqrtTransfer ν hβ f‖ ^ 2 ≤ ‖f‖ * ‖transfer ν hβ f‖ := by
+  rw [← re_inner_transfer_self_eq_norm_sqrtTransfer_sq]
+  exact re_inner_transfer_self_le_norm_mul_norm_transfer ν hβ f
+
+/-- **Doubled-step Rayleigh lower bound from reflection-positivity log-convexity:**
+if `0 ≤ c` and `c * ‖f‖² ≤ Re ⟪f, T_β^n f⟫`, then `c² * ‖f‖² ≤ Re ⟪f, T_β^(2n) f⟫`. -/
+theorem sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le {β : ℝ} (hβ : 0 ≤ β)
+    (n : ℕ) {c : ℝ} (hc0 : 0 ≤ c) {f : State N ν}
+    (h : c * ‖f‖ ^ 2 ≤ (⟪f, (transfer (N := N) ν hβ ^ n) f⟫_ℂ).re) :
+    c ^ 2 * ‖f‖ ^ 2 ≤ (⟪f, (transfer (N := N) ν hβ ^ (2 * n)) f⟫_ℂ).re := by
+  by_cases hf : f = 0
+  · simp [hf]
+  · have hpos : 0 < ‖f‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hf)
+    have h1 : (c * ‖f‖ ^ 2) ^ 2 ≤ (⟪f, (transfer (N := N) ν hβ ^ n) f⟫_ℂ).re ^ 2 :=
+      pow_le_pow_left₀ (by positivity) h 2
+    have h2 := re_inner_transfer_pow_self_sq_le_norm_sq_mul_re_inner_transfer_pow_two_mul ν hβ n f
+    have h3 : ‖f‖ ^ 2 * (c ^ 2 * ‖f‖ ^ 2) ≤
+        ‖f‖ ^ 2 * (⟪f, (transfer (N := N) ν hβ ^ (2 * n)) f⟫_ℂ).re := by
+      calc ‖f‖ ^ 2 * (c ^ 2 * ‖f‖ ^ 2)
+          = (c * ‖f‖ ^ 2) ^ 2 := by ring
+        _ ≤ (⟪f, (transfer (N := N) ν hβ ^ n) f⟫_ℂ).re ^ 2 := h1
+        _ ≤ ‖f‖ ^ 2 * (⟪f, (transfer (N := N) ν hβ ^ (2 * n)) f⟫_ℂ).re := h2
+    exact le_of_mul_le_mul_left h3 hpos
+
 #check sqrtTransfer
 #check transfer_eq_adjoint_mul_sqrtTransfer
 #check sqrtTransfer_unique
@@ -638,6 +791,17 @@ theorem sqrtTransfer_pow_succ_apply_eq_zero_iff {β : ℝ} (hβ : 0 ≤ β) (n :
 #check transfer_apply_eq_zero_of_two_pow_apply_eq_zero
 #check transfer_pow_succ_apply_eq_zero_iff
 #check sqrtTransfer_pow_succ_apply_eq_zero_iff
+#check vacuumProj
+#check fluctuationProj
+#check vacuumProj_idempotent
+#check fluctuationProj_idempotent
+#check inner_vacuumProj_fluctuationProj
+#check norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq
+#check transfer_zero_pow_succ_eq_vacuumProj
+#check transfer_zero_pow_succ_fluctuationProj
+#check re_inner_transfer_zero_pow_succ_self_eq_norm_vacuumProj_sq
+#check norm_sqrtTransfer_sq_le_norm_mul_norm_transfer
+#check sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le
 
 -- Concrete SU(2) controls cover interacting coupling, normalization and uniqueness's premise.
 example : (sqrtTransfer (N := 2) (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num)).IsPositive :=
@@ -690,6 +854,14 @@ example (n : ℕ) (f : State 2 (0 : Fin 4)) :
     (transfer (N := 2) (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num) ^ (n + 1)) f = 0 ↔
       transfer (N := 2) (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num) f = 0 :=
   transfer_pow_succ_apply_eq_zero_iff (0 : Fin 4) (by norm_num) n f
+
+example (f : State 2 (0 : Fin 4)) :
+    ‖f‖ ^ 2 = ‖vacuumProj (0 : Fin 4) f‖ ^ 2 + ‖fluctuationProj (0 : Fin 4) f‖ ^ 2 :=
+  norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq (0 : Fin 4) f
+
+example (n : ℕ) (f : State 2 (0 : Fin 4)) :
+    (transfer (N := 2) (0 : Fin 4) (le_refl (0 : ℝ)) ^ (n + 1)) (fluctuationProj (0 : Fin 4) f) = 0 :=
+  transfer_zero_pow_succ_fluctuationProj (0 : Fin 4) n f
 
 assert_pure_kernel transfer_nonneg
 assert_pure_kernel sqrtTransfer
@@ -756,6 +928,28 @@ assert_pure_kernel transfer_pow_apply_eq_zero_of_two_mul_eq_zero
 assert_pure_kernel transfer_apply_eq_zero_of_two_pow_apply_eq_zero
 assert_pure_kernel transfer_pow_succ_apply_eq_zero_iff
 assert_pure_kernel sqrtTransfer_pow_succ_apply_eq_zero_iff
+assert_pure_kernel vacuumProj
+assert_pure_kernel fluctuationProj
+assert_pure_kernel vacuumProj_add_fluctuationProj
+assert_pure_kernel vacuumProj_apply_add_fluctuationProj_apply
+assert_pure_kernel vacuumProj_idempotent
+assert_pure_kernel vacuumProj_mul_self
+assert_pure_kernel fluctuationProj_idempotent
+assert_pure_kernel fluctuationProj_mul_self
+assert_pure_kernel vacuumProj_mul_fluctuationProj
+assert_pure_kernel fluctuationProj_mul_vacuumProj
+assert_pure_kernel vacuumProj_isSelfAdjoint
+assert_pure_kernel fluctuationProj_isSelfAdjoint
+assert_pure_kernel vacuumProj_adjoint_eq_self
+assert_pure_kernel fluctuationProj_adjoint_eq_self
+assert_pure_kernel inner_vacuumProj_fluctuationProj
+assert_pure_kernel inner_fluctuationProj_vacuumProj
+assert_pure_kernel norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq
+assert_pure_kernel transfer_zero_pow_succ_eq_vacuumProj
+assert_pure_kernel transfer_zero_pow_succ_fluctuationProj
+assert_pure_kernel re_inner_transfer_zero_pow_succ_self_eq_norm_vacuumProj_sq
+assert_pure_kernel norm_sqrtTransfer_sq_le_norm_mul_norm_transfer
+assert_pure_kernel sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le
 assert_no_sorry sqrtTransfer
 assert_no_sorry transfer_eq_adjoint_mul_sqrtTransfer
 assert_no_sorry sqrtTransfer_unique
@@ -811,6 +1005,28 @@ assert_no_sorry transfer_pow_apply_eq_zero_of_two_mul_eq_zero
 assert_no_sorry transfer_apply_eq_zero_of_two_pow_apply_eq_zero
 assert_no_sorry transfer_pow_succ_apply_eq_zero_iff
 assert_no_sorry sqrtTransfer_pow_succ_apply_eq_zero_iff
+assert_no_sorry vacuumProj
+assert_no_sorry fluctuationProj
+assert_no_sorry vacuumProj_add_fluctuationProj
+assert_no_sorry vacuumProj_apply_add_fluctuationProj_apply
+assert_no_sorry vacuumProj_idempotent
+assert_no_sorry vacuumProj_mul_self
+assert_no_sorry fluctuationProj_idempotent
+assert_no_sorry fluctuationProj_mul_self
+assert_no_sorry vacuumProj_mul_fluctuationProj
+assert_no_sorry fluctuationProj_mul_vacuumProj
+assert_no_sorry vacuumProj_isSelfAdjoint
+assert_no_sorry fluctuationProj_isSelfAdjoint
+assert_no_sorry vacuumProj_adjoint_eq_self
+assert_no_sorry fluctuationProj_adjoint_eq_self
+assert_no_sorry inner_vacuumProj_fluctuationProj
+assert_no_sorry inner_fluctuationProj_vacuumProj
+assert_no_sorry norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq
+assert_no_sorry transfer_zero_pow_succ_eq_vacuumProj
+assert_no_sorry transfer_zero_pow_succ_fluctuationProj
+assert_no_sorry re_inner_transfer_zero_pow_succ_self_eq_norm_vacuumProj_sq
+assert_no_sorry norm_sqrtTransfer_sq_le_norm_mul_norm_transfer
+assert_no_sorry sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le
 
 #print axioms sqrtTransfer
 #print axioms sqrtTransfer_mul_self
@@ -871,6 +1087,28 @@ assert_no_sorry sqrtTransfer_pow_succ_apply_eq_zero_iff
 #print axioms transfer_apply_eq_zero_of_two_pow_apply_eq_zero
 #print axioms transfer_pow_succ_apply_eq_zero_iff
 #print axioms sqrtTransfer_pow_succ_apply_eq_zero_iff
+#print axioms vacuumProj
+#print axioms fluctuationProj
+#print axioms vacuumProj_add_fluctuationProj
+#print axioms vacuumProj_apply_add_fluctuationProj_apply
+#print axioms vacuumProj_idempotent
+#print axioms vacuumProj_mul_self
+#print axioms fluctuationProj_idempotent
+#print axioms fluctuationProj_mul_self
+#print axioms vacuumProj_mul_fluctuationProj
+#print axioms fluctuationProj_mul_vacuumProj
+#print axioms vacuumProj_isSelfAdjoint
+#print axioms fluctuationProj_isSelfAdjoint
+#print axioms vacuumProj_adjoint_eq_self
+#print axioms fluctuationProj_adjoint_eq_self
+#print axioms inner_vacuumProj_fluctuationProj
+#print axioms inner_fluctuationProj_vacuumProj
+#print axioms norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq
+#print axioms transfer_zero_pow_succ_eq_vacuumProj
+#print axioms transfer_zero_pow_succ_fluctuationProj
+#print axioms re_inner_transfer_zero_pow_succ_self_eq_norm_vacuumProj_sq
+#print axioms norm_sqrtTransfer_sq_le_norm_mul_norm_transfer
+#print axioms sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le
 
 end PhysProof.WilsonTransferL2
 
