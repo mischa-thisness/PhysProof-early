@@ -1,0 +1,20 @@
+schema_version = "1.4"
+multi_step_reward_strategy = "mean"
+artifacts = [{source="/output", destination="output"}]
+[metadata]
+category="synthetic-isolation"
+[agent]
+timeout_sec=30
+[verifier]
+timeout_sec=30
+environment_mode="separate"
+[environment]
+build_timeout_sec=120
+cpus=1
+memory_mb=512
+storage_mb=1024
+network_mode="no-network"
+[[steps]]
+name="stage1"
+[[steps]]
+name="stage2"
