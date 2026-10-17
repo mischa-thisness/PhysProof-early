@@ -1,0 +1,123 @@
+(node:2150044) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/dashboard-freshness/PhysProof/dashboard/src/lib/svg-assets.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/dashboard-freshness/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL late intelligence success cannot replace a newer publication: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'old' !== 'new'
+
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:50:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async test (file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:25:9)
+    at async file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:45:1
+FAIL late intelligence failure cannot clear the current request or schedule a stale retry: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ null
+- Promise {
+-   {
+-     revision: 'new'
+-   }
+- }
+
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:58:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async test (file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:25:9)
+    at async file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:52:1
+FAIL a scheduled intelligence retry expires when a newer request starts: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+3 !== 2
+
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:65:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async test (file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:25:9)
+    at async file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:60:1
+FAIL both lite and full publication changes invalidate auxiliary readers; idle polls do not: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    true,
+-   true
+  ]
+
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:92:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async test (file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:25:9)
+    at async file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:86:1
+FAIL desktop selected detail refreshes when graph geometry is unchanged: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:102:46
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async test (file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:25:9)
+    at async file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:95:1
+FAIL rebuilding nodes rebinds selection to current metadata and clears removed nodes: AssertionError [ERR_ASSERTION]: Expected "actual" to be reference-equal to "expected":
++ actual - expected
+
+  {
+-   blockedBy: [],
+-   blocks: [],
+-   cluster: undefined,
+-   file: '',
+    id: 'A',
++   label: 'old'
+-   label: 'new',
+-   layer: undefined,
+-   phase: 0,
+-   pillar: undefined,
+-   sorry: 0,
+-   status: 'done',
+-   sub_phase: undefined,
+-   track: undefined
+  }
+
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:112:10
+    at test (file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:25:15)
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:104:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+FAIL published node references and narratives refresh without clearing last good data: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 2
+
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:128:51
+    at test (file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:25:15)
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:125:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+FAIL older panel responses cannot overwrite a later refresh: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 4
+
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:136:10
+    at test (file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:25:15)
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:133:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+FAIL failed panel refresh retains data and retries after backoff: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 2
+
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:143:10
+    at test (file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:25:15)
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:141:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+FAIL declaration index refresh updates source locations and rejects late responses: TypeError: refs.refresh is not a function
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:162:8
+    at async test (file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:25:9)
+    at async file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:158:1
+FAIL declaration index recovers from first-load failure on publication refresh: TypeError: refs.refresh is not a function
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:171:8
+    at async test (file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:25:9)
+    at async file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:168:1
+FAIL malformed index keeps the old lookup maps; bounded retry repaints the waiting reader: TypeError: refs.refresh is not a function
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:177:8
+    at async test (file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:25:9)
+    at async file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:174:1
+FAIL declaration retry is bounded and an older retry cannot supersede a new publication: TypeError: refs.refresh is not a function
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:187:8
+    at test (file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:25:15)
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:185:7
+FAIL detail refresh preserves the outer phone drawer scroll and clears a removed selection: AssertionError [ERR_ASSERTION]: refreshSelectedDetail exists
+    at fn (file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:11:10)
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:202:19
+    at test (file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:25:15)
+    at file:///tmp/physproof-reader-negative-9o6tf4nu/check.mjs:195:7
