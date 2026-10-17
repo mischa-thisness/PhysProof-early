@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "task_id": "even-torus-os-transfer-2026-10-16",
+  "session_id": 957,
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "base_commit": "09ba3f42d462c26f9fa892b0b7081db919c942f0",
+  "owned_paths": [
+    "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+    "scripts/citation-lint.sh",
+    ".nolint-registry",
+    "dashboard/src/data/glossary-coverage.json",
+    "META/even-torus-os-transfer-2026-10-16"
+  ],
+  "theorems_proved": [
+    "PhysProof.Physics.QFT.Constructive.wilsonEvenOSKernelDecomposition",
+    "PhysProof.Physics.QFT.Constructive.wilsonEvenOSKernel_kinetic_psd",
+    "PhysProof.Physics.QFT.Constructive.wilsonEvenOSKernel_quadratic_nonneg",
+    "PhysProof.Physics.QFT.Constructive.wilsonEvenTransferKernel_haar_real_nonneg",
+    "PhysProof.Physics.QFT.Constructive.wilsonEvenTransferKernel_haar_complex_nonneg",
+    "PhysProof.Physics.QFT.Constructive.wilsonW_even_box_le_one",
+    "PhysProof.Physics.QFT.Constructive.log_wilsonW_even_box_nonpos",
+    "PhysProof.Physics.QFT.Constructive.log_wilsonW_even_box_lower",
+    "PhysProof.Physics.QFT.Constructive.effective_stringTension_even_box_bounds"
+  ],
+  "validation": {
+    "lake_build_targets": [
+      "PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel",
+      "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower"
+    ],
+    "sorrys_introduced": 0,
+    "axiom_audit": "[propext, Classical.choice, Quot.sound]",
+    "citation_lint": "PASS (0 mismatches across 398 Lean files)",
+    "nolint_audit": "PASS (19 current, 19 registered, 0 new)",
+    "glossary_coverage_gate": "PASS (0 hard findings)"
+  }
+}

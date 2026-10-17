@@ -1,4 +1,5 @@
 import PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionPositivity
+import PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection
 import PhysProof.Physics.QFT.Constructive.WilsonFiniteTorusSign
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 
@@ -55,6 +56,16 @@ This module delivers the named downstream consumer of `road-2026-10-13-001`:
    - `wilsonOSKernel_haar_integral_quadratic_nonneg`: proves the continuous product-Haar
      $L^2$ quadratic form nonnegativity for every bounded measurable complex state
      $\psi : \mathrm{HalfConfig}\,N\,\nu \to \mathbb{C}$ and every `0 ≤ β`.
+
+4. **General Even-Torus ($d \ge 1, L = 2m$) Osterwalder–Seiler Transfer Kernel:**
+   - `wilsonEvenOSKernelDecomposition N d m ν`: generalizes the Osterwalder–Seiler
+     transfer-kernel decomposition to arbitrary spacetime dimension $d$ and arbitrary even
+     torus side length $L = 2m$ (`[NeZero m]`) on `Fin (HalfLinkCardEven d m ν) → GaugeGroup N`.
+   - `wilsonEvenOSKernel_kinetic_psd`, `wilsonEvenOSKernel_quadratic_nonneg`,
+     `wilsonEvenTransferKernel_haar_real_nonneg`, and
+     `wilsonEvenTransferKernel_haar_complex_nonneg`: prove unconditional discrete and
+     continuous product-Haar $L^2$ transfer-kernel quadratic positivity across all dimensions $d$
+     and all even torus sizes $L = 2m$.
 -/
 
 set_option autoImplicit false
@@ -66,7 +77,7 @@ namespace PhysProof.WilsonOSTransferKernel
 open MeasureTheory WilsonConfiguration WilsonGibbs LatticeRectangle WilsonPlaquetteGraph
 open WilsonTorusSymmetry WilsonTorusReflection WilsonReflectionPairing WilsonPositiveKernel
 open WilsonLinkReflection WilsonLinkHaar WilsonLinkAction WilsonLinkInteraction
-open WilsonLinkReflectionPositivity
+open WilsonLinkReflectionPositivity WilsonEvenTorusReflection WilsonEvenTorusLinkReflection
 open scoped BigOperators ENNReal
 
 variable {N : ℕ}
@@ -603,6 +614,227 @@ example {β : ℝ} (hβ : 0 ≤ β) :
           Real.exp (-β * (wilsonOSKernelDecomposition 2 0).temporalAction U V) * (1 : ℂ)).re :=
   wilsonOSKernel_quadratic_nonneg 0 hβ _ (fun _ => 1)
 
+/-! ## Section 7: General Even-Torus ($d \ge 1, L = 2m$) Osterwalder–Seiler Transfer Kernel -/
+
+/-- Number of half-links (`HalfEdgeEven (d := d) m ν`) on the general even torus
+`TorusPlaq d (2 * m)`. -/
+abbrev HalfLinkCardEven (d m : ℕ) [NeZero m] (ν : Fin d) : ℕ :=
+  Fintype.card (HalfEdgeEven (d := d) m ν)
+
+/-- Canonical bijection between `HalfEdgeEven (d := d) m ν` and
+`Fin (HalfLinkCardEven d m ν)`. -/
+def halfEdgeEvenEquivFin (d m : ℕ) [NeZero m] (ν : Fin d) :
+    HalfEdgeEven (d := d) m ν ≃ Fin (HalfLinkCardEven d m ν) :=
+  Fintype.equivFin (HalfEdgeEven (d := d) m ν)
+
+/-- Transport a `Fin (HalfLinkCardEven d m ν) → GaugeGroup N` configuration to
+`HalfConfigEven N m ν`. -/
+def toHalfConfigEven (d m : ℕ) [NeZero m] (ν : Fin d)
+    (U : Fin (HalfLinkCardEven d m ν) → GaugeGroup N) :
+    HalfConfigEven N (d := d) m ν :=
+  fun e => U (halfEdgeEvenEquivFin d m ν e)
+
+/-- Transport a `HalfConfigEven N m ν` configuration to
+`Fin (HalfLinkCardEven d m ν) → GaugeGroup N`. -/
+def ofHalfConfigEven (d m : ℕ) [NeZero m] (ν : Fin d)
+    (X : HalfConfigEven N (d := d) m ν) :
+    Fin (HalfLinkCardEven d m ν) → GaugeGroup N :=
+  fun i => X ((halfEdgeEvenEquivFin d m ν).symm i)
+
+@[simp] theorem toHalfConfigEven_ofHalfConfigEven (d m : ℕ) [NeZero m] (ν : Fin d)
+    (X : HalfConfigEven N (d := d) m ν) :
+    toHalfConfigEven d m ν (ofHalfConfigEven d m ν X) = X := by
+  funext e
+  simp [toHalfConfigEven, ofHalfConfigEven]
+
+@[simp] theorem ofHalfConfigEven_toHalfConfigEven (d m : ℕ) [NeZero m] (ν : Fin d)
+    (U : Fin (HalfLinkCardEven d m ν) → GaugeGroup N) :
+    ofHalfConfigEven d m ν (toHalfConfigEven d m ν U) = U := by
+  funext i
+  simp [toHalfConfigEven, ofHalfConfigEven]
+
+@[simp] theorem toHalfConfigEven_one (d m : ℕ) [NeZero m] (ν : Fin d) :
+    toHalfConfigEven d m ν (1 : Fin (HalfLinkCardEven d m ν) → GaugeGroup N) = 1 :=
+  rfl
+
+@[simp] theorem ofHalfConfigEven_one (d m : ℕ) [NeZero m] (ν : Fin d) :
+    ofHalfConfigEven d m ν (1 : HalfConfigEven N (d := d) m ν) = 1 :=
+  rfl
+
+/-- Internal half-action on `Edge d (2 * m)` is nonnegative for every half configuration. -/
+theorem halfActionEven_nonneg {d m : ℕ} [NeZero m] (ν : Fin d)
+    (X : HalfConfigEven N (d := d) m ν) :
+    0 ≤ halfActionEven ν X := by
+  unfold halfActionEven WilsonEvenTorusLinkReflection.positiveActionEven
+  apply Finset.sum_nonneg
+  intro p _
+  split_ifs
+  · exact plaqAction_nonneg (plaqTuple p) (completionEven ν X)
+  · exact le_rfl
+
+/-- Crossing action on `Edge d (2 * m)` is symmetric under exchanging the two half
+configurations. -/
+theorem crossingActionEven_glue_symm {d m : ℕ} [NeZero m] (ν : Fin d)
+    (X Y : HalfConfigEven N (d := d) m ν) :
+    crossingActionEven ν (glueEven ν X Y) = crossingActionEven ν (glueEven ν Y X) := by
+  rw [crossingActionEven_glue, crossingActionEven_glue]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro p _
+  exact trace_pair_symm (crossingFeatureEven ν p X) (crossingFeatureEven ν p Y)
+
+/-- **General Even-Torus ($d \ge 1, L = 2m$) Osterwalder–Seiler Kernel Decomposition:**
+Constructs `Constructive.OSKernelDecomposition (GaugeGroup N) (HalfLinkCardEven d m ν)`
+from the full Wilson action `wilsonGibbsAction (torusPlaquettes d (2 * m))` in doubled
+link-reflection coordinates `glueEven ν`:
+- `temporalAction U V = wilsonGibbsAction (torusPlaquettes d (2 * m)) (glueEven ν X Y)`
+- `spatialAction U = 2 * halfActionEven ν X`
+- `kineticAction U V = crossingActionEven ν (glueEven ν X Y)`. -/
+def wilsonEvenOSKernelDecomposition (N d m : ℕ) [NeZero m] (ν : Fin d) :
+    Constructive.OSKernelDecomposition (GaugeGroup N) (HalfLinkCardEven d m ν) where
+  temporalAction U V :=
+    wilsonGibbsAction (torusPlaquettes d (2 * m))
+      (glueEven ν (toHalfConfigEven d m ν U) (toHalfConfigEven d m ν V))
+  spatialAction U :=
+    2 * halfActionEven ν (toHalfConfigEven d m ν U)
+  kineticAction U V :=
+    crossingActionEven ν (glueEven ν (toHalfConfigEven d m ν U) (toHalfConfigEven d m ν V))
+  decomposition U V := by
+    rw [wilsonAction_link_split_even, positiveActionEven_glue,
+      linkReflectConfig_glueEven, positiveActionEven_glue]
+    ring
+  spatialAction_nonneg U :=
+    mul_nonneg (by norm_num) (halfActionEven_nonneg ν (toHalfConfigEven d m ν U))
+  kineticAction_symm U V :=
+    crossingActionEven_glue_symm ν (toHalfConfigEven d m ν U) (toHalfConfigEven d m ν V)
+
+/-- Exponential factorization of the general even-torus kinetic weight
+`exp (-β * kineticAction U V)`. -/
+theorem exp_neg_beta_kineticActionEven_eq {d m : ℕ} [NeZero m] (ν : Fin d) (β : ℝ)
+    (U V : Fin (HalfLinkCardEven d m ν) → GaugeGroup N) :
+    Real.exp (-β * (wilsonEvenOSKernelDecomposition N d m ν).kineticAction U V) =
+      Real.exp (-β * (Fintype.card (CrossingPlaquetteEven (d := d) m ν) : ℝ)) *
+        Real.exp (β * ∑ p : CrossingPlaquetteEven (d := d) m ν,
+          normalizedTrace (crossingFeatureEven ν p (toHalfConfigEven d m ν U) *
+            (crossingFeatureEven ν p (toHalfConfigEven d m ν V))⁻¹)) := by
+  dsimp only [wilsonEvenOSKernelDecomposition]
+  rw [crossingActionEven_glue, ← Real.exp_add]
+  congr 1
+  ring
+
+/-- **Unconditional Kinetic-Kernel Positive Semidefiniteness on Any Even Torus (`L = 2m`):**
+For every gauge rank `N`, dimension `d`, half-period `m` (`[NeZero m]`), reflection axis
+`ν : Fin d`, nonnegative coupling `0 ≤ β`, finite configuration subset `configs`, and
+complex state `φ`, the kinetic kernel of `wilsonEvenOSKernelDecomposition N d m ν` has
+nonnegative quadratic form. -/
+theorem wilsonEvenOSKernel_kinetic_psd {d m : ℕ} [NeZero m] (ν : Fin d) {β : ℝ} (hβ : 0 ≤ β)
+    (configs : Finset (Fin (HalfLinkCardEven d m ν) → GaugeGroup N))
+    (φ : (Fin (HalfLinkCardEven d m ν) → GaugeGroup N) → ℂ) :
+    0 ≤ (∑ U ∈ configs, ∑ V ∈ configs,
+      (starRingEnd ℂ (φ U)) *
+        Real.exp (-β * (wilsonEvenOSKernelDecomposition N d m ν).kineticAction U V) * φ V).re := by
+  let C : ℝ := Real.exp (-β * (Fintype.card (CrossingPlaquetteEven (d := d) m ν) : ℝ))
+  have hC : 0 ≤ C := le_of_lt (Real.exp_pos _)
+  have hterm (U V : Fin (HalfLinkCardEven d m ν) → GaugeGroup N) :
+      (starRingEnd ℂ (φ U) *
+        (Real.exp (-β *
+          (wilsonEvenOSKernelDecomposition N d m ν).kineticAction U V) : ℂ) * φ V).re =
+      C * (starRingEnd ℂ (φ U) *
+        (Real.exp (β * ∑ p : CrossingPlaquetteEven (d := d) m ν,
+          normalizedTrace (crossingFeatureEven ν p (toHalfConfigEven d m ν U) *
+            (crossingFeatureEven ν p (toHalfConfigEven d m ν V))⁻¹)) : ℂ) * φ V).re := by
+    rw [exp_neg_beta_kineticActionEven_eq, re_star_mul_real_mul, re_star_mul_real_mul]
+    dsimp [C]
+    ring
+  simp only [Complex.re_sum]
+  simp_rw [hterm, ← Finset.mul_sum]
+  apply mul_nonneg hC
+  simpa only [Complex.re_sum] using
+    complex_sum_exp_sum_normalizedTrace_nonneg configs φ
+      (fun p U => crossingFeatureEven ν p (toHalfConfigEven d m ν U)) hβ
+
+/-- **Unconditional Discrete Transfer-Matrix Quadratic Form Positivity (`L = 2m`):**
+Feeds `wilsonEvenOSKernel_kinetic_psd` into `Constructive.transferMatrix_kernel_quadratic_nonneg`
+to establish discrete transfer-matrix quadratic form nonnegativity for every dimension `d`,
+every even side length `2 * m` (`[NeZero m]`), every gauge rank `N`, and every `0 ≤ β`. -/
+theorem wilsonEvenOSKernel_quadratic_nonneg {d m : ℕ} [NeZero m] (ν : Fin d) {β : ℝ} (hβ : 0 ≤ β)
+    (configs : Finset (Fin (HalfLinkCardEven d m ν) → GaugeGroup N))
+    (ψ : (Fin (HalfLinkCardEven d m ν) → GaugeGroup N) → ℂ) :
+    0 ≤ (∑ U ∈ configs, ∑ V ∈ configs,
+      (starRingEnd ℂ (ψ U)) *
+        Real.exp (-β * (wilsonEvenOSKernelDecomposition N d m ν).temporalAction U V) * ψ V).re :=
+  Constructive.transferMatrix_kernel_quadratic_nonneg (GaugeGroup N)
+    (wilsonEvenOSKernelDecomposition N d m ν) β configs ψ
+    (wilsonEvenOSKernel_kinetic_psd ν hβ configs)
+
+/-- Real-valued continuous product-Haar $L^2$ quadratic form positivity for the unnormalized
+Wilson transfer kernel on `TorusPlaq d (2 * m)` at `0 ≤ β`. -/
+theorem wilsonEvenTransferKernel_haar_real_nonneg {d m : ℕ} [NeZero m] (ν : Fin d)
+    {β : ℝ} (hβ : 0 ≤ β)
+    {f : HalfConfigEven N (d := d) m ν → ℝ} (hf : WilsonPositivePairing.BoundedMeasurable f) :
+    0 ≤ ∫ p : HalfConfigEven N (d := d) m ν × HalfConfigEven N (d := d) m ν,
+      Real.exp (-β * wilsonGibbsAction (torusPlaquettes d (2 * m)) (glueEven ν p.1 p.2)) *
+        f p.1 * f p.2 ∂(halfMeasureEven N m ν).prod (halfMeasureEven N m ν) := by
+  let Z : ℝ :=
+    partitionZ (configMeasure N (Edge d (2 * m))) (wilsonGibbsAction (torusPlaquettes d (2 * m))) β
+  have hZ : 0 < Z := wilsonPartitionZ_pos (torusPlaquettes d (2 * m)) β
+  have hpos := actual_scalar_positive_even (N := N) (d := d) (m := m) ν hβ f hf
+  unfold WilsonPositivePairing.scalarPairing doubledWeightEven at hpos
+  have hid (p : HalfConfigEven N (d := d) m ν × HalfConfigEven N (d := d) m ν) :
+      Real.exp (-β * wilsonGibbsAction (torusPlaquettes d (2 * m)) (glueEven ν p.1 p.2)) *
+        f p.1 * f p.2 =
+      Z * (Z⁻¹ * Real.exp (-β * wilsonGibbsAction (torusPlaquettes d (2 * m))
+        (glueEven ν p.1 p.2)) * f p.1 * f p.2) := by
+    have hZne : Z ≠ 0 := ne_of_gt hZ
+    field_simp [hZne]
+  simp_rw [hid]
+  rw [integral_const_mul]
+  exact mul_nonneg (le_of_lt hZ) hpos
+
+/-- Complex-valued continuous product-Haar $L^2$ quadratic form positivity for the
+Wilson transfer kernel on `TorusPlaq d (2 * m)` at `0 ≤ β`. -/
+theorem wilsonEvenTransferKernel_haar_complex_nonneg {d m : ℕ} [NeZero m] (ν : Fin d)
+    {β : ℝ} (hβ : 0 ≤ β)
+    {ψ : HalfConfigEven N (d := d) m ν → ℂ}
+    (hψ_re : WilsonPositivePairing.BoundedMeasurable (fun X => (ψ X).re))
+    (hψ_im : WilsonPositivePairing.BoundedMeasurable (fun X => (ψ X).im)) :
+    0 ≤ ∫ p : HalfConfigEven N (d := d) m ν × HalfConfigEven N (d := d) m ν,
+      (starRingEnd ℂ (ψ p.1) *
+        (Real.exp (-β * wilsonGibbsAction (torusPlaquettes d (2 * m)) (glueEven ν p.1 p.2)) : ℂ) *
+        ψ p.2).re ∂(halfMeasureEven N m ν).prod (halfMeasureEven N m ν) := by
+  let K : HalfConfigEven N (d := d) m ν × HalfConfigEven N (d := d) m ν → ℝ := fun p =>
+    Real.exp (-β * wilsonGibbsAction (torusPlaquettes d (2 * m)) (glueEven ν p.1 p.2))
+  have hK : WilsonPositivePairing.BoundedMeasurable K := by
+    have hR : Continuous (fun r : ℝ => Real.exp (-β * r)) := by fun_prop
+    have hD := hR.comp (continuous_wilsonGibbsAction (N := N) (torusPlaquettes d (2 * m)))
+    have hcont : Continuous K := hD.comp (continuous_glueEven (N := N) (d := d) (m := m) ν)
+    obtain ⟨M, _, hM⟩ := exists_abs_le K hcont
+    exact ⟨hcont.measurable, ⟨M, hM⟩⟩
+  have hsplit (p : HalfConfigEven N (d := d) m ν × HalfConfigEven N (d := d) m ν) :
+      (starRingEnd ℂ (ψ p.1) * (K p : ℂ) * ψ p.2).re =
+        (K p * (ψ p.1).re * (ψ p.2).re) + (K p * (ψ p.1).im * (ψ p.2).im) := by
+    rw [re_star_mul_real_mul]
+    ring
+  change 0 ≤ ∫ p : HalfConfigEven N (d := d) m ν × HalfConfigEven N (d := d) m ν,
+    (starRingEnd ℂ (ψ p.1) * (K p : ℂ) * ψ p.2).re
+      ∂(halfMeasureEven N m ν).prod (halfMeasureEven N m ν)
+  simp_rw [hsplit]
+  rw [integral_add
+    (WilsonPositivePairing.integrable_scalarPairing (halfMeasureEven N m ν) hK hψ_re hψ_re)
+    (WilsonPositivePairing.integrable_scalarPairing (halfMeasureEven N m ν) hK hψ_im hψ_im)]
+  exact add_nonneg
+    (wilsonEvenTransferKernel_haar_real_nonneg ν hβ hψ_re)
+    (wilsonEvenTransferKernel_haar_real_nonneg ν hβ hψ_im)
+
+/-- Concrete `d = 4, m = 3` (`L = 6`) instantiation of `wilsonEvenOSKernel_quadratic_nonneg`. -/
+example {β : ℝ} (hβ : 0 ≤ β) :
+    0 ≤ (∑ U ∈ ({1} : Finset (Fin (HalfLinkCardEven 4 3 0) → GaugeGroup 2)),
+      ∑ V ∈ ({1} : Finset (Fin (HalfLinkCardEven 4 3 0) → GaugeGroup 2)),
+        (starRingEnd ℂ (1 : ℂ)) *
+          Real.exp (-β *
+            (wilsonEvenOSKernelDecomposition 2 4 3 0).temporalAction U V) * (1 : ℂ)).re :=
+  wilsonEvenOSKernel_quadratic_nonneg (N := 2) (d := 4) (m := 3) 0 hβ _ (fun _ => 1)
+
 #check @sum_exp_dotKernel_nonneg
 #check @complex_sum_exp_sum_normalizedTrace_nonneg
 #check @wilsonOSKernelDecomposition
@@ -610,6 +842,11 @@ example {β : ℝ} (hβ : 0 ≤ β) :
 #check @wilsonOSKernel_kinetic_psd
 #check @wilsonOSKernel_quadratic_nonneg
 #check @wilsonTransferKernel_haar_complex_nonneg
+#check @wilsonEvenOSKernelDecomposition
+#check @wilsonEvenOSKernel_kinetic_psd
+#check @wilsonEvenOSKernel_quadratic_nonneg
+#check @wilsonEvenTransferKernel_haar_real_nonneg
+#check @wilsonEvenTransferKernel_haar_complex_nonneg
 
 assert_no_sorry sum_exp_dotKernel_nonneg
 assert_no_sorry complex_sum_exp_sum_normalizedTrace_nonneg
@@ -618,6 +855,11 @@ assert_no_sorry wilsonOSKernelDecomposition_ne_trivial
 assert_no_sorry wilsonOSKernel_kinetic_psd
 assert_no_sorry wilsonOSKernel_quadratic_nonneg
 assert_no_sorry wilsonTransferKernel_haar_complex_nonneg
+assert_no_sorry wilsonEvenOSKernelDecomposition
+assert_no_sorry wilsonEvenOSKernel_kinetic_psd
+assert_no_sorry wilsonEvenOSKernel_quadratic_nonneg
+assert_no_sorry wilsonEvenTransferKernel_haar_real_nonneg
+assert_no_sorry wilsonEvenTransferKernel_haar_complex_nonneg
 
 assert_pure_kernel sum_dotKernel_pow
 assert_pure_kernel sum_exp_coefficient_nonneg
@@ -645,11 +887,26 @@ assert_pure_kernel wilsonOSKernel_quadratic_nonneg
 assert_pure_kernel wilsonTransferKernel_haar_real_nonneg
 assert_pure_kernel wilsonTransferKernel_haar_complex_nonneg
 assert_pure_kernel wilsonOSKernel_singleton_one_eq_one
+assert_pure_kernel halfEdgeEvenEquivFin
+assert_pure_kernel toHalfConfigEven
+assert_pure_kernel ofHalfConfigEven
+assert_pure_kernel halfActionEven_nonneg
+assert_pure_kernel crossingActionEven_glue_symm
+assert_pure_kernel wilsonEvenOSKernelDecomposition
+assert_pure_kernel exp_neg_beta_kineticActionEven_eq
+assert_pure_kernel wilsonEvenOSKernel_kinetic_psd
+assert_pure_kernel wilsonEvenOSKernel_quadratic_nonneg
+assert_pure_kernel wilsonEvenTransferKernel_haar_real_nonneg
+assert_pure_kernel wilsonEvenTransferKernel_haar_complex_nonneg
 
 #print axioms wilsonOSKernelDecomposition
 #print axioms wilsonOSKernelDecomposition_ne_trivial
 #print axioms wilsonOSKernel_kinetic_psd
 #print axioms wilsonOSKernel_quadratic_nonneg
 #print axioms wilsonTransferKernel_haar_complex_nonneg
+#print axioms wilsonEvenOSKernelDecomposition
+#print axioms wilsonEvenOSKernel_kinetic_psd
+#print axioms wilsonEvenOSKernel_quadratic_nonneg
+#print axioms wilsonEvenTransferKernel_haar_complex_nonneg
 
 end PhysProof.WilsonOSTransferKernel

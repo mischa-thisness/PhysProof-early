@@ -571,6 +571,68 @@ theorem wilsonW_one_one_zero_even (x : Site d (2 * m)) (μ ν : Fin d) (hμν : 
     rw [heq]
     exact WilsonFiniteTorusSign.plaqExpectation_zero hL _ (x, ⟨(ν, μ), h⟩)
 
+/-! ## Section 5: Logarithmic Area-Law and Effective String-Tension Bounds (`I, J ≤ 2 * m`) -/
+
+/-- Upper bound `W(I, J) ≤ 1` for every rectangle on `TorusPlaq d (2 * m)`. -/
+theorem wilsonW_even_box_le_one (β : ℝ)
+    (x : Site d (2 * m)) (μ ν : Fin d) (I J : ℕ) :
+    wilsonW (N := N) (torusPlaquettes d (2 * m)) β x μ ν I J ≤ 1 :=
+  (le_abs_self _).trans (abs_wilsonW_le_one (N := N) (torusPlaquettes d (2 * m)) β x μ ν I J)
+
+/-- Nonpositivity `log W(I, J) ≤ 0` for `SU(2)` rectangles with `I, J ≤ 2 * m` on
+`TorusPlaq d (2 * m)` at `β > 0` and `μ ≠ ν`. -/
+theorem log_wilsonW_even_box_nonpos {β : ℝ} (hβ : 0 < β)
+    (x : Site d (2 * m)) (μ ν : Fin d) (hμν : μ ≠ ν)
+    (I J : ℕ) (hI : I ≤ 2 * m) (hJ : J ≤ 2 * m) :
+    Real.log (wilsonW (N := 2) (torusPlaquettes d (2 * m)) β x μ ν I J) ≤ 0 :=
+  Real.log_nonpos (le_of_lt (wilsonW_even_box_pos hβ x μ ν hμν I J hI hJ))
+    (wilsonW_even_box_le_one β x μ ν I J)
+
+/-- **Logarithmic Rectangle Tower Bound (`I, J ≤ 2 * m`):**
+For `SU(2)` on `TorusPlaq d (2 * m)` (`[NeZero m]`) at `β > 0` and `μ ≠ ν`,
+`(I * J : ℝ) * log W(1, 1) ≤ log W(I, J)` across the full `2m × 2m` rectangle family. -/
+theorem log_wilsonW_even_box_lower {β : ℝ} (hβ : 0 < β)
+    (x : Site d (2 * m)) (μ ν : Fin d) (hμν : μ ≠ ν)
+    (I J : ℕ) (hI : I ≤ 2 * m) (hJ : J ≤ 2 * m) :
+    ((I : ℝ) * (J : ℝ)) *
+        Real.log (wilsonW (N := 2) (torusPlaquettes d (2 * m)) β x μ ν 1 1) ≤
+      Real.log (wilsonW (N := 2) (torusPlaquettes d (2 * m)) β x μ ν I J) := by
+  have hp1 := wilsonW_one_one_pos_even hβ x μ ν hμν
+  have hlog := Real.log_le_log (pow_pos hp1 (I * J))
+    (wilsonW_even_box_lower hβ x μ ν hμν I J hI hJ)
+  rwa [Real.log_pow, Nat.cast_mul] at hlog
+
+/-- **Finite-Volume Effective String-Tension Enclosure (`1 ≤ I, J ≤ 2 * m`):**
+For `SU(2)` on `TorusPlaq d (2 * m)` (`[NeZero m]`) at `β > 0` and `μ ≠ ν`, the
+area-normalized logarithmic decay rate `-log W(I, J) / (I * J)` is nonnegative and
+bounded above by the single-plaquette string tension `-log W(1, 1)`. -/
+theorem effective_stringTension_even_box_bounds {β : ℝ} (hβ : 0 < β)
+    (x : Site d (2 * m)) (μ ν : Fin d) (hμν : μ ≠ ν)
+    (I J : ℕ) (hI1 : 1 ≤ I) (hI : I ≤ 2 * m) (hJ1 : 1 ≤ J) (hJ : J ≤ 2 * m) :
+    0 ≤ -Real.log (wilsonW (N := 2) (torusPlaquettes d (2 * m)) β x μ ν I J) /
+          ((I : ℝ) * (J : ℝ)) ∧
+      -Real.log (wilsonW (N := 2) (torusPlaquettes d (2 * m)) β x μ ν I J) /
+          ((I : ℝ) * (J : ℝ)) ≤
+        -Real.log (wilsonW (N := 2) (torusPlaquettes d (2 * m)) β x μ ν 1 1) := by
+  have hIpos : (0 : ℝ) < (I : ℝ) := by exact_mod_cast (show 0 < I by omega)
+  have hJpos : (0 : ℝ) < (J : ℝ) := by exact_mod_cast (show 0 < J by omega)
+  have hIJpos : (0 : ℝ) < (I : ℝ) * (J : ℝ) := mul_pos hIpos hJpos
+  refine ⟨?_, ?_⟩
+  · apply div_nonneg _ (le_of_lt hIJpos)
+    linarith [log_wilsonW_even_box_nonpos hβ x μ ν hμν I J hI hJ]
+  · rw [div_le_iff₀ hIJpos]
+    have hlow := log_wilsonW_even_box_lower hβ x μ ν hμν I J hI hJ
+    linarith
+
+example :
+    0 ≤ -Real.log (wilsonW (N := 2) (torusPlaquettes 4 (2 * 3)) (1 / 320) 0 0 1 3 3) /
+          ((3 : ℝ) * (3 : ℝ)) ∧
+      -Real.log (wilsonW (N := 2) (torusPlaquettes 4 (2 * 3)) (1 / 320) 0 0 1 3 3) /
+          ((3 : ℝ) * (3 : ℝ)) ≤
+        -Real.log (wilsonW (N := 2) (torusPlaquettes 4 (2 * 3)) (1 / 320) 0 0 1 1 1) :=
+  effective_stringTension_even_box_bounds (m := 3) (by norm_num) 0 0 1 (by decide)
+    3 3 (by omega) (by omega) (by omega) (by omega)
+
 #check @wilsonW_site_reflection_sq_le_even
 #check @wilsonW_link_reflection_sq_le_even
 #check @even_torus_extent_pow_lower
@@ -581,6 +643,10 @@ theorem wilsonW_one_one_zero_even (x : Site d (2 * m)) (μ ν : Fin d) (hμν : 
 #check @wilsonW_even_box_pos
 #check @wilsonW_six_three_three_lower
 #check @wilsonW_six_three_three_pos
+#check @wilsonW_even_box_le_one
+#check @log_wilsonW_even_box_nonpos
+#check @log_wilsonW_even_box_lower
+#check @effective_stringTension_even_box_bounds
 
 assert_pure_kernel normal_leg_mem_closedPositiveEven
 assert_pure_kernel tangent_leg_mem_closedPositiveEven
@@ -617,6 +683,10 @@ assert_pure_kernel wilsonW_half_box_pos
 assert_pure_kernel wilsonW_six_three_three_lower
 assert_pure_kernel wilsonW_six_three_three_pos
 assert_pure_kernel wilsonW_one_one_zero_even
+assert_pure_kernel wilsonW_even_box_le_one
+assert_pure_kernel log_wilsonW_even_box_nonpos
+assert_pure_kernel log_wilsonW_even_box_lower
+assert_pure_kernel effective_stringTension_even_box_bounds
 
 assert_no_sorry wilsonW_site_reflection_sq_le_even
 assert_no_sorry wilsonW_link_reflection_sq_le_even
@@ -629,6 +699,10 @@ assert_no_sorry wilsonW_even_box_pos
 assert_no_sorry wilsonW_six_three_three_lower
 assert_no_sorry wilsonW_six_three_three_pos
 assert_no_sorry wilsonW_one_one_zero_even
+assert_no_sorry wilsonW_even_box_le_one
+assert_no_sorry log_wilsonW_even_box_nonpos
+assert_no_sorry log_wilsonW_even_box_lower
+assert_no_sorry effective_stringTension_even_box_bounds
 
 #print axioms wilsonW_site_reflection_sq_le_even
 #print axioms wilsonW_link_reflection_sq_le_even
@@ -638,5 +712,7 @@ assert_no_sorry wilsonW_one_one_zero_even
 #print axioms wilsonW_even_box_lower
 #print axioms wilsonW_six_three_three_lower
 #print axioms wilsonW_six_three_three_pos
+#print axioms log_wilsonW_even_box_lower
+#print axioms effective_stringTension_even_box_bounds
 
 end PhysProof.WilsonEvenTorusRectangleTower
