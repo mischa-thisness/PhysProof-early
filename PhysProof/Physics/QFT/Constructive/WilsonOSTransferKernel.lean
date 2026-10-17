@@ -6,8 +6,8 @@ import PhysProof.Physics.QFT.Constructive.TransferMatrix
 /-!
 # Osterwalder–Seiler Link-Reflection Gram-Kernel Decomposition of the Actual Wilson Law
 
-**Scope.** Despite the module name and the `...TransferKernel...` theorem names, the object
-studied here is the reflection-positivity (link-reflection) Gram kernel
+**Scope.** Despite the module name, the object studied here is the reflection-positivity
+(link-reflection) Gram kernel
 `exp (-β * wilsonGibbsAction (torusPlaquettes 4 4) (glue ν X Y))` (with
 `torusPlaquettes d (2 * m)` and `glueEven ν X Y` on the even tori) on pairs `(X, Y)` of
 half-torus configurations. Its positive semidefiniteness, which
@@ -15,7 +15,8 @@ is what makes it a Gram kernel, is proved here only for `0 ≤ β`. It is not th
 transfer matrix `Constructive.transferMatrix` (`TransferMatrix.lean:174`, acting on
 single-slice configurations), which this module never applies, and nothing here touches the
 axiom `Constructive.transferMatrix_spectral_square_root_exists` (`TransferMatrix.lean:582`).
-Renames are pending.
+The theorem names were corrected on 2026-10-17 (the old names remain as deprecated aliases);
+the module name still says `TransferKernel`.
 
 `TransferMatrix.lean` defines the structure `Constructive.OSKernelDecomposition G N`,
 documented there as the Osterwalder–Seiler decomposition of a lattice transfer-matrix action
@@ -80,7 +81,7 @@ This module delivers the named downstream consumer of `road-2026-10-13-001`:
      `exp (-β * wilsonGibbsAction (torusPlaquettes 4 4) (glue ν X Y))` on finite sets of
      half-torus configurations, for every `0 ≤ β` (reflection positivity, not positivity of
      `Constructive.transferMatrix`).
-   - `wilsonTransferKernel_haar_real_nonneg` and `wilsonTransferKernel_haar_complex_nonneg`:
+   - `wilsonLinkReflectionGram_haar_real_nonneg` and `wilsonLinkReflectionGram_haar_complex_nonneg`:
      continuous product-Haar quadratic-form nonnegativity of the same Gram kernel on
      `(halfMeasure N ν).prod (halfMeasure N ν)`, for every `0 ≤ β`: the real form for every
      bounded measurable `f : HalfConfig N ν → ℝ`, the complex form for every
@@ -98,8 +99,8 @@ This module delivers the named downstream consumer of `road-2026-10-13-001`:
      plaquettes, so all three actions vanish).
    - `wilsonEvenOSKernel_kinetic_psd` proves `hkin_psd` (quadratic positivity of the crossing
      kernel `exp (-β * kineticAction)`); `wilsonEvenOSKernel_quadratic_nonneg`,
-     `wilsonEvenTransferKernel_haar_real_nonneg` and
-     `wilsonEvenTransferKernel_haar_complex_nonneg` prove discrete and continuous
+     `wilsonEvenLinkReflectionGram_haar_real_nonneg` and
+     `wilsonEvenLinkReflectionGram_haar_complex_nonneg` prove discrete and continuous
      product-Haar quadratic positivity of the even-torus link-reflection Gram kernel. All hold
      for every `0 ≤ β`, every dimension $d$ and every even torus size $L = 2m$. The Haar forms
      are upstream `actual_scalar_positive_even` multiplied by `Z` (plus a real/imaginary split).
@@ -585,9 +586,9 @@ theorem wilsonOSKernel_quadratic_nonneg (ν : Fin 4) {β : ℝ} (hβ : 0 ≤ β)
 /-- Real-valued continuous product-Haar quadratic form positivity for the unnormalized
 link-reflection Gram kernel `exp (-β * wilsonGibbsAction (torusPlaquettes 4 4) (glue ν X Y))`
 on pairs of half-torus configurations, at `0 ≤ β`. Proved as upstream `actual_scalar_positive`
-multiplied by the partition function `Z > 0`. Despite the name, this is the
-reflection-positivity Gram kernel, not a transfer kernel; a rename is pending. -/
-theorem wilsonTransferKernel_haar_real_nonneg (ν : Fin 4) {β : ℝ} (hβ : 0 ≤ β)
+multiplied by the partition function `Z > 0`. This is the
+reflection-positivity Gram kernel, not a transfer kernel. -/
+theorem wilsonLinkReflectionGram_haar_real_nonneg (ν : Fin 4) {β : ℝ} (hβ : 0 ≤ β)
     {f : HalfConfig N ν → ℝ} (hf : WilsonPositivePairing.BoundedMeasurable f) :
     0 ≤ ∫ p : HalfConfig N ν × HalfConfig N ν,
       Real.exp (-β * wilsonGibbsAction (torusPlaquettes 4 4) (glue ν p.1 p.2)) *
@@ -608,10 +609,10 @@ theorem wilsonTransferKernel_haar_real_nonneg (ν : Fin 4) {β : ℝ} (hβ : 0 �
   exact mul_nonneg (le_of_lt hZ) hpos
 
 /-- Complex-valued continuous product-Haar quadratic form positivity for the same
-link-reflection Gram kernel at `0 ≤ β`, obtained from `wilsonTransferKernel_haar_real_nonneg`
-by a real/imaginary split. Despite the name, this is the reflection-positivity Gram kernel,
-not a transfer kernel; a rename is pending. -/
-theorem wilsonTransferKernel_haar_complex_nonneg (ν : Fin 4) {β : ℝ} (hβ : 0 ≤ β)
+link-reflection Gram kernel at `0 ≤ β`, obtained from `wilsonLinkReflectionGram_haar_real_nonneg`
+by a real/imaginary split. This is the reflection-positivity Gram kernel,
+not a transfer kernel. -/
+theorem wilsonLinkReflectionGram_haar_complex_nonneg (ν : Fin 4) {β : ℝ} (hβ : 0 ≤ β)
     {ψ : HalfConfig N ν → ℂ}
     (hψ_re : WilsonPositivePairing.BoundedMeasurable (fun X => (ψ X).re))
     (hψ_im : WilsonPositivePairing.BoundedMeasurable (fun X => (ψ X).im)) :
@@ -639,8 +640,8 @@ theorem wilsonTransferKernel_haar_complex_nonneg (ν : Fin 4) {β : ℝ} (hβ : 
     (WilsonPositivePairing.integrable_scalarPairing (halfMeasure N ν) hK hψ_re hψ_re)
     (WilsonPositivePairing.integrable_scalarPairing (halfMeasure N ν) hK hψ_im hψ_im)]
   exact add_nonneg
-    (wilsonTransferKernel_haar_real_nonneg ν hβ hψ_re)
-    (wilsonTransferKernel_haar_real_nonneg ν hβ hψ_im)
+    (wilsonLinkReflectionGram_haar_real_nonneg ν hβ hψ_re)
+    (wilsonLinkReflectionGram_haar_real_nonneg ν hβ hψ_im)
 
 /-! ## Section 6: Concrete Instantiation Checks and Negative-Coupling Ingredients -/
 
@@ -657,13 +658,13 @@ theorem wilsonOSKernel_singleton_one_eq_one (β : ℝ) :
 
 /-- Ingredients for a negative-coupling control, not the control itself: with
 `W = ofHalfConfig 0 kineticWitnessHalf`, `kineticAction 1 1 = 0` and `2 ≤ kineticAction W 1`.
-Despite the name, nothing here shows that the hypothesis `0 ≤ β` in
+Nothing here shows that the hypothesis `0 ≤ β` in
 `wilsonOSKernel_kinetic_psd` cannot be dropped: no quadratic form is shown negative at any
 `β < 0` on `{1, W}`. That would also need an upper bound on `kineticAction W W` (any value
 below `2 * kineticAction W 1`, for example `0`), which is not proved here. A proved
 negative-coupling falsifier for a toy feature kernel is
 `WilsonPositiveKernel.signFeature_integral_neg`. -/
-theorem wilsonOSKernel_kinetic_negative_beta_control :
+theorem wilsonOSKernel_kinetic_witness_values :
     (wilsonOSKernelDecomposition 2 0).kineticAction 1 1 = 0 ∧
       2 ≤ (wilsonOSKernelDecomposition 2 0).kineticAction
         (ofHalfConfig 0 kineticWitnessHalf) 1 :=
@@ -848,9 +849,9 @@ theorem wilsonEvenOSKernel_quadratic_nonneg {d m : ℕ} [NeZero m] (ν : Fin d) 
 
 /-- Real-valued continuous product-Haar quadratic form positivity for the unnormalized
 link-reflection Gram kernel on `TorusPlaq d (2 * m)` at `0 ≤ β`. Proved as upstream
-`actual_scalar_positive_even` multiplied by the partition function `Z > 0`. Despite the name,
-this is the reflection-positivity Gram kernel, not a transfer kernel; a rename is pending. -/
-theorem wilsonEvenTransferKernel_haar_real_nonneg {d m : ℕ} [NeZero m] (ν : Fin d)
+`actual_scalar_positive_even` multiplied by the partition function `Z > 0`. This
+is the reflection-positivity Gram kernel, not a transfer kernel. -/
+theorem wilsonEvenLinkReflectionGram_haar_real_nonneg {d m : ℕ} [NeZero m] (ν : Fin d)
     {β : ℝ} (hβ : 0 ≤ β)
     {f : HalfConfigEven N (d := d) m ν → ℝ} (hf : WilsonPositivePairing.BoundedMeasurable f) :
     0 ≤ ∫ p : HalfConfigEven N (d := d) m ν × HalfConfigEven N (d := d) m ν,
@@ -874,9 +875,9 @@ theorem wilsonEvenTransferKernel_haar_real_nonneg {d m : ℕ} [NeZero m] (ν : F
 
 /-- Complex-valued continuous product-Haar quadratic form positivity for the same
 link-reflection Gram kernel on `TorusPlaq d (2 * m)` at `0 ≤ β`, obtained from
-`wilsonEvenTransferKernel_haar_real_nonneg` by a real/imaginary split. Despite the name, this
-is the reflection-positivity Gram kernel, not a transfer kernel; a rename is pending. -/
-theorem wilsonEvenTransferKernel_haar_complex_nonneg {d m : ℕ} [NeZero m] (ν : Fin d)
+`wilsonEvenLinkReflectionGram_haar_real_nonneg` by a real/imaginary split. This is
+the reflection-positivity Gram kernel, not a transfer kernel. -/
+theorem wilsonEvenLinkReflectionGram_haar_complex_nonneg {d m : ℕ} [NeZero m] (ν : Fin d)
     {β : ℝ} (hβ : 0 ≤ β)
     {ψ : HalfConfigEven N (d := d) m ν → ℂ}
     (hψ_re : WilsonPositivePairing.BoundedMeasurable (fun X => (ψ X).re))
@@ -906,8 +907,8 @@ theorem wilsonEvenTransferKernel_haar_complex_nonneg {d m : ℕ} [NeZero m] (ν 
     (WilsonPositivePairing.integrable_scalarPairing (halfMeasureEven N m ν) hK hψ_re hψ_re)
     (WilsonPositivePairing.integrable_scalarPairing (halfMeasureEven N m ν) hK hψ_im hψ_im)]
   exact add_nonneg
-    (wilsonEvenTransferKernel_haar_real_nonneg ν hβ hψ_re)
-    (wilsonEvenTransferKernel_haar_real_nonneg ν hβ hψ_im)
+    (wilsonEvenLinkReflectionGram_haar_real_nonneg ν hβ hψ_re)
+    (wilsonEvenLinkReflectionGram_haar_real_nonneg ν hβ hψ_im)
 
 /-- Concrete `d = 4, m = 3` (`L = 6`) instantiation of `wilsonEvenOSKernel_quadratic_nonneg`
 on the singleton `{1}`. Every `OSKernelDecomposition` passes this check, so it is not a
@@ -926,12 +927,12 @@ example {β : ℝ} (hβ : 0 ≤ β) :
 #check @wilsonOSKernelDecomposition_ne_trivial
 #check @wilsonOSKernel_kinetic_psd
 #check @wilsonOSKernel_quadratic_nonneg
-#check @wilsonTransferKernel_haar_complex_nonneg
+#check @wilsonLinkReflectionGram_haar_complex_nonneg
 #check @wilsonEvenOSKernelDecomposition
 #check @wilsonEvenOSKernel_kinetic_psd
 #check @wilsonEvenOSKernel_quadratic_nonneg
-#check @wilsonEvenTransferKernel_haar_real_nonneg
-#check @wilsonEvenTransferKernel_haar_complex_nonneg
+#check @wilsonEvenLinkReflectionGram_haar_real_nonneg
+#check @wilsonEvenLinkReflectionGram_haar_complex_nonneg
 
 assert_no_sorry sum_exp_dotKernel_nonneg
 assert_no_sorry complex_sum_exp_sum_normalizedTrace_nonneg
@@ -939,12 +940,12 @@ assert_no_sorry wilsonOSKernelDecomposition
 assert_no_sorry wilsonOSKernelDecomposition_ne_trivial
 assert_no_sorry wilsonOSKernel_kinetic_psd
 assert_no_sorry wilsonOSKernel_quadratic_nonneg
-assert_no_sorry wilsonTransferKernel_haar_complex_nonneg
+assert_no_sorry wilsonLinkReflectionGram_haar_complex_nonneg
 assert_no_sorry wilsonEvenOSKernelDecomposition
 assert_no_sorry wilsonEvenOSKernel_kinetic_psd
 assert_no_sorry wilsonEvenOSKernel_quadratic_nonneg
-assert_no_sorry wilsonEvenTransferKernel_haar_real_nonneg
-assert_no_sorry wilsonEvenTransferKernel_haar_complex_nonneg
+assert_no_sorry wilsonEvenLinkReflectionGram_haar_real_nonneg
+assert_no_sorry wilsonEvenLinkReflectionGram_haar_complex_nonneg
 
 assert_pure_kernel sum_dotKernel_pow
 assert_pure_kernel sum_exp_coefficient_nonneg
@@ -969,8 +970,8 @@ assert_pure_kernel wilsonOSKernelDecomposition_ne_trivial
 assert_pure_kernel exp_neg_beta_kineticAction_eq
 assert_pure_kernel wilsonOSKernel_kinetic_psd
 assert_pure_kernel wilsonOSKernel_quadratic_nonneg
-assert_pure_kernel wilsonTransferKernel_haar_real_nonneg
-assert_pure_kernel wilsonTransferKernel_haar_complex_nonneg
+assert_pure_kernel wilsonLinkReflectionGram_haar_real_nonneg
+assert_pure_kernel wilsonLinkReflectionGram_haar_complex_nonneg
 assert_pure_kernel wilsonOSKernel_singleton_one_eq_one
 assert_pure_kernel halfEdgeEvenEquivFin
 assert_pure_kernel toHalfConfigEven
@@ -981,17 +982,39 @@ assert_pure_kernel wilsonEvenOSKernelDecomposition
 assert_pure_kernel exp_neg_beta_kineticActionEven_eq
 assert_pure_kernel wilsonEvenOSKernel_kinetic_psd
 assert_pure_kernel wilsonEvenOSKernel_quadratic_nonneg
-assert_pure_kernel wilsonEvenTransferKernel_haar_real_nonneg
-assert_pure_kernel wilsonEvenTransferKernel_haar_complex_nonneg
+assert_pure_kernel wilsonEvenLinkReflectionGram_haar_real_nonneg
+assert_pure_kernel wilsonEvenLinkReflectionGram_haar_complex_nonneg
 
 #print axioms wilsonOSKernelDecomposition
 #print axioms wilsonOSKernelDecomposition_ne_trivial
 #print axioms wilsonOSKernel_kinetic_psd
 #print axioms wilsonOSKernel_quadratic_nonneg
-#print axioms wilsonTransferKernel_haar_complex_nonneg
+#print axioms wilsonLinkReflectionGram_haar_complex_nonneg
 #print axioms wilsonEvenOSKernelDecomposition
 #print axioms wilsonEvenOSKernel_kinetic_psd
 #print axioms wilsonEvenOSKernel_quadratic_nonneg
-#print axioms wilsonEvenTransferKernel_haar_complex_nonneg
+#print axioms wilsonEvenLinkReflectionGram_haar_complex_nonneg
+
+/-! ### Deprecated names
+
+Renamed on 2026-10-17 because the old names called the link-reflection Gram kernel a
+transfer kernel, and called a pair of kinetic-action values a negative-coupling control.
+The old names remain as deprecated aliases for existing callers. -/
+
+@[deprecated wilsonLinkReflectionGram_haar_real_nonneg (since := "2026-10-17")]
+alias wilsonTransferKernel_haar_real_nonneg := wilsonLinkReflectionGram_haar_real_nonneg
+
+@[deprecated wilsonLinkReflectionGram_haar_complex_nonneg (since := "2026-10-17")]
+alias wilsonTransferKernel_haar_complex_nonneg := wilsonLinkReflectionGram_haar_complex_nonneg
+
+@[deprecated wilsonEvenLinkReflectionGram_haar_real_nonneg (since := "2026-10-17")]
+alias wilsonEvenTransferKernel_haar_real_nonneg := wilsonEvenLinkReflectionGram_haar_real_nonneg
+
+@[deprecated wilsonEvenLinkReflectionGram_haar_complex_nonneg (since := "2026-10-17")]
+alias wilsonEvenTransferKernel_haar_complex_nonneg :=
+  wilsonEvenLinkReflectionGram_haar_complex_nonneg
+
+@[deprecated wilsonOSKernel_kinetic_witness_values (since := "2026-10-17")]
+alias wilsonOSKernel_kinetic_negative_beta_control := wilsonOSKernel_kinetic_witness_values
 
 end PhysProof.WilsonOSTransferKernel
