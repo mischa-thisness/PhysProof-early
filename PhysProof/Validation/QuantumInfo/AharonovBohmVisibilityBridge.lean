@@ -1,0 +1,148 @@
+/- @dashboard
+id: aharonov_bohm_visibility_bridge
+label: Record-sensitive flux and quadrature readout
+domain: quantum_info
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: aharonov_bohm_visibility, aharonov_bohm_interference_bridge
+desc: Composes finite transport with record-sensitive Born amplitudes and derives biased-reference orientation and quadrature controls.
+relevance: Connects explicit path-record amplitudes to observable interference while separating mathematical prediction from calibration.
+diffRationale: Inner-product interference, lossless normalization, attained contrast and populated readout controls.
+ref: Schwindt, Kwiat and Englert, Quantitative wave-particle duality and non-erasing quantum erasure (1999)
+url: https://arxiv.org/abs/quant-ph/9908072
+-/
+/- PLAIN
+A second reference setting can distinguish opposite flux phases when the records still overlap. One unbiased output alone cannot. Orthogonal records erase this phase readout.
+confidence: 100
+breaks: Flux/action correspondence is an explicit input. The old 0.03 uncertainty remains unauthenticated; no unique unbounded flux inversion is claimed.
+-/
+import PhysProof.Physics.Quantum.AharonovBohmVisibility
+import PhysProof.Validation.QuantumInfo.AharonovBohmInterferenceBridge
+
+/-!
+
+The finite path phase is coupled to explicit unit record vectors, and flux enters
+through the predecessor's oriented-action correspondence. A calibrated quadrature
+reference separates opposite phases when both the record overlap and the phase sine
+are nonzero; an unbiased single port cannot do so. Orthogonal records destroy the
+phase readout even though
+the phase law itself still holds.
+
+The source audit supports this ideal model correspondence, not a reconstruction of
+the electron apparatus, a loss/noise calibration, or the archived ±0.03 uncertainty.
+All old experimental declarations and their values remain unchanged.
+-/
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.style.longLine false
+
+namespace PhysProof.AharonovBohmVisibilityBridge
+
+open AharonovBohmInterference AharonovBohmVisibility
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+
+/-- Actual record-valued amplitude, followed by the Born norm. -/
+noncomputable def fluxBorn (a b : E) (e ℏ Φ θ : ℝ) : ℝ := born a b ((e / ℏ) * Φ) θ
+
+#check fluxBorn
+
+/-- No fringe law is assumed: the record overlap supplies its contrast. -/
+theorem flux_readout (a b : E) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (r : ℝ) (hab : inner ℂ a b = (r : ℂ)) (e ℏ Φ θ : ℝ) :
+    fluxBorn a b e ℏ Φ θ = (1 + r * Real.cos ((e / ℏ) * Φ - θ)) / 2 :=
+  real_overlap_fringe a b ha hb r hab _ _
+
+/-- The old finite-edge phase is composed with the new record amplitudes. -/
+theorem path_record_to_flux {V : Type*} (a b : E) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (r : ℝ) (hab : inner ℂ a b = (r : ℂ)) (e ℏ Φ θ : ℝ)
+    (edge : V → V → ℝ) (p q : ℕ → V) (n m : ℕ)
+    (hflux : action edge p n - action edge q m = Φ) :
+    ‖(1 / 2 : ℝ) • (transport (e / ℏ) edge p n • a +
+      (phase θ * transport (e / ℏ) edge q m) • b)‖ ^ 2 = fluxBorn a b e ℏ Φ θ := by
+  rw [transport_action, transport_action, ← phase_add]
+  change born a b ((e / ℏ) * action edge p n)
+    (θ + (e / ℏ) * action edge q m) = _
+  rw [real_overlap_fringe a b ha hb r hab, flux_readout a b ha hb r hab]
+  have hp : (e / ℏ) * action edge p n - (θ + (e / ℏ) * action edge q m) =
+      (e / ℏ) * Φ - θ := by
+    rw [← hflux]
+    ring
+  rw [hp]
+
+/-- With identical records, the previously derived ideal fringe is recovered. -/
+theorem ideal_recovered (e ℏ Φ θ : ℝ) :
+    fluxBorn referenceRecord referenceRecord e ℏ Φ θ =
+      AharonovBohmInterferenceBridge.fluxProbability e ℏ Φ θ := by
+  rw [flux_readout _ _ referenceRecord_norm referenceRecord_norm 1,
+    AharonovBohmInterferenceBridge.flux_prediction]
+  · ring
+  · simp [inner_self_eq_norm_sq_to_K]
+
+/-- Zero reference bias loses orientation information even at nonzero contrast. -/
+theorem unbiased_orientation_ambiguity (a b : E) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (r : ℝ) (hab : inner ℂ a b = (r : ℂ)) (e ℏ Φ : ℝ) :
+    fluxBorn a b e ℏ (-Φ) 0 = fluxBorn a b e ℏ Φ 0 := by
+  simp [flux_readout a b ha hb r hab, Real.cos_neg]
+
+/-- A biased reference has an orientation-sensitive sine term. -/
+theorem orientation_difference (a b : E) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (r : ℝ) (hab : inner ℂ a b = (r : ℂ)) (e ℏ Φ θ : ℝ) :
+    fluxBorn a b e ℏ Φ θ - fluxBorn a b e ℏ (-Φ) θ =
+      r * Real.sin ((e / ℏ) * Φ) * Real.sin θ := by
+  simp only [flux_readout a b ha hb r hab, mul_neg, Real.cos_sub,
+    Real.cos_neg, Real.sin_neg]
+  ring
+
+/-- Two calibrated reference settings recover the cosine and sine, when r ≠ 0.
+This is phase modulo a full turn, not a unique real-valued flux inverse. -/
+theorem quadrature_readout (a b : E) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (r : ℝ) (hr : r ≠ 0) (hab : inner ℂ a b = (r : ℂ)) (e ℏ Φ : ℝ) :
+    (2 * fluxBorn a b e ℏ Φ 0 - 1) / r = Real.cos ((e / ℏ) * Φ) ∧
+    (2 * fluxBorn a b e ℏ Φ (Real.pi / 2) - 1) / r = Real.sin ((e / ℏ) * Φ) := by
+  simp only [flux_readout a b ha hb r hab, sub_zero, Real.cos_sub,
+    Real.cos_pi_div_two, Real.sin_pi_div_two, mul_zero, mul_one, zero_add]
+  constructor <;> field_simp <;> ring
+
+/-- Concrete partial-contrast readout distinguishes the opposite quarter phases. -/
+theorem biased_reference_control :
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) 1 1 (Real.pi / 2) (Real.pi / 2) = 3 / 4 ∧
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) 1 1 (-Real.pi / 2) (Real.pi / 2) = 1 / 4 ∧
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) 1 1 (Real.pi / 2) 0 =
+      fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) 1 1 (-Real.pi / 2) 0 := by
+  have h := flux_readout referenceRecord (tiltedRecord (Real.pi / 3))
+    referenceRecord_norm (tiltedRecord_norm _) _ (records_overlap _)
+  norm_num [h, Real.cos_pi_div_three, neg_div,
+    show -(Real.pi / 2) - Real.pi / 2 = -Real.pi by ring]
+
+/-- The flux phase is present but inaccessible to this port with orthogonal records. -/
+theorem recorded_flux_flat (e ℏ Φ θ : ℝ) :
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 2)) e ℏ Φ θ = 1 / 2 :=
+  orthogonal_control _ _
+
+/-- A single superconducting flux quantum changes a partial fringe's sign. -/
+theorem one_fluxon_partial_fringe (a b : E) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (r : ℝ) (hab : inner ℂ a b = (r : ℂ)) (e ℏ θ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxBorn a b e ℏ (fluxQuantumNatural (2 * e) ℏ) θ = (1 - r * Real.cos θ) / 2 := by
+  rw [flux_readout a b ha hb r hab, ab_phase_one_fluxon e ℏ he hℏ, Real.cos_pi_sub]
+  ring
+
+/-- Preserve the original numerical row; this is not a provenance validation. -/
+theorem stored_measurement_preserved :
+    aharonov_bohm_phase_ratio.value = 1 ∧ aharonov_bohm_phase_ratio.uncertainty = 3 / 100 := by
+  constructor <;> rfl
+
+assert_pure_kernel flux_readout
+assert_pure_kernel path_record_to_flux
+assert_pure_kernel ideal_recovered
+assert_pure_kernel unbiased_orientation_ambiguity
+assert_pure_kernel orientation_difference
+assert_pure_kernel quadrature_readout
+assert_pure_kernel biased_reference_control
+assert_pure_kernel recorded_flux_flat
+assert_pure_kernel one_fluxon_partial_fringe
+assert_pure_kernel stored_measurement_preserved
+
+end PhysProof.AharonovBohmVisibilityBridge
