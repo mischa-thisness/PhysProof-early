@@ -1,0 +1,53 @@
+{
+  "checked_utc": "2026-10-17T17:51:48.795720+00:00",
+  "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "checks": [
+    {
+      "path": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+      "base_sha256": "4c4412479ed0c603d94f6978d66baff3f56139dbf5acb40dbc4cd4585b977947",
+      "current_sha256": "4c4412479ed0c603d94f6978d66baff3f56139dbf5acb40dbc4cd4585b977947",
+      "bytewise_preserved": true
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+      "base_sha256": "d2d25081ead4e063cbce9af15e283cff67405c6d7fe04b2321cff92ce102245d",
+      "current_sha256": "d2d25081ead4e063cbce9af15e283cff67405c6d7fe04b2321cff92ce102245d",
+      "bytewise_preserved": true
+    },
+    {
+      "kind": "all_original_experiment_metadata_blocks",
+      "count": 1,
+      "sha256": "443c3ef43030de7772e01f0ebafdd206f585ca346666c83be0a93af8469bb409",
+      "bytewise_preserved": true
+    },
+    {
+      "path": "PhysProof.lean",
+      "base_sha256": "396c62d9fa10c9921194d888c2342cd922ec4dfdc888346f2d171bda24321c3f",
+      "current_sha256": "396c62d9fa10c9921194d888c2342cd922ec4dfdc888346f2d171bda24321c3f",
+      "bytewise_preserved": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "base_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "current_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "bytewise_preserved": true
+    },
+    {
+      "path": "lakefile.toml",
+      "base_sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "current_sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "bytewise_preserved": true
+    },
+    {
+      "path": "lean-toolchain",
+      "base_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "current_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "bytewise_preserved": true
+    }
+  ],
+  "tracked_changes": [],
+  "all_existing_tracked_files_unchanged": true,
+  "consequence": "All prior Lean definitions, theorem statements/proofs and experiment metadata remain bytewise identical. New modules are separately claimed.",
+  "audit_side_effect": "enrich-references --audit-untitled regenerated .enrich-untitled-audit.json. Copied output to owned META and restored that generated file exactly to HEAD; no unowned changes retained.",
+  "failed_check": "First preservation attempt incorrectly requested absent lakefile.lean and stopped before writing a PASS receipt. Correct filename lakefile.toml used here."
+}
