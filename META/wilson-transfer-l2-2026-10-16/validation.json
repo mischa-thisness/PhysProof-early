@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "investigation": "wilson-transfer-l2-2026-10-16",
+  "author": "Codex Wilson L2 worker",
+  "session_id": null,
+  "recorded_at": "2026-10-17T03:48:52.373356+00:00",
+  "source_commit": "9e60efd71cdef858abc3466828cbbfa14ac189ac",
+  "source_sha256": "c53401adf932c093cbce0ae691b9eefe3c9bd4bb2a7540e24cf3779b9511de28",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2.lean",
+  "base": "09ba3f42d462c26f9fa892b0b7081db919c942f0",
+  "branch": "codex/wilson-transfer-l2-2026-10-16",
+  "scope": [
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2.lean",
+    "META/wilson-transfer-l2-2026-10-16"
+  ],
+  "validation": {
+    "kind": "local targeted wrapper build and elaborated source guards",
+    "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 LAKE_BUILD_LOG=META/wilson-transfer-l2-2026-10-16/build-09.log bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonTransferL2",
+    "exit_code": 0,
+    "final_line": "Build completed successfully (3497 jobs).",
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+    "pure_kernel_guards": 13,
+    "no_sorry_guards": 3,
+    "printed_axiom_closures": 8,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "examples": [
+      "SU(2), direction 0, beta=0: norm exactly one",
+      "SU(2), direction 0, beta=1: bounded operator is positive"
+    ]
+  },
+  "dependency_hashes": {
+    "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean": "6add931c47756255a1464cda3ebc198796105efa2d70ade971076f70b198821f",
+    "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean": "08d8c7cfe9f310bd324c461d6979fa77aeb0a04b5b1764f49661d85fe772bc42",
+    "PhysProof/Physics/QFT/Constructive/WilsonLinkHaar.lean": "391da993766159179e3df9a6e447732f15a7b3cd829fbf7e8facd433783ca559",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "artifact_hashes": {
+    "META/wilson-transfer-l2-2026-10-16/attempt-01-source.lean.txt": "7cc822ea3ca6a6734fead01e1b987e530670f228fefa919f621e1a4bc79fb74e",
+    "META/wilson-transfer-l2-2026-10-16/attempt-05-source.lean.txt": "843fddaa922752b243430dd10de55a5ec7f314820e8c150816de8968f338e5a4",
+    "META/wilson-transfer-l2-2026-10-16/attempts.jsonl": "378255b7458d2f244ae5c2b89dc3647f32bf14e5900b60ba3ef972d83e39d6b4",
+    "META/wilson-transfer-l2-2026-10-16/build-01.log": "e70c289319691db260874a624829bb57968275cd97fe4ab9952deedd4721db46",
+    "META/wilson-transfer-l2-2026-10-16/build-01.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/wilson-transfer-l2-2026-10-16/build-01.log.target": "254c0b3458e58269ab897a36e14f6eb5bf41a904cc906236d1cad0e33d14dee3",
+    "META/wilson-transfer-l2-2026-10-16/build-02.log": "028ba6113e91b451d85ce9c7e46684e1049d4cd2c7143bfd85479b06486c9e2e",
+    "META/wilson-transfer-l2-2026-10-16/build-02.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/wilson-transfer-l2-2026-10-16/build-02.log.target": "254c0b3458e58269ab897a36e14f6eb5bf41a904cc906236d1cad0e33d14dee3",
+    "META/wilson-transfer-l2-2026-10-16/build-03.log": "f76dbc31171e2c9e8d04ea4f2f8bec3ec8747f441900d7575888043263fa4694",
+    "META/wilson-transfer-l2-2026-10-16/build-03.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/wilson-transfer-l2-2026-10-16/build-03.log.target": "254c0b3458e58269ab897a36e14f6eb5bf41a904cc906236d1cad0e33d14dee3",
+    "META/wilson-transfer-l2-2026-10-16/build-04.log": "87ebdc736da1f676003692383e7ff3a90f256293d71cf0816b4e9e9c846dc310",
+    "META/wilson-transfer-l2-2026-10-16/build-04.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/wilson-transfer-l2-2026-10-16/build-04.log.target": "254c0b3458e58269ab897a36e14f6eb5bf41a904cc906236d1cad0e33d14dee3",
+    "META/wilson-transfer-l2-2026-10-16/build-05.log": "6e587cd32497d21329cf1d1dfbe3500288b2db85734616f9aa84e51ad8dcffe9",
+    "META/wilson-transfer-l2-2026-10-16/build-05.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/wilson-transfer-l2-2026-10-16/build-05.log.target": "254c0b3458e58269ab897a36e14f6eb5bf41a904cc906236d1cad0e33d14dee3",
+    "META/wilson-transfer-l2-2026-10-16/build-06.log": "d29d559e4f059254a7de61d9767d5e71b8c345f50ee995fa062272c1ce9b5d52",
+    "META/wilson-transfer-l2-2026-10-16/build-06.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/wilson-transfer-l2-2026-10-16/build-06.log.target": "254c0b3458e58269ab897a36e14f6eb5bf41a904cc906236d1cad0e33d14dee3",
+    "META/wilson-transfer-l2-2026-10-16/build-07.log": "3928301d30e97907372c2135e2e66031de256cd1b4c30980e2436ed40d03112f",
+    "META/wilson-transfer-l2-2026-10-16/build-07.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/wilson-transfer-l2-2026-10-16/build-07.log.target": "254c0b3458e58269ab897a36e14f6eb5bf41a904cc906236d1cad0e33d14dee3",
+    "META/wilson-transfer-l2-2026-10-16/build-08.log": "9fdd9899dec7bde672a557f9061130864665ddddd345ba7b7dda57198a4b7623",
+    "META/wilson-transfer-l2-2026-10-16/build-08.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/wilson-transfer-l2-2026-10-16/build-08.log.target": "254c0b3458e58269ab897a36e14f6eb5bf41a904cc906236d1cad0e33d14dee3",
+    "META/wilson-transfer-l2-2026-10-16/build-09.log": "2edc7ada21c11ab013c8d16d96b5e7eff9814df7badf16544f166ea4f5561f64",
+    "META/wilson-transfer-l2-2026-10-16/build-09.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "META/wilson-transfer-l2-2026-10-16/build-09.log.target": "254c0b3458e58269ab897a36e14f6eb5bf41a904cc906236d1cad0e33d14dee3",
+    "META/wilson-transfer-l2-2026-10-16/final-axioms.log": "5c0d8b8842312bc1ad5e99d61db7d296e02845615ecda70bab1f3b567c5765c8",
+    "META/wilson-transfer-l2-2026-10-16/scope.json": "455d7fedd536150442c6d025ab988175c9ecd0f55b292bcab436cf67ddc55dca"
+  },
+  "cache": "Private CoW clone of inactive wilson-stage-a-review .lake; no writable symlink. Local incremental build; not a fresh independent dependency kernel replay.",
+  "compatibility": {
+    "observed_main": "3479d4c7cdfd03d268be539c6ee3ae0a54bd839b",
+    "observation_source": "Parent live coordinator report; existing side-four API preserved; even-torus API additive",
+    "tested_base": "09ba3f42d462c26f9fa892b0b7081db919c942f0",
+    "new_main_build_checked": false
+  },
+  "preservation": "New module only. No existing theorem weakened, removed, or replaced. No custom axiom, sorry, admission, root import, lifecycle, canonical store or publication changes.",
+  "limitations": [
+    "Four-dimensional side-four torus; no even-torus operator generalization yet",
+    "Raw exp(-beta S) kernel under probability Haar, not partition-function-normalized doubledWeight",
+    "No identification with physical time evolution, no spectral or mass gap, no continuum limit",
+    "No full-project integration build, dashboard smoke, clean independent kernel replay or deployment performed by worker",
+    "Canonical .sorry-db regeneration and root import remain integrator work"
+  ],
+  "hook_observation": "Normal signed source commit passed hooks. sorry-db guard warned about expected catalogue drift; it explicitly did not modify the working .sorry-db. Worker preserved canonical stores.",
+  "review": {
+    "reviewer": "Codex kernel_review subagent",
+    "source_sha256": "c53401adf932c093cbce0ae691b9eefe3c9bd4bb2a7540e24cf3779b9511de28",
+    "result": "Read all 367 lines and final successful build log; no mathematical findings. Scope, raw normalization, inner orientation, dense AE transport and beta-zero controls reviewed."
+  },
+  "source_commit_signature_status": "G"
+}
