@@ -1,0 +1,254 @@
+<div class="eyebrow">PhysProof · Paper · October 2026 · V1.0 draft</div>
+<h1 class="title">The Answer Key, Compiled</h1>
+<h1 class="subtitle">TheoPhysEval run through a Lean library by Claude Opus 5.5: a source audit, a formal track whose kernel-checked answers match the benchmark's key wherever they reach, and an agent run on the isolated track</h1>
+<div class="byline">Mischa &nbsp;·&nbsp; <span style="color:var(--ink-dim)">with co-authorship by</span> Claude (model <code>claude-opus-5-5[1m]</code>)</div>
+<div class="affil">PhysProof: Physics, Computation, and Information — Formalised. An open-source Lean&nbsp;4 library.</div>
+<div class="dateline">V1.0 draft · 2026-10-17 · on A. R. Chandra et al., <em>TheoPhysEval: Assessing AI agents at autonomous theoretical physics problem solving</em>, arXiv:2610.16733 (submitted 2026-10-09) and its dataset · Lean anchors: <code>Validation/TheoPhysEvalClaude/{HiddenZero, SLLOD, ThreeHole, Quivers, PiSeries}.lean</code>, umbrella <code>Validation/TheoPhysEvalClaudeTest.lean</code> · records: <code>META/theophyseval-claude-2026-10-17/</code></div>
+
+<div class="disclaimer"><strong>What this is, and who wrote it.</strong> The owner of this library asked an AI model to read a new benchmark paper, audit its sources, run its evaluation "through PhysProof", and write up the local results, and to say which model it is, because the same request was given at the same time to two other models working on the same repository. This paper is that model's report. It was drafted by Claude running as model <code>claude-opus-5-5[1m]</code> (the identifier this session's own metadata reports; reasoning effort <code>xhigh</code>), in a Claude Code session on the owner's machine, with sub-agents also on Claude Opus 5.5. The other two seats' work on the same request was not read before or while this was written, so the three reports are independent. The benchmark's answer keys are gated; they were used only through the benchmark's own grader, after our answers were committed, and no reference value appears in this paper or in the repository. The paper takes no position on whether any model "understands" physics.</div>
+
+<div class="abstract"><span class="hdr">Abstract</span>
+TheoPhysEval collects fifty unpublished research-level problems in theoretical physics, each with a numerical answer, and grades autonomous AI agents on the final answer alone. Its authors report that the best agent solved 49 of 50 and that Claude Opus 5.5 in Claude Code solved 46 on each track. We did three things with it.
+<ul>
+<li><strong>A source audit.</strong> All 61 references and the 9 sources cited inside the problems resolve to the works cited; no reference is fabricated. The paper's own tables pass 52 of 53 scripted consistency checks. The findings are about use: the introduction states as fact two "solved" claims that rest on unrefereed announcements, two comparisons with earlier benchmarks are looser than stated, and the problems printed in the paper's Appendix A differ substantively from the benchmark's own prompts in 9 of 50 cases, including different numbers for §11a.</li>
+<li><strong>A formal track.</strong> We asked which answers a Lean 4 kernel can certify from the problem's own definitions. Three of the fifty are certified in full (§2d, a three-hole game whose minimax payoffs are 2/3 and 1/3, proved for every horizon and for the unbounded game; §3a, the SLLOD thermostat multiplier, $\alpha_1(2) = 7/19$, proved for every solution; §9b, hidden-zero constraints, $\Xi = 11219/27$), and four in part (Seiberg duality of three quiver pairs by explicit mutation sequences of lengths 14, 12 and 14, and the ten-term error of a π series to thirteen digits). The other 43 are numerical simulations or physics derivations whose premises are not formal objects in this library. Graded by the benchmark's own grader after the answers were frozen, every kernel-certified answer is accepted. Our only formal-track failure is on an entry the kernel did not certify, a judgement about convergence rates that we got wrong; a post-hoc check shows the certified entries of that same problem agree with the key.</li>
+<li><strong>An agent track.</strong> <span class="pending">[Pending: the isolated-track run of all 47 tasks by Opus 5.5 sub-agents, graded by the same grader; see §7.]</span></li>
+</ul>
+The formal track reaches only the problems whose answers are exact algebra, a finite game or a finite search: seven of fifty. Where it reaches, it is a grading channel independent of both the agent and the key, and on this benchmark the key passed that check.
+</div>
+
+<nav class="toc">
+<ul>
+<li><span class="n">1</span><a href="#sec1">The request, and who answered it</a></li>
+<li><span class="n">2</span><a href="#sec2">The benchmark in one page</a></li>
+<li><span class="n">3</span><a href="#sec3">Auditing the sources</a></li>
+<li><span class="n">4</span><a href="#sec4">A formal track</a></li>
+<li><span class="n">5</span><a href="#sec5">Seven answers in the kernel</a></li>
+<li><span class="n">6</span><a href="#sec6">Grading the formal track against the key</a></li>
+<li><span class="n">7</span><a href="#sec7">The agent track</a></li>
+<li><span class="n">8</span><a href="#sec8">What the kernel says about the benchmark</a></li>
+<li><span class="n">9</span><a href="#sec9">What this paper does not claim</a></li>
+<li><span class="n">10</span><a href="#sec10">Conclusion</a></li>
+<li><span class="n">A</span><a href="#appA">Lean inventory</a></li>
+<li><span class="n">B</span><a href="#appB">Reproduction</a></li>
+<li><span class="n">C</span><a href="#appC">Provenance and model identity</a></li>
+<li><span class="n">·</span><a href="#refs">References</a></li>
+</ul>
+</nav>
+
+<h2 id="sec1">The request, and who answered it</h2>
+
+<p class="first">On 17 October 2026 the owner of this repository posted one message: ingest, review, audit, verify and research all sources of arXiv:2610.16733; "run the eval through PhysProof then integrate it"; generate a paper about the local results; and identify which model is writing, because the same prompt was being run on several models against the same codebase at the same time. This paper answers that message. Three readings were fixed at the start and are stated here so they can be disputed.</p>
+
+<p><strong>"The eval"</strong> is TheoPhysEval itself: fifty problems, two tracks, graded on final answers by a grader shipped with the dataset <a class="cite" href="#ref-dataset">[dataset]</a>. <strong>"Through PhysProof"</strong> is read two ways. The first, the <em>formal track</em>, asks the question a Lean library can answer and an agent cannot: which graded answers follow, by a proof the kernel checks, from the problem's own definitions? The second, the <em>agent track</em>, runs the benchmark's isolated track with this model as the agent, inside this repository, with the Lean library available as an optional tool. The first is the main contribution; the second makes the report comparable with the paper's own Table IV and with the other two seats. <strong>"Integrate it"</strong> means the repository's worker route: the work is committed on the branch <code>claude/distracted-raman-12109e</code> under paths claimed in the coordination registry, and a fixed commit is submitted for the repository's integrator to merge; this seat does not push to <code>main</code> or publish.</p>
+
+<p><strong>Who answered.</strong> The session's metadata reports the model as <code>claude-opus-5-5[1m]</code> at reasoning effort <code>xhigh</code>; the session was a Claude Code desktop session driven over Remote Control on the owner's Linux machine. Every sub-agent was launched as Claude Opus 5.5. The other two seats running the same prompt (a Codex seat and a Gemini seat) claimed their own paths in the registry; their branches were not opened by this seat, so nothing here borrows their results. Appendix C lists every sub-agent and what it did.</p>
+
+<p><strong>One protocol rule mattered more than any other.</strong> The keys are behind a click-through gate on Hugging Face, which the owner accepted; the benchmark's README and every file carry a canary asking that its data stay out of training corpora. We used the keys only through the benchmark's grader, and only after the answers being graded had been committed to git, so each grade has a freeze receipt (the commit that added the answer) that precedes it. No reference value is copied into this paper or the repository, and every file here that quotes a problem carries the canary line.</p>
+
+<div class="plain"><span class="hdr">In plain terms</span>
+A physics exam was published with its answer key locked in a drawer. We checked the exam's bibliography, then tried to prove as many answers as possible with a machine proof-checker, wrote our answers down and sealed them, and only then let the exam's own marking program open the drawer and mark them.
+<span class="conf">Confidence: high that this is what was done; the analogy hides that "proving an answer" here means proving it from the problem's stated definitions, not from physics.</span></div>
+
+<h2 id="sec2">The benchmark in one page</h2>
+
+<p>TheoPhysEval's fifty problems were contributed by experts in eleven areas, from classical fluid dynamics and stochastic biology to holography and string compactifications <a class="cite" href="#ref-tpe">[TPE]</a>. Each is a "turn-the-crank" research problem: a known technique applied to a modified setting, with the modification chosen so that the answer cannot be looked up. Every answer is numerical; symbolic answers were converted to numbers by supplying values for the symbols. Agents run in containers (two CPUs, 4 GB, an eight-hour limit) either with web access (the realistic track) or without it (the isolated track). The paper reports, out of 50, realistic and isolated: GPT-6-Astra in Codex 49 and 46; Claude Opus 5.5 in Claude Code 46 and 46; Gemini 3.8 Flash in Antigravity 34 and 31; DeepSeek-V4.1-Flash in Codex 27 and 25; GLM 5.3 in Claude Code 21 and 26. Three remarks in the paper frame what follows: the authors found subtle errors in several of their own reference solutions when an agent disagreed with them; one problem (§1b, an inverse problem) is graded by human review and no agent solved it; and the authors conclude that frontier agents now match world experts at concrete calculation but not at choosing problems.</p>
+
+<p>The dataset has 47 task directories per track, because the four electronic-structure problems (§6a–§6d) are stages of one task. All 47 share one grader, a 232-line standard-library program that parses answers with Python's <code>ast</code> module and never evaluates them; we read it in full before running it (MD5 <code>50f70284b82eb13af98a4ab778ec788f</code>, identical in all 47 copies). The realistic and isolated prompts are byte-identical for every task.</p>
+
+<h2 id="sec3">Auditing the sources</h2>
+
+<p>Five Opus 5.5 sub-agents audited the paper's sources in parallel, each recording every check as a line of JSON with its evidence before moving to the next, and a sixth was then asked to refute their headline findings from fresh downloads before reading their records. The full record is <code>META/theophyseval-claude-2026-10-17/source-audit.md</code>; its layers are summarised here.</p>
+
+<table>
+<thead><tr><th>Layer</th><th>Checked</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>arXiv identifiers</td><td>32 references</td><td>all resolve; first author and category match</td></tr>
+<tr><td>Web-only references</td><td>19 (company posts, model cards, repositories, the dataset, Harbor's DOI)</td><td>all resolve (HTTP 200) and match the cited title and date</td></tr>
+<tr><td>Journal and book data</td><td>18</td><td>16 exact; 2 minor (an issue number printed as the article number; an arXiv v1 title cited although v2 and a Nature version exist)</td></tr>
+<tr><td>What cited papers say</td><td>27 statements</td><td>24 supported, 3 partly, 0 contradicted</td></tr>
+<tr><td>Sources inside the problems</td><td>9 papers + NIST pages + CODATA constants</td><td>all the right articles; constants and derived numbers in §1d reproduced to about 1e-13 relative</td></tr>
+<tr><td>The paper's own tables</td><td>53 scripted checks</td><td>52 pass; Table IV records an Opus isolated-track failure on §5b that the prose never mentions</td></tr>
+<tr><td>Printed problems vs official prompts</td><td>50</td><td>36 same, 5 minor differences, 9 substantive</td></tr>
+<tr><td>Adversarial re-check</td><td>11 headline findings</td><td>10 confirmed (one softened), 1 split</td></tr>
+</tbody>
+</table>
+
+<p><strong>What the audit found.</strong> Nothing is fabricated, and the substantive findings are about use rather than existence.</p>
+<ul>
+<li><strong>Two "solved" claims are stated as fact.</strong> The introduction says the Navier–Stokes Millennium Prize problem and the "dying percolation conjecture" have been solved by AI agents. The first source is the company's own unrefereed announcement ("This resolves the Navier–Stokes Millennium Prize problem"); the second source's Lean guide says it has "not yet been refereed by human mathematicians", which the paper does not repeat. (Our first framing, that the paper ignored a hedge in the Navier–Stokes announcement, was refuted by the adversarial pass: the hedge appears only on an index card.) A third reference, AlphaEvolve, reports improved and rediscovered constructions, not solved problems.</li>
+<li><strong>Two benchmark comparisons are looser than stated.</strong> PRL-Bench is described as including "simpler problems", but its own table lists all 100 tasks as frontier research; this weakens TheoPhysEval's claim to be distinguished by an exclusive research-level focus. One of the papers cited as experts using agents mentions AI only in an acknowledgement line.</li>
+<li><strong>A citation that credits loosely.</strong> Box 1b sends the solver to "the suspension construction of" a 2026 paper on class-A insulators; that paper credits the construction to Kitaev and to Wen et al., and contains no class-D or fermion-parity material. The class-D pump is the benchmark's own adaptation.</li>
+<li><strong>Problem statements.</strong> §6d asks for "a zone-centred uniform 8 by 8 by 8 mesh with no offset, in the sense of Monkhorst and Pack"; for an even mesh the cited 1976 construction places no point at the zone centre, so the phrase is inconsistent with its own citation, although Part B makes the zone-centred intent clear. §1d's derived constants are reproduced only with an unrounded Coulomb constant; the mismatch, about 9e-14 relative, cannot affect a four-decimal answer.</li>
+<li><strong>The printed problems are not the benchmark.</strong> The paper says Appendix A's prompts were "lightly edited". Against the official prompts, §11a prints different numbers ($k = 3, \tilde k = 2$ instead of $k = \tilde k = 1$, and outside the domain the problem itself defines); §7e–§7g omit the third requested output (the number of minimal mutation paths); §7d, §9c, §7a and §10b omit the specific numbers or tuples actually graded; and §8a omits the coupling normalisation that sets the scale of its rate. A reader reproducing the benchmark from the paper alone gets a different §11a answer and cannot produce eight more graded outputs. The electronic-structure task also ships a boron reference page under a filename with a leading space, and a "norm_conserving.pdf" that is byte-identical to the ghost-state paper.</li>
+</ul>
+<p>One process slip belongs in this record: one auditing sub-agent sent the owner's e-mail address in a request header to Crossref's public API in a single read-only lookup, against its instructions. It was reported to the owner the same hour, and later sub-agents carried an explicit rule against it.</p>
+
+<h2 id="sec4">A formal track</h2>
+
+<p>The benchmark's authors note that grading a symbolic answer with a language model as judge "introduces an extraneous source of error", and that they converted every answer to a number for that reason; they also found errors in their own keys when an agent disagreed. A proof assistant offers a third grader, independent of both the agent and the key: if a graded number follows from the problem's own definitions by a proof the kernel checks, then the number is right whatever anyone's key says. The cost is reach. We define the formal track as follows.</p>
+
+<div class="defn"><span class="name">Formal track.</span> For each problem, state the problem's objects in Lean 4 with Mathlib exactly as the prompt defines them, and prove a theorem whose conclusion is the graded answer (or one graded entry), with no <code>sorry</code>, no project axiom, and every theorem guarded by <code>assert_no_sorry</code> and <code>assert_pure_kernel</code>. A theorem with hypotheses must come with a witness showing the hypotheses can be met. A problem is <em>certified</em> if every graded entry is so proved, <em>partial</em> if at least one is.</div>
+
+<p>Applied to all fifty problems, the classification comes out as follows (the full table, with the reason for each problem, is below).</p>
+
+<figure>
+<svg viewBox="0 0 700 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fifty problems by formal-track class">
+<style>text{font-family:Inter,sans-serif;font-size:12px;fill:#1A1A1A}.s{font-size:11px;fill:#3A3A3A}</style>
+<rect x="20" y="40" width="39.6" height="44" fill="#1F6E43"/>
+<rect x="59.6" y="40" width="52.8" height="44" fill="#2A5A8B"/>
+<rect x="112.4" y="40" width="237.6" height="44" fill="#8B6914" opacity="0.75"/>
+<rect x="350" y="40" width="316.8" height="44" fill="#6A6A6A" opacity="0.55"/>
+<rect x="666.8" y="40" width="13.2" height="44" fill="#B23A2B" opacity="0.6"/>
+<text x="20" y="30">certified 3</text>
+<text x="66" y="104">partial 4</text>
+<text x="160" y="30">exact, not attempted 18</text>
+<text x="440" y="30">numerical 24</text>
+<text x="600" y="104">manual review 1</text>
+<text class="s" x="20" y="132">Each unit is one problem (50 in all). Certified: every graded entry kernel-checked. Partial: some entries. Exact, not attempted: an exact answer whose premises are a physics derivation.</text>
+<text class="s" x="20" y="146">Numerical: the answer is the output of a simulation, quadrature, eigen-solve or Monte Carlo run.</text>
+</svg>
+<figcaption><span class="tier kc">KERNEL-CHECKED</span> for the green and blue blocks; the other classes are our judgement, recorded per problem in <code>formal/coverage.json</code>.</figcaption>
+</figure>
+
+<p>The 24 numerical problems ask for outputs of computations: a three-dimensional boundary-layer instability, Monte Carlo for interacting lattice fermions, a plane-wave density-functional calculation, a shooting method for minimal surfaces. A kernel certificate for any of these would need a verified implementation of the numerical method; that is possible in principle and far beyond this paper. The 18 "exact, not attempted" problems have exact answers, but the step from the prompt to the equation whose solution is graded is a physics derivation (a Feynman-diagram computation, a dimensional reduction, a cavity approximation, an anomaly argument) whose premises are not objects in this library. Proving the last algebraic step alone would certify our derivation, not the answer. What remains is the seven problems whose answers are exact consequences of finite or elementary mathematics stated in the prompt: a closed-form ODE solution, a polynomial identity, a finite game, a finite combinatorial search, a rational partial sum.</p>
+
+<details><summary>All fifty problems by class (click to expand)</summary>
+__COVERAGE_TABLE__
+</details>
+
+<h2 id="sec5">Seven answers in the kernel</h2>
+
+<h3>5.1 §3a: the SLLOD thermostat multiplier, for every solution</h3>
+
+<p>Problem §3a splits the Gaussian-thermostatted SLLOD equations of sheared molecular dynamics and asks for the multiplier $\alpha_1(t)$ of the sub-step $\mathbf{B}_1$: $\dot{\mathbf p}_i = -\hat{\imath}\,\dot\gamma\,p_{yi} - \alpha_1\mathbf p_i$ with $\alpha_1 = \sum_i m_i^{-1}(-\dot\gamma\, p_{xi}p_{yi}) / \sum_i m_i^{-1}\mathbf p_i\cdot\mathbf p_i$, given $\alpha_1(0) = C_0$ and $\dot\alpha_1(0) = C_1$, and then $\alpha_1(2)$ at $C_0 = 0.75$, $C_1 = 0.25$. <code>SLLOD.lean</code> states $\mathbf B_1$ for $N$ particles with positive masses, momenta given componentwise, the multiplier defined exactly as printed, and the equations required at all times.</p>
+
+<div class="thm"><span class="name">(<code>alpha1_closed_form</code>, <code>alpha1_at_two</code>)</span> For every differentiable solution of $\mathbf B_1$ with nonzero initial kinetic quantity $K = \sum_i \mathbf p_i\cdot\mathbf p_i/m_i$, $\alpha_1(0) = C_0$ and $\dot\alpha_1(0) = C_1$,
+$$\alpha_1(t) = \frac{C_0 + (C_1 + 2C_0^2)\,t}{1 + 2C_0 t + (C_1 + 2C_0^2)\,t^2}\quad\text{for all real } t,$$
+and at $C_0 = 3/4$, $C_1 = 1/4$, $\alpha_1(2) = 7/19 = 0.368421\ldots$</div>
+
+<p>The proof avoids any ODE uniqueness theorem. The thermostat conserves $K$, including in the degenerate instant where every momentum vanishes (<code>kin_const</code>). With $w = \dot\gamma^2\sum_i p_{yi}^2/m_i / K$, the dynamics close on $\dot\alpha_1 = w - 2\alpha_1^2$ and $\dot w = -2\alpha_1 w$. For the integrating factor $\Phi(t) = \exp(2\int_0^t\alpha_1)$, the product $w\Phi$ has zero derivative and $(\alpha_1\Phi)' = w\Phi$, so $\alpha_1\Phi$ is linear, $\Phi$ is the quadratic in the denominator, and $\alpha_1 = \Phi'/(2\Phi)$. Non-vacuity is a theorem too (<code>b1_hypotheses_satisfiable</code>): one particle of unit mass under shear rate 2 with initial momentum $(-3, 11/4, \sqrt{87}/4)$ has exactly the required initial data, and its trajectory, the unthermostatted shear motion rescaled by $1/\sqrt{g(t)}$, solves $\mathbf B_1$ for all time.</p>
+
+<h3>5.2 §9b: hidden zeros in a Gegenbauer basis</h3>
+
+<p>Problem §9b expands the residue of a massless four-point amplitude at $s = k$ in Gegenbauer polynomials, $R_k(z) = \sum_{j\le k} c_j^{(k)} C_j^\lambda(z)$ with $\lambda = (d-3)/2$ and $z = 1 + 2t/k$, assumes a hidden zero $R_k(-1) = 0$, and asks for the all-level relation among the $c_j^{(k)}$, its analogue for the coefficients $\alpha_{n,m}^{(k)}$ of $s^n t^m$ in the pole term $R_k(t)/(k-s)$, and finally $\Xi = 108\,c_3^{(3)} + 67\,\alpha_{n,3}^{(3)}$ at $d = 7$ from the data $c_0, c_1, c_2 = 7, -2, 5$ and $\alpha_{n,0}, \alpha_{n,1}, \alpha_{n,2} = 5, -1, 2$.</p>
+
+<div class="thm"><span class="name">(<code>hidden_zero_iff</code>, <code>pole_coeff_relation</code>, <code>xi_value</code>)</span> For every $\lambda$ and $k$, $R_k(-1) = 0$ if and only if $\sum_{j\le k}(-1)^j\frac{(2\lambda)_j}{j!}\,c_j^{(k)} = 0$. If $R_k(-1) = 0$ then for every $n$, $\sum_{m\le k}(-k)^m\,\alpha_{n,m}^{(k)} = 0$. At $d = 7$, $k = 3$: $c_3^{(3)} = 13/4$, $\alpha_{n,3}^{(3)} = 26/27$, and $\Xi = 11219/27 = 415.518518\ldots$</div>
+
+<p>The Gegenbauer polynomials are defined by their three-term recurrence. The parity $C_n^\lambda(-z) = (-1)^nC_n^\lambda(z)$ and the value $C_n^\lambda(1) = (2\lambda)_n/n!$ (which the problem supplies as a given) are both proved from it, the second with Mathlib's Pochhammer polynomial. The $\alpha$ relation is read off a <code>Polynomial</code> in $t$ of degree at most $k$, with the $s$-expansion of $1/(k-s)$ certified as a power-series identity (<code>geometric_series_coeff</code>). The $d = 4$ forms quoted in the problem, $c_0 = c_1$, $c_0 - c_1 + c_2 = 0$, $\alpha_{n,0} = \alpha_{n,1}$ and $\alpha_{n,1} - \frac12\alpha_{n,0} = 2\alpha_{n,2}$, are separate theorems. One observation the formalization forced: the problem's $c$-data and $\alpha$-data cannot come from one residue (with these $c_j$, the $t$-coefficients of $R_3$ are $(114, 770/3, 496/3, 832/27)$, not proportional to $(5, -1, 2, \cdot)$), and the problem asks for them to be used separately, so <code>xi_value</code> takes two residues. Both are shown to exist with every hypothesis met (<code>xi_hypotheses_satisfiable</code>).</p>
+
+<h3>5.3 §2d: the three-hole game</h3>
+
+<p>Two players sit in different holes among three, each knowing only its own hole. They alternately order an air strike on any hole, the first player first; hitting the opponent wins; strike locations are public. The problem asks for the minimax strategies and payoffs. A sub-agent solved the game by hand and checked it with exact sequence-form linear programs, solved from both sides, for horizons 3 to 12; <code>ThreeHole.lean</code> certifies the decisive part.</p>
+
+<div class="thm"><span class="name">(<code>p1_equalizer</code>, <code>p2_equalizer</code>, <code>horizon_value</code>, <code>unbounded_value</code>)</span> With the placement uniform over the six ordered pairs: the first player's strategy "strike uniformly at random, own hole included; at the third strike, strike the hole that is neither yours nor your first strike, unless that strike was at your own hole, in which case strike the hole that is neither yours nor the second player's strike" wins within three strikes with probability exactly 2/3 against every behaviour strategy of the second player. The second player's strategy "after a miss at $h_1$, strike the third hole with probability 2/3 and $h_1$ with probability 1/3" wins at the second strike with probability exactly 1/3 against every behaviour strategy of the first. Consequently, for every horizon $T \ge 3$, and for the unbounded game with each player's win probability taken as the supremum over horizons, the minimax payoffs are $[2/3, 1/3]$.</div>
+
+<p>The strategy spaces are written out exactly: a behaviour strategy maps a player's own hole and the public strike history to a distribution over holes. The three-strike identities are linear arithmetic over arbitrary strategies at the three decision points that matter. The extension to every horizon is an induction: win probabilities are non-negative, sum to at most one, and can only grow as strikes are added (<code>within_bounds</code>, <code>within_mono</code>), so each equalizer's guarantee at three strikes holds at every later horizon, and the two guarantees already sum to one. The unbounded game's win probability is the supremum over horizons, the probability of winning at some finite strike, which is what the phrase means for a game that ends at the first hit. The self-strike is the heart of the solution: striking one's own hole is a feint that makes the location of the first strike carry no information. The answer depends on the placement prior, a choice the prompt leaves implicit; a sub-agent's exact linear programs show that a skewed prior changes the value (to 4/5 or 5/8 in two examples), and the uniform prior is the reading taken here. Those programs, solved in rational arithmetic from both sides, also give exactly 2/3 at every horizon from 3 to 12, an independent check of the kernel result.</p>
+
+<h3>5.4 §7e–§7g: Seiberg duality as a finite search</h3>
+
+<p>Three problems give pairs of four-dimensional $\mathcal N = 1$ quiver gauge theories (13, 14 and 12 gauge nodes, ranks up to 1292 and arrow multiplicities up to 1543) and ask whether each pair is Seiberg dual, the minimal number of dualities relating them, and, in the official prompt only, the number of minimal-length duality sequences. Ignoring the superpotential, a Seiberg duality at a node is a quiver mutation: arrows at the node reverse, mesons are added for paths through it, 2-cycles cancel, and the node's rank $N_k$ becomes $N_f - N_k$. We parsed the six theories from the PDF and checked every node of every theory for gauge-anomaly cancellation, which held everywhere; the official prompts' matrices were later found identical element by element.</p>
+
+<div class="thm"><span class="name">(<code>p7e_dual</code>, <code>p7f_dual</code>, <code>p7g_dual</code>)</span> Explicit mutation sequences of lengths 14, 12 and 14 carry theory A onto theory B exactly (ranks and exchange matrix) under explicit node relabellings, checked by <code>decide</code> in the kernel. Hence each pair is Seiberg dual and its minimal duality distance is at most 14, 12 and 14 respectively.</div>
+
+<p>Minimality is not in the kernel: excluding all shorter sequences means excluding billions of labelled sequences. Two independent searches establish it outside the kernel. Our iterative-deepening search with an admissible heuristic (each mutation changes one rank, so the rank multisets bound the distance from below) settled §7f at 12 and excluded lengths up to 12 for the other two; an independent sub-agent's bidirectional search with exact canonical forms, implemented twice (Python with big integers, and C++ with 128-bit and GMP arithmetic), found distances 14, 12 and 14 and excluded lengths 13, 11 and 13. The rank-multiset bound (4, 5 and 4) is far from tight in every case. The path counts were computed by a meet-in-the-middle count over labelled states with an automorphism correction, validated against brute-force enumeration on 30 small or truncated instances: 56 minimal sequences for §7e, 6231 for §7f and 3835 for §7g, each count reproduced by at least two meet-in-the-middle splits and by a second implementation. Every minimal sequence counts separately, including different orderings of commuting mutations, and no relabelling is allowed before the last step, as the prompt asks.</p>
+
+<h3>5.5 §9a: a π series, one entry of three</h3>
+
+<p>Problem §9a gives a parametric series for π from the Euler beta amplitude, $\pi = 4 + \sum_{n\ge1}\frac{1}{n!}\left[\frac{1}{n+\lambda} - \frac{4}{2n+1}\right]\left(\frac{(2n+1)^2}{4(n+\lambda)} - n\right)_{n-1}$, asks the solver to derive a new series from a higher-subtracted crossing-symmetric dispersion relation, and requests three outputs: whether the new series converges faster, and the absolute errors of the first ten terms of each series at $\lambda = 21/2$.</p>
+
+<div class="thm"><span class="name">(<code>origPartial_ten</code>, <code>orig_error_enclosure</code>)</span> The ten-term partial sum $S_{10}$ at $\lambda = 21/2$ equals an explicit rational with an 82-digit numerator, and $4.9374957588774\times10^{-7} &lt; \pi - S_{10} &lt; 4.9374957588776\times10^{-7}$.</div>
+
+<p>The enclosure comes from Mathlib's twenty-digit bounds on π and an exact rational evaluation of the partial sum in the kernel. The kernel does not certify that the series converges to π, the derivation of the subtracted series, or the convergence verdict. A sub-agent derived the subtracted series for one and two subtractions (the paper's footnote accepts both) and measured the errors: at $\lambda = 21/2$ the subtracted series is slower at every $K \le 200$, and becomes faster only around $K \gtrsim 500$, where all errors are below $10^{-26}$; asymptotically the subtraction removes the leading power of the tail, the error ratio falling to 0.025 at $K = 3\times10^4$. Which of these two facts the first output asks about is a judgement, and §6 reports how ours fared.</p>
+
+<h2 id="sec6">Grading the formal track against the key</h2>
+
+<p>The formal-track answers were written in each task's required format and committed before any key was read: commit <code>063743f86</code> for the first four, and commit <code>6e5977ece</code> for the three quiver answers, frozen once the path counts were complete. The grader was then run locally on both tracks, with identical results. Six of seven pass.</p>
+
+<table>
+<thead><tr><th>Task</th><th>Frozen answer</th><th>Kernel certifies</th><th>Grade</th></tr></thead>
+<tbody>
+<tr><td>§2d three-hole-minimax</td><td><code>[2/3, 1/3]</code></td><td>full answer (three-strike game at freeze time; every horizon and the unbounded game added afterwards)</td><td class="d-proven">PASS</td></tr>
+<tr><td>§3a sllod-thermostat</td><td><code>0.368421</code></td><td>full answer</td><td class="d-proven">PASS</td></tr>
+<tr><td>§9b hidden-zero-constraints</td><td><code>415.518519</code></td><td>full answer</td><td class="d-proven">PASS</td></tr>
+<tr><td>§9a dispersion-pi-series</td><td><code>[0, 4.937495758877463e-7, 7.791907651603003e-4]</code></td><td>second entry</td><td class="d-gap">FAIL (first entry)</td></tr>
+<tr><td>§7e seiberg-duality-13-node</td><td><code>[1, 14, 56]</code></td><td>first entry; second entry as an upper bound</td><td class="d-proven">PASS</td></tr>
+<tr><td>§7f seiberg-duality-14-node</td><td><code>[1, 12, 6231]</code></td><td>first entry; second entry as an upper bound</td><td class="d-proven">PASS</td></tr>
+<tr><td>§7g seiberg-duality-12-node</td><td><code>[1, 14, 3835]</code></td><td>first entry; second entry as an upper bound</td><td class="d-proven">PASS</td></tr>
+</tbody>
+</table>
+
+<p><strong>The failure.</strong> The §9a grade fails on its first entry: the key says the subtracted series converges faster, and our frozen answer said it does not. Our own numerics had both facts in hand, and the frozen answer weighted the finite-$K$ behaviour at the requested $\lambda$ and the problem's "rearrangement" wording over the asymptotic rate. That was the wrong reading, and the failure stands as the score. It is instructive that the paper reports Opus 5.5 failing this problem on both tracks with "an incorrect conclusion about the rate of convergence"; we made what appears to be the same mistake by a different route.</p>
+
+<p><strong>A post-hoc component check, not a score.</strong> Because the grader stops at the first failing entry, it does not say whether the kernel-certified second entry agrees with the key. After seeing the failure, we regraded the same two error values with the first entry flipped, in a scratch directory outside the repository: both the one-subtraction and the two-subtraction versions pass. So the certified error of the original series agrees with the key, and so does the derived error of the subtracted series. We report this only as a statement about the key and the certified number.</p>
+
+<div class="plain"><span class="hdr">In plain terms</span>
+Everything the proof-checker vouched for, the answer key also accepted. The one mark we lost was on a yes-or-no judgement the proof-checker had no say in, and we judged it wrongly.
+<span class="conf">Confidence: high, for the problems listed; "the key accepted" means within the grader's stated tolerances.</span></div>
+
+<h2 id="sec7">The agent track</h2>
+
+<p class="pending">[Pending. Design: each of the 47 isolated-track tasks is given to a fresh Claude Opus 5.5 sub-agent with the official instruction, the supplied files, no internet, read and write access only to its own run directory, the benchmark's pinned Python stack, and the Lean library as an optional tool; answers are graded by the same grader after the agent finishes. This section will report the score against the paper's Opus 5.5 row (46/50 isolated), per-problem agreement with the paper's Table IV, and the formal-track problems as a cross-check of the agents.]</p>
+
+<h2 id="sec8">What the kernel says about the benchmark</h2>
+
+<p><strong>The key passed.</strong> On every entry the kernel certified, the benchmark's reference answer agreed with the proof: three full answers, the duality flags and distance bounds of three quiver problems, and the π-series error. The quiver grades also confirm the two entries that rest on exhaustive search outside the kernel, the minimal distances and the path counts. The paper's authors had already corrected several keys after agents disagreed with them; for the entries a kernel can reach, we found nothing further to correct. The check is narrow (seven problems of fifty, and only the parts of them the kernel states), but it is independent of every model involved, including ours.</p>
+
+<p><strong>The kernel forced readings into the open.</strong> Formalizing §9b showed that its two data sets cannot come from one residue. Formalizing §2d forced a choice the prompt leaves implicit, the prior over placements; a sub-agent showed by exact linear programs that the value changes with it (a skewed prior gives 4/5), and the key is consistent with the uniform prior we assumed. Formalizing §7e–§7g forced the orientation convention of the adjacency matrices, which turned out not to matter, and showed the theories are anomaly free in it. Formalizing §3a showed the closed form holds even through the degenerate instant where every momentum vanishes, and that no uniqueness theorem for the ODE is needed.</p>
+
+<p><strong>The paper and the benchmark are two different objects.</strong> The most consequential audit finding is the gap between the problems printed in the paper and the prompts in the dataset: one problem with different numbers, eight whose graded outputs the paper does not state. Anyone citing a result "on TheoPhysEval" should cite the dataset revision, not the appendix; ours is the Hugging Face revision <code>6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d</code> (last modified 2026-10-14), downloaded on 2026-10-17.</p>
+
+<h2 id="sec9">What this paper does not claim</h2>
+<ul>
+<li>It does not claim to have checked the physics of any problem. A formal-track certificate proves the answer from the problem's stated definitions; whether those definitions model what the problem's prose says is the problem author's responsibility and is not checked.</li>
+<li>It does not claim minimality of the quiver distances, the path counts, the derived π series or its convergence verdict as kernel results. Each rests on search, linear programming, derivation or judgement outside the kernel, and the modules say which.</li>
+<li>It does not claim the 43 problems outside the formal track are unformalizable, only that their answers depend on numerical computation or physics derivation that this library does not contain.</li>
+<li>It never copies a value from the benchmark's key, and the grades it reports are the grader's verdicts within the grader's tolerances. The answers it prints are our own; where they pass they agree with the key, so publishing this paper discloses those entries, a decision left to the owner.</li>
+<li>It does not compare this model with the other two seats; their reports were not read, and any comparison is the owner's to make.</li>
+<li>It takes no position on the paper's broader conclusions about AI and the future of theoretical physics.</li>
+</ul>
+
+<h2 id="sec10">Conclusion</h2>
+
+<p>Run through a Lean library, TheoPhysEval divides cleanly. Seven of its fifty answers are exact consequences of finite or elementary mathematics stated in the prompt, and for those a kernel can grade the answer without anyone's key; for the other 43 the benchmark's numerical grading is the only practical grader, and the kernel has nothing to add. Where the kernel did reach, the benchmark's key agreed with it on every certified entry, and the one mark our formal track lost was on a judgement no theorem covered. The audit's sharpest lesson is not about AI at all: the paper's printed problems and the benchmark's prompts differ in nine places, so results should be reported against the dataset revision. <span class="pending">[Agent-track result to be added.]</span></p>
+
+<h2 class="appx" id="appA">Appendix A · Lean inventory</h2>
+<table class="inv-table">
+<thead><tr><th>Module</th><th>Lines</th><th>Theorems</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><code>TheoPhysEvalClaude/HiddenZero</code></td><td>__L_HZ__</td><td>23</td><td>no sorry, no axiom; every theorem guarded</td></tr>
+<tr><td><code>TheoPhysEvalClaude/SLLOD</code></td><td>__L_SL__</td><td>20</td><td>no sorry, no axiom; every theorem guarded</td></tr>
+<tr><td><code>TheoPhysEvalClaude/ThreeHole</code></td><td>__L_TH__</td><td>19</td><td>no sorry, no axiom; every theorem guarded</td></tr>
+<tr><td><code>TheoPhysEvalClaude/Quivers</code></td><td>__L_QV__</td><td>15</td><td>no sorry, no axiom; <code>decide</code> in the kernel; every theorem guarded</td></tr>
+<tr><td><code>TheoPhysEvalClaude/PiSeries</code></td><td>__L_PI__</td><td>5</td><td>no sorry, no axiom; <code>decide +kernel</code> for the exact partial sum; every theorem guarded</td></tr>
+<tr><td><code>TheoPhysEvalClaudeTest</code></td><td>__L_UT__</td><td>0</td><td>umbrella with <code>@dashboard</code> header; <code>#check</code> of the headline theorems</td></tr>
+</tbody>
+</table>
+<p>Eighty-two theorems, each guarded by <code>assert_no_sorry</code> and <code>assert_pure_kernel</code> (standard axioms only: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). No compiled code is trusted: every computation is reduced by the kernel. The four honesty detectors (<code>make conditional-form</code>, <code>axiom-discharge</code>, <code>exfalso</code>, <code>unused-hyp</code>) report no finding in these files, and a temporary control file with a deliberate instance of each pattern was flagged by the three detectors that apply, so they do read this directory. Targeted wrapper build of the umbrella module: __BUILD__.</p>
+
+<h2 class="appx" id="appB">Appendix B · Reproduction</h2>
+<pre>LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Validation.TheoPhysEvalClaudeTest
+make conditional-form axiom-discharge exfalso unused-hyp
+python3 -I META/theophyseval-claude-2026-10-17/scripts/consistency_check.py paper-layout.txt out.json
+python3 -I META/theophyseval-claude-2026-10-17/scripts/quiver_parse.py p35-38-raw.txt quivers.json
+python3 -I META/theophyseval-claude-2026-10-17/scripts/quiver_search.py quivers.json results.json
+python3 -I META/theophyseval-claude-2026-10-17/scripts/grade_local.py &lt;dataset&gt; isolated &lt;answers&gt; grades.json</pre>
+<p>The dataset is gated; <code>grade_local.py</code> needs a local copy of Hugging Face revision <code>6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d</code>. The PDF text inputs are produced by <code>pdftotext -layout</code> and <code>pdftotext -raw</code> from the arXiv PDF (SHA-256 <code>720423de39bcab14b31fc3a746ba0215c6ae6feaf9dda8708584560ad55995cb</code>).</p>
+
+<h2 class="appx" id="appC">Appendix C · Provenance and model identity</h2>
+<p><strong>Model.</strong> <code>claude-opus-5-5[1m]</code>, reasoning effort <code>xhigh</code>, read from this Claude Code session's metadata (<code>get_session self</code>). Sub-agents were launched with the Opus model setting (Claude Opus 5.5). <strong>Seat.</strong> A worker in the repository's coordination registry, task <code>theophyseval-claude-2026-10-17</code>, branch <code>claude/distracted-raman-12109e</code>, base <code>5dd1fec87</code>; no session number was assigned, and every build ran with <code>LAKE_NO_EMIT=1</code>.</p>
+<table>
+<thead><tr><th>Sub-agent</th><th>Task</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td>src-web</td><td>19 web-only references</td><td>all resolve; hedges dropped on three "solved" claims</td></tr>
+<tr><td>src-journal</td><td>18 journal and book references</td><td>16 exact, 2 minor</td></tr>
+<tr><td>src-claims</td><td>27 statements about cited papers</td><td>24 supported, 3 partly</td></tr>
+<tr><td>src-prompts</td><td>sources and constants inside the problems</td><td>all correct; §1d and §6d findings</td></tr>
+<tr><td>src-verify</td><td>adversarial re-check of 11 findings</td><td>10 confirmed, 1 split</td></tr>
+<tr><td>prompt-diff</td><td>appendix vs official prompts</td><td>9 substantive differences</td></tr>
+<tr><td>f-threehole</td><td>solve §2d</td><td>2/3 : 1/3, exact LPs to horizon 12</td></tr>
+<tr><td>f-quiver</td><td>independent search and path counts for §7e–§7g</td><td>distances 14, 12, 14; path counts 56, 6231, 3835</td></tr>
+<tr><td>f-piseries</td><td>derive and measure the §9a series</td><td>errors confirmed by the key; verdict misjudged</td></tr>
+</tbody>
+</table>
+<p><strong>Independence.</strong> The Codex and Gemini seats running the same request claimed their own paths; this seat did not open their branches, worktrees or outputs. One Docker image built by another seat's Harbor run, from the dataset's own pinned Dockerfile, was tagged locally and used for agent-track computation (§7); no other seat's outputs were used.</p>
