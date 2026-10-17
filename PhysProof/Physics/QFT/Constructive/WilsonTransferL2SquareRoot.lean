@@ -736,6 +736,151 @@ theorem sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le {β : ℝ} (hβ : 
         _ ≤ ‖f‖ ^ 2 * (⟪f, (transfer (N := N) ν hβ ^ (2 * n)) f⟫_ℂ).re := h2
     exact le_of_mul_le_mul_left h3 hpos
 
+/-! ## Compressed fluctuation-subspace transfer operator and connected variance bounds
+
+Expressing `vacuumProj ν` as the rank-one projection onto `unitState ν` identifies the squared
+fluctuation norm `‖fluctuationProj ν f‖²` with the connected $L^2$ variance
+`‖f‖² - ‖⟪unitState ν, f⟫_ℂ‖²`. Compressing `transfer ν hβ` to the fluctuation subspace via
+`fluctuationTransfer ν hβ := fluctuationProj ν * transfer ν hβ * fluctuationProj ν` yields a
+self-adjoint positive contraction on mean-zero states that vanishes identically at strong coupling
+(`β = 0`), annihilates `unitState ν` at all couplings `β ≥ 0`, and bounds multi-step connected
+correlations by the connected variance `‖f‖² - ‖⟪unitState ν, f⟫_ℂ‖²`. -/
+
+theorem vacuumProj_eq_rankOne :
+    vacuumProj (N := N) ν = InnerProductSpace.rankOne ℂ (unitState ν) (unitState ν) :=
+  transfer_zero_eq_rankOne ν
+
+theorem vacuumProj_apply (f : State N ν) :
+    vacuumProj ν f = ⟪unitState ν, f⟫_ℂ • unitState ν := by
+  rw [vacuumProj_eq_rankOne, InnerProductSpace.rankOne_apply]
+
+@[simp] theorem norm_vacuumProj_apply (f : State N ν) :
+    ‖vacuumProj ν f‖ = ‖⟪unitState ν, f⟫_ℂ‖ := by
+  rw [vacuumProj_apply, norm_smul, norm_unitState, mul_one]
+
+@[simp] theorem vacuumProj_unitState :
+    vacuumProj (N := N) ν (unitState ν) = unitState ν := by
+  rw [vacuumProj_apply, inner_self_eq_norm_sq_to_K, norm_unitState]
+  simp
+
+@[simp] theorem fluctuationProj_unitState :
+    fluctuationProj (N := N) ν (unitState ν) = 0 := by
+  simp [fluctuationProj]
+
+@[simp] theorem inner_unitState_fluctuationProj (f : State N ν) :
+    ⟪unitState ν, fluctuationProj ν f⟫_ℂ = 0 := by
+  rw [← vacuumProj_unitState, inner_vacuumProj_fluctuationProj]
+
+theorem vacuumProj_eq_zero_iff_inner_unitState_eq_zero (f : State N ν) :
+    vacuumProj ν f = 0 ↔ ⟪unitState ν, f⟫_ℂ = 0 := by
+  rw [← norm_eq_zero, norm_vacuumProj_apply, norm_eq_zero]
+
+theorem fluctuationProj_eq_self_iff_inner_unitState_eq_zero (f : State N ν) :
+    fluctuationProj ν f = f ↔ ⟪unitState ν, f⟫_ℂ = 0 := by
+  rw [← vacuumProj_eq_zero_iff_inner_unitState_eq_zero, fluctuationProj,
+    ContinuousLinearMap.sub_apply, ContinuousLinearMap.one_apply, sub_eq_self]
+
+/-- **Connected $L^2$ variance identity:** the squared norm of the fluctuation component
+`fluctuationProj ν f` equals `‖f‖² - ‖⟪unitState ν, f⟫_ℂ‖²`. -/
+theorem norm_fluctuationProj_sq_eq_norm_sq_sub_norm_inner_unitState_sq (f : State N ν) :
+    ‖fluctuationProj ν f‖ ^ 2 = ‖f‖ ^ 2 - ‖⟪unitState ν, f⟫_ℂ‖ ^ 2 := by
+  have h1 := norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq ν f
+  have h2 : ‖vacuumProj ν f‖ ^ 2 = ‖⟪unitState ν, f⟫_ℂ‖ ^ 2 := by
+    rw [norm_vacuumProj_apply]
+  linarith
+
+theorem norm_vacuumProj_le (f : State N ν) :
+    ‖vacuumProj ν f‖ ≤ ‖f‖ := by
+  have h : ‖vacuumProj ν f‖ ^ 2 ≤ ‖f‖ ^ 2 := by
+    linarith [norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq ν f,
+      sq_nonneg ‖fluctuationProj ν f‖]
+  exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp h
+
+theorem norm_fluctuationProj_le (f : State N ν) :
+    ‖fluctuationProj ν f‖ ≤ ‖f‖ := by
+  have h : ‖fluctuationProj ν f‖ ^ 2 ≤ ‖f‖ ^ 2 := by
+    linarith [norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq ν f,
+      sq_nonneg ‖vacuumProj ν f‖]
+  exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp h
+
+/-- Compression of the interacting $L^2$ Wilson transfer operator `transfer ν hβ` to the orthogonal
+fluctuation subspace `fluctuationProj ν`. -/
+def fluctuationTransfer {β : ℝ} (hβ : 0 ≤ β) : State N ν →L[ℂ] State N ν :=
+  fluctuationProj (N := N) ν * transfer (N := N) ν hβ * fluctuationProj (N := N) ν
+
+@[simp] theorem fluctuationTransfer_apply {β : ℝ} (hβ : 0 ≤ β) (f : State N ν) :
+    fluctuationTransfer ν hβ f =
+      fluctuationProj ν (transfer ν hβ (fluctuationProj ν f)) := rfl
+
+/-- At strong coupling `β = 0`, the compressed fluctuation transfer operator vanishes
+identically. -/
+@[simp] theorem fluctuationTransfer_zero :
+    fluctuationTransfer (N := N) ν (le_refl (0 : ℝ)) = 0 := by
+  unfold fluctuationTransfer
+  change fluctuationProj ν * vacuumProj ν * fluctuationProj ν = 0
+  rw [fluctuationProj_mul_vacuumProj, zero_mul]
+
+/-- The compressed fluctuation transfer operator annihilates the constant vacuum `unitState ν` at
+every coupling `β ≥ 0`. -/
+@[simp] theorem fluctuationTransfer_unitState {β : ℝ} (hβ : 0 ≤ β) :
+    fluctuationTransfer (N := N) ν hβ (unitState ν) = 0 := by
+  simp [fluctuationTransfer_apply]
+
+/-- Symmetric `A† * A` factorization of `fluctuationTransfer ν hβ` through
+`sqrtTransfer ν hβ * fluctuationProj ν`. -/
+theorem fluctuationTransfer_eq_adjoint_mul {β : ℝ} (hβ : 0 ≤ β) :
+    fluctuationTransfer (N := N) ν hβ =
+      (sqrtTransfer ν hβ * fluctuationProj ν).adjoint *
+        (sqrtTransfer ν hβ * fluctuationProj ν) := by
+  rw [← ContinuousLinearMap.star_eq_adjoint, star_mul,
+    ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.star_eq_adjoint,
+    sqrtTransfer_adjoint_eq_self, fluctuationProj_adjoint_eq_self, mul_assoc,
+    ← mul_assoc (sqrtTransfer ν hβ), sqrtTransfer_mul_self, ← mul_assoc]
+  rfl
+
+theorem fluctuationTransfer_adjoint_eq_self {β : ℝ} (hβ : 0 ≤ β) :
+    (fluctuationTransfer (N := N) ν hβ).adjoint = fluctuationTransfer (N := N) ν hβ := by
+  unfold fluctuationTransfer
+  rw [← ContinuousLinearMap.star_eq_adjoint, star_mul, star_mul,
+    ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.star_eq_adjoint,
+    fluctuationProj_adjoint_eq_self, transfer_adjoint_eq_self, ← mul_assoc]
+
+theorem inner_fluctuationTransfer_eq_inner_transfer_fluctuationProj {β : ℝ} (hβ : 0 ≤ β)
+    (f g : State N ν) :
+    ⟪f, fluctuationTransfer ν hβ g⟫_ℂ =
+      ⟪fluctuationProj ν f, transfer ν hβ (fluctuationProj ν g)⟫_ℂ := by
+  rw [fluctuationTransfer_apply, ← ContinuousLinearMap.adjoint_inner_left,
+    fluctuationProj_adjoint_eq_self]
+
+theorem re_inner_fluctuationTransfer_self_eq_norm_sqrtTransfer_fluctuationProj_sq
+    {β : ℝ} (hβ : 0 ≤ β) (f : State N ν) :
+    (⟪f, fluctuationTransfer ν hβ f⟫_ℂ).re =
+      ‖sqrtTransfer ν hβ (fluctuationProj ν f)‖ ^ 2 := by
+  rw [inner_fluctuationTransfer_eq_inner_transfer_fluctuationProj,
+    re_inner_transfer_self_eq_norm_sqrtTransfer_sq]
+
+theorem re_inner_fluctuationTransfer_self_nonneg {β : ℝ} (hβ : 0 ≤ β)
+    (f : State N ν) :
+    0 ≤ (⟪f, fluctuationTransfer ν hβ f⟫_ℂ).re := by
+  rw [re_inner_fluctuationTransfer_self_eq_norm_sqrtTransfer_fluctuationProj_sq]
+  exact sq_nonneg _
+
+theorem re_inner_fluctuationTransfer_self_le_norm_fluctuationProj_sq {β : ℝ} (hβ : 0 ≤ β)
+    (f : State N ν) :
+    (⟪f, fluctuationTransfer ν hβ f⟫_ℂ).re ≤ ‖fluctuationProj ν f‖ ^ 2 := by
+  rw [inner_fluctuationTransfer_eq_inner_transfer_fluctuationProj]
+  exact re_inner_transfer_self_le_norm_sq ν hβ (fluctuationProj ν f)
+
+/-- **Multi-step connected correlation bound by connected variance:** for every step `n : ℕ` and
+coupling `β ≥ 0`,
+`Re ⟪fluctuationProj ν f, T_β^n (fluctuationProj ν f)⟫ ≤ ‖f‖² - ‖⟪unitState ν, f⟫_ℂ‖²`. -/
+theorem re_inner_transfer_pow_fluctuationProj_le_sub_norm_inner_unitState_sq
+    {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) (f : State N ν) :
+    (⟪fluctuationProj ν f, (transfer (N := N) ν hβ ^ n) (fluctuationProj ν f)⟫_ℂ).re ≤
+      ‖f‖ ^ 2 - ‖⟪unitState ν, f⟫_ℂ‖ ^ 2 := by
+  rw [← norm_fluctuationProj_sq_eq_norm_sq_sub_norm_inner_unitState_sq]
+  exact re_inner_transfer_pow_self_le_norm_sq ν hβ n (fluctuationProj ν f)
+
 #check sqrtTransfer
 #check transfer_eq_adjoint_mul_sqrtTransfer
 #check sqrtTransfer_unique
@@ -802,6 +947,10 @@ theorem sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le {β : ℝ} (hβ : 
 #check re_inner_transfer_zero_pow_succ_self_eq_norm_vacuumProj_sq
 #check norm_sqrtTransfer_sq_le_norm_mul_norm_transfer
 #check sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le
+#check fluctuationTransfer
+#check fluctuationTransfer_zero
+#check norm_fluctuationProj_sq_eq_norm_sq_sub_norm_inner_unitState_sq
+#check re_inner_transfer_pow_fluctuationProj_le_sub_norm_inner_unitState_sq
 
 -- Concrete SU(2) controls cover interacting coupling, normalization and uniqueness's premise.
 example : (sqrtTransfer (N := 2) (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num)).IsPositive :=
@@ -862,6 +1011,9 @@ example (f : State 2 (0 : Fin 4)) :
 example (n : ℕ) (f : State 2 (0 : Fin 4)) :
     (transfer (N := 2) (0 : Fin 4) (le_refl (0 : ℝ)) ^ (n + 1)) (fluctuationProj (0 : Fin 4) f) = 0 :=
   transfer_zero_pow_succ_fluctuationProj (0 : Fin 4) n f
+
+example : fluctuationTransfer (N := 2) (0 : Fin 4) (le_refl (0 : ℝ)) = 0 :=
+  fluctuationTransfer_zero (0 : Fin 4)
 
 assert_pure_kernel transfer_nonneg
 assert_pure_kernel sqrtTransfer
@@ -950,6 +1102,28 @@ assert_pure_kernel transfer_zero_pow_succ_fluctuationProj
 assert_pure_kernel re_inner_transfer_zero_pow_succ_self_eq_norm_vacuumProj_sq
 assert_pure_kernel norm_sqrtTransfer_sq_le_norm_mul_norm_transfer
 assert_pure_kernel sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le
+assert_pure_kernel vacuumProj_eq_rankOne
+assert_pure_kernel vacuumProj_apply
+assert_pure_kernel norm_vacuumProj_apply
+assert_pure_kernel vacuumProj_unitState
+assert_pure_kernel fluctuationProj_unitState
+assert_pure_kernel inner_unitState_fluctuationProj
+assert_pure_kernel vacuumProj_eq_zero_iff_inner_unitState_eq_zero
+assert_pure_kernel fluctuationProj_eq_self_iff_inner_unitState_eq_zero
+assert_pure_kernel norm_fluctuationProj_sq_eq_norm_sq_sub_norm_inner_unitState_sq
+assert_pure_kernel norm_vacuumProj_le
+assert_pure_kernel norm_fluctuationProj_le
+assert_pure_kernel fluctuationTransfer
+assert_pure_kernel fluctuationTransfer_apply
+assert_pure_kernel fluctuationTransfer_zero
+assert_pure_kernel fluctuationTransfer_unitState
+assert_pure_kernel fluctuationTransfer_eq_adjoint_mul
+assert_pure_kernel fluctuationTransfer_adjoint_eq_self
+assert_pure_kernel inner_fluctuationTransfer_eq_inner_transfer_fluctuationProj
+assert_pure_kernel re_inner_fluctuationTransfer_self_eq_norm_sqrtTransfer_fluctuationProj_sq
+assert_pure_kernel re_inner_fluctuationTransfer_self_nonneg
+assert_pure_kernel re_inner_fluctuationTransfer_self_le_norm_fluctuationProj_sq
+assert_pure_kernel re_inner_transfer_pow_fluctuationProj_le_sub_norm_inner_unitState_sq
 assert_no_sorry sqrtTransfer
 assert_no_sorry transfer_eq_adjoint_mul_sqrtTransfer
 assert_no_sorry sqrtTransfer_unique
@@ -1027,6 +1201,28 @@ assert_no_sorry transfer_zero_pow_succ_fluctuationProj
 assert_no_sorry re_inner_transfer_zero_pow_succ_self_eq_norm_vacuumProj_sq
 assert_no_sorry norm_sqrtTransfer_sq_le_norm_mul_norm_transfer
 assert_no_sorry sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le
+assert_no_sorry vacuumProj_eq_rankOne
+assert_no_sorry vacuumProj_apply
+assert_no_sorry norm_vacuumProj_apply
+assert_no_sorry vacuumProj_unitState
+assert_no_sorry fluctuationProj_unitState
+assert_no_sorry inner_unitState_fluctuationProj
+assert_no_sorry vacuumProj_eq_zero_iff_inner_unitState_eq_zero
+assert_no_sorry fluctuationProj_eq_self_iff_inner_unitState_eq_zero
+assert_no_sorry norm_fluctuationProj_sq_eq_norm_sq_sub_norm_inner_unitState_sq
+assert_no_sorry norm_vacuumProj_le
+assert_no_sorry norm_fluctuationProj_le
+assert_no_sorry fluctuationTransfer
+assert_no_sorry fluctuationTransfer_apply
+assert_no_sorry fluctuationTransfer_zero
+assert_no_sorry fluctuationTransfer_unitState
+assert_no_sorry fluctuationTransfer_eq_adjoint_mul
+assert_no_sorry fluctuationTransfer_adjoint_eq_self
+assert_no_sorry inner_fluctuationTransfer_eq_inner_transfer_fluctuationProj
+assert_no_sorry re_inner_fluctuationTransfer_self_eq_norm_sqrtTransfer_fluctuationProj_sq
+assert_no_sorry re_inner_fluctuationTransfer_self_nonneg
+assert_no_sorry re_inner_fluctuationTransfer_self_le_norm_fluctuationProj_sq
+assert_no_sorry re_inner_transfer_pow_fluctuationProj_le_sub_norm_inner_unitState_sq
 
 #print axioms sqrtTransfer
 #print axioms sqrtTransfer_mul_self
@@ -1109,6 +1305,28 @@ assert_no_sorry sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le
 #print axioms re_inner_transfer_zero_pow_succ_self_eq_norm_vacuumProj_sq
 #print axioms norm_sqrtTransfer_sq_le_norm_mul_norm_transfer
 #print axioms sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le
+#print axioms vacuumProj_eq_rankOne
+#print axioms vacuumProj_apply
+#print axioms norm_vacuumProj_apply
+#print axioms vacuumProj_unitState
+#print axioms fluctuationProj_unitState
+#print axioms inner_unitState_fluctuationProj
+#print axioms vacuumProj_eq_zero_iff_inner_unitState_eq_zero
+#print axioms fluctuationProj_eq_self_iff_inner_unitState_eq_zero
+#print axioms norm_fluctuationProj_sq_eq_norm_sq_sub_norm_inner_unitState_sq
+#print axioms norm_vacuumProj_le
+#print axioms norm_fluctuationProj_le
+#print axioms fluctuationTransfer
+#print axioms fluctuationTransfer_apply
+#print axioms fluctuationTransfer_zero
+#print axioms fluctuationTransfer_unitState
+#print axioms fluctuationTransfer_eq_adjoint_mul
+#print axioms fluctuationTransfer_adjoint_eq_self
+#print axioms inner_fluctuationTransfer_eq_inner_transfer_fluctuationProj
+#print axioms re_inner_fluctuationTransfer_self_eq_norm_sqrtTransfer_fluctuationProj_sq
+#print axioms re_inner_fluctuationTransfer_self_nonneg
+#print axioms re_inner_fluctuationTransfer_self_le_norm_fluctuationProj_sq
+#print axioms re_inner_transfer_pow_fluctuationProj_le_sub_norm_inner_unitState_sq
 
 end PhysProof.WilsonTransferL2
 
