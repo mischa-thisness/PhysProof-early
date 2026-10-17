@@ -1,0 +1,27 @@
+{
+  "task": "metrology-optimal-phase-2026-10-17",
+  "author": "Codex metrology optimal phase worker",
+  "branch": "codex/metrology-optimal-phase",
+  "base": "5aec9778ee47590ecaa2292ae9c04258097fce77",
+  "dependency": "metrology-sensitivity-2026-10-17",
+  "source_commit": "40d33220e7de1e7c77d1522da9cb21dc6647f8a2",
+  "signature": "git verify-commit PASS; normal hooks passed",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/MetrologyOptimalPhase.lean": "73531e5c5cb2971d0c3792cb8caa67a86cf4735fb500c8cb1cd353065444eb30",
+    "PhysProof/Validation/MetrologyOptimalPhaseBridge.lean": "b7525d3d54fbfb20e6d4acc6d5657e25544e6c0acf8dc1fc6dcb5f3eefa9d010"
+  },
+  "validation": "target8276 and full9083 PASS;22 strict guards; independent review PASS",
+  "owned_paths": [
+    "PhysProof/Physics/Quantum/MetrologyOptimalPhase.lean",
+    "PhysProof/Validation/MetrologyOptimalPhaseBridge.lean",
+    "META/metrology-optimal-phase-2026-10-17"
+  ],
+  "preserved": "All existing predecessor/data/root/toolchain bytes; preservation.json and check-preservation.py",
+  "limits": [
+    "Global maximum theorem assumes V<1; V=1 theorem is a nonempty one-sided physical path limit",
+    "No estimator-attainment, calibration, statistical-uncertainty or historical-source certification",
+    "No fresh whole-environment kernel replay, hosted CI, integration or publication"
+  ],
+  "final_sha": "Pinned by registry submission after this evidence commit",
+  "time": "2026-10-17T18:32:34.245713+00:00"
+}

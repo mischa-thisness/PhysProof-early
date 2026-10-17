@@ -1,0 +1,7 @@
+# Worker reflection
+
+The useful step here is optimizing the actual predecessor score quantity over physical phases. Merely differentiating a rational surrogate, or entering the desired optimum as a hypothesis, would have left the operational bridge missing. The nonnegative square gives a global bound, and the arcsine phase supplies an explicit witness inside the physical domain. The eta=1 and V=0 cases avoid a spurious singularity in a naive transcription of the printed optimum.
+
+The dark point is a different mathematical object. Keeping the nonempty one-sided path, phase convergence, regular information limit, exact totalized value, and V<1 limit in separate declarations prevents a positive limiting sensitivity from being mistaken for the score at a degenerate event distribution. That separation also prevents claiming finite-sample estimator performance from an information calculation.
+
+Failed Lean attempts are retained. The first two exposed polynomial normalization needs; the next three corrected filter inference, radical simplification and an explicit positivity premise. None required weakening a theorem or adding a model premise that assumes its conclusion. The source-extraction relative-path exception is also retained with the successful absolute-path retry. Other agents' sources, canonical lifecycle, session records and generated stores remain outside this worker's ownership.

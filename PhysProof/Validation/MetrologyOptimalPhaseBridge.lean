@@ -1,0 +1,106 @@
+/- @dashboard
+id: metrology_optimal_phase_bridge
+label: Optimized metrology prediction and recorded interval
+domain: validation
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: metrology_optimal_phase
+desc: Bounds the optimized model gain for recorded central visibility and exhibits its strict improvement over quadrature.
+relevance: Optimizing the declared event model does not authenticate experimental attribution, uncertainty or detector calibration.
+ref: Okamoto et al. (2008), equations 6-8
+url: https://arxiv.org/abs/0804.0087
+-/
+
+/- PLAIN
+With the stated intrinsic efficiency and central visibility, the best model
+phase gives a gain between 1.30 and 1.31 relative to the declared shot-noise
+benchmark. This interval is a bound on the model prediction, not an uncertainty.
+confidence: 91
+breaks: The old stored values retain unresolved attribution and uncertainty; final detection is idealized and no estimator performance is established.
+-/
+
+import PhysProof.Physics.Quantum.MetrologyOptimalPhase
+import PhysProof.Validation.MetrologySensitivityBridge
+
+/-!
+All previous records and theorem types are unchanged. Okamoto et al. 2008
+give intrinsic eta=3/4 and V=0.82; their optimized prospective sensitivity
+assumes no further detector loss. The repository's old labels cite 2007 and
+the stored ±0.1 uncertainty remains unsupported. Numerical membership below
+neither repairs those labels nor certifies the historical experiment.
+-/
+
+set_option autoImplicit false
+noncomputable section
+namespace PhysProof.MetrologyOptimalPhaseBridge
+open PhysProof.MetrologySensitivity PhysProof.MetrologyOptimalPhase
+open PhysProof.MetrologySensitivityBridge
+
+theorem optimized_central_information_bounds :
+    (169/100 : ℝ) ≤ maximumInformation 4 (3/4) (41/50) ∧
+      maximumInformation 4 (3/4) (41/50) ≤ 17161/10000 := by
+  let r := Real.sqrt ((excessA (3/4) (41/50))^2-(excessB (3/4) (41/50))^2)
+  have hrlo : (62/100 : ℝ) ≤ r := by
+    apply Real.le_sqrt_of_sq_le
+    norm_num [excessA, excessB]
+  have hrhi : r ≤ (63/100 : ℝ) := by
+    apply Real.sqrt_le_iff.mpr
+    constructor <;> norm_num [excessA, excessB]
+  have hd : 0 < (3/4 : ℝ)*(41/50)^2+(excessA (3/4) (41/50)+r)/2 := by
+    norm_num [excessA] at *
+    linarith
+  change 169/100 ≤ 4*(3/4)*(41/50)^2/((3/4)*(41/50)^2+(excessA (3/4) (41/50)+r)/2) ∧
+    4*(3/4)*(41/50)^2/((3/4)*(41/50)^2+(excessA (3/4) (41/50)+r)/2) ≤ 17161/10000
+  constructor
+  · apply (le_div_iff₀ hd).2
+    norm_num [excessA] at *
+    linarith
+  · apply (div_le_iff₀ hd).2
+    norm_num [excessA] at *
+    linarith
+
+/-- The prediction is attained at the constructed physical bias, not merely
+an upper bound on an independently entered measurement. -/
+theorem optimized_gain_bounds :
+    Real.sqrt (informationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+      (optimalPhase 4 (3/4) (nagata_four_photon_visibility.value : ℝ))) ∈
+      Set.Icc (130/100 : ℝ) (131/100) := by
+  have hv : (nagata_four_photon_visibility.value : ℝ) = 41/50 := by
+    norm_num [nagata_four_photon_visibility]
+  rw [hv, information_at_optimal_phase 4 (3/4) (41/50)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)]
+  obtain ⟨hlo,hhi⟩ := optimized_central_information_bounds
+  constructor
+  · apply Real.le_sqrt_of_sq_le
+    nlinarith
+  · exact Real.sqrt_le_iff.mpr ⟨by norm_num, by nlinarith⟩
+
+theorem optimized_gain_in_stored_interval :
+    Real.sqrt (informationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+      (optimalPhase 4 (3/4) (nagata_four_photon_visibility.value : ℝ))) ∈
+      nagata_phase_sensitivity_multiple.interval := by
+  have h := optimized_gain_bounds
+  constructor
+  · norm_num [Measurement.interval, nagata_phase_sensitivity_multiple] at ⊢
+    linarith [h.1]
+  · norm_num [Measurement.interval, nagata_phase_sensitivity_multiple] at ⊢
+    linarith [h.2]
+
+theorem optimized_central_strictly_improves_quadrature :
+    informationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) 0 <
+      informationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+        (optimalPhase 4 (3/4) (nagata_four_photon_visibility.value : ℝ)) := by
+  rw [recorded_visibility_model_quadrature]
+  have hv : (nagata_four_photon_visibility.value : ℝ) = 41/50 := by
+    norm_num [nagata_four_photon_visibility]
+  rw [hv, information_at_optimal_phase 4 (3/4) (41/50)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)]
+  linarith [optimized_central_information_bounds.1]
+
+#check optimized_gain_bounds
+assert_pure_kernel optimized_central_information_bounds
+assert_pure_kernel optimized_gain_bounds
+assert_pure_kernel optimized_gain_in_stored_interval
+assert_pure_kernel optimized_central_strictly_improves_quadrature
+end PhysProof.MetrologyOptimalPhaseBridge
