@@ -6005,7 +6005,7 @@ Source reviewed 2026-10-11 at revision 87d6d9e4a339 · Direct inspection of the 
 <p>Reviewed source: <code>PhysProof/Targets/GridIsoperimetry.lean</code>; <code>PhysProof/Targets/GridCircuitBoundary.lean</code>; <code>PhysProof/Physics/Quantum/GridEntropy.lean</code>. Declarations: <code>two_mul_min_card_le_crossing_sq</code>, <code>two_mul_min_card_le_boundary_sq</code>, <code>vonNeumannEntropy_le_half_log_boundary_sq</code>, <code>isoperimetry_equality_two_by_two</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 87d6d9e4a339 · Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency.
+Source review needs renewal · source changed: PhysProof/Targets/GridIsoperimetry.lean
 
 ## Living network of mathematical results {#living-network}
 

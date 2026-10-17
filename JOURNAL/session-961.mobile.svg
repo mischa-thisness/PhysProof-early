@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+  <rect x="0" y="0" width="360" height="360" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <text x="16" y="26" fill="#e6edf3" font-size="11" font-weight="bold">S961 · LIFT EQUIVARIANCE &amp; OS DUALITY</text>
+  <text x="16" y="42" fill="#8b949e" font-size="9">Planar lift equivariance + OS reflection duality</text>
+
+  <rect x="16" y="54" width="328" height="128" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="26" y="72" fill="#3fb950" font-size="9.5" font-weight="bold">1. PLANAR PATH LIFT EQUIVARIANCE</text>
+  <text x="26" y="88" fill="#e6edf3" font-size="9">HorizontalAlong γ (fun t =&gt; g t * c)</text>
+  <text x="26" y="104" fill="#8b949e" font-size="8.5">• horizontalAlong_eqOn_mul_init (h = g * h 0)</text>
+  <text x="26" y="120" fill="#8b949e" font-size="8.5">• C1PathOn.const &amp; ContinuousPlanarConnection.zero</text>
+  <text x="26" y="136" fill="#58a6ff" font-size="8.5">• eqOn_const_of_horizontalAlong_const / _zero</text>
+  <text x="26" y="152" fill="#3fb950" font-size="8.5" font-weight="bold">11 pure-kernel pins · R4 units 2-4/4 logged</text>
+
+  <rect x="16" y="192" width="328" height="118" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+  <text x="26" y="210" fill="#58a6ff" font-size="9.5" font-weight="bold">2. OS INTERTWINING &amp; GRID SUBMODULARITY</text>
+  <text x="26" y="226" fill="#e6edf3" font-size="9">θ ∘ T_a = T_{θa} ∘ θ &amp; θ ∘ π_σ = π_σ ∘ θ</text>
+  <text x="26" y="242" fill="#d29922" font-size="8.5" font-weight="bold">• negativeTimeSubmodule (θ : Test₊ ≃ Test₋)</text>
+  <text x="26" y="258" fill="#8b949e" font-size="8.5">• permute_blockTranslate (π_σ ∘ T_a = T_a ∘ π_σ)</text>
+  <text x="26" y="274" fill="#8b949e" font-size="8.5">• boundary_biUnion_le &amp; S(⋃ A_i) ≤ (log q/2)(∑ ∂A_i)²</text>
+  <text x="26" y="292" fill="#3fb950" font-size="8.5" font-weight="bold">27 new pure-kernel theorems (38 total in s961)</text>
+
+  <rect x="16" y="318" width="328" height="28" rx="5" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="26" y="336" fill="#e6edf3" font-size="8.5">9079 jobs (0 err) · 21495 decls · R4 4/4 complete</text>
+</svg>

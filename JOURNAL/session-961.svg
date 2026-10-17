@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+  <!-- LAYOUT
+    (20, 26, 540, 12, "SESSION 961 · PLANAR LIFT EQUIVARIANCE & OS REFLECTION INTERTWINING")
+    (20, 42, 540, 10, "Pure-kernel lift equivariance (PlanarPathLift) + OS symmetry intertwining (SchwartzTestFunctions)")
+    (32, 72, 235, 10, "1. PLANAR PATH LIFT EQUIVARIANCE")
+    (32, 90, 235, 9.5, "HorizontalAlong γ (fun t => g t * c)")
+    (32, 108, 240, 9, "• horizontalAlong_eqOn_mul_init (h = g * h 0)")
+    (32, 124, 240, 9, "• C1PathOn.const & along_const = 0")
+    (32, 140, 240, 9, "• eqOn_const_of_horizontalAlong_const")
+    (32, 156, 240, 9, "• ContinuousPlanarConnection.zero")
+    (32, 172, 240, 9, "• eqOn_const_of_horizontalAlong_zero")
+    (32, 190, 240, 9, "11 pure-kernel pins · R4 units 2-4/4 logged")
+    (317, 72, 245, 10, "2. OS INTERTWINING & GRID SUBMODULARITY")
+    (317, 90, 245, 9.5, "θ ∘ T_a = T_{θa} ∘ θ & θ ∘ π_σ = π_σ ∘ θ")
+    (317, 108, 245, 9, "• timeReflect_blockTranslate & timeReflect_permute")
+    (317, 124, 245, 9, "• permute_blockTranslate (π_σ ∘ T_a = T_a ∘ π_σ)")
+    (317, 140, 245, 9, "• negativeTimeSubmodule (θ : Test₊ ≃ Test₋)")
+    (317, 156, 245, 9, "• boundary_submodular & boundary_biUnion_le")
+    (317, 172, 245, 9, "• S(⋃ A_i) ≤ (log q / 2) · (∑ ∂A_i)²")
+    (317, 190, 245, 9, "27 new pure-kernel theorems (38 total in s961)")
+    (32, 235, 530, 10, "Build: 9079/9079 jobs (0 errors, 21495 decls) · R4 re-derivation 4/4 complete · Axioms: 131 (2 debt)")
+  -->
+  <rect x="0" y="0" width="600" height="260" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <text x="20" y="26" fill="#e6edf3" font-size="12" font-weight="bold">SESSION 961 · PLANAR LIFT EQUIVARIANCE &amp; OS REFLECTION INTERTWINING</text>
+  <text x="20" y="42" fill="#8b949e" font-size="10">Pure-kernel lift equivariance (PlanarPathLift) + OS symmetry intertwining (SchwartzTestFunctions)</text>
+
+  <!-- Left panel: Planar Path Lift Equivariance -->
+  <rect x="20" y="54" width="275" height="150" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="32" y="72" fill="#3fb950" font-size="10" font-weight="bold">1. PLANAR PATH LIFT EQUIVARIANCE</text>
+  <text x="32" y="90" fill="#e6edf3" font-size="9.5">HorizontalAlong γ (fun t =&gt; g t * c)</text>
+  <text x="32" y="108" fill="#8b949e" font-size="9">• horizontalAlong_eqOn_mul_init (h = g * h 0)</text>
+  <text x="32" y="124" fill="#8b949e" font-size="9">• C1PathOn.const &amp; along_const = 0</text>
+  <text x="32" y="140" fill="#58a6ff" font-size="9">• eqOn_const_of_horizontalAlong_const</text>
+  <text x="32" y="156" fill="#8b949e" font-size="9">• ContinuousPlanarConnection.zero</text>
+  <text x="32" y="172" fill="#58a6ff" font-size="9">• eqOn_const_of_horizontalAlong_zero</text>
+  <text x="32" y="190" fill="#3fb950" font-size="9" font-weight="bold">11 pure-kernel pins · R4 units 2-4/4 logged</text>
+
+  <!-- Right panel: OS Intertwining & Grid Submodularity -->
+  <rect x="305" y="54" width="275" height="150" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+  <text x="317" y="72" fill="#58a6ff" font-size="10" font-weight="bold">2. OS INTERTWINING &amp; GRID SUBMODULARITY</text>
+  <text x="317" y="90" fill="#e6edf3" font-size="9.5">θ ∘ T_a = T_{θa} ∘ θ &amp; θ ∘ π_σ = π_σ ∘ θ</text>
+  <text x="317" y="108" fill="#8b949e" font-size="9">• timeReflect_blockTranslate &amp; timeReflect_permute</text>
+  <text x="317" y="124" fill="#8b949e" font-size="9">• permute_blockTranslate (π_σ ∘ T_a = T_a ∘ π_σ)</text>
+  <text x="317" y="140" fill="#d29922" font-size="9" font-weight="bold">• negativeTimeSubmodule (θ : Test₊ ≃ Test₋)</text>
+  <text x="317" y="156" fill="#8b949e" font-size="9">• boundary_submodular &amp; boundary_biUnion_le</text>
+  <text x="317" y="172" fill="#8b949e" font-size="9">• S(⋃ A_i) ≤ (log q / 2) · (∑ ∂A_i)²</text>
+  <text x="317" y="190" fill="#3fb950" font-size="9" font-weight="bold">27 new pure-kernel theorems (38 total in s961)</text>
+
+  <!-- Bottom summary bar -->
+  <rect x="20" y="214" width="560" height="34" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="32" y="235" fill="#e6edf3" font-size="10">Build: 9079/9079 jobs (0 errors, 21495 decls) · R4 re-derivation 4/4 complete · Axioms: 131 (2 debt)</text>
+</svg>
