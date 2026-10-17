@@ -1,0 +1,157 @@
+/- @dashboard
+id: hom_detection_response
+label: HOM detector response
+domain: quantum_info
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: hom_measurement_bridge
+desc: Constructs an inefficient coincidence POVM and derives when fixed detection efficiency cancels from Hong-Ou-Mandel visibility.
+relevance: Adds an explicit detector-response layer to the existing state/channel/POVM bridge. Detector stability, independent clicks and any additive count background are stated model assumptions, not calibration inferred from recorded visibilities.
+ref: PhysProof HOMMeasurementBridge; finite binary POVM postprocessing
+-/
+
+/- PLAIN
+A coincidence detector is a counter that sometimes misses a genuine event.
+If it keeps the same fraction of events in the dip and reference measurements,
+that fraction cancels from their ratio. A steady extra count background fills
+in the dip, while a counter whose response changes between settings can create
+a misleading dip. The proof makes these conditions explicit.
+confidence: 93
+breaks: The counter model does not establish that an actual instrument has stable efficiency, independent clicks, or a constant background; those require calibration.
+-/
+
+import PhysProof.Physics.Quantum.HOMMeasurementBridge
+
+/-!
+# An explicit finite detector response for HOM
+
+The quantum state and lossless splitter are unchanged. A binary POVM is
+postprocessed by retaining its true outcome with probability `k`; a missed
+true outcome is grouped with false. There are no false positives in this
+POVM. This represents event-independent coincidence loss, not arbitrary
+mode-dependent optical loss or a microscopic detector construction.
+
+The scalar efficiency can be the product of two independently modeled
+single-photon click efficiencies. Fixed response and a nonzero reference
+probability are necessary for cancellation. The separate additive-background
+section concerns expected counts/rates, not normalized single-trial POVM
+probabilities or a derived dark-count stochastic process.
+
+No experimental value, uncertainty interval or source attribution is used.
+-/
+
+namespace PhysProof.Quantum.HOMDetectionResponse
+
+noncomputable section
+open scoped BigOperators RealInnerProductSpace
+open HongOuMandel HOMMeasurementBridge
+set_option autoImplicit false
+set_option linter.style.longLine false
+
+variable {d : Type*} [Fintype d] [DecidableEq d]
+
+/-- Retain a true outcome with efficiency `k`, aggregating misses with false.
+This is classical postprocessing of a binary quantum measurement. -/
+def inefficientMeasurement (Λ : POVM Bool d) (k : ℝ) (hk0 : 0 ≤ k) (hk1 : k ≤ 1) :
+    POVM Bool d where
+  mats outcome := if outcome then k • Λ.mats true
+    else Λ.mats false + (1 - k) • Λ.mats true
+  nonneg outcome := by
+    cases outcome
+    · exact add_nonneg (Λ.nonneg false) (smul_nonneg (sub_nonneg.mpr hk1) (Λ.nonneg true))
+    · exact smul_nonneg hk0 (Λ.nonneg true)
+  normalized := by
+    have hΛ := Λ.normalized
+    simp only [Fintype.sum_bool] at hΛ ⊢
+    dsimp
+    calc
+      _ = Λ.mats false + Λ.mats true := by module
+      _ = 1 := by simpa [add_comm] using hΛ
+
+#check inefficientMeasurement
+
+/-- The true effect is precisely the original effect scaled by efficiency. -/
+theorem inefficient_true_effect (Λ : POVM Bool d) (k : ℝ)
+    (hk0 : 0 ≤ k) (hk1 : k ≤ 1) :
+    (inefficientMeasurement Λ k hk0 hk1).mats true = k • Λ.mats true := rfl
+
+/-- Born probabilities for every mixed state scale by the same efficiency. -/
+theorem inefficient_probability (Λ : POVM Bool d) (k : ℝ)
+    (hk0 : 0 ≤ k) (hk1 : k ≤ 1) (ρ : MState d) :
+    ((inefficientMeasurement Λ k hk0 hk1).measure ρ true : ℝ) =
+      k * (Λ.measure ρ true : ℝ) := by
+  change ⟪k • Λ.mats true, ρ.M⟫ = k * ⟪Λ.mats true, ρ.M⟫
+  exact HermitianMat.inner_smul_left _ _ _
+
+/-- Missing true events are transferred to the complementary outcome. -/
+theorem inefficient_false_probability (Λ : POVM Bool d) (k : ℝ)
+    (hk0 : 0 ≤ k) (hk1 : k ≤ 1) (ρ : MState d) :
+    ((inefficientMeasurement Λ k hk0 hk1).measure ρ false : ℝ) =
+      (Λ.measure ρ false : ℝ) + (1-k) * (Λ.measure ρ true : ℝ) := by
+  change ⟪Λ.mats false + (1-k) • Λ.mats true, ρ.M⟫ = _
+  rw [HermitianMat.inner_add_left, HermitianMat.inner_smul_left]
+  rfl
+
+/-- The same positive response factor cancels in the ratio of two settings.
+`D > 0` is the physical requirement that the reference rate is defined. -/
+theorem visibility_same_efficiency (k C D : ℝ) (hk : 0 < k) (hD : 0 < D) :
+    1 - (k*C)/(k*D) = 1 - C/D := by
+  field_simp
+
+/-- Operational cancellation for any two states measured by the same binary
+POVM and the same strictly positive efficiency. -/
+theorem measured_visibility_same_efficiency (Λ : POVM Bool d)
+    (k : ℝ) (hk : 0 < k) (hk1 : k ≤ 1) (ρ σ : MState d)
+    (hσ : 0 < (Λ.measure σ true : ℝ)) :
+    1 - ((inefficientMeasurement Λ k hk.le hk1).measure ρ true : ℝ) /
+      ((inefficientMeasurement Λ k hk.le hk1).measure σ true : ℝ) =
+      1 - (Λ.measure ρ true : ℝ) / (Λ.measure σ true : ℝ) := by
+  rw [inefficient_probability, inefficient_probability]
+  exact visibility_same_efficiency k _ _ hk hσ
+
+/-- The inefficient spatial coincidence detector. False includes both genuine
+noncoincidences and coincidences missed by the detector. -/
+def coincidenceDetector (k : ℝ) (hk0 : 0 ≤ k) (hk1 : k ≤ 1) :
+    POVM Bool (Mode × Mode) := inefficientMeasurement coincidenceMeasurement k hk0 hk1
+
+/-- The detector law follows from the existing quantum channel/POVM bridge. -/
+theorem detected_coincidence_after_channel (k : ℝ) (hk0 : 0 ≤ k) (hk1 : k ≤ 1)
+    (t r : ℝ) (h : t^2+r^2=1) (ψ : State) (hψ : totalProbability ψ=1) :
+    ((coincidenceDetector k hk0 hk1).measure
+      (splitterChannel t r h (density ψ hψ)) true : ℝ) =
+      k * coincidence (evolve t r ψ) := by
+  rw [coincidenceDetector, inefficient_probability, coincidence_after_channel]
+
+/-- Concrete nondegenerate detector controls: ideal bunching stays zero,
+while the distinguishable reference is reduced to `k/2`. -/
+theorem balanced_detector_response (k : ℝ) (hk0 : 0 ≤ k) (hk1 : k ≤ 1) :
+    ((coincidenceDetector k hk0 hk1).measure balancedBosonOutput true : ℝ) = 0 ∧
+    ((coincidenceDetector k hk0 hk1).measure balancedDistinguishableOutput true : ℝ) = k/2 := by
+  simp only [coincidenceDetector, inefficient_probability, balanced_detector_outputs.1,
+    balanced_detector_outputs.2.1]
+  constructor <;> ring
+
+example : ((coincidenceDetector (1/2) (by norm_num) (by norm_num)).measure
+    balancedDistinguishableOutput true : ℝ) = 1/4 := by
+  rw [(balanced_detector_response (1/2) (by norm_num) (by norm_num)).2]
+  norm_num
+
+example : ((coincidenceDetector 0 (by norm_num) (by norm_num)).measure
+    balancedDistinguishableOutput true : ℝ) = 0 := by
+  rw [(balanced_detector_response 0 (by norm_num) (by norm_num)).2]
+  norm_num
+
+#check inefficient_probability
+#check measured_visibility_same_efficiency
+#check detected_coincidence_after_channel
+#check balanced_detector_response
+
+end
+end PhysProof.Quantum.HOMDetectionResponse
+
+assert_pure_kernel PhysProof.Quantum.HOMDetectionResponse.inefficientMeasurement
+assert_pure_kernel PhysProof.Quantum.HOMDetectionResponse.inefficient_probability
+assert_pure_kernel PhysProof.Quantum.HOMDetectionResponse.measured_visibility_same_efficiency
+assert_pure_kernel PhysProof.Quantum.HOMDetectionResponse.detected_coincidence_after_channel
+assert_pure_kernel PhysProof.Quantum.HOMDetectionResponse.balanced_detector_response
