@@ -1,0 +1,31 @@
+{
+  "reviewer": "Independent sources_audit agent",
+  "mode": "Read-only public runtime and synthetic evidence; no official feedback",
+  "findings": [
+    "No blocker found in archive/resume semantics or current process/deadline code",
+    "Archive moves mounted verifier directory contents, preserving directory inode; host archive siblings outside default mounts",
+    "Archive failure exits trial instead of normal later-stage advance",
+    "Native resume/load dispatch self.run, preserving mixins",
+    "Independent regression003 confirms continued unguarded child, corrected active/later cleanup, preserved baseline/PID1 and inner TimeoutError",
+    "Per-stage72060 with shared72000 gives cleanup margin; no grader/setup cancellation"
+  ],
+  "limits": [
+    "Detached post-baseline process isolation is tested, not universal noninterference",
+    "Trusted baseline services persist",
+    "Clock begins after initial process snapshot, excluding initial environment/setup"
+  ],
+  "reviewed_source_hashes": [
+    {
+      "path": "deadline_codex_adapter.py",
+      "sha256": "3336a25492dea6c60da7a3f9a066168b09a8a877547f0df16dfe391d35adc950"
+    },
+    {
+      "path": "container_process_guard.py",
+      "sha256": "e446c6d8039980250747c0f464fc2102ec246ca50e335049983e05806f8f2d51"
+    },
+    {
+      "path": "process-guard-results-pidfd.json",
+      "sha256": "d0c2657a3f70b4d73f6c0bf02446684b539d648a52c6b2a9113c9723cb37f9ca"
+    }
+  ]
+}

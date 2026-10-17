@@ -1,0 +1,11 @@
+[
+  {
+    "attempt": 1,
+    "outcome": "failed assertion",
+    "assertion": "trial verifier_environment_mode equals separate",
+    "observed": null,
+    "reason": "Harbor _init_result deliberately sets this top-level field to null for multi-step tasks",
+    "correction": "Check saved hashed task.toml environment_mode and preserve the null receipt field",
+    "synthetic_runs_changed": false
+  }
+]
