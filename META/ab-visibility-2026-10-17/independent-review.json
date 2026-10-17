@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/AharonovBohmVisibility.lean": "478a8f7a9a02f430cc31368b361f00ef20c57950bc74a68ad55141208f742abc",
+    "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean": "e12e2e249d7ee2d70473839b21d4fb014d9d07e235f5e16c44f6978c9380a2e9"
+  },
+  "reviewer": "/root/gemini_presence_check",
+  "method": "Independent read-only source review; no builds or writes. Final one-byte metadata delta directly compared against decompressed build-full-06 source snapshot.",
+  "findings": [],
+  "reviewed": [
+    "normalized joint path/record input and splitter linkage",
+    "complex inner-product sign and complementary-port normalization",
+    "attained extrema only under real nonnegative overlap",
+    "partial, orthogonal and imaginary-overlap populated controls",
+    "finite path/action-flux composition and orientation/quadrature limits"
+  ],
+  "prose_correction": "Opposite phase separation requires nonzero overlap and nonzero phase sine; fixed-setting contrast is distinct from full visibility for arbitrary complex overlap.",
+  "root_review": "Independent conceptual and final-source review PASS before removal of one metadata trailing space; only proof scripts and reviewed prose changed from that review.",
+  "limits": [
+    "Ideal finite balanced pure-state model",
+    "No continuum dynamics, shielding or apparatus reconstruction",
+    "No electron uncertainty/confidence calibration",
+    "Quadrature is sine/cosine readout, not unique unbounded flux inversion"
+  ]
+}
