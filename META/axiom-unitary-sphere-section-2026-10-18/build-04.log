@@ -1,0 +1,57 @@
+✖ [3287/3287] Building PhysProof.Algebra.LieGroup.UnitarySphereSection (2.3s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/PhysProof/Algebra/LieGroup/UnitarySphereSection.lean -o /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/UnitarySphereSection.olean -i /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/UnitarySphereSection.ilean -c /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/UnitarySphereSection.c --setup /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/UnitarySphereSection.setup.json --json
+warning: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:209:22: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  simp [correction, M̵a̵t̵r̵i̵x̵.̵d̵i̵a̵g̵o̵n̵a̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:223:2: unsolved goals
+case pos
+n : ℕ
+z : ℂ
+hz : z ∈ unitary ℂ
+i j : Fin (n + 2)
+h : i = 1
+⊢ (if 1 = j then (starRingEnd ℂ) z * z else 0) = 1 i j
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:224:2: unsolved goals
+case neg
+n : ℕ
+z : ℂ
+hz : z ∈ unitary ℂ
+i j : Fin (n + 2)
+h : ¬i = 1
+⊢ (if i = j then 1 else 0) = 1 i j
+warning: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:223:36: This simp argument is unused:
+  hz.1
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.diagonal_apply, h,̵ ̵h̵z̵.̵1̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:251:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:268:2: Type mismatch: After simplification, term
+  hh
+ has type
+  -1 = 1
+but is expected to have type
+  False
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:290:57: Unknown identifier `neg_ite`
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:287:52: unsolved goals
+n : ℕ
+i : Fin (n + 2)
+⊢ (-if i = 0 then 1 else 0) = if i = 0 then -1 else 0
+warning: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:290:66: This simp argument is unused:
+  neg_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [coe_neg_sphere, PiLp.neg_apply, pole_apply, neg_ite,̵ ̵n̵e̵g̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Algebra.LieGroup.UnitarySphereSection
+error: build failed
