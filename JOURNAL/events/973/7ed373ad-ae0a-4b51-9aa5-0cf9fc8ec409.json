@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+  "message": "Constructed the bundled double-cover group homomorphism su2ToSO3Hom : SpecialUnitaryGroup 2 →* Matrix.specialOrthogonalGroup (Fin 3) ℝ with exact kernel su2ToSO3Hom.ker = {1, negOne} (mem_ker_su2ToSO3Hom_iff) and non-injectivity witness su2ToSO3Hom_not_injective",
+  "timestamp": "2026-10-18T08:31:58.277974+00:00",
+  "git_hash": "8cdba212d",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like packaging a raw 3x3 gear-ratio table into a certified Gearbox object whose teeth are guaranteed by type to mesh without slipping (orthogonal) or flipping handedness (det = 1), with exactly two opposite input settings (+I and -I) producing the neutral gear",
+  "analogy_conf": 5,
+  "analogy_breaks": "su2ToSO3Hom packages the algebraic group homomorphism into Matrix.specialOrthogonalGroup (Fin 3) ℝ and characterizes its kernel {1, negOne}, but surjectivity onto SO(3) requires the Euler-angle or Rodrigues axis-angle parameterization",
+  "event_id": "7ed373ad-ae0a-4b51-9aa5-0cf9fc8ec409",
+  "session_id": "973",
+  "investigation_id": "s973-minlos-so3-cross-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

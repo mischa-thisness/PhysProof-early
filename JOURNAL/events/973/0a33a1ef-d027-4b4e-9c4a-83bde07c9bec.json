@@ -1,0 +1,18 @@
+{
+  "type": "insight",
+  "target": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+  "message": "Derived the universal Bochner/Lévy increment modulus-squared bound ‖μ.charFn f - μ.charFn g‖² ≤ 2 (1 - Re(μ.charFn (f - g))) and the second-moment L²(ν) continuity bound ‖μ.charFn f - μ.charFn g‖² ≤ ∫ (ω(f - g))² dν via the elementary probability-measure variance inequality (∫ X dν)² ≤ ∫ X² dν on X(ω) = ‖exp(i ω(f - g)) - 1‖",
+  "timestamp": "2026-10-18T08:31:56.753970+00:00",
+  "git_hash": "8cdba212d",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like bounding the squared net displacement of a flock of birds by the average of their individual squared step lengths: Jensen's inequality on the chord length X(ω) bridges the first-moment increment ‖charFn f - charFn g‖ directly to the real-part sag 2(1 - Re charFn(f - g))",
+  "analogy_conf": 5,
+  "analogy_breaks": "The bound ‖charFn f - charFn g‖² ≤ 2(1 - Re charFn(f - g)) loses phase-cancellation information when the random increment ω(f - g) is symmetric: for a symmetric distribution Im(charFn) = 0 and ‖1 - charFn h‖² = (1 - Re charFn h)² ≤ 2(1 - Re charFn h)",
+  "event_id": "0a33a1ef-d027-4b4e-9c4a-83bde07c9bec",
+  "session_id": "973",
+  "investigation_id": "s973-minlos-so3-cross-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

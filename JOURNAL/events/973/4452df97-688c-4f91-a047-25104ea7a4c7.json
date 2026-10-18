@@ -1,0 +1,18 @@
+{
+  "type": "strategy",
+  "target": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+  "message": "Session 973 Layer-3 & Layer-6 plan: prove Sazonov real-part/modulus bounds (1 - Re charFn = ∫ (1 - cos(ω f)) dν ≤ min(2, ∫ |ω f|²/2 dν) and ‖charFn f - charFn g‖² ≤ 2(1 - Re charFn(f - g))) in CylindricalExtension.lean, and prove the 3D cross product, purely imaginary commutator bridge [pureImagQuat u, pureImagQuat v] = 2 pureImagQuat(u × v), adjoint cross-product equivariance, and bundled su2ToSO3Hom in SU2Sphere.lean",
+  "timestamp": "2026-10-18T08:17:59.253685+00:00",
+  "git_hash": "8cdba212d",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like upgrading a ruler that measures chord lengths on the unit circle into a quadratic strain gauge that reads off variance directly from the real-part sag 1 - cos(t) = 2 sin²(t/2) = ½‖e^{it}-1‖², while equipping the 3D rotation space of unit quaternions with its native right-hand cross-product bracket",
+  "analogy_conf": 4,
+  "analogy_breaks": "The quadratic sag 1 - cos(t) ≤ t²/2 is only tight near t = 0 and overshoots 2 at t = 2π (where 1 - cos(2π) = 0 < 2π²); the quaternion commutator [u,v] carries a factor of 2 relative to the 3D cross product u × v because the scalar inner product cancels while the anti-symmetric cross product doubles",
+  "event_id": "4452df97-688c-4f91-a047-25104ea7a4c7",
+  "session_id": "973",
+  "investigation_id": "s973-minlos-so3-cross-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

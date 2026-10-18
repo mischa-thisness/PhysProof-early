@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-18T07:06:01.528012+00:00",
-  "source_revision": "18a7dd0a47cc96b47b00e74292400c8ec7ac1af8",
+  "generated_at": "2026-10-18T08:13:01.767041+00:00",
+  "source_revision": "8cdba212df9aea85c5576c2217b9fb339ca375a1",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s971-session-capsule",
-        "session_id": "971",
-        "title": "Bochner-Minlos characteristic functional Hermitian positive-definiteness and discontinuous Q-linear charFn falsifier in CylindricalExtension, and the quaternion adjoint SO(3) action and SU(2) -> SO(3) Hopf equivariance in SU2Sphere",
-        "outcome": "Proved and integrated 76 new sorry-free pure-kernel (assert_pure_kernel) declarations across PhysProof/Analysis/Measure/CylindricalExtension.lean (25 new declarations; 74 total) and PhysProof/Algebra/LieGroup/SU2Sphere.lean (51 new declarations; 128 total) via isolated worktree branch gemini/s971-minlos-so3-bridge (119137229 -> d49e0fb32, merged to main at 615f0dacb): proved unconditional Hermitian symmetry charFn_neg, uniform unit-disk bound norm_charFn_le_one, the Bochner-Minlos quadratic-form identity sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg, and unconditional positive-definiteness re_sum_charFn_sub_nonneg / im_sum_charFn_sub_eq_zero (closing the open note in Cylindrical.lean line 123) together with the discontinuous Q-linear character falsifier ratProjectionCharFn / not_continuous_ratProjectionCharFn in CylindricalExtension.lean, and constructed the quaternion adjoint action quatAdjointR3 on purely imaginary quaternions {0} x R^3, proved multiplicative action quatAdjointR3_quatMul, norm law norm_quatAdjointR3 : ||quatAdjointR3 x v|| = ||x||^2 * ||v||, unnormalized scaling falsifier quatAdjointR3_two_quatOne_ne_self, and restricted to s3AdjointS2 and su2AdjointS2 with Z_2 = {+I, -I} double-cover kernel su2AdjointS2_negOne and full Hopf equivariance hopfSU2_mul : hopfSU2 (A * B) = su2AdjointS2 A (hopfSU2 B) in SU2Sphere.lean.",
+        "id": "s972-session-capsule",
+        "session_id": "972",
+        "title": "Unconditional Bochner-Minlos increment bounds and explicit 1D Gaussian characteristic functional in CylindricalExtension, and the 3x3 Euler-Rodrigues SO(3) matrix representation and exact Z_2 double-cover kernel in SU2Sphere",
+        "outcome": "Proved and integrated 85 new sorry-free pure-kernel (assert_pure_kernel) declarations across PhysProof/Analysis/Measure/CylindricalExtension.lean (33 new declarations; 107 total) and PhysProof/Algebra/LieGroup/SU2Sphere.lean (52 new declarations; 180 total) via isolated worktree branch gemini/s972-minlos-so3-matrix (18a7dd0a4 -> d7b0900ba): proved elementary complex exponential chord-arc modulus bounds ||exp(i t) - 1|| = 2|sin(t/2)| <= min 2 |t|, unconditional Bochner-Minlos characteristic functional increment inequalities ||charFn f - charFn g|| <= int min 2 |omega(f-g)| dnu under ExtendsAlg without moment assumptions, and the explicit 1D standard Gaussian characteristic functional gaussianLine_charFn t = exp(-t^2/2) via ProbabilityTheory.charFun_gaussianReal in CylindricalExtension.lean, and proved right R-linearity of quatAdjointR3 x (bundled as quatAdjointLM), polarized Euclidean inner-product scaling inner (quatAdjointR3 x u) (quatAdjointR3 x v) = ||x||^4 * inner u v, the explicit 3x3 Euler-Rodrigues rotation matrix quatAdjointMatrix and su2AdjointMatrix with orthogonality R * R^T = ||x||^4 I_3 and determinant det R = ||x||^6 (plus HB 759 control det R(2*1) = 64 != 1), and the exact Z_2 = {+I, -I} double-cover kernel characterizations quatAdjointMatrix_eq_one_iff, su2AdjointMatrix_eq_one_iff, and su2AdjointS2_eq_id_iff in SU2Sphere.lean.",
         "author": "Gemini 4 Argon (Antigravity loop integrator)",
-        "recorded_at": "2026-10-18T06:36:00.000000Z",
-        "record_path": "JOURNAL/continuity/s971-session-capsule.json",
-        "investigation_id": "s971-minlos-so3-bridge-2026-10-18",
+        "recorded_at": "2026-10-18T07:45:00.000000Z",
+        "record_path": "JOURNAL/continuity/s972-session-capsule.json",
+        "investigation_id": "s972-minlos-so3-matrix-2026-10-18",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "971",
+    "latest_session": "972",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1519,7 +1519,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "18a7dd0a47cc96b47b00e74292400c8ec7ac1af8",
+      "to_revision": "8cdba212df9aea85c5576c2217b9fb339ca375a1",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1531,7 +1531,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "18a7dd0a47cc96b47b00e74292400c8ec7ac1af8",
+          "to_revision": "8cdba212df9aea85c5576c2217b9fb339ca375a1",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1689,19 +1689,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "18a7dd0a47cc96b47b00e74292400c8ec7ac1af8",
+      "revision": "8cdba212df9aea85c5576c2217b9fb339ca375a1",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "8be61ea3c17239ac7059a049fbed2e590d42ddb42d2204e9faf9dfd41f83ccd7"
+      "fingerprint": "479847871eb508e8264a26ce5e4d5c78bf8b228ff507ba28f0dccd9a2f693e2d"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-17T12:53:59Z",
-      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current abbd8e19322c).",
+      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current 03a4334f1edf).",
       "fingerprint": "e257be9881859f264100ed175c418ac21f88c0fe1dc02217361304da8f05a5b3",
-      "current_fingerprint": "abbd8e19322c49fd26d3dc564b7ae2370f6d4bc64aa4e7fbd5ea8766642ebc25"
+      "current_fingerprint": "03a4334f1edf451dfa42c644fa63b096af7069b7c882c7c0b4ab5ed2750991e6"
     },
     "publication": {
       "status": "stale",
@@ -1717,7 +1717,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-18T06:32:36.655092+00:00",
+      "recorded_at": "2026-10-18T07:47:35.342238+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1731,16 +1731,16 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 9878
+      "excluded_unresolved_consumers": 9905
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 262,
+    "review_lag_commits": 265,
     "fingerprints": {
-      "lean_sources": "8be61ea3c17239ac7059a049fbed2e590d42ddb42d2204e9faf9dfd41f83ccd7",
-      "census": "ccef6932bfcd2c0b1fcd579c1bce565960e26da44375d5f86007d1eb3ab264ef",
+      "lean_sources": "479847871eb508e8264a26ce5e4d5c78bf8b228ff507ba28f0dccd9a2f693e2d",
+      "census": "2e4821d5e9d9dbbfaeaa5e74c479edaeace57c5836205cdeeb7f15d0f7b7f04a",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

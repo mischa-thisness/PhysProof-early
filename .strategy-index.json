@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T01:48:40.702683",
+  "generated": "2026-10-18T02:49:29.031960",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40905,6 +40905,47 @@
         "emission-compliance.py",
         "100/100 (EXCELLENT)"
       ]
+    },
+    {
+      "description": "Proving `inner_eq_sum_r3 : inner \u211d u v = u 0 * v 0 + u 1 * v 1 + u 2 * v 2` directly from `norm_add_sq_real u v` and `norm_sq_eq_sum_sq_r3` via `linarith` bypassed typeclass mismatch issues with `Eucl",
+      "session": 973,
+      "heading": "What worked",
+      "sorry_refs": [
+        "inner_eq_sum_r3 : inner \u211d u v = u 0 * v 0 + u 1 * v 1 + u 2 * v 2",
+        "norm_add_sq_real u v",
+        "norm_sq_eq_sum_sq_r3",
+        "linarith",
+        "EuclideanSpace.inner_eq_star_dotProduct",
+        "norm_cross3_sq_add_inner_sq",
+        "cross3_cross3",
+        "ring"
+      ]
+    },
+    {
+      "description": "Proving `norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re` on the 2-component marginal `![f, g]` via `MeasureTheory.norm_integral_le_integral_norm` and `integral_norm_le_sq_of_probMeasure` established ",
+      "session": 973,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re",
+        "![f, g]",
+        "MeasureTheory.norm_integral_le_integral_norm",
+        "integral_norm_le_sq_of_probMeasure",
+        "CylindricalMeasure"
+      ]
+    },
+    {
+      "description": "An initial statement of `quatAdjointR3_cross3` placed `\u2016x\u2016^2` on `cross3 (quatAdjointR3 x u) (quatAdjointR3 x v)` rather than on `quatAdjointR3 x (cross3 u v)`. Counting radial homogeneity degrees ($2",
+      "session": 973,
+      "heading": "What worked",
+      "sorry_refs": [
+        "quatAdjointR3_cross3",
+        "\u2016x\u2016^2",
+        "cross3 (quatAdjointR3 x u) (quatAdjointR3 x v)",
+        "quatAdjointR3 x (cross3 u v)",
+        "\u2016x\u2016^2",
+        "cross3 (quatAdjointR3 x u) (quatAdjointR3 x v) = (\u2016x\u2016 ^ 2) \u2022 quatAdjointR3 x (cross3 u v)",
+        "ring"
+      ]
     }
   ],
   "successful_strategies": [
@@ -45092,136 +45133,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "session_957",
-      "description": "session 957: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "Session 957 initialized on main (09ba3f42d): inspecting Riemann pillar blocker, re-deriving self_verification_chain (uni",
-      "description": "PhysProof.lean"
-    },
-    {
-      "type": "strategy",
-      "context": "session_957",
-      "description": "session 957: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "self_verification_chain",
-      "description": "Re-derived blocker unit 6/8 on self_verification_chain (Soundness.lean:574): Cantor diagonal theorem no_injective_venv_byte_encoder and echo-program witness self_verification_chain_conclusion_degenerate remain live and kernel-checked; honest closure requires a countable/finite VEnv representation in"
-    },
-    {
-      "type": "strategy",
-      "context": "WilsonOSTransferKernel",
-      "description": "Creating isolated worktree and claim s957-even-torus-os-transfer to generalize Constructive.OSKernelDecomposition, hkin_psd, and discrete/Haar transfer-matrix quadratic positivity from d=4, L=4 to arbitrary d and L=2m (HalfConfigEven), prove logarithmic area-law and effective string-tension bounds o"
-    },
-    {
-      "type": "strategy",
-      "context": "session_958",
-      "description": "session 958: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "latticeGapSurvivesContinuumLimit_unconditional",
-      "description": "Re-derived blocker unit 5/6 on latticeGapSurvivesContinuumLimit_unconditional (LatticeLimit.lean:198): finite-volume OS transfer kernel PSD (WilsonOSTransferKernel.lean) and square-root factorization (WilsonTransferSquareRoot.lean) are now pure-kernel since s954-s957, narrowing the remaining rung-3 "
-    },
-    {
-      "type": "strategy",
-      "context": "Claimed even-torus-transfer-sqrt-decay-2026-10-16 in isolated worktree (general even-torus transfer square-root tsum exp",
-      "description": "--target || The general even-torus Osterwalder-Seiler transfer kernel factors into the same absolute-convergent Taylor feature inner product, while discrete integer transfer steps contract orthogonal states by exp(-n*Delta) (plg 92/100)"
-    },
-    {
-      "type": "strategy",
-      "context": "Claimed even-torus-transfer-sqrt-decay-2026-10-16 in isolated worktree (general even-torus transfer square-root tsum exp",
-      "description": "--target || The general even-torus Osterwalder-Seiler transfer kernel factors into the same absolute-convergent Taylor feature inner product, while discrete integer transfer steps contract orthogonal states by exp(-n*Delta) (plg 92/100)"
-    },
-    {
-      "type": "strategy",
-      "context": "WilsonTransferSquareRoot + SpectralCorrelationDecay + Codex Wilson L2/Block suite",
-      "description": "Claimed even-torus-transfer-sqrt-decay-2026-10-16 in isolated worktree (general even-torus transfer square-root tsum expansion + discrete transfer-step correlation decay + Spin10Model narrative fix); also queuing 5 reviewed Codex submissions for s958 integration || The general even-torus Osterwalder"
-    },
-    {
-      "type": "strategy",
-      "context": "session_959",
-      "description": "session 959: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_959",
-      "description": "session 959: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "Session959",
-      "description": "Session 959 loop integrator: complete uv_stability R4 re-derivation (unit 5/5), advance an isolated spectral/constructive proof brick on even-torus transfer/block operators, and review/integrate 5 submitted Claude Fable worker branches (claude-cameron-martin-retire, claude-lp-separable, claude-lp-se"
-    },
-    {
-      "type": "discovery",
-      "context": "RenormalizationGroup.uv_stability",
-      "description": "Completed s959 R4 re-derivation (unit 5/5) of uv_stability: s958 landed explicit block-spin kinematics (WilsonBlockOperator.blockSpinOperator, WilsonBlockDynamics.energy_eq_sum_residual), narrowing the gap to Charter Layer 11, but BlockSpinTransformation.effectiveCoupling is still a free function fi"
-    },
-    {
-      "type": "strategy",
-      "context": "session_960",
-      "description": "session 960: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "Wightman_massGap_implies_OS_massGap",
-      "description": "Session 960: complete R4 re-derivation unit (1/4) on Wightman_massGap_implies_OS_massGap, build a new pure-kernel brick extending the SchwartzTestFunctions OS repair prototype (block time-reflection and block translation on Schwartz test functions), and integrate submitted worker branches || We begi"
-    },
-    {
-      "type": "discovery",
-      "context": "Reconstruction.Wightman_massGap_implies_OS_massGap",
-      "description": "Completed s960 R4 re-derivation (unit 1/4) of Wightman_massGap_implies_OS_massGap: OSTheoryCollapse.OSTheory_eq_trivial still forces S_n = 0 on all-functions Schwinger functionals, while SchwartzTestFunctions.lean supplies the pure-kernel non-collapsing domain Test n := SchwartzMap (Configuration n)"
-    },
-    {
-      "type": "strategy",
-      "context": "session_961",
-      "description": "session 961: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "horizontalLift_exists_unconditional",
-      "description": "Session 961 R4 re-derivation (units 2-3/3) of horizontalLift_exists_unconditional, horizontalLift_unique, and haagKastler_is_lcqft_on_minkowski_unconditional; advancing PlanarPathLift gauge-transformation and path-reversal/concatenation brick, SchwartzTestFunctions time-reflection intertwining and n"
-    },
-    {
-      "type": "discovery",
-      "context": "HorizontalLiftChoice.live_pair_unsat",
-      "description": "Completed s961 R4 re-derivations clearing all 3 unverified blocker records (horizontalLift_exists_unconditional, horizontalLift_unique, haagKastler_is_lcqft_on_minkowski_unconditional): verified choice-dependence and joint unsatisfiability in HorizontalLiftChoice.lean and pure-kernel genuine-derivat"
-    },
-    {
-      "type": "strategy",
-      "context": "session_962",
-      "description": "session 962: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "Wightman_massGap_implies_OS_massGap",
-      "description": "Session 962 plan: (1) prove pure-kernel spatial parity reflection spaceReflect on SchwartzTestFunctions.lean and test Heartbeat 746 hypothesis (rfl evaluation + positive-time invariance), (2) prove L2 Wilson transfer power positivity and Rayleigh-quotient Cauchy-Schwarz log-convexity step on WilsonT"
-    },
-    {
-      "type": "discovery",
-      "context": "Wightman_massGap_implies_OS_massGap",
-      "description": "Proved 27 pure-kernel spatial parity (spaceReflect), spacetime PT inversion (-x), translation/permutation intertwining, and positive/negative-time Schwartz half-space invariance declarations in SchwartzTestFunctions.lean (620ee1962), confirming Heartbeat 746's rfl evaluation hypothesis || Flipping a"
-    },
-    {
-      "type": "discovery",
-      "context": "latticeGapSurvivesContinuumLimit_unconditional",
-      "description": "Proved 11 pure-kernel L2 Wilson transfer self-adjointness, two-step norm identity (Re <f, T^2 f> = ||T f||^2), monotone decay (Re <f, T^2 f> <= Re <f, T f> <= ||f||^2), and OS reflection-positivity log-convexity / Rayleigh-quotient Cauchy-Schwarz bound ((Re <f, T f>)^2 <= ||f||^2 Re <f, T^2 f>) in W"
-    },
-    {
-      "type": "strategy",
-      "context": "session_963",
-      "description": "session 963: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "Wightman_massGap_implies_OS_massGap",
-      "description": "decomposition:schwartz-os-reflection-positivity-pairing || Building the reflection-positivity inner product on positive-time test functions, testing Heartbeat 748's multi-step transfer log-convexity hypothesis, and proving triangle inequalities for grid boundary symmetric differences (plg 95/100)"
-    },
-    {
       "type": "discovery",
       "context": "Wightman_massGap_implies_OS_massGap",
       "description": "Proved 27 pure-kernel OS reflection-positivity bilinear pairing declarations on positiveTimeSubmodule in SchwartzTestFunctions.lean (fc8368025): reflectionPairing, positiveTimeReflectionPairing, IsOSReflectionPositive.cauchy_schwarz, osNullSubmodule, OSPreHilbert quotient, and non-zero witness refle"
@@ -45470,6 +45381,31 @@
       "type": "discovery",
       "context": "quatAdjointMatrix",
       "description": "Discovered that the explicit 3x3 Euler-Rodrigues matrix quatAdjointMatrix x on \u211d\u2074 satisfies quatAdjointMatrix (quatConj x) = (quatAdjointMatrix x).transpose and quatAdjointMatrix (quatMul x y) = quatAdjointMatrix x * quatAdjointMatrix y, which collapses the orthogonality identity R(x) R(x)^T = \u2016x\u2016^4"
+    },
+    {
+      "type": "strategy",
+      "context": "session_973",
+      "description": "session 973: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "description": "Session 973 Layer-3 & Layer-6 plan: prove Sazonov real-part/modulus bounds (1 - Re charFn = \u222b (1 - cos(\u03c9 f)) d\u03bd \u2264 min(2, \u222b |\u03c9 f|\u00b2/2 d\u03bd) and \u2016charFn f - charFn g\u2016\u00b2 \u2264 2(1 - Re charFn(f - g))) in CylindricalExtension.lean, and prove the 3D cross product, purely imaginary commutator bridge [pureImagQuat"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "description": "Proved the exact quadratic sag identity 1 - Re(exp(i t)) = 1 - cos t = 2 sin(t/2)\u00b2 = \u2016exp(i t) - 1\u2016\u00b2 / 2 and the Sazonov bounds 1 - Re(\u03bc.charFn f) \u2264 \u222b min(2, (\u03c9 f)\u00b2/2) d\u03bd and 1 - Re(\u03bc.charFn f) \u2264 (\u222b (\u03c9 f)\u00b2 d\u03bd) / 2 under ExtendsAlg || Like measuring the vertical drop of a pendulum bob from its highes"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "description": "Constructed the bundled double-cover group homomorphism su2ToSO3Hom : SpecialUnitaryGroup 2 \u2192* Matrix.specialOrthogonalGroup (Fin 3) \u211d with exact kernel su2ToSO3Hom.ker = {1, negOne} (mem_ker_su2ToSO3Hom_iff) and non-injectivity witness su2ToSO3Hom_not_injective || Like packaging a raw 3x3 gear-rati"
+    },
+    {
+      "type": "discovery",
+      "context": "The truncated Sazonov integrand min(2,",
+      "description": "omega(f)|^2 / 2) is globally bounded between 0 and 2 and continuous in omega(f), | PhysProof/Analysis/Measure/CylindricalExtension.lean"
     }
   ],
   "effectiveness": [
@@ -51081,10 +51017,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5570,
+    "journal_insights": 5573,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 76,
+    "activity_events": 55,
     "effectiveness_scored": 365
   },
   "by_module": {
