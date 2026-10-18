@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T18:25:27.705663",
+  "generated": "2026-10-17T18:36:06.997285",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -216560,7 +216560,7 @@
     },
     "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean::classical_counts_with_background_floor": {
       "file": "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean",
-      "line": 46,
+      "line": 47,
       "name": "classical_counts_with_background_floor",
       "kind": "theorem",
       "signature": "theorem classical_counts_with_background_floor {n : \u2115} (m : FiniteIntensityModel n) (rate : \u211d) (hr : 0 \u2264 rate) : 1 \u2264 observedG2 (ofPoissonMixture m.poissonCounts) (poisson rate hr)",
@@ -216571,7 +216571,7 @@
     },
     "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean::somaschi2016_excludes_independent_poisson_background": {
       "file": "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean",
-      "line": 52,
+      "line": 53,
       "name": "somaschi2016_excludes_independent_poisson_background",
       "kind": "theorem",
       "signature": "theorem somaschi2016_excludes_independent_poisson_background {n : \u2115} (m : FiniteIntensityModel n) (rate : \u211d) (hr : 0 \u2264 rate) : observedG2 (ofPoissonMixture m.poissonCounts) (poisson rate hr) \u2209 somaschi2016_g2.interval",
@@ -216582,7 +216582,7 @@
     },
     "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean::subunit_observation_requires_subunit_signal": {
       "file": "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean",
-      "line": 61,
+      "line": 62,
       "name": "subunit_observation_requires_subunit_signal",
       "kind": "theorem",
       "signature": "theorem subunit_observation_requires_subunit_signal (s : CountLaw) (rate : \u211d) (hs : 0 < s.mean) (hr : 0 \u2264 rate) (h : observedG2 s (poisson rate hr) \u2208 somaschi2016_g2.interval) : s.g2 < 1",
