@@ -1,0 +1,14 @@
+{
+  "type": "pivot",
+  "target": "worktree_merge_mtime_stamp",
+  "message": "After git merge --no-ff from a worktree sharing .lake, the merged .lean files carry the merge timestamp while their .ilean files carry the earlier worktree build timestamp; deleting the two target .olean/.ilean pairs and re-running bash scripts/lake-build.sh rebuilt both modules cleanly and refreshed .build-clean-stamp across all 23,844 declarations.",
+  "timestamp": "2026-10-18T04:29:08.427989+00:00",
+  "git_hash": "e8227e210",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "event_id": "0e3d359a-4d40-462c-ac6f-addf0cef179c",
+  "session_id": "969",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "toR4_mul",
+  "message": "Substituting entries_of_mem B (B₁₁ = conj B₀₀ and B₁₀ = -conj B₀₁) into the first row of the matrix product A * B reduces the intertwining identity toR4 (A * B) = quatMul (toR4 A) (toR4 B) to four real polynomial identities in 8 variables that close directly by fin_cases i <;> simp <;> ring.",
+  "timestamp": "2026-10-18T04:21:25.258973+00:00",
+  "git_hash": "0d82cd1eb",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 3,
+  "analogy": "Because the bottom row of any SU(2) matrix is secretly a mirror image of its top row, multiplying two 2×2 matrices only ever mixes their top rows using Hamilton's 1843 quaternion rule.",
+  "analogy_conf": 94,
+  "analogy_breaks": "This holds specifically for 2×2 special unitary matrices where the adjugate equals the conjugate transpose; for SU(3) and higher, the first row no longer determines the matrix.",
+  "event_id": "fca1652a-cc95-4663-9b51-7e657145137e",
+  "session_id": "969",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

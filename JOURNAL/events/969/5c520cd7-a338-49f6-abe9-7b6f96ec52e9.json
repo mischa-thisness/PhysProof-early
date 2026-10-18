@@ -1,0 +1,17 @@
+{
+  "type": "counterexample",
+  "target": "exists_nonlinear_matching_zero_one",
+  "message": "Constructed the explicit indicator witness ω = Set.indicator {1} (fun _ => 1) on ℝ → ℝ satisfying ω 0 = 0 and ω(t • 1) = t * ω 1 at t = 0 and t = 1 while failing linearity at t = 2 (ω 2 = 0 ≠ 2 = 2 * ω 1), demonstrating why finite-family a.e. linearity on E → ℝ does not make every sample path in the algebraic product a linear functional.",
+  "timestamp": "2026-10-18T04:21:27.747276+00:00",
+  "git_hash": "0d82cd1eb",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Checking that a rule holds at two test points (0 and 1) doesn't stop a curve from jumping back to zero at 2; finite spot-checks only pin down finite sets of points at a time.",
+  "analogy_conf": 93,
+  "analogy_breaks": "Under the Gaussian line measure, each individual t has a measure-zero set of bad paths, whereas this witness is a deterministic counterexample in the ambient space ℝ → ℝ.",
+  "event_id": "5c520cd7-a338-49f6-abe9-7b6f96ec52e9",
+  "session_id": "969",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

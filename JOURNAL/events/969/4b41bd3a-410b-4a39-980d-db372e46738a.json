@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "map_linearCombination_sub_eq_dirac_zero",
+  "message": "Stacking the n×n identity matrix above the coefficient row c in an (n+1)×n matrix M turns cylindrical consistency into a pushforward identity whose image is annihilated by w_n - ∑ c_i w_i, proving that the linearity defect ω(∑ c_i f_i) - ∑ c_i ω(f_i) has law Measure.dirac 0 under any ExtendsAlg measure ν.",
+  "timestamp": "2026-10-18T04:15:47.438994+00:00",
+  "git_hash": "0d82cd1eb",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 3,
+  "analogy": "Like checking a ledger where the bottom row is supposed to be the sum of the rows above: projecting the joint distribution onto the discrepancy column collapses every valid entry to zero, so the discrepancy distribution is a single spike at zero.",
+  "analogy_conf": 90,
+  "analogy_breaks": "The matrix M depends on the specific finite tuple f and weights c; it does not simultaneously check infinitely many rows at once.",
+  "event_id": "4b41bd3a-410b-4a39-980d-db372e46738a",
+  "session_id": "969",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}
