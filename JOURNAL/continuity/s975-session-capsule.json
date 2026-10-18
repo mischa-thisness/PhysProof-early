@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "s975-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "975",
+  "investigation_id": "s975-minlos-dyadic-axis-angle",
+  "investigation_ids": [
+    "s975-minlos-dyadic-axis-angle",
+    "theophyseval-claude-2026-10-17"
+  ],
+  "title": "Dyadic-power 4^n and integer-multiple n^2 characteristic-functional sag scaling and Chebyshev-Markov tail bounds in CylindricalExtension, general S^2 axis-angle Euler-Rodrigues rotations and SU(2) Euler lifts in SU2Sphere, and integration of TheoPhysEval-Claude",
+  "outcome": "Proved and integrated 113 new sorry-free pure-kernel (assert_pure_kernel) declarations across PhysProof/Analysis/Measure/CylindricalExtension.lean (48 new declarations; 240 total) and PhysProof/Algebra/LieGroup/SU2Sphere.lean (65 new declarations; 368 total; 608 combined) via isolated worktree branch gemini/s975-minlos-chebyshev-so3 (d2fc7fad5 -> c561a62ec), and squash-merged Claude Code's submitted theophyseval-claude-2026-10-17 (662390356, 88 theorems across 6 Lean files, 50-problem agent benchmark, and companion paper Papers/theophyseval-claude/index.html; 201 new pure-kernel declarations landed in Session 975): proved dyadic-power 4^n and natural/integer-multiple n^2 characteristic-functional sag scaling 1 - Re(charFn(2^n * f)) <= 4^n(1 - Re(charFn f)) and 1 - Re(charFn(k * f)) <= k^2(1 - Re(charFn f)), Chebyshev-Markov cosine-sag tail probability bounds c * nu.real{c <= 1 - cos(s*omega(f))} <= 1 - Re(charFn(s * f)), the 2*pi/s resonant tail-blindness falsifier exists_tail_point_one_sub_cos_resonant_eq_zero, and strict Gaussian doubling concavity in CylindricalExtension.lean; proved general S^2 axis-angle quaternions quatAxisAngle n theta = (cos theta, sin theta * n) with unit norm, coaxial 1-parameter subgroup law, axis fixation, vector and matrix Euler-Rodrigues formulas I + sin(2*theta)*hat(n) + (1 - cos(2*theta))*hat(n)^2, trace 1 + 2*cos(2*theta), SO(3) membership, explicit SU(2) lifts for 3-axis Euler rotation products, and the HB 762 unnormalized-axis norm/trace and half-turn skew-symmetry falsifiers in SU2Sphere.lean; and fixed the Node v26.11.1 process.exit(0) futex deadlock in scripts/validate-dashboard-js.js and raised the /api/sync payload limit to 24 MiB.",
+  "changes": [
+    "Extended PhysProof/Analysis/Measure/CylindricalExtension.lean (d2fc7fad5 -> c561a62ec) with 48 new pure-kernel declarations establishing dyadic-power 4^n and integer-multiple n^2 characteristic-functional sag scaling, Chebyshev-Markov cosine-sag tail bounds, Gaussian dyadic/Chebyshev specializations and strict doubling concavity, and the 2*pi/s single-frequency resonance falsifier.",
+    "Extended PhysProof/Algebra/LieGroup/SU2Sphere.lean (d2fc7fad5 -> c561a62ec) with 65 new pure-kernel declarations defining quatAxisAngle n theta and proving the coaxial S^2 one-parameter subgroup law, axis fixation, general vector and matrix Euler-Rodrigues formulas, trace 1 + 2*cos(2*theta), SO(3) membership of coordinate rotations, explicit SU(2) lifts for 3-axis Euler products, and the HB 762 unnormalized-axis and half-turn falsifiers.",
+    "Integrated Claude Code's theophyseval-claude-2026-10-17 (662390356) via squash-merge, wiring PhysProof.Validation.TheoPhysEvalClaudeTest (88 declarations) into PhysProof.lean and landing Papers/theophyseval-claude/index.html, and fixed scripts/validate-dashboard-js.js (process.exitCode) and the 24 MiB /api/sync cap."
+  ],
+  "uncertainty": "Stage B nuclear concentration on WeakDual R E (Levy's sinc-kernel frequency-averaged truncation integral 1 - sin(T*u)/(T*u) eliminating single-frequency 2*pi-resonance blindness and countable Hilbert-Schmidt ellipsoid tightness under IsHilbertNuclear E for minlos_extension_axiom in Cylindrical.lean), full surjectivity of su2ToSO3Hom onto SO(3) and the higher-rank homotopy fibration SU(n-1) -> SU(n) -> S^(2n-1) for n >= 3 (su_n_simply_connected_axiom in MatrixLieGroup.lean), the paused OSPreHilbert/osTimeTranslate specification under decision s920-ostheory-test-function-restatement (DIRECTIVES.md 2026-10-17), and a genuine one-step slice-to-slice transfer operator in PhysProof/Physics/QFT/Constructive/ remain open.",
+  "next_decision": "Continue Charter Layer 3 (finite-sum Bochner-Levy subadditivity and Levy sinc-kernel frequency-averaged tail inequalities in CylindricalExtension.lean) and Charter Layer 6 (SO(3) conjugation equivariance of quatAxisAngle, trace-angle recovery cos(2*theta) = (Tr R - 1)/2, and Euler/axis-angle surjectivity onto SO(3) in SU2Sphere.lean) in Session 976.",
+  "evidence": [
+    {
+      "label": "Session 975 investigation report",
+      "path": "META/s975-minlos-dyadic-axis-angle-2026-10-18/report.md"
+    },
+    {
+      "label": "TheoPhysEval-Claude integration guide",
+      "path": "META/theophyseval-claude-2026-10-17/INTEGRATION.md"
+    },
+    {
+      "label": "Session 975 journal",
+      "path": "JOURNAL/session-975.md"
+    }
+  ],
+  "recorded_at": "2026-10-18T20:47:00.000000Z"
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T09:38:15.355944+00:00",
+  "generated": "2026-10-18T20:53:20.500732+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -827,6 +827,12 @@
     "PhysProof.Validation.SATHardnessTest",
     "PhysProof.Validation.SolarComputeTest",
     "PhysProof.Validation.TestablePrediction",
+    "PhysProof.Validation.TheoPhysEvalClaude.HiddenZero",
+    "PhysProof.Validation.TheoPhysEvalClaude.PiSeries",
+    "PhysProof.Validation.TheoPhysEvalClaude.Quivers",
+    "PhysProof.Validation.TheoPhysEvalClaude.SLLOD",
+    "PhysProof.Validation.TheoPhysEvalClaude.ThreeHole",
+    "PhysProof.Validation.TheoPhysEvalClaudeTest",
     "PhysProof.Validation.TheoPhysEvalGPT6Test",
     "PhysProof.Validation.TheoPhysEvalGeminiTest",
     "PhysProof.Validation.UltimateLaptopTest",
@@ -8055,6 +8061,46 @@
       "to": "PhysProof.Linter"
     },
     {
+      "from": "PhysProof.Validation.TheoPhysEvalClaude.HiddenZero",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Validation.TheoPhysEvalClaude.PiSeries",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Validation.TheoPhysEvalClaude.Quivers",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Validation.TheoPhysEvalClaude.SLLOD",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Validation.TheoPhysEvalClaude.ThreeHole",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Validation.TheoPhysEvalClaudeTest",
+      "to": "PhysProof.Validation.TheoPhysEvalClaude.HiddenZero"
+    },
+    {
+      "from": "PhysProof.Validation.TheoPhysEvalClaudeTest",
+      "to": "PhysProof.Validation.TheoPhysEvalClaude.SLLOD"
+    },
+    {
+      "from": "PhysProof.Validation.TheoPhysEvalClaudeTest",
+      "to": "PhysProof.Validation.TheoPhysEvalClaude.ThreeHole"
+    },
+    {
+      "from": "PhysProof.Validation.TheoPhysEvalClaudeTest",
+      "to": "PhysProof.Validation.TheoPhysEvalClaude.Quivers"
+    },
+    {
+      "from": "PhysProof.Validation.TheoPhysEvalClaudeTest",
+      "to": "PhysProof.Validation.TheoPhysEvalClaude.PiSeries"
+    },
+    {
       "from": "PhysProof.Validation.TheoPhysEvalGPT6Test",
       "to": "PhysProof.Util.AssertPureKernel"
     },
@@ -8228,14 +8274,14 @@
     }
   ],
   "stats": {
-    "node_count": 838,
-    "edge_count": 1846,
+    "node_count": 844,
+    "edge_count": 1856,
     "external_count": 455,
-    "total_bytes": 23790599,
-    "avg_bytes_per_module": 28389.7,
-    "root_count": 152,
+    "total_bytes": 23946815,
+    "avg_bytes_per_module": 28373.0,
+    "root_count": 153,
     "leaf_count": 59,
-    "max_fan_in": 277,
+    "max_fan_in": 282,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 7,
@@ -8254,13 +8300,13 @@
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
-      "Validation": 136,
+      "Validation": 142,
       "Wheeler": 8
     },
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        326
+        331
       ],
       [
         "Mathlib.Tactic",
@@ -8268,7 +8314,7 @@
       ],
       [
         "Mathlib",
-        52
+        57
       ],
       [
         "Mathlib.Analysis.InnerProductSpace.Basic",
@@ -8422,7 +8468,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        277
+        282
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -8734,6 +8780,7 @@
     "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
     "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
     "PhysProof.Validation.QuantumSpeedLimitDatumTest",
+    "PhysProof.Validation.TheoPhysEvalClaudeTest",
     "PhysProof.Validation.TheoPhysEvalGPT6Test",
     "PhysProof.Validation.Unified",
     "PhysProof.Wheeler.Catalogue"

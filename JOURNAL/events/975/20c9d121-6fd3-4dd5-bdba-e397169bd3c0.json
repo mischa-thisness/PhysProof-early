@@ -1,0 +1,16 @@
+{
+  "type": "counterexample",
+  "target": "CylindricalExtension.lean",
+  "message": "Falsified single-frequency cosine-sag tail control (HB 762 Layer 3 falsifier): at the resonant tail point u = 2π/s ≥ 2π/|s|, 1 - cos(s·u) = 0 (exists_tail_point_one_sub_cos_resonant_eq_zero), whereas 1 - cos(2·(π/3)) = 3/2 > 1 = 2(1 - cos(π/3)) (one_sub_cos_two_mul_gt_two_mul_at_pi_div_three) refutes linear factor-2 doubling || Like a stroboscope flashing once per revolution of a spinning wheel: a point spinning at an exact multiple of the flash rate looks completely motionless (zero sag), proving that a single frequency test is blind to resonant tail spikes and why Minlos requires integrating",
+  "timestamp": "2026-10-18T20:32:33.018510+00:00",
+  "git_hash": "d2fc7fad5",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like a stroboscope flashing once per revolution of a spinning wheel: a point spinning at an exact multiple of the flash rate looks completely motionless (zero sag), proving that a single frequency test is blind to resonant tail spikes and why Minlos requires integrating over a continuous window of frequencies (plg 87/100) — in plain language: Like a stroboscope flashing once per revolution of a spinning wheel: a point spinning at an exact multiple of the flash rate looks completely motionless (zero sag), proving that a single frequency test is blind to resonant tail spikes and why Minlos requires integrating over a continuous window of frequencies [confidence: 98]",
+  "event_id": "20c9d121-6fd3-4dd5-bdba-e397169bd3c0",
+  "session_id": "975",
+  "investigation_id": "s975-minlos-dyadic-axis-angle",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

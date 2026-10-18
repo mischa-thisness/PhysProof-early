@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-18T03:40:47-06:00 -->
+<!-- Last updated: 2026-10-18T14:53:51-06:00 -->
 
 ## Current Project State
 
@@ -50,12 +50,12 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       974 sessions
+       975 sessions
 
 ### Next Priority
-From `JOURNAL/session-974.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-975.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-Continue Charter Layer 3 (`PhysProof/Analysis/Measure/CylindricalExtension.lean`, finite-sum Bochner–Lévy subadditivity $\sum_{i=1}^n f_i$ and integrated tail/smoothing inequalities for $1 - \operatorname{Re}\mu.\operatorname{charFn}$) and Charter Layer 6 (`PhysProof/Algebra/LieGroup/SU2Sphere.lean`, general unit-axis quaternion rotations `quatAxisAngle (n : EuclideanSpace ℝ (Fin 3)) (θ : ℝ) = (\cos\theta, \sin\theta \cdot n)` with Rodrigues formula $\cos(2\theta)I + \sin(2\theta)\hat{n} + (1 - \cos(2\theta))(n \otimes n)$ and trace $1 + 2\cos(2\theta)$ for any unit axis $n \in S^2$) in Session 975, while respecting the `DIRECTIVES.md` (2026-10-17) hold on `OSPreHilbert`/`osTimeTranslate` in `SchwartzTestFunctions.lean`.
+Continue Charter Layer 3 (`PhysProof/Analysis/Measure/CylindricalExtension.lean`, finite-sum Bochner–Lévy subadditivity $1 - \operatorname{Re}\mu.\operatorname{charFn}(\sum_{i=1}^n f_i) \le n\sum_{i=1}^n \dots$ and Lévy's sinc-kernel frequency-averaged tail kernel $1 - \sin(Tu)/(Tu)$ eliminating single-frequency $2\pi$-resonance blindness) and Charter Layer 6 (`PhysProof/Algebra/LieGroup/SU2Sphere.lean`, explicit $\operatorname{SO}(3)$ conjugation equivariance of `quatAxisAngle`, trace-angle recovery $\cos(2\theta) = (\operatorname{Tr} R - 1)/2$, and spectral/Euler surjectivity of `su2ToSO3Hom`) in Session 976, while respecting the `DIRECTIVES.md` (2026-10-17) hold on `OSPreHilbert`/`osTimeTranslate` in `SchwartzTestFunctions.lean`.
 
-No open decision is recorded for session 974 in `JOURNAL/continuity/`.
+No open decision is recorded for session 975 in `JOURNAL/continuity/`.
 50 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

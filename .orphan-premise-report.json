@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T08:52:07.331990+00:00",
+  "generated": "2026-10-18T09:42:31.524953+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4287,7 +4287,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 296,
-    "total_occurrences": 11684,
+    "total_occurrences": 11759,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -4312,7 +4312,7 @@
       ],
       [
         "E",
-        374
+        408
       ],
       [
         "Fintype",
@@ -4335,16 +4335,16 @@
         275
       ],
       [
+        "EuclideanSpace",
+        241
+      ],
+      [
         "CompleteSpace",
         230
       ],
       [
         "TopologicalSpace",
         228
-      ],
-      [
-        "EuclideanSpace",
-        227
       ],
       [
         "h",
@@ -4359,12 +4359,12 @@
         193
       ],
       [
-        "NeZero",
-        185
+        "Measure",
+        189
       ],
       [
-        "Measure",
-        170
+        "NeZero",
+        185
       ],
       [
         "Continuous",
@@ -4395,12 +4395,12 @@
         105
       ],
       [
-        "HasDerivWithinAt",
-        95
+        "Integrable",
+        100
       ],
       [
-        "Integrable",
-        93
+        "HasDerivWithinAt",
+        95
       ],
       [
         "IsFiniteMeasure",
@@ -4598,12 +4598,12 @@
   },
   "stats": {
     "files_scanned": 838,
-    "declarations_parsed": 23559,
+    "declarations_parsed": 23672,
     "prop_valued_defs": 128,
     "prop_def_unfoldings": 146,
-    "definition_sites": 5417,
+    "definition_sites": 5425,
     "producer_symbols": 1733,
-    "theorems_with_premises": 9492,
+    "theorems_with_premises": 9539,
     "suppressed_declarations": 0,
     "data_alias_premises_skipped": 4498,
     "placeholder_only_symbols": 51,

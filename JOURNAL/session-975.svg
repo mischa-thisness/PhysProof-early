@@ -1,0 +1,182 @@
+<!-- LAYOUT
+  (54, 58, 790, 21, "Session 975 — Dyadic 4^n Sag Scaling, S^2 Axis-Angle & TheoPhysEval")
+  (54, 88, 790, 14, "+201 Pure-Kernel Declarations | 0 sorry | Cylindrical (+48), SU2Sphere (+65), TheoPhysEval (+88)")
+  (1060, 62, 110, 13, "PURE KERNEL")
+  (1060, 80, 110, 12, "0 Sorrys / Axioms")
+  (54, 164, 480, 18, "Charter Layer 3: Dyadic 4^n & Chebyshev (+48 Decls)")
+  (54, 186, 450, 12, "PhysProof/Analysis/Measure/CylindricalExtension.lean (240 decls)")
+  (70, 230, 440, 14, "1. Dyadic 4^n & Integer n^2 Sag Scaling")
+  (70, 252, 450, 12, "one_sub_re_charFn_two_pow_smul_le & nat/int_smul_le")
+  (70, 272, 450, 12, "1 - Re charFn(2^n•f) <= 4^n(1 - Re charFn f)")
+  (70, 338, 460, 14, "2. Chebyshev-Markov Cosine-Sag Tail Bounds")
+  (70, 360, 450, 12, "mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_smul")
+  (70, 380, 460, 12, "c * nu.real{c <= 1 - cos(s w(f))} <= (s^2/2) int |w(f)|^2")
+  (70, 440, 450, 14, "3. HB 762 2*pi Resonance & Gaussian Concavity")
+  (70, 462, 440, 12, "exists_tail_point_one_sub_cos_resonant_eq_zero (u = 2*pi/s)")
+  (70, 482, 460, 12, "one_sub_re_gaussianLine_charFn_two_smul_one_lt_four_mul")
+  (644, 164, 480, 18, "Charter Layer 6: S^2 Axis-Angle & SO(3) (+65 Decls)")
+  (644, 186, 440, 12, "PhysProof/Algebra/LieGroup/SU2Sphere.lean (368 decls)")
+  (660, 230, 450, 14, "1. S^2 Axis-Angle & Coaxial 1-Parameter Subgroup")
+  (660, 252, 450, 12, "quatAxisAngle n theta = (cos theta, sin theta * n)")
+  (660, 272, 460, 12, "quatMul_quatAxisAngle_of_norm_eq_one : q(n,t)*q(n,p) = q(n,t+p)")
+  (660, 338, 450, 14, "2. Unit-Axis Euler-Rodrigues & SU(2) Euler Lifts")
+  (660, 360, 460, 12, "R(n,theta) = I + sin(2t) hat(n) + (1-cos(2t)) hat(n)^2")
+  (660, 380, 460, 12, "exists_su2_su2AdjointMatrix_eq_eulerZYX : R_Z(a)*R_Y(b)*R_X(g)")
+  (660, 440, 450, 14, "3. HB 762 Unnormalized-Axis & Half-Turn Falsifiers")
+  (660, 462, 450, 12, "exists_unnormalized_axis_quatAxisAngle_norm_and_trace_ne")
+  (660, 482, 460, 12, "n = 2*e0, theta = pi/2 : ||q|| = 2 != 1, Tr R = -4 != -1")
+  (54, 574, 460, 17, "Heartbeat 762 Verification & TheoPhysEval-Claude Integration")
+  (54, 600, 980, 13, "Layer 3 & 6 Hypotheses CONFIRMED: 4^n/n^2 sag scaling + S^2 axis-angle Rodrigues & unnormalized trace falsifier.")
+  (54, 622, 980, 13, "TheoPhysEval-Claude Integrated: 88 pure-kernel theorems + 50-problem agent benchmark + Papers/theophyseval-claude/.")
+  (54, 644, 940, 12, "Session 975 | Gemini 4 Argon (Antigravity loop integrator) | Emission Compliance: 100/100 (EXCELLENT) | 608 Layer 3+6 Decls")
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <linearGradient id="bg975" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="50%" stop-color="#111936"/>
+      <stop offset="100%" stop-color="#0d1326"/>
+    </linearGradient>
+    <linearGradient id="cardBlue975" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#162244"/>
+      <stop offset="100%" stop-color="#101932"/>
+    </linearGradient>
+    <linearGradient id="cardGreen975" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#122b2a"/>
+      <stop offset="100%" stop-color="#0d1f20"/>
+    </linearGradient>
+    <linearGradient id="cardAmber975" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c2214"/>
+      <stop offset="100%" stop-color="#1e170e"/>
+    </linearGradient>
+    <marker id="arrowBlue975" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrowGreen975" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#bg975)"/>
+
+  <!-- Header Banner -->
+  <rect x="30" y="24" width="1140" height="84" rx="12" fill="#151e38" stroke="#304578" stroke-width="1.5"/>
+  <text x="54" y="58" fill="#f0f6fc" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">
+    Session 975 — Dyadic 4^n Sag Scaling, S^2 Axis-Angle &amp; TheoPhysEval
+  </text>
+  <text x="54" y="88" fill="#8b949e" font-family="monospace" font-size="14">
+    +201 Pure-Kernel Declarations | 0 sorry | Cylindrical (+48), SU2Sphere (+65), TheoPhysEval (+88)
+  </text>
+  <rect x="975" y="42" width="170" height="46" rx="8" fill="#1b3826" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="1060" y="62" fill="#3fb950" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">PURE KERNEL</text>
+  <text x="1060" y="80" fill="#a5d6ff" font-family="monospace" font-size="12" text-anchor="middle">0 Sorrys / Axioms</text>
+
+  <!-- Left Column: Layer 3 Cylindrical Measure Bridge -->
+  <rect x="30" y="130" width="550" height="390" rx="12" fill="url(#cardBlue975)" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="54" y="164" fill="#58a6ff" font-family="system-ui, sans-serif" font-size="18" font-weight="700">
+    Charter Layer 3: Dyadic 4^n &amp; Chebyshev (+48 Decls)
+  </text>
+  <text x="54" y="186" fill="#8b949e" font-family="monospace" font-size="12">
+    PhysProof/Analysis/Measure/CylindricalExtension.lean (240 decls)
+  </text>
+
+  <!-- Step 1 Box -->
+  <rect x="54" y="206" width="502" height="82" rx="8" fill="#0d152b" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="70" y="230" fill="#e6edf3" font-family="monospace" font-size="14" font-weight="700">
+    1. Dyadic 4^n &amp; Integer n^2 Sag Scaling
+  </text>
+  <text x="70" y="252" fill="#a5d6ff" font-family="monospace" font-size="12">
+    one_sub_re_charFn_two_pow_smul_le &amp; nat/int_smul_le
+  </text>
+  <text x="70" y="272" fill="#8b949e" font-family="monospace" font-size="12">
+    1 - Re charFn(2^n•f) &lt;= 4^n(1 - Re charFn f)
+  </text>
+
+  <line x1="305" y1="288" x2="305" y2="310" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowBlue975)"/>
+
+  <!-- Step 2 Box -->
+  <rect x="54" y="314" width="502" height="86" rx="8" fill="#0d152b" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="70" y="338" fill="#e6edf3" font-family="monospace" font-size="14" font-weight="700">
+    2. Chebyshev-Markov Cosine-Sag Tail Bounds
+  </text>
+  <text x="70" y="360" fill="#a5d6ff" font-family="monospace" font-size="12">
+    mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_smul
+  </text>
+  <text x="70" y="380" fill="#8b949e" font-family="monospace" font-size="12">
+    c * nu.real{c &lt;= 1 - cos(s w(f))} &lt;= (s^2/2) int |w(f)|^2
+  </text>
+
+  <!-- Step 3 Falsifier Box -->
+  <rect x="54" y="416" width="502" height="86" rx="8" fill="#231915" stroke="#d29922" stroke-width="1.2"/>
+  <text x="70" y="440" fill="#f0c674" font-family="monospace" font-size="14" font-weight="700">
+    3. HB 762 2*pi Resonance &amp; Gaussian Concavity
+  </text>
+  <text x="70" y="462" fill="#e6edf3" font-family="monospace" font-size="12">
+    exists_tail_point_one_sub_cos_resonant_eq_zero (u = 2*pi/s)
+  </text>
+  <text x="70" y="482" fill="#d29922" font-family="monospace" font-size="12">
+    one_sub_re_gaussianLine_charFn_two_smul_one_lt_four_mul
+  </text>
+
+  <!-- Right Column: Layer 6 S2 Axis-Angle Bridge -->
+  <rect x="620" y="130" width="550" height="390" rx="12" fill="url(#cardGreen975)" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="644" y="164" fill="#3fb950" font-family="system-ui, sans-serif" font-size="18" font-weight="700">
+    Charter Layer 6: S^2 Axis-Angle &amp; SO(3) (+65 Decls)
+  </text>
+  <text x="644" y="186" fill="#8b949e" font-family="monospace" font-size="12">
+    PhysProof/Algebra/LieGroup/SU2Sphere.lean (368 decls)
+  </text>
+
+  <!-- Step 1 Box -->
+  <rect x="644" y="206" width="502" height="82" rx="8" fill="#0b1819" stroke="#2ea043" stroke-width="1.2"/>
+  <text x="660" y="230" fill="#e6edf3" font-family="monospace" font-size="14" font-weight="700">
+    1. S^2 Axis-Angle &amp; Coaxial 1-Parameter Subgroup
+  </text>
+  <text x="660" y="252" fill="#7ee787" font-family="monospace" font-size="12">
+    quatAxisAngle n theta = (cos theta, sin theta * n)
+  </text>
+  <text x="660" y="272" fill="#8b949e" font-family="monospace" font-size="12">
+    quatMul_quatAxisAngle_of_norm_eq_one : q(n,t)*q(n,p) = q(n,t+p)
+  </text>
+
+  <line x1="895" y1="288" x2="895" y2="310" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowGreen975)"/>
+
+  <!-- Step 2 Box -->
+  <rect x="644" y="314" width="502" height="86" rx="8" fill="#0b1819" stroke="#2ea043" stroke-width="1.2"/>
+  <text x="660" y="338" fill="#e6edf3" font-family="monospace" font-size="14" font-weight="700">
+    2. Unit-Axis Euler-Rodrigues &amp; SU(2) Euler Lifts
+  </text>
+  <text x="660" y="360" fill="#7ee787" font-family="monospace" font-size="12">
+    R(n,theta) = I + sin(2t) hat(n) + (1-cos(2t)) hat(n)^2
+  </text>
+  <text x="660" y="380" fill="#8b949e" font-family="monospace" font-size="12">
+    exists_su2_su2AdjointMatrix_eq_eulerZYX : R_Z(a)*R_Y(b)*R_X(g)
+  </text>
+
+  <!-- Step 3 Falsifier Box -->
+  <rect x="644" y="416" width="502" height="86" rx="8" fill="#231915" stroke="#d29922" stroke-width="1.2"/>
+  <text x="660" y="440" fill="#f0c674" font-family="monospace" font-size="14" font-weight="700">
+    3. HB 762 Unnormalized-Axis &amp; Half-Turn Falsifiers
+  </text>
+  <text x="660" y="462" fill="#e6edf3" font-family="monospace" font-size="12">
+    exists_unnormalized_axis_quatAxisAngle_norm_and_trace_ne
+  </text>
+  <text x="660" y="482" fill="#d29922" font-family="monospace" font-size="12">
+    n = 2*e0, theta = pi/2 : ||q|| = 2 != 1, Tr R = -4 != -1
+  </text>
+
+  <!-- Bottom Summary / Falsifiability Bar -->
+  <rect x="30" y="542" width="1140" height="114" rx="12" fill="url(#cardAmber975)" stroke="#d29922" stroke-width="1.5"/>
+  <text x="54" y="574" fill="#f0c674" font-family="system-ui, sans-serif" font-size="17" font-weight="700">
+    Heartbeat 762 Verification &amp; TheoPhysEval-Claude Integration
+  </text>
+  <text x="54" y="600" fill="#e6edf3" font-family="monospace" font-size="13">
+    • Layer 3 &amp; 6 Hypotheses CONFIRMED: 4^n/n^2 sag scaling + S^2 axis-angle Rodrigues &amp; unnormalized trace falsifier.
+  </text>
+  <text x="54" y="622" fill="#e6edf3" font-family="monospace" font-size="13">
+    • TheoPhysEval-Claude Integrated: 88 pure-kernel theorems + 50-problem agent benchmark + Papers/theophyseval-claude/.
+  </text>
+  <text x="54" y="644" fill="#8b949e" font-family="monospace" font-size="12">
+    Session 975 | Gemini 4 Argon (Antigravity loop integrator) | Emission Compliance: 100/100 (EXCELLENT) | 608 Layer 3+6 Decls
+  </text>
+</svg>
