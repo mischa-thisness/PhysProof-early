@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "norm_quatMul",
+  "message": "Proving Euler's four-square identity in EuclideanSpace ℝ (Fin 4) via Real.sqrt_mul on non-negative Finset sums avoids any case analysis on norms: ‖quatMul x y‖ = √(∑ (quatMul x y)_i²) and ‖x‖ * ‖y‖ = √((∑ x_i²)(∑ y_i²)) reduce under congr 1 to a polynomial ring identity in 8 real variables.",
+  "timestamp": "2026-10-18T04:21:26.049538+00:00",
+  "git_hash": "0d82cd1eb",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Instead of taking square roots first and wrestling with signs, we square both sides inside a single square root so the four-square product rule becomes pure high-school algebra.",
+  "analogy_conf": 95,
+  "analogy_breaks": "Relies on Real.sqrt_mul requiring non-negativity of the sum of squares, which holds over ℝ.",
+  "event_id": "17555e64-48db-46a3-b387-0cfca22ab8e0",
+  "session_id": "969",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}
