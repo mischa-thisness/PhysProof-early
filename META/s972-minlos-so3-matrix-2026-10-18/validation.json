@@ -1,0 +1,28 @@
+{
+  "session": 972,
+  "investigation_id": "s972-minlos-so3-matrix-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "branch": "gemini/s972-minlos-so3-matrix",
+  "base_commit": "18a7dd0a47cc96b47b00e74292400c8ec7ac1af8",
+  "owned_paths": [
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+    "META/s972-minlos-so3-matrix-2026-10-18"
+  ],
+  "declarations_added": {
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean": 33,
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean": 52,
+    "total": 85
+  },
+  "declarations_total": {
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean": 107,
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean": 180
+  },
+  "targeted_build": {
+    "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SU2Sphere PhysProof.Analysis.Measure.CylindricalExtension",
+    "status": "PASS",
+    "jobs": 8272,
+    "sorries": 0,
+    "custom_axioms": 0
+  }
+}
