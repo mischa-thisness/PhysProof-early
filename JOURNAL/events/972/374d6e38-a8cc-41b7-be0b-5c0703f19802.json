@@ -1,0 +1,17 @@
+{
+  "type": "counterexample",
+  "target": "quatAdjointR3_not_additive_left",
+  "message": "Proved the HB 759 negative controls quatAdjointR3_not_additive_left (quatAdjointR3 (quatOne + quatOne) e0 ≠ quatAdjointR3 quatOne e0 + quatAdjointR3 quatOne e0, since 2^2 = 4 ≠ 2) and det_quatAdjointMatrix_two_quatOne_ne_one (det(quatAdjointMatrix (2 • quatOne)) = 64 ≠ 1) in SU2Sphere.lean.",
+  "timestamp": "2026-10-18T07:33:36.360884+00:00",
+  "git_hash": "18a7dd0a4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Doubling a quaternion's length quadruples the 3D rotation matrix and multiplies 3D volume by 4³ = 64, proving that the adjoint map x ↦ R(x) is quadratic rather than additive in the quaternion argument and requires unit norm ‖x‖ = 1 to have unit determinant.",
+  "analogy_conf": 94,
+  "analogy_breaks": "The falsifier evaluates at the scalar quaternion 2 • quatOne where the rotation angle is 0; for general non-zero quaternions x, R(x) is a composition of a proper rotation by x/‖x‖ and a uniform homothety of scale ‖x‖².",
+  "event_id": "374d6e38-a8cc-41b7-be0b-5c0703f19802",
+  "session_id": "972",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

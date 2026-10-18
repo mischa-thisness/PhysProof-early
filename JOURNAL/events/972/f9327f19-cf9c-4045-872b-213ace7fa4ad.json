@@ -1,0 +1,18 @@
+{
+  "type": "proof",
+  "target": "gaussianLine_charFn",
+  "message": "Proved explicit 1D standard Gaussian characteristic functional gaussianLine.charFn t = Complex.exp (-(t^2)/2) via ProbabilityTheory.charFun_gaussianReal",
+  "timestamp": "2026-10-18T07:38:49.294084+00:00",
+  "git_hash": "18a7dd0a4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The Fourier transform of a unit-variance Gaussian bell curve on R is another Gaussian bell curve exp(-t^2/2) with zero imaginary part",
+  "analogy_conf": 5,
+  "analogy_breaks": "Applies to the centered unit-variance Gaussian measure on R; non-centered or general covariance measures acquire phase and quadratic form factors",
+  "event_id": "f9327f19-cf9c-4045-872b-213ace7fa4ad",
+  "session_id": "972",
+  "investigation_id": "s972-minlos-so3-matrix-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

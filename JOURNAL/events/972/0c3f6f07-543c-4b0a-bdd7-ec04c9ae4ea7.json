@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "gaussianLine_charFn",
+  "message": "Proved gaussianLine_charFn (gaussianLine.charFn t = exp(-t^2/2)), continuous_gaussianLine_charFn, re_gaussianLine_charFn_pos, im_gaussianLine_charFn, and gaussianLine_charFn_ne_diracZero_charFn in CylindricalExtension.lean, establishing without minlos_extension_axiom that the non-Dirac Gaussian control satisfies the continuity hypothesis of Minlos's theorem.",
+  "timestamp": "2026-10-18T07:23:54.655143+00:00",
+  "git_hash": "18a7dd0a4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Computing the exact frequency response exp(-t^2/2) of the Gaussian tuning line directly from its 1D marginal distribution confirms a smooth bell-shaped spectrum that is strictly below 1 at every non-zero frequency, distinguishing it from the flat constant-1 spectrum of a silent Dirac point mass.",
+  "analogy_conf": 91,
+  "analogy_breaks": "A physical acoustic spectrum is a Fourier transform of a deterministic L¹ waveform, whereas gaussianLine.charFn is the characteristic functional of a cylindrical probability family on ℝ evaluated via Measure.map and ProbabilityTheory.charFun_gaussianReal.",
+  "event_id": "0c3f6f07-543c-4b0a-bdd7-ec04c9ae4ea7",
+  "session_id": "972",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

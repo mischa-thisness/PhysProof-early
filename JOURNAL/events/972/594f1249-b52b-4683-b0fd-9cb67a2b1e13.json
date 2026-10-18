@@ -1,0 +1,17 @@
+{
+  "type": "counterexample",
+  "target": "norm_cexp_I_mul_ofReal_sub_one_lt_abs_at_pi",
+  "message": "Proved the HB 759 controls norm_cexp_I_mul_ofReal_sub_one_pi (‖exp(i π) - 1‖ = 2), norm_cexp_I_mul_ofReal_sub_one_two_pi (‖exp(i 2π) - 1‖ = 0), and norm_cexp_I_mul_ofReal_sub_one_lt_abs_at_pi (‖exp(i π) - 1‖ = 2 < |π|) via Real.sin_lt Real.pi_div_two_pos, confirming that the truncated envelope min 2 |t| is strictly sharper than |t| outside [-2, 2] and attains its diameter ceiling 2 at t = π.",
+  "timestamp": "2026-10-18T07:24:10.696787+00:00",
+  "git_hash": "18a7dd0a4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Walking π radians halfway around a unit circular track puts a runner at straight-line distance 2 from the start (strictly less than the curved path length π ≈ 3.14), and walking a full 2π lap returns the runner to distance 0, showing why the unclipped linear bound |t| overestimates chord distance on large excursions.",
+  "analogy_conf": 93,
+  "analogy_breaks": "The geometric chord ‖exp(i t) - 1‖ = 2|sin(t/2)| is periodic with period 2π, whereas the truncated upper envelope min 2 |t| remains flat at 2 for all |t| ≥ 2 rather than oscillating back to 0 at multiples of 2π.",
+  "event_id": "594f1249-b52b-4683-b0fd-9cb67a2b1e13",
+  "session_id": "972",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "proved",
+  "target": "inner_quatAdjointR3",
+  "message": "Proved polarized Euclidean inner-product scaling inner (quatAdjointR3 x u) (quatAdjointR3 x v) = ||x||^4 * inner u v by polarizing norm_quatAdjointR3 with norm_add_sq_real",
+  "timestamp": "2026-10-18T07:40:44.180455+00:00",
+  "git_hash": "18a7dd0a4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A linear map that scales every vector's length by ||x||^2 must scale every dot product by ||x||^4 because dot products are uniquely recovered from lengths of sums",
+  "analogy_conf": 5,
+  "analogy_breaks": "Requires additivity of quatAdjointR3 in its vector argument v; quatAdjointR3 is quadratic rather than additive in the quaternion argument x",
+  "event_id": "31d881c2-89cc-4d37-a823-9eb5e1493f92",
+  "session_id": "972",
+  "investigation_id": "s972-minlos-so3-matrix-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

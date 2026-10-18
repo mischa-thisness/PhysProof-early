@@ -1,0 +1,18 @@
+{
+  "type": "proof",
+  "target": "det_quatAdjointMatrix",
+  "message": "Proved det(quatAdjointMatrix x) = ||x||^6 and det_su2AdjointMatrix A = 1, plus HB 759 control det(quatAdjointMatrix (2 • quatOne)) = 64 != 1",
+  "timestamp": "2026-10-18T07:38:52.759063+00:00",
+  "git_hash": "18a7dd0a4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A 3x3 linear transformation that scales all 3D lengths by ||x||^2 and preserves orientation multiplies 3D volumes by (||x||^2)^3 = ||x||^6",
+  "analogy_conf": 5,
+  "analogy_breaks": "Homogeneity degree 6 in x means scaling x by 2 multiplies the determinant by 64, falsifying unit determinant off S^3",
+  "event_id": "1a18ed78-d417-402a-8220-2aa1dec69707",
+  "session_id": "972",
+  "investigation_id": "s972-minlos-so3-matrix-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

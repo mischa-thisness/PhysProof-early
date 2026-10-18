@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "su2AdjointMatrix_eq_one_iff",
+  "message": "Proved quatAdjointMatrix_eq_one_iff (quatAdjointMatrix x = 1 ↔ x = quatOne ∨ x = -quatOne on all of ℝ⁴), su2AdjointMatrix_eq_one_iff (su2AdjointMatrix A = 1 ↔ A = 1 ∨ A = negOne), and su2AdjointS2_eq_id_iff ((∀ p : S2, su2AdjointS2 A p = p) ↔ A = 1 ∨ A = negOne) in SU2Sphere.lean, characterizing the exact Z_2 double-cover kernel of SU(2) → SO(3).",
+  "timestamp": "2026-10-18T07:31:03.629526+00:00",
+  "git_hash": "18a7dd0a4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Inspecting the 3x3 rotation matrix shows that the only quaternions that leave all three coordinate axes unmoved are the two opposite poles +1 and -1, proving that SU(2) wraps around the 3D rotation group SO(3) with an exact two-to-one kernel {I, -I}.",
+  "analogy_conf": 94,
+  "analogy_breaks": "The theorem characterizes the kernel ker(Ad) = {1, -1} of the homomorphism SU(2) → SO(3), whereas surjectivity onto all of SO(3) is a separate Euler-angle / axis-angle parameterization step.",
+  "event_id": "b854e3b2-49a8-46cf-8b4a-58784fc1d168",
+  "session_id": "972",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-18T00:45:30-06:00 -->
+<!-- Last updated: 2026-10-18T01:52:24-06:00 -->
 
 ## Current Project State
 
@@ -50,12 +50,12 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       971 sessions
+       972 sessions
 
 ### Next Priority
-From `JOURNAL/session-971.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-972.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-Continue Charter Layer 3 (`PhysProof/Analysis/Measure/CylindricalExtension.lean`, Lipschitz continuity of `charFn` in the $L^2(\nu)$ / second-moment seminorm and explicit Gaussian characteristic functional evaluation $\exp(-t^2/2)$ on `gaussianLine`) and Charter Layer 6 (`PhysProof/Algebra/LieGroup/SU2Sphere.lean`, orthogonal inner-product preservation `⟪quatAdjointR3 x u, quatAdjointR3 x v⟫ = ‖x‖^4 ⟪u, v⟫`, cross-product preservation, and explicit $3 \times 3$ orthogonal matrix representation landing in `SO(3)`) in Session 972, while respecting the `DIRECTIVES.md` (2026-10-17) hold on `OSPreHilbert`/`osTimeTranslate` in `SchwartzTestFunctions.lean`.
+Continue Charter Layer 3 (`PhysProof/Analysis/Measure/CylindricalExtension.lean`, second-moment / $L^2(\nu)$ variance and real-part increment bounds $1 - \operatorname{Re}\mu.\operatorname{charFn}(f) \le \frac{1}{2}\int |\omega(f)|^2\,d\nu$ for Sazonov/Minlos tightness and general centered/scaled Gaussian characteristic functionals) and Charter Layer 6 (`PhysProof/Algebra/LieGroup/SU2Sphere.lean`, 3D cross-product / Lie algebra $\mathfrak{so}(3)$ equivariance $\operatorname{quatAdjointR3} x (u \times v) = \|x\|^2 (\operatorname{quatAdjointR3} x u \times \operatorname{quatAdjointR3} x v)$, bundled $\operatorname{SO}(3)$ subgroup membership `Matrix.specialOrthogonalGroup (Fin 3) ℝ`, and Euler-axis rotation angle formulas) in Session 973, while respecting the `DIRECTIVES.md` (2026-10-17) hold on `OSPreHilbert`/`osTimeTranslate` in `SchwartzTestFunctions.lean`.
 
-No open decision is recorded for session 971 in `JOURNAL/continuity/`.
+No open decision is recorded for session 972 in `JOURNAL/continuity/`.
 50 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.
