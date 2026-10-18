@@ -1,0 +1,18 @@
+{
+  "type": "calibration",
+  "target": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+  "message": "Session 971 calibration: HB 758 predicted (1) charFn_zero_of_extendsAlg, charFn_neg_of_extendsAlg, norm_charFn_le_one_of_extendsAlg, and not_continuous_ratProjectionCharFn in CylindricalExtension.lean, and (2) quatConj_quatMul, pureImagQuat, quatAdjointR3, hopfR4_quatMul, su2AdjointS2, hopfSU2_mul, and norm_quatAdjointR3 scaling falsifier in SU2Sphere.lean.",
+  "timestamp": "2026-10-18T06:06:54.739239+00:00",
+  "git_hash": "119137229",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 3,
+  "analogy": "We calibrate Session 971 against Heartbeat 758's predictions: proving the characteristic-functional symmetry, uniform norm bound, and discontinuous rational-projection witness in CylindricalExtension.lean alongside the quaternion adjoint SO(3) action and Hopf equivariance in SU2Sphere.lean.",
+  "analogy_conf": 97,
+  "analogy_breaks": "The characteristic functional continuity counterexample must use Complex.exp(i * ratProjection(t)), where dense fibers t = q and t = q + sqrt(2) separate exp(i) != 1.",
+  "event_id": "b6166331-a984-4048-8ad2-6b4d0a96469e",
+  "session_id": "971",
+  "investigation_id": "s971-minlos-so3-bridge-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

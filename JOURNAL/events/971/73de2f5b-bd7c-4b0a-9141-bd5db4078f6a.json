@@ -1,0 +1,18 @@
+{
+  "type": "proved",
+  "target": "CylindricalMeasure.re_sum_charFn_sub_nonneg",
+  "message": "Proved sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg, re_sum_charFn_sub_nonneg, and im_sum_charFn_sub_eq_zero via integral_complex_ofReal.",
+  "timestamp": "2026-10-18T06:21:18.111202+00:00",
+  "git_hash": "119137229",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 3,
+  "analogy": "We prove that the Bochner-Minlos quadratic form of any cylindrical characteristic functional equals the L^2 expectation of a squared norm, has non-negative real part, and has zero imaginary part.",
+  "analogy_conf": 98,
+  "analogy_breaks": "Extracting the real and imaginary parts of the Bochner integral uses integral_complex_ofReal from MeasureTheory.Integral.Bochner.ContinuousLinearMap.",
+  "event_id": "73de2f5b-bd7c-4b0a-9141-bd5db4078f6a",
+  "session_id": "971",
+  "investigation_id": "s971-minlos-so3-bridge-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "step",
+  "target": "CylindricalMeasure.measurable_cexp_eval",
+  "message": "Proved measurable_cexp_eval, aestronglyMeasurable_cexp_eval, norm_cexp_eval, integrable_cexp_eval, and charFn_eq_of_ae_eval_eq on E -> R without requiring OpensMeasurableSpace (E -> R).",
+  "timestamp": "2026-10-18T06:20:45.015543+00:00",
+  "git_hash": "119137229",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 3,
+  "analogy": "We prove that evaluating a random functional in the complex exponential exp(i * omega(f)) is measurable, unit-norm, and Bochner-integrable on the uncountable product space E -> R.",
+  "analogy_conf": 97,
+  "analogy_breaks": "Measurability uses measurable_pi_apply f directly because an uncountable product E -> R does not satisfy OpensMeasurableSpace.",
+  "event_id": "fc0c6717-a1f6-4a33-93f0-e32494453086",
+  "session_id": "971",
+  "investigation_id": "s971-minlos-so3-bridge-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

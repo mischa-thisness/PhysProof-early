@@ -1,0 +1,18 @@
+{
+  "type": "counterexample",
+  "target": "CylindricalMeasure.not_continuous_ratProjectionCharFn",
+  "message": "Confirmed HB 758 falsifier: defined ratProjectionCharFn(t) = exp(i * ratProjection(t)) and proved not_continuous_ratProjectionCharFn via two-stage Rat.denseRange_cast.equalizer on Q + sqrt(2) and Q against exp(i * pi) = -1.",
+  "timestamp": "2026-10-18T06:21:19.014022+00:00",
+  "git_hash": "119137229",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 4,
+  "analogy": "We confirm Heartbeat 758's falsifier by showing that the exponential evaluation of the Q-homogeneous projection ratProjection is discontinuous on R.",
+  "analogy_conf": 99,
+  "analogy_breaks": "Since ratProjection vanishes on the dense irrational translate Q + sqrt(2), continuity would force the characteristic function to be identically 1, contradicting Euler's identity exp(i*pi) = -1.",
+  "event_id": "4cef13aa-07d3-4732-b360-7c0738658958",
+  "session_id": "971",
+  "investigation_id": "s971-minlos-so3-bridge-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}
