@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T02:49:29.031960",
+  "generated": "2026-10-18T03:36:18.451720",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40946,6 +40946,50 @@
         "cross3 (quatAdjointR3 x u) (quatAdjointR3 x v) = (\u2016x\u2016 ^ 2) \u2022 quatAdjointR3 x (cross3 u v)",
         "ring"
       ]
+    },
+    {
+      "description": "Proving the exact trigonometric cosine-sag parallelogram identity `one_sub_cos_add_add_one_sub_cos_sub_eq : (1 - Real.cos (a + b)) + (1 - Real.cos (a - b)) = 2 * (1 - Real.cos a) + 2 * (1 - Real.cos b",
+      "session": 974,
+      "heading": "What worked",
+      "sorry_refs": [
+        "one_sub_cos_add_add_one_sub_cos_sub_eq : (1 - Real.cos (a + b)) + (1 - Real.cos (a - b)) = 2 * (1 - Real.cos a) + 2 * (1 - Real.cos b) - 2 * (1 - Real.cos a) * (1 - Real.cos b)",
+        "Real.cos_add",
+        "Real.cos_sub",
+        "ring",
+        "one_sub_re_charFn_add_le",
+        "one_sub_re_charFn_sub_le",
+        "one_sub_re_charFn_two_smul_le",
+        "linarith"
+      ]
+    },
+    {
+      "description": "Feeding `Real.cos_two_mul'` and `Real.sin_two_mul` directly into `simp [quatAdjointMatrix, quatRotX, rotMatrixX, Real.cos_two_mul', Real.sin_two_mul] <;> ring` closed all 9 matrix entries of `quatAdjo",
+      "session": 974,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Real.cos_two_mul'",
+        "Real.sin_two_mul",
+        "simp [quatAdjointMatrix, quatRotX, rotMatrixX, Real.cos_two_mul', Real.sin_two_mul] <;> ring",
+        "quatAdjointMatrix_quatRotX",
+        "quatAdjointMatrix_quatRotY",
+        "quatAdjointMatrix_quatRotZ"
+      ]
+    },
+    {
+      "description": "In `norm_quatRotY` and `norm_quatRotZ`, `simp [quatRotY]` after `rw [norm_sq_eq_sum_sq]` already normalized `Real.cos \u03b8 ^ 2 + Real.sin \u03b8 ^ 2 = 1` automatically once the other two `Fin 4` coordinates s",
+      "session": 974,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_quatRotY",
+        "norm_quatRotZ",
+        "simp [quatRotY]",
+        "rw [norm_sq_eq_sum_sq]",
+        "Real.cos \u03b8 ^ 2 + Real.sin \u03b8 ^ 2 = 1",
+        "Fin 4",
+        "0",
+        "exact Real.cos_sq_add_sin_sq \u03b8",
+        "No goals to be solved"
+      ]
     }
   ],
   "successful_strategies": [
@@ -45406,6 +45450,26 @@
       "type": "discovery",
       "context": "The truncated Sazonov integrand min(2,",
       "description": "omega(f)|^2 / 2) is globally bounded between 0 and 2 and continuous in omega(f), | PhysProof/Analysis/Measure/CylindricalExtension.lean"
+    },
+    {
+      "type": "strategy",
+      "context": "session_974",
+      "description": "session 974: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "SU2Sphere",
+      "description": "Session 974 dual-layer strategy: (1) In CylindricalExtension.lean, prove ray-scaled characteristic-functional identities charFn(t\u2022f), re(charFn(t\u2022f)), im(charFn(t\u2022f)) via ae_eval_smul (testing HB 761 nonlinear-configuration falsifier), quadratic t^2/2 Sazonov ray bounds, and Markov/Chebyshev tail in"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof.CylindricalMeasure.one_sub_cos_add_add_one_sub_cos_sub_eq",
+      "description": "Discovered and proved the exact trigonometric cosine-sag parallelogram identity (1 - cos(a + b)) + (1 - cos(a - b)) = 2*(1 - cos a) + 2*(1 - cos b) - 2*(1 - cos a)*(1 - cos b), from which the Bochner-Levy subadditivity inequality 1 - cos(a + b) <= 2*(1 - cos a) + 2*(1 - cos b) drops out without case"
+    },
+    {
+      "type": "pattern",
+      "context": "PhysProof.SpecialUnitaryGroup.SU2.quatAdjointMatrix_quatRotZ",
+      "description": "Feeding Real.cos_two_mul' and Real.sin_two_mul directly into simp [quatAdjointMatrix, quatRotZ, rotMatrixZ, Real.cos_two_mul', Real.sin_two_mul] <;> ring uniformly closes all 9 matrix entries of the 3x3 double-angle Euler-Rodrigues rotation theorems across all three coordinate axes X, Y, Z || Like u"
     }
   ],
   "effectiveness": [
@@ -51017,10 +51081,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5573,
+    "journal_insights": 5576,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 55,
+    "activity_events": 59,
     "effectiveness_scored": 365
   },
   "by_module": {

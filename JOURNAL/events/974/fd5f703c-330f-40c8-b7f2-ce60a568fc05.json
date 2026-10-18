@@ -1,0 +1,18 @@
+{
+  "type": "counterexample",
+  "target": "PhysProof.CylindricalMeasure.exists_omega_one_sub_cos_smul_ne",
+  "message": "Constructed nonlinearPiAtTwo and proved exists_omega_one_sub_cos_smul_ne (HB 761 falsifier): on an individual configuration omega in (R -> R) that is not R-linear (omega(0) = 0, omega(1) = 0, omega(2) = pi), 1 - cos(omega(2 • 1)) = 2 != 0 = 1 - cos(2 * omega(1)), proving that ray-scaling identities for characteristic functionals require integrating out the non-linear null set via ae_eval_smul",
+  "timestamp": "2026-10-18T09:27:34.852916+00:00",
+  "git_hash": "eb0a07639",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like a faulty ruler whose markings are accurate at 0 cm and 1 cm but jump wildly at 2 cm: a single raw reading at 2 cm disagrees with doubling the 1 cm reading, and only because the probability measure assigns zero weight to such broken rulers does the average over all rulers obey linear scaling",
+  "analogy_conf": 95,
+  "analogy_breaks": "A physical ruler has finitely many tick marks, whereas omega : E -> R is an arbitrary function on an infinite-dimensional test space",
+  "event_id": "fd5f703c-330f-40c8-b7f2-ce60a568fc05",
+  "session_id": "974",
+  "investigation_id": "s974-minlos-so3-rodrigues",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-18T02:50:35-06:00 -->
+<!-- Last updated: 2026-10-18T03:40:47-06:00 -->
 
 ## Current Project State
 
@@ -50,12 +50,12 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       973 sessions
+       974 sessions
 
 ### Next Priority
-From `JOURNAL/session-973.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-974.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-Continue Charter Layer 3 (`PhysProof/Analysis/Measure/CylindricalExtension.lean`, Chebyshev / Lévy tail probability bounds $\nu\{|\omega(f)| \ge R\}$ from $1 - \operatorname{Re}\mu.\operatorname{charFn}(t \cdot f)$ and multi-mode Gaussian characteristic functional bounds) and Charter Layer 6 (`PhysProof/Algebra/LieGroup/SU2Sphere.lean`, explicit coordinate-axis one-parameter subgroups and Euler–Rodrigues axis-angle rotation matrices in $\operatorname{SO}(3)$) in Session 974, while respecting the `DIRECTIVES.md` (2026-10-17) hold on `OSPreHilbert`/`osTimeTranslate` in `SchwartzTestFunctions.lean`.
+Continue Charter Layer 3 (`PhysProof/Analysis/Measure/CylindricalExtension.lean`, finite-sum Bochner–Lévy subadditivity $\sum_{i=1}^n f_i$ and integrated tail/smoothing inequalities for $1 - \operatorname{Re}\mu.\operatorname{charFn}$) and Charter Layer 6 (`PhysProof/Algebra/LieGroup/SU2Sphere.lean`, general unit-axis quaternion rotations `quatAxisAngle (n : EuclideanSpace ℝ (Fin 3)) (θ : ℝ) = (\cos\theta, \sin\theta \cdot n)` with Rodrigues formula $\cos(2\theta)I + \sin(2\theta)\hat{n} + (1 - \cos(2\theta))(n \otimes n)$ and trace $1 + 2\cos(2\theta)$ for any unit axis $n \in S^2$) in Session 975, while respecting the `DIRECTIVES.md` (2026-10-17) hold on `OSPreHilbert`/`osTimeTranslate` in `SchwartzTestFunctions.lean`.
 
-No open decision is recorded for session 973 in `JOURNAL/continuity/`.
+No open decision is recorded for session 974 in `JOURNAL/continuity/`.
 50 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

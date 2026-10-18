@@ -1,0 +1,18 @@
+{
+  "type": "surprise",
+  "target": "PhysProof.SpecialUnitaryGroup.SU2.norm_quatRotY",
+  "message": "In norm_quatRotY and norm_quatRotZ, simp [quatRotY] after rw [norm_sq_eq_sum_sq] automatically discharged Real.cos theta ^ 2 + Real.sin theta ^ 2 = 1 without needing an explicit exact Real.cos_sq_add_sin_sq theta step, because Mathlib's simp set already normalizes cos^2 + sin^2 after zeroing out the remaining Fin 4 coordinates",
+  "timestamp": "2026-10-18T09:27:38.803607+00:00",
+  "git_hash": "eb0a07639",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like preparing a custom wrench to tighten the final bolt on an assembly, only to find the automated press already clicked it into place while clearing away the packing spacers",
+  "analogy_conf": 92,
+  "analogy_breaks": "In a multi-variable polynomial with mixed terms, simp will not apply cos_sq_add_sin_sq without ring or linear_combination; here it fired only because the other two Fin 4 coordinates simplified to literal 0 first",
+  "event_id": "af2774f6-ca43-4fcc-84c4-b0187f880d7d",
+  "session_id": "974",
+  "investigation_id": "s974-minlos-so3-rodrigues",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

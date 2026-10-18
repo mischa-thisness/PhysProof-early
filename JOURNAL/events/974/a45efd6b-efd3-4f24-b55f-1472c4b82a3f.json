@@ -1,0 +1,18 @@
+{
+  "type": "proved",
+  "target": "PhysProof.SpecialUnitaryGroup.SU2.quatAdjointR3_eq_rodrigues",
+  "message": "Proved quatAdjointR3_eq_rodrigues and quatAdjointR3_quatImagPart_of_norm_eq_one: for any quaternion x = (x0, u) with u = quatImagPart x in R^3, quatAdjointR3 x v = (x0^2 - ||u||^2)•v + 2<u,v>u + 2*x0*(u x v), and every unit quaternion fixes its imaginary rotation axis u",
+  "timestamp": "2026-10-18T09:27:35.582993+00:00",
+  "git_hash": "eb0a07639",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like spinning a globe around a tilted axle u: the point on the axle itself never moves, while every other point decomposes into a component along the axle, a cosine-contracted component perpendicular to the axle, and a sideways cross-product push",
+  "analogy_conf": 95,
+  "analogy_breaks": "A physical globe only rotates for unit-length axles, whereas quatAdjointR3_eq_rodrigues holds as a homogeneous degree-2 polynomial identity on all of R^4",
+  "event_id": "a45efd6b-efd3-4f24-b55f-1472c4b82a3f",
+  "session_id": "974",
+  "investigation_id": "s974-minlos-so3-rodrigues",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

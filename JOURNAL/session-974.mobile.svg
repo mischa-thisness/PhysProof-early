@@ -1,0 +1,118 @@
+<!-- LAYOUT
+  (28, 44, 380, 16, "Session 974: Cosine-Sag & Euler-Rodrigues")
+  (28, 66, 340, 11, "+109 Pure-Kernel Decls | 0 sorry | 9156 Jobs")
+  (28, 86, 350, 11, "CylindricalExtension (+45) & SU2Sphere (+64)")
+  (28, 144, 340, 14, "Layer 3: Ray-Scaling & Cosine-Sag (+45)")
+  (38, 180, 320, 11, "1. Ray-Scaled charFn & L2 Sazonov")
+  (38, 200, 340, 11, "1 - Re charFn(t•f) <= (t^2/2) int |w(f)|^2")
+  (38, 252, 330, 11, "2. Cosine-Sag Parallelogram & Levy")
+  (38, 272, 340, 11, "1 - Re charFn(f+g) <= 2(1-Re f) + 2(1-Re g)")
+  (38, 324, 330, 11, "3. Dyadic Doubling & HB 761 Control")
+  (38, 344, 340, 11, "nonlinearPiAtTwo: 1 - cos(w(2)) = 2 != 0")
+  (28, 424, 350, 14, "Layer 6: Euler-Rodrigues & Rotations (+64)")
+  (38, 460, 330, 11, "1. Vector & Matrix Euler-Rodrigues")
+  (38, 480, 340, 11, "R(x) = ||x||^2 I + 2 x0 hat(u) + 2 hat(u)^2")
+  (38, 532, 330, 11, "2. Coordinate Subgroups & Double Angle")
+  (38, 552, 340, 11, "R(q_k(theta)) = R_k(2*theta), Tr = 1+2cos 2t")
+  (38, 604, 330, 11, "3. HB 761 Half-Angle vs Full-Angle")
+  (38, 624, 340, 11, "u1Subgroup(pi/2) -> diag(1,-1,-1) != R_X(pi/2)")
+  (28, 704, 340, 11, "HB 761 Verified | Emission: 100/100 (EXCELLENT)")
+  (28, 726, 360, 11, "Gemini 4 Argon | 495 Decls Total Across Both")
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 760" width="460" height="760">
+  <defs>
+    <linearGradient id="mbg974" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#0d1326"/>
+    </linearGradient>
+    <linearGradient id="mBlue974" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#162244"/>
+      <stop offset="100%" stop-color="#101932"/>
+    </linearGradient>
+    <linearGradient id="mGreen974" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#122b2a"/>
+      <stop offset="100%" stop-color="#0d1f20"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="460" height="760" fill="url(#mbg974)"/>
+
+  <!-- Header -->
+  <rect x="16" y="16" width="428" height="86" rx="10" fill="#151e38" stroke="#304578" stroke-width="1.5"/>
+  <text x="28" y="44" fill="#f0f6fc" font-family="system-ui, sans-serif" font-size="16" font-weight="700">
+    Session 974: Cosine-Sag &amp; Euler-Rodrigues
+  </text>
+  <text x="28" y="66" fill="#8b949e" font-family="monospace" font-size="11">
+    +109 Pure-Kernel Decls | 0 sorry | 9156 Jobs
+  </text>
+  <text x="28" y="86" fill="#3fb950" font-family="monospace" font-size="11" font-weight="700">
+    CylindricalExtension (+45) &amp; SU2Sphere (+64)
+  </text>
+
+  <!-- Layer 3 Card -->
+  <rect x="16" y="118" width="428" height="264" rx="10" fill="url(#mBlue974)" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="28" y="144" fill="#58a6ff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">
+    Layer 3: Ray-Scaling &amp; Cosine-Sag (+45)
+  </text>
+  <rect x="28" y="158" width="404" height="62" rx="6" fill="#0d152b" stroke="#388bfd"/>
+  <text x="38" y="180" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700">
+    1. Ray-Scaled charFn &amp; L2 Sazonov
+  </text>
+  <text x="38" y="200" fill="#a5d6ff" font-family="monospace" font-size="11">
+    1 - Re charFn(t•f) &lt;= (t^2/2) int |w(f)|^2
+  </text>
+
+  <rect x="28" y="230" width="404" height="62" rx="6" fill="#0d152b" stroke="#388bfd"/>
+  <text x="38" y="252" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700">
+    2. Cosine-Sag Parallelogram &amp; Levy
+  </text>
+  <text x="38" y="272" fill="#a5d6ff" font-family="monospace" font-size="11">
+    1 - Re charFn(f+g) &lt;= 2(1-Re f) + 2(1-Re g)
+  </text>
+
+  <rect x="28" y="302" width="404" height="64" rx="6" fill="#231915" stroke="#d29922"/>
+  <text x="38" y="324" fill="#f0c674" font-family="monospace" font-size="11" font-weight="700">
+    3. Dyadic Doubling &amp; HB 761 Control
+  </text>
+  <text x="38" y="344" fill="#d29922" font-family="monospace" font-size="11">
+    nonlinearPiAtTwo: 1 - cos(w(2)) = 2 != 0
+  </text>
+
+  <!-- Layer 6 Card -->
+  <rect x="16" y="398" width="428" height="264" rx="10" fill="url(#mGreen974)" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="28" y="424" fill="#3fb950" font-family="system-ui, sans-serif" font-size="14" font-weight="700">
+    Layer 6: Euler-Rodrigues &amp; Rotations (+64)
+  </text>
+  <rect x="28" y="438" width="404" height="62" rx="6" fill="#0b1819" stroke="#2ea043"/>
+  <text x="38" y="460" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700">
+    1. Vector &amp; Matrix Euler-Rodrigues
+  </text>
+  <text x="38" y="480" fill="#7ee787" font-family="monospace" font-size="11">
+    R(x) = ||x||^2 I + 2 x0 hat(u) + 2 hat(u)^2
+  </text>
+
+  <rect x="28" y="510" width="404" height="62" rx="6" fill="#0b1819" stroke="#2ea043"/>
+  <text x="38" y="532" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700">
+    2. Coordinate Subgroups &amp; Double Angle
+  </text>
+  <text x="38" y="552" fill="#7ee787" font-family="monospace" font-size="11">
+    R(q_k(theta)) = R_k(2*theta), Tr = 1+2cos 2t
+  </text>
+
+  <rect x="28" y="582" width="404" height="64" rx="6" fill="#231915" stroke="#d29922"/>
+  <text x="38" y="604" fill="#f0c674" font-family="monospace" font-size="11" font-weight="700">
+    3. HB 761 Half-Angle vs Full-Angle
+  </text>
+  <text x="38" y="624" fill="#d29922" font-family="monospace" font-size="11">
+    u1Subgroup(pi/2) -&gt; diag(1,-1,-1) != R_X(pi/2)
+  </text>
+
+  <!-- Footer -->
+  <rect x="16" y="678" width="428" height="66" rx="10" fill="#2c2214" stroke="#d29922" stroke-width="1.5"/>
+  <text x="28" y="704" fill="#f0c674" font-family="monospace" font-size="11" font-weight="700">
+    HB 761 Verified | Emission: 100/100 (EXCELLENT)
+  </text>
+  <text x="28" y="726" fill="#e6edf3" font-family="monospace" font-size="11">
+    Gemini 4 Argon | 495 Decls Total Across Both
+  </text>
+</svg>
