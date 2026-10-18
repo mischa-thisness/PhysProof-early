@@ -2756,9 +2756,248 @@ private lemma sun_center_finite (n : ℕ) (hn : 2 ≤ n) :
   simp only [Subtype.mk.injEq] at heq
   exact Subtype.ext (hsuToSL_inj heq)
 
+/-!
+### Pure-kernel algebraic simplicity of PSU(2) and center structure of SO(3), SU(2), PSU(2)
+-/
+
+/-- In any group `G`, a normal subgroup `K` of cardinality 2 is contained in the center of `G`.
+
+    **Proof:** Any element `k ∈ K` is either `1` (which commutes with all of `G`) or the unique
+    non-identity element of `K`. By normality, every conjugate `g * k * g⁻¹` lies in `K` and is
+    non-identity when `k ≠ 1`, so `g * k * g⁻¹ = k`, i.e., `g * k = k * g`. -/
+theorem normal_subgroup_ncard_two_le_center {G : Type*} [Group G]
+    (K : Subgroup G) [hK : K.Normal] (hcard : Set.ncard (K : Set G) = 2) :
+    K ≤ Subgroup.center G := by
+  intro k hk
+  rw [Subgroup.mem_center_iff]
+  intro g
+  by_cases hk1 : k = 1
+  · subst hk1; simp
+  · have hpair_sub : ({1, k} : Set G) ⊆ (K : Set G) := by
+      intro x hx
+      rcases Set.mem_insert_iff.mp hx with rfl | hxk
+      · exact K.one_mem
+      · rw [Set.mem_singleton_iff.mp hxk]; exact hk
+    have hK_fin : Set.Finite (K : Set G) :=
+      Set.finite_of_ncard_ne_zero (by rw [hcard]; omega)
+    have hpair_card : Set.ncard ({1, k} : Set G) = 2 :=
+      Set.ncard_pair (Ne.symm hk1)
+    have hpair_eq : ({1, k} : Set G) = (K : Set G) :=
+      Set.eq_of_subset_of_ncard_le hpair_sub (by rw [hcard, hpair_card]) hK_fin
+    have hconj_mem : g * k * g⁻¹ ∈ ({1, k} : Set G) := by
+      rw [hpair_eq]
+      exact hK.conj_mem k hk g
+    rcases Set.mem_insert_iff.mp hconj_mem with hconj1 | hconjk
+    · exfalso
+      apply hk1
+      calc k = g⁻¹ * (g * k * g⁻¹) * g := by group
+        _ = g⁻¹ * 1 * g := by rw [hconj1]
+        _ = 1 := by group
+    · have hgk : g * k * g⁻¹ = k := Set.mem_singleton_iff.mp hconjk
+      calc g * k = (g * k * g⁻¹) * g := by group
+        _ = k * g := by rw [hgk]
+
+#check @normal_subgroup_ncard_two_le_center
+
+/-- The center of `SO(3)` is trivial (`⊥`).
+
+    **Proof:** The center is a normal subgroup of `SO(3)`. By algebraic simplicity of `SO(3)`
+    (`so3_no_proper_normal_subgroup`), if the center were non-trivial it would equal `⊤`, making
+    `SO(3)` abelian — contradicting `so_non_abelian 3`. -/
+theorem so3_center_eq_bot :
+    Subgroup.center (SpecialOrthogonalGroup 3) = ⊥ := by
+  by_contra hne
+  have htop : Subgroup.center (SpecialOrthogonalGroup 3) = ⊤ :=
+    so3_no_proper_normal_subgroup _ inferInstance hne
+  apply so_non_abelian 3 (by omega)
+  intro g h
+  have hg : g ∈ Subgroup.center (SpecialOrthogonalGroup 3) := by
+    rw [htop]; exact Subgroup.mem_top g
+  exact (Subgroup.mem_center_iff.mp hg h).symm
+
+#check @so3_center_eq_bot
+example : (1 : SpecialOrthogonalGroup 3) ∈ Subgroup.center (SpecialOrthogonalGroup 3) :=
+  (Subgroup.center (SpecialOrthogonalGroup 3)).one_mem
+
+/-- The center of `SU(2)` has cardinality 2 (`{I, -I}`).
+
+    **Proof:** For the double cover `ρ : SU(2) →* SO(3)` (`SU2_double_covers_SO3`),
+    `ker(ρ)` is a normal subgroup of cardinality 2, so `ker(ρ) ≤ Z(SU(2))` by
+    `normal_subgroup_ncard_two_le_center`. Conversely, `ρ` maps `Z(SU(2))` into `Z(SO(3))`
+    since `ρ` is surjective, and `Z(SO(3)) = ⊥` by `so3_center_eq_bot`, so `Z(SU(2)) ≤ ker(ρ)`.
+    Hence `Z(SU(2)) = ker(ρ)` has cardinality 2. -/
+theorem su2_center_ncard :
+    Set.ncard (Subgroup.center (SpecialUnitaryGroup 2) : Set (SpecialUnitaryGroup 2)) = 2 := by
+  obtain ⟨ρ, hρ_surj, hker_card⟩ := SpecialOrthogonalGroup.SU2_double_covers_SO3
+  have hker_eq : ρ.ker = Subgroup.center (SpecialUnitaryGroup 2) := by
+    apply le_antisymm
+    · exact normal_subgroup_ncard_two_le_center ρ.ker hker_card
+    · intro z hz
+      rw [MonoidHom.mem_ker, ← Subgroup.mem_bot, ← so3_center_eq_bot, Subgroup.mem_center_iff]
+      intro y
+      obtain ⟨g, rfl⟩ := hρ_surj y
+      rw [← map_mul, Subgroup.mem_center_iff.mp hz g, map_mul]
+  rw [← hker_eq]
+  exact hker_card
+
+#check @su2_center_ncard
+
+/-- **Falsifier (SU(2) vs PSU(2) algebraic simplicity):**
+    The center `Z(SU(2))` is a proper non-trivial normal subgroup of `SU(2)`:
+    `Z(SU(2)) ≠ ⊥` and `Z(SU(2)) ≠ ⊤`. Thus `SU(2)` is NOT simple as an abstract group
+    (unlike `SO(3)` and `PSU(2)`), which is why `CompactSimpleLieGroup` restricts simplicity
+    to *connected* closed normal subgroups (`su2_simple`). -/
+theorem su2_center_ne_bot_and_ne_top :
+    Subgroup.center (SpecialUnitaryGroup 2) ≠ ⊥ ∧
+      Subgroup.center (SpecialUnitaryGroup 2) ≠ ⊤ := by
+  constructor
+  · intro hbot
+    have hcard := su2_center_ncard
+    rw [hbot, Subgroup.coe_bot, Set.ncard_singleton] at hcard
+    omega
+  · intro htop
+    apply su_non_abelian 2 (by omega)
+    intro g h
+    have hg : g ∈ Subgroup.center (SpecialUnitaryGroup 2) := by
+      rw [htop]; exact Subgroup.mem_top g
+    exact (Subgroup.mem_center_iff.mp hg h).symm
+
+#check @su2_center_ne_bot_and_ne_top
+
+/-- Every normal subgroup `N` of `SU(2)` containing the center `Z(SU(2))` is either
+    `Z(SU(2))` itself or the whole group `⊤`.
+
+    **Proof:** Under the surjective double cover `ρ : SU(2) →* SO(3)` with `ker(ρ) = Z(SU(2))`,
+    the image `ρ(N)` is a normal subgroup of `SO(3)`. By algebraic simplicity of `SO(3)`
+    (`so3_no_proper_normal_subgroup`), either `ρ(N) = ⊥` (so `N ≤ ker(ρ) = Z(SU(2))`, giving
+    `N = Z(SU(2))`) or `ρ(N) = ⊤` (so `N · ker(ρ) = ⊤`, and since `ker(ρ) ≤ Z(SU(2)) ≤ N`,
+    `N = ⊤`). -/
+theorem su2_normal_above_center_dichotomy
+    (N : Subgroup (SpecialUnitaryGroup 2)) (hN : N.Normal)
+    (hZ : Subgroup.center (SpecialUnitaryGroup 2) ≤ N) :
+    N = Subgroup.center (SpecialUnitaryGroup 2) ∨ N = ⊤ := by
+  obtain ⟨ρ, hρ_surj, hker_card⟩ := SpecialOrthogonalGroup.SU2_double_covers_SO3
+  have hker_le_Z : ρ.ker ≤ Subgroup.center (SpecialUnitaryGroup 2) :=
+    normal_subgroup_ncard_two_le_center ρ.ker hker_card
+  have hρN_normal : (N.map ρ).Normal := hN.map ρ hρ_surj
+  by_cases hbot : N.map ρ = ⊥
+  · left
+    rw [Subgroup.map_eq_bot_iff] at hbot
+    exact le_antisymm (hbot.trans hker_le_Z) hZ
+  · right
+    have htop : N.map ρ = ⊤ := so3_no_proper_normal_subgroup (N.map ρ) hρN_normal hbot
+    rw [eq_top_iff]
+    intro g _
+    have hg_in : ρ g ∈ N.map ρ := by rw [htop]; exact Subgroup.mem_top _
+    obtain ⟨n, hn_mem, hn_eq⟩ := Subgroup.mem_map.mp hg_in
+    have hker_mem : n⁻¹ * g ∈ ρ.ker := by
+      rw [MonoidHom.mem_ker, map_mul, map_inv, hn_eq, inv_mul_cancel]
+    have hg_eq : g = n * (n⁻¹ * g) := by group
+    rw [hg_eq]
+    exact N.mul_mem hn_mem (hZ (hker_le_Z hker_mem))
+
+#check @su2_normal_above_center_dichotomy
+
+/-- `PSU(2) = SU(2) / Z(SU(2))` is algebraically simple: every normal subgroup is `⊥` or `⊤`.
+
+    **Proof:** Let `π : SU(2) →* PSU(2)` be the canonical quotient map and `M` a normal
+    subgroup of `PSU(2)`. Its preimage `N = M.comap π` is a normal subgroup of `SU(2)`
+    containing `ker(π) = Z(SU(2))`. By `su2_normal_above_center_dichotomy`, either
+    `N = Z(SU(2))` (so `M = π(N) = ⊥`) or `N = ⊤` (so `M = π(⊤) = ⊤` by surjectivity of `π`).
+    This establishes the `n = 2` case of `psu_simple_axiom` in the pure Lean kernel. -/
+theorem psu2_simple :
+    ∀ (M : Subgroup (SpecialUnitaryGroup 2 ⧸ Subgroup.center
+        (SpecialUnitaryGroup 2))),
+      M.Normal → M = ⊥ ∨ M = ⊤ := by
+  intro M hM
+  set Z := Subgroup.center (SpecialUnitaryGroup 2)
+  let π := QuotientGroup.mk' Z
+  have hπ_surj : Function.Surjective π := QuotientGroup.mk'_surjective Z
+  have hπ_ker : π.ker = Z := QuotientGroup.ker_mk' Z
+  have hN_normal : (M.comap π).Normal := hM.comap π
+  have hker_le : π.ker ≤ M.comap π := fun z hz => by
+    rw [Subgroup.mem_comap, MonoidHom.mem_ker.mp hz]
+    exact M.one_mem
+  have hZ_le : Z ≤ M.comap π := (le_of_eq hπ_ker.symm).trans hker_le
+  have hmap_comap : (M.comap π).map π = M :=
+    Subgroup.map_comap_eq_self_of_surjective hπ_surj M
+  rcases su2_normal_above_center_dichotomy (M.comap π) hN_normal hZ_le with hN_eq_Z | hN_eq_top
+  · left
+    rw [← hmap_comap, hN_eq_Z, Subgroup.map_eq_bot_iff]
+    exact le_of_eq hπ_ker.symm
+  · right
+    rw [← hmap_comap, hN_eq_top]
+    exact Subgroup.map_top_of_surjective π hπ_surj
+
+#check @psu2_simple
+
+/-- Every non-trivial normal subgroup of `PSU(2)` equals the whole group `⊤`. -/
+theorem psu2_normal_ne_bot_eq_top
+    (M : Subgroup (SpecialUnitaryGroup 2 ⧸ Subgroup.center (SpecialUnitaryGroup 2)))
+    (hM : M.Normal) (hne : M ≠ ⊥) : M = ⊤ :=
+  (psu2_simple M hM).resolve_left hne
+
+#check @psu2_normal_ne_bot_eq_top
+
+/-- `PSU(2) = SU(2) / Z(SU(2))` is non-abelian.
+
+    **Proof:** If `PSU(2)` were abelian, every commutator `(h * g)⁻¹ * (g * h)` in `SU(2)`
+    would lie in `Z(SU(2))`. Since `ρ : SU(2) →* SO(3)` maps `Z(SU(2))` into `Z(SO(3)) = ⊥`,
+    `ρ(g)` and `ρ(h)` would commute for all `g, h ∈ SU(2)`. By surjectivity of `ρ`, `SO(3)`
+    would be abelian, contradicting `so_non_abelian 3`. -/
+theorem psu2_non_abelian :
+    ¬ ∀ (x y : SpecialUnitaryGroup 2 ⧸ Subgroup.center (SpecialUnitaryGroup 2)),
+      x * y = y * x := by
+  intro hcomm
+  obtain ⟨ρ, hρ_surj, _⟩ := SpecialOrthogonalGroup.SU2_double_covers_SO3
+  have hZ_le_ker : Subgroup.center (SpecialUnitaryGroup 2) ≤ ρ.ker := by
+    intro z hz
+    rw [MonoidHom.mem_ker, ← Subgroup.mem_bot, ← so3_center_eq_bot, Subgroup.mem_center_iff]
+    intro y
+    obtain ⟨g, rfl⟩ := hρ_surj y
+    rw [← map_mul, Subgroup.mem_center_iff.mp hz g, map_mul]
+  apply so_non_abelian 3 (by omega)
+  intro A B
+  obtain ⟨g, rfl⟩ := hρ_surj A
+  obtain ⟨h, rfl⟩ := hρ_surj B
+  let Z := Subgroup.center (SpecialUnitaryGroup 2)
+  let π := QuotientGroup.mk' Z
+  have hπ_eq : π (h * g) = π (g * h) := by
+    rw [map_mul, map_mul, hcomm (π h) (π g)]
+  obtain ⟨z, hz_mem, hz_eq⟩ := (QuotientGroup.mk'_eq_mk' Z).mp hπ_eq
+  have hρz : ρ z = 1 := MonoidHom.mem_ker.mp (hZ_le_ker hz_mem)
+  calc ρ g * ρ h = ρ (g * h) := (map_mul ρ g h).symm
+    _ = ρ (h * g * z) := by rw [hz_eq]
+    _ = ρ (h * g) * ρ z := map_mul ρ (h * g) z
+    _ = ρ h * ρ g := by rw [hρz, mul_one, map_mul]
+
+#check @psu2_non_abelian
+
+/-- The center of `PSU(2) = SU(2) / Z(SU(2))` is trivial (`⊥`).
+
+    **Proof:** The center of `PSU(2)` is a normal subgroup. By `psu2_simple`, it is either
+    `⊥` or `⊤`. It cannot be `⊤` since `PSU(2)` is non-abelian (`psu2_non_abelian`). -/
+theorem psu2_center_eq_bot :
+    Subgroup.center (SpecialUnitaryGroup 2 ⧸ Subgroup.center (SpecialUnitaryGroup 2)) = ⊥ := by
+  rcases psu2_simple
+      (Subgroup.center (SpecialUnitaryGroup 2 ⧸ Subgroup.center (SpecialUnitaryGroup 2)))
+      inferInstance with hbot | htop
+  · exact hbot
+  · exfalso
+    apply psu2_non_abelian
+    intro x y
+    have hx : x ∈ Subgroup.center
+        (SpecialUnitaryGroup 2 ⧸ Subgroup.center (SpecialUnitaryGroup 2)) := by
+      rw [htop]; exact Subgroup.mem_top x
+    exact (Subgroup.mem_center_iff.mp hx y).symm
+
+#check @psu2_center_eq_bot
+
 /-- **Mathlib debt axiom (session 236, Gap 6 per MATHLIB-BLOCKERS-REPORT):**
     PSU(n) = SU(n)/Z(SU(n)) is algebraically simple for n ≥ 2: no proper
     normal subgroups.
+    (Note: the `n = 2` case is now proved pure-kernel as `psu2_simple` above;
+    this axiom carries the remaining `n ≥ 3` obligation.)
 
     Classical textbook fact (Artin, Algebra, Ch. 9; Hall, Lie Groups,
     Thm 3.44; Knapp, Lie Groups Beyond an Introduction, Thm IV.8).
@@ -2780,6 +3019,7 @@ private axiom psu_simple_axiom (n : ℕ) (_hn : 2 ≤ n) :
 
 /-- PSU(n) = SU(n)/Z(SU(n)) is algebraically simple for n ≥ 2:
     it has no proper normal subgroups (not even finite/discrete ones).
+    For `n = 2`, see the pure-kernel theorem `psu2_simple` above.
 
     This is a purely algebraic result (no topology). It follows from
     su(n) being a simple Lie algebra, or equivalently from the
@@ -3101,6 +3341,32 @@ instance instIsTopologicalGroupSU (n : ℕ) : IsTopologicalGroup (SpecialUnitary
     apply Continuous.subtype_mk
     exact continuous_subtype_val.matrix_conjTranspose
 
+/-- `SU(n)` has no small subgroups: there is a neighborhood `U ∈ nhds 1` containing no
+    nontrivial subgroup, obtained by pulling back `matrix_noSmallSubgroups_complex n`. -/
+private lemma su_noSmallSubgroups (n : ℕ) :
+    ∃ U ∈ @nhds (SpecialUnitaryGroup n) _ 1,
+      ∀ H : Subgroup (SpecialUnitaryGroup n), (H : Set (SpecialUnitaryGroup n)) ⊆ U → H = ⊥ := by
+  obtain ⟨U_mat, hU_nhds, hU_triv⟩ := matrix_noSmallSubgroups_complex n
+  refine ⟨Subtype.val ⁻¹' U_mat,
+    continuous_subtype_val.continuousAt.preimage_mem_nhds (by
+      convert hU_nhds using 1), ?_⟩
+  intro H hH_sub
+  ext g
+  simp only [Subgroup.mem_bot]
+  constructor
+  · intro hg_mem
+    have hval_pow : ∀ k : ℕ, (g ^ k).val = g.val ^ k := by
+      intro k; induction k with
+      | zero => rfl
+      | succ k ih => rw [pow_succ, pow_succ]; exact congr_arg (· * g.val) ih
+    have hpow : ∀ k : ℕ, g.val ^ k ∈ U_mat := by
+      intro k
+      have hk_sub := hH_sub (H.pow_mem hg_mem k)
+      rw [Set.mem_preimage, hval_pow] at hk_sub
+      exact hk_sub
+    exact Subtype.ext (hU_triv g.val hpow)
+  · intro h; rw [h]; exact H.one_mem
+
 /-- SU(n) is a compact simple Lie group for n >= 2. -/
 @[nolint impossibleInstance] -- hn : 2 ≤ n not inferrable from return type; applied explicitly
 instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
@@ -3119,31 +3385,7 @@ instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
       exact su2_simple N hN_normal hN_closed hN_conn
     · -- n ≥ 3: use sun_simple
       exact sun_simple n h3 N hN_normal hN_closed hN_conn
-  noSmallSubgroups := by
-    -- Use matrix_noSmallSubgroups_complex: there exists U ∈ nhds 1 in Matrix ℂ such that
-    -- any matrix with all powers in U is the identity.
-    obtain ⟨U_mat, hU_nhds, hU_triv⟩ := matrix_noSmallSubgroups_complex n
-    -- Pull U_mat back to SU(n) via the subtype embedding Subtype.val
-    refine ⟨Subtype.val ⁻¹' U_mat,
-      continuous_subtype_val.continuousAt.preimage_mem_nhds (by
-        convert hU_nhds using 1), ?_⟩
-    intro H hH_sub
-    ext g
-    simp only [Subgroup.mem_bot]
-    constructor
-    · intro hg_mem
-      -- Key: (g ^ k).val = g.val ^ k for subtype groups
-      have hval_pow : ∀ k : ℕ, (g ^ k).val = g.val ^ k := by
-        intro k; induction k with
-        | zero => rfl
-        | succ k ih => rw [pow_succ, pow_succ]; exact congr_arg (· * g.val) ih
-      have hpow : ∀ k : ℕ, g.val ^ k ∈ U_mat := by
-        intro k
-        have hk_sub := hH_sub (H.pow_mem hg_mem k)
-        rw [Set.mem_preimage, hval_pow] at hk_sub
-        exact hk_sub
-      exact Subtype.ext (hU_triv g.val hpow)
-    · intro h; rw [h]; exact H.one_mem
+  noSmallSubgroups := su_noSmallSubgroups n
 
 /-- **Mathlib debt axiom (session 236, Gap 6 per MATHLIB-BLOCKERS-REPORT):**
     SO(n) simplicity for n ≥ 5: every closed connected normal subgroup
@@ -3188,6 +3430,33 @@ instance instIsTopologicalGroupSO (n : ℕ) : IsTopologicalGroup (SpecialOrthogo
     apply Continuous.subtype_mk
     exact continuous_subtype_val.matrix_transpose
 
+/-- `SO(n)` has no small subgroups: there is a neighborhood `U ∈ nhds 1` containing no
+    nontrivial subgroup, obtained by pulling back `matrix_noSmallSubgroups_real n`. -/
+private lemma so_noSmallSubgroups (n : ℕ) :
+    ∃ U ∈ @nhds (SpecialOrthogonalGroup n) _ 1,
+      ∀ H : Subgroup (SpecialOrthogonalGroup n),
+        (H : Set (SpecialOrthogonalGroup n)) ⊆ U → H = ⊥ := by
+  obtain ⟨U_mat, hU_nhds, hU_triv⟩ := matrix_noSmallSubgroups_real n
+  refine ⟨Subtype.val ⁻¹' U_mat,
+    continuous_subtype_val.continuousAt.preimage_mem_nhds (by
+      convert hU_nhds using 1), ?_⟩
+  intro H hH_sub
+  ext g
+  simp only [Subgroup.mem_bot]
+  constructor
+  · intro hg_mem
+    have hval_pow : ∀ k : ℕ, (g ^ k).val = g.val ^ k := by
+      intro k; induction k with
+      | zero => rfl
+      | succ k ih => rw [pow_succ, pow_succ]; exact congr_arg (· * g.val) ih
+    have hpow : ∀ k : ℕ, g.val ^ k ∈ U_mat := by
+      intro k
+      have hk_sub := hH_sub (H.pow_mem hg_mem k)
+      rw [Set.mem_preimage, hval_pow] at hk_sub
+      exact hk_sub
+    exact Subtype.ext (hU_triv g.val hpow)
+  · intro h; rw [h]; exact H.one_mem
+
 /-- SO(n) is a compact simple Lie group for n >= 3 (and n /= 4). -/
 @[nolint impossibleInstance] -- hn, h4 not inferrable from return type; applied explicitly
 instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
@@ -3211,30 +3480,7 @@ instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
     · -- n ≥ 5 (since n ≥ 4 and n ≠ 4): use son_simple
       have h5 : 5 ≤ n := by omega
       exact son_simple n h5 N hN_normal hN_closed hN_conn
-  noSmallSubgroups := by
-    -- Use matrix_noSmallSubgroups_real: there exists U ∈ nhds 1 in Matrix such that
-    -- any matrix with all powers in U is the identity.
-    obtain ⟨U_mat, hU_nhds, hU_triv⟩ := matrix_noSmallSubgroups_real n
-    -- Pull U_mat back to SO(n) via the subtype embedding Subtype.val
-    refine ⟨Subtype.val ⁻¹' U_mat,
-      continuous_subtype_val.continuousAt.preimage_mem_nhds (by
-        convert hU_nhds using 1), ?_⟩
-    intro H hH_sub
-    ext g
-    simp only [Subgroup.mem_bot]
-    constructor
-    · intro hg_mem
-      have hval_pow : ∀ k : ℕ, (g ^ k).val = g.val ^ k := by
-        intro k; induction k with
-        | zero => rfl
-        | succ k ih => rw [pow_succ, pow_succ]; exact congr_arg (· * g.val) ih
-      have hpow : ∀ k : ℕ, g.val ^ k ∈ U_mat := by
-        intro k
-        have hk_sub := hH_sub (H.pow_mem hg_mem k)
-        rw [Set.mem_preimage, hval_pow] at hk_sub
-        exact hk_sub
-      exact Subtype.ext (hU_triv g.val hpow)
-    · intro h; rw [h]; exact H.one_mem
+  noSmallSubgroups := so_noSmallSubgroups n
 
 /-!
 ### The exceptional groups
@@ -3307,10 +3553,38 @@ attribute [instance] instCompactSimpleLieGroupE₈
     the sibling axiom, under the same name and type, so it adds no axiom of its own. -/
 instance instT2SpaceE₈ : T2Space E₈ := instCompactSimpleLieGroupE₈.t2
 
-/-- For the Yang-Mills mass gap problem: SU(2) and SU(3) are compact simple.
-    These are direct instances of the general SU(n) result. -/
-theorem SU2_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 2) :=
-  instCompactSimpleLieGroupSU 2 (by omega)
+/-- For the Yang-Mills mass gap problem: `SU(2)` is a compact simple Lie group,
+    proved 100% pure-kernel directly via `su2_simple` (the `SU(2) → SO(3)` double
+    cover) and `su_noSmallSubgroups 2`, avoiding the `n ≥ 3` branch of
+    `instCompactSimpleLieGroupSU` so `psu_simple_axiom` does not enter its axiom closure. -/
+theorem SU2_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 2) where
+  topGroup := instIsTopologicalGroupSU 2
+  compact := inferInstance
+  connected := SpecialUnitaryGroup.connected 2 (by omega)
+  t2 := instT2SpaceSubtype
+  non_abelian := su_non_abelian 2 (by omega)
+  simple := fun N hN hcl hconn => su2_simple N hN hcl hconn
+  noSmallSubgroups := su_noSmallSubgroups 2
+
+#check @SU2_is_compact_simple
+
+/-- `SO(3)` is a compact simple Lie group, proved 100% pure-kernel directly via
+    `so3_no_proper_normal_subgroup`, `so_connected 3`, and `so_noSmallSubgroups 3`,
+    avoiding the `n ≥ 5` branch of `SOSimple` so `son_simple_axiom` does not enter its
+    axiom closure. -/
+theorem SO3_is_compact_simple : CompactSimpleLieGroup (SpecialOrthogonalGroup 3) where
+  topGroup := instIsTopologicalGroupSO 3
+  compact := inferInstance
+  t2 := instT2SpaceSubtype
+  connected := so_connected 3 (by omega)
+  non_abelian := so_non_abelian 3 (by omega)
+  simple := fun N hN _ _ => by
+    by_cases hbot : N = ⊥
+    · exact Or.inl hbot
+    · exact Or.inr (so3_no_proper_normal_subgroup N hN hbot)
+  noSmallSubgroups := so_noSmallSubgroups 3
+
+#check @SO3_is_compact_simple
 
 theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3) :=
   instCompactSimpleLieGroupSU 3 (by omega)
@@ -3330,25 +3604,37 @@ assert_no_sorry so3_trace_givens12
 assert_no_sorry so3_pi_rotations_conjugate
 assert_no_sorry so3_conjugate_to_givens12
 assert_no_sorry so3_iterate_to_pi_rotation
--- Session 647 audit: the four guards below were previously disabled with
--- comments claiming psu_simple / son_simple / sun_center_finite were
+-- Session 647 audit (updated Session 977): the four guards below were previously
+-- disabled with comments claiming psu_simple / son_simple / sun_center_finite were
 -- "sorry'd". That was stale: this file contains zero sorrys.
 -- sun_center_finite is fully proved (injection into the finite center of
 -- SL(n,ℂ) via Mathlib's center_equiv_rootsOfUnity'); psu_simple and
 -- son_simple are discharged against the NAMED axioms psu_simple_axiom /
 -- son_simple_axiom (visible in #print axioms — assert_no_sorry rejects only
 -- sorryAx, so named-axiom dependencies pass, as the psu_simple / son_simple
--- guards below have always demonstrated). Honest-count bucket: the
--- mathematical content for n = 2 (su2_simple, via the SO(3) double cover)
--- is genuine, but SU2/SU3_is_compact_simple go through the general
--- instCompactSimpleLieGroupSU, whose proof term contains the n ≥ 3 branch,
--- so psu_simple_axiom sits in their axiom closure — axiom-discharged, not
--- open-sorry.
+-- guards below have always demonstrated). In Session 977, the n = 2 algebraic
+-- simplicity theorem `psu2_simple` was proved pure-kernel from `SU2_double_covers_SO3`
+-- and `so3_no_proper_normal_subgroup`, and `SU2_is_compact_simple` and
+-- `SO3_is_compact_simple` were constructed directly without routing through the
+-- `rcases eq_or_lt_of_le` branch of `instCompactSimpleLieGroupSU` / `SOSimple`,
+-- making both 100% pure-kernel (`assert_pure_kernel` below).
 assert_no_sorry SU2_is_compact_simple
+assert_no_sorry SO3_is_compact_simple
 assert_no_sorry SU3_is_compact_simple
 assert_no_sorry sun_simple
 assert_no_sorry sun_center_finite
 assert_no_sorry psu_simple
 assert_no_sorry son_simple
+assert_pure_kernel normal_subgroup_ncard_two_le_center
+assert_pure_kernel so3_center_eq_bot
+assert_pure_kernel su2_center_ncard
+assert_pure_kernel su2_center_ne_bot_and_ne_top
+assert_pure_kernel su2_normal_above_center_dichotomy
+assert_pure_kernel psu2_simple
+assert_pure_kernel psu2_normal_ne_bot_eq_top
+assert_pure_kernel psu2_non_abelian
+assert_pure_kernel psu2_center_eq_bot
+assert_pure_kernel SU2_is_compact_simple
+assert_pure_kernel SO3_is_compact_simple
 end PhysProof
 -- ============================================================
