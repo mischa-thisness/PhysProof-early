@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T21:45:36.185798+00:00",
+  "generated": "2026-10-18T23:41:25.403457+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -550,6 +550,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold activationProbability   have h := Real.exp_le_exp.mpr (show -2 * \u03b2 \u2264 -\u03b2 * (2 - s) by nlinarith)   linarith"
+    },
+    {
+      "name": "arccos_trace_su2AdjointMatrix_su2AxisAngle",
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 4011,
+      "unused": [
+        "h0",
+        "hpi"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [trace_su2AdjointMatrix_su2AxisAngle]   have hcos : (1 + 2 * Real.cos (2 * \u03b8) - 1) / 2 = Real.cos (2 * \u03b8) := by ring   rw [hcos]   exact Real.arccos_cos"
     },
     {
       "name": "autonomous_ode_no_opposite_sign_deriv_at_equal_values",
@@ -5109,10 +5122,10 @@
     }
   ],
   "stats": {
-    "total_findings": 414,
+    "total_findings": 415,
     "findings_with_3plus": 21,
     "high_confidence": 14,
-    "low_confidence": 400,
+    "low_confidence": 401,
     "high_confidence_3plus": 3
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T15:43:53.458019",
+  "generated": "2026-10-18T17:39:37.186963",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -41089,6 +41089,49 @@
         "toR4 U",
         "conv_lhs => rw [toR4_eq_quatAxisAngle_quatUnitAxis U]"
       ]
+    },
+    {
+      "description": "Separating `SU2_is_compact_simple` from `instCompactSimpleLieGroupSU 2 (by omega)` immediately severed the phantom dependency on `psu_simple_axiom` that entered only through the unreachable `2 < 2` br",
+      "session": 977,
+      "heading": "What worked",
+      "sorry_refs": [
+        "SU2_is_compact_simple",
+        "instCompactSimpleLieGroupSU 2 (by omega)",
+        "psu_simple_axiom",
+        "2 < 2",
+        "rcases eq_or_lt_of_le hn",
+        "psu_simple",
+        "psu_simple_axiom",
+        "scripts/detect-axiom-discharge.py"
+      ]
+    },
+    {
+      "description": "Proving `annihilationH_add_left`, `annihilationH_smul_left`, and `annihilationH_comm` on completed symmetric-power sectors via `ext_inner_left \u2102` and `creationH_adjoint` avoided repeating dense subspa",
+      "session": 977,
+      "heading": "What worked",
+      "sorry_refs": [
+        "annihilationH_add_left",
+        "annihilationH_smul_left",
+        "annihilationH_comm",
+        "ext_inner_left \u2102",
+        "creationH_adjoint",
+        "segalField_commutator",
+        "BoseFockSpace.ccr",
+        "creation_comm",
+        "annihilation_comm"
+      ]
+    },
+    {
+      "description": "Initially planned to dispatch workers on `CylindricalExtension.lean` and `ScalarField.lean`, but `coordination.py claim` immediately caught active Codex claims on both files. Redirecting Workers 3 and",
+      "session": 977,
+      "heading": "What worked",
+      "sorry_refs": [
+        "CylindricalExtension.lean",
+        "ScalarField.lean",
+        "coordination.py claim",
+        "SU2Irreps.lean",
+        "FockSpace.lean"
+      ]
     }
   ],
   "successful_strategies": [
@@ -45454,6 +45497,26 @@
       "type": "discovery",
       "context": "--file",
       "description": "PhysProof/Algebra/LieGroup/SU2Sphere.lean"
+    },
+    {
+      "type": "strategy",
+      "context": "session_977",
+      "description": "session 977: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Dispatched 4 parallel proof subagents across isolated worktrees (SOConnectivity, SU2Sphere, SU2Irreps, FockSpace) while",
+      "description": ""
+    },
+    {
+      "type": "strategy",
+      "context": "s977-axiom-retirement",
+      "description": "Dispatched 4 parallel proof subagents across isolated worktrees (SOConnectivity, SU2Sphere, SU2Irreps, FockSpace) respecting active Codex claims"
+    },
+    {
+      "type": "discovery",
+      "context": "SU2_is_compact_simple",
+      "description": "SU2_is_compact_simple carried psu_simple_axiom only via the unreachable 2 < 2 branch of instCompactSimpleLieGroupSU; direct construction from su2_simple makes it pure-kernel and proves psu2_simple"
     }
   ],
   "effectiveness": [
@@ -51065,10 +51128,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5584,
+    "journal_insights": 5587,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 36,
+    "activity_events": 40,
     "effectiveness_scored": 365
   },
   "by_module": {

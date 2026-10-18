@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-18T15:47:55-06:00 -->
+<!-- Last updated: 2026-10-18T17:43:48-06:00 -->
 
 ## Current Project State
 
@@ -50,12 +50,14 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       976 sessions
+       977 sessions
 
 ### Next Priority
-From `JOURNAL/session-976.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-977.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-Continue Charter Layer 3 (`PhysProof/Analysis/Measure/CylindricalExtension.lean`, Fundamental Theorem of Calculus / frequency-integral identity $\int_0^T \cos(t u)\,dt = \sin(Tu)/u$ and $\int_0^T (1 - \cos(t u))\,dt = T \cdot \operatorname{levyKernel}(Tu)$, quadratic Sazonov bound $\operatorname{levyKernel}(u) \le u^2 / 2$, and multi-probe Euclidean norm tail bounds) and Charter Layer 6 (`PhysProof/Algebra/LieGroup/SU2Sphere.lean`, quaternion conjugation equivariance of `quatAxisAngle`, conjugacy-class characterization in $\operatorname{SU}(2)$ via `quatPolarAngle` / trace, and $\operatorname{SO}(3)$ axis-angle surjectivity) in Session 977, while respecting the `DIRECTIVES.md` (2026-10-17) hold on `OSPreHilbert`/`osTimeTranslate` in `SchwartzTestFunctions.lean`.
+1. **Charter Layer 6 (`SU2Sphere.lean`):** Prove that every $R \in \operatorname{SO}(3)$ fixes a unit axis $u \in S^2$ (`det(R - I) = 0`) and deduce full surjectivity `Function.Surjective su2ToSO3Hom` and the first-isomorphism equivalence $\operatorname{SU}(2)/\{\pm I\} \simeq^* \operatorname{SO}(3)$.
+2. **Charter Layer 7 (`SU2Irreps.lean`):** Construct the concrete Hilbert space carrier `SpinSpace j := EuclideanSpace ℂ (Fin (spinDim j))` with explicit matrices $J_z, J_+, J_-$ satisfying $[J_+, J_-] = 2 J_z$ and $J^2 = j(j+2)/4 \cdot I$.
+- …(truncated — see the journal)
 
-No open decision is recorded for session 976 in `JOURNAL/continuity/`.
+No open decision is recorded for session 977 in `JOURNAL/continuity/`.
 50 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

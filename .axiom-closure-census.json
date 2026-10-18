@@ -1,10 +1,10 @@
 {
  "query_scope": "declaring-module-v1",
- "generated": "2026-10-18T21:47:31.181185+00:00",
- "lean_max_mtime": 1792359441.2251081,
- "scanned": 36905,
- "pure": 36358,
- "impure_count": 547,
+ "generated": "2026-10-18T23:43:22.155379+00:00",
+ "lean_max_mtime": 1792366252.8537242,
+ "scanned": 37138,
+ "pure": 36592,
+ "impure_count": 546,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -2038,12 +2038,6 @@
    "module": "PhysProof.Algebra.LieGroup.SU2Irreps",
    "axioms": [
     "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom"
-   ]
-  },
-  "PhysProof.SU2_is_compact_simple": {
-   "module": "PhysProof.Algebra.LieGroup.SOConnectivity",
-   "axioms": [
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom"
    ]
   },
   "PhysProof.SU3_is_compact_simple": {
@@ -4209,7 +4203,6 @@
    "PhysProof.LCQFT.timelikeLine"
   ],
   "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom": [
-   "PhysProof.SU2_is_compact_simple",
    "PhysProof.SU3_is_compact_simple",
    "PhysProof.grand_unified_bootstrap",
    "PhysProof.grand_unified_bootstrap_unconditional",
@@ -5326,15 +5319,15 @@
    "impure": 15
   },
   "PhysProof.Algebra.LieGroup.SOConnectivity": {
-   "pure": 74,
-   "impure": 19
+   "pure": 87,
+   "impure": 18
   },
   "PhysProof.Algebra.LieGroup.SU2Irreps": {
-   "pure": 25,
+   "pure": 87,
    "impure": 2
   },
   "PhysProof.Algebra.LieGroup.SU2Sphere": {
-   "pure": 468,
+   "pure": 550,
    "impure": 0
   },
   "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup": {
@@ -7570,7 +7563,7 @@
    "impure": 0
   },
   "PhysProof.Physics.QFT.FreeField.FockSpace": {
-   "pure": 383,
+   "pure": 460,
    "impure": 0
   },
   "PhysProof.Physics.QFT.FreeField.ScalarField": {
@@ -8654,5 +8647,5 @@
    "impure": 2
   }
  },
- "olean_max_mtime": 1792359542.2021885
+ "olean_max_mtime": 1792366489.9183419
 }
