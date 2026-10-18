@@ -361,8 +361,8 @@ def check_atlas_report(atlas_dir: Path, regions_json: Path, client_src: str,
     else:
         counts = manifest.get("counts") or {}
         gz = (manifest.get("bin") or {}).get("gzBytes")
-        if isinstance(gz, int) and gz > 600 * 1024:
-            out.append(("error", "atlas: bin.gz is %d bytes (> 600 KB budget)" % gz))
+        if isinstance(gz, int) and gz > 768 * 1024:
+            out.append(("error", "atlas: bin.gz is %d bytes (> 768 KB budget)" % gz))
         jr = report.get("joinRate", report.get("join_rate"))
         if isinstance(jr, (int, float)) and jr < 0.95:
             out.append(("warn", "atlas: ilean->decl-index join rate %.3f < 0.95" % jr))

@@ -466,7 +466,7 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
         if old:
             for field in ['status', 'difficulty', 'estimated_lines', 'blocked_by',
                           'blocks', 'attempts', 'attempt_history',
-                          'last_attempt', 'last_attempt_notes',
+                          'last_attempt', 'last_attempt_notes', 'verification',
                           'strategy', 'reference', 'tags',
                           'dummy_model_candidate', 'is_axiom_candidate',
                           'downgrade_strategy', 'universe_polymorphism',

@@ -24,7 +24,7 @@ would have written.
 > physics-formalising projects like ours can in-principle have.
 >
 > The interesting technical contribution is the *honest-count
-> framework*: <!-- AUTO-STATE:counts:total -->865<!-- /AUTO-STATE:counts:total --> typechecking declarations partition into
+> framework*: <!-- AUTO-STATE:counts:total -->866<!-- /AUTO-STATE:counts:total --> typechecking declarations partition into
 > genuine proofs, conditional-form specifications,
 > axiom-discharged capstones, vacuous closures, and stuck sorrys.
 > A classifier runs at every build and publishes a JSON file the
@@ -74,7 +74,7 @@ it claims about itself.
 > names the in-house file + LOC. Charter document at
 > `docs/YANG-MILLS-CONSTRUCTION.md`.
 >
-> Second, a validation benchmark. <!-- AUTO-STATE:experiments -->362<!-- /AUTO-STATE:experiments --> rows across 7
+> Second, a validation benchmark. <!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> rows across 7
 > domains record apparatus measurements, fitted inputs, computations
 > and exact references. Registered theorems prove interval containment
 > or exclusion under explicit model bounds; some rows have no registered
@@ -90,7 +90,7 @@ it claims about itself.
 
 **The ask.** If a physical claim downstream of your work depends
 on a Lean module we have formalised, cite it. If you can
-challenge one of the <!-- AUTO-STATE:experiments -->362<!-- /AUTO-STATE:experiments --> benchmark rows, bring the
+challenge one of the <!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> benchmark rows, bring the
 source, uncertainty convention and model assumption that changes the
 comparison. A recorded exclusion can expose a useful approximation limit;
 it does not automatically mean the physical theory is false.
@@ -122,8 +122,8 @@ about it" framings.
 > What makes this different from "AI mathematics" projects you
 > have probably seen:
 >
-> We publish honest counts. Of <!-- AUTO-STATE:counts:total -->865<!-- /AUTO-STATE:counts:total --> typechecking declarations,
-> the honest headline is <!-- AUTO-STATE:counts:headline -->651 = 561 genuine + 21 specified + 69 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->,
+> We publish honest counts. Of <!-- AUTO-STATE:counts:total -->866<!-- /AUTO-STATE:counts:total --> typechecking declarations,
+> the honest headline is <!-- AUTO-STATE:counts:headline -->652 = 561 genuine + 21 specified + 70 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->,
 > with <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions,
 > do-not-discharge by policy). The dashboard's "proved" pill opens a
 > modal showing this breakdown live. We refuse the headline

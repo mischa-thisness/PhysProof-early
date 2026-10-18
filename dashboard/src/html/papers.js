@@ -14,8 +14,15 @@ function _ensureTheoPhysEvalPaper() {
   }
 }
 if (typeof Promise !== 'undefined') Promise.resolve().then(_ensureTheoPhysEvalPaper);
+function _ensureTheoPhysEvalGPT6Paper() {
+  if (typeof PP_PAPERS !== 'undefined' && Array.isArray(PP_PAPERS) && !PP_PAPERS.some(function(p) { return p.href === '/theophyseval-gpt6'; })) {
+    PP_PAPERS.push({"href": "/theophyseval-gpt6", "label": "TheoPhysEval: a local audit (GPT-6-Astra)", "date": "October 2026 \u00b7 Local audit", "tip": "Eight audit-assisted local calculations, a source audit, and Lean certificates distinguish numerical evidence from formal guarantees."});
+  }
+}
+if (typeof Promise !== 'undefined') Promise.resolve().then(_ensureTheoPhysEvalGPT6Paper);
 function renderPapersView() {
   _ensureTheoPhysEvalPaper();
+  _ensureTheoPhysEvalGPT6Paper();
   function card(p, kind) {
     var guide = PAPER_GUIDES[p.href];
     return '<a href="' + p.href + '" class="pp-paper-card"' + (guide ? ' data-paper="' + p.href + '"' : '') + '>'

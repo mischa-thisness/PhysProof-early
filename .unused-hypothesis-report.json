@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T15:24:43.468634+00:00",
+  "generated": "2026-10-18T00:27:39.531403+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -246,6 +246,22 @@
       "proof_preview": "by   rw [prodErr2]; positivity"
     },
     {
+      "name": "wavelengthPhase_reference_pos",
+      "file": "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
+      "line": 165,
+      "unused": [
+        "hmi",
+        "hg",
+        "ha",
+        "hlam",
+        "hh"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold wavelengthPhase   positivity"
+    },
+    {
       "name": "add_four_le_add_two_mul_of_le",
       "file": "PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean",
       "line": 167,
@@ -320,6 +336,34 @@
       "proof_preview": "by      obtain \u27e8_, \u27e8c, hc\u27e9\u27e9 := hfine         have hsum_c : c = 1 := by     have h1 : \u2211 i, prob i = \u2211 i, c * sd.coefficients i ^ 2 :=       Finset.sum_congr rfl "
     },
     {
+      "name": "hidden_zero_all_benchmark_relations",
+      "file": "PhysProof/Foundations/Metatheory/TheoPhysEvalGemini.lean",
+      "line": 389,
+      "unused": [
+        "hc1",
+        "ha1",
+        "ha2"
+      ],
+      "total_hypotheses": 16,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   refine \u27e8by linarith, hc2, by linarith, by linarith, ?_\u27e9   exact (theophyseval_hidden_zero_xi_exact c33 a33 hc3 ha3).2.2"
+    },
+    {
+      "name": "leadingPhase_deBroglie",
+      "file": "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
+      "line": 156,
+      "unused": [
+        "hmi",
+        "hlam",
+        "hh"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold leadingPhase deBroglieSpeed wavelengthPhase   field_simp"
+    },
+    {
       "name": "livDispersion_deviation_antitone",
       "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
       "line": 242,
@@ -376,6 +420,20 @@
       "proof_preview": "by   have h\u03b52 : (0 : \u211d) \u2264 \u03b5 ^ 2 := sq_nonneg \u03b5   have hcube : \u03b5 ^ 3 \u2264 \u03b5 ^ 2 := by nlinarith   have hquart : \u03b5 ^ 4 \u2264 \u03b5 ^ 2 := by nlinarith   have hA2e : (0 : \u211d) "
     },
     {
+      "name": "rectangularPhase_from_energy",
+      "file": "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
+      "line": 94,
+      "unused": [
+        "hv",
+        "hsum",
+        "hh"
+      ],
+      "total_hypotheses": 12,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [rectangularPhase_eq]   unfold leadingPhase speedCorrection   field_simp   nlinarith [congrArg (fun x : \u211d => 2 * length * x) henergy]"
+    },
+    {
       "name": "redundancy_le_of_capacity_classical",
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
       "line": 144,
@@ -414,6 +472,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   simp only [interval, subValues, Set.mem_Icc] at *   push_cast   constructor <;> linarith"
+    },
+    {
+      "name": "Mixture.normalized_visibility",
+      "file": "PhysProof/Physics/Quantum/ClassicalHOM.lean",
+      "line": 311,
+      "unused": [
+        "hD",
+        "hN"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold visibility   field_simp"
     },
     {
       "name": "RectanglePullToNhdOfPole",
@@ -481,6 +552,19 @@
       "proof_preview": "by   unfold activationProbability   have h := Real.exp_le_exp.mpr (show -2 * \u03b2 \u2264 -\u03b2 * (2 - s) by nlinarith)   linarith"
     },
     {
+      "name": "autonomous_ode_no_opposite_sign_deriv_at_equal_values",
+      "file": "PhysProof/Foundations/Metatheory/TheoPhysEvalGemini.lean",
+      "line": 314,
+      "unused": [
+        "hneg",
+        "hpos"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rintro \u27e8G, hG\u27e9   have h1 : f' t\u2081 = G (f t\u2081) := hG t\u2081   have h2 : f' t\u2082 = G (f t\u2082) := hG t\u2082   rw [heq, \u2190 h2] at h1   linarith"
+    },
+    {
       "name": "base_lt_searchSuccess",
       "file": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
       "line": 508,
@@ -507,6 +591,32 @@
       "proof_preview": "by   unfold bekensteinBound   have hpi : (0 : \u211d) < Real.pi := Real.pi_pos   positivity"
     },
     {
+      "name": "bit_weight_nonneg",
+      "file": "PhysProof/Physics/Quantum/MetrologyDetectionChannel.lean",
+      "line": 64,
+      "unused": [
+        "hp",
+        "hp1"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by cases b <;> simp [bitWeight] <;> linarith"
+    },
+    {
+      "name": "calibrated_voltage",
+      "file": "PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean",
+      "line": 66,
+      "unused": [
+        "hh",
+        "hq"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold bareVoltage voltageCorrection   rw [(relative_phase_hasDerivAt hab ha hb).deriv, hcal]   field_simp   ring"
+    },
+    {
       "name": "casBroadcastH_minSufficientFraction",
       "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
       "line": 322,
@@ -531,6 +641,32 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by      by_cases hy0 : y = 0   \u00b7 simp [hy0]; exact cauchySeq_const 0      have huc_raw : UniformContinuousOn f (Icc (-(N : \u211d)) N) :=     IsCompact.uniformContin"
+    },
+    {
+      "name": "click_probability_regular",
+      "file": "PhysProof/Physics/Quantum/MetrologyDetectionChannel.lean",
+      "line": 105,
+      "unused": [
+        "hp",
+        "hp1"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have ha : 0 < responseGain eff dark := mul_pos he (sub_pos.mpr hd1)   have hab := response_gain_bounds eff dark he.le he1 hd hd1.le   unfold clickProbabili"
+    },
+    {
+      "name": "coefficient_squares",
+      "file": "PhysProof/Physics/Quantum/BranchingStateFidelity.lean",
+      "line": 95,
+      "unused": [
+        "hr",
+        "hr1"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   constructor   \u00b7 simp only [coefficients, Matrix.cons_val_zero, norm_div, div_pow]     rw [GHZFidelityWitness.norm_real_sqrt_sq (by linarith)]     norm_num "
     },
     {
       "name": "contamination_yield_lt_stock",
@@ -572,19 +708,6 @@
       "proof_preview": "by   cases \u03c3 <;> cases \u03c4 <;>     simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision] <;>     first       | rfl       | omega       | nlinarith  "
     },
     {
-      "name": "effective_stringTension_even_box_bounds",
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
-      "line": 609,
-      "unused": [
-        "hI1",
-        "hJ1"
-      ],
-      "total_hypotheses": 10,
-      "confidence": "low",
-      "self_annotated": false,
-      "proof_preview": "2) (torusPlaquettes d (2 * m)) \u03b2 x \u03bc \u03bd I J) /           ((I : \u211d) * (J : \u211d)) \u2227       -Real.log (wilsonW (N := 2) (torusPlaquettes d (2 * m)) \u03b2 x \u03bc \u03bd I J) /      "
-    },
-    {
       "name": "eigenvalues_in_top_range_ge_bottom",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
       "line": 1205,
@@ -596,6 +719,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by         refine hsa.isSymmetric.eigenvalues_antitone     (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) ?_   show (j : \u2115) \u2264 m - 1   have : (j : \u2115) < m := j.i"
+    },
+    {
+      "name": "energyFraction_from_energy",
+      "file": "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
+      "line": 137,
+      "unused": [
+        "hmi",
+        "hv"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold energyFraction   field_simp   nlinarith [henergy]"
     },
     {
       "name": "energy_from_quantization",
@@ -622,6 +758,32 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [Nat.even_iff, Nat.even_iff]   omega"
+    },
+    {
+      "name": "event_probability_valid",
+      "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
+      "line": 151,
+      "unused": [
+        "he1",
+        "hv1"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hlo := mul_le_mul_of_nonneg_left (Real.neg_one_le_sin (N*phi)) hv   have hhi := mul_le_mul_of_nonneg_left (Real.sin_le_one (N*phi)) hv   unfold eventP"
+    },
+    {
+      "name": "excess_domain",
+      "file": "PhysProof/Physics/Quantum/MetrologyOptimalPhase.lean",
+      "line": 62,
+      "unused": [
+        "he",
+        "hv1"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h1 : 0 < 1-V := by linarith   have h2 : 0 < 2-eta*(1-V) := by     have : eta*(1-V) \u2264 1 := by nlinarith     linarith   constructor   \u00b7 unfold excessB; "
     },
     {
       "name": "faster_ahead_at_every_step",
@@ -663,6 +825,19 @@
       "proof_preview": "by   apply Real.exp_le_exp.mpr   apply div_le_div_of_nonneg_right _ (by positivity)   have hsq : r^2 \u2264 s^2 := by nlinarith [sq_abs r,abs_nonneg r]   linarith"
     },
     {
+      "name": "gradient_difference",
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalCalibration.lean",
+      "line": 128,
+      "unused": [
+        "hc",
+        "ha"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold gradient inferredGradient numerator   field_simp   ring"
+    },
+    {
       "name": "ground_polynomial_witness",
       "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
       "line": 195,
@@ -702,6 +877,32 @@
       "proof_preview": "by   refine \u27e8(\u03b5 ^ 2)\u207b\u00b9 \u2022 ((1 : \ud835\udd38) - H), ?_\u27e9   have h\u03b52 : (\u03b5 : \u211d) ^ 2 \u2260 0 := by positivity   have hsolve : (\u03b5 ^ 2) \u2022 ((\u03b5 ^ 2)\u207b\u00b9 \u2022 ((1 : \ud835\udd38) - H)) = (1 : \ud835\udd38) - H :="
     },
     {
+      "name": "information_efficiency_ceiling",
+      "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
+      "line": 236,
+      "unused": [
+        "hv",
+        "hv1"
+      ],
+      "total_hypotheses": 11,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [information_fringe N eta V phi hN he hp hp1]   have ha : 0 < 1+V*Real.sin (N*phi) := by     exact (mul_pos_iff_of_pos_left (by positivity : 0 < eta/2))"
+    },
+    {
+      "name": "information_eq",
+      "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
+      "line": 194,
+      "unused": [
+        "hp",
+        "hp1"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   simp only [information, Fintype.sum_bool, bitWeight, score, if_true, if_false,     Bool.false_eq_true]   field_simp   <;> ring"
+    },
+    {
       "name": "initial_real",
       "file": "PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean",
       "line": 725,
@@ -717,7 +918,7 @@
     {
       "name": "laughlin_pumped_charge",
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 527,
+      "line": 528,
       "unused": [
         "he",
         "hh"
@@ -726,6 +927,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold pumpedCharge hallConductanceNatural   field_simp"
+    },
+    {
+      "name": "local_sql_gain",
+      "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
+      "line": 210,
+      "unused": [
+        "hp1",
+        "hs"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hk' : (k : \u211d) \u2260 0 := by exact_mod_cast (Nat.ne_of_gt hk)   have hN' : (N : \u211d) \u2260 0 := by exact_mod_cast (Nat.ne_of_gt hN)   rw [localPhaseVariance, var"
     },
     {
       "name": "log_one_add_le_add_log_two_of_le_exp",
@@ -743,7 +957,7 @@
     {
       "name": "mooreRead_half_flux_pumped_charge",
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 611,
+      "line": 612,
       "unused": [
         "he",
         "hh"
@@ -752,6 +966,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold pumpedChargeHalfFlux hallConductanceNatural   field_simp <;> ring"
+    },
+    {
+      "name": "neg_log_wilsonW_even_box_div_IJ_bounds",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+      "line": 651,
+      "unused": [
+        "hI1",
+        "hJ1"
+      ],
+      "total_hypotheses": 10,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "2) (torusPlaquettes d (2 * m)) \u03b2 x \u03bc \u03bd I J) /           ((I : \u211d) * (J : \u211d)) \u2227       -Real.log (wilsonW (N := 2) (torusPlaquettes d (2 * m)) \u03b2 x \u03bc \u03bd I J) /      "
     },
     {
       "name": "neural_certified_gap_detection",
@@ -804,6 +1031,32 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hmax : max x 1 \u2264 1 + x := max_le_iff.2 \u27e8by linarith, by linarith\u27e9   nlinarith"
+    },
+    {
+      "name": "pair_charge_wrong_control",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean",
+      "line": 59,
+      "unused": [
+        "he",
+        "h\u210f"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h : (2*e/\u210f)*fluxQuantumNatural (2*e) \u210f = 2*Real.pi := by     unfold fluxQuantumNatural     field_simp   rw [flux_prediction, flux_prediction, h]   sim"
+    },
+    {
+      "name": "polar_phase_correction",
+      "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
+      "line": 215,
+      "unused": [
+        "hr",
+        "hs"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [(coherence_polar r s \u03b8 \u03c6).1, population_polar, population_polar]   field_simp"
     },
     {
       "name": "polynomial_quantization",
@@ -975,6 +1228,19 @@
       "proof_preview": "searchSuccess_tendsto_one (mul_pos hp0 hc0) (by nlinarith)"
     },
     {
+      "name": "secant_gradient_identity",
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
+      "line": 102,
+      "unused": [
+        "hb",
+        "hx"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold secantGradient torque   field_simp   ring"
+    },
+    {
       "name": "singleRail_uniform_geometry_not_binding",
       "file": "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
       "line": 873,
@@ -999,6 +1265,32 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hd := commutant_cyclic M xi hsep   obtain \u27e8v,hv,hvdist\u27e9 := Metric.mem_closure_iff.mp (hd h)     (eps / (2 * (C+1))) (by positivity)   obtain \u27e8b,hb,rfl"
+    },
+    {
+      "name": "sqrt_denominator_ne_zero",
+      "file": "PhysProof/Physics/Quantum/BranchingStateFidelity.lean",
+      "line": 56,
+      "unused": [
+        "hr",
+        "hr1"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   constructor <;> exact_mod_cast (ne_of_gt (Real.sqrt_pos.2 (by linarith)))"
+    },
+    {
+      "name": "square_certificate",
+      "file": "PhysProof/Physics/Quantum/MetrologyOptimalPhase.lean",
+      "line": 76,
+      "unused": [
+        "hB",
+        "hAB"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hA : 0 < A := by linarith   have hd : 0 < A^2-B^2 := by nlinarith   have hr : 0 < Real.sqrt (A^2-B^2) := Real.sqrt_pos.2 hd   have hrsq := Real.sq_sqr"
     },
     {
       "name": "square_subset_square",
@@ -1066,9 +1358,48 @@
       "proof_preview": "by      have hcpt : IsCompact (Set.Icc a b) := isCompact_Icc   have hunif : UniformContinuousOn f (Set.Icc a b) :=     hcpt.uniformContinuousOn_of_continuous hf"
     },
     {
+      "name": "visibility_same_efficiency",
+      "file": "PhysProof/Physics/Quantum/HOMDetectionResponse.lean",
+      "line": 98,
+      "unused": [
+        "hk",
+        "hD"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   field_simp"
+    },
+    {
+      "name": "weight_nonneg",
+      "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
+      "line": 74,
+      "unused": [
+        "hp",
+        "hp1"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro n   induction n with   | zero => intro s; simp [weight]   | succ n ih =>     intro s     apply mul_nonneg _ (ih s.2)     unfold bitWeight     split_i"
+    },
+    {
+      "name": "weight_pos",
+      "file": "PhysProof/Physics/Quantum/MetrologyConfidence.lean",
+      "line": 150,
+      "unused": [
+        "hp",
+        "hp1"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro n   induction n with   | zero => intro s; norm_num [weight]   | succ n ih =>     intro s     apply mul_pos _ (ih s.2)     cases s.1 <;> simp [bitWeig"
+    },
+    {
       "name": "wilsonW_half_box_lower",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
-      "line": 511,
+      "line": 535,
       "unused": [
         "hI",
         "hJ"
@@ -1081,7 +1412,7 @@
     {
       "name": "wilsonW_half_box_pos",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
-      "line": 520,
+      "line": 544,
       "unused": [
         "hI",
         "hJ"
@@ -1176,6 +1507,18 @@
       "proof_preview": "by   unfold correlationBound   apply mul_le_mul_of_nonneg_left _ img.prefactor_nn   apply Real.exp_le_exp_of_le   nlinarith [img.gap_pos]"
     },
     {
+      "name": "Mixture.visibility_bounds",
+      "file": "PhysProof/Physics/Quantum/ClassicalHOM.lean",
+      "line": 264,
+      "unused": [
+        "hD"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [m.visibility_eq h]   have hb := m.overlapEnergy_bounds   constructor   \u00b7 exact div_nonneg hb.1 (by positivity)   \u00b7 apply (div_le_iff\u2080 (by positivity : "
+    },
+    {
       "name": "Net.speedup_le_amdahl",
       "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
       "line": 297,
@@ -1198,6 +1541,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   let i0 : Fin (4 * n) := \u27e80, by omega\u27e9   have hc0 : cPat n i0 = 1 := by simp [cPat, i0]   let k : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u2124 :=     fun x => \u230aWithLp"
+    },
+    {
+      "name": "PoissonMixture.factorialG2_scale",
+      "file": "PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean",
+      "line": 258,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [(m.scale gain hg.le).factorialG2_eq, m.factorialG2_eq,     m.scale_mean, m.scale_second]   field_simp"
     },
     {
       "name": "Square_apply",
@@ -1234,6 +1589,30 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have h\u03c1up := S\u1d65\u2099_subadditivity \u03c1   have h\u03c3up := S\u1d65\u2099_subadditivity \u03c3   have h\u03c1low := S\u1d65\u2099_triangle_ineq_one_way \u03c1.SWAP   have h\u03c3low := S\u1d65\u2099_triangle_ineq_one_"
+    },
+    {
+      "name": "abs_le_one_of_pow_le_poly",
+      "file": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean",
+      "line": 279,
+      "unused": [
+        "hD"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   by_contra hr   push Not at hr   set M' := M * (1 + D) ^ K + 1 with hM'   have hM'pos : 0 < M' := by positivity   have ht := tendsto_pow_const_div_const_pow"
+    },
+    {
+      "name": "abs_perturbed",
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalCalibration.lean",
+      "line": 78,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   calc     |y| = |x+(y-x)| := by ring_nf     _ \u2264 |x|+|y - x| := abs_add_le _ _     _ \u2264 |x|+\u03b4 := by linarith"
     },
     {
       "name": "activationBound_nonneg",
@@ -1308,6 +1687,18 @@
       "proof_preview": "by      set \u03b2\u2080 := betaCoefficient_SUN N with h\u03b2\u2080_def   have h\u03b2\u2080 : 0 < \u03b2\u2080 := betaCoefficient_SUN_pos N (Nat.one_le_iff_ne_zero.mpr (by omega))            set cou"
     },
     {
+      "name": "average_cosine",
+      "file": "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean",
+      "line": 61,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hd (s : \u211d) : HasDerivAt (fun \u03c6 => Real.sin (n*\u03c6+d)/n)       (Real.cos (n*s+d)) s := by     convert ((((hasDerivAt_id s).const_mul n).add_const d).sin)"
+    },
+    {
       "name": "bakryEmeryCurvature_SUN_pos",
       "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
       "line": 378,
@@ -1354,6 +1745,30 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hbfMoveR : bfMoveR d = [.loop (bfRight d ++ [.increment] ++       bfLeft d ++ [.decrement])] := by     simp [bfMoveR]; omega   rw [hbfMoveR]   suffice"
+    },
+    {
+      "name": "biased_thermal_estimator",
+      "file": "PhysProof/Physics/CondensedMatter/ThermalPartitionNoise.lean",
+      "line": 322,
+      "unused": [
+        "hq"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [(biased_thermal_charge q).1, (biased_thermal_charge q).2]   unfold PartitionNoise.inferredCharge   field_simp   ring"
+    },
+    {
+      "name": "biased_thermal_positive",
+      "file": "PhysProof/Physics/CondensedMatter/ThermalPartitionNoise.lean",
+      "line": 331,
+      "unused": [
+        "hq"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [(biased_thermal_charge q).1, (biased_thermal_charge q).2]   constructor <;> positivity"
     },
     {
       "name": "bisectInterval_sub_interval",
@@ -1462,6 +1877,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   set b : \u211d := (P.bd : \u211d) with hb   have hbnn : 0 \u2264 b := by rw [hb]; exact P.bd.coe_nonneg   have hbd\u2081 : \u2200 s t, \u2016P.A\u2081 s t\u2016 \u2264 b := by     intro s t; rw [hb, \u2190"
+    },
+    {
+      "name": "calibrated_bound",
+      "file": "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean",
+      "line": 93,
+      "unused": [
+        "hideal"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply allSuccess_bound   have h := (abs_le.mp hcal).2   linarith"
     },
     {
       "name": "capacity_constant_lt_two_fails",
@@ -1608,6 +2035,18 @@
       "proof_preview": "by   have he : c=d := funext (fun x => funext (h x))   rwa [\u2190 he]  omit [DecidableEq K] [Fintype \u03c3] [Fintype \u039b] [\u2200 k, Fintype (\u0393 k)] in"
     },
     {
+      "name": "contrast_range",
+      "file": "PhysProof/Validation/PageWoottersConditioningBridge.lean",
+      "line": 64,
+      "unused": [
+        "h\u2080"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   refine \u27e8div_nonneg (abs_nonneg _) hpos.le, ?_\u27e9   apply (div_le_one hpos).2   exact abs_le.2 \u27e8by linarith, by linarith\u27e9"
+    },
+    {
       "name": "coordPolynomialFunction_uniform_relu_approximable_affine",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "line": 1319,
@@ -1630,6 +2069,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   refine \u27e81, 0, 0, 0, 0, ?_\u27e9   intro x _ i      show |reluMLP 0 0 0 0 x i - ((0 : C((Fin n \u2192 \u211d), \u211d)) : (Fin n \u2192 \u211d) \u2192 \u211d) x| \u2264 \u03b5   simp [reluMLP, relu]   linar"
+    },
+    {
+      "name": "correlated_mse_reference",
+      "file": "PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean",
+      "line": 169,
+      "unused": [
+        "hs"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hn' : (n : \u211d) \u2260 0 := by exact_mod_cast (Nat.ne_of_gt hn)   simp [correlatedMSE, linearEstimator, count_constant, bitWeight]   field_simp   ring"
     },
     {
       "name": "cosSq_le_of_arccos_le",
@@ -1692,6 +2143,30 @@
       "proof_preview": "by      set V\u2080 : Submodule \u2102 H := Submodule.span \u2102     (Set.range fun (j : Fin ((k + 1) + 1)) =>       hsa.isSymmetric.eigenvectorBasis         (rfl : Module.fi"
     },
     {
+      "name": "cow_ep_requires_negative_offset",
+      "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+      "line": 249,
+      "unused": [
+        "hmodel"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hf := (speedCorrection_bounds hv hu huv (le_refl (energyFraction v u))).1   rw [cow_neutron_phase_interval_exact] at hobs   linarith [hobs.2]"
+    },
+    {
+      "name": "cow_five_percent_mass_deficit_excluded",
+      "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+      "line": 260,
+      "unused": [
+        "hdeficit"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro hobs   have hb := cow_mass_ratio_sensitivity_envelope hratio hfactor hmodel hobs hoffset   linarith [hb.1]"
+    },
+    {
       "name": "cybenkoMLP_eq_PL_of_le",
       "file": "PhysProof/Targets/NeuralVerification.lean",
       "line": 389,
@@ -1728,6 +2203,18 @@
       "proof_preview": "by   unfold cybenkoSegment cybenkoSlopeDelta cybenkoSlope   push_cast   field_simp   ring"
     },
     {
+      "name": "dark_limit_differs_from_value",
+      "file": "PhysProof/Physics/Quantum/MetrologyOptimalPhase.lean",
+      "line": 322,
+      "unused": [
+        "he"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [exact_dark_totalized_information N eta 1 hN]   positivity"
+    },
+    {
       "name": "deferral_stops_paying",
       "file": "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
       "line": 517,
@@ -1762,6 +2249,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hD : (0 : \u211d) < ((4 * (2 * (d - 1) - 1) : \u2115) : \u211d) := by     have : 0 < 4 * (2 * (d - 1) - 1) := by omega     exact_mod_cast this   have key := Activate"
+    },
+    {
+      "name": "denominator_from_particle_moments",
+      "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+      "line": 335,
+      "unused": [
+        "hQ"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [unnormalized_norm_expansion]   unfold thermostatDenominator initialBeta particleAlpha particleBeta   field_simp   ring"
     },
     {
       "name": "det_surjective_onto_U1",
@@ -1860,6 +2359,18 @@
       "proof_preview": "by   have hH : 0 < H uniformTwo := by rw [H_uniformTwo]; exact Real.log_pos (by norm_num)   rw [casBroadcastH_redundancy N hN _ hH 0 le_rfl (by norm_num)]   sim"
     },
     {
+      "name": "dynamics_inertial",
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalEnergy.lean",
+      "line": 156,
+      "unused": [
+        "hI"
+      ],
+      "total_hypotheses": 10,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [hd.2.deriv]   field_simp"
+    },
+    {
       "name": "dynkinType_dimCollision_sound",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
       "line": 730,
@@ -1918,6 +2429,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   omega"
+    },
+    {
+      "name": "event_probability_regular",
+      "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
+      "line": 168,
+      "unused": [
+        "hv1"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hlo := mul_le_mul_of_nonneg_left (Real.neg_one_le_sin (N*phi)) hv   have hhi := mul_le_mul_of_nonneg_left (Real.sin_le_one (N*phi)) hv   have ha : 0 <"
     },
     {
       "name": "every_visibility_attainable",
@@ -2100,6 +2623,18 @@
       "proof_preview": "by   let q := activationBound (2 * \u03b2)   have hq : q \u2264 1 / 40 := by     have h := activationBound_le_two_mul (2 * \u03b2)     dsimp [q]     linarith   have hden : 0 <"
     },
     {
+      "name": "frequency_error_to_gradient",
+      "file": "PhysProof/Validation/CondensedMatter/CasimirResonanceBridge.lean",
+      "line": 42,
+      "unused": [
+        "h\u03b4"
+      ],
+      "total_hypotheses": 10,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   let w := frequency I (stiffness k b g)   have hw : 0 \u2264 w := Real.sqrt_nonneg _   have hc : 0 \u2264 I/b^2 := div_nonneg (le_of_lt hI) (sq_nonneg b)   have he : "
+    },
+    {
       "name": "fuelCostMin_le",
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
       "line": 1165,
@@ -2112,6 +2647,18 @@
       "proof_preview": "by   induction n with   | zero =>     have : t = 0 := by omega     subst this     exact le_rfl   | succ n ih =>     change min (fuelCostMin n x) (fuelCost (n + "
     },
     {
+      "name": "full_periods_exact",
+      "file": "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean",
+      "line": 151,
+      "unused": [
+        "hN"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [windowJoint_formula _ _ _ _ _ (by positivity)]   have h2 (d : \u211d) : cosineWindow a ((N:\u211d)*(2*Real.pi)) 2 d = 0 := by     simpa using cosineWindow_period"
+    },
+    {
       "name": "gapDetectorBitmap_correct",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
       "line": 486,
@@ -2122,6 +2669,30 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [\u2190 gapDetectorDirect_eq_hasGap]      have hlen := encodeBitmap_length spec      have hne : encodeBitmap spec \u2260 [] := by     intro h; simp [h] at hlen   "
+    },
+    {
+      "name": "gap_segment",
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalEnergy.lean",
+      "line": 102,
+      "unused": [
+        "hz"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro y hy   change 0 < z-b*x at hx   change 0 < z-b*y   rcases mem_uIcc.mp hy with h | h <;> rcases h with \u27e8h1,h2\u27e9   \u00b7 by_cases hb : 0 \u2264 b     \u00b7 nlinarith"
+    },
+    {
+      "name": "gaussian_cancels_norm_rate",
+      "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+      "line": 273,
+      "unused": [
+        "hQ"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold particleAlpha   field_simp   ring"
     },
     {
       "name": "generic_quantum_darwinism",
@@ -2182,6 +2753,30 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have h : 2 * M / (2 * M) = 1 := div_self (by positivity)   unfold gpTR   rw [h]   simp"
+    },
+    {
+      "name": "gradient_from_dynamics",
+      "file": "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean",
+      "line": 41,
+      "unused": [
+        "hb"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have he := harmonic_frequency_forced a.inertia (stiffness a.spring a.lever g)     A a.omega hA h   have hI0 := ne_of_gt hI   unfold TorsionalCalibration.gr"
+    },
+    {
+      "name": "gradient_recovered",
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalResonance.lean",
+      "line": 164,
+      "unused": [
+        "hb"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [inferredGradient, frequency_sq I (stiffness k b g) hI hK]   unfold stiffness   field_simp   <;> ring"
     },
     {
       "name": "gramResolvent_pow_maps_to_domain",
@@ -2328,6 +2923,18 @@
       "proof_preview": "\u27e8by linarith, hlink.1, hlink.2\u27e9"
     },
     {
+      "name": "herald_score_is_log_derivative",
+      "file": "PhysProof/Physics/Quantum/MetrologyDetectionChannel.lean",
+      "line": 306,
+      "unused": [
+        "hp1"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   cases o with   | none => simpa [heraldWeight, heraldScore] using hasDerivAt_const x (Real.log (1-eff))   | some b =>     cases b     \u00b7 have h := (((hasDeri"
+    },
+    {
       "name": "higgsMass_sq",
       "file": "PhysProof/Physics/GUT/ElectroweakHiggs.lean",
       "line": 256,
@@ -2426,7 +3033,7 @@
     {
       "name": "integral_exp_term_eq_sum_mul_expFeatureCoeff",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean",
-      "line": 160,
+      "line": 199,
       "unused": [
         "ht"
       ],
@@ -2640,6 +3247,18 @@
       "proof_preview": "by   have h_eq : t * yR + (1 - t) * yL - fx = t * (yR - fx) + (1 - t) * (yL - fx) := by ring   rw [h_eq]   calc |t * (yR - fx) + (1 - t) * (yL - fx)|       \u2264 |t"
     },
     {
+      "name": "log_gibbs_ratio",
+      "file": "PhysProof/Foundations/InformationThermodynamics/CanonicalFeedback.lean",
+      "line": 122,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [log_gibbs, log_gibbs]   unfold work freeEnergy   field_simp   ring"
+    },
+    {
       "name": "massCoefficient_pos",
       "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
       "line": 27,
@@ -2650,6 +3269,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hp : 0 < x := by linarith [hx.1]   unfold massCoefficient   positivity"
+    },
+    {
+      "name": "mass_ratio_bounds_with_correction",
+      "file": "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
+      "line": 225,
+      "unused": [
+        "heta"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hb := ratio_mem_of_bounded_offset hmodel hobs hoffset   have hlow : ratio \u2264 ratio * factor := by     simpa using mul_le_mul_of_nonneg_left hfactor.1 h"
     },
     {
       "name": "mathlib_debt_spectralMeasure_Ici_nonzero_of_excited",
@@ -2686,6 +3317,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [meanConditionalScore_eq_pooled_of_uniform C p huniform]   apply pooledScore_le   rwa [sixStateSuccess_eq_of_uniform C p huniform]"
+    },
+    {
+      "name": "mean_linear",
+      "file": "PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean",
+      "line": 68,
+      "unused": [
+        "hs"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hn' : (n : \u211d) \u2260 0 := by exact_mod_cast (Nat.ne_of_gt hn)   have h : linearEstimator n reference q0 slope0 =       (fun s => (1/(n*slope0))*count n s +"
     },
     {
       "name": "minSufficientFraction_ge_inv_card",
@@ -2772,6 +3415,18 @@
       "proof_preview": "by   have hstar := S.norm_star_apply_xi_le hy hband     (b := s+1) (fun u hu => le_trans hu.2 (by linarith))   have hexp : (Real.exp ((s+1)/2))^2 = Real.exp (s+"
     },
     {
+      "name": "monotone_ceiling",
+      "file": "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean",
+      "line": 135,
+      "unused": [
+        "hs"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [confused_affine]   have h := mul_le_mul_of_nonneg_left hc (show 0 \u2264 1-r.alpha-r.beta by linarith)   linarith"
+    },
+    {
       "name": "more_compute_beats_better",
       "file": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
       "line": 657,
@@ -2782,6 +3437,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hlt : searchSuccess p' k < 1 := by     unfold searchSuccess     have : 0 < (1 - p') ^ k := pow_pos (by linarith) k     linarith   exact ((searchSucces"
+    },
+    {
+      "name": "mse_linear",
+      "file": "PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean",
+      "line": 82,
+      "unused": [
+        "hs"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hn' : (n : \u211d) \u2260 0 := by exact_mod_cast (Nat.ne_of_gt hn)   have h : linearEstimator n reference q0 slope0 =       (fun s => (1/(n*slope0))*count n s +"
     },
     {
       "name": "multivariate_UAT_relu_mlp_certified",
@@ -2906,13 +3573,13 @@
     {
       "name": "norm_sub_vacuum_pow_nat_le",
       "file": "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean",
-      "line": 357,
+      "line": 391,
       "unused": [
         "h\u03a9norm"
       ],
       "total_hypotheses": 8,
       "confidence": "low",
-      "self_annotated": false,
+      "self_annotated": true,
       "proof_preview": "by   simpa only [centered, h\u03a9, inner_smul_right, mul_comm (inner \u2102 \u03a9 v)] using     norm_sub_zeroEnergy_pow_nat_le E h\u0394 ha hneg hgap n u v"
     },
     {
@@ -2942,7 +3609,7 @@
     {
       "name": "normal_leg_internalEven",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
-      "line": 175,
+      "line": 196,
       "unused": [
         "ha"
       ],
@@ -2966,7 +3633,7 @@
     {
       "name": "normal_leg_mem_closedPositiveEven",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
-      "line": 61,
+      "line": 80,
       "unused": [
         "ha"
       ],
@@ -3000,9 +3667,21 @@
       "proof_preview": "by      have huv_null : isNull (u + v) := by     unfold isNull SymBilinForm.eval at hu hv \u22a2     rw [minkowskiMetric.add_left u v (u + v), minkowskiMetric.add_ri"
     },
     {
+      "name": "observed_information_formula",
+      "file": "PhysProof/Physics/Quantum/MetrologyDetectionChannel.lean",
+      "line": 176,
+      "unused": [
+        "hp1"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [observedInformationPerPhoton, information_eq _ _ (ne_of_gt hp) (by linarith)]   rfl"
+    },
+    {
       "name": "odd_extent_step",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
-      "line": 367,
+      "line": 390,
       "unused": [
         "hodd"
       ],
@@ -3084,6 +3763,18 @@
       "proof_preview": "by   intro r\u2081 r\u2082 hr   unfold petzRecoveryBound   apply mul_le_mul_of_nonneg_left _ hC.le   apply Real.exp_le_exp.mpr            nlinarith"
     },
     {
+      "name": "physical_slab",
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalPotentialError.lean",
+      "line": 136,
+      "unused": [
+        "hg"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hb : |b*q| \u2264 |b| *A := by     rw [abs_mul]     exact mul_le_mul_of_nonneg_left hq (abs_nonneg b)   change 0 < z-b*q   linarith [le_abs_self (b*q)]"
+    },
+    {
       "name": "plaquette_isEmpty_of_le_one",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
       "line": 342,
@@ -3106,6 +3797,30 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have h2n : (0 : \u211d) < (2 : \u211d) ^ n := pow_pos (by norm_num) n   have hk\u2080_range : n * 2 ^ n \u2208 Finset.range (2 * n * 2 ^ n) := by     rw [Finset.mem_range]    "
+    },
+    {
+      "name": "point_derivative_insufficient",
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
+      "line": 187,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   refine \u27e8by norm_num [quadraticForce], ?_, ?_\u27e9   \u00b7 simpa using (quadratic_force_derivative 0 1 (2*(M+1)) 0 0).deriv   \u00b7 rw [quadratic_sharpness, abs_of_nonn"
+    },
+    {
+      "name": "poissonWeight_nonneg",
+      "file": "PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean",
+      "line": 64,
+      "unused": [
+        "hr"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold poissonWeight   positivity"
     },
     {
       "name": "polarized_balanced_coincidence",
@@ -3132,6 +3847,18 @@
       "proof_preview": "by                                            have hTsym : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa   have hTsa : IsSelfAdjoint T := hTsym.isSelfAdjoint   have hTpos "
     },
     {
+      "name": "positive_gradient_of_margin",
+      "file": "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean",
+      "line": 62,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 12,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have he := (tangent_gradient_interval F k b z x A C hF hC hb hx hA).1   linarith"
+    },
+    {
       "name": "potentialTest_relative_bound",
       "file": "PhysProof/Physics/Quantum/CoulombRelativeBound.lean",
       "line": 75,
@@ -3142,6 +3869,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hs := potentialTest_norm_sq_le Z f   have hm : \u03b5 * (2 * Z ^ 2 / \u03b5) = 2 * Z ^ 2 := by     field_simp   have hn : 0 \u2264 \u03b5 * \u2016schwartzEmbedding (kineticTes"
+    },
+    {
+      "name": "potential_error_identity",
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalPotentialError.lean",
+      "line": 62,
+      "unused": [
+        "hF"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have ht : Continuous (torque k b z F) := by unfold torque; fun_prop   have hk : Continuous (fun s : \u211d => stiffness k b (deriv F z)*s) := by fun_prop   rw ["
     },
     {
       "name": "pow_div_one_sub_le_two_mul",
@@ -3264,6 +4003,42 @@
       "proof_preview": "by   rw [CoulombDirac.energy_eq_scaledBinding a N k ha]   unfold quadraticEnergy binding massCoefficient reducedMass   field_simp [ne_of_gt (show 0 < 1 + rho by"
     },
     {
+      "name": "quadratic_symmetric",
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
+      "line": 179,
+      "unused": [
+        "hh"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold symmetricGradient quadraticForce   field_simp   ring"
+    },
+    {
+      "name": "quadrature_information",
+      "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
+      "line": 255,
+      "unused": [
+        "he1"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hp : 0 < eventProbability N eta V 0 := by simpa [eventProbability] using half_pos he   have hp1 : eventProbability N eta V 0 < 1 := by simp [eventProb"
+    },
+    {
+      "name": "quadrature_readout",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean",
+      "line": 101,
+      "unused": [
+        "hr"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   simp only [flux_readout a b ha hb r hab, sub_zero, Real.cos_sub,     Real.cos_pi_div_two, Real.sin_pi_div_two, mul_zero, mul_one, zero_add]   constructor <"
+    },
+    {
       "name": "quantumMutualInfo_nonneg",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
       "line": 809,
@@ -3300,6 +4075,18 @@
       "proof_preview": "by   set b := betaCoefficient_SUN N with hbdef   have hb : 0 < b := betaCoefficient_SUN_pos N (by omega)   refine \u27e81, one_pos, fun g hg _ => ?_\u27e9   have hstart :"
     },
     {
+      "name": "ratio_mem_of_bounded_offset",
+      "file": "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
+      "line": 214,
+      "unused": [
+        "hmodel"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rcases hobs with \u27e8hl, hh\u27e9   rcases abs_le.mp hoffset with \u27e8hel, heh\u27e9   constructor <;> linarith"
+    },
+    {
       "name": "rectangleBorder_subset_punctured_rect",
       "file": "PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean",
       "line": 159,
@@ -3322,6 +4109,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "Set.subset_diff.mpr \u27e8by apply RectSubRect' <;> tauto, rectangle_disjoint_singleton hp\u27e9"
+    },
+    {
+      "name": "reference_mse_information",
+      "file": "PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean",
+      "line": 104,
+      "unused": [
+        "hp1"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [mse_at_reference _ _ _ n hn hs,     information_eq _ _ (ne_of_gt hp) (by linarith)]   have hn' : (n : \u211d) \u2260 0 := by exact_mod_cast (Nat.ne_of_gt hn)   h"
     },
     {
       "name": "regularizedRadius_pos",
@@ -3434,7 +4233,7 @@
     {
       "name": "restricted_symbol_bound",
       "file": "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean",
-      "line": 72,
+      "line": 82,
       "unused": [
         "h\u03c4"
       ],
@@ -3526,6 +4325,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by         obtain \u27e8_, C\u2080, K, _, hK\u27e9 := hgap         refine \u27e8|C\u2080| + 1, by positivity, fun \u03c4 h\u03c4 => ?_\u27e9         let x : EuclideanSpace4 := (WithLp.equiv 2 (Fin 4 \u2192"
+    },
+    {
+      "name": "score_is_log_derivative",
+      "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
+      "line": 186,
+      "unused": [
+        "hp1"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   cases b   \u00b7 simpa [bitWeight, score] using       ((hasDerivAt_const x (1 : \u211d)).sub hf).log (show 1 - f x \u2260 0 by linarith)   \u00b7 simpa [bitWeight, score] usin"
     },
     {
       "name": "searchSuccess_tendsto_one",
@@ -3660,9 +4471,21 @@
       "proof_preview": "by   have h\u0394r : 0 < \u0394 - r := by linarith   set \u03b5 := min r (\u0394 - r) / 2 with h\u03b5_def   have h\u03b5_pos : 0 < \u03b5 := by positivity   have hE_nonzero := hE_support r hr_sp"
     },
     {
+      "name": "speedCorrection_bounds",
+      "file": "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
+      "line": 112,
+      "unused": [
+        "heta"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs : 0 < v + u := by linarith   have hv2 : 0 < v ^ 2 := sq_pos_of_pos hv   constructor   \u00b7 unfold speedCorrection     apply (le_div_iff\u2080 hs).2     lin"
+    },
+    {
       "name": "sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
-      "line": 721,
+      "line": 741,
       "unused": [
         "hc0"
       ],
@@ -3694,6 +4517,30 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold truncGram   have hpos : 0 < Real.sqrt (max (1 - t ^ 2) (1 / ((n : \u211d) + 1) ^ 2)) :=     Real.sqrt_pos.mpr (lt_of_lt_of_le (by positivity) (le_max_rig"
+    },
+    {
+      "name": "sqrt_remainder_bounds",
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalResonance.lean",
+      "line": 149,
+      "unused": [
+        "hx"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [sqrt_remainder_identity x hx1]   have hs : 0 \u2264 Real.sqrt (1-x) := Real.sqrt_nonneg _   have hu : Real.sqrt (1-x) \u2264 1 := (Real.sqrt_le_iff).mpr \u27e8by norm"
+    },
+    {
+      "name": "sqrt_remainder_identity",
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalResonance.lean",
+      "line": 140,
+      "unused": [
+        "hx"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs := Real.sq_sqrt (show 0 \u2264 1-x by linarith)   have hn := Real.sqrt_nonneg (1-x)   have hd : 1+Real.sqrt (1-x) \u2260 0 := by positivity   field_simp   nl"
     },
     {
       "name": "sqrt_search_exceeds_universe",
@@ -3770,7 +4617,7 @@
     {
       "name": "sum_exp_coefficient_nonneg",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean",
-      "line": 114,
+      "line": 152,
       "unused": [
         "ht"
       ],
@@ -3818,7 +4665,7 @@
     {
       "name": "tangent_leg_internalEven",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
-      "line": 191,
+      "line": 212,
       "unused": [
         "ha"
       ],
@@ -4082,7 +4929,7 @@
     {
       "name": "vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le",
       "file": "PhysProof/Targets/GridIsoperimetry.lean",
-      "line": 695,
+      "line": 698,
       "unused": [
         "hB"
       ],
@@ -4090,6 +4937,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   apply vonNeumannEntropy_le_linear_boundary_of_boundary_le \u03a9 h\u03a9   linarith [boundary_le_add_boundary_symmDiff A B]"
+    },
+    {
+      "name": "wavelengthPhase_ratio",
+      "file": "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
+      "line": 174,
+      "unused": [
+        "hmi"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply (div_eq_iff href).2   unfold wavelengthPhase   field_simp"
     },
     {
       "name": "weinbergAngle_at_GUT",
@@ -4141,10 +5000,10 @@
     }
   ],
   "stats": {
-    "total_findings": 336,
-    "findings_with_3plus": 17,
+    "total_findings": 405,
+    "findings_with_3plus": 21,
     "high_confidence": 14,
-    "low_confidence": 322,
+    "low_confidence": 391,
     "high_confidence_3plus": 3
   }
 }

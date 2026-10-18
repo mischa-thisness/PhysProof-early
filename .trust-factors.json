@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T15:24:56.085667+00:00",
+  "generated": "2026-10-18T00:27:54.464400+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -15682,17 +15682,41 @@
       "score": 100.0,
       "dominant_factor": "none",
       "cross_reports": []
+    },
+    {
+      "name": "classical_counts_with_background_floor",
+      "file": "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean",
+      "status": "done",
+      "proof_kind": "axiom_discharged",
+      "base": 40.0,
+      "base_reason": "axiom_discharged\u2192contagion.@L?",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        }
+      ],
+      "bonus": [
+        {
+          "name": "validation_anchored",
+          "value": 5.0
+        }
+      ],
+      "score": 45.0,
+      "dominant_factor": "base(axiom_discharged\u2192contagion.@L?)",
+      "cross_reports": []
     }
   ],
   "stats": {
-    "count": 709,
+    "count": 710,
     "excluded_stale": 157,
     "decile_histogram": [
       82,
       113,
       71,
       8,
-      58,
+      59,
       0,
       14,
       16,
@@ -15700,10 +15724,10 @@
       322
     ],
     "decile_sparkline": "\u2582\u2583\u2582 \u2581   \u2581\u2588",
-    "mean": 59.55,
+    "mean": 59.53,
     "median": 72.2,
-    "count_below_50": 332,
-    "done_count_below_50": 291,
+    "count_below_50": 333,
+    "done_count_below_50": 292,
     "ten_lowest": [
       {
         "name": "Wightman_to_OS",
@@ -15758,11 +15782,13 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-10-17T14:35:47.215448+00:00",
+    "prev_generated": "2026-10-17T15:24:56.085667+00:00",
     "prev_mean": 59.55,
-    "mean_delta": 0.0,
+    "mean_delta": -0.02,
     "changed": 0,
-    "new_declarations": [],
+    "new_declarations": [
+      "classical_counts_with_background_floor|PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean"
+    ],
     "removed_declarations": [],
     "top_movers": []
   },

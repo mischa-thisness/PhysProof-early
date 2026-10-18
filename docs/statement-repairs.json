@@ -40,6 +40,7 @@
         "assert_pure_kernel PhysProof.OSTheoryCollapse.hasMassGap_iff"
       ],
       "evidence_limit": "These collapse theorems are pure-kernel regressions of the current type; a full physical OS model is not thereby constructed.",
+      "prototype_extensions_note": "Prototype extensions s960-967 (2026-10-17): Sections 8-11 of SchwartzTestFunctions.lean specify a single-order real bilinear pairing on PositiveTimeSubmodule n, its null quotient OSPreHilbert B hB, symmetry lifts, and a forward time-translation semigroup osTimeTranslate with log-convexity; SchwartzPositiveControls.lean supplies a positive-time shiftedBump at every n, proves rank <= 1 and identity time evolution for translation-invariant reflectedProductForm L, refutes exponential decay for reflectedProductForm integralCLM, and builds a rank-one timeKernelForm on Test 1 with T(t) = exp(-t) id. The per-order bilinear IsOSReflectionPositive adopted at s963 has not been reviewed against Remaining OS specification item 3 (the reflected tensor-product form across orders), and no acceptance item changed.",
       "plan": "docs/STATEMENT-REPAIRS.md",
       "affected_targets": [
         {

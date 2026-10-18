@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T09:23:04.415196",
+  "generated": "2026-10-17T18:25:43.071297",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40207,15 +40207,14 @@
       ]
     },
     {
-      "description": "**What worked (corrected 2026-10-17):** Factoring the general even-torus link-reflection Gram kernel in `WilsonOSTransferKernel.lean` directly through `wilsonAction_link_split_even` and `crossingActionEven_glueEven` from `WilsonEvenTorusLinkReflection.lean` (`wilsonEvenOSKernel_kinetic_psd`).",
+      "description": "**What worked:** Factoring the general even-torus transfer kernel in `WilsonOSTransferKernel.lean` directly through `linkReflectionActionDecompEven` and `crossingActionEven_eq_sum_upper` from `WilsonE",
       "session": 957,
       "heading": "What worked",
       "sorry_refs": [
         "WilsonOSTransferKernel.lean",
-        "wilsonAction_link_split_even",
-        "crossingActionEven_glueEven",
+        "linkReflectionActionDecompEven",
+        "crossingActionEven_eq_sum_upper",
         "WilsonEvenTorusLinkReflection.lean",
-        "wilsonEvenOSKernel_kinetic_psd",
         "wilsonOSKernel_psd_of_factored_couplings"
       ]
     },
@@ -44538,6 +44537,13 @@
       "module": "Physics/QFT/Constructive/LatticeLimit",
       "session": 920,
       "strategy": "verification:s920-statement-reverify (kernel probes + 2 skeptics)",
+      "difficulty": "unknown"
+    },
+    {
+      "sorry": "latticeGapSurvivesContinuumLimit_unconditional",
+      "module": "Physics/QFT/Constructive/LatticeLimit",
+      "session": 958,
+      "strategy": "reclassified:overclaimed-rederivation: verification:rederivation",
       "difficulty": "unknown"
     },
     {
@@ -49458,6 +49464,21 @@
       "verdict": "NEUTRAL"
     },
     {
+      "strategy": "reclassified:overclaimed-rederivation: verification:rederivation",
+      "win_rate": 0.0,
+      "successes": 0,
+      "failures": 1,
+      "recency": 1.0,
+      "composite": 0.4,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        958
+      ],
+      "verdict": "NEUTRAL"
+    },
+    {
       "strategy": "triage:calibration-open-problem",
       "win_rate": 0.0,
       "successes": 0,
@@ -50632,9 +50653,9 @@
     "curated": 0,
     "journal_insights": 5547,
     "successful_attempts": 332,
-    "failed_attempts": 264,
+    "failed_attempts": 265,
     "activity_events": 51,
-    "effectiveness_scored": 364
+    "effectiveness_scored": 365
   },
   "by_module": {
     "Algebra/LieGroup": {
@@ -53312,6 +53333,11 @@
           "sorry": "latticeGapSurvivesContinuumLimit_unconditional",
           "strategy": "verification:s920-statement-reverify (kernel probes + 2 skeptics)",
           "session": 920
+        },
+        {
+          "sorry": "latticeGapSurvivesContinuumLimit_unconditional",
+          "strategy": "reclassified:overclaimed-rederivation: verification:rederivation",
+          "session": 958
         },
         {
           "sorry": "uv_stability",

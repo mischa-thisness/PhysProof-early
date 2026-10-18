@@ -13,6 +13,8 @@ execFileSync('python3', [fileURLToPath(new URL('../Papers/compassionate-intellig
 execFileSync('python3', [fileURLToPath(new URL('../Papers/materials-technology/build.py', import.meta.url))], { stdio: 'inherit' });
 // Keep the authored manuscript, reading edition and PDF receipt in agreement.
 execFileSync('python3', [fileURLToPath(new URL('../Papers/stochastic-superoptimization/build.py', import.meta.url)), '--check'], { stdio: 'inherit' });
+// Validate the retained reading edition; this check never runs a PDF compiler.
+execFileSync('python3', [fileURLToPath(new URL('../Papers/theophyseval-gpt6/build_web.py', import.meta.url)), '--check'], { stdio: 'inherit' });
 
 execFileSync('node', [fileURLToPath(new URL('../scripts/build-astra-nature.mjs', import.meta.url))], { stdio: 'inherit' });
 
@@ -113,7 +115,7 @@ await build({
   outfile: 'dist/index.js',
   charset: 'ascii',
   target: 'es2022',
-  loader: { '.woff2': 'binary', '.html': 'text', '.md': 'text', '.bib': 'text', '.pdf': 'binary', '.zip': 'binary' },
+  loader: { '.woff2': 'binary', '.html': 'text', '.md': 'text', '.bib': 'text', '.tex': 'text', '.pdf': 'binary', '.zip': 'binary' },
   plugins: [atlasVirtualModules],
   define: { __PP_BUNDLED_ROADMAP__: JSON.stringify(BUNDLED_ROADMAP) },
   // CRITICAL: minify MUST be true. Changing to false breaks the build output

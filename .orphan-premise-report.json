@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T22:25:47.978092+00:00",
+  "generated": "2026-10-18T00:15:00.007213+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4286,33 +4286,37 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 292,
-    "total_occurrences": 10869,
+    "distinct_symbols": 296,
+    "total_occurrences": 11331,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        875
+        928
+      ],
+      [
+        "Finset",
+        819
       ],
       [
         "List",
         811
       ],
       [
-        "Finset",
-        809
-      ],
-      [
         "Set",
-        534
+        535
       ],
       [
         "Measurable",
         509
       ],
       [
+        "Fintype",
+        363
+      ],
+      [
         "NormedAddCommGroup",
-        350
+        357
       ],
       [
         "Nat",
@@ -4320,19 +4324,15 @@
       ],
       [
         "InnerProductSpace",
-        324
-      ],
-      [
-        "Fintype",
-        321
-      ],
-      [
-        "Matrix",
-        271
+        331
       ],
       [
         "E",
-        258
+        304
+      ],
+      [
+        "Matrix",
+        275
       ],
       [
         "CompleteSpace",
@@ -4352,7 +4352,7 @@
       ],
       [
         "DecidableEq",
-        176
+        193
       ],
       [
         "NeZero",
@@ -4360,7 +4360,11 @@
       ],
       [
         "Continuous",
-        143
+        148
+      ],
+      [
+        "Bool",
+        133
       ],
       [
         "Group",
@@ -4368,23 +4372,19 @@
       ],
       [
         "Option",
-        119
+        123
       ],
       [
         "Measure",
         111
       ],
       [
-        "Bool",
+        "\u03b1",
         110
       ],
       [
         "P",
-        109
-      ],
-      [
-        "\u03b1",
-        108
+        110
       ],
       [
         "UInt8",
@@ -4393,6 +4393,10 @@
       [
         "HasDerivWithinAt",
         95
+      ],
+      [
+        "EuclideanSpace",
+        90
       ],
       [
         "Integrable",
@@ -4405,29 +4409,25 @@
       [
         "C",
         81
-      ],
-      [
-        "toStarSubalgebra",
-        80
       ]
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 149,
-    "total_occurrences": 4240,
+    "distinct_symbols": 159,
+    "total_occurrences": 4385,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        1135
+        1139
       ],
       [
         "L",
-        303
+        307
       ],
       [
         "State",
-        250
+        253
       ],
       [
         "Site",
@@ -4442,12 +4442,20 @@
         125
       ],
       [
+        "F",
+        95
+      ],
+      [
         "Stmt",
         90
       ],
       [
         "TorusPlaq",
         89
+      ],
+      [
+        "Configuration",
+        81
       ],
       [
         "GaugeGroup",
@@ -4458,20 +4466,16 @@
         76
       ],
       [
-        "Configuration",
-        75
-      ],
-      [
-        "F",
-        69
-      ],
-      [
         "QuaternionSphere",
         58
       ],
       [
         "unitary",
         57
+      ],
+      [
+        "Test",
+        56
       ],
       [
         "domain",
@@ -4486,20 +4490,16 @@
         50
       ],
       [
-        "Test",
-        46
+        "positiveTimeSubmodule",
+        42
       ],
       [
         "FiniteSpectrum",
         41
       ],
       [
-        "positiveTimeSubmodule",
-        40
-      ],
-      [
         "Spacetime",
-        39
+        40
       ],
       [
         "Activation",
@@ -4510,6 +4510,10 @@
         37
       ],
       [
+        "Q",
+        36
+      ],
+      [
         "Itinerary",
         36
       ],
@@ -4518,12 +4522,12 @@
         35
       ],
       [
-        "Q",
+        "QuantumState",
         35
       ],
       [
-        "QuantumState",
-        35
+        "OSPreHilbert",
+        33
       ],
       [
         "HalfConfig",
@@ -4532,10 +4536,6 @@
       [
         "SourceSpinBasis",
         32
-      ],
-      [
-        "OSPreHilbert",
-        31
       ]
     ]
   },
@@ -4597,15 +4597,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 761,
-    "declarations_parsed": 21323,
-    "prop_valued_defs": 125,
-    "prop_def_unfoldings": 143,
-    "definition_sites": 4951,
-    "producer_symbols": 1681,
-    "theorems_with_premises": 8702,
+    "files_scanned": 833,
+    "declarations_parsed": 23053,
+    "prop_valued_defs": 128,
+    "prop_def_unfoldings": 146,
+    "definition_sites": 5377,
+    "producer_symbols": 1728,
+    "theorems_with_premises": 9198,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 4240,
+    "data_alias_premises_skipped": 4385,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 87,

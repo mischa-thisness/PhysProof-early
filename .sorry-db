@@ -1,14 +1,14 @@
 {
-  "generated": "2026-10-17T16:30:37.496132",
+  "generated": "2026-10-17T18:25:41.443497",
   "stats": {
     "total": 9,
     "open": 8,
     "orphaned": 1,
     "total_sorry_tokens": 9,
-    "done": 651,
-    "done_historical": 822,
+    "done": 652,
+    "done_historical": 823,
     "provenance_census": {
-      "present": 668,
+      "present": 669,
       "axiomatized": 2,
       "vanished": 132,
       "missing": 23,
@@ -83,9 +83,9 @@
       },
       "10": {
         "open": 30,
-        "done": 13,
+        "done": 14,
         "open_tokens": 30,
-        "done_tokens": 13
+        "done_tokens": 14
       },
       "11": {
         "open": 2,
@@ -94,7 +94,7 @@
         "done_tokens": 4
       }
     },
-    "done_scanner_raw": 665,
+    "done_scanner_raw": 666,
     "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
   },
   "sorrys": [
@@ -27710,7 +27710,7 @@
       ],
       "attempts": 33,
       "last_attempt": "2026-10-17T09:14:05.507310",
-      "last_attempt_notes": "[partial] Proved proof-irrelevant congruence osTimeTranslate_congr, half-step factorization osInnerProduct_osTimeTranslate_self_eq_half, continuous log-convexity osInnerProduct_osTimeTranslate_self_sq_le, and discrete lattice-step log-convexity osInnerProduct_osTimeTranslate_pow_succ_self_sq_le (+22 pure-kernel decls in SchwartzTestFunctions.lean): Continuous and discrete OS semigroup log-convexity closed; next step is connecting vacuum-orthogonal OS inner product decay to the spectral gap lower bound",
+      "last_attempt_notes": "2026-10-17 (s967, F13 review): Per attempt #27 (s920 verdict: \"Do not land the degenerate close\") and the 2026-10-17 Schwartz-layer review (META/claude-project/schwartz-layer-review-2026-10-17.md), attempts #29-#33 are repair-prototype work in SchwartzTestFunctions.lean under decision s920-ostheory-test-function-restatement, not attempts on Wightman_massGap_implies_OS_massGap. SchwartzTestFunctions.lean defines no vacuum vector and its only translation-invariant witness (reflectedProductForm_integral) has T(t) = id and no decay; SchwartzPositiveControls.lean adds rank-one toy controls (shiftedBump, osPreHilbert_reflectedProductForm_integral_nontrivial, timeKernelForm with T(t) = e^{-t}\u00b7id) and negative controls (reflectedProductForm_integral_not_exponential_decay), with no Schwinger family, vacuum, or mass-gap definition.",
       "tags": [
         "likely-bug"
       ],
@@ -27961,6 +27961,7 @@
           "lines_written": 316
         }
       ],
+      "verification": "2026-10-17 (s967, F13 review): Attempts #29-#33 (s962, s963, s965, s966, s967) are repair-prototype work in PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean under decision s920-ostheory-test-function-restatement, not attempts on this statement. Its conclusion is kernel-equivalent to 0 < \u0394 over the collapsed legacy OSTheory (OSTheory_eq_trivial, exists_hasMassGap_iff), and Reconstruction.lean does not import SchwartzTestFunctions.lean or SchwartzPositiveControls.lean. Journal misnumbering noted: session-965.md:19 cites #25 (record is #31); session-964.md:19 cites attempt #33 on os_reconstruction_with_mass_gap (which has 0 attempts).",
       "proof_kind": "open"
     },
     {
@@ -29159,7 +29160,7 @@
       "status": "open",
       "difficulty": "unknown",
       "sorry_count": 1,
-      "description": "Refused constant-lambda escape (s579/s855/s904/s920; blocker restored 2026-10-17): rung-1 conclusion is equivalent to (\u2203 x : \u211d, 0 < x). Honest rung-3 restatement requires a spacing-dependent 4-D transfer operator with renormalised coupling \u03b2(a), transfer square root, spectral correlation decay, Balaban UV stability, and cluster expansion; no transfer square root or spectral decay is proved on the Wilson lattice.",
+      "description": "",
       "strategy": "Refused constant-lambda escape (s579/s855/s904/s920; blocker restored 2026-10-17): rung-1 conclusion is equivalent to (\u2203 x : \u211d, 0 < x). Honest rung-3 restatement requires a spacing-dependent 4-D transfer operator with renormalised coupling \u03b2(a), transfer square root, spectral correlation decay, Balaban UV stability, and cluster expansion; no transfer square root or spectral decay is proved on the Wilson lattice.",
       "reference": "",
       "estimated_lines": 0,
@@ -29447,8 +29448,7 @@
           "reclassified_by": "Gemini 4 Argon (Antigravity loop integrator)"
         }
       ],
-      "proof_kind": "open",
-      "last_real_attempt_session": 855
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -35616,8 +35616,7 @@
           "reclassified_by": "Gemini 4 Argon (Antigravity loop integrator)"
         }
       ],
-      "proof_kind": "open",
-      "last_real_attempt_session": 937
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -40083,6 +40082,43 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine",
+      "provenance": "present"
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean",
+      "line": 46,
+      "name": "theorem classical_counts_with_background_floor",
+      "kind": "theorem",
+      "decl_name": "classical_counts_with_background_floor",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "A finite classical intensity mixture with independent Poisson background still has an actual summed-count correlation at least one.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "antibunching_source_test",
+        "photon_counting_background"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: contagion.",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged",
       "provenance": "present"
     }
   ],
@@ -46566,6 +46602,23 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/InformationThermodynamics/CanonicalFeedback.lean",
+      "id": "canonical_feedback_work",
+      "label": "Canonical feedback \u2014 finite work-information bound",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "medium",
+      "blockedBy": [
+        "bayes_mixture"
+      ],
+      "desc": "Finite canonical preparation and outcome-dependent permutations yield a normalized Gibbs reference joint. Its relative entropy equals mutual information plus mean dissipated work in thermal units. Nonnegativity derives the feedback-work inequality, with zero likelihoods allowed, and the cyclic binary log-two ceiling. Finite-model theorem; continuum dynamics, controller costs and experimental calibration remain outside its scope.",
+      "ref": "Sagawa 2011, Hamiltonian Derivations of the Generalized Jarzynski Equalities under Feedback Control",
+      "url": "https://arxiv.org/abs/1105.5888",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
       "id": "gaia_simulation",
       "label": "Engulfing Gaia \u2014 the atom budget to simulate the biosphere into AWARENESS",
@@ -48672,6 +48725,51 @@
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 3
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/TheoPhysEvalGemini.lean",
+      "id": "theophyseval_gemini_compiled",
+      "label": "TheoPhysEval (arXiv:2610.16733, Gemini 4 Argon compiled)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "theophyseval_gemini_test",
+        "filter_precision",
+        "problem_renewal",
+        "verification_asymmetry"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "Complete source audit, benchmark matrix verification, mathematical physics formalization, and register-sort compilation of \"TheoPhysEval: Assessing AI agents at autonomous theoretical physics problem solving\" (A. Ramesh Chandra et al., arXiv:2610.16733v1, October 2026), authored and verified by Gemini 4 Argon (Google Antigravity). Compiles twenty claims and audit findings across six verdicts \u2014 6 provenInHouse \u00b7 3 modelledInHouse \u00b7 5 empiricallyAnchored \u00b7 2 selfApplied \u00b7 3 auditFinding \u00b7 1 outOfScope (theophyseval_gemini_claims_audit, by decide). Formalizes the complete 50-problem \u00d7 5-agent \u00d7 2-track binary score matrix from detailed_scores.tex, proving the exact pass totals (49, 46, 46, 46, 34, 31, 27, 25, 21, 26), the R/I union (49/50) and intersection (14/50 R, 18/50 I, 10/50 joint) hierarchy, GPT-6-Astra Repo dominance (every agent's R and I solved set is a subset of Astra_R), the exact complementarity of Astra_I (46/50) and Opus_I (46/50) whose union is 49/50, and the GLM 5.3 Electronic Structure Theory anomaly (0/4 on R in 325.219M tokens vs 4/4 on I in 153.942M tokens). Proves the core mathematical physics theorems underlying the benchmark's decisive problems: (1) the first-order scalar autonomous ODE no-turnaround theorem (autonomous_ode_no_opposite_sign_deriv_at_equal_values), proving that no C^1 scalar autonomous ODE f'(t) = G(f(t)) can decrease and then increase across the same value as in Figure 1 of autonomous-de (so the strict mathematical answer to the prompt is 0), alongside the exact delay cancellation 500*(-11/10)+550 = 0 of the Appendix B non-autonomous Riemann-Liouville fractional delay differential equation; (2) Seiberg duality quiver rank involution, rank-reduction characterization, toric degree-2 fixed points, and 16-step mutation certificates for the 12-, 13-, and 14-node quivers; (3) the crossing-symmetric higher-subtracted dispersion pi series cancellation identity and the d=7, k=3 hidden-zero Gegenbauer/EFT identity Xi = 11219/27; and (4) the exact Randall-Sundrum radion exponents, topological near-horizon dS_2 x S^2 quadratic system, and hyperbolic compactification FLRW scaling attractor lambda_eff^2 * p = 2. Zero sorrys, zero axioms.",
+      "relevance": "Connects TheoPhysEval's empirical evaluation of autonomous theoretical physics agents to PhysProof's ProofEconomy (FilterPrecision, Renewal) and VerificationAsymmetry foundations while independently auditing every reference, table entry, token cost, and problem specification in arXiv:2610.16733v1 from the perspective of Gemini 4 Argon.",
+      "diffRationale": "Full 50-row score matrix + 7 matrix/hierarchy theorems + 9 mathematical physics theorems across the benchmark themes + 3 ProofEconomy bridge theorems + Inductive TheoPhysEvalClaim (20) + TheoPhysEvalVerdict (6) + total classifier + 20 rfl exhibits + omnibus distribution by decide, all guarded with assert_no_sorry and assert_pure_kernel. Zero axioms, zero sorrys.",
+      "ref": "Ramesh Chandra et al., \"TheoPhysEval: Assessing AI agents at autonomous theoretical physics problem solving\", arXiv:2610.16733v1 (2026); Hugging Face dataset RameshChandra1/TheoPhysEval; scripts/theophyseval-gemini-4-argon.py",
+      "url": "https://arxiv.org/abs/2610.16733",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-10-17",
+      "links": [
+        {
+          "title": "TheoPhysEval, Compiled by Gemini 4 Argon (companion paper)",
+          "url": "https://physproof.thisness.us/theophyseval-gemini-4-argon",
+          "type": "paper"
+        },
+        {
+          "title": "TheoPhysEval (arXiv:2610.16733)",
+          "url": "https://arxiv.org/abs/2610.16733",
+          "type": "paper"
+        },
+        {
+          "title": "TheoPhysEval Dataset (Hugging Face)",
+          "url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval",
+          "type": "code"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
@@ -53289,6 +53387,45 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
+      "id": "josephson_two_mode",
+      "label": "Effective Josephson two-mode dynamics",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "josephson_dynamics_bridge"
+      ],
+      "blockedBy": [],
+      "desc": "Derives population transfer and local relative-phase dynamics from coupled complex amplitudes.",
+      "relevance": "Exposes the population-imbalance correction omitted by a prescribed affine phase.",
+      "ref": "Josephson (1962), Possible new effects in superconductive tunnelling",
+      "url": "https://doi.org/10.1016/0031-9163(62)91369-0",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/ThermalPartitionNoise.lean",
+      "id": "thermal_partition_noise",
+      "label": "Finite thermal and partition noise",
+      "phase": 3,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "witness_level": "declared",
+      "desc": "Constructs bidirectional transfer from independent occupation and transmission bits, deriving its signed mean and thermal-plus-partition variance. Finite independent channels are combined from an explicit product law.",
+      "relevance": "Explains why zero current and full transmission do not imply zero thermal noise. Carrier charge and the connection to stationary spectral density remain physical inputs.",
+      "ref": "Levitov, Lee and Lesovik (1996), section VI Eq. (49)",
+      "url": "https://doi.org/10.1063/1.531672",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
       "body": "# Tight-Binding Hamiltonian\n\nThis file defines the [tight-binding](https://en.wikipedia.org/wiki/Tight_binding)\nHamiltonian on a crystal lattice -- the simplest model that produces\n[band structure](https://en.wikipedia.org/wiki/Electronic_band_structure) and\n[band gaps](https://en.wikipedia.org/wiki/Band_gap).\n\n## Main definitions\n\n* `PhysProof.TightBindingHamiltonian` -- a tight-binding Hamiltonian\n  specified by hopping integrals and on-site energies\n* `PhysProof.sshModel` -- the [SSH model](https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model) with alternating hoppings\n* `PhysProof.TightBindingHamiltonian.toMatrix` -- the Hamiltonian as\n  a Hermitian matrix\n* `PhysProof.TightBindingHamiltonian.toUnboundedOperator` -- wrapped\n  as an UnboundedOperator with domain = top\n\n## Physics context\n\nThe [tight-binding model](https://en.wikipedia.org/wiki/Tight_binding)\napproximates electrons in a crystal as hopping between atomic orbitals\non lattice sites (the [LCAO method](https://en.wikipedia.org/wiki/Linear_combination_of_atomic_orbitals)):\n\n  H = - sum_{<i,j>} t_{ij} |i><j| + sum_i V_i |i><i|\n\nwhere t_{ij} is the hopping amplitude between sites i and j, and V_i\nis the on-site energy at site i. This is a bounded self-adjoint\noperator on C^N (finite-dimensional), making it the simplest nontrivial\ninstance of the spectral gap framework.\n\nThe key insight for PhysProof: a tight-binding Hamiltonian is a\nBOUNDED operator, so it wraps into UnboundedOperator with domain = top.\nIts [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))\n(= band gap) is exactly `HasMassGap` applied to this operator.\n\nThe [Hubbard model](https://en.wikipedia.org/wiki/Hubbard_model)\ngeneralizes tight-binding by adding electron-electron interactions, but\nthe non-interacting case here already captures band gaps.\n\n## Connection to Yang-Mills\n\nThis file bridges finite-dimensional linear algebra to the unbounded\noperator spectral framework used for the\n[Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/).\nThe `toUnboundedOperator` wrapper shows that `HasMassGap` applies\nuniformly from a 2-site SSH chain to infinite-dimensional QFT Hamiltonians.",
       "id": "tight_binding",
@@ -53362,6 +53499,130 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalCalibration.lean",
+      "id": "torsional_calibration",
+      "label": "Torsional calibration error propagation",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "casimir_calibration_bridge"
+      ],
+      "blockedBy": [
+        "torsional_resonance"
+      ],
+      "desc": "Bounds gradient error from four calibrated inputs and a positive lever floor.",
+      "relevance": "A resonance determines a gradient only with calibrated inertia, stiffness and geometry.",
+      "ref": "Decca et al. (2003), equation 2 and calibration paragraph",
+      "url": "https://arxiv.org/html/quant-ph/0306136v2",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalEnergy.lean",
+      "id": "torsional_energy",
+      "label": "Nonlinear torsional trajectories and energy barriers",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "hard",
+      "blocks": [
+        "casimir_energy_bridge"
+      ],
+      "blockedBy": [
+        "torsional_finite_motion"
+      ],
+      "desc": "Constructs local positive-gap solutions and derives energy-based nonescape.",
+      "relevance": "A force law now generates actual nonlinear motion with a proved conserved energy.",
+      "ref": "Decca et al. (2003), geometry and equation 2",
+      "url": "https://arxiv.org/html/quant-ph/0306136v2",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
+      "id": "torsional_finite_motion",
+      "label": "Force curvature over a finite excursion",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "casimir_finite_motion_bridge"
+      ],
+      "blockedBy": [
+        "torsional_resonance"
+      ],
+      "desc": "Bounds force and torque errors using curvature across the actual lever excursion.",
+      "relevance": "Finite motion needs curvature control; no nonlinear frequency law is claimed.",
+      "ref": "Decca et al. (2003), geometry and equation 2",
+      "url": "https://arxiv.org/html/quant-ph/0306136v2",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalLocalPotential.lean",
+      "id": "torsional_local_potential",
+      "label": "Positive-gap force and energy remainder",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "hard",
+      "blocks": [
+        "casimir_local_gap_bridge"
+      ],
+      "blockedBy": [
+        "torsional_potential_error"
+      ],
+      "desc": "Localizes Taylor and potential error to positive gaps and bounds an inverse-cube force.",
+      "relevance": "Singular contact need not be smoothed away to certify finite-amplitude energy barriers.",
+      "ref": "Decca et al. (2003), geometry and ideal sphere-plane force",
+      "url": "https://arxiv.org/html/quant-ph/0306136v2",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalPotentialError.lean",
+      "id": "torsional_potential_error",
+      "label": "Curvature bounds for nonlinear energy barriers",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "hard",
+      "blocks": [
+        "casimir_potential_bridge"
+      ],
+      "blockedBy": [
+        "torsional_energy"
+      ],
+      "desc": "Integrates the torque remainder into a cubic potential bound and sufficient barriers.",
+      "relevance": "A finite-amplitude curvature budget now certifies actual nonlinear confinement.",
+      "ref": "Decca et al. (2003), geometry and equation 2",
+      "url": "https://arxiv.org/html/quant-ph/0306136v2",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalResonance.lean",
+      "id": "torsional_resonance",
+      "label": "Force gradient to torsional resonance",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "casimir_resonance_bridge"
+      ],
+      "blockedBy": [],
+      "desc": "Derives effective stiffness from signed force and displacement, then harmonic frequency and a controlled linear approximation.",
+      "relevance": "A torsional frequency measures a local force gradient; absolute force and material predictions need separate calibration.",
+      "ref": "Decca et al. (2003), equation 2",
+      "url": "https://arxiv.org/abs/quant-ph/0306136",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -56289,6 +56550,111 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/AharonovBohmInterference.lean",
+      "id": "aharonov_bohm_interference",
+      "label": "Gauge transport and interference probabilities",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "aharonov_bohm_interference_bridge"
+      ],
+      "blockedBy": [],
+      "desc": "Finite U(1) edge transport, endpoint gauge cancellation, and normalized two-port Born probabilities with explicit path-record controls.",
+      "relevance": "Supplies a mathematical route from a discrete gauge connection to an observable fringe without assuming the fringe formula.",
+      "diffRationale": "Telescoping transport, complex amplitude algebra, probability normalization and populated controls.",
+      "ref": "Aharonov and Bohm, Physical Review 115, 485 (1959)",
+      "url": "https://doi.org/10.1103/PhysRev.115.485",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/AharonovBohmLocalMeasurement.lean",
+      "id": "aharonov_bohm_local_measurement",
+      "label": "Local path and record measurement operations",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "aharonov_bohm_local_detection_bridge"
+      ],
+      "blockedBy": [
+        "aharonov_bohm_phase_channel"
+      ],
+      "desc": "Derives commuting local projector operations and their joint Born law.",
+      "relevance": "Connects joint correlations to specified local readouts and paired labels.",
+      "ref": "Schwindt et al., Quantitative wave-particle duality and non-erasing quantum erasure (1999)",
+      "url": "https://arxiv.org/abs/quant-ph/9908072",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.lean",
+      "id": "aharonov_bohm_phase_channel",
+      "label": "Finite phase channels and accessible records",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "aharonov_bohm_phase_channel_bridge"
+      ],
+      "blockedBy": [
+        "aharonov_bohm_visibility"
+      ],
+      "desc": "Constructs a finite random-phase CPTP channel and its coherent record dilation.",
+      "relevance": "Equal reduced path densities imply equality for every path-only measurement.",
+      "ref": "Schwindt, Kwiat and Englert, Quantitative wave-particle duality (1999)",
+      "url": "https://arxiv.org/abs/quant-ph/9908072",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/AharonovBohmVisibility.lean",
+      "id": "aharonov_bohm_visibility",
+      "label": "Path records and interference visibility",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "aharonov_bohm_visibility_bridge"
+      ],
+      "blockedBy": [
+        "aharonov_bohm_interference"
+      ],
+      "desc": "Normalized record-valued path and splitter amplitudes derive partial fringe contrast, with orthogonal and complex-overlap controls.",
+      "relevance": "Connects explicit path-record amplitudes to observable interference while separating mathematical prediction from calibration.",
+      "diffRationale": "Inner-product interference, lossless normalization, attained contrast and populated readout controls.",
+      "ref": "Schwindt, Kwiat and Englert, Quantitative wave-particle duality and non-erasing quantum erasure (1999)",
+      "url": "https://arxiv.org/abs/quant-ph/9908072",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/AttemptedMeasurementTrials.lean",
+      "id": "attempted_measurement_trials",
+      "label": "Attempted measurements, losses and retained counts",
+      "domain": "quantum_info",
+      "phase": 3,
+      "difficulty": "medium",
+      "blocks": [
+        "qd_attempted_trials_bridge"
+      ],
+      "blockedBy": [
+        "binary_readout_channel"
+      ],
+      "desc": "Derives exact count probabilities from independent three-outcome attempts.",
+      "relevance": "Attempted and retained copies have different resource laws.",
+      "ref": "Chen et al. (2019), experimental context; finite attempted-trial law derived here",
+      "url": "https://arxiv.org/html/1808.07388v2",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
       "body": "# The Bekenstein Bound\n\n> \"The maximum entropy of a bounded physical system is proportional\n>  to the area of its boundary, not its volume.\"\n> \u2014 Jacob Bekenstein (1981)\n\nThe Bekenstein bound is the maximum amount of information (entropy) that\ncan be contained in a finite region of space with finite energy. In\nnatural units (\u210f = c = k_B = 1):\n\n  S \u2264 2\u03c0 R E\n\nwhere S = entropy (in nats), R = radius of circumscribing sphere,\nE = total energy (including rest mass).\n\n## Main definitions\n\n* `bekensteinBound` \u2014 the bound S \u2264 2\u03c0RE in natural units\n* `bekensteinBound_pos` \u2014 the bound is strictly positive for R, E > 0\n* `bekenstein_constrains_spectrum` \u2014 definitional bridge from `bekensteinMaxStates`\n  to its exponential form exp(2\u03c0RE) (a tautology by unfolding; the type\n  signature carries the content \u2014 see its docstring)\n\n## Connection to Digital Physics\n\nLandauer's principle (DigitalPhysicsBootstrap.lean) gives a LOWER bound\non energy per bit: E \u2265 n \u00b7 kT \u00b7 ln 2.\n\nBekenstein gives an UPPER bound on bits per region: S \u2264 2\u03c0RE.\n\nTogether they form a two-sided constraint on \"It from Bit\":\n- You need at least E energy to store n bits (Landauer)\n- A region of size R and energy E holds at most 2\u03c0RE bits (Bekenstein)\n\nThe BF tape in GapDetector.lean encodes a spectrum as bytes. The\nBekenstein bound constrains how many energy levels can be physically\nencoded in a region of given size \u2014 connecting the abstract `FiniteSpectrum`\nto physical realizability.\n\n## Casini's proof (2008)\n\nCasini showed the Bekenstein bound follows from positivity of relative\nentropy \u2014 a purely mathematical theorem. The key insight:\n- S is the relative entropy S(\u03c1 \u2225 \u03c1\u2080) between the excited and vacuum states\n- E is the modular energy (expectation of the modular Hamiltonian)\n- Positivity of relative entropy: S(\u03c1 \u2225 \u03c1\u2080) \u2265 0 gives the bound\n\nThis means the Bekenstein bound is not just an empirical observation:\nit is a mathematical consequence of quantum mechanics.\n\n## References\n\n- Bekenstein, J.D. (1981). \"Universal upper bound on the entropy-to-energy\n  ratio for bounded systems.\" Phys. Rev. D 23: 287-298.\n- Casini, H. (2008). \"Relative entropy and the Bekenstein bound.\"\n  Class. Quantum Grav. 25: 205021.\n- Bousso, R. (1999). \"A Covariant Entropy Conjecture.\" JHEP 07: 004.",
       "id": "bekenstein_bound",
@@ -56421,6 +56787,73 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean",
+      "id": "binary_readout_channel",
+      "label": "Binary confusion and outcome-dependent loss as POVMs",
+      "domain": "quantum_info",
+      "phase": 3,
+      "difficulty": "medium",
+      "blocks": [
+        "qd_readout_bridge"
+      ],
+      "blockedBy": [
+        "repeated_measurement_witness"
+      ],
+      "desc": "Constructs noisy measurement effects and derives uniform calibration and retained-outcome laws.",
+      "relevance": "A stated detector-error tolerance needs an operational measurement model.",
+      "ref": "Bourennane et al. (2004), witness Eq.1; readout extension derived here",
+      "url": "https://arxiv.org/html/quant-ph/0309043",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/BranchingStateCuts.lean",
+      "id": "branching_state_cuts",
+      "label": "Branching states \u2014 explicit product branches at every cut",
+      "domain": "quantum_info",
+      "phase": 2,
+      "difficulty": "hard",
+      "blocks": [
+        "qd_biseparable_bridge"
+      ],
+      "blockedBy": [
+        "branching_state_fidelity",
+        "ghz_bipartition_map"
+      ],
+      "witness_level": "declared",
+      "desc": "Constructs finite rotated product vectors, their cut factorizations and overlap products, supporting fidelity bounds across physical bipartitions.",
+      "relevance": "Replaces supplied cut decompositions with computational-basis product states and computed overlaps.",
+      "ref": "Chen et al., Science Bulletin 64, 580\u2013585 (2019), Eq.1; Bourennane et al., PRL 92, 087902 (2004), Appendix",
+      "url": "https://doi.org/10.1016/j.scib.2019.03.032",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/BranchingStateFidelity.lean",
+      "id": "branching_state_fidelity",
+      "label": "Nonorthogonal branches \u2014 sharp fidelity ceiling",
+      "domain": "quantum_info",
+      "phase": 2,
+      "difficulty": "hard",
+      "blocks": [
+        "qd_branching_b_bridge"
+      ],
+      "blockedBy": [
+        "ghz_fidelity_witness",
+        "ghz_bipartition_map"
+      ],
+      "witness_level": "declared",
+      "desc": "Constructs a Schmidt representation for balanced branches with a real local overlap and derives the resulting product-fidelity ceiling with an attaining product.",
+      "relevance": "Nonorthogonal branches require their own target-dependent fidelity witness; the balanced GHZ half threshold does not transfer unchanged.",
+      "ref": "Bourennane et al., Phys. Rev. Lett. 92, 087902 (2004), Appendix; Chen et al., Science Bulletin 64, 580\u2013585 (2019), Eq.1",
+      "url": "https://doi.org/10.1103/PhysRevLett.92.087902",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
       "id": "buzek_hillery_cloner",
       "label": "Bu\u017eek-Hillery Universal Cloner \u2014 5/6 Achieved",
@@ -56467,6 +56900,28 @@
           "type": "tool"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/ClassicalHOM.lean",
+      "id": "classical_hom_phase_bound",
+      "label": "Phase-randomized classical HOM bound",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "hom_dip_test"
+      ],
+      "blockedBy": [],
+      "desc": "Derives the one-half coincidence visibility ceiling for finite mixtures of nonnegative pulse energies with conditionally randomized effective phase at a balanced lossless splitter.",
+      "relevance": "Makes the classical comparison model explicit. First-order incoherence alone is insufficient; a phase-controlled counterexample reaches unit visibility. Applicability to a measured apparatus requires independent phase, overlap, normalization and detector calibration.",
+      "ref": "Sadana et al., Phys. Rev. A 100, 013839 (2019), equations 2-3 and Appendix A",
+      "url": "https://arxiv.org/abs/1810.01297",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -56612,6 +57067,106 @@
           "type": "wiki"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean",
+      "id": "finite_ensemble_witness",
+      "label": "Finite mixtures as density operators and fidelity measurements",
+      "domain": "quantum_info",
+      "phase": 3,
+      "difficulty": "medium",
+      "blocks": [
+        "qd_density_witness_bridge"
+      ],
+      "blockedBy": [
+        "branching_state_cuts"
+      ],
+      "desc": "Constructs density mixtures and target POVMs with a direct matrix Born identity.",
+      "relevance": "Connects overlap bounds to actual quantum states and an ideal observable.",
+      "ref": "Bourennane et al. (2004), witness Eq.1 and Appendix",
+      "url": "https://arxiv.org/html/quant-ph/0309043",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean",
+      "id": "finite_metrology_estimator",
+      "label": "Finite-sample calibrated phase estimator and aliasing risk",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "metrology_estimator_bridge"
+      ],
+      "blockedBy": [
+        "metrology_detection_channel"
+      ],
+      "desc": "Derives exact finite-sample estimator bias and MSE from normalized trial probabilities, with aliasing and correlated-trial controls.",
+      "relevance": "Local Fisher information alone does not determine global estimation error.",
+      "ref": "Okamoto et al. (2008), equations 1-5",
+      "url": "https://arxiv.org/abs/0804.0087",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "id": "ghz_bipartition_map",
+      "label": "GHZ \u2014 explicit maps for every nontrivial cut",
+      "phase": 2,
+      "difficulty": "medium-hard",
+      "blocks": [
+        "ghz_bipartition_bridge"
+      ],
+      "blockedBy": [
+        "ghz_fidelity_witness"
+      ],
+      "witness_level": "declared",
+      "desc": "Constructs computational-basis cut isometries for finite qubit registers and derives the balanced GHZ Schmidt identity for every nonempty proper subset. The finite product-mixture ceiling then uses these actual maps.",
+      "relevance": "Discharges the ideal target and bipartition representation obligation left explicit in the generic GHZ fidelity witness. Experimental state reconstruction remains separate.",
+      "ref": "Bourennane et al., Phys. Rev. Lett. 92, 087902 (2004), Appendix",
+      "url": "https://doi.org/10.1103/PhysRevLett.92.087902",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "id": "ghz_fidelity_witness",
+      "label": "GHZ fidelity \u2014 Schmidt and mixture witness",
+      "phase": 2,
+      "difficulty": "medium-hard",
+      "blocks": [
+        "qd_darwinism_test"
+      ],
+      "blockedBy": [],
+      "witness_level": "declared",
+      "desc": "Derives a product-state fidelity ceiling from orthonormal Schmidt families, then extends it to finite convex mixtures whose components may use different bipartitions. The one-half specialization needs balanced orthogonal Schmidt terms at every represented cut; arbitrary branching states do not inherit it.",
+      "relevance": "Supplies the mathematical witness behind a target-matched GHZ fidelity test while exposing the target-state assumptions.",
+      "ref": "Bourennane et al., Phys. Rev. Lett. 92, 087902 (2004), Appendix",
+      "url": "https://doi.org/10.1103/PhysRevLett.92.087902",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HOMDetectionResponse.lean",
+      "id": "hom_detection_response",
+      "label": "HOM detector response",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "hom_measurement_bridge"
+      ],
+      "desc": "Derives inefficient coincidence detection and HOM visibility.",
+      "relevance": "Explicit response model with externally calibrated assumptions.",
+      "ref": "PhysProof HOMMeasurementBridge; finite binary POVM postprocessing",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -56947,6 +57502,190 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/MetrologyConfidence.lean",
+      "id": "metrology_confidence",
+      "label": "Finite-trial confidence sets with calibration tolerance",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "metrology_confidence_bridge"
+      ],
+      "blockedBy": [
+        "finite_metrology_estimator"
+      ],
+      "desc": "Derives a finite-sample coverage bound from normalized independent trial weights and count moments, allowing a stated calibration tolerance.",
+      "relevance": "A local variance or sensitivity is not a finite-sample confidence guarantee.",
+      "ref": "Okamoto et al. (2008), equations 1-5; finite-sample extension derived here",
+      "url": "https://arxiv.org/abs/0804.0087",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/MetrologyDetectionChannel.lean",
+      "id": "metrology_detection_channel",
+      "label": "Detection loss, false positives and photon budgets",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "metrology_detection_bridge"
+      ],
+      "blockedBy": [
+        "metrology_optimal_phase"
+      ],
+      "desc": "Derives observable event probabilities and information loss from a finite detection channel.",
+      "relevance": "Discarded trials cost photons; false positives cannot recover lost information.",
+      "ref": "Navarrete et al. (2018), Eq. 4; Combes et al. (2014), Eqs. 21-23",
+      "url": "https://arxiv.org/abs/1710.08495",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/MetrologyOptimalPhase.lean",
+      "id": "metrology_optimal_phase",
+      "label": "Optimal photon-event bias and dark-fringe limit",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "metrology_optimal_phase_bridge"
+      ],
+      "blockedBy": [
+        "metrology_sensitivity"
+      ],
+      "desc": "Derives a global maximum of actual photon-normalized event information, an attaining physical phase, and the perfect-visibility dark limit.",
+      "relevance": "The strongest fringe slope need not give the most information, and a dark-endpoint limit differs from evaluation at zero probability.",
+      "ref": "Okamoto et al. (2008), equations 6-8",
+      "url": "https://arxiv.org/abs/0804.0087",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
+      "id": "metrology_sensitivity",
+      "label": "Photon event statistics and phase sensitivity",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "metrology_sensitivity_bridge"
+      ],
+      "blockedBy": [],
+      "desc": "Derives independent event-count variance, binary score information and photon-cost-normalized sensitivity from a declared interference fringe.",
+      "relevance": "Visibility and fringe frequency alone do not certify precision; unsuccessful trials consume resources too.",
+      "ref": "Okamoto et al. (2008), equations 1-5",
+      "url": "https://arxiv.org/abs/0804.0087",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
+      "id": "neutron_gravity_phase",
+      "label": "Neutron gravity \u2014 phase, mass ratio and finite-speed correction",
+      "phase": 2,
+      "difficulty": "medium",
+      "blocks": [
+        "neutron_interferometry_test"
+      ],
+      "blockedBy": [],
+      "witness_level": "declared",
+      "desc": "Derives the rectangular two-arm phase from constant-momentum path integrals and an explicit energy balance. Connects the leading uniform-gravity phase to the gravitational/inertial mass ratio via de Broglie kinematics, with a signed finite-speed correction and bounded-offset inference. Arm cancellation, fixed geometry and the phase law are model assumptions; crystal dynamics are not derived.",
+      "relevance": "Separates the gravitational response from the apparatus phase offset before using the COW measurement.",
+      "diffRationale": "Integral evaluation, energy factorization, nonzero-reference division and a quantitative remainder bound, guarded by pure-kernel checks.",
+      "ref": "Galiautdinov and Ryder (2017), Section 2, equations 1\u20137; distinct-mass and remainder extension here",
+      "url": "https://doi.org/10.1007/s10714-017-2241-8",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/PageWoottersClockPOVM.lean",
+      "id": "page_wootters_clock_povm",
+      "label": "Finite clock response and indistinguishable state noise",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "unified_validation"
+      ],
+      "blockedBy": [
+        "page_wootters_conditioning"
+      ],
+      "desc": "Constructs finite clock POVMs and derives Born probabilities and phase-moment fringes.",
+      "relevance": "Distinct states and clock responses can give the same complete restricted readout.",
+      "ref": "Moreva et al., Time from quantum entanglement: an experimental illustration (2014)",
+      "url": "https://arxiv.org/html/1310.4691v1",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/PageWoottersConditioning.lean",
+      "id": "page_wootters_conditioning",
+      "label": "Stationary singlet and clock-conditioned evolution",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "page_wootters_conditioning_bridge"
+      ],
+      "blockedBy": [],
+      "desc": "Derives clock-conditioned Born probabilities and dynamics from a stationary singlet.",
+      "relevance": "Separates global stationarity, relational probabilities, and clock resolution.",
+      "ref": "Moreva et al., Time from quantum entanglement: an experimental illustration (2014)",
+      "url": "https://arxiv.org/abs/1310.4691",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean",
+      "id": "page_wootters_finite_window",
+      "label": "Finite phase windows for a sequential clock instrument",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "hard",
+      "blocks": [
+        "page_wootters_finite_window_bridge"
+      ],
+      "blockedBy": [
+        "page_wootters_two_time_instrument"
+      ],
+      "desc": "Derives raw and conditional finite-window errors from actual sequential Born masses.",
+      "relevance": "Uniform finite windows need not reproduce the ideal complete-period clock law.",
+      "ref": "Moreva et al., Time from quantum entanglement: an experimental illustration (2014)",
+      "url": "https://arxiv.org/html/1310.4691v1",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/PageWoottersTwoTimeInstrument.lean",
+      "id": "page_wootters_two_time_instrument",
+      "label": "Sequential clock measurements and averaged joint probabilities",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "unified_validation"
+      ],
+      "blockedBy": [
+        "page_wootters_clock_povm"
+      ],
+      "desc": "Derives a normalized sequential instrument and full-period conditional clock laws.",
+      "relevance": "Initial selection and averaging order change the actual observable probabilities.",
+      "ref": "Moreva et al., Time from quantum entanglement: an experimental illustration (2014)",
+      "url": "https://arxiv.org/html/1310.4691v1",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
       "id": "pauli_algebra",
       "label": "Pauli Matrix Algebra",
@@ -56999,6 +57738,30 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/PhotonCountingBackground.lean",
+      "id": "photon_counting_background",
+      "label": "Independent photon background dilution",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "antibunching_background_bridge"
+      ],
+      "blockedBy": [
+        "semiclassical_photon_counting"
+      ],
+      "desc": "Derives independent Poisson background dilution from normalized product count probabilities.",
+      "relevance": "Keeps independent calibration and detector assumptions explicit in background correction.",
+      "ref": "Beveratos et al. (2001), background correction before equation 1",
+      "url": "https://arxiv.org/abs/quant-ph/0104028",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/PostselectedTeleportation.lean",
       "id": "postselected_teleportation",
       "label": "Postselected Teleportation \u2014 Successful-Trial Benchmark",
@@ -57010,6 +57773,27 @@
       ],
       "desc": "A finite measure-and-prepare instrument with an explicit failure effect obeys the sharp two-thirds bound on pooled successful six-state trials. Equal-weight conditional scores coincide with that score under uniform positive success; a nonuniform, everywhere-successful instrument separates the two scores.",
       "relevance": "Makes the success-event and averaging conventions in a classical teleportation benchmark explicit. This is a finite quantum-model theorem, not identification of experimental selection rules or authentication of measurements.",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean",
+      "id": "repeated_measurement_witness",
+      "label": "Independent repeated POVM trials and fixed all-success tests",
+      "domain": "quantum_info",
+      "phase": 3,
+      "difficulty": "medium",
+      "blocks": [
+        "qd_repeated_witness_bridge"
+      ],
+      "blockedBy": [
+        "finite_ensemble_witness"
+      ],
+      "desc": "Constructs a normalized product law from an actual binary Born measurement and derives exact finite all-success probability.",
+      "relevance": "A witness expectation requires a sampling model before it yields a finite-data decision guarantee.",
+      "ref": "Bourennane et al. (2004), witness Eq.1; finite repeated-test extension derived here",
+      "url": "https://arxiv.org/html/quant-ph/0309043",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -57087,6 +57871,66 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean",
+      "id": "semiclassical_photon_counting",
+      "label": "Semiclassical photon counting",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "antibunching_source_test"
+      ],
+      "blockedBy": [],
+      "desc": "Derives factorial count moments of finite Poisson mixtures.",
+      "relevance": "Connects an explicit conditional counting law to intensity moments.",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/SorkinDetectorResponse.lean",
+      "id": "sorkin_detector_response",
+      "label": "Three-path detector response and error propagation",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "sorkin_three_slit_test"
+      ],
+      "blockedBy": [],
+      "desc": "Derives background-subtracted three-path cancellation for a shared affine detector, propagates bounded errors through the actual measured normalization, and constructs a nonlinear-detector false-positive control.",
+      "relevance": "Connects additive complex path amplitudes to eight experimental readouts. Calibration of detector response, positive normalization and path stability are explicit obligations; a nonzero measured residual alone does not identify a failure of the Born rule.",
+      "ref": "Kauten et al., New J. Phys. 19, 033017 (2017), equation 4 and following normalization, supplemental S4",
+      "url": "https://arxiv.org/abs/1508.03253",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/SorkinEnsembleEstimator.lean",
+      "id": "sorkin_ensemble_estimator",
+      "label": "Three-path ensemble estimator and calibration",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "sorkin_three_slit_test"
+      ],
+      "blockedBy": [
+        "sorkin_detector_response"
+      ],
+      "desc": "Derives the ratio of averaged eight-setting contrasts and pair scales, with a covariance identity, calibrated error bound and finite-sample controls.",
+      "relevance": "Separates averaging ratios from dividing averaged terms. A deterministic calibration bound survives arbitrary dependence between cycles; statistical unbiasedness is a separate question.",
+      "ref": "Kauten et al., New J. Phys. 19, 033017 (2017), equations 4-5 and supplemental S4",
+      "url": "https://arxiv.org/abs/1508.03253",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -58649,6 +59493,101 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean",
+      "id": "casimir_calibration_bridge",
+      "label": "Calibrated force-gradient interval",
+      "domain": "validation",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "torsional_calibration"
+      ],
+      "desc": "Derives an interval from actual oscillator dynamics and bounded apparatus calibration errors.",
+      "relevance": "Same resonance can hide different gradients when apparatus parameters differ.",
+      "ref": "Decca et al. (2003), equation 2 and calibration paragraph",
+      "url": "https://arxiv.org/html/quant-ph/0306136v2",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean",
+      "id": "casimir_energy_bridge",
+      "label": "Populated nonlinear motion and barrier control",
+      "domain": "validation",
+      "phase": 10,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "torsional_energy"
+      ],
+      "desc": "Instantiates a moving nonlinear solution and checks strict energy barriers.",
+      "relevance": "The constructed motion differs from the tangent oscillator at its initial state.",
+      "ref": "Decca et al. (2003), geometry and equation 2",
+      "url": "https://arxiv.org/html/quant-ph/0306136v2",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean",
+      "id": "casimir_finite_motion_bridge",
+      "label": "Finite-motion gradient enclosure",
+      "domain": "validation",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "torsional_finite_motion"
+      ],
+      "desc": "Bounds a torque-derived gradient using excursion amplitude and force curvature.",
+      "relevance": "The secant estimate differs from tangent resonance and nonlinear frequency inference.",
+      "ref": "Decca et al. (2003), geometry and equation 2",
+      "url": "https://arxiv.org/html/quant-ph/0306136v2",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean",
+      "id": "casimir_local_gap_bridge",
+      "label": "Inverse-cube nonlinear confinement control",
+      "domain": "validation",
+      "phase": 10,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "torsional_local_potential"
+      ],
+      "desc": "Constructs moving singular-force dynamics on a positive gap and rejects center-only curvature.",
+      "relevance": "The local theorem has populated nonlinear witnesses without any smooth contact extension.",
+      "ref": "Decca et al. (2003), ideal sphere-plane force shape",
+      "url": "https://arxiv.org/html/quant-ph/0306136v2",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CasimirPotentialBridge.lean",
+      "id": "casimir_potential_bridge",
+      "label": "Sharp potential error and populated barrier certificate",
+      "domain": "validation",
+      "phase": 10,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "torsional_potential_error"
+      ],
+      "desc": "A moving nonlinear control satisfies the cubic certificate; a tangent-only test can fail.",
+      "relevance": "The curvature correction is attained and changes what an energy test can certify.",
+      "ref": "Decca et al. (2003), geometry and equation 2",
+      "url": "https://arxiv.org/html/quant-ph/0306136v2",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
       "body": "/- @experiment\n- name: casimir_force_lamoreaux\n  display_name: \"Casimir force ratio (Lamoreaux 1997)\"\n  lean_def: casimir_force_lamoreaux\n  value: 1.01\n  uncertainty: 0.05\n  unit: \"dimensionless\"\n  theory_bound: \"[0.9, 1.1]\"\n  theory_bound_name: \"QFT Casimir prediction\"\n  pass: true\n  reference: \"Lamoreaux, PRL 78, 5-8 (1997)\"\n  doi: \"10.1103/PhysRevLett.78.5\"\n  year: 1997\n  lab: \"Los Alamos\"\n- name: casimir_force_decca\n  display_name: \"Casimir force ratio (Decca 2003)\"\n  lean_def: casimir_force_decca\n  value: 1.000\n  uncertainty: 0.005\n  unit: \"dimensionless\"\n  theory_bound: \"[0.99, 1.01]\"\n  theory_bound_name: \"QFT Casimir prediction (precision)\"\n  pass: true\n  reference: \"Decca et al., PRL 91, 050402 (2003)\"\n  doi: \"10.1103/PhysRevLett.91.050402\"\n  year: 2003\n  lab: \"IUPUI\"\n- name: qhe_resistance\n  display_name: \"Quantum Hall resistance quantization (NIST)\"\n  lean_def: qhe_resistance\n  value: 1\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"Exact quantization\"\n  pass: true\n  reference: \"NIST QHE standard; von Klitzing, PRL 45, 494 (1980)\"\n  doi: \"10.1103/PhysRevLett.45.494\"\n  year: 2019\n  lab: \"NIST\"\n- name: qhe_alpha_inverse\n  display_name: \"Fine structure constant alpha^-1 (QHE + CODATA)\"\n  lean_def: qhe_alpha_inverse\n  value: 137.035999084\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED prediction\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2021\n  lab: \"CODATA\"\n  note: \"VALUE DEFECT (s921, owner decision pending) \u2014 CITATION REPAIRED: the value 137.035999084(21) is the CODATA-2018 adjustment (Tiesinga et al., RMP 93, 025010), but until s921 this row and the Lean record cited Morel et al., Nature 588, 61 (2020), DOI 10.1038/s41586-020-2964-7, whose own Rb-recoil value is 137.035999206(11) \u2014 122 x 10^-9 above the encoded centre (5.8 encoded half-widths, about 5.1\u03c3 in quadrature; the published 5.4\u03c3 figure is Cs-vs-Rb, Parker 2018 vs Morel 2020). The Morel value is kernel-excluded from this record's 1\u03c3 band by morel_value_outside_qhe_alpha_band. Numbers kept; owner decision whether to add Morel 2020 (with Parker 2018 and Fan 2023) as their own Measurements \u2014 the \u03b1-determination triple proposed in the ledger. Ledger: META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl (qhe_alpha_inverse row).\"",
       "id": "casimir_qhe_test",
@@ -58688,6 +59627,25 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CasimirResonanceBridge.lean",
+      "id": "casimir_resonance_bridge",
+      "label": "Casimir gradient readout and approximation bounds",
+      "domain": "validation",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "torsional_resonance"
+      ],
+      "desc": "Connects a calibrated torsional oscillator to gradient inference, bounded frequency error and a force-offset counterexample.",
+      "relevance": "Separates what a resonance determines from the archived absolute-force interval check.",
+      "ref": "Decca et al. (2003), equation 2",
+      "url": "https://arxiv.org/abs/quant-ph/0306136",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -58834,6 +59792,28 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean",
+      "id": "josephson_dynamics_bridge",
+      "label": "Conditional two-mode voltage inference",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "medium",
+      "blockedBy": [
+        "josephson_two_mode"
+      ],
+      "blocks": [],
+      "desc": "Derives voltage inference and its correction from two-mode phase derivatives.",
+      "relevance": "Separates energy-to-voltage calibration from the finite-population correction.",
+      "ref": "Josephson (1962); Smerzi et al. (1997), equations 2\u20133",
+      "url": "https://arxiv.org/abs/cond-mat/9706221",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -60001,6 +60981,101 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/MetrologyConfidenceBridge.lean",
+      "id": "metrology_confidence_bridge",
+      "label": "Calibrated finite-trial phase confidence and branch restriction",
+      "domain": "validation",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "metrology_confidence"
+      ],
+      "desc": "Specializes finite-sample coverage to the loss-channel fringe and proves its inverse on an explicit phase branch, with populated sample and alias controls.",
+      "relevance": "Confidence coverage, calibration and global identifiability are different claims.",
+      "ref": "Okamoto et al. (2008), equations 1-5; finite-sample extension derived here",
+      "url": "https://arxiv.org/abs/0804.0087",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/MetrologyDetectionBridge.lean",
+      "id": "metrology_detection_bridge",
+      "label": "Registration loss can erase the predicted metrology advantage",
+      "domain": "validation",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "metrology_detection_channel"
+      ],
+      "desc": "Bounds information at every phase after a specified 50 percent event registration channel.",
+      "relevance": "An ideal gain does not establish a gain after detection and charging all trials.",
+      "ref": "Okamoto et al. (2008); Navarrete et al. (2018); Combes et al. (2014)",
+      "url": "https://arxiv.org/abs/0804.0087",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/MetrologyEstimatorBridge.lean",
+      "id": "metrology_estimator_bridge",
+      "label": "Exact finite-trial detector-loss estimator and phase aliasing",
+      "domain": "validation",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "finite_metrology_estimator"
+      ],
+      "desc": "Calculates actual estimator error under the declared loss channel and proves an all-estimator phase-aliasing risk floor.",
+      "relevance": "Local sensitivity and global inference have distinct limits even with normalized data laws.",
+      "ref": "Okamoto et al. (2008), equations 1-5",
+      "url": "https://arxiv.org/abs/0804.0087",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/MetrologyOptimalPhaseBridge.lean",
+      "id": "metrology_optimal_phase_bridge",
+      "label": "Optimized metrology prediction and recorded interval",
+      "domain": "validation",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "metrology_optimal_phase"
+      ],
+      "desc": "Bounds the optimized model gain for recorded central visibility and exhibits its strict improvement over quadrature.",
+      "relevance": "Optimizing the declared event model does not authenticate experimental attribution, uncertainty or detector calibration.",
+      "ref": "Okamoto et al. (2008), equations 6-8",
+      "url": "https://arxiv.org/abs/0804.0087",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/MetrologySensitivityBridge.lean",
+      "id": "metrology_sensitivity_bridge",
+      "label": "Metrology sensitivity and recorded intervals",
+      "domain": "validation",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "metrology_sensitivity"
+      ],
+      "desc": "Applies the binary-event sensitivity derivation to fixed parameters and separates numerical interval membership from experimental provenance.",
+      "relevance": "A recorded visibility can clear a literal threshold yet fail to imply a sensitivity gain without an efficiency model.",
+      "ref": "Okamoto et al. (2008), equations 1-5",
+      "url": "https://arxiv.org/abs/0804.0087",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/MutationTest.lean",
       "body": "/- @experiment\n- name: z_mass_mutant_rejected\n  display_name: \"Z mass mutant (wrong value) correctly rejected\"\n  lean_def: z_mass_mutant\n  value: 100.0\n  uncertainty: 0.0020\n  unit: \"GeV\"\n  theory_bound: \"[88, 95]\"\n  theory_bound_name: \"EW precision fit\"\n  pass: false\n  reference: \"Mutation test (wrong Z mass)\"\n  doi: \"N/A\"\n  year: 2026\n  lab: \"PhysProof mutation test\"\n- name: alpha_inverse_mutant_rejected\n  display_name: \"alpha^-1 mutant (transposed digits) correctly rejected\"\n  lean_def: alpha_inverse_mutant\n  value: 137.035999717\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.035999156, 137.035999198]\"\n  theory_bound_name: \"CODATA 2022 1-sigma\"\n  pass: false\n  reference: \"Mutation test (transposed digits)\"\n  doi: \"N/A\"\n  year: 2026\n  lab: \"PhysProof mutation test\"",
       "id": "mutation_test",
@@ -60064,6 +61139,65 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/PageWoottersClockPOVMBridge.lean",
+      "id": "page_wootters_clock_povm_bridge",
+      "label": "Attained finite clock contrast and response ambiguity",
+      "domain": "validation",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "page_wootters_clock_povm"
+      ],
+      "desc": "Proves attained contrast from phase moments with positive clock normalization.",
+      "relevance": "Reduced contrast is conditional on a response law and cannot uniquely locate noise.",
+      "ref": "Moreva et al., Time from quantum entanglement: an experimental illustration (2014)",
+      "url": "https://arxiv.org/html/1310.4691v1",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/PageWoottersConditioningBridge.lean",
+      "id": "page_wootters_conditioning_bridge",
+      "label": "Relational fringe contrast and clock coarsening",
+      "domain": "validation",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "page_wootters_conditioning"
+      ],
+      "desc": "Links derived conditional-probability extrema to contrast and the preserved ideal ceiling.",
+      "relevance": "Erasing clock outcomes removes the fringe while preserving global stationarity.",
+      "ref": "Moreva et al., Time from quantum entanglement: an experimental illustration (2014)",
+      "url": "https://arxiv.org/abs/1310.4691",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean",
+      "id": "page_wootters_finite_window_bridge",
+      "label": "Populated finite-window bounds and short-window control",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "unified_validation"
+      ],
+      "blockedBy": [
+        "page_wootters_finite_window"
+      ],
+      "desc": "Certifies a long finite window and an exact short-window departure from the period law.",
+      "relevance": "Positive conditioning mass alone does not justify complete-period averaging.",
+      "ref": "Moreva et al., Time from quantum entanglement: an experimental illustration (2014)",
+      "url": "https://arxiv.org/html/1310.4691v1",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
       "id": "page_wootters_time_emergence_test",
       "label": "Page-Wootters Time Emergence \u2014 Moreva 2014",
@@ -60099,6 +61233,27 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/PageWoottersTwoTimeBridge.lean",
+      "id": "page_wootters_two_time_bridge",
+      "label": "Two-time clock probability bounds and protocol controls",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "unified_validation"
+      ],
+      "blockedBy": [
+        "page_wootters_two_time_instrument"
+      ],
+      "desc": "Bounds the source-matched ideal two-time law without changing experimental observations.",
+      "relevance": "Sequential projection and population weighting are substantive model choices.",
+      "ref": "Moreva et al., Time from quantum entanglement: an experimental illustration (2014)",
+      "url": "https://arxiv.org/html/1310.4691v1",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -61615,6 +62770,65 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean",
+      "id": "aharonov_bohm_interference_bridge",
+      "label": "Electron fluxon to half-fringe displacement",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "aharonov_bohm_interference",
+        "aharonov_bohm_test"
+      ],
+      "desc": "Connects the electron coupling and preserved superconducting fluxon to a derived two-port intensity, with charge-factor and distinguishable-path controls.",
+      "relevance": "Separates the model prediction of a half fringe from the stored experimental phase ratio and its unresolved uncertainty provenance.",
+      "diffRationale": "Combines discrete holonomy, complex amplitude Born probabilities, flux arithmetic and controls while preserving all data.",
+      "ref": "Osakabe et al., Physical Review A 34, 815 (1986)",
+      "url": "https://doi.org/10.1103/PhysRevA.34.815",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmLocalDetectionBridge.lean",
+      "id": "aharonov_bohm_local_detection_bridge",
+      "label": "Fixed local correlation test for specified extensions",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "aharonov_bohm_local_measurement"
+      ],
+      "desc": "Links sequential local readouts to joint correlations and a fixed five-copy test.",
+      "relevance": "Quantifies finite detection with fresh copies and coherent record-basis access.",
+      "ref": "Schwindt et al., Quantitative wave-particle duality and non-erasing quantum erasure (1999)",
+      "url": "https://arxiv.org/abs/quant-ph/9908072",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean",
+      "id": "aharonov_bohm_phase_channel_bridge",
+      "label": "Equal path readouts and distinct joint records",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "aharonov_bohm_phase_channel"
+      ],
+      "desc": "Compares specified coherent and classically flagged finite phase constructions.",
+      "relevance": "Access to a record changes which preparations can be distinguished.",
+      "ref": "Schwindt, Kwiat and Englert, Quantitative wave-particle duality (1999)",
+      "url": "https://arxiv.org/abs/quant-ph/9908072",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
       "id": "aharonov_bohm_test",
       "label": "Aharonov-Bohm Effect \u2014 Physical Reality of the Gauge Potential",
@@ -61647,6 +62861,50 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean",
+      "id": "aharonov_bohm_visibility_bridge",
+      "label": "Record-sensitive flux and quadrature readout",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "aharonov_bohm_visibility",
+        "aharonov_bohm_interference_bridge"
+      ],
+      "desc": "Composes finite transport with record-sensitive Born amplitudes and derives biased-reference orientation and quadrature controls.",
+      "relevance": "Connects explicit path-record amplitudes to observable interference while separating mathematical prediction from calibration.",
+      "diffRationale": "Inner-product interference, lossless normalization, attained contrast and populated readout controls.",
+      "ref": "Schwindt, Kwiat and Englert, Quantitative wave-particle duality and non-erasing quantum erasure (1999)",
+      "url": "https://arxiv.org/abs/quant-ph/9908072",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean",
+      "id": "antibunching_background_bridge",
+      "label": "Antibunching with independent Poisson background",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "photon_counting_background",
+        "antibunching_source_test"
+      ],
+      "desc": "The recorded subunit interval excludes classical counts plus independent Poisson background.",
+      "relevance": "Background robustness follows from actual joint moments with explicit independence.",
+      "ref": "Beveratos et al., Phys. Rev. A 64, 061802 (2001), background correction paragraph",
+      "url": "https://arxiv.org/abs/quant-ph/0104028",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -61774,6 +63032,28 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean",
+      "id": "ghz_bipartition_bridge",
+      "label": "Six-qubit GHZ \u2014 explicit all-cut fidelity bridge",
+      "phase": 10,
+      "difficulty": "medium-hard",
+      "blocks": [
+        "qd_darwinism_test"
+      ],
+      "blockedBy": [
+        "ghz_bipartition_map",
+        "ghz_fidelity_witness"
+      ],
+      "witness_level": "declared",
+      "desc": "The constructed six-qubit balanced GHZ target excludes every finite mixture of normalized products over nontrivial physical subsets from setting A's recorded fidelity interval. Target decomposition and cut isometries are now definitions and theorems, not supplied premises.",
+      "relevance": "Removes the ideal six-qubit target/cut construction gap while retaining the empirical fidelity-identification and statistical limitations.",
+      "ref": "Chen et al., Science Bulletin 64, 580\u2013585 (2019); Bourennane et al., Phys. Rev. Lett. 92, 087902 (2004)",
+      "url": "https://doi.org/10.1016/j.scib.2019.03.032",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
       "id": "hbt_coherence_test",
       "label": "Hanbury Brown-Twiss \u2014 g\u00b2(0) Photon Statistics Benchmarks",
@@ -61815,7 +63095,7 @@
     },
     {
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "body": "/- @experiment\n- name: hom_dip_hom_1987\n  display_name: \"HOM dip visibility (Hong-Ou-Mandel 1987 original)\"\n  lean_def: hom_dip_hom_1987\n  value: 0.83\n  uncertainty: 0.05\n  unit: \"dimensionless (visibility V)\"\n  theory_bound: \"[0.78, 0.88]\"\n  theory_bound_name: \"original HOM 1987 observation window\"\n  pass: true\n  reference: \"Hong, Ou & Mandel, PRL 59, 2044 (1987)\"\n  doi: \"10.1103/PhysRevLett.59.2044\"\n  year: 1987\n  lab: \"University of Rochester\"\n- name: hom_dip_on_chip_modern\n  display_name: \"HOM dip visibility (modern on-chip silicon photonics)\"\n  lean_def: hom_dip_on_chip_modern\n  value: 0.99\n  uncertainty: 0.01\n  unit: \"dimensionless (visibility V)\"\n  theory_bound: \"[0.98, 1.00]\"\n  theory_bound_name: \"near-ideal quantum indistinguishability\"\n  pass: true\n  reference: \"Lang et al., Optics Express 30, 26 (2022) (as previously cited). CITATION DEFECT (s921): the DOI 10.1364/OE.462442 does not resolve and no matching 2022 Optics Express on-chip HOM paper by Lang was found; numbers kept unchanged pending owner decision \u2014 see META/experimental-validation-2026-10-07/ledger-quantum_info.md\"\n  doi: \"\"\n  year: 2022\n  lab: \"NIST/NTU (as recorded; unverified)\"\n- name: hom_classical_ceiling\n  display_name: \"Classical (distinguishable-photon) ceiling on HOM visibility\"\n  lean_def: hom_classical_ceiling\n  value: 0.5\n  uncertainty: 0\n  unit: \"dimensionless (visibility V)\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Fearn-Loudon 1989 classical bound\"\n  pass: true\n  reference: \"Fearn & Loudon, JOSA B 6, 917 (1989)\"\n  doi: \"10.1364/JOSAB.6.000917\"\n  year: 1989\n  lab: \"(theoretical)\"",
+      "body": "/- @experiment\n- name: hom_dip_hom_1987\n  display_name: \"HOM dip visibility (Hong-Ou-Mandel 1987 original)\"\n  lean_def: hom_dip_hom_1987\n  value: 0.83\n  uncertainty: 0.05\n  unit: \"dimensionless (visibility V)\"\n  theory_bound: \"[0.78, 0.88]\"\n  theory_bound_name: \"original HOM 1987 observation window\"\n  pass: true\n  reference: \"Hong, Ou & Mandel, PRL 59, 2044 (1987)\"\n  doi: \"10.1103/PhysRevLett.59.2044\"\n  year: 1987\n  lab: \"University of Rochester\"\n- name: hom_dip_on_chip_modern\n  display_name: \"HOM dip visibility (modern on-chip silicon photonics)\"\n  lean_def: hom_dip_on_chip_modern\n  value: 0.99\n  uncertainty: 0.01\n  unit: \"dimensionless (visibility V)\"\n  theory_bound: \"[0.98, 1.00]\"\n  theory_bound_name: \"near-ideal quantum indistinguishability\"\n  pass: true\n  reference: \"Lang et al., Optics Express 30, 26 (2022) (as previously cited). CITATION DEFECT (s921): the DOI 10.1364/OE.462442 does not resolve and no matching 2022 Optics Express on-chip HOM paper by Lang was found; numbers kept unchanged pending owner decision \u2014 see META/experimental-validation-2026-10-07/ledger-quantum_info.md\"\n  doi: \"\"\n  year: 2022\n  lab: \"NIST/NTU (as recorded; unverified)\"\n- name: hom_classical_ceiling\n  display_name: \"Classical field HOM visibility ceiling (conditional phase model)\"\n  lean_def: hom_classical_ceiling\n  value: 0.5\n  uncertainty: 0\n  unit: \"dimensionless (visibility V)\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Fearn-Loudon 1989 classical bound\"\n  pass: true\n  reference: \"Fearn & Loudon, JOSA B 6, 917 (1989)\"\n  doi: \"10.1364/JOSAB.6.000917\"\n  year: 1989\n  lab: \"(theoretical)\"",
       "id": "hom_dip_test",
       "label": "Hong-Ou-Mandel Two-Photon Interference",
       "domain": "quantum_info",
@@ -61829,10 +63109,11 @@
         "consistency",
         "testable_prediction",
         "falsifiability",
-        "hong_ou_mandel"
+        "hong_ou_mandel",
+        "classical_hom_phase_bound"
       ],
       "desc": "Hong-Ou-Mandel dip visibility \u2014 the canonical two-photon bunching experiment that witnesses bosonic indistinguishability",
-      "relevance": "Connects unchanged HOM visibility records to a finite lossless two-mode bosonic derivation. A unitary beam splitter acting on normalized symmetric input gives zero balanced coincidence, while orthogonal internal labels give a nonzero one-half baseline. Partial polarization overlap yields visibility equal to its squared overlap. The experimental numbers remain external inputs; the modern record retains its citation defect and the universal classical-field ceiling remains cited.",
+      "relevance": "Connects unchanged HOM visibility records to bosonic state evolution and a derived classical comparison bound. A balanced unitary splitter gives zero identical-boson coincidence and a nonzero distinguishable baseline. Finite classical pulse mixtures obey the one-half visibility ceiling under explicit conditional phase moments; first-order incoherence alone does not suffice. Experimental provenance, phase calibration and detector identification remain external obligations.",
       "ref": "Hong, Ou & Mandel (1987), Fearn & Loudon (1989), Lang et al. (2022, citation unverified)",
       "url": "https://en.wikipedia.org/wiki/Hong%E2%80%93Ou%E2%80%93Mandel_effect",
       "integrity": "100",
@@ -61921,6 +63202,126 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean",
+      "id": "qd_attempted_trials_bridge",
+      "label": "Attempted-copy budgets and retained witness outcomes",
+      "domain": "quantum_info",
+      "phase": 3,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "attempted_measurement_trials"
+      ],
+      "desc": "Derives count events and fair versus selective-loss controls for lossy target measurements.",
+      "relevance": "Retained-sample success and sample availability are separate quantities.",
+      "ref": "Chen et al. (2019), supplementary tomography and detector discussion",
+      "url": "https://arxiv.org/html/1808.07388v2",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
+      "id": "qd_biseparable_bridge",
+      "label": "QD setting B \u2014 sharp all-cut biseparable ceiling",
+      "domain": "quantum_info",
+      "phase": 3,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "branching_state_cuts",
+        "qd_branching_b_bridge"
+      ],
+      "witness_level": "declared",
+      "desc": "Computes a common fidelity ceiling for the actual six-qubit B target across all nontrivial physical cuts, with attainment by the previously constructed photon-5 product.",
+      "relevance": "Completes the all-cut obligation while preserving the measured interval and separating a model-dependent witness from experimental reconstruction.",
+      "ref": "Chen et al., Science Bulletin 64, 580\u2013585 (2019), Eq.1 and \u00a7III; Bourennane et al., PRL 92, 087902 (2004), Appendix",
+      "url": "https://doi.org/10.1016/j.scib.2019.03.032",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean",
+      "id": "qd_branching_b_bridge",
+      "label": "QD setting B \u2014 explicit nonorthogonal cut",
+      "domain": "quantum_info",
+      "phase": 3,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "branching_state_fidelity",
+        "qd_darwinism_test"
+      ],
+      "witness_level": "declared",
+      "desc": "Constructs the six-qubit B target and its photon-5 cut, deriving a sharp product overlap for that cut and a product-mixture control at the recorded scalar fidelity.",
+      "relevance": "Tests the limits of a scalar fidelity witness for the nonorthogonal target. No global all-cut upper bound or tomography reconstruction is claimed.",
+      "ref": "Chen et al., Science Bulletin 64, 580\u2013585 (2019), Eq.1 and \u00a7III",
+      "url": "https://doi.org/10.1016/j.scib.2019.03.032",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+      "id": "qd_density_witness_bridge",
+      "label": "Density-operator witness for the six-photon branching target",
+      "domain": "quantum_info",
+      "phase": 3,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "finite_ensemble_witness"
+      ],
+      "desc": "Derives the target witness at actual densities and constructs low-fidelity controls.",
+      "relevance": "Distinguishes a negative witness from an inconclusive low target fidelity.",
+      "ref": "Chen et al. (2019), Eq.1 and tomography supplement; Bourennane et al. (2004), Eq.1",
+      "url": "https://arxiv.org/html/1808.07388v2",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
+      "id": "qd_readout_bridge",
+      "label": "Derived calibration for a noisy target-witness readout",
+      "domain": "quantum_info",
+      "phase": 3,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "binary_readout_channel",
+        "qd_repeated_witness_bridge"
+      ],
+      "desc": "Derives the repeated-test calibration premise from a fixed confusion channel and exhibits selection bias from asymmetric loss.",
+      "relevance": "Noisy readout can be bounded uniformly; retaining selected detections requires a separate denominator.",
+      "ref": "Chen et al. (2019), tomography supplement; detector model derived here",
+      "url": "https://arxiv.org/html/1808.07388v2",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean",
+      "id": "qd_repeated_witness_bridge",
+      "label": "Fixed finite-data target-witness certification",
+      "domain": "quantum_info",
+      "phase": 3,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "repeated_measurement_witness",
+        "qd_density_witness_bridge"
+      ],
+      "desc": "Derives a calibrated false-positive bound for a fixed all-success test from the actual target POVM and represented-mixture ceiling.",
+      "relevance": "Separates a hypothetical repeated binary test from reconstructed tomography fidelity and its reported uncertainty.",
+      "ref": "Chen et al. (2019), branching state B and tomography; repeated-test extension derived here",
+      "url": "https://arxiv.org/html/1808.07388v2",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
       "id": "quantum_algorithm_benchmarks_test",
       "label": "Quantum-Algorithm Benchmarks \u2014 Grover, Heisenberg, Magic-State",
@@ -61962,7 +63363,7 @@
     },
     {
       "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-      "body": "# Quantum Darwinism: the photonic branching-state test\n\nThe 2019 six-photon experiment (one system qubit, five environment\nqubits) prepared the branching states quantum Darwinism is about and\nmeasured the mutual-information plateau. The two preparation\nfidelities are the quantities the paper states WITH uncertainties;\nboth clear the GHZ-class biseparability ceiling F = 1/2, witnessing\nthe genuine multipartite branching structure.\n\n## Honesty notes\n1. The plateau curves themselves are graphical in both sources; the\n   2025 paper's full-environment value (\"about 1.83\" in units of the\n   system entropy, vs the theoretical ceiling 2) carries NO stated\n   numeric uncertainty, so it is cited in prose and deliberately NOT\n   encoded as a Measurement \u2014 fabricating an error bar to fill a field\n   would violate Core Principle 5.\n2. The inference \"F > 1/2 \u27f9 genuine multipartite entanglement\" is the\n   standard GHZ-class fidelity witness (G\u00fchne & T\u00f3th 2009, \u00a76.3); its\n   validity is a cited theorem of quantum information, not something\n   this file proves.\n3. Measuring a preparation fidelity is not measuring redundancy; the\n   cross-reference theorems connect the experiments to the in-tree GHZ\n   model whose plateau and ceiling are exact theorems.",
+      "body": "# Quantum Darwinism: the photonic branching-state test\n\nThe 2019 six-photon experiment (one system qubit, five environment\nqubits) prepared the branching states quantum Darwinism is about and\nmeasured the mutual-information plateau. The two preparation\nfidelities are the quantities the paper states WITH uncertainties;\nboth exceed 1/2 numerically. Only setting A supplies the balanced\northogonal target to which the one-half witness applies. Setting B\nhas nonorthogonal fragment branches and is not certified by this test.\n\n## Honesty notes\n1. The plateau curves themselves are graphical in both sources; the\n   2025 paper's full-environment value (\"about 1.83\" in units of the\n   system entropy, vs the theoretical ceiling 2) carries NO stated\n   numeric uncertainty, so it is cited in prose and deliberately NOT\n   encoded as a Measurement \u2014 fabricating an error bar to fill a field\n   would violate Core Principle 5.\n2. The one-half bound is derived in GHZFidelityWitness.lean from\n   balanced orthogonal Schmidt terms, normalized product components,\n   and finite convex mixtures across represented cuts. Part V connects\n   it to A with explicit target and cut representations. This is not\n   tomography reconstruction, a confidence-level calculation, or a\n   proof of which SLOCC entanglement class a state belongs to.\n3. Measuring a preparation fidelity is not measuring redundancy; the\n   cross-reference theorems connect the experiments to the in-tree GHZ\n   model whose plateau and ceiling are exact theorems.",
       "id": "qd_darwinism_test",
       "label": "Quantum Darwinism Photonic Test",
       "domain": "quantum_info",
@@ -61978,8 +63379,8 @@
         "falsifiability",
         "qd_objectivity_bound"
       ],
-      "desc": "First experimental anchor for the quantum-Darwinism stack \u2014 the six-photon branching-state fidelities of the 2019 photonic quantum simulator (Chen et al., Science Bulletin 64, 580), tested against the GHZ-class biseparability threshold F > 1/2 that witnesses the genuine multipartite branching structure quantum Darwinism requires.",
-      "relevance": "Quantum Darwinism's mutual-information plateau I(S:F) \u2248 S(\u03c1_S) was observed photonically (2019) and in superconducting circuits (2025), but no Measurement anchored it in Validation/. This file records the two branching-state preparation fidelities the photonic paper states WITH uncertainties (0.859\u00b10.002 and 0.703\u00b10.004), checks them against the biseparable ceiling 1/2, and cross-references the in-tree GHZ model (broadcastQubitSetup) whose exact plateau I(S:{i}) = S and ceiling I(S:univ) = 2S are the theorems the experiments' curves trace.",
+      "desc": "Six-photon branching-state fidelities from Chen et al. (2019). A tensor-product witness derives the one-half ceiling for the balanced orthogonal target of setting A. Setting B has nonorthogonal local branches and is explicitly excluded from that witness.",
+      "relevance": "Preserves both reported fidelities and their numerical windows, derives A's conditional entanglement witness from Schmidt geometry and convex mixtures, and separates that witness from the exact plateau and ceiling of the in-tree GHZ model. B's numerical window alone does not certify genuine multipartite entanglement.",
       "ref": "Chen et al. (2019), Touil et al. (2025), G\u00fchne & T\u00f3th (2009), Zurek (2009)",
       "url": "https://en.wikipedia.org/wiki/Quantum_Darwinism",
       "integrity": "100",
@@ -62008,6 +63409,26 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/SorkinEnsembleBridge.lean",
+      "id": "sorkin_ensemble_bridge",
+      "label": "Three-path ensemble calibration bridge",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "sorkin_three_slit_test"
+      ],
+      "blockedBy": [
+        "sorkin_ensemble_estimator"
+      ],
+      "desc": "Connects a ratio-of-averages null and deterministic calibration envelope to the unchanged stored Sorkin intervals. Does not authenticate apparatus errors or statistical coverage.",
+      "ref": "Kauten et al., New J. Phys. 19, 033017 (2017), equation 5 and table 2",
+      "url": "https://arxiv.org/abs/1508.03253",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -62352,6 +63773,46 @@
           "title": "Validation as Proof (methodology paper)",
           "url": "/validation-as-proof",
           "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+      "id": "theophyseval_gemini_test",
+      "label": "TheoPhysEval Validation (arXiv:2610.16733, Gemini 4 Argon)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "theophyseval_gemini_compiled"
+      ],
+      "blockedBy": [
+        "measurement",
+        "testable_prediction"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "Empirical benchmark measurements, API tariff verification, bibliographic audit counts, and local analytical/numerical physics solver checks for TheoPhysEval (Ramesh Chandra et al., arXiv:2610.16733v1, October 2026), evaluated and compiled by Gemini 4 Argon (Google Antigravity). Records the five baseline models' Repo (R) and Isolated (I) scores on the 50-problem benchmark (GPT-6-Astra 49/50 R, 46/50 I; Claude Opus 5.5 46/50 R, 46/50 I; Gemini 3.8 Flash 34/50 R, 31/50 I; DeepSeek-V4.1-Flash 27/50 R, 25/50 I; GLM 5.3 21/50 R, 26/50 I), the exact 11-theme problem partition (5+5+3+3+5+4+7+2+5+5+6 = 50), the recovered 3-component API pricing vectors (uncached input, cached input, output USD per 10^6 tokens) reproducing Table II and Table IV costs to within rounding (< $0.05), the live bibliographic verification of all 61 cited items in paper.bbl (plus 87 uncited entries and 3 corrupted placeholder author entries in ml_refs.bib), and exact rational verification of Gemini 4 Argon's local physics solutions (hidden-zero constraint Xi = 11219/27, Seiberg duality 16-step quiver mutation paths, Randall-Sundrum radion exponents, topological near-horizon radii R^2 = 4 and L^2 = 96/11, and hyperbolic compactification attractor p = 3/4).",
+      "relevance": "Anchors the empirical and mathematical audit of arXiv:2610.16733 in PhysProof's Validation layer with zero sorrys and zero axioms, providing kernel-checked Measurement records and rational identities consumed by PhysProof.Foundations.Metatheory.TheoPhysEvalGemini.",
+      "diffRationale": "Eight Measurement records + exact rational verification theorems for the 50-problem partition, model scores, bilinear API pricing law, bibliographic audit partition, and closed-form theoretical physics benchmark answers, all guarded by assert_no_sorry and assert_pure_kernel.",
+      "ref": "Ramesh Chandra et al., \"TheoPhysEval: Assessing AI agents at autonomous theoretical physics problem solving\", arXiv:2610.16733v1 (2026); Hugging Face dataset RameshChandra1/TheoPhysEval; scripts/theophyseval-gemini-4-argon.py",
+      "url": "https://arxiv.org/abs/2610.16733",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-10-17",
+      "links": [
+        {
+          "title": "TheoPhysEval (arXiv:2610.16733)",
+          "url": "https://arxiv.org/abs/2610.16733",
+          "type": "paper"
+        },
+        {
+          "title": "TheoPhysEval Dataset (Hugging Face)",
+          "url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval",
+          "type": "code"
         }
       ],
       "axiom_count": 0,

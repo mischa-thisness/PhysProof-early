@@ -42,6 +42,11 @@ import { P_VS_NP_PAPER_HTML } from './assets/p-vs-np-paper.js';
 import { LEARNING_CURVE_PAPER_HTML } from './assets/learning-curve-paper.js';
 import { MATH_2_0_PAPER_HTML } from './assets/math-2-0-paper.js';
 import { THEOPHYSEVAL_GEMINI_4_ARGON_PAPER_HTML } from './assets/theophyseval-gemini-4-argon-paper.js';
+import THEOPHYSEVAL_GPT6_HTML from '../../Papers/theophyseval-gpt6/index.html';
+import THEOPHYSEVAL_GPT6_TEX from '../../Papers/theophyseval-gpt6/main.tex';
+import THEOPHYSEVAL_GPT6_AUDIT from '../../Papers/theophyseval-gpt6/publication-audit.json';
+import THEOPHYSEVAL_GPT6_SOURCES from '../../Papers/theophyseval-gpt6/source-audit.json';
+import THEOPHYSEVAL_GPT6_WEB_RECEIPT from '../../Papers/theophyseval-gpt6/web-receipt.json';
 import STOCHASTIC_SUPEROPTIMIZATION_HTML from '../../Papers/stochastic-superoptimization/index.html';
 import STOCHASTIC_SUPEROPTIMIZATION_MD from '../../Papers/stochastic-superoptimization/paper.md';
 import STOCHASTIC_SUPEROPTIMIZATION_PDF from '../../Papers/stochastic-superoptimization/paper.pdf';
@@ -776,6 +781,50 @@ export default {
           headers: withSecurityHeaders({
             "Content-Type": "application/json; charset=utf-8",
             "Content-Disposition": 'attachment; filename="' + filename + '"',
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+
+      // Source-bound reading edition and exact TeX; no PDF artifact is published.
+      if (path === "/theophyseval-gpt6" || path === "/theophyseval-gpt6/") {
+        return new Response(withChrome(withLeanRefs(THEOPHYSEVAL_GPT6_HTML), "/theophyseval-gpt6"), {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path === "/theophyseval-gpt6/main.tex") {
+        return new Response(THEOPHYSEVAL_GPT6_TEX, { headers: withSecurityHeaders({
+          "Content-Type": "application/x-tex; charset=utf-8",
+          "Content-Disposition": 'attachment; filename="theophyseval-gpt6.tex"',
+          "Cache-Control": "public, max-age=300"
+        }) });
+      }
+      if (path === "/theophyseval-gpt6/publication-audit.json") {
+        return new Response(JSON.stringify(THEOPHYSEVAL_GPT6_AUDIT, null, 2) + '\n', {
+          headers: withSecurityHeaders({
+            "Content-Type": "application/json; charset=utf-8",
+            "Content-Disposition": 'attachment; filename="theophyseval-gpt6-publication-audit.json"',
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path === "/theophyseval-gpt6/source-audit.json") {
+        return new Response(JSON.stringify(THEOPHYSEVAL_GPT6_SOURCES, null, 2) + '\n', {
+          headers: withSecurityHeaders({
+            "Content-Type": "application/json; charset=utf-8",
+            "Content-Disposition": 'attachment; filename="theophyseval-gpt6-source-audit.json"',
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path === "/theophyseval-gpt6/web-receipt.json") {
+        return new Response(JSON.stringify(THEOPHYSEVAL_GPT6_WEB_RECEIPT, null, 2) + '\n', {
+          headers: withSecurityHeaders({
+            "Content-Type": "application/json; charset=utf-8",
+            "Content-Disposition": 'attachment; filename="theophyseval-gpt6-web-receipt.json"',
             "Cache-Control": "public, max-age=300"
           })
         });

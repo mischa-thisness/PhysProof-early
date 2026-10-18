@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T22:25:45.877787+00:00",
+  "generated": "2026-10-18T00:14:57.370079+00:00",
   "root": "PhysProof",
   "thresholds": {
     "sigma": 1000.0,
@@ -264,9 +264,9 @@
       "name": "HOMDipModernTest",
       "decl": "TestablePrediction HOMDipModernTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 327,
+      "line": 329,
       "measurement": "hom_dip_on_chip_modern",
-      "measurement_site": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean:196",
+      "measurement_site": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean:200",
       "detail": "paired measurement `hom_dip_on_chip_modern` has `doi := \"\"` (source = 'Lang et al., Optics Express 30, 26 (2022) \u2014 unverified; DOI unresolved (s921 CITATION DEFECT)')",
       "falsifying_outcome": "A reading of 0.99 \u00b1 0.01 outside the declared bound would fire the falsifier \u2014 but with no DOI there is no external record to re-check the datum against, so the refutation is unauditable."
     },
@@ -498,7 +498,7 @@
       "name": "ToyabeInfoEngineTest",
       "decl": "TestablePrediction ToyabeInfoEngineTest",
       "file": "PhysProof/Validation/InformationEngineTest.lean",
-      "line": 352,
+      "line": 353,
       "bound": "Set.Icc 0 (7/10)",
       "measurement": "toyabe_info_engine_work_ratio",
       "detail": "lower edge 0 sits at or below zero for a quantity classified nonnegative by construction (name-based) \u2014 that edge is dead",
@@ -630,7 +630,7 @@
       "name": "HOMClassicalCeilingTest",
       "decl": "TestablePrediction HOMClassicalCeilingTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 350,
+      "line": 352,
       "bound": "Set.Icc (0 : \u211d) (1 / 2)",
       "measurement": "hom_classical_ceiling",
       "detail": "lower edge 0 sits at or below zero for a quantity classified nonnegative by construction (name-based) \u2014 that edge is dead",
@@ -686,12 +686,12 @@
     }
   ],
   "stats": {
-    "files_scanned": 761,
-    "measurements_found": 397,
+    "files_scanned": 833,
+    "measurements_found": 405,
     "instances_found": 245,
     "instances_resolved": 245,
     "instances_numeric": 241,
-    "theorems_scanned": 13793,
+    "theorems_scanned": 14942,
     "stub_props": 52,
     "findings_count": 26,
     "informational_count": 31,

@@ -3,6 +3,17 @@
   "audited_on": "2026-10-12",
   "scope": "Explicit minimum concept mappings for every current paper/essay, Lean source directory and official manual (root manuals and docs/*.md). The module list is a discovery baseline, not a per-theorem semantic review. New modules, manuals, papers and source domains fail the coverage gate until their terminology is reviewed and the inventory or concept map is updated.",
   "papers": {
+    "Papers/theophyseval-gpt6": {
+      "terms": [
+        "lean4",
+        "formal-proof-axiom",
+        "kernel-pure",
+        "axiom-closure",
+        "verification-receipt",
+        "validation-as-proof"
+      ],
+      "scope": "Minimum existing glossary concepts for the TheoPhysEval GPT-6-Astra local audit: formal checking, dependency scope and verification receipts. Physics-specific models, numerical convergence and benchmark contamination are explained in the manuscript; this entry does not certify their scientific correctness."
+    },
     "Papers/stochastic-superoptimization": {
       "terms": [
         "brainfuck",

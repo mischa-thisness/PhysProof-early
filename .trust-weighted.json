@@ -1,10 +1,10 @@
 {
-  "generated": "2026-10-17T22:31:05.635346+00:00",
+  "generated": "2026-10-18T00:27:59.728786+00:00",
   "census_current": true,
-  "census_generated": "2026-10-17T22:23:54.895880+00:00",
-  "raw_headline_done": 651,
-  "trust_weighted_done": 600.95,
-  "trust_ratio": 0.9231,
+  "census_generated": "2026-10-18T00:13:58.411513+00:00",
+  "raw_headline_done": 652,
+  "trust_weighted_done": 601.35,
+  "trust_ratio": 0.9223,
   "per_bucket": {
     "genuine": {
       "count": 561,
@@ -32,12 +32,12 @@
       "contribution": 0.0
     },
     "axiom_discharged": {
-      "count": 69,
+      "count": 70,
       "by_level": {
         "-1": {
-          "count": 3,
+          "count": 4,
           "weight": 0.4,
-          "contribution": 1.2,
+          "contribution": 1.6,
           "level_name": "Unknown (defaulted to L4)"
         },
         "2": {
@@ -59,9 +59,9 @@
           "level_name": "Placeholder"
         }
       },
-      "total_contribution": 33.65,
-      "discharge_findings_total": 68,
-      "weighted_members": 69
+      "total_contribution": 34.05,
+      "discharge_findings_total": 69,
+      "weighted_members": 70
     }
   },
   "weights_used": {
@@ -102,8 +102,15 @@
       "line": 1748,
       "axiom": "jost_cpt_theorem",
       "reason": "unresolved discharge reference"
+    },
+    {
+      "theorem": "classical_counts_with_background_floor",
+      "file": "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean",
+      "line": 46,
+      "axiom": "contagion.",
+      "reason": "unresolved discharge reference"
     }
   ],
-  "unknown_axioms_count": 3,
+  "unknown_axioms_count": 4,
   "methodology": "Weights are applied per-bucket using `.proof-kind-summary.json` for genuine/specified/vacuous and the exact deduplicated classified sorry-db cohort for axiom-discharged. Direct and high-severity conclusion-defeq findings join by file/name/line; unresolved references receive the existing default weight and are disclosed. Resolved axiom chains use the least-trusted referenced axiom's existing weight. The total is the sum of contributions: count \u00d7 weight per bucket. The trust ratio is trust_weighted_done / raw_headline_done \u2014 a value below 1 indicates the kernel-honest count overstates trust because some 'done' entries lean on placeholder or extended physics axioms whose epistemological status is weaker than a Mathlib lemma."
 }

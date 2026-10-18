@@ -85,3 +85,9 @@ Lift the reflection-positive bilinear pairing `(positiveTimeReflectionPairing B)
 ## Sorry status changes
 
 None in `.sorry-db` open count (`0` sorrys added; `0` unverified R4 blocker records). Added 27 new pure-kernel declarations in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` (`fc8368025`), 13 new pure-kernel declarations in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean` (`3e0af2bcc`), and 12 new pure-kernel declarations in `PhysProof/Targets/GridIsoperimetry.lean` (`197c35aa8`).
+
+## Followup (2026-10-17 — Gemini 4 Argon (Antigravity loop integrator))
+
+Author: Gemini 4 Argon (Antigravity loop integrator).
+
+- **Correction to `:20`, `:68`, and `## In plain language` (`:64-66`):** At s963 no "shifted positive-time bump" existed in any version of `SchwartzTestFunctions.lean`. `reflectedProductForm_integral_ne_zero` proves only that `reflectedProductForm integralCLM` is nonzero on `Test n` when evaluated at `unitBump n`, which is not supported in positive time for `n ≥ 1`; nothing at s963 proved the quotient `OSPreHilbert` nontrivial (a positive-time `shiftedBump` and every-`n` quotient nontriviality were later added on 2026-10-17 in `SchwartzPositiveControls.lean`). Furthermore, the `Breaks down where` note in `## In plain language` (`confidence: 94`) omitted that at s963 the only witness in `SchwartzTestFunctions.lean` (`reflectedProductForm L`) had rank at most `1` and identity time evolution, nontriviality on the quotient was not yet proved, and the single-order quotient is not the OS reconstruction space. In `## Session audit` (`:74`), "100% pure-kernel" applies only to the session's newly added declarations, not to the whole repository build (547 impure declarations and 131 axioms at `5dd1fec87`; `META/claude-project/schwartz-layer-review-2026-10-17.md`).

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_fingerprint": "4b0bd199d504501826b3462df08efc7b47a45d4f598a6ed98a44087d30a9e869",
+  "source_fingerprint": "46b7cc65f6ba09da77dc80fcc95c2c07360cd4647bcf229b295313706a6f3a9e",
   "hub": {
     "name": "PhysProof.unified_validation_with_quantum_protocols",
     "file": "PhysProof/Validation/Unified.lean",
@@ -36,7 +36,7 @@
     "denominator": 18
   },
   "counts": {
-    "rows": 362,
+    "rows": 365,
     "registered": 261,
     "reviewed": 14,
     "source_audited": 0,
@@ -45,7 +45,7 @@
     "refutations": 88,
     "domains": {
       "information_theory": 47,
-      "other": 77,
+      "other": 80,
       "condensed_matter": 28,
       "cosmology_gravity": 42,
       "particle_physics": 89,
@@ -23460,6 +23460,126 @@
           "name": "PhysProof.biosphere_info_measurement",
           "file": "PhysProof/Validation/SolarComputeTest.lean",
           "line": 223,
+          "role": "observation",
+          "label": "Recorded input"
+        }
+      ]
+    },
+    {
+      "name": "theophyseval_total_problems",
+      "display_name": "TheoPhysEval: total graduate-level theoretical physics problems across 11 themes",
+      "lean_def": "theophyseval_total_problems",
+      "value": 50.0,
+      "uncertainty": 0.0,
+      "unit": "problems",
+      "theory_bound": "[50, 50]",
+      "theory_bound_name": "theophyseval_theme_partition_50 (5+5+3+3+5+4+7+2+5+5+6 = 50 across 11 themes)",
+      "reference": "Ramesh Chandra et al., TheoPhysEval, arXiv:2610.16733 (2026), Table I",
+      "doi": "10.48550/arXiv.2610.16733",
+      "year": 2026,
+      "lab": "TheoPhysEval Collaboration (60 physicists, Harbor evaluation harness)",
+      "source_file": "TheoPhysEvalGeminiTest.lean",
+      "domain": "other",
+      "dashboard_id": "theophyseval_gemini_test",
+      "phase": 10,
+      "witness_level": "intended",
+      "source_path": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+      "id": "theophyseval_total_problems-9b17d2d9",
+      "measurement": {
+        "name": "PhysProof.theophyseval_total_problems",
+        "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+        "line": 177
+      },
+      "claims": [],
+      "registered": false,
+      "metadata_pass": true,
+      "source_leads": [],
+      "review_status": "unreviewed",
+      "trail": [
+        {
+          "name": "PhysProof.theophyseval_total_problems",
+          "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+          "line": 177,
+          "role": "observation",
+          "label": "Recorded input"
+        }
+      ]
+    },
+    {
+      "name": "theophyseval_astra_repo_score",
+      "display_name": "TheoPhysEval: GPT-6-Astra problems solved on Repo (R) track",
+      "lean_def": "theophyseval_astra_repo_score",
+      "value": 49.0,
+      "uncertainty": 0.0,
+      "unit": "problems",
+      "theory_bound": "[49, 49]",
+      "theory_bound_name": "theophyseval_score_hierarchy (Astra R = 49/50, missing only autonomous-de)",
+      "reference": "Ramesh Chandra et al., TheoPhysEval, arXiv:2610.16733 (2026), Table III",
+      "doi": "10.48550/arXiv.2610.16733",
+      "year": 2026,
+      "lab": "TheoPhysEval Collaboration",
+      "source_file": "TheoPhysEvalGeminiTest.lean",
+      "domain": "other",
+      "dashboard_id": "theophyseval_gemini_test",
+      "phase": 10,
+      "witness_level": "intended",
+      "source_path": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+      "id": "theophyseval_astra_repo_score-b4cc2fa7",
+      "measurement": {
+        "name": "PhysProof.theophyseval_astra_repo_score",
+        "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+        "line": 188
+      },
+      "claims": [],
+      "registered": false,
+      "metadata_pass": true,
+      "source_leads": [],
+      "review_status": "unreviewed",
+      "trail": [
+        {
+          "name": "PhysProof.theophyseval_astra_repo_score",
+          "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+          "line": 188,
+          "role": "observation",
+          "label": "Recorded input"
+        }
+      ]
+    },
+    {
+      "name": "theophyseval_cited_references",
+      "display_name": "TheoPhysEval: cited bibliography items in paper.bbl verified live (61/61)",
+      "lean_def": "theophyseval_cited_references",
+      "value": 61.0,
+      "uncertainty": 0.0,
+      "unit": "references",
+      "theory_bound": "[61, 61]",
+      "theory_bound_name": "theophyseval_bibliography_partition (32 arXiv + 11 DOI + 3 Zenodo + 14 URL + 1 book = 61 cited; 61 cited + 87 uncited = 148 in ml_refs.bib)",
+      "reference": "Ramesh Chandra et al., TheoPhysEval, arXiv:2610.16733v1 source bundle (paper.bbl and ml_refs.bib)",
+      "doi": "10.48550/arXiv.2610.16733",
+      "year": 2026,
+      "lab": "Gemini 4 Argon (Google Antigravity bibliographic audit)",
+      "source_file": "TheoPhysEvalGeminiTest.lean",
+      "domain": "other",
+      "dashboard_id": "theophyseval_gemini_test",
+      "phase": 10,
+      "witness_level": "intended",
+      "source_path": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+      "id": "theophyseval_cited_references-9a70c379",
+      "measurement": {
+        "name": "PhysProof.theophyseval_cited_references",
+        "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+        "line": 254
+      },
+      "claims": [],
+      "registered": false,
+      "metadata_pass": true,
+      "source_leads": [],
+      "review_status": "unreviewed",
+      "trail": [
+        {
+          "name": "PhysProof.theophyseval_cited_references",
+          "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+          "line": 254,
           "role": "observation",
           "label": "Recorded input"
         }

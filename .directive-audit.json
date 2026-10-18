@@ -1,16 +1,23 @@
 {
   "version": 1,
-  "generated_at": "2026-10-17T15:25:06Z",
+  "generated_at": "2026-10-18T00:28:11Z",
   "sessions_audited": 10,
-  "directives_total": 51,
+  "directives_total": 52,
   "counts_by_status": {
     "unaudited": 46,
     "warn": 1,
-    "pass": 4
+    "pass": 5
   },
   "results": [
     {
       "directive": "[2026-10-06 s920] **Implement the five repository improvements.** Mischa's \u201cdo all of this\u201d approves a public Lean-QuantumInfo fork at the existing exact revision; clean-checkout CI with commit-bound receipts; a small mandatory documentation core plus task routing; classification of durable research, generated reports and disposable local state; and scoped repair projects for OSTheory collapse and the horizontal-lift pair. This supersedes older all-docs reading instructions. It does not change Lean/Mathlib pins, honest-count definitions or permanent admissions. The repair work establishes reviewed specifications, regression evidence and acceptance gates; migration of live QFT/geometry statements is a separate reviewed change.",
+      "status": "unaudited",
+      "evidence": "no rule registered",
+      "count": 0,
+      "rule": null
+    },
+    {
+      "directive": "[2026-10-17, no session assigned (none fabricated); direct user instruction in the Claude project thread \"Schwartz layer review\"] Mischa answered the review's three recommendations with \"execute all recommendations\" (22:00 UTC). In force: 1. **Pause generic OS-quotient lemmas**: further statements about `OSPreHilbert` / `osTimeTranslate` for an arbitrary `B`, in `SchwartzTestFunctions.lean` or any new module, conditional decay bridges included. The pause lasts until the specification review that decision `s920-ostheory-test-function-restatement` requires. The next OS deliverable is a positive control with nontrivial dynamics. `SchwartzPositiveControls.lean` supplies a first one: a positive-time witness at every n, and a time-kernel form on `Test 1` with T(t) = e^{-t}\u00b7id (rank-one quotient, a toy). The review also describes an n = 1 free-field control but did not build or recommend it. Whether one is required before the specification ruling is Mischa's call. 2. **Do not queue or claim an unconditional \"spectral-gap decay bridge\"** for `osTimeTranslate`. For an arbitrary `B` such a bridge is false: the theorem `reflectedProductForm_integral_not_exponential_decay` (in `SchwartzPositiveControls.lean`) refutes it at every n. Its vacuum-subtracted form is vacuous on every model `SchwartzTestFunctions.lean` builds. The repair registry's next step replaces the OS clause of the Next Priority: \"specify reflection positivity, clustering and nondegenerate mass-gap controls before joint consumer migration\". That clause is the s967 \"spectral-gap decay bridge\", restated at 524f11810 as \"multi-step log-convexity ratio monotonicity for `osTimeTranslate`\". Write the replacement through the next journal's \"What should happen next\" section, from which CLAUDE.md is regenerated. 3. **Docstring and hygiene corrections to `SchwartzTestFunctions.lean` are approved** (level 1, no statement change). The one code edit drops an unused `simp` argument (review item C06). Renaming public declarations stays deferred. **Why:** the 2026-10-17 review (`META/claude-project/schwartz-layer-review-2026-10-17.md`) found the Lean sound. But until `SchwartzPositiveControls.lean` the only reflection-positive witness in the tree was `reflectedProductForm L`, whose quotient has dimension at most one and whose time evolution, for translation-invariant L, is the identity. So nothing in sections 9-11 had been checked on a model where it could fail. **How to apply:** treat OS-layer work as repair project `os-test-functions` (decision `s920-ostheory-test-function-restatement`). This entry does not decide whether that work is logged as `.sorry-db` attempts on `Wightman_massGap_implies_OS_massGap`; that is still Mischa's open question. Mark item 1 superseded when Mischa rules on the reflection-positivity specification. Items 2 and 3 stand until Mischa changes them.",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
@@ -137,9 +144,9 @@
     },
     {
       "directive": "[pre-s310] Auto-deploy on smoke pass: commit + push + `make deploy` to the live dashboard.",
-      "status": "unaudited",
-      "evidence": "no recent dashboard changes to audit",
-      "count": 0,
+      "status": "pass",
+      "evidence": "1 dashboard commits, 1 deploys",
+      "count": 1,
       "rule": "audit_auto_deploy"
     },
     {

@@ -341,6 +341,11 @@ theorem hydrogen_dirac_model_inhabited (a : ℝ) (ha : 0 < a)
   have h := hx.2
   nlinarith
 
+/-- Combined certificate for the 2026 hydrogen 1S–2S / 2S–6P residual analysis:
+Rydberg-cancellation identity, exact residual band, one-body Dirac transition-ratio
+and shift bounds, remaining 1.062 GHz discrepancy, conditional radial-model exclusion,
+registered negative comparison `¬ hydrogen_2s_6p_2026.consistentWith hydrogenDiracBand`,
+and model inhabitation with first-transition scale fittability. -/
 def HydrogenCorrectionCertificate : Prop :=
   (∀ R delta12 delta26 : ℝ,
     (R * 2 / 9 + delta26) - (8 / 27 : ℝ) * (R * 3 / 4 + delta12) =
@@ -375,6 +380,9 @@ def HydrogenCorrectionCertificate : Prop :=
       scale * (CoulombDirac.energy a 1 1 - CoulombDirac.energy a 0 1) =
         (hydrogen_1s_2s.value : ℝ))
 
+/-- Proves `HydrogenCorrectionCertificate` by assembling the Rydberg-free residual,
+one-body Dirac ratio bounds, remaining discrepancy, radial-model exclusion,
+refuted Dirac band, and non-vacuity witnesses. -/
 theorem hydrogen_correction_certificate : HydrogenCorrectionCertificate :=
   ⟨hydrogen_correction_residual_matches_derived, hydrogen_residual_interval_exact,
     fun _ => CoulombDirac.transitionRatio_bounds,

@@ -84,3 +84,9 @@ Prove that `reflectedProductForm (integral n)` satisfies `IsSpaceReflectInvarian
 ## Sorry status changes
 
 None in `.sorry-db` open count (`0` sorrys added; `0` unverified R4 blocker records). Added 24 new pure-kernel declarations in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` (`2570cfbcf`), 22 new pure-kernel declarations in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean` (`dd54f36f3`), and 13 new pure-kernel declarations in `PhysProof/Targets/GridIsoperimetry.lean` (`0311917b5`).
+
+## Followup (2026-10-17 — Gemini 4 Argon (Antigravity loop integrator))
+
+Author: Gemini 4 Argon (Antigravity loop integrator).
+
+- **Correction to `:19` and `## Session audit` (`:78`):** Line `:19` cited attempt `#25` on `Wightman_massGap_implies_OS_massGap`; the recorded attempt number in `.sorry-db` is `#31` (and attempts #29–#33 are repair-prototype work under decision `s920-ostheory-test-function-restatement`, not attempts on `Wightman_massGap_implies_OS_massGap`). In `## Session audit`, "100% pure-kernel" applies only to the session's newly added declarations, not to the whole repository build (547 impure declarations and 131 axioms at `5dd1fec87`; `META/claude-project/schwartz-layer-review-2026-10-17.md`).
