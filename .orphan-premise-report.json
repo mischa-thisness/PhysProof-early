@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T03:42:38.462292+00:00",
+  "generated": "2026-10-18T04:35:19.376472+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4287,7 +4287,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 296,
-    "total_occurrences": 11397,
+    "total_occurrences": 11428,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -4328,7 +4328,7 @@
       ],
       [
         "E",
-        306
+        314
       ],
       [
         "Matrix",
@@ -4367,16 +4367,16 @@
         133
       ],
       [
+        "Measure",
+        128
+      ],
+      [
         "Group",
         123
       ],
       [
         "Option",
         123
-      ],
-      [
-        "Measure",
-        113
       ],
       [
         "\u03b1",
@@ -4391,12 +4391,12 @@
         105
       ],
       [
-        "HasDerivWithinAt",
-        95
+        "EuclideanSpace",
+        99
       ],
       [
-        "EuclideanSpace",
-        91
+        "HasDerivWithinAt",
+        95
       ],
       [
         "Integrable",
@@ -4414,7 +4414,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 159,
-    "total_occurrences": 4453,
+    "total_occurrences": 4457,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4598,14 +4598,14 @@
   },
   "stats": {
     "files_scanned": 838,
-    "declarations_parsed": 23183,
+    "declarations_parsed": 23233,
     "prop_valued_defs": 128,
     "prop_def_unfoldings": 146,
-    "definition_sites": 5392,
+    "definition_sites": 5398,
     "producer_symbols": 1731,
-    "theorems_with_premises": 9262,
+    "theorems_with_premises": 9290,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 4453,
+    "data_alias_premises_skipped": 4457,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 87,
