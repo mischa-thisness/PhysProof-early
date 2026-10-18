@@ -1,0 +1,27 @@
+{
+  "base_revision": "738ac9695d006856147b3abe485aed8c36e7ecd3",
+  "dependencies": [
+    "400d5a8cb739b2ef696a087d08844a438d89a9e1",
+    "8c42c448d5ad9071f6b24c99ace6af5dae4115e3",
+    "40046b96981b06a6c9dc6546985121297889140f"
+  ],
+  "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.MatrixLieGroup",
+  "exit_code": 0,
+  "jobs": 8272,
+  "source_sha256": {
+    "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean": "804cacbc358d517fe9eff02fafcd5d58611b8caee70fb6a18129eb61fae00bd2",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean": "c6330f0f8e821e05ba8fe7126e0cf9d0ece30933dd196fe2fa55306663e0e3ea",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean": "03905d5270dfe2e88c4ee467a737a8b28adf2e7271dae5ca67db767481cdf3f4"
+  },
+  "log_sha256": "0e6979b901f2d349882c1c5559a4edd21546e9c776cd503f1e86868ede3ba644",
+  "axiom_retirements": 1,
+  "original_type_preserved": true,
+  "original_subtype_preserved": true,
+  "kernel_closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "full_combined_build": "pending in separate latest-main cohort validation task",
+  "publication": "not performed by this worker"
+}
