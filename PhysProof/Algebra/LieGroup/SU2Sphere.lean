@@ -23,15 +23,29 @@ bijection from the compact space `SU(2)` onto the Hausdorff unit sphere
 * `S3` — abbreviation for `SphereCover.Sphere (EuclideanSpace ℝ (Fin 4))`, i.e.
   `Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1`.
 * `toR4` — the coordinate map `A ↦ (Re A₀₀, Im A₀₀, Re A₀₁, Im A₀₁)` into `ℝ⁴`.
-* `toSphere`, `equivSphere`, `homeomorphSphere` — the same map landing in `S3`, as a
-  bijection and as a homeomorphism `SpecialUnitaryGroup 2 ≃ₜ S3`.
+* `quatOne`, `quatConj`, `quatMul` — unit, conjugation, and Hamilton quaternion
+  multiplication on `EuclideanSpace ℝ (Fin 4)`.
+* `toSphere`, `equivSphere`, `homeomorphSphere`, `mulEquivSphere` — the map landing in
+  `S3`, as a bijection, as a homeomorphism `SpecialUnitaryGroup 2 ≃ₜ S3`, and as a
+  group isomorphism `SpecialUnitaryGroup 2 ≃* S3`.
 
 ## Main results
 
+* `SpecialUnitaryGroup.instIsTopologicalGroup` — `SpecialUnitaryGroup n` is a topological
+  group for every `n : ℕ`.
 * `entries_of_mem` — the second row of an `SU(2)` element is determined by the first:
   `A₁₁ = conj A₀₀` and `A₁₀ = -conj A₀₁`.
 * `norm_toR4`, `continuous_toR4`, `toR4_injective`, `toR4_surjective_sphere` — the four
   facts that make `toR4` a continuous bijection onto the unit sphere.
+* `norm_quatMul`, `quatMul_assoc`, `quatConj_quatMul_self`, `quatMul_quatConj_self` —
+  Euler's four-square norm multiplicativity and the unit-quaternion group laws on `ℝ⁴`.
+* `toR4_one`, `toR4_inv`, `toR4_mul` — `toR4` intertwines the matrix group operations of
+  `SU(2)` with quaternion unit, conjugation, and Hamilton multiplication on `ℝ⁴`.
+* `instGroupS3`, `instIsTopologicalGroupS3`, `mulEquivSphere` — `S3` is a compact
+  non-abelian topological group under Hamilton multiplication, isomorphic as a group and
+  homeomorphic as a space to `SpecialUnitaryGroup 2`.
+* `pauliI_mul_pauliJ_ne_pauliJ_mul_pauliI` — explicit Pauli-quaternion witness of
+  non-commutativity in `SU(2)` and `S3`.
 * `homeomorphSphere : SpecialUnitaryGroup 2 ≃ₜ S3`.
 * `simplyConnected : SimplyConnectedSpace (SpecialUnitaryGroup 2)`, pure-kernel.
 
@@ -40,9 +54,11 @@ bijection from the compact space `SU(2)` onto the Hausdorff unit sphere
 `MatrixLieGroup.lean` admits `π₁(SU(n)) = 0` for every `n ≥ 2` through the private
 axiom `su_n_simply_connected_axiom`, and its docstring names the explicit `SU(2) ≅ S³`
 homeomorphism as the missing first step of the textbook argument. This module
-constructs exactly that step in-house and derives the `n = 2` case of the admitted
-statement from the sphere theorem of `PhysProof.Topology.SphereCover`, so the base case
-of the induction no longer needs the axiom.
+constructs that step in-house, upgrades it to a topological-group isomorphism with the
+unit quaternions `S³ ⊆ ℝ⁴`, proves `IsTopologicalGroup (SpecialUnitaryGroup n)` for all
+`n`, and derives the `n = 2` case of the admitted statement from the sphere theorem of
+`PhysProof.Topology.SphereCover`, so the base case of the induction no longer needs the
+axiom.
 
 ## Where it breaks
 
@@ -55,20 +71,17 @@ What is NOT claimed:
   including `n = 2`. No discharge, narrowing or ledger closure is claimed here.
 * The fibration `SU(n-1) → SU(n) → S^(2n-1)` and the homotopy-lifting argument for
   `n ≥ 3` are not constructed.
-* `homeomorphSphere` is a homeomorphism of topological spaces only. No group structure
-  on `S³`, no Lie-group or smooth-manifold isomorphism, and no compatibility with
-  quaternion multiplication is stated or proved.
+* While `homeomorphSphere` and `mulEquivSphere` establish that `SU(2)` and `S³` are
+  isomorphic as topological groups, no smooth-manifold chart atlas or `LieGroup`
+  typeclass isomorphism is constructed here.
 * No Lean declaration outside `MatrixLieGroup.lean` consumes `simply_connected`. Splitting
   that theorem into a proved `n = 2` branch and an admitted `n ≥ 3` branch is a separate
   edit of `MatrixLieGroup.lean`, the axiom ledgers (`Axioms/MathLibDebt.lean`,
   `Util/AxiomCarriers.lean`, `docs/MATHLIB-BLOCKERS-REPORT.md` Gap 6) and the census,
   not done here.
-* The topology on `SpecialUnitaryGroup n` is the subtype topology of the Pi topology on
-  matrices (`MatrixLieGroup.lean`); the identity-evaluation `example` below shows the
-  homeomorphism has the expected coordinates, and the `¬ DiscreteTopology` control shows
-  the topology is not degenerate, but no `IsTopologicalGroup` instance is proved.
 
-Provenance: PhysProof original (2026-10-16). Inputs: the in-house `SpecialUnitaryGroup`
+Provenance: PhysProof original (2026-10-16; topological-group and quaternion-algebra
+bridge added 2026-10-18, s969). Inputs: the in-house `SpecialUnitaryGroup`
 type with its `TopologicalSpace`/`CompactSpace` instances, the in-house
 `SphereCover.sphere_three_simplyConnected`, and Mathlib's
 `Continuous.homeoOfEquivCompactToT2`, `Homeomorph.toHomotopyEquiv` and
@@ -76,6 +89,27 @@ type with its `TopologicalSpace`/`CompactSpace` instances, the in-house
 -/
 
 namespace PhysProof
+namespace SpecialUnitaryGroup
+
+/-- Multiplication on `SpecialUnitaryGroup n` is continuous for the subtype-of-Pi
+topology on `Matrix (Fin n) (Fin n) ℂ`. -/
+instance instContinuousMul (n : ℕ) : ContinuousMul (SpecialUnitaryGroup n) where
+  continuous_mul :=
+    Continuous.subtype_mk
+      ((continuous_subtype_val.comp continuous_fst).matrix_mul
+        (continuous_subtype_val.comp continuous_snd)) _
+
+/-- Inversion on `SpecialUnitaryGroup n` (`A⁻¹ = Aᴴ`) is continuous for the
+subtype-of-Pi topology on `Matrix (Fin n) (Fin n) ℂ`. -/
+instance instContinuousInv (n : ℕ) : ContinuousInv (SpecialUnitaryGroup n) where
+  continuous_inv :=
+    Continuous.subtype_mk continuous_subtype_val.matrix_conjTranspose _
+
+/-- `SpecialUnitaryGroup n` is a topological group for every `n : ℕ`. -/
+instance instIsTopologicalGroup (n : ℕ) : IsTopologicalGroup (SpecialUnitaryGroup n) := {}
+
+end SpecialUnitaryGroup
+
 namespace SpecialUnitaryGroup.SU2
 
 noncomputable section
@@ -224,15 +258,202 @@ theorem simplyConnected : SimplyConnectedSpace (SpecialUnitaryGroup 2) :=
   haveI := SphereCover.sphere_three_simplyConnected
   homeomorphSphere.toHomotopyEquiv.simplyConnectedSpace
 
+/-! ### Quaternion algebra on `ℝ⁴` and topological-group isomorphism `SU(2) ≃* S³` -/
+
+/-- The quaternion identity `(1, 0, 0, 0)` in `ℝ⁴`. -/
+def quatOne : EuclideanSpace ℝ (Fin 4) :=
+  WithLp.toLp 2 ![1, 0, 0, 0]
+
+/-- `quatOne` has unit norm in `ℝ⁴`. -/
+theorem norm_quatOne : ‖quatOne‖ = 1 := by
+  rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one, Fin.sum_univ_four]
+  simp [quatOne]
+
+/-- Quaternion conjugation on `ℝ⁴`: `(x₀, x₁, x₂, x₃) ↦ (x₀, -x₁, -x₂, -x₃)`. -/
+def quatConj (x : EuclideanSpace ℝ (Fin 4)) : EuclideanSpace ℝ (Fin 4) :=
+  WithLp.toLp 2 ![x 0, -x 1, -x 2, -x 3]
+
+/-- Quaternion conjugation is an involution on `ℝ⁴`. -/
+theorem quatConj_quatConj (x : EuclideanSpace ℝ (Fin 4)) : quatConj (quatConj x) = x := by
+  ext i
+  fin_cases i <;> simp [quatConj]
+
+/-- Quaternion conjugation preserves the Euclidean norm on `ℝ⁴`. -/
+theorem norm_quatConj (x : EuclideanSpace ℝ (Fin 4)) : ‖quatConj x‖ = ‖x‖ := by
+  rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
+  congr 1
+  rw [Fin.sum_univ_four, Fin.sum_univ_four]
+  simp [quatConj, Real.norm_eq_abs, sq_abs]
+
+/-- Quaternion conjugation is continuous on `ℝ⁴`. -/
+theorem continuous_quatConj : Continuous quatConj := by
+  unfold quatConj
+  refine (PiLp.continuous_toLp (p := 2) (β := fun _ : Fin 4 => ℝ)).comp
+    (continuous_pi fun i => ?_)
+  fin_cases i
+  · exact PiLp.continuous_apply 2 (fun _ : Fin 4 => ℝ) 0
+  · exact (PiLp.continuous_apply 2 (fun _ : Fin 4 => ℝ) 1).neg
+  · exact (PiLp.continuous_apply 2 (fun _ : Fin 4 => ℝ) 2).neg
+  · exact (PiLp.continuous_apply 2 (fun _ : Fin 4 => ℝ) 3).neg
+
+/-- Hamilton quaternion multiplication on `ℝ⁴`:
+`(x₀ + x₁ i + x₂ j + x₃ k)(y₀ + y₁ i + y₂ j + y₃ k)`. -/
+def quatMul (x y : EuclideanSpace ℝ (Fin 4)) : EuclideanSpace ℝ (Fin 4) :=
+  WithLp.toLp 2
+    ![x 0 * y 0 - x 1 * y 1 - x 2 * y 2 - x 3 * y 3,
+      x 0 * y 1 + x 1 * y 0 + x 2 * y 3 - x 3 * y 2,
+      x 0 * y 2 - x 1 * y 3 + x 2 * y 0 + x 3 * y 1,
+      x 0 * y 3 + x 1 * y 2 - x 2 * y 1 + x 3 * y 0]
+
+/-- Hamilton quaternion multiplication is associative on `ℝ⁴`. -/
+theorem quatMul_assoc (x y z : EuclideanSpace ℝ (Fin 4)) :
+    quatMul (quatMul x y) z = quatMul x (quatMul y z) := by
+  ext i
+  fin_cases i <;> simp [quatMul] <;> ring
+
+/-- `quatOne` is a left identity for `quatMul`. -/
+theorem quatOne_quatMul (x : EuclideanSpace ℝ (Fin 4)) : quatMul quatOne x = x := by
+  ext i
+  fin_cases i <;> simp [quatMul, quatOne]
+
+/-- `quatOne` is a right identity for `quatMul`. -/
+theorem quatMul_quatOne (x : EuclideanSpace ℝ (Fin 4)) : quatMul x quatOne = x := by
+  ext i
+  fin_cases i <;> simp [quatMul, quatOne]
+
+/-- Left multiplication by `quatConj x` yields `(x₀² + x₁² + x₂² + x₃², 0, 0, 0)`. -/
+theorem quatConj_quatMul_self (x : EuclideanSpace ℝ (Fin 4)) :
+    quatMul (quatConj x) x =
+      WithLp.toLp 2 ![x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2, 0, 0, 0] := by
+  ext i
+  fin_cases i <;> simp [quatMul, quatConj] <;> ring
+
+/-- Right multiplication by `quatConj x` yields `(x₀² + x₁² + x₂² + x₃², 0, 0, 0)`. -/
+theorem quatMul_quatConj_self (x : EuclideanSpace ℝ (Fin 4)) :
+    quatMul x (quatConj x) =
+      WithLp.toLp 2 ![x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2, 0, 0, 0] := by
+  ext i
+  fin_cases i <;> simp [quatMul, quatConj] <;> ring
+
+/-- **Euler's four-square identity** in Euclidean-norm form: Hamilton quaternion
+multiplication is norm-multiplicative on `ℝ⁴`. -/
+theorem norm_quatMul (x y : EuclideanSpace ℝ (Fin 4)) : ‖quatMul x y‖ = ‖x‖ * ‖y‖ := by
+  rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq, EuclideanSpace.norm_eq,
+    ← Real.sqrt_mul (Finset.sum_nonneg fun i _ => sq_nonneg _)]
+  congr 1
+  rw [Fin.sum_univ_four, Fin.sum_univ_four, Fin.sum_univ_four]
+  simp [quatMul, Real.norm_eq_abs, sq_abs]
+  ring
+
+/-- Hamilton quaternion multiplication is continuous on `ℝ⁴ × ℝ⁴`. -/
+theorem continuous_quatMul :
+    Continuous
+      (fun p : EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 4) => quatMul p.1 p.2) := by
+  have hx : ∀ i : Fin 4,
+      Continuous (fun p : EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 4) => p.1 i) :=
+    fun i => (PiLp.continuous_apply 2 (fun _ : Fin 4 => ℝ) i).comp continuous_fst
+  have hy : ∀ i : Fin 4,
+      Continuous (fun p : EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 4) => p.2 i) :=
+    fun i => (PiLp.continuous_apply 2 (fun _ : Fin 4 => ℝ) i).comp continuous_snd
+  unfold quatMul
+  refine (PiLp.continuous_toLp (p := 2) (β := fun _ : Fin 4 => ℝ)).comp
+    (continuous_pi fun i => ?_)
+  fin_cases i
+  · exact ((((hx 0).mul (hy 0)).sub ((hx 1).mul (hy 1))).sub
+      ((hx 2).mul (hy 2))).sub ((hx 3).mul (hy 3))
+  · exact ((((hx 0).mul (hy 1)).add ((hx 1).mul (hy 0))).add
+      ((hx 2).mul (hy 3))).sub ((hx 3).mul (hy 2))
+  · exact ((((hx 0).mul (hy 2)).sub ((hx 1).mul (hy 3))).add
+      ((hx 2).mul (hy 0))).add ((hx 3).mul (hy 1))
+  · exact ((((hx 0).mul (hy 3)).add ((hx 1).mul (hy 2))).sub
+      ((hx 2).mul (hy 1))).add ((hx 3).mul (hy 0))
+
+/-- `toR4` sends the identity matrix `1 ∈ SU(2)` to `quatOne = (1, 0, 0, 0)`. -/
+theorem toR4_one : toR4 1 = quatOne := by
+  have h1 : (1 : SpecialUnitaryGroup 2).val = 1 := rfl
+  ext i
+  fin_cases i <;> simp [toR4, quatOne, h1]
+
+/-- `toR4` intertwines matrix inversion `A⁻¹ = Aᴴ` in `SU(2)` with quaternion
+conjugation `quatConj` on `ℝ⁴`. -/
+theorem toR4_inv (A : SpecialUnitaryGroup 2) : toR4 A⁻¹ = quatConj (toR4 A) := by
+  have hinv : (A⁻¹).val = A.valᴴ := rfl
+  obtain ⟨_, h10⟩ := entries_of_mem A
+  ext i
+  fin_cases i <;> simp [toR4, quatConj, hinv, Matrix.conjTranspose_apply, h10]
+
+/-- `toR4` intertwines matrix multiplication in `SU(2)` with Hamilton quaternion
+multiplication `quatMul` on `ℝ⁴`. -/
+theorem toR4_mul (A B : SpecialUnitaryGroup 2) :
+    toR4 (A * B) = quatMul (toR4 A) (toR4 B) := by
+  have hmul : (A * B).val = A.val * B.val := rfl
+  obtain ⟨hb11, hb10⟩ := entries_of_mem B
+  ext i
+  fin_cases i <;>
+    simp [toR4, quatMul, hmul, Matrix.mul_apply, Fin.sum_univ_two, hb11, hb10] <;>
+    ring
+
+/-- The unit 3-sphere `S3` is a group under Hamilton quaternion multiplication, with
+identity `quatOne` and inverse `quatConj`. -/
+instance instGroupS3 : Group S3 where
+  mul x y := ⟨quatMul x.val y.val, by
+    rw [mem_sphere_zero_iff_norm, norm_quatMul,
+      mem_sphere_zero_iff_norm.mp x.2, mem_sphere_zero_iff_norm.mp y.2, mul_one]⟩
+  one := ⟨quatOne, mem_sphere_zero_iff_norm.mpr norm_quatOne⟩
+  inv x := ⟨quatConj x.val, by
+    rw [mem_sphere_zero_iff_norm, norm_quatConj, mem_sphere_zero_iff_norm.mp x.2]⟩
+  mul_assoc x y z := Subtype.ext (quatMul_assoc x.val y.val z.val)
+  one_mul x := Subtype.ext (quatOne_quatMul x.val)
+  mul_one x := Subtype.ext (quatMul_quatOne x.val)
+  inv_mul_cancel x := by
+    apply Subtype.ext
+    change quatMul (quatConj x.val) x.val = quatOne
+    have hx : x.val 0 ^ 2 + x.val 1 ^ 2 + x.val 2 ^ 2 + x.val 3 ^ 2 = 1 := by
+      have hnorm := mem_sphere_zero_iff_norm.mp x.2
+      rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one, Fin.sum_univ_four] at hnorm
+      simpa [Real.norm_eq_abs, sq_abs] using hnorm
+    rw [quatConj_quatMul_self, hx]
+    rfl
+
+instance instContinuousMulS3 : ContinuousMul S3 where
+  continuous_mul :=
+    Continuous.subtype_mk
+      (continuous_quatMul.comp
+        ((continuous_subtype_val.comp continuous_fst).prodMk
+          (continuous_subtype_val.comp continuous_snd))) _
+
+instance instContinuousInvS3 : ContinuousInv S3 where
+  continuous_inv :=
+    Continuous.subtype_mk (continuous_quatConj.comp continuous_subtype_val) _
+
+/-- `S3` is a topological group under Hamilton quaternion multiplication. -/
+instance instIsTopologicalGroupS3 : IsTopologicalGroup S3 := {}
+
+/-- `toSphere` preserves the group identity. -/
+theorem toSphere_one : toSphere 1 = 1 :=
+  Subtype.ext toR4_one
+
+/-- `toSphere` intertwines matrix inversion with quaternion inversion on `S3`. -/
+theorem toSphere_inv (A : SpecialUnitaryGroup 2) : toSphere A⁻¹ = (toSphere A)⁻¹ :=
+  Subtype.ext (toR4_inv A)
+
+/-- `toSphere` is a group homomorphism from `SU(2)` to `S3`. -/
+theorem toSphere_mul (A B : SpecialUnitaryGroup 2) :
+    toSphere (A * B) = toSphere A * toSphere B :=
+  Subtype.ext (toR4_mul A B)
+
+/-- **`SU(2) ≃* S³`.** The coordinate homeomorphism `equivSphere` is a group isomorphism
+between `SpecialUnitaryGroup 2` and the unit quaternion sphere `S3`. -/
+def mulEquivSphere : SpecialUnitaryGroup 2 ≃* S3 :=
+  { equivSphere with
+    map_mul' := toSphere_mul }
+
 /-! ### Controls
 
 The identity of `SU(2)` is sent to the north pole `(1, 0, 0, 0)`: the homeomorphism is the
 advertised coordinate map, not a degenerate one. -/
-example : (homeomorphSphere (1 : SpecialUnitaryGroup 2)).val = WithLp.toLp 2 ![1, 0, 0, 0] := by
-  have h1 : (1 : SpecialUnitaryGroup 2).val = 1 := rfl
-  change (toSphere 1).val = _
-  ext i
-  fin_cases i <;> simp [toSphere, toR4, h1]
+example : (homeomorphSphere (1 : SpecialUnitaryGroup 2)).val = WithLp.toLp 2 ![1, 0, 0, 0] :=
+  toR4_one
 
 /-- The element `-1` of `SU(2)`; used only to show the topology is not discrete. -/
 def negOne : SpecialUnitaryGroup 2 :=
@@ -241,6 +462,11 @@ def negOne : SpecialUnitaryGroup 2 :=
     · rw [Matrix.conjTranspose_neg, Matrix.conjTranspose_one, neg_mul_neg, one_mul]
     · rw [Matrix.det_neg, Matrix.det_one, Fintype.card_fin]
       norm_num⟩
+
+/-- `toR4` sends `-1 ∈ SU(2)` to the south pole `(-1, 0, 0, 0)`. -/
+theorem toR4_negOne : toR4 negOne = WithLp.toLp 2 ![-1, 0, 0, 0] := by
+  ext i
+  fin_cases i <;> simp [toR4, negOne]
 
 /-- `-1 ≠ 1` in `SU(2)`. -/
 theorem negOne_ne_one : negOne ≠ (1 : SpecialUnitaryGroup 2) := by
@@ -252,6 +478,35 @@ theorem negOne_ne_one : negOne ≠ (1 : SpecialUnitaryGroup 2) := by
     simp
   rw [h2, h3] at h'
   norm_num at h'
+
+/-- The quaternion basis element `i ∈ SU(2)`, i.e. `diag(i, -i)`. -/
+def pauliI : SpecialUnitaryGroup 2 :=
+  ⟨!![Complex.I, 0; 0, -Complex.I], by
+    constructor
+    · ext r c
+      fin_cases r <;> fin_cases c <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]
+    · simp [Matrix.det_fin_two_of]⟩
+
+/-- The quaternion basis element `j ∈ SU(2)`, i.e. `!![0, 1; -1, 0]`. -/
+def pauliJ : SpecialUnitaryGroup 2 :=
+  ⟨!![(0 : ℂ), 1; -1, 0], by
+    constructor
+    · ext r c
+      fin_cases r <;> fin_cases c <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]
+    · simp [Matrix.det_fin_two_of]⟩
+
+/-- **Non-commutativity control**: `pauliI` and `pauliJ` do not commute in `SU(2)`
+(`i j = k ≠ -k = j i`), witnessing that `SpecialUnitaryGroup 2` and `S3` are non-abelian
+topological groups. -/
+theorem pauliI_mul_pauliJ_ne_pauliJ_mul_pauliI :
+    pauliI * pauliJ ≠ pauliJ * pauliI := by
+  intro h
+  have h01 : (toR4 (pauliI * pauliJ)) 3 = (toR4 (pauliJ * pauliI)) 3 := by rw [h]
+  rw [toR4_mul, toR4_mul] at h01
+  simp [quatMul, toR4, pauliI, pauliJ] at h01
+  norm_num at h01
 
 /-- Control: the subtype-of-Pi topology on `SU(2)` is not the discrete topology, because
 `SU(2)` is connected (`SpecialUnitaryGroup.connected`) and has two distinct points. So
@@ -269,8 +524,15 @@ example : ¬ DiscreteTopology (SpecialUnitaryGroup 2) := by
 
 #check @simplyConnected
 #check @homeomorphSphere
+#check @mulEquivSphere
 #check @entries_of_mem
+#check @toR4_mul
+#check @toR4_inv
+#check @norm_quatMul
 
+assert_no_sorry _root_.PhysProof.SpecialUnitaryGroup.instContinuousMul
+assert_no_sorry _root_.PhysProof.SpecialUnitaryGroup.instContinuousInv
+assert_no_sorry _root_.PhysProof.SpecialUnitaryGroup.instIsTopologicalGroup
 assert_no_sorry entries_of_mem
 assert_no_sorry toR4
 assert_no_sorry sq_sum_row_zero
@@ -285,9 +547,41 @@ assert_no_sorry toSphere_surjective
 assert_no_sorry equivSphere
 assert_no_sorry homeomorphSphere
 assert_no_sorry simplyConnected
+assert_no_sorry quatOne
+assert_no_sorry norm_quatOne
+assert_no_sorry quatConj
+assert_no_sorry quatConj_quatConj
+assert_no_sorry norm_quatConj
+assert_no_sorry continuous_quatConj
+assert_no_sorry quatMul
+assert_no_sorry quatMul_assoc
+assert_no_sorry quatOne_quatMul
+assert_no_sorry quatMul_quatOne
+assert_no_sorry quatConj_quatMul_self
+assert_no_sorry quatMul_quatConj_self
+assert_no_sorry norm_quatMul
+assert_no_sorry continuous_quatMul
+assert_no_sorry toR4_one
+assert_no_sorry toR4_inv
+assert_no_sorry toR4_mul
+assert_no_sorry instGroupS3
+assert_no_sorry instContinuousMulS3
+assert_no_sorry instContinuousInvS3
+assert_no_sorry instIsTopologicalGroupS3
+assert_no_sorry toSphere_one
+assert_no_sorry toSphere_inv
+assert_no_sorry toSphere_mul
+assert_no_sorry mulEquivSphere
 assert_no_sorry negOne
+assert_no_sorry toR4_negOne
 assert_no_sorry negOne_ne_one
+assert_no_sorry pauliI
+assert_no_sorry pauliJ
+assert_no_sorry pauliI_mul_pauliJ_ne_pauliJ_mul_pauliI
 
+assert_pure_kernel _root_.PhysProof.SpecialUnitaryGroup.instContinuousMul
+assert_pure_kernel _root_.PhysProof.SpecialUnitaryGroup.instContinuousInv
+assert_pure_kernel _root_.PhysProof.SpecialUnitaryGroup.instIsTopologicalGroup
 assert_pure_kernel entries_of_mem
 assert_pure_kernel toR4
 assert_pure_kernel sq_sum_row_zero
@@ -302,8 +596,37 @@ assert_pure_kernel toSphere_surjective
 assert_pure_kernel equivSphere
 assert_pure_kernel homeomorphSphere
 assert_pure_kernel simplyConnected
+assert_pure_kernel quatOne
+assert_pure_kernel norm_quatOne
+assert_pure_kernel quatConj
+assert_pure_kernel quatConj_quatConj
+assert_pure_kernel norm_quatConj
+assert_pure_kernel continuous_quatConj
+assert_pure_kernel quatMul
+assert_pure_kernel quatMul_assoc
+assert_pure_kernel quatOne_quatMul
+assert_pure_kernel quatMul_quatOne
+assert_pure_kernel quatConj_quatMul_self
+assert_pure_kernel quatMul_quatConj_self
+assert_pure_kernel norm_quatMul
+assert_pure_kernel continuous_quatMul
+assert_pure_kernel toR4_one
+assert_pure_kernel toR4_inv
+assert_pure_kernel toR4_mul
+assert_pure_kernel instGroupS3
+assert_pure_kernel instContinuousMulS3
+assert_pure_kernel instContinuousInvS3
+assert_pure_kernel instIsTopologicalGroupS3
+assert_pure_kernel toSphere_one
+assert_pure_kernel toSphere_inv
+assert_pure_kernel toSphere_mul
+assert_pure_kernel mulEquivSphere
 assert_pure_kernel negOne
+assert_pure_kernel toR4_negOne
 assert_pure_kernel negOne_ne_one
+assert_pure_kernel pauliI
+assert_pure_kernel pauliJ
+assert_pure_kernel pauliI_mul_pauliJ_ne_pauliJ_mul_pauliI
 
 end
 end SpecialUnitaryGroup.SU2
