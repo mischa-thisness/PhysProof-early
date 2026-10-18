@@ -4,8 +4,8 @@ export const PAPER_MANIFESTS = {
  "awareness": {
   "title": "The Participatory Proof",
   "anchor_modules": 15,
-  "closure_modules": 66,
-  "node_bearing": 68,
+  "closure_modules": 71,
+  "node_bearing": 73,
   "axiom_count_sum": 16,
   "sorry_count_sum": 6,
   "debt_nodes": [
@@ -197,8 +197,8 @@ export const PAPER_MANIFESTS = {
  "aware-sun": {
   "title": "The Aware Sun, Compiled",
   "anchor_modules": 5,
-  "closure_modules": 35,
-  "node_bearing": 35,
+  "closure_modules": 40,
+  "node_bearing": 40,
   "axiom_count_sum": 0,
   "sorry_count_sum": 5,
   "debt_nodes": [
@@ -220,8 +220,8 @@ export const PAPER_MANIFESTS = {
  "objectivity-geometry": {
   "title": "Objectivity Costs Geometry",
   "anchor_modules": 5,
-  "closure_modules": 43,
-  "node_bearing": 43,
+  "closure_modules": 44,
+  "node_bearing": 44,
   "axiom_count_sum": 14,
   "sorry_count_sum": 1,
   "debt_nodes": [
@@ -307,8 +307,8 @@ export const PAPER_MANIFESTS = {
  "p-vs-np": {
   "title": "The Polynomial Haystack, Compiled",
   "anchor_modules": 6,
-  "closure_modules": 28,
-  "node_bearing": 25,
+  "closure_modules": 33,
+  "node_bearing": 30,
   "axiom_count_sum": 0,
   "sorry_count_sum": 3,
   "debt_nodes": [
@@ -367,8 +367,18 @@ export const PAPER_MANIFESTS = {
  "theophyseval-gemini-4-argon": {
   "title": "TheoPhysEval, Compiled (Gemini 4 Argon)",
   "anchor_modules": 2,
-  "closure_modules": 8,
-  "node_bearing": 6,
+  "closure_modules": 11,
+  "node_bearing": 11,
+  "axiom_count_sum": 0,
+  "sorry_count_sum": 0,
+  "debt_nodes": [],
+  "missing_anchors": []
+ },
+ "theophyseval-claude": {
+  "title": "The Answer Key, Compiled",
+  "anchor_modules": 6,
+  "closure_modules": 7,
+  "node_bearing": 2,
   "axiom_count_sum": 0,
   "sorry_count_sum": 0,
   "debt_nodes": [],

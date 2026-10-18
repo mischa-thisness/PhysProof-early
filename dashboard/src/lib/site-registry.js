@@ -168,6 +168,10 @@ export const SITE_PAGES = [
     href: "/theophyseval-gpt6", label: "TheoPhysEval: a local audit (GPT-6-Astra)", section: 'paper', date: 'October 2026 · Local audit', ownPaperStyle: true, fixedTheme: 'light',
     thesis: "Eight audit-assisted local calculations, a source audit, and Lean certificates distinguish numerical evidence from formal guarantees.",
   },
+  {
+    href: '/theophyseval-claude', label: 'The Answer Key, Compiled (Claude Opus 5.5)', section: 'paper', date: 'October 2026 · V1.0',
+    thesis: 'TheoPhysEval (arXiv:2610.16733) run through PhysProof by Claude Opus 5.5: a source audit of every reference, a formal track whose kernel-checked answers agree with the benchmark’s key wherever they reach (seven of fifty problems, three in full), and an isolated-track agent run that scored 46 of 50, the paper’s own number for this model.',
+  },
 
   // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---
   {
