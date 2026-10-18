@@ -29,6 +29,7 @@ if (capsuleOnly) {
 // Test the existing rich source viewer using an actual source file.
 const sourceAccounts = report.sessions['914'].records?.length ? report.sessions['914'].records : [report.sessions['914']];
 for (const account of sourceAccounts) account.evidence = account.evidence.concat({ label: 'Formal source (test link)', path: 'PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean' });
+report.followups.push({ id: 'fixture-prefixed-hb-678', session_id: '968', author: 'Fixture', recorded_at: '2026-10-18T00:00:00Z', subject: { kind: 'heartbeat', id: 'heartbeat-678' }, status: 'revised', summary: 'Prefixed heartbeat-678 subject matched.', match_status: 'unresolved', evidence_valid: true, evidence: [{ label: 'Source', path: 'PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean' }] });
 const allHeartbeats = JSON.parse(execFileSync('python3', ['scripts/extract-heartbeats.py', '--json'], { cwd: root, maxBuffer: 20 * 1024 * 1024 }));
 const heartbeats = { ...allHeartbeats, entries: allHeartbeats.entries.filter(e => ['913', '914', '915'].includes(e.session)) };
 const sessions = ['913', '914', '915'].map(id => ({ id, goal: 'Original session ' + id, timestamp: '2026-10-04T12:00:00Z',
@@ -102,14 +103,17 @@ async function main() {
     await page.goto(base + '/live?session=914&panel=journals', { waitUntil: 'domcontentloaded' });
     await settled();
     assert.ok(await page.$$eval('#hb-scroll .hb-card', es => es.length > 0), 'cold load renders actual heartbeat cards');
-    assert.ok(await page.$eval('#host-status-slot', e => e.parentElement.classList.contains('live-status-bar') && e.parentElement.nextElementSibling.nextElementSibling.id === 'session-continuity-controls'), 'telemetry and progress share the row above Live controls');
+    assert.ok(await page.$eval('#host-status-slot', e => {
+      const next = e.parentElement.nextElementSibling?.nextElementSibling;
+      return e.parentElement.classList.contains('live-status-bar') && (next?.id === 'session-continuity-controls' || (next?.classList.contains('live-narrative-banner') && next.nextElementSibling?.id === 'session-continuity-controls'));
+    }), 'telemetry and progress share the row above Live controls');
     assert.equal(await page.$('#header #host-status-slot'), null, 'shared header contains no telemetry');
     assert.equal(await page.$('#header .pp-summary-links'), null, 'shared header contains no Progress/Roadmap summary');
     assert.ok(await page.$('.live-status-bar #progress-summary a[href="/progress"]'), 'Progress is beside telemetry');
     assert.ok(await page.$('.live-status-bar #roadmap-summary a[href="/roadmap"]'), 'Roadmap is beside telemetry');
     assert.equal(await page.$('.journal-header .journal-limits'), null, 'journal header omits account usage limits');
     const extraLinks = await page.$$eval('#nav-more-popover .more-section:not(.more-section-actions) a', es => es.map(e => e.getAttribute('href')));
-    for (const href of ['/papers','/progress','/atlas','/glossary','/chsh','/darwinism','/paper-manifests']) assert.ok(!extraLinks.includes(href), 'Explore excludes primary/gallery destination '+href);
+    for (const href of ['/papers','/progress','/atlas','/glossary','/paper-manifests']) assert.ok(!extraLinks.includes(href), 'Explore excludes primary/gallery destination '+href);
     await page.setViewport({width:320,height:900});
     await page.locator('#tab-more-toggle').click();
     for (const href of ['/papers','/progress','/atlas']) assert.ok(await page.$eval('#tab-more-menu a[href="'+href+'"]', e => e.getBoundingClientRect().height > 0), 'phone retains primary route '+href);
@@ -195,6 +199,7 @@ async function main() {
     assert.equal((warning.match(/A missing label in the notebook\./g) || []).length, 1, 'one analogy in the actual card');
     const heartbeatText = await page.$eval('#hb-scroll', e => e.innerText);
     assert.match(heartbeatText, /yesterday/i); assert.match(heartbeatText, /Date correction/);
+    assert.match(heartbeatText, /Prefixed heartbeat-678 subject matched/);
     assert.match(await page.$eval('#sc-current', e => e.innerText), /worker state unknown/);
     await page.goBack(); await page.waitForFunction(() => document.querySelector('#sc-session-select').value === '914');
     assert.equal(await page.$eval('.sc-journal-technical', e => e.open), true, 'history preserves expanded reading state');

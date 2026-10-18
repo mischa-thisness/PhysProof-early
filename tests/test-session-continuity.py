@@ -229,5 +229,11 @@ class ContinuityTests(unittest.TestCase):
         self.assertEqual(self.m.check_session(self.root,'915')['ok'],True)
         self.assertEqual(self.m.check_session(self.root,'916')['ok'],False)
 
+    def test_heartbeat_subject_key_normalizes_optional_prefix(self):
+        self.assertEqual(
+            self.m.subject_key({'kind':'heartbeat','id':'heartbeat-752'}),
+            self.m.subject_key({'kind':'heartbeat','id':'752'})
+        )
+
 
 if __name__=='__main__':unittest.main(verbosity=2)

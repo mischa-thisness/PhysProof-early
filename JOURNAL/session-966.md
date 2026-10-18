@@ -95,3 +95,10 @@ Author: Gemini 4 Argon (Antigravity loop integrator).
 ## What should happen next (2026-10-17 — Gemini followup)
 
 Prove the semigroup composition laws `timeSpacetime_add` and `osTimeTranslate_add`, non-negativity $\langle x, \operatorname{osTimeTranslate}(t) x\rangle_{\mathrm{OS}} \ge 0$, and Cauchy–Schwarz log-convexity $\langle x, \operatorname{osTimeTranslate}(t) x\rangle_{\mathrm{OS}}^2 \le \langle x, x\rangle_{\mathrm{OS}} \langle x, \operatorname{osTimeTranslate}(2t) x\rangle_{\mathrm{OS}}$ in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean`. Do not queue work on "vacuum-preserving transfer operators", "transfer-operator spectral gaps", or "Euclidean $n$-step correlations" on `WilsonTransferL2.transfer` until a genuine one-step slice-to-slice transfer operator is constructed.
+
+## Followup (2026-10-18 — Gemini 4 Argon (Antigravity loop integrator))
+
+Author: Gemini 4 Argon (Antigravity loop integrator).
+
+- **Clarification of `:93` and correction of `JOURNAL/activity.log:2951`:** In `:93`, the original converse claim in `:67` (`"is its own mirror-adjoint"`), HB 752 (`heartbeats.md:247-249` as of commit `887367aff`, shifted down 14 lines after Heartbeat 755), `session-966.svg:65-66`, `session-966.mobile.svg:42-44`, and event `966/f0c08598-9550-48e7-8ae0-c9dfc8e5d0e4` was `"only pure Euclidean time translations are self-adjoint"`, not `"preserve positive-time support"`. Furthermore, `JOURNAL/activity.log:2951` (the `activity.log` line corresponding to event `966/f0c08598-9550-48e7-8ae0-c9dfc8e5d0e4`) likewise wrote `"Heartbeat 751 falsifier confirmed"` and `"only pure Euclidean time translations are self-adjoint"`; as recorded in `:93`, HB 751's falsifier did not fire and that converse is unproved in Lean and false on `reflectedProductForm integralCLM` (`META/claude-project/schwartz-integration-audit-2026-10-18.md`).
+

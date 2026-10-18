@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "s963-event-48add89b-schwartz-review-followup-s968",
+  "kind": "followup",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "968",
+  "investigation_id": "claude-schwartz-integration-audit-2026-10-18",
+  "subject": {
+    "kind": "event",
+    "id": "48add89b-3afd-49ff-80c3-86d24e13619f"
+  },
+  "status": "revised",
+  "summary": "Correction to event 963/48add89b-3afd-49ff-80c3-86d24e13619f and JOURNAL/activity.log:2157 ('non-collapsing witness'): at s963 (fc8368025), reflectedProductForm_integral_ne_zero proved only that reflectedProductForm (integral n) is nonzero on Test n when evaluated at unitBump n (which is not supported in positive time for n >= 1), and did not prove the quotient OSPreHilbert nontrivial. A positive-time shiftedBump and every-n quotient nontriviality (osPreHilbert_reflectedProductForm_integral_nontrivial) were later added on 2026-10-17 in SchwartzPositiveControls.lean.",
+  "evidence": [
+    {
+      "label": "Post-integration audit",
+      "path": "META/claude-project/schwartz-integration-audit-2026-10-18.md"
+    },
+    {
+      "label": "Schwartz layer review",
+      "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+    },
+    {
+      "label": "Positive and negative controls",
+      "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+    },
+    {
+      "label": "Session 963 journal with followup",
+      "path": "JOURNAL/session-963.md"
+    }
+  ],
+  "recorded_at": "2026-10-18T03:20:30Z"
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "s968-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "968",
+  "investigation_id": "claude-minlos-stage-a-2026-10-16",
+  "investigation_ids": [
+    "claude-minlos-stage-a-2026-10-16",
+    "claude-su2-sphere-2026-10-16",
+    "claude-schwartz-integration-audit-2026-10-18"
+  ],
+  "title": "Product-space Kolmogorov extension of cylindrical marginals (Minlos Stage A), SU(2) ≃ₜ S³ homeomorphism and simple connectivity, and Schwartz post-integration audit fix-forward",
+  "outcome": "Merged and wired claude-minlos-stage-a-2026-10-16 (ea66e7fc2 -> ad81e5d10: PhysProof/Analysis/Measure/CylindricalExtension.lean, 443 lines, 15 declarations, 0 sorrys, 11 assert_pure_kernel + 4 assert_no_sorry guards), claude-su2-sphere-2026-10-16 (977149e2e -> 779fc6cc1: PhysProof/Algebra/LieGroup/SU2Sphere.lean, 311 lines, 16 declarations, 0 sorrys, 16 assert_pure_kernel + 16 assert_no_sorry guards), and claude-schwartz-integration-audit-2026-10-18 (20e7c51ee -> 8781b4773: META/claude-project/schwartz-integration-audit-2026-10-18.md); completed all 6 fix-forward audit items across dashboard/src/html/session-continuity.js, scripts/_session_continuity.py (17/17 heartbeat followups identified), docs/STATEMENT-REPAIR-PROTOTYPES.md, docs/statement-repairs.json, scripts/strategy-index.py, JOURNAL/session-{961,963,964,966,967}.md, and 3 new continuity followups; registered 77 newly wired modules in dashboard/src/data/glossary-coverage.json (0 hard findings); and verified a full 9,156-job lake-build.sh wrapper build (0 errors across 23,794 declarations).",
+  "changes": [
+    "Merged PhysProof/Analysis/Measure/CylindricalExtension.lean (ad81e5d10) and wired it into PhysProof.lean, proving marginal_comp, finsetMarginal_isProjective, exists_productExtension, exists_unique_productExtension, exists_extendsAlg, gaussianLine_ne_diracZero, and gaussianLine_extension_law_one (15 declarations, 0 sorrys, 11 assert_pure_kernel + 4 assert_no_sorry).",
+    "Merged PhysProof/Algebra/LieGroup/SU2Sphere.lean (779fc6cc1) and wired it into PhysProof.lean, proving entries_of_mem, homeomorphSphere (SpecialUnitaryGroup 2 ≃ₜ S3), instPathConnectedSpace, and simplyConnected (SimplyConnectedSpace (SpecialUnitaryGroup 2)) (16 declarations, 0 sorrys, 16 assert_pure_kernel + 16 assert_no_sorry).",
+    "Merged META/claude-project/schwartz-integration-audit-2026-10-18.md (8781b4773) and resolved all 6 fix-forward findings across dashboard/src/html/session-continuity.js, scripts/_session_continuity.py, docs/STATEMENT-REPAIR-PROTOTYPES.md, docs/statement-repairs.json, scripts/strategy-index.py, JOURNAL/session-{961,963,964,966,967}.md, and JOURNAL/continuity/{s963-event-48add89b-schwartz-review-followup-s968,s968-heartbeat-752-audit-followup,s968-heartbeat-755-audit-followup}.json, plus updated dashboard/src/data/glossary-coverage.json (0 hard findings)."
+  ],
+  "uncertainty": "Stage B of the Minlos theorem (nuclearity concentration of productExtension on the continuous dual S'(R^d) subset (S(R^d) -> R) in Kolmogorov.lean), the reflection-positivity specification under decision s920-ostheory-test-function-restatement (DIRECTIVES.md 2026-10-17), and a genuine one-step slice-to-slice transfer operator in PhysProof/Physics/QFT/Constructive/ remain open.",
+  "next_decision": "Await owner review of the reflection-positivity specification under s920-ostheory-test-function-restatement and the active theophyseval-claude-2026-10-17 worker claim, or advance Stage B nuclearity/support preconditions in PhysProof/Analysis/Measure/ and one-step slice-to-slice transfer operators in PhysProof/Physics/QFT/Constructive/.",
+  "evidence": [
+    {
+      "label": "Minlos Stage A validation receipt",
+      "path": "META/claude-minlos-stage-a-2026-10-16/validation.json"
+    },
+    {
+      "label": "SU(2) sphere homeomorphism validation receipt",
+      "path": "META/claude-su2-sphere-2026-10-16/validation.json"
+    },
+    {
+      "label": "Schwartz post-integration audit report",
+      "path": "META/claude-project/schwartz-integration-audit-2026-10-18.md"
+    },
+    {
+      "label": "Session 968 journal",
+      "path": "JOURNAL/session-968.md"
+    }
+  ],
+  "recorded_at": "2026-10-18T03:32:00.000000Z"
+}

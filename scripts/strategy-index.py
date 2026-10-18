@@ -104,8 +104,87 @@ def extract_claude_md_patterns(path='CLAUDE.md'):
 
 # ── Source 2: Journal strategy sections ─────────────────────────────────
 
+# Reviewed journal Followup overrides (preserving immutable original journal sections
+# while ensuring .strategy-index.json reflects the appended ## Followup corrections).
+JOURNAL_FOLLOWUP_OVERRIDES = {
+    (957, '**What worked:** Factoring the general even-torus transfer kernel'): {
+        'description': (
+            '**What worked (corrected 2026-10-17):** Factoring the general even-torus '
+            'link-reflection Gram kernel in `WilsonOSTransferKernel.lean` directly through '
+            '`wilsonAction_link_split_even` and `crossingActionEven_glueEven` from '
+            '`WilsonEvenTorusLinkReflection.lean` (`wilsonEvenOSKernel_kinetic_psd`).'
+        ),
+        'session': 957,
+        'heading': 'What worked',
+        'sorry_refs': [
+            'WilsonOSTransferKernel.lean',
+            'wilsonAction_link_split_even',
+            'crossingActionEven_glueEven',
+            'WilsonEvenTorusLinkReflection.lean',
+            'wilsonEvenOSKernel_kinetic_psd',
+            'wilsonOSKernel_psd_of_factored_couplings',
+        ],
+    },
+    (967, "In `SchwartzTestFunctions.lean`, Heartbeat 752's falsifier was confirmed"): {
+        'description': (
+            "**What worked (corrected 2026-10-17):** In `SchwartzTestFunctions.lean`, because "
+            "`osTimeTranslate B hB hT t ht` depends on the proof witness `ht : 0 ≤ t`, proving "
+            "`osTimeTranslate_congr` via `subst hst; rfl` makes `osTimeTranslate` proof-irrelevant "
+            "in its time-positivity argument (Heartbeat 752's falsifier did not fire) and unlocks "
+            "`osInnerProduct_osTimeTranslate_self_eq_half`, "
+            "`osInnerProduct_osTimeTranslate_self_sq_le`, and "
+            "`osInnerProduct_osTimeTranslate_pow_succ_self_sq_le`."
+        ),
+        'session': 967,
+        'heading': 'What worked',
+        'sorry_refs': [
+            'SchwartzTestFunctions.lean',
+            'osTimeTranslate B hB hT t ht',
+            'ht : 0 ≤ t',
+            'osTimeTranslate_congr',
+            'subst hst; rfl',
+            'osTimeTranslate',
+            'osInnerProduct_osTimeTranslate_self_eq_half',
+            'osInnerProduct_osTimeTranslate_self_sq_le',
+            'osInnerProduct_osTimeTranslate_pow_succ_self_sq_le',
+        ],
+    },
+    (967, 'In `SchwartzTestFunctions.lean`, calling `ext x` on an equality in `OSPreHilbert B hB'): {
+        'description': (
+            "**What didn't (corrected 2026-10-17):** In `SchwartzTestFunctions.lean`, calling "
+            "`ext x` on an equality in `OSPreHilbert B hB →ₗ[ℝ] OSPreHilbert B hB` triggered "
+            "`Submodule.linearMap_qext`, replacing the quotient vector `x : OSPreHilbert B hB` "
+            "with a submodule representative `x : positiveTimeSubmodule n`; switching to "
+            "`LinearMap.ext fun x => ...` kept the proof at the quotient level."
+        ),
+        'session': 967,
+        'heading': 'What worked',
+        'sorry_refs': [
+            'SchwartzTestFunctions.lean',
+            'ext x',
+            'OSPreHilbert B hB →ₗ[ℝ] OSPreHilbert B hB',
+            'Submodule.linearMap_qext',
+            'x : OSPreHilbert B hB',
+            'x : positiveTimeSubmodule n',
+            'LinearMap.ext fun x => ...',
+        ],
+    },
+}
+
+ACTIVITY_FOLLOWUP_OVERRIDES = [
+    (
+        'Confirmed Heartbeat 752 hypothesis and falsifier',
+        'Tested Heartbeat 752 hypothesis (corrected 2026-10-17: falsifier did not fire)',
+    ),
+    (
+        'Submodule.Quotient.linearMap_ext',
+        'Submodule.linearMap_qext (corrected 2026-10-17)',
+    ),
+]
+
+
 def extract_journal_strategies(journal_dir='JOURNAL'):
-    """Extract strategy patterns from session journals."""
+    """Extract strategy patterns from session journals, applying Followup corrections."""
     if not os.path.isdir(journal_dir):
         return []
 
@@ -139,6 +218,15 @@ def extract_journal_strategies(journal_dir='JOURNAL'):
                     continue
                 line = re.sub(r'^[-*]\s+', '', line).strip()
                 if len(line) < 20:  # too short to be useful
+                    continue
+
+                override = None
+                for (ov_sess, ov_prefix), ov_entry in JOURNAL_FOLLOWUP_OVERRIDES.items():
+                    if session_num == ov_sess and line.startswith(ov_prefix):
+                        override = dict(ov_entry)
+                        break
+                if override is not None:
+                    strategies.append(override)
                     continue
 
                 # Extract sorry name if mentioned
@@ -196,7 +284,7 @@ def extract_attempt_strategies(sorry_db_path='.sorry-db'):
 # ── Source 4: Activity log events ────────────────────────────────────────
 
 def extract_activity_strategies(activity_path='JOURNAL/activity.log'):
-    """Extract strategy/discovery/pattern events from activity log."""
+    """Extract strategy/discovery/pattern events from activity log, applying Followup corrections."""
     if not os.path.exists(activity_path):
         return []
 
@@ -212,10 +300,14 @@ def extract_activity_strategies(activity_path='JOURNAL/activity.log'):
             if not m:
                 continue
             time_str, event_type, context, payload = m.groups()
+            desc = payload.strip()
+            for old_sub, new_sub in ACTIVITY_FOLLOWUP_OVERRIDES:
+                if old_sub in desc:
+                    desc = desc.replace(old_sub, new_sub)
             strategies.append({
                 'type': event_type,
                 'context': context.strip(),
-                'description': payload.strip()[:300],
+                'description': desc[:300],
             })
 
     return strategies

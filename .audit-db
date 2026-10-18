@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T08:35:09.800841",
+  "generated": "2026-10-17T20:50:10.350009",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,10 +7,10 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 761,
+    "files_audited": 836,
     "files_with_findings": 15,
-    "files_clean": 746,
-    "integrity_avg": 97
+    "files_clean": 821,
+    "integrity_avg": 98
   },
   "findings": [
     {
@@ -1596,6 +1596,14 @@
       "auditDate": "2026-07-12"
     },
     {
+      "file": "PhysProof/Foundations/InformationThermodynamics/CanonicalFeedback.lean",
+      "id": "canonical_feedback_work",
+      "label": "Canonical feedback \u2014 finite work-information bound",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
       "id": "gaia_simulation",
       "label": "Engulfing Gaia \u2014 the atom budget to simulate the biosphere into AWARENESS",
@@ -2011,6 +2019,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-09-03"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/TheoPhysEvalGemini.lean",
+      "id": "theophyseval_gemini_compiled",
+      "label": "TheoPhysEval (arXiv:2610.16733, Gemini 4 Argon compiled)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-17"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
@@ -2929,6 +2947,23 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
+      "id": "josephson_two_mode",
+      "label": "Effective Josephson two-mode dynamics",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/ThermalPartitionNoise.lean",
+      "id": "thermal_partition_noise",
+      "label": "Finite thermal and partition noise",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
       "id": "tight_binding",
       "label": "Tight Binding",
@@ -2937,6 +2972,54 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalCalibration.lean",
+      "id": "torsional_calibration",
+      "label": "Torsional calibration error propagation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalEnergy.lean",
+      "id": "torsional_energy",
+      "label": "Nonlinear torsional trajectories and energy barriers",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
+      "id": "torsional_finite_motion",
+      "label": "Force curvature over a finite excursion",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalLocalPotential.lean",
+      "id": "torsional_local_potential",
+      "label": "Positive-gap force and energy remainder",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalPotentialError.lean",
+      "id": "torsional_potential_error",
+      "label": "Curvature bounds for nonlinear energy barriers",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/TorsionalResonance.lean",
+      "id": "torsional_resonance",
+      "label": "Force gradient to torsional resonance",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
@@ -3443,6 +3526,14 @@
       "auditDate": "2026-03-21"
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean",
+      "id": "wilson_axis_two_point",
+      "label": "Axis two-point plaquette covariance: decay in lattice separation, base-site invariance",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
       "id": "wilson_configuration",
       "label": "The Wilson configuration space with product Haar",
@@ -3469,6 +3560,16 @@
       "phase": 4,
       "integrity": 100,
       "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoopClustering.lean",
+      "id": "wilson_loop_clustering",
+      "label": "Rectangular Wilson loops as a certified M2 observable class",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-16"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
@@ -3546,6 +3647,46 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/AharonovBohmInterference.lean",
+      "id": "aharonov_bohm_interference",
+      "label": "Gauge transport and interference probabilities",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/AharonovBohmLocalMeasurement.lean",
+      "id": "aharonov_bohm_local_measurement",
+      "label": "Local path and record measurement operations",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.lean",
+      "id": "aharonov_bohm_phase_channel",
+      "label": "Finite phase channels and accessible records",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/AharonovBohmVisibility.lean",
+      "id": "aharonov_bohm_visibility",
+      "label": "Path records and interference visibility",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/AttemptedMeasurementTrials.lean",
+      "id": "attempted_measurement_trials",
+      "label": "Attempted measurements, losses and retained counts",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
       "id": "bekenstein_bound",
       "label": "Bekenstein Bound",
@@ -3565,6 +3706,30 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean",
+      "id": "binary_readout_channel",
+      "label": "Binary confusion and outcome-dependent loss as POVMs",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/BranchingStateCuts.lean",
+      "id": "branching_state_cuts",
+      "label": "Branching states \u2014 explicit product branches at every cut",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/BranchingStateFidelity.lean",
+      "id": "branching_state_fidelity",
+      "label": "Nonorthogonal branches \u2014 sharp fidelity ceiling",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
       "id": "buzek_hillery_cloner",
       "label": "Bu\u017eek-Hillery Universal Cloner \u2014 5/6 Achieved",
@@ -3580,6 +3745,15 @@
       "phase": 6,
       "integrity": 100,
       "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/ClassicalHOM.lean",
+      "id": "classical_hom_phase_bound",
+      "label": "Phase-randomized classical HOM bound",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
@@ -3631,6 +3805,46 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean",
+      "id": "finite_ensemble_witness",
+      "label": "Finite mixtures as density operators and fidelity measurements",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean",
+      "id": "finite_metrology_estimator",
+      "label": "Finite-sample calibrated phase estimator and aliasing risk",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "id": "ghz_bipartition_map",
+      "label": "GHZ \u2014 explicit maps for every nontrivial cut",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "id": "ghz_fidelity_witness",
+      "label": "GHZ fidelity \u2014 Schmidt and mixture witness",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HOMDetectionResponse.lean",
+      "id": "hom_detection_response",
+      "label": "HOM detector response",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean",
@@ -3705,6 +3919,78 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/MetrologyConfidence.lean",
+      "id": "metrology_confidence",
+      "label": "Finite-trial confidence sets with calibration tolerance",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/MetrologyDetectionChannel.lean",
+      "id": "metrology_detection_channel",
+      "label": "Detection loss, false positives and photon budgets",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/MetrologyOptimalPhase.lean",
+      "id": "metrology_optimal_phase",
+      "label": "Optimal photon-event bias and dark-fringe limit",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
+      "id": "metrology_sensitivity",
+      "label": "Photon event statistics and phase sensitivity",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
+      "id": "neutron_gravity_phase",
+      "label": "Neutron gravity \u2014 phase, mass ratio and finite-speed correction",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/PageWoottersClockPOVM.lean",
+      "id": "page_wootters_clock_povm",
+      "label": "Finite clock response and indistinguishable state noise",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/PageWoottersConditioning.lean",
+      "id": "page_wootters_conditioning",
+      "label": "Stationary singlet and clock-conditioned evolution",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean",
+      "id": "page_wootters_finite_window",
+      "label": "Finite phase windows for a sequential clock instrument",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/PageWoottersTwoTimeInstrument.lean",
+      "id": "page_wootters_two_time_instrument",
+      "label": "Sequential clock measurements and averaged joint probabilities",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
       "id": "pauli_algebra",
       "label": "Pauli Matrix Algebra",
@@ -3723,10 +4009,27 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/PhotonCountingBackground.lean",
+      "id": "photon_counting_background",
+      "label": "Independent photon background dilution",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/PostselectedTeleportation.lean",
       "id": "postselected_teleportation",
       "label": "Postselected Teleportation \u2014 Successful-Trial Benchmark",
       "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean",
+      "id": "repeated_measurement_witness",
+      "label": "Independent repeated POVM trials and fixed all-success tests",
+      "phase": 3,
       "integrity": 100,
       "findings": 0
     },
@@ -3739,6 +4042,31 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean",
+      "id": "semiclassical_photon_counting",
+      "label": "Semiclassical photon counting",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/SorkinDetectorResponse.lean",
+      "id": "sorkin_detector_response",
+      "label": "Three-path detector response and error propagation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/SorkinEnsembleEstimator.lean",
+      "id": "sorkin_ensemble_estimator",
+      "label": "Three-path ensemble estimator and calibration",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
@@ -4016,6 +4344,46 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean",
+      "id": "casimir_calibration_bridge",
+      "label": "Calibrated force-gradient interval",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean",
+      "id": "casimir_energy_bridge",
+      "label": "Populated nonlinear motion and barrier control",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean",
+      "id": "casimir_finite_motion_bridge",
+      "label": "Finite-motion gradient enclosure",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean",
+      "id": "casimir_local_gap_bridge",
+      "label": "Inverse-cube nonlinear confinement control",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CasimirPotentialBridge.lean",
+      "id": "casimir_potential_bridge",
+      "label": "Sharp potential error and populated barrier certificate",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
       "id": "casimir_qhe_test",
       "label": "Casimir Effect & Quantum Hall Validation",
@@ -4023,6 +4391,14 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CasimirResonanceBridge.lean",
+      "id": "casimir_resonance_bridge",
+      "label": "Casimir gradient readout and approximation bounds",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
@@ -4055,6 +4431,15 @@
       "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
       "id": "graphene_qhe_test",
       "label": "Graphene Half-Integer Quantum Hall Effect",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean",
+      "id": "josephson_dynamics_bridge",
+      "label": "Conditional two-mode voltage inference",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
@@ -4313,6 +4698,46 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/MetrologyConfidenceBridge.lean",
+      "id": "metrology_confidence_bridge",
+      "label": "Calibrated finite-trial phase confidence and branch restriction",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/MetrologyDetectionBridge.lean",
+      "id": "metrology_detection_bridge",
+      "label": "Registration loss can erase the predicted metrology advantage",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/MetrologyEstimatorBridge.lean",
+      "id": "metrology_estimator_bridge",
+      "label": "Exact finite-trial detector-loss estimator and phase aliasing",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/MetrologyOptimalPhaseBridge.lean",
+      "id": "metrology_optimal_phase_bridge",
+      "label": "Optimized metrology prediction and recorded interval",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/MetrologySensitivityBridge.lean",
+      "id": "metrology_sensitivity_bridge",
+      "label": "Metrology sensitivity and recorded intervals",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Validation/MutationTest.lean",
       "id": "mutation_test",
       "label": "Mutation Testing",
@@ -4331,6 +4756,30 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/PageWoottersClockPOVMBridge.lean",
+      "id": "page_wootters_clock_povm_bridge",
+      "label": "Attained finite clock contrast and response ambiguity",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/PageWoottersConditioningBridge.lean",
+      "id": "page_wootters_conditioning_bridge",
+      "label": "Relational fringe contrast and clock coarsening",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean",
+      "id": "page_wootters_finite_window_bridge",
+      "label": "Populated finite-window bounds and short-window control",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
       "id": "page_wootters_time_emergence_test",
       "label": "Page-Wootters Time Emergence \u2014 Moreva 2014",
@@ -4338,6 +4787,14 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/PageWoottersTwoTimeBridge.lean",
+      "id": "page_wootters_two_time_bridge",
+      "label": "Two-time clock probability bounds and protocol controls",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
@@ -4685,9 +5142,50 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean",
+      "id": "aharonov_bohm_interference_bridge",
+      "label": "Electron fluxon to half-fringe displacement",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmLocalDetectionBridge.lean",
+      "id": "aharonov_bohm_local_detection_bridge",
+      "label": "Fixed local correlation test for specified extensions",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean",
+      "id": "aharonov_bohm_phase_channel_bridge",
+      "label": "Equal path readouts and distinct joint records",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
       "id": "aharonov_bohm_test",
       "label": "Aharonov-Bohm Effect \u2014 Physical Reality of the Gauge Potential",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean",
+      "id": "aharonov_bohm_visibility_bridge",
+      "label": "Record-sensitive flux and quadrature readout",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean",
+      "id": "antibunching_background_bridge",
+      "label": "Antibunching with independent Poisson background",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
@@ -4714,6 +5212,14 @@
       "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
       "id": "chsh_prediction_certificate",
       "label": "CHSH certificate \u2014 predictions and a sharp uncertainty threshold",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean",
+      "id": "ghz_bipartition_bridge",
+      "label": "Six-qubit GHZ \u2014 explicit all-cut fidelity bridge",
       "phase": 10,
       "integrity": 100,
       "findings": 0
@@ -4754,6 +5260,54 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean",
+      "id": "qd_attempted_trials_bridge",
+      "label": "Attempted-copy budgets and retained witness outcomes",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
+      "id": "qd_biseparable_bridge",
+      "label": "QD setting B \u2014 sharp all-cut biseparable ceiling",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean",
+      "id": "qd_branching_b_bridge",
+      "label": "QD setting B \u2014 explicit nonorthogonal cut",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+      "id": "qd_density_witness_bridge",
+      "label": "Density-operator witness for the six-photon branching target",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
+      "id": "qd_readout_bridge",
+      "label": "Derived calibration for a noisy target-witness readout",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean",
+      "id": "qd_repeated_witness_bridge",
+      "label": "Fixed finite-data target-witness certification",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
       "id": "quantum_algorithm_benchmarks_test",
       "label": "Quantum-Algorithm Benchmarks \u2014 Grover, Heisenberg, Magic-State",
@@ -4771,6 +5325,14 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-08-14"
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/SorkinEnsembleBridge.lean",
+      "id": "sorkin_ensemble_bridge",
+      "label": "Three-path ensemble calibration bridge",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
@@ -4852,6 +5414,16 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+      "id": "theophyseval_gemini_test",
+      "label": "TheoPhysEval Validation (arXiv:2610.16733, Gemini 4 Argon)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-17"
     },
     {
       "file": "PhysProof/Validation/UltimateLaptopTest.lean",

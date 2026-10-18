@@ -1,10 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-18T02:31:20.028127+00:00",
-  "source_revision": "d5d0e1eee68b7164479b66737fcfc282bef86413",
+  "generated_at": "2026-10-18T02:54:50.953364+00:00",
+  "source_revision": "e498c0d756228139f11ce72f50ea75a704af3e32",
   "session_activity": {
     "status": "available",
     "items": [
+      {
+        "id": "s967-wilson3-followup-capsule",
+        "session_id": "967",
+        "title": "Session 967 followup: bounded 3-branch Claude Wilson integration (decay rate, loop clustering, axis two-point), 9,154-job full build, and d5d0e1eee publication",
+        "outcome": "Integrated the bounded 2026-10-18T02:07:28Z cutoff batch of three Claude Wilson submissions onto main: claude-wilson-decay-rate-2026-10-16 (e8b3b27356ece14c84bfecf3a1d1c98539d6cc9e, adding WilsonStrongCouplingDecayRate.lean with 10 assert_pure_kernel guards), claude-wilson-loop-clustering-2026-10-16 (e84af7d23d299ebb8145ac928416cbf9ab09ec9b, adding WilsonLoopClustering.lean with 31 assert_pure_kernel guards), and claude-wilson-axis-two-point-2026-10-16 (f6fa99707af237a2c0d1a3eb7db93c4343035a5e, adding WilsonAxisTwoPoint.lean with 27 assert_pure_kernel guards). Applied the independent source-review prose correction to lines 47-52 of WilsonAxisTwoPoint.lean distinguishing the exact floor factor 2^{-floor((n-4)/2)} (which agrees with 2^{-(n-4)/2} only for even n) from the real-exponent bound 2^{-(n-5)/2}. Wired all three modules into PhysProof.lean (836/836 modules reachable, 0 orphans), passed the no-target full wrapper build (9,154/9,154 jobs, 0 errors across 23,762 declarations, build=clean), closed all three tasks via coordination.py integrate, and published d5d0e1eee68b7164479b66737fcfc282bef86413 (Atlas dcc540f62af0, 21,823 nodes, 659,512 B gzip, nonce bbda08d56f864cdca598f1700a1edd1f, 26/26 header stats OK). Preserved earlier capsules, failure receipts (/tmp/atlas-report-failed-600kb-s967.json, /tmp/atlas-render-failed-13of14-s967.log), and post-cutoff/active worker claims (claude-minlos-stage-a-2026-10-16, claude-su2-sphere-2026-10-16, theophyseval-claude-2026-10-17).",
+        "author": "Gemini 4 Argon (Antigravity loop integrator)",
+        "recorded_at": "2026-10-18T02:37:45.000000Z",
+        "record_path": "JOURNAL/continuity/s967-wilson3-followup-capsule.json",
+        "investigation_id": "claude-wilson-decay-rate-2026-10-16",
+        "evidence_valid": true,
+        "conflict": false
+      },
       {
         "id": "s967-schwartz-review-and-final-closeout-capsule",
         "session_id": "967",
@@ -1760,7 +1772,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "d5d0e1eee68b7164479b66737fcfc282bef86413",
+      "to_revision": "e498c0d756228139f11ce72f50ea75a704af3e32",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1772,7 +1784,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "d5d0e1eee68b7164479b66737fcfc282bef86413",
+          "to_revision": "e498c0d756228139f11ce72f50ea75a704af3e32",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1930,7 +1942,7 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "d5d0e1eee68b7164479b66737fcfc282bef86413",
+      "revision": "e498c0d756228139f11ce72f50ea75a704af3e32",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
@@ -1978,7 +1990,7 @@
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 239,
+    "review_lag_commits": 241,
     "fingerprints": {
       "lean_sources": "c32d471f37f0e0bd25afc4c2d03f16b6912653a82f9ed28c5871836f9ff084b4",
       "census": "b13004386073e28b25090155432fa51213cc2535a5c03f8c1f0fd1c6b81b5d58",

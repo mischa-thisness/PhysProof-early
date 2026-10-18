@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T00:27:39.531403+00:00",
+  "generated": "2026-10-18T03:29:26.875588+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -563,6 +563,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rintro \u27e8G, hG\u27e9   have h1 : f' t\u2081 = G (f t\u2081) := hG t\u2081   have h2 : f' t\u2082 = G (f t\u2082) := hG t\u2082   rw [heq, \u2190 h2] at h1   linarith"
+    },
+    {
+      "name": "axis_exponent_cap",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean",
+      "line": 167,
+      "unused": [
+        "hk",
+        "hL"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   omega"
     },
     {
       "name": "base_lt_searchSuccess",
@@ -1567,6 +1580,42 @@
       "proof_preview": "by   rw [Square, Rectangle, uIcc_of_le (by simp; linarith), uIcc_of_le (by simp; linarith)]   simp  @[simp]"
     },
     {
+      "name": "abs_axisTwoPoint_exponential",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean",
+      "line": 250,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "N) (plaqTuple (x, \u03c0)))       (plaqObservable (plaqTuple (axisPlaq x \u03c0 \u03bc n)))       (wilsonGibbs (torusPlaquettes 4 L) \u03b2)| \u2264       (12 * 4 * activationBound (2 *"
+    },
+    {
+      "name": "abs_axisTwoPoint_uniform",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean",
+      "line": 223,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "N) (plaqTuple (x, \u03c0)))       (plaqObservable (plaqTuple (axisPlaq x \u03c0 \u03bc n)))       (wilsonGibbs (torusPlaquettes 4 L) \u03b2)| \u2264       (12 / 5 : \u211d) * Real.exp (-Real"
+    },
+    {
+      "name": "abs_axisTwoPoint_uniform_floor",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean",
+      "line": 275,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "N) (plaqTuple (x, \u03c0)))       (plaqObservable (plaqTuple (axisPlaq x \u03c0 \u03bc n)))       (wilsonGibbs (torusPlaquettes 4 L) \u03b2)| \u2264       (12 / 5 : \u211d) * Real.exp (-Real"
+    },
+    {
       "name": "abs_covarianceIntegrand_le",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonCovarianceComparison.lean",
       "line": 234,
@@ -2203,6 +2252,18 @@
       "proof_preview": "by   unfold cybenkoSegment cybenkoSlopeDelta cybenkoSlope   push_cast   field_simp   ring"
     },
     {
+      "name": "cyclicDist_add_natCast",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean",
+      "line": 126,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hL := NeZero.pos L   have hlt : n < L := by omega   rw [cyclicDist_eq_min_sub]   have h1 : a + (n : ZMod L) - a = (n : ZMod L) := by ring   rw [h1, ZM"
+    },
+    {
       "name": "dark_limit_differs_from_value",
       "file": "PhysProof/Physics/Quantum/MetrologyOptimalPhase.lean",
       "line": 322,
@@ -2297,6 +2358,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   set \u03b5 : \u211d := (1 - \u03b3) / 2 with h\u03b5   have h\u03b50 : 0 < \u03b5 := by rw [h\u03b5]; linarith   refine \u27e82, fun s t => if s = 0 then 1 + \u03b5 * t else 0, ?_, ?_, ?_, ?_\u27e9   \u00b7 int"
+    },
+    {
+      "name": "disjoint_axisSupports",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean",
+      "line": 193,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "Finset.disjoint_left.mpr fun e he hf => by     have := siteDistSup_axisSupports_ge x \u03c0 \u03bc n hL e he e hf     rw [siteDistSup_self] at this     omega"
     },
     {
       "name": "doubledActivation_nonneg",
@@ -4351,6 +4424,18 @@
       "proof_preview": "by   have h := tendsto_pow_atTop_nhds_zero_of_lt_one (sub_nonneg.2 hp1) (by linarith : 1 - p < 1)   have h' := (tendsto_const_nhds (x := (1 : \u211d))).sub h   simpa"
     },
     {
+      "name": "separatedAt_axisSupports",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean",
+      "line": 204,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "separatedAt_of_siteDist _ _ k fun e he f hf => by     have := siteDistSup_axisSupports_ge x \u03c0 \u03bc n hL e he f hf     omega"
+    },
+    {
       "name": "shiftedKineticInverseSymbol_cancel",
       "file": "PhysProof/Physics/Quantum/FreeKineticResolvent.lean",
       "line": 33,
@@ -5000,10 +5085,10 @@
     }
   ],
   "stats": {
-    "total_findings": 405,
+    "total_findings": 412,
     "findings_with_3plus": 21,
     "high_confidence": 14,
-    "low_confidence": 391,
+    "low_confidence": 398,
     "high_confidence_3plus": 3
   }
 }

@@ -181,11 +181,12 @@ PhysProof/
 │   │
 │   ├── Topology/
 │   │   ├── PresentationVanKampen.lean         # Open-cover simple connectivity
-│   │   └── SphereCover.lean                   # Spheres S^k, k ≥ 2; SU(2) bridge remains open
+│   │   └── SphereCover.lean                   # Spheres S^k, k ≥ 2; topological SU(2) ≃ₜ S³ in SU2Sphere.lean
 │   │
 │   ├── Algebra/
 │   │   └── LieGroup/
 │   │       ├── MatrixLieGroup.lean             # SU(n) as Lie groups + dimension helpers
+│   │       ├── SU2Sphere.lean                  # Topological SU(2) ≃ₜ S³ and SimplyConnectedSpace SU(2)
 │   │       ├── SpecialOrthogonalGroup.lean     # SO(n), SU(2)→SO(3) double cover
 │   │       ├── CompactSimple.lean              # Classification typeclass + embeddings
 │   │       ├── SOConnectivity.lean             # SO(n) connectivity, SO(3) simplicity

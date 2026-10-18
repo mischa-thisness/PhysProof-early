@@ -225,6 +225,8 @@ def archive_event(root, event):
 
 
 def subject_key(subject):
+    if isinstance(subject,dict) and subject.get('kind')=='heartbeat' and isinstance(subject.get('id'),str):
+        subject=dict(subject,id=re.sub(r'^heartbeat-','',subject['id']))
     return json.dumps(subject,sort_keys=True,separators=(',',':'))
 
 
@@ -305,6 +307,11 @@ def build_report(root):
         for r in rows:r['conflict']=r['id'] in conflicts
         sessions[sid]=dict(rows[-1],records=rows,conflict=bool(conflicts),
                            evidence_valid=all(r['evidence_valid'] for r in rows))
+    heartbeat_ids=[]
+    hb_path=root/'heartbeats.md'
+    if hb_path.is_file() and not hb_path.is_symlink():
+        try:heartbeat_ids=re.findall(r'^###\s+Heartbeat\s+#?([A-Za-z0-9._-]+)\b',hb_path.read_text(errors='replace'),re.M)
+        except OSError:heartbeat_ids=[]
     event_followups=defaultdict(list)
     for f in followups:
         subject=f['subject'];kind=subject['kind'];matches=[]
@@ -319,9 +326,8 @@ def build_report(root):
             identity=kind+'_id';items=decisions if kind=='decision' else investigations
             matches=[r['id'] for r in items if subject['id'] in (r['id'],r.get(identity))]
         elif kind=='heartbeat':
-            # Heartbeat identity is an explicit author reference; existence is
-            # checked by the reader against its heartbeat collection.
-            matches=[]
+            hb_id=re.sub(r'^heartbeat-','',subject['id'])
+            matches=['heartbeat-'+h for h in heartbeat_ids if h==hb_id]
         f.update(subject_key=subject_key(subject),match_status='identified' if len(matches)==1 else 'ambiguous' if len(matches)>1 else 'unresolved',
                  matched_event_ids=matches if kind=='event' else [],matched_record_ids=matches if kind!='event' else [])
         if len(matches)>1:warn('ambiguous_subject','Follow-up subject matches multiple records; no resolution is inferred.',[f['id']],f['session_id'])
