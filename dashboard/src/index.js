@@ -41,6 +41,7 @@ import { EXTRACTABLE_FRACTION_PAPER_HTML } from './assets/extractable-fraction-p
 import { P_VS_NP_PAPER_HTML } from './assets/p-vs-np-paper.js';
 import { LEARNING_CURVE_PAPER_HTML } from './assets/learning-curve-paper.js';
 import { MATH_2_0_PAPER_HTML } from './assets/math-2-0-paper.js';
+import { THEOPHYSEVAL_CLAUDE_PAPER_HTML } from './assets/theophyseval-claude-paper.js';
 import { THEOPHYSEVAL_GEMINI_4_ARGON_PAPER_HTML } from './assets/theophyseval-gemini-4-argon-paper.js';
 import THEOPHYSEVAL_GPT6_HTML from '../../Papers/theophyseval-gpt6/index.html';
 import THEOPHYSEVAL_GPT6_TEX from '../../Papers/theophyseval-gpt6/main.tex';
@@ -689,6 +690,18 @@ export default {
       // paper route.
       if (path === "/math-2-0" || path === "/math-2-0/") {
         return new Response(withChrome(withLeanRefs(MATH_2_0_PAPER_HTML), "/math-2-0"), {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+
+      // The Answer Key, Compiled (Papers/theophyseval-claude/) — TheoPhysEval run through
+      // PhysProof by Claude Opus 5.5; inline SVG figures only, no <canvas>; same CSP as
+      // every paper route (the bundler strips the Google Fonts links).
+      if (path === "/theophyseval-claude" || path === "/theophyseval-claude/") {
+        return new Response(withChrome(withLeanRefs(THEOPHYSEVAL_CLAUDE_PAPER_HTML), "/theophyseval-claude"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
