@@ -1,0 +1,117 @@
+{
+  "task": "claude-wilson-decay-rate-2026-10-16: Intrinsic strong-coupling correlation-decay rate as a defined ℝ≥0∞ object (M3 brick)",
+  "author": "Claude Fable worker loop",
+  "session_id": null,
+  "base": "3479d4c7cdfd03d268be539c6ee3ae0a54bd839b",
+  "branch": "claude/wilson-decay-rate",
+  "commit": {
+    "proof": "3e7254af5693d8286549e16c54aa20e71f8b47c2",
+    "proof_title": "Define the strong-coupling correlation-decay rate as an ENNReal iSup (claude-wilson-decay-rate-2026-10-16)",
+    "polish": "the commit that introduces this receipt revision: the child of 3e7254af5693d8286549e16c54aa20e71f8b47c2 on branch claude/wilson-decay-rate titled \"Polish docstrings and receipt (claude-wilson-decay-rate-2026-10-16)\". A file cannot embed its own commit hash; recover it with `git log -1 --format=%H -- META/claude-wilson-decay-rate-2026-10-16/validation.json`."
+  },
+  "scope": [
+    "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayRate.lean",
+    "META/claude-wilson-decay-rate-2026-10-16"
+  ],
+  "files_changed": [
+    "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayRate.lean",
+    "META/claude-wilson-decay-rate-2026-10-16/README.md",
+    "META/claude-wilson-decay-rate-2026-10-16/validation.json",
+    "META/claude-wilson-decay-rate-2026-10-16/build-WilsonStrongCouplingDecayRate.log.gz"
+  ],
+  "declarations": [
+    "PhysProof.WilsonStrongCouplingDecayRate.ValidDecayRate (def, ℝ → ℝ → Prop)",
+    "PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_antitone",
+    "PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_four_log_two",
+    "PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_zero",
+    "PhysProof.WilsonStrongCouplingDecayRate.strongCouplingDecayRate (noncomputable def, ℝ → ℝ≥0∞)",
+    "PhysProof.WilsonStrongCouplingDecayRate.ofReal_le_strongCouplingDecayRate",
+    "PhysProof.WilsonStrongCouplingDecayRate.log_two_le_strongCouplingDecayRate",
+    "PhysProof.WilsonStrongCouplingDecayRate.strongCouplingDecayRate_pos",
+    "PhysProof.WilsonStrongCouplingDecayRate.strongCouplingDecayRate_le_iff",
+    "PhysProof.WilsonStrongCouplingDecayRate.strongCouplingDecayRate_zero",
+    "PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_decayRate (optional STEP 9)",
+    "PhysProof.WilsonStrongCouplingDecayRate.decayRate_le_strongCouplingDecayRate (optional STEP 9)"
+  ],
+  "build_commands": [
+    "cd /home/mischa/projects/PhysProof/.worktrees/claude-wilson-decay-rate && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayRate"
+  ],
+  "build_exit": 0,
+  "build_log": {
+    "path": "META/claude-wilson-decay-rate-2026-10-16/build-WilsonStrongCouplingDecayRate.log.gz",
+    "sha256": "f04bd42fab12cffea6b2fd12265a42d5a52846c86161343ab5f18ba1c14a22a7",
+    "note": "Log of the polish rebuild (compile line \"Built PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayRate (9.5s)\", not a replay); the original proof-commit log (sha256 3817cbc9a89689d7659dce73c03b7a944246df72aa46631dd76de241e459a2f2) is recoverable from the proof commit named in \"commit\"."
+  },
+  "source": {
+    "path": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayRate.lean",
+    "git_blob": "02df7a764ad7b12212ce2bb19eba385b8a5bec6f",
+    "sha256": "a3fa22a4541779b8d13d4656bf4192b7f6a95b38d4300149412a1ac3ae7075cd",
+    "lines": 231,
+    "note": "Identity of the Lean source the archived build log was produced from. The wrapper log carries no commit stamp; to tie this receipt to a commit, check `git rev-parse <commit>:PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayRate.lean` equals git_blob."
+  },
+  "axioms": [
+    "'PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_four_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.ofReal_le_strongCouplingDecayRate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.log_two_le_strongCouplingDecayRate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.strongCouplingDecayRate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.strongCouplingDecayRate_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.strongCouplingDecayRate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.validDecayRate_decayRate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.WilsonStrongCouplingDecayRate.decayRate_le_strongCouplingDecayRate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "guards": {
+    "assert_no_sorry": 10,
+    "assert_pure_kernel": 10,
+    "print_axioms": 10,
+    "inline_checks": 4,
+    "inline_examples": 5,
+    "sorry_count": 0
+  },
+  "plan_fixes_applied": [
+    "module docstring and ValidDecayRate docstring cite the landed sibling m2_four_uniform and state ValidDecayRate is its inner body up to binder order at K := S.card and fixed β (the M2 hypothesis class, no new class); the Example file is NOT imported",
+    "explicit imports PhysProof.Util.AssertPureKernel and Mathlib.Util.AssertNoSorry",
+    "STEP 6/7/8 use the `unfold strongCouplingDecayRate` fallback before le_iSup₂_of_le / iSup₂_le_iff / iSup₂_eq_top; STEP 8 closes the final natCast goal with `simpa using hn`",
+    "non-claims: nothing proved for β < 0 or β > 1/160; finiteness (≠ ⊤) not proved at any positive coupling; lower bound is one-sided; decayRate β is a different explicit object",
+    "N/L wording: 'every N and every nonzero L as in abs_covariance_four_uniform' (includes N = 0, N = 1, L = 1 exactly as M2)",
+    "STEP 9 optional theorems pass hβ : 0 < β and (by linarith : β < 1/80) to abs_covariance_four_exponential"
+  ],
+  "remaining_work": "None inside the brick scope: all eight required theorems plus the two optional STEP 9 theorems are closed with no sorry and pure-kernel axioms. Integrator wiring of the root import is outstanding (see integrator_requests). A later brick may lift ValidDecayRate to general d once WilsonStrongCouplingDecayGeneral lands; that sibling is not imported here.",
+  "limits": [
+    "strongCouplingDecayRate is a finite-volume correlation-decay rate in the extended plaquette-graph separation SeparatedAt; it is not a mass gap, not a spectral gap, not a transfer-matrix quantity, and not the referent of latticeGapSurvivesContinuumLimit_unconditional or uv_stability.",
+    "No infinite-volume limit, continuum limit or physical-distance conversion is asserted. m = 0 is always SeparatedAt, so that instance is only the prefactor bound.",
+    "Finiteness (strongCouplingDecayRate β ≠ ⊤) is NOT proved at any positive coupling; the lower bound ENNReal.ofReal (log 2) on [0,1/160] is one-sided. It could be ⊤ on the whole interval for all this brick proves.",
+    "Nothing is proved for β < 0 or β > 1/160.",
+    "strongCouplingDecayRate 0 = ⊤ is a zero-coupling feature (zero disjoint-support covariance), not a gap statement.",
+    "ValidDecayRate is a universal Prop; non-vacuity is inherited from M2's satisfiable hypothesis class and no nonzero-covariance instance is exhibited here, so no statement says the rate is attained.",
+    "Restricted to d = 4 at this pin.",
+    "The ℝ≥0∞ iSup is load-bearing; a real sSup would invert strongCouplingDecayRate_zero."
+  ],
+  "integrator_requests": [
+    "Add `import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayRate` to PhysProof.lean next to line 370 (after `import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay`).",
+    "If the M3 road entry in .roads.json is updated, keep the wording 'correlation-decay rate' and do not reuse docs/STRATEGY.md:59's phrase 'the defined lattice gap'.",
+    "Push the branch claude/wilson-decay-rate (worker did not push)."
+  ],
+  "polish": {
+    "task": "claude-wilson-decay-rate-2026-10-16 polish pass over the accepted verifier minor_issues (lenses honesty/degeneracy, scope/contract, reproduce; all three accepted with no blocking issues)",
+    "fixed": [
+      "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayRate.lean module docstring, decayRate bullet: the prefactor `12 K q / (1 - 20 q)` now says q = activationBound (2 * β) and that decayRate β = -Real.log (20 * q), citing abs_covariance_four_exponential; checked against `def decayRate` and `abs_covariance_four_exponential` in WilsonStrongCouplingDecay.lean.",
+      "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayRate.lean module docstring and ValidDecayRate docstring: \"the inner body of m2_four_uniform\" is now \"the inner body of m2_four_uniform up to binder order\", naming the reordering (m2_four_uniform places Disjoint, SeparatedAt and S.card ≤ K after all binders; ValidDecayRate interleaves them) and locating the fixed-β interval hypotheses 0 ≤ β ≤ β₀ in the theorems; checked against m2_four_uniform in WilsonStrongCouplingExample.lean (not imported).",
+      "validation.json: added \"commit\" (proof commit hash and title; polish commit identified by parent and title since a file cannot embed its own hash), added \"source\" (git blob id, sha256 and line count of the Lean file the archived log was built from, so the receipt can be tied to any commit tree), replaced build_log.sha256 with the polish rebuild log, aligned plan_fixes_applied[0] with the new docstring wording, refreshed recorded_at."
+    ],
+    "skipped": [
+      "session_id stays null: the worker has no session identifier of its own and none was supplied; writing the main checkout's session number would misattribute the work. base, branch, commit and source identify it, as both verifier lenses already noted.",
+      "No statement, proof term, pin, #check, example or guard line was touched: after stripping every /-! -/ and /-- -/ block, the working file is byte-identical to the proof commit (python comparison against `git show HEAD:` + path). Only 5 docstring lines were added; the ten #print axioms lines therefore moved from Lean lines 215-224 to 220-229, which the \"axioms\" strings above do not depend on.",
+      "README.md untouched: no verifier finding named it, and its phrase \"the M2 hypothesis class at K := S.card\" is already exact.",
+      "The build log is still not commit-stamped (the wrapper writes none); the \"source\" field is the substitute, not a stamp."
+    ],
+    "files_changed_by_polish": [
+      "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayRate.lean",
+      "META/claude-wilson-decay-rate-2026-10-16/validation.json",
+      "META/claude-wilson-decay-rate-2026-10-16/build-WilsonStrongCouplingDecayRate.log.gz"
+    ],
+    "build": "cd /home/mischa/projects/PhysProof/.worktrees/claude-wilson-decay-rate && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayRate: exit 0, \"Build completed successfully (3367 jobs)\", module recompiled (\"Built ... (9.5s)\"), 0 error lines, 0 warning lines naming the module (46 upstream replay warnings elsewhere in the log), 10 \"depends on axioms: [propext, Classical.choice, Quot.sound]\" lines for the ten theorems."
+  },
+  "recorded_at": "2026-10-17T05:13:00Z"
+}
