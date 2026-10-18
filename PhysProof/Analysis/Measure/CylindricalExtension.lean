@@ -2099,6 +2099,359 @@ theorem exists_tail_point_one_sub_cos_resonant_eq_zero {R : ℝ} (hR : 0 < R) :
   refine ⟨R, ?_, one_sub_cos_two_pi_div_mul_self (ne_of_gt hR)⟩
   rw [abs_of_pos hR]
 
+/-! ### Lévy truncation kernel `1 - sin u / u` and multi-frequency tail bounds -/
+
+/-- **Guarded pointwise Lévy truncation kernel (HB 764):**
+`levyKernel u = if u = 0 then 0 else 1 - sin u / u`.
+The guard at `u = 0` enforces the true analytic limit `lim_{u → 0} (1 - sin u / u) = 0`
+(whereas Lean's totalized real division `0 / 0 = 0` makes the unguarded expression
+`1 - sin 0 / 0` evaluate to `1`). Across the tail `{u | 2 ≤ |u|}`, `levyKernel u ≥ 1 / 2`
+holds everywhere without `2π`-periodic blind spots. -/
+noncomputable def levyKernel (u : ℝ) : ℝ :=
+  if u = 0 then 0 else 1 - Real.sin u / u
+
+/-- At `u = 0`, `levyKernel 0 = 0`. -/
+@[simp]
+theorem levyKernel_zero : levyKernel 0 = 0 := by
+  simp [levyKernel]
+
+/-- For every `u ≠ 0`, `levyKernel u = 1 - Real.sin u / u`. -/
+theorem levyKernel_of_ne_zero {u : ℝ} (hu : u ≠ 0) :
+    levyKernel u = 1 - Real.sin u / u := by
+  simp [levyKernel, hu]
+
+/-- Under Lean's totalized division `0 / 0 = 0`, the unguarded formula
+`1 - Real.sin 0 / 0` evaluates to `1`. -/
+theorem one_sub_sin_div_zero_eq_one :
+    1 - Real.sin (0 : ℝ) / (0 : ℝ) = 1 := by
+  simp
+
+/-- **Removable-singularity division-by-zero falsifier for `1 - sin u / u` at `u = 0`:**
+the unguarded expression `1 - sin 0 / 0 = 1` disagrees with `levyKernel 0 = 0` and with
+every cosine sag `1 - cos(t * 0) = 0`. -/
+theorem one_sub_sin_div_zero_ne_levyKernel_zero :
+    1 - Real.sin (0 : ℝ) / (0 : ℝ) ≠ levyKernel 0 := by
+  rw [one_sub_sin_div_zero_eq_one, levyKernel_zero]
+  norm_num
+
+/-- `levyKernel` is an even function on `ℝ`: `levyKernel (-u) = levyKernel u`. -/
+theorem levyKernel_neg (u : ℝ) : levyKernel (-u) = levyKernel u := by
+  by_cases hu : u = 0
+  · subst hu
+    simp
+  · have hneg : -u ≠ 0 := neg_ne_zero.mpr hu
+    rw [levyKernel_of_ne_zero hneg, levyKernel_of_ne_zero hu, Real.sin_neg, neg_div_neg_eq]
+
+/-- `levyKernel |u| = levyKernel u` for every `u : ℝ`. -/
+theorem levyKernel_abs (u : ℝ) : levyKernel |u| = levyKernel u := by
+  rcases abs_choice u with h | h <;> rw [h]
+  exact levyKernel_neg u
+
+/-- Universal sinc magnitude bound: `|sin u / u| ≤ 1` for every `u : ℝ`. -/
+theorem abs_sin_div_le_one (u : ℝ) : |Real.sin u / u| ≤ 1 := by
+  by_cases hu : u = 0
+  · subst hu
+    simp
+  · rw [abs_div]
+    exact (div_le_one (abs_pos.mpr hu)).mpr Real.abs_sin_le_abs
+
+/-- Universal sinc upper bound: `sin u / u ≤ 1` for every `u : ℝ`. -/
+theorem sin_div_le_one (u : ℝ) : Real.sin u / u ≤ 1 :=
+  (le_abs_self _).trans (abs_sin_div_le_one u)
+
+/-- Universal sinc lower bound: `-1 ≤ sin u / u` for every `u : ℝ`. -/
+theorem neg_one_le_sin_div (u : ℝ) : -1 ≤ Real.sin u / u :=
+  neg_le_of_abs_le (abs_sin_div_le_one u)
+
+/-- Nonnegativity of `levyKernel`: `0 ≤ levyKernel u` for every `u : ℝ`. -/
+theorem levyKernel_nonneg (u : ℝ) : 0 ≤ levyKernel u := by
+  by_cases hu : u = 0
+  · subst hu
+    simp
+  · rw [levyKernel_of_ne_zero hu]
+    linarith [sin_div_le_one u]
+
+/-- Uniform upper bound on `levyKernel`: `levyKernel u ≤ 2` for every `u : ℝ`. -/
+theorem levyKernel_le_two (u : ℝ) : levyKernel u ≤ 2 := by
+  by_cases hu : u = 0
+  · subst hu
+    norm_num [levyKernel]
+  · rw [levyKernel_of_ne_zero hu]
+    linarith [neg_one_le_sin_div u]
+
+/-- Pointwise inverse-modulus decay of the sinc ratio: `|sin u / u| ≤ |u|⁻¹` for all `u : ℝ`. -/
+theorem abs_sin_div_le_inv_abs (u : ℝ) : |Real.sin u / u| ≤ |u|⁻¹ := by
+  rw [abs_div, ← one_div]
+  exact div_le_div_of_nonneg_right (Real.abs_sin_le_one u) (abs_nonneg u)
+
+/-- Pointwise upper bound `sin u / u ≤ |u|⁻¹` for all `u : ℝ`. -/
+theorem sin_div_le_inv_abs (u : ℝ) : Real.sin u / u ≤ |u|⁻¹ :=
+  (le_abs_self _).trans (abs_sin_div_le_inv_abs u)
+
+/-- **Pointwise Lévy lower bound for nonzero arguments (HB 764):**
+whenever `u ≠ 0`, `1 - |u|⁻¹ ≤ levyKernel u`. -/
+theorem one_sub_inv_abs_le_levyKernel_of_ne_zero {u : ℝ} (hu : u ≠ 0) :
+    1 - |u|⁻¹ ≤ levyKernel u := by
+  rw [levyKernel_of_ne_zero hu]
+  linarith [sin_div_le_inv_abs u]
+
+/-- **General threshold lower bound for `levyKernel`:**
+whenever `0 < c` and `c ≤ |u|`, `1 - c⁻¹ ≤ levyKernel u`. -/
+theorem one_sub_inv_le_levyKernel_of_le_abs {c u : ℝ} (hc : 0 < c) (hu : c ≤ |u|) :
+    1 - c⁻¹ ≤ levyKernel u := by
+  have hu_ne : u ≠ 0 := abs_pos.mp (lt_of_lt_of_le hc hu)
+  have hinv : |u|⁻¹ ≤ c⁻¹ := inv_anti₀ hc hu
+  linarith [one_sub_inv_abs_le_levyKernel_of_ne_zero hu_ne]
+
+/-- **Canonical Lévy tail lower bound (`2 ≤ |u| → 1 / 2 ≤ levyKernel u`, HB 764):**
+every `u : ℝ` with `2 ≤ |u|` satisfies `1 / 2 ≤ levyKernel u`, eliminating the
+`2π`-periodic resonant zeroes of `1 - cos u`. -/
+theorem half_le_levyKernel_of_two_le_abs {u : ℝ} (hu : 2 ≤ |u|) :
+    (1 / 2 : ℝ) ≤ levyKernel u := by
+  have h := one_sub_inv_le_levyKernel_of_le_abs (by norm_num : (0 : ℝ) < 2) hu
+  linarith
+
+/-- Scaled frequency-window form of the Lévy tail bound (`0 < T`, `2 ≤ T * |x|`):
+`1 / 2 ≤ levyKernel (T * x)`. -/
+theorem half_le_levyKernel_mul_of_two_le {T x : ℝ} (hT : 0 < T) (hx : 2 ≤ T * |x|) :
+    (1 / 2 : ℝ) ≤ levyKernel (T * x) := by
+  apply half_le_levyKernel_of_two_le_abs
+  rw [abs_mul, abs_of_pos hT]
+  exact hx
+
+/-- Reciprocal-threshold form of the Lévy tail bound (`0 < R`, `R ≤ |x|`):
+`1 / 2 ≤ levyKernel ((2 / R) * x)`. -/
+theorem half_le_levyKernel_two_div_mul_of_le_abs {R x : ℝ} (hR : 0 < R) (hx : R ≤ |x|) :
+    (1 / 2 : ℝ) ≤ levyKernel ((2 / R) * x) := by
+  apply half_le_levyKernel_mul_of_two_le (div_pos (by norm_num) hR)
+  have h1 : (2 : ℝ) = (2 / R) * R := by
+    rw [div_mul_cancel₀ _ (ne_of_gt hR)]
+  have hpos : 0 ≤ 2 / R := le_of_lt (div_pos (by norm_num) hR)
+  nlinarith
+
+/-- At every integer multiple of `2π`, `sin (2 * π * k) = 0`. -/
+theorem sin_two_pi_mul_int (k : ℤ) :
+    Real.sin (2 * Real.pi * (k : ℝ)) = 0 := by
+  have heq : 2 * Real.pi * (k : ℝ) = 0 + (k : ℝ) * (2 * Real.pi) := by ring
+  rw [heq, Real.sin_add_int_mul_two_pi, Real.sin_zero]
+
+/-- **Resonance resolution at nonzero integer periods `2π k` (`k ≠ 0`, HB 764):**
+whereas `1 - cos(2π k) = 0` (`one_sub_cos_two_pi_mul_int`), the Lévy kernel takes value
+`levyKernel (2 * π * k) = 1` at every nonzero integer period `k ≠ 0`. -/
+theorem levyKernel_two_pi_mul_int {k : ℤ} (hk : k ≠ 0) :
+    levyKernel (2 * Real.pi * (k : ℝ)) = 1 := by
+  have hne : 2 * Real.pi * (k : ℝ) ≠ 0 :=
+    mul_ne_zero (mul_ne_zero two_ne_zero Real.pi_ne_zero) (Int.cast_ne_zero.mpr hk)
+  rw [levyKernel_of_ne_zero hne, sin_two_pi_mul_int k, zero_div, sub_zero]
+
+/-- At the fundamental period `2π`, `levyKernel (2 * π) = 1`. -/
+theorem levyKernel_two_pi : levyKernel (2 * Real.pi) = 1 := by
+  simpa using levyKernel_two_pi_mul_int (one_ne_zero : (1 : ℤ) ≠ 0)
+
+/-- At the resonant frequency `t = 2 * π / R` and tail point `x = R` (`R ≠ 0`) where
+`1 - cos((2π / R) * R) = 0`, the Lévy kernel equals `1`. -/
+theorem levyKernel_two_pi_div_mul_self {R : ℝ} (hR : R ≠ 0) :
+    levyKernel ((2 * Real.pi / R) * R) = 1 := by
+  rw [div_mul_cancel₀ _ hR, levyKernel_two_pi]
+
+/-- Strict separation at the resonant period `2π`:
+`1 - cos(2π) = 0 < 1 = levyKernel (2π)`. -/
+theorem one_sub_cos_lt_levyKernel_at_two_pi :
+    1 - Real.cos (2 * Real.pi) < levyKernel (2 * Real.pi) := by
+  rw [one_sub_cos_two_pi, levyKernel_two_pi]
+  norm_num
+
+/-- `levyKernel` is Borel-measurable on `ℝ`. -/
+theorem measurable_levyKernel : Measurable levyKernel := by
+  refine Measurable.piecewise (measurableSet_singleton 0) measurable_const ?_
+  exact measurable_const.sub (Real.continuous_sin.measurable.div measurable_id)
+
+/-- The scaled Lévy kernel evaluation `ω ↦ levyKernel (T * ω f)` is measurable on `E → ℝ`. -/
+theorem measurable_levyKernel_smul_eval (T : ℝ) (f : E) :
+    Measurable (fun ω : E → ℝ => levyKernel (T * ω f)) :=
+  measurable_levyKernel.comp (measurable_const.mul (measurable_pi_apply f))
+
+/-- The scaled Lévy kernel evaluation `ω ↦ levyKernel (T * ω f)` is integrable under
+every probability measure `ν` on `E → ℝ` without moment assumptions. -/
+theorem integrable_levyKernel_smul_eval (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν]
+    (T : ℝ) (f : E) :
+    Integrable (fun ω : E → ℝ => levyKernel (T * ω f)) ν := by
+  refine Integrable.of_bound (measurable_levyKernel_smul_eval T f).aestronglyMeasurable 2 ?_
+  filter_upwards with ω
+  rw [Real.norm_eq_abs, abs_of_nonneg (levyKernel_nonneg (T * ω f))]
+  exact levyKernel_le_two (T * ω f)
+
+/-- Nonnegativity of the expected Lévy kernel under any measure `ν` on `E → ℝ`. -/
+theorem integral_levyKernel_nonneg (ν : Measure (E → ℝ)) (T : ℝ) (f : E) :
+    0 ≤ ∫ ω : E → ℝ, levyKernel (T * ω f) ∂ν :=
+  integral_nonneg fun ω => levyKernel_nonneg (T * ω f)
+
+/-- Uniform upper bound `∫ ω, levyKernel (T * ω f) dν(ω) ≤ 2` under any probability measure `ν`. -/
+theorem integral_levyKernel_le_two (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν]
+    (T : ℝ) (f : E) :
+    ∫ ω : E → ℝ, levyKernel (T * ω f) ∂ν ≤ 2 := by
+  have hle : ∫ ω : E → ℝ, levyKernel (T * ω f) ∂ν ≤ ∫ _ : E → ℝ, (2 : ℝ) ∂ν :=
+    integral_mono (integrable_levyKernel_smul_eval ν T f) (integrable_const 2)
+      (fun ω => levyKernel_le_two (T * ω f))
+  simpa using hle
+
+/-- Measurability of the coordinate tail event `{ω : E → ℝ | R ≤ |ω f|}`. -/
+theorem measurableSet_abs_eval_ge (R : ℝ) (f : E) :
+    MeasurableSet {ω : E → ℝ | R ≤ |ω f|} :=
+  measurableSet_le measurable_const (continuous_abs.measurable.comp (measurable_pi_apply f))
+
+/-- Chebyshev–Markov superlevel inequality for `levyKernel (T * ω f)` under any
+probability measure `ν` on `E → ℝ`. -/
+theorem mul_measureReal_levyKernel_ge_le_integral (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν]
+    (T c : ℝ) (f : E) :
+    c * ν.real {ω : E → ℝ | c ≤ levyKernel (T * ω f)} ≤
+      ∫ ω : E → ℝ, levyKernel (T * ω f) ∂ν :=
+  mul_meas_ge_le_integral_of_nonneg (μ := ν)
+    (f := fun ω : E → ℝ => levyKernel (T * ω f))
+    (Filter.Eventually.of_forall fun ω => levyKernel_nonneg (T * ω f))
+    (integrable_levyKernel_smul_eval ν T f) c
+
+/-- **Tail event inclusion into the Lévy superlevel set (HB 764):**
+for every `R > 0`, `{ω | R ≤ |ω f|} ⊆ {ω | 1 / 2 ≤ levyKernel ((2 / R) * ω f)}`. -/
+theorem abs_eval_ge_subset_levyKernel_ge_half {R : ℝ} (hR : 0 < R) (f : E) :
+    {ω : E → ℝ | R ≤ |ω f|} ⊆
+      {ω : E → ℝ | (1 / 2 : ℝ) ≤ levyKernel ((2 / R) * ω f)} :=
+  fun _ hω => half_le_levyKernel_two_div_mul_of_le_abs hR hω
+
+/-- **Half-weighted Lévy tail probability bound on `E → ℝ` (HB 764):**
+for every probability measure `ν` on `E → ℝ` and every `R > 0`,
+`(1 / 2) * ν.real {ω | R ≤ |ω f|} ≤ ∫ ω, levyKernel ((2 / R) * ω f) dν(ω)`. -/
+theorem half_mul_measureReal_abs_eval_ge_le_integral_levyKernel
+    (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν] {R : ℝ} (hR : 0 < R) (f : E) :
+    (1 / 2 : ℝ) * ν.real {ω : E → ℝ | R ≤ |ω f|} ≤
+      ∫ ω : E → ℝ, levyKernel ((2 / R) * ω f) ∂ν := by
+  have hmono :
+      ν.real {ω : E → ℝ | R ≤ |ω f|} ≤
+        ν.real {ω : E → ℝ | (1 / 2 : ℝ) ≤ levyKernel ((2 / R) * ω f)} :=
+    measureReal_mono (abs_eval_ge_subset_levyKernel_ge_half hR f)
+  have hmarkov :=
+    mul_measureReal_levyKernel_ge_le_integral ν (2 / R) (1 / 2) f
+  linarith
+
+/-- **Explicit Lévy tail probability bound (`0 < R`, HB 764):**
+`ν.real {ω | R ≤ |ω f|} ≤ 2 * ∫ ω, levyKernel ((2 / R) * ω f) dν(ω)`. -/
+theorem measureReal_abs_eval_ge_le_two_mul_integral_levyKernel
+    (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν] {R : ℝ} (hR : 0 < R) (f : E) :
+    ν.real {ω : E → ℝ | R ≤ |ω f|} ≤
+      2 * ∫ ω : E → ℝ, levyKernel ((2 / R) * ω f) ∂ν := by
+  linarith [half_mul_measureReal_abs_eval_ge_le_integral_levyKernel ν hR f]
+
+/-- Frequency-cutoff parameterization of the Lévy tail bound (`0 < T`):
+`ν.real {ω | 2 / T ≤ |ω f|} ≤ 2 * ∫ ω, levyKernel (T * ω f) dν(ω)`. -/
+theorem measureReal_abs_eval_ge_two_div_le_two_mul_integral_levyKernel
+    (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν] {T : ℝ} (hT : 0 < T) (f : E) :
+    ν.real {ω : E → ℝ | 2 / T ≤ |ω f|} ≤
+      2 * ∫ ω : E → ℝ, levyKernel (T * ω f) ∂ν := by
+  have hR : 0 < 2 / T := div_pos (by norm_num) hT
+  have hbound := measureReal_abs_eval_ge_le_two_mul_integral_levyKernel ν hR f
+  have hdiv : 2 / (2 / T) = T := div_div_cancel₀ (by norm_num)
+  simpa [hdiv] using hbound
+
+/-- Double-angle identity `1 - cos(2 * u) = 2 * sin² u`. -/
+theorem one_sub_cos_two_mul_eq_two_mul_sin_sq (u : ℝ) :
+    1 - Real.cos (2 * u) = 2 * Real.sin u ^ 2 := by
+  have h := one_sub_cos_eq_two_mul_sin_half_sq (2 * u)
+  have hdiv : 2 * u / 2 = u := by ring
+  rwa [hdiv] at h
+
+/-- Factorization of `1 - cos(2 * u)` into `(1 - cos u) * (1 + cos u)`:
+`1 - cos(2 * u) = 2 * (1 - cos u) * (1 + cos u)`. -/
+theorem one_sub_cos_two_mul_eq_mul_one_add_cos (u : ℝ) :
+    1 - Real.cos (2 * u) = 2 * (1 - Real.cos u) * (1 + Real.cos u) := by
+  rw [one_sub_cos_two_mul_eq]
+  ring
+
+/-- At half of the fundamental period `2π / 2 = π`, the cosine sag achieves its
+global maximum `1 - cos(2π / 2) = 2`. -/
+theorem one_sub_cos_half_two_pi : 1 - Real.cos (2 * Real.pi / 2) = 2 := by
+  have hdiv : 2 * Real.pi / 2 = Real.pi := by ring
+  rw [hdiv, Real.cos_pi]
+  norm_num
+
+/-- **Two-frequency half-octave non-resonance at `2π`:**
+while the full-frequency sag `1 - cos(2π)` vanishes, the two-frequency sum
+`(1 - cos(2π)) + (1 - cos(2π / 2))` equals `2`. -/
+theorem one_sub_cos_add_one_sub_cos_half_two_pi :
+    (1 - Real.cos (2 * Real.pi)) + (1 - Real.cos (2 * Real.pi / 2)) = 2 := by
+  rw [one_sub_cos_two_pi, one_sub_cos_half_two_pi, zero_add]
+
+/-- Measurability of a finite multi-frequency cosine-sag sum
+`ω ↦ ∑ k : Fin m, (1 - cos(t k * ω f))`. -/
+theorem measurable_sum_one_sub_cos_smul_eval {m : ℕ} (t : Fin m → ℝ) (f : E) :
+    Measurable (fun ω : E → ℝ => ∑ k : Fin m, (1 - Real.cos (t k * ω f))) :=
+  Finset.measurable_sum Finset.univ fun k _ => measurable_one_sub_cos_smul_eval (t k) f
+
+/-- Integrability of a finite multi-frequency cosine-sag sum
+`ω ↦ ∑ k : Fin m, (1 - cos(t k * ω f))` under any probability measure `ν`. -/
+theorem integrable_sum_one_sub_cos_smul_eval (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν]
+    {m : ℕ} (t : Fin m → ℝ) (f : E) :
+    Integrable (fun ω : E → ℝ => ∑ k : Fin m, (1 - Real.cos (t k * ω f))) ν :=
+  integrable_finset_sum Finset.univ fun k _ => integrable_one_sub_cos_smul_eval ν (t k) f
+
+/-- **Multi-frequency cosine-sag integral representation under `ExtendsAlg`:**
+for any finite frequency family `t : Fin m → ℝ`,
+`∑ k : Fin m, (1 - (μ.charFn (t k • f)).re) = ∫ ω, (∑ k : Fin m, (1 - cos(t k * ω f))) dν(ω)`. -/
+theorem sum_one_sub_re_charFn_smul_eq_integral_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ)
+    {m : ℕ} (t : Fin m → ℝ) (f : E) :
+    ∑ k : Fin m, (1 - (μ.charFn (t k • f)).re) =
+      ∫ ω : E → ℝ, (∑ k : Fin m, (1 - Real.cos (t k * ω f))) ∂ν := by
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
+  rw [integral_finset_sum Finset.univ fun k _ => integrable_one_sub_cos_smul_eval ν (t k) f]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  exact one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg μ ν h (t k) f
+
+/-- **Multi-frequency Chebyshev–Markov tail inequality under `ExtendsAlg`:**
+`c * ν.real {ω | c ≤ ∑ k : Fin m, (1 - cos(t k * ω f))} ≤`
+`∑ k : Fin m, (1 - (μ.charFn (t k • f)).re)`. -/
+theorem mul_measureReal_sum_one_sub_cos_ge_le_sum_one_sub_re_charFn_smul_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ)
+    {m : ℕ} (t : Fin m → ℝ) (c : ℝ) (f : E) :
+    c * ν.real {ω : E → ℝ | c ≤ ∑ k : Fin m, (1 - Real.cos (t k * ω f))} ≤
+      ∑ k : Fin m, (1 - (μ.charFn (t k • f)).re) := by
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
+  rw [sum_one_sub_re_charFn_smul_eq_integral_of_extendsAlg μ ν h t f]
+  exact mul_meas_ge_le_integral_of_nonneg (μ := ν)
+    (f := fun ω : E → ℝ => ∑ k : Fin m, (1 - Real.cos (t k * ω f)))
+    (Filter.Eventually.of_forall fun ω =>
+      Finset.sum_nonneg fun k _ => one_sub_cos_nonneg (t k * ω f))
+    (integrable_sum_one_sub_cos_smul_eval ν t f) c
+
+/-- Explicit probability bound (`0 < c`) for the multi-frequency cosine-sag sum
+under `ExtendsAlg`. -/
+theorem measureReal_sum_one_sub_cos_ge_le_div_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ)
+    {m : ℕ} (t : Fin m → ℝ) {c : ℝ} (hc : 0 < c) (f : E) :
+    ν.real {ω : E → ℝ | c ≤ ∑ k : Fin m, (1 - Real.cos (t k * ω f))} ≤
+      (∑ k : Fin m, (1 - (μ.charFn (t k • f)).re)) / c := by
+  rw [le_div_iff₀ hc, mul_comm]
+  exact mul_measureReal_sum_one_sub_cos_ge_le_sum_one_sub_re_charFn_smul_of_extendsAlg μ ν h t c f
+
+/-- **Dyadic-ladder cumulative real-part sag bound:**
+`∑ k ∈ Finset.range m, (1 - (μ.charFn (((2 : ℝ) ^ k) • f)).re) ≤`
+`(∑ k ∈ Finset.range m, (4 : ℝ) ^ k) * (1 - (μ.charFn f).re)`. -/
+theorem sum_one_sub_re_charFn_two_pow_smul_le
+    (μ : CylindricalMeasure E) (m : ℕ) (f : E) :
+    ∑ k ∈ Finset.range m, (1 - (μ.charFn (((2 : ℝ) ^ k) • f)).re) ≤
+      (∑ k ∈ Finset.range m, (4 : ℝ) ^ k) * (1 - (μ.charFn f).re) := by
+  rw [Finset.sum_mul]
+  exact Finset.sum_le_sum fun k _ => one_sub_re_charFn_two_pow_smul_le μ k f
+
+/-- **Harmonic-ladder cumulative real-part sag bound:**
+`∑ k ∈ Finset.range m, (1 - (μ.charFn ((k : ℝ) • f)).re) ≤`
+`(∑ k ∈ Finset.range m, (k : ℝ) ^ 2) * (1 - (μ.charFn f).re)`. -/
+theorem sum_one_sub_re_charFn_nat_smul_le
+    (μ : CylindricalMeasure E) (m : ℕ) (f : E) :
+    ∑ k ∈ Finset.range m, (1 - (μ.charFn ((k : ℝ) • f)).re) ≤
+      (∑ k ∈ Finset.range m, (k : ℝ) ^ 2) * (1 - (μ.charFn f).re) := by
+  rw [Finset.sum_mul]
+  exact Finset.sum_le_sum fun k _ => one_sub_re_charFn_nat_smul_le μ k f
+
 /-! ### Countable-family simultaneous `ℚ`-linearity and continuity upgrade to `ℝ` -/
 
 /-- **Countable-family simultaneous almost-everywhere linearity.** For any countable
@@ -2784,6 +3137,39 @@ theorem one_sub_re_gaussianLine_charFn_two_smul_one_lt_four_mul :
   have hprod : 0 < (1 - u) ^ 2 * (3 + 2 * u + u ^ 2) := by positivity
   linarith
 
+/-- Multi-frequency quadratic Sazonov bound for `gaussianLine`:
+`∑ k : Fin m, (1 - (gaussianLine.charFn (s k • t)).re) ≤ (∑ k : Fin m, s k ^ 2 / 2) * t ^ 2`. -/
+theorem sum_one_sub_re_gaussianLine_charFn_smul_le {m : ℕ} (s : Fin m → ℝ) (t : ℝ) :
+    ∑ k : Fin m, (1 - (gaussianLine.charFn (s k • t)).re) ≤
+      (∑ k : Fin m, (s k ^ 2 / 2)) * t ^ 2 := by
+  rw [Finset.sum_mul]
+  exact Finset.sum_le_sum fun k _ => one_sub_re_gaussianLine_charFn_smul_le (s k) t
+
+/-- Multi-frequency Chebyshev–Markov cosine-sag tail bound for `gaussianLine` under any
+extending measure `ν` (`ExtendsAlg ν gaussianLine`):
+`c * ν.real {ω | c ≤ ∑ k : Fin m, (1 - cos(s k * ω t))} ≤ (∑ k : Fin m, s k ^ 2 / 2) * t ^ 2`. -/
+theorem mul_measureReal_sum_one_sub_cos_ge_le_gaussianLine
+    (ν : Measure (ℝ → ℝ)) (h : ExtendsAlg ν gaussianLine)
+    {m : ℕ} (s : Fin m → ℝ) (c t : ℝ) :
+    c * ν.real {ω : ℝ → ℝ | c ≤ ∑ k : Fin m, (1 - Real.cos (s k * ω t))} ≤
+      (∑ k : Fin m, (s k ^ 2 / 2)) * t ^ 2 :=
+  (mul_measureReal_sum_one_sub_cos_ge_le_sum_one_sub_re_charFn_smul_of_extendsAlg
+    gaussianLine ν h s c t).trans (sum_one_sub_re_gaussianLine_charFn_smul_le s t)
+
+/-- Evaluating the guarded Lévy kernel `levyKernel (T * ω f)` at the zero sample
+path `ω = 0 : E → ℝ` yields `0` for every bandwidth `T` and probe `f`. -/
+@[simp]
+theorem levyKernel_smul_eval_zero (T : ℝ) (f : E) :
+    levyKernel (T * (0 : E → ℝ) f) = 0 := by
+  simp
+
+/-- Under the real Dirac measure `Measure.dirac (0 : ℝ)`, the expected guarded
+Lévy kernel `∫ x, levyKernel (T * x) d(dirac 0)` vanishes identically. -/
+theorem integral_levyKernel_dirac_zero_real (T : ℝ) :
+    ∫ x : ℝ, levyKernel (T * x) ∂(Measure.dirac (0 : ℝ)) = 0 := by
+  rw [integral_dirac]
+  simp
+
 /-! ### Inline checks -/
 
 section Checks
@@ -2853,6 +3239,19 @@ section Checks
 #check @one_sub_cos_two_mul_gt_two_mul_at_pi_div_three
 #check @exists_t_one_sub_cos_two_mul_gt_two_mul
 #check @exists_tail_point_one_sub_cos_resonant_eq_zero
+#check @levyKernel
+#check @one_sub_sin_div_zero_ne_levyKernel_zero
+#check @half_le_levyKernel_of_two_le_abs
+#check @half_le_levyKernel_two_div_mul_of_le_abs
+#check @levyKernel_two_pi_mul_int
+#check @one_sub_cos_lt_levyKernel_at_two_pi
+#check @measureReal_abs_eval_ge_le_two_mul_integral_levyKernel
+#check @measureReal_abs_eval_ge_two_div_le_two_mul_integral_levyKernel
+#check @one_sub_cos_add_one_sub_cos_half_two_pi
+#check @sum_one_sub_re_charFn_smul_eq_integral_of_extendsAlg
+#check @mul_measureReal_sum_one_sub_cos_ge_le_sum_one_sub_re_charFn_smul_of_extendsAlg
+#check @sum_one_sub_re_charFn_two_pow_smul_le
+#check @sum_one_sub_re_charFn_nat_smul_le
 #check @gaussianLine_charFn
 #check @continuous_gaussianLine_charFn
 #check @one_sub_re_gaussianLine_charFn_le_half_sq
@@ -2866,6 +3265,10 @@ section Checks
 #check @one_sub_re_gaussianLine_charFn_nat_smul_le
 #check @mul_measureReal_one_sub_cos_ge_le_gaussianLine
 #check @one_sub_re_gaussianLine_charFn_two_smul_one_lt_four_mul
+#check @sum_one_sub_re_gaussianLine_charFn_smul_le
+#check @mul_measureReal_sum_one_sub_cos_ge_le_gaussianLine
+#check @levyKernel_smul_eval_zero
+#check @integral_levyKernel_dirac_zero_real
 #check @map_linearCombination_sub_eq_dirac_zero
 #check @ae_eval_linearCombination
 #check @ae_eval_countable_linearCombination
@@ -3076,6 +3479,52 @@ assert_no_sorry one_sub_cos_two_pi
 assert_no_sorry one_sub_cos_two_pi_mul_int
 assert_no_sorry one_sub_cos_two_pi_div_mul_self
 assert_no_sorry exists_tail_point_one_sub_cos_resonant_eq_zero
+assert_no_sorry levyKernel
+assert_no_sorry levyKernel_zero
+assert_no_sorry levyKernel_of_ne_zero
+assert_no_sorry one_sub_sin_div_zero_eq_one
+assert_no_sorry one_sub_sin_div_zero_ne_levyKernel_zero
+assert_no_sorry levyKernel_neg
+assert_no_sorry levyKernel_abs
+assert_no_sorry abs_sin_div_le_one
+assert_no_sorry sin_div_le_one
+assert_no_sorry neg_one_le_sin_div
+assert_no_sorry levyKernel_nonneg
+assert_no_sorry levyKernel_le_two
+assert_no_sorry abs_sin_div_le_inv_abs
+assert_no_sorry sin_div_le_inv_abs
+assert_no_sorry one_sub_inv_abs_le_levyKernel_of_ne_zero
+assert_no_sorry one_sub_inv_le_levyKernel_of_le_abs
+assert_no_sorry half_le_levyKernel_of_two_le_abs
+assert_no_sorry half_le_levyKernel_mul_of_two_le
+assert_no_sorry half_le_levyKernel_two_div_mul_of_le_abs
+assert_no_sorry sin_two_pi_mul_int
+assert_no_sorry levyKernel_two_pi_mul_int
+assert_no_sorry levyKernel_two_pi
+assert_no_sorry levyKernel_two_pi_div_mul_self
+assert_no_sorry one_sub_cos_lt_levyKernel_at_two_pi
+assert_no_sorry measurable_levyKernel
+assert_no_sorry measurable_levyKernel_smul_eval
+assert_no_sorry integrable_levyKernel_smul_eval
+assert_no_sorry integral_levyKernel_nonneg
+assert_no_sorry integral_levyKernel_le_two
+assert_no_sorry measurableSet_abs_eval_ge
+assert_no_sorry mul_measureReal_levyKernel_ge_le_integral
+assert_no_sorry abs_eval_ge_subset_levyKernel_ge_half
+assert_no_sorry half_mul_measureReal_abs_eval_ge_le_integral_levyKernel
+assert_no_sorry measureReal_abs_eval_ge_le_two_mul_integral_levyKernel
+assert_no_sorry measureReal_abs_eval_ge_two_div_le_two_mul_integral_levyKernel
+assert_no_sorry one_sub_cos_two_mul_eq_two_mul_sin_sq
+assert_no_sorry one_sub_cos_two_mul_eq_mul_one_add_cos
+assert_no_sorry one_sub_cos_half_two_pi
+assert_no_sorry one_sub_cos_add_one_sub_cos_half_two_pi
+assert_no_sorry measurable_sum_one_sub_cos_smul_eval
+assert_no_sorry integrable_sum_one_sub_cos_smul_eval
+assert_no_sorry sum_one_sub_re_charFn_smul_eq_integral_of_extendsAlg
+assert_no_sorry mul_measureReal_sum_one_sub_cos_ge_le_sum_one_sub_re_charFn_smul_of_extendsAlg
+assert_no_sorry measureReal_sum_one_sub_cos_ge_le_div_of_extendsAlg
+assert_no_sorry sum_one_sub_re_charFn_two_pow_smul_le
+assert_no_sorry sum_one_sub_re_charFn_nat_smul_le
 assert_no_sorry ae_eval_countable_linearCombination
 assert_no_sorry ae_eval_countable_add
 assert_no_sorry ae_eval_countable_sub
@@ -3144,6 +3593,10 @@ assert_no_sorry norm_gaussianLine_charFn_nat_smul_sub_one_sq_le
 assert_no_sorry mul_measureReal_one_sub_cos_ge_le_gaussianLine
 assert_no_sorry measureReal_one_sub_cos_ge_le_div_gaussianLine
 assert_no_sorry one_sub_re_gaussianLine_charFn_two_smul_one_lt_four_mul
+assert_no_sorry sum_one_sub_re_gaussianLine_charFn_smul_le
+assert_no_sorry mul_measureReal_sum_one_sub_cos_ge_le_gaussianLine
+assert_no_sorry levyKernel_smul_eval_zero
+assert_no_sorry integral_levyKernel_dirac_zero_real
 
 -- Nothing here depends on `minlos_extension_axiom` or any other non-standard axiom.
 assert_pure_kernel marginal_comp
@@ -3329,6 +3782,52 @@ assert_pure_kernel one_sub_cos_two_pi
 assert_pure_kernel one_sub_cos_two_pi_mul_int
 assert_pure_kernel one_sub_cos_two_pi_div_mul_self
 assert_pure_kernel exists_tail_point_one_sub_cos_resonant_eq_zero
+assert_pure_kernel levyKernel
+assert_pure_kernel levyKernel_zero
+assert_pure_kernel levyKernel_of_ne_zero
+assert_pure_kernel one_sub_sin_div_zero_eq_one
+assert_pure_kernel one_sub_sin_div_zero_ne_levyKernel_zero
+assert_pure_kernel levyKernel_neg
+assert_pure_kernel levyKernel_abs
+assert_pure_kernel abs_sin_div_le_one
+assert_pure_kernel sin_div_le_one
+assert_pure_kernel neg_one_le_sin_div
+assert_pure_kernel levyKernel_nonneg
+assert_pure_kernel levyKernel_le_two
+assert_pure_kernel abs_sin_div_le_inv_abs
+assert_pure_kernel sin_div_le_inv_abs
+assert_pure_kernel one_sub_inv_abs_le_levyKernel_of_ne_zero
+assert_pure_kernel one_sub_inv_le_levyKernel_of_le_abs
+assert_pure_kernel half_le_levyKernel_of_two_le_abs
+assert_pure_kernel half_le_levyKernel_mul_of_two_le
+assert_pure_kernel half_le_levyKernel_two_div_mul_of_le_abs
+assert_pure_kernel sin_two_pi_mul_int
+assert_pure_kernel levyKernel_two_pi_mul_int
+assert_pure_kernel levyKernel_two_pi
+assert_pure_kernel levyKernel_two_pi_div_mul_self
+assert_pure_kernel one_sub_cos_lt_levyKernel_at_two_pi
+assert_pure_kernel measurable_levyKernel
+assert_pure_kernel measurable_levyKernel_smul_eval
+assert_pure_kernel integrable_levyKernel_smul_eval
+assert_pure_kernel integral_levyKernel_nonneg
+assert_pure_kernel integral_levyKernel_le_two
+assert_pure_kernel measurableSet_abs_eval_ge
+assert_pure_kernel mul_measureReal_levyKernel_ge_le_integral
+assert_pure_kernel abs_eval_ge_subset_levyKernel_ge_half
+assert_pure_kernel half_mul_measureReal_abs_eval_ge_le_integral_levyKernel
+assert_pure_kernel measureReal_abs_eval_ge_le_two_mul_integral_levyKernel
+assert_pure_kernel measureReal_abs_eval_ge_two_div_le_two_mul_integral_levyKernel
+assert_pure_kernel one_sub_cos_two_mul_eq_two_mul_sin_sq
+assert_pure_kernel one_sub_cos_two_mul_eq_mul_one_add_cos
+assert_pure_kernel one_sub_cos_half_two_pi
+assert_pure_kernel one_sub_cos_add_one_sub_cos_half_two_pi
+assert_pure_kernel measurable_sum_one_sub_cos_smul_eval
+assert_pure_kernel integrable_sum_one_sub_cos_smul_eval
+assert_pure_kernel sum_one_sub_re_charFn_smul_eq_integral_of_extendsAlg
+assert_pure_kernel mul_measureReal_sum_one_sub_cos_ge_le_sum_one_sub_re_charFn_smul_of_extendsAlg
+assert_pure_kernel measureReal_sum_one_sub_cos_ge_le_div_of_extendsAlg
+assert_pure_kernel sum_one_sub_re_charFn_two_pow_smul_le
+assert_pure_kernel sum_one_sub_re_charFn_nat_smul_le
 assert_pure_kernel ae_eval_countable_linearCombination
 assert_pure_kernel ae_eval_countable_add
 assert_pure_kernel ae_eval_countable_sub
@@ -3399,6 +3898,10 @@ assert_pure_kernel norm_gaussianLine_charFn_nat_smul_sub_one_sq_le
 assert_pure_kernel mul_measureReal_one_sub_cos_ge_le_gaussianLine
 assert_pure_kernel measureReal_one_sub_cos_ge_le_div_gaussianLine
 assert_pure_kernel one_sub_re_gaussianLine_charFn_two_smul_one_lt_four_mul
+assert_pure_kernel sum_one_sub_re_gaussianLine_charFn_smul_le
+assert_pure_kernel mul_measureReal_sum_one_sub_cos_ge_le_gaussianLine
+assert_pure_kernel levyKernel_smul_eval_zero
+assert_pure_kernel integral_levyKernel_dirac_zero_real
 
 end PhysProof.CylindricalMeasure
 
@@ -3431,8 +3934,8 @@ pins above are the gate; these lines only print the closure into the build log).
   PhysProof.CylindricalMeasure.one_sub_re_charFn_smul_le_half_sq_mul_integral_sq_of_extendsAlg
 #print axioms
   PhysProof.CylindricalMeasure.norm_charFn_smul_sub_one_sq_le_sq_mul_integral_sq_of_extendsAlg
-#print axioms
-  PhysProof.CylindricalMeasure.norm_charFn_smul_sub_charFn_smul_sq_le_sq_sub_mul_integral_sq_of_extendsAlg
+open PhysProof.CylindricalMeasure in
+#print axioms norm_charFn_smul_sub_charFn_smul_sq_le_sq_sub_mul_integral_sq_of_extendsAlg
 #print axioms PhysProof.CylindricalMeasure.one_sub_re_charFn_add_add_one_sub_re_charFn_sub_le
 #print axioms PhysProof.CylindricalMeasure.one_sub_re_charFn_add_le
 #print axioms PhysProof.CylindricalMeasure.one_sub_re_charFn_sub_le
@@ -3455,6 +3958,17 @@ open PhysProof.CylindricalMeasure in
 #print axioms mul_measureReal_one_sub_cos_ge_le_half_sq_mul_integral_sq_of_extendsAlg
 #print axioms PhysProof.CylindricalMeasure.exists_t_one_sub_cos_two_mul_gt_two_mul
 #print axioms PhysProof.CylindricalMeasure.exists_tail_point_one_sub_cos_resonant_eq_zero
+#print axioms PhysProof.CylindricalMeasure.one_sub_sin_div_zero_ne_levyKernel_zero
+#print axioms PhysProof.CylindricalMeasure.half_le_levyKernel_of_two_le_abs
+#print axioms PhysProof.CylindricalMeasure.levyKernel_two_pi_mul_int
+#print axioms PhysProof.CylindricalMeasure.measureReal_abs_eval_ge_le_two_mul_integral_levyKernel
+open PhysProof.CylindricalMeasure in
+#print axioms measureReal_abs_eval_ge_two_div_le_two_mul_integral_levyKernel
+#print axioms PhysProof.CylindricalMeasure.sum_one_sub_re_charFn_smul_eq_integral_of_extendsAlg
+open PhysProof.CylindricalMeasure in
+#print axioms mul_measureReal_sum_one_sub_cos_ge_le_sum_one_sub_re_charFn_smul_of_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.sum_one_sub_re_charFn_two_pow_smul_le
+#print axioms PhysProof.CylindricalMeasure.sum_one_sub_re_charFn_nat_smul_le
 #print axioms PhysProof.CylindricalMeasure.one_sub_re_gaussianLine_charFn_two_smul_one_lt_four_mul
 #print axioms PhysProof.CylindricalMeasure.gaussianLine_charFn
 #print axioms PhysProof.CylindricalMeasure.continuous_gaussianLine_charFn
