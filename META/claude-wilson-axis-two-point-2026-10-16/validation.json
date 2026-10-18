@@ -1,0 +1,86 @@
+{
+  "task": "claude-wilson-axis-two-point-2026-10-16",
+  "author": "Claude Fable worker loop",
+  "session_id": null,
+  "base": "2a60bf4f9645f717ee672e8378a732856a4c6503",
+  "base_note": "tip of the submitted separation-bridge branch claude/wilson-lattice-separation (task claude-wilson-lattice-separation-2026-10-16, integrated into main at 06:12Z); recorded as the reviewed predecessor because this module imports WilsonLatticeSeparation",
+  "branch": "claude/wilson-axis-two-point",
+  "scope": [
+    "PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean",
+    "META/claude-wilson-axis-two-point-2026-10-16"
+  ],
+  "files_changed": [
+    "PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean",
+    "META/claude-wilson-axis-two-point-2026-10-16/validation.json",
+    "META/claude-wilson-axis-two-point-2026-10-16/README.md",
+    "META/claude-wilson-axis-two-point-2026-10-16/build-WilsonAxisTwoPoint.log.gz"
+  ],
+  "declarations": [
+    "axisPlaq",
+    "axisPlaq_zero",
+    "cyclicDist_add_natCast",
+    "siteDistSup_shiftBy_eq",
+    "siteDistSup_le_half",
+    "axis_exponent_cap",
+    "siteDistSup_axisSupports_ge",
+    "disjoint_axisSupports",
+    "separatedAt_axisSupports",
+    "abs_axisTwoPoint_uniform",
+    "abs_axisTwoPoint_exponential",
+    "abs_axisTwoPoint_uniform_floor",
+    "abs_axisTwoPoint_uniform_real",
+    "mapDirPair_refl",
+    "affinePlaquette_refl",
+    "affineSite_refl_zero",
+    "affineSite_refl_shiftBy_zero",
+    "covariance_spatialConfig",
+    "axisTwoPoint_translate",
+    "axisTwoPoint_zero_eq_variance",
+    "siteDistSup_origin_four_8",
+    "disjoint_axisSupports_8_4",
+    "separatedAt_axisSupports_8_4_zero",
+    "axis_cap_8",
+    "abs_axisTwoPoint_8_4_control",
+    "abs_axisTwoPoint_8_4_le_twelve_fifths",
+    "siteDistSup_wrap_8_5",
+    "abs_axisTwoPoint_16_8_le_three_fifths"
+  ],
+  "declaration_count": 28,
+  "build_commands": [
+    "cd <worktree> && LAKE_NO_EMIT=1 LAKE_QUIET=1 nice -n 10 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonAxisTwoPoint"
+  ],
+  "build_exit": 0,
+  "build_result_line": "Build completed successfully (3380 jobs).",
+  "build_log": {
+    "path": "META/claude-wilson-axis-two-point-2026-10-16/build-WilsonAxisTwoPoint.log.gz",
+    "sha256": "6e0b41255b0c9c70821ca0fe06da703e6ab6a864a7999ef72b418d93dcaa3724",
+    "note": "wrapper log of the coordinator's build at the WIP commit; the module compiled ('Built ... (10s)'), 0 errors; the 82 warnings are upstream replay/lint lines"
+  },
+  "axioms": [
+    "info: PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean:551:0: 'PhysProof.WilsonAxisTwoPoint.cyclicDist_add_natCast' depends on axioms: [propext, Quot.sound]",
+    "info: PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean:552:0: 'PhysProof.WilsonAxisTwoPoint.siteDistSup_shiftBy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean:553:0: 'PhysProof.WilsonAxisTwoPoint.siteDistSup_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean:554:0: 'PhysProof.WilsonAxisTwoPoint.siteDistSup_axisSupports_ge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean:555:0: 'PhysProof.WilsonAxisTwoPoint.disjoint_axisSupports' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean:556:0: 'PhysProof.WilsonAxisTwoPoint.separatedAt_axisSupports' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean:557:0: 'PhysProof.WilsonAxisTwoPoint.abs_axisTwoPoint_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean:558:0: 'PhysProof.WilsonAxisTwoPoint.abs_axisTwoPoint_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean:559:0: 'PhysProof.WilsonAxisTwoPoint.abs_axisTwoPoint_uniform_floor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean:560:0: 'PhysProof.WilsonAxisTwoPoint.abs_axisTwoPoint_uniform_real' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean:561:0: 'PhysProof.WilsonAxisTwoPoint.covariance_spatialConfig' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean:562:0: 'PhysProof.WilsonAxisTwoPoint.axisTwoPoint_translate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean:563:0: 'PhysProof.WilsonAxisTwoPoint.axisTwoPoint_zero_eq_variance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean:564:0: 'PhysProof.WilsonAxisTwoPoint.siteDistSup_wrap_8_5' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean:565:0: 'PhysProof.WilsonAxisTwoPoint.abs_axisTwoPoint_16_8_le_three_fifths' depends on axioms: [propext,"
+  ],
+  "axioms_summary": "15 '#print axioms' lines for this module, all [propext, Classical.choice, Quot.sound]; 27 assert_no_sorry and 27 assert_pure_kernel pins pass",
+  "sorry_count": 0,
+  "provenance": "The Lean file was authored by a prover agent (round 3) that was cut off by a usage limit after writing the file and before running the wrapper build or writing this receipt. The coordinator preserved it as a WIP commit, ran the wrapper build (exit 0), reviewed the module docstring, the declaration list, the pins and the controls against the checked dispatch plan, and wrote this receipt. The three-lens adversarial verification pass used on the other streams did NOT run on this module; the integrator's review is the first independent check.",
+  "limits": "Finite torus, d = 4 for the decay theorems (translation invariance is general d), 0 <= beta <= 1/160 (uniform) or 0 < beta < 1/80 (explicit rate), 2k+4 <= n and 2n <= L. Per-unit-n decay rate is (log 2)/2 with exponent floor k = (n-4)/2. No lower bound on |cov|, no positivity of W or its variance for general L, no 'depends on n only' claim, no sharpness, no infinite-volume, continuum, area-law, string-tension or mass-gap statement. The L = 8, n = 4 instance is a geometry/pipeline control (bound 12/5 > 1); the first factor below 1 is L = 16, n = 8.",
+  "remaining_work": "None inside scope. Optional: axis/plane permutation symmetry via exists_affinePlaquette_eq; a sharper offset than 2.",
+  "integrator_requests": [
+    "add 'import PhysProof.Physics.QFT.Constructive.WilsonAxisTwoPoint' to PhysProof.lean next to the WilsonLatticeSeparation import",
+    "run the usual honesty detectors and a full build at integration (this receipt carries a targeted build only)"
+  ],
+  "recorded_at": "2026-10-18T02:04:26Z"
+}
