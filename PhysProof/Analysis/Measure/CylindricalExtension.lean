@@ -1013,6 +1013,353 @@ theorem diracZero_charFn (f : E) : (diracZero : CylindricalMeasure E).charFn f =
   rw [integral_dirac]
   simp
 
+/-! ### Sazonov real-part identities and quadratic characteristic-functional bounds -/
+
+/-- The real part of `exp(i t)` on the unit circle is `cos t`. -/
+theorem re_cexp_I_mul_ofReal (t : ℝ) :
+    (Complex.exp (Complex.I * (t : ℂ))).re = Real.cos t := by
+  rw [mul_comm, Complex.exp_ofReal_mul_I_re]
+
+/-- The imaginary part of `exp(i t)` on the unit circle is `sin t`. -/
+theorem im_cexp_I_mul_ofReal (t : ℝ) :
+    (Complex.exp (Complex.I * (t : ℂ))).im = Real.sin t := by
+  rw [mul_comm, Complex.exp_ofReal_mul_I_im]
+
+/-- Squared chord length on the unit circle:
+`‖exp(i t) - 1‖² = 4 * sin(t / 2)²`. -/
+theorem norm_cexp_I_mul_ofReal_sub_one_sq (t : ℝ) :
+    ‖Complex.exp (Complex.I * (t : ℂ)) - 1‖ ^ 2 = 4 * Real.sin (t / 2) ^ 2 := by
+  rw [norm_cexp_I_mul_ofReal_sub_one_eq, mul_pow, sq_abs]
+  ring
+
+/-- Squared chord length in terms of `1 - cos t`:
+`‖exp(i t) - 1‖² = 2 * (1 - cos t)`. -/
+theorem norm_cexp_I_mul_ofReal_sub_one_sq_eq_two_mul_one_sub_cos (t : ℝ) :
+    ‖Complex.exp (Complex.I * (t : ℂ)) - 1‖ ^ 2 = 2 * (1 - Real.cos t) := by
+  rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
+  simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im,
+    re_cexp_I_mul_ofReal, im_cexp_I_mul_ofReal]
+  have hcs := Real.cos_sq_add_sin_sq t
+  have hid : (Real.cos t - 1) * (Real.cos t - 1) + Real.sin t * Real.sin t =
+      (Real.cos t ^ 2 + Real.sin t ^ 2) + 1 - 2 * Real.cos t := by ring
+  linarith
+
+/-- Half-angle identity for `1 - cos t`: `1 - cos t = 2 * sin(t / 2)²`. -/
+theorem one_sub_cos_eq_two_mul_sin_half_sq (t : ℝ) :
+    1 - Real.cos t = 2 * Real.sin (t / 2) ^ 2 := by
+  have h1 := norm_cexp_I_mul_ofReal_sub_one_sq t
+  have h2 := norm_cexp_I_mul_ofReal_sub_one_sq_eq_two_mul_one_sub_cos t
+  linarith
+
+/-- Real-part sag on the unit circle: `1 - Re(exp(i t)) = 1 - cos t`. -/
+theorem one_sub_re_cexp_I_mul_ofReal_eq_one_sub_cos (t : ℝ) :
+    1 - (Complex.exp (Complex.I * (t : ℂ))).re = 1 - Real.cos t := by
+  rw [re_cexp_I_mul_ofReal]
+
+/-- Real-part sag in half-angle form: `1 - Re(exp(i t)) = 2 * sin(t / 2)²`. -/
+theorem one_sub_re_cexp_I_mul_ofReal_eq_two_mul_sin_half_sq (t : ℝ) :
+    1 - (Complex.exp (Complex.I * (t : ℂ))).re = 2 * Real.sin (t / 2) ^ 2 := by
+  rw [re_cexp_I_mul_ofReal, one_sub_cos_eq_two_mul_sin_half_sq]
+
+/-- Exact relation between real-part sag and squared chord length:
+`1 - Re(exp(i t)) = ‖exp(i t) - 1‖² / 2`. -/
+theorem one_sub_re_cexp_I_mul_ofReal_eq_half_norm_sub_one_sq (t : ℝ) :
+    1 - (Complex.exp (Complex.I * (t : ℂ))).re =
+      ‖Complex.exp (Complex.I * (t : ℂ)) - 1‖ ^ 2 / 2 := by
+  rw [re_cexp_I_mul_ofReal, norm_cexp_I_mul_ofReal_sub_one_sq_eq_two_mul_one_sub_cos]
+  ring
+
+/-- Nonnegativity of the real-part sag: `0 ≤ 1 - Re(exp(i t))`. -/
+theorem one_sub_re_cexp_I_mul_ofReal_nonneg (t : ℝ) :
+    0 ≤ 1 - (Complex.exp (Complex.I * (t : ℂ))).re := by
+  rw [one_sub_re_cexp_I_mul_ofReal_eq_two_mul_sin_half_sq]
+  positivity
+
+/-- Uniform diameter bound on the real-part sag: `1 - Re(exp(i t)) ≤ 2`. -/
+theorem one_sub_re_cexp_I_mul_ofReal_le_two (t : ℝ) :
+    1 - (Complex.exp (Complex.I * (t : ℂ))).re ≤ 2 := by
+  rw [one_sub_re_cexp_I_mul_ofReal_eq_two_mul_sin_half_sq]
+  linarith [Real.sin_sq_le_one (t / 2)]
+
+/-- **Quadratic Sazonov bound on the real-part sag:** for every real `t`,
+`1 - Re(exp(i t)) ≤ t² / 2`. -/
+theorem one_sub_re_cexp_I_mul_ofReal_le_half_sq (t : ℝ) :
+    1 - (Complex.exp (Complex.I * (t : ℂ))).re ≤ t ^ 2 / 2 := by
+  rw [one_sub_re_cexp_I_mul_ofReal_eq_half_norm_sub_one_sq]
+  have hle : ‖Complex.exp (Complex.I * (t : ℂ)) - 1‖ ≤ |t| :=
+    norm_cexp_I_mul_ofReal_sub_one_le_abs t
+  have hsq : ‖Complex.exp (Complex.I * (t : ℂ)) - 1‖ ^ 2 ≤ t ^ 2 := by
+    have hmul := mul_self_le_mul_self (norm_nonneg _) hle
+    nlinarith [sq_abs t]
+  linarith
+
+/-- **Truncated quadratic Sazonov bound on the real-part sag:** for every real `t`,
+`1 - Re(exp(i t)) ≤ min 2 (t² / 2)`. -/
+theorem one_sub_re_cexp_I_mul_ofReal_le_min (t : ℝ) :
+    1 - (Complex.exp (Complex.I * (t : ℂ))).re ≤ min 2 (t ^ 2 / 2) :=
+  le_min (one_sub_re_cexp_I_mul_ofReal_le_two t) (one_sub_re_cexp_I_mul_ofReal_le_half_sq t)
+
+/-- Quadratic upper bound on `1 - cos t`: `1 - cos t ≤ t² / 2`. -/
+theorem one_sub_cos_le_half_sq (t : ℝ) : 1 - Real.cos t ≤ t ^ 2 / 2 := by
+  simpa [re_cexp_I_mul_ofReal] using one_sub_re_cexp_I_mul_ofReal_le_half_sq t
+
+/-- Truncated quadratic upper bound on `1 - cos t`: `1 - cos t ≤ min 2 (t² / 2)`. -/
+theorem one_sub_cos_le_min (t : ℝ) : 1 - Real.cos t ≤ min 2 (t ^ 2 / 2) := by
+  simpa [re_cexp_I_mul_ofReal] using one_sub_re_cexp_I_mul_ofReal_le_min t
+
+/-- At `t = 0`, `1 - Re(exp(i · 0)) = 0`. -/
+theorem one_sub_re_cexp_I_mul_ofReal_zero :
+    1 - (Complex.exp (Complex.I * ((0 : ℝ) : ℂ))).re = 0 := by
+  rw [re_cexp_I_mul_ofReal, Real.cos_zero, sub_self]
+
+/-- At `t = π`, `1 - Re(exp(i π)) = 2`, attaining the uniform upper bound `2`. -/
+theorem one_sub_re_cexp_I_mul_ofReal_pi :
+    1 - (Complex.exp (Complex.I * (Real.pi : ℂ))).re = 2 := by
+  rw [re_cexp_I_mul_ofReal, Real.cos_pi]
+  norm_num
+
+/-- At `t = 2π`, `1 - Re(exp(i · 2π)) = 0`. -/
+theorem one_sub_re_cexp_I_mul_ofReal_two_pi :
+    1 - (Complex.exp (Complex.I * ((2 * Real.pi : ℝ) : ℂ))).re = 0 := by
+  rw [re_cexp_I_mul_ofReal, Real.cos_two_pi, sub_self]
+
+/-- **Quadratic overshoot control at `t = 2π` (HB 760):**
+`1 - Re(exp(i · 2π)) = 0 < (2π)² / 2`, confirming that the unclipped quadratic
+bound `t² / 2` strictly overshoots at large `|t|` while `min 2 (t² / 2)` remains
+uniformly bounded by `2`. -/
+theorem one_sub_re_cexp_I_mul_ofReal_lt_half_sq_at_two_pi :
+    1 - (Complex.exp (Complex.I * ((2 * Real.pi : ℝ) : ℂ))).re < (2 * Real.pi) ^ 2 / 2 := by
+  rw [one_sub_re_cexp_I_mul_ofReal_two_pi]
+  have hpi : 0 < Real.pi := Real.pi_pos
+  positivity
+
+/-- The real-part evaluation `ω ↦ Re(exp(i ω f))` is integrable under every
+probability measure `ν` on `E → ℝ`. -/
+theorem integrable_re_cexp_eval (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν] (f : E) :
+    Integrable (fun ω : E → ℝ => (Complex.exp (Complex.I * ((ω f : ℝ) : ℂ))).re) ν :=
+  Complex.reCLM.integrable_comp (integrable_cexp_eval ν f)
+
+/-- The real-part sag evaluation `ω ↦ 1 - Re(exp(i ω f))` is integrable under
+every probability measure `ν` on `E → ℝ`. -/
+theorem integrable_one_sub_re_cexp_eval (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν] (f : E) :
+    Integrable (fun ω : E → ℝ => 1 - (Complex.exp (Complex.I * ((ω f : ℝ) : ℂ))).re) ν :=
+  (integrable_const 1).sub (integrable_re_cexp_eval ν f)
+
+/-- Under `ExtendsAlg ν μ`, `(μ.charFn f).re = ∫ ω, Re(exp(i ω f)) dν(ω)`. -/
+theorem re_charFn_eq_integral_re_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f : E) :
+    (μ.charFn f).re =
+      ∫ ω : E → ℝ, (Complex.exp (Complex.I * ((ω f : ℝ) : ℂ))).re ∂ν := by
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
+  rw [charFn_eq_integral_of_extendsAlg μ ν h f]
+  exact (Complex.reCLM.integral_comp_comm (integrable_cexp_eval ν f)).symm
+
+/-- **Cosine integral representation of `(μ.charFn f).re` under `ExtendsAlg`:**
+`(μ.charFn f).re = ∫ ω, cos(ω f) dν(ω)`. -/
+theorem re_charFn_eq_integral_cos_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f : E) :
+    (μ.charFn f).re = ∫ ω : E → ℝ, Real.cos (ω f) ∂ν := by
+  rw [re_charFn_eq_integral_re_of_extendsAlg μ ν h f]
+  congr 1
+  funext ω
+  exact re_cexp_I_mul_ofReal (ω f)
+
+/-- **Sine integral representation of `(μ.charFn f).im` under `ExtendsAlg`:**
+`(μ.charFn f).im = ∫ ω, sin(ω f) dν(ω)`. -/
+theorem im_charFn_eq_integral_sin_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f : E) :
+    (μ.charFn f).im = ∫ ω : E → ℝ, Real.sin (ω f) ∂ν := by
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
+  rw [charFn_eq_integral_of_extendsAlg μ ν h f]
+  have him := (Complex.imCLM.integral_comp_comm (integrable_cexp_eval ν f)).symm
+  refine him.trans ?_
+  congr 1
+  funext ω
+  exact im_cexp_I_mul_ofReal (ω f)
+
+/-- **Integral representation of the real-part sag `1 - (μ.charFn f).re` under `ExtendsAlg`:**
+`1 - (μ.charFn f).re = ∫ ω, (1 - Re(exp(i ω f))) dν(ω)`. -/
+theorem one_sub_re_charFn_eq_integral_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f : E) :
+    1 - (μ.charFn f).re =
+      ∫ ω : E → ℝ, (1 - (Complex.exp (Complex.I * ((ω f : ℝ) : ℂ))).re) ∂ν := by
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
+  rw [integral_sub (integrable_const (1 : ℝ)) (integrable_re_cexp_eval ν f),
+    integral_const, probReal_univ, smul_eq_mul, mul_one,
+    re_charFn_eq_integral_re_of_extendsAlg μ ν h f]
+
+/-- Under `ExtendsAlg ν μ`, `1 - (μ.charFn f).re = ∫ ω, (1 - cos(ω f)) dν(ω)`. -/
+theorem one_sub_re_charFn_eq_integral_one_sub_cos_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f : E) :
+    1 - (μ.charFn f).re = ∫ ω : E → ℝ, (1 - Real.cos (ω f)) ∂ν := by
+  rw [one_sub_re_charFn_eq_integral_of_extendsAlg μ ν h f]
+  congr 1
+  funext ω
+  exact one_sub_re_cexp_I_mul_ofReal_eq_one_sub_cos (ω f)
+
+/-- Under `ExtendsAlg ν μ`, `1 - (μ.charFn f).re = ∫ ω, 2 * sin(ω f / 2)² dν(ω)`. -/
+theorem one_sub_re_charFn_eq_integral_two_mul_sin_half_sq_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f : E) :
+    1 - (μ.charFn f).re = ∫ ω : E → ℝ, (2 * Real.sin (ω f / 2) ^ 2) ∂ν := by
+  rw [one_sub_re_charFn_eq_integral_of_extendsAlg μ ν h f]
+  congr 1
+  funext ω
+  exact one_sub_re_cexp_I_mul_ofReal_eq_two_mul_sin_half_sq (ω f)
+
+/-- Under `ExtendsAlg ν μ`,
+`∫ ω, ‖exp(i ω f) - 1‖² dν(ω) = 2 * (1 - (μ.charFn f).re)`. -/
+theorem integral_norm_cexp_eval_sub_one_sq_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f : E) :
+    (∫ ω : E → ℝ, ‖Complex.exp (Complex.I * ((ω f : ℝ) : ℂ)) - 1‖ ^ 2 ∂ν) =
+      2 * (1 - (μ.charFn f).re) := by
+  rw [one_sub_re_charFn_eq_integral_of_extendsAlg μ ν h f, ← integral_const_mul]
+  congr 1
+  funext ω
+  rw [one_sub_re_cexp_I_mul_ofReal_eq_half_norm_sub_one_sq]
+  ring
+
+/-- For every cylindrical measure `μ` on `E` and every `f : E`, `0 ≤ 1 - (μ.charFn f).re`. -/
+theorem one_sub_re_charFn_nonneg (μ : CylindricalMeasure E) (f : E) :
+    0 ≤ 1 - (μ.charFn f).re := by
+  obtain ⟨ν, _, hν⟩ := exists_extendsAlg μ
+  rw [one_sub_re_charFn_eq_integral_of_extendsAlg μ ν hν f]
+  exact integral_nonneg fun ω => one_sub_re_cexp_I_mul_ofReal_nonneg (ω f)
+
+/-- For every cylindrical measure `μ` on `E` and every `f : E`, `(μ.charFn f).re ≤ 1`. -/
+theorem re_charFn_le_one (μ : CylindricalMeasure E) (f : E) :
+    (μ.charFn f).re ≤ 1 := by
+  linarith [one_sub_re_charFn_nonneg μ f]
+
+/-- For every cylindrical measure `μ` on `E` and every `f : E`, `1 - (μ.charFn f).re ≤ 2`. -/
+theorem one_sub_re_charFn_le_two (μ : CylindricalMeasure E) (f : E) :
+    1 - (μ.charFn f).re ≤ 2 := by
+  obtain ⟨ν, hprob, hν⟩ := exists_extendsAlg μ
+  rw [one_sub_re_charFn_eq_integral_of_extendsAlg μ ν hν f]
+  have hle := integral_mono (integrable_one_sub_re_cexp_eval ν f) (integrable_const (2 : ℝ))
+    (fun ω => one_sub_re_cexp_I_mul_ofReal_le_two (ω f))
+  simpa [integral_const, probReal_univ] using hle
+
+/-- The truncated quadratic evaluation `ω ↦ min 2 ((ω f)² / 2)` is measurable on `E → ℝ`. -/
+theorem measurable_min_two_half_sq_eval (f : E) :
+    Measurable (fun ω : E → ℝ => min (2 : ℝ) ((ω f) ^ 2 / 2)) :=
+  measurable_const.min (((measurable_pi_apply f).pow_const 2).div_const 2)
+
+/-- The truncated quadratic evaluation `ω ↦ min 2 ((ω f)² / 2)` is integrable under
+every probability measure `ν` on `E → ℝ`, with no second-moment assumption. -/
+theorem integrable_min_two_half_sq_eval (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν] (f : E) :
+    Integrable (fun ω : E → ℝ => min (2 : ℝ) ((ω f) ^ 2 / 2)) ν := by
+  refine Integrable.of_bound (measurable_min_two_half_sq_eval f).aestronglyMeasurable 2 ?_
+  refine Filter.Eventually.of_forall fun ω => ?_
+  have hnonneg : 0 ≤ min (2 : ℝ) ((ω f) ^ 2 / 2) := le_min (by norm_num) (by positivity)
+  rw [Real.norm_eq_abs, abs_of_nonneg hnonneg]
+  exact min_le_left 2 ((ω f) ^ 2 / 2)
+
+/-- **Unconditional truncated quadratic Sazonov bound under `ExtendsAlg`:**
+for every `f : E`, `1 - (μ.charFn f).re ≤ ∫ ω, min 2 ((ω f)² / 2) dν(ω)`. -/
+theorem one_sub_re_charFn_le_integral_min_sq_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f : E) :
+    1 - (μ.charFn f).re ≤ ∫ ω : E → ℝ, min (2 : ℝ) ((ω f) ^ 2 / 2) ∂ν := by
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
+  rw [one_sub_re_charFn_eq_integral_of_extendsAlg μ ν h f]
+  exact integral_mono (integrable_one_sub_re_cexp_eval ν f)
+    (integrable_min_two_half_sq_eval ν f)
+    (fun ω => one_sub_re_cexp_I_mul_ofReal_le_min (ω f))
+
+/-- **Second-moment Sazonov bound on `1 - (μ.charFn f).re` under `ExtendsAlg`:**
+whenever `ω ↦ (ω f)²` is `ν`-integrable,
+`1 - (μ.charFn f).re ≤ (∫ ω, (ω f)² dν(ω)) / 2`. -/
+theorem one_sub_re_charFn_le_integral_half_sq_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f : E)
+    (hint : Integrable (fun ω : E → ℝ => (ω f) ^ 2) ν) :
+    1 - (μ.charFn f).re ≤ (∫ ω : E → ℝ, (ω f) ^ 2 ∂ν) / 2 := by
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
+  rw [one_sub_re_charFn_eq_integral_of_extendsAlg μ ν h f, ← integral_div]
+  exact integral_mono (integrable_one_sub_re_cexp_eval ν f) (hint.div_const 2)
+    (fun ω => one_sub_re_cexp_I_mul_ofReal_le_half_sq (ω f))
+
+/-- **Bochner / Lévy increment modulus-squared bound for `charFn`:** for every
+cylindrical measure `μ` on `E` and all `f g : E`,
+`‖μ.charFn f - μ.charFn g‖² ≤ 2 * (1 - (μ.charFn (f - g)).re)`.
+Derived by combining `norm_charFn_sub_charFn_le_integral_norm_of_extendsAlg` with
+the probability-measure variance inequality `(∫ X dν)² ≤ ∫ X² dν` applied to
+`X(ω) = ‖exp(i ω(f - g)) - 1‖`. -/
+theorem norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re (μ : CylindricalMeasure E)
+    (f g : E) :
+    ‖μ.charFn f - μ.charFn g‖ ^ 2 ≤ 2 * (1 - (μ.charFn (f - g)).re) := by
+  obtain ⟨ν, hprob, hν⟩ := exists_extendsAlg μ
+  let X : (E → ℝ) → ℝ := fun ω => ‖Complex.exp (Complex.I * ((ω (f - g) : ℝ) : ℂ)) - 1‖
+  let m : ℝ := ∫ ω : E → ℝ, X ω ∂ν
+  have hX_int : Integrable X ν := integrable_norm_cexp_eval_sub_one ν (f - g)
+  have hX2_eq : (fun ω : E → ℝ => X ω ^ 2) =
+      fun ω : E → ℝ => 2 * (1 - (Complex.exp (Complex.I * ((ω (f - g) : ℝ) : ℂ))).re) := by
+    funext ω
+    dsimp [X]
+    rw [one_sub_re_cexp_I_mul_ofReal_eq_half_norm_sub_one_sq]
+    ring
+  have hX2_int : Integrable (fun ω : E → ℝ => X ω ^ 2) ν := by
+    rw [hX2_eq]
+    exact (integrable_one_sub_re_cexp_eval ν (f - g)).const_mul 2
+  have hlin_int : Integrable (fun ω : E → ℝ => 2 * m * X ω - m ^ 2) ν :=
+    (hX_int.const_mul (2 * m)).sub (integrable_const (m ^ 2))
+  have hpt : ∀ ω : E → ℝ, 2 * m * X ω - m ^ 2 ≤ X ω ^ 2 := fun ω => by
+    have hsq : 0 ≤ (X ω - m) ^ 2 := sq_nonneg (X ω - m)
+    linarith [show (X ω - m) ^ 2 = X ω ^ 2 - (2 * m * X ω - m ^ 2) by ring]
+  have hint_le : (∫ ω : E → ℝ, (2 * m * X ω - m ^ 2) ∂ν) ≤ ∫ ω : E → ℝ, X ω ^ 2 ∂ν :=
+    integral_mono hlin_int hX2_int hpt
+  have hint_lhs : (∫ ω : E → ℝ, (2 * m * X ω - m ^ 2) ∂ν) = m ^ 2 := by
+    rw [integral_sub (hX_int.const_mul (2 * m)) (integrable_const (m ^ 2)),
+      integral_const_mul, integral_const, probReal_univ, smul_eq_mul, one_mul]
+    change 2 * m * m - m ^ 2 = m ^ 2
+    ring
+  have hm_sq : m ^ 2 ≤ 2 * (1 - (μ.charFn (f - g)).re) := by
+    rw [← integral_norm_cexp_eval_sub_one_sq_of_extendsAlg μ ν hν (f - g), ← hint_lhs]
+    exact hint_le
+  have hnorm_le_m : ‖μ.charFn f - μ.charFn g‖ ≤ m :=
+    norm_charFn_sub_charFn_le_integral_norm_of_extendsAlg μ ν hν f g
+  have hnorm_sq_le_m_sq : ‖μ.charFn f - μ.charFn g‖ ^ 2 ≤ m ^ 2 := by
+    have hmul := mul_self_le_mul_self (norm_nonneg _) hnorm_le_m
+    linarith [show ‖μ.charFn f - μ.charFn g‖ * ‖μ.charFn f - μ.charFn g‖ =
+        ‖μ.charFn f - μ.charFn g‖ ^ 2 by ring,
+      show m * m = m ^ 2 by ring]
+  exact hnorm_sq_le_m_sq.trans hm_sq
+
+/-- At `g = 0`, `‖μ.charFn f - 1‖² ≤ 2 * (1 - (μ.charFn f).re)`. -/
+theorem norm_charFn_sub_one_sq_le_two_mul_one_sub_re (μ : CylindricalMeasure E) (f : E) :
+    ‖μ.charFn f - 1‖ ^ 2 ≤ 2 * (1 - (μ.charFn f).re) := by
+  have h0 : (1 : ℂ) = μ.charFn 0 := (μ.charFn_zero).symm
+  rw [h0]
+  simpa [sub_zero] using norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re μ f 0
+
+/-- **Unconditional truncated quadratic increment bound on `‖μ.charFn f - μ.charFn g‖²`:**
+`‖μ.charFn f - μ.charFn g‖² ≤ 2 * ∫ ω, min 2 ((ω(f - g))² / 2) dν(ω)`. -/
+theorem norm_charFn_sub_charFn_sq_le_integral_min_sq_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f g : E) :
+    ‖μ.charFn f - μ.charFn g‖ ^ 2 ≤
+      2 * ∫ ω : E → ℝ, min (2 : ℝ) ((ω (f - g)) ^ 2 / 2) ∂ν := by
+  refine (norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re μ f g).trans ?_
+  linarith [one_sub_re_charFn_le_integral_min_sq_of_extendsAlg μ ν h (f - g)]
+
+/-- **Second-moment Sazonov increment bound on `‖μ.charFn f - μ.charFn g‖²`:**
+whenever `ω ↦ (ω(f - g))²` is `ν`-integrable,
+`‖μ.charFn f - μ.charFn g‖² ≤ ∫ ω, (ω(f - g))² dν(ω)`. -/
+theorem norm_charFn_sub_charFn_sq_le_integral_sq_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f g : E)
+    (hint : Integrable (fun ω : E → ℝ => (ω (f - g)) ^ 2) ν) :
+    ‖μ.charFn f - μ.charFn g‖ ^ 2 ≤ ∫ ω : E → ℝ, (ω (f - g)) ^ 2 ∂ν := by
+  refine (norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re μ f g).trans ?_
+  linarith [one_sub_re_charFn_le_integral_half_sq_of_extendsAlg μ ν h (f - g) hint]
+
+/-- **Second-moment Sazonov bound at the origin:** whenever `ω ↦ (ω f)²` is
+`ν`-integrable, `‖μ.charFn f - 1‖² ≤ ∫ ω, (ω f)² dν(ω)`. -/
+theorem norm_charFn_sub_one_sq_le_integral_sq_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f : E)
+    (hint : Integrable (fun ω : E → ℝ => (ω f) ^ 2) ν) :
+    ‖μ.charFn f - 1‖ ^ 2 ≤ ∫ ω : E → ℝ, (ω f) ^ 2 ∂ν := by
+  have h0 : (1 : ℂ) = μ.charFn 0 := (μ.charFn_zero).symm
+  rw [h0]
+  simpa [sub_zero] using norm_charFn_sub_charFn_sq_le_integral_sq_of_extendsAlg μ ν h f 0
+    (by simpa [sub_zero] using hint)
+
 /-! ### Countable-family simultaneous `ℚ`-linearity and continuity upgrade to `ℝ` -/
 
 /-- **Countable-family simultaneous almost-everywhere linearity.** For any countable
@@ -1278,14 +1625,47 @@ theorem continuous_gaussianLine_charFn : Continuous gaussianLine.charFn := by
   rw [heq]
   fun_prop
 
+/-- The real part of `gaussianLine.charFn t` is `Real.exp (-(t ^ 2) / 2)`. -/
+theorem re_gaussianLine_charFn (t : ℝ) :
+    (gaussianLine.charFn t).re = Real.exp (-(t ^ 2) / 2) := by
+  rw [gaussianLine_charFn_eq_ofReal, Complex.ofReal_re]
+
 /-- The real part of `gaussianLine.charFn t` is strictly positive (`re = exp(-t² / 2) > 0`). -/
 theorem re_gaussianLine_charFn_pos (t : ℝ) : 0 < (gaussianLine.charFn t).re := by
-  rw [gaussianLine_charFn_eq_ofReal, Complex.ofReal_re]
+  rw [re_gaussianLine_charFn]
   exact Real.exp_pos _
 
 /-- The imaginary part of `gaussianLine.charFn t` is identically zero. -/
 theorem im_gaussianLine_charFn (t : ℝ) : (gaussianLine.charFn t).im = 0 := by
   rw [gaussianLine_charFn_eq_ofReal, Complex.ofReal_im]
+
+/-- Exact real-part sag of the Gaussian line:
+`1 - (gaussianLine.charFn t).re = 1 - Real.exp (-(t ^ 2) / 2)`. -/
+theorem one_sub_re_gaussianLine_charFn (t : ℝ) :
+    1 - (gaussianLine.charFn t).re = 1 - Real.exp (-(t ^ 2) / 2) := by
+  rw [re_gaussianLine_charFn]
+
+/-- **Explicit Sazonov quadratic bound for `gaussianLine`:** for every `t : ℝ`,
+`1 - (gaussianLine.charFn t).re ≤ t ^ 2 / 2`, witnessing the second-moment
+Sazonov bound with unit variance `σ² = 1`. -/
+theorem one_sub_re_gaussianLine_charFn_le_half_sq (t : ℝ) :
+    1 - (gaussianLine.charFn t).re ≤ t ^ 2 / 2 := by
+  rw [one_sub_re_gaussianLine_charFn]
+  have hexp := Real.add_one_le_exp (-(t ^ 2) / 2)
+  linarith
+
+/-- **Quadratic increment bound for `gaussianLine.charFn`:** for all `s t : ℝ`,
+`‖gaussianLine.charFn s - gaussianLine.charFn t‖² ≤ (s - t)²`. -/
+theorem norm_gaussianLine_charFn_sub_charFn_sq_le_sq_sub (s t : ℝ) :
+    ‖gaussianLine.charFn s - gaussianLine.charFn t‖ ^ 2 ≤ (s - t) ^ 2 := by
+  refine (norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re gaussianLine s t).trans ?_
+  linarith [one_sub_re_gaussianLine_charFn_le_half_sq (s - t)]
+
+/-- At the origin, `‖gaussianLine.charFn t - 1‖² ≤ t²` for every `t : ℝ`. -/
+theorem norm_gaussianLine_charFn_sub_one_sq_le_sq (t : ℝ) :
+    ‖gaussianLine.charFn t - 1‖ ^ 2 ≤ t ^ 2 := by
+  refine (norm_charFn_sub_one_sq_le_two_mul_one_sub_re gaussianLine t).trans ?_
+  linarith [one_sub_re_gaussianLine_charFn_le_half_sq t]
 
 /-- At `t = 1`, `gaussianLine.charFn 1 ≠ 1` (`exp(-1/2) < 1`), distinguishing the
 Gaussian characteristic functional from `diracZero_charFn`. -/
@@ -1513,8 +1893,20 @@ section Checks
 #check @norm_charFn_sub_charFn_le_integral_abs_of_extendsAlg
 #check @norm_charFn_sub_charFn_le_two
 #check @diracZero_charFn
+#check @one_sub_re_cexp_I_mul_ofReal_eq_half_norm_sub_one_sq
+#check @one_sub_re_cexp_I_mul_ofReal_le_min
+#check @one_sub_re_cexp_I_mul_ofReal_lt_half_sq_at_two_pi
+#check @re_charFn_eq_integral_cos_of_extendsAlg
+#check @im_charFn_eq_integral_sin_of_extendsAlg
+#check @one_sub_re_charFn_eq_integral_one_sub_cos_of_extendsAlg
+#check @one_sub_re_charFn_le_integral_min_sq_of_extendsAlg
+#check @one_sub_re_charFn_le_integral_half_sq_of_extendsAlg
+#check @norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re
+#check @norm_charFn_sub_charFn_sq_le_integral_sq_of_extendsAlg
 #check @gaussianLine_charFn
 #check @continuous_gaussianLine_charFn
+#check @one_sub_re_gaussianLine_charFn_le_half_sq
+#check @norm_gaussianLine_charFn_sub_charFn_sq_le_sq_sub
 #check @gaussianLine_charFn_ne_diracZero_charFn
 #check @map_linearCombination_sub_eq_dirac_zero
 #check @ae_eval_linearCombination
@@ -1609,6 +2001,45 @@ assert_no_sorry norm_charFn_sub_one_le_integral_abs_of_extendsAlg
 assert_no_sorry norm_charFn_sub_charFn_le_two
 assert_no_sorry norm_charFn_sub_one_le_two
 assert_no_sorry diracZero_charFn
+assert_no_sorry re_cexp_I_mul_ofReal
+assert_no_sorry im_cexp_I_mul_ofReal
+assert_no_sorry norm_cexp_I_mul_ofReal_sub_one_sq
+assert_no_sorry norm_cexp_I_mul_ofReal_sub_one_sq_eq_two_mul_one_sub_cos
+assert_no_sorry one_sub_cos_eq_two_mul_sin_half_sq
+assert_no_sorry one_sub_re_cexp_I_mul_ofReal_eq_one_sub_cos
+assert_no_sorry one_sub_re_cexp_I_mul_ofReal_eq_two_mul_sin_half_sq
+assert_no_sorry one_sub_re_cexp_I_mul_ofReal_eq_half_norm_sub_one_sq
+assert_no_sorry one_sub_re_cexp_I_mul_ofReal_nonneg
+assert_no_sorry one_sub_re_cexp_I_mul_ofReal_le_two
+assert_no_sorry one_sub_re_cexp_I_mul_ofReal_le_half_sq
+assert_no_sorry one_sub_re_cexp_I_mul_ofReal_le_min
+assert_no_sorry one_sub_cos_le_half_sq
+assert_no_sorry one_sub_cos_le_min
+assert_no_sorry one_sub_re_cexp_I_mul_ofReal_zero
+assert_no_sorry one_sub_re_cexp_I_mul_ofReal_pi
+assert_no_sorry one_sub_re_cexp_I_mul_ofReal_two_pi
+assert_no_sorry one_sub_re_cexp_I_mul_ofReal_lt_half_sq_at_two_pi
+assert_no_sorry integrable_re_cexp_eval
+assert_no_sorry integrable_one_sub_re_cexp_eval
+assert_no_sorry re_charFn_eq_integral_re_of_extendsAlg
+assert_no_sorry re_charFn_eq_integral_cos_of_extendsAlg
+assert_no_sorry im_charFn_eq_integral_sin_of_extendsAlg
+assert_no_sorry one_sub_re_charFn_eq_integral_of_extendsAlg
+assert_no_sorry one_sub_re_charFn_eq_integral_one_sub_cos_of_extendsAlg
+assert_no_sorry one_sub_re_charFn_eq_integral_two_mul_sin_half_sq_of_extendsAlg
+assert_no_sorry integral_norm_cexp_eval_sub_one_sq_of_extendsAlg
+assert_no_sorry one_sub_re_charFn_nonneg
+assert_no_sorry re_charFn_le_one
+assert_no_sorry one_sub_re_charFn_le_two
+assert_no_sorry measurable_min_two_half_sq_eval
+assert_no_sorry integrable_min_two_half_sq_eval
+assert_no_sorry one_sub_re_charFn_le_integral_min_sq_of_extendsAlg
+assert_no_sorry one_sub_re_charFn_le_integral_half_sq_of_extendsAlg
+assert_no_sorry norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re
+assert_no_sorry norm_charFn_sub_one_sq_le_two_mul_one_sub_re
+assert_no_sorry norm_charFn_sub_charFn_sq_le_integral_min_sq_of_extendsAlg
+assert_no_sorry norm_charFn_sub_charFn_sq_le_integral_sq_of_extendsAlg
+assert_no_sorry norm_charFn_sub_one_sq_le_integral_sq_of_extendsAlg
 assert_no_sorry ae_eval_countable_linearCombination
 assert_no_sorry ae_eval_countable_add
 assert_no_sorry ae_eval_countable_sub
@@ -1628,8 +2059,13 @@ assert_no_sorry gaussianLine_charFn_zero
 assert_no_sorry gaussianLine_charFn_one
 assert_no_sorry gaussianLine_charFn_neg
 assert_no_sorry continuous_gaussianLine_charFn
+assert_no_sorry re_gaussianLine_charFn
 assert_no_sorry re_gaussianLine_charFn_pos
 assert_no_sorry im_gaussianLine_charFn
+assert_no_sorry one_sub_re_gaussianLine_charFn
+assert_no_sorry one_sub_re_gaussianLine_charFn_le_half_sq
+assert_no_sorry norm_gaussianLine_charFn_sub_charFn_sq_le_sq_sub
+assert_no_sorry norm_gaussianLine_charFn_sub_one_sq_le_sq
 assert_no_sorry gaussianLine_charFn_one_ne_one
 assert_no_sorry gaussianLine_charFn_ne_diracZero_charFn
 assert_no_sorry gaussianLine_ae_eval_eq_mul_one
@@ -1718,6 +2154,45 @@ assert_pure_kernel norm_charFn_sub_one_le_integral_abs_of_extendsAlg
 assert_pure_kernel norm_charFn_sub_charFn_le_two
 assert_pure_kernel norm_charFn_sub_one_le_two
 assert_pure_kernel diracZero_charFn
+assert_pure_kernel re_cexp_I_mul_ofReal
+assert_pure_kernel im_cexp_I_mul_ofReal
+assert_pure_kernel norm_cexp_I_mul_ofReal_sub_one_sq
+assert_pure_kernel norm_cexp_I_mul_ofReal_sub_one_sq_eq_two_mul_one_sub_cos
+assert_pure_kernel one_sub_cos_eq_two_mul_sin_half_sq
+assert_pure_kernel one_sub_re_cexp_I_mul_ofReal_eq_one_sub_cos
+assert_pure_kernel one_sub_re_cexp_I_mul_ofReal_eq_two_mul_sin_half_sq
+assert_pure_kernel one_sub_re_cexp_I_mul_ofReal_eq_half_norm_sub_one_sq
+assert_pure_kernel one_sub_re_cexp_I_mul_ofReal_nonneg
+assert_pure_kernel one_sub_re_cexp_I_mul_ofReal_le_two
+assert_pure_kernel one_sub_re_cexp_I_mul_ofReal_le_half_sq
+assert_pure_kernel one_sub_re_cexp_I_mul_ofReal_le_min
+assert_pure_kernel one_sub_cos_le_half_sq
+assert_pure_kernel one_sub_cos_le_min
+assert_pure_kernel one_sub_re_cexp_I_mul_ofReal_zero
+assert_pure_kernel one_sub_re_cexp_I_mul_ofReal_pi
+assert_pure_kernel one_sub_re_cexp_I_mul_ofReal_two_pi
+assert_pure_kernel one_sub_re_cexp_I_mul_ofReal_lt_half_sq_at_two_pi
+assert_pure_kernel integrable_re_cexp_eval
+assert_pure_kernel integrable_one_sub_re_cexp_eval
+assert_pure_kernel re_charFn_eq_integral_re_of_extendsAlg
+assert_pure_kernel re_charFn_eq_integral_cos_of_extendsAlg
+assert_pure_kernel im_charFn_eq_integral_sin_of_extendsAlg
+assert_pure_kernel one_sub_re_charFn_eq_integral_of_extendsAlg
+assert_pure_kernel one_sub_re_charFn_eq_integral_one_sub_cos_of_extendsAlg
+assert_pure_kernel one_sub_re_charFn_eq_integral_two_mul_sin_half_sq_of_extendsAlg
+assert_pure_kernel integral_norm_cexp_eval_sub_one_sq_of_extendsAlg
+assert_pure_kernel one_sub_re_charFn_nonneg
+assert_pure_kernel re_charFn_le_one
+assert_pure_kernel one_sub_re_charFn_le_two
+assert_pure_kernel measurable_min_two_half_sq_eval
+assert_pure_kernel integrable_min_two_half_sq_eval
+assert_pure_kernel one_sub_re_charFn_le_integral_min_sq_of_extendsAlg
+assert_pure_kernel one_sub_re_charFn_le_integral_half_sq_of_extendsAlg
+assert_pure_kernel norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re
+assert_pure_kernel norm_charFn_sub_one_sq_le_two_mul_one_sub_re
+assert_pure_kernel norm_charFn_sub_charFn_sq_le_integral_min_sq_of_extendsAlg
+assert_pure_kernel norm_charFn_sub_charFn_sq_le_integral_sq_of_extendsAlg
+assert_pure_kernel norm_charFn_sub_one_sq_le_integral_sq_of_extendsAlg
 assert_pure_kernel ae_eval_countable_linearCombination
 assert_pure_kernel ae_eval_countable_add
 assert_pure_kernel ae_eval_countable_sub
@@ -1738,8 +2213,13 @@ assert_pure_kernel gaussianLine_charFn_zero
 assert_pure_kernel gaussianLine_charFn_one
 assert_pure_kernel gaussianLine_charFn_neg
 assert_pure_kernel continuous_gaussianLine_charFn
+assert_pure_kernel re_gaussianLine_charFn
 assert_pure_kernel re_gaussianLine_charFn_pos
 assert_pure_kernel im_gaussianLine_charFn
+assert_pure_kernel one_sub_re_gaussianLine_charFn
+assert_pure_kernel one_sub_re_gaussianLine_charFn_le_half_sq
+assert_pure_kernel norm_gaussianLine_charFn_sub_charFn_sq_le_sq_sub
+assert_pure_kernel norm_gaussianLine_charFn_sub_one_sq_le_sq
 assert_pure_kernel gaussianLine_charFn_one_ne_one
 assert_pure_kernel gaussianLine_charFn_ne_diracZero_charFn
 assert_pure_kernel gaussianLine_extension_law_one
@@ -1782,8 +2262,16 @@ pins above are the gate; these lines only print the closure into the build log).
 #print axioms PhysProof.CylindricalMeasure.norm_cexp_I_mul_ofReal_sub_one_le_min
 #print axioms PhysProof.CylindricalMeasure.norm_charFn_sub_charFn_le_integral_min_of_extendsAlg
 #print axioms PhysProof.CylindricalMeasure.norm_charFn_sub_charFn_le_integral_abs_of_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.one_sub_re_cexp_I_mul_ofReal_le_min
+#print axioms PhysProof.CylindricalMeasure.one_sub_re_cexp_I_mul_ofReal_lt_half_sq_at_two_pi
+#print axioms PhysProof.CylindricalMeasure.one_sub_re_charFn_le_integral_min_sq_of_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.one_sub_re_charFn_le_integral_half_sq_of_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re
+#print axioms PhysProof.CylindricalMeasure.norm_charFn_sub_charFn_sq_le_integral_sq_of_extendsAlg
 #print axioms PhysProof.CylindricalMeasure.gaussianLine_charFn
 #print axioms PhysProof.CylindricalMeasure.continuous_gaussianLine_charFn
+#print axioms PhysProof.CylindricalMeasure.one_sub_re_gaussianLine_charFn_le_half_sq
+#print axioms PhysProof.CylindricalMeasure.norm_gaussianLine_charFn_sub_charFn_sq_le_sq_sub
 #print axioms PhysProof.CylindricalMeasure.gaussianLine_charFn_ne_diracZero_charFn
 #print axioms PhysProof.CylindricalMeasure.map_linearCombination_sub_eq_dirac_zero
 #print axioms PhysProof.CylindricalMeasure.ae_eval_linearCombination

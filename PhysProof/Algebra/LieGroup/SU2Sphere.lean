@@ -1490,7 +1490,8 @@ theorem quatAdjointMatrix_mul_transpose_of_norm_eq_one (x : EuclideanSpace ℝ (
     quatAdjointMatrix x * (quatAdjointMatrix x).transpose = 1 := by
   rw [quatAdjointMatrix_mul_transpose, hx, one_pow, one_smul]
 
-/-- For unit quaternions (`‖x‖ = 1`), `(quatAdjointMatrix x).transpose * quatAdjointMatrix x = 1`. -/
+/-- For unit quaternions (`‖x‖ = 1`),
+`(quatAdjointMatrix x).transpose * quatAdjointMatrix x = 1`. -/
 theorem transpose_mul_quatAdjointMatrix_of_norm_eq_one (x : EuclideanSpace ℝ (Fin 4))
     (hx : ‖x‖ = 1) :
     (quatAdjointMatrix x).transpose * quatAdjointMatrix x = 1 := by
@@ -1722,6 +1723,434 @@ theorem su2AdjointS2_eq_id_iff (A : SpecialUnitaryGroup 2) :
     · exact su2AdjointS2_one p
     · exact su2AdjointS2_negOne p
 
+/-- **Unit-quaternion adjoint matrices lie in `O(3)`:** for every `x ∈ ℝ⁴` with
+`‖x‖ = 1`, `quatAdjointMatrix x ∈ Matrix.orthogonalGroup (Fin 3) ℝ`. -/
+theorem quatAdjointMatrix_mem_orthogonalGroup_of_norm_eq_one (x : EuclideanSpace ℝ (Fin 4))
+    (hx : ‖x‖ = 1) :
+    quatAdjointMatrix x ∈ Matrix.orthogonalGroup (Fin 3) ℝ :=
+  ⟨transpose_mul_quatAdjointMatrix_of_norm_eq_one x hx,
+    quatAdjointMatrix_mul_transpose_of_norm_eq_one x hx⟩
+
+/-- **Unit-quaternion adjoint matrices lie in `SO(3)`:** for every `x ∈ ℝ⁴` with
+`‖x‖ = 1`, `quatAdjointMatrix x ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ`. -/
+theorem quatAdjointMatrix_mem_specialOrthogonalGroup_of_norm_eq_one (x : EuclideanSpace ℝ (Fin 4))
+    (hx : ‖x‖ = 1) :
+    quatAdjointMatrix x ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ :=
+  ⟨quatAdjointMatrix_mem_orthogonalGroup_of_norm_eq_one x hx,
+    det_quatAdjointMatrix_of_norm_eq_one x hx⟩
+
+/-- For every `A ∈ SU(2)`, `su2AdjointMatrix A ∈ Matrix.orthogonalGroup (Fin 3) ℝ`. -/
+theorem su2AdjointMatrix_mem_orthogonalGroup (A : SpecialUnitaryGroup 2) :
+    su2AdjointMatrix A ∈ Matrix.orthogonalGroup (Fin 3) ℝ :=
+  quatAdjointMatrix_mem_orthogonalGroup_of_norm_eq_one (toR4 A) (norm_toR4 A)
+
+/-- For every `A ∈ SU(2)`, `su2AdjointMatrix A ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ`. -/
+theorem su2AdjointMatrix_mem_specialOrthogonalGroup (A : SpecialUnitaryGroup 2) :
+    su2AdjointMatrix A ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ :=
+  quatAdjointMatrix_mem_specialOrthogonalGroup_of_norm_eq_one (toR4 A) (norm_toR4 A)
+
+/-- **Bundled `SO(3)` rotation associated to `A ∈ SU(2)`.** -/
+def su2ToSO3 (A : SpecialUnitaryGroup 2) : Matrix.specialOrthogonalGroup (Fin 3) ℝ :=
+  ⟨su2AdjointMatrix A, su2AdjointMatrix_mem_specialOrthogonalGroup A⟩
+
+/-- Underlying matrix of `su2ToSO3 A`. -/
+theorem su2ToSO3_val (A : SpecialUnitaryGroup 2) :
+    (su2ToSO3 A : Matrix (Fin 3) (Fin 3) ℝ) = su2AdjointMatrix A := rfl
+
+/-- `su2ToSO3 1 = 1`. -/
+theorem su2ToSO3_one : su2ToSO3 1 = 1 :=
+  Subtype.ext su2AdjointMatrix_one
+
+/-- `su2ToSO3 negOne = 1`. -/
+theorem su2ToSO3_negOne : su2ToSO3 negOne = 1 :=
+  Subtype.ext su2AdjointMatrix_negOne
+
+/-- `su2ToSO3 (A * B) = su2ToSO3 A * su2ToSO3 B`. -/
+theorem su2ToSO3_mul (A B : SpecialUnitaryGroup 2) :
+    su2ToSO3 (A * B) = su2ToSO3 A * su2ToSO3 B :=
+  Subtype.ext (su2AdjointMatrix_mul A B)
+
+/-- **The bundled double-cover group homomorphism `SU(2) →* SO(3)`.** -/
+def su2ToSO3Hom : SpecialUnitaryGroup 2 →* Matrix.specialOrthogonalGroup (Fin 3) ℝ where
+  toFun := su2ToSO3
+  map_one' := su2ToSO3_one
+  map_mul' := su2ToSO3_mul
+
+/-- Evaluation of `su2ToSO3Hom`. -/
+theorem su2ToSO3Hom_apply (A : SpecialUnitaryGroup 2) :
+    su2ToSO3Hom A = su2ToSO3 A := rfl
+
+/-- `su2ToSO3Hom negOne = 1`. -/
+theorem su2ToSO3Hom_negOne : su2ToSO3Hom negOne = 1 :=
+  su2ToSO3_negOne
+
+/-- **Exact kernel characterization for `su2ToSO3Hom`:**
+`su2ToSO3Hom A = 1 ↔ A = 1 ∨ A = negOne`. -/
+theorem su2ToSO3Hom_eq_one_iff (A : SpecialUnitaryGroup 2) :
+    su2ToSO3Hom A = 1 ↔ A = 1 ∨ A = negOne := by
+  rw [← su2AdjointMatrix_eq_one_iff]
+  exact Subtype.ext_iff
+
+/-- **Exact kernel membership for `su2ToSO3Hom.ker`:**
+`A ∈ su2ToSO3Hom.ker ↔ A = 1 ∨ A = negOne`. -/
+theorem mem_ker_su2ToSO3Hom_iff (A : SpecialUnitaryGroup 2) :
+    A ∈ su2ToSO3Hom.ker ↔ A = 1 ∨ A = negOne := by
+  rw [MonoidHom.mem_ker, su2ToSO3Hom_eq_one_iff]
+
+/-- `su2ToSO3Hom` is a genuine two-to-one cover and is not injective (`negOne ≠ 1`). -/
+theorem su2ToSO3Hom_not_injective : ¬ Function.Injective su2ToSO3Hom := by
+  intro hinj
+  exact negOne_ne_one (hinj (su2ToSO3Hom_negOne.trans su2ToSO3Hom.map_one.symm))
+
+/-! ### 3D cross product, purely imaginary commutator bridge, and `so(3)` hat map -/
+
+/-- Squared Euclidean norm on `ℝ³` as the sum of the three squared coordinates. -/
+theorem norm_sq_eq_sum_sq_r3 (u : EuclideanSpace ℝ (Fin 3)) :
+    ‖u‖ ^ 2 = u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2 := by
+  rw [EuclideanSpace.norm_eq, Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg _),
+    Fin.sum_univ_three]
+  simp [Real.norm_eq_abs, sq_abs]
+
+/-- Explicit coordinate formula for the Euclidean inner product on `ℝ³`:
+`⟪u, v⟫ = u₀ v₀ + u₁ v₁ + u₂ v₂`. -/
+theorem inner_eq_sum_r3 (u v : EuclideanSpace ℝ (Fin 3)) :
+    @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u v =
+      u 0 * v 0 + u 1 * v 1 + u 2 * v 2 := by
+  have h := norm_add_sq_real u v
+  rw [norm_sq_eq_sum_sq_r3, norm_sq_eq_sum_sq_r3, norm_sq_eq_sum_sq_r3] at h
+  simp only [PiLp.add_apply] at h
+  linarith
+
+/-- **The 3D Euclidean cross product `u × v` on `EuclideanSpace ℝ (Fin 3)`:**
+`(u₁ v₂ - u₂ v₁, u₂ v₀ - u₀ v₂, u₀ v₁ - u₁ v₀)`. -/
+def cross3 (u v : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
+  WithLp.toLp 2 ![u 1 * v 2 - u 2 * v 1, u 2 * v 0 - u 0 * v 2, u 0 * v 1 - u 1 * v 0]
+
+/-- `cross3 0 v = 0`. -/
+theorem cross3_zero_left (v : EuclideanSpace ℝ (Fin 3)) : cross3 0 v = 0 := by
+  ext i
+  fin_cases i <;> simp [cross3]
+
+/-- `cross3 u 0 = 0`. -/
+theorem cross3_zero_right (u : EuclideanSpace ℝ (Fin 3)) : cross3 u 0 = 0 := by
+  ext i
+  fin_cases i <;> simp [cross3]
+
+/-- Self-annihilation of the cross product: `cross3 u u = 0`. -/
+theorem cross3_self (u : EuclideanSpace ℝ (Fin 3)) : cross3 u u = 0 := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- Skew-symmetry of the cross product: `cross3 u v = -cross3 v u`. -/
+theorem cross3_anticomm (u v : EuclideanSpace ℝ (Fin 3)) :
+    cross3 u v = -cross3 v u := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- Left additivity of `cross3`. -/
+theorem cross3_add_left (u v w : EuclideanSpace ℝ (Fin 3)) :
+    cross3 (u + v) w = cross3 u w + cross3 v w := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- Right additivity of `cross3`. -/
+theorem cross3_add_right (u v w : EuclideanSpace ℝ (Fin 3)) :
+    cross3 u (v + w) = cross3 u v + cross3 u w := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- Left negation of `cross3`. -/
+theorem cross3_neg_left (u v : EuclideanSpace ℝ (Fin 3)) :
+    cross3 (-u) v = -cross3 u v := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- Right negation of `cross3`. -/
+theorem cross3_neg_right (u v : EuclideanSpace ℝ (Fin 3)) :
+    cross3 u (-v) = -cross3 u v := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- Left subtraction of `cross3`. -/
+theorem cross3_sub_left (u v w : EuclideanSpace ℝ (Fin 3)) :
+    cross3 (u - v) w = cross3 u w - cross3 v w := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- Right subtraction of `cross3`. -/
+theorem cross3_sub_right (u v w : EuclideanSpace ℝ (Fin 3)) :
+    cross3 u (v - w) = cross3 u v - cross3 u w := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- Left scalar homogeneity of `cross3`. -/
+theorem cross3_smul_left (c : ℝ) (u v : EuclideanSpace ℝ (Fin 3)) :
+    cross3 (c • u) v = c • cross3 u v := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- Right scalar homogeneity of `cross3`. -/
+theorem cross3_smul_right (c : ℝ) (u v : EuclideanSpace ℝ (Fin 3)) :
+    cross3 u (c • v) = c • cross3 u v := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- Orthogonality of `cross3 u v` to its first factor: `⟪u, cross3 u v⟫ = 0`. -/
+theorem inner_self_cross3_left (u v : EuclideanSpace ℝ (Fin 3)) :
+    @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u (cross3 u v) = 0 := by
+  rw [inner_eq_sum_r3]
+  simp [cross3]
+  ring
+
+/-- Orthogonality of `cross3 u v` to its second factor: `⟪v, cross3 u v⟫ = 0`. -/
+theorem inner_self_cross3_right (u v : EuclideanSpace ℝ (Fin 3)) :
+    @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ v (cross3 u v) = 0 := by
+  rw [inner_eq_sum_r3]
+  simp [cross3]
+  ring
+
+/-- **Cyclic invariance of the scalar triple product:**
+`⟪cross3 u v, w⟫ = ⟪u, cross3 v w⟫`. -/
+theorem inner_cross3_left (u v w : EuclideanSpace ℝ (Fin 3)) :
+    @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ (cross3 u v) w =
+      @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u (cross3 v w) := by
+  rw [inner_eq_sum_r3, inner_eq_sum_r3]
+  simp [cross3]
+  ring
+
+/-- **Lagrange's identity in `ℝ³`:**
+`‖cross3 u v‖² + ⟪u, v⟫² = ‖u‖² * ‖v‖²`. -/
+theorem norm_cross3_sq_add_inner_sq (u v : EuclideanSpace ℝ (Fin 3)) :
+    ‖cross3 u v‖ ^ 2 + (@inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u v) ^ 2 =
+      ‖u‖ ^ 2 * ‖v‖ ^ 2 := by
+  rw [norm_sq_eq_sum_sq_r3, norm_sq_eq_sum_sq_r3, norm_sq_eq_sum_sq_r3, inner_eq_sum_r3]
+  simp [cross3]
+  ring
+
+/-- Submultiplicativity of the cross-product norm: `‖cross3 u v‖ ≤ ‖u‖ * ‖v‖`. -/
+theorem norm_cross3_le (u v : EuclideanSpace ℝ (Fin 3)) :
+    ‖cross3 u v‖ ≤ ‖u‖ * ‖v‖ := by
+  have hsq : ‖cross3 u v‖ ^ 2 ≤ (‖u‖ * ‖v‖) ^ 2 := by
+    nlinarith [norm_cross3_sq_add_inner_sq u v,
+      sq_nonneg (@inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u v)]
+  have h0 : 0 ≤ ‖u‖ * ‖v‖ := mul_nonneg (norm_nonneg u) (norm_nonneg v)
+  nlinarith [sq_nonneg (‖cross3 u v‖ + ‖u‖ * ‖v‖)]
+
+/-- **Vector triple product (`BAC - CAB`) identity:**
+`cross3 u (cross3 v w) = ⟪u, w⟫ • v - ⟪u, v⟫ • w`. -/
+theorem cross3_cross3 (u v w : EuclideanSpace ℝ (Fin 3)) :
+    cross3 u (cross3 v w) =
+      (@inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u w) • v -
+        (@inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u v) • w := by
+  rw [inner_eq_sum_r3, inner_eq_sum_r3]
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- **Jacobi identity for `(ℝ³, cross3)` (`so(3)` Lie bracket):**
+`cross3 u (cross3 v w) + cross3 v (cross3 w u) + cross3 w (cross3 u v) = 0`. -/
+theorem cross3_jacobi (u v w : EuclideanSpace ℝ (Fin 3)) :
+    cross3 u (cross3 v w) + cross3 v (cross3 w u) + cross3 w (cross3 u v) = 0 := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- **Hamilton product of purely imaginary quaternions:**
+`quatMul (pureImagQuat u) (pureImagQuat v) = (-⟪u, v⟫) • quatOne + pureImagQuat (cross3 u v)`. -/
+theorem quatMul_pureImagQuat_pureImagQuat (u v : EuclideanSpace ℝ (Fin 3)) :
+    quatMul (pureImagQuat u) (pureImagQuat v) =
+      (-@inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u v) • quatOne + pureImagQuat (cross3 u v) := by
+  rw [inner_eq_sum_r3]
+  ext i
+  fin_cases i <;>
+    simp [quatMul, pureImagQuat, quatOne, cross3] <;>
+    ring
+
+/-- **Commutator of purely imaginary quaternions (`su(2) ≅ (ℝ³, 2 × ·)`, HB 760):**
+`quatMul (pureImagQuat u) (pureImagQuat v) - quatMul (pureImagQuat v) (pureImagQuat u)
+= 2 • pureImagQuat (cross3 u v)`. -/
+theorem commutator_pureImagQuat (u v : EuclideanSpace ℝ (Fin 3)) :
+    quatMul (pureImagQuat u) (pureImagQuat v) -
+        quatMul (pureImagQuat v) (pureImagQuat u) =
+      (2 : ℝ) • pureImagQuat (cross3 u v) := by
+  ext i
+  fin_cases i <;> simp [quatMul, pureImagQuat, cross3] <;> ring
+
+/-- The commutator of purely imaginary quaternions lands inside `pureImagQuat`:
+`[pureImagQuat u, pureImagQuat v] = pureImagQuat (2 • cross3 u v)`. -/
+theorem commutator_pureImagQuat_eq_pureImagQuat_two_smul (u v : EuclideanSpace ℝ (Fin 3)) :
+    quatMul (pureImagQuat u) (pureImagQuat v) -
+        quatMul (pureImagQuat v) (pureImagQuat u) =
+      pureImagQuat ((2 : ℝ) • cross3 u v) := by
+  rw [commutator_pureImagQuat, pureImagQuat_smul]
+
+/-- **Anticommutator of purely imaginary quaternions:**
+`quatMul (pureImagQuat u) (pureImagQuat v) + quatMul (pureImagQuat v) (pureImagQuat u)
+= (-2 * ⟪u, v⟫) • quatOne`. -/
+theorem anticommutator_pureImagQuat (u v : EuclideanSpace ℝ (Fin 3)) :
+    quatMul (pureImagQuat u) (pureImagQuat v) +
+        quatMul (pureImagQuat v) (pureImagQuat u) =
+      (-2 * @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u v) • quatOne := by
+  rw [inner_eq_sum_r3]
+  ext i
+  fin_cases i <;> simp [quatMul, pureImagQuat, quatOne] <;> ring
+
+/-- **Factor-of-2 commutator falsifier on standard basis vectors (HB 760):**
+for `e₁ = (1, 0, 0)` and `e₂ = (0, 1, 0)` (`i` and `j`), `[i, j] = 2 k ≠ k`, so
+`quatMul (pureImagQuat e₁) (pureImagQuat e₂) - quatMul (pureImagQuat e₂) (pureImagQuat e₁)
+≠ pureImagQuat (cross3 e₁ e₂)` without the factor of `2`. -/
+theorem commutator_pureImagQuat_ne_pureImagQuat_cross3_basis :
+    quatMul (pureImagQuat (WithLp.toLp 2 ![1, 0, 0]))
+        (pureImagQuat (WithLp.toLp 2 ![0, 1, 0])) -
+      quatMul (pureImagQuat (WithLp.toLp 2 ![0, 1, 0]))
+        (pureImagQuat (WithLp.toLp 2 ![1, 0, 0])) ≠
+      pureImagQuat (cross3 (WithLp.toLp 2 ![1, 0, 0]) (WithLp.toLp 2 ![0, 1, 0])) := by
+  intro h
+  have h3 := congrFun (congrArg WithLp.ofLp h) 3
+  simp [quatMul, pureImagQuat, cross3] at h3
+
+/-- Existential witness for the factor-of-2 commutator falsifier (HB 760). -/
+theorem exists_commutator_pureImagQuat_ne_pureImagQuat_cross3 :
+    ∃ u v : EuclideanSpace ℝ (Fin 3),
+      quatMul (pureImagQuat u) (pureImagQuat v) -
+          quatMul (pureImagQuat v) (pureImagQuat u) ≠
+        pureImagQuat (cross3 u v) :=
+  ⟨WithLp.toLp 2 ![1, 0, 0], WithLp.toLp 2 ![0, 1, 0],
+    commutator_pureImagQuat_ne_pureImagQuat_cross3_basis⟩
+
+/-- **Adjoint scaling law for the 3D cross product on `ℝ⁴`:**
+for every `x ∈ ℝ⁴` and all `u v ∈ ℝ³`,
+`cross3 (quatAdjointR3 x u) (quatAdjointR3 x v) = ‖x‖² • quatAdjointR3 x (cross3 u v)`. -/
+theorem quatAdjointR3_cross3 (x : EuclideanSpace ℝ (Fin 4))
+    (u v : EuclideanSpace ℝ (Fin 3)) :
+    cross3 (quatAdjointR3 x u) (quatAdjointR3 x v) =
+      (‖x‖ ^ 2) • quatAdjointR3 x (cross3 u v) := by
+  rw [norm_sq_eq_sum_sq]
+  ext i
+  fin_cases i <;>
+    simp [quatAdjointR3, cross3, pureImagQuat, quatMul, quatConj] <;>
+    ring
+
+/-- **Exact cross-product preservation on the unit 3-sphere (`‖x‖ = 1`):**
+`quatAdjointR3 x (cross3 u v) = cross3 (quatAdjointR3 x u) (quatAdjointR3 x v)`. -/
+theorem quatAdjointR3_cross3_of_norm_eq_one (x : EuclideanSpace ℝ (Fin 4)) (hx : ‖x‖ = 1)
+    (u v : EuclideanSpace ℝ (Fin 3)) :
+    quatAdjointR3 x (cross3 u v) =
+      cross3 (quatAdjointR3 x u) (quatAdjointR3 x v) := by
+  rw [quatAdjointR3_cross3, hx, one_pow, one_smul]
+
+/-- **Every `SU(2)` adjoint rotation is a Lie-algebra automorphism of `(ℝ³, cross3)`:**
+`quatAdjointR3 (toR4 A) (cross3 u v) = cross3 (quatAdjointR3 (toR4 A) u) (quatAdjointR3 (toR4 A) v)`. -/
+theorem quatAdjointR3_toR4_cross3 (A : SpecialUnitaryGroup 2)
+    (u v : EuclideanSpace ℝ (Fin 3)) :
+    quatAdjointR3 (toR4 A) (cross3 u v) =
+      cross3 (quatAdjointR3 (toR4 A) u) (quatAdjointR3 (toR4 A) v) :=
+  quatAdjointR3_cross3_of_norm_eq_one (toR4 A) (norm_toR4 A) u v
+
+/-- **Unnormalized cross-product equivariance falsifier (HB 760):** at `x = 2 • quatOne`
+(`‖x‖ = 2`), `quatAdjointR3 x (cross3 e₁ e₂) = 4 e₃` whereas
+`cross3 (quatAdjointR3 x e₁) (quatAdjointR3 x e₂) = 16 e₃`, so exact cross-product
+preservation fails without `‖x‖ = 1`. -/
+theorem quatAdjointR3_two_quatOne_cross3_ne :
+    quatAdjointR3 ((2 : ℝ) • quatOne)
+        (cross3 (WithLp.toLp 2 ![1, 0, 0]) (WithLp.toLp 2 ![0, 1, 0])) ≠
+      cross3 (quatAdjointR3 ((2 : ℝ) • quatOne) (WithLp.toLp 2 ![1, 0, 0]))
+        (quatAdjointR3 ((2 : ℝ) • quatOne) (WithLp.toLp 2 ![0, 1, 0])) := by
+  intro h
+  have h2 := congrFun (congrArg WithLp.ofLp h) 2
+  simp [quatAdjointR3, cross3, pureImagQuat, quatMul, quatConj, quatOne] at h2
+  norm_num at h2
+
+/-- **The `3 × 3` skew-symmetric hat matrix `hatMatrix u ∈ so(3)` representing `v ↦ u × v`.** -/
+def hatMatrix (u : EuclideanSpace ℝ (Fin 3)) : Matrix (Fin 3) (Fin 3) ℝ :=
+  !![0, -u 2, u 1;
+     u 2, 0, -u 0;
+     -u 1, u 0, 0]
+
+/-- `hatMatrix 0 = 0`. -/
+theorem hatMatrix_zero : hatMatrix 0 = 0 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [hatMatrix]
+
+/-- `hatMatrix (u + v) = hatMatrix u + hatMatrix v`. -/
+theorem hatMatrix_add (u v : EuclideanSpace ℝ (Fin 3)) :
+    hatMatrix (u + v) = hatMatrix u + hatMatrix v := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [hatMatrix] <;> ring
+
+/-- `hatMatrix (c • u) = c • hatMatrix u`. -/
+theorem hatMatrix_smul (c : ℝ) (u : EuclideanSpace ℝ (Fin 3)) :
+    hatMatrix (c • u) = c • hatMatrix u := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [hatMatrix] <;> ring
+
+/-- `hatMatrix (-u) = -hatMatrix u`. -/
+theorem hatMatrix_neg (u : EuclideanSpace ℝ (Fin 3)) :
+    hatMatrix (-u) = -hatMatrix u := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [hatMatrix] <;> ring
+
+/-- `hatMatrix` is injective on `ℝ³`. -/
+theorem hatMatrix_injective : Function.Injective hatMatrix := by
+  intro u v h
+  have h0 : u 0 = v 0 := by simpa [hatMatrix] using congrFun (congrFun h 2) 1
+  have h1 : u 1 = v 1 := by simpa [hatMatrix] using congrFun (congrFun h 0) 2
+  have h2 : u 2 = v 2 := by simpa [hatMatrix] using congrFun (congrFun h 1) 0
+  ext i
+  fin_cases i
+  · exact h0
+  · exact h1
+  · exact h2
+
+/-- Skew-symmetry (`(hatMatrix u)ᵀ = -hatMatrix u`), landing in `so(3)`. -/
+theorem transpose_hatMatrix (u : EuclideanSpace ℝ (Fin 3)) :
+    (hatMatrix u).transpose = -hatMatrix u := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [hatMatrix, Matrix.transpose_apply]
+
+/-- Tracelessness (`Matrix.trace (hatMatrix u) = 0`). -/
+theorem trace_hatMatrix (u : EuclideanSpace ℝ (Fin 3)) :
+    Matrix.trace (hatMatrix u) = 0 := by
+  simp [Matrix.trace, Matrix.diag, Fin.sum_univ_three, hatMatrix]
+
+/-- **Matrix-vector representation of `cross3`:**
+`(hatMatrix u).mulVec v = cross3 u v`. -/
+theorem hatMatrix_mulVec_eq_cross3 (u v : EuclideanSpace ℝ (Fin 3)) (i : Fin 3) :
+    (hatMatrix u).mulVec (fun j => v j) i = cross3 u v i := by
+  fin_cases i <;>
+    simp [hatMatrix, cross3, Matrix.mulVec, dotProduct, Fin.sum_univ_three] <;>
+    ring
+
+/-- **Lie-algebra isomorphism law `hatMatrix (cross3 u v) = [hatMatrix u, hatMatrix v]`:**
+the 3D cross product maps to the matrix commutator on `so(3)`. -/
+theorem hatMatrix_cross3 (u v : EuclideanSpace ℝ (Fin 3)) :
+    hatMatrix (cross3 u v) = hatMatrix u * hatMatrix v - hatMatrix v * hatMatrix u := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [hatMatrix, cross3, Matrix.mul_apply, Fin.sum_univ_three] <;>
+    ring
+
+/-- **Adjoint matrix conjugation of `hatMatrix` on `ℝ⁴`:**
+`quatAdjointMatrix x * hatMatrix u * (quatAdjointMatrix x)ᵀ = ‖x‖² • hatMatrix (quatAdjointR3 x u)`. -/
+theorem quatAdjointMatrix_mul_hatMatrix_mul_transpose (x : EuclideanSpace ℝ (Fin 4))
+    (u : EuclideanSpace ℝ (Fin 3)) :
+    quatAdjointMatrix x * hatMatrix u * (quatAdjointMatrix x).transpose =
+      (‖x‖ ^ 2) • hatMatrix (quatAdjointR3 x u) := by
+  rw [norm_sq_eq_sum_sq]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [quatAdjointMatrix, hatMatrix, quatAdjointR3, pureImagQuat, quatMul, quatConj,
+      Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] <;>
+    ring
+
+/-- **Adjoint equivariance of `hatMatrix` under `SU(2)`:**
+for every `A ∈ SU(2)` and `u ∈ ℝ³`,
+`su2AdjointMatrix A * hatMatrix u * (su2AdjointMatrix A)ᵀ = hatMatrix (quatAdjointR3 (toR4 A) u)`. -/
+theorem su2AdjointMatrix_conj_hatMatrix (A : SpecialUnitaryGroup 2)
+    (u : EuclideanSpace ℝ (Fin 3)) :
+    su2AdjointMatrix A * hatMatrix u * (su2AdjointMatrix A).transpose =
+      hatMatrix (quatAdjointR3 (toR4 A) u) := by
+  unfold su2AdjointMatrix
+  rw [quatAdjointMatrix_mul_hatMatrix_mul_transpose, norm_toR4, one_pow, one_smul]
+
 /-- Control: the subtype-of-Pi topology on `SU(2)` is not the discrete topology, because
 `SU(2)` is connected (`SpecialUnitaryGroup.connected`) and has two distinct points. So
 `homeomorphSphere` is a homeomorphism of a genuinely non-discrete space. -/
@@ -1771,6 +2200,22 @@ example : ¬ DiscreteTopology (SpecialUnitaryGroup 2) := by
 #check @det_su2AdjointMatrix
 #check @su2AdjointMatrix_eq_one_iff
 #check @su2AdjointS2_eq_id_iff
+#check @su2ToSO3Hom
+#check @mem_ker_su2ToSO3Hom_iff
+#check @su2ToSO3Hom_not_injective
+#check @cross3
+#check @norm_cross3_sq_add_inner_sq
+#check @cross3_cross3
+#check @cross3_jacobi
+#check @quatMul_pureImagQuat_pureImagQuat
+#check @commutator_pureImagQuat
+#check @commutator_pureImagQuat_ne_pureImagQuat_cross3_basis
+#check @quatAdjointR3_cross3
+#check @quatAdjointR3_toR4_cross3
+#check @quatAdjointR3_two_quatOne_cross3_ne
+#check @hatMatrix
+#check @hatMatrix_cross3
+#check @su2AdjointMatrix_conj_hatMatrix
 
 assert_no_sorry _root_.PhysProof.SpecialUnitaryGroup.instContinuousMul
 assert_no_sorry _root_.PhysProof.SpecialUnitaryGroup.instContinuousInv
@@ -1962,6 +2407,65 @@ assert_no_sorry transpose_mul_su2AdjointMatrix
 assert_no_sorry det_su2AdjointMatrix
 assert_no_sorry su2AdjointMatrix_eq_one_iff
 assert_no_sorry su2AdjointS2_eq_id_iff
+assert_no_sorry quatAdjointMatrix_mem_orthogonalGroup_of_norm_eq_one
+assert_no_sorry quatAdjointMatrix_mem_specialOrthogonalGroup_of_norm_eq_one
+assert_no_sorry su2AdjointMatrix_mem_orthogonalGroup
+assert_no_sorry su2AdjointMatrix_mem_specialOrthogonalGroup
+assert_no_sorry su2ToSO3
+assert_no_sorry su2ToSO3_val
+assert_no_sorry su2ToSO3_one
+assert_no_sorry su2ToSO3_negOne
+assert_no_sorry su2ToSO3_mul
+assert_no_sorry su2ToSO3Hom
+assert_no_sorry su2ToSO3Hom_apply
+assert_no_sorry su2ToSO3Hom_negOne
+assert_no_sorry su2ToSO3Hom_eq_one_iff
+assert_no_sorry mem_ker_su2ToSO3Hom_iff
+assert_no_sorry su2ToSO3Hom_not_injective
+assert_no_sorry norm_sq_eq_sum_sq_r3
+assert_no_sorry inner_eq_sum_r3
+assert_no_sorry cross3
+assert_no_sorry cross3_zero_left
+assert_no_sorry cross3_zero_right
+assert_no_sorry cross3_self
+assert_no_sorry cross3_anticomm
+assert_no_sorry cross3_add_left
+assert_no_sorry cross3_add_right
+assert_no_sorry cross3_neg_left
+assert_no_sorry cross3_neg_right
+assert_no_sorry cross3_sub_left
+assert_no_sorry cross3_sub_right
+assert_no_sorry cross3_smul_left
+assert_no_sorry cross3_smul_right
+assert_no_sorry inner_self_cross3_left
+assert_no_sorry inner_self_cross3_right
+assert_no_sorry inner_cross3_left
+assert_no_sorry norm_cross3_sq_add_inner_sq
+assert_no_sorry norm_cross3_le
+assert_no_sorry cross3_cross3
+assert_no_sorry cross3_jacobi
+assert_no_sorry quatMul_pureImagQuat_pureImagQuat
+assert_no_sorry commutator_pureImagQuat
+assert_no_sorry commutator_pureImagQuat_eq_pureImagQuat_two_smul
+assert_no_sorry anticommutator_pureImagQuat
+assert_no_sorry commutator_pureImagQuat_ne_pureImagQuat_cross3_basis
+assert_no_sorry exists_commutator_pureImagQuat_ne_pureImagQuat_cross3
+assert_no_sorry quatAdjointR3_cross3
+assert_no_sorry quatAdjointR3_cross3_of_norm_eq_one
+assert_no_sorry quatAdjointR3_toR4_cross3
+assert_no_sorry quatAdjointR3_two_quatOne_cross3_ne
+assert_no_sorry hatMatrix
+assert_no_sorry hatMatrix_zero
+assert_no_sorry hatMatrix_add
+assert_no_sorry hatMatrix_smul
+assert_no_sorry hatMatrix_neg
+assert_no_sorry hatMatrix_injective
+assert_no_sorry transpose_hatMatrix
+assert_no_sorry trace_hatMatrix
+assert_no_sorry hatMatrix_mulVec_eq_cross3
+assert_no_sorry hatMatrix_cross3
+assert_no_sorry quatAdjointMatrix_mul_hatMatrix_mul_transpose
+assert_no_sorry su2AdjointMatrix_conj_hatMatrix
 
 assert_pure_kernel _root_.PhysProof.SpecialUnitaryGroup.instContinuousMul
 assert_pure_kernel _root_.PhysProof.SpecialUnitaryGroup.instContinuousInv
@@ -2153,6 +2657,65 @@ assert_pure_kernel transpose_mul_su2AdjointMatrix
 assert_pure_kernel det_su2AdjointMatrix
 assert_pure_kernel su2AdjointMatrix_eq_one_iff
 assert_pure_kernel su2AdjointS2_eq_id_iff
+assert_pure_kernel quatAdjointMatrix_mem_orthogonalGroup_of_norm_eq_one
+assert_pure_kernel quatAdjointMatrix_mem_specialOrthogonalGroup_of_norm_eq_one
+assert_pure_kernel su2AdjointMatrix_mem_orthogonalGroup
+assert_pure_kernel su2AdjointMatrix_mem_specialOrthogonalGroup
+assert_pure_kernel su2ToSO3
+assert_pure_kernel su2ToSO3_val
+assert_pure_kernel su2ToSO3_one
+assert_pure_kernel su2ToSO3_negOne
+assert_pure_kernel su2ToSO3_mul
+assert_pure_kernel su2ToSO3Hom
+assert_pure_kernel su2ToSO3Hom_apply
+assert_pure_kernel su2ToSO3Hom_negOne
+assert_pure_kernel su2ToSO3Hom_eq_one_iff
+assert_pure_kernel mem_ker_su2ToSO3Hom_iff
+assert_pure_kernel su2ToSO3Hom_not_injective
+assert_pure_kernel norm_sq_eq_sum_sq_r3
+assert_pure_kernel inner_eq_sum_r3
+assert_pure_kernel cross3
+assert_pure_kernel cross3_zero_left
+assert_pure_kernel cross3_zero_right
+assert_pure_kernel cross3_self
+assert_pure_kernel cross3_anticomm
+assert_pure_kernel cross3_add_left
+assert_pure_kernel cross3_add_right
+assert_pure_kernel cross3_neg_left
+assert_pure_kernel cross3_neg_right
+assert_pure_kernel cross3_sub_left
+assert_pure_kernel cross3_sub_right
+assert_pure_kernel cross3_smul_left
+assert_pure_kernel cross3_smul_right
+assert_pure_kernel inner_self_cross3_left
+assert_pure_kernel inner_self_cross3_right
+assert_pure_kernel inner_cross3_left
+assert_pure_kernel norm_cross3_sq_add_inner_sq
+assert_pure_kernel norm_cross3_le
+assert_pure_kernel cross3_cross3
+assert_pure_kernel cross3_jacobi
+assert_pure_kernel quatMul_pureImagQuat_pureImagQuat
+assert_pure_kernel commutator_pureImagQuat
+assert_pure_kernel commutator_pureImagQuat_eq_pureImagQuat_two_smul
+assert_pure_kernel anticommutator_pureImagQuat
+assert_pure_kernel commutator_pureImagQuat_ne_pureImagQuat_cross3_basis
+assert_pure_kernel exists_commutator_pureImagQuat_ne_pureImagQuat_cross3
+assert_pure_kernel quatAdjointR3_cross3
+assert_pure_kernel quatAdjointR3_cross3_of_norm_eq_one
+assert_pure_kernel quatAdjointR3_toR4_cross3
+assert_pure_kernel quatAdjointR3_two_quatOne_cross3_ne
+assert_pure_kernel hatMatrix
+assert_pure_kernel hatMatrix_zero
+assert_pure_kernel hatMatrix_add
+assert_pure_kernel hatMatrix_smul
+assert_pure_kernel hatMatrix_neg
+assert_pure_kernel hatMatrix_injective
+assert_pure_kernel transpose_hatMatrix
+assert_pure_kernel trace_hatMatrix
+assert_pure_kernel hatMatrix_mulVec_eq_cross3
+assert_pure_kernel hatMatrix_cross3
+assert_pure_kernel quatAdjointMatrix_mul_hatMatrix_mul_transpose
+assert_pure_kernel su2AdjointMatrix_conj_hatMatrix
 
 end
 end SpecialUnitaryGroup.SU2
