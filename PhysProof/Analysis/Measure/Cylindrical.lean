@@ -408,8 +408,11 @@ proofs in the Douglas–Hoback `bochner` repository (`Minlos/`, on
 
 **Retirement target (in-house build):** `PhysProof/Analysis/Measure/Kolmogorov.lean`
 (built 2026-10-06: real-coordinate projective-limit existence and uniqueness,
-ported from OpenAI math at adc7f12 with pure-kernel guards; the remaining
-Minlos concentration and dual-space projection are not implied) plus `PhysProof/Analysis/Measure/Minlos.lean` (NEW,
+ported from OpenAI math at adc7f12 with pure-kernel guards) and
+`PhysProof/Analysis/Measure/CylindricalExtension.lean` (built 2026-10-16:
+product-space extension `CylindricalMeasure.ExtendsAlg` on `E → ℝ` via
+`Kolmogorov`; the remaining Minlos concentration and dual-space projection are
+not implied) plus `PhysProof/Analysis/Measure/Minlos.lean` (NEW,
 ~3.5–4 k LOC ported: nuclear concentration ~1.8 k, measurable projection
 ~1.1 k, assembly + finite-dimensional `charFun` uniqueness). Statement is weaker
 than bochner's `minlos_theorem` (existence only; uniqueness on the cylinder

@@ -24,9 +24,10 @@ unique probability measure on the full product, for an arbitrary index type.
 The binary case uses compactness of cylinders; a measurable Cantor-space
 encoding transfers the result to real coordinates.
 
-This supplies the product-space existence step of charter Layer 3. It does
-not establish concentration on continuous linear functionals or Minlos's theorem.
-In particular, `minlos_extension_axiom` is not discharged by this module.
+This supplies the product-space existence step of charter Layer 3 (connected to
+`CylindricalMeasure` in `PhysProof/Analysis/Measure/CylindricalExtension.lean`).
+It does not establish concentration on continuous linear functionals or Minlos's
+theorem. In particular, `minlos_extension_axiom` is not discharged by this module.
 Source: https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Probability/StrongRayleigh
 -/
 

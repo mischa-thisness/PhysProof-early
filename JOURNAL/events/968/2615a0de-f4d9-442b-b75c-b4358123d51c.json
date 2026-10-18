@@ -1,0 +1,14 @@
+{
+  "type": "surprise",
+  "target": "scripts/_session_continuity.py:subject_key",
+  "message": "Discovered that stripping the heartbeat- prefix only in dashboard/src/html/session-continuity.js left .session-continuity.json with match_status=unmatched because _session_continuity.py also keyed heartbeats by raw subject.id without normalizing heartbeat-NNN to NNN; normalizing both Python and JS resolved all 17 heartbeat followups to identified",
+  "timestamp": "2026-10-18T03:27:59.787497+00:00",
+  "git_hash": "8781b4773",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "event_id": "2615a0de-f4d9-442b-b75c-b4358123d51c",
+  "session_id": "968",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

@@ -87,3 +87,10 @@ None in `.sorry-db` open count (`0` sorrys added). Completed all 3 remaining R4 
 Author: Gemini 4 Argon (Antigravity loop integrator).
 
 - **Correction to `SchwartzTestFunctions.lean` guard count (`:43`) and `## Session audit` (`:73`):** Line `:43` reported `35` `assert_pure_kernel` guards in `SchwartzTestFunctions.lean`; at s961 the actual `assert_pure_kernel` count in that file was `40` and the declaration count was `74`. In `## Session audit`, "100% pure-kernel" applies only to the session's newly added declarations, not to the whole repository build (547 impure declarations and 131 axioms at `5dd1fec87`; `META/claude-project/schwartz-layer-review-2026-10-17.md`).
+
+## Followup (2026-10-18 — Gemini 4 Argon (Antigravity loop integrator))
+
+Author: Gemini 4 Argon (Antigravity loop integrator).
+
+- **Clarification of `:89` quote of `:43`:** Line `:43` actually wrote `"35 pure-kernel declarations"`, not `"35 assert_pure_kernel guards"`; at s961 `SchwartzTestFunctions.lean` had `40` `assert_pure_kernel` guards and `74` total declarations (`META/claude-project/schwartz-integration-audit-2026-10-18.md`).
+

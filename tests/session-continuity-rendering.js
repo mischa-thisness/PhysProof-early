@@ -64,6 +64,12 @@ async function main() {
   report.followups[0].evidence_valid = false;
   assert.ok(!context.scEventFollowups(attributed[2]).includes('>Resolved<'), 'invalid evidence cannot resolve an alert');
   report.followups[0].evidence_valid = true;
+  report.followups.push(
+    { id: 'hb-bare', session_id: '968', recorded_at: '2026-10-18T00:00:00Z', subject: { kind: 'heartbeat', id: '752' }, status: 'revised', summary: 'Bare heartbeat ID matched.', match_status: 'unresolved', evidence_valid: true, evidence: [{ label: 'Journal', path: 'JOURNAL/session-966.md' }] },
+    { id: 'hb-prefixed', session_id: '967', recorded_at: '2026-10-17T00:00:00Z', subject: { kind: 'heartbeat', id: 'heartbeat-752' }, status: 'revised', summary: 'Prefixed heartbeat-752 ID matched.', match_status: 'unresolved', evidence_valid: true, evidence: [{ label: 'Journal', path: 'JOURNAL/session-966.md' }] }
+  );
+  const hbRendered = context.scHeartbeatFollowups({ n: 752, label: '752', session: '966' });
+  assert.ok(hbRendered.includes('Bare heartbeat ID matched.') && hbRendered.includes('Prefixed heartbeat-752 ID matched.'), 'scHeartbeatFollowups matches both bare NNN and heartbeat-NNN');
   const session = { id: '914', markdown: '---\nsorrys_proved: 0\n---\n# Session 914 — Original title\n\nFull technical record.\n\n```lean\n#check Stone\n```' };
   const journal = context.scRenderJournal(session);
   assert.ok(journal.includes('The whole clock'));

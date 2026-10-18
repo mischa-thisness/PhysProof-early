@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "s968-heartbeat-755-audit-followup",
+  "kind": "followup",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "968",
+  "investigation_id": "claude-schwartz-integration-audit-2026-10-18",
+  "subject": {
+    "kind": "heartbeat",
+    "id": "755"
+  },
+  "status": "revised",
+  "summary": "Clarification to Heartbeat 755: (1) in item (4), the original converse claim in Heartbeat 752, JOURNAL/session-966.md:67, session-966.svg:65-66, session-966.mobile.svg:42-44, and event 966/f0c08598 (activity.log:2951) was 'only pure Euclidean time translations are self-adjoint' / 'its own mirror-adjoint', not 'preserve positive-time support'; (2) in item (5), the justification (timeSpacetime_add is coordinate funext and the witnesses are subst; rfl) applies to HB 752's falsifier rather than HB 751's falsifier (which concerned spatial-parity reversal in the OS reflection pairing), and the nonexistent lemma name Submodule.Quotient.linearMap_ext appeared in JOURNAL/session-967.md:55 and event 967/f5f81bf0-d7e7-44a3-97c3-b4c1fc8ba1d6 rather than in Heartbeat 753 itself; and (3) the heartbeats.md line numbers cited in Heartbeat 755 and the s967 followups (:106, :247-249, :530, :545,586,618,645, :668,670) are as of commit 887367aff (prepending Heartbeat 755 shifted later heartbeats down by 14 lines).",
+  "evidence": [
+    {
+      "label": "Post-integration audit",
+      "path": "META/claude-project/schwartz-integration-audit-2026-10-18.md"
+    },
+    {
+      "label": "Session 967 journal with followup",
+      "path": "JOURNAL/session-967.md"
+    }
+  ],
+  "recorded_at": "2026-10-18T03:20:40Z"
+}

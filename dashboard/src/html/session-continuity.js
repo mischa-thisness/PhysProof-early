@@ -235,11 +235,12 @@ function scEventFollowups(e) {
     return scFollowupHTML(r,unique,e._scAttribution==='inferred');
   }).join('');
 }
+function scHbId(v) { return scText(v).replace(/^heartbeat-/,''); }
 function scHeartbeatFollowups(e) {
-  var id=scText(e.label||e.n);
+  var id=scHbId(e.label||e.n);
   var entries=typeof heartbeatsData!=='undefined'&&heartbeatsData?scArray(heartbeatsData.entries):[e];
-  var unique=entries.filter(function(candidate){return scText(candidate.label||candidate.n)===id;}).length===1;
-  return scArray(SC.data&&SC.data.followups).filter(function(r){var s=r.subject;return s&&s.kind==='heartbeat'&&scText(s.id)===id&&(!s.session_id||scText(s.session_id)===scText(e.session_id||e.session));}).map(function(r){return scFollowupHTML(r,unique&&r.match_status!=='ambiguous',false);}).join('');
+  var unique=entries.filter(function(candidate){return scHbId(candidate.label||candidate.n)===id;}).length===1;
+  return scArray(SC.data&&SC.data.followups).filter(function(r){var s=r.subject;return s&&s.kind==='heartbeat'&&scHbId(s.id)===id&&(!s.session_id||scText(s.session_id)===scText(e.session_id||e.session));}).map(function(r){return scFollowupHTML(r,unique&&r.match_status!=='ambiguous',false);}).join('');
 }
 function scEventMeta(e) {
   var inv=scInvestigationFor(e),sid=e._scSession;

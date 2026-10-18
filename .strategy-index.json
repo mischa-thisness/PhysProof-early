@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T18:25:43.071297",
+  "generated": "2026-10-17T21:34:30.450222",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40207,14 +40207,15 @@
       ]
     },
     {
-      "description": "**What worked:** Factoring the general even-torus transfer kernel in `WilsonOSTransferKernel.lean` directly through `linkReflectionActionDecompEven` and `crossingActionEven_eq_sum_upper` from `WilsonE",
+      "description": "**What worked (corrected 2026-10-17):** Factoring the general even-torus link-reflection Gram kernel in `WilsonOSTransferKernel.lean` directly through `wilsonAction_link_split_even` and `crossingActionEven_glueEven` from `WilsonEvenTorusLinkReflection.lean` (`wilsonEvenOSKernel_kinetic_psd`).",
       "session": 957,
       "heading": "What worked",
       "sorry_refs": [
         "WilsonOSTransferKernel.lean",
-        "linkReflectionActionDecompEven",
-        "crossingActionEven_eq_sum_upper",
+        "wilsonAction_link_split_even",
+        "crossingActionEven_glueEven",
         "WilsonEvenTorusLinkReflection.lean",
+        "wilsonEvenOSKernel_kinetic_psd",
         "wilsonOSKernel_psd_of_factored_couplings"
       ]
     },
@@ -40557,15 +40558,13 @@
       ]
     },
     {
-      "description": "In `SchwartzTestFunctions.lean`, Heartbeat 752's falsifier was confirmed and cleanly resolved: because `osTimeTranslate B hB hT t ht` depends on the proof witness `ht : 0 \u2264 t`, rewriting `2 * t = t + ",
+      "description": "**What worked (corrected 2026-10-17):** In `SchwartzTestFunctions.lean`, because `osTimeTranslate B hB hT t ht` depends on the proof witness `ht : 0 \u2264 t`, proving `osTimeTranslate_congr` via `subst hst; rfl` makes `osTimeTranslate` proof-irrelevant in its time-positivity argument (Heartbeat 752's falsifier did not fire) and unlocks `osInnerProduct_osTimeTranslate_self_eq_half`, `osInnerProduct_osTimeTranslate_self_sq_le`, and `osInnerProduct_osTimeTranslate_pow_succ_self_sq_le`.",
       "session": 967,
       "heading": "What worked",
       "sorry_refs": [
         "SchwartzTestFunctions.lean",
         "osTimeTranslate B hB hT t ht",
         "ht : 0 \u2264 t",
-        "2 * t = t + t",
-        "t / 2 + t / 2 = t",
         "osTimeTranslate_congr",
         "subst hst; rfl",
         "osTimeTranslate",
@@ -40588,17 +40587,70 @@
       ]
     },
     {
-      "description": "In `SchwartzTestFunctions.lean`, calling `ext x` on an equality in `OSPreHilbert B hB \u2192\u2097[\u211d] OSPreHilbert B hB` triggered `Submodule.Quotient.linearMap_ext`, replacing the quotient vector `x : OSPreHil",
+      "description": "**What didn't (corrected 2026-10-17):** In `SchwartzTestFunctions.lean`, calling `ext x` on an equality in `OSPreHilbert B hB \u2192\u2097[\u211d] OSPreHilbert B hB` triggered `Submodule.linearMap_qext`, replacing the quotient vector `x : OSPreHilbert B hB` with a submodule representative `x : positiveTimeSubmodule n`; switching to `LinearMap.ext fun x => ...` kept the proof at the quotient level.",
       "session": 967,
       "heading": "What worked",
       "sorry_refs": [
         "SchwartzTestFunctions.lean",
         "ext x",
         "OSPreHilbert B hB \u2192\u2097[\u211d] OSPreHilbert B hB",
-        "Submodule.Quotient.linearMap_ext",
+        "Submodule.linearMap_qext",
         "x : OSPreHilbert B hB",
         "x : positiveTimeSubmodule n",
         "LinearMap.ext fun x => ..."
+      ]
+    },
+    {
+      "description": "In `CylindricalExtension.lean`, endowing $E$ with a classical `LinearOrder` (`letI : LinearOrder E := Classical.arbitrary _`) allowed every finite subset $I : \\operatorname{Finset} E$ to carry a canon",
+      "session": 968,
+      "heading": "What worked",
+      "sorry_refs": [
+        "CylindricalExtension.lean",
+        "LinearOrder",
+        "letI : LinearOrder E := Classical.arbitrary _",
+        "I.orderIsoOfFin rfl : Fin |I| \u2243o I",
+        "IsProjectiveMeasureFamily",
+        "projectiveLimitWithWeakestHypotheses"
+      ]
+    },
+    {
+      "description": "In `SU2Sphere.lean`, applying Cramer's rule (`Matrix.adjugate_fin_two`) to $A^* = A^{-1}$ for $A \\in \\operatorname{SU}(2)$ immediately locked the bottom row $(A_{1,0}, A_{1,1}) = (-\\overline{A_{0,1}},",
+      "session": 968,
+      "heading": "What worked",
+      "sorry_refs": [
+        "SU2Sphere.lean",
+        "Matrix.adjugate_fin_two"
+      ]
+    },
+    {
+      "description": "Normalizing `\"heartbeat-NNN\"` $\\to$ `\"NNN\"` in both `scripts/_session_continuity.py` (`subject_key`) and `dashboard/src/html/session-continuity.js` (`scHbId`) resolved all 17 heartbeat followups in `.",
+      "session": 968,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\"heartbeat-NNN\"",
+        "\"NNN\"",
+        "scripts/_session_continuity.py",
+        "subject_key",
+        "dashboard/src/html/session-continuity.js",
+        "scHbId",
+        ".session-continuity.json",
+        "unmatched",
+        "identified"
+      ]
+    },
+    {
+      "description": "Stripping the `heartbeat-` prefix only in `dashboard/src/html/session-continuity.js` was necessary for the client helper `scHeartbeatFollowups` but insufficient for `.session-continuity.json` build-ti",
+      "session": 968,
+      "heading": "What worked",
+      "sorry_refs": [
+        "heartbeat-",
+        "dashboard/src/html/session-continuity.js",
+        "scHeartbeatFollowups",
+        ".session-continuity.json",
+        "scripts/_session_continuity.py",
+        "heartbeats.md",
+        "\"742\"",
+        "subject.id"
       ]
     }
   ],
@@ -45034,12 +45086,42 @@
     {
       "type": "discovery",
       "context": "osTimeTranslate_congr",
-      "description": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean: Confirmed Heartbeat 752 hypothesis and falsifier \u2014 osTimeTranslate depends on the positivity proof ht : 0 \u2264 t, so rewriting 2*t = t + t or t/2 + t/2 = t requires subst-based proof-irrelevance congruence osTimeTranslate_congr before applying os"
+      "description": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean: Tested Heartbeat 752 hypothesis (corrected 2026-10-17: falsifier did not fire) \u2014 osTimeTranslate depends on the positivity proof ht : 0 \u2264 t, so rewriting 2*t = t + t or t/2 + t/2 = t requires subst-based proof-irrelevance congruence osTimeTran"
     },
     {
       "type": "pattern",
       "context": "quotient-linearmap-ext-avoidance",
-      "description": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean: On quotient pre-Hilbert spaces (OSPreHilbert = Submodule.Quotient), calling tactic ext on LinearMap invokes Submodule.Quotient.linearMap_ext and unwraps to the submodule; use LinearMap.ext fun x => ... to remain at the quotient level || Like c"
+      "description": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean: On quotient pre-Hilbert spaces (OSPreHilbert = Submodule.Quotient), calling tactic ext on LinearMap invokes Submodule.linearMap_qext (corrected 2026-10-17) and unwraps to the submodule; use LinearMap.ext fun x => ... to remain at the quotient "
+    },
+    {
+      "type": "strategy",
+      "context": "session_968",
+      "description": "session 968: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session-968-plan",
+      "description": "Inspecting the 3 submitted registry branches (claude-minlos-stage-a-2026-10-16, claude-su2-sphere-2026-10-16, claude-schwartz-integration-audit-2026-10-18) while preserving active claim theophyseval-claude-2026-10-17 and respecting the 2026-10-17 DIRECTIVES.md OS-quotient pause and s967-one-step-sli"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "description": "Merged claude/minlos-stage-a (ea66e7fc2, 443 lines, 15 declarations, 0 sorrys, 11 assert_pure_kernel + 4 assert_no_sorry pins): bridges CylindricalMeasure marginals via Finset.equivFin to Kolmogorov.kolmogorov_extension_real_unique, yielding unique probability measure extension on E -> R with non-Di"
+    },
+    {
+      "type": "pattern",
+      "context": "scripts/strategy-index.py",
+      "description": "Updated scripts/strategy-index.py with JOURNAL_FOLLOWUP_OVERRIDES and ACTIVITY_FOLLOWUP_OVERRIDES so rebuilding .strategy-index.json preserves the s957 What worked (corrected 2026-10-17) entry and applies s967 Followup corrections for HB 752 and Submodule.linearMap_qext automatically || Wiring an er"
+    },
+    {
+      "type": "discovery",
+      "context": "dashboard/src/data/glossary-coverage.json",
+      "description": "Registered 77 newly wired modules from s967-s968 plus the TheoPhysEval Gemini 4 Argon paper and asset bundle in glossary-coverage.json, reducing check-glossary-coverage.py hard findings from 79 to 0 || Like updating a library master catalog after shelving seventy-seven new reference volumes so the a"
+    },
+    {
+      "type": "strategy",
+      "context": "session_968_closeout",
+      "description": "Executing full honesty + dashboard-smoke + citation-lint + nolint-audit verification suite, authoring Session 968 journal + desktop/mobile SVG twins + continuity capsule + Heartbeat 756, and closing the 3 integrated registry claims before session-loop.sh resume"
     }
   ],
   "effectiveness": [
@@ -50651,10 +50733,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5547,
+    "journal_insights": 5551,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 51,
+    "activity_events": 57,
     "effectiveness_scored": 365
   },
   "by_module": {

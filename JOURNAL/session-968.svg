@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780">
+<!-- LAYOUT viewport=desktop canvas=1200x780
+(48,58,920,23,"Session 968 — Minlos Stage A Kolmogorov Extension, SU(2) ≃ₜ S³ & Schwartz Audit Fix-Forward")
+(48,88,820,13,"+31 Sorry-Free Declarations (27 Pure-Kernel) | 6/6 Audit Items Resolved | 9,156-Job Build Clean")
+(56,162,480,16,"1. Minlos Stage A: CylindricalExtension.lean (+15 decls, 11 pure)")
+(56,194,460,12,"Arbitrary R-module E -> classical LinearOrder -> Finset.orderIsoOfFin")
+(56,222,490,12,"marginal_comp : mu.marginal m (f o sigma) = map (v o sigma) (mu.marginal n f)")
+(56,248,470,12,"finsetMarginal_isProjective : IsProjectiveMeasureFamily mu.finsetMarginal")
+(56,274,500,12,"exists_unique_productExtension : exists! nu : Measure (E -> R), IsProjectiveLimit")
+(56,300,450,12,"exists_extendsAlg & gaussianLine_ne_diracZero (gaussianReal 0 1 witness)")
+(648,162,480,16,"2. SU(2) Homeomorphism & Simple Connectivity: SU2Sphere.lean (+16 pure)")
+(648,194,470,12,"Cramer's rule (adjugate_fin_two) + A* A = 1 + det A = 1 locks row 2 to row 1:")
+(648,222,460,12,"entries_of_mem : A 1 1 = conj(A 0 0)  &  A 1 0 = -conj(A 0 1)")
+(648,248,470,12,"homeomorphSphere : SpecialUnitaryGroup 2 ≃ₜ Metric.sphere (0 : R^4) 1")
+(648,274,470,12,"simplyConnected : SimplyConnectedSpace (SpecialUnitaryGroup 2)  (finrank = 4 >= 3)")
+(648,300,460,12,"PathConnectedSpace (SpecialUnitaryGroup 2) via sphere homeomorphism transfer")
+(56,386,760,16,"3. Geometric & Measure-Theoretic Core Diagrams (Projective Marginals & S^3 Coordinates)")
+(92,434,150,12,"Finset I subset J")
+(92,534,170,12,"Finset.restrict₂ pi_{J,I}")
+(332,484,210,12,"productExtension on (E -> R)")
+(660,442,220,12,"SU(2) Matrix [a, b; -conj b, conj a]")
+(935,442,200,12,"S^3 subset EuclideanSpace R 4")
+(660,528,450,12,"|a|^2 + |b|^2 = (Re a)^2 + (Im a)^2 + (Re b)^2 + (Im b)^2 = 1")
+(56,612,720,16,"4. Schwartz Post-Integration Audit: All 6 Fix-Forward Findings Closed")
+(56,644,510,12,"[F1] session-continuity.js + _session_continuity.py: 17/17 HB followups identified")
+(56,670,510,12,"[F2] STATEMENT-REPAIR-PROTOTYPES.md + json: positiveTimeSubmodule & rank <= 1")
+(56,696,510,12,"[F3] strategy-index.py: JOURNAL/ACTIVITY_FOLLOWUP_OVERRIDES restore s957 & strip s967")
+(636,644,510,12,"[F4-F5] Followups appended to s961/s963/s964/s966/s967 + 3 continuity capsules")
+(636,670,510,12,"[F6] Merged CylindricalExtension, SU2Sphere & audit; glossary-coverage 0 hard")
+(636,696,510,12,"Principle: Canonical Finset ordering turns tuple marginals into a projective family on E -> R.")
+-->
+  <rect x="0" y="0" width="1200" height="780" fill="#090d16"/>
+  <rect x="28" y="20" width="1144" height="88" rx="12" fill="#111a2e" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="48" y="58" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="23" font-weight="700">Session 968 — Minlos Stage A Kolmogorov Extension, SU(2) ≃ₜ S³ &amp; Schwartz Audit Fix-Forward</text>
+  <text x="48" y="88" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="13">+31 Sorry-Free Declarations (27 Pure-Kernel) | 6/6 Audit Items Resolved | 9,156-Job Build Clean</text>
+
+  <rect x="28" y="126" width="556" height="204" rx="12" fill="#0f172a" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="56" y="162" fill="#bae6fd" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">1. Minlos Stage A: CylindricalExtension.lean (+15 decls, 11 pure)</text>
+  <text x="56" y="194" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12">Arbitrary R-module E -&gt; classical LinearOrder -&gt; Finset.orderIsoOfFin</text>
+  <text x="56" y="222" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="12">marginal_comp : mu.marginal m (f o sigma) = map (v o sigma) (mu.marginal n f)</text>
+  <text x="56" y="248" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="12">finsetMarginal_isProjective : IsProjectiveMeasureFamily mu.finsetMarginal</text>
+  <text x="56" y="274" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="12">exists_unique_productExtension : exists! nu : Measure (E -&gt; R), IsProjectiveLimit</text>
+  <text x="56" y="300" fill="#86efac" font-family="JetBrains Mono, monospace" font-size="12">exists_extendsAlg &amp; gaussianLine_ne_diracZero (gaussianReal 0 1 witness)</text>
+
+  <rect x="616" y="126" width="556" height="204" rx="12" fill="#0f172a" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="648" y="162" fill="#e9d5ff" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">2. SU(2) Homeomorphism &amp; Simple Connectivity: SU2Sphere.lean (+16 pure)</text>
+  <text x="648" y="194" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12">Cramer's rule (adjugate_fin_two) + A* A = 1 + det A = 1 locks row 2 to row 1:</text>
+  <text x="648" y="222" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="12">entries_of_mem : A 1 1 = conj(A 0 0)  &amp;  A 1 0 = -conj(A 0 1)</text>
+  <text x="648" y="248" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="12">homeomorphSphere : SpecialUnitaryGroup 2 ≃ₜ Metric.sphere (0 : R^4) 1</text>
+  <text x="648" y="274" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="12">simplyConnected : SimplyConnectedSpace (SpecialUnitaryGroup 2)  (finrank = 4 &gt;= 3)</text>
+  <text x="648" y="300" fill="#86efac" font-family="JetBrains Mono, monospace" font-size="12">PathConnectedSpace (SpecialUnitaryGroup 2) via sphere homeomorphism transfer</text>
+
+  <rect x="28" y="350" width="1144" height="214" rx="12" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+  <text x="56" y="386" fill="#f1f5f9" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">3. Geometric &amp; Measure-Theoretic Core Diagrams (Projective Marginals &amp; S^3 Coordinates)</text>
+  <circle cx="72" cy="430" r="10" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5"/>
+  <circle cx="72" cy="530" r="10" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5"/>
+  <circle cx="312" cy="480" r="12" fill="#16a34a" stroke="#bbf7d0" stroke-width="1.5"/>
+  <line x1="82" y1="434" x2="300" y2="476" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="82" y1="526" x2="300" y2="484" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="72" y1="520" x2="72" y2="440" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="92" y="434" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="12">Finset I subset J</text>
+  <text x="92" y="534" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="12">Finset.restrict₂ pi_{J,I}</text>
+  <text x="332" y="484" fill="#86efac" font-family="JetBrains Mono, monospace" font-size="12">productExtension on (E -&gt; R)</text>
+
+  <ellipse cx="905" cy="466" rx="28" ry="28" fill="#3b0764" stroke="#d8b4fe" stroke-width="1.5"/>
+  <ellipse cx="905" cy="466" rx="28" ry="10" fill="none" stroke="#c084fc" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="660" y="442" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="12">SU(2) Matrix [a, b; -conj b, conj a]</text>
+  <text x="935" y="442" fill="#f3e8ff" font-family="JetBrains Mono, monospace" font-size="12">S^3 subset EuclideanSpace R 4</text>
+  <text x="660" y="528" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="12">|a|^2 + |b|^2 = (Re a)^2 + (Im a)^2 + (Re b)^2 + (Im b)^2 = 1</text>
+
+  <rect x="28" y="580" width="1144" height="176" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+  <text x="56" y="612" fill="#a7f3d0" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">4. Schwartz Post-Integration Audit: All 6 Fix-Forward Findings Closed</text>
+  <text x="56" y="644" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="12">[F1] session-continuity.js + _session_continuity.py: 17/17 HB followups identified</text>
+  <text x="56" y="670" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12">[F2] STATEMENT-REPAIR-PROTOTYPES.md + json: positiveTimeSubmodule &amp; rank &lt;= 1</text>
+  <text x="56" y="696" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="12">[F3] strategy-index.py: JOURNAL/ACTIVITY_FOLLOWUP_OVERRIDES restore s957 &amp; strip s967</text>
+  <text x="636" y="644" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="12">[F4-F5] Followups appended to s961/s963/s964/s966/s967 + 3 continuity capsules</text>
+  <text x="636" y="670" fill="#86efac" font-family="JetBrains Mono, monospace" font-size="12">[F6] Merged CylindricalExtension, SU2Sphere &amp; audit; glossary-coverage 0 hard</text>
+  <text x="636" y="696" fill="#fde047" font-family="Inter, system-ui, sans-serif" font-size="12">Principle: Canonical Finset ordering turns tuple marginals into a projective family on E -&gt; R.</text>
+</svg>

@@ -138,6 +138,7 @@ import PhysProof.Foundations.Pregeometry.Triangle
 
 -- Algebra: Lie Groups & Representation Theory
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
+import PhysProof.Algebra.LieGroup.SU2Sphere
 import PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup
 import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Algebra.LieGroup.SOConnectivity
@@ -243,6 +244,7 @@ import PhysProof.Analysis.PerronFrobenius
 import PhysProof.Analysis.Measure.SignedRiesz
 import PhysProof.Analysis.Measure.Cylindrical
 import PhysProof.Analysis.Measure.Kolmogorov
+import PhysProof.Analysis.Measure.CylindricalExtension
 
 -- Analysis: Hermitian operators in-house build queue (charter Layer 1)
 import PhysProof.Analysis.Hermitian.CourantFischerMinMax
