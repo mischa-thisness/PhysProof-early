@@ -1,0 +1,85 @@
+{
+  "generated": "2026-10-18T23:50:44.178403+00:00",
+  "findings": [
+    {
+      "name": "dynkinType_rank_dim_classifies",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 710,
+      "unused": [
+        "hr",
+        "hd"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   cases \u03c3 <;> cases \u03c4 <;>     simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision] <;>     first       | rfl       | omega       | nlinarith  "
+    },
+    {
+      "name": "det_surjective_onto_U1",
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1403,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro z hz   have hz_conj : z * starRingEnd \u2102 z = 1 := by     have h := RCLike.mul_conj (K := \u2102) z     simp only [hz, one_pow, RCLike.ofReal_one] at h; exa"
+    },
+    {
+      "name": "dynkinType_dimCollision_sound",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 730,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   cases \u03c3 <;> cases \u03c4 <;>     simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]"
+    },
+    {
+      "name": "killingForm_negative_definite",
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1334,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro X hX   unfold killingForm            have hskew : X.val.conjTranspose = -X.val := X.prop.1            have hX_eq : X.val = -X.val.conjTranspose := by"
+    },
+    {
+      "name": "simplyConnected",
+      "file": "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
+      "line": 56,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   cases n with   | zero => omega   | succ n => exact simplyConnected_succ n  example : SimplyConnectedSpace (SU 2) := simplyConnected 2 (by omega) example : "
+    },
+    {
+      "name": "surj_of_trace_pos",
+      "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+      "line": 1265,
+      "unused": [
+        "htr"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set tr := R.val 0 0 + R.val 1 1 + R.val 2 2      set a := Real.sqrt ((1 + tr) / 4) with ha_def   have ha_pos : 0 < a := Real.sqrt_pos_of_pos (by linarith) "
+    }
+  ],
+  "stats": {
+    "total_findings": 6,
+    "findings_with_3plus": 0,
+    "high_confidence": 0,
+    "low_confidence": 6,
+    "high_confidence_3plus": 0
+  }
+}
