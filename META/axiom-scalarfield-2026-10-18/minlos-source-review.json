@@ -1,0 +1,84 @@
+{
+  "author": "Codex ScalarField axiom worker",
+  "recorded_at": "2026-10-18T23:01:52.384348+00:00",
+  "investigation_id": "axiom-scalarfield-2026-10-18",
+  "review_grade": "Read-only source boundary review; compiler validation owned by Minlos workers and assembly coordinator. Not an exhaustive line-by-line audit of the entire port.",
+  "source_snapshots": [
+    {
+      "worktree": "/home/mischa/.codex/worktrees/axiom-minlos-assembly/PhysProof",
+      "path": "PhysProof/Analysis/Measure/CylindricalBasic.lean",
+      "sha256": "7673968ce4e427ffb50857e7f6446a69edad07d0ce240522f3ab3889a52ef59d"
+    },
+    {
+      "worktree": "/home/mischa/.codex/worktrees/axiom-minlos-assembly/PhysProof",
+      "path": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "sha256": "281d350f0aba29971c91f0169a4d449f49fa5abd18e92a993c7d92762e4a6ea2"
+    },
+    {
+      "worktree": "/home/mischa/.codex/worktrees/axiom-minlos-assembly/PhysProof",
+      "path": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "sha256": "bfb8174bccc2f2d3fd6d5e2f03784b0e0fed7df8d2c25bba1a6383884c237036"
+    },
+    {
+      "worktree": "/home/mischa/.codex/worktrees/axiom-minlos-assembly/PhysProof",
+      "path": "PhysProof/Analysis/Measure/Minlos.lean",
+      "sha256": "f3027e048a2d3b380bbc9be6bb2e838cd7591a5b3688d75a4a064b311b51bc5d"
+    },
+    {
+      "worktree": "/home/mischa/.codex/worktrees/axiom-minlos-assembly/PhysProof",
+      "path": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "sha256": "4939e28f1752254ae34116a5f26717d7782aafac631a28d4b14cc1dd2f4e8938"
+    },
+    {
+      "worktree": "/home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof",
+      "path": "PhysProof/Analysis/Measure/MinlosSupport.lean",
+      "sha256": "c77266e25e49e03bfdb3f6f42ea0e4126f453afa454aefe7ded78426c2eafed6"
+    },
+    {
+      "worktree": "/home/mischa/.codex/worktrees/axiom-minlos-concentration/PhysProof",
+      "path": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "sha256": "57d67fd29a2dc060bd63b904fac31504722a34ab6cf8ecb5025dcce826f8b090"
+    }
+  ],
+  "original_minlos_axiom_statement_preserved": true,
+  "findings": [
+    {
+      "severity": "pass",
+      "finding": "CylindricalBasic split avoids importing the old Minlos axiom into the proof. Extension imports Basic and Kolmogorov; Support imports Basic; Concentration imports Support; Projection imports Concentration; Minlos imports Extension and Projection; final facade imports Minlos."
+    },
+    {
+      "severity": "pass",
+      "finding": "The main existence result starts from the given finite-dimensional marginals via exists_extendsAlg. It does not assume a measure on the continuous dual or finite-dimensional Bochner existence."
+    },
+    {
+      "severity": "pass",
+      "finding": "Nuclear concentration consumes continuous joint characteristic function, normalized probability, and the original countable Hilbertian seminorm family with successive Hilbert-Schmidt inclusions. The finite Gram-Schmidt decomposition, uniform Gaussian tail bound and kernel correction lead to a bound uniform in finite dimension before continuity from below."
+    },
+    {
+      "severity": "pass",
+      "finding": "Good paths are defined using a countable rational span, so the full-measure linearity and boundedness events use countable intersections. The projection extends on good paths and chooses zero on their null complement, and its evaluation maps are measurable pointwise limits."
+    },
+    {
+      "severity": "pass",
+      "finding": "projection_ae_eq fixes one f before proving equality almost everywhere, using continuity of the projected functional, dominated convergence of unit-modulus exponentials, continuity of the characteristic functional and uniqueness of characteristic functions. The assembly combines only the finitely many coordinates of each marginal; it never intersects over all E."
+    },
+    {
+      "severity": "pass",
+      "finding": "Nonempty E in internal port lemmas is inferred from the additive zero already assumed in the original public type. No additional public assumption is introduced."
+    },
+    {
+      "severity": "pass",
+      "finding": "The support worker supplies isHilbertNuclear_real, giving a concrete nonzero carrier that inhabits the nuclear typeclass, and finite Gaussian/polarization controls."
+    },
+    {
+      "severity": "documentation",
+      "finding": "CylindricalExtension stage-local historical prose still says minlos_extension_axiom is untouched and charFn is not claimed. Assembly coordinator informed; edit planned after queued baseline compile."
+    }
+  ],
+  "limitations": [
+    "Source snapshots are dirty worker files and may change; rebind review to final commits before integration.",
+    "assert_pure_kernel declarations are present but this review did not execute or certify their compilation.",
+    "The resulting measure uses the defined cylinder sigma-algebra on WeakDual; no new theorem identifying it with the full weak-star Borel sigma-algebra is claimed.",
+    "This mathematical Minlos extension does not prove Schwartz nuclearity, constructive QFT correlation properties, or a Yang-Mills gap."
+  ]
+}
