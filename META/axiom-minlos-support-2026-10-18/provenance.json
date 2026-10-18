@@ -1,0 +1,30 @@
+{
+  "upstream_repository": "https://github.com/mrdouglasny/bochner",
+  "upstream_revision": "58405ecd328cf8383a1c0b53d37605fe61a0b3f6",
+  "license": "Apache-2.0",
+  "files_sha256": {
+    "LICENSE": "8ebdd6164d5245aba45342f898b1a9f1c1509246a22fdf3002a66bbbe5d70089",
+    "SazonovTightness.lean.txt": "167dbb79bbfb7cbdaee93e8e75388b2178904c08ec54c74d91d844e8100238f7",
+    "PietschBridge.lean.txt": "e468be635c8ba3c3051c26054c8c69e1b320585b601588772c91718980de014d",
+    "Sazonov.lean.txt": "dbf91ebd6493d86456db43676b4f47c9a5a9066215cdb5c16f74a39316b7b3cf"
+  },
+  "ported_sections": [
+    "Bochner/Sazonov.lean quadForm",
+    "Minlos/SazonovTightness.lean GaussianAveraging before gaussian_averaging_bound",
+    "Minlos/PietschBridge.lean polarization identities through sq_sum_orthonormal"
+  ],
+  "changes": [
+    "Namespace Gaussian helpers under PhysProof",
+    "Reuse existing root Seminorm definitions",
+    "Remove unused topology binder from polarization section",
+    "Add concrete checks and strict pure-kernel assertions",
+    "Use explicit Mathlib imports rather than the Mathlib umbrella",
+    "Point Apache attribution at the bundled upstream license",
+    "Add concrete IsHilbertNuclear real-line control",
+    "Use pinned integral_finset_sum API name",
+    "Remove Pi.mul_apply rewrites no longer applicable after reduction"
+  ],
+  "recorded_at": "2026-10-18T22:53:02.386560+00:00",
+  "dependency_commit": "eb766033457c5648df1e812f4d7879d916f0c0d4",
+  "dependency_reason": "Reviewed exact extraction of cylindrical definitions prevents a Minlos import cycle."
+}
