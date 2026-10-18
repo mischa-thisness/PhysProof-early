@@ -334,9 +334,14 @@ if (!fs.existsSync(distFile)) {
       "new vm.Script(CLIENT_APP_JS, { filename: 'client-app.js' });",
       "console.log(CLIENT_APP_JS.length);",
     ].join('\n');
-    const res = spawnSync(process.execPath,
+    let res = spawnSync(process.execPath,
       ['--input-type=module', '--no-warnings', '-e', probe],
-      { encoding: 'utf8' });
+      { encoding: 'utf8', timeout: 15000 });
+    if (res.error && res.error.code === 'ETIMEDOUT') {
+      res = spawnSync(process.execPath,
+        ['--input-type=module', '--no-warnings', '-e', probe],
+        { encoding: 'utf8', timeout: 15000 });
+    }
     if (res.status === 0) {
       const n = parseInt((res.stdout || '').trim(), 10);
       console.log(`  Build output: V8 syntax OK (${n.toLocaleString()} chars of client JS)`);
@@ -365,9 +370,9 @@ if (errors === 0) {
   } else {
     console.log('  ✅ All pre-deploy validation checks passed');
   }
-  process.exit(0);
+  process.exitCode = 0;
 } else {
   console.error('\n❌ ' + errors + ' validation error(s) — deploy blocked.');
   console.error('Fix the issues above, rebuild, then re-run: make deploy');
-  process.exit(1);
+  process.exitCode = 1;
 }

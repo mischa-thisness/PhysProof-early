@@ -1,0 +1,699 @@
+{
+ "all-electron-to-crystal": {
+  "canary_prepended": [
+   "problem1/code/ae_atom.py",
+   "problem1/code/run_problem1.py",
+   "problem1/handoff/README.md",
+   "problem1/results/problem1_log.txt",
+   "problem1/solution.tex",
+   "problem2/code/run_problem2.py",
+   "problem2/code/tm_pseudo.py",
+   "problem2/handoff/README.md",
+   "problem2/results/problem2_log.txt",
+   "problem2/solution.tex",
+   "problem3/code/kb_ghost.py",
+   "problem3/code/run_problem3.py",
+   "problem3/handoff/README.md",
+   "problem3/results/problem3_log.txt",
+   "problem3/solution.tex",
+   "problem4/code/make_figures.py",
+   "problem4/code/pwdft.py",
+   "problem4/code/run_checks.sh",
+   "problem4/code/run_problem4.py",
+   "problem4/code/validate_atom.py",
+   "problem4/code/validate_fixed_potential.py",
+   "problem4/figures/band_min_max_table.txt",
+   "problem4/figures/convergence_table.txt",
+   "problem4/results/conv_ec30_k4_log.txt",
+   "problem4/results/conv_ec40_k10_log.txt",
+   "problem4/results/conv_ec40_k12_log.txt",
+   "problem4/results/conv_ec40_k4_fftdense_log.txt",
+   "problem4/results/conv_ec40_k4_log.txt",
+   "problem4/results/conv_ec40_k6_log.txt",
+   "problem4/results/conv_ec50_k4_log.txt",
+   "problem4/results/conv_ec60_k4_log.txt",
+   "problem4/results/production_log.txt",
+   "problem4/solution.tex",
+   "run-notes.md"
+  ],
+  "files": {
+   "problem1/code/ae_atom.py": "7c5edfe957f13c4f9c228fbcb6b8c87d22bbc495e51232b67c265dfded1c91d7",
+   "problem1/code/run_problem1.py": "d70dce7eba7050548f489d8975bf7252d2995ef6d7d5817ed5ed6f04a9bf7ccb",
+   "problem1/final_answer.txt": "f0648408a7d077de9e67a4cd234e75a2b82e8cf0025766290978f197a5d6d2e2",
+   "problem1/handoff/B_ae_eigen.dat": "a20ba0edbb43e2510caec2fa49d3a97dd7efd54caa706e6d4bbd1830d42ad4f5",
+   "problem1/handoff/Mg_ae_eigen.dat": "ed66debac8dc7b4673c6bb29e62f33168989c76d9d227d925ec1293e61756eef",
+   "problem1/handoff/README.md": "a5434b4e47e413d4970614c32fe117b500992f0ebf5d33296f4c4cceb86fce42",
+   "problem1/results/convergence.json": "ecacd4a8e22118ccd75430e9ec88b951318a7527b871c5b1d028e4deb1ee620e",
+   "problem1/results/graded_production.json": "cc1345c86e7aae3d3adda3b123b4257c9b1d1aa7e85d60fdaad452f535610c17",
+   "problem1/results/grid_study.json": "1900487e12e2445a74ab0397c3b32658f29f3c302883f3ed0251ed62681852ca",
+   "problem1/results/hydrogenic.json": "767c5c260c98a949e56f20f28364c1e900900ae546518da1c43fd3530c632d7a",
+   "problem1/results/nist_comparison.json": "a0efd1cd07f5ec8f17fcd92d0e6bff8b6cfe5e9b07d4790371da93e2ea7ade7f",
+   "problem1/results/problem1_log.txt": "2d8757779a6a2e6030f03ccffdeaa5a22b265e9f2b4398aa2f8f54d2b8c72464",
+   "problem1/solution.tex": "2f1898c445004d793251c9660484dc0957ff5536635da7a24d18573b7cd81078",
+   "problem2/code/run_problem2.py": "7c1c8d705bcd710c93b8021da078fa7dfae9990f092eef57bfecd7a8b1d786c5",
+   "problem2/code/tm_pseudo.py": "e554c035077f75f68acf078fe76b8b4a90080f4e8d4d4ca69049199796811b12",
+   "problem2/figures/pseudopotentials.png": "a4fe7469d1ee50d1d95f8b71baccde906aa1ca0fdaadd397752c94a9ec45cfcf",
+   "problem2/figures/wavefunctions_AE_vs_PS.png": "078b4c0b3945d5839753b7c4ef1ef5d45d098051f551613fe38576a4d15a9302",
+   "problem2/final_answer.txt": "51bbef97e6fdefbbd7ef5d4cd54e4f21554722c0b257a28da09f0d05879e3914",
+   "problem2/handoff/B_pseudo_meta.json": "6752877f66187e86a939748705b6f207f3c4defbe7560af303bac4229c89b9f7",
+   "problem2/handoff/Mg_pseudo_meta.json": "7f942b2640375ee959239c44ef3ba74816b0f7b4344a82d5a8c28d7cbd051b85",
+   "problem2/handoff/README.md": "7028b56fa750e983c6a9cb62445e5d3f64bd0113e41efc343ed6698a774b72fb",
+   "problem2/results/checks.json": "67dd53ebbe0856425be09630128d8dfb50a50123f1bed360d918daa34d393f19",
+   "problem2/results/graded.json": "f5ba90604f791d47d9da12305447fc6992f1a24357597a6c3a229fdacc81296c",
+   "problem2/results/problem2_log.txt": "a36d8b28cbdfe3678610cd40d47fc66f0870732607deed7767a342f95f940791",
+   "problem2/solution.tex": "f71cc0296d3370b766fb2f66f23c3a9cf51875b498776a7c330c7a7c9b0d9775",
+   "problem3/code/kb_ghost.py": "58c197ac6a5161fc306a4aaf87fb2336ade37ef6fde70a32919ff5c74e85b6c9",
+   "problem3/code/run_problem3.py": "357eeef60700186e6a7b7640e8a9206ed098aa8f3ada991c36a0acebde91638e",
+   "problem3/figures/logder_s_channel.png": "7fc72f4b1cfdbeebbdf367f73c35c6cceefe3590932ca2300a522f0a7da782d5",
+   "problem3/final_answer.txt": "5cda15efa7c2d74931673d20dbd63be7c177d9db5ba9a7c6b7ad159a6f4c2cda",
+   "problem3/handoff/B_kb_meta.json": "a13e479d92fba5effbc02df1d356157ecdc8968d2328a739d4c0ccb13e4ac24a",
+   "problem3/handoff/Mg_kb_meta.json": "c76e51121e10b11084ad9b7587c3b69e09e0dd3f64e0c13cdddb7dd107167a32",
+   "problem3/handoff/README.md": "51beb12ed3ece9e7cab270e05130adeb57fe37c68e37be2375a08e9a7efcea29",
+   "problem3/results/problem3_log.txt": "06c8793e642b1a0d90a419b6643df7f54cf7a9d46fa4fb705d0c814d2b42c916",
+   "problem3/results/summary.json": "43a7fcc840e19eeaf14a2996c2c5a6671980930a69755cf95cceb5f06d7d2e8f",
+   "problem3/solution.tex": "cf49cf42fe36173437f4faeefae5021e377160852e5e3503228baf34f689d329",
+   "problem4/code/make_figures.py": "3e72c35708479ef1df1cabff14f389348dfc4718c0ff705124b8a4b0c8f84e90",
+   "problem4/code/pwdft.py": "003ffd1663124f79b6fadea71386d02878b16e06f8099a27c35f41a9556b6c6a",
+   "problem4/code/run_checks.sh": "b3d2f065e6233b52cf5c2043dd92bdf19c8f05b93c59c2c1f434f54c5db32b4f",
+   "problem4/code/run_problem4.py": "41b0da834a34faf3294210dbeb311f93512679d70b3c6d980f8d738c33132238",
+   "problem4/code/validate_atom.py": "3785b95c873b042a326842d5344b555f8e5f677df11a33ab5a46a583bd3c3b72",
+   "problem4/code/validate_fixed_potential.py": "18f158405b3ff1696b62e4cb35fcac364659df6b5f176b01ded68637448066b3",
+   "problem4/figures/band_min_max_table.txt": "5d272a7f415f15e8dc192c0a483216d3a1d24703f57e69099f667a6d0e2048d8",
+   "problem4/figures/convergence_table.txt": "746a132da9bb6791cf42996f706968e0590078e0ff8ffd924b65d46e4f08b6dd",
+   "problem4/figures/production_eigenvalues_fullmesh.dat": "643d810da3425d7435b096ebe48dcc0db7a2f741f342dda5bc75b54369883019",
+   "problem4/figures/scf_and_band_ranges.png": "e6553ce606a5871eea5e021865fe947b11c3703f9935b35cbdc3de394870ef7f",
+   "problem4/final_answer.txt": "6c5964b434d08745ff75ee84886526cf00678c9297d627223bf7a4dd6127c609",
+   "problem4/results/conv_ec30_k4.json": "3c7e429291e2e0a802322dd611ad93d134177981cbde853f6bb0c9173ff84df3",
+   "problem4/results/conv_ec30_k4_eigenvalues_fullmesh.dat": "e39ede8ca7ff3995c923f5744c029537a7072ad404d503dc8b87da20551a63e3",
+   "problem4/results/conv_ec30_k4_log.txt": "306fcf406a756629a50b83818ea4e98917e9e6a73f826098f290f0c68d67878a",
+   "problem4/results/conv_ec30_k4_rho_checkpoint.npy": "643d6e74bab4fd6ef6aa2d78b2de2d4eee84c71468ba6228e63c944b88b9eb8e",
+   "problem4/results/conv_ec40_k10.json": "68176111c79da53d6b08aa34d5b9ac5ec8571118e340e35a03b1144ceabb1b91",
+   "problem4/results/conv_ec40_k10_eigenvalues_fullmesh.dat": "f046098714405727c0fb3277949d8ebfef15081cb2bf590e21764e3fd568c6bf",
+   "problem4/results/conv_ec40_k10_log.txt": "b628175bd6bde10ab9f671d793e10d80630dffb5d4452c396627b0b7672cc2b8",
+   "problem4/results/conv_ec40_k10_rho_checkpoint.npy": "d323962f93897b5017d32e2775f7d21e44772c906a8fcbb5fada49aaaa020b7a",
+   "problem4/results/conv_ec40_k12.json": "1905224ae9334dd1ea45a15ac27c3eba01716f2cba8b03d67a7e1012ede9367b",
+   "problem4/results/conv_ec40_k12_eigenvalues_fullmesh.dat": "19bccab4a57f0ea09d8bc80ad0d2dfa0a218ea7fc802f0b006b22f01a33ce3e4",
+   "problem4/results/conv_ec40_k12_log.txt": "e869069c3442dbaf7557642ebd0a48fc11e1a8fed0a6fa319c5cf3bb02b2847c",
+   "problem4/results/conv_ec40_k12_rho_checkpoint.npy": "0ba8bacb14a398e113cafa9d9a3b457998d036389690f24da3f4a939c8fdc6ba",
+   "problem4/results/conv_ec40_k4.json": "4d848724b47eff237e90006c77d77a4e7f2d51f83c45f610a622eb90f395a529",
+   "problem4/results/conv_ec40_k4_eigenvalues_fullmesh.dat": "297b70ad046bda6c5d09b16da58ddbc7e25de06f8aa070e24dcee35ba6e96765",
+   "problem4/results/conv_ec40_k4_fftdense.json": "65a49d18332b0a4b9621d49caf578cc9bf7f98bd79365951a049cfd8e89353de",
+   "problem4/results/conv_ec40_k4_fftdense_eigenvalues_fullmesh.dat": "0221af8c199a9e867afccd4f6c3865b2fb6dd6e565da67df28f8706ad1efd552",
+   "problem4/results/conv_ec40_k4_fftdense_log.txt": "df1766757419c86eb9681d49c2a56daef18bd0a6edbbc928fa6620638aa8949e",
+   "problem4/results/conv_ec40_k4_log.txt": "2c87d391cd0c29a362f4284233a1475072fb8c8bd1374a13139fe0a87c1747ba",
+   "problem4/results/conv_ec40_k4_rho_checkpoint.npy": "7baffceced94d3a4a6cbe0314066784dd38ac4feadd514c68e41e87aad765558",
+   "problem4/results/conv_ec40_k6.json": "10a410969776ad41c5aa22c6ae4e0e30bd05464ebe6bd874c9ce23fe4e4abd14",
+   "problem4/results/conv_ec40_k6_eigenvalues_fullmesh.dat": "718ccd3bb0a99fe2dc429cacf1acaf3228ff1ae6d25c003f47f201c3356a99c1",
+   "problem4/results/conv_ec40_k6_log.txt": "e5fea14952502f0e8933d0de46951c00c84040df879becd4b2e1a0e69a0780ae",
+   "problem4/results/conv_ec40_k6_rho_checkpoint.npy": "11b759067516f640f145c1ba87646b53e3ae95017e9589a80745affeaa83b3ab",
+   "problem4/results/conv_ec50_k4.json": "374da93893fd221eccb7e1ffa70c13438c0c979769fa65f52d78b0922fc37543",
+   "problem4/results/conv_ec50_k4_eigenvalues_fullmesh.dat": "99999cafd509e36de9f08ac292fe54af416e080f0b49527f96e7060e14c7583f",
+   "problem4/results/conv_ec50_k4_log.txt": "b0d6f7bb1431be77180fa06145ab6dd541a1f9f0a834003f427658aecde00007",
+   "problem4/results/conv_ec60_k4.json": "e66e321d3f6686ac56be83a1c9f1d766fbd481b2aaeed5fecf82b671842477e9",
+   "problem4/results/conv_ec60_k4_eigenvalues_fullmesh.dat": "eb5fb2efe77381cada9dce934075256352174c0d2d890507b58084d792f8c49f",
+   "problem4/results/conv_ec60_k4_log.txt": "5454591277ff5a28a643a2b2f5058bbda324492f8a064bc199f6aaf271857675",
+   "problem4/results/production.json": "484bf0d2ecf765bbad9f9538117a4992f5d9ba18768d3ad4fd1ec4715cd056da",
+   "problem4/results/production_log.txt": "271762600d1a4bd14696448a810199cb0f0e8d4c00c056328a42e0062390b106",
+   "problem4/results/production_rho_checkpoint.npy": "64d6827573ab9f365995faaeed53191aa013ca0f5b11624b0759a75c449a236b",
+   "problem4/results/validate_atom_Mg_L16_ec40.json": "1f48fe460e301703eed5c22b1ae8688f8020d58d4a85410f1233e2d5b938daf1",
+   "problem4/results/validate_atom_Mg_L28_ec15_s0.002.json": "7f4a6f6561113d0798d65a6fb49cfc76e0716fcfc079a3733d539fc2291d5e53",
+   "problem4/results/validate_fixedV_B_L28_ec30.json": "b2f6369d027b831f9c88001f6535de2f1909fd52b6820676bb0a787c064c368d",
+   "problem4/results/validate_fixedV_Mg_L16_ec12.json": "322864bb8b2a88c8f9b76b757fdd470c84e0469c375f691be13951f9bc2bd43a",
+   "problem4/results/validate_fixedV_Mg_L16_ec20.json": "b9875d855ed5f70492e3389c2c02592352afc481e0c301b7d0ceb8771427f056",
+   "problem4/results/validate_fixedV_Mg_L22_ec12.json": "6d8667f885a72443589687b06c04d0fb24dffc8dd1bc0a4836ec1b0099970936",
+   "problem4/results/validate_fixedV_Mg_L28_ec12.json": "4873bdf7a40c57ba060f8e514ef87fa2a0103cba4ecee164e89fd071fcc878c7",
+   "problem4/solution.tex": "9a130c08ec0a99ff7dac752d5cd4b244ee4546f4f12a828846f5d4535289f497",
+   "run-notes.md": "c3e6d8126eca776ee26d4a1568fc30bdc0a540ceb5f1886a9963792b17c2b7c2"
+  },
+  "skipped_large": {
+   "problem1/handoff/B_ae_radial.dat": 5100831,
+   "problem1/handoff/Mg_ae_radial.dat": 5604593,
+   "problem2/handoff/B_pseudo_radial.dat": 6125622,
+   "problem2/handoff/Mg_pseudo_radial.dat": 6116973,
+   "problem3/handoff/B_kb_radial.dat": 4057854,
+   "problem3/handoff/Mg_kb_radial.dat": 4056746,
+   "problem4/results/conv_ec40_k4_fftdense_rho_checkpoint.npy": 1769600,
+   "problem4/results/conv_ec50_k4_rho_checkpoint.npy": 1382528,
+   "problem4/results/conv_ec60_k4_rho_checkpoint.npy": 1693568
+  }
+ },
+ "autonomous-de": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "run-notes.md": "d213c6311a0ec27a82487b95daa22fb05636ba7421b1fc5388fbb617951f6b14",
+   "solution.tex": "383219b30053e2ae9e248b27ebde92b331bf02141e8371c53ac25728e99411f7"
+  },
+  "skipped_large": {}
+ },
+ "axion-dielectric-conversion": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "4d4c8721f2e111a394fdf60e2c47e67d9ca00981f56a89f77d555fa05c2614a9",
+   "run-notes.md": "71b08727fb8cdbc545c9c9fee99c9ce91945b9ced53fa5ef6db9ca488763afcc",
+   "solution.tex": "936e52aa2defb5ad59fca26d93dd3a02fe72e36fcd8102bc0c29affe8585a2e6"
+  },
+  "skipped_large": {}
+ },
+ "bacteriophage-competition": {
+  "canary_prepended": [
+   "code/phage_minimax.py",
+   "code/phage_minimax_output.txt",
+   "code/robustness_checks.py",
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "code/payoff_matrix_0p01.npy": "d70f1e35c58e42564b3898fe655b4a2c1c726403a75213c73d6c259333039332",
+   "code/phage_minimax.py": "23dcfdab3da50f8b774624c2642fe8d6e03d3dcacc05e41d7000b0b1168996cd",
+   "code/phage_minimax_output.txt": "9f3e999f79969494fadf86cbdc098fa8c5a4b1179b39b40dbc2c98f1cb3c303e",
+   "code/robustness_checks.py": "20c56a4487447fefaa067214297899da5841bf8e8e40fb4a4f4734f264043d53",
+   "final_answer.txt": "8042f9ee624c9951ae9acd10aa689bd284ae5299af34c1f2b87cc8d60c433558",
+   "run-notes.md": "05a6e279017a7320f84d7f19b11045e0a934cb276f0f1dfb91583d42b00df144",
+   "solution.tex": "a6191f1968816bcf576625a09ffb04a214e142c75e65fd1a5b2d0d9c039889bd"
+  },
+  "skipped_large": {}
+ },
+ "black-string-page-time": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "338ceae51efbeaf5d6ca58c7944c40aa4088fb13957a369bc989fa40c43fc878",
+   "run-notes.md": "4b85e136cbe5338943cf59785cc8aca2ebc285534b429acdad52a8eeee99f27e",
+   "solution.tex": "ca35d6c1ae592b9bfeebabe3d1c31302eed9300406150bbf6ea4c32f707f6e42"
+  },
+  "skipped_large": {}
+ },
+ "bondi-mass-fluctuations": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "a4929cd8a93f3e7b62f26f597e9748f4b759279f70b39a9f3b477c1e83e60877",
+   "run-notes.md": "956bee44b28ad6308dcc43984efe2beec3606e97d4bb5538bebe11f8d6c04976",
+   "solution.tex": "8245123b9d1acb4cf59a96153bd27d6f15c68e3beef930bcbf336ceabb90d674"
+  },
+  "skipped_large": {}
+ },
+ "boundary-layer-perturbations": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "ed331992d5d0e761dc2cccb341a870c583a822e6dbd4c6b0a2b642598331d6ad",
+   "run-notes.md": "5a1be8c5a54301bad65b5079e48b223fd32a0126ec81a9c56f7a8e5388d0ac73",
+   "solution.tex": "0ff3f972c4a5c366daba395ef36ff30e9bed0ea250a77f4566782fa67f2e29e8"
+  },
+  "skipped_large": {}
+ },
+ "chern-simons-beta-function": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "0d79ff6cf79b12aeaafbc7177456ed5733524019cf3d30f7025c07f2410b4653",
+   "run-notes.md": "2fee6cc492150fd52d4dba6af810a39b5c66e1ef683d39fb7277c94c4dbeadbf",
+   "solution.tex": "92a099986c680029c6fd9b17f0e7f2d1749d74efd7988d3ec837cd20b43ef170"
+  },
+  "skipped_large": {}
+ },
+ "chiral-susceptibilities": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "7d0c6b9dc062ac264fc1bc4ab30114b5e90d0d6e973ae4e1670ece9758831ec4",
+   "run-notes.md": "e8f54d06953b10933cc94f588cf49c32ae7ddb0206617ec31c72b7a3f51bf896",
+   "solution.tex": "37d040678f5ae48d90e630da053ce1d6cbbd85e2bc60b8240c409a20ee218187"
+  },
+  "skipped_large": {}
+ },
+ "cross-feeding": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "e410f48f2211e7427e9292cc3fd7c0e50711aa66ba57a26c3e591ac1c1cd66e8",
+   "run-notes.md": "646fc1ff33a4660039bcd0b0f62cd8341fb022d35d2a478839e4954a3b776f3c",
+   "solution.tex": "4d27d4b66acfeafa498b62679659081d25a206cb550d85a4fd62c96277acbabd"
+  },
+  "skipped_large": {}
+ },
+ "cyclic-shear-steady-state": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "25abdf399c9294d4e775b4d1b390313a42b16a58fb9b17064abb6013d54b284a",
+   "run-notes.md": "d7c6b1202d2f232b0c6dabdb57d2b5637e4f2c1602cdd297b76a1457283ef15d",
+   "solution.tex": "273b786be5d2a7e78e3aa4c42b045d62dbaf79e97a3344c8ed42ff088c1a9c76"
+  },
+  "skipped_large": {}
+ },
+ "dispersion-pi-series": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "95409457f633ac66db6e1f5eb2eab9df1d73d8d0d4bccb1e6d09228efe49d3db",
+   "run-notes.md": "b9d83fbeebe028040072c86445a456cf09caedf0c90a2e2cccb3bd6ff9f678c1",
+   "solution.tex": "70f39f37e11930c75348b06d965a66c19fe2dc7f4d4d78e86e0fc5431adf118b"
+  },
+  "skipped_large": {}
+ },
+ "double-trace-tropical-uv": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "2ee7b4264ab05d9308b1a6e8f1cb7d1acee522f32639370867e8304151b2030b",
+   "run-notes.md": "20a9e8a2ced7342fed673709eda09052b49ed24593fdadeeb542907459387069",
+   "solution.tex": "9e3fa5ac6b5cae065c8c60f8461881a3841e4f9f1e04933513eea1defca3b165"
+  },
+  "skipped_large": {}
+ },
+ "dynamical-soft-vacuum": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "519d23410489c0e2db36fb766838608935a85aa1fc91cf3de18e9710eeaadfef",
+   "run-notes.md": "5af189df46021175c710c3a56270aaf7f07c0da728a2a90b05ba6056e0c1dd39",
+   "solution.tex": "11029fc891388321cf38bad08c01141c52534c79d58afd2bca4d4fb9e381f47e"
+  },
+  "skipped_large": {}
+ },
+ "electrodynamics-modified-propagator": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "e5f25cccd020e31df56fa2021a0d9d254ba7f885b85a89f3ba813136b619d78a",
+   "run-notes.md": "86d5710976f3dd14354378648501ffca974de296d7b95e5d02055e01976b2872",
+   "solution.tex": "bb32378543adda44a3039f62f8a2f2867f3f234169636003d970ae761adaacfe"
+  },
+  "skipped_large": {}
+ },
+ "fermion-parity-pump": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "804e1f7e49adefb9219819b4d829bb1e89e1fe6798862c3ec05c30515cf1d5cf",
+   "run-notes.md": "3aaeb7b89c7b3a60bc56b1454f65453c16d46965df22f5e778474233f28b58b3",
+   "solution.tex": "7bd7eace120fddda473358d95eaa9c909683c1731e7ae60370f1a6ecbac64129"
+  },
+  "skipped_large": {}
+ },
+ "geometric-entropy-flow": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "add54de537fecd1e57bc54c05424272c19d98e19ea46abb195d121a77f7528d8",
+   "run-notes.md": "c4d38dfa9b9112d415b17aaaaebb1c37cfa00e3eb65e90fdf4d04f26849dc853",
+   "solution.tex": "1313a47d1164611a84bd4b1aa9894653b70bf8701a3e86b2fb2235565a19d265"
+  },
+  "skipped_large": {}
+ },
+ "glass-strain-freezing-threshold": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "d2108a69cb4212cb1d522e9c135ac9cbee969c10ec2f242e4b27468117cf7386",
+   "run-notes.md": "1e75c090cab70446b9e260735b52e9b16a028a4dd7692e6a513ed5a391fbf8f3",
+   "solution.tex": "8838154add17a922652a83532861fdd0d3b681132b374cea01a4d5fa73332530"
+  },
+  "skipped_large": {}
+ },
+ "hidden-zero-constraints": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "0e227386a68717bc052dcf7b730c6543971d0128616ba1872ed03e705758ca30",
+   "run-notes.md": "f7dd29a09ac91dd109f1ea081f239e5d0590d3b2ae62c365944b2f1f0ad4f3c3",
+   "solution.tex": "fe2853f05162be91351e038fc3c099e47924706f3ab7706908836922294f7c92"
+  },
+  "skipped_large": {}
+ },
+ "hubbard-imaginary-time": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "3b9715123899e084dd48d7caa6f0650f43a5eeca300c8af4f1f83a2591bb99a9",
+   "run-notes.md": "4ccba32c86945c02fdda9b2035ff52b61948fc2d967a318b4349e8dc50e78feb",
+   "solution.tex": "a2de58b450c755b71c1b8b766e9ea3e4e07ecf767905361449cb896d696bb10e"
+  },
+  "skipped_large": {}
+ },
+ "hyperbolic-compactification": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "a51dc96b1850402477a55db74050e65a92beb7115a9bee7c848591ec4fa16147",
+   "run-notes.md": "a4d7e641e16f69a6f2a0121bcd525f0568add342f4bcd39efdda0bbd65251a5c",
+   "solution.tex": "81c78d751a5b2c4302ad0a2963aa432af27b28d5d917787bfedee622fad55728"
+  },
+  "skipped_large": {}
+ },
+ "iib-euclidean-wormholes": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "14b84da20c8c6ea688de3bbeaf6002305828de01b504291a026c50f5b173ffbe",
+   "run-notes.md": "58f8a05ae4f45b8332e6992874d2e87ce73082520c18c6d7ca8809b9e0eb638e",
+   "solution.tex": "53542ec4efdceb0448e2f00c91c6dc11def15a2b700c861e5d369259e5279557"
+  },
+  "skipped_large": {}
+ },
+ "iib-flux-scale-separation": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "8e8acf1ac34d74f14788975c8c3f80784d4d5c2546186ce30137052cb25e8186",
+   "run-notes.md": "87e5bef7b065cc663f7012da4e175d94e4972d9f4d0bd9eb4a792cc45a560f11",
+   "solution.tex": "abda7a8de17180719fa13dc218a0386ab1383af7b2da4427cf93b23cc0c644a3"
+  },
+  "skipped_large": {}
+ },
+ "inertial-particle-attractors": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "b05e244762b1e472be89a93800cc3ee326743cecb55984bf12813addb8de66d0",
+   "run-notes.md": "028eb65c444d4a97b0a364954f8ff178f2d1963b6e339aef6e82cbf1eb952a7c",
+   "solution.tex": "3bc4393ff08d78280739dba14f41fe320c6795e954beb8e04d759e6df27b84ec"
+  },
+  "skipped_large": {}
+ },
+ "interface-entanglement": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "66db7fd9978ac3705e2580d019a16c895ccac47c1747cd1297ddde302f893e20",
+   "run-notes.md": "639c6e7febb8bdb76e8b75576b6499c97447813b1cf38aadbebfec148ad2673e",
+   "solution.tex": "2df3431701023b03e6f6983c68f4f2d50eb4379ef14401c0ffc8d2a596f20aee"
+  },
+  "skipped_large": {}
+ },
+ "interface-transmission": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "8c51cd4ade561bf61e0ccb0eeebfd33fd567f2ab3df8450612cbb001ae62c794",
+   "run-notes.md": "a7a0b4ff6b5c8e55bf160395557afaea75a037d5100e38c06c061d3113f1500b",
+   "solution.tex": "1877d8f43985e3f880c6136ee5c12a3cb911999d28fa9b82530e2c9f3cece83a"
+  },
+  "skipped_large": {}
+ },
+ "maple-leaf-chern-number": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "602d17367cdff021d303842b2b153fc2c518bfd33332e13ccba75fb5a78d4ee3",
+   "run-notes.md": "b033ade5d1b5f8c477a90652722f7ef8e2f84cba530ea6de9862e9238f84fd1b",
+   "solution.tex": "8d8f90f882e23344f98a34fed82f7b3e982e8ddea4834e098dfa83bfa9ba6ece"
+  },
+  "skipped_large": {}
+ },
+ "maple-leaf-dirac-nodes": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "c6ff0de3ee5c88f8da23d537239daf20e67816eca0ec3e63b32e06bb438f4aee",
+   "run-notes.md": "2ff8489bc208d9feb6fc927426fe11ff729aaf54d16f8d5f8c0e848970426a9f",
+   "solution.tex": "36eaa372a067361585578f1513b5f33848981cdbe25d1cba9087c51a9ff90dae"
+  },
+  "skipped_large": {}
+ },
+ "maple-leaf-exact-diagonalization": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "4503460e376c91bc35ccc7fcfb2a20e6db078466dc2ac1abb343f4a34f9b75b5",
+   "run-notes.md": "dddc31b7ca6c8a3136b591d9e0c629d35076b9561eb8acc0573e668bb81c9459",
+   "solution.tex": "6ac2963b148d57bb3f5aa88ea63709accb105b7f026b01752e969a85e39e906c"
+  },
+  "skipped_large": {}
+ },
+ "microstate-scalar-spectrum": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "927616f6167714928181bbcd56b0a7a4ca56d327cfd60b9459c9625b3d470674",
+   "run-notes.md": "395b6479b3cb4a07f2de0008da9a8a24b7b4e979934b8d3709476d24c1233d53",
+   "solution.tex": "15072322be5832f500806a16756bdf1da078ea567e60248da453dce6160b2793"
+  },
+  "skipped_large": {}
+ },
+ "nested-consecutive-triple-soft": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "797b31c2ced0f1d4739683ed88b64c789457ea0424f87c1b5c5cb197c68669a8",
+   "run-notes.md": "73ca474eb558c95bcc099ab12f6560f7cf99f467e1d2e44c2d48b9a707bb9df3",
+   "solution.tex": "6e1c1ac74b1dd09aff06b5f29be1391f1f4f00c7483c15f085593a95e5965f9c"
+  },
+  "skipped_large": {}
+ },
+ "overlapping-two-loop-subdivergences": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "85f5cbbf71590e8bae825452c74c9d1530367de58d187feb3af8307c85add24a",
+   "run-notes.md": "498bfdd7681866f49c277191dd7249c27c1d7bd9781aa2f795e76bbcfaaed5fa",
+   "solution.tex": "8e62e90930ab06af499a2c98526b56a9737704ff57c1549d31b34664aad36f27"
+  },
+  "skipped_large": {}
+ },
+ "partial-symmetry-breaking": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "b59237dad313f8854483887cbfd2c046cd3626132ceb2901076ce990159d615c",
+   "run-notes.md": "39dfa253eb357705bb657db7704702e995f549d826548e08a840cb4a8c34625d",
+   "solution.tex": "245f9c3676ccbf8cdb4a8560a17a6b29180a20b2352df73e53d7f5ede45af5a0"
+  },
+  "skipped_large": {}
+ },
+ "radiation-damping": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "565f5ebc856a54bf2d75c15d0e560bfafc535869fc0b5dee32724585d1d54a61",
+   "run-notes.md": "7b1325b61eee775e176ca2c0d8257c89340c13ec03f0f2fa1b0b70e9a3e7ed27",
+   "solution.tex": "4ccc5010190f70a7792e39c1939e3075ef8eff607ce7fbc786ad32d3c5666446"
+  },
+  "skipped_large": {}
+ },
+ "radion-effective-action": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "6b3b07e56446d4749f5a78f4217309e5c2abc63b35966f5d8f2dbdb6068bd68c",
+   "run-notes.md": "45120bb3846f214cea3738d5aef21934fa3c6e6d0d96fe6a05a7b36f8f830e53",
+   "solution.tex": "8acdde820d4031c44817a188a7d939a3e63caa785a1a9d8e7dcb76039a94b093"
+  },
+  "skipped_large": {}
+ },
+ "random-excursion-minimum": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "24cd8c3d92b190ea33eb34b2e11c82b640b9256514c0374cc6fa286cb576aa10",
+   "run-notes.md": "55c722b6bbc803da12c737b1579a8ca67fcd054997d9bf5788def6bbc7fbe176",
+   "solution.tex": "b0bc5344fc780560466b368a7f44b8db986ca4d4ea088f2a5fd4d8a799ec1c00"
+  },
+  "skipped_large": {}
+ },
+ "schur-index-mlde": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "c42c1d23baedeb6ec788dccc945a5f347bd4deb3eba4530485b3660750c7f6de",
+   "run-notes.md": "6c921fd883b0e90663c970c7e1065a73c9df5600bb48427607519348c415f622",
+   "solution.tex": "356997daabe788a849bc1792b55d158d32c3ec1e639db3cb51a9d94438408f60"
+  },
+  "skipped_large": {}
+ },
+ "seiberg-duality-12-node": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "e1ba3f47b3a3b43a2f02c8a074576bbdea871a76777c645d61812b67271a44ba",
+   "run-notes.md": "8c7618108dc3a22ebb5ad71d7426e70af0aaef8d16981d6dad5ff08b821b3bba",
+   "solution.tex": "7f2f0b45683418b511efa2946b978418987b3523a8ff0c5e121df049acb2077f"
+  },
+  "skipped_large": {}
+ },
+ "seiberg-duality-13-node": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "f997245c40ec617d4b79ce2f5915a58fbae2130cfa45eac5c521cd9105f3cfbc",
+   "run-notes.md": "a103d772546af86dae45b85b3cff2df208a3cd811268f0ea74dc0ccf8b850e8b",
+   "solution.tex": "7bd51a979e7dfbe8b3b0bb976cfedcadd341dc896b02a6c1c0d7cdfb617ff6ca"
+  },
+  "skipped_large": {}
+ },
+ "seiberg-duality-14-node": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "b557830b7b12701fd165a6a08ddac0165d871b1dd6a0923c86131b34913befde",
+   "run-notes.md": "30efac10367f8a2fca304838e11d9a54ce5b9b6a2ec5eb6ca7c9b00094d52e5a",
+   "solution.tex": "4023eb6344a0b3dd67a0cdfa4cbec7356e345101cbb0ffaad28b29bce717e984"
+  },
+  "skipped_large": {}
+ },
+ "simultaneous-triple-soft-photons": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "2f30b2a16cf5b0468ed074420f3df6112fba0c71d6bd57570e27f38ad62a9333",
+   "run-notes.md": "92c9c693e6ed6206072f3b567e5035b63489045ac1f20a56ba9aa472502cd013",
+   "solution.tex": "a42caaff6ad83ce976b814a2816b19bb928f2a4b3eba65e42681e58c4f470154"
+  },
+  "skipped_large": {}
+ },
+ "sllod-thermostat": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "c30595afe840fd8645aff2f4a7611316300606b5d8daf56539a2f5d6703b24f3",
+   "run-notes.md": "559cc0734af8b7a6b847ff9d72323468c22a3d896c28a52f977268bb441a3466",
+   "solution.tex": "7addc86eb25883801f7f2fe771d1b834c1f8609d6a5ccc7685afb27f8c14abeb"
+  },
+  "skipped_large": {}
+ },
+ "tetraquark-lorentz-structures": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "f7dbab4769334b25f2b4c0606fef276da29bc7477cc15f51f0967a6e477e7c94",
+   "run-notes.md": "56f6af37cf3fda89fe66c038a63ec4b66d767c167ee6a71d617e222bb753d1f9",
+   "solution.tex": "cf598d8f5feae944f3949c890f31c7d8e3c4f8ac66990fc7d8c79a3f17ddbef8"
+  },
+  "skipped_large": {}
+ },
+ "theta-logistics": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "81824dba6d71d2996baef3cc5f77008ebc34656848b502292277b3feffab5d82",
+   "run-notes.md": "e714824cfc86e4ba2a962347337656a54d3ae36284e67026ecb229a445aed9e9",
+   "solution.tex": "d76977a6d82d8e270d61c450aad5a3e87eebdc61adfa8aa260a7168f0de834e0"
+  },
+  "skipped_large": {}
+ },
+ "three-hole-minimax": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "e57c5dc08b530883ee4c9c9656e09cffd8c75857e5b48c3d201d210dafaf2b68",
+   "run-notes.md": "6986cb3f4befa5eea5e8a28173cf844a92929ce24826a7da35d3df0963f01aef",
+   "solution.tex": "9ba3aa8b1aafa7ca5d47e5e8a9b756ef3e769a84e78bb82bb2bb157e112c83ab"
+  },
+  "skipped_large": {}
+ },
+ "three-state-correlations": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "6b8ab91a6d54c2093085e659d1c181e0327e538170d3f97831ba949e7567cb2b",
+   "run-notes.md": "0ea4f54811086b2845c7bca0625480dcead2836e6f789a79d2fcd2f532701917",
+   "solution.tex": "b295deaaeed77f499bca72ad9e7ee723f86f49f1f1624b9b360a0a36477b1967"
+  },
+  "skipped_large": {}
+ },
+ "topological-near-horizons": {
+  "canary_prepended": [
+   "run-notes.md",
+   "solution.tex"
+  ],
+  "files": {
+   "final_answer.txt": "c8ff23bfd2ed9dbfbcba65d789c2f2905d29a6e759819fcc37c5ba50ce9b097d",
+   "run-notes.md": "0e3ddf3f20bf5171252a482d3857cdf5c4e9c45f324d81f4b74726923896d77c",
+   "solution.tex": "8bbfeb2a0b2fdba594da9b5303b9585d9cd3113f6a3e96969ec9e3f48a4eeedd"
+  },
+  "skipped_large": {}
+ }
+}

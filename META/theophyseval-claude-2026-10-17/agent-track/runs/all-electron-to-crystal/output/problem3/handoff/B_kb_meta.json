@@ -1,0 +1,23 @@
+{
+ "element": "B",
+ "Zval": 3.0,
+ "rc": 1.5,
+ "local_channel": "p",
+ "nonlocal_channels": [
+  "s"
+ ],
+ "D_s": 0.27423089324652955,
+ "E_KB": 4.2191497307192485,
+ "eps_ref_s": -0.3447008321093406,
+ "int_chi_phi": 0.27423089324652955,
+ "grid": {
+  "type": "log",
+  "h": 0.001,
+  "imin": -16119,
+  "imax": 4788,
+  "N": 20908,
+  "r_formula": "r_i = exp(i*h)"
+ },
+ "convention": "V_NL(r,r') = sum_m chi(r) chi(r') Y_0m(rhat) Y_0m*(rhat') / (D_s r r'), chi(r) = [V_s(r) - V_p(r)] phi_s(r), phi_s = r R_s with int phi_s^2 dr = 1; E_nl = (1/D_s) |int chi(r) P(r) dr|^2 for a state P = r R in the s channel",
+ "local_potential_tail": "Vloc_unscreened -> -Zval/r for r >~ 2 rc"
+}

@@ -1,0 +1,36 @@
+=====================================================================
+PROBLEM 1 ANSWER SHEET
+=====================================================================
+Fill in the value on every line. Do not add, remove, rename or
+reorder any line. Potentials in hartree, at least six decimals,
+signed. Lengths in bohr. Density in electrons/bohr^3 (n(r), not
+4 pi r^2 n(r)), at least seven significant digits.
+
+--- RESULT 3 : NEUTRAL GROUND STATES --------------------------------
+B    n_nucleus    7.0975323097e+01
+B    vH_r1    +3.7201823013
+B    vxc_r1    -0.4970837094
+B    r_mean_2s    +1.9657201737
+B    r2_mean_2s    +4.6719920473
+B    r_mean_2p    +2.2885617983
+B    r2_mean_2p    +6.7989339854
+Mg   n_nucleus    1.0856930772e+03
+Mg   vH_r1    +10.4799331765
+Mg   vxc_r1    -0.7619188780
+Mg   r_mean_2p    +0.6910754213
+Mg   r2_mean_2p    +0.6148542702
+Mg   r_mean_3s    +3.1360827431
+Mg   r2_mean_3s    +11.5612088065
+=====================================================================
+
+Notes.
+
+n_nucleus
+    Electron density at the nucleus.
+
+vH_r1, vxc_r1
+    Hartree and exchange-correlation potentials at r = 1.0 bohr.
+
+r_mean_nl, r2_mean_nl
+    Expectation values of r and r^2 over orbital nl (normalised).
+

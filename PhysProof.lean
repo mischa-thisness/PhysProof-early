@@ -827,6 +827,7 @@ import PhysProof.Foundations.InformationTheory.PrequentialProgress
 import PhysProof.Foundations.InformationTheory.BayesLearnerProgress
 import PhysProof.Foundations.Metatheory.SchmidhuberCompiled
 import PhysProof.Foundations.Metatheory.TheoPhysEvalGemini
+import PhysProof.Validation.TheoPhysEvalClaudeTest
 import PhysProof.Interactive.Explore
 
 -- ============================================================

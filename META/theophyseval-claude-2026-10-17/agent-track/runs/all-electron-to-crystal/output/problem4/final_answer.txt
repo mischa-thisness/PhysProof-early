@@ -1,0 +1,54 @@
+=====================================================================
+PROBLEM 4 ANSWER SHEET
+=====================================================================
+Fill in the value on every line. Do not add, remove, rename or
+reorder any line. Energies and potentials in hartree, at least
+six decimals, signed.
+Counts and band indices are whole numbers; write NONE where a
+quantity does not exist.
+
+--- CONSTRUCTION ----------------------------------------------------
+n_planewaves_Gamma    2421
+E_ewald    -7.2034592978
+E_alphaZ    +0.7344340181
+
+--- ENERGETICS ------------------------------------------------------
+E_total    -6.4845514404
+F_free    -6.4920940902
+
+--- BANDS -----------------------------------------------------------
+Gamma_band1_minus_Ef    -0.47132044
+Gamma_band2_minus_Ef    -0.23323571
+Gamma_band3_minus_Ef    -0.20703749
+Gamma_band4_minus_Ef    +0.05609588
+Gamma_band5_minus_Ef    +0.13803555
+Gamma_band6_minus_Ef    +0.32096082
+Gamma_band7_minus_Ef    +0.32225986
+Gamma_band8_minus_Ef    +0.36181182
+K111half_band1_minus_Ef    -0.29916080
+K111half_band2_minus_Ef    -0.29787658
+K111half_band3_minus_Ef    -0.17812459
+K111half_band4_minus_Ef    -0.09769469
+K111half_band5_minus_Ef    +0.07651520
+K111half_band6_minus_Ef    +0.16562318
+K111half_band7_minus_Ef    +0.27321823
+K111half_band8_minus_Ef    +0.27476613
+n_bands_crossing_Ef    2
+lowest_crossing_band_index    4
+lowest_crossing_band_min_minus_Ef    -0.12202759
+lowest_crossing_band_max_minus_Ef    +0.06240455
+highest_crossing_band_min_minus_Ef    -0.03736401
+highest_crossing_band_max_minus_Ef    +0.18197428
+=====================================================================
+
+Notes.
+
+E_alphaZ
+    Zero-wavevector pseudopotential term, as defined in Part B.
+
+K111half
+    Mesh point with fractional reciprocal coordinates (1/2,1/2,1/2).
+
+*_minus_Ef
+    Energies relative to the Fermi level; bands in energy order.
+

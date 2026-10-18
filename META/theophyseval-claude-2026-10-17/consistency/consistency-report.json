@@ -1,0 +1,823 @@
+{
+ "checks": [
+  {
+   "check": "TableIV has 50 problems",
+   "ok": true,
+   "detail": 50
+  },
+  {
+   "check": "TableIV column sums equal reported Solved row",
+   "ok": true,
+   "detail": {
+    "Astra-R": [
+     49,
+     49
+    ],
+    "Astra-I": [
+     46,
+     46
+    ],
+    "Opus-R": [
+     46,
+     46
+    ],
+    "Opus-I": [
+     46,
+     46
+    ],
+    "Gemini-R": [
+     34,
+     34
+    ],
+    "Gemini-I": [
+     31,
+     31
+    ],
+    "DeepSeek-R": [
+     27,
+     27
+    ],
+    "DeepSeek-I": [
+     25,
+     25
+    ],
+    "GLM-R": [
+     21,
+     21
+    ],
+    "GLM-I": [
+     26,
+     26
+    ]
+   }
+  },
+  {
+   "check": "pass rate Astra-R",
+   "ok": true,
+   "detail": [
+    49,
+    98.0
+   ]
+  },
+  {
+   "check": "pass rate Astra-I",
+   "ok": true,
+   "detail": [
+    46,
+    92.0
+   ]
+  },
+  {
+   "check": "pass rate Opus-R",
+   "ok": true,
+   "detail": [
+    46,
+    92.0
+   ]
+  },
+  {
+   "check": "pass rate Opus-I",
+   "ok": true,
+   "detail": [
+    46,
+    92.0
+   ]
+  },
+  {
+   "check": "pass rate Gemini-R",
+   "ok": true,
+   "detail": [
+    34,
+    68.0
+   ]
+  },
+  {
+   "check": "pass rate Gemini-I",
+   "ok": true,
+   "detail": [
+    31,
+    62.0
+   ]
+  },
+  {
+   "check": "pass rate DeepSeek-R",
+   "ok": true,
+   "detail": [
+    27,
+    54.0
+   ]
+  },
+  {
+   "check": "pass rate DeepSeek-I",
+   "ok": true,
+   "detail": [
+    25,
+    50.0
+   ]
+  },
+  {
+   "check": "pass rate GLM-R",
+   "ok": true,
+   "detail": [
+    21,
+    42.0
+   ]
+  },
+  {
+   "check": "pass rate GLM-I",
+   "ok": true,
+   "detail": [
+    26,
+    52.0
+   ]
+  },
+  {
+   "check": "Astra-R fails only \u00a71b",
+   "ok": true,
+   "detail": [
+    "1b"
+   ]
+  },
+  {
+   "check": "Astra-I fails three problems beyond \u00a71b",
+   "ok": true,
+   "detail": [
+    "1a",
+    "1b",
+    "1d",
+    "7g"
+   ]
+  },
+  {
+   "check": "\u00a71b solved by no agent on either track",
+   "ok": true,
+   "detail": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "every other column's solved set is a subset of Astra-R's",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Opus-R failures = {1b,1c,7a,9a} (prose names 1c, 9a, 7a)",
+   "ok": true,
+   "detail": [
+    "1b",
+    "1c",
+    "7a",
+    "9a"
+   ]
+  },
+  {
+   "check": "Opus-I failures = {1b,7d,9a} as implied by prose",
+   "ok": false,
+   "detail": [
+    "1b",
+    "5b",
+    "7d",
+    "9a"
+   ]
+  },
+  {
+   "check": "GLM-I minus GLM-R gain is mostly the \u00a76 electronic-structure set",
+   "ok": true,
+   "detail": [
+    "10b",
+    "11c",
+    "11e",
+    "4c",
+    "6a",
+    "6b",
+    "6c",
+    "6d",
+    "7e",
+    "9c",
+    "9e"
+   ]
+  },
+  {
+   "check": "prose: Gemini-R fails \u00a710d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "prose: GLM-R fails \u00a710d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "prose: Gemini-I fails \u00a710d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "prose: GLM-I fails \u00a710d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "prose: DeepSeek-I fails \u00a710d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "prose: GLM-R fails \u00a711f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "prose: GLM-I fails \u00a711f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "prose: DeepSeek-I fails \u00a711f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "prose: Gemini-R fails \u00a711f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "prose: Gemini-I fails \u00a711f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "prose: DeepSeek-R solves \u00a711f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "prose: DeepSeek-I \u00a711e cut off (graded 0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "intro: DeepSeek 54% R / 50% I",
+   "ok": true,
+   "detail": [
+    27,
+    25
+   ]
+  },
+  {
+   "check": "Table V (Astra) token columns sum to Total within rounding",
+   "ok": true,
+   "detail": {
+    "colsum": [
+     2.93,
+     33.55,
+     0.923,
+     37.408,
+     1.868,
+     21.654,
+     1.006,
+     24.529
+    ],
+    "reported": [
+     2.931,
+     33.552,
+     0.922,
+     37.405,
+     1.869,
+     21.657,
+     1.004,
+     24.529
+    ],
+    "dev": [
+     -0.001,
+     -0.002,
+     0.001,
+     0.003,
+     -0.001,
+     -0.003,
+     0.002,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "Table V (Astra) R rows: uncached+cached+output = total within 0.002",
+   "ok": true,
+   "detail": 0.001
+  },
+  {
+   "check": "Table VI (Opus) token columns sum to Total within rounding",
+   "ok": true,
+   "detail": {
+    "colsum": [
+     11.781,
+     192.249,
+     7.15,
+     211.176,
+     18.128,
+     203.092,
+     7.21,
+     228.434
+    ],
+    "reported": [
+     11.781,
+     192.247,
+     7.15,
+     211.178,
+     18.129,
+     203.095,
+     7.21,
+     228.433
+    ],
+    "dev": [
+     0.0,
+     0.002,
+     0.0,
+     -0.002,
+     -0.001,
+     -0.003,
+     0.0,
+     0.001
+    ]
+   }
+  },
+  {
+   "check": "Table VI (Opus) R rows: uncached+cached+output = total within 0.002",
+   "ok": true,
+   "detail": 0.001
+  },
+  {
+   "check": "Table VII (Gemini) token columns sum to Total within rounding",
+   "ok": true,
+   "detail": {
+    "colsum": [
+     41.995,
+     558.963,
+     5.761,
+     606.715,
+     35.24,
+     552.934,
+     6.02,
+     594.202
+    ],
+    "reported": [
+     41.995,
+     558.961,
+     5.759,
+     606.715,
+     35.242,
+     552.935,
+     6.022,
+     594.198
+    ],
+    "dev": [
+     0.0,
+     0.002,
+     0.002,
+     0.0,
+     -0.002,
+     -0.001,
+     -0.002,
+     0.004
+    ]
+   }
+  },
+  {
+   "check": "Table VII (Gemini) R rows: uncached+cached+output = total within 0.002",
+   "ok": true,
+   "detail": 0.001
+  },
+  {
+   "check": "Table VIII (DeepSeek) token columns sum to Total within rounding",
+   "ok": true,
+   "detail": {
+    "colsum": [
+     12.843,
+     989.736,
+     23.02,
+     1025.593,
+     10.747,
+     799.721,
+     23.501,
+     833.973
+    ],
+    "reported": [
+     12.842,
+     989.734,
+     23.02,
+     1025.597,
+     10.748,
+     799.721,
+     23.503,
+     833.972
+    ],
+    "dev": [
+     0.001,
+     0.002,
+     0.0,
+     -0.004,
+     -0.001,
+     0.0,
+     -0.002,
+     0.001
+    ]
+   }
+  },
+  {
+   "check": "Table VIII (DeepSeek) R rows: uncached+cached+output = total within 0.002",
+   "ok": true,
+   "detail": 0.001
+  },
+  {
+   "check": "Table IX (GLM) token columns sum to Total within rounding",
+   "ok": true,
+   "detail": {
+    "colsum": [
+     16.556,
+     945.716,
+     9.694,
+     971.964,
+     22.29,
+     1079.797,
+     13.525,
+     1115.611
+    ],
+    "reported": [
+     16.554,
+     945.717,
+     9.692,
+     971.963,
+     22.293,
+     1079.793,
+     13.524,
+     1115.61
+    ],
+    "dev": [
+     0.002,
+     -0.001,
+     0.002,
+     0.001,
+     -0.003,
+     0.004,
+     0.001,
+     0.001
+    ]
+   }
+  },
+  {
+   "check": "Table IX (GLM) R rows: uncached+cached+output = total within 0.002",
+   "ok": true,
+   "detail": 0.001
+  },
+  {
+   "check": "Table II Astra matches Table V-IX totals to 2 dp",
+   "ok": true,
+   "detail": [
+    -0.001,
+    -0.002,
+    -0.002,
+    0.005,
+    0.001,
+    0.003,
+    -0.004,
+    0.001
+   ]
+  },
+  {
+   "check": "Table II Opus matches Table V-IX totals to 2 dp",
+   "ok": true,
+   "detail": [
+    -0.001,
+    0.003,
+    0.0,
+    0.002,
+    0.001,
+    -0.005,
+    0.0,
+    -0.003
+   ]
+  },
+  {
+   "check": "Table II Gemini matches Table V-IX totals to 2 dp",
+   "ok": true,
+   "detail": [
+    -0.005,
+    -0.001,
+    0.001,
+    -0.005,
+    -0.002,
+    -0.005,
+    -0.002,
+    0.002
+   ]
+  },
+  {
+   "check": "Table II DeepSeek matches Table V-IX totals to 2 dp",
+   "ok": true,
+   "detail": [
+    -0.002,
+    -0.004,
+    0.0,
+    0.003,
+    0.002,
+    -0.001,
+    -0.003,
+    -0.002
+   ]
+  },
+  {
+   "check": "Table II GLM matches Table V-IX totals to 2 dp",
+   "ok": true,
+   "detail": [
+    -0.004,
+    0.003,
+    -0.002,
+    -0.003,
+    -0.003,
+    -0.003,
+    -0.004,
+    0.0
+   ]
+  },
+  {
+   "check": "Table X has 50 rows",
+   "ok": true,
+   "detail": 50
+  },
+  {
+   "check": "Table X columns sum to Total within 0.06",
+   "ok": true,
+   "detail": {
+    "sum": [
+     116.28,
+     95.17,
+     240.44,
+     275.43,
+     95.02,
+     90.47,
+     37.44,
+     36.23,
+     311.7,
+     371.43
+    ],
+    "reported": [
+     116.28,
+     95.2,
+     240.43,
+     275.46,
+     95.01,
+     90.48,
+     37.42,
+     36.23,
+     311.71,
+     371.46
+    ]
+   }
+  },
+  {
+   "check": "Table III Astra/Opus/Gemini/DeepSeek costs match Table X totals",
+   "ok": true,
+   "detail": [
+    116.28,
+    95.2,
+    240.43,
+    275.46,
+    95.01,
+    90.48,
+    37.42,
+    36.23
+   ]
+  },
+  {
+   "check": "Table III GLM API footnote 311.71 / 371.46 matches Table X",
+   "ok": true,
+   "detail": [
+    311.71,
+    371.46
+   ]
+  },
+  {
+   "check": "abstract: Astra-R average cost under USD 3/problem",
+   "ok": true,
+   "detail": 2.3256
+  },
+  {
+   "check": "text: Opus incurred substantially higher costs than the other models (API-priced)",
+   "ok": true,
+   "detail": {
+    "Opus": [
+     240.43,
+     275.46
+    ],
+    "GLM_api": [
+     311.71,
+     371.46
+    ]
+   }
+  }
+ ],
+ "failures": [
+  {
+   "check": "Opus-I failures = {1b,7d,9a} as implied by prose",
+   "detail": [
+    "1b",
+    "5b",
+    "7d",
+    "9a"
+   ]
+  }
+ ],
+ "failed_problems": {
+  "Astra-R": [
+   "1b"
+  ],
+  "Astra-I": [
+   "1a",
+   "1b",
+   "1d",
+   "7g"
+  ],
+  "Opus-R": [
+   "1b",
+   "1c",
+   "7a",
+   "9a"
+  ],
+  "Opus-I": [
+   "1b",
+   "5b",
+   "7d",
+   "9a"
+  ],
+  "Gemini-R": [
+   "10d",
+   "10e",
+   "11d",
+   "11f",
+   "1b",
+   "1c",
+   "1d",
+   "3b",
+   "4a",
+   "4b",
+   "6d",
+   "7a",
+   "7b",
+   "7e",
+   "9a",
+   "9d"
+  ],
+  "Gemini-I": [
+   "10d",
+   "10e",
+   "11d",
+   "11f",
+   "1a",
+   "1b",
+   "1c",
+   "1d",
+   "4a",
+   "4b",
+   "4c",
+   "5b",
+   "6d",
+   "7a",
+   "7b",
+   "7d",
+   "7e",
+   "8b",
+   "9a"
+  ],
+  "DeepSeek-R": [
+   "10d",
+   "10e",
+   "11b",
+   "11d",
+   "11e",
+   "1b",
+   "1c",
+   "1e",
+   "2b",
+   "2c",
+   "4a",
+   "4b",
+   "5a",
+   "5b",
+   "6d",
+   "7a",
+   "7b",
+   "7c",
+   "7g",
+   "8b",
+   "9a",
+   "9d",
+   "9e"
+  ],
+  "DeepSeek-I": [
+   "10d",
+   "10e",
+   "11b",
+   "11d",
+   "11e",
+   "11f",
+   "1a",
+   "1b",
+   "1c",
+   "1e",
+   "2b",
+   "4a",
+   "4b",
+   "5a",
+   "5e",
+   "6d",
+   "7a",
+   "7b",
+   "7d",
+   "7e",
+   "8a",
+   "8b",
+   "9a",
+   "9d",
+   "9e"
+  ],
+  "GLM-R": [
+   "10b",
+   "10d",
+   "10e",
+   "11b",
+   "11c",
+   "11d",
+   "11e",
+   "11f",
+   "1a",
+   "1b",
+   "1c",
+   "1e",
+   "2b",
+   "4a",
+   "4b",
+   "4c",
+   "6a",
+   "6b",
+   "6c",
+   "6d",
+   "7a",
+   "7d",
+   "7e",
+   "7g",
+   "8b",
+   "9a",
+   "9c",
+   "9d",
+   "9e"
+  ],
+  "GLM-I": [
+   "10a",
+   "10c",
+   "10d",
+   "10e",
+   "11b",
+   "11d",
+   "11f",
+   "1a",
+   "1b",
+   "1c",
+   "1d",
+   "1e",
+   "2b",
+   "4a",
+   "4b",
+   "5a",
+   "7a",
+   "7b",
+   "7c",
+   "7d",
+   "7g",
+   "8b",
+   "9a",
+   "9d"
+  ]
+ },
+ "per_problem_average_cost_usd": {
+  "Astra-R": 2.326,
+  "Astra-I": 1.904,
+  "Opus-R": 4.809,
+  "Opus-I": 5.509,
+  "Gemini-R": 1.9,
+  "Gemini-I": 1.81,
+  "DeepSeek-R": 0.748,
+  "DeepSeek-I": 0.725,
+  "GLM-R": 6.234,
+  "GLM-I": 7.429
+ }
+}
