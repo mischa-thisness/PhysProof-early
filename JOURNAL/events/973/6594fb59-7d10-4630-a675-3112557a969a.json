@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+  "message": "Proved the exact quadratic sag identity 1 - Re(exp(i t)) = 1 - cos t = 2 sin(t/2)² = ‖exp(i t) - 1‖² / 2 and the Sazonov bounds 1 - Re(μ.charFn f) ≤ ∫ min(2, (ω f)²/2) dν and 1 - Re(μ.charFn f) ≤ (∫ (ω f)² dν) / 2 under ExtendsAlg",
+  "timestamp": "2026-10-18T08:31:55.883183+00:00",
+  "git_hash": "8cdba212d",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like measuring the vertical drop of a pendulum bob from its highest point: the height drop 1 - cos(t) is exactly half the squared straight-line chord distance ‖e^{it}-1‖²/2 and is bounded above by the parabolic floor t²/2",
+  "analogy_conf": 5,
+  "analogy_breaks": "The parabolic floor t²/2 keeps rising forever as t grows, whereas the unit-circle height drop 1 - cos(t) oscillates between 0 and 2 and returns to 0 at every full revolution t = 2π k",
+  "event_id": "6594fb59-7d10-4630-a675-3112557a969a",
+  "session_id": "973",
+  "investigation_id": "s973-minlos-so3-cross-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

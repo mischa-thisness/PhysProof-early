@@ -1,0 +1,18 @@
+{
+  "type": "counterexample",
+  "target": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+  "message": "Confirmed both HB 760 Layer-6 falsifiers: commutator_pureImagQuat_ne_pureImagQuat_cross3_basis ([i, j] = 2k ≠ k without the factor of 2) and quatAdjointR3_two_quatOne_cross3_ne (at x = 2 • quatOne, Ad_x(e₁ × e₂) = 4 e₃ ≠ 16 e₃ = Ad_x(e₁) × Ad_x(e₂))",
+  "timestamp": "2026-10-18T08:31:59.844998+00:00",
+  "git_hash": "8cdba212d",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like magnifying a 3D coordinate frame by a factor of 2x=4: each vector stretches 4x so their cross-product area stretches 16x, whereas magnifying the original cross-product vector only stretches it 4x — proving that cross-product preservation holds only on the unit sphere ‖x‖ = 1",
+  "analogy_conf": 5,
+  "analogy_breaks": "Both falsifiers are algebraic: the factor-of-2 commutator discrepancy is a constant Lie-bracket rescaling on su(2) ≅ so(3), whereas the ‖x‖² vs ‖x‖⁴ discrepancy is a radial homogeneity mismatch between degree-2 and degree-4 maps on ℝ⁴",
+  "event_id": "b0fc472e-f153-48c1-a894-512972d515c2",
+  "session_id": "973",
+  "investigation_id": "s973-minlos-so3-cross-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

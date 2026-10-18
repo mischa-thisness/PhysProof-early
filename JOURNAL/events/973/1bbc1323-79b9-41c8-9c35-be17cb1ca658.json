@@ -1,0 +1,18 @@
+{
+  "type": "connection",
+  "target": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+  "message": "Proved the 3D cross product (cross3) Lie algebra laws (Lagrange's identity norm_cross3_sq_add_inner_sq, BAC-CAB cross3_cross3, Jacobi identity cross3_jacobi), the purely imaginary quaternion product/commutator bridge [pureImagQuat u, pureImagQuat v] = 2 • pureImagQuat (cross3 u v), the adjoint cross-product equivariance quatAdjointR3_cross3, and the so(3) hat-map equivariance su2AdjointMatrix_conj_hatMatrix",
+  "timestamp": "2026-10-18T08:31:59.183574+00:00",
+  "git_hash": "8cdba212d",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like translating between a 3D right-hand thumb rule (u × v), a 4D quaternion commutator ([u,v] = 2(u × v)), and a 3x3 skew-symmetric angular-velocity matrix (hatMatrix u): rotating the vectors first and taking their cross product is identical to rotating the cross product itself",
+  "analogy_conf": 5,
+  "analogy_breaks": "The quaternion commutator [pureImagQuat u, pureImagQuat v] carries an unavoidable factor of 2 relative to pureImagQuat(u × v), and for unnormalized quaternions x ∈ ℝ⁴ the adjoint map scales cross3(quatAdjointR3 x u, quatAdjointR3 x v) by ‖x‖⁴ while quatAdjointR3 x (cross3 u v) scales by ‖x‖²",
+  "event_id": "1bbc1323-79b9-41c8-9c35-be17cb1ca658",
+  "session_id": "973",
+  "investigation_id": "s973-minlos-so3-cross-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

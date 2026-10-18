@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-18T01:52:24-06:00 -->
+<!-- Last updated: 2026-10-18T02:50:35-06:00 -->
 
 ## Current Project State
 
@@ -50,12 +50,12 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       972 sessions
+       973 sessions
 
 ### Next Priority
-From `JOURNAL/session-972.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-973.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-Continue Charter Layer 3 (`PhysProof/Analysis/Measure/CylindricalExtension.lean`, second-moment / $L^2(\nu)$ variance and real-part increment bounds $1 - \operatorname{Re}\mu.\operatorname{charFn}(f) \le \frac{1}{2}\int |\omega(f)|^2\,d\nu$ for Sazonov/Minlos tightness and general centered/scaled Gaussian characteristic functionals) and Charter Layer 6 (`PhysProof/Algebra/LieGroup/SU2Sphere.lean`, 3D cross-product / Lie algebra $\mathfrak{so}(3)$ equivariance $\operatorname{quatAdjointR3} x (u \times v) = \|x\|^2 (\operatorname{quatAdjointR3} x u \times \operatorname{quatAdjointR3} x v)$, bundled $\operatorname{SO}(3)$ subgroup membership `Matrix.specialOrthogonalGroup (Fin 3) ℝ`, and Euler-axis rotation angle formulas) in Session 973, while respecting the `DIRECTIVES.md` (2026-10-17) hold on `OSPreHilbert`/`osTimeTranslate` in `SchwartzTestFunctions.lean`.
+Continue Charter Layer 3 (`PhysProof/Analysis/Measure/CylindricalExtension.lean`, Chebyshev / Lévy tail probability bounds $\nu\{|\omega(f)| \ge R\}$ from $1 - \operatorname{Re}\mu.\operatorname{charFn}(t \cdot f)$ and multi-mode Gaussian characteristic functional bounds) and Charter Layer 6 (`PhysProof/Algebra/LieGroup/SU2Sphere.lean`, explicit coordinate-axis one-parameter subgroups and Euler–Rodrigues axis-angle rotation matrices in $\operatorname{SO}(3)$) in Session 974, while respecting the `DIRECTIVES.md` (2026-10-17) hold on `OSPreHilbert`/`osTimeTranslate` in `SchwartzTestFunctions.lean`.
 
-No open decision is recorded for session 972 in `JOURNAL/continuity/`.
+No open decision is recorded for session 973 in `JOURNAL/continuity/`.
 50 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

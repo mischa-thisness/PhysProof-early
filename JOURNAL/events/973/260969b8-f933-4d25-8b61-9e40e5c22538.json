@@ -1,0 +1,18 @@
+{
+  "type": "counterexample",
+  "target": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+  "message": "Confirmed HB 760 Layer-3 control one_sub_re_cexp_I_mul_ofReal_lt_half_sq_at_two_pi: at t = 2π, 1 - Re(exp(i · 2π)) = 0 < (2π)² / 2, showing that the unclipped quadratic Sazonov bound t²/2 strictly overshoots 2 outside [-2,2] while min 2 (t²/2) remains bounded and integrable for heavy-tailed cylindrical measures",
+  "timestamp": "2026-10-18T08:31:57.546682+00:00",
+  "git_hash": "8cdba212d",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like a parabolic floodwall chart that predicts 2π² meters of water at a full tidal cycle when the tide has actually returned to zero: clipping the quadratic envelope at height 2 prevents non-integrable tail blowup",
+  "analogy_conf": 4,
+  "analogy_breaks": "At small arguments |t| ≤ 2 the clipped and unclipped bounds coincide identically (min 2 (t²/2) = t²/2), so the truncation only modifies large-deviation tails |ω(f)| > 2",
+  "event_id": "260969b8-f933-4d25-8b61-9e40e5c22538",
+  "session_id": "973",
+  "investigation_id": "s973-minlos-so3-cross-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

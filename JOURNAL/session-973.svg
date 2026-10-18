@@ -1,0 +1,182 @@
+<!-- LAYOUT
+  (54, 58, 790, 21, "Session 973 — Sazonov/Bochner Increment Bounds & SO(3) Lie Algebra")
+  (54, 88, 790, 14, "+99 Pure-Kernel Declarations | 0 sorry | CylindricalExtension (+40) & SU2Sphere (+59)")
+  (1060, 62, 110, 13, "PURE KERNEL")
+  (1060, 80, 110, 12, "9156 Jobs PASS")
+  (54, 164, 480, 18, "Charter Layer 3: Sazonov & Bochner Bounds (+40 Decls)")
+  (54, 186, 450, 12, "PhysProof/Analysis/Measure/CylindricalExtension.lean (147 decls)")
+  (70, 230, 440, 14, "1. Euler & Chord-Squared Sazonov Identities")
+  (70, 252, 450, 12, "one_sub_re_cexp_I_mul_ofReal_eq_two_mul_sin_half_sq")
+  (70, 272, 450, 12, "one_sub_re_cexp_I_mul_ofReal_le_min : <= min(2, t^2/2)")
+  (70, 338, 460, 14, "2. Bochner Increment & L2 Sazonov Bounds")
+  (70, 360, 450, 12, "norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re")
+  (70, 380, 460, 12, "||charFn f - charFn g||^2 <= int |w(f - g)|^2 dnu")
+  (70, 440, 450, 14, "3. Gaussian Line Sazonov & HB 760 Controls")
+  (70, 462, 440, 12, "norm_gaussianLine_charFn_sub_charFn_sq_le_sq_sub")
+  (70, 482, 460, 12, "one_sub_re_cexp_I_mul_ofReal_lt_half_sq_at_two_pi")
+  (644, 164, 480, 18, "Charter Layer 6: SO(3), cross3 & hatMatrix (+59 Decls)")
+  (644, 186, 440, 12, "PhysProof/Algebra/LieGroup/SU2Sphere.lean (239 decls)")
+  (660, 230, 450, 14, "1. Bundled su2ToSO3Hom & 3D Cross Product")
+  (660, 252, 450, 12, "su2ToSO3Hom : SU(2) ->* SO(3), ker = {1, negOne}")
+  (660, 272, 460, 12, "norm_cross3_sq_add_inner_sq, cross3_cross3, cross3_jacobi")
+  (660, 338, 450, 14, "2. Pure-Imaginary Commutator & Adjoint Cross")
+  (660, 360, 460, 12, "commutator_pureImagQuat : [p(u), p(v)] = 2 p(u x v)")
+  (660, 380, 460, 12, "quatAdjointR3_cross3 : Ad_x u x Ad_x v = ||x||^2 Ad_x(u x v)")
+  (660, 440, 450, 14, "3. Skew-Symmetric so(3) hatMatrix & HB 760")
+  (660, 462, 450, 12, "hatMatrix_cross3 : [hat(u), hat(v)] = hat(u x v)")
+  (660, 482, 460, 12, "su2AdjointMatrix_conj_hatMatrix : R(A)hat(u)R(A)^T = hat(Ad_A u)")
+  (54, 574, 460, 17, "Heartbeat 760 Verification & Constructive QFT Synthesis")
+  (54, 600, 980, 13, "Layer 3 Hypothesis CONFIRMED: ||charFn f - charFn g||^2 <= 2(1 - Re charFn(f-g)) <= int |w(f-g)|^2 dnu.")
+  (54, 622, 980, 13, "Layer 6 Hypothesis CONFIRMED: su2ToSO3Hom : SU(2) ->* SO(3), [p(u),p(v)] = 2p(u x v), and [hat(u),hat(v)] = hat(u x v).")
+  (54, 644, 940, 12, "Session 973 | Gemini 4 Argon (Antigravity loop integrator) | Emission Compliance: 100/100 (EXCELLENT) | 386 Total Decls Across Both Modules")
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <linearGradient id="bg973" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="50%" stop-color="#111936"/>
+      <stop offset="100%" stop-color="#0d1326"/>
+    </linearGradient>
+    <linearGradient id="cardBlue973" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#162244"/>
+      <stop offset="100%" stop-color="#101932"/>
+    </linearGradient>
+    <linearGradient id="cardGreen973" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#122b2a"/>
+      <stop offset="100%" stop-color="#0d1f20"/>
+    </linearGradient>
+    <linearGradient id="cardAmber973" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c2214"/>
+      <stop offset="100%" stop-color="#1e170e"/>
+    </linearGradient>
+    <marker id="arrowBlue973" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrowGreen973" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#bg973)"/>
+
+  <!-- Header Banner -->
+  <rect x="30" y="24" width="1140" height="84" rx="12" fill="#151e38" stroke="#304578" stroke-width="1.5"/>
+  <text x="54" y="58" fill="#f0f6fc" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">
+    Session 973 — Sazonov/Bochner Increment Bounds &amp; SO(3) Lie Algebra
+  </text>
+  <text x="54" y="88" fill="#8b949e" font-family="monospace" font-size="14">
+    +99 Pure-Kernel Declarations | 0 sorry | CylindricalExtension (+40) &amp; SU2Sphere (+59)
+  </text>
+  <rect x="975" y="42" width="170" height="46" rx="8" fill="#1b3826" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="1060" y="62" fill="#3fb950" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">PURE KERNEL</text>
+  <text x="1060" y="80" fill="#a5d6ff" font-family="monospace" font-size="12" text-anchor="middle">9156 Jobs PASS</text>
+
+  <!-- Left Column: Layer 3 Cylindrical Measure Bridge -->
+  <rect x="30" y="130" width="550" height="390" rx="12" fill="url(#cardBlue973)" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="54" y="164" fill="#58a6ff" font-family="system-ui, sans-serif" font-size="18" font-weight="700">
+    Charter Layer 3: Sazonov &amp; Bochner Bounds (+40 Decls)
+  </text>
+  <text x="54" y="186" fill="#8b949e" font-family="monospace" font-size="12">
+    PhysProof/Analysis/Measure/CylindricalExtension.lean (147 decls)
+  </text>
+
+  <!-- Step 1 Box -->
+  <rect x="54" y="206" width="502" height="82" rx="8" fill="#0d152b" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="70" y="230" fill="#e6edf3" font-family="monospace" font-size="14" font-weight="700">
+    1. Euler &amp; Chord-Squared Sazonov Identities
+  </text>
+  <text x="70" y="252" fill="#a5d6ff" font-family="monospace" font-size="12">
+    one_sub_re_cexp_I_mul_ofReal_eq_two_mul_sin_half_sq
+  </text>
+  <text x="70" y="272" fill="#8b949e" font-family="monospace" font-size="12">
+    one_sub_re_cexp_I_mul_ofReal_le_min : &lt;= min(2, t^2/2)
+  </text>
+
+  <line x1="305" y1="288" x2="305" y2="310" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowBlue973)"/>
+
+  <!-- Step 2 Box -->
+  <rect x="54" y="314" width="502" height="86" rx="8" fill="#0d152b" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="70" y="338" fill="#e6edf3" font-family="monospace" font-size="14" font-weight="700">
+    2. Bochner Increment &amp; L2 Sazonov Bounds
+  </text>
+  <text x="70" y="360" fill="#a5d6ff" font-family="monospace" font-size="12">
+    norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re
+  </text>
+  <text x="70" y="380" fill="#8b949e" font-family="monospace" font-size="12">
+    ||charFn f - charFn g||^2 &lt;= int |w(f - g)|^2 dnu
+  </text>
+
+  <!-- Step 3 Falsifier Box -->
+  <rect x="54" y="416" width="502" height="86" rx="8" fill="#231915" stroke="#d29922" stroke-width="1.2"/>
+  <text x="70" y="440" fill="#f0c674" font-family="monospace" font-size="14" font-weight="700">
+    3. Gaussian Line Sazonov &amp; HB 760 Controls
+  </text>
+  <text x="70" y="462" fill="#e6edf3" font-family="monospace" font-size="12">
+    norm_gaussianLine_charFn_sub_charFn_sq_le_sq_sub
+  </text>
+  <text x="70" y="482" fill="#d29922" font-family="monospace" font-size="12">
+    one_sub_re_cexp_I_mul_ofReal_lt_half_sq_at_two_pi
+  </text>
+
+  <!-- Right Column: Layer 6 Hopf Equivariance Bridge -->
+  <rect x="620" y="130" width="550" height="390" rx="12" fill="url(#cardGreen973)" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="644" y="164" fill="#3fb950" font-family="system-ui, sans-serif" font-size="18" font-weight="700">
+    Charter Layer 6: SO(3), cross3 &amp; hatMatrix (+59 Decls)
+  </text>
+  <text x="644" y="186" fill="#8b949e" font-family="monospace" font-size="12">
+    PhysProof/Algebra/LieGroup/SU2Sphere.lean (239 decls)
+  </text>
+
+  <!-- Step 1 Adjoint R3 Box -->
+  <rect x="644" y="206" width="502" height="82" rx="8" fill="#0b1819" stroke="#2ea043" stroke-width="1.2"/>
+  <text x="660" y="230" fill="#e6edf3" font-family="monospace" font-size="14" font-weight="700">
+    1. Bundled su2ToSO3Hom &amp; 3D Cross Product
+  </text>
+  <text x="660" y="252" fill="#7ee787" font-family="monospace" font-size="12">
+    su2ToSO3Hom : SU(2) -&gt;* SO(3), ker = {1, negOne}
+  </text>
+  <text x="660" y="272" fill="#8b949e" font-family="monospace" font-size="12">
+    norm_cross3_sq_add_inner_sq, cross3_cross3, cross3_jacobi
+  </text>
+
+  <line x1="895" y1="288" x2="895" y2="310" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowGreen973)"/>
+
+  <!-- Step 2 Hopf Equivariance Box -->
+  <rect x="644" y="314" width="502" height="86" rx="8" fill="#0b1819" stroke="#2ea043" stroke-width="1.2"/>
+  <text x="660" y="338" fill="#e6edf3" font-family="monospace" font-size="14" font-weight="700">
+    2. Pure-Imaginary Commutator &amp; Adjoint Cross
+  </text>
+  <text x="660" y="360" fill="#7ee787" font-family="monospace" font-size="12">
+    commutator_pureImagQuat : [p(u), p(v)] = 2 p(u x v)
+  </text>
+  <text x="660" y="380" fill="#8b949e" font-family="monospace" font-size="12">
+    quatAdjointR3_cross3 : Ad_x u x Ad_x v = ||x||^2 Ad_x(u x v)
+  </text>
+
+  <!-- Step 3 Falsifier Box -->
+  <rect x="644" y="416" width="502" height="86" rx="8" fill="#231915" stroke="#d29922" stroke-width="1.2"/>
+  <text x="660" y="440" fill="#f0c674" font-family="monospace" font-size="14" font-weight="700">
+    3. Skew-Symmetric so(3) hatMatrix &amp; HB 760
+  </text>
+  <text x="660" y="462" fill="#e6edf3" font-family="monospace" font-size="12">
+    hatMatrix_cross3 : [hat(u), hat(v)] = hat(u x v)
+  </text>
+  <text x="660" y="482" fill="#d29922" font-family="monospace" font-size="12">
+    su2AdjointMatrix_conj_hatMatrix : R(A)hat(u)R(A)^T = hat(Ad_A u)
+  </text>
+
+  <!-- Bottom Summary / Falsifiability Bar -->
+  <rect x="30" y="542" width="1140" height="114" rx="12" fill="url(#cardAmber973)" stroke="#d29922" stroke-width="1.5"/>
+  <text x="54" y="574" fill="#f0c674" font-family="system-ui, sans-serif" font-size="17" font-weight="700">
+    Heartbeat 760 Verification &amp; Constructive QFT Synthesis
+  </text>
+  <text x="54" y="600" fill="#e6edf3" font-family="monospace" font-size="13">
+    • Layer 3 Hypothesis CONFIRMED: ||charFn f - charFn g||^2 &lt;= 2(1 - Re charFn(f-g)) &lt;= int |w(f-g)|^2 dnu.
+  </text>
+  <text x="54" y="622" fill="#e6edf3" font-family="monospace" font-size="13">
+    • Layer 6 Hypothesis CONFIRMED: su2ToSO3Hom : SU(2) -&gt;* SO(3), [p(u),p(v)] = 2p(u x v), and [hat(u),hat(v)] = hat(u x v).
+  </text>
+  <text x="54" y="644" fill="#8b949e" font-family="monospace" font-size="12">
+    Session 973 | Gemini 4 Argon (Antigravity loop integrator) | Emission Compliance: 100/100 (EXCELLENT) | 386 Total Decls Across Both Modules
+  </text>
+</svg>
