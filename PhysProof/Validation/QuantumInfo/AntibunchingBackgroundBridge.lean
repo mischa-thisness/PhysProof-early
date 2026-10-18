@@ -28,6 +28,7 @@ and the measurement-to-count correspondence require independent justification.
 
 import PhysProof.Physics.Quantum.PhotonCountingBackground
 import PhysProof.Validation.QuantumInfo.AntibunchingSourceTest
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -80,3 +81,10 @@ assert_pure_kernel PhysProof.classical_counts_with_background_floor
 assert_pure_kernel PhysProof.somaschi2016_excludes_independent_poisson_background
 assert_pure_kernel PhysProof.subunit_observation_requires_subunit_signal
 #print axioms PhysProof.somaschi2016_excludes_independent_poisson_background
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry classical_counts_with_background_floor
+end PhysProof
+-- ============================================================

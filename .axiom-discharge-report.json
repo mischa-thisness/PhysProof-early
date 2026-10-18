@@ -1,7 +1,7 @@
 {
-  "generated": "2026-10-17T22:30:47.631244+00:00",
+  "generated": "2026-10-18T00:27:42.121171+00:00",
   "total_axioms": 134,
-  "total_findings": 61,
+  "total_findings": 62,
   "findings": [
     {
       "theorem": "killingForm_negative_definite",
@@ -490,6 +490,14 @@
       "axiom": "finite_lattice_gap_decidable_axiom",
       "axiom_location": "PhysProof/Targets/SpectralGapUndecidability.lean:1181",
       "proof_preview": "finite_lattice_gap_decidable_axiom L _hL"
+    },
+    {
+      "theorem": "classical_counts_with_background_floor",
+      "file": "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean",
+      "line": 46,
+      "axiom": "contagion.",
+      "axiom_location": "PhysProof/Linter.lean:226",
+      "proof_preview": ""
     }
   ]
 }

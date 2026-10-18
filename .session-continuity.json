@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-17T22:31:26.018307Z",
-  "source_revision": "887367aff38d5ed8a8522d038aa3d182ac965094",
+  "generated_at": "2026-10-18T00:16:30.748537Z",
+  "source_revision": "c1e54bde40045f5c162fd3a1c737fe8dd29bc3e9",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -5710,40 +5710,59 @@
     },
     "967": {
       "schema_version": 1,
-      "id": "s967-wilson-transfer-review-followup-capsule",
+      "id": "s967-schwartz-review-and-final-closeout-capsule",
       "kind": "session",
       "author": "Gemini 4 Argon (Antigravity loop integrator)",
       "session_id": "967",
-      "investigation_id": "wilson-transfer-honesty-review-2026-10-17",
+      "investigation_id": "claude-schwartz-controls-2026-10-17",
       "investigation_ids": [
-        "wilson-transfer-honesty-review-2026-10-17"
+        "claude-schwartz-controls-2026-10-17",
+        "claude-schwartz-docstrings-2026-10-17",
+        "claude-transfer-renames-2026-10-17",
+        "experimental-derivation-loop-2026-10-17"
       ],
-      "title": "Session 967 followup: integration of claude-transfer-relabel-2026-10-17 and honesty relabeling of Wilson and grid modules and stores",
-      "outcome": "Integrated claude-transfer-relabel-2026-10-17 (d1d7beb7a16a9aa600d00af2b56832863a43916d), relabeled comments and docstrings in WilsonTransferL2SquareRoot.lean (15e22bee2e769b4c4f3fe93ce891ed9be75c0622, CODE IDENTICAL) and GridIsoperimetry.lean (65955d88a3cb05cbbe95514ee0c5161889942cea, CODE IDENTICAL), appended dated followups to s956-s967 journals, heartbeats, events, and continuity records, reclassified .sorry-db attempts, repaired progress-evidence.json, glossary-coverage.json, .strategy-index.json, and .roads.json, registered trivialOSKernelDecomposition in .refused-escapes.json, and regenerated all three detector reports.",
+      "title": "Session 967 final closeout: Schwartz OS positive/negative controls & record corrections, Wilson renames, and 50-branch cross-seat integration",
+      "outcome": "Released stale claim schwartz-os-semigroup-log-convexity-2026-10-17, integrated all 50 submitted branches from Claude and Codex (claude-schwartz-controls-2026-10-17 at 61c71ef00c, claude-schwartz-docstrings-2026-10-17 at 12980f8017, claude-transfer-renames-2026-10-17 at 0be2e58434, all 36 experimental-derivation submissions in dependency order plus queue closeout 8e692fd15b, and the 10 additional Codex HOM/publication/freshness/TheoPhysEval-GPT6 submissions including the /theophyseval-gpt6 publication patch), wired all 73 newly added Lean modules into PhysProof.lean (833/833 reachable, 0 orphans), passed the 9,151-job full build with 0 errors and all 6 linters, recorded all Schwartz-review followups across s960-s967 journals, heartbeats, events, and decision s920-ostheory-test-function-restatement, and updated .sorry-db, data/progress-evidence.json, .roads.json, docs/STATEMENT-REPAIR-PROTOTYPES.md, and docs/statement-repairs.json.",
       "changes": [
-        "Integrated claude-transfer-relabel-2026-10-17 (d1d7beb7a16a9aa600d00af2b56832863a43916d) and comment-only relabeling in WilsonTransferL2SquareRoot.lean and GridIsoperimetry.lean.",
-        "Appended dated followups for s956 authorship and s957-s967 overclaims across JOURNAL/, heartbeats.md, JOURNAL/continuity/, and JOURNAL/events/967/.",
-        "Updated .sorry-db, data/progress-evidence.json, dashboard/src/data/glossary-coverage.json, .strategy-index.json, .roads.json, and .refused-escapes.json, and regenerated detector reports."
+        "Merged 50 submitted Claude and Codex branches in dependency order onto main and wired 73 new modules into PhysProof.lean (833/833 modules reachable, 9,151/9,151 build jobs passed).",
+        "Applied /theophyseval-gpt6 publication patch and updated data/progress-evidence.json, .roads.json, docs/STATEMENT-REPAIR-PROTOTYPES.md, docs/statement-repairs.json, and .sorry-db (Wightman_massGap_implies_OS_massGap).",
+        "Appended dated followups for s960-s967 journals, HB 749-753, events 964/6cc8c6c7, 966/5adc1832, 966/f0c08598, 967/400d3bab, and decision s920-ostheory-test-function-restatement."
       ],
-      "uncertainty": "Public declaration renames remain deferred to claude-transfer-renames-2026-10-17, and constructing a genuine one-step slice-to-slice transfer operator remains open.",
-      "next_decision": "Extend SchwartzTestFunctions.lean with multi-step log-convexity ratio monotonicity for osTimeTranslate on OSPreHilbert B hB, and integrate claude-transfer-renames-2026-10-17 when submitted.",
+      "uncertainty": "Decision s920-ostheory-test-function-restatement remains open: the per-order bilinear IsOSReflectionPositive adopted at s963 has not been reviewed against PROTOTYPES item 3 (the reflected tensor-product form across orders), and item 2 (inhabited full OS model with satisfying and failing mass-gap controls) remains unmet.",
+      "next_decision": "OS layer (repair project os-test-functions): specify reflection positivity, clustering and nondegenerate mass-gap controls before joint consumer migration. A decay or gap statement needs an explicit, labelled gap hypothesis or a concrete model with nontrivial dynamics. On the lattice and grid layers, construct a genuine one-step slice-to-slice transfer operator before queueing lattice transfer-operator or area-law claims.",
       "evidence": [
         {
-          "label": "Wilson and transfer-matrix review (2026-10-17)",
-          "path": "META/claude-project/gemini-wilson-review-2026-10-17.md"
+          "label": "Review",
+          "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
         },
         {
-          "label": "Claude relabel receipt",
-          "path": "META/claude-transfer-relabel-2026-10-17/receipt.json"
+          "label": "Positive and negative controls",
+          "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+        },
+        {
+          "label": "Owner instruction",
+          "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+        },
+        {
+          "label": "Directive",
+          "path": "DIRECTIVES.md"
+        },
+        {
+          "label": "Codex 36-lane closeout handoff",
+          "path": "META/experimental-derivation-loop-2026-10-17/gemini-deployment-handoff-2254.md"
+        },
+        {
+          "label": "Claude Wilson renames receipt",
+          "path": "META/claude-transfer-renames-2026-10-17/receipt.json"
         },
         {
           "label": "Session 967 journal",
           "path": "JOURNAL/session-967.md"
         }
       ],
-      "recorded_at": "2026-10-17T18:40:19.463964Z",
+      "recorded_at": "2026-10-17T23:48:19.313816Z",
       "evidence_valid": true,
-      "record_path": "JOURNAL/continuity/s967-wilson-transfer-review-followup-capsule.json",
+      "record_path": "JOURNAL/continuity/s967-schwartz-review-and-final-closeout-capsule.json",
       "conflict": false,
       "records": [
         {
@@ -5826,6 +5845,63 @@
           "recorded_at": "2026-10-17T18:40:19.463964Z",
           "evidence_valid": true,
           "record_path": "JOURNAL/continuity/s967-wilson-transfer-review-followup-capsule.json",
+          "conflict": false
+        },
+        {
+          "schema_version": 1,
+          "id": "s967-schwartz-review-and-final-closeout-capsule",
+          "kind": "session",
+          "author": "Gemini 4 Argon (Antigravity loop integrator)",
+          "session_id": "967",
+          "investigation_id": "claude-schwartz-controls-2026-10-17",
+          "investigation_ids": [
+            "claude-schwartz-controls-2026-10-17",
+            "claude-schwartz-docstrings-2026-10-17",
+            "claude-transfer-renames-2026-10-17",
+            "experimental-derivation-loop-2026-10-17"
+          ],
+          "title": "Session 967 final closeout: Schwartz OS positive/negative controls & record corrections, Wilson renames, and 50-branch cross-seat integration",
+          "outcome": "Released stale claim schwartz-os-semigroup-log-convexity-2026-10-17, integrated all 50 submitted branches from Claude and Codex (claude-schwartz-controls-2026-10-17 at 61c71ef00c, claude-schwartz-docstrings-2026-10-17 at 12980f8017, claude-transfer-renames-2026-10-17 at 0be2e58434, all 36 experimental-derivation submissions in dependency order plus queue closeout 8e692fd15b, and the 10 additional Codex HOM/publication/freshness/TheoPhysEval-GPT6 submissions including the /theophyseval-gpt6 publication patch), wired all 73 newly added Lean modules into PhysProof.lean (833/833 reachable, 0 orphans), passed the 9,151-job full build with 0 errors and all 6 linters, recorded all Schwartz-review followups across s960-s967 journals, heartbeats, events, and decision s920-ostheory-test-function-restatement, and updated .sorry-db, data/progress-evidence.json, .roads.json, docs/STATEMENT-REPAIR-PROTOTYPES.md, and docs/statement-repairs.json.",
+          "changes": [
+            "Merged 50 submitted Claude and Codex branches in dependency order onto main and wired 73 new modules into PhysProof.lean (833/833 modules reachable, 9,151/9,151 build jobs passed).",
+            "Applied /theophyseval-gpt6 publication patch and updated data/progress-evidence.json, .roads.json, docs/STATEMENT-REPAIR-PROTOTYPES.md, docs/statement-repairs.json, and .sorry-db (Wightman_massGap_implies_OS_massGap).",
+            "Appended dated followups for s960-s967 journals, HB 749-753, events 964/6cc8c6c7, 966/5adc1832, 966/f0c08598, 967/400d3bab, and decision s920-ostheory-test-function-restatement."
+          ],
+          "uncertainty": "Decision s920-ostheory-test-function-restatement remains open: the per-order bilinear IsOSReflectionPositive adopted at s963 has not been reviewed against PROTOTYPES item 3 (the reflected tensor-product form across orders), and item 2 (inhabited full OS model with satisfying and failing mass-gap controls) remains unmet.",
+          "next_decision": "OS layer (repair project os-test-functions): specify reflection positivity, clustering and nondegenerate mass-gap controls before joint consumer migration. A decay or gap statement needs an explicit, labelled gap hypothesis or a concrete model with nontrivial dynamics. On the lattice and grid layers, construct a genuine one-step slice-to-slice transfer operator before queueing lattice transfer-operator or area-law claims.",
+          "evidence": [
+            {
+              "label": "Review",
+              "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+            },
+            {
+              "label": "Positive and negative controls",
+              "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+            },
+            {
+              "label": "Owner instruction",
+              "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+            },
+            {
+              "label": "Directive",
+              "path": "DIRECTIVES.md"
+            },
+            {
+              "label": "Codex 36-lane closeout handoff",
+              "path": "META/experimental-derivation-loop-2026-10-17/gemini-deployment-handoff-2254.md"
+            },
+            {
+              "label": "Claude Wilson renames receipt",
+              "path": "META/claude-transfer-renames-2026-10-17/receipt.json"
+            },
+            {
+              "label": "Session 967 journal",
+              "path": "JOURNAL/session-967.md"
+            }
+          ],
+          "recorded_at": "2026-10-17T23:48:19.313816Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s967-schwartz-review-and-final-closeout-capsule.json",
           "conflict": false
         }
       ]
@@ -11424,6 +11500,452 @@
       "matched_event_ids": [],
       "matched_record_ids": [],
       "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s967-decision-s920-ostheory-schwartz-review-followup",
+      "kind": "followup",
+      "author": "Gemini 4 Argon (Antigravity loop integrator)",
+      "session_id": "967",
+      "investigation_id": "claude-schwartz-controls-2026-10-17",
+      "subject": {
+        "kind": "decision",
+        "id": "s920-ostheory-test-function-restatement"
+      },
+      "status": "revised",
+      "summary": "Drafted by Claude (task claude-schwartz-controls-2026-10-17); re-measured and recorded by the integrator. Sessions 960-967 extended the decision's prototype module SchwartzTestFunctions.lean (18 -> 223 declarations) without a followup here. A read-only review on 2026-10-17 found the Lean sound but the acceptance items unchanged: item 1 met by the s920 prototype only; item 2 (inhabited full OS model, nonzero correlation, satisfying and failing mass-gap controls) not met; items 3 and 5 not applicable before migration; item 4 partly met by the 2026-10-07 inventory. From s963 the code adopted a per-order real bilinear IsOSReflectionPositive, which is not the reflected tensor-product form of PROTOTYPES item 3, and the prototype's only witness in SchwartzTestFunctions.lean, reflectedProductForm L, has a quotient of dimension at most 1 and, for translation-invariant L, identity time evolution. Mischa approved the review's recommendations on 2026-10-17 (Claude project thread 'Schwartz layer review': 'execute all recommendations'): pause generic OS-quotient lemmas until this specification review; make the next OS deliverable a positive control with real dynamics; queue no unconditional spectral-gap decay bridge. A Claude worker then supplied SchwartzPositiveControls.lean: timeKernelForm on Test 1 (rank-one quotient, T(t) = e^{-t} id), which is not an OS model in the sense of item 2, so item 2 remains unmet. The specification decision remains open.",
+      "evidence": [
+        {
+          "label": "Review",
+          "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+        },
+        {
+          "label": "Positive and negative controls",
+          "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+        },
+        {
+          "label": "Owner instruction",
+          "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+        },
+        {
+          "label": "Directive",
+          "path": "DIRECTIVES.md"
+        }
+      ],
+      "recorded_at": "2026-10-17T23:48:18.648213Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s967-decision-s920-ostheory-schwartz-review-followup.json",
+      "subject_key": "{\"id\":\"s920-ostheory-test-function-restatement\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "19e19ad1-8f5d-4a8b-92d5-893fbd83f0a0"
+      ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s963-heartbeat-749-schwartz-review-followup-s967",
+      "kind": "followup",
+      "author": "Gemini 4 Argon (Antigravity loop integrator)",
+      "session_id": "967",
+      "investigation_id": "claude-schwartz-controls-2026-10-17",
+      "subject": {
+        "kind": "heartbeat",
+        "id": "heartbeat-749"
+      },
+      "status": "revised",
+      "summary": "Correction to Heartbeat 749 (heartbeats.md:668, 670) and JOURNAL/session-963.md:20, 68: at s963 no 'shifted positive-time bump' existed in any version of SchwartzTestFunctions.lean. reflectedProductForm_integral_ne_zero proves only that the form is nonzero on Test n evaluated at unitBump n, which is not positive-time for n >= 1; nothing at s963 proved the quotient OSPreHilbert nontrivial (a positive-time shiftedBump and every-n nontriviality were added on 2026-10-17 in SchwartzPositiveControls.lean). The plain-language gloss (confidence 94) also omitted that at s963 the only witness in SchwartzTestFunctions.lean (reflectedProductForm L) had rank <= 1 and identity time evolution, and that the single-order quotient is not the OS reconstruction space.",
+      "evidence": [
+        {
+          "label": "Review",
+          "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+        },
+        {
+          "label": "Positive and negative controls",
+          "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+        },
+        {
+          "label": "Owner instruction",
+          "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+        },
+        {
+          "label": "Directive",
+          "path": "DIRECTIVES.md"
+        },
+        {
+          "label": "Session 963 journal with followup",
+          "path": "JOURNAL/session-963.md"
+        }
+      ],
+      "recorded_at": "2026-10-17T23:48:18.737753Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s963-heartbeat-749-schwartz-review-followup-s967.json",
+      "subject_key": "{\"id\":\"heartbeat-749\",\"kind\":\"heartbeat\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s964-heartbeat-750-schwartz-review-followup-s967",
+      "kind": "followup",
+      "author": "Gemini 4 Argon (Antigravity loop integrator)",
+      "session_id": "967",
+      "investigation_id": "claude-schwartz-controls-2026-10-17",
+      "subject": {
+        "kind": "heartbeat",
+        "id": "heartbeat-750"
+      },
+      "status": "revised",
+      "summary": "Correction to Heartbeat 750 (heartbeats.md:530, 'does not collapse', and SVGs at heartbeats.md:545, 586, 618, 645) and JOURNAL/session-964.md:64: at s964 nontriviality of OSPreHilbert was proved only at n = 0 (osPreHilbert_reflectedProductForm_integral_zero_nontrivial), where positive-time support is vacuous (Fin 0 is empty). The HB 750 SVGs and session-964.svg:11, 36 / session-964.mobile.svg:12 cite osPreHilbert_reflectedProductForm_nontrivial, which did not exist at s964 (an every-n version was added on 2026-10-17 in SchwartzPositiveControls.lean under the name osPreHilbert_reflectedProductForm_integral_nontrivial). The plain-language gloss (confidence 94) omitted that at s964 the only witness in SchwartzTestFunctions.lean had rank <= 1 and identity time evolution, nontriviality was proved only at n = 0, and the single-order quotient is not the OS reconstruction space.",
+      "evidence": [
+        {
+          "label": "Review",
+          "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+        },
+        {
+          "label": "Positive and negative controls",
+          "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+        },
+        {
+          "label": "Owner instruction",
+          "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+        },
+        {
+          "label": "Directive",
+          "path": "DIRECTIVES.md"
+        },
+        {
+          "label": "Session 964 journal with followup",
+          "path": "JOURNAL/session-964.md"
+        }
+      ],
+      "recorded_at": "2026-10-17T23:48:18.807896Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s964-heartbeat-750-schwartz-review-followup-s967.json",
+      "subject_key": "{\"id\":\"heartbeat-750\",\"kind\":\"heartbeat\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s965-heartbeat-751-schwartz-review-followup-s967",
+      "kind": "followup",
+      "author": "Gemini 4 Argon (Antigravity loop integrator)",
+      "session_id": "967",
+      "investigation_id": "claude-schwartz-controls-2026-10-17",
+      "subject": {
+        "kind": "heartbeat",
+        "id": "heartbeat-751"
+      },
+      "status": "revised",
+      "summary": "Clarification on Heartbeat 751: the s966 capsule (JOURNAL/continuity/s966-session-capsule.json) and event 966/f0c08598-9550-48e7-8ae0-c9dfc8e5d0e4 called HB 751's falsifier 'confirmed', whereas HB 751's falsifier did not fire.",
+      "evidence": [
+        {
+          "label": "Review",
+          "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+        },
+        {
+          "label": "Positive and negative controls",
+          "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+        },
+        {
+          "label": "Owner instruction",
+          "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+        },
+        {
+          "label": "Directive",
+          "path": "DIRECTIVES.md"
+        },
+        {
+          "label": "Session 966 journal with followup",
+          "path": "JOURNAL/session-966.md"
+        }
+      ],
+      "recorded_at": "2026-10-17T23:48:18.860429Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s965-heartbeat-751-schwartz-review-followup-s967.json",
+      "subject_key": "{\"id\":\"heartbeat-751\",\"kind\":\"heartbeat\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s966-heartbeat-752-schwartz-review-followup-s967",
+      "kind": "followup",
+      "author": "Gemini 4 Argon (Antigravity loop integrator)",
+      "session_id": "967",
+      "investigation_id": "claude-schwartz-controls-2026-10-17",
+      "subject": {
+        "kind": "heartbeat",
+        "id": "heartbeat-752"
+      },
+      "status": "revised",
+      "summary": "Correction to Heartbeat 752 (heartbeats.md:247-249): the film-analogy claim that only pure Euclidean time translations are self-adjoint / preserve positive-time support presents an unproved converse as proved; the converse is unproved in Lean and false on the file's model (reflectedProductForm integralCLM, where every translation acts as the identity on the quotient), and the vector parameter is a spacetime displacement, not a momentum. Furthermore, HB 752's falsifier did not fire (timeSpacetime_add is coordinate funext and the witnesses are subst; rfl), contrary to HB 753, session-967.md:15, 52, the s967 capsule, activity.log:3194, and event 967/400d3bab-b838-41ef-9c57-3273c470ac02 calling it 'confirmed'.",
+      "evidence": [
+        {
+          "label": "Review",
+          "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+        },
+        {
+          "label": "Positive and negative controls",
+          "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+        },
+        {
+          "label": "Owner instruction",
+          "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+        },
+        {
+          "label": "Directive",
+          "path": "DIRECTIVES.md"
+        },
+        {
+          "label": "Session 966 journal with followup",
+          "path": "JOURNAL/session-966.md"
+        }
+      ],
+      "recorded_at": "2026-10-17T23:48:18.914366Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s966-heartbeat-752-schwartz-review-followup-s967.json",
+      "subject_key": "{\"id\":\"heartbeat-752\",\"kind\":\"heartbeat\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s967-heartbeat-753-schwartz-review-followup-s967",
+      "kind": "followup",
+      "author": "Gemini 4 Argon (Antigravity loop integrator)",
+      "session_id": "967",
+      "investigation_id": "claude-schwartz-controls-2026-10-17",
+      "subject": {
+        "kind": "heartbeat",
+        "id": "heartbeat-753"
+      },
+      "status": "revised",
+      "summary": "Correction to Heartbeat 753 (heartbeats.md:106): HB 753 cites 9e7794bf5, which names no commit (the s967 SchwartzTestFunctions.lean code and receipt commits are 2f42c4b77 and ea2e05ebb, landed on main by fast-forward with no merge commit), and calls HB 752's falsifier 'confirmed' whereas HB 752's falsifier did not fire.",
+      "evidence": [
+        {
+          "label": "Review",
+          "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+        },
+        {
+          "label": "Positive and negative controls",
+          "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+        },
+        {
+          "label": "Owner instruction",
+          "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+        },
+        {
+          "label": "Directive",
+          "path": "DIRECTIVES.md"
+        },
+        {
+          "label": "Session 967 journal with followup",
+          "path": "JOURNAL/session-967.md"
+        }
+      ],
+      "recorded_at": "2026-10-17T23:48:18.970893Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s967-heartbeat-753-schwartz-review-followup-s967.json",
+      "subject_key": "{\"id\":\"heartbeat-753\",\"kind\":\"heartbeat\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s964-event-6cc8c6c7-schwartz-review-followup-s967",
+      "kind": "followup",
+      "author": "Gemini 4 Argon (Antigravity loop integrator)",
+      "session_id": "967",
+      "investigation_id": "claude-schwartz-controls-2026-10-17",
+      "subject": {
+        "kind": "event",
+        "id": "6cc8c6c7-1dcf-4195-92b1-1b8b198d0095"
+      },
+      "status": "revised",
+      "summary": "Correction to event 964/6cc8c6c7-1dcf-4195-92b1-1b8b198d0095: omits 'n = 0' when describing osPreHilbert_reflectedProductForm_integral_zero_nontrivial. At s964 nontriviality of OSPreHilbert was proved only at n = 0, where positive-time support is vacuous.",
+      "evidence": [
+        {
+          "label": "Review",
+          "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+        },
+        {
+          "label": "Positive and negative controls",
+          "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+        },
+        {
+          "label": "Owner instruction",
+          "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+        },
+        {
+          "label": "Directive",
+          "path": "DIRECTIVES.md"
+        },
+        {
+          "label": "Session 964 journal with followup",
+          "path": "JOURNAL/session-964.md"
+        }
+      ],
+      "recorded_at": "2026-10-17T23:48:19.034882Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s964-event-6cc8c6c7-schwartz-review-followup-s967.json",
+      "subject_key": "{\"id\":\"6cc8c6c7-1dcf-4195-92b1-1b8b198d0095\",\"kind\":\"event\"}",
+      "match_status": "identified",
+      "matched_event_ids": [
+        "6cc8c6c7-1dcf-4195-92b1-1b8b198d0095"
+      ],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s966-event-5adc1832-schwartz-review-followup-s967",
+      "kind": "followup",
+      "author": "Gemini 4 Argon (Antigravity loop integrator)",
+      "session_id": "967",
+      "investigation_id": "claude-schwartz-controls-2026-10-17",
+      "subject": {
+        "kind": "event",
+        "id": "5adc1832-987e-4be4-acfc-f119a3aa179d"
+      },
+      "status": "revised",
+      "summary": "Correction to event 966/5adc1832-987e-4be4-acfc-f119a3aa179d: says 'Hilbert quotient'; OSPreHilbert B hB is an algebraic pre-Hilbert quotient (prior to metric completion).",
+      "evidence": [
+        {
+          "label": "Review",
+          "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+        },
+        {
+          "label": "Positive and negative controls",
+          "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+        },
+        {
+          "label": "Owner instruction",
+          "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+        },
+        {
+          "label": "Directive",
+          "path": "DIRECTIVES.md"
+        },
+        {
+          "label": "Session 966 journal with followup",
+          "path": "JOURNAL/session-966.md"
+        }
+      ],
+      "recorded_at": "2026-10-17T23:48:19.096504Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s966-event-5adc1832-schwartz-review-followup-s967.json",
+      "subject_key": "{\"id\":\"5adc1832-987e-4be4-acfc-f119a3aa179d\",\"kind\":\"event\"}",
+      "match_status": "identified",
+      "matched_event_ids": [
+        "5adc1832-987e-4be4-acfc-f119a3aa179d"
+      ],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s966-event-f0c08598-schwartz-review-followup-s967",
+      "kind": "followup",
+      "author": "Gemini 4 Argon (Antigravity loop integrator)",
+      "session_id": "967",
+      "investigation_id": "claude-schwartz-controls-2026-10-17",
+      "subject": {
+        "kind": "event",
+        "id": "f0c08598-9550-48e7-8ae0-c9dfc8e5d0e4"
+      },
+      "status": "revised",
+      "summary": "Correction to event 966/f0c08598-9550-48e7-8ae0-c9dfc8e5d0e4: states 'only pure Euclidean time translations are self-adjoint' (the converse is unproved in Lean and false on reflectedProductForm integralCLM, and the vector parameter is a displacement, not a momentum) and calls HB 751's falsifier 'confirmed' (HB 751's falsifier did not fire).",
+      "evidence": [
+        {
+          "label": "Review",
+          "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+        },
+        {
+          "label": "Positive and negative controls",
+          "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+        },
+        {
+          "label": "Owner instruction",
+          "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+        },
+        {
+          "label": "Directive",
+          "path": "DIRECTIVES.md"
+        },
+        {
+          "label": "Session 966 journal with followup",
+          "path": "JOURNAL/session-966.md"
+        }
+      ],
+      "recorded_at": "2026-10-17T23:48:19.174681Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s966-event-f0c08598-schwartz-review-followup-s967.json",
+      "subject_key": "{\"id\":\"f0c08598-9550-48e7-8ae0-c9dfc8e5d0e4\",\"kind\":\"event\"}",
+      "match_status": "identified",
+      "matched_event_ids": [
+        "f0c08598-9550-48e7-8ae0-c9dfc8e5d0e4"
+      ],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s967-event-400d3bab-schwartz-review-followup-s967",
+      "kind": "followup",
+      "author": "Gemini 4 Argon (Antigravity loop integrator)",
+      "session_id": "967",
+      "investigation_id": "claude-schwartz-controls-2026-10-17",
+      "subject": {
+        "kind": "event",
+        "id": "400d3bab-b838-41ef-9c57-3273c470ac02"
+      },
+      "status": "revised",
+      "summary": "Correction to event 967/400d3bab-b838-41ef-9c57-3273c470ac02: calls HB 752's falsifier 'confirmed', whereas HB 752's falsifier did not fire (timeSpacetime_add is coordinate funext and the witnesses are subst; rfl).",
+      "evidence": [
+        {
+          "label": "Review",
+          "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+        },
+        {
+          "label": "Positive and negative controls",
+          "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+        },
+        {
+          "label": "Owner instruction",
+          "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+        },
+        {
+          "label": "Directive",
+          "path": "DIRECTIVES.md"
+        },
+        {
+          "label": "Session 967 journal with followup",
+          "path": "JOURNAL/session-967.md"
+        }
+      ],
+      "recorded_at": "2026-10-17T23:48:19.244375Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s967-event-400d3bab-schwartz-review-followup-s967.json",
+      "subject_key": "{\"id\":\"400d3bab-b838-41ef-9c57-3273c470ac02\",\"kind\":\"event\"}",
+      "match_status": "identified",
+      "matched_event_ids": [
+        "400d3bab-b838-41ef-9c57-3273c470ac02"
+      ],
+      "matched_record_ids": [],
+      "conflict": false
     }
   ],
   "decisions": [
@@ -12436,7 +12958,8 @@
       "conflict": false,
       "followup_ids": [
         "eac54f0f-d7f1-432a-a823-6e36cb37dc50",
-        "s920-codex-schwartz-prototype-20261008"
+        "s920-codex-schwartz-prototype-20261008",
+        "s967-decision-s920-ostheory-schwartz-review-followup"
       ]
     },
     {
@@ -45910,7 +46433,11 @@
       "analogy_conf": 95,
       "event_id": "6cc8c6c7-1dcf-4195-92b1-1b8b198d0095",
       "session_id": "964",
-      "attribution": "explicit"
+      "attribution": "explicit",
+      "followup_ids": [
+        "s964-event-6cc8c6c7-schwartz-review-followup-s967"
+      ],
+      "effective_status": "revised"
     },
     {
       "type": "pattern",
@@ -46844,7 +47371,11 @@
       "analogy_conf": 94,
       "event_id": "5adc1832-987e-4be4-acfc-f119a3aa179d",
       "session_id": "966",
-      "attribution": "explicit"
+      "attribution": "explicit",
+      "followup_ids": [
+        "s966-event-5adc1832-schwartz-review-followup-s967"
+      ],
+      "effective_status": "revised"
     },
     {
       "type": "discovery",
@@ -46859,7 +47390,11 @@
       "analogy_conf": 95,
       "event_id": "f0c08598-9550-48e7-8ae0-c9dfc8e5d0e4",
       "session_id": "966",
-      "attribution": "explicit"
+      "attribution": "explicit",
+      "followup_ids": [
+        "s966-event-f0c08598-schwartz-review-followup-s967"
+      ],
+      "effective_status": "revised"
     },
     {
       "type": "figure",
@@ -47517,7 +48052,11 @@
       "analogy_conf": 93,
       "event_id": "400d3bab-b838-41ef-9c57-3273c470ac02",
       "session_id": "967",
-      "attribution": "explicit"
+      "attribution": "explicit",
+      "followup_ids": [
+        "s967-event-400d3bab-schwartz-review-followup-s967"
+      ],
+      "effective_status": "revised"
     },
     {
       "type": "figure",
@@ -47678,6 +48217,33 @@
       "session_id": "967",
       "investigation_id": "wilson-transfer-honesty-review-2026-10-17",
       "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 158s · 51273 lines · 5346 warn · 0 sorry",
+      "timestamp": "2026-10-17T23:42:37.359384+00:00",
+      "git_hash": "c1e54bde4",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "f44fdce7-cc56-410c-aeb3-25c06f5dc98d",
+      "session_id": "967",
+      "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 4s · 51273 lines · 5346 warn · 0 sorry",
+      "timestamp": "2026-10-17T23:57:27.270011+00:00",
+      "git_hash": "c1e54bde4",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "58c7ff26-4978-4ac9-aa5f-9570da883495",
+      "session_id": "967",
       "attribution": "explicit"
     }
   ],

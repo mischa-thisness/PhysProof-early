@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T22:31:05.145007+00:00",
+  "generated": "2026-10-18T00:26:22.752901+00:00",
   "axioms": [
     {
       "name": "ArisesFromOrthogonalizingEvolution",
@@ -2883,6 +2883,17 @@
       ]
     },
     {
+      "node_id": "theophyseval_gemini_compiled",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "cubitt_perez_wolf_encoding",
+        "cubitt_perez_wolf_encoding_computable",
+        "cubitt_perez_wolf_encoding_halting",
+        "finite_lattice_gap_decidable_axiom"
+      ]
+    },
+    {
       "node_id": "transfer",
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
@@ -2940,7 +2951,55 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "aharonov_bohm_interference",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "aharonov_bohm_interference_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "aharonov_bohm_local_detection_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "aharonov_bohm_local_measurement",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "aharonov_bohm_phase_channel",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "aharonov_bohm_phase_channel_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "aharonov_bohm_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "aharonov_bohm_visibility",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "aharonov_bohm_visibility_bridge",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -2953,6 +3012,12 @@
     },
     {
       "node_id": "analytic_vector",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "antibunching_background_bridge",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -3001,6 +3066,12 @@
     },
     {
       "node_id": "asymptotic_freedom_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "attempted_measurement_trials",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -3222,6 +3293,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "binary_readout_channel",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "black_hole_shadow_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3300,6 +3377,18 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "branching_state_cuts",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "branching_state_fidelity",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "buzek_hillery_cloner",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3312,13 +3401,55 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "canonical_feedback_work",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "capstone_vacuity_audit",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
     },
     {
+      "node_id": "casimir_calibration_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "casimir_energy_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "casimir_finite_motion_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "casimir_local_gap_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "casimir_potential_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "casimir_qhe_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "casimir_resonance_bridge",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -3403,6 +3534,12 @@
     },
     {
       "node_id": "classical_broadcast",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "classical_hom_phase_bound",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -3840,6 +3977,18 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "finite_ensemble_witness",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "finite_metrology_estimator",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "fock",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3901,6 +4050,24 @@
     },
     {
       "node_id": "gaussian",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "ghz_bipartition_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "ghz_bipartition_map",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "ghz_fidelity_witness",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4086,6 +4253,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "hom_detection_response",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "hom_dip_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4188,6 +4361,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "josephson_dynamics_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "josephson_relation",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4195,6 +4374,12 @@
     },
     {
       "node_id": "josephson_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "josephson_two_mode",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4404,6 +4589,60 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "metrology_confidence",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "metrology_confidence_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "metrology_detection_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "metrology_detection_channel",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "metrology_estimator_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "metrology_optimal_phase",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "metrology_optimal_phase_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "metrology_sensitivity",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "metrology_sensitivity_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "minkowski_causal",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4458,6 +4697,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "neutron_gravity_phase",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "neutron_interferometry_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4506,7 +4751,55 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "page_wootters_clock_povm",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "page_wootters_clock_povm_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "page_wootters_conditioning",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "page_wootters_conditioning_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "page_wootters_finite_window",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "page_wootters_finite_window_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "page_wootters_time_emergence_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "page_wootters_two_time_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "page_wootters_two_time_instrument",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4543,6 +4836,12 @@
     },
     {
       "node_id": "perron_frobenius",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "photon_counting_background",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4662,6 +4961,24 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "qd_attempted_trials_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_biseparable_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_branching_b_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "qd_broadcast_circuit",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4675,6 +4992,12 @@
     },
     {
       "node_id": "qd_density_operator",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_density_witness_bridge",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4722,6 +5045,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "qd_readout_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "qd_redundancy",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4729,6 +5058,12 @@
     },
     {
       "node_id": "qd_region_capacity",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_repeated_witness_bridge",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4794,6 +5129,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "repeated_measurement_witness",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "revelephant_bridge",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4854,6 +5195,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "semiclassical_photon_counting",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "semigroup",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4891,6 +5238,24 @@
     },
     {
       "node_id": "solar_compute_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "sorkin_detector_response",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "sorkin_ensemble_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "sorkin_ensemble_estimator",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -5034,6 +5399,18 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "theophyseval_gemini_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "thermal_partition_noise",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "tight_binding",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -5041,6 +5418,42 @@
     },
     {
       "node_id": "top_quark_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "torsional_calibration",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "torsional_energy",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "torsional_finite_motion",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "torsional_local_potential",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "torsional_potential_error",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "torsional_resonance",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -5240,11 +5653,11 @@
       "4": 68,
       "5": 1
     },
-    "avg_trust_level": 1.82,
-    "avg_node_trust_level": 1.82,
+    "avg_trust_level": 1.73,
+    "avg_node_trust_level": 1.73,
     "avg_axiom_level": 3.21,
-    "nodes_total": 508,
-    "nodes_at_level_0_1": 384,
+    "nodes_total": 576,
+    "nodes_at_level_0_1": 451,
     "nodes_at_level_3_plus": 96,
     "degenerate_statement_count": 9,
     "degenerate_statement_unmatched": []

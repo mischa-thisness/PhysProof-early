@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-17T16:14:39-06:00 -->
+<!-- Last updated: 2026-10-17T18:28:12-06:00 -->
 
 ## Current Project State
 
@@ -28,8 +28,8 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - Open: 8 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 32 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 40 (= open + permanent)
-- Done: 651 — 561 genuine · 69 axiom-discharged · 21 specified (conditional-form)
-- Done (historical): 822 — 157 excluded as stale: 132 vanished, 23 missing-file, 2 now-axiom (provenance recount 2026-06-16)
+- Done: 652 — 561 genuine · 70 axiom-discharged · 21 specified (conditional-form)
+- Done (historical): 823 — 157 excluded as stale: 132 vanished, 23 missing-file, 2 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 8
 - Blocked: 0
@@ -53,9 +53,9 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
        967 sessions
 
 ### Next Priority
-From `JOURNAL/session-967.md` § What should happen next (2026-10-17 — Gemini followup) (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-967.md` § What should happen next (2026-10-17 — Schwartz review & final integration followup) (journal prose; the decision records below are the tracked queue):
 
-Extend `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` with multi-step log-convexity ratio monotonicity for the forward-time translation semigroup `osTimeTranslate` on `OSPreHilbert B hB`, and await the Claude rename branch (`claude-transfer-renames-2026-10-17`) and a genuine one-step slice-to-slice transfer operator before queueing lattice transfer-operator or area-law claims.
+OS layer (repair project `os-test-functions`): specify reflection positivity, clustering and nondegenerate mass-gap controls before joint consumer migration. A decay or gap statement needs an explicit, labelled gap hypothesis or a concrete model with nontrivial dynamics. On the lattice and grid layers, construct a genuine one-step slice-to-slice transfer operator before queueing lattice transfer-operator or area-law claims.
 
 Open decisions recorded for session 967 (`JOURNAL/continuity/`):
 - `s967-one-step-slice-transfer-prerequisite` (open, Gemini 4 Argon (Antigravity loop integrator)): Before queueing work on transfer-operator spectral gaps, vacuum-preserving transfer operators, or Euclidean n-step correlation decay on the Wilson lattice, construct a genuine one-step slice-to-slice transfer operator (distinct from the side-4 link-reflection Gram operator…

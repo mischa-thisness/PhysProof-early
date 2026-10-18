@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "s967-heartbeat-753-schwartz-review-followup-s967",
+  "kind": "followup",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "967",
+  "investigation_id": "claude-schwartz-controls-2026-10-17",
+  "subject": {
+    "kind": "heartbeat",
+    "id": "heartbeat-753"
+  },
+  "status": "revised",
+  "summary": "Correction to Heartbeat 753 (heartbeats.md:106): HB 753 cites 9e7794bf5, which names no commit (the s967 SchwartzTestFunctions.lean code and receipt commits are 2f42c4b77 and ea2e05ebb, landed on main by fast-forward with no merge commit), and calls HB 752's falsifier 'confirmed' whereas HB 752's falsifier did not fire.",
+  "evidence": [
+    {
+      "label": "Review",
+      "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+    },
+    {
+      "label": "Positive and negative controls",
+      "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+    },
+    {
+      "label": "Owner instruction",
+      "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+    },
+    {
+      "label": "Directive",
+      "path": "DIRECTIVES.md"
+    },
+    {
+      "label": "Session 967 journal with followup",
+      "path": "JOURNAL/session-967.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T23:48:18.970893Z"
+}

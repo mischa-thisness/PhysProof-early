@@ -16,6 +16,8 @@ authoritative ledger.
 
 ### Standalone
 
+- **[`theophyseval-gpt6/`](theophyseval-gpt6/)** — *From Physics Benchmark Answers to Lean Certificates: A Local Audit of TheoPhysEval in PhysProof* (17 October 2026), authored by GPT-6-Astra through Codex. Eight audit-assisted calculations, a source audit, and scoped Lean certificates; official execution status is dated in the manuscript and is separate from the local calculations. Canonical source: [`main.tex`](theophyseval-gpt6/main.tex); reading edition: [`index.html`](theophyseval-gpt6/index.html); public evidence summary: [`publication-audit.json`](theophyseval-gpt6/publication-audit.json). `build_web.py --check` verifies source/HTML freshness without generating a PDF. Prepared route: `/theophyseval-gpt6`; publication requires a live readback receipt.
+
 - **[`heritable-whole/`](heritable-whole/)** — *The Heritable Whole: A causal framework for computational life* (V1.0, 2026-10-09). Research synthesis connecting computational abiogenesis, biological integration and causal interventions. Distinguishes replication, population establishment, integration and hereditary persistence, with explicit model assumptions, proposed experiments and interactive figures. Canonical manuscript: [`paper.md`](heritable-whole/paper.md); [`build.py`](heritable-whole/build.py) produces the self-contained HTML edition. Existing Lean anchors are background and a formalization roadmap; the paper adds no new Lean theorem or empirical validation result. Route: [physproof.thisness.us/heritable-whole](https://physproof.thisness.us/heritable-whole). Status: **V1.0 research synthesis · publication prepared; verify the publication receipt**. The permanent papers listing remains after the temporary header feature expires on October 24, 2026 at 06:00 UTC.
 
 - **`awareness/`** — *The Participatory Proof* (V4.1, 2026-07-26). Introduces the four-condition AWARENESS structural predicate and shows PhysProof satisfies it. V3 (session 612) is the audit-driven strengthening — condition independence (`Independence.lean`), the awareness/consciousness separation model (`Separation.lean`), and the honest interval-membership A4 over a real nine-entry PDG/CODATA benchmark (`Empirical.lean`); V3.1 (session 613) adds the §3.5 deepfake-medium objection, anchored to the Chiang reply. Lean anchors: [`PhysProof/Foundations/Awareness/`](../PhysProof/Foundations/Awareness/) (14 files). Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness). Status: **LIVE · V4.1**.
@@ -67,6 +69,7 @@ authoritative ledger.
 
 | Paper | Latest version | Date | Lean anchors | Deploy |
 |-------|----------------|------|--------------|--------|
+| theophyseval-gpt6 | Local audit | 2026-10-17 | `Validation/TheoPhysEvalGPT6Test.lean` (scoped certificates; see manuscript) | Prepared at /theophyseval-gpt6; verify publication receipt |
 | heritable-whole | V1.0 research synthesis | 2026-10-09 | Existing anchors discussed as background; proposed formalization, no new Lean theorem | Prepared at /heritable-whole; verify receipt |
 | awareness | V4.1 | 2026-07-26 | `Foundations/Awareness/` (14 files) | LIVE |
 | aware-sun | V4.1 | 2026-07-26 | `Foundations/Awareness/Sun.lean` + `Foundations/InformationThermodynamics/{SolarComputeSubstrate,GaiaSimulation}.lean` + `Validation/SolarComputeTest.lean` | LIVE |

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T22:25:45.157472+00:00",
+  "generated": "2026-10-18T00:14:56.656123+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -273,9 +273,9 @@
       "severity": "medium",
       "kind": "claim_without_resolvable_type",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 467,
+      "line": 468,
       "claim_phrase": "at compile time",
-      "claim_excerpt": "g \u2014 remains cited, not derived: Fearn & Loudon, \"Theory of two-photon interference\", JOSA B 6, 917 (1989). Flip test: any drift of the value literal (e.g. 0.05 or 0.55 digit slip) fails this equality at compile time; the derived side is a mathematical constant with no external-data drift. Mirrors `mandelstam_tamm_match",
+      "claim_excerpt": "niversal upper bound of 1/2 over all classical phase laws: the two-phase control in that module reaches 1. Flip test: any drift of the value literal (e.g. 0.05 or 0.55 digit slip) fails this equality at compile time; the derived side is a mathematical constant with no external-data drift. Mirrors `mandelstam_tamm_match",
       "backing_type": null,
       "backing_type_site": null,
       "backing_kind": null,
@@ -704,14 +704,14 @@
     }
   ],
   "stats": {
-    "files_scanned": 761,
-    "type_formers_found": 721,
+    "files_scanned": 833,
+    "type_formers_found": 742,
     "decorative_type_formers": 8,
     "enforcement_claims_found": 29,
     "claims_corroborated_by_rigid_type": 10,
     "claims_unresolvable": 19,
-    "parse_failures": 188,
-    "parse_failures_typelike": 6,
+    "parse_failures": 204,
+    "parse_failures_typelike": 8,
     "critical": 0,
     "high": 1,
     "medium": 19,

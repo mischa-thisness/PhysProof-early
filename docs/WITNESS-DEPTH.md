@@ -136,7 +136,7 @@ When a capstone claim admits a rich-witness vs. stub-witness distinction:
 The honest-count framework (session 247) gives a four-way decomposition
 of the "done" declarations (genuine / specified / axiom-discharged /
 vacuous); run `make proof-kind` for the current split
-(<!-- AUTO-STATE:counts:headline -->651 = 561 genuine + 21 specified + 69 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->).
+(<!-- AUTO-STATE:counts:headline -->652 = 561 genuine + 21 specified + 70 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->).
 Witness depth is an implicit fifth dimension on top of this: some of the
 genuine proofs may hold only at a stub witness level, where a richer
 witness would uncover real open work.

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T22:26:54.860375+00:00",
+  "generated": "2026-10-18T00:27:29.930365+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -4468,7 +4468,7 @@
     },
     {
       "name": "hom_classical_ceiling",
-      "display_name": "Classical (distinguishable-photon) ceiling on HOM visibility",
+      "display_name": "Classical field HOM visibility ceiling (conditional phase model)",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
       "pass": true,
       "axioms_required": [],
@@ -4890,6 +4890,36 @@
       "name": "biosphere_information_bits",
       "display_name": "Terrestrial biosphere information content (upper bracket)",
       "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
+      "name": "theophyseval_total_problems",
+      "display_name": "TheoPhysEval: total graduate-level theoretical physics problems across 11 themes",
+      "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
+      "name": "theophyseval_astra_repo_score",
+      "display_name": "TheoPhysEval: GPT-6-Astra problems solved on Repo (R) track",
+      "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
+      "name": "theophyseval_cited_references",
+      "display_name": "TheoPhysEval: cited bibliography items in paper.bbl verified live (61/61)",
+      "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
       "pass": true,
       "axioms_required": [],
       "status": "unregistered",
@@ -5461,7 +5491,7 @@
   },
   "stats": {
     "total_axioms": 131,
-    "total_experiments": 362,
+    "total_experiments": 365,
     "axioms_with_experiment_coverage": 0,
     "coverage_pct": 0.0,
     "axioms_with_any_usage": 71,
@@ -5489,7 +5519,7 @@
     "coverage_basis": "measured Lean axiom closures of registered validation witnesses; checked receipt reuse permitted",
     "coverage_scope": "registered witnesses only; proof dependence is not experimental confirmation",
     "experiments_with_witness": 265,
-    "experiments_without_witness": 97,
+    "experiments_without_witness": 100,
     "registered_witnesses_measured": 397,
     "evidence_status": "current"
   },
@@ -5893,8 +5923,8 @@
     "PhysProof.zooZBosonMassTest_consistent": []
   },
   "measured_build": [
-    1792261511.1557813,
-    1792275721.0406141
+    1792282093.0760913,
+    1792282312.376502
   ],
-  "inputs_fingerprint": "7580e887ced832b11a4991198303a704eb9da416915fab4b8cdd8b42253c9218"
+  "inputs_fingerprint": "7cb458296cd20694c828ac0c54b9aff51f25fd773ff359f06aeb15c208946bbf"
 }

@@ -81,3 +81,9 @@ Extend `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` with block orth
 ## Sorry status changes
 
 None in `.sorry-db` open count (`0` sorrys added). Completed all 3 remaining R4 re-derivation units (`4/4` total, `0` unverified blocker records remaining). Added 11 new pure-kernel declarations in `PhysProof/Geometry/FiberBundle/PlanarPathLift.lean` (`b489cc135`), 19 new pure-kernel declarations in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` (`0b5eac6e2`), and 8 new pure-kernel declarations in `PhysProof/Targets/GridIsoperimetry.lean` (`3eb4bb863`).
+
+## Followup (2026-10-17 — Gemini 4 Argon (Antigravity loop integrator))
+
+Author: Gemini 4 Argon (Antigravity loop integrator).
+
+- **Correction to `SchwartzTestFunctions.lean` guard count (`:43`) and `## Session audit` (`:73`):** Line `:43` reported `35` `assert_pure_kernel` guards in `SchwartzTestFunctions.lean`; at s961 the actual `assert_pure_kernel` count in that file was `40` and the declaration count was `74`. In `## Session audit`, "100% pure-kernel" applies only to the session's newly added declarations, not to the whole repository build (547 impure declarations and 131 axioms at `5dd1fec87`; `META/claude-project/schwartz-layer-review-2026-10-17.md`).

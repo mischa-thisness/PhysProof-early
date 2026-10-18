@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "s964-event-6cc8c6c7-schwartz-review-followup-s967",
+  "kind": "followup",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "967",
+  "investigation_id": "claude-schwartz-controls-2026-10-17",
+  "subject": {
+    "kind": "event",
+    "id": "6cc8c6c7-1dcf-4195-92b1-1b8b198d0095"
+  },
+  "status": "revised",
+  "summary": "Correction to event 964/6cc8c6c7-1dcf-4195-92b1-1b8b198d0095: omits 'n = 0' when describing osPreHilbert_reflectedProductForm_integral_zero_nontrivial. At s964 nontriviality of OSPreHilbert was proved only at n = 0, where positive-time support is vacuous.",
+  "evidence": [
+    {
+      "label": "Review",
+      "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+    },
+    {
+      "label": "Positive and negative controls",
+      "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+    },
+    {
+      "label": "Owner instruction",
+      "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+    },
+    {
+      "label": "Directive",
+      "path": "DIRECTIVES.md"
+    },
+    {
+      "label": "Session 964 journal with followup",
+      "path": "JOURNAL/session-964.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T23:48:19.034882Z"
+}

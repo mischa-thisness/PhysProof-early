@@ -8,6 +8,7 @@ export const PAPER_TOPICS = {
 };
 
 export const PAPER_GUIDES = {
+  "/theophyseval-gpt6": {"topics": ["physics", "verification"], "contribution": "Eight audit-assisted local calculations, a source audit, and Lean certificates distinguish numerical evidence from formal guarantees.", "limit": "Audit-assisted calculations and scoped Lean certificates do not establish an official benchmark score or new physics. Execution status is dated in the paper."},
   '/awareness': { topics:['cognition','verification'], contribution:'Four structural conditions for awareness, exhibited at two witness grades.', limit:'Entails no consciousness, sentience or moral status.' },
   '/in-verse': { topics:['verification','cognition'], contribution:'A taxonomy of formalization failures, with partial bridges to AWARENESS.', limit:'The correspondence is constructed; three philosophical gaps remain admitted.' },
   '/validation-as-proof': { topics:['verification','physics'], contribution:'How measured benchmarks constrain a formal theory through explicit comparisons and falsifiers.', limit:'Agreement with a benchmark does not establish a theory of the world.' },

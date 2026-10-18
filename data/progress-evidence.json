@@ -383,9 +383,9 @@
       "before": "Osterwalder-Seiler reflection positivity was specialized to d = 4, L = 4, and rectangle bounds on general even tori stopped at raw power inequalities.",
       "after": "For every dimension d and even side length L = 2m, the Wilson link-reflection (Osterwalder-Seiler) Gram kernel exp(-\u03b2 S(glue X Y)) has a nonnegative quadratic form (WilsonOSTransferKernel) and a countable feature-series Gram factorization of the scalar reflection pairing (WilsonTransferSquareRoot), while all rectangles 1 \u2264 I, J \u2264 2m on SU(2) at \u03b2 > 0 satisfy the rectangle lower bound W(1,1)^(I\u00b7J) \u2264 W(I,J) and the corresponding upper bound 0 \u2264 -log W(I,J)/(I\u00b7J) \u2264 -log W(1,1) (WilsonEvenTorusRectangleTower; this is an upper bound on -log W(I,J)/(I\u00b7J), the opposite direction of a positive-string-tension area law), alongside strong-coupling covariance decay across d \u2265 2 and torus sup-distance. Separately, on the fixed side-4, d = 4 torus only (HalfSpace \u03bd = ConfigSpace N (HalfEdge \u03bd)), the link-reflection Gram operator WilsonTransferL2.transfer is a positive self-adjoint L\u00b2 contraction with a CFC operator square root whose powers satisfy multi-step Cauchy-Schwarz, consecutive three-step log-convexity (Re \u27e8f, T^(n+1) f\u27e9)\u00b2 \u2264 Re \u27e8f, T^n f\u27e9 \u00b7 Re \u27e8f, T^(n+2) f\u27e9, power-kernel collapsing (T^(n+1) f = 0 \u2194 T f = 0), orthogonal decomposition relative to the \u03b2 = 0 constant state unitState, and compression fluctuationTransfer = fluctuationProj * T * fluctuationProj (which at \u03b2 = 0 vanishes by idempotence of the rank-one projection, and at \u03b2 > 0 is a compression rather than a spectral restriction because T is not proved to fix unitState).",
       "source": {
-        "name": "PhysProof.WilsonEvenTorusRectangleTower.effective_stringTension_even_box_bounds",
+        "name": "PhysProof.WilsonEvenTorusRectangleTower.neg_log_wilsonW_even_box_div_IJ_bounds",
         "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
-        "line": 609
+        "line": 651
       },
       "supporting_sources": [
         {

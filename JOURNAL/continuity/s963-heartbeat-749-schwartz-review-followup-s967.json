@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "s963-heartbeat-749-schwartz-review-followup-s967",
+  "kind": "followup",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "967",
+  "investigation_id": "claude-schwartz-controls-2026-10-17",
+  "subject": {
+    "kind": "heartbeat",
+    "id": "heartbeat-749"
+  },
+  "status": "revised",
+  "summary": "Correction to Heartbeat 749 (heartbeats.md:668, 670) and JOURNAL/session-963.md:20, 68: at s963 no 'shifted positive-time bump' existed in any version of SchwartzTestFunctions.lean. reflectedProductForm_integral_ne_zero proves only that the form is nonzero on Test n evaluated at unitBump n, which is not positive-time for n >= 1; nothing at s963 proved the quotient OSPreHilbert nontrivial (a positive-time shiftedBump and every-n nontriviality were added on 2026-10-17 in SchwartzPositiveControls.lean). The plain-language gloss (confidence 94) also omitted that at s963 the only witness in SchwartzTestFunctions.lean (reflectedProductForm L) had rank <= 1 and identity time evolution, and that the single-order quotient is not the OS reconstruction space.",
+  "evidence": [
+    {
+      "label": "Review",
+      "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+    },
+    {
+      "label": "Positive and negative controls",
+      "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+    },
+    {
+      "label": "Owner instruction",
+      "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+    },
+    {
+      "label": "Directive",
+      "path": "DIRECTIVES.md"
+    },
+    {
+      "label": "Session 963 journal with followup",
+      "path": "JOURNAL/session-963.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T23:48:18.737753Z"
+}

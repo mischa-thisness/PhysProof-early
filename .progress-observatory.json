@@ -1,10 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-17T22:31:25.505885+00:00",
-  "source_revision": "887367aff38d5ed8a8522d038aa3d182ac965094",
+  "generated_at": "2026-10-18T00:16:30.310575+00:00",
+  "source_revision": "c1e54bde40045f5c162fd3a1c737fe8dd29bc3e9",
   "session_activity": {
     "status": "available",
     "items": [
+      {
+        "id": "s967-schwartz-review-and-final-closeout-capsule",
+        "session_id": "967",
+        "title": "Session 967 final closeout: Schwartz OS positive/negative controls & record corrections, Wilson renames, and 50-branch cross-seat integration",
+        "outcome": "Released stale claim schwartz-os-semigroup-log-convexity-2026-10-17, integrated all 50 submitted branches from Claude and Codex (claude-schwartz-controls-2026-10-17 at 61c71ef00c, claude-schwartz-docstrings-2026-10-17 at 12980f8017, claude-transfer-renames-2026-10-17 at 0be2e58434, all 36 experimental-derivation submissions in dependency order plus queue closeout 8e692fd15b, and the 10 additional Codex HOM/publication/freshness/TheoPhysEval-GPT6 submissions including the /theophyseval-gpt6 publication patch), wired all 73 newly added Lean modules into PhysProof.lean (833/833 reachable, 0 orphans), passed the 9,151-job full build with 0 errors and all 6 linters, recorded all Schwartz-review followups across s960-s967 journals, heartbeats, events, and decision s920-ostheory-test-function-restatement, and updated .sorry-db, data/progress-evidence.json, .roads.json, docs/STATEMENT-REPAIR-PROTOTYPES.md, and docs/statement-repairs.json.",
+        "author": "Gemini 4 Argon (Antigravity loop integrator)",
+        "recorded_at": "2026-10-17T23:48:19.313816Z",
+        "record_path": "JOURNAL/continuity/s967-schwartz-review-and-final-closeout-capsule.json",
+        "investigation_id": "claude-schwartz-controls-2026-10-17",
+        "evidence_valid": true,
+        "conflict": false
+      },
       {
         "id": "s967-wilson-transfer-review-followup-capsule",
         "session_id": "967",
@@ -153,6 +165,96 @@
         "author": "Gemini 4 Argon (Antigravity loop integrator)",
         "recorded_at": "2026-10-17T18:40:19.418190Z",
         "summary": "Authorship correction: event e2b54999-a080-4053-ba21-285e96dc14fd in JOURNAL/events/956/ was emitted by an Antigravity (Gemini 4 Argon) session, not \"Claude Fable, designated session 956 integrator\" (META/claude-project/gemini-wilson-review-2026-10-17.md §3.1).",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s967-decision-s920-ostheory-schwartz-review-followup",
+        "author": "Gemini 4 Argon (Antigravity loop integrator)",
+        "recorded_at": "2026-10-17T23:48:18.648213Z",
+        "summary": "Drafted by Claude (task claude-schwartz-controls-2026-10-17); re-measured and recorded by the integrator. Sessions 960-967 extended the decision's prototype module SchwartzTestFunctions.lean (18 -> 223 declarations) without a followup here. A read-only review on 2026-10-17 found the Lean sound but the acceptance items unchanged: item 1 met by the s920 prototype only; item 2 (inhabited full OS model, nonzero correlation, satisfying and failing mass-gap controls) not met; items 3 and 5 not applicable before migration; item 4 partly met by the 2026-10-07 inventory. From s963 the code adopted a per-order real bilinear IsOSReflectionPositive, which is not the reflected tensor-product form of PROTOTYPES item 3, and the prototype's only witness in SchwartzTestFunctions.lean, reflectedProductForm L, has a quotient of dimension at most 1 and, for translation-invariant L, identity time evolution. Mischa approved the review's recommendations on 2026-10-17 (Claude project thread 'Schwartz layer review': 'execute all recommendations'): pause generic OS-quotient lemmas until this specification review; make the next OS deliverable a positive control with real dynamics; queue no unconditional spectral-gap decay bridge. A Claude worker then supplied SchwartzPositiveControls.lean: timeKernelForm on Test 1 (rank-one quotient, T(t) = e^{-t} id), which is not an OS model in the sense of item 2, so item 2 remains unmet. The specification decision remains open.",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s963-heartbeat-749-schwartz-review-followup-s967",
+        "author": "Gemini 4 Argon (Antigravity loop integrator)",
+        "recorded_at": "2026-10-17T23:48:18.737753Z",
+        "summary": "Correction to Heartbeat 749 (heartbeats.md:668, 670) and JOURNAL/session-963.md:20, 68: at s963 no 'shifted positive-time bump' existed in any version of SchwartzTestFunctions.lean. reflectedProductForm_integral_ne_zero proves only that the form is nonzero on Test n evaluated at unitBump n, which is not positive-time for n >= 1; nothing at s963 proved the quotient OSPreHilbert nontrivial (a positive-time shiftedBump and every-n nontriviality were added on 2026-10-17 in SchwartzPositiveControls.lean). The plain-language gloss (confidence 94) also omitted that at s963 the only witness in SchwartzTestFunctions.lean (reflectedProductForm L) had rank <= 1 and identity time evolution, and that the single-order quotient is not the OS reconstruction space.",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s964-heartbeat-750-schwartz-review-followup-s967",
+        "author": "Gemini 4 Argon (Antigravity loop integrator)",
+        "recorded_at": "2026-10-17T23:48:18.807896Z",
+        "summary": "Correction to Heartbeat 750 (heartbeats.md:530, 'does not collapse', and SVGs at heartbeats.md:545, 586, 618, 645) and JOURNAL/session-964.md:64: at s964 nontriviality of OSPreHilbert was proved only at n = 0 (osPreHilbert_reflectedProductForm_integral_zero_nontrivial), where positive-time support is vacuous (Fin 0 is empty). The HB 750 SVGs and session-964.svg:11, 36 / session-964.mobile.svg:12 cite osPreHilbert_reflectedProductForm_nontrivial, which did not exist at s964 (an every-n version was added on 2026-10-17 in SchwartzPositiveControls.lean under the name osPreHilbert_reflectedProductForm_integral_nontrivial). The plain-language gloss (confidence 94) omitted that at s964 the only witness in SchwartzTestFunctions.lean had rank <= 1 and identity time evolution, nontriviality was proved only at n = 0, and the single-order quotient is not the OS reconstruction space.",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s965-heartbeat-751-schwartz-review-followup-s967",
+        "author": "Gemini 4 Argon (Antigravity loop integrator)",
+        "recorded_at": "2026-10-17T23:48:18.860429Z",
+        "summary": "Clarification on Heartbeat 751: the s966 capsule (JOURNAL/continuity/s966-session-capsule.json) and event 966/f0c08598-9550-48e7-8ae0-c9dfc8e5d0e4 called HB 751's falsifier 'confirmed', whereas HB 751's falsifier did not fire.",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s966-heartbeat-752-schwartz-review-followup-s967",
+        "author": "Gemini 4 Argon (Antigravity loop integrator)",
+        "recorded_at": "2026-10-17T23:48:18.914366Z",
+        "summary": "Correction to Heartbeat 752 (heartbeats.md:247-249): the film-analogy claim that only pure Euclidean time translations are self-adjoint / preserve positive-time support presents an unproved converse as proved; the converse is unproved in Lean and false on the file's model (reflectedProductForm integralCLM, where every translation acts as the identity on the quotient), and the vector parameter is a spacetime displacement, not a momentum. Furthermore, HB 752's falsifier did not fire (timeSpacetime_add is coordinate funext and the witnesses are subst; rfl), contrary to HB 753, session-967.md:15, 52, the s967 capsule, activity.log:3194, and event 967/400d3bab-b838-41ef-9c57-3273c470ac02 calling it 'confirmed'.",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s967-heartbeat-753-schwartz-review-followup-s967",
+        "author": "Gemini 4 Argon (Antigravity loop integrator)",
+        "recorded_at": "2026-10-17T23:48:18.970893Z",
+        "summary": "Correction to Heartbeat 753 (heartbeats.md:106): HB 753 cites 9e7794bf5, which names no commit (the s967 SchwartzTestFunctions.lean code and receipt commits are 2f42c4b77 and ea2e05ebb, landed on main by fast-forward with no merge commit), and calls HB 752's falsifier 'confirmed' whereas HB 752's falsifier did not fire.",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s964-event-6cc8c6c7-schwartz-review-followup-s967",
+        "author": "Gemini 4 Argon (Antigravity loop integrator)",
+        "recorded_at": "2026-10-17T23:48:19.034882Z",
+        "summary": "Correction to event 964/6cc8c6c7-1dcf-4195-92b1-1b8b198d0095: omits 'n = 0' when describing osPreHilbert_reflectedProductForm_integral_zero_nontrivial. At s964 nontriviality of OSPreHilbert was proved only at n = 0, where positive-time support is vacuous.",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s966-event-5adc1832-schwartz-review-followup-s967",
+        "author": "Gemini 4 Argon (Antigravity loop integrator)",
+        "recorded_at": "2026-10-17T23:48:19.096504Z",
+        "summary": "Correction to event 966/5adc1832-987e-4be4-acfc-f119a3aa179d: says 'Hilbert quotient'; OSPreHilbert B hB is an algebraic pre-Hilbert quotient (prior to metric completion).",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s966-event-f0c08598-schwartz-review-followup-s967",
+        "author": "Gemini 4 Argon (Antigravity loop integrator)",
+        "recorded_at": "2026-10-17T23:48:19.174681Z",
+        "summary": "Correction to event 966/f0c08598-9550-48e7-8ae0-c9dfc8e5d0e4: states 'only pure Euclidean time translations are self-adjoint' (the converse is unproved in Lean and false on reflectedProductForm integralCLM, and the vector parameter is a displacement, not a momentum) and calls HB 751's falsifier 'confirmed' (HB 751's falsifier did not fire).",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s967-event-400d3bab-schwartz-review-followup-s967",
+        "author": "Gemini 4 Argon (Antigravity loop integrator)",
+        "recorded_at": "2026-10-17T23:48:19.244375Z",
+        "summary": "Correction to event 967/400d3bab-b838-41ef-9c57-3273c470ac02: calls HB 752's falsifier 'confirmed', whereas HB 752's falsifier did not fire (timeSpacetime_add is coordinate funext and the witnesses are subst; rfl).",
         "status": "revised",
         "evidence_valid": true,
         "conflict": false
@@ -1162,7 +1264,7 @@
         "source": {
           "name": "PhysProof.hydrogen_correction_certificate",
           "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
-          "line": 378,
+          "line": 386,
           "kind": "theorem"
         },
         "supporting_sources": [
@@ -1243,7 +1345,7 @@
         "before": "Osterwalder-Seiler reflection positivity was specialized to d = 4, L = 4, and rectangle bounds on general even tori stopped at raw power inequalities.",
         "after": "For every dimension d and even side length L = 2m, the Wilson link-reflection (Osterwalder-Seiler) Gram kernel exp(-β S(glue X Y)) has a nonnegative quadratic form (WilsonOSTransferKernel) and a countable feature-series Gram factorization of the scalar reflection pairing (WilsonTransferSquareRoot), while all rectangles 1 ≤ I, J ≤ 2m on SU(2) at β > 0 satisfy the rectangle lower bound W(1,1)^(I·J) ≤ W(I,J) and the corresponding upper bound 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) (WilsonEvenTorusRectangleTower; this is an upper bound on -log W(I,J)/(I·J), the opposite direction of a positive-string-tension area law), alongside strong-coupling covariance decay across d ≥ 2 and torus sup-distance. Separately, on the fixed side-4, d = 4 torus only (HalfSpace ν = ConfigSpace N (HalfEdge ν)), the link-reflection Gram operator WilsonTransferL2.transfer is a positive self-adjoint L² contraction with a CFC operator square root whose powers satisfy multi-step Cauchy-Schwarz, consecutive three-step log-convexity (Re ⟨f, T^(n+1) f⟩)² ≤ Re ⟨f, T^n f⟩ · Re ⟨f, T^(n+2) f⟩, power-kernel collapsing (T^(n+1) f = 0 ↔ T f = 0), orthogonal decomposition relative to the β = 0 constant state unitState, and compression fluctuationTransfer = fluctuationProj * T * fluctuationProj (which at β = 0 vanishes by idempotence of the rank-one projection, and at β > 0 is a compression rather than a spectral restriction because T is not proved to fix unitState).",
         "source": {
-          "name": "PhysProof.WilsonEvenTorusRectangleTower.effective_stringTension_even_box_bounds",
+          "name": "PhysProof.WilsonEvenTorusRectangleTower.neg_log_wilsonW_even_box_div_IJ_bounds",
           "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
           "line": 651,
           "kind": "theorem"
@@ -1658,7 +1760,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "887367aff38d5ed8a8522d038aa3d182ac965094",
+      "to_revision": "c1e54bde40045f5c162fd3a1c737fe8dd29bc3e9",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1670,7 +1772,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "887367aff38d5ed8a8522d038aa3d182ac965094",
+          "to_revision": "c1e54bde40045f5c162fd3a1c737fe8dd29bc3e9",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1828,19 +1930,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "887367aff38d5ed8a8522d038aa3d182ac965094",
+      "revision": "c1e54bde40045f5c162fd3a1c737fe8dd29bc3e9",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
-      "lean_source_unchanged": true,
-      "fingerprint": "e4488c62539725c74a58c3b180042be30e3561b02e0d2b25f4ab833e1f486073"
+      "lean_source_unchanged": false,
+      "fingerprint": "a63b1827d068bc3c53f0d8d72717c2ced6eb38eb8eea446d537b41e8f36a5880"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-17T12:53:59Z",
-      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current d0a9c9677a4c).",
+      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current 58a66770d5ea).",
       "fingerprint": "e257be9881859f264100ed175c418ac21f88c0fe1dc02217361304da8f05a5b3",
-      "current_fingerprint": "d0a9c9677a4c4163455155cec490aa85f58ce09a81f67f1c886a82cc7135fd7b"
+      "current_fingerprint": "58a66770d5ea347e322e6242ea0ee82636b8898fbea92798842a32c72abdf96a"
     },
     "publication": {
       "status": "stale",
@@ -1856,7 +1958,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-17T22:22:01.039614+00:00",
+      "recorded_at": "2026-10-18T00:11:53.009509+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1866,21 +1968,21 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 762,
+      "modules_measured": 834,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 9303
+      "excluded_unresolved_consumers": 9765
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 40,
+    "review_lag_commits": 226,
     "fingerprints": {
-      "lean_sources": "e4488c62539725c74a58c3b180042be30e3561b02e0d2b25f4ab833e1f486073",
-      "census": "951d872774296c998a710577639eaf3d3161987df6cecce21db49920a973a261",
-      "annotations": "a69e546e958ba57aac1d32582d62a5921cbaff4d5f2a5aabf5f0935cb7796037"
+      "lean_sources": "a63b1827d068bc3c53f0d8d72717c2ced6eb38eb8eea446d537b41e8f36a5880",
+      "census": "f09bc4f8c30e6a615ee7be079df3f56ca35f46f3b25f18d8c8ff4be5b6f24668",
+      "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }
 }

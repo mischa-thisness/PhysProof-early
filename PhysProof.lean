@@ -92,7 +92,41 @@ import PhysProof.Validation.PageWoottersTimeEmergenceTest
 import PhysProof.Validation.UltimateLaptopTest
 import PhysProof.Validation.SolarComputeTest
 import PhysProof.Validation.CrossValidation
+import PhysProof.Validation.CondensedMatter.CasimirResonanceBridge
+import PhysProof.Validation.CondensedMatter.CasimirCalibrationBridge
+import PhysProof.Validation.CondensedMatter.CasimirFiniteMotionBridge
+import PhysProof.Validation.CondensedMatter.CasimirEnergyBridge
+import PhysProof.Validation.CondensedMatter.CasimirPotentialBridge
+import PhysProof.Validation.CondensedMatter.CasimirLocalGapBridge
+import PhysProof.Validation.CondensedMatter.JosephsonDynamicsBridge
+import PhysProof.Validation.CondensedMatter.ThermalPartitionBridge
+import PhysProof.Validation.MetrologySensitivityBridge
+import PhysProof.Validation.MetrologyOptimalPhaseBridge
+import PhysProof.Validation.MetrologyDetectionBridge
+import PhysProof.Validation.MetrologyEstimatorBridge
+import PhysProof.Validation.MetrologyConfidenceBridge
+import PhysProof.Validation.PageWoottersConditioningBridge
+import PhysProof.Validation.PageWoottersClockPOVMBridge
+import PhysProof.Validation.PageWoottersTwoTimeBridge
+import PhysProof.Validation.PageWoottersFiniteWindowBridge
+import PhysProof.Validation.QuantumInfo.AharonovBohmInterferenceBridge
+import PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge
+import PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge
+import PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge
+import PhysProof.Validation.QuantumInfo.AntibunchingSourceTest
+import PhysProof.Validation.QuantumInfo.AntibunchingBackgroundBridge
+import PhysProof.Validation.QuantumInfo.GHZBipartitionBridge
+import PhysProof.Validation.QuantumInfo.QDBiseparableBridge
+import PhysProof.Validation.QuantumInfo.QDBranchingBBridge
+import PhysProof.Validation.QuantumInfo.QDDensityWitnessBridge
+import PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge
+import PhysProof.Validation.QuantumInfo.QDReadoutBridge
+import PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge
+import PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge
+import PhysProof.Validation.TheoPhysEvalGeminiTest
+import PhysProof.Validation.TheoPhysEvalGPT6Test
 import PhysProof.Foundations.InformationThermodynamics.ThermoTriangle
+import PhysProof.Foundations.InformationThermodynamics.CanonicalFeedback
 import PhysProof.Foundations.InformationThermodynamics.UltimateLaptop
 import PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate
 import PhysProof.Foundations.InformationThermodynamics.GaiaSimulation
@@ -310,6 +344,34 @@ import PhysProof.Physics.Quantum.CloningOptimality
 import PhysProof.Physics.Quantum.MandelstamTammConstant
 import PhysProof.Physics.Quantum.DirichletBox
 import PhysProof.Physics.Quantum.PostselectedTeleportation
+import PhysProof.Physics.Quantum.AharonovBohmInterference
+import PhysProof.Physics.Quantum.AharonovBohmVisibility
+import PhysProof.Physics.Quantum.AharonovBohmPhaseChannel
+import PhysProof.Physics.Quantum.AharonovBohmLocalMeasurement
+import PhysProof.Physics.Quantum.GHZFidelityWitness
+import PhysProof.Physics.Quantum.GHZBipartitionMap
+import PhysProof.Physics.Quantum.BranchingStateFidelity
+import PhysProof.Physics.Quantum.BranchingStateCuts
+import PhysProof.Physics.Quantum.FiniteEnsembleWitness
+import PhysProof.Physics.Quantum.RepeatedMeasurementWitness
+import PhysProof.Physics.Quantum.BinaryReadoutChannel
+import PhysProof.Physics.Quantum.AttemptedMeasurementTrials
+import PhysProof.Physics.Quantum.MetrologySensitivity
+import PhysProof.Physics.Quantum.MetrologyOptimalPhase
+import PhysProof.Physics.Quantum.MetrologyDetectionChannel
+import PhysProof.Physics.Quantum.FiniteMetrologyEstimator
+import PhysProof.Physics.Quantum.MetrologyConfidence
+import PhysProof.Physics.Quantum.PageWoottersConditioning
+import PhysProof.Physics.Quantum.PageWoottersClockPOVM
+import PhysProof.Physics.Quantum.PageWoottersTwoTimeInstrument
+import PhysProof.Physics.Quantum.PageWoottersFiniteWindow
+import PhysProof.Physics.Quantum.NeutronGravityPhase
+import PhysProof.Physics.Quantum.SemiclassicalPhotonCounting
+import PhysProof.Physics.Quantum.PhotonCountingBackground
+import PhysProof.Physics.Quantum.SorkinDetectorResponse
+import PhysProof.Physics.Quantum.SorkinEnsembleEstimator
+import PhysProof.Physics.Quantum.ClassicalHOM
+import PhysProof.Physics.Quantum.HOMDetectionResponse
 
 -- Physics: Cosmology — Quantum Cyclic Universe (Carroll-Diachenko-Dulani 2026, arXiv:2605.30405)
 import PhysProof.Physics.Cosmology.CyclicUniverse.Spectrum
@@ -328,6 +390,15 @@ import PhysProof.Physics.CondensedMatter.BlochTheory
 import PhysProof.Physics.CondensedMatter.BandGap
 import PhysProof.Physics.CondensedMatter.BCSGapRatio
 import PhysProof.Physics.CondensedMatter.JosephsonRelation
+import PhysProof.Physics.CondensedMatter.JosephsonTwoMode
+import PhysProof.Physics.CondensedMatter.PartitionNoise
+import PhysProof.Physics.CondensedMatter.ThermalPartitionNoise
+import PhysProof.Physics.CondensedMatter.TorsionalResonance
+import PhysProof.Physics.CondensedMatter.TorsionalCalibration
+import PhysProof.Physics.CondensedMatter.TorsionalFiniteMotion
+import PhysProof.Physics.CondensedMatter.TorsionalEnergy
+import PhysProof.Physics.CondensedMatter.TorsionalPotentialError
+import PhysProof.Physics.CondensedMatter.TorsionalLocalPotential
 
 -- Physics: QFT Free Fields & Fock Space
 import PhysProof.Physics.QFT.FreeField.FockSpace
@@ -340,6 +411,7 @@ import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 import PhysProof.Physics.QFT.Axioms.OSTheoryCollapse
 import PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions
+import PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls
 import PhysProof.Physics.QFT.Axioms.HaagKastler
 import PhysProof.Physics.QFT.Axioms.Reconstruction
 -- Physics: QFT Constructive Methods & Renormalization
@@ -749,6 +821,7 @@ import PhysProof.Foundations.InformationTheory.CompassionateDecisionAudit
 import PhysProof.Foundations.InformationTheory.PrequentialProgress
 import PhysProof.Foundations.InformationTheory.BayesLearnerProgress
 import PhysProof.Foundations.Metatheory.SchmidhuberCompiled
+import PhysProof.Foundations.Metatheory.TheoPhysEvalGemini
 import PhysProof.Interactive.Explore
 
 -- ============================================================

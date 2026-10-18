@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T22:25:44.882520+00:00",
+  "generated": "2026-10-18T00:14:56.299370+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -325,7 +325,7 @@
     {
       "decl": "toyabe_info_engine_work_ratio",
       "file": "PhysProof/Validation/InformationEngineTest.lean",
-      "line": 235,
+      "line": 236,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (an energy) AND a dimensionless cue (a ratio of like quantities; a fraction of unity; a count or information measure; explicitly relative / in units of another quantity) \u2014 the tag may be right, but nothing in-source says which",
@@ -1415,9 +1415,9 @@
     }
   ],
   "coverage": {
-    "measurements_parsed": 397,
+    "measurements_parsed": 405,
     "by_dimension": {
-      "dimensionless": 295,
+      "dimensionless": 303,
       "energy": 56,
       "frequency": 11,
       "mass_": 9,
@@ -1428,22 +1428,22 @@
       "area": 2,
       "charge": 2
     },
-    "dimensionless_count": 295,
-    "dimensionless_fraction": 0.7431,
+    "dimensionless_count": 303,
+    "dimensionless_fraction": 0.7481,
     "dimensionless_breakdown": {
-      "allowlisted": 172,
+      "allowlisted": 174,
       "flagged": 49,
-      "unclassified": 45,
+      "unclassified": 51,
       "suppressed": 29
     },
     "suppressed": 29
   },
   "stats": {
-    "files_scanned": 761,
+    "files_scanned": 833,
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
-    "measurements_parsed": 397,
-    "statements_scanned": 15266,
+    "measurements_parsed": 405,
+    "statements_scanned": 16496,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
     "findings_total": 133,

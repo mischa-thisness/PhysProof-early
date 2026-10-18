@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "s967-schwartz-review-and-final-closeout-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "967",
+  "investigation_id": "claude-schwartz-controls-2026-10-17",
+  "investigation_ids": [
+    "claude-schwartz-controls-2026-10-17",
+    "claude-schwartz-docstrings-2026-10-17",
+    "claude-transfer-renames-2026-10-17",
+    "experimental-derivation-loop-2026-10-17"
+  ],
+  "title": "Session 967 final closeout: Schwartz OS positive/negative controls & record corrections, Wilson renames, and 50-branch cross-seat integration",
+  "outcome": "Released stale claim schwartz-os-semigroup-log-convexity-2026-10-17, integrated all 50 submitted branches from Claude and Codex (claude-schwartz-controls-2026-10-17 at 61c71ef00c, claude-schwartz-docstrings-2026-10-17 at 12980f8017, claude-transfer-renames-2026-10-17 at 0be2e58434, all 36 experimental-derivation submissions in dependency order plus queue closeout 8e692fd15b, and the 10 additional Codex HOM/publication/freshness/TheoPhysEval-GPT6 submissions including the /theophyseval-gpt6 publication patch), wired all 73 newly added Lean modules into PhysProof.lean (833/833 reachable, 0 orphans), passed the 9,151-job full build with 0 errors and all 6 linters, recorded all Schwartz-review followups across s960-s967 journals, heartbeats, events, and decision s920-ostheory-test-function-restatement, and updated .sorry-db, data/progress-evidence.json, .roads.json, docs/STATEMENT-REPAIR-PROTOTYPES.md, and docs/statement-repairs.json.",
+  "changes": [
+    "Merged 50 submitted Claude and Codex branches in dependency order onto main and wired 73 new modules into PhysProof.lean (833/833 modules reachable, 9,151/9,151 build jobs passed).",
+    "Applied /theophyseval-gpt6 publication patch and updated data/progress-evidence.json, .roads.json, docs/STATEMENT-REPAIR-PROTOTYPES.md, docs/statement-repairs.json, and .sorry-db (Wightman_massGap_implies_OS_massGap).",
+    "Appended dated followups for s960-s967 journals, HB 749-753, events 964/6cc8c6c7, 966/5adc1832, 966/f0c08598, 967/400d3bab, and decision s920-ostheory-test-function-restatement."
+  ],
+  "uncertainty": "Decision s920-ostheory-test-function-restatement remains open: the per-order bilinear IsOSReflectionPositive adopted at s963 has not been reviewed against PROTOTYPES item 3 (the reflected tensor-product form across orders), and item 2 (inhabited full OS model with satisfying and failing mass-gap controls) remains unmet.",
+  "next_decision": "OS layer (repair project os-test-functions): specify reflection positivity, clustering and nondegenerate mass-gap controls before joint consumer migration. A decay or gap statement needs an explicit, labelled gap hypothesis or a concrete model with nontrivial dynamics. On the lattice and grid layers, construct a genuine one-step slice-to-slice transfer operator before queueing lattice transfer-operator or area-law claims.",
+  "evidence": [
+    {
+      "label": "Review",
+      "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+    },
+    {
+      "label": "Positive and negative controls",
+      "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+    },
+    {
+      "label": "Owner instruction",
+      "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
+    },
+    {
+      "label": "Directive",
+      "path": "DIRECTIVES.md"
+    },
+    {
+      "label": "Codex 36-lane closeout handoff",
+      "path": "META/experimental-derivation-loop-2026-10-17/gemini-deployment-handoff-2254.md"
+    },
+    {
+      "label": "Claude Wilson renames receipt",
+      "path": "META/claude-transfer-renames-2026-10-17/receipt.json"
+    },
+    {
+      "label": "Session 967 journal",
+      "path": "JOURNAL/session-967.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T23:48:19.313816Z"
+}

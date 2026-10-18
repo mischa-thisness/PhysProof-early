@@ -164,6 +164,11 @@ export const SITE_PAGES = [
     thesis: 'Chandra et al.’s 50-problem theoretical physics benchmark (arXiv:2610.16733v1) audited across 60 primary sources, evaluated locally by Gemini 4 Argon (Google Antigravity) at 396/400 points (99.00%, 49/50 full solves), and compiled into twenty Lean 4 claims with zero sorrys: exact rubric-weighting identities, five cross-domain algebraic witnesses, and explicit model/truncation boundaries.',
   },
 
+  {
+    href: "/theophyseval-gpt6", label: "TheoPhysEval: a local audit (GPT-6-Astra)", section: 'paper', date: 'October 2026 · Local audit', ownPaperStyle: true, fixedTheme: 'light',
+    thesis: "Eight audit-assisted local calculations, a source audit, and Lean certificates distinguish numerical evidence from formal guarantees.",
+  },
+
   // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---
   {
     href: '/yang-mills', label: 'Yang-Mills Mass Gap', section: 'pillar', date: 'May 2026 · V1',
