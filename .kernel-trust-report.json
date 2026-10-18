@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T02:18:48.111274+00:00",
+  "generated": "2026-10-18T03:42:41.009717+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1557,6 +1557,7 @@
     "PhysProof.Algebra.LieGroup.Representations": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SOConnectivity": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SU2Irreps": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.SU2Sphere": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup": "kernel-pure",
     "PhysProof.Analysis.ComplexAnalysis.Hadamard.CartanBounds": "kernel-pure",
     "PhysProof.Analysis.ComplexAnalysis.Hadamard.Counting": "kernel-pure",
@@ -1596,6 +1597,7 @@
     "PhysProof.Analysis.Matrix.KroneckerMulVec": "kernel-pure",
     "PhysProof.Analysis.Matrix.UnitaryGroupCompact": "kernel-pure",
     "PhysProof.Analysis.Measure.Cylindrical": "kernel-pure",
+    "PhysProof.Analysis.Measure.CylindricalExtension": "kernel-pure",
     "PhysProof.Analysis.Measure.Kolmogorov": "kernel-pure",
     "PhysProof.Analysis.Measure.SignedRiesz": "kernel-pure",
     "PhysProof.Analysis.ModularTheory.CanonicalCalculus": "kernel-pure",
@@ -2390,9 +2392,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 836,
-    "modules": 836,
-    "import_edges": 1839,
+    "files_scanned": 838,
+    "modules": 838,
+    "import_edges": 1846,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2411,7 +2413,7 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 753,
+      "kernel-pure": 755,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
