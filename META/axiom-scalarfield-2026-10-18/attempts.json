@@ -1,0 +1,48 @@
+{
+  "author": "Codex ScalarField axiom worker",
+  "investigation_id": "axiom-scalarfield-2026-10-18",
+  "session_id": null,
+  "source_sha256": "0bacda88d05adbdd548f05d2489697c47cb3e05934a0ec16ceb6aa8556ec71cf",
+  "strategies": [
+    {
+      "target": "freeScalarField_poincareRep_one_axiom",
+      "kind": "mathlib-lookup",
+      "query": "isometry_of_inner, injective_of_inner, LinearMap.norm_map_iff_inner_map_map, inner_self_eq_zero",
+      "finding": "Inner-product preservation implies injectivity; direct proof uses inner_self_eq_zero and map_sub."
+    },
+    {
+      "target": "freeScalarField_poincareRep_one_axiom",
+      "kind": "direct",
+      "strategy": "U(1) is idempotent by multiplicativity and injective by inner-product preservation; cancel it."
+    },
+    {
+      "target": "freeScalarField_poincareRep_one_axiom",
+      "kind": "counterexample-control",
+      "strategy": "Zero operator is idempotent but does not preserve inner products on complex scalars; demonstrates the unitarity assumption is essential to this algebraic argument."
+    },
+    {
+      "target": "freeScalarField_momentum_selfAdjoint_axiom",
+      "kind": "mathlib-and-repo-lookup",
+      "finding": "UnboundedOperator.ext identifies operators with equal graphs; stones_theorem_reverse proves every strongly continuous unitary group generator self-adjoint."
+    },
+    {
+      "target": "freeScalarField_momentum_selfAdjoint_axiom",
+      "kind": "direct",
+      "strategy": "Use both existing graph-inclusion clauses of freeScalarField_translations_generated_axiom to identify P_mu with G.generator, then apply Stone reverse."
+    }
+  ],
+  "attempt_history_lookup": "attempt-log.py --show returned no sorry found for both targets; no canonical database mutated.",
+  "proof_limits": "Targets remove independent assumptions but retain named project axioms; no new physical constructor, spectrum claim, or full free-field construction.",
+  "compiler_outcomes": [
+    {
+      "log": "targeted-build-01.log",
+      "exit": 0,
+      "note": "Both proof bodies compiled without repair on first attempt."
+    },
+    {
+      "log": "targeted-build-02.log",
+      "exit": 0,
+      "note": "Final direct constructor closure print and new guard line wrapping compiled."
+    }
+  ]
+}
