@@ -45,10 +45,11 @@ measure or action is defined.
   `decayRate β`. Both are `abs_covariance_four_*_of_siteDist` of the bridge
   with `K = 4`, `MF = MG = 1`.
 * `abs_axisTwoPoint_uniform_floor` — the exponent the bridge yields is the
-  natural-number floor `k = (n − 4) / 2`; `abs_axisTwoPoint_uniform_real` —
+  natural-number floor `k = (n − 4) / 2` (factor `2^{−⌊(n − 4)/2⌋}`, agreeing
+  with `2^{−(n − 4)/2}` only for even `n`); `abs_axisTwoPoint_uniform_real` —
   since `⌊(n − 4)/2⌋ ≥ (n − 5)/2`, this is `|cov| ≤ (12/5) · exp (−((log 2)/2)
-  · (n − 5))`: **the decay per unit of lattice separation `n` is at rate
-  `(log 2)/2`**, i.e. a factor `2^{−(n − 4)/2}`. The bridge's `log 2` is per
+  · (n − 5))`, i.e. a factor `2^{−(n − 5)/2}`: **the decay per unit of lattice
+  separation `n` is at rate `(log 2)/2`**. The bridge's `log 2` is per
   unit of its own graph cutoff, not per unit of `n`.
 * `covariance_spatialConfig`, `axisTwoPoint_translate` (general `d`, every
   real `β`): the axis two-point covariance at base site `x` equals the one at

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T00:30:06.123167+00:00",
+  "generated": "2026-10-18T02:18:38.687472+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -11331,6 +11331,78 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "four_rectangle_m2_witness",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoopClustering.lean",
+      "line": 477,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 16,
+      "top_level_arity": 16,
+      "conjunct_heads": [
+        null,
+        null,
+        null,
+        "Disjoint",
+        "SeparatedAt",
+        "Continuous",
+        "Continuous",
+        "DependsOn",
+        "DependsOn",
+        null,
+        null,
+        "loopObservable",
+        "loopObservable",
+        null,
+        null,
+        null
+      ],
+      "proof_components": 16,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 5,
+          "conjunct_j": 6,
+          "text_i": "Continuous (loopObservable (N := 2) fourRectangleA)",
+          "text_j": "Continuous (loopObservable (N := 2) fourRectangleB)",
+          "evidence": [
+            {
+              "kind": "shared-proof-component",
+              "detail": "proof components 6 and 7 are identical: `continuous_loopObservable _`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 7,
+          "conjunct_j": 8,
+          "text_i": "DependsOn (loopObservable (N := 2) fourRectangleA) (walkEdges fourRectangleA : Set (Edge 4 4))",
+          "text_j": "DependsOn (loopObservable (N := 2) fourRectangleB) (walkEdges fourRectangleB : Set (Edge 4 4))",
+          "evidence": [
+            {
+              "kind": "shared-proof-component",
+              "detail": "proof components 8 and 9 are identical: `loopObservable_dependsOn_walkEdges _`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 9,
+          "conjunct_j": 10,
+          "text_i": "(\u2200 U, |loopObservable (N := 2) fourRectangleA U| \u2264 1)",
+          "text_j": "(\u2200 U, |loopObservable (N := 2) fourRectangleB U| \u2264 1)",
+          "evidence": [
+            {
+              "kind": "shared-proof-component",
+              "detail": "proof components 10 and 11 are identical: `abs_loopObservable_le_one _`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "moderate"
+    },
+    {
       "name": "intermediate_control",
       "file": "PhysProof/Physics/Quantum/AharonovBohmVisibility.lean",
       "line": 213,
@@ -13154,16 +13226,16 @@
     }
   ],
   "stats": {
-    "files_scanned": 833,
-    "declarations_scanned": 21091,
+    "files_scanned": 836,
+    "declarations_scanned": 21167,
     "predicates_with_arity_ge_3": 149,
     "arity_earned": 1,
     "arity_partially_earned": 0,
     "arity_unaudited": 134,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 563,
-    "theorem_conjunctions_flagged": 33,
+    "theorem_conjunctions_seen": 565,
+    "theorem_conjunctions_flagged": 34,
     "instance_duplicate_components": 57,
-    "total_findings": 101
+    "total_findings": 102
   }
 }

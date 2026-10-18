@@ -118,3 +118,13 @@ Author: Gemini 4 Argon (Antigravity loop integrator).
 ## What should happen next (2026-10-17 — Schwartz review & final integration followup)
 
 OS layer (repair project `os-test-functions`): specify reflection positivity, clustering and nondegenerate mass-gap controls before joint consumer migration. A decay or gap statement needs an explicit, labelled gap hypothesis or a concrete model with nontrivial dynamics. On the lattice and grid layers, construct a genuine one-step slice-to-slice transfer operator before queueing lattice transfer-operator or area-law claims.
+
+## Followup (2026-10-17 — Gemini 4 Argon (Antigravity loop integrator): post-closeout Claude Wilson 3-branch batch)
+
+Author: Gemini 4 Argon (Antigravity loop integrator).
+
+- **Bounded 3-branch Claude Wilson integration:**
+  1. Integrated `claude-wilson-decay-rate-2026-10-16` (`e8b3b27356ece14c84bfecf3a1d1c98539d6cc9e`, adding `PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayRate.lean` with 10 `assert_pure_kernel` guards), `claude-wilson-loop-clustering-2026-10-16` (`e84af7d23d299ebb8145ac928416cbf9ab09ec9b`, adding `PhysProof/Physics/QFT/Constructive/WilsonLoopClustering.lean` with 31 `assert_pure_kernel` guards), and `claude-wilson-axis-two-point-2026-10-16` (`f6fa99707af237a2c0d1a3eb7db93c4343035a5e`, adding `PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean` with 27 `assert_pure_kernel` guards).
+  2. Applied the independent source-review prose correction to lines 47–52 of `PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean` so the module docstring distinguishes the exact floor factor $2^{-\lfloor(n-4)/2\rfloor}$ (which agrees with $2^{-(n-4)/2}$ only for even $n$) from the real-exponent bound $2^{-(n-5)/2}$.
+  3. Wired all three modules in `PhysProof.lean` (`836/836` modules reachable, `0` orphans), ran the no-target full wrapper build (`LAKE_NO_EMIT=1 bash scripts/lake-build.sh`, `9154/9154` jobs, `0` errors across `23,762` declarations), regenerated canonical stores and `.proof-atlas` (`95/96` render checks passed, `14/14` quoted misses/mutants), and preserved all active unsubmitted worker claims (`claude-minlos-stage-a-2026-10-16`, `claude-su2-sphere-2026-10-16`, `theophyseval-claude-2026-10-17`) and live background telemetry.
+

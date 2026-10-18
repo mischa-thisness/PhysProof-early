@@ -186,15 +186,15 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | <!-- AUTO-STATE:lean-files -->833<!-- /AUTO-STATE:lean-files --> |
-| Lines of Lean | <!-- AUTO-STATE:lean-loc -->447581<!-- /AUTO-STATE:lean-loc --> |
+| Lean source files | <!-- AUTO-STATE:lean-files -->836<!-- /AUTO-STATE:lean-files --> |
+| Lines of Lean | <!-- AUTO-STATE:lean-loc -->449036<!-- /AUTO-STATE:lean-loc --> |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | <!-- AUTO-STATE:counts:open -->8<!-- /AUTO-STATE:counts:open --> attackable + <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design (<!-- AUTO-STATE:sorrys:open-tokens -->9<!-- /AUTO-STATE:sorrys:open-tokens --> open/orphan registry records — includes one orphaned DB record with no live declaration) |
 | Headline done | <!-- AUTO-STATE:counts:headline -->652 = 561 genuine + 21 specified + 70 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline --> |
 | Stuck attackable targets | <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> (permanent-by-design admissions are listed separately above) |
-| Axioms | <!-- AUTO-STATE:axioms -->131 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 43 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->1.73<!-- /AUTO-STATE:axioms:trust-avg -->; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> occur in the measured kernel axiom closures of registered validation witnesses; this is proof dependency, not experimental confirmation |
+| Axioms | <!-- AUTO-STATE:axioms -->131 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 43 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->1.72<!-- /AUTO-STATE:axioms:trust-avg -->; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> occur in the measured kernel axiom closures of registered validation witnesses; this is proof dependency, not experimental confirmation |
 | Benchmark rows | <!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->89<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->358 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains; these are recorded benchmark annotations, not a count of independently confirmed theories) |
-| Dashboard nodes | <!-- AUTO-STATE:dashboard-nodes -->576<!-- /AUTO-STATE:dashboard-nodes --> (across phases 0–11) |
+| Dashboard nodes | <!-- AUTO-STATE:dashboard-nodes -->578<!-- /AUTO-STATE:dashboard-nodes --> (across phases 0–11) |
 | Heartbeats ([`heartbeats.md`](heartbeats.md)) | <!-- AUTO-STATE:heartbeats -->779<!-- /AUTO-STATE:heartbeats --> |
 | Development sessions | <!-- AUTO-STATE:session -->967<!-- /AUTO-STATE:session --> |
 | Integrity checks | 22 reported dimensions (frozen — matches `integrity-summary.py` `CHECKS`); <!-- AUTO-STATE:integrity-checks -->49<!-- /AUTO-STATE:integrity-checks --> standalone `make integrity` checks |

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T00:30:16.598817+00:00",
+  "generated": "2026-10-18T02:18:48.111274+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2068,6 +2068,7 @@
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonAxisTwoPoint": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockDynamics": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockKernel": "kernel-pure",
@@ -2092,6 +2093,7 @@
     "PhysProof.Physics.QFT.Constructive.WilsonLinkReflection": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionBounds": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionPositivity": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonLoopClustering": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection": "kernel-pure",
@@ -2108,6 +2110,7 @@
     "PhysProof.Physics.QFT.Constructive.WilsonReflectionPositivity": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayGeneral": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayRate": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure": "kernel-pure",
@@ -2387,9 +2390,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 833,
-    "modules": 833,
-    "import_edges": 1829,
+    "files_scanned": 836,
+    "modules": 836,
+    "import_edges": 1839,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2408,12 +2411,12 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 750,
+      "kernel-pure": 753,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
     "module_tier_pct": {
-      "kernel-pure": 90.0,
+      "kernel-pure": 90.1,
       "compiler-trusted-direct": 0.7,
       "compiler-trusted-transitive": 9.2
     },

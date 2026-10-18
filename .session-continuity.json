@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-18T00:51:45.054692Z",
-  "source_revision": "81a9da5d37a82e31ef962a2832c9ec75929e99d3",
+  "generated_at": "2026-10-18T02:20:05.738304Z",
+  "source_revision": "03c33eea709f2ca38ff4aa8599ff09e798939f7e",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -48367,6 +48367,20 @@
       "channel": "lifecycle",
       "depth": 2,
       "event_id": "e377cb5b-d29f-46c1-abe2-98ec345d64c7",
+      "session_id": "967",
+      "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "session_967_closeout_published",
+      "message": "Session 967 final closeout & publication verified at main=81a9da5d37a82e31ef962a2832c9ec75929e99d3 (following 00:31:45Z pre-guard deploy stop e377cb5b-d29f-46c1-abe2-98ec345d64c7): post-guard whole-tree build clean (9151/9151 jobs), 51/51 submitted tasks integrated in coordination.py, Atlas 896c60a5e016 (656195 B gzipped, 21747 nodes) & session 967 / HB 755 readback verified, header freshness 0 STALE / 0 FIDELITY / 0 REGRESSED (build=clean), autonomous loop stopped.",
+      "timestamp": "2026-10-18T00:55:16.330677+00:00",
+      "git_hash": "81a9da5d3",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "1aa8a5c8-b5c6-4b74-b66b-2a5e353e4fef",
       "session_id": "967",
       "agent": "Gemini 4 Argon (Antigravity loop integrator)",
       "attribution": "explicit"
