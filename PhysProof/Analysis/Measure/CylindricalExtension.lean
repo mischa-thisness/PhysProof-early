@@ -105,6 +105,9 @@ Kolmogorov extension theorem is not yet in Mathlib.
   `t ↦ if t ∈ range (ℚ → ℝ) then t else 0`, used as a negative control showing
   that `ℚ`-additivity and `ℚ`-homogeneity at every rational do not imply
   `ℝ`-homogeneity at `√2` without continuity.
+* `CylindricalMeasure.ratProjectionCharFn : ℝ → ℂ` — the exponential evaluation
+  `t ↦ exp(i ratProjection(t))`, equal to `exp(i q)` on `ℚ` and `1` on
+  irrationals.
 
 ## Main results
 
@@ -130,8 +133,18 @@ Kolmogorov extension theorem is not yet in Mathlib.
   `CylindricalMeasure.exists_unique_extendsAlg` — `ExtendsAlg ν μ` is equivalent
   to `IsProjectiveLimit ν μ.finsetMarginal`, forces `IsProbabilityMeasure ν`, and
   determines `ν : Measure (E → ℝ)` uniquely on the product σ-algebra.
-* `CylindricalMeasure.charFn_eq_integral_of_extendsAlg` — for any algebraic
-  extension `ExtendsAlg ν μ`, `μ.charFn f = ∫ ω, exp(i ω(f)) dν(ω)`.
+* `CylindricalMeasure.charFn_eq_integral_of_extendsAlg`,
+  `CylindricalMeasure.charFn_eq_of_ae_eval_eq`,
+  `CylindricalMeasure.charFn_neg`, `CylindricalMeasure.charFn_sub_symm`,
+  `CylindricalMeasure.norm_charFn_le_one`,
+  `CylindricalMeasure.sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg`,
+  `CylindricalMeasure.re_sum_charFn_sub_nonneg`,
+  `CylindricalMeasure.im_sum_charFn_sub_eq_zero` — for any algebraic
+  extension `ExtendsAlg ν μ`, `μ.charFn f = ∫ ω, exp(i ω(f)) dν(ω)`; consequently,
+  for every cylindrical measure `μ` on `E`, `μ.charFn` is Hermitian-symmetric
+  (`μ.charFn (-f) = conj (μ.charFn f)`), uniformly bounded by `1`
+  (`‖μ.charFn f‖ ≤ 1`), and positive-definite in the Bochner-Minlos sense
+  (`0 ≤ (∑ i, ∑ j, z i * conj(z j) * μ.charFn (f i - f j)).re`).
 * `CylindricalMeasure.map_linearCombination_sub_eq_dirac_zero`,
   `CylindricalMeasure.ae_eval_linearCombination`,
   `CylindricalMeasure.ae_eval_zero`, `CylindricalMeasure.ae_eval_smul`,
@@ -167,10 +180,13 @@ Kolmogorov extension theorem is not yet in Mathlib.
   `CylindricalMeasure.gaussianLine_extension_law_one`,
   `CylindricalMeasure.gaussianLine_ae_eval_eq_mul_one`,
   `CylindricalMeasure.ratProjection_not_real_smul_at_sqrt_two`,
-  `CylindricalMeasure.exists_ratLinear_not_realLinear_at_sqrt_two` — the control
+  `CylindricalMeasure.exists_ratLinear_not_realLinear_at_sqrt_two`,
+  `CylindricalMeasure.not_continuous_ratProjectionCharFn` — the control
   is not the Dirac model, any extension of it has one-point law `gaussianReal 0 1`
-  at `1`, and `ratProjection` shows that `ℚ`-additivity and `ℚ`-homogeneity at
-  every rational do not imply `ℝ`-homogeneity at `√2` without continuity.
+  at `1`, `ratProjection` shows that `ℚ`-additivity and `ℚ`-homogeneity at
+  every rational do not imply `ℝ`-homogeneity at `√2` without continuity, and
+  `ratProjectionCharFn` shows that the induced exponential evaluation
+  `t ↦ exp(i ratProjection(t))` is discontinuous on `ℝ`.
 
 ## Why this matters
 
@@ -430,6 +446,46 @@ theorem charFn_eq_integral_of_extendsAlg (μ : CylindricalMeasure E) (ν : Measu
     (Complex.continuous_ofReal.comp (continuous_apply (0 : Fin 1))))).aestronglyMeasurable
 
 omit [AddCommGroup E] [Module ℝ E] in
+/-- For any `f : E`, the complex exponential evaluation `ω ↦ exp(i ω(f))` is
+measurable on `E → ℝ` (product σ-algebra). -/
+theorem measurable_cexp_eval (f : E) :
+    Measurable (fun ω : E → ℝ => Complex.exp (Complex.I * ((ω f : ℝ) : ℂ))) :=
+  (Complex.continuous_exp.comp (continuous_const.mul
+    Complex.continuous_ofReal)).measurable.comp (measurable_pi_apply f)
+
+omit [AddCommGroup E] [Module ℝ E] in
+/-- For any `f : E`, the complex exponential evaluation `ω ↦ exp(i ω(f))` is
+a.e. strongly measurable on `E → ℝ` (product σ-algebra). -/
+theorem aestronglyMeasurable_cexp_eval (ν : Measure (E → ℝ)) (f : E) :
+    AEStronglyMeasurable (fun ω : E → ℝ => Complex.exp (Complex.I * ((ω f : ℝ) : ℂ))) ν :=
+  (measurable_cexp_eval f).aestronglyMeasurable
+
+omit [AddCommGroup E] [Module ℝ E] in
+/-- Pointwise unit-circle norm of the complex exponential evaluation:
+`‖exp(i ω(f))‖ = 1`. -/
+theorem norm_cexp_eval (ω : E → ℝ) (f : E) :
+    ‖Complex.exp (Complex.I * ((ω f : ℝ) : ℂ))‖ = 1 := by
+  rw [mul_comm, Complex.norm_exp_ofReal_mul_I]
+
+omit [AddCommGroup E] [Module ℝ E] in
+/-- Under any finite measure `ν` on `E → ℝ`, `ω ↦ exp(i ω(f))` is Bochner
+integrable. -/
+theorem integrable_cexp_eval (ν : Measure (E → ℝ)) [IsFiniteMeasure ν] (f : E) :
+    Integrable (fun ω : E → ℝ => Complex.exp (Complex.I * ((ω f : ℝ) : ℂ))) ν :=
+  Integrable.of_bound (aestronglyMeasurable_cexp_eval ν f) 1
+    (Filter.Eventually.of_forall fun ω => by rw [norm_cexp_eval])
+
+/-- If `ExtendsAlg ν μ` and `ω f = ω g` holds `ν`-almost everywhere, then
+`μ.charFn f = μ.charFn g`. -/
+theorem charFn_eq_of_ae_eval_eq (μ : CylindricalMeasure E) (ν : Measure (E → ℝ))
+    (h : ExtendsAlg ν μ) {f g : E} (hfg : ∀ᵐ ω ∂ν, ω f = ω g) :
+    μ.charFn f = μ.charFn g := by
+  rw [charFn_eq_integral_of_extendsAlg μ ν h f, charFn_eq_integral_of_extendsAlg μ ν h g]
+  refine integral_congr_ae ?_
+  filter_upwards [hfg] with ω hω
+  rw [hω]
+
+omit [AddCommGroup E] [Module ℝ E] in
 /-- For any fixed finite family `f : Fin n → E`, target vector `y : E`, and weights
 `c : Fin n → ℝ`, the linearity defect `ω ↦ ω y - ∑ i, c i * ω (f i)` is
 measurable for the product σ-algebra on `E → ℝ`. -/
@@ -536,6 +592,201 @@ theorem ae_eval_sub (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : 
   filter_upwards [ae_eval_add μ ν h x (-y), ae_eval_smul μ ν h (-1 : ℝ) y] with ω hadd hneg
   rw [sub_eq_add_neg, hadd, ← neg_one_smul ℝ y, hneg]
   ring
+
+/-- Under any algebraic extension `ExtendsAlg ν μ` and for any fixed `x : E`,
+`ω (-x) = -ω x` holds `ν`-almost everywhere. -/
+theorem ae_eval_neg (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ)
+    (x : E) :
+    ∀ᵐ ω ∂ν, ω (-x) = -ω x := by
+  filter_upwards [ae_eval_smul μ ν h (-1 : ℝ) x] with ω hω
+  rw [← neg_one_smul ℝ x, hω, neg_one_mul]
+
+/-- Recovering `μ.charFn 0 = 1` directly from any algebraic extension `ExtendsAlg ν μ`
+and `ae_eval_zero`. -/
+theorem charFn_zero_of_extendsAlg (μ : CylindricalMeasure E) (ν : Measure (E → ℝ))
+    (h : ExtendsAlg ν μ) :
+    μ.charFn 0 = 1 := by
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
+  rw [charFn_eq_integral_of_extendsAlg μ ν h 0]
+  have hae : (fun ω : E → ℝ => Complex.exp (Complex.I * ((ω 0 : ℝ) : ℂ))) =ᵐ[ν]
+      fun _ : E → ℝ => (1 : ℂ) := by
+    filter_upwards [ae_eval_zero μ ν h] with ω hω
+    simp [hω]
+  rw [integral_congr_ae hae, integral_const, probReal_univ, one_smul]
+
+/-- Under `ExtendsAlg ν μ`, `μ.charFn (a • f) = ∫ ω, exp(i a ω(f)) dν(ω)`. -/
+theorem charFn_smul_eq_integral_of_extendsAlg (μ : CylindricalMeasure E) (ν : Measure (E → ℝ))
+    (h : ExtendsAlg ν μ) (a : ℝ) (f : E) :
+    μ.charFn (a • f) = ∫ ω : E → ℝ, Complex.exp (Complex.I * (((a * ω f : ℝ) : ℂ))) ∂ν := by
+  rw [charFn_eq_integral_of_extendsAlg μ ν h (a • f)]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_eval_smul μ ν h a f] with ω hω
+  rw [hω]
+
+/-- Under `ExtendsAlg ν μ`, `μ.charFn (f + g) = ∫ ω, exp(i (ω(f) + ω(g))) dν(ω)`. -/
+theorem charFn_add_eq_integral_of_extendsAlg (μ : CylindricalMeasure E) (ν : Measure (E → ℝ))
+    (h : ExtendsAlg ν μ) (f g : E) :
+    μ.charFn (f + g) = ∫ ω : E → ℝ, Complex.exp (Complex.I * (((ω f + ω g : ℝ) : ℂ))) ∂ν := by
+  rw [charFn_eq_integral_of_extendsAlg μ ν h (f + g)]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_eval_add μ ν h f g] with ω hω
+  rw [hω]
+
+/-- Under `ExtendsAlg ν μ`, `μ.charFn (f - g) = ∫ ω, exp(i (ω(f) - ω(g))) dν(ω)`. -/
+theorem charFn_sub_eq_integral_of_extendsAlg (μ : CylindricalMeasure E) (ν : Measure (E → ℝ))
+    (h : ExtendsAlg ν μ) (f g : E) :
+    μ.charFn (f - g) = ∫ ω : E → ℝ, Complex.exp (Complex.I * (((ω f - ω g : ℝ) : ℂ))) ∂ν := by
+  rw [charFn_eq_integral_of_extendsAlg μ ν h (f - g)]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_eval_sub μ ν h f g] with ω hω
+  rw [hω]
+
+/-- Under `ExtendsAlg ν μ`, `μ.charFn (∑ i, c i • f i)` equals the integral of
+`exp(i ∑ i, c i * ω(f i))` over `E → ℝ`. -/
+theorem charFn_linearCombination_eq_integral_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) {n : ℕ} (f : Fin n → E) (c : Fin n → ℝ) :
+    μ.charFn (∑ i, c i • f i) =
+      ∫ ω : E → ℝ, Complex.exp (Complex.I * (((∑ i, c i * ω (f i) : ℝ) : ℂ))) ∂ν := by
+  rw [charFn_eq_integral_of_extendsAlg μ ν h (∑ i, c i • f i)]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_eval_linearCombination μ ν h f c] with ω hω
+  rw [hω]
+
+/-- Pointwise conjugation identity for the unit-circle exponential:
+`exp(i (-r)) = conj(exp(i r))` for every `r : ℝ`. -/
+theorem cexp_I_mul_neg_ofReal (r : ℝ) :
+    Complex.exp (Complex.I * ((-r : ℝ) : ℂ)) =
+      starRingEnd ℂ (Complex.exp (Complex.I * (r : ℂ))) := by
+  rw [← Complex.exp_conj]
+  congr 1
+  simp
+
+/-- Pointwise difference-to-product identity on the unit circle:
+`exp(i (r - s)) = exp(i r) * conj(exp(i s))` for all `r s : ℝ`. -/
+theorem cexp_I_mul_sub_ofReal (r s : ℝ) :
+    Complex.exp (Complex.I * (((r - s : ℝ) : ℂ))) =
+      Complex.exp (Complex.I * (r : ℂ)) *
+        starRingEnd ℂ (Complex.exp (Complex.I * (s : ℂ))) := by
+  rw [← cexp_I_mul_neg_ofReal s, ← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
+
+/-- Under `ExtendsAlg ν μ`, the difference kernel `μ.charFn (f - g)` factors as the
+`L²(ν)` inner product `∫ ω, exp(i ω(f)) * conj(exp(i ω(g))) dν(ω)`. -/
+theorem charFn_sub_eq_integral_mul_conj_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f g : E) :
+    μ.charFn (f - g) =
+      ∫ ω : E → ℝ,
+        Complex.exp (Complex.I * ((ω f : ℝ) : ℂ)) *
+          starRingEnd ℂ (Complex.exp (Complex.I * ((ω g : ℝ) : ℂ))) ∂ν := by
+  rw [charFn_sub_eq_integral_of_extendsAlg μ ν h f g]
+  congr 1
+  funext ω
+  exact cexp_I_mul_sub_ofReal (ω f) (ω g)
+
+/-- **Hermitian symmetry of `charFn`.** For every cylindrical measure `μ` on `E`
+and every `f : E`, `μ.charFn (-f) = conj (μ.charFn f)`. -/
+theorem charFn_neg (μ : CylindricalMeasure E) (f : E) :
+    μ.charFn (-f) = starRingEnd ℂ (μ.charFn f) := by
+  obtain ⟨ν, _, hν⟩ := exists_extendsAlg μ
+  rw [charFn_eq_integral_of_extendsAlg μ ν hν (-f),
+    charFn_eq_integral_of_extendsAlg μ ν hν f]
+  have hae : (fun ω : E → ℝ => Complex.exp (Complex.I * ((ω (-f) : ℝ) : ℂ))) =ᵐ[ν]
+      fun ω : E → ℝ => starRingEnd ℂ (Complex.exp (Complex.I * ((ω f : ℝ) : ℂ))) := by
+    filter_upwards [ae_eval_neg μ ν hν f] with ω hω
+    rw [hω, cexp_I_mul_neg_ofReal]
+  rw [integral_congr_ae hae]
+  exact integral_conj
+
+/-- **Hermitian symmetry of the difference kernel.** For every cylindrical
+measure `μ` on `E` and all `f g : E`, `μ.charFn (f - g) = conj (μ.charFn (g - f))`. -/
+theorem charFn_sub_symm (μ : CylindricalMeasure E) (f g : E) :
+    μ.charFn (f - g) = starRingEnd ℂ (μ.charFn (g - f)) := by
+  rw [← neg_sub g f, charFn_neg]
+
+/-- **Uniform unit-disk bound on `charFn`.** For every cylindrical measure `μ`
+on `E` and every `f : E`, `‖μ.charFn f‖ ≤ 1`. -/
+theorem norm_charFn_le_one (μ : CylindricalMeasure E) (f : E) :
+    ‖μ.charFn f‖ ≤ 1 := by
+  obtain ⟨ν, hprob, hν⟩ := exists_extendsAlg μ
+  rw [charFn_eq_integral_of_extendsAlg μ ν hν f]
+  have hle : ‖∫ ω : E → ℝ, Complex.exp (Complex.I * ((ω f : ℝ) : ℂ)) ∂ν‖ ≤
+      1 * ν.real Set.univ :=
+    norm_integral_le_of_norm_le_const
+      (Filter.Eventually.of_forall fun ω : E → ℝ => by rw [norm_cexp_eval])
+  simpa [probReal_univ] using hle
+
+/-- **Bochner-Minlos quadratic-form identity under `ExtendsAlg`.** For any finite
+family `f : Fin n → E` and complex weights `z : Fin n → ℂ`,
+`∑ i, ∑ j, z i * conj(z j) * μ.charFn (f i - f j)` equals the Bochner integral
+`∫ ω, ‖∑ i, z i * exp(i ω(f i))‖² dν(ω)`. -/
+theorem sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) {n : ℕ} (f : Fin n → E) (z : Fin n → ℂ) :
+    ∑ i : Fin n, ∑ j : Fin n, z i * starRingEnd ℂ (z j) * μ.charFn (f i - f j) =
+      ∫ ω : E → ℝ,
+        ((‖∑ i : Fin n, z i * Complex.exp (Complex.I * ((ω (f i) : ℝ) : ℂ))‖ ^ 2 : ℝ) : ℂ) ∂ν := by
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
+  let u : Fin n → (E → ℝ) → ℂ := fun i ω => Complex.exp (Complex.I * ((ω (f i) : ℝ) : ℂ))
+  have hint_pair : ∀ i j : Fin n,
+      Integrable (fun ω : E → ℝ => z i * starRingEnd ℂ (z j) * (u i ω * starRingEnd ℂ (u j ω))) ν := by
+    intro i j
+    refine Integrable.of_bound ?_ (‖z i * starRingEnd ℂ (z j)‖) ?_
+    · exact ((aestronglyMeasurable_cexp_eval ν (f i)).mul
+        (Complex.continuous_conj.comp_aestronglyMeasurable
+          (aestronglyMeasurable_cexp_eval ν (f j)))).const_mul (z i * starRingEnd ℂ (z j))
+    · refine Filter.Eventually.of_forall fun ω => ?_
+      simp [u, norm_cexp_eval]
+  have hterm : ∀ i j : Fin n,
+      z i * starRingEnd ℂ (z j) * μ.charFn (f i - f j) =
+        ∫ ω : E → ℝ, z i * starRingEnd ℂ (z j) * (u i ω * starRingEnd ℂ (u j ω)) ∂ν := by
+    intro i j
+    rw [charFn_sub_eq_integral_mul_conj_of_extendsAlg μ ν h (f i) (f j)]
+    exact (integral_const_mul (z i * starRingEnd ℂ (z j))
+      (fun ω : E → ℝ => u i ω * starRingEnd ℂ (u j ω))).symm
+  simp_rw [hterm]
+  have hsum_inner : ∀ i : Fin n,
+      (∑ j : Fin n, ∫ ω : E → ℝ, z i * starRingEnd ℂ (z j) * (u i ω * starRingEnd ℂ (u j ω)) ∂ν) =
+        ∫ ω : E → ℝ, ∑ j : Fin n, z i * starRingEnd ℂ (z j) * (u i ω * starRingEnd ℂ (u j ω)) ∂ν := by
+    intro i
+    exact (integral_finset_sum Finset.univ fun j _ => hint_pair i j).symm
+  simp_rw [hsum_inner]
+  rw [← integral_finset_sum Finset.univ (fun i _ =>
+    integrable_finset_sum Finset.univ fun j _ => hint_pair i j)]
+  congr 1
+  funext ω
+  let S : ℂ := ∑ i : Fin n, z i * u i ω
+  have hS : (∑ i : Fin n, ∑ j : Fin n, z i * starRingEnd ℂ (z j) * (u i ω * starRingEnd ℂ (u j ω))) =
+      S * starRingEnd ℂ S := by
+    dsimp [S]
+    rw [map_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [map_mul]
+    ring
+  rw [hS, Complex.mul_conj, Complex.normSq_eq_norm_sq]
+
+/-- **Positive-definiteness of `charFn` (Bochner-Minlos positivity).** For every
+cylindrical measure `μ` on `E`, every finite family `f : Fin n → E`, and all
+complex weights `z : Fin n → ℂ`,
+`0 ≤ (∑ i, ∑ j, z i * conj(z j) * μ.charFn (f i - f j)).re`. -/
+theorem re_sum_charFn_sub_nonneg (μ : CylindricalMeasure E) {n : ℕ}
+    (f : Fin n → E) (z : Fin n → ℂ) :
+    0 ≤ (∑ i : Fin n, ∑ j : Fin n, z i * starRingEnd ℂ (z j) * μ.charFn (f i - f j)).re := by
+  obtain ⟨ν, _, hν⟩ := exists_extendsAlg μ
+  rw [sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg μ ν hν f z,
+    integral_complex_ofReal, Complex.ofReal_re]
+  exact integral_nonneg fun ω => sq_nonneg _
+
+/-- The Bochner-Minlos quadratic form `∑ i, ∑ j, z i * conj(z j) * μ.charFn (f i - f j)`
+has zero imaginary part. -/
+theorem im_sum_charFn_sub_eq_zero (μ : CylindricalMeasure E) {n : ℕ}
+    (f : Fin n → E) (z : Fin n → ℂ) :
+    (∑ i : Fin n, ∑ j : Fin n, z i * starRingEnd ℂ (z j) * μ.charFn (f i - f j)).im = 0 := by
+  obtain ⟨ν, _, hν⟩ := exists_extendsAlg μ
+  rw [sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg μ ν hν f z,
+    integral_complex_ofReal, Complex.ofReal_im]
 
 /-! ### Countable-family simultaneous `ℚ`-linearity and continuity upgrade to `ℝ` -/
 
@@ -861,6 +1112,70 @@ theorem exists_ratLinear_not_realLinear_at_sqrt_two :
     ratProjection_rat_add,
     ratProjection_not_real_smul_at_sqrt_two⟩
 
+/-- Every rational shift `(q : ℝ) + √2` is irrational (`irrational_sqrt_two.ratCast_add q`),
+so `ratProjection ((q : ℝ) + √2) = 0`. -/
+theorem ratProjection_add_sqrt_two (q : ℚ) :
+    ratProjection ((q : ℝ) + Real.sqrt 2) = 0 := by
+  have hirr : (q : ℝ) + Real.sqrt 2 ∉ Set.range ((↑) : ℚ → ℝ) :=
+    irrational_sqrt_two.ratCast_add q
+  simp [ratProjection, hirr]
+
+/-- **Characteristic function of the Dirac evaluation at `ratProjection`.**
+Evaluates `t ↦ exp(i ratProjection(t))`. Equal to `exp(i q)` on `ℚ` and `1` on
+all irrational inputs; used as the explicit falsifier showing that a
+`ℚ`-homogeneous functional on `E → ℝ` need not have a continuous characteristic
+function `t ↦ exp(i ω(t))`. -/
+def ratProjectionCharFn (t : ℝ) : ℂ :=
+  Complex.exp (Complex.I * ((ratProjection t : ℝ) : ℂ))
+
+/-- On every rational `(q : ℝ)`, `ratProjectionCharFn (q : ℝ) = exp(i q)`. -/
+theorem ratProjectionCharFn_ratCast (q : ℚ) :
+    ratProjectionCharFn (q : ℝ) = Complex.exp (Complex.I * ((q : ℝ) : ℂ)) := by
+  simp [ratProjectionCharFn, ratProjection_ratCast]
+
+/-- `ratProjectionCharFn 0 = 1`. -/
+theorem ratProjectionCharFn_zero : ratProjectionCharFn 0 = 1 := by
+  simpa using ratProjectionCharFn_ratCast 0
+
+/-- `ratProjectionCharFn (√2) = 1` because `ratProjection (√2) = 0`. -/
+theorem ratProjectionCharFn_sqrt_two : ratProjectionCharFn (Real.sqrt 2) = 1 := by
+  simp [ratProjectionCharFn, ratProjection_sqrt_two]
+
+/-- For every rational `q : ℚ`, `ratProjectionCharFn ((q : ℝ) + √2) = 1`. -/
+theorem ratProjectionCharFn_add_sqrt_two (q : ℚ) :
+    ratProjectionCharFn ((q : ℝ) + Real.sqrt 2) = 1 := by
+  simp [ratProjectionCharFn, ratProjection_add_sqrt_two]
+
+/-- **Discontinuity of `ratProjectionCharFn` (HB 758 falsifier).**
+Even though `ratProjection` is `ℚ`-additive and `ℚ`-homogeneous on `ℚ`, the
+induced exponential evaluation `t ↦ exp(i ratProjection(t))` is not continuous
+on `ℝ`: continuity on the dense irrational translate `ℚ + √2` would force
+`ratProjectionCharFn` to be identically `1` on `ℝ`, hence `exp(i q) = 1` for
+all `q : ℚ`, hence `exp(i π) = 1` by density of `ℚ` in `ℝ`, contradicting
+Euler's identity `exp(i π) = -1`. -/
+theorem not_continuous_ratProjectionCharFn : ¬ Continuous ratProjectionCharFn := by
+  intro hcont
+  have hshift_eq : (fun t : ℝ => ratProjectionCharFn (t + Real.sqrt 2)) = fun _ : ℝ => (1 : ℂ) :=
+    Rat.denseRange_cast.equalizer
+      (hcont.comp (continuous_id.add continuous_const))
+      continuous_const
+      (funext ratProjectionCharFn_add_sqrt_two)
+  have hconst_one : ∀ t : ℝ, ratProjectionCharFn t = 1 := by
+    intro t
+    have ht := congrFun hshift_eq (t - Real.sqrt 2)
+    simpa [sub_add_cancel] using ht
+  have hrat_exp : ∀ q : ℚ, Complex.exp (Complex.I * ((q : ℝ) : ℂ)) = 1 := by
+    intro q
+    rw [← ratProjectionCharFn_ratCast, hconst_one]
+  have hexp_eq : (fun t : ℝ => Complex.exp (Complex.I * (t : ℂ))) = fun _ : ℝ => (1 : ℂ) :=
+    Rat.denseRange_cast.equalizer
+      (Complex.continuous_exp.comp (continuous_const.mul Complex.continuous_ofReal))
+      continuous_const
+      (funext hrat_exp)
+  have hpi : Complex.exp (Complex.I * (Real.pi : ℂ)) = 1 := congrFun hexp_eq Real.pi
+  rw [mul_comm, Complex.exp_pi_mul_I] at hpi
+  norm_num at hpi
+
 /-! ### Inline checks -/
 
 section Checks
@@ -873,6 +1188,13 @@ section Checks
 #check @exists_extendsAlg
 #check @exists_unique_extendsAlg
 #check @charFn_eq_integral_of_extendsAlg
+#check @charFn_eq_of_ae_eval_eq
+#check @charFn_neg
+#check @charFn_sub_symm
+#check @norm_charFn_le_one
+#check @sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg
+#check @re_sum_charFn_sub_nonneg
+#check @im_sum_charFn_sub_eq_zero
 #check @map_linearCombination_sub_eq_dirac_zero
 #check @ae_eval_linearCombination
 #check @ae_eval_countable_linearCombination
@@ -883,6 +1205,7 @@ section Checks
 #check @extendsAlg_map_coeFn_of_extends
 #check @map_coeFn_eq_of_extends_of_extendsAlg
 #check @exists_ratLinear_not_realLinear_at_sqrt_two
+#check @not_continuous_ratProjectionCharFn
 
 /-- The control is a genuine instance of the headline. -/
 example : ∃ ν : Measure (ℝ → ℝ), IsProbabilityMeasure ν ∧ ExtendsAlg ν gaussianLine :=
@@ -916,12 +1239,32 @@ assert_no_sorry extendsAlg_unique
 assert_no_sorry exists_extendsAlg
 assert_no_sorry exists_unique_extendsAlg
 assert_no_sorry charFn_eq_integral_of_extendsAlg
+assert_no_sorry measurable_cexp_eval
+assert_no_sorry aestronglyMeasurable_cexp_eval
+assert_no_sorry norm_cexp_eval
+assert_no_sorry integrable_cexp_eval
+assert_no_sorry charFn_eq_of_ae_eval_eq
 assert_no_sorry map_linearCombination_sub_eq_dirac_zero
 assert_no_sorry ae_eval_linearCombination
 assert_no_sorry ae_eval_zero
 assert_no_sorry ae_eval_smul
 assert_no_sorry ae_eval_add
 assert_no_sorry ae_eval_sub
+assert_no_sorry ae_eval_neg
+assert_no_sorry charFn_zero_of_extendsAlg
+assert_no_sorry charFn_smul_eq_integral_of_extendsAlg
+assert_no_sorry charFn_add_eq_integral_of_extendsAlg
+assert_no_sorry charFn_sub_eq_integral_of_extendsAlg
+assert_no_sorry charFn_linearCombination_eq_integral_of_extendsAlg
+assert_no_sorry cexp_I_mul_neg_ofReal
+assert_no_sorry cexp_I_mul_sub_ofReal
+assert_no_sorry charFn_sub_eq_integral_mul_conj_of_extendsAlg
+assert_no_sorry charFn_neg
+assert_no_sorry charFn_sub_symm
+assert_no_sorry norm_charFn_le_one
+assert_no_sorry sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg
+assert_no_sorry re_sum_charFn_sub_nonneg
+assert_no_sorry im_sum_charFn_sub_eq_zero
 assert_no_sorry ae_eval_countable_linearCombination
 assert_no_sorry ae_eval_countable_add
 assert_no_sorry ae_eval_countable_sub
@@ -947,6 +1290,13 @@ assert_no_sorry ratProjection_sqrt_two
 assert_no_sorry ratProjection_not_real_smul_at_sqrt_two
 assert_no_sorry not_continuous_ratProjection
 assert_no_sorry exists_ratLinear_not_realLinear_at_sqrt_two
+assert_no_sorry ratProjection_add_sqrt_two
+assert_no_sorry ratProjectionCharFn
+assert_no_sorry ratProjectionCharFn_ratCast
+assert_no_sorry ratProjectionCharFn_zero
+assert_no_sorry ratProjectionCharFn_sqrt_two
+assert_no_sorry ratProjectionCharFn_add_sqrt_two
+assert_no_sorry not_continuous_ratProjectionCharFn
 
 -- Nothing here depends on `minlos_extension_axiom` or any other non-standard axiom.
 assert_pure_kernel marginal_comp
@@ -964,6 +1314,11 @@ assert_pure_kernel extendsAlg_unique
 assert_pure_kernel exists_extendsAlg
 assert_pure_kernel exists_unique_extendsAlg
 assert_pure_kernel charFn_eq_integral_of_extendsAlg
+assert_pure_kernel measurable_cexp_eval
+assert_pure_kernel aestronglyMeasurable_cexp_eval
+assert_pure_kernel norm_cexp_eval
+assert_pure_kernel integrable_cexp_eval
+assert_pure_kernel charFn_eq_of_ae_eval_eq
 assert_pure_kernel measurable_linearCombination_sub
 assert_pure_kernel map_linearCombination_sub_eq_dirac_zero
 assert_pure_kernel ae_eval_linearCombination
@@ -971,6 +1326,21 @@ assert_pure_kernel ae_eval_zero
 assert_pure_kernel ae_eval_smul
 assert_pure_kernel ae_eval_add
 assert_pure_kernel ae_eval_sub
+assert_pure_kernel ae_eval_neg
+assert_pure_kernel charFn_zero_of_extendsAlg
+assert_pure_kernel charFn_smul_eq_integral_of_extendsAlg
+assert_pure_kernel charFn_add_eq_integral_of_extendsAlg
+assert_pure_kernel charFn_sub_eq_integral_of_extendsAlg
+assert_pure_kernel charFn_linearCombination_eq_integral_of_extendsAlg
+assert_pure_kernel cexp_I_mul_neg_ofReal
+assert_pure_kernel cexp_I_mul_sub_ofReal
+assert_pure_kernel charFn_sub_eq_integral_mul_conj_of_extendsAlg
+assert_pure_kernel charFn_neg
+assert_pure_kernel charFn_sub_symm
+assert_pure_kernel norm_charFn_le_one
+assert_pure_kernel sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg
+assert_pure_kernel re_sum_charFn_sub_nonneg
+assert_pure_kernel im_sum_charFn_sub_eq_zero
 assert_pure_kernel ae_eval_countable_linearCombination
 assert_pure_kernel ae_eval_countable_add
 assert_pure_kernel ae_eval_countable_sub
@@ -998,6 +1368,13 @@ assert_pure_kernel ratProjection_sqrt_two
 assert_pure_kernel ratProjection_not_real_smul_at_sqrt_two
 assert_pure_kernel not_continuous_ratProjection
 assert_pure_kernel exists_ratLinear_not_realLinear_at_sqrt_two
+assert_pure_kernel ratProjection_add_sqrt_two
+assert_pure_kernel ratProjectionCharFn
+assert_pure_kernel ratProjectionCharFn_ratCast
+assert_pure_kernel ratProjectionCharFn_zero
+assert_pure_kernel ratProjectionCharFn_sqrt_two
+assert_pure_kernel ratProjectionCharFn_add_sqrt_two
+assert_pure_kernel not_continuous_ratProjectionCharFn
 
 end PhysProof.CylindricalMeasure
 
@@ -1010,6 +1387,11 @@ pins above are the gate; these lines only print the closure into the build log).
 #print axioms PhysProof.CylindricalMeasure.exists_extendsAlg
 #print axioms PhysProof.CylindricalMeasure.exists_unique_extendsAlg
 #print axioms PhysProof.CylindricalMeasure.charFn_eq_integral_of_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.charFn_neg
+#print axioms PhysProof.CylindricalMeasure.norm_charFn_le_one
+#print axioms PhysProof.CylindricalMeasure.sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.re_sum_charFn_sub_nonneg
+#print axioms PhysProof.CylindricalMeasure.im_sum_charFn_sub_eq_zero
 #print axioms PhysProof.CylindricalMeasure.map_linearCombination_sub_eq_dirac_zero
 #print axioms PhysProof.CylindricalMeasure.ae_eval_linearCombination
 #print axioms PhysProof.CylindricalMeasure.ae_eval_countable_rat_linearCombination
@@ -1020,4 +1402,6 @@ pins above are the gate; these lines only print the closure into the build log).
 #print axioms PhysProof.CylindricalMeasure.gaussianLine_extension_law_one
 #print axioms PhysProof.CylindricalMeasure.gaussianLine_ae_eval_eq_mul_one
 #print axioms PhysProof.CylindricalMeasure.exists_ratLinear_not_realLinear_at_sqrt_two
+#print axioms PhysProof.CylindricalMeasure.not_continuous_ratProjectionCharFn
+
 
