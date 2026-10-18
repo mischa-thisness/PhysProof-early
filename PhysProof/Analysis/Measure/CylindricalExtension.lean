@@ -118,18 +118,43 @@ Kolmogorov extension theorem is not yet in Mathlib.
   `CylindricalMeasure.exists_extendsAlg` — the projective limit reproduces
   every marginal in the native `Fin n → E` language; hence every cylindrical
   measure has a probability measure on `E → ℝ` extending it.
+* `CylindricalMeasure.isProjectiveLimit_of_extendsAlg`,
+  `CylindricalMeasure.isProjectiveLimit_iff_extendsAlg`,
+  `CylindricalMeasure.isProbabilityMeasure_of_extendsAlg`,
+  `CylindricalMeasure.extendsAlg_unique`,
+  `CylindricalMeasure.exists_unique_extendsAlg` — `ExtendsAlg ν μ` is equivalent
+  to `IsProjectiveLimit ν μ.finsetMarginal`, forces `IsProbabilityMeasure ν`, and
+  determines `ν : Measure (E → ℝ)` uniquely on the product σ-algebra.
+* `CylindricalMeasure.charFn_eq_integral_of_extendsAlg` — for any algebraic
+  extension `ExtendsAlg ν μ`, `μ.charFn f = ∫ ω, exp(i ω(f)) dν(ω)`.
+* `CylindricalMeasure.map_linearCombination_sub_eq_dirac_zero`,
+  `CylindricalMeasure.ae_eval_linearCombination`,
+  `CylindricalMeasure.ae_eval_zero`, `CylindricalMeasure.ae_eval_smul`,
+  `CylindricalMeasure.ae_eval_add`, `CylindricalMeasure.ae_eval_sub` — for every
+  fixed finite family `f : Fin n → E` and scalars `c : Fin n → ℝ`, the linearity
+  defect `ω (∑ i, c i • f i) - ∑ i, c i * ω (f i)` has law `δ₀` under `ν`, so
+  `ω (∑ i, c i • f i) = ∑ i, c i * ω (f i)` holds `ν`-almost everywhere.
+* `WeakDual.measurable_coeFn`,
+  `CylindricalMeasure.extendsAlg_map_coeFn_of_extends`,
+  `CylindricalMeasure.map_coeFn_eq_of_extends_of_extendsAlg` — the canonical
+  inclusion `WeakDual ℝ E → (E → ℝ)` is measurable from the cylinder σ-algebra
+  to the product σ-algebra, and pushing forward any `WeakDual` extension
+  (`Extends ν_dual μ`) recovers the unique Kolmogorov product extension on
+  `E → ℝ`.
 * `CylindricalMeasure.gaussianLine_ne_diracZero`,
-  `CylindricalMeasure.gaussianLine_extension_law_one` — the control is not the
-  Dirac model, and any extension of it has one-point law `gaussianReal 0 1`
-  at the test vector `1`.
+  `CylindricalMeasure.gaussianLine_extension_law_one`,
+  `CylindricalMeasure.gaussianLine_ae_eval_eq_mul_one` — the control is not the
+  Dirac model, any extension of it has one-point law `gaussianReal 0 1` at `1`,
+  and for each fixed `t : ℝ`, `ω t = t * ω 1` holds `ν`-almost everywhere.
 
 ## Why this matters
 
 The docstring of `minlos_extension_axiom` (Cylindrical.lean) names three steps
 on its retirement route: Kolmogorov extension of the marginals to the
 algebraic dual `E → ℝ`, nuclear concentration, and a measurable projection to
-`WeakDual ℝ E`. This file is the first step, in-house and kernel-pure, for an
-arbitrary real vector space `E` with no topology.
+`WeakDual ℝ E`. This file builds the first step and the algebraic/marginal bridge
+to the second and third steps, in-house and kernel-pure, for an arbitrary real
+vector space `E`.
 
 ## Where it breaks
 
@@ -139,24 +164,25 @@ or reference `minlos_extension_axiom` (Cylindrical.lean). Concretely, what is
 
 * (a) The measure `ν` lives on the FULL algebraic product `E → ℝ` with the
   product σ-algebra, not on a dual space.
-* (b) Nothing says `ν`-a.e. `ω` is linear. The set of linear maps `E → ℝ` is
-  not even shown to be measurable for the product σ-algebra when `E` is
-  uncountable.
-* (c) No concentration on `WeakDual ℝ E`, no continuity, no topology on `E`
-  is used or asserted.
-* (d) Continuity of `charFn` and `IsHilbertNuclear` are neither hypotheses nor
-  used; nothing about `charFn` is proved here.
-* (e) `minlos_extension_axiom` is untouched and not weakened. Stages B (nuclear
-  concentration / linearity), C (measurable projection to the dual) and D
-  (identification with `CylindricalMeasure.Extends`) remain.
-* (f) `ExtendsAlg` is deliberately not `Extends`; the two are different
-  predicates on different spaces.
-* (g) Even for `E = ℝ` the product `ℝ → ℝ` is all functions, not the
-  one-dimensional dual: the control `ν.map (ω ↦ ω 1) = gaussianReal 0 1` says
-  nothing about `ω` being multiplication by a scalar.
-* Uniqueness (`exists_unique_productExtension`) is uniqueness among
-  `ProbabilityMeasure (E → ℝ)` on the product σ-algebra, via
-  `IsProjectiveLimit.unique`; it is not uniqueness of a measure on a dual.
+* (b) `ae_eval_linearCombination` proves `ν`-almost-everywhere linearity for
+  each **fixed** finite family of vectors in `E` (where the null set may depend
+  on the finite family). It does NOT prove that `ν`-almost every `ω` is
+  simultaneously linear across all of `E`: when `E` is uncountable, the
+  uncountable intersection of those full-measure cylinder events need not even
+  be measurable in the product σ-algebra.
+* (c) No concentration on `WeakDual ℝ E` and no `IsHilbertNuclear` tail bound is
+  proved here (`extendsAlg_map_coeFn_of_extends` maps from `WeakDual ℝ E` into
+  `E → ℝ`, which is the easy push-forward direction, not the nuclear
+  concentration lift).
+* (d) `minlos_extension_axiom` is untouched and not weakened. Stages B (nuclear
+  concentration), C (measurable projection to the dual) and D (identification
+  with `CylindricalMeasure.Extends`) remain.
+* (e) `ExtendsAlg` is deliberately not `Extends`; the two are different
+  predicates on different spaces, linked via `extendsAlg_map_coeFn_of_extends`.
+* (f) Even for `E = ℝ` the product `ℝ → ℝ` is all functions, not the
+  one-dimensional dual: for each fixed `t : ℝ`, `ω t = t * ω 1` holds `ν`-a.e.,
+  but the uncountable intersection over all `t : ℝ` is outside the countable
+  cylinder σ-algebra.
 
 Degenerate-model check: `diracZero` also extends (to `dirac 0`), so the
 Gaussian control is what shows the headline is attained by a measure that is
@@ -166,6 +192,7 @@ provably not the Dirac model.
 noncomputable section
 
 open MeasureTheory
+open scoped BigOperators
 
 namespace PhysProof.CylindricalMeasure
 
@@ -269,7 +296,7 @@ as its family of marginals: for every finite family `f : Fin n → E`, the
 push-forward of `ν` under `ω ↦ (ω (f i))ᵢ` is `μ.marginal n f`. This is the
 shape of `CylindricalMeasure.Extends` with `WeakDual ℝ E` replaced by the
 algebraic product `E → ℝ`; it is deliberately a different name. It asserts
-NOTHING about `ω` being linear or continuous. -/
+NOTHING about `ω` being simultaneously linear or continuous on `E`. -/
 def ExtendsAlg (ν : Measure (E → ℝ)) (μ : CylindricalMeasure E) : Prop :=
   ∀ (n : ℕ) (f : Fin n → E), ν.map (fun ω i => ω (f i)) = μ.marginal n f
 
@@ -308,15 +335,212 @@ theorem extendsAlg_of_isProjectiveLimit (μ : CylindricalMeasure E) (ν : Measur
     (measurable_toFinsetCoords S)]
   rfl
 
+/-- **Converse: `ExtendsAlg` implies `IsProjectiveLimit`.** Any measure on `E → ℝ`
+that reproduces the `Fin n → E` marginals of `μ` is a projective limit of
+`μ.finsetMarginal`. -/
+theorem isProjectiveLimit_of_extendsAlg (μ : CylindricalMeasure E) (ν : Measure (E → ℝ))
+    (hν : ExtendsAlg ν μ) :
+    IsProjectiveLimit (α := fun _ : E => ℝ) ν μ.finsetMarginal := by
+  intro S
+  unfold finsetMarginal
+  rw [← hν S.card (fun i => ((S.equivFin.symm i : S) : E)),
+    Measure.map_map (measurable_toFinsetCoords S)
+      (measurable_evalFamily (fun i => ((S.equivFin.symm i : S) : E)))]
+  congr 1
+  funext ω x
+  simp [Finset.restrict]
+
+/-- **Equivalence of `IsProjectiveLimit` and `ExtendsAlg`.** Being a projective
+limit of `μ.finsetMarginal` on `E → ℝ` is equivalent to reproducing every
+`Fin n → E` marginal of `μ`. -/
+theorem isProjectiveLimit_iff_extendsAlg (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) :
+    IsProjectiveLimit (α := fun _ : E => ℝ) ν μ.finsetMarginal ↔ ExtendsAlg ν μ :=
+  ⟨extendsAlg_of_isProjectiveLimit μ ν, isProjectiveLimit_of_extendsAlg μ ν⟩
+
+/-- Any measure on `E → ℝ` satisfying `ExtendsAlg ν μ` is automatically a
+probability measure. -/
+theorem isProbabilityMeasure_of_extendsAlg (μ : CylindricalMeasure E) (ν : Measure (E → ℝ))
+    (hν : ExtendsAlg ν μ) : IsProbabilityMeasure ν :=
+  (isProjectiveLimit_of_extendsAlg μ ν hν).isProbabilityMeasure
+
+/-- **Uniqueness of `ExtendsAlg`.** Two measures on `E → ℝ` (product σ-algebra)
+that both extend `μ` in the `Fin n → E` sense are equal. -/
+theorem extendsAlg_unique (μ : CylindricalMeasure E) {ν₁ ν₂ : Measure (E → ℝ)}
+    (h₁ : ExtendsAlg ν₁ μ) (h₂ : ExtendsAlg ν₂ μ) : ν₁ = ν₂ :=
+  (isProjectiveLimit_of_extendsAlg μ ν₁ h₁).unique (isProjectiveLimit_of_extendsAlg μ ν₂ h₂)
+
 /-- **Every cylindrical measure extends to the algebraic product.** There is a
 probability measure `ν` on `E → ℝ` (product σ-algebra) whose marginals are
-exactly those of `μ`. Not claimed: linearity or continuity of `ν`-a.e. `ω`,
-concentration on `WeakDual ℝ E`, anything about `charFn` or nuclearity;
+exactly those of `μ`. Not claimed: simultaneous linearity or continuity of
+`ν`-a.e. `ω`, concentration on `WeakDual ℝ E`, or nuclearity;
 `minlos_extension_axiom` is untouched. -/
 theorem exists_extendsAlg (μ : CylindricalMeasure E) :
     ∃ ν : Measure (E → ℝ), IsProbabilityMeasure ν ∧ ExtendsAlg ν μ := by
   obtain ⟨ν, hν⟩ := exists_productExtension μ
   exact ⟨ν, inferInstance, extendsAlg_of_isProjectiveLimit μ ν hν⟩
+
+/-- **Unique existence of `ExtendsAlg` on `E → ℝ`.** Every cylindrical measure on
+`E` has a unique measure on `E → ℝ` (product σ-algebra) extending its finite
+marginals. -/
+theorem exists_unique_extendsAlg (μ : CylindricalMeasure E) :
+    ∃! ν : Measure (E → ℝ), ExtendsAlg ν μ := by
+  obtain ⟨ν, _, hν⟩ := exists_extendsAlg μ
+  exact ⟨ν, hν, fun ν' hν' => extendsAlg_unique μ hν' hν⟩
+
+/-! ### Characteristic functional and finite-family almost-everywhere linearity -/
+
+/-- **Characteristic functional of an algebraic extension.** If `ExtendsAlg ν μ`,
+then for every `f : E`, `μ.charFn f` equals the Bochner integral
+`∫ ω, exp(i ω(f)) dν(ω)` on `E → ℝ`. -/
+theorem charFn_eq_integral_of_extendsAlg (μ : CylindricalMeasure E) (ν : Measure (E → ℝ))
+    (h : ExtendsAlg ν μ) (f : E) :
+    μ.charFn f = ∫ ω : E → ℝ, Complex.exp (Complex.I * ((ω f : ℝ) : ℂ)) ∂ν := by
+  unfold charFn
+  rw [← h 1 (fun _ => f),
+    integral_map (measurable_evalFamily (fun _ : Fin 1 => f)).aemeasurable]
+  exact (Complex.continuous_exp.comp (continuous_const.mul
+    (Complex.continuous_ofReal.comp (continuous_apply (0 : Fin 1))))).aestronglyMeasurable
+
+omit [AddCommGroup E] [Module ℝ E] in
+/-- For any fixed finite family `f : Fin n → E`, target vector `y : E`, and weights
+`c : Fin n → ℝ`, the linearity defect `ω ↦ ω y - ∑ i, c i * ω (f i)` is
+measurable for the product σ-algebra on `E → ℝ`. -/
+theorem measurable_linearCombination_sub {n : ℕ} (f : Fin n → E) (y : E) (c : Fin n → ℝ) :
+    Measurable (fun ω : E → ℝ => ω y - ∑ i, c i * ω (f i)) := by
+  refine (measurable_pi_apply y).sub ?_
+  refine Finset.measurable_sum Finset.univ fun i _ => ?_
+  exact measurable_const.mul (measurable_pi_apply (f i))
+
+/-- **Law of the finite-family linearity defect.** Under any measure `ν` on
+`E → ℝ` satisfying `ExtendsAlg ν μ`, and for any fixed finite family
+`f : Fin n → E` and scalars `c : Fin n → ℝ`, the push-forward of `ν` under
+`ω ↦ ω (∑ i, c i • f i) - ∑ i, c i * ω (f i)` is `Measure.dirac 0`.
+
+Proof: apply `μ.consistent` to `f` and the `1 × n` matrix with row `c` to compare
+with the `(n + 1) × n` matrix `M` stacking the `n × n` identity above the row `c`;
+composing with the linear functional `w ↦ w n - ∑ i < n, c i * w i` annihilates
+`M.mulVec v` identically. -/
+theorem map_linearCombination_sub_eq_dirac_zero (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) {n : ℕ} (f : Fin n → E) (c : Fin n → ℝ) :
+    ν.map (fun ω : E → ℝ => ω (∑ i, c i • f i) - ∑ i, c i * ω (f i)) = Measure.dirac 0 := by
+  classical
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
+  let g : Fin (n + 1) → E := Fin.snoc f (∑ i, c i • f i)
+  let M : Matrix (Fin (n + 1)) (Fin n) ℝ :=
+    Matrix.of (Fin.snoc (fun j i : Fin n => if j = i then (1 : ℝ) else 0) c)
+  have hM : (fun j : Fin (n + 1) => ∑ i : Fin n, M j i • f i) = g := by
+    funext j
+    refine Fin.lastCases ?_ ?_ j
+    · simp [g, M, Matrix.of_apply]
+    · intro k
+      simp [g, M, Matrix.of_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
+        Finset.mem_univ]
+  have hcons := μ.consistent f M
+  rw [hM] at hcons
+  let L : (Fin (n + 1) → ℝ) → ℝ :=
+    fun w => w (Fin.last n) - ∑ i : Fin n, c i * w (Fin.castSucc i)
+  have hL : Measurable L := by
+    refine (measurable_pi_apply (Fin.last n)).sub ?_
+    refine Finset.measurable_sum Finset.univ fun i _ => ?_
+    exact measurable_const.mul (measurable_pi_apply (Fin.castSucc i))
+  have hmap := congrArg (fun m : Measure (Fin (n + 1) → ℝ) => m.map L)
+    ((h (n + 1) g).trans hcons)
+  simp only at hmap
+  rw [Measure.map_map hL (measurable_evalFamily g),
+    Measure.map_map hL (measurable_mulVec M)] at hmap
+  have hcomp1 : (L ∘ fun (ω : E → ℝ) (i : Fin (n + 1)) => ω (g i)) =
+      fun ω : E → ℝ => ω (∑ i, c i • f i) - ∑ i, c i * ω (f i) := by
+    funext ω
+    simp [L, g]
+  have hcomp2 : (L ∘ fun v : Fin n → ℝ => M.mulVec v) = fun _ : Fin n → ℝ => (0 : ℝ) := by
+    funext v
+    simp [L, M, Matrix.mulVec, dotProduct, Matrix.of_apply, ite_mul, one_mul, zero_mul,
+      Finset.sum_ite_eq, Finset.mem_univ]
+  rw [hcomp1, hcomp2, Measure.map_const, measure_univ, one_smul] at hmap
+  exact hmap
+
+/-- **Finite-family almost-everywhere linearity.** For any fixed finite family
+`f : Fin n → E` and scalars `c : Fin n → ℝ`, if `ExtendsAlg ν μ`, then
+`ω (∑ i, c i • f i) = ∑ i, c i * ω (f i)` for `ν`-almost every `ω : E → ℝ`.
+
+Note on scope (non-claim (b)): the null set may depend on `(f, c)`. When `E` is
+uncountable, this does NOT imply that `ν` concentrates on the subspace of linear
+functions `E → ℝ`. -/
+theorem ae_eval_linearCombination (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) {n : ℕ} (f : Fin n → E) (c : Fin n → ℝ) :
+    ∀ᵐ ω ∂ν, ω (∑ i, c i • f i) = ∑ i, c i * ω (f i) := by
+  let D : (E → ℝ) → ℝ := fun ω => ω (∑ i, c i • f i) - ∑ i, c i * ω (f i)
+  have hD : Measurable D := measurable_linearCombination_sub f (∑ i, c i • f i) c
+  have hmap : ν.map D = Measure.dirac 0 := map_linearCombination_sub_eq_dirac_zero μ ν h f c
+  have hnull : ν (D ⁻¹' ({0}ᶜ : Set ℝ)) = 0 := by
+    rw [← Measure.map_apply hD (measurableSet_singleton (0 : ℝ)).compl, hmap,
+      Measure.dirac_apply' 0 (measurableSet_singleton (0 : ℝ)).compl]
+    simp
+  filter_upwards [ae_iff.mpr hnull] with ω hω
+  exact sub_eq_zero.mp (by simpa [D] using hω)
+
+/-- Under any algebraic extension `ExtendsAlg ν μ`, `ω 0 = 0` holds `ν`-almost
+everywhere. -/
+theorem ae_eval_zero (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) :
+    ∀ᵐ ω ∂ν, ω 0 = 0 := by
+  simpa using ae_eval_linearCombination μ ν h (Fin.elim0 : Fin 0 → E) (Fin.elim0 : Fin 0 → ℝ)
+
+/-- Under any algebraic extension `ExtendsAlg ν μ` and for any fixed `a : ℝ` and
+`x : E`, `ω (a • x) = a * ω x` holds `ν`-almost everywhere. -/
+theorem ae_eval_smul (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ)
+    (a : ℝ) (x : E) :
+    ∀ᵐ ω ∂ν, ω (a • x) = a * ω x := by
+  simpa using ae_eval_linearCombination μ ν h (fun _ : Fin 1 => x) (fun _ : Fin 1 => a)
+
+/-- Under any algebraic extension `ExtendsAlg ν μ` and for any fixed `x y : E`,
+`ω (x + y) = ω x + ω y` holds `ν`-almost everywhere. -/
+theorem ae_eval_add (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ)
+    (x y : E) :
+    ∀ᵐ ω ∂ν, ω (x + y) = ω x + ω y := by
+  have h2 := ae_eval_linearCombination μ ν h ![x, y] ![(1 : ℝ), 1]
+  simpa [Fin.sum_univ_two] using h2
+
+/-- Under any algebraic extension `ExtendsAlg ν μ` and for any fixed `x y : E`,
+`ω (x - y) = ω x - ω y` holds `ν`-almost everywhere. -/
+theorem ae_eval_sub (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ)
+    (x y : E) :
+    ∀ᵐ ω ∂ν, ω (x - y) = ω x - ω y := by
+  filter_upwards [ae_eval_add μ ν h x (-y), ae_eval_smul μ ν h (-1 : ℝ) y] with ω hadd hneg
+  rw [sub_eq_add_neg, hadd, ← neg_one_smul ℝ y, hneg]
+  ring
+
+/-! ### Bridge from `WeakDual ℝ E` to the algebraic product `E → ℝ` -/
+
+section WeakDualBridge
+
+variable [TopologicalSpace E]
+
+/-- The canonical function coercion `WeakDual ℝ E → (E → ℝ)` is measurable from
+`WeakDual.cylinderMeasurableSpace` to the product σ-algebra `MeasurableSpace.pi`. -/
+theorem _root_.PhysProof.WeakDual.measurable_coeFn :
+    Measurable (fun ω : WeakDual ℝ E => (ω : E → ℝ)) :=
+  measurable_pi_lambda _ fun f => WeakDual.measurable_eval f
+
+/-- Pushing forward a measure `ν_dual` on `WeakDual ℝ E` that satisfies
+`CylindricalMeasure.Extends ν_dual μ` along the coercion `WeakDual ℝ E → (E → ℝ)`
+yields an algebraic product extension `ExtendsAlg _ μ`. -/
+theorem extendsAlg_map_coeFn_of_extends (μ : CylindricalMeasure E)
+    (ν_dual : Measure (WeakDual ℝ E)) (h : CylindricalMeasure.Extends ν_dual μ) :
+    ExtendsAlg (ν_dual.map (fun ω : WeakDual ℝ E => (ω : E → ℝ))) μ := by
+  intro n f
+  rw [Measure.map_map (measurable_evalFamily f) WeakDual.measurable_coeFn]
+  exact h n f
+
+/-- Whenever `ν_dual` on `WeakDual ℝ E` satisfies `Extends ν_dual μ` and `ν_alg` on
+`E → ℝ` satisfies `ExtendsAlg ν_alg μ`, the push-forward of `ν_dual` to `E → ℝ`
+equals `ν_alg` (by `extendsAlg_unique`). -/
+theorem map_coeFn_eq_of_extends_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν_dual : Measure (WeakDual ℝ E)) (ν_alg : Measure (E → ℝ))
+    (h_dual : CylindricalMeasure.Extends ν_dual μ) (h_alg : ExtendsAlg ν_alg μ) :
+    ν_dual.map (fun ω : WeakDual ℝ E => (ω : E → ℝ)) = ν_alg :=
+  extendsAlg_unique μ (extendsAlg_map_coeFn_of_extends μ ν_dual h_dual) h_alg
+
+end WeakDualBridge
 
 /-! ### Control: the Gaussian line on `E = ℝ` is extended and is not Dirac -/
 
@@ -359,8 +583,8 @@ theorem gaussianLine_ne_diracZero : gaussianLine ≠ (diracZero : CylindricalMea
   exact zero_ne_one h1
 
 /-- Any measure on `ℝ → ℝ` extending the Gaussian line has one-point law
-`gaussianReal 0 1` at the test vector `1`. Non-claim (g): this says nothing
-about `ω` being multiplication by a scalar. -/
+`gaussianReal 0 1` at the test vector `1`. Non-claim (f): this says nothing
+about `ω` being multiplication by a scalar simultaneously for all `t : ℝ`. -/
 theorem gaussianLine_extension_law_one (ν : Measure (ℝ → ℝ)) (h : ExtendsAlg ν gaussianLine) :
     ν.map (fun ω => ω 1) = ProbabilityTheory.gaussianReal 0 1 := by
   have h1 := h 1 (fun _ => (1 : ℝ))
@@ -380,6 +604,24 @@ theorem gaussianLine_extension_law_one (ν : Measure (ℝ → ℝ)) (h : Extends
   rw [e1, e2, Measure.map_id'] at h2
   exact h2
 
+/-- Positive control for `ae_eval_smul`: for any measure `ν` on `ℝ → ℝ`
+extending `gaussianLine` and any fixed `t : ℝ`, `ω t = t * ω 1` holds `ν`-almost
+everywhere. -/
+theorem gaussianLine_ae_eval_eq_mul_one (ν : Measure (ℝ → ℝ)) (h : ExtendsAlg ν gaussianLine)
+    (t : ℝ) :
+    ∀ᵐ ω ∂ν, ω t = t * ω 1 := by
+  simpa [smul_eq_mul, mul_one] using ae_eval_smul gaussianLine ν h t (1 : ℝ)
+
+/-- Scope / negative control: the ambient space `ℝ → ℝ` contains non-linear
+functions (such as `ω x = x ^ 2`) that agree with a linear map at `0` and `1`
+(`ω 0 = 0`, `ω 1 = 1`) yet violate `ω 2 = 2 * ω 1`. The almost-everywhere
+relation `gaussianLine_ae_eval_eq_mul_one` at `t = 2` therefore uses the
+two-point marginal consistency of `gaussianLine` at `(1, 2)`, not merely its
+one-point marginals at `0` and `1`. -/
+theorem exists_nonlinear_matching_zero_one :
+    ∃ ω : ℝ → ℝ, ω 0 = 0 ∧ ω 1 = 1 ∧ ω 2 ≠ 2 * ω 1 :=
+  ⟨fun x => x ^ 2, by norm_num, by norm_num, by norm_num⟩
+
 /-! ### Inline checks -/
 
 section Checks
@@ -387,7 +629,15 @@ section Checks
 #check @marginal_comp
 #check @finsetMarginal_isProjective
 #check @exists_unique_productExtension
+#check @isProjectiveLimit_iff_extendsAlg
+#check @extendsAlg_unique
 #check @exists_extendsAlg
+#check @exists_unique_extendsAlg
+#check @charFn_eq_integral_of_extendsAlg
+#check @map_linearCombination_sub_eq_dirac_zero
+#check @ae_eval_linearCombination
+#check @extendsAlg_map_coeFn_of_extends
+#check @map_coeFn_eq_of_extends_of_extendsAlg
 
 /-- The control is a genuine instance of the headline. -/
 example : ∃ ν : Measure (ℝ → ℝ), IsProbabilityMeasure ν ∧ ExtendsAlg ν gaussianLine :=
@@ -415,8 +665,23 @@ namespace PhysProof.CylindricalMeasure
 
 assert_no_sorry finsetMarginal
 assert_no_sorry finsetMarginal_isProjective
+assert_no_sorry isProjectiveLimit_of_extendsAlg
+assert_no_sorry isProjectiveLimit_iff_extendsAlg
+assert_no_sorry extendsAlg_unique
 assert_no_sorry exists_extendsAlg
+assert_no_sorry exists_unique_extendsAlg
+assert_no_sorry charFn_eq_integral_of_extendsAlg
+assert_no_sorry map_linearCombination_sub_eq_dirac_zero
+assert_no_sorry ae_eval_linearCombination
+assert_no_sorry ae_eval_zero
+assert_no_sorry ae_eval_smul
+assert_no_sorry ae_eval_add
+assert_no_sorry ae_eval_sub
+assert_no_sorry extendsAlg_map_coeFn_of_extends
+assert_no_sorry map_coeFn_eq_of_extends_of_extendsAlg
 assert_no_sorry gaussianLine
+assert_no_sorry gaussianLine_ae_eval_eq_mul_one
+assert_no_sorry exists_nonlinear_matching_zero_one
 
 -- Nothing here depends on `minlos_extension_axiom` or any other non-standard axiom.
 assert_pure_kernel marginal_comp
@@ -427,9 +692,27 @@ assert_pure_kernel exists_unique_productExtension
 assert_pure_kernel measurable_evalFamily
 assert_pure_kernel measurable_gaussianLineCoords
 assert_pure_kernel extendsAlg_of_isProjectiveLimit
+assert_pure_kernel isProjectiveLimit_of_extendsAlg
+assert_pure_kernel isProjectiveLimit_iff_extendsAlg
+assert_pure_kernel isProbabilityMeasure_of_extendsAlg
+assert_pure_kernel extendsAlg_unique
 assert_pure_kernel exists_extendsAlg
+assert_pure_kernel exists_unique_extendsAlg
+assert_pure_kernel charFn_eq_integral_of_extendsAlg
+assert_pure_kernel measurable_linearCombination_sub
+assert_pure_kernel map_linearCombination_sub_eq_dirac_zero
+assert_pure_kernel ae_eval_linearCombination
+assert_pure_kernel ae_eval_zero
+assert_pure_kernel ae_eval_smul
+assert_pure_kernel ae_eval_add
+assert_pure_kernel ae_eval_sub
+assert_pure_kernel _root_.PhysProof.WeakDual.measurable_coeFn
+assert_pure_kernel extendsAlg_map_coeFn_of_extends
+assert_pure_kernel map_coeFn_eq_of_extends_of_extendsAlg
 assert_pure_kernel gaussianLine_ne_diracZero
 assert_pure_kernel gaussianLine_extension_law_one
+assert_pure_kernel gaussianLine_ae_eval_eq_mul_one
+assert_pure_kernel exists_nonlinear_matching_zero_one
 
 end PhysProof.CylindricalMeasure
 
@@ -437,6 +720,16 @@ end PhysProof.CylindricalMeasure
 pins above are the gate; these lines only print the closure into the build log). -/
 #print axioms PhysProof.CylindricalMeasure.exists_productExtension
 #print axioms PhysProof.CylindricalMeasure.exists_unique_productExtension
+#print axioms PhysProof.CylindricalMeasure.isProjectiveLimit_iff_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.extendsAlg_unique
 #print axioms PhysProof.CylindricalMeasure.exists_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.exists_unique_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.charFn_eq_integral_of_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.map_linearCombination_sub_eq_dirac_zero
+#print axioms PhysProof.CylindricalMeasure.ae_eval_linearCombination
+#print axioms PhysProof.CylindricalMeasure.extendsAlg_map_coeFn_of_extends
+#print axioms PhysProof.CylindricalMeasure.map_coeFn_eq_of_extends_of_extendsAlg
 #print axioms PhysProof.CylindricalMeasure.gaussianLine_ne_diracZero
 #print axioms PhysProof.CylindricalMeasure.gaussianLine_extension_law_one
+#print axioms PhysProof.CylindricalMeasure.gaussianLine_ae_eval_eq_mul_one
+
