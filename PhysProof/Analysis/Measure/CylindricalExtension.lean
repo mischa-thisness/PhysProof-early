@@ -1360,6 +1360,380 @@ theorem norm_charFn_sub_one_sq_le_integral_sq_of_extendsAlg (μ : CylindricalMea
   simpa [sub_zero] using norm_charFn_sub_charFn_sq_le_integral_sq_of_extendsAlg μ ν h f 0
     (by simpa [sub_zero] using hint)
 
+/-! ### Ray-scaled characteristic-functional identities, Sazonov ray bounds, and Bochner–Lévy subadditivity -/
+
+/-- The real part of `μ.charFn` is even: `(μ.charFn (-f)).re = (μ.charFn f).re`. -/
+theorem re_charFn_neg_eq (μ : CylindricalMeasure E) (f : E) :
+    (μ.charFn (-f)).re = (μ.charFn f).re := by
+  rw [charFn_neg, Complex.conj_re]
+
+/-- The imaginary part of `μ.charFn` is odd: `(μ.charFn (-f)).im = -(μ.charFn f).im`. -/
+theorem im_charFn_neg_eq (μ : CylindricalMeasure E) (f : E) :
+    (μ.charFn (-f)).im = -(μ.charFn f).im := by
+  rw [charFn_neg, Complex.conj_im]
+
+/-- The real-part sag `1 - (μ.charFn f).re` is invariant under negation (`f ↦ -f`). -/
+theorem one_sub_re_charFn_neg_eq (μ : CylindricalMeasure E) (f : E) :
+    1 - (μ.charFn (-f)).re = 1 - (μ.charFn f).re := by
+  rw [re_charFn_neg_eq]
+
+/-- Symmetry of `(μ.charFn (f - g)).re` in `f` and `g`. -/
+theorem re_charFn_sub_symm (μ : CylindricalMeasure E) (f g : E) :
+    (μ.charFn (f - g)).re = (μ.charFn (g - f)).re := by
+  rw [charFn_sub_symm, Complex.conj_re]
+
+/-- Symmetry of `1 - (μ.charFn (f - g)).re` in `f` and `g`. -/
+theorem one_sub_re_charFn_sub_symm (μ : CylindricalMeasure E) (f g : E) :
+    1 - (μ.charFn (f - g)).re = 1 - (μ.charFn (g - f)).re := by
+  rw [re_charFn_sub_symm]
+
+/-- Under `ExtendsAlg ν μ`, `(μ.charFn (t • f)).re = ∫ ω, Re(exp(i (t * ω f))) dν(ω)`.
+Uses `ae_eval_smul` because raw configurations `ω : E → ℝ` are only almost-everywhere
+homogeneous (`exists_nonlinear_matching_zero_one`). -/
+theorem re_charFn_smul_eq_integral_re_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E) :
+    (μ.charFn (t • f)).re =
+      ∫ ω : E → ℝ, (Complex.exp (Complex.I * (((t * ω f : ℝ) : ℂ)))).re ∂ν := by
+  rw [re_charFn_eq_integral_re_of_extendsAlg μ ν h (t • f)]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_eval_smul μ ν h t f] with ω hω
+  rw [hω]
+
+/-- **Ray-scaled cosine integral representation of `(μ.charFn (t • f)).re` under `ExtendsAlg`:**
+`(μ.charFn (t • f)).re = ∫ ω, cos(t * ω f) dν(ω)`. -/
+theorem re_charFn_smul_eq_integral_cos_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E) :
+    (μ.charFn (t • f)).re = ∫ ω : E → ℝ, Real.cos (t * ω f) ∂ν := by
+  rw [re_charFn_smul_eq_integral_re_of_extendsAlg μ ν h t f]
+  congr 1
+  funext ω
+  exact re_cexp_I_mul_ofReal (t * ω f)
+
+/-- **Ray-scaled sine integral representation of `(μ.charFn (t • f)).im` under `ExtendsAlg`:**
+`(μ.charFn (t • f)).im = ∫ ω, sin(t * ω f) dν(ω)`. -/
+theorem im_charFn_smul_eq_integral_sin_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E) :
+    (μ.charFn (t • f)).im = ∫ ω : E → ℝ, Real.sin (t * ω f) ∂ν := by
+  rw [im_charFn_eq_integral_sin_of_extendsAlg μ ν h (t • f)]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_eval_smul μ ν h t f] with ω hω
+  rw [hω]
+
+/-- **Ray-scaled real-part sag integral representation under `ExtendsAlg`:**
+`1 - (μ.charFn (t • f)).re = ∫ ω, (1 - Re(exp(i (t * ω f)))) dν(ω)`. -/
+theorem one_sub_re_charFn_smul_eq_integral_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E) :
+    1 - (μ.charFn (t • f)).re =
+      ∫ ω : E → ℝ, (1 - (Complex.exp (Complex.I * (((t * ω f : ℝ) : ℂ)))).re) ∂ν := by
+  rw [one_sub_re_charFn_eq_integral_of_extendsAlg μ ν h (t • f)]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_eval_smul μ ν h t f] with ω hω
+  rw [hω]
+
+/-- **Ray-scaled cosine-sag integral representation under `ExtendsAlg` (HB 761):**
+`1 - (μ.charFn (t • f)).re = ∫ ω, (1 - cos(t * ω f)) dν(ω)`. -/
+theorem one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E) :
+    1 - (μ.charFn (t • f)).re = ∫ ω : E → ℝ, (1 - Real.cos (t * ω f)) ∂ν := by
+  rw [one_sub_re_charFn_smul_eq_integral_of_extendsAlg μ ν h t f]
+  congr 1
+  funext ω
+  exact one_sub_re_cexp_I_mul_ofReal_eq_one_sub_cos (t * ω f)
+
+/-- **Ray-scaled half-angle sine integral representation under `ExtendsAlg`:**
+`1 - (μ.charFn (t • f)).re = ∫ ω, 2 * sin(t * ω f / 2)² dν(ω)`. -/
+theorem one_sub_re_charFn_smul_eq_integral_two_mul_sin_half_sq_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E) :
+    1 - (μ.charFn (t • f)).re = ∫ ω : E → ℝ, (2 * Real.sin (t * ω f / 2) ^ 2) ∂ν := by
+  rw [one_sub_re_charFn_smul_eq_integral_of_extendsAlg μ ν h t f]
+  congr 1
+  funext ω
+  exact one_sub_re_cexp_I_mul_ofReal_eq_two_mul_sin_half_sq (t * ω f)
+
+/-- Under `ExtendsAlg ν μ`,
+`∫ ω, ‖exp(i (t * ω f)) - 1‖² dν(ω) = 2 * (1 - (μ.charFn (t • f)).re)`. -/
+theorem integral_norm_cexp_smul_eval_sub_one_sq_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E) :
+    (∫ ω : E → ℝ, ‖Complex.exp (Complex.I * (((t * ω f : ℝ) : ℂ))) - 1‖ ^ 2 ∂ν) =
+      2 * (1 - (μ.charFn (t • f)).re) := by
+  rw [one_sub_re_charFn_smul_eq_integral_of_extendsAlg μ ν h t f, ← integral_const_mul]
+  congr 1
+  funext ω
+  rw [one_sub_re_cexp_I_mul_ofReal_eq_half_norm_sub_one_sq]
+  ring
+
+/-- Evenness of `(μ.charFn (t • f)).re` in the ray scalar `t : ℝ`. -/
+theorem re_charFn_neg_smul_eq (μ : CylindricalMeasure E) (t : ℝ) (f : E) :
+    (μ.charFn ((-t) • f)).re = (μ.charFn (t • f)).re := by
+  rw [neg_smul, re_charFn_neg_eq]
+
+/-- Oddness of `(μ.charFn (t • f)).im` in the ray scalar `t : ℝ`. -/
+theorem im_charFn_neg_smul_eq (μ : CylindricalMeasure E) (t : ℝ) (f : E) :
+    (μ.charFn ((-t) • f)).im = -(μ.charFn (t • f)).im := by
+  rw [neg_smul, im_charFn_neg_eq]
+
+/-- Evenness of `1 - (μ.charFn (t • f)).re` in the ray scalar `t : ℝ`. -/
+theorem one_sub_re_charFn_neg_smul_eq (μ : CylindricalMeasure E) (t : ℝ) (f : E) :
+    1 - (μ.charFn ((-t) • f)).re = 1 - (μ.charFn (t • f)).re := by
+  rw [re_charFn_neg_smul_eq]
+
+/-- Under `ExtendsAlg ν μ`, if `ω ↦ ω f` is `ν`-integrable, then `ω ↦ ω (t • f)` is
+`ν`-integrable (via `ae_eval_smul`). -/
+theorem integrable_eval_smul_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E)
+    (hint : Integrable (fun ω : E → ℝ => ω f) ν) :
+    Integrable (fun ω : E → ℝ => ω (t • f)) ν := by
+  refine (hint.const_mul t).congr ?_
+  filter_upwards [ae_eval_smul μ ν h t f] with ω hω
+  exact hω.symm
+
+/-- Under `ExtendsAlg ν μ`, `∫ ω, |ω (t • f)| dν(ω) = |t| * ∫ ω, |ω f| dν(ω)`. -/
+theorem integral_abs_eval_smul_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E) :
+    (∫ ω : E → ℝ, |ω (t • f)| ∂ν) = |t| * ∫ ω : E → ℝ, |ω f| ∂ν := by
+  rw [← integral_const_mul]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_eval_smul μ ν h t f] with ω hω
+  rw [hω, abs_mul]
+
+/-- Under `ExtendsAlg ν μ`, if `ω ↦ (ω f)²` is `ν`-integrable, then `ω ↦ (ω (t • f))²`
+is `ν`-integrable (via `ae_eval_smul`). -/
+theorem integrable_sq_eval_smul_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E)
+    (hint : Integrable (fun ω : E → ℝ => (ω f) ^ 2) ν) :
+    Integrable (fun ω : E → ℝ => (ω (t • f)) ^ 2) ν := by
+  refine (hint.const_mul (t ^ 2)).congr ?_
+  filter_upwards [ae_eval_smul μ ν h t f] with ω hω
+  change t ^ 2 * (ω f) ^ 2 = (ω (t • f)) ^ 2
+  rw [hω]
+  ring
+
+/-- Under `ExtendsAlg ν μ`, `∫ ω, (ω (t • f))² dν(ω) = t² * ∫ ω, (ω f)² dν(ω)`. -/
+theorem integral_sq_eval_smul_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E) :
+    (∫ ω : E → ℝ, (ω (t • f)) ^ 2 ∂ν) = t ^ 2 * ∫ ω : E → ℝ, (ω f) ^ 2 ∂ν := by
+  rw [← integral_const_mul]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_eval_smul μ ν h t f] with ω hω
+  change (ω (t • f)) ^ 2 = t ^ 2 * (ω f) ^ 2
+  rw [hω]
+  ring
+
+/-- **First-moment ray bound at the origin:** whenever `ω ↦ ω f` is `ν`-integrable,
+`‖μ.charFn (t • f) - 1‖ ≤ |t| * ∫ ω, |ω f| dν(ω)`. -/
+theorem norm_charFn_smul_sub_one_le_integral_abs_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E)
+    (hint : Integrable (fun ω : E → ℝ => ω f) ν) :
+    ‖μ.charFn (t • f) - 1‖ ≤ |t| * ∫ ω : E → ℝ, |ω f| ∂ν := by
+  rw [← integral_abs_eval_smul_of_extendsAlg μ ν h t f]
+  exact norm_charFn_sub_one_le_integral_abs_of_extendsAlg μ ν h (t • f)
+    (integrable_eval_smul_of_extendsAlg μ ν h t f hint)
+
+/-- **First-moment ray increment bound:** whenever `ω ↦ ω f` is `ν`-integrable,
+`‖μ.charFn (s • f) - μ.charFn (t • f)‖ ≤ |s - t| * ∫ ω, |ω f| dν(ω)`. -/
+theorem norm_charFn_smul_sub_charFn_smul_le_abs_sub_mul_integral_abs_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (s t : ℝ) (f : E)
+    (hint : Integrable (fun ω : E → ℝ => ω f) ν) :
+    ‖μ.charFn (s • f) - μ.charFn (t • f)‖ ≤ |s - t| * ∫ ω : E → ℝ, |ω f| ∂ν := by
+  have hsub : s • f - t • f = (s - t) • f := (sub_smul s t f).symm
+  rw [← integral_abs_eval_smul_of_extendsAlg μ ν h (s - t) f, ← hsub]
+  exact norm_charFn_sub_charFn_le_integral_abs_of_extendsAlg μ ν h (s • f) (t • f)
+    (by rw [hsub]; exact integrable_eval_smul_of_extendsAlg μ ν h (s - t) f hint)
+
+/-- **Second-moment Sazonov ray bound on `1 - (μ.charFn (t • f)).re` (HB 761):**
+whenever `ω ↦ (ω f)²` is `ν`-integrable,
+`1 - (μ.charFn (t • f)).re ≤ (t² / 2) * ∫ ω, (ω f)² dν(ω)`. -/
+theorem one_sub_re_charFn_smul_le_half_sq_mul_integral_sq_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E)
+    (hint : Integrable (fun ω : E → ℝ => (ω f) ^ 2) ν) :
+    1 - (μ.charFn (t • f)).re ≤ (t ^ 2 / 2) * ∫ ω : E → ℝ, (ω f) ^ 2 ∂ν := by
+  have hle := one_sub_re_charFn_le_integral_half_sq_of_extendsAlg μ ν h (t • f)
+    (integrable_sq_eval_smul_of_extendsAlg μ ν h t f hint)
+  rw [integral_sq_eval_smul_of_extendsAlg μ ν h t f] at hle
+  linarith
+
+/-- **Second-moment Sazonov ray bound on `‖μ.charFn (t • f) - 1‖²` (HB 761):**
+whenever `ω ↦ (ω f)²` is `ν`-integrable,
+`‖μ.charFn (t • f) - 1‖² ≤ t² * ∫ ω, (ω f)² dν(ω)`. -/
+theorem norm_charFn_smul_sub_one_sq_le_sq_mul_integral_sq_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E)
+    (hint : Integrable (fun ω : E → ℝ => (ω f) ^ 2) ν) :
+    ‖μ.charFn (t • f) - 1‖ ^ 2 ≤ t ^ 2 * ∫ ω : E → ℝ, (ω f) ^ 2 ∂ν := by
+  rw [← integral_sq_eval_smul_of_extendsAlg μ ν h t f]
+  exact norm_charFn_sub_one_sq_le_integral_sq_of_extendsAlg μ ν h (t • f)
+    (integrable_sq_eval_smul_of_extendsAlg μ ν h t f hint)
+
+/-- **Ray increment modulus-squared bound for `charFn`:**
+`‖μ.charFn (s • f) - μ.charFn (t • f)‖² ≤ 2 * (1 - (μ.charFn ((s - t) • f)).re)`. -/
+theorem norm_charFn_smul_sub_charFn_smul_sq_le_two_mul_one_sub_re
+    (μ : CylindricalMeasure E) (s t : ℝ) (f : E) :
+    ‖μ.charFn (s • f) - μ.charFn (t • f)‖ ^ 2 ≤
+      2 * (1 - (μ.charFn ((s - t) • f)).re) := by
+  rw [sub_smul]
+  exact norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re μ (s • f) (t • f)
+
+/-- **Second-moment Sazonov ray increment bound:** whenever `ω ↦ (ω f)²` is
+`ν`-integrable, `‖μ.charFn (s • f) - μ.charFn (t • f)‖² ≤ (s - t)² * ∫ ω, (ω f)² dν(ω)`. -/
+theorem norm_charFn_smul_sub_charFn_smul_sq_le_sq_sub_mul_integral_sq_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (s t : ℝ) (f : E)
+    (hint : Integrable (fun ω : E → ℝ => (ω f) ^ 2) ν) :
+    ‖μ.charFn (s • f) - μ.charFn (t • f)‖ ^ 2 ≤
+      (s - t) ^ 2 * ∫ ω : E → ℝ, (ω f) ^ 2 ∂ν := by
+  have hsub : s • f - t • f = (s - t) • f := (sub_smul s t f).symm
+  rw [← integral_sq_eval_smul_of_extendsAlg μ ν h (s - t) f, ← hsub]
+  exact norm_charFn_sub_charFn_sq_le_integral_sq_of_extendsAlg μ ν h (s • f) (t • f)
+    (by rw [hsub]; exact integrable_sq_eval_smul_of_extendsAlg μ ν h (s - t) f hint)
+
+/-- Nonnegativity of `1 - cos t` for every `t : ℝ`. -/
+theorem one_sub_cos_nonneg (t : ℝ) : 0 ≤ 1 - Real.cos t := by
+  simpa [re_cexp_I_mul_ofReal] using one_sub_re_cexp_I_mul_ofReal_nonneg t
+
+/-- **Exact cosine-sag parallelogram identity:** for all `a b : ℝ`,
+`(1 - cos(a + b)) + (1 - cos(a - b)) = 2(1 - cos a) + 2(1 - cos b) - 2(1 - cos a)(1 - cos b)`. -/
+theorem one_sub_cos_add_add_one_sub_cos_sub_eq (a b : ℝ) :
+    (1 - Real.cos (a + b)) + (1 - Real.cos (a - b)) =
+      2 * (1 - Real.cos a) + 2 * (1 - Real.cos b) -
+        2 * (1 - Real.cos a) * (1 - Real.cos b) := by
+  rw [Real.cos_add, Real.cos_sub]
+  ring
+
+/-- **Cosine-sag parallelogram inequality:** for all `a b : ℝ`,
+`(1 - cos(a + b)) + (1 - cos(a - b)) ≤ 2 * (1 - cos a) + 2 * (1 - cos b)`. -/
+theorem one_sub_cos_add_add_one_sub_cos_sub_le (a b : ℝ) :
+    (1 - Real.cos (a + b)) + (1 - Real.cos (a - b)) ≤
+      2 * (1 - Real.cos a) + 2 * (1 - Real.cos b) := by
+  rw [one_sub_cos_add_add_one_sub_cos_sub_eq]
+  have ha : 0 ≤ 1 - Real.cos a := one_sub_cos_nonneg a
+  have hb : 0 ≤ 1 - Real.cos b := one_sub_cos_nonneg b
+  nlinarith
+
+/-- **Subadditivity (quasi-triangle inequality) of `1 - cos`:** for all `a b : ℝ`,
+`1 - cos(a + b) ≤ 2 * (1 - cos a) + 2 * (1 - cos b)`. -/
+theorem one_sub_cos_add_le (a b : ℝ) :
+    1 - Real.cos (a + b) ≤ 2 * (1 - Real.cos a) + 2 * (1 - Real.cos b) := by
+  have hle := one_sub_cos_add_add_one_sub_cos_sub_le a b
+  have hsub : 0 ≤ 1 - Real.cos (a - b) := one_sub_cos_nonneg (a - b)
+  linarith
+
+/-- **Sub-difference inequality for `1 - cos`:** for all `a b : ℝ`,
+`1 - cos(a - b) ≤ 2 * (1 - cos a) + 2 * (1 - cos b)`. -/
+theorem one_sub_cos_sub_le (a b : ℝ) :
+    1 - Real.cos (a - b) ≤ 2 * (1 - Real.cos a) + 2 * (1 - Real.cos b) := by
+  have hle := one_sub_cos_add_add_one_sub_cos_sub_le a b
+  have hadd : 0 ≤ 1 - Real.cos (a + b) := one_sub_cos_nonneg (a + b)
+  linarith
+
+/-- **Dyadic doubling inequality for `1 - cos`:** for every `t : ℝ`,
+`1 - cos(2 * t) ≤ 4 * (1 - cos t)`. -/
+theorem one_sub_cos_two_mul_le (t : ℝ) :
+    1 - Real.cos (2 * t) ≤ 4 * (1 - Real.cos t) := by
+  have h2 : 2 * t = t + t := by ring
+  rw [h2]
+  linarith [one_sub_cos_add_le t t]
+
+/-- The cosine-sag evaluation `ω ↦ 1 - cos(ω f)` is integrable under every
+probability measure `ν` on `E → ℝ`. -/
+theorem integrable_one_sub_cos_eval (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν] (f : E) :
+    Integrable (fun ω : E → ℝ => 1 - Real.cos (ω f)) ν := by
+  have heq : (fun ω : E → ℝ => 1 - Real.cos (ω f)) =
+      fun ω : E → ℝ => 1 - (Complex.exp (Complex.I * ((ω f : ℝ) : ℂ))).re := by
+    funext ω
+    exact (one_sub_re_cexp_I_mul_ofReal_eq_one_sub_cos (ω f)).symm
+  rw [heq]
+  exact integrable_one_sub_re_cexp_eval ν f
+
+/-- Under `ExtendsAlg ν μ`, `1 - (μ.charFn (f + g)).re = ∫ ω, (1 - cos(ω f + ω g)) dν(ω)`. -/
+theorem one_sub_re_charFn_add_eq_integral_one_sub_cos_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f g : E) :
+    1 - (μ.charFn (f + g)).re = ∫ ω : E → ℝ, (1 - Real.cos (ω f + ω g)) ∂ν := by
+  rw [one_sub_re_charFn_eq_integral_one_sub_cos_of_extendsAlg μ ν h (f + g)]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_eval_add μ ν h f g] with ω hω
+  rw [hω]
+
+/-- Under `ExtendsAlg ν μ`, `1 - (μ.charFn (f - g)).re = ∫ ω, (1 - cos(ω f - ω g)) dν(ω)`. -/
+theorem one_sub_re_charFn_sub_eq_integral_one_sub_cos_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f g : E) :
+    1 - (μ.charFn (f - g)).re = ∫ ω : E → ℝ, (1 - Real.cos (ω f - ω g)) ∂ν := by
+  rw [one_sub_re_charFn_eq_integral_one_sub_cos_of_extendsAlg μ ν h (f - g)]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_eval_sub μ ν h f g] with ω hω
+  rw [hω]
+
+/-- **Bochner–Lévy parallelogram inequality for `1 - Re(μ.charFn)`:** for every
+cylindrical measure `μ` on `E` and all `f g : E`,
+`(1 - (μ.charFn (f + g)).re) + (1 - (μ.charFn (f - g)).re) ≤ 2 * (1 - (μ.charFn f).re) + 2 * (1 - (μ.charFn g).re)`. -/
+theorem one_sub_re_charFn_add_add_one_sub_re_charFn_sub_le
+    (μ : CylindricalMeasure E) (f g : E) :
+    (1 - (μ.charFn (f + g)).re) + (1 - (μ.charFn (f - g)).re) ≤
+      2 * (1 - (μ.charFn f).re) + 2 * (1 - (μ.charFn g).re) := by
+  obtain ⟨ν, hprob, hν⟩ := exists_extendsAlg μ
+  rw [one_sub_re_charFn_eq_integral_one_sub_cos_of_extendsAlg μ ν hν (f + g),
+    one_sub_re_charFn_eq_integral_one_sub_cos_of_extendsAlg μ ν hν (f - g),
+    one_sub_re_charFn_eq_integral_one_sub_cos_of_extendsAlg μ ν hν f,
+    one_sub_re_charFn_eq_integral_one_sub_cos_of_extendsAlg μ ν hν g,
+    ← integral_add (integrable_one_sub_cos_eval ν (f + g)) (integrable_one_sub_cos_eval ν (f - g)),
+    ← integral_const_mul, ← integral_const_mul,
+    ← integral_add ((integrable_one_sub_cos_eval ν f).const_mul 2)
+      ((integrable_one_sub_cos_eval ν g).const_mul 2)]
+  refine integral_mono_ae
+    ((integrable_one_sub_cos_eval ν (f + g)).add (integrable_one_sub_cos_eval ν (f - g)))
+    (((integrable_one_sub_cos_eval ν f).const_mul 2).add
+      ((integrable_one_sub_cos_eval ν g).const_mul 2))
+    ?_
+  filter_upwards [ae_eval_add μ ν hν f g, ae_eval_sub μ ν hν f g] with ω hadd hsub
+  change (1 - Real.cos (ω (f + g))) + (1 - Real.cos (ω (f - g))) ≤
+    2 * (1 - Real.cos (ω f)) + 2 * (1 - Real.cos (ω g))
+  rw [hadd, hsub]
+  exact one_sub_cos_add_add_one_sub_cos_sub_le (ω f) (ω g)
+
+/-- **Bochner–Lévy subadditivity of `1 - Re(μ.charFn)`:** for every cylindrical
+measure `μ` on `E` and all `f g : E`,
+`1 - (μ.charFn (f + g)).re ≤ 2 * (1 - (μ.charFn f).re) + 2 * (1 - (μ.charFn g).re)`. -/
+theorem one_sub_re_charFn_add_le (μ : CylindricalMeasure E) (f g : E) :
+    1 - (μ.charFn (f + g)).re ≤
+      2 * (1 - (μ.charFn f).re) + 2 * (1 - (μ.charFn g).re) := by
+  have hle := one_sub_re_charFn_add_add_one_sub_re_charFn_sub_le μ f g
+  have hsub : 0 ≤ 1 - (μ.charFn (f - g)).re := one_sub_re_charFn_nonneg μ (f - g)
+  linarith
+
+/-- **Bochner–Lévy sub-difference inequality for `1 - Re(μ.charFn)`:** for every
+cylindrical measure `μ` on `E` and all `f g : E`,
+`1 - (μ.charFn (f - g)).re ≤ 2 * (1 - (μ.charFn f).re) + 2 * (1 - (μ.charFn g).re)`. -/
+theorem one_sub_re_charFn_sub_le (μ : CylindricalMeasure E) (f g : E) :
+    1 - (μ.charFn (f - g)).re ≤
+      2 * (1 - (μ.charFn f).re) + 2 * (1 - (μ.charFn g).re) := by
+  have hle := one_sub_re_charFn_add_add_one_sub_re_charFn_sub_le μ f g
+  have hadd : 0 ≤ 1 - (μ.charFn (f + g)).re := one_sub_re_charFn_nonneg μ (f + g)
+  linarith
+
+/-- **Unconditional Bochner–Lévy dyadic doubling inequality for `1 - Re(μ.charFn)`:**
+for every cylindrical measure `μ` on `E` and every `f : E`,
+`1 - (μ.charFn ((2 : ℝ) • f)).re ≤ 4 * (1 - (μ.charFn f).re)`. -/
+theorem one_sub_re_charFn_two_smul_le (μ : CylindricalMeasure E) (f : E) :
+    1 - (μ.charFn ((2 : ℝ) • f)).re ≤ 4 * (1 - (μ.charFn f).re) := by
+  rw [two_smul]
+  linarith [one_sub_re_charFn_add_le μ f f]
+
+/-- **Unconditional two-point increment bound for `charFn` from real-part sags at the origin:**
+for every cylindrical measure `μ` on `E` and all `f g : E`,
+`‖μ.charFn f - μ.charFn g‖² ≤ 4 * (1 - (μ.charFn f).re) + 4 * (1 - (μ.charFn g).re)`. -/
+theorem norm_charFn_sub_charFn_sq_le_four_mul_one_sub_re_add
+    (μ : CylindricalMeasure E) (f g : E) :
+    ‖μ.charFn f - μ.charFn g‖ ^ 2 ≤
+      4 * (1 - (μ.charFn f).re) + 4 * (1 - (μ.charFn g).re) := by
+  refine (norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re μ f g).trans ?_
+  linarith [one_sub_re_charFn_sub_le μ f g]
+
+/-- **Unconditional dyadic chord bound for `charFn`:** for every cylindrical
+measure `μ` on `E` and every `f : E`,
+`‖μ.charFn ((2 : ℝ) • f) - 1‖² ≤ 8 * (1 - (μ.charFn f).re)`. -/
+theorem norm_charFn_two_smul_sub_one_sq_le_eight_mul_one_sub_re
+    (μ : CylindricalMeasure E) (f : E) :
+    ‖μ.charFn ((2 : ℝ) • f) - 1‖ ^ 2 ≤ 8 * (1 - (μ.charFn f).re) := by
+  refine (norm_charFn_sub_one_sq_le_two_mul_one_sub_re μ ((2 : ℝ) • f)).trans ?_
+  linarith [one_sub_re_charFn_two_smul_le μ f]
+
 /-! ### Countable-family simultaneous `ℚ`-linearity and continuity upgrade to `ℝ` -/
 
 /-- **Countable-family simultaneous almost-everywhere linearity.** For any countable
@@ -1864,6 +2238,70 @@ theorem not_continuous_ratProjectionCharFn : ¬ Continuous ratProjectionCharFn :
   rw [mul_comm, Complex.exp_pi_mul_I] at hpi
   norm_num at hpi
 
+/-- Ray-scaled characteristic functional of `gaussianLine`:
+`gaussianLine.charFn (s • t) = exp(-((s * t)²) / 2)`. -/
+theorem gaussianLine_charFn_smul (s t : ℝ) :
+    gaussianLine.charFn (s • t) = Complex.exp (-((s * t : ℂ) ^ 2) / 2) := by
+  rw [smul_eq_mul, gaussianLine_charFn]
+  push_cast
+  rfl
+
+/-- Ray-scaled quadratic Sazonov bound for `gaussianLine`:
+`1 - (gaussianLine.charFn (s • t)).re ≤ (s² / 2) * t²`. -/
+theorem one_sub_re_gaussianLine_charFn_smul_le (s t : ℝ) :
+    1 - (gaussianLine.charFn (s • t)).re ≤ (s ^ 2 / 2) * t ^ 2 := by
+  rw [smul_eq_mul]
+  have hle := one_sub_re_gaussianLine_charFn_le_half_sq (s * t)
+  linarith [show (s * t) ^ 2 / 2 = (s ^ 2 / 2) * t ^ 2 by ring]
+
+/-- Ray-scaled squared chord bound for `gaussianLine`:
+`‖gaussianLine.charFn (s • t) - 1‖² ≤ s² * t²`. -/
+theorem norm_gaussianLine_charFn_smul_sub_one_sq_le (s t : ℝ) :
+    ‖gaussianLine.charFn (s • t) - 1‖ ^ 2 ≤ s ^ 2 * t ^ 2 := by
+  rw [smul_eq_mul]
+  have hle := norm_gaussianLine_charFn_sub_one_sq_le_sq (s * t)
+  linarith [show (s * t) ^ 2 = s ^ 2 * t ^ 2 by ring]
+
+/-- **Explicit nonlinear configuration witness at `x = 2` (HB 761 falsifier):**
+vanishes at `0` and `1` (`ω 0 = 0`, `ω 1 = 0`) and takes value `π` at `2`.
+Demonstrates that `1 - cos(ω(t • f))` cannot be rewritten pointwise to
+`1 - cos(t * ω(f))` on `E → ℝ`, confirming that `one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg`
+essentially requires `ae_eval_smul`. -/
+noncomputable def nonlinearPiAtTwo (x : ℝ) : ℝ :=
+  if x = 2 then Real.pi else 0
+
+/-- `nonlinearPiAtTwo 0 = 0`. -/
+theorem nonlinearPiAtTwo_zero : nonlinearPiAtTwo 0 = 0 := by
+  simp [nonlinearPiAtTwo]
+
+/-- `nonlinearPiAtTwo 1 = 0`. -/
+theorem nonlinearPiAtTwo_one : nonlinearPiAtTwo 1 = 0 := by
+  simp [nonlinearPiAtTwo]
+
+/-- `nonlinearPiAtTwo 2 = π`. -/
+theorem nonlinearPiAtTwo_two : nonlinearPiAtTwo 2 = Real.pi := by
+  simp [nonlinearPiAtTwo]
+
+/-- **Pointwise cosine-sag ray-scaling falsifier (HB 761):**
+for `ω = nonlinearPiAtTwo`, `1 - cos(ω(2 • 1)) = 2 ≠ 0 = 1 - cos(2 * ω(1))`. -/
+theorem one_sub_cos_nonlinearPiAtTwo_smul_two_ne :
+    1 - Real.cos (nonlinearPiAtTwo ((2 : ℝ) • (1 : ℝ))) ≠
+      1 - Real.cos (2 * nonlinearPiAtTwo 1) := by
+  rw [smul_eq_mul, mul_one, nonlinearPiAtTwo_two, nonlinearPiAtTwo_one,
+    mul_zero, Real.cos_pi, Real.cos_zero]
+  norm_num
+
+/-- **Existential falsifier for pointwise cosine-sag ray scaling on `E → ℝ` (HB 761):**
+there exists `ω : ℝ → ℝ` with `ω 0 = 0` and `ω 1 = 0` such that
+`1 - cos(ω(2 • 1)) ≠ 1 - cos(2 * ω 1)`. -/
+theorem exists_omega_one_sub_cos_smul_ne :
+    ∃ ω : ℝ → ℝ,
+      ω 0 = 0 ∧
+      ω 1 = 0 ∧
+      1 - Real.cos (ω ((2 : ℝ) • (1 : ℝ))) ≠ 1 - Real.cos (2 * ω 1) :=
+  ⟨nonlinearPiAtTwo, nonlinearPiAtTwo_zero, nonlinearPiAtTwo_one,
+    one_sub_cos_nonlinearPiAtTwo_smul_two_ne⟩
+
 /-! ### Inline checks -/
 
 section Checks
@@ -1903,11 +2341,27 @@ section Checks
 #check @one_sub_re_charFn_le_integral_half_sq_of_extendsAlg
 #check @norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re
 #check @norm_charFn_sub_charFn_sq_le_integral_sq_of_extendsAlg
+#check @re_charFn_smul_eq_integral_cos_of_extendsAlg
+#check @im_charFn_smul_eq_integral_sin_of_extendsAlg
+#check @one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg
+#check @one_sub_re_charFn_smul_le_half_sq_mul_integral_sq_of_extendsAlg
+#check @norm_charFn_smul_sub_one_sq_le_sq_mul_integral_sq_of_extendsAlg
+#check @norm_charFn_smul_sub_charFn_smul_sq_le_sq_sub_mul_integral_sq_of_extendsAlg
+#check @one_sub_cos_add_add_one_sub_cos_sub_eq
+#check @one_sub_re_charFn_add_add_one_sub_re_charFn_sub_le
+#check @one_sub_re_charFn_add_le
+#check @one_sub_re_charFn_sub_le
+#check @one_sub_re_charFn_two_smul_le
+#check @norm_charFn_sub_charFn_sq_le_four_mul_one_sub_re_add
+#check @norm_charFn_two_smul_sub_one_sq_le_eight_mul_one_sub_re
 #check @gaussianLine_charFn
 #check @continuous_gaussianLine_charFn
 #check @one_sub_re_gaussianLine_charFn_le_half_sq
 #check @norm_gaussianLine_charFn_sub_charFn_sq_le_sq_sub
 #check @gaussianLine_charFn_ne_diracZero_charFn
+#check @one_sub_re_gaussianLine_charFn_smul_le
+#check @one_sub_cos_nonlinearPiAtTwo_smul_two_ne
+#check @exists_omega_one_sub_cos_smul_ne
 #check @map_linearCombination_sub_eq_dirac_zero
 #check @ae_eval_linearCombination
 #check @ae_eval_countable_linearCombination
@@ -2040,6 +2494,46 @@ assert_no_sorry norm_charFn_sub_one_sq_le_two_mul_one_sub_re
 assert_no_sorry norm_charFn_sub_charFn_sq_le_integral_min_sq_of_extendsAlg
 assert_no_sorry norm_charFn_sub_charFn_sq_le_integral_sq_of_extendsAlg
 assert_no_sorry norm_charFn_sub_one_sq_le_integral_sq_of_extendsAlg
+assert_no_sorry re_charFn_neg_eq
+assert_no_sorry im_charFn_neg_eq
+assert_no_sorry one_sub_re_charFn_neg_eq
+assert_no_sorry re_charFn_sub_symm
+assert_no_sorry one_sub_re_charFn_sub_symm
+assert_no_sorry re_charFn_smul_eq_integral_re_of_extendsAlg
+assert_no_sorry re_charFn_smul_eq_integral_cos_of_extendsAlg
+assert_no_sorry im_charFn_smul_eq_integral_sin_of_extendsAlg
+assert_no_sorry one_sub_re_charFn_smul_eq_integral_of_extendsAlg
+assert_no_sorry one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg
+assert_no_sorry one_sub_re_charFn_smul_eq_integral_two_mul_sin_half_sq_of_extendsAlg
+assert_no_sorry integral_norm_cexp_smul_eval_sub_one_sq_of_extendsAlg
+assert_no_sorry re_charFn_neg_smul_eq
+assert_no_sorry im_charFn_neg_smul_eq
+assert_no_sorry one_sub_re_charFn_neg_smul_eq
+assert_no_sorry integrable_eval_smul_of_extendsAlg
+assert_no_sorry integral_abs_eval_smul_of_extendsAlg
+assert_no_sorry integrable_sq_eval_smul_of_extendsAlg
+assert_no_sorry integral_sq_eval_smul_of_extendsAlg
+assert_no_sorry norm_charFn_smul_sub_one_le_integral_abs_of_extendsAlg
+assert_no_sorry norm_charFn_smul_sub_charFn_smul_le_abs_sub_mul_integral_abs_of_extendsAlg
+assert_no_sorry one_sub_re_charFn_smul_le_half_sq_mul_integral_sq_of_extendsAlg
+assert_no_sorry norm_charFn_smul_sub_one_sq_le_sq_mul_integral_sq_of_extendsAlg
+assert_no_sorry norm_charFn_smul_sub_charFn_smul_sq_le_two_mul_one_sub_re
+assert_no_sorry norm_charFn_smul_sub_charFn_smul_sq_le_sq_sub_mul_integral_sq_of_extendsAlg
+assert_no_sorry one_sub_cos_nonneg
+assert_no_sorry one_sub_cos_add_add_one_sub_cos_sub_eq
+assert_no_sorry one_sub_cos_add_add_one_sub_cos_sub_le
+assert_no_sorry one_sub_cos_add_le
+assert_no_sorry one_sub_cos_sub_le
+assert_no_sorry one_sub_cos_two_mul_le
+assert_no_sorry integrable_one_sub_cos_eval
+assert_no_sorry one_sub_re_charFn_add_eq_integral_one_sub_cos_of_extendsAlg
+assert_no_sorry one_sub_re_charFn_sub_eq_integral_one_sub_cos_of_extendsAlg
+assert_no_sorry one_sub_re_charFn_add_add_one_sub_re_charFn_sub_le
+assert_no_sorry one_sub_re_charFn_add_le
+assert_no_sorry one_sub_re_charFn_sub_le
+assert_no_sorry one_sub_re_charFn_two_smul_le
+assert_no_sorry norm_charFn_sub_charFn_sq_le_four_mul_one_sub_re_add
+assert_no_sorry norm_charFn_two_smul_sub_one_sq_le_eight_mul_one_sub_re
 assert_no_sorry ae_eval_countable_linearCombination
 assert_no_sorry ae_eval_countable_add
 assert_no_sorry ae_eval_countable_sub
@@ -2087,6 +2581,15 @@ assert_no_sorry ratProjectionCharFn_zero
 assert_no_sorry ratProjectionCharFn_sqrt_two
 assert_no_sorry ratProjectionCharFn_add_sqrt_two
 assert_no_sorry not_continuous_ratProjectionCharFn
+assert_no_sorry gaussianLine_charFn_smul
+assert_no_sorry one_sub_re_gaussianLine_charFn_smul_le
+assert_no_sorry norm_gaussianLine_charFn_smul_sub_one_sq_le
+assert_no_sorry nonlinearPiAtTwo
+assert_no_sorry nonlinearPiAtTwo_zero
+assert_no_sorry nonlinearPiAtTwo_one
+assert_no_sorry nonlinearPiAtTwo_two
+assert_no_sorry one_sub_cos_nonlinearPiAtTwo_smul_two_ne
+assert_no_sorry exists_omega_one_sub_cos_smul_ne
 
 -- Nothing here depends on `minlos_extension_axiom` or any other non-standard axiom.
 assert_pure_kernel marginal_comp
@@ -2193,6 +2696,46 @@ assert_pure_kernel norm_charFn_sub_one_sq_le_two_mul_one_sub_re
 assert_pure_kernel norm_charFn_sub_charFn_sq_le_integral_min_sq_of_extendsAlg
 assert_pure_kernel norm_charFn_sub_charFn_sq_le_integral_sq_of_extendsAlg
 assert_pure_kernel norm_charFn_sub_one_sq_le_integral_sq_of_extendsAlg
+assert_pure_kernel re_charFn_neg_eq
+assert_pure_kernel im_charFn_neg_eq
+assert_pure_kernel one_sub_re_charFn_neg_eq
+assert_pure_kernel re_charFn_sub_symm
+assert_pure_kernel one_sub_re_charFn_sub_symm
+assert_pure_kernel re_charFn_smul_eq_integral_re_of_extendsAlg
+assert_pure_kernel re_charFn_smul_eq_integral_cos_of_extendsAlg
+assert_pure_kernel im_charFn_smul_eq_integral_sin_of_extendsAlg
+assert_pure_kernel one_sub_re_charFn_smul_eq_integral_of_extendsAlg
+assert_pure_kernel one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg
+assert_pure_kernel one_sub_re_charFn_smul_eq_integral_two_mul_sin_half_sq_of_extendsAlg
+assert_pure_kernel integral_norm_cexp_smul_eval_sub_one_sq_of_extendsAlg
+assert_pure_kernel re_charFn_neg_smul_eq
+assert_pure_kernel im_charFn_neg_smul_eq
+assert_pure_kernel one_sub_re_charFn_neg_smul_eq
+assert_pure_kernel integrable_eval_smul_of_extendsAlg
+assert_pure_kernel integral_abs_eval_smul_of_extendsAlg
+assert_pure_kernel integrable_sq_eval_smul_of_extendsAlg
+assert_pure_kernel integral_sq_eval_smul_of_extendsAlg
+assert_pure_kernel norm_charFn_smul_sub_one_le_integral_abs_of_extendsAlg
+assert_pure_kernel norm_charFn_smul_sub_charFn_smul_le_abs_sub_mul_integral_abs_of_extendsAlg
+assert_pure_kernel one_sub_re_charFn_smul_le_half_sq_mul_integral_sq_of_extendsAlg
+assert_pure_kernel norm_charFn_smul_sub_one_sq_le_sq_mul_integral_sq_of_extendsAlg
+assert_pure_kernel norm_charFn_smul_sub_charFn_smul_sq_le_two_mul_one_sub_re
+assert_pure_kernel norm_charFn_smul_sub_charFn_smul_sq_le_sq_sub_mul_integral_sq_of_extendsAlg
+assert_pure_kernel one_sub_cos_nonneg
+assert_pure_kernel one_sub_cos_add_add_one_sub_cos_sub_eq
+assert_pure_kernel one_sub_cos_add_add_one_sub_cos_sub_le
+assert_pure_kernel one_sub_cos_add_le
+assert_pure_kernel one_sub_cos_sub_le
+assert_pure_kernel one_sub_cos_two_mul_le
+assert_pure_kernel integrable_one_sub_cos_eval
+assert_pure_kernel one_sub_re_charFn_add_eq_integral_one_sub_cos_of_extendsAlg
+assert_pure_kernel one_sub_re_charFn_sub_eq_integral_one_sub_cos_of_extendsAlg
+assert_pure_kernel one_sub_re_charFn_add_add_one_sub_re_charFn_sub_le
+assert_pure_kernel one_sub_re_charFn_add_le
+assert_pure_kernel one_sub_re_charFn_sub_le
+assert_pure_kernel one_sub_re_charFn_two_smul_le
+assert_pure_kernel norm_charFn_sub_charFn_sq_le_four_mul_one_sub_re_add
+assert_pure_kernel norm_charFn_two_smul_sub_one_sq_le_eight_mul_one_sub_re
 assert_pure_kernel ae_eval_countable_linearCombination
 assert_pure_kernel ae_eval_countable_add
 assert_pure_kernel ae_eval_countable_sub
@@ -2242,6 +2785,15 @@ assert_pure_kernel ratProjectionCharFn_zero
 assert_pure_kernel ratProjectionCharFn_sqrt_two
 assert_pure_kernel ratProjectionCharFn_add_sqrt_two
 assert_pure_kernel not_continuous_ratProjectionCharFn
+assert_pure_kernel gaussianLine_charFn_smul
+assert_pure_kernel one_sub_re_gaussianLine_charFn_smul_le
+assert_pure_kernel norm_gaussianLine_charFn_smul_sub_one_sq_le
+assert_pure_kernel nonlinearPiAtTwo
+assert_pure_kernel nonlinearPiAtTwo_zero
+assert_pure_kernel nonlinearPiAtTwo_one
+assert_pure_kernel nonlinearPiAtTwo_two
+assert_pure_kernel one_sub_cos_nonlinearPiAtTwo_smul_two_ne
+assert_pure_kernel exists_omega_one_sub_cos_smul_ne
 
 end PhysProof.CylindricalMeasure
 
@@ -2268,6 +2820,21 @@ pins above are the gate; these lines only print the closure into the build log).
 #print axioms PhysProof.CylindricalMeasure.one_sub_re_charFn_le_integral_half_sq_of_extendsAlg
 #print axioms PhysProof.CylindricalMeasure.norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re
 #print axioms PhysProof.CylindricalMeasure.norm_charFn_sub_charFn_sq_le_integral_sq_of_extendsAlg
+#print axioms
+  PhysProof.CylindricalMeasure.one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg
+#print axioms
+  PhysProof.CylindricalMeasure.one_sub_re_charFn_smul_le_half_sq_mul_integral_sq_of_extendsAlg
+#print axioms
+  PhysProof.CylindricalMeasure.norm_charFn_smul_sub_one_sq_le_sq_mul_integral_sq_of_extendsAlg
+#print axioms
+  PhysProof.CylindricalMeasure.norm_charFn_smul_sub_charFn_smul_sq_le_sq_sub_mul_integral_sq_of_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.one_sub_re_charFn_add_add_one_sub_re_charFn_sub_le
+#print axioms PhysProof.CylindricalMeasure.one_sub_re_charFn_add_le
+#print axioms PhysProof.CylindricalMeasure.one_sub_re_charFn_sub_le
+#print axioms PhysProof.CylindricalMeasure.one_sub_re_charFn_two_smul_le
+#print axioms PhysProof.CylindricalMeasure.norm_charFn_sub_charFn_sq_le_four_mul_one_sub_re_add
+#print axioms PhysProof.CylindricalMeasure.norm_charFn_two_smul_sub_one_sq_le_eight_mul_one_sub_re
+#print axioms PhysProof.CylindricalMeasure.exists_omega_one_sub_cos_smul_ne
 #print axioms PhysProof.CylindricalMeasure.gaussianLine_charFn
 #print axioms PhysProof.CylindricalMeasure.continuous_gaussianLine_charFn
 #print axioms PhysProof.CylindricalMeasure.one_sub_re_gaussianLine_charFn_le_half_sq
@@ -2284,4 +2851,3 @@ pins above are the gate; these lines only print the closure into the build log).
 #print axioms PhysProof.CylindricalMeasure.gaussianLine_ae_eval_eq_mul_one
 #print axioms PhysProof.CylindricalMeasure.exists_ratLinear_not_realLinear_at_sqrt_two
 #print axioms PhysProof.CylindricalMeasure.not_continuous_ratProjectionCharFn
-
