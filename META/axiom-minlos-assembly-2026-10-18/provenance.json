@@ -1,0 +1,18 @@
+{
+  "upstream_repository": "https://github.com/mrdouglasny/bochner",
+  "upstream_commit": "58405ecd328cf8383a1c0b53d37605fe61a0b3f6",
+  "upstream_path": "Minlos/MeasurableModification.lean",
+  "upstream_sha256": "7a497994a29a6670338a58c56541368773008ea833d8d9d036a3e8d3dce0d54d",
+  "license": "Apache-2.0",
+  "license_path": "META/axiom-minlos-assembly-2026-10-18/LICENSE.bochner",
+  "modified": true,
+  "scope": "Retain measurable modification through charFunctional_map_projection; omit upstream uniqueness_via_projection depending on its separate Bochner projective-family construction. Original CylindricalMeasure marginals are preserved directly by map_congr in Minlos.lean.",
+  "adaptations": [
+    "Namespace PhysProof",
+    "Imports routed through local MinlosConcentration and CylindricalBasic",
+    "WeakDual.eval_measurable uses existing WeakDual.measurable_eval",
+    "continuous_finsetSum -> continuous_finset_sum at local Mathlib pin",
+    "FunLike.coeAddMonoidHom -> Seminorm.coeFnAddMonoidHom",
+    "Root smul_apply -> Seminorm.smul_apply"
+  ]
+}
