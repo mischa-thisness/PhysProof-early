@@ -1,0 +1,18 @@
+{
+  "type": "insight",
+  "target": "PhysProof.SpecialUnitaryGroup.SU2.quatAdjointMatrix_eq_add_hatMatrix_add_hatMatrix_sq",
+  "message": "Proved quatAdjointMatrix_eq_add_hatMatrix_add_hatMatrix_sq and quatAdjointMatrix_sub_transpose: on all of R^4, the 3x3 Euler-Rodrigues matrix decomposes as ||x||^2 * I + (2*x0)*hatMatrix(u) + 2*hatMatrix(u)^2, and its skew-symmetric part R(x) - R(x)^T isolates (4*x0)*hatMatrix(u)",
+  "timestamp": "2026-10-18T09:27:36.307383+00:00",
+  "git_hash": "eb0a07639",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like decomposing a 3D camera rotation into three simple gears: the identity frame, a first-order infinitesimal tilt hatMatrix(u), and a second-order centripetal pull hatMatrix(u)^2 toward the rotation axis",
+  "analogy_conf": 94,
+  "analogy_breaks": "Mechanical gears have backlash and discrete teeth, whereas the polynomial identity in hatMatrix(u) is algebraically exact over R",
+  "event_id": "9b563f1e-1636-4b75-ab07-1ec96e7c50cb",
+  "session_id": "974",
+  "investigation_id": "s974-minlos-so3-rodrigues",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

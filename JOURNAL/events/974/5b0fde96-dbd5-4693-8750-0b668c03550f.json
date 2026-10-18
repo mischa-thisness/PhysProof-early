@@ -1,0 +1,18 @@
+{
+  "type": "insight",
+  "target": "CylindricalExtension",
+  "message": "Discovered exact cosine sag parallelogram identity (1 - cos(a+b)) + (1 - cos(a-b)) + 2*(1 - cos a)*(1 - cos b) = 2*(1 - cos a) + 2*(1 - cos b): since all three LHS summands are nonnegative, this yields 1 - cos(a+b) <= 2*(1 - cos a) + 2*(1 - cos b) and 1 - cos(2t) <= 4*(1 - cos t) by pure ring+nlinarith, and integrates via ae_eval_add/ae_eval_sub to give the unconditional Bochner-Levy subadditivity and dyadic doubling inequalities for 1 - Re(mu.charFn) on any cylindrical measure.",
+  "timestamp": "2026-10-18T09:04:57.022783+00:00",
+  "git_hash": "eb0a07639",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like measuring the sag of a suspension cable at the sum and difference of two loads: the combined sag of (a+b) and (a-b) is always less than twice the individual sags by an exact nonnegative interaction term 2*sag(a)*sag(b).",
+  "analogy_conf": 94,
+  "analogy_breaks": "A physical cable sag is only quadratic for small deflections, whereas 1 - cos(t) satisfies the exact identity globally for all real angles.",
+  "event_id": "5b0fde96-dbd5-4693-8750-0b668c03550f",
+  "session_id": "974",
+  "investigation_id": "s974-minlos-so3-rodrigues",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

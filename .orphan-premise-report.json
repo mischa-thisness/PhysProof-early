@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T07:53:58.514861+00:00",
+  "generated": "2026-10-18T08:52:07.331990+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4287,12 +4287,12 @@
   ],
   "skipped_external": {
     "distinct_symbols": 296,
-    "total_occurrences": 11599,
+    "total_occurrences": 11684,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        958
+        959
       ],
       [
         "Finset",
@@ -4311,16 +4311,16 @@
         509
       ],
       [
+        "E",
+        374
+      ],
+      [
         "Fintype",
         363
       ],
       [
         "NormedAddCommGroup",
         357
-      ],
-      [
-        "E",
-        353
       ],
       [
         "Nat",
@@ -4343,6 +4343,10 @@
         228
       ],
       [
+        "EuclideanSpace",
+        227
+      ],
+      [
         "h",
         225
       ],
@@ -4355,16 +4359,12 @@
         193
       ],
       [
-        "EuclideanSpace",
-        185
-      ],
-      [
         "NeZero",
         185
       ],
       [
         "Measure",
-        155
+        170
       ],
       [
         "Continuous",
@@ -4400,7 +4400,7 @@
       ],
       [
         "Integrable",
-        90
+        93
       ],
       [
         "IsFiniteMeasure",
@@ -4414,7 +4414,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 161,
-    "total_occurrences": 4489,
+    "total_occurrences": 4498,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4490,6 +4490,10 @@
         50
       ],
       [
+        "SpecialUnitaryGroup",
+        46
+      ],
+      [
         "positiveTimeSubmodule",
         42
       ],
@@ -4504,10 +4508,6 @@
       [
         "Activation",
         38
-      ],
-      [
-        "SpecialUnitaryGroup",
-        37
       ],
       [
         "Space",
@@ -4598,14 +4598,14 @@
   },
   "stats": {
     "files_scanned": 838,
-    "declarations_parsed": 23456,
+    "declarations_parsed": 23559,
     "prop_valued_defs": 128,
     "prop_def_unfoldings": 146,
-    "definition_sites": 5413,
-    "producer_symbols": 1732,
-    "theorems_with_premises": 9425,
+    "definition_sites": 5417,
+    "producer_symbols": 1733,
+    "theorems_with_premises": 9492,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 4489,
+    "data_alias_premises_skipped": 4498,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 87,

@@ -1,0 +1,18 @@
+{
+  "type": "counterexample",
+  "target": "PhysProof.SpecialUnitaryGroup.SU2.su2AdjointMatrix_u1Subgroup_pi_div_two_ne_rotMatrixX_pi_div_two",
+  "message": "Proved su2AdjointMatrix_u1Subgroup_pi_div_two, su2AdjointMatrix_u1Subgroup_pi_div_four, and su2AdjointMatrix_u1Subgroup_pi_div_two_ne_rotMatrixX_pi_div_two (HB 761 falsifier): at spinor angle theta = pi/2, u1Subgroup(pi/2) = pauliI induces the 180-degree involution diag(1,-1,-1) with trace -1 rather than the 90-degree rotation rotMatrixX(pi/2) (which occurs at theta = pi/4)",
+  "timestamp": "2026-10-18T09:27:37.980346+00:00",
+  "git_hash": "eb0a07639",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like turning a half-speed spinor knob by 90 degrees expecting a 90-degree turn of the pointer, only to find the pointer has flipped a full 180 degrees upside down because of the quadratic sandwich x * v * conj(x)",
+  "analogy_conf": 95,
+  "analogy_breaks": "A physical knob has an arbitrary gear ratio chosen by the engineer, whereas the factor of 2 in 2*theta is forced by the bilinear sandwich action of quaternions on pure-imaginary vectors",
+  "event_id": "ea0dee38-0e58-4882-a4c9-377b4652899c",
+  "session_id": "974",
+  "investigation_id": "s974-minlos-so3-rodrigues",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

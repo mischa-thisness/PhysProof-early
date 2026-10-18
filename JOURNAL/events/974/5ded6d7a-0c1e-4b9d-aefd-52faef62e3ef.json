@@ -1,0 +1,18 @@
+{
+  "type": "proved",
+  "target": "PhysProof.CylindricalMeasure.one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg",
+  "message": "Proved one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg: for any projective-limit extension nu of mu, 1 - Re(Phi_mu(t • f)) equals the integral of 1 - cos(t * omega(f)) dnu(omega), rewritten from omega(t • f) = t * omega(f) Nu-a.e. via ae_eval_smul",
+  "timestamp": "2026-10-18T09:27:31.702648+00:00",
+  "git_hash": "eb0a07639",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like measuring the sag of a vibrating guitar string when you scale up the plucking amplitude by a factor of t: because the string responds linearly to the pluck for almost every mode, the phase angle inside the cosine simply multiplies by t",
+  "analogy_conf": 94,
+  "analogy_breaks": "A physical guitar string has anharmonic tension at large amplitudes, whereas ae_eval_smul holds exactly outside a measure-zero null set",
+  "event_id": "5ded6d7a-0c1e-4b9d-aefd-52faef62e3ef",
+  "session_id": "974",
+  "investigation_id": "s974-minlos-so3-rodrigues",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

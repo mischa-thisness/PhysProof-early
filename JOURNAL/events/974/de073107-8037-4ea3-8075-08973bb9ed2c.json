@@ -1,0 +1,18 @@
+{
+  "type": "pattern",
+  "target": "PhysProof.SpecialUnitaryGroup.SU2.quatAdjointMatrix_quatRotZ",
+  "message": "Feeding Real.cos_two_mul' and Real.sin_two_mul directly into simp [quatAdjointMatrix, quatRotZ, rotMatrixZ, Real.cos_two_mul', Real.sin_two_mul] <;> ring uniformly closes all 9 matrix entries of the 3x3 double-angle Euler-Rodrigues rotation theorems across all three coordinate axes X, Y, Z",
+  "timestamp": "2026-10-18T09:27:39.585368+00:00",
+  "git_hash": "eb0a07639",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like unfolding a double-folded paper map before comparing it to a flat template: once cos(2*theta) and sin(2*theta) are unfolded into cos(theta) and sin(theta), every entry of the 3x3 matrix matches by pure polynomial algebra",
+  "analogy_conf": 93,
+  "analogy_breaks": "Only works when the target matrix is parameterized by an integer multiple of the spinor angle theta",
+  "event_id": "de073107-8037-4ea3-8075-08973bb9ed2c",
+  "session_id": "974",
+  "investigation_id": "s974-minlos-so3-rodrigues",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

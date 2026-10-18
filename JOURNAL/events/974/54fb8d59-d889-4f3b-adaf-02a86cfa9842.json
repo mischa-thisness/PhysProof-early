@@ -1,0 +1,18 @@
+{
+  "type": "proved",
+  "target": "PhysProof.SpecialUnitaryGroup.SU2.quatAdjointMatrix_quatRotX",
+  "message": "Proved quatAdjointMatrix_quatRotX, quatAdjointMatrix_quatRotY, quatAdjointMatrix_quatRotZ, and su2AdjointMatrix_u1Subgroup: unit quaternions (cos theta, sin theta * e_k) along each coordinate axis map under quatAdjointMatrix to the 3x3 planar SO(3) rotation matrices rotMatrixX(2*theta), rotMatrixY(2*theta), rotMatrixZ(2*theta) of double angle 2*theta with trace 1 + 2*cos(2*theta)",
+  "timestamp": "2026-10-18T09:27:37.173493+00:00",
+  "git_hash": "eb0a07639",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like a two-to-one gear reduction between a spinor dial and a 3D turntable: turning the SU(2) dial by angle theta around the X, Y, or Z axis rotates the 3D room by exactly 2*theta",
+  "analogy_conf": 95,
+  "analogy_breaks": "A mechanical 2:1 gearbox uses two separate shafts, whereas SU(2) -> SO(3) is a topological double cover of a single non-abelian group",
+  "event_id": "54fb8d59-d889-4f3b-adaf-02a86cfa9842",
+  "session_id": "974",
+  "investigation_id": "s974-minlos-so3-rodrigues",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

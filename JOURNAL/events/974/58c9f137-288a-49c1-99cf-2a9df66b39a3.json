@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "PhysProof.CylindricalMeasure.one_sub_cos_add_add_one_sub_cos_sub_eq",
+  "message": "Discovered and proved the exact trigonometric cosine-sag parallelogram identity (1 - cos(a + b)) + (1 - cos(a - b)) = 2*(1 - cos a) + 2*(1 - cos b) - 2*(1 - cos a)*(1 - cos b), from which the Bochner-Levy subadditivity inequality 1 - cos(a + b) <= 2*(1 - cos a) + 2*(1 - cos b) drops out without case splits",
+  "timestamp": "2026-10-18T09:27:33.207859+00:00",
+  "git_hash": "eb0a07639",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like the parallelogram law for the lengths of two sticks, except on a curved circle: when you add the chord sags of the sum and difference angles, the curvature correction -2*(1 - cos a)*(1 - cos b) is always non-positive, making the sag strictly sub-quadratic",
+  "analogy_conf": 95,
+  "analogy_breaks": "Flat Euclidean parallelograms have zero deficit term, whereas the circular cosine sag has the exact deficit -2*(1 - cos a)*(1 - cos b)",
+  "event_id": "58c9f137-288a-49c1-99cf-2a9df66b39a3",
+  "session_id": "974",
+  "investigation_id": "s974-minlos-so3-rodrigues",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}
