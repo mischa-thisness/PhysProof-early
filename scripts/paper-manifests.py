@@ -149,6 +149,14 @@ PAPERS = {
     "theophyseval-gemini-4-argon": ("TheoPhysEval, Compiled (Gemini 4 Argon)",
                                     ["PhysProof.Foundations.Metatheory.TheoPhysEvalGemini",
                                      "PhysProof.Validation.TheoPhysEvalGeminiTest"]),
+    # theophyseval-claude (2026-10-17): the formal track of The Answer Key, Compiled.
+    "theophyseval-claude": ("The Answer Key, Compiled",
+                            ["PhysProof.Validation.TheoPhysEvalClaude.HiddenZero",
+                             "PhysProof.Validation.TheoPhysEvalClaude.SLLOD",
+                             "PhysProof.Validation.TheoPhysEvalClaude.ThreeHole",
+                             "PhysProof.Validation.TheoPhysEvalClaude.Quivers",
+                             "PhysProof.Validation.TheoPhysEvalClaude.PiSeries",
+                             "PhysProof.Validation.TheoPhysEvalClaudeTest"]),
 }
 
 
