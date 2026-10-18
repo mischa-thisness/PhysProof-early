@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T09:42:24.738198+00:00",
+  "generated": "2026-10-18T20:55:20.606693+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -1639,7 +1639,7 @@
           "witness": {
             "name": "not_continuous_ratProjection",
             "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-            "line": 2151,
+            "line": 2516,
             "instance": "ratProjection"
           }
         }
@@ -1776,7 +1776,7 @@
           "witness": {
             "name": "not_continuous_ratProjection",
             "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-            "line": 2151,
+            "line": 2516,
             "instance": "ratProjection"
           }
         }
@@ -4786,7 +4786,7 @@
           "witness": {
             "name": "not_continuous_ratProjection",
             "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-            "line": 2151,
+            "line": 2516,
             "instance": "ratProjection"
           }
         },
@@ -5655,7 +5655,7 @@
           "witness": {
             "name": "not_continuous_ratProjection",
             "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-            "line": 2151,
+            "line": 2516,
             "instance": "ratProjection"
           }
         },
@@ -10410,6 +10410,81 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "IsB1Solution",
+      "file": "PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean",
+      "line": 67,
+      "kind": "structure-fields",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "HasDerivAt",
+        "HasDerivAt",
+        "HasDerivAt"
+      ],
+      "conjuncts": [
+        "\u2200 i t, HasDerivAt (px i) (-\u03b3 * py i t - alpha1 \u03b3 m px py pz t * px i t) t",
+        "\u2200 i t, HasDerivAt (py i) (-(alpha1 \u03b3 m px py pz t) * py i t) t",
+        "\u2200 i t, HasDerivAt (pz i) (-(alpha1 \u03b3 m px py pz t) * pz i t) t"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "HasDerivAt",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 2,
+          "witness": {
+            "name": "unconditional_affine_phase_fails",
+            "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
+            "line": 271,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 1,
+          "head": "HasDerivAt",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 2,
+          "witness": {
+            "name": "unconditional_affine_phase_fails",
+            "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
+            "line": 271,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 2,
+          "head": "HasDerivAt",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 2,
+          "witness": {
+            "name": "unconditional_affine_phase_fails",
+            "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
+            "line": 271,
+            "instance": null
+          }
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 3,
+        "searchable_conjuncts": 3,
+        "not_applicable": 0,
+        "verdict": "independence NOT established \u2014 3/3 conjuncts have a bare negation witness, none with the siblings established alongside"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak",
+      "field_names": [
+        "dpx",
+        "dpy",
+        "dpz"
+      ],
+      "total_fields": 3
+    },
+    {
       "name": "reducedCurvatureEquations",
       "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
       "line": 416,
@@ -13226,14 +13301,14 @@
     }
   ],
   "stats": {
-    "files_scanned": 838,
-    "declarations_scanned": 21687,
-    "predicates_with_arity_ge_3": 149,
+    "files_scanned": 844,
+    "declarations_scanned": 21957,
+    "predicates_with_arity_ge_3": 150,
     "arity_earned": 1,
     "arity_partially_earned": 0,
-    "arity_unaudited": 134,
+    "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 568,
+    "theorem_conjunctions_seen": 577,
     "theorem_conjunctions_flagged": 34,
     "instance_duplicate_components": 57,
     "total_findings": 102

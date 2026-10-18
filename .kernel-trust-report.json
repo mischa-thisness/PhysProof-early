@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T09:42:34.250382+00:00",
+  "generated": "2026-10-18T20:55:29.458061+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2377,6 +2377,12 @@
     "PhysProof.Validation.SATHardnessTest": "kernel-pure",
     "PhysProof.Validation.SolarComputeTest": "compiler-trusted-transitive",
     "PhysProof.Validation.TestablePrediction": "kernel-pure",
+    "PhysProof.Validation.TheoPhysEvalClaude.HiddenZero": "kernel-pure",
+    "PhysProof.Validation.TheoPhysEvalClaude.PiSeries": "kernel-pure",
+    "PhysProof.Validation.TheoPhysEvalClaude.Quivers": "kernel-pure",
+    "PhysProof.Validation.TheoPhysEvalClaude.SLLOD": "kernel-pure",
+    "PhysProof.Validation.TheoPhysEvalClaude.ThreeHole": "kernel-pure",
+    "PhysProof.Validation.TheoPhysEvalClaudeTest": "kernel-pure",
     "PhysProof.Validation.TheoPhysEvalGPT6Test": "kernel-pure",
     "PhysProof.Validation.TheoPhysEvalGeminiTest": "kernel-pure",
     "PhysProof.Validation.UltimateLaptopTest": "kernel-pure",
@@ -2392,9 +2398,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 838,
-    "modules": 838,
-    "import_edges": 1846,
+    "files_scanned": 844,
+    "modules": 844,
+    "import_edges": 1856,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2413,14 +2419,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 755,
+      "kernel-pure": 761,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
     "module_tier_pct": {
-      "kernel-pure": 90.1,
+      "kernel-pure": 90.2,
       "compiler-trusted-direct": 0.7,
-      "compiler-trusted-transitive": 9.2
+      "compiler-trusted-transitive": 9.1
     },
     "headline_anchors": 19,
     "headline_direct": 0,

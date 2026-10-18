@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "s976-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "976",
+  "investigation_id": "s976-minlos-levy-su2-polar",
+  "investigation_ids": [
+    "s976-minlos-levy-su2-polar"
+  ],
+  "title": "Guarded Levy truncation kernel 1 - sin u / u, removable-singularity falsifier, Levy tail probability bounds, and multi-frequency cosine-sag inequalities in CylindricalExtension; Cartesian scalar-imaginary decomposition, spherical-polar arccos axis-angle reconstruction on S^3/SU(2), pure-imaginary half-turn involutions, and polar singularity falsifier in SU2Sphere",
+  "outcome": "Proved and integrated 105 new sorry-free pure-kernel (assert_pure_kernel) declarations across PhysProof/Analysis/Measure/CylindricalExtension.lean (50 new declarations; 290 total) and PhysProof/Algebra/LieGroup/SU2Sphere.lean (55 new declarations; 423 total; 713 combined) via isolated worktree branch gemini/s976-minlos-levy-su2-polar (1ff67e54c -> eeb915bba -> b018dc82a): in CylindricalExtension.lean, defined the guarded Levy truncation kernel levyKernel u := if u = 0 then 0 else 1 - sin u / u, proved the Lean totalized-division removable-singularity falsifier one_sub_sin_div_zero_ne_levyKernel_zero (1 - sin 0 / 0 = 1 != 0 = levyKernel 0), established global bounds 0 <= levyKernel u <= 2, the inverse-modulus lower bound 1 - |u|^-1 <= levyKernel u, the canonical Levy tail lower bound half_le_levyKernel_of_two_le_abs (2 <= |u| -> 1 / 2 <= levyKernel u), resonance resolution levyKernel_two_pi_mul_int (levyKernel(2*pi*k) = 1 > 0 = 1 - cos(2*pi*k) for k != 0), the projective-limit Levy tail probability bounds measureReal_abs_eval_ge_le_two_mul_integral_levyKernel and measureReal_abs_eval_ge_two_div_le_two_mul_integral_levyKernel, two-frequency half-octave non-resonance one_sub_cos_add_one_sub_cos_half_two_pi, and multi-frequency cosine-sag Markov tail inequalities mul_measureReal_sum_one_sub_cos_ge_le_sum_one_sub_re_charFn_smul_of_extendsAlg with dyadic and harmonic Bochner-Minlos bounds; in SU2Sphere.lean, proved the Cartesian scalar-imaginary decomposition eq_smul_quatOne_add_pureImagQuat_quatImagPart, polar dichotomy eq_quatOne_or_neg_quatOne_of_norm_eq_one_of_quatImagPart_eq_zero, spherical-polar spinor half-angle quatPolarAngle x := arccos(x 0) in [0, pi], guarded unit axis quatUnitAxis x with unconditional unit norm norm_quatUnitAxis (||quatUnitAxis x|| = 1 for all x in R^4), universal S^3 and SU(2) axis-angle reconstructions eq_quatAxisAngle_quatUnitAxis_of_norm_eq_one and toR4_eq_quatAxisAngle_quatUnitAxis, universal SU(2) Euler-Rodrigues adjoint matrix decomposition su2AdjointMatrix_eq_euler_rodrigues_quatUnitAxis and class-function trace formula trace_su2AdjointMatrix_eq_one_add_two_cos_quatPolarAngle, pure-imaginary equatorial half-turn involutions (pureImagQuat u)^2 = -quatOne and R^2 = I, and the HB 764 polar coordinate singularity falsifiers norm_quatNormalizedImagAxis_quatOne_ne_one and exists_unit_quat_norm_quatNormalizedImagAxis_ne_one.",
+  "changes": [
+    "Extended PhysProof/Analysis/Measure/CylindricalExtension.lean (1ff67e54c -> eeb915bba) with 50 new pure-kernel declarations establishing the guarded Levy truncation kernel levyKernel, the 0/0 = 0 removable-singularity falsifier, canonical 1/2 tail lower bounds on {|u| >= 2}, 2*pi*k resonance resolution, Levy tail probability bounds on projective limits, and multi-frequency cosine-sag Markov tail bounds with dyadic/harmonic Bochner-Minlos upper bounds.",
+    "Extended PhysProof/Algebra/LieGroup/SU2Sphere.lean (1ff67e54c -> eeb915bba) with 55 new pure-kernel declarations establishing the Cartesian scalar-imaginary decomposition on R^4, spherical-polar arccos spinor angle quatPolarAngle, guarded unit axis quatUnitAxis with unconditional unit norm on R^4, universal S^3 and SU(2) axis-angle reconstruction and Euler-Rodrigues adjoint matrix decomposition, pure-imaginary half-turn involutions, and the HB 764 polar coordinate singularity falsifiers."
+  ],
+  "uncertainty": "Stage B nuclear concentration on WeakDual R E (equating the sample-space integral of levyKernel(T * omega(f)) with the frequency-window integral (1/T) int_0^T (1 - Re charFn(t * f)) dt via Fubini's theorem and countable Hilbert-Schmidt ellipsoid tightness under IsHilbertNuclear E for minlos_extension_axiom in Cylindrical.lean), full surjectivity of su2ToSO3Hom onto SO(3) and the higher-rank homotopy fibration SU(n-1) -> SU(n) -> S^(2n-1) for n >= 3 (su_n_simply_connected_axiom in MatrixLieGroup.lean), the paused OSPreHilbert/osTimeTranslate specification under decision s920-ostheory-test-function-restatement (DIRECTIVES.md 2026-10-17), and a genuine one-step slice-to-slice transfer operator in PhysProof/Physics/QFT/Constructive/ remain open.",
+  "next_decision": "Continue Charter Layer 3 (quadratic Sazonov upper bound levyKernel u <= u^2 / 2, Fundamental Theorem of Calculus frequency-window integral int_0^T (1 - cos(t*x)) dt = T * levyKernel(T*x), and multi-probe Euclidean norm tail bounds in CylindricalExtension.lean) and Charter Layer 6 (quaternion conjugation equivariance of quatAxisAngle, conjugacy-class scalar-coordinate invariance on SU(2)/S^3, and SO(3) axis-angle surjectivity in SU2Sphere.lean) in Session 977.",
+  "evidence": [
+    {
+      "label": "Session 976 investigation report",
+      "path": "META/s976-minlos-levy-su2-polar-2026-10-18/report.md"
+    },
+    {
+      "label": "Session 976 journal",
+      "path": "JOURNAL/session-976.md"
+    }
+  ],
+  "recorded_at": "2026-10-18T21:41:30.000000Z"
+}

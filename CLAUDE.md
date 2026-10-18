@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-18T14:53:51-06:00 -->
+<!-- Last updated: 2026-10-18T15:47:55-06:00 -->
 
 ## Current Project State
 
@@ -50,12 +50,12 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       975 sessions
+       976 sessions
 
 ### Next Priority
-From `JOURNAL/session-975.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-976.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-Continue Charter Layer 3 (`PhysProof/Analysis/Measure/CylindricalExtension.lean`, finite-sum Bochner–Lévy subadditivity $1 - \operatorname{Re}\mu.\operatorname{charFn}(\sum_{i=1}^n f_i) \le n\sum_{i=1}^n \dots$ and Lévy's sinc-kernel frequency-averaged tail kernel $1 - \sin(Tu)/(Tu)$ eliminating single-frequency $2\pi$-resonance blindness) and Charter Layer 6 (`PhysProof/Algebra/LieGroup/SU2Sphere.lean`, explicit $\operatorname{SO}(3)$ conjugation equivariance of `quatAxisAngle`, trace-angle recovery $\cos(2\theta) = (\operatorname{Tr} R - 1)/2$, and spectral/Euler surjectivity of `su2ToSO3Hom`) in Session 976, while respecting the `DIRECTIVES.md` (2026-10-17) hold on `OSPreHilbert`/`osTimeTranslate` in `SchwartzTestFunctions.lean`.
+Continue Charter Layer 3 (`PhysProof/Analysis/Measure/CylindricalExtension.lean`, Fundamental Theorem of Calculus / frequency-integral identity $\int_0^T \cos(t u)\,dt = \sin(Tu)/u$ and $\int_0^T (1 - \cos(t u))\,dt = T \cdot \operatorname{levyKernel}(Tu)$, quadratic Sazonov bound $\operatorname{levyKernel}(u) \le u^2 / 2$, and multi-probe Euclidean norm tail bounds) and Charter Layer 6 (`PhysProof/Algebra/LieGroup/SU2Sphere.lean`, quaternion conjugation equivariance of `quatAxisAngle`, conjugacy-class characterization in $\operatorname{SU}(2)$ via `quatPolarAngle` / trace, and $\operatorname{SO}(3)$ axis-angle surjectivity) in Session 977, while respecting the `DIRECTIVES.md` (2026-10-17) hold on `OSPreHilbert`/`osTimeTranslate` in `SchwartzTestFunctions.lean`.
 
-No open decision is recorded for session 975 in `JOURNAL/continuity/`.
+No open decision is recorded for session 976 in `JOURNAL/continuity/`.
 50 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

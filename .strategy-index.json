@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T14:52:42.087264",
+  "generated": "2026-10-18T15:43:53.458019",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -41037,6 +41037,58 @@
         "mul_comm 2 n",
         "mul_comm n 2"
       ]
+    },
+    {
+      "description": "Guarding the removable singularity of $1 - \\sin u / u$ at $u = 0$ via `levyKernel u := if u = 0 then 0 else 1 - Real.sin u / u` simultaneously gave `levyKernel 0 = 0`, preserved the clean inverse-modu",
+      "session": 976,
+      "heading": "What worked",
+      "sorry_refs": [
+        "levyKernel u := if u = 0 then 0 else 1 - Real.sin u / u",
+        "levyKernel 0 = 0",
+        "half_le_levyKernel_of_two_le_abs",
+        "0 / 0 = 0",
+        "one_sub_sin_div_zero_ne_levyKernel_zero"
+      ]
+    },
+    {
+      "description": "Factoring spherical-polar axis reconstruction on $S^3$ through the unconditional scaling lemma `smul_quatUnitAxis` ($\\|\\operatorname{quatImagPart} x\\| \\cdot \\operatorname{quatUnitAxis} x = \\operatorna",
+      "session": 976,
+      "heading": "What worked",
+      "sorry_refs": [
+        "smul_quatUnitAxis",
+        "eq_quatAxisAngle_quatUnitAxis_of_norm_eq_one",
+        "e3Basis0"
+      ]
+    },
+    {
+      "description": "Initially, `integral_levyKernel_dirac_zero` attempted `rw [integral_dirac]` on `Measure.dirac (0 : E \u2192 \u211d)`, which requires `[MeasurableSingletonClass (E \u2192 \u211d)]` (unavailable for an arbitrary index type",
+      "session": 976,
+      "heading": "What worked",
+      "sorry_refs": [
+        "integral_levyKernel_dirac_zero",
+        "rw [integral_dirac]",
+        "Measure.dirac (0 : E \u2192 \u211d)",
+        "[MeasurableSingletonClass (E \u2192 \u211d)]",
+        "E",
+        "levyKernel_smul_eval_zero",
+        "E \u2192 \u211d",
+        "integral_levyKernel_dirac_zero_real",
+        "Measure.dirac (0 : \u211d)",
+        "E"
+      ]
+    },
+    {
+      "description": "In `SU2Sphere.lean`, plain `rw [toR4_eq_quatAxisAngle_quatUnitAxis U]` inside `su2AdjointMatrix_eq_euler_rodrigues_quatUnitAxis` and `trace_su2AdjointMatrix_eq_one_add_two_cos_quatPolarAngle` rewrote ",
+      "session": 976,
+      "heading": "What worked",
+      "sorry_refs": [
+        "SU2Sphere.lean",
+        "rw [toR4_eq_quatAxisAngle_quatUnitAxis U]",
+        "su2AdjointMatrix_eq_euler_rodrigues_quatUnitAxis",
+        "trace_su2AdjointMatrix_eq_one_add_two_cos_quatPolarAngle",
+        "toR4 U",
+        "conv_lhs => rw [toR4_eq_quatAxisAngle_quatUnitAxis U]"
+      ]
     }
   ],
   "successful_strategies": [
@@ -45224,176 +45276,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "Wightman_massGap_implies_OS_massGap",
-      "description": "Proved 27 pure-kernel OS reflection-positivity bilinear pairing declarations on positiveTimeSubmodule in SchwartzTestFunctions.lean (fc8368025): reflectionPairing, positiveTimeReflectionPairing, IsOSReflectionPositive.cauchy_schwarz, osNullSubmodule, OSPreHilbert quotient, and non-zero witness refle"
-    },
-    {
-      "type": "discovery",
-      "context": "Proved 13 multi-step L\u00b2 transfer operator H\u00f6lder and consecutive 3-step OS log-convexity theorems in WilsonTransferL2Squ",
-      "description": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean || WilsonTransferL2SquareRoot.lean (plg 97/100)"
-    },
-    {
-      "type": "discovery",
-      "context": "Proved 12 open-grid symmetric-difference boundary pseudometric, zero-distance rigidity (A = B \u2228 A = B\u1d9c), and pure-state",
-      "description": "PhysProof/Targets/GridIsoperimetry.lean || GridIsoperimetry.lean (plg 97/100)"
-    },
-    {
-      "type": "strategy",
-      "context": "session_964",
-      "description": "session 964: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "Session 964 parallel worktree plan across top 3 briefing priorities: (1) SchwartzTestFunctions.lean (test Heartbeat 749",
-      "description": "--plg"
-    },
-    {
-      "type": "strategy",
-      "context": "session_964",
-      "description": "session 964: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_964",
-      "description": "Session 964 parallel worktree plan across top 3 briefing priorities: (1) SchwartzTestFunctions.lean (test Heartbeat 749 hypothesis: lift positiveTimeReflectionPairing via Submodule.liftQ to a positive-definite symmetric inner product osInnerProduct on OSPreHilbert B hB and prove strict positive-defi"
-    },
-    {
-      "type": "discovery",
-      "context": "SchwartzTestFunctions",
-      "description": "Confirmed Heartbeat 749 hypothesis: two-stage Submodule.liftQ lifts positiveTimeReflectionPairing B to a symmetric bilinear form osInnerProduct on OSPreHilbert B hB whose diagonal vanishes iff x = 0 (osInnerProduct_self_eq_zero_iff), with Nontrivial OSPreHilbert witnessed by zeroPointUnitBump (23 pu"
-    },
-    {
-      "type": "pattern",
-      "context": "WilsonTransferL2SquareRoot",
-      "description": "Proved 17 pure-kernel multi-step L2 transfer power contraction, correlation monotonicity, general even-step log-convexity (Re <f, T_beta^n f>)^2 <= ||f||^2 * Re <f, T_beta^(2n) f>, and positive-power kernel stabilization ker(T_beta^(n+1)) = ker(T_beta) = ker(S_beta) via dyadic halving (transfer_pow_"
-    },
-    {
-      "type": "discovery",
-      "context": "GridIsoperimetry",
-      "description": "Proved 12 pure-kernel symmetric-difference translation invariance, reverse triangle inequality, 4-point metric Lipschitz inequality, and symmetric-difference ball linear-perimeter entropy bounds in GridIsoperimetry.lean || Perturbing any pair of lattice regions by the same symmetric difference prese"
-    },
-    {
-      "type": "strategy",
-      "context": "session_965",
-      "description": "session 965: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "Session 965 3-brick plan: (1) SchwartzTestFunctions.lean \u2014 lift spaceReflect and permute via Submodule.mapQ to OSPreHilb",
-      "description": "--target || Executing three parallel pure-kernel investigations across Schwartz OS quotient symmetries, two-sided L2 Wilson transfer projection bounds, and 2D grid mutual-information perimeter bounds (plg 95/100)"
-    },
-    {
-      "type": "discovery",
-      "context": "Resolved s965 narrative cross-source questions: (1) release-audit.py --what-blocks riemann reports [mathlib_pr_series] r",
-      "description": "--target || Diagnosed why the release-audit scanner flags the Riemann pillar: its sole blocker is an unfiled external Mathlib pull-request item (residue_theorem), not an open Lean theorem in the repository (plg 96/100)"
-    },
-    {
-      "type": "discovery",
-      "context": "release-audit-riemann-and-worker-claims",
-      "description": "Resolved s965 narrative cross-source questions: (1) release-audit.py --what-blocks riemann reports [mathlib_pr_series] residue_theorem (status=drafted in external Mathlib PR ledger, not an in-tree open sorry; RiemannHypothesis.lean has 0 open sorrys); (2) the 6 Claude Fable worker loop tasks (claude"
-    },
-    {
-      "type": "strategy",
-      "context": "session_966",
-      "description": "session 966: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "Session 966 3-worktree plan following the s966 narrative synthesis: (1) SchwartzTestFunctions.lean: prove reflectedProdu",
-      "description": "SchwartzTestFunctions + WilsonTransferL2SquareRoot + GridIsoperimetry || Coordinating three parallel pure-kernel worktrees advancing the Osterwalder-Schrader translation semigroup, Wilson transfer fluctuation decay bounds, and lattice tripartite mutual-information bounds. (plg 97/100)"
-    },
-    {
-      "type": "discovery",
-      "context": "Heartbeat 751 falsifier confirmed with spatial-parity refinement: general forward-time translation T_a (a_0 >= 0) has OS",
-      "description": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean || Discovered that in Euclidean quantum field theory, shifting by a spacetime vector with nonzero spatial momentum reverses spatial momentum under the Osterwalder-Schrader adjoint, so only pure Euclidean time translations are self-adjoint. (plg"
-    },
-    {
-      "type": "strategy",
-      "context": "session_967",
-      "description": "session 967: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "Execute 3 isolated worktrees: (1) schwartz-os-semigroup-log-convexity-2026-10-17 on PhysProof/Physics/QFT/Axioms/Schwart",
-      "description": "--plg"
-    },
-    {
-      "type": "strategy",
-      "context": "session_967",
-      "description": "session 967: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session-967",
-      "description": "Execute 3 isolated worktrees: (1) schwartz-os-semigroup-log-convexity-2026-10-17 on PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean, (2) wilson-transfer-fluctuation-powers-2026-10-17 on PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean, (3) grid-isoperimetry-tripartite-info-"
-    },
-    {
-      "type": "discovery",
-      "context": "osTimeTranslate_congr",
-      "description": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean || Like needing to verify that two boarding passes for the same flight time lead to the exact same seat regardless of which ticket agent stamped the time-check \u2014 proving that the OS time-translation operator depends only on the elapsed time t a"
-    },
-    {
-      "type": "pattern",
-      "context": "quotient-linearmap-ext-avoidance",
-      "description": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean || Like comparing two machines by testing their finished outputs directly instead of disassembling every internal gear \u2014 using LinearMap.ext directly on quotient vectors keeps proofs at the clean quotient level without re-opening the null-submo"
-    },
-    {
-      "type": "discovery",
-      "context": "osTimeTranslate_congr",
-      "description": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean: Tested Heartbeat 752 hypothesis (corrected 2026-10-17: falsifier did not fire) \u2014 osTimeTranslate depends on the positivity proof ht : 0 \u2264 t, so rewriting 2*t = t + t or t/2 + t/2 = t requires subst-based proof-irrelevance congruence osTimeTran"
-    },
-    {
-      "type": "pattern",
-      "context": "quotient-linearmap-ext-avoidance",
-      "description": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean: On quotient pre-Hilbert spaces (OSPreHilbert = Submodule.Quotient), calling tactic ext on LinearMap invokes Submodule.linearMap_qext (corrected 2026-10-17) and unwraps to the submodule; use LinearMap.ext fun x => ... to remain at the quotient "
-    },
-    {
-      "type": "strategy",
-      "context": "session_968",
-      "description": "session 968: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session-968-plan",
-      "description": "Inspecting the 3 submitted registry branches (claude-minlos-stage-a-2026-10-16, claude-su2-sphere-2026-10-16, claude-schwartz-integration-audit-2026-10-18) while preserving active claim theophyseval-claude-2026-10-17 and respecting the 2026-10-17 DIRECTIVES.md OS-quotient pause and s967-one-step-sli"
-    },
-    {
-      "type": "discovery",
-      "context": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "description": "Merged claude/minlos-stage-a (ea66e7fc2, 443 lines, 15 declarations, 0 sorrys, 11 assert_pure_kernel + 4 assert_no_sorry pins): bridges CylindricalMeasure marginals via Finset.equivFin to Kolmogorov.kolmogorov_extension_real_unique, yielding unique probability measure extension on E -> R with non-Di"
-    },
-    {
-      "type": "pattern",
-      "context": "scripts/strategy-index.py",
-      "description": "Updated scripts/strategy-index.py with JOURNAL_FOLLOWUP_OVERRIDES and ACTIVITY_FOLLOWUP_OVERRIDES so rebuilding .strategy-index.json preserves the s957 What worked (corrected 2026-10-17) entry and applies s967 Followup corrections for HB 752 and Submodule.linearMap_qext automatically || Wiring an er"
-    },
-    {
-      "type": "discovery",
-      "context": "dashboard/src/data/glossary-coverage.json",
-      "description": "Registered 77 newly wired modules from s967-s968 plus the TheoPhysEval Gemini 4 Argon paper and asset bundle in glossary-coverage.json, reducing check-glossary-coverage.py hard findings from 79 to 0 || Like updating a library master catalog after shelving seventy-seven new reference volumes so the a"
-    },
-    {
-      "type": "strategy",
-      "context": "session_968_closeout",
-      "description": "Executing full honesty + dashboard-smoke + citation-lint + nolint-audit verification suite, authoring Session 968 journal + desktop/mobile SVG twins + continuity capsule + Heartbeat 756, and closing the 3 integrated registry claims before session-loop.sh resume"
-    },
-    {
-      "type": "strategy",
-      "context": "session_969",
-      "description": "session 969: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "description": "Extend CylindricalExtension.lean with pure-kernel Stage A/B bridge theorems: (1) converse isProjectiveLimit_of_extendsAlg and equivalence isProjectiveLimit_iff_extendsAlg, yielding uniqueness extendsAlg_unique of the probability extension on E -> R; (2) charFn_eq_integral_of_extendsAlg expressing mu"
-    },
-    {
-      "type": "strategy",
-      "context": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "description": "Extend CylindricalExtension.lean with pure-kernel Stage A/B bridge theorems: (1) converse isProjectiveLimit_of_extendsAlg and equivalence isProjectiveLimit_iff_extendsAlg, yielding uniqueness extendsAlg_unique of the probability extension on E -> R; (2) charFn_eq_integral_of_extendsAlg expressing mu"
-    },
-    {
       "type": "strategy",
       "context": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
       "description": "Extend CylindricalExtension.lean with pure-kernel Stage A/B bridge theorems: (1) converse isProjectiveLimit_of_extendsAlg and equivalence isProjectiveLimit_iff_extendsAlg, yielding uniqueness extendsAlg_unique of the probability extension on E -> R; (2) charFn_eq_integral_of_extendsAlg expressing mu"
@@ -45552,6 +45434,26 @@
       "type": "pattern",
       "context": "CylindricalExtension.lean",
       "description": "Iterating the Bochner\u2013L\u00e9vy real-part sag sub-quadrativity 1 - Re \u03bc.charFn(2f) \u2264 4(1 - Re \u03bc.charFn(f)) and parallelogram inequality 1 - Re \u03bc.charFn(f+g) \u2264 2(1 - Re \u03bc.charFn(f)) + 2(1 - Re \u03bc.charFn(g)) yields universal dyadic-power scaling 1 - Re \u03bc.charFn(2\u207f\u00b7f) \u2264 4\u207f(1 - Re \u03bc.charFn(f)) and integer-mul"
+    },
+    {
+      "type": "strategy",
+      "context": "session_976",
+      "description": "session 976: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "CylindricalExtension.lean",
+      "description": "Session 976 orient: Claimed CylindricalExtension.lean + SU2Sphere.lean in worktree gemini-s976-minlos-levy-su2-polar; targeting Levy integrated characteristic-function tail bounds (Charter Layer 3) and S^3 spherical-polar inverse axis-angle surjectivity (Charter Layer 6)"
+    },
+    {
+      "type": "discovery",
+      "context": "--file",
+      "description": "PhysProof/Analysis/Measure/CylindricalExtension.lean"
+    },
+    {
+      "type": "discovery",
+      "context": "--file",
+      "description": "PhysProof/Algebra/LieGroup/SU2Sphere.lean"
     }
   ],
   "effectiveness": [
@@ -51163,10 +51065,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5580,
+    "journal_insights": 5584,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 66,
+    "activity_events": 36,
     "effectiveness_scored": 365
   },
   "by_module": {

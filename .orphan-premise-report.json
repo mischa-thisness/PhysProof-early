@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T09:42:31.524953+00:00",
+  "generated": "2026-10-18T20:55:27.007320+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4287,12 +4287,12 @@
   ],
   "skipped_external": {
     "distinct_symbols": 296,
-    "total_occurrences": 11759,
+    "total_occurrences": 11829,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        959
+        963
       ],
       [
         "Finset",
@@ -4312,7 +4312,7 @@
       ],
       [
         "E",
-        408
+        427
       ],
       [
         "Fintype",
@@ -4336,7 +4336,7 @@
       ],
       [
         "EuclideanSpace",
-        241
+        273
       ],
       [
         "CompleteSpace",
@@ -4355,12 +4355,12 @@
         210
       ],
       [
-        "DecidableEq",
-        193
+        "Measure",
+        199
       ],
       [
-        "Measure",
-        189
+        "DecidableEq",
+        193
       ],
       [
         "NeZero",
@@ -4396,7 +4396,7 @@
       ],
       [
         "Integrable",
-        100
+        101
       ],
       [
         "HasDerivWithinAt",
@@ -4413,8 +4413,8 @@
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 161,
-    "total_occurrences": 4498,
+    "distinct_symbols": 164,
+    "total_occurrences": 4503,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4597,15 +4597,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 838,
-    "declarations_parsed": 23672,
-    "prop_valued_defs": 128,
-    "prop_def_unfoldings": 146,
-    "definition_sites": 5425,
-    "producer_symbols": 1733,
-    "theorems_with_premises": 9539,
+    "files_scanned": 844,
+    "declarations_parsed": 23944,
+    "prop_valued_defs": 129,
+    "prop_def_unfoldings": 147,
+    "definition_sites": 5492,
+    "producer_symbols": 1739,
+    "theorems_with_premises": 9614,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 4498,
+    "data_alias_premises_skipped": 4503,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 87,

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T13:54:44.846547",
+  "generated": "2026-10-18T14:57:38.988538",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 838,
+    "files_audited": 844,
     "files_with_findings": 15,
-    "files_clean": 823,
+    "files_clean": 829,
     "integrity_avg": 98
   },
   "findings": [
@@ -5423,6 +5423,16 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/TheoPhysEvalClaudeTest.lean",
+      "id": "theophyseval_claude_test",
+      "label": "TheoPhysEval formal track (Claude Opus 5.5 run, arXiv:2610.16733)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-17"
     },
     {
       "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
