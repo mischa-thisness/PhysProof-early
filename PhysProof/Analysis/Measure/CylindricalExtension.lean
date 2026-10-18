@@ -145,6 +145,22 @@ Kolmogorov extension theorem is not yet in Mathlib.
   (`μ.charFn (-f) = conj (μ.charFn f)`), uniformly bounded by `1`
   (`‖μ.charFn f‖ ≤ 1`), and positive-definite in the Bochner-Minlos sense
   (`0 ≤ (∑ i, ∑ j, z i * conj(z j) * μ.charFn (f i - f j)).re`).
+* `CylindricalMeasure.norm_cexp_I_mul_ofReal_sub_one_eq`,
+  `CylindricalMeasure.norm_cexp_I_mul_ofReal_sub_one_le_min`,
+  `CylindricalMeasure.norm_cexp_I_mul_ofReal_sub_one_pi`,
+  `CylindricalMeasure.norm_cexp_I_mul_ofReal_sub_one_two_pi`,
+  `CylindricalMeasure.norm_cexp_I_mul_ofReal_sub_one_lt_abs_at_pi`,
+  `CylindricalMeasure.norm_charFn_sub_charFn_le_integral_norm_of_extendsAlg`,
+  `CylindricalMeasure.norm_charFn_sub_charFn_le_integral_min_of_extendsAlg`,
+  `CylindricalMeasure.norm_charFn_sub_one_le_integral_min_of_extendsAlg`,
+  `CylindricalMeasure.norm_charFn_sub_charFn_le_integral_abs_of_extendsAlg`,
+  `CylindricalMeasure.norm_charFn_sub_charFn_le_two` — the chord-length identity
+  `‖exp(i t) - 1‖ = 2 |sin(t / 2)| ≤ min 2 |t|` (attaining `2` at `t = π`,
+  vanishing at `t = 2π`, and strictly sharper than `|t|` at `t = π`) yields the
+  unconditional truncated-moment increment bound
+  `‖μ.charFn f - μ.charFn g‖ ≤ ∫ ω, min 2 |ω(f - g)| dν(ω)` (valid without moment
+  hypotheses) as well as the first-moment bound `≤ ∫ ω, |ω(f - g)| dν(ω)` under
+  integrability.
 * `CylindricalMeasure.map_linearCombination_sub_eq_dirac_zero`,
   `CylindricalMeasure.ae_eval_linearCombination`,
   `CylindricalMeasure.ae_eval_zero`, `CylindricalMeasure.ae_eval_smul`,
@@ -176,17 +192,23 @@ Kolmogorov extension theorem is not yet in Mathlib.
   to the product σ-algebra, and pushing forward any `WeakDual` extension
   (`Extends ν_dual μ`) recovers the unique Kolmogorov product extension on
   `E → ℝ`.
-* `CylindricalMeasure.gaussianLine_ne_diracZero`,
+* `CylindricalMeasure.diracZero_charFn`,
+  `CylindricalMeasure.gaussianLine_ne_diracZero`,
+  `CylindricalMeasure.gaussianLine_charFn`,
+  `CylindricalMeasure.continuous_gaussianLine_charFn`,
+  `CylindricalMeasure.gaussianLine_charFn_ne_diracZero_charFn`,
   `CylindricalMeasure.gaussianLine_extension_law_one`,
   `CylindricalMeasure.gaussianLine_ae_eval_eq_mul_one`,
   `CylindricalMeasure.ratProjection_not_real_smul_at_sqrt_two`,
   `CylindricalMeasure.exists_ratLinear_not_realLinear_at_sqrt_two`,
   `CylindricalMeasure.not_continuous_ratProjectionCharFn` — the control
-  is not the Dirac model, any extension of it has one-point law `gaussianReal 0 1`
-  at `1`, `ratProjection` shows that `ℚ`-additivity and `ℚ`-homogeneity at
-  every rational do not imply `ℝ`-homogeneity at `√2` without continuity, and
-  `ratProjectionCharFn` shows that the induced exponential evaluation
-  `t ↦ exp(i ratProjection(t))` is discontinuous on `ℝ`.
+  is not the Dirac model, has continuous characteristic functional
+  `t ↦ exp(-t² / 2)` distinct from `diracZero.charFn = 1`, any extension of it
+  has one-point law `gaussianReal 0 1` at `1`, `ratProjection` shows that
+  `ℚ`-additivity and `ℚ`-homogeneity at every rational do not imply
+  `ℝ`-homogeneity at `√2` without continuity, and `ratProjectionCharFn` shows
+  that the induced exponential evaluation `t ↦ exp(i ratProjection(t))` is
+  discontinuous on `ℝ`.
 
 ## Why this matters
 
@@ -788,6 +810,209 @@ theorem im_sum_charFn_sub_eq_zero (μ : CylindricalMeasure E) {n : ℕ}
   rw [sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg μ ν hν f z,
     integral_complex_ofReal, Complex.ofReal_im]
 
+/-! ### Trigonometric modulus bounds and characteristic-functional increments -/
+
+/-- **Chord-length formula on the unit circle:** for every real `t`,
+`‖exp(i t) - 1‖ = 2 * |sin(t / 2)|`. -/
+theorem norm_cexp_I_mul_ofReal_sub_one_eq (t : ℝ) :
+    ‖Complex.exp (Complex.I * (t : ℂ)) - 1‖ = 2 * |Real.sin (t / 2)| := by
+  rw [Complex.norm_exp_I_mul_ofReal_sub_one, Real.norm_eq_abs, abs_mul,
+    abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+
+/-- **Linear upper bound on `‖exp(i t) - 1‖`:** for every real `t`,
+`‖exp(i t) - 1‖ ≤ |t|`. -/
+theorem norm_cexp_I_mul_ofReal_sub_one_le_abs (t : ℝ) :
+    ‖Complex.exp (Complex.I * (t : ℂ)) - 1‖ ≤ |t| := by
+  rw [norm_cexp_I_mul_ofReal_sub_one_eq]
+  have hsin : |Real.sin (t / 2)| ≤ |t / 2| := Real.abs_sin_le_abs
+  rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2)] at hsin
+  linarith
+
+/-- **Uniform diameter bound on `‖exp(i t) - 1‖`:** for every real `t`,
+`‖exp(i t) - 1‖ ≤ 2`. -/
+theorem norm_cexp_I_mul_ofReal_sub_one_le_two (t : ℝ) :
+    ‖Complex.exp (Complex.I * (t : ℂ)) - 1‖ ≤ 2 := by
+  rw [norm_cexp_I_mul_ofReal_sub_one_eq]
+  have hsin : |Real.sin (t / 2)| ≤ 1 := Real.abs_sin_le_one (t / 2)
+  linarith
+
+/-- **Truncated modulus bound on `‖exp(i t) - 1‖`:** for every real `t`,
+`‖exp(i t) - 1‖ ≤ min 2 |t|`. This bounded envelope is integrable with respect
+to every probability measure regardless of tail decay. -/
+theorem norm_cexp_I_mul_ofReal_sub_one_le_min (t : ℝ) :
+    ‖Complex.exp (Complex.I * (t : ℂ)) - 1‖ ≤ min 2 |t| :=
+  le_min (norm_cexp_I_mul_ofReal_sub_one_le_two t) (norm_cexp_I_mul_ofReal_sub_one_le_abs t)
+
+/-- **Translation invariance of the chord distance on the unit circle:** for all
+`a b : ℝ`, `‖exp(i a) - exp(i b)‖ = ‖exp(i (a - b)) - 1‖`. -/
+theorem norm_cexp_I_mul_ofReal_sub_eq (a b : ℝ) :
+    ‖Complex.exp (Complex.I * (a : ℂ)) - Complex.exp (Complex.I * (b : ℂ))‖ =
+      ‖Complex.exp (Complex.I * ((a - b : ℝ) : ℂ)) - 1‖ := by
+  have hfac : Complex.exp (Complex.I * (a : ℂ)) - Complex.exp (Complex.I * (b : ℂ)) =
+      Complex.exp (Complex.I * (b : ℂ)) *
+        (Complex.exp (Complex.I * ((a - b : ℝ) : ℂ)) - 1) := by
+    rw [mul_sub, mul_one, ← Complex.exp_add]
+    congr 2
+    push_cast
+    ring
+  rw [hfac, norm_mul, Complex.norm_exp_I_mul_ofReal, one_mul]
+
+/-- For all `a b : ℝ`, `‖exp(i a) - exp(i b)‖ ≤ |a - b|`. -/
+theorem norm_cexp_I_mul_ofReal_sub_le_abs (a b : ℝ) :
+    ‖Complex.exp (Complex.I * (a : ℂ)) - Complex.exp (Complex.I * (b : ℂ))‖ ≤ |a - b| := by
+  rw [norm_cexp_I_mul_ofReal_sub_eq]
+  exact norm_cexp_I_mul_ofReal_sub_one_le_abs (a - b)
+
+/-- For all `a b : ℝ`, `‖exp(i a) - exp(i b)‖ ≤ 2`. -/
+theorem norm_cexp_I_mul_ofReal_sub_le_two (a b : ℝ) :
+    ‖Complex.exp (Complex.I * (a : ℂ)) - Complex.exp (Complex.I * (b : ℂ))‖ ≤ 2 := by
+  rw [norm_cexp_I_mul_ofReal_sub_eq]
+  exact norm_cexp_I_mul_ofReal_sub_one_le_two (a - b)
+
+/-- For all `a b : ℝ`, `‖exp(i a) - exp(i b)‖ ≤ min 2 |a - b|`. -/
+theorem norm_cexp_I_mul_ofReal_sub_le_min (a b : ℝ) :
+    ‖Complex.exp (Complex.I * (a : ℂ)) - Complex.exp (Complex.I * (b : ℂ))‖ ≤ min 2 |a - b| := by
+  rw [norm_cexp_I_mul_ofReal_sub_eq]
+  exact norm_cexp_I_mul_ofReal_sub_one_le_min (a - b)
+
+/-- **Antipodal tightness control at `t = π` (HB 759):** `‖exp(i π) - 1‖ = 2`,
+attaining the uniform diameter upper bound `norm_cexp_I_mul_ofReal_sub_one_le_two`. -/
+theorem norm_cexp_I_mul_ofReal_sub_one_pi :
+    ‖Complex.exp (Complex.I * (Real.pi : ℂ)) - 1‖ = 2 := by
+  rw [norm_cexp_I_mul_ofReal_sub_one_eq, Real.sin_pi_div_two]
+  norm_num
+
+/-- **Periodicity control at `t = 2π` (HB 759):** `‖exp(i · 2π) - 1‖ = 0`,
+demonstrating that the linear upper bound `|t|` is not an equality for large `|t|`. -/
+theorem norm_cexp_I_mul_ofReal_sub_one_two_pi :
+    ‖Complex.exp (Complex.I * ((2 * Real.pi : ℝ) : ℂ)) - 1‖ = 0 := by
+  rw [norm_cexp_I_mul_ofReal_sub_one_eq]
+  have hpi : (2 * Real.pi) / 2 = Real.pi := by ring
+  rw [hpi, Real.sin_pi]
+  norm_num
+
+/-- **Strictness of the truncated bound at `t = π` (HB 759):**
+`‖exp(i π) - 1‖ = 2 < |π|`, so the truncation `min 2 |t|` is strictly sharper
+than the unclipped linear bound `|t|` outside `[-2, 2]`. -/
+theorem norm_cexp_I_mul_ofReal_sub_one_lt_abs_at_pi :
+    ‖Complex.exp (Complex.I * (Real.pi : ℂ)) - 1‖ < |Real.pi| := by
+  rw [norm_cexp_I_mul_ofReal_sub_one_pi, abs_of_pos Real.pi_pos]
+  have hlt : 1 < Real.pi / 2 := by
+    simpa [Real.sin_pi_div_two] using Real.sin_lt Real.pi_div_two_pos
+  linarith
+
+/-- **Integral representation of characteristic-functional increments under `ExtendsAlg`:**
+for any `f g : E`, `μ.charFn f - μ.charFn g = ∫ ω, (exp(i ω f) - exp(i ω g)) dν(ω)`. -/
+theorem charFn_sub_charFn_eq_integral_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f g : E) :
+    μ.charFn f - μ.charFn g =
+      ∫ ω : E → ℝ,
+        (Complex.exp (Complex.I * ((ω f : ℝ) : ℂ)) -
+          Complex.exp (Complex.I * ((ω g : ℝ) : ℂ))) ∂ν := by
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
+  rw [charFn_eq_integral_of_extendsAlg μ ν h f,
+    charFn_eq_integral_of_extendsAlg μ ν h g,
+    ← integral_sub (integrable_cexp_eval ν f) (integrable_cexp_eval ν g)]
+
+/-- The chord-distance integrand `ω ↦ ‖exp(i ω f) - 1‖` is integrable under every
+probability measure `ν` on `E → ℝ`. -/
+theorem integrable_norm_cexp_eval_sub_one (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν] (f : E) :
+    Integrable (fun ω : E → ℝ => ‖Complex.exp (Complex.I * ((ω f : ℝ) : ℂ)) - 1‖) ν :=
+  ((integrable_cexp_eval ν f).sub (integrable_const 1)).norm
+
+/-- **Exact chord-integral bound on `‖μ.charFn f - μ.charFn g‖` under `ExtendsAlg`:**
+`‖μ.charFn f - μ.charFn g‖ ≤ ∫ ω, ‖exp(i ω(f - g)) - 1‖ dν(ω)`. -/
+theorem norm_charFn_sub_charFn_le_integral_norm_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f g : E) :
+    ‖μ.charFn f - μ.charFn g‖ ≤
+      ∫ ω : E → ℝ, ‖Complex.exp (Complex.I * ((ω (f - g) : ℝ) : ℂ)) - 1‖ ∂ν := by
+  rw [charFn_sub_charFn_eq_integral_of_extendsAlg μ ν h f g]
+  refine (norm_integral_le_integral_norm _).trans (le_of_eq ?_)
+  refine integral_congr_ae ?_
+  filter_upwards [ae_eval_sub μ ν h f g] with ω hω
+  rw [norm_cexp_I_mul_ofReal_sub_eq, hω]
+
+/-- The truncated absolute-value evaluation `ω ↦ min 2 |ω f|` is measurable on `E → ℝ`. -/
+theorem measurable_min_two_abs_eval (f : E) :
+    Measurable (fun ω : E → ℝ => min (2 : ℝ) |ω f|) :=
+  measurable_const.min (continuous_abs.measurable.comp (measurable_pi_apply f))
+
+/-- The truncated absolute-value evaluation `ω ↦ min 2 |ω f|` is integrable under
+every probability measure `ν` on `E → ℝ`, with no moment assumptions on `ω f`. -/
+theorem integrable_min_two_abs_eval (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν] (f : E) :
+    Integrable (fun ω : E → ℝ => min (2 : ℝ) |ω f|) ν := by
+  refine Integrable.of_bound (measurable_min_two_abs_eval f).aestronglyMeasurable 2 ?_
+  refine Filter.Eventually.of_forall fun ω => ?_
+  have hnonneg : 0 ≤ min (2 : ℝ) |ω f| := le_min (by norm_num) (abs_nonneg _)
+  rw [Real.norm_eq_abs, abs_of_nonneg hnonneg]
+  exact min_le_left 2 |ω f|
+
+/-- **Unconditional truncated-moment increment bound for `charFn` under `ExtendsAlg`:**
+for every `f g : E`, `‖μ.charFn f - μ.charFn g‖ ≤ ∫ ω, min 2 |ω(f - g)| dν(ω)`.
+Valid for all cylindrical measures without first-moment hypotheses. -/
+theorem norm_charFn_sub_charFn_le_integral_min_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f g : E) :
+    ‖μ.charFn f - μ.charFn g‖ ≤ ∫ ω : E → ℝ, min (2 : ℝ) |ω (f - g)| ∂ν := by
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
+  refine (norm_charFn_sub_charFn_le_integral_norm_of_extendsAlg μ ν h f g).trans ?_
+  exact integral_mono (integrable_norm_cexp_eval_sub_one ν (f - g))
+    (integrable_min_two_abs_eval ν (f - g))
+    (fun ω => norm_cexp_I_mul_ofReal_sub_one_le_min (ω (f - g)))
+
+/-- **Unconditional truncated-moment bound at the origin:** for every `f : E`,
+`‖μ.charFn f - 1‖ ≤ ∫ ω, min 2 |ω f| dν(ω)`. -/
+theorem norm_charFn_sub_one_le_integral_min_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f : E) :
+    ‖μ.charFn f - 1‖ ≤ ∫ ω : E → ℝ, min (2 : ℝ) |ω f| ∂ν := by
+  have h0 : (1 : ℂ) = μ.charFn 0 := (μ.charFn_zero).symm
+  rw [h0]
+  simpa [sub_zero] using norm_charFn_sub_charFn_le_integral_min_of_extendsAlg μ ν h f 0
+
+/-- **First-moment increment bound for `charFn` under `ExtendsAlg`:** whenever
+`ω ↦ ω(f - g)` is `ν`-integrable, `‖μ.charFn f - μ.charFn g‖ ≤ ∫ ω, |ω(f - g)| dν(ω)`. -/
+theorem norm_charFn_sub_charFn_le_integral_abs_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f g : E)
+    (hint : Integrable (fun ω : E → ℝ => ω (f - g)) ν) :
+    ‖μ.charFn f - μ.charFn g‖ ≤ ∫ ω : E → ℝ, |ω (f - g)| ∂ν := by
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
+  refine (norm_charFn_sub_charFn_le_integral_norm_of_extendsAlg μ ν h f g).trans ?_
+  exact integral_mono (integrable_norm_cexp_eval_sub_one ν (f - g)) hint.abs
+    (fun ω => norm_cexp_I_mul_ofReal_sub_one_le_abs (ω (f - g)))
+
+/-- **First-moment bound at the origin:** whenever `ω ↦ ω f` is `ν`-integrable,
+`‖μ.charFn f - 1‖ ≤ ∫ ω, |ω f| dν(ω)`. -/
+theorem norm_charFn_sub_one_le_integral_abs_of_extendsAlg (μ : CylindricalMeasure E)
+    (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (f : E)
+    (hint : Integrable (fun ω : E → ℝ => ω f) ν) :
+    ‖μ.charFn f - 1‖ ≤ ∫ ω : E → ℝ, |ω f| ∂ν := by
+  have h0 : (1 : ℂ) = μ.charFn 0 := (μ.charFn_zero).symm
+  rw [h0]
+  simpa [sub_zero] using norm_charFn_sub_charFn_le_integral_abs_of_extendsAlg μ ν h f 0
+    (by simpa [sub_zero] using hint)
+
+/-- **Uniform increment bound on `charFn`:** for every cylindrical measure `μ`
+and all `f g : E`, `‖μ.charFn f - μ.charFn g‖ ≤ 2`. -/
+theorem norm_charFn_sub_charFn_le_two (μ : CylindricalMeasure E) (f g : E) :
+    ‖μ.charFn f - μ.charFn g‖ ≤ 2 := by
+  calc
+    ‖μ.charFn f - μ.charFn g‖ ≤ ‖μ.charFn f‖ + ‖μ.charFn g‖ := norm_sub_le _ _
+    _ ≤ 1 + 1 := add_le_add (norm_charFn_le_one μ f) (norm_charFn_le_one μ g)
+    _ = 2 := by norm_num
+
+/-- For every cylindrical measure `μ` and every `f : E`, `‖μ.charFn f - 1‖ ≤ 2`. -/
+theorem norm_charFn_sub_one_le_two (μ : CylindricalMeasure E) (f : E) :
+    ‖μ.charFn f - 1‖ ≤ 2 := by
+  have h0 : (1 : ℂ) = μ.charFn 0 := (μ.charFn_zero).symm
+  rw [h0]
+  exact norm_charFn_sub_charFn_le_two μ f 0
+
+/-- The Dirac cylindrical measure at `0` has constant characteristic functional `1`. -/
+theorem diracZero_charFn (f : E) : (diracZero : CylindricalMeasure E).charFn f = 1 := by
+  unfold CylindricalMeasure.charFn CylindricalMeasure.diracZero
+  simp only
+  rw [integral_dirac]
+  simp
+
 /-! ### Countable-family simultaneous `ℚ`-linearity and continuity upgrade to `ℝ` -/
 
 /-- **Countable-family simultaneous almost-everywhere linearity.** For any countable
@@ -997,6 +1222,89 @@ theorem gaussianLine_ne_diracZero : gaussianLine ≠ (diracZero : CylindricalMea
   rw [measure_singleton] at h1
   exact zero_ne_one h1
 
+/-- **Explicit characteristic functional of `gaussianLine`:** for every `t : ℝ`,
+`gaussianLine.charFn t = exp(-t² / 2)`. Derived from `ProbabilityTheory.charFun_gaussianReal`
+without invoking `minlos_extension_axiom`. -/
+theorem gaussianLine_charFn (t : ℝ) :
+    gaussianLine.charFn t = Complex.exp (-((t : ℂ) ^ 2) / 2) := by
+  unfold CylindricalMeasure.charFn gaussianLine
+  simp only
+  rw [integral_map (measurable_gaussianLineCoords (fun _ : Fin 1 => t)).aemeasurable]
+  · have h_eq : (fun x : ℝ => Complex.exp (Complex.I * ((t * x : ℝ) : ℂ))) =
+        fun x : ℝ => Complex.exp ((t : ℂ) * (x : ℂ) * Complex.I) := by
+      funext x
+      push_cast
+      ring_nf
+    rw [h_eq, ← MeasureTheory.charFun_apply_real, ProbabilityTheory.charFun_gaussianReal]
+    congr 1
+    push_cast
+    ring
+  · exact (Complex.continuous_exp.comp (continuous_const.mul
+      (Complex.continuous_ofReal.comp (continuous_apply (0 : Fin 1))))).aestronglyMeasurable
+
+/-- `gaussianLine.charFn t` equals the real Gaussian characteristic function
+`Real.exp (-(t ^ 2) / 2)` coerced to `ℂ`. -/
+theorem gaussianLine_charFn_eq_ofReal (t : ℝ) :
+    gaussianLine.charFn t = ((Real.exp (-(t ^ 2) / 2) : ℝ) : ℂ) := by
+  rw [gaussianLine_charFn, Complex.ofReal_exp]
+  congr 1
+  push_cast
+  ring
+
+/-- `gaussianLine.charFn 0 = 1`. -/
+theorem gaussianLine_charFn_zero : gaussianLine.charFn 0 = 1 := by
+  simpa using gaussianLine.charFn_zero
+
+/-- At `t = 1`, `gaussianLine.charFn 1 = exp(-1 / 2)`. -/
+theorem gaussianLine_charFn_one : gaussianLine.charFn 1 = Complex.exp (-1 / 2) := by
+  rw [gaussianLine_charFn]
+  congr 1
+  norm_num
+
+/-- `gaussianLine.charFn` is an even function on `ℝ`: `gaussianLine.charFn (-t) = gaussianLine.charFn t`. -/
+theorem gaussianLine_charFn_neg (t : ℝ) :
+    gaussianLine.charFn (-t) = gaussianLine.charFn t := by
+  rw [gaussianLine_charFn, gaussianLine_charFn]
+  congr 1
+  push_cast
+  ring
+
+/-- **Continuity of `gaussianLine.charFn`:** the characteristic functional of the
+Gaussian line `t ↦ exp(-t² / 2)` is continuous on `ℝ`, verifying the continuity
+hypothesis of `minlos_extension_axiom` on the non-Dirac control. -/
+theorem continuous_gaussianLine_charFn : Continuous gaussianLine.charFn := by
+  have heq : gaussianLine.charFn = fun t : ℝ => Complex.exp (-((t : ℂ) ^ 2) / 2) :=
+    funext gaussianLine_charFn
+  rw [heq]
+  fun_prop
+
+/-- The real part of `gaussianLine.charFn t` is strictly positive (`re = exp(-t² / 2) > 0`). -/
+theorem re_gaussianLine_charFn_pos (t : ℝ) : 0 < (gaussianLine.charFn t).re := by
+  rw [gaussianLine_charFn_eq_ofReal, Complex.ofReal_re]
+  exact Real.exp_pos _
+
+/-- The imaginary part of `gaussianLine.charFn t` is identically zero. -/
+theorem im_gaussianLine_charFn (t : ℝ) : (gaussianLine.charFn t).im = 0 := by
+  rw [gaussianLine_charFn_eq_ofReal, Complex.ofReal_im]
+
+/-- At `t = 1`, `gaussianLine.charFn 1 ≠ 1` (`exp(-1/2) < 1`), distinguishing the
+Gaussian characteristic functional from `diracZero_charFn`. -/
+theorem gaussianLine_charFn_one_ne_one : gaussianLine.charFn 1 ≠ 1 := by
+  intro h
+  have hre := congrArg Complex.re h
+  rw [gaussianLine_charFn_eq_ofReal, Complex.ofReal_re, Complex.one_re] at hre
+  have hlt : Real.exp (-(1 ^ 2 : ℝ) / 2) < 1 :=
+    Real.exp_lt_one_iff.mpr (by norm_num)
+  linarith
+
+/-- The characteristic functional of `gaussianLine` is not equal to that of `diracZero`. -/
+theorem gaussianLine_charFn_ne_diracZero_charFn :
+    gaussianLine.charFn ≠ (diracZero : CylindricalMeasure ℝ).charFn := by
+  intro h
+  have h1 := congrFun h 1
+  rw [diracZero_charFn] at h1
+  exact gaussianLine_charFn_one_ne_one h1
+
 /-- Any measure on `ℝ → ℝ` extending the Gaussian line has one-point law
 `gaussianReal 0 1` at the test vector `1`. Non-claim (f): this says nothing
 about `ω` being multiplication by a scalar simultaneously for all `t : ℝ`. -/
@@ -1195,6 +1503,19 @@ section Checks
 #check @sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg
 #check @re_sum_charFn_sub_nonneg
 #check @im_sum_charFn_sub_eq_zero
+#check @norm_cexp_I_mul_ofReal_sub_one_eq
+#check @norm_cexp_I_mul_ofReal_sub_one_le_min
+#check @norm_cexp_I_mul_ofReal_sub_one_pi
+#check @norm_cexp_I_mul_ofReal_sub_one_two_pi
+#check @norm_cexp_I_mul_ofReal_sub_one_lt_abs_at_pi
+#check @norm_charFn_sub_charFn_le_integral_min_of_extendsAlg
+#check @norm_charFn_sub_one_le_integral_min_of_extendsAlg
+#check @norm_charFn_sub_charFn_le_integral_abs_of_extendsAlg
+#check @norm_charFn_sub_charFn_le_two
+#check @diracZero_charFn
+#check @gaussianLine_charFn
+#check @continuous_gaussianLine_charFn
+#check @gaussianLine_charFn_ne_diracZero_charFn
 #check @map_linearCombination_sub_eq_dirac_zero
 #check @ae_eval_linearCombination
 #check @ae_eval_countable_linearCombination
@@ -1265,6 +1586,29 @@ assert_no_sorry norm_charFn_le_one
 assert_no_sorry sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg
 assert_no_sorry re_sum_charFn_sub_nonneg
 assert_no_sorry im_sum_charFn_sub_eq_zero
+assert_no_sorry norm_cexp_I_mul_ofReal_sub_one_eq
+assert_no_sorry norm_cexp_I_mul_ofReal_sub_one_le_abs
+assert_no_sorry norm_cexp_I_mul_ofReal_sub_one_le_two
+assert_no_sorry norm_cexp_I_mul_ofReal_sub_one_le_min
+assert_no_sorry norm_cexp_I_mul_ofReal_sub_eq
+assert_no_sorry norm_cexp_I_mul_ofReal_sub_le_abs
+assert_no_sorry norm_cexp_I_mul_ofReal_sub_le_two
+assert_no_sorry norm_cexp_I_mul_ofReal_sub_le_min
+assert_no_sorry norm_cexp_I_mul_ofReal_sub_one_pi
+assert_no_sorry norm_cexp_I_mul_ofReal_sub_one_two_pi
+assert_no_sorry norm_cexp_I_mul_ofReal_sub_one_lt_abs_at_pi
+assert_no_sorry charFn_sub_charFn_eq_integral_of_extendsAlg
+assert_no_sorry integrable_norm_cexp_eval_sub_one
+assert_no_sorry norm_charFn_sub_charFn_le_integral_norm_of_extendsAlg
+assert_no_sorry measurable_min_two_abs_eval
+assert_no_sorry integrable_min_two_abs_eval
+assert_no_sorry norm_charFn_sub_charFn_le_integral_min_of_extendsAlg
+assert_no_sorry norm_charFn_sub_one_le_integral_min_of_extendsAlg
+assert_no_sorry norm_charFn_sub_charFn_le_integral_abs_of_extendsAlg
+assert_no_sorry norm_charFn_sub_one_le_integral_abs_of_extendsAlg
+assert_no_sorry norm_charFn_sub_charFn_le_two
+assert_no_sorry norm_charFn_sub_one_le_two
+assert_no_sorry diracZero_charFn
 assert_no_sorry ae_eval_countable_linearCombination
 assert_no_sorry ae_eval_countable_add
 assert_no_sorry ae_eval_countable_sub
@@ -1278,6 +1622,16 @@ assert_no_sorry ae_eval_countable_real_linearCombination_of_ae_continuous
 assert_no_sorry extendsAlg_map_coeFn_of_extends
 assert_no_sorry map_coeFn_eq_of_extends_of_extendsAlg
 assert_no_sorry gaussianLine
+assert_no_sorry gaussianLine_charFn
+assert_no_sorry gaussianLine_charFn_eq_ofReal
+assert_no_sorry gaussianLine_charFn_zero
+assert_no_sorry gaussianLine_charFn_one
+assert_no_sorry gaussianLine_charFn_neg
+assert_no_sorry continuous_gaussianLine_charFn
+assert_no_sorry re_gaussianLine_charFn_pos
+assert_no_sorry im_gaussianLine_charFn
+assert_no_sorry gaussianLine_charFn_one_ne_one
+assert_no_sorry gaussianLine_charFn_ne_diracZero_charFn
 assert_no_sorry gaussianLine_ae_eval_eq_mul_one
 assert_no_sorry gaussianLine_ae_eval_rat_eq_mul_one
 assert_no_sorry exists_nonlinear_matching_zero_one
@@ -1341,6 +1695,29 @@ assert_pure_kernel norm_charFn_le_one
 assert_pure_kernel sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg
 assert_pure_kernel re_sum_charFn_sub_nonneg
 assert_pure_kernel im_sum_charFn_sub_eq_zero
+assert_pure_kernel norm_cexp_I_mul_ofReal_sub_one_eq
+assert_pure_kernel norm_cexp_I_mul_ofReal_sub_one_le_abs
+assert_pure_kernel norm_cexp_I_mul_ofReal_sub_one_le_two
+assert_pure_kernel norm_cexp_I_mul_ofReal_sub_one_le_min
+assert_pure_kernel norm_cexp_I_mul_ofReal_sub_eq
+assert_pure_kernel norm_cexp_I_mul_ofReal_sub_le_abs
+assert_pure_kernel norm_cexp_I_mul_ofReal_sub_le_two
+assert_pure_kernel norm_cexp_I_mul_ofReal_sub_le_min
+assert_pure_kernel norm_cexp_I_mul_ofReal_sub_one_pi
+assert_pure_kernel norm_cexp_I_mul_ofReal_sub_one_two_pi
+assert_pure_kernel norm_cexp_I_mul_ofReal_sub_one_lt_abs_at_pi
+assert_pure_kernel charFn_sub_charFn_eq_integral_of_extendsAlg
+assert_pure_kernel integrable_norm_cexp_eval_sub_one
+assert_pure_kernel norm_charFn_sub_charFn_le_integral_norm_of_extendsAlg
+assert_pure_kernel measurable_min_two_abs_eval
+assert_pure_kernel integrable_min_two_abs_eval
+assert_pure_kernel norm_charFn_sub_charFn_le_integral_min_of_extendsAlg
+assert_pure_kernel norm_charFn_sub_one_le_integral_min_of_extendsAlg
+assert_pure_kernel norm_charFn_sub_charFn_le_integral_abs_of_extendsAlg
+assert_pure_kernel norm_charFn_sub_one_le_integral_abs_of_extendsAlg
+assert_pure_kernel norm_charFn_sub_charFn_le_two
+assert_pure_kernel norm_charFn_sub_one_le_two
+assert_pure_kernel diracZero_charFn
 assert_pure_kernel ae_eval_countable_linearCombination
 assert_pure_kernel ae_eval_countable_add
 assert_pure_kernel ae_eval_countable_sub
@@ -1355,6 +1732,16 @@ assert_pure_kernel _root_.PhysProof.WeakDual.measurable_coeFn
 assert_pure_kernel extendsAlg_map_coeFn_of_extends
 assert_pure_kernel map_coeFn_eq_of_extends_of_extendsAlg
 assert_pure_kernel gaussianLine_ne_diracZero
+assert_pure_kernel gaussianLine_charFn
+assert_pure_kernel gaussianLine_charFn_eq_ofReal
+assert_pure_kernel gaussianLine_charFn_zero
+assert_pure_kernel gaussianLine_charFn_one
+assert_pure_kernel gaussianLine_charFn_neg
+assert_pure_kernel continuous_gaussianLine_charFn
+assert_pure_kernel re_gaussianLine_charFn_pos
+assert_pure_kernel im_gaussianLine_charFn
+assert_pure_kernel gaussianLine_charFn_one_ne_one
+assert_pure_kernel gaussianLine_charFn_ne_diracZero_charFn
 assert_pure_kernel gaussianLine_extension_law_one
 assert_pure_kernel gaussianLine_ae_eval_eq_mul_one
 assert_pure_kernel gaussianLine_ae_eval_rat_eq_mul_one
@@ -1392,6 +1779,12 @@ pins above are the gate; these lines only print the closure into the build log).
 #print axioms PhysProof.CylindricalMeasure.sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg
 #print axioms PhysProof.CylindricalMeasure.re_sum_charFn_sub_nonneg
 #print axioms PhysProof.CylindricalMeasure.im_sum_charFn_sub_eq_zero
+#print axioms PhysProof.CylindricalMeasure.norm_cexp_I_mul_ofReal_sub_one_le_min
+#print axioms PhysProof.CylindricalMeasure.norm_charFn_sub_charFn_le_integral_min_of_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.norm_charFn_sub_charFn_le_integral_abs_of_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.gaussianLine_charFn
+#print axioms PhysProof.CylindricalMeasure.continuous_gaussianLine_charFn
+#print axioms PhysProof.CylindricalMeasure.gaussianLine_charFn_ne_diracZero_charFn
 #print axioms PhysProof.CylindricalMeasure.map_linearCombination_sub_eq_dirac_zero
 #print axioms PhysProof.CylindricalMeasure.ae_eval_linearCombination
 #print axioms PhysProof.CylindricalMeasure.ae_eval_countable_rat_linearCombination
@@ -1403,5 +1796,4 @@ pins above are the gate; these lines only print the closure into the build log).
 #print axioms PhysProof.CylindricalMeasure.gaussianLine_ae_eval_eq_mul_one
 #print axioms PhysProof.CylindricalMeasure.exists_ratLinear_not_realLinear_at_sqrt_two
 #print axioms PhysProof.CylindricalMeasure.not_continuous_ratProjectionCharFn
-
 
