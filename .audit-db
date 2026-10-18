@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T20:50:10.350009",
+  "generated": "2026-10-17T21:57:25.138827",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 836,
+    "files_audited": 838,
     "files_with_findings": 15,
-    "files_clean": 821,
+    "files_clean": 823,
     "integrity_avg": 98
   },
   "findings": [
@@ -465,6 +465,15 @@
       "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
       "id": "cylindrical_measure",
       "label": "Cylindrical measures + Minlos (Cylindrical)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "id": "cylindrical_extension",
+      "label": "Product-space (Kolmogorov) extension of cylindrical marginals (CylindricalExtension)",
       "phase": 1,
       "integrity": 100,
       "findings": 0,

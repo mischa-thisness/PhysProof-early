@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T21:37:31.624709",
+  "generated": "2026-10-17T22:30:09.848348",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -2542,9 +2542,42 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::instContinuousMul": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 96,
+      "name": "instContinuousMul",
+      "kind": "instance",
+      "signature": "instance instContinuousMul (n : \u2115) : ContinuousMul (SpecialUnitaryGroup n)",
+      "hash": "37877e1d1ad7ee8d",
+      "length": 74,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::instContinuousInv": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 104,
+      "name": "instContinuousInv",
+      "kind": "instance",
+      "signature": "instance instContinuousInv (n : \u2115) : ContinuousInv (SpecialUnitaryGroup n)",
+      "hash": "7859441234d6bf2c",
+      "length": 74,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::instIsTopologicalGroup": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 109,
+      "name": "instIsTopologicalGroup",
+      "kind": "instance",
+      "signature": "instance instIsTopologicalGroup (n : \u2115) : IsTopologicalGroup (SpecialUnitaryGroup n)",
+      "hash": "d1fd14893d40351e",
+      "length": 84,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::S3": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 87,
+      "line": 121,
       "name": "S3",
       "kind": "abbrev",
       "signature": "abbrev S3 : Type",
@@ -2555,7 +2588,7 @@
     },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::entries_of_mem": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 92,
+      "line": 126,
       "name": "entries_of_mem",
       "kind": "theorem",
       "signature": "theorem entries_of_mem (A : SpecialUnitaryGroup 2) : A.val 1 1 = starRingEnd \u2102 (A.val 0 0) \u2227 A.val 1 0 = -(starRingEnd \u2102 (A.val 0 1))",
@@ -2566,7 +2599,7 @@
     },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toR4": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 111,
+      "line": 145,
       "name": "toR4",
       "kind": "def",
       "signature": "def toR4 (A : SpecialUnitaryGroup 2) : EuclideanSpace \u211d (Fin 4)",
@@ -2577,7 +2610,7 @@
     },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::sq_sum_row_zero": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 116,
+      "line": 150,
       "name": "sq_sum_row_zero",
       "kind": "theorem",
       "signature": "theorem sq_sum_row_zero (A : SpecialUnitaryGroup 2) : (A.val 0 0).re ^ 2 + (A.val 0 0).im ^ 2 + (A.val 0 1).re ^ 2 + (A.val 0 1).im ^ 2 = 1",
@@ -2588,7 +2621,7 @@
     },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::norm_toR4": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 123,
+      "line": 157,
       "name": "norm_toR4",
       "kind": "theorem",
       "signature": "theorem norm_toR4 (A : SpecialUnitaryGroup 2) : \u2016toR4 A\u2016 = 1",
@@ -2599,7 +2632,7 @@
     },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::continuous_toR4": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 130,
+      "line": 164,
       "name": "continuous_toR4",
       "kind": "theorem",
       "signature": "theorem continuous_toR4 : Continuous toR4",
@@ -2610,7 +2643,7 @@
     },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toR4_injective": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 142,
+      "line": 176,
       "name": "toR4_injective",
       "kind": "theorem",
       "signature": "theorem toR4_injective : Function.Injective toR4",
@@ -2621,7 +2654,7 @@
     },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toR4_surjective_sphere": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 162,
+      "line": 196,
       "name": "toR4_surjective_sphere",
       "kind": "theorem",
       "signature": "theorem toR4_surjective_sphere (x : EuclideanSpace \u211d (Fin 4)) (hx : \u2016x\u2016 = 1) : \u2203 A : SpecialUnitaryGroup 2, toR4 A = x",
@@ -2632,7 +2665,7 @@
     },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toSphere": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 190,
+      "line": 224,
       "name": "toSphere",
       "kind": "def",
       "signature": "def toSphere (A : SpecialUnitaryGroup 2) : S3",
@@ -2643,7 +2676,7 @@
     },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::continuous_toSphere": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 194,
+      "line": 228,
       "name": "continuous_toSphere",
       "kind": "theorem",
       "signature": "theorem continuous_toSphere : Continuous toSphere",
@@ -2654,7 +2687,7 @@
     },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toSphere_injective": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 197,
+      "line": 231,
       "name": "toSphere_injective",
       "kind": "theorem",
       "signature": "theorem toSphere_injective : Function.Injective toSphere",
@@ -2665,7 +2698,7 @@
     },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toSphere_surjective": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 201,
+      "line": 235,
       "name": "toSphere_surjective",
       "kind": "theorem",
       "signature": "theorem toSphere_surjective : Function.Surjective toSphere",
@@ -2676,7 +2709,7 @@
     },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::equivSphere": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 206,
+      "line": 240,
       "name": "equivSphere",
       "kind": "def",
       "signature": "def equivSphere : SpecialUnitaryGroup 2 \u2243 S3",
@@ -2687,7 +2720,7 @@
     },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::homeomorphSphere": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 213,
+      "line": 247,
       "name": "homeomorphSphere",
       "kind": "def",
       "signature": "def homeomorphSphere : SpecialUnitaryGroup 2 \u2243\u209c S3",
@@ -2698,7 +2731,7 @@
     },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::simplyConnected": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 223,
+      "line": 257,
       "name": "simplyConnected",
       "kind": "theorem",
       "signature": "theorem simplyConnected : SimplyConnectedSpace (SpecialUnitaryGroup 2)",
@@ -2707,9 +2740,284 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::quatOne": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 264,
+      "name": "quatOne",
+      "kind": "def",
+      "signature": "def quatOne : EuclideanSpace \u211d (Fin 4)",
+      "hash": "6d0acb07271ab060",
+      "length": 38,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::norm_quatOne": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 268,
+      "name": "norm_quatOne",
+      "kind": "theorem",
+      "signature": "theorem norm_quatOne : \u2016quatOne\u2016 = 1",
+      "hash": "0101196701a95831",
+      "length": 36,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::quatConj": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 273,
+      "name": "quatConj",
+      "kind": "def",
+      "signature": "def quatConj (x : EuclideanSpace \u211d (Fin 4)) : EuclideanSpace \u211d (Fin 4)",
+      "hash": "f3769c38c3b925e8",
+      "length": 70,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::quatConj_quatConj": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 277,
+      "name": "quatConj_quatConj",
+      "kind": "theorem",
+      "signature": "theorem quatConj_quatConj (x : EuclideanSpace \u211d (Fin 4)) : quatConj (quatConj x) = x",
+      "hash": "2ec4defebd9b9a34",
+      "length": 84,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::norm_quatConj": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 282,
+      "name": "norm_quatConj",
+      "kind": "theorem",
+      "signature": "theorem norm_quatConj (x : EuclideanSpace \u211d (Fin 4)) : \u2016quatConj x\u2016 = \u2016x\u2016",
+      "hash": "eb1b4c7adbebae9c",
+      "length": 73,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::continuous_quatConj": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 289,
+      "name": "continuous_quatConj",
+      "kind": "theorem",
+      "signature": "theorem continuous_quatConj : Continuous quatConj",
+      "hash": "5e8dd79c3db5dd54",
+      "length": 49,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::quatMul": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 301,
+      "name": "quatMul",
+      "kind": "def",
+      "signature": "def quatMul (x y : EuclideanSpace \u211d (Fin 4)) : EuclideanSpace \u211d (Fin 4)",
+      "hash": "493a2b3ecd3c021a",
+      "length": 71,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::quatMul_assoc": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 309,
+      "name": "quatMul_assoc",
+      "kind": "theorem",
+      "signature": "theorem quatMul_assoc (x y z : EuclideanSpace \u211d (Fin 4)) : quatMul (quatMul x y) z = quatMul x (quatMul y z)",
+      "hash": "c0e930b9ca658a03",
+      "length": 108,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::quatOne_quatMul": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 315,
+      "name": "quatOne_quatMul",
+      "kind": "theorem",
+      "signature": "theorem quatOne_quatMul (x : EuclideanSpace \u211d (Fin 4)) : quatMul quatOne x = x",
+      "hash": "d0cbe0df6bac88d4",
+      "length": 78,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::quatMul_quatOne": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 320,
+      "name": "quatMul_quatOne",
+      "kind": "theorem",
+      "signature": "theorem quatMul_quatOne (x : EuclideanSpace \u211d (Fin 4)) : quatMul x quatOne = x",
+      "hash": "90eefd9b93a09670",
+      "length": 78,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::quatConj_quatMul_self": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 325,
+      "name": "quatConj_quatMul_self",
+      "kind": "theorem",
+      "signature": "theorem quatConj_quatMul_self (x : EuclideanSpace \u211d (Fin 4)) : quatMul (quatConj x) x = WithLp.toLp 2 ![x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2, 0, 0, 0]",
+      "hash": "952a7bfe0ab9e02f",
+      "length": 151,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::quatMul_quatConj_self": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 332,
+      "name": "quatMul_quatConj_self",
+      "kind": "theorem",
+      "signature": "theorem quatMul_quatConj_self (x : EuclideanSpace \u211d (Fin 4)) : quatMul x (quatConj x) = WithLp.toLp 2 ![x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2, 0, 0, 0]",
+      "hash": "489c140380f111db",
+      "length": 151,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::norm_quatMul": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 340,
+      "name": "norm_quatMul",
+      "kind": "theorem",
+      "signature": "theorem norm_quatMul (x y : EuclideanSpace \u211d (Fin 4)) : \u2016quatMul x y\u2016 = \u2016x\u2016 * \u2016y\u2016",
+      "hash": "16d8a3da8d88317c",
+      "length": 81,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::continuous_quatMul": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 349,
+      "name": "continuous_quatMul",
+      "kind": "theorem",
+      "signature": "theorem continuous_quatMul : Continuous (fun p : EuclideanSpace \u211d (Fin 4) \u00d7 EuclideanSpace \u211d (Fin 4) => quatMul p.1 p.2)",
+      "hash": "d6df60862b2ab1b9",
+      "length": 120,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toR4_one": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 372,
+      "name": "toR4_one",
+      "kind": "theorem",
+      "signature": "theorem toR4_one : toR4 1 = quatOne",
+      "hash": "f6ac0b138312bf09",
+      "length": 35,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toR4_inv": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 379,
+      "name": "toR4_inv",
+      "kind": "theorem",
+      "signature": "theorem toR4_inv (A : SpecialUnitaryGroup 2) : toR4 A\u207b\u00b9 = quatConj (toR4 A)",
+      "hash": "74b4aa9de1d12a88",
+      "length": 75,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toR4_mul": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 387,
+      "name": "toR4_mul",
+      "kind": "theorem",
+      "signature": "theorem toR4_mul (A B : SpecialUnitaryGroup 2) : toR4 (A * B) = quatMul (toR4 A) (toR4 B)",
+      "hash": "7e59c034921630f1",
+      "length": 89,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::instGroupS3": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 398,
+      "name": "instGroupS3",
+      "kind": "instance",
+      "signature": "instance instGroupS3 : Group S3",
+      "hash": "596f595d384586ec",
+      "length": 31,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::instContinuousMulS3": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 418,
+      "name": "instContinuousMulS3",
+      "kind": "instance",
+      "signature": "instance instContinuousMulS3 : ContinuousMul S3",
+      "hash": "267981192cdf148d",
+      "length": 47,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::instContinuousInvS3": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 425,
+      "name": "instContinuousInvS3",
+      "kind": "instance",
+      "signature": "instance instContinuousInvS3 : ContinuousInv S3",
+      "hash": "4fe66896c7c9d741",
+      "length": 47,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::instIsTopologicalGroupS3": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 430,
+      "name": "instIsTopologicalGroupS3",
+      "kind": "instance",
+      "signature": "instance instIsTopologicalGroupS3 : IsTopologicalGroup S3",
+      "hash": "9c905459fc12bb1c",
+      "length": 57,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toSphere_one": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 433,
+      "name": "toSphere_one",
+      "kind": "theorem",
+      "signature": "theorem toSphere_one : toSphere 1 = 1",
+      "hash": "715909f2ce5f4392",
+      "length": 37,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toSphere_inv": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 437,
+      "name": "toSphere_inv",
+      "kind": "theorem",
+      "signature": "theorem toSphere_inv (A : SpecialUnitaryGroup 2) : toSphere A\u207b\u00b9 = (toSphere A)\u207b\u00b9",
+      "hash": "d35b9f0e9e9859db",
+      "length": 80,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toSphere_mul": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 441,
+      "name": "toSphere_mul",
+      "kind": "theorem",
+      "signature": "theorem toSphere_mul (A B : SpecialUnitaryGroup 2) : toSphere (A * B) = toSphere A * toSphere B",
+      "hash": "1b8e388f512f7fa4",
+      "length": 95,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::mulEquivSphere": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 447,
+      "name": "mulEquivSphere",
+      "kind": "def",
+      "signature": "def mulEquivSphere : SpecialUnitaryGroup 2 \u2243* S3",
+      "hash": "41c2f28ab9931dac",
+      "length": 48,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::negOne": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 238,
+      "line": 459,
       "name": "negOne",
       "kind": "def",
       "signature": "def negOne : SpecialUnitaryGroup 2",
@@ -2718,14 +3026,58 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toR4_negOne": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 467,
+      "name": "toR4_negOne",
+      "kind": "theorem",
+      "signature": "theorem toR4_negOne : toR4 negOne = WithLp.toLp 2 ![-1, 0, 0, 0]",
+      "hash": "79e580799869a49c",
+      "length": 64,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean::negOne_ne_one": {
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
-      "line": 246,
+      "line": 472,
       "name": "negOne_ne_one",
       "kind": "theorem",
       "signature": "theorem negOne_ne_one : negOne \u2260 (1 : SpecialUnitaryGroup 2)",
       "hash": "6c9b29b35b58cd87",
       "length": 60,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::pauliI": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 483,
+      "name": "pauliI",
+      "kind": "def",
+      "signature": "def pauliI : SpecialUnitaryGroup 2",
+      "hash": "c755577fd42c9eb8",
+      "length": 34,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::pauliJ": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 492,
+      "name": "pauliJ",
+      "kind": "def",
+      "signature": "def pauliJ : SpecialUnitaryGroup 2",
+      "hash": "b67f96520e03f67f",
+      "length": 34,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::pauliI_mul_pauliJ_ne_pauliJ_mul_pauliI": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 503,
+      "name": "pauliI_mul_pauliJ_ne_pauliJ_mul_pauliI",
+      "kind": "theorem",
+      "signature": "theorem pauliI_mul_pauliJ_ne_pauliJ_mul_pauliI : pauliI * pauliJ \u2260 pauliJ * pauliI",
+      "hash": "0e2391c8dcf1a93c",
+      "length": 82,
       "truncated": false,
       "reached_body": true
     },
@@ -11201,7 +11553,7 @@
     },
     "PhysProof/Analysis/Measure/CylindricalExtension.lean::marginal_comp": {
       "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "line": 183,
+      "line": 210,
       "name": "marginal_comp",
       "kind": "theorem",
       "signature": "theorem marginal_comp (\u03bc : CylindricalMeasure E) {n m : \u2115} (f : Fin n \u2192 E) (\u03c3 : Fin m \u2192 Fin n) : \u03bc.marginal m (f \u2218 \u03c3) = (\u03bc.marginal n f).map (fun v => v \u2218 \u03c3)",
@@ -11212,7 +11564,7 @@
     },
     "PhysProof/Analysis/Measure/CylindricalExtension.lean::measurable_toFinsetCoords": {
       "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "line": 204,
+      "line": 231,
       "name": "measurable_toFinsetCoords",
       "kind": "theorem",
       "signature": "theorem measurable_toFinsetCoords (S : Finset E) : Measurable (fun v : Fin S.card \u2192 \u211d => fun x : S => v (S.equivFin x))",
@@ -11223,7 +11575,7 @@
     },
     "PhysProof/Analysis/Measure/CylindricalExtension.lean::finsetMarginal": {
       "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "line": 212,
+      "line": 239,
       "name": "finsetMarginal",
       "kind": "def",
       "signature": "def finsetMarginal (\u03bc : CylindricalMeasure E) (S : Finset E) : Measure (S \u2192 \u211d)",
@@ -11234,7 +11586,7 @@
     },
     "PhysProof/Analysis/Measure/CylindricalExtension.lean::finsetMarginal_isProjective": {
       "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "line": 223,
+      "line": 250,
       "name": "finsetMarginal_isProjective",
       "kind": "theorem",
       "signature": "theorem finsetMarginal_isProjective (\u03bc : CylindricalMeasure E) : IsProjectiveMeasureFamily (\u03b1 := fun _ : E => \u211d) \u03bc.finsetMarginal",
@@ -11245,7 +11597,7 @@
     },
     "PhysProof/Analysis/Measure/CylindricalExtension.lean::exists_productExtension": {
       "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "line": 250,
+      "line": 277,
       "name": "exists_productExtension",
       "kind": "theorem",
       "signature": "theorem exists_productExtension (\u03bc : CylindricalMeasure E) : \u2203 \u03bd : ProbabilityMeasure (E \u2192 \u211d), IsProjectiveLimit (\u03b1 := fun _ : E => \u211d) (\u03bd : Measure (E \u2192 \u211d)) \u03bc.finsetMarginal",
@@ -11256,7 +11608,7 @@
     },
     "PhysProof/Analysis/Measure/CylindricalExtension.lean::exists_unique_productExtension": {
       "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "line": 259,
+      "line": 286,
       "name": "exists_unique_productExtension",
       "kind": "theorem",
       "signature": "theorem exists_unique_productExtension (\u03bc : CylindricalMeasure E) : \u2203! \u03bd : ProbabilityMeasure (E \u2192 \u211d), IsProjectiveLimit (\u03b1 := fun _ : E => \u211d) (\u03bd : Measure (E \u2192 \u211d)) \u03bc.finsetMarginal",
@@ -11267,7 +11619,7 @@
     },
     "PhysProof/Analysis/Measure/CylindricalExtension.lean::ExtendsAlg": {
       "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "line": 273,
+      "line": 300,
       "name": "ExtendsAlg",
       "kind": "def",
       "signature": "def ExtendsAlg (\u03bd : Measure (E \u2192 \u211d)) (\u03bc : CylindricalMeasure E) : Prop",
@@ -11278,7 +11630,7 @@
     },
     "PhysProof/Analysis/Measure/CylindricalExtension.lean::measurable_evalFamily": {
       "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "line": 279,
+      "line": 306,
       "name": "measurable_evalFamily",
       "kind": "theorem",
       "signature": "theorem measurable_evalFamily {n : \u2115} (f : Fin n \u2192 E) : Measurable (fun \u03c9 : E \u2192 \u211d => fun i => \u03c9 (f i))",
@@ -11289,7 +11641,7 @@
     },
     "PhysProof/Analysis/Measure/CylindricalExtension.lean::extendsAlg_of_isProjectiveLimit": {
       "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "line": 287,
+      "line": 314,
       "name": "extendsAlg_of_isProjectiveLimit",
       "kind": "theorem",
       "signature": "theorem extendsAlg_of_isProjectiveLimit (\u03bc : CylindricalMeasure E) (\u03bd : Measure (E \u2192 \u211d)) (h\u03bd : IsProjectiveLimit (\u03b1 := fun _ : E => \u211d) \u03bd \u03bc.finsetMarginal) : ExtendsAlg \u03bd \u03bc",
@@ -11298,9 +11650,53 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::isProjectiveLimit_of_extendsAlg": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 341,
+      "name": "isProjectiveLimit_of_extendsAlg",
+      "kind": "theorem",
+      "signature": "theorem isProjectiveLimit_of_extendsAlg (\u03bc : CylindricalMeasure E) (\u03bd : Measure (E \u2192 \u211d)) (h\u03bd : ExtendsAlg \u03bd \u03bc) : IsProjectiveLimit (\u03b1 := fun _ : E => \u211d) \u03bd \u03bc.finsetMarginal",
+      "hash": "990e017b275e86af",
+      "length": 171,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::isProjectiveLimit_iff_extendsAlg": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 356,
+      "name": "isProjectiveLimit_iff_extendsAlg",
+      "kind": "theorem",
+      "signature": "theorem isProjectiveLimit_iff_extendsAlg (\u03bc : CylindricalMeasure E) (\u03bd : Measure (E \u2192 \u211d)) : IsProjectiveLimit (\u03b1 := fun _ : E => \u211d) \u03bd \u03bc.finsetMarginal \u2194 ExtendsAlg \u03bd \u03bc",
+      "hash": "977f95380b207b19",
+      "length": 167,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::isProbabilityMeasure_of_extendsAlg": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 362,
+      "name": "isProbabilityMeasure_of_extendsAlg",
+      "kind": "theorem",
+      "signature": "theorem isProbabilityMeasure_of_extendsAlg (\u03bc : CylindricalMeasure E) (\u03bd : Measure (E \u2192 \u211d)) (h\u03bd : ExtendsAlg \u03bd \u03bc) : IsProbabilityMeasure \u03bd",
+      "hash": "9c1e54614025a933",
+      "length": 138,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::extendsAlg_unique": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 368,
+      "name": "extendsAlg_unique",
+      "kind": "theorem",
+      "signature": "theorem extendsAlg_unique (\u03bc : CylindricalMeasure E) {\u03bd\u2081 \u03bd\u2082 : Measure (E \u2192 \u211d)} (h\u2081 : ExtendsAlg \u03bd\u2081 \u03bc) (h\u2082 : ExtendsAlg \u03bd\u2082 \u03bc) : \u03bd\u2081 = \u03bd\u2082",
+      "hash": "e4c12132ce66c987",
+      "length": 134,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Analysis/Measure/CylindricalExtension.lean::exists_extendsAlg": {
       "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "line": 316,
+      "line": 377,
       "name": "exists_extendsAlg",
       "kind": "theorem",
       "signature": "theorem exists_extendsAlg (\u03bc : CylindricalMeasure E) : \u2203 \u03bd : Measure (E \u2192 \u211d), IsProbabilityMeasure \u03bd \u2227 ExtendsAlg \u03bd \u03bc",
@@ -11309,9 +11705,141 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::exists_unique_extendsAlg": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 385,
+      "name": "exists_unique_extendsAlg",
+      "kind": "theorem",
+      "signature": "theorem exists_unique_extendsAlg (\u03bc : CylindricalMeasure E) : \u2203! \u03bd : Measure (E \u2192 \u211d), ExtendsAlg \u03bd \u03bc",
+      "hash": "d499f5e18455557f",
+      "length": 100,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::charFn_eq_integral_of_extendsAlg": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 395,
+      "name": "charFn_eq_integral_of_extendsAlg",
+      "kind": "theorem",
+      "signature": "theorem charFn_eq_integral_of_extendsAlg (\u03bc : CylindricalMeasure E) (\u03bd : Measure (E \u2192 \u211d)) (h : ExtendsAlg \u03bd \u03bc) (f : E) : \u03bc.charFn f = \u222b \u03c9 : E \u2192 \u211d, Complex.exp (Complex.I * ((\u03c9 f : \u211d) : \u2102)) \u2202\u03bd",
+      "hash": "c88a6ae595123fff",
+      "length": 191,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::measurable_linearCombination_sub": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 408,
+      "name": "measurable_linearCombination_sub",
+      "kind": "theorem",
+      "signature": "theorem measurable_linearCombination_sub {n : \u2115} (f : Fin n \u2192 E) (y : E) (c : Fin n \u2192 \u211d) : Measurable (fun \u03c9 : E \u2192 \u211d => \u03c9 y - \u2211 i, c i * \u03c9 (f i))",
+      "hash": "f97cfd3cf99ef26e",
+      "length": 145,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::map_linearCombination_sub_eq_dirac_zero": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 423,
+      "name": "map_linearCombination_sub_eq_dirac_zero",
+      "kind": "theorem",
+      "signature": "theorem map_linearCombination_sub_eq_dirac_zero (\u03bc : CylindricalMeasure E) (\u03bd : Measure (E \u2192 \u211d)) (h : ExtendsAlg \u03bd \u03bc) {n : \u2115} (f : Fin n \u2192 E) (c : Fin n \u2192 \u211d) : \u03bd.map (fun \u03c9 : E \u2192 \u211d => \u03c9 (\u2211 i, c i \u2022 f i) - \u2211 i, c i * \u03c9 (f i)) = Measure.dirac 0",
+      "hash": "eeb4fa43f7e887b5",
+      "length": 242,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::ae_eval_linearCombination": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 469,
+      "name": "ae_eval_linearCombination",
+      "kind": "theorem",
+      "signature": "theorem ae_eval_linearCombination (\u03bc : CylindricalMeasure E) (\u03bd : Measure (E \u2192 \u211d)) (h : ExtendsAlg \u03bd \u03bc) {n : \u2115} (f : Fin n \u2192 E) (c : Fin n \u2192 \u211d) : \u2200\u1d50 \u03c9 \u2202\u03bd, \u03c9 (\u2211 i, c i \u2022 f i) = \u2211 i, c i * \u03c9 (f i)",
+      "hash": "cc907f45d4451eca",
+      "length": 194,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::ae_eval_zero": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 484,
+      "name": "ae_eval_zero",
+      "kind": "theorem",
+      "signature": "theorem ae_eval_zero (\u03bc : CylindricalMeasure E) (\u03bd : Measure (E \u2192 \u211d)) (h : ExtendsAlg \u03bd \u03bc) : \u2200\u1d50 \u03c9 \u2202\u03bd, \u03c9 0 = 0",
+      "hash": "5b7f3a5f7dc313e1",
+      "length": 109,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::ae_eval_smul": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 490,
+      "name": "ae_eval_smul",
+      "kind": "theorem",
+      "signature": "theorem ae_eval_smul (\u03bc : CylindricalMeasure E) (\u03bd : Measure (E \u2192 \u211d)) (h : ExtendsAlg \u03bd \u03bc) (a : \u211d) (x : E) : \u2200\u1d50 \u03c9 \u2202\u03bd, \u03c9 (a \u2022 x) = a * \u03c9 x",
+      "hash": "4e51a5e46ae4ce99",
+      "length": 137,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::ae_eval_add": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 497,
+      "name": "ae_eval_add",
+      "kind": "theorem",
+      "signature": "theorem ae_eval_add (\u03bc : CylindricalMeasure E) (\u03bd : Measure (E \u2192 \u211d)) (h : ExtendsAlg \u03bd \u03bc) (x y : E) : \u2200\u1d50 \u03c9 \u2202\u03bd, \u03c9 (x + y) = \u03c9 x + \u03c9 y",
+      "hash": "9e38aaece2dc37f0",
+      "length": 132,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::ae_eval_sub": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 505,
+      "name": "ae_eval_sub",
+      "kind": "theorem",
+      "signature": "theorem ae_eval_sub (\u03bc : CylindricalMeasure E) (\u03bd : Measure (E \u2192 \u211d)) (h : ExtendsAlg \u03bd \u03bc) (x y : E) : \u2200\u1d50 \u03c9 \u2202\u03bd, \u03c9 (x - y) = \u03c9 x - \u03c9 y",
+      "hash": "af20d2e4b39daab9",
+      "length": 132,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::_root_.PhysProof.WeakDual.measurable_coeFn": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 520,
+      "name": "_root_.PhysProof.WeakDual.measurable_coeFn",
+      "kind": "theorem",
+      "signature": "theorem _root_.PhysProof.WeakDual.measurable_coeFn : Measurable (fun \u03c9 : WeakDual \u211d E => (\u03c9 : E \u2192 \u211d))",
+      "hash": "806a2a5bb7113ec1",
+      "length": 101,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::extendsAlg_map_coeFn_of_extends": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 527,
+      "name": "extendsAlg_map_coeFn_of_extends",
+      "kind": "theorem",
+      "signature": "theorem extendsAlg_map_coeFn_of_extends (\u03bc : CylindricalMeasure E) (\u03bd_dual : Measure (WeakDual \u211d E)) (h : CylindricalMeasure.Extends \u03bd_dual \u03bc) : ExtendsAlg (\u03bd_dual.map (fun \u03c9 : WeakDual \u211d E => (\u03c9 : E \u2192 \u211d))) \u03bc",
+      "hash": "1e0512fd2da716b2",
+      "length": 208,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::map_coeFn_eq_of_extends_of_extendsAlg": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 537,
+      "name": "map_coeFn_eq_of_extends_of_extendsAlg",
+      "kind": "theorem",
+      "signature": "theorem map_coeFn_eq_of_extends_of_extendsAlg (\u03bc : CylindricalMeasure E) (\u03bd_dual : Measure (WeakDual \u211d E)) (\u03bd_alg : Measure (E \u2192 \u211d)) (h_dual : CylindricalMeasure.Extends \u03bd_dual \u03bc) (h_alg : ExtendsAlg \u03bd_alg \u03bc) : \u03bd_dual.map (fun \u03c9 : WeakDual \u211d E => (\u03c9 : E \u2192 \u211d)) = \u03bd_alg",
+      "hash": "f39b12e2d0478f86",
+      "length": 267,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Analysis/Measure/CylindricalExtension.lean::measurable_gaussianLineCoords": {
       "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "line": 324,
+      "line": 548,
       "name": "measurable_gaussianLineCoords",
       "kind": "theorem",
       "signature": "theorem measurable_gaussianLineCoords {n : \u2115} (f : Fin n \u2192 \u211d) : Measurable (fun x : \u211d => fun i => f i * x)",
@@ -11322,7 +11850,7 @@
     },
     "PhysProof/Analysis/Measure/CylindricalExtension.lean::gaussianLine": {
       "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "line": 332,
+      "line": 556,
       "name": "gaussianLine",
       "kind": "def",
       "signature": "def gaussianLine : CylindricalMeasure \u211d",
@@ -11333,7 +11861,7 @@
     },
     "PhysProof/Analysis/Measure/CylindricalExtension.lean::gaussianLine_ne_diracZero": {
       "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "line": 345,
+      "line": 569,
       "name": "gaussianLine_ne_diracZero",
       "kind": "theorem",
       "signature": "theorem gaussianLine_ne_diracZero : gaussianLine \u2260 (diracZero : CylindricalMeasure \u211d)",
@@ -11344,12 +11872,34 @@
     },
     "PhysProof/Analysis/Measure/CylindricalExtension.lean::gaussianLine_extension_law_one": {
       "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "line": 364,
+      "line": 588,
       "name": "gaussianLine_extension_law_one",
       "kind": "theorem",
       "signature": "theorem gaussianLine_extension_law_one (\u03bd : Measure (\u211d \u2192 \u211d)) (h : ExtendsAlg \u03bd gaussianLine) : \u03bd.map (fun \u03c9 => \u03c9 1) = ProbabilityTheory.gaussianReal 0 1",
       "hash": "6c69df2628b82829",
       "length": 152,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::gaussianLine_ae_eval_eq_mul_one": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 610,
+      "name": "gaussianLine_ae_eval_eq_mul_one",
+      "kind": "theorem",
+      "signature": "theorem gaussianLine_ae_eval_eq_mul_one (\u03bd : Measure (\u211d \u2192 \u211d)) (h : ExtendsAlg \u03bd gaussianLine) (t : \u211d) : \u2200\u1d50 \u03c9 \u2202\u03bd, \u03c9 t = t * \u03c9 1",
+      "hash": "1bd4b5162de23d0b",
+      "length": 126,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::exists_nonlinear_matching_zero_one": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 621,
+      "name": "exists_nonlinear_matching_zero_one",
+      "kind": "theorem",
+      "signature": "theorem exists_nonlinear_matching_zero_one : \u2203 \u03c9 : \u211d \u2192 \u211d, \u03c9 0 = 0 \u2227 \u03c9 1 = 1 \u2227 \u03c9 2 \u2260 2 * \u03c9 1",
+      "hash": "21ed83ab6d63a7c8",
+      "length": 91,
       "truncated": false,
       "reached_body": true
     },
