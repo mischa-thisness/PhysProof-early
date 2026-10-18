@@ -1,0 +1,47 @@
+{
+  "reviewer": "Codex special unitary block worker",
+  "reviewed_at": "2026-10-18T23:46:28.038185+00:00",
+  "review_kind": "independent read-only source and receipt review; no separate compilation",
+  "reviewed_commit": "40046b96981b06a6c9dc6546985121297889140f",
+  "reviewed_source": "PhysProof/Algebra/LieGroup/UnitarySphereSection.lean",
+  "source_sha256": "7abbc9e0d5edab640549677d81a19ef8902c9bd56ce71f77d78e3f323daa6c47",
+  "source_matches_committed_receipt": true,
+  "log_matches_committed_receipt": true,
+  "reported_build_exit": 0,
+  "reported_build_jobs": 3287,
+  "outcome": "No blocker found in the claimed section statements.",
+  "findings": [
+    {
+      "topic": "Native types and imports",
+      "finding": "SU is Matrix.specialUnitaryGroup, Sphere is the Euclidean unit sphere, and imports are Mathlib plus AssertPureKernel only. Ten recursive axiom-closure guards cover both section constructors and their right-inverse theorems."
+    },
+    {
+      "topic": "Full domain and denominator",
+      "finding": "northBase is exactly the complement of e0. On the unit sphere, v0=1 implies v=e0 via norm_sub_sq, so 1-conj(v0) is nonzero throughout the stated domain. No smaller hemisphere or hidden coordinate restriction is assumed."
+    },
+    {
+      "topic": "Unitary construction",
+      "finding": "For w=e0-v and alpha=1-conj(v0), w* w=alpha+conj(alpha). This cancels the rank-one terms in R R*=I for R=I-alpha^-1 w w*. The first column is proved equal to v."
+    },
+    {
+      "topic": "Special determinant and dimension",
+      "finding": "The diagonal correction multiplies only coordinate1 by conj(det R); this coordinate exists and differs from0 because dimension=n+2. Its determinant is conj(det R), so det(R correction)=1 using unitarity of det R. The first column remains v."
+    },
+    {
+      "topic": "Continuity",
+      "finding": "Entrywise rational reflection is continuous on the full nonzero-denominator domain; determinant and second-column diagonal correction are continuous. Continuous map constructors contain these proofs."
+    },
+    {
+      "topic": "South domain",
+      "finding": "Antipodal map sends the complement of -e0 to the north domain. northSection(-v) times the fixed special unitary poleFlip has first column v; continuity follows from entrywise matrix multiplication. No circular section assumption is used."
+    },
+    {
+      "topic": "Nonvacuity and control",
+      "finding": "Distinct poles give an open cover; each domain includes the opposite pole. The explicit e1 point in northBase1 maps to [[0,-1],[1,0]], with determinant1 and firstcol e1. This checks the correction sign and excludes a constant section."
+    },
+    {
+      "topic": "Claim boundary",
+      "finding": "Sections and firstColumn surjectivity are fully proved; simply connectedness of arbitrary SU(n) still requires assembly with topology and block-stabilizer charts. The source does not claim the final axiom retired."
+    }
+  ]
+}
