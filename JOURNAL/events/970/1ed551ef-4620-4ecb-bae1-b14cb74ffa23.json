@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "PhysProof.SpecialUnitaryGroup.SU2.hopfSU2_mul_u1Subgroup",
+  "message": "Constructed the continuous Hopf fibration hopfSU2 : SU(2) -> S^2 via quaternion adjoint action on pauliI and proved right U(1) fiber invariance hopfSU2 (A * u1Subgroup theta) = hopfSU2 A.",
+  "timestamp": "2026-10-18T05:21:35.430919+00:00",
+  "git_hash": "e12b25a8f",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The quaternion adjoint map x -> x i conj(x) on R^4 lands in the imaginary subspace {0} x R^3 with Euclidean norm ||hopfR4 x|| = ||x||^2, restricting to continuous maps hopfS3 : S^3 -> S^2 and hopfSU2 : SU(2) -> S^2 that are invariant under right multiplication by u1Subgroup(theta) = diag(e^{i theta}, e^{-i theta}).",
+  "analogy_conf": 98,
+  "analogy_breaks": "Right multiplication by u1Subgroup(theta) preserves fibers because u1Subgroup(theta) commutes with pauliI; left multiplication does not preserve fibers because SU(2) is non-abelian.",
+  "event_id": "1ed551ef-4620-4ecb-bae1-b14cb74ffa23",
+  "session_id": "970",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

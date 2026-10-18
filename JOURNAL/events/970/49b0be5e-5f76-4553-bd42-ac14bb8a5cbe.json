@@ -1,0 +1,17 @@
+{
+  "type": "connection",
+  "target": "PhysProof.Algebra.LieGroup.SU2Sphere",
+  "message": "Connected Euler four-square norm multiplicativity (s969) to the quadratic Hopf identity ||hopfR4 x|| = ||x||^2 via the quaternion adjoint action x * i * conj(x).",
+  "timestamp": "2026-10-18T05:21:37.907086+00:00",
+  "git_hash": "e12b25a8f",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Because norm_quatMul gives ||x * i * conj(x)|| = ||x|| * ||i|| * ||conj(x)|| = ||x||^2 and the scalar part of x * i * conj(x) vanishes identically, the three imaginary components hopfR4(x) automatically satisfy hopfR4(x)_0^2 + hopfR4(x)_1^2 + hopfR4(x)_2^2 = (||x||^2)^2.",
+  "analogy_conf": 98,
+  "analogy_breaks": "Relies on pauliI being purely imaginary (scalar part zero) so that conjugation by x preserves vanishing of the scalar coordinate.",
+  "event_id": "49b0be5e-5f76-4553-bd42-ac14bb8a5cbe",
+  "session_id": "970",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

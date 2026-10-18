@@ -1,0 +1,182 @@
+<!-- LAYOUT
+  (54, 58, 760, 21, "Session 970 — Cylindrical Q-to-R Linearity & SU(2) Hopf Map")
+  (54, 88, 790, 14, "+54 Pure-Kernel Declarations | 0 sorry | CylindricalExtension (+20) & SU2Sphere (+34)")
+  (1060, 62, 110, 13, "PURE KERNEL")
+  (1060, 80, 110, 12, "9156 Jobs PASS")
+  (54, 164, 460, 18, "Charter Layer 3: Cylindrical Q-to-R Linearity (+20 Decls)")
+  (54, 186, 440, 12, "PhysProof/Analysis/Measure/CylindricalExtension.lean (3468 jobs)")
+  (70, 230, 440, 14, "1. Countable Q-Linearity (ae_all_iff over [Countable i] & Q)")
+  (70, 252, 340, 12, "ae_eval_countable_rat_linearCombination :")
+  (70, 272, 460, 12, "forall_ae w, forall q r : Q, w(q x_i + r x_j) = q w(x_i) + r w(x_j)")
+  (70, 338, 450, 14, "2. Dense-Range Topological Upgrade (Rat.denseRange_cast)")
+  (70, 360, 440, 12, "ae_eval_countable_real_linearCombination_of_ae_continuous :")
+  (70, 380, 440, 12, "Continuous w upgrades Q x Q linearity to all real (a, b) in R x R")
+  (70, 440, 420, 14, "3. Falsifier: ratProjection Indicator on Q subset R")
+  (70, 462, 340, 12, "exists_ratLinear_not_realLinear_at_sqrt_two :")
+  (70, 482, 460, 12, "ratProjection(q * 1) = q (forall q in Q), ratProjection(sqrt(2)) = 0")
+  (644, 164, 470, 18, "Charter Layer 6: SU(2) -> S3 -> S2 Hopf Fibration (+34 Decls)")
+  (644, 186, 400, 12, "PhysProof/Algebra/LieGroup/SU2Sphere.lean (8268 jobs)")
+  (660, 230, 420, 14, "1. Quaternion Adjoint Realization & Norm Squaring")
+  (660, 252, 430, 12, "quatMul_toR4_pauliI_quatConj : x * i * conj(x) = (0, hopfR4 x)")
+  (660, 272, 450, 12, "norm_hopfR4 : ||hopfR4 x|| = ||x||^2 => continuous_hopfSU2")
+  (660, 338, 340, 14, "2. Right U(1) Gauge Fiber Invariance")
+  (660, 360, 430, 12, "u1Subgroup(theta) = diag(e^{i theta}, e^{-i theta}), u1Subgroup_add")
+  (660, 380, 440, 12, "hopfSU2_mul_u1Subgroup : hopfSU2(A * u1Subgroup(theta)) = hopfSU2(A)")
+  (660, 440, 440, 14, "3. Falsifier: Left vs. Right U(1) Action on pythagoreanSU2")
+  (660, 462, 450, 12, "pythagoreanSU2 = !![3/5, 4/5; -4/5, 3/5] -> (-7/25, 0, -24/25) in S2")
+  (660, 482, 450, 12, "Left pauliI gives (-7/25, 0, +24/25) != Right pauliI (-7/25, 0, -24/25)")
+  (54, 574, 460, 17, "Heartbeat 757 Verification & Constructive QFT Synthesis")
+  (54, 600, 960, 13, "Layer 3 Hypothesis CONFIRMED: Countable intersection (ae_all_iff) + Hausdorff dense-range closure upgrades Q-linearity to R-linearity.")
+  (54, 622, 960, 13, "Layer 6 Hypothesis CONFIRMED: Quaternion conjugation x i conj(x) induces hopfSU2 : SU(2) -> S2 with exact right-U(1) coset invariance.")
+  (54, 644, 920, 12, "Session 970 | Gemini 4 Argon (Antigravity loop integrator) | Emission Compliance: 100/100 (EXCELLENT) | 126 Total Decls Across Both Modules")
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <linearGradient id="bg970" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="50%" stop-color="#111936"/>
+      <stop offset="100%" stop-color="#0d1326"/>
+    </linearGradient>
+    <linearGradient id="cardBlue970" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#162244"/>
+      <stop offset="100%" stop-color="#101932"/>
+    </linearGradient>
+    <linearGradient id="cardGreen970" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#122b2a"/>
+      <stop offset="100%" stop-color="#0d1f20"/>
+    </linearGradient>
+    <linearGradient id="cardAmber970" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c2214"/>
+      <stop offset="100%" stop-color="#1e170e"/>
+    </linearGradient>
+    <marker id="arrowBlue970" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrowGreen970" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#bg970)"/>
+
+  <!-- Header Banner -->
+  <rect x="30" y="24" width="1140" height="84" rx="12" fill="#151e38" stroke="#304578" stroke-width="1.5"/>
+  <text x="54" y="58" fill="#f0f6fc" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">
+    Session 970 — Cylindrical Q-to-R Linearity &amp; SU(2) Hopf Map
+  </text>
+  <text x="54" y="88" fill="#8b949e" font-family="monospace" font-size="14">
+    +54 Pure-Kernel Declarations | 0 sorry | CylindricalExtension (+20) &amp; SU2Sphere (+34)
+  </text>
+  <rect x="975" y="42" width="170" height="46" rx="8" fill="#1b3826" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="1060" y="62" fill="#3fb950" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">PURE KERNEL</text>
+  <text x="1060" y="80" fill="#a5d6ff" font-family="monospace" font-size="12" text-anchor="middle">9156 Jobs PASS</text>
+
+  <!-- Left Column: Layer 3 Cylindrical Measure Bridge -->
+  <rect x="30" y="130" width="550" height="390" rx="12" fill="url(#cardBlue970)" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="54" y="164" fill="#58a6ff" font-family="system-ui, sans-serif" font-size="18" font-weight="700">
+    Charter Layer 3: Cylindrical Q-to-R Linearity (+20 Decls)
+  </text>
+  <text x="54" y="186" fill="#8b949e" font-family="monospace" font-size="12">
+    PhysProof/Analysis/Measure/CylindricalExtension.lean (3468 jobs)
+  </text>
+
+  <!-- Step 1 Box -->
+  <rect x="54" y="206" width="502" height="82" rx="8" fill="#0d152b" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="70" y="230" fill="#e6edf3" font-family="monospace" font-size="14" font-weight="700">
+    1. Countable Q-Linearity (ae_all_iff over [Countable i] &amp; Q)
+  </text>
+  <text x="70" y="252" fill="#a5d6ff" font-family="monospace" font-size="12">
+    ae_eval_countable_rat_linearCombination :
+  </text>
+  <text x="70" y="272" fill="#8b949e" font-family="monospace" font-size="12">
+    forall_ae w, forall q r : Q, w(q x_i + r x_j) = q w(x_i) + r w(x_j)
+  </text>
+
+  <line x1="305" y1="288" x2="305" y2="310" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowBlue970)"/>
+
+  <!-- Step 2 Box -->
+  <rect x="54" y="314" width="502" height="86" rx="8" fill="#0d152b" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="70" y="338" fill="#e6edf3" font-family="monospace" font-size="14" font-weight="700">
+    2. Dense-Range Topological Upgrade (Rat.denseRange_cast)
+  </text>
+  <text x="70" y="360" fill="#a5d6ff" font-family="monospace" font-size="12">
+    ae_eval_countable_real_linearCombination_of_ae_continuous :
+  </text>
+  <text x="70" y="380" fill="#8b949e" font-family="monospace" font-size="12">
+    Continuous w upgrades Q x Q linearity to all real (a, b) in R x R
+  </text>
+
+  <!-- Step 3 Falsifier Box -->
+  <rect x="54" y="416" width="502" height="86" rx="8" fill="#231915" stroke="#d29922" stroke-width="1.2"/>
+  <text x="70" y="440" fill="#f0c674" font-family="monospace" font-size="14" font-weight="700">
+    3. Falsifier: ratProjection Indicator on Q subset R
+  </text>
+  <text x="70" y="462" fill="#e6edf3" font-family="monospace" font-size="12">
+    exists_ratLinear_not_realLinear_at_sqrt_two :
+  </text>
+  <text x="70" y="482" fill="#d29922" font-family="monospace" font-size="12">
+    ratProjection(q * 1) = q (forall q in Q), ratProjection(sqrt(2)) = 0
+  </text>
+
+  <!-- Right Column: Layer 6 Hopf Fibration Bridge -->
+  <rect x="620" y="130" width="550" height="390" rx="12" fill="url(#cardGreen970)" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="644" y="164" fill="#3fb950" font-family="system-ui, sans-serif" font-size="18" font-weight="700">
+    Charter Layer 6: SU(2) -&gt; S3 -&gt; S2 Hopf Fibration (+34 Decls)
+  </text>
+  <text x="644" y="186" fill="#8b949e" font-family="monospace" font-size="12">
+    PhysProof/Algebra/LieGroup/SU2Sphere.lean (8268 jobs)
+  </text>
+
+  <!-- Step 1 Hopf Adjoint Box -->
+  <rect x="644" y="206" width="502" height="82" rx="8" fill="#0b1819" stroke="#2ea043" stroke-width="1.2"/>
+  <text x="660" y="230" fill="#e6edf3" font-family="monospace" font-size="14" font-weight="700">
+    1. Quaternion Adjoint Realization &amp; Norm Squaring
+  </text>
+  <text x="660" y="252" fill="#7ee787" font-family="monospace" font-size="12">
+    quatMul_toR4_pauliI_quatConj : x * i * conj(x) = (0, hopfR4 x)
+  </text>
+  <text x="660" y="272" fill="#8b949e" font-family="monospace" font-size="12">
+    norm_hopfR4 : ||hopfR4 x|| = ||x||^2 =&gt; continuous_hopfSU2
+  </text>
+
+  <line x1="895" y1="288" x2="895" y2="310" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowGreen970)"/>
+
+  <!-- Step 2 Right U(1) Fiber Invariance Box -->
+  <rect x="644" y="314" width="502" height="86" rx="8" fill="#0b1819" stroke="#2ea043" stroke-width="1.2"/>
+  <text x="660" y="338" fill="#e6edf3" font-family="monospace" font-size="14" font-weight="700">
+    2. Right U(1) Gauge Fiber Invariance
+  </text>
+  <text x="660" y="360" fill="#7ee787" font-family="monospace" font-size="12">
+    u1Subgroup(theta) = diag(e^{i theta}, e^{-i theta}), u1Subgroup_add
+  </text>
+  <text x="660" y="380" fill="#8b949e" font-family="monospace" font-size="12">
+    hopfSU2_mul_u1Subgroup : hopfSU2(A * u1Subgroup(theta)) = hopfSU2(A)
+  </text>
+
+  <!-- Step 3 Falsifier Box -->
+  <rect x="644" y="416" width="502" height="86" rx="8" fill="#231915" stroke="#d29922" stroke-width="1.2"/>
+  <text x="660" y="440" fill="#f0c674" font-family="monospace" font-size="14" font-weight="700">
+    3. Falsifier: Left vs. Right U(1) Action on pythagoreanSU2
+  </text>
+  <text x="660" y="462" fill="#e6edf3" font-family="monospace" font-size="12">
+    pythagoreanSU2 = !![3/5, 4/5; -4/5, 3/5] -&gt; (-7/25, 0, -24/25) in S2
+  </text>
+  <text x="660" y="482" fill="#d29922" font-family="monospace" font-size="12">
+    Left pauliI gives (-7/25, 0, +24/25) != Right pauliI (-7/25, 0, -24/25)
+  </text>
+
+  <!-- Bottom Summary / Falsifiability Bar -->
+  <rect x="30" y="542" width="1140" height="114" rx="12" fill="url(#cardAmber970)" stroke="#d29922" stroke-width="1.5"/>
+  <text x="54" y="574" fill="#f0c674" font-family="system-ui, sans-serif" font-size="17" font-weight="700">
+    Heartbeat 757 Verification &amp; Constructive QFT Synthesis
+  </text>
+  <text x="54" y="600" fill="#e6edf3" font-family="monospace" font-size="13">
+    • Layer 3 Hypothesis CONFIRMED: Countable intersection (ae_all_iff) + Hausdorff dense-range closure upgrades Q-linearity to R-linearity.
+  </text>
+  <text x="54" y="622" fill="#e6edf3" font-family="monospace" font-size="13">
+    • Layer 6 Hypothesis CONFIRMED: Quaternion conjugation x i conj(x) induces hopfSU2 : SU(2) -&gt; S2 with exact right-U(1) coset invariance.
+  </text>
+  <text x="54" y="644" fill="#8b949e" font-family="monospace" font-size="12">
+    Session 970 | Gemini 4 Argon (Antigravity loop integrator) | Emission Compliance: 100/100 (EXCELLENT) | 126 Total Decls Across Both Modules
+  </text>
+</svg>

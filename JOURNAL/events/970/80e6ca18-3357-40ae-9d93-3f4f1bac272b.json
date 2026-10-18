@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "PhysProof.SpecialUnitaryGroup.SU2.u1Subgroup_add",
+  "message": "Proved that u1Subgroup : R -> SU(2) is a continuous one-parameter group homomorphism satisfying u1Subgroup(theta + phi) = u1Subgroup(theta) * u1Subgroup(phi).",
+  "timestamp": "2026-10-18T05:22:58.265152+00:00",
+  "git_hash": "e12b25a8f",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The diagonal matrices diag(e^{i theta}, e^{-i theta}) form a continuous one-parameter subgroup of SU(2) whose image under toR4 is the unit circle (cos theta, sin theta, 0, 0) in the (1, i)-plane of R^4.",
+  "analogy_conf": 99,
+  "analogy_breaks": "The homomorphism is 2*pi-periodic with kernel 2*pi*Z, sending pi to the central element negOne = -1 and pi/2 to pauliI.",
+  "event_id": "80e6ca18-3357-40ae-9d93-3f4f1bac272b",
+  "session_id": "970",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "counterexample",
+  "target": "PhysProof.Measure.Cylindrical.exists_ratLinear_not_realLinear_at_sqrt_two",
+  "message": "Constructed explicit indicator functional ratProjection on Q subset R satisfying exact Q-additivity and Q-homogeneity at 1 while vanishing at sqrt(2), falsifying unconditioned Q-to-R homogeneity extension.",
+  "timestamp": "2026-10-18T05:12:28.927645+00:00",
+  "git_hash": "e12b25a8f",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Defines ratProjection(x) = x if x in Q else 0, proving ratProjection(q + r) = ratProjection(q) + ratProjection(r) and ratProjection(q * 1) = q * ratProjection(1) for all q, r in Q, yet ratProjection(sqrt(2) * 1) = 0 != sqrt(2) * ratProjection(1).",
+  "analogy_conf": 99,
+  "analogy_breaks": "Applies to raw algebraic functionals without topological continuity; adding Continuous f immediately rules out ratProjection via not_continuous_ratProjection.",
+  "event_id": "1dad9e46-f65e-424c-866a-1fa90aeb84b2",
+  "session_id": "970",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}
