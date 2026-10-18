@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T09:38:20.737386+00:00",
+  "generated": "2026-10-18T20:53:25.519693+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1674,6 +1674,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold activationBound   exact sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by linarith))"
+    },
+    {
+      "name": "alpha1_eq",
+      "file": "PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean",
+      "line": 159,
+      "unused": [
+        "hK0"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h := alpha1_mul_kin \u03b3 m px py pz hm t   rw [kin_const hm hsol t] at h   field_simp   linarith"
     },
     {
       "name": "anchor_activationWeight_pos",
@@ -5085,10 +5097,10 @@
     }
   ],
   "stats": {
-    "total_findings": 412,
+    "total_findings": 413,
     "findings_with_3plus": 21,
     "high_confidence": 14,
-    "low_confidence": 398,
+    "low_confidence": 399,
     "high_confidence_3plus": 3
   }
 }

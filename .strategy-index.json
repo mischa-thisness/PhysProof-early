@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T03:36:18.451720",
+  "generated": "2026-10-18T14:52:42.087264",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40990,6 +40990,53 @@
         "exact Real.cos_sq_add_sin_sq \u03b8",
         "No goals to be solved"
       ]
+    },
+    {
+      "description": "Factoring coaxial quaternion multiplication through the norm-unconstrained lemma `quatMul_quatAxisAngle_same_axis` (`(cos \u03b8 cos \u03c6 - sin \u03b8 sin \u03c6 \u2016n\u2016\u00b2) \u2022 quatOne + sin(\u03b8 + \u03c6) \u2022 pureImagQuat n`) reduced ",
+      "session": 975,
+      "heading": "What worked",
+      "sorry_refs": [
+        "quatMul_quatAxisAngle_same_axis",
+        "(cos \u03b8 cos \u03c6 - sin \u03b8 sin \u03c6 \u2016n\u2016\u00b2) \u2022 quatOne + sin(\u03b8 + \u03c6) \u2022 pureImagQuat n",
+        "quatMul_quatAxisAngle_of_norm_eq_one",
+        "\u2016n\u2016 = 1"
+      ]
+    },
+    {
+      "description": "Factoring the Gaussian doubling sag gap at $t = 1$ algebraically as $4(1 - u) - (1 - u^4) = (1 - u)^2(3 + 2u + u^2)$ for $u = e^{-1/2} \\in (0, 1)$ closed `one_sub_re_gaussianLine_charFn_two_smul_one_l",
+      "session": 975,
+      "heading": "What worked",
+      "sorry_refs": [
+        "one_sub_re_gaussianLine_charFn_two_smul_one_lt_four_mul",
+        "ring",
+        "positivity"
+      ]
+    },
+    {
+      "description": "Replacing `process.exit(0)` with `process.exitCode = 0` at the end of `scripts/validate-dashboard-js.js` allowed Node v26.11.1 to drain V8's background compilation tasks and dispose the isolate before",
+      "session": 975,
+      "heading": "What worked",
+      "sorry_refs": [
+        "process.exit(0)",
+        "process.exitCode = 0",
+        "scripts/validate-dashboard-js.js",
+        "main()",
+        "NodePlatform"
+      ]
+    },
+    {
+      "description": "In `one_sub_re_gaussianLine_charFn_two_pow_smul_le_half_sq`, rewriting `\u2190 pow_mul` on `((2 : \u211d) ^ n) ^ 2` produced `2 ^ (n * 2)` rather than `2 ^ (2 * n)`, so `mul_comm 2 n` failed to match; switching",
+      "session": 975,
+      "heading": "What worked",
+      "sorry_refs": [
+        "one_sub_re_gaussianLine_charFn_two_pow_smul_le_half_sq",
+        "\u2190 pow_mul",
+        "((2 : \u211d) ^ n) ^ 2",
+        "2 ^ (n * 2)",
+        "2 ^ (2 * n)",
+        "mul_comm 2 n",
+        "mul_comm n 2"
+      ]
     }
   ],
   "successful_strategies": [
@@ -45470,6 +45517,41 @@
       "type": "pattern",
       "context": "PhysProof.SpecialUnitaryGroup.SU2.quatAdjointMatrix_quatRotZ",
       "description": "Feeding Real.cos_two_mul' and Real.sin_two_mul directly into simp [quatAdjointMatrix, quatRotZ, rotMatrixZ, Real.cos_two_mul', Real.sin_two_mul] <;> ring uniformly closes all 9 matrix entries of the 3x3 double-angle Euler-Rodrigues rotation theorems across all three coordinate axes X, Y, Z || Like u"
+    },
+    {
+      "type": "strategy",
+      "context": "session_975",
+      "description": "session 975: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Session 975 strategy: test Heartbeat 762's hypothesis and falsifiers across Charter Layer 3 (PhysProof/Analysis/Measure/",
+      "description": ""
+    },
+    {
+      "type": "strategy",
+      "context": "Session 975 plan: prove Layer 3 dyadic/integer-multiple cosine-sag bounds and Chebyshev-Markov tail inequalities in Cyli",
+      "description": ""
+    },
+    {
+      "type": "discovery",
+      "context": "Pointwise cosine-sag doubling 1 - cos(2^n t) <= 4^n (1 - cos t) and sin((n+1)t) = sin(nt)cos(t) + cos(nt)sin(t) inductio",
+      "description": ""
+    },
+    {
+      "type": "strategy",
+      "context": "CylindricalExtension.lean",
+      "description": "Session 975 plan: prove Layer 3 dyadic/integer-multiple cosine-sag bounds, Chebyshev-Markov tail inequalities, and 2\u03c0 single-frequency blindness falsifier in CylindricalExtension.lean; prove Layer 6 general axis-angle Rodrigues rotation theorems, SO(3) planar rotation group laws, and unnormalized-ax"
+    },
+    {
+      "type": "discovery",
+      "context": "one_sub_cos_nat_mul_le",
+      "description": "Pointwise cosine-sag doubling 1 - cos(2^n t) <= 4^n (1 - cos t) and half-angle sine induction |sin(n x)| <= n |sin x| give 1 - cos(n t) <= n^2 (1 - cos t) for all n : Nat without moment assumptions \u2014 in plain language: repeating a step n times on a circle stretches the chord length at most n-fold, s"
+    },
+    {
+      "type": "pattern",
+      "context": "CylindricalExtension.lean",
+      "description": "Iterating the Bochner\u2013L\u00e9vy real-part sag sub-quadrativity 1 - Re \u03bc.charFn(2f) \u2264 4(1 - Re \u03bc.charFn(f)) and parallelogram inequality 1 - Re \u03bc.charFn(f+g) \u2264 2(1 - Re \u03bc.charFn(f)) + 2(1 - Re \u03bc.charFn(g)) yields universal dyadic-power scaling 1 - Re \u03bc.charFn(2\u207f\u00b7f) \u2264 4\u207f(1 - Re \u03bc.charFn(f)) and integer-mul"
     }
   ],
   "effectiveness": [
@@ -51081,10 +51163,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5576,
+    "journal_insights": 5580,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 59,
+    "activity_events": 66,
     "effectiveness_scored": 365
   },
   "by_module": {

@@ -1,0 +1,16 @@
+{
+  "type": "insight",
+  "target": "SU2Sphere.lean",
+  "message": "Unifying S²-parameterized axis-angle quaternions quatAxisAngle n θ = cos θ • 1 + sin θ • pureImagQuat n with the universal ℝ⁴ Euler–Rodrigues operator shows that the coaxial 1-parameter subgroup law q(n,θ)q(n,φ) = q(n,θ+φ), the unit-sphere rotation matrix I + sin(2θ) K_n + (1 - cos(2θ)) K_n², and the trace invariant 1 + 2 cos(2θ) all emerge from the single quadratic defect ‖n‖² - 1 = 0 <svg viewBox=\"0 0 360 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"360\" height=\"120\" rx=\"8\" fill=\"#0f172a\"/><circle cx=\"70\" cy=\"60\" r=\"36\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\"/><line x1=\"70\" y1=\"60\" x2=\"96\" y2=\"35\" stroke=\"#facc15\" stroke-width=\"2\"/><text x=\"30\" y=\"110\" fill=\"#e2e8f0\" font-size=\"10\">S² axis n (‖n‖=1)</text><path d=\"M 130 60 L 195 60\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"135\" y=\"48\" fill=\"#38bdf8\" font-size=\"10\">quatAxisAngle n θ</text><rect x=\"205\" y=\"24\" width=\"140\" height=\"72\" rx=\"6\" fill=\"#1e293b\" stroke=\"#22c55e\" stroke-width=\"1.5\"/><text x=\"215\" y=\"46\" fill=\"#86efac\" font-size=\"10\">I + sin2θ K + (1-cos2θ)K²</text><text x=\"215\" y=\"66\" fill=\"#fde047\" font-size=\"10\">tr R = 1 + 2 cos(2θ)</text><text x=\"215\" y=\"84\" fill=\"#f87171\" font-size=\"9\">‖n‖≠1: tr = 3cos²θ - ‖n‖²sin²θ</text></svg> || Like a gyroscope gimbal whose axle n can point anywhere on the celestial sphere S²: as long as the axle has unit length, spinning by θ then φ simply adds the angles and leaves the trace locked to 1 + 2 cos(2θ) regardless of direction (plg 89/100) — in plain language: Like a gyroscope gimbal whose axle n can point anywhere on the celestial sphere S²: as long as the axle has unit length, spinning by θ then φ simply adds the angles and leaves the trace locked to 1 + 2 cos(2θ) regardless of direction [confidence: 97]",
+  "timestamp": "2026-10-18T20:32:34.590808+00:00",
+  "git_hash": "d2fc7fad5",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like a gyroscope gimbal whose axle n can point anywhere on the celestial sphere S²: as long as the axle has unit length, spinning by θ then φ simply adds the angles and leaves the trace locked to 1 + 2 cos(2θ) regardless of direction (plg 89/100) — in plain language: Like a gyroscope gimbal whose axle n can point anywhere on the celestial sphere S²: as long as the axle has unit length, spinning by θ then φ simply adds the angles and leaves the trace locked to 1 + 2 cos(2θ) regardless of direction [confidence: 97]",
+  "event_id": "15c96c74-3643-4f43-a4c0-9c5759447679",
+  "session_id": "975",
+  "investigation_id": "s975-minlos-dyadic-axis-angle",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

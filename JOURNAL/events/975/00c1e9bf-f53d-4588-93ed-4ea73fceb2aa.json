@@ -1,0 +1,16 @@
+{
+  "type": "counterexample",
+  "target": "SU2Sphere.lean",
+  "message": "Confirmed HB 762 Layer 6 unnormalized-axis falsifier and half-turn skew-symmetry degeneracy: for n = 2·e₀ (‖n‖ = 2 ≠ 1) at θ = π/2, ‖quatAxisAngle (2·e₀) (π/2)‖ = 2 ≠ 1 and trace(quatAdjointMatrix(quatAxisAngle (2·e₀) (π/2))) = -4 ≠ -1 = 1 + 2 cos π (exists_unnormalized_axis_quatAxisAngle_norm_and_trace_ne); moreover at θ = π/2 (physical 180° rotation), R - Rᵀ = 0 (quatAdjointMatrix_quatAxisAngle_pi_div_two_sub_transpose_eq_zero) || Like trying to tell whether a coin was flipped 180° clockwise or 180° counter-clockwise just by looking at its final face: at a half-turn, the rotation matrix beco",
+  "timestamp": "2026-10-18T20:32:33.855212+00:00",
+  "git_hash": "d2fc7fad5",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like trying to tell whether a coin was flipped 180° clockwise or 180° counter-clockwise just by looking at its final face: at a half-turn, the rotation matrix becomes symmetric (R = Rᵀ), erasing the sign of the rotation axis in the skew-symmetric part while an unnormalized axis stretches space by ‖n‖² (plg 86/100) — in plain language: Like trying to tell whether a coin was flipped 180° clockwise or 180° counter-clockwise just by looking at its final face: at a half-turn, the rotation matrix becomes symmetric (R = Rᵀ), erasing the sign of the rotation axis in the skew-symmetric part while an unnormalized axis stretches space by ‖n‖² [confidence: 97]",
+  "event_id": "00c1e9bf-f53d-4588-93ed-4ea73fceb2aa",
+  "session_id": "975",
+  "investigation_id": "s975-minlos-dyadic-axis-angle",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

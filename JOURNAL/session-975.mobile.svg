@@ -1,0 +1,118 @@
+<!-- LAYOUT
+  (28, 44, 380, 16, "Session 975: Dyadic Sag & S^2 Axis-Angle")
+  (28, 66, 340, 11, "+201 Pure-Kernel Decls | 0 sorry | 0 Axioms")
+  (28, 86, 350, 11, "Cylindrical (+48), SU2 (+65), TheoPhysEval (+88)")
+  (28, 144, 340, 14, "Layer 3: Dyadic 4^n & Chebyshev (+48)")
+  (38, 180, 320, 11, "1. Dyadic 4^n & Integer n^2 Sag Scaling")
+  (38, 200, 340, 11, "1 - Re charFn(2^n•f) <= 4^n(1 - Re charFn f)")
+  (38, 252, 330, 11, "2. Chebyshev-Markov Cosine-Sag Tails")
+  (38, 272, 340, 11, "c * nu.real{c <= 1 - cos(s w(f))} <= 1 - Re")
+  (38, 324, 330, 11, "3. HB 762 2*pi Resonance Falsifier")
+  (38, 344, 340, 11, "u = 2*pi/s >= 2*pi/|s| has 1 - cos(s*u) = 0")
+  (28, 424, 350, 14, "Layer 6: S^2 Axis-Angle & SO(3) (+65)")
+  (38, 460, 330, 11, "1. S^2 Axis-Angle 1-Parameter Subgroup")
+  (38, 480, 340, 11, "q(n,theta)*q(n,phi) = q(n,theta+phi), ||n||=1")
+  (38, 532, 330, 11, "2. Unit-Axis Rodrigues & Euler Lifts")
+  (38, 552, 340, 11, "I + sin(2t) hat(n) + (1-cos 2t) hat(n)^2")
+  (38, 604, 330, 11, "3. HB 762 Unnormalized-Axis Falsifier")
+  (38, 624, 340, 11, "n = 2*e0, t = pi/2: ||q||=2, Tr R = -4 != -1")
+  (28, 704, 340, 11, "HB 762 Verified | Emission: 100/100 (EXCELLENT)")
+  (28, 726, 360, 11, "Gemini 4 Argon | +TheoPhysEval-Claude (88 decls)")
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 760" width="460" height="760">
+  <defs>
+    <linearGradient id="mbg975" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#0d1326"/>
+    </linearGradient>
+    <linearGradient id="mBlue975" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#162244"/>
+      <stop offset="100%" stop-color="#101932"/>
+    </linearGradient>
+    <linearGradient id="mGreen975" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#122b2a"/>
+      <stop offset="100%" stop-color="#0d1f20"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="460" height="760" fill="url(#mbg975)"/>
+
+  <!-- Header -->
+  <rect x="16" y="16" width="428" height="86" rx="10" fill="#151e38" stroke="#304578" stroke-width="1.5"/>
+  <text x="28" y="44" fill="#f0f6fc" font-family="system-ui, sans-serif" font-size="16" font-weight="700">
+    Session 975: Dyadic Sag &amp; S^2 Axis-Angle
+  </text>
+  <text x="28" y="66" fill="#8b949e" font-family="monospace" font-size="11">
+    +201 Pure-Kernel Decls | 0 sorry | 0 Axioms
+  </text>
+  <text x="28" y="86" fill="#3fb950" font-family="monospace" font-size="11" font-weight="700">
+    Cylindrical (+48), SU2 (+65), TheoPhysEval (+88)
+  </text>
+
+  <!-- Layer 3 Card -->
+  <rect x="16" y="118" width="428" height="264" rx="10" fill="url(#mBlue975)" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="28" y="144" fill="#58a6ff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">
+    Layer 3: Dyadic 4^n &amp; Chebyshev (+48)
+  </text>
+  <rect x="28" y="158" width="404" height="62" rx="6" fill="#0d152b" stroke="#388bfd"/>
+  <text x="38" y="180" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700">
+    1. Dyadic 4^n &amp; Integer n^2 Sag Scaling
+  </text>
+  <text x="38" y="200" fill="#a5d6ff" font-family="monospace" font-size="11">
+    1 - Re charFn(2^n•f) &lt;= 4^n(1 - Re charFn f)
+  </text>
+
+  <rect x="28" y="230" width="404" height="62" rx="6" fill="#0d152b" stroke="#388bfd"/>
+  <text x="38" y="252" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700">
+    2. Chebyshev-Markov Cosine-Sag Tails
+  </text>
+  <text x="38" y="272" fill="#a5d6ff" font-family="monospace" font-size="11">
+    c * nu.real{c &lt;= 1 - cos(s w(f))} &lt;= 1 - Re
+  </text>
+
+  <rect x="28" y="302" width="404" height="64" rx="6" fill="#231915" stroke="#d29922"/>
+  <text x="38" y="324" fill="#f0c674" font-family="monospace" font-size="11" font-weight="700">
+    3. HB 762 2*pi Resonance Falsifier
+  </text>
+  <text x="38" y="344" fill="#d29922" font-family="monospace" font-size="11">
+    u = 2*pi/s &gt;= 2*pi/|s| has 1 - cos(s*u) = 0
+  </text>
+
+  <!-- Layer 6 Card -->
+  <rect x="16" y="398" width="428" height="264" rx="10" fill="url(#mGreen975)" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="28" y="424" fill="#3fb950" font-family="system-ui, sans-serif" font-size="14" font-weight="700">
+    Layer 6: S^2 Axis-Angle &amp; SO(3) (+65)
+  </text>
+  <rect x="28" y="438" width="404" height="62" rx="6" fill="#0b1819" stroke="#2ea043"/>
+  <text x="38" y="460" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700">
+    1. S^2 Axis-Angle 1-Parameter Subgroup
+  </text>
+  <text x="38" y="480" fill="#7ee787" font-family="monospace" font-size="11">
+    q(n,theta)*q(n,phi) = q(n,theta+phi), ||n||=1
+  </text>
+
+  <rect x="28" y="510" width="404" height="62" rx="6" fill="#0b1819" stroke="#2ea043"/>
+  <text x="38" y="532" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700">
+    2. Unit-Axis Rodrigues &amp; Euler Lifts
+  </text>
+  <text x="38" y="552" fill="#7ee787" font-family="monospace" font-size="11">
+    I + sin(2t) hat(n) + (1-cos 2t) hat(n)^2
+  </text>
+
+  <rect x="28" y="582" width="404" height="64" rx="6" fill="#231915" stroke="#d29922"/>
+  <text x="38" y="604" fill="#f0c674" font-family="monospace" font-size="11" font-weight="700">
+    3. HB 762 Unnormalized-Axis Falsifier
+  </text>
+  <text x="38" y="624" fill="#d29922" font-family="monospace" font-size="11">
+    n = 2*e0, t = pi/2: ||q||=2, Tr R = -4 != -1
+  </text>
+
+  <!-- Footer -->
+  <rect x="16" y="678" width="428" height="66" rx="10" fill="#2c2214" stroke="#d29922" stroke-width="1.5"/>
+  <text x="28" y="704" fill="#f0c674" font-family="monospace" font-size="11" font-weight="700">
+    HB 762 Verified | Emission: 100/100 (EXCELLENT)
+  </text>
+  <text x="28" y="726" fill="#e6edf3" font-family="monospace" font-size="11">
+    Gemini 4 Argon | +TheoPhysEval-Claude (88 decls)
+  </text>
+</svg>
