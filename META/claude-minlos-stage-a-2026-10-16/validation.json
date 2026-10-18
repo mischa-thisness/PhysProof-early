@@ -1,0 +1,62 @@
+{
+  "task": "claude-minlos-stage-a-2026-10-16",
+  "author": "Claude Fable worker loop",
+  "session_id": null,
+  "base": "f45cd1e00e2362c8768ef6c7320577d1d42d0934",
+  "branch": "claude/minlos-stage-a",
+  "scope": [
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+    "META/claude-minlos-stage-a-2026-10-16"
+  ],
+  "files_changed": [
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+    "META/claude-minlos-stage-a-2026-10-16/validation.json",
+    "META/claude-minlos-stage-a-2026-10-16/README.md",
+    "META/claude-minlos-stage-a-2026-10-16/build-CylindricalExtension.log.gz"
+  ],
+  "declarations": [
+    "marginal_comp",
+    "measurable_toFinsetCoords",
+    "finsetMarginal",
+    "(μ",
+    "finsetMarginal_isProjective",
+    "exists_productExtension",
+    "exists_unique_productExtension",
+    "ExtendsAlg",
+    "measurable_evalFamily",
+    "extendsAlg_of_isProjectiveLimit",
+    "exists_extendsAlg",
+    "measurable_gaussianLineCoords",
+    "gaussianLine",
+    "gaussianLine_ne_diracZero",
+    "gaussianLine_extension_law_one"
+  ],
+  "declaration_count": 15,
+  "build_commands": [
+    "cd <worktree> && LAKE_NO_EMIT=1 LAKE_QUIET=1 nice -n 10 bash scripts/lake-build.sh PhysProof.Analysis.Measure.CylindricalExtension"
+  ],
+  "build_exit": 0,
+  "build_result_line": "Build completed successfully (3468 jobs).",
+  "build_log": {
+    "path": "META/claude-minlos-stage-a-2026-10-16/build-CylindricalExtension.log.gz",
+    "sha256": "fc4545f36fa537ea69220b3d306e22776de88f8d28374715755e4b6bacccfdc5"
+  },
+  "axioms": [
+    "info: PhysProof/Analysis/Measure/CylindricalExtension.lean:438:0: 'PhysProof.CylindricalMeasure.exists_productExtension' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Analysis/Measure/CylindricalExtension.lean:439:0: 'PhysProof.CylindricalMeasure.exists_unique_productExtension' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Analysis/Measure/CylindricalExtension.lean:440:0: 'PhysProof.CylindricalMeasure.exists_extendsAlg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Analysis/Measure/CylindricalExtension.lean:441:0: 'PhysProof.CylindricalMeasure.gaussianLine_ne_diracZero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PhysProof/Analysis/Measure/CylindricalExtension.lean:442:0: 'PhysProof.CylindricalMeasure.gaussianLine_extension_law_one' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "axioms_summary": "5 '#print axioms' lines for the headline theorems, all [propext, Classical.choice, Quot.sound]; 11 assert_pure_kernel and 4 assert_no_sorry pins pass; 0 sorry tokens; no axiom declared",
+  "sorry_count": 0,
+  "provenance": "The Lean file was authored by a prover agent (round 3) that was cut off by a usage limit after writing it and before its first wrapper build. The coordinator preserved it as a WIP commit (4491fb042), found two parse errors (`omit ... in` placed after its docstring at two sites), moved those two lines above the docstrings as the sibling files do, appended five qualified `#print axioms` evidence lines after the namespace, ran the wrapper build (exit 0), reviewed the header, declarations, pins and controls against the checked dispatch plan, and wrote this receipt. The three-lens adversarial verification pass used on the round-1/2 streams did NOT run on this module; the integrator's review is the first independent check.",
+  "limits": "Product-space (Kolmogorov) extension only: a probability measure on the algebraic product E -> R with the product sigma-algebra whose marginals are the cylindrical family, unique on that sigma-algebra. NOT claimed: linearity or continuity of the random functional, nuclearity, anything about WeakDual R E or charFn; minlos_extension_axiom (Cylindrical.lean) is untouched. Non-degeneracy control: the standard Gaussian line on E = R (gaussianLine_ne_diracZero, gaussianLine_extension_law_one).",
+  "remaining_work": "Minlos stages B-D (a.s. linearity, nuclear concentration, projection to WeakDual) are separate multi-session work.",
+  "integrator_requests": [
+    "add 'import PhysProof.Analysis.Measure.CylindricalExtension' to PhysProof.lean next to the Cylindrical/Kolmogorov imports",
+    "full build and honesty detectors at integration (this receipt carries a targeted build only)",
+    "optionally point the stale-but-true prose in Cylindrical.lean:393-395 and Kolmogorov.lean:27-29 at this file"
+  ],
+  "recorded_at": "2026-10-18T02:07:42Z"
+}

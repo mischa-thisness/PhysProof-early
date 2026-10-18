@@ -198,9 +198,9 @@ theorem marginal_comp (μ : CylindricalMeasure E) {n m : ℕ} (f : Fin n → E)
 
 /-! ### The `Finset E`-indexed family -/
 
+omit [AddCommGroup E] [Module ℝ E] in
 /-- The coordinate change `(Fin S.card → ℝ) → (S → ℝ)` along `S.equivFin` is
 measurable for the product σ-algebras. -/
-omit [AddCommGroup E] [Module ℝ E] in
 theorem measurable_toFinsetCoords (S : Finset E) :
     Measurable (fun v : Fin S.card → ℝ => fun x : S => v (S.equivFin x)) :=
   measurable_pi_lambda _ fun _ => measurable_pi_apply _
@@ -273,9 +273,9 @@ NOTHING about `ω` being linear or continuous. -/
 def ExtendsAlg (ν : Measure (E → ℝ)) (μ : CylindricalMeasure E) : Prop :=
   ∀ (n : ℕ) (f : Fin n → E), ν.map (fun ω i => ω (f i)) = μ.marginal n f
 
+omit [AddCommGroup E] [Module ℝ E] in
 /-- The finite evaluation map `ω ↦ (ω (f i))ᵢ` on the algebraic product is
 measurable for the product σ-algebras. -/
-omit [AddCommGroup E] [Module ℝ E] in
 theorem measurable_evalFamily {n : ℕ} (f : Fin n → E) :
     Measurable (fun ω : E → ℝ => fun i => ω (f i)) :=
   measurable_pi_lambda _ fun _ => measurable_pi_apply _
@@ -432,3 +432,11 @@ assert_pure_kernel gaussianLine_ne_diracZero
 assert_pure_kernel gaussianLine_extension_law_one
 
 end PhysProof.CylindricalMeasure
+
+/-! Explicit axiom-closure evidence for the receipt (the `assert_pure_kernel`
+pins above are the gate; these lines only print the closure into the build log). -/
+#print axioms PhysProof.CylindricalMeasure.exists_productExtension
+#print axioms PhysProof.CylindricalMeasure.exists_unique_productExtension
+#print axioms PhysProof.CylindricalMeasure.exists_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.gaussianLine_ne_diracZero
+#print axioms PhysProof.CylindricalMeasure.gaussianLine_extension_law_one
