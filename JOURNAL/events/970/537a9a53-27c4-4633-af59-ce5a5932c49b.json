@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "PhysProof.SpecialUnitaryGroup.SU2.exists_hopfSU2_left_u1Subgroup_ne",
+  "message": "Proved the rational Pythagorean witness pythagoreanSU2 = !![3/5, 4/5; -4/5, 3/5] in SU(2) separating left from right U(1) action on the Hopf base S^2.",
+  "timestamp": "2026-10-18T05:21:36.280461+00:00",
+  "git_hash": "e12b25a8f",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "On the rational unit quaternion (3/5, 0, 4/5, 0) in S^3, right multiplication by pauliI = u1Subgroup(pi/2) preserves the Hopf image (-7/25, 0, -24/25) in S^2, whereas left multiplication by pauliI rotates S^2 by pi around the first axis to (-7/25, 0, 24/25).",
+  "analogy_conf": 99,
+  "analogy_breaks": "Left and right U(1) actions coincide only on the equator/pole locus where the second and third Hopf coordinates vanish (y_1 = y_2 = 0, i.e. the poles (+/-1, 0, 0) of S^2).",
+  "event_id": "537a9a53-27c4-4633-af59-ce5a5932c49b",
+  "session_id": "970",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

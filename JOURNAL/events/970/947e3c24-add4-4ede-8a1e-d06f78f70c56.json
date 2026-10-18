@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "PhysProof.SpecialUnitaryGroup.SU2.quatMul_toR4_pauliI_quatConj",
+  "message": "Proved the quaternion adjoint identity x * i * conj(x) = (0, hopfR4 x 0, hopfR4 x 1, hopfR4 x 2) on R^4.",
+  "timestamp": "2026-10-18T05:22:57.427286+00:00",
+  "git_hash": "e12b25a8f",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Conjugating the imaginary unit i = (0, 1, 0, 0) by any quaternion x in R^4 produces a purely imaginary quaternion whose three spatial components are the quadratic Hopf coordinates.",
+  "analogy_conf": 99,
+  "analogy_breaks": "Holds for conjugation of purely imaginary quaternions; a non-zero scalar component in the conjugated element would appear unchanged in coordinate 0.",
+  "event_id": "947e3c24-add4-4ede-8a1e-d06f78f70c56",
+  "session_id": "970",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

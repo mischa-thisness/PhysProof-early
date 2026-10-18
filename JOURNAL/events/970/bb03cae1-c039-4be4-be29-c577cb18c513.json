@@ -1,0 +1,17 @@
+{
+  "type": "surprise",
+  "target": "PhysProof.SpecialUnitaryGroup.SU2.hopfSU2_pythagoreanSU2",
+  "message": "The rational Pythagorean point (3/5, 0, 4/5, 0) in S^3 maps under hopfSU2 to (-7/25, 0, -24/25) in S^2, giving a radical-free rational witness for left-vs-right U(1) action.",
+  "timestamp": "2026-10-18T05:22:59.082369+00:00",
+  "git_hash": "e12b25a8f",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Because (3/5)^2 + (4/5)^2 = 1 and (-7/25)^2 + (-24/25)^2 = (49 + 576)/625 = 1, the Hopf map sends the (3,4,5) Pythagorean triple on S^3 to the (7,24,25) Pythagorean triple on S^2, allowing norm_num to verify left-vs-right U(1) fiber separation without square roots.",
+  "analogy_conf": 99,
+  "analogy_breaks": "Requires a non-axial point where both (1, i) and (j, k) quaternion planes are populated so the third Hopf coordinate 2(x_1 x_3 - x_0 x_2) = -24/25 is non-zero.",
+  "event_id": "bb03cae1-c039-4be4-be29-c577cb18c513",
+  "session_id": "970",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}
