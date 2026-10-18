@@ -39,6 +39,10 @@ bijection from the compact space `SU(2)` onto the Hausdorff unit sphere
   `v ↦ Im(x · pureImagQuat(v) · x̄)` on `ℝ³` (as a map, as a linear map `ℝ³ →ₗ[ℝ] ℝ³`,
   and as an explicit `3 × 3` Euler–Rodrigues rotation matrix), and its restrictions to
   `S³` and `SU(2)` acting on `S²` and `SO(3)`.
+* `s2Basis0`, `s2Basis1`, `s2Basis2`, `s2Neg`, `s3AxisAngle`, `su2AxisAngle` — the
+  bundled `S²` coordinate axes and antipodal involution `u ↦ -u`, and the bundled
+  axis-angle one-parameter subgroup maps `S² → ℝ → S³` (`u ↦ θ ↦ cos θ · 1 + sin θ · u`)
+  and `S² → ℝ → SU(2)` (`mulEquivSphere.symm (s3AxisAngle u θ)`).
 
 ## Main results
 
@@ -84,6 +88,25 @@ bijection from the compact space `SU(2)` onto the Hausdorff unit sphere
   `2 • quatOne` where `det = 64`); and the double-cover kernel is characterized
   exact-iff: `su2AdjointMatrix A = 1 ↔ A = 1 ∨ A = negOne` and
   `(∀ p : S2, su2AdjointS2 A p = p) ↔ A = 1 ∨ A = negOne`.
+* `s3AxisAngle_add`, `su2AxisAngle_add`, `su2AxisAngle_s2Basis0`,
+  `quatMul_quatAxisAngle_quatConj`, `s3AxisAngle_conj`, `su2AxisAngle_conj`,
+  `u1Subgroup_conj_eq_su2AxisAngle_hopfSU2`, `su2AdjointS2_su2AxisAngle_self`,
+  `su2AdjointMatrix_su2AxisAngle_half_eq_euler_rodrigues`,
+  `arccos_trace_su2AdjointMatrix_su2AxisAngle_half`,
+  `quatAdjointR3_s3AxisAngle_half_of_inner_eq_zero`,
+  `inner_self_quatAdjointR3_s3AxisAngle_half_of_inner_eq_zero`,
+  `inner_cross3_quatAdjointR3_s3AxisAngle_half_of_inner_eq_zero`,
+  `su2AxisAngle_s2Basis0_mul_s2Basis1_pi_div_two_ne`,
+  `quatMul_two_quatOne_quatAxisAngle_quatConj_ne` — bundled `S²` axis-angle
+  one-parameter subgroup homomorphisms (`su2AxisAngle u (α + β) = su2AxisAngle u α *
+  su2AxisAngle u β`, specializing at `s2Basis0` to `u1Subgroup`); conjugation equivariance
+  `q (cos θ · 1 + sin θ · n) q̄ = ‖q‖² cos θ · 1 + sin θ · Ad(q) n` (giving
+  `A * su2AxisAngle u θ * A⁻¹ = su2AxisAngle (su2AdjointS2 A u) θ`, failing for
+  unnormalized `q = 2 • 1` at `θ = 0`, and classifying every conjugate `A * u1Subgroup θ * A⁻¹`
+  as rotation around the Hopf base point `hopfSU2 A`); axis fixation, full-angle
+  (`θ / 2`) Euler–Rodrigues rotation formulas, `arccos((tr R - 1) / 2) = θ` angle recovery
+  on `[0, π]`, and orthogonal-plane (`⟪u, v⟫ = 0`) cosine/sine projection laws; and
+  non-commutativity of orthogonal axis-angle subgroups (`s2Basis0` vs `s2Basis1` at `π / 2`).
 * `homeomorphSphere : SpecialUnitaryGroup 2 ≃ₜ S3`.
 * `simplyConnected : SimplyConnectedSpace (SpecialUnitaryGroup 2)`, pure-kernel.
 
@@ -95,9 +118,10 @@ homeomorphism as the missing first step of the textbook argument. This module
 constructs that step in-house, upgrades it to a topological-group isomorphism with the
 unit quaternions `S³ ⊆ ℝ⁴`, proves `IsTopologicalGroup (SpecialUnitaryGroup n)` for all
 `n`, constructs the continuous Hopf fibration `SU(2) → S³ → S²` with right `U(1)` fiber
-invariance, full `SU(2)` adjoint equivariance, and the explicit `3 × 3` Euler–Rodrigues
-`SO(3)` rotation matrix representation with exact `ℤ₂` kernel `{1, -1}`, and derives the
-`n = 2` case of the admitted statement from the sphere theorem of
+invariance, full `SU(2)` adjoint equivariance, the explicit `3 × 3` Euler–Rodrigues
+`SO(3)` rotation matrix representation with exact `ℤ₂` kernel `{1, -1}`, and the bundled
+`S²` axis-angle one-parameter subgroup and conjugation-equivariance calculus, and derives
+the `n = 2` case of the admitted statement from the sphere theorem of
 `PhysProof.Topology.SphereCover`, so the base case of the induction no longer needs the axiom.
 
 ## Where it breaks
@@ -113,10 +137,12 @@ What is NOT claimed:
   `n ≥ 3` are not constructed.
 * While `homeomorphSphere` and `mulEquivSphere` establish that `SU(2)` and `S³` are
   isomorphic as topological groups, `hopfSU2` is invariant under right multiplication
-  by `u1Subgroup`, `hopfSU2` is equivariant under `su2AdjointS2`, and `su2AdjointMatrix`
-  is an orthogonal `det = 1` matrix homomorphism with kernel `{1, negOne}`, surjectivity
-  of `su2AdjointMatrix` onto all `3 × 3` special orthogonal matrices and smooth-manifold
-  chart atlases or local-trivialization bundle structures are not constructed here.
+  by `u1Subgroup`, `hopfSU2` is equivariant under `su2AdjointS2`, `su2AdjointMatrix`
+  is an orthogonal `det = 1` matrix homomorphism with kernel `{1, negOne}`, and
+  `su2AxisAngle` provides conjugation-equivariant one-parameter subgroups for every axis
+  `u : S²`, surjectivity of `su2AdjointMatrix` onto arbitrary `3 × 3` special orthogonal
+  matrices (beyond axis-angle and Euler `ZYX` products) and smooth-manifold chart atlases
+  or local-trivialization bundle structures are not constructed here.
 * No Lean declaration outside `MatrixLieGroup.lean` consumes `simply_connected`. Splitting
   that theorem into a proved `n = 2` branch and an admitted `n ≥ 3` branch is a separate
   edit of `MatrixLieGroup.lean`, the axiom ledgers (`Axioms/MathLibDebt.lean`,
@@ -127,7 +153,14 @@ Provenance: PhysProof original (2026-10-16; topological-group and quaternion-alg
 bridge added 2026-10-18, s969; Hopf fibration and `U(1)` fiber invariance added
 2026-10-18, s970; quaternion adjoint `SO(3)` action and Hopf equivariance added
 2026-10-18, s971; explicit `3 × 3` Euler–Rodrigues rotation matrix, `SO(3)`
-orthogonality/determinant, and exact `ℤ₂` kernel added 2026-10-18, s972). Inputs: the
+orthogonality/determinant, and exact `ℤ₂` kernel added 2026-10-18, s972; `ℝ³` cross
+product, `𝔰𝔲(2) ≅ (ℝ³, ×)` Lie bracket, `hatMatrix`, vector/matrix Rodrigues formulas,
+and coordinate-axis rotations added 2026-10-18, s973; general unit-axis `quatAxisAngle`
+exponential and `SO(3)` Euler–Rodrigues lifting added 2026-10-18, s975; unit-quaternion
+polar axis-angle decomposition `quatPolarAngle` / `quatUnitAxis` and pure-imaginary half-turn
+reflections added 2026-10-18, s976; bundled `S²` axis-angle homomorphisms `s3AxisAngle` /
+`su2AxisAngle`, conjugation equivariance, Hopf conjugate subgroups, full-angle trace/angle
+recovery, and orthogonal-plane rotation calculus added 2026-10-18, s977). Inputs: the
 in-house `SpecialUnitaryGroup` type with its `TopologicalSpace`/`CompactSpace` instances,
 the in-house `SphereCover.sphere_three_simplyConnected`, and Mathlib's
 `Continuous.homeoOfEquivCompactToT2`, `Homeomorph.toHomotopyEquiv` and
@@ -3626,6 +3659,676 @@ theorem exists_unit_quat_norm_quatNormalizedImagAxis_ne_one :
       ‖x‖ = 1 ∧ ‖quatNormalizedImagAxis x‖ ≠ 1 :=
   ⟨quatOne, norm_quatOne, norm_quatNormalizedImagAxis_quatOne_ne_one⟩
 
+/-! ### Bundled `S²` axis-angle homomorphisms `s3AxisAngle` and `su2AxisAngle`,
+conjugation equivariance, Hopf conjugate-subgroup classification, orthogonal-plane
+Euler–Rodrigues geometry, and non-commutativity / unnormalized-conjugation falsifiers -/
+
+/-- First standard unit basis point `(1, 0, 0) ∈ S²`. -/
+def s2Basis0 : S2 :=
+  ⟨e3Basis0, mem_sphere_zero_iff_norm.mpr norm_e3Basis0⟩
+
+/-- Second standard unit basis point `(0, 1, 0) ∈ S²`. -/
+def s2Basis1 : S2 :=
+  ⟨e3Basis1, mem_sphere_zero_iff_norm.mpr norm_e3Basis1⟩
+
+/-- Third standard unit basis point `(0, 0, 1) ∈ S²`. -/
+def s2Basis2 : S2 :=
+  ⟨e3Basis2, mem_sphere_zero_iff_norm.mpr norm_e3Basis2⟩
+
+@[simp]
+theorem s2Basis0_val : s2Basis0.val = e3Basis0 := rfl
+
+@[simp]
+theorem s2Basis1_val : s2Basis1.val = e3Basis1 := rfl
+
+@[simp]
+theorem s2Basis2_val : s2Basis2.val = e3Basis2 := rfl
+
+/-- The Hopf north pole `hopfSU2 1` is `s2Basis0 = (1, 0, 0) ∈ S²`. -/
+theorem hopfSU2_one_eq_s2Basis0 : hopfSU2 1 = s2Basis0 := by
+  apply Subtype.ext
+  rw [hopfSU2_one]
+  rfl
+
+/-- Antipodal map `u ↦ -u` on the unit two-sphere `S²`. -/
+def s2Neg (u : S2) : S2 :=
+  ⟨-u.val, by
+    rw [mem_sphere_zero_iff_norm, norm_neg, mem_sphere_zero_iff_norm.mp u.2]⟩
+
+@[simp]
+theorem s2Neg_val (u : S2) : (s2Neg u).val = -u.val := rfl
+
+/-- Antipodal negation on `S²` is an involution. -/
+@[simp]
+theorem s2Neg_s2Neg (u : S2) : s2Neg (s2Neg u) = u :=
+  Subtype.ext (neg_neg u.val)
+
+/-- `s3AdjointS2` commutes with the antipodal map `s2Neg` on `S²`. -/
+theorem s3AdjointS2_s2Neg (q : S3) (u : S2) :
+    s3AdjointS2 q (s2Neg u) = s2Neg (s3AdjointS2 q u) :=
+  Subtype.ext (quatAdjointR3_neg_right q.val u.val)
+
+/-- `su2AdjointS2` commutes with the antipodal map `s2Neg` on `S²`. -/
+theorem su2AdjointS2_s2Neg (A : SpecialUnitaryGroup 2) (u : S2) :
+    su2AdjointS2 A (s2Neg u) = s2Neg (su2AdjointS2 A u) :=
+  Subtype.ext (quatAdjointR3_neg_right (toR4 A) u.val)
+
+/-- **Bundled unit-quaternion axis-angle map** `S² → ℝ → S³`: sends a unit axis `u ∈ S²`
+and spinor half-angle `θ ∈ ℝ` to the unit quaternion `quatAxisAngle u.val θ ∈ S³`. -/
+def s3AxisAngle (u : S2) (θ : ℝ) : S3 :=
+  ⟨quatAxisAngle u.val θ,
+    mem_sphere_zero_iff_norm.mpr
+      (norm_quatAxisAngle_of_norm_eq_one u.val (mem_sphere_zero_iff_norm.mp u.2) θ)⟩
+
+@[simp]
+theorem s3AxisAngle_val (u : S2) (θ : ℝ) :
+    (s3AxisAngle u θ).val = quatAxisAngle u.val θ := rfl
+
+/-- **Bundled `SU(2)` axis-angle subgroup element** `su2AxisAngle u θ ∈ SpecialUnitaryGroup 2`
+associated to a unit axis `u ∈ S²` and spinor half-angle `θ ∈ ℝ` (physical `SO(3)` rotation
+angle `2θ`), defined via the topological-group isomorphism `mulEquivSphere : SU(2) ≃* S³`. -/
+def su2AxisAngle (u : S2) (θ : ℝ) : SpecialUnitaryGroup 2 :=
+  mulEquivSphere.symm (s3AxisAngle u θ)
+
+/-- `mulEquivSphere` sends `su2AxisAngle u θ` to `s3AxisAngle u θ`. -/
+@[simp]
+theorem mulEquivSphere_su2AxisAngle (u : S2) (θ : ℝ) :
+    mulEquivSphere (su2AxisAngle u θ) = s3AxisAngle u θ :=
+  mulEquivSphere.apply_symm_apply (s3AxisAngle u θ)
+
+/-- `toSphere` sends `su2AxisAngle u θ` to `s3AxisAngle u θ`. -/
+@[simp]
+theorem toSphere_su2AxisAngle (u : S2) (θ : ℝ) :
+    toSphere (su2AxisAngle u θ) = s3AxisAngle u θ :=
+  mulEquivSphere.apply_symm_apply (s3AxisAngle u θ)
+
+/-- `toR4` sends `su2AxisAngle u θ` to `quatAxisAngle u.val θ`. -/
+@[simp]
+theorem toR4_su2AxisAngle (u : S2) (θ : ℝ) :
+    toR4 (su2AxisAngle u θ) = quatAxisAngle u.val θ :=
+  congrArg Subtype.val (toSphere_su2AxisAngle u θ)
+
+/-- **Coaxial quaternion multiplication for `s3AxisAngle`:**
+`quatMul (s3AxisAngle u θ₁).val (s3AxisAngle u θ₂).val = (s3AxisAngle u (θ₁ + θ₂)).val`. -/
+theorem quatMul_s3AxisAngle (u : S2) (θ₁ θ₂ : ℝ) :
+    quatMul (s3AxisAngle u θ₁).val (s3AxisAngle u θ₂).val =
+      (s3AxisAngle u (θ₁ + θ₂)).val :=
+  quatMul_quatAxisAngle_of_norm_eq_one u.val (mem_sphere_zero_iff_norm.mp u.2) θ₁ θ₂
+
+/-- **One-parameter subgroup law for `s3AxisAngle` in `S³`:**
+`s3AxisAngle u (θ₁ + θ₂) = s3AxisAngle u θ₁ * s3AxisAngle u θ₂`. -/
+theorem s3AxisAngle_add (u : S2) (θ₁ θ₂ : ℝ) :
+    s3AxisAngle u (θ₁ + θ₂) = s3AxisAngle u θ₁ * s3AxisAngle u θ₂ :=
+  Subtype.ext (quatMul_s3AxisAngle u θ₁ θ₂).symm
+
+/-- At `θ = 0`, `s3AxisAngle u 0 = 1` in `S³`. -/
+@[simp]
+theorem s3AxisAngle_zero (u : S2) : s3AxisAngle u 0 = 1 :=
+  Subtype.ext (quatAxisAngle_zero_angle u.val)
+
+/-- Negating the spinor angle inverts `s3AxisAngle u θ` in `S³`:
+`s3AxisAngle u (-θ) = (s3AxisAngle u θ)⁻¹`. -/
+theorem s3AxisAngle_neg (u : S2) (θ : ℝ) :
+    s3AxisAngle u (-θ) = (s3AxisAngle u θ)⁻¹ :=
+  Subtype.ext (quatAxisAngle_neg_angle u.val θ)
+
+/-- Group inverse of `s3AxisAngle u θ` in `S³`:
+`(s3AxisAngle u θ)⁻¹ = s3AxisAngle u (-θ)`. -/
+theorem s3AxisAngle_inv (u : S2) (θ : ℝ) :
+    (s3AxisAngle u θ)⁻¹ = s3AxisAngle u (-θ) :=
+  (s3AxisAngle_neg u θ).symm
+
+/-- Antipodal axis reversal on `S²` negates the spinor angle in `S³`:
+`s3AxisAngle (s2Neg u) θ = s3AxisAngle u (-θ)`. -/
+theorem s3AxisAngle_s2Neg (u : S2) (θ : ℝ) :
+    s3AxisAngle (s2Neg u) θ = s3AxisAngle u (-θ) :=
+  Subtype.ext (quatAxisAngle_neg_axis u.val θ)
+
+/-- Simultaneous reversal of axis and angle leaves `s3AxisAngle` invariant:
+`s3AxisAngle (s2Neg u) (-θ) = s3AxisAngle u θ`. -/
+theorem s3AxisAngle_s2Neg_neg (u : S2) (θ : ℝ) :
+    s3AxisAngle (s2Neg u) (-θ) = s3AxisAngle u θ :=
+  Subtype.ext (quatAxisAngle_neg_axis_neg_angle u.val θ)
+
+/-- Rotations about the same axis `u ∈ S²` commute in `S³`. -/
+theorem s3AxisAngle_comm (u : S2) (θ₁ θ₂ : ℝ) :
+    s3AxisAngle u θ₁ * s3AxisAngle u θ₂ = s3AxisAngle u θ₂ * s3AxisAngle u θ₁ := by
+  rw [← s3AxisAngle_add, ← s3AxisAngle_add, add_comm]
+
+/-- **One-parameter subgroup law for `su2AxisAngle` in `SU(2)`:**
+`su2AxisAngle u (θ₁ + θ₂) = su2AxisAngle u θ₁ * su2AxisAngle u θ₂`. -/
+theorem su2AxisAngle_add (u : S2) (θ₁ θ₂ : ℝ) :
+    su2AxisAngle u (θ₁ + θ₂) = su2AxisAngle u θ₁ * su2AxisAngle u θ₂ := by
+  unfold su2AxisAngle
+  rw [s3AxisAngle_add, map_mul]
+
+/-- At `θ = 0`, `su2AxisAngle u 0 = 1` in `SU(2)`. -/
+@[simp]
+theorem su2AxisAngle_zero (u : S2) : su2AxisAngle u 0 = 1 := by
+  unfold su2AxisAngle
+  rw [s3AxisAngle_zero, map_one]
+
+/-- At spinor half-angle `θ = π`, `su2AxisAngle u π = negOne` for every axis `u ∈ S²`. -/
+theorem su2AxisAngle_pi (u : S2) : su2AxisAngle u Real.pi = negOne := by
+  apply toR4_injective
+  rw [toR4_su2AxisAngle, quatAxisAngle_pi]
+  ext i
+  fin_cases i <;> simp [toR4_negOne, quatOne]
+
+/-- Negating the spinor angle inverts `su2AxisAngle u θ` in `SU(2)`:
+`su2AxisAngle u (-θ) = (su2AxisAngle u θ)⁻¹`. -/
+theorem su2AxisAngle_neg (u : S2) (θ : ℝ) :
+    su2AxisAngle u (-θ) = (su2AxisAngle u θ)⁻¹ := by
+  unfold su2AxisAngle
+  rw [s3AxisAngle_neg, map_inv]
+
+/-- Group inverse of `su2AxisAngle u θ` in `SU(2)`:
+`(su2AxisAngle u θ)⁻¹ = su2AxisAngle u (-θ)`. -/
+theorem su2AxisAngle_inv (u : S2) (θ : ℝ) :
+    (su2AxisAngle u θ)⁻¹ = su2AxisAngle u (-θ) :=
+  (su2AxisAngle_neg u θ).symm
+
+/-- Antipodal axis reversal on `S²` negates the spinor angle in `SU(2)`:
+`su2AxisAngle (s2Neg u) θ = su2AxisAngle u (-θ)`. -/
+theorem su2AxisAngle_s2Neg (u : S2) (θ : ℝ) :
+    su2AxisAngle (s2Neg u) θ = su2AxisAngle u (-θ) := by
+  unfold su2AxisAngle
+  rw [s3AxisAngle_s2Neg]
+
+/-- Simultaneous reversal of axis and angle leaves `su2AxisAngle` invariant:
+`su2AxisAngle (s2Neg u) (-θ) = su2AxisAngle u θ`. -/
+theorem su2AxisAngle_s2Neg_neg (u : S2) (θ : ℝ) :
+    su2AxisAngle (s2Neg u) (-θ) = su2AxisAngle u θ := by
+  unfold su2AxisAngle
+  rw [s3AxisAngle_s2Neg_neg]
+
+/-- Rotations about the same axis `u ∈ S²` commute in `SU(2)`. -/
+theorem su2AxisAngle_comm (u : S2) (θ₁ θ₂ : ℝ) :
+    su2AxisAngle u θ₁ * su2AxisAngle u θ₂ = su2AxisAngle u θ₂ * su2AxisAngle u θ₁ := by
+  rw [← su2AxisAngle_add, ← su2AxisAngle_add, add_comm]
+
+/-- Along the first basis axis `s2Basis0 = (1, 0, 0) ∈ S²`, `su2AxisAngle s2Basis0 θ` is
+the diagonal `U(1)` fiber subgroup `u1Subgroup θ`. -/
+theorem su2AxisAngle_s2Basis0 (θ : ℝ) :
+    su2AxisAngle s2Basis0 θ = u1Subgroup θ := by
+  apply toR4_injective
+  rw [toR4_su2AxisAngle, s2Basis0_val, quatAxisAngle_e3Basis0,
+    toR4_u1Subgroup_eq_quatRotX]
+
+/-- At `u = s2Basis0` and `θ = π / 2`, `su2AxisAngle s2Basis0 (π / 2) = pauliI`. -/
+theorem su2AxisAngle_s2Basis0_pi_div_two :
+    su2AxisAngle s2Basis0 (Real.pi / 2) = pauliI := by
+  rw [su2AxisAngle_s2Basis0, u1Subgroup_pi_div_two]
+
+/-- At `u = s2Basis1` and `θ = π / 2`, `su2AxisAngle s2Basis1 (π / 2) = pauliJ`. -/
+theorem su2AxisAngle_s2Basis1_pi_div_two :
+    su2AxisAngle s2Basis1 (Real.pi / 2) = pauliJ := by
+  apply toR4_injective
+  rw [toR4_su2AxisAngle, s2Basis1_val, quatAxisAngle_e3Basis1, quatRotY_pi_div_two]
+
+/-- **Axis fixation for `s3AxisAngle` on `ℝ³`:** for any `u ∈ S²` and `θ ∈ ℝ`,
+`quatAdjointR3 (s3AxisAngle u θ).val u.val = u.val`. -/
+theorem quatAdjointR3_s3AxisAngle_self (u : S2) (θ : ℝ) :
+    quatAdjointR3 (s3AxisAngle u θ).val u.val = u.val :=
+  quatAdjointR3_quatAxisAngle_self_of_norm_eq_one u.val
+    (mem_sphere_zero_iff_norm.mp u.2) θ
+
+/-- **Axis fixation for `s3AdjointS2` on `S²`:** `s3AdjointS2 (s3AxisAngle u θ) u = u`. -/
+@[simp]
+theorem s3AdjointS2_s3AxisAngle_self (u : S2) (θ : ℝ) :
+    s3AdjointS2 (s3AxisAngle u θ) u = u :=
+  Subtype.ext (quatAdjointR3_s3AxisAngle_self u θ)
+
+/-- **Axis fixation for `su2AxisAngle` on `ℝ³`:**
+`quatAdjointR3 (toR4 (su2AxisAngle u θ)) u.val = u.val`. -/
+theorem quatAdjointR3_toR4_su2AxisAngle_self (u : S2) (θ : ℝ) :
+    quatAdjointR3 (toR4 (su2AxisAngle u θ)) u.val = u.val := by
+  rw [toR4_su2AxisAngle]
+  exact quatAdjointR3_s3AxisAngle_self u θ
+
+/-- **Axis fixation for `su2AdjointS2` on `S²`:**
+`su2AdjointS2 (su2AxisAngle u θ) u = u`. -/
+@[simp]
+theorem su2AdjointS2_su2AxisAngle_self (u : S2) (θ : ℝ) :
+    su2AdjointS2 (su2AxisAngle u θ) u = u :=
+  Subtype.ext (quatAdjointR3_toR4_su2AxisAngle_self u θ)
+
+/-- **Matrix-vector axis fixation for unit-axis `quatAdjointMatrix`:** whenever `‖n‖ = 1`,
+`n` is a `+1`-eigenvector of `quatAdjointMatrix (quatAxisAngle n θ)`. -/
+theorem quatAdjointMatrix_quatAxisAngle_mulVec_self_of_norm_eq_one
+    (n : EuclideanSpace ℝ (Fin 3)) (hn : ‖n‖ = 1) (θ : ℝ) :
+    (quatAdjointMatrix (quatAxisAngle n θ)).mulVec (fun j => n j) = fun j => n j := by
+  ext i
+  rw [← quatAdjointR3_apply_eq_mulVec,
+    quatAdjointR3_quatAxisAngle_self_of_norm_eq_one n hn θ]
+
+/-- **Matrix-vector axis fixation for `s3AxisAngle`:**
+`(quatAdjointMatrix (s3AxisAngle u θ).val) *ᵥ u.val.ofLp = u.val.ofLp`. -/
+theorem quatAdjointMatrix_s3AxisAngle_mulVec_self (u : S2) (θ : ℝ) :
+    (quatAdjointMatrix (s3AxisAngle u θ).val).mulVec (fun j => u.val j) =
+      fun j => u.val j :=
+  quatAdjointMatrix_quatAxisAngle_mulVec_self_of_norm_eq_one u.val
+    (mem_sphere_zero_iff_norm.mp u.2) θ
+
+/-- **Matrix-vector axis fixation for `su2AxisAngle`:** for any unit vector `u ∈ S²` and
+angle `θ ∈ ℝ`, `u` is fixed by the `SO(3)` rotation matrix `su2AdjointMatrix (su2AxisAngle u θ)`. -/
+theorem su2AdjointMatrix_su2AxisAngle_mulVec_self (u : S2) (θ : ℝ) :
+    (su2AdjointMatrix (su2AxisAngle u θ)).mulVec (fun j => u.val j) =
+      fun j => u.val j := by
+  unfold su2AdjointMatrix
+  rw [toR4_su2AxisAngle]
+  exact quatAdjointMatrix_s3AxisAngle_mulVec_self u θ
+
+/-- `su2AdjointMatrix (su2AxisAngle u θ)` equals `quatAdjointMatrix (quatAxisAngle u.val θ)`. -/
+theorem su2AdjointMatrix_su2AxisAngle (u : S2) (θ : ℝ) :
+    su2AdjointMatrix (su2AxisAngle u θ) = quatAdjointMatrix (quatAxisAngle u.val θ) := by
+  unfold su2AdjointMatrix
+  rw [toR4_su2AxisAngle]
+
+/-- **Matrix Euler–Rodrigues formula for `su2AdjointMatrix (su2AxisAngle u θ)`:**
+`su2AdjointMatrix (su2AxisAngle u θ) =`
+`I + sin(2θ) • hatMatrix u + (1 - cos(2θ)) • (hatMatrix u)²`. -/
+theorem su2AdjointMatrix_su2AxisAngle_eq_euler_rodrigues (u : S2) (θ : ℝ) :
+    su2AdjointMatrix (su2AxisAngle u θ) =
+      (1 : Matrix (Fin 3) (Fin 3) ℝ) +
+        Real.sin (2 * θ) • hatMatrix u.val +
+        (1 - Real.cos (2 * θ)) • (hatMatrix u.val * hatMatrix u.val) := by
+  rw [su2AdjointMatrix_su2AxisAngle]
+  exact quatAdjointMatrix_quatAxisAngle_of_norm_eq_one u.val
+    (mem_sphere_zero_iff_norm.mp u.2) θ
+
+/-- **Full-angle matrix Euler–Rodrigues formula (`θ / 2` spinor parameterization):**
+for any unit axis `u ∈ S²` and physical rotation angle `θ ∈ ℝ`,
+`su2AdjointMatrix (su2AxisAngle u (θ / 2)) =`
+`I + sin θ • hatMatrix u + (1 - cos θ) • (hatMatrix u)²`. -/
+theorem su2AdjointMatrix_su2AxisAngle_half_eq_euler_rodrigues (u : S2) (θ : ℝ) :
+    su2AdjointMatrix (su2AxisAngle u (θ / 2)) =
+      (1 : Matrix (Fin 3) (Fin 3) ℝ) +
+        Real.sin θ • hatMatrix u.val +
+        (1 - Real.cos θ) • (hatMatrix u.val * hatMatrix u.val) := by
+  rw [su2AdjointMatrix_su2AxisAngle_eq_euler_rodrigues]
+  have h : 2 * (θ / 2) = θ := by ring
+  rw [h]
+
+/-- **Trace of `quatAdjointMatrix (s3AxisAngle u θ).val`:**
+`Matrix.trace (quatAdjointMatrix (s3AxisAngle u θ).val) = 1 + 2 * Real.cos (2 * θ)`. -/
+theorem trace_quatAdjointMatrix_s3AxisAngle (u : S2) (θ : ℝ) :
+    Matrix.trace (quatAdjointMatrix (s3AxisAngle u θ).val) =
+      1 + 2 * Real.cos (2 * θ) :=
+  trace_quatAdjointMatrix_quatAxisAngle_of_norm_eq_one u.val
+    (mem_sphere_zero_iff_norm.mp u.2) θ
+
+/-- **Trace of `su2AdjointMatrix (su2AxisAngle u θ)`:**
+`Matrix.trace (su2AdjointMatrix (su2AxisAngle u θ)) = 1 + 2 * Real.cos (2 * θ)`. -/
+theorem trace_su2AdjointMatrix_su2AxisAngle (u : S2) (θ : ℝ) :
+    Matrix.trace (su2AdjointMatrix (su2AxisAngle u θ)) =
+      1 + 2 * Real.cos (2 * θ) := by
+  rw [su2AdjointMatrix_su2AxisAngle]
+  exact trace_quatAdjointMatrix_s3AxisAngle u θ
+
+/-- **Full-angle `SO(3)` trace formula for `s3AxisAngle u (θ / 2)`:**
+`Matrix.trace (quatAdjointMatrix (s3AxisAngle u (θ / 2)).val) = 1 + 2 * Real.cos θ`. -/
+theorem trace_quatAdjointMatrix_s3AxisAngle_half (u : S2) (θ : ℝ) :
+    Matrix.trace (quatAdjointMatrix (s3AxisAngle u (θ / 2)).val) =
+      1 + 2 * Real.cos θ := by
+  rw [trace_quatAdjointMatrix_s3AxisAngle]
+  have h : 2 * (θ / 2) = θ := by ring
+  rw [h]
+
+/-- **Full-angle `SO(3)` trace formula for `su2AxisAngle u (θ / 2)`:**
+`Matrix.trace (su2AdjointMatrix (su2AxisAngle u (θ / 2))) = 1 + 2 * Real.cos θ`. -/
+theorem trace_su2AdjointMatrix_su2AxisAngle_half (u : S2) (θ : ℝ) :
+    Matrix.trace (su2AdjointMatrix (su2AxisAngle u (θ / 2))) =
+      1 + 2 * Real.cos θ := by
+  rw [trace_su2AdjointMatrix_su2AxisAngle]
+  have h : 2 * (θ / 2) = θ := by ring
+  rw [h]
+
+/-- **Exact `SO(3)` rotation-angle recovery from the matrix trace (`θ ∈ [0, π]`):**
+`arccos ((trace (quatAdjointMatrix (s3AxisAngle u (θ / 2)).val) - 1) / 2) = θ`. -/
+theorem arccos_trace_quatAdjointMatrix_s3AxisAngle_half (u : S2) {θ : ℝ}
+    (h0 : 0 ≤ θ) (hpi : θ ≤ Real.pi) :
+    Real.arccos
+        ((Matrix.trace (quatAdjointMatrix (s3AxisAngle u (θ / 2)).val) - 1) / 2) =
+      θ := by
+  rw [trace_quatAdjointMatrix_s3AxisAngle_half]
+  have hcos : (1 + 2 * Real.cos θ - 1) / 2 = Real.cos θ := by ring
+  rw [hcos, Real.arccos_cos h0 hpi]
+
+/-- **Exact `SO(3)` rotation-angle recovery from `su2AdjointMatrix` trace (`θ ∈ [0, π]`):**
+`arccos ((trace (su2AdjointMatrix (su2AxisAngle u (θ / 2))) - 1) / 2) = θ`. -/
+theorem arccos_trace_su2AdjointMatrix_su2AxisAngle_half (u : S2) {θ : ℝ}
+    (h0 : 0 ≤ θ) (hpi : θ ≤ Real.pi) :
+    Real.arccos
+        ((Matrix.trace (su2AdjointMatrix (su2AxisAngle u (θ / 2))) - 1) / 2) =
+      θ := by
+  rw [trace_su2AdjointMatrix_su2AxisAngle_half]
+  have hcos : (1 + 2 * Real.cos θ - 1) / 2 = Real.cos θ := by ring
+  rw [hcos, Real.arccos_cos h0 hpi]
+
+/-- **Spinor half-angle recovery from `su2AdjointMatrix` trace (`θ ∈ [0, π / 2]`):**
+`arccos ((trace (su2AdjointMatrix (su2AxisAngle u θ)) - 1) / 2) = 2 * θ`. -/
+theorem arccos_trace_su2AdjointMatrix_su2AxisAngle (u : S2) {θ : ℝ}
+    (h0 : 0 ≤ θ) (hpi : θ ≤ Real.pi / 2) :
+    Real.arccos ((Matrix.trace (su2AdjointMatrix (su2AxisAngle u θ)) - 1) / 2) =
+      2 * θ := by
+  rw [trace_su2AdjointMatrix_su2AxisAngle]
+  have hcos : (1 + 2 * Real.cos (2 * θ) - 1) / 2 = Real.cos (2 * θ) := by ring
+  rw [hcos]
+  exact Real.arccos_cos (by linarith) (by linarith)
+
+/-- **Universal quaternion sandwiching law on `quatAxisAngle`:** for any `q ∈ ℝ⁴`,
+axis `n ∈ ℝ³`, and angle `θ ∈ ℝ`,
+`quatMul (quatMul q (quatAxisAngle n θ)) (quatConj q) =`
+`(‖q‖² cos θ) • quatOne + sin θ • pureImagQuat (quatAdjointR3 q n)`. -/
+theorem quatMul_quatAxisAngle_quatConj (q : EuclideanSpace ℝ (Fin 4))
+    (n : EuclideanSpace ℝ (Fin 3)) (θ : ℝ) :
+    quatMul (quatMul q (quatAxisAngle n θ)) (quatConj q) =
+      (‖q‖ ^ 2 * Real.cos θ) • quatOne +
+        Real.sin θ • pureImagQuat (quatAdjointR3 q n) := by
+  rw [quatAxisAngle_eq_smul_quatOne_add_smul_pureImagQuat, quatMul_add_right,
+    quatMul_add_left, quatMul_smul, smul_quatMul, quatMul_quatOne,
+    quatMul_quatConj_self_eq_norm_sq_smul_quatOne, quatMul_smul, smul_quatMul,
+    quatMul_pureImagQuat_quatConj, smul_smul, mul_comm (Real.cos θ)]
+
+/-- **Conjugation equivariance of `quatAxisAngle` under unit quaternions (`‖q‖ = 1`,
+left-associated):**
+`quatMul (quatMul q (quatAxisAngle n θ)) (quatConj q) = quatAxisAngle (quatAdjointR3 q n) θ`. -/
+theorem quatMul_quatAxisAngle_quatConj_of_norm_eq_one
+    {q : EuclideanSpace ℝ (Fin 4)} (hq : ‖q‖ = 1)
+    (n : EuclideanSpace ℝ (Fin 3)) (θ : ℝ) :
+    quatMul (quatMul q (quatAxisAngle n θ)) (quatConj q) =
+      quatAxisAngle (quatAdjointR3 q n) θ := by
+  rw [quatMul_quatAxisAngle_quatConj, hq, one_pow, one_mul,
+    ← quatAxisAngle_eq_smul_quatOne_add_smul_pureImagQuat]
+
+/-- **Conjugation equivariance of `quatAxisAngle` under unit quaternions (`‖q‖ = 1`,
+right-associated):**
+`quatMul q (quatMul (quatAxisAngle n θ) (quatConj q)) = quatAxisAngle (quatAdjointR3 q n) θ`. -/
+theorem quatMul_quatMul_quatAxisAngle_quatConj_of_norm_eq_one
+    {q : EuclideanSpace ℝ (Fin 4)} (hq : ‖q‖ = 1)
+    (n : EuclideanSpace ℝ (Fin 3)) (θ : ℝ) :
+    quatMul q (quatMul (quatAxisAngle n θ) (quatConj q)) =
+      quatAxisAngle (quatAdjointR3 q n) θ := by
+  rw [← quatMul_assoc]
+  exact quatMul_quatAxisAngle_quatConj_of_norm_eq_one hq n θ
+
+/-- **Conjugation equivariance of `s3AxisAngle` in coordinates on `S³`:**
+for any `q ∈ S³`, `u ∈ S²`, and `θ ∈ ℝ`,
+`quatMul q.val (quatMul (s3AxisAngle u θ).val (quatConj q.val)) =`
+`(s3AxisAngle (s3AdjointS2 q u) θ).val`. -/
+theorem quatMul_s3AxisAngle_quatConj (q : S3) (u : S2) (θ : ℝ) :
+    quatMul q.val (quatMul (s3AxisAngle u θ).val (quatConj q.val)) =
+      (s3AxisAngle (s3AdjointS2 q u) θ).val :=
+  quatMul_quatMul_quatAxisAngle_quatConj_of_norm_eq_one
+    (mem_sphere_zero_iff_norm.mp q.2) u.val θ
+
+/-- **Group conjugation equivariance of `s3AxisAngle` in `S³`:**
+`q * s3AxisAngle u θ * q⁻¹ = s3AxisAngle (s3AdjointS2 q u) θ`. -/
+theorem s3AxisAngle_conj (q : S3) (u : S2) (θ : ℝ) :
+    q * s3AxisAngle u θ * q⁻¹ = s3AxisAngle (s3AdjointS2 q u) θ := by
+  apply Subtype.ext
+  exact quatMul_quatAxisAngle_quatConj_of_norm_eq_one
+    (mem_sphere_zero_iff_norm.mp q.2) u.val θ
+
+/-- **Group conjugation equivariance of `su2AxisAngle` in `SU(2)`:**
+for any `A ∈ SU(2)`, `u ∈ S²`, and `θ ∈ ℝ`,
+`A * su2AxisAngle u θ * A⁻¹ = su2AxisAngle (su2AdjointS2 A u) θ`. -/
+theorem su2AxisAngle_conj (A : SpecialUnitaryGroup 2) (u : S2) (θ : ℝ) :
+    A * su2AxisAngle u θ * A⁻¹ = su2AxisAngle (su2AdjointS2 A u) θ := by
+  apply toSphere_injective
+  rw [toSphere_mul, toSphere_mul, toSphere_inv, toSphere_su2AxisAngle,
+    toSphere_su2AxisAngle]
+  exact s3AxisAngle_conj (toSphere A) u θ
+
+/-- **Matrix conjugation equivariance of `su2AdjointMatrix (su2AxisAngle u θ)` in `SO(3)`:**
+`su2AdjointMatrix A * su2AdjointMatrix (su2AxisAngle u θ) * (su2AdjointMatrix A)ᵀ =`
+`su2AdjointMatrix (su2AxisAngle (su2AdjointS2 A u) θ)`. -/
+theorem su2AdjointMatrix_su2AxisAngle_conj (A : SpecialUnitaryGroup 2) (u : S2) (θ : ℝ) :
+    su2AdjointMatrix A * su2AdjointMatrix (su2AxisAngle u θ) *
+        (su2AdjointMatrix A).transpose =
+      su2AdjointMatrix (su2AxisAngle (su2AdjointS2 A u) θ) := by
+  rw [← su2AdjointMatrix_inv, ← su2AdjointMatrix_mul, ← su2AdjointMatrix_mul,
+    su2AxisAngle_conj]
+
+/-- **Hopf conjugate-subgroup classification theorem:** conjugating the diagonal `U(1)`
+fiber subgroup `u1Subgroup θ` by `A ∈ SU(2)` yields the axis-angle subgroup
+`su2AxisAngle (hopfSU2 A) θ` around the Hopf base point `hopfSU2 A ∈ S²`. -/
+theorem u1Subgroup_conj_eq_su2AxisAngle_hopfSU2 (A : SpecialUnitaryGroup 2) (θ : ℝ) :
+    A * u1Subgroup θ * A⁻¹ = su2AxisAngle (hopfSU2 A) θ := by
+  rw [← su2AxisAngle_s2Basis0, su2AxisAngle_conj, ← hopfSU2_one_eq_s2Basis0,
+    ← hopfSU2_eq_su2AdjointS2_one]
+
+/-- **Vector Euler–Rodrigues action for `s3AxisAngle`:**
+`quatAdjointR3 (s3AxisAngle u θ).val v =`
+`cos(2θ) • v + ((1 - cos(2θ)) ⟪u, v⟫) • u + sin(2θ) • (u × v)`. -/
+theorem quatAdjointR3_s3AxisAngle (u : S2) (v : EuclideanSpace ℝ (Fin 3)) (θ : ℝ) :
+    quatAdjointR3 (s3AxisAngle u θ).val v =
+      Real.cos (2 * θ) • v +
+        ((1 - Real.cos (2 * θ)) * @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u.val v) • u.val +
+        Real.sin (2 * θ) • cross3 u.val v :=
+  quatAdjointR3_quatAxisAngle_of_norm_eq_one u.val v
+    (mem_sphere_zero_iff_norm.mp u.2) θ
+
+/-- **Full-angle vector Euler–Rodrigues rotation formula (`θ / 2` spinor parameterization):**
+for any unit axis `u ∈ S²`, vector `v ∈ ℝ³`, and physical rotation angle `θ ∈ ℝ`,
+`quatAdjointR3 (s3AxisAngle u (θ / 2)).val v =`
+`cos θ • v + ((1 - cos θ) ⟪u, v⟫) • u + sin θ • (u × v)`. -/
+theorem quatAdjointR3_s3AxisAngle_half (u : S2) (v : EuclideanSpace ℝ (Fin 3)) (θ : ℝ) :
+    quatAdjointR3 (s3AxisAngle u (θ / 2)).val v =
+      Real.cos θ • v +
+        ((1 - Real.cos θ) * @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u.val v) • u.val +
+        Real.sin θ • cross3 u.val v := by
+  rw [quatAdjointR3_s3AxisAngle]
+  have h : 2 * (θ / 2) = θ := by ring
+  rw [h]
+
+/-- **Full-angle `SU(2)` vector Euler–Rodrigues rotation formula:**
+`quatAdjointR3 (toR4 (su2AxisAngle u (θ / 2))) v =`
+`cos θ • v + ((1 - cos θ) ⟪u, v⟫) • u + sin θ • (u × v)`. -/
+theorem quatAdjointR3_toR4_su2AxisAngle_half (u : S2) (v : EuclideanSpace ℝ (Fin 3))
+    (θ : ℝ) :
+    quatAdjointR3 (toR4 (su2AxisAngle u (θ / 2))) v =
+      Real.cos θ • v +
+        ((1 - Real.cos θ) * @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u.val v) • u.val +
+        Real.sin θ • cross3 u.val v := by
+  rw [toR4_su2AxisAngle]
+  exact quatAdjointR3_s3AxisAngle_half u v θ
+
+/-- **Axis-projection scaling identity for `quatAxisAngle`:**
+`⟪n, quatAdjointR3 (quatAxisAngle n θ) v⟫ = ‖quatAxisAngle n θ‖² * ⟪n, v⟫`. -/
+theorem inner_axis_quatAdjointR3_quatAxisAngle (n v : EuclideanSpace ℝ (Fin 3)) (θ : ℝ) :
+    @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ n (quatAdjointR3 (quatAxisAngle n θ) v) =
+      ‖quatAxisAngle n θ‖ ^ 2 * @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ n v := by
+  rw [inner_eq_sum_r3, inner_eq_sum_r3, norm_sq_eq_sum_sq]
+  simp [quatAdjointR3, quatAxisAngle, pureImagQuat, quatMul, quatConj]
+  ring
+
+/-- **Axis-projection invariance on `S²`:** `quatAdjointR3 (s3AxisAngle u θ).val` preserves
+the inner product `⟪u.val, v⟫` along the rotation axis `u`. -/
+theorem inner_axis_quatAdjointR3_s3AxisAngle (u : S2) (v : EuclideanSpace ℝ (Fin 3))
+    (θ : ℝ) :
+    @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u.val
+        (quatAdjointR3 (s3AxisAngle u θ).val v) =
+      @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u.val v := by
+  rw [s3AxisAngle_val, inner_axis_quatAdjointR3_quatAxisAngle,
+    norm_sq_quatAxisAngle_of_norm_eq_one u.val (mem_sphere_zero_iff_norm.mp u.2) θ,
+    one_mul]
+
+/-- **Orthogonal-plane (`u⊥`) Euler–Rodrigues action for `s3AxisAngle`:** for any vector
+`v ∈ ℝ³` orthogonal to `u ∈ S²` (`⟪u.val, v⟫ = 0`),
+`quatAdjointR3 (s3AxisAngle u θ).val v = cos(2θ) • v + sin(2θ) • (u × v)`. -/
+theorem quatAdjointR3_s3AxisAngle_of_inner_eq_zero (u : S2)
+    {v : EuclideanSpace ℝ (Fin 3)}
+    (hperp : @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u.val v = 0) (θ : ℝ) :
+    quatAdjointR3 (s3AxisAngle u θ).val v =
+      Real.cos (2 * θ) • v + Real.sin (2 * θ) • cross3 u.val v := by
+  rw [quatAdjointR3_s3AxisAngle, hperp, mul_zero, zero_smul, add_zero]
+
+/-- **Full-angle orthogonal-plane (`u⊥`) rotation action (`θ / 2` spinor parameterization):**
+whenever `⟪u.val, v⟫ = 0`,
+`quatAdjointR3 (s3AxisAngle u (θ / 2)).val v = cos θ • v + sin θ • (u × v)`. -/
+theorem quatAdjointR3_s3AxisAngle_half_of_inner_eq_zero (u : S2)
+    {v : EuclideanSpace ℝ (Fin 3)}
+    (hperp : @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u.val v = 0) (θ : ℝ) :
+    quatAdjointR3 (s3AxisAngle u (θ / 2)).val v =
+      Real.cos θ • v + Real.sin θ • cross3 u.val v := by
+  rw [quatAdjointR3_s3AxisAngle_half, hperp, mul_zero, zero_smul, add_zero]
+
+/-- **General ray-projection identity `⟪v, quatAdjointR3 (quatAxisAngle n θ) v⟫`:**
+for any `n, v ∈ ℝ³` and `θ ∈ ℝ`,
+`⟪v, quatAdjointR3 (quatAxisAngle n θ) v⟫ =`
+`(cos² θ - sin² θ ‖n‖²) ‖v‖² + 2 sin² θ ⟪n, v⟫²`. -/
+theorem inner_self_quatAdjointR3_quatAxisAngle (n v : EuclideanSpace ℝ (Fin 3)) (θ : ℝ) :
+    @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ v (quatAdjointR3 (quatAxisAngle n θ) v) =
+      (Real.cos θ ^ 2 - Real.sin θ ^ 2 * ‖n‖ ^ 2) * ‖v‖ ^ 2 +
+        2 * Real.sin θ ^ 2 * (@inner ℝ (EuclideanSpace ℝ (Fin 3)) _ n v) ^ 2 := by
+  rw [norm_sq_eq_sum_sq_r3, norm_sq_eq_sum_sq_r3, inner_eq_sum_r3, inner_eq_sum_r3]
+  simp [quatAdjointR3, quatAxisAngle, pureImagQuat, quatMul, quatConj]
+  ring
+
+/-- **Unit-axis ray-projection identity for `s3AxisAngle`:**
+`⟪v, quatAdjointR3 (s3AxisAngle u θ).val v⟫ = cos(2θ) ‖v‖² + (1 - cos(2θ)) ⟪u, v⟫²`. -/
+theorem inner_self_quatAdjointR3_s3AxisAngle (u : S2) (v : EuclideanSpace ℝ (Fin 3))
+    (θ : ℝ) :
+    @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ v (quatAdjointR3 (s3AxisAngle u θ).val v) =
+      Real.cos (2 * θ) * ‖v‖ ^ 2 +
+        (1 - Real.cos (2 * θ)) * (@inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u.val v) ^ 2 := by
+  rw [s3AxisAngle_val, inner_self_quatAdjointR3_quatAxisAngle,
+    mem_sphere_zero_iff_norm.mp u.2, one_pow, mul_one]
+  have hc1 : Real.cos θ ^ 2 - Real.sin θ ^ 2 = Real.cos (2 * θ) :=
+    (Real.cos_two_mul' θ).symm
+  have hc2 : 2 * Real.sin θ ^ 2 = 1 - Real.cos (2 * θ) := by
+    rw [Real.cos_two_mul', Real.cos_sq']
+    ring
+  rw [hc1, hc2]
+
+/-- **Orthogonal-plane cosine projection (`⟪u, v⟫ = 0`, spinor angle `θ`):**
+`⟪v, quatAdjointR3 (s3AxisAngle u θ).val v⟫ = cos(2θ) * ‖v‖²`. -/
+theorem inner_self_quatAdjointR3_s3AxisAngle_of_inner_eq_zero (u : S2)
+    {v : EuclideanSpace ℝ (Fin 3)}
+    (hperp : @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u.val v = 0) (θ : ℝ) :
+    @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ v (quatAdjointR3 (s3AxisAngle u θ).val v) =
+      Real.cos (2 * θ) * ‖v‖ ^ 2 := by
+  rw [inner_self_quatAdjointR3_s3AxisAngle, hperp]
+  ring
+
+/-- **Full-angle orthogonal-plane cosine projection (`⟪u, v⟫ = 0`, angle `θ / 2`):**
+`⟪v, quatAdjointR3 (s3AxisAngle u (θ / 2)).val v⟫ = cos θ * ‖v‖²`. -/
+theorem inner_self_quatAdjointR3_s3AxisAngle_half_of_inner_eq_zero (u : S2)
+    {v : EuclideanSpace ℝ (Fin 3)}
+    (hperp : @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u.val v = 0) (θ : ℝ) :
+    @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ v
+        (quatAdjointR3 (s3AxisAngle u (θ / 2)).val v) =
+      Real.cos θ * ‖v‖ ^ 2 := by
+  rw [inner_self_quatAdjointR3_s3AxisAngle_of_inner_eq_zero u hperp]
+  have h : 2 * (θ / 2) = θ := by ring
+  rw [h]
+
+/-- **Cross-product sine projection identity for `quatAxisAngle`:**
+`⟪n × v, quatAdjointR3 (quatAxisAngle n θ) v⟫ = sin(2θ) * ‖n × v‖²`. -/
+theorem inner_cross3_quatAdjointR3_quatAxisAngle (n v : EuclideanSpace ℝ (Fin 3)) (θ : ℝ) :
+    @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ (cross3 n v)
+        (quatAdjointR3 (quatAxisAngle n θ) v) =
+      Real.sin (2 * θ) * ‖cross3 n v‖ ^ 2 := by
+  rw [norm_sq_eq_sum_sq_r3, inner_eq_sum_r3, Real.sin_two_mul]
+  simp [quatAdjointR3, quatAxisAngle, pureImagQuat, quatMul, quatConj, cross3]
+  ring
+
+/-- **Full-angle orthogonal-plane sine projection (`⟪u, v⟫ = 0`, angle `θ / 2`):**
+`⟪u × v, quatAdjointR3 (s3AxisAngle u (θ / 2)).val v⟫ = sin θ * ‖v‖²`. -/
+theorem inner_cross3_quatAdjointR3_s3AxisAngle_half_of_inner_eq_zero (u : S2)
+    {v : EuclideanSpace ℝ (Fin 3)}
+    (hperp : @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u.val v = 0) (θ : ℝ) :
+    @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ (cross3 u.val v)
+        (quatAdjointR3 (s3AxisAngle u (θ / 2)).val v) =
+      Real.sin θ * ‖v‖ ^ 2 := by
+  rw [s3AxisAngle_val, inner_cross3_quatAdjointR3_quatAxisAngle]
+  have hlag := norm_cross3_sq_add_inner_sq u.val v
+  rw [mem_sphere_zero_iff_norm.mp u.2, hperp] at hlag
+  have hnorm : ‖cross3 u.val v‖ ^ 2 = ‖v‖ ^ 2 := by linarith
+  have h : 2 * (θ / 2) = θ := by ring
+  rw [hnorm, h]
+
+/-- **Orthogonal-axis non-commutativity falsifier on `ℝ⁴` at `θ = π / 2`:**
+while rotations about the SAME axis commute (`s3AxisAngle_comm`), rotations about the
+orthogonal standard axes `e3Basis0` and `e3Basis1` at `θ = π / 2` do NOT commute. -/
+theorem quatMul_quatAxisAngle_e3Basis0_e3Basis1_pi_div_two_ne :
+    quatMul (quatAxisAngle e3Basis0 (Real.pi / 2))
+        (quatAxisAngle e3Basis1 (Real.pi / 2)) ≠
+      quatMul (quatAxisAngle e3Basis1 (Real.pi / 2))
+        (quatAxisAngle e3Basis0 (Real.pi / 2)) := by
+  intro h
+  have h3 := congrFun (congrArg WithLp.ofLp h) 3
+  simp [quatAxisAngle, e3Basis0, e3Basis1, quatMul] at h3
+  norm_num at h3
+
+/-- **Orthogonal-axis non-commutativity falsifier in `S³`:**
+`s3AxisAngle s2Basis0 (π / 2) * s3AxisAngle s2Basis1 (π / 2) ≠`
+`s3AxisAngle s2Basis1 (π / 2) * s3AxisAngle s2Basis0 (π / 2)`. -/
+theorem s3AxisAngle_s2Basis0_mul_s2Basis1_pi_div_two_ne :
+    s3AxisAngle s2Basis0 (Real.pi / 2) * s3AxisAngle s2Basis1 (Real.pi / 2) ≠
+      s3AxisAngle s2Basis1 (Real.pi / 2) * s3AxisAngle s2Basis0 (Real.pi / 2) := by
+  intro h
+  exact quatMul_quatAxisAngle_e3Basis0_e3Basis1_pi_div_two_ne (congrArg Subtype.val h)
+
+/-- **Orthogonal-axis non-commutativity falsifier in `SU(2)`:**
+`su2AxisAngle s2Basis0 (π / 2) * su2AxisAngle s2Basis1 (π / 2) ≠`
+`su2AxisAngle s2Basis1 (π / 2) * su2AxisAngle s2Basis0 (π / 2)`. -/
+theorem su2AxisAngle_s2Basis0_mul_s2Basis1_pi_div_two_ne :
+    su2AxisAngle s2Basis0 (Real.pi / 2) * su2AxisAngle s2Basis1 (Real.pi / 2) ≠
+      su2AxisAngle s2Basis1 (Real.pi / 2) * su2AxisAngle s2Basis0 (Real.pi / 2) := by
+  rw [su2AxisAngle_s2Basis0_pi_div_two, su2AxisAngle_s2Basis1_pi_div_two]
+  exact pauliI_mul_pauliJ_ne_pauliJ_mul_pauliI
+
+/-- **Quarter-turn (`2θ = π / 2`) `SO(3)` non-commutativity falsifier:**
+at spinor half-angle `θ = π / 4` (physical `90°` rotations about `x` and `y`), the
+adjoint rotation matrices `su2AdjointMatrix (su2AxisAngle s2Basis0 (π / 4))` and
+`su2AdjointMatrix (su2AxisAngle s2Basis1 (π / 4))` do NOT commute in `SO(3)`. -/
+theorem su2AdjointMatrix_su2AxisAngle_s2Basis0_s2Basis1_pi_div_four_ne :
+    su2AdjointMatrix (su2AxisAngle s2Basis0 (Real.pi / 4)) *
+        su2AdjointMatrix (su2AxisAngle s2Basis1 (Real.pi / 4)) ≠
+      su2AdjointMatrix (su2AxisAngle s2Basis1 (Real.pi / 4)) *
+        su2AdjointMatrix (su2AxisAngle s2Basis0 (Real.pi / 4)) := by
+  rw [su2AdjointMatrix_su2AxisAngle, su2AdjointMatrix_su2AxisAngle,
+    s2Basis0_val, s2Basis1_val, quatAxisAngle_e3Basis0, quatAxisAngle_e3Basis1,
+    quatAdjointMatrix_quatRotX, quatAdjointMatrix_quatRotY]
+  have hpi : 2 * (Real.pi / 4) = Real.pi / 2 := by ring
+  rw [hpi]
+  intro h
+  have h01 := congrFun (congrFun h 0) 1
+  simp [rotMatrixX, rotMatrixY, Matrix.mul_apply, Fin.sum_univ_three] at h01
+
+/-- Existential summary of orthogonal-axis non-commutativity for `su2AxisAngle`. -/
+theorem exists_s2_axes_su2AxisAngle_mul_ne :
+    ∃ (u v : S2) (θ : ℝ),
+      su2AxisAngle u θ * su2AxisAngle v θ ≠
+        su2AxisAngle v θ * su2AxisAngle u θ :=
+  ⟨s2Basis0, s2Basis1, Real.pi / 2, su2AxisAngle_s2Basis0_mul_s2Basis1_pi_div_two_ne⟩
+
+/-- **Unnormalized conjugation equivariance falsifier:** when `‖q‖ ≠ 1` (`q = 2 • quatOne`,
+`‖q‖ = 2`), `quatMul (quatMul q (quatAxisAngle e3Basis0 0)) (quatConj q) = 4 • quatOne`
+does NOT equal `quatAxisAngle (quatAdjointR3 q e3Basis0) 0 = quatOne`. -/
+theorem quatMul_two_quatOne_quatAxisAngle_quatConj_ne :
+    quatMul (quatMul ((2 : ℝ) • quatOne) (quatAxisAngle e3Basis0 0))
+        (quatConj ((2 : ℝ) • quatOne)) ≠
+      quatAxisAngle (quatAdjointR3 ((2 : ℝ) • quatOne) e3Basis0) 0 := by
+  intro h
+  have h0 := congrFun (congrArg WithLp.ofLp h) 0
+  rw [quatMul_quatAxisAngle_quatConj, quatAxisAngle_zero_angle, norm_smul, norm_quatOne] at h0
+  simp [quatOne] at h0
+  norm_num at h0
+
+/-- Existential summary of the unnormalized conjugation equivariance falsifier. -/
+theorem exists_unnormalized_quat_conj_quatAxisAngle_ne :
+    ∃ (q : EuclideanSpace ℝ (Fin 4)) (n : EuclideanSpace ℝ (Fin 3)) (θ : ℝ),
+      ‖q‖ ≠ 1 ∧
+        quatMul (quatMul q (quatAxisAngle n θ)) (quatConj q) ≠
+          quatAxisAngle (quatAdjointR3 q n) θ := by
+  refine ⟨(2 : ℝ) • quatOne, e3Basis0, 0, ?_, quatMul_two_quatOne_quatAxisAngle_quatConj_ne⟩
+  rw [norm_smul, norm_quatOne]
+  norm_num
+
 /-- Control: the subtype-of-Pi topology on `SU(2)` is not the discrete topology, because
 `SU(2)` is connected (`SpecialUnitaryGroup.connected`) and has two distinct points. So
 `homeomorphSphere` is a homeomorphism of a genuinely non-discrete space. -/
@@ -3809,6 +4512,88 @@ example : ¬ DiscreteTopology (SpecialUnitaryGroup 2) := by
 #check @norm_quatNormalizedImagAxis_quatOne_ne_one
 #check @norm_quatNormalizedImagAxis_neg_quatOne_ne_one
 #check @exists_unit_quat_norm_quatNormalizedImagAxis_ne_one
+#check @s2Basis0
+#check @s2Basis1
+#check @s2Basis2
+#check @s2Basis0_val
+#check @s2Basis1_val
+#check @s2Basis2_val
+#check @hopfSU2_one_eq_s2Basis0
+#check @s2Neg
+#check @s2Neg_val
+#check @s2Neg_s2Neg
+#check @s3AdjointS2_s2Neg
+#check @su2AdjointS2_s2Neg
+#check @s3AxisAngle
+#check @s3AxisAngle_val
+#check @su2AxisAngle
+#check @mulEquivSphere_su2AxisAngle
+#check @toSphere_su2AxisAngle
+#check @toR4_su2AxisAngle
+#check @quatMul_s3AxisAngle
+#check @s3AxisAngle_add
+#check @s3AxisAngle_zero
+#check @s3AxisAngle_neg
+#check @s3AxisAngle_inv
+#check @s3AxisAngle_s2Neg
+#check @s3AxisAngle_s2Neg_neg
+#check @s3AxisAngle_comm
+#check @su2AxisAngle_add
+#check @su2AxisAngle_zero
+#check @su2AxisAngle_pi
+#check @su2AxisAngle_neg
+#check @su2AxisAngle_inv
+#check @su2AxisAngle_s2Neg
+#check @su2AxisAngle_s2Neg_neg
+#check @su2AxisAngle_comm
+#check @su2AxisAngle_s2Basis0
+#check @su2AxisAngle_s2Basis0_pi_div_two
+#check @su2AxisAngle_s2Basis1_pi_div_two
+#check @quatAdjointR3_s3AxisAngle_self
+#check @s3AdjointS2_s3AxisAngle_self
+#check @quatAdjointR3_toR4_su2AxisAngle_self
+#check @su2AdjointS2_su2AxisAngle_self
+#check @quatAdjointMatrix_quatAxisAngle_mulVec_self_of_norm_eq_one
+#check @quatAdjointMatrix_s3AxisAngle_mulVec_self
+#check @su2AdjointMatrix_su2AxisAngle_mulVec_self
+#check @su2AdjointMatrix_su2AxisAngle
+#check @su2AdjointMatrix_su2AxisAngle_eq_euler_rodrigues
+#check @su2AdjointMatrix_su2AxisAngle_half_eq_euler_rodrigues
+#check @trace_quatAdjointMatrix_s3AxisAngle
+#check @trace_su2AdjointMatrix_su2AxisAngle
+#check @trace_quatAdjointMatrix_s3AxisAngle_half
+#check @trace_su2AdjointMatrix_su2AxisAngle_half
+#check @arccos_trace_quatAdjointMatrix_s3AxisAngle_half
+#check @arccos_trace_su2AdjointMatrix_su2AxisAngle_half
+#check @arccos_trace_su2AdjointMatrix_su2AxisAngle
+#check @quatMul_quatAxisAngle_quatConj
+#check @quatMul_quatAxisAngle_quatConj_of_norm_eq_one
+#check @quatMul_quatMul_quatAxisAngle_quatConj_of_norm_eq_one
+#check @quatMul_s3AxisAngle_quatConj
+#check @s3AxisAngle_conj
+#check @su2AxisAngle_conj
+#check @su2AdjointMatrix_su2AxisAngle_conj
+#check @u1Subgroup_conj_eq_su2AxisAngle_hopfSU2
+#check @quatAdjointR3_s3AxisAngle
+#check @quatAdjointR3_s3AxisAngle_half
+#check @quatAdjointR3_toR4_su2AxisAngle_half
+#check @inner_axis_quatAdjointR3_quatAxisAngle
+#check @inner_axis_quatAdjointR3_s3AxisAngle
+#check @quatAdjointR3_s3AxisAngle_of_inner_eq_zero
+#check @quatAdjointR3_s3AxisAngle_half_of_inner_eq_zero
+#check @inner_self_quatAdjointR3_quatAxisAngle
+#check @inner_self_quatAdjointR3_s3AxisAngle
+#check @inner_self_quatAdjointR3_s3AxisAngle_of_inner_eq_zero
+#check @inner_self_quatAdjointR3_s3AxisAngle_half_of_inner_eq_zero
+#check @inner_cross3_quatAdjointR3_quatAxisAngle
+#check @inner_cross3_quatAdjointR3_s3AxisAngle_half_of_inner_eq_zero
+#check @quatMul_quatAxisAngle_e3Basis0_e3Basis1_pi_div_two_ne
+#check @s3AxisAngle_s2Basis0_mul_s2Basis1_pi_div_two_ne
+#check @su2AxisAngle_s2Basis0_mul_s2Basis1_pi_div_two_ne
+#check @su2AdjointMatrix_su2AxisAngle_s2Basis0_s2Basis1_pi_div_four_ne
+#check @exists_s2_axes_su2AxisAngle_mul_ne
+#check @quatMul_two_quatOne_quatAxisAngle_quatConj_ne
+#check @exists_unnormalized_quat_conj_quatAxisAngle_ne
 
 assert_no_sorry _root_.PhysProof.SpecialUnitaryGroup.instContinuousMul
 assert_no_sorry _root_.PhysProof.SpecialUnitaryGroup.instContinuousInv
@@ -4246,6 +5031,88 @@ assert_no_sorry norm_quatNormalizedImagAxis_quatOne
 assert_no_sorry norm_quatNormalizedImagAxis_quatOne_ne_one
 assert_no_sorry norm_quatNormalizedImagAxis_neg_quatOne_ne_one
 assert_no_sorry exists_unit_quat_norm_quatNormalizedImagAxis_ne_one
+assert_no_sorry s2Basis0
+assert_no_sorry s2Basis1
+assert_no_sorry s2Basis2
+assert_no_sorry s2Basis0_val
+assert_no_sorry s2Basis1_val
+assert_no_sorry s2Basis2_val
+assert_no_sorry hopfSU2_one_eq_s2Basis0
+assert_no_sorry s2Neg
+assert_no_sorry s2Neg_val
+assert_no_sorry s2Neg_s2Neg
+assert_no_sorry s3AdjointS2_s2Neg
+assert_no_sorry su2AdjointS2_s2Neg
+assert_no_sorry s3AxisAngle
+assert_no_sorry s3AxisAngle_val
+assert_no_sorry su2AxisAngle
+assert_no_sorry mulEquivSphere_su2AxisAngle
+assert_no_sorry toSphere_su2AxisAngle
+assert_no_sorry toR4_su2AxisAngle
+assert_no_sorry quatMul_s3AxisAngle
+assert_no_sorry s3AxisAngle_add
+assert_no_sorry s3AxisAngle_zero
+assert_no_sorry s3AxisAngle_neg
+assert_no_sorry s3AxisAngle_inv
+assert_no_sorry s3AxisAngle_s2Neg
+assert_no_sorry s3AxisAngle_s2Neg_neg
+assert_no_sorry s3AxisAngle_comm
+assert_no_sorry su2AxisAngle_add
+assert_no_sorry su2AxisAngle_zero
+assert_no_sorry su2AxisAngle_pi
+assert_no_sorry su2AxisAngle_neg
+assert_no_sorry su2AxisAngle_inv
+assert_no_sorry su2AxisAngle_s2Neg
+assert_no_sorry su2AxisAngle_s2Neg_neg
+assert_no_sorry su2AxisAngle_comm
+assert_no_sorry su2AxisAngle_s2Basis0
+assert_no_sorry su2AxisAngle_s2Basis0_pi_div_two
+assert_no_sorry su2AxisAngle_s2Basis1_pi_div_two
+assert_no_sorry quatAdjointR3_s3AxisAngle_self
+assert_no_sorry s3AdjointS2_s3AxisAngle_self
+assert_no_sorry quatAdjointR3_toR4_su2AxisAngle_self
+assert_no_sorry su2AdjointS2_su2AxisAngle_self
+assert_no_sorry quatAdjointMatrix_quatAxisAngle_mulVec_self_of_norm_eq_one
+assert_no_sorry quatAdjointMatrix_s3AxisAngle_mulVec_self
+assert_no_sorry su2AdjointMatrix_su2AxisAngle_mulVec_self
+assert_no_sorry su2AdjointMatrix_su2AxisAngle
+assert_no_sorry su2AdjointMatrix_su2AxisAngle_eq_euler_rodrigues
+assert_no_sorry su2AdjointMatrix_su2AxisAngle_half_eq_euler_rodrigues
+assert_no_sorry trace_quatAdjointMatrix_s3AxisAngle
+assert_no_sorry trace_su2AdjointMatrix_su2AxisAngle
+assert_no_sorry trace_quatAdjointMatrix_s3AxisAngle_half
+assert_no_sorry trace_su2AdjointMatrix_su2AxisAngle_half
+assert_no_sorry arccos_trace_quatAdjointMatrix_s3AxisAngle_half
+assert_no_sorry arccos_trace_su2AdjointMatrix_su2AxisAngle_half
+assert_no_sorry arccos_trace_su2AdjointMatrix_su2AxisAngle
+assert_no_sorry quatMul_quatAxisAngle_quatConj
+assert_no_sorry quatMul_quatAxisAngle_quatConj_of_norm_eq_one
+assert_no_sorry quatMul_quatMul_quatAxisAngle_quatConj_of_norm_eq_one
+assert_no_sorry quatMul_s3AxisAngle_quatConj
+assert_no_sorry s3AxisAngle_conj
+assert_no_sorry su2AxisAngle_conj
+assert_no_sorry su2AdjointMatrix_su2AxisAngle_conj
+assert_no_sorry u1Subgroup_conj_eq_su2AxisAngle_hopfSU2
+assert_no_sorry quatAdjointR3_s3AxisAngle
+assert_no_sorry quatAdjointR3_s3AxisAngle_half
+assert_no_sorry quatAdjointR3_toR4_su2AxisAngle_half
+assert_no_sorry inner_axis_quatAdjointR3_quatAxisAngle
+assert_no_sorry inner_axis_quatAdjointR3_s3AxisAngle
+assert_no_sorry quatAdjointR3_s3AxisAngle_of_inner_eq_zero
+assert_no_sorry quatAdjointR3_s3AxisAngle_half_of_inner_eq_zero
+assert_no_sorry inner_self_quatAdjointR3_quatAxisAngle
+assert_no_sorry inner_self_quatAdjointR3_s3AxisAngle
+assert_no_sorry inner_self_quatAdjointR3_s3AxisAngle_of_inner_eq_zero
+assert_no_sorry inner_self_quatAdjointR3_s3AxisAngle_half_of_inner_eq_zero
+assert_no_sorry inner_cross3_quatAdjointR3_quatAxisAngle
+assert_no_sorry inner_cross3_quatAdjointR3_s3AxisAngle_half_of_inner_eq_zero
+assert_no_sorry quatMul_quatAxisAngle_e3Basis0_e3Basis1_pi_div_two_ne
+assert_no_sorry s3AxisAngle_s2Basis0_mul_s2Basis1_pi_div_two_ne
+assert_no_sorry su2AxisAngle_s2Basis0_mul_s2Basis1_pi_div_two_ne
+assert_no_sorry su2AdjointMatrix_su2AxisAngle_s2Basis0_s2Basis1_pi_div_four_ne
+assert_no_sorry exists_s2_axes_su2AxisAngle_mul_ne
+assert_no_sorry quatMul_two_quatOne_quatAxisAngle_quatConj_ne
+assert_no_sorry exists_unnormalized_quat_conj_quatAxisAngle_ne
 
 assert_pure_kernel _root_.PhysProof.SpecialUnitaryGroup.instContinuousMul
 assert_pure_kernel _root_.PhysProof.SpecialUnitaryGroup.instContinuousInv
@@ -4683,6 +5550,88 @@ assert_pure_kernel norm_quatNormalizedImagAxis_quatOne
 assert_pure_kernel norm_quatNormalizedImagAxis_quatOne_ne_one
 assert_pure_kernel norm_quatNormalizedImagAxis_neg_quatOne_ne_one
 assert_pure_kernel exists_unit_quat_norm_quatNormalizedImagAxis_ne_one
+assert_pure_kernel s2Basis0
+assert_pure_kernel s2Basis1
+assert_pure_kernel s2Basis2
+assert_pure_kernel s2Basis0_val
+assert_pure_kernel s2Basis1_val
+assert_pure_kernel s2Basis2_val
+assert_pure_kernel hopfSU2_one_eq_s2Basis0
+assert_pure_kernel s2Neg
+assert_pure_kernel s2Neg_val
+assert_pure_kernel s2Neg_s2Neg
+assert_pure_kernel s3AdjointS2_s2Neg
+assert_pure_kernel su2AdjointS2_s2Neg
+assert_pure_kernel s3AxisAngle
+assert_pure_kernel s3AxisAngle_val
+assert_pure_kernel su2AxisAngle
+assert_pure_kernel mulEquivSphere_su2AxisAngle
+assert_pure_kernel toSphere_su2AxisAngle
+assert_pure_kernel toR4_su2AxisAngle
+assert_pure_kernel quatMul_s3AxisAngle
+assert_pure_kernel s3AxisAngle_add
+assert_pure_kernel s3AxisAngle_zero
+assert_pure_kernel s3AxisAngle_neg
+assert_pure_kernel s3AxisAngle_inv
+assert_pure_kernel s3AxisAngle_s2Neg
+assert_pure_kernel s3AxisAngle_s2Neg_neg
+assert_pure_kernel s3AxisAngle_comm
+assert_pure_kernel su2AxisAngle_add
+assert_pure_kernel su2AxisAngle_zero
+assert_pure_kernel su2AxisAngle_pi
+assert_pure_kernel su2AxisAngle_neg
+assert_pure_kernel su2AxisAngle_inv
+assert_pure_kernel su2AxisAngle_s2Neg
+assert_pure_kernel su2AxisAngle_s2Neg_neg
+assert_pure_kernel su2AxisAngle_comm
+assert_pure_kernel su2AxisAngle_s2Basis0
+assert_pure_kernel su2AxisAngle_s2Basis0_pi_div_two
+assert_pure_kernel su2AxisAngle_s2Basis1_pi_div_two
+assert_pure_kernel quatAdjointR3_s3AxisAngle_self
+assert_pure_kernel s3AdjointS2_s3AxisAngle_self
+assert_pure_kernel quatAdjointR3_toR4_su2AxisAngle_self
+assert_pure_kernel su2AdjointS2_su2AxisAngle_self
+assert_pure_kernel quatAdjointMatrix_quatAxisAngle_mulVec_self_of_norm_eq_one
+assert_pure_kernel quatAdjointMatrix_s3AxisAngle_mulVec_self
+assert_pure_kernel su2AdjointMatrix_su2AxisAngle_mulVec_self
+assert_pure_kernel su2AdjointMatrix_su2AxisAngle
+assert_pure_kernel su2AdjointMatrix_su2AxisAngle_eq_euler_rodrigues
+assert_pure_kernel su2AdjointMatrix_su2AxisAngle_half_eq_euler_rodrigues
+assert_pure_kernel trace_quatAdjointMatrix_s3AxisAngle
+assert_pure_kernel trace_su2AdjointMatrix_su2AxisAngle
+assert_pure_kernel trace_quatAdjointMatrix_s3AxisAngle_half
+assert_pure_kernel trace_su2AdjointMatrix_su2AxisAngle_half
+assert_pure_kernel arccos_trace_quatAdjointMatrix_s3AxisAngle_half
+assert_pure_kernel arccos_trace_su2AdjointMatrix_su2AxisAngle_half
+assert_pure_kernel arccos_trace_su2AdjointMatrix_su2AxisAngle
+assert_pure_kernel quatMul_quatAxisAngle_quatConj
+assert_pure_kernel quatMul_quatAxisAngle_quatConj_of_norm_eq_one
+assert_pure_kernel quatMul_quatMul_quatAxisAngle_quatConj_of_norm_eq_one
+assert_pure_kernel quatMul_s3AxisAngle_quatConj
+assert_pure_kernel s3AxisAngle_conj
+assert_pure_kernel su2AxisAngle_conj
+assert_pure_kernel su2AdjointMatrix_su2AxisAngle_conj
+assert_pure_kernel u1Subgroup_conj_eq_su2AxisAngle_hopfSU2
+assert_pure_kernel quatAdjointR3_s3AxisAngle
+assert_pure_kernel quatAdjointR3_s3AxisAngle_half
+assert_pure_kernel quatAdjointR3_toR4_su2AxisAngle_half
+assert_pure_kernel inner_axis_quatAdjointR3_quatAxisAngle
+assert_pure_kernel inner_axis_quatAdjointR3_s3AxisAngle
+assert_pure_kernel quatAdjointR3_s3AxisAngle_of_inner_eq_zero
+assert_pure_kernel quatAdjointR3_s3AxisAngle_half_of_inner_eq_zero
+assert_pure_kernel inner_self_quatAdjointR3_quatAxisAngle
+assert_pure_kernel inner_self_quatAdjointR3_s3AxisAngle
+assert_pure_kernel inner_self_quatAdjointR3_s3AxisAngle_of_inner_eq_zero
+assert_pure_kernel inner_self_quatAdjointR3_s3AxisAngle_half_of_inner_eq_zero
+assert_pure_kernel inner_cross3_quatAdjointR3_quatAxisAngle
+assert_pure_kernel inner_cross3_quatAdjointR3_s3AxisAngle_half_of_inner_eq_zero
+assert_pure_kernel quatMul_quatAxisAngle_e3Basis0_e3Basis1_pi_div_two_ne
+assert_pure_kernel s3AxisAngle_s2Basis0_mul_s2Basis1_pi_div_two_ne
+assert_pure_kernel su2AxisAngle_s2Basis0_mul_s2Basis1_pi_div_two_ne
+assert_pure_kernel su2AdjointMatrix_su2AxisAngle_s2Basis0_s2Basis1_pi_div_four_ne
+assert_pure_kernel exists_s2_axes_su2AxisAngle_mul_ne
+assert_pure_kernel quatMul_two_quatOne_quatAxisAngle_quatConj_ne
+assert_pure_kernel exists_unnormalized_quat_conj_quatAxisAngle_ne
 
 end
 end SpecialUnitaryGroup.SU2
