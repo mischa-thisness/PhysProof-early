@@ -520,6 +520,28 @@
         "validation-as-proof"
       ],
       "scope": "Minimum existing glossary concepts for the TheoPhysEval Gemini 4 Argon local audit and compilation: formal checking, dependency scope and verification receipts. Physics-specific models, fractional delay equations, API pricing recovery and benchmark contamination are explained in the manuscript; this entry does not certify their scientific correctness."
+    },
+    "Papers/theophyseval-claude": {
+      "terms": [
+        "lean4",
+        "formal-proof-axiom",
+        "kernel-pure",
+        "axiom-closure",
+        "verification-receipt",
+        "validation-as-proof"
+      ],
+      "scope": "Minimum existing glossary concepts for The Answer Key, Compiled (TheoPhysEval run through PhysProof by Claude Opus 5.5): formal checking, dependency scope and verification receipts. The benchmark's physics, the agent-track protocol and answer-key disclosure are explained in the manuscript; this entry does not certify their scientific correctness."
+    },
+    "dashboard/src/assets/theophyseval-claude-paper.js": {
+      "terms": [
+        "lean4",
+        "formal-proof-axiom",
+        "kernel-pure",
+        "axiom-closure",
+        "verification-receipt",
+        "validation-as-proof"
+      ],
+      "scope": "Bundled web edition of Papers/theophyseval-claude (Google Fonts links stripped for the Worker CSP); same concepts and scope as the source paper."
     }
   },
   "source_domains": {
@@ -1229,6 +1251,15 @@
         "uncertainty-multiplier"
       ],
       "scope": "Quantum-information experiments and finite-state/circuit derivations."
+    },
+    "PhysProof/Validation/TheoPhysEvalClaude": {
+      "terms": [
+        "lean4",
+        "kernel-pure",
+        "axiom-closure",
+        "verification-receipt"
+      ],
+      "scope": "Kernel certificates for graded answers or entries of seven TheoPhysEval problems (three in full, four in part), proved from each problem's stated definitions (hidden-zero relations, the SLLOD multiplier, the three-hole game, quiver mutation sequences, a rational partial sum); not the physics those definitions model."
     },
     "PhysProof/Wheeler": {
       "terms": [
@@ -2545,6 +2576,12 @@
     "PhysProof/Validation/SATHardnessTest.lean",
     "PhysProof/Validation/SolarComputeTest.lean",
     "PhysProof/Validation/TestablePrediction.lean",
+    "PhysProof/Validation/TheoPhysEvalClaude/HiddenZero.lean",
+    "PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean",
+    "PhysProof/Validation/TheoPhysEvalClaude/Quivers.lean",
+    "PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean",
+    "PhysProof/Validation/TheoPhysEvalClaude/ThreeHole.lean",
+    "PhysProof/Validation/TheoPhysEvalClaudeTest.lean",
     "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
     "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
     "PhysProof/Validation/UltimateLaptopTest.lean",
