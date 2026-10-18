@@ -1,0 +1,168 @@
+{
+  "task": "claude-su2-sphere-2026-10-16",
+  "title": "SU(2) ≃ₜ S³ and SimplyConnectedSpace (SpecialUnitaryGroup 2), closing the documented SU(2) bridge",
+  "author": "Claude Fable worker loop",
+  "session_id": null,
+  "base": "f45cd1e00e2362c8768ef6c7320577d1d42d0934",
+  "branch": "claude/su2-sphere",
+  "scope": [
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+    "META/claude-su2-sphere-2026-10-16/"
+  ],
+  "files_changed": [
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+    "META/claude-su2-sphere-2026-10-16/README.md",
+    "META/claude-su2-sphere-2026-10-16/validation.json",
+    "META/claude-su2-sphere-2026-10-16/build-SU2Sphere.log.gz"
+  ],
+  "module": "PhysProof.Algebra.LieGroup.SU2Sphere",
+  "declarations": [
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.S3",
+      "kind": "abbrev",
+      "statement": "SphereCover.Sphere (EuclideanSpace ℝ (Fin 4))"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.entries_of_mem",
+      "kind": "theorem",
+      "statement": "A.val 1 1 = starRingEnd ℂ (A.val 0 0) ∧ A.val 1 0 = -(starRingEnd ℂ (A.val 0 1))"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.toR4",
+      "kind": "def",
+      "statement": "SpecialUnitaryGroup 2 → EuclideanSpace ℝ (Fin 4), A ↦ (Re A₀₀, Im A₀₀, Re A₀₁, Im A₀₁)"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.sq_sum_row_zero",
+      "kind": "theorem",
+      "statement": "(A.val 0 0).re ^ 2 + (A.val 0 0).im ^ 2 + (A.val 0 1).re ^ 2 + (A.val 0 1).im ^ 2 = 1"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.norm_toR4",
+      "kind": "theorem",
+      "statement": "‖toR4 A‖ = 1"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.continuous_toR4",
+      "kind": "theorem",
+      "statement": "Continuous toR4"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.toR4_injective",
+      "kind": "theorem",
+      "statement": "Function.Injective toR4"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.toR4_surjective_sphere",
+      "kind": "theorem",
+      "statement": "‖x‖ = 1 → ∃ A : SpecialUnitaryGroup 2, toR4 A = x"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.toSphere",
+      "kind": "def",
+      "statement": "SpecialUnitaryGroup 2 → S3"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.continuous_toSphere",
+      "kind": "theorem",
+      "statement": "Continuous toSphere"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.toSphere_injective",
+      "kind": "theorem",
+      "statement": "Function.Injective toSphere"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.toSphere_surjective",
+      "kind": "theorem",
+      "statement": "Function.Surjective toSphere"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.equivSphere",
+      "kind": "def",
+      "statement": "SpecialUnitaryGroup 2 ≃ S3"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.homeomorphSphere",
+      "kind": "def",
+      "statement": "SpecialUnitaryGroup 2 ≃ₜ S3"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.simplyConnected",
+      "kind": "theorem",
+      "statement": "SimplyConnectedSpace (SpecialUnitaryGroup 2)"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.negOne",
+      "kind": "def",
+      "statement": "SpecialUnitaryGroup 2 (the matrix -1; control only)"
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.SU2.negOne_ne_one",
+      "kind": "theorem",
+      "statement": "negOne ≠ (1 : SpecialUnitaryGroup 2)"
+    }
+  ],
+  "guards": {
+    "assert_no_sorry": 16,
+    "assert_pure_kernel": 16,
+    "note": "every theorem and def except the abbrev S3 carries both pins; the two `example` controls (identity maps to the north pole (1,0,0,0); ¬ DiscreteTopology (SpecialUnitaryGroup 2)) elaborate in the same build."
+  },
+  "build_commands": [
+    "cd /home/mischa/projects/PhysProof/.worktrees/claude-su2-sphere && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SU2Sphere"
+  ],
+  "build_exit": 0,
+  "build_log": {
+    "path": "META/claude-su2-sphere-2026-10-16/build-SU2Sphere.log.gz",
+    "compression": "gzip -9",
+    "sha256": "de605ef20e33670a07a7bef85fd9f5d74343881163ba7fb4c58db53849ee6370",
+    "final_line": "Build completed successfully (8268 jobs).",
+    "diagnostics_on_module": "no errors, no warnings; three #check info lines only",
+    "note": "The log is the wrapper's verbose output of the second (final) build; the first wrapper build after the repair already exited 0 but still carried two linter.flexible warnings, which the final simp only lists remove."
+  },
+  "axioms": [
+    "'PhysProof.SpecialUnitaryGroup.SU2.entries_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.SU2.toR4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.SU2.sq_sum_row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.SU2.norm_toR4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.SU2.continuous_toR4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.SU2.toR4_injective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.SU2.toR4_surjective_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.SU2.toSphere' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.SU2.continuous_toSphere' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.SU2.toSphere_injective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.SU2.toSphere_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.SU2.equivSphere' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.SU2.homeomorphSphere' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.SU2.simplyConnected' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.SU2.negOne' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.SU2.negOne_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.SpecialUnitaryGroup.simply_connected' depends on axioms: [propext, Classical.choice, Quot.sound, PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom✝]"
+  ],
+  "axioms_note": "The last line is a control: the untouched general-n theorem PhysProof.SpecialUnitaryGroup.simply_connected still depends on the private su_n_simply_connected_axiom, so the new module did not alter it.",
+  "sorry_count": 0,
+  "limits": [
+    "Only SimplyConnectedSpace (SpecialUnitaryGroup 2) is proved, as a separate declaration PhysProof.SpecialUnitaryGroup.SU2.simplyConnected. The private axiom su_n_simply_connected_axiom (n ≥ 2) in PhysProof/Algebra/LieGroup/MatrixLieGroup.lean is unchanged and NOT retired, and SpecialUnitaryGroup.simply_connected still routes through that axiom for every n including n = 2. No discharge, narrowing or ledger closure is claimed.",
+    "The fibration SU(n-1) → SU(n) → S^(2n-1) and the homotopy-lifting argument for n ≥ 3 are not constructed.",
+    "homeomorphSphere is a homeomorphism of topological spaces only; no group structure on S³, no Lie-group or smooth-manifold isomorphism, and no compatibility with quaternion multiplication is stated or proved.",
+    "No IsTopologicalGroup instance on SpecialUnitaryGroup 2 is proved; the topology is the subtype topology of the Pi topology on matrices as defined in MatrixLieGroup.lean.",
+    "The module is not yet imported from PhysProof.lean, so its assert_* guards do not run in the full project build until the root import lands (integrator request below).",
+    "Axiom lines were obtained with a scratch `lake env lean` file importing the built olean; `lake env lean` does not apply lakefile options, but the olean it imported is the one the wrapper build produced."
+  ],
+  "remaining_work": [
+    "Integrator: add the root import (see integrator_requests).",
+    "Separate edit, not done here: split SpecialUnitaryGroup.simply_connected in MatrixLieGroup.lean into a proved n = 2 branch (from SU2.simplyConnected) and an admitted n ≥ 3 branch, with the matching changes to Axioms/MathLibDebt.lean, Util/AxiomCarriers.lean, docs/MATHLIB-BLOCKERS-REPORT.md Gap 6 and the census.",
+    "Prose now stale (flag only): docs/ARCHITECTURE.md:184 says the SU(2) bridge remains open; the su_n_simply_connected_axiom docstring in MatrixLieGroup.lean says the explicit SU(2) ≅ S³ homeomorphism must be constructed in-house; MatrixLieGroup.lean:333 still says SU(2) ≅ S³ 'as a manifold', which is still unproved."
+  ],
+  "integrator_requests": [
+    "Add `import PhysProof.Algebra.LieGroup.SU2Sphere` to PhysProof.lean next to `import PhysProof.Algebra.LieGroup.MatrixLieGroup` (line 106 at base f45cd1e00). This one-line touch is outside the worker's permitted surface and was not made.",
+    "No ledger, census, docs or decision-record edits were made; wording in any record must not say the axiom was discharged or narrowed."
+  ],
+  "provenance": {
+    "draft": "PhysProof/Algebra/LieGroup/SU2Sphere.lean was written by a prover run that was cut off; the coordinator recovered it as WIP commit 32aa24fef (17 wrapper-build errors: unsolved goals in toR4_surjective_sphere (hU, hdet) and negOne, an invalid ▸ cast in the ¬ DiscreteTopology control, and their cascades through assert_no_sorry/assert_pure_kernel).",
+    "repair": "Repaired by the Claude Fable worker loop for task claude-su2-sphere-2026-10-16: (1) hU/hdet used `first | ring | linear_combination hsum`, but `ring` falls back to `ring_nf` and succeeds without closing the goal, so the second branch was never tried; replaced by `ring1`, then the flexible `simp` calls by the `simp only` lists reported by `simp?` (union over the four fin_cases branches). (2) negOne: `simp` left `- -1 = 1`; replaced by `rw [Matrix.conjTranspose_neg, Matrix.conjTranspose_one, neg_mul_neg, one_mul]`. (3) the `h ▸ Set.mem_univ negOne` cast replaced by a `rw [h]` membership proof and Set.mem_singleton_iff. (4) `show` → `change` in two controls (style linter). (5) the flexible `simp [toR4] at h0 h1 h2 h3` in toR4_injective replaced by its simp only form. (6) assert_pure_kernel pins added for sq_sum_row_zero, continuous_toSphere, toSphere_injective, toSphere_surjective, negOne, negOne_ne_one. No statement was changed; no sorry, axiom, Fact or degenerate witness introduced.",
+    "plan": "scratchpad plans/su2-sphere.json (verified lemma names and the checker's fixes: S3 via SphereCover.Sphere, ascribed identity control, explicit expected type for continuous_subtype_val, Matrix.of_apply/Matrix.ext under Mathlib/LinearAlgebra/Matrix/Defs.lean, Complex.conj_conj as alias of starRingEnd_self_apply); the draft already followed these.",
+    "mathlib": "v4.30.0-rc1 (lake-manifest rev 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7)"
+  },
+  "recorded_at": "2026-10-18T02:15:22Z"
+}
