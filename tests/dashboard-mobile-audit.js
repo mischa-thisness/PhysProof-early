@@ -211,6 +211,7 @@ const CHROME = {
   '/p-vs-np': '#pp-sat-mast',
   '/learning-curve': '#pp-sat-mast',
   '/math-2-0': '#pp-sat-mast',
+  '/theophyseval-claude': '#pp-sat-mast',
   // Standalone paper page. It HAS a <header class="masthead">, but MEASURED
   // (844x390, production): position static, top 30 -> -570 under scroll, i.e.
   // it scrolls away. That is a title block -- content -- not persistent
@@ -293,6 +294,7 @@ const PAPER_FOLD = {
   '/p-vs-np': '.abstract',
   '/learning-curve': '.abstract',
   '/math-2-0': '.abstract',
+  '/theophyseval-claude': '.abstract',
   '/yang-mills': '.abstract',
   '/bootstrap': '.abstract',
   '/gup': '.abstract',
