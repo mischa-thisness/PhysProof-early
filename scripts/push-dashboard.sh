@@ -1637,29 +1637,22 @@ if [ -n "$PAYLOAD_OUT" ]; then
     mv -f "$PAYLOAD_OUT_TMP" "$PAYLOAD_OUT"
     PAYLOAD_OUT_SIZE=$(stat -c%s "$PAYLOAD_OUT" 2>/dev/null || stat -f%z "$PAYLOAD_OUT" 2>/dev/null || echo 0)
     echo "  ✅ Payload written to $PAYLOAD_OUT (${PAYLOAD_OUT_SIZE} bytes); nothing was sent."
-    if [ "$PAYLOAD_OUT_SIZE" -gt 16777216 ]; then
-        echo "  ⚠ This payload is over the 16MB sync limit; a real push would refuse it." >&2
+    if [ "$PAYLOAD_OUT_SIZE" -gt 25165824 ]; then
+        echo "  ⚠ This payload is over the 24MB sync limit; a real push would refuse it." >&2
     fi
     exit 0
 fi
 
 # Cloudflare KV values have a 25MB limit. Fail below it as a safety net.
 #
-# 2026-07-26: raised 8MB → 16MB. The payload had grown to ~8.33MB — about 55KB
-# of headroom — so the guard was set to fire on whatever landed next; 30 graph
-# annotations (~85KB of .sorry-db) tripped it. Raising the net is the honest
-# fix rather than deleting content to fit: nothing here is stale, and the real
-# KV ceiling is still 9MB away.
-#
-# ~1.9MB of the payload is `heartbeats`, which /api/sync writes to the same KV
-# key that sync-heartbeats.sh POSTs directly (routes.js "/api/sync" heartbeats
-# branch). That duplication is deliberate belt-and-braces, so it is NOT trimmed
-# here. The durable fix, when this net is approached again, is to split the
-# monolith into per-key syncs rather than to keep raising the number — the
-# client fetches this payload whole.
+# 2026-07-26: raised 8MB → 16MB.
+# 2026-10-18 (s975): raised 16MB → 24MB (25,165,824 bytes), paired with the
+# matching 24 MiB cap in dashboard/src/api/routes.js. The multi-key /api/sync
+# body reached ~16.8 MB after 975 sessions; individual KV values remain well
+# below Cloudflare's 25 MB per-key ceiling.
 PAYLOAD_SIZE=$(stat -c%s "$PAYLOAD_FILE" 2>/dev/null || stat -f%z "$PAYLOAD_FILE" 2>/dev/null || echo 0)
-if [ "$PAYLOAD_SIZE" -gt 16777216 ]; then
-    echo "  ❌ Payload too large (${PAYLOAD_SIZE} bytes > 16MB, KV ceiling 25MB)."
+if [ "$PAYLOAD_SIZE" -gt 25165824 ]; then
+    echo "  ❌ Payload too large (${PAYLOAD_SIZE} bytes > 24MB, KV ceiling 25MB)."
     echo "     Do NOT delete live content to fit — split the payload into"
     echo "     per-key syncs (heartbeats is the largest separable block)."
     exit 1

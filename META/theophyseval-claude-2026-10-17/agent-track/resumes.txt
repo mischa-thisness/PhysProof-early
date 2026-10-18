@@ -1,0 +1,9 @@
+# resumed after rate limit at 2026-10-17T19:26:06Z: a81fef0ba51740c2d a3149657707638ebb a3dc69dca42770bbc a4629634a33187f8b a1abf2574d96a6fcb ac294df7258aa3a63 a7b1b913a46de4880 aa7a786a6fb025a7c a90601c5af962b5f6 ac82f2691c0310ea8 a64e147251290f244 a8872d4ee3d7ebe42 a39e499e59ddee9a4 a532ef43f2efb4492 acd8c1a9922090220 a5201f104ce739fe1 a28a5425cf9f14328; interface-transmission resume refused, fresh dispatch (old a5a3d4843af3ab874 had done no work)
+# The resume message, sent verbatim to each of the 17 agents above:
+# "Your run was interrupted by an account-level API rate limit, not by anything you did; please resume the
+# same task now. All rules from your original instructions still apply unchanged. Any background jobs or
+# containers you had started were stopped during the interruption, so check your workspace and output
+# files for partial results, restart whatever was still running, and carry on to the finished deliverables
+# (final answers, solution.tex and run-notes.md). In run-notes.md, mention that the run was interrupted and
+# resumed. Your final answer to me is the same as originally requested."
+# 17 resumed + 1 re-dispatched fresh (interface-transmission) = 18 interrupted runs.

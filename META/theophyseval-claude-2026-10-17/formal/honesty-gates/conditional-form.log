@@ -1,0 +1,123 @@
+================================================================
+CONDITIONAL-FORM TAUTOLOGY DETECTOR
+================================================================
+Scanned 767 files, 13886 theorems
+
+CONDITIONAL-FORM (24):
+----------------------------------------------------------------
+  pvmRepresentsC_not_unique_of_dyadic_twin
+    PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean:822
+    Anonymous constructor with 2/3 elements from hypotheses: F, pvmRepresentsC_congr_pvm h hrep, hne
+
+  stones_theorem [DONE] [self-annotated]
+    PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2819
+    Anonymous constructor with 3/3 elements from hypotheses: Φ, h_reverse_sa, h_forward_gen
+
+  universal_approximation_certified [DONE] [self-annotated]
+    PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean:187
+    Anonymous constructor with 2/2 elements from hypotheses: approx, hε_bound
+
+  state_to_measurement_closure_via_A2_A3 [DONE] [self-annotated]
+    PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean:230
+    Anonymous constructor with 2/2 elements from hypotheses: hA2, hA3
+
+  common_optimum_of_faithfulProxy [self-annotated]
+    PhysProof/Foundations/ProofEconomy/Goodhart.lean:210
+    Anonymous constructor with 2/3 elements from hypotheses: x, hx, hf x hx hmax
+
+  isTransport_endpoint [self-annotated]
+    PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean:700
+    Anonymous constructor with 9/10 elements from hypotheses: T, C, A, g, hT, hC, ...
+
+  cpt_theorem [DONE] [self-annotated]
+    PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:380
+    Anonymous constructor with 4/4 elements from hypotheses: Θ, h_vac, h_dom, h_intertwine
+
+  cpt_implies_equal_masses [DONE] [self-annotated]
+    PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:1711
+    Anonymous constructor with 2/2 elements from hypotheses: Θ, h_intertwine
+
+  wightman_to_haagKastler [DONE] [self-annotated]
+    PhysProof/Physics/QFT/Axioms/HaagKastler.lean:620
+    Anonymous constructor with 2/2 elements from hypotheses: hk, h_gap
+
+  OS_reconstruction [DONE] [self-annotated]
+    PhysProof/Physics/QFT/Axioms/Reconstruction.lean:1517
+    Anonymous constructor with 6/6 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt
+
+  OS_massGap_implies_Wightman_massGap [DONE] [self-annotated]
+    PhysProof/Physics/QFT/Axioms/Reconstruction.lean:1587
+    Anonymous constructor with 6/6 elements from hypotheses: H_space, hnag, hips, hcs, qft, hgap
+
+  OSReconstructionWithMassGapProperty.exists_pos_gap [self-annotated]
+    PhysProof/Physics/QFT/Axioms/Reconstruction.lean:1969
+    Anonymous constructor with 2/3 elements from hypotheses: Δ, hΔ, h.qft_hasMassGap
+
+  yang_mills_continuum_limit [DONE] [self-annotated]
+    PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean:313
+    Anonymous constructor with 5/5 elements from hypotheses: Δ, hΔ, gap, hgap_pos, hgap_tendsto
+
+  transferMatrix_positive [DONE] [self-annotated]
+    PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:354
+    Anonymous constructor with 2/2 elements from hypotheses: A, h_factor
+
+  hydrogen_hamiltonian_selfadjoint [DONE] [self-annotated]
+    PhysProof/Physics/Quantum/SchrodingerEquation.lean:402
+    Anonymous constructor with 6/6 elements from hypotheses: H_hilb, hnag, hips, hcs, T, hT
+
+  lattice_to_wightman [DONE] [self-annotated]
+    PhysProof/Targets/MassGapFromLattice.lean:1613
+    Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...
+
+  os_reconstruction_with_mass_gap [DONE] [self-annotated]
+    PhysProof/Targets/MassGapFromOS.lean:556
+    Anonymous constructor with 6/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...
+
+  neural_extends_bf_gap_detection [DONE] [self-annotated]
+    PhysProof/Targets/NeuralVerification.lean:1111
+    Anonymous constructor with 6/6 elements from hypotheses: m, W₁, b₁, W₂, b₂, h_approx
+
+  berryKeatingConjecture [DONE] [self-annotated]
+    PhysProof/Targets/RiemannHypothesis.lean:328
+    Anonymous constructor with 5/5 elements from hypotheses: H, hnag, hips, hcs, ⟨bk⟩
+
+  atoms_form_crystals [DONE] [self-annotated]
+    PhysProof/Targets/SpectralGapHierarchy.lean:191
+    Anonymous constructor with 2/2 elements from hypotheses: Δ_qcd, _hgap
+
+  spectral_gap_hierarchy [DONE] [self-annotated]
+    PhysProof/Targets/SpectralGapHierarchy.lean:244
+    Anonymous constructor with 2/2 elements from hypotheses: hgap_qcd, hgap_band
+
+  spectral_gap_halting_reduction [DONE] [self-annotated]
+    PhysProof/Targets/SpectralGapUndecidability.lean:606
+    Anonymous constructor with 3/3 elements from hypotheses: encode, h_comp, h_halting
+
+  yang_mills_existence_and_mass_gap [DONE] [self-annotated]
+    PhysProof/Targets/YangMillsMassGap.lean:266
+    Anonymous constructor with 10/10 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...
+
+  yang_mills_3d_mass_gap [DONE] [self-annotated]
+    PhysProof/Targets/YangMillsMassGap.lean:735
+    Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...
+
+TAUTOLOGICAL (3):
+----------------------------------------------------------------
+  multivariate_continuous_to_shallow_relu_uat_axiom
+    PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean:969
+    Forwards 6 hypotheses to `ShallowRelu.approx_of_continuous` with existential conclusion
+
+  polynomial_haystack_is_finite
+    PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:460
+    Forwards 3 hypotheses to `bounded_search_is_finite` with existential conclusion
+
+  gribov_no_global_gauge [DONE]
+    PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:768
+    Forwards 3 hypotheses to `gribov_no_global_gauge_axiom` with existential conclusion
+
+================================================================
+SUMMARY: 24 conditional-form, 3 tautological / 13886 total theorems
+WARNING: 21 theorems counted as 'done' are conditional-form
+Report: .conditional-form-report.json
+================================================================
+exit=0

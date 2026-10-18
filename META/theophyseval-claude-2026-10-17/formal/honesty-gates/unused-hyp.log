@@ -1,0 +1,131 @@
+================================================================
+UNUSED-HYPOTHESIS SCANNER — 337 theorems flagged
+  high-confidence (truly cosmetic): 14
+  low-confidence (implicit-use tactics may reach these): 323
+================================================================
+
+  ★ PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean:212  thermodynamic_limit_exists  [high-conf]
+    unused (3/5): hd, family, hΔ₀
+  ★ PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean:240  thermodynamic_limit_preserves_OS  [high-conf]
+    unused (3/5): hd, family, hΔ₀
+  ★ PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean:262  thermodynamic_limit_preserves_gap  [high-conf]
+    unused (3/5): hd, hΔ₀, family
+  ★ PhysProof/Physics/Quantum/BekensteinBound.lean:333  bekenstein_bounds_finiteSpectrum  [high-conf]
+    unused (2/5): hR, hE
+  ★ PhysProof/Physics/Quantum/BekensteinBound.lean:287  bekenstein_constrains_spectrum  [high-conf]
+    unused (2/5): hR, hE
+  ★ PhysProof/Foundations/Probability/BornRuleFromBits.lean:379  born_probability_consistent_with_QM  [high-conf]
+    unused (1/3): hφ
+  ★ PhysProof/Analysis/HilbertSchmidt.lean:420  compactSelfAdjoint_spectralDecomp  [high-conf]
+    unused (1/1): hcompact
+  ★ PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:1786  cpt_translation_inner_product  [high-conf]
+    unused (1/7): hv
+  ★ PhysProof/Foundations/QuantumDarwinism/Envariance.lean:958  envariance_equal_coefficients  [high-conf]
+    unused (1/2): hd
+  ★ PhysProof/Targets/NeuralVerification.lean:1284  neural_yangmills_gap_bound  [high-conf]
+    unused (1/6): hδ
+  ★ PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean:2297  norm_transport_sub_one_le'  [high-conf]
+    unused (1/3): hMnn
+  ★ PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean:5478  polyEvalBound_pointwise  [high-conf]
+    unused (1/5): hM
+  ★ PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2159  spectralGenerator_extends_borel  [high-conf]
+    unused (1/4): hG
+  ★ PhysProof/Foundations/Metatheory/GlobalWorkspace.lean:727  workspace_monitoring_sufficiency_gap  [high-conf]
+    unused (1/1): u
+  · PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean:107  RectSubRect  [low-conf]
+    unused (6/6): x₀_le_x₁, x₁_le_x₂, x₂_le_x₃, y₀_le_y₁, y₁_le_y₂, y₂_le_y₃
+  · PhysProof/Geometry/FiberBundle/GeneralC1Assembly.lean:95  cubicCoeff_nonneg  [low-conf]
+    unused (6/6): hρA, hμA, hκA, hρB, hμB, hκB
+  · PhysProof/Geometry/FiberBundle/GeneralC1Assembly.lean:126  prodErr2_le_cubic  [low-conf]
+    unused (6/8): hρA, hμA, hκA, hρB, hμB, hκB
+  · PhysProof/Geometry/FiberBundle/GeneralC1Assembly.lean:117  prodErr2_nonneg  [low-conf]
+    unused (6/6): h0rA, h0mA, h0qA, h0rB, h0mB, h0qB
+  · PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean:167  add_four_le_add_two_mul_of_le  [low-conf]
+    unused (4/4): h₁, h₂, h₃, h₄
+  · PhysProof/Foundations/ItFromBit/TuringComplete.lean:1092  bfMultiStep_bfSplitR  [low-conf]
+    unused (4/8): hd1, hd2, hle, hne_d
+  · PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean:592  gw170817_chirp_mass_envelope_derived  [low-conf]
+    unused (4/6): h1lo, h1hi, h2lo, h2hi
+  · PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean:3191  prodErr_nonneg  [low-conf]
+    unused (4/4): hrA, hmA, hrB, hmB
+  · PhysProof/Foundations/QuantumDarwinism/Envariance.lean:1074  born_rule_from_envariance  [low-conf]
+    unused (3/7): hd, hprob_nonneg, henv_axiom
+  · PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean:242  livDispersion_deviation_antitone  [low-conf]
+    unused (3/6): hE, h1, h12
+  · PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:1066  phases14_phase6_gives_expected  [low-conf]
+    unused (3/7): hc8, hc9, hc10
+  · PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean:3104  prodErr_le_of_le  [low-conf]
+    unused (3/12): hε1, hrA0, hmA0
+  · PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean:3156  prodErr_le_of_le'  [low-conf]
+    unused (3/14): hε1, hrA0, hmA0
+  · PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean:144  redundancy_le_of_capacity_classical  [low-conf]
+    unused (3/8): hδ0, hδ1, hL
+  · PhysProof/Validation/Measurement.lean:219  Measurement.addValues_interval_contains  [low-conf]
+    unused (2/6): hx, hy
+  · PhysProof/Validation/Measurement.lean:301  Measurement.subValues_interval_contains  [low-conf]
+    unused (2/6): hx, hy
+  · PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:325  RectanglePullToNhdOfPole  [low-conf]
+    unused (2/3): zRe_lt_wRe, zIm_lt_wIm
+  · PhysProof/Foundations/Cognition/A2Constraint.lean:186  a2LandauerAt_entailed_by_physics  [low-conf]
+    unused (2/6): hT, hl
+  · PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean:158  ab_phase_n_fluxons  [low-conf]
+    unused (2/4): he, hℏ
+  · PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean:152  ab_phase_one_fluxon  [low-conf]
+    unused (2/3): he, hℏ
+  · PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean:50  activationProbability_le_uniform  [low-conf]
+    unused (2/2): hβ, hs
+  · PhysProof/Foundations/ProofEconomy/FilterPrecision.lean:508  base_lt_searchSuccess  [low-conf]
+    unused (2/3): hp0, hk
+  · PhysProof/Physics/Quantum/BekensteinBound.lean:216  bekensteinBound_pos  [low-conf]
+    unused (2/4): hR, hE
+  · PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean:322  casBroadcastH_minSufficientFraction  [low-conf]
+    unused (2/6): hδ0, hδ1
+  · PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1261  cauchySeq_stepApprox_fixed  [low-conf]
+    unused (2/8): hC, hf
+  · PhysProof/Foundations/ProofEconomy/Renewal.lean:904  contamination_yield_lt_stock  [low-conf]
+    unused (2/2): hP, hr
+  · PhysProof/Analysis/UnboundedOperator/HilleYosida.lean:2618  dissipative_resolvent_doubling  [low-conf]
+    unused (2/6): hs', hs'_lt
+  · PhysProof/Algebra/LieGroup/CompactSimple.lean:710  dynkinType_rank_dim_classifies  [low-conf]
+    unused (2/4): hr, hd
+  · PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean:609  effective_stringTension_even_box_bounds  [low-conf]
+    unused (2/10): hI1, hJ1
+  · PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean:1205  eigenvalues_in_top_range_ge_bottom  [low-conf]
+    unused (2/5): hm, hm_pos
+  · PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:115  energy_from_quantization  [low-conf]
+    unused (2/4): hd, hshell
+  · PhysProof/Foundations/ComputableAnalysis/SturmCount.lean:187  eq_iff_even_iff_even  [low-conf]
+    unused (2/2): h1, h2
+  · PhysProof/Foundations/ProofEconomy/Renewal.lean:554  faster_ahead_at_every_step  [low-conf]
+    unused (2/4): hr, hss
+  · PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:145  flux_quantum_cooper_pair  [low-conf]
+    unused (2/3): he, hℏ
+  · PhysProof/Analysis/ModularTheory/FourierKernels.lean:211  gaussianCutoff_antitone_abs  [low-conf]
+    unused (2/3): hs, hr
+  · PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:195  ground_polynomial_witness  [low-conf]
+    unused (2/2): ha, ha1
+  · PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean:659  gw170817_total_mass_floor_derived  [low-conf]
+    unused (2/4): hm1, hm2
+  · PhysProof/Geometry/FiberBundle/UnitaryBundleLiftStatementAudit.lean:112  identification_existential_gameable  [low-conf]
+    unused (2/3): hε, hK
+  · PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:725  initial_real  [low-conf]
+    unused (2/5): hC, hS
+  · PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:527  laughlin_pumped_charge  [low-conf]
+    unused (2/5): he, hh
+  · PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean:87  log_one_add_le_add_log_two_of_le_exp  [low-conf]
+    unused (2/3): hy, hxy
+  · PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:611  mooreRead_half_flux_pumped_charge  [low-conf]
+    unused (2/5): he, hh
+  · PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean:6237  neural_certified_gap_detection  [low-conf]
+    unused (2/4): hn, hε
+  · PhysProof/Physics/Quantum/TsirelsonBound.lean:199  norm_commutator_le_two  [low-conf]
+    unused (2/4): hx, hy
+  · PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean:714  norm_rectHolonomy_sub_area_le  [low-conf]
+    unused (2/7): hS1, hT1
+  · PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean:187  one_add_le_three_mul_one_add_of_le_two_mul_max  [low-conf]
+    unused (2/2): hx, hr
+  ... and 277 more (see .unused-hypothesis-report.json)
+
+  ★ = high-confidence (truly cosmetic); · = low-confidence (implicit-use tactics in body)
+================================================================
+exit=0

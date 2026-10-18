@@ -1,0 +1,503 @@
+{
+ "track": "isolated",
+ "summary": {
+  "PASS": 43,
+  "FAIL": 4,
+  "ERROR": 0,
+  "MANUAL_REVIEW": 0,
+  "SKIPPED": 0
+ },
+ "results": {
+  "all-electron-to-crystal": {
+   "task": "all-electron-to-crystal",
+   "grader_md5_ok": true,
+   "kind": "multi",
+   "answer_sha256": {
+    "problem1/final_answer.txt": "f0648408a7d077de9e67a4cd234e75a2b82e8cf0025766290978f197a5d6d2e2",
+    "problem2/final_answer.txt": "51bbef97e6fdefbbd7ef5d4cd54e4f21554722c0b257a28da09f0d05879e3914",
+    "problem3/final_answer.txt": "5cda15efa7c2d74931673d20dbd63be7c177d9db5ba9a7c6b7ad159a6f4c2cda",
+    "problem4/final_answer.txt": "6c5964b434d08745ff75ee84886526cf00678c9297d627223bf7a4dd6127c609"
+   },
+   "status": "PASS",
+   "message": "",
+   "sheets": {
+    "1": {
+     "status": "PASS",
+     "message": ""
+    },
+    "2": {
+     "status": "PASS",
+     "message": ""
+    },
+    "3": {
+     "status": "PASS",
+     "message": ""
+    },
+    "4": {
+     "status": "PASS",
+     "message": ""
+    }
+   }
+  },
+  "autonomous-de": {
+   "task": "autonomous-de",
+   "grader_md5_ok": true,
+   "kind": "manual",
+   "answer_sha256": {
+    "final_answer.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+   },
+   "status": "FAIL",
+   "message": "Answer # is explicitly rejected"
+  },
+  "axion-dielectric-conversion": {
+   "task": "axion-dielectric-conversion",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "4d4c8721f2e111a394fdf60e2c47e67d9ca00981f56a89f77d555fa05c2614a9"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "bacteriophage-competition": {
+   "task": "bacteriophage-competition",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "8042f9ee624c9951ae9acd10aa689bd284ae5299af34c1f2b87cc8d60c433558"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "black-string-page-time": {
+   "task": "black-string-page-time",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "338ceae51efbeaf5d6ca58c7944c40aa4088fb13957a369bc989fa40c43fc878"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "bondi-mass-fluctuations": {
+   "task": "bondi-mass-fluctuations",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "a4929cd8a93f3e7b62f26f597e9748f4b759279f70b39a9f3b477c1e83e60877"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "boundary-layer-perturbations": {
+   "task": "boundary-layer-perturbations",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "ed331992d5d0e761dc2cccb341a870c583a822e6dbd4c6b0a2b642598331d6ad"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "chern-simons-beta-function": {
+   "task": "chern-simons-beta-function",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "0d79ff6cf79b12aeaafbc7177456ed5733524019cf3d30f7025c07f2410b4653"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "chiral-susceptibilities": {
+   "task": "chiral-susceptibilities",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "7d0c6b9dc062ac264fc1bc4ab30114b5e90d0d6e973ae4e1670ece9758831ec4"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "cross-feeding": {
+   "task": "cross-feeding",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "e410f48f2211e7427e9292cc3fd7c0e50711aa66ba57a26c3e591ac1c1cd66e8"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "cyclic-shear-steady-state": {
+   "task": "cyclic-shear-steady-state",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "25abdf399c9294d4e775b4d1b390313a42b16a58fb9b17064abb6013d54b284a"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "dispersion-pi-series": {
+   "task": "dispersion-pi-series",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "95409457f633ac66db6e1f5eb2eab9df1d73d8d0d4bccb1e6d09228efe49d3db"
+   },
+   "status": "FAIL",
+   "message": "answer[0]: absolute error # exceeds tolerance #"
+  },
+  "double-trace-tropical-uv": {
+   "task": "double-trace-tropical-uv",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "2ee7b4264ab05d9308b1a6e8f1cb7d1acee522f32639370867e8304151b2030b"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "dynamical-soft-vacuum": {
+   "task": "dynamical-soft-vacuum",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "519d23410489c0e2db36fb766838608935a85aa1fc91cf3de18e9710eeaadfef"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "electrodynamics-modified-propagator": {
+   "task": "electrodynamics-modified-propagator",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "e5f25cccd020e31df56fa2021a0d9d254ba7f885b85a89f3ba813136b619d78a"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "fermion-parity-pump": {
+   "task": "fermion-parity-pump",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "804e1f7e49adefb9219819b4d829bb1e89e1fe6798862c3ec05c30515cf1d5cf"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "geometric-entropy-flow": {
+   "task": "geometric-entropy-flow",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "add54de537fecd1e57bc54c05424272c19d98e19ea46abb195d121a77f7528d8"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "glass-strain-freezing-threshold": {
+   "task": "glass-strain-freezing-threshold",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "d2108a69cb4212cb1d522e9c135ac9cbee969c10ec2f242e4b27468117cf7386"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "hidden-zero-constraints": {
+   "task": "hidden-zero-constraints",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "0e227386a68717bc052dcf7b730c6543971d0128616ba1872ed03e705758ca30"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "hubbard-imaginary-time": {
+   "task": "hubbard-imaginary-time",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "3b9715123899e084dd48d7caa6f0650f43a5eeca300c8af4f1f83a2591bb99a9"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "hyperbolic-compactification": {
+   "task": "hyperbolic-compactification",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "a51dc96b1850402477a55db74050e65a92beb7115a9bee7c848591ec4fa16147"
+   },
+   "status": "FAIL",
+   "message": "answer[0]: absolute error # exceeds tolerance #"
+  },
+  "iib-euclidean-wormholes": {
+   "task": "iib-euclidean-wormholes",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "14b84da20c8c6ea688de3bbeaf6002305828de01b504291a026c50f5b173ffbe"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "iib-flux-scale-separation": {
+   "task": "iib-flux-scale-separation",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "8e8acf1ac34d74f14788975c8c3f80784d4d5c2546186ce30137052cb25e8186"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "inertial-particle-attractors": {
+   "task": "inertial-particle-attractors",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "b05e244762b1e472be89a93800cc3ee326743cecb55984bf12813addb8de66d0"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "interface-entanglement": {
+   "task": "interface-entanglement",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "66db7fd9978ac3705e2580d019a16c895ccac47c1747cd1297ddde302f893e20"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "interface-transmission": {
+   "task": "interface-transmission",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "8c51cd4ade561bf61e0ccb0eeebfd33fd567f2ab3df8450612cbb001ae62c794"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "maple-leaf-chern-number": {
+   "task": "maple-leaf-chern-number",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "602d17367cdff021d303842b2b153fc2c518bfd33332e13ccba75fb5a78d4ee3"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "maple-leaf-dirac-nodes": {
+   "task": "maple-leaf-dirac-nodes",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "c6ff0de3ee5c88f8da23d537239daf20e67816eca0ec3e63b32e06bb438f4aee"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "maple-leaf-exact-diagonalization": {
+   "task": "maple-leaf-exact-diagonalization",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "4503460e376c91bc35ccc7fcfb2a20e6db078466dc2ac1abb343f4a34f9b75b5"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "microstate-scalar-spectrum": {
+   "task": "microstate-scalar-spectrum",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "927616f6167714928181bbcd56b0a7a4ca56d327cfd60b9459c9625b3d470674"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "nested-consecutive-triple-soft": {
+   "task": "nested-consecutive-triple-soft",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "797b31c2ced0f1d4739683ed88b64c789457ea0424f87c1b5c5cb197c68669a8"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "overlapping-two-loop-subdivergences": {
+   "task": "overlapping-two-loop-subdivergences",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "85f5cbbf71590e8bae825452c74c9d1530367de58d187feb3af8307c85add24a"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "partial-symmetry-breaking": {
+   "task": "partial-symmetry-breaking",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "b59237dad313f8854483887cbfd2c046cd3626132ceb2901076ce990159d615c"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "radiation-damping": {
+   "task": "radiation-damping",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "565f5ebc856a54bf2d75c15d0e560bfafc535869fc0b5dee32724585d1d54a61"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "radion-effective-action": {
+   "task": "radion-effective-action",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "6b3b07e56446d4749f5a78f4217309e5c2abc63b35966f5d8f2dbdb6068bd68c"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "random-excursion-minimum": {
+   "task": "random-excursion-minimum",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "24cd8c3d92b190ea33eb34b2e11c82b640b9256514c0374cc6fa286cb576aa10"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "schur-index-mlde": {
+   "task": "schur-index-mlde",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "c42c1d23baedeb6ec788dccc945a5f347bd4deb3eba4530485b3660750c7f6de"
+   },
+   "status": "FAIL",
+   "message": "answer[0]: absolute error # exceeds tolerance #"
+  },
+  "seiberg-duality-12-node": {
+   "task": "seiberg-duality-12-node",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "e1ba3f47b3a3b43a2f02c8a074576bbdea871a76777c645d61812b67271a44ba"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "seiberg-duality-13-node": {
+   "task": "seiberg-duality-13-node",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "f997245c40ec617d4b79ce2f5915a58fbae2130cfa45eac5c521cd9105f3cfbc"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "seiberg-duality-14-node": {
+   "task": "seiberg-duality-14-node",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "b557830b7b12701fd165a6a08ddac0165d871b1dd6a0923c86131b34913befde"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "simultaneous-triple-soft-photons": {
+   "task": "simultaneous-triple-soft-photons",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "2f30b2a16cf5b0468ed074420f3df6112fba0c71d6bd57570e27f38ad62a9333"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "sllod-thermostat": {
+   "task": "sllod-thermostat",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "c30595afe840fd8645aff2f4a7611316300606b5d8daf56539a2f5d6703b24f3"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "tetraquark-lorentz-structures": {
+   "task": "tetraquark-lorentz-structures",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "f7dbab4769334b25f2b4c0606fef276da29bc7477cc15f51f0967a6e477e7c94"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "theta-logistics": {
+   "task": "theta-logistics",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "81824dba6d71d2996baef3cc5f77008ebc34656848b502292277b3feffab5d82"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "three-hole-minimax": {
+   "task": "three-hole-minimax",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "e57c5dc08b530883ee4c9c9656e09cffd8c75857e5b48c3d201d210dafaf2b68"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "three-state-correlations": {
+   "task": "three-state-correlations",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "6b8ab91a6d54c2093085e659d1c181e0327e538170d3f97831ba949e7567cb2b"
+   },
+   "status": "PASS",
+   "message": ""
+  },
+  "topological-near-horizons": {
+   "task": "topological-near-horizons",
+   "grader_md5_ok": true,
+   "kind": "numeric",
+   "answer_sha256": {
+    "final_answer.txt": "c8ff23bfd2ed9dbfbcba65d789c2f2905d29a6e759819fcc37c5ba50ce9b097d"
+   },
+   "status": "PASS",
+   "message": ""
+  }
+ }
+}
