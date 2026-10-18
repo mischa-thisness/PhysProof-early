@@ -6133,6 +6133,765 @@ theorem exists_creation_domain_escaper (f : h) (hf : f ≠ 0) :
 
 end DomainEscaper
 
+/-! ### Abstract Segal Field & Conjugate Momentum Operator Algebra (session 977)
+
+The abstract Segal field operator `Φ(f) = a(f) + a†(f)` and conjugate momentum
+`Π(f) = -i(a(f) - a†(f))` on `BoseFockSpace h` over any one-particle Hilbert
+space `h`. On the dense finite-particle domain `finiteParticle h`:
+- Both `Φ(f)` and `Π(f)` preserve `finiteParticle h`, are `ℂ`-linear in the
+  Fock-state argument, real-linear in the test-function argument `f : h`, and
+  are formally symmetric (`⟨Φ(f)Ψ₁, Ψ₂⟩ = ⟨Ψ₁, Φ(f)Ψ₂⟩` and
+  `⟨Π(f)Ψ₁, Ψ₂⟩ = ⟨Ψ₁, Π(f)Ψ₂⟩`).
+- Creation operators commute (`[a†(f), a†(g)] = 0`) and annihilation operators
+  commute (`[a(f), a(g)] = 0`) on `finiteParticle h`.
+- The Segal field commutator satisfies
+  `[Φ(f), Φ(g)] Ψ = (⟨f, g⟩ - ⟨g, f⟩) • Ψ`,
+  the operator-algebraic core of bosonic microcausality / locality: `Φ(f)` and
+  `Φ(g)` commute on `finiteParticle h` whenever `⟨f, g⟩ = ⟨g, f⟩` (i.e.
+  `Im⟨f, g⟩ = 0`), and fail to commute on the vacuum whenever `⟨f, g⟩ ≠ ⟨g, f⟩`
+  (in particular for `g = i • f` with `f ≠ 0`).
+- Vacuum expectation values: the 1-point function vanishes
+  (`⟨Ω, Φ(f)Ω⟩ = 0`), and the 2-point function equals the one-particle inner
+  product (`⟨Ω, Φ(f)Φ(g)Ω⟩ = ⟨Φ(f)Ω, Φ(g)Ω⟩ = ⟨f, g⟩`, with `‖Φ(f)Ω‖ = ‖f‖`).
+- The canonical equal-time field–momentum commutator satisfies
+  `[Φ(f), Π(g)] Ψ = (i (⟨f, g⟩ + ⟨g, f⟩)) • Ψ`. -/
+
+section SegalFieldAlgebra
+
+variable {h}
+
+/-- Predicate for finite-particle states in `BoseFockSpace h`, i.e., membership in
+    the dense submodule `finiteParticle h` (`∃ N, ∀ n, N ≤ n → Ψ.1 n = 0`). -/
+abbrev hasFiniteParticles (Ψ : BoseFockSpace h) : Prop :=
+  Ψ ∈ finiteParticle h
+
+theorem hasFiniteParticles_iff {Ψ : BoseFockSpace h} :
+    hasFiniteParticles Ψ ↔ ∃ N, ∀ n, N ≤ n → Ψ.1 n = 0 := Iff.rfl
+
+theorem vacuum_hasFiniteParticles : hasFiniteParticles (vacuum h) :=
+  vacuum_mem_finiteParticle h
+
+theorem zero_hasFiniteParticles : hasFiniteParticles (0 : BoseFockSpace h) :=
+  Submodule.zero_mem (finiteParticle h)
+
+theorem hasFiniteParticles_add {Ψ₁ Ψ₂ : BoseFockSpace h}
+    (h₁ : hasFiniteParticles Ψ₁) (h₂ : hasFiniteParticles Ψ₂) :
+    hasFiniteParticles (Ψ₁ + Ψ₂) :=
+  Submodule.add_mem (finiteParticle h) h₁ h₂
+
+theorem hasFiniteParticles_neg {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) : hasFiniteParticles (-Ψ) :=
+  Submodule.neg_mem (finiteParticle h) hΨ
+
+theorem hasFiniteParticles_sub {Ψ₁ Ψ₂ : BoseFockSpace h}
+    (h₁ : hasFiniteParticles Ψ₁) (h₂ : hasFiniteParticles Ψ₂) :
+    hasFiniteParticles (Ψ₁ - Ψ₂) :=
+  Submodule.sub_mem (finiteParticle h) h₁ h₂
+
+theorem hasFiniteParticles_smul (c : ℂ) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) : hasFiniteParticles (c • Ψ) :=
+  Submodule.smul_mem (finiteParticle h) c hΨ
+
+theorem creation_preserve_finiteParticles (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) : hasFiniteParticles (creation h f Ψ) :=
+  creation_mem_finiteParticle h f hΨ
+
+theorem annihilation_preserve_finiteParticles (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) : hasFiniteParticles (annihilation h f Ψ) :=
+  annihilation_mem_finiteParticle h f hΨ
+
+/-! #### Sector-level test-function linearity and creation/annihilation commutativity -/
+
+private lemma fin_cons_update_zero {α : Type*} {n : ℕ} (f g : α) (v : Fin n → α) :
+    Function.update (Fin.cons f v : Fin (n + 1) → α) 0 g = (Fin.cons g v : Fin (n + 1) → α) := by
+  ext j; refine Fin.cases ?_ (fun i => ?_) j <;> simp
+
+private lemma creationComponent_add_left (f g : h) (n : ℕ) (x : BosonNParticleSpaceAlg h n) :
+    creationComponent h (f + g) n x =
+    creationComponent h f n x + creationComponent h g n x := by
+  suffices key : creationComponent h (f + g) n =
+      creationComponent h f n + creationComponent h g n from
+    LinearMap.congr_fun key x
+  refine LinearMap.ext_on
+    (SymmetricPower.span_tprod_eq_top (R := ℂ) (ι := Fin n) (M := h)) ?_
+  rintro _ ⟨v, rfl⟩
+  change creationComponent h (f + g) n (SymmetricPower.tprod ℂ v) =
+    creationComponent h f n (SymmetricPower.tprod ℂ v) +
+    creationComponent h g n (SymmetricPower.tprod ℂ v)
+  rw [creationComponent_tprod, creationComponent_tprod, creationComponent_tprod]
+  have h1 := (SymmetricPower.tprod ℂ (ι := Fin (n + 1)) (M := h)).map_update_add
+    (Fin.cons f v) 0 f g
+  simpa [fin_cons_update_zero] using h1
+
+private lemma creationComponent_smul_left (c : ℂ) (f : h) (n : ℕ)
+    (x : BosonNParticleSpaceAlg h n) :
+    creationComponent h (c • f) n x = c • creationComponent h f n x := by
+  suffices key : creationComponent h (c • f) n = c • creationComponent h f n from
+    LinearMap.congr_fun key x
+  refine LinearMap.ext_on
+    (SymmetricPower.span_tprod_eq_top (R := ℂ) (ι := Fin n) (M := h)) ?_
+  rintro _ ⟨v, rfl⟩
+  change creationComponent h (c • f) n (SymmetricPower.tprod ℂ v) =
+    c • creationComponent h f n (SymmetricPower.tprod ℂ v)
+  rw [creationComponent_tprod, creationComponent_tprod]
+  have h1 := (SymmetricPower.tprod ℂ (ι := Fin (n + 1)) (M := h)).map_update_smul
+    (Fin.cons f v) 0 c f
+  simpa [fin_cons_update_zero] using h1
+
+private lemma creationComponent_comm (f g : h) (n : ℕ) (x : BosonNParticleSpaceAlg h n) :
+    creationComponent h f (n + 1) (creationComponent h g n x) =
+    creationComponent h g (n + 1) (creationComponent h f n x) := by
+  suffices key : (creationComponent h f (n + 1)).comp (creationComponent h g n) =
+      (creationComponent h g (n + 1)).comp (creationComponent h f n) from
+    LinearMap.congr_fun key x
+  refine LinearMap.ext_on
+    (SymmetricPower.span_tprod_eq_top (R := ℂ) (ι := Fin n) (M := h)) ?_
+  rintro _ ⟨v, rfl⟩
+  change creationComponent h f (n + 1) (creationComponent h g n (SymmetricPower.tprod ℂ v)) =
+    creationComponent h g (n + 1) (creationComponent h f n (SymmetricPower.tprod ℂ v))
+  rw [creationComponent_tprod, creationComponent_tprod,
+      creationComponent_tprod, creationComponent_tprod]
+  let σ : Equiv.Perm (Fin (n + 2)) := Equiv.swap 0 (Fin.succ 0)
+  have hswap : (Fin.cons f (Fin.cons g v) : Fin (n + 2) → h) =
+      (Fin.cons g (Fin.cons f v)) ∘ σ := by
+    funext j
+    refine Fin.cases ?_ (fun j' => ?_) j
+    · simp [σ]
+    · refine Fin.cases ?_ (fun k => ?_) j'
+      · simp [σ]
+      · have h1 : (Fin.succ (Fin.succ k) : Fin (n + 2)) ≠ 0 := Fin.succ_ne_zero _
+        have h2 : (Fin.succ (Fin.succ k) : Fin (n + 2)) ≠ Fin.succ 0 :=
+          fun heq => Fin.succ_ne_zero k (Fin.succ_injective _ heq)
+        have hσ : σ (Fin.succ (Fin.succ k)) = Fin.succ (Fin.succ k) :=
+          Equiv.swap_apply_of_ne_of_ne h1 h2
+        simp [Function.comp_apply, hσ]
+  rw [hswap]
+  exact SymmetricPower.tprod_equiv σ (Fin.cons g (Fin.cons f v))
+
+private lemma creationH_add_left (f g : h) (n : ℕ) (y : BosonNParticleSpace h n) :
+    creationH h (f + g) n y = creationH h f n y + creationH h g n y := by
+  refine UniformSpace.Completion.induction_on y ?_ (fun a => ?_)
+  · exact isClosed_eq (creationH h (f + g) n).continuous
+      ((creationH h f n).continuous.add (creationH h g n).continuous)
+  · rw [show creationH h (f + g) n ((a : BosonNParticleSpaceAlg h n) :
+            UniformSpace.Completion (BosonNParticleSpaceAlg h n))
+          = ((creationComponentL h (f + g) n a : BosonNParticleSpaceAlg h (n + 1)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (n + 1)))
+        from (creationComponentL h (f + g) n).completion_apply_coe a,
+        show creationH h f n ((a : BosonNParticleSpaceAlg h n) :
+            UniformSpace.Completion (BosonNParticleSpaceAlg h n))
+          = ((creationComponentL h f n a : BosonNParticleSpaceAlg h (n + 1)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (n + 1)))
+        from (creationComponentL h f n).completion_apply_coe a,
+        show creationH h g n ((a : BosonNParticleSpaceAlg h n) :
+            UniformSpace.Completion (BosonNParticleSpaceAlg h n))
+          = ((creationComponentL h g n a : BosonNParticleSpaceAlg h (n + 1)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (n + 1)))
+        from (creationComponentL h g n).completion_apply_coe a]
+    erw [← UniformSpace.Completion.coe_add (creationComponentL h f n a)
+          (creationComponentL h g n a)]
+    congr 1
+    exact creationComponent_add_left f g n a
+
+private lemma creationH_smul_left (c : ℂ) (f : h) (n : ℕ) (y : BosonNParticleSpace h n) :
+    creationH h (c • f) n y = c • creationH h f n y := by
+  refine UniformSpace.Completion.induction_on y ?_ (fun a => ?_)
+  · exact isClosed_eq (creationH h (c • f) n).continuous
+      (continuous_const.smul (creationH h f n).continuous)
+  · rw [show creationH h (c • f) n ((a : BosonNParticleSpaceAlg h n) :
+            UniformSpace.Completion (BosonNParticleSpaceAlg h n))
+          = ((creationComponentL h (c • f) n a : BosonNParticleSpaceAlg h (n + 1)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (n + 1)))
+        from (creationComponentL h (c • f) n).completion_apply_coe a,
+        show creationH h f n ((a : BosonNParticleSpaceAlg h n) :
+            UniformSpace.Completion (BosonNParticleSpaceAlg h n))
+          = ((creationComponentL h f n a : BosonNParticleSpaceAlg h (n + 1)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (n + 1)))
+        from (creationComponentL h f n).completion_apply_coe a,
+        show creationComponentL h (c • f) n a = c • creationComponentL h f n a
+        from creationComponent_smul_left c f n a]
+    exact UniformSpace.Completion.coe_smul c (creationComponentL h f n a)
+
+private lemma creationH_zero_left (n : ℕ) (y : BosonNParticleSpace h n) :
+    creationH h (0 : h) n y = 0 := by
+  rw [← zero_smul ℂ (0 : h), creationH_smul_left, zero_smul]
+
+private lemma creationH_neg_left (f : h) (n : ℕ) (y : BosonNParticleSpace h n) :
+    creationH h (-f) n y = - creationH h f n y := by
+  rw [← neg_one_smul ℂ f, creationH_smul_left, neg_one_smul]
+
+private lemma creationH_comm (f g : h) (n : ℕ) (y : BosonNParticleSpace h n) :
+    creationH h f (n + 1) (creationH h g n y) =
+    creationH h g (n + 1) (creationH h f n y) := by
+  refine UniformSpace.Completion.induction_on y ?_ (fun a => ?_)
+  · exact isClosed_eq
+      ((creationH h f (n + 1)).continuous.comp (creationH h g n).continuous)
+      ((creationH h g (n + 1)).continuous.comp (creationH h f n).continuous)
+  · rw [show creationH h g n ((a : BosonNParticleSpaceAlg h n) :
+            UniformSpace.Completion (BosonNParticleSpaceAlg h n))
+          = ((creationComponentL h g n a : BosonNParticleSpaceAlg h (n + 1)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (n + 1)))
+        from (creationComponentL h g n).completion_apply_coe a,
+        show creationH h f (n + 1)
+            ((creationComponentL h g n a : BosonNParticleSpaceAlg h (n + 1)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (n + 1)))
+          = ((creationComponentL h f (n + 1) (creationComponentL h g n a) :
+              BosonNParticleSpaceAlg h (n + 2)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (n + 2)))
+        from (creationComponentL h f (n + 1)).completion_apply_coe (creationComponentL h g n a),
+        show creationH h f n ((a : BosonNParticleSpaceAlg h n) :
+            UniformSpace.Completion (BosonNParticleSpaceAlg h n))
+          = ((creationComponentL h f n a : BosonNParticleSpaceAlg h (n + 1)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (n + 1)))
+        from (creationComponentL h f n).completion_apply_coe a,
+        show creationH h g (n + 1)
+            ((creationComponentL h f n a : BosonNParticleSpaceAlg h (n + 1)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (n + 1)))
+          = ((creationComponentL h g (n + 1) (creationComponentL h f n a) :
+              BosonNParticleSpaceAlg h (n + 2)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (n + 2)))
+        from (creationComponentL h g (n + 1)).completion_apply_coe (creationComponentL h f n a)]
+    congr 1
+    exact creationComponent_comm f g n a
+
+private lemma annihilationH_add_left (f g : h) (n : ℕ) (y : BosonNParticleSpace h (n + 1)) :
+    annihilationH h (f + g) n y = annihilationH h f n y + annihilationH h g n y := by
+  apply ext_inner_left ℂ; intro x
+  rw [← creationH_adjoint, creationH_add_left, inner_add_left,
+      creationH_adjoint, creationH_adjoint, ← inner_add_right]
+
+private lemma annihilationH_smul_left (c : ℂ) (f : h) (n : ℕ)
+    (y : BosonNParticleSpace h (n + 1)) :
+    annihilationH h (c • f) n y = starRingEnd ℂ c • annihilationH h f n y := by
+  apply ext_inner_left ℂ; intro x
+  rw [← creationH_adjoint, creationH_smul_left, inner_smul_left,
+      creationH_adjoint, ← inner_smul_right]
+
+private lemma annihilationH_zero_left (n : ℕ) (y : BosonNParticleSpace h (n + 1)) :
+    annihilationH h (0 : h) n y = 0 := by
+  rw [← zero_smul ℂ (0 : h), annihilationH_smul_left, map_zero, zero_smul]
+
+private lemma annihilationH_neg_left (f : h) (n : ℕ) (y : BosonNParticleSpace h (n + 1)) :
+    annihilationH h (-f) n y = - annihilationH h f n y := by
+  rw [← neg_one_smul ℂ f, annihilationH_smul_left, map_neg, map_one, neg_one_smul]
+
+private lemma annihilationH_comm (f g : h) (n : ℕ) (y : BosonNParticleSpace h (n + 2)) :
+    annihilationH h f n (annihilationH h g (n + 1) y) =
+    annihilationH h g n (annihilationH h f (n + 1) y) := by
+  apply ext_inner_left ℂ; intro x
+  rw [← creationH_adjoint, ← creationH_adjoint, creationH_comm,
+      creationH_adjoint, creationH_adjoint]
+
+/-! #### Fock-level creation and annihilation algebra on the finite-particle domain -/
+
+/-- Alias for `vacuum_annihilation` with implicit `h`: `a(f)|0⟩ = 0`. -/
+theorem annihilation_vacuum (f : h) : annihilation h f (vacuum h) = 0 :=
+  vacuum_annihilation h f
+
+/-- Creation of the zero test function vanishes on all of Fock space: `a†(0)Ψ = 0`. -/
+theorem creation_zero_left (Ψ : BoseFockSpace h) : creation h (0 : h) Ψ = 0 := by
+  apply Subtype.ext; funext n
+  change (creation h (0 : h) Ψ).1 n = 0
+  simp only [creation]
+  split
+  · match n with
+    | 0 => rfl
+    | k + 1 => exact creationH_zero_left k (Ψ.1 k)
+  · rfl
+
+/-- Annihilation of the zero test function vanishes on all of Fock space: `a(0)Ψ = 0`. -/
+theorem annihilation_zero_left (Ψ : BoseFockSpace h) : annihilation h (0 : h) Ψ = 0 := by
+  apply Subtype.ext; funext n
+  change (annihilation h (0 : h) Ψ).1 n = 0
+  simp only [annihilation]
+  split
+  · exact annihilationH_zero_left n (Ψ.1 (n + 1))
+  · rfl
+
+theorem creation_smul_left (c : ℂ) (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    creation h (c • f) Ψ = c • creation h f Ψ := by
+  obtain ⟨N, hN⟩ := hΨ
+  rw [creation_eq_of_finite h (c • f) N hN, creation_eq_of_finite h f N hN]
+  apply Subtype.ext; funext n
+  match n with
+  | 0 => change (0 : BosonNParticleSpace h 0) = c • 0; rw [smul_zero]
+  | k + 1 => exact creationH_smul_left c f k (Ψ.1 k)
+
+theorem annihilation_smul_left (c : ℂ) (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    annihilation h (c • f) Ψ = starRingEnd ℂ c • annihilation h f Ψ := by
+  obtain ⟨N, hN⟩ := hΨ
+  rw [annihilation_eq_of_finite h (c • f) N hN, annihilation_eq_of_finite h f N hN]
+  apply Subtype.ext; funext n
+  exact annihilationH_smul_left c f n (Ψ.1 (n + 1))
+
+theorem creation_neg_left (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    creation h (-f) Ψ = - creation h f Ψ := by
+  rw [← neg_one_smul ℂ f, creation_smul_left (-1) f hΨ, neg_one_smul]
+
+theorem annihilation_neg_left (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    annihilation h (-f) Ψ = - annihilation h f Ψ := by
+  rw [← neg_one_smul ℂ f, annihilation_smul_left (-1) f hΨ, map_neg, map_one, neg_one_smul]
+
+theorem creation_add_left (f g : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    creation h (f + g) Ψ = creation h f Ψ + creation h g Ψ := by
+  obtain ⟨N, hN⟩ := hΨ
+  rw [creation_eq_of_finite h (f + g) N hN,
+      creation_eq_of_finite h f N hN,
+      creation_eq_of_finite h g N hN]
+  apply Subtype.ext; funext n
+  match n with
+  | 0 => change (0 : BosonNParticleSpace h 0) = 0 + 0; rw [add_zero]
+  | k + 1 => exact creationH_add_left f g k (Ψ.1 k)
+
+theorem annihilation_add_left (f g : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    annihilation h (f + g) Ψ = annihilation h f Ψ + annihilation h g Ψ := by
+  obtain ⟨N, hN⟩ := hΨ
+  rw [annihilation_eq_of_finite h (f + g) N hN,
+      annihilation_eq_of_finite h f N hN,
+      annihilation_eq_of_finite h g N hN]
+  apply Subtype.ext; funext n
+  exact annihilationH_add_left f g n (Ψ.1 (n + 1))
+
+theorem creation_smul_of_finite (f : h) (c : ℂ) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    creation h f (c • Ψ) = c • creation h f Ψ :=
+  DomainEscaper.creation_smul_of_finite f c Ψ hΨ
+
+theorem annihilation_smul_of_finite (f : h) (c : ℂ) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    annihilation h f (c • Ψ) = c • annihilation h f Ψ := by
+  obtain ⟨N, hN⟩ := hΨ
+  obtain ⟨Nc, hNc⟩ := hasFiniteParticles_smul c ⟨N, hN⟩
+  rw [annihilation_eq_of_finite h f Nc hNc, annihilation_eq_of_finite h f N hN]
+  apply Subtype.ext; funext n
+  change annihilationH h f n (c • Ψ.1 (n + 1)) = c • annihilationH h f n (Ψ.1 (n + 1))
+  exact map_smul _ c _
+
+theorem creation_neg_of_finite (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    creation h f (-Ψ) = - creation h f Ψ := by
+  rw [← neg_one_smul ℂ Ψ, creation_smul_of_finite f (-1) hΨ, neg_one_smul]
+
+theorem annihilation_neg_of_finite (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    annihilation h f (-Ψ) = - annihilation h f Ψ := by
+  rw [← neg_one_smul ℂ Ψ, annihilation_smul_of_finite f (-1) hΨ, neg_one_smul]
+
+theorem creation_sub_of_finite (f : h) {Ψ₁ Ψ₂ : BoseFockSpace h}
+    (h₁ : hasFiniteParticles Ψ₁) (h₂ : hasFiniteParticles Ψ₂) :
+    creation h f (Ψ₁ - Ψ₂) = creation h f Ψ₁ - creation h f Ψ₂ := by
+  rw [sub_eq_add_neg, creation_add_of_finite h f h₁ (hasFiniteParticles_neg h₂),
+      creation_neg_of_finite f h₂, ← sub_eq_add_neg]
+
+theorem annihilation_sub_of_finite (f : h) {Ψ₁ Ψ₂ : BoseFockSpace h}
+    (h₁ : hasFiniteParticles Ψ₁) (h₂ : hasFiniteParticles Ψ₂) :
+    annihilation h f (Ψ₁ - Ψ₂) = annihilation h f Ψ₁ - annihilation h f Ψ₂ := by
+  rw [sub_eq_add_neg, annihilation_add_of_finite h f h₁ (hasFiniteParticles_neg h₂),
+      annihilation_neg_of_finite f h₂, ← sub_eq_add_neg]
+
+/-- Formal adjointness `⟨a†(f)Φ, Ψ⟩ = ⟨Φ, a(f)Ψ⟩` specialized to the finite-particle domain. -/
+theorem creation_adjoint_of_finite (f : h) {Φ Ψ : BoseFockSpace h}
+    (hΦ : hasFiniteParticles Φ) (hΨ : hasFiniteParticles Ψ) :
+    @inner ℂ (BoseFockSpace h) _ (creation h f Φ) Ψ =
+    @inner ℂ (BoseFockSpace h) _ Φ (annihilation h f Ψ) := by
+  obtain ⟨NΦ, hNΦ⟩ := hΦ
+  obtain ⟨NΨ, hNΨ⟩ := hΨ
+  exact creation_adjoint h f Φ Ψ
+    (creation_memℓp_of_finite h f Φ NΦ hNΦ)
+    (annihilation_memℓp_of_finite h f Ψ NΨ hNΨ)
+
+/-- Conjugate formal adjointness `⟨a(f)Φ, Ψ⟩ = ⟨Φ, a†(f)Ψ⟩` on the finite-particle domain. -/
+theorem annihilation_adjoint_of_finite (f : h) {Φ Ψ : BoseFockSpace h}
+    (hΦ : hasFiniteParticles Φ) (hΨ : hasFiniteParticles Ψ) :
+    @inner ℂ (BoseFockSpace h) _ (annihilation h f Φ) Ψ =
+    @inner ℂ (BoseFockSpace h) _ Φ (creation h f Ψ) := by
+  rw [← inner_conj_symm (annihilation h f Φ) Ψ,
+      ← creation_adjoint_of_finite f hΨ hΦ,
+      inner_conj_symm]
+
+/-- **Creation operators commute on the finite-particle domain:**
+    `a†(f) a†(g) Ψ = a†(g) a†(f) Ψ`. -/
+theorem creation_comm (f g : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    creation h f (creation h g Ψ) = creation h g (creation h f Ψ) := by
+  obtain ⟨N, hN⟩ := hΨ
+  obtain ⟨Ng, hNg⟩ := creation_preserve_finiteParticles g ⟨N, hN⟩
+  obtain ⟨Nf, hNf⟩ := creation_preserve_finiteParticles f ⟨N, hN⟩
+  rw [creation_eq_of_finite h f Ng hNg, creation_eq_of_finite h g Nf hNf]
+  apply Subtype.ext; funext n
+  match n with
+  | 0 => rfl
+  | 1 =>
+    change creationH h f 0 ((creation h g Ψ).1 0) = creationH h g 0 ((creation h f Ψ).1 0)
+    rw [creation_sector0, creation_sector0, map_zero, map_zero]
+  | k + 2 =>
+    change creationH h f (k + 1) ((creation h g Ψ).1 (k + 1)) =
+      creationH h g (k + 1) ((creation h f Ψ).1 (k + 1))
+    rw [creation_eq_of_finite h g N hN, creation_eq_of_finite h f N hN]
+    exact creationH_comm f g k (Ψ.1 k)
+
+/-- **Annihilation operators commute on the finite-particle domain:**
+    `a(f) a(g) Ψ = a(g) a(f) Ψ`. -/
+theorem annihilation_comm (f g : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    annihilation h f (annihilation h g Ψ) = annihilation h g (annihilation h f Ψ) := by
+  obtain ⟨N, hN⟩ := hΨ
+  obtain ⟨Ng, hNg⟩ := annihilation_preserve_finiteParticles g ⟨N, hN⟩
+  obtain ⟨Nf, hNf⟩ := annihilation_preserve_finiteParticles f ⟨N, hN⟩
+  rw [annihilation_eq_of_finite h f Ng hNg, annihilation_eq_of_finite h g Nf hNf]
+  apply Subtype.ext; funext n
+  change annihilationH h f n ((annihilation h g Ψ).1 (n + 1)) =
+    annihilationH h g n ((annihilation h f Ψ).1 (n + 1))
+  rw [annihilation_eq_of_finite h g N hN, annihilation_eq_of_finite h f N hN]
+  exact annihilationH_comm f g n (Ψ.1 (n + 2))
+
+/-! #### Abstract Segal Field Operator `Φ(f) = a(f) + a†(f)` -/
+
+/-- **The abstract Segal field operator** `Φ(f) Ψ = a(f)Ψ + a†(f)Ψ` on `BoseFockSpace h`.
+    Reference: Reed & Simon Vol. II, §X.7 (Eq. X.82). -/
+noncomputable def segalField (f : h) (Ψ : BoseFockSpace h) : BoseFockSpace h :=
+  annihilation h f Ψ + creation h f Ψ
+
+/-- `Φ(f)` preserves the dense finite-particle domain `hasFiniteParticles`. -/
+theorem segalField_preserve_finiteParticles (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) : hasFiniteParticles (segalField f Ψ) :=
+  hasFiniteParticles_add
+    (annihilation_preserve_finiteParticles f hΨ)
+    (creation_preserve_finiteParticles f hΨ)
+
+/-- `Φ(0) Ψ = 0` on all of `BoseFockSpace h`. -/
+theorem segalField_zero (Ψ : BoseFockSpace h) : segalField (0 : h) Ψ = 0 := by
+  unfold segalField
+  rw [annihilation_zero_left, creation_zero_left, add_zero]
+
+/-- `Φ(-f) Ψ = - Φ(f) Ψ` on the finite-particle domain. -/
+theorem segalField_neg (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) : segalField (-f) Ψ = - segalField f Ψ := by
+  unfold segalField
+  rw [annihilation_neg_left f hΨ, creation_neg_left f hΨ, neg_add]
+
+/-- Additivity of the Segal field in the test-function argument on the finite-particle domain:
+    `Φ(f + g) Ψ = Φ(f) Ψ + Φ(g) Ψ`. -/
+theorem segalField_add_left (f g : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    segalField (f + g) Ψ = segalField f Ψ + segalField g Ψ := by
+  unfold segalField
+  rw [annihilation_add_left f g hΨ, creation_add_left f g hΨ]
+  abel
+
+/-- Real-scalar homogeneity of the Segal field in the test-function argument:
+    `Φ(r • f) Ψ = r • Φ(f) Ψ` for `r : ℝ` (since `conj r = r`, matching the
+    conjugate-linear `a(f)` and linear `a†(f)`). -/
+theorem segalField_smul_real (r : ℝ) (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    segalField ((r : ℂ) • f) Ψ = (r : ℂ) • segalField f Ψ := by
+  unfold segalField
+  rw [annihilation_smul_left (r : ℂ) f hΨ, creation_smul_left (r : ℂ) f hΨ,
+      Complex.conj_ofReal, smul_add]
+
+/-- `Φ(f) 0 = 0`. -/
+theorem segalField_map_zero (f : h) : segalField f (0 : BoseFockSpace h) = 0 := by
+  unfold segalField
+  rw [annihilation_zero, creation_zero, add_zero]
+
+/-- Additivity of `Φ(f)` in the state-vector argument on the finite-particle domain:
+    `Φ(f)(Ψ₁ + Ψ₂) = Φ(f)Ψ₁ + Φ(f)Ψ₂`. -/
+theorem segalField_map_add (f : h) {Ψ₁ Ψ₂ : BoseFockSpace h}
+    (h₁ : hasFiniteParticles Ψ₁) (h₂ : hasFiniteParticles Ψ₂) :
+    segalField f (Ψ₁ + Ψ₂) = segalField f Ψ₁ + segalField f Ψ₂ := by
+  unfold segalField
+  rw [annihilation_add_of_finite h f h₁ h₂, creation_add_of_finite h f h₁ h₂]
+  abel
+
+/-- Complex-scalar homogeneity of `Φ(f)` in the state-vector argument on the finite-particle domain:
+    `Φ(f)(c • Ψ) = c • Φ(f)Ψ`. -/
+theorem segalField_map_smul (f : h) (c : ℂ) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    segalField f (c • Ψ) = c • segalField f Ψ := by
+  unfold segalField
+  rw [annihilation_smul_of_finite f c hΨ, creation_smul_of_finite f c hΨ, smul_add]
+
+theorem segalField_map_neg (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    segalField f (-Ψ) = - segalField f Ψ := by
+  rw [← neg_one_smul ℂ Ψ, segalField_map_smul f (-1) hΨ, neg_one_smul]
+
+theorem segalField_map_sub (f : h) {Ψ₁ Ψ₂ : BoseFockSpace h}
+    (h₁ : hasFiniteParticles Ψ₁) (h₂ : hasFiniteParticles Ψ₂) :
+    segalField f (Ψ₁ - Ψ₂) = segalField f Ψ₁ - segalField f Ψ₂ := by
+  rw [sub_eq_add_neg, segalField_map_add f h₁ (hasFiniteParticles_neg h₂),
+      segalField_map_neg f h₂, ← sub_eq_add_neg]
+
+/-- **Symmetry of the Segal field operator on the finite-particle domain:**
+    `⟨Φ(f)Ψ₁, Ψ₂⟩ = ⟨Ψ₁, Φ(f)Ψ₂⟩`.
+    Follows immediately from `⟨a(f)Ψ₁, Ψ₂⟩ = ⟨Ψ₁, a†(f)Ψ₂⟩` and
+    `⟨a†(f)Ψ₁, Ψ₂⟩ = ⟨Ψ₁, a(f)Ψ₂⟩`. -/
+theorem segalField_symmetric (f : h) {Ψ₁ Ψ₂ : BoseFockSpace h}
+    (h₁ : hasFiniteParticles Ψ₁) (h₂ : hasFiniteParticles Ψ₂) :
+    @inner ℂ (BoseFockSpace h) _ (segalField f Ψ₁) Ψ₂ =
+    @inner ℂ (BoseFockSpace h) _ Ψ₁ (segalField f Ψ₂) := by
+  unfold segalField
+  rw [inner_add_left, inner_add_right,
+      annihilation_adjoint_of_finite f h₁ h₂,
+      creation_adjoint_of_finite f h₁ h₂,
+      add_comm]
+
+/-! #### Vacuum expectation values (1-point and 2-point Wightman functions) -/
+
+/-- Action of the Segal field on the vacuum creates a one-particle state:
+    `Φ(f)|0⟩ = a†(f)|0⟩`. -/
+theorem segalField_vacuum (f : h) :
+    segalField f (vacuum h) = creation h f (vacuum h) := by
+  unfold segalField
+  rw [annihilation_vacuum, zero_add]
+
+/-- The vacuum is normalized to unit inner product with itself: `⟨Ω, Ω⟩ = 1`. -/
+theorem vacuum_inner_self :
+    @inner ℂ (BoseFockSpace h) _ (vacuum h) (vacuum h) = 1 := by
+  rw [inner_self_eq_norm_sq_to_K, vacuum_norm]
+  simp
+
+/-- Any creation image of a finite-particle state is orthogonal to the vacuum:
+    `⟨Ω, a†(f)Ψ⟩ = ⟨a(f)Ω, Ψ⟩ = 0`. -/
+theorem vacuum_inner_creation (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    @inner ℂ (BoseFockSpace h) _ (vacuum h) (creation h f Ψ) = 0 := by
+  rw [← annihilation_adjoint_of_finite f vacuum_hasFiniteParticles hΨ,
+      annihilation_vacuum, inner_zero_left]
+
+/-- **Vanishing 1-point vacuum expectation value of the Segal field:**
+    `⟨Ω, Φ(f)Ω⟩ = 0`. -/
+theorem segalField_vacuum_vev_zero (f : h) :
+    @inner ℂ (BoseFockSpace h) _ (vacuum h) (segalField f (vacuum h)) = 0 := by
+  rw [segalField_vacuum]
+  exact vacuum_inner_creation f vacuum_hasFiniteParticles
+
+/-- `a(f) a†(g) |0⟩ = ⟨f, g⟩ • |0⟩`. -/
+theorem annihilation_creation_vacuum (f g : h) :
+    annihilation h f (creation h g (vacuum h)) =
+    (@inner ℂ h _ f g) • (vacuum h) := by
+  have hccr := ccr_vacuum h f g
+  rw [vacuum_annihilation, creation_zero, sub_zero] at hccr
+  exact hccr
+
+/-- **2-point vacuum expectation value of the abstract Segal field:**
+    `⟨Ω, Φ(f) Φ(g) Ω⟩ = ⟨f, g⟩_h`.
+    The two-point Wightman function of the Segal field on Fock space equals
+    the one-particle inner product of the test vectors. -/
+theorem segalField_twoPoint_vacuum (f g : h) :
+    @inner ℂ (BoseFockSpace h) _ (vacuum h) (segalField f (segalField g (vacuum h))) =
+    @inner ℂ h _ f g := by
+  rw [segalField_vacuum g]
+  unfold segalField
+  rw [inner_add_right,
+      annihilation_creation_vacuum f g,
+      vacuum_inner_creation f (creation_preserve_finiteParticles g vacuum_hasFiniteParticles),
+      add_zero, inner_smul_right, vacuum_inner_self, mul_one]
+
+/-- **One-particle isometry of the Segal field on the vacuum:**
+    `⟨Φ(f)Ω, Φ(g)Ω⟩ = ⟨f, g⟩_h`. -/
+theorem segalField_vacuum_inner_eq (f g : h) :
+    @inner ℂ (BoseFockSpace h) _ (segalField f (vacuum h)) (segalField g (vacuum h)) =
+    @inner ℂ h _ f g := by
+  rw [segalField_symmetric f vacuum_hasFiniteParticles
+        (segalField_preserve_finiteParticles g vacuum_hasFiniteParticles)]
+  exact segalField_twoPoint_vacuum f g
+
+/-- Squared norm of a one-particle Segal excitation: `‖Φ(f)Ω‖² = ‖f‖²`. -/
+theorem segalField_vacuum_norm_sq (f : h) :
+    ‖segalField f (vacuum h)‖ ^ 2 = ‖f‖ ^ 2 := by
+  rw [← inner_self_eq_norm_sq (𝕜 := ℂ), ← inner_self_eq_norm_sq (𝕜 := ℂ),
+      segalField_vacuum_inner_eq f f]
+
+/-- Norm of a one-particle Segal excitation: `‖Φ(f)Ω‖ = ‖f‖`. -/
+theorem segalField_vacuum_norm (f : h) :
+    ‖segalField f (vacuum h)‖ = ‖f‖ := by
+  have hsq := segalField_vacuum_norm_sq f
+  nlinarith [norm_nonneg (segalField f (vacuum h)), norm_nonneg f]
+
+/-! #### Segal Field Commutator Identity & Locality / Non-Commutativity Criteria -/
+
+/-- **Segal Field Commutator Identity on the finite-particle domain:**
+    `[Φ(f), Φ(g)] Ψ = Φ(f)(Φ(g)Ψ) - Φ(g)(Φ(f)Ψ) = (⟨f, g⟩ - ⟨g, f⟩) • Ψ`.
+    This is the pure-kernel operator-algebraic core of bosonic locality:
+    since `[a(f), a(g)] = 0` and `[a†(f), a†(g)] = 0` on `finiteParticle h`,
+    only the cross terms `[a(f), a†(g)] = ⟨f, g⟩` and `[a†(f), a(g)] = -⟨g, f⟩`
+    survive in `[Φ(f), Φ(g)]`. -/
+theorem segalField_commutator (f g : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    segalField f (segalField g Ψ) - segalField g (segalField f Ψ) =
+    (@inner ℂ h _ f g - @inner ℂ h _ g f) • Ψ := by
+  have ha_g := annihilation_preserve_finiteParticles g hΨ
+  have hc_g := creation_preserve_finiteParticles g hΨ
+  have ha_f := annihilation_preserve_finiteParticles f hΨ
+  have hc_f := creation_preserve_finiteParticles f hΨ
+  have h1 : segalField f (segalField g Ψ) =
+      (annihilation h f (annihilation h g Ψ) + annihilation h f (creation h g Ψ)) +
+      (creation h f (annihilation h g Ψ) + creation h f (creation h g Ψ)) := by
+    change annihilation h f (annihilation h g Ψ + creation h g Ψ) +
+        creation h f (annihilation h g Ψ + creation h g Ψ) = _
+    rw [annihilation_add_of_finite h f ha_g hc_g, creation_add_of_finite h f ha_g hc_g]
+  have h2 : segalField g (segalField f Ψ) =
+      (annihilation h g (annihilation h f Ψ) + annihilation h g (creation h f Ψ)) +
+      (creation h g (annihilation h f Ψ) + creation h g (creation h f Ψ)) := by
+    change annihilation h g (annihilation h f Ψ + creation h f Ψ) +
+        creation h g (annihilation h f Ψ + creation h f Ψ) = _
+    rw [annihilation_add_of_finite h g ha_f hc_f, creation_add_of_finite h g ha_f hc_f]
+  have hcomm_a := annihilation_comm f g hΨ
+  have hcomm_c := creation_comm f g hΨ
+  have hccr_fg := ccr h f g Ψ hΨ
+  have hccr_gf := ccr h g f Ψ hΨ
+  have hrearrange :
+      segalField f (segalField g Ψ) - segalField g (segalField f Ψ) =
+      (annihilation h f (creation h g Ψ) - creation h g (annihilation h f Ψ)) -
+      (annihilation h g (creation h f Ψ) - creation h f (annihilation h g Ψ)) := by
+    rw [h1, h2, hcomm_a, hcomm_c]
+    abel
+  rw [hrearrange, hccr_fg, hccr_gf, ← sub_smul]
+
+/-- **Abelian / Locality Commutation Criterion:**
+    Whenever `⟨f, g⟩ = ⟨g, f⟩` (equivalently `Im⟨f, g⟩ = 0`, which holds in
+    relativistic free-field theory when `f` and `g` have spacelike-separated supports
+    so the Pauli–Jordan commutator distribution vanishes), the Segal field operators
+    `Φ(f)` and `Φ(g)` commute on the entire finite-particle domain. -/
+theorem segalField_comm_of_inner_eq (f g : h)
+    (hfg : @inner ℂ h _ f g = @inner ℂ h _ g f)
+    {Ψ : BoseFockSpace h} (hΨ : hasFiniteParticles Ψ) :
+    segalField f (segalField g Ψ) = segalField g (segalField f Ψ) := by
+  have hcomm := segalField_commutator f g hΨ
+  rw [hfg, sub_self, zero_smul] at hcomm
+  exact sub_eq_zero.mp hcomm
+
+/-- **Non-commutativity witness on the vacuum:**
+    Whenever `⟨f, g⟩ ≠ ⟨g, f⟩` (i.e. `Im⟨f, g⟩ ≠ 0`), `Φ(f)` and `Φ(g)` do NOT
+    commute on the Fock vacuum `Ω`. -/
+theorem segalField_noncomm_of_inner_ne (f g : h)
+    (hfg : @inner ℂ h _ f g ≠ @inner ℂ h _ g f) :
+    segalField f (segalField g (vacuum h)) ≠
+    segalField g (segalField f (vacuum h)) := by
+  intro heq
+  have hcomm := segalField_commutator f g vacuum_hasFiniteParticles
+  rw [heq, sub_self] at hcomm
+  have hvne : vacuum h ≠ 0 := by
+    intro hv
+    have hn := vacuum_norm h
+    rw [hv, norm_zero] at hn
+    exact zero_ne_one hn
+  exact sub_ne_zero.mpr hfg ((smul_eq_zero.mp hcomm.symm).resolve_right hvne)
+
+/-- **Explicit non-commutativity falsifier (`g = i • f`):**
+    For any nonzero `f : h`, `⟨f, i • f⟩ - ⟨i • f, f⟩ = 2 i ‖f‖² ≠ 0`, so
+    `Φ(f)` and `Φ(i • f)` fail to commute on the Fock vacuum. -/
+theorem segalField_noncomm_I_smul (f : h) (hf : f ≠ 0) :
+    segalField f (segalField (Complex.I • f) (vacuum h)) ≠
+    segalField (Complex.I • f) (segalField f (vacuum h)) := by
+  apply segalField_noncomm_of_inner_ne f (Complex.I • f)
+  rw [inner_smul_right, inner_smul_left, Complex.conj_I]
+  intro heq
+  have h2 : (2 * Complex.I) * @inner ℂ h _ f f = 0 := by
+    linear_combination heq
+  have h2I : (2 * Complex.I : ℂ) ≠ 0 := mul_ne_zero two_ne_zero Complex.I_ne_zero
+  have hff : @inner ℂ h _ f f ≠ 0 := inner_self_ne_zero.mpr hf
+  exact mul_ne_zero h2I hff h2
+
+/-! #### Conjugate Momentum Operator `Π(f) = -i(a(f) - a†(f))` and Equal-Time CCR -/
+
+/-- **The abstract conjugate momentum operator** `Π(f) Ψ = (-i) • (a(f)Ψ - a†(f)Ψ)`
+    on `BoseFockSpace h`. Notice that `Π(f) = Φ(i • f)` on the finite-particle domain. -/
+noncomputable def conjugateMomentum (f : h) (Ψ : BoseFockSpace h) : BoseFockSpace h :=
+  (-Complex.I) • (annihilation h f Ψ - creation h f Ψ)
+
+/-- On the finite-particle domain, `Π(f) Ψ = Φ(i • f) Ψ`. -/
+theorem conjugateMomentum_eq_segalField_I_smul (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    conjugateMomentum f Ψ = segalField (Complex.I • f) Ψ := by
+  unfold conjugateMomentum segalField
+  rw [annihilation_smul_left Complex.I f hΨ, creation_smul_left Complex.I f hΨ,
+      Complex.conj_I, smul_sub, neg_smul, neg_smul, sub_eq_add_neg, neg_neg]
+
+/-- `Π(f)` preserves the finite-particle domain `hasFiniteParticles`. -/
+theorem conjugateMomentum_preserve_finiteParticles (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) : hasFiniteParticles (conjugateMomentum f Ψ) :=
+  hasFiniteParticles_smul (-Complex.I)
+    (hasFiniteParticles_sub
+      (annihilation_preserve_finiteParticles f hΨ)
+      (creation_preserve_finiteParticles f hΨ))
+
+/-- **Symmetry of the conjugate momentum operator on the finite-particle domain:**
+    `⟨Π(f)Ψ₁, Ψ₂⟩ = ⟨Ψ₁, Π(f)Ψ₂⟩`. -/
+theorem conjugateMomentum_symmetric (f : h) {Ψ₁ Ψ₂ : BoseFockSpace h}
+    (h₁ : hasFiniteParticles Ψ₁) (h₂ : hasFiniteParticles Ψ₂) :
+    @inner ℂ (BoseFockSpace h) _ (conjugateMomentum f Ψ₁) Ψ₂ =
+    @inner ℂ (BoseFockSpace h) _ Ψ₁ (conjugateMomentum f Ψ₂) := by
+  rw [conjugateMomentum_eq_segalField_I_smul f h₁,
+      conjugateMomentum_eq_segalField_I_smul f h₂]
+  exact segalField_symmetric (Complex.I • f) h₁ h₂
+
+/-- **Canonical Equal-Time Field–Momentum Commutator on the finite-particle domain:**
+    `[Φ(f), Π(g)] Ψ = (i * (⟨f, g⟩ + ⟨g, f⟩)) • Ψ`.
+    For `f = g`, this yields `[Φ(f), Π(f)] Ψ = (2 i ‖f‖²) • Ψ`. -/
+theorem segalField_conjugateMomentum_commutator (f g : h) {Ψ : BoseFockSpace h}
+    (hΨ : hasFiniteParticles Ψ) :
+    segalField f (conjugateMomentum g Ψ) - conjugateMomentum g (segalField f Ψ) =
+    (Complex.I * (@inner ℂ h _ f g + @inner ℂ h _ g f)) • Ψ := by
+  rw [conjugateMomentum_eq_segalField_I_smul g hΨ,
+      conjugateMomentum_eq_segalField_I_smul g (segalField_preserve_finiteParticles f hΨ),
+      segalField_commutator f (Complex.I • g) hΨ,
+      inner_smul_right, inner_smul_left, Complex.conj_I]
+  congr 1
+  ring
+
+/-! #### Inline Typecheck & Concrete `h = ℂ` Verification Pins -/
+
+#check @segalField
+#check @segalField_preserve_finiteParticles
+#check @segalField_zero
+#check @segalField_neg
+#check @segalField_add_left
+#check @segalField_smul_real
+#check @segalField_map_zero
+#check @segalField_map_add
+#check @segalField_map_smul
+#check @segalField_map_neg
+#check @segalField_map_sub
+#check @segalField_symmetric
+#check @annihilation_vacuum
+#check @segalField_vacuum_vev_zero
+#check @segalField_twoPoint_vacuum
+#check @segalField_vacuum_inner_eq
+#check @segalField_vacuum_norm_sq
+#check @segalField_vacuum_norm
+#check @creation_comm
+#check @annihilation_comm
+#check @segalField_commutator
+#check @segalField_comm_of_inner_eq
+#check @segalField_noncomm_of_inner_ne
+#check @segalField_noncomm_I_smul
+#check @conjugateMomentum
+#check @conjugateMomentum_eq_segalField_I_smul
+#check @conjugateMomentum_preserve_finiteParticles
+#check @conjugateMomentum_symmetric
+#check @segalField_conjugateMomentum_commutator
+
+-- Concrete instantiation on the 1-mode Fock space `BoseFockSpace ℂ`:
+example : @inner ℂ (BoseFockSpace ℂ) _ (vacuum ℂ) (segalField (1 : ℂ) (vacuum ℂ)) = 0 :=
+  segalField_vacuum_vev_zero (1 : ℂ)
+
+example : ‖segalField (1 : ℂ) (vacuum ℂ)‖ = 1 := by
+  rw [segalField_vacuum_norm (1 : ℂ), norm_one]
+
+example : segalField (1 : ℂ) (segalField (Complex.I • (1 : ℂ)) (vacuum ℂ)) ≠
+    segalField (Complex.I • (1 : ℂ)) (segalField (1 : ℂ) (vacuum ℂ)) :=
+  segalField_noncomm_I_smul (1 : ℂ) one_ne_zero
+
+end SegalFieldAlgebra
+
 end BoseFockSpace
 
 /-! ### Fermionic Fock space -/
@@ -8249,5 +9008,83 @@ assert_pure_kernel BoseFockSpace.creation_adjoint
 assert_pure_kernel BoseFockSpace.ccr
 assert_pure_kernel FermiFockSpace.car
 assert_pure_kernel FermiFockSpace.pauli_exclusion
+-- s977: Abstract Segal field operator Φ(f) = a(f) + a†(f) and conjugate momentum
+-- Π(f) = -i(a(f) - a†(f)) algebra, vacuum Wightman functions, and commutator CCR.
+assert_no_sorry BoseFockSpace.vacuum_hasFiniteParticles
+assert_pure_kernel BoseFockSpace.vacuum_hasFiniteParticles
+assert_no_sorry BoseFockSpace.creation_preserve_finiteParticles
+assert_pure_kernel BoseFockSpace.creation_preserve_finiteParticles
+assert_no_sorry BoseFockSpace.annihilation_preserve_finiteParticles
+assert_pure_kernel BoseFockSpace.annihilation_preserve_finiteParticles
+assert_no_sorry BoseFockSpace.segalField_preserve_finiteParticles
+assert_pure_kernel BoseFockSpace.segalField_preserve_finiteParticles
+assert_no_sorry BoseFockSpace.creation_zero_left
+assert_pure_kernel BoseFockSpace.creation_zero_left
+assert_no_sorry BoseFockSpace.creation_add_left
+assert_pure_kernel BoseFockSpace.creation_add_left
+assert_no_sorry BoseFockSpace.creation_smul_left
+assert_pure_kernel BoseFockSpace.creation_smul_left
+assert_no_sorry BoseFockSpace.creation_neg_left
+assert_pure_kernel BoseFockSpace.creation_neg_left
+assert_no_sorry BoseFockSpace.annihilation_zero_left
+assert_pure_kernel BoseFockSpace.annihilation_zero_left
+assert_no_sorry BoseFockSpace.annihilation_add_left
+assert_pure_kernel BoseFockSpace.annihilation_add_left
+assert_no_sorry BoseFockSpace.annihilation_smul_left
+assert_pure_kernel BoseFockSpace.annihilation_smul_left
+assert_no_sorry BoseFockSpace.annihilation_neg_left
+assert_pure_kernel BoseFockSpace.annihilation_neg_left
+assert_no_sorry BoseFockSpace.segalField_zero
+assert_pure_kernel BoseFockSpace.segalField_zero
+assert_no_sorry BoseFockSpace.segalField_neg
+assert_pure_kernel BoseFockSpace.segalField_neg
+assert_no_sorry BoseFockSpace.segalField_add_left
+assert_pure_kernel BoseFockSpace.segalField_add_left
+assert_no_sorry BoseFockSpace.segalField_smul_real
+assert_pure_kernel BoseFockSpace.segalField_smul_real
+assert_no_sorry BoseFockSpace.segalField_map_zero
+assert_pure_kernel BoseFockSpace.segalField_map_zero
+assert_no_sorry BoseFockSpace.segalField_map_add
+assert_pure_kernel BoseFockSpace.segalField_map_add
+assert_no_sorry BoseFockSpace.segalField_map_smul
+assert_pure_kernel BoseFockSpace.segalField_map_smul
+assert_no_sorry BoseFockSpace.segalField_map_neg
+assert_pure_kernel BoseFockSpace.segalField_map_neg
+assert_no_sorry BoseFockSpace.segalField_map_sub
+assert_pure_kernel BoseFockSpace.segalField_map_sub
+assert_no_sorry BoseFockSpace.segalField_symmetric
+assert_pure_kernel BoseFockSpace.segalField_symmetric
+assert_no_sorry BoseFockSpace.annihilation_vacuum
+assert_pure_kernel BoseFockSpace.annihilation_vacuum
+assert_no_sorry BoseFockSpace.segalField_vacuum_vev_zero
+assert_pure_kernel BoseFockSpace.segalField_vacuum_vev_zero
+assert_no_sorry BoseFockSpace.segalField_twoPoint_vacuum
+assert_pure_kernel BoseFockSpace.segalField_twoPoint_vacuum
+assert_no_sorry BoseFockSpace.segalField_vacuum_inner_eq
+assert_pure_kernel BoseFockSpace.segalField_vacuum_inner_eq
+assert_no_sorry BoseFockSpace.segalField_vacuum_norm_sq
+assert_pure_kernel BoseFockSpace.segalField_vacuum_norm_sq
+assert_no_sorry BoseFockSpace.segalField_vacuum_norm
+assert_pure_kernel BoseFockSpace.segalField_vacuum_norm
+assert_no_sorry BoseFockSpace.creation_comm
+assert_pure_kernel BoseFockSpace.creation_comm
+assert_no_sorry BoseFockSpace.annihilation_comm
+assert_pure_kernel BoseFockSpace.annihilation_comm
+assert_no_sorry BoseFockSpace.segalField_commutator
+assert_pure_kernel BoseFockSpace.segalField_commutator
+assert_no_sorry BoseFockSpace.segalField_comm_of_inner_eq
+assert_pure_kernel BoseFockSpace.segalField_comm_of_inner_eq
+assert_no_sorry BoseFockSpace.segalField_noncomm_of_inner_ne
+assert_pure_kernel BoseFockSpace.segalField_noncomm_of_inner_ne
+assert_no_sorry BoseFockSpace.segalField_noncomm_I_smul
+assert_pure_kernel BoseFockSpace.segalField_noncomm_I_smul
+assert_no_sorry BoseFockSpace.conjugateMomentum_eq_segalField_I_smul
+assert_pure_kernel BoseFockSpace.conjugateMomentum_eq_segalField_I_smul
+assert_no_sorry BoseFockSpace.conjugateMomentum_preserve_finiteParticles
+assert_pure_kernel BoseFockSpace.conjugateMomentum_preserve_finiteParticles
+assert_no_sorry BoseFockSpace.conjugateMomentum_symmetric
+assert_pure_kernel BoseFockSpace.conjugateMomentum_symmetric
+assert_no_sorry BoseFockSpace.segalField_conjugateMomentum_commutator
+assert_pure_kernel BoseFockSpace.segalField_conjugateMomentum_commutator
 end PhysProof
 -- ============================================================
