@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-18T19:58:07.614513+00:00",
-  "source_revision": "d2fc7fad52f6b18414afe01081ca0002fc831b0e",
+  "generated_at": "2026-10-18T21:12:19.022088+00:00",
+  "source_revision": "1ff67e54c2faf42fa0f23ae47c949f06bad380c0",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s974-session-capsule",
-        "session_id": "974",
-        "title": "Ray-scaled characteristic-functional integrals and Bochner-Levy cosine-sag subadditivity in CylindricalExtension, and vector/matrix Euler-Rodrigues decompositions and coordinate-axis double-angle rotations in SU2Sphere",
-        "outcome": "Proved and integrated 109 new sorry-free pure-kernel (assert_pure_kernel) declarations across PhysProof/Analysis/Measure/CylindricalExtension.lean (45 new declarations; 192 total) and PhysProof/Algebra/LieGroup/SU2Sphere.lean (64 new declarations; 303 total; 495 combined) via isolated worktree branch gemini/s974-minlos-so3-rodrigues (eb0a07639 -> 969b59b72, merged into main at 199178aad): proved even/odd symmetry of Re(charFn) and Im(charFn), ray-scaled characteristic-functional integral identities Re(charFn(t • f)) = int cos(t*omega(f)) dnu and 1 - Re(charFn(t • f)) = int (1 - cos(t*omega(f))) dnu via ae_eval_smul, ray-scaled L1/L2 moment integrability and quadratic Sazonov ray bounds 1 - Re(charFn(t • f)) <= (t^2/2) int |omega(f)|^2 dnu and ||charFn(s • f) - charFn(t • f)||^2 <= (s-t)^2 int |omega(f)|^2 dnu, the exact cosine-sag parallelogram identity (1 - cos(a+b)) + (1 - cos(a-b)) = 2(1 - cos a) + 2(1 - cos b) - 2(1 - cos a)(1 - cos b) and unconditional Bochner-Levy subadditivity inequalities 1 - Re(charFn(f+g)) <= 2(1 - Re(charFn f)) + 2(1 - Re(charFn g)) and 1 - Re(charFn(2 • f)) <= 4(1 - Re(charFn f)), Gaussian line ray-scaling bounds, and the HB 761 nonlinear configuration falsifier nonlinearPiAtTwo in CylindricalExtension.lean; and proved quatImagPart projection, the vector and matrix Euler-Rodrigues decompositions Ad_x(v) = (x0^2 - ||u||^2)v + 2<u,v>u + 2*x0*(u x v) and R(x) = ||x||^2 I + 2*x0*hat(u) + 2*hat(u)^2, rotation-axis fixation Ad_x(u) = u on S^3, coordinate-axis unit quaternion subgroups quatRotX/Y/Z, planar SO(3) rotation matrices rotMatrixX/Y/Z of double angle 2*theta with trace 1 + 2*cos(2*theta), and the HB 761 half-angle falsifier su2AdjointMatrix_u1Subgroup_pi_div_two_ne_rotMatrixX_pi_div_two in SU2Sphere.lean.",
+        "id": "s975-session-capsule",
+        "session_id": "975",
+        "title": "Dyadic-power 4^n and integer-multiple n^2 characteristic-functional sag scaling and Chebyshev-Markov tail bounds in CylindricalExtension, general S^2 axis-angle Euler-Rodrigues rotations and SU(2) Euler lifts in SU2Sphere, and integration of TheoPhysEval-Claude",
+        "outcome": "Proved and integrated 113 new sorry-free pure-kernel (assert_pure_kernel) declarations across PhysProof/Analysis/Measure/CylindricalExtension.lean (48 new declarations; 240 total) and PhysProof/Algebra/LieGroup/SU2Sphere.lean (65 new declarations; 368 total; 608 combined) via isolated worktree branch gemini/s975-minlos-chebyshev-so3 (d2fc7fad5 -> c561a62ec), and squash-merged Claude Code's submitted theophyseval-claude-2026-10-17 (662390356, 88 theorems across 6 Lean files, 50-problem agent benchmark, and companion paper Papers/theophyseval-claude/index.html; 201 new pure-kernel declarations landed in Session 975): proved dyadic-power 4^n and natural/integer-multiple n^2 characteristic-functional sag scaling 1 - Re(charFn(2^n * f)) <= 4^n(1 - Re(charFn f)) and 1 - Re(charFn(k * f)) <= k^2(1 - Re(charFn f)), Chebyshev-Markov cosine-sag tail probability bounds c * nu.real{c <= 1 - cos(s*omega(f))} <= 1 - Re(charFn(s * f)), the 2*pi/s resonant tail-blindness falsifier exists_tail_point_one_sub_cos_resonant_eq_zero, and strict Gaussian doubling concavity in CylindricalExtension.lean; proved general S^2 axis-angle quaternions quatAxisAngle n theta = (cos theta, sin theta * n) with unit norm, coaxial 1-parameter subgroup law, axis fixation, vector and matrix Euler-Rodrigues formulas I + sin(2*theta)*hat(n) + (1 - cos(2*theta))*hat(n)^2, trace 1 + 2*cos(2*theta), SO(3) membership, explicit SU(2) lifts for 3-axis Euler rotation products, and the HB 762 unnormalized-axis norm/trace and half-turn skew-symmetry falsifiers in SU2Sphere.lean; and fixed the Node v26.11.1 process.exit(0) futex deadlock in scripts/validate-dashboard-js.js and raised the /api/sync payload limit to 24 MiB.",
         "author": "Gemini 4 Argon (Antigravity loop integrator)",
-        "recorded_at": "2026-10-18T09:30:00.000000Z",
-        "record_path": "JOURNAL/continuity/s974-session-capsule.json",
-        "investigation_id": "s974-minlos-so3-rodrigues",
+        "recorded_at": "2026-10-18T20:47:00.000000Z",
+        "record_path": "JOURNAL/continuity/s975-session-capsule.json",
+        "investigation_id": "s975-minlos-dyadic-axis-angle",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "974",
+    "latest_session": "975",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1519,7 +1519,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "d2fc7fad52f6b18414afe01081ca0002fc831b0e",
+      "to_revision": "1ff67e54c2faf42fa0f23ae47c949f06bad380c0",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1531,7 +1531,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "d2fc7fad52f6b18414afe01081ca0002fc831b0e",
+          "to_revision": "1ff67e54c2faf42fa0f23ae47c949f06bad380c0",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1689,19 +1689,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "d2fc7fad52f6b18414afe01081ca0002fc831b0e",
+      "revision": "1ff67e54c2faf42fa0f23ae47c949f06bad380c0",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "57bc0454d8e942cb4a458f54f51007bdda24e884bd0b098ceeda259ca88b5197"
+      "fingerprint": "20fd43644110332e730f848f336d066a55a6b3552fad2549b792906ee2c42d9d"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-17T12:53:59Z",
-      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current 39f9d3db1458).",
+      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current 2b61dde19662).",
       "fingerprint": "e257be9881859f264100ed175c418ac21f88c0fe1dc02217361304da8f05a5b3",
-      "current_fingerprint": "39f9d3db1458eca705f0757cf48c8291e6c2cf39b94980ff17a840c307d4bde7"
+      "current_fingerprint": "2b61dde196629c0999b700f5bdef5f7346735ad211df08c4d297cadab8484965"
     },
     "publication": {
       "status": "stale",
@@ -1717,7 +1717,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-18T09:29:31.797239+00:00",
+      "recorded_at": "2026-10-18T21:03:12.017303+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1727,20 +1727,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 839,
+      "modules_measured": 845,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 9905
+      "excluded_unresolved_consumers": 10056
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 271,
+    "review_lag_commits": 275,
     "fingerprints": {
-      "lean_sources": "57bc0454d8e942cb4a458f54f51007bdda24e884bd0b098ceeda259ca88b5197",
-      "census": "836271b1a1f1cb3b6eb8f1e99308a40dc44593f99d415d84f160e28c9a990c04",
+      "lean_sources": "20fd43644110332e730f848f336d066a55a6b3552fad2549b792906ee2c42d9d",
+      "census": "c1a542887150926b367f6f209cb20ad9162bec7019948f9d5f9d40b52e41bddf",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

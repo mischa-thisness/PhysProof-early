@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T20:53:25.519693+00:00",
+  "generated": "2026-10-18T21:45:36.185798+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -2972,6 +2972,18 @@
       "proof_preview": "by   have hq : 0 < (1-r)/r := div_pos (by linarith) h0   have he : Real.exp (Real.log ((1-r)/r)/2)=Real.sqrt ((1-r)/r) := by     apply (sq_eq_sq\u2080 (Real.exp_pos "
     },
     {
+      "name": "half_le_levyKernel_two_div_mul_of_le_abs",
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 2224,
+      "unused": [
+        "hx"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply half_le_levyKernel_mul_of_two_le (div_pos (by norm_num) hR)   have h1 : (2 : \u211d) = (2 / R) * R := by     rw [div_mul_cancel\u2080 _ (ne_of_gt hR)]   have h"
+    },
+    {
       "name": "halvingSteps_invSq",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
       "line": 217,
@@ -5097,10 +5109,10 @@
     }
   ],
   "stats": {
-    "total_findings": 413,
+    "total_findings": 414,
     "findings_with_3plus": 21,
     "high_confidence": 14,
-    "low_confidence": 399,
+    "low_confidence": 400,
     "high_confidence_3plus": 3
   }
 }
