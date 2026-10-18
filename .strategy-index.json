@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T22:30:22.458431",
+  "generated": "2026-10-17T23:35:24.668175",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40701,6 +40701,71 @@
         "charFunctional",
         "AEStronglyMeasurable"
       ]
+    },
+    {
+      "description": "Using `Rat.denseRange_cast.equalizer` (for single-ray homogeneity) and `(Rat.denseRange_cast.piMap fun _ : Fin 2 => Rat.denseRange_cast).equalizer` (for two-variable linear combinations) reduced the t",
+      "session": 970,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Rat.denseRange_cast.equalizer",
+        "(Rat.denseRange_cast.piMap fun _ : Fin 2 => Rat.denseRange_cast).equalizer",
+        "CylindricalExtension.lean"
+      ]
+    },
+    {
+      "description": "Using the rational Pythagorean triple $(3/5, 0, 4/5, 0) \\in S^3$ (`pythagoreanSU2`) avoided all square roots when constructing an explicit element of `SpecialUnitaryGroup 2` whose Hopf projection $(-7",
+      "session": 970,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pythagoreanSU2",
+        "SpecialUnitaryGroup 2",
+        "pauliI = u1Subgroup (\u03c0 / 2)",
+        "norm_num"
+      ]
+    },
+    {
+      "description": "Proving `continuous_u1Subgroup` by factoring `u1Subgroup = homeomorphSphere.symm \u2218 (toSphere \u2218 u1Subgroup)` bypassed complex-trig coercion rewrite loops (`Complex.ofReal_cos`) and reduced continuity o",
+      "session": 970,
+      "heading": "What worked",
+      "sorry_refs": [
+        "continuous_u1Subgroup",
+        "u1Subgroup = homeomorphSphere.symm \u2218 (toSphere \u2218 u1Subgroup)",
+        "Complex.ofReal_cos",
+        "SpecialUnitaryGroup 2",
+        "(cos \u03b8, sin \u03b8, 0, 0)"
+      ]
+    },
+    {
+      "description": "In `hopfR4_quatMul_toR4_u1Subgroup`, writing `linear_combination 2 * (x 0 * x 3 + x 1 * x 2) * hcs` after `simp [hopfR4, quatMul, toR4_u1Subgroup]` initially failed because `simp` cancelled the leadin",
+      "session": 970,
+      "heading": "What worked",
+      "sorry_refs": [
+        "hopfR4_quatMul_toR4_u1Subgroup",
+        "linear_combination 2 * (x 0 * x 3 + x 1 * x 2) * hcs",
+        "simp [hopfR4, quatMul, toR4_u1Subgroup]",
+        "simp",
+        "2 *",
+        "2 * A = 2 * B",
+        "mul_eq_mul_left_iff",
+        "2",
+        "linear_combination"
+      ]
+    },
+    {
+      "description": "In `u1Subgroup`, putting `Complex.ext_iff` inside `simp` left off-diagonal matrix entries as `True` (`0 = 0`), causing `<;> constructor` to fail with `Not a comparison: True`; applying `apply Complex.",
+      "session": 970,
+      "heading": "What worked",
+      "sorry_refs": [
+        "u1Subgroup",
+        "Complex.ext_iff",
+        "simp",
+        "True",
+        "0 = 0",
+        "<;> constructor",
+        "Not a comparison: True",
+        "apply Complex.ext",
+        "simp"
+      ]
     }
   ],
   "successful_strategies": [
@@ -45206,6 +45271,26 @@
       "type": "discovery",
       "context": "toR4_mul",
       "description": "Substituting entries_of_mem B (B\u2081\u2081 = conj B\u2080\u2080 and B\u2081\u2080 = -conj B\u2080\u2081) into the first row of the matrix product A * B reduces the intertwining identity toR4 (A * B) = quatMul (toR4 A) (toR4 B) to four real polynomial identities in 8 variables that close directly by fin_cases i <;> simp <;> ring. || Beca"
+    },
+    {
+      "type": "strategy",
+      "context": "session_970",
+      "description": "session 970: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Session 970 strategy: (1) Layer 3 CylindricalExtension.lean countable-family AE linearity (ae_all_iff) + rational-linear",
+      "description": ""
+    },
+    {
+      "type": "strategy",
+      "context": "CylindricalExtension",
+      "description": "Session 970 strategy: (1) Layer 3 CylindricalExtension.lean countable-family AE linearity (ae_all_iff) + rational-linear-combination closure + discontinuous additive/nonlinear falsifier; (2) Layer 6 SU2Sphere.lean complex-pair and quaternion Hopf map S3 -> R x C with SU(2) equivariance and U(1) fibe"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof.SpecialUnitaryGroup.SU2.exists_hopfSU2_left_u1Subgroup_ne",
+      "description": "Proved the rational Pythagorean witness pythagoreanSU2 = !![3/5, 4/5; -4/5, 3/5] in SU(2) separating left from right U(1) action on the Hopf base S^2. || On the rational unit quaternion (3/5, 0, 4/5, 0) in S^3, right multiplication by pauliI = u1Subgroup(pi/2) preserves the Hopf image (-7/25, 0, -24"
     }
   ],
   "effectiveness": [
@@ -50817,10 +50902,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5555,
+    "journal_insights": 5560,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 64,
+    "activity_events": 68,
     "effectiveness_scored": 365
   },
   "by_module": {
