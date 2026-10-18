@@ -442,6 +442,9 @@ import PhysProof.Physics.QFT.Constructive.WilsonTorusGauge
 import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay
 import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayGeneral
 import PhysProof.Physics.QFT.Constructive.WilsonLatticeSeparation
+import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayRate
+import PhysProof.Physics.QFT.Constructive.WilsonLoopClustering
+import PhysProof.Physics.QFT.Constructive.WilsonAxisTwoPoint
 import PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate
 import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample
 import PhysProof.Physics.QFT.Constructive.WilsonLoopSelection

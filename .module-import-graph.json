@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T00:51:17.337255+00:00",
+  "generated": "2026-10-18T02:18:24.762115+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -518,6 +518,7 @@
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy",
+    "PhysProof.Physics.QFT.Constructive.WilsonAxisTwoPoint",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockDynamics",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockKernel",
@@ -542,6 +543,7 @@
     "PhysProof.Physics.QFT.Constructive.WilsonLinkReflection",
     "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionBounds",
     "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionPositivity",
+    "PhysProof.Physics.QFT.Constructive.WilsonLoopClustering",
     "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
     "PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel",
     "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection",
@@ -558,6 +560,7 @@
     "PhysProof.Physics.QFT.Constructive.WilsonReflectionPositivity",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayGeneral",
+    "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayRate",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure",
@@ -4886,6 +4889,18 @@
       "to": "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonAxisTwoPoint",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonLatticeSeparation"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonAxisTwoPoint",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonAxisTwoPoint",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling"
     },
@@ -5078,6 +5093,26 @@
       "to": "PhysProof.Physics.QFT.Constructive.WilsonPositivePairing"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonLoopClustering",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonLoopClustering",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonLoopClustering",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonLoopClustering",
+      "to": "PhysProof.Physics.QFT.Constructive.RectangleHaarPoint"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonLoopClustering",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
       "to": "PhysProof.Physics.QFT.Constructive.RectangleHaarPoint"
     },
@@ -5219,6 +5254,14 @@
     },
     {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayGeneral",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayRate",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayRate",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -8155,14 +8198,14 @@
     }
   ],
   "stats": {
-    "node_count": 833,
-    "edge_count": 1829,
+    "node_count": 836,
+    "edge_count": 1839,
     "external_count": 455,
-    "total_bytes": 23403569,
-    "avg_bytes_per_module": 28095.5,
-    "root_count": 151,
+    "total_bytes": 23482508,
+    "avg_bytes_per_module": 28089.1,
+    "root_count": 153,
     "leaf_count": 59,
-    "max_fan_in": 272,
+    "max_fan_in": 275,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 6,
@@ -8177,7 +8220,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 226,
+      "Physics": 229,
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
@@ -8187,7 +8230,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        321
+        324
       ],
       [
         "Mathlib.Tactic",
@@ -8349,7 +8392,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        272
+        275
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -8610,12 +8653,14 @@
     "PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay",
     "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
+    "PhysProof.Physics.QFT.Constructive.WilsonAxisTwoPoint",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockDynamics",
     "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower",
-    "PhysProof.Physics.QFT.Constructive.WilsonLatticeSeparation",
     "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionBounds",
+    "PhysProof.Physics.QFT.Constructive.WilsonLoopClustering",
     "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayGeneral",
+    "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayRate",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample",
     "PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
     "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
