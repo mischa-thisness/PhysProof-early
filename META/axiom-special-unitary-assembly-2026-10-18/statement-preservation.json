@@ -1,0 +1,6 @@
+{
+  "original_declaration": "private axiom su_n_simply_connected_axiom (n : ℕ) (_hn : 2 ≤ n) :\n    SimplyConnectedSpace (SpecialUnitaryGroup n)",
+  "replacement_declaration": "private theorem su_n_simply_connected_axiom (n : ℕ) (_hn : 2 ≤ n) :\n    SimplyConnectedSpace (SpecialUnitaryGroup n)",
+  "exact_type_match": true,
+  "original_subtype_unchanged": true
+}

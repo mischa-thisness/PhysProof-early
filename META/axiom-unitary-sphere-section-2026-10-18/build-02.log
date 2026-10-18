@@ -1,0 +1,41 @@
+✖ [3287/3287] Building PhysProof.Algebra.LieGroup.UnitarySphereSection (2.9s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/PhysProof/Algebra/LieGroup/UnitarySphereSection.lean -o /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/UnitarySphereSection.olean -i /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/UnitarySphereSection.ilean -c /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/UnitarySphereSection.c --setup /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/UnitarySphereSection.setup.json --json
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:59:4: mod_cast has type
+  ↑(‖WithLp.toLp 2 fun i ↦ ↑U i j‖ ^ 2) = 1
+but is expected to have type
+  ‖WithLp.toLp 2 fun i ↦ ↑U i j‖ ^ 2 = 1
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:90:2: linarith failed to find a contradiction
+case a.h2.h
+n : ℕ
+v : Sphere (n + 1)
+h : (↑v).ofLp 0 = 1
+hd : ‖↑v - EuclideanSpace.single 0 1‖ ^ 2 = 1 - 2 + 1
+a✝ : 0 < ‖↑v - ↑(pole n)‖
+⊢ False
+failed
+warning: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:89:8: This simp argument is unused:
+  sphere_norm
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵p̵h̵e̵r̵e̵_̵n̵o̵r̵m̵,̵ ̵p̵o̵l̵e̵,̵[̲p̲o̲l̲e̲,̲ EuclideanSpace.inner_single_right, h] at hd
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:114:17: This simp argument is unused:
+  Matrix.star_eq_conjTranspose
+
+Hint: Omit it from the simp argument list.
+  simp [rankOne, M̵a̵t̵r̵i̵x̵.̵s̵t̵a̵r̵_̵e̵q̵_̵c̵o̵n̵j̵T̵r̵a̵n̵s̵p̵o̵s̵e̵,̵ ̵Matrix.conjTranspose_apply, Matrix.vecMulVec_apply, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:114:47: This simp argument is unused:
+  Matrix.conjTranspose_apply
+
+Hint: Omit it from the simp argument list.
+  simp [rankOne, Matrix.star_eq_conjTranspose, Matrix.c̵o̵n̵j̵T̵r̵a̵n̵s̵p̵o̵s̵e̵_̵a̵p̵p̵l̵y̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵vecMulVec_apply, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Algebra.LieGroup.UnitarySphereSection
+error: build failed
