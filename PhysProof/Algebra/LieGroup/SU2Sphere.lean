@@ -32,10 +32,12 @@ bijection from the compact space `SU(2)` onto the Hausdorff unit sphere
   two-sphere `S² ⊆ ℝ³`, the quadratic Hopf projection via the quaternion adjoint action
   `x ↦ x i x̄`, the diagonal `U(1)` fiber subgroup `θ ↦ diag(e^{iθ}, e^{-iθ})`, and the
   rational Pythagorean matrix `!![3/5, 4/5; -4/5, 3/5] ∈ SU(2)`.
-* `pureImagQuat`, `quatAdjointR3`, `s3AdjointS2`, `su2AdjointS2` — the isometric embedding
+* `pureImagQuat`, `quatAdjointR3`, `quatAdjointLM`, `quatAdjointMatrix`,
+  `s3AdjointS2`, `su2AdjointS2`, `su2AdjointMatrix` — the isometric embedding
   `ℝ³ → ℝ⁴` of purely imaginary quaternions, the quaternion adjoint action
-  `v ↦ Im(x · pureImagQuat(v) · x̄)` on `ℝ³`, and its restrictions to `S³` and `SU(2)`
-  acting on `S²`.
+  `v ↦ Im(x · pureImagQuat(v) · x̄)` on `ℝ³` (as a map, as a linear map `ℝ³ →ₗ[ℝ] ℝ³`,
+  and as an explicit `3 × 3` Euler–Rodrigues rotation matrix), and its restrictions to
+  `S³` and `SU(2)` acting on `S²` and `SO(3)`.
 
 ## Main results
 
@@ -69,6 +71,18 @@ bijection from the compact space `SU(2)` onto the Hausdorff unit sphere
   isometry at `‖x‖ = 2`), the center `{±I} ⊂ SU(2)` acts trivially on `S²`, and the Hopf
   fibration is fully `SU(2)`-equivariant (`hopfSU2 (A * B) = su2AdjointS2 A (hopfSU2 B)`)
   with `u1Subgroup θ` stabilizing the north pole `hopfSU2 1`.
+* `inner_quatAdjointR3`, `quatAdjointMatrix_quatMul`, `quatAdjointMatrix_quatConj`,
+  `quatAdjointMatrix_mul_transpose`, `det_quatAdjointMatrix`,
+  `quatAdjointMatrix_eq_one_iff`, `su2AdjointMatrix_mul_transpose`,
+  `det_su2AdjointMatrix`, `su2AdjointMatrix_eq_one_iff`, `su2AdjointS2_eq_id_iff`,
+  `quatAdjointR3_not_additive_left`, `det_quatAdjointMatrix_two_quatOne_ne_one` —
+  polarization yields Euclidean inner-product scaling `⟪quatAdjointR3 x u, quatAdjointR3 x v⟫
+  = ‖x‖⁴ ⟪u, v⟫`; the explicit `3 × 3` Euler–Rodrigues matrix `quatAdjointMatrix x`
+  satisfies `R(x y) = R(x) R(y)`, `R(x̄) = R(x)ᵀ`, `R(x) R(x)ᵀ = ‖x‖⁴ I₃`, and
+  `det R(x) = ‖x‖⁶` (landing in `SO(3)` for `A ∈ SU(2)` and failing `det = 1` at
+  `2 • quatOne` where `det = 64`); and the double-cover kernel is characterized
+  exact-iff: `su2AdjointMatrix A = 1 ↔ A = 1 ∨ A = negOne` and
+  `(∀ p : S2, su2AdjointS2 A p = p) ↔ A = 1 ∨ A = negOne`.
 * `homeomorphSphere : SpecialUnitaryGroup 2 ≃ₜ S3`.
 * `simplyConnected : SimplyConnectedSpace (SpecialUnitaryGroup 2)`, pure-kernel.
 
@@ -80,9 +94,10 @@ homeomorphism as the missing first step of the textbook argument. This module
 constructs that step in-house, upgrades it to a topological-group isomorphism with the
 unit quaternions `S³ ⊆ ℝ⁴`, proves `IsTopologicalGroup (SpecialUnitaryGroup n)` for all
 `n`, constructs the continuous Hopf fibration `SU(2) → S³ → S²` with right `U(1)` fiber
-invariance and full `SU(2)` adjoint equivariance, and derives the `n = 2` case of the
-admitted statement from the sphere theorem of `PhysProof.Topology.SphereCover`, so the
-base case of the induction no longer needs the axiom.
+invariance, full `SU(2)` adjoint equivariance, and the explicit `3 × 3` Euler–Rodrigues
+`SO(3)` rotation matrix representation with exact `ℤ₂` kernel `{1, -1}`, and derives the
+`n = 2` case of the admitted statement from the sphere theorem of
+`PhysProof.Topology.SphereCover`, so the base case of the induction no longer needs the axiom.
 
 ## Where it breaks
 
@@ -97,9 +112,10 @@ What is NOT claimed:
   `n ≥ 3` are not constructed.
 * While `homeomorphSphere` and `mulEquivSphere` establish that `SU(2)` and `S³` are
   isomorphic as topological groups, `hopfSU2` is invariant under right multiplication
-  by `u1Subgroup`, and `hopfSU2` is equivariant under `su2AdjointS2`, no smooth-manifold
-  chart atlas, `LieGroup` typeclass isomorphism, or local-trivialization bundle structure
-  on `hopfSU2` is constructed here.
+  by `u1Subgroup`, `hopfSU2` is equivariant under `su2AdjointS2`, and `su2AdjointMatrix`
+  is an orthogonal `det = 1` matrix homomorphism with kernel `{1, negOne}`, surjectivity
+  of `su2AdjointMatrix` onto all `3 × 3` special orthogonal matrices and smooth-manifold
+  chart atlases or local-trivialization bundle structures are not constructed here.
 * No Lean declaration outside `MatrixLieGroup.lean` consumes `simply_connected`. Splitting
   that theorem into a proved `n = 2` branch and an admitted `n ≥ 3` branch is a separate
   edit of `MatrixLieGroup.lean`, the axiom ledgers (`Axioms/MathLibDebt.lean`,
@@ -109,9 +125,10 @@ What is NOT claimed:
 Provenance: PhysProof original (2026-10-16; topological-group and quaternion-algebra
 bridge added 2026-10-18, s969; Hopf fibration and `U(1)` fiber invariance added
 2026-10-18, s970; quaternion adjoint `SO(3)` action and Hopf equivariance added
-2026-10-18, s971). Inputs: the in-house `SpecialUnitaryGroup`
-type with its `TopologicalSpace`/`CompactSpace` instances, the in-house
-`SphereCover.sphere_three_simplyConnected`, and Mathlib's
+2026-10-18, s971; explicit `3 × 3` Euler–Rodrigues rotation matrix, `SO(3)`
+orthogonality/determinant, and exact `ℤ₂` kernel added 2026-10-18, s972). Inputs: the
+in-house `SpecialUnitaryGroup` type with its `TopologicalSpace`/`CompactSpace` instances,
+the in-house `SphereCover.sphere_three_simplyConnected`, and Mathlib's
 `Continuous.homeoOfEquivCompactToT2`, `Homeomorph.toHomotopyEquiv` and
 `ContinuousMap.HomotopyEquiv.simplyConnectedSpace`.
 -/
@@ -1220,6 +1237,491 @@ theorem su2AdjointS2_u1Subgroup_hopfSU2_one (θ : ℝ) :
     su2AdjointS2 (u1Subgroup θ) (hopfSU2 1) = hopfSU2 1 := by
   rw [← hopfSU2_mul, mul_one, ← one_mul (u1Subgroup θ), hopfSU2_mul_u1Subgroup]
 
+/-! ### Explicit `3 × 3` Euler–Rodrigues rotation matrix, `SO(3)` orthogonality, and exact `ℤ₂` kernel -/
+
+/-- Left zero law for `quatMul`: `quatMul 0 x = 0`. -/
+theorem quatMul_zero_left (x : EuclideanSpace ℝ (Fin 4)) : quatMul 0 x = 0 := by
+  ext i
+  fin_cases i <;> simp [quatMul]
+
+/-- Right zero law for `quatMul`: `quatMul x 0 = 0`. -/
+theorem quatMul_zero_right (x : EuclideanSpace ℝ (Fin 4)) : quatMul x 0 = 0 := by
+  ext i
+  fin_cases i <;> simp [quatMul]
+
+/-- Left distributivity of `quatMul` over addition on `ℝ⁴`. -/
+theorem quatMul_add_left (x y z : EuclideanSpace ℝ (Fin 4)) :
+    quatMul (x + y) z = quatMul x z + quatMul y z := by
+  ext i
+  fin_cases i <;> simp [quatMul] <;> ring
+
+/-- Right distributivity of `quatMul` over addition on `ℝ⁴`. -/
+theorem quatMul_add_right (x y z : EuclideanSpace ℝ (Fin 4)) :
+    quatMul x (y + z) = quatMul x y + quatMul x z := by
+  ext i
+  fin_cases i <;> simp [quatMul] <;> ring
+
+/-- `pureImagQuat` sends `0 ∈ ℝ³` to `0 ∈ ℝ⁴`. -/
+theorem pureImagQuat_zero : pureImagQuat 0 = 0 := by
+  ext i
+  fin_cases i <;> simp [pureImagQuat]
+
+/-- `pureImagQuat` is additive on `ℝ³`. -/
+theorem pureImagQuat_add (u v : EuclideanSpace ℝ (Fin 3)) :
+    pureImagQuat (u + v) = pureImagQuat u + pureImagQuat v := by
+  ext i
+  fin_cases i <;> simp [pureImagQuat]
+
+/-- `pureImagQuat` commutes with negation on `ℝ³`. -/
+theorem pureImagQuat_neg (v : EuclideanSpace ℝ (Fin 3)) :
+    pureImagQuat (-v) = -pureImagQuat v := by
+  ext i
+  fin_cases i <;> simp [pureImagQuat]
+
+/-- `pureImagQuat` preserves subtraction on `ℝ³`. -/
+theorem pureImagQuat_sub (u v : EuclideanSpace ℝ (Fin 3)) :
+    pureImagQuat (u - v) = pureImagQuat u - pureImagQuat v := by
+  ext i
+  fin_cases i <;> simp [pureImagQuat]
+
+/-- Right zero law for `quatAdjointR3`: `quatAdjointR3 x 0 = 0`. -/
+theorem quatAdjointR3_zero_right (x : EuclideanSpace ℝ (Fin 4)) :
+    quatAdjointR3 x 0 = 0 := by
+  simpa using quatAdjointR3_smul_right x 0 0
+
+/-- Right additivity of `quatAdjointR3`: `v ↦ quatAdjointR3 x v` is additive on `ℝ³`. -/
+theorem quatAdjointR3_add_right (x : EuclideanSpace ℝ (Fin 4))
+    (u v : EuclideanSpace ℝ (Fin 3)) :
+    quatAdjointR3 x (u + v) = quatAdjointR3 x u + quatAdjointR3 x v := by
+  apply pureImagQuat_injective
+  rw [pureImagQuat_add, ← quatMul_pureImagQuat_quatConj, ← quatMul_pureImagQuat_quatConj,
+    ← quatMul_pureImagQuat_quatConj, pureImagQuat_add, quatMul_add_right, quatMul_add_left]
+
+/-- Right negation law for `quatAdjointR3`: `quatAdjointR3 x (-v) = -quatAdjointR3 x v`. -/
+theorem quatAdjointR3_neg_right (x : EuclideanSpace ℝ (Fin 4))
+    (v : EuclideanSpace ℝ (Fin 3)) :
+    quatAdjointR3 x (-v) = -quatAdjointR3 x v := by
+  simpa using quatAdjointR3_smul_right x (-1 : ℝ) v
+
+/-- Right subtraction law for `quatAdjointR3`:
+`quatAdjointR3 x (u - v) = quatAdjointR3 x u - quatAdjointR3 x v`. -/
+theorem quatAdjointR3_sub_right (x : EuclideanSpace ℝ (Fin 4))
+    (u v : EuclideanSpace ℝ (Fin 3)) :
+    quatAdjointR3 x (u - v) = quatAdjointR3 x u - quatAdjointR3 x v := by
+  rw [sub_eq_add_neg, quatAdjointR3_add_right, quatAdjointR3_neg_right, ← sub_eq_add_neg]
+
+/-- **Left non-additivity falsifier (HB 759):** while `quatAdjointR3 x v` is `ℝ`-linear
+in the vector argument `v ∈ ℝ³`, it is quadratic (not additive) in the quaternion
+argument `x ∈ ℝ⁴`: at `x = y = quatOne` and `v = (1, 0, 0)`,
+`quatAdjointR3 (quatOne + quatOne) v = 4 v ≠ 2 v = quatAdjointR3 quatOne v + quatAdjointR3 quatOne v`. -/
+theorem quatAdjointR3_not_additive_left :
+    quatAdjointR3 (quatOne + quatOne) (WithLp.toLp 2 ![1, 0, 0]) ≠
+      quatAdjointR3 quatOne (WithLp.toLp 2 ![1, 0, 0]) +
+        quatAdjointR3 quatOne (WithLp.toLp 2 ![1, 0, 0]) := by
+  intro h
+  have h0 := congrArg (fun v : EuclideanSpace ℝ (Fin 3) => v 0) h
+  have htwo : quatOne + quatOne = (2 : ℝ) • quatOne := by
+    ext i
+    fin_cases i <;> simp [quatOne] <;> norm_num
+  rw [htwo, quatAdjointR3_smul_left, quatAdjointR3_quatOne] at h0
+  simp at h0
+  norm_num at h0
+
+/-- **`quatAdjointR3 x` packaged as a real-linear endomorphism of `ℝ³`.** -/
+def quatAdjointLM (x : EuclideanSpace ℝ (Fin 4)) :
+    EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3) where
+  toFun := quatAdjointR3 x
+  map_add' := quatAdjointR3_add_right x
+  map_smul' c v := by simpa using quatAdjointR3_smul_right x c v
+
+/-- Applying `quatAdjointLM x` to `v` is definitionally `quatAdjointR3 x v`. -/
+theorem quatAdjointLM_apply (x : EuclideanSpace ℝ (Fin 4)) (v : EuclideanSpace ℝ (Fin 3)) :
+    quatAdjointLM x v = quatAdjointR3 x v :=
+  rfl
+
+/-- `quatAdjointLM quatOne` is the identity linear map on `ℝ³`. -/
+theorem quatAdjointLM_quatOne :
+    quatAdjointLM quatOne = LinearMap.id := by
+  ext v i
+  simp [quatAdjointLM_apply, quatAdjointR3_quatOne]
+
+/-- `quatAdjointLM (-x) = quatAdjointLM x`. -/
+theorem quatAdjointLM_neg (x : EuclideanSpace ℝ (Fin 4)) :
+    quatAdjointLM (-x) = quatAdjointLM x := by
+  ext v i
+  simp [quatAdjointLM_apply, quatAdjointR3_neg]
+
+/-- `quatAdjointLM` intertwines `quatMul` with composition of linear maps on `ℝ³`. -/
+theorem quatAdjointLM_quatMul (x y : EuclideanSpace ℝ (Fin 4)) :
+    quatAdjointLM (quatMul x y) = (quatAdjointLM x).comp (quatAdjointLM y) := by
+  ext v i
+  simp [quatAdjointLM_apply, quatAdjointR3_quatMul]
+
+/-- **Polarized Euclidean inner-product law for `quatAdjointR3`:** for all `x ∈ ℝ⁴`
+and `u v ∈ ℝ³`, `⟪quatAdjointR3 x u, quatAdjointR3 x v⟫ = ‖x‖⁴ ⟪u, v⟫`.
+Derived by polarization (`norm_add_sq_real`) from `norm_quatAdjointR3` and
+`quatAdjointR3_add_right`. -/
+theorem inner_quatAdjointR3 (x : EuclideanSpace ℝ (Fin 4))
+    (u v : EuclideanSpace ℝ (Fin 3)) :
+    @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ (quatAdjointR3 x u) (quatAdjointR3 x v) =
+      (‖x‖ ^ 4) * @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u v := by
+  have hadd : ‖quatAdjointR3 x u + quatAdjointR3 x v‖ ^ 2 =
+      (‖x‖ ^ 4) * (‖u + v‖ ^ 2) := by
+    rw [← quatAdjointR3_add_right, norm_quatAdjointR3]
+    ring
+  have hu : ‖quatAdjointR3 x u‖ ^ 2 = (‖x‖ ^ 4) * (‖u‖ ^ 2) := by
+    rw [norm_quatAdjointR3]
+    ring
+  have hv : ‖quatAdjointR3 x v‖ ^ 2 = (‖x‖ ^ 4) * (‖v‖ ^ 2) := by
+    rw [norm_quatAdjointR3]
+    ring
+  rw [norm_add_sq_real, norm_add_sq_real, hu, hv] at hadd
+  linarith
+
+/-- For unit quaternions (`‖x‖ = 1`), `quatAdjointR3 x` preserves the Euclidean
+inner product on `ℝ³`. -/
+theorem inner_quatAdjointR3_of_norm_eq_one (x : EuclideanSpace ℝ (Fin 4)) (hx : ‖x‖ = 1)
+    (u v : EuclideanSpace ℝ (Fin 3)) :
+    @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ (quatAdjointR3 x u) (quatAdjointR3 x v) =
+      @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u v := by
+  rw [inner_quatAdjointR3, hx, one_pow, one_mul]
+
+/-- For every `A ∈ SU(2)`, `quatAdjointR3 (toR4 A)` preserves the Euclidean inner
+product on `ℝ³`. -/
+theorem inner_quatAdjointR3_toR4 (A : SpecialUnitaryGroup 2)
+    (u v : EuclideanSpace ℝ (Fin 3)) :
+    @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ (quatAdjointR3 (toR4 A) u) (quatAdjointR3 (toR4 A) v) =
+      @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u v :=
+  inner_quatAdjointR3_of_norm_eq_one (toR4 A) (norm_toR4 A) u v
+
+/-- **Explicit `3 × 3` Euler–Rodrigues matrix** of the quaternion adjoint action
+`v ↦ quatAdjointR3 x v` on `ℝ³`:
+$$R(x) = \begin{pmatrix}
+x_0^2 + x_1^2 - x_2^2 - x_3^2 & 2(x_1 x_2 - x_0 x_3) & 2(x_1 x_3 + x_0 x_2) \\
+2(x_1 x_2 + x_0 x_3) & x_0^2 - x_1^2 + x_2^2 - x_3^2 & 2(x_2 x_3 - x_0 x_1) \\
+2(x_1 x_3 - x_0 x_2) & 2(x_2 x_3 + x_0 x_1) & x_0^2 - x_1^2 - x_2^2 + x_3^2
+\end{pmatrix}.$$ -/
+def quatAdjointMatrix (x : EuclideanSpace ℝ (Fin 4)) : Matrix (Fin 3) (Fin 3) ℝ :=
+  !![x 0 ^ 2 + x 1 ^ 2 - x 2 ^ 2 - x 3 ^ 2,
+     2 * (x 1 * x 2 - x 0 * x 3),
+     2 * (x 1 * x 3 + x 0 * x 2);
+     2 * (x 1 * x 2 + x 0 * x 3),
+     x 0 ^ 2 - x 1 ^ 2 + x 2 ^ 2 - x 3 ^ 2,
+     2 * (x 2 * x 3 - x 0 * x 1);
+     2 * (x 1 * x 3 - x 0 * x 2),
+     2 * (x 2 * x 3 + x 0 * x 1),
+     x 0 ^ 2 - x 1 ^ 2 - x 2 ^ 2 + x 3 ^ 2]
+
+/-- **Matrix-vector representation of `quatAdjointR3`:** for all `x ∈ ℝ⁴`, `v ∈ ℝ³`,
+and `i : Fin 3`, `quatAdjointR3 x v i = (quatAdjointMatrix x).mulVec (fun j => v j) i`. -/
+theorem quatAdjointR3_apply_eq_mulVec (x : EuclideanSpace ℝ (Fin 4))
+    (v : EuclideanSpace ℝ (Fin 3)) (i : Fin 3) :
+    quatAdjointR3 x v i = (quatAdjointMatrix x).mulVec (fun j => v j) i := by
+  fin_cases i <;>
+    simp [quatAdjointR3, quatAdjointMatrix, pureImagQuat, quatMul, quatConj,
+      Matrix.mulVec, dotProduct, Fin.sum_univ_three] <;>
+    ring
+
+/-- The zeroth column of `quatAdjointMatrix x` is the Hopf projection `hopfR4 x`. -/
+theorem quatAdjointMatrix_col_zero (x : EuclideanSpace ℝ (Fin 4)) (i : Fin 3) :
+    quatAdjointMatrix x i 0 = hopfR4 x i := by
+  fin_cases i <;> simp [quatAdjointMatrix, hopfR4] <;> ring
+
+/-- At `quatOne = (1, 0, 0, 0)`, `quatAdjointMatrix quatOne` is the `3 × 3` identity matrix. -/
+theorem quatAdjointMatrix_quatOne :
+    quatAdjointMatrix quatOne = (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [quatAdjointMatrix, quatOne]
+
+/-- `quatAdjointMatrix` is invariant under negation (`quatAdjointMatrix (-x) = quatAdjointMatrix x`). -/
+theorem quatAdjointMatrix_neg (x : EuclideanSpace ℝ (Fin 4)) :
+    quatAdjointMatrix (-x) = quatAdjointMatrix x := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [quatAdjointMatrix] <;> ring
+
+/-- `quatAdjointMatrix` is homogeneous of degree `2`:
+`quatAdjointMatrix (c • x) = (c ^ 2) • quatAdjointMatrix x`. -/
+theorem quatAdjointMatrix_smul (c : ℝ) (x : EuclideanSpace ℝ (Fin 4)) :
+    quatAdjointMatrix (c • x) = (c ^ 2) • quatAdjointMatrix x := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [quatAdjointMatrix] <;> ring
+
+/-- **Quaternion conjugation intertwines with matrix transposition:**
+`quatAdjointMatrix (quatConj x) = (quatAdjointMatrix x).transpose`. -/
+theorem quatAdjointMatrix_quatConj (x : EuclideanSpace ℝ (Fin 4)) :
+    quatAdjointMatrix (quatConj x) = (quatAdjointMatrix x).transpose := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [quatAdjointMatrix, quatConj, Matrix.transpose_apply] <;>
+    ring
+
+/-- **Euler–Rodrigues matrix homomorphism on `ℝ⁴`:**
+`quatAdjointMatrix (quatMul x y) = quatAdjointMatrix x * quatAdjointMatrix y`. -/
+theorem quatAdjointMatrix_quatMul (x y : EuclideanSpace ℝ (Fin 4)) :
+    quatAdjointMatrix (quatMul x y) = quatAdjointMatrix x * quatAdjointMatrix y := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [quatAdjointMatrix, quatMul, Matrix.mul_apply, Fin.sum_univ_three] <;>
+    ring
+
+/-- **Right orthogonality scaling identity on `ℝ⁴`:**
+`quatAdjointMatrix x * (quatAdjointMatrix x).transpose = (‖x‖ ^ 4) • 1`.
+Proved in one rewrite from `quatAdjointMatrix_quatConj`, `quatAdjointMatrix_quatMul`,
+and `quatMul_quatConj_self_eq_norm_sq_smul_quatOne`. -/
+theorem quatAdjointMatrix_mul_transpose (x : EuclideanSpace ℝ (Fin 4)) :
+    quatAdjointMatrix x * (quatAdjointMatrix x).transpose =
+      (‖x‖ ^ 4) • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
+  rw [← quatAdjointMatrix_quatConj, ← quatAdjointMatrix_quatMul,
+    quatMul_quatConj_self_eq_norm_sq_smul_quatOne, quatAdjointMatrix_smul,
+    quatAdjointMatrix_quatOne, ← pow_mul]
+
+/-- **Left orthogonality scaling identity on `ℝ⁴`:**
+`(quatAdjointMatrix x).transpose * quatAdjointMatrix x = (‖x‖ ^ 4) • 1`. -/
+theorem transpose_mul_quatAdjointMatrix (x : EuclideanSpace ℝ (Fin 4)) :
+    (quatAdjointMatrix x).transpose * quatAdjointMatrix x =
+      (‖x‖ ^ 4) • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
+  rw [← quatAdjointMatrix_quatConj, ← quatAdjointMatrix_quatMul,
+    quatConj_quatMul_self_eq_norm_sq_smul_quatOne, quatAdjointMatrix_smul,
+    quatAdjointMatrix_quatOne, ← pow_mul]
+
+/-- For unit quaternions (`‖x‖ = 1`), `quatAdjointMatrix x * (quatAdjointMatrix x).transpose = 1`. -/
+theorem quatAdjointMatrix_mul_transpose_of_norm_eq_one (x : EuclideanSpace ℝ (Fin 4))
+    (hx : ‖x‖ = 1) :
+    quatAdjointMatrix x * (quatAdjointMatrix x).transpose = 1 := by
+  rw [quatAdjointMatrix_mul_transpose, hx, one_pow, one_smul]
+
+/-- For unit quaternions (`‖x‖ = 1`), `(quatAdjointMatrix x).transpose * quatAdjointMatrix x = 1`. -/
+theorem transpose_mul_quatAdjointMatrix_of_norm_eq_one (x : EuclideanSpace ℝ (Fin 4))
+    (hx : ‖x‖ = 1) :
+    (quatAdjointMatrix x).transpose * quatAdjointMatrix x = 1 := by
+  rw [transpose_mul_quatAdjointMatrix, hx, one_pow, one_smul]
+
+/-- Trace of `quatAdjointMatrix x` in coordinates:
+`Matrix.trace (quatAdjointMatrix x) = 3 * x₀² - x₁² - x₂² - x₃²`. -/
+theorem trace_quatAdjointMatrix (x : EuclideanSpace ℝ (Fin 4)) :
+    Matrix.trace (quatAdjointMatrix x) = 3 * x 0 ^ 2 - x 1 ^ 2 - x 2 ^ 2 - x 3 ^ 2 := by
+  simp [Matrix.trace, Matrix.diag, Fin.sum_univ_three, quatAdjointMatrix]
+  ring
+
+/-- Trace of `quatAdjointMatrix x` in terms of `x₀` and `‖x‖²`:
+`Matrix.trace (quatAdjointMatrix x) = 4 * x₀² - ‖x‖²`. -/
+theorem trace_quatAdjointMatrix_eq_four_mul_sq_sub_norm_sq (x : EuclideanSpace ℝ (Fin 4)) :
+    Matrix.trace (quatAdjointMatrix x) = 4 * x 0 ^ 2 - ‖x‖ ^ 2 := by
+  rw [trace_quatAdjointMatrix, norm_sq_eq_sum_sq]
+  ring
+
+/-- **Polynomial determinant identity for `quatAdjointMatrix`:**
+`(quatAdjointMatrix x).det = (x₀² + x₁² + x₂² + x₃²)³`. -/
+theorem det_quatAdjointMatrix_eq_sum_sq_cube (x : EuclideanSpace ℝ (Fin 4)) :
+    (quatAdjointMatrix x).det = (x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2) ^ 3 := by
+  rw [Matrix.det_fin_three]
+  simp [quatAdjointMatrix]
+  ring
+
+/-- **Exact norm-power determinant law for `quatAdjointMatrix`:**
+for every `x ∈ ℝ⁴`, `(quatAdjointMatrix x).det = ‖x‖ ^ 6`. -/
+theorem det_quatAdjointMatrix (x : EuclideanSpace ℝ (Fin 4)) :
+    (quatAdjointMatrix x).det = ‖x‖ ^ 6 := by
+  have hpow : ‖x‖ ^ 6 = (‖x‖ ^ 2) ^ 3 := by ring
+  rw [hpow, norm_sq_eq_sum_sq, det_quatAdjointMatrix_eq_sum_sq_cube]
+
+/-- **Special orthogonality (`det = 1`) on the unit 3-sphere:** for every `x ∈ ℝ⁴`
+with `‖x‖ = 1`, `(quatAdjointMatrix x).det = 1`. -/
+theorem det_quatAdjointMatrix_of_norm_eq_one (x : EuclideanSpace ℝ (Fin 4)) (hx : ‖x‖ = 1) :
+    (quatAdjointMatrix x).det = 1 := by
+  rw [det_quatAdjointMatrix, hx, one_pow]
+
+/-- At `x = (2 : ℝ) • quatOne` (`‖x‖ = 2`), `(quatAdjointMatrix ((2 : ℝ) • quatOne)).det = 64`. -/
+theorem det_quatAdjointMatrix_two_quatOne :
+    (quatAdjointMatrix ((2 : ℝ) • quatOne)).det = 64 := by
+  rw [det_quatAdjointMatrix, norm_smul, norm_quatOne, mul_one]
+  norm_num
+
+/-- **Unnormalized determinant falsifier (HB 759):** without the unit-norm hypothesis
+`‖x‖ = 1`, `(quatAdjointMatrix x).det` is not `1` — at `x = (2 : ℝ) • quatOne` it
+equals `2⁶ = 64 ≠ 1`. -/
+theorem det_quatAdjointMatrix_two_quatOne_ne_one :
+    (quatAdjointMatrix ((2 : ℝ) • quatOne)).det ≠ 1 := by
+  rw [det_quatAdjointMatrix_two_quatOne]
+  norm_num
+
+/-- **Exact `ℤ₂` kernel of `quatAdjointMatrix` on all of `ℝ⁴`:**
+`quatAdjointMatrix x = 1 ↔ x = quatOne ∨ x = -quatOne` (without even assuming
+`‖x‖ = 1`, since `R₁₁ + R₂₂ = 2` forces `x₀² = 1 + x₁² ≥ 1`, hence `x₀ ≠ 0`,
+and the skew-symmetric off-diagonal differences `R₂₁ - R₁₂ = 4 x₀ x₁ = 0`,
+`R₀₂ - R₂₀ = 4 x₀ x₂ = 0`, `R₁₀ - R₀₁ = 4 x₀ x₃ = 0` force `x₁ = x₂ = x₃ = 0`
+and `x₀ = ±1`). -/
+theorem quatAdjointMatrix_eq_one_iff (x : EuclideanSpace ℝ (Fin 4)) :
+    quatAdjointMatrix x = 1 ↔ x = quatOne ∨ x = -quatOne := by
+  constructor
+  · intro h
+    have h11 : x 0 ^ 2 - x 1 ^ 2 + x 2 ^ 2 - x 3 ^ 2 = 1 := by
+      simpa [quatAdjointMatrix] using congrFun (congrFun h 1) 1
+    have h22 : x 0 ^ 2 - x 1 ^ 2 - x 2 ^ 2 + x 3 ^ 2 = 1 := by
+      simpa [quatAdjointMatrix] using congrFun (congrFun h 2) 2
+    have h01 : x 1 * x 2 - x 0 * x 3 = 0 := by
+      simpa [quatAdjointMatrix] using congrFun (congrFun h 0) 1
+    have h10 : x 1 * x 2 + x 0 * x 3 = 0 := by
+      simpa [quatAdjointMatrix] using congrFun (congrFun h 1) 0
+    have h02 : x 1 * x 3 + x 0 * x 2 = 0 := by
+      simpa [quatAdjointMatrix] using congrFun (congrFun h 0) 2
+    have h20 : x 1 * x 3 - x 0 * x 2 = 0 := by
+      simpa [quatAdjointMatrix] using congrFun (congrFun h 2) 0
+    have h12 : x 2 * x 3 - x 0 * x 1 = 0 := by
+      simpa [quatAdjointMatrix] using congrFun (congrFun h 1) 2
+    have h21 : x 2 * x 3 + x 0 * x 1 = 0 := by
+      simpa [quatAdjointMatrix] using congrFun (congrFun h 2) 1
+    have hx0_sq : x 0 ^ 2 = 1 + x 1 ^ 2 := by linarith
+    have hx0_ne : x 0 ≠ 0 := by
+      intro hx0
+      have : (0 : ℝ) ≤ x 1 ^ 2 := sq_nonneg (x 1)
+      nlinarith
+    have hx01 : x 0 * x 1 = 0 := by linarith
+    have hx02 : x 0 * x 2 = 0 := by linarith
+    have hx03 : x 0 * x 3 = 0 := by linarith
+    have hx1 : x 1 = 0 := (mul_eq_zero.mp hx01).resolve_left hx0_ne
+    have hx2 : x 2 = 0 := (mul_eq_zero.mp hx02).resolve_left hx0_ne
+    have hx3 : x 3 = 0 := (mul_eq_zero.mp hx03).resolve_left hx0_ne
+    have hx0_one : x 0 ^ 2 = 1 := by linarith [show x 1 ^ 2 = 0 by rw [hx1]; ring]
+    rcases sq_eq_one_iff.mp hx0_one with hx0 | hx0
+    · left
+      ext i
+      fin_cases i <;> simp [quatOne, hx0, hx1, hx2, hx3]
+    · right
+      ext i
+      fin_cases i <;> simp [quatOne, hx0, hx1, hx2, hx3]
+  · rintro (rfl | rfl)
+    · exact quatAdjointMatrix_quatOne
+    · rw [quatAdjointMatrix_neg, quatAdjointMatrix_quatOne]
+
+/-- **Exact `ℤ₂` kernel of `quatAdjointR3` on `ℝ⁴`:**
+`(∀ v : ℝ³, quatAdjointR3 x v = v) ↔ x = quatOne ∨ x = -quatOne`. -/
+theorem quatAdjointR3_eq_id_iff (x : EuclideanSpace ℝ (Fin 4)) :
+    (∀ v : EuclideanSpace ℝ (Fin 3), quatAdjointR3 x v = v) ↔ x = quatOne ∨ x = -quatOne := by
+  rw [← quatAdjointMatrix_eq_one_iff]
+  constructor
+  · intro hv
+    have h0 := hv (WithLp.toLp 2 ![1, 0, 0])
+    have h1 := hv (WithLp.toLp 2 ![0, 1, 0])
+    have h2 := hv (WithLp.toLp 2 ![0, 0, 1])
+    ext i j
+    fin_cases j
+    · have hi : quatAdjointR3 x (WithLp.toLp 2 ![1, 0, 0]) i =
+          (WithLp.toLp 2 ![1, 0, 0] : EuclideanSpace ℝ (Fin 3)) i := by rw [h0]
+      rw [quatAdjointR3_apply_eq_mulVec] at hi
+      fin_cases i <;> simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_three] using hi
+    · have hi : quatAdjointR3 x (WithLp.toLp 2 ![0, 1, 0]) i =
+          (WithLp.toLp 2 ![0, 1, 0] : EuclideanSpace ℝ (Fin 3)) i := by rw [h1]
+      rw [quatAdjointR3_apply_eq_mulVec] at hi
+      fin_cases i <;> simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_three] using hi
+    · have hi : quatAdjointR3 x (WithLp.toLp 2 ![0, 0, 1]) i =
+          (WithLp.toLp 2 ![0, 0, 1] : EuclideanSpace ℝ (Fin 3)) i := by rw [h2]
+      rw [quatAdjointR3_apply_eq_mulVec] at hi
+      fin_cases i <;> simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_three] using hi
+  · intro hM v
+    ext i
+    rw [quatAdjointR3_apply_eq_mulVec, hM, Matrix.one_mulVec]
+
+/-- **The explicit `3 × 3` `SO(3)` rotation matrix associated to `A ∈ SU(2)`.** -/
+def su2AdjointMatrix (A : SpecialUnitaryGroup 2) : Matrix (Fin 3) (Fin 3) ℝ :=
+  quatAdjointMatrix (toR4 A)
+
+/-- `su2AdjointMatrix 1 = 1`. -/
+theorem su2AdjointMatrix_one : su2AdjointMatrix 1 = 1 := by
+  unfold su2AdjointMatrix
+  rw [toR4_one, quatAdjointMatrix_quatOne]
+
+/-- `su2AdjointMatrix negOne = 1`. -/
+theorem su2AdjointMatrix_negOne : su2AdjointMatrix negOne = 1 := by
+  unfold su2AdjointMatrix
+  have hneg : toR4 negOne = -quatOne := by
+    ext i
+    fin_cases i <;> simp [toR4_negOne, quatOne]
+  rw [hneg, quatAdjointMatrix_neg, quatAdjointMatrix_quatOne]
+
+/-- **Homomorphism law `SU(2) → Matrix (Fin 3) (Fin 3) ℝ`:**
+`su2AdjointMatrix (A * B) = su2AdjointMatrix A * su2AdjointMatrix B`. -/
+theorem su2AdjointMatrix_mul (A B : SpecialUnitaryGroup 2) :
+    su2AdjointMatrix (A * B) = su2AdjointMatrix A * su2AdjointMatrix B := by
+  unfold su2AdjointMatrix
+  rw [toR4_mul, quatAdjointMatrix_quatMul]
+
+/-- Inversion in `SU(2)` maps to matrix transposition in `SO(3)`:
+`su2AdjointMatrix A⁻¹ = (su2AdjointMatrix A).transpose`. -/
+theorem su2AdjointMatrix_inv (A : SpecialUnitaryGroup 2) :
+    su2AdjointMatrix A⁻¹ = (su2AdjointMatrix A).transpose := by
+  unfold su2AdjointMatrix
+  rw [toR4_inv, quatAdjointMatrix_quatConj]
+
+/-- **Right orthogonality of `su2AdjointMatrix A`:**
+`su2AdjointMatrix A * (su2AdjointMatrix A).transpose = 1`. -/
+theorem su2AdjointMatrix_mul_transpose (A : SpecialUnitaryGroup 2) :
+    su2AdjointMatrix A * (su2AdjointMatrix A).transpose = 1 :=
+  quatAdjointMatrix_mul_transpose_of_norm_eq_one (toR4 A) (norm_toR4 A)
+
+/-- **Left orthogonality of `su2AdjointMatrix A`:**
+`(su2AdjointMatrix A).transpose * su2AdjointMatrix A = 1`. -/
+theorem transpose_mul_su2AdjointMatrix (A : SpecialUnitaryGroup 2) :
+    (su2AdjointMatrix A).transpose * su2AdjointMatrix A = 1 :=
+  transpose_mul_quatAdjointMatrix_of_norm_eq_one (toR4 A) (norm_toR4 A)
+
+/-- **Unit determinant (`det = 1`) of `su2AdjointMatrix A`:**
+for every `A ∈ SU(2)`, `(su2AdjointMatrix A).det = 1`. -/
+theorem det_su2AdjointMatrix (A : SpecialUnitaryGroup 2) :
+    (su2AdjointMatrix A).det = 1 :=
+  det_quatAdjointMatrix_of_norm_eq_one (toR4 A) (norm_toR4 A)
+
+/-- **Exact double-cover kernel `ker(Ad : SU(2) → SO(3)) = {1, -1}` in matrix form:**
+for every `A ∈ SU(2)`, `su2AdjointMatrix A = 1 ↔ A = 1 ∨ A = negOne`. -/
+theorem su2AdjointMatrix_eq_one_iff (A : SpecialUnitaryGroup 2) :
+    su2AdjointMatrix A = 1 ↔ A = 1 ∨ A = negOne := by
+  unfold su2AdjointMatrix
+  rw [quatAdjointMatrix_eq_one_iff]
+  have hneg : -quatOne = toR4 negOne := by
+    ext i
+    fin_cases i <;> simp [toR4_negOne, quatOne]
+  rw [hneg, ← toR4_one, toR4_injective.eq_iff, toR4_injective.eq_iff]
+
+/-- **Exact double-cover kernel on the two-sphere `S²`:**
+an element `A ∈ SU(2)` fixes every point `p ∈ S²` under `su2AdjointS2 A` if and
+only if `A = 1 ∨ A = negOne`. -/
+theorem su2AdjointS2_eq_id_iff (A : SpecialUnitaryGroup 2) :
+    (∀ p : S2, su2AdjointS2 A p = p) ↔ A = 1 ∨ A = negOne := by
+  rw [← su2AdjointMatrix_eq_one_iff]
+  constructor
+  · intro hp
+    let e0 : S2 := ⟨WithLp.toLp 2 ![1, 0, 0], by
+      rw [mem_sphere_zero_iff_norm, EuclideanSpace.norm_eq, Fin.sum_univ_three]
+      simp⟩
+    let e1 : S2 := ⟨WithLp.toLp 2 ![0, 1, 0], by
+      rw [mem_sphere_zero_iff_norm, EuclideanSpace.norm_eq, Fin.sum_univ_three]
+      simp⟩
+    let e2 : S2 := ⟨WithLp.toLp 2 ![0, 0, 1], by
+      rw [mem_sphere_zero_iff_norm, EuclideanSpace.norm_eq, Fin.sum_univ_three]
+      simp⟩
+    have h0 : quatAdjointR3 (toR4 A) e0.val = e0.val := congrArg Subtype.val (hp e0)
+    have h1 : quatAdjointR3 (toR4 A) e1.val = e1.val := congrArg Subtype.val (hp e1)
+    have h2 : quatAdjointR3 (toR4 A) e2.val = e2.val := congrArg Subtype.val (hp e2)
+    ext i j
+    fin_cases j
+    · have hi : quatAdjointR3 (toR4 A) e0.val i = e0.val i := by rw [h0]
+      rw [quatAdjointR3_apply_eq_mulVec] at hi
+      fin_cases i <;>
+        simpa [e0, su2AdjointMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_three] using hi
+    · have hi : quatAdjointR3 (toR4 A) e1.val i = e1.val i := by rw [h1]
+      rw [quatAdjointR3_apply_eq_mulVec] at hi
+      fin_cases i <;>
+        simpa [e1, su2AdjointMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_three] using hi
+    · have hi : quatAdjointR3 (toR4 A) e2.val i = e2.val i := by rw [h2]
+      rw [quatAdjointR3_apply_eq_mulVec] at hi
+      fin_cases i <;>
+        simpa [e2, su2AdjointMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_three] using hi
+  · intro hM p
+    rw [su2AdjointMatrix_eq_one_iff] at hM
+    rcases hM with rfl | rfl
+    · exact su2AdjointS2_one p
+    · exact su2AdjointS2_negOne p
+
 /-- Control: the subtype-of-Pi topology on `SU(2)` is not the discrete topology, because
 `SU(2)` is connected (`SpecialUnitaryGroup.connected`) and has two distinct points. So
 `homeomorphSphere` is a homeomorphism of a genuinely non-discrete space. -/
@@ -1255,6 +1757,20 @@ example : ¬ DiscreteTopology (SpecialUnitaryGroup 2) := by
 #check @su2AdjointS2_mul
 #check @hopfSU2_mul
 #check @su2AdjointS2_u1Subgroup_hopfSU2_one
+#check @quatAdjointLM
+#check @inner_quatAdjointR3
+#check @quatAdjointMatrix
+#check @quatAdjointMatrix_quatMul
+#check @quatAdjointMatrix_mul_transpose
+#check @det_quatAdjointMatrix
+#check @det_quatAdjointMatrix_two_quatOne_ne_one
+#check @quatAdjointMatrix_eq_one_iff
+#check @su2AdjointMatrix
+#check @su2AdjointMatrix_mul
+#check @su2AdjointMatrix_mul_transpose
+#check @det_su2AdjointMatrix
+#check @su2AdjointMatrix_eq_one_iff
+#check @su2AdjointS2_eq_id_iff
 
 assert_no_sorry _root_.PhysProof.SpecialUnitaryGroup.instContinuousMul
 assert_no_sorry _root_.PhysProof.SpecialUnitaryGroup.instContinuousInv
@@ -1394,6 +1910,58 @@ assert_no_sorry su2AdjointS2_self_inv
 assert_no_sorry hopfSU2_mul
 assert_no_sorry hopfSU2_eq_su2AdjointS2_one
 assert_no_sorry su2AdjointS2_u1Subgroup_hopfSU2_one
+assert_no_sorry quatMul_zero_left
+assert_no_sorry quatMul_zero_right
+assert_no_sorry quatMul_add_left
+assert_no_sorry quatMul_add_right
+assert_no_sorry pureImagQuat_zero
+assert_no_sorry pureImagQuat_add
+assert_no_sorry pureImagQuat_neg
+assert_no_sorry pureImagQuat_sub
+assert_no_sorry quatAdjointR3_zero_right
+assert_no_sorry quatAdjointR3_add_right
+assert_no_sorry quatAdjointR3_neg_right
+assert_no_sorry quatAdjointR3_sub_right
+assert_no_sorry quatAdjointR3_not_additive_left
+assert_no_sorry quatAdjointLM
+assert_no_sorry quatAdjointLM_apply
+assert_no_sorry quatAdjointLM_quatOne
+assert_no_sorry quatAdjointLM_neg
+assert_no_sorry quatAdjointLM_quatMul
+assert_no_sorry inner_quatAdjointR3
+assert_no_sorry inner_quatAdjointR3_of_norm_eq_one
+assert_no_sorry inner_quatAdjointR3_toR4
+assert_no_sorry quatAdjointMatrix
+assert_no_sorry quatAdjointR3_apply_eq_mulVec
+assert_no_sorry quatAdjointMatrix_col_zero
+assert_no_sorry quatAdjointMatrix_quatOne
+assert_no_sorry quatAdjointMatrix_neg
+assert_no_sorry quatAdjointMatrix_smul
+assert_no_sorry quatAdjointMatrix_quatConj
+assert_no_sorry quatAdjointMatrix_quatMul
+assert_no_sorry quatAdjointMatrix_mul_transpose
+assert_no_sorry transpose_mul_quatAdjointMatrix
+assert_no_sorry quatAdjointMatrix_mul_transpose_of_norm_eq_one
+assert_no_sorry transpose_mul_quatAdjointMatrix_of_norm_eq_one
+assert_no_sorry trace_quatAdjointMatrix
+assert_no_sorry trace_quatAdjointMatrix_eq_four_mul_sq_sub_norm_sq
+assert_no_sorry det_quatAdjointMatrix_eq_sum_sq_cube
+assert_no_sorry det_quatAdjointMatrix
+assert_no_sorry det_quatAdjointMatrix_of_norm_eq_one
+assert_no_sorry det_quatAdjointMatrix_two_quatOne
+assert_no_sorry det_quatAdjointMatrix_two_quatOne_ne_one
+assert_no_sorry quatAdjointMatrix_eq_one_iff
+assert_no_sorry quatAdjointR3_eq_id_iff
+assert_no_sorry su2AdjointMatrix
+assert_no_sorry su2AdjointMatrix_one
+assert_no_sorry su2AdjointMatrix_negOne
+assert_no_sorry su2AdjointMatrix_mul
+assert_no_sorry su2AdjointMatrix_inv
+assert_no_sorry su2AdjointMatrix_mul_transpose
+assert_no_sorry transpose_mul_su2AdjointMatrix
+assert_no_sorry det_su2AdjointMatrix
+assert_no_sorry su2AdjointMatrix_eq_one_iff
+assert_no_sorry su2AdjointS2_eq_id_iff
 
 assert_pure_kernel _root_.PhysProof.SpecialUnitaryGroup.instContinuousMul
 assert_pure_kernel _root_.PhysProof.SpecialUnitaryGroup.instContinuousInv
@@ -1533,9 +2101,60 @@ assert_pure_kernel su2AdjointS2_self_inv
 assert_pure_kernel hopfSU2_mul
 assert_pure_kernel hopfSU2_eq_su2AdjointS2_one
 assert_pure_kernel su2AdjointS2_u1Subgroup_hopfSU2_one
+assert_pure_kernel quatMul_zero_left
+assert_pure_kernel quatMul_zero_right
+assert_pure_kernel quatMul_add_left
+assert_pure_kernel quatMul_add_right
+assert_pure_kernel pureImagQuat_zero
+assert_pure_kernel pureImagQuat_add
+assert_pure_kernel pureImagQuat_neg
+assert_pure_kernel pureImagQuat_sub
+assert_pure_kernel quatAdjointR3_zero_right
+assert_pure_kernel quatAdjointR3_add_right
+assert_pure_kernel quatAdjointR3_neg_right
+assert_pure_kernel quatAdjointR3_sub_right
+assert_pure_kernel quatAdjointR3_not_additive_left
+assert_pure_kernel quatAdjointLM
+assert_pure_kernel quatAdjointLM_apply
+assert_pure_kernel quatAdjointLM_quatOne
+assert_pure_kernel quatAdjointLM_neg
+assert_pure_kernel quatAdjointLM_quatMul
+assert_pure_kernel inner_quatAdjointR3
+assert_pure_kernel inner_quatAdjointR3_of_norm_eq_one
+assert_pure_kernel inner_quatAdjointR3_toR4
+assert_pure_kernel quatAdjointMatrix
+assert_pure_kernel quatAdjointR3_apply_eq_mulVec
+assert_pure_kernel quatAdjointMatrix_col_zero
+assert_pure_kernel quatAdjointMatrix_quatOne
+assert_pure_kernel quatAdjointMatrix_neg
+assert_pure_kernel quatAdjointMatrix_smul
+assert_pure_kernel quatAdjointMatrix_quatConj
+assert_pure_kernel quatAdjointMatrix_quatMul
+assert_pure_kernel quatAdjointMatrix_mul_transpose
+assert_pure_kernel transpose_mul_quatAdjointMatrix
+assert_pure_kernel quatAdjointMatrix_mul_transpose_of_norm_eq_one
+assert_pure_kernel transpose_mul_quatAdjointMatrix_of_norm_eq_one
+assert_pure_kernel trace_quatAdjointMatrix
+assert_pure_kernel trace_quatAdjointMatrix_eq_four_mul_sq_sub_norm_sq
+assert_pure_kernel det_quatAdjointMatrix_eq_sum_sq_cube
+assert_pure_kernel det_quatAdjointMatrix
+assert_pure_kernel det_quatAdjointMatrix_of_norm_eq_one
+assert_pure_kernel det_quatAdjointMatrix_two_quatOne
+assert_pure_kernel det_quatAdjointMatrix_two_quatOne_ne_one
+assert_pure_kernel quatAdjointMatrix_eq_one_iff
+assert_pure_kernel quatAdjointR3_eq_id_iff
+assert_pure_kernel su2AdjointMatrix
+assert_pure_kernel su2AdjointMatrix_one
+assert_pure_kernel su2AdjointMatrix_negOne
+assert_pure_kernel su2AdjointMatrix_mul
+assert_pure_kernel su2AdjointMatrix_inv
+assert_pure_kernel su2AdjointMatrix_mul_transpose
+assert_pure_kernel transpose_mul_su2AdjointMatrix
+assert_pure_kernel det_su2AdjointMatrix
+assert_pure_kernel su2AdjointMatrix_eq_one_iff
+assert_pure_kernel su2AdjointS2_eq_id_iff
 
 end
 end SpecialUnitaryGroup.SU2
 end PhysProof
-
 
