@@ -1734,6 +1734,371 @@ theorem norm_charFn_two_smul_sub_one_sq_le_eight_mul_one_sub_re
   refine (norm_charFn_sub_one_sq_le_two_mul_one_sub_re μ ((2 : ℝ) • f)).trans ?_
   linarith [one_sub_re_charFn_two_smul_le μ f]
 
+/-! ### Dyadic power scaling, integer-multiple subadditivity, and Chebyshev–Markov tail bounds (HB 762) -/
+
+/-- **Subadditivity of `|sin|`:** for all `a b : ℝ`,
+`|sin(a + b)| ≤ |sin a| + |sin b|`. -/
+theorem abs_sin_add_le (a b : ℝ) :
+    |Real.sin (a + b)| ≤ |Real.sin a| + |Real.sin b| := by
+  rw [Real.sin_add]
+  refine (abs_add_le _ _).trans ?_
+  rw [abs_mul, abs_mul]
+  have ha : |Real.cos a| ≤ 1 := Real.abs_cos_le_one a
+  have hb : |Real.cos b| ≤ 1 := Real.abs_cos_le_one b
+  nlinarith [abs_nonneg (Real.sin a), abs_nonneg (Real.sin b)]
+
+/-- **Sub-difference inequality for `|sin|`:** for all `a b : ℝ`,
+`|sin(a - b)| ≤ |sin a| + |sin b|`. -/
+theorem abs_sin_sub_le (a b : ℝ) :
+    |Real.sin (a - b)| ≤ |Real.sin a| + |Real.sin b| := by
+  rw [sub_eq_add_neg]
+  simpa [Real.sin_neg, abs_neg] using abs_sin_add_le a (-b)
+
+/-- **Double-angle subadditivity for `|sin|`:** for every `t : ℝ`,
+`|sin(2 * t)| ≤ 2 * |sin t|`. -/
+theorem abs_sin_two_mul_le (t : ℝ) :
+    |Real.sin (2 * t)| ≤ 2 * |Real.sin t| := by
+  have h2 : 2 * t = t + t := by ring
+  rw [h2]
+  linarith [abs_sin_add_le t t]
+
+/-- **Natural-number multiple subadditivity for `|sin|`:** for every `n : ℕ`
+and `t : ℝ`, `|sin((n : ℝ) * t)| ≤ (n : ℝ) * |sin t|`. -/
+theorem abs_sin_nat_mul_le (n : ℕ) (t : ℝ) :
+    |Real.sin ((n : ℝ) * t)| ≤ (n : ℝ) * |Real.sin t| := by
+  induction n with
+  | zero =>
+    simp
+  | succ n ih =>
+    push_cast
+    rw [add_one_mul]
+    refine (abs_sin_add_le ((n : ℝ) * t) t).trans ?_
+    linarith
+
+/-- **Squared sine natural-number multiple bound:** for every `n : ℕ` and `t : ℝ`,
+`sin((n : ℝ) * t)² ≤ (n : ℝ)² * sin(t)²`. -/
+theorem sin_sq_nat_mul_le (n : ℕ) (t : ℝ) :
+    Real.sin ((n : ℝ) * t) ^ 2 ≤ (n : ℝ) ^ 2 * Real.sin t ^ 2 := by
+  have hle := abs_sin_nat_mul_le n t
+  have h0 : 0 ≤ |Real.sin ((n : ℝ) * t)| := abs_nonneg _
+  have hsq := mul_self_le_mul_self h0 hle
+  nlinarith [sq_abs (Real.sin ((n : ℝ) * t)), sq_abs (Real.sin t)]
+
+/-- **Quadratic natural-number multiple bound for `1 - cos` (HB 762):**
+for every `n : ℕ` and `t : ℝ`,
+`1 - cos((n : ℝ) * t) ≤ (n : ℝ)² * (1 - cos t)`. -/
+theorem one_sub_cos_nat_mul_le (n : ℕ) (t : ℝ) :
+    1 - Real.cos ((n : ℝ) * t) ≤ (n : ℝ) ^ 2 * (1 - Real.cos t) := by
+  rw [one_sub_cos_eq_two_mul_sin_half_sq, one_sub_cos_eq_two_mul_sin_half_sq]
+  have hdiv : (n : ℝ) * t / 2 = (n : ℝ) * (t / 2) := by ring
+  rw [hdiv]
+  linarith [sin_sq_nat_mul_le n (t / 2)]
+
+/-- **Quadratic integer-multiple bound for `1 - cos` (HB 762):**
+for every `k : ℤ` and `t : ℝ`,
+`1 - cos((k : ℝ) * t) ≤ (k : ℝ)² * (1 - cos t)`. -/
+theorem one_sub_cos_int_mul_le (k : ℤ) (t : ℝ) :
+    1 - Real.cos ((k : ℝ) * t) ≤ (k : ℝ) ^ 2 * (1 - Real.cos t) := by
+  rcases Int.eq_nat_or_neg k with ⟨n, rfl | rfl⟩
+  · simpa using one_sub_cos_nat_mul_le n t
+  · push_cast
+    rw [neg_mul, Real.cos_neg, neg_sq]
+    exact one_sub_cos_nat_mul_le n t
+
+/-- **Dyadic power scaling bound for `1 - cos` (HB 762):**
+for every `n : ℕ` and `t : ℝ`,
+`1 - cos((2 : ℝ)^n * t) ≤ (4 : ℝ)^n * (1 - cos t)`. -/
+theorem one_sub_cos_two_pow_mul_le (n : ℕ) (t : ℝ) :
+    1 - Real.cos ((2 : ℝ) ^ n * t) ≤ (4 : ℝ) ^ n * (1 - Real.cos t) := by
+  induction n generalizing t with
+  | zero =>
+    simp
+  | succ n ih =>
+    rw [pow_succ, pow_succ, mul_assoc]
+    refine (ih (2 * t)).trans ?_
+    have h2 := one_sub_cos_two_mul_le t
+    have h4 : (0 : ℝ) ≤ (4 : ℝ) ^ n := by positivity
+    nlinarith
+
+/-- **Exact quadratic polynomial recurrence for `1 - cos(2 * t)`:**
+`1 - cos(2 * t) = 4 * (1 - cos t) - 2 * (1 - cos t)²`. -/
+theorem one_sub_cos_two_mul_eq (t : ℝ) :
+    1 - Real.cos (2 * t) = 4 * (1 - Real.cos t) - 2 * (1 - Real.cos t) ^ 2 := by
+  rw [Real.cos_two_mul]
+  ring
+
+/-- **Pointwise natural-number chord subadditivity on the unit circle:**
+for every `n : ℕ` and `t : ℝ`,
+`‖exp(i ((n : ℝ) * t)) - 1‖ ≤ (n : ℝ) * ‖exp(i t) - 1‖`. -/
+theorem norm_cexp_I_mul_ofReal_nat_mul_sub_one_le (n : ℕ) (t : ℝ) :
+    ‖Complex.exp (Complex.I * (((n : ℝ) * t : ℝ) : ℂ)) - 1‖ ≤
+      (n : ℝ) * ‖Complex.exp (Complex.I * (t : ℂ)) - 1‖ := by
+  rw [norm_cexp_I_mul_ofReal_sub_one_eq, norm_cexp_I_mul_ofReal_sub_one_eq]
+  have hdiv : (n : ℝ) * t / 2 = (n : ℝ) * (t / 2) := by ring
+  rw [hdiv]
+  linarith [abs_sin_nat_mul_le n (t / 2)]
+
+/-- **Pointwise squared chord natural-number multiple bound:**
+for every `n : ℕ` and `t : ℝ`,
+`‖exp(i ((n : ℝ) * t)) - 1‖² ≤ (n : ℝ)² * ‖exp(i t) - 1‖²`. -/
+theorem norm_cexp_I_mul_ofReal_nat_mul_sub_one_sq_le (n : ℕ) (t : ℝ) :
+    ‖Complex.exp (Complex.I * (((n : ℝ) * t : ℝ) : ℂ)) - 1‖ ^ 2 ≤
+      (n : ℝ) ^ 2 * ‖Complex.exp (Complex.I * (t : ℂ)) - 1‖ ^ 2 := by
+  rw [norm_cexp_I_mul_ofReal_sub_one_sq_eq_two_mul_one_sub_cos,
+    norm_cexp_I_mul_ofReal_sub_one_sq_eq_two_mul_one_sub_cos]
+  linarith [one_sub_cos_nat_mul_le n t]
+
+/-- The ray-scaled cosine-sag function `ω ↦ 1 - cos(t * ω f)` is measurable. -/
+theorem measurable_one_sub_cos_smul_eval (t : ℝ) (f : E) :
+    Measurable (fun ω : E → ℝ => 1 - Real.cos (t * ω f)) :=
+  measurable_const.sub (Real.continuous_cos.measurable.comp
+    (measurable_const.mul (measurable_pi_apply f)))
+
+/-- The ray-scaled cosine-sag function `ω ↦ 1 - cos(t * ω f)` is integrable under
+every probability measure `ν` on `E → ℝ`. -/
+theorem integrable_one_sub_cos_smul_eval (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν]
+    (t : ℝ) (f : E) :
+    Integrable (fun ω : E → ℝ => 1 - Real.cos (t * ω f)) ν := by
+  refine Integrable.of_bound (measurable_one_sub_cos_smul_eval t f).aestronglyMeasurable 2 ?_
+  filter_upwards with ω
+  rw [Real.norm_eq_abs, abs_of_nonneg (one_sub_cos_nonneg (t * ω f))]
+  linarith [Real.neg_one_le_cos (t * ω f)]
+
+/-- **Unconditional Bochner–Lévy dyadic power scaling for `1 - Re(μ.charFn)` (HB 762):**
+for every cylindrical measure `μ` on `E`, every `n : ℕ`, and every `f : E`,
+`1 - (μ.charFn (((2 : ℝ) ^ n) • f)).re ≤ (4 : ℝ) ^ n * (1 - (μ.charFn f).re)`. -/
+theorem one_sub_re_charFn_two_pow_smul_le (μ : CylindricalMeasure E) (n : ℕ) (f : E) :
+    1 - (μ.charFn (((2 : ℝ) ^ n) • f)).re ≤ (4 : ℝ) ^ n * (1 - (μ.charFn f).re) := by
+  induction n generalizing f with
+  | zero =>
+    simp
+  | succ n ih =>
+    rw [pow_succ, pow_succ, mul_smul]
+    refine (ih ((2 : ℝ) • f)).trans ?_
+    have h2 := one_sub_re_charFn_two_smul_le μ f
+    have h4 : (0 : ℝ) ≤ (4 : ℝ) ^ n := by positivity
+    nlinarith
+
+/-- **Unconditional Bochner–Lévy natural-number multiple scaling for `1 - Re(μ.charFn)` (HB 762):**
+for every cylindrical measure `μ` on `E`, every `n : ℕ`, and every `f : E`,
+`1 - (μ.charFn ((n : ℝ) • f)).re ≤ (n : ℝ) ^ 2 * (1 - (μ.charFn f).re)`. -/
+theorem one_sub_re_charFn_nat_smul_le (μ : CylindricalMeasure E) (n : ℕ) (f : E) :
+    1 - (μ.charFn ((n : ℝ) • f)).re ≤ (n : ℝ) ^ 2 * (1 - (μ.charFn f).re) := by
+  obtain ⟨ν, hprob, hν⟩ := exists_extendsAlg μ
+  rw [one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg μ ν hν (n : ℝ) f,
+    one_sub_re_charFn_eq_integral_one_sub_cos_of_extendsAlg μ ν hν f,
+    ← integral_const_mul]
+  refine integral_mono (integrable_one_sub_cos_smul_eval ν (n : ℝ) f)
+    ((integrable_one_sub_cos_eval ν f).const_mul ((n : ℝ) ^ 2)) ?_
+  intro ω
+  exact one_sub_cos_nat_mul_le n (ω f)
+
+/-- `ℕ`-module scalar multiple version (`n • f`) of `one_sub_re_charFn_nat_smul_le`. -/
+theorem one_sub_re_charFn_nsmul_le (μ : CylindricalMeasure E) (n : ℕ) (f : E) :
+    1 - (μ.charFn (n • f)).re ≤ (n : ℝ) ^ 2 * (1 - (μ.charFn f).re) := by
+  rw [← Nat.cast_smul_eq_nsmul ℝ n f]
+  exact one_sub_re_charFn_nat_smul_le μ n f
+
+/-- **Unconditional Bochner–Lévy integer-multiple scaling for `1 - Re(μ.charFn)` (HB 762):**
+for every cylindrical measure `μ` on `E`, every `k : ℤ`, and every `f : E`,
+`1 - (μ.charFn ((k : ℝ) • f)).re ≤ (k : ℝ) ^ 2 * (1 - (μ.charFn f).re)`. -/
+theorem one_sub_re_charFn_int_smul_le (μ : CylindricalMeasure E) (k : ℤ) (f : E) :
+    1 - (μ.charFn ((k : ℝ) • f)).re ≤ (k : ℝ) ^ 2 * (1 - (μ.charFn f).re) := by
+  obtain ⟨ν, hprob, hν⟩ := exists_extendsAlg μ
+  rw [one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg μ ν hν (k : ℝ) f,
+    one_sub_re_charFn_eq_integral_one_sub_cos_of_extendsAlg μ ν hν f,
+    ← integral_const_mul]
+  refine integral_mono (integrable_one_sub_cos_smul_eval ν (k : ℝ) f)
+    ((integrable_one_sub_cos_eval ν f).const_mul ((k : ℝ) ^ 2)) ?_
+  intro ω
+  exact one_sub_cos_int_mul_le k (ω f)
+
+/-- `ℤ`-module scalar multiple version (`k • f`) of `one_sub_re_charFn_int_smul_le`. -/
+theorem one_sub_re_charFn_zsmul_le (μ : CylindricalMeasure E) (k : ℤ) (f : E) :
+    1 - (μ.charFn (k • f)).re ≤ (k : ℝ) ^ 2 * (1 - (μ.charFn f).re) := by
+  rw [← Int.cast_smul_eq_zsmul ℝ k f]
+  exact one_sub_re_charFn_int_smul_le μ k f
+
+/-- **Unconditional dyadic-power chord-squared bound for `charFn` (HB 762):**
+`‖μ.charFn (((2 : ℝ) ^ n) • f) - 1‖² ≤ 2 * (4 : ℝ) ^ n * (1 - (μ.charFn f).re)`. -/
+theorem norm_charFn_two_pow_smul_sub_one_sq_le
+    (μ : CylindricalMeasure E) (n : ℕ) (f : E) :
+    ‖μ.charFn (((2 : ℝ) ^ n) • f) - 1‖ ^ 2 ≤
+      2 * (4 : ℝ) ^ n * (1 - (μ.charFn f).re) := by
+  refine (norm_charFn_sub_one_sq_le_two_mul_one_sub_re μ (((2 : ℝ) ^ n) • f)).trans ?_
+  linarith [one_sub_re_charFn_two_pow_smul_le μ n f]
+
+/-- **Unconditional natural-number multiple chord-squared bound for `charFn` (HB 762):**
+`‖μ.charFn ((n : ℝ) • f) - 1‖² ≤ 2 * (n : ℝ) ^ 2 * (1 - (μ.charFn f).re)`. -/
+theorem norm_charFn_nat_smul_sub_one_sq_le
+    (μ : CylindricalMeasure E) (n : ℕ) (f : E) :
+    ‖μ.charFn ((n : ℝ) • f) - 1‖ ^ 2 ≤
+      2 * (n : ℝ) ^ 2 * (1 - (μ.charFn f).re) := by
+  refine (norm_charFn_sub_one_sq_le_two_mul_one_sub_re μ ((n : ℝ) • f)).trans ?_
+  linarith [one_sub_re_charFn_nat_smul_le μ n f]
+
+/-- **Unconditional integer-multiple chord-squared bound for `charFn`:**
+`‖μ.charFn ((k : ℝ) • f) - 1‖² ≤ 2 * (k : ℝ) ^ 2 * (1 - (μ.charFn f).re)`. -/
+theorem norm_charFn_int_smul_sub_one_sq_le
+    (μ : CylindricalMeasure E) (k : ℤ) (f : E) :
+    ‖μ.charFn ((k : ℝ) • f) - 1‖ ^ 2 ≤
+      2 * (k : ℝ) ^ 2 * (1 - (μ.charFn f).re) := by
+  refine (norm_charFn_sub_one_sq_le_two_mul_one_sub_re μ ((k : ℝ) • f)).trans ?_
+  linarith [one_sub_re_charFn_int_smul_le μ k f]
+
+/-- The ray-scaled truncated quadratic Sazonov integrand `ω ↦ min 2 ((t * ω f)² / 2)`
+is measurable on `E → ℝ`. -/
+theorem measurable_min_two_half_sq_smul_eval (t : ℝ) (f : E) :
+    Measurable (fun ω : E → ℝ => min (2 : ℝ) ((t * ω f) ^ 2 / 2)) :=
+  measurable_const.min (((measurable_const.mul (measurable_pi_apply f)).pow_const 2).div_const 2)
+
+/-- The ray-scaled truncated quadratic Sazonov integrand `ω ↦ min 2 ((t * ω f)² / 2)`
+is integrable under every probability measure `ν` on `E → ℝ` without moment assumptions. -/
+theorem integrable_min_two_half_sq_smul_eval (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν]
+    (t : ℝ) (f : E) :
+    Integrable (fun ω : E → ℝ => min (2 : ℝ) ((t * ω f) ^ 2 / 2)) ν := by
+  refine Integrable.of_bound (measurable_min_two_half_sq_smul_eval t f).aestronglyMeasurable 2 ?_
+  filter_upwards with ω
+  have h0 : 0 ≤ min (2 : ℝ) ((t * ω f) ^ 2 / 2) :=
+    le_min (by norm_num) (div_nonneg (sq_nonneg _) (by norm_num))
+  rw [Real.norm_eq_abs, abs_of_nonneg h0]
+  exact min_le_left 2 _
+
+/-- **Unconditional ray-scaled truncated Sazonov bound on `1 - (μ.charFn (t • f)).re`:**
+for every probability measure `ν` satisfying `ExtendsAlg ν μ`,
+`1 - (μ.charFn (t • f)).re ≤ ∫ ω, min 2 ((t * ω f)² / 2) dν(ω)`. -/
+theorem one_sub_re_charFn_smul_le_integral_min_sq_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E) :
+    1 - (μ.charFn (t • f)).re ≤
+      ∫ ω : E → ℝ, min (2 : ℝ) ((t * ω f) ^ 2 / 2) ∂ν := by
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
+  rw [one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg μ ν h t f]
+  refine integral_mono (integrable_one_sub_cos_smul_eval ν t f)
+    (integrable_min_two_half_sq_smul_eval ν t f) ?_
+  intro ω
+  exact one_sub_cos_le_min (t * ω f)
+
+/-- **Unconditional ray-scaled truncated Sazonov bound on `‖μ.charFn (t • f) - 1‖²`:**
+for every probability measure `ν` satisfying `ExtendsAlg ν μ`,
+`‖μ.charFn (t • f) - 1‖² ≤ 2 * ∫ ω, min 2 ((t * ω f)² / 2) dν(ω)`. -/
+theorem norm_charFn_smul_sub_one_sq_le_two_mul_integral_min_sq_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (t : ℝ) (f : E) :
+    ‖μ.charFn (t • f) - 1‖ ^ 2 ≤
+      2 * ∫ ω : E → ℝ, min (2 : ℝ) ((t * ω f) ^ 2 / 2) ∂ν := by
+  refine (norm_charFn_sub_one_sq_le_two_mul_one_sub_re μ (t • f)).trans ?_
+  linarith [one_sub_re_charFn_smul_le_integral_min_sq_of_extendsAlg μ ν h t f]
+
+/-- Measurability of the cosine-sag superlevel tail event
+`{ω : E → ℝ | c ≤ 1 - cos(t * ω f)}`. -/
+theorem measurableSet_one_sub_cos_smul_eval_ge (t c : ℝ) (f : E) :
+    MeasurableSet {ω : E → ℝ | c ≤ 1 - Real.cos (t * ω f)} :=
+  measurableSet_le measurable_const (measurable_one_sub_cos_smul_eval t f)
+
+/-- **Chebyshev–Markov cosine-sag tail inequality under `ExtendsAlg`:**
+for every `t c : ℝ` and `f : E`, the real measure of the cosine-sag tail event
+`{ω | c ≤ 1 - cos(t * ω f)}` satisfies
+`c * ν.real {ω | c ≤ 1 - cos(t * ω f)} ≤ 1 - (μ.charFn (t • f)).re`. -/
+theorem mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_smul_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ)
+    (t c : ℝ) (f : E) :
+    c * ν.real {ω : E → ℝ | c ≤ 1 - Real.cos (t * ω f)} ≤
+      1 - (μ.charFn (t • f)).re := by
+  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
+  rw [one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg μ ν h t f]
+  exact mul_meas_ge_le_integral_of_nonneg (μ := ν)
+    (f := fun ω : E → ℝ => 1 - Real.cos (t * ω f))
+    (Filter.Eventually.of_forall fun ω => one_sub_cos_nonneg (t * ω f))
+    (integrable_one_sub_cos_smul_eval ν t f) c
+
+/-- Unit-frequency Chebyshev–Markov cosine-sag tail inequality (`t = 1`):
+`c * ν.real {ω | c ≤ 1 - cos(ω f)} ≤ 1 - (μ.charFn f).re`. -/
+theorem mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ)
+    (c : ℝ) (f : E) :
+    c * ν.real {ω : E → ℝ | c ≤ 1 - Real.cos (ω f)} ≤
+      1 - (μ.charFn f).re := by
+  simpa using
+    mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_smul_of_extendsAlg μ ν h 1 c f
+
+/-- **Explicit cosine-sag tail probability bound (`0 < c`):**
+whenever `0 < c`, `ν.real {ω | c ≤ 1 - cos(t * ω f)} ≤ (1 - (μ.charFn (t • f)).re) / c`. -/
+theorem measureReal_one_sub_cos_ge_le_div_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ)
+    (t : ℝ) {c : ℝ} (hc : 0 < c) (f : E) :
+    ν.real {ω : E → ℝ | c ≤ 1 - Real.cos (t * ω f)} ≤
+      (1 - (μ.charFn (t • f)).re) / c := by
+  rw [le_div_iff₀ hc, mul_comm]
+  exact mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_smul_of_extendsAlg μ ν h t c f
+
+/-- **Combined Chebyshev–Sazonov second-moment tail bound for the cosine sag:**
+whenever `ω ↦ (ω f)²` is `ν`-integrable,
+`c * ν.real {ω | c ≤ 1 - cos(t * ω f)} ≤ (t² / 2) * ∫ ω, (ω f)² dν(ω)`. -/
+theorem mul_measureReal_one_sub_cos_ge_le_half_sq_mul_integral_sq_of_extendsAlg
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ)
+    (t c : ℝ) (f : E) (hint : Integrable (fun ω : E → ℝ => (ω f) ^ 2) ν) :
+    c * ν.real {ω : E → ℝ | c ≤ 1 - Real.cos (t * ω f)} ≤
+      (t ^ 2 / 2) * ∫ ω : E → ℝ, (ω f) ^ 2 ∂ν :=
+  (mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_smul_of_extendsAlg μ ν h t c f).trans
+    (one_sub_re_charFn_smul_le_half_sq_mul_integral_sq_of_extendsAlg μ ν h t f hint)
+
+/-! ### Falsifiers for linear cosine-sag subadditivity and single-frequency `2π` tail blindness -/
+
+/-- Exact evaluation `1 - cos(π / 3) = 1 / 2`. -/
+theorem one_sub_cos_pi_div_three : 1 - Real.cos (Real.pi / 3) = 1 / 2 := by
+  rw [Real.cos_pi_div_three]
+  norm_num
+
+/-- Exact evaluation `1 - cos(2 * (π / 3)) = 3 / 2`. -/
+theorem one_sub_cos_two_mul_pi_div_three :
+    1 - Real.cos (2 * (Real.pi / 3)) = 3 / 2 := by
+  rw [one_sub_cos_two_mul_eq, one_sub_cos_pi_div_three]
+  norm_num
+
+/-- **Quadratic-vs-linear subadditivity falsifier for `1 - cos`:**
+at `t = π / 3`, `1 - cos(2 * t) = 3 / 2 > 1 = 2 * (1 - cos t)`, proving that the
+quadratic `n²` factor (`2² = 4`) in `one_sub_cos_nat_mul_le` and
+`one_sub_re_charFn_nat_smul_le` cannot be improved to a linear `n` factor. -/
+theorem one_sub_cos_two_mul_gt_two_mul_at_pi_div_three :
+    2 * (1 - Real.cos (Real.pi / 3)) < 1 - Real.cos (2 * (Real.pi / 3)) := by
+  rw [one_sub_cos_pi_div_three, one_sub_cos_two_mul_pi_div_three]
+  norm_num
+
+/-- Existential witness that `1 - cos(2 * t) ≤ 2 * (1 - cos t)` fails on `ℝ`. -/
+theorem exists_t_one_sub_cos_two_mul_gt_two_mul :
+    ∃ t : ℝ, 2 * (1 - Real.cos t) < 1 - Real.cos (2 * t) :=
+  ⟨Real.pi / 3, one_sub_cos_two_mul_gt_two_mul_at_pi_div_three⟩
+
+/-- At `t = 2π`, the cosine sag vanishes (`1 - cos(2π) = 0`) even though `2π ≠ 0`. -/
+theorem one_sub_cos_two_pi : 1 - Real.cos (2 * Real.pi) = 0 := by
+  rw [Real.cos_two_pi, sub_self]
+
+/-- At any integer period `2 * π * (k : ℝ)`, the cosine sag vanishes:
+`1 - cos(2 * π * k) = 0`. -/
+theorem one_sub_cos_two_pi_mul_int (k : ℤ) :
+    1 - Real.cos (2 * Real.pi * (k : ℝ)) = 0 := by
+  have hcos : Real.cos (2 * Real.pi * (k : ℝ)) = 1 := by
+    have heq : 2 * Real.pi * (k : ℝ) = 0 + (k : ℝ) * (2 * Real.pi) := by ring
+    rw [heq, Real.cos_add_int_mul_two_pi, Real.cos_zero]
+  rw [hcos, sub_self]
+
+/-- For any nonzero threshold `R ≠ 0`, evaluating the cosine sag at the resonant
+frequency `t = 2 * π / R` and displacement `x = R` gives `1 - cos((2π / R) * R) = 0`. -/
+theorem one_sub_cos_two_pi_div_mul_self {R : ℝ} (hR : R ≠ 0) :
+    1 - Real.cos ((2 * Real.pi / R) * R) = 0 := by
+  rw [div_mul_cancel₀ _ hR, one_sub_cos_two_pi]
+
+/-- **Single-frequency `2π`-blindness falsifier for Markov tail bounds:**
+for every positive threshold `R > 0`, at the single frequency `t = 2 * π / R`,
+there exists a displacement `x : ℝ` in the tail `{x | R ≤ |x|}` whose cosine sag
+`1 - cos(t * x)` is identically `0`. Consequently, a single-frequency Markov bound
+on `1 - cos(t * ω f)` cannot bound `ν {|ω f| ≥ R}` without either restricting to the
+small-angle window `|t * x| ≤ π` or integrating `1 - Re(μ.charFn(t • f))` over an
+interval `[-T, T]` as in Lévy's truncation inequality. -/
+theorem exists_tail_point_one_sub_cos_resonant_eq_zero {R : ℝ} (hR : 0 < R) :
+    ∃ x : ℝ, R ≤ |x| ∧ 1 - Real.cos ((2 * Real.pi / R) * x) = 0 := by
+  refine ⟨R, ?_, one_sub_cos_two_pi_div_mul_self (ne_of_gt hR)⟩
+  rw [abs_of_pos hR]
+
 /-! ### Countable-family simultaneous `ℚ`-linearity and continuity upgrade to `ℝ` -/
 
 /-- **Countable-family simultaneous almost-everywhere linearity.** For any countable
@@ -2302,6 +2667,123 @@ theorem exists_omega_one_sub_cos_smul_ne :
   ⟨nonlinearPiAtTwo, nonlinearPiAtTwo_zero, nonlinearPiAtTwo_one,
     one_sub_cos_nonlinearPiAtTwo_smul_two_ne⟩
 
+/-- Dyadic-power characteristic functional of `gaussianLine` (HB 762 control):
+`gaussianLine.charFn (((2 : ℝ) ^ n) • t) = exp(-((4 : ℂ) ^ n * t²) / 2)`. -/
+theorem gaussianLine_charFn_two_pow_smul (n : ℕ) (t : ℝ) :
+    gaussianLine.charFn (((2 : ℝ) ^ n) • t) =
+      Complex.exp (-(((4 : ℂ) ^ n * (t : ℂ) ^ 2)) / 2) := by
+  rw [gaussianLine_charFn_smul]
+  congr 1
+  have h4 : (4 : ℂ) = (2 : ℂ) ^ 2 := by norm_num
+  rw [h4, ← pow_mul, mul_comm 2 n, pow_mul]
+  push_cast
+  ring
+
+/-- Natural-number multiple characteristic functional of `gaussianLine`:
+`gaussianLine.charFn ((n : ℝ) • t) = exp(-((n : ℂ)² * t²) / 2)`. -/
+theorem gaussianLine_charFn_nat_smul (n : ℕ) (t : ℝ) :
+    gaussianLine.charFn ((n : ℝ) • t) =
+      Complex.exp (-(((n : ℂ) ^ 2 * (t : ℂ) ^ 2)) / 2) := by
+  rw [gaussianLine_charFn_smul]
+  congr 1
+  push_cast
+  ring
+
+/-- Dyadic-power real-part sag bound for `gaussianLine` (HB 762 control):
+`1 - (gaussianLine.charFn (((2 : ℝ) ^ n) • t)).re ≤`
+`(4 : ℝ) ^ n * (1 - (gaussianLine.charFn t).re)`. -/
+theorem one_sub_re_gaussianLine_charFn_two_pow_smul_le (n : ℕ) (t : ℝ) :
+    1 - (gaussianLine.charFn (((2 : ℝ) ^ n) • t)).re ≤
+      (4 : ℝ) ^ n * (1 - (gaussianLine.charFn t).re) :=
+  one_sub_re_charFn_two_pow_smul_le gaussianLine n t
+
+/-- Natural-number multiple real-part sag bound for `gaussianLine` (HB 762 control):
+`1 - (gaussianLine.charFn ((n : ℝ) • t)).re ≤ (n : ℝ) ^ 2 * (1 - (gaussianLine.charFn t).re)`. -/
+theorem one_sub_re_gaussianLine_charFn_nat_smul_le (n : ℕ) (t : ℝ) :
+    1 - (gaussianLine.charFn ((n : ℝ) • t)).re ≤
+      (n : ℝ) ^ 2 * (1 - (gaussianLine.charFn t).re) :=
+  one_sub_re_charFn_nat_smul_le gaussianLine n t
+
+/-- Integer-multiple real-part sag bound for `gaussianLine` (HB 762 control):
+`1 - (gaussianLine.charFn ((k : ℝ) • t)).re ≤ (k : ℝ) ^ 2 * (1 - (gaussianLine.charFn t).re)`. -/
+theorem one_sub_re_gaussianLine_charFn_int_smul_le (k : ℤ) (t : ℝ) :
+    1 - (gaussianLine.charFn ((k : ℝ) • t)).re ≤
+      (k : ℝ) ^ 2 * (1 - (gaussianLine.charFn t).re) :=
+  one_sub_re_charFn_int_smul_le gaussianLine k t
+
+/-- Dyadic-power quadratic Sazonov bound for `gaussianLine`:
+`1 - (gaussianLine.charFn (((2 : ℝ) ^ n) • t)).re ≤ ((4 : ℝ) ^ n / 2) * t²`. -/
+theorem one_sub_re_gaussianLine_charFn_two_pow_smul_le_half_sq (n : ℕ) (t : ℝ) :
+    1 - (gaussianLine.charFn (((2 : ℝ) ^ n) • t)).re ≤
+      ((4 : ℝ) ^ n / 2) * t ^ 2 := by
+  refine (one_sub_re_gaussianLine_charFn_smul_le ((2 : ℝ) ^ n) t).trans ?_
+  have h4 : ((2 : ℝ) ^ n) ^ 2 = (4 : ℝ) ^ n := by
+    have h : (4 : ℝ) = (2 : ℝ) ^ 2 := by norm_num
+    rw [h, ← pow_mul, mul_comm n 2, pow_mul]
+  rw [h4]
+
+/-- Natural-number multiple quadratic Sazonov bound for `gaussianLine`:
+`1 - (gaussianLine.charFn ((n : ℝ) • t)).re ≤ ((n : ℝ)² / 2) * t²`. -/
+theorem one_sub_re_gaussianLine_charFn_nat_smul_le_half_sq (n : ℕ) (t : ℝ) :
+    1 - (gaussianLine.charFn ((n : ℝ) • t)).re ≤
+      ((n : ℝ) ^ 2 / 2) * t ^ 2 :=
+  one_sub_re_gaussianLine_charFn_smul_le (n : ℝ) t
+
+/-- Dyadic-power squared chord bound for `gaussianLine`:
+`‖gaussianLine.charFn (((2 : ℝ) ^ n) • t) - 1‖² ≤ (4 : ℝ) ^ n * t²`. -/
+theorem norm_gaussianLine_charFn_two_pow_smul_sub_one_sq_le (n : ℕ) (t : ℝ) :
+    ‖gaussianLine.charFn (((2 : ℝ) ^ n) • t) - 1‖ ^ 2 ≤ (4 : ℝ) ^ n * t ^ 2 := by
+  refine (norm_gaussianLine_charFn_smul_sub_one_sq_le ((2 : ℝ) ^ n) t).trans ?_
+  have h4 : ((2 : ℝ) ^ n) ^ 2 = (4 : ℝ) ^ n := by
+    have h : (4 : ℝ) = (2 : ℝ) ^ 2 := by norm_num
+    rw [h, ← pow_mul, mul_comm n 2, pow_mul]
+  rw [h4]
+
+/-- Natural-number multiple squared chord bound for `gaussianLine`:
+`‖gaussianLine.charFn ((n : ℝ) • t) - 1‖² ≤ (n : ℝ)² * t²`. -/
+theorem norm_gaussianLine_charFn_nat_smul_sub_one_sq_le (n : ℕ) (t : ℝ) :
+    ‖gaussianLine.charFn ((n : ℝ) • t) - 1‖ ^ 2 ≤ (n : ℝ) ^ 2 * t ^ 2 :=
+  norm_gaussianLine_charFn_smul_sub_one_sq_le (n : ℝ) t
+
+/-- Chebyshev–Markov cosine-sag tail bound for `gaussianLine` under any extending
+measure `ν` (`ExtendsAlg ν gaussianLine`):
+`c * ν.real {ω | c ≤ 1 - cos(s * ω t)} ≤ (s² / 2) * t²`. -/
+theorem mul_measureReal_one_sub_cos_ge_le_gaussianLine
+    (ν : Measure (ℝ → ℝ)) (h : ExtendsAlg ν gaussianLine) (s c t : ℝ) :
+    c * ν.real {ω : ℝ → ℝ | c ≤ 1 - Real.cos (s * ω t)} ≤
+      (s ^ 2 / 2) * t ^ 2 :=
+  (mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_smul_of_extendsAlg
+    gaussianLine ν h s c t).trans (one_sub_re_gaussianLine_charFn_smul_le s t)
+
+/-- Explicit cosine-sag tail probability bound for `gaussianLine` (`0 < c`):
+`ν.real {ω | c ≤ 1 - cos(s * ω t)} ≤ ((s² / 2) * t²) / c`. -/
+theorem measureReal_one_sub_cos_ge_le_div_gaussianLine
+    (ν : Measure (ℝ → ℝ)) (h : ExtendsAlg ν gaussianLine) (s : ℝ) {c : ℝ}
+    (hc : 0 < c) (t : ℝ) :
+    ν.real {ω : ℝ → ℝ | c ≤ 1 - Real.cos (s * ω t)} ≤
+      ((s ^ 2 / 2) * t ^ 2) / c := by
+  rw [le_div_iff₀ hc, mul_comm]
+  exact mul_measureReal_one_sub_cos_ge_le_gaussianLine ν h s c t
+
+/-- **Strict concavity / strict sub-quadrativity of `1 - Re(gaussianLine.charFn)`
+under frequency doubling at `t = 1`:**
+`1 - (gaussianLine.charFn ((2 : ℝ) • 1)).re < 4 * (1 - (gaussianLine.charFn 1).re)`.
+Demonstrates that the Bochner–Lévy doubling constant `4` in `one_sub_re_charFn_two_smul_le`
+is a strict inequality for non-degenerate Gaussian rays (`(1 - e^{-1/2})² > 0`). -/
+theorem one_sub_re_gaussianLine_charFn_two_smul_one_lt_four_mul :
+    1 - (gaussianLine.charFn ((2 : ℝ) • (1 : ℝ))).re <
+      4 * (1 - (gaussianLine.charFn 1).re) := by
+  rw [smul_eq_mul, mul_one, one_sub_re_gaussianLine_charFn, one_sub_re_gaussianLine_charFn]
+  have h1 : -((2 : ℝ) ^ 2) / 2 = (4 : ℕ) * (-((1 : ℝ) ^ 2) / 2) := by norm_num
+  rw [h1, Real.exp_nat_mul]
+  set u := Real.exp (-((1 : ℝ) ^ 2) / 2)
+  have hlt : u < 1 := Real.exp_lt_one_iff.mpr (by norm_num)
+  have hpos : 0 < u := Real.exp_pos _
+  have hsub : 0 < 1 - u := sub_pos.mpr hlt
+  have hfac : 4 * (1 - u) - (1 - u ^ 4) = (1 - u) ^ 2 * (3 + 2 * u + u ^ 2) := by ring
+  have hprod : 0 < (1 - u) ^ 2 * (3 + 2 * u + u ^ 2) := by positivity
+  linarith
+
 /-! ### Inline checks -/
 
 section Checks
@@ -2354,6 +2836,23 @@ section Checks
 #check @one_sub_re_charFn_two_smul_le
 #check @norm_charFn_sub_charFn_sq_le_four_mul_one_sub_re_add
 #check @norm_charFn_two_smul_sub_one_sq_le_eight_mul_one_sub_re
+#check @abs_sin_nat_mul_le
+#check @one_sub_cos_nat_mul_le
+#check @one_sub_cos_int_mul_le
+#check @one_sub_cos_two_pow_mul_le
+#check @one_sub_cos_two_mul_eq
+#check @one_sub_re_charFn_two_pow_smul_le
+#check @one_sub_re_charFn_nat_smul_le
+#check @one_sub_re_charFn_int_smul_le
+#check @norm_charFn_two_pow_smul_sub_one_sq_le
+#check @norm_charFn_nat_smul_sub_one_sq_le
+#check @one_sub_re_charFn_smul_le_integral_min_sq_of_extendsAlg
+#check @mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_smul_of_extendsAlg
+#check @measureReal_one_sub_cos_ge_le_div_of_extendsAlg
+#check @mul_measureReal_one_sub_cos_ge_le_half_sq_mul_integral_sq_of_extendsAlg
+#check @one_sub_cos_two_mul_gt_two_mul_at_pi_div_three
+#check @exists_t_one_sub_cos_two_mul_gt_two_mul
+#check @exists_tail_point_one_sub_cos_resonant_eq_zero
 #check @gaussianLine_charFn
 #check @continuous_gaussianLine_charFn
 #check @one_sub_re_gaussianLine_charFn_le_half_sq
@@ -2362,6 +2861,11 @@ section Checks
 #check @one_sub_re_gaussianLine_charFn_smul_le
 #check @one_sub_cos_nonlinearPiAtTwo_smul_two_ne
 #check @exists_omega_one_sub_cos_smul_ne
+#check @gaussianLine_charFn_two_pow_smul
+#check @one_sub_re_gaussianLine_charFn_two_pow_smul_le
+#check @one_sub_re_gaussianLine_charFn_nat_smul_le
+#check @mul_measureReal_one_sub_cos_ge_le_gaussianLine
+#check @one_sub_re_gaussianLine_charFn_two_smul_one_lt_four_mul
 #check @map_linearCombination_sub_eq_dirac_zero
 #check @ae_eval_linearCombination
 #check @ae_eval_countable_linearCombination
@@ -2534,6 +3038,44 @@ assert_no_sorry one_sub_re_charFn_sub_le
 assert_no_sorry one_sub_re_charFn_two_smul_le
 assert_no_sorry norm_charFn_sub_charFn_sq_le_four_mul_one_sub_re_add
 assert_no_sorry norm_charFn_two_smul_sub_one_sq_le_eight_mul_one_sub_re
+assert_no_sorry abs_sin_add_le
+assert_no_sorry abs_sin_sub_le
+assert_no_sorry abs_sin_two_mul_le
+assert_no_sorry abs_sin_nat_mul_le
+assert_no_sorry sin_sq_nat_mul_le
+assert_no_sorry one_sub_cos_nat_mul_le
+assert_no_sorry one_sub_cos_int_mul_le
+assert_no_sorry one_sub_cos_two_pow_mul_le
+assert_no_sorry one_sub_cos_two_mul_eq
+assert_no_sorry norm_cexp_I_mul_ofReal_nat_mul_sub_one_le
+assert_no_sorry norm_cexp_I_mul_ofReal_nat_mul_sub_one_sq_le
+assert_no_sorry measurable_one_sub_cos_smul_eval
+assert_no_sorry integrable_one_sub_cos_smul_eval
+assert_no_sorry one_sub_re_charFn_two_pow_smul_le
+assert_no_sorry one_sub_re_charFn_nat_smul_le
+assert_no_sorry one_sub_re_charFn_nsmul_le
+assert_no_sorry one_sub_re_charFn_int_smul_le
+assert_no_sorry one_sub_re_charFn_zsmul_le
+assert_no_sorry norm_charFn_two_pow_smul_sub_one_sq_le
+assert_no_sorry norm_charFn_nat_smul_sub_one_sq_le
+assert_no_sorry norm_charFn_int_smul_sub_one_sq_le
+assert_no_sorry measurable_min_two_half_sq_smul_eval
+assert_no_sorry integrable_min_two_half_sq_smul_eval
+assert_no_sorry one_sub_re_charFn_smul_le_integral_min_sq_of_extendsAlg
+assert_no_sorry norm_charFn_smul_sub_one_sq_le_two_mul_integral_min_sq_of_extendsAlg
+assert_no_sorry measurableSet_one_sub_cos_smul_eval_ge
+assert_no_sorry mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_smul_of_extendsAlg
+assert_no_sorry mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_of_extendsAlg
+assert_no_sorry measureReal_one_sub_cos_ge_le_div_of_extendsAlg
+assert_no_sorry mul_measureReal_one_sub_cos_ge_le_half_sq_mul_integral_sq_of_extendsAlg
+assert_no_sorry one_sub_cos_pi_div_three
+assert_no_sorry one_sub_cos_two_mul_pi_div_three
+assert_no_sorry one_sub_cos_two_mul_gt_two_mul_at_pi_div_three
+assert_no_sorry exists_t_one_sub_cos_two_mul_gt_two_mul
+assert_no_sorry one_sub_cos_two_pi
+assert_no_sorry one_sub_cos_two_pi_mul_int
+assert_no_sorry one_sub_cos_two_pi_div_mul_self
+assert_no_sorry exists_tail_point_one_sub_cos_resonant_eq_zero
 assert_no_sorry ae_eval_countable_linearCombination
 assert_no_sorry ae_eval_countable_add
 assert_no_sorry ae_eval_countable_sub
@@ -2590,6 +3132,18 @@ assert_no_sorry nonlinearPiAtTwo_one
 assert_no_sorry nonlinearPiAtTwo_two
 assert_no_sorry one_sub_cos_nonlinearPiAtTwo_smul_two_ne
 assert_no_sorry exists_omega_one_sub_cos_smul_ne
+assert_no_sorry gaussianLine_charFn_two_pow_smul
+assert_no_sorry gaussianLine_charFn_nat_smul
+assert_no_sorry one_sub_re_gaussianLine_charFn_two_pow_smul_le
+assert_no_sorry one_sub_re_gaussianLine_charFn_nat_smul_le
+assert_no_sorry one_sub_re_gaussianLine_charFn_int_smul_le
+assert_no_sorry one_sub_re_gaussianLine_charFn_two_pow_smul_le_half_sq
+assert_no_sorry one_sub_re_gaussianLine_charFn_nat_smul_le_half_sq
+assert_no_sorry norm_gaussianLine_charFn_two_pow_smul_sub_one_sq_le
+assert_no_sorry norm_gaussianLine_charFn_nat_smul_sub_one_sq_le
+assert_no_sorry mul_measureReal_one_sub_cos_ge_le_gaussianLine
+assert_no_sorry measureReal_one_sub_cos_ge_le_div_gaussianLine
+assert_no_sorry one_sub_re_gaussianLine_charFn_two_smul_one_lt_four_mul
 
 -- Nothing here depends on `minlos_extension_axiom` or any other non-standard axiom.
 assert_pure_kernel marginal_comp
@@ -2736,6 +3290,45 @@ assert_pure_kernel one_sub_re_charFn_sub_le
 assert_pure_kernel one_sub_re_charFn_two_smul_le
 assert_pure_kernel norm_charFn_sub_charFn_sq_le_four_mul_one_sub_re_add
 assert_pure_kernel norm_charFn_two_smul_sub_one_sq_le_eight_mul_one_sub_re
+assert_pure_kernel abs_sin_add_le
+assert_pure_kernel abs_sin_sub_le
+assert_pure_kernel abs_sin_two_mul_le
+assert_pure_kernel abs_sin_nat_mul_le
+assert_pure_kernel sin_sq_nat_mul_le
+assert_pure_kernel one_sub_cos_nat_mul_le
+assert_pure_kernel one_sub_cos_int_mul_le
+assert_pure_kernel one_sub_cos_two_pow_mul_le
+assert_pure_kernel one_sub_cos_two_mul_eq
+assert_pure_kernel norm_cexp_I_mul_ofReal_nat_mul_sub_one_le
+assert_pure_kernel norm_cexp_I_mul_ofReal_nat_mul_sub_one_sq_le
+assert_pure_kernel measurable_one_sub_cos_smul_eval
+assert_pure_kernel integrable_one_sub_cos_smul_eval
+assert_pure_kernel one_sub_re_charFn_two_pow_smul_le
+assert_pure_kernel one_sub_re_charFn_nat_smul_le
+assert_pure_kernel one_sub_re_charFn_nsmul_le
+assert_pure_kernel one_sub_re_charFn_int_smul_le
+assert_pure_kernel one_sub_re_charFn_zsmul_le
+assert_pure_kernel norm_charFn_two_pow_smul_sub_one_sq_le
+assert_pure_kernel norm_charFn_nat_smul_sub_one_sq_le
+assert_pure_kernel norm_charFn_int_smul_sub_one_sq_le
+assert_pure_kernel measurable_min_two_half_sq_smul_eval
+assert_pure_kernel integrable_min_two_half_sq_smul_eval
+assert_pure_kernel one_sub_re_charFn_smul_le_integral_min_sq_of_extendsAlg
+assert_pure_kernel norm_charFn_smul_sub_one_sq_le_two_mul_integral_min_sq_of_extendsAlg
+assert_no_sorry measurableSet_one_sub_cos_smul_eval_ge
+assert_pure_kernel measurableSet_one_sub_cos_smul_eval_ge
+assert_pure_kernel mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_smul_of_extendsAlg
+assert_pure_kernel mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_of_extendsAlg
+assert_pure_kernel measureReal_one_sub_cos_ge_le_div_of_extendsAlg
+assert_pure_kernel mul_measureReal_one_sub_cos_ge_le_half_sq_mul_integral_sq_of_extendsAlg
+assert_pure_kernel one_sub_cos_pi_div_three
+assert_pure_kernel one_sub_cos_two_mul_pi_div_three
+assert_pure_kernel one_sub_cos_two_mul_gt_two_mul_at_pi_div_three
+assert_pure_kernel exists_t_one_sub_cos_two_mul_gt_two_mul
+assert_pure_kernel one_sub_cos_two_pi
+assert_pure_kernel one_sub_cos_two_pi_mul_int
+assert_pure_kernel one_sub_cos_two_pi_div_mul_self
+assert_pure_kernel exists_tail_point_one_sub_cos_resonant_eq_zero
 assert_pure_kernel ae_eval_countable_linearCombination
 assert_pure_kernel ae_eval_countable_add
 assert_pure_kernel ae_eval_countable_sub
@@ -2794,6 +3387,18 @@ assert_pure_kernel nonlinearPiAtTwo_one
 assert_pure_kernel nonlinearPiAtTwo_two
 assert_pure_kernel one_sub_cos_nonlinearPiAtTwo_smul_two_ne
 assert_pure_kernel exists_omega_one_sub_cos_smul_ne
+assert_pure_kernel gaussianLine_charFn_two_pow_smul
+assert_pure_kernel gaussianLine_charFn_nat_smul
+assert_pure_kernel one_sub_re_gaussianLine_charFn_two_pow_smul_le
+assert_pure_kernel one_sub_re_gaussianLine_charFn_nat_smul_le
+assert_pure_kernel one_sub_re_gaussianLine_charFn_int_smul_le
+assert_pure_kernel one_sub_re_gaussianLine_charFn_two_pow_smul_le_half_sq
+assert_pure_kernel one_sub_re_gaussianLine_charFn_nat_smul_le_half_sq
+assert_pure_kernel norm_gaussianLine_charFn_two_pow_smul_sub_one_sq_le
+assert_pure_kernel norm_gaussianLine_charFn_nat_smul_sub_one_sq_le
+assert_pure_kernel mul_measureReal_one_sub_cos_ge_le_gaussianLine
+assert_pure_kernel measureReal_one_sub_cos_ge_le_div_gaussianLine
+assert_pure_kernel one_sub_re_gaussianLine_charFn_two_smul_one_lt_four_mul
 
 end PhysProof.CylindricalMeasure
 
@@ -2835,6 +3440,22 @@ pins above are the gate; these lines only print the closure into the build log).
 #print axioms PhysProof.CylindricalMeasure.norm_charFn_sub_charFn_sq_le_four_mul_one_sub_re_add
 #print axioms PhysProof.CylindricalMeasure.norm_charFn_two_smul_sub_one_sq_le_eight_mul_one_sub_re
 #print axioms PhysProof.CylindricalMeasure.exists_omega_one_sub_cos_smul_ne
+#print axioms PhysProof.CylindricalMeasure.one_sub_cos_nat_mul_le
+#print axioms PhysProof.CylindricalMeasure.one_sub_cos_two_pow_mul_le
+#print axioms PhysProof.CylindricalMeasure.one_sub_re_charFn_two_pow_smul_le
+#print axioms PhysProof.CylindricalMeasure.one_sub_re_charFn_nat_smul_le
+#print axioms PhysProof.CylindricalMeasure.one_sub_re_charFn_int_smul_le
+#print axioms PhysProof.CylindricalMeasure.norm_charFn_two_pow_smul_sub_one_sq_le
+#print axioms PhysProof.CylindricalMeasure.norm_charFn_nat_smul_sub_one_sq_le
+#print axioms PhysProof.CylindricalMeasure.one_sub_re_charFn_smul_le_integral_min_sq_of_extendsAlg
+open PhysProof.CylindricalMeasure in
+#print axioms mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_smul_of_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.measureReal_one_sub_cos_ge_le_div_of_extendsAlg
+open PhysProof.CylindricalMeasure in
+#print axioms mul_measureReal_one_sub_cos_ge_le_half_sq_mul_integral_sq_of_extendsAlg
+#print axioms PhysProof.CylindricalMeasure.exists_t_one_sub_cos_two_mul_gt_two_mul
+#print axioms PhysProof.CylindricalMeasure.exists_tail_point_one_sub_cos_resonant_eq_zero
+#print axioms PhysProof.CylindricalMeasure.one_sub_re_gaussianLine_charFn_two_smul_one_lt_four_mul
 #print axioms PhysProof.CylindricalMeasure.gaussianLine_charFn
 #print axioms PhysProof.CylindricalMeasure.continuous_gaussianLine_charFn
 #print axioms PhysProof.CylindricalMeasure.one_sub_re_gaussianLine_charFn_le_half_sq
@@ -2851,3 +3472,4 @@ pins above are the gate; these lines only print the closure into the build log).
 #print axioms PhysProof.CylindricalMeasure.gaussianLine_ae_eval_eq_mul_one
 #print axioms PhysProof.CylindricalMeasure.exists_ratLinear_not_realLinear_at_sqrt_two
 #print axioms PhysProof.CylindricalMeasure.not_continuous_ratProjectionCharFn
+
