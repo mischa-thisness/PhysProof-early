@@ -65,7 +65,7 @@ breaks: "cooks one dish" hides that the pantry is the full product `E → ℝ`, 
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Util.AssertNoSorry
-import PhysProof.Analysis.Measure.Cylindrical
+import PhysProof.Analysis.Measure.CylindricalBasic
 import PhysProof.Analysis.Measure.Kolmogorov
 import PhysProof.Util.AssertPureKernel
 import PhysProof.Linter
