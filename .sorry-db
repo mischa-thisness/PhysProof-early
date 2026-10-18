@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T20:54:03.609243",
+  "generated": "2026-10-17T21:37:42.747609",
   "stats": {
     "total": 9,
     "open": 8,
@@ -41177,6 +41177,52 @@
         }
       ],
       "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "body": "# Product-space (Kolmogorov) extension of cylindrical marginals\n\nA `CylindricalMeasure E` (Cylindrical.lean) is a consistent family of\nfinite-dimensional marginals, one probability measure on `\u211d\u207f` for each finite\nfamily `f : Fin n \u2192 E` of test vectors. This file shows that the family is the\nfamily of marginals of ONE probability measure on the algebraic product\n`E \u2192 \u211d` (all functions, product \u03c3-algebra), and that this measure is unique\non that \u03c3-algebra. The route is plumbing on top of two existing pieces: the\nsingle linear-consistency law of a cylindrical measure specialised to 0/1\nmatrices (`marginal_comp`, arbitrary reindexing of a family), which makes the\n`Finset E`-indexed family projective in Mathlib's sense\n(`finsetMarginal_isProjective`); and the in-house Kolmogorov extension\n`PhysProof.MeasureExtension.Kolmogorov` (Apache-2.0 port of openai/math,\nCantor-encoding route, pure-kernel), which Mathlib does not have at this pin.\nThe output is stated both as a projective limit and in the native\n`Fin n \u2192 E` language (`ExtendsAlg`). A non-degenerate control (the standard\nGaussian line on `E = \u211d`) shows the headline is not satisfied only by the\nDirac model. NOT claimed: linearity or continuity of the random functional,\nnuclearity, anything about `WeakDual \u211d E` or `charFn`; `minlos_extension_axiom`\nis untouched.",
+      "id": "cylindrical_extension",
+      "label": "Product-space (Kolmogorov) extension of cylindrical marginals (CylindricalExtension)",
+      "phase": 1,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Charter Layer 3, product-space step. Every cylindrical measure on a real vector space E (the consistent family of its finite-dimensional marginals, Cylindrical.lean) is the family of finite-dimensional marginals of a unique probability measure on the full algebraic product E \u2192 \u211d carrying the product \u03c3-algebra. The Finset-indexed family built from the marginals is projective, and the in-house Kolmogorov extension (Kolmogorov.lean, an Apache-2.0 port of openai/math, NOT Mathlib, which lacks the theorem at this pin) produces the extension. minlos_extension_axiom is untouched; nothing about linearity, continuity, nuclearity, WeakDual or charFn is claimed.",
+      "relevance": "The first of the three steps the Minlos axiom docstring names (product-space extension, nuclear concentration, measurable projection to the dual). It turns a cylindrical measure from a book of marginals into one genuine probability measure on a (very large) function space, which is what every later concentration argument acts on. Layer 3 is build-queue item #7 in docs/YANG-MILLS-CONSTRUCTION.md \u00a73.",
+      "ref": "docs/YANG-MILLS-CONSTRUCTION.md \u00a71 Layer 3; PhysProof/Analysis/Measure/Cylindrical.lean; PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Mathlib: MeasureTheory.Constructions.Projective",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Constructions/Projective.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "openai/math, StrongRayleigh/CantorProjective (source of the in-house extension theorem)",
+          "url": "https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Probability/StrongRayleigh",
+          "type": "code"
+        },
+        {
+          "title": "Gel'fand & Vilenkin, Generalized Functions Vol. 4",
+          "url": "https://doi.org/10.1016/C2013-0-12224-6",
+          "type": "book"
+        },
+        {
+          "title": "Bogachev, Gaussian Measures (AMS)",
+          "url": "https://bookstore.ams.org/surv-62",
+          "type": "book"
+        },
+        {
+          "title": "Minlos 1959, Generalized random processes and their extension to a measure",
+          "url": "https://www.mathnet.ru/eng/tm1188",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },

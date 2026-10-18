@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T02:54:26.473902+00:00",
+  "generated": "2026-10-18T03:39:19.615750+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -7,6 +7,7 @@
     "PhysProof.Algebra.LieGroup.Representations",
     "PhysProof.Algebra.LieGroup.SOConnectivity",
     "PhysProof.Algebra.LieGroup.SU2Irreps",
+    "PhysProof.Algebra.LieGroup.SU2Sphere",
     "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
     "PhysProof.Analysis.ComplexAnalysis.Hadamard.CartanBounds",
     "PhysProof.Analysis.ComplexAnalysis.Hadamard.Counting",
@@ -46,6 +47,7 @@
     "PhysProof.Analysis.Matrix.KroneckerMulVec",
     "PhysProof.Analysis.Matrix.UnitaryGroupCompact",
     "PhysProof.Analysis.Measure.Cylindrical",
+    "PhysProof.Analysis.Measure.CylindricalExtension",
     "PhysProof.Analysis.Measure.Kolmogorov",
     "PhysProof.Analysis.Measure.SignedRiesz",
     "PhysProof.Analysis.ModularTheory.CanonicalCalculus",
@@ -901,6 +903,18 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Algebra.LieGroup.SU2Sphere",
+      "to": "PhysProof.Algebra.LieGroup.MatrixLieGroup"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SU2Sphere",
+      "to": "PhysProof.Topology.SphereCover"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SU2Sphere",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
       "to": "PhysProof.Algebra.LieGroup.MatrixLieGroup"
     },
@@ -1082,6 +1096,22 @@
     },
     {
       "from": "PhysProof.Analysis.Measure.Cylindrical",
+      "to": "PhysProof.Linter"
+    },
+    {
+      "from": "PhysProof.Analysis.Measure.CylindricalExtension",
+      "to": "PhysProof.Analysis.Measure.Cylindrical"
+    },
+    {
+      "from": "PhysProof.Analysis.Measure.CylindricalExtension",
+      "to": "PhysProof.Analysis.Measure.Kolmogorov"
+    },
+    {
+      "from": "PhysProof.Analysis.Measure.CylindricalExtension",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Analysis.Measure.CylindricalExtension",
       "to": "PhysProof.Linter"
     },
     {
@@ -8198,18 +8228,18 @@
     }
   ],
   "stats": {
-    "node_count": 836,
-    "edge_count": 1839,
+    "node_count": 838,
+    "edge_count": 1846,
     "external_count": 455,
-    "total_bytes": 23482508,
-    "avg_bytes_per_module": 28089.1,
-    "root_count": 153,
+    "total_bytes": 23521616,
+    "avg_bytes_per_module": 28068.8,
+    "root_count": 152,
     "leaf_count": 59,
-    "max_fan_in": 275,
+    "max_fan_in": 277,
     "max_fan_out": 88,
     "subareas": {
-      "Algebra": 6,
-      "Analysis": 126,
+      "Algebra": 7,
+      "Analysis": 127,
       "Axioms": 2,
       "Bridge": 1,
       "CategoryTheory": 1,
@@ -8230,7 +8260,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        324
+        326
       ],
       [
         "Mathlib.Tactic",
@@ -8392,7 +8422,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        275
+        277
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -8400,7 +8430,7 @@
       ],
       [
         "PhysProof.Linter",
-        58
+        59
       ],
       [
         "PhysProof.Validation.Falsifiability",
@@ -8555,11 +8585,11 @@
     ]
   },
   "roots": [
+    "PhysProof.Algebra.LieGroup.SU2Sphere",
     "PhysProof.Analysis.ComplexAnalysis.PortChecks",
     "PhysProof.Analysis.Distribution.OVDAdjointCounterexample",
     "PhysProof.Analysis.Matrix.KroneckerMulVec",
-    "PhysProof.Analysis.Measure.Cylindrical",
-    "PhysProof.Analysis.Measure.Kolmogorov",
+    "PhysProof.Analysis.Measure.CylindricalExtension",
     "PhysProof.Analysis.Measure.SignedRiesz",
     "PhysProof.Analysis.ModularTheory.StoneBridge",
     "PhysProof.Analysis.PerronFrobenius",
@@ -8679,7 +8709,6 @@
     "PhysProof.Targets.ItFromBitUAT",
     "PhysProof.Targets.PregeometryTarget",
     "PhysProof.Targets.SpectralGapHierarchy",
-    "PhysProof.Topology.SphereCover",
     "PhysProof.Util.AxiomCarriers",
     "PhysProof.Util.AxiomCooccurrence",
     "PhysProof.Validation.CondensedMatter.CasimirCalibrationBridge",

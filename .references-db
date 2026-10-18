@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T20:54:32.796517",
+  "generated": "2026-10-17T21:37:30.476402",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -1441,6 +1441,14 @@
         "confidence": 74,
         "breaks": "\"menus must agree\" hides that agreement is demanded under every LINEAR map, not just sub-menus; \"fine-enough kitchen\" makes nuclearity sound like a quality grade when it is a smallness condition (Hilbert\u2013Schmidt embeddings between successive Hilbertian seminorms); and the analogy has no image for the cylinder \u03c3-algebra, which is what makes \"comes from a real dish\" a statement with content.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"40\" cy=\"40\" r=\"26\" stroke=\"var(--text3)\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"66\" y2=\"40\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"40\" y2=\"14\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"22\" y2=\"58\" stroke=\"var(--green)\"/>\n  <circle cx=\"66\" cy=\"40\" r=\"3\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"40\" cy=\"14\" r=\"3\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"22\" cy=\"58\" r=\"3\" fill=\"var(--green)\" stroke=\"none\"/>\n  <path d=\"M60 32 C 64 36, 64 44, 60 48\" stroke=\"var(--amber)\"/>\n  <text x=\"8\" y=\"12\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">dual E\u2032</text>\n  <text x=\"46\" y=\"76\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">marginals</text>\n  <text x=\"66\" y=\"28\" font-size=\"7\" fill=\"var(--amber)\" stroke=\"none\">consistent</text>\n</svg>"
+      }
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean": {
+      "plain": {
+        "text": "The recipe book of a cylindrical measure lists, for every finite set of tastings, the exact joint distribution those tastings would have. This file cooks ONE dish from the book: a single probability law on the space of ALL ways to assign a number to every test vector, whose tastings reproduce every page of the book, and the only such law on the tasting \u03c3-algebra. The dish lives on a huge, structureless pantry (every function on E, linear or not); nothing here says the random assignment is linear, continuous, or lives on the dual space \u2014 those are the later, harder courses that the Minlos axiom still stands in for.",
+        "confidence": 82,
+        "breaks": "\"cooks one dish\" hides that the pantry is the full product `E \u2192 \u211d`, a space so large that the set of linear functionals need not even be measurable in it; \"the only such law\" is uniqueness on the product \u03c3-algebra only; and \"reproduce every page\" is the exact content of `ExtendsAlg`, which is an equality of push-forward measures, not of densities or characteristic functions.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"8\" y=\"8\" width=\"64\" height=\"64\" rx=\"6\" stroke=\"var(--text3)\" stroke-dasharray=\"3 3\"/>\n  <circle cx=\"22\" cy=\"58\" r=\"3\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"40\" cy=\"36\" r=\"3\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"58\" cy=\"22\" r=\"3\" fill=\"var(--green)\" stroke=\"none\"/>\n  <path d=\"M22 58 L40 36 L58 22\" stroke=\"var(--green)\"/>\n  <path d=\"M14 66 C 30 40, 50 30, 66 14\" stroke=\"var(--amber)\" stroke-dasharray=\"2 2\"/>\n  <text x=\"12\" y=\"20\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">E \u2192 \u211d</text>\n  <text x=\"44\" y=\"70\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">marginals</text>\n  <text x=\"48\" y=\"46\" font-size=\"7\" fill=\"var(--amber)\" stroke=\"none\">one \u03bd</text>\n</svg>"
       }
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean": {
@@ -25198,7 +25206,7 @@
   "stats": {
     "files_with_references": 308,
     "files_with_narratives": 396,
-    "files_with_plain": 523,
+    "files_with_plain": 524,
     "total_entries": 1448,
     "by_type": {
       "PAPER": 1228,
