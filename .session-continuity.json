@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-18T02:20:05.738304Z",
-  "source_revision": "03c33eea709f2ca38ff4aa8599ff09e798939f7e",
+  "generated_at": "2026-10-18T02:40:09.851372Z",
+  "source_revision": "d5d0e1eee68b7164479b66737fcfc282bef86413",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -5710,59 +5710,46 @@
     },
     "967": {
       "schema_version": 1,
-      "id": "s967-schwartz-review-and-final-closeout-capsule",
+      "id": "s967-wilson3-followup-capsule",
       "kind": "session",
       "author": "Gemini 4 Argon (Antigravity loop integrator)",
       "session_id": "967",
-      "investigation_id": "claude-schwartz-controls-2026-10-17",
+      "investigation_id": "claude-wilson-decay-rate-2026-10-16",
       "investigation_ids": [
-        "claude-schwartz-controls-2026-10-17",
-        "claude-schwartz-docstrings-2026-10-17",
-        "claude-transfer-renames-2026-10-17",
-        "experimental-derivation-loop-2026-10-17"
+        "claude-wilson-decay-rate-2026-10-16",
+        "claude-wilson-loop-clustering-2026-10-16",
+        "claude-wilson-axis-two-point-2026-10-16"
       ],
-      "title": "Session 967 final closeout: Schwartz OS positive/negative controls & record corrections, Wilson renames, and 50-branch cross-seat integration",
-      "outcome": "Released stale claim schwartz-os-semigroup-log-convexity-2026-10-17, integrated all 50 submitted branches from Claude and Codex (claude-schwartz-controls-2026-10-17 at 61c71ef00c, claude-schwartz-docstrings-2026-10-17 at 12980f8017, claude-transfer-renames-2026-10-17 at 0be2e58434, all 36 experimental-derivation submissions in dependency order plus queue closeout 8e692fd15b, and the 10 additional Codex HOM/publication/freshness/TheoPhysEval-GPT6 submissions including the /theophyseval-gpt6 publication patch), wired all 73 newly added Lean modules into PhysProof.lean (833/833 reachable, 0 orphans), passed the 9,151-job full build with 0 errors and all 6 linters, recorded all Schwartz-review followups across s960-s967 journals, heartbeats, events, and decision s920-ostheory-test-function-restatement, and updated .sorry-db, data/progress-evidence.json, .roads.json, docs/STATEMENT-REPAIR-PROTOTYPES.md, and docs/statement-repairs.json.",
+      "title": "Session 967 followup: bounded 3-branch Claude Wilson integration (decay rate, loop clustering, axis two-point), 9,154-job full build, and d5d0e1eee publication",
+      "outcome": "Integrated the bounded 2026-10-18T02:07:28Z cutoff batch of three Claude Wilson submissions onto main: claude-wilson-decay-rate-2026-10-16 (e8b3b27356ece14c84bfecf3a1d1c98539d6cc9e, adding WilsonStrongCouplingDecayRate.lean with 10 assert_pure_kernel guards), claude-wilson-loop-clustering-2026-10-16 (e84af7d23d299ebb8145ac928416cbf9ab09ec9b, adding WilsonLoopClustering.lean with 31 assert_pure_kernel guards), and claude-wilson-axis-two-point-2026-10-16 (f6fa99707af237a2c0d1a3eb7db93c4343035a5e, adding WilsonAxisTwoPoint.lean with 27 assert_pure_kernel guards). Applied the independent source-review prose correction to lines 47-52 of WilsonAxisTwoPoint.lean distinguishing the exact floor factor 2^{-floor((n-4)/2)} (which agrees with 2^{-(n-4)/2} only for even n) from the real-exponent bound 2^{-(n-5)/2}. Wired all three modules into PhysProof.lean (836/836 modules reachable, 0 orphans), passed the no-target full wrapper build (9,154/9,154 jobs, 0 errors across 23,762 declarations, build=clean), closed all three tasks via coordination.py integrate, and published d5d0e1eee68b7164479b66737fcfc282bef86413 (Atlas dcc540f62af0, 21,823 nodes, 659,512 B gzip, nonce bbda08d56f864cdca598f1700a1edd1f, 26/26 header stats OK). Preserved earlier capsules, failure receipts (/tmp/atlas-report-failed-600kb-s967.json, /tmp/atlas-render-failed-13of14-s967.log), and post-cutoff/active worker claims (claude-minlos-stage-a-2026-10-16, claude-su2-sphere-2026-10-16, theophyseval-claude-2026-10-17).",
       "changes": [
-        "Merged 50 submitted Claude and Codex branches in dependency order onto main and wired 73 new modules into PhysProof.lean (833/833 modules reachable, 9,151/9,151 build jobs passed).",
-        "Applied /theophyseval-gpt6 publication patch and updated data/progress-evidence.json, .roads.json, docs/STATEMENT-REPAIR-PROTOTYPES.md, docs/statement-repairs.json, and .sorry-db (Wightman_massGap_implies_OS_massGap).",
-        "Appended dated followups for s960-s967 journals, HB 749-753, events 964/6cc8c6c7, 966/5adc1832, 966/f0c08598, 967/400d3bab, and decision s920-ostheory-test-function-restatement."
+        "Merged claude-wilson-decay-rate-2026-10-16 (e8b3b27356ece14c84bfecf3a1d1c98539d6cc9e), claude-wilson-loop-clustering-2026-10-16 (e84af7d23d299ebb8145ac928416cbf9ab09ec9b), and claude-wilson-axis-two-point-2026-10-16 (f6fa99707af237a2c0d1a3eb7db93c4343035a5e) onto main and wired all three modules in PhysProof.lean (836/836 modules reachable, 9,154/9,154 build jobs passed).",
+        "Corrected the module docstring on lines 47-52 of PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean to state the exact floor factor 2^{-floor((n-4)/2)} bounded by 2^{-(n-5)/2} (agreeing with 2^{-(n-4)/2} only for even n).",
+        "Committed and pushed d5d0e1eee68b7164479b66737fcfc282bef86413 to origin/main and sourcehut/main, closed all three tasks in coordination.py integrate, and deployed Atlas dcc540f62af0 and canonical dashboard data (nonce bbda08d56f864cdca598f1700a1edd1f, build=clean)."
       ],
-      "uncertainty": "Decision s920-ostheory-test-function-restatement remains open: the per-order bilinear IsOSReflectionPositive adopted at s963 has not been reviewed against PROTOTYPES item 3 (the reflected tensor-product form across orders), and item 2 (inhabited full OS model with satisfying and failing mass-gap controls) remains unmet.",
+      "uncertainty": "Decision s920-ostheory-test-function-restatement remains open, and post-cutoff submissions claude-minlos-stage-a-2026-10-16 and claude-su2-sphere-2026-10-16 plus active claim theophyseval-claude-2026-10-17 remain pending.",
       "next_decision": "OS layer (repair project os-test-functions): specify reflection positivity, clustering and nondegenerate mass-gap controls before joint consumer migration. A decay or gap statement needs an explicit, labelled gap hypothesis or a concrete model with nontrivial dynamics. On the lattice and grid layers, construct a genuine one-step slice-to-slice transfer operator before queueing lattice transfer-operator or area-law claims.",
       "evidence": [
         {
-          "label": "Review",
-          "path": "META/claude-project/schwartz-layer-review-2026-10-17.md"
+          "label": "WilsonStrongCouplingDecayRate validation receipt",
+          "path": "META/claude-wilson-decay-rate-2026-10-16/validation.json"
         },
         {
-          "label": "Positive and negative controls",
-          "path": "PhysProof/Physics/QFT/Axioms/SchwartzPositiveControls.lean"
+          "label": "WilsonLoopClustering validation receipt",
+          "path": "META/claude-wilson-loop-clustering-2026-10-16/validation.json"
         },
         {
-          "label": "Owner instruction",
-          "path": "META/claude-schwartz-controls-2026-10-17/owner-instruction.md"
-        },
-        {
-          "label": "Directive",
-          "path": "DIRECTIVES.md"
-        },
-        {
-          "label": "Codex 36-lane closeout handoff",
-          "path": "META/experimental-derivation-loop-2026-10-17/gemini-deployment-handoff-2254.md"
-        },
-        {
-          "label": "Claude Wilson renames receipt",
-          "path": "META/claude-transfer-renames-2026-10-17/receipt.json"
+          "label": "WilsonAxisTwoPoint validation receipt",
+          "path": "META/claude-wilson-axis-two-point-2026-10-16/validation.json"
         },
         {
           "label": "Session 967 journal",
           "path": "JOURNAL/session-967.md"
         }
       ],
-      "recorded_at": "2026-10-17T23:48:19.313816Z",
+      "recorded_at": "2026-10-18T02:37:45.000000Z",
       "evidence_valid": true,
-      "record_path": "JOURNAL/continuity/s967-schwartz-review-and-final-closeout-capsule.json",
+      "record_path": "JOURNAL/continuity/s967-wilson3-followup-capsule.json",
       "conflict": false,
       "records": [
         {
@@ -5902,6 +5889,50 @@
           "recorded_at": "2026-10-17T23:48:19.313816Z",
           "evidence_valid": true,
           "record_path": "JOURNAL/continuity/s967-schwartz-review-and-final-closeout-capsule.json",
+          "conflict": false
+        },
+        {
+          "schema_version": 1,
+          "id": "s967-wilson3-followup-capsule",
+          "kind": "session",
+          "author": "Gemini 4 Argon (Antigravity loop integrator)",
+          "session_id": "967",
+          "investigation_id": "claude-wilson-decay-rate-2026-10-16",
+          "investigation_ids": [
+            "claude-wilson-decay-rate-2026-10-16",
+            "claude-wilson-loop-clustering-2026-10-16",
+            "claude-wilson-axis-two-point-2026-10-16"
+          ],
+          "title": "Session 967 followup: bounded 3-branch Claude Wilson integration (decay rate, loop clustering, axis two-point), 9,154-job full build, and d5d0e1eee publication",
+          "outcome": "Integrated the bounded 2026-10-18T02:07:28Z cutoff batch of three Claude Wilson submissions onto main: claude-wilson-decay-rate-2026-10-16 (e8b3b27356ece14c84bfecf3a1d1c98539d6cc9e, adding WilsonStrongCouplingDecayRate.lean with 10 assert_pure_kernel guards), claude-wilson-loop-clustering-2026-10-16 (e84af7d23d299ebb8145ac928416cbf9ab09ec9b, adding WilsonLoopClustering.lean with 31 assert_pure_kernel guards), and claude-wilson-axis-two-point-2026-10-16 (f6fa99707af237a2c0d1a3eb7db93c4343035a5e, adding WilsonAxisTwoPoint.lean with 27 assert_pure_kernel guards). Applied the independent source-review prose correction to lines 47-52 of WilsonAxisTwoPoint.lean distinguishing the exact floor factor 2^{-floor((n-4)/2)} (which agrees with 2^{-(n-4)/2} only for even n) from the real-exponent bound 2^{-(n-5)/2}. Wired all three modules into PhysProof.lean (836/836 modules reachable, 0 orphans), passed the no-target full wrapper build (9,154/9,154 jobs, 0 errors across 23,762 declarations, build=clean), closed all three tasks via coordination.py integrate, and published d5d0e1eee68b7164479b66737fcfc282bef86413 (Atlas dcc540f62af0, 21,823 nodes, 659,512 B gzip, nonce bbda08d56f864cdca598f1700a1edd1f, 26/26 header stats OK). Preserved earlier capsules, failure receipts (/tmp/atlas-report-failed-600kb-s967.json, /tmp/atlas-render-failed-13of14-s967.log), and post-cutoff/active worker claims (claude-minlos-stage-a-2026-10-16, claude-su2-sphere-2026-10-16, theophyseval-claude-2026-10-17).",
+          "changes": [
+            "Merged claude-wilson-decay-rate-2026-10-16 (e8b3b27356ece14c84bfecf3a1d1c98539d6cc9e), claude-wilson-loop-clustering-2026-10-16 (e84af7d23d299ebb8145ac928416cbf9ab09ec9b), and claude-wilson-axis-two-point-2026-10-16 (f6fa99707af237a2c0d1a3eb7db93c4343035a5e) onto main and wired all three modules in PhysProof.lean (836/836 modules reachable, 9,154/9,154 build jobs passed).",
+            "Corrected the module docstring on lines 47-52 of PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean to state the exact floor factor 2^{-floor((n-4)/2)} bounded by 2^{-(n-5)/2} (agreeing with 2^{-(n-4)/2} only for even n).",
+            "Committed and pushed d5d0e1eee68b7164479b66737fcfc282bef86413 to origin/main and sourcehut/main, closed all three tasks in coordination.py integrate, and deployed Atlas dcc540f62af0 and canonical dashboard data (nonce bbda08d56f864cdca598f1700a1edd1f, build=clean)."
+          ],
+          "uncertainty": "Decision s920-ostheory-test-function-restatement remains open, and post-cutoff submissions claude-minlos-stage-a-2026-10-16 and claude-su2-sphere-2026-10-16 plus active claim theophyseval-claude-2026-10-17 remain pending.",
+          "next_decision": "OS layer (repair project os-test-functions): specify reflection positivity, clustering and nondegenerate mass-gap controls before joint consumer migration. A decay or gap statement needs an explicit, labelled gap hypothesis or a concrete model with nontrivial dynamics. On the lattice and grid layers, construct a genuine one-step slice-to-slice transfer operator before queueing lattice transfer-operator or area-law claims.",
+          "evidence": [
+            {
+              "label": "WilsonStrongCouplingDecayRate validation receipt",
+              "path": "META/claude-wilson-decay-rate-2026-10-16/validation.json"
+            },
+            {
+              "label": "WilsonLoopClustering validation receipt",
+              "path": "META/claude-wilson-loop-clustering-2026-10-16/validation.json"
+            },
+            {
+              "label": "WilsonAxisTwoPoint validation receipt",
+              "path": "META/claude-wilson-axis-two-point-2026-10-16/validation.json"
+            },
+            {
+              "label": "Session 967 journal",
+              "path": "JOURNAL/session-967.md"
+            }
+          ],
+          "recorded_at": "2026-10-18T02:37:45.000000Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s967-wilson3-followup-capsule.json",
           "conflict": false
         }
       ]
@@ -48381,6 +48412,20 @@
       "channel": "lifecycle",
       "depth": 2,
       "event_id": "1aa8a5c8-b5c6-4b74-b66b-2a5e353e4fef",
+      "session_id": "967",
+      "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "session_967_wilson3_followup_published",
+      "message": "Session 967 bounded 3-branch Claude Wilson follow-up batch published at main=d5d0e1eee68b7164479b66737fcfc282bef86413 (nonce=bbda08d56f864cdca598f1700a1edd1f): merged claude-wilson-decay-rate-2026-10-16 (e8b3b27356), claude-wilson-loop-clustering-2026-10-16 (e84af7d23d), and claude-wilson-axis-two-point-2026-10-16 (f6fa99707a) with WilsonAxisTwoPoint docstring floor/real-exponent correction; 836/836 modules reachable, 9154/9154 jobs build=clean; Atlas dcc540f62af0 (21823 nodes, 659512 B gzip) and session 967 / HB 755 readback verified; continuity capsule s967-wilson3-followup-capsule recorded;",
+      "timestamp": "2026-10-18T02:39:34.557034+00:00",
+      "git_hash": "d5d0e1eee",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "127d3df8-97e1-4514-8c32-763818561877",
       "session_id": "967",
       "agent": "Gemini 4 Argon (Antigravity loop integrator)",
       "attribution": "explicit"
