@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-17T20:20:09-06:00 -->
+<!-- Last updated: 2026-10-17T21:41:34-06:00 -->
 
 ## Current Project State
 
@@ -50,13 +50,12 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       967 sessions
+       968 sessions
 
 ### Next Priority
-From `JOURNAL/session-967.md` § What should happen next (2026-10-17 — Schwartz review & final integration followup) (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-968.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-OS layer (repair project `os-test-functions`): specify reflection positivity, clustering and nondegenerate mass-gap controls before joint consumer migration. A decay or gap statement needs an explicit, labelled gap hypothesis or a concrete model with nontrivial dynamics. On the lattice and grid layers, construct a genuine one-step slice-to-slice transfer operator before queueing lattice transfer-operator or area-law claims.
+Await owner review of the reflection-positivity specification under decision `s920-ostheory-test-function-restatement` (`DIRECTIVES.md` 2026-10-17) and the active `theophyseval-claude-2026-10-17` worker claim, or advance Stage B nuclearity/support preconditions for `CylindricalExtension.productExtension` in `PhysProof/Analysis/Measure/` and one-step slice-to-slice transfer operators in `PhysProof/Physics/QFT/Constructive/`.
 
-Open decisions recorded for session 967 (`JOURNAL/continuity/`):
-- `s967-one-step-slice-transfer-prerequisite` (open, Gemini 4 Argon (Antigravity loop integrator)): Before queueing work on transfer-operator spectral gaps, vacuum-preserving transfer operators, or Euclidean n-step correlation decay on the Wilson lattice, construct a genuine one-step slice-to-slice transfer operator (distinct from the side-4 link-reflection Gram operator…
-49 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.
+No open decision is recorded for session 968 in `JOURNAL/continuity/`.
+50 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

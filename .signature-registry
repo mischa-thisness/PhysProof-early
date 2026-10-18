@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T20:54:33.929023",
+  "generated": "2026-10-17T21:37:31.624709",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -2539,6 +2539,193 @@
       "signature": "theorem trivalentIntertwinerDim_trivial (j : SpinLabel) : trivalentIntertwinerDim 0 j j = 1",
       "hash": "e251d7eb569cbeb4",
       "length": 91,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::S3": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 87,
+      "name": "S3",
+      "kind": "abbrev",
+      "signature": "abbrev S3 : Type",
+      "hash": "fc1d72d79bed0c3b",
+      "length": 16,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::entries_of_mem": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 92,
+      "name": "entries_of_mem",
+      "kind": "theorem",
+      "signature": "theorem entries_of_mem (A : SpecialUnitaryGroup 2) : A.val 1 1 = starRingEnd \u2102 (A.val 0 0) \u2227 A.val 1 0 = -(starRingEnd \u2102 (A.val 0 1))",
+      "hash": "242878b4b9b9a596",
+      "length": 133,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toR4": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 111,
+      "name": "toR4",
+      "kind": "def",
+      "signature": "def toR4 (A : SpecialUnitaryGroup 2) : EuclideanSpace \u211d (Fin 4)",
+      "hash": "599bc0fe5d370908",
+      "length": 63,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::sq_sum_row_zero": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 116,
+      "name": "sq_sum_row_zero",
+      "kind": "theorem",
+      "signature": "theorem sq_sum_row_zero (A : SpecialUnitaryGroup 2) : (A.val 0 0).re ^ 2 + (A.val 0 0).im ^ 2 + (A.val 0 1).re ^ 2 + (A.val 0 1).im ^ 2 = 1",
+      "hash": "432ec77e65c4f6eb",
+      "length": 139,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::norm_toR4": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 123,
+      "name": "norm_toR4",
+      "kind": "theorem",
+      "signature": "theorem norm_toR4 (A : SpecialUnitaryGroup 2) : \u2016toR4 A\u2016 = 1",
+      "hash": "1625f90e651df1e6",
+      "length": 60,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::continuous_toR4": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 130,
+      "name": "continuous_toR4",
+      "kind": "theorem",
+      "signature": "theorem continuous_toR4 : Continuous toR4",
+      "hash": "a3611dbd3607d337",
+      "length": 41,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toR4_injective": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 142,
+      "name": "toR4_injective",
+      "kind": "theorem",
+      "signature": "theorem toR4_injective : Function.Injective toR4",
+      "hash": "d47e4e11783eacb9",
+      "length": 48,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toR4_surjective_sphere": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 162,
+      "name": "toR4_surjective_sphere",
+      "kind": "theorem",
+      "signature": "theorem toR4_surjective_sphere (x : EuclideanSpace \u211d (Fin 4)) (hx : \u2016x\u2016 = 1) : \u2203 A : SpecialUnitaryGroup 2, toR4 A = x",
+      "hash": "10cb206ede6fd87c",
+      "length": 118,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toSphere": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 190,
+      "name": "toSphere",
+      "kind": "def",
+      "signature": "def toSphere (A : SpecialUnitaryGroup 2) : S3",
+      "hash": "f939021bc8aee128",
+      "length": 45,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::continuous_toSphere": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 194,
+      "name": "continuous_toSphere",
+      "kind": "theorem",
+      "signature": "theorem continuous_toSphere : Continuous toSphere",
+      "hash": "89c7d1628ee71467",
+      "length": 49,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toSphere_injective": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 197,
+      "name": "toSphere_injective",
+      "kind": "theorem",
+      "signature": "theorem toSphere_injective : Function.Injective toSphere",
+      "hash": "7094a77f9fdc1a4d",
+      "length": 56,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::toSphere_surjective": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 201,
+      "name": "toSphere_surjective",
+      "kind": "theorem",
+      "signature": "theorem toSphere_surjective : Function.Surjective toSphere",
+      "hash": "a9c9254feb6cfe9f",
+      "length": 58,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::equivSphere": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 206,
+      "name": "equivSphere",
+      "kind": "def",
+      "signature": "def equivSphere : SpecialUnitaryGroup 2 \u2243 S3",
+      "hash": "aa7d4de3dc32095e",
+      "length": 44,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::homeomorphSphere": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 213,
+      "name": "homeomorphSphere",
+      "kind": "def",
+      "signature": "def homeomorphSphere : SpecialUnitaryGroup 2 \u2243\u209c S3",
+      "hash": "18fecb1488ec8bef",
+      "length": 50,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::simplyConnected": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 223,
+      "name": "simplyConnected",
+      "kind": "theorem",
+      "signature": "theorem simplyConnected : SimplyConnectedSpace (SpecialUnitaryGroup 2)",
+      "hash": "147c2d0391f8edd3",
+      "length": 70,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::negOne": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 238,
+      "name": "negOne",
+      "kind": "def",
+      "signature": "def negOne : SpecialUnitaryGroup 2",
+      "hash": "bf7027b06f7b78d6",
+      "length": 34,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean::negOne_ne_one": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 246,
+      "name": "negOne_ne_one",
+      "kind": "theorem",
+      "signature": "theorem negOne_ne_one : negOne \u2260 (1 : SpecialUnitaryGroup 2)",
+      "hash": "6c9b29b35b58cd87",
+      "length": 60,
       "truncated": false,
       "reached_body": true
     },
@@ -11012,9 +11199,163 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::marginal_comp": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 183,
+      "name": "marginal_comp",
+      "kind": "theorem",
+      "signature": "theorem marginal_comp (\u03bc : CylindricalMeasure E) {n m : \u2115} (f : Fin n \u2192 E) (\u03c3 : Fin m \u2192 Fin n) : \u03bc.marginal m (f \u2218 \u03c3) = (\u03bc.marginal n f).map (fun v => v \u2218 \u03c3)",
+      "hash": "fafb742006e59a6b",
+      "length": 157,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::measurable_toFinsetCoords": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 204,
+      "name": "measurable_toFinsetCoords",
+      "kind": "theorem",
+      "signature": "theorem measurable_toFinsetCoords (S : Finset E) : Measurable (fun v : Fin S.card \u2192 \u211d => fun x : S => v (S.equivFin x))",
+      "hash": "8e979e223d960ffb",
+      "length": 119,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::finsetMarginal": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 212,
+      "name": "finsetMarginal",
+      "kind": "def",
+      "signature": "def finsetMarginal (\u03bc : CylindricalMeasure E) (S : Finset E) : Measure (S \u2192 \u211d)",
+      "hash": "3e8c83568299cbd9",
+      "length": 78,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::finsetMarginal_isProjective": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 223,
+      "name": "finsetMarginal_isProjective",
+      "kind": "theorem",
+      "signature": "theorem finsetMarginal_isProjective (\u03bc : CylindricalMeasure E) : IsProjectiveMeasureFamily (\u03b1 := fun _ : E => \u211d) \u03bc.finsetMarginal",
+      "hash": "aa013c21ba163d7d",
+      "length": 129,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::exists_productExtension": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 250,
+      "name": "exists_productExtension",
+      "kind": "theorem",
+      "signature": "theorem exists_productExtension (\u03bc : CylindricalMeasure E) : \u2203 \u03bd : ProbabilityMeasure (E \u2192 \u211d), IsProjectiveLimit (\u03b1 := fun _ : E => \u211d) (\u03bd : Measure (E \u2192 \u211d)) \u03bc.finsetMarginal",
+      "hash": "bfb4e22badfb7cc1",
+      "length": 173,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::exists_unique_productExtension": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 259,
+      "name": "exists_unique_productExtension",
+      "kind": "theorem",
+      "signature": "theorem exists_unique_productExtension (\u03bc : CylindricalMeasure E) : \u2203! \u03bd : ProbabilityMeasure (E \u2192 \u211d), IsProjectiveLimit (\u03b1 := fun _ : E => \u211d) (\u03bd : Measure (E \u2192 \u211d)) \u03bc.finsetMarginal",
+      "hash": "57ba1861ca8dad50",
+      "length": 181,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::ExtendsAlg": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 273,
+      "name": "ExtendsAlg",
+      "kind": "def",
+      "signature": "def ExtendsAlg (\u03bd : Measure (E \u2192 \u211d)) (\u03bc : CylindricalMeasure E) : Prop",
+      "hash": "e3435b88816d2a83",
+      "length": 70,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::measurable_evalFamily": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 279,
+      "name": "measurable_evalFamily",
+      "kind": "theorem",
+      "signature": "theorem measurable_evalFamily {n : \u2115} (f : Fin n \u2192 E) : Measurable (fun \u03c9 : E \u2192 \u211d => fun i => \u03c9 (f i))",
+      "hash": "51c434ee4ddc53b9",
+      "length": 102,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::extendsAlg_of_isProjectiveLimit": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 287,
+      "name": "extendsAlg_of_isProjectiveLimit",
+      "kind": "theorem",
+      "signature": "theorem extendsAlg_of_isProjectiveLimit (\u03bc : CylindricalMeasure E) (\u03bd : Measure (E \u2192 \u211d)) (h\u03bd : IsProjectiveLimit (\u03b1 := fun _ : E => \u211d) \u03bd \u03bc.finsetMarginal) : ExtendsAlg \u03bd \u03bc",
+      "hash": "715cf53122674eac",
+      "length": 171,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::exists_extendsAlg": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 316,
+      "name": "exists_extendsAlg",
+      "kind": "theorem",
+      "signature": "theorem exists_extendsAlg (\u03bc : CylindricalMeasure E) : \u2203 \u03bd : Measure (E \u2192 \u211d), IsProbabilityMeasure \u03bd \u2227 ExtendsAlg \u03bd \u03bc",
+      "hash": "3afaf7dc6a2645c0",
+      "length": 117,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::measurable_gaussianLineCoords": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 324,
+      "name": "measurable_gaussianLineCoords",
+      "kind": "theorem",
+      "signature": "theorem measurable_gaussianLineCoords {n : \u2115} (f : Fin n \u2192 \u211d) : Measurable (fun x : \u211d => fun i => f i * x)",
+      "hash": "cca37c7b5b36e841",
+      "length": 106,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::gaussianLine": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 332,
+      "name": "gaussianLine",
+      "kind": "def",
+      "signature": "def gaussianLine : CylindricalMeasure \u211d",
+      "hash": "ec70983cd6b923e4",
+      "length": 39,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::gaussianLine_ne_diracZero": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 345,
+      "name": "gaussianLine_ne_diracZero",
+      "kind": "theorem",
+      "signature": "theorem gaussianLine_ne_diracZero : gaussianLine \u2260 (diracZero : CylindricalMeasure \u211d)",
+      "hash": "4a442afa1495eb29",
+      "length": 85,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean::gaussianLine_extension_law_one": {
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 364,
+      "name": "gaussianLine_extension_law_one",
+      "kind": "theorem",
+      "signature": "theorem gaussianLine_extension_law_one (\u03bd : Measure (\u211d \u2192 \u211d)) (h : ExtendsAlg \u03bd gaussianLine) : \u03bd.map (fun \u03c9 => \u03c9 1) = ProbabilityTheory.gaussianReal 0 1",
+      "hash": "6c69df2628b82829",
+      "length": 152,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::binary_cylinder_isClosed": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 46,
+      "line": 47,
       "name": "binary_cylinder_isClosed",
       "kind": "theorem",
       "signature": "theorem binary_cylinder_isClosed {I : Type u_1} {s : Set (I \u2192 Bool)} (hs : s \u2208 measurableCylinders (fun _ : I => Bool)) : IsClosed s",
@@ -11025,7 +11366,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::binary_cylinders_eventually_empty": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 52,
+      "line": 53,
       "name": "binary_cylinders_eventually_empty",
       "kind": "theorem",
       "signature": "theorem binary_cylinders_eventually_empty {I : Type u_2} {s : \u2115 \u2192 Set (I \u2192 Bool)} (hs : \u2200 n, s n \u2208 measurableCylinders (fun _ : I => Bool)) (hanti : Antitone s) (hempty : (\u22c2 n, s n) = \u2205) : \u2203 n, s n = \u2205",
@@ -11036,7 +11377,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::binary_projective_exists": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 66,
+      "line": 67,
       "name": "binary_projective_exists",
       "kind": "theorem",
       "signature": "theorem binary_projective_exists {I : Type u_3} (P : (S : Finset I) \u2192 Measure (S \u2192 Bool)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => Bool) P) : \u2203 \u03bc : ProbabilityMeasure (I \u2192 Bool), IsProjectiveLimit (\u03b1 := fun _ : I => Bool) (\u03bc : Measure (I \u2192 Bool)) P",
@@ -11047,7 +11388,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::binary_projective_exists_unique": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 106,
+      "line": 107,
       "name": "binary_projective_exists_unique",
       "kind": "theorem",
       "signature": "theorem binary_projective_exists_unique {I : Type u_4} (P : (S : Finset I) \u2192 Measure (S \u2192 Bool)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => Bool) P) : \u2203! \u03bc : ProbabilityMeasure (I \u2192 Bool), IsProjectiveLimit (\u03b1 := fun _ : I => Bool) (\u03bc : Measure (I \u2192 Bool)) P",
@@ -11058,7 +11399,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::sites": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 134,
+      "line": 135,
       "name": "sites",
       "kind": "def",
       "signature": "def sites (A : Finset (I \u00d7 \u2115)) : Finset I",
@@ -11069,7 +11410,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::mem_sites": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 139,
+      "line": 140,
       "name": "mem_sites",
       "kind": "lemma",
       "signature": "lemma mem_sites {A : Finset (I \u00d7 \u2115)} (a : A) : a.1.1 \u2208 sites A",
@@ -11080,7 +11421,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::sites_mono": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 144,
+      "line": 145,
       "name": "sites_mono",
       "kind": "lemma",
       "signature": "lemma sites_mono {A B : Finset (I \u00d7 \u2115)} (h : B \u2286 A) : sites B \u2286 sites A",
@@ -11091,7 +11432,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::extract": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 149,
+      "line": 150,
       "name": "extract",
       "kind": "def",
       "signature": "def extract (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (A : Finset (I \u00d7 \u2115)) (x : sites A \u2192 E) : A \u2192 Bool",
@@ -11102,7 +11443,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::measurable_extract": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 154,
+      "line": 155,
       "name": "measurable_extract",
       "kind": "lemma",
       "signature": "lemma measurable_extract (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (A : Finset (I \u00d7 \u2115)) : Measurable (extract e A)",
@@ -11113,7 +11454,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::bitFamily": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 162,
+      "line": 163,
       "name": "bitFamily",
       "kind": "def",
       "signature": "def bitFamily (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) (A : Finset (I \u00d7 \u2115)) : Measure (A \u2192 Bool)",
@@ -11124,7 +11465,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::bitFamily_isProbabilityMeasure": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 167,
+      "line": 168,
       "name": "bitFamily_isProbabilityMeasure",
       "kind": "instance",
       "signature": "instance bitFamily_isProbabilityMeasure (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) [\u2200 S, IsProbabilityMeasure (P S)] (A : Finset (I \u00d7 \u2115)) : IsProbabilityMeasure (bitFamily e P A)",
@@ -11135,7 +11476,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::bitFamily_projective": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 175,
+      "line": 176,
       "name": "bitFamily_projective",
       "kind": "lemma",
       "signature": "lemma bitFamily_projective (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => E) P) : IsProjectiveMeasureFamily (\u03b1 := fun _ : I \u00d7 \u2115 => Bool) (bitFamily e P)",
@@ -11146,7 +11487,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::exists_bit_limit": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 188,
+      "line": 189,
       "name": "exists_bit_limit",
       "kind": "theorem",
       "signature": "theorem exists_bit_limit (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => E) P) : \u2203 \u03bc : ProbabilityMeasure ((I \u00d7 \u2115) \u2192 Bool), IsProjectiveLimit (\u03b1 := fun _ : I \u00d7 \u2115 => Bool) (\u03bc : Measure ((I \u00d7 \u2115) \u2192 Bool)) (bitFamily e P)",
@@ -11157,7 +11498,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::extractFrom": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 197,
+      "line": 198,
       "name": "extractFrom",
       "kind": "def",
       "signature": "def extractFrom (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (A : Finset (I \u00d7 \u2115)) (S : Finset I) (hAS : sites A \u2286 S) (x : S \u2192 E) : A \u2192 Bool",
@@ -11168,7 +11509,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::measurable_extractFrom": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 202,
+      "line": 203,
       "name": "measurable_extractFrom",
       "kind": "lemma",
       "signature": "lemma measurable_extractFrom (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (A : Finset (I \u00d7 \u2115)) (S : Finset I) (hAS : sites A \u2286 S) : Measurable (extractFrom e A S hAS)",
@@ -11179,7 +11520,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::bitFamily_eq_map_of_sites_subset": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 210,
+      "line": 211,
       "name": "bitFamily_eq_map_of_sites_subset",
       "kind": "lemma",
       "signature": "lemma bitFamily_eq_map_of_sites_subset (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => E) P) (A : Finset (I \u00d7 \u2115)) (S : Finset I) (hAS : sites A \u2286 S) : bitFamily e P A = (P S).map (extractFrom e A S hAS)",
@@ -11190,7 +11531,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::map_finite_observations": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 221,
+      "line": 222,
       "name": "map_finite_observations",
       "kind": "theorem",
       "signature": "theorem map_finite_observations (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => E) P) (\u03bc : Measure ((I \u00d7 \u2115) \u2192 Bool)) (h\u03bc : IsProjectiveLimit (\u03b1 := fun _ : I \u00d7 \u2115 => Bool) \u03bc (bitFamily e P)) {F : Type u_3} [Finite F] (f : F \u2192 I \u00d7 \u2115) (S : Finset I) (hf : \u2200 a, (f a).1 \u2208 S) : \u03bc.map (fun b a => b (f a)) = (P S).map (fun x a => e (x \u27e8(f a).1, hf a\u27e9) (f a).2)",
@@ -11201,7 +11542,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::encodeEquiv": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 253,
+      "line": 254,
       "name": "encodeEquiv",
       "kind": "def",
       "signature": "def encodeEquiv (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (J : Type u_4) : (J \u2192 E) \u2243\u1d50 ((J \u00d7 \u2115) \u2192 Bool)",
@@ -11212,7 +11553,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::encoded_marginal": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 267,
+      "line": 268,
       "name": "encoded_marginal",
       "kind": "theorem",
       "signature": "theorem encoded_marginal (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => E) P) (\u03bc : Measure ((I \u00d7 \u2115) \u2192 Bool)) (h\u03bc : IsProjectiveLimit (\u03b1 := fun _ : I \u00d7 \u2115 => Bool) \u03bc (bitFamily e P)) (S : Finset I) : \u03bc.map (fun b (p : S \u00d7 \u2115) => b (p.1.1, p.2)) = (P S).map (encodeEquiv e S)",
@@ -11223,7 +11564,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::decoded_isProjectiveLimit": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 289,
+      "line": 290,
       "name": "decoded_isProjectiveLimit",
       "kind": "theorem",
       "signature": "theorem decoded_isProjectiveLimit (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => E) P) (\u03bc : Measure ((I \u00d7 \u2115) \u2192 Bool)) (h\u03bc : IsProjectiveLimit (\u03b1 := fun _ : I \u00d7 \u2115 => Bool) \u03bc (bitFamily e P)) : IsProjectiveLimit (\u03b1 := fun _ : I => E) (\u03bc.map (encodeEquiv e I).symm) P",
@@ -11234,7 +11575,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::projective_exists_of_cantor_equiv": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 309,
+      "line": 310,
       "name": "projective_exists_of_cantor_equiv",
       "kind": "theorem",
       "signature": "theorem projective_exists_of_cantor_equiv (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => E) P) : \u2203 \u03bc : ProbabilityMeasure (I \u2192 E), IsProjectiveLimit (\u03b1 := fun _ : I => E) (\u03bc : Measure (I \u2192 E)) P",
@@ -11245,7 +11586,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::real_projective_exists": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 319,
+      "line": 320,
       "name": "real_projective_exists",
       "kind": "theorem",
       "signature": "theorem real_projective_exists (P : (S : Finset I) \u2192 Measure (S \u2192 \u211d)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => \u211d) P) : \u2203 \u03bc : ProbabilityMeasure (I \u2192 \u211d), IsProjectiveLimit (\u03b1 := fun _ : I => \u211d) (\u03bc : Measure (I \u2192 \u211d)) P",
@@ -11256,7 +11597,7 @@
     },
     "PhysProof/Analysis/Measure/Kolmogorov.lean::real_projective_exists_unique": {
       "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
-      "line": 338,
+      "line": 339,
       "name": "real_projective_exists_unique",
       "kind": "theorem",
       "signature": "theorem real_projective_exists_unique {I : Type*} (P : (S : Finset I) \u2192 Measure (S \u2192 \u211d)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => \u211d) P) : \u2203! \u03bc : ProbabilityMeasure (I \u2192 \u211d), IsProjectiveLimit (\u03b1 := fun _ : I => \u211d) (\u03bc : Measure (I \u2192 \u211d)) P",
