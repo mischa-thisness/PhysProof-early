@@ -5,6 +5,7 @@
   "session_id": null,
   "base": "3479d4c7cdfd03d268be539c6ee3ae0a54bd839b",
   "branch": "claude/wilson-loop-clustering",
+  "commit": "d4eed2bd6985ce70f97741796fb6545f6f37c9c4",
   "scope": [
     "PhysProof/Physics/QFT/Constructive/WilsonLoopClustering.lean",
     "META/claude-wilson-loop-clustering-2026-10-16"
@@ -64,9 +65,9 @@
   "build_result_line": "Build completed successfully (3392 jobs).",
   "build_log": {
     "path": "META/claude-wilson-loop-clustering-2026-10-16/build-WilsonLoopClustering.log.gz",
-    "sha256": "55625aae5f098105262748145a27821b552cbbfc60ccb6cfe854203500e24a2c",
+    "sha256": "9d9bd7e31f07dc26e0b9834530954d940ac37773379835b93c9e9cc9a31b6e9e",
     "compression": "gzip -9",
-    "note": "full stdout+stderr of the receipt build; the only warnings in the new file are linter.style.longLine on the single-line @dashboard header fields (lines 12-16), as in sibling headers"
+    "note": "full stdout+stderr of the polish rebuild (docstring-only source change, so the module recompiled: \"Built PhysProof.Physics.QFT.Constructive.WilsonLoopClustering (144s)\", not Replayed); the only warnings in the new file are linter.style.longLine on the single-line @dashboard header fields (lines 12-16), as in sibling headers. The receipt build log of the proof commit (sha256 55625aae5f098105262748145a27821b552cbbfc60ccb6cfe854203500e24a2c, \"Built ... (136s)\") is superseded and recoverable at d4eed2bd6985ce70f97741796fb6545f6f37c9c4."
   },
   "axioms": [
     "'PhysProof.WilsonLoopClustering.mem_walkEdges' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -106,7 +107,7 @@
     "assert_no_sorry": 31,
     "assert_pure_kernel": 32,
     "print_axioms": 32,
-    "inline_controls": "9 #check + 7 example"
+    "inline_controls": "9 #check + 6 example"
   },
   "proved": {
     "support": "walkEdges, rectangleEdges, mem_walkEdges, fst_mem_walkEdges, mem_rectangleEdges, card_walkEdges_le, card_rectangleEdges_le (<= 2(I+J) only; support can be strictly smaller at mu = nu or when the torus wraps)",
@@ -133,5 +134,34 @@
     "Registry: release the claim on the two scope paths after integration.",
     "Plan check.fixes applied: real @dashboard blockedBy ids (rectangle_expectation, wilson_plaquette_graph, rectangle_haar_point, loop_observable_nondegenerate); activationBound_le_two_mul cited from WilsonActivatedDomination.lean; support bound stated as <= only; 3/10 closed with mul_self_le_mul_self at q = 1/80 (tight); N = 0 convention documented; separation brick cited as branch claude/wilson-lattice-separation commit 2a60bf4f9 (verified to be the branch tip; ffbfc31d5 is its parent)."
   ],
-  "recorded_at": "2026-10-17T05:03:04Z"
+  "recorded_at": "2026-10-17T05:15:55Z",
+  "polish": {
+    "task": "claude-wilson-loop-clustering-2026-10-16 polish pass",
+    "proof_commit": "d4eed2bd6985ce70f97741796fb6545f6f37c9c4",
+    "files_changed": [
+      "PhysProof/Physics/QFT/Constructive/WilsonLoopClustering.lean",
+      "META/claude-wilson-loop-clustering-2026-10-16/validation.json",
+      "META/claude-wilson-loop-clustering-2026-10-16/build-WilsonLoopClustering.log.gz"
+    ],
+    "fixed": [
+      "Docstrings added to the three public theorems that had none: mem_walkEdges, mem_rectangleEdges, four_rectangle_supports_disjoint (a scan of every theorem/def line in the file for a preceding /-- docstring now reports 0 undocumented).",
+      "card_rectangleEdges_le docstring: the loose sentence \"at mu = nu the two legs traverse the same links\" replaced by the precise union statement: at mu = nu the two forward legs together and the two reversed legs together each traverse exactly {(shiftBy x mu k, mu) : k < I + J}, so the support is that set and has at most I + J links (checked against forwardLeg/shiftBy/reverseWalk in LatticeRectangle.lean).",
+      "pins.inline_controls corrected from \"9 #check + 7 example\" to \"9 #check + 6 example\" (9 #check lines, 6 example lines, counted by a line scan).",
+      "Build log replaced by the polish rebuild, which actually recompiled the module (Built ... (144s)); the verifier had only seen a cache replay on its side."
+    ],
+    "skipped": [
+      "linter.style.longLine on the @dashboard header lines 12-16: kept as they are by instruction; sibling headers (LatticeRectangle, RectangleHaarPoint) carry the same single-line fields.",
+      "The Step 6b section comment says a one-unit displacement makes the touching sets overlap and SeparatedAt ... 1 false; this is not kernel-checked and was left as prose (the same comment already states that the decides are the only evidence for the chosen witness). Making it a theorem would add a declaration, outside a polish pass.",
+      "Supplier citation 2a60bf4f9 (branch tip) rather than the checker fix text ffbfc31d5 (its parent): the verifier confirmed the tip is correct; no action.",
+      "Integrator items (PhysProof.lean root import, .sorry-db staging, registry claim release): outside this worker's contract, unchanged."
+    ],
+    "statements_unchanged": "No theorem/def statement, proof term, assert_* pin, #print axioms, #check or example line changed: the file with every /-- ... -/ docstring stripped is byte-identical to the proof commit's.",
+    "build": {
+      "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-wilson-loop-clustering && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonLoopClustering",
+      "exit": 0,
+      "module_line": "Built PhysProof.Physics.QFT.Constructive.WilsonLoopClustering (144s)",
+      "result_line": "Build completed successfully (3392 jobs).",
+      "axioms": "the 32 \"depends on axioms\" lines in the new log are identical to the axioms array above"
+    }
+  }
 }

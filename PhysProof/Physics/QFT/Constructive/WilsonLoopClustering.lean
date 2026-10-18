@@ -114,6 +114,8 @@ consumes (`Finset (Edge d L)`, coerced to a `Set` for `DependsOn`). -/
 def walkEdges (l : List (Edge d L × Bool)) : Finset (Edge d L) :=
   (l.map Prod.fst).toFinset
 
+/-- Membership in the support: a link is read by the walk iff it is the
+underlying link of some listed entry, in either orientation. -/
 theorem mem_walkEdges {l : List (Edge d L × Bool)} {e : Edge d L} :
     e ∈ walkEdges l ↔ ∃ eb ∈ l, eb.1 = e := by
   simp [walkEdges, List.mem_map]
@@ -134,13 +136,18 @@ theorem card_walkEdges_le (l : List (Edge d L × Bool)) :
 def rectangleEdges (x : Site d L) (μ ν : Fin d) (I J : ℕ) : Finset (Edge d L) :=
   walkEdges (rectangleLoop x μ ν I J)
 
+/-- Membership in the rectangle support, `mem_walkEdges` specialised to
+`rectangleLoop`: a link lies in `rectangleEdges x μ ν I J` iff some entry of
+the rectangle walk traverses it, in either orientation. -/
 theorem mem_rectangleEdges {x : Site d L} {μ ν : Fin d} {I J : ℕ} {e : Edge d L} :
     e ∈ rectangleEdges x μ ν I J ↔ ∃ eb ∈ rectangleLoop x μ ν I J, eb.1 = e :=
   mem_walkEdges
 
 /-- **Support bound `≤ 2(I+J)`**, and only `≤`: the list has exactly `2(I+J)`
 entries (`rectangleLoop_length`), but the `Finset` support can be strictly
-smaller — at `μ = ν` the two legs traverse the same links, and for `I ≥ L` or
+smaller. At `μ = ν` the two forward legs together and the two reversed legs
+together each traverse exactly the links `{(shiftBy x μ k, μ) : k < I + J}`,
+so the support is that set and has at most `I + J` links; and for `I ≥ L` or
 `J ≥ L` the periodic torus wraps the loop onto itself. The engine only needs
 the upper bound. -/
 theorem card_rectangleEdges_le (x : Site d L) (μ ν : Fin d) (I J : ℕ) :
@@ -366,6 +373,10 @@ theorem four_rectangle_supports_card :
     (walkEdges fourRectangleA).card = 6 ∧ (walkEdges fourRectangleB).card = 6 := by
   decide
 
+/-- The two six-link supports share no link: every link of rectangle A has
+third coordinate `0` and every link of rectangle B has third coordinate `2`.
+This is the `Disjoint` hypothesis that `abs_covariance_four_geometric` and
+`covariance_zero_coupling` take on the pair. Closed by kernel `decide`. -/
 theorem four_rectangle_supports_disjoint :
     Disjoint (walkEdges fourRectangleA) (walkEdges fourRectangleB) := by
   decide
