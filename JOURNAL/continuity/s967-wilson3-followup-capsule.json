@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "s967-wilson3-followup-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "967",
+  "investigation_id": "claude-wilson-decay-rate-2026-10-16",
+  "investigation_ids": [
+    "claude-wilson-decay-rate-2026-10-16",
+    "claude-wilson-loop-clustering-2026-10-16",
+    "claude-wilson-axis-two-point-2026-10-16"
+  ],
+  "title": "Session 967 followup: bounded 3-branch Claude Wilson integration (decay rate, loop clustering, axis two-point), 9,154-job full build, and d5d0e1eee publication",
+  "outcome": "Integrated the bounded 2026-10-18T02:07:28Z cutoff batch of three Claude Wilson submissions onto main: claude-wilson-decay-rate-2026-10-16 (e8b3b27356ece14c84bfecf3a1d1c98539d6cc9e, adding WilsonStrongCouplingDecayRate.lean with 10 assert_pure_kernel guards), claude-wilson-loop-clustering-2026-10-16 (e84af7d23d299ebb8145ac928416cbf9ab09ec9b, adding WilsonLoopClustering.lean with 31 assert_pure_kernel guards), and claude-wilson-axis-two-point-2026-10-16 (f6fa99707af237a2c0d1a3eb7db93c4343035a5e, adding WilsonAxisTwoPoint.lean with 27 assert_pure_kernel guards). Applied the independent source-review prose correction to lines 47-52 of WilsonAxisTwoPoint.lean distinguishing the exact floor factor 2^{-floor((n-4)/2)} (which agrees with 2^{-(n-4)/2} only for even n) from the real-exponent bound 2^{-(n-5)/2}. Wired all three modules into PhysProof.lean (836/836 modules reachable, 0 orphans), passed the no-target full wrapper build (9,154/9,154 jobs, 0 errors across 23,762 declarations, build=clean), closed all three tasks via coordination.py integrate, and published d5d0e1eee68b7164479b66737fcfc282bef86413 (Atlas dcc540f62af0, 21,823 nodes, 659,512 B gzip, nonce bbda08d56f864cdca598f1700a1edd1f, 26/26 header stats OK). Preserved earlier capsules, failure receipts (/tmp/atlas-report-failed-600kb-s967.json, /tmp/atlas-render-failed-13of14-s967.log), and post-cutoff/active worker claims (claude-minlos-stage-a-2026-10-16, claude-su2-sphere-2026-10-16, theophyseval-claude-2026-10-17).",
+  "changes": [
+    "Merged claude-wilson-decay-rate-2026-10-16 (e8b3b27356ece14c84bfecf3a1d1c98539d6cc9e), claude-wilson-loop-clustering-2026-10-16 (e84af7d23d299ebb8145ac928416cbf9ab09ec9b), and claude-wilson-axis-two-point-2026-10-16 (f6fa99707af237a2c0d1a3eb7db93c4343035a5e) onto main and wired all three modules in PhysProof.lean (836/836 modules reachable, 9,154/9,154 build jobs passed).",
+    "Corrected the module docstring on lines 47-52 of PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean to state the exact floor factor 2^{-floor((n-4)/2)} bounded by 2^{-(n-5)/2} (agreeing with 2^{-(n-4)/2} only for even n).",
+    "Committed and pushed d5d0e1eee68b7164479b66737fcfc282bef86413 to origin/main and sourcehut/main, closed all three tasks in coordination.py integrate, and deployed Atlas dcc540f62af0 and canonical dashboard data (nonce bbda08d56f864cdca598f1700a1edd1f, build=clean)."
+  ],
+  "uncertainty": "Decision s920-ostheory-test-function-restatement remains open, and post-cutoff submissions claude-minlos-stage-a-2026-10-16 and claude-su2-sphere-2026-10-16 plus active claim theophyseval-claude-2026-10-17 remain pending.",
+  "next_decision": "OS layer (repair project os-test-functions): specify reflection positivity, clustering and nondegenerate mass-gap controls before joint consumer migration. A decay or gap statement needs an explicit, labelled gap hypothesis or a concrete model with nontrivial dynamics. On the lattice and grid layers, construct a genuine one-step slice-to-slice transfer operator before queueing lattice transfer-operator or area-law claims.",
+  "evidence": [
+    {
+      "label": "WilsonStrongCouplingDecayRate validation receipt",
+      "path": "META/claude-wilson-decay-rate-2026-10-16/validation.json"
+    },
+    {
+      "label": "WilsonLoopClustering validation receipt",
+      "path": "META/claude-wilson-loop-clustering-2026-10-16/validation.json"
+    },
+    {
+      "label": "WilsonAxisTwoPoint validation receipt",
+      "path": "META/claude-wilson-axis-two-point-2026-10-16/validation.json"
+    },
+    {
+      "label": "Session 967 journal",
+      "path": "JOURNAL/session-967.md"
+    }
+  ],
+  "recorded_at": "2026-10-18T02:37:45.000000Z"
+}
