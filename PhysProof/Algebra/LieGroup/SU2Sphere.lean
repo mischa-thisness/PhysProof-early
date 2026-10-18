@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import PhysProof.Topology.SphereCover
 import PhysProof.Util.AssertPureKernel
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Util.AssertNoSorry
 
 /-!
@@ -3148,6 +3149,483 @@ theorem quatAdjointMatrix_quatAxisAngle_neg_axis_pi_div_two
     fin_cases i <;> simp [quatAxisAngle]
   rw [hneg, quatAdjointMatrix_neg]
 
+/-! ### Cartesian scalar-imaginary decomposition, spherical-polar `arccos` axis-angle
+reconstruction on `S³` / `SU(2)`, pure-imaginary half-turn involutions, and polar
+singularity falsifier -/
+
+/-- **Cartesian scalar-imaginary decomposition on `ℝ⁴`:** every quaternion `x ∈ ℝ⁴`
+decomposes into its real scalar part `x 0 • quatOne` plus its pure-imaginary part
+`pureImagQuat (quatImagPart x)`. -/
+theorem eq_smul_quatOne_add_pureImagQuat_quatImagPart (x : EuclideanSpace ℝ (Fin 4)) :
+    x = x 0 • quatOne + pureImagQuat (quatImagPart x) := by
+  ext i
+  fin_cases i <;> simp [quatOne, pureImagQuat, quatImagPart]
+
+/-- **Cartesian scalar-imaginary decomposition of `quatConj`:** quaternion conjugation
+preserves `x 0 • quatOne` and negates `pureImagQuat (quatImagPart x)`. -/
+theorem quatConj_eq_smul_quatOne_sub_pureImagQuat_quatImagPart
+    (x : EuclideanSpace ℝ (Fin 4)) :
+    quatConj x = x 0 • quatOne - pureImagQuat (quatImagPart x) := by
+  ext i
+  fin_cases i <;> simp [quatConj, quatOne, pureImagQuat, quatImagPart]
+
+/-- The imaginary part `quatImagPart x` vanishes if and only if `x` is a real scalar
+multiple of `quatOne`. -/
+theorem quatImagPart_eq_zero_iff (x : EuclideanSpace ℝ (Fin 4)) :
+    quatImagPart x = 0 ↔ x = x 0 • quatOne := by
+  constructor
+  · intro h
+    conv_lhs => rw [eq_smul_quatOne_add_pureImagQuat_quatImagPart x]
+    rw [h, pureImagQuat_zero, add_zero]
+  · intro h
+    conv_lhs => rw [h]
+    rw [quatImagPart_smul, quatImagPart_quatOne, smul_zero]
+
+/-- `‖quatImagPart x‖ = 0` if and only if `x = x 0 • quatOne`. -/
+theorem norm_quatImagPart_eq_zero_iff (x : EuclideanSpace ℝ (Fin 4)) :
+    ‖quatImagPart x‖ = 0 ↔ x = x 0 • quatOne := by
+  rw [norm_eq_zero, quatImagPart_eq_zero_iff]
+
+/-- The square of the real coordinate `x 0` is bounded by `‖x‖ ^ 2`. -/
+theorem sq_zero_coord_le_norm_sq (x : EuclideanSpace ℝ (Fin 4)) :
+    x 0 ^ 2 ≤ ‖x‖ ^ 2 := by
+  rw [norm_sq_eq_sq_add_norm_quatImagPart_sq]
+  have h : 0 ≤ ‖quatImagPart x‖ ^ 2 := sq_nonneg _
+  linarith
+
+/-- `|x 0| ≤ ‖x‖` for every `x ∈ ℝ⁴`. -/
+theorem abs_zero_coord_le_norm (x : EuclideanSpace ℝ (Fin 4)) :
+    |x 0| ≤ ‖x‖ := by
+  have hsq : |x 0| ^ 2 ≤ ‖x‖ ^ 2 := by
+    rw [sq_abs]
+    exact sq_zero_coord_le_norm_sq x
+  nlinarith [abs_nonneg (x 0), norm_nonneg x]
+
+/-- For every unit quaternion `x ∈ S³` (`‖x‖ = 1`), `|x 0| ≤ 1`. -/
+theorem abs_zero_coord_le_one_of_norm_eq_one {x : EuclideanSpace ℝ (Fin 4)}
+    (hx : ‖x‖ = 1) :
+    |x 0| ≤ 1 := by
+  simpa [hx] using abs_zero_coord_le_norm x
+
+/-- For every unit quaternion `x ∈ S³` (`‖x‖ = 1`), `-1 ≤ x 0`. -/
+theorem neg_one_le_zero_coord_of_norm_eq_one {x : EuclideanSpace ℝ (Fin 4)}
+    (hx : ‖x‖ = 1) :
+    -1 ≤ x 0 :=
+  (abs_le.mp (abs_zero_coord_le_one_of_norm_eq_one hx)).1
+
+/-- For every unit quaternion `x ∈ S³` (`‖x‖ = 1`), `x 0 ≤ 1`. -/
+theorem zero_coord_le_one_of_norm_eq_one {x : EuclideanSpace ℝ (Fin 4)}
+    (hx : ‖x‖ = 1) :
+    x 0 ≤ 1 :=
+  (abs_le.mp (abs_zero_coord_le_one_of_norm_eq_one hx)).2
+
+/-- On the unit three-sphere `‖x‖ = 1`, `‖quatImagPart x‖ ^ 2 = 1 - x 0 ^ 2`. -/
+theorem norm_quatImagPart_sq_of_norm_eq_one {x : EuclideanSpace ℝ (Fin 4)}
+    (hx : ‖x‖ = 1) :
+    ‖quatImagPart x‖ ^ 2 = 1 - x 0 ^ 2 := by
+  have h := norm_sq_eq_sq_add_norm_quatImagPart_sq x
+  rw [hx, one_pow] at h
+  linarith
+
+/-- On the unit three-sphere `‖x‖ = 1`, `‖quatImagPart x‖ = √(1 - x 0 ^ 2)`. -/
+theorem norm_quatImagPart_eq_sqrt_of_norm_eq_one {x : EuclideanSpace ℝ (Fin 4)}
+    (hx : ‖x‖ = 1) :
+    ‖quatImagPart x‖ = Real.sqrt (1 - x 0 ^ 2) := by
+  rw [← norm_quatImagPart_sq_of_norm_eq_one hx, Real.sqrt_sq (norm_nonneg _)]
+
+/-- At the north pole `x 0 = 1` of `S³` (`‖x‖ = 1`), the imaginary part vanishes. -/
+theorem quatImagPart_eq_zero_of_norm_eq_one_of_zero_coord_eq_one
+    {x : EuclideanSpace ℝ (Fin 4)} (hx : ‖x‖ = 1) (hx0 : x 0 = 1) :
+    quatImagPart x = 0 := by
+  rw [← norm_eq_zero]
+  have h := norm_quatImagPart_sq_of_norm_eq_one hx
+  rw [hx0, one_pow, sub_self] at h
+  nlinarith [norm_nonneg (quatImagPart x)]
+
+/-- A unit quaternion `‖x‖ = 1` with `x 0 = 1` is `quatOne`. -/
+theorem eq_quatOne_of_norm_eq_one_of_zero_coord_eq_one
+    {x : EuclideanSpace ℝ (Fin 4)} (hx : ‖x‖ = 1) (hx0 : x 0 = 1) :
+    x = quatOne := by
+  have him := (quatImagPart_eq_zero_iff x).mp
+    (quatImagPart_eq_zero_of_norm_eq_one_of_zero_coord_eq_one hx hx0)
+  rw [him, hx0, one_smul]
+
+/-- At the south pole `x 0 = -1` of `S³` (`‖x‖ = 1`), the imaginary part vanishes. -/
+theorem quatImagPart_eq_zero_of_norm_eq_one_of_zero_coord_eq_neg_one
+    {x : EuclideanSpace ℝ (Fin 4)} (hx : ‖x‖ = 1) (hx0 : x 0 = -1) :
+    quatImagPart x = 0 := by
+  rw [← norm_eq_zero]
+  have h := norm_quatImagPart_sq_of_norm_eq_one hx
+  rw [hx0] at h
+  nlinarith [norm_nonneg (quatImagPart x)]
+
+/-- A unit quaternion `‖x‖ = 1` with `x 0 = -1` is `-quatOne`. -/
+theorem eq_neg_quatOne_of_norm_eq_one_of_zero_coord_eq_neg_one
+    {x : EuclideanSpace ℝ (Fin 4)} (hx : ‖x‖ = 1) (hx0 : x 0 = -1) :
+    x = -quatOne := by
+  have him := (quatImagPart_eq_zero_iff x).mp
+    (quatImagPart_eq_zero_of_norm_eq_one_of_zero_coord_eq_neg_one hx hx0)
+  rw [him, hx0, neg_one_smul]
+
+/-- **Polar dichotomy on `S³`:** a unit quaternion `‖x‖ = 1` with `quatImagPart x = 0`
+is either `quatOne` (`+1`) or `-quatOne` (`-1`), the two elements of the center `Z(SU(2))`. -/
+theorem eq_quatOne_or_neg_quatOne_of_norm_eq_one_of_quatImagPart_eq_zero
+    {x : EuclideanSpace ℝ (Fin 4)} (hx : ‖x‖ = 1) (him : quatImagPart x = 0) :
+    x = quatOne ∨ x = -quatOne := by
+  have hsq := norm_quatImagPart_sq_of_norm_eq_one hx
+  rw [him, norm_zero] at hsq
+  have hx0sq : x 0 ^ 2 = 1 ^ 2 := by linarith
+  rcases sq_eq_sq_iff_eq_or_eq_neg.mp hx0sq with hx0 | hx0
+  · exact Or.inl (eq_quatOne_of_norm_eq_one_of_zero_coord_eq_one hx hx0)
+  · exact Or.inr (eq_neg_quatOne_of_norm_eq_one_of_zero_coord_eq_neg_one hx hx0)
+
+/-- **Spherical-polar spinor half-angle** `quatPolarAngle x = arccos (x 0) ∈ [0, π]`
+of a quaternion `x ∈ ℝ⁴`. -/
+noncomputable def quatPolarAngle (x : EuclideanSpace ℝ (Fin 4)) : ℝ :=
+  Real.arccos (x 0)
+
+/-- At the north pole `quatOne`, `quatPolarAngle quatOne = 0`. -/
+@[simp]
+theorem quatPolarAngle_quatOne : quatPolarAngle quatOne = 0 := by
+  simp [quatPolarAngle, quatOne]
+
+/-- At the south pole `-quatOne`, `quatPolarAngle (-quatOne) = π`. -/
+@[simp]
+theorem quatPolarAngle_neg_quatOne : quatPolarAngle (-quatOne) = Real.pi := by
+  simp [quatPolarAngle, quatOne]
+
+/-- On the equatorial sphere of pure-imaginary quaternions `pureImagQuat u`,
+`quatPolarAngle (pureImagQuat u) = π / 2`. -/
+@[simp]
+theorem quatPolarAngle_pureImagQuat (u : EuclideanSpace ℝ (Fin 3)) :
+    quatPolarAngle (pureImagQuat u) = Real.pi / 2 := by
+  simp [quatPolarAngle, pureImagQuat]
+
+/-- `0 ≤ quatPolarAngle x` for all `x ∈ ℝ⁴`. -/
+theorem quatPolarAngle_nonneg (x : EuclideanSpace ℝ (Fin 4)) :
+    0 ≤ quatPolarAngle x :=
+  Real.arccos_nonneg (x 0)
+
+/-- `quatPolarAngle x ≤ π` for all `x ∈ ℝ⁴`. -/
+theorem quatPolarAngle_le_pi (x : EuclideanSpace ℝ (Fin 4)) :
+    quatPolarAngle x ≤ Real.pi :=
+  Real.arccos_le_pi (x 0)
+
+/-- On the unit three-sphere `‖x‖ = 1`, `cos (quatPolarAngle x) = x 0`. -/
+theorem cos_quatPolarAngle_of_norm_eq_one {x : EuclideanSpace ℝ (Fin 4)}
+    (hx : ‖x‖ = 1) :
+    Real.cos (quatPolarAngle x) = x 0 :=
+  Real.cos_arccos
+    (neg_one_le_zero_coord_of_norm_eq_one hx)
+    (zero_coord_le_one_of_norm_eq_one hx)
+
+/-- On the unit three-sphere `‖x‖ = 1`, `sin (quatPolarAngle x) = ‖quatImagPart x‖`. -/
+theorem sin_quatPolarAngle_of_norm_eq_one {x : EuclideanSpace ℝ (Fin 4)}
+    (hx : ‖x‖ = 1) :
+    Real.sin (quatPolarAngle x) = ‖quatImagPart x‖ := by
+  unfold quatPolarAngle
+  rw [Real.sin_arccos, norm_quatImagPart_eq_sqrt_of_norm_eq_one hx]
+
+/-- **Unguarded normalized imaginary axis** `‖quatImagPart x‖⁻¹ • quatImagPart x ∈ ℝ³`.
+Away from the poles `quatImagPart x = 0`, this is a unit vector in `S²`; at the poles
+`±quatOne`, Lean's totalized `0⁻¹ = 0` collapses it to `0 ∉ S²`. -/
+noncomputable def quatNormalizedImagAxis (x : EuclideanSpace ℝ (Fin 4)) :
+    EuclideanSpace ℝ (Fin 3) :=
+  ‖quatImagPart x‖⁻¹ • quatImagPart x
+
+/-- When `quatImagPart x = 0`, `quatNormalizedImagAxis x = 0`. -/
+theorem quatNormalizedImagAxis_of_quatImagPart_eq_zero
+    {x : EuclideanSpace ℝ (Fin 4)} (him : quatImagPart x = 0) :
+    quatNormalizedImagAxis x = 0 := by
+  simp [quatNormalizedImagAxis, him]
+
+/-- Whenever `quatImagPart x ≠ 0`, `quatNormalizedImagAxis x` has unit norm `1`. -/
+theorem norm_quatNormalizedImagAxis_of_quatImagPart_ne_zero
+    {x : EuclideanSpace ℝ (Fin 4)} (him : quatImagPart x ≠ 0) :
+    ‖quatNormalizedImagAxis x‖ = 1 := by
+  have hnorm : ‖quatImagPart x‖ ≠ 0 := norm_ne_zero_iff.mpr him
+  unfold quatNormalizedImagAxis
+  rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_norm, inv_mul_cancel₀ hnorm]
+
+/-- Scaling `quatNormalizedImagAxis x` by `‖quatImagPart x‖` recovers `quatImagPart x`
+for every `x ∈ ℝ⁴` (including when `quatImagPart x = 0`). -/
+theorem smul_quatNormalizedImagAxis (x : EuclideanSpace ℝ (Fin 4)) :
+    ‖quatImagPart x‖ • quatNormalizedImagAxis x = quatImagPart x := by
+  by_cases him : quatImagPart x = 0
+  · simp [quatNormalizedImagAxis, him]
+  · have hnorm : ‖quatImagPart x‖ ≠ 0 := norm_ne_zero_iff.mpr him
+    unfold quatNormalizedImagAxis
+    rw [smul_smul, mul_inv_cancel₀ hnorm, one_smul]
+
+/-- Every unit quaternion `‖x‖ = 1` satisfies
+`x = quatAxisAngle (quatNormalizedImagAxis x) (quatPolarAngle x)`. -/
+theorem eq_quatAxisAngle_quatNormalizedImagAxis_of_norm_eq_one
+    {x : EuclideanSpace ℝ (Fin 4)} (hx : ‖x‖ = 1) :
+    x = quatAxisAngle (quatNormalizedImagAxis x) (quatPolarAngle x) := by
+  rw [quatAxisAngle_eq_smul_quatOne_add_smul_pureImagQuat,
+    cos_quatPolarAngle_of_norm_eq_one hx, sin_quatPolarAngle_of_norm_eq_one hx,
+    ← pureImagQuat_smul, smul_quatNormalizedImagAxis]
+  exact eq_smul_quatOne_add_pureImagQuat_quatImagPart x
+
+/-- **Guarded unit rotation axis on `S²` (HB 764):** equals `quatNormalizedImagAxis x`
+whenever `quatImagPart x ≠ 0`, and defaults to `e3Basis0 = (1, 0, 0) ∈ S²` at the polar
+singularities `quatImagPart x = 0` where `sin (quatPolarAngle x) = 0`. -/
+noncomputable def quatUnitAxis (x : EuclideanSpace ℝ (Fin 4)) :
+    EuclideanSpace ℝ (Fin 3) :=
+  if quatImagPart x = 0 then e3Basis0 else quatNormalizedImagAxis x
+
+/-- When `quatImagPart x = 0`, `quatUnitAxis x = e3Basis0`. -/
+theorem quatUnitAxis_of_quatImagPart_eq_zero {x : EuclideanSpace ℝ (Fin 4)}
+    (him : quatImagPart x = 0) :
+    quatUnitAxis x = e3Basis0 := by
+  simp [quatUnitAxis, him]
+
+/-- When `quatImagPart x ≠ 0`, `quatUnitAxis x = quatNormalizedImagAxis x`. -/
+theorem quatUnitAxis_of_quatImagPart_ne_zero {x : EuclideanSpace ℝ (Fin 4)}
+    (him : quatImagPart x ≠ 0) :
+    quatUnitAxis x = quatNormalizedImagAxis x := by
+  simp [quatUnitAxis, him]
+
+/-- At the north pole `quatOne`, `quatUnitAxis quatOne = e3Basis0`. -/
+@[simp]
+theorem quatUnitAxis_quatOne : quatUnitAxis quatOne = e3Basis0 := by
+  simp [quatUnitAxis, quatImagPart_quatOne]
+
+/-- At the south pole `-quatOne`, `quatUnitAxis (-quatOne) = e3Basis0`. -/
+@[simp]
+theorem quatUnitAxis_neg_quatOne : quatUnitAxis (-quatOne) = e3Basis0 := by
+  simp [quatUnitAxis, quatImagPart_neg, quatImagPart_quatOne]
+
+/-- **Universal unit-norm theorem for `quatUnitAxis` (HB 764):** for EVERY `x ∈ ℝ⁴`
+(with no non-degeneracy hypothesis), `‖quatUnitAxis x‖ = 1`. -/
+@[simp]
+theorem norm_quatUnitAxis (x : EuclideanSpace ℝ (Fin 4)) :
+    ‖quatUnitAxis x‖ = 1 := by
+  unfold quatUnitAxis
+  split_ifs with him
+  · exact norm_e3Basis0
+  · exact norm_quatNormalizedImagAxis_of_quatImagPart_ne_zero him
+
+/-- Scaling `quatUnitAxis x` by `‖quatImagPart x‖` always recovers `quatImagPart x`,
+because at `quatImagPart x = 0` the scalar factor `‖quatImagPart x‖ = 0` annihilates
+the fallback axis `e3Basis0`. -/
+theorem smul_quatUnitAxis (x : EuclideanSpace ℝ (Fin 4)) :
+    ‖quatImagPart x‖ • quatUnitAxis x = quatImagPart x := by
+  unfold quatUnitAxis
+  split_ifs with him
+  · simp [him]
+  · exact smul_quatNormalizedImagAxis x
+
+/-- **Universal `S³` axis-angle reconstruction theorem (HB 764):** every unit quaternion
+`x ∈ S³` (`‖x‖ = 1`) is reconstructed from its unit axis `quatUnitAxis x ∈ S²` and
+polar spinor angle `quatPolarAngle x ∈ [0, π]`:
+`x = quatAxisAngle (quatUnitAxis x) (quatPolarAngle x)`. -/
+theorem eq_quatAxisAngle_quatUnitAxis_of_norm_eq_one
+    {x : EuclideanSpace ℝ (Fin 4)} (hx : ‖x‖ = 1) :
+    x = quatAxisAngle (quatUnitAxis x) (quatPolarAngle x) := by
+  rw [quatAxisAngle_eq_smul_quatOne_add_smul_pureImagQuat,
+    cos_quatPolarAngle_of_norm_eq_one hx, sin_quatPolarAngle_of_norm_eq_one hx,
+    ← pureImagQuat_smul, smul_quatUnitAxis]
+  exact eq_smul_quatOne_add_pureImagQuat_quatImagPart x
+
+/-- **Global axis-angle surjectivity onto `S³`:** every unit quaternion `x ∈ S³` (`‖x‖ = 1`)
+can be written as `quatAxisAngle n θ` for a genuinely unit axis `n ∈ S²` (`‖n‖ = 1`) and
+spinor half-angle `θ ∈ [0, π]`. -/
+theorem exists_unit_axis_angle_of_norm_eq_one {x : EuclideanSpace ℝ (Fin 4)}
+    (hx : ‖x‖ = 1) :
+    ∃ (n : EuclideanSpace ℝ (Fin 3)) (θ : ℝ),
+      ‖n‖ = 1 ∧ 0 ≤ θ ∧ θ ≤ Real.pi ∧ x = quatAxisAngle n θ :=
+  ⟨quatUnitAxis x, quatPolarAngle x, norm_quatUnitAxis x,
+    quatPolarAngle_nonneg x, quatPolarAngle_le_pi x,
+    eq_quatAxisAngle_quatUnitAxis_of_norm_eq_one hx⟩
+
+/-- **Universal `SU(2)` axis-angle reconstruction:** for every `U ∈ SU(2)`,
+`toR4 U = quatAxisAngle (quatUnitAxis (toR4 U)) (quatPolarAngle (toR4 U))`. -/
+theorem toR4_eq_quatAxisAngle_quatUnitAxis (U : SpecialUnitaryGroup 2) :
+    toR4 U = quatAxisAngle (quatUnitAxis (toR4 U)) (quatPolarAngle (toR4 U)) :=
+  eq_quatAxisAngle_quatUnitAxis_of_norm_eq_one (norm_toR4 U)
+
+/-- **Global axis-angle parameterization of `SU(2)` and its `SO(3)` adjoint representation:**
+every `U ∈ SU(2)` admits a unit axis `n ∈ S²` (`‖n‖ = 1`) and spinor half-angle `θ ∈ [0, π]`
+such that `toR4 U = quatAxisAngle n θ` and
+`su2AdjointMatrix U = quatAdjointMatrix (quatAxisAngle n θ)`. -/
+theorem exists_unit_axis_angle_toR4 (U : SpecialUnitaryGroup 2) :
+    ∃ (n : EuclideanSpace ℝ (Fin 3)) (θ : ℝ),
+      ‖n‖ = 1 ∧ 0 ≤ θ ∧ θ ≤ Real.pi ∧
+        toR4 U = quatAxisAngle n θ ∧
+        su2AdjointMatrix U = quatAdjointMatrix (quatAxisAngle n θ) := by
+  refine ⟨quatUnitAxis (toR4 U), quatPolarAngle (toR4 U),
+    norm_quatUnitAxis (toR4 U), quatPolarAngle_nonneg (toR4 U),
+    quatPolarAngle_le_pi (toR4 U), toR4_eq_quatAxisAngle_quatUnitAxis U, ?_⟩
+  unfold su2AdjointMatrix
+  rw [← toR4_eq_quatAxisAngle_quatUnitAxis U]
+
+/-- **Universal `SU(2)` Euler–Rodrigues adjoint decomposition in spherical-polar coordinates:**
+for every `U ∈ SU(2)` with unit axis `n = quatUnitAxis (toR4 U)` and spinor half-angle
+`θ = quatPolarAngle (toR4 U)`,
+`su2AdjointMatrix U = I + sin(2θ) • hatMatrix n + (1 - cos(2θ)) • (hatMatrix n)²`. -/
+theorem su2AdjointMatrix_eq_euler_rodrigues_quatUnitAxis (U : SpecialUnitaryGroup 2) :
+    su2AdjointMatrix U =
+      (1 : Matrix (Fin 3) (Fin 3) ℝ) +
+        Real.sin (2 * quatPolarAngle (toR4 U)) • hatMatrix (quatUnitAxis (toR4 U)) +
+        (1 - Real.cos (2 * quatPolarAngle (toR4 U))) •
+          (hatMatrix (quatUnitAxis (toR4 U)) * hatMatrix (quatUnitAxis (toR4 U))) := by
+  unfold su2AdjointMatrix
+  conv_lhs => rw [toR4_eq_quatAxisAngle_quatUnitAxis U]
+  exact quatAdjointMatrix_quatAxisAngle_of_norm_eq_one (quatUnitAxis (toR4 U))
+    (norm_quatUnitAxis (toR4 U)) (quatPolarAngle (toR4 U))
+
+/-- **Universal `SU(2)` class-function trace formula:** for every `U ∈ SU(2)`,
+`Matrix.trace (su2AdjointMatrix U) = 1 + 2 cos(2 * quatPolarAngle (toR4 U))`. -/
+theorem trace_su2AdjointMatrix_eq_one_add_two_cos_quatPolarAngle
+    (U : SpecialUnitaryGroup 2) :
+    Matrix.trace (su2AdjointMatrix U) =
+      1 + 2 * Real.cos (2 * quatPolarAngle (toR4 U)) := by
+  unfold su2AdjointMatrix
+  conv_lhs => rw [toR4_eq_quatAxisAngle_quatUnitAxis U]
+  exact trace_quatAdjointMatrix_quatAxisAngle_of_norm_eq_one (quatUnitAxis (toR4 U))
+    (norm_quatUnitAxis (toR4 U)) (quatPolarAngle (toR4 U))
+
+/-- **Pure-imaginary quaternion square law:** for any vector `u ∈ ℝ³`,
+`quatMul (pureImagQuat u) (pureImagQuat u) = -(‖u‖ ^ 2) • quatOne`. -/
+theorem quatMul_pureImagQuat_self (u : EuclideanSpace ℝ (Fin 3)) :
+    quatMul (pureImagQuat u) (pureImagQuat u) = -(‖u‖ ^ 2) • quatOne := by
+  rw [norm_sq_eq_sum_sq_r3]
+  ext i
+  fin_cases i <;> simp [quatMul, pureImagQuat, quatOne] <;> ring
+
+/-- **Equatorial spinor square law on `S²` (`(pureImagQuat u)² = -1`):** every unit
+pure-imaginary quaternion (`‖u‖ = 1`) squares under Hamilton multiplication to `-quatOne`
+(order 4 in `S³`, lifting a half-turn of order 2 in `SO(3)`). -/
+theorem quatMul_pureImagQuat_self_of_norm_eq_one {u : EuclideanSpace ℝ (Fin 3)}
+    (hu : ‖u‖ = 1) :
+    quatMul (pureImagQuat u) (pureImagQuat u) = -quatOne := by
+  rw [quatMul_pureImagQuat_self, hu, one_pow, neg_one_smul]
+
+/-- Every pure-imaginary quaternion `pureImagQuat u` is the equatorial axis-angle
+quaternion `quatAxisAngle u (π / 2)`. -/
+theorem pureImagQuat_eq_quatAxisAngle_pi_div_two (u : EuclideanSpace ℝ (Fin 3)) :
+    pureImagQuat u = quatAxisAngle u (Real.pi / 2) :=
+  (quatAxisAngle_pi_div_two u).symm
+
+/-- **Pure-imaginary adjoint reflection/half-turn formula on `ℝ³`:** for any `u, v ∈ ℝ³`,
+`quatAdjointR3 (pureImagQuat u) v = (2 ⟪u, v⟫) • u - (‖u‖ ^ 2) • v`. -/
+theorem quatAdjointR3_pureImagQuat (u v : EuclideanSpace ℝ (Fin 3)) :
+    quatAdjointR3 (pureImagQuat u) v =
+      (2 * @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u v) • u - (‖u‖ ^ 2) • v := by
+  rw [norm_sq_eq_sum_sq_r3, inner_eq_sum_r3]
+  ext i
+  fin_cases i <;> simp [quatAdjointR3, pureImagQuat, quatMul, quatConj] <;> ring
+
+/-- **Unit pure-imaginary half-turn formula (`2θ = π` Householder-type rotation):**
+for `‖u‖ = 1`, `quatAdjointR3 (pureImagQuat u) v = (2 ⟪u, v⟫) • u - v` (fixes `u` and
+negates the orthogonal plane `u⊥`). -/
+theorem quatAdjointR3_pureImagQuat_of_norm_eq_one {u : EuclideanSpace ℝ (Fin 3)}
+    (hu : ‖u‖ = 1) (v : EuclideanSpace ℝ (Fin 3)) :
+    quatAdjointR3 (pureImagQuat u) v =
+      (2 * @inner ℝ (EuclideanSpace ℝ (Fin 3)) _ u v) • u - v := by
+  rw [quatAdjointR3_pureImagQuat, hu, one_pow, one_smul]
+
+/-- **Matrix Euler–Rodrigues formula for pure-imaginary quaternions:**
+`quatAdjointMatrix (pureImagQuat u) = ‖u‖² • I + 2 • (hatMatrix u)²`. -/
+theorem quatAdjointMatrix_pureImagQuat (u : EuclideanSpace ℝ (Fin 3)) :
+    quatAdjointMatrix (pureImagQuat u) =
+      (‖u‖ ^ 2) • (1 : Matrix (Fin 3) (Fin 3) ℝ) +
+        (2 : ℝ) • (hatMatrix u * hatMatrix u) := by
+  rw [quatAdjointMatrix_eq_add_hatMatrix_add_hatMatrix_sq, norm_pureImagQuat,
+    pureImagQuat_zero_coord, mul_zero, zero_smul, add_zero, quatImagPart_pureImagQuat]
+
+/-- **Unit pure-imaginary half-turn matrix (`‖u‖ = 1`):**
+`quatAdjointMatrix (pureImagQuat u) = I + 2 • (hatMatrix u)²`. -/
+theorem quatAdjointMatrix_pureImagQuat_of_norm_eq_one {u : EuclideanSpace ℝ (Fin 3)}
+    (hu : ‖u‖ = 1) :
+    quatAdjointMatrix (pureImagQuat u) =
+      (1 : Matrix (Fin 3) (Fin 3) ℝ) + (2 : ℝ) • (hatMatrix u * hatMatrix u) := by
+  rw [quatAdjointMatrix_pureImagQuat, hu, one_pow, one_smul]
+
+/-- The adjoint matrix `quatAdjointMatrix (pureImagQuat u)` of any pure-imaginary
+quaternion is symmetric (`Rᵀ = R`). -/
+theorem transpose_quatAdjointMatrix_pureImagQuat (u : EuclideanSpace ℝ (Fin 3)) :
+    (quatAdjointMatrix (pureImagQuat u)).transpose =
+      quatAdjointMatrix (pureImagQuat u) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [quatAdjointMatrix, pureImagQuat, Matrix.transpose_apply] <;> ring
+
+/-- **Half-turn involution in `SO(3)` (`R² = I` vs spinor `q² = -1`):** for any unit
+vector `u ∈ S²` (`‖u‖ = 1`), `quatAdjointMatrix (pureImagQuat u)` is an involution
+(`R * R = 1`), even though `pureImagQuat u` has order 4 in `S³`. -/
+theorem quatAdjointMatrix_pureImagQuat_mul_self_of_norm_eq_one
+    {u : EuclideanSpace ℝ (Fin 3)} (hu : ‖u‖ = 1) :
+    quatAdjointMatrix (pureImagQuat u) * quatAdjointMatrix (pureImagQuat u) = 1 := by
+  have hnorm : ‖pureImagQuat u‖ = 1 := by rw [norm_pureImagQuat, hu]
+  calc
+    quatAdjointMatrix (pureImagQuat u) * quatAdjointMatrix (pureImagQuat u) =
+        quatAdjointMatrix (pureImagQuat u) *
+          (quatAdjointMatrix (pureImagQuat u)).transpose := by
+      rw [transpose_quatAdjointMatrix_pureImagQuat]
+    _ = 1 := quatAdjointMatrix_mul_transpose_of_norm_eq_one (pureImagQuat u) hnorm
+
+/-- Trace of `quatAdjointMatrix (pureImagQuat u)` equals `-‖u‖ ^ 2`. -/
+theorem trace_quatAdjointMatrix_pureImagQuat (u : EuclideanSpace ℝ (Fin 3)) :
+    Matrix.trace (quatAdjointMatrix (pureImagQuat u)) = -(‖u‖ ^ 2) := by
+  rw [trace_quatAdjointMatrix_eq_four_mul_sq_sub_norm_sq, pureImagQuat_zero_coord,
+    norm_pureImagQuat]
+  ring
+
+/-- Every unit pure-imaginary quaternion (`‖u‖ = 1`) induces a `180°` half-turn in `SO(3)`
+with trace `-1 = 1 + 2 cos π`. -/
+theorem trace_quatAdjointMatrix_pureImagQuat_of_norm_eq_one
+    {u : EuclideanSpace ℝ (Fin 3)} (hu : ‖u‖ = 1) :
+    Matrix.trace (quatAdjointMatrix (pureImagQuat u)) = -1 := by
+  rw [trace_quatAdjointMatrix_pureImagQuat, hu, one_pow]
+
+/-- **Polar singularity falsifier (HB 764):** at the north pole `quatOne ∈ S³`, the
+unguarded normalized axis `quatNormalizedImagAxis quatOne` evaluates to `0 ∈ ℝ³` via
+Lean's `0⁻¹ = 0`. -/
+@[simp]
+theorem quatNormalizedImagAxis_quatOne :
+    quatNormalizedImagAxis quatOne = 0 := by
+  simp [quatNormalizedImagAxis, quatImagPart_quatOne]
+
+/-- At the south pole `-quatOne ∈ S³`, `quatNormalizedImagAxis (-quatOne) = 0`. -/
+@[simp]
+theorem quatNormalizedImagAxis_neg_quatOne :
+    quatNormalizedImagAxis (-quatOne) = 0 := by
+  simp [quatNormalizedImagAxis, quatImagPart_neg, quatImagPart_quatOne]
+
+/-- `‖quatNormalizedImagAxis quatOne‖ = 0`. -/
+@[simp]
+theorem norm_quatNormalizedImagAxis_quatOne :
+    ‖quatNormalizedImagAxis quatOne‖ = 0 := by
+  rw [quatNormalizedImagAxis_quatOne, norm_zero]
+
+/-- **North-pole axis-normalization falsifier (HB 764):** at `quatOne ∈ S³`, the unguarded
+axis `quatNormalizedImagAxis quatOne` does NOT lie on the unit two-sphere `S²`
+(`‖quatNormalizedImagAxis quatOne‖ = 0 ≠ 1`), proving that the polar guard in
+`quatUnitAxis` is essential for universal unit-axis reconstruction on `S³`. -/
+theorem norm_quatNormalizedImagAxis_quatOne_ne_one :
+    ‖quatNormalizedImagAxis quatOne‖ ≠ 1 := by
+  rw [norm_quatNormalizedImagAxis_quatOne]
+  norm_num
+
+/-- **South-pole axis-normalization falsifier (HB 764):** at `-quatOne ∈ S³`,
+`‖quatNormalizedImagAxis (-quatOne)‖ ≠ 1`. -/
+theorem norm_quatNormalizedImagAxis_neg_quatOne_ne_one :
+    ‖quatNormalizedImagAxis (-quatOne)‖ ≠ 1 := by
+  rw [quatNormalizedImagAxis_neg_quatOne, norm_zero]
+  norm_num
+
+/-- **Existential summary of the HB 764 polar singularity falsifier:** there exists a
+unit quaternion `x ∈ S³` (`‖x‖ = 1`) for which the unguarded normalized imaginary axis
+`quatNormalizedImagAxis x = ‖quatImagPart x‖⁻¹ • quatImagPart x` fails to have unit norm
+(`‖quatNormalizedImagAxis x‖ ≠ 1`), whereas the guarded `quatUnitAxis x` has norm `1`
+for every `x ∈ ℝ⁴`. -/
+theorem exists_unit_quat_norm_quatNormalizedImagAxis_ne_one :
+    ∃ x : EuclideanSpace ℝ (Fin 4),
+      ‖x‖ = 1 ∧ ‖quatNormalizedImagAxis x‖ ≠ 1 :=
+  ⟨quatOne, norm_quatOne, norm_quatNormalizedImagAxis_quatOne_ne_one⟩
+
 /-- Control: the subtype-of-Pi topology on `SU(2)` is not the discrete topology, because
 `SU(2)` is connected (`SpecialUnitaryGroup.connected`) and has two distinct points. So
 `homeomorphSphere` is a homeomorphism of a genuinely non-discrete space. -/
@@ -3272,6 +3750,65 @@ example : ¬ DiscreteTopology (SpecialUnitaryGroup 2) := by
 #check @exists_unnormalized_axis_quatAxisAngle_norm_and_trace_ne
 #check @quatAdjointMatrix_quatAxisAngle_pi_div_two_sub_transpose_eq_zero
 #check @quatAdjointMatrix_quatAxisAngle_neg_axis_pi_div_two
+#check @eq_smul_quatOne_add_pureImagQuat_quatImagPart
+#check @quatConj_eq_smul_quatOne_sub_pureImagQuat_quatImagPart
+#check @quatImagPart_eq_zero_iff
+#check @norm_quatImagPart_eq_zero_iff
+#check @sq_zero_coord_le_norm_sq
+#check @abs_zero_coord_le_norm
+#check @abs_zero_coord_le_one_of_norm_eq_one
+#check @neg_one_le_zero_coord_of_norm_eq_one
+#check @zero_coord_le_one_of_norm_eq_one
+#check @norm_quatImagPart_sq_of_norm_eq_one
+#check @norm_quatImagPart_eq_sqrt_of_norm_eq_one
+#check @quatImagPart_eq_zero_of_norm_eq_one_of_zero_coord_eq_one
+#check @eq_quatOne_of_norm_eq_one_of_zero_coord_eq_one
+#check @quatImagPart_eq_zero_of_norm_eq_one_of_zero_coord_eq_neg_one
+#check @eq_neg_quatOne_of_norm_eq_one_of_zero_coord_eq_neg_one
+#check @eq_quatOne_or_neg_quatOne_of_norm_eq_one_of_quatImagPart_eq_zero
+#check @quatPolarAngle
+#check @quatPolarAngle_quatOne
+#check @quatPolarAngle_neg_quatOne
+#check @quatPolarAngle_pureImagQuat
+#check @quatPolarAngle_nonneg
+#check @quatPolarAngle_le_pi
+#check @cos_quatPolarAngle_of_norm_eq_one
+#check @sin_quatPolarAngle_of_norm_eq_one
+#check @quatNormalizedImagAxis
+#check @quatNormalizedImagAxis_of_quatImagPart_eq_zero
+#check @norm_quatNormalizedImagAxis_of_quatImagPart_ne_zero
+#check @smul_quatNormalizedImagAxis
+#check @eq_quatAxisAngle_quatNormalizedImagAxis_of_norm_eq_one
+#check @quatUnitAxis
+#check @quatUnitAxis_of_quatImagPart_eq_zero
+#check @quatUnitAxis_of_quatImagPart_ne_zero
+#check @quatUnitAxis_quatOne
+#check @quatUnitAxis_neg_quatOne
+#check @norm_quatUnitAxis
+#check @smul_quatUnitAxis
+#check @eq_quatAxisAngle_quatUnitAxis_of_norm_eq_one
+#check @exists_unit_axis_angle_of_norm_eq_one
+#check @toR4_eq_quatAxisAngle_quatUnitAxis
+#check @exists_unit_axis_angle_toR4
+#check @su2AdjointMatrix_eq_euler_rodrigues_quatUnitAxis
+#check @trace_su2AdjointMatrix_eq_one_add_two_cos_quatPolarAngle
+#check @quatMul_pureImagQuat_self
+#check @quatMul_pureImagQuat_self_of_norm_eq_one
+#check @pureImagQuat_eq_quatAxisAngle_pi_div_two
+#check @quatAdjointR3_pureImagQuat
+#check @quatAdjointR3_pureImagQuat_of_norm_eq_one
+#check @quatAdjointMatrix_pureImagQuat
+#check @quatAdjointMatrix_pureImagQuat_of_norm_eq_one
+#check @transpose_quatAdjointMatrix_pureImagQuat
+#check @quatAdjointMatrix_pureImagQuat_mul_self_of_norm_eq_one
+#check @trace_quatAdjointMatrix_pureImagQuat
+#check @trace_quatAdjointMatrix_pureImagQuat_of_norm_eq_one
+#check @quatNormalizedImagAxis_quatOne
+#check @quatNormalizedImagAxis_neg_quatOne
+#check @norm_quatNormalizedImagAxis_quatOne
+#check @norm_quatNormalizedImagAxis_quatOne_ne_one
+#check @norm_quatNormalizedImagAxis_neg_quatOne_ne_one
+#check @exists_unit_quat_norm_quatNormalizedImagAxis_ne_one
 
 assert_no_sorry _root_.PhysProof.SpecialUnitaryGroup.instContinuousMul
 assert_no_sorry _root_.PhysProof.SpecialUnitaryGroup.instContinuousInv
@@ -3650,6 +4187,65 @@ assert_no_sorry trace_quatAdjointMatrix_quatAxisAngle_two_smul_e3Basis0_pi_div_t
 assert_no_sorry exists_unnormalized_axis_quatAxisAngle_norm_and_trace_ne
 assert_no_sorry quatAdjointMatrix_quatAxisAngle_pi_div_two_sub_transpose_eq_zero
 assert_no_sorry quatAdjointMatrix_quatAxisAngle_neg_axis_pi_div_two
+assert_no_sorry eq_smul_quatOne_add_pureImagQuat_quatImagPart
+assert_no_sorry quatConj_eq_smul_quatOne_sub_pureImagQuat_quatImagPart
+assert_no_sorry quatImagPart_eq_zero_iff
+assert_no_sorry norm_quatImagPart_eq_zero_iff
+assert_no_sorry sq_zero_coord_le_norm_sq
+assert_no_sorry abs_zero_coord_le_norm
+assert_no_sorry abs_zero_coord_le_one_of_norm_eq_one
+assert_no_sorry neg_one_le_zero_coord_of_norm_eq_one
+assert_no_sorry zero_coord_le_one_of_norm_eq_one
+assert_no_sorry norm_quatImagPart_sq_of_norm_eq_one
+assert_no_sorry norm_quatImagPart_eq_sqrt_of_norm_eq_one
+assert_no_sorry quatImagPart_eq_zero_of_norm_eq_one_of_zero_coord_eq_one
+assert_no_sorry eq_quatOne_of_norm_eq_one_of_zero_coord_eq_one
+assert_no_sorry quatImagPart_eq_zero_of_norm_eq_one_of_zero_coord_eq_neg_one
+assert_no_sorry eq_neg_quatOne_of_norm_eq_one_of_zero_coord_eq_neg_one
+assert_no_sorry eq_quatOne_or_neg_quatOne_of_norm_eq_one_of_quatImagPart_eq_zero
+assert_no_sorry quatPolarAngle
+assert_no_sorry quatPolarAngle_quatOne
+assert_no_sorry quatPolarAngle_neg_quatOne
+assert_no_sorry quatPolarAngle_pureImagQuat
+assert_no_sorry quatPolarAngle_nonneg
+assert_no_sorry quatPolarAngle_le_pi
+assert_no_sorry cos_quatPolarAngle_of_norm_eq_one
+assert_no_sorry sin_quatPolarAngle_of_norm_eq_one
+assert_no_sorry quatNormalizedImagAxis
+assert_no_sorry quatNormalizedImagAxis_of_quatImagPart_eq_zero
+assert_no_sorry norm_quatNormalizedImagAxis_of_quatImagPart_ne_zero
+assert_no_sorry smul_quatNormalizedImagAxis
+assert_no_sorry eq_quatAxisAngle_quatNormalizedImagAxis_of_norm_eq_one
+assert_no_sorry quatUnitAxis
+assert_no_sorry quatUnitAxis_of_quatImagPart_eq_zero
+assert_no_sorry quatUnitAxis_of_quatImagPart_ne_zero
+assert_no_sorry quatUnitAxis_quatOne
+assert_no_sorry quatUnitAxis_neg_quatOne
+assert_no_sorry norm_quatUnitAxis
+assert_no_sorry smul_quatUnitAxis
+assert_no_sorry eq_quatAxisAngle_quatUnitAxis_of_norm_eq_one
+assert_no_sorry exists_unit_axis_angle_of_norm_eq_one
+assert_no_sorry toR4_eq_quatAxisAngle_quatUnitAxis
+assert_no_sorry exists_unit_axis_angle_toR4
+assert_no_sorry su2AdjointMatrix_eq_euler_rodrigues_quatUnitAxis
+assert_no_sorry trace_su2AdjointMatrix_eq_one_add_two_cos_quatPolarAngle
+assert_no_sorry quatMul_pureImagQuat_self
+assert_no_sorry quatMul_pureImagQuat_self_of_norm_eq_one
+assert_no_sorry pureImagQuat_eq_quatAxisAngle_pi_div_two
+assert_no_sorry quatAdjointR3_pureImagQuat
+assert_no_sorry quatAdjointR3_pureImagQuat_of_norm_eq_one
+assert_no_sorry quatAdjointMatrix_pureImagQuat
+assert_no_sorry quatAdjointMatrix_pureImagQuat_of_norm_eq_one
+assert_no_sorry transpose_quatAdjointMatrix_pureImagQuat
+assert_no_sorry quatAdjointMatrix_pureImagQuat_mul_self_of_norm_eq_one
+assert_no_sorry trace_quatAdjointMatrix_pureImagQuat
+assert_no_sorry trace_quatAdjointMatrix_pureImagQuat_of_norm_eq_one
+assert_no_sorry quatNormalizedImagAxis_quatOne
+assert_no_sorry quatNormalizedImagAxis_neg_quatOne
+assert_no_sorry norm_quatNormalizedImagAxis_quatOne
+assert_no_sorry norm_quatNormalizedImagAxis_quatOne_ne_one
+assert_no_sorry norm_quatNormalizedImagAxis_neg_quatOne_ne_one
+assert_no_sorry exists_unit_quat_norm_quatNormalizedImagAxis_ne_one
 
 assert_pure_kernel _root_.PhysProof.SpecialUnitaryGroup.instContinuousMul
 assert_pure_kernel _root_.PhysProof.SpecialUnitaryGroup.instContinuousInv
@@ -4028,6 +4624,65 @@ assert_pure_kernel trace_quatAdjointMatrix_quatAxisAngle_two_smul_e3Basis0_pi_di
 assert_pure_kernel exists_unnormalized_axis_quatAxisAngle_norm_and_trace_ne
 assert_pure_kernel quatAdjointMatrix_quatAxisAngle_pi_div_two_sub_transpose_eq_zero
 assert_pure_kernel quatAdjointMatrix_quatAxisAngle_neg_axis_pi_div_two
+assert_pure_kernel eq_smul_quatOne_add_pureImagQuat_quatImagPart
+assert_pure_kernel quatConj_eq_smul_quatOne_sub_pureImagQuat_quatImagPart
+assert_pure_kernel quatImagPart_eq_zero_iff
+assert_pure_kernel norm_quatImagPart_eq_zero_iff
+assert_pure_kernel sq_zero_coord_le_norm_sq
+assert_pure_kernel abs_zero_coord_le_norm
+assert_pure_kernel abs_zero_coord_le_one_of_norm_eq_one
+assert_pure_kernel neg_one_le_zero_coord_of_norm_eq_one
+assert_pure_kernel zero_coord_le_one_of_norm_eq_one
+assert_pure_kernel norm_quatImagPart_sq_of_norm_eq_one
+assert_pure_kernel norm_quatImagPart_eq_sqrt_of_norm_eq_one
+assert_pure_kernel quatImagPart_eq_zero_of_norm_eq_one_of_zero_coord_eq_one
+assert_pure_kernel eq_quatOne_of_norm_eq_one_of_zero_coord_eq_one
+assert_pure_kernel quatImagPart_eq_zero_of_norm_eq_one_of_zero_coord_eq_neg_one
+assert_pure_kernel eq_neg_quatOne_of_norm_eq_one_of_zero_coord_eq_neg_one
+assert_pure_kernel eq_quatOne_or_neg_quatOne_of_norm_eq_one_of_quatImagPart_eq_zero
+assert_pure_kernel quatPolarAngle
+assert_pure_kernel quatPolarAngle_quatOne
+assert_pure_kernel quatPolarAngle_neg_quatOne
+assert_pure_kernel quatPolarAngle_pureImagQuat
+assert_pure_kernel quatPolarAngle_nonneg
+assert_pure_kernel quatPolarAngle_le_pi
+assert_pure_kernel cos_quatPolarAngle_of_norm_eq_one
+assert_pure_kernel sin_quatPolarAngle_of_norm_eq_one
+assert_pure_kernel quatNormalizedImagAxis
+assert_pure_kernel quatNormalizedImagAxis_of_quatImagPart_eq_zero
+assert_pure_kernel norm_quatNormalizedImagAxis_of_quatImagPart_ne_zero
+assert_pure_kernel smul_quatNormalizedImagAxis
+assert_pure_kernel eq_quatAxisAngle_quatNormalizedImagAxis_of_norm_eq_one
+assert_pure_kernel quatUnitAxis
+assert_pure_kernel quatUnitAxis_of_quatImagPart_eq_zero
+assert_pure_kernel quatUnitAxis_of_quatImagPart_ne_zero
+assert_pure_kernel quatUnitAxis_quatOne
+assert_pure_kernel quatUnitAxis_neg_quatOne
+assert_pure_kernel norm_quatUnitAxis
+assert_pure_kernel smul_quatUnitAxis
+assert_pure_kernel eq_quatAxisAngle_quatUnitAxis_of_norm_eq_one
+assert_pure_kernel exists_unit_axis_angle_of_norm_eq_one
+assert_pure_kernel toR4_eq_quatAxisAngle_quatUnitAxis
+assert_pure_kernel exists_unit_axis_angle_toR4
+assert_pure_kernel su2AdjointMatrix_eq_euler_rodrigues_quatUnitAxis
+assert_pure_kernel trace_su2AdjointMatrix_eq_one_add_two_cos_quatPolarAngle
+assert_pure_kernel quatMul_pureImagQuat_self
+assert_pure_kernel quatMul_pureImagQuat_self_of_norm_eq_one
+assert_pure_kernel pureImagQuat_eq_quatAxisAngle_pi_div_two
+assert_pure_kernel quatAdjointR3_pureImagQuat
+assert_pure_kernel quatAdjointR3_pureImagQuat_of_norm_eq_one
+assert_pure_kernel quatAdjointMatrix_pureImagQuat
+assert_pure_kernel quatAdjointMatrix_pureImagQuat_of_norm_eq_one
+assert_pure_kernel transpose_quatAdjointMatrix_pureImagQuat
+assert_pure_kernel quatAdjointMatrix_pureImagQuat_mul_self_of_norm_eq_one
+assert_pure_kernel trace_quatAdjointMatrix_pureImagQuat
+assert_pure_kernel trace_quatAdjointMatrix_pureImagQuat_of_norm_eq_one
+assert_pure_kernel quatNormalizedImagAxis_quatOne
+assert_pure_kernel quatNormalizedImagAxis_neg_quatOne
+assert_pure_kernel norm_quatNormalizedImagAxis_quatOne
+assert_pure_kernel norm_quatNormalizedImagAxis_quatOne_ne_one
+assert_pure_kernel norm_quatNormalizedImagAxis_neg_quatOne_ne_one
+assert_pure_kernel exists_unit_quat_norm_quatNormalizedImagAxis_ne_one
 
 end
 end SpecialUnitaryGroup.SU2
