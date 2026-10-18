@@ -1,0 +1,18 @@
+{
+  "type": "proof",
+  "target": "quatAdjointMatrix_mul_transpose",
+  "message": "Proved 3x3 Euler-Rodrigues orthogonality identity quatAdjointMatrix x * (quatAdjointMatrix x)^T = ||x||^4 • 1 and specialized to unit quaternions and SU(2)",
+  "timestamp": "2026-10-18T07:38:51.885989+00:00",
+  "git_hash": "18a7dd0a4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The rows and columns of the 3x3 Euler-Rodrigues matrix are mutually orthogonal with squared norm (x_0^2 + x_1^2 + x_2^2 + x_3^2)^2 = ||x||^4",
+  "analogy_conf": 5,
+  "analogy_breaks": "Off the unit 3-sphere S^3, the matrix is a scaled rotation rather than an element of SO(3)",
+  "event_id": "e3a8e6bc-2528-4167-9b8f-9b3f77f292d3",
+  "session_id": "972",
+  "investigation_id": "s972-minlos-so3-matrix-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

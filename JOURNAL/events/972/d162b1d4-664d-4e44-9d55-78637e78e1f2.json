@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "det_quatAdjointMatrix",
+  "message": "Proved det_quatAdjointMatrix_eq_sum_sq_cube, det_quatAdjointMatrix ((quatAdjointMatrix x).det = ‖x‖^6), det_quatAdjointMatrix_of_norm_eq_one, and det_su2AdjointMatrix ((su2AdjointMatrix A).det = 1) in SU2Sphere.lean, establishing that every SU(2) matrix acts on ℝ³ as a proper rotation with determinant +1 rather than an improper reflection.",
+  "timestamp": "2026-10-18T07:33:43.421428+00:00",
+  "git_hash": "18a7dd0a4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Expanding the 3x3 Sarrus determinant of the Euler-Rodrigues matrix factors into the exact cube (x₀² + x₁² + x₂² + x₃²)³ = ‖x‖⁶, which equals +1 on the unit 3-sphere and rules out mirror reflections (det = -1).",
+  "analogy_conf": 95,
+  "analogy_breaks": "In general dimensions n, orthogonal matrices have det = ±1 and connectedness of the group forces det = +1; here the explicit degree-6 polynomial factorization (x₀² + x₁² + x₂² + x₃²)³ proves det = +1 algebraically without invoking topological connectedness.",
+  "event_id": "d162b1d4-664d-4e44-9d55-78637e78e1f2",
+  "session_id": "972",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

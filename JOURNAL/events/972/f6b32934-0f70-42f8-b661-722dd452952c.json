@@ -1,0 +1,18 @@
+{
+  "type": "proof",
+  "target": "su2AdjointMatrix_eq_one_iff",
+  "message": "Proved exact Z_2 double-cover kernel theorems quatAdjointMatrix_eq_one_iff, su2AdjointMatrix_eq_one_iff, and su2AdjointS2_eq_id_iff showing the kernel of Ad : SU(2) -> SO(3) is {1, negOne}",
+  "timestamp": "2026-10-18T07:38:53.650257+00:00",
+  "git_hash": "18a7dd0a4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Because the Euler-Rodrigues diagonal entries 1 - 2(x_i^2 + x_j^2) equal 1 iff x_1 = x_2 = x_3 = 0 and x_0^2 = 1, only +I and -I in SU(2) induce the trivial 3D rotation",
+  "analogy_conf": 5,
+  "analogy_breaks": "The kernel on R^4 also requires ||x||^2 = 1 from the diagonal entries, so no non-unit scalar multiple of quatOne fixes R^3",
+  "event_id": "f6b32934-0f70-42f8-b661-722dd452952c",
+  "session_id": "972",
+  "investigation_id": "s972-minlos-so3-matrix-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

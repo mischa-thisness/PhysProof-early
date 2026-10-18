@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T00:41:38.015581",
+  "generated": "2026-10-18T01:48:40.702683",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40841,6 +40841,70 @@
         "integral_finset_sum",
         "integral_const_mul"
       ]
+    },
+    {
+      "description": "Polarizing `norm_quatAdjointR3` via `norm_add_sq_real` (`\u2016u + v\u2016^2 = \u2016u\u2016^2 + 2\u27eau, v\u27eb + \u2016v\u2016^2`) and right additivity `quatAdjointR3_add_right` proved `inner_quatAdjointR3 : inner \u211d (quatAdjointR3 x u) ",
+      "session": 972,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_quatAdjointR3",
+        "norm_add_sq_real",
+        "\u2016u + v\u2016^2 = \u2016u\u2016^2 + 2\u27eau, v\u27eb + \u2016v\u2016^2",
+        "quatAdjointR3_add_right",
+        "inner_quatAdjointR3 : inner \u211d (quatAdjointR3 x u) (quatAdjointR3 x v) = \u2016x\u2016 ^ 4 * inner \u211d u v"
+      ]
+    },
+    {
+      "description": "Defining `quatAdjointMatrix x i j := quatAdjointR3 x (EuclideanSpace.single j 1) i` and proving `quatAdjointR3_apply_eq_mulVec` reduced both `quatAdjointMatrix_quatMul` and `quatAdjointMatrix_mul_tran",
+      "session": 972,
+      "heading": "What worked",
+      "sorry_refs": [
+        "quatAdjointMatrix x i j := quatAdjointR3 x (EuclideanSpace.single j 1) i",
+        "quatAdjointR3_apply_eq_mulVec",
+        "quatAdjointMatrix_quatMul",
+        "quatAdjointMatrix_mul_transpose",
+        "quatAdjointMatrix_quatConj : quatAdjointMatrix (quatConj x) = (quatAdjointMatrix x)\u1d40",
+        "quatAdjointR3_self_quatConj"
+      ]
+    },
+    {
+      "description": "Bridging `gaussianLine.charFn t` to `ProbabilityTheory.charFun_gaussianReal` by rewriting `Complex.I * (t : \u2102) * (x : \u2102)` into `(t * x : \u211d) * Complex.I` inside `integral_congr_ae` yielded `gaussianLin",
+      "session": 972,
+      "heading": "What worked",
+      "sorry_refs": [
+        "gaussianLine.charFn t",
+        "ProbabilityTheory.charFun_gaussianReal",
+        "Complex.I * (t : \u2102) * (x : \u2102)",
+        "(t * x : \u211d) * Complex.I",
+        "integral_congr_ae",
+        "gaussianLine.charFn t = Complex.exp (-(t : \u2102) ^ 2 / 2)"
+      ]
+    },
+    {
+      "description": "In `quatAdjointMatrix_eq_one_iff`, non-terminal `simp [...] at h00 \u22a2 <;> exact h00` triggered `linter.flexible` (\"`simp` not followed by `done`\"); replacing all three diagonal cases with terminal `sim",
+      "session": 972,
+      "heading": "What worked",
+      "sorry_refs": [
+        "quatAdjointMatrix_eq_one_iff",
+        "simp [...] at h00 \u22a2 <;> exact h00",
+        "linter.flexible",
+        "simp",
+        "done",
+        "simpa [quatAdjointMatrix, quatAdjointR3, Matrix.one_apply] using h00"
+      ]
+    },
+    {
+      "description": "Emitting activity events with event type `proof` instead of `proved` triggered `SCHEMA_WARN: Unknown event type 'proof'`; re-emitting with the schema-validated primary type `proved` brought `emission-",
+      "session": 972,
+      "heading": "What worked",
+      "sorry_refs": [
+        "proof",
+        "proved",
+        "SCHEMA_WARN: Unknown event type 'proof'",
+        "proved",
+        "emission-compliance.py",
+        "100/100 (EXCELLENT)"
+      ]
     }
   ],
   "successful_strategies": [
@@ -45386,6 +45450,26 @@
       "type": "pattern",
       "context": "SpecialUnitaryGroup.SU2.quatMul_pureImagQuat_quatConj",
       "description": "Defined pureImagQuat : R^3 -> R^4 and quatAdjointR3 : R^4 -> R^3 -> R^3, and proved closure quatMul (quatMul x (pureImagQuat v)) (quatConj x) = pureImagQuat (quatAdjointR3 x v). || We embed 3D vectors as purely imaginary quaternions and prove that conjugating any purely imaginary quaternion by x pro"
+    },
+    {
+      "type": "strategy",
+      "context": "session_972",
+      "description": "session 972: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "CylindricalExtension+SU2Sphere",
+      "description": "Session 972 strategy: test Heartbeat 759's two hypotheses and falsifiers in an isolated worktree (gemini/s972-minlos-so3-matrix): (1) in CylindricalExtension.lean, prove the trigonometric Lipschitz bound ||exp(i t) - 1|| <= |t|, first- and second-moment continuity bounds for charFn under ExtendsAlg,"
+    },
+    {
+      "type": "discovery",
+      "context": "CylindricalExtension",
+      "description": "Found Mathlib's Complex.norm_exp_I_mul_ofReal_sub_one (||exp(i x) - 1|| = ||2 * sin(x/2)||), Real.abs_sin_le_abs, and ProbabilityTheory.charFun_gaussianReal: combining these yields both the unconditional truncated-moment bound ||charFn f - charFn g|| <= integral min(2, |w(f - g)|) d(nu) (valid even "
+    },
+    {
+      "type": "discovery",
+      "context": "quatAdjointMatrix",
+      "description": "Discovered that the explicit 3x3 Euler-Rodrigues matrix quatAdjointMatrix x on \u211d\u2074 satisfies quatAdjointMatrix (quatConj x) = (quatAdjointMatrix x).transpose and quatAdjointMatrix (quatMul x y) = quatAdjointMatrix x * quatAdjointMatrix y, which collapses the orthogonality identity R(x) R(x)^T = \u2016x\u2016^4"
     }
   ],
   "effectiveness": [
@@ -50997,10 +51081,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5565,
+    "journal_insights": 5570,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 72,
+    "activity_events": 76,
     "effectiveness_scored": 365
   },
   "by_module": {

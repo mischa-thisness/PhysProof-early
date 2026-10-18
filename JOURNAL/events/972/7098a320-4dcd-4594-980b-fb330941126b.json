@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "quatAdjointMatrix",
+  "message": "Discovered that the explicit 3x3 Euler-Rodrigues matrix quatAdjointMatrix x on ℝ⁴ satisfies quatAdjointMatrix (quatConj x) = (quatAdjointMatrix x).transpose and quatAdjointMatrix (quatMul x y) = quatAdjointMatrix x * quatAdjointMatrix y, which collapses the orthogonality identity R(x) R(x)^T = ‖x‖^4 I_3 to a one-line rewrite via quatMul_quatConj_self_eq_norm_sq_smul_quatOne, yields det(R(x)) = ‖x‖^6 via Matrix.det_fin_three, and forces R(x) = I_3 ↔ x = ±1_ℍ on all of ℝ⁴ without even assuming ‖x‖ = 1.",
+  "timestamp": "2026-10-18T07:25:51.546930+00:00",
+  "git_hash": "18a7dd0a4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Because flipping the quaternion's imaginary signs transposes the 3D rotation matrix and multiplying two quaternions multiplies their matrices, checking that a rotation matrix times its transpose is the identity reduces to multiplying a quaternion by its own conjugate, and the 3x3 matrix equals the identity only for the two antipodal unit poles ±1.",
+  "analogy_conf": 92,
+  "analogy_breaks": "For non-unit quaternions x ∈ ℝ⁴, R(x) scales vectors by ‖x‖² and has determinant ‖x‖⁶, so R(x) only lies in SO(3) when restricted to the unit 3-sphere ‖x‖ = 1.",
+  "event_id": "7098a320-4dcd-4594-980b-fb330941126b",
+  "session_id": "972",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

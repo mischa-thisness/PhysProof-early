@@ -1,0 +1,18 @@
+{
+  "type": "proof",
+  "target": "norm_cexp_I_mul_ofReal_sub_one_le_min",
+  "message": "Proved unconditional elementary modulus bound ||exp(i t) - 1|| <= min 2 |t| on R via half-angle Complex.sin_ofReal_re and Real.abs_sin_le_abs",
+  "timestamp": "2026-10-18T07:38:47.572289+00:00",
+  "git_hash": "18a7dd0a4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The chord connecting 1 and exp(i t) on the unit circle has length 2|sin(t/2)|, bounded simultaneously by the arc length |t| for small angles and the diameter 2 for large angles",
+  "analogy_conf": 5,
+  "analogy_breaks": "The linear bound |t| breaks at large |t| > 2 (such as t = pi where 2 < pi) while the diameter bound 2 is loose near t = 0",
+  "event_id": "f774db03-2714-467e-88f8-472ee613bbff",
+  "session_id": "972",
+  "investigation_id": "s972-minlos-so3-matrix-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

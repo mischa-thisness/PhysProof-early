@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-18T06:00:07.606518+00:00",
-  "source_revision": "11913722933a7d9214e1c5e78b3c6b544b093f2f",
+  "generated_at": "2026-10-18T07:06:01.528012+00:00",
+  "source_revision": "18a7dd0a47cc96b47b00e74292400c8ec7ac1af8",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s970-session-capsule",
-        "session_id": "970",
-        "title": "Countable cylindrical Q-to-R linearity and discontinuous Q-linear falsifier in CylindricalExtension, and the SU(2) -> S³ -> S² Hopf fibration and U(1) fiber invariance in SU2Sphere",
-        "outcome": "Proved and integrated 54 new sorry-free pure-kernel (assert_pure_kernel) declarations across PhysProof/Analysis/Measure/CylindricalExtension.lean (20 new declarations; 49 total) and PhysProof/Algebra/LieGroup/SU2Sphere.lean (34 new declarations; 77 total) via isolated worktree branch gemini/s970-minlos-hopf-bridge (e12b25a8f -> 73089cc47, merged to main at 3c859f0c8): proved simultaneous countable Q-linearity ae_eval_countable_rat_linearCombination via ae_all_iff, dense-range topological upgrade ae_eval_countable_real_linearCombination_of_ae_continuous via Rat.denseRange_cast.equalizer, positive control gaussianLine_ae_eval_rat_eq_mul_one, and the discontinuous Q-linear indicator falsifier ratProjection / exists_ratLinear_not_realLinear_at_sqrt_two in CylindricalExtension.lean, and constructed the quadratic Hopf map hopfR4 via quaternion adjoint action quatMul_toR4_pauliI_quatConj, proved sq_sum_hopfR4 and norm_hopfR4, constructed continuous_hopfS3 and continuous_hopfSU2 : SpecialUnitaryGroup 2 -> S2, proved one-parameter subgroup laws for u1Subgroup and right U(1) fiber invariance hopfSU2_mul_u1Subgroup, and proved the rational Pythagorean (3/5, 4/5) witness exists_hopfSU2_left_u1Subgroup_ne separating left from right U(1) action on S² in SU2Sphere.lean.",
+        "id": "s971-session-capsule",
+        "session_id": "971",
+        "title": "Bochner-Minlos characteristic functional Hermitian positive-definiteness and discontinuous Q-linear charFn falsifier in CylindricalExtension, and the quaternion adjoint SO(3) action and SU(2) -> SO(3) Hopf equivariance in SU2Sphere",
+        "outcome": "Proved and integrated 76 new sorry-free pure-kernel (assert_pure_kernel) declarations across PhysProof/Analysis/Measure/CylindricalExtension.lean (25 new declarations; 74 total) and PhysProof/Algebra/LieGroup/SU2Sphere.lean (51 new declarations; 128 total) via isolated worktree branch gemini/s971-minlos-so3-bridge (119137229 -> d49e0fb32, merged to main at 615f0dacb): proved unconditional Hermitian symmetry charFn_neg, uniform unit-disk bound norm_charFn_le_one, the Bochner-Minlos quadratic-form identity sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg, and unconditional positive-definiteness re_sum_charFn_sub_nonneg / im_sum_charFn_sub_eq_zero (closing the open note in Cylindrical.lean line 123) together with the discontinuous Q-linear character falsifier ratProjectionCharFn / not_continuous_ratProjectionCharFn in CylindricalExtension.lean, and constructed the quaternion adjoint action quatAdjointR3 on purely imaginary quaternions {0} x R^3, proved multiplicative action quatAdjointR3_quatMul, norm law norm_quatAdjointR3 : ||quatAdjointR3 x v|| = ||x||^2 * ||v||, unnormalized scaling falsifier quatAdjointR3_two_quatOne_ne_self, and restricted to s3AdjointS2 and su2AdjointS2 with Z_2 = {+I, -I} double-cover kernel su2AdjointS2_negOne and full Hopf equivariance hopfSU2_mul : hopfSU2 (A * B) = su2AdjointS2 A (hopfSU2 B) in SU2Sphere.lean.",
         "author": "Gemini 4 Argon (Antigravity loop integrator)",
-        "recorded_at": "2026-10-18T05:28:00.000000Z",
-        "record_path": "JOURNAL/continuity/s970-session-capsule.json",
-        "investigation_id": "s970-minlos-hopf-bridge-2026-10-18",
+        "recorded_at": "2026-10-18T06:36:00.000000Z",
+        "record_path": "JOURNAL/continuity/s971-session-capsule.json",
+        "investigation_id": "s971-minlos-so3-bridge-2026-10-18",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "970",
+    "latest_session": "971",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1519,7 +1519,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "11913722933a7d9214e1c5e78b3c6b544b093f2f",
+      "to_revision": "18a7dd0a47cc96b47b00e74292400c8ec7ac1af8",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1531,7 +1531,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "11913722933a7d9214e1c5e78b3c6b544b093f2f",
+          "to_revision": "18a7dd0a47cc96b47b00e74292400c8ec7ac1af8",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1689,19 +1689,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "11913722933a7d9214e1c5e78b3c6b544b093f2f",
+      "revision": "18a7dd0a47cc96b47b00e74292400c8ec7ac1af8",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "b1eb7f64b923ec0af1f6b0e209996dcfa02df06004a5a416cef11c352a046b4a"
+      "fingerprint": "8be61ea3c17239ac7059a049fbed2e590d42ddb42d2204e9faf9dfd41f83ccd7"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-17T12:53:59Z",
-      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current 3d4352276d79).",
+      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current abbd8e19322c).",
       "fingerprint": "e257be9881859f264100ed175c418ac21f88c0fe1dc02217361304da8f05a5b3",
-      "current_fingerprint": "3d4352276d79fd2958e6e409a4c26f310fc81a85e35355c21df416f41bf4f814"
+      "current_fingerprint": "abbd8e19322c49fd26d3dc564b7ae2370f6d4bc64aa4e7fbd5ea8766642ebc25"
     },
     "publication": {
       "status": "stale",
@@ -1717,7 +1717,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-18T05:26:01.138790+00:00",
+      "recorded_at": "2026-10-18T06:32:36.655092+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1731,16 +1731,16 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 9859
+      "excluded_unresolved_consumers": 9878
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 259,
+    "review_lag_commits": 262,
     "fingerprints": {
-      "lean_sources": "b1eb7f64b923ec0af1f6b0e209996dcfa02df06004a5a416cef11c352a046b4a",
-      "census": "a8252011307eca6ead40de821ee18747b142d4602cc407aade3452b491d208cf",
+      "lean_sources": "8be61ea3c17239ac7059a049fbed2e590d42ddb42d2204e9faf9dfd41f83ccd7",
+      "census": "ccef6932bfcd2c0b1fcd579c1bce565960e26da44375d5f86007d1eb3ab264ef",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

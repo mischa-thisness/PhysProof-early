@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "norm_charFn_sub_charFn_le_integral_min_of_extendsAlg",
+  "message": "Proved the truncated trigonometric modulus bound norm_cexp_I_mul_ofReal_sub_one_le_min (‖exp(i t) - 1‖ = 2|sin(t/2)| ≤ min 2 |t|) and lifted it via ExtendsAlg and ae_eval_sub to the unconditional characteristic-functional increment bound norm_charFn_sub_charFn_le_integral_min_of_extendsAlg: ‖μ.charFn f - μ.charFn g‖ ≤ ∫ min 2 |ω(f - g)| dν, which holds for every cylindrical measure on E without any moment or tail-decay assumptions.",
+  "timestamp": "2026-10-18T07:23:48.972942+00:00",
+  "git_hash": "18a7dd0a4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Measuring how much a spinning dial's average pointer shifts between two test frequencies is bounded by averaging the shorter of two distances: the straight-line diameter 2 across the dial face or the arc length |ω(f-g)| around the rim, so even wild jumps never contribute more than 2.",
+  "analogy_conf": 90,
+  "analogy_breaks": "The dial pointer exp(i ω(f)) lives on S¹ ⊂ ℂ where chord length is 2|sin(t/2)|, and the bound uses Bochner's triangle inequality together with 2-point marginal consistency ae_eval_sub.",
+  "event_id": "6edb4f24-dc1d-4138-858a-c4e0eec91483",
+  "session_id": "972",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

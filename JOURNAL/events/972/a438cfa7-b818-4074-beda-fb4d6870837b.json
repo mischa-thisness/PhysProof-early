@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "CylindricalExtension",
+  "message": "Found Mathlib's Complex.norm_exp_I_mul_ofReal_sub_one (||exp(i x) - 1|| = ||2 * sin(x/2)||), Real.abs_sin_le_abs, and ProbabilityTheory.charFun_gaussianReal: combining these yields both the unconditional truncated-moment bound ||charFn f - charFn g|| <= integral min(2, |w(f - g)|) d(nu) (valid even for heavy-tailed marginals) and the closed-form Gaussian characteristic functional gaussianLine.charFn t = exp(-t^2 / 2) || Like using a clipper circuit min(2, |t|) to bound a bounded sine wave even when the input voltage has infinite average spikes || 93 || Applies to 1D marginal differences along ",
+  "timestamp": "2026-10-18T07:11:22.563203+00:00",
+  "git_hash": "18a7dd0a4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Applies to 1D marginal differences along f - g; infinite-dimensional nuclear continuity still requires summing across an orthonormal basis.",
+  "event_id": "a438cfa7-b818-4074-beda-fb4d6870837b",
+  "session_id": "972",
+  "investigation_id": "s972-minlos-so3-matrix-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

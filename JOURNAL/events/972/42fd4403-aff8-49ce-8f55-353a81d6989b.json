@@ -1,0 +1,18 @@
+{
+  "type": "proof",
+  "target": "norm_charFn_sub_charFn_le_integral_min_of_extendsAlg",
+  "message": "Proved unconditional Bochner-Minlos increment inequality ||charFn f - charFn g|| <= int min 2 |omega(f - g)| dnu under ExtendsAlg without moment hypotheses",
+  "timestamp": "2026-10-18T07:38:48.379694+00:00",
+  "git_hash": "18a7dd0a4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Comparing two characteristic functional values is bounded by averaging the truncated chord length min(2, |omega(f-g)|) over configuration space, which is always integrable on a finite measure space",
+  "analogy_conf": 5,
+  "analogy_breaks": "Requires ExtendsAlg sigma-additive extension nu; pure finitely additive cylinder families only give this bound on each finite-dimensional quotient before projective passage",
+  "event_id": "42fd4403-aff8-49ce-8f55-353a81d6989b",
+  "session_id": "972",
+  "investigation_id": "s972-minlos-so3-matrix-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}
