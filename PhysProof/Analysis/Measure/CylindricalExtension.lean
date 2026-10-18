@@ -11,7 +11,7 @@ phase: 1
 difficulty: medium
 blocks:
 blockedBy:
-desc: Charter Layer 3, product-space step. Every cylindrical measure on a real vector space E (the consistent family of its finite-dimensional marginals, Cylindrical.lean) is the family of finite-dimensional marginals of a unique probability measure on the full algebraic product E → ℝ carrying the product σ-algebra. The Finset-indexed family built from the marginals is projective, and the in-house Kolmogorov extension (Kolmogorov.lean, an Apache-2.0 port of openai/math, NOT Mathlib, which lacks the theorem at this pin) produces the extension. minlos_extension_axiom is untouched; nothing about linearity, continuity, nuclearity, WeakDual or charFn is claimed.
+desc: Charter Layer 3, product-space step. Every cylindrical measure on a real vector space E (the consistent family of its finite-dimensional marginals, Cylindrical.lean) is the family of finite-dimensional marginals of a unique probability measure on the full algebraic product E → ℝ carrying the product σ-algebra. The Finset-indexed family built from the marginals is projective, and the in-house Kolmogorov extension (Kolmogorov.lean, an Apache-2.0 port of openai/math, NOT Mathlib, which lacks the theorem at this pin) produces the extension. This module also proves the joint characteristic-function and almost-everywhere linearity identities consumed by Minlos.lean; nuclear concentration and the continuous-dual projection are proved in separate modules.
 relevance: The first of the three steps the Minlos axiom docstring names (product-space extension, nuclear concentration, measurable projection to the dual). It turns a cylindrical measure from a book of marginals into one genuine probability measure on a (very large) function space, which is what every later concentration argument acts on. Layer 3 is build-queue item #7 in docs/YANG-MILLS-CONSTRUCTION.md §3.
 ref: docs/YANG-MILLS-CONSTRUCTION.md §1 Layer 3; PhysProof/Analysis/Measure/Cylindrical.lean; PhysProof/Analysis/Measure/Kolmogorov.lean
 integrity: 100
@@ -41,12 +41,13 @@ Cantor-encoding route, pure-kernel), which Mathlib does not have at this pin.
 The output is stated both as a projective limit and in the native
 `Fin n → E` language (`ExtendsAlg`). A non-degenerate control (the standard
 Gaussian line on `E = ℝ`) shows the headline is not satisfied only by the
-Dirac model. NOT claimed: linearity or continuity of the random functional,
-nuclearity, anything about `WeakDual ℝ E` or `charFn`; `minlos_extension_axiom`
-is untouched.
+Dirac model. Later sections prove joint characteristic-function identities
+and almost-everywhere linearity for fixed finite or countable families.
+Nuclear concentration and continuous-dual projection are supplied separately
+by `MinlosConcentration` and `MinlosProjection`, then assembled in `Minlos`.
 -/
 /- PLAIN
-The recipe book of a cylindrical measure lists, for every finite set of tastings, the exact joint distribution those tastings would have. This file cooks ONE dish from the book: a single probability law on the space of ALL ways to assign a number to every test vector, whose tastings reproduce every page of the book, and the only such law on the tasting σ-algebra. The dish lives on a huge, structureless pantry (every function on E, linear or not); nothing here says the random assignment is linear, continuous, or lives on the dual space — those are the later, harder courses that the Minlos axiom still stands in for.
+The recipe book of a cylindrical measure lists, for every finite set of tastings, the exact joint distribution those tastings would have. This file cooks ONE dish from the book: a single probability law on the space of ALL ways to assign a number to every test vector, whose tastings reproduce every page of the book, and the only such law on the tasting σ-algebra. The dish lives on a huge, structureless pantry (every function on E, linear or not); this module proves fixed-family linearity identities, while the separate Minlos construction supplies a measurable projection to continuous linear functionals.
 confidence: 82
 breaks: "cooks one dish" hides that the pantry is the full product `E → ℝ`, a space so large that the set of linear functionals need not even be measurable in it; "the only such law" is uniqueness on the product σ-algebra only; and "reproduce every page" is the exact content of `ExtendsAlg`, which is an equality of push-forward measures, not of densities or characteristic functions.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -213,7 +214,7 @@ Kolmogorov extension theorem is not yet in Mathlib.
 ## Why this matters
 
 The docstring of `minlos_extension_axiom` (Cylindrical.lean) names three steps
-on its retirement route: Kolmogorov extension of the marginals to the
+in its construction: Kolmogorov extension of the marginals to the
 algebraic dual `E → ℝ`, nuclear concentration, and a measurable projection to
 `WeakDual ℝ E`. This file builds the first step and the algebraic/marginal bridge
 to the second and third steps, in-house and kernel-pure, for an arbitrary real
@@ -239,9 +240,10 @@ or reference `minlos_extension_axiom` (Cylindrical.lean). Concretely, what is
   proved here (`extendsAlg_map_coeFn_of_extends` maps from `WeakDual ℝ E` into
   `E → ℝ`, which is the easy push-forward direction, not the nuclear
   concentration lift).
-* (d) `minlos_extension_axiom` is untouched and not weakened. Stages B (nuclear
-  concentration), C (measurable projection to the dual) and D (identification
-  with `CylindricalMeasure.Extends`) remain.
+* (d) This module does not depend on `minlos_extension_axiom`. Stages B
+  (nuclear concentration), C (measurable projection to the dual) and D
+  (identification with `CylindricalMeasure.Extends`) live in the separate
+  `MinlosConcentration`, `MinlosProjection`, and `Minlos` modules.
 * (e) `ExtendsAlg` is deliberately not `Extends`; the two are different
   predicates on different spaces, linked via `extendsAlg_map_coeFn_of_extends`.
 * (f) Even for `E = ℝ` the product `ℝ → ℝ` is all functions, not the
@@ -439,7 +441,7 @@ theorem extendsAlg_unique (μ : CylindricalMeasure E) {ν₁ ν₂ : Measure (E 
 probability measure `ν` on `E → ℝ` (product σ-algebra) whose marginals are
 exactly those of `μ`. Not claimed: simultaneous linearity or continuity of
 `ν`-a.e. `ω`, concentration on `WeakDual ℝ E`, or nuclearity;
-`minlos_extension_axiom` is untouched. -/
+No Minlos theorem is used for this product-space construction. -/
 theorem exists_extendsAlg (μ : CylindricalMeasure E) :
     ∃ ν : Measure (E → ℝ), IsProbabilityMeasure ν ∧ ExtendsAlg ν μ := by
   obtain ⟨ν, hν⟩ := exists_productExtension μ
