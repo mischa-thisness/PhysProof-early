@@ -1,0 +1,18 @@
+{
+  "type": "insight",
+  "target": "CylindricalMeasure.sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg",
+  "message": "Closed the open note in Cylindrical.lean line 123 by proving Bochner-Minlos positive-definiteness of charFn from ExtendsAlg: sum_{i,j} z_i conj(z_j) charFn(f_i - f_j) = integral ||sum_i z_i exp(i omega(f_i))||^2 dnu >= 0.",
+  "timestamp": "2026-10-18T06:20:46.344241+00:00",
+  "git_hash": "119137229",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 4,
+  "analogy": "We prove that the characteristic functional of every cylindrical measure is positive-definite by rewriting the double sum over differences f_i - f_j as the expectation of a squared norm under the Kolmogorov product measure.",
+  "analogy_conf": 98,
+  "analogy_breaks": "Each difference f_i - f_j requires ae_eval_sub to split omega(f_i - f_j) = omega(f_i) - omega(f_j) outside a pair-dependent null set, which suffices for finite sums.",
+  "event_id": "b10717ff-9484-47cd-8935-55ac59ef05cf",
+  "session_id": "971",
+  "investigation_id": "s971-minlos-so3-bridge-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

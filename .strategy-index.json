@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T23:35:24.668175",
+  "generated": "2026-10-18T00:41:38.015581",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40766,6 +40766,81 @@
         "apply Complex.ext",
         "simp"
       ]
+    },
+    {
+      "description": "Proving `quatMul_pureImagQuat_quatConj` and `quatAdjointR3_quatMul` on `EuclideanSpace \u211d (Fin 4)` and `EuclideanSpace \u211d (Fin 3)` first allowed deducing `hopfR4_quatMul : hopfR4 (quatMul x y) = quatAdj",
+      "session": 971,
+      "heading": "What worked",
+      "sorry_refs": [
+        "quatMul_pureImagQuat_quatConj",
+        "quatAdjointR3_quatMul",
+        "EuclideanSpace \u211d (Fin 4)",
+        "EuclideanSpace \u211d (Fin 3)",
+        "hopfR4_quatMul : hopfR4 (quatMul x y) = quatAdjointR3 x (hopfR4 y)",
+        "rw [\u2190 quatAdjointR3_pauliI, quatAdjointR3_quatMul, quatAdjointR3_pauliI]",
+        "hopfS3_mul",
+        "hopfSU2_mul"
+      ]
+    },
+    {
+      "description": "Using `exists_extendsAlg \u03bc` to bridge `*_of_extendsAlg` theorems to unconditional theorems on `CylindricalMeasure E` (`charFn_neg`, `norm_charFn_le_one`, `re_sum_charFn_sub_nonneg`, `im_sum_charFn_sub",
+      "session": 971,
+      "heading": "What worked",
+      "sorry_refs": [
+        "exists_extendsAlg \u03bc",
+        "*_of_extendsAlg",
+        "CylindricalMeasure E",
+        "charFn_neg",
+        "norm_charFn_le_one",
+        "re_sum_charFn_sub_nonneg",
+        "im_sum_charFn_sub_eq_zero",
+        "\u03bc.charFn",
+        "CylindricalMeasure"
+      ]
+    },
+    {
+      "description": "Using `Rat.denseRange_cast.equalizer` twice in `not_continuous_ratProjectionCharFn`\u2014first comparing `fun t => ratProjectionCharFn (t + \u221a2)` against the constant `1` on `\u211a`, then comparing `fun t => Co",
+      "session": 971,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Rat.denseRange_cast.equalizer",
+        "not_continuous_ratProjectionCharFn",
+        "fun t => ratProjectionCharFn (t + \u221a2)",
+        "1",
+        "\u211a",
+        "fun t => Complex.exp (Complex.I * t)",
+        "1",
+        "\u211a",
+        "ratProjectionCharFn"
+      ]
+    },
+    {
+      "description": "In `norm_pureImagQuat`, `simp [EuclideanSpace.norm_eq]` produced a 4-term `Fin.sum_univ_four` sum on the LHS where the 0-th term `0 ^ 2` did not cancel automatically against the 3-term `Fin.sum_univ_t",
+      "session": 971,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_pureImagQuat",
+        "simp [EuclideanSpace.norm_eq]",
+        "Fin.sum_univ_four",
+        "0 ^ 2",
+        "Fin.sum_univ_three",
+        "zero_pow two_ne_zero",
+        "zero_add",
+        "simp"
+      ]
+    },
+    {
+      "description": "In `sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg`, rewriting `Complex.normSq_eq_norm_sq` inside `integral_congr_ae` needed the point-by-point complex identity `((\u2016z\u2016 ^ 2 : \u211d) : \u2102) = z * starRingEn",
+      "session": 971,
+      "heading": "What worked",
+      "sorry_refs": [
+        "sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg",
+        "Complex.normSq_eq_norm_sq",
+        "integral_congr_ae",
+        "((\u2016z\u2016 ^ 2 : \u211d) : \u2102) = z * starRingEnd \u2102 z",
+        "integral_finset_sum",
+        "integral_const_mul"
+      ]
     }
   ],
   "successful_strategies": [
@@ -45291,6 +45366,26 @@
       "type": "discovery",
       "context": "PhysProof.SpecialUnitaryGroup.SU2.exists_hopfSU2_left_u1Subgroup_ne",
       "description": "Proved the rational Pythagorean witness pythagoreanSU2 = !![3/5, 4/5; -4/5, 3/5] in SU(2) separating left from right U(1) action on the Hopf base S^2. || On the rational unit quaternion (3/5, 0, 4/5, 0) in S^3, right multiplication by pauliI = u1Subgroup(pi/2) preserves the Hopf image (-7/25, 0, -24"
+    },
+    {
+      "type": "strategy",
+      "context": "session_971",
+      "description": "session 971: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "description": "Session 971 strategy: create worktree .worktrees/s971-minlos-so3-bridge from origin/main (119137229), claim CylindricalExtension.lean and SU2Sphere.lean under s971-minlos-so3-bridge-2026-10-18, prove ~20 declarations in CylindricalExtension.lean and ~34 declarations in SU2Sphere.lean. || We set up a"
+    },
+    {
+      "type": "discovery",
+      "context": "SpecialUnitaryGroup.SU2.quatConj_quatMul",
+      "description": "Proved quaternion conjugation anti-multiplicativity quatConj_quatMul, bilinearity smul_quatMul/quatMul_smul, and norm-squared identity quatConj_quatMul_self_eq_norm_sq_smul_quatOne on EuclideanSpace R (Fin 4). || We prove that quaternion conjugation reverses multiplication order and that multiplying"
+    },
+    {
+      "type": "pattern",
+      "context": "SpecialUnitaryGroup.SU2.quatMul_pureImagQuat_quatConj",
+      "description": "Defined pureImagQuat : R^3 -> R^4 and quatAdjointR3 : R^4 -> R^3 -> R^3, and proved closure quatMul (quatMul x (pureImagQuat v)) (quatConj x) = pureImagQuat (quatAdjointR3 x v). || We embed 3D vectors as purely imaginary quaternions and prove that conjugating any purely imaginary quaternion by x pro"
     }
   ],
   "effectiveness": [
@@ -50902,10 +50997,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5560,
+    "journal_insights": 5565,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 68,
+    "activity_events": 72,
     "effectiveness_scored": 365
   },
   "by_module": {

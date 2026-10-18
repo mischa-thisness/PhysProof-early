@@ -1,0 +1,18 @@
+{
+  "type": "proved",
+  "target": "SpecialUnitaryGroup.SU2.hopfSU2_mul",
+  "message": "Proved full SU(2)-equivariance of the Hopf fibration hopfSU2 (A * B) = su2AdjointS2 A (hopfSU2 B), orbit representation hopfSU2_eq_su2AdjointS2_one, and north-pole stabilizer su2AdjointS2_u1Subgroup_hopfSU2_one.",
+  "timestamp": "2026-10-18T06:30:09.043999+00:00",
+  "git_hash": "119137229",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 4,
+  "analogy": "We prove that the Hopf fibration SU(2) -> S^2 is equivariant under left SU(2) multiplication via the adjoint SO(3) action and realizes S^2 as the homogeneous orbit of the north pole with stabilizer U(1).",
+  "analogy_conf": 99,
+  "analogy_breaks": "Right multiplication by u1Subgroup(theta) moves along the fiber while left multiplication by u1Subgroup(theta) fixes the north pole hopfSU2(1) and rotates the equatorial coordinates.",
+  "event_id": "eedf933b-d660-4a90-9948-305731dd9e48",
+  "session_id": "971",
+  "investigation_id": "s971-minlos-so3-bridge-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

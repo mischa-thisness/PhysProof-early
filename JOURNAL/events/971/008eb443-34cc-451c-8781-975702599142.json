@@ -1,0 +1,18 @@
+{
+  "type": "pivot",
+  "target": "CylindricalMeasure.measurable_cexp_eval",
+  "message": "Pivoted from continuous_apply (which requires OpensMeasurableSpace on E -> R) to measurable_pi_apply f composed with Complex.continuous_exp to prove measurable_cexp_eval on an uncountable product E -> R.",
+  "timestamp": "2026-10-18T06:21:16.356971+00:00",
+  "git_hash": "119137229",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 3,
+  "analogy": "We switch from topological continuity on E -> R to coordinate projection measurability measurable_pi_apply so that exp(i * omega(f)) is measurable on any uncountable product space.",
+  "analogy_conf": 98,
+  "analogy_breaks": "An uncountable product E -> R does not carry OpensMeasurableSpace, so continuous_apply cannot be converted to Measurable directly.",
+  "event_id": "008eb443-34cc-451c-8781-975702599142",
+  "session_id": "971",
+  "investigation_id": "s971-minlos-so3-bridge-2026-10-18",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

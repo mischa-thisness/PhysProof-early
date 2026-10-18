@@ -1,0 +1,118 @@
+<!-- LAYOUT
+  (28, 44, 380, 16, "Session 971: Bochner-Minlos & SU(2)->SO(3)")
+  (28, 66, 340, 11, "+76 Pure-Kernel Decls | 0 sorry | 9156 Jobs")
+  (28, 86, 350, 11, "CylindricalExtension (+25) & SU2Sphere (+51)")
+  (28, 144, 340, 14, "Layer 3: Bochner-Minlos Positivity (+25)")
+  (38, 180, 320, 11, "1. Hermitian Symmetry & Unit-Disk Bound")
+  (38, 200, 330, 11, "charFn(-f) = conj(charFn f), ||charFn f|| <= 1")
+  (38, 252, 320, 11, "2. Quadratic-Form Identity (Line 123)")
+  (38, 272, 340, 11, "sum c_j conj(c_k) charFn(f_j-f_k) = int ||.||^2")
+  (38, 324, 320, 11, "3. Falsifier: ratProjectionCharFn")
+  (38, 344, 340, 11, "not_continuous_ratProjectionCharFn on Q+sqrt(2)")
+  (28, 424, 340, 14, "Layer 6: SU(2) -> SO(3) Hopf Action (+51)")
+  (38, 460, 330, 11, "1. Quaternion Adjoint: x (0,v) conj(x)")
+  (38, 480, 340, 11, "Ad_{xy}(v) = Ad_x(Ad_y v), ||Ad_x v|| = ||x||^2||v||")
+  (38, 532, 320, 11, "2. Hopf Equivariance & Z2 Kernel")
+  (38, 552, 340, 11, "hopfSU2(AB) = Ad_A(hopfSU2 B), Ad_{-1} = id")
+  (38, 604, 320, 11, "3. Falsifier: Unnormalized ||x||^2 Scaling")
+  (38, 624, 340, 11, "Ad_{2*1}(e_1) = 4 e_1 != e_1 (norm != 1)")
+  (28, 704, 340, 11, "HB 758 Verified | Emission: 100/100 (EXCELLENT)")
+  (28, 726, 360, 11, "Gemini 4 Argon | 202 Decls Total Across Both")
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 760" width="460" height="760">
+  <defs>
+    <linearGradient id="mbg971" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#0d1326"/>
+    </linearGradient>
+    <linearGradient id="mBlue971" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#162244"/>
+      <stop offset="100%" stop-color="#101932"/>
+    </linearGradient>
+    <linearGradient id="mGreen971" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#122b2a"/>
+      <stop offset="100%" stop-color="#0d1f20"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="460" height="760" fill="url(#mbg971)"/>
+
+  <!-- Header -->
+  <rect x="16" y="16" width="428" height="86" rx="10" fill="#151e38" stroke="#304578" stroke-width="1.5"/>
+  <text x="28" y="44" fill="#f0f6fc" font-family="system-ui, sans-serif" font-size="16" font-weight="700">
+    Session 971: Bochner-Minlos &amp; SU(2)-&gt;SO(3)
+  </text>
+  <text x="28" y="66" fill="#8b949e" font-family="monospace" font-size="11">
+    +76 Pure-Kernel Decls | 0 sorry | 9156 Jobs
+  </text>
+  <text x="28" y="86" fill="#3fb950" font-family="monospace" font-size="11" font-weight="700">
+    CylindricalExtension (+25) &amp; SU2Sphere (+51)
+  </text>
+
+  <!-- Layer 3 Card -->
+  <rect x="16" y="118" width="428" height="264" rx="10" fill="url(#mBlue971)" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="28" y="144" fill="#58a6ff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">
+    Layer 3: Bochner-Minlos Positivity (+25)
+  </text>
+  <rect x="28" y="158" width="404" height="62" rx="6" fill="#0d152b" stroke="#388bfd"/>
+  <text x="38" y="180" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700">
+    1. Hermitian Symmetry &amp; Unit-Disk Bound
+  </text>
+  <text x="38" y="200" fill="#a5d6ff" font-family="monospace" font-size="11">
+    charFn(-f) = conj(charFn f), ||charFn f|| &lt;= 1
+  </text>
+
+  <rect x="28" y="230" width="404" height="62" rx="6" fill="#0d152b" stroke="#388bfd"/>
+  <text x="38" y="252" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700">
+    2. Quadratic-Form Identity (Line 123)
+  </text>
+  <text x="38" y="272" fill="#a5d6ff" font-family="monospace" font-size="11">
+    sum c_j conj(c_k) charFn(f_j-f_k) = int ||.||^2
+  </text>
+
+  <rect x="28" y="302" width="404" height="64" rx="6" fill="#231915" stroke="#d29922"/>
+  <text x="38" y="324" fill="#f0c674" font-family="monospace" font-size="11" font-weight="700">
+    3. Falsifier: ratProjectionCharFn
+  </text>
+  <text x="38" y="344" fill="#d29922" font-family="monospace" font-size="11">
+    not_continuous_ratProjectionCharFn on Q+sqrt(2)
+  </text>
+
+  <!-- Layer 6 Card -->
+  <rect x="16" y="398" width="428" height="264" rx="10" fill="url(#mGreen971)" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="28" y="424" fill="#3fb950" font-family="system-ui, sans-serif" font-size="14" font-weight="700">
+    Layer 6: SU(2) -&gt; SO(3) Hopf Action (+51)
+  </text>
+  <rect x="28" y="438" width="404" height="62" rx="6" fill="#0b1819" stroke="#2ea043"/>
+  <text x="38" y="460" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700">
+    1. Quaternion Adjoint: x (0,v) conj(x)
+  </text>
+  <text x="38" y="480" fill="#7ee787" font-family="monospace" font-size="11">
+    Ad_{xy}(v) = Ad_x(Ad_y v), ||Ad_x v|| = ||x||^2||v||
+  </text>
+
+  <rect x="28" y="510" width="404" height="62" rx="6" fill="#0b1819" stroke="#2ea043"/>
+  <text x="38" y="532" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700">
+    2. Hopf Equivariance &amp; Z2 Kernel
+  </text>
+  <text x="38" y="552" fill="#7ee787" font-family="monospace" font-size="11">
+    hopfSU2(AB) = Ad_A(hopfSU2 B), Ad_{-1} = id
+  </text>
+
+  <rect x="28" y="582" width="404" height="64" rx="6" fill="#231915" stroke="#d29922"/>
+  <text x="38" y="604" fill="#f0c674" font-family="monospace" font-size="11" font-weight="700">
+    3. Falsifier: Unnormalized ||x||^2 Scaling
+  </text>
+  <text x="38" y="624" fill="#d29922" font-family="monospace" font-size="11">
+    Ad_{2*1}(e_1) = 4 e_1 != e_1 (norm != 1)
+  </text>
+
+  <!-- Footer -->
+  <rect x="16" y="678" width="428" height="66" rx="10" fill="#2c2214" stroke="#d29922" stroke-width="1.5"/>
+  <text x="28" y="704" fill="#f0c674" font-family="monospace" font-size="11" font-weight="700">
+    HB 758 Verified | Emission: 100/100 (EXCELLENT)
+  </text>
+  <text x="28" y="726" fill="#e6edf3" font-family="monospace" font-size="11">
+    Gemini 4 Argon | 202 Decls Total Across Both
+  </text>
+</svg>
