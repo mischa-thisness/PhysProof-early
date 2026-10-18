@@ -1,0 +1,62 @@
+{
+  "investigation": "axiom-two-chart-topology-2026-10-18",
+  "worker": "Codex two-chart topology worker",
+  "session_id": null,
+  "base": "738ac9695d006856147b3abe485aed8c36e7ecd3",
+  "source": "PhysProof/Topology/TwoChartSimplyConnected.lean",
+  "source_sha256": "a9182a6c2ad51fe2865cbae5caa1eb0fccfc9e35806895d25037dcf2de063191",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "command": "LAKE_NO_EMIT=1 env -u PHYSPROOF_SESSION_ID bash scripts/lake-build.sh PhysProof.Topology.TwoChartSimplyConnected",
+  "final_build": "build06.log",
+  "build_jobs": 3370,
+  "guards": 8,
+  "axiom_dependencies": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "direct_axioms_added": 0,
+  "sorries_added": 0,
+  "existing_statements_changed": 0,
+  "retirements_claimed": 0,
+  "validation_scope": "targeted incremental local compiler elaboration and transitive guards; no clean replay/full-repository build/hosted CI/publication claim",
+  "logs": [
+    {
+      "path": "META/axiom-two-chart-topology-2026-10-18/build01.log",
+      "sha256": "7a140d9f7b77d95842f43401a0eccec093fa943dc3adf609886185cfdc0c494e",
+      "result": "fail"
+    },
+    {
+      "path": "META/axiom-two-chart-topology-2026-10-18/build02.log",
+      "sha256": "38499b124cc5473eb6a590dfb2ca2a49590da481ef606bc87900124b1f79ba3f",
+      "result": "fail"
+    },
+    {
+      "path": "META/axiom-two-chart-topology-2026-10-18/build03.log",
+      "sha256": "447c7d3442dd4fadd3e70875387e3298ed8e98c264891f2ffaa35d1d39762ab3",
+      "result": "fail"
+    },
+    {
+      "path": "META/axiom-two-chart-topology-2026-10-18/build04.log",
+      "sha256": "0a9e46df19d4a1cf707f90d061e0aae30237ff4c8ddaa83a01cfd292bd191020",
+      "result": "pass"
+    },
+    {
+      "path": "META/axiom-two-chart-topology-2026-10-18/build05.log",
+      "sha256": "edeae83bd8789502bede62996e66e7c99277d1db7b30516da268aa4f29aa396f",
+      "result": "pass"
+    },
+    {
+      "path": "META/axiom-two-chart-topology-2026-10-18/build06.log",
+      "sha256": "ed849844d7a619885d27710b921678706e5948e5b4d391dbf9440899d78c1bcb",
+      "result": "pass"
+    }
+  ],
+  "scoped_honesty_findings_in_new_file": [],
+  "cache_isolation": {
+    "private_lake": true,
+    "worker_sphere_olean_inode": 164669040,
+    "canonical_sphere_olean_inode": 130991694
+  },
+  "created_at": "2026-10-18T23:42:40.200878+00:00"
+}

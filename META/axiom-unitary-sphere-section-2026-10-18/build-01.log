@@ -1,0 +1,117 @@
+✖ [3286/3286] Building PhysProof.Algebra.LieGroup.UnitarySphereSection (4.0s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/PhysProof/Algebra/LieGroup/UnitarySphereSection.lean -o /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/UnitarySphereSection.olean -i /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/UnitarySphereSection.ilean -c /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/UnitarySphereSection.c --setup /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/UnitarySphereSection.setup.json --json
+warning: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:41:14: `EuclideanSpace.single_apply` has been deprecated: Use `PiLp.single_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [inst : DecidableEq ι] [inst_1 : Zero 𝕜] (i : ι) (a : 𝕜) (j : ι),
+    (PiLp.single p i a).ofLp j = if j = i then a else 0
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜) (j : ι),
+    (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.single_apply` to `PiLp.single_apply x`).
+warning: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:41:14: This simp argument is unused:
+  EuclideanSpace.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [pole, E̵u̵c̵l̵i̵d̵e̵a̵n̵S̵p̵a̵c̵e̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:41:43: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  simp [pole, EuclideanSpace.single_apply,̵ ̵e̵q̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:44:2: Unknown identifier `Metric.mem_sphere_zero_iff_norm.mp`
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:53:4: Type mismatch: After simplification, term
+  h
+ has type
+  ∑ x, ↑U x j * (starRingEnd ℂ) (↑U x j) = 1
+but is expected to have type
+  ‖WithLp.toLp 2 fun i ↦ ↑U i j‖ = 1 ∨ ↑‖WithLp.toLp 2 fun i ↦ ↑U i j‖ = -1
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:56:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  RCLike.re ⟪?x, ?x⟫_?m.79
+in the target expression
+  (⟪WithLp.toLp 2 fun i ↦ ↑U i j, WithLp.toLp 2 fun i ↦ ↑U i j⟫_ℂ).re = re 1
+
+n : ℕ
+U : SU n
+j : Fin n
+hu : star ↑U * ↑U = 1
+h : (star ↑U * ↑U) j j = 1 j j
+hi : ⟪WithLp.toLp 2 fun i ↦ ↑U i j, WithLp.toLp 2 fun i ↦ ↑U i j⟫_ℂ = 1
+hr : (⟪WithLp.toLp 2 fun i ↦ ↑U i j, WithLp.toLp 2 fun i ↦ ↑U i j⟫_ℂ).re = re 1
+⊢ ‖WithLp.toLp 2 fun i ↦ ↑U i j‖ = 1
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:63:10: Unknown identifier `Metric.mem_sphere_zero_iff_norm.mpr`
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:71:44: `fun_prop` was unable to prove `Continuous fun x i ↦ ↑x i 0`
+
+Issues:
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:77:49: failed to synthesize instance of type class
+  Neg (Sphere (n + 1))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:88:2: linarith failed to find a contradiction
+case a.h2.h
+n : ℕ
+v : Sphere (n + 1)
+h : (↑v).ofLp 0 = 1
+hd : ‖↑v - EuclideanSpace.single 0 1‖ ^ 2 = 1 ^ 2 - 2 * RCLike.re 1 + ‖EuclideanSpace.single 0 1‖ ^ 2
+a✝ : 0 < ‖↑v - ↑(pole n)‖
+⊢ False
+failed
+warning: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:87:16: This simp argument is unused:
+  Complex.one_re
+
+Hint: Omit it from the simp argument list.
+  simp only [sphere_norm, pole, EuclideanSpace.inner_single_right, one_mul, h, m̵a̵p̵_̵o̵n̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵o̵n̵e̵_̵r̵e̵]̵m̲a̲p̲_̲o̲n̲e̲]̲ at hd
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:112:17: This simp argument is unused:
+  Matrix.star_eq_conjTranspose
+
+Hint: Omit it from the simp argument list.
+  simp [rankOne, M̵a̵t̵r̵i̵x̵.̵s̵t̵a̵r̵_̵e̵q̵_̵c̵o̵n̵j̵T̵r̵a̵n̵s̵p̵o̵s̵e̵,̵ ̵Matrix.conjTranspose_apply, Matrix.vecMulVec_apply, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:112:47: This simp argument is unused:
+  Matrix.conjTranspose_apply
+
+Hint: Omit it from the simp argument list.
+  simp [rankOne, Matrix.star_eq_conjTranspose, Matrix.c̵o̵n̵j̵T̵r̵a̵n̵s̵p̵o̵s̵e̵_̵a̵p̵p̵l̵y̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵vecMulVec_apply, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:126:4: Type mismatch: After simplification, term
+  dotProduct_comm (star (displacement v)) (displacement v)
+ has type
+  star (displacement v) ⬝ᵥ displacement v = displacement v ⬝ᵥ star (displacement v)
+but is expected to have type
+  star (displacement v) ⬝ᵥ displacement v = ↑‖↑(pole n) - ↑v‖ ^ 2
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:128:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (starRingEnd ℂ) ((EuclideanSpace.single 0 1 - ↑v).ofLp 0) - ⟪EuclideanSpace.single 0 1 - ↑v, ↑v⟫_ℂ
+in the target expression
+  ⟪↑(pole n) - ↑v, ↑(pole n) - ↑v⟫_ℂ = denominator v + star (denominator v)
+
+n : ℕ
+v : Sphere (n + 1)
+hv : ⟪↑v, ↑v⟫_ℂ = 1
+hp : ⟪↑(pole n), ↑(pole n)⟫_ℂ = 1
+h :
+  (starRingEnd ℂ) ((EuclideanSpace.single 0 1 - ↑v).ofLp 0) - ⟪EuclideanSpace.single 0 1 - ↑v, ↑v⟫_ℂ =
+    (starRingEnd ℂ) ((EuclideanSpace.single 0 1).ofLp 0) - (↑v).ofLp 0 - ((starRingEnd ℂ) ((↑v).ofLp 0) - 1)
+hh : star (displacement v) ⬝ᵥ displacement v = ⟪↑(pole n) - ↑v, ↑(pole n) - ↑v⟫_ℂ
+⊢ ⟪↑(pole n) - ↑v, ↑(pole n) - ↑v⟫_ℂ = denominator v + star (denominator v)
+warning: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:122:30: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  simp only [inner_sub_right, hp̵,̵ ̵h̵v, pole, EuclideanSpace.inner_single_left,
+      EuclideanSpace.inner_single_right, map_one, one_mul] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Algebra.LieGroup.UnitarySphereSection
+error: build failed
