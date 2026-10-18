@@ -147,7 +147,8 @@ theorem toR4_injective : Function.Injective toR4 := by
   have h1 := h' 1
   have h2 := h' 2
   have h3 := h' 3
-  simp [toR4] at h0 h1 h2 h3
+  simp only [Fin.isValue, toR4, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    at h0 h1 h2 h3
   have e00 : A.val 0 0 = B.val 0 0 := Complex.ext h0 h1
   have e01 : A.val 0 1 = B.val 0 1 := Complex.ext h2 h3
   obtain ⟨a11, a10⟩ := entries_of_mem A
@@ -169,12 +170,18 @@ theorem toR4_surjective_sphere (x : EuclideanSpace ℝ (Fin 4)) (hx : ‖x‖ = 
   have hU : M * Mᴴ = 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [M, a, b, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply,
-        Complex.ext_iff] <;>
-      constructor <;> first | ring | linear_combination hsum
+      simp only [Fin.isValue, Fin.zero_eta, Fin.mk_one, mul_apply, of_apply, cons_val',
+        cons_val_fin_one, cons_val_zero, cons_val_one, conjTranspose_apply, RCLike.star_def,
+        Fin.sum_univ_two, map_neg, RingHomCompTriple.comp_apply, RingHom.id_apply, mul_neg,
+        neg_mul, neg_neg, ne_eq, zero_ne_one, one_ne_zero, not_false_eq_true, one_apply_ne,
+        one_apply_eq, Complex.ext_iff, add_re, neg_re, mul_re, conj_re, conj_im, neg_sub,
+        sub_neg_eq_add, zero_re, one_re, add_im, neg_im, mul_im, neg_add_rev, zero_im, one_im,
+        M, a, b] <;>
+      constructor <;> first | ring1 | linear_combination hsum
   have hdet : M.det = 1 := by
-    simp [M, a, b, Matrix.det_fin_two_of, Complex.ext_iff]
-    constructor <;> first | ring | linear_combination hsum
+    simp only [Fin.isValue, det_fin_two_of, mul_neg, sub_neg_eq_add, Complex.ext_iff, add_re,
+      mul_re, conj_re, conj_im, one_re, add_im, mul_im, one_im, M, a, b]
+    constructor <;> first | ring1 | linear_combination hsum
   refine ⟨⟨M, hU, hdet⟩, ?_⟩
   ext i
   fin_cases i <;> simp [toR4, M, a, b]
@@ -223,7 +230,7 @@ The identity of `SU(2)` is sent to the north pole `(1, 0, 0, 0)`: the homeomorph
 advertised coordinate map, not a degenerate one. -/
 example : (homeomorphSphere (1 : SpecialUnitaryGroup 2)).val = WithLp.toLp 2 ![1, 0, 0, 0] := by
   have h1 : (1 : SpecialUnitaryGroup 2).val = 1 := rfl
-  show (toSphere 1).val = _
+  change (toSphere 1).val = _
   ext i
   fin_cases i <;> simp [toSphere, toR4, h1]
 
@@ -231,7 +238,7 @@ example : (homeomorphSphere (1 : SpecialUnitaryGroup 2)).val = WithLp.toLp 2 ![1
 def negOne : SpecialUnitaryGroup 2 :=
   ⟨-1, by
     constructor
-    · simp [Matrix.conjTranspose_neg, Matrix.conjTranspose_one]
+    · rw [Matrix.conjTranspose_neg, Matrix.conjTranspose_one, neg_mul_neg, one_mul]
     · rw [Matrix.det_neg, Matrix.det_one, Fintype.card_fin]
       norm_num⟩
 
@@ -241,7 +248,7 @@ theorem negOne_ne_one : negOne ≠ (1 : SpecialUnitaryGroup 2) := by
   have h' : (negOne.val 0 0) = ((1 : SpecialUnitaryGroup 2).val 0 0) := by rw [h]
   have h2 : (negOne.val 0 0) = -1 := by simp [negOne]
   have h3 : ((1 : SpecialUnitaryGroup 2).val 0 0) = 1 := by
-    show ((1 : Matrix (Fin 2) (Fin 2) ℂ) 0 0) = 1
+    change ((1 : Matrix (Fin 2) (Fin 2) ℂ) 0 0) = 1
     simp
   rw [h2, h3] at h'
   norm_num at h'
@@ -256,7 +263,9 @@ example : ¬ DiscreteTopology (SpecialUnitaryGroup 2) := by
     isClopen_discrete _
   rcases isClopen_iff.mp hclopen with h | h
   · exact Set.singleton_ne_empty _ h
-  · exact negOne_ne_one (h ▸ Set.mem_univ negOne)
+  · have hm : negOne ∈ ({(1 : SpecialUnitaryGroup 2)} : Set (SpecialUnitaryGroup 2)) := by
+      rw [h]; exact Set.mem_univ _
+    exact negOne_ne_one (Set.mem_singleton_iff.mp hm)
 
 #check @simplyConnected
 #check @homeomorphSphere
@@ -281,14 +290,20 @@ assert_no_sorry negOne_ne_one
 
 assert_pure_kernel entries_of_mem
 assert_pure_kernel toR4
+assert_pure_kernel sq_sum_row_zero
 assert_pure_kernel norm_toR4
 assert_pure_kernel continuous_toR4
 assert_pure_kernel toR4_injective
 assert_pure_kernel toR4_surjective_sphere
 assert_pure_kernel toSphere
+assert_pure_kernel continuous_toSphere
+assert_pure_kernel toSphere_injective
+assert_pure_kernel toSphere_surjective
 assert_pure_kernel equivSphere
 assert_pure_kernel homeomorphSphere
 assert_pure_kernel simplyConnected
+assert_pure_kernel negOne
+assert_pure_kernel negOne_ne_one
 
 end
 end SpecialUnitaryGroup.SU2
