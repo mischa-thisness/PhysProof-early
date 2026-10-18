@@ -28,6 +28,10 @@ bijection from the compact space `SU(2)` onto the Hausdorff unit sphere
 * `toSphere`, `equivSphere`, `homeomorphSphere`, `mulEquivSphere` — the map landing in
   `S3`, as a bijection, as a homeomorphism `SpecialUnitaryGroup 2 ≃ₜ S3`, and as a
   group isomorphism `SpecialUnitaryGroup 2 ≃* S3`.
+* `S2`, `hopfR4`, `hopfS3`, `hopfSU2`, `u1Subgroup`, `pythagoreanSU2` — the unit
+  two-sphere `S² ⊆ ℝ³`, the quadratic Hopf projection via the quaternion adjoint action
+  `x ↦ x i x̄`, the diagonal `U(1)` fiber subgroup `θ ↦ diag(e^{iθ}, e^{-iθ})`, and the
+  rational Pythagorean matrix `!![3/5, 4/5; -4/5, 3/5] ∈ SU(2)`.
 
 ## Main results
 
@@ -46,6 +50,12 @@ bijection from the compact space `SU(2)` onto the Hausdorff unit sphere
   homeomorphic as a space to `SpecialUnitaryGroup 2`.
 * `pauliI_mul_pauliJ_ne_pauliJ_mul_pauliI` — explicit Pauli-quaternion witness of
   non-commutativity in `SU(2)` and `S3`.
+* `quatMul_toR4_pauliI_quatConj`, `sq_sum_hopfR4`, `norm_hopfR4`, `continuous_hopfSU2`,
+  `hopfSU2_mul_u1Subgroup` — the Hopf fibration `SU(2) → S³ → S²` is continuous, satisfies
+  `‖hopfR4 x‖ = ‖x‖²`, and is invariant under right multiplication by `u1Subgroup θ`.
+* `hopfR4_toR4_pauliI_quatMul`, `hopfSU2_pauliI_mul_pythagoreanSU2_ne_mul_pauliI`,
+  `exists_hopfSU2_left_u1Subgroup_ne` — left multiplication by `u1Subgroup θ` rotates the
+  base sphere `S²` rather than preserving Hopf fibers, witnessed on `pythagoreanSU2`.
 * `homeomorphSphere : SpecialUnitaryGroup 2 ≃ₜ S3`.
 * `simplyConnected : SimplyConnectedSpace (SpecialUnitaryGroup 2)`, pure-kernel.
 
@@ -56,9 +66,10 @@ axiom `su_n_simply_connected_axiom`, and its docstring names the explicit `SU(2)
 homeomorphism as the missing first step of the textbook argument. This module
 constructs that step in-house, upgrades it to a topological-group isomorphism with the
 unit quaternions `S³ ⊆ ℝ⁴`, proves `IsTopologicalGroup (SpecialUnitaryGroup n)` for all
-`n`, and derives the `n = 2` case of the admitted statement from the sphere theorem of
-`PhysProof.Topology.SphereCover`, so the base case of the induction no longer needs the
-axiom.
+`n`, constructs the continuous Hopf fibration `SU(2) → S³ → S²` with right `U(1)` fiber
+invariance, and derives the `n = 2` case of the admitted statement from the sphere
+theorem of `PhysProof.Topology.SphereCover`, so the base case of the induction no longer
+needs the axiom.
 
 ## Where it breaks
 
@@ -72,8 +83,9 @@ What is NOT claimed:
 * The fibration `SU(n-1) → SU(n) → S^(2n-1)` and the homotopy-lifting argument for
   `n ≥ 3` are not constructed.
 * While `homeomorphSphere` and `mulEquivSphere` establish that `SU(2)` and `S³` are
-  isomorphic as topological groups, no smooth-manifold chart atlas or `LieGroup`
-  typeclass isomorphism is constructed here.
+  isomorphic as topological groups and `hopfSU2` is invariant under right multiplication
+  by `u1Subgroup`, no smooth-manifold chart atlas, `LieGroup` typeclass isomorphism, or
+  local-trivialization bundle structure on `hopfSU2` is constructed here.
 * No Lean declaration outside `MatrixLieGroup.lean` consumes `simply_connected`. Splitting
   that theorem into a proved `n = 2` branch and an admitted `n ≥ 3` branch is a separate
   edit of `MatrixLieGroup.lean`, the axiom ledgers (`Axioms/MathLibDebt.lean`,
@@ -81,7 +93,8 @@ What is NOT claimed:
   not done here.
 
 Provenance: PhysProof original (2026-10-16; topological-group and quaternion-algebra
-bridge added 2026-10-18, s969). Inputs: the in-house `SpecialUnitaryGroup`
+bridge added 2026-10-18, s969; Hopf fibration and `U(1)` fiber invariance added
+2026-10-18, s970). Inputs: the in-house `SpecialUnitaryGroup`
 type with its `TopologicalSpace`/`CompactSpace` instances, the in-house
 `SphereCover.sphere_three_simplyConnected`, and Mathlib's
 `Continuous.homeoOfEquivCompactToT2`, `Homeomorph.toHomotopyEquiv` and
@@ -497,6 +510,16 @@ def pauliJ : SpecialUnitaryGroup 2 :=
         simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]
     · simp [Matrix.det_fin_two_of]⟩
 
+/-- `toR4` sends `pauliI` to `(0, 1, 0, 0)`. -/
+theorem toR4_pauliI : toR4 pauliI = WithLp.toLp 2 ![0, 1, 0, 0] := by
+  ext i
+  fin_cases i <;> simp [toR4, pauliI]
+
+/-- `toR4` sends `pauliJ` to `(0, 0, 1, 0)`. -/
+theorem toR4_pauliJ : toR4 pauliJ = WithLp.toLp 2 ![0, 0, 1, 0] := by
+  ext i
+  fin_cases i <;> simp [toR4, pauliJ]
+
 /-- **Non-commutativity control**: `pauliI` and `pauliJ` do not commute in `SU(2)`
 (`i j = k ≠ -k = j i`), witnessing that `SpecialUnitaryGroup 2` and `S3` are non-abelian
 topological groups. -/
@@ -507,6 +530,332 @@ theorem pauliI_mul_pauliJ_ne_pauliJ_mul_pauliI :
   rw [toR4_mul, toR4_mul] at h01
   simp [quatMul, toR4, pauliI, pauliJ] at h01
   norm_num at h01
+
+/-! ### The Hopf fibration `SU(2) → S³ → S²` and right `U(1)` fiber invariance
+
+The quaternion adjoint action `x ↦ x i x̄` on the imaginary unit `i = (0, 1, 0, 0)` takes
+values in the purely imaginary subspace `{0} × ℝ³ ⊆ ℝ⁴`. Projecting onto the three
+imaginary coordinates defines the classical Hopf map `hopfR4 : ℝ⁴ → ℝ³`, which satisfies
+Euler's norm-squaring identity `‖hopfR4 x‖ = ‖x‖²` and therefore restricts to continuous
+maps `hopfS3 : S3 → S2` and `hopfSU2 : SpecialUnitaryGroup 2 → S2`.
+
+Right multiplication by the diagonal `U(1)` subgroup `u1Subgroup θ = diag(e^{iθ}, e^{-iθ})`
+stabilizes `pauliI` under conjugation (`u i ū = i`), so the Hopf projection is invariant
+under the right `U(1)` fiber action (`hopfSU2 (A * u1Subgroup θ) = hopfSU2 A`). By
+contrast, because `SU(2)` is non-abelian, left multiplication by `u1Subgroup θ` rotates
+the base sphere `S²` around the `i`-axis rather than acting along the fiber; the
+rational Pythagorean element `pythagoreanSU2` (`(3/5, 0, 4/5, 0) ∈ S³`, mapping to
+`(-7/25, 0, -24/25) ∈ S²`) witnesses `hopfSU2 (pauliI * pythagoreanSU2) ≠
+hopfSU2 (pythagoreanSU2 * pauliI)`. -/
+
+/-- The unit two-sphere in `ℝ³`, spelled through `SphereCover.Sphere` so that it matches
+`Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1`. -/
+abbrev S2 : Type := SphereCover.Sphere (EuclideanSpace ℝ (Fin 3))
+
+/-- The quadratic Hopf map `ℝ⁴ → ℝ³`, given by the imaginary coordinates `(i, j, k)` of
+the quaternion adjoint action `x i x̄`:
+`x ↦ (x₀² + x₁² - x₂² - x₃², 2(x₀ x₃ + x₁ x₂), 2(x₁ x₃ - x₀ x₂))`. -/
+def hopfR4 (x : EuclideanSpace ℝ (Fin 4)) : EuclideanSpace ℝ (Fin 3) :=
+  WithLp.toLp 2
+    ![x 0 ^ 2 + x 1 ^ 2 - x 2 ^ 2 - x 3 ^ 2,
+      2 * (x 0 * x 3 + x 1 * x 2),
+      2 * (x 1 * x 3 - x 0 * x 2)]
+
+/-- **Quaternion adjoint realization of the Hopf map**: conjugating the imaginary unit
+`toR4 pauliI = (0, 1, 0, 0)` by `x ∈ ℝ⁴` via Hamilton multiplication yields the purely
+imaginary quaternion `(0, hopfR4 x 0, hopfR4 x 1, hopfR4 x 2)`. -/
+theorem quatMul_toR4_pauliI_quatConj (x : EuclideanSpace ℝ (Fin 4)) :
+    quatMul (quatMul x (toR4 pauliI)) (quatConj x) =
+      WithLp.toLp 2 ![0, hopfR4 x 0, hopfR4 x 1, hopfR4 x 2] := by
+  ext i
+  fin_cases i <;> simp [quatMul, quatConj, toR4, pauliI, hopfR4] <;> ring
+
+/-- **Hopf polynomial identity**: the sum of squares of the three components of `hopfR4 x`
+equals the square of the sum of squares of the four components of `x`. -/
+theorem sq_sum_hopfR4 (x : EuclideanSpace ℝ (Fin 4)) :
+    hopfR4 x 0 ^ 2 + hopfR4 x 1 ^ 2 + hopfR4 x 2 ^ 2 =
+      (x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2) ^ 2 := by
+  simp [hopfR4]
+  ring
+
+/-- The Euclidean norm of `hopfR4 x` in `ℝ³` equals `‖x‖ ^ 2`. -/
+theorem norm_hopfR4 (x : EuclideanSpace ℝ (Fin 4)) : ‖hopfR4 x‖ = ‖x‖ ^ 2 := by
+  have hnonneg : 0 ≤ x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 := by positivity
+  rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq, Fin.sum_univ_three, Fin.sum_univ_four]
+  simp only [Real.norm_eq_abs, sq_abs]
+  rw [sq_sum_hopfR4, Real.sqrt_sq hnonneg, Real.sq_sqrt hnonneg]
+
+/-- `hopfR4` maps the unit 3-sphere in `ℝ⁴` into the unit 2-sphere in `ℝ³`. -/
+theorem norm_hopfR4_of_norm_eq_one (x : EuclideanSpace ℝ (Fin 4)) (hx : ‖x‖ = 1) :
+    ‖hopfR4 x‖ = 1 := by
+  rw [norm_hopfR4, hx, one_pow]
+
+/-- For every `A ∈ SU(2)`, `hopfR4 (toR4 A)` has unit norm in `ℝ³`. -/
+theorem norm_hopfR4_toR4 (A : SpecialUnitaryGroup 2) : ‖hopfR4 (toR4 A)‖ = 1 :=
+  norm_hopfR4_of_norm_eq_one (toR4 A) (norm_toR4 A)
+
+/-- `hopfR4` is continuous on `ℝ⁴`. -/
+theorem continuous_hopfR4 : Continuous hopfR4 := by
+  have hx : ∀ i : Fin 4, Continuous (fun x : EuclideanSpace ℝ (Fin 4) => x i) :=
+    fun i => PiLp.continuous_apply 2 (fun _ : Fin 4 => ℝ) i
+  unfold hopfR4
+  refine (PiLp.continuous_toLp (p := 2) (β := fun _ : Fin 3 => ℝ)).comp
+    (continuous_pi fun i => ?_)
+  fin_cases i
+  · exact ((((hx 0).pow 2).add ((hx 1).pow 2)).sub ((hx 2).pow 2)).sub ((hx 3).pow 2)
+  · exact continuous_const.mul (((hx 0).mul (hx 3)).add ((hx 1).mul (hx 2)))
+  · exact continuous_const.mul (((hx 1).mul (hx 3)).sub ((hx 0).mul (hx 2)))
+
+/-- The Hopf fibration map `S³ → S²` obtained by restricting `hopfR4` to the unit sphere. -/
+def hopfS3 (x : S3) : S2 :=
+  ⟨hopfR4 x.val,
+    mem_sphere_zero_iff_norm.mpr
+      (norm_hopfR4_of_norm_eq_one x.val (mem_sphere_zero_iff_norm.mp x.2))⟩
+
+/-- `hopfS3 : S3 → S2` is continuous. -/
+theorem continuous_hopfS3 : Continuous hopfS3 :=
+  (continuous_hopfR4.comp continuous_subtype_val).subtype_mk _
+
+/-- The composite Hopf projection `SU(2) → S²` factoring through `toSphere : SU(2) → S³`. -/
+def hopfSU2 (A : SpecialUnitaryGroup 2) : S2 :=
+  hopfS3 (toSphere A)
+
+/-- `hopfSU2 : SpecialUnitaryGroup 2 → S2` is continuous. -/
+theorem continuous_hopfSU2 : Continuous hopfSU2 :=
+  continuous_hopfS3.comp continuous_toSphere
+
+/-- The underlying vector in `ℝ³` of `hopfSU2 A` is `hopfR4 (toR4 A)`. -/
+theorem hopfSU2_val (A : SpecialUnitaryGroup 2) : (hopfSU2 A).val = hopfR4 (toR4 A) :=
+  rfl
+
+set_option linter.flexible false in
+/-- The diagonal `U(1)` subgroup `θ ↦ diag(e^{iθ}, e^{-iθ})` inside `SpecialUnitaryGroup 2`. -/
+def u1Subgroup (θ : ℝ) : SpecialUnitaryGroup 2 :=
+  ⟨!![(⟨Real.cos θ, Real.sin θ⟩ : ℂ), 0; 0, ⟨Real.cos θ, -Real.sin θ⟩], by
+    have hcs := Real.cos_sq_add_sin_sq θ
+    constructor
+    · ext r c
+      fin_cases r <;> fin_cases c <;>
+        (apply Complex.ext <;>
+          simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] <;>
+          first | ring1 | linear_combination hcs)
+    · apply Complex.ext <;>
+        simp [Matrix.det_fin_two_of] <;>
+        first | ring1 | linear_combination hcs⟩
+
+/-- `toR4` maps the diagonal element `u1Subgroup θ` to `(cos θ, sin θ, 0, 0) ∈ ℝ⁴`. -/
+theorem toR4_u1Subgroup (θ : ℝ) :
+    toR4 (u1Subgroup θ) = WithLp.toLp 2 ![Real.cos θ, Real.sin θ, 0, 0] := by
+  ext i
+  fin_cases i <;> simp [toR4, u1Subgroup]
+
+/-- `u1Subgroup` sends `0` to the identity element `1 ∈ SU(2)`. -/
+theorem u1Subgroup_zero : u1Subgroup 0 = 1 := by
+  apply toR4_injective
+  ext i
+  fin_cases i <;> simp [toR4_u1Subgroup, toR4_one, quatOne]
+
+/-- `u1Subgroup` sends `π / 2` to the quaternion unit `pauliI`. -/
+theorem u1Subgroup_pi_div_two : u1Subgroup (Real.pi / 2) = pauliI := by
+  apply toR4_injective
+  ext i
+  fin_cases i <;> simp [toR4_u1Subgroup, toR4_pauliI]
+
+/-- `u1Subgroup` sends `π` to the central element `negOne = -1 ∈ SU(2)`. -/
+theorem u1Subgroup_pi : u1Subgroup Real.pi = negOne := by
+  apply toR4_injective
+  ext i
+  fin_cases i <;> simp [toR4_u1Subgroup, toR4_negOne]
+
+/-- `u1Subgroup` is a one-parameter group homomorphism `(ℝ, +) → SU(2)`. -/
+theorem u1Subgroup_add (θ φ : ℝ) :
+    u1Subgroup (θ + φ) = u1Subgroup θ * u1Subgroup φ := by
+  apply toR4_injective
+  rw [toR4_mul]
+  ext i
+  fin_cases i
+  · simp [toR4_u1Subgroup, quatMul, Real.cos_add]
+  · simp [toR4_u1Subgroup, quatMul, Real.sin_add]
+    ring
+  · simp [toR4_u1Subgroup, quatMul]
+  · simp [toR4_u1Subgroup, quatMul]
+
+/-- `u1Subgroup` intertwines negation in `ℝ` with inversion in `SU(2)`. -/
+theorem u1Subgroup_neg (θ : ℝ) : u1Subgroup (-θ) = (u1Subgroup θ)⁻¹ := by
+  apply toR4_injective
+  rw [toR4_inv]
+  ext i
+  fin_cases i <;> simp [toR4_u1Subgroup, quatConj, Real.cos_neg, Real.sin_neg]
+
+/-- `u1Subgroup : ℝ → SpecialUnitaryGroup 2` is continuous. -/
+theorem continuous_u1Subgroup : Continuous u1Subgroup := by
+  have hR4 : Continuous (fun θ : ℝ => toR4 (u1Subgroup θ)) := by
+    simp only [toR4_u1Subgroup]
+    refine (PiLp.continuous_toLp (p := 2) (β := fun _ : Fin 4 => ℝ)).comp
+      (continuous_pi fun i => ?_)
+    fin_cases i
+    · exact Real.continuous_cos
+    · exact Real.continuous_sin
+    · exact continuous_const
+    · exact continuous_const
+  have hS3 : Continuous (fun θ : ℝ => toSphere (u1Subgroup θ)) :=
+    hR4.subtype_mk _
+  have heq : u1Subgroup = fun θ : ℝ => homeomorphSphere.symm (toSphere (u1Subgroup θ)) := by
+    ext θ : 1
+    exact (homeomorphSphere.symm_apply_apply (u1Subgroup θ)).symm
+  rw [heq]
+  exact homeomorphSphere.continuous_symm.comp hS3
+
+/-- Every element of `u1Subgroup` commutes with `pauliI`. -/
+theorem u1Subgroup_comm_pauliI (θ : ℝ) :
+    u1Subgroup θ * pauliI = pauliI * u1Subgroup θ := by
+  apply toR4_injective
+  rw [toR4_mul, toR4_mul]
+  ext i
+  fin_cases i <;> simp [toR4_u1Subgroup, toR4_pauliI, quatMul]
+
+/-- **Right `U(1)` fiber invariance on `ℝ⁴`**: right Hamilton multiplication by
+`toR4 (u1Subgroup θ) = (cos θ, sin θ, 0, 0)` leaves `hopfR4 x` invariant for every
+`x ∈ ℝ⁴`. -/
+theorem hopfR4_quatMul_toR4_u1Subgroup (x : EuclideanSpace ℝ (Fin 4)) (θ : ℝ) :
+    hopfR4 (quatMul x (toR4 (u1Subgroup θ))) = hopfR4 x := by
+  have hcs := Real.cos_sq_add_sin_sq θ
+  ext i
+  fin_cases i
+  · simp [hopfR4, quatMul, toR4_u1Subgroup]
+    linear_combination (x.ofLp 0 ^ 2 + x.ofLp 1 ^ 2 - x.ofLp 2 ^ 2 - x.ofLp 3 ^ 2) * hcs
+  · simp [hopfR4, quatMul, toR4_u1Subgroup]
+    linear_combination (x.ofLp 0 * x.ofLp 3 + x.ofLp 1 * x.ofLp 2) * hcs
+  · simp [hopfR4, quatMul, toR4_u1Subgroup]
+    linear_combination (x.ofLp 1 * x.ofLp 3 - x.ofLp 0 * x.ofLp 2) * hcs
+
+/-- **Right `U(1)` fiber invariance on `S³`**: right multiplication by
+`toSphere (u1Subgroup θ)` preserves `hopfS3`. -/
+theorem hopfS3_mul_toSphere_u1Subgroup (x : S3) (θ : ℝ) :
+    hopfS3 (x * toSphere (u1Subgroup θ)) = hopfS3 x :=
+  Subtype.ext (hopfR4_quatMul_toR4_u1Subgroup x.val θ)
+
+/-- **Right `U(1)` fiber invariance on `SU(2)`**: the Hopf projection
+`hopfSU2 : SpecialUnitaryGroup 2 → S2` is constant on every right coset of the diagonal
+subgroup `u1Subgroup`. -/
+theorem hopfSU2_mul_u1Subgroup (A : SpecialUnitaryGroup 2) (θ : ℝ) :
+    hopfSU2 (A * u1Subgroup θ) = hopfSU2 A := by
+  apply Subtype.ext
+  rw [hopfSU2_val, hopfSU2_val, toR4_mul]
+  exact hopfR4_quatMul_toR4_u1Subgroup (toR4 A) θ
+
+/-- `hopfSU2` maps the identity matrix `1 ∈ SU(2)` to the north pole `(1, 0, 0) ∈ S²`. -/
+theorem hopfSU2_one : (hopfSU2 1).val = WithLp.toLp 2 ![1, 0, 0] := by
+  ext i
+  fin_cases i <;> simp [hopfSU2_val, toR4_one, quatOne, hopfR4]
+
+/-- `hopfSU2` maps `negOne = -1 ∈ SU(2)` to the north pole `(1, 0, 0) ∈ S²`, witnessing
+that `1` and `-1` lie in the same `U(1)` fiber. -/
+theorem hopfSU2_negOne : (hopfSU2 negOne).val = WithLp.toLp 2 ![1, 0, 0] := by
+  ext i
+  fin_cases i <;> simp [hopfSU2_val, toR4_negOne, hopfR4]
+
+/-- `hopfSU2` maps `pauliI` to the north pole `(1, 0, 0) ∈ S²`. -/
+theorem hopfSU2_pauliI : (hopfSU2 pauliI).val = WithLp.toLp 2 ![1, 0, 0] := by
+  ext i
+  fin_cases i <;> simp [hopfSU2_val, toR4_pauliI, hopfR4]
+
+/-- `hopfSU2` maps `pauliJ` to the south pole `(-1, 0, 0) ∈ S²`. -/
+theorem hopfSU2_pauliJ : (hopfSU2 pauliJ).val = WithLp.toLp 2 ![-1, 0, 0] := by
+  ext i
+  fin_cases i <;> simp [hopfSU2_val, toR4_pauliJ, hopfR4]
+
+/-- **Non-constancy control**: `hopfSU2` distinguishes `1` (north pole) from `pauliJ`
+(south pole) on `S²`. -/
+theorem hopfSU2_one_ne_hopfSU2_pauliJ : hopfSU2 1 ≠ hopfSU2 pauliJ := by
+  intro h
+  have h0 : (hopfSU2 1).val 0 = (hopfSU2 pauliJ).val 0 := by rw [h]
+  rw [hopfSU2_one, hopfSU2_pauliJ] at h0
+  simp at h0
+  norm_num at h0
+
+/-! ### Falsifier: Left vs. Right `U(1)` Action on the Hopf Fibration
+
+While right multiplication by `pauliI = u1Subgroup (π / 2)` preserves every Hopf fiber
+(`hopfR4 (quatMul x (toR4 pauliI)) = hopfR4 x`), left multiplication by `pauliI` negates
+the second and third coordinates of `hopfR4 x` (`(y₀, y₁, y₂) ↦ (y₀, -y₁, -y₂)`), rotating
+the base sphere `S²` by `π` around the `y₀`-axis. We exhibit the rational Pythagorean
+element `pythagoreanSU2` (`(3/5, 0, 4/5, 0) ∈ S³`) where left and right multiplication by
+`pauliI` land at distinct points `(-7/25, 0, 24/25) ≠ (-7/25, 0, -24/25)` on `S²`. -/
+
+/-- Right multiplication by `toR4 pauliI` preserves `hopfR4 x` identically. -/
+theorem hopfR4_quatMul_toR4_pauliI (x : EuclideanSpace ℝ (Fin 4)) :
+    hopfR4 (quatMul x (toR4 pauliI)) = hopfR4 x := by
+  ext i
+  fin_cases i <;> simp [hopfR4, quatMul, toR4_pauliI] <;> ring
+
+/-- Left multiplication by `toR4 pauliI` negates the second and third coordinates of
+`hopfR4 x`, rotating `ℝ³` by `π` about the first axis. -/
+theorem hopfR4_toR4_pauliI_quatMul (x : EuclideanSpace ℝ (Fin 4)) :
+    hopfR4 (quatMul (toR4 pauliI) x) =
+      WithLp.toLp 2 ![hopfR4 x 0, -hopfR4 x 1, -hopfR4 x 2] := by
+  ext i
+  fin_cases i <;> simp [hopfR4, quatMul, toR4_pauliI] <;> ring
+
+/-- Left multiplication by `toR4 pauliJ` negates the first and third coordinates of
+`hopfR4 x`, rotating `ℝ³` by `π` about the second axis. -/
+theorem hopfR4_toR4_pauliJ_quatMul (x : EuclideanSpace ℝ (Fin 4)) :
+    hopfR4 (quatMul (toR4 pauliJ) x) =
+      WithLp.toLp 2 ![-hopfR4 x 0, hopfR4 x 1, -hopfR4 x 2] := by
+  ext i
+  fin_cases i <;> simp [hopfR4, quatMul, toR4_pauliJ] <;> ring
+
+/-- The rational Pythagorean matrix `!![3/5, 4/5; -4/5, 3/5] ∈ SU(2)`, corresponding to
+the unit quaternion `(3/5, 0, 4/5, 0) ∈ S³`. -/
+def pythagoreanSU2 : SpecialUnitaryGroup 2 :=
+  ⟨!![(3 / 5 : ℂ), (4 / 5 : ℂ); (-4 / 5 : ℂ), (3 / 5 : ℂ)], by
+    constructor
+    · ext r c
+      fin_cases r <;> fin_cases c <;>
+        (simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, map_ofNat];
+          norm_num)
+    · simp [Matrix.det_fin_two_of]
+      norm_num⟩
+
+/-- `toR4` maps `pythagoreanSU2` to `(3/5, 0, 4/5, 0) ∈ ℝ⁴`. -/
+theorem toR4_pythagoreanSU2 :
+    toR4 pythagoreanSU2 = WithLp.toLp 2 ![3 / 5, 0, 4 / 5, 0] := by
+  ext i
+  fin_cases i <;> simp [toR4, pythagoreanSU2]
+
+/-- `hopfSU2` maps `pythagoreanSU2` to the rational Pythagorean point
+`(-7/25, 0, -24/25) ∈ S²`. -/
+theorem hopfSU2_pythagoreanSU2 :
+    (hopfSU2 pythagoreanSU2).val = WithLp.toLp 2 ![-7 / 25, 0, -24 / 25] := by
+  ext i
+  fin_cases i <;> simp [hopfSU2_val, toR4_pythagoreanSU2, hopfR4] <;> norm_num
+
+/-- **Left-vs-right `U(1)` fiber falsifier**: left multiplication by `pauliI = u1Subgroup (π / 2)`
+does NOT preserve the Hopf fiber of `pythagoreanSU2`, whereas right multiplication does. -/
+theorem hopfSU2_pauliI_mul_pythagoreanSU2_ne_mul_pauliI :
+    hopfSU2 (pauliI * pythagoreanSU2) ≠ hopfSU2 (pythagoreanSU2 * pauliI) := by
+  intro h
+  have h2 :
+      (hopfSU2 (pauliI * pythagoreanSU2)).val 2 =
+        (hopfSU2 (pythagoreanSU2 * pauliI)).val 2 := by
+    rw [h]
+  rw [hopfSU2_val, hopfSU2_val, toR4_mul, toR4_mul,
+    hopfR4_toR4_pauliI_quatMul, hopfR4_quatMul_toR4_pauliI] at h2
+  simp [toR4_pythagoreanSU2, hopfR4] at h2
+  norm_num at h2
+
+/-- Existential summary of the left-vs-right `U(1)` falsifier on `SU(2)`: there exist
+`A ∈ SU(2)` and `θ ∈ ℝ` such that `hopfSU2 (u1Subgroup θ * A) ≠ hopfSU2 A`, even though
+`hopfSU2 (A * u1Subgroup θ) = hopfSU2 A` holds for all `A` and `θ`. -/
+theorem exists_hopfSU2_left_u1Subgroup_ne :
+    ∃ (A : SpecialUnitaryGroup 2) (θ : ℝ),
+      hopfSU2 (u1Subgroup θ * A) ≠ hopfSU2 A ∧
+        hopfSU2 (A * u1Subgroup θ) = hopfSU2 A := by
+  refine ⟨pythagoreanSU2, Real.pi / 2, ?_, hopfSU2_mul_u1Subgroup pythagoreanSU2 (Real.pi / 2)⟩
+  rw [u1Subgroup_pi_div_two]
+  intro h
+  apply hopfSU2_pauliI_mul_pythagoreanSU2_ne_mul_pauliI
+  rw [h, ← u1Subgroup_pi_div_two, hopfSU2_mul_u1Subgroup]
 
 /-- Control: the subtype-of-Pi topology on `SU(2)` is not the discrete topology, because
 `SU(2)` is connected (`SpecialUnitaryGroup.connected`) and has two distinct points. So
@@ -529,6 +878,9 @@ example : ¬ DiscreteTopology (SpecialUnitaryGroup 2) := by
 #check @toR4_mul
 #check @toR4_inv
 #check @norm_quatMul
+#check @hopfSU2
+#check @hopfSU2_mul_u1Subgroup
+#check @exists_hopfSU2_left_u1Subgroup_ne
 
 assert_no_sorry _root_.PhysProof.SpecialUnitaryGroup.instContinuousMul
 assert_no_sorry _root_.PhysProof.SpecialUnitaryGroup.instContinuousInv
@@ -577,7 +929,46 @@ assert_no_sorry toR4_negOne
 assert_no_sorry negOne_ne_one
 assert_no_sorry pauliI
 assert_no_sorry pauliJ
+assert_no_sorry toR4_pauliI
+assert_no_sorry toR4_pauliJ
 assert_no_sorry pauliI_mul_pauliJ_ne_pauliJ_mul_pauliI
+assert_no_sorry hopfR4
+assert_no_sorry quatMul_toR4_pauliI_quatConj
+assert_no_sorry sq_sum_hopfR4
+assert_no_sorry norm_hopfR4
+assert_no_sorry norm_hopfR4_of_norm_eq_one
+assert_no_sorry norm_hopfR4_toR4
+assert_no_sorry continuous_hopfR4
+assert_no_sorry hopfS3
+assert_no_sorry continuous_hopfS3
+assert_no_sorry hopfSU2
+assert_no_sorry continuous_hopfSU2
+assert_no_sorry hopfSU2_val
+assert_no_sorry u1Subgroup
+assert_no_sorry toR4_u1Subgroup
+assert_no_sorry u1Subgroup_zero
+assert_no_sorry u1Subgroup_pi_div_two
+assert_no_sorry u1Subgroup_pi
+assert_no_sorry u1Subgroup_add
+assert_no_sorry u1Subgroup_neg
+assert_no_sorry continuous_u1Subgroup
+assert_no_sorry u1Subgroup_comm_pauliI
+assert_no_sorry hopfR4_quatMul_toR4_u1Subgroup
+assert_no_sorry hopfS3_mul_toSphere_u1Subgroup
+assert_no_sorry hopfSU2_mul_u1Subgroup
+assert_no_sorry hopfSU2_one
+assert_no_sorry hopfSU2_negOne
+assert_no_sorry hopfSU2_pauliI
+assert_no_sorry hopfSU2_pauliJ
+assert_no_sorry hopfSU2_one_ne_hopfSU2_pauliJ
+assert_no_sorry hopfR4_quatMul_toR4_pauliI
+assert_no_sorry hopfR4_toR4_pauliI_quatMul
+assert_no_sorry hopfR4_toR4_pauliJ_quatMul
+assert_no_sorry pythagoreanSU2
+assert_no_sorry toR4_pythagoreanSU2
+assert_no_sorry hopfSU2_pythagoreanSU2
+assert_no_sorry hopfSU2_pauliI_mul_pythagoreanSU2_ne_mul_pauliI
+assert_no_sorry exists_hopfSU2_left_u1Subgroup_ne
 
 assert_pure_kernel _root_.PhysProof.SpecialUnitaryGroup.instContinuousMul
 assert_pure_kernel _root_.PhysProof.SpecialUnitaryGroup.instContinuousInv
@@ -626,8 +1017,48 @@ assert_pure_kernel toR4_negOne
 assert_pure_kernel negOne_ne_one
 assert_pure_kernel pauliI
 assert_pure_kernel pauliJ
+assert_pure_kernel toR4_pauliI
+assert_pure_kernel toR4_pauliJ
 assert_pure_kernel pauliI_mul_pauliJ_ne_pauliJ_mul_pauliI
+assert_pure_kernel hopfR4
+assert_pure_kernel quatMul_toR4_pauliI_quatConj
+assert_pure_kernel sq_sum_hopfR4
+assert_pure_kernel norm_hopfR4
+assert_pure_kernel norm_hopfR4_of_norm_eq_one
+assert_pure_kernel norm_hopfR4_toR4
+assert_pure_kernel continuous_hopfR4
+assert_pure_kernel hopfS3
+assert_pure_kernel continuous_hopfS3
+assert_pure_kernel hopfSU2
+assert_pure_kernel continuous_hopfSU2
+assert_pure_kernel hopfSU2_val
+assert_pure_kernel u1Subgroup
+assert_pure_kernel toR4_u1Subgroup
+assert_pure_kernel u1Subgroup_zero
+assert_pure_kernel u1Subgroup_pi_div_two
+assert_pure_kernel u1Subgroup_pi
+assert_pure_kernel u1Subgroup_add
+assert_pure_kernel u1Subgroup_neg
+assert_pure_kernel continuous_u1Subgroup
+assert_pure_kernel u1Subgroup_comm_pauliI
+assert_pure_kernel hopfR4_quatMul_toR4_u1Subgroup
+assert_pure_kernel hopfS3_mul_toSphere_u1Subgroup
+assert_pure_kernel hopfSU2_mul_u1Subgroup
+assert_pure_kernel hopfSU2_one
+assert_pure_kernel hopfSU2_negOne
+assert_pure_kernel hopfSU2_pauliI
+assert_pure_kernel hopfSU2_pauliJ
+assert_pure_kernel hopfSU2_one_ne_hopfSU2_pauliJ
+assert_pure_kernel hopfR4_quatMul_toR4_pauliI
+assert_pure_kernel hopfR4_toR4_pauliI_quatMul
+assert_pure_kernel hopfR4_toR4_pauliJ_quatMul
+assert_pure_kernel pythagoreanSU2
+assert_pure_kernel toR4_pythagoreanSU2
+assert_pure_kernel hopfSU2_pythagoreanSU2
+assert_pure_kernel hopfSU2_pauliI_mul_pythagoreanSU2_ne_mul_pauliI
+assert_pure_kernel exists_hopfSU2_left_u1Subgroup_ne
 
 end
 end SpecialUnitaryGroup.SU2
 end PhysProof
+
