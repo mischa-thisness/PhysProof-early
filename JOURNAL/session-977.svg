@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <linearGradient id="bg977" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1021"/>
+      <stop offset="50%" stop-color="#111a33"/>
+      <stop offset="100%" stop-color="#0d1326"/>
+    </linearGradient>
+    <linearGradient id="cardTL977" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#172442"/>
+      <stop offset="100%" stop-color="#101930"/>
+    </linearGradient>
+    <linearGradient id="cardTR977" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d2247"/>
+      <stop offset="100%" stop-color="#131735"/>
+    </linearGradient>
+    <linearGradient id="cardBL977" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14293a"/>
+      <stop offset="100%" stop-color="#0d1c29"/>
+    </linearGradient>
+    <linearGradient id="cardBR977" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#231d3f"/>
+      <stop offset="100%" stop-color="#151129"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#bg977)"/>
+
+  <!-- Header -->
+  <rect x="36" y="20" width="1128" height="82" rx="14" fill="#151f38" stroke="#2d3f6b" stroke-width="1.5"/>
+  <text x="58" y="54" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">
+    SESSION 977 — 4-AGENT PARALLEL AXIOM CHARTER ADVANCE (+216 PURE-KERNEL DECLARATIONS)
+  </text>
+  <text x="58" y="83" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="14.5">
+    SOConnectivity (+11, SU2_is_compact_simple liberated &amp; psu2_simple) • SU2Sphere (+82) • SU2Irreps (+51) • FockSpace (+72)
+  </text>
+
+  <!-- Quadrant 1: SOConnectivity (Layer 5) -->
+  <rect x="36" y="118" width="548" height="232" rx="14" fill="url(#cardTL977)" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="58" y="150" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="700">
+    1. Layer 5 — PSU(2) Simplicity &amp; Pure-Kernel Liberation (+11)
+  </text>
+  <text x="58" y="172" fill="#94a3b8" font-family="monospace" font-size="12.5">
+    PhysProof/Algebra/LieGroup/SOConnectivity.lean
+  </text>
+  <rect x="58" y="184" width="504" height="68" rx="8" fill="#0b1325" stroke="#1e3a5f" stroke-width="1"/>
+  <text x="72" y="208" fill="#a7f3d0" font-family="monospace" font-size="12.5">
+    assert_pure_kernel SU2_is_compact_simple  (freed from psu_simple_axiom)
+  </text>
+  <text x="72" y="228" fill="#a7f3d0" font-family="monospace" font-size="12.5">
+    assert_pure_kernel SO3_is_compact_simple  (freed from son_simple_axiom)
+  </text>
+  <text x="72" y="246" fill="#7dd3fc" font-family="monospace" font-size="12">
+    psu_simple_axiom carriers: 19 → 18
+  </text>
+  <text x="58" y="276" fill="#e2e8f0" font-family="monospace" font-size="12.5">
+    • psu2_simple : ∀ M ⊲ SU(2)/Z(SU(2)), M = ⊥ ∨ M = ⊤  (n=2 proved!)
+  </text>
+  <text x="58" y="298" fill="#cbd5e1" font-family="monospace" font-size="12.5">
+    • su2_center_ncard : |Z(SU(2))| = 2  •  so3_center_eq_bot : Z(SO(3)) = ⊥
+  </text>
+  <text x="58" y="320" fill="#fca5a5" font-family="monospace" font-size="12.5">
+    • psu2_non_abelian &amp; su2_center_ne_bot_and_ne_top (Z(SU(2)) ≠ ⊥)
+  </text>
+
+  <!-- Quadrant 2: SU2Sphere (Layer 6) -->
+  <rect x="616" y="118" width="548" height="232" rx="14" fill="url(#cardTR977)" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="638" y="150" fill="#fbbf24" font-family="system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="700">
+    2. Layer 6 — Axis-Angle Equivariance &amp; Hopf Subgroups (+82)
+  </text>
+  <text x="638" y="172" fill="#94a3b8" font-family="monospace" font-size="12.5">
+    PhysProof/Algebra/LieGroup/SU2Sphere.lean (423 → 505 decls)
+  </text>
+  <rect x="638" y="184" width="504" height="68" rx="8" fill="#0b1325" stroke="#3b2f63" stroke-width="1"/>
+  <text x="652" y="208" fill="#fde68a" font-family="monospace" font-size="12.5">
+    su2AxisAngle_conj : A * su2AxisAngle u θ * A⁻¹ = su2AxisAngle (Ad_A u) θ
+  </text>
+  <text x="652" y="228" fill="#a7f3d0" font-family="monospace" font-size="12.5">
+    u1Subgroup_conj : A * u1Subgroup θ * A⁻¹ = su2AxisAngle (hopfSU2 A) θ
+  </text>
+  <text x="652" y="246" fill="#7dd3fc" font-family="monospace" font-size="12">
+    arccos((tr(su2AdjointMatrix (su2AxisAngle u (θ/2))) - 1)/2) = θ
+  </text>
+  <text x="638" y="276" fill="#e2e8f0" font-family="monospace" font-size="12.5">
+    • su2AxisAngle_add : exp(u, α+β) = exp(u, α) * exp(u, β)
+  </text>
+  <text x="638" y="298" fill="#cbd5e1" font-family="monospace" font-size="12.5">
+    • Orthogonal plane u⊥: Ad(exp(u,θ/2)) v = cos θ • v + sin θ • (u × v)
+  </text>
+  <text x="638" y="320" fill="#fca5a5" font-family="monospace" font-size="12.5">
+    • Falsifiers: orthogonal axes e₀, e₁ fail to commute at θ = π/2
+  </text>
+
+  <!-- Quadrant 3: SU2Irreps (Layer 7) -->
+  <rect x="36" y="366" width="548" height="232" rx="14" fill="url(#cardBL977)" stroke="#10b981" stroke-width="1.5"/>
+  <text x="58" y="398" fill="#34d399" font-family="system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="700">
+    3. Layer 7 — Spin-j Weights, Ladder Norms &amp; CG Bridge (+51)
+  </text>
+  <text x="58" y="420" fill="#94a3b8" font-family="monospace" font-size="12.5">
+    PhysProof/Algebra/LieGroup/SU2Irreps.lean (436 → 1141 lines)
+  </text>
+  <rect x="58" y="432" width="504" height="68" rx="8" fill="#0b1325" stroke="#14532d" stroke-width="1"/>
+  <text x="72" y="456" fill="#6ee7b7" font-family="monospace" font-size="12.5">
+    casimir_decomp : m_k² + (‖J_-|j,k⟩‖² + ‖J_+|j,k⟩‖²)/2 = j(j+2)/4
+  </text>
+  <text x="72" y="476" fill="#7dd3fc" font-family="monospace" font-size="12.5">
+    sum_magneticWeight_sq : ∑ m_k² = (2J+1) J(J+1) / 3  •  ∑ m_k = 0
+  </text>
+  <text x="72" y="494" fill="#fde68a" font-family="monospace" font-size="12">
+    triangleAdmissible j₁ j₂ j₃ ↔ j₃ ∈ clebschGordanRange j₁ j₂
+  </text>
+  <text x="58" y="524" fill="#e2e8f0" font-family="monospace" font-size="12.5">
+    • [J_+, J_-] = 2 J_z : loweringNormSq j k - raisingNormSq j k = 2 m_k
+  </text>
+  <text x="58" y="546" fill="#cbd5e1" font-family="monospace" font-size="12.5">
+    • Highest/lowest weight iff: raisingNormSq j k = 0 ↔ k = j
+  </text>
+  <text x="58" y="568" fill="#fca5a5" font-family="monospace" font-size="12.5">
+    • Falsifiers: ¬triangleAdmissible 1 1 1 &amp; negative norm Sq for |m| &gt; j/2
+  </text>
+
+  <!-- Quadrant 4: FockSpace (Layer 8) -->
+  <rect x="616" y="366" width="548" height="232" rx="14" fill="url(#cardBR977)" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="638" y="398" fill="#c084fc" font-family="system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="700">
+    4. Layer 8 — BoseFockSpace Segal Field &amp; CCR Commutator (+72)
+  </text>
+  <text x="638" y="420" fill="#94a3b8" font-family="monospace" font-size="12.5">
+    PhysProof/Physics/QFT/FreeField/FockSpace.lean (+837 lines)
+  </text>
+  <rect x="638" y="432" width="504" height="68" rx="8" fill="#0b1325" stroke="#4c1d95" stroke-width="1"/>
+  <text x="652" y="456" fill="#e9d5ff" font-family="monospace" font-size="12.5">
+    segalField_commutator : [Φ(f), Φ(g)] Ψ = (⟪f, g⟫ - ⟪g, f⟫) • Ψ
+  </text>
+  <text x="652" y="476" fill="#a7f3d0" font-family="monospace" font-size="12.5">
+    segalField_conjugateMomentum_commutator : [Φ(f), Π(g)] Ψ = i(⟪f,g⟫+⟪g,f⟫)•Ψ
+  </text>
+  <text x="652" y="494" fill="#7dd3fc" font-family="monospace" font-size="12">
+    ⟪Ω, Φ(f)Ω⟫ = 0  •  ⟪Ω, Φ(f)Φ(g)Ω⟫ = ⟪f, g⟫  •  ⟪Φ(f)Ψ₁, Ψ₂⟫ = ⟪Ψ₁, Φ(f)Ψ₂⟫
+  </text>
+  <text x="638" y="524" fill="#e2e8f0" font-family="monospace" font-size="12.5">
+    • Locality reduction: ⟪f, g⟫ = ⟪g, f⟫ → Φ(f)(Φ(g)Ψ) = Φ(g)(Φ(f)Ψ)
+  </text>
+  <text x="638" y="546" fill="#cbd5e1" font-family="monospace" font-size="12.5">
+    • Sector &amp; Fock linearity: creation/annihilation/segalField_add_left
+  </text>
+  <text x="638" y="568" fill="#fca5a5" font-family="monospace" font-size="12.5">
+    • Falsifier: f ≠ 0 → Φ(f)(Φ(i•f)Ω) ≠ Φ(i•f)(Φ(f)Ω)
+  </text>
+
+  <!-- Footer Banner -->
+  <rect x="36" y="612" width="1128" height="48" rx="10" fill="#111c35" stroke="#2d3f6b" stroke-width="1.2"/>
+  <text x="600" y="642" text-anchor="middle" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">
+    Kernel Verification: [propext, Classical.choice, Quot.sound] • 216 New assert_pure_kernel Guards • 0 sorry • 0 New Axioms
+  </text>
+</svg>

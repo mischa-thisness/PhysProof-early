@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "s977-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity lead integrator)",
+  "session_id": "977",
+  "investigation_id": "s977-axiom-retirement",
+  "investigation_ids": [
+    "s977-axiom-retirement",
+    "s977-soconn",
+    "s977-su2sphere",
+    "s977-su2irreps",
+    "s977-fockspace"
+  ],
+  "title": "Four-agent parallel axiom charter advance (+216 pure-kernel declarations): pure-kernel liberation of SU2_is_compact_simple and SO3_is_compact_simple and pure-kernel proof of psu2_simple in SOConnectivity; bundled S^2/S^3/SU(2) axis-angle subgroups, conjugation equivariance, and Hopf conjugate-subgroup classification in SU2Sphere; spin-j magnetic weight spectrum, ladder operator squared norms, Casimir decomposition, and Clebsch-Gordan recoupling bridge in SU2Irreps; abstract Segal field and conjugate momentum operator algebra and pure-kernel CCR commutator on BoseFockSpace in FockSpace",
+  "outcome": "Proved and integrated 216 new/liberated sorry-free pure-kernel (assert_pure_kernel) declarations (+2,851 / -74 lines) across 4 disjoint modules via 4 parallel subagent worktrees merged onto main at 4e94876b0: (1) in PhysProof/Algebra/LieGroup/SOConnectivity.lean (98c9f4fcbc2, 11 declarations), liberated SU2_is_compact_simple from psu_simple_axiom (reducing psu_simple_axiom's carrier count from 19 to 18), constructed SO3_is_compact_simple pure-kernel without son_simple_axiom, and proved psu2_simple (the n = 2 case of psu_simple_axiom: every normal subgroup of SU(2)/Z(SU(2)) is bot or top), su2_center_ncard (|Z(SU(2))| = 2), so3_center_eq_bot, psu2_non_abelian, and psu2_center_eq_bot in the pure kernel; (2) in PhysProof/Algebra/LieGroup/SU2Sphere.lean (b2a7f61962c, 82 new declarations, 505 total), formalized bundled S^2 axes and antipodal involution s2Neg, bundled S^3 and SU(2) axis-angle one-parameter subgroups s3AxisAngle and su2AxisAngle, axis fixation, full-angle Euler-Rodrigues matrix formulas, SO(3) trace and arccos angle recovery, conjugation equivariance su2AxisAngle_conj, the Hopf conjugate-subgroup classifier u1Subgroup_conj_eq_su2AxisAngle_hopfSU2 (A * u1Subgroup theta * A^-1 = su2AxisAngle (hopfSU2 A) theta), orthogonal-plane rotation calculus, and non-commutativity/unnormalized-conjugation falsifiers; (3) in PhysProof/Algebra/LieGroup/SU2Irreps.lean (084cab72435, 51 new declarations), formalized the spin-j magnetic weight spectrum twiceWeight and magneticWeight, proved Tr(J_z) = 0 and the isotropic quadratic trace identity sum m_k^2 = (2J+1)J(J+1)/3, constructed raising/lowering squared norms raisingNormSq and loweringNormSq, proved [J_+, J_-] = 2 J_z and the Casimir decomposition J_z^2 + (J_+ J_- + J_- J_+)/2 = J(J+1) on every weight state, and proved triangleAdmissible j1 j2 j3 <-> j3 in clebschGordanRange j1 j2; (4) in PhysProof/Physics/QFT/FreeField/FockSpace.lean (f070c4630f6, 72 new declarations), constructed the abstract Segal field operator segalField and conjugateMomentum on BoseFockSpace h, proved finite-particle domain closure, sector-level and Fock-level test-function linearity, operator symmetry segalField_symmetric, vacuum 1-point and 2-point Wightman functions <Omega, Phi(f)Phi(g)Omega> = <f, g>, the pure-kernel Segal field commutator segalField_commutator ([Phi(f), Phi(g)]Psi = (<f, g> - <g, f>) • Psi), the equal-time CCR segalField_conjugateMomentum_commutator, and non-commutativity witnesses.",
+  "changes": [
+    "Liberated SU2_is_compact_simple from psu_simple_axiom (19 -> 18 carriers), constructed SO3_is_compact_simple pure-kernel, and proved psu2_simple (n = 2 case of psu_simple_axiom) and center cardinality/triviality theorems across 11 pure-kernel declarations in PhysProof/Algebra/LieGroup/SOConnectivity.lean (98c9f4fcbc2).",
+    "Extended PhysProof/Algebra/LieGroup/SU2Sphere.lean (b2a7f61962c) with 82 new pure-kernel declarations (423 -> 505 total) establishing bundled S^2/S^3/SU(2) axis-angle one-parameter subgroups, axis fixation, SO(3) trace/arccos angle recovery, conjugation equivariance, the Hopf conjugate-subgroup classifier u1Subgroup_conj_eq_su2AxisAngle_hopfSU2, orthogonal-plane rotation calculus, and non-commutativity/unnormalized-conjugation falsifiers.",
+    "Extended PhysProof/Algebra/LieGroup/SU2Irreps.lean (084cab72435) with 51 new pure-kernel declarations establishing the spin-j magnetic weight basis, Tr(J_z) = 0, Tr(J_z^2) = (2J+1)J(J+1)/3, ladder operator squared norms, [J_+, J_-] = 2 J_z, the Casimir decomposition identity, and triangleAdmissible j1 j2 j3 <-> j3 in clebschGordanRange j1 j2.",
+    "Extended PhysProof/Physics/QFT/FreeField/FockSpace.lean (f070c4630f6) with 72 new pure-kernel declarations establishing BoseFockSpace.segalField and conjugateMomentum, finite-particle domain invariance, test-function and state linearity, operator symmetry, vacuum 1-point and 2-point functions, and the pure-kernel Segal field commutator [Phi(f), Phi(g)]Psi = (<f, g> - <g, f>) • Psi."
+  ],
+  "uncertainty": "The n >= 3 case of psu_simple_axiom and n >= 5 case of son_simple_axiom in SOConnectivity.lean, full surjectivity Function.Surjective su2ToSO3Hom onto SO(3) and the higher-rank fibration SU(n-1) -> SU(n) -> S^(2n-1) for su_n_simply_connected_axiom, explicit matrix operators on SpinSpace j := EuclideanSpace C (Fin (spinDim j)) for clebschGordan_equivariant_iso_inhabited_axiom, and wiring BoseFockSpace.segalField_commutator into ScalarField.lean (currently claimed by an active Codex worker) remain open.",
+  "next_decision": "Prove det(R - I) = 0 axis existence and Function.Surjective su2ToSO3Hom in SU2Sphere.lean (Charter Layer 6), construct the finite-dimensional Hilbert carrier SpinSpace j and Lie algebra action in SU2Irreps.lean (Charter Layer 7), and wire BoseFockSpace.segalField_commutator into ScalarField.lean once the active Codex claim releases.",
+  "evidence": [
+    {
+      "label": "Session 977 investigation report",
+      "path": "META/s977-axiom-retirement-2026-10-18/report.md"
+    },
+    {
+      "label": "Session 977 journal",
+      "path": "JOURNAL/session-977.md"
+    }
+  ],
+  "recorded_at": "2026-10-18T23:36:30.000000Z"
+}

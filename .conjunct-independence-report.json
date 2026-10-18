@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T20:55:20.606693+00:00",
+  "generated": "2026-10-18T22:48:52.031024+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -1639,7 +1639,7 @@
           "witness": {
             "name": "not_continuous_ratProjection",
             "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-            "line": 2516,
+            "line": 2869,
             "instance": "ratProjection"
           }
         }
@@ -1776,7 +1776,7 @@
           "witness": {
             "name": "not_continuous_ratProjection",
             "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-            "line": 2516,
+            "line": 2869,
             "instance": "ratProjection"
           }
         }
@@ -4786,7 +4786,7 @@
           "witness": {
             "name": "not_continuous_ratProjection",
             "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-            "line": 2516,
+            "line": 2869,
             "instance": "ratProjection"
           }
         },
@@ -5655,7 +5655,7 @@
           "witness": {
             "name": "not_continuous_ratProjection",
             "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-            "line": 2516,
+            "line": 2869,
             "instance": "ratProjection"
           }
         },
@@ -10832,6 +10832,39 @@
   ],
   "theorem_conjunctions": [
     {
+      "name": "exists_unit_axis_angle_toR4",
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 3452,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        null,
+        null,
+        "\u03b8",
+        "toR4",
+        "su2AdjointMatrix"
+      ],
+      "proof_components": 7,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 4,
+          "text_i": "toR4 U = quatAxisAngle n \u03b8",
+          "text_j": "su2AdjointMatrix U = quatAdjointMatrix (quatAxisAngle n \u03b8)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`su2AdjointMatrix` (conjunct 5) is defined in this file and its body mentions `toR4` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "exists_finite_average_pair",
       "file": "PhysProof/Analysis/ModularTheory/ErgodicAverages.lean",
       "line": 312,
@@ -13302,15 +13335,15 @@
   ],
   "stats": {
     "files_scanned": 844,
-    "declarations_scanned": 21957,
+    "declarations_scanned": 22066,
     "predicates_with_arity_ge_3": 150,
     "arity_earned": 1,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 577,
-    "theorem_conjunctions_flagged": 34,
+    "theorem_conjunctions_seen": 579,
+    "theorem_conjunctions_flagged": 35,
     "instance_duplicate_components": 57,
-    "total_findings": 102
+    "total_findings": 103
   }
 }
