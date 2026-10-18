@@ -62,6 +62,7 @@ breaks: "cooks one dish" hides that the pantry is the full product `E → ℝ`, 
 </svg>
 -/
 
+import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Analysis.Measure.Cylindrical
@@ -100,6 +101,10 @@ Kolmogorov extension theorem is not yet in Mathlib.
 * `CylindricalMeasure.gaussianLine : CylindricalMeasure ℝ` — the control: the
   cylindrical measure on `E = ℝ` whose marginal of `f : Fin n → ℝ` is the law
   of `(f i · X)ᵢ` for a standard Gaussian `X`.
+* `CylindricalMeasure.ratProjection : ℝ → ℝ` — explicit indicator projection
+  `t ↦ if t ∈ range (ℚ → ℝ) then t else 0`, used as a negative control showing
+  that `ℚ`-additivity and `ℚ`-homogeneity at every rational do not imply
+  `ℝ`-homogeneity at `√2` without continuity.
 
 ## Main results
 
@@ -134,6 +139,23 @@ Kolmogorov extension theorem is not yet in Mathlib.
   fixed finite family `f : Fin n → E` and scalars `c : Fin n → ℝ`, the linearity
   defect `ω (∑ i, c i • f i) - ∑ i, c i * ω (f i)` has law `δ₀` under `ν`, so
   `ω (∑ i, c i • f i) = ∑ i, c i * ω (f i)` holds `ν`-almost everywhere.
+* `CylindricalMeasure.ae_eval_countable_linearCombination`,
+  `CylindricalMeasure.ae_eval_countable_add`,
+  `CylindricalMeasure.ae_eval_countable_sub`,
+  `CylindricalMeasure.ae_eval_countable_rat_smul`,
+  `CylindricalMeasure.ae_eval_countable_rat_linearCombination` — countable
+  intersection (`ae_all_iff`) gives a single full-`ν`-measure set of `ω : E → ℝ`
+  that is simultaneously `ℚ`-linear across all finite rational linear
+  combinations of any countable family `x : ι → E` (`[Countable ι]`).
+* `CylindricalMeasure.real_smul_of_rat_smul_of_continuous_ray`,
+  `CylindricalMeasure.real_smul_of_rat_smul_of_continuous`,
+  `CylindricalMeasure.real_linearCombination_of_rat_linearCombination_of_continuous`,
+  `CylindricalMeasure.ae_eval_countable_real_smul_of_ae_continuous`,
+  `CylindricalMeasure.ae_eval_countable_real_linearCombination_of_ae_continuous` —
+  when `ω` is continuous along rays (or `Continuous ω` holds `ν`-almost
+  everywhere), density of `ℚ` in `ℝ` (`Rat.denseRange_cast`) upgrades simultaneous
+  `ℚ`-linearity on a countable family `x : ι → E` to simultaneous `ℝ`-linearity
+  across all real scalars `c : Fin n → ℝ`.
 * `WeakDual.measurable_coeFn`,
   `CylindricalMeasure.extendsAlg_map_coeFn_of_extends`,
   `CylindricalMeasure.map_coeFn_eq_of_extends_of_extendsAlg` — the canonical
@@ -143,9 +165,12 @@ Kolmogorov extension theorem is not yet in Mathlib.
   `E → ℝ`.
 * `CylindricalMeasure.gaussianLine_ne_diracZero`,
   `CylindricalMeasure.gaussianLine_extension_law_one`,
-  `CylindricalMeasure.gaussianLine_ae_eval_eq_mul_one` — the control is not the
-  Dirac model, any extension of it has one-point law `gaussianReal 0 1` at `1`,
-  and for each fixed `t : ℝ`, `ω t = t * ω 1` holds `ν`-almost everywhere.
+  `CylindricalMeasure.gaussianLine_ae_eval_eq_mul_one`,
+  `CylindricalMeasure.ratProjection_not_real_smul_at_sqrt_two`,
+  `CylindricalMeasure.exists_ratLinear_not_realLinear_at_sqrt_two` — the control
+  is not the Dirac model, any extension of it has one-point law `gaussianReal 0 1`
+  at `1`, and `ratProjection` shows that `ℚ`-additivity and `ℚ`-homogeneity at
+  every rational do not imply `ℝ`-homogeneity at `√2` without continuity.
 
 ## Why this matters
 
@@ -166,10 +191,12 @@ or reference `minlos_extension_axiom` (Cylindrical.lean). Concretely, what is
   product σ-algebra, not on a dual space.
 * (b) `ae_eval_linearCombination` proves `ν`-almost-everywhere linearity for
   each **fixed** finite family of vectors in `E` (where the null set may depend
-  on the finite family). It does NOT prove that `ν`-almost every `ω` is
-  simultaneously linear across all of `E`: when `E` is uncountable, the
-  uncountable intersection of those full-measure cylinder events need not even
-  be measurable in the product σ-algebra.
+  on the finite family), and `ae_eval_countable_rat_linearCombination` extends
+  this to simultaneous `ℚ`-linearity over a countable family `x : ι → E`. Neither
+  proves that `ν`-almost every `ω` is simultaneously `ℝ`-linear or continuous on
+  `E`: passing from `ℚ` to `ℝ` requires a continuity/regularity hypothesis on
+  `ω` (`ae_eval_countable_real_linearCombination_of_ae_continuous`), as
+  `exists_ratLinear_not_realLinear_at_sqrt_two` demonstrates.
 * (c) No concentration on `WeakDual ℝ E` and no `IsHilbertNuclear` tail bound is
   proved here (`extendsAlg_map_coeFn_of_extends` maps from `WeakDual ℝ E` into
   `E → ℝ`, which is the easy push-forward direction, not the nuclear
@@ -181,8 +208,9 @@ or reference `minlos_extension_axiom` (Cylindrical.lean). Concretely, what is
   predicates on different spaces, linked via `extendsAlg_map_coeFn_of_extends`.
 * (f) Even for `E = ℝ` the product `ℝ → ℝ` is all functions, not the
   one-dimensional dual: for each fixed `t : ℝ`, `ω t = t * ω 1` holds `ν`-a.e.,
-  but the uncountable intersection over all `t : ℝ` is outside the countable
-  cylinder σ-algebra.
+  and simultaneously for all rational `q : ℚ`, `ω (q : ℝ) = q * ω 1` holds
+  `ν`-a.e., but the uncountable intersection over all `t : ℝ` is outside the
+  countable cylinder σ-algebra unless continuity/regularity of `ω` is supplied.
 
 Degenerate-model check: `diracZero` also extends (to `dirac 0`), so the
 Gaussian control is what shows the headline is attained by a measure that is
@@ -509,6 +537,142 @@ theorem ae_eval_sub (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : 
   rw [sub_eq_add_neg, hadd, ← neg_one_smul ℝ y, hneg]
   ring
 
+/-! ### Countable-family simultaneous `ℚ`-linearity and continuity upgrade to `ℝ` -/
+
+/-- **Countable-family simultaneous almost-everywhere linearity.** For any countable
+index type `κ` (`[Countable κ]`) and any indexed collection of finite families
+`f k : Fin (n k) → E` and scalars `c k : Fin (n k) → ℝ`, `ν`-almost every
+`ω : E → ℝ` simultaneously satisfies `ω (∑ i, c k i • f k i) = ∑ i, c k i * ω (f k i)`
+for all `k : κ`. -/
+theorem ae_eval_countable_linearCombination {κ : Type*} [Countable κ]
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ)
+    (n : κ → ℕ) (f : ∀ k, Fin (n k) → E) (c : ∀ k, Fin (n k) → ℝ) :
+    ∀ᵐ ω ∂ν, ∀ k : κ, ω (∑ i, c k i • f k i) = ∑ i, c k i * ω (f k i) :=
+  ae_all_iff.mpr fun k => ae_eval_linearCombination μ ν h (f k) (c k)
+
+/-- For any countable family `x : ι → E` (`[Countable ι]`), `ν`-almost every
+`ω : E → ℝ` is simultaneously additive on all pairs `(x i, x j)`. -/
+theorem ae_eval_countable_add {ι : Type*} [Countable ι]
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (x : ι → E) :
+    ∀ᵐ ω ∂ν, ∀ i j : ι, ω (x i + x j) = ω (x i) + ω (x j) := by
+  rw [ae_all_iff]
+  intro i
+  rw [ae_all_iff]
+  intro j
+  exact ae_eval_add μ ν h (x i) (x j)
+
+/-- For any countable family `x : ι → E` (`[Countable ι]`), `ν`-almost every
+`ω : E → ℝ` simultaneously preserves differences on all pairs `(x i, x j)`. -/
+theorem ae_eval_countable_sub {ι : Type*} [Countable ι]
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (x : ι → E) :
+    ∀ᵐ ω ∂ν, ∀ i j : ι, ω (x i - x j) = ω (x i) - ω (x j) := by
+  rw [ae_all_iff]
+  intro i
+  rw [ae_all_iff]
+  intro j
+  exact ae_eval_sub μ ν h (x i) (x j)
+
+/-- **Simultaneous `ℚ`-homogeneity on a countable family.** Since `ℚ` and `ι` are
+countable, `ν`-almost every `ω : E → ℝ` simultaneously satisfies
+`ω ((q : ℝ) • x i) = (q : ℝ) * ω (x i)` for all `q : ℚ` and `i : ι`. -/
+theorem ae_eval_countable_rat_smul {ι : Type*} [Countable ι]
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (x : ι → E) :
+    ∀ᵐ ω ∂ν, ∀ (q : ℚ) (i : ι), ω ((q : ℝ) • x i) = (q : ℝ) * ω (x i) := by
+  rw [ae_all_iff]
+  intro q
+  rw [ae_all_iff]
+  intro i
+  exact ae_eval_smul μ ν h (q : ℝ) (x i)
+
+/-- **Simultaneous `ℚ`-linear-combination preservation over a countable family.**
+For any countable family `x : ι → E` (`[Countable ι]`), `ν`-almost every
+`ω : E → ℝ` simultaneously preserves every finite rational linear combination
+`∑ k : Fin n, (q k : ℝ) • x (idx k)` across all `n : ℕ`, `idx : Fin n → ι`,
+and `q : Fin n → ℚ`. -/
+theorem ae_eval_countable_rat_linearCombination {ι : Type*} [Countable ι]
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ) (x : ι → E) :
+    ∀ᵐ ω ∂ν, ∀ (n : ℕ) (idx : Fin n → ι) (q : Fin n → ℚ),
+      ω (∑ k : Fin n, (q k : ℝ) • x (idx k)) = ∑ k : Fin n, (q k : ℝ) * ω (x (idx k)) := by
+  rw [ae_all_iff]
+  intro n
+  rw [ae_all_iff]
+  intro idx
+  rw [ae_all_iff]
+  intro q
+  exact ae_eval_linearCombination μ ν h (fun k => x (idx k)) (fun k => (q k : ℝ))
+
+/-- **Deterministic upgrade from `ℚ`-homogeneity to `ℝ`-homogeneity along a ray.**
+If `r ↦ ω (r • x)` is continuous on `ℝ` and agrees with `r ↦ r * ω x` at every
+rational `q : ℚ`, then `ω (r • x) = r * ω x` for all `r : ℝ` by density of `ℚ`
+in `ℝ` (`Rat.denseRange_cast.equalizer`). -/
+theorem real_smul_of_rat_smul_of_continuous_ray {ω : E → ℝ} {x : E}
+    (hcont : Continuous (fun r : ℝ => ω (r • x)))
+    (hq : ∀ q : ℚ, ω ((q : ℝ) • x) = (q : ℝ) * ω x) (r : ℝ) :
+    ω (r • x) = r * ω x := by
+  have heq : (fun t : ℝ => ω (t • x)) = (fun t : ℝ => t * ω x) :=
+    Rat.denseRange_cast.equalizer hcont (continuous_id.mul continuous_const) (funext hq)
+  exact congrFun heq r
+
+section TopologicalUpgrade
+
+variable [TopologicalSpace E] [ContinuousSMul ℝ E]
+
+/-- If `ω : E → ℝ` is continuous and `ℚ`-homogeneous along `x : E`, then `ω` is
+`ℝ`-homogeneous along `x`. -/
+theorem real_smul_of_rat_smul_of_continuous {ω : E → ℝ} {x : E}
+    (hω : Continuous ω) (hq : ∀ q : ℚ, ω ((q : ℝ) • x) = (q : ℝ) * ω x) (r : ℝ) :
+    ω (r • x) = r * ω x :=
+  real_smul_of_rat_smul_of_continuous_ray
+    (hω.comp (continuous_id.smul continuous_const)) hq r
+
+/-- **Countable-family simultaneous `ℝ`-homogeneity under almost-everywhere continuity.**
+If `ExtendsAlg ν μ` and `ν`-almost every `ω` is continuous on `E`, then for any
+countable family `x : ι → E` (`[Countable ι]`), `ν`-almost every `ω` simultaneously
+satisfies `ω (r • x i) = r * ω (x i)` for all `r : ℝ` and all `i : ι`. -/
+theorem ae_eval_countable_real_smul_of_ae_continuous {ι : Type*} [Countable ι]
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ)
+    (hcont : ∀ᵐ ω ∂ν, Continuous ω) (x : ι → E) :
+    ∀ᵐ ω ∂ν, ∀ (r : ℝ) (i : ι), ω (r • x i) = r * ω (x i) := by
+  filter_upwards [hcont, ae_eval_countable_rat_smul μ ν h x] with ω hω hq r i
+  exact real_smul_of_rat_smul_of_continuous hω (fun q => hq q i) r
+
+variable [ContinuousAdd E]
+
+/-- If `ω : E → ℝ` is continuous and preserves every rational linear combination
+of a finite family `f : Fin n → E`, then `ω` preserves every real linear
+combination of `f` (by `DenseRange.piMap` for `(↑) : ℚ → ℝ`). -/
+theorem real_linearCombination_of_rat_linearCombination_of_continuous
+    {n : ℕ} {ω : E → ℝ} {f : Fin n → E} (hω : Continuous ω)
+    (hq : ∀ q : Fin n → ℚ, ω (∑ i, (q i : ℝ) • f i) = ∑ i, (q i : ℝ) * ω (f i))
+    (c : Fin n → ℝ) :
+    ω (∑ i, c i • f i) = ∑ i, c i * ω (f i) := by
+  have hd : DenseRange (Pi.map (fun _ : Fin n => ((↑) : ℚ → ℝ))) :=
+    DenseRange.piMap (fun _ => Rat.denseRange_cast)
+  have hF : Continuous (fun v : Fin n → ℝ => ω (∑ i, v i • f i)) :=
+    hω.comp (continuous_finset_sum Finset.univ fun i _ =>
+      (continuous_apply i).smul continuous_const)
+  have hG : Continuous (fun v : Fin n → ℝ => ∑ i, v i * ω (f i)) :=
+    continuous_finset_sum Finset.univ fun i _ =>
+      (continuous_apply i).mul continuous_const
+  have heq := hd.equalizer hF hG (funext hq)
+  exact congrFun heq c
+
+/-- **Simultaneous `ℝ`-linear-combination preservation over a countable family
+under almost-everywhere continuity.** If `ExtendsAlg ν μ` and `ν`-almost every
+`ω : E → ℝ` is continuous, then for any countable family `x : ι → E` (`[Countable ι]`),
+`ν`-almost every `ω` simultaneously preserves all finite real linear combinations
+`∑ k : Fin n, c k • x (idx k)` across all `n : ℕ`, `idx : Fin n → ι`, and
+`c : Fin n → ℝ`. -/
+theorem ae_eval_countable_real_linearCombination_of_ae_continuous {ι : Type*} [Countable ι]
+    (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)) (h : ExtendsAlg ν μ)
+    (hcont : ∀ᵐ ω ∂ν, Continuous ω) (x : ι → E) :
+    ∀ᵐ ω ∂ν, ∀ (n : ℕ) (idx : Fin n → ι) (c : Fin n → ℝ),
+      ω (∑ k : Fin n, c k • x (idx k)) = ∑ k : Fin n, c k * ω (x (idx k)) := by
+  filter_upwards [hcont, ae_eval_countable_rat_linearCombination μ ν h x] with ω hω hq n idx c
+  exact real_linearCombination_of_rat_linearCombination_of_continuous hω (hq n idx) c
+
+end TopologicalUpgrade
+
 /-! ### Bridge from `WeakDual ℝ E` to the algebraic product `E → ℝ` -/
 
 section WeakDualBridge
@@ -612,6 +776,14 @@ theorem gaussianLine_ae_eval_eq_mul_one (ν : Measure (ℝ → ℝ)) (h : Extend
     ∀ᵐ ω ∂ν, ω t = t * ω 1 := by
   simpa [smul_eq_mul, mul_one] using ae_eval_smul gaussianLine ν h t (1 : ℝ)
 
+/-- Positive control for `ae_eval_countable_rat_smul`: for any measure `ν` on
+`ℝ → ℝ` extending `gaussianLine`, `ν`-almost every `ω` simultaneously satisfies
+`ω (q : ℝ) = (q : ℝ) * ω 1` for all `q : ℚ`. -/
+theorem gaussianLine_ae_eval_rat_eq_mul_one (ν : Measure (ℝ → ℝ)) (h : ExtendsAlg ν gaussianLine) :
+    ∀ᵐ ω ∂ν, ∀ q : ℚ, ω (q : ℝ) = (q : ℝ) * ω 1 := by
+  filter_upwards [ae_eval_countable_rat_smul gaussianLine ν h (fun _ : Unit => (1 : ℝ))] with ω hω q
+  simpa [smul_eq_mul, mul_one] using hω q ()
+
 /-- Scope / negative control: the ambient space `ℝ → ℝ` contains non-linear
 functions (such as `ω x = x ^ 2`) that agree with a linear map at `0` and `1`
 (`ω 0 = 0`, `ω 1 = 1`) yet violate `ω 2 = 2 * ω 1`. The almost-everywhere
@@ -621,6 +793,73 @@ one-point marginals at `0` and `1`. -/
 theorem exists_nonlinear_matching_zero_one :
     ∃ ω : ℝ → ℝ, ω 0 = 0 ∧ ω 1 = 1 ∧ ω 2 ≠ 2 * ω 1 :=
   ⟨fun x => x ^ 2, by norm_num, by norm_num, by norm_num⟩
+
+/-- **Indicator projection onto `ℚ ⊆ ℝ`.** Returns `t` when `t` lies in the
+range of `(↑) : ℚ → ℝ` and `0` on irrationals. Used as the explicit negative
+control showing that `ℚ`-additivity and `ℚ`-homogeneity at every rational do not
+imply `ℝ`-homogeneity at `√2` without continuity. -/
+def ratProjection (t : ℝ) : ℝ :=
+  by classical exact if t ∈ Set.range ((↑) : ℚ → ℝ) then t else 0
+
+/-- `ratProjection` is the identity on every rational number `(q : ℝ)`. -/
+theorem ratProjection_ratCast (q : ℚ) : ratProjection (q : ℝ) = (q : ℝ) := by
+  simp [ratProjection]
+
+/-- `ratProjection 1 = 1`. -/
+theorem ratProjection_one : ratProjection 1 = 1 := by
+  simpa using ratProjection_ratCast 1
+
+/-- `ratProjection` is additive on all pairs of rational inputs `(a : ℝ)` and `(b : ℝ)`. -/
+theorem ratProjection_rat_add (a b : ℚ) :
+    ratProjection ((a : ℝ) + (b : ℝ)) = ratProjection (a : ℝ) + ratProjection (b : ℝ) := by
+  rw [← Rat.cast_add, ratProjection_ratCast, ratProjection_ratCast, ratProjection_ratCast,
+    Rat.cast_add]
+
+/-- `ratProjection` is `ℚ`-homogeneous on all rational inputs: for every `q x : ℚ`,
+`ratProjection ((q : ℝ) * (x : ℝ)) = (q : ℝ) * ratProjection (x : ℝ)`. -/
+theorem ratProjection_rat_smul (q x : ℚ) :
+    ratProjection ((q : ℝ) * (x : ℝ)) = (q : ℝ) * ratProjection (x : ℝ) := by
+  rw [← Rat.cast_mul, ratProjection_ratCast, ratProjection_ratCast, Rat.cast_mul]
+
+/-- `ratProjection (√2) = 0` because `√2` is irrational (`irrational_sqrt_two`). -/
+theorem ratProjection_sqrt_two : ratProjection (Real.sqrt 2) = 0 := by
+  have hirr : Real.sqrt 2 ∉ Set.range ((↑) : ℚ → ℝ) := irrational_sqrt_two
+  simp [ratProjection, hirr]
+
+/-- `ratProjection` violates `ℝ`-homogeneity at `√2`:
+`ratProjection (√2) = 0 ≠ √2 * ratProjection 1`. -/
+theorem ratProjection_not_real_smul_at_sqrt_two :
+    ratProjection (Real.sqrt 2) ≠ Real.sqrt 2 * ratProjection 1 := by
+  rw [ratProjection_sqrt_two, ratProjection_one, mul_one]
+  exact Ne.symm (Real.sqrt_ne_zero'.mpr (by norm_num))
+
+/-- `ratProjection` is not continuous on `ℝ` (otherwise `real_smul_of_rat_smul_of_continuous`
+would force `ratProjection (√2) = √2 * ratProjection 1`). -/
+theorem not_continuous_ratProjection : ¬ Continuous ratProjection := by
+  intro hcont
+  have h1 : ∀ q : ℚ, ratProjection ((q : ℝ) • (1 : ℝ)) = (q : ℝ) * ratProjection 1 := by
+    intro q
+    simp [smul_eq_mul, ratProjection_ratCast, ratProjection_one]
+  have hsqrt := real_smul_of_rat_smul_of_continuous hcont h1 (Real.sqrt 2)
+  rw [smul_eq_mul, mul_one] at hsqrt
+  exact ratProjection_not_real_smul_at_sqrt_two hsqrt
+
+/-- **Falsifier / negative control for countable `ℚ`-linearity vs `ℝ`-linearity:**
+there exists a function `ω : ℝ → ℝ` with `ω 1 = 1` that satisfies `ω (q : ℝ) = q * ω 1`
+for every `q : ℚ` and `ω (a + b) = ω a + ω b` for all `a b : ℚ`, yet violates
+`ω (√2) = √2 * ω 1`. Consequently, countable-family `ℚ`-linearity (`ae_eval_countable_rat_smul`)
+cannot be upgraded to uncountable `ℝ`-linearity on `E → ℝ` without a regularity /
+continuity hypothesis on `ω` (`real_smul_of_rat_smul_of_continuous`). -/
+theorem exists_ratLinear_not_realLinear_at_sqrt_two :
+    ∃ ω : ℝ → ℝ,
+      ω 1 = 1 ∧
+      (∀ q : ℚ, ω (q : ℝ) = (q : ℝ) * ω 1) ∧
+      (∀ a b : ℚ, ω ((a : ℝ) + (b : ℝ)) = ω (a : ℝ) + ω (b : ℝ)) ∧
+      ω (Real.sqrt 2) ≠ Real.sqrt 2 * ω 1 :=
+  ⟨ratProjection, ratProjection_one,
+    fun q => by rw [ratProjection_ratCast, ratProjection_one, mul_one],
+    ratProjection_rat_add,
+    ratProjection_not_real_smul_at_sqrt_two⟩
 
 /-! ### Inline checks -/
 
@@ -636,8 +875,14 @@ section Checks
 #check @charFn_eq_integral_of_extendsAlg
 #check @map_linearCombination_sub_eq_dirac_zero
 #check @ae_eval_linearCombination
+#check @ae_eval_countable_linearCombination
+#check @ae_eval_countable_rat_smul
+#check @ae_eval_countable_rat_linearCombination
+#check @ae_eval_countable_real_smul_of_ae_continuous
+#check @ae_eval_countable_real_linearCombination_of_ae_continuous
 #check @extendsAlg_map_coeFn_of_extends
 #check @map_coeFn_eq_of_extends_of_extendsAlg
+#check @exists_ratLinear_not_realLinear_at_sqrt_two
 
 /-- The control is a genuine instance of the headline. -/
 example : ∃ ν : Measure (ℝ → ℝ), IsProbabilityMeasure ν ∧ ExtendsAlg ν gaussianLine :=
@@ -677,11 +922,31 @@ assert_no_sorry ae_eval_zero
 assert_no_sorry ae_eval_smul
 assert_no_sorry ae_eval_add
 assert_no_sorry ae_eval_sub
+assert_no_sorry ae_eval_countable_linearCombination
+assert_no_sorry ae_eval_countable_add
+assert_no_sorry ae_eval_countable_sub
+assert_no_sorry ae_eval_countable_rat_smul
+assert_no_sorry ae_eval_countable_rat_linearCombination
+assert_no_sorry real_smul_of_rat_smul_of_continuous_ray
+assert_no_sorry real_smul_of_rat_smul_of_continuous
+assert_no_sorry ae_eval_countable_real_smul_of_ae_continuous
+assert_no_sorry real_linearCombination_of_rat_linearCombination_of_continuous
+assert_no_sorry ae_eval_countable_real_linearCombination_of_ae_continuous
 assert_no_sorry extendsAlg_map_coeFn_of_extends
 assert_no_sorry map_coeFn_eq_of_extends_of_extendsAlg
 assert_no_sorry gaussianLine
 assert_no_sorry gaussianLine_ae_eval_eq_mul_one
+assert_no_sorry gaussianLine_ae_eval_rat_eq_mul_one
 assert_no_sorry exists_nonlinear_matching_zero_one
+assert_no_sorry ratProjection
+assert_no_sorry ratProjection_ratCast
+assert_no_sorry ratProjection_one
+assert_no_sorry ratProjection_rat_add
+assert_no_sorry ratProjection_rat_smul
+assert_no_sorry ratProjection_sqrt_two
+assert_no_sorry ratProjection_not_real_smul_at_sqrt_two
+assert_no_sorry not_continuous_ratProjection
+assert_no_sorry exists_ratLinear_not_realLinear_at_sqrt_two
 
 -- Nothing here depends on `minlos_extension_axiom` or any other non-standard axiom.
 assert_pure_kernel marginal_comp
@@ -706,13 +971,33 @@ assert_pure_kernel ae_eval_zero
 assert_pure_kernel ae_eval_smul
 assert_pure_kernel ae_eval_add
 assert_pure_kernel ae_eval_sub
+assert_pure_kernel ae_eval_countable_linearCombination
+assert_pure_kernel ae_eval_countable_add
+assert_pure_kernel ae_eval_countable_sub
+assert_pure_kernel ae_eval_countable_rat_smul
+assert_pure_kernel ae_eval_countable_rat_linearCombination
+assert_pure_kernel real_smul_of_rat_smul_of_continuous_ray
+assert_pure_kernel real_smul_of_rat_smul_of_continuous
+assert_pure_kernel ae_eval_countable_real_smul_of_ae_continuous
+assert_pure_kernel real_linearCombination_of_rat_linearCombination_of_continuous
+assert_pure_kernel ae_eval_countable_real_linearCombination_of_ae_continuous
 assert_pure_kernel _root_.PhysProof.WeakDual.measurable_coeFn
 assert_pure_kernel extendsAlg_map_coeFn_of_extends
 assert_pure_kernel map_coeFn_eq_of_extends_of_extendsAlg
 assert_pure_kernel gaussianLine_ne_diracZero
 assert_pure_kernel gaussianLine_extension_law_one
 assert_pure_kernel gaussianLine_ae_eval_eq_mul_one
+assert_pure_kernel gaussianLine_ae_eval_rat_eq_mul_one
 assert_pure_kernel exists_nonlinear_matching_zero_one
+assert_pure_kernel ratProjection
+assert_pure_kernel ratProjection_ratCast
+assert_pure_kernel ratProjection_one
+assert_pure_kernel ratProjection_rat_add
+assert_pure_kernel ratProjection_rat_smul
+assert_pure_kernel ratProjection_sqrt_two
+assert_pure_kernel ratProjection_not_real_smul_at_sqrt_two
+assert_pure_kernel not_continuous_ratProjection
+assert_pure_kernel exists_ratLinear_not_realLinear_at_sqrt_two
 
 end PhysProof.CylindricalMeasure
 
@@ -727,9 +1012,12 @@ pins above are the gate; these lines only print the closure into the build log).
 #print axioms PhysProof.CylindricalMeasure.charFn_eq_integral_of_extendsAlg
 #print axioms PhysProof.CylindricalMeasure.map_linearCombination_sub_eq_dirac_zero
 #print axioms PhysProof.CylindricalMeasure.ae_eval_linearCombination
+#print axioms PhysProof.CylindricalMeasure.ae_eval_countable_rat_linearCombination
+#print axioms PhysProof.CylindricalMeasure.ae_eval_countable_real_linearCombination_of_ae_continuous
 #print axioms PhysProof.CylindricalMeasure.extendsAlg_map_coeFn_of_extends
 #print axioms PhysProof.CylindricalMeasure.map_coeFn_eq_of_extends_of_extendsAlg
 #print axioms PhysProof.CylindricalMeasure.gaussianLine_ne_diracZero
 #print axioms PhysProof.CylindricalMeasure.gaussianLine_extension_law_one
 #print axioms PhysProof.CylindricalMeasure.gaussianLine_ae_eval_eq_mul_one
+#print axioms PhysProof.CylindricalMeasure.exists_ratLinear_not_realLinear_at_sqrt_two
 
