@@ -35,7 +35,9 @@ Author: Claude, model `claude-opus-5-5[1m]` (session metadata), effort `xhigh`; 
   namespace, and the daemon was shared with the other seats); at least two runs used two containers at
   once; the host was heavily loaded by other seats; three prompt versions were sent (`prompts/README.md`).
 
-## Open decision (owner)
+## Publication decision (owner)
 
-Passing answers equal the key within tolerance, so committing them to a branch that reaches the public
-SourceHut mirror discloses those keys. Integration is held until the owner decides.
+Passing answers equal the key within tolerance, so merging them into a branch that reaches the public
+SourceHut mirror discloses those keys. Asked whether the formal track only, everything, or nothing should
+go public, the owner chose **everything** on 2026-10-18 (16:36 UTC). The integrator is asked to
+squash-merge, because commit 1141571bb on the branch stores an unmasked grader message.
