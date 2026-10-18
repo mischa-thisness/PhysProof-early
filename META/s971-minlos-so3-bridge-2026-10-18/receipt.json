@@ -1,0 +1,24 @@
+{
+  "task": "s971-minlos-so3-bridge",
+  "session": 971,
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "branch": "gemini/s971-minlos-so3-bridge",
+  "base_sha": "11913722933a7d9214e1c5e78b3c6b544b093f2f",
+  "owned_paths": [
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+    "META/s971-minlos-so3-bridge-2026-10-18/receipt.json"
+  ],
+  "declarations_added": {
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean": 25,
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean": 51,
+    "total_new_pure_kernel": 76
+  },
+  "validation": {
+    "command": "LAKE_NO_EMIT=1 bash ../../scripts/lake-build.sh PhysProof.Analysis.Measure.CylindricalExtension PhysProof.Algebra.LieGroup.SU2Sphere",
+    "jobs": 8272,
+    "exit_code": 0,
+    "sorries": 0,
+    "non_standard_axioms": 0
+  }
+}
