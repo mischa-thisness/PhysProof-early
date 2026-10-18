@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-17T18:28:12-06:00 -->
+<!-- Last updated: 2026-10-17T18:37:39-06:00 -->
 
 ## Current Project State
 

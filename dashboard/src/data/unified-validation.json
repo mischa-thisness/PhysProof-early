@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_fingerprint": "46b7cc65f6ba09da77dc80fcc95c2c07360cd4647bcf229b295313706a6f3a9e",
+  "source_fingerprint": "ba020318354d47cdc6f3ad470aa3bf7ce61a184f0b890d819e2884b33fea15e8",
   "hub": {
     "name": "PhysProof.unified_validation_with_quantum_protocols",
     "file": "PhysProof/Validation/Unified.lean",
@@ -38,7 +38,7 @@
   "counts": {
     "rows": 365,
     "registered": 261,
-    "reviewed": 14,
+    "reviewed": 12,
     "source_audited": 0,
     "predictions": 249,
     "bands": 60,
@@ -2090,27 +2090,27 @@
       "measurement": {
         "name": "PhysProof.depicciotto_1997_fqhe_quasiparticle_charge_third",
         "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-        "line": 223
+        "line": 224
       },
       "claims": [
         {
           "name": "PhysProof.dePicciotto1997FQHETest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 348,
+          "line": 349,
           "kind": "prediction",
           "bound": "Set.Icc (25/100) (40/100)"
         },
         {
           "name": "PhysProof.fqhe_outside_laughlin_band_falsified",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 278,
+          "line": 279,
           "kind": "refutation",
           "bound": "((Set.Icc (25/100 : ℝ) (40/100))ᶜ)"
         },
         {
           "name": "PhysProof.fqhe_half_charge_falsified",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 380,
+          "line": 381,
           "kind": "refutation",
           "bound": "(Set.Ici (1/2 : ℝ))"
         }
@@ -2121,12 +2121,12 @@
         {
           "name": "PhysProof.laughlin_fraction_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 563
+          "line": 564
         },
         {
           "name": "PhysProof.dolev_fraction_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 632
+          "line": 633
         }
       ],
       "review_status": "unreviewed",
@@ -2134,14 +2134,14 @@
         {
           "name": "PhysProof.depicciotto_1997_fqhe_quasiparticle_charge_third",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 223,
+          "line": 224,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.dePicciotto1997FQHETest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 348,
+          "line": 349,
           "kind": "prediction",
           "bound": "Set.Icc (25/100) (40/100)",
           "role": "comparison",
@@ -2179,13 +2179,13 @@
       "measurement": {
         "name": "PhysProof.dolev_2008_fqhe_quasiparticle_charge_quarter",
         "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-        "line": 237
+        "line": 238
       },
       "claims": [
         {
           "name": "PhysProof.dolev2008FQHETest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 355,
+          "line": 356,
           "kind": "prediction",
           "bound": "Set.Icc (15/100) (35/100)"
         }
@@ -2196,12 +2196,12 @@
         {
           "name": "PhysProof.laughlin_fraction_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 563
+          "line": 564
         },
         {
           "name": "PhysProof.dolev_fraction_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 632
+          "line": 633
         }
       ],
       "review_status": "unreviewed",
@@ -2209,14 +2209,14 @@
         {
           "name": "PhysProof.dolev_2008_fqhe_quasiparticle_charge_quarter",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 237,
+          "line": 238,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.dolev2008FQHETest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 355,
+          "line": 356,
           "kind": "prediction",
           "bound": "Set.Icc (15/100) (35/100)",
           "role": "comparison",
@@ -2254,13 +2254,13 @@
       "measurement": {
         "name": "PhysProof.laughlin_1983_fqhe_fractional_charge_third",
         "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-        "line": 251
+        "line": 252
       },
       "claims": [
         {
           "name": "PhysProof.laughlin1983FQHETest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 362,
+          "line": 363,
           "kind": "prediction",
           "bound": "Set.Icc (332/1000) (334/1000)"
         }
@@ -2271,12 +2271,12 @@
         {
           "name": "PhysProof.laughlin_fraction_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 563
+          "line": 564
         },
         {
           "name": "PhysProof.dolev_fraction_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 632
+          "line": 633
         }
       ],
       "review_status": "unreviewed",
@@ -2284,14 +2284,14 @@
         {
           "name": "PhysProof.laughlin_1983_fqhe_fractional_charge_third",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 251,
+          "line": 252,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.laughlin1983FQHETest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-          "line": 362,
+          "line": 363,
           "kind": "prediction",
           "bound": "Set.Icc (332/1000) (334/1000)",
           "role": "comparison",
@@ -5954,20 +5954,20 @@
       "measurement": {
         "name": "PhysProof.cow_neutron_phase_ratio",
         "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
-        "line": 99
+        "line": 100
       },
       "claims": [
         {
           "name": "PhysProof.cowNeutronPhaseTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
-          "line": 150,
+          "line": 151,
           "kind": "prediction",
           "bound": "Set.Icc (99 / 100) (101 / 100)"
         },
         {
           "name": "PhysProof.cow_neutron_phase_ep_deficit_falsified",
           "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
-          "line": 161,
+          "line": 162,
           "kind": "refutation",
           "bound": "(Set.Icc 0 (95 / 100))"
         }
@@ -5980,14 +5980,14 @@
         {
           "name": "PhysProof.cow_neutron_phase_ratio",
           "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
-          "line": 99,
+          "line": 100,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.cowNeutronPhaseTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
-          "line": 150,
+          "line": 151,
           "kind": "prediction",
           "bound": "Set.Icc (99 / 100) (101 / 100)",
           "role": "comparison",
@@ -7726,20 +7726,20 @@
       "measurement": {
         "name": "PhysProof.toyabe_info_engine_work_ratio",
         "file": "PhysProof/Validation/InformationEngineTest.lean",
-        "line": 235
+        "line": 236
       },
       "claims": [
         {
           "name": "PhysProof.toyabeInfoEngineTest_consistent",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 368,
+          "line": 369,
           "kind": "prediction",
           "bound": "Set.Icc 0 (7/10)"
         },
         {
           "name": "PhysProof.toyabe_trans_szilard_extraction_falsified",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 455,
+          "line": 456,
           "kind": "refutation",
           "bound": "(Set.Ici (8/10 : ℝ))"
         }
@@ -7750,17 +7750,17 @@
         {
           "name": "PhysProof.toyabe_fraction_of_ceiling_matches_derived",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 300
+          "line": 301
         },
         {
           "name": "PhysProof.szilard_ceiling_matches_derived",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 408
+          "line": 409
         },
         {
           "name": "PhysProof.toyabe_koski_exact_szilard_band_matches_derived",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 426
+          "line": 427
         }
       ],
       "review_status": "unreviewed",
@@ -7768,14 +7768,14 @@
         {
           "name": "PhysProof.toyabe_info_engine_work_ratio",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 235,
+          "line": 236,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.toyabeInfoEngineTest_consistent",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 368,
+          "line": 369,
           "kind": "prediction",
           "bound": "Set.Icc 0 (7/10)",
           "role": "comparison",
@@ -7813,13 +7813,13 @@
       "measurement": {
         "name": "PhysProof.koski_set_demon_work_ratio",
         "file": "PhysProof/Validation/InformationEngineTest.lean",
-        "line": 256
+        "line": 257
       },
       "claims": [
         {
           "name": "PhysProof.koskiSETDemonTest_consistent",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 374,
+          "line": 375,
           "kind": "prediction",
           "bound": "Set.Icc 0 (7/10)"
         }
@@ -7830,17 +7830,17 @@
         {
           "name": "PhysProof.toyabe_fraction_of_ceiling_matches_derived",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 300
+          "line": 301
         },
         {
           "name": "PhysProof.szilard_ceiling_matches_derived",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 408
+          "line": 409
         },
         {
           "name": "PhysProof.toyabe_koski_exact_szilard_band_matches_derived",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 426
+          "line": 427
         }
       ],
       "review_status": "unreviewed",
@@ -7848,14 +7848,14 @@
         {
           "name": "PhysProof.koski_set_demon_work_ratio",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 256,
+          "line": 257,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.koskiSETDemonTest_consistent",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 374,
+          "line": 375,
           "kind": "prediction",
           "bound": "Set.Icc 0 (7/10)",
           "role": "comparison",
@@ -7893,13 +7893,13 @@
       "measurement": {
         "name": "PhysProof.szilard_theoretical_ceiling",
         "file": "PhysProof/Validation/InformationEngineTest.lean",
-        "line": 270
+        "line": 271
       },
       "claims": [
         {
           "name": "PhysProof.szilardCeilingTest_consistent",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 380,
+          "line": 381,
           "kind": "prediction",
           "bound": "Set.Icc (692/1000) (694/1000)"
         }
@@ -7910,17 +7910,17 @@
         {
           "name": "PhysProof.toyabe_fraction_of_ceiling_matches_derived",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 300
+          "line": 301
         },
         {
           "name": "PhysProof.szilard_ceiling_matches_derived",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 408
+          "line": 409
         },
         {
           "name": "PhysProof.toyabe_koski_exact_szilard_band_matches_derived",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 426
+          "line": 427
         }
       ],
       "review_status": "unreviewed",
@@ -7928,14 +7928,14 @@
         {
           "name": "PhysProof.szilard_theoretical_ceiling",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 270,
+          "line": 271,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.szilardCeilingTest_consistent",
           "file": "PhysProof/Validation/InformationEngineTest.lean",
-          "line": 380,
+          "line": 381,
           "kind": "prediction",
           "bound": "Set.Icc (692/1000) (694/1000)",
           "role": "comparison",
@@ -12328,7 +12328,7 @@
           {
             "name": "PhysProof.hydrogen_refutes_finite_mass_band",
             "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
-            "line": 404,
+            "line": 412,
             "label": "Additional failed comparison using the same centroid"
           }
         ]
@@ -12356,7 +12356,7 @@
         {
           "name": "PhysProof.hydrogen_refutes_finite_mass_band",
           "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
-          "line": 404,
+          "line": 412,
           "kind": "refutation",
           "bound": "hydrogenFiniteMassBand"
         }
@@ -12370,7 +12370,7 @@
           "line": 170
         }
       ],
-      "review_status": "reviewed_bound",
+      "review_status": "stale_review",
       "trail": [
         {
           "name": "PhysProof.rydbergTransition",
@@ -12508,7 +12508,7 @@
         {
           "name": "PhysProof.hydrogen_refutes_finite_mass_band",
           "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
-          "line": 404,
+          "line": 412,
           "role": "comparison",
           "label": "The retained finite-mass model still fails the recorded interval"
         },
@@ -19319,20 +19319,20 @@
       "measurement": {
         "name": "PhysProof.somaschi2016_g2",
         "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
-        "line": 120
+        "line": 121
       },
       "claims": [
         {
           "name": "PhysProof.somaschi2016AntibunchingTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
-          "line": 137,
+          "line": 138,
           "kind": "prediction",
           "bound": "Set.Ico 0 1"
         },
         {
           "name": "PhysProof.somaschi2016_refutes_classical_band",
           "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
-          "line": 150,
+          "line": 151,
           "kind": "refutation",
           "bound": "(Set.Ici 1)"
         }
@@ -19343,15 +19343,15 @@
         {
           "name": "PhysProof.somaschi2016_window_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
-          "line": 157
+          "line": 158
         }
       ],
-      "review_status": "reviewed_bound",
+      "review_status": "stale_review",
       "trail": [
         {
           "name": "PhysProof.FiniteIntensityModel.one_le_g2",
           "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
-          "line": 86,
+          "line": 87,
           "role": "law",
           "label": "Classical floor from weighted variance"
         },
@@ -19365,21 +19365,21 @@
         {
           "name": "PhysProof.somaschi2016_excludes_classical_intensity",
           "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
-          "line": 145,
+          "line": 146,
           "role": "bridge",
           "label": "Recorded interval excludes all finite intensity models"
         },
         {
           "name": "PhysProof.somaschi2016_g2",
           "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
-          "line": 120,
+          "line": 121,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.somaschi2016AntibunchingTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
-          "line": 137,
+          "line": 138,
           "kind": "prediction",
           "bound": "Set.Ico 0 1",
           "role": "comparison",
@@ -20631,27 +20631,27 @@
       "measurement": {
         "name": "PhysProof.hom_dip_hom_1987",
         "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-        "line": 174
+        "line": 179
       },
       "claims": [
         {
           "name": "PhysProof.homDipTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 314,
+          "line": 316,
           "kind": "prediction",
           "bound": "Set.Icc (78 / 100 : ℝ) (88 / 100)"
         },
         {
           "name": "PhysProof.hom_1987_within_observation_window",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 235,
+          "line": 239,
           "kind": "band",
           "bound": "(Set.Icc (78 / 100 : ℝ) (88 / 100))"
         },
         {
           "name": "PhysProof.classical_hom_interval_falsified",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 267,
+          "line": 270,
           "kind": "refutation",
           "bound": "(Set.Icc (0 : ℝ) (1 / 2))"
         }
@@ -20662,17 +20662,17 @@
         {
           "name": "PhysProof.hom_classical_ceiling_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 480
+          "line": 482
         },
         {
           "name": "PhysProof.hom_bosonic_ideal_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 545
+          "line": 547
         },
         {
           "name": "PhysProof.hom_polarization_visibility_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 559
+          "line": 561
         }
       ],
       "review_status": "unreviewed",
@@ -20680,14 +20680,14 @@
         {
           "name": "PhysProof.hom_dip_hom_1987",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 174,
+          "line": 179,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.homDipTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 314,
+          "line": 316,
           "kind": "prediction",
           "bound": "Set.Icc (78 / 100 : ℝ) (88 / 100)",
           "role": "comparison",
@@ -20725,27 +20725,27 @@
       "measurement": {
         "name": "PhysProof.hom_dip_on_chip_modern",
         "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-        "line": 196
+        "line": 200
       },
       "claims": [
         {
           "name": "PhysProof.homDipModernTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 339,
+          "line": 341,
           "kind": "prediction",
           "bound": "Set.Icc (98 / 100 : ℝ) (100 / 100)"
         },
         {
           "name": "PhysProof.hom_modern_near_unity",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 254,
+          "line": 257,
           "kind": "band",
           "bound": "(Set.Icc (98 / 100 : ℝ) (100 / 100))"
         },
         {
           "name": "PhysProof.classical_strongly_falsified",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 285,
+          "line": 288,
           "kind": "refutation",
           "bound": "(Set.Icc (0 : ℝ) (1 / 2))"
         }
@@ -20756,17 +20756,17 @@
         {
           "name": "PhysProof.hom_classical_ceiling_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 480
+          "line": 482
         },
         {
           "name": "PhysProof.hom_bosonic_ideal_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 545
+          "line": 547
         },
         {
           "name": "PhysProof.hom_polarization_visibility_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 559
+          "line": 561
         }
       ],
       "review_status": "unreviewed",
@@ -20774,14 +20774,14 @@
         {
           "name": "PhysProof.hom_dip_on_chip_modern",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 196,
+          "line": 200,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.homDipModernTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 339,
+          "line": 341,
           "kind": "prediction",
           "bound": "Set.Icc (98 / 100 : ℝ) (100 / 100)",
           "role": "comparison",
@@ -20798,7 +20798,7 @@
     },
     {
       "name": "hom_classical_ceiling",
-      "display_name": "Classical (distinguishable-photon) ceiling on HOM visibility",
+      "display_name": "Classical field HOM visibility ceiling (conditional phase model)",
       "lean_def": "hom_classical_ceiling",
       "value": 0.5,
       "uncertainty": 0.0,
@@ -20819,13 +20819,13 @@
       "measurement": {
         "name": "PhysProof.hom_classical_ceiling",
         "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-        "line": 212
+        "line": 216
       },
       "claims": [
         {
           "name": "PhysProof.homClassicalCeilingTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 362,
+          "line": 364,
           "kind": "prediction",
           "bound": "Set.Icc (0 : ℝ) (1 / 2)"
         }
@@ -20836,17 +20836,17 @@
         {
           "name": "PhysProof.hom_classical_ceiling_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 480
+          "line": 482
         },
         {
           "name": "PhysProof.hom_bosonic_ideal_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 545
+          "line": 547
         },
         {
           "name": "PhysProof.hom_polarization_visibility_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 559
+          "line": 561
         }
       ],
       "review_status": "unreviewed",
@@ -20854,14 +20854,14 @@
         {
           "name": "PhysProof.hom_classical_ceiling",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 212,
+          "line": 216,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.homClassicalCeilingTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 362,
+          "line": 364,
           "kind": "prediction",
           "bound": "Set.Icc (0 : ℝ) (1 / 2)",
           "role": "comparison",
@@ -21579,7 +21579,7 @@
       "uncertainty": 0.002,
       "unit": "dimensionless (state fidelity F)",
       "theory_bound": "[0.5, 1]",
-      "theory_bound_name": "GHZ-class biseparability threshold to unit fidelity",
+      "theory_bound_name": "Balanced GHZ target biseparability threshold to unit fidelity",
       "reference": "Chen et al., Science Bulletin 64, 580-585 (2019)",
       "doi": "10.1016/j.scib.2019.03.032",
       "year": 2019,
@@ -21594,13 +21594,13 @@
       "measurement": {
         "name": "PhysProof.qdPhotonicBranchingFidelityA",
         "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-        "line": 190
+        "line": 194
       },
       "claims": [
         {
           "name": "PhysProof.qdPhotonicObjectivityTestA_consistent",
           "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-          "line": 274,
+          "line": 278,
           "kind": "prediction",
           "bound": "Set.Icc (1/2) 1"
         }
@@ -21613,14 +21613,14 @@
         {
           "name": "PhysProof.qdPhotonicBranchingFidelityA",
           "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-          "line": 190,
+          "line": 194,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.qdPhotonicObjectivityTestA_consistent",
           "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-          "line": 274,
+          "line": 278,
           "kind": "prediction",
           "bound": "Set.Icc (1/2) 1",
           "role": "comparison",
@@ -21643,7 +21643,7 @@
       "uncertainty": 0.004,
       "unit": "dimensionless (state fidelity F)",
       "theory_bound": "[0.5, 1]",
-      "theory_bound_name": "GHZ-class biseparability threshold to unit fidelity",
+      "theory_bound_name": "Legacy numerical window; not a B-specific entanglement witness",
       "reference": "Chen et al., Science Bulletin 64, 580-585 (2019)",
       "doi": "10.1016/j.scib.2019.03.032",
       "year": 2019,
@@ -21658,13 +21658,13 @@
       "measurement": {
         "name": "PhysProof.qdPhotonicBranchingFidelityB",
         "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-        "line": 202
+        "line": 206
       },
       "claims": [
         {
           "name": "PhysProof.qdPhotonicObjectivityTestB_consistent",
           "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-          "line": 291,
+          "line": 296,
           "kind": "prediction",
           "bound": "Set.Icc (1/2) 1"
         }
@@ -21677,14 +21677,14 @@
         {
           "name": "PhysProof.qdPhotonicBranchingFidelityB",
           "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-          "line": 202,
+          "line": 206,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.qdPhotonicObjectivityTestB_consistent",
           "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-          "line": 291,
+          "line": 296,
           "kind": "prediction",
           "bound": "Set.Icc (1/2) 1",
           "role": "comparison",
@@ -21722,7 +21722,7 @@
       "measurement": {
         "name": "PhysProof.qdPhotonicPointerCoherenceA",
         "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-        "line": 215
+        "line": 219
       },
       "claims": [],
       "registered": false,
@@ -21733,7 +21733,7 @@
         {
           "name": "PhysProof.qdPhotonicPointerCoherenceA",
           "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-          "line": 215,
+          "line": 219,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -21762,7 +21762,7 @@
       "measurement": {
         "name": "PhysProof.qdPhotonicPointerCoherenceB",
         "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-        "line": 228
+        "line": 232
       },
       "claims": [],
       "registered": false,
@@ -21773,7 +21773,7 @@
         {
           "name": "PhysProof.qdPhotonicPointerCoherenceB",
           "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-          "line": 228,
+          "line": 232,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -21802,13 +21802,13 @@
       "measurement": {
         "name": "PhysProof.sorkin_kappa_kauten2017",
         "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
-        "line": 154
+        "line": 155
       },
       "claims": [
         {
           "name": "PhysProof.sorkinKautenTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
-          "line": 205,
+          "line": 206,
           "kind": "prediction",
           "bound": "Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4)"
         }
@@ -21819,7 +21819,7 @@
         {
           "name": "PhysProof.sorkin_kappa_kauten_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
-          "line": 227
+          "line": 228
         }
       ],
       "review_status": "unreviewed",
@@ -21827,14 +21827,14 @@
         {
           "name": "PhysProof.sorkin_kappa_kauten2017",
           "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
-          "line": 154,
+          "line": 155,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.sorkinKautenTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
-          "line": 205,
+          "line": 206,
           "kind": "prediction",
           "bound": "Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4)",
           "role": "comparison",
@@ -21872,13 +21872,13 @@
       "measurement": {
         "name": "PhysProof.sorkin_kappa_sinha2010",
         "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
-        "line": 175
+        "line": 176
       },
       "claims": [
         {
           "name": "PhysProof.sorkinSinhaTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
-          "line": 211,
+          "line": 212,
           "kind": "prediction",
           "bound": "Set.Icc (-(1 : ℝ) / 40) (1 / 40)"
         }
@@ -21889,7 +21889,7 @@
         {
           "name": "PhysProof.sorkin_kappa_kauten_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
-          "line": 227
+          "line": 228
         }
       ],
       "review_status": "unreviewed",
@@ -21897,14 +21897,14 @@
         {
           "name": "PhysProof.sorkin_kappa_sinha2010",
           "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
-          "line": 175,
+          "line": 176,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.sorkinSinhaTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
-          "line": 211,
+          "line": 212,
           "kind": "prediction",
           "bound": "Set.Icc (-(1 : ℝ) / 40) (1 / 40)",
           "role": "comparison",

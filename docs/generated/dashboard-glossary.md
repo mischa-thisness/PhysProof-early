@@ -173,7 +173,7 @@ Source review needs renewal · source changed: docs/COORDINATION.md
 <p>Source: <code>DIRECTIVES.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
+Source review needs renewal · source changed: DIRECTIVES.md
 
 ## permanent admission {#permanent-admission}
 
@@ -3074,7 +3074,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Specified normalization a
 <p>PhysProof’s curated module relationships, compiler reference edges and proof-term axiom closures are distinct evidence. The Atlas condenses strongly connected components when calculating depth.</p>
 <p>A drawn or curated edge is not by itself evidence that the kernel used that declaration; the provenance of the graph determines what its paths mean.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Confirmed the DAG definition but clarified that a reference graph may need SCC condensation.
+Source review needs renewal · source changed: scripts/build-proof-atlas.py
 
 ## algebraic connectivity (Fiedler value) {#algebraic-connectivity}
 
@@ -3168,7 +3168,7 @@ Source review needs renewal · source changed: dashboard/src/html/client-app.js
 <p>Its reference edges show recorded mentions, which can omit dependencies introduced by automation. Missing or stale inputs are a coverage limitation; the map is not the full proof-term axiom closure.</p>
 <p>Intuition: the map lets readers explore statements and their recorded connections. Distance, size and color summarize chosen data fields, not mathematical difficulty or independent scientific verification.</p>
 
-Source review needs renewal · source changed: dashboard/src/atlas/main.js
+Source review needs renewal · source changed: scripts/build-proof-atlas.py; source changed: dashboard/src/atlas/main.js
 
 ## bedrock (Mathlib and Lean core) {#bedrock}
 
@@ -3177,7 +3177,7 @@ Source review needs renewal · source changed: dashboard/src/atlas/main.js
 <p>A node with no recorded internal dependencies has depth zero. That does not mean its complete proof foundation is visible, nor that every external declaration is an unproved assumption.</p>
 <p>Intuition: imported mathematics is ground outside the project’s own map. Its verification and axiom dependencies remain relevant even when it is drawn as a single region.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Clarified external provenance and zero-depth convention without implying that absence of references proves a complete foundation.
+Source review needs renewal · source changed: scripts/build-proof-atlas.py
 
 ## dependency depth (steps above bedrock) {#dependency-depth}
 
@@ -3187,7 +3187,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Clarified external proven
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · SCC condensation precedes longest-path depth, and stale uncensused depths can remain unknown.
+Source review needs renewal · source changed: scripts/build-proof-atlas.py
 
 ## fan-in (how much rests on a declaration) {#fan-in}
 
@@ -3196,7 +3196,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · SCC condensation precedes
 
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · In-degree counts unique internal declaration reference edges; out-degree is the dual.
+Source review needs renewal · source changed: scripts/build-proof-atlas.py
 
 ## kernel-pure (proved from bedrock alone) {#kernel-pure}
 
@@ -3232,7 +3232,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed nothing-hidden/ev
 <p>The layout allocates angular share using the square root of declaration count so smaller groups remain visible. Region boundaries are editorial organization; dependency edges freely cross them.</p>
 <p>Intuition: continents are chapter divisions on a mathematical map, not barriers in the mathematics or evidence of completed proofs.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Qualified runtime counts and removed claim that graph-audit necessarily runs every session.
+Source review needs renewal · source changed: scripts/build-proof-atlas.py
 
 ## proof lineage (the ancestry cone) {#proof-lineage}
 
@@ -3250,7 +3250,7 @@ Source review needs renewal · source changed: dashboard/src/atlas/main.js
 <p>Its initial angle follows the weighted directions of its users. Widely spread usage places it nearer the center, followed by layout adjustment; it need not sit at the exact center.</p>
 <p>Intuition: a bright landmark helps locate heavily reused imported material. Frequency of recorded use favors ubiquitous types and helpers, and does not directly measure theorem depth or physical importance.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected exact-centre positioning claim; actual radius includes an offset and layout repulsion.
+Source review needs renewal · source changed: scripts/build-proof-atlas.py
 
 ## time-lapse (the atlas over sessions) {#time-lapse}
 
@@ -3259,7 +3259,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected exact-centre po
 <p>The renderer uses birth and available proof-history fields to vary visibility and status. This is an approximate historical view of the current dataset, not a checkout of every past declaration or proof.</p>
 <p>Intuition: the map grows along a timeline, but a statement added late to an old file can inherit the file’s earlier birthday. Unknown and reconstructed dates should not be read as exact authorship timestamps.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Added interpolation/unknown-history limits; current declarations inherit file birth and do not reconstruct exact old source.
+Source review needs renewal · source changed: scripts/build-proof-atlas.py
 
 ## the Book (atlas companion) {#atlas-book}
 
@@ -3277,7 +3277,7 @@ Source review needs renewal · source changed: dashboard/src/atlas/main.js
 <p>The player advances through user controls and announces changes for assistive technology. A route is an authored explanation, not a proof that its narrative order is the full logical dependency order.</p>
 <p>Intuition: a walking tour introduces selected landmarks. The narration is fixed content and does not establish additional results beyond the cited statements.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Confirmed user-paced route navigation; qualified compiled narration and older-payload fallback.
+Source review needs renewal · source changed: scripts/build-proof-atlas.py
 
 ## frontier (ready to be closed) {#atlas-frontier}
 
@@ -3294,7 +3294,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the prerequisit
 <p>The identifier helps compare payloads; it is not an exact Git revision or an independent proof certificate. The displayed graph can omit dependencies, and its area and density describe layout rather than evidence.</p>
 <p>Intuition: two drawing styles can show the same dataset. For reproducibility, use the full source and verification receipts alongside the payload identity.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the claim that an abbreviated drawing hash guarantees identical entire proof state.
+Source review needs renewal · source changed: scripts/build-proof-atlas.py
 
 ## empirical lens (atlas) {#empirical-lens}
 
@@ -3303,7 +3303,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the claim that 
 <p>Self-banded, zero-width, negated and other exceptional claims need their own classifications. A tight interval is not automatically an independent prediction, and color does not verify a source measurement or the model’s applicability.</p>
 <p>Intuition: the view helps find where a claim is tightly constrained or has generous room. Inspect the numeric bound, source and role of the measurement before drawing a scientific conclusion.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Replaced target-size metaphor with the precise heuristic and its model/source limits.
+Source review needs renewal · source changed: scripts/build-proof-atlas.py
 
 ## band-dot (atlas mark) {#band-dot}
 
@@ -3312,7 +3312,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Replaced target-size meta
 <p>The source values may be exact rational strings, but drawing uses floating-point coordinates and the compact glyph uses quantized positions. Values beyond the band can be represented by endpoint markers; the tiny slit is not a precision scale.</p>
 <p>Intuition: the mark is a signpost toward the actual numbers. Read the bound, uncertainty convention and claim type in the detail panel; the bead alone cannot establish containment of the entire interval.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the claim that the bead’s drawn position is exact; numeric source text and visual encoding are distinct.
+Source review needs renewal · source changed: scripts/build-proof-atlas.py
 
 ## evidence flood (atlas) {#evidence-flood}
 
@@ -3651,7 +3651,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The script reads expected
 <p>Source: <code>DIRECTIVES.md</code></p>
 
 
-Source review needs renewal · source changed: docs/COORDINATION.md
+Source review needs renewal · source changed: DIRECTIVES.md; source changed: docs/COORDINATION.md
 
 ## directives {#directives}
 
@@ -3661,7 +3661,7 @@ Source review needs renewal · source changed: docs/COORDINATION.md
 <p>Source: <code>DIRECTIVES.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
+Source review needs renewal · source changed: DIRECTIVES.md
 
 ## proposal queue {#proposal-queue}
 
@@ -3689,7 +3689,7 @@ Source reviewed 2026-10-13 at revision 359e06189ca4 · The generated snapshot ag
 <p>The temporal helper identifies the latest recorded session end from a dated <code>session_end</code> event or an explicit epoch on a session-end log record. Without valid evidence, the end time remains unknown. A reset countdown is not a measure of remaining intellectual work or authorization to stop.</p>
 <p>It is a clock and a bookmark, not a reliable measurement of progress.</p>
 
-Source reviewed 2026-10-13 at revision 359e06189ca4 · The old mtime sentence is false for this candidate: only dated session_end records or explicit epochs establish prior completion; missing evidence remains unknown. Reset countdown remains neither work progress nor permission to stop. Local source review; external access dates, where present, are inherited rather than re-fetched.
+Source review needs renewal · source changed: DIRECTIVES.md
 
 ## meta-review loop {#meta-review}
 
