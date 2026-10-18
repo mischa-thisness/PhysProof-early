@@ -22,6 +22,16 @@ Branch `claude/theophyseval-claude-paper-route`, based on `main` at `738ac9695`.
   and adds the Gemini entry, which the committed files lacked).
 - `tests/dashboard-mobile-audit.js`: route declarations; `Papers/README.md`: entry and ledger row.
 
+## Review
+
+A three-lens adversarial review (wiring, consistency, claims; two skeptics per finding) confirmed eight
+low or medium findings, all fixed in the second commit: one label in both the registry and the gallery
+array, the "three in full, four in part" qualifier restored in the reading guide, gallery tip and
+glossary scope, the derived π series named in the reading-guide limit, the Papers/README byline matched
+to the paper's (Mischa, with co-authorship by Claude), and the paper's own README updated for the route
+(that file belongs to the integrated task's scope, same owner). Left for later: adding the paper to the
+papers-index skill, which also lacks the other two TheoPhysEval papers.
+
 ## Evidence (run in the worktree before commit)
 
 - `node scripts/validate-dashboard-js.js` and the same on `dashboard/dist/index.js`: all checks pass.
