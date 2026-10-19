@@ -42,3 +42,7 @@ The material change in understanding was that rational encoding is ranked, despi
 Next is a separate claimed Gaussian-integer matrix layer: computable finite determinant and Hermiticity tests. The finite-lattice axiom still needs its matrix assembly bridge, explicit spectral separation and a finite threshold decision argument. The six-retirement combined candidate remains untouched.
 
 In plain language, a rational number has a numerator-and-denominator record and a catalogue number. This proof supplies an effective lookup between the two. Confidence: 90/100. The catalogue is infinite, and this argument proves termination rather than a practical running-time estimate.
+
+## Fixed source checkpoint
+
+The checked source and initial evidence were committed with normal hooks and GPG signing as a265d71c642dd272bf9a9de658526cdc3625af2f and pushed to the worker branch. The subsequent commit changes evidence only and records the final independent review; the source hash and build15 remain identical. Neither commit is a main integration or a publication.
