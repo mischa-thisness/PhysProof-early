@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "shared_directory": "/home/mischa/projects/PhysProof/.git/physproof-coordination",
+  "tasks": [
+    {
+      "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+      "branch": "codex/axiom-psu-normal-reduction-2026-10-18",
+      "created_at": "2026-10-18T23:55:23.684380+00:00",
+      "dependencies": [],
+      "evidence": [],
+      "expires_at": 1792396523.6843936,
+      "heartbeat_at": "2026-10-18T23:55:23.684391+00:00",
+      "history": [],
+      "owner": "Codex PSU normal reduction worker",
+      "scopes": [
+        "META/axiom-psu-normal-reduction-2026-10-18",
+        "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryNormalReduction.lean"
+      ],
+      "session_id": null,
+      "state": "active",
+      "task": "axiom-psu-normal-reduction-2026-10-18",
+      "worktree": "/home/mischa/.codex/worktrees/axiom-psu-normal-reduction/PhysProof",
+      "stale": false
+    },
+    {
+      "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+      "branch": "codex/axiom-special-unitary-diagonal-2026-10-18",
+      "created_at": "2026-10-18T23:55:53.595721+00:00",
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "5c20e070dca166eb2a00a59025699071e3c2f9cd",
+          "head": "b7b62c58e480ea76cad9f1f116f5b25207579010",
+          "path": "META/axiom-special-unitary-diagonal-2026-10-18/README.md",
+          "sha256": "b7a9f6458ff5891c64f2c3abcce6b7b30e8aba1c7b0e813bcae0445fdddf3d46"
+        },
+        {
+          "blob": "c47a704d4de7b7e400de05da84efe3c393eec664",
+          "head": "b7b62c58e480ea76cad9f1f116f5b25207579010",
+          "path": "META/axiom-special-unitary-diagonal-2026-10-18/final-validation.json",
+          "sha256": "4f4ab556ab2e68b3b10e3ea07bbae6a9da294e56fcc0dfc393954f63c6e81c7d"
+        },
+        {
+          "blob": "c02eb2e0152e18191a3e0e90f78bf4d26d5591a9",
+          "head": "b7b62c58e480ea76cad9f1f116f5b25207579010",
+          "path": "META/axiom-special-unitary-diagonal-2026-10-18/build04.log",
+          "sha256": "cd41a3ad600327be76ba5cbcdf68c9104b1652bc79769f0507278377e1a306fd"
+        }
+      ],
+      "expires_at": 1792370025.314511,
+      "head": "b7b62c58e480ea76cad9f1f116f5b25207579010",
+      "heartbeat_at": "2026-10-19T00:03:45.314508+00:00",
+      "history": [
+        {
+          "action": "renew",
+          "at": "2026-10-19T00:03:45.314495+00:00",
+          "owner": "Codex SU(n) diagonal reduction worker",
+          "worktree": "/home/mischa/.codex/worktrees/axiom-special-unitary-diagonal/PhysProof"
+        },
+        {
+          "action": "submit",
+          "at": "2026-10-19T00:09:35.985859+00:00",
+          "head": "b7b62c58e480ea76cad9f1f116f5b25207579010",
+          "owner": "Codex SU(n) diagonal reduction worker",
+          "worktree": "/home/mischa/.codex/worktrees/axiom-special-unitary-diagonal/PhysProof"
+        }
+      ],
+      "owner": "Codex SU(n) diagonal reduction worker",
+      "scopes": [
+        "META/axiom-special-unitary-diagonal-2026-10-18",
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryDiagonalReduction.lean"
+      ],
+      "session_id": null,
+      "state": "submitted",
+      "task": "axiom-special-unitary-diagonal-2026-10-18",
+      "tree": "5563260ce1ff8c8dde13e060b9514aaf8177d189",
+      "worktree": "/home/mischa/.codex/worktrees/axiom-special-unitary-diagonal/PhysProof",
+      "stale": false
+    },
+    {
+      "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+      "branch": "codex/axiom-special-unitary-two-plane-2026-10-18",
+      "created_at": "2026-10-18T23:57:15.784537+00:00",
+      "dependencies": [],
+      "evidence": [],
+      "expires_at": 1792370161.7339118,
+      "heartbeat_at": "2026-10-19T00:06:01.733909+00:00",
+      "history": [
+        {
+          "action": "renew",
+          "at": "2026-10-19T00:06:01.733900+00:00",
+          "owner": "Codex special unitary two-plane worker",
+          "worktree": "/home/mischa/.codex/worktrees/axiom-special-unitary-two-plane/PhysProof"
+        }
+      ],
+      "owner": "Codex special unitary two-plane worker",
+      "scopes": [
+        "META/axiom-special-unitary-two-plane-2026-10-18",
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean"
+      ],
+      "session_id": null,
+      "state": "active",
+      "task": "axiom-special-unitary-two-plane-2026-10-18",
+      "worktree": "/home/mischa/.codex/worktrees/axiom-special-unitary-two-plane/PhysProof",
+      "stale": false
+    },
+    {
+      "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+      "branch": "codex/axiom-su-two-plane-generation-2026-10-18",
+      "created_at": "2026-10-19T00:08:44.372622+00:00",
+      "dependencies": [
+        "axiom-special-unitary-diagonal-2026-10-18",
+        "axiom-special-unitary-two-plane-2026-10-18"
+      ],
+      "evidence": [],
+      "expires_at": 1792375724.3726351,
+      "heartbeat_at": "2026-10-19T00:08:44.372632+00:00",
+      "history": [],
+      "owner": "Codex SU two-plane generation worker",
+      "scopes": [
+        "META/axiom-su-two-plane-generation-2026-10-18",
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean"
+      ],
+      "session_id": null,
+      "state": "active",
+      "task": "axiom-su-two-plane-generation-2026-10-18",
+      "worktree": "/home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof",
+      "stale": false
+    }
+  ]
+}
