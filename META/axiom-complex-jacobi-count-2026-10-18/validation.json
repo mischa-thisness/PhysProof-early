@@ -1,0 +1,24 @@
+{
+  "task": "axiom-complex-jacobi-count-2026-10-18",
+  "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "source_sha256": "05e066ba72ae7eac2b2d9c26aceccb1fe070f58f38ee68e8917b0ccacf257477",
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex complex Jacobi count worker\" PHYSPROOF_INVESTIGATION_ID=axiom-complex-jacobi-count-2026-10-18 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Analysis.Hermitian.ComplexJacobiCount",
+  "build": "build07.log",
+  "exit": 0,
+  "jobs": 3332,
+  "pure_kernel_guards": 12,
+  "inherited_warnings": "CauchyInterlacing: four long-line warnings",
+  "own_warnings": 0,
+  "session": null,
+  "private_cache": true,
+  "no_axiom_retired": true,
+  "failed_builds_preserved": [
+    "build01",
+    "build02",
+    "build04",
+    "build05",
+    "build06"
+  ],
+  "earlier_success": "build03 core count theorem",
+  "independent_review": "independent-review.md"
+}
