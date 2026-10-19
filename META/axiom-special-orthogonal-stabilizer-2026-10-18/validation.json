@@ -1,0 +1,42 @@
+{
+  "author": "Codex SO stabilizer worker",
+  "session_id": null,
+  "source_sha256": "28aa34a1a57117bfc07250e041b0ecbc22d112fffacab167485bb5711fc6711b",
+  "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialOrthogonalStabilizer",
+  "build": "build10.log",
+  "exit_code": 0,
+  "jobs": 8276,
+  "pure_kernel_guards": 10,
+  "dependencies": {
+    "reflections": "f386f84e18984c346e74e68143b12966f8e1c7ad",
+    "centralizer": "56c6ab33494a8dfe398ae2b41130043055dafdde",
+    "subspace": "9247da5cbbbb2e8e64652ec8194dc20f38cb3567",
+    "center": "f2addbb40cd49bfddc630f23723780e5640a0619"
+  },
+  "axioms_retired": 0,
+  "scope": "Targeted local build and strict transitive kernel guards; no independent clean replay, full-project integration or public deployment.",
+  "recorded_at": "2026-10-19T00:59:13.069827+00:00",
+  "log_sha256": "9f18ff00e8869f13e9234f3fe26d0a0147f6ef6955d15c02cf8f4640399390bc",
+  "audits": {
+    "conditional-form": {
+      "owned_findings": []
+    },
+    "exfalso-vacuous": {
+      "owned_findings": []
+    },
+    "axiom-discharge": {
+      "owned_findings": []
+    },
+    "unused-hypothesis": {
+      "owned_findings": []
+    }
+  },
+  "headline_axiom_closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "controls": [
+    "SO6 quarter turn is nonscalar by nonzero offdiagonal entry and has noncommuting fixed-pair witness"
+  ]
+}
