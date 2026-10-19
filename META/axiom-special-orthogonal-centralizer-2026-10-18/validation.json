@@ -1,0 +1,35 @@
+{
+  "author": "Codex special orthogonal centralizer worker",
+  "investigation_id": "axiom-special-orthogonal-centralizer-2026-10-18",
+  "session_id": null,
+  "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "branch": "codex/axiom-special-orthogonal-centralizer-2026-10-18",
+  "worktree": "/home/mischa/.codex/worktrees/axiom-special-orthogonal-centralizer/PhysProof",
+  "owned_paths": [
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalCentralizer.lean",
+    "META/axiom-special-orthogonal-centralizer-2026-10-18"
+  ],
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex special orthogonal centralizer worker\" PHYSPROOF_INVESTIGATION_ID=axiom-special-orthogonal-centralizer-2026-10-18 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialOrthogonalCentralizer",
+  "final_log": "build-05.log",
+  "result": "passed 8272 jobs",
+  "source_sha256": "f3140a5b9ca808309297055438b2b526cfcaeaddf72ae3edb0b222b35381bec9",
+  "log_sha256": "41735a42d11e9257a3f2f56a18281787d61ae30c177f205d208df6f61397cb8a",
+  "pure_kernel_guards": 9,
+  "headline_axiom_closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "new_source_scan_findings": {
+    "conditional-form-audit": 0,
+    "exfalso-vacuous-audit": 0,
+    "axiom-discharge-audit": 0,
+    "unused-hypothesis-audit": 0
+  },
+  "cache_worker_inode": 166070818,
+  "cache_canonical_inode": 1091549,
+  "cache_symlink": false,
+  "evidence_scope": "targeted local build and transitive axiom checks; not a full build, clean replay, integration, publication, or an additional axiom retirement",
+  "recorded_at": "2026-10-19T00:30:42.246683+00:00"
+}
