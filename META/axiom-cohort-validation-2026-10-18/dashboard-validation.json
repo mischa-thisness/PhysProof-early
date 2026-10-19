@@ -1,0 +1,36 @@
+{
+  "source_commit": "ee5b386b365b58be97f56b097580e02d2aa952d8",
+  "checked_at": "2026-10-19T00:03:00.486260+00:00",
+  "grade": "local snapshot bundle and browser smoke with API/CDN interception; not live-data or publication verification",
+  "build_command": "npm run build",
+  "build_log": "dashboard-build03.log",
+  "build_log_sha256": "af7912e03a90fafc3f0b8b74e90dd1caea50b7fa31a4a727bd8b5505af4c98da",
+  "build_exit_code": 0,
+  "smoke_command": "node tests/dashboard-smoke.js --url http://127.0.0.1:8797 --skip-server",
+  "soft_mode": false,
+  "smoke_exit_code": 0,
+  "pass_count": 16,
+  "soft_warning_count": 1,
+  "soft_warnings": [
+    "\u26a0 WARN: VIZ-D3-02: Fallback content renders when D3 blocked (soft) (graphic panels have content: false)"
+  ],
+  "smoke_log_sha256": "b144e36e547b3349a4abac8ab272c3bcae35f65b152f97d77437e2fc53ddff3d",
+  "bundle_sha256": "5a83a1f8cedf94ffe0a951164971a22e48118b76f1a38f1232f22c6b2b231f02",
+  "atlas_bundle_sha256": "c357b4db77728160ab6fa64c7dd71800ce004c3bb64886d4cd523d5881f371db",
+  "screenshots": {
+    "dashboard-screenshot.png": "d00b926c6237e30d34d70dcd17afb56c7f87a2c2c11b647cef3daf5221c50f50",
+    "narrative-screenshot.png": "39f05f78c62cf781945d2003d1af533a4a7e1748bd1cbc7d92dfc5d037587686",
+    "narrative-d3-screenshot.png": "50b55c18d33cc190e85f16f577e048117eda69c9ce7d13c60b3f0942e3f0130b",
+    "dashboard-contradiction-screenshot.png": "97693a1a4835f7d54a1a2a0424a146b4875b18ece75bc3a6a8ce311f9f7dda0f"
+  },
+  "snapshot_generated_changes": [
+    "dashboard/src/data/unified-validation.json",
+    "dashboard/src/html/glossary.js",
+    "docs/generated/dashboard-glossary.md"
+  ],
+  "candidate_tracked_worktree_changes": [],
+  "owned_server_stop_requested_pids": [
+    1662759
+  ],
+  "surface_trust_receipt": "Snapshot correctly retains verified=false: historical publication receipt does not cover current Lean inputs. No fabricated verified=true or canonical receipt update."
+}
