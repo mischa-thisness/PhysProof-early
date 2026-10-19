@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import PhysProof.Algebra.LieGroup.SpecialOrthogonalSubspace
+import PhysProof.Algebra.LieGroup.SpecialOrthogonalStabilizer
 import PhysProof.Util.AssertPureKernel
 
 /-!
@@ -452,7 +453,53 @@ theorem eq_top_of_noncommuting_fixed_pair
   rw [htop]
   trivial
 
+/-- Every normal subgroup of SO(n), n ≥ 5, is central or is the whole group.
+This is an abstract subgroup result; no closedness or connectedness is assumed. -/
+theorem normal_le_center_or_eq_top
+    (hSO3 : ∀ M : Subgroup (SpecialOrthogonalGroup 3), M.Normal → M ≠ ⊥ → M = ⊤)
+    {n : ℕ} (hn : 5 ≤ n) (N : Subgroup (SpecialOrthogonalGroup n)) [N.Normal] :
+    N ≤ Subgroup.center (SpecialOrthogonalGroup n) ∨ N = ⊤ := by
+  by_cases hcentral : N ≤ Subgroup.center (SpecialOrthogonalGroup n)
+  · exact Or.inl hcentral
+  right
+  rcases Nat.even_or_odd n with heven | hodd
+  · have hn6 : 6 ≤ n := by
+      obtain ⟨q, hq⟩ := heven
+      omega
+    have hex : ∃ A, A ∈ N ∧ A ∉ Subgroup.center (SpecialOrthogonalGroup n) := by
+      by_contra h
+      apply hcentral
+      intro A hA
+      by_contra hnot
+      exact h ⟨A, hA, hnot⟩
+    obtain ⟨A, hA, hnot⟩ := hex
+    have hscalar : ¬ ∃ μ : ℝ, A.val = μ • (1 : Matrix (Fin n) (Fin n) ℝ) := by
+      intro hs
+      exact hnot ((SpecialOrthogonalCenter.mem_center_iff_scalar (by omega) A).mpr hs)
+    obtain ⟨v, hv, B, hBv, hBAv, hcomm⟩ :=
+      SpecialOrthogonalStabilizer.exists_noncommuting_fixed_pair hn6 heven A hscalar
+    exact eq_top_of_noncommuting_fixed_pair hSO3 hn6 heven N A hA v hv B hBv hBAv hcomm
+  · apply normal_eq_top_of_odd hSO3 (by omega) hodd N
+    intro hbot
+    apply hcentral
+    simp only [hbot, bot_le]
+
+/-- Connected normal subgroups of SO(n), n ≥ 5, are trivial or the whole group.
+The finite central case is removed by connectedness; the SO(3) base theorem is
+supplied independently at the original statement's assembly site. -/
+theorem connected_normal_eq_bot_or_top
+    (hSO3 : ∀ M : Subgroup (SpecialOrthogonalGroup 3), M.Normal → M ≠ ⊥ → M = ⊤)
+    {n : ℕ} (hn : 5 ≤ n) (N : Subgroup (SpecialOrthogonalGroup n))
+    [N.Normal] [ConnectedSpace N] : N = ⊥ ∨ N = ⊤ := by
+  rcases normal_le_center_or_eq_top hSO3 hn N with hc | ht
+  · exact Or.inl (SpecialOrthogonalCenter.connected_eq_bot_of_le_center (by omega) N hc)
+  · exact Or.inr ht
+
+#check connected_normal_eq_bot_or_top
+
 assert_pure_kernel exists_supported_member_of_odd
+assert_pure_kernel normal_le_center_or_eq_top
+assert_pure_kernel connected_normal_eq_bot_or_top
 assert_pure_kernel eq_top_of_range_le
 assert_pure_kernel normal_eq_top_of_odd
 assert_pure_kernel eq_top_of_noncommuting_fixed_pair
