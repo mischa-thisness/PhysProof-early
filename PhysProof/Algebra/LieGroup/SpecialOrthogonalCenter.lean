@@ -98,7 +98,7 @@ theorem eq_scalar_of_orthogonal_line_block {a b : ℕ} (ha : a = 1) (hb : Odd b)
     (μ : ℝ) (hB : B = Matrix.fromBlocks C 0 0 (μ • (1 : Matrix (Fin b) (Fin b) ℝ)))
     (horth : B * B.transpose = 1) (hdet : B.det = 1) :
     ∃ ν : ℝ, B = ν • (1 : Matrix (Fin a ⊕ Fin b) (Fin a ⊕ Fin b) ℝ) := by
-  subst a
+  rcases ha with rfl
   let c : ℝ := C 0 0
   have hC : C = c • (1 : Matrix (Fin 1) (Fin 1) ℝ) := by
     ext i j
@@ -129,6 +129,27 @@ theorem eq_scalar_of_orthogonal_line_block {a b : ℕ} (ha : a = 1) (hb : Odd b)
       (0 : Matrix (Fin 1) (Fin b) ℝ) (0 : Matrix (Fin b) (Fin 1) ℝ)
       (1 : Matrix (Fin b) (Fin b) ℝ)).symm
 
+/-- The odd-dimensional hyperplane condition is essential: the half-turn
+`diag(1,-1,-1)` is special orthogonal and scalar on its even-dimensional
+hyperplane, but the whole matrix is not scalar. -/
+theorem even_hyperplane_block_counterexample :
+    ∃ B : Matrix (Fin 1 ⊕ Fin 2) (Fin 1 ⊕ Fin 2) ℝ,
+      B = Matrix.fromBlocks 1 0 0 (-1) ∧ B * B.transpose = 1 ∧ B.det = 1 ∧
+      ¬ ∃ ν : ℝ, B = ν • (1 : Matrix (Fin 1 ⊕ Fin 2) (Fin 1 ⊕ Fin 2) ℝ) := by
+  let B : Matrix (Fin 1 ⊕ Fin 2) (Fin 1 ⊕ Fin 2) ℝ := Matrix.fromBlocks 1 0 0 (-1)
+  refine ⟨B, rfl, ?_, ?_, ?_⟩
+  · simp only [B, Matrix.fromBlocks_transpose, Matrix.transpose_neg, Matrix.transpose_one,
+      Matrix.transpose_zero, Matrix.fromBlocks_multiply, Matrix.zero_mul, Matrix.mul_zero, add_zero,
+      zero_add, neg_mul_neg, one_mul, Matrix.fromBlocks_one]
+  · norm_num [B, Matrix.det_neg]
+  · rintro ⟨ν, hν⟩
+    have h0 := congrArg (fun M : Matrix (Fin 1 ⊕ Fin 2) (Fin 1 ⊕ Fin 2) ℝ =>
+      M (Sum.inl 0) (Sum.inl 0)) hν
+    have h1 := congrArg (fun M : Matrix (Fin 1 ⊕ Fin 2) (Fin 1 ⊕ Fin 2) ℝ =>
+      M (Sum.inr 0) (Sum.inr 0)) hν
+    norm_num [B, Matrix.fromBlocks] at h0 h1
+    linarith
+
 #check mem_center_iff_scalar
 #check connected_eq_bot_of_le_center
 assert_pure_kernel mem_center_iff_scalar
@@ -138,5 +159,6 @@ assert_pure_kernel connected_eq_bot_of_le_center
 assert_pure_kernel four_dimensional_center_nontrivial
 assert_pure_kernel four_dimensional_center_not_connected
 assert_pure_kernel eq_scalar_of_orthogonal_line_block
+assert_pure_kernel even_hyperplane_block_counterexample
 
 end PhysProof.SpecialOrthogonalCenter
