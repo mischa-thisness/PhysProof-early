@@ -235,6 +235,36 @@ theorem eq_top_of_reflectionPair_mem {n : ℕ} (N : Subgroup (SpecialOrthogonalG
   have hAB : A = B := Subtype.ext (hprod.trans hBval.symm)
   rwa [hAB]
 
+/-- A genuine single reflection is excluded by determinant one. -/
+theorem reflectionMatrix_not_specialOrthogonal {n : ℕ} {v : Vec n} (hv : v ≠ 0) :
+    ¬ ∃ A : SpecialOrthogonalGroup n, A.val = reflectionMatrix v := by
+  rintro ⟨A, hA⟩
+  have hdet := A.property.2
+  rw [hA, reflectionMatrix_det hv] at hdet
+  norm_num at hdet
+
+/-- The nonidentity half-turn in two dimensions requires exactly two factors. -/
+theorem two_dimensional_nontrivial_factorization :
+    ∃ l : List (Vec 2), (∀ v ∈ l, v ≠ 0) ∧ l.length = 2 ∧
+      (-1 : Matrix (Fin 2) (Fin 2) ℝ) = (l.map reflectionMatrix).prod := by
+  let A : SpecialOrthogonalGroup 2 := ⟨-1, by
+    constructor
+    · rw [Matrix.transpose_neg, Matrix.transpose_one, neg_mul_neg, one_mul]
+    · simp [Matrix.det_neg]⟩
+  have hA : A.val ≠ 1 := by
+    intro h
+    have h00 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℝ => M 0 0) h
+    norm_num [A] at h00
+  obtain ⟨l, hl, hlen, he, hp⟩ := exists_even_reflection_factorization A
+  have hne : l ≠ [] := by
+    intro h
+    apply hA
+    simpa [h] using hp
+  have hpos : 0 < l.length := List.length_pos_iff.mpr hne
+  refine ⟨l, hl, ?_, hp⟩
+  obtain ⟨k, hk⟩ := he
+  omega
+
 #check matrixHom
 #check isometryOfOrthogonal
 assert_pure_kernel matrixHom_orthogonal
@@ -253,5 +283,9 @@ assert_pure_kernel isometryHom_injective
 assert_pure_kernel isometryHom_det
 assert_pure_kernel isometryHom_toSpecialOrthogonal
 assert_pure_kernel eq_top_of_reflectionPair_mem
+assert_pure_kernel reflectionMatrix_not_specialOrthogonal
+assert_pure_kernel two_dimensional_nontrivial_factorization
+
+#print axioms eq_top_of_reflectionPair_mem
 
 end PhysProof.SpecialOrthogonalReflections
