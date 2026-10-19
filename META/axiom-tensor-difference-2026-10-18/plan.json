@@ -1,0 +1,19 @@
+{
+  "author": "Codex tensor-difference proof worker",
+  "investigation_id": "axiom-tensor-difference-2026-10-18",
+  "assigned_session": null,
+  "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "goal": "Construct a characteristic polynomial whose roots include all finite Hermitian eigenvalue differences, with explicit size bounds and Gaussian-integer coefficient witnesses.",
+  "owned_source": "PhysProof/Analysis/Hermitian/TensorDifference.lean",
+  "preserved_target": "finite_lattice_gap_decidable_axiom remains unchanged and unretired in this support lane.",
+  "dependencies": [
+    "Mathlib spectral theorem and characteristic polynomial algebra",
+    "PhysProof.Analysis.Matrix.KroneckerMulVec"
+  ],
+  "cache": "Private COW copy of six-retirement validation cache; actual changed module compiled through scripts/lake-build.sh, no canonical checkout writes.",
+  "controls": [
+    "Diagonal(0,2) has difference -2 as an actual polynomial root.",
+    "Scalar multiple of identity has zero tensor-difference matrix."
+  ],
+  "publication": "Worker branch and evidence submission only; Gemini remains named integrator."
+}
