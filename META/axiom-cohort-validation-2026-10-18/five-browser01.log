@@ -1,0 +1,11 @@
+PASS actual intelligence contains126 axioms
+PASS minlos_extension_axiom absent from axiom ledger
+PASS freeScalarField_poincareRep_one_axiom absent from axiom ledger
+PASS freeScalarField_momentum_selfAdjoint_axiom absent from axiom ledger
+PASS su_n_simply_connected_axiom absent from axiom ledger
+PASS psu_simple_axiom absent from axiom ledger
+FAIL state reports exact candidate revision
+AssertionError [ERR_ASSERTION]: state reports exact candidate revision
+    at check (/home/mischa/.codex/worktrees/axiom-cohort-validation/PhysProof/META/axiom-cohort-validation-2026-10-18/five-browser-check.cjs:14:116)
+    at /home/mischa/.codex/worktrees/axiom-cohort-validation/PhysProof/META/axiom-cohort-validation-2026-10-18/five-browser-check.cjs:22:2
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
