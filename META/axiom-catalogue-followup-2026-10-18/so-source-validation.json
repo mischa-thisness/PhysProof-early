@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-18",
+  "kind": "append-only sixth-retirement catalogue source followup",
+  "source_dependency": "776f28f87de8bdde7aa2f8b14ce8a33ca8871e89",
+  "validation_command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex axiom catalogue followup worker\" PHYSPROOF_INVESTIGATION_ID=axiom-catalogue-followup-2026-10-18 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Util.AxiomCarriers PhysProof.Axioms.MathLibDebt",
+  "result": "PASS",
+  "jobs": 2549,
+  "log": "META/axiom-catalogue-followup-2026-10-18/so-build01.log",
+  "log_sha256": "c3a22024b316cd9abc38357e0131ae8a92c7bab80daa64a8dcc3e84cba178b76",
+  "preservation": {
+    "PhysProof/Axioms/MathLibDebt.lean": {
+      "code_and_registry_strings_unchanged": true,
+      "source_sha256": "e4496d2e3c80d785078f19a7204fee12bb882f145b8e2f502247fefd00f392db"
+    },
+    "PhysProof/Util/AxiomCarriers.lean": {
+      "code_and_registry_strings_unchanged": true,
+      "source_sha256": "d6ad1658d04ba768bdf293b527473040d30899da77d66585cdb8a8c3e6a61bab"
+    },
+    "META/sturm-interlace-s906/probe_retired_negcontrol4.lean": {
+      "byte_identical": true,
+      "sha256": "1fbe3022607bae4cef15f463f7d654baa4fd0c73ef8dd6e3c849915213cfb349"
+    }
+  },
+  "change_scope": "21 comment lines only; all executable code, registry strings, classifiers, schemas and historical fixtures unchanged",
+  "guard_fixture_evidence": "Separate active SON owner lane is checking new live covariance guard plus missing-import and historical-SO expected failures. Those results will be appended without further source changes.",
+  "integration_publication": "not performed by this worker"
+}
