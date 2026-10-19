@@ -1,0 +1,1859 @@
+⚠ [8267/8275] Replayed PhysProof.Algebra.LieGroup.MatrixLieGroup
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:198:2: 'simp [conjTranspose_apply, neg_apply] at this' is a flexible tactic modifying 'this'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:198:49: 'exact this' uses 'this'!
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:240:17: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp [P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵Complex.smul_re, Complex.smul_im, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:240:32: This simp argument is unused:
+  Complex.smul_re
+
+Hint: Omit it from the simp argument list.
+  simp [Pi.smul_apply, Complex.smul_r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵s̵m̵u̵l̵_̵im, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:240:49: This simp argument is unused:
+  Complex.smul_im
+
+Hint: Omit it from the simp argument list.
+  simp [Pi.smul_apply, Complex.smul_re, C̵o̵m̵p̵l̵e̵x̵.̵s̵m̵u̵l̵_̵i̵m̵,̵ ̵smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:240:66: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  simp [Pi.smul_apply, Complex.smul_re, Complex.smul_im,̵ ̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:284:21: This simp argument is unused:
+  dif_pos hij
+
+Hint: Omit it from the simp argument list.
+  simp only [dif_p̵o̵s̵ ̵h̵i̵j̵,̵ ̵d̵i̵f̵_̵neg (not_lt.mpr hij.le), dif_pos hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:287:36: This simp argument is unused:
+  dif_pos hji
+
+Hint: Omit it from the simp argument list.
+  simp only [dif_neg hij, dif_pos hji, dif_p̵o̵s̵ ̵h̵j̵i̵,̵ ̵d̵i̵f̵_̵neg (not_lt.mpr hji.le)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:287:62: This simp argument is unused:
+  dif_neg (not_lt.mpr hji.le)
+
+Hint: Omit it from the simp argument list.
+  simp only [dif_neg hij, dif_pos hji, dif_pos hji,̵ ̵d̵i̵f̵_̵n̵e̵g̵ ̵(̵n̵o̵t̵_̵l̵t̵.̵m̵p̵r̵ ̵h̵j̵i̵.̵l̵e̵)̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:622:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 800000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:636:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:642:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:646:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:673:32: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:674:32: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:828:66: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  simp [Pi.single_apply, Pi.smul_apply, smul_eq_mul, mul_one,̵ ̵m̵u̵l̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:692:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:857:12: This simp argument is unused:
+  Complex.conj_ofNat
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵C̵o̵m̵p̵l̵e̵x̵.̵c̵o̵n̵j̵_̵o̵f̵N̵a̵t̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:867:12: This simp argument is unused:
+  starRingEnd_apply
+
+Hint: Omit it from the simp argument list.
+  simp [s̵t̵a̵r̵R̵i̵n̵g̵E̵n̵d̵_̵a̵p̵p̵l̵y̵,̵ ̵Complex.conj_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:867:31: This simp argument is unused:
+  Complex.conj_ofNat
+
+Hint: Omit it from the simp argument list.
+  simp [starRingEnd_apply,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵c̵o̵n̵j̵_̵o̵f̵N̵a̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:875:38: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [smul_apply, sub_apply, P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:920:38: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [add_apply, smul_apply, P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵smul_eq_mul, star_apply, sub_apply, starRingEnd_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:921:29: This simp argument is unused:
+  starRingEnd_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [add_apply, smul_apply, Pi.smul_apply, smul_eq_mul, star_apply, s̵u̵b̵_̵a̵p̵p̵l̵y̵,̵ ̵s̵t̵a̵r̵R̵i̵n̵g̵E̵n̵d̵_̵a̵p̵p̵l̵y̵]̵s̲u̲b̲_̲a̲p̲p̲l̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:938:6: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [mul_apply, add_apply, smul_apply, diagonal_apply, P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵smul_eq_mul, hf_def, star_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:966:35: This simp argument is unused:
+  star_star
+
+Hint: Omit it from the simp argument list.
+  simp only [StarMul.star_mul, s̵t̵a̵r̵_̵s̵t̵a̵r̵,̵ ̵star_eq_conjTranspose, conjTranspose_mul,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲conjTranspose_conjTranspose, diagonal_conjTranspose, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:967:8: This simp argument is unused:
+  conjTranspose_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [StarMul.star_mul, star_star, star_eq_conjTranspose, c̵o̵n̵j̵T̵r̵a̵n̵s̵p̵o̵s̵e̵_̵m̵u̵l̵,̵ ̵conjTranspose_conjTranspose,
+          diagonal_conjTranspose, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:994:40: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [diagonal_mul_diagonal, P̵i̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵diagonal_apply, eq_self_iff_true, if_true,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲one_apply] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:995:8: This simp argument is unused:
+  eq_self_iff_true
+
+Hint: Omit it from the simp argument list.
+  simp only [diagonal_mul_diagonal, Pi.mul_apply, diagonal_apply, e̵q̵_̵s̵e̵l̵f̵_̵i̵f̵f̵_̵t̵r̵u̵e̵,̵ ̵if_true, one_apply] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:955:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1150:10: This simp argument is unused:
+  Matrix.neg_mul
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵a̵t̵r̵i̵x̵.̵n̵e̵g̵_̵m̵u̵l̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵n̵e̵g̵,̵[̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲n̲e̲g̲,̲ mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1150:26: This simp argument is unused:
+  Matrix.mul_neg
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.neg_mul, M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵n̵e̵g̵,̵ ̵mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1187:25: This simp argument is unused:
+  Function.comp
+
+Hint: Omit it from the simp argument list.
+  simp only [Pi.exp_def,̵ ̵F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1178:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:31:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:32:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:50:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:52:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:53:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8268/8275] Replayed PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:204:10: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:208:10: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:351:20: 'simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two] at this' is a flexible tactic modifying 'this'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:351:80: 'exact this' uses 'this'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:356:20: 'simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two] at this' is a flexible tactic modifying 'this'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:356:80: 'exact this' uses 'this'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:398:46: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [SpecialUnitaryGroup.SU2.T₁, SpecialUnitaryGroup.SU2.T₂, SpecialUnitaryGroup.SU2.T₃,
+  ̲  ̲ ̲ ̲ ̲ ̲Matrix.trace, Matrix.diag, Fin.sum_univ_two, M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵]̵M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲a̲p̲p̲l̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero, neg_mul]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:43: 'fun_prop' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.mk_one, Fin.isValue, Matrix.cons_val_one,
+    Matrix.cons_val_zero, neg_mul, Fin.zero_eta]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:43: 'fun_prop' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.reduceFinMk, Matrix.cons_val, Fin.isValue, neg_mul,
+    Fin.zero_eta, Matrix.cons_val_zero]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:43: 'fun_prop' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero, neg_mul,
+    Fin.mk_one, Matrix.cons_val_one]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:43: 'fun_prop' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.mk_one, Fin.isValue, Matrix.cons_val_one,
+    Matrix.cons_val_zero, neg_mul]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:43: 'fun_prop' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.reduceFinMk, Matrix.cons_val, Fin.isValue, neg_mul,
+    Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:43: 'fun_prop' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero, neg_mul,
+    Fin.reduceFinMk, Matrix.cons_val]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:43: 'fun_prop' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.mk_one, Fin.isValue, Matrix.cons_val_one,
+    Matrix.cons_val_zero, neg_mul, Fin.reduceFinMk, Matrix.cons_val]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:43: 'fun_prop' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:34: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.reduceFinMk, Matrix.cons_val, Fin.isValue, neg_mul]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:457:43: 'fun_prop' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:485:42: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [su2Coords, SpecialUnitaryGroup.SU2.T₁, SpecialUnitaryGroup.SU2.T₂,
+             ̵ ̵ ̵ ̵SpecialUnitaryGroup.SU2.T₃,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:485:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:564:6: 'simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two] at this' is a flexible tactic modifying 'this'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:565:6: 'exact this' uses 'this'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:589:6: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:589:6: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, neg_mul, Matrix.cons_val_zero, Matrix.of_apply,
+    Matrix.cons_val', Matrix.cons_val_fin_one, Matrix.cons_val_one, Complex.real_smul, Complex.ofReal_neg,
+    Complex.ofReal_mul, Complex.ofReal_ofNat, mul_neg, neg_neg, one_div, Matrix.cons_val, mul_zero, add_zero,
+    Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.ofReal_re, Complex.im_ofNat, Complex.ofReal_im, sub_zero,
+    Complex.div_ofNat_re, Complex.I_re, zero_div, Complex.mul_im, zero_mul, Complex.div_ofNat_im, Complex.I_im,
+    sub_self, Complex.neg_re, Complex.inv_re, Complex.normSq_ofNat, div_self_mul_self', Complex.inv_im, neg_zero,
+    zero_add]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:589:12: 'rw [show X (1 : Fin 2) (0 : Fin 2) = X 1 0 from rfl] at *' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:589:6: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:589:6: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, neg_mul, Matrix.cons_val_zero, Matrix.of_apply,
+    Matrix.cons_val', Matrix.cons_val_fin_one, Matrix.cons_val_one, Complex.real_smul, Complex.ofReal_neg,
+    Complex.ofReal_mul, Complex.ofReal_ofNat, mul_neg, neg_neg, one_div, Matrix.cons_val, mul_zero, add_zero,
+    Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.ofReal_re, Complex.im_ofNat, Complex.ofReal_im, sub_zero,
+    Complex.div_ofNat_re, Complex.I_re, zero_div, Complex.mul_im, zero_mul, Complex.div_ofNat_im, Complex.I_im,
+    sub_self, Complex.neg_re, Complex.inv_re, Complex.normSq_ofNat, div_self_mul_self', Complex.inv_im, neg_zero,
+    zero_add]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:590:6: 'rw [h10]' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:592:6: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:592:6: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, neg_mul, Matrix.cons_val_zero, Matrix.of_apply,
+    Matrix.cons_val', Matrix.cons_val_fin_one, Matrix.cons_val_one, Complex.real_smul, Complex.ofReal_neg,
+    Complex.ofReal_mul, Complex.ofReal_ofNat, mul_neg, neg_neg, one_div, Matrix.cons_val, mul_zero, add_zero,
+    Complex.add_im, Complex.mul_im, Complex.mul_re, Complex.re_ofNat, Complex.ofReal_re, Complex.im_ofNat,
+    Complex.ofReal_im, sub_zero, Complex.div_ofNat_im, Complex.I_im, zero_mul, Complex.div_ofNat_re, Complex.I_re,
+    zero_div, Complex.neg_im, Complex.inv_im, neg_zero, Complex.normSq_ofNat, Complex.inv_re, div_self_mul_self']
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:592:12: 'rw [show X (1 : Fin 2) (0 : Fin 2) = X 1 0 from rfl] at *' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:592:6: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:592:6: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, neg_mul, Matrix.cons_val_zero, Matrix.of_apply,
+    Matrix.cons_val', Matrix.cons_val_fin_one, Matrix.cons_val_one, Complex.real_smul, Complex.ofReal_neg,
+    Complex.ofReal_mul, Complex.ofReal_ofNat, mul_neg, neg_neg, one_div, Matrix.cons_val, mul_zero, add_zero,
+    Complex.add_im, Complex.mul_im, Complex.mul_re, Complex.re_ofNat, Complex.ofReal_re, Complex.im_ofNat,
+    Complex.ofReal_im, sub_zero, Complex.div_ofNat_im, Complex.I_im, zero_mul, Complex.div_ofNat_re, Complex.I_re,
+    zero_div, Complex.neg_im, Complex.inv_im, neg_zero, Complex.normSq_ofNat, Complex.inv_re, div_self_mul_self']
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:593:6: 'rw [h10]' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:600:6: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:600:6: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, neg_mul, Matrix.cons_val_zero, Matrix.of_apply, Matrix.cons_val',
+    Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.real_smul, Complex.ofReal_neg, Complex.ofReal_mul,
+    Complex.ofReal_ofNat, mul_zero, one_div, add_zero, Matrix.cons_val, zero_add, Complex.neg_re, Complex.mul_re,
+    Complex.re_ofNat, Complex.ofReal_re, Complex.im_ofNat, Complex.ofReal_im, sub_zero, Complex.div_ofNat_re,
+    Complex.I_re, zero_div, Complex.mul_im, zero_mul, Complex.div_ofNat_im, Complex.I_im, sub_self, neg_zero]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:600:12: 'rw [show X (1 : Fin 2) (1 : Fin 2) = X 1 1 from rfl] at *' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:600:6: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:600:6: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, neg_mul, Matrix.cons_val_zero, Matrix.of_apply, Matrix.cons_val',
+    Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.real_smul, Complex.ofReal_neg, Complex.ofReal_mul,
+    Complex.ofReal_ofNat, mul_zero, one_div, add_zero, Matrix.cons_val, zero_add, Complex.neg_re, Complex.mul_re,
+    Complex.re_ofNat, Complex.ofReal_re, Complex.im_ofNat, Complex.ofReal_im, sub_zero, Complex.div_ofNat_re,
+    Complex.I_re, zero_div, Complex.mul_im, zero_mul, Complex.div_ofNat_im, Complex.I_im, sub_self, neg_zero]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:601:6: 'rw [h11]' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:603:6: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:603:6: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, neg_mul, Matrix.cons_val_zero, Matrix.of_apply, Matrix.cons_val',
+    Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.real_smul, Complex.ofReal_neg, Complex.ofReal_mul,
+    Complex.ofReal_ofNat, mul_zero, one_div, add_zero, Matrix.cons_val, zero_add, Complex.neg_im, Complex.mul_im,
+    Complex.mul_re, Complex.re_ofNat, Complex.ofReal_re, Complex.im_ofNat, Complex.ofReal_im, sub_zero,
+    Complex.div_ofNat_im, Complex.I_im, zero_mul, Complex.div_ofNat_re, Complex.I_re, zero_div]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:603:12: 'rw [show X (1 : Fin 2) (1 : Fin 2) = X 1 1 from rfl] at *' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:603:6: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:603:6: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, neg_mul, Matrix.cons_val_zero, Matrix.of_apply, Matrix.cons_val',
+    Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.real_smul, Complex.ofReal_neg, Complex.ofReal_mul,
+    Complex.ofReal_ofNat, mul_zero, one_div, add_zero, Matrix.cons_val, zero_add, Complex.neg_im, Complex.mul_im,
+    Complex.mul_re, Complex.re_ofNat, Complex.ofReal_re, Complex.im_ofNat, Complex.ofReal_im, sub_zero,
+    Complex.div_ofNat_im, Complex.I_im, zero_mul, Complex.div_ofNat_re, Complex.I_re, zero_div]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:604:6: 'rw [h11]' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:728:38: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [su2Coords, SpecialUnitaryGroup.SU2.T₁, SpecialUnitaryGroup.SU2.T₂,
+        S̵p̵e̵c̵i̵a̵l̵U̵n̵i̵t̵a̵r̵y̵G̵r̵o̵u̵p̵.̵S̵U̵2̵.̵T̵₃̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵]̵S̲p̲e̲c̲i̲a̲l̲U̲n̲i̲t̲a̲r̲y̲G̲r̲o̲u̲p̲.̲S̲U̲2̲.̲T̲₃̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:728:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:741:6: 'simp [Matrix.conjTranspose_neg, Matrix.conjTranspose_one]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:741:6: Try this:
+  [apply] simp only [Matrix.conjTranspose_neg, Matrix.conjTranspose_one, mul_neg, mul_one]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:741:65: 'exact neg_neg _' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:776:38: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [su2Coords, SpecialUnitaryGroup.SU2.T₁, SpecialUnitaryGroup.SU2.T₂,
+        S̵p̵e̵c̵i̵a̵l̵U̵n̵i̵t̵a̵r̵y̵G̵r̵o̵u̵p̵.̵S̵U̵2̵.̵T̵₃̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵]̵S̲p̲e̲c̲i̲a̲l̲U̲n̲i̲t̲a̲r̲y̲G̲r̲o̲u̲p̲.̲S̲U̲2̲.̲T̲₃̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:776:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:910:58: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, SpecialUnitaryGroup.SU2.T₃, Matrix.of_apply,
+        Matrix.cons_val_zero, Matrix.cons_val_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵mul_zero, zero_add, add_zero, zero_mul] at h01
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:925:58: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, SpecialUnitaryGroup.SU2.T₃, Matrix.of_apply,
+        Matrix.cons_val_zero, Matrix.cons_val_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵mul_zero, zero_add, add_zero, zero_mul] at h10
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:942:58: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, SpecialUnitaryGroup.SU2.T₁, Matrix.of_apply,
+        Matrix.cons_val_zero, Matrix.cons_val_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵hU01, hU10, mul_zero, zero_mul, zero_add,
+  ̲  ̲ ̲ ̲ ̲ ̲add_zero] at h01
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:943:21: This simp argument is unused:
+  hU10
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, SpecialUnitaryGroup.SU2.T₁, Matrix.of_apply,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, hU01, h̵U̵1̵0̵,̵ ̵mul_zero, zero_mul,
+  ̲  ̲ ̲ ̲ ̲ ̲zero_add, add_zero] at h01
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:943:37: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, SpecialUnitaryGroup.SU2.T₁, Matrix.of_apply,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, hU01, hU10, mul_zero, z̵e̵r̵o̵_̵m̵u̵l̵,̵ ̵zero_add,
+  ̲  ̲ ̲ ̲ ̲ ̲add_zero] at h01
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:843:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:859:22: 'simp [bv]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:859:22: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:860:9: 'exact SpecialUnitaryGroup.SU2.T₁.prop.1' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:859:22: 'simp [bv]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:859:22: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:861:9: 'exact SpecialUnitaryGroup.SU2.T₂.prop.1' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:859:22: 'simp [bv]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:859:22: Try this:
+  [apply] simp only [Fin.reduceFinMk, Fin.isValue]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:862:9: 'exact SpecialUnitaryGroup.SU2.T₃.prop.1' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:864:22: 'simp [bv]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:864:22: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:865:9: 'exact SpecialUnitaryGroup.SU2.T₁.prop.2' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:864:22: 'simp [bv]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:864:22: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:866:9: 'exact SpecialUnitaryGroup.SU2.T₂.prop.2' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:864:22: 'simp [bv]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:864:22: Try this:
+  [apply] simp only [Fin.reduceFinMk, Fin.isValue]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:867:9: 'exact SpecialUnitaryGroup.SU2.T₃.prop.2' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:973:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:974:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:975:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:976:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:979:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:980:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:981:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:982:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1024:10: This simp argument is unused:
+  Complex.add_re
+
+Hint: Omit it from the simp argument list.
+  simp [Complex.mul_re, Complex.mul_im, C̵o̵m̵p̵l̵e̵x̵.̵a̵d̵d̵_̵r̵e̵,̵ ̵Complex.add_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1024:26: This simp argument is unused:
+  Complex.add_im
+
+Hint: Omit it from the simp argument list.
+  simp [Complex.mul_re, Complex.mul_im, C̵o̵m̵p̵l̵e̵x̵.̵a̵d̵d̵_̵r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵a̵d̵d̵_̵i̵m̵]̵C̲o̲m̲p̲l̲e̲x̲.̲a̲d̲d̲_̲r̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1022:8: 'simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1022:8: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_mul, Nat.succ_eq_add_one, Nat.reduceAdd, Matrix.empty_mul,
+    Equiv.symm_apply_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one, Matrix.cons_val_zero,
+    Matrix.one_apply_eq]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1023:8: '(try apply Complex.ext)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1022:8: 'simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1022:8: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, Matrix.cons_mul, Nat.succ_eq_add_one, Nat.reduceAdd, Matrix.empty_mul,
+    Equiv.symm_apply_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one, Matrix.cons_val_one,
+    Matrix.one_apply_eq]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1023:8: '(try apply Complex.ext)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1043:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1038:8: 'simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1038:8: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_mul, Nat.succ_eq_add_one, Nat.reduceAdd, Matrix.empty_mul,
+    Equiv.symm_apply_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one, Matrix.cons_val_zero,
+    Matrix.one_apply_eq]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1039:8: '(try apply Complex.ext)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1038:8: 'simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1038:8: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.cons_mul, Nat.succ_eq_add_one, Nat.reduceAdd,
+    Matrix.empty_mul, Equiv.symm_apply_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one,
+    Matrix.cons_val_zero, ne_eq, zero_ne_one, not_false_eq_true, Matrix.one_apply_ne]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1039:8: '(try apply Complex.ext)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1038:8: 'simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1038:8: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, Matrix.cons_mul, Nat.succ_eq_add_one, Nat.reduceAdd,
+    Matrix.empty_mul, Equiv.symm_apply_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one,
+    Matrix.cons_val_one, ne_eq, one_ne_zero, not_false_eq_true, Matrix.one_apply_ne]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1039:8: '(try apply Complex.ext)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1038:8: 'simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1038:8: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, Matrix.cons_mul, Nat.succ_eq_add_one, Nat.reduceAdd, Matrix.empty_mul,
+    Equiv.symm_apply_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one, Matrix.cons_val_one,
+    Matrix.one_apply_eq]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1039:8: '(try apply Complex.ext)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1056:8: 'simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1056:8: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_mul, Nat.succ_eq_add_one, Nat.reduceAdd, Matrix.empty_mul,
+    Equiv.symm_apply_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one, Matrix.cons_val_zero,
+    Matrix.one_apply_eq]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1057:8: '(try apply Complex.ext)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1056:8: 'simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1056:8: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.cons_mul, Nat.succ_eq_add_one, Nat.reduceAdd,
+    Matrix.empty_mul, Equiv.symm_apply_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one,
+    Matrix.cons_val_zero, ne_eq, zero_ne_one, not_false_eq_true, Matrix.one_apply_ne]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1057:8: '(try apply Complex.ext)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1056:8: 'simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1056:8: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, Matrix.cons_mul, Nat.succ_eq_add_one, Nat.reduceAdd,
+    Matrix.empty_mul, Equiv.symm_apply_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one,
+    Matrix.cons_val_one, ne_eq, one_ne_zero, not_false_eq_true, Matrix.one_apply_ne]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1057:8: '(try apply Complex.ext)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1056:8: 'simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1056:8: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, Matrix.cons_mul, Nat.succ_eq_add_one, Nat.reduceAdd, Matrix.empty_mul,
+    Equiv.symm_apply_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one, Matrix.cons_val_one,
+    Matrix.one_apply_eq]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1057:8: '(try apply Complex.ext)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1087:16: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1087:16: 'nlinarith' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1127:72: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1131:72: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1135:72: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1357:72: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1361:72: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1365:72: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1383:72: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1387:72: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1391:72: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1263:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 1600000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1561:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1562:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1640:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1641:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1664:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1665:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1714:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1715:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1742:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1743:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1766:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1767:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1819:5: unused variable `hrow1`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1820:5: unused variable `hrow2`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1822:5: unused variable `hort02`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1823:5: unused variable `hort12`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1810:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 6400000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1886:43: 'simp [Matrix.of_apply]
+  -- After `simp`, the 0^2, 0*x terms should be simplified
+  -- (0,0): d²-b²-c² = R₀₀' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1886:43: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    zero_add, zero_mul, zero_sub, mul_neg, neg_mul, neg_neg, Matrix.cons_val', Matrix.cons_val_fin_one, Fin.zero_eta,
+    Fin.isValue, Fin.mk_one, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_zero]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1895:4: 'have h2b2_ne : (2 : ℝ) * b ^ 2 ≠ 0 := by positivity' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1886:43: 'simp [Matrix.of_apply]
+  -- After `simp`, the 0^2, 0*x terms should be simplified
+  -- (0,0): d²-b²-c² = R₀₀' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1886:43: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    zero_add, zero_mul, zero_sub, mul_neg, neg_mul, neg_neg, Matrix.cons_val', Matrix.cons_val_fin_one, Fin.zero_eta,
+    Fin.isValue, Fin.mk_one, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_zero]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1896:4: 'have hcd_val : 2 * (c * d) = -(R.val 0 1) :=
+  by
+  have h4b2_eq : 4 * b ^ 2 = 2 * (1 + R.val 2 2) := by linarith [hb_sq]
+  have h1 : 4 * b ^ 2 * (c * d) + R.val 0 1 * (1 + R.val 2 2) = 0 := by
+    nlinarith [hort_key, hcd4]
+      -- (1+R₂₂) * (2cd + R₀₁) = 0
+      
+  have h3 : (1 + R.val 2 2) * (2 * (c * d) + R.val 0 1) = 0 := by linear_combination h1 - (c * d) * h4b2_eq
+  rcases mul_eq_zero.mp h3 with h4 | h4
+  · exfalso; linarith [h22]
+  · linarith' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1886:43: 'simp [Matrix.of_apply]
+  -- After `simp`, the 0^2, 0*x terms should be simplified
+  -- (0,0): d²-b²-c² = R₀₀' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1886:43: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    zero_add, zero_mul, zero_sub, mul_neg, neg_mul, neg_neg, Matrix.cons_val', Matrix.cons_val_fin_one, Fin.mk_one,
+    Fin.isValue, Fin.zero_eta, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1910:4: 'have hcd_val : 2 * (c * d) = -(R.val 0 1) :=
+  by
+  have h4b2_eq : 4 * b ^ 2 = 2 * (1 + R.val 2 2) := by linarith [hb_sq]
+  have h1 : 4 * b ^ 2 * (c * d) + R.val 0 1 * (1 + R.val 2 2) = 0 := by nlinarith [hort_key, hcd4]
+  have h3 : (1 + R.val 2 2) * (2 * (c * d) + R.val 0 1) = 0 := by linear_combination h1 - (c * d) * h4b2_eq
+  rcases mul_eq_zero.mp h3 with h4 | h4
+  · exfalso; linarith [h22]
+  · linarith' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1941:5: unused variable `hort01`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1988:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1989:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1990:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1991:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1992:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1993:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1994:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1995:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1931:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 3200000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: 'simp [Matrix.of_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    zero_add, sub_zero, mul_zero, zero_sub, mul_neg, zero_mul, add_zero, neg_mul, sub_self, Matrix.cons_val',
+    Matrix.cons_val_fin_one, Fin.zero_eta, Fin.isValue, Matrix.of_apply, Matrix.cons_val_zero]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1986:12: '(first
+  | linarith [hc_sq, hR00R11, hdv_sq']
+  | nlinarith [h2cvdv]
+  | linarith [hR02_zero]
+  | linarith [hR12_zero]
+  | linarith [hc_sq, hunit]
+  | nlinarith [h2cvdv, hR10]
+  | linarith [hR02_zero, hR20]
+  | linarith [hR12_zero, hR21]
+  | linarith [hunit, h22_eq])' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: 'simp [Matrix.of_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    zero_add, sub_zero, mul_zero, zero_sub, mul_neg, zero_mul, add_zero, neg_mul, sub_self, Matrix.cons_val',
+    Matrix.cons_val_fin_one, Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.of_apply, Matrix.cons_val_one,
+    Matrix.cons_val_zero]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1986:12: '(first
+  | linarith [hc_sq, hR00R11, hdv_sq']
+  | nlinarith [h2cvdv]
+  | linarith [hR02_zero]
+  | linarith [hR12_zero]
+  | linarith [hc_sq, hunit]
+  | nlinarith [h2cvdv, hR10]
+  | linarith [hR02_zero, hR20]
+  | linarith [hR12_zero, hR21]
+  | linarith [hunit, h22_eq])' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: 'simp [Matrix.of_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    zero_add, sub_zero, mul_zero, zero_sub, mul_neg, zero_mul, add_zero, neg_mul, sub_self, Matrix.cons_val',
+    Matrix.cons_val_fin_one, Fin.zero_eta, Fin.isValue, Fin.reduceFinMk, Matrix.of_apply, Matrix.cons_val,
+    Matrix.cons_val_zero]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1986:12: '(first
+  | linarith [hc_sq, hR00R11, hdv_sq']
+  | nlinarith [h2cvdv]
+  | linarith [hR02_zero]
+  | linarith [hR12_zero]
+  | linarith [hc_sq, hunit]
+  | nlinarith [h2cvdv, hR10]
+  | linarith [hR02_zero, hR20]
+  | linarith [hR12_zero, hR21]
+  | linarith [hunit, h22_eq])' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: 'simp [Matrix.of_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    zero_add, sub_zero, mul_zero, zero_sub, mul_neg, zero_mul, add_zero, neg_mul, sub_self, Matrix.cons_val',
+    Matrix.cons_val_fin_one, Fin.mk_one, Fin.isValue, Fin.zero_eta, Matrix.of_apply, Matrix.cons_val_zero,
+    Matrix.cons_val_one]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1986:12: '(first
+  | linarith [hc_sq, hR00R11, hdv_sq']
+  | nlinarith [h2cvdv]
+  | linarith [hR02_zero]
+  | linarith [hR12_zero]
+  | linarith [hc_sq, hunit]
+  | nlinarith [h2cvdv, hR10]
+  | linarith [hR02_zero, hR20]
+  | linarith [hR12_zero, hR21]
+  | linarith [hunit, h22_eq])' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: 'simp [Matrix.of_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    zero_add, sub_zero, mul_zero, zero_sub, mul_neg, zero_mul, add_zero, neg_mul, sub_self, Matrix.cons_val',
+    Matrix.cons_val_fin_one, Fin.mk_one, Fin.isValue, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_zero]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1986:12: '(first
+  | linarith [hc_sq, hR00R11, hdv_sq']
+  | nlinarith [h2cvdv]
+  | linarith [hR02_zero]
+  | linarith [hR12_zero]
+  | linarith [hc_sq, hunit]
+  | nlinarith [h2cvdv, hR10]
+  | linarith [hR02_zero, hR20]
+  | linarith [hR12_zero, hR21]
+  | linarith [hunit, h22_eq])' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: 'simp [Matrix.of_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    zero_add, sub_zero, mul_zero, zero_sub, mul_neg, zero_mul, add_zero, neg_mul, sub_self, Matrix.cons_val',
+    Matrix.cons_val_fin_one, Fin.mk_one, Fin.isValue, Fin.reduceFinMk, Matrix.of_apply, Matrix.cons_val,
+    Matrix.cons_val_one, Matrix.cons_val_zero]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1986:12: '(first
+  | linarith [hc_sq, hR00R11, hdv_sq']
+  | nlinarith [h2cvdv]
+  | linarith [hR02_zero]
+  | linarith [hR12_zero]
+  | linarith [hc_sq, hunit]
+  | nlinarith [h2cvdv, hR10]
+  | linarith [hR02_zero, hR20]
+  | linarith [hR12_zero, hR21]
+  | linarith [hunit, h22_eq])' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: 'simp [Matrix.of_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    zero_add, sub_zero, mul_zero, zero_sub, mul_neg, zero_mul, add_zero, neg_mul, sub_self, Matrix.cons_val',
+    Matrix.cons_val_fin_one, Fin.reduceFinMk, Fin.zero_eta, Fin.isValue, Matrix.of_apply, Matrix.cons_val_zero,
+    Matrix.cons_val, Matrix.cons_val_one]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1986:12: '(first
+  | linarith [hc_sq, hR00R11, hdv_sq']
+  | nlinarith [h2cvdv]
+  | linarith [hR02_zero]
+  | linarith [hR12_zero]
+  | linarith [hc_sq, hunit]
+  | nlinarith [h2cvdv, hR10]
+  | linarith [hR02_zero, hR20]
+  | linarith [hR12_zero, hR21]
+  | linarith [hunit, h22_eq])' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: 'simp [Matrix.of_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    zero_add, sub_zero, mul_zero, zero_sub, mul_neg, zero_mul, add_zero, neg_mul, sub_self, Matrix.cons_val',
+    Matrix.cons_val_fin_one, Fin.reduceFinMk, Fin.mk_one, Fin.isValue, Matrix.of_apply, Matrix.cons_val_one,
+    Matrix.cons_val_zero, Matrix.cons_val]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1986:12: '(first
+  | linarith [hc_sq, hR00R11, hdv_sq']
+  | nlinarith [h2cvdv]
+  | linarith [hR02_zero]
+  | linarith [hR12_zero]
+  | linarith [hc_sq, hunit]
+  | nlinarith [h2cvdv, hR10]
+  | linarith [hR02_zero, hR20]
+  | linarith [hR12_zero, hR21]
+  | linarith [hunit, h22_eq])' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: 'simp [Matrix.of_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1985:43: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    zero_add, sub_zero, mul_zero, zero_sub, mul_neg, zero_mul, add_zero, neg_mul, sub_self, Matrix.cons_val',
+    Matrix.cons_val_fin_one, Fin.reduceFinMk, Matrix.of_apply, Fin.isValue, Matrix.cons_val, Matrix.cons_val_one]
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1986:12: '(first
+  | linarith [hc_sq, hR00R11, hdv_sq']
+  | nlinarith [h2cvdv]
+  | linarith [hR02_zero]
+  | linarith [hR12_zero]
+  | linarith [hc_sq, hunit]
+  | nlinarith [h2cvdv, hR10]
+  | linarith [hR02_zero, hR20]
+  | linarith [hR12_zero, hR21]
+  | linarith [hunit, h22_eq])' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1988:6: 'nlinarith [h2cvdv]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1989:6: 'linarith [hR02_zero]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1990:6: 'linarith [hR12_zero]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1991:6: 'linarith [hc_sq, hunit]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1992:6: 'nlinarith [h2cvdv, hR10]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1993:6: 'linarith [hR02_zero, hR20]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1994:6: 'linarith [hR12_zero, hR21]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1995:6: 'linarith [hunit, h22_eq]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2009:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2109:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2124:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1997:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 3200000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2058:6: 'simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+      -- h : R 0 0 * R 1 0 + R 0 1 * R 1 1 + R 0 2 * R 1 2 = 0' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2060:6: 'rw [← hsym01] at h' uses 'h'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2063:6: 'simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+      -- h : R 0 0 * R 2 0 + R 0 1 * R 2 1 + R 0 2 * R 2 2 = 0' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2065:6: 'rw [← hsym02, ← hsym12] at h' uses 'h'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2068:6: 'simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+      -- h : R 1 0 * R 2 0 + R 1 1 * R 2 1 + R 1 2 * R 2 2 = 0' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2070:6: 'rw [← hsym01, ← hsym02, ← hsym12] at h' uses 'h'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2084:22: 'simp [Matrix.transpose_apply] at h
+      -- h : R 1 1 * R 2 2 - R 1 2 * R 2 1 = R 0 0' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2086:6: 'rw [← hsym12] at h' uses 'h'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2089:22: 'simp [Matrix.transpose_apply] at h
+      -- h : R 0 0 * R 2 2 - R 0 2 * R 2 0 = R 1 1' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2091:6: 'rw [← hsym02] at h' uses 'h'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2094:22: 'simp [Matrix.transpose_apply] at h
+      -- h : R 0 0 * R 1 1 - R 0 1 * R 1 0 = R 2 2' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2096:6: 'rw [← hsym01] at h' uses 'h'!
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2134:8: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:42:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:44:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:45:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8269/8275] Replayed PhysProof.Geometry.FiberBundle.PrincipalBundle
+warning: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:260:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:261:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:626:0: PrincipalBundle.fiber_nonempty PB : ∀ (x : M), (PB.proj ⁻¹' {x}).Nonempty
+info: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:628:0: PrincipalBundle.fiber_is_torsor PB : ∀ (p q : P), PB.proj p = PB.proj q → ∃! g, g • p = q
+info: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:630:0: PrincipalBundle.stabilizer_trivial PB : ∀ (p : P) (g : G), g • p = p → g = 1
+info: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:632:0: PB.transitionFunction : (U V : Set M) → PB.LocalSection U → PB.LocalSection V → (x : M) → x ∈ U ∩ V → G
+info: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:635:0: PB.IsTrivializable : Prop
+info: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:636:0: global_section_iff_trivial
+  PB : (∀ (p : P), IsOpenMap fun g ↦ g • p) → ((∃ sigma, ∀ (x : M), PB.proj (sigma x) = x) ↔ PB.IsTrivializable)
+info: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:639:0: GaugeTransformation.determined_by_function : ∀ (f : GaugeTransformation PB),
+  ∃ phi, (∀ (p : P), f.toFun p = phi p • p) ∧ ∀ (g : G) (p : P), phi (g • p) = g * phi p * g⁻¹
+info: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:644:0: PB.division_continuous : HasContinuousDivision G PB.proj
+info: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:645:0: PrincipalBundle.continuousOn_division PB : ContinuousOn PB.division {pq | PB.proj pq.1 = PB.proj pq.2}
+info: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:647:0: fun {p q} {g} ↦ PrincipalBundle.eq_division PB : ∀ {p q : P} {g : G}, g • p = q → g = PB.division (p, q)
+warning: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:72:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:74:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:75:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:100:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:105:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:110:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8270/8275] Replayed PhysProof.Geometry.FiberBundle.Connection
+warning: PhysProof/Geometry/FiberBundle/Connection.lean:1598:8: declaration uses `sorry`
+warning: PhysProof/Geometry/FiberBundle/Connection.lean:1620:8: declaration uses `sorry`
+warning: PhysProof/Geometry/FiberBundle/Connection.lean:1888:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/Connection.lean:1889:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/Connection.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/Connection.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/Connection.lean:83:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/Connection.lean:85:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/Connection.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8271/8275] Replayed PhysProof.Algebra.LieGroup.CompactSimple
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:256:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:407:8: This simp argument is unused:
+  Subgroup.coe_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [N, C₀, Subgroup.coe_map, Subgroup.connectedComponentOfOne,
+          Su̵b̵g̵r̵o̵u̵p̵.̵c̵o̵e_̵m̵k̵,̵ ̵S̵e̵t.image_preimage_eq_of_subset]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:407:25: This simp argument is unused:
+  Set.image_preimage_eq_of_subset
+
+Hint: Omit it from the simp argument list.
+  simp only [N, C₀, Subgroup.coe_map, Subgroup.connectedComponentOfOne, S̵u̵b̵g̵r̵o̵u̵p̵.̵c̵o̵e̵_̵m̵k̵,̵ ̵S̵e̵t̵.̵i̵m̵a̵g̵e̵_̵p̵r̵e̵i̵m̵a̵g̵e̵_̵e̵q̵_̵o̵f̵_̵s̵u̵b̵s̵e̵t̵]̵S̲u̲b̲g̲r̲o̲u̲p̲.̲c̲o̲e̲_̲m̲k̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:421:8: This simp argument is unused:
+  Subgroup.coe_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [N, C₀, Subgroup.coe_map, Subgroup.connectedComponentOfOne,
+          Su̵b̵g̵r̵o̵u̵p̵.̵c̵o̵e_̵m̵k̵,̵ ̵S̵e̵t.image_preimage_eq_of_subset]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:421:25: This simp argument is unused:
+  Set.image_preimage_eq_of_subset
+
+Hint: Omit it from the simp argument list.
+  simp only [N, C₀, Subgroup.coe_map, Subgroup.connectedComponentOfOne, S̵u̵b̵g̵r̵o̵u̵p̵.̵c̵o̵e̵_̵m̵k̵,̵ ̵S̵e̵t̵.̵i̵m̵a̵g̵e̵_̵p̵r̵e̵i̵m̵a̵g̵e̵_̵e̵q̵_̵o̵f̵_̵s̵u̵b̵s̵e̵t̵]̵S̲u̲b̲g̲r̲o̲u̲p̲.̲c̲o̲e̲_̲m̲k̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:456:14: This simp argument is unused:
+  Subgroup.coe_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [N, C₀, Subgroup.coe_map, Subgroup.connectedComponentOfOne,
+                Su̵b̵g̵r̵o̵u̵p̵.̵c̵o̵e_̵m̵k̵,̵ ̵S̵e̵t.image_preimage_eq_of_subset]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:456:31: This simp argument is unused:
+  Set.image_preimage_eq_of_subset
+
+Hint: Omit it from the simp argument list.
+  simp only [N, C₀, Subgroup.coe_map, Subgroup.connectedComponentOfOne, S̵u̵b̵g̵r̵o̵u̵p̵.̵c̵o̵e̵_̵m̵k̵,̵ ̵S̵e̵t̵.̵i̵m̵a̵g̵e̵_̵p̵r̵e̵i̵m̵a̵g̵e̵_̵e̵q̵_̵o̵f̵_̵s̵u̵b̵s̵e̵t̵]̵S̲u̲b̲g̲r̲o̲u̲p̲.̲c̲o̲e̲_̲m̲k̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:537:12: This simp argument is unused:
+  Subgroup.mem_bot
+
+Hint: Omit it from the simp argument list.
+  simp [̵S̵u̵b̵g̵r̵o̵u̵p̵.̵m̵e̵m̵_̵b̵o̵t̵]̵ ̵at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:537:6: 'simp [Subgroup.mem_bot] at this' is a flexible tactic modifying 'this'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:537:6: Try this:
+  [apply] simp only [Subgroup.mk_eq_one] at this
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:538:6: 'exact Subtype.ext this' uses 'this'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:646:13: 'simp [DynkinType.dim]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:646:36: 'positivity' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:647:13: 'simp [DynkinType.dim]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:647:36: 'positivity' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:648:13: 'simp [DynkinType.dim]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:648:36: 'positivity' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:720:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:721:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:722:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:723:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:724:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:714:4: Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:715:4: 'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:720:8: '(subst_vars; norm_num)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:721:8: '(subst_vars; rfl)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:722:8: '(right; omega)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:723:8: '(left; rfl)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:724:8: 'tauto' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:901:13: 'simp [DynkinType.dim]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:901:36: 'positivity' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:902:13: 'simp [DynkinType.dim]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:902:36: 'positivity' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:903:13: 'simp [DynkinType.dim]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:903:36: 'positivity' uses '⊢'!
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:911:0: lieDim : (G : Type u_1) → [inst : TopologicalSpace G] → [inst_1 : Group G] → [CompactSimpleLieGroup G] → ℕ
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:912:0: lieDim_pos : ∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : CompactSimpleLieGroup G],
+  0 < lieDim G
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:954:2: 'simp [Matrix.mul_apply, Fin.sum_univ_two, A, B] at heq
+  -- heq : Complex.I = -Complex.I, take imaginary parts for contradiction' is a flexible tactic modifying 'heq'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:956:2: 'exact absurd (congr_arg Complex.im heq) (by simp; norm_num)' uses 'heq'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:1013:2: 'simp [Matrix.submatrix, Matrix.fromBlocks] at key' is a flexible tactic modifying 'key'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1014:2: 'exact key' uses 'key'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:1107:2: 'simp [Matrix.submatrix, Matrix.fromBlocks] at key' is a flexible tactic modifying 'key'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1108:2: 'exact key' uses 'key'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:1151:16: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1151:16: Try this:
+  [apply] simp_all only [zero_ne_one]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1151:29: '(first
+  | rfl
+  | omega)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:1151:16: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1151:16: Try this:
+  [apply] simp_all only [zero_ne_one]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1151:29: '(first
+  | rfl
+  | omega)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:1174:0: Unscoped option maxHeartbeats is not allowed:
+Please scope this to individual declarations, as in
+```
+set_option maxHeartbeats in
+-- comment explaining why this is necessary
+example : ... := ...
+```
+
+Note: This linter can be disabled with `set_option linter.style.setOption false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:1200:6: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1200:6: Try this:
+  [apply] simp_all only [and_true, mul_ite, ite_mul, neg_mul, one_mul, zero_mul, mul_neg, mul_one, mul_zero]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1201:6: 'first
+| nlinarith [Real.sin_sq_add_cos_sq θ]
+| (intro h; simp_all)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:1200:6: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1200:6: Try this:
+  [apply] simp_all only [and_true, mul_ite, ite_mul, neg_mul, one_mul, zero_mul, mul_neg, mul_one, mul_zero]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1201:6: 'first
+| nlinarith [Real.sin_sq_add_cos_sq θ]
+| (intro h; simp_all)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:1200:6: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1200:6: Try this:
+  [apply] simp_all only [and_true, mul_ite, ite_mul, neg_mul, one_mul, zero_mul, mul_neg, mul_one, mul_zero]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1201:6: 'first
+| nlinarith [Real.sin_sq_add_cos_sq θ]
+| (intro h; simp_all)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:1211:8: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1211:8: Try this:
+  [apply] simp_all only [and_true, mul_ite, ite_mul, neg_mul, one_mul, zero_mul, mul_neg, mul_one, mul_zero]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1212:8: 'first
+| nlinarith [Real.sin_sq_add_cos_sq θ]
+| (intro h; simp_all)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:1211:8: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1211:8: Try this:
+  [apply] simp_all only [and_true, mul_ite, ite_mul, neg_mul, one_mul, zero_mul, mul_neg, mul_one, mul_zero]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1212:8: 'first
+| nlinarith [Real.sin_sq_add_cos_sq θ]
+| (intro h; simp_all)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:1211:8: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1211:8: Try this:
+  [apply] simp_all only [and_true, mul_ite, ite_mul, neg_mul, one_mul, zero_mul, mul_neg, mul_one, mul_zero]
+info: PhysProof/Algebra/LieGroup/CompactSimple.lean:1212:8: 'first
+| nlinarith [Real.sin_sq_add_cos_sq θ]
+| (intro h; simp_all)' uses '⊢'!
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:70:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:72:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/CompactSimple.lean:73:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [8272/8275] Replayed PhysProof.Algebra.LieGroup.SpecialOrthogonalCentralizer
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalCentralizer.lean:217:0: PhysProof.SpecialOrthogonalCentralizer.eq_scalar_of_commute {n : ℕ} (hn : 3 ≤ n) (A : Matrix (Fin n) (Fin n) ℝ)
+  (hA : ∀ (B : SpecialOrthogonalGroup n), A * ↑B = ↑B * A) : ∃ μ, A = μ • 1
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalCentralizer.lean:218:0: PhysProof.SpecialOrthogonalCentralizer.eq_fromBlocks_of_commute {a b : ℕ} (hb : 3 ≤ b)
+  (A : Matrix (Fin a ⊕ Fin b) (Fin a ⊕ Fin b) ℝ)
+  (hA : ∀ (B : SpecialOrthogonalGroup b), A * fromBlocks 1 0 0 ↑B = fromBlocks 1 0 0 ↑B * A) :
+  ∃ C μ, A = fromBlocks C 0 0 (μ • 1)
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalCentralizer.lean:228:0: 'PhysProof.SpecialOrthogonalCentralizer.eq_fromBlocks_of_commute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8273/8275] Replayed PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean:268:0: PhysProof.SpecialOrthogonalReflections.matrixHom (n : ℕ) : (Vec n ≃ₗᵢ[ℝ] Vec n) →* Matrix (Fin n) (Fin n) ℝ
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean:269:0: PhysProof.SpecialOrthogonalReflections.isometryOfOrthogonal {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (hA : A * Aᵀ = 1) :
+  Vec n ≃ₗᵢ[ℝ] Vec n
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean:289:0: 'PhysProof.SpecialOrthogonalReflections.eq_top_of_reflectionPair_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8274/8275] Replayed PhysProof.Algebra.LieGroup.SpecialOrthogonalSubspace
+warning: PhysProof/Algebra/LieGroup/SpecialOrthogonalSubspace.lean:204:0: automatically included section variable(s) unused in theorem `PhysProof.SpecialOrthogonalSubspace.map_reflection_eq_self_of_mem`:
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalSubspace.lean:348:0: PhysProof.SpecialOrthogonalSubspace.extend.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (K : Submodule ℝ E) : (↥K ≃ₗᵢ[ℝ] ↥K) →* E ≃ₗᵢ[ℝ] E
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalSubspace.lean:349:0: PhysProof.SpecialOrthogonalSubspace.exists_extend_iff.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (K : Submodule ℝ E) (g : E ≃ₗᵢ[ℝ] E) :
+  (∃ f, (extend K) f = g) ↔ ∀ x ∈ Kᗮ, g x = x
+info: PhysProof/Algebra/LieGroup/SpecialOrthogonalSubspace.lean:350:0: PhysProof.SpecialOrthogonalSubspace.det_extend.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (K : Submodule ℝ E) (f : ↥K ≃ₗᵢ[ℝ] ↥K) :
+  LinearMap.det ↑((extend K) f).toLinearEquiv = LinearMap.det ↑f.toLinearEquiv
+✔ [8275/8275] Built PhysProof.Algebra.LieGroup.SpecialOrthogonalStabilizer (8.7s)
+Build completed successfully (8275 jobs).
