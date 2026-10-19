@@ -266,6 +266,7 @@ import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Foundations.PhysicalConstants
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
+import PhysProof.Util.AssertNotAxiom
 import PhysProof.Linter
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
@@ -1008,10 +1009,6 @@ private axiom freeScalarField_poincareRep_mul_axiom (m : ℝ) (hm : 0 < m) :
       freeScalarField_poincareRep_axiom m hm g₁ *
       freeScalarField_poincareRep_axiom m hm g₂
 
-/-- **Mathlib debt axiom:** identity element of PoincareCover acts as identity on Fock space. -/
-private axiom freeScalarField_poincareRep_one_axiom (m : ℝ) (hm : 0 < m) :
-    freeScalarField_poincareRep_axiom m hm 1 = 1
-
 /-- **Mathlib debt axiom:** unitarity of the Fock Poincare rep. -/
 private axiom freeScalarField_poincareRep_unitary_axiom (m : ℝ) (hm : 0 < m) :
     ∀ (g : PoincareCover) (x y : ScalarFockSpace m hm),
@@ -1019,6 +1016,45 @@ private axiom freeScalarField_poincareRep_unitary_axiom (m : ℝ) (hm : 0 < m) :
         (freeScalarField_poincareRep_axiom m hm g x)
         (freeScalarField_poincareRep_axiom m hm g y) =
       @inner ℂ (ScalarFockSpace m hm) _ x y
+
+/-- **Redundant axiom retired (2026-10-18):** the identity acts as the identity.
+    Multiplicativity makes `U(1)` idempotent, while preservation of the inner
+    product makes it injective. Cancelling `U(1)` gives the result.
+
+    The representation, multiplication and unitarity assumptions remain:
+    this removes an independent assumption, not the second-quantization debt.
+    The historical name and exact statement are preserved. -/
+private theorem freeScalarField_poincareRep_one_axiom (m : ℝ) (hm : 0 < m) :
+    freeScalarField_poincareRep_axiom m hm 1 = 1 := by
+  have hinj : Function.Injective (freeScalarField_poincareRep_axiom m hm 1) := by
+    intro x y hxy
+    apply sub_eq_zero.mp
+    apply (inner_self_eq_zero (𝕜 := ℂ)).mp
+    have h := freeScalarField_poincareRep_unitary_axiom m hm 1 (x - y) (x - y)
+    rw [map_sub, hxy, sub_self, inner_zero_left] at h
+    exact h.symm
+  ext x
+  apply hinj
+  have h := congrArg (fun T : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm => T x)
+    (freeScalarField_poincareRep_mul_axiom m hm 1 1)
+  simpa only [one_mul, ContinuousLinearMap.mul_apply, ContinuousLinearMap.one_apply]
+    using h.symm
+
+#check @freeScalarField_poincareRep_one_axiom
+example : freeScalarField_poincareRep_axiom 1 (by norm_num) 1 = 1 :=
+  freeScalarField_poincareRep_one_axiom 1 (by norm_num)
+
+-- Multiplicativity alone is insufficient: zero is idempotent but does not
+-- preserve the inner product even on the concrete Hilbert space ℂ.
+example : (0 : ℂ →L[ℂ] ℂ) * 0 = 0 := by simp
+example : ¬ (∀ x y : ℂ,
+    inner ℂ ((0 : ℂ →L[ℂ] ℂ) x) ((0 : ℂ →L[ℂ] ℂ) y) = inner ℂ x y) := by
+  intro h
+  have h1 := h 1 1
+  norm_num at h1
+#print axioms freeScalarField_poincareRep_one_axiom
+assert_no_sorry freeScalarField_poincareRep_one_axiom
+assert_not_axiom freeScalarField_poincareRep_one_axiom uses freeScalarField_poincareRep_one_axiom
 
 /-- **Mathlib debt axiom:** Poincare-invariance of the Fock vacuum (Ω is stabilized). -/
 private axiom freeScalarField_vacuum_invariant_axiom (m : ℝ) (hm : 0 < m) :
@@ -1039,10 +1075,71 @@ private axiom freeScalarField_vacuum_unique_axiom (m : ℝ) (hm : 0 < m) :
 private axiom freeScalarField_energyMomentumOp_axiom (m : ℝ) (hm : 0 < m) :
     Fin 4 → UnboundedOperator (ScalarFockSpace m hm)
 
-/-- **Mathlib debt axiom:** each P_μ is self-adjoint (Stone's theorem on the
-    translation subgroup). -/
-private axiom freeScalarField_momentum_selfAdjoint_axiom (m : ℝ) (hm : 0 < m) :
-    ∀ (μ : Fin 4), (freeScalarField_energyMomentumOp_axiom m hm μ).IsSelfAdjoint
+/-- **Mathlib debt axiom (s799, 2026-08-06 audit P0 §3):** Stone tie for
+    the free scalar field — the translation subgroup t ↦ U(t·e_μ, 1) of
+    the (axiomatized) Fock Poincare representation is a strongly
+    continuous unitary group whose generator is exactly the
+    (axiomatized) second-quantized energy-momentum operator P_μ.
+    This supplies the repaired `WightmanTheory.translations_generated`
+    field at the only construction site.
+
+    **Why an axiom and not a proof:** `poincareRep` and
+    `energyMomentumOp` are themselves Mathlib-debt axioms here (no
+    second-quantization machinery in-tree), so there is genuinely no
+    data path from which to PROVE the tie — asserting it is the honest
+    minimum, and is strictly required for the constructor to satisfy
+    the repaired structure (an optional-with-default field would re-hide
+    the s796 one-link gap).
+
+    **Retirement plan (names the discharged Stone layer):** build the
+    second-quantized dΓ generators (SecondQuantization.lean, charter
+    Layer 8) so that the translation subgroup is BY CONSTRUCTION the
+    spectral unitary group of a represented spectral measure of P_μ;
+    then this axiom discharges from the s797/s798 unconditional Stone
+    layer — `stones_theorem_forward_borel_unconditional` /
+    `spectralGenerator_extends_borel_unconditional` /
+    `spectralGenerator_restriction_borel_unconditional` (Borel grade since
+    s904; the measurable-grade originals deleted s905) +
+    `spectralUnitaryGroup_strong_continuity` (StonesTheorem.lean) —
+    with no remaining hypothesis (the Stone-quotient hypothesis was
+    discharged at the spectral group, s797/s798).
+
+    Reed-Simon Vol. I Thm VIII.8 (Stone); Vol. II §X.7 (dΓ). -/
+private axiom freeScalarField_translations_generated_axiom (m : ℝ) (hm : 0 < m) :
+    ∀ (μ : Fin 4),
+      ∃ (G : StronglyContUnitaryGroup (ScalarFockSpace m hm)),
+        (∀ t : ℝ, (G.U t).toClm =
+          freeScalarField_poincareRep_axiom m hm
+            ((Pi.single μ t : MinkowskiSpace), 1)) ∧
+        G.generator.IsExtensionOf
+          (freeScalarField_energyMomentumOp_axiom m hm μ) ∧
+        (freeScalarField_energyMomentumOp_axiom m hm μ).IsExtensionOf
+          G.generator
+
+/-- **Redundant axiom retired (2026-10-18):** each `P_μ` is self-adjoint.
+    The existing Stone tie identifies its graph with the generator of a
+    strongly continuous unitary group. The in-house `stones_theorem_reverse`
+    proves that generator self-adjoint, including its full domain.
+
+    The energy-momentum operators and the translation-generator tie remain
+    axiomatic. This proof removes only the separate self-adjointness assumption;
+    its exact statement and historical name are preserved. -/
+private theorem freeScalarField_momentum_selfAdjoint_axiom (m : ℝ) (hm : 0 < m) :
+    ∀ (μ : Fin 4), (freeScalarField_energyMomentumOp_axiom m hm μ).IsSelfAdjoint := by
+  intro μ
+  obtain ⟨G, _, hGP, hPG⟩ := freeScalarField_translations_generated_axiom m hm μ
+  have hEq : freeScalarField_energyMomentumOp_axiom m hm μ = G.generator :=
+    UnboundedOperator.ext (Set.Subset.antisymm hGP hPG)
+  rw [hEq]
+  exact stones_theorem_reverse G
+
+#check @freeScalarField_momentum_selfAdjoint_axiom
+example : (freeScalarField_energyMomentumOp_axiom 1 (by norm_num) 0).IsSelfAdjoint :=
+  freeScalarField_momentum_selfAdjoint_axiom 1 (by norm_num) 0
+#print axioms freeScalarField_momentum_selfAdjoint_axiom
+assert_no_sorry freeScalarField_momentum_selfAdjoint_axiom
+assert_not_axiom freeScalarField_momentum_selfAdjoint_axiom
+  uses freeScalarField_momentum_selfAdjoint_axiom
 
 /-- The scalar Fock space is nontrivial: the vacuum has norm 1, so it is
     a nonzero vector. Feeds `spectral_theoremB`'s `[Nontrivial H]`
@@ -1336,47 +1433,6 @@ private axiom freeScalarField_covariance_axiom (m : ℝ) (hm : 0 < m) :
     -- s904: binder narrowed from `⊤` to the finite-particle domain together with
     -- `commonDomain`; the statement is on the underlying Fock vectors and the
     -- structure field wraps it (`covariance := fun g α f x => … x.val x.2`).
-
-/-- **Mathlib debt axiom (s799, 2026-08-06 audit P0 §3):** Stone tie for
-    the free scalar field — the translation subgroup t ↦ U(t·e_μ, 1) of
-    the (axiomatized) Fock Poincare representation is a strongly
-    continuous unitary group whose generator is exactly the
-    (axiomatized) second-quantized energy-momentum operator P_μ.
-    This supplies the repaired `WightmanTheory.translations_generated`
-    field at the only construction site.
-
-    **Why an axiom and not a proof:** `poincareRep` and
-    `energyMomentumOp` are themselves Mathlib-debt axioms here (no
-    second-quantization machinery in-tree), so there is genuinely no
-    data path from which to PROVE the tie — asserting it is the honest
-    minimum, and is strictly required for the constructor to satisfy
-    the repaired structure (an optional-with-default field would re-hide
-    the s796 one-link gap).
-
-    **Retirement plan (names the discharged Stone layer):** build the
-    second-quantized dΓ generators (SecondQuantization.lean, charter
-    Layer 8) so that the translation subgroup is BY CONSTRUCTION the
-    spectral unitary group of a represented spectral measure of P_μ;
-    then this axiom discharges from the s797/s798 unconditional Stone
-    layer — `stones_theorem_forward_borel_unconditional` /
-    `spectralGenerator_extends_borel_unconditional` /
-    `spectralGenerator_restriction_borel_unconditional` (Borel grade since
-    s904; the measurable-grade originals deleted s905) +
-    `spectralUnitaryGroup_strong_continuity` (StonesTheorem.lean) —
-    with no remaining hypothesis (the Stone-quotient hypothesis was
-    discharged at the spectral group, s797/s798).
-
-    Reed-Simon Vol. I Thm VIII.8 (Stone); Vol. II §X.7 (dΓ). -/
-private axiom freeScalarField_translations_generated_axiom (m : ℝ) (hm : 0 < m) :
-    ∀ (μ : Fin 4),
-      ∃ (G : StronglyContUnitaryGroup (ScalarFockSpace m hm)),
-        (∀ t : ℝ, (G.U t).toClm =
-          freeScalarField_poincareRep_axiom m hm
-            ((Pi.single μ t : MinkowskiSpace), 1)) ∧
-        G.generator.IsExtensionOf
-          (freeScalarField_energyMomentumOp_axiom m hm μ) ∧
-        (freeScalarField_energyMomentumOp_axiom m hm μ).IsExtensionOf
-          G.generator
 
 /-- **Mathlib debt axiom:** locality / microcausality of the free scalar field.
     Bosonic commutation for spacelike-separated test functions; follows from
@@ -1839,17 +1895,17 @@ theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
   rw [h_add, h_smul, hvac_sq, mul_one, hY_zero, add_zero]
   -- REFERENCE: Reed & Simon Vol. II, Prop X.44; Folland, QFT, §4.3
 
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice + 14 named project axioms,
---   no sorryAx (re-measured claude-lp-separable-stage2-2026-10-16: 15 at the stage-1 base per its
---   build log, 14 after freeScalarField_separable_axiom became a theorem; the s904 trace said 16)
+-- @audit type:axiom-trace: inspect the measured closure below. The identity and
+-- self-adjointness assumptions were derived from surviving free-field assumptions
+-- on 2026-10-18; this remains an axiom-backed construction with no sorryAx.
 #print axioms freeScalarField_isWightman
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice + 14 named project axioms,
---   no sorryAx (re-measured claude-lp-separable-stage2-2026-10-16: 15 at the stage-1 base per its
---   build log, 14 after freeScalarField_separable_axiom became a theorem; the s904 trace said 16)
+-- @audit type:axiom-trace: inspect the measured closure below. The identity and
+-- self-adjointness assumptions were derived from surviving free-field assumptions
+-- on 2026-10-18; this remains an axiom-backed construction with no sorryAx.
 #print axioms freeScalarField_massGap
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice + 14 named project axioms,
---   no sorryAx (re-measured claude-lp-separable-stage2-2026-10-16: 15 at the stage-1 base per its
---   build log, 14 after freeScalarField_separable_axiom became a theorem; the s904 trace said 16)
+-- @audit type:axiom-trace: inspect the measured closure below. The identity and
+-- self-adjointness assumptions were derived from surviving free-field assumptions
+-- on 2026-10-18; this remains an axiom-backed construction with no sorryAx.
 #print axioms freeScalarField_twoPoint
 #print axioms freeScalarField_fieldMap_map_add_yields_false
 
@@ -1906,5 +1962,9 @@ assert_pure_kernel segalFieldFn_map_add
 assert_pure_kernel segalFieldFn_mem_fp
 assert_pure_kernel segalFieldFn_vacuum
 assert_no_sorry freeScalarField
+#print axioms freeScalarField
+-- These identifier-based pins fail if either retired theorem becomes an axiom again.
+assert_not_axiom freeScalarField uses freeScalarField_poincareRep_one_axiom
+assert_not_axiom freeScalarField uses freeScalarField_momentum_selfAdjoint_axiom
 end PhysProof
 -- ============================================================

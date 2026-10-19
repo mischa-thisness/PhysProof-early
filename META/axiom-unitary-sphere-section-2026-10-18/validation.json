@@ -1,0 +1,67 @@
+{
+  "task": "axiom-unitary-sphere-section-2026-10-18",
+  "worker": "Codex unitary sphere section worker",
+  "session_id": null,
+  "base_commit": "ce04cec0d2c67fd1e47cfc973afac5e5072008ef",
+  "validated_at_utc": "2026-10-18T23:44:10.434068+00:00",
+  "source": "PhysProof/Algebra/LieGroup/UnitarySphereSection.lean",
+  "source_sha256": "7abbc9e0d5edab640549677d81a19ef8902c9bd56ce71f77d78e3f323daa6c47",
+  "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.UnitarySphereSection",
+  "successful_log": "META/axiom-unitary-sphere-section-2026-10-18/build-08.log",
+  "successful_log_sha256": "1c002ee77e16f8709a543e7b6a84582e4f533eeea504db4917bdfa5a3d95ca72",
+  "exit_code": 0,
+  "jobs": 3287,
+  "pure_kernel_guards": 10,
+  "explicit_examples": 2,
+  "concrete_control": "northSection 0 at second standard basis vector equals [[0,-1],[1,0]]",
+  "scope": "new matrix section construction only; original SU(n) axiom is not retired by this module alone",
+  "upstream_source_port": false,
+  "checks": {
+    "new_axiom_declarations": 0,
+    "sorry_source_tokens": 0,
+    "original_statements_modified": 0,
+    "private_writable_lake": true
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "exit_code": 1,
+      "sha256": "2c27a3648096153b6e3bf9511f7eeb7a4d99a2f74d2037cbad3480e68444cee1"
+    },
+    {
+      "number": 2,
+      "exit_code": 1,
+      "sha256": "de11046f1db3715cc3f57bdbd204d294a1679f555c2b14b81dfbd872f4476f88"
+    },
+    {
+      "number": 3,
+      "exit_code": 1,
+      "sha256": "e11c2214019785a2c5e253ecad1583c920e044a260c3c08966d5288beddd9e3b"
+    },
+    {
+      "number": 4,
+      "exit_code": 1,
+      "sha256": "fcc7bc41a050b48cad573fe9ad3f62e81c29b6a54424840a82ce0b4826ab72b0"
+    },
+    {
+      "number": 5,
+      "exit_code": 0,
+      "sha256": "1b96fa7c969caba7a64c7fe9f1c63370a48da4f32ebdf0afae78b4cf812b1e66"
+    },
+    {
+      "number": 6,
+      "exit_code": 1,
+      "sha256": "fddeafcfcbf67c39b2fbb7bfa621d92a4457b1a833788889cf0646b8c36f0f35"
+    },
+    {
+      "number": 7,
+      "exit_code": 1,
+      "sha256": "ff2b597caea20b3c29faca7aef4c971963db5f714bc56219a59d63671de73a3a"
+    },
+    {
+      "number": 8,
+      "exit_code": 0,
+      "sha256": "1c002ee77e16f8709a543e7b6a84582e4f533eeea504db4917bdfa5a3d95ca72"
+    }
+  ]
+}

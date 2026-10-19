@@ -1,0 +1,146 @@
+{
+  "recorded_at": "2026-10-18T23:16:13.267792+00:00",
+  "scope": "Final read-only opportunity sweep; no claim that every remaining open axiom is unprovable.",
+  "analysis_review": {
+    "reviewer": "Codex concentration subagent",
+    "source_commit": "6b416b333def90ffbf746c792224e3a56e07ac1a",
+    "lean_files_scanned": 130,
+    "actual_axioms_at_that_commit": [
+      "minlos_extension_axiom",
+      "spectralPVM_exists_axiom",
+      "OSHamiltonian_axiom"
+    ],
+    "disposition": "Minlos now proved by this assembly. Other two excluded: documented all-sets obstruction and owner-retained degenerate OS marker/paused generic reconstruction. No new target."
+  },
+  "foundations_review": {
+    "reviewer": "Codex support subagent",
+    "counts_in_scanned_areas": {
+      "Foundations": 44,
+      "Geometry": 3,
+      "Algebra": 15
+    },
+    "information_computable_topology_actual_axioms": 0,
+    "disposition": "Opaque predicate placeholders and deliberately retained degenerate statement excluded. Eleven Algebra declarations belong to active Gemini claims. Remaining concrete SU(n) simple-connectivity statement requires higher-rank fibration/homotopy-lifting construction; SU(2)-sphere prerequisite is Gemini-owned. No ready exact-statement closure."
+  },
+  "physics_review": {
+    "reviewer": "Codex ScalarField subagent",
+    "disposition": "Two exact-statement redundancies proved. Further reviewed free-field/CPT/Haag-Kastler obligations require substantive missing model construction, not reusing the conclusions as premises."
+  },
+  "ownership_snapshot": [
+    {
+      "task": "axiom-minlos-assembly-2026-10-18",
+      "owner": "Codex Minlos assembly worker",
+      "state": "submitted",
+      "scopes": [
+        "META/axiom-minlos-assembly-2026-10-18",
+        "PhysProof/Analysis/Measure/Cylindrical.lean",
+        "PhysProof/Analysis/Measure/CylindricalBasic.lean",
+        "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+        "PhysProof/Analysis/Measure/Minlos.lean",
+        "PhysProof/Analysis/Measure/MinlosProjection.lean"
+      ],
+      "head": "ad357e8d8ac07a773c5131b73f28ff94d28749fa"
+    },
+    {
+      "task": "axiom-minlos-concentration-2026-10-18",
+      "owner": "Codex Minlos concentration worker",
+      "state": "submitted",
+      "scopes": [
+        "META/axiom-minlos-concentration-2026-10-18",
+        "PhysProof/Analysis/Measure/MinlosConcentration.lean"
+      ],
+      "head": "6b416b333def90ffbf746c792224e3a56e07ac1a"
+    },
+    {
+      "task": "axiom-minlos-support-2026-10-18",
+      "owner": "Codex Minlos support worker",
+      "state": "submitted",
+      "scopes": [
+        "META/axiom-minlos-support-2026-10-18",
+        "PhysProof/Analysis/Measure/MinlosSupport.lean"
+      ],
+      "head": "14c93c0a911a7da884b13d88e272f16285d0fa39"
+    },
+    {
+      "task": "axiom-scalarfield-2026-10-18",
+      "owner": "Codex ScalarField axiom worker",
+      "state": "submitted",
+      "scopes": [
+        "META/axiom-scalarfield-2026-10-18",
+        "PhysProof/Physics/QFT/FreeField/ScalarField.lean"
+      ],
+      "head": "80a98a2b673b6d7a2f604c71af74a999d9a01e3b"
+    },
+    {
+      "task": "s977-fockspace",
+      "owner": "Gemini 4 Argon (worker-fockspace)",
+      "state": "active",
+      "scopes": [
+        "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+      ],
+      "head": null
+    },
+    {
+      "task": "s977-soconn",
+      "owner": "Gemini 4 Argon (worker-soconn)",
+      "state": "active",
+      "scopes": [
+        "PhysProof/Algebra/LieGroup/SOConnectivity.lean"
+      ],
+      "head": null
+    },
+    {
+      "task": "s977-su2irreps",
+      "owner": "Gemini 4 Argon (worker-su2irreps)",
+      "state": "active",
+      "scopes": [
+        "PhysProof/Algebra/LieGroup/SU2Irreps.lean"
+      ],
+      "head": null
+    },
+    {
+      "task": "s977-su2sphere",
+      "owner": "Gemini 4 Argon (worker-su2sphere)",
+      "state": "active",
+      "scopes": [
+        "PhysProof/Algebra/LieGroup/SU2Sphere.lean"
+      ],
+      "head": null
+    },
+    {
+      "task": "theophyseval-claude-2026-10-17",
+      "owner": "Claude Code (claude-opus-5-5[1m]) TheoPhysEval worker",
+      "state": "submitted",
+      "scopes": [
+        "META/claude-project/theophyseval-claude-2026-10-17",
+        "META/theophyseval-claude-2026-10-17",
+        "Papers/theophyseval-claude",
+        "PhysProof/Validation/TheoPhysEvalClaude",
+        "PhysProof/Validation/TheoPhysEvalClaudeTest.lean"
+      ],
+      "head": "66239035602b7c8ae14d514379a4932d29e4295a"
+    },
+    {
+      "task": "theophyseval-claude-paper-route-2026-10-18",
+      "owner": "Claude Code (claude-opus-5-5[1m]) TheoPhysEval worker",
+      "state": "submitted",
+      "scopes": [
+        ".paper-manifests.json",
+        "META/theophyseval-claude-paper-route-2026-10-18",
+        "Papers/README.md",
+        "dashboard/src/assets/paper-manifests.js",
+        "dashboard/src/assets/theophyseval-claude-paper.js",
+        "dashboard/src/data/glossary-coverage.json",
+        "dashboard/src/html/client-app.js",
+        "dashboard/src/index.js",
+        "dashboard/src/lib/reading-guide.js",
+        "dashboard/src/lib/site-registry.js",
+        "scripts/bundle-theophyseval-claude-paper.js",
+        "scripts/paper-manifests.py",
+        "tests/dashboard-mobile-audit.js"
+      ],
+      "head": "4d6b6cde8acdc6374b06f08731d697d80e19c8ad"
+    }
+  ],
+  "integration_owner": "Gemini session 977 lead integrator; worker observations do not confer canonical ownership."
+}

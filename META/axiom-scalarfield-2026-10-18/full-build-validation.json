@@ -1,0 +1,53 @@
+{
+  "author": "Codex ScalarField axiom worker",
+  "investigation_id": "axiom-scalarfield-2026-10-18",
+  "session_id": null,
+  "started_at": "2026-10-18T23:11:15.951646+00:00",
+  "source_commit": "5d2b94f4aaf9e2c0f4e756c28e1741da0332cc1d",
+  "source_tree": "2c22007f0aeb77c57321fbaada325418dc6c2bbe",
+  "clean_worktree_before_build": true,
+  "scalarfield_source_sha256": "0bacda88d05adbdd548f05d2489697c47cb3e05934a0ec16ceb6aa8556ec71cf",
+  "command": "bash scripts/lake-build.sh",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "worktree": "/home/mischa/.codex/worktrees/axiom-scalarfield/PhysProof",
+  "grade": "Standalone worker branch incremental full-root build; no combined integration claim.",
+  "finished_at": "2026-10-18T23:12:57.138966+00:00",
+  "exit_code": 0,
+  "jobs": 9162,
+  "all_linting_checks_passed": true,
+  "tracked_source_changes_during_build": [],
+  "source_unchanged_after_build": true,
+  "log": "META/axiom-scalarfield-2026-10-18/full-build-01.log",
+  "log_sha256": "bdf4be0c20855d95e346164ae39009bec874abaa47a6393f1e97d8d0c7db54fd",
+  "rebuilt_modules": [
+    "PhysProof.Physics.Quantum.SchrodingerEquation",
+    "PhysProof.Physics.QFT.Axioms.Reconstruction",
+    "PhysProof.Physics.Quantum.WheelerDeWitt",
+    "PhysProof.Targets.YangMillsMassGap",
+    "PhysProof.Physics.QFT.Constructive.WickRotation",
+    "PhysProof.Targets.PregeometryTarget",
+    "PhysProof.Physics.GUT.Spin10Model",
+    "PhysProof.Interactive.Explore",
+    "PhysProof.Targets.MassGapFromOS",
+    "PhysProof.Targets.ConstructiveProofChain",
+    "PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay",
+    "PhysProof.Targets.GrandUnification",
+    "PhysProof.Targets.MassGapFromLattice",
+    "PhysProof.Targets.CapstoneVacuityAudit",
+    "PhysProof"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex ScalarField axiom worker",
+    "PHYSPROOF_INVESTIGATION_ID": "axiom-scalarfield-2026-10-18",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "LAKE_NO_EMIT": "1",
+    "LAKE_QUIET": "1"
+  },
+  "limits": [
+    "Incremental full-root wrapper build with private COW cache; not an independent clean kernel replay.",
+    "Validates standalone ScalarField branch only; no combined Minlos integration, canonical main validation or publication claim.",
+    "Existing project axioms and admitted proofs outside this change are not retired by a successful full build.",
+    "No source changes or canonical metadata regeneration were performed; this receipt and log are evidence-only."
+  ]
+}

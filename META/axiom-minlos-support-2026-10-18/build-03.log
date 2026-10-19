@@ -1,0 +1,60 @@
+⚠ [3468/3468] Built PhysProof.Analysis.Measure.MinlosSupport (3.9s)
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:75:4: 'simp at this' is a flexible tactic modifying 'this'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:75:4: Try this:
+  [apply] simp only [ofReal_pow, neg_mul] at this
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:75:18: 'convert this using 1' uses 'this'!
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:349:6: 'simp [zero_mul, Real.exp_zero] at this' is a flexible tactic modifying 'this'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:349:46: 'exact this' uses 'this'!
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:402:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:484:13: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:673:10: 'simp [hRx]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:673:22: 'exact hε' uses '⊢'!
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:695:44: 'simp [sub_eq_add_neg] at this ⊢' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:695:77: 'exact this' uses '⊢'!
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:695:44: 'simp [sub_eq_add_neg] at this ⊢' is a flexible tactic modifying 'this'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:695:77: 'exact this' uses 'this'!
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:698:2: 'simp [f] at hsmul' is a flexible tactic modifying 'hsmul'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:698:21: 'exact hsmul' uses 'hsmul'!
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:691:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:713:20: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:713:31: 'rw [R.innerProd_self] at h' uses 'h'!
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:735:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:791:0: PhysProof.fubini_gaussian_charFun.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V] (μ : ProbabilityMeasure V)
+  (φ : V → ℂ) (hφ : ∀ (t : V), charFun (↑μ) t = φ t) (σ : ℝ) (hσ : 0 < σ) :
+  ∫ (y : V), 1 - rexp (-(σ ^ 2 * ‖y‖ ^ 2 / 2)) ∂↑μ =
+    (∫ (x : V), PhysProof.gaussDensity σ x)⁻¹ * ∫ (x : V), PhysProof.gaussDensity σ x * (1 - (φ x).re)
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:792:0: PhysProof.gaussian_quadForm_integral_le.{u_1, u_2} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V] (σ : ℝ) (hσ : 0 < σ)
+  (S : V →L[ℝ] V) (hS : S.IsPositive) (T : ℝ) (_hT : 0 ≤ T)
+  (h_trace : ∀ (ι : Type u_2) [inst : Fintype ι] (b : OrthonormalBasis ι ℝ V), ∑ i, ⟪b i, S (b i)⟫_ℝ ≤ T) :
+  (∫ (x : V), PhysProof.gaussDensity σ x)⁻¹ * ∫ (x : V), PhysProof.gaussDensity σ x * PhysProof.quadForm S x ≤ σ ^ 2 * T
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:793:0: Seminorm.sq_sum_orthonormal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (R : Seminorm ℝ E) (hR : R.IsHilbertian)
+  {N : ℕ} (v : Fin N → E) (hv : R.IsOrthonormalSeq v) (a : Fin N → ℝ) : R (∑ j, a j • v j) ^ 2 = ∑ j, a j ^ 2
+Build completed successfully (3468 jobs).
