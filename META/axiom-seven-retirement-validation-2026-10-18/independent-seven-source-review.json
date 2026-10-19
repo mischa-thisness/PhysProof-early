@@ -1,0 +1,33 @@
+{
+  "reviewer": "/root/axiom_triage_analysis",
+  "mode": "independent read-only source audit; no duplicated build",
+  "recorded_utc": "2026-10-19T02:28:54.727918+00:00",
+  "result": "passed",
+  "baseline": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "candidate": "4ba5ed428b22c2570d84ee1f84efde495860d77a",
+  "independent_census": {
+    "before": 131,
+    "after": 124,
+    "removed": 7,
+    "added": 0,
+    "scanner_method": "Independent archive scan strips nested block comments, line comments and strings before matching actual axiom declarations"
+  },
+  "statement_preservation": "All seven original binder/conclusion signatures match after whitespace/comment normalization and changing axiom to theorem. No unrelated executable statement weakening found.",
+  "additional_preservation": [
+    "Entire original pre-axiom Cylindrical executable core preserved in CylindricalBasic; CylindricalExtension executable text unchanged except import",
+    "Original lattice descriptor, encoding, bonds, Hamiltonian and gap code unchanged; public wrapper unchanged; new guards appended",
+    "All 12 surviving ScalarField axiom statements match baseline including relocated translation-generator tie"
+  ],
+  "trust_scope": "The two ScalarField redundancies retain all 12 model axioms in freeScalarField closure plus standard three. The other five retirements have strict standard-axiom guards. No axiom-free free-field construction is claimed.",
+  "source_sha256": {
+    "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean": "804cacbc358d517fe9eff02fafcd5d58611b8caee70fb6a18129eb61fae00bd2",
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "36cc14f811e68aced873f1b4715ee0d2ec669703c4754e0054a48ce014370699",
+    "PhysProof/Analysis/Measure/Cylindrical.lean": "281d350f0aba29971c91f0169a4d449f49fa5abd18e92a993c7d92762e4a6ea2",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "0bacda88d05adbdd548f05d2489697c47cb3e05934a0ec16ceb6aa8556ec71cf",
+    "PhysProof/Targets/SpectralGapUndecidability.lean": "9f63a4c3956b6a60bfb9292e30e561caafbf163c869fc568dec8e0e52d7010f6"
+  },
+  "hash_checks": "Each source hash independently matches frozen Git content and the full-build receipt; existing log hash independently recomputed.",
+  "full_log_sha256": "dfaa9e78ab1f4ebe873faa4e4b50967b34fc2557bed21a820c75c8ceb9dc78d4",
+  "findings": [],
+  "scope_limit": "Existing local full wrapper evidence; no independent clean kernel replay, integration or publication claimed."
+}

@@ -1,0 +1,56 @@
+{
+  "recorded_at": "2026-10-19T02:19:50.220992+00:00",
+  "method": "Read-only axiom-stratification.find_all_axioms, using its code/comment/string stripping and declaration regex; main() not called, canonical reports not written",
+  "grade": "source declaration census, not transitive kernel closure or semantic independence",
+  "base_commit": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "candidate_commit": "4ba5ed428b22c2570d84ee1f84efde495860d77a",
+  "baseline_count": 131,
+  "candidate_count": 124,
+  "removed": [
+    {
+      "name": "su_n_simply_connected_axiom",
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1227,
+      "decl_text": "private axiom su_n_simply_connected_axiom (n : \u2115) (_hn : 2 \u2264 n) :\n    SimplyConnectedSpace (SpecialUnitaryGroup n)\n"
+    },
+    {
+      "name": "psu_simple_axiom",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3015,
+      "decl_text": "private axiom psu_simple_axiom (n : \u2115) (_hn : 2 \u2264 n) :\n    \u2200 (M : Subgroup (SpecialUnitaryGroup n \u29f8 Subgroup.center\n        (SpecialUnitaryGroup n))),\n      M.Normal \u2192 M = \u22a5 \u2228 M = \u22a4\n"
+    },
+    {
+      "name": "son_simple_axiom",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3406,
+      "decl_text": "private axiom son_simple_axiom (n : \u2115) (_hn : 5 \u2264 n) :\n    \u2200 (N : Subgroup (SpecialOrthogonalGroup n)), N.Normal \u2192\n      IsClosed (N : Set (SpecialOrthogonalGroup n)) \u2192\n      ConnectedSpace N \u2192 N = \u22a5 \u2228 N = \u22a4\n"
+    },
+    {
+      "name": "minlos_extension_axiom",
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 429,
+      "decl_text": "axiom minlos_extension_axiom {E : Type*} [AddCommGroup E] [Module \u211d E]\n    [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul \u211d E]\n    [IsHilbertNuclear E] [TopologicalSpace.SeparableSpace E]\n    (\u03bc : CylindricalMeasure E) (hcont : Continuous \u03bc.charFn) :\n    \u2203 \u03bd : Measure (WeakDual \u211d E), IsProbabilityMeasure \u03bd \u2227 CylindricalMeasure.Extends \u03bd \u03bc\n"
+    },
+    {
+      "name": "freeScalarField_momentum_selfAdjoint_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1044,
+      "decl_text": "private axiom freeScalarField_momentum_selfAdjoint_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (\u03bc : Fin 4), (freeScalarField_energyMomentumOp_axiom m hm \u03bc).IsSelfAdjoint\n"
+    },
+    {
+      "name": "freeScalarField_poincareRep_one_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1012,
+      "decl_text": "private axiom freeScalarField_poincareRep_one_axiom (m : \u211d) (hm : 0 < m) :\n    freeScalarField_poincareRep_axiom m hm 1 = 1\n"
+    },
+    {
+      "name": "finite_lattice_gap_decidable_axiom",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 1181,
+      "decl_text": "private axiom finite_lattice_gap_decidable_axiom (L : \u2115) (_hL : 0 < L) :\n    ComputablePred (fun desc : LatticeHamiltonianDesc =>\n      desc.finiteVolumeHasGap L)\n"
+    }
+  ],
+  "added": [],
+  "scanner_sha256": "e6e94084919c981e097d3cf7cd7985d5b07b58de93c0ec95d3d3000880f0841e",
+  "canonical_reports_unchanged": true
+}

@@ -1,0 +1,28 @@
+{
+  "reviewer": "/root/axiom_triage_physics",
+  "mode": "independent read-only, no builds or edits",
+  "recorded_utc": "2026-10-19T02:26:42.213574+00:00",
+  "result": "passed",
+  "source_commit": "4ba5ed428b22c2570d84ee1f84efde495860d77a",
+  "receipt_sha256": "e74d905ffeadbb929f6a725b9607787d71afd6954402e084f4ff652a5fde8f50",
+  "log_sha256": "dfaa9e78ab1f4ebe873faa4e4b50967b34fc2557bed21a820c75c8ceb9dc78d4",
+  "inputs_compared_to_git_and_manifest": 876,
+  "reused_input_metadata_exact_six": 866,
+  "artifacts_rehashed": 6984,
+  "artifacts_reused_exact": 6688,
+  "artifacts_changed": 232,
+  "artifacts_new": 64,
+  "fresh_project_ilean_updates": 37,
+  "total_fresh_ileans": 873,
+  "dependency_trace_hashes_and_mtimes_identical_six": 8323,
+  "checks": [
+    "Private .lake is not a symlink; no .env",
+    "Full build target empty, exit 0, successful 9190 jobs",
+    "Six root linters: zero errors in 25512 declarations and 24440 generated declarations",
+    "All 37 fresh ileans after source freeze 02:19:59 UTC and before completed receipt",
+    "Append-only timing clarification resolves late-authored start note without changing history"
+  ],
+  "timing_clarification_sha256": "24a938c9ed77d0d5f7dae4889a50175efa98867778e103d3f90eb1db3a2cc862",
+  "remaining_concerns": [],
+  "scope_limit": "This review does not establish payload, Atlas or browser success, which were still in progress."
+}

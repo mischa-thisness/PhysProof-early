@@ -1,0 +1,20 @@
+{
+  "recorded_utc": "2026-10-19T02:28:27.527991+00:00",
+  "source_commit": "4ba5ed428b22c2570d84ee1f84efde495860d77a",
+  "discharge_name_count": 127,
+  "primary_declaration_count": 124,
+  "extra_discharge_matches": {
+    "contagion.": [
+      "PhysProof/Linter.lean:226"
+    ],
+    "was": [
+      "PhysProof/Util/AxiomCarriers.lean:504"
+    ],
+    "has": [
+      "PhysProof/Util/AxiomCarriers.lean:649"
+    ]
+  },
+  "primary_not_in_discharge": [],
+  "method": "Imported each existing scanner and called its read-only collection function; no counting rule or generated report was changed.",
+  "explanation": "The secondary discharge scanner strips comments but does not blank strings. Each extra match is a continuation line inside a diagnostic string literal, not a Lean axiom declaration. The primary source census blanks both comments and strings. No counting rule was changed."
+}
