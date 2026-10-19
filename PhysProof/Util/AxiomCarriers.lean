@@ -616,6 +616,17 @@ check fail. A separate missing-import mutant tests that this failure is observed
 The scoped Lake configuration and wrapper commands are in the adjacent report;
 these fixtures add no physics declarations and are outside the library root.
 
+**Subsequent sixth-retirement followup, 2026-10-18.** The SO(n) simplicity axiom
+has now been proved with the same original type. The preceding five-retirement
+fixture is preserved unchanged as history: its expected live-axiom rejection now
+fails because that subject is a theorem. The current live fixture is
+`META/axiom-son-simplicity-2026-10-18/SixRetirementControl.lean`. It checks all six
+retired logical names and requires the specific rejection of the still-declared
+`PhysProof.freeScalarField_covariance_axiom`. A missing-ScalarField-import mutant
+must fail its expected-error check, and the old SO(n) fixture's decay is checked
+as an expected failure. The adjacent validation receipt records the wrapper
+commands. No counting rule, schema, or historical fixture changes.
+
 So: **put these assertions in `PhysProof.lean`**, the root module that imports
 the whole library. That is the only position from which absence means absence
 across the tree. A gate that cannot fail is worse than no gate, because it
