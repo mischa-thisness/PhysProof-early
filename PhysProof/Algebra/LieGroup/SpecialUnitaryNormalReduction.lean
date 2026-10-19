@@ -1,4 +1,7 @@
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
+import PhysProof.Algebra.LieGroup.SpecialUnitaryDiagonalReduction
+import PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlane
+import PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlaneGeneration
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import PhysProof.Util.AssertPureKernel
 
@@ -58,9 +61,52 @@ theorem quotient_center_simple_of_normal_dichotomy {G : Type*} [Group G]
     rw [← hmap, htop]
     exact Subgroup.map_top_of_surjective π hsurj
 
+/-- A normal subgroup containing one coordinate SU(2) contains every coordinate
+SU(2): a unitary permutation conjugates the coordinate embeddings, and every
+unitary conjugation is implemented by a special-unitary conjugator. -/
+theorem all_twoPlane_le_of_one {n : ℕ} (hn : 0 < n)
+    (N : Subgroup (SpecialUnitaryGroup n)) [N.Normal]
+    (e : Fin 2 ↪ Fin n) (he : (SpecialUnitaryTwoPlane.embed e).range ≤ N) :
+    ∀ e' : Fin 2 ↪ Fin n, (SpecialUnitaryTwoPlane.embed e').range ≤ N := by
+  intro e' A hA
+  obtain ⟨a, rfl⟩ := MonoidHom.mem_range.mp hA
+  obtain ⟨V, hV⟩ := SpecialUnitaryTwoPlane.exists_unitary_conjugating_embed e e'
+  exact SpecialUnitaryDiagonalReduction.mem_of_unitary_conj hn N V
+    (SpecialUnitaryTwoPlane.embed e a) (SpecialUnitaryTwoPlane.embed e' a)
+    (he (MonoidHom.mem_range.mpr ⟨a, rfl⟩)) (hV a)
+
+/-- Algebraic normal-subgroup simplicity modulo the center in all dimensions,
+reduced to its dimension-two case. Spectral diagonalization finds two unequal
+phases, their commutator generates one SU(2) block, and conjugation plus finite
+phase factorization generates the full group. -/
+theorem normal_noncentral_eq_top_of_su2
+    (hSU2 : ∀ H : Subgroup (SpecialUnitaryGroup 2), H.Normal →
+      ¬ H ≤ Subgroup.center (SpecialUnitaryGroup 2) → H = ⊤)
+    {n : ℕ} (hn : 2 ≤ n) (N : Subgroup (SpecialUnitaryGroup n)) [N.Normal]
+    (hN : ¬ N ≤ Subgroup.center (SpecialUnitaryGroup n)) : N = ⊤ := by
+  obtain ⟨D, hDN, f, hDf, i, j, hij⟩ :=
+    SpecialUnitaryDiagonalReduction.exists_diagonal_mem_of_noncentral (by omega) N hN
+  have hij' : i ≠ j := fun h => hij (congrArg f h)
+  let e : Fin 2 ↪ Fin n := Function.Embedding.embFinTwo hij'
+  have he : ¬ N.comap (SpecialUnitaryTwoPlane.embed e) ≤
+      Subgroup.center (SpecialUnitaryGroup 2) :=
+    SpecialUnitaryTwoPlane.noncentral_comap_of_diagonal N D f hDf hDN e hij
+  have htop : N.comap (SpecialUnitaryTwoPlane.embed e) = ⊤ :=
+    hSU2 _ inferInstance he
+  have hrange : (SpecialUnitaryTwoPlane.embed e).range ≤ N := by
+    intro A hA
+    obtain ⟨a, rfl⟩ := MonoidHom.mem_range.mp hA
+    change a ∈ N.comap (SpecialUnitaryTwoPlane.embed e)
+    rw [htop]
+    exact Subgroup.mem_top _
+  exact SpecialUnitaryTwoPlaneGeneration.normal_eq_top_of_all_twoPlane hn N
+    (all_twoPlane_le_of_one (by omega) N e hrange)
+
 #check @eq_top_of_map_center_eq_top
 #check @quotient_center_simple_of_normal_dichotomy
 assert_pure_kernel eq_top_of_map_center_eq_top
 assert_pure_kernel quotient_center_simple_of_normal_dichotomy
+assert_pure_kernel all_twoPlane_le_of_one
+assert_pure_kernel normal_noncentral_eq_top_of_su2
 
 end PhysProof.SpecialUnitaryNormalReduction
