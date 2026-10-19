@@ -1,0 +1,34 @@
+{
+  "task": "axiom-hermitian-positive-scaling-2026-10-18",
+  "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "source": "PhysProof/Analysis/Hermitian/PositiveScaling.lean",
+  "source_sha256": "d008cbfea1b6b4dcadcb96b7a8e18fe306e32e025f8fbf7cd5248b9e70a56987",
+  "dependencies": [],
+  "validation": {
+    "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex Hermitian positive scaling worker\" PHYSPROOF_INVESTIGATION_ID=axiom-hermitian-positive-scaling-2026-10-18 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Analysis.Hermitian.PositiveScaling",
+    "log": "build06.log",
+    "exit": 0,
+    "jobs": 3330,
+    "strict_pure_kernel_guards": 17,
+    "warnings": 0,
+    "failed_logs_preserved": [
+      "build01.log",
+      "build02.log",
+      "build05.log"
+    ]
+  },
+  "honesty_scans": {
+    "conditional-form": 0,
+    "axiom-discharge": 0,
+    "exfalso-vacuous": 0,
+    "vacuous": 0
+  },
+  "retirement_claim": false,
+  "original_statement_changes": false,
+  "independent_review": {
+    "reviewer": "axiom_triage_physics",
+    "result": "pass",
+    "source_sha256": "d008cbfea1b6b4dcadcb96b7a8e18fe306e32e025f8fbf7cd5248b9e70a56987",
+    "evidence": "independent-review.md"
+  }
+}
