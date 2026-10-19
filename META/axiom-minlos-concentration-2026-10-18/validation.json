@@ -1,0 +1,30 @@
+{
+  "status": "targeted_build_passed",
+  "target": "PhysProof.Analysis.Measure.MinlosConcentration",
+  "build_exit": 0,
+  "build_job_count": 3471,
+  "source_sha256": "57d67fd29a2dc060bd63b904fac31504722a34ab6cf8ecb5025dcce826f8b090",
+  "olean_sha256": "3e961789cfa487ba04354aa9137406469306c7e9a65dc60cff2c3f8417a66c20",
+  "log_sha256": "ad3bc34da121c9da76b27f17ee1d37c3852790d88bee83844fbb310c9cd65d30",
+  "dependencies": {
+    "basic": "eb766033457c5648df1e812f4d7879d916f0c0d4",
+    "support": "14c93c0a911a7da884b13d88e272f16285d0fa39"
+  },
+  "guards": {
+    "assert_no_sorry": [
+      "PhysProof.nuclear_cylindrical_concentration",
+      "PhysProof.minlos_concentration"
+    ],
+    "assert_pure_kernel": [
+      "PhysProof.nuclear_cylindrical_concentration",
+      "PhysProof.minlos_concentration"
+    ]
+  },
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_warning_count": 18,
+  "scope_limit": "Local wrapper compilation and transitive axiom-closure checks. Not a full project build, fresh lean4checker replay, main integration, hosted CI or publication."
+}

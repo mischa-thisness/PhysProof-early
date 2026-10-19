@@ -1,0 +1,16 @@
+{
+  "head_before_build": "6b416b333def90ffbf746c792224e3a56e07ac1a",
+  "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Analysis.Measure.Cylindrical",
+  "sources": {
+    "PhysProof/Analysis/Measure/Cylindrical.lean": "281d350f0aba29971c91f0169a4d449f49fa5abd18e92a993c7d92762e4a6ea2",
+    "PhysProof/Analysis/Measure/CylindricalBasic.lean": "7673968ce4e427ffb50857e7f6446a69edad07d0ce240522f3ab3889a52ef59d",
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean": "11fcf755b4952011eae8b9a9046a80951d459d285ee4e976b98e82ce6c48437e",
+    "PhysProof/Analysis/Measure/MinlosSupport.lean": "9f0afee3f98f6b8883ff396b32a2311bb247690d3e5ef674274f8f00b0b0d0c2",
+    "PhysProof/Analysis/Measure/MinlosConcentration.lean": "57d67fd29a2dc060bd63b904fac31504722a34ab6cf8ecb5025dcce826f8b090",
+    "PhysProof/Analysis/Measure/MinlosProjection.lean": "4a20762a14ad5e9aede3fdda06fa92497928d91ac51469c51c44659a17c7fc21",
+    "PhysProof/Analysis/Measure/Minlos.lean": "3e3bb92dd9ad27f911af0e704c325f0e8fa859adc09545cf0c12043f9f6746cc",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "prior_attempt": "assembly-build-05.log: remaining zero weak-dual evaluation not exposed by simp; supply definitional change to zero exponent."
+}

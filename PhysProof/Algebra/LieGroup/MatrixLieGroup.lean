@@ -124,6 +124,7 @@ PAPER: Hall, Lie Groups, Lie Algebras, and Representations, Theorem 1.17
 
 import Mathlib
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected
 
 noncomputable section
 
@@ -387,6 +388,21 @@ instance instGroup (n : ℕ) : Group (SpecialUnitaryGroup n) where
 /-- SU(n) has a topology as a subspace of Mₙ(ℂ) ≅ ℂ^{n²} -/
 instance (n : ℕ) : TopologicalSpace (SpecialUnitaryGroup n) :=
   instTopologicalSpaceSubtype
+
+/-- The historical matrix subtype is the native special unitary group with the
+same subspace topology. This identity homeomorphism preserves every matrix entry. -/
+def nativeHomeomorph (n : ℕ) :
+    SpecialUnitaryGroup n ≃ₜ Matrix.specialUnitaryGroup (Fin n) ℂ :=
+  Homeomorph.setCongr (by
+    apply Set.ext
+    intro A
+    change (A * A.conjTranspose = 1 ∧ A.det = 1) ↔
+      A ∈ Matrix.specialUnitaryGroup (Fin n) ℂ
+    rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff,
+      Matrix.star_eq_conjTranspose])
+
+@[simp] theorem nativeHomeomorph_apply_val (n : ℕ) (U : SpecialUnitaryGroup n) :
+    (nativeHomeomorph n U).val = U.val := rfl
 
 /-- SU(n) is compact.
     Proof: SU(n) ⊂ U(n) ⊂ Mₙ(ℂ), and U(n) is a closed bounded subset of Mₙ(ℂ).
@@ -1210,28 +1226,34 @@ theorem connected (n : ℕ) (_hn : 1 ≤ n) : ConnectedSpace (SpecialUnitaryGrou
       exact h1.symm.trans h2 }
   exact PathConnectedSpace.connectedSpace
 
--- Historical session-236 admission, retained while the in-house construction
--- proceeds. Session 920 added the sphere ingredient in Topology/SphereCover.lean;
--- the SU(2) homeomorphism and higher-rank fibration argument remain unproved here.
+-- The session-236 simple-connectivity admission is now discharged by the
+-- explicit first-column product charts and two-open-cover induction.
 
-/-- **Construction axiom:** π₁(SU(n)) = 0 for n ≥ 2.
+/-- π₁(SU(n)) = 0 for n ≥ 2, with the original declaration type preserved.
 
-    The standard argument (Bröcker–tom Dieck III.8.13; Knapp IV.8) starts
-    with SU(2) ≅ S³ and continues via SU(n-1) → SU(n) → S^(2n-1).
-    PhysProof now proves simple connectivity of spheres of dimension at least
-    two in `PhysProof.Topology.SphereCover`, adapted from the pinned OpenAI
-    development with pure-kernel guards. This file does not use that result
-    yet: the explicit SU(2) ≅ S³ homeomorphism, higher-rank bundle structure,
-    and homotopy-lifting argument must be constructed in-house. This axiom
-    remains an admission; the sphere theorem alone does not discharge it. -/
-private axiom su_n_simply_connected_axiom (n : ℕ) (_hn : 2 ≤ n) :
-    SimplyConnectedSpace (SpecialUnitaryGroup n)
+The construction starts from the singleton SU(1). The first-column map has
+explicit special-unitary sections over the two opposite punctured spheres;
+its fiber is the smaller special unitary group by the block equivalence.
+Contractibility of the caps and path connectivity of their overlap discharge
+the van Kampen induction in `SpecialUnitarySimplyConnected`. -/
+private theorem su_n_simply_connected_axiom (n : ℕ) (_hn : 2 ≤ n) :
+    SimplyConnectedSpace (SpecialUnitaryGroup n) := by
+  letI : SimplyConnectedSpace (Matrix.specialUnitaryGroup (Fin n) ℂ) :=
+    SpecialUnitarySimplyConnected.simplyConnected n (by omega)
+  exact (nativeHomeomorph n).toHomotopyEquiv.simplyConnectedSpace
 
+/-- SU(n) is simply connected, proved by the explicit sphere-chart induction. -/
 theorem simply_connected (n : ℕ) (_hn : 2 ≤ n) :
     SimplyConnectedSpace (SpecialUnitaryGroup n) :=
-  -- Discharged via Mathlib-debt axiom `su_n_simply_connected_axiom`
-  -- (Bröcker-tom Dieck III.8.13). See Gap 6 in docs/MATHLIB-BLOCKERS-REPORT.md.
   su_n_simply_connected_axiom n _hn
+
+example : SimplyConnectedSpace (SpecialUnitaryGroup 2) := simply_connected 2 (by omega)
+example : SimplyConnectedSpace (SpecialUnitaryGroup 3) := simply_connected 3 (by omega)
+
+assert_pure_kernel nativeHomeomorph
+assert_pure_kernel su_n_simply_connected_axiom
+assert_pure_kernel simply_connected
+#print axioms simply_connected
 
 -- Standard basis of 𝔰𝔲(2): Pauli matrices divided by i.
 -- The Pauli matrices σ₁, σ₂, σ₃ are Hermitian and traceless.

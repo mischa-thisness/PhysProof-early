@@ -600,10 +600,32 @@ subject no longer exists. It is deliberately left in place as the record of a
 control that stopped controlling when the tree moved under it.
 `probe_retired_negcontrol3.lean` replaced it, pinned to
 `hermitian_eigenvalues₀_continuous` — and decayed the same way in session 919,
-when that axiom was proved. `probe_retired_negcontrol4.lean` is the live
-replacement, pinned to `minlos_extension_axiom`, which is still declared; if THAT
-file ever compiles clean, either its subject was retired — re-point it at another
-live axiom — or the gate has gone blind.
+when that axiom was proved. At s919, `probe_retired_negcontrol4.lean` was the live
+replacement, pinned to the then-declared `minlos_extension_axiom`.
+
+**Completion followup, 2026-10-18.** Minlos is now proved with its original name
+and type (checked source `7bed19f3a6c8677ba9519bb4b8a09e48a4cb12b3`). Thus control 4
+has decayed in the same way: its assertion now correctly passes because the
+subject is a theorem, not an axiom. Its original file is preserved byte-for-byte
+as historical evidence. The new live fixture is
+`META/axiom-catalogue-followup-2026-10-18/AxiomRetirementControl.lean`. It imports
+`SOConnectivity` and uses `#guard_msgs` to require the specific rejection of the
+still-declared `PhysProof.son_simple_axiom`. The fixture itself must compile;
+a silent gate or a future retirement of its subject makes its expected-error
+check fail. A separate missing-import mutant tests that this failure is observed.
+The scoped Lake configuration and wrapper commands are in the adjacent report;
+these fixtures add no physics declarations and are outside the library root.
+
+**Subsequent sixth-retirement followup, 2026-10-18.** The SO(n) simplicity axiom
+has now been proved with the same original type. The preceding five-retirement
+fixture is preserved unchanged as history: its expected live-axiom rejection now
+fails because that subject is a theorem. The current live fixture is
+`META/axiom-son-simplicity-2026-10-18/SixRetirementControl.lean`. It checks all six
+retired logical names and requires the specific rejection of the still-declared
+`PhysProof.freeScalarField_covariance_axiom`. A missing-ScalarField-import mutant
+must fail its expected-error check, and the old SO(n) fixture's decay is checked
+as an expected failure. The adjacent validation receipt records the wrapper
+commands. No counting rule, schema, or historical fixture changes.
 
 So: **put these assertions in `PhysProof.lean`**, the root module that imports
 the whole library. That is the only position from which absence means absence

@@ -1,0 +1,43 @@
+{
+  "source_commit": "6494125080b1363ca415ee6c3520a56b473b3825",
+  "checked_utc": "2026-10-19T01:37:57.143Z",
+  "origin": "http://127.0.0.1:8797",
+  "api_interception": false,
+  "assertions": [
+    {
+      "name": "actual intelligence contains126 axioms",
+      "ok": true,
+      "detail": "{\"count\":126}"
+    },
+    {
+      "name": "minlos_extension_axiom absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_poincareRep_one_axiom absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_momentum_selfAdjoint_axiom absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "su_n_simply_connected_axiom absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "psu_simple_axiom absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "state reports exact candidate revision",
+      "ok": false
+    }
+  ],
+  "targets": [],
+  "page_errors": [],
+  "console_errors": [],
+  "state_identity": {},
+  "pass": false,
+  "error": "AssertionError [ERR_ASSERTION]: state reports exact candidate revision\n    at check (/home/mischa/.codex/worktrees/axiom-cohort-validation/PhysProof/META/axiom-cohort-validation-2026-10-18/five-browser-check.cjs:14:116)\n    at /home/mischa/.codex/worktrees/axiom-cohort-validation/PhysProof/META/axiom-cohort-validation-2026-10-18/five-browser-check.cjs:22:2\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+}

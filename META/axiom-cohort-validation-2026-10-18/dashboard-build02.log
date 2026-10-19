@@ -1,0 +1,26 @@
+npm notice run physproof-dash@0.2.0 build
+npm notice run node esbuild.config.mjs
+Built /home/mischa/.codex/worktrees/axiom-cohort-validation/PhysProof/META/axiom-cohort-validation-2026-10-18/scratch/dashboard-source/Papers/heritable-whole/index.html: 243,868 bytes
+Compassionate intelligence: all 12 reading inputs and 40 explanations match.
+Built 6 application cards; verified 10 CHSH transcriptions; generated HTML, claim audit and text edition.
+Reading edition, plain-language coverage and print receipt are current.
+{"reading_edition": "verified", "mathml_expressions": 165, "citation_groups": 7, "fragment_links_checked": 22, "remote_assets": 0, "source_sha256": "172c1f67df0884dad802ab8649575cbe337b54096429bfe3d1e93854765bf6fa"}
+surface trust receipt: Verification unavailable: Receipt does not cover the complete current Lean source and build configuration
+Glossary: 631 shared entries; 7 classifier categories; HTML, palette and documentation generated
+OpenAI math dashboard: 372 families, 17 actions, 18 stale-text findings; 1277367 bytes
+WARNING: @dashboard domain override 'cognitive-architecture' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: CognitiveArchitectureTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'complex_systems' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: CollectiveComputationTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: ExpositionChannelTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'neuroscience' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: LanguageOfThoughtTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: Math2Test.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: ProofEconomyTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: TheoPhysEvalGeminiTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: VericodingTest.lean). Falling back to filename-prefix classifier.
+Unified validation: {"rows": 365, "registered": 261, "reviewed": 12, "source_audited": 0, "predictions": 249, "bands": 60, "refutations": 88, "domains": {"information_theory": 47, "other": 80, "condensed_matter": 28, "cosmology_gravity": 42, "particle_physics": 89, "quantum_info": 45, "quantum_gravity": 34}} | local build: False
+(node:1644720) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/axiom-cohort-validation/PhysProof/META/axiom-cohort-validation-2026-10-18/scratch/dashboard-source/dashboard/src/lib/glossary-index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/axiom-cohort-validation/PhysProof/META/axiom-cohort-validation-2026-10-18/scratch/dashboard-source/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+atlas-gloss-gen: 36 entries -> dashboard/src/atlas/data/gloss.gen.js (22035 bytes)
+atlas client: dist/atlas/atlas.js (271327 chars, hash c357b4db7772)
+roadmap fallback: ROADMAP.md at ce04cec0d2c6

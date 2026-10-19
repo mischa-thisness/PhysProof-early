@@ -1,0 +1,25 @@
+{
+  "recorded_utc": "2026-10-19T00:15:12.371081+00:00",
+  "source_predecessor": "38c75de9f9722835f4079648fba0739f7a6941b5",
+  "source_state": "generation file newly authored; dependency sources fixed at predecessor",
+  "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlaneGeneration",
+  "log": "build04.log",
+  "exit": 0,
+  "jobs": 8268,
+  "source_sha256": {
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean": "dc1c1b9fb55ff89f1b4168ebcace7259914a474750643b97024975d4be92b1f6",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean": "5476ca6b25777b28a79f3218d419e0289768e1d39eab62725ca32e656fb30bf3",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryDiagonalReduction.lean": "b6eee57d1bc04c7c9e3d6c3348e824a199c3a6e10a329983d2e12d20ac070f69",
+    "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean": "753e4ab73d88eeac2dc3acdb7df9cd8649058abce648f220cfa52e22fe291cce",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+  },
+  "evidence_sha256": {
+    "build04.log": "a3e0ae410b78f5ffd6eb04e41abcaacb9d7fcdfd81a2c7903115b3d2bfbffc04"
+  },
+  "pure_kernel_guards": 8,
+  "limitations": [
+    "Targeted dependency build, not clean independent kernel replay or full repository integration.",
+    "No main integration, dashboard regeneration, deployment, or public readback."
+  ]
+}

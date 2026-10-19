@@ -1,0 +1,95 @@
+{
+  "passed": 15,
+  "results": [
+    {
+      "case": "default",
+      "verified": true,
+      "exit": 0,
+      "pass": true
+    },
+    {
+      "case": "explicit",
+      "verified": true,
+      "exit": 0,
+      "pass": true
+    },
+    {
+      "case": "environment",
+      "verified": true,
+      "exit": 0,
+      "pass": true
+    },
+    {
+      "case": "explicit_precedence",
+      "verified": true,
+      "exit": 0,
+      "pass": true
+    },
+    {
+      "case": "invalid_explicit_no_fallback",
+      "verified": false,
+      "exit": 1,
+      "pass": true
+    },
+    {
+      "case": "invalid_environment_no_fallback",
+      "verified": false,
+      "exit": 1,
+      "pass": true
+    },
+    {
+      "case": "empty_environment",
+      "verified": false,
+      "exit": 1,
+      "pass": true
+    },
+    {
+      "case": "empty_explicit",
+      "verified": false,
+      "exit": 1,
+      "pass": true
+    },
+    {
+      "case": "missing_argument",
+      "verified": false,
+      "exit": 1,
+      "pass": true
+    },
+    {
+      "case": "flag_as_argument",
+      "verified": false,
+      "exit": 1,
+      "pass": true
+    },
+    {
+      "case": "duplicate",
+      "verified": false,
+      "exit": 1,
+      "pass": true
+    },
+    {
+      "case": "unknown_option",
+      "verified": false,
+      "exit": 1,
+      "pass": true
+    },
+    {
+      "case": "parent_escape",
+      "verified": false,
+      "exit": 1,
+      "pass": true
+    },
+    {
+      "case": "absolute_path",
+      "verified": false,
+      "exit": 1,
+      "pass": true
+    },
+    {
+      "case": "selected_receipt_rejects_changed_input",
+      "verified": false,
+      "exit": 1,
+      "pass": true
+    }
+  ]
+}

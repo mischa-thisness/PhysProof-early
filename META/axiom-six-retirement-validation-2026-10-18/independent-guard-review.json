@@ -1,0 +1,28 @@
+{
+  "recorded_at": "2026-10-19T01:12:06.726528+00:00",
+  "reviewer": "axiom_triage_analysis",
+  "outcome": "passed",
+  "six_retirement_control_sha256": "fb8086d35de068b20656f28fc3f74881b02cb99c101f24ed8047a780b12ff695",
+  "missing_scalar_import_control_sha256": "9eec5adc34b747ceb4bdc7a10e5d14645e01e5342d1aef16f336826caaf3692c",
+  "positive_wrapper": {
+    "exit_code": 0,
+    "jobs": 8349
+  },
+  "missing_import_wrapper": {
+    "exit_code": 1,
+    "expected_failure": true,
+    "reason": "Expected covariance-axiom diagnostic is absent when its defining import is removed; no unrelated source error."
+  },
+  "historical_son_control": {
+    "sha256": "0d5674f3c1e03fd7a3005e1319c40115b3c0b268fda433e65790eab09aec6150",
+    "bytes_preserved": true,
+    "expected_current_failure": "Retired son_simple no longer emits its formerly expected live-axiom error."
+  },
+  "historical_minlos_control": {
+    "sha256": "1fbe3022607bae4cef15f463f7d654baa4fd0c73ef8dd6e3c849915213cfb349",
+    "bytes_preserved": true
+  },
+  "guard_evidence_commit": "3e1fe2729f109d8e31f8149f23821c4dbf175b5a",
+  "remote_sha_verified_by_reviewer": true,
+  "source_worktree_clean_at_review": true
+}
