@@ -1,0 +1,314 @@
+{
+  "source": "/home/mischa/.codex/worktrees/axiom-surface-receipt/PhysProof/scripts/build-surface-receipt.mjs",
+  "source_sha256": "9b0c266d8ad7c01a7ff3707e5964a5c5ad8ac71881cdeaae87c8cb2ff86a7f93",
+  "cases": 38,
+  "passed": 38,
+  "read_only_check_and_default_generation_tested": true,
+  "repository_generated_file_not_mutated": true,
+  "results": [
+    {
+      "case": "valid",
+      "expected_verified": true,
+      "check_exit": 0,
+      "generated_verified": true,
+      "scope": "Full wrapper build; no independent kernel replay claimed.",
+      "pass": true
+    },
+    {
+      "case": "non_lean_file",
+      "expected_verified": true,
+      "check_exit": 0,
+      "generated_verified": true,
+      "scope": "Full wrapper build; no independent kernel replay claimed.",
+      "pass": true
+    },
+    {
+      "case": "empty_inputs",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Receipt does not cover the complete current Lean source and build configuration",
+      "pass": true
+    },
+    {
+      "case": "missing_inputs",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Missing input hashes",
+      "pass": true
+    },
+    {
+      "case": "array_inputs",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Missing input hashes",
+      "pass": true
+    },
+    {
+      "case": "omit_source",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Receipt does not cover the complete current Lean source and build configuration",
+      "pass": true
+    },
+    {
+      "case": "extra_input",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Receipt does not cover the complete current Lean source and build configuration",
+      "pass": true
+    },
+    {
+      "case": "added_source",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Receipt does not cover the complete current Lean source and build configuration",
+      "pass": true
+    },
+    {
+      "case": "deleted_source",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Empty Lean source tree",
+      "pass": true
+    },
+    {
+      "case": "changed_source",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Input hash mismatch: PhysProof/Example.lean",
+      "pass": true
+    },
+    {
+      "case": "changed_root",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Input hash mismatch: PhysProof.lean",
+      "pass": true
+    },
+    {
+      "case": "changed_config",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Input hash mismatch: lakefile.toml",
+      "pass": true
+    },
+    {
+      "case": "changed_manifest",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Input hash mismatch: lake-manifest.json",
+      "pass": true
+    },
+    {
+      "case": "changed_toolchain",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Input hash mismatch: lean-toolchain",
+      "pass": true
+    },
+    {
+      "case": "added_config",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Receipt does not cover the complete current Lean source and build configuration",
+      "pass": true
+    },
+    {
+      "case": "missing_config",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Missing Lake build configuration",
+      "pass": true
+    },
+    {
+      "case": "empty_source_tree",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Empty Lean source tree",
+      "pass": true
+    },
+    {
+      "case": "invalid_hash",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Input hash mismatch: PhysProof/Example.lean",
+      "pass": true
+    },
+    {
+      "case": "missing_log",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: ENOENT: no such file or directory, lstat '/home/mischa/.codex/worktrees/axiom-surface-receipt/PhysProof/META/axiom-surface-receipt-2026-10-18/scratch/surface-receipt-fixtures-ljm89fdx/missing_log/META/app-current-2026-10-13/full-build.log'",
+      "pass": true
+    },
+    {
+      "case": "changed_log",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Build log hash mismatch",
+      "pass": true
+    },
+    {
+      "case": "missing_log_hash",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Missing build log hash",
+      "pass": true
+    },
+    {
+      "case": "empty_log",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Build log hash mismatch",
+      "pass": true
+    },
+    {
+      "case": "failed_log",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Build log lacks the recorded successful completion",
+      "pass": true
+    },
+    {
+      "case": "wrong_jobs",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Build log lacks the recorded successful completion",
+      "pass": true
+    },
+    {
+      "case": "nonzero_exit",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Build did not exit successfully",
+      "pass": true
+    },
+    {
+      "case": "string_exit",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Build did not exit successfully",
+      "pass": true
+    },
+    {
+      "case": "invalid_date",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Invalid check date",
+      "pass": true
+    },
+    {
+      "case": "invalid_revision",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Invalid source revision",
+      "pass": true
+    },
+    {
+      "case": "empty_scope",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Missing build scope",
+      "pass": true
+    },
+    {
+      "case": "wrong_schema",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Unsupported receipt schema",
+      "pass": true
+    },
+    {
+      "case": "unsafe_log_path",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Invalid receipt path",
+      "pass": true
+    },
+    {
+      "case": "absolute_log_path",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Invalid receipt path",
+      "pass": true
+    },
+    {
+      "case": "symlink_source",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Symlink in Lean source tree: PhysProof/Example.lean",
+      "pass": true
+    },
+    {
+      "case": "symlink_log_parent",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Expected a regular file: META/app-current-2026-10-13/full-build.log",
+      "pass": true
+    },
+    {
+      "case": "missing_receipt",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: ENOENT: no such file or directory, lstat '/home/mischa/.codex/worktrees/axiom-surface-receipt/PhysProof/META/axiom-surface-receipt-2026-10-18/scratch/surface-receipt-fixtures-ljm89fdx/missing_receipt/META/validation-batch-publication-2026-10-13'",
+      "pass": true
+    },
+    {
+      "case": "invalid_json",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+      "pass": true
+    },
+    {
+      "case": "null_receipt",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Invalid receipt object",
+      "pass": true
+    },
+    {
+      "case": "array_receipt",
+      "expected_verified": false,
+      "check_exit": 1,
+      "generated_verified": false,
+      "scope": "Verification unavailable: Invalid receipt object",
+      "pass": true
+    }
+  ]
+}
