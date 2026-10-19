@@ -1,0 +1,29 @@
+{
+  "kind": "completed support validation",
+  "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "dependency": "56c6ab33494a8dfe398ae2b41130043055dafdde",
+  "checked_prerequisite": "0314ff7e785743d8ac5b566af10fcd66a9cf9326",
+  "owned_paths": [
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalCenter.lean",
+    "META/axiom-special-orthogonal-center-2026-10-18"
+  ],
+  "source_sha256": "c05dfdc1d88f92c97a85fb3536cda1c468bdbd1908af02252a12e1f7a4c2ca6a",
+  "validation_command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex special orthogonal center worker\" PHYSPROOF_INVESTIGATION_ID=axiom-special-orthogonal-center-2026-10-18 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialOrthogonalCenter",
+  "validation_log": "build-06.log",
+  "result": "Build completed successfully (8273 jobs).",
+  "pure_kernel_guards": 8,
+  "source_axioms_added": 0,
+  "source_sorries_added": 0,
+  "existing_statements_changed": false,
+  "scoped_audits_own_findings": {
+    "conditional-form": 0,
+    "axiom-discharge": 0,
+    "exfalso-vacuous": 0,
+    "unused-hypothesis": 0
+  },
+  "independent_review": "review.md",
+  "full_build": false,
+  "kernel_replay": false,
+  "publication": false,
+  "remaining": "No work remains in this support module. Integrator must assemble original son_simple theorem and run full cohort validation."
+}
