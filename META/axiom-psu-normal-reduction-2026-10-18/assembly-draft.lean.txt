@@ -1,0 +1,27 @@
+/-- Algebraic normal-subgroup simplicity modulo the center in all dimensions,
+reduced to its dimension-two case. Spectral diagonalization finds two unequal
+phases, their commutator generates one SU(2) block, and conjugation plus finite
+phase factorization generates the full group. -/
+theorem normal_noncentral_eq_top_of_su2
+    (hSU2 : ∀ H : Subgroup (SpecialUnitaryGroup 2), H.Normal →
+      ¬ H ≤ Subgroup.center (SpecialUnitaryGroup 2) → H = ⊤)
+    {n : ℕ} (hn : 2 ≤ n) (N : Subgroup (SpecialUnitaryGroup n)) [N.Normal]
+    (hN : ¬ N ≤ Subgroup.center (SpecialUnitaryGroup n)) : N = ⊤ := by
+  obtain ⟨D, hDN, f, hDf, i, j, hij⟩ :=
+    SpecialUnitaryDiagonalReduction.exists_diagonal_mem_of_noncentral (by omega) N hN
+  have hij' : i ≠ j := fun h => hij (congrArg f h)
+  let e : Fin 2 ↪ Fin n := Function.Embedding.embFinTwo hij'
+  have he : ¬ N.comap (SpecialUnitaryTwoPlane.embed e) ≤
+      Subgroup.center (SpecialUnitaryGroup 2) :=
+    SpecialUnitaryTwoPlane.noncentral_comap_of_diagonal N D f hDf hDN e hij
+  have htop : N.comap (SpecialUnitaryTwoPlane.embed e) = ⊤ :=
+    hSU2 _ inferInstance he
+  have hrange : (SpecialUnitaryTwoPlane.embed e).range ≤ N := by
+    intro A hA
+    obtain ⟨a, rfl⟩ := MonoidHom.mem_range.mp hA
+    change a ∈ N.comap (SpecialUnitaryTwoPlane.embed e)
+    rw [htop]
+    exact Subgroup.mem_top _
+  exact SpecialUnitaryTwoPlaneGeneration.normal_eq_top_of_all_twoPlane hn N
+    (all_twoPlane_le_of_one (by omega) N e hrange)
+
