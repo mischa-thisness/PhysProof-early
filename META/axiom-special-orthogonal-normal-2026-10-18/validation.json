@@ -1,0 +1,33 @@
+{
+  "result": "complete checked general normal-subgroup support; original axiom wrapper follows in separately claimed assembly lane",
+  "source_sha256": "a503a2a0e859691563227c31fdcc622f038c215bbba462dca7dc821caaabb68e",
+  "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal",
+  "build_log": "build14.log",
+  "build_exit_code": 0,
+  "build_jobs": 8277,
+  "pure_kernel_guards": 22,
+  "dependencies": [
+    "ee096f164ddf4e94007d293274de8e48fe5a2212",
+    "f2addbb40cd49bfddc630f23723780e5640a0619",
+    "9247da5cbbbb2e8e64652ec8194dc20f38cb3567"
+  ],
+  "headline": [
+    "normal_le_center_or_eq_top",
+    "connected_normal_eq_bot_or_top"
+  ],
+  "axiom_closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "base_case_parameter": "The actual independently proved SO(3) simplicity theorem is supplied at SOConnectivity assembly to avoid an import cycle. No generic result is passed back as its own premise.",
+  "scanners_own_file_occurrences": {
+    "conditional-form-final.json": 0,
+    "axiom-discharge-final.json": 0,
+    "exfalso-vacuous-final.json": 0,
+    "unused-hypothesis-final.json": 4
+  },
+  "scanner_review": "Low-confidence unused arithmetic bounds are consumed by omega from local context; no semantic weakening. Other three scanners have zero own findings.",
+  "failed_logs_preserved": true,
+  "session_id": null
+}

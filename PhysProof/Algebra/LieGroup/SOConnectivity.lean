@@ -76,6 +76,7 @@ PAPER: Montgomery-Zippin, Topological Transformation Groups, Ch. 4
 
 import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction
+import PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal
 import PhysProof.Algebra.LieGroup.SU2Sphere
 import Mathlib.Util.AssertNoSorry
 
@@ -3445,37 +3446,36 @@ instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
       exact sun_simple n h3 N hN_normal hN_closed hN_conn
   noSmallSubgroups := su_noSmallSubgroups n
 
-/-- **Mathlib debt axiom (session 236, Gap 6 per MATHLIB-BLOCKERS-REPORT):**
-    SO(n) simplicity for n ≥ 5: every closed connected normal subgroup
-    is trivial or everything.
-
-    Classical textbook fact (Hall, Lie Groups, Cor. 3.47; Knapp, Lie
-    Groups Beyond an Introduction, Thm IV.8). Follows from so(n) being
-    a simple Lie algebra (root system B_k for odd n, D_k for even n, both
-    irreducible when n ≥ 5) and the closed-normal ↔ Lie-ideal correspondence
-    for connected compact Lie groups.
-
-    **Mathlib gap.** Mathlib v4.30 has `Mathlib.Algebra.Lie.RootSystem`
-    but is missing: (1) so(n) as `LieSubalgebra` of matrices, (2)
-    `LieAlgebra.IsSimple` instance for so(n), (3) `exp : so(n) → SO(n)`
-    surjectivity, (4) closed-normal ↔ Lie-ideal for matrix groups.
-    Grep of Mathlib shows 0 hits for `SpecialOrthogonalGroup` Lie
-    theory. See Gap 6 in `docs/MATHLIB-BLOCKERS-REPORT.md`. -/
-private axiom son_simple_axiom (n : ℕ) (_hn : 5 ≤ n) :
+/-- SO(n) simplicity for n ≥ 5, with the original session-236 statement
+preserved. Retired on 2026-10-18 by the explicit SO(3) reduction: moved-line
+commutators in odd dimension, vector stabilizers in even dimension, subspace
+conjugacy, and Cartan–Dieudonné reflection-pair generation. Connectedness removes
+the finite scalar center; closedness remains in the historical interface.
+The independent three-dimensional proof above supplies the only base case. -/
+private theorem son_simple_axiom (n : ℕ) (_hn : 5 ≤ n) :
     ∀ (N : Subgroup (SpecialOrthogonalGroup n)), N.Normal →
       IsClosed (N : Set (SpecialOrthogonalGroup n)) →
-      ConnectedSpace N → N = ⊥ ∨ N = ⊤
+      ConnectedSpace N → N = ⊥ ∨ N = ⊤ := by
+  intro N hN _hclosed hconnected
+  letI : N.Normal := hN
+  letI : ConnectedSpace N := hconnected
+  exact SpecialOrthogonalNormal.connected_normal_eq_bot_or_top
+    so3_no_proper_normal_subgroup _hn N
 
-/-- SO(n) simplicity for n ≥ 5, discharged against the Mathlib-debt axiom
-    `son_simple_axiom` above (Gap 6 per `docs/MATHLIB-BLOCKERS-REPORT.md`;
-    Hall, *Lie Groups*, Cor. 3.47). The docstring previously claimed
-    "via block embedding of SO(3)", misdescribing the axiom-discharge
-    body — corrected s649 (axiom-discharge review). -/
+/-- The stronger abstract subgroup conclusion behind SO(n) simplicity:
+every normal subgroup, including nonclosed ones, is central or the whole group. -/
+theorem so_normal_le_center_or_eq_top {n : ℕ} (hn : 5 ≤ n)
+    (N : Subgroup (SpecialOrthogonalGroup n)) [N.Normal] :
+    N ≤ Subgroup.center (SpecialOrthogonalGroup n) ∨ N = ⊤ :=
+  SpecialOrthogonalNormal.normal_le_center_or_eq_top so3_no_proper_normal_subgroup hn N
+
+/-- SO(n) simplicity for n ≥ 5, now supplied by the checked theorem above.
+The s649 historical review correctly identified the former axiom-discharge body;
+the 2026-10-18 construction replaces that debt without changing the interface. -/
 private lemma son_simple (n : ℕ) (hn : 5 ≤ n) :
     ∀ (N : Subgroup (SpecialOrthogonalGroup n)), N.Normal →
       IsClosed (N : Set (SpecialOrthogonalGroup n)) →
       ConnectedSpace N → N = ⊥ ∨ N = ⊤ :=
-  -- Discharged via Mathlib-debt axiom (Gap 6, MATHLIB-BLOCKERS-REPORT).
   son_simple_axiom n hn
 
 /-- SO(n) is a topological group: matrix multiplication and transpose
@@ -3539,6 +3539,14 @@ instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
       have h5 : 5 ≤ n := by omega
       exact son_simple n h5 N hN_normal hN_closed hN_conn
   noSmallSubgroups := so_noSmallSubgroups n
+
+/-- Odd-dimensional concrete control for the general SO(n) construction. -/
+theorem SO5_is_compact_simple : CompactSimpleLieGroup (SpecialOrthogonalGroup 5) :=
+  SOSimple 5 (by omega) (by decide)
+
+/-- Even-dimensional concrete control for the general SO(n) construction. -/
+theorem SO6_is_compact_simple : CompactSimpleLieGroup (SpecialOrthogonalGroup 6) :=
+  SOSimple 6 (by omega) (by decide)
 
 /-!
 ### The exceptional groups
@@ -3665,8 +3673,9 @@ assert_no_sorry so3_iterate_to_pi_rotation
 -- Session 647 restored the no-sorry guards; session 977 gave pure-kernel
 -- proofs of PSU(2), SU(2), and SO(3) simplicity. The coordinate SU(2) argument
 -- now retires psu_simple_axiom in every dimension, so the general SU(n) instance
--- and SU(3) specialization also have strict standard-axiom guards. The separate
--- higher-dimensional SO(n) theorem still depends on son_simple_axiom.
+-- and SU(3) specialization also have strict standard-axiom guards. The subsequent
+-- reflection/stabilizer construction also retires son_simple_axiom, so the
+-- general SO(n) instance and odd/even concrete cases have the same strict guards.
 assert_no_sorry SU2_is_compact_simple
 assert_no_sorry SO3_is_compact_simple
 assert_no_sorry SU3_is_compact_simple
@@ -3688,5 +3697,11 @@ assert_pure_kernel instCompactSimpleLieGroupSU
 assert_pure_kernel SU3_is_compact_simple
 assert_pure_kernel SU2_is_compact_simple
 assert_pure_kernel SO3_is_compact_simple
+assert_pure_kernel son_simple_axiom
+assert_pure_kernel son_simple
+assert_pure_kernel so_normal_le_center_or_eq_top
+assert_pure_kernel SOSimple
+assert_pure_kernel SO5_is_compact_simple
+assert_pure_kernel SO6_is_compact_simple
 end PhysProof
 -- ============================================================
