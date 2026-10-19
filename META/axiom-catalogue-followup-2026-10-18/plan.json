@@ -1,0 +1,14 @@
+{
+  "author": "Codex axiom catalogue followup worker",
+  "investigation": "axiom-catalogue-followup-2026-10-18",
+  "session": null,
+  "base": "fce306c36a8d270bce3a42556088bc33bd95f6c7",
+  "base_reason": "Explicit reviewed predecessor containing all five exact axiom retirements",
+  "scope": [
+    "PhysProof/Axioms/MathLibDebt.lean",
+    "PhysProof/Util/AxiomCarriers.lean",
+    "META/axiom-catalogue-followup-2026-10-18"
+  ],
+  "preserved_historical_control_sha256": "1fbe3022607bae4cef15f463f7d654baa4fd0c73ef8dd6e3c849915213cfb349",
+  "fixture_mechanism": "Lean #guard_msgs with a specific expected diagnostic, compiled by existing lake-build wrapper with META-only alternate configuration"
+}
