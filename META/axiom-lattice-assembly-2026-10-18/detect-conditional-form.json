@@ -1,0 +1,98 @@
+{
+  "generated": "2026-10-19T02:16:50.644342+00:00",
+  "conditional_form": [
+    {
+      "name": "lattice_to_wightman",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1613,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "os_reconstruction_with_mass_gap",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 556,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 6/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "neural_extends_bf_gap_detection",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 1111,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 6/6 elements from hypotheses: m, W\u2081, b\u2081, W\u2082, b\u2082, h_approx",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "berryKeatingConjecture",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 328,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 5/5 elements from hypotheses: H, hnag, hips, hcs, \u27e8bk\u27e9",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "atoms_form_crystals",
+      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+      "line": 191,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/2 elements from hypotheses: \u0394_qcd, _hgap",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "spectral_gap_hierarchy",
+      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+      "line": 244,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/2 elements from hypotheses: hgap_qcd, hgap_band",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "spectral_gap_halting_reduction",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 610,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 3/3 elements from hypotheses: encode, h_comp, h_halting",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "yang_mills_existence_and_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 266,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 10/10 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "yang_mills_3d_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 735,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
+      "self_annotated": true,
+      "counted_as_done": false
+    }
+  ],
+  "tautological": [],
+  "stats": {
+    "total_theorems": 381,
+    "conditional_count": 9,
+    "tautological_count": 0,
+    "done_counted": 0,
+    "done_counted_undisclosed": 0,
+    "done_counted_allowlisted": 0
+  },
+  "undisclosed": [],
+  "allowlisted": [],
+  "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+}
