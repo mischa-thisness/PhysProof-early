@@ -1198,6 +1198,16 @@ def mathlibDebtItems : List String :=
       -- Receipt: META/axiom-special-unitary-assembly-2026-10-18/targeted-validation.json.
       -- The older estimates/classifications below remain as historical plans;
       -- no registry string or classification rule changes in this followup.
+      -- Subsequent sixth-retirement followup, 2026-10-18: son_simple_axiom
+      -- is now RETIRED with exactly the original n >= 5 closed connected normal
+      -- subgroup statement. This supersedes the preceding five-retirement
+      -- note's then-current statement that SO(n) simplicity remained live.
+      -- Actual line commutators, odd-dimensional vector stabilizers, subspace
+      -- conjugacy and reflection-pair generation reduce both parities to the
+      -- independently proved SO(3) theorem. Connectedness removes the finite
+      -- scalar center. SOSimple and concrete SO(5)/SO(6) controls have strict
+      -- pure-kernel checks. The registry strings and historical plans remain.
+      -- Receipt: META/axiom-son-simplicity-2026-10-18/source-validation.json.
       -- Charter Layer 6 (compact simple Lie groups). Simplicity of so(n) and
       -- psu(n) as Lie algebras. ~1.2-1.8 k and ~600-900 LOC respectively.
       -- Sibling `su_n_simply_connected_axiom` is level 3 (established
