@@ -1,0 +1,41 @@
+name = "PhysProof"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["PhysProof"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+maxHeartbeats = 500000
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.30.0-rc1"
+
+# Public compatibility fork; exact revision and Lean/Mathlib pins are unchanged.
+# See docs/REPRODUCIBILITY.md for a credential-free checkout verification.
+[[require]]
+name = "quantumInfo"
+git = "https://git.sr.ht/~thisness-us/Lean-QuantumInfo"
+rev = "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773"
+
+[[lean_lib]]
+name = "PhysProof"
+
+# Scoped evidence fixtures only. The repository lakefile remains unchanged.
+[[lean_lib]]
+name = "SixRetirementControl"
+srcDir = "META/axiom-son-simplicity-2026-10-18"
+
+[[lean_lib]]
+name = "MissingScalarImportControl"
+srcDir = "META/axiom-son-simplicity-2026-10-18"
+
+[[lean_lib]]
+name = "HistoricalSonControl"
+srcDir = "META/axiom-catalogue-followup-2026-10-18"
+roots = ["AxiomRetirementControl"]
