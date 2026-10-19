@@ -1,0 +1,42 @@
+{
+  "task": "axiom-finite-gap-mesh-2026-10-18",
+  "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "source": "PhysProof/Analysis/Hermitian/FiniteGapMesh.lean",
+  "source_sha256": "76c1ffbe85b141f998bba3387c20c332a50344397db3cc5dfc226e780b49e66c",
+  "dependencies": [
+    "344c83c9401b6c577eedf89096ea39eaee3dc489",
+    "cd79d34b16a0ae730f3a763e4d32c4e8b3e2d249"
+  ],
+  "validation": {
+    "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex finite spectral mesh worker\" PHYSPROOF_INVESTIGATION_ID=axiom-finite-gap-mesh-2026-10-18 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Analysis.Hermitian.FiniteGapMesh",
+    "log": "build06.log",
+    "exit": 0,
+    "jobs": 3341,
+    "strict_pure_kernel_guards": 20,
+    "owned_warnings": 0,
+    "failed_logs_preserved": [
+      "build01.log",
+      "build02.log",
+      "build03.log",
+      "build04.log"
+    ]
+  },
+  "honesty_scans": {
+    "conditional-form": 0,
+    "axiom-discharge": 0,
+    "exfalso-vacuous": 0,
+    "vacuous": 0
+  },
+  "retirement_claim": false,
+  "existing_statement_changes": false,
+  "limitations": [
+    "analytic completeness only; computable finite-search encoding and exact descriptor bridge remain",
+    "targeted local wrapper evidence only; not a clean kernel replay, main integration, or publication"
+  ],
+  "independent_review": {
+    "reviewer": "axiom_triage_physics",
+    "result": "pass",
+    "source_sha256": "76c1ffbe85b141f998bba3387c20c332a50344397db3cc5dfc226e780b49e66c",
+    "evidence": "independent-review.md"
+  }
+}

@@ -1,0 +1,9 @@
+# Explicit finite Hermitian eigenvalue separation
+
+For a Gaussian-integer Hermitian matrix of dimension d with entry norms bounded by natural B, every distinct pair of ordered eigenvalues differs by more than `1 / ((1 + d*d*(2*B))^(d*d) + 1)`. The bound is coarse but uses only natural arithmetic and is positive. No simple-spectrum premise is assumed; repeated eigenvalues are allowed and distinctness is required exactly where a positive separation is concluded.
+
+The construction uses A tensor I minus I tensor A. Products of two nonzero eigenvectors witness every eigenvalue difference as a characteristic-polynomial root. The difference matrix is Hermitian, its characteristic polynomial is monic, and its coefficients are Gaussian integers. Gershgorin bounds its roots from entry bounds; the reviewed polynomial coefficient-product and reverse-Cauchy theorems give the explicit reciprocal separation.
+
+Validation: targeted wrapper build07 passed 3338 jobs; 18 strict pure-kernel assertions passed; four honesty scanners found zero findings in the owned file. Actual diagonal(0,2) and scalar-matrix controls distinguish nonzero differences from complete degeneracy. Earlier failed elaboration logs are preserved. The preliminary tensor/Gaussian bridge at fd622f2855c806fcb3fbe80543413d8213f4d760 received an independent source-hash-bound review; the final explicit-bound extension is submitted for review separately.
+
+This support file does not retire finite_lattice_gap_decidable_axiom. Still required are a finite threshold search, exact encoded Gaussian-matrix determinant signs, and the original descriptor-to-matrix computability bridge. The original axiom, statements and canonical checkout remain unchanged. No new global session, deployment or independent clean kernel replay is claimed.
