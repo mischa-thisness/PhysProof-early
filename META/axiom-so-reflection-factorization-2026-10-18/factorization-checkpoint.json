@@ -1,0 +1,17 @@
+{
+  "author": "Codex SO reflection factorization worker",
+  "source_sha256": "cd640f7366121da2c76758f6d70e19aefd2249c98836ba78ac7af4bec2c1923b",
+  "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+  "log": "META/axiom-so-reflection-factorization-2026-10-18/build06.log",
+  "exit_code": 0,
+  "jobs": 8267,
+  "pure_kernel_guards": 16,
+  "axioms_retired": 0,
+  "recorded_at": "2026-10-19T00:38:29.917077+00:00",
+  "proved": [
+    "faithful isometryHom for concrete SO(n)",
+    "even reflection factorization, all normals nonzero, length at most n",
+    "reflectionPair family lies in SO(n)",
+    "subgroup containing every reflectionPair is top"
+  ]
+}
