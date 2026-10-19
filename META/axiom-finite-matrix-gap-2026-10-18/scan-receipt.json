@@ -1,0 +1,82 @@
+{
+  "source": "PhysProof/Foundations/ComputableAnalysis/FiniteMatrixGap.lean",
+  "sha256": "1fd604198e5ca81cc811dfa8391703aab63b9d7ae2c8aee5481995b0f4e4c4d1",
+  "scans": [
+    {
+      "scanner": "conditional-form",
+      "exit": 0,
+      "result": {
+        "generated": "2026-10-19T02:11:02.744449+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 41,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      }
+    },
+    {
+      "scanner": "axiom-discharge",
+      "exit": 0,
+      "result": {
+        "generated": "2026-10-19T02:11:02.741354+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "findings": []
+      }
+    },
+    {
+      "scanner": "exfalso-vacuous",
+      "exit": 0,
+      "result": {
+        "generated": "2026-10-19T02:11:02.742249+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      }
+    },
+    {
+      "scanner": "degenerate-witness",
+      "exit": 0,
+      "result": {
+        "generated": "2026-10-19T02:11:02.750035+00:00",
+        "root": "META/axiom-finite-matrix-gap-2026-10-18/.scratch/scan-source",
+        "registry": null,
+        "mode_a_findings": [],
+        "mode_b_findings": [],
+        "registry_violations": [],
+        "stats": {
+          "files_scanned": 1,
+          "done_theorems_scanned": 41,
+          "open_sorries_checked": 0,
+          "registry_entries": 0,
+          "registry_missing": true,
+          "sorry_db_loaded": false,
+          "stub_structures": [],
+          "stub_types_resolved": {},
+          "mode_a_count": 0,
+          "mode_b_count": 0,
+          "registry_violation_count": 0,
+          "mode_b_critical": 0
+        }
+      }
+    },
+    {
+      "scanner": "vacuous",
+      "exit": 0,
+      "result": {
+        "total": 0,
+        "by_severity": {},
+        "by_pattern": {},
+        "findings": []
+      }
+    }
+  ]
+}
