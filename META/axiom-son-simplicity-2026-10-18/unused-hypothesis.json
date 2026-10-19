@@ -1,0 +1,158 @@
+{
+  "generated": "2026-10-19T01:02:31.951847+00:00",
+  "findings": [
+    {
+      "name": "arccos_trace_su2AdjointMatrix_su2AxisAngle",
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 4011,
+      "unused": [
+        "h0",
+        "hpi"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [trace_su2AdjointMatrix_su2AxisAngle]   have hcos : (1 + 2 * Real.cos (2 * \u03b8) - 1) / 2 = Real.cos (2 * \u03b8) := by ring   rw [hcos]   exact Real.arccos_cos"
+    },
+    {
+      "name": "dynkinType_rank_dim_classifies",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 710,
+      "unused": [
+        "hr",
+        "hd"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   cases \u03c3 <;> cases \u03c4 <;>     simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision] <;>     first       | rfl       | omega       | nlinarith  "
+    },
+    {
+      "name": "det_surjective_onto_U1",
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1403,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro z hz   have hz_conj : z * starRingEnd \u2102 z = 1 := by     have h := RCLike.mul_conj (K := \u2102) z     simp only [hz, one_pow, RCLike.ofReal_one] at h; exa"
+    },
+    {
+      "name": "dynkinType_dimCollision_sound",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 730,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   cases \u03c3 <;> cases \u03c4 <;>     simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]"
+    },
+    {
+      "name": "eq_top_of_all_range_le",
+      "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean",
+      "line": 332,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   classical   apply eq_top_of_reflectionPair_mem N   intro v w hv hw   have hdim : finrank \u211d ((\u211d \u2219 v) \u2294 (\u211d \u2219 w) : Submodule \u211d (Vec n)) \u2264 2 := by     have h :"
+    },
+    {
+      "name": "eq_top_of_noncommuting_fixed_pair",
+      "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean",
+      "line": 401,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   let C := A * B * A\u207b\u00b9 * B\u207b\u00b9   have hC : C \u2208 N := by     have hconj := (inferInstance : N.Normal).conj_mem A\u207b\u00b9 (N.inv_mem hA) B     simpa only [C, mul_assoc]"
+    },
+    {
+      "name": "exists_superspace_finrank",
+      "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean",
+      "line": 54,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   induction k generalizing K with   | zero => exact \u27e8K, le_rfl, Nat.eq_zero_of_le_zero hK\u27e9   | succ k ih =>     by_cases heq : finrank \u211d K = k + 1     \u00b7 exac"
+    },
+    {
+      "name": "killingForm_negative_definite",
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1334,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro X hX   unfold killingForm            have hskew : X.val.conjTranspose = -X.val := X.prop.1            have hX_eq : X.val = -X.val.conjTranspose := by"
+    },
+    {
+      "name": "normal_eq_top_of_all_twoPlane",
+      "file": "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean",
+      "line": 138,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply top_unique   intro A _   obtain \u27e8V, D, f, hf, hD, hA\u27e9 :=     SpecialUnitaryDiagonalReduction.exists_diagonalization (by omega : 0 < n) A   have hDN :"
+    },
+    {
+      "name": "normal_le_center_or_eq_top",
+      "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean",
+      "line": 458,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   by_cases hcentral : N \u2264 Subgroup.center (SpecialOrthogonalGroup n)   \u00b7 exact Or.inl hcentral   right   rcases Nat.even_or_odd n with heven | hodd   \u00b7 have "
+    },
+    {
+      "name": "simplyConnected",
+      "file": "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
+      "line": 56,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   cases n with   | zero => omega   | succ n => exact simplyConnected_succ n  example : SimplyConnectedSpace (SU 2) := simplyConnected 2 (by omega) example : "
+    },
+    {
+      "name": "surj_of_trace_pos",
+      "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+      "line": 1265,
+      "unused": [
+        "htr"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set tr := R.val 0 0 + R.val 1 1 + R.val 2 2      set a := Real.sqrt ((1 + tr) / 4) with ha_def   have ha_pos : 0 < a := Real.sqrt_pos_of_pos (by linarith) "
+    }
+  ],
+  "stats": {
+    "total_findings": 12,
+    "findings_with_3plus": 0,
+    "high_confidence": 0,
+    "low_confidence": 12,
+    "high_confidence_3plus": 0
+  }
+}
