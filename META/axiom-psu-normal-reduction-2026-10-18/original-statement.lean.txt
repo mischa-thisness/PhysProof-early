@@ -1,0 +1,4 @@
+private axiom psu_simple_axiom (n : ℕ) (_hn : 2 ≤ n) :
+    ∀ (M : Subgroup (SpecialUnitaryGroup n ⧸ Subgroup.center
+        (SpecialUnitaryGroup n))),
+      M.Normal → M = ⊥ ∨ M = ⊤

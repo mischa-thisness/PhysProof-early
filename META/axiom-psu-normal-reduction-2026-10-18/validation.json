@@ -1,0 +1,54 @@
+{
+  "investigation": "axiom-psu-normal-reduction-2026-10-18",
+  "author": "Codex PSU normal reduction worker",
+  "session_id": null,
+  "status": "targeted build passed; integration and publication pending",
+  "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "input_head_before_owned_dirty_source_commit": "b44c702177b898e3b18f47e9d20e126690536248",
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex PSU normal reduction worker\" PHYSPROOF_INVESTIGATION_ID=axiom-psu-normal-reduction-2026-10-18 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SOConnectivity",
+  "exit_code": 0,
+  "jobs": 8279,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "log": "META/axiom-psu-normal-reduction-2026-10-18/build05.log",
+  "log_sha256": "664b2937bc055a65c0acfe33bbfd298b8f7798b9b71ce1f900a48dc41ff74218",
+  "source_sha256": {
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryNormalReduction.lean": "8df6f7566dfdc34b31a9f73e93bfa5fccc27e6f785c64d6085637702fac75e85",
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "2fabd58ce6c5b383cad87cf87ce1b8d03853246602c4d2b496964364b6572556",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryDiagonalReduction.lean": "b6eee57d1bc04c7c9e3d6c3348e824a199c3a6e10a329983d2e12d20ac070f69",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean": "819d38f252e68a27ae600877e70d022f33e8eb2cfc325b0277e5ed8cc9eccf18",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean": "dc1c1b9fb55ff89f1b4168ebcace7259914a474750643b97024975d4be92b1f6"
+  },
+  "retired_declaration": "PhysProof.psu_simple_axiom (private; same name/type now theorem)",
+  "headline_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "strict_guard_declarations": [
+    "PhysProof.SpecialUnitaryNormalReduction.eq_top_of_map_center_eq_top",
+    "PhysProof.SpecialUnitaryNormalReduction.quotient_center_simple_of_normal_dichotomy",
+    "PhysProof.SpecialUnitaryNormalReduction.all_twoPlane_le_of_one",
+    "PhysProof.SpecialUnitaryNormalReduction.normal_noncentral_eq_top_of_su2",
+    "PhysProof.su2_square_surjective",
+    "PhysProof.su2_center_sq_eq_one",
+    "PhysProof.su2_normal_noncentral_eq_top",
+    "PhysProof.sun_normal_noncentral_eq_top",
+    "PhysProof.psu_simple_axiom",
+    "PhysProof.psu_simple",
+    "PhysProof.psu_algebraically_simple",
+    "PhysProof.sun_simple",
+    "PhysProof.instCompactSimpleLieGroupSU",
+    "PhysProof.SU3_is_compact_simple"
+  ],
+  "dependencies": {
+    "diagonal": "b7b62c58e480ea76cad9f1f116f5b25207579010",
+    "two_plane": "1b32ec4227b4b02d7928c64da2bc687e872551e0",
+    "generation": "62ef5e4668240685755c3ba638dcfea0cd7ebe4e"
+  },
+  "all_failed_attempt_logs_retained": [
+    "build01.log",
+    "build02.log"
+  ],
+  "recorded_at": "2026-10-19T00:18:36.132732+00:00"
+}
