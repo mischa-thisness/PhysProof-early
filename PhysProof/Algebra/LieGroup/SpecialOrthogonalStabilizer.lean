@@ -198,7 +198,7 @@ theorem exists_real_eigenvector_of_commutes_fixed_pairs (hn : 5 ≤ n)
       A * g = g * A) :
     ∃ w : Vec n, w ≠ 0 ∧ ∃ μ : ℝ, (μ = 1 ∨ μ = -1) ∧ A w = μ • w := by
   classical
-  let i : Fin n := ⟨0, by omega⟩
+  let i : Fin n := ⟨0, lt_of_lt_of_le (by decide : 0 < 5) hn⟩
   let v : Vec n := EuclideanSpace.basisFun (Fin n) ℝ i
   have hv : v ≠ 0 := (EuclideanSpace.basisFun (Fin n) ℝ).orthonormal.ne_zero i
   let U : Submodule ℝ (Vec n) := (ℝ ∙ v) ⊔ (ℝ ∙ A.symm v)
@@ -237,7 +237,7 @@ theorem scalar_of_commutes_fixed_pairs (hn : 6 ≤ n) (heven : Even n)
     ∃ μ : ℝ, A.toLinearMap = μ • LinearMap.id := by
   classical
   obtain ⟨w, hw, μ, hμ, heigen⟩ :=
-    exists_real_eigenvector_of_commutes_fixed_pairs (by omega) A hA
+    exists_real_eigenvector_of_commutes_fixed_pairs (Nat.le_trans (by decide : 5 ≤ 6) hn) A hA
   have hinv : A.symm w = μ • w := by
     apply A.injective
     rw [A.apply_symm_apply, map_smul, heigen, smul_smul]
@@ -280,7 +280,7 @@ theorem exists_noncommuting_fixed_pair (hn : 6 ≤ n) (heven : Even n)
       A * B ≠ B * A := by
   classical
   by_contra h
-  push_neg at h
+  push Not at h
   have hc : ∀ (v : Vec n), v ≠ 0 → ∀ g : Vec n ≃ₗᵢ[ℝ] Vec n,
       LinearMap.det g.toLinearMap = 1 → g v = v →
       g ((isometryHom n A).symm v) = (isometryHom n A).symm v →
@@ -299,6 +299,20 @@ theorem exists_noncommuting_fixed_pair (hn : 6 ≤ n) (heven : Even n)
   change (Matrix.toEuclideanLin).symm (isometryHom n A).toLinearMap = _
   rw [hμ, map_smul, Matrix.toLpLin_symm_id]
 
+/-- A genuine six-dimensional quarter turn instantiates the witness theorem;
+its nonzero off-diagonal entry rules out every scalar matrix. -/
+theorem six_dimensional_noncommuting_fixed_pair :
+    ∃ (A : SpecialOrthogonalGroup 6) (v : Vec 6),
+      v ≠ 0 ∧ ∃ B : SpecialOrthogonalGroup 6,
+        isometryHom 6 B v = v ∧
+        isometryHom 6 B ((isometryHom 6 A).symm v) = (isometryHom 6 A).symm v ∧
+        A * B ≠ B * A := by
+  let A := givensRotationSO (0 : Fin 6) 1 (by decide) (Real.pi / 2)
+  refine ⟨A, exists_noncommuting_fixed_pair (by decide) (by decide) A ?_⟩
+  rintro ⟨μ, hμ⟩
+  have h01 := congrArg (fun M : Matrix (Fin 6) (Fin 6) ℝ => M 0 1) hμ
+  norm_num [A, givensRotationSO, givensRotation] at h01
+
 end ComplementRotations
 
 assert_pure_kernel apply_basis_inr_of_matrix_block
@@ -310,5 +324,7 @@ assert_pure_kernel exists_scalar_on_orthogonal_of_commute
 assert_pure_kernel exists_real_eigenvector_of_commutes_fixed_pairs
 assert_pure_kernel scalar_of_commutes_fixed_pairs
 assert_pure_kernel exists_noncommuting_fixed_pair
+assert_pure_kernel six_dimensional_noncommuting_fixed_pair
+#print axioms exists_noncommuting_fixed_pair
 
 end PhysProof.SpecialOrthogonalStabilizer
