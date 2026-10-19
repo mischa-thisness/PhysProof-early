@@ -1,0 +1,21 @@
+{
+  "task": "axiom-rational-complex-root-bounds-2026-10-18",
+  "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "source_sha256": "7ddfb23cfe02407aae84c9895275ae9c38bd270f4f79eccaaef69f8b7133aa81",
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex spectral root-bound worker\" PHYSPROOF_INVESTIGATION_ID=axiom-rational-complex-root-bounds-2026-10-18 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Analysis.Polynomial.RationalComplexRootBounds",
+  "build": "build06.log",
+  "exit": 0,
+  "jobs": 3290,
+  "pure_kernel_guards": 9,
+  "no_axiom_retired": true,
+  "failures_preserved": [
+    "build01.log",
+    "build02.log",
+    "build03.log",
+    "build04.log",
+    "build05.log"
+  ],
+  "session": null,
+  "private_cache": true,
+  "source_import_dependencies": "Mathlib pinned current repository and PhysProof.Util.AssertPureKernel only"
+}
