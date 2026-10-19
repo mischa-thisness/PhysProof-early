@@ -1,13 +1,13 @@
 {
-  "source_sha256": "9aea58ca28df49b54bcd3030bcf9b414058d471f010fcd9d97f877d7946ea092",
+  "source_sha256": "5b7a68ecb7ce8e51eb6e7e461338ea768405027f775067beaab03e2e8452c80b",
   "build": {
     "command": "bash scripts/lake-build.sh PhysProof.Analysis.Hermitian.TensorDifference",
     "exit": 0,
-    "jobs": 2570,
-    "log": "META/axiom-tensor-difference-2026-10-18/build06.log",
-    "log_sha256": "eaaff2cc1e562ccdcaef101458ba6f87327d0e8690f569a23d406f9ca398c7ec"
+    "jobs": 3338,
+    "log": "META/axiom-tensor-difference-2026-10-18/build07.log",
+    "log_sha256": "c601edca7c267c9dff9188500ee60055246c54ed08c92e4616fb9a0c7dfbcbf1"
   },
-  "pure_kernel_guards": 16,
+  "pure_kernel_guards": 18,
   "sorry_tokens": 0,
   "axiom_declarations": 0,
   "scope": "Support mathematics only; finite-lattice axiom unchanged",
@@ -15,5 +15,11 @@
     "build01",
     "build03",
     "build05"
-  ]
+  ],
+  "reviewed_dependency": {
+    "commit": "573908cfd65c7db7c6fed94901e45fe8a8599c68",
+    "file": "PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean",
+    "sha256": "7ddfb23cfe02407aae84c9895275ae9c38bd270f4f79eccaaef69f8b7133aa81",
+    "review": "Root independently reviewed repeated-zero handling, reversal, coefficient induction, integer trailing bound, and preserved nonzero-root hypothesis."
+  }
 }

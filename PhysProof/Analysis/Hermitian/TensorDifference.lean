@@ -1,4 +1,5 @@
 import PhysProof.Analysis.Matrix.KroneckerMulVec
+import PhysProof.Analysis.Polynomial.RationalComplexRootBounds
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Eigenspace.Matrix
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
@@ -199,6 +200,51 @@ theorem charpoly_tensorDifference_trailingCoeff_gaussian (A : Matrix n n Gaussia
     simpa [hz0] using hz
   exact charpoly_tensorDifference_ne_zero _ (Polynomial.trailingCoeff_eq_zero.mp this)
 
+/-- A computable natural-number coefficient bound; its size is deliberately coarse. -/
+def spectralDifferenceCoeffBound (dimension entryBound : ℕ) : ℕ :=
+  (1 + dimension * dimension * (2 * entryBound)) ^ (dimension * dimension)
+
+#check spectralDifferenceCoeffBound
+
+theorem charpoly_tensorDifference_coeff_norm_le {A : Matrix n n ℂ}
+    (hA : A.IsHermitian) {B : ℝ} (hB0 : 0 ≤ B) (hB : ∀ i j, ‖A i j‖ ≤ B)
+    (k : ℕ) : ‖(tensorDifference A).charpoly.coeff k‖ ≤
+      (1 + (Fintype.card n * Fintype.card n : ℕ) * (2 * B)) ^
+        (Fintype.card n * Fintype.card n) := by
+  let hD := tensorDifference_isHermitian hA
+  rw [hD.charpoly_eq]
+  have h := RationalComplexRootBounds.coeff_prod_X_sub_C_le Finset.univ
+    (fun i => (hD.eigenvalues i : ℂ))
+    (by positivity : 0 ≤ (Fintype.card n * Fintype.card n : ℕ) * (2 * B))
+    (fun i _ => tensorDifference_root_norm_le hB0 hB (by
+      rw [hD.charpoly_eq, Polynomial.IsRoot.def, Polynomial.eval_prod]
+      exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp))) k
+  simpa using h
+
+/-- Every distinct pair of ordered eigenvalues of a Gaussian-integer Hermitian
+matrix has an explicit rational separation depending only on size and entry bound. -/
+theorem eigenvalues₀_separation (A : Matrix n n GaussianInt)
+    (hA : (A.map GaussianInt.toComplex).IsHermitian) (B : ℕ)
+    (hB : ∀ i j, ‖GaussianInt.toComplex (A i j)‖ ≤ B)
+    (i j : Fin (Fintype.card n)) (hne : hA.eigenvalues₀ i ≠ hA.eigenvalues₀ j) :
+    1 / ((spectralDifferenceCoeffBound (Fintype.card n) B : ℝ) + 1) <
+      |hA.eigenvalues₀ i - hA.eigenvalues₀ j| := by
+  have hc := charpoly_tensorDifference_coeff_norm_le hA (Nat.cast_nonneg B) hB
+  obtain ⟨z, hz, htrail⟩ := charpoly_tensorDifference_trailingCoeff_gaussian A
+  have ht : 1 ≤ ‖(tensorDifference (A.map GaussianInt.toComplex)).charpoly.trailingCoeff‖ := by
+    rw [htrail]
+    exact RationalComplexRootBounds.one_le_norm_gaussianInt hz
+  have h := RationalComplexRootBounds.nonzero_root_lower_bound
+    (charpoly_tensorDifference_ne_zero _)
+    (eigenvalues₀_sub_isRoot_tensorDifference hA i j)
+    (by exact sub_ne_zero.mpr (Complex.ofReal_injective.ne hne))
+    (by positivity : 0 ≤ (1 + (Fintype.card n * Fintype.card n : ℕ) * (2 * (B : ℝ))) ^
+      (Fintype.card n * Fintype.card n))
+    (by norm_num : (0 : ℝ) < 1) hc ht
+  simpa [spectralDifferenceCoeffBound, ← Complex.ofReal_sub] using h
+
+example : spectralDifferenceCoeffBound 2 2 = 83521 := by norm_num [spectralDifferenceCoeffBound]
+
 assert_pure_kernel tensorDifference_isHermitian
 assert_pure_kernel tensorVector_ne_zero
 assert_pure_kernel tensorDifference_mulVec
@@ -215,5 +261,7 @@ assert_pure_kernel tensorDifference_scalar
 assert_pure_kernel tensorDifference_map_gaussian
 assert_pure_kernel charpoly_tensorDifference_coeff_gaussian
 assert_pure_kernel charpoly_tensorDifference_trailingCoeff_gaussian
+assert_pure_kernel charpoly_tensorDifference_coeff_norm_le
+assert_pure_kernel eigenvalues₀_separation
 
 end PhysProof.Hermitian
