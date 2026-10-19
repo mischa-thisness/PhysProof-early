@@ -1,0 +1,19 @@
+{
+  "source_sha256": "9aea58ca28df49b54bcd3030bcf9b414058d471f010fcd9d97f877d7946ea092",
+  "build": {
+    "command": "bash scripts/lake-build.sh PhysProof.Analysis.Hermitian.TensorDifference",
+    "exit": 0,
+    "jobs": 2570,
+    "log": "META/axiom-tensor-difference-2026-10-18/build06.log",
+    "log_sha256": "eaaff2cc1e562ccdcaef101458ba6f87327d0e8690f569a23d406f9ca398c7ec"
+  },
+  "pure_kernel_guards": 16,
+  "sorry_tokens": 0,
+  "axiom_declarations": 0,
+  "scope": "Support mathematics only; finite-lattice axiom unchanged",
+  "failed_attempts_preserved": [
+    "build01",
+    "build03",
+    "build05"
+  ]
+}
