@@ -75,6 +75,8 @@ PAPER: Montgomery-Zippin, Topological Transformation Groups, Ch. 4
 -/
 
 import PhysProof.Algebra.LieGroup.CompactSimple
+import PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction
+import PhysProof.Algebra.LieGroup.SU2Sphere
 import Mathlib.Util.AssertNoSorry
 
 
@@ -2992,6 +2994,55 @@ theorem psu2_center_eq_bot :
     exact (Subgroup.mem_center_iff.mp hx y).symm
 
 #check @psu2_center_eq_bot
+
+/-- Every special unitary matrix of size two admits a square root. The root is
+obtained by halving its global axis-angle parameter. -/
+theorem su2_square_surjective :
+    Function.Surjective (fun U : SpecialUnitaryGroup 2 => U ^ 2) := by
+  intro U
+  obtain ⟨n, θ, hn, _, _, hU, _⟩ :=
+    SpecialUnitaryGroup.SU2.exists_unit_axis_angle_toR4 U
+  let u : SpecialUnitaryGroup.SU2.S2 :=
+    ⟨n, mem_sphere_zero_iff_norm.mpr hn⟩
+  refine ⟨SpecialUnitaryGroup.SU2.su2AxisAngle u (θ / 2), ?_⟩
+  change SpecialUnitaryGroup.SU2.su2AxisAngle u (θ / 2) ^ 2 = U
+  rw [pow_two, ← SpecialUnitaryGroup.SU2.su2AxisAngle_add,
+    show θ / 2 + θ / 2 = θ by ring]
+  apply SpecialUnitaryGroup.SU2.toR4_injective
+  rw [SpecialUnitaryGroup.SU2.toR4_su2AxisAngle]
+  exact hU.symm
+
+/-- Every element of the center of `SU(2)` squares to one. -/
+theorem su2_center_sq_eq_one (z : SpecialUnitaryGroup 2)
+    (hz : z ∈ Subgroup.center (SpecialUnitaryGroup 2)) : z ^ 2 = 1 := by
+  have hcard : Nat.card (Subgroup.center (SpecialUnitaryGroup 2)) = 2 :=
+    su2_center_ncard
+  have h := @pow_card_eq_one' (Subgroup.center (SpecialUnitaryGroup 2)) _
+    ⟨z, hz⟩
+  rw [hcard] at h
+  exact congrArg Subtype.val h
+
+/-- Every normal subgroup of `SU(2)` that is not contained in the center is
+all of `SU(2)`. The finite central obstruction disappears because every element
+has a square root; no topological closure hypothesis is required. -/
+theorem su2_normal_noncentral_eq_top
+    (N : Subgroup (SpecialUnitaryGroup 2)) (hN : N.Normal)
+    (hcentral : ¬ N ≤ Subgroup.center (SpecialUnitaryGroup 2)) : N = ⊤ := by
+  let π := QuotientGroup.mk' (Subgroup.center (SpecialUnitaryGroup 2))
+  have hmap : N.map π = ⊤ := by
+    rcases psu2_simple (N.map π)
+        (hN.map π (QuotientGroup.mk'_surjective _)) with hbot | htop
+    · exact False.elim (hcentral (by
+        rwa [Subgroup.map_eq_bot_iff, QuotientGroup.ker_mk'] at hbot))
+    · exact htop
+  exact SpecialUnitaryNormalReduction.eq_top_of_map_center_eq_top N 2
+    su2_square_surjective su2_center_sq_eq_one hmap
+
+#check @su2_square_surjective
+#check @su2_normal_noncentral_eq_top
+assert_pure_kernel su2_square_surjective
+assert_pure_kernel su2_center_sq_eq_one
+assert_pure_kernel su2_normal_noncentral_eq_top
 
 /-- **Mathlib debt axiom (session 236, Gap 6 per MATHLIB-BLOCKERS-REPORT):**
     PSU(n) = SU(n)/Z(SU(n)) is algebraically simple for n ≥ 2: no proper
