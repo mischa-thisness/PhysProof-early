@@ -80,11 +80,11 @@ theorem liftMatrix_mul (e : Fin 2 ↪ Fin n) (A B : Matrix (Fin 2) (Fin 2) ℂ) 
 @[simp] theorem liftMatrix_conjTranspose (e : Fin 2 ↪ Fin n)
     (A : Matrix (Fin 2) (Fin 2) ℂ) :
     (liftMatrix e A).conjTranspose = liftMatrix e A.conjTranspose := by
-  simp [liftMatrix, conjTranspose_reindex, fromBlocks_conjTranspose]
+  simp [liftMatrix, fromBlocks_conjTranspose]
 
 @[simp] theorem det_liftMatrix (e : Fin 2 ↪ Fin n)
     (A : Matrix (Fin 2) (Fin 2) ℂ) : (liftMatrix e A).det = A.det := by
-  simp [liftMatrix, det_reindex_self, det_fromBlocks_zero₂₁]
+  simp [liftMatrix]
 
 /-- The copy of SU(2) acting on an ordered pair of coordinates. -/
 def embed (e : Fin 2 ↪ Fin n) : SpecialUnitaryGroup 2 →* SpecialUnitaryGroup n where
@@ -152,7 +152,7 @@ theorem liftMatrix_diagonal (e : Fin 2 ↪ Fin n) (a : Fin 2 → ℂ) (f : Fin n
       simp [Matrix.diagonal_apply, e.injective.eq_iff, ha]
     · rw [liftMatrix_apply_of_not_mem_range_right e _ _ hj]
       have hij : e i ≠ j := fun h => hj ⟨i, h⟩
-      simp [Matrix.diagonal_apply, hij]
+      simp [hij]
   · rw [liftMatrix_apply_of_not_mem_range e _ hi]
     simp [Matrix.diagonal_apply, hf i hi]
 
@@ -206,11 +206,181 @@ theorem exists_unitary_conjugating_embed (e e' : Fin 2 ↪ Fin n) :
     PEquiv.mul_toMatrix_toPEquiv, submatrix_submatrix]
   exact liftMatrix_permutation e e' σ hσ A.val
 
+/-- Diagonal conjugation acts only on the chosen two-coordinate block. -/
+theorem diagonal_conjugate_lift (e : Fin 2 ↪ Fin n) (f : Fin n → ℂ)
+    (hf : ∀ i, f i * star (f i) = 1) (A : Matrix (Fin 2) (Fin 2) ℂ) :
+    Matrix.diagonal f * liftMatrix e A * (Matrix.diagonal f).conjTranspose =
+      liftMatrix e (Matrix.diagonal (fun i => f (e i)) * A *
+        (Matrix.diagonal (fun i => f (e i))).conjTranspose) := by
+  ext i j
+  simp only [Matrix.diagonal_conjTranspose, Matrix.mul_diagonal,
+    Matrix.diagonal_mul, Pi.star_apply]
+  by_cases hi : i ∈ range e
+  · obtain ⟨i, rfl⟩ := hi
+    by_cases hj : j ∈ range e
+    · obtain ⟨j, rfl⟩ := hj
+      simp [Matrix.diagonal_mul, Matrix.mul_diagonal]
+    · rw [liftMatrix_apply_of_not_mem_range_right e _ _ hj,
+        liftMatrix_apply_of_not_mem_range_right e _ _ hj]
+      have hij : e i ≠ j := fun h => hj ⟨i, h⟩
+      simp [hij]
+  · rw [liftMatrix_apply_of_not_mem_range e _ hi,
+      liftMatrix_apply_of_not_mem_range e _ hi]
+    split_ifs with hij
+    · subst j
+      simpa using hf i
+    · simp
+
+/-- Unitary conjugation preserves the special-unitary conditions. -/
+def unitaryConjugate (V : Matrix.unitaryGroup (Fin 2) ℂ)
+    (A : SpecialUnitaryGroup 2) : SpecialUnitaryGroup 2 :=
+  ⟨V.val * A.val * star V.val, by
+    have hA : A.val ∈ Matrix.unitaryGroup (Fin 2) ℂ := by
+      simpa only [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose]
+        using A.property.1
+    constructor
+    · have h := (Matrix.unitaryGroup (Fin 2) ℂ).mul_mem
+        ((Matrix.unitaryGroup (Fin 2) ℂ).mul_mem V.property hA) V⁻¹.property
+      simpa only [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose] using h
+    · have hV := congrArg Matrix.det (Matrix.mem_unitaryGroup_iff.mp V.property)
+      simpa only [Matrix.det_mul, Matrix.det_one, A.property.2, mul_one] using hV⟩
+
+@[simp] theorem unitaryConjugate_val (V : Matrix.unitaryGroup (Fin 2) ℂ)
+    (A : SpecialUnitaryGroup 2) :
+    (unitaryConjugate V A).val = V.val * A.val * star V.val := rfl
+
+/-- A rational rotation with both diagonal and off-diagonal entries nonzero. -/
+def rotation : SpecialUnitaryGroup 2 :=
+  ⟨!![(3/5 : ℂ), -(4/5 : ℂ); (4/5 : ℂ), (3/5 : ℂ)], by
+    constructor
+    · ext i j
+      fin_cases i <;> fin_cases j <;>
+        norm_num [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply,
+          Matrix.one_apply, map_ofNat]
+    · norm_num [Matrix.det_fin_two]⟩
+
+/-- A determinant-one diagonal phase that detects nonzero off-diagonal entries. -/
+def phase : SpecialUnitaryGroup 2 :=
+  ⟨Matrix.diagonal ![Complex.I, -Complex.I], by
+    constructor
+    · ext i j
+      fin_cases i <;> fin_cases j <;>
+        simp [Matrix.diagonal_conjTranspose]
+    · simp⟩
+
+theorem offDiagonal_eq_zero_of_mem_center (A : SpecialUnitaryGroup 2)
+    (hA : A ∈ Subgroup.center (SpecialUnitaryGroup 2)) : A.val 0 1 = 0 := by
+  have h := congrArg (fun B : SpecialUnitaryGroup 2 => B.val 0 1)
+    (Subgroup.mem_center_iff.mp hA phase)
+  change (phase.val * A.val) 0 1 = (A.val * phase.val) 0 1 at h
+  simp only [phase, Matrix.diagonal_mul, Matrix.mul_diagonal,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h
+  have hh : (2 * Complex.I) * A.val 0 1 = 0 := by linear_combination h
+  exact (mul_eq_zero.mp hh).resolve_left (by norm_num)
+
+/-- A normal subgroup containing a diagonal with unequal entries has a
+noncentral inverse image in the corresponding coordinate copy of SU(2). -/
+theorem noncentral_comap_of_diagonal
+    (N : Subgroup (SpecialUnitaryGroup n)) [N.Normal]
+    (D : SpecialUnitaryGroup n) (f : Fin n → ℂ)
+    (hD : D.val = Matrix.diagonal f) (hmem : D ∈ N)
+    (e : Fin 2 ↪ Fin n) (hneq : f (e 0) ≠ f (e 1)) :
+    ¬ N.comap (embed e) ≤ Subgroup.center (SpecialUnitaryGroup 2) := by
+  have hf (i : Fin n) : f i * star (f i) = 1 := by
+    have h := congrArg (fun M : Matrix (Fin n) (Fin n) ℂ => M i i) D.property.1
+    simpa [hD, Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal] using h
+  let L : Matrix.unitaryGroup (Fin 2) ℂ :=
+    ⟨Matrix.diagonal (fun i => f (e i)), by
+      rw [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose,
+        Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal]
+      ext i j
+      by_cases hij : i = j
+      · subst j
+        simpa only [Matrix.diagonal_apply_eq, Matrix.one_apply_eq] using hf (e i)
+      · simp [hij]⟩
+  let C : SpecialUnitaryGroup 2 := unitaryConjugate L rotation * rotation⁻¹
+  have hcomm : embed e C = D * embed e rotation * D⁻¹ * (embed e rotation)⁻¹ := by
+    apply Subtype.ext
+    change liftMatrix e ((L.val * rotation.val * star L.val) *
+      rotation.val.conjTranspose) =
+      D.val * liftMatrix e rotation.val * D.val.conjTranspose *
+        (liftMatrix e rotation.val).conjTranspose
+    rw [liftMatrix_mul, liftMatrix_conjTranspose, hD,
+      diagonal_conjugate_lift e f hf]
+    rfl
+  have hCN : C ∈ N.comap (embed e) := by
+    change embed e C ∈ N
+    rw [hcomm]
+    have h := N.mul_mem hmem
+      (Subgroup.Normal.conj_mem inferInstance D⁻¹ (N.inv_mem hmem) (embed e rotation))
+    simpa only [mul_assoc] using h
+  have hentry : C.val 0 1 = (12/25 : ℂ) * (1 - f (e 0) * star (f (e 1))) := by
+    change ((Matrix.diagonal (fun i => f (e i)) * rotation.val *
+      (Matrix.diagonal (fun i => f (e i))).conjTranspose) *
+      rotation.val.conjTranspose) 0 1 = _
+    norm_num [rotation, Matrix.mul_apply, Fin.sum_univ_two,
+      Matrix.conjTranspose_apply, Matrix.diagonal_apply, map_ofNat]
+    have hf0 : f (e 0) * (starRingEnd ℂ) (f (e 0)) = 1 := hf (e 0)
+    linear_combination (12/25 : ℂ) * hf0
+  intro hc
+  have hz := offDiagonal_eq_zero_of_mem_center C (hc hCN)
+  rw [hentry] at hz
+  have hab : f (e 0) * star (f (e 1)) = 1 := by
+    have := (mul_eq_zero.mp hz).resolve_left (by norm_num)
+    linear_combination -this
+  apply hneq
+  calc
+    f (e 0) = f (e 0) * (star (f (e 1)) * f (e 1)) := by
+      rw [mul_comm (star (f (e 1))), hf, mul_one]
+    _ = f (e 1) := by rw [← mul_assoc, hab, one_mul]
+
+/-- The rational rotation is a concrete noncentral special-unitary matrix. -/
+theorem rotation_not_mem_center : rotation ∉ Subgroup.center (SpecialUnitaryGroup 2) := by
+  intro h
+  have hz := offDiagonal_eq_zero_of_mem_center rotation h
+  norm_num [rotation] at hz
+
+example : (embed (Function.Embedding.refl (Fin 2)) rotation).val 0 1 = -(4/5 : ℂ) := by
+  change (embed (Function.Embedding.refl (Fin 2)) rotation).val
+    ((Function.Embedding.refl (Fin 2)) 0) ((Function.Embedding.refl (Fin 2)) 1) = _
+  rw [embed_apply_of_image]
+  rfl
+
+example : (embed (Function.Embedding.embFinTwo (by decide : (0 : Fin 3) ≠ 1))
+    rotation).val 2 2 = 1 := by
+  rw [embed_apply_of_not_mem_range]
+  · simp
+  · rintro ⟨i, hi⟩
+    fin_cases i
+    · change (0 : Fin 3) = 2 at hi
+      exact (by decide : (0 : Fin 3) ≠ 2) hi
+    · change (1 : Fin 3) = 2 at hi
+      exact (by decide : (1 : Fin 3) ≠ 2) hi
+
+example : ¬ (⊤ : Subgroup (SpecialUnitaryGroup 2)).comap
+    (embed (Function.Embedding.refl (Fin 2))) ≤
+      Subgroup.center (SpecialUnitaryGroup 2) := by
+  apply noncentral_comap_of_diagonal ⊤ phase ![Complex.I, -Complex.I]
+    rfl (by trivial) (Function.Embedding.refl (Fin 2))
+  intro h
+  have h' := congrArg Complex.im h
+  norm_num at h'
+
+#print axioms noncentral_comap_of_diagonal
+#print axioms exists_unitary_conjugating_embed
+
 #check embed
 assert_pure_kernel embed
 assert_pure_kernel embed_injective
 assert_pure_kernel embed_diagonal
 assert_pure_kernel exists_unitary_conjugating_embed
+assert_pure_kernel diagonal_conjugate_lift
+assert_pure_kernel unitaryConjugate
+assert_pure_kernel rotation
+assert_pure_kernel phase
+assert_pure_kernel offDiagonal_eq_zero_of_mem_center
+assert_pure_kernel noncentral_comap_of_diagonal
+assert_pure_kernel rotation_not_mem_center
 
 end PhysProof.SpecialUnitaryTwoPlane
 
