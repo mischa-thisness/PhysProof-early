@@ -1,0 +1,31 @@
+{
+  "kind": "final completed support validation",
+  "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "dependency": "044fcb0bd9bdd646e93e469d8bed8af0d9976ff0",
+  "checked_prerequisite": "6cf2eb4183eeb20819420917d2e247035235561c",
+  "source": "PhysProof/Algebra/LieGroup/SpecialOrthogonalSubspace.lean",
+  "source_sha256": "c927cd22866dd0a5e24944cbcbfbf62ac2518de2afa63d714748c72fac8b146a",
+  "owned_paths": [
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalSubspace.lean",
+    "META/axiom-special-orthogonal-subspace-2026-10-18"
+  ],
+  "validation_command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex special orthogonal subspace worker\" PHYSPROOF_INVESTIGATION_ID=axiom-special-orthogonal-subspace-2026-10-18 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialOrthogonalSubspace",
+  "validation_log": "build-10.log",
+  "result": "Build completed successfully (8268 jobs).",
+  "pure_kernel_guards": 19,
+  "source_axioms_added": 0,
+  "source_sorries_added": 0,
+  "original_statements_modified": false,
+  "scoped_audits_own_findings": {
+    "conditional_form": 0,
+    "axiom_discharge": 0,
+    "exfalso_vacuous": 0,
+    "unused_hypothesis": 0
+  },
+  "review": "review.md",
+  "full_build": false,
+  "kernel_replay": false,
+  "publication": false,
+  "scope": "Support only; does not itself retire son_simple_axiom",
+  "remaining": "Named integrator review, cohort integration and full build; normal-subgroup assembly in other owned lanes."
+}
