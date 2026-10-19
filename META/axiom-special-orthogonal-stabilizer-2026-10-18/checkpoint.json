@@ -1,0 +1,19 @@
+{
+  "author": "Codex SO stabilizer worker",
+  "session_id": null,
+  "source_sha256": "b8596b7257119c97612b0ef1489be47da20e52a273d82c992fd7e818ebd48572",
+  "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialOrthogonalStabilizer",
+  "build": "build08.log",
+  "exit_code": 0,
+  "jobs": 8276,
+  "pure_kernel_guards": 9,
+  "dependencies": {
+    "reflections": "f386f84e18984c346e74e68143b12966f8e1c7ad",
+    "centralizer": "56c6ab33494a8dfe398ae2b41130043055dafdde",
+    "subspace": "9247da5cbbbb2e8e64652ec8194dc20f38cb3567",
+    "center": "0314ff7e785743d8ac5b566af10fcd66a9cf9326"
+  },
+  "axioms_retired": 0,
+  "scope": "Checked prerequisite for SO(n) normal subgroup assembly; no original axiom changed here. Independent review and concrete control are in progress.",
+  "recorded_at": "2026-10-19T00:56:30.107362+00:00"
+}
