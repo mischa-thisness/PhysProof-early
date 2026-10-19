@@ -1,0 +1,109 @@
+{
+  "generated": "2026-10-19T01:37:43.129472+00:00",
+  "findings": [
+    {
+      "name": "eigenvalues_in_top_range_ge_bottom",
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "line": 1205,
+      "unused": [
+        "hm",
+        "hm_pos"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by         refine hsa.isSymmetric.eigenvalues_antitone     (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) ?_   show (j : \u2115) \u2264 m - 1   have : (j : \u2115) < m := j.i"
+    },
+    {
+      "name": "bottom_eigenspace_is_T_invariant",
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "line": 549,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hT := hsa.isSymmetric      set V := Submodule.span \u2102     (Set.range fun (j : Fin (k + 1)) =>       hT.eigenvectorBasis (rfl : Module.finrank \u2102 H = Mod"
+    },
+    {
+      "name": "card_filter_lt_add_one_le_of_mem",
+      "file": "PhysProof/Analysis/Hermitian/CauchyInterlacing.lean",
+      "line": 724,
+      "unused": [
+        "h\u03b4"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   classical   have hnotmem : j \u2209 (Finset.univ.filter (fun k => e\u2082 k < t) : Finset (Fin b)) := by     simp [hj]   have hsub : insert j (Finset.univ.filter (fu"
+    },
+    {
+      "name": "courantFischerValue_ge_top",
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "line": 1334,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by      set n := Module.finrank \u2102 H with hn_def   haveI : Nonempty { V : Submodule \u2102 H // Module.finrank \u2102 V = k + 1 + 1 } := by     refine \u27e8\u27e8Submodule.span \u2102  "
+    },
+    {
+      "name": "courantFischerValue_le_top",
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "line": 1091,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by      set V\u2080 : Submodule \u2102 H := Submodule.span \u2102     (Set.range fun (j : Fin ((k + 1) + 1)) =>       hsa.isSymmetric.eigenvectorBasis         (rfl : Module.fi"
+    },
+    {
+      "name": "eigenvalues_in_bottom_range_le_top",
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "line": 509,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by            refine hsa.isSymmetric.eigenvalues_antitone     (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) ?_      show Module.finrank \u2102 H - 1 - k \u2264 Module.f"
+    },
+    {
+      "name": "finrank_span_bottom_eigenvectors",
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "line": 453,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hT : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa.isSymmetric         have h_inj : Function.Injective       (fun j : Fin (k + 1) =>         (\u27e8Module.finrank \u2102 H"
+    },
+    {
+      "name": "finrank_span_top_eigenvectors",
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "line": 1166,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hT : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa.isSymmetric   have h_inj : Function.Injective       (fun j : Fin m =>         (\u27e8j, by omega\u27e9 : Fin (Module.fin"
+    }
+  ],
+  "stats": {
+    "total_findings": 8,
+    "findings_with_3plus": 0,
+    "high_confidence": 0,
+    "low_confidence": 8,
+    "high_confidence_3plus": 0
+  }
+}
