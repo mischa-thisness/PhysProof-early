@@ -1,0 +1,80 @@
+// Real local Worker/actual snapshot data checks: no API interception or fabricated counts.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const root=path.resolve(process.argv[2]),out=path.resolve(process.argv[3]),base=process.argv[4]||'http://127.0.0.1:8797';
+const puppeteer=require(path.join(root,'tests/node_modules/puppeteer'));
+const expected='6494125080b1363ca415ee6c3520a56b473b3825';
+const targets=[
+ ['minlos_extension_axiom','PhysProof/Analysis/Measure/Cylindrical.lean'],
+ ['freeScalarField_poincareRep_one_axiom','PhysProof/Physics/QFT/FreeField/ScalarField.lean'],
+ ['freeScalarField_momentum_selfAdjoint_axiom','PhysProof/Physics/QFT/FreeField/ScalarField.lean'],
+ ['su_n_simply_connected_axiom','PhysProof/Algebra/LieGroup/MatrixLieGroup.lean'],
+ ['psu_simple_axiom','PhysProof/Algebra/LieGroup/SOConnectivity.lean']
+];
+const report={source_commit:expected,checked_utc:new Date().toISOString(),origin:base,api_interception:false,assertions:[],targets:[],page_errors:[],console_errors:[]};
+const check=(name,ok,detail)=>{report.assertions.push({name,ok,detail});console.log(`${ok?'PASS':'FAIL'} ${name}`);assert(ok,detail||name);};
+const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
+(async()=>{
+ const intel=await (await fetch(base+'/api/intelligence')).json();
+ check('actual intelligence contains126 axioms',intel.axioms?.length===126,JSON.stringify({count:intel.axioms?.length}));
+ for(const [name] of targets)check(name+' absent from axiom ledger',!intel.axioms.some(a=>(a.name||'').endsWith(name)));
+ const stateEnvelope=await(await fetch(base+'/api/state?include=')).json();
+ const state=stateEnvelope.state;
+ report.state_identity={git_hash:state.git_hash,build_status:state.build_status,publish:state.sorry_db?.publish};
+ check('state reports exact candidate revision',typeof state.git_hash==='string'&&state.git_hash.length>=7&&expected.startsWith(state.git_hash),state.git_hash);
+ for(const [name,file] of targets){
+  const source=fs.readFileSync(path.join(root,file),'utf8');
+  const line=source.split('\n').findIndex(x=>new RegExp('^\\s*(private\\s+)?theorem\\s+'+name+'\\b').test(x))+1;
+  check(name+' is a theorem in source',line>0);
+  const served=await(await fetch(base+'/api/file?path='+encodeURIComponent(file))).text();
+  check(name+' served source matches exact candidate',digest(served)===digest(source));
+  report.targets.push({name,file,line,source_sha256:digest(source)});
+ }
+ const env={...process.env};delete env.VK_LOADER_DRIVERS_SELECT;delete env.VK_LOADER_DRIVERS_DISABLE;
+ const opts={headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],env,protocolTimeout:120000};
+ if(!fs.existsSync(puppeteer.executablePath()))opts.executablePath=puppeteer.executablePath('chrome');
+ const browser=await puppeteer.launch(opts);
+ try{
+  const page=await browser.newPage();await page.setViewport({width:1600,height:1050});
+  page.on('pageerror',e=>report.page_errors.push(String(e)));
+  page.on('console',m=>{if(m.type()==='error')report.console_errors.push(m.text());});
+  await page.goto(base+'/',{waitUntil:'networkidle2',timeout:120000});
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.pp-stat')).some(e=>e.querySelector('.pp-stat-label')?.textContent==='axioms'&&e.querySelector('.pp-stat-value')?.textContent.startsWith('126')),{timeout:60000});
+  report.axiom_pill=await page.evaluate(()=>Array.from(document.querySelectorAll('.pp-stat')).find(e=>e.querySelector('.pp-stat-label')?.textContent==='axioms').innerText);
+  check('visible axiom pill displays126',report.axiom_pill.includes('126'));
+  await page.screenshot({path:path.join(out,'five-real-dashboard.png'),fullPage:false});
+  await page.evaluate(()=>showStatTip('axioms'));
+  await page.waitForSelector('#axiom-ledger-modal-body');
+  report.axiom_ledger_text=await page.$eval('#axiom-ledger-modal-body',e=>e.innerText);
+  check('ledger modal rendered actual axioms',report.axiom_ledger_text.includes('126'));
+  await page.screenshot({path:path.join(out,'five-real-axiom-ledger.png'),fullPage:false});
+  await page.goto(base+'/atlas',{waitUntil:'networkidle2',timeout:120000});
+  await page.waitForFunction(()=>window.__atlas?.atlas,{timeout:60000});
+  await page.evaluate(()=>window.__atlas.ready);
+  report.atlas=await page.evaluate(()=>({hash:window.__atlas.atlas.manifest.hash,gl:window.__atlas.debug.gl,errors:window.__atlas.debug.errors,N:window.__atlas.atlas.N,hasInspector:typeof window.__atlas.debug.focusNode==='function'}));
+  check('actual Atlas graph loaded with inspector',report.atlas.N>1000&&report.atlas.hasInspector,JSON.stringify(report.atlas));
+  await page.screenshot({path:path.join(out,'five-real-atlas.png'),fullPage:false});
+  for(const target of report.targets){
+   const row=await page.evaluate(name=>{
+    const a=window.__atlas.atlas;const hits=Array.from(a.byName.entries()).filter(([n])=>n===name||n.endsWith('.'+name));
+    if(hits.length!==1)return{hits:hits.length};const [fullName,index]=hits[0];
+    window.__atlas.debug.focusNode(index,{fly:false});
+    return{hits:1,fullName,index,kind:a.S.KIND[index],status:a.S.STAT[index],trust:a.S.TRST[index],line:a.S.LINE[index]};
+   },target.name);
+   check(target.name+' Atlas kind is theorem',row.hits===1&&row.kind===0,JSON.stringify(row));
+   check(target.name+' Atlas source line matches',row.line===target.line,JSON.stringify(row));
+   const modeled=target.name.startsWith('freeScalarField_');
+   check(target.name+' Atlas retains correct dependency classification',modeled?row.trust>0:row.trust===0,JSON.stringify({modeled,...row}));
+   await page.waitForFunction(name=>document.querySelector('#atlas-inspect')?.textContent.includes(name),{timeout:30000},target.name);
+   target.atlas={...row,inspector_text:await page.$eval('#atlas-inspect',e=>e.innerText)};
+   await page.screenshot({path:path.join(out,'five-atlas-'+target.name+'.png'),fullPage:false});
+   await page.evaluate((file,line)=>window.PPLeanRefs.open(file,line),target.file,target.line);
+   await page.waitForFunction(name=>document.querySelector('.lrv-hit')?.textContent.includes('theorem '+name),{timeout:30000},target.name);
+   target.source_viewer_line=await page.$eval('.lrv-hit',e=>e.innerText);
+   check(target.name+' source viewer displays theorem',target.source_viewer_line.includes('theorem '+target.name));
+   await page.screenshot({path:path.join(out,'five-source-'+target.name+'.png'),fullPage:false});
+   await page.click('.lrv-close');
+  }
+  check('no uncaught browser exceptions',report.page_errors.length===0,JSON.stringify(report.page_errors));
+ }finally{await browser.close();}
+ report.pass=true;
+})().catch(e=>{report.pass=false;report.error=String(e.stack||e);console.error(report.error);process.exitCode=1;}).finally(()=>fs.writeFileSync(path.join(out,'five-browser-check.json'),JSON.stringify(report,null,2)+'\n'));

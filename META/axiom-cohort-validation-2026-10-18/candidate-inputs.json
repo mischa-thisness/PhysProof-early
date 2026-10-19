@@ -1,0 +1,37 @@
+{
+  "worker": "Codex axiom cohort validation worker",
+  "created_at": "2026-10-18T23:51:28.921062+00:00",
+  "base_commit": "ce04cec0d2c67fd1e47cfc973afac5e5072008ef",
+  "role": "isolated validation candidate, never canonical integrator",
+  "owned_scope": [
+    "META/axiom-cohort-validation-2026-10-18"
+  ],
+  "predecessors": [
+    {
+      "task": "axiom-minlos-assembly-2026-10-18",
+      "commit": "7bed19f3a6c8677ba9519bb4b8a09e48a4cb12b3",
+      "reason": "Reviewed assembled Minlos proof and prior validation evidence",
+      "merge_commit": "2963dd4df20d0392316ff6430924e67958c088bf"
+    },
+    {
+      "task": "axiom-scalarfield-2026-10-18",
+      "commit": "80a98a2b673b6d7a2f604c71af74a999d9a01e3b",
+      "reason": "Reviewed exact-statement ScalarField assumption eliminations and full-build receipt",
+      "merge_commit": "74d95da59537cc547a7e5c8f977ca764297f552d"
+    },
+    {
+      "task": "axiom-special-unitary-assembly-2026-10-18",
+      "commit": "4d0adc23f5163a2e7ac5a59835e8577c6550fe02",
+      "reason": "Reviewed exact-statement SU(n) axiom retirement with native induction, sphere sections, block stabilizer, and two-chart topology",
+      "merge_commit": "ef6222134e43fb2b194b4e12a2ae1a80bd4945ba"
+    },
+    {
+      "task": "reviewed concurrent main",
+      "commit": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+      "reason": "Reviewed concurrent main update includes Claude paper route; no Lean or build-config changes",
+      "merge_commit": "ee5b386b365b58be97f56b097580e02d2aa952d8"
+    }
+  ],
+  "new_authored_changes": "Evidence only under owned META; all dependency proof source imported by normal signed merges",
+  "candidate_source_commit": "ee5b386b365b58be97f56b097580e02d2aa952d8"
+}

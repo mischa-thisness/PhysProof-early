@@ -1,0 +1,19 @@
+Merge made by the 'ort' strategy.
+ .paper-manifests.json                              | 36 +++++++---
+ .../README.md                                      | 53 +++++++++++++++
+ Papers/README.md                                   |  3 +
+ Papers/theophyseval-claude/README.md               | 15 +++--
+ dashboard/src/assets/paper-manifests.js            | 30 ++++++---
+ dashboard/src/assets/theophyseval-claude-paper.js  |  5 ++
+ dashboard/src/data/glossary-coverage.json          | 37 +++++++++++
+ dashboard/src/html/client-app.js                   |  1 +
+ dashboard/src/index.js                             | 13 ++++
+ dashboard/src/lib/reading-guide.js                 |  1 +
+ dashboard/src/lib/site-registry.js                 |  4 ++
+ scripts/bundle-theophyseval-claude-paper.js        | 77 ++++++++++++++++++++++
+ scripts/paper-manifests.py                         |  8 +++
+ tests/dashboard-mobile-audit.js                    |  2 +
+ 14 files changed, 260 insertions(+), 25 deletions(-)
+ create mode 100644 META/theophyseval-claude-paper-route-2026-10-18/README.md
+ create mode 100644 dashboard/src/assets/theophyseval-claude-paper.js
+ create mode 100755 scripts/bundle-theophyseval-claude-paper.js

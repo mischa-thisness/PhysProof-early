@@ -1,0 +1,24 @@
+{
+  "base": "fce306c36a8d270bce3a42556088bc33bd95f6c7",
+  "source_edit_scope": "Comments only; code and registry strings unchanged",
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex axiom catalogue followup worker' PHYSPROOF_INVESTIGATION_ID=axiom-catalogue-followup-2026-10-18 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Axioms.MathLibDebt PhysProof.Util.AxiomCarriers",
+  "exit_code": 0,
+  "jobs": 2549,
+  "log": "META/axiom-catalogue-followup-2026-10-18/source-build01.log",
+  "log_sha256": "6cca83abcbb793b67d41a651ec097b9d4a6c68a3f050d59a5db981101527822d",
+  "preservation": {
+    "PhysProof/Axioms/MathLibDebt.lean": {
+      "code_and_registry_strings_unchanged": true,
+      "source_sha256": "d705713124db3b0a81b6aa0825642fd67207c849b8d7f09dafe63e1510bfd34e"
+    },
+    "PhysProof/Util/AxiomCarriers.lean": {
+      "code_and_registry_strings_unchanged": true,
+      "source_sha256": "8644766c1520585382260919f2e998f4e454204f64f2e1c15ca6884578ca50a7"
+    },
+    "META/sturm-interlace-s906/probe_retired_negcontrol4.lean": {
+      "byte_identical": true,
+      "sha256": "1fbe3022607bae4cef15f463f7d654baa4fd0c73ef8dd6e3c849915213cfb349"
+    }
+  },
+  "fixtures_status": "META fixture files not yet checked or included in this source precursor; final evidence follows"
+}

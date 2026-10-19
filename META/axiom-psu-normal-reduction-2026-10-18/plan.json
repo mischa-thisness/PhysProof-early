@@ -1,0 +1,24 @@
+{
+  "investigation": "axiom-psu-normal-reduction-2026-10-18",
+  "author": "Codex PSU normal reduction worker",
+  "session_id": null,
+  "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "target": "psu_simple_axiom",
+  "statement": "private axiom psu_simple_axiom (n : \u2115) (_hn : 2 \u2264 n) :\n    \u2200 (M : Subgroup (SpecialUnitaryGroup n \u29f8 Subgroup.center\n        (SpecialUnitaryGroup n))),\n      M.Normal \u2192 M = \u22a5 \u2228 M = \u22a4",
+  "statement_sha256": "1915392b321cb58d53259cd0b5ea77c29f5463324115a5040d3ad99e3d356865",
+  "route": [
+    "SU2 square roots from Gemini axis-angle addition",
+    "central exponent-two lifting gives SU2 noncentral normal subgroup dichotomy",
+    "spectral diagonalization and unitary determinant normalization",
+    "coordinate two-plane commutator finds noncentral SU2 subgroup",
+    "unitary permutation conjugacy propagates all coordinate SU2 blocks",
+    "finite phase factorization generates all determinant-one diagonals",
+    "quotient by center proves original all-n abstract normal subgroup statement"
+  ],
+  "boundaries": "No lifecycle or integration role. No opaque or owner-kept degenerate target. No statement weakening. Actual n >= 2 preserved. All dependencies must be proved before old axiom becomes a theorem.",
+  "dependencies": {
+    "two_plane": "analysis worker, SpecialUnitaryTwoPlane.lean",
+    "diagonal": "root worker, SpecialUnitaryDiagonalReduction.lean"
+  },
+  "recorded_at": "2026-10-18T23:59:53.729490+00:00"
+}

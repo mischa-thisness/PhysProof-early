@@ -1,0 +1,573 @@
+ℹ [3466/3468] Replayed PhysProof.Analysis.Measure.Kolmogorov
+info: PhysProof/Analysis/Measure/Kolmogorov.lean:347:0: @binary_projective_exists_unique : ∀ {I : Type u_1} (P : (S : Finset I) → Measure (↥S → Bool))
+  [∀ (S : Finset I), IsProbabilityMeasure (P S)], IsProjectiveMeasureFamily P → ∃! μ, IsProjectiveLimit (↑μ) P
+info: PhysProof/Analysis/Measure/Kolmogorov.lean:348:0: @CantorProjective.projective_exists_of_cantor_equiv : ∀ {I : Type u_1} {E : Type u_2} [inst : MeasurableSpace E]
+  (e : E ≃ᵐ (ℕ → Bool)) (P : (S : Finset I) → Measure (↥S → E)) [∀ (S : Finset I), IsProbabilityMeasure (P S)],
+  IsProjectiveMeasureFamily P → ∃ μ, IsProjectiveLimit (↑μ) P
+info: PhysProof/Analysis/Measure/Kolmogorov.lean:349:0: @CantorProjective.real_projective_exists : ∀ {I : Type u_1} (P : (S : Finset I) → Measure (↥S → ℝ))
+  [∀ (S : Finset I), IsProbabilityMeasure (P S)], IsProjectiveMeasureFamily P → ∃ μ, IsProjectiveLimit (↑μ) P
+info: PhysProof/Analysis/Measure/Kolmogorov.lean:350:0: @real_projective_exists_unique : ∀ {I : Type u_1} (P : (S : Finset I) → Measure (↥S → ℝ))
+  [∀ (S : Finset I), IsProbabilityMeasure (P S)], IsProjectiveMeasureFamily P → ∃! μ, IsProjectiveLimit (↑μ) P
+✔ [3467/3468] Built PhysProof.Analysis.Measure.CylindricalBasic (4.8s)
+⚠ [3468/3468] Built PhysProof.Analysis.Measure.CylindricalExtension (12s)
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:761:15: This simp argument is unused:
+  norm_cexp_eval
+
+Hint: Omit it from the simp argument list.
+  simp [u,̵ ̵n̵o̵r̵m̵_̵c̵e̵x̵p̵_̵e̵v̵a̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:754:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:772:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:781:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:919:0: automatically included section variable(s) unused in theorem `PhysProof.CylindricalMeasure.integrable_norm_cexp_eval_sub_one`:
+  [AddCommGroup E]
+  [Module ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup E] [Module ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:936:0: automatically included section variable(s) unused in theorem `PhysProof.CylindricalMeasure.measurable_min_two_abs_eval`:
+  [AddCommGroup E]
+  [Module ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup E] [Module ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:1138:0: automatically included section variable(s) unused in theorem `PhysProof.CylindricalMeasure.integrable_re_cexp_eval`:
+  [AddCommGroup E]
+  [Module ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup E] [Module ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:1243:0: automatically included section variable(s) unused in theorem `PhysProof.CylindricalMeasure.measurable_min_two_half_sq_eval`:
+  [AddCommGroup E]
+  [Module ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup E] [Module ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:1363:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:1507:2: 'change t ^ 2 * (ω f) ^ 2 = (ω (t • f)) ^ 2' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:1518:2: 'change (ω (t • f)) ^ 2 = t ^ 2 * (ω f) ^ 2' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:1665:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:1737:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:1852:0: automatically included section variable(s) unused in theorem `PhysProof.CylindricalMeasure.measurable_one_sub_cos_smul_eval`:
+  [AddCommGroup E]
+  [Module ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup E] [Module ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:1951:0: automatically included section variable(s) unused in theorem `PhysProof.CylindricalMeasure.measurable_min_two_half_sq_smul_eval`:
+  [AddCommGroup E]
+  [Module ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup E] [Module ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:2270:0: automatically included section variable(s) unused in theorem `PhysProof.CylindricalMeasure.measurable_levyKernel_smul_eval`:
+  [AddCommGroup E]
+  [Module ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup E] [Module ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:2285:0: automatically included section variable(s) unused in theorem `PhysProof.CylindricalMeasure.integral_levyKernel_nonneg`:
+  [AddCommGroup E]
+  [Module ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup E] [Module ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:2299:0: automatically included section variable(s) unused in theorem `PhysProof.CylindricalMeasure.measurableSet_abs_eval_ge`:
+  [AddCommGroup E]
+  [Module ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup E] [Module ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:2316:0: automatically included section variable(s) unused in theorem `PhysProof.CylindricalMeasure.abs_eval_ge_subset_levyKernel_ge_half`:
+  [AddCommGroup E]
+  [Module ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup E] [Module ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:2703:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:2986:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:3162:0: automatically included section variable(s) unused in theorem `PhysProof.CylindricalMeasure.levyKernel_smul_eval_zero`:
+  [AddCommGroup E]
+  [Module ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup E] [Module ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3177:0: @marginal_comp : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (μ : CylindricalMeasure E) {n m : ℕ}
+  (f : Fin n → E) (σ : Fin m → Fin n), μ.marginal m (f ∘ σ) = Measure.map (fun v ↦ v ∘ σ) (μ.marginal n f)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3178:0: @finsetMarginal_isProjective : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E), IsProjectiveMeasureFamily μ.finsetMarginal
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3179:0: @exists_unique_productExtension : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E), ∃! ν, IsProjectiveLimit (↑ν) μ.finsetMarginal
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3180:0: @isProjectiveLimit_iff_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)), IsProjectiveLimit ν μ.finsetMarginal ↔ ExtendsAlg ν μ
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3181:0: @extendsAlg_unique : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (μ : CylindricalMeasure E)
+  {ν₁ ν₂ : Measure (E → ℝ)}, ExtendsAlg ν₁ μ → ExtendsAlg ν₂ μ → ν₁ = ν₂
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3182:0: @exists_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (μ : CylindricalMeasure E),
+  ∃ ν, IsProbabilityMeasure ν ∧ ExtendsAlg ν μ
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3183:0: @exists_unique_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (μ : CylindricalMeasure E),
+  ∃! ν, ExtendsAlg ν μ
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3184:0: @charFn_eq_integral_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ → ∀ (f : E), μ.charFn f = ∫ (ω : E → ℝ), Complex.exp (Complex.I * ↑(ω f)) ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3185:0: @charFn_eq_of_ae_eval_eq : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (μ : CylindricalMeasure E)
+  (ν : Measure (E → ℝ)), ExtendsAlg ν μ → ∀ {f g : E}, (∀ᵐ (ω : E → ℝ) ∂ν, ω f = ω g) → μ.charFn f = μ.charFn g
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3186:0: @charFn_neg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (μ : CylindricalMeasure E) (f : E),
+  μ.charFn (-f) = (starRingEnd ℂ) (μ.charFn f)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3187:0: @charFn_sub_symm : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (μ : CylindricalMeasure E) (f g : E),
+  μ.charFn (f - g) = (starRingEnd ℂ) (μ.charFn (g - f))
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3188:0: @norm_charFn_le_one : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (μ : CylindricalMeasure E) (f : E),
+  ‖μ.charFn f‖ ≤ 1
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3189:0: @sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ →
+    ∀ {n : ℕ} (f : Fin n → E) (z : Fin n → ℂ),
+      ∑ i, ∑ j, z i * (starRingEnd ℂ) (z j) * μ.charFn (f i - f j) =
+        ∫ (ω : E → ℝ), ↑(‖∑ i, z i * Complex.exp (Complex.I * ↑(ω (f i)))‖ ^ 2) ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3190:0: @re_sum_charFn_sub_nonneg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (μ : CylindricalMeasure E)
+  {n : ℕ} (f : Fin n → E) (z : Fin n → ℂ), 0 ≤ (∑ i, ∑ j, z i * (starRingEnd ℂ) (z j) * μ.charFn (f i - f j)).re
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3191:0: @im_sum_charFn_sub_eq_zero : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (μ : CylindricalMeasure E)
+  {n : ℕ} (f : Fin n → E) (z : Fin n → ℂ), (∑ i, ∑ j, z i * (starRingEnd ℂ) (z j) * μ.charFn (f i - f j)).im = 0
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3192:0: norm_cexp_I_mul_ofReal_sub_one_eq : ∀ (t : ℝ), ‖Complex.exp (Complex.I * ↑t) - 1‖ = 2 * |Real.sin (t / 2)|
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3193:0: norm_cexp_I_mul_ofReal_sub_one_le_min : ∀ (t : ℝ), ‖Complex.exp (Complex.I * ↑t) - 1‖ ≤ min 2 |t|
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3194:0: norm_cexp_I_mul_ofReal_sub_one_pi : ‖Complex.exp (Complex.I * ↑Real.pi) - 1‖ = 2
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3195:0: norm_cexp_I_mul_ofReal_sub_one_two_pi : ‖Complex.exp (Complex.I * ↑(2 * Real.pi)) - 1‖ = 0
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3196:0: norm_cexp_I_mul_ofReal_sub_one_lt_abs_at_pi : ‖Complex.exp (Complex.I * ↑Real.pi) - 1‖ < |Real.pi|
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3197:0: @norm_charFn_sub_charFn_le_integral_min_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ → ∀ (f g : E), ‖μ.charFn f - μ.charFn g‖ ≤ ∫ (ω : E → ℝ), min 2 |ω (f - g)| ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3198:0: @norm_charFn_sub_one_le_integral_min_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ → ∀ (f : E), ‖μ.charFn f - 1‖ ≤ ∫ (ω : E → ℝ), min 2 |ω f| ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3199:0: @norm_charFn_sub_charFn_le_integral_abs_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ →
+    ∀ (f g : E), Integrable (fun ω ↦ ω (f - g)) ν → ‖μ.charFn f - μ.charFn g‖ ≤ ∫ (ω : E → ℝ), |ω (f - g)| ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3200:0: @norm_charFn_sub_charFn_le_two : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (f g : E), ‖μ.charFn f - μ.charFn g‖ ≤ 2
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3201:0: @diracZero_charFn : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (f : E), diracZero.charFn f = 1
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3202:0: one_sub_re_cexp_I_mul_ofReal_eq_half_norm_sub_one_sq : ∀ (t : ℝ),
+  1 - (Complex.exp (Complex.I * ↑t)).re = ‖Complex.exp (Complex.I * ↑t) - 1‖ ^ 2 / 2
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3203:0: one_sub_re_cexp_I_mul_ofReal_le_min : ∀ (t : ℝ), 1 - (Complex.exp (Complex.I * ↑t)).re ≤ min 2 (t ^ 2 / 2)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3204:0: one_sub_re_cexp_I_mul_ofReal_lt_half_sq_at_two_pi : 1 - (Complex.exp (Complex.I * ↑(2 * Real.pi))).re <
+  (2 * Real.pi) ^ 2 / 2
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3205:0: @re_charFn_eq_integral_cos_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ → ∀ (f : E), (μ.charFn f).re = ∫ (ω : E → ℝ), Real.cos (ω f) ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3206:0: @im_charFn_eq_integral_sin_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ → ∀ (f : E), (μ.charFn f).im = ∫ (ω : E → ℝ), Real.sin (ω f) ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3207:0: @one_sub_re_charFn_eq_integral_one_sub_cos_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ → ∀ (f : E), 1 - (μ.charFn f).re = ∫ (ω : E → ℝ), 1 - Real.cos (ω f) ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3208:0: @one_sub_re_charFn_le_integral_min_sq_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ → ∀ (f : E), 1 - (μ.charFn f).re ≤ ∫ (ω : E → ℝ), min 2 (ω f ^ 2 / 2) ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3209:0: @one_sub_re_charFn_le_integral_half_sq_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ → ∀ (f : E), Integrable (fun ω ↦ ω f ^ 2) ν → 1 - (μ.charFn f).re ≤ (∫ (ω : E → ℝ), ω f ^ 2 ∂ν) / 2
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3210:0: @norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (f g : E), ‖μ.charFn f - μ.charFn g‖ ^ 2 ≤ 2 * (1 - (μ.charFn (f - g)).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3211:0: @norm_charFn_sub_charFn_sq_le_integral_sq_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ →
+    ∀ (f g : E), Integrable (fun ω ↦ ω (f - g) ^ 2) ν → ‖μ.charFn f - μ.charFn g‖ ^ 2 ≤ ∫ (ω : E → ℝ), ω (f - g) ^ 2 ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3212:0: @re_charFn_smul_eq_integral_cos_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ → ∀ (t : ℝ) (f : E), (μ.charFn (t • f)).re = ∫ (ω : E → ℝ), Real.cos (t * ω f) ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3213:0: @im_charFn_smul_eq_integral_sin_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ → ∀ (t : ℝ) (f : E), (μ.charFn (t • f)).im = ∫ (ω : E → ℝ), Real.sin (t * ω f) ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3214:0: @one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ → ∀ (t : ℝ) (f : E), 1 - (μ.charFn (t • f)).re = ∫ (ω : E → ℝ), 1 - Real.cos (t * ω f) ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3215:0: @one_sub_re_charFn_smul_le_half_sq_mul_integral_sq_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ →
+    ∀ (t : ℝ) (f : E),
+      Integrable (fun ω ↦ ω f ^ 2) ν → 1 - (μ.charFn (t • f)).re ≤ t ^ 2 / 2 * ∫ (ω : E → ℝ), ω f ^ 2 ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3216:0: @norm_charFn_smul_sub_one_sq_le_sq_mul_integral_sq_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ →
+    ∀ (t : ℝ) (f : E), Integrable (fun ω ↦ ω f ^ 2) ν → ‖μ.charFn (t • f) - 1‖ ^ 2 ≤ t ^ 2 * ∫ (ω : E → ℝ), ω f ^ 2 ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3217:0: @norm_charFn_smul_sub_charFn_smul_sq_le_sq_sub_mul_integral_sq_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ →
+    ∀ (s t : ℝ) (f : E),
+      Integrable (fun ω ↦ ω f ^ 2) ν →
+        ‖μ.charFn (s • f) - μ.charFn (t • f)‖ ^ 2 ≤ (s - t) ^ 2 * ∫ (ω : E → ℝ), ω f ^ 2 ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3218:0: one_sub_cos_add_add_one_sub_cos_sub_eq : ∀ (a b : ℝ),
+  1 - Real.cos (a + b) + (1 - Real.cos (a - b)) =
+    2 * (1 - Real.cos a) + 2 * (1 - Real.cos b) - 2 * (1 - Real.cos a) * (1 - Real.cos b)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3219:0: @one_sub_re_charFn_add_add_one_sub_re_charFn_sub_le : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (f g : E),
+  1 - (μ.charFn (f + g)).re + (1 - (μ.charFn (f - g)).re) ≤ 2 * (1 - (μ.charFn f).re) + 2 * (1 - (μ.charFn g).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3220:0: @one_sub_re_charFn_add_le : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (μ : CylindricalMeasure E)
+  (f g : E), 1 - (μ.charFn (f + g)).re ≤ 2 * (1 - (μ.charFn f).re) + 2 * (1 - (μ.charFn g).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3221:0: @one_sub_re_charFn_sub_le : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (μ : CylindricalMeasure E)
+  (f g : E), 1 - (μ.charFn (f - g)).re ≤ 2 * (1 - (μ.charFn f).re) + 2 * (1 - (μ.charFn g).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3222:0: @one_sub_re_charFn_two_smul_le : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (f : E), 1 - (μ.charFn (2 • f)).re ≤ 4 * (1 - (μ.charFn f).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3223:0: @norm_charFn_sub_charFn_sq_le_four_mul_one_sub_re_add : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (f g : E),
+  ‖μ.charFn f - μ.charFn g‖ ^ 2 ≤ 4 * (1 - (μ.charFn f).re) + 4 * (1 - (μ.charFn g).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3224:0: @norm_charFn_two_smul_sub_one_sq_le_eight_mul_one_sub_re : ∀ {E : Type u_2} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] (μ : CylindricalMeasure E) (f : E), ‖μ.charFn (2 • f) - 1‖ ^ 2 ≤ 8 * (1 - (μ.charFn f).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3225:0: abs_sin_nat_mul_le : ∀ (n : ℕ) (t : ℝ), |Real.sin (↑n * t)| ≤ ↑n * |Real.sin t|
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3226:0: one_sub_cos_nat_mul_le : ∀ (n : ℕ) (t : ℝ), 1 - Real.cos (↑n * t) ≤ ↑n ^ 2 * (1 - Real.cos t)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3227:0: one_sub_cos_int_mul_le : ∀ (k : ℤ) (t : ℝ), 1 - Real.cos (↑k * t) ≤ ↑k ^ 2 * (1 - Real.cos t)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3228:0: one_sub_cos_two_pow_mul_le : ∀ (n : ℕ) (t : ℝ), 1 - Real.cos (2 ^ n * t) ≤ 4 ^ n * (1 - Real.cos t)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3229:0: one_sub_cos_two_mul_eq : ∀ (t : ℝ), 1 - Real.cos (2 * t) = 4 * (1 - Real.cos t) - 2 * (1 - Real.cos t) ^ 2
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3230:0: @one_sub_re_charFn_two_pow_smul_le : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (n : ℕ) (f : E), 1 - (μ.charFn (2 ^ n • f)).re ≤ 4 ^ n * (1 - (μ.charFn f).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3231:0: @one_sub_re_charFn_nat_smul_le : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (n : ℕ) (f : E), 1 - (μ.charFn (↑n • f)).re ≤ ↑n ^ 2 * (1 - (μ.charFn f).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3232:0: @one_sub_re_charFn_int_smul_le : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (k : ℤ) (f : E), 1 - (μ.charFn (↑k • f)).re ≤ ↑k ^ 2 * (1 - (μ.charFn f).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3233:0: @norm_charFn_two_pow_smul_sub_one_sq_le : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (n : ℕ) (f : E), ‖μ.charFn (2 ^ n • f) - 1‖ ^ 2 ≤ 2 * 4 ^ n * (1 - (μ.charFn f).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3234:0: @norm_charFn_nat_smul_sub_one_sq_le : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (n : ℕ) (f : E), ‖μ.charFn (↑n • f) - 1‖ ^ 2 ≤ 2 * ↑n ^ 2 * (1 - (μ.charFn f).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3235:0: @one_sub_re_charFn_smul_le_integral_min_sq_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ → ∀ (t : ℝ) (f : E), 1 - (μ.charFn (t • f)).re ≤ ∫ (ω : E → ℝ), min 2 ((t * ω f) ^ 2 / 2) ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3236:0: @mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_smul_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ → ∀ (t c : ℝ) (f : E), c * ν.real {ω | c ≤ 1 - Real.cos (t * ω f)} ≤ 1 - (μ.charFn (t • f)).re
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3237:0: @measureReal_one_sub_cos_ge_le_div_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ →
+    ∀ (t : ℝ) {c : ℝ}, 0 < c → ∀ (f : E), ν.real {ω | c ≤ 1 - Real.cos (t * ω f)} ≤ (1 - (μ.charFn (t • f)).re) / c
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3238:0: @mul_measureReal_one_sub_cos_ge_le_half_sq_mul_integral_sq_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ →
+    ∀ (t c : ℝ) (f : E),
+      Integrable (fun ω ↦ ω f ^ 2) ν →
+        c * ν.real {ω | c ≤ 1 - Real.cos (t * ω f)} ≤ t ^ 2 / 2 * ∫ (ω : E → ℝ), ω f ^ 2 ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3239:0: one_sub_cos_two_mul_gt_two_mul_at_pi_div_three : 2 * (1 - Real.cos (Real.pi / 3)) < 1 - Real.cos (2 * (Real.pi / 3))
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3240:0: exists_t_one_sub_cos_two_mul_gt_two_mul : ∃ t, 2 * (1 - Real.cos t) < 1 - Real.cos (2 * t)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3241:0: @exists_tail_point_one_sub_cos_resonant_eq_zero : ∀ {R : ℝ},
+  0 < R → ∃ x, R ≤ |x| ∧ 1 - Real.cos (2 * Real.pi / R * x) = 0
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3242:0: levyKernel : ℝ → ℝ
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3243:0: one_sub_sin_div_zero_ne_levyKernel_zero : 1 - Real.sin 0 / 0 ≠ levyKernel 0
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3244:0: @half_le_levyKernel_of_two_le_abs : ∀ {u : ℝ}, 2 ≤ |u| → 1 / 2 ≤ levyKernel u
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3245:0: @half_le_levyKernel_two_div_mul_of_le_abs : ∀ {R x : ℝ}, 0 < R → R ≤ |x| → 1 / 2 ≤ levyKernel (2 / R * x)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3246:0: @levyKernel_two_pi_mul_int : ∀ {k : ℤ}, k ≠ 0 → levyKernel (2 * Real.pi * ↑k) = 1
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3247:0: one_sub_cos_lt_levyKernel_at_two_pi : 1 - Real.cos (2 * Real.pi) < levyKernel (2 * Real.pi)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3248:0: @measureReal_abs_eval_ge_le_two_mul_integral_levyKernel : ∀ {E : Type u_2} [inst : AddCommGroup E] [Module ℝ E]
+  (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν] {R : ℝ},
+  0 < R → ∀ (f : E), ν.real {ω | R ≤ |ω f|} ≤ 2 * ∫ (ω : E → ℝ), levyKernel (2 / R * ω f) ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3249:0: @measureReal_abs_eval_ge_two_div_le_two_mul_integral_levyKernel : ∀ {E : Type u_2} [inst : AddCommGroup E] [Module ℝ E]
+  (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν] {T : ℝ},
+  0 < T → ∀ (f : E), ν.real {ω | 2 / T ≤ |ω f|} ≤ 2 * ∫ (ω : E → ℝ), levyKernel (T * ω f) ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3250:0: one_sub_cos_add_one_sub_cos_half_two_pi : 1 - Real.cos (2 * Real.pi) + (1 - Real.cos (2 * Real.pi / 2)) = 2
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3251:0: @sum_one_sub_re_charFn_smul_eq_integral_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ →
+    ∀ {m : ℕ} (t : Fin m → ℝ) (f : E),
+      ∑ k, (1 - (μ.charFn (t k • f)).re) = ∫ (ω : E → ℝ), ∑ k, (1 - Real.cos (t k * ω f)) ∂ν
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3252:0: @mul_measureReal_sum_one_sub_cos_ge_le_sum_one_sub_re_charFn_smul_of_extendsAlg : ∀ {E : Type u_2}
+  [inst : AddCommGroup E] [inst_1 : Module ℝ E] (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ →
+    ∀ {m : ℕ} (t : Fin m → ℝ) (c : ℝ) (f : E),
+      c * ν.real {ω | c ≤ ∑ k, (1 - Real.cos (t k * ω f))} ≤ ∑ k, (1 - (μ.charFn (t k • f)).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3253:0: @sum_one_sub_re_charFn_two_pow_smul_le : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (m : ℕ) (f : E),
+  ∑ k ∈ Finset.range m, (1 - (μ.charFn (2 ^ k • f)).re) ≤ (∑ k ∈ Finset.range m, 4 ^ k) * (1 - (μ.charFn f).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3254:0: @sum_one_sub_re_charFn_nat_smul_le : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (m : ℕ) (f : E),
+  ∑ k ∈ Finset.range m, (1 - (μ.charFn (↑k • f)).re) ≤ (∑ k ∈ Finset.range m, ↑k ^ 2) * (1 - (μ.charFn f).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3255:0: gaussianLine_charFn : ∀ (t : ℝ), gaussianLine.charFn t = Complex.exp (-↑t ^ 2 / 2)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3256:0: continuous_gaussianLine_charFn : Continuous gaussianLine.charFn
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3257:0: one_sub_re_gaussianLine_charFn_le_half_sq : ∀ (t : ℝ), 1 - (gaussianLine.charFn t).re ≤ t ^ 2 / 2
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3258:0: norm_gaussianLine_charFn_sub_charFn_sq_le_sq_sub : ∀ (s t : ℝ),
+  ‖gaussianLine.charFn s - gaussianLine.charFn t‖ ^ 2 ≤ (s - t) ^ 2
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3259:0: gaussianLine_charFn_ne_diracZero_charFn : gaussianLine.charFn ≠ diracZero.charFn
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3260:0: one_sub_re_gaussianLine_charFn_smul_le : ∀ (s t : ℝ), 1 - (gaussianLine.charFn (s • t)).re ≤ s ^ 2 / 2 * t ^ 2
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3261:0: one_sub_cos_nonlinearPiAtTwo_smul_two_ne : 1 - Real.cos (nonlinearPiAtTwo (2 • 1)) ≠
+  1 - Real.cos (2 * nonlinearPiAtTwo 1)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3262:0: exists_omega_one_sub_cos_smul_ne : ∃ ω, ω 0 = 0 ∧ ω 1 = 0 ∧ 1 - Real.cos (ω (2 • 1)) ≠ 1 - Real.cos (2 * ω 1)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3263:0: gaussianLine_charFn_two_pow_smul : ∀ (n : ℕ) (t : ℝ),
+  gaussianLine.charFn (2 ^ n • t) = Complex.exp (-(4 ^ n * ↑t ^ 2) / 2)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3264:0: one_sub_re_gaussianLine_charFn_two_pow_smul_le : ∀ (n : ℕ) (t : ℝ),
+  1 - (gaussianLine.charFn (2 ^ n • t)).re ≤ 4 ^ n * (1 - (gaussianLine.charFn t).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3265:0: one_sub_re_gaussianLine_charFn_nat_smul_le : ∀ (n : ℕ) (t : ℝ),
+  1 - (gaussianLine.charFn (↑n • t)).re ≤ ↑n ^ 2 * (1 - (gaussianLine.charFn t).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3266:0: mul_measureReal_one_sub_cos_ge_le_gaussianLine : ∀ (ν : Measure (ℝ → ℝ)),
+  ExtendsAlg ν gaussianLine → ∀ (s c t : ℝ), c * ν.real {ω | c ≤ 1 - Real.cos (s * ω t)} ≤ s ^ 2 / 2 * t ^ 2
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3267:0: one_sub_re_gaussianLine_charFn_two_smul_one_lt_four_mul : 1 - (gaussianLine.charFn (2 • 1)).re <
+  4 * (1 - (gaussianLine.charFn 1).re)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3268:0: @sum_one_sub_re_gaussianLine_charFn_smul_le : ∀ {m : ℕ} (s : Fin m → ℝ) (t : ℝ),
+  ∑ k, (1 - (gaussianLine.charFn (s k • t)).re) ≤ (∑ k, s k ^ 2 / 2) * t ^ 2
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3269:0: mul_measureReal_sum_one_sub_cos_ge_le_gaussianLine : ∀ (ν : Measure (ℝ → ℝ)),
+  ExtendsAlg ν gaussianLine →
+    ∀ {m : ℕ} (s : Fin m → ℝ) (c t : ℝ),
+      c * ν.real {ω | c ≤ ∑ k, (1 - Real.cos (s k * ω t))} ≤ (∑ k, s k ^ 2 / 2) * t ^ 2
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3270:0: @levyKernel_smul_eval_zero : ∀ {E : Type u_2} [inst : AddCommGroup E] [Module ℝ E] (T : ℝ) (f : E),
+  levyKernel (T * 0 f) = 0
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3271:0: integral_levyKernel_dirac_zero_real : ∀ (T : ℝ), ∫ (x : ℝ), levyKernel (T * x) ∂Measure.dirac 0 = 0
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3272:0: @map_linearCombination_sub_eq_dirac_zero : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ →
+    ∀ {n : ℕ} (f : Fin n → E) (c : Fin n → ℝ),
+      Measure.map (fun ω ↦ ω (∑ i, c i • f i) - ∑ i, c i * ω (f i)) ν = Measure.dirac 0
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3273:0: @ae_eval_linearCombination : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (μ : CylindricalMeasure E)
+  (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ → ∀ {n : ℕ} (f : Fin n → E) (c : Fin n → ℝ), ∀ᵐ (ω : E → ℝ) ∂ν, ω (∑ i, c i • f i) = ∑ i, c i * ω (f i)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3274:0: @ae_eval_countable_linearCombination : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] {κ : Type u_3}
+  [Countable κ] (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ →
+    ∀ (n : κ → ℕ) (f : (k : κ) → Fin (n k) → E) (c : (k : κ) → Fin (n k) → ℝ),
+      ∀ᵐ (ω : E → ℝ) ∂ν, ∀ (k : κ), ω (∑ i, c k i • f k i) = ∑ i, c k i * ω (f k i)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3275:0: @ae_eval_countable_rat_smul : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] {ι : Type u_3}
+  [Countable ι] (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ → ∀ (x : ι → E), ∀ᵐ (ω : E → ℝ) ∂ν, ∀ (q : ℚ) (i : ι), ω (↑q • x i) = ↑q * ω (x i)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3276:0: @ae_eval_countable_rat_linearCombination : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] {ι : Type u_3}
+  [Countable ι] (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ →
+    ∀ (x : ι → E),
+      ∀ᵐ (ω : E → ℝ) ∂ν,
+        ∀ (n : ℕ) (idx : Fin n → ι) (q : Fin n → ℚ), ω (∑ k, ↑(q k) • x (idx k)) = ∑ k, ↑(q k) * ω (x (idx k))
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3277:0: @ae_eval_countable_real_smul_of_ae_continuous : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  [inst_2 : TopologicalSpace E] [ContinuousSMul ℝ E] {ι : Type u_3} [Countable ι] (μ : CylindricalMeasure E)
+  (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ →
+    (∀ᵐ (ω : E → ℝ) ∂ν, Continuous ω) → ∀ (x : ι → E), ∀ᵐ (ω : E → ℝ) ∂ν, ∀ (r : ℝ) (i : ι), ω (r • x i) = r * ω (x i)
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3278:0: @ae_eval_countable_real_linearCombination_of_ae_continuous : ∀ {E : Type u_2} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] [inst_2 : TopologicalSpace E] [ContinuousSMul ℝ E] [ContinuousAdd E] {ι : Type u_3}
+  [Countable ι] (μ : CylindricalMeasure E) (ν : Measure (E → ℝ)),
+  ExtendsAlg ν μ →
+    (∀ᵐ (ω : E → ℝ) ∂ν, Continuous ω) →
+      ∀ (x : ι → E),
+        ∀ᵐ (ω : E → ℝ) ∂ν,
+          ∀ (n : ℕ) (idx : Fin n → ι) (c : Fin n → ℝ), ω (∑ k, c k • x (idx k)) = ∑ k, c k * ω (x (idx k))
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3279:0: @extendsAlg_map_coeFn_of_extends : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  [inst_2 : TopologicalSpace E] (μ : CylindricalMeasure E) (ν_dual : Measure (WeakDual ℝ E)),
+  Extends ν_dual μ → ExtendsAlg (Measure.map (fun ω ↦ ⇑ω) ν_dual) μ
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3280:0: @map_coeFn_eq_of_extends_of_extendsAlg : ∀ {E : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  [inst_2 : TopologicalSpace E] (μ : CylindricalMeasure E) (ν_dual : Measure (WeakDual ℝ E)) (ν_alg : Measure (E → ℝ)),
+  Extends ν_dual μ → ExtendsAlg ν_alg μ → Measure.map (fun ω ↦ ⇑ω) ν_dual = ν_alg
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3281:0: exists_ratLinear_not_realLinear_at_sqrt_two : ∃ ω,
+  ω 1 = 1 ∧ (∀ (q : ℚ), ω ↑q = ↑q * ω 1) ∧ (∀ (a b : ℚ), ω (↑a + ↑b) = ω ↑a + ω ↑b) ∧ ω √2 ≠ √2 * ω 1
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3282:0: not_continuous_ratProjectionCharFn : ¬Continuous ratProjectionCharFn
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3910:0: 'PhysProof.CylindricalMeasure.exists_productExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3911:0: 'PhysProof.CylindricalMeasure.exists_unique_productExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3912:0: 'PhysProof.CylindricalMeasure.isProjectiveLimit_iff_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3913:0: 'PhysProof.CylindricalMeasure.extendsAlg_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3914:0: 'PhysProof.CylindricalMeasure.exists_extendsAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3915:0: 'PhysProof.CylindricalMeasure.exists_unique_extendsAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3916:0: 'PhysProof.CylindricalMeasure.charFn_eq_integral_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3917:0: 'PhysProof.CylindricalMeasure.charFn_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3918:0: 'PhysProof.CylindricalMeasure.norm_charFn_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3919:0: 'PhysProof.CylindricalMeasure.sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3920:0: 'PhysProof.CylindricalMeasure.re_sum_charFn_sub_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3921:0: 'PhysProof.CylindricalMeasure.im_sum_charFn_sub_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3922:0: 'PhysProof.CylindricalMeasure.norm_cexp_I_mul_ofReal_sub_one_le_min' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3923:0: 'PhysProof.CylindricalMeasure.norm_charFn_sub_charFn_le_integral_min_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3924:0: 'PhysProof.CylindricalMeasure.norm_charFn_sub_charFn_le_integral_abs_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3925:0: 'PhysProof.CylindricalMeasure.one_sub_re_cexp_I_mul_ofReal_le_min' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3926:0: 'PhysProof.CylindricalMeasure.one_sub_re_cexp_I_mul_ofReal_lt_half_sq_at_two_pi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3927:0: 'PhysProof.CylindricalMeasure.one_sub_re_charFn_le_integral_min_sq_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3928:0: 'PhysProof.CylindricalMeasure.one_sub_re_charFn_le_integral_half_sq_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3929:0: 'PhysProof.CylindricalMeasure.norm_charFn_sub_charFn_sq_le_two_mul_one_sub_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3930:0: 'PhysProof.CylindricalMeasure.norm_charFn_sub_charFn_sq_le_integral_sq_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3931:0: 'PhysProof.CylindricalMeasure.one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3933:0: 'PhysProof.CylindricalMeasure.one_sub_re_charFn_smul_le_half_sq_mul_integral_sq_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3935:0: 'PhysProof.CylindricalMeasure.norm_charFn_smul_sub_one_sq_le_sq_mul_integral_sq_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3938:0: 'PhysProof.CylindricalMeasure.norm_charFn_smul_sub_charFn_smul_sq_le_sq_sub_mul_integral_sq_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3939:0: 'PhysProof.CylindricalMeasure.one_sub_re_charFn_add_add_one_sub_re_charFn_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3940:0: 'PhysProof.CylindricalMeasure.one_sub_re_charFn_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3941:0: 'PhysProof.CylindricalMeasure.one_sub_re_charFn_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3942:0: 'PhysProof.CylindricalMeasure.one_sub_re_charFn_two_smul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3943:0: 'PhysProof.CylindricalMeasure.norm_charFn_sub_charFn_sq_le_four_mul_one_sub_re_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3944:0: 'PhysProof.CylindricalMeasure.norm_charFn_two_smul_sub_one_sq_le_eight_mul_one_sub_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3945:0: 'PhysProof.CylindricalMeasure.exists_omega_one_sub_cos_smul_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3946:0: 'PhysProof.CylindricalMeasure.one_sub_cos_nat_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3947:0: 'PhysProof.CylindricalMeasure.one_sub_cos_two_pow_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3948:0: 'PhysProof.CylindricalMeasure.one_sub_re_charFn_two_pow_smul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3949:0: 'PhysProof.CylindricalMeasure.one_sub_re_charFn_nat_smul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3950:0: 'PhysProof.CylindricalMeasure.one_sub_re_charFn_int_smul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3951:0: 'PhysProof.CylindricalMeasure.norm_charFn_two_pow_smul_sub_one_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3952:0: 'PhysProof.CylindricalMeasure.norm_charFn_nat_smul_sub_one_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3953:0: 'PhysProof.CylindricalMeasure.one_sub_re_charFn_smul_le_integral_min_sq_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3955:0: 'PhysProof.CylindricalMeasure.mul_measureReal_one_sub_cos_ge_le_one_sub_re_charFn_smul_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3956:0: 'PhysProof.CylindricalMeasure.measureReal_one_sub_cos_ge_le_div_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3958:0: 'PhysProof.CylindricalMeasure.mul_measureReal_one_sub_cos_ge_le_half_sq_mul_integral_sq_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3959:0: 'PhysProof.CylindricalMeasure.exists_t_one_sub_cos_two_mul_gt_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3960:0: 'PhysProof.CylindricalMeasure.exists_tail_point_one_sub_cos_resonant_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3961:0: 'PhysProof.CylindricalMeasure.one_sub_sin_div_zero_ne_levyKernel_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3962:0: 'PhysProof.CylindricalMeasure.half_le_levyKernel_of_two_le_abs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3963:0: 'PhysProof.CylindricalMeasure.levyKernel_two_pi_mul_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3964:0: 'PhysProof.CylindricalMeasure.measureReal_abs_eval_ge_le_two_mul_integral_levyKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3966:0: 'PhysProof.CylindricalMeasure.measureReal_abs_eval_ge_two_div_le_two_mul_integral_levyKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3967:0: 'PhysProof.CylindricalMeasure.sum_one_sub_re_charFn_smul_eq_integral_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3969:0: 'PhysProof.CylindricalMeasure.mul_measureReal_sum_one_sub_cos_ge_le_sum_one_sub_re_charFn_smul_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3970:0: 'PhysProof.CylindricalMeasure.sum_one_sub_re_charFn_two_pow_smul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3971:0: 'PhysProof.CylindricalMeasure.sum_one_sub_re_charFn_nat_smul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3972:0: 'PhysProof.CylindricalMeasure.one_sub_re_gaussianLine_charFn_two_smul_one_lt_four_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3973:0: 'PhysProof.CylindricalMeasure.gaussianLine_charFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3974:0: 'PhysProof.CylindricalMeasure.continuous_gaussianLine_charFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3975:0: 'PhysProof.CylindricalMeasure.one_sub_re_gaussianLine_charFn_le_half_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3976:0: 'PhysProof.CylindricalMeasure.norm_gaussianLine_charFn_sub_charFn_sq_le_sq_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3977:0: 'PhysProof.CylindricalMeasure.gaussianLine_charFn_ne_diracZero_charFn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3978:0: 'PhysProof.CylindricalMeasure.map_linearCombination_sub_eq_dirac_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3979:0: 'PhysProof.CylindricalMeasure.ae_eval_linearCombination' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3980:0: 'PhysProof.CylindricalMeasure.ae_eval_countable_rat_linearCombination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3981:0: 'PhysProof.CylindricalMeasure.ae_eval_countable_real_linearCombination_of_ae_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3982:0: 'PhysProof.CylindricalMeasure.extendsAlg_map_coeFn_of_extends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3983:0: 'PhysProof.CylindricalMeasure.map_coeFn_eq_of_extends_of_extendsAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3984:0: 'PhysProof.CylindricalMeasure.gaussianLine_ne_diracZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3985:0: 'PhysProof.CylindricalMeasure.gaussianLine_extension_law_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3986:0: 'PhysProof.CylindricalMeasure.gaussianLine_ae_eval_eq_mul_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3987:0: 'PhysProof.CylindricalMeasure.exists_ratLinear_not_realLinear_at_sqrt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/Measure/CylindricalExtension.lean:3988:0: 'PhysProof.CylindricalMeasure.not_continuous_ratProjectionCharFn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:49:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:51:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/CylindricalExtension.lean:52:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+Build completed successfully (3468 jobs).

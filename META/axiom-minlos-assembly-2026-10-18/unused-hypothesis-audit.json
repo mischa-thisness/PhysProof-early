@@ -1,0 +1,96 @@
+{
+  "generated": "2026-10-18T23:06:45.583755+00:00",
+  "findings": [
+    {
+      "name": "bound_on_good_set",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 335,
+      "unused": [
+        "hR"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [h_linear]      have h_parseval := Seminorm.sq_sum_orthonormal p hp e he \u03b2      have h_cs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ \u03b2 (fun j => \u03c9 (e"
+    },
+    {
+      "name": "concentrationBadSetN_measure_bound",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 719,
+      "unused": [
+        "hR"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by      choose \u03b1 h\u03b1_ker h\u03b1_parseval using h_decomp      have h_ae_decomp : \u2200\u1d50 \u03c9 \u2202\u03bd, \u2200 c : \u2115 \u2192\u2080 \u211a,       \u03c9 (c.sum (fun i a => (a : \u211d) \u2022 d i)) = \u2211 j, (\u03b1 c) j * \u03c9 "
+    },
+    {
+      "name": "gaussDensity_integrable'",
+      "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
+      "line": 68,
+      "unused": [
+        "h\u03c3"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set b : \u211d := 1 / (2 * \u03c3 ^ 2)   have hb : 0 < b := by positivity   have hcint : Integrable (fun x : V => cexp (-(b : \u2102) * \u2191(\u2016x\u2016 ^ 2))) := by     have := Gau"
+    },
+    {
+      "name": "gaussDensity_mul_quadForm_integrable'",
+      "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
+      "line": 534,
+      "unused": [
+        "h\u03c3"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set b := 1 / (2 * \u03c3 ^ 2) with hb_def   have hb : 0 < b := by positivity   set C := \u2016S\u2016 * (2 / b)   have hC : 0 \u2264 C := by positivity   have hbound_int : Int"
+    },
+    {
+      "name": "half_le_levyKernel_two_div_mul_of_le_abs",
+      "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+      "line": 2226,
+      "unused": [
+        "hx"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply half_le_levyKernel_mul_of_two_le (div_pos (by norm_num) hR)   have h1 : (2 : \u211d) = (2 / R) * R := by     rw [div_mul_cancel\u2080 _ (ne_of_gt hR)]   have h"
+    },
+    {
+      "name": "nuclear_cylindrical_concentration",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 1688,
+      "unused": [
+        "h\u03b5"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by      have h_norm_le : \u2200 x : E, \u2016\u03a6 x\u2016 \u2264 1 := cf_norm_le_one \u03a6 \u03bd h_cf_joint   obtain \u27e8m\u2080, K, hK, h_quad\u27e9 := combined_quadratic_bound \u03a6 \u03bd h_cf_cont h_normalized"
+    },
+    {
+      "name": "quadratic_bound_outside",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 122,
+      "unused": [
+        "h\u03b4"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h_re : 1 - (\u03a6 x).re \u2264 2 := one_sub_re_le_two_of_norm_le _ (h_norm_le x)   calc 1 - (\u03a6 x).re \u2264 2 := h_re     _ = (2 / \u03b4 ^ 2) * \u03b4 ^ 2 := by field_simp  "
+    }
+  ],
+  "stats": {
+    "total_findings": 7,
+    "findings_with_3plus": 0,
+    "high_confidence": 0,
+    "low_confidence": 7,
+    "high_confidence_3plus": 0
+  }
+}

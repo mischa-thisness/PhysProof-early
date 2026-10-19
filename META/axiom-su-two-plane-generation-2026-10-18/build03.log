@@ -1,0 +1,270 @@
+⚠ [8265/8268] Replayed PhysProof.Algebra.LieGroup.MatrixLieGroup
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:198:2: 'simp [conjTranspose_apply, neg_apply] at this' is a flexible tactic modifying 'this'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:198:49: 'exact this' uses 'this'!
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:240:17: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp [P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵Complex.smul_re, Complex.smul_im, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:240:32: This simp argument is unused:
+  Complex.smul_re
+
+Hint: Omit it from the simp argument list.
+  simp [Pi.smul_apply, Complex.smul_r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵s̵m̵u̵l̵_̵im, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:240:49: This simp argument is unused:
+  Complex.smul_im
+
+Hint: Omit it from the simp argument list.
+  simp [Pi.smul_apply, Complex.smul_re, C̵o̵m̵p̵l̵e̵x̵.̵s̵m̵u̵l̵_̵i̵m̵,̵ ̵smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:240:66: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  simp [Pi.smul_apply, Complex.smul_re, Complex.smul_im,̵ ̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:284:21: This simp argument is unused:
+  dif_pos hij
+
+Hint: Omit it from the simp argument list.
+  simp only [dif_p̵o̵s̵ ̵h̵i̵j̵,̵ ̵d̵i̵f̵_̵neg (not_lt.mpr hij.le), dif_pos hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:287:36: This simp argument is unused:
+  dif_pos hji
+
+Hint: Omit it from the simp argument list.
+  simp only [dif_neg hij, dif_pos hji, dif_p̵o̵s̵ ̵h̵j̵i̵,̵ ̵d̵i̵f̵_̵neg (not_lt.mpr hji.le)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:287:62: This simp argument is unused:
+  dif_neg (not_lt.mpr hji.le)
+
+Hint: Omit it from the simp argument list.
+  simp only [dif_neg hij, dif_pos hji, dif_pos hji,̵ ̵d̵i̵f̵_̵n̵e̵g̵ ̵(̵n̵o̵t̵_̵l̵t̵.̵m̵p̵r̵ ̵h̵j̵i̵.̵l̵e̵)̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:622:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 800000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:636:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:642:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:646:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:673:32: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:674:32: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:828:66: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  simp [Pi.single_apply, Pi.smul_apply, smul_eq_mul, mul_one,̵ ̵m̵u̵l̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:692:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:857:12: This simp argument is unused:
+  Complex.conj_ofNat
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵C̵o̵m̵p̵l̵e̵x̵.̵c̵o̵n̵j̵_̵o̵f̵N̵a̵t̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:867:12: This simp argument is unused:
+  starRingEnd_apply
+
+Hint: Omit it from the simp argument list.
+  simp [s̵t̵a̵r̵R̵i̵n̵g̵E̵n̵d̵_̵a̵p̵p̵l̵y̵,̵ ̵Complex.conj_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:867:31: This simp argument is unused:
+  Complex.conj_ofNat
+
+Hint: Omit it from the simp argument list.
+  simp [starRingEnd_apply,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵c̵o̵n̵j̵_̵o̵f̵N̵a̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:875:38: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [smul_apply, sub_apply, P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:920:38: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [add_apply, smul_apply, P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵smul_eq_mul, star_apply, sub_apply, starRingEnd_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:921:29: This simp argument is unused:
+  starRingEnd_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [add_apply, smul_apply, Pi.smul_apply, smul_eq_mul, star_apply, s̵u̵b̵_̵a̵p̵p̵l̵y̵,̵ ̵s̵t̵a̵r̵R̵i̵n̵g̵E̵n̵d̵_̵a̵p̵p̵l̵y̵]̵s̲u̲b̲_̲a̲p̲p̲l̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:938:6: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [mul_apply, add_apply, smul_apply, diagonal_apply, P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵smul_eq_mul, hf_def, star_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:966:35: This simp argument is unused:
+  star_star
+
+Hint: Omit it from the simp argument list.
+  simp only [StarMul.star_mul, s̵t̵a̵r̵_̵s̵t̵a̵r̵,̵ ̵star_eq_conjTranspose, conjTranspose_mul,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲conjTranspose_conjTranspose, diagonal_conjTranspose, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:967:8: This simp argument is unused:
+  conjTranspose_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [StarMul.star_mul, star_star, star_eq_conjTranspose, c̵o̵n̵j̵T̵r̵a̵n̵s̵p̵o̵s̵e̵_̵m̵u̵l̵,̵ ̵conjTranspose_conjTranspose,
+          diagonal_conjTranspose, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:994:40: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [diagonal_mul_diagonal, P̵i̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵diagonal_apply, eq_self_iff_true, if_true,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲one_apply] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:995:8: This simp argument is unused:
+  eq_self_iff_true
+
+Hint: Omit it from the simp argument list.
+  simp only [diagonal_mul_diagonal, Pi.mul_apply, diagonal_apply, e̵q̵_̵s̵e̵l̵f̵_̵i̵f̵f̵_̵t̵r̵u̵e̵,̵ ̵if_true, one_apply] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:955:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1150:10: This simp argument is unused:
+  Matrix.neg_mul
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵a̵t̵r̵i̵x̵.̵n̵e̵g̵_̵m̵u̵l̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵n̵e̵g̵,̵[̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲n̲e̲g̲,̲ mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1150:26: This simp argument is unused:
+  Matrix.mul_neg
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.neg_mul, M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵n̵e̵g̵,̵ ̵mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1187:25: This simp argument is unused:
+  Function.comp
+
+Hint: Omit it from the simp argument list.
+  simp only [Pi.exp_def,̵ ̵F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1178:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:31:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:32:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:50:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:52:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:53:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8266/8268] Replayed PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlane
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean:83:20: This simp argument is unused:
+  conjTranspose_reindex
+
+Hint: Omit it from the simp argument list.
+  simp [liftMatrix, c̵o̵n̵j̵T̵r̵a̵n̵s̵p̵o̵s̵e̵_̵r̵e̵i̵n̵d̵e̵x̵,̵ ̵fromBlocks_conjTranspose]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean:87:20: This simp argument is unused:
+  det_reindex_self
+
+Hint: Omit it from the simp argument list.
+  simp [liftMatrix, d̵e̵t̵_̵r̵e̵i̵n̵d̵e̵x̵_̵s̵e̵l̵f̵,̵ ̵det_fromBlocks_zero₂₁]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean:87:38: This simp argument is unused:
+  det_fromBlocks_zero₂₁
+
+Hint: Omit it from the simp argument list.
+  simp [liftMatrix, det_reindex_self,̵ ̵d̵e̵t̵_̵f̵r̵o̵m̵B̵l̵o̵c̵k̵s̵_̵z̵e̵r̵o̵₂̵₁̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean:155:12: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  simp [M̵a̵t̵r̵i̵x̵.̵d̵i̵a̵g̵o̵n̵a̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean:209:0: PhysProof.SpecialUnitaryTwoPlane.embed {n : ℕ} (e : Fin 2 ↪ Fin n) : SpecialUnitaryGroup 2 →* SpecialUnitaryGroup n
+ℹ [8267/8268] Replayed PhysProof.Algebra.LieGroup.SpecialUnitaryDiagonalReduction
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryDiagonalReduction.lean:141:0: PhysProof.SpecialUnitaryDiagonalReduction.unitary_conj_eq_specialUnitary_conj {n : ℕ} (hn : 0 < n)
+  (V : ↥(unitaryGroup (Fin n) ℂ)) : ∃ W, ∀ (A : Matrix (Fin n) (Fin n) ℂ), ↑V * A * star ↑V = ↑W * A * (↑W)ᴴ
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryDiagonalReduction.lean:142:0: PhysProof.SpecialUnitaryDiagonalReduction.mem_of_unitary_conj {n : ℕ} (hn : 0 < n) (N : Subgroup (SU n)) [N.Normal]
+  (V : ↥(unitaryGroup (Fin n) ℂ)) (A B : SU n) (hA : A ∈ N) (hB : ↑B = ↑V * ↑A * star ↑V) : B ∈ N
+✖ [8268/8268] Building PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlaneGeneration (2.8s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean -o /home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.olean -i /home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.ilean -c /home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.c --setup /home/mischa/.codex/worktrees/axiom-su-two-plane-generation/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.setup.json --json
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean:170:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(phaseProduct complexPhaseCoordinates complexPhaseCoordinates_norm)
+in the target expression
+  (fun A ↦ ↑A 1 1) (phaseProduct complexPhaseCoordinates complexPhaseCoordinates_norm) = (fun A ↦ ↑A 1 1) 1
+
+h : phaseProduct complexPhaseCoordinates complexPhaseCoordinates_norm = 1
+he : (fun A ↦ ↑A 1 1) (phaseProduct complexPhaseCoordinates complexPhaseCoordinates_norm) = (fun A ↦ ↑A 1 1) 1
+⊢ False
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean:180:0: PhysProof.SpecialUnitaryTwoPlaneGeneration.phaseProduct_diagonal {n : ℕ} (f : Fin (n + 1) → ℂ)
+  (hf : ∀ (i : Fin (n + 1)), ‖f i‖ = 1) (hdet : ∏ i, f i = 1) : ↑(phaseProduct f hf) = diagonal f
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean:181:0: PhysProof.SpecialUnitaryTwoPlaneGeneration.normal_eq_top_of_all_twoPlane {n : ℕ} (hn : 2 ≤ n)
+  (N : Subgroup (SpecialUnitaryGroup n)) [N.Normal]
+  (hplanes : ∀ (e : Fin 2 ↪ Fin n), (SpecialUnitaryTwoPlane.embed e).range ≤ N) : N = ⊤
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean:190:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryTwoPlaneGeneration.phaseProduct_complexPhase_ne_one' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlaneGeneration
+error: build failed

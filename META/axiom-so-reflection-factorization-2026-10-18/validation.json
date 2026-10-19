@@ -1,0 +1,46 @@
+{
+  "author": "Codex SO reflection factorization worker",
+  "session_id": null,
+  "investigation_id": "axiom-so-reflection-factorization-2026-10-18",
+  "base_commit": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "branch": "codex/axiom-so-reflection-factorization-2026-10-18",
+  "owned_source": "PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean",
+  "source_sha256": "054f578645a6b0f0a199b182056a610f69f38395b0ae97d4b56669eeadae333c",
+  "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+  "log": "META/axiom-so-reflection-factorization-2026-10-18/build08.log",
+  "log_sha256": "9c2e0fb6260fd5776d053040fe96e4d98fd4314153c555ccbb4d6d3045fd56c0",
+  "exit_code": 0,
+  "jobs": 8267,
+  "pure_kernel_guards": 18,
+  "headline_axiom_closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audits": {
+    "conditional-form": {
+      "owned_findings": [],
+      "other_scoped_findings": 0
+    },
+    "exfalso-vacuous": {
+      "owned_findings": [],
+      "other_scoped_findings": 0
+    },
+    "axiom-discharge": {
+      "owned_findings": [],
+      "other_scoped_findings": 5
+    },
+    "unused-hypothesis": {
+      "owned_findings": [],
+      "other_scoped_findings": 6
+    }
+  },
+  "controls": [
+    "two-dimensional nonidentity half-turn needs exactly two genuine reflections",
+    "one nonzero-normal hyperplane reflection cannot belong to SO(n)",
+    "zero-normal reflection is identity"
+  ],
+  "axioms_retired": 0,
+  "evidence_scope": "targeted local build and transitive kernel guards; no independent clean replay, full-project integration or publication",
+  "recorded_at": "2026-10-19T00:41:14.920256+00:00"
+}

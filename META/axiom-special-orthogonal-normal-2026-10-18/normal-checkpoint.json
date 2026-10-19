@@ -1,0 +1,34 @@
+{
+  "stage": "checked odd normal simplicity and even fixed-pair assembly",
+  "source_sha256": "dfb2e899b66977e6973ae5b5f67b6d857e94fb70ec10da6c8a79c5eabfef2c79",
+  "source_lines": 465,
+  "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "dependencies": [
+    "044fcb0bd9bdd646e93e469d8bed8af0d9976ff0",
+    "9247da5cbbbb2e8e64652ec8194dc20f38cb3567"
+  ],
+  "build": {
+    "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal",
+    "log": "build13.log",
+    "exit_code": 0,
+    "jobs": 8269,
+    "pure_kernel_guards": 20
+  },
+  "controls": [
+    "actual nonidentity determinant-one line reflection in R3",
+    "actual nonidentity determinant-one scalar map in R2 establishing necessity of oddness"
+  ],
+  "scans": {
+    "conditional_form_own_findings": 0,
+    "axiom_discharge_own_findings": 0,
+    "exfalso_vacuous_own_findings": 0,
+    "unused_hypothesis_low_confidence_own_findings": 3,
+    "unused_review": "All three bounds are consumed by omega from the local context: hk in dimension enlargement and generation, hn in even stabilizer dimension/positivity. These are lexical scanner false positives; no binder or assertion was removed."
+  },
+  "remaining": [
+    "root noncommuting fixed-pair existence for even n",
+    "center finite/connected criterion from independent Center lane",
+    "final original son_simple_axiom replacement and combined validation"
+  ],
+  "session_id": null
+}

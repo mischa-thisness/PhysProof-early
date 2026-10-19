@@ -75,6 +75,9 @@ PAPER: Montgomery-Zippin, Topological Transformation Groups, Ch. 4
 -/
 
 import PhysProof.Algebra.LieGroup.CompactSimple
+import PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction
+import PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal
+import PhysProof.Algebra.LieGroup.SU2Sphere
 import Mathlib.Util.AssertNoSorry
 
 
@@ -2993,45 +2996,101 @@ theorem psu2_center_eq_bot :
 
 #check @psu2_center_eq_bot
 
-/-- **Mathlib debt axiom (session 236, Gap 6 per MATHLIB-BLOCKERS-REPORT):**
-    PSU(n) = SU(n)/Z(SU(n)) is algebraically simple for n ≥ 2: no proper
-    normal subgroups.
-    (Note: the `n = 2` case is now proved pure-kernel as `psu2_simple` above;
-    this axiom carries the remaining `n ≥ 3` obligation.)
+/-- Every special unitary matrix of size two admits a square root. The root is
+obtained by halving its global axis-angle parameter. -/
+theorem su2_square_surjective :
+    Function.Surjective (fun U : SpecialUnitaryGroup 2 => U ^ 2) := by
+  intro U
+  obtain ⟨n, θ, hn, _, _, hU, _⟩ :=
+    SpecialUnitaryGroup.SU2.exists_unit_axis_angle_toR4 U
+  let u : SpecialUnitaryGroup.SU2.S2 :=
+    ⟨n, mem_sphere_zero_iff_norm.mpr hn⟩
+  refine ⟨SpecialUnitaryGroup.SU2.su2AxisAngle u (θ / 2), ?_⟩
+  change SpecialUnitaryGroup.SU2.su2AxisAngle u (θ / 2) ^ 2 = U
+  rw [pow_two, ← SpecialUnitaryGroup.SU2.su2AxisAngle_add,
+    show θ / 2 + θ / 2 = θ by ring]
+  apply SpecialUnitaryGroup.SU2.toR4_injective
+  rw [SpecialUnitaryGroup.SU2.toR4_su2AxisAngle]
+  exact hU.symm
 
-    Classical textbook fact (Artin, Algebra, Ch. 9; Hall, Lie Groups,
-    Thm 3.44; Knapp, Lie Groups Beyond an Introduction, Thm IV.8).
-    Follows from the root system A_{n-1} being irreducible, hence
-    su(n) simple as a Lie algebra, hence PSU(n) simple as an abstract
-    group (no proper normal subgroups of any kind).
+/-- Every element of the center of `SU(2)` squares to one. -/
+theorem su2_center_sq_eq_one (z : SpecialUnitaryGroup 2)
+    (hz : z ∈ Subgroup.center (SpecialUnitaryGroup 2)) : z ^ 2 = 1 := by
+  have hcard : Nat.card (Subgroup.center (SpecialUnitaryGroup 2)) = 2 :=
+    su2_center_ncard
+  have h := @pow_card_eq_one' (Subgroup.center (SpecialUnitaryGroup 2)) _
+    ⟨z, hz⟩
+  rw [hcard] at h
+  exact congrArg Subtype.val h
 
-    **Mathlib gap.** Mathlib v4.30 has `Mathlib.Algebra.Lie.RootSystem`
-    but no matrix-group ↔ Lie-algebra bridge for `SpecialUnitaryGroup`,
-    and no transvection-generation theorem for SU(n). A direct proof
-    would be ~200-300 lines, but requires either bridge first (large
-    upstream contribution) or transvection machinery (also missing).
+/-- Every normal subgroup of `SU(2)` that is not contained in the center is
+all of `SU(2)`. The finite central obstruction disappears because every element
+has a square root; no topological closure hypothesis is required. -/
+theorem su2_normal_noncentral_eq_top
+    (N : Subgroup (SpecialUnitaryGroup 2)) (hN : N.Normal)
+    (hcentral : ¬ N ≤ Subgroup.center (SpecialUnitaryGroup 2)) : N = ⊤ := by
+  let π := QuotientGroup.mk' (Subgroup.center (SpecialUnitaryGroup 2))
+  have hmap : N.map π = ⊤ := by
+    rcases psu2_simple (N.map π)
+        (hN.map π (QuotientGroup.mk'_surjective _)) with hbot | htop
+    · exact False.elim (hcentral (by
+        rwa [Subgroup.map_eq_bot_iff, QuotientGroup.ker_mk'] at hbot))
+    · exact htop
+  exact SpecialUnitaryNormalReduction.eq_top_of_map_center_eq_top N 2
+    su2_square_surjective su2_center_sq_eq_one hmap
 
-    See Gap 6 in `docs/MATHLIB-BLOCKERS-REPORT.md`. -/
-private axiom psu_simple_axiom (n : ℕ) (_hn : 2 ≤ n) :
+#check @su2_square_surjective
+#check @su2_normal_noncentral_eq_top
+assert_pure_kernel su2_square_surjective
+assert_pure_kernel su2_center_sq_eq_one
+assert_pure_kernel su2_normal_noncentral_eq_top
+
+/-- In every dimension at least two, a noncentral normal subgroup of SU(n)
+is the whole group. This is algebraic simplicity modulo the center, with no
+closedness or connectedness assumption on the normal subgroup. -/
+theorem sun_normal_noncentral_eq_top (n : ℕ) (hn : 2 ≤ n)
+    (N : Subgroup (SpecialUnitaryGroup n)) (hN : N.Normal)
+    (hcentral : ¬ N ≤ Subgroup.center (SpecialUnitaryGroup n)) : N = ⊤ := by
+  letI : N.Normal := hN
+  exact SpecialUnitaryNormalReduction.normal_noncentral_eq_top_of_su2
+    su2_normal_noncentral_eq_top hn N hcentral
+
+/-- PSU(n) is algebraically simple for every n ≥ 2, preserving the original
+session-236 declaration type. The proof uses spectral diagonalization,
+two-coordinate SU(2) commutators, and finite diagonal phase factorization. -/
+private theorem psu_simple_axiom (n : ℕ) (_hn : 2 ≤ n) :
     ∀ (M : Subgroup (SpecialUnitaryGroup n ⧸ Subgroup.center
-        (SpecialUnitaryGroup n))),
-      M.Normal → M = ⊥ ∨ M = ⊤
+        (SpecialUnitaryGroup n))), M.Normal → M = ⊥ ∨ M = ⊤ := by
+  exact SpecialUnitaryNormalReduction.quotient_center_simple_of_normal_dichotomy
+    (sun_normal_noncentral_eq_top n _hn)
 
-/-- PSU(n) = SU(n)/Z(SU(n)) is algebraically simple for n ≥ 2:
-    it has no proper normal subgroups (not even finite/discrete ones).
-    For `n = 2`, see the pure-kernel theorem `psu2_simple` above.
-
-    This is a purely algebraic result (no topology). It follows from
-    su(n) being a simple Lie algebra, or equivalently from the
-    irreducibility of the root system A_{n-1}.
-
-    Reference: Artin, Algebra, Ch. 9; Hall, Lie Groups, Thm 3.44 -/
+/-- Algebraic simplicity of PSU(n), proved by the coordinate SU(2) argument. -/
 private lemma psu_simple (n : ℕ) (hn : 2 ≤ n) :
     ∀ (M : Subgroup (SpecialUnitaryGroup n ⧸ Subgroup.center
-        (SpecialUnitaryGroup n))),
-      M.Normal → M = ⊥ ∨ M = ⊤ :=
-  -- Discharged via Mathlib-debt axiom (Gap 6, MATHLIB-BLOCKERS-REPORT).
+        (SpecialUnitaryGroup n))), M.Normal → M = ⊥ ∨ M = ⊤ :=
   psu_simple_axiom n hn
+
+/-- Every abstract normal subgroup of PSU(n) is trivial or the whole group. -/
+theorem psu_algebraically_simple (n : ℕ) (hn : 2 ≤ n) :
+    ∀ (M : Subgroup (SpecialUnitaryGroup n ⧸ Subgroup.center
+        (SpecialUnitaryGroup n))), M.Normal → M = ⊥ ∨ M = ⊤ :=
+  psu_simple n hn
+
+example : ∀ M : Subgroup (SpecialUnitaryGroup 3 ⧸ Subgroup.center
+    (SpecialUnitaryGroup 3)), M.Normal → M = ⊥ ∨ M = ⊤ :=
+  psu_algebraically_simple 3 (by norm_num)
+
+/-- The quotient by the center is essential: SU(2) itself has a proper,
+nontrivial normal subgroup. -/
+example : ∃ N : Subgroup (SpecialUnitaryGroup 2),
+    N.Normal ∧ N ≠ ⊥ ∧ N ≠ ⊤ :=
+  ⟨Subgroup.center _, inferInstance, su2_center_ne_bot_and_ne_top⟩
+
+assert_pure_kernel sun_normal_noncentral_eq_top
+assert_pure_kernel psu_simple_axiom
+assert_pure_kernel psu_simple
+assert_pure_kernel psu_algebraically_simple
+#print axioms psu_algebraically_simple
 
 /-- SU(n) simplicity for n ≥ 3: every connected closed normal
     subgroup is ⊥ or ⊤. Reduces to `psu_simple` (algebraic
@@ -3387,37 +3446,36 @@ instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
       exact sun_simple n h3 N hN_normal hN_closed hN_conn
   noSmallSubgroups := su_noSmallSubgroups n
 
-/-- **Mathlib debt axiom (session 236, Gap 6 per MATHLIB-BLOCKERS-REPORT):**
-    SO(n) simplicity for n ≥ 5: every closed connected normal subgroup
-    is trivial or everything.
-
-    Classical textbook fact (Hall, Lie Groups, Cor. 3.47; Knapp, Lie
-    Groups Beyond an Introduction, Thm IV.8). Follows from so(n) being
-    a simple Lie algebra (root system B_k for odd n, D_k for even n, both
-    irreducible when n ≥ 5) and the closed-normal ↔ Lie-ideal correspondence
-    for connected compact Lie groups.
-
-    **Mathlib gap.** Mathlib v4.30 has `Mathlib.Algebra.Lie.RootSystem`
-    but is missing: (1) so(n) as `LieSubalgebra` of matrices, (2)
-    `LieAlgebra.IsSimple` instance for so(n), (3) `exp : so(n) → SO(n)`
-    surjectivity, (4) closed-normal ↔ Lie-ideal for matrix groups.
-    Grep of Mathlib shows 0 hits for `SpecialOrthogonalGroup` Lie
-    theory. See Gap 6 in `docs/MATHLIB-BLOCKERS-REPORT.md`. -/
-private axiom son_simple_axiom (n : ℕ) (_hn : 5 ≤ n) :
+/-- SO(n) simplicity for n ≥ 5, with the original session-236 statement
+preserved. Retired on 2026-10-18 by the explicit SO(3) reduction: moved-line
+commutators in odd dimension, vector stabilizers in even dimension, subspace
+conjugacy, and Cartan–Dieudonné reflection-pair generation. Connectedness removes
+the finite scalar center; closedness remains in the historical interface.
+The independent three-dimensional proof above supplies the only base case. -/
+private theorem son_simple_axiom (n : ℕ) (_hn : 5 ≤ n) :
     ∀ (N : Subgroup (SpecialOrthogonalGroup n)), N.Normal →
       IsClosed (N : Set (SpecialOrthogonalGroup n)) →
-      ConnectedSpace N → N = ⊥ ∨ N = ⊤
+      ConnectedSpace N → N = ⊥ ∨ N = ⊤ := by
+  intro N hN _hclosed hconnected
+  letI : N.Normal := hN
+  letI : ConnectedSpace N := hconnected
+  exact SpecialOrthogonalNormal.connected_normal_eq_bot_or_top
+    so3_no_proper_normal_subgroup _hn N
 
-/-- SO(n) simplicity for n ≥ 5, discharged against the Mathlib-debt axiom
-    `son_simple_axiom` above (Gap 6 per `docs/MATHLIB-BLOCKERS-REPORT.md`;
-    Hall, *Lie Groups*, Cor. 3.47). The docstring previously claimed
-    "via block embedding of SO(3)", misdescribing the axiom-discharge
-    body — corrected s649 (axiom-discharge review). -/
+/-- The stronger abstract subgroup conclusion behind SO(n) simplicity:
+every normal subgroup, including nonclosed ones, is central or the whole group. -/
+theorem so_normal_le_center_or_eq_top {n : ℕ} (hn : 5 ≤ n)
+    (N : Subgroup (SpecialOrthogonalGroup n)) [N.Normal] :
+    N ≤ Subgroup.center (SpecialOrthogonalGroup n) ∨ N = ⊤ :=
+  SpecialOrthogonalNormal.normal_le_center_or_eq_top so3_no_proper_normal_subgroup hn N
+
+/-- SO(n) simplicity for n ≥ 5, now supplied by the checked theorem above.
+The s649 historical review correctly identified the former axiom-discharge body;
+the 2026-10-18 construction replaces that debt without changing the interface. -/
 private lemma son_simple (n : ℕ) (hn : 5 ≤ n) :
     ∀ (N : Subgroup (SpecialOrthogonalGroup n)), N.Normal →
       IsClosed (N : Set (SpecialOrthogonalGroup n)) →
       ConnectedSpace N → N = ⊥ ∨ N = ⊤ :=
-  -- Discharged via Mathlib-debt axiom (Gap 6, MATHLIB-BLOCKERS-REPORT).
   son_simple_axiom n hn
 
 /-- SO(n) is a topological group: matrix multiplication and transpose
@@ -3481,6 +3539,14 @@ instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
       have h5 : 5 ≤ n := by omega
       exact son_simple n h5 N hN_normal hN_closed hN_conn
   noSmallSubgroups := so_noSmallSubgroups n
+
+/-- Odd-dimensional concrete control for the general SO(n) construction. -/
+theorem SO5_is_compact_simple : CompactSimpleLieGroup (SpecialOrthogonalGroup 5) :=
+  SOSimple 5 (by omega) (by decide)
+
+/-- Even-dimensional concrete control for the general SO(n) construction. -/
+theorem SO6_is_compact_simple : CompactSimpleLieGroup (SpecialOrthogonalGroup 6) :=
+  SOSimple 6 (by omega) (by decide)
 
 /-!
 ### The exceptional groups
@@ -3555,8 +3621,8 @@ instance instT2SpaceE₈ : T2Space E₈ := instCompactSimpleLieGroupE₈.t2
 
 /-- For the Yang-Mills mass gap problem: `SU(2)` is a compact simple Lie group,
     proved 100% pure-kernel directly via `su2_simple` (the `SU(2) → SO(3)` double
-    cover) and `su_noSmallSubgroups 2`, avoiding the `n ≥ 3` branch of
-    `instCompactSimpleLieGroupSU` so `psu_simple_axiom` does not enter its axiom closure. -/
+    cover) and `su_noSmallSubgroups 2`. This direct construction remains independent
+    of the general-dimensional coordinate-block proof. -/
 theorem SU2_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 2) where
   topGroup := instIsTopologicalGroupSU 2
   compact := inferInstance
@@ -3604,20 +3670,12 @@ assert_no_sorry so3_trace_givens12
 assert_no_sorry so3_pi_rotations_conjugate
 assert_no_sorry so3_conjugate_to_givens12
 assert_no_sorry so3_iterate_to_pi_rotation
--- Session 647 audit (updated Session 977): the four guards below were previously
--- disabled with comments claiming psu_simple / son_simple / sun_center_finite were
--- "sorry'd". That was stale: this file contains zero sorrys.
--- sun_center_finite is fully proved (injection into the finite center of
--- SL(n,ℂ) via Mathlib's center_equiv_rootsOfUnity'); psu_simple and
--- son_simple are discharged against the NAMED axioms psu_simple_axiom /
--- son_simple_axiom (visible in #print axioms — assert_no_sorry rejects only
--- sorryAx, so named-axiom dependencies pass, as the psu_simple / son_simple
--- guards below have always demonstrated). In Session 977, the n = 2 algebraic
--- simplicity theorem `psu2_simple` was proved pure-kernel from `SU2_double_covers_SO3`
--- and `so3_no_proper_normal_subgroup`, and `SU2_is_compact_simple` and
--- `SO3_is_compact_simple` were constructed directly without routing through the
--- `rcases eq_or_lt_of_le` branch of `instCompactSimpleLieGroupSU` / `SOSimple`,
--- making both 100% pure-kernel (`assert_pure_kernel` below).
+-- Session 647 restored the no-sorry guards; session 977 gave pure-kernel
+-- proofs of PSU(2), SU(2), and SO(3) simplicity. The coordinate SU(2) argument
+-- now retires psu_simple_axiom in every dimension, so the general SU(n) instance
+-- and SU(3) specialization also have strict standard-axiom guards. The subsequent
+-- reflection/stabilizer construction also retires son_simple_axiom, so the
+-- general SO(n) instance and odd/even concrete cases have the same strict guards.
 assert_no_sorry SU2_is_compact_simple
 assert_no_sorry SO3_is_compact_simple
 assert_no_sorry SU3_is_compact_simple
@@ -3634,7 +3692,16 @@ assert_pure_kernel psu2_simple
 assert_pure_kernel psu2_normal_ne_bot_eq_top
 assert_pure_kernel psu2_non_abelian
 assert_pure_kernel psu2_center_eq_bot
+assert_pure_kernel sun_simple
+assert_pure_kernel instCompactSimpleLieGroupSU
+assert_pure_kernel SU3_is_compact_simple
 assert_pure_kernel SU2_is_compact_simple
 assert_pure_kernel SO3_is_compact_simple
+assert_pure_kernel son_simple_axiom
+assert_pure_kernel son_simple
+assert_pure_kernel so_normal_le_center_or_eq_top
+assert_pure_kernel SOSimple
+assert_pure_kernel SO5_is_compact_simple
+assert_pure_kernel SO6_is_compact_simple
 end PhysProof
 -- ============================================================

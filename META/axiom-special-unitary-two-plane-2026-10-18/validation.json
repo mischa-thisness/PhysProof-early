@@ -1,0 +1,25 @@
+{
+  "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "prerequisite": "84d5ac37863f2129b06d82ed33353ee48ae383e0",
+  "worktree": "/home/mischa/.codex/worktrees/axiom-special-unitary-two-plane/PhysProof",
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex special unitary two-plane worker\" PHYSPROOF_INVESTIGATION_ID=axiom-special-unitary-two-plane-2026-10-18 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlane",
+  "final_log": "build12.log",
+  "result": "passed 8266 jobs",
+  "source_sha256": "819d38f252e68a27ae600877e70d022f33e8eb2cfc325b0277e5ed8cc9eccf18",
+  "log_sha256": "eac2546e3985ca9c1ff0b878b0f63a47b3a41cdd3a0a61e9fabf2733d789f994",
+  "pure_kernel_guards": 11,
+  "headline_axiom_closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "new_source_scan_findings": {
+    "conditional-form": 0,
+    "axiom-discharge": 0,
+    "unused-hypothesis": 0,
+    "exfalso-vacuous": 0
+  },
+  "cache_worker_inode": 165485147,
+  "cache_canonical_inode": 150438824,
+  "evidence_scope": "targeted local build and transitive axiom checks; not clean replay, full build, or publication"
+}

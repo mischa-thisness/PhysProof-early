@@ -1,0 +1,758 @@
+[
+  {
+    "name": "KillingFormNegativeDefinite.placeholder",
+    "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "line": 320,
+    "decl_text": "axiom KillingFormNegativeDefinite.placeholder (G : Type*) [TopologicalSpace G]\n    [Group G] [IsTopologicalGroup G] [CompactSimpleLieGroup G] :\n    KillingFormNegativeDefinite G\n"
+  },
+  {
+    "name": "compact_simple_classification",
+    "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "line": 854,
+    "decl_text": "axiom compact_simple_classification (G : Type*) [TopologicalSpace G] [Group G]\n    [CompactSimpleLieGroup G] :\n    \u2203 \u03c4 : DynkinType, HasDynkinType G \u03c4\n"
+  },
+  {
+    "name": "LieGroupRepIsSmooth.placeholder",
+    "file": "PhysProof/Algebra/LieGroup/Representations.lean",
+    "line": 210,
+    "decl_text": "axiom LieGroupRepIsSmooth.placeholder\n    {G V : Type*} [Group G] [TopologicalSpace G]\n    [AddCommGroup V] [Module \u2102 V]\n    (\u03c1 : G \u2192* (V \u2192\u2097[\u2102] V)) : LieGroupRepIsSmooth G V \u03c1\n"
+  },
+  {
+    "name": "son_simple_axiom",
+    "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "line": 3464,
+    "decl_text": "private axiom son_simple_axiom (n : \u2115) (_hn : 5 \u2264 n) :\n    \u2200 (N : Subgroup (SpecialOrthogonalGroup n)), N.Normal \u2192\n      IsClosed (N : Set (SpecialOrthogonalGroup n)) \u2192\n      ConnectedSpace N \u2192 N = \u22a5 \u2228 N = \u22a4\n"
+  },
+  {
+    "name": "G\u2082",
+    "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "line": 3550,
+    "decl_text": "axiom G\u2082 : Type\n-- gemini-suggest: Consider constructing G2 as `Mathlib.Algebra.Lie.SerreConstruction`\n-- for the G2 Cartan matrix, or use `Mathlib.Algebra.Octonion.AutomorphismGroup`.\n-- STATUS: ACCEPTED \u2014 Mathlib.Algebra.Lie.SerreConstruction confirmed. SerreConstruction from the G2 Cartan matrix provides the Lie algebra; the compact group follows from exponentiation.\n"
+  },
+  {
+    "name": "instTopologicalSpaceG\u2082",
+    "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "line": 3557,
+    "decl_text": "axiom instTopologicalSpaceG\u2082 : TopologicalSpace G\u2082\n"
+  },
+  {
+    "name": "instGroupG\u2082",
+    "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "line": 3563,
+    "decl_text": "axiom instGroupG\u2082 : Group G\u2082\n"
+  },
+  {
+    "name": "instCompactSimpleLieGroupG\u2082",
+    "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "line": 3571,
+    "decl_text": "axiom instCompactSimpleLieGroupG\u2082 : CompactSimpleLieGroup G\u2082\n"
+  },
+  {
+    "name": "E\u2088",
+    "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "line": 3584,
+    "decl_text": "axiom E\u2088 : Type\n-- gemini-suggest: Construct E8 using the Serre construction from `Mathlib.Algebra.Lie.SerreConstruction`\n-- for the E8 Cartan matrix. This would provide the Lie algebra; the group would follow from exp.\n-- STATUS: ACCEPTED \u2014 same Mathlib path as G2. Mathlib.Algebra.Lie.SerreConstruction from the E8 Cartan matrix provides the 248-dimensional Lie algebra.\n"
+  },
+  {
+    "name": "instTopologicalSpaceE\u2088",
+    "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "line": 3591,
+    "decl_text": "axiom instTopologicalSpaceE\u2088 : TopologicalSpace E\u2088\n"
+  },
+  {
+    "name": "instGroupE\u2088",
+    "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "line": 3596,
+    "decl_text": "axiom instGroupE\u2088 : Group E\u2088\n"
+  },
+  {
+    "name": "instCompactSimpleLieGroupE\u2088",
+    "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "line": 3604,
+    "decl_text": "axiom instCompactSimpleLieGroupE\u2088 : CompactSimpleLieGroup E\u2088\n"
+  },
+  {
+    "name": "clebschGordan_equivariant_iso_inhabited_axiom",
+    "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+    "line": 841,
+    "decl_text": "axiom clebschGordan_equivariant_iso_inhabited_axiom (j1 j2 : SpinLabel) :\n    Nonempty (ClebschGordanEquivariantIso j1 j2)\n"
+  },
+  {
+    "name": "OSHamiltonian_axiom",
+    "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+    "line": 555,
+    "decl_text": "axiom OSHamiltonian_axiom (rp : ReflectionPositive) :\n    OSHilbertSpace rp \u2192 OSHilbertSpace rp\n"
+  },
+  {
+    "name": "spectralPVM_exists_axiom",
+    "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+    "line": 561,
+    "decl_text": "private axiom spectralPVM_exists_axiom (T : BoundedSelfAdjoint H) :\n    \u2203 (E : ProjectionValuedMeasure H),\n      \u2200 (x : H), Filter.Tendsto\n        (fun n : \u2115 => (E.stepApprox (fun t : \u211d => (t : \u2102)) n) x)\n        Filter.atTop (nhds (T.toClm x))\n"
+  },
+  {
+    "name": "ArisesFromOrthogonalizingEvolution",
+    "file": "PhysProof/Axioms/MathLibDebt.lean",
+    "line": 1891,
+    "decl_text": "axiom ArisesFromOrthogonalizingEvolution : \u211d \u2192 \u211d \u2192 Prop\n"
+  },
+  {
+    "name": "margolus_levitin_action_lower_bound_axiom",
+    "file": "PhysProof/Axioms/MathLibDebt.lean",
+    "line": 2012,
+    "decl_text": "axiom margolus_levitin_action_lower_bound_axiom (e : OrthogonalizingEvolution) :\n    e.meanEnergyJoules * e.durationSeconds \u2265 piHbarHalfJouleSeconds\n"
+  },
+  {
+    "name": "ConstructorRetainsAbility.placeholder",
+    "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+    "line": 253,
+    "decl_text": "axiom ConstructorRetainsAbility.placeholder\n    {S : Type*} (transform : S \u2192 S) (input : Set S) :\n    ConstructorRetainsAbility transform input\n"
+  },
+  {
+    "name": "uniq_through_adapter",
+    "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+    "line": 281,
+    "decl_text": "axiom uniq_through_adapter\n    (env : VEnv) (n : Nat) (ctx : VCtx) (e \u03b1 \u03b2 : VExpr)\n    (_hWF : WFEnv env) (_hOn : OnCtx env n (toVExprCtx ctx))\n    (_hCl : CtxClosed (toVExprCtx ctx))\n    (_ha : AgreesWithLean4Lean env n ctx e e \u03b1)\n    (_hb : AgreesWithLean4Lean env n ctx e e \u03b2) :\n    \u2203 u : VLevel, AgreesWithLean4Lean env n ctx \u03b1 \u03b2 (VExpr.sort u)\n  -- DISCHARGE: replace with `theorem` delegating to\n  -- `Lean4Lean.VEnv.IsDefEq.uniq` after a compatible port and API check.\n  -- REFERENCE: arXiv:2403.14064, Conjecture 2.7 (now proved upstream).\n"
+  },
+  {
+    "name": "closedN'_through_adapter",
+    "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+    "line": 298,
+    "decl_text": "axiom closedN'_through_adapter\n    (env : VEnv) (n : Nat) (ctx : VCtx) (e e' \u03b1 : VExpr)\n    (_hWF : WFEnv env) (_hOn : OnCtx env n (toVExprCtx ctx))\n    (_hCl : CtxClosed (toVExprCtx ctx))\n    (_ha : AgreesWithLean4Lean env n ctx e e' \u03b1) :\n    e.Closed ctx.length \u2227 e'.Closed ctx.length \u2227 \u03b1.Closed ctx.length\n  -- DISCHARGE: replace with `theorem` delegating to\n  -- `Lean4Lean.VEnv.IsDefEq.closedN` after a compatible port and API check.\n  -- REFERENCE: arXiv:2403.14064, Lemma 2.1.1.\n"
+  },
+  {
+    "name": "weakN_through_adapter",
+    "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+    "line": 314,
+    "decl_text": "axiom weakN_through_adapter\n    (env : VEnv) (n : Nat) (ctx ctx' : VCtx) (e e' \u03b1 : VExpr)\n    (_hWF : WFEnv env) (_hOn : OnCtx env n (toVExprCtx ctx))\n    (_hCl : CtxClosed (toVExprCtx ctx))\n    (_hOn' : OnCtx env n (toVExprCtx (ctx ++ ctx')))\n    (_ha : AgreesWithLean4Lean env n ctx e e' \u03b1) :\n    AgreesWithLean4Lean env n (ctx ++ ctx') e e' \u03b1\n  -- DISCHARGE: replace with `theorem` delegating to\n  -- `Lean4Lean.VEnv.IsDefEq.weakN` after a compatible port and API check.\n  -- REFERENCE: arXiv:2403.14064, Lemma 2.1.2.\n"
+  },
+  {
+    "name": "isType_through_adapter",
+    "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+    "line": 330,
+    "decl_text": "axiom isType_through_adapter\n    (env : VEnv) (n : Nat) (ctx : VCtx) (e \u03b1 : VExpr)\n    (_hWF : WFEnv env) (_hOn : OnCtx env n (toVExprCtx ctx))\n    (_hCl : CtxClosed (toVExprCtx ctx))\n    (_ha : AgreesWithLean4Lean env n ctx e e \u03b1) :\n    \u2203 u : VLevel, AgreesWithLean4Lean env n ctx \u03b1 (VExpr.sort u) (VExpr.sort u)\n  -- DISCHARGE: replace with `theorem` delegating to\n  -- `Lean4Lean.VEnv.IsDefEq.isType` after a compatible port and API check.\n  -- REFERENCE: arXiv:2403.14064, Theorem 2.5.\n"
+  },
+  {
+    "name": "correspondence_falsifier_specified_to_H1",
+    "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+    "line": 392,
+    "decl_text": "axiom correspondence_falsifier_specified_to_H1\n    (G : ModuleDAG) (classify : ClassifierRestriction)\n    (h_specified_nonempty :\n      \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind,\n        thm \u2208 classify m \u2227 thm.2 = ProofKind.specified) : Prop\n"
+  },
+  {
+    "name": "correspondence_falsifier_axiom_discharged_to_H2",
+    "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+    "line": 440,
+    "decl_text": "axiom correspondence_falsifier_axiom_discharged_to_H2\n    (G : ModuleDAG) (classify : ClassifierRestriction)\n    (h_axdis_nonempty :\n      \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind,\n        thm \u2208 classify m \u2227 thm.2 = ProofKind.axiomDischarged) : Prop\n"
+  },
+  {
+    "name": "IsDefEq",
+    "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+    "line": 180,
+    "decl_text": "axiom IsDefEq (env : VEnv) (n : Nat) (ctx : VCtx)\n    (e e' \u03b1 : VExpr) : Prop\n"
+  },
+  {
+    "name": "IsDefEq.closedN'",
+    "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+    "line": 204,
+    "decl_text": "axiom IsDefEq.closedN' (env : VEnv) (n : Nat) (ctx : VCtx)\n    (e e' \u03b1 : VExpr) :\n    IsDefEq env n ctx e e' \u03b1 \u2192\n      e.Closed ctx.length \u2227 e'.Closed ctx.length \u2227 \u03b1.Closed ctx.length\n  -- SORRY STATUS: Proved in Lean4Lean as IsDefEq.closedN'\n  -- REFERENCE: arXiv:2403.14064, Lemma 2.1.1\n  -- DISCHARGE PATH: Lean4LeanAdapter.closedN'_through_adapter\n  -- Upgraded (session 242) from `\u2192 True` placeholder to the real\n  -- closedness claim using the new `VExpr.Closed` predicate. Axiom\n  -- itself still stands as Mathlib/Lean4Lean debt \u2014 a real proof\n  -- would induct on the `IsDefEq` derivation and rebuild the\n  -- Lean4Lean metatheory here.\n"
+  },
+  {
+    "name": "IsDefEq.weakN",
+    "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+    "line": 229,
+    "decl_text": "axiom IsDefEq.weakN (env : VEnv) (n : Nat) (ctx ctx' : VCtx)\n    (e e' \u03b1 : VExpr) :\n    IsDefEq env n ctx e e' \u03b1 \u2192\n    IsDefEq env n (ctx ++ ctx') e e' \u03b1\n  -- SORRY STATUS: Proved in Lean4Lean as IsDefEq.weakN\n  -- REFERENCE: arXiv:2403.14064, Lemma 2.1.2\n  -- DISCHARGE PATH: Lean4LeanAdapter.weakN_through_adapter\n"
+  },
+  {
+    "name": "IsDefEq.isType",
+    "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+    "line": 246,
+    "decl_text": "axiom IsDefEq.isType (env : VEnv) (n : Nat) (ctx : VCtx)\n    (e \u03b1 : VExpr) :\n    HasType env n ctx e \u03b1 \u2192\n    \u2203 u : VLevel, HasType env n ctx \u03b1 (VExpr.sort u)\n  -- SORRY STATUS: Proved in Lean4Lean as IsDefEq.isType\n  -- REFERENCE: arXiv:2403.14064, Theorem 2.5\n  -- DISCHARGE PATH: Lean4LeanAdapter.isType_through_adapter\n"
+  },
+  {
+    "name": "IsDefEq.uniq",
+    "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+    "line": 280,
+    "decl_text": "axiom IsDefEq.uniq (env : VEnv) (n : Nat) (ctx : VCtx)\n    (e \u03b1 \u03b2 : VExpr) :\n    HasType env n ctx e \u03b1 \u2192\n    HasType env n ctx e \u03b2 \u2192\n    \u2203 u : VLevel,\n      HasType env n ctx \u03b1 (VExpr.sort u) \u2227\n      HasType env n ctx \u03b2 (VExpr.sort u) \u2227\n      IsDefEq env n ctx \u03b1 \u03b2 (VExpr.sort u)\n    -- s647 restatement: the pre-s647 conclusion fixed the universe to the\n    -- placeholder `VExpr.sort (.param 0)` \u2014 a statement KNOWN not to match\n    -- the upstream theorem (its own comment said so), hence never\n    -- dischargeable by the named adapter route, and wrong in environments\n    -- with zero universe parameters (where `.param 0` is out of scope).\n    -- The conclusion now says what the metatheory licenses: \u03b1 \u2261 \u03b2 at their\n    -- common sort u, with u extracted via IsDefEq.isType. This matches\n    -- Lean4Lean's IsDefEq.uniq (which concludes defeq at SOME type,\n    -- `IsDefEqU`) composed with isType.\n  -- SORRY STATUS: proved in Lean4Lean master; PhysProof discharge blocked on\n  --   (i) no v4.30 Lean4Lean branch yet, (ii) VCtx adapter layer ready locally.\n  -- DIFFICULTY: feasible once Lean4Lean ships v4.30 branch (see session 253)\n  -- REFERENCE: arXiv:2403.14064, Conjecture 2.7, Section 2.4"
+  },
+  {
+    "name": "typeCheck_sound",
+    "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+    "line": 334,
+    "decl_text": "axiom typeCheck_sound (env : VEnv) (decl : VConstant) (fuel : Nat) :\n    typeCheck env decl fuel = .accepted \u2192\n    \u2203 u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)\n  -- SORRY STATUS: Proved in Lean4Lean (Methods.WF + inferType.WF)\n  -- REFERENCE: arXiv:2403.14064, Section 4\n  -- DISCHARGE PATH: Lean4LeanAdapter.isType_through_adapter (+ closedN')\n"
+  },
+  {
+    "name": "BDActionContinuumLimitHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+    "line": 312,
+    "decl_text": "axiom BDActionContinuumLimitHolds.placeholder : BDActionContinuumLimitHolds\n"
+  },
+  {
+    "name": "CdtPhaseStructureHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+    "line": 298,
+    "decl_text": "axiom CdtPhaseStructureHolds.placeholder : CdtPhaseStructureHolds\n"
+  },
+  {
+    "name": "CdtSpectralDimensionReductionHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+    "line": 321,
+    "decl_text": "axiom CdtSpectralDimensionReductionHolds.placeholder : CdtSpectralDimensionReductionHolds\n"
+  },
+  {
+    "name": "order_plus_number_eq_geometry",
+    "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+    "line": 314,
+    "decl_text": "axiom order_plus_number_eq_geometry : CausalSetDeterminesGeometry\n  -- SORRY STATUS: Physical axiom (Malament 1977 + volume-from-counting)\n  -- DIFFICULTY: Statement-only (needs Lorentzian manifold type)\n  -- REFERENCE: Malament, J. Math. Phys. 18 (1977) 1399\n"
+  },
+  {
+    "name": "bekenstein_constrains_causet_size",
+    "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+    "line": 350,
+    "decl_text": "axiom bekenstein_constrains_causet_size : BekensteinConstrainsCausetSize\n  -- SORRY STATUS: Physical axiom (Bekenstein 1981 applied to causal sets)\n  -- DIFFICULTY: Statement-only (needs a region/embedding type tying C to (R, E))\n  -- REFERENCE: Bekenstein, Phys. Rev. D 23 (1981) 287; Bombelli et al. (1987)\n"
+  },
+  {
+    "name": "RideoutSorkinClassificationHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+    "line": 303,
+    "decl_text": "axiom RideoutSorkinClassificationHolds.placeholder : RideoutSorkinClassificationHolds\n"
+  },
+  {
+    "name": "SpontaneousDimensionalReductionHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+    "line": 175,
+    "decl_text": "axiom SpontaneousDimensionalReductionHolds.placeholder :\n    SpontaneousDimensionalReductionHolds\n"
+  },
+  {
+    "name": "LawWithoutLawHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+    "line": 243,
+    "decl_text": "axiom LawWithoutLawHolds.placeholder : LawWithoutLawHolds\n"
+  },
+  {
+    "name": "BitCountDeterminesDimensionHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+    "line": 264,
+    "decl_text": "axiom BitCountDeterminesDimensionHolds.placeholder :\n    BitCountDeterminesDimensionHolds\n"
+  },
+  {
+    "name": "HauptvermutungHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+    "line": 151,
+    "decl_text": "axiom HauptvermutungHolds.placeholder (C : Type*) [CausalSet C]\n    (M\u2081 M\u2082 : LorentzianManifold) : HauptvermutungHolds C M\u2081 M\u2082\n"
+  },
+  {
+    "name": "MalamentTheoremHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+    "line": 176,
+    "decl_text": "axiom MalamentTheoremHolds.placeholder (M\u2081 M\u2082 : LorentzianManifold)\n    (f : M\u2081.carrier \u2192 M\u2082.carrier) : MalamentTheoremHolds M\u2081 M\u2082 f\n"
+  },
+  {
+    "name": "KleitmanRothschildHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+    "line": 203,
+    "decl_text": "axiom KleitmanRothschildHolds.placeholder (n : \u2115) : KleitmanRothschildHolds n\n"
+  },
+  {
+    "name": "CheegerMullerSchraderHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+    "line": 403,
+    "decl_text": "axiom CheegerMullerSchraderHolds.placeholder : CheegerMullerSchraderHolds\n"
+  },
+  {
+    "name": "ReggeParallelsWilsonHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+    "line": 422,
+    "decl_text": "axiom ReggeParallelsWilsonHolds.placeholder : ReggeParallelsWilsonHolds\n"
+  },
+  {
+    "name": "VolumeOperatorSelfAdjointHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+    "line": 365,
+    "decl_text": "axiom VolumeOperatorSelfAdjointHolds.placeholder : VolumeOperatorSelfAdjointHolds\n"
+  },
+  {
+    "name": "SpinNetworkFromTriangulationHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+    "line": 387,
+    "decl_text": "axiom SpinNetworkFromTriangulationHolds.placeholder : SpinNetworkFromTriangulationHolds\n"
+  },
+  {
+    "name": "SpinNetworkHolonomyHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+    "line": 410,
+    "decl_text": "axiom SpinNetworkHolonomyHolds.placeholder : SpinNetworkHolonomyHolds\n"
+  },
+  {
+    "name": "SpinfoamBoundaryHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+    "line": 251,
+    "decl_text": "axiom SpinfoamBoundaryHolds.placeholder : SpinfoamBoundaryHolds\n"
+  },
+  {
+    "name": "BarrettCraneAmplitudeHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+    "line": 278,
+    "decl_text": "axiom BarrettCraneAmplitudeHolds.placeholder : BarrettCraneAmplitudeHolds\n"
+  },
+  {
+    "name": "EPRLAmplitudeHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+    "line": 303,
+    "decl_text": "axiom EPRLAmplitudeHolds.placeholder : EPRLAmplitudeHolds\n"
+  },
+  {
+    "name": "SpinfoamReggeLimitHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+    "line": 334,
+    "decl_text": "axiom SpinfoamReggeLimitHolds.placeholder : SpinfoamReggeLimitHolds\n"
+  },
+  {
+    "name": "SpinfoamPartitionFunctionHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+    "line": 365,
+    "decl_text": "axiom SpinfoamPartitionFunctionHolds.placeholder : SpinfoamPartitionFunctionHolds\n"
+  },
+  {
+    "name": "SpinfoamCosmologicalConstantHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+    "line": 392,
+    "decl_text": "axiom SpinfoamCosmologicalConstantHolds.placeholder : SpinfoamCosmologicalConstantHolds\n"
+  },
+  {
+    "name": "SpinfoamCompositionHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+    "line": 416,
+    "decl_text": "axiom SpinfoamCompositionHolds.placeholder : SpinfoamCompositionHolds\n"
+  },
+  {
+    "name": "SprinklingExpectedCountHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+    "line": 236,
+    "decl_text": "axiom SprinklingExpectedCountHolds.placeholder : SprinklingExpectedCountHolds\n"
+  },
+  {
+    "name": "MyrheimMeyerDimensionHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+    "line": 296,
+    "decl_text": "axiom MyrheimMeyerDimensionHolds.placeholder : MyrheimMeyerDimensionHolds\n"
+  },
+  {
+    "name": "MyrheimMeyer2dHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+    "line": 306,
+    "decl_text": "axiom MyrheimMeyer2dHolds.placeholder : MyrheimMeyer2dHolds\n"
+  },
+  {
+    "name": "IsPerfectHaPPY.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+    "line": 208,
+    "decl_text": "axiom IsPerfectHaPPY.placeholder (numBulk numBoundary bondDim : \u2115) :\n    IsPerfectHaPPY numBulk numBoundary bondDim\n"
+  },
+  {
+    "name": "MeraEntanglementAreaLawHolds.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+    "line": 279,
+    "decl_text": "axiom MeraEntanglementAreaLawHolds.placeholder : MeraEntanglementAreaLawHolds\n"
+  },
+  {
+    "name": "BondIsBekenstein.placeholder",
+    "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+    "line": 328,
+    "decl_text": "axiom BondIsBekenstein.placeholder (bondDim : \u2115) : BondIsBekenstein bondDim\n"
+  },
+  {
+    "name": "strong_qd_implies_approx_sbs",
+    "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+    "line": 505,
+    "decl_text": "axiom strong_qd_implies_approx_sbs : StrongQDImpliesApproxSBS\n  -- SORRY STATUS: Statement-only (needs indexed tensor products, trace\n  -- distance, and POVM/discord infrastructure to state concretely)\n  -- REFERENCE: Le & Olaya-Castro (2019), Theorem 1\n"
+  },
+  {
+    "name": "LieAlgValued1FormIsSmooth.placeholder",
+    "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+    "line": 182,
+    "decl_text": "axiom LieAlgValued1FormIsSmooth.placeholder\n    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    {P : Type*} [TopologicalSpace P]\n    (apply : P \u2192 TangentData P \u2192 LieAlgebraOf G) :\n    LieAlgValued1FormIsSmooth G P apply\n"
+  },
+  {
+    "name": "LieAlgValued2FormIsSmooth.placeholder",
+    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+    "line": 270,
+    "decl_text": "axiom LieAlgValued2FormIsSmooth.placeholder\n    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    {P : Type*} [TopologicalSpace P]\n    (apply : P \u2192 TangentData P \u2192 TangentData P \u2192 LieAlgebraOf G) :\n    LieAlgValued2FormIsSmooth G P apply\n"
+  },
+  {
+    "name": "gribov_no_global_gauge_axiom",
+    "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+    "line": 695,
+    "decl_text": "private axiom gribov_no_global_gauge_axiom\n    (\u03c4 : TopologicalSpace (ConnectionForm G P M PB))\n    (h\u03c4 : GribovAdmissibleTopology \u03c4)\n    (hG : \u00ac \u2200 (g h : G), g * h = h * g) :\n    \u00ac \u2203 (S : Set (ConnectionForm G P M PB)), IsContinuousGaugeSlice \u03c4 S\n"
+  },
+  {
+    "name": "Spin10SpinorAnomalyFreeHolds.placeholder",
+    "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+    "line": 362,
+    "decl_text": "axiom Spin10SpinorAnomalyFreeHolds.placeholder : Spin10SpinorAnomalyFreeHolds\n"
+  },
+  {
+    "name": "PatiSalamSpinIsomorphismHolds.placeholder",
+    "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+    "line": 642,
+    "decl_text": "axiom PatiSalamSpinIsomorphismHolds.placeholder : PatiSalamSpinIsomorphismHolds\n"
+  },
+  {
+    "name": "Spin10",
+    "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+    "line": 136,
+    "decl_text": "axiom Spin10 : Type\n"
+  },
+  {
+    "name": "Spin10.instGroup",
+    "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+    "line": 138,
+    "decl_text": "axiom Spin10.instGroup : Group Spin10\naxiom Spin10.instTopologicalSpace : TopologicalSpace Spin10"
+  },
+  {
+    "name": "Spin10.instTopologicalSpace",
+    "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+    "line": 139,
+    "decl_text": "axiom Spin10.instTopologicalSpace : TopologicalSpace Spin10\n"
+  },
+  {
+    "name": "Spin10.instCompactSimpleLieGroup",
+    "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+    "line": 144,
+    "decl_text": "axiom Spin10.instCompactSimpleLieGroup : CompactSimpleLieGroup Spin10\ninstance : CompactSimpleLieGroup Spin10 := Spin10.instCompactSimpleLieGroup"
+  },
+  {
+    "name": "inclSU5_Spin10",
+    "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+    "line": 230,
+    "decl_text": "axiom inclSU5_Spin10 : SU5 \u2192* Spin10\n"
+  },
+  {
+    "name": "inclPS_Spin10",
+    "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+    "line": 253,
+    "decl_text": "axiom inclPS_Spin10 : PatiSalamGroup \u2192* Spin10\n"
+  },
+  {
+    "name": "baez_huerta_commutative_axiom",
+    "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+    "line": 307,
+    "decl_text": "private axiom baez_huerta_commutative_axiom :\n    inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS\n"
+  },
+  {
+    "name": "ElitzurTheoremHolds.placeholder",
+    "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+    "line": 687,
+    "decl_text": "axiom ElitzurTheoremHolds.placeholder : ElitzurTheoremHolds\n"
+  },
+  {
+    "name": "FmsMechanismHolds.placeholder",
+    "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+    "line": 712,
+    "decl_text": "axiom FmsMechanismHolds.placeholder : FmsMechanismHolds\n"
+  },
+  {
+    "name": "wightman_forward_tube_analyticity_axiom",
+    "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+    "line": 795,
+    "decl_text": "axiom wightman_forward_tube_analyticity_axiom\n    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]\n    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H]\n    (qft : WightmanTheory FieldIndex H) :\n    WightmanForwardTubeProperty qft\n"
+  },
+  {
+    "name": "wightman_reconstruction_antiunitary_axiom",
+    "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+    "line": 1284,
+    "decl_text": "axiom wightman_reconstruction_antiunitary_axiom\n    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]\n    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H]\n    (qft : WightmanTheory FieldIndex H)\n    (_hJostIdentity : JostPointReflectionProperty qft) :\n    WightmanReconstructionAntiunitaryProperty qft\n"
+  },
+  {
+    "name": "borchers_wightman_hk_net",
+    "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+    "line": 732,
+    "decl_text": "axiom borchers_wightman_hk_net {FI : Type*} [Fintype FI] [DecidableEq FI]\n    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H]\n    (qft : WightmanTheory FI H) : HKTheory.{u, u}\n"
+  },
+  {
+    "name": "borchers_wightman_hk_gap_transfer",
+    "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+    "line": 805,
+    "decl_text": "axiom borchers_wightman_hk_gap_transfer {FI : Type*} [Fintype FI] [DecidableEq FI]\n    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H]\n    (qft : WightmanTheory FI H) :\n    \u2200 \u0394 : \u211d, qft.hasMassGap \u0394 \u2192 (borchers_wightman_hk_net qft).hasMassGap \u0394\n"
+  },
+  {
+    "name": "IsGloballyHyperbolicP.placeholder",
+    "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+    "line": 130,
+    "decl_text": "axiom IsGloballyHyperbolicP.placeholder (carrier : Type*) (dim : \u2115) :\n    IsGloballyHyperbolicP carrier dim\n"
+  },
+  {
+    "name": "HasCauchySurfaceP.placeholder",
+    "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+    "line": 139,
+    "decl_text": "axiom HasCauchySurfaceP.placeholder (carrier : Type*) (dim : \u2115) :\n    HasCauchySurfaceP carrier dim\n"
+  },
+  {
+    "name": "CausallyConvexM.placeholder",
+    "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+    "line": 170,
+    "decl_text": "axiom CausallyConvexM.placeholder\n    {M N : GlobHypSpacetime} (map : M.carrier \u2192 N.carrier) :\n    CausallyConvexM map\n"
+  },
+  {
+    "name": "PreservesOrientationM.placeholder",
+    "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+    "line": 179,
+    "decl_text": "axiom PreservesOrientationM.placeholder\n    {M N : GlobHypSpacetime} (map : M.carrier \u2192 N.carrier) :\n    PreservesOrientationM map\n"
+  },
+  {
+    "name": "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+    "line": 1849,
+    "decl_text": "axiom os_reconstruction_with_mass_gap_and_nontriviality_axiom\n    {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]\n    (_os : OSTheory) (_\u0394 : \u211d) (_h\u0394 : 0 < _\u0394) (_hos : _os.hasMassGap _\u0394) :\n    OSReconstructionWithMassGapProperty FI _os _\u0394 _h\u0394 _hos\n"
+  },
+  {
+    "name": "WilsonActionClassicalLimitHolds.placeholder",
+    "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+    "line": 275,
+    "decl_text": "axiom WilsonActionClassicalLimitHolds.placeholder : WilsonActionClassicalLimitHolds\n"
+  },
+  {
+    "name": "ContinuumLimitImpliesPoincareHolds.placeholder",
+    "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+    "line": 303,
+    "decl_text": "axiom ContinuumLimitImpliesPoincareHolds.placeholder :\n    ContinuumLimitImpliesPoincareHolds\n"
+  },
+  {
+    "name": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+    "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+    "line": 528,
+    "decl_text": "axiom ItFromBitHandlesContinuousSymmetriesHolds.placeholder :\n    ItFromBitHandlesContinuousSymmetriesHolds\n"
+  },
+  {
+    "name": "mathlib_debt_limit_cluster_decomposition",
+    "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+    "line": 1311,
+    "decl_text": "axiom mathlib_debt_limit_cluster_decomposition\n    (d : \u2115) (family : FiniteVolumeSchwingerFamily d)\n    (m C : \u211d) (hm : 0 < m) (hC : 0 < C)\n    (hdec : \u2200 (L : \u2115) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d),\n        0 < L \u2192\n        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264\n          C * Real.exp (-m * \u2191L))\n    (_hrep : familyReproducedByOSTheory d family) :\n    \u2200 (n k : \u2115) (hk : k < n)\n      (f : EuclideanSpace \u211d (Fin (4 * k)) \u2192 \u211d)\n      (g : EuclideanSpace \u211d (Fin (4 * (n - k))) \u2192 \u211d)\n      (h : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d),\n      (\u2200 x, h x = f ((WithLp.equiv 2 (Fin (4 * k) \u2192 \u211d)).symm\n          (fun i => WithLp.equiv 2 (Fin (4 * n) \u2192 \u211d) x \u27e8i, by omega\u27e9)) *\n        g ((WithLp.equiv 2 (Fin (4 * (n - k)) \u2192 \u211d)).symm\n          (fun i => WithLp.equiv 2 (Fin (4 * n) \u2192 \u211d) x \u27e84 * k + i, by omega\u27e9))) \u2192\n      \u2200 (\u03b5 : \u211d), 0 < \u03b5 \u2192\n        \u2203 (R : \u211d), 0 < R \u2227\n          \u2200 (a : Fin 3 \u2192 \u211d), \u2211 i, a i ^ 2 > R ^ 2 \u2192\n            |schwinger_limit d family m C hm hC hdec n\n                (translateLastBlock n k (le_of_lt hk) a h)"
+  },
+  {
+    "name": "mathlib_debt_limit_temperedness",
+    "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+    "line": 1364,
+    "decl_text": "axiom mathlib_debt_limit_temperedness\n    (d : \u2115) (family : FiniteVolumeSchwingerFamily d)\n    (m C : \u211d) (hm : 0 < m) (hC : 0 < C)\n    (hdec : \u2200 (L : \u2115) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d),\n        0 < L \u2192\n        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264\n          C * Real.exp (-m * \u2191L))\n    (_hrep : familyReproducedByOSTheory d family) :\n    \u2200 (g f : EuclideanSpace \u211d (Fin 4) \u2192 \u211d),\n      (\u2200 x, f x \u2260 0 \u2192 x \u2208 positiveHalfSpace) \u2192\n      \u2203 M : \u211d, \u2200 (s : \u211d), 0 \u2264 s \u2192\n        |schwinger_limit d family m C hm hC hdec 2 (fun p =>\n          let e := WithLp.equiv 2 (Fin (4 * 2) \u2192 \u211d) p\n          let x : EuclideanSpace \u211d (Fin 4) :=\n            (WithLp.equiv 2 (Fin 4 \u2192 \u211d)).symm (fun k => e \u27e8k, by omega\u27e9)\n          let y : EuclideanSpace \u211d (Fin 4) :=\n            (WithLp.equiv 2 (Fin 4 \u2192 \u211d)).symm (fun k => e \u27e84 + k, by omega\u27e9)\n          let y' : EuclideanSpace \u211d (Fin 4) :=\n            (WithLp.equiv 2 (Fin 4 \u2192 \u211d)).symm\n              (fun k => if k = (0 : Fin 4) then\n                WithLp.equiv 2 (Fin 4 \u2192 \u211d) y k - s"
+  },
+  {
+    "name": "transferMatrix_spectral_square_root_exists",
+    "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+    "line": 582,
+    "decl_text": "axiom transferMatrix_spectral_square_root_exists\n    (L : \u2115) (\u03b2 : \u211d) (_h\u03b2 : 0 < \u03b2) (_hL : 1 \u2264 L) (_hd : 2 \u2264 d)\n    (\u03bc : MeasureTheory.Measure G)\n    (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192\n                      (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) :\n    TransferMatrixSquareRootProperty d G L \u03b2 \u03bc temporalAction\n"
+  },
+  {
+    "name": "WickTwoPointCompatible.placeholder",
+    "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+    "line": 197,
+    "decl_text": "axiom WickTwoPointCompatible.placeholder\n    {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]\n    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H]\n    (wightman : WightmanTheory FieldIndex H) (os : OSTheory) :\n    WickTwoPointCompatible wightman os\n"
+  },
+  {
+    "name": "freeScalarField_poincareRep_axiom",
+    "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+    "line": 1002,
+    "decl_text": "private axiom freeScalarField_poincareRep_axiom (m : \u211d) (hm : 0 < m) :\n    PoincareCover \u2192 (ScalarFockSpace m hm \u2192L[\u2102] ScalarFockSpace m hm)\n"
+  },
+  {
+    "name": "freeScalarField_poincareRep_mul_axiom",
+    "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+    "line": 1006,
+    "decl_text": "private axiom freeScalarField_poincareRep_mul_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (g\u2081 g\u2082 : PoincareCover),\n      freeScalarField_poincareRep_axiom m hm (g\u2081 * g\u2082) =\n      freeScalarField_poincareRep_axiom m hm g\u2081 *\n      freeScalarField_poincareRep_axiom m hm g\u2082\n"
+  },
+  {
+    "name": "freeScalarField_poincareRep_unitary_axiom",
+    "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+    "line": 1013,
+    "decl_text": "private axiom freeScalarField_poincareRep_unitary_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (g : PoincareCover) (x y : ScalarFockSpace m hm),\n      @inner \u2102 (ScalarFockSpace m hm) _\n        (freeScalarField_poincareRep_axiom m hm g x)\n        (freeScalarField_poincareRep_axiom m hm g y) =\n      @inner \u2102 (ScalarFockSpace m hm) _ x y\n"
+  },
+  {
+    "name": "freeScalarField_vacuum_invariant_axiom",
+    "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+    "line": 1060,
+    "decl_text": "private axiom freeScalarField_vacuum_invariant_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (g : PoincareCover),\n      freeScalarField_poincareRep_axiom m hm g\n        (BoseFockSpace.vacuum (OneParticleSpace m hm)) =\n      BoseFockSpace.vacuum (OneParticleSpace m hm)\n"
+  },
+  {
+    "name": "freeScalarField_vacuum_unique_axiom",
+    "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+    "line": 1068,
+    "decl_text": "private axiom freeScalarField_vacuum_unique_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (\u03c8 : ScalarFockSpace m hm),\n      (\u2200 g : PoincareCover, freeScalarField_poincareRep_axiom m hm g \u03c8 = \u03c8) \u2192\n      \u2203 c : \u2102, \u03c8 = c \u2022 (BoseFockSpace.vacuum (OneParticleSpace m hm) : ScalarFockSpace m hm)\n"
+  },
+  {
+    "name": "freeScalarField_energyMomentumOp_axiom",
+    "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+    "line": 1075,
+    "decl_text": "private axiom freeScalarField_energyMomentumOp_axiom (m : \u211d) (hm : 0 < m) :\n    Fin 4 \u2192 UnboundedOperator (ScalarFockSpace m hm)\n"
+  },
+  {
+    "name": "freeScalarField_translations_generated_axiom",
+    "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+    "line": 1108,
+    "decl_text": "private axiom freeScalarField_translations_generated_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (\u03bc : Fin 4),\n      \u2203 (G : StronglyContUnitaryGroup (ScalarFockSpace m hm)),\n        (\u2200 t : \u211d, (G.U t).toClm =\n          freeScalarField_poincareRep_axiom m hm\n            ((Pi.single \u03bc t : MinkowskiSpace), 1)) \u2227\n        G.generator.IsExtensionOf\n          (freeScalarField_energyMomentumOp_axiom m hm \u03bc) \u2227\n        (freeScalarField_energyMomentumOp_axiom m hm \u03bc).IsExtensionOf\n          G.generator\n"
+  },
+  {
+    "name": "freeScalarField_jointSpectralMeasure_axiom",
+    "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+    "line": 1185,
+    "decl_text": "private axiom freeScalarField_jointSpectralMeasure_axiom (m : \u211d) (hm : 0 < m) :\n    JointSpectralMeasureB (freeScalarField_energyMomentumOp_axiom m hm)\n      (freeScalarField_momentum_selfAdjoint_axiom m hm)\n"
+  },
+  {
+    "name": "freeScalarField_spectralCondition_axiom",
+    "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+    "line": 1192,
+    "decl_text": "private axiom freeScalarField_spectralCondition_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (S : Set (Fin 4 \u2192 \u211d)) (hS : MeasurableSet S), S \u2286 forwardLightCone\u1d9c \u2192\n      (freeScalarField_jointSpectralMeasure_axiom m hm).pvm.proj S hS = OrthogonalProjection.zero\n"
+  },
+  {
+    "name": "freeScalarField_poincareRep_domain_axiom",
+    "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+    "line": 1257,
+    "decl_text": "private axiom freeScalarField_poincareRep_domain_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (g : PoincareCover) (x : ScalarFockSpace m hm),\n      x \u2208 scalarFPDomain m hm \u2192\n        freeScalarField_poincareRep_axiom m hm g x \u2208 scalarFPDomain m hm\n"
+  },
+  {
+    "name": "freeScalarField_covariance_axiom",
+    "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+    "line": 1426,
+    "decl_text": "private axiom freeScalarField_covariance_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (g : PoincareCover) (_\u03b1 : Unit) (f : SchwartzSpace4)\n      (x : ScalarFockSpace m hm), x \u2208 scalarFPDomain m hm \u2192\n      freeScalarField_poincareRep_axiom m hm g (segalFieldFn m hm f x) =\n      \u2211 _\u03b2 : Unit, (1 : \u2102) \u2022\n        segalFieldFn m hm (poincareActTestFn g f)\n          (freeScalarField_poincareRep_axiom m hm g x)\n    -- s904: binder narrowed from `\u22a4` to the finite-particle domain together with\n    -- `commonDomain`; the statement is on the underlying Fock vectors and the\n    -- structure field wraps it (`covariance := fun g \u03b1 f x => \u2026 x.val x.2`).\n"
+  },
+  {
+    "name": "freeScalarField_locality_axiom",
+    "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+    "line": 1441,
+    "decl_text": "private axiom freeScalarField_locality_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (_\u03b1 _\u03b2 : Unit) (f g : SchwartzSpace4),\n      (\u2200 (x y : EuclideanSpace \u211d (Fin 4)),\n        f.toFun x \u2260 0 \u2192 g.toFun y \u2260 0 \u2192\n        lorentzInner (WithLp.equiv 2 (Fin 4 \u2192 \u211d) x - WithLp.equiv 2 (Fin 4 \u2192 \u211d) y)\n                     (WithLp.equiv 2 (Fin 4 \u2192 \u211d) x - WithLp.equiv 2 (Fin 4 \u2192 \u211d) y) > 0) \u2192\n      \u2200 (x : ScalarFockSpace m hm), x \u2208 scalarFPDomain m hm \u2192\n        segalFieldFn m hm f (segalFieldFn m hm g x) =\n        segalFieldFn m hm g (segalFieldFn m hm f x)\n    -- s904: binder narrowed from `\u22a4` to the finite-particle domain together with\n    -- `commonDomain`; stated on the underlying Fock vectors, wrapped by the field.\n"
+  },
+  {
+    "name": "VerlindeEntropicGravityHolds.placeholder",
+    "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+    "line": 732,
+    "decl_text": "axiom VerlindeEntropicGravityHolds.placeholder : VerlindeEntropicGravityHolds\n"
+  },
+  {
+    "name": "WdwVsStoneHolds.placeholder",
+    "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+    "line": 229,
+    "decl_text": "axiom WdwVsStoneHolds.placeholder : WdwVsStoneHolds\n"
+  },
+  {
+    "name": "PageWoottersMechanismHolds.placeholder",
+    "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+    "line": 239,
+    "decl_text": "axiom PageWoottersMechanismHolds.placeholder : PageWoottersMechanismHolds\n"
+  },
+  {
+    "name": "HartleHawkingNoBoundaryHolds.placeholder",
+    "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+    "line": 272,
+    "decl_text": "axiom HartleHawkingNoBoundaryHolds.placeholder : HartleHawkingNoBoundaryHolds\n"
+  },
+  {
+    "name": "BekensteinVerificationBoundHolds.placeholder",
+    "file": "PhysProof/Targets/GrandUnification.lean",
+    "line": 537,
+    "decl_text": "axiom BekensteinVerificationBoundHolds.placeholder :\n    BekensteinVerificationBoundHolds\n"
+  },
+  {
+    "name": "BoussoBoundHolds.placeholder",
+    "file": "PhysProof/Targets/HolographicEntropy.lean",
+    "line": 194,
+    "decl_text": "axiom BoussoBoundHolds.placeholder : BoussoBoundHolds\n"
+  },
+  {
+    "name": "CasiniBoundHolds.placeholder",
+    "file": "PhysProof/Targets/HolographicEntropy.lean",
+    "line": 228,
+    "decl_text": "axiom CasiniBoundHolds.placeholder : CasiniBoundHolds\n"
+  },
+  {
+    "name": "HolographicPrincipleHolds.placeholder",
+    "file": "PhysProof/Targets/HolographicEntropy.lean",
+    "line": 258,
+    "decl_text": "axiom HolographicPrincipleHolds.placeholder : HolographicPrincipleHolds\n"
+  },
+  {
+    "name": "EntanglementIsGeometryHolds.placeholder",
+    "file": "PhysProof/Targets/HolographicEntropy.lean",
+    "line": 281,
+    "decl_text": "axiom EntanglementIsGeometryHolds.placeholder : EntanglementIsGeometryHolds\n"
+  },
+  {
+    "name": "PregeometryThesisHolds.placeholder",
+    "file": "PhysProof/Targets/PregeometryTarget.lean",
+    "line": 133,
+    "decl_text": "axiom PregeometryThesisHolds.placeholder : PregeometryThesisHolds\n"
+  },
+  {
+    "name": "BitsToGeometryHolds.placeholder",
+    "file": "PhysProof/Targets/PregeometryTarget.lean",
+    "line": 140,
+    "decl_text": "axiom BitsToGeometryHolds.placeholder : BitsToGeometryHolds\n"
+  },
+  {
+    "name": "GeometryToGravityHolds.placeholder",
+    "file": "PhysProof/Targets/PregeometryTarget.lean",
+    "line": 145,
+    "decl_text": "axiom GeometryToGravityHolds.placeholder : GeometryToGravityHolds\n"
+  },
+  {
+    "name": "GravityToMatterHolds.placeholder",
+    "file": "PhysProof/Targets/PregeometryTarget.lean",
+    "line": 150,
+    "decl_text": "axiom GravityToMatterHolds.placeholder : GravityToMatterHolds\n"
+  },
+  {
+    "name": "BootstrapHolds.placeholder",
+    "file": "PhysProof/Targets/PregeometryTarget.lean",
+    "line": 156,
+    "decl_text": "axiom BootstrapHolds.placeholder : BootstrapHolds\n"
+  },
+  {
+    "name": "UniverseBitCountBoundHolds.placeholder",
+    "file": "PhysProof/Targets/PregeometryTarget.lean",
+    "line": 161,
+    "decl_text": "axiom UniverseBitCountBoundHolds.placeholder : UniverseBitCountBoundHolds\n"
+  },
+  {
+    "name": "riemann_hypothesis_axiom",
+    "file": "PhysProof/Targets/RiemannHypothesis.lean",
+    "line": 944,
+    "decl_text": "axiom riemann_hypothesis_axiom : _root_.RiemannHypothesis\n"
+  },
+  {
+    "name": "MontgomeryPairCorrelationHolds.placeholder",
+    "file": "PhysProof/Targets/RiemannHypothesis.lean",
+    "line": 1099,
+    "decl_text": "axiom MontgomeryPairCorrelationHolds.placeholder : MontgomeryPairCorrelationHolds\n"
+  },
+  {
+    "name": "ConnesTraceFormulaHolds.placeholder",
+    "file": "PhysProof/Targets/RiemannHypothesis.lean",
+    "line": 1127,
+    "decl_text": "axiom ConnesTraceFormulaHolds.placeholder : ConnesTraceFormulaHolds\n"
+  },
+  {
+    "name": "cubitt_perez_wolf_encoding",
+    "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+    "line": 710,
+    "decl_text": "axiom cubitt_perez_wolf_encoding :\n    Nat.Partrec.Code \u2192 LatticeHamiltonianDesc\n"
+  },
+  {
+    "name": "cubitt_perez_wolf_encoding_computable",
+    "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+    "line": 733,
+    "decl_text": "axiom cubitt_perez_wolf_encoding_computable :\n    Computable cubitt_perez_wolf_encoding\n"
+  },
+  {
+    "name": "cubitt_perez_wolf_encoding_halting",
+    "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+    "line": 813,
+    "decl_text": "axiom cubitt_perez_wolf_encoding_halting :\n    \u2200 (c : Nat.Partrec.Code),\n      (Nat.Partrec.Code.eval c 0).Dom \u2194\n        \u00ac (cubitt_perez_wolf_encoding c).hasSpectralGap\n"
+  },
+  {
+    "name": "finite_lattice_gap_decidable_axiom",
+    "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+    "line": 1181,
+    "decl_text": "private axiom finite_lattice_gap_decidable_axiom (L : \u2115) (_hL : 0 < L) :\n    ComputablePred (fun desc : LatticeHamiltonianDesc =>\n      desc.finiteVolumeHasGap L)\n"
+  },
+  {
+    "name": "constructive_yang_mills_existence_axiom",
+    "file": "PhysProof/Targets/YangMillsMassGap.lean",
+    "line": 475,
+    "decl_text": "axiom constructive_yang_mills_existence_axiom\n    (G : Type*) [TopologicalSpace G] [Group G]\n    [CompactSimpleLieGroup G]\n    (classicalAction : (MinkowskiSpace \u2192 \u211d) \u2192 \u211d)\n    (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d)\n    (hEL : IsEulerLagrangeOpOf classicalAction eulerLagrangeOp)\n    (hBoundedBelow : \u2203 C : \u211d, \u2200 \u03c6 : MinkowskiSpace \u2192 \u211d, classicalAction \u03c6 \u2265 C)\n    (hMinimizer : \u2203 \u03c6\u2080 : MinkowskiSpace \u2192 \u211d,\n      \u2200 \u03c6 : MinkowskiSpace \u2192 \u211d, classicalAction \u03c6\u2080 \u2264 classicalAction \u03c6)\n    (hNontrivial : \u2203 \u03c6 : MinkowskiSpace \u2192 \u211d, classicalAction \u03c6 \u2260 0) :\n    \u2203 (H_space : Type)\n      (_ : NormedAddCommGroup H_space)\n      (_ : InnerProductSpace \u2102 H_space)\n      (_ : CompleteSpace H_space)\n      (qft : WightmanTheory (yangMillsFieldContent G) H_space),\n      qft.isNontrivial \u2227\n      (\u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2227\n      qft.hasClassicalLimit classicalAction eulerLagrangeOp\n"
+  }
+]
