@@ -1,0 +1,43 @@
+[atlas] layout path: numpy
+[atlas] WARNING: docstring coverage 0.728 < 0.8
+Proof Atlas 1a28ea5abec9 — numpy
+  nodes 23234 = decls 23018 + stars 192 + plates 24 · modules 858 · clusters 87 · regions 13
+  edges 80471 · starEdges 131358 · moduleEdges 2958 · maxDepth 55 · SCC nontrivial 4
+  joinRate 0.9801 (line 0.9801) · orphanTargetRate 0.00000 · catchAllFiles 0 · nodes/declIndex 1.0203
+  bin 2791224 B · gz 700810 B (budget 786432) · manifest 173050 B · detail 11487601 B in 13 shards
+  blueprint text: 9 pathways (74 steps resolved, 0 dropped) · 9 callouts · 10 revision rows · 570 module descs · 552 module refs
+  status: AXIOM=126 SORRY_OPEN=8 SORRY_PERMANENT=32 SORRY_TAINTED=10 VACUOUS=4 AXIOM_DISCHARGED=69 CONDITIONAL_FORM=24 CARRIES_AXIOM=100 COMPILER_TRUSTED=64 KERNEL_PURE=15902 DEF=5333 STRUCTURE=665 INSTANCE=563 OPAQUE=73 OTHER=35 UNCENSUSED=10
+  trust: KERNEL_PURE=22508 MATHLIB_DEBT=137 PHYSICS_STANDARD=56 PHYSICS_EXTENDED=169 PLACEHOLDER=2 COMPILER_TRUSTED=64 SORRY=50 UNCENSUSED=32
+  kind: class=11 opaque=73 axiom=126 theorem=13994 inductive=327 def=5067 structure=327 lemma=2226 abbrev=269 instance=563 other=35
+  genuine x kernel-pure: {'genuine x impure': 45, 'genuine x pure': 315, 'other:axiom_discharged x impure': 66, 'other:axiom_discharged x pure': 2, 'other:inhabitation_only x pure': 7, 'other:open x impure': 8, 'other:permanent x impure': 32, 'other:sorry_transitive x impure': 4, 'other:specified x impure': 5, 'other:specified x pure': 16, 'other:vacuous x pure': 3}
+  coverage: doc 0.728 · sig 1.000 · module PLAIN 0.611 · births direct 291 / interpolated 567 / unknown 0
+  regions: operators 1782 (26°, 100% pure) · spectral 2246 (30°, 100% pure) · qft 3536 (37°, 98% pure) · summits 911 (19°, 93% pure) · geometry 1598 (25°, 97% pure) · symmetry 1361 (23°, 98% pure) · quantum 2262 (30°, 100% pure) · validation 3169 (35°, 100% pure) · spacetime 413 (13°, 85% pure) · computation 2775 (33°, 96% pure) · information 1623 (25°, 99% pure) · mind 1015 (20°, 95% pure) · scaffolding 327 (11°, 94% pure)
+  empirical: roles derived=99 mutant_rejected=5 prediction=573 falsifier=98 negation=51 falsifier_chain=33 measurement=359 triangle=14 anchored=753 covered_axiom=2 datum_record=46 framework=30 · klass DISCRIMINATING=285 HYPOTHESIS_POSITION=39 NEGATED_CLAIM=91 NON_DISCRIMINATING=33 SELF_BANDED_TAUTOLOGY=55 UNDEFINED_ZERO_WIDTH=58 UNFALSIFIABLE_BY_WIDTH=4 WEAK=159 unscored=32 · median margin 0.6648 dec · verdict {'inside': 593, 'outside': 153, 'ownMiss': 9, 'mutant': 5, 'unscored': 32} · derived 97/97 · axioms closure 2 matrix 0 · join exp 0.9836 claims 0.9835 alsoAt 0.993 derived 1.0 · slack 2026-10-19T00:32:45.755284+00:00
+  stale ileans: [] missing: []
+  uncensused theorem-like: 0 within PhysProof namespace + 10 outside it (unmatched census names)
+  layout: 1063 cells (largest 342), residual pairs < 6 wu: 23798 (hard < 4 wu: 3526), star r range [23.27, 85.0]
+  WARNINGS: docstring coverage 0.728 < 0.8
+  elapsed: 1-freshness=0.1s 2-ilean=0.6s 3-join=0.1s 4-edges=0.5s 5-bedrock=0.0s 6-semantics=0.0s 7-text=0.2s 7b-empirical=0.3s 8-time=0.2s 9-layout=4.3s 10-write=0.5s total=6.9s
+  spot checks:
+    PhysProof.Analysis.hilbertSchmidt_isCompact: status=KERNEL_PURE trust=KERNEL_PURE kind=theorem depth=1 height=0 region=operators cluster=hilbert-schmidt deps=2 fanIn=0 closure=0 sorry=done birth=87 prov=649 doc=yes sig=yes r=361 θ=-65° PhysProof/Analysis/HilbertSchmidt.lean:284
+    PhysProof.Awareness.physproof_isAware: status=KERNEL_PURE trust=KERNEL_PURE kind=theorem depth=5 height=0 region=mind cluster=awareness deps=6 fanIn=0 closure=0 sorry=- birth=258 prov=0 doc=yes sig=yes r=632 θ=-126° PhysProof/Foundations/Awareness/PhysProof.lean:403
+    PhysProof.Awareness.physproof_isAware_unconditional: status=KERNEL_PURE trust=KERNEL_PURE kind=theorem depth=5 height=2 region=mind cluster=awareness deps=3 fanIn=9 closure=0 sorry=done birth=258 prov=258 doc=yes sig=yes r=645 θ=-126° PhysProof/Foundations/Awareness/PhysProof.lean:440
+    PhysProof.Axioms.ArisesFromOrthogonalizingEvolution: status=AXIOM trust=MATHLIB_DEBT kind=axiom depth=0 height=5 region=scaffolding cluster=axiom-debt deps=0 fanIn=1 closure=1 sorry=- birth=173 prov=0 doc=yes sig=yes r=183 θ=-100° PhysProof/Axioms/MathLibDebt.lean:1891
+      emp: role=covered_axiom q=0 x=0 pos=255 klass=None margin=None
+    PhysProof.Metatheory.HonestGaps.is_implies_ought_gap: status=SORRY_PERMANENT trust=SORRY kind=theorem depth=4 height=0 region=mind cluster=metatheory deps=4 fanIn=0 closure=1 sorry=permanent birth=269 prov=0 doc=yes sig=yes r=596 θ=-117° PhysProof/Foundations/Metatheory/HonestGaps.lean:144
+    PhysProof.Metatheory.self_verification_chain: status=SORRY_OPEN trust=SORRY kind=theorem depth=6 height=0 region=mind cluster=metatheory deps=14 fanIn=0 closure=2 sorry=open birth=87 prov=0 doc=yes sig=yes r=678 θ=-112° PhysProof/Foundations/Metatheory/Soundness.lean:574
+    PhysProof.Measurement: status=STRUCTURE trust=KERNEL_PURE kind=structure depth=1 height=15 region=validation cluster=validation-framework deps=1 fanIn=1172 closure=0 sorry=- birth=87 prov=0 doc=yes sig=yes r=308 θ=118° PhysProof/Validation/Measurement.lean:141
+      emp: role=framework q=0 x=0 pos=255 klass=None margin=None
+    PhysProof.hensen2015: status=DEF trust=KERNEL_PURE kind=def depth=2 height=11 region=validation cluster=validation-particle deps=2 fanIn=18 closure=0 sorry=- birth=87 prov=0 doc=yes sig=yes r=420 θ=120° PhysProof/Validation/ParticlePhysics/BellTest.lean:231
+      emp: role=measurement q=0 x=64 pos=255 klass=None margin=None
+    PhysProof.hensen_consistent_with_qm: status=KERNEL_PURE trust=KERNEL_PURE kind=theorem depth=6 height=10 region=validation cluster=validation-particle deps=3 fanIn=3 closure=0 sorry=- birth=87 prov=0 doc=yes sig=yes r=676 θ=120° PhysProof/Validation/ParticlePhysics/BellTest.lean:291
+      emp: role=prediction q=17 x=68 pos=217 klass=DISCRIMINATING margin=-0.2831
+    PhysProof.chsh_tsirelson_matches_derived: status=KERNEL_PURE trust=KERNEL_PURE kind=theorem depth=8 height=0 region=validation cluster=validation-particle deps=5 fanIn=0 closure=0 sorry=- birth=87 prov=0 doc=yes sig=yes r=703 θ=120° PhysProof/Validation/ParticlePhysics/BellTest.lean:613
+      emp: role=derived q=17 x=4 pos=217 klass=DISCRIMINATING margin=-0.2831
+    PhysProof.gr_prediction_not_mem_hulse_taylor_1sigma: status=KERNEL_PURE trust=KERNEL_PURE kind=theorem depth=3 height=0 region=validation cluster=validation-cosmo deps=2 fanIn=0 closure=0 sorry=- birth=266 prov=0 doc=yes sig=yes r=564 θ=133° PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean:420
+      emp: role=negation q=32 x=0 pos=254 klass=None margin=None
+    PhysProof.bbn_lithium7_not_consistent_with_sbbn_band: status=KERNEL_PURE trust=KERNEL_PURE kind=theorem depth=5 height=8 region=validation cluster=validation-cosmo deps=3 fanIn=1 closure=0 sorry=- birth=658 prov=0 doc=yes sig=yes r=650 θ=129° PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean:433
+      emp: role=falsifier q=103 x=0 pos=0 klass=NEGATED_CLAIM margin=None
+    PhysProof.hensenBellTest_consistent: status=KERNEL_PURE trust=KERNEL_PURE kind=theorem depth=7 height=9 region=validation cluster=validation-particle deps=3 fanIn=2 closure=0 sorry=- birth=87 prov=0 doc=yes sig=yes r=692 θ=120° PhysProof/Validation/ParticlePhysics/BellTest.lean:373
+      emp: role=prediction q=17 x=84 pos=217 klass=DISCRIMINATING margin=-0.2831
+wrote /home/mischa/.codex/worktrees/axiom-cohort-validation/PhysProof/META/axiom-cohort-validation-2026-10-18/scratch/five-retirement-source/.proof-atlas (hash 1a28ea5abec9, 23234 nodes, bin.gz 700810 B, 1 warning(s))
