@@ -1,0 +1,28 @@
+{
+  "schema": "physproof-worker-local-validation-v1",
+  "checked_utc": "2026-10-19T01:08:40.873046+00:00",
+  "source": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+  "source_sha256": "36cc14f811e68aced873f1b4715ee0d2ec669703c4754e0054a48ce014370699",
+  "target_command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex SO simplicity assembly worker\" PHYSPROOF_INVESTIGATION_ID=axiom-son-simplicity-2026-10-18 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SOConnectivity",
+  "target_result": "PASS",
+  "jobs": 8290,
+  "log": "META/axiom-son-simplicity-2026-10-18/build01.log",
+  "log_sha256": "4fcd065c1b5911ab20727af4445b59660e125405996e7e13ca056b71f2573589",
+  "original_statement_exactly_preserved": true,
+  "strict_guards": [
+    "son_simple_axiom",
+    "son_simple",
+    "so_normal_le_center_or_eq_top",
+    "SOSimple",
+    "SO5_is_compact_simple",
+    "SO6_is_compact_simple"
+  ],
+  "dependencies": {
+    "normal": "d6ac9b1ff1ea71f16a7d78702c507ebc978e3c87",
+    "stabilizer": "b8ba5a87c83639bb35df592e71cb5d3271f31644",
+    "five_source": "6494125080b1363ca415ee6c3520a56b473b3825",
+    "five_final": "0020d34040433bbb52a2419c31f0a281fb7aa3e2"
+  },
+  "guard_fixture_validation": "pending separate scoped wrapper builds",
+  "integration_publication": "not performed by this worker"
+}
