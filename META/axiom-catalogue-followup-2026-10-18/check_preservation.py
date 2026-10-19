@@ -1,5 +1,5 @@
 from pathlib import Path
-import subprocess, json, hashlib
+import subprocess, json, hashlib, re
 BASE = 'fce306c36a8d270bce3a42556088bc33bd95f6c7'
 OWNED = ['PhysProof/Axioms/MathLibDebt.lean', 'PhysProof/Util/AxiomCarriers.lean']
 
@@ -23,7 +23,9 @@ def code_without_comments(s):
             if s[i]=='"': string=True
             out.append(s[i]); i+=1
     assert depth==0 and not string
-    return ' '.join(''.join(out).split())
+    raw = ''.join(out)
+    strings = re.findall(r'"(?:\\.|[^"\\])*"', raw, flags=re.S)
+    return (' '.join(raw.split()), strings)
 
 result={}
 for path in OWNED:
