@@ -1,0 +1,37 @@
+{
+  "author": "Codex axiom cohort validation worker",
+  "investigation_id": "axiom-cohort-validation-2026-10-18",
+  "recorded_at": "2026-10-19T00:04:16.232968+00:00",
+  "session_id": null,
+  "role": "isolated combined validation candidate; not canonical integration or publication",
+  "source_commit": "ee5b386b365b58be97f56b097580e02d2aa952d8",
+  "initial_base": "ce04cec0d2c67fd1e47cfc973afac5e5072008ef",
+  "reviewed_main_dependency": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "branch": "codex/axiom-cohort-validation-2026-10-18",
+  "new_authored_scope": [
+    "META/axiom-cohort-validation-2026-10-18"
+  ],
+  "source_changes_after_validation": [],
+  "full_builds": [
+    {
+      "source_commit": "ef6222134e43fb2b194b4e12a2ae1a80bd4945ba",
+      "result": "full-build01-result.json",
+      "exit_code": 0,
+      "jobs": 9172
+    },
+    {
+      "source_commit": "ee5b386b365b58be97f56b097580e02d2aa952d8",
+      "result": "full-build02-result.json",
+      "exit_code": 0,
+      "jobs": 9172
+    }
+  ],
+  "dashboard_result": "dashboard-validation.json",
+  "source_axiom_census": "axiom-census.json",
+  "declarations_removed": 4,
+  "axioms_added": 0,
+  "independent_clean_kernel_replay": false,
+  "canonical_integration": false,
+  "publication": false,
+  "canonical_report_regeneration": false
+}

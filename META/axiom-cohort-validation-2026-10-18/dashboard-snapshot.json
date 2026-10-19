@@ -1,0 +1,16 @@
+{
+  "source_commit": "ee5b386b365b58be97f56b097580e02d2aa952d8",
+  "created_at": "2026-10-18T23:53:19.092976+00:00",
+  "method": "git archive of complete exact candidate tree; private copied node_modules with matching lockfiles",
+  "snapshot": "META/axiom-cohort-validation-2026-10-18/scratch/dashboard-source",
+  "purpose": "Run ordinary dashboard generators and smoke inside owned ignored snapshot, without changing candidate source or canonical reports",
+  "git_isolation": "Separate disposable Git metadata and index under owned scratch/dashboard-git; alternate object store is read-only dependency, GIT_DIR and GIT_WORK_TREE point only to snapshot",
+  "first_attempt": "Build01 failed because snapshot lacked historical Git revision lookup; raw failure preserved",
+  "previous_snapshot_commit": "ef6222134e43fb2b194b4e12a2ae1a80bd4945ba",
+  "refreshed_at": "2026-10-19T00:00:38.267292+00:00",
+  "final_dependencies": {
+    "wrangler": "4.94.0",
+    "esbuild": "0.25.12",
+    "puppeteer": "23.11.1"
+  }
+}
