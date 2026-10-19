@@ -1,0 +1,134 @@
+{
+  "source_commit": "6494125080b1363ca415ee6c3520a56b473b3825",
+  "recorded_utc": "2026-10-19T01:39:36.734701+00:00",
+  "source_inputs": 862,
+  "source_hash_or_mtime_changes_after_producers": [],
+  "axiom_count": 126,
+  "atlas_hash": "1a28ea5abec9",
+  "atlas_nodes": 23234,
+  "artifacts": {
+    "scratch/five-payload.json": {
+      "sha256": "22b61e454207b195eefa1f984b53651bac408eaddfbcf196c45b630faab18bf7",
+      "bytes": 16924365
+    },
+    "scratch/five-retirement-source/dashboard/dist/index.js": {
+      "sha256": "efebc83dec7e00406f89b325a77f8efdd3d5272acddb19602b923ff40bce768f",
+      "bytes": 17056870
+    },
+    "scratch/five-retirement-source/.proof-atlas/manifest.json": {
+      "sha256": "71aeb223153484d89d2f9b6820e17ebf467990c0cd5e169cc20eb19c99cdf49e",
+      "bytes": 173050
+    },
+    "scratch/five-retirement-source/.proof-atlas/atlas-1a28ea5abec9.bin.gz": {
+      "sha256": "5a2481bcd6b040f10d61c81ca72f2d1907f3772c2fc0ea0ff6f02aeca7e3389e",
+      "bytes": 700810
+    },
+    "scratch/five-retirement-source/.axiom-closure-census.json": {
+      "sha256": "b06ef546865b9bc18cafa2526e54f372d3442fbc1cb5d57f699f133f3317229b",
+      "bytes": 319181
+    },
+    "scratch/five-retirement-source/.axiom-closure-pure.json": {
+      "sha256": "6af9ab9aca284fda97fab19a3b65e4ecdffc842a2a64d505e1bf238607b9b62a",
+      "bytes": 2087991
+    }
+  },
+  "browser_pass": true,
+  "browser_assertions": 41,
+  "local_url": "http://127.0.0.1:8797/",
+  "live_http_status": 200,
+  "local_only": true,
+  "published": false,
+  "independent_kernel_replay": false,
+  "warnings": [
+    "Atlas docstring coverage0.728 below0.8",
+    "Ordinary smoke D3 blocked fallback soft warning",
+    "Hardcoded historical public surface receipt does not cover current inputs; verification-unavailable retained"
+  ],
+  "retired_theorems": [
+    {
+      "name": "minlos_extension_axiom",
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 106,
+      "source_sha256": "281d350f0aba29971c91f0169a4d449f49fa5abd18e92a993c7d92762e4a6ea2",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.minlos_extension_axiom",
+        "index": 3441,
+        "kind": 0,
+        "status": 9,
+        "trust": 0,
+        "line": 106,
+        "inspector_text": "minlos extension axiom\nstatement\nproved from the bedrock alone\ntheorem\n\u00d7\nAtlas\n\u203a\nThe Spectral Road\n\u203a\nCylindrical.lean\n\u203a\nminlos_extension_axiom\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem\u2019s hypotheses still apply.\ntheorem minlos_extension_axiom {E : Type*} [AddCommGroup E] [Module \u211d E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul \u211d E] [IsHilbertNuclear E] [TopologicalSpace.SeparableSpace E] (\u03bc : CylindricalMeasure E) (hcont : Continuous \u03bc.charFn) : \u2203 \u03bd : Measure (WeakDual \u211d E), IsProbabilityMeasure \u03bd \u2227 CylindricalMeasure.Extends \u03bd \u03bc\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\n**Minlos's theorem** (Minlos 1959; Gel'fand\u2013Vilenkin Vol. 4 Ch. IV \u00a72 Thm 3; Bogachev Thm 3.6.x). Charter Layer 3 \u2014 see `docs/YANG-MILLS-CONSTRUCTION.md` \u00a71, Layer 3. **Statement.** Let `E` be a separable countably-Hilbert nuclear real topological vector space (`IsHilbertNuclear E`, `SeparableSpace E`) and `\u03bc` a cylindrical measure on `E` whose characteristic functional `charFn \u03bc` is continuous for the topology of `E`. Then `\u03bc` is the cylindrical trace of a probability measure on the weak dual: there is `\u03bd : Measure (WeakDual \u211d E)` (cylinder \u03c3-algebra), a probability measure, with `\u03bd.map (\u03c9 \u21a6 (\u03c9 (f i))\u1d62) = \u03bc.marginal n f` for every finite family `f`. **Proof.** `minlos_extension` constructs the product-space probability law from the given marginals, applies the nuclear concentration and measurable projection theorems, and preserves each finite marginal by coordinatewise almost-everywhere equality. The concentration and projection proof is ported from Douglas and Hoback's Apache-2.0 `bochner` library at commit `58405ecd328cf8383a1c0b53d37605fe61a0b3f6`, adapted to the local Mathlib pin. No finite-dimensional Bochner existence theorem is needed because the marginals are given. The original name and type are retained. TEXTBOOK: Gel'fand & Vilenkin, Generalized Functions Vol. 4, Ch. IV TEXTBOOK: Bogachev, Gaussian Measures, AMS 1998, \u00a73.6 PAPER: Minlos 1959, Trudy Moskov. Mat. Ob\u0161\u010d. 8, 497\u2013518 Reference: https://github.com/mrdouglasny/bochner (Minlos/Main.lean, `minlos_theorem`)\nIN PLAIN LANGUAGE\nA cylindrical measure specifies the joint distribution of every finite list of measurements, with a consistency rule for linear combinations. Minlos's theorem constructs one probability measure on continuous linear functionals that reproduces every listed distribution. The proof first constructs a random assignment of numbers to all test vectors, then uses nuclearity and continuity of the characteristic functional to replace that assignment by a continuous linear functional without changing any finite measurement law.\nconfidence 90 \u00b7 strong analogy\nWhere this breaks: Nuclearity is a precise smallness condition on embeddings between Hilbertian seminorms. The measure is on the cylinder sigma-algebra of the continuous dual; this statement alone does not assert Radon regularity or construct a particular interacting field theory.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\nproved from the bedrock alone (kernel pure)\ntrust\nkernel-pure\naxiom closure\nno extra axioms recorded\nPOSITION\ndepth\n15 steps above bedrock \u00b7 height 0\ncontinent\nThe Spectral Road\nfile\nPhysProof/Analysis/Measure/Cylindrical.lean:106\nleans on it\n0 \u00b7 rests on 5 \u00b7 cites 8 bedrock constants\nextent\n30 source lines\nRESTS ON (5)\nCylindrical Measure\n138\nchar Fn\n122\nIs Hilbert Nuclear\n24\nExtends\n9\nminlos extension\n2\nbedrock: Mathlib.Data, Real, Mathlib.Algebra, Mathlib.Topology, Mathlib.MeasureTheory, Continuous, MeasureTheory.Measure, TopologicalSpace\nRESTED ON BY (0)\nnothing rests on it yet (a frontier statement)\nPROVENANCE\nfile origin estimate\nsession 850\nfile last commit\n2026-10-18 23:12:56 UTC \u00b7 Prove Minlos extension with exact cylindrical marginals\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "106\ntheorem minlos_extension_axiom {E : Type*} [AddCommGroup E] [Module \u211d E]"
+    },
+    {
+      "name": "freeScalarField_poincareRep_one_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1027,
+      "source_sha256": "0bacda88d05adbdd548f05d2489697c47cb3e05934a0ec16ceb6aa8556ec71cf",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_poincareRep_one_axiom",
+        "index": 5029,
+        "kind": 0,
+        "status": 7,
+        "trust": 1,
+        "line": 1027,
+        "inspector_text": "free Scalar Field poincare Rep one axiom\nstatement\nproved, resting on project assumptions\ntheorem\n\u00d7\nAtlas\n\u203a\nQuantum Field Theory\n\u203a\nScalarField.lean\n\u203a\nfreeScalarField_poincareRep_one_axiom\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem\u2019s hypotheses still apply.\nloading\u2026\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nloading\u2026\nIN PLAIN LANGUAGE\nloading\u2026\nHONESTY\nstatus\nproved, resting on project assumptions (carries axiom)\ntrust\nL2 Mathlib debt\nPOSITION\ndepth\n6 steps above bedrock \u00b7 height 3\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarField.lean:1027\nleans on it\n1 \u00b7 rests on 4 \u00b7 cites 12 bedrock constants\nextent\n22 source lines\nRESTS ON (4)\nScalar Fock Space\n30\nfree Scalar Field poincare Rep axiom\n9\nfree Scalar Field poincare Rep mul axiom\n2\nfree Scalar Field poincare Rep unitary axiom\n2\nbedrock: Init, Mathlib.Data, Real, Mathlib.Algebra, Mathlib.Analysis, Complex, Mathlib.Topology, Iff.mp \u2026\nRESTED ON BY (1)\nfree Scalar Field\n6\nPROVENANCE\nfile origin estimate\nsession 1\nfile last commit\ncommit provenance not recorded\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "1027\nprivate theorem freeScalarField_poincareRep_one_axiom (m : \u211d) (hm : 0 < m) :"
+    },
+    {
+      "name": "freeScalarField_momentum_selfAdjoint_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1127,
+      "source_sha256": "0bacda88d05adbdd548f05d2489697c47cb3e05934a0ec16ceb6aa8556ec71cf",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
+        "index": 5034,
+        "kind": 0,
+        "status": 7,
+        "trust": 1,
+        "line": 1127,
+        "inspector_text": "free Scalar Field momentum self Adjoint axiom\nstatement\nproved, resting on project assumptions\ntheorem\n\u00d7\nAtlas\n\u203a\nQuantum Field Theory\n\u203a\nScalarField.lean\n\u203a\nfreeScalarField_momentum_selfAdjoint_axiom\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem\u2019s hypotheses still apply.\nprivate theorem freeScalarField_momentum_selfAdjoint_axiom (m : \u211d) (hm : 0 < m) : \u2200 (\u03bc : Fin 4), (freeScalarField_energyMomentumOp_axiom m hm \u03bc).IsSelfAdjoint\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\n**Redundant axiom retired (2026-10-18):** each `P_\u03bc` is self-adjoint. The existing Stone tie identifies its graph with the generator of a strongly continuous unitary group. The in-house `stones_theorem_reverse` proves that generator self-adjoint, including its full domain. The energy-momentum operators and the translation-generator tie remain axiomatic. This proof removes only the separate self-adjointness assumption; its exact statement and historical name are preserved.\nIN PLAIN LANGUAGE\nThis file is the rulebook for the simplest imaginable quantum instrument \u2014 one that plays a single kind of note and only ever adds or removes whole copies of it. It proves the clean parts: above an empty vacuum, every allowed energy sits on a ladder that starts no lower than a fixed minimum heft m, leaving a forbidden **mass gap** below it that energy can never dip into, and a basic two-note reading equals a tidy overlap count of the input signals. The trickier rules \u2014 how the instrument behaves when you move or spin the whole laboratory \u2014 are still written down as assumptions to be earned later, so the headline 'gap equals m' result is stated as a recipe that waits on those pieces.\nconfidence 68 \u00b7 fair analogy\nWhere this breaks: The discrete level-ticks read as a quantized ladder, but the real spectrum above m is a continuum [m,\u221e), and the picture cannot show the continuum of momentum states or the line between the proved energy-floor backbone and the still-conditional 'gap equals m' headline.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\nproved, resting on project assumptions (carries axiom)\ntrust\nL2 Mathlib debt\naxiom closure\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom\nPOSITION\ndepth\n7 steps above bedrock \u00b7 height 5\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarField.lean:1127\nleans on it\n3 \u00b7 rests on 6 \u00b7 cites 4 bedrock constants\nextent\n16 source lines\nRESTS ON (6)\nIs Self Adjoint\n253\ngenerator\n55\next\n15\nfree Scalar Field energy Momentum Op axiom\n5\nstones theorem reverse\n3\nfree Scalar Field translations generated axiom\n2\nbedrock: Init, Mathlib.Data, Real, Fin\nRESTED ON BY (3)\nfree Scalar Field\n6\nfree Scalar Field joint Spectral Measure axiom\n2\nfree Scalar Field spectral Measure H def\n1\nPROVENANCE\nfile origin estimate\nsession 1\nfile last commit\n2026-10-18 23:04:57 UTC \u00b7 Prove two redundant free scalar field assumptions\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "1127\nprivate theorem freeScalarField_momentum_selfAdjoint_axiom (m : \u211d) (hm : 0 < m) :"
+    },
+    {
+      "name": "su_n_simply_connected_axiom",
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1239,
+      "source_sha256": "804cacbc358d517fe9eff02fafcd5d58611b8caee70fb6a18129eb61fae00bd2",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "index": 10200,
+        "kind": 0,
+        "status": 9,
+        "trust": 0,
+        "line": 1239,
+        "inspector_text": "su n simply connected axiom\nstatement\nproved from the bedrock alone\ntheorem\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nMatrixLieGroup.lean\n\u203a\nsu_n_simply_connected_axiom\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem\u2019s hypotheses still apply.\nprivate theorem su_n_simply_connected_axiom (n : \u2115) (_hn : 2 \u2264 n) : SimplyConnectedSpace (SpecialUnitaryGroup n)\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\n\u03c0\u2081(SU(n)) = 0 for n \u2265 2, with the original declaration type preserved. The construction starts from the singleton SU(1). The first-column map has explicit special-unitary sections over the two opposite punctured spheres; its fiber is the smaller special unitary group by the block equivalence. Contractibility of the caps and path connectivity of their overlap discharge the van Kampen induction in `SpecialUnitarySimplyConnected`.\nIN PLAIN LANGUAGE\nThis file builds the **rulebook for a family of rotations** \u2014 the matrices that count as legal turns of a quantum system (the group SU(n), with SU(2) the home of quantum spin). The group is a smooth curved surface, and right at the identity sits a flat space of **generators** (its Lie algebra). The file proves that a **'growing' operation, the matrix exponential, always carries a generator back onto the surface**, so every grown rotation stays legal \u2014 then measures the family's exact size (dimension n\u00b2\u22121) and shape (the cyclic bracket relations T\u2081\u2192T\u2082\u2192T\u2083 and a negative-definite **Killing** ruler).\nconfidence 80 \u00b7 strong analogy\nWhere this breaks: The picture shows nothing of why the generators must be skew-Hermitian and traceless (so that det e^X = 1), and this file does NOT actually prove the SU(2)-to-SO(3) double cover that the usual spin story invokes.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\nproved from the bedrock alone (kernel pure)\ntrust\nkernel-pure\naxiom closure\nno extra axioms recorded\nPOSITION\ndepth\n18 steps above bedrock \u00b7 height 1\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1239\nleans on it\n1 \u00b7 rests on 3 \u00b7 cites 8 bedrock constants\nextent\n12 source lines\nRESTS ON (3)\nSpecial Unitary Group\n170\nnative Homeomorph\n2\nsimply Connected\n1\nbedrock: Init, Mathlib.Data, Nat, Complex, Fin, Mathlib.Topology, Mathlib.LinearAlgebra, Other libraries\nRESTED ON BY (1)\nsimply connected\n0\nPROVENANCE\nfile origin estimate\nsession 1\nfile last commit\n2026-10-18 23:51:53 UTC \u00b7 Prove SU(n) simply connected by explicit sphere charts\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "1239\nprivate theorem su_n_simply_connected_axiom (n : \u2115) (_hn : 2 \u2264 n) :"
+    },
+    {
+      "name": "psu_simple_axiom",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3060,
+      "source_sha256": "2fabd58ce6c5b383cad87cf87ce1b8d03853246602c4d2b496964364b6572556",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.psu_simple_axiom",
+        "index": 10981,
+        "kind": 0,
+        "status": 9,
+        "trust": 0,
+        "line": 3060,
+        "inspector_text": "psu simple axiom\nstatement\nproved from the bedrock alone\ntheorem\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSOConnectivity.lean\n\u203a\npsu_simple_axiom\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem\u2019s hypotheses still apply.\nprivate theorem psu_simple_axiom (n : \u2115) (_hn : 2 \u2264 n) : \u2200 (M : Subgroup (SpecialUnitaryGroup n \u29f8 Subgroup.center (SpecialUnitaryGroup n))), M.Normal \u2192 M = \u22a5 \u2228 M = \u22a4\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nPSU(n) is algebraically simple for every n \u2265 2, preserving the original session-236 declaration type. The proof uses spectral diagonalization, two-coordinate SU(2) commutators, and finite diagonal phase factorization.\nIN PLAIN LANGUAGE\nThink of a number like 12 that breaks into smaller factors versus a prime like 7 that does not. This file shows that the groups describing rotations in space and certain quantum symmetries are the **primes of symmetry**: they form one indivisible block that cannot be cleanly broken into smaller symmetry pieces. It also flags the one famous oddball \u2014 four-dimensional rotations \u2014 that *does* split into two, much like noting an exception to an otherwise clean rule.\nconfidence 76 \u00b7 fair analogy\nWhere this breaks: Prime/factoring captures 'no proper normal subgroups' but drops the continuous Lie-group and Lie-algebra machinery and blurs the algebraic PSU(n) case into the geometric SO(n) case.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\nproved from the bedrock alone (kernel pure)\ntrust\nkernel-pure\naxiom closure\nno extra axioms recorded\nPOSITION\ndepth\n17 steps above bedrock \u00b7 height 5\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Algebra/LieGroup/SOConnectivity.lean:3060\nleans on it\n1 \u00b7 rests on 3 \u00b7 cites 4 bedrock constants\nextent\n8 source lines\nRESTS ON (3)\nSpecial Unitary Group\n170\nquotient center simple of normal dichotomy\n1\nsun normal noncentral eq top\n1\nbedrock: Init, Mathlib.Algebra, Nat, Mathlib.GroupTheory\nRESTED ON BY (1)\npsu simple\n2\nPROVENANCE\nfile origin estimate\nsession 141\nfile last commit\n2026-10-19 00:20:35 UTC \u00b7 Prove algebraic simplicity of PSU(n) for every n at least two\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "3060\nprivate theorem psu_simple_axiom (n : \u2115) (_hn : 2 \u2264 n) :"
+    }
+  ]
+}
