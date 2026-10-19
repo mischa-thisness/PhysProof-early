@@ -1,0 +1,59 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+6:35PM INF 0 commits scanned.
+6:35PM INF scanned ~519279 bytes (519.28 KB) in 75.1ms
+6:35PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  sorry-db-guard: WARN                                  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Staged 1 .lean file(s), but `.sorry-db` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  00697dda → 130e9078).
+  Your working-tree .sorry-db was NOT modified by this check.
+
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
+      git add .sorry-db && git commit --amend --no-edit
+
+  Or, if the drift is intended noise, proceed as-is — `make end` runs
+  the full scan+classify pipeline at close-out.
+
+  Bypass switches:
+      SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check
+      git commit --no-verify                  # skip all hooks
+      STRICT=1                                # escalates this WARN
+                                              # to a BLOCK in shell env
+
+✅ Pre-commit checks passed - proceeding with commit
+[codex/axiom-so-reflection-factorization-2026-10-18 85ed9422e] Prove orthogonal matrix isometry bridge and reflection determinant
+ 15 files changed, 6954 insertions(+)
+ create mode 100644 META/axiom-so-reflection-factorization-2026-10-18/bridge-checkpoint.json
+ create mode 100644 META/axiom-so-reflection-factorization-2026-10-18/build01.console
+ create mode 100644 META/axiom-so-reflection-factorization-2026-10-18/build01.log
+ create mode 100644 META/axiom-so-reflection-factorization-2026-10-18/build01.log.exit
+ create mode 100644 META/axiom-so-reflection-factorization-2026-10-18/build01.log.target
+ create mode 100644 META/axiom-so-reflection-factorization-2026-10-18/build02.console
+ create mode 100644 META/axiom-so-reflection-factorization-2026-10-18/build02.log
+ create mode 100644 META/axiom-so-reflection-factorization-2026-10-18/build02.log.exit
+ create mode 100644 META/axiom-so-reflection-factorization-2026-10-18/build02.log.target
+ create mode 100644 META/axiom-so-reflection-factorization-2026-10-18/build03.console
+ create mode 100644 META/axiom-so-reflection-factorization-2026-10-18/build03.log
+ create mode 100644 META/axiom-so-reflection-factorization-2026-10-18/build03.log.exit
+ create mode 100644 META/axiom-so-reflection-factorization-2026-10-18/build03.log.target
+ create mode 100644 META/axiom-so-reflection-factorization-2026-10-18/report.md
+ create mode 100644 PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean
