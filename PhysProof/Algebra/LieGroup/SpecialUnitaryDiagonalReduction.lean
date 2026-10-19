@@ -92,7 +92,7 @@ theorem exists_diagonal_mem_of_noncentral {n : ℕ} (hn : 0 < n)
       _ = Matrix.diagonal f := by rw [hleft]; simp
   refine ⟨D, hDN, f, hD, ?_⟩
   by_contra hall
-  push_neg at hall
+  push Not at hall
   have hDc : D ∈ Subgroup.center (SU n) := by
     apply Subgroup.mem_center_iff.mpr
     intro B
@@ -108,12 +108,49 @@ theorem exists_diagonal_mem_of_noncentral {n : ℕ} (hn : 0 < n)
     (inferInstance : (Subgroup.center (SU n)).Normal) D hDc W
   simpa only [D, mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one] using h
 
+/-- Spectral diagonalization with the diagonal itself in SU(n). -/
+theorem exists_diagonalization {n : ℕ} (hn : 0 < n) (A : SU n) :
+    ∃ V : Matrix.unitaryGroup (Fin n) ℂ, ∃ D : SU n, ∃ f : Fin n → ℂ,
+      (∀ i, ‖f i‖ = 1) ∧ D.val = Matrix.diagonal f ∧
+        A.val = V.val * D.val * star V.val := by
+  let U : Matrix.unitaryGroup (Fin n) ℂ :=
+    ⟨A.val, Matrix.mem_unitaryGroup_iff.mpr A.prop.1⟩
+  obtain ⟨V, f, hf, hAf⟩ := SpecialUnitaryGroup.unitary_diag n U
+  obtain ⟨W, hW⟩ := unitary_conj_eq_specialUnitary_conj hn V
+  have hAW : A.val = W.val * Matrix.diagonal f * W.val.conjTranspose :=
+    hAf.trans (hW (Matrix.diagonal f))
+  let D : SU n := W⁻¹ * A * W
+  have hD : D.val = Matrix.diagonal f := by
+    change W.val.conjTranspose * A.val * W.val = _
+    rw [hAW]
+    have hleft : W.val.conjTranspose * W.val = 1 := mul_eq_one_comm.mp W.prop.1
+    calc
+      W.val.conjTranspose * (W.val * Matrix.diagonal f * W.val.conjTranspose) * W.val =
+          (W.val.conjTranspose * W.val) * Matrix.diagonal f *
+            (W.val.conjTranspose * W.val) := by noncomm_ring
+      _ = Matrix.diagonal f := by rw [hleft]; simp
+  exact ⟨V, D, f, hf, hD, hD ▸ hAf⟩
+
+/-- Determinant one gives exactly the finite product constraint on a diagonal. -/
+theorem diagonal_det_prod {n : ℕ} (D : SU n) (f : Fin n → ℂ)
+    (hD : D.val = Matrix.diagonal f) : ∏ i, f i = 1 := by
+  have h := D.prop.2
+  rw [hD, Matrix.det_diagonal] at h
+  exact h
+
 #check unitary_conj_eq_specialUnitary_conj
 #check mem_of_unitary_conj
+
+example (A : SU 3) :
+    ∃ V : Matrix.unitaryGroup (Fin 3) ℂ, ∃ D : SU 3, ∃ f : Fin 3 → ℂ,
+      (∀ i, ‖f i‖ = 1) ∧ D.val = Matrix.diagonal f ∧
+        A.val = V.val * D.val * star V.val := exists_diagonalization (by decide) A
 
 assert_pure_kernel unitary_det_norm_one
 assert_pure_kernel unitary_conj_eq_specialUnitary_conj
 assert_pure_kernel mem_of_unitary_conj
 assert_pure_kernel exists_diagonal_mem_of_noncentral
+assert_pure_kernel exists_diagonalization
+assert_pure_kernel diagonal_det_prod
 
 end PhysProof.SpecialUnitaryDiagonalReduction
