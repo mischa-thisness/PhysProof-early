@@ -168,6 +168,26 @@ theorem extend_conjugate (K : Submodule ℝ E) (e : E ≃ₗᵢ[ℝ] F)
     obtain ⟨y, hy, rfl⟩ := Submodule.mem_map.mp hx
     simp [LinearIsometryEquiv.trans_apply, extend_apply_orthogonal K f y hy]
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
+/-- Conjugation transports the pointwise stabilizer of an orthogonal complement. -/
+theorem fix_orthogonal_conjugate_iff (K : Submodule ℝ E) (L : Submodule ℝ F)
+    (e : E ≃ₗᵢ[ℝ] F) (he : K.map e.toLinearMap = L) (g : E ≃ₗᵢ[ℝ] E) :
+    (∀ x ∈ Lᗮ, ((e.symm.trans g).trans e) x = x) ↔
+      ∀ x ∈ Kᗮ, g x = x := by
+  constructor
+  · intro h x hx
+    have hex : e x ∈ Lᗮ := by
+      rw [← he, ← K.map_orthogonal_equiv e]
+      exact ⟨x, hx, rfl⟩
+    have hg := h (e x) hex
+    apply e.injective
+    simpa only [LinearIsometryEquiv.trans_apply, e.symm_apply_apply] using hg
+  · intro h x hx
+    rw [← he, ← K.map_orthogonal_equiv e] at hx
+    obtain ⟨y, hy, rfl⟩ := Submodule.mem_map.mp hx
+    change e (g (e.symm (e y))) = e y
+    rw [e.symm_apply_apply, h y hy]
+
 end Transport
 
 section SubspaceTransport
@@ -199,6 +219,7 @@ theorem exists_isometry_map (K L : Submodule ℝ E)
     change (eKL (eKL.symm ⟨x, hx⟩) : E) = x
     rw [eKL.apply_symm_apply]
 
+omit [FiniteDimensional ℝ E] in
 /-- A hyperplane reflection with normal in K preserves K as a subspace.
 This corrects orientation without changing the transported subspace. -/
 theorem map_reflection_eq_self_of_mem (K : Submodule ℝ E) (v : E) (hv : v ∈ K) :
@@ -343,6 +364,86 @@ theorem mem_range_embed_iff (b : OrthonormalBasis (Fin k) ℝ K)
     rw [hgf]
     exact extend_restrict K _ hA
 
+/-- Concrete conjugation transports the embedded subgroup exactly. -/
+theorem conjugate_mem_range_embed_iff {L : Submodule ℝ (Vec n)}
+    (bK : OrthonormalBasis (Fin k) ℝ K) (bL : OrthonormalBasis (Fin k) ℝ L)
+    (V : SpecialOrthogonalGroup n)
+    (hV : K.map (isometryHom n V).toLinearMap = L) (A : SpecialOrthogonalGroup n) :
+    V * A * V⁻¹ ∈ (embed bL).range ↔ A ∈ (embed bK).range := by
+  rw [mem_range_embed_iff, mem_range_embed_iff]
+  simp only [map_mul, map_inv]
+  exact fix_orthogonal_conjugate_iff K L (isometryHom n V) hV (isometryHom n A)
+
+/-- Equal-dimensional rotation subgroups are conjugate inside SO(n), with an
+orientation-corrected transporter, independently of the chosen subspace bases. -/
+theorem exists_conjugating_ranges {L : Submodule ℝ (Vec n)}
+    (bK : OrthonormalBasis (Fin k) ℝ K) (bL : OrthonormalBasis (Fin k) ℝ L) :
+    ∃ V : SpecialOrthogonalGroup n, ∀ A : SpecialOrthogonalGroup n,
+      V * A * V⁻¹ ∈ (embed bL).range ↔ A ∈ (embed bK).range := by
+  have hdim : finrank ℝ K = finrank ℝ L := by
+    rw [Module.finrank_eq_card_basis bK.toBasis, Module.finrank_eq_card_basis bL.toBasis]
+  obtain ⟨e, he, hd⟩ := exists_special_isometry_map K L hdim
+  refine ⟨toSpecialOrthogonal e hd, ?_⟩
+  intro A
+  apply conjugate_mem_range_embed_iff bK bL
+  simpa only [isometryHom_toSpecialOrthogonal] using he
+
+/-- A normal subgroup containing the rotations of one k-plane contains
+those of every k-plane. The transporter lies in SO(n), not merely O(n). -/
+theorem range_le_of_normal {L : Submodule ℝ (Vec n)}
+    (bK : OrthonormalBasis (Fin k) ℝ K) (bL : OrthonormalBasis (Fin k) ℝ L)
+    (N : Subgroup (SpecialOrthogonalGroup n)) [hN : N.Normal]
+    (hK : (embed bK).range ≤ N) : (embed bL).range ≤ N := by
+  obtain ⟨V, hV⟩ := exists_conjugating_ranges bK bL
+  intro A hA
+  have hc : V⁻¹ * A * V ∈ (embed bK).range := (hV _).mp (by
+    simpa only [mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one] using hA)
+  have hn := hN.conj_mem _ (hK hc) V
+  simpa only [mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one] using hn
+
+/-- For a hyperplane, the image is precisely the stabilizer of its normal vector. -/
+theorem mem_range_embed_orthogonal_singleton_iff (v : Vec n)
+    (b : OrthonormalBasis (Fin k) ℝ (ℝ ∙ v)ᗮ) (A : SpecialOrthogonalGroup n) :
+    A ∈ (embed b).range ↔ isometryHom n A v = v := by
+  rw [mem_range_embed_iff, Submodule.orthogonal_orthogonal]
+  constructor
+  · intro h
+    exact h v (Submodule.mem_span_singleton_self v)
+  · intro h x hx
+    obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.mp hx
+    rw [map_smul, h]
+
+/-- The vector stabilizer is nontrivial already in SO(3): embed the actual
+half-turn -I₂, whose determinant is one and whose matrix is not identity. -/
+theorem exists_nontrivial_stabilizer_three (v : Vec 3) (hv : v ≠ 0) :
+    ∃ A : SpecialOrthogonalGroup 3, A ≠ 1 ∧ isometryHom 3 A v = v := by
+  letI : Fact (finrank ℝ (Vec 3) = 2 + 1) := ⟨by simp [Vec]⟩
+  let b : OrthonormalBasis (Fin 2) ℝ (ℝ ∙ v)ᗮ :=
+    OrthonormalBasis.fromOrthogonalSpanSingleton 2 hv
+  let A : SpecialOrthogonalGroup 2 := ⟨-1, by
+    constructor
+    · rw [Matrix.transpose_neg, Matrix.transpose_one, neg_mul_neg, one_mul]
+    · simp [Matrix.det_neg]⟩
+  have hA : A ≠ 1 := by
+    intro h
+    have h00 := congrArg (fun B : SpecialOrthogonalGroup 2 => B.val 0 0) h
+    change (-1 : Matrix (Fin 2) (Fin 2) ℝ) 0 0 = (1 : Matrix (Fin 2) (Fin 2) ℝ) 0 0 at h00
+    norm_num at h00
+  refine ⟨embed b A, ?_, ?_⟩
+  · intro h
+    apply hA
+    apply embed_injective b
+    simpa only [map_one] using h
+  · exact (mem_range_embed_orthogonal_singleton_iff v b (embed b A)).mp ⟨A, rfl⟩
+
+example : ∃ A : SpecialOrthogonalGroup 3, A ≠ 1 ∧
+    isometryHom 3 A (EuclideanSpace.single (0 : Fin 3) (1 : ℝ)) =
+      EuclideanSpace.single (0 : Fin 3) (1 : ℝ) := by
+  apply exists_nontrivial_stabilizer_three
+  intro h
+  have h0 := congrArg (fun v : Vec 3 => v 0) h
+  norm_num [PiLp.single_apply] at h0
+
 end ConcreteEmbedding
 
 #check extend
@@ -361,5 +462,11 @@ assert_pure_kernel det_inBasis
 assert_pure_kernel embed
 assert_pure_kernel embed_injective
 assert_pure_kernel mem_range_embed_iff
+assert_pure_kernel fix_orthogonal_conjugate_iff
+assert_pure_kernel conjugate_mem_range_embed_iff
+assert_pure_kernel exists_conjugating_ranges
+assert_pure_kernel range_le_of_normal
+assert_pure_kernel mem_range_embed_orthogonal_singleton_iff
+assert_pure_kernel exists_nontrivial_stabilizer_three
 
 end PhysProof.SpecialOrthogonalSubspace
