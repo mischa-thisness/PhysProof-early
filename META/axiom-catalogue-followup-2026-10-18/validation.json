@@ -1,0 +1,62 @@
+{
+  "author": "Codex axiom catalogue followup worker",
+  "session_id": null,
+  "investigation": "axiom-catalogue-followup-2026-10-18",
+  "base": "fce306c36a8d270bce3a42556088bc33bd95f6c7",
+  "checked_source_precursor": "d514e9fc052fbb09d79295adb3daca4306319896",
+  "source_unchanged_since_precursor": true,
+  "source_code_and_registry_strings_unchanged": true,
+  "historical_control4_byte_identical": true,
+  "canonical_lakefile_manifest_toolchain_root_module_unchanged": true,
+  "schema_counting_changes": false,
+  "fixture_mathematical_declarations": 0,
+  "build_environment": {
+    "PHYSPROOF_AGENT": "Codex axiom catalogue followup worker",
+    "PHYSPROOF_INVESTIGATION_ID": "axiom-catalogue-followup-2026-10-18",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "LAKE_NO_EMIT": "1"
+  },
+  "commands": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Axioms.MathLibDebt PhysProof.Util.AxiomCarriers",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "jobs": 2549,
+      "log": "META/axiom-catalogue-followup-2026-10-18/source-build01.log"
+    },
+    {
+      "command": "bash scripts/lake-build.sh -f META/axiom-catalogue-followup-2026-10-18/lakefile.toml AxiomRetirementControl HistoricalMinlosControl",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "jobs": 8345,
+      "live_guard": "specific son_simple_axiom rejection observed by guard_msgs",
+      "historical_control": "compiled successfully after genuine Minlos retirement",
+      "log": "META/axiom-catalogue-followup-2026-10-18/control-build01.log"
+    },
+    {
+      "command": "bash scripts/lake-build.sh -f META/axiom-catalogue-followup-2026-10-18/lakefile.toml MissingImportControl",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "failure_reason": "guard_msgs expected specific son_simple_axiom rejection but got no message after defining import omitted",
+      "log": "META/axiom-catalogue-followup-2026-10-18/missing-import-build01.log"
+    }
+  ],
+  "sha256": {
+    "PhysProof/Axioms/MathLibDebt.lean": "d705713124db3b0a81b6aa0825642fd67207c849b8d7f09dafe63e1510bfd34e",
+    "PhysProof/Util/AxiomCarriers.lean": "8644766c1520585382260919f2e998f4e454204f64f2e1c15ca6884578ca50a7",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "META/sturm-interlace-s906/probe_retired_negcontrol4.lean": "1fbe3022607bae4cef15f463f7d654baa4fd0c73ef8dd6e3c849915213cfb349",
+    "META/axiom-catalogue-followup-2026-10-18/AxiomRetirementControl.lean": "0d5674f3c1e03fd7a3005e1319c40115b3c0b268fda433e65790eab09aec6150",
+    "META/axiom-catalogue-followup-2026-10-18/MissingImportControl.lean": "3746761590cd8fea7cb198920a449348df592715dbd6e92a5f8babec6c9b0606",
+    "META/axiom-catalogue-followup-2026-10-18/lakefile.toml": "1f3b5dd31675391344f0e4781e441a3a012e3f1c488273fb9033687b3f0b189a",
+    "META/axiom-catalogue-followup-2026-10-18/check_preservation.py": "98388bd6f37d3f85eaaffe0ea74e36df7eb79eb347dc21e11f623a1e55633117",
+    "META/axiom-catalogue-followup-2026-10-18/source-build01.log": "6cca83abcbb793b67d41a651ec097b9d4a6c68a3f050d59a5db981101527822d",
+    "META/axiom-catalogue-followup-2026-10-18/control-build01.log": "5d0ac5fdc66986cba8caf73e17773942c496edc8e31396bef4088a4d0b54f9ec",
+    "META/axiom-catalogue-followup-2026-10-18/missing-import-build01.log": "5b46d1d6d3ddddf7b72271728fca3feef3917d65c36225474fd115b02d0e17ae"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "recorded_at": "2026-10-19T00:33:21.693104+00:00",
+  "status": "worker validation complete; integration/publication pending"
+}
