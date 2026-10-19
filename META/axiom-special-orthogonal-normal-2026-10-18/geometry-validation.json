@@ -1,0 +1,22 @@
+{
+  "stage": "checked geometric prerequisite; assembly still in progress",
+  "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "source_sha256": "86e99d21166c4855490da3cc1c3c02bc1d74eddd7a8c9234b13e1ada26b6e24c",
+  "validation": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal",
+  "log": "build08.log",
+  "result": "Build completed successfully (2418 jobs).",
+  "pure_kernel_guards": 13,
+  "controls": [
+    "nonidentity determinant-one half turn in dimension 3",
+    "minus identity in dimension 2 disproves omission of oddness"
+  ],
+  "failed_logs_preserved": [
+    "build01.log",
+    "build02.log",
+    "build04.log",
+    "build05.log",
+    "build06.log"
+  ],
+  "no_axioms_retired_yet": true,
+  "session_id": null
+}
