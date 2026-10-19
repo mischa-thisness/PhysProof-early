@@ -1,0 +1,86 @@
+{
+  "generated": "2026-10-19T00:55:57.083861+00:00",
+  "findings": [
+    {
+      "name": "arccos_trace_su2AdjointMatrix_su2AxisAngle",
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 4011,
+      "unused": [
+        "h0",
+        "hpi"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [trace_su2AdjointMatrix_su2AxisAngle]   have hcos : (1 + 2 * Real.cos (2 * \u03b8) - 1) / 2 = Real.cos (2 * \u03b8) := by ring   rw [hcos]   exact Real.arccos_cos"
+    },
+    {
+      "name": "dynkinType_rank_dim_classifies",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 710,
+      "unused": [
+        "hr",
+        "hd"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   cases \u03c3 <;> cases \u03c4 <;>     simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision] <;>     first       | rfl       | omega       | nlinarith  "
+    },
+    {
+      "name": "det_surjective_onto_U1",
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1381,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro z hz   have hz_conj : z * starRingEnd \u2102 z = 1 := by     have h := RCLike.mul_conj (K := \u2102) z     simp only [hz, one_pow, RCLike.ofReal_one] at h; exa"
+    },
+    {
+      "name": "dynkinType_dimCollision_sound",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 730,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   cases \u03c3 <;> cases \u03c4 <;>     simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]"
+    },
+    {
+      "name": "killingForm_negative_definite",
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1312,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro X hX   unfold killingForm            have hskew : X.val.conjTranspose = -X.val := X.prop.1            have hX_eq : X.val = -X.val.conjTranspose := by"
+    },
+    {
+      "name": "surj_of_trace_pos",
+      "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+      "line": 1265,
+      "unused": [
+        "htr"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set tr := R.val 0 0 + R.val 1 1 + R.val 2 2      set a := Real.sqrt ((1 + tr) / 4) with ha_def   have ha_pos : 0 < a := Real.sqrt_pos_of_pos (by linarith) "
+    }
+  ],
+  "stats": {
+    "total_findings": 6,
+    "findings_with_3plus": 0,
+    "high_confidence": 0,
+    "low_confidence": 6,
+    "high_confidence_3plus": 0
+  }
+}
