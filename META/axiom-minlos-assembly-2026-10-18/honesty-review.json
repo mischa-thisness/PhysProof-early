@@ -1,0 +1,26 @@
+{
+  "scanner_scope": "PhysProof/Analysis/Measure",
+  "high_severity_exfalso": 0,
+  "axiom_discharge_findings": 0,
+  "conditional_form_findings": 0,
+  "wrapper_findings": [
+    {
+      "name": "gram_schmidt_seminorm",
+      "review": "Transparent wrapper over proved induction gram_schmidt_seminorm_aux; no decomposition conclusion is assumed. Not done-counted."
+    }
+  ],
+  "unused_hypothesis_review": {
+    "bound_on_good_set.hR": "Used by positivity to ensure nonnegative absolute-value bound.",
+    "concentrationBadSetN_measure_bound.hR": "Used by positivity in abs_le_of_sq_le_sq.",
+    "nuclear_cylindrical_concentration.h\u03b5": "Used by linarith and positivity for positive error budgets and final strict inequality; epsilon=0 would falsely require measure<0.",
+    "quadratic_bound_outside.h\u03b4": "Used by field_simp/linarith for nonzero denominator and squared comparison.",
+    "gaussDensity_integrable'.h\u03c3": "Used by positivity to show 1/(2*sigma^2)>0.",
+    "gaussDensity_mul_quadForm_integrable'.h\u03c3": "Used by positivity to show positive Gaussian exponent and integrability bound.",
+    "half_le_levyKernel_two_div_mul_of_le_abs.hx": "Existing unchanged theorem; arithmetic tactics use the lower bound in establishing the scaled argument."
+  },
+  "reviewers": [
+    "Codex concentration subagent (four concentration premises and wrapper)",
+    "Codex assembly worker (support and unchanged extension tactic uses)"
+  ],
+  "limitations": "Heuristic scanners are not substitutes for typechecking or mathematical review."
+}

@@ -1,0 +1,162 @@
+{
+  "author": "Codex ScalarField axiom worker",
+  "investigation_id": "axiom-scalarfield-2026-10-18",
+  "session_id": null,
+  "recorded_at": "2026-10-18T23:04:26.880652+00:00",
+  "base": "738ac9695d006856147b3abe485aed8c36e7ecd3",
+  "branch": "codex/axiom-scalarfield-2026-10-18",
+  "worktree": "/home/mischa/.codex/worktrees/axiom-scalarfield/PhysProof",
+  "source_path": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+  "source_sha256": "0bacda88d05adbdd548f05d2489697c47cb3e05934a0ec16ceb6aa8556ec71cf",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.ScalarField",
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex ScalarField axiom worker",
+    "PHYSPROOF_INVESTIGATION_ID": "axiom-scalarfield-2026-10-18",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "LAKE_NO_EMIT": "1",
+    "LAKE_QUIET": "1"
+  },
+  "exit_code": 0,
+  "jobs": 8314,
+  "final_log": "META/axiom-scalarfield-2026-10-18/targeted-build-02.log",
+  "final_log_sha256": "9d6a18111927371b2e68876255754b77f61cc2a1e7ef5705b83c30d63492581c",
+  "first_build_log": "META/axiom-scalarfield-2026-10-18/targeted-build-01.log",
+  "first_build_exit_code": 0,
+  "axiom_closures": {
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "freeScalarField_poincareRep_axiom",
+      "freeScalarField_poincareRep_mul_axiom",
+      "freeScalarField_poincareRep_unitary_axiom"
+    ],
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "freeScalarField_energyMomentumOp_axiom",
+      "freeScalarField_poincareRep_axiom",
+      "freeScalarField_translations_generated_axiom"
+    ],
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_fieldMap_map_smul_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.freeScalarField_isWightman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "freeScalarField_covariance_axiom",
+      "freeScalarField_energyMomentumOp_axiom",
+      "freeScalarField_jointSpectralMeasure_axiom",
+      "freeScalarField_locality_axiom",
+      "freeScalarField_poincareRep_axiom",
+      "freeScalarField_poincareRep_domain_axiom",
+      "freeScalarField_poincareRep_mul_axiom",
+      "freeScalarField_poincareRep_unitary_axiom",
+      "freeScalarField_spectralCondition_axiom",
+      "freeScalarField_translations_generated_axiom",
+      "freeScalarField_vacuum_invariant_axiom",
+      "freeScalarField_vacuum_unique_axiom"
+    ],
+    "PhysProof.freeScalarField_massGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "freeScalarField_covariance_axiom",
+      "freeScalarField_energyMomentumOp_axiom",
+      "freeScalarField_jointSpectralMeasure_axiom",
+      "freeScalarField_locality_axiom",
+      "freeScalarField_poincareRep_axiom",
+      "freeScalarField_poincareRep_domain_axiom",
+      "freeScalarField_poincareRep_mul_axiom",
+      "freeScalarField_poincareRep_unitary_axiom",
+      "freeScalarField_spectralCondition_axiom",
+      "freeScalarField_translations_generated_axiom",
+      "freeScalarField_vacuum_invariant_axiom",
+      "freeScalarField_vacuum_unique_axiom"
+    ],
+    "PhysProof.freeScalarField_twoPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "freeScalarField_covariance_axiom",
+      "freeScalarField_energyMomentumOp_axiom",
+      "freeScalarField_jointSpectralMeasure_axiom",
+      "freeScalarField_locality_axiom",
+      "freeScalarField_poincareRep_axiom",
+      "freeScalarField_poincareRep_domain_axiom",
+      "freeScalarField_poincareRep_mul_axiom",
+      "freeScalarField_poincareRep_unitary_axiom",
+      "freeScalarField_spectralCondition_axiom",
+      "freeScalarField_translations_generated_axiom",
+      "freeScalarField_vacuum_invariant_axiom",
+      "freeScalarField_vacuum_unique_axiom"
+    ],
+    "PhysProof.freeScalarField_fieldMap_map_add_yields_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.freeScalarField": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "freeScalarField_covariance_axiom",
+      "freeScalarField_energyMomentumOp_axiom",
+      "freeScalarField_jointSpectralMeasure_axiom",
+      "freeScalarField_locality_axiom",
+      "freeScalarField_poincareRep_axiom",
+      "freeScalarField_poincareRep_domain_axiom",
+      "freeScalarField_poincareRep_mul_axiom",
+      "freeScalarField_poincareRep_unitary_axiom",
+      "freeScalarField_spectralCondition_axiom",
+      "freeScalarField_translations_generated_axiom",
+      "freeScalarField_vacuum_invariant_axiom",
+      "freeScalarField_vacuum_unique_axiom"
+    ]
+  },
+  "constructor_residual_project_axioms": [
+    "freeScalarField_covariance_axiom",
+    "freeScalarField_energyMomentumOp_axiom",
+    "freeScalarField_jointSpectralMeasure_axiom",
+    "freeScalarField_locality_axiom",
+    "freeScalarField_poincareRep_axiom",
+    "freeScalarField_poincareRep_domain_axiom",
+    "freeScalarField_poincareRep_mul_axiom",
+    "freeScalarField_poincareRep_unitary_axiom",
+    "freeScalarField_spectralCondition_axiom",
+    "freeScalarField_translations_generated_axiom",
+    "freeScalarField_vacuum_invariant_axiom",
+    "freeScalarField_vacuum_unique_axiom"
+  ],
+  "constructor_standard_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "guards": [
+    "assert_no_sorry on both retired declarations and whole constructor",
+    "assert_not_axiom on each retired declaration using itself",
+    "assert_not_axiom freeScalarField using each retired declaration"
+  ],
+  "controls": [
+    "Concrete positive mass m=1 identity and momentum self-adjointness instantiations",
+    "Zero continuous linear operator on complex scalars is multiplicative at identity but fails inner-product preservation"
+  ],
+  "limits": [
+    "Targeted incremental wrapper build with copied private cache; not a fresh clean replay and not a full-root build.",
+    "Two independent assumption eliminations, not a pure-kernel free-field construction. Twelve named project axioms remain.",
+    "No main integration or publication performed by this worker.",
+    "Inherited style/deprecation warnings remain; the new long-line warning was fixed."
+  ]
+}

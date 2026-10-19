@@ -1,0 +1,15 @@
+{
+  "attempt": "build-01",
+  "recorded_at": "2026-10-18T23:04:56.957558+00:00",
+  "head": "14c93c0a911a7da884b13d88e272f16285d0fa39",
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex Minlos concentration worker\" PHYSPROOF_INVESTIGATION_ID=axiom-minlos-concentration-2026-10-18 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LAKE_BUILD_LOG=META/axiom-minlos-concentration-2026-10-18/build-01.log bash scripts/lake-build.sh PhysProof.Analysis.Measure.MinlosConcentration",
+  "note": "Recorded just after wrapper launch; source files kept fixed for the entire compiler run.",
+  "sha256": {
+    "PhysProof/Analysis/Measure/MinlosConcentration.lean": "57d67fd29a2dc060bd63b904fac31504722a34ab6cf8ecb5025dcce826f8b090",
+    "PhysProof/Analysis/Measure/MinlosSupport.lean": "9f0afee3f98f6b8883ff396b32a2311bb247690d3e5ef674274f8f00b0b0d0c2",
+    "PhysProof/Analysis/Measure/CylindricalBasic.lean": "7673968ce4e427ffb50857e7f6446a69edad07d0ce240522f3ab3889a52ef59d",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  }
+}
