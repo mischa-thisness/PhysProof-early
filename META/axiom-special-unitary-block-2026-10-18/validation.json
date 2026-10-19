@@ -1,0 +1,67 @@
+{
+  "author": "Codex special unitary block worker",
+  "investigation_id": "axiom-special-unitary-block-2026-10-18",
+  "session_id": null,
+  "recorded_at": "2026-10-18T23:43:31.724730+00:00",
+  "base": "738ac9695d006856147b3abe485aed8c36e7ecd3",
+  "branch": "codex/axiom-special-unitary-block-2026-10-18",
+  "worktree": "/home/mischa/.codex/worktrees/axiom-special-unitary-block/PhysProof",
+  "source_path": "PhysProof/Algebra/LieGroup/SpecialUnitaryBlock.lean",
+  "source_sha256": "2a75e5d0dd98ae4e1ecf89f08e4f04977a463bda9249a57673b1bd7ef928485a",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex special unitary block worker",
+    "PHYSPROOF_INVESTIGATION_ID": "axiom-special-unitary-block-2026-10-18",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "LAKE_NO_EMIT": "1"
+  },
+  "final_build": "targeted-build05.log",
+  "final_exit_code": 0,
+  "final_jobs": 1989,
+  "source_unchanged_during_each_build": true,
+  "whole_project_build": false,
+  "clean_kernel_replay": false,
+  "new_axioms": 0,
+  "new_sorries": 0,
+  "pure_kernel_guards": [
+    "block_mem",
+    "instIsTopologicalGroup",
+    "embed",
+    "embed_injective",
+    "first_row",
+    "stabilizerSubgroup",
+    "lowerBlock_mem",
+    "equivStabilizer",
+    "equivStabilizer_mul",
+    "embed_negativeIdentityTwo_ne_one"
+  ],
+  "builds": [
+    {
+      "log": "targeted-build01.log",
+      "sha256": "ebe14d962d15dec52d666b25ac744ffeee8dad421f53653f69b4e4552c912271",
+      "exit_code": 1
+    },
+    {
+      "log": "targeted-build02.log",
+      "sha256": "953467eac2b3f1c2a92fe5c6fbb1714147b6b2b2443198355bfc2baba6c023da",
+      "exit_code": 1
+    },
+    {
+      "log": "targeted-build03.log",
+      "sha256": "03b50f020f7f23a8080da3ba5e2ef0480ba776ecf3c9c1b82b2acc6c39b0becf",
+      "exit_code": 1
+    },
+    {
+      "log": "targeted-build04.log",
+      "sha256": "704455388a2fd4b62c8b596bdc26be3c9e0e8763f44d82b46e3ee70a739c835e",
+      "exit_code": 0
+    },
+    {
+      "log": "targeted-build05.log",
+      "sha256": "43b971284a82494aefc741f2e62f27db6682f7a8e3b705801fb07398fe6cdafe",
+      "exit_code": 0
+    }
+  ]
+}

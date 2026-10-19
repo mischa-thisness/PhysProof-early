@@ -1,0 +1,35 @@
+{
+  "investigation_id": "axiom-scalarfield-2026-10-18",
+  "author": "Codex ScalarField axiom worker",
+  "recorded_at": "2026-10-18T22:52:35.424441+00:00",
+  "base": "738ac9695d006856147b3abe485aed8c36e7ecd3",
+  "source_path": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+  "source_before_sha256": "4a5c4e4d1964c259dd54f1af67106e39fa98c717d7bfbb2904e92de121502223",
+  "source_after_sha256": "0bacda88d05adbdd548f05d2489697c47cb3e05934a0ec16ceb6aa8556ec71cf",
+  "statements": [
+    {
+      "name": "freeScalarField_poincareRep_one_axiom",
+      "statement_unchanged": true,
+      "statement": "freeScalarField_poincareRep_one_axiom (m : \u211d) (hm : 0 < m) :\n    freeScalarField_poincareRep_axiom m hm 1 = 1"
+    },
+    {
+      "name": "freeScalarField_momentum_selfAdjoint_axiom",
+      "statement_unchanged": true,
+      "statement": "freeScalarField_momentum_selfAdjoint_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (\u03bc : Fin 4), (freeScalarField_energyMomentumOp_axiom m hm \u03bc).IsSelfAdjoint"
+    },
+    {
+      "name": "freeScalarField_translations_generated_axiom",
+      "statement_unchanged": true,
+      "statement": "freeScalarField_translations_generated_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (\u03bc : Fin 4),\n      \u2203 (G : StronglyContUnitaryGroup (ScalarFockSpace m hm)),\n        (\u2200 t : \u211d, (G.U t).toClm =\n          freeScalarField_poincareRep_axiom m hm\n            ((Pi.single \u03bc t : MinkowskiSpace), 1)) \u2227\n        G.generator.IsExtensionOf\n          (freeScalarField_energyMomentumOp_axiom m hm \u03bc) \u2227\n        (freeScalarField_energyMomentumOp_axiom m hm \u03bc).IsExtensionOf\n          G.generator"
+    }
+  ],
+  "note": "Source-level signature equality; elaboration and axiom-closure evidence will be recorded separately.",
+  "finalized_at": "2026-10-18T23:04:26.877302+00:00",
+  "opaque_constructors_unchanged": {
+    "freeScalarField_poincareRep_axiom": true,
+    "freeScalarField_energyMomentumOp_axiom": true
+  },
+  "freeScalarField_constructor_body_unchanged": true,
+  "private_axiom_declarations_before": 14,
+  "private_axiom_declarations_after": 12
+}
