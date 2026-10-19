@@ -1,0 +1,32 @@
+{
+  "dashboard/package-lock.json": {
+    "candidate_sha256": "9d2778c3b89ba2e0f58ca30f01c8863914606506774326e7253bd096e032e424",
+    "cache_owner_sha256": "9d2778c3b89ba2e0f58ca30f01c8863914606506774326e7253bd096e032e424",
+    "equal": true
+  },
+  "tests/package-lock.json": {
+    "candidate_sha256": "cf054271f2160c6d1e2d2d85546ff4de76ebe97e7525ab76a056a69f9cab5e4d",
+    "cache_owner_sha256": "cf054271f2160c6d1e2d2d85546ff4de76ebe97e7525ab76a056a69f9cab5e4d",
+    "equal": true
+  },
+  "runtime_cache_discrepancy": {
+    "wrangler_expected": "4.94.0",
+    "wrangler_observed": "4.85.0",
+    "action": "Stopped owned snapshot server and reinstalling snapshot dashboard dependencies with npm ci before smoke"
+  },
+  "wrangler": {
+    "expected": "4.94.0",
+    "actual": "4.94.0",
+    "matches_lock": true
+  },
+  "esbuild": {
+    "expected": "0.25.12",
+    "actual": "0.25.12",
+    "matches_lock": true
+  },
+  "puppeteer": {
+    "expected": "23.11.1",
+    "actual": "23.11.1",
+    "matches_lock": true
+  }
+}
