@@ -1,0 +1,51 @@
+{
+  "recorded_at": "2026-10-19T02:19:11.334483+00:00",
+  "author": "Codex exact lattice assembly worker",
+  "source": "PhysProof/Targets/SpectralGapUndecidability.lean",
+  "source_sha256": "9f63a4c3956b6a60bfb9292e30e561caafbf163c869fc568dec8e0e52d7010f6",
+  "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "original_statement_preserved": true,
+  "all_original_preexisting_executable_code_preserved": true,
+  "method": "Nested-comment-aware prefix comparison excluding imports/whitespace; exact private binders and conclusion checked separately.",
+  "build": "META/axiom-lattice-assembly-2026-10-18/build19.log",
+  "build_sha256": "3daba30841aadd8aed5e09b00ebf7313da23dd4f2b63d88cc33518b3773e3a90",
+  "jobs": 3374,
+  "exit_code": 0,
+  "strict_kernel_guards": 24,
+  "public_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "owned_warnings": 0,
+  "owned_honesty_findings": {
+    "detect-axiom-discharge": [],
+    "detect-conditional-form": [],
+    "detect-exfalso-vacuous": [],
+    "detect-unused-hypothesis": []
+  },
+  "preexisting_findings_preserved": {
+    "detect-axiom-discharge": [],
+    "detect-conditional-form": [
+      {
+        "name": "spectral_gap_halting_reduction",
+        "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+        "line": 610,
+        "classification": "CONDITIONAL-FORM",
+        "reason": "Anonymous constructor with 3/3 elements from hypotheses: encode, h_comp, h_halting",
+        "self_annotated": true,
+        "counted_as_done": false
+      }
+    ],
+    "detect-exfalso-vacuous": [],
+    "detect-unused-hypothesis": []
+  },
+  "retirements": [
+    "finite_lattice_gap_decidable_axiom"
+  ],
+  "limitations": [
+    "Fixed finite-L decision, not a uniform thermodynamic gap or a practical runtime bound",
+    "Targeted local build, not combined full build or independent clean replay",
+    "No main integration/publication; Gemini remains integrator"
+  ]
+}

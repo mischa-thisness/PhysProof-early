@@ -1,0 +1,194 @@
+{
+  "generated": "2026-10-19T02:16:50.703664+00:00",
+  "findings": [
+    {
+      "name": "neural_yangmills_gap_bound",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 1284,
+      "unused": [
+        "h\u03b4"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "high",
+      "self_annotated": true,
+      "proof_preview": "by   obtain \u27e8\u0394, hgap, _\u27e9 := h_continuum   exact \u27e8\u0394, hgap\u27e9"
+    },
+    {
+      "name": "rt_subadditivity",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 304,
+      "unused": [
+        "haA",
+        "haB"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold ryuTakayanagiEntropy   rw [\u2190 add_div]   apply div_le_div_of_nonneg_right hmin   linarith [setup.G_pos]"
+    },
+    {
+      "name": "universal_approximation_scalar_unconditional",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 629,
+      "unused": [
+        "hab",
+        "h\u03b5"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by      have hcpt : IsCompact (Set.Icc a b) := isCompact_Icc   have hunif : UniformContinuousOn f (Set.Icc a b) :=     hcpt.uniformContinuousOn_of_continuous hf"
+    },
+    {
+      "name": "cybenkoMLP_eq_PL_of_le",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 389,
+      "unused": [
+        "hx"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold cybenkoMLP cybenkoPL   have hre : relu (x - a) = x - a := relu_eq_of_pos (by linarith)   have hle : relu (a - x) = 0 := relu_eq_zero_of_neg (by lina"
+    },
+    {
+      "name": "cybenkoPL_linear_on_subinterval",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 433,
+      "unused": [
+        "hi"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hh_ne : h \u2260 0 := ne_of_gt hh   have hi_le : i \u2264 N - 1 := by omega   unfold cybenkoPL      rw [show (y 0 + cybenkoSlope h y 0 * (x - a)) = cybenkoSegme"
+    },
+    {
+      "name": "cybenkoSegment_succ",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 409,
+      "unused": [
+        "hh"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold cybenkoSegment cybenkoSlopeDelta cybenkoSlope   push_cast   field_simp   ring"
+    },
+    {
+      "name": "forwardAdjacent_asymm",
+      "file": "PhysProof/Targets/GridCircuitBoundary.lean",
+      "line": 31,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   simp only [ForwardAdjacent] at *   omega"
+    },
+    {
+      "name": "landauerBound_pos",
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 458,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold landauerBound   have hlog2 : (0 : \u211d) < Real.log 2 := Real.log_pos (by norm_num)   positivity"
+    },
+    {
+      "name": "lattice_massGap_uniform_hbound_unsatisfiable",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1556,
+      "unused": [
+        "h\u0394\u2080"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "G) (N := _N) _\u03b2 a trace n htrace \u2265 \u0394\u2080) := by   intro hall      set C : \u211d := -Real.log (transferMatrix_secondEigenvalue (G := G) (N := _N) _\u03b2 trace n htrace /   "
+    },
+    {
+      "name": "linear_interp_error_bound",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 484,
+      "unused": [
+        "ht\u2081"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h_eq : t * yR + (1 - t) * yL - fx = t * (yR - fx) + (1 - t) * (yL - fx) := by ring   rw [h_eq]   calc |t * (yR - fx) + (1 - t) * (yL - fx)|       \u2264 |t"
+    },
+    {
+      "name": "mathlib_debt_spectralMeasure_Ici_nonzero_of_excited",
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 590,
+      "unused": [
+        "h\u0394_pos"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by      rcases lt_or_eq_of_le hr_ge with hr_strict | hr_eq   \u00b7      set \u03b5 := (r - \u0394) / 2 with h\u03b5_def     have h\u03b5_pos : 0 < \u03b5 := by       simp only [h\u03b5_def]; lin"
+    },
+    {
+      "name": "reluMLP_cybenko_eq",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 531,
+      "unused": [
+        "hN"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by      unfold reluMLP cybenkoMLP cybenkoW\u2081 cybenkoB\u2081 cybenkoW\u2082 cybenkoB\u2082   simp only [Fin.sum_univ_one, Fin.val_zero]         set G : \u2115 \u2192 \u211d := fun j =>     (if"
+    },
+    {
+      "name": "spectrum_avoids_gap",
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 221,
+      "unused": [
+        "hr_lt"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by      have h\u0394r : 0 < \u0394 - r := by linarith   set \u03b5 := min r (\u0394 - r) / 2 with h\u03b5_def   have h\u03b5_pos : 0 < \u03b5 := by positivity      have hE_nonzero := hE_support r"
+    },
+    {
+      "name": "spectrum_avoids_gapB",
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 353,
+      "unused": [
+        "hr_lt"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h\u0394r : 0 < \u0394 - r := by linarith   set \u03b5 := min r (\u0394 - r) / 2 with h\u03b5_def   have h\u03b5_pos : 0 < \u03b5 := by positivity   have hE_nonzero := hE_support r hr_sp"
+    },
+    {
+      "name": "vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le",
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 698,
+      "unused": [
+        "hB"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply vonNeumannEntropy_le_linear_boundary_of_boundary_le \u03a9 h\u03a9   linarith [boundary_le_add_boundary_symmDiff A B]"
+    }
+  ],
+  "stats": {
+    "total_findings": 15,
+    "findings_with_3plus": 0,
+    "high_confidence": 1,
+    "low_confidence": 14,
+    "high_confidence_3plus": 0
+  }
+}
