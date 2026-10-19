@@ -818,6 +818,11 @@ def mathlibDebtItems : List String :=
     -- | --     proof in MassGapFromLattice.lean then closes via
     -- | --     Cauchy-Schwarz on the product measure (consumer: charter
     -- | --     Layer 10 lattice gauge theory).
+    -- RETIRED 2026-10-19: exact theorem, preserving the original fixed-L
+    -- ComputablePred statement and descriptor. Effective Gaussian-integer
+    -- assembly, determinants and guarded Jacobi mesh counts prove the gap test;
+    -- positive denominator scaling preserves ordered eigenvalue multiplicities.
+    -- Standard Lean foundations only. The registry key and historical plan remain.
     "finite_lattice_gap_decidable_axiom",
       -- Session 239 (docstring-declared Mathlib debt; ledgered s647).
       -- Decidability of the FINITE-volume spectral gap: for fixed
