@@ -1,0 +1,77 @@
+{
+  "source": "PhysProof/Foundations/ComputableAnalysis/EncodedGaussianMatrix.lean",
+  "sha256": "815dca5bf3a16850f694b631a27dfdffae5bd3fc70a286d8191be5777da213a6",
+  "scoped_copy": "/home/mischa/.cache/physproof-encoded-gaussian-matrix-scan/EncodedGaussianMatrix.lean",
+  "scans": [
+    {
+      "scanner": "conditional-form",
+      "exit": 0,
+      "report": "conditional-form.json",
+      "result": {
+        "generated": "2026-10-19T02:01:31.418002+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 53,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      }
+    },
+    {
+      "scanner": "axiom-discharge",
+      "exit": 0,
+      "report": "axiom-discharge.json",
+      "result": {
+        "generated": "2026-10-19T02:01:31.414641+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "findings": []
+      }
+    },
+    {
+      "scanner": "exfalso-vacuous",
+      "exit": 0,
+      "report": "exfalso-vacuous.json",
+      "result": {
+        "generated": "2026-10-19T02:01:31.401537+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      }
+    },
+    {
+      "scanner": "degenerate-witness",
+      "exit": 0,
+      "report": "degenerate-witness.json",
+      "result": {
+        "generated": "2026-10-19T02:01:31.414448+00:00",
+        "root": "/home/mischa/.cache/physproof-encoded-gaussian-matrix-scan",
+        "registry": null,
+        "mode_a_findings": [],
+        "mode_b_findings": [],
+        "registry_violations": [],
+        "stats": {
+          "files_scanned": 1,
+          "done_theorems_scanned": 53,
+          "open_sorries_checked": 0,
+          "registry_entries": 0,
+          "registry_missing": true,
+          "sorry_db_loaded": false,
+          "stub_structures": [],
+          "stub_types_resolved": {},
+          "mode_a_count": 0,
+          "mode_b_count": 0,
+          "registry_violation_count": 0,
+          "mode_b_critical": 0
+        }
+      }
+    }
+  ]
+}
