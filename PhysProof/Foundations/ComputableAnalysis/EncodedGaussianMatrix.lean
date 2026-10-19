@@ -14,6 +14,10 @@ import Mathlib.Algebra.BigOperators.Fin
 Flat integer-pair data carry a matrix of an explicitly supplied dimension.
 Entries beyond the supplied list are zero. Arithmetic on the pairs is connected
 to Mathlib's Gaussian-integer ring without installing a new encoding instance.
+The finite permutation algorithm is proved equal to the actual determinant.
+Shifted leading blocks support exact nonzero and sign tests on its real part.
+These are primitive-recursive functions, without an efficiency claim: the
+permutation enumeration grows factorially. No spectral-gap assertion is made here.
 -/
 
 namespace PhysProof.EncodedGaussianMatrix
@@ -477,6 +481,13 @@ theorem determinant_zero_dimension (l : List Code) : determinant (0, l) = (1, 0)
 theorem complexControl_shifted :
     determinant (leadingShift complexControl 2 1 2) = (11, 0) := by rfl
 
+/-- Both sign boundaries occur for actual matrices, including a singular one. -/
+theorem complexControl_negative_shift :
+    determinant (leadingShift complexControl 2 2 1) = (-1, 0) := by rfl
+
+theorem singular_control :
+    determinant (2, [(1, 0), (0, 0), (0, 0), (0, 0)]) = (0, 0) := by rfl
+
 theorem zero_padding_control : entry (2, [(3, 4)]) 1 1 = (0, 0) := rfl
 
 assert_pure_kernel complexControl_determinant
@@ -485,6 +496,8 @@ assert_pure_kernel nonHermitian_control
 assert_pure_kernel determinant_zero_dimension
 assert_pure_kernel complexControl_shifted
 assert_pure_kernel zero_padding_control
+assert_pure_kernel complexControl_negative_shift
+assert_pure_kernel singular_control
 
 assert_pure_kernel toComplexMatrix_leadingShift
 assert_pure_kernel primrec_shiftDeterminant
@@ -513,6 +526,10 @@ assert_pure_kernel primrec_permutations
 
 #check toMatrix
 #check primrec_entry
+#check primrec_shiftDeterminant
+#check toComplexMatrix_leadingShift
+#print axioms toGaussian_determinant
+#print axioms primrec_shiftDeterminant
 assert_pure_kernel toGaussian_mul
 assert_pure_kernel primrec_add
 assert_pure_kernel primrec_neg
