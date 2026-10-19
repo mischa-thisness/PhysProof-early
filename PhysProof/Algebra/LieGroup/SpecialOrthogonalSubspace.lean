@@ -1,0 +1,365 @@
+/-
+Copyright (c) 2026 PhysProof Contributors. All rights reserved.
+
+Extension by identity of orthogonal maps on a subspace, including the
+faithful embedding, determinant, and image characterization.
+-/
+
+import PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import PhysProof.Util.AssertPureKernel
+
+noncomputable section
+
+namespace PhysProof.SpecialOrthogonalSubspace
+
+open Module Submodule
+
+section Extension
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+
+/-- Extend an orthogonal map on `K` by identity on its orthogonal complement.
+This is the faithful subgroup embedding underlying rotations supported on K. -/
+def extend (K : Submodule ℝ E) : (K ≃ₗᵢ[ℝ] K) →* (E ≃ₗᵢ[ℝ] E) where
+  toFun f := (K.orthogonalDecomposition.trans
+    (LinearIsometryEquiv.withLpProdCongr 2 f (LinearIsometryEquiv.refl ℝ Kᗮ))).trans
+    K.orthogonalDecomposition.symm
+  map_one' := by
+    ext x
+    simp [LinearIsometryEquiv.withLpProdCongr_apply]
+  map_mul' f g := by
+    ext x
+    simp only [LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.coe_mul,
+      Function.comp_apply, LinearIsometryEquiv.apply_symm_apply]
+    rfl
+
+/-- Explicit action of extension by identity in the orthogonal decomposition. -/
+theorem extend_apply (K : Submodule ℝ E) (f : K ≃ₗᵢ[ℝ] K) (x : E) :
+    extend K f x = (f (K.orthogonalProjection x) : E) +
+      (Kᗮ.orthogonalProjection x : E) := by
+  simp [extend, Submodule.orthogonalDecomposition_apply,
+    LinearIsometryEquiv.withLpProdCongr_apply]
+
+/-- The extension agrees with the original map on its subspace. -/
+@[simp] theorem extend_apply_mem (K : Submodule ℝ E) (f : K ≃ₗᵢ[ℝ] K) (x : K) :
+    extend K f x = (f x : E) := by
+  rw [extend_apply]
+  simp [Submodule.orthogonalProjection_mem_subspace_eq_self,
+    Submodule.orthogonalProjection_mem_subspace_orthogonalComplement_eq_zero]
+
+/-- The extension fixes the orthogonal complement pointwise. -/
+theorem extend_apply_orthogonal (K : Submodule ℝ E) (f : K ≃ₗᵢ[ℝ] K)
+    (x : E) (hx : x ∈ Kᗮ) : extend K f x = x := by
+  rw [extend_apply]
+  have hk : K.orthogonalProjection x = 0 :=
+    Submodule.orthogonalProjection_mem_subspace_orthogonalComplement_eq_zero hx
+  have ho : Kᗮ.orthogonalProjection x = ⟨x, hx⟩ :=
+    Submodule.orthogonalProjection_mem_subspace_eq_self ⟨x, hx⟩
+  rw [hk, ho]
+  simp
+
+/-- Extension by identity is faithful. -/
+theorem extend_injective (K : Submodule ℝ E) : Function.Injective (extend K) := by
+  intro f g h
+  ext x
+  simpa using congr_arg (fun e : E ≃ₗᵢ[ℝ] E => e (x : E)) h
+
+/-- Orthogonal maps agreeing on a subspace and its orthogonal complement agree everywhere. -/
+theorem ext_of_subspace_orthogonal (K : Submodule ℝ E) (f g : E ≃ₗᵢ[ℝ] E)
+    (hK : ∀ x ∈ K, f x = g x) (hKo : ∀ x ∈ Kᗮ, f x = g x) : f = g := by
+  ext x
+  obtain ⟨y, hy, z, hz, rfl⟩ := K.exists_add_mem_mem_orthogonal x
+  rw [map_add, map_add, hK y hy, hKo z hz]
+
+/-- Fixing K⊥ forces preservation of K, since inner products are preserved. -/
+theorem map_mem_of_fix_orthogonal (K : Submodule ℝ E) (g : E ≃ₗᵢ[ℝ] E)
+    (hg : ∀ x ∈ Kᗮ, g x = x) (x : E) (hx : x ∈ K) : g x ∈ K := by
+  rw [← K.orthogonal_orthogonal]
+  intro y hy
+  rw [← hg y hy, g.inner_map_map]
+  simpa only [real_inner_comm] using (K.mem_orthogonal y).mp hy x hx
+
+omit [FiniteDimensional ℝ E] in
+/-- The inverse also fixes the same orthogonal complement. -/
+theorem symm_fix_orthogonal (K : Submodule ℝ E) (g : E ≃ₗᵢ[ℝ] E)
+    (hg : ∀ x ∈ Kᗮ, g x = x) : ∀ x ∈ Kᗮ, g.symm x = x := by
+  intro x hx
+  calc
+    g.symm x = g.symm (g x) := congr_arg g.symm (hg x hx).symm
+    _ = x := g.symm_apply_apply x
+
+/-- Restrict an ambient orthogonal map fixing K⊥ to an orthogonal map on K. -/
+def restrict (K : Submodule ℝ E) (g : E ≃ₗᵢ[ℝ] E)
+    (hg : ∀ x ∈ Kᗮ, g x = x) : K ≃ₗᵢ[ℝ] K where
+  toFun x := ⟨g x, map_mem_of_fix_orthogonal K g hg x x.prop⟩
+  invFun x := ⟨g.symm x, map_mem_of_fix_orthogonal K g.symm
+    (symm_fix_orthogonal K g hg) x x.prop⟩
+  left_inv x := by ext; exact g.symm_apply_apply x
+  right_inv x := by ext; exact g.apply_symm_apply x
+  map_add' x y := by ext; exact g.map_add x y
+  map_smul' r x := by ext; exact g.map_smul r x
+  norm_map' x := g.norm_map x
+
+/-- Extending a restricted map recovers the original map exactly. -/
+@[simp] theorem extend_restrict (K : Submodule ℝ E) (g : E ≃ₗᵢ[ℝ] E)
+    (hg : ∀ x ∈ Kᗮ, g x = x) : extend K (restrict K g hg) = g := by
+  apply ext_of_subspace_orthogonal K
+  · intro x hx
+    exact extend_apply_mem K (restrict K g hg) ⟨x, hx⟩
+  · intro x hx
+    rw [extend_apply_orthogonal K _ x hx, hg x hx]
+
+/-- The image of extension is exactly the pointwise stabilizer of K⊥. -/
+theorem exists_extend_iff (K : Submodule ℝ E) (g : E ≃ₗᵢ[ℝ] E) :
+    (∃ f : K ≃ₗᵢ[ℝ] K, extend K f = g) ↔ ∀ x ∈ Kᗮ, g x = x := by
+  constructor
+  · rintro ⟨f, rfl⟩
+    exact extend_apply_orthogonal K f
+  · intro hg
+    exact ⟨restrict K g hg, extend_restrict K g hg⟩
+
+/-- Extending by identity does not change the determinant. -/
+theorem det_extend (K : Submodule ℝ E) (f : K ≃ₗᵢ[ℝ] K) :
+    LinearMap.det (extend K f).toLinearMap = LinearMap.det f.toLinearMap := by
+  let e := K.prodEquivOfIsCompl Kᗮ K.isCompl_orthogonal_of_hasOrthogonalProjection
+  have hmap : (extend K f).toLinearMap =
+      e.toLinearMap ∘ₗ (f.toLinearMap.prodMap (LinearMap.id : Kᗮ →ₗ[ℝ] Kᗮ)) ∘ₗ
+        e.symm.toLinearMap := by
+    ext x
+    rfl
+  rw [hmap, LinearMap.det_conj, LinearMap.det_prodMap]
+  simp
+
+end Extension
+
+section Transport
+
+variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F]
+
+/-- Extension by identity commutes with orthogonal change of ambient coordinates.
+The subspace map transports the original action, while the ambient map transports
+its pointwise-fixed orthogonal complement. -/
+theorem extend_conjugate (K : Submodule ℝ E) (e : E ≃ₗᵢ[ℝ] F)
+    (f : K ≃ₗᵢ[ℝ] K) :
+    extend (K.map e.toLinearMap)
+      (((LinearIsometryEquiv.submoduleMap K e).symm.trans f).trans
+        (LinearIsometryEquiv.submoduleMap K e)) =
+      (e.symm.trans (extend K f)).trans e := by
+  let eK := LinearIsometryEquiv.submoduleMap K e
+  apply ext_of_subspace_orthogonal (K.map e.toLinearMap)
+  · intro x hx
+    obtain ⟨y, hy, rfl⟩ := Submodule.mem_map.mp hx
+    have h := extend_apply_mem (K.map e.toLinearMap)
+      ((eK.symm.trans f).trans eK) (eK ⟨y, hy⟩)
+    change extend (K.map e.toLinearMap) _ (e y) =
+      e (f (eK.symm (eK ⟨y, hy⟩))) at h
+    rw [eK.symm_apply_apply] at h
+    change extend (K.map e.toLinearMap) _ (e y) = e (extend K f (e.symm (e y)))
+    rw [e.symm_apply_apply]
+    exact h.trans (congr_arg e (extend_apply_mem K f ⟨y, hy⟩).symm)
+  · intro x hx
+    rw [extend_apply_orthogonal _ _ x hx]
+    rw [← K.map_orthogonal_equiv e] at hx
+    obtain ⟨y, hy, rfl⟩ := Submodule.mem_map.mp hx
+    simp [LinearIsometryEquiv.trans_apply, extend_apply_orthogonal K f y hy]
+
+end Transport
+
+section SubspaceTransport
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+
+/-- Equal-dimensional Euclidean subspaces are carried to each other by an
+ambient orthogonal map. The orientation can subsequently be corrected while
+preserving the source subspace. -/
+theorem exists_isometry_map (K L : Submodule ℝ E)
+    (h : finrank ℝ K = finrank ℝ L) :
+    ∃ e : E ≃ₗᵢ[ℝ] E, K.map e.toLinearMap = L := by
+  let eKL : K ≃ₗᵢ[ℝ] L := (stdOrthonormalBasis ℝ K).repr.trans
+    ((stdOrthonormalBasis ℝ L).reindex (finCongr h.symm)).repr.symm
+  let f : K →ₗᵢ[ℝ] E := L.subtypeₗᵢ.comp eKL.toLinearIsometry
+  let e : E ≃ₗᵢ[ℝ] E := f.extend.toLinearIsometryEquiv rfl
+  refine ⟨e, ?_⟩
+  ext x
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    change f.extend y ∈ L
+    rw [show f.extend y = f ⟨y, hy⟩ from f.extend_apply ⟨y, hy⟩]
+    exact (eKL ⟨y, hy⟩).prop
+  · intro hx
+    refine ⟨eKL.symm ⟨x, hx⟩, (eKL.symm ⟨x, hx⟩).prop, ?_⟩
+    change f.extend (eKL.symm ⟨x, hx⟩) = x
+    rw [f.extend_apply]
+    change (eKL (eKL.symm ⟨x, hx⟩) : E) = x
+    rw [eKL.apply_symm_apply]
+
+/-- A hyperplane reflection with normal in K preserves K as a subspace.
+This corrects orientation without changing the transported subspace. -/
+theorem map_reflection_eq_self_of_mem (K : Submodule ℝ E) (v : E) (hv : v ∈ K) :
+    K.map ((ℝ ∙ v)ᗮ.reflection.toLinearMap) = K := by
+  have hpres (x : E) (hx : x ∈ K) : (ℝ ∙ v)ᗮ.reflection x ∈ K := by
+    rw [Submodule.reflection_orthogonal_apply, Submodule.reflection_singleton_apply]
+    exact K.neg_mem (K.sub_mem (K.toAddSubgroup.nsmul_mem (K.smul_mem _ hv) 2) hx)
+  ext x
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    exact hpres y hy
+  · intro hx
+    exact ⟨(ℝ ∙ v)ᗮ.reflection x, hpres x hx,
+      Submodule.reflection_reflection _ x⟩
+
+end SubspaceTransport
+
+section Orientation
+
+open SpecialOrthogonalReflections
+
+/-- Equal-dimensional Euclidean subspaces admit an orientation-preserving
+ambient orthogonal transporter. This concerns subgroup ranges, and does not
+claim every orthogonal conjugation is an inner SO(n) automorphism. -/
+theorem exists_special_isometry_map {n : ℕ} (K L : Submodule ℝ (Vec n))
+    (h : finrank ℝ K = finrank ℝ L) :
+    ∃ e : Vec n ≃ₗᵢ[ℝ] Vec n,
+      K.map e.toLinearMap = L ∧ LinearMap.det e.toLinearMap = 1 := by
+  by_cases hK : K = ⊥
+  · have hLdim : finrank ℝ L = 0 := h.symm.trans (by rw [hK, finrank_bot])
+    have hL : L = ⊥ := Submodule.finrank_eq_zero.mp hLdim
+    refine ⟨LinearIsometryEquiv.refl ℝ _, ?_, ?_⟩
+    · simp [hK, hL]
+    · exact LinearMap.det_id
+  obtain ⟨e, he⟩ := exists_isometry_map K L h
+  have hd : LinearMap.det e.toLinearMap = 1 ∨ LinearMap.det e.toLinearMap = -1 := by
+    have ht := congr_arg Matrix.det (matrixHom_orthogonal e)
+    simp only [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one, matrixHom_det] at ht
+    exact sq_eq_one_iff.mp (by simpa only [pow_two] using ht)
+  rcases hd with hd | hd
+  · exact ⟨e, he, hd⟩
+  obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hK
+  let q := (ℝ ∙ v)ᗮ.reflection
+  have hq : K.map q.toLinearMap = K := map_reflection_eq_self_of_mem K v hv
+  have hqd : LinearMap.det q.toLinearMap = -1 := by
+    rw [← matrixHom_det]
+    exact reflectionMatrix_det hv0
+  refine ⟨q.trans e, ?_, ?_⟩
+  · change K.map (e.toLinearMap ∘ₗ q.toLinearMap) = L
+    rw [Submodule.map_comp, hq, he]
+  · change LinearMap.det (e.toLinearMap ∘ₗ q.toLinearMap) = 1
+    rw [LinearMap.det_comp, hd, hqd]
+    norm_num
+
+end Orientation
+
+section ConcreteEmbedding
+
+open SpecialOrthogonalReflections
+
+variable {n k : ℕ} {K : Submodule ℝ (Vec n)}
+
+/-- Change coordinates from Euclidean space to a subspace orthonormal basis. -/
+def inBasis (b : OrthonormalBasis (Fin k) ℝ K) :
+    (Vec k ≃ₗᵢ[ℝ] Vec k) →* (K ≃ₗᵢ[ℝ] K) where
+  toFun e := (b.repr.trans e).trans b.repr.symm
+  map_one' := by
+    apply LinearIsometryEquiv.ext
+    intro x
+    exact b.repr.symm_apply_apply x
+  map_mul' e f := by
+    ext x
+    simp only [LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.coe_mul,
+      Function.comp_apply, LinearIsometryEquiv.apply_symm_apply]
+
+theorem inBasis_injective (b : OrthonormalBasis (Fin k) ℝ K) :
+    Function.Injective (inBasis b) := by
+  intro e f h
+  apply LinearIsometryEquiv.ext
+  intro x
+  have hx := congrArg (fun g : K ≃ₗᵢ[ℝ] K => b.repr (g (b.repr.symm x))) h
+  simpa [inBasis] using hx
+
+/-- Orthonormal change of basis preserves determinant. -/
+theorem det_inBasis (b : OrthonormalBasis (Fin k) ℝ K) (e : Vec k ≃ₗᵢ[ℝ] Vec k) :
+    LinearMap.det (inBasis b e).toLinearMap = LinearMap.det e.toLinearMap := by
+  change LinearMap.det (b.repr.symm.toLinearEquiv.toLinearMap ∘ₗ e.toLinearMap ∘ₗ
+    b.repr.symm.toLinearEquiv.symm.toLinearMap) = _
+  exact LinearMap.det_conj _ _
+
+/-- Faithful inclusion of SO(k) acting on K and fixing K⊥ pointwise. -/
+def embed (b : OrthonormalBasis (Fin k) ℝ K) :
+    SpecialOrthogonalGroup k →* SpecialOrthogonalGroup n where
+  toFun A := toSpecialOrthogonal (extend K (inBasis b (isometryHom k A))) (by
+    rw [det_extend, det_inBasis, isometryHom_det])
+  map_one' := by
+    apply isometryHom_injective n
+    simp only [isometryHom_toSpecialOrthogonal, map_one]
+  map_mul' A B := by
+    apply isometryHom_injective n
+    simp only [isometryHom_toSpecialOrthogonal, map_mul]
+
+@[simp] theorem isometryHom_embed (b : OrthonormalBasis (Fin k) ℝ K)
+    (A : SpecialOrthogonalGroup k) :
+    isometryHom n (embed b A) = extend K (inBasis b (isometryHom k A)) := by
+  simp only [embed, MonoidHom.coe_mk, OneHom.coe_mk, isometryHom_toSpecialOrthogonal]
+
+/-- The concrete inclusion has trivial kernel. -/
+theorem embed_injective (b : OrthonormalBasis (Fin k) ℝ K) :
+    Function.Injective (embed b) := by
+  intro A B h
+  apply isometryHom_injective k
+  apply inBasis_injective b
+  apply extend_injective K
+  simpa only [isometryHom_embed] using congrArg (isometryHom n) h
+
+/-- Exact range of the concrete inclusion: no orientation condition is lost
+on restriction, since the map is identity on the orthogonal complement. -/
+theorem mem_range_embed_iff (b : OrthonormalBasis (Fin k) ℝ K)
+    (A : SpecialOrthogonalGroup n) :
+    A ∈ (embed b).range ↔ ∀ x ∈ Kᗮ, isometryHom n A x = x := by
+  constructor
+  · rintro ⟨B, rfl⟩
+    rw [isometryHom_embed]
+    exact extend_apply_orthogonal K _
+  · intro hA
+    let f := restrict K (isometryHom n A) hA
+    have hf : LinearMap.det f.toLinearMap = 1 := by
+      rw [← det_extend K f, show extend K f = isometryHom n A from extend_restrict K _ hA]
+      exact isometryHom_det A
+    let g : Vec k ≃ₗᵢ[ℝ] Vec k := (b.repr.symm.trans f).trans b.repr
+    have hg : LinearMap.det g.toLinearMap = 1 := by
+      change LinearMap.det (b.repr.toLinearEquiv.toLinearMap ∘ₗ f.toLinearMap ∘ₗ
+        b.repr.toLinearEquiv.symm.toLinearMap) = 1
+      rw [LinearMap.det_conj, hf]
+    refine ⟨toSpecialOrthogonal g hg, ?_⟩
+    apply isometryHom_injective n
+    rw [isometryHom_embed, isometryHom_toSpecialOrthogonal]
+    have hgf : inBasis b g = f := by
+      ext x
+      simp [inBasis, g]
+    rw [hgf]
+    exact extend_restrict K _ hA
+
+end ConcreteEmbedding
+
+#check extend
+#check exists_extend_iff
+#check det_extend
+assert_pure_kernel extend
+assert_pure_kernel extend_injective
+assert_pure_kernel exists_extend_iff
+assert_pure_kernel det_extend
+assert_pure_kernel extend_conjugate
+assert_pure_kernel exists_isometry_map
+assert_pure_kernel map_reflection_eq_self_of_mem
+assert_pure_kernel exists_special_isometry_map
+assert_pure_kernel inBasis
+assert_pure_kernel det_inBasis
+assert_pure_kernel embed
+assert_pure_kernel embed_injective
+assert_pure_kernel mem_range_embed_iff
+
+end PhysProof.SpecialOrthogonalSubspace
