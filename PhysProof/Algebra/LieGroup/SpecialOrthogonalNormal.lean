@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Center
 import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import PhysProof.Algebra.LieGroup.SpecialOrthogonalSubspace
 import PhysProof.Util.AssertPureKernel
 
 /-!
@@ -253,5 +254,212 @@ assert_pure_kernel det_lineReflection_of_odd
 assert_pure_kernel exists_nontrivial_plane_commutator
 
 end Isometry
+
+section NormalSubgroup
+
+open SpecialOrthogonalReflections SpecialOrthogonalSubspace
+
+/-- A nontrivial normal subgroup in odd dimension contains a nonidentity
+rotation supported on some three-dimensional subspace. -/
+theorem exists_supported_member_of_odd {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n)
+    (N : Subgroup (SpecialOrthogonalGroup n)) [N.Normal] (hne : N ≠ ⊥) :
+    ∃ (K : Submodule ℝ (Vec n)) (C : SpecialOrthogonalGroup n),
+      finrank ℝ K = 3 ∧ C ∈ N ∧ C ≠ 1 ∧
+        ∀ x ∈ Kᗮ, isometryHom n C x = x := by
+  letI : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
+  obtain ⟨A, hA, hAne⟩ := N.bot_or_exists_ne_one.resolve_left hne
+  let f := isometryHom n A
+  have hfne : f ≠ 1 := by
+    intro h
+    apply hAne
+    apply isometryHom_injective n
+    simpa only [map_one] using h
+  have hodd' : Odd (finrank ℝ (Vec n)) := by simpa [Vec] using hodd
+  obtain ⟨v, hv, hcne, _, hdim, hfix⟩ :=
+    exists_nontrivial_plane_commutator f hodd' (isometryHom_det A) hfne
+  let B := toSpecialOrthogonal (ℝ ∙ v).reflection
+    (det_lineReflection_of_odd v hv hodd')
+  let C := A * B * A⁻¹ * B⁻¹
+  have hC : C ∈ N := by
+    have hconj := (inferInstance : N.Normal).conj_mem A⁻¹ (N.inv_mem hA) B
+    simpa only [C, mul_assoc] using N.mul_mem hA hconj
+  have hCf : isometryHom n C = lineCommutator f v := by
+    simp only [C, map_mul, map_inv, B, isometryHom_toSpecialOrthogonal,
+      lineCommutator, Submodule.reflection_inv, f]
+  obtain ⟨K, hK, hKdim⟩ := exists_superspace_finrank
+    ((ℝ ∙ v) ⊔ (ℝ ∙ f v) : Submodule ℝ (Vec n)) 3 (by omega)
+      (by simpa [Vec] using hn)
+  refine ⟨K, C, hKdim, hC, ?_, ?_⟩
+  · intro h
+    apply hcne
+    rw [← hCf, h, map_one]
+  · intro x hx
+    rw [hCf]
+    exact hfix x (Submodule.orthogonal_le hK hx)
+
+/-- SO(3) simplicity turns one nonidentity supported element of a normal
+subgroup into an entire embedded SO(3). The premise is discharged by the
+independent three-dimensional theorem at the final assembly site. -/
+theorem exists_threePlane_range_le_of_odd
+    (hSO3 : ∀ M : Subgroup (SpecialOrthogonalGroup 3), M.Normal → M ≠ ⊥ → M = ⊤)
+    {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n)
+    (N : Subgroup (SpecialOrthogonalGroup n)) [N.Normal] (hne : N ≠ ⊥) :
+    ∃ (K : Submodule ℝ (Vec n)) (b : OrthonormalBasis (Fin 3) ℝ K),
+      (embed b).range ≤ N := by
+  obtain ⟨K, C, hKdim, hC, hCne, hfix⟩ := exists_supported_member_of_odd hn hodd N hne
+  let b : OrthonormalBasis (Fin 3) ℝ K :=
+    (stdOrthonormalBasis ℝ K).reindex (finCongr hKdim)
+  have hCrange : C ∈ (embed b).range := (mem_range_embed_iff b C).mpr hfix
+  obtain ⟨D, hDC⟩ := hCrange
+  have hD : D ∈ N.comap (embed b) := by
+    change embed b D ∈ N
+    rwa [hDC]
+  have hcomap : N.comap (embed b) ≠ ⊥ := by
+    intro he
+    have hd1 : D = 1 := by simpa [he] using hD
+    apply hCne
+    rw [← hDC, hd1, map_one]
+  have htop := hSO3 (N.comap (embed b)) inferInstance hcomap
+  refine ⟨K, b, ?_⟩
+  rintro x ⟨D, rfl⟩
+  change D ∈ N.comap (embed b)
+  rw [htop]
+  trivial
+
+/-- All k-dimensional rotation subgroups generate SO(n) for k ≥ 2, because every pair
+of hyperplane reflections is supported on a subspace of dimension at most two. -/
+theorem eq_top_of_all_range_le {n k : ℕ} (hk : 2 ≤ k) (hkn : k ≤ n)
+    (N : Subgroup (SpecialOrthogonalGroup n))
+    (hplanes : ∀ (K : Submodule ℝ (Vec n)) (b : OrthonormalBasis (Fin k) ℝ K),
+      (embed b).range ≤ N) : N = ⊤ := by
+  classical
+  apply eq_top_of_reflectionPair_mem N
+  intro v w hv hw
+  have hdim : finrank ℝ ((ℝ ∙ v) ⊔ (ℝ ∙ w) : Submodule ℝ (Vec n)) ≤ 2 := by
+    have h := finrank_span_finset_le_card (R := ℝ) ({v, w} : Finset (Vec n))
+    have he : Submodule.span ℝ (↑({v, w} : Finset (Vec n)) : Set (Vec n)) =
+        (ℝ ∙ v) ⊔ (ℝ ∙ w) := by
+      simp [Submodule.span_insert, Finset.coe_insert, Finset.coe_singleton]
+    change finrank ℝ (Submodule.span ℝ (↑({v, w} : Finset (Vec n)) : Set (Vec n))) ≤ _ at h
+    rw [he] at h
+    exact h.trans (Finset.card_insert_le _ _ |>.trans (by simp))
+  obtain ⟨K, hK, hKdim⟩ := exists_superspace_finrank
+    ((ℝ ∙ v) ⊔ (ℝ ∙ w) : Submodule ℝ (Vec n)) k (by omega)
+      (by simpa [Vec] using hkn)
+  let b : OrthonormalBasis (Fin k) ℝ K :=
+    (stdOrthonormalBasis ℝ K).reindex (finCongr hKdim)
+  apply hplanes K b
+  apply (mem_range_embed_iff b _).mpr
+  intro x hx
+  have hvx : x ∈ (ℝ ∙ v)ᗮ := Submodule.orthogonal_le (le_sup_left.trans hK) hx
+  have hwx : x ∈ (ℝ ∙ w)ᗮ := Submodule.orthogonal_le (le_sup_right.trans hK) hx
+  have he : isometryHom n (reflectionPair v w hv hw) =
+      (ℝ ∙ v)ᗮ.reflection * (ℝ ∙ w)ᗮ.reflection := by
+    apply matrixHom_injective n
+    rw [matrixHom_isometryHom, map_mul]
+    rfl
+  rw [he]
+  change (ℝ ∙ v)ᗮ.reflection ((ℝ ∙ w)ᗮ.reflection x) = x
+  rw [Submodule.reflection_mem_subspace_eq_self hwx,
+    Submodule.reflection_mem_subspace_eq_self hvx]
+
+/-- Specialization of generation to three-dimensional subspaces. -/
+theorem eq_top_of_all_threePlane_range_le {n : ℕ} (hn : 3 ≤ n)
+    (N : Subgroup (SpecialOrthogonalGroup n))
+    (hplanes : ∀ (K : Submodule ℝ (Vec n)) (b : OrthonormalBasis (Fin 3) ℝ K),
+      (embed b).range ≤ N) : N = ⊤ :=
+  eq_top_of_all_range_le (by decide) hn N hplanes
+
+/-- A normal subgroup containing all rotations on one subspace of dimension
+at least two is the whole special orthogonal group. -/
+theorem eq_top_of_range_le {n k : ℕ} {K : Submodule ℝ (Vec n)} (hk : 2 ≤ k)
+    (b : OrthonormalBasis (Fin k) ℝ K)
+    (N : Subgroup (SpecialOrthogonalGroup n)) [N.Normal]
+    (hK : (embed b).range ≤ N) : N = ⊤ := by
+  have hdim : finrank ℝ K = k := by
+    simpa using Module.finrank_eq_card_basis b.toBasis
+  have hkn : k ≤ n := by
+    have h := K.finrank_le
+    simpa [Vec, hdim] using h
+  apply eq_top_of_all_range_le hk hkn N
+  intro L bL
+  exact range_le_of_normal b bL N hK
+
+/-- Every nontrivial normal subgroup of SO(n) is all of SO(n) for odd n ≥ 3,
+using the independent simplicity theorem for SO(3) as the base case. -/
+theorem normal_eq_top_of_odd
+    (hSO3 : ∀ M : Subgroup (SpecialOrthogonalGroup 3), M.Normal → M ≠ ⊥ → M = ⊤)
+    {n : ℕ} (hn : 3 ≤ n) (hodd : Odd n)
+    (N : Subgroup (SpecialOrthogonalGroup n)) [N.Normal] (hne : N ≠ ⊥) : N = ⊤ := by
+  obtain ⟨K, b, hK⟩ := exists_threePlane_range_le_of_odd hSO3 hn hodd N hne
+  exact eq_top_of_range_le (by decide : 2 ≤ 3) b N hK
+
+/-- In even dimension, a noncommuting pair with the second map fixing both
+`v` and `A⁻¹ v` produces a nonidentity normal-subgroup element in an odd-dimensional
+vector stabilizer. Odd simplicity and range generation then give the whole group. -/
+theorem eq_top_of_noncommuting_fixed_pair
+    (hSO3 : ∀ M : Subgroup (SpecialOrthogonalGroup 3), M.Normal → M ≠ ⊥ → M = ⊤)
+    {n : ℕ} (hn : 6 ≤ n) (heven : Even n)
+    (N : Subgroup (SpecialOrthogonalGroup n)) [N.Normal]
+    (A : SpecialOrthogonalGroup n) (hA : A ∈ N)
+    (v : Vec n) (hv : v ≠ 0) (B : SpecialOrthogonalGroup n)
+    (hBv : isometryHom n B v = v)
+    (hBAv : isometryHom n B ((isometryHom n A).symm v) = (isometryHom n A).symm v)
+    (hne : A * B ≠ B * A) : N = ⊤ := by
+  let C := A * B * A⁻¹ * B⁻¹
+  have hC : C ∈ N := by
+    have hconj := (inferInstance : N.Normal).conj_mem A⁻¹ (N.inv_mem hA) B
+    simpa only [C, mul_assoc] using N.mul_mem hA hconj
+  have hCne : C ≠ 1 := by
+    intro h
+    exact hne (mul_inv_eq_iff_eq_mul.mp (mul_inv_eq_one.mp h))
+  have hCv : isometryHom n C v = v := by
+    have hBinv : (isometryHom n B).symm v = v := by
+      apply (isometryHom n B).injective
+      simp only [LinearIsometryEquiv.apply_symm_apply, hBv]
+    have hmap : isometryHom n C =
+        isometryHom n A * isometryHom n B * (isometryHom n A)⁻¹ *
+          (isometryHom n B)⁻¹ := by simp only [C, map_mul, map_inv]
+    rw [hmap]
+    change isometryHom n A (isometryHom n B
+      ((isometryHom n A).symm ((isometryHom n B).symm v))) = v
+    rw [hBinv, hBAv, LinearIsometryEquiv.apply_symm_apply]
+  have hdim : finrank ℝ (ℝ ∙ v)ᗮ = n - 1 := by
+    have hd := Submodule.finrank_add_finrank_orthogonal (ℝ ∙ v)
+    rw [finrank_span_singleton hv] at hd
+    have he : finrank ℝ (Vec n) = n := by simp [Vec]
+    rw [he] at hd
+    omega
+  let b : OrthonormalBasis (Fin (n - 1)) ℝ (ℝ ∙ v)ᗮ :=
+    (stdOrthonormalBasis ℝ (ℝ ∙ v)ᗮ).reindex (finCongr hdim)
+  obtain ⟨D, hDC⟩ := (mem_range_embed_orthogonal_singleton_iff v b C).mpr hCv
+  have hD : D ∈ N.comap (embed b) := by
+    change embed b D ∈ N
+    rwa [hDC]
+  have hcomap : N.comap (embed b) ≠ ⊥ := by
+    intro h
+    have hd1 : D = 1 := by simpa [h] using hD
+    apply hCne
+    rw [← hDC, hd1, map_one]
+  have hodd : Odd (n - 1) := by
+    obtain ⟨q, hq⟩ := heven
+    exact ⟨q - 1, by omega⟩
+  have htop := normal_eq_top_of_odd hSO3 (by omega : 3 ≤ n - 1) hodd
+    (N.comap (embed b)) hcomap
+  apply eq_top_of_range_le (by omega : 2 ≤ n - 1) b N
+  rintro x ⟨D, rfl⟩
+  change D ∈ N.comap (embed b)
+  rw [htop]
+  trivial
+
+assert_pure_kernel exists_supported_member_of_odd
+assert_pure_kernel eq_top_of_range_le
+assert_pure_kernel normal_eq_top_of_odd
+assert_pure_kernel eq_top_of_noncommuting_fixed_pair
+assert_pure_kernel eq_top_of_all_threePlane_range_le
+assert_pure_kernel eq_top_of_all_range_le
+assert_pure_kernel exists_threePlane_range_le_of_odd
+
+end NormalSubgroup
 
 end PhysProof.SpecialOrthogonalNormal
