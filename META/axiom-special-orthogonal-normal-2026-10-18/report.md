@@ -1,0 +1,9 @@
+# General SO(n) normal-subgroup support
+
+The final module proves that for n ≥ 5 every normal subgroup of SO(n) is central or the whole group, and hence every connected normal subgroup is trivial or the whole group. The proof covers both parities using actual geometric witnesses: odd-dimensional moved-line commutators and even-dimensional noncommuting pairs fixing v and A-inverse(v). Vector-stabilizer restriction, faithful subspace embeddings, orientation-preserving transport, and reflection-pair generation supply the group assembly. The finite center result removes the connected central case.
+
+The only base-case parameter is the genuine already-proved SO(3) normal-subgroup theorem, passed explicitly to avoid importing SOConnectivity from its own support. The original son_simple_axiom replacement in the fresh assembly lane will instantiate this parameter directly and preserve the complete original closed-connected-normal statement. No original axiom has been replaced in this support file, and none was added.
+
+Build14 passes 8277 jobs and all twenty-two transitive pure-kernel guards. All controls and failed iteration logs are retained. Independent physics review of the main algebraic checkpoint is recorded separately; the two final parity/topological assembly corollaries are short applications of the reviewed checked dependencies. Three honesty scans report zero own findings; low-confidence lexical unused-bound reports reflect omega consuming local arithmetic hypotheses, as explained in normal-report.md.
+
+Dependencies are fixed signed commits ee096f164ddf4e94007d293274de8e48fe5a2212 (even witness), f2addbb40cd49bfddc630f23723780e5640a0619 (center), and 9247da5cbbbb2e8e64652ec8194dc20f38cb3567 (subspace transport). No lifecycle, main integration, canonical regeneration, or publication was performed by this unassigned worker.
