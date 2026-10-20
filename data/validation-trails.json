@@ -1036,7 +1036,7 @@
       "inputs": {
         "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean": "e54fc12fc5d50366b0cbe18f6223575a409cae0c44d5dd0de977eb2296b2f364",
         "PhysProof/Validation/FundamentalConstantsTest.lean": "ee33a548d0c77f2467bb885878f9028ad88641c165910135960b2eeecf63ffbc",
-        "PhysProof/Validation/Falsifiability.lean": "bb969dded66e872853e516e705bea8c7f289f9cf05c35c8f0825e08389102317",
+        "PhysProof/Validation/Falsifiability.lean": "d9b0ddaff1f0abbd27b0233fcb70ceb248558588bf00785711d178a8fa49a3bf",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
@@ -1130,6 +1130,151 @@
       "inputs": {
         "PhysProof/Foundations/Pregeometry/SpinNetwork.lean": "3f8a5ab1bec2648160281dbc2f0ed279778b8dc03266eb33e5a2865c4322e399",
         "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean": "240f40e740220698d6f8f98efbb5b3416a9d2c6c3b801ed980703c8e4f817542",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+      "measurements": [
+        "strong_coupling_mz",
+        "proton_mass_pdg",
+        "su3_gauge_dimension"
+      ],
+      "claim": "The su(N) adjoint dimension formula N^2 - 1 at N = 3 equals Fintype.card (Fin 8) = 8 and matches su3_gauge_dimension, while the positive one-loop SU(3) beta-function coefficient drives the n_f = 5 inverse-coupling running shift (23 / (6 pi)) ln(100000 / 9119) inside [2.7, 3.15] matching (alpha_s(1 TeV))^-1 - (strong_coupling_mz)^-1, and proton_mass_pdg agrees within 1 sigma with the CODATA proton mass.",
+      "inputs_note": "The stored PDG 2024 alpha_s(M_Z) = 0.1180 +- 0.0009, 1 TeV coupling, and proton mass 0.93827208816 GeV are external inputs; the su(N) dimension formula and one-loop QCD beta coefficient specify the model.",
+      "limits": "The running check uses the one-loop n_f = 5 asymptotic-freedom slope; higher-loop beta-function coefficients, heavy-quark threshold matching, and non-perturbative lattice hadron-mass determinations remain external.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+          "name": "PhysProof.qcd_su3_adjoint_dimension_matches_derived",
+          "role": "prediction",
+          "label": "Derived su(3) adjoint dimension 3^2 - 1 = 8 and positive SU(3) beta coefficient"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "name": "PhysProof.alpha_s_one_loop_slope_lock",
+          "role": "law",
+          "label": "One-loop n_f = 5 inverse-coupling shift (23/(6 pi)) ln(1000/91.19) in [2.7, 3.15]"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+          "name": "PhysProof.qcd_strong_coupling_running_and_mass_gap_matches_derived",
+          "role": "bridge",
+          "label": "Measured inverse-coupling shift and proton mass-gap scale match derived bounds"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+          "name": "PhysProof.su3_dimension_popper_falsifier",
+          "role": "robustness",
+          "label": "Any gauge dimension outside [7.5, 8.5] falsifies SU(3) color symmetry"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/ParticlePhysics/QCDTest.lean": "a1bc72f30913e6be3b563ef5e523b0e56de73b31fa402bac6277f4171789dabf",
+        "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean": "e4517886bcdd518ef4e5bf611e9f2e6991686675e2d4987dcdfef63e818a2255",
+        "PhysProof/Validation/ParticleZooTest.lean": "b2616a3df435fac720af994ae57a38a3dbed23edb9533b68aa748dffb91b85b8",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+      "measurements": [
+        "mm_ratio_dim5",
+        "mm_ratio_dim6",
+        "mm_ratio_dim7"
+      ],
+      "claim": "Evaluating the closed-form Meyer chain-abundance factorial formula mmRatio(d) = d! (d - 2)! / (4 (2d - 2)!) at high dimensions d = 5, 6, 7 yields exact values 1/224, 1/840, and 1/3168 inside the stored intervals with strict descent mmRatio(7) < mmRatio(6) < mmRatio(5), ceiling mmRatio(d) <= 1/224 for all d >= 5, and pairwise disjointness across all five published bands d in {2, 4, 5, 6, 7}.",
+      "inputs_note": "The stored high-dimensional chain-abundance benchmarks (1/224 +- 1e-4, 1/840 +- 5e-5, 1/3168 +- 5e-6) are external inputs; the closed-form factorial formula mmRatio(d) specifies the flat Alexandrov-interval model.",
+      "limits": "The derivation proves exact factorial identities, strict integer-dimension monotonicity, and band disjointness; finite-N Poisson sprinkling variance and curved-spacetime corrections remain external.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+          "name": "PhysProof.mmRatio_le_of_five_le",
+          "role": "law",
+          "label": "General high-dimension ceiling mmRatio(d) <= 1/224 for all d >= 5"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+          "name": "PhysProof.mm_hi_closed_form_ratios_matches_derived",
+          "role": "prediction",
+          "label": "Exact factorial values 1/224, 1/840, 1/3168 match stored d = 5, 6, 7 intervals"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+          "name": "PhysProof.mm_hi_dimension_separation_matches_derived",
+          "role": "bridge",
+          "label": "Strict descent mmRatio(7) < mmRatio(6) < mmRatio(5) and pairwise band disjointness"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+          "name": "PhysProof.mm_published_bands_mutually_exclusive_2_4_5_6_7",
+          "role": "robustness",
+          "label": "All C(5,2) = 10 pairs among d in {2, 4, 5, 6, 7} bands are disjoint"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean": "c26dfa7cfbfeb70c3807a789de00f282aeb44a16d4a4496425c107a8fee02728",
+        "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean": "c4204125e11d5fb8ff617a80e55d3617610333c3adc2fa85b038c5503cfc6706",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
+      "measurements": [
+        "w_boson_mass_cms",
+        "z_boson_mass_pdg",
+        "w_boson_mass_cdf"
+      ],
+      "claim": "From the Sirlin on-shell electroweak relation sin^2(theta_W)_onshell = 1 - (m_W / m_Z)^2 evaluated on the CMS 2024 W mass and PDG Z mass, the derived on-shell mixing angle lies in [0.22337, 0.22339] with radiative scheme gap in [0.007, 0.009] below the MS-bar PDG value, while the CMS 2024 W mass discharges SM electroweak compatibility and is 1-sigma disjoint from the CDF II 2022 anomaly.",
+      "inputs_note": "The stored CMS 2024 W mass (80.3602 +- 0.0099 GeV), PDG Z mass (91.1876 +- 0.0021 GeV), CDF II 2022 W mass (80.4335 +- 0.0094 GeV), and MS-bar sin^2(theta_W) are external inputs.",
+      "limits": "The derivation evaluates the exact on-shell kinematic relation 1 - (m_W / m_Z)^2 and compares it with the stored MS-bar value; full one- and two-loop electroweak Delta_r radiative loop integrals remain external.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
+          "name": "PhysProof.sin_sq_thetaW_onshell_in_band",
+          "role": "law",
+          "label": "Derived on-shell weak mixing angle 1 - (m_W/m_Z)^2 in [0.22337, 0.22339]"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
+          "name": "PhysProof.wboson_onshell_weinberg_angle_matches_derived",
+          "role": "prediction",
+          "label": "On-shell Weinberg angle, MS-bar radiative gap, and W/Z mass ratio match bounds"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
+          "name": "PhysProof.wboson_sm_fit_discharge_matches_derived",
+          "role": "bridge",
+          "label": "CMS 2024 W mass discharges SM fit compatibility and excludes CDF II interval"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
+          "name": "PhysProof.cdf_anomaly_inconsistent",
+          "role": "robustness",
+          "label": "CDF II 2022 W-mass interval is disjoint from the SM prediction window"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/ParticlePhysics/WBosonTest.lean": "5be52c98f503fe2a3d397c42ed98ec8f915d13a37dc3052f8c5dfd4994060175",
+        "PhysProof/Validation/ParticlePhysics/GUTTest.lean": "35307ca817958b47d093aa6eaf9080eaa8700d6a0161f4862f9bd42d64c6fc31",
+        "PhysProof/Validation/ParticleZooTest.lean": "b2616a3df435fac720af994ae57a38a3dbed23edb9533b68aa748dffb91b85b8",
+        "PhysProof/Validation/EmpiricalDischarge.lean": "d0561d0d778232709d0be923644d1dcb6b09d6564c42106642d232e07f712973",
+        "PhysProof/Validation/Falsifiability.lean": "d9b0ddaff1f0abbd27b0233fcb70ceb248558588bf00785711d178a8fa49a3bf",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",

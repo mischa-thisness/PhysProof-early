@@ -1,0 +1,13 @@
+{
+  "type": "discovery",
+  "target": "PhysProof/Validation",
+  "message": "Import-graph audit of the final 28 validation modules reveals two coupled clusters: (ParticleZooTest -> QCDTest, QuarkMassTest, WBosonTest -> CrossValidation) and (HiddenZero, PiSeries, Quivers, SLLOD, ThreeHole -> TheoPhysEvalClaudeTest); keeping each cluster inside a single worker prevents cross-worktree declaration collisions like the s980 mmRatio_five collision.",
+  "timestamp": "2026-10-20T21:22:44.178607+00:00",
+  "git_hash": "32d54c60b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "event_id": "9687c651-2808-4660-bb2f-f23aedebfcdf",
+  "session_id": "981",
+  "attribution": "explicit"
+}
