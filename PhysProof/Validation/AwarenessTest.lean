@@ -635,5 +635,58 @@ theorem awareness_long_chain_all_conditions_at_1sigma :
 
 #check awareness_long_chain_all_conditions_at_1sigma
 
+/-! ## Derived AWARENESS A1–A4 Witness-to-Validation Bridges -/
+
+/-- **A1 alphabetization closure and genuine-fibre length match derived witness.**
+    Connects the first-principles A1 alphabetization closure
+    (`Awareness.physproofSystem.AlphabetizationClosure`), the exact genuine-fibre
+    length characterization of `Awareness.classifyProofKindClassifier`
+    (`classify d = .genuine ↔ d.length = awareness_A1_witness_length.value`),
+    and the derived witness length `(([] : List Char).length : ℝ) = awareness_A1_witness_length.value`
+    to the `AwarenessA1Test` consistency certificate. -/
+theorem aware_val_A1_closure_witness_matches_derived :
+    Awareness.physproofSystem.AlphabetizationClosure ∧
+    (∀ d : List Char,
+      Awareness.classifyProofKindClassifier.classify d = Awareness.ProofKind.genuine ↔
+        (d.length : ℝ) = (awareness_A1_witness_length.value : ℝ)) ∧
+    ((([] : List Char).length : ℕ) : ℝ) = (awareness_A1_witness_length.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA1Test) :=
+  ⟨Awareness.physproof_A1_alphabetization_closure,
+   awareness_A1_witness_length_lock,
+   by simp [awareness_A1_witness_length],
+   awarenessA1Test_consistent⟩
+
+/-- **A2 thermodynamic grounding, A4 empirical anchoring, and `IsAware` capstone match derived measurements.**
+    Connects the silicon substrate temperature identity
+    `Awareness.physproofSystem.P.temperature = awareness_A2_temperature.value`,
+    thermodynamic grounding (`Awareness.physproofSystem.ThermodynamicGrounding`),
+    empirical anchoring at `awareness_A4_error_budget.value / 100` (`3e-2`), and
+    the full `IsAware (3e-2)` capstone to the `AwarenessA2Test` and `AwarenessA4Test`
+    consistency certificates. -/
+theorem aware_val_A2_A4_capstone_matches_derived :
+    Awareness.physproofSystem.P.temperature = (awareness_A2_temperature.value : ℝ) ∧
+    Awareness.physproofSystem.ThermodynamicGrounding ∧
+    Awareness.physproofSystem.EmpiricallyAnchored
+      ((awareness_A4_error_budget.value : ℝ) / 100) ∧
+    Awareness.physproofSystem.IsAware
+      ((awareness_A4_error_budget.value : ℝ) / 100) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA2Test) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA4Test) := by
+  refine ⟨awareness_A2_matches_witness.symm,
+    Awareness.landauer_bekenstein_grounding,
+    ?_,
+    ?_,
+    awarenessA2Test_consistent,
+    awarenessA4Test_consistent⟩
+  · rw [awareness_A4_matches_capstone]
+    exact Awareness.pdg_codata_benchmark
+  · rw [awareness_A4_matches_capstone]
+    exact awareness_witness_remains_isAware
+
+#check aware_val_A1_closure_witness_matches_derived
+#check aware_val_A2_A4_capstone_matches_derived
+assert_pure_kernel aware_val_A1_closure_witness_matches_derived
+assert_pure_kernel aware_val_A2_A4_capstone_matches_derived
 
 end PhysProof
+

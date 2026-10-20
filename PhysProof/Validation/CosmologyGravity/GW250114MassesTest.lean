@@ -504,6 +504,60 @@ example : gw250114_derivedInitialArea_km2 < (gw250114_final_area.value : ℝ) :=
 #check gw250114SecondaryMassTest_consistent
 #check gw250114_masses_dimensions
 
+/-! ## Session 982: Mass-box Schwarzschild area and Hawking area-increase derived bridges -/
+
+/-- **GW250114 mass-box Schwarzschild horizon-area derived bridge
+    (`gw250114_mass_box_area_matches_derived`):**
+    1. The central Schwarzschild initial area `gw250114_derivedInitialArea_km2` equals the
+       exact rational `π`-multiple `(944460602496 / 125000000) · π`;
+    2. Across the entire 1σ primary × secondary mass box
+       `gw250114_primary_mass.interval × gw250114_secondary_mass.interval`, the sum of
+       Schwarzschild horizon areas lies inside `gw250114_initial_total_area.interval`;
+    3. Both `GW250114PrimaryMassTest` and `GW250114SecondaryMassTest` satisfy
+       `TestablePrediction.isConsistent`. -/
+theorem gw250114_mass_box_area_matches_derived :
+    gw250114_derivedInitialArea_km2 =
+      Real.pi * (15887276622434880000000000000000000 / 210266782409998183810490440081 : ℝ) ∧
+    (∀ m₁ ∈ gw250114_primary_mass.interval, ∀ m₂ ∈ gw250114_secondary_mass.interval,
+      schwarzschildHorizonArea (m₁ * gw250114_gmSunOverC2_km) +
+        schwarzschildHorizonArea (m₂ * gw250114_gmSunOverC2_km) ∈
+        gw250114_initial_total_area.interval) ∧
+    TestablePrediction.isConsistent (alpha := GW250114PrimaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114SecondaryMassTest) :=
+  ⟨gw250114_initial_area_derived_pi_coefficient,
+   gw250114_initial_area_within_band_on_mass_box,
+   gw250114PrimaryMassTest_consistent,
+   gw250114SecondaryMassTest_consistent⟩
+
+/-- **GW250114 Hawking area-increase floor & rival primary-mass falsification derived bridge
+    (`gw250114_mass_hawking_floor_matches_derived`):**
+    1. The derived initial area `gw250114_derivedInitialArea_km2` lies inside
+       `gw250114_initial_total_area.interval`;
+    2. It sits strictly below the 1σ lower corner of the post-merger remnant horizon area
+       `(gw250114_final_area.value : ℝ) - gw250114_final_area.uncertainty` (`360000 km²`);
+    3. Any primary mass `m₁ ≥ 52 M_⊙` paired with `m₂ ∈ gw250114_secondary_mass.interval`
+       forces the initial Schwarzschild area above `gw250114_final_area.value` (`400000 km²`);
+    4. The measured `gw250114_primary_mass` refutes the area-violating band `Set.Ici 52`. -/
+theorem gw250114_mass_hawking_floor_matches_derived :
+    gw250114_derivedInitialArea_km2 ∈ gw250114_initial_total_area.interval ∧
+    gw250114_derivedInitialArea_km2 <
+      (gw250114_final_area.value : ℝ) - gw250114_final_area.uncertainty ∧
+    (∀ m₁ : ℝ, 52 ≤ m₁ → ∀ m₂ ∈ gw250114_secondary_mass.interval,
+      (gw250114_final_area.value : ℝ) <
+        schwarzschildHorizonArea (m₁ * gw250114_gmSunOverC2_km) +
+          schwarzschildHorizonArea (m₂ * gw250114_gmSunOverC2_km)) ∧
+    ¬ gw250114_primary_mass.consistentWith (Set.Ici 52) :=
+  ⟨gw250114_initial_area_matches_derived,
+   gw250114_derived_initial_area_below_remnant_area,
+   gw250114_rival_primary_mass_exceeds_remnant_area,
+   gw250114_primary_mass_refutes_area_violating_band⟩
+
+example : gw250114_derivedInitialArea_km2 ∈ gw250114_initial_total_area.interval :=
+  gw250114_mass_hawking_floor_matches_derived.1
+
+#check gw250114_mass_box_area_matches_derived
+#check gw250114_mass_hawking_floor_matches_derived
+
 -- ============================================================
 -- Guards. Every theorem in this module rests on nothing but propext,
 -- Classical.choice and Quot.sound: `schwarzschildHorizonArea` is a plain
@@ -524,6 +578,8 @@ assert_no_sorry gw250114_area_violating_mass_theory_falsified
 assert_no_sorry gw250114PrimaryMassTest_consistent
 assert_no_sorry gw250114SecondaryMassTest_consistent
 assert_no_sorry gw250114_masses_dimensions
+assert_no_sorry gw250114_mass_box_area_matches_derived
+assert_no_sorry gw250114_mass_hawking_floor_matches_derived
 
 assert_pure_kernel gw250114_area_sum_factored
 assert_pure_kernel gw250114_gmSunOverC2_km_cast
@@ -538,5 +594,8 @@ assert_pure_kernel gw250114_area_violating_mass_theory_falsified
 assert_pure_kernel gw250114PrimaryMassTest_consistent
 assert_pure_kernel gw250114SecondaryMassTest_consistent
 assert_pure_kernel gw250114_masses_dimensions
+assert_pure_kernel gw250114_mass_box_area_matches_derived
+assert_pure_kernel gw250114_mass_hawking_floor_matches_derived
 
 end PhysProof
+

@@ -588,4 +588,70 @@ theorem shannon_ratio_matches_derived :
 #check shannon_hartley_log_bracket
 #check shannon_ratio_matches_derived
 
+/-- Shannon–Hartley AWGN channel capacity `C(B, S/N) = B · log₂(1 + S/N)` in bit/s. -/
+noncomputable def infobench_shannonCapacity (B snr : ℝ) : ℝ :=
+  B * Real.logb 2 (1 + snr)
+
+/-- **Derived Holevo qubit dimensional ceiling `log₂ 2 = 1` and band-rule lock.**
+    Connects the binary-logarithm evaluation `Real.logb 2 2 = 1` at Hilbert-space
+    dimension `d = 2` to `(holevo_qubit_bound.value : ℝ)`, the band-rule identity
+    `HolevoQubitTest.theoreticalBound = [0, log₂ 2 + σ]`, and the `HolevoQubitTest`
+    consistency certificate. -/
+theorem infobench_holevo_qubit_ceiling_matches_derived :
+    Real.logb 2 2 = 1 ∧
+    (holevo_qubit_bound.value : ℝ) = Real.logb 2 2 ∧
+    TestablePrediction.theoreticalBound (alpha := HolevoQubitTest) =
+      Set.Icc 0 (Real.logb 2 2 + (holevo_qubit_bound.uncertainty : ℝ)) ∧
+    TestablePrediction.isConsistent (alpha := HolevoQubitTest) :=
+  ⟨holevo_qubit_ceiling_eq_log2_dim,
+   holevo_qubit_value_eq_log2_dim,
+   holevo_bound_eq_ceiling_plus_sigma,
+   holevoQubitTest_consistent⟩
+
+/-- **Derived Shannon–Hartley PSTN capacity bracket and V.92 ratio lock.**
+    Proves that the Shannon–Hartley AWGN capacity `infobench_shannonCapacity 3000 (10 ^ 5)`
+    on a `3 kHz`, `50 dB` (`S/N = 10⁵`) line is bracketed in `(48000, 51000)` bit/s,
+    that the derived ratio `53000 / infobench_shannonCapacity 3000 (10 ^ 5)` lies in
+    both `shannon_hartley_v92.interval` and `ShannonHartleyV92Test.theoreticalBound`,
+    and that `ShannonHartleyV92Test` and `MiciusQKDTest` are consistent. -/
+theorem infobench_shannon_capacity_envelope_matches_derived :
+    infobench_shannonCapacity 3000 (10 ^ 5) ∈ Set.Ioo (48000 : ℝ) 51000 ∧
+    (53000 : ℝ) / infobench_shannonCapacity 3000 (10 ^ 5) ∈
+      shannon_hartley_v92.interval ∧
+    (53000 : ℝ) / infobench_shannonCapacity 3000 (10 ^ 5) ∈
+      TestablePrediction.theoreticalBound (alpha := ShannonHartleyV92Test) ∧
+    TestablePrediction.isConsistent (alpha := ShannonHartleyV92Test) ∧
+    TestablePrediction.isConsistent (alpha := MiciusQKDTest) := by
+  obtain ⟨hl, hu⟩ := shannon_hartley_log_bracket
+  have hcap_eq : infobench_shannonCapacity 3000 (10 ^ 5) = 3000 * Real.logb 2 100001 := by
+    unfold infobench_shannonCapacity
+    norm_num
+  have hmem : (53000 : ℝ) / infobench_shannonCapacity 3000 (10 ^ 5) ∈
+      shannon_hartley_v92.interval := by
+    rw [hcap_eq]
+    exact shannon_ratio_matches_derived
+  refine ⟨?_, hmem, shannonHartleyV92Test_consistent hmem,
+    shannonHartleyV92Test_consistent, miciusQKDTest_consistent⟩
+  rw [hcap_eq, Set.mem_Ioo]
+  constructor <;> linarith
+
+#check infobench_shannonCapacity
+#check infobench_holevo_qubit_ceiling_matches_derived
+#check infobench_shannon_capacity_envelope_matches_derived
+
+local elab "assert_pure_kernel " n:ident : command => do
+  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
+  let axs ← Lean.collectAxioms name
+  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let extra := axs.toList.filter (fun a => !standard.contains a)
+  if !extra.isEmpty then
+    Lean.throwError
+      "assert_pure_kernel failed: '{name}' depends on non-standard axiom(s) \
+       {extra} (only propext, Classical.choice, Quot.sound are allowed)."
+
+assert_pure_kernel shannon_ratio_matches_derived
+assert_pure_kernel infobench_holevo_qubit_ceiling_matches_derived
+assert_pure_kernel infobench_shannon_capacity_envelope_matches_derived
+
 end PhysProof
+
