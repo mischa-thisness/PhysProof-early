@@ -229,6 +229,71 @@ def demoCertificate : EmpiricalDischarge (fun q : ℚ => 2 ≤ q) where
     fact about a cited measurement. -/
 example : (2 : ℚ) ≤ demoMeasurement.value := demoCertificate.discharge
 
+/-! ### Derived empirical discharge and k-sigma enclosure links -/
+
+/-- **EmpiricalDischarge certificate matches derived interval consistency and endpoint claims.**
+    Every `c : EmpiricalDischarge claim` simultaneously certifies real-interval
+    consistency `c.datum.consistentWith (Set.Icc (c.lo : ℝ) (c.hi : ℝ))`,
+    discharges `claim` at the central value and both 1σ endpoints
+    `c.datum.value ± c.datum.uncertainty`, and enforces the positive-slack
+    window width bound `2 * c.datum.uncertainty ≤ c.hi - c.lo`. -/
+theorem empirical_discharge_window_consistency_matches_derived
+    {claim : ℚ → Prop} (c : EmpiricalDischarge claim) :
+    c.datum.consistentWith (Set.Icc (c.lo : ℝ) (c.hi : ℝ)) ∧
+    claim c.datum.value ∧
+    claim (c.datum.value - c.datum.uncertainty) ∧
+    claim (c.datum.value + c.datum.uncertainty) ∧
+    2 * c.datum.uncertainty ≤ c.hi - c.lo := by
+  have hband := c.evidence
+  have hcons : c.datum.consistentWith (Set.Icc (c.lo : ℝ) (c.hi : ℝ)) :=
+    (c.datum.withinBandQ_one_iff c.lo c.hi).mp hband
+  unfold Measurement.withinBandQ at hband
+  have hunc : (0 : ℚ) ≤ c.datum.uncertainty := c.datum.uncertainty_nonneg
+  refine ⟨hcons, c.discharge,
+    c.derivation _ (by linarith [hband.1]) (by linarith [hband.2]),
+    c.derivation _ (by linarith [hband.1]) (by linarith [hband.2]),
+    by linarith [hband.1, hband.2]⟩
+
+/-- **k-sigma rational enclosure monotonicity matches derived 1-sigma consistency.**
+    If a measurement `m` lies within a rational window `[lo, hi]` at confidence
+    multiplier `k₂` where `1 ≤ k₁ ≤ k₂`, it also lies within `[lo, hi]` at
+    multiplier `k₁` and satisfies `m.consistentWith (Set.Icc (lo : ℝ) (hi : ℝ))`. -/
+theorem empirical_discharge_k_sigma_monotonicity_matches_derived
+    (m : Measurement) {k₁ k₂ lo hi : ℚ}
+    (hk₁ : 1 ≤ k₁) (hk₁₂ : k₁ ≤ k₂) (hband : m.withinBandQ k₂ lo hi) :
+    m.withinBandQ k₁ lo hi ∧ m.consistentWith (Set.Icc (lo : ℝ) (hi : ℝ)) := by
+  have hsub : m.withinBandQ k₁ lo hi := by
+    unfold Measurement.withinBandQ at hband ⊢
+    have hle : k₁ * m.uncertainty ≤ k₂ * m.uncertainty :=
+      mul_le_mul_of_nonneg_right hk₁₂ m.uncertainty_nonneg
+    exact ⟨by linarith [hband.1], by linarith [hband.2]⟩
+  have hsub1 : m.withinBandQ 1 lo hi := by
+    unfold Measurement.withinBandQ at hsub ⊢
+    have hle1 : 1 * m.uncertainty ≤ k₁ * m.uncertainty :=
+      mul_le_mul_of_nonneg_right hk₁ m.uncertainty_nonneg
+    exact ⟨by linarith [hsub.1], by linarith [hsub.2]⟩
+  exact ⟨hsub, (m.withinBandQ_one_iff lo hi).mp hsub1⟩
+
+/-- **Demo certificate matches derived rational endpoints and slack ratio.**
+    Connects the derived 1σ interval `[111/50, 131/50]` and slack ratio
+    `(hi - lo) / (2 * uncertainty) = 5/2` of `demoCertificate` to its
+    real-interval consistency and unconditional claim discharge `(2 : ℚ) ≤ demoMeasurement.value`. -/
+theorem empirical_discharge_demo_certificate_matches_derived :
+    demoMeasurement.value - demoMeasurement.uncertainty = 111 / 50 ∧
+    demoMeasurement.value + demoMeasurement.uncertainty = 131 / 50 ∧
+    (demoCertificate.hi - demoCertificate.lo) / (2 * demoMeasurement.uncertainty) = 5 / 2 ∧
+    demoMeasurement.consistentWith (Set.Icc (2 : ℝ) 3) ∧
+    (2 : ℚ) ≤ demoMeasurement.value :=
+  ⟨by unfold demoMeasurement; norm_num,
+   by unfold demoMeasurement; norm_num,
+   by unfold demoCertificate demoMeasurement; norm_num,
+   (demoMeasurement.withinBandQ_one_iff 2 3).mp demoCertificate.evidence,
+   demoCertificate.discharge⟩
+
+#check @empirical_discharge_window_consistency_matches_derived
+#check @empirical_discharge_k_sigma_monotonicity_matches_derived
+#check @empirical_discharge_demo_certificate_matches_derived
+
 end PhysProof
 
 -- ============================================================
@@ -239,9 +304,15 @@ namespace PhysProof
 assert_no_sorry Measurement.withinBandQ_one_iff
 assert_no_sorry Measurement.consistentWith_of_withinBandQ_enclosure
 assert_no_sorry EmpiricalDischarge.discharge
+assert_no_sorry empirical_discharge_window_consistency_matches_derived
+assert_no_sorry empirical_discharge_k_sigma_monotonicity_matches_derived
+assert_no_sorry empirical_discharge_demo_certificate_matches_derived
 assert_pure_kernel Measurement.withinBandQ_one_iff
 assert_pure_kernel Measurement.consistentWith_of_withinBandQ_enclosure
 assert_pure_kernel EmpiricalDischarge.discharge
 assert_pure_kernel EmpiricalDischarge.falsifier
+assert_pure_kernel empirical_discharge_window_consistency_matches_derived
+assert_pure_kernel empirical_discharge_k_sigma_monotonicity_matches_derived
+assert_pure_kernel empirical_discharge_demo_certificate_matches_derived
 end PhysProof
 -- ============================================================

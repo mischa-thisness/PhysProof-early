@@ -860,6 +860,63 @@ example : satHardnessAnchoringScope.length = 3 := rfl
 /-- Regression: the verify cost is linear in m. -/
 example : sat3_verifyCost 180 = 540 ∧ sat3_verifyCost 420 = 1260 := ⟨rfl, rfl⟩
 
+/-! ## 12. Derived first-moment, verifier-cost, and phase-transition links -/
+
+/-- **Random 3-SAT first-moment Markov bound matches derived expectation and rule-of-three cell.**
+    Links the foundations Markov inequality `satProb 60 330 ≤ 2^60 · (7/8)^330 ≤ 85/1000`
+    at `(n, m) = (60, 330)` (`α = 5.5`) to the rule-of-three upper endpoint
+    `sat3_sat_fraction_n60_a55.value + sat3_sat_fraction_n60_a55.uncertainty = 15/1000`
+    and the `TestablePrediction.isConsistent` certificate for `Sat3FirstMomentN60Test`. -/
+theorem sat_hardness_first_moment_bound_matches_derived :
+    satProb 60 330 ≤ (2 : ℚ) ^ 60 * (7 / 8 : ℚ) ^ 330 ∧
+    satProb 60 330 ≤ 85 / 1000 ∧
+    sat3_sat_fraction_n60_a55.value + sat3_sat_fraction_n60_a55.uncertainty = 15 / 1000 ∧
+    TestablePrediction.isConsistent (alpha := Sat3FirstMomentN60Test) :=
+  ⟨satProb_le 60 330 (by norm_num),
+   sat3_bound_edge_is_theorem_backed,
+   by unfold sat3_sat_fraction_n60_a55; norm_num,
+   sat3FirstMomentN60Test_consistent⟩
+
+/-- **Search-versus-verify cost asymmetry matches derived linear verifier cost at α = 4.26.**
+    Connects the exact verifier evaluation cost `sat3_verifyCost 256 = 768` at
+    `(n, m) = (60, 256)` to the P4 refutation on decisions (`185 + 9 < 768`) and the
+    like-for-like 215×–323× literal-visit ratio bracket on `sat3_median_visits_n60_a426`. -/
+theorem sat_hardness_verify_cost_asymmetry_matches_derived :
+    sat3_verifyCost 256 = 768 ∧
+    sat3_median_decisions_n60_a426.value + sat3_median_decisions_n60_a426.uncertainty <
+      (sat3_verifyCost 256 : ℚ) ∧
+    ((215 : ℚ) < (sat3_median_visits_n60_a426.value - sat3_median_visits_n60_a426.uncertainty) /
+        sat3_verifyCost 256 ∧
+     (sat3_median_visits_n60_a426.value + sat3_median_visits_n60_a426.uncertainty) /
+        sat3_verifyCost 256 < 323) ∧
+    sat3_median_visits_n60_a426.consistentWith
+      (Set.Icc (215 * (sat3_verifyCost 256 : ℝ)) (323 * (sat3_verifyCost 256 : ℝ))) :=
+  ⟨sat3_verify_n60_a426,
+   sat3_p4_refuted_on_decisions,
+   sat3_visits_ratio_bracket,
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_median_visits_n60_a426, sat3_verifyCost])
+     (by norm_num [sat3_median_visits_n60_a426, sat3_verifyCost])⟩
+
+/-- **Phase-transition hardness profile matches derived easy–hard–easy separation and exponential slope.**
+    Combines the disjoint easy–hard–easy decision separation at `n = 60` (`α = 3.0` vs
+    `α = 4.26` vs `α = 6.0`), the threshold crossover straddling `1/2` at `α = 4.26`,
+    and the doubling-every-12-to-14-variables scaling interval on `sat3_scaling_slope_w`. -/
+theorem sat_hardness_phase_transition_profile_matches_derived :
+    (sat3_median_decisions_n60_a30.disjointFrom sat3_median_decisions_n60_a426 ∧
+     sat3_median_decisions_n60_a60.disjointFrom sat3_median_decisions_n60_a426) ∧
+    (1 / 2 : ℝ) ∈ sat3_sat_fraction_n60_a426.interval ∧
+    sat3_scaling_slope_w.consistentWith (Set.Icc (1 / 14 : ℝ) (1 / 12)) :=
+  ⟨sat3_easy_hard_easy_n60,
+   sat3_a426_straddles_half,
+   Measurement.consistentWith_Icc _ _ _
+     sat3_doubling_between_12_and_14.1
+     sat3_doubling_between_12_and_14.2⟩
+
+#check sat_hardness_first_moment_bound_matches_derived
+#check sat_hardness_verify_cost_asymmetry_matches_derived
+#check sat_hardness_phase_transition_profile_matches_derived
+
 end PhysProof
 
 -- ============================================================
@@ -886,6 +943,9 @@ assert_no_sorry sat3_crossover_drifts_down
 assert_no_sorry sat3_crossover_flattens
 assert_no_sorry sat3_slope_positive
 assert_no_sorry sat3_doubling_between_12_and_14
+assert_no_sorry sat_hardness_first_moment_bound_matches_derived
+assert_no_sorry sat_hardness_verify_cost_asymmetry_matches_derived
+assert_no_sorry sat_hardness_phase_transition_profile_matches_derived
 assert_pure_kernel sat3FirstMomentN60Test_consistent
 assert_pure_kernel sat3_bound_edge_is_theorem_backed
 assert_pure_kernel sat3_expected_count_n60_a55_lt
@@ -907,5 +967,8 @@ assert_pure_kernel sat3_crossover_drifts_down
 assert_pure_kernel sat3_crossover_flattens
 assert_pure_kernel sat3_slope_positive
 assert_pure_kernel sat3_doubling_between_12_and_14
+assert_pure_kernel sat_hardness_first_moment_bound_matches_derived
+assert_pure_kernel sat_hardness_verify_cost_asymmetry_matches_derived
+assert_pure_kernel sat_hardness_phase_transition_profile_matches_derived
 end PhysProof
 -- ============================================================
