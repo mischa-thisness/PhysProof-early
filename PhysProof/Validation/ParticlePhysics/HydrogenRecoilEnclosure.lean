@@ -181,10 +181,89 @@ theorem scale_cancels (x rho scale : ℝ) (hx : CoulombDirac.couplingBox x)
   unfold transitionRatio
   field_simp [ne_of_gt (transition12_pos hx hr)]
 
+/-- The displayed finite-mass `1S–2S` energy difference evaluated on the radial
+Dirac polynomial witnesses `s1` and `s2` matches `reducedMass rho * a ^ 2 * transition12 (a ^ 2) rho`
+and is strictly positive on `couplingBox (a ^ 2)`. -/
+theorem displayed_transition12_matches_derived (a rho : ℝ) (ha : 0 < a)
+    (hx : CoulombDirac.couplingBox (a ^ 2)) (hr : 0 < rho)
+    (s1 : CoulombDirac.RegularPolynomialLevel a 0 (-1))
+    (s2 : CoulombDirac.RegularPolynomialLevel a 1 (-1)) :
+    displayedEnergy (a ^ 2) rho s2.E 2 0 (-1) -
+      displayedEnergy (a ^ 2) rho s1.E 1 0 (-1) =
+      reducedMass rho * a ^ 2 * transition12 (a ^ 2) rho ∧
+    0 < displayedEnergy (a ^ 2) rho s2.E 2 0 (-1) -
+      displayedEnergy (a ^ 2) rho s1.E 1 0 (-1) := by
+  have heq : displayedEnergy (a ^ 2) rho s2.E 2 0 (-1) -
+      displayedEnergy (a ^ 2) rho s1.E 1 0 (-1) =
+      reducedMass rho * a ^ 2 * transition12 (a ^ 2) rho := by
+    rw [s2.energy_eq, s1.energy_eq, CoulombDirac.energy_neg_k, CoulombDirac.energy_neg_k]
+    exact transition12_matches_energy a rho ha hr
+  refine ⟨heq, ?_⟩
+  rw [heq]
+  have hrm : 0 < reducedMass rho := by unfold reducedMass; positivity
+  exact mul_pos (mul_pos hrm (sq_pos_of_pos ha)) (transition12_pos hx hr)
+
+/-- The displayed finite-mass `2S–6P` centroid to `1S–2S` ratio evaluated on the
+radial Dirac polynomial witnesses `s1`, `s2`, `p1`, and `p3` matches
+`transitionRatio (a ^ 2) rho` and lies inside its certified rational enclosure. -/
+theorem displayed_transitionRatio_matches_derived (a rho : ℝ) (ha : 0 < a)
+    (hx : CoulombDirac.couplingBox (a ^ 2)) (hr : massRatioBox rho)
+    (s1 : CoulombDirac.RegularPolynomialLevel a 0 (-1))
+    (s2 : CoulombDirac.RegularPolynomialLevel a 1 (-1))
+    (p1 : CoulombDirac.RegularPolynomialLevel a 5 1)
+    (p3 : CoulombDirac.RegularPolynomialLevel a 4 (-2)) :
+    ((displayedEnergy (a ^ 2) rho p1.E 6 1 1 +
+      2 * displayedEnergy (a ^ 2) rho p3.E 6 1 (-2)) / 3 -
+      displayedEnergy (a ^ 2) rho s2.E 2 0 (-1)) /
+      (displayedEnergy (a ^ 2) rho s2.E 2 0 (-1) -
+      displayedEnergy (a ^ 2) rho s1.E 1 0 (-1)) = transitionRatio (a ^ 2) rho ∧
+    (29629804737761 / 100000000000000 : ℝ) ≤
+      ((displayedEnergy (a ^ 2) rho p1.E 6 1 1 +
+        2 * displayedEnergy (a ^ 2) rho p3.E 6 1 (-2)) / 3 -
+        displayedEnergy (a ^ 2) rho s2.E 2 0 (-1)) /
+        (displayedEnergy (a ^ 2) rho s2.E 2 0 (-1) -
+        displayedEnergy (a ^ 2) rho s1.E 1 0 (-1)) ∧
+    ((displayedEnergy (a ^ 2) rho p1.E 6 1 1 +
+      2 * displayedEnergy (a ^ 2) rho p3.E 6 1 (-2)) / 3 -
+      displayedEnergy (a ^ 2) rho s2.E 2 0 (-1)) /
+      (displayedEnergy (a ^ 2) rho s2.E 2 0 (-1) -
+      displayedEnergy (a ^ 2) rho s1.E 1 0 (-1)) ≤
+      (29629804737852 / 100000000000000 : ℝ) := by
+  have hr_pos : 0 < rho := by linarith [hr.1]
+  have hrm : 0 < reducedMass rho := by unfold reducedMass; positivity
+  have h12 : displayedEnergy (a ^ 2) rho s2.E 2 0 (-1) -
+      displayedEnergy (a ^ 2) rho s1.E 1 0 (-1) =
+      (reducedMass rho * a ^ 2) * transition12 (a ^ 2) rho := by
+    rw [s2.energy_eq, s1.energy_eq, CoulombDirac.energy_neg_k, CoulombDirac.energy_neg_k]
+    exact transition12_matches_energy a rho ha hr_pos
+  have h26 : (displayedEnergy (a ^ 2) rho p1.E 6 1 1 +
+      2 * displayedEnergy (a ^ 2) rho p3.E 6 1 (-2)) / 3 -
+      displayedEnergy (a ^ 2) rho s2.E 2 0 (-1) =
+      (reducedMass rho * a ^ 2) * transition26 (a ^ 2) rho := by
+    rw [p1.energy_eq, p3.energy_eq, s2.energy_eq, CoulombDirac.energy_neg_k,
+      CoulombDirac.energy_neg_k]
+    exact transition26_matches_energy a rho ha hr_pos
+  have hscale_ne : reducedMass rho * a ^ 2 ≠ 0 :=
+    ne_of_gt (mul_pos hrm (sq_pos_of_pos ha))
+  have hrat : ((displayedEnergy (a ^ 2) rho p1.E 6 1 1 +
+      2 * displayedEnergy (a ^ 2) rho p3.E 6 1 (-2)) / 3 -
+      displayedEnergy (a ^ 2) rho s2.E 2 0 (-1)) /
+      (displayedEnergy (a ^ 2) rho s2.E 2 0 (-1) -
+      displayedEnergy (a ^ 2) rho s1.E 1 0 (-1)) = transitionRatio (a ^ 2) rho := by
+    rw [h12, h26]
+    unfold transitionRatio
+    exact mul_div_mul_left (transition26 (a ^ 2) rho) (transition12 (a ^ 2) rho) hscale_ne
+  rw [hrat]
+  exact ⟨rfl, (transitionRatio_bounds hx hr).1, (transitionRatio_bounds hx hr).2⟩
+
 #check transitionRatio_lt_dirac
 #check transitionRatio_bounds
+#check displayed_transition12_matches_derived
+#check displayed_transitionRatio_matches_derived
 example : massRatioBox (1836152673426 / 1000000000 : ℝ) := by norm_num [massRatioBox]
 assert_pure_kernel transitionRatio_lt_dirac
 assert_pure_kernel transitionRatio_bounds
 assert_pure_kernel scale_cancels
+assert_pure_kernel displayed_transition12_matches_derived
+assert_pure_kernel displayed_transitionRatio_matches_derived
 end PhysProof.CoulombFiniteMass

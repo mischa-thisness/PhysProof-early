@@ -512,4 +512,40 @@ example : ∀ n : ℕ, (n : ℚ) - 1/2 < neutrino_generations_lep.value →
 #check lepNeutrinoCountDischarge
 #check lep_nnu_uniquely_three
 
+/-- **Derived LEP light-neutrino species count lock.** Connects the pure-kernel
+    `EmpiricalDischarge` certificate `lep_nnu_uniquely_three` (proving `n = 3` is
+    the unique natural number within `1/2` of `neutrino_generations_lep.value`),
+    the 4th-generation exclusion `not_four_generations`, and
+    `NeutrinoGenerationTest` consistency. -/
+theorem lep_neutrino_species_count_matches_derived :
+    uniquelyThreeLightSpecies neutrino_generations_lep.value ∧
+    ¬ neutrino_generations_lep.consistentWith (Set.Icc (39 / 10 : ℝ) (41 / 10)) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoGenerationTest) :=
+  ⟨lep_nnu_uniquely_three,
+   not_four_generations,
+   neutrinoGenerationTest_consistent⟩
+
+/-- **Derived LEP 2σ tension and neutrino mass/splitting benchmark lock.**
+    Connects the two-sided 1σ-vs-2σ LEP lock (`(3 : ℝ)` excluded at 1σ yet
+    contained at 2σ, `lep_nnu_two_sigma_tension_lock`) with the KATRIN direct
+    mass bound and Super-K solar oscillation splitting consistency certificates. -/
+theorem lep_neutrino_two_sigma_and_seesaw_matches_derived :
+    (3 : ℝ) ∉ neutrino_generations_lep.interval ∧
+    (3 : ℝ) ∈ Set.Icc
+      ((neutrino_generations_lep.value : ℝ) -
+        2 * neutrino_generations_lep.uncertainty)
+      ((neutrino_generations_lep.value : ℝ) +
+        2 * neutrino_generations_lep.uncertainty) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoKatrinSeesawTest) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoDeltaM21SolarTest) :=
+  ⟨lep_nnu_two_sigma_tension_lock.1,
+   lep_nnu_two_sigma_tension_lock.2,
+   neutrinoKatrinSeesawTest_consistent,
+   neutrinoDeltaM21SolarTest_consistent⟩
+
+#check lep_neutrino_species_count_matches_derived
+#check lep_neutrino_two_sigma_and_seesaw_matches_derived
+assert_pure_kernel lep_neutrino_species_count_matches_derived
+assert_pure_kernel lep_neutrino_two_sigma_and_seesaw_matches_derived
+
 end PhysProof

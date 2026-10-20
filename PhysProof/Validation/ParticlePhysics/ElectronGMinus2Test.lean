@@ -135,6 +135,7 @@ PAPER: Schwinger, "On Quantum-Electrodynamics and the Magnetic Moment of the Ele
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.FundamentalConstantsTest
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -490,6 +491,60 @@ theorem two_loop_qed_residual_derived :
   rw [abs_lt, hval]
   constructor <;> linarith [h.1, h.2]
 
+/-- The two-loop QED formula `α/(2π) + c₂(α/π)²` lies inside the `ElectronGMinus2Test`
+theoretical bound `[0.001159, 0.001160]` and matches both the Fan et al. 2023 measurement
+and the Aoyama et al. 2019 5-loop QED prediction to within `2 × 10⁻⁸`. -/
+theorem electron_ae_two_loop_band_matches_derived :
+    alphaCODATA2022 / (2 * Real.pi) +
+      (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 ∈
+      TestablePrediction.theoreticalBound (alpha := ElectronGMinus2Test) ∧
+    |(electron_ae_measured.value : ℝ) -
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2)| < 2 / 10 ^ 8 ∧
+    |(electron_ae_qed.value : ℝ) -
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2)| < 2 / 10 ^ 8 := by
+  have h2 := two_loop_sum_in_band
+  have hqed : (electron_ae_qed.value : ℝ) = 115965218161 / 100000000000000 := by
+    simp [electron_ae_qed]
+  refine ⟨?_, two_loop_qed_residual_derived, ?_⟩
+  · change _ ∈ Set.Icc (1159 / 1000000 : ℝ) (1160 / 1000000)
+    rw [Set.mem_Icc]
+    constructor <;> linarith [h2.1, h2.2]
+  · rw [abs_lt, hqed]
+    constructor <;> linarith [h2.1, h2.2]
+
+/-- The one-loop Schwinger term `α/(2π)` overshoots the `ElectronGMinus2Test` window
+`[0.001159, 0.001160]`, and adding the negative two-loop Sommerfeld-Petermann shift
+`c₂(α/π)²` pulls the prediction strictly down into `ElectronGMinus2Test.theoreticalBound`,
+bracketing `electron_ae_measured` between two-loop and one-loop QED. -/
+theorem electron_ae_schwinger_shift_matches_derived :
+    alphaCODATA2022 / (2 * Real.pi) ∉
+      TestablePrediction.theoreticalBound (alpha := ElectronGMinus2Test) ∧
+    alphaCODATA2022 / (2 * Real.pi) +
+      (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 ∈
+      TestablePrediction.theoreticalBound (alpha := ElectronGMinus2Test) ∧
+    alphaCODATA2022 / (2 * Real.pi) +
+      (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 <
+      (electron_ae_measured.value : ℝ) - electron_ae_measured.uncertainty ∧
+    (electron_ae_measured.value : ℝ) + electron_ae_measured.uncertainty <
+      alphaCODATA2022 / (2 * Real.pi) := by
+  have h1 := schwinger_term_in_band
+  have h2 := two_loop_sum_in_band
+  have hmeas : (electron_ae_measured.value : ℝ) = 115965218059 / 100000000000000 := by
+    simp [electron_ae_measured]
+  have hunc : (electron_ae_measured.uncertainty : ℝ) = 13 / 100000000000000 := by
+    simp [electron_ae_measured]
+  refine ⟨?_, electron_ae_two_loop_band_matches_derived.1, ?_, ?_⟩
+  · change ¬ (alphaCODATA2022 / (2 * Real.pi) ∈ Set.Icc (1159 / 1000000 : ℝ) (1160 / 1000000))
+    rw [Set.mem_Icc]
+    intro hmem
+    linarith [h1.1, hmem.2]
+  · rw [hmeas, hunc]
+    linarith [h2.2]
+  · rw [hmeas, hunc]
+    linarith [h1.1]
+
 #check alphaCODATA2022
 #check schwinger_term_in_band
 #check schwinger_term_matches_measured
@@ -497,5 +552,10 @@ theorem two_loop_qed_residual_derived :
 #check qedTwoLoopCoeff
 #check two_loop_sum_in_band
 #check two_loop_qed_residual_derived
+#check electron_ae_two_loop_band_matches_derived
+#check electron_ae_schwinger_shift_matches_derived
+
+assert_pure_kernel electron_ae_two_loop_band_matches_derived
+assert_pure_kernel electron_ae_schwinger_shift_matches_derived
 
 end PhysProof
