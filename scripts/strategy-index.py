@@ -104,14 +104,15 @@ def extract_claude_md_patterns(path='CLAUDE.md'):
 
 # ── Source 2: Journal strategy sections ─────────────────────────────────
 
-# Reviewed journal Followup overrides (preserving immutable original journal sections
-# while ensuring .strategy-index.json reflects the appended ## Followup corrections).
+# Hand-maintained overrides for reviewed corrections. Journal sections are immutable, and
+# this generator does NOT read `## Followup` sections: a journal correction reaches
+# .strategy-index.json only through an entry here, keyed on (session, line prefix).
 JOURNAL_FOLLOWUP_OVERRIDES = {
     (957, '**What worked:** Factoring the general even-torus transfer kernel'): {
         'description': (
             '**What worked (corrected 2026-10-17):** Factoring the general even-torus '
             'link-reflection Gram kernel in `WilsonOSTransferKernel.lean` directly through '
-            '`wilsonAction_link_split_even` and `crossingActionEven_glueEven` from '
+            '`wilsonAction_link_split_even` and `crossingActionEven_glue` from '
             '`WilsonEvenTorusLinkReflection.lean` (`wilsonEvenOSKernel_kinetic_psd`).'
         ),
         'session': 957,
@@ -119,10 +120,9 @@ JOURNAL_FOLLOWUP_OVERRIDES = {
         'sorry_refs': [
             'WilsonOSTransferKernel.lean',
             'wilsonAction_link_split_even',
-            'crossingActionEven_glueEven',
+            'crossingActionEven_glue',
             'WilsonEvenTorusLinkReflection.lean',
             'wilsonEvenOSKernel_kinetic_psd',
-            'wilsonOSKernel_psd_of_factored_couplings',
         ],
     },
     (967, "In `SchwartzTestFunctions.lean`, Heartbeat 752's falsifier was confirmed"): {
@@ -184,7 +184,10 @@ ACTIVITY_FOLLOWUP_OVERRIDES = [
 
 
 def extract_journal_strategies(journal_dir='JOURNAL'):
-    """Extract strategy patterns from session journals, applying Followup corrections."""
+    """Extract strategy patterns from session journals, applying JOURNAL_FOLLOWUP_OVERRIDES.
+
+    `## Followup` sections are not read; see the comment above the overrides.
+    """
     if not os.path.isdir(journal_dir):
         return []
 
@@ -284,7 +287,8 @@ def extract_attempt_strategies(sorry_db_path='.sorry-db'):
 # ── Source 4: Activity log events ────────────────────────────────────────
 
 def extract_activity_strategies(activity_path='JOURNAL/activity.log'):
-    """Extract strategy/discovery/pattern events from activity log, applying Followup corrections."""
+    """Extract strategy/discovery/pattern events from activity log, applying
+    ACTIVITY_FOLLOWUP_OVERRIDES (substring replacements; `## Followup` sections are not read)."""
     if not os.path.exists(activity_path):
         return []
 
