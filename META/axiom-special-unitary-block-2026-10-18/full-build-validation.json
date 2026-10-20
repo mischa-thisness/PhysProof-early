@@ -1,0 +1,27 @@
+{
+  "author": "Codex special unitary block worker",
+  "started_at": "2026-10-18T23:45:14.694084+00:00",
+  "source_commit": "400d5a8cb739b2ef696a087d08844a438d89a9e1",
+  "source_sha256": "2a75e5d0dd98ae4e1ecf89f08e4f04977a463bda9249a57673b1bd7ef928485a",
+  "worktree": "/home/mischa/.codex/worktrees/axiom-special-unitary-block/PhysProof",
+  "command": "bash scripts/lake-build.sh",
+  "environment": {
+    "LAKE_NO_EMIT": "1",
+    "LAKE_QUIET": "1",
+    "PHYSPROOF_SESSION_ID": "unset"
+  },
+  "host_preflight": "No other lake-build.sh or lean4checker processes observed immediately before launch.",
+  "completed_at": "2026-10-18T23:48:28.644438+00:00",
+  "exit_code": 0,
+  "jobs": 9162,
+  "log": "META/axiom-special-unitary-block-2026-10-18/full-build01.log",
+  "log_sha256": "3eb5346820b2cbcc734c6d779107ed91a207d7a076b6726d1d7610a5061818dd",
+  "source_unchanged": true,
+  "root_lint_errors": 0,
+  "root_checked_declarations": 24667,
+  "root_automatically_generated_declarations": 23859,
+  "root_linters": 6,
+  "standalone_branch_only": true,
+  "combined_integration_verified": false,
+  "clean_kernel_replay": false
+}
