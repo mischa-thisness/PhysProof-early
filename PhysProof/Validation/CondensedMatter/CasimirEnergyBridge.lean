@@ -106,12 +106,37 @@ theorem kinematics_not_conservation :
       23/1500 := by
   exact ⟨hasDerivAt_id _, by norm_num [energy,synthetic_potential]⟩
 
+/-- The conservative torsional energy integral matches the derived cubic
+potential and initial energy certificate. -/
+theorem casimir_energy_conservation_matches_derived (x : ℝ) :
+    potential 4 1 1 syntheticForce x = 3 * x ^ 2 / 2 + x ^ 3 / 3 ∧
+    energy 1 4 1 1 syntheticForce (1/10) (1/10) = 61 / 3000 :=
+  ⟨synthetic_potential x, populated_barriers.1⟩
+
+/-- The nonlinear torsional trajectory derived from Picard-Lindelöf and barrier
+confinement stays strictly within the certified excursion bound while conserving energy. -/
+theorem casimir_harmonic_confinement_matches_derived :
+    ∃ ε > 0, ∃ q v : ℝ → ℝ, q 0 = 1/10 ∧ v 0 = 1/10 ∧
+      ∀ t ∈ Ioo (-ε) ε,
+        q t ∈ GapDomain 1 1 ∧ Dynamics 1 4 1 1 syntheticForce q v t ∧
+        energy 1 4 1 1 syntheticForce (q t) (v t) <
+          min (potential 4 1 1 syntheticForce (-1/5)) (potential 4 1 1 syntheticForce (1/5)) ∧
+        |q t| < 1/5 := by
+  obtain ⟨ε, hε, q, v, hq, hv, hd⟩ := nonlinear_confined_solution
+  refine ⟨ε, hε, q, v, hq, hv, fun t ht => ⟨(hd t ht).1, (hd t ht).2.1, ?_, (hd t ht).2.2.2⟩⟩
+  rw [(hd t ht).2.2.1, populated_barriers.2.1, populated_barriers.2.2.1]
+  exact populated_barriers.2.2.2
+
 #check nonlinear_confined_solution
+#check casimir_energy_conservation_matches_derived
+#check casimir_harmonic_confinement_matches_derived
 example : (0 : ℝ) < 1-1*(1/10) := by norm_num
 assert_pure_kernel synthetic_potential
 assert_pure_kernel populated_barriers
 assert_pure_kernel nonlinear_confined_solution
 assert_pure_kernel tangent_model_fails
 assert_pure_kernel kinematics_not_conservation
+assert_pure_kernel casimir_energy_conservation_matches_derived
+assert_pure_kernel casimir_harmonic_confinement_matches_derived
 
 end PhysProof.CasimirEnergyBridge

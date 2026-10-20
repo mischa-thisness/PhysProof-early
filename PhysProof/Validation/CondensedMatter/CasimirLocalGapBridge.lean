@@ -80,11 +80,31 @@ theorem center_curvature_fails :
 theorem contact_excluded : inverseCube 1 0 = 0 ∧ ¬ (2 : ℝ) ∈ GapDomain 1 2 := by
   norm_num [inverseCube,GapDomain]
 
+/-- The derived inverse-cube derivative and local energy budget satisfy the
+barrier criterion at equilibrium separation 2. -/
+theorem casimir_inverse_cube_barrier_matches_derived :
+    BarrierCriterion 1 3 1 1 (1/5) (1/10) (1/10) ∧
+    stiffness (51/16) 1 (deriv (inverseCube 1) 2) = 3 :=
+  ⟨populated_local_criterion.2.1, local_stiffness⟩
+
+/-- The local Picard-Lindelöf and potential-barrier derivation produces a
+confined positive-gap trajectory for the singular inverse-cube force. -/
+theorem casimir_inverse_cube_confinement_matches_derived :
+    ∃ ε > 0, ∃ q v : ℝ → ℝ, q 0 = 1/10 ∧ v 0 = 1/10 ∧
+      ∀ t ∈ Ioo (-ε) ε, q t ∈ GapDomain 1 2 ∧
+        Dynamics 1 (51/16) 1 2 (inverseCube 1) q v t ∧ |q t| < 1/5 := by
+  obtain ⟨ε, hε, q, v, hq, hv, hd⟩ := certified_inverse_cube_solution
+  exact ⟨ε, hε, q, v, hq, hv, fun t ht => ⟨(hd t ht).1, (hd t ht).2.1, (hd t ht).2.2.2⟩⟩
+
 #check certified_inverse_cube_solution
 #check center_curvature_fails
+#check casimir_inverse_cube_barrier_matches_derived
+#check casimir_inverse_cube_confinement_matches_derived
 assert_pure_kernel populated_local_criterion
 assert_pure_kernel certified_inverse_cube_solution
 assert_pure_kernel center_curvature_fails
 assert_pure_kernel contact_excluded
+assert_pure_kernel casimir_inverse_cube_barrier_matches_derived
+assert_pure_kernel casimir_inverse_cube_confinement_matches_derived
 
 end PhysProof.CasimirLocalGapBridge
