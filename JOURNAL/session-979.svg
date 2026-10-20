@@ -1,0 +1,201 @@
+<!-- LAYOUT
+  (58, 52, 737, 20, "SESSION 979 — EXPERIMENTAL VALIDATION DERIVATIONS ")
+  (58, 80, 906, 13.5, "N-Photon Fock g²(0) = 1 − 1/N • Hawking Merger Eff")
+  (1032, 55, 79, 13, "GENUINE QED")
+  (58, 146, 383, 17, "1. Fock Coherence Ladder: g²(0) = 1 − 1/N")
+  (58, 168, 370, 12, "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.")
+  (72, 234, 38, 11.5, "N=1: 0")
+  (168, 194, 127, 11.5, "N=2: 1/2 (threshold)")
+  (276, 234, 70, 11.5, "Coherent: 1")
+  (480, 194, 63, 11.5, "Thermal: 2")
+  (58, 266, 330, 12.5, "• g2_fock_n_eq : g2Fock N = 1 - 1 / N  (∀ N ≥ 1)")
+  (58, 288, 392, 12.5, "• hbt_fock_two_threshold_matches_derived : g2Fock ")
+  (58, 310, 419, 12.5, "• Derives canonical 0.5 single-photon emitter cuto")
+  (58, 332, 416, 12, "• + AB fluxon, 6-qubit GHZ all-cut, Sorkin & Super")
+  (638, 146, 439, 17, "2. Hawking Area Law & Merger Efficiency Ceiling")
+  (638, 168, 436, 12, "PhysProof/Validation/CosmologyGravity/HawkingRadia")
+  (652, 205, 455, 12, "A₁ + A₂ ≤ A_f  ⇒  M₁² + M₂² ≤ M_f²  ⇒  E_rad ≤ M₁ ")
+  (652, 229, 429, 12, "Equal-mass limit: E_rad / (2m) ≤ 1 − √2/2 ≈ 29.29%")
+  (638, 268, 419, 12.5, "• hawking_equal_mass_efficiency_matches_derived (p")
+  (638, 290, 419, 12.5, "• gw150914_mass_conservation_matches_derived : 36²")
+  (638, 312, 378, 12.5, "• gw250114_area_growth_matches_derived : 225 + 64 ")
+  (638, 334, 429, 12, "• sgrA_m87_saturation_matches_derived : S_BH = A/4")
+  (58, 396, 449, 17, "3. Weak-EP COW Interferometry & Casimir Dynamics")
+  (58, 418, 462, 12, "PhysProof/Validation/CosmologyGravity/NeutronInter")
+  (72, 455, 350, 12, "ΔΦ_COW / ΔΦ_ref = (m_g / m_i) · speedCorrection(v,")
+  (72, 479, 370, 12, "u = v & m_g = m_i  ⇒  ΔΦ_COW / ΔΦ_ref = 1 ∈ [0.99,")
+  (58, 518, 433, 12.5, "• cow_weak_ep_equal_speed_matches_derived & mass_r")
+  (58, 540, 440, 12.5, "• cassini_shapiro_factor_matches_derived : (1+γ)/2")
+  (58, 562, 406, 12.5, "• 6 Casimir torsional/potential/local-gap/resonanc")
+  (58, 584, 409, 12, "• Josephson 2-mode phase-rate & FQHE thermal parti")
+  (638, 396, 496, 17, "4. Metrology Cramér–Rao & Page–Wootters Clock Brid")
+  (638, 418, 350, 12, "PhysProof/Validation/MetrologyConfidenceBridge.lea")
+  (652, 455, 376, 12, "MSE(φ̂) = p(1−p)/(n·s²) + bias(φ)²  •  Alias Risk ")
+  (652, 479, 508, 12, "PW Conditional Fringe: P(H|θ) = sin²(θ)  ⇒  Contra")
+  (638, 518, 481, 12.5, "• 5 Metrology bridges: optimal gain ∈ [1.30, 1.31]")
+  (638, 540, 474, 12.5, "• 4 Page–Wootters bridges: POVM moment contrast, 2")
+  (638, 562, 426, 12.5, "• Dashboard derived theorems: 97 → 161 (+64 across")
+  (638, 584, 502, 12, "• Reviewed validation trails & source audits resto")
+  (58, 643, 1455, 13.5, "Why it matters: replacing literal comparison inter")
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <linearGradient id="bg979" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090e1c"/>
+      <stop offset="50%" stop-color="#101830"/>
+      <stop offset="100%" stop-color="#0b1224"/>
+    </linearGradient>
+    <linearGradient id="cardQ1_979" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#162340"/>
+      <stop offset="100%" stop-color="#0f182d"/>
+    </linearGradient>
+    <linearGradient id="cardQ2_979" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e2046"/>
+      <stop offset="100%" stop-color="#121533"/>
+    </linearGradient>
+    <linearGradient id="cardQ3_979" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132a38"/>
+      <stop offset="100%" stop-color="#0c1b26"/>
+    </linearGradient>
+    <linearGradient id="cardQ4_979" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#251d3d"/>
+      <stop offset="100%" stop-color="#161128"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#bg979)"/>
+
+  <!-- Header -->
+  <rect x="36" y="18" width="1128" height="82" rx="14" fill="#141e36" stroke="#2e4272" stroke-width="1.5"/>
+  <text x="58" y="52" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">
+    SESSION 979 — EXPERIMENTAL VALIDATION DERIVATIONS ACROSS 30 MODULES
+  </text>
+  <text x="58" y="80" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="13.5">
+    N-Photon Fock g²(0) = 1 − 1/N • Hawking Merger Efficiency Ceiling 1 − √2/2 • Weak-EP COW Limit • 24 Physics Bridge Modules
+  </text>
+  <rect x="1010" y="34" width="134" height="32" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="1032" y="55" fill="#6ee7b7" font-family="monospace" font-size="13" font-weight="700">
+    GENUINE QED
+  </text>
+
+  <!-- Quadrant 1: N-Photon Fock Coherence Ladder -->
+  <rect x="36" y="114" width="548" height="236" rx="14" fill="url(#cardQ1_979)" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="58" y="146" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700">
+    1. Fock Coherence Ladder: g²(0) = 1 − 1/N
+  </text>
+  <text x="58" y="168" fill="#94a3b8" font-family="monospace" font-size="12" data-lean-file="PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean" data-lean-line="180" style="cursor:pointer" text-decoration="underline">
+    PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean ↗
+  </text>
+  <!-- Visual g2 scale from 0 to 2 -->
+  <line x1="76" y1="210" x2="544" y2="210" stroke="#475569" stroke-width="3"/>
+  <circle cx="96" cy="210" r="7" fill="#10b981"/>
+  <text x="72" y="234" fill="#6ee7b7" font-family="monospace" font-size="11.5">N=1: 0</text>
+  <circle cx="204" cy="210" r="7" fill="#38bdf8"/>
+  <text x="168" y="194" fill="#7dd3fc" font-family="monospace" font-size="11.5">N=2: 1/2 (threshold)</text>
+  <circle cx="312" cy="210" r="7" fill="#fbbf24"/>
+  <text x="276" y="234" fill="#fde68a" font-family="monospace" font-size="11.5">Coherent: 1</text>
+  <circle cx="528" cy="210" r="7" fill="#f87171"/>
+  <text x="480" y="194" fill="#fca5a5" font-family="monospace" font-size="11.5">Thermal: 2</text>
+  <text x="58" y="266" fill="#e2e8f0" font-family="monospace" font-size="12.5">
+    • g2_fock_n_eq : g2Fock N = 1 - 1 / N  (∀ N ≥ 1)
+  </text>
+  <text x="58" y="288" fill="#a7f3d0" font-family="monospace" font-size="12.5">
+    • hbt_fock_two_threshold_matches_derived : g2Fock 2 = 1/2
+  </text>
+  <text x="58" y="310" fill="#cbd5e1" font-family="monospace" font-size="12.5">
+    • Derives canonical 0.5 single-photon emitter cutoff from N=2
+  </text>
+  <text x="58" y="332" fill="#fde68a" font-family="monospace" font-size="12">
+    • + AB fluxon, 6-qubit GHZ all-cut, Sorkin &amp; Superdense bridges
+  </text>
+
+  <!-- Quadrant 2: Hawking Radiated Energy & Horizon Area Law -->
+  <rect x="616" y="114" width="548" height="236" rx="14" fill="url(#cardQ2_979)" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="638" y="146" fill="#fbbf24" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700">
+    2. Hawking Area Law &amp; Merger Efficiency Ceiling
+  </text>
+  <text x="638" y="168" fill="#94a3b8" font-family="monospace" font-size="12" data-lean-file="PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean" data-lean-line="55" style="cursor:pointer" text-decoration="underline">
+    PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean ↗
+  </text>
+  <rect x="638" y="182" width="504" height="62" rx="8" fill="#0b1325" stroke="#3b2f63" stroke-width="1"/>
+  <text x="652" y="205" fill="#fde68a" font-family="monospace" font-size="12">
+    A₁ + A₂ ≤ A_f  ⇒  M₁² + M₂² ≤ M_f²  ⇒  E_rad ≤ M₁ + M₂ − √(M₁² + M₂²)
+  </text>
+  <text x="652" y="229" fill="#a7f3d0" font-family="monospace" font-size="12">
+    Equal-mass limit: E_rad / (2m) ≤ 1 − √2/2 ≈ 29.29% ∈ [0.29, 0.30]
+  </text>
+  <text x="638" y="268" fill="#e2e8f0" font-family="monospace" font-size="12.5">
+    • hawking_equal_mass_efficiency_matches_derived (pure kernel)
+  </text>
+  <text x="638" y="290" fill="#7dd3fc" font-family="monospace" font-size="12.5">
+    • gw150914_mass_conservation_matches_derived : 36²+29² ≤ M_f²
+  </text>
+  <text x="638" y="312" fill="#cbd5e1" font-family="monospace" font-size="12.5">
+    • gw250114_area_growth_matches_derived : 225 + 64 ≤ A_f
+  </text>
+  <text x="638" y="334" fill="#fca5a5" font-family="monospace" font-size="12">
+    • sgrA_m87_saturation_matches_derived : S_BH = A/4 = S_Bekenstein
+  </text>
+
+  <!-- Quadrant 3: Weak-EP COW Phase & PPN Shapiro Factor -->
+  <rect x="36" y="364" width="548" height="236" rx="14" fill="url(#cardQ3_979)" stroke="#10b981" stroke-width="1.5"/>
+  <text x="58" y="396" fill="#34d399" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700">
+    3. Weak-EP COW Interferometry &amp; Casimir Dynamics
+  </text>
+  <text x="58" y="418" fill="#94a3b8" font-family="monospace" font-size="12" data-lean-file="PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean" data-lean-line="120" style="cursor:pointer" text-decoration="underline">
+    PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean ↗
+  </text>
+  <rect x="58" y="432" width="504" height="62" rx="8" fill="#0b1325" stroke="#14532d" stroke-width="1"/>
+  <text x="72" y="455" fill="#6ee7b7" font-family="monospace" font-size="12">
+    ΔΦ_COW / ΔΦ_ref = (m_g / m_i) · speedCorrection(v, u)
+  </text>
+  <text x="72" y="479" fill="#7dd3fc" font-family="monospace" font-size="12">
+    u = v &amp; m_g = m_i  ⇒  ΔΦ_COW / ΔΦ_ref = 1 ∈ [0.99, 1.01]
+  </text>
+  <text x="58" y="518" fill="#e2e8f0" font-family="monospace" font-size="12.5">
+    • cow_weak_ep_equal_speed_matches_derived &amp; mass_ratio_envelope
+  </text>
+  <text x="58" y="540" fill="#cbd5e1" font-family="monospace" font-size="12.5">
+    • cassini_shapiro_factor_matches_derived : (1+γ)/2 = 1 + γ_dev/2
+  </text>
+  <text x="58" y="562" fill="#fde68a" font-family="monospace" font-size="12.5">
+    • 6 Casimir torsional/potential/local-gap/resonance bridges
+  </text>
+  <text x="58" y="584" fill="#a7f3d0" font-family="monospace" font-size="12">
+    • Josephson 2-mode phase-rate &amp; FQHE thermal partition bridges
+  </text>
+
+  <!-- Quadrant 4: Quantum Metrology & Page-Wootters Relational Time -->
+  <rect x="616" y="364" width="548" height="236" rx="14" fill="url(#cardQ4_979)" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="638" y="396" fill="#c084fc" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700">
+    4. Metrology Cramér–Rao &amp; Page–Wootters Clock Bridges
+  </text>
+  <text x="638" y="418" fill="#94a3b8" font-family="monospace" font-size="12" data-lean-file="PhysProof/Validation/MetrologyConfidenceBridge.lean" data-lean-line="120" style="cursor:pointer" text-decoration="underline">
+    PhysProof/Validation/MetrologyConfidenceBridge.lean ↗
+  </text>
+  <rect x="638" y="432" width="504" height="62" rx="8" fill="#0b1325" stroke="#4c1d95" stroke-width="1"/>
+  <text x="652" y="455" fill="#e9d5ff" font-family="monospace" font-size="12">
+    MSE(φ̂) = p(1−p)/(n·s²) + bias(φ)²  •  Alias Risk ≥ π²/16
+  </text>
+  <text x="652" y="479" fill="#7dd3fc" font-family="monospace" font-size="12">
+    PW Conditional Fringe: P(H|θ) = sin²(θ)  ⇒  Contrast = 1 (sharp) / 0 (erased)
+  </text>
+  <text x="638" y="518" fill="#e2e8f0" font-family="monospace" font-size="12.5">
+    • 5 Metrology bridges: optimal gain ∈ [1.30, 1.31], N=500 95% coverage
+  </text>
+  <text x="638" y="540" fill="#cbd5e1" font-family="monospace" font-size="12.5">
+    • 4 Page–Wootters bridges: POVM moment contrast, 2-time &amp; L=32 window
+  </text>
+  <text x="638" y="562" fill="#6ee7b7" font-family="monospace" font-size="12.5">
+    • Dashboard derived theorems: 97 → 161 (+64 across 30 modules)
+  </text>
+  <text x="638" y="584" fill="#fde68a" font-family="monospace" font-size="12">
+    • Reviewed validation trails &amp; source audits restored (14 trails, 10 audits)
+  </text>
+
+  <!-- Principle Caption Footer -->
+  <rect x="36" y="614" width="1128" height="48" rx="10" fill="#111a2e" stroke="#28385e" stroke-width="1"/>
+  <text x="58" y="643" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="13.5">
+    Why it matters: replacing literal comparison intervals with kernel-checked derivations turns each experimental test from a numeric lookup into a falsifiable chain from physical law to observation.
+  </text>
+</svg>

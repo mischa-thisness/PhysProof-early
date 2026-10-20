@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_fingerprint": "689ad7917ac9f8ecba99e764f611325e7d8723fa7f5489a3ec0bee85080a3046",
+  "source_fingerprint": "44b5ff624e3aeb37de240b5ee8fc9cc33414202ad4e9564df0bcea79cd352566",
   "hub": {
     "name": "PhysProof.unified_validation_with_quantum_protocols",
     "file": "PhysProof/Validation/Unified.lean",
@@ -38,8 +38,8 @@
   "counts": {
     "rows": 365,
     "registered": 261,
-    "reviewed": 12,
-    "source_audited": 0,
+    "reviewed": 29,
+    "source_audited": 10,
     "predictions": 249,
     "bands": 60,
     "refutations": 88,
@@ -103,7 +103,7 @@
           "reference": "Mischa & Claude, Participatory Proof §4.1 (2026)",
           "doi": ""
         },
-        "current": false,
+        "current": true,
         "primary_sources": [],
         "steps": [
           {
@@ -430,7 +430,7 @@
           "reference": "K.P. Huber & G. Herzberg, Molecular Spectra and Molecular Structure IV (1979), via NIST Chemistry WebBook",
           "doi": "10.1007/978-1-4757-0961-2"
         },
-        "current": false,
+        "current": true,
         "primary_sources": [
           {
             "label": "NIST Chemistry WebBook: carbon monoxide",
@@ -2991,7 +2991,7 @@
           "line": 276
         }
       ],
-      "review_status": "stale_review",
+      "review_status": "reviewed_bound",
       "trail": [
         {
           "name": "PhysProof.bcs_eulerMascheroni_mem_interval",
@@ -3348,7 +3348,7 @@
           "reference": "Cooke, Pettini & Steidel, ApJ 855, 102 (2018)",
           "doi": "10.3847/1538-4357/aaab53"
         },
-        "current": false,
+        "current": true,
         "primary_sources": [
           {
             "label": "Cooke, Pettini and Steidel (2018)",
@@ -3597,7 +3597,7 @@
           "reference": "Sbordone et al., A&A 522, A26 (2010); Pitrou et al. (2018) prediction",
           "doi": "10.1051/0004-6361/200913282"
         },
-        "current": false,
+        "current": true,
         "primary_sources": [
           {
             "label": "Sbordone et al. (2010), section 7.3",
@@ -4994,33 +4994,44 @@
       "measurement": {
         "name": "PhysProof.gw250114_delta_f_220",
         "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-        "line": 205
+        "line": 206
       },
       "claims": [
         {
           "name": "PhysProof.gw250114DeltaF220Test_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 355,
+          "line": 356,
           "kind": "prediction",
           "bound": "Set.Icc (-(1 : ℝ) / 10) (1 / 10)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.gw250114_kerr_221_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+          "line": 472
+        },
+        {
+          "name": "PhysProof.gw250114_kerr_tau220_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+          "line": 483
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.gw250114_delta_f_220",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 205,
+          "line": 206,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.gw250114DeltaF220Test_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 355,
+          "line": 356,
           "kind": "prediction",
           "bound": "Set.Icc (-(1 : ℝ) / 10) (1 / 10)",
           "role": "comparison",
@@ -5058,33 +5069,44 @@
       "measurement": {
         "name": "PhysProof.gw250114_delta_tau_220",
         "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-        "line": 222
+        "line": 223
       },
       "claims": [
         {
           "name": "PhysProof.gw250114DeltaTau220Test_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 361,
+          "line": 362,
           "kind": "prediction",
           "bound": "Set.Icc (-(3 : ℝ) / 10) (3 / 10)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.gw250114_kerr_221_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+          "line": 472
+        },
+        {
+          "name": "PhysProof.gw250114_kerr_tau220_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+          "line": 483
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.gw250114_delta_tau_220",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 222,
+          "line": 223,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.gw250114DeltaTau220Test_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 361,
+          "line": 362,
           "kind": "prediction",
           "bound": "Set.Icc (-(3 : ℝ) / 10) (3 / 10)",
           "role": "comparison",
@@ -5122,33 +5144,44 @@
       "measurement": {
         "name": "PhysProof.gw250114_delta_f_221",
         "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-        "line": 241
+        "line": 242
       },
       "claims": [
         {
           "name": "PhysProof.gw250114DeltaF221Test_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 367,
+          "line": 368,
           "kind": "prediction",
           "bound": "Set.Icc (-1 : ℝ) 1"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.gw250114_kerr_221_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+          "line": 472
+        },
+        {
+          "name": "PhysProof.gw250114_kerr_tau220_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+          "line": 483
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.gw250114_delta_f_221",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 241,
+          "line": 242,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.gw250114DeltaF221Test_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 367,
+          "line": 368,
           "kind": "prediction",
           "bound": "Set.Icc (-1 : ℝ) 1",
           "role": "comparison",
@@ -5186,33 +5219,44 @@
       "measurement": {
         "name": "PhysProof.gw250114_imr_delta_mass",
         "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-        "line": 261
+        "line": 262
       },
       "claims": [
         {
           "name": "PhysProof.gw250114IMRMassTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 373,
+          "line": 374,
           "kind": "prediction",
           "bound": "Set.Icc (-(35 : ℝ) / 100) (35 / 100)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.gw250114_kerr_221_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+          "line": 472
+        },
+        {
+          "name": "PhysProof.gw250114_kerr_tau220_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+          "line": 483
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.gw250114_imr_delta_mass",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 261,
+          "line": 262,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.gw250114IMRMassTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 373,
+          "line": 374,
           "kind": "prediction",
           "bound": "Set.Icc (-(35 : ℝ) / 100) (35 / 100)",
           "role": "comparison",
@@ -5250,33 +5294,44 @@
       "measurement": {
         "name": "PhysProof.gw250114_imr_delta_spin",
         "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-        "line": 278
+        "line": 279
       },
       "claims": [
         {
           "name": "PhysProof.gw250114IMRSpinTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 379,
+          "line": 380,
           "kind": "prediction",
           "bound": "Set.Icc (-(35 : ℝ) / 100) (35 / 100)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.gw250114_kerr_221_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+          "line": 472
+        },
+        {
+          "name": "PhysProof.gw250114_kerr_tau220_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+          "line": 483
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.gw250114_imr_delta_spin",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 278,
+          "line": 279,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.gw250114IMRSpinTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 379,
+          "line": 380,
           "kind": "prediction",
           "bound": "Set.Icc (-(35 : ℝ) / 100) (35 / 100)",
           "role": "comparison",
@@ -5314,33 +5369,44 @@
       "measurement": {
         "name": "PhysProof.gw250114_f_220",
         "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-        "line": 293
+        "line": 294
       },
       "claims": [
         {
           "name": "PhysProof.gw250114F220Test_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 385,
+          "line": 386,
           "kind": "prediction",
           "bound": "Set.Icc (100 : ℝ) 500"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.gw250114_kerr_221_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+          "line": 472
+        },
+        {
+          "name": "PhysProof.gw250114_kerr_tau220_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+          "line": 483
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.gw250114_f_220",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 293,
+          "line": 294,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.gw250114F220Test_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 385,
+          "line": 386,
           "kind": "prediction",
           "bound": "Set.Icc (100 : ℝ) 500",
           "role": "comparison",
@@ -5378,33 +5444,44 @@
       "measurement": {
         "name": "PhysProof.gw250114_tau_220",
         "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-        "line": 305
+        "line": 306
       },
       "claims": [
         {
           "name": "PhysProof.gw250114Tau220Test_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 391,
+          "line": 392,
           "kind": "prediction",
           "bound": "Set.Icc (1 / 1000 : ℝ) (1 / 50)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.gw250114_kerr_221_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+          "line": 472
+        },
+        {
+          "name": "PhysProof.gw250114_kerr_tau220_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+          "line": 483
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.gw250114_tau_220",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 305,
+          "line": 306,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.gw250114Tau220Test_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-          "line": 391,
+          "line": 392,
           "kind": "prediction",
           "bound": "Set.Icc (1 / 1000 : ℝ) (1 / 50)",
           "role": "comparison",
@@ -5442,33 +5519,49 @@
       "measurement": {
         "name": "PhysProof.gw150914_final_mass",
         "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-        "line": 219
+        "line": 220
       },
       "claims": [
         {
           "name": "PhysProof.gw150914FinalMassTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 490,
+          "line": 491,
           "kind": "prediction",
           "bound": "Set.Icc 50 80"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.gw250114_area_growth_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.gw170817_lightlike_speed_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 738
+        },
+        {
+          "name": "PhysProof.gw150914_mass_conservation_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 750
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.gw150914_final_mass",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 219,
+          "line": 220,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.gw150914FinalMassTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 490,
+          "line": 491,
           "kind": "prediction",
           "bound": "Set.Icc 50 80",
           "role": "comparison",
@@ -5506,33 +5599,49 @@
       "measurement": {
         "name": "PhysProof.gw150914_primary_initial_mass",
         "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-        "line": 234
+        "line": 235
       },
       "claims": [
         {
           "name": "PhysProof.gw150914PrimaryMassTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 497,
+          "line": 498,
           "kind": "prediction",
           "bound": "Set.Icc 20 80"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.gw250114_area_growth_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.gw170817_lightlike_speed_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 738
+        },
+        {
+          "name": "PhysProof.gw150914_mass_conservation_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 750
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.gw150914_primary_initial_mass",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 234,
+          "line": 235,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.gw150914PrimaryMassTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 497,
+          "line": 498,
           "kind": "prediction",
           "bound": "Set.Icc 20 80",
           "role": "comparison",
@@ -5570,33 +5679,49 @@
       "measurement": {
         "name": "PhysProof.gw150914_secondary_initial_mass",
         "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-        "line": 249
+        "line": 250
       },
       "claims": [
         {
           "name": "PhysProof.gw150914SecondaryMassTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 504,
+          "line": 505,
           "kind": "prediction",
           "bound": "Set.Icc 20 80"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.gw250114_area_growth_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.gw170817_lightlike_speed_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 738
+        },
+        {
+          "name": "PhysProof.gw150914_mass_conservation_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 750
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.gw150914_secondary_initial_mass",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 249,
+          "line": 250,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.gw150914SecondaryMassTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 504,
+          "line": 505,
           "kind": "prediction",
           "bound": "Set.Icc 20 80",
           "role": "comparison",
@@ -5634,33 +5759,84 @@
       "measurement": {
         "name": "PhysProof.gw150914_energy_radiated",
         "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-        "line": 263
+        "line": 264
       },
       "claims": [
         {
           "name": "PhysProof.gw150914EnergyRadiatedTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 514,
+          "line": 515,
           "kind": "prediction",
           "bound": "Set.Ioo 0 10"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.gw250114_area_growth_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.gw170817_lightlike_speed_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 738
+        },
+        {
+          "name": "PhysProof.gw150914_mass_conservation_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 750
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Holography.radiatedEnergy_le_of_mass_area",
+          "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+          "line": 32,
+          "role": "law",
+          "label": "Area inequality m_f^2 >= m_1^2 + m_2^2 bounds radiated energy"
+        },
+        {
+          "name": "PhysProof.Holography.hawking_equal_mass_efficiency_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+          "line": 93,
+          "role": "prediction",
+          "label": "Equal-mass Schwarzschild radiative efficiency ceiling 1 - sqrt(2)/2 in [0.29, 0.30]"
+        },
+        {
+          "name": "PhysProof.Holography.hawking_gw150914_energy_bound_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+          "line": 113,
+          "role": "bridge",
+          "label": "GW150914 3 solar masses radiated lies below the 36 + 29 Hawking bound"
+        },
+        {
+          "name": "PhysProof.gw250114_area_growth_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 724,
+          "role": "bridge",
+          "label": "GW250114 remnant area interval [370, 430] exceeds initial sum 289"
+        },
+        {
+          "name": "PhysProof.gw170817_lightlike_speed_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 738,
+          "role": "bridge",
+          "label": "Lightlike GR speed prediction delta_c / c = 0 lies inside GW170817 bound"
+        },
         {
           "name": "PhysProof.gw150914_energy_radiated",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 263,
+          "line": 264,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.gw150914EnergyRadiatedTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 514,
+          "line": 515,
           "kind": "prediction",
           "bound": "Set.Ioo 0 10",
           "role": "comparison",
@@ -5673,7 +5849,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "Under Hawking's non-decreasing horizon-area theorem A_f >= A_1 + A_2, two non-spinning black holes of masses m_1, m_2 can radiate at most m_1 + m_2 - sqrt(m_1^2 + m_2^2) (efficiency 1 - sqrt(2)/2 in [0.29, 0.30] for equal masses, and >= 3 solar masses for 36 + 29), while the GW250114 remnant area interval [370, 430] strictly exceeds the initial area sum 225 + 64 = 289 and the massless GR dispersion relation delta_c / c = 0 lies inside the GW170817 speed bound.",
+        "inputs_note": "The stored GW150914 masses (36, 29, 62 +- 4, radiated 3.0 +- 0.5), GW250114 areas (225 + 64 and 400 +- 30), and GW170817 speed bound are external inputs.",
+        "limits": "The Hawking radiated-energy formula uses the non-spinning Schwarzschild irreducible-mass baseline; Kerr spin corrections, Bayesian waveform-model posteriors, and cosmological redshift calibration remain external."
+      }
     },
     {
       "name": "speed_of_gravity",
@@ -5698,33 +5881,84 @@
       "measurement": {
         "name": "PhysProof.speed_of_gravity",
         "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-        "line": 294
+        "line": 295
       },
       "claims": [
         {
           "name": "PhysProof.gravitySpeedTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 421,
+          "line": 422,
           "kind": "prediction",
           "bound": "Set.Icc (99999999999999/100000000000000) (100000000000001/100000000000000)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.gw250114_area_growth_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.gw170817_lightlike_speed_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 738
+        },
+        {
+          "name": "PhysProof.gw150914_mass_conservation_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 750
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Holography.radiatedEnergy_le_of_mass_area",
+          "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+          "line": 32,
+          "role": "law",
+          "label": "Area inequality m_f^2 >= m_1^2 + m_2^2 bounds radiated energy"
+        },
+        {
+          "name": "PhysProof.Holography.hawking_equal_mass_efficiency_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+          "line": 93,
+          "role": "prediction",
+          "label": "Equal-mass Schwarzschild radiative efficiency ceiling 1 - sqrt(2)/2 in [0.29, 0.30]"
+        },
+        {
+          "name": "PhysProof.Holography.hawking_gw150914_energy_bound_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+          "line": 113,
+          "role": "bridge",
+          "label": "GW150914 3 solar masses radiated lies below the 36 + 29 Hawking bound"
+        },
+        {
+          "name": "PhysProof.gw250114_area_growth_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 724,
+          "role": "bridge",
+          "label": "GW250114 remnant area interval [370, 430] exceeds initial sum 289"
+        },
+        {
+          "name": "PhysProof.gw170817_lightlike_speed_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 738,
+          "role": "bridge",
+          "label": "Lightlike GR speed prediction delta_c / c = 0 lies inside GW170817 bound"
+        },
         {
           "name": "PhysProof.speed_of_gravity",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 294,
+          "line": 295,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.gravitySpeedTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 421,
+          "line": 422,
           "kind": "prediction",
           "bound": "Set.Icc (99999999999999/100000000000000) (100000000000001/100000000000000)",
           "role": "comparison",
@@ -5737,7 +5971,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "Under Hawking's non-decreasing horizon-area theorem A_f >= A_1 + A_2, two non-spinning black holes of masses m_1, m_2 can radiate at most m_1 + m_2 - sqrt(m_1^2 + m_2^2) (efficiency 1 - sqrt(2)/2 in [0.29, 0.30] for equal masses, and >= 3 solar masses for 36 + 29), while the GW250114 remnant area interval [370, 430] strictly exceeds the initial area sum 225 + 64 = 289 and the massless GR dispersion relation delta_c / c = 0 lies inside the GW170817 speed bound.",
+        "inputs_note": "The stored GW150914 masses (36, 29, 62 +- 4, radiated 3.0 +- 0.5), GW250114 areas (225 + 64 and 400 +- 30), and GW170817 speed bound are external inputs.",
+        "limits": "The Hawking radiated-energy formula uses the non-spinning Schwarzschild irreducible-mass baseline; Kerr spin corrections, Bayesian waveform-model posteriors, and cosmological redshift calibration remain external."
+      }
     },
     {
       "name": "ligo_bbh_count",
@@ -5762,33 +6003,49 @@
       "measurement": {
         "name": "PhysProof.ligo_bbh_count",
         "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-        "line": 307
+        "line": 308
       },
       "claims": [
         {
           "name": "PhysProof.ligoBBHCountTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 522,
+          "line": 523,
           "kind": "prediction",
           "bound": "Set.Icc 10 500"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.gw250114_area_growth_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.gw170817_lightlike_speed_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 738
+        },
+        {
+          "name": "PhysProof.gw150914_mass_conservation_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 750
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.ligo_bbh_count",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 307,
+          "line": 308,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.ligoBBHCountTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 522,
+          "line": 523,
           "kind": "prediction",
           "bound": "Set.Icc 10 500",
           "role": "comparison",
@@ -5826,33 +6083,49 @@
       "measurement": {
         "name": "PhysProof.gw250114_initial_total_area",
         "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-        "line": 327
+        "line": 328
       },
       "claims": [
         {
           "name": "PhysProof.gw250114InitialAreaTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 529,
+          "line": 530,
           "kind": "prediction",
           "bound": "Set.Icc 100000 500000"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.gw250114_area_growth_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.gw170817_lightlike_speed_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 738
+        },
+        {
+          "name": "PhysProof.gw150914_mass_conservation_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 750
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.gw250114_initial_total_area",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 327,
+          "line": 328,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.gw250114InitialAreaTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 529,
+          "line": 530,
           "kind": "prediction",
           "bound": "Set.Icc 100000 500000",
           "role": "comparison",
@@ -5890,33 +6163,84 @@
       "measurement": {
         "name": "PhysProof.gw250114_final_area",
         "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-        "line": 357
+        "line": 358
       },
       "claims": [
         {
           "name": "PhysProof.gw250114FinalAreaTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 536,
+          "line": 537,
           "kind": "prediction",
           "bound": "Set.Icc 216000 800000"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.gw250114_area_growth_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.gw170817_lightlike_speed_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 738
+        },
+        {
+          "name": "PhysProof.gw150914_mass_conservation_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 750
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Holography.radiatedEnergy_le_of_mass_area",
+          "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+          "line": 32,
+          "role": "law",
+          "label": "Area inequality m_f^2 >= m_1^2 + m_2^2 bounds radiated energy"
+        },
+        {
+          "name": "PhysProof.Holography.hawking_equal_mass_efficiency_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+          "line": 93,
+          "role": "prediction",
+          "label": "Equal-mass Schwarzschild radiative efficiency ceiling 1 - sqrt(2)/2 in [0.29, 0.30]"
+        },
+        {
+          "name": "PhysProof.Holography.hawking_gw150914_energy_bound_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+          "line": 113,
+          "role": "bridge",
+          "label": "GW150914 3 solar masses radiated lies below the 36 + 29 Hawking bound"
+        },
+        {
+          "name": "PhysProof.gw250114_area_growth_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 724,
+          "role": "bridge",
+          "label": "GW250114 remnant area interval [370, 430] exceeds initial sum 289"
+        },
+        {
+          "name": "PhysProof.gw170817_lightlike_speed_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+          "line": 738,
+          "role": "bridge",
+          "label": "Lightlike GR speed prediction delta_c / c = 0 lies inside GW170817 bound"
+        },
         {
           "name": "PhysProof.gw250114_final_area",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 357,
+          "line": 358,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.gw250114FinalAreaTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-          "line": 536,
+          "line": 537,
           "kind": "prediction",
           "bound": "Set.Icc 216000 800000",
           "role": "comparison",
@@ -5929,7 +6253,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "Under Hawking's non-decreasing horizon-area theorem A_f >= A_1 + A_2, two non-spinning black holes of masses m_1, m_2 can radiate at most m_1 + m_2 - sqrt(m_1^2 + m_2^2) (efficiency 1 - sqrt(2)/2 in [0.29, 0.30] for equal masses, and >= 3 solar masses for 36 + 29), while the GW250114 remnant area interval [370, 430] strictly exceeds the initial area sum 225 + 64 = 289 and the massless GR dispersion relation delta_c / c = 0 lies inside the GW170817 speed bound.",
+        "inputs_note": "The stored GW150914 masses (36, 29, 62 +- 4, radiated 3.0 +- 0.5), GW250114 areas (225 + 64 and 400 +- 30), and GW170817 speed bound are external inputs.",
+        "limits": "The Hawking radiated-energy formula uses the non-spinning Schwarzschild irreducible-mass baseline; Kerr spin corrections, Bayesian waveform-model posteriors, and cosmological redshift calibration remain external."
+      }
     },
     {
       "name": "cow_neutron_gravitational_phase_ratio",
@@ -5974,9 +6305,55 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.cow_weak_ep_equal_speed_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+          "line": 294
+        },
+        {
+          "name": "PhysProof.cow_mass_ratio_envelope_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+          "line": 310
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.NeutronGravityPhase.rectangularPhase_ratio_from_energy",
+          "file": "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
+          "line": 186,
+          "role": "law",
+          "label": "Exact rectangular interferometer phase ratio from path actions"
+        },
+        {
+          "name": "PhysProof.NeutronGravityPhase.speedCorrection_bounds",
+          "file": "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
+          "line": 112,
+          "role": "law",
+          "label": "Two-sided speed-correction factor bounds"
+        },
+        {
+          "name": "PhysProof.cow_weak_ep_equal_speed_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+          "line": 294,
+          "role": "prediction",
+          "label": "Weak-EP equal-speed limit yields phase ratio 1 in [0.99, 1.01]"
+        },
+        {
+          "name": "PhysProof.cow_mass_ratio_envelope_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+          "line": 310,
+          "role": "bridge",
+          "label": "Recorded phase interval confines m_g / m_i to [0.9899, 1.02005]"
+        },
+        {
+          "name": "PhysProof.cow_mass_ratio_sensitivity_envelope",
+          "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+          "line": 233,
+          "role": "robustness",
+          "label": "Explicit k-scaled uncertainty and speed-perturbation envelope"
+        },
         {
           "name": "PhysProof.cow_neutron_phase_ratio",
           "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
@@ -6000,7 +6377,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "In the 1D energy-conserving rectangular interferometer model, the gravitational phase ratio relative to the horizontal-speed reference formula equals (m_g / m_i) times speedCorrection(v, u). At equal horizontal speeds u = v and weak equivalence m_g = m_i, speedCorrection(v, v) = 1 and the derived phase ratio is 1 inside [0.99, 1.01]; for 0 < v <= u <= 1.01 v, any phase ratio in the stored interval [0.99, 1.01] confines m_g / m_i to [9899/10000, 20401/20000].",
+        "inputs_note": "The stored normalized phase ratio 1.00 +- 0.01 and the upper-beam speed bracket v <= u <= 1.01 v are external inputs; the two-path WKB action and uniform gravitational potential specify the model.",
+        "limits": "The normalized ratio 1.00 +- 0.01 is a textbook summary rather than the raw crystal-bending oscillation curves of Colella, Overhauser, and Werner (1975); dynamical diffraction, crystal bending corrections, and Sagnac phase subtraction remain external."
+      }
     },
     {
       "name": "ppn_gamma",
@@ -6025,33 +6409,44 @@
       "measurement": {
         "name": "PhysProof.ppn_gamma",
         "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-        "line": 199
+        "line": 200
       },
       "claims": [
         {
           "name": "PhysProof.ppnGammaTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-          "line": 313,
+          "line": 314,
           "kind": "prediction",
           "bound": "Set.Icc (999 / 1000) (1001 / 1000)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.cassini_ppn_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 504
+        },
+        {
+          "name": "PhysProof.cassini_shapiro_factor_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 512
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.ppn_gamma",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-          "line": 199,
+          "line": 200,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.ppnGammaTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-          "line": 313,
+          "line": 314,
           "kind": "prediction",
           "bound": "Set.Icc (999 / 1000) (1001 / 1000)",
           "role": "comparison",
@@ -6089,33 +6484,44 @@
       "measurement": {
         "name": "PhysProof.ppn_beta",
         "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-        "line": 227
+        "line": 228
       },
       "claims": [
         {
           "name": "PhysProof.ppnBetaTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-          "line": 319,
+          "line": 320,
           "kind": "prediction",
           "bound": "Set.Icc (999 / 1000) (1001 / 1000)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.cassini_ppn_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 504
+        },
+        {
+          "name": "PhysProof.cassini_shapiro_factor_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 512
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.ppn_beta",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-          "line": 227,
+          "line": 228,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.ppnBetaTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-          "line": 319,
+          "line": 320,
           "kind": "prediction",
           "bound": "Set.Icc (999 / 1000) (1001 / 1000)",
           "role": "comparison",
@@ -6153,33 +6559,44 @@
       "measurement": {
         "name": "PhysProof.hulse_taylor_ratio",
         "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-        "line": 243
+        "line": 244
       },
       "claims": [
         {
           "name": "PhysProof.hulseTaylorTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-          "line": 325,
+          "line": 326,
           "kind": "prediction",
           "bound": "Set.Icc (99 / 100) (101 / 100)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.cassini_ppn_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 504
+        },
+        {
+          "name": "PhysProof.cassini_shapiro_factor_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 512
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.hulse_taylor_ratio",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-          "line": 243,
+          "line": 244,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.hulseTaylorTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-          "line": 325,
+          "line": 326,
           "kind": "prediction",
           "bound": "Set.Icc (99 / 100) (101 / 100)",
           "role": "comparison",
@@ -6217,40 +6634,51 @@
       "measurement": {
         "name": "PhysProof.gw_speed_ratio",
         "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-        "line": 260
+        "line": 261
       },
       "claims": [
         {
           "name": "PhysProof.gwSpeedTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-          "line": 331,
+          "line": 332,
           "kind": "prediction",
           "bound": "Set.Icc (999 / 1000) (1001 / 1000)"
         },
         {
           "name": "PhysProof.slow_gravity_falsified",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-          "line": 339,
+          "line": 340,
           "kind": "refutation",
           "bound": "(Set.Icc 0 (9 / 10))"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.cassini_ppn_null_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 504
+        },
+        {
+          "name": "PhysProof.cassini_shapiro_factor_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 512
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.gw_speed_ratio",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-          "line": 260,
+          "line": 261,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.gwSpeedTest_consistent",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-          "line": 331,
+          "line": 332,
           "kind": "prediction",
           "bound": "Set.Icc (999 / 1000) (1001 / 1000)",
           "role": "comparison",
@@ -6383,7 +6811,7 @@
           "reference": "Chou et al., Phys. Rev. Lett. 117, 111102 (2016)",
           "doi": "10.1103/PhysRevLett.117.111102"
         },
-        "current": false,
+        "current": true,
         "primary_sources": [
           {
             "label": "Holometer published PRL abstract (2016)",
@@ -6504,7 +6932,7 @@
           "reference": "Chou et al., Phys. Rev. Lett. 117, 111102 (2016)",
           "doi": "10.1103/PhysRevLett.117.111102"
         },
-        "current": false,
+        "current": true,
         "primary_sources": [
           {
             "label": "Holometer 2015 preprint, version 1",
@@ -6876,7 +7304,7 @@
           "reference": "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)",
           "doi": "10.1103/RevModPhys.97.025002"
         },
-        "current": false,
+        "current": true,
         "primary_sources": [
           {
             "label": "NIST CODATA 2022 table",
@@ -8971,7 +9399,7 @@
           "reference": "Mutation test (wrong Z mass)",
           "doi": "N/A"
         },
-        "current": false,
+        "current": true,
         "primary_sources": [],
         "steps": [
           {
@@ -9075,7 +9503,7 @@
           "reference": "Mutation test (transposed digits)",
           "doi": "N/A"
         },
-        "current": false,
+        "current": true,
         "primary_sources": [
           {
             "label": "NIST CODATA 2022 table",
@@ -12259,7 +12687,7 @@
           "reference": "Maisenbacher et al., Nature (2026), Table 1; arXiv:2602.14980v1",
           "doi": "10.1038/s41586-026-10124-3"
         },
-        "current": false,
+        "current": true,
         "primary_sources": [
           {
             "url": "https://arxiv.org/abs/2602.14980v1",
@@ -12370,7 +12798,7 @@
           "line": 170
         }
       ],
-      "review_status": "stale_review",
+      "review_status": "reviewed_bound",
       "trail": [
         {
           "name": "PhysProof.rydbergTransition",
@@ -16537,7 +16965,7 @@
           "line": 958
         }
       ],
-      "review_status": "stale_review",
+      "review_status": "reviewed_bound",
       "trail": [
         {
           "name": "PhysProof.Quantum.UniversalCloning.score_le",
@@ -16673,7 +17101,7 @@
           "line": 958
         }
       ],
-      "review_status": "stale_review",
+      "review_status": "reviewed_bound",
       "trail": [
         {
           "name": "PhysProof.Quantum.UniversalCloning.score_le",
@@ -16925,33 +17353,44 @@
       "measurement": {
         "name": "PhysProof.sgrA_mass",
         "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-        "line": 280
+        "line": 281
       },
       "claims": [
         {
           "name": "PhysProof.sgrABekensteinTest_consistent",
           "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-          "line": 423,
+          "line": 424,
           "kind": "prediction",
           "bound": "Set.Icc 0 100"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.bekenstein_area_quarter_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+          "line": 525
+        },
+        {
+          "name": "PhysProof.sgrA_m87_saturation_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+          "line": 533
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.sgrA_mass",
           "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-          "line": 280,
+          "line": 281,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.sgrABekensteinTest_consistent",
           "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-          "line": 423,
+          "line": 424,
           "kind": "prediction",
           "bound": "Set.Icc 0 100",
           "role": "comparison",
@@ -16989,33 +17428,44 @@
       "measurement": {
         "name": "PhysProof.m87_mass",
         "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-        "line": 298
+        "line": 299
       },
       "claims": [
         {
           "name": "PhysProof.m87BekensteinTest_consistent",
           "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-          "line": 453,
+          "line": 454,
           "kind": "prediction",
           "bound": "Set.Icc 0 100"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.bekenstein_area_quarter_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+          "line": 525
+        },
+        {
+          "name": "PhysProof.sgrA_m87_saturation_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+          "line": 533
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.m87_mass",
           "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-          "line": 298,
+          "line": 299,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.m87BekensteinTest_consistent",
           "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-          "line": 453,
+          "line": 454,
           "kind": "prediction",
           "bound": "Set.Icc 0 100",
           "role": "comparison",
@@ -19346,7 +19796,7 @@
           "line": 158
         }
       ],
-      "review_status": "stale_review",
+      "review_status": "reviewed_bound",
       "trail": [
         {
           "name": "PhysProof.FiniteIntensityModel.one_le_g2",
@@ -19358,7 +19808,7 @@
         {
           "name": "PhysProof.g2_fock_one_eq_zero",
           "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-          "line": 560,
+          "line": 561,
           "role": "law",
           "label": "Ideal one-photon reference: 0"
         },
@@ -20432,33 +20882,89 @@
       "measurement": {
         "name": "PhysProof.hbt_thermal_g2_zero",
         "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-        "line": 219
+        "line": 220
       },
       "claims": [
         {
           "name": "PhysProof.hbtThermalTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-          "line": 339,
+          "line": 340,
           "kind": "prediction",
           "bound": "Set.Icc 2 2"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.hbt_thermal_g2_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 728
+        },
+        {
+          "name": "PhysProof.hbt_coherent_g2_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 739
+        },
+        {
+          "name": "PhysProof.hbt_fock_one_floor_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 751
+        },
+        {
+          "name": "PhysProof.hbt_fock_two_threshold_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 759
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.g2_fock_n_eq",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 714,
+          "role": "law",
+          "label": "Exact N-photon Fock coherence g2(0) = 1 - 1/N"
+        },
+        {
+          "name": "PhysProof.g2_fock_two_eq_half",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 722,
+          "role": "law",
+          "label": "Two-photon Fock threshold g2(0) = 1/2"
+        },
+        {
+          "name": "PhysProof.hbt_thermal_g2_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 728,
+          "role": "prediction",
+          "label": "Geometric thermal Bose-Einstein distribution gives g2(0) = 2"
+        },
+        {
+          "name": "PhysProof.hbt_coherent_g2_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 739,
+          "role": "prediction",
+          "label": "Poisson coherent distribution gives g2(0) = 1"
+        },
+        {
+          "name": "PhysProof.hbt_fock_two_threshold_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 759,
+          "role": "bridge",
+          "label": "Derived 1-photon floor 0 and 2-photon ceiling 1/2 span [0, 0.5]"
+        },
         {
           "name": "PhysProof.hbt_thermal_g2_zero",
           "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-          "line": 219,
+          "line": 220,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.hbtThermalTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-          "line": 339,
+          "line": 340,
           "kind": "prediction",
           "bound": "Set.Icc 2 2",
           "role": "comparison",
@@ -20471,7 +20977,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the discrete photon-number factorial moment formula g2(0) = E[n(n-1)] / E[n]^2, geometric Bose-Einstein distributions give g2(0) = 2, Poisson coherent distributions give g2(0) = 1, and N-photon Fock states give g2(0) = 1 - 1/N (0 at N = 1 and 1/2 at N = 2), deriving the [0, 1/2] single-photon antibunching band containing the Beveratos et al. (2002) NV-center measurement 0.14 +- 0.02.",
+        "inputs_note": "The stored thermal, coherent, and NV-center measurements (2.00 +- 0.05, 1.00 +- 0.01, and 0.14 +- 0.02) are external inputs; the discrete photon-number distribution and factorial moment ratio specify the model.",
+        "limits": "The derivation proves exact moment identities for single-mode geometric, Poisson, and N-photon Fock distributions; background-subtracted versus raw coincidence counts, detector dead time, and timing jitter remain external."
+      }
     },
     {
       "name": "hbt_coherent_g2_zero",
@@ -20496,33 +21009,89 @@
       "measurement": {
         "name": "PhysProof.hbt_coherent_g2_zero",
         "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-        "line": 233
+        "line": 234
       },
       "claims": [
         {
           "name": "PhysProof.hbtCoherentTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-          "line": 345,
+          "line": 346,
           "kind": "prediction",
           "bound": "Set.Icc 1 1"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.hbt_thermal_g2_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 728
+        },
+        {
+          "name": "PhysProof.hbt_coherent_g2_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 739
+        },
+        {
+          "name": "PhysProof.hbt_fock_one_floor_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 751
+        },
+        {
+          "name": "PhysProof.hbt_fock_two_threshold_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 759
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.g2_fock_n_eq",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 714,
+          "role": "law",
+          "label": "Exact N-photon Fock coherence g2(0) = 1 - 1/N"
+        },
+        {
+          "name": "PhysProof.g2_fock_two_eq_half",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 722,
+          "role": "law",
+          "label": "Two-photon Fock threshold g2(0) = 1/2"
+        },
+        {
+          "name": "PhysProof.hbt_thermal_g2_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 728,
+          "role": "prediction",
+          "label": "Geometric thermal Bose-Einstein distribution gives g2(0) = 2"
+        },
+        {
+          "name": "PhysProof.hbt_coherent_g2_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 739,
+          "role": "prediction",
+          "label": "Poisson coherent distribution gives g2(0) = 1"
+        },
+        {
+          "name": "PhysProof.hbt_fock_two_threshold_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 759,
+          "role": "bridge",
+          "label": "Derived 1-photon floor 0 and 2-photon ceiling 1/2 span [0, 0.5]"
+        },
         {
           "name": "PhysProof.hbt_coherent_g2_zero",
           "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-          "line": 233,
+          "line": 234,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.hbtCoherentTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-          "line": 345,
+          "line": 346,
           "kind": "prediction",
           "bound": "Set.Icc 1 1",
           "role": "comparison",
@@ -20535,7 +21104,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the discrete photon-number factorial moment formula g2(0) = E[n(n-1)] / E[n]^2, geometric Bose-Einstein distributions give g2(0) = 2, Poisson coherent distributions give g2(0) = 1, and N-photon Fock states give g2(0) = 1 - 1/N (0 at N = 1 and 1/2 at N = 2), deriving the [0, 1/2] single-photon antibunching band containing the Beveratos et al. (2002) NV-center measurement 0.14 +- 0.02.",
+        "inputs_note": "The stored thermal, coherent, and NV-center measurements (2.00 +- 0.05, 1.00 +- 0.01, and 0.14 +- 0.02) are external inputs; the discrete photon-number distribution and factorial moment ratio specify the model.",
+        "limits": "The derivation proves exact moment identities for single-mode geometric, Poisson, and N-photon Fock distributions; background-subtracted versus raw coincidence counts, detector dead time, and timing jitter remain external."
+      }
     },
     {
       "name": "beveratos_2002_nv_g2_zero",
@@ -20560,40 +21136,96 @@
       "measurement": {
         "name": "PhysProof.beveratos_2002_nv_g2_zero",
         "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-        "line": 249
+        "line": 250
       },
       "claims": [
         {
           "name": "PhysProof.beveratos2002NVTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-          "line": 351,
+          "line": 352,
           "kind": "prediction",
           "bound": "Set.Icc 0 (3/10)"
         },
         {
           "name": "PhysProof.negative_g2_zero_falsified",
           "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-          "line": 365,
+          "line": 366,
           "kind": "refutation",
           "bound": "(Set.Iic (-1/10 : ℝ))"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.hbt_thermal_g2_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 728
+        },
+        {
+          "name": "PhysProof.hbt_coherent_g2_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 739
+        },
+        {
+          "name": "PhysProof.hbt_fock_one_floor_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 751
+        },
+        {
+          "name": "PhysProof.hbt_fock_two_threshold_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 759
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.g2_fock_n_eq",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 714,
+          "role": "law",
+          "label": "Exact N-photon Fock coherence g2(0) = 1 - 1/N"
+        },
+        {
+          "name": "PhysProof.g2_fock_two_eq_half",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 722,
+          "role": "law",
+          "label": "Two-photon Fock threshold g2(0) = 1/2"
+        },
+        {
+          "name": "PhysProof.hbt_thermal_g2_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 728,
+          "role": "prediction",
+          "label": "Geometric thermal Bose-Einstein distribution gives g2(0) = 2"
+        },
+        {
+          "name": "PhysProof.hbt_coherent_g2_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 739,
+          "role": "prediction",
+          "label": "Poisson coherent distribution gives g2(0) = 1"
+        },
+        {
+          "name": "PhysProof.hbt_fock_two_threshold_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 759,
+          "role": "bridge",
+          "label": "Derived 1-photon floor 0 and 2-photon ceiling 1/2 span [0, 0.5]"
+        },
         {
           "name": "PhysProof.beveratos_2002_nv_g2_zero",
           "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-          "line": 249,
+          "line": 250,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.beveratos2002NVTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-          "line": 351,
+          "line": 352,
           "kind": "prediction",
           "bound": "Set.Icc 0 (3/10)",
           "role": "comparison",
@@ -20606,7 +21238,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the discrete photon-number factorial moment formula g2(0) = E[n(n-1)] / E[n]^2, geometric Bose-Einstein distributions give g2(0) = 2, Poisson coherent distributions give g2(0) = 1, and N-photon Fock states give g2(0) = 1 - 1/N (0 at N = 1 and 1/2 at N = 2), deriving the [0, 1/2] single-photon antibunching band containing the Beveratos et al. (2002) NV-center measurement 0.14 +- 0.02.",
+        "inputs_note": "The stored thermal, coherent, and NV-center measurements (2.00 +- 0.05, 1.00 +- 0.01, and 0.14 +- 0.02) are external inputs; the discrete photon-number distribution and factorial moment ratio specify the model.",
+        "limits": "The derivation proves exact moment identities for single-mode geometric, Poisson, and N-photon Fock distributions; background-subtracted versus raw coincidence counts, detector dead time, and timing jitter remain external."
+      }
     },
     {
       "name": "hom_dip_hom_1987",
@@ -21991,7 +22630,7 @@
           "line": 593
         }
       ],
-      "review_status": "stale_review",
+      "review_status": "reviewed_bound",
       "trail": [
         {
           "name": "PhysProof.sdc_log2_three_bracket",
@@ -22196,7 +22835,7 @@
           "line": 593
         }
       ],
-      "review_status": "stale_review",
+      "review_status": "reviewed_bound",
       "trail": [
         {
           "name": "PhysProof.Quantum.SuperdenseCoding.local_channel_marginal",
@@ -22322,8 +22961,19 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "stale_review",
+      "source_leads": [
+        {
+          "name": "PhysProof.williams2017_two_bit_ceiling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+          "line": 114
+        },
+        {
+          "name": "PhysProof.williams2017_three_state_exclusion_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+          "line": 124
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
         {
           "name": "PhysProof.sdc_log2_three_bracket",
@@ -22428,7 +23078,7 @@
           "line": 286
         }
       ],
-      "review_status": "stale_review",
+      "review_status": "reviewed_bound",
       "trail": [
         {
           "name": "PhysProof.Quantum.ClassicalTeleportation.Channel.toCPTP_map",
@@ -22781,7 +23431,7 @@
           "line": 321
         }
       ],
-      "review_status": "stale_review",
+      "review_status": "reviewed_bound",
       "trail": [
         {
           "name": "PhysProof.Quantum.MargolusLevitinFinite.evolve_hasDerivAt",

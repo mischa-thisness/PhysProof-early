@@ -1,16 +1,16 @@
 {
-  "generated": "2026-10-13T21:19:21.428449+00:00",
+  "generated": "2026-10-20T18:57:31.774538+00:00",
   "module": "PhysProof/Validation/Omnibus.lean",
   "registered_predictions": 249,
   "registered_refutations": 88,
   "registered_band_claims": 60,
   "skipped_predictions": [],
-  "experiments_total": 359,
+  "experiments_total": 365,
   "experiments_covered": 261,
-  "experiments_uncovered": 98,
-  "coverage_pct": 72.7,
+  "experiments_uncovered": 104,
+  "coverage_pct": 71.5,
   "uncovered_by_reason": {
-    "no TestablePrediction instance": 94,
+    "no TestablePrediction instance": 100,
     "refutation-only": 4
   },
   "uncovered": [
@@ -220,6 +220,11 @@
       "reason": "no TestablePrediction instance"
     },
     {
+      "lean_def": "top_mass_atlas_7_8_tev",
+      "source_file": "TopQuarkTest.lean",
+      "reason": "no TestablePrediction instance"
+    },
+    {
       "lean_def": "w_boson_mass_cdf",
       "source_file": "WBosonTest.lean",
       "reason": "no TestablePrediction instance"
@@ -257,6 +262,16 @@
     {
       "lean_def": "physproof_canonicalized_results",
       "source_file": "ProofEconomyTest.lean",
+      "reason": "no TestablePrediction instance"
+    },
+    {
+      "lean_def": "qdPhotonicPointerCoherenceA",
+      "source_file": "QuantumDarwinismTest.lean",
+      "reason": "no TestablePrediction instance"
+    },
+    {
+      "lean_def": "qdPhotonicPointerCoherenceB",
+      "source_file": "QuantumDarwinismTest.lean",
       "reason": "no TestablePrediction instance"
     },
     {
@@ -312,6 +327,21 @@
     {
       "lean_def": "biosphere_info_measurement",
       "source_file": "SolarComputeTest.lean",
+      "reason": "no TestablePrediction instance"
+    },
+    {
+      "lean_def": "theophyseval_total_problems",
+      "source_file": "TheoPhysEvalGeminiTest.lean",
+      "reason": "no TestablePrediction instance"
+    },
+    {
+      "lean_def": "theophyseval_astra_repo_score",
+      "source_file": "TheoPhysEvalGeminiTest.lean",
+      "reason": "no TestablePrediction instance"
+    },
+    {
+      "lean_def": "theophyseval_cited_references",
+      "source_file": "TheoPhysEvalGeminiTest.lean",
       "reason": "no TestablePrediction instance"
     },
     {
@@ -593,28 +623,28 @@
       "theorem": "awarenessA1Test_consistent",
       "alpha": "AwarenessA1Test",
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 457,
+      "line": 456,
       "measurement": "awareness_A1_witness_length"
     },
     {
       "theorem": "awarenessA2Test_consistent",
       "alpha": "AwarenessA2Test",
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 465,
+      "line": 464,
       "measurement": "awareness_A2_temperature"
     },
     {
       "theorem": "awarenessA3Test_consistent",
       "alpha": "AwarenessA3Test",
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 498,
+      "line": 497,
       "measurement": "awareness_A3_classifier_buckets"
     },
     {
       "theorem": "awarenessA4Test_consistent",
       "alpha": "AwarenessA4Test",
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 504,
+      "line": 503,
       "measurement": "awareness_A4_error_budget"
     },
     {
@@ -628,7 +658,7 @@
       "theorem": "collectiveSparseCodeTest_consistent",
       "alpha": "CollectiveSparseCodeTest",
       "file": "PhysProof/Validation/CollectiveComputationTest.lean",
-      "line": 225,
+      "line": 262,
       "measurement": "dkfSparseCodeAccuracy"
     },
     {
@@ -677,56 +707,56 @@
       "theorem": "helium4_lambda_consistent",
       "alpha": "Helium4LambdaTest",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 518,
+      "line": 516,
       "measurement": "helium4_lambda_temperature"
     },
     {
       "theorem": "von_klitzing_1980_consistent",
       "alpha": "VonKlitzing1980Test",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 527,
+      "line": 525,
       "measurement": "von_klitzing_1980_original"
     },
     {
       "theorem": "debye_copper_consistent",
       "alpha": "DebyeCopperTest",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 534,
+      "line": 532,
       "measurement": "debye_temperature_copper"
     },
     {
       "theorem": "bkt_universal_jump_consistent",
       "alpha": "BKTUniversalJumpTest",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 540,
+      "line": 538,
       "measurement": "bkt_universal_jump_temperature"
     },
     {
       "theorem": "aluminum_coherence_consistent",
       "alpha": "AluminumCoherenceTest",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 547,
+      "line": 545,
       "measurement": "aluminum_coherence_length"
     },
     {
       "theorem": "dePicciotto1997FQHETest_consistent",
       "alpha": "DePicciotto1997FQHETest",
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 345,
+      "line": 346,
       "measurement": "depicciotto_1997_fqhe_quasiparticle_charge_third"
     },
     {
       "theorem": "dolev2008FQHETest_consistent",
       "alpha": "Dolev2008FQHETest",
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 354,
+      "line": 355,
       "measurement": "dolev_2008_fqhe_quasiparticle_charge_quarter"
     },
     {
       "theorem": "laughlin1983FQHETest_consistent",
       "alpha": "Laughlin1983FQHETest",
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 361,
+      "line": 362,
       "measurement": "laughlin_1983_fqhe_fractional_charge_third"
     },
     {
@@ -789,28 +819,28 @@
       "theorem": "bcsGapRatioTest_consistent",
       "alpha": "BCSGapRatioTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 423,
+      "line": 421,
       "measurement": "bcs_gap_ratio"
     },
     {
       "theorem": "nbCriticalTempTest_consistent",
       "alpha": "NbCriticalTempTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 443,
+      "line": 441,
       "measurement": "nb_critical_temp"
     },
     {
       "theorem": "londonPenetrationAlTest_consistent",
       "alpha": "LondonPenetrationAlTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 462,
+      "line": 460,
       "measurement": "london_penetration_al"
     },
     {
       "theorem": "ybcoCriticalTempTest_consistent",
       "alpha": "YBCOCriticalTempTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 480,
+      "line": 478,
       "measurement": "ybco_critical_temp"
     },
     {
@@ -964,105 +994,105 @@
       "theorem": "gw250114DeltaF220Test_consistent",
       "alpha": "GW250114DeltaF220Test",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-      "line": 352,
+      "line": 353,
       "measurement": "gw250114_delta_f_220"
     },
     {
       "theorem": "gw250114DeltaTau220Test_consistent",
       "alpha": "GW250114DeltaTau220Test",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-      "line": 360,
+      "line": 361,
       "measurement": "gw250114_delta_tau_220"
     },
     {
       "theorem": "gw250114DeltaF221Test_consistent",
       "alpha": "GW250114DeltaF221Test",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-      "line": 366,
+      "line": 367,
       "measurement": "gw250114_delta_f_221"
     },
     {
       "theorem": "gw250114IMRMassTest_consistent",
       "alpha": "GW250114IMRMassTest",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-      "line": 372,
+      "line": 373,
       "measurement": "gw250114_imr_delta_mass"
     },
     {
       "theorem": "gw250114IMRSpinTest_consistent",
       "alpha": "GW250114IMRSpinTest",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-      "line": 378,
+      "line": 379,
       "measurement": "gw250114_imr_delta_spin"
     },
     {
       "theorem": "gw250114F220Test_consistent",
       "alpha": "GW250114F220Test",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-      "line": 384,
+      "line": 385,
       "measurement": "gw250114_f_220"
     },
     {
       "theorem": "gw250114Tau220Test_consistent",
       "alpha": "GW250114Tau220Test",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-      "line": 390,
+      "line": 391,
       "measurement": "gw250114_tau_220"
     },
     {
       "theorem": "gravitySpeedTest_consistent",
       "alpha": "GravitySpeedTest",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 420,
+      "line": 421,
       "measurement": "speed_of_gravity"
     },
     {
       "theorem": "gw150914FinalMassTest_consistent",
       "alpha": "GW150914FinalMassTest",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 489,
+      "line": 490,
       "measurement": "gw150914_final_mass"
     },
     {
       "theorem": "gw150914PrimaryMassTest_consistent",
       "alpha": "GW150914PrimaryMassTest",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 496,
+      "line": 497,
       "measurement": "gw150914_primary_initial_mass"
     },
     {
       "theorem": "gw150914SecondaryMassTest_consistent",
       "alpha": "GW150914SecondaryMassTest",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 503,
+      "line": 504,
       "measurement": "gw150914_secondary_initial_mass"
     },
     {
       "theorem": "gw150914EnergyRadiatedTest_consistent",
       "alpha": "GW150914EnergyRadiatedTest",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 510,
+      "line": 511,
       "measurement": "gw150914_energy_radiated"
     },
     {
       "theorem": "ligoBBHCountTest_consistent",
       "alpha": "LigoBBHCountTest",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 521,
+      "line": 522,
       "measurement": "ligo_bbh_count"
     },
     {
       "theorem": "gw250114InitialAreaTest_consistent",
       "alpha": "GW250114InitialAreaTest",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 528,
+      "line": 529,
       "measurement": "gw250114_initial_total_area"
     },
     {
       "theorem": "gw250114FinalAreaTest_consistent",
       "alpha": "GW250114FinalAreaTest",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 535,
+      "line": 536,
       "measurement": "gw250114_final_area"
     },
     {
@@ -1076,35 +1106,35 @@
       "theorem": "cowNeutronPhaseTest_consistent",
       "alpha": "CowNeutronPhaseTest",
       "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
-      "line": 147,
+      "line": 148,
       "measurement": "cow_neutron_phase_ratio"
     },
     {
       "theorem": "ppnGammaTest_consistent",
       "alpha": "PPNGammaTest",
       "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-      "line": 310,
+      "line": 311,
       "measurement": "ppn_gamma"
     },
     {
       "theorem": "ppnBetaTest_consistent",
       "alpha": "PPNBetaTest",
       "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-      "line": 318,
+      "line": 319,
       "measurement": "ppn_beta"
     },
     {
       "theorem": "hulseTaylorTest_consistent",
       "alpha": "HulseTaylorTest",
       "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-      "line": 324,
+      "line": 325,
       "measurement": "hulse_taylor_ratio"
     },
     {
       "theorem": "gwSpeedTest_consistent",
       "alpha": "GWSpeedTest",
       "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-      "line": 330,
+      "line": 331,
       "measurement": "gw_speed_ratio"
     },
     {
@@ -1153,42 +1183,42 @@
       "theorem": "toyabeInfoEngineTest_consistent",
       "alpha": "ToyabeInfoEngineTest",
       "file": "PhysProof/Validation/InformationEngineTest.lean",
-      "line": 365,
+      "line": 366,
       "measurement": "toyabe_info_engine_work_ratio"
     },
     {
       "theorem": "koskiSETDemonTest_consistent",
       "alpha": "KoskiSETDemonTest",
       "file": "PhysProof/Validation/InformationEngineTest.lean",
-      "line": 373,
+      "line": 374,
       "measurement": "koski_set_demon_work_ratio"
     },
     {
       "theorem": "szilardCeilingTest_consistent",
       "alpha": "SzilardCeilingTest",
       "file": "PhysProof/Validation/InformationEngineTest.lean",
-      "line": 379,
+      "line": 380,
       "measurement": "szilard_theoretical_ceiling"
     },
     {
       "theorem": "shannonHartleyV92Test_consistent",
       "alpha": "ShannonHartleyV92Test",
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 352,
+      "line": 349,
       "measurement": "shannon_hartley_v92"
     },
     {
       "theorem": "holevoQubitTest_consistent",
       "alpha": "HolevoQubitTest",
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 360,
+      "line": 357,
       "measurement": "holevo_qubit_bound"
     },
     {
       "theorem": "miciusQKDTest_consistent",
       "alpha": "MiciusQKDTest",
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 366,
+      "line": 363,
       "measurement": "micius_qkd_rate_ratio"
     },
     {
@@ -1230,7 +1260,7 @@
       "theorem": "aphasic_induction_consistent",
       "alpha": "AphasicInductionExperiment",
       "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
-      "line": 448,
+      "line": 447,
       "measurement": "lot_aphasia_GS_induction_problems"
     },
     {
@@ -1440,21 +1470,21 @@
       "theorem": "glueballMassGapTest_consistent",
       "alpha": "GlueballMassGapTest",
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 386,
+      "line": 390,
       "measurement": "glueball_0pp"
     },
     {
       "theorem": "pionMassTest_consistent",
       "alpha": "PionMassTest",
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 403,
+      "line": 407,
       "measurement": "pion_mass_pdg"
     },
     {
       "theorem": "stringTensionTest_consistent",
       "alpha": "StringTensionTest",
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 424,
+      "line": 428,
       "measurement": "string_tension"
     },
     {
@@ -1636,7 +1666,7 @@
       "theorem": "topQuarkMassTest_consistent",
       "alpha": "TopQuarkMassTest",
       "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-      "line": 355,
+      "line": 417,
       "measurement": "top_mass_world"
     },
     {
@@ -1783,14 +1813,14 @@
       "theorem": "sgrABekensteinTest_consistent",
       "alpha": "SgrABekensteinTest",
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 420,
+      "line": 421,
       "measurement": "sgrA_mass"
     },
     {
       "theorem": "m87BekensteinTest_consistent",
       "alpha": "M87BekensteinTest",
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 450,
+      "line": 451,
       "measurement": "m87_mass"
     },
     {
@@ -2000,7 +2030,7 @@
       "theorem": "somaschi2016AntibunchingTest_consistent",
       "alpha": "Somaschi2016AntibunchingTest",
       "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
-      "line": 135,
+      "line": 136,
       "measurement": "somaschi2016_g2"
     },
     {
@@ -2063,21 +2093,21 @@
       "theorem": "hbtThermalTest_consistent",
       "alpha": "HBTThermalTest",
       "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-      "line": 336,
+      "line": 337,
       "measurement": "hbt_thermal_g2_zero"
     },
     {
       "theorem": "hbtCoherentTest_consistent",
       "alpha": "HBTCoherentTest",
       "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-      "line": 344,
+      "line": 345,
       "measurement": "hbt_coherent_g2_zero"
     },
     {
       "theorem": "beveratos2002NVTest_consistent",
       "alpha": "Beveratos2002NVTest",
       "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-      "line": 350,
+      "line": 351,
       "measurement": "beveratos_2002_nv_g2_zero"
     },
     {
@@ -2161,28 +2191,28 @@
       "theorem": "qdPhotonicObjectivityTestA_consistent",
       "alpha": "QDPhotonicObjectivityTestA",
       "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-      "line": 169,
+      "line": 276,
       "measurement": "qdPhotonicBranchingFidelityA"
     },
     {
       "theorem": "qdPhotonicObjectivityTestB_consistent",
       "alpha": "QDPhotonicObjectivityTestB",
       "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-      "line": 186,
+      "line": 294,
       "measurement": "qdPhotonicBranchingFidelityB"
     },
     {
       "theorem": "sorkinKautenTest_consistent",
       "alpha": "SorkinKautenTest",
       "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
-      "line": 202,
+      "line": 203,
       "measurement": "sorkin_kappa_kauten2017"
     },
     {
       "theorem": "sorkinSinhaTest_consistent",
       "alpha": "SorkinSinhaTest",
       "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
-      "line": 210,
+      "line": 211,
       "measurement": "sorkin_kappa_sinha2010"
     },
     {
@@ -2252,7 +2282,7 @@
       "theorem": "sat3FirstMomentN60Test_consistent",
       "alpha": "Sat3FirstMomentN60Test",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 635,
+      "line": 632,
       "measurement": "sat3_sat_fraction_n60_a55"
     },
     {
@@ -2287,7 +2317,7 @@
       "theorem": "spec_failure_consistent",
       "alpha": "SpecFailureExperiment",
       "file": "PhysProof/Validation/VericodingTest.lean",
-      "line": 1730,
+      "line": 1728,
       "measurement": "physproof_spec_failures_count"
     },
     {
@@ -2348,7 +2378,7 @@
       "bound": "((Set.Icc (25/100 : ℝ) (40/100))ᶜ)",
       "module": "PhysProof.Validation.CondensedMatter.FQHEFractionalChargeTest",
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 267
+      "line": 268
     },
     {
       "theorem": "fqhe_half_charge_falsified",
@@ -2356,7 +2386,7 @@
       "bound": "(Set.Ici (1/2 : ℝ))",
       "module": "PhysProof.Validation.CondensedMatter.FQHEFractionalChargeTest",
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 368
+      "line": 369
     },
     {
       "theorem": "josephson_excludes_zero",
@@ -2380,7 +2410,7 @@
       "bound": "(Set.Icc (0 : ℝ) 40)",
       "module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 380
+      "line": 378
     },
     {
       "theorem": "bbn_lithium7_not_consistent_with_sbbn_band",
@@ -2444,7 +2474,7 @@
       "bound": "(Set.Icc 0 (95 / 100))",
       "module": "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
       "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
-      "line": 155
+      "line": 156
     },
     {
       "theorem": "slow_gravity_falsified",
@@ -2452,7 +2482,7 @@
       "bound": "(Set.Icc 0 (9 / 10))",
       "module": "PhysProof.Validation.CosmologyGravity.PrecisionGRTest",
       "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
-      "line": 336
+      "line": 337
     },
     {
       "theorem": "hogan_prediction_not_consistent_with_null_band",
@@ -2484,7 +2514,7 @@
       "bound": "(Set.Ici (8/10 : ℝ))",
       "module": "PhysProof.Validation.InformationEngineTest",
       "file": "PhysProof/Validation/InformationEngineTest.lean",
-      "line": 444
+      "line": 445
     },
     {
       "theorem": "holevo_sub_capacity_falsified",
@@ -2492,7 +2522,7 @@
       "bound": "(Set.Icc (0 : ℝ) (1 / 2))",
       "module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 372
+      "line": 369
     },
     {
       "theorem": "holevo_superluminal_rate_falsified",
@@ -2500,7 +2530,7 @@
       "bound": "(TestablePrediction.theoreticalBound (alpha := HolevoQubitTest))",
       "module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 410
+      "line": 407
     },
     {
       "theorem": "landauer_hong2016_not_sub_landauer",
@@ -2700,7 +2730,7 @@
       "bound": "hydrogenFiniteMassBand",
       "module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
       "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
-      "line": 402
+      "line": 410
     },
     {
       "theorem": "ladder_ratio_not_consistent_at_1e6",
@@ -2804,7 +2834,7 @@
       "bound": "(Set.Icc (0 : ℝ) 100)",
       "module": "PhysProof.Validation.ParticlePhysics.TopQuarkTest",
       "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-      "line": 326
+      "line": 388
     },
     {
       "theorem": "cdf_anomaly_inconsistent",
@@ -2860,7 +2890,7 @@
       "bound": "(Set.Ici 1)",
       "module": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
       "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
-      "line": 149
+      "line": 150
     },
     {
       "theorem": "rosenfeld2017_violates_lhv",
@@ -2932,7 +2962,7 @@
       "bound": "(Set.Iic (-1/10 : ℝ))",
       "module": "PhysProof.Validation.QuantumInfo.HBTCoherenceTest",
       "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-      "line": 356
+      "line": 357
     },
     {
       "theorem": "classical_hom_interval_falsified",
@@ -2940,7 +2970,7 @@
       "bound": "(Set.Icc (0 : ℝ) (1 / 2))",
       "module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 262
+      "line": 263
     },
     {
       "theorem": "classical_strongly_falsified",
@@ -2948,7 +2978,7 @@
       "bound": "(Set.Icc (0 : ℝ) (1 / 2))",
       "module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 283
+      "line": 285
     },
     {
       "theorem": "erven2014_mermin_refutes_classical",
@@ -3046,7 +3076,7 @@
       "bound": "(Set.Ioc 0 500)",
       "module": "PhysProof.Validation.AwarenessTest",
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 471
+      "line": 470
     },
     {
       "theorem": "co_spacing_ratio_within_anharmonic_band",
@@ -3094,7 +3124,7 @@
       "bound": "(Set.Icc (350/100 : ℝ) (356/100))",
       "module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 255
+      "line": 253
     },
     {
       "theorem": "london_penetration_al_consistent",
@@ -3102,7 +3132,7 @@
       "bound": "(Set.Icc (30 : ℝ) 70)",
       "module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 329
+      "line": 327
     },
     {
       "theorem": "nb_is_conventional",
@@ -3110,7 +3140,7 @@
       "bound": "(Set.Icc (9 : ℝ) 10)",
       "module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 345
+      "line": 343
     },
     {
       "theorem": "ybco_critical_temp_consistent",
@@ -3118,7 +3148,7 @@
       "bound": "(Set.Icc (85 : ℝ) 100)",
       "module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 364
+      "line": 362
     },
     {
       "theorem": "m87_shadow_consistent_with_gr",
@@ -3494,7 +3524,7 @@
       "bound": "(Set.Icc (78 / 100 : ℝ) (88 / 100))",
       "module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 223
+      "line": 225
     },
     {
       "theorem": "hom_modern_near_unity",
@@ -3502,7 +3532,7 @@
       "bound": "(Set.Icc (98 / 100 : ℝ) (100 / 100))",
       "module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 249
+      "line": 251
     },
     {
       "theorem": "mermin_pan_consistent_quantum",

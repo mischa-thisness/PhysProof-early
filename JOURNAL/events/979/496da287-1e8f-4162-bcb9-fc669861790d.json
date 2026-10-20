@@ -1,0 +1,15 @@
+{
+  "type": "calibration",
+  "target": "josephson-two-mode-imbalance",
+  "message": "In JosephsonDynamicsBridge.lean, the coupled two-mode Gross-Pitaevskii ODE adds a population-imbalance term voltageCorrection = (K/q)*Re(a*conj(b))*(1/|b|^2 - 1/|a|^2) to the bare phase-rate voltage; at equal populations |a| = |b| this correction vanishes identically, recovering the textbook AC Josephson relation V = (h/q) d(phi)/dt.",
+  "timestamp": "2026-10-20T18:50:39.891226+00:00",
+  "git_hash": "a7a8386e7",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two connected water tanks of equal cross-section oscillate at a rate set purely by their height offset, whereas unequal tank widths add an extra sloshing pressure that shifts the apparent rate until the levels balance.",
+  "analogy_conf": 89,
+  "event_id": "496da287-1e8f-4162-bcb9-fc669861790d",
+  "session_id": "979",
+  "attribution": "explicit"
+}
