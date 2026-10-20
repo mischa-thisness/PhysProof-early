@@ -636,4 +636,49 @@ theorem alpha_s_one_loop_slope_lock :
 
 #check alpha_s_one_loop_slope_lock
 
+/-- **One-loop QCD running matches derived logarithmic shift across M_Z to 1 TeV.**
+    Combines the derived 5-flavor one-loop inverse-coupling shift
+    `(23 / (6π)) ln(100000 / 9119) ∈ [2.7, 3.15]` and the measured shift
+    `α_s(1 TeV)⁻¹ - α_s(M_Z)⁻¹ ∈ [2.7, 3.15]` (`alpha_s_one_loop_slope_lock`)
+    with 1σ interval disjointness (`alpha_s_mz_tev_disjoint`) and the
+    perturbative-QCD consistency certificates at both scales. -/
+theorem asym_free_one_loop_running_matches_derived :
+    (((alpha_s_1tev.value : ℝ)⁻¹ - (alpha_s_mz.value : ℝ)⁻¹) ∈
+      Set.Icc (27/10 : ℝ) (63/20) ∧
+     (23 / (6 * Real.pi)) * Real.log (100000 / 9119) ∈
+      Set.Icc (27/10 : ℝ) (63/20)) ∧
+    alpha_s_1tev.disjointFrom alpha_s_mz ∧
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) :=
+  ⟨alpha_s_one_loop_slope_lock,
+   alpha_s_mz_tev_disjoint,
+   asymptoticFreedomTest_consistent,
+   alphaS1TeVTest_consistent⟩
+
+#check asym_free_one_loop_running_matches_derived
+assert_pure_kernel asym_free_one_loop_running_matches_derived
+
+/-- **Inverse strong coupling α₃⁻¹(M_Z) matches derived reciprocal of α_s(M_Z).**
+    Certifies that the exact reciprocal `(alpha_s_mz.value : ℝ)⁻¹ = 10000 / 1180`
+    lies inside the 1σ interval `[8.410, 8.540]` of `alpha3_inv_mz`, that their
+    product is within `10⁻³` of unity (`alpha3_inv_times_alpha_s_near_one`), and
+    that both `Alpha3InvMZTest` and `AlphaSTauTest` satisfy their perturbative
+    consistency bounds. -/
+theorem asym_free_inverse_strong_coupling_matches_derived :
+    (alpha_s_mz.value : ℝ)⁻¹ ∈ alpha3_inv_mz.interval ∧
+    |alpha3_inv_mz.value * alpha_s_mz.value - 1| ≤ 1 / 1000 ∧
+    TestablePrediction.isConsistent (alpha := Alpha3InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) := by
+  refine ⟨?_, alpha3_inv_times_alpha_s_near_one,
+          alpha3InvMZTest_consistent, alphaSTauTest_consistent⟩
+  simp only [Measurement.interval, alpha3_inv_mz, alpha_s_mz, Set.mem_Icc]
+  norm_num
+
+#check asym_free_inverse_strong_coupling_matches_derived
+assert_pure_kernel asym_free_inverse_strong_coupling_matches_derived
+
+example :
+    (alpha_s_mz.value : ℝ)⁻¹ ∈ alpha3_inv_mz.interval :=
+  asym_free_inverse_strong_coupling_matches_derived.1
+
 end PhysProof

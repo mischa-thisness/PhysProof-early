@@ -432,4 +432,52 @@ theorem higgs_vev_matches_derived :
 #check @higgsVev_derived_mem_band
 #check @higgs_vev_matches_derived
 
+/-- **Higgs quartic self-coupling and mass-to-VEV ratio match derived electroweak bounds.**
+    Conjoins the derived quartic self-coupling
+    `λ = m_H² / (2 v²) ∈ [0.129, 0.130]` (`higgs_quartic_lambda_derived`),
+    the mass-to-VEV ratio `m_H / v ∈ [0.505, 0.515]` (`higgs_to_vev_ratio`),
+    and the consistency certificates for `HiggsMassTest` and `HiggsVEVTest`. -/
+theorem higgs_val_quartic_coupling_matches_derived :
+    (higgs_mass_combined.value : ℝ)^2 / (2 * (higgs_vev.value : ℝ)^2) ∈
+      Set.Icc (129/1000 : ℝ) (130/1000) ∧
+    (higgs_mass_combined.value : ℝ) / higgs_vev.value ∈
+      Set.Icc (505/1000 : ℝ) (515/1000) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsVEVTest) :=
+  ⟨higgs_quartic_lambda_derived,
+   higgs_to_vev_ratio,
+   higgsMassTest_consistent,
+   higgsVEVTest_consistent⟩
+
+#check @higgs_val_quartic_coupling_matches_derived
+assert_no_sorry higgs_val_quartic_coupling_matches_derived
+
+/-- **Fermi-derived Higgs quartic coupling λ = m_H² (√2 G_F) / 2 matches VEV-derived band.**
+    Proves that computing the Higgs quartic coupling directly from `fermiConstant_GeVm2`
+    and `higgs_mass_combined` via `1 / v² = √2 G_F` lands in the same `[0.129, 0.130]`
+    band as `m_H² / (2 v²)`, and conjoins `higgsVev_derived ∈ [246, 247]`. -/
+theorem higgs_val_fermi_quartic_matches_derived :
+    (higgs_mass_combined.value : ℝ)^2 * (Real.sqrt 2 * fermiConstant_GeVm2) / 2 ∈
+      Set.Icc (129/1000 : ℝ) (130/1000) ∧
+    (higgs_mass_combined.value : ℝ)^2 / (2 * (higgs_vev.value : ℝ)^2) ∈
+      Set.Icc (129/1000 : ℝ) (130/1000) ∧
+    higgsVev_derived ∈ Set.Icc (246 : ℝ) 247 := by
+  refine ⟨?_, higgs_quartic_lambda_derived, higgsVev_derived_mem_band⟩
+  have h2lo : (14142 / 10000 : ℝ) ≤ Real.sqrt 2 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2hi : Real.sqrt 2 ≤ 14143 / 10000 := by
+    rw [show (14143 / 10000 : ℝ) = Real.sqrt ((14143 / 10000) ^ 2) from
+      (Real.sqrt_sq (by norm_num)).symm]
+    exact Real.sqrt_le_sqrt (by norm_num)
+  simp only [higgs_mass_combined, fermiConstant_GeVm2, Set.mem_Icc]
+  push_cast
+  constructor <;> linarith
+
+#check @higgs_val_fermi_quartic_matches_derived
+assert_no_sorry higgs_val_fermi_quartic_matches_derived
+
+example :
+    (higgs_mass_combined.value : ℝ)^2 * (Real.sqrt 2 * fermiConstant_GeVm2) / 2 ∈
+      Set.Icc (129/1000 : ℝ) (130/1000) :=
+  higgs_val_fermi_quartic_matches_derived.1
+
 end PhysProof

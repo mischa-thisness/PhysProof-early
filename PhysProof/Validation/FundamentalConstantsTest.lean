@@ -739,4 +739,46 @@ theorem measuredCouplings_inside_pdg_bands :
 #check @measuredCouplings_inside_pdg_bands
 #check @gut_normalization_swap_excluded
 
+/-- **Derived Rydberg energy from m_e and α⁻¹ matches CODATA 2022 spectroscopy bounds.**
+    Conjoins the first-principles Bohr-formula derivation
+    `rydbergEnergy_derived_eV = m_e c² α² / 2 ∈ (13.6056, 13.6058) eV`
+    (`rydbergEnergy_derived_consistent`) with the consistency certificates for
+    both CODATA-2022 inputs (`alpha_inverse_2022_consistent` and
+    `rydberg_consistent`). -/
+theorem fund_const_rydberg_energy_matches_derived :
+    ((136056 : ℚ) / 10000 < rydbergEnergy_derived_eV ∧
+      rydbergEnergy_derived_eV < (136058 : ℚ) / 10000) ∧
+    alpha_inverse_codata2022.consistentWith (Set.Icc (13703/100) (13704/100)) ∧
+    rydberg_constant.consistentWith (Set.Icc 10973731 10973732) :=
+  ⟨rydbergEnergy_derived_consistent,
+   alpha_inverse_2022_consistent,
+   rydberg_consistent⟩
+
+#check @fund_const_rydberg_energy_matches_derived
+assert_pure_kernel fund_const_rydberg_energy_matches_derived
+
+/-- **Proton-electron mass ratio and electron mass match derived CODATA proton mass within 0.009σ.**
+    Conjoins the exact rational gap identity
+    `(m_p / m_e) × m_e - m_p = -133787631803 / (5 × 10¹⁹)`
+    (`proton_mass_chain_exact_gap`) and its sub-1σ closure bound
+    (`proton_mass_chain_within_sigma`) with the mass-ratio consistency certificate
+    (`mass_ratio_consistent`). -/
+theorem fund_const_proton_mass_chain_matches_derived :
+    proton_electron_mass_ratio.value * electron_mass_mev.value
+      - proton_mass_mev.value = -133787631803 / (5 * 10 ^ 19) ∧
+    |proton_electron_mass_ratio.value * electron_mass_mev.value
+      - proton_mass_mev.value| < proton_mass_mev.uncertainty ∧
+    proton_electron_mass_ratio.consistentWith (Set.Icc 1836 1837) :=
+  ⟨proton_mass_chain_exact_gap,
+   proton_mass_chain_within_sigma,
+   mass_ratio_consistent⟩
+
+#check @fund_const_proton_mass_chain_matches_derived
+assert_pure_kernel fund_const_proton_mass_chain_matches_derived
+
+example :
+    |proton_electron_mass_ratio.value * electron_mass_mev.value
+      - proton_mass_mev.value| < proton_mass_mev.uncertainty :=
+  fund_const_proton_mass_chain_matches_derived.2.1
+
 end PhysProof

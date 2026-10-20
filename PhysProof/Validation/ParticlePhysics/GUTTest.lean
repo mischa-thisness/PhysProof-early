@@ -583,6 +583,50 @@ theorem weinberg_GUT_literal_excluded_from_MZ_band :
 #check superk_nuK_exclusion_edge_bracket
 #check superk_epi0_excludes_minimalSU5_region
 
+/-- **Proton stability floor [10³⁴ yr, ∞) matches derived MSSM unification-scale lifetime.**
+    Conjoins the derived dimension-6 lifetime bound at `M_GUT = 2 × 10¹⁶ GeV`
+    (`proton_stability_floor_from_gut_scale`), the `[4.8 × 10¹⁵, 5 × 10¹⁵] GeV`
+    crossing bracket (`proton_stability_floor_crossing_bracket`), and the
+    Super-Kamiokande consistency certificate (`protonStabilityTest_consistent`). -/
+theorem gut_val_proton_stability_floor_matches_derived :
+    protonLifetime_from_gut (2 * 10 ^ 16) (1 / 25) (938 / 1000)
+        * (6582 / 10 ^ 28) / 31560000 ≥ (10 : ℝ) ^ 34 ∧
+    (protonLifetime_from_gut (48 * 10 ^ 14) (1 / 25) (938 / 1000)
+        * (6582 / 10 ^ 28) / 31560000 < (10 : ℝ) ^ 34 ∧
+     (10 : ℝ) ^ 34 ≤ protonLifetime_from_gut (5 * 10 ^ 15) (1 / 25) (938 / 1000)
+        * (6582 / 10 ^ 28) / 31560000) ∧
+    TestablePrediction.isConsistent (alpha := ProtonStabilityTest) :=
+  ⟨proton_stability_floor_from_gut_scale,
+   proton_stability_floor_crossing_bracket,
+   protonStabilityTest_consistent⟩
+
+#check gut_val_proton_stability_floor_matches_derived
+assert_pure_kernel gut_val_proton_stability_floor_matches_derived
+
+/-- **Minimal SU(5) exclusion matches derived M_X⁴ proton-lifetime scaling.**
+    Conjoins the derived `(4 × 10³¹, 5 × 10³¹) yr` lifetime bracket at
+    `M_X = 10¹⁵ GeV` (`minimalSU5_lifetime_bracket_at_1e15`), the Super-K
+    `p → ν̄K⁺` exclusion-edge bracket at `1.06–1.07 × 10¹⁵ GeV`
+    (`superk_nuK_exclusion_edge_bracket`), and the exclusion of `10³¹ yr` from
+    `ProtonStabilityTest`'s theoretical bound (`su5_prediction_not_in_stability_band`). -/
+theorem gut_val_minimal_su5_exclusion_matches_derived :
+    (4 * 10 ^ 31 < minimalSU5_lifetime_years (10 ^ 15) (1 / 40) ∧
+     minimalSU5_lifetime_years (10 ^ 15) (1 / 40) < 5 * 10 ^ 31) ∧
+    (100 * minimalSU5_lifetime_years (106 * 10 ^ 13) (1 / 40) < 59 * 10 ^ 32 ∧
+     59 * 10 ^ 32 < 100 * minimalSU5_lifetime_years (107 * 10 ^ 13) (1 / 40)) ∧
+    (10 : ℝ) ^ 31 ∉ TestablePrediction.theoreticalBound (alpha := ProtonStabilityTest) :=
+  ⟨minimalSU5_lifetime_bracket_at_1e15,
+   superk_nuK_exclusion_edge_bracket,
+   su5_prediction_not_in_stability_band⟩
+
+#check gut_val_minimal_su5_exclusion_matches_derived
+assert_pure_kernel gut_val_minimal_su5_exclusion_matches_derived
+
+example :
+    4 * 10 ^ 31 < minimalSU5_lifetime_years (10 ^ 15) (1 / 40) ∧
+    minimalSU5_lifetime_years (10 ^ 15) (1 / 40) < 5 * 10 ^ 31 :=
+  gut_val_minimal_su5_exclusion_matches_derived.1
+
 end PhysProof
 
 -- ============================================================

@@ -662,4 +662,44 @@ theorem qed_residual_not_nuclear_mass :
 
 #check qed_residual_not_nuclear_mass
 
+/-- **Hydrogen 1S–2S transition matches derived reduced-mass Bohr formula plus 23 GHz QED residual.**
+    Conjoins the exact `3/4` Bohr transition formula (`rydbergTransition_1s_2s`),
+    the derived reduced-mass residual bracket `(22 GHz, 24 GHz)` isolating the
+    Dirac fine-structure + Lamb-shift contribution (`qed_residual_not_nuclear_mass`),
+    and the `Hydrogen1S2STest` consistency certificate (`hydrogen1S2STest_consistent`). -/
+theorem spectral_val_reduced_mass_1s_2s_matches_derived :
+    rydbergTransition rydbergFrequency.value 1 2 (by norm_num) (by norm_num) =
+      rydbergPrediction_1s_2s ∧
+    ((22 * 10 ^ 9 : ℚ) < hydrogen_1s_2s.value - reducedMassPrediction_1s_2s ∧
+     hydrogen_1s_2s.value - reducedMassPrediction_1s_2s < 24 * 10 ^ 9) ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S2STest) :=
+  ⟨rydbergTransition_1s_2s rydbergFrequency.value,
+   qed_residual_not_nuclear_mass,
+   hydrogen1S2STest_consistent⟩
+
+#check spectral_val_reduced_mass_1s_2s_matches_derived
+assert_pure_kernel spectral_val_reduced_mass_1s_2s_matches_derived
+
+/-- **Rydberg frequency matches derived wave-number-times-c and SI-2019 Josephson conversion.**
+    Conjoins the exact cross-epoch wave-number-to-frequency gap identity
+    `c R_∞(Hz) - c × R_∞(m⁻¹) = 409220047 / 500000` (`rydberg_mInverse_c_exact_gap`),
+    its sub-1σ closure (`rydberg_mInverse_c_within_sigma`), and the exact SI-2019
+    Josephson identity `2 × (e/h) = K_J × 10⁹` (`eOverH_josephson_exact_wire`). -/
+theorem spectral_val_rydberg_josephson_matches_derived :
+    rydbergFrequency.value - rydberg_constant.value * 299792458 =
+      409220047 / 500000 ∧
+    |rydbergFrequency.value - rydberg_constant.value * 299792458| <
+      rydbergFrequency.uncertainty ∧
+    ((eOverH_HzPerEV : ℚ) : ℝ) * 2 = josephsonConstantGHzPerVolt * 10 ^ 9 :=
+  ⟨rydberg_mInverse_c_exact_gap,
+   rydberg_mInverse_c_within_sigma,
+   eOverH_josephson_exact_wire⟩
+
+#check spectral_val_rydberg_josephson_matches_derived
+assert_pure_kernel spectral_val_rydberg_josephson_matches_derived
+
+example :
+    ((eOverH_HzPerEV : ℚ) : ℝ) * 2 = josephsonConstantGHzPerVolt * 10 ^ 9 :=
+  spectral_val_rydberg_josephson_matches_derived.2.2
+
 end PhysProof
