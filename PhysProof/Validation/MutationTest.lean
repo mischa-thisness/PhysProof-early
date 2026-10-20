@@ -366,4 +366,70 @@ a mutant is only as caught as the band it is tested against is tight
 #check negative_electron_rejected
 #check alpha_s_5sigma_still_passes
 
+/-! ## Derived mutant perturbation links -/
+
+/-- **Z-boson and fine-structure mutant rejections match derived lower-endpoint shifts.**
+    Links the exact lower endpoint `49999/500 = 100 - 20/10000 > 95` of
+    `z_mass_mutant` and the exact lower endpoint `137035999696/10^9 > 137035999198/10^9`
+    of `alpha_inverse_mutant` (arising from the `+540 × 10⁻⁹` digit transposition)
+    to their respective rejection certificates `z_mass_mutant_rejected` and
+    `alpha_mutant_rejected`. -/
+theorem mutation_z_and_alpha_rejection_matches_derived :
+    z_mass_mutant.value - z_mass_mutant.uncertainty = 49999 / 500 ∧
+    (95 : ℚ) < z_mass_mutant.value - z_mass_mutant.uncertainty ∧
+    ¬ z_mass_mutant.consistentWith (Set.Icc 88 95) ∧
+    alpha_inverse_mutant.value - alpha_inverse_mutant.uncertainty = 137035999696 / 10 ^ 9 ∧
+    (137035999198 / 10 ^ 9 : ℚ) <
+      alpha_inverse_mutant.value - alpha_inverse_mutant.uncertainty ∧
+    ¬ alpha_inverse_mutant.consistentWith
+      (Set.Icc (137035999156 / 1000000000) (137035999198 / 1000000000)) :=
+  ⟨by unfold z_mass_mutant; norm_num,
+   by unfold z_mass_mutant; norm_num,
+   z_mass_mutant_rejected,
+   by unfold alpha_inverse_mutant; norm_num,
+   by unfold alpha_inverse_mutant; norm_num,
+   alpha_mutant_rejected⟩
+
+/-- **Unit-confusion and sign-flip mutant rejections match derived endpoint violations.**
+    Links the 1000× MeV/GeV unit shift on `proton_mass_gev_mutant` (lower endpoint
+    `93826/100 > 12/10`) and the sign flip on `electron_mass_negative` (upper endpoint
+    `-51099894/10^8 < 1/10`) to their rejection certificates `proton_unit_mutant_rejected`
+    and `negative_electron_rejected`. -/
+theorem mutation_unit_and_sign_rejection_matches_derived :
+    proton_mass_gev_mutant.value - proton_mass_gev_mutant.uncertainty = 93826 / 100 ∧
+    (12 / 10 : ℚ) < proton_mass_gev_mutant.value - proton_mass_gev_mutant.uncertainty ∧
+    ¬ proton_mass_gev_mutant.consistentWith (Set.Icc (8 / 10) (12 / 10)) ∧
+    electron_mass_negative.value + electron_mass_negative.uncertainty =
+      -51099894 / 10 ^ 8 ∧
+    electron_mass_negative.value + electron_mass_negative.uncertainty < 1 / 10 ∧
+    ¬ electron_mass_negative.consistentWith (Set.Icc (1 / 10) 1) :=
+  ⟨by unfold proton_mass_gev_mutant; norm_num,
+   by unfold proton_mass_gev_mutant; norm_num,
+   proton_unit_mutant_rejected,
+   by unfold electron_mass_negative; norm_num,
+   by unfold electron_mass_negative; norm_num,
+   negative_electron_rejected⟩
+
+/-- **Strong-coupling 5σ mutant shift matches derived PDG world-average offset and repair band.**
+    Verifies that `alpha_s_5sigma_high` is constructed by adding exactly `5` times the
+    PDG 2024 uncertainty `alpha_s_mz.uncertainty = 9/10000` to `alpha_s_mz.value = 1180/10000`,
+    and links this exact `+5σ` perturbation to both the wide-band escape
+    `alpha_s_5sigma_still_passes` and the tighter-band repair certificate
+    `alpha_s_tighter_band_repair_certificate`. -/
+theorem mutation_alpha_s_5sigma_shift_matches_derived :
+    alpha_s_5sigma_high.value = alpha_s_mz.value + 5 * alpha_s_mz.uncertainty ∧
+    alpha_s_5sigma_high.uncertainty = alpha_s_mz.uncertainty ∧
+    alpha_s_5sigma_high.consistentWith (Set.Icc (10 / 100) (13 / 100)) ∧
+    alpha_s_mz.consistentWith (Set.Icc (115 / 1000) (121 / 1000)) ∧
+    ¬ alpha_s_5sigma_high.consistentWith (Set.Icc (115 / 1000) (121 / 1000)) :=
+  ⟨by unfold alpha_s_5sigma_high alpha_s_mz; norm_num,
+   by unfold alpha_s_5sigma_high alpha_s_mz; norm_num,
+   alpha_s_5sigma_still_passes,
+   alpha_s_tighter_band_repair_certificate.1,
+   alpha_s_tighter_band_repair_certificate.2⟩
+
+#check mutation_z_and_alpha_rejection_matches_derived
+#check mutation_unit_and_sign_rejection_matches_derived
+#check mutation_alpha_s_5sigma_shift_matches_derived
+
 end PhysProof

@@ -181,4 +181,59 @@ example : ¬ (∀ x : ℝ, x ∈ toyMeasurement.interval → x ≤ 2) := by
   push_neg
   exact ⟨3, toyMeasurement.value_mem_interval, by norm_num⟩
 
+/-! ### Derived overflow criteria and modus tollens falsification links -/
+
+/-- **Upper-bound overflow matches derived modus tollens falsification.**
+    When a theoretical upper bound `hi` lies strictly below the derived lower
+    endpoint `(m.value : ℝ) - m.uncertainty` of measurement `m`, the interval
+    consistency claim `m.consistentWith (Set.Icc lo hi)` is refuted and any
+    theory `T` entailing that bound is falsified (`¬ T`). -/
+theorem falsifiability_upper_overflow_matches_derived
+    (m : Measurement) (lo hi : ℝ)
+    (hover : hi < (m.value : ℝ) - m.uncertainty) :
+    ¬ m.consistentWith (Set.Icc lo hi) ∧
+    ∀ (T : Prop), (T → m.consistentWith (Set.Icc lo hi)) → ¬ T := by
+  have hviol : ¬ m.consistentWith (Set.Icc lo hi) := by
+    rw [Measurement.consistentWith_Icc_iff]
+    push_neg
+    intro _
+    have hunc : (0 : ℝ) ≤ m.uncertainty := by exact_mod_cast m.uncertainty_nonneg
+    linarith
+  exact ⟨hviol, fun _ hT => Measurement.falsifies hT hviol⟩
+
+/-- **Lower-bound underflow matches derived modus tollens falsification.**
+    When the derived upper endpoint `(m.value : ℝ) + m.uncertainty` of `m` lies
+    strictly below a theoretical lower bound `lo`, `m.consistentWith (Set.Icc lo hi)`
+    is refuted and any theory `T` entailing that bound is falsified (`¬ T`). -/
+theorem falsifiability_lower_underflow_matches_derived
+    (m : Measurement) (lo hi : ℝ)
+    (hunder : (m.value : ℝ) + m.uncertainty < lo) :
+    ¬ m.consistentWith (Set.Icc lo hi) ∧
+    ∀ (T : Prop), (T → m.consistentWith (Set.Icc lo hi)) → ¬ T := by
+  have hviol : ¬ m.consistentWith (Set.Icc lo hi) := by
+    rw [Measurement.consistentWith_Icc_iff]
+    push_neg
+    intro hlo
+    have hunc : (0 : ℝ) ≤ m.uncertainty := by exact_mod_cast m.uncertainty_nonneg
+    linarith
+  exact ⟨hviol, fun _ hT => Measurement.falsifies hT hviol⟩
+
+/-- **Toy measurement falsification matches derived rational margin.**
+    Connects the exact derived interval endpoints `29/10 = 3 - 1/10` and
+    `31/10 = 3 + 1/10` of `toyMeasurement` to the overflow margin above the
+    upper bound `2` and the resulting falsification certificate `toy_violates`. -/
+theorem falsifiability_toy_margin_matches_derived :
+    toyMeasurement.value - toyMeasurement.uncertainty = 29 / 10 ∧
+    toyMeasurement.value + toyMeasurement.uncertainty = 31 / 10 ∧
+    (2 : ℝ) < (toyMeasurement.value : ℝ) - toyMeasurement.uncertainty ∧
+    ¬ toyMeasurement.consistentWith (Set.Icc (0 : ℝ) 2) :=
+  ⟨by simp [toyMeasurement]; norm_num,
+   by simp [toyMeasurement]; norm_num,
+   by simp [toyMeasurement]; norm_num,
+   toy_violates⟩
+
+#check @falsifiability_upper_overflow_matches_derived
+#check @falsifiability_lower_underflow_matches_derived
+#check @falsifiability_toy_margin_matches_derived
+
 end PhysProof

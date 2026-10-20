@@ -700,6 +700,33 @@ theorem a2d_saddle_certificate :
 example : a2dExpectedPayoff a2dPStar a2dQStar = 2 / 3 :=
   a2d_saddle_certificate.2.2.1
 
+/-- The B1 thermostat evaluated on the concrete global particle flow at `t = 2` matches the
+analytic rational value `7/19` and lies strictly within its 10-digit bracket. -/
+theorem a3a_global_flow_bracket_matches_derived :
+    a3aFlowAlpha 2 = analyticAlpha (3 / 4) (1 / 4) 2 ∧
+    a3aFlowAlpha 2 = 7 / 19 ∧
+    (3684210526 : ℝ) / 10 ^ 10 < a3aFlowAlpha 2 ∧
+      a3aFlowAlpha 2 < (3684210527 : ℝ) / 10 ^ 10 := by
+  rw [a3a_flow_alpha 2]
+  exact ⟨rfl, a3a_exact_answer, a3a_answer_bracket.1, a3a_answer_bracket.2⟩
+
+/-- In A11a, rationalizing the denominator of `a11aEllSq` gives `4 + 16√13 / 13`, and together with
+`a11aRadiusSq` and the A2d saddle strategies `(a2dPStar, a2dQStar)` matches the derived equations. -/
+theorem a11a_and_a2d_certificates_matches_derived :
+    a11aEllSq = 4 + 16 * Real.sqrt 13 / 13 ∧
+    reducedCurvatureEquations 3 2 (3 / 4) 1 a11aEllSq a11aRadiusSq ∧
+    a2dExpectedPayoff a2dPStar a2dQStar = 2 / 3 := by
+  refine ⟨?_, a11a_real_coefficient_certificate.2.2, a2d_saddle_certificate.2.2.1⟩
+  have hden : (3 / 4) * a11aRadiusSq - 2 ≠ 0 := ne_of_gt a11a_selected_root_positive.2
+  have hs : Real.sqrt 13 ^ 2 = 13 := Real.sq_sqrt (by norm_num)
+  unfold a11aEllSq
+  rw [div_eq_iff hden]
+  unfold a11aRadiusSq
+  nlinarith [hs]
+
+#check @a3a_global_flow_bracket_matches_derived
+#check @a11a_and_a2d_certificates_matches_derived
+
 /-! Every theorem is checked transitively for admitted gaps and nonstandard axioms. -/
 
 assert_no_sorry denominator_hasDerivAt
@@ -790,6 +817,10 @@ assert_no_sorry a2d_minimizer_upper_bound
 assert_pure_kernel a2d_minimizer_upper_bound
 assert_no_sorry a2d_saddle_certificate
 assert_pure_kernel a2d_saddle_certificate
+assert_no_sorry a3a_global_flow_bracket_matches_derived
+assert_pure_kernel a3a_global_flow_bracket_matches_derived
+assert_no_sorry a11a_and_a2d_certificates_matches_derived
+assert_pure_kernel a11a_and_a2d_certificates_matches_derived
 
 #print axioms a2d_saddle_certificate
 

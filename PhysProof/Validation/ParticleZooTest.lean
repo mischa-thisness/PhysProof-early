@@ -279,6 +279,7 @@ PAPER: S. Navas et al. (Particle Data Group), "Review of Particle Physics", Phys
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.ParticlePhysics.HiggsTest
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -1117,5 +1118,73 @@ theorem fermi_constant_radiative_gap_in_band :
 #check planck_h_MeVs
 #check gFermiSq_tree_in_band
 #check fermi_constant_radiative_gap_in_band
+
+/-! ## Derived muon Fermi-constant extraction and neutron β⁻-decay locks -/
+
+/-- Three-body β⁻-decay Q-value formula `Q(n → p + e⁻ + ν̄_e) = m_n − m_p − m_e`
+    in MeV (massless-neutrino kinematic limit). -/
+def zoo_betaDecayQValue (m_n m_p m_e : ℚ) : ℚ := m_n - m_p - m_e
+
+/-- **Derived muon tree-level Fermi constant extraction and radiative-gap lock.**
+    Connects the tree-level muon-decay formula
+    `gFermiSq_tree_MeVm4 = 96 π² h / (m_μ⁵ τ_μ) ∈ [1.3543×10⁻²², 1.3546×10⁻²²]` MeV⁻⁴,
+    its Kinoshita–Sirlin radiative gap against `fermiConstant_GeVm2`
+    (`fermi_constant_radiative_gap_in_band`), the derived Higgs VEV band
+    `higgsVev_derived ∈ [246, 247]` GeV from the same `G_F`, and the
+    `TestablePrediction` consistency certificates for `MuonMassTest` and
+    `MuonLifetimeTest`. -/
+theorem zoo_muon_fermi_tree_extraction_matches_derived :
+    gFermiSq_tree_MeVm4 ∈ Set.Icc (13543 / 10 ^ 26 : ℝ) (13546 / 10 ^ 26) ∧
+    ((fermiConstant_GeVm2 / 10 ^ 6) ^ 2 - gFermiSq_tree_MeVm4) ∈
+      Set.Icc (59 / 10 ^ 26 : ℝ) (61 / 10 ^ 26) ∧
+    higgsVev_derived ∈ Set.Icc (246 : ℝ) 247 ∧
+    TestablePrediction.isConsistent (alpha := MuonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := MuonLifetimeTest) :=
+  ⟨gFermiSq_tree_in_band,
+   fermi_constant_radiative_gap_in_band,
+   higgsVev_derived_mem_band,
+   muonMassTest_consistent,
+   muonLifetimeTest_consistent⟩
+
+/-- **Derived neutron β⁻-decay Q-value and kinematic-openness lock.**
+    Connects the exact CODATA 2022 rational Q-value formula
+    `zoo_betaDecayQValue m_n m_p m_e = 78233355931 / 10¹¹` MeV (`> 0`),
+    1σ kinematic openness of `n → p + e⁻ + ν̄_e`
+    (`neutron_beta_decay_kinematically_open`), 1σ kinematic closure of free-proton
+    β⁺ decay (`proton_beta_plus_channel_kinematically_closed`), and the
+    consistency certificates for `NeutronMassTest`, `ProtonMassTest`,
+    `ElectronMassTest`, and `NeutronLifetimeTest`. -/
+theorem zoo_neutron_beta_decay_kinematics_matches_derived :
+    zoo_betaDecayQValue neutron_mass_mev.value proton_mass_mev.value electron_mass_mev.value
+      = 78233355931 / 100000000000 ∧
+    (0 : ℚ) <
+      zoo_betaDecayQValue neutron_mass_mev.value proton_mass_mev.value electron_mass_mev.value ∧
+    (proton_mass_mev.value : ℝ) + proton_mass_mev.uncertainty +
+      ((electron_mass_mev.value : ℝ) + electron_mass_mev.uncertainty) <
+      (neutron_mass_mev.value : ℝ) - neutron_mass_mev.uncertainty ∧
+    (proton_mass_mev.value : ℝ) + proton_mass_mev.uncertainty <
+      (neutron_mass_mev.value : ℝ) - neutron_mass_mev.uncertainty +
+        ((electron_mass_mev.value : ℝ) - electron_mass_mev.uncertainty) ∧
+    TestablePrediction.isConsistent (alpha := NeutronMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ProtonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ElectronMassTest) ∧
+    TestablePrediction.isConsistent (alpha := NeutronLifetimeTest) := by
+  refine ⟨neutron_beta_decay_Q_value, ?_, neutron_beta_decay_kinematically_open,
+    proton_beta_plus_channel_kinematically_closed, neutronMassTest_consistent,
+    protonMassTest_consistent, electronMassTest_consistent, neutronLifetimeTest_consistent⟩
+  rw [zoo_betaDecayQValue, neutron_beta_decay_Q_value]
+  norm_num
+
+#check zoo_betaDecayQValue
+#check zoo_muon_fermi_tree_extraction_matches_derived
+#check zoo_neutron_beta_decay_kinematics_matches_derived
+example : gFermiSq_tree_MeVm4 ∈ Set.Icc (13543 / 10 ^ 26 : ℝ) (13546 / 10 ^ 26) :=
+  zoo_muon_fermi_tree_extraction_matches_derived.1
+example :
+    zoo_betaDecayQValue neutron_mass_mev.value proton_mass_mev.value electron_mass_mev.value
+      = 78233355931 / 100000000000 :=
+  zoo_neutron_beta_decay_kinematics_matches_derived.1
+assert_pure_kernel zoo_muon_fermi_tree_extraction_matches_derived
+assert_pure_kernel zoo_neutron_beta_decay_kinematics_matches_derived
 
 end PhysProof

@@ -495,6 +495,42 @@ def anchoringScope : List String :=
   , "MEASURED, independent of any theorem: the human language network is not engaged by inductive or deductive reasoning, and profound aphasia spares both (Kean et al. 2026)."
   , "NOT CLAIMED: that either establishes the other; that Lean is the human language of thought; that these measurements belong in the AWARENESS A4 benchmark." ]
 
+/-- **Derived Study 1 fMRI language-network dissociation profile.**
+    Connects the sharp 5×–6× bracket of the sentence contrast over rule induction
+    (`language_effect_brackets_induction`), the placement of the induction
+    condition below the nonword control (`induction_condition_below_nonword_control`),
+    and the one-tenth bound on both deductive contrasts
+    (`deduction_effects_within_tenth_of_language`). -/
+theorem lot_val_fmri_dissociation_matches_derived :
+    (5 * langNetInductionEffect < langNetSentencesEffect ∧
+     langNetSentencesEffect < 6 * langNetInductionEffect) ∧
+    langNetInductionIntercept + langNetInductionEffect ≤ langNetNonwordsIntercept ∧
+    (-((1 : ℚ) / 10) * langNetSentencesEffect ≤ langNetSyllogisticEffect ∧
+     langNetSyllogisticEffect ≤ ((1 : ℚ) / 10) * langNetSentencesEffect ∧
+     langNetMatrixEffect ≤ ((1 : ℚ) / 10) * langNetSentencesEffect) :=
+  ⟨language_effect_brackets_induction,
+   induction_condition_below_nonword_control,
+   deduction_effects_within_tenth_of_language⟩
+
+/-- **Derived Study 2 aphasic-sparing certificates and dissociation falsifier.**
+    Connects the WASI-II matrix-reasoning T-score clearance above +1.8 SD
+    (`aphasia_matrix_above_population_mean`), the >70% rule-induction and >80%
+    matrix-reasoning item accuracies (`aphasia_induction_above_seventy_percent`,
+    `aphasia_matrix_above_eighty_percent`), and the testable-prediction
+    consistency certificate (`aphasic_induction_consistent`). -/
+theorem lot_val_aphasic_sparing_matches_derived :
+    (matrixTScoreNorm + (18 / 10) * matrixTScoreSD ≤ matrixTScoreSA ∧
+     matrixTScoreNorm + (18 / 10) * matrixTScoreSD ≤ matrixTScoreGS) ∧
+    ((7 : ℚ) / 10 < lot_aphasia_SA_induction_problems.value / 25 ∧
+     (7 : ℚ) / 10 < lot_aphasia_GS_induction_problems.value / 40) ∧
+    ((8 : ℚ) / 10 < lot_aphasia_SA_matrix_problems.value / 30 ∧
+     (8 : ℚ) / 10 < lot_aphasia_GS_matrix_problems.value / 30) ∧
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) :=
+  ⟨aphasia_matrix_above_population_mean,
+   aphasia_induction_above_seventy_percent,
+   aphasia_matrix_above_eighty_percent,
+   aphasic_induction_consistent⟩
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (langNetSentencesEffect)
@@ -502,6 +538,8 @@ def anchoringScope : List String :=
 #check (language_effect_brackets_induction)
 #check (lot_dissociation_falsifier)
 #check (aphasic_induction_consistent)
+#check (lot_val_fmri_dissociation_matches_derived)
+#check (lot_val_aphasic_sparing_matches_derived)
 
 /-- Regression: the sharp bracket really is sharp — 6× fails as a lower bound,
     which is why the paper's "over four times" understates the result. -/
@@ -521,6 +559,9 @@ example : anchoringScope.length = 3 := rfl
     "small and below control", not "absent". -/
 example : 0 < langNetInductionEffect := by norm_num [langNetInductionEffect]
 
+assert_pure_kernel lot_val_fmri_dissociation_matches_derived
+assert_pure_kernel lot_val_aphasic_sparing_matches_derived
+
 end PhysProof
 
 -- ============================================================
@@ -536,6 +577,8 @@ assert_no_sorry aphasia_induction_above_seventy_percent
 assert_no_sorry aphasia_matrix_above_eighty_percent
 assert_no_sorry aphasic_induction_consistent
 assert_no_sorry lot_dissociation_falsifier
+assert_no_sorry lot_val_fmri_dissociation_matches_derived
+assert_no_sorry lot_val_aphasic_sparing_matches_derived
 assert_pure_kernel language_effect_brackets_induction
 assert_pure_kernel induction_condition_below_nonword_control
 assert_pure_kernel deduction_effects_within_tenth_of_language
@@ -543,5 +586,8 @@ assert_pure_kernel syllogistic_deduction_effect_negative
 assert_pure_kernel aphasia_matrix_above_population_mean
 assert_pure_kernel aphasia_induction_above_seventy_percent
 assert_pure_kernel lot_dissociation_falsifier
+assert_pure_kernel lot_val_fmri_dissociation_matches_derived
+assert_pure_kernel lot_val_aphasic_sparing_matches_derived
 end PhysProof
 -- ============================================================
+

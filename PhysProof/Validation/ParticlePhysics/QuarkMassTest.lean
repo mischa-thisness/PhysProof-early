@@ -548,4 +548,82 @@ theorem quark_mass_long_chain_5flavor_sm_hierarchy :
 
 #check quark_mass_long_chain_5flavor_sm_hierarchy
 
+/-! ## Derived chiral-perturbation Leutwyler dual-route and isospin-hierarchy locks -/
+
+/-- Direct MS-bar quark-mass formula for Leutwyler's strange-to-average-light
+    ratio `m_s / m̂ = m_s / ((m_u + m_d) / 2)`. -/
+noncomputable def quark_mass_leutwylerQuarkRatio (m_u m_d m_s : ℝ) : ℝ :=
+  m_s / ((m_u + m_d) / 2)
+
+/-- Leading-order chiral perturbation theory (Gell-Mann–Oakes–Renner / Weinberg)
+    meson-mass formula `(2 m_K² − m_π²) / m_π²` for `m_s / m̂`. -/
+noncomputable def quark_mass_gmorMesonRatio (m_K m_pi : ℝ) : ℝ :=
+  (2 * m_K * m_K - m_pi * m_pi) / (m_pi * m_pi)
+
+/-- Light-quark isospin-breaking mass ratio `m_d / m_u`. -/
+noncomputable def quark_mass_isospinRatio (m_u m_d : ℝ) : ℝ := m_d / m_u
+
+/-- **Derived Leutwyler ratio dual-route lock.**
+    Connects the direct MS-bar quark-mass evaluation
+    `quark_mass_leutwylerQuarkRatio m_u m_d m_s ∈ [25, 30]` and the independent
+    leading-order chiral perturbation theory (GMOR) meson-mass evaluation
+    `quark_mass_gmorMesonRatio m_K m_π ∈ [25, 30]` to the consistency
+    certificates for `UpQuarkMassTest`, `DownQuarkMassTest`,
+    `StrangeQuarkMassTest`, `KaonMassTest`, and `PionNeutralMassTest`. -/
+theorem quark_mass_chiral_leutwyler_dual_route_matches_derived :
+    quark_mass_leutwylerQuarkRatio up_quark_mass.value down_quark_mass.value
+      strange_quark_mass.value ∈ Set.Icc (25 : ℝ) 30 ∧
+    quark_mass_gmorMesonRatio kaon_charged_mass.value pion_neutral_mass.value ∈
+      Set.Icc (25 : ℝ) 30 ∧
+    TestablePrediction.isConsistent (alpha := UpQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := DownQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := StrangeQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := KaonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := PionNeutralMassTest) :=
+  ⟨strange_to_light_ratio,
+   strange_to_light_ratio_meson_route,
+   upQuarkMassTest_consistent,
+   downQuarkMassTest_consistent,
+   strangeQuarkMassTest_consistent,
+   kaonMassTest_consistent,
+   pionNeutralMassTest_consistent⟩
+
+/-- **Derived light-quark isospin ratio and 5-flavor 1σ disjointness lock.**
+    Connects the isospin-breaking ratio
+    `quark_mass_isospinRatio m_u m_d ∈ [1.8, 2.8]`, the 1σ interval disjointness
+    across light and heavy flavors (`up_down_quark_disjoint`,
+    `down_strange_quark_disjoint`, `charm_bottom_quark_disjoint`), the
+    massless-up-quark exclusion (`0 < m_u − σ_u`), and the consistency
+    certificates for `CharmQuarkMassTest` and `BottomQuarkMassTest`. -/
+theorem quark_mass_isospin_and_hierarchy_matches_derived :
+    quark_mass_isospinRatio up_quark_mass.value down_quark_mass.value ∈
+      Set.Icc (18 / 10 : ℝ) (28 / 10) ∧
+    up_quark_mass.disjointFrom down_quark_mass ∧
+    down_quark_mass.disjointFrom strange_quark_mass ∧
+    charm_quark_mass.disjointFrom bottom_quark_mass ∧
+    (0 : ℝ) < (up_quark_mass.value : ℝ) - up_quark_mass.uncertainty ∧
+    TestablePrediction.isConsistent (alpha := CharmQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BottomQuarkMassTest) :=
+  ⟨up_down_mass_ratio,
+   up_down_quark_disjoint,
+   down_strange_quark_disjoint,
+   charm_bottom_quark_disjoint,
+   up_quark_mass_nonzero,
+   charmQuarkMassTest_consistent,
+   bottomQuarkMassTest_consistent⟩
+
+#check quark_mass_leutwylerQuarkRatio
+#check quark_mass_gmorMesonRatio
+#check quark_mass_isospinRatio
+#check quark_mass_chiral_leutwyler_dual_route_matches_derived
+#check quark_mass_isospin_and_hierarchy_matches_derived
+example :
+    quark_mass_gmorMesonRatio kaon_charged_mass.value pion_neutral_mass.value ∈
+      Set.Icc (25 : ℝ) 30 :=
+  quark_mass_chiral_leutwyler_dual_route_matches_derived.2.1
+example : up_quark_mass.disjointFrom down_quark_mass :=
+  quark_mass_isospin_and_hierarchy_matches_derived.2.1
+assert_pure_kernel quark_mass_chiral_leutwyler_dual_route_matches_derived
+assert_pure_kernel quark_mass_isospin_and_hierarchy_matches_derived
+
 end PhysProof

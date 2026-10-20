@@ -1787,6 +1787,44 @@ def vericodingAnchoringScope : List String :=
   , "MEASURED, independent of any theorem: the benchmark sizes and solve counts above, the published rates as printed, and PhysProof's own honest-count profile at commit 2a36cb2d5 (557 genuine of 657; 123 spec-level failures of 680 kernel-accepted)."
   , "NOT CLAIMED: that any benchmark number validates any theorem here; that the extractable fraction has a measured denominator — our proxy counts attempted exports, not intents; that the lecture's uncorroborated figures (\"one week\", \"five months\") are data." ]
 
+/-- **Derived extractable-fraction ratio and headline partition.**
+    Connects the three-bucket headline partition (`physproof_headline_partition`),
+    the exact extractable-fraction ratio `557 / 657` (`physproof_extractable_fraction`),
+    and the strict `[84%, 85%]` bracket (`physproof_extractable_fraction_bracket`). -/
+theorem vericoding_extractable_fraction_matches_derived :
+    physproof_genuine.value + physproof_specified.value +
+      physproof_axiom_discharged.value = physproof_done_headline.value ∧
+    physproof_genuine.value / physproof_done_headline.value = 557 / 657 ∧
+    ((84 : ℚ) / 100 < physproof_genuine.value / physproof_done_headline.value ∧
+     physproof_genuine.value / physproof_done_headline.value < 85 / 100) := by
+  refine ⟨physproof_headline_partition, physproof_extractable_fraction, ?_⟩
+  rw [physproof_extractable_fraction]
+  exact physproof_extractable_fraction_bracket
+
+/-- **Derived spec-level failure rate, consistency certificate, and cross-corpus lower bound.**
+    Connects the five-bucket spec-failure sum (`physproof_spec_failures_from_records`),
+    the kernel-accepted denominator (`physproof_kernel_accepted_from_records`),
+    the exact spec-failure rate `123 / 680` (`physproof_spec_failure_rate`),
+    its `[18%, 19%]` bracket (`physproof_spec_failure_bracket`), and the
+    testable-prediction consistency certificate (`spec_failure_consistent`). -/
+theorem vericoding_spec_failure_rate_matches_derived :
+    physproof_specified.value + physproof_axiom_discharged.value +
+      physproof_vacuous.value + physproof_warrant_empty.value +
+      physproof_inhabitation_only.value = physproofSpecFailures ∧
+    physproof_done_headline.value + physproof_vacuous.value +
+      physproof_warrant_empty.value + physproof_inhabitation_only.value =
+      physproofKernelAccepted ∧
+    physproofSpecFailures / physproofKernelAccepted = 123 / 680 ∧
+    ((18 : ℚ) / 100 < physproofSpecFailures / physproofKernelAccepted ∧
+     physproofSpecFailures / physproofKernelAccepted < 19 / 100) ∧
+    TestablePrediction.isConsistent (alpha := SpecFailureExperiment) := by
+  refine ⟨physproof_spec_failures_from_records,
+          physproof_kernel_accepted_from_records,
+          physproof_spec_failure_rate, ?_,
+          spec_failure_consistent⟩
+  rw [physproof_spec_failure_rate]
+  exact physproof_spec_failure_bracket
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (dafnybench_program_count)
@@ -1796,6 +1834,8 @@ def vericodingAnchoringScope : List String :=
 #check (spec_failure_consistent)
 #check (physproof_falsifies_free_spec)
 #check (extractable_fraction_falsifier)
+#check (vericoding_extractable_fraction_matches_derived)
+#check (vericoding_spec_failure_rate_matches_derived)
 
 /-- Regression: the raw literals behind the four sum theorems, checked by
     kernel evaluation over ℕ (the `.value` forms are ℚ and go through
@@ -1829,6 +1869,9 @@ example : vericodingAnchoringScope.length = 3 := rfl
 /-- Regression: the two independent corpora agree on the direction but not the
     size — PhysProof's 18 % sits below the vericoding audit's 24 %. -/
 example : (123 : ℚ) / 680 < 24 / 100 := by norm_num
+
+assert_pure_kernel vericoding_extractable_fraction_matches_derived
+assert_pure_kernel vericoding_spec_failure_rate_matches_derived
 
 end PhysProof
 
@@ -1880,6 +1923,8 @@ assert_no_sorry physproof_spec_failures_count_eq
 assert_no_sorry spec_failure_consistent
 assert_no_sorry physproof_falsifies_free_spec
 assert_no_sorry extractable_fraction_falsifier
+assert_no_sorry vericoding_extractable_fraction_matches_derived
+assert_no_sorry vericoding_spec_failure_rate_matches_derived
 assert_pure_kernel vericoding_counts_add
 assert_pure_kernel vericoding_lean_majority
 assert_pure_kernel vericoding_language_order
@@ -1925,5 +1970,8 @@ assert_pure_kernel physproof_spec_failures_count_eq
 assert_pure_kernel spec_failure_consistent
 assert_pure_kernel physproof_falsifies_free_spec
 assert_pure_kernel extractable_fraction_falsifier
+assert_pure_kernel vericoding_extractable_fraction_matches_derived
+assert_pure_kernel vericoding_spec_failure_rate_matches_derived
 end PhysProof
 -- ============================================================
+
