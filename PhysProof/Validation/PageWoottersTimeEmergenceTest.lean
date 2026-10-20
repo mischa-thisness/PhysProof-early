@@ -544,4 +544,77 @@ theorem page_wootters_ceiling_matches_derived :
 
 #check page_wootters_ceiling_matches_derived
 
+/-- Conditional Page–Wootters Malus-law coincidence probability
+    `P(θ_R | θ_C) = (1 - E(θ_R, θ_C)) / 2 = (1 + cos(θ_R - θ_C)) / 2`
+    derived from `quantumCorrelation_singlet`. -/
+noncomputable def pw_time_malusProb (θ_R θ_C : ℝ) : ℝ :=
+  (1 - quantumCorrelation_singlet θ_R θ_C) / 2
+
+/-- **Derived Malus-law fringe contrast and external-observer visibility lock.**
+    For every clock angle `θ : ℝ`, the conditional probability contrast between
+    aligned (`θ_R = θ`) and orthogonal (`θ_R = θ + π`) settings equals
+    `(page_wootters_qm_ceiling.value : ℝ) = 1`, upper-bounds the 1σ upper edge
+    of `moreva_2014_external_visibility`, and certifies consistency of
+    `Moreva2014ExternalVisibilityTest` and `PageWoottersQMCeilingTest`. -/
+theorem pw_time_malus_visibility_matches_derived :
+    (∀ θ : ℝ,
+      pw_time_malusProb θ θ - pw_time_malusProb (θ + Real.pi) θ =
+        (page_wootters_qm_ceiling.value : ℝ)) ∧
+    (moreva_2014_external_visibility.value : ℝ) +
+        (moreva_2014_external_visibility.uncertainty : ℝ) ≤
+      pw_time_malusProb 0 0 - pw_time_malusProb Real.pi 0 ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) ∧
+    TestablePrediction.isConsistent (alpha := PageWoottersQMCeilingTest) := by
+  have hcontrast : ∀ θ : ℝ,
+      pw_time_malusProb θ θ - pw_time_malusProb (θ + Real.pi) θ =
+        (page_wootters_qm_ceiling.value : ℝ) := by
+    intro θ
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [sub_self, add_sub_cancel_left, Real.cos_zero, Real.cos_pi,
+        page_wootters_qm_ceiling_value]
+    ring
+  refine ⟨hcontrast, ?_, moreva2014ExternalVisibilityTest_consistent,
+    pageWoottersQMCeilingTest_consistent⟩
+  have h0 := hcontrast 0
+  rw [zero_add] at h0
+  rw [h0]
+  exact moreva_dual_observer_long_chain_via_qm_ceiling.1
+
+/-- **Derived unconditioned clock-trace stationarity and internal-observer lock.**
+    Averaging `pw_time_malusProb θ_R` across orthogonal clock states `θ_C` and
+    `θ_C + π` yields the angle-independent stationary probability `1 / 2` for all
+    `θ_R, θ_C : ℝ`, while the normalized stationary fidelity
+    `2 * ((pw_time_malusProb θ_R θ_C + pw_time_malusProb θ_R (θ_C + π)) / 2)`
+    equals `(page_wootters_qm_ceiling.value : ℝ)`, lies inside
+    `Moreva2014InternalStationarityTest.theoreticalBound`, and certifies
+    `Moreva2014InternalStationarityTest` consistency. -/
+theorem pw_time_internal_stationarity_matches_derived :
+    (∀ θ_R θ_C : ℝ,
+      (pw_time_malusProb θ_R θ_C + pw_time_malusProb θ_R (θ_C + Real.pi)) / 2 = 1 / 2) ∧
+    (∀ θ_R θ_C : ℝ,
+      2 * ((pw_time_malusProb θ_R θ_C + pw_time_malusProb θ_R (θ_C + Real.pi)) / 2) ∈
+        TestablePrediction.theoreticalBound (alpha := Moreva2014InternalStationarityTest)) ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014InternalStationarityTest) := by
+  have hstat : ∀ θ_R θ_C : ℝ,
+      (pw_time_malusProb θ_R θ_C + pw_time_malusProb θ_R (θ_C + Real.pi)) / 2 = 1 / 2 := by
+    intro θ_R θ_C
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    have harg : θ_R - (θ_C + Real.pi) = -((θ_C - θ_R) + Real.pi) := by ring
+    have hneg : θ_C - θ_R = -(θ_R - θ_C) := by ring
+    rw [harg, Real.cos_neg, Real.cos_add_pi, hneg, Real.cos_neg]
+    ring
+  refine ⟨hstat, ?_, moreva2014InternalStationarityTest_consistent⟩
+  intro θ_R θ_C
+  rw [hstat θ_R θ_C]
+  simp only [TestablePrediction.theoreticalBound, Set.mem_Icc]
+  constructor <;> norm_num
+
+#check pw_time_malusProb
+#check pw_time_malus_visibility_matches_derived
+#check pw_time_internal_stationarity_matches_derived
+assert_pure_kernel page_wootters_ceiling_matches_derived
+assert_pure_kernel pw_time_malus_visibility_matches_derived
+assert_pure_kernel pw_time_internal_stationarity_matches_derived
+
 end PhysProof
+

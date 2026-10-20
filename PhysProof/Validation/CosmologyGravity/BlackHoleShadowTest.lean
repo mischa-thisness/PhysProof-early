@@ -704,4 +704,80 @@ theorem m87_ring_bands_backed_by_kerr_thetag :
 #check m87_theta_g
 #check m87_ring_bands_backed_by_kerr_thetag
 
+/-! ## Session 982: M87* θ_g sweep and Sgr A* / Kerr shadow coefficient derived bridges -/
+
+/-- **M87\* θ_g sweep & ring-interval derived bridge (`bh_shadow_m87_thetag_band_matches_derived`):**
+    1. The central Kerr shadow prediction `2√27 · m87_theta_g` (`θ_g = 3.8 μas`) lies inside
+       the measured `eht_m87_2019_ring_diameter_uas.interval` (`42 ± 3 μas`, `[39, 45]`);
+    2. Across the full 1σ gravitational-radius sweep `θ ∈ [3.4, 4.2] μas`, `2√27 · θ` lies inside
+       `TestablePrediction.theoreticalBound (alpha := EHTM872019Test)` (`[30, 55]` μas);
+    3. `EHTM872019Test` is consistent (`TestablePrediction.isConsistent`);
+    4. Extreme modified-gravity predictions `Set.Ici 100` are refuted by `eht_m87_2019_ring_diameter_uas`. -/
+theorem bh_shadow_m87_thetag_band_matches_derived :
+    2 * Real.sqrt 27 * (m87_theta_g : ℝ) ∈ eht_m87_2019_ring_diameter_uas.interval ∧
+    (∀ θ : ℝ, θ ∈ Set.Icc ((m87_theta_g : ℝ) - 4/10) ((m87_theta_g : ℝ) + 4/10) →
+      2 * Real.sqrt 27 * θ ∈ TestablePrediction.theoreticalBound (alpha := EHTM872019Test)) ∧
+    TestablePrediction.isConsistent (alpha := EHTM872019Test) ∧
+    ¬ eht_m87_2019_ring_diameter_uas.consistentWith (Set.Ici (100 : ℝ)) := by
+  have h1 : (519 / 100 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2 : Real.sqrt 27 < 520 / 100 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  refine ⟨?_, m87_ring_bands_backed_by_kerr_thetag.2, ehtM872019Test_consistent,
+    m87_hyper_diameter_falsified⟩
+  simp only [m87_theta_g, Measurement.interval, eht_m87_2019_ring_diameter_uas, Set.mem_Icc]
+  push_cast
+  constructor <;> nlinarith [h1, h2]
+
+/-- **Kerr shadow coefficient & Sgr A\* co-locked derived bridge
+    (`bh_shadow_sgra_thetag_co_lock_matches_derived`):**
+    1. The exact Schwarzschild/Kerr shadow radius coefficient `√27` lies inside
+       `kerr_shadow_radius_coefficient.interval` (`5.196 ± 0.005`);
+    2. Evaluating `2√27 · sgra_theta_g` at the GRAVITY S2-astrometry prior (`5.125 μas`)
+       lands inside `eht_sgr_a_2022_ring_diameter_uas.interval` (`51.8 ± 2.3 μas`);
+    3. Both `KerrShadowCoefficientTest` and `EHTSgrA2022Test` satisfy `TestablePrediction.isConsistent`;
+    4. The ring-diameter measurement record `eht_sgr_a_2022_ring_diameter_uas` is co-locked
+       in value and uncertainty to `sgra_shadow_diameter`. -/
+theorem bh_shadow_sgra_thetag_co_lock_matches_derived :
+    Real.sqrt 27 ∈ kerr_shadow_radius_coefficient.interval ∧
+    2 * Real.sqrt 27 * (sgra_theta_g : ℝ) ∈ eht_sgr_a_2022_ring_diameter_uas.interval ∧
+    TestablePrediction.isConsistent (alpha := KerrShadowCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := EHTSgrA2022Test) ∧
+    sgra_shadow_diameter.value = eht_sgr_a_2022_ring_diameter_uas.value ∧
+    sgra_shadow_diameter.uncertainty = eht_sgr_a_2022_ring_diameter_uas.uncertainty := by
+  have hkerr := kerr_shadow_coefficient_in_measured_sigma_band
+  have hsgra := sgra_kerr_diameter_matches_derived.2
+  rw [Set.mem_Icc] at hkerr hsgra
+  refine ⟨?_, ?_, kerrShadowCoefficientTest_consistent,
+    ehtSgrA2022Test_consistent, eht_shadow_shared_literal_co_lock.2.2⟩
+  · simp only [Measurement.interval, kerr_shadow_radius_coefficient, Set.mem_Icc]
+    push_cast
+    constructor <;> linarith [hkerr.1, hkerr.2]
+  · simp only [Measurement.interval, eht_sgr_a_2022_ring_diameter_uas,
+      sgra_shadow_diameter, Set.mem_Icc] at hsgra ⊢
+    exact hsgra
+
+example : 2 * Real.sqrt 27 * (m87_theta_g : ℝ) ∈ eht_m87_2019_ring_diameter_uas.interval :=
+  bh_shadow_m87_thetag_band_matches_derived.1
+
+example : 2 * Real.sqrt 27 * (sgra_theta_g : ℝ) ∈ eht_sgr_a_2022_ring_diameter_uas.interval :=
+  bh_shadow_sgra_thetag_co_lock_matches_derived.2.1
+
+#check bh_shadow_m87_thetag_band_matches_derived
+#check bh_shadow_sgra_thetag_co_lock_matches_derived
+
+open Lean Elab Command in
+local elab "assert_pure_kernel " id:ident : command => do
+  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
+  let axioms ← collectAxioms n
+  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  let nonStd := axioms.filter fun a => !std.contains a
+  if !nonStd.isEmpty then
+    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
+
+assert_pure_kernel kerr_shadow_coefficient_matches_derived
+assert_pure_kernel bh_shadow_m87_thetag_band_matches_derived
+assert_pure_kernel bh_shadow_sgra_thetag_co_lock_matches_derived
+
 end PhysProof
+

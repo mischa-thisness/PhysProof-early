@@ -257,4 +257,70 @@ assert_pure_kernel somaschi2016_excludes_conditional_poisson_counts
 
 #print axioms somaschi2016_excludes_conditional_poisson_counts
 
+/-- **Derived conditional-Poisson count window and gain-invariant exclusion.**
+    (1) for every finite intensity model `m : FiniteIntensityModel n` and positive gain `gain > 0`,
+    `g2ofDist (m.poissonCounts.scale gain hg.le).countWeight = m.g2` (`poissonCounts_gain_g2`);
+    (2) for the steady coherent-state boundary `steadyIntensity`,
+    `g2ofDist steadyIntensity.poissonCounts.countWeight = 1`;
+    (3) `somaschi2016_g2` is consistent with
+    `Set.Ico (g2ofDist (fun n => if n = 1 then (1 : ℝ) else 0)) (g2ofDist steadyIntensity.poissonCounts.countWeight)`
+    and excludes `g2ofDist (m.poissonCounts.scale gain hg.le).countWeight` from
+    `somaschi2016_g2.interval` for every `m` and `gain > 0`. -/
+theorem antibunch_src_poisson_counts_matches_derived :
+    (∀ n (m : FiniteIntensityModel n) (gain : ℝ) (hg : 0 < gain),
+      g2ofDist (m.poissonCounts.scale gain hg.le).countWeight = m.g2) ∧
+    g2ofDist steadyIntensity.poissonCounts.countWeight = 1 ∧
+    somaschi2016_g2.consistentWith
+      (Set.Ico (g2ofDist (fun n => if n = 1 then (1 : ℝ) else 0))
+        (g2ofDist steadyIntensity.poissonCounts.countWeight)) ∧
+    ∀ n (m : FiniteIntensityModel n) (gain : ℝ) (hg : 0 < gain),
+      g2ofDist (m.poissonCounts.scale gain hg.le).countWeight ∉ somaschi2016_g2.interval := by
+  have hsteady : g2ofDist steadyIntensity.poissonCounts.countWeight = 1 := by
+    rw [steadyIntensity.poissonCounts_g2]
+    norm_num [FiniteIntensityModel.g2, steadyIntensity]
+  refine ⟨fun _ m gain hg => m.poissonCounts_gain_g2 gain hg, hsteady, ?_,
+    somaschi2016_excludes_conditional_poisson_counts⟩
+  rw [g2_fock_one_eq_zero, hsteady]
+  exact somaschi2016AntibunchingTest_consistent
+
+/-- **Derived Fock-state `g^(2)(0)` hierarchy and single-photon purity lock.**
+    Connects the single-photon Fock correlation `g2Fock 1 = 0` (`g2_fock_one_eq_zero`),
+    the two-photon Fock threshold `g2Fock 2 = 1 / 2` (`g2_fock_two_eq_half`), and the
+    coherent-state unit-rate Poisson benchmark `g2ofDist unitRate.countWeight = 1`
+    (`unitRate_factorialG2`) to `somaschi2016_g2`:
+    (1) `g2Fock 1 = 0`, `g2Fock 2 = 1 / 2`, and `g2ofDist unitRate.countWeight = 1`;
+    (2) `somaschi2016_g2` is consistent with `Set.Ico (g2Fock 1) (g2ofDist unitRate.countWeight)`;
+    (3) every value `v ∈ somaschi2016_g2.interval` satisfies `g2Fock 1 ≤ v ∧ v < g2Fock 2`,
+    certifying single-photon purity strictly below the two-photon Fock threshold `1/2` at 1σ. -/
+theorem antibunch_src_fock_hierarchy_matches_derived :
+    g2Fock 1 = 0 ∧
+    g2Fock 2 = 1 / 2 ∧
+    g2ofDist unitRate.countWeight = 1 ∧
+    somaschi2016_g2.consistentWith (Set.Ico (g2Fock 1) (g2ofDist unitRate.countWeight)) ∧
+    ∀ v ∈ somaschi2016_g2.interval, g2Fock 1 ≤ v ∧ v < g2Fock 2 := by
+  have hf1 : g2Fock 1 = 0 := by
+    rw [← g2ofDist_fock_eq_g2Fock 1]
+    exact g2_fock_one_eq_zero
+  have hf2 : g2Fock 2 = 1 / 2 := g2_fock_two_eq_half
+  have hp1 : g2ofDist unitRate.countWeight = 1 := by
+    rw [g2ofDist_eq_factorialG2]
+    exact unitRate_factorialG2
+  refine ⟨hf1, hf2, hp1, ?_, ?_⟩
+  · rw [hf1, hp1]
+    exact somaschi2016AntibunchingTest_consistent
+  · intro v hv
+    rw [hf1, hf2]
+    norm_num [Measurement.interval, somaschi2016_g2] at hv
+    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+
+example : (somaschi2016_g2.value : ℝ) < g2Fock 2 :=
+  (antibunch_src_fock_hierarchy_matches_derived.2.2.2.2 _ somaschi2016_g2.value_mem_interval).2
+
+#check antibunch_src_poisson_counts_matches_derived
+#check antibunch_src_fock_hierarchy_matches_derived
+assert_no_sorry antibunch_src_poisson_counts_matches_derived
+assert_no_sorry antibunch_src_fock_hierarchy_matches_derived
+assert_pure_kernel antibunch_src_poisson_counts_matches_derived
+assert_pure_kernel antibunch_src_fock_hierarchy_matches_derived
+
 end PhysProof

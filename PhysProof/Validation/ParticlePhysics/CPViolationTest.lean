@@ -598,4 +598,73 @@ theorem cpv_long_chain_ckm_hierarchy_unitarity_jarlskog :
 
 #check cpv_long_chain_ckm_hierarchy_unitarity_jarlskog
 
+/-! ## Derived Unitarity-Deficit and Wolfenstein-Scaling Bridges -/
+
+/-- **Derived `3×3` unitary third-element deficit and PDG first-row sum lock.**
+    For every `U ∈ U(3)`, the third first-row modulus squared is determined by
+    unitarity via `‖U₀₂‖² = 1 - (‖U₀₀‖² + ‖U₀₁‖²)`; on the PDG 2022 global-fit
+    inputs, `(ckm_vud.value : ℝ)² + (ckm_vus.value : ℝ)² = ckm_row1_sum_sq.value`,
+    its deficit from `1` lies in `(0, 2 × 10⁻⁵)`, and `CKMUnitarityTest` is consistent. -/
+theorem cp_viol_vub_sq_unitarity_deficit_matches_derived :
+    (∀ U : Matrix.unitaryGroup (Fin 3) ℂ,
+      ‖(U : Matrix (Fin 3) (Fin 3) ℂ) 0 2‖ ^ 2 =
+        1 - (‖(U : Matrix (Fin 3) (Fin 3) ℂ) 0 0‖ ^ 2 +
+             ‖(U : Matrix (Fin 3) (Fin 3) ℂ) 0 1‖ ^ 2)) ∧
+    (ckm_vud.value : ℝ) ^ 2 + (ckm_vus.value : ℝ) ^ 2 =
+      (ckm_row1_sum_sq.value : ℝ) ∧
+    1 - (ckm_row1_sum_sq.value : ℝ) ∈ Set.Ioo (0 : ℝ) (2 / 10 ^ 5) ∧
+    TestablePrediction.isConsistent (alpha := CKMUnitarityTest) := by
+  refine ⟨?_, ?_, ?_, ckmUnitarityTest_consistent⟩
+  · intro U
+    have hsum := unitary_row1_normsq_sum U
+    rw [Fin.sum_univ_three] at hsum
+    linarith
+  · simp [ckm_vud, ckm_vus, ckm_row1_sum_sq]
+  · rw [Set.mem_Ioo]
+    simp [ckm_row1_sum_sq]
+    norm_num
+
+/-- **Derived Wolfenstein Cabibbo-power scaling and CKM/Jarlskog consistency lock.**
+    Proves that the leading Wolfenstein expansion in `λ = ckm_vus.value` places
+    `1 - λ² / 2 ∈ [0.97, 0.98]` (the `|V_ud|` band) and `λ² ∈ [0.03, 0.06]`
+    (the `|V_cb|` band), alongside the interval-consistency certificates for
+    `ckm_vud`, `ckm_vus`, `ckm_vcb`, and `JarlskogCPTest`. -/
+theorem cp_viol_cabibbo_power_scaling_matches_derived :
+    1 - (ckm_vus.value : ℝ) ^ 2 / 2 ∈ Set.Icc (97 / 100 : ℝ) (98 / 100) ∧
+    (ckm_vus.value : ℝ) ^ 2 ∈ Set.Icc (3 / 100 : ℝ) (6 / 100) ∧
+    ckm_vud.consistentWith (Set.Icc (97 / 100) (98 / 100)) ∧
+    ckm_vus.consistentWith (Set.Icc (22 / 100) (23 / 100)) ∧
+    ckm_vcb.consistentWith (Set.Icc (3 / 100) (6 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := JarlskogCPTest) := by
+  refine ⟨?_, ?_,
+    ckm_elements_within_asserted_bands.1,
+    ckm_elements_within_asserted_bands.2.1,
+    ckm_elements_within_asserted_bands.2.2.1,
+    jarlskogCPTest_consistent⟩
+  · rw [Set.mem_Icc]
+    simp [ckm_vus]
+    norm_num
+  · rw [Set.mem_Icc]
+    simp [ckm_vus]
+    norm_num
+
+#check cp_viol_vub_sq_unitarity_deficit_matches_derived
+#check cp_viol_cabibbo_power_scaling_matches_derived
+
+local elab "assert_pure_kernel " n:ident : command => do
+  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
+  let axs ← Lean.collectAxioms name
+  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let extra := axs.toList.filter (fun a => !standard.contains a)
+  if !extra.isEmpty then
+    Lean.throwError
+      "assert_pure_kernel failed: '{name}' depends on non-standard axiom(s) \
+       {extra} (only propext, Classical.choice, Quot.sound are allowed)."
+
+assert_pure_kernel ckm_unitarity_row1_matches_derived
+assert_pure_kernel three_generations_required_matches_derived
+assert_pure_kernel cp_viol_vub_sq_unitarity_deficit_matches_derived
+assert_pure_kernel cp_viol_cabibbo_power_scaling_matches_derived
+
 end PhysProof
+

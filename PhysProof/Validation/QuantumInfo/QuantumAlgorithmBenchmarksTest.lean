@@ -502,6 +502,90 @@ theorem grover_3qubit_iterations_matches_derived :
     · push_cast; nlinarith [h8, hnn, Real.pi_gt_three, Real.pi_lt_d2]
   rw [grover_3qubit_iterations_value, hfloor]; norm_num
 
+/-- **Derived Grover bound and consistency lock.**
+    Connects the floor of the Grover/BBBV optimal-iteration formula
+    `⌊(π/4)·√8⌋ = 2` directly to the `TestablePrediction.theoreticalBound` of
+    `GroverThreeQubitTest` (`Set.Icc 2 2`) and certifies that
+    `grover_3qubit_iterations` is consistent with the derived singleton bound
+    `Set.Icc ((⌊(Real.pi / 4) * Real.sqrt 8⌋ : ℤ) : ℝ) ((⌊(Real.pi / 4) * Real.sqrt 8⌋ : ℤ) : ℝ)`. -/
+theorem qalgo_grover_bound_matches_derived :
+    TestablePrediction.theoreticalBound (alpha := GroverThreeQubitTest) =
+      Set.Icc ((⌊(Real.pi / 4) * Real.sqrt 8⌋ : ℤ) : ℝ)
+        ((⌊(Real.pi / 4) * Real.sqrt 8⌋ : ℤ) : ℝ) ∧
+    grover_3qubit_iterations.consistentWith
+      (Set.Icc ((⌊(Real.pi / 4) * Real.sqrt 8⌋ : ℤ) : ℝ)
+        ((⌊(Real.pi / 4) * Real.sqrt 8⌋ : ℤ) : ℝ)) := by
+  have hval : ((⌊(Real.pi / 4) * Real.sqrt 8⌋ : ℤ) : ℝ) = 2 := by
+    rw [← grover_3qubit_iterations_matches_derived, grover_3qubit_iterations_value]
+  rw [hval]
+  exact ⟨rfl, groverThreeQubitTest_consistent⟩
+
+/-- **Quantum Cramér–Rao phase-uncertainty scaling exponent.**
+    Given quantum Fisher information scaling `F_Q(N) ∝ N ^ p` with `p ∈ [1, 2]`,
+    the Cramér–Rao root-variance exponent for `Δφ ∝ F_Q(N)^{-1/2} = N^{-p/2}`
+    is `p / 2`: additive Fisher information (`p = 1`) yields the Standard Quantum
+    Limit `1/2`, while quadratic coherent Fisher information (`p = 2`) yields the
+    Heisenberg limit `1`. -/
+noncomputable def qalgo_fisherScalingExponent (p : ℝ) : ℝ := p / 2
+
+/-- **Derived Cramér–Rao SQL/Heisenberg window and Higgins 2007 consistency lock.**
+    (1) `qalgo_fisherScalingExponent 1 = 1 / 2` (Standard Quantum Limit) and
+    `qalgo_fisherScalingExponent 2 = 1` (Heisenberg limit);
+    (2) `TestablePrediction.theoreticalBound (alpha := HeisenbergScalingTest) = Set.Icc (qalgo_fisherScalingExponent 1) (qalgo_fisherScalingExponent 2)`,
+    `heisenberg_phase_scaling` is consistent with that derived window, and the SQL
+    lower endpoint `qalgo_fisherScalingExponent 1` is strictly below the 1σ floor of
+    `heisenberg_phase_scaling`. -/
+theorem qalgo_heisenberg_scaling_matches_derived :
+    qalgo_fisherScalingExponent 1 = 1 / 2 ∧
+    qalgo_fisherScalingExponent 2 = 1 ∧
+    TestablePrediction.theoreticalBound (alpha := HeisenbergScalingTest) =
+      Set.Icc (qalgo_fisherScalingExponent 1) (qalgo_fisherScalingExponent 2) ∧
+    heisenberg_phase_scaling.consistentWith
+      (Set.Icc (qalgo_fisherScalingExponent 1) (qalgo_fisherScalingExponent 2)) ∧
+    qalgo_fisherScalingExponent 1 <
+      (heisenberg_phase_scaling.value : ℝ) - heisenberg_phase_scaling.uncertainty := by
+  have h1 : qalgo_fisherScalingExponent 1 = 1 / 2 := by
+    norm_num [qalgo_fisherScalingExponent]
+  have h2 : qalgo_fisherScalingExponent 2 = 1 := by
+    norm_num [qalgo_fisherScalingExponent]
+  refine ⟨h1, h2, ?_, ?_, ?_⟩
+  · rw [h1, h2]; rfl
+  · rw [h1, h2]; exact heisenbergScalingTest_consistent
+  · rw [h1]; exact heisenberg_classical_scaling_excluded
+
+/-- **Leading-order Bravyi–Kitaev 15-to-1 magic-state distillation output error.**
+    In the 15-qubit Reed–Muller code `[[15, 1, 3]]`, weight-3 logical errors have
+    multiplicity 35, so to leading order an input T-state error rate `ε` is mapped
+    after one round of postselected distillation to `35 · ε³`. -/
+noncomputable def qalgo_bk15to1OutputError (ε : ℝ) : ℝ := 35 * ε ^ 3
+
+/-- **Derived Bravyi–Kitaev distillation complement and error-suppression lock.**
+    (1) `TestablePrediction.theoreticalBound (alpha := MagicStateFidelityTest) = Set.Icc (1 - (magicStateErrorRateThreshold : ℝ)) 1`
+    (`magic_state_threshold_complement_lock`);
+    (2) `magic_state_input_fidelity` is consistent with `Set.Icc (1 - (magicStateErrorRateThreshold : ℝ)) 1`;
+    (3) at the 1σ worst-case input error rate
+    `ε₁ = 1 - ((magic_state_input_fidelity.value : ℝ) - magic_state_input_fidelity.uncertainty) = 6 / 100`,
+    both `ε₁ < (magicStateErrorRateThreshold : ℝ)` and one round of 15-to-1 distillation
+    strictly suppresses error (`qalgo_bk15to1OutputError ε₁ = 189 / 25000 < ε₁`). -/
+theorem qalgo_magic_state_distillation_matches_derived :
+    TestablePrediction.theoreticalBound (alpha := MagicStateFidelityTest) =
+      Set.Icc (1 - (magicStateErrorRateThreshold : ℝ)) 1 ∧
+    magic_state_input_fidelity.consistentWith
+      (Set.Icc (1 - (magicStateErrorRateThreshold : ℝ)) 1) ∧
+    1 - ((magic_state_input_fidelity.value : ℝ) - magic_state_input_fidelity.uncertainty) <
+      (magicStateErrorRateThreshold : ℝ) ∧
+    qalgo_bk15to1OutputError
+      (1 - ((magic_state_input_fidelity.value : ℝ) - magic_state_input_fidelity.uncertainty)) <
+      1 - ((magic_state_input_fidelity.value : ℝ) - magic_state_input_fidelity.uncertainty) := by
+  refine ⟨magic_state_threshold_complement_lock, ?_, ?_, ?_⟩
+  · rw [← magic_state_threshold_complement_lock]
+    exact magicStateFidelityTest_consistent
+  · norm_num [magic_state_input_fidelity, magicStateErrorRateThreshold]
+  · norm_num [qalgo_bk15to1OutputError, magic_state_input_fidelity]
+
+example : qalgo_bk15to1OutputError (6 / 100) = 189 / 25000 := by
+  norm_num [qalgo_bk15to1OutputError]
+
 /-! ## Type checks -/
 
 #check grover_3qubit_iterations
@@ -522,5 +606,11 @@ theorem grover_3qubit_iterations_matches_derived :
 #check magic_state_threshold_complement_lock
 #check grover_sub_optimal_iterations_falsified
 #check grover_3qubit_iterations_matches_derived
+#check qalgo_grover_bound_matches_derived
+#check qalgo_heisenberg_scaling_matches_derived
+#check qalgo_magic_state_distillation_matches_derived
+#print axioms qalgo_grover_bound_matches_derived
+#print axioms qalgo_heisenberg_scaling_matches_derived
+#print axioms qalgo_magic_state_distillation_matches_derived
 
 end PhysProof

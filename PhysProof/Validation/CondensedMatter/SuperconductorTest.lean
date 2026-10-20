@@ -539,4 +539,76 @@ theorem superconductor_long_chain_bcs_vs_cuprate :
 
 #check superconductor_long_chain_bcs_vs_cuprate
 
+/-! ## Session 982: Precise BCS Euler–Mascheroni gap-ratio enclosure and Nb/YBCO gap-scale bridges -/
+
+/-- **Zero-temperature weak-coupling BCS double-gap temperature scale**
+    `2Δ(0) / k_B = bcsGapRatio · T_c = 2π e^{-γ} · T_c` (in kelvin). -/
+noncomputable def sc_val_bcsDoubleGap_K (Tc : ℝ) : ℝ :=
+  bcsGapRatio * Tc
+
+/-- **Precise BCS Euler–Mascheroni gap-ratio enclosure & shifted-formula rejection derived bridge
+    (`sc_val_bcs_precise_enclosure_matches_derived`):**
+    1. The closed-form weak-coupling BCS ratio `bcsGapRatio = 2π e^{-γ}` lies in the
+       analytic Taylor/Euler–Mascheroni bracket `[3.52, 3.54]`;
+    2. `bcsGapRatio` lies inside `bcs_gap_ratio.interval` (`[3.51, 3.55]`);
+    3. Its deviation from `bcs_gap_ratio.value` (`3.53`) is at most `0.01`;
+    4. Shifting the formula by `+0.10` exits `bcs_gap_ratio.interval`;
+    5. `BCSGapRatioTest` satisfies `TestablePrediction.isConsistent`. -/
+theorem sc_val_bcs_precise_enclosure_matches_derived :
+    bcsGapRatio ∈ Set.Icc (352 / 100 : ℝ) (354 / 100) ∧
+    bcsGapRatio ∈ bcs_gap_ratio.interval ∧
+    |bcsGapRatio - (bcs_gap_ratio.value : ℝ)| ≤ (1 / 100 : ℝ) ∧
+    bcsGapRatio + (1 / 10 : ℝ) ∉ bcs_gap_ratio.interval ∧
+    TestablePrediction.isConsistent (alpha := BCSGapRatioTest) :=
+  ⟨bcsGapRatio_mem_precise_band,
+   bcs_gap_ratio_prediction_mem_measurement,
+   bcs_gap_ratio_prediction_error,
+   bcs_gap_ratio_shifted_prediction_rejected,
+   bcsGapRatioTest_consistent⟩
+
+/-- **Niobium BCS double-gap temperature scale & Nb/YBCO regime separation derived bridge
+    (`sc_val_nb_ybco_gap_scale_matches_derived`):**
+    1. Across the entire measured 1σ niobium critical-temperature interval
+       `Tc ∈ nb_critical_temp.interval` (`9.25 ± 0.02 K`, `[9.23, 9.27] K`), the weak-coupling
+       BCS double-gap temperature `sc_val_bcsDoubleGap_K Tc = bcsGapRatio · Tc` is bracketed
+       inside `[32, 34] K` (`[3.52 × 9.23, 3.54 × 9.27] = [32.4896, 32.8158] K`);
+    2. `nb_critical_temp` and `ybco_critical_temp` are 1σ-disjoint (`Measurement.disjointFrom`);
+    3. `ybco_critical_temp` refutes the `[0, 40] K` cap;
+    4. `NbCriticalTempTest`, `YBCOCriticalTempTest`, and `LondonPenetrationAlTest` satisfy
+       `TestablePrediction.isConsistent`. -/
+theorem sc_val_nb_ybco_gap_scale_matches_derived :
+    (∀ Tc ∈ nb_critical_temp.interval,
+      sc_val_bcsDoubleGap_K Tc ∈ Set.Icc (32 : ℝ) 34) ∧
+    nb_critical_temp.disjointFrom ybco_critical_temp ∧
+    ¬ ybco_critical_temp.consistentWith (Set.Icc (0 : ℝ) 40) ∧
+    TestablePrediction.isConsistent (alpha := NbCriticalTempTest) ∧
+    TestablePrediction.isConsistent (alpha := YBCOCriticalTempTest) ∧
+    TestablePrediction.isConsistent (alpha := LondonPenetrationAlTest) := by
+  have hbcs := bcsGapRatio_mem_precise_band
+  rw [Set.mem_Icc] at hbcs
+  refine ⟨?_, high_tc_low_tc_disjoint, ybco_exceeds_bcs_limit_violates,
+    nbCriticalTempTest_consistent, ybcoCriticalTempTest_consistent,
+    londonPenetrationAlTest_consistent⟩
+  intro Tc hTc
+  simp only [Measurement.interval, nb_critical_temp, sc_val_bcsDoubleGap_K,
+    Set.mem_Icc] at hTc ⊢
+  push_cast at hTc
+  constructor <;> nlinarith [hbcs.1, hbcs.2, hTc.1, hTc.2]
+
+example : bcsGapRatio ∈ bcs_gap_ratio.interval :=
+  sc_val_bcs_precise_enclosure_matches_derived.2.1
+
+example : sc_val_bcsDoubleGap_K (nb_critical_temp.value : ℝ) ∈ Set.Icc (32 : ℝ) 34 := by
+  apply sc_val_nb_ybco_gap_scale_matches_derived.1
+  exact Measurement.value_mem_interval nb_critical_temp
+
+#check sc_val_bcsDoubleGap_K
+#check sc_val_bcs_precise_enclosure_matches_derived
+#check sc_val_nb_ybco_gap_scale_matches_derived
+
+assert_pure_kernel bcs_gap_ratio_matches_derived
+assert_pure_kernel sc_val_bcs_precise_enclosure_matches_derived
+assert_pure_kernel sc_val_nb_ybco_gap_scale_matches_derived
+
 end PhysProof
+

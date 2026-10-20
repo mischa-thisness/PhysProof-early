@@ -271,4 +271,61 @@ assert_pure_kernel mermin_expansion_certificate
 assert_pure_kernel erven2014_mermin_refutes_classical
 assert_pure_kernel hamel2014_mermin_refutes_classical
 
+/-- **Derived GHZ eigenvalue and all-versus-nothing operator lock for the Mermin corpus.**
+    (1) `Matrix.mulVec merminOp ghzState = (4 : ℂ) • ghzState` — the three-qubit GHZ state is an
+    exact eigenstate of `merminOp` with eigenvalue `4` (`mermin_ghz_value`);
+    (2) `XYY * YXY * YYX = -XXX` — the all-versus-nothing algebraic sign conflict
+    (`mermin_all_versus_nothing`);
+    (3) `‖merminOp‖ = 4`, and both `erven2014_mermin` and `hamel2014_mermin` are
+    consistent with `Set.Ioc 2 4`. -/
+theorem mermin_corpus_ghz_eigenvalue_matches_derived :
+    Matrix.mulVec Quantum.MerminGHZ.merminOp Quantum.MerminGHZ.ghzState =
+      (4 : ℂ) • Quantum.MerminGHZ.ghzState ∧
+    Quantum.MerminGHZ.XYY * Quantum.MerminGHZ.YXY * Quantum.MerminGHZ.YYX =
+      -Quantum.MerminGHZ.XXX ∧
+    ‖Quantum.MerminGHZ.merminOp‖ = 4 ∧
+    erven2014_mermin.consistentWith (Set.Ioc 2 4) ∧
+    hamel2014_mermin.consistentWith (Set.Ioc 2 4) := by
+  refine ⟨Quantum.MerminGHZ.mermin_ghz_value, Quantum.MerminGHZ.mermin_all_versus_nothing,
+    Quantum.MerminGHZ.norm_merminOp_eq_four, ?_, ?_⟩
+  · rw [← Quantum.MerminGHZ.norm_merminOp_eq_four]
+    exact erven2014MerminTest_consistent
+  · rw [← Quantum.MerminGHZ.norm_merminOp_eq_four]
+    exact hamel2014MerminTest_consistent
+
+/-- **Derived classical mixture ceiling and interval separation for the Mermin corpus.**
+    (1) `merminAllPlus.correlation = 2` — the concrete deterministic model attains the
+    classical upper bound;
+    (2) every finite convex local mixture `m : FiniteMerminModel n` satisfies
+    `|m.correlation| ≤ merminAllPlus.correlation`;
+    (3) every `d ∈ merminExpansionCorpus` is consistent with
+    `Set.Ioc merminAllPlus.correlation ‖merminOp‖` and excludes `|m.correlation|`
+    from `d.interval` for every `FiniteMerminModel n`. -/
+theorem mermin_corpus_classical_ceiling_matches_derived :
+    merminAllPlus.correlation = 2 ∧
+    (∀ n (m : FiniteMerminModel n), |m.correlation| ≤ merminAllPlus.correlation) ∧
+    (∀ d ∈ merminExpansionCorpus,
+      d.consistentWith (Set.Ioc merminAllPlus.correlation ‖Quantum.MerminGHZ.merminOp‖)) ∧
+    ∀ d ∈ merminExpansionCorpus, ∀ n (m : FiniteMerminModel n),
+      |m.correlation| ∉ d.interval := by
+  have hplus : merminAllPlus.correlation = 2 := by
+    norm_num [FiniteMerminModel.correlation, merminAllPlus]
+  refine ⟨hplus, ?_, ?_, mermin_expansion_excludes_finite_local_models⟩
+  · intro n m
+    rw [hplus]
+    exact m.abs_correlation_le_two
+  · rw [hplus]
+    exact mermin_expansion_matches_derived
+
+example : hamel2014_mermin.consistentWith
+    (Set.Ioc merminAllPlus.correlation ‖Quantum.MerminGHZ.merminOp‖) :=
+  mermin_corpus_classical_ceiling_matches_derived.2.2.1 _ (by simp [merminExpansionCorpus])
+
+#check mermin_corpus_ghz_eigenvalue_matches_derived
+#check mermin_corpus_classical_ceiling_matches_derived
+assert_no_sorry mermin_corpus_ghz_eigenvalue_matches_derived
+assert_no_sorry mermin_corpus_classical_ceiling_matches_derived
+assert_pure_kernel mermin_corpus_ghz_eigenvalue_matches_derived
+assert_pure_kernel mermin_corpus_classical_ceiling_matches_derived
+
 end PhysProof

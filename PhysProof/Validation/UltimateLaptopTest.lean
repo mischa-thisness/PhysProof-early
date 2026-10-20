@@ -588,4 +588,70 @@ theorem lloyd_printed_value_consistent_with_own_band :
 #check Lloyd_Ceiling_PrintedBand
 #check lloyd_printed_value_consistent_with_own_band
 
+/-- First-principles Margolus–Levitin maximum gate rate
+    `ν_max = 2 E / (π ℏ) = 2 (m c²) / (π (h / 2π))`. -/
+noncomputable def ult_laptop_margolusLevitinRate (m c h π_val : ℝ) : ℝ :=
+  2 * (m * c ^ 2) / (π_val * (h / (2 * π_val)))
+
+/-- **Derived Margolus–Levitin `π`-cancellation and SI-2019 `4mc²/h` ceiling lock.**
+    For every `m, c, h, π_val` with `h ≠ 0` and `π_val ≠ 0`, the Margolus–Levitin
+    formula `2 (m c²) / (π_val (h / 2π_val))` simplifies algebraically to `4 m c² / h`
+    (exact `π`-cancellation); evaluated at SI-2019 `m = 1` kg, `c = 299792458` m/s,
+    `h = 662607015 / 10⁴²` J·s, and `π_val = Real.pi`, it equals `(lloydCeilingDerived : ℝ)`,
+    lies inside `Apple_M4_Max_BelowLloydCeiling.theoreticalBound`, and accompanies
+    `Lloyd_Ceiling_PrintedBand` consistency. -/
+theorem ult_laptop_margolus_levitin_pi_cancellation_matches_derived :
+    (∀ m c h π_val : ℝ, h ≠ 0 → π_val ≠ 0 →
+      ult_laptop_margolusLevitinRate m c h π_val = 4 * m * c ^ 2 / h) ∧
+    ult_laptop_margolusLevitinRate 1 299792458 (662607015 / 10 ^ 42) Real.pi =
+      (lloydCeilingDerived : ℝ) ∧
+    (lloydCeilingDerived : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := Apple_M4_Max_BelowLloydCeiling) ∧
+    TestablePrediction.isConsistent (alpha := Lloyd_Ceiling_PrintedBand) := by
+  have hcancel : ∀ m c h π_val : ℝ, h ≠ 0 → π_val ≠ 0 →
+      ult_laptop_margolusLevitinRate m c h π_val = 4 * m * c ^ 2 / h := by
+    intro m c h π_val hh hpi
+    unfold ult_laptop_margolusLevitinRate
+    field_simp
+    ring
+  refine ⟨hcancel, ?_, ?_, lloyd_printed_value_consistent_with_own_band⟩
+  · rw [hcancel 1 299792458 (662607015 / 10 ^ 42) Real.pi (by norm_num) Real.pi_ne_zero]
+    unfold lloydCeilingDerived
+    push_cast
+    ring
+  · simp only [TestablePrediction.theoreticalBound, Set.mem_Icc]
+    unfold lloydCeilingDerived
+    push_cast
+    constructor <;> norm_num
+
+/-- **Derived 37- and 41-decade Moore's-law headroom and trajectory-ordering lock.**
+    Connects the SI-2019 derived ceiling `lloydCeilingDerived` to the two-sided
+    41–42 decade bracket over `commodity_laptop_2003_ops_per_second`, the 37–38
+    decade bracket over `apple_m4_max_2025_ops_per_second`, the strict ordering
+    between the 2003 and 2025 hardware anchors, and the consistency certificates
+    for `Commodity_2003_BelowLloydCeiling` and `Apple_M4_Max_BelowLloydCeiling`. -/
+theorem ult_laptop_trajectory_headroom_matches_derived :
+    (10 ^ 41 * commodity_laptop_2003_ops_per_second.value < lloydCeilingDerived ∧
+      lloydCeilingDerived < 10 ^ 42 * commodity_laptop_2003_ops_per_second.value) ∧
+    (10 ^ 37 * apple_m4_max_2025_ops_per_second.value < lloydCeilingDerived ∧
+      lloydCeilingDerived < 10 ^ 38 * apple_m4_max_2025_ops_per_second.value) ∧
+    (commodity_laptop_2003_ops_per_second.value : ℝ) <
+      (apple_m4_max_2025_ops_per_second.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := Commodity_2003_BelowLloydCeiling) ∧
+    TestablePrediction.isConsistent (alpha := Apple_M4_Max_BelowLloydCeiling) :=
+  ⟨lloyd_2003_gap_derived,
+   lloyd_headline_gap_derived,
+   commodity_2003_below_apple_2025,
+   commodity_2003_consistent_with_lloyd_ceiling,
+   apple_m4_max_consistent_with_lloyd_ceiling⟩
+
+#check ult_laptop_margolusLevitinRate
+#check ult_laptop_margolus_levitin_pi_cancellation_matches_derived
+#check ult_laptop_trajectory_headroom_matches_derived
+assert_pure_kernel lloyd_literal_matches_derived_4digit
+assert_pure_kernel lloyd_gaia_sibling_matches_derived_4digit
+assert_pure_kernel ult_laptop_margolus_levitin_pi_cancellation_matches_derived
+assert_pure_kernel ult_laptop_trajectory_headroom_matches_derived
+
 end PhysProof
+

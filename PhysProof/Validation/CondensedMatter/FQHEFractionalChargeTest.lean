@@ -704,6 +704,74 @@ example :
 assert_pure_kernel fqhe_partition_third_in_stored_interval
 assert_pure_kernel fqhe_partition_quarter_in_stored_interval
 assert_pure_kernel fqhe_partition_full_charge_outside_stored_interval
+
+/-! ## Session 982: Flux-pumping interval enclosures and partition-noise inference derived bridges -/
+
+/-- **Laughlin full-flux (`e/3`) and Moore–Read half-flux (`e/4`) interval enclosure derived bridge
+    (`fqhe_val_flux_pumping_bands_matches_derived`):**
+    For all nonzero `e, h`:
+    1. The Laughlin full-flux pumped charge ratio `pumpedCharge (1/3) e h / e` (`= 1/3`)
+       lies inside both `laughlin_1983_fqhe_fractional_charge_third.interval` (`[0.332, 0.334]`)
+       and `depicciotto_1997_fqhe_quasiparticle_charge_third.interval` (`[0.31, 0.35]`);
+    2. The Moore–Read half-flux pumped charge ratio `pumpedChargeHalfFlux (1/2) e h / e` (`= 1/4`)
+       lies inside `dolev_2008_fqhe_quasiparticle_charge_quarter.interval` (`[0.23, 0.27]`);
+    3. All three `TestablePrediction` instances (`Laughlin1983FQHETest`, `DePicciotto1997FQHETest`,
+       `Dolev2008FQHETest`) satisfy `TestablePrediction.isConsistent`. -/
+theorem fqhe_val_flux_pumping_bands_matches_derived (e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0) :
+    pumpedCharge (1 / 3) e h / e ∈ laughlin_1983_fqhe_fractional_charge_third.interval ∧
+    pumpedCharge (1 / 3) e h / e ∈ depicciotto_1997_fqhe_quasiparticle_charge_third.interval ∧
+    pumpedChargeHalfFlux (1 / 2) e h / e ∈
+      dolev_2008_fqhe_quasiparticle_charge_quarter.interval ∧
+    TestablePrediction.isConsistent (alpha := Laughlin1983FQHETest) ∧
+    TestablePrediction.isConsistent (alpha := DePicciotto1997FQHETest) ∧
+    TestablePrediction.isConsistent (alpha := Dolev2008FQHETest) := by
+  rw [laughlin_third_quasiparticle_charge e h he hh,
+      mooreRead_quarter_charge e h he hh]
+  refine ⟨?_, ?_, ?_, laughlin1983FQHETest_consistent,
+    dePicciotto1997FQHETest_consistent, dolev2008FQHETest_consistent⟩
+  · norm_num [Measurement.interval, laughlin_1983_fqhe_fractional_charge_third]
+  · norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third]
+  · norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+
+/-- **Finite-window partition-noise charge inference & whole-charge exclusion derived bridge
+    (`fqhe_val_partition_noise_inference_matches_derived`):**
+    Under the normalized-trial and factorized-pair-moment hypotheses of `Trials Ω ι`:
+    1. The shot-noise inferred charge for `q = 1/3` lies inside both
+       `laughlin_1983_fqhe_fractional_charge_third.interval` and
+       `depicciotto_1997_fqhe_quasiparticle_charge_third.interval`;
+    2. The shot-noise inferred charge for `q = 1/4` lies inside
+       `dolev_2008_fqhe_quasiparticle_charge_quarter.interval`;
+    3. The shot-noise inferred charge for an unfractionalized carrier `q = 1` lies
+       outside `depicciotto_1997_fqhe_quasiparticle_charge_third.interval`. -/
+theorem fqhe_val_partition_noise_inference_matches_derived (M : Trials Ω ι)
+    (hn : 0 < Fintype.card ι) {T : ℝ} (hT : 0 < T)
+    (hp : 0 < M.p) (hp1 : M.p < 1) :
+    inferredCharge (M.windowNoise (1/3) T) (M.current (1/3) T) M.p ∈
+      laughlin_1983_fqhe_fractional_charge_third.interval ∧
+    inferredCharge (M.windowNoise (1/3) T) (M.current (1/3) T) M.p ∈
+      depicciotto_1997_fqhe_quasiparticle_charge_third.interval ∧
+    inferredCharge (M.windowNoise (1/4) T) (M.current (1/4) T) M.p ∈
+      dolev_2008_fqhe_quasiparticle_charge_quarter.interval ∧
+    inferredCharge (M.windowNoise 1 T) (M.current 1 T) M.p ∉
+      depicciotto_1997_fqhe_quasiparticle_charge_third.interval := by
+  refine ⟨?_,
+    fqhe_partition_third_in_stored_interval M hn hT hp hp1,
+    fqhe_partition_quarter_in_stored_interval M hn hT hp hp1,
+    fqhe_partition_full_charge_outside_stored_interval M hn hT hp hp1⟩
+  rw [M.inferred_charge_eq hn (by norm_num) hT hp hp1]
+  norm_num [Measurement.interval, laughlin_1983_fqhe_fractional_charge_third]
+
+example : pumpedCharge (1 / 3) 1 1 / 1 ∈ laughlin_1983_fqhe_fractional_charge_third.interval :=
+  (fqhe_val_flux_pumping_bands_matches_derived 1 1 one_ne_zero one_ne_zero).1
+
+#check fqhe_val_flux_pumping_bands_matches_derived
+#check fqhe_val_partition_noise_inference_matches_derived
+
+assert_pure_kernel laughlin_fraction_matches_derived
+assert_pure_kernel dolev_fraction_matches_derived
+assert_pure_kernel fqhe_val_flux_pumping_bands_matches_derived
+assert_pure_kernel fqhe_val_partition_noise_inference_matches_derived
 end FQHEPartitionNoiseBridge
 
 end PhysProof
+

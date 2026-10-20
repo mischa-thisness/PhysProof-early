@@ -154,4 +154,57 @@ assert_no_sorry chsh_prediction_certificate
 assert_pure_kernel chsh_prediction_certificate
 assert_pure_kernel hensen2016_radius_boundary
 
+/-- **Derived Pauli observable operator and state-level score window for the 10-experiment corpus.**
+    (1) `pauliObservables.operator = chshOp` — the two-qubit Pauli observables realize
+    the concrete 4×4 CHSH operator (`pauliObservables_operator`);
+    (2) every normalized two-qubit state `ψ` satisfies
+    `pauliObservables.score ψ ∈ Set.Icc (-‖chshOp‖) ‖chshOp‖`;
+    (3) all ten 1σ intervals in `chshPredictionCorpus` lie in
+    `Set.Ioc 2 ‖pauliObservables.operator‖`. -/
+theorem chsh_pred_pauli_observables_matches_derived :
+    Quantum.CHSH.pauliObservables.operator = Quantum.PauliCHSH.chshOp ∧
+    (∀ ψ : EuclideanSpace ℂ (Fin 2 × Fin 2), ‖ψ‖ = 1 →
+      Quantum.CHSH.pauliObservables.score ψ ∈
+        Set.Icc (-‖Quantum.PauliCHSH.chshOp‖) ‖Quantum.PauliCHSH.chshOp‖) ∧
+    ∀ m ∈ chshPredictionCorpus,
+      m.consistentWith (Set.Ioc 2 ‖Quantum.CHSH.pauliObservables.operator‖) := by
+  refine ⟨Quantum.CHSH.pauliObservables_operator, ?_, ?_⟩
+  · intro ψ hψ
+    have hle := Quantum.CHSH.pauliObservables.abs_score_le_norm ψ hψ
+    rw [Quantum.CHSH.pauliObservables_operator] at hle
+    exact abs_le.mp hle
+  · rw [Quantum.CHSH.pauliObservables_operator]
+    exact chshPredictionCorpus_matches_derived
+
+/-- **Derived sharp-radius characterization against the operator norm `‖chshOp‖` and LHV bound.**
+    (1) for every `k ≥ 0`, all ten scaled intervals `chshScaledInterval m k` lie in
+    `Set.Ioc 2 ‖chshOp‖` if and only if `k < 35 / 18`;
+    (2) at the exact threshold `k = 35 / 18`, the classical ceiling `2` is attained by
+    `chshScaledInterval hensen2016_chsh (35 / 18)`;
+    (3) every `LocalHiddenVariableModel` correlation is excluded from every 1σ interval
+    in `chshPredictionCorpus`. -/
+theorem chsh_pred_sharp_radius_window_matches_derived :
+    (∀ k : ℝ, 0 ≤ k →
+      ((∀ m ∈ chshPredictionCorpus,
+        chshScaledInterval m k ⊆ Set.Ioc 2 ‖Quantum.PauliCHSH.chshOp‖) ↔ k < 35 / 18)) ∧
+    (2 : ℝ) ∈ chshScaledInterval hensen2016_chsh (35 / 18) ∧
+    ∀ (model : LocalHiddenVariableModel), ∀ m ∈ chshPredictionCorpus,
+      model.correlation 0 0 + model.correlation 0 1 +
+        model.correlation 1 0 - model.correlation 1 1 ∉ m.interval := by
+  refine ⟨?_, hensen2016_radius_boundary, chshPredictionCorpus_excludes_lhv⟩
+  intro k hk
+  rw [Quantum.PauliCHSH.chsh_pauli_norm]
+  exact chshPredictionCorpus_sharp_radius k hk
+
+#check chsh_pred_pauli_observables_matches_derived
+#check chsh_pred_sharp_radius_window_matches_derived
+
+example : hensen2015.consistentWith (Set.Ioc 2 ‖Quantum.CHSH.pauliObservables.operator‖) :=
+  chsh_pred_pauli_observables_matches_derived.2.2 _ (by simp [chshPredictionCorpus])
+
+assert_no_sorry chsh_pred_pauli_observables_matches_derived
+assert_no_sorry chsh_pred_sharp_radius_window_matches_derived
+assert_pure_kernel chsh_pred_pauli_observables_matches_derived
+assert_pure_kernel chsh_pred_sharp_radius_window_matches_derived
+
 end PhysProof
