@@ -648,18 +648,236 @@ def protonLifetime_scaling (M_X : ℝ) (α_GUT : ℝ) (m_p : ℝ)
     (hM : 0 < M_X) (hα : 0 < α_GUT) (hm : 0 < m_p) : ℝ :=
   M_X ^ 4 / (α_GUT ^ 2 * m_p ^ 5)
 
+/-!
+### Compact simple Lie group structure and topology of SU(5)
+-/
+
+/-- `SpecialUnitaryGroup n` and `Matrix.specialUnitaryGroup (Fin n) ℂ` are
+isomorphic as multiplicative groups via the identity on underlying matrices
+(`SpecialUnitaryGroup.nativeHomeomorph n`). -/
+def suNativeMulEquiv (n : ℕ) :
+    SpecialUnitaryGroup n ≃* Matrix.specialUnitaryGroup (Fin n) ℂ :=
+  { (SpecialUnitaryGroup.nativeHomeomorph n).toEquiv with
+    map_mul' := fun _ _ => Subtype.ext rfl }
+
+/-- `SU5` is a topological group in the matrix subspace topology. -/
+instance instIsTopologicalGroupSU5 : IsTopologicalGroup SU5 where
+  continuous_mul := by
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val.fst'.matrix_mul continuous_subtype_val.snd'
+  continuous_inv := by
+    have h_eq : (Inv.inv : SU5 → SU5) =
+        fun g => SpecialUnitaryGroup.nativeHomeomorph 5
+          (((SpecialUnitaryGroup.nativeHomeomorph 5).symm g)⁻¹) := by
+      funext g
+      change g⁻¹ = suNativeMulEquiv 5 (((suNativeMulEquiv 5).symm g)⁻¹)
+      rw [map_inv, MulEquiv.apply_symm_apply]
+    rw [h_eq]
+    exact (SpecialUnitaryGroup.nativeHomeomorph 5).continuous.comp
+      (continuous_inv.comp (SpecialUnitaryGroup.nativeHomeomorph 5).symm.continuous)
+
+/-- `SU5` (`Matrix.specialUnitaryGroup (Fin 5) ℂ`) is compact in the matrix
+subspace topology. -/
+instance instCompactSpaceSU5 : CompactSpace SU5 :=
+  (SpecialUnitaryGroup.nativeHomeomorph 5).compactSpace
+
+/-- `SU(5)` is connected, transported from `SpecialUnitaryGroup.connected 5`
+along `SpecialUnitaryGroup.nativeHomeomorph 5`. -/
+theorem SU5_connected : ConnectedSpace SU5 := by
+  haveI : ConnectedSpace (SpecialUnitaryGroup 5) :=
+    SpecialUnitaryGroup.connected 5 (by decide)
+  exact (SpecialUnitaryGroup.nativeHomeomorph 5).surjective.connectedSpace
+    (SpecialUnitaryGroup.nativeHomeomorph 5).continuous
+
+instance : ConnectedSpace SU5 := SU5_connected
+
+/-- `SU(5)` is simply connected (`π₁(SU(5)) = 0`), transported from
+`SpecialUnitaryGroup.simply_connected 5`. -/
+theorem SU5_simplyConnected : SimplyConnectedSpace SU5 := by
+  letI : SimplyConnectedSpace (SpecialUnitaryGroup 5) :=
+    SpecialUnitaryGroup.simply_connected 5 (by decide)
+  exact (SpecialUnitaryGroup.nativeHomeomorph 5).symm.toHomotopyEquiv.simplyConnectedSpace
+
+instance : SimplyConnectedSpace SU5 := SU5_simplyConnected
+
+/-- `SU(5)` is a compact simple Lie group (`CompactSimpleLieGroup SU5`), proved
+100% in the pure Lean kernel by transporting `instCompactSimpleLieGroupSU 5`
+across the homeomorphic group isomorphism `SpecialUnitaryGroup 5 ≃* SU5`. -/
+instance SU5_is_compact_simple : CompactSimpleLieGroup SU5 where
+  topGroup := instIsTopologicalGroupSU5
+  compact := instCompactSpaceSU5
+  connected := SU5_connected
+  t2 := instT2SpaceSubtype
+  non_abelian := by
+    intro hab
+    apply (instCompactSimpleLieGroupSU 5 (by decide)).non_abelian
+    intro g h
+    apply (suNativeMulEquiv 5).injective
+    rw [map_mul, map_mul]
+    exact hab _ _
+  simple := by
+    intro N hN hcl hconn
+    let e := suNativeMulEquiv 5
+    let h := SpecialUnitaryGroup.nativeHomeomorph 5
+    let N' : Subgroup (SpecialUnitaryGroup 5) := N.comap e.toMonoidHom
+    have hN'_normal : N'.Normal :=
+      ⟨fun n hn g => by
+        change e (g * n * g⁻¹) ∈ N
+        simpa only [map_mul, map_inv] using hN.conj_mem (e n) hn (e g)⟩
+    have hN'_closed : IsClosed (N' : Set (SpecialUnitaryGroup 5)) :=
+      hcl.preimage h.continuous
+    let φ : N → N' := fun x => ⟨h.symm x.1, by
+      change e (e.symm x.1) ∈ N
+      rw [MulEquiv.apply_symm_apply]
+      exact x.2⟩
+    have hφ_cont : Continuous φ :=
+      Continuous.subtype_mk (h.symm.continuous.comp continuous_subtype_val) _
+    have hφ_surj : Function.Surjective φ := by
+      intro ⟨y, hy⟩
+      refine ⟨⟨e y, hy⟩, Subtype.ext ?_⟩
+      exact h.left_inv y
+    have hN'_conn : ConnectedSpace N' := hφ_surj.connectedSpace hφ_cont
+    rcases (instCompactSimpleLieGroupSU 5 (by decide)).simple
+        N' hN'_normal hN'_closed hN'_conn with hbot | htop
+    · left
+      ext x
+      simp only [Subgroup.mem_bot]
+      constructor
+      · intro hx
+        have hx' : e.symm x ∈ N' := by
+          change e (e.symm x) ∈ N
+          rw [MulEquiv.apply_symm_apply]
+          exact hx
+        rw [hbot, Subgroup.mem_bot] at hx'
+        exact e.symm.injective (hx'.trans (map_one e.symm).symm)
+      · rintro rfl
+        exact N.one_mem
+    · right
+      ext x
+      simp only [Subgroup.mem_top, iff_true]
+      have hx' : e.symm x ∈ N' := by rw [htop]; trivial
+      change e (e.symm x) ∈ N at hx'
+      rwa [MulEquiv.apply_symm_apply] at hx'
+  noSmallSubgroups := by
+    obtain ⟨U₀, hU₀_nhds, hU₀_nss⟩ :=
+      (instCompactSimpleLieGroupSU 5 (by decide)).noSmallSubgroups
+    let e := suNativeMulEquiv 5
+    let h := SpecialUnitaryGroup.nativeHomeomorph 5
+    refine ⟨h.symm ⁻¹' U₀,
+      h.symm.continuous.continuousAt.preimage_mem_nhds hU₀_nhds, ?_⟩
+    intro H hH_sub
+    let H' : Subgroup (SpecialUnitaryGroup 5) := H.comap e.toMonoidHom
+    have hH'_sub : (H' : Set (SpecialUnitaryGroup 5)) ⊆ U₀ := by
+      intro x hx
+      have hxH : e x ∈ (H : Set SU5) := hx
+      have hxU := hH_sub hxH
+      simpa [Set.mem_preimage] using hxU
+    have hH'_bot : H' = ⊥ := hU₀_nss H' hH'_sub
+    ext x
+    simp only [Subgroup.mem_bot]
+    constructor
+    · intro hx
+      have hx' : e.symm x ∈ H' := by
+        change e (e.symm x) ∈ H
+        rw [MulEquiv.apply_symm_apply]
+        exact hx
+      rw [hH'_bot, Subgroup.mem_bot] at hx'
+      exact e.symm.injective (hx'.trans (map_one e.symm).symm)
+    · rintro rfl
+      exact H.one_mem
+
+/-- `SU(5)` is non-abelian: there exist `a, b ∈ SU(5)` with `a * b ≠ b * a`. -/
+theorem SU5_non_abelian : ∃ a b : SU5, a * b ≠ b * a := by
+  simpa [not_forall] using SU5_is_compact_simple.non_abelian
+
+/-- `SU(5)` is simple in the Lie-group sense: every connected closed normal
+subgroup of `SU(5)` is either `⊥` or `⊤`. -/
+theorem SU5_simple :
+    ∀ (N : Subgroup SU5), N.Normal → IsClosed (N : Set SU5) →
+      ConnectedSpace N → N = ⊥ ∨ N = ⊤ :=
+  SU5_is_compact_simple.simple
+
+/-- `SU(5)` has no small subgroups: there is a neighborhood of `1 ∈ SU(5)`
+containing no nontrivial subgroup. -/
+theorem SU5_noSmallSubgroups :
+    ∃ U ∈ nhds (1 : SU5), ∀ H : Subgroup SU5, (H : Set SU5) ⊆ U → H = ⊥ :=
+  SU5_is_compact_simple.noSmallSubgroups
+
+/-- The center `Z(SU(5))` is closed in `SU(5)`. -/
+theorem SU5_center_isClosed : IsClosed (Subgroup.center SU5 : Set SU5) :=
+  CompactSimpleLieGroup.center_isClosed SU5
+
+/-- The center `Z(SU(5))` is totally disconnected. -/
+theorem SU5_center_totallyDisconnected :
+    IsTotallyDisconnected (Subgroup.center SU5 : Set SU5) :=
+  CompactSimpleLieGroup.center_totallyDisconnected SU5
+
+/-- The center `Z(SU(5))` is finite. -/
+theorem SU5_center_finite : Set.Finite (Subgroup.center SU5 : Set SU5) :=
+  CompactSimpleLieGroup.center_finite SU5
+
+/-- The Killing form on the Lie algebra `𝔰𝔲(5)` (`SpecialUnitaryGroup.LieAlg 5`)
+is strictly negative definite on nonzero generators. -/
+theorem SU5_killingForm_negative_definite :
+    ∀ X : SpecialUnitaryGroup.LieAlg 5,
+      X.val ≠ 0 → SpecialUnitaryGroup.killingForm 5 X X < 0 :=
+  SpecialUnitaryGroup.killingForm_negative_definite 5 (by decide)
+
 #check @inclSM
 #check @fiveBarRep
 #check su5_dim
 #check adjoint_decomposition_dim
+#check @SU5_is_compact_simple
+#check @SU5_connected
+#check @SU5_simplyConnected
+#check @SU5_non_abelian
+#check @SU5_simple
+#check @SU5_noSmallSubgroups
+#check @SU5_center_isClosed
+#check @SU5_center_totallyDisconnected
+#check @SU5_center_finite
+#check @SU5_killingForm_negative_definite
 
 end PhysProof
 
 -- ============================================================
--- Sorry regression guards (auto-generated from .sorry-db)
+-- Sorry and pure-kernel regression guards
 namespace PhysProof
+assert_no_sorry inclSM
 assert_no_sorry inclSM_SU5_mem
 assert_no_sorry inclSM_quotient_injective
 assert_no_sorry inclSM_kernel_isZ6
+assert_no_sorry suNativeMulEquiv
+assert_no_sorry instIsTopologicalGroupSU5
+assert_no_sorry instCompactSpaceSU5
+assert_no_sorry SU5_connected
+assert_no_sorry SU5_simplyConnected
+assert_no_sorry SU5_is_compact_simple
+assert_no_sorry SU5_non_abelian
+assert_no_sorry SU5_simple
+assert_no_sorry SU5_noSmallSubgroups
+assert_no_sorry SU5_center_isClosed
+assert_no_sorry SU5_center_totallyDisconnected
+assert_no_sorry SU5_center_finite
+assert_no_sorry SU5_killingForm_negative_definite
+
+assert_pure_kernel inclSM
+assert_pure_kernel inclSM_SU5_mem
+assert_pure_kernel inclSM_quotient_injective
+assert_pure_kernel inclSM_kernel_isZ6
+assert_pure_kernel suNativeMulEquiv
+assert_pure_kernel instIsTopologicalGroupSU5
+assert_pure_kernel instCompactSpaceSU5
+assert_pure_kernel SU5_connected
+assert_pure_kernel SU5_simplyConnected
+assert_pure_kernel SU5_is_compact_simple
+assert_pure_kernel SU5_non_abelian
+assert_pure_kernel SU5_simple
+assert_pure_kernel SU5_noSmallSubgroups
+assert_pure_kernel SU5_center_isClosed
+assert_pure_kernel SU5_center_totallyDisconnected
+assert_pure_kernel SU5_center_finite
+assert_pure_kernel SU5_killingForm_negative_definite
 end PhysProof
 -- ============================================================
+
