@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T17:39:22.347505",
+  "generated": "2026-10-20T08:45:21.302172",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -1437,15 +1437,15 @@
     },
     "PhysProof/Analysis/Measure/Cylindrical.lean": {
       "plain": {
-        "text": "A recipe book for a dish nobody has cooked yet. The dish is a probability measure on the space of all field configurations; the book lists, for every finite set of \"tastings\" (test functions), the exact distribution the tastings would have \u2014 and one rule says the tasting menus must agree with each other whenever some tastings are linear combinations of others. That book IS a cylindrical measure. Its \"flavour profile\" (characteristic functional) is read straight off the one-tasting pages, so no deep theorem is needed to write it down. Any real dish produces such a book (`ofMeasure`); Minlos's theorem is the IOU that says: in a fine-enough kitchen (a nuclear space, e.g. Schwartz functions) a consistent book with a continuous flavour profile always comes from a real dish. That IOU is the one axiom here.",
-        "confidence": 74,
-        "breaks": "\"menus must agree\" hides that agreement is demanded under every LINEAR map, not just sub-menus; \"fine-enough kitchen\" makes nuclearity sound like a quality grade when it is a smallness condition (Hilbert\u2013Schmidt embeddings between successive Hilbertian seminorms); and the analogy has no image for the cylinder \u03c3-algebra, which is what makes \"comes from a real dish\" a statement with content.",
+        "text": "A cylindrical measure specifies the joint distribution of every finite list of measurements, with a consistency rule for linear combinations. Minlos's theorem constructs one probability measure on continuous linear functionals that reproduces every listed distribution. The proof first constructs a random assignment of numbers to all test vectors, then uses nuclearity and continuity of the characteristic functional to replace that assignment by a continuous linear functional without changing any finite measurement law.",
+        "confidence": 90,
+        "breaks": "Nuclearity is a precise smallness condition on embeddings between Hilbertian seminorms. The measure is on the cylinder sigma-algebra of the continuous dual; this statement alone does not assert Radon regularity or construct a particular interacting field theory.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"40\" cy=\"40\" r=\"26\" stroke=\"var(--text3)\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"66\" y2=\"40\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"40\" y2=\"14\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"22\" y2=\"58\" stroke=\"var(--green)\"/>\n  <circle cx=\"66\" cy=\"40\" r=\"3\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"40\" cy=\"14\" r=\"3\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"22\" cy=\"58\" r=\"3\" fill=\"var(--green)\" stroke=\"none\"/>\n  <path d=\"M60 32 C 64 36, 64 44, 60 48\" stroke=\"var(--amber)\"/>\n  <text x=\"8\" y=\"12\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">dual E\u2032</text>\n  <text x=\"46\" y=\"76\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">marginals</text>\n  <text x=\"66\" y=\"28\" font-size=\"7\" fill=\"var(--amber)\" stroke=\"none\">consistent</text>\n</svg>"
       }
     },
     "PhysProof/Analysis/Measure/CylindricalExtension.lean": {
       "plain": {
-        "text": "The recipe book of a cylindrical measure lists, for every finite set of tastings, the exact joint distribution those tastings would have. This file cooks ONE dish from the book: a single probability law on the space of ALL ways to assign a number to every test vector, whose tastings reproduce every page of the book, and the only such law on the tasting \u03c3-algebra. The dish lives on a huge, structureless pantry (every function on E, linear or not); nothing here says the random assignment is linear, continuous, or lives on the dual space \u2014 those are the later, harder courses that the Minlos axiom still stands in for.",
+        "text": "The recipe book of a cylindrical measure lists, for every finite set of tastings, the exact joint distribution those tastings would have. This file cooks ONE dish from the book: a single probability law on the space of ALL ways to assign a number to every test vector, whose tastings reproduce every page of the book, and the only such law on the tasting \u03c3-algebra. The dish lives on a huge, structureless pantry (every function on E, linear or not); this module proves fixed-family linearity identities, while the separate Minlos construction supplies a measurable projection to continuous linear functionals.",
         "confidence": 82,
         "breaks": "\"cooks one dish\" hides that the pantry is the full product `E \u2192 \u211d`, a space so large that the set of linear functionals need not even be measurable in it; \"the only such law\" is uniqueness on the product \u03c3-algebra only; and \"reproduce every page\" is the exact content of `ExtendsAlg`, which is an equality of push-forward measures, not of densities or characteristic functions.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"8\" y=\"8\" width=\"64\" height=\"64\" rx=\"6\" stroke=\"var(--text3)\" stroke-dasharray=\"3 3\"/>\n  <circle cx=\"22\" cy=\"58\" r=\"3\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"40\" cy=\"36\" r=\"3\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"58\" cy=\"22\" r=\"3\" fill=\"var(--green)\" stroke=\"none\"/>\n  <path d=\"M22 58 L40 36 L58 22\" stroke=\"var(--green)\"/>\n  <path d=\"M14 66 C 30 40, 50 30, 66 14\" stroke=\"var(--amber)\" stroke-dasharray=\"2 2\"/>\n  <text x=\"12\" y=\"20\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">E \u2192 \u211d</text>\n  <text x=\"44\" y=\"70\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">marginals</text>\n  <text x=\"48\" y=\"46\" font-size=\"7\" fill=\"var(--amber)\" stroke=\"none\">one \u03bd</text>\n</svg>"
@@ -5388,6 +5388,14 @@
         "confidence": 72,
         "breaks": "the sheet of credits and debits stands for a finite signed Borel measure and a reading for a Lebesgue integral via the Jordan decomposition; \"subtract to a sharp step\" compresses a limit argument (dominated convergence), and \"that forces the credits and the debits to be the same smear\" compresses a uniqueness theorem for characteristic functions; the picture shows neither.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"8\" y1=\"56\" x2=\"40\" y2=\"56\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"40\" y1=\"56\" x2=\"68\" y2=\"24\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <text x=\"40\" y=\"18\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">ReLU ramp: proved</text>\n  <path d=\"M14 30 q6 -10 14 -2\" stroke=\"var(--green)\" stroke-dasharray=\"3 2\"/>\n  <text x=\"8\" y=\"14\" font-size=\"6\" fill=\"var(--green)\" stroke=\"none\">ramps detect any signal:</text>\n  <text x=\"8\" y=\"21\" font-size=\"6\" fill=\"var(--green)\" stroke=\"none\">proved s919</text>\n  <text x=\"8\" y=\"72\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">ramp pairs make half-space steps</text></svg>"
+      }
+    },
+    "PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean": {
+      "plain": {
+        "text": "A rational number has both a numerator-and-denominator record and a catalogue\nnumber. The proof supplies an effective lookup between them, checking the actual\ncatalogue order rather than treating the catalogue number as the record itself.\n\nexisting record, with no uniform running-time bound claimed for the search.",
+        "confidence": 90,
+        "breaks": "The catalogue is infinite; termination follows from the input rational's",
+        "svg": null
       }
     },
     "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean": {
@@ -25206,7 +25214,7 @@
   "stats": {
     "files_with_references": 308,
     "files_with_narratives": 396,
-    "files_with_plain": 524,
+    "files_with_plain": 525,
     "total_entries": 1448,
     "by_type": {
       "PAPER": 1228,

@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-18T17:43:48-06:00 -->
+<!-- Last updated: 2026-10-20T08:46:46-06:00 -->
 
 ## Current Project State
 
@@ -28,7 +28,7 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - Open: 8 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 32 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 40 (= open + permanent)
-- Done: 652 — 561 genuine · 70 axiom-discharged · 21 specified (conditional-form)
+- Done: 652 — 565 genuine · 66 axiom-discharged · 21 specified (conditional-form)
 - Done (historical): 823 — 157 excluded as stale: 132 vanished, 23 missing-file, 2 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 8
@@ -50,14 +50,13 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       977 sessions
+       978 sessions
 
 ### Next Priority
-From `JOURNAL/session-977.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-978.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-1. **Charter Layer 6 (`SU2Sphere.lean`):** Prove that every $R \in \operatorname{SO}(3)$ fixes a unit axis $u \in S^2$ (`det(R - I) = 0`) and deduce full surjectivity `Function.Surjective su2ToSO3Hom` and the first-isomorphism equivalence $\operatorname{SU}(2)/\{\pm I\} \simeq^* \operatorname{SO}(3)$.
-2. **Charter Layer 7 (`SU2Irreps.lean`):** Construct the concrete Hilbert space carrier `SpinSpace j := EuclideanSpace ℂ (Fin (spinDim j))` with explicit matrices $J_z, J_+, J_-$ satisfying $[J_+, J_-] = 2 J_z$ and $J^2 = j(j+2)/4 \cdot I$.
+1. **Charter Layer 9 (`ScalarField.lean` / `PauliJordan.lean`):** Prove Lorentz invariance and oddness of the one-particle mass-shell inner product $\operatorname{Im}\langle\tilde{f}, \tilde{g}\rangle$ so that spacelike-separated test functions satisfy $\operatorname{Im}\langle\tilde{f}, \tilde{g}\rangle = 0$, retiring `freeScalarField_locality_axiom` via `freeScalarField_locality_iff_im_massShell_inner_eq_zero`.
 - …(truncated — see the journal)
 
-No open decision is recorded for session 977 in `JOURNAL/continuity/`.
+No open decision is recorded for session 978 in `JOURNAL/continuity/`.
 50 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

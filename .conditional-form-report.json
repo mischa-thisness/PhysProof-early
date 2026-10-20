@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T23:40:16.190844+00:00",
+  "generated": "2026-10-20T14:46:13.564912+00:00",
   "conditional_form": [
     {
       "name": "pvmRepresentsC_not_unique_of_dyadic_twin",
@@ -193,7 +193,7 @@
     {
       "name": "spectral_gap_halting_reduction",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 606,
+      "line": 610,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 3/3 elements from hypotheses: encode, h_comp, h_halting",
       "self_annotated": true,
@@ -219,6 +219,15 @@
     }
   ],
   "tautological": [
+    {
+      "name": "gram_schmidt_seminorm",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 700,
+      "classification": "TAUTOLOGICAL",
+      "reason": "Forwards 4 hypotheses to `gram_schmidt_seminorm_aux` with existential conclusion",
+      "self_annotated": false,
+      "counted_as_done": false
+    },
     {
       "name": "multivariate_continuous_to_shallow_relu_uat_axiom",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
@@ -249,9 +258,9 @@
     }
   ],
   "stats": {
-    "total_theorems": 16004,
+    "total_theorems": 16687,
     "conditional_count": 24,
-    "tautological_count": 3,
+    "tautological_count": 4,
     "done_counted": 21,
     "done_counted_undisclosed": 0,
     "done_counted_allowlisted": 1

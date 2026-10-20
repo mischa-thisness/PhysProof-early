@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T17:39:37.186963",
+  "generated": "2026-10-20T08:45:35.254358",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40207,16 +40207,15 @@
       ]
     },
     {
-      "description": "**What worked (corrected 2026-10-17):** Factoring the general even-torus link-reflection Gram kernel in `WilsonOSTransferKernel.lean` directly through `wilsonAction_link_split_even` and `crossingActionEven_glueEven` from `WilsonEvenTorusLinkReflection.lean` (`wilsonEvenOSKernel_kinetic_psd`).",
+      "description": "**What worked (corrected 2026-10-17):** Factoring the general even-torus link-reflection Gram kernel in `WilsonOSTransferKernel.lean` directly through `wilsonAction_link_split_even` and `crossingActionEven_glue` from `WilsonEvenTorusLinkReflection.lean` (`wilsonEvenOSKernel_kinetic_psd`).",
       "session": 957,
       "heading": "What worked",
       "sorry_refs": [
         "WilsonOSTransferKernel.lean",
         "wilsonAction_link_split_even",
-        "crossingActionEven_glueEven",
+        "crossingActionEven_glue",
         "WilsonEvenTorusLinkReflection.lean",
-        "wilsonEvenOSKernel_kinetic_psd",
-        "wilsonOSKernel_psd_of_factored_couplings"
+        "wilsonEvenOSKernel_kinetic_psd"
       ]
     },
     {
@@ -41131,6 +41130,47 @@
         "coordination.py claim",
         "SU2Irreps.lean",
         "FockSpace.lean"
+      ]
+    },
+    {
+      "description": "Pushing the merged 35-branch `main` (`03fc12f9f`) to `origin/main` before running `python3 scripts/coordination.py integrate` satisfied `coordination.py`'s `git merge-base --is-ancestor <head> refs/re",
+      "session": 978,
+      "heading": "What worked",
+      "sorry_refs": [
+        "main",
+        "03fc12f9f",
+        "origin/main",
+        "python3 scripts/coordination.py integrate",
+        "coordination.py",
+        "git merge-base --is-ancestor <head> refs/remotes/origin/main^{commit}"
+      ]
+    },
+    {
+      "description": "Bridging `SU5` (`Matrix.specialUnitaryGroup (Fin 5) \u2102`) to `SpecialUnitaryGroup 5` via `suNativeMulEquiv` in `GeorgiGlashow.lean` immediately transferred both `instCompactSimpleLieGroupSU 5` and `Spec",
+      "session": 978,
+      "heading": "What worked",
+      "sorry_refs": [
+        "SU5",
+        "Matrix.specialUnitaryGroup (Fin 5) \u2102",
+        "SpecialUnitaryGroup 5",
+        "suNativeMulEquiv",
+        "GeorgiGlashow.lean",
+        "instCompactSimpleLieGroupSU 5",
+        "SpecialUnitaryGroup.simplyConnected 5"
+      ]
+    },
+    {
+      "description": "Calling `coordination.py claim` without `--owner` and `coordination.py release` without `--token` exited with argument errors (`code 2`); supplying explicit `--owner` and `--token` arguments inside ea",
+      "session": 978,
+      "heading": "What worked",
+      "sorry_refs": [
+        "coordination.py claim",
+        "--owner",
+        "coordination.py release",
+        "--token",
+        "code 2",
+        "--owner",
+        "--token"
       ]
     }
   ],
@@ -45517,6 +45557,46 @@
       "type": "discovery",
       "context": "SU2_is_compact_simple",
       "description": "SU2_is_compact_simple carried psu_simple_axiom only via the unreachable 2 < 2 branch of instCompactSimpleLieGroupSU; direct construction from su2_simple makes it pure-kernel and proves psu2_simple"
+    },
+    {
+      "type": "strategy",
+      "context": "session_978",
+      "description": "session 978: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "coordination.py",
+      "description": "Merged all 35 submitted Codex and Claude branches (db4843fe94, 5ba278e6bf, 80a730b6a3, c679e56f48, 2ca8f46228) onto main at 03fc12f9f, pushed to origin/main first so git merge-base --is-ancestor succeeds, and closed all 35 tasks via coordination.py integrate."
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Axioms/MathLibDebt.lean",
+      "description": "Verified that the 34-branch Codex wave retires 7 project axioms with exact original names and types preserved: minlos_extension_axiom, freeScalarField_poincareRep_one_axiom, freeScalarField_momentum_selfAdjoint_axiom, su_n_simply_connected_axiom, psu_simple_axiom, son_simple_axiom, and finite_lattic"
+    },
+    {
+      "type": "strategy",
+      "context": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "description": "Dispatched Worker 1 (s978-scalarfield) in an isolated worktree to connect Session 977's BoseFockSpace.segalField_commutator to ScalarField.segalFieldFn on scalarFPDomain m hm now that axiom-scalarfield-2026-10-18 is integrated."
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "description": "Proved R-linearity of toComplexSchwartz, massShellRestrictionFn, and massShellRestriction, and identified segalFieldFn m hm f with BoseFockSpace.segalField (OneParticleSpace m hm) (massShellRestriction m hm f) across 35 new pure-kernel declarations."
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "description": "Proved 18 new pure-kernel Minlos corollaries in Cylindrical.lean including minlos_extension_ofMeasure, minlos_extension_charFn, and minlos_extension_productExtension, showing that pushing forward any Minlos extension on WeakDual R E along coeFn recovers the unique Kolmogorov productExtension on E ->"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "description": "Constructed the concrete spin-j carrier SpinVec j, descending magnetic weights twiceMagWeight and magWeight, and the Hermitian traceless diagonal Cartan matrix spinJzMatrix j with Tr(J_z) = 0 and Tr(J_z^2) = j(j+1)(j+2)/12 (+50 pure-kernel declarations)."
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "description": "Proved quatMul_pureQuat_quatImVec_self (every quaternion commutes with its own pure imaginary vector) and deduced the Euler rotation axis fixed-vector theorem so3Matrix_mulVec_quatImVec ((so3Matrix q) (quatImVec q.1) = quatImVec q.1) for every unit quaternion q in S^3."
     }
   ],
   "effectiveness": [
@@ -51128,10 +51208,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5587,
+    "journal_insights": 5590,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 40,
+    "activity_events": 48,
     "effectiveness_scored": 365
   },
   "by_module": {

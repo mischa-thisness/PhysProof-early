@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T23:43:38.549631+00:00",
+  "generated": "2026-10-20T14:46:36.325929+00:00",
   "stats": {
     "companions_total": 78,
     "by_classification": {
@@ -9,7 +9,7 @@
       "type-equivalent": 7,
       "no-conditional": 19
     },
-    "orphan_specified_count": 7
+    "orphan_specified_count": 8
   },
   "pairs": [
     {
@@ -1383,8 +1383,7 @@
           "T"
         ],
         "witness_axioms": [
-          "freeScalarField_energyMomentumOp_axiom",
-          "freeScalarField_momentum_selfAdjoint_axiom"
+          "freeScalarField_energyMomentumOp_axiom"
         ],
         "is_specified_conditional": true,
         "classification": "axiom-shim"
@@ -2325,7 +2324,7 @@
       "conditional": {
         "name": "spectral_gap_halting_reduction",
         "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-        "line": 606,
+        "line": 610,
         "kind": "specified",
         "hypotheses": [
           "c",
@@ -2338,7 +2337,7 @@
       "unconditional": {
         "name": "spectral_gap_halting_reduction_unconditional",
         "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-        "line": 968,
+        "line": 972,
         "status": "done",
         "tags": [
           "capstone",
@@ -3447,6 +3446,13 @@
       "line": 1969,
       "classification": "CONDITIONAL-FORM",
       "expected_companion": "OSReconstructionWithMassGapProperty.exists_pos_gap_unconditional"
+    },
+    {
+      "conditional_name": "gram_schmidt_seminorm",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 700,
+      "classification": "TAUTOLOGICAL",
+      "expected_companion": "gram_schmidt_seminorm_unconditional"
     },
     {
       "conditional_name": "multivariate_continuous_to_shallow_relu_uat_axiom",

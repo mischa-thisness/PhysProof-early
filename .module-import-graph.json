@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T23:41:19.654322+00:00",
+  "generated": "2026-10-20T14:46:14.462304+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -8,7 +8,21 @@
     "PhysProof.Algebra.LieGroup.SOConnectivity",
     "PhysProof.Algebra.LieGroup.SU2Irreps",
     "PhysProof.Algebra.LieGroup.SU2Sphere",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalCenter",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalCentralizer",
     "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalStabilizer",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalSubspace",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryDiagonalReduction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlane",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlaneGeneration",
+    "PhysProof.Algebra.LieGroup.UnitarySphereSection",
     "PhysProof.Analysis.ComplexAnalysis.Hadamard.CartanBounds",
     "PhysProof.Analysis.ComplexAnalysis.Hadamard.Counting",
     "PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorBasics",
@@ -41,14 +55,23 @@
     "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure",
     "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
     "PhysProof.Analysis.Hermitian.CauchyInterlacing",
+    "PhysProof.Analysis.Hermitian.ComplexJacobiCount",
     "PhysProof.Analysis.Hermitian.CourantFischerMinMax",
+    "PhysProof.Analysis.Hermitian.FiniteGapMesh",
+    "PhysProof.Analysis.Hermitian.PositiveScaling",
+    "PhysProof.Analysis.Hermitian.TensorDifference",
     "PhysProof.Analysis.HilbertSchmidt",
     "PhysProof.Analysis.Matrix.DeterminantDerivative",
     "PhysProof.Analysis.Matrix.KroneckerMulVec",
     "PhysProof.Analysis.Matrix.UnitaryGroupCompact",
     "PhysProof.Analysis.Measure.Cylindrical",
+    "PhysProof.Analysis.Measure.CylindricalBasic",
     "PhysProof.Analysis.Measure.CylindricalExtension",
     "PhysProof.Analysis.Measure.Kolmogorov",
+    "PhysProof.Analysis.Measure.Minlos",
+    "PhysProof.Analysis.Measure.MinlosConcentration",
+    "PhysProof.Analysis.Measure.MinlosProjection",
+    "PhysProof.Analysis.Measure.MinlosSupport",
     "PhysProof.Analysis.Measure.SignedRiesz",
     "PhysProof.Analysis.ModularTheory.CanonicalCalculus",
     "PhysProof.Analysis.ModularTheory.CanonicalGraph",
@@ -77,6 +100,7 @@
     "PhysProof.Analysis.ModularTheory.TomitaFundamental",
     "PhysProof.Analysis.ModularTheory.TomitaResolvent",
     "PhysProof.Analysis.PerronFrobenius",
+    "PhysProof.Analysis.Polynomial.RationalComplexRootBounds",
     "PhysProof.Analysis.SpectralGap.CorrelationDecay",
     "PhysProof.Analysis.SpectralGap.MeasureLogSobolev",
     "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure",
@@ -257,7 +281,10 @@
     "PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation",
     "PhysProof.Foundations.ComputableAnalysis.ComputableReal",
     "PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1",
+    "PhysProof.Foundations.ComputableAnalysis.EncodedGaussianMatrix",
+    "PhysProof.Foundations.ComputableAnalysis.EncodedIntegerRational",
     "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+    "PhysProof.Foundations.ComputableAnalysis.FiniteMatrixGap",
     "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
     "PhysProof.Foundations.ComputableAnalysis.NeuralGapAxiomAudit",
     "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection",
@@ -691,6 +718,7 @@
     "PhysProof.Targets.YangMillsMassGap",
     "PhysProof.Topology.PresentationVanKampen",
     "PhysProof.Topology.SphereCover",
+    "PhysProof.Topology.TwoChartSimplyConnected",
     "PhysProof.Util.AssertNotAxiom",
     "PhysProof.Util.AssertNotVacuous",
     "PhysProof.Util.AssertPureKernel",
@@ -873,6 +901,10 @@
       "to": "PhysProof.Util.AssertNotAxiom"
     },
     {
+      "from": "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+      "to": "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected"
+    },
+    {
       "from": "PhysProof.Algebra.LieGroup.Representations",
       "to": "PhysProof.Algebra.LieGroup.MatrixLieGroup"
     },
@@ -895,6 +927,18 @@
     {
       "from": "PhysProof.Algebra.LieGroup.SOConnectivity",
       "to": "PhysProof.Algebra.LieGroup.CompactSimple"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SOConnectivity",
+      "to": "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SOConnectivity",
+      "to": "PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SOConnectivity",
+      "to": "PhysProof.Algebra.LieGroup.SU2Sphere"
     },
     {
       "from": "PhysProof.Algebra.LieGroup.SU2Irreps",
@@ -921,8 +965,148 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalCenter",
+      "to": "PhysProof.Algebra.LieGroup.SpecialOrthogonalCentralizer"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalCenter",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalCentralizer",
+      "to": "PhysProof.Algebra.LieGroup.CompactSimple"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalCentralizer",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
       "to": "PhysProof.Algebra.LieGroup.MatrixLieGroup"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal",
+      "to": "PhysProof.Algebra.LieGroup.SpecialOrthogonalSubspace"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal",
+      "to": "PhysProof.Algebra.LieGroup.SpecialOrthogonalStabilizer"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+      "to": "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalStabilizer",
+      "to": "PhysProof.Algebra.LieGroup.SpecialOrthogonalCentralizer"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalStabilizer",
+      "to": "PhysProof.Algebra.LieGroup.SpecialOrthogonalCenter"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalStabilizer",
+      "to": "PhysProof.Algebra.LieGroup.SpecialOrthogonalSubspace"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalStabilizer",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalSubspace",
+      "to": "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalSubspace",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryDiagonalReduction",
+      "to": "PhysProof.Algebra.LieGroup.MatrixLieGroup"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryDiagonalReduction",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
+      "to": "PhysProof.Algebra.LieGroup.MatrixLieGroup"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
+      "to": "PhysProof.Algebra.LieGroup.SpecialUnitaryDiagonalReduction"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
+      "to": "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlane"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
+      "to": "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlaneGeneration"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+      "to": "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+      "to": "PhysProof.Topology.TwoChartSimplyConnected"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+      "to": "PhysProof.Topology.SphereCover"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+      "to": "PhysProof.Algebra.LieGroup.UnitarySphereSection"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+      "to": "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlane",
+      "to": "PhysProof.Algebra.LieGroup.MatrixLieGroup"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlane",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlaneGeneration",
+      "to": "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlane"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlaneGeneration",
+      "to": "PhysProof.Algebra.LieGroup.SpecialUnitaryDiagonalReduction"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlaneGeneration",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Analysis.ComplexAnalysis.Hadamard.CartanBounds",
@@ -1089,6 +1273,38 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Analysis.Hermitian.ComplexJacobiCount",
+      "to": "PhysProof.Analysis.Hermitian.CauchyInterlacing"
+    },
+    {
+      "from": "PhysProof.Analysis.Hermitian.ComplexJacobiCount",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Analysis.Hermitian.FiniteGapMesh",
+      "to": "PhysProof.Analysis.Hermitian.ComplexJacobiCount"
+    },
+    {
+      "from": "PhysProof.Analysis.Hermitian.FiniteGapMesh",
+      "to": "PhysProof.Analysis.Hermitian.TensorDifference"
+    },
+    {
+      "from": "PhysProof.Analysis.Hermitian.PositiveScaling",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Analysis.Hermitian.TensorDifference",
+      "to": "PhysProof.Analysis.Matrix.KroneckerMulVec"
+    },
+    {
+      "from": "PhysProof.Analysis.Hermitian.TensorDifference",
+      "to": "PhysProof.Analysis.Polynomial.RationalComplexRootBounds"
+    },
+    {
+      "from": "PhysProof.Analysis.Hermitian.TensorDifference",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Analysis.Matrix.DeterminantDerivative",
       "to": "PhysProof.Util.AssertPureKernel"
     },
@@ -1098,15 +1314,19 @@
     },
     {
       "from": "PhysProof.Analysis.Measure.Cylindrical",
+      "to": "PhysProof.Analysis.Measure.Minlos"
+    },
+    {
+      "from": "PhysProof.Analysis.Measure.CylindricalBasic",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
-      "from": "PhysProof.Analysis.Measure.Cylindrical",
+      "from": "PhysProof.Analysis.Measure.CylindricalBasic",
       "to": "PhysProof.Linter"
     },
     {
       "from": "PhysProof.Analysis.Measure.CylindricalExtension",
-      "to": "PhysProof.Analysis.Measure.Cylindrical"
+      "to": "PhysProof.Analysis.Measure.CylindricalBasic"
     },
     {
       "from": "PhysProof.Analysis.Measure.CylindricalExtension",
@@ -1122,6 +1342,34 @@
     },
     {
       "from": "PhysProof.Analysis.Measure.Kolmogorov",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Analysis.Measure.Minlos",
+      "to": "PhysProof.Analysis.Measure.CylindricalExtension"
+    },
+    {
+      "from": "PhysProof.Analysis.Measure.Minlos",
+      "to": "PhysProof.Analysis.Measure.MinlosProjection"
+    },
+    {
+      "from": "PhysProof.Analysis.Measure.MinlosConcentration",
+      "to": "PhysProof.Analysis.Measure.MinlosSupport"
+    },
+    {
+      "from": "PhysProof.Analysis.Measure.MinlosConcentration",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Analysis.Measure.MinlosProjection",
+      "to": "PhysProof.Analysis.Measure.MinlosConcentration"
+    },
+    {
+      "from": "PhysProof.Analysis.Measure.MinlosSupport",
+      "to": "PhysProof.Analysis.Measure.CylindricalBasic"
+    },
+    {
+      "from": "PhysProof.Analysis.Measure.MinlosSupport",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -1235,6 +1483,10 @@
     {
       "from": "PhysProof.Analysis.PerronFrobenius",
       "to": "PhysProof.Analysis.HilbertSchmidt"
+    },
+    {
+      "from": "PhysProof.Analysis.Polynomial.RationalComplexRootBounds",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Analysis.SpectralGap.CorrelationDecay",
@@ -2593,6 +2845,14 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Foundations.ComputableAnalysis.EncodedGaussianMatrix",
+      "to": "PhysProof.Foundations.ComputableAnalysis.EncodedIntegerRational"
+    },
+    {
+      "from": "PhysProof.Foundations.ComputableAnalysis.EncodedIntegerRational",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
       "to": "PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation"
     },
@@ -2611,6 +2871,14 @@
     {
       "from": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.ComputableAnalysis.FiniteMatrixGap",
+      "to": "PhysProof.Foundations.ComputableAnalysis.EncodedGaussianMatrix"
+    },
+    {
+      "from": "PhysProof.Foundations.ComputableAnalysis.FiniteMatrixGap",
+      "to": "PhysProof.Analysis.Hermitian.FiniteGapMesh"
     },
     {
       "from": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
@@ -5442,6 +5710,10 @@
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "to": "PhysProof.Util.AssertNotAxiom"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
       "to": "PhysProof.Linter"
     },
     {
@@ -6373,6 +6645,14 @@
       "to": "PhysProof.Foundations.ItFromBit.ItFromBit"
     },
     {
+      "from": "PhysProof.Targets.SpectralGapUndecidability",
+      "to": "PhysProof.Foundations.ComputableAnalysis.FiniteMatrixGap"
+    },
+    {
+      "from": "PhysProof.Targets.SpectralGapUndecidability",
+      "to": "PhysProof.Analysis.Hermitian.PositiveScaling"
+    },
+    {
       "from": "PhysProof.Targets.YangMillsMassGap",
       "to": "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
     },
@@ -6410,6 +6690,18 @@
     },
     {
       "from": "PhysProof.Topology.SphereCover",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Topology.TwoChartSimplyConnected",
+      "to": "PhysProof.Topology.PresentationVanKampen"
+    },
+    {
+      "from": "PhysProof.Topology.TwoChartSimplyConnected",
+      "to": "PhysProof.Topology.SphereCover"
+    },
+    {
+      "from": "PhysProof.Topology.TwoChartSimplyConnected",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -8274,31 +8566,31 @@
     }
   ],
   "stats": {
-    "node_count": 844,
-    "edge_count": 1856,
-    "external_count": 455,
-    "total_bytes": 24141851,
-    "avg_bytes_per_module": 28604.1,
-    "root_count": 153,
-    "leaf_count": 59,
-    "max_fan_in": 282,
+    "node_count": 872,
+    "edge_count": 1922,
+    "external_count": 484,
+    "total_bytes": 24765211,
+    "avg_bytes_per_module": 28400.5,
+    "root_count": 151,
+    "leaf_count": 58,
+    "max_fan_in": 303,
     "max_fan_out": 88,
     "subareas": {
-      "Algebra": 7,
-      "Analysis": 127,
+      "Algebra": 21,
+      "Analysis": 137,
       "Axioms": 2,
       "Bridge": 1,
       "CategoryTheory": 1,
       "Combinatorics": 10,
       "Computable": 2,
-      "Foundations": 224,
+      "Foundations": 227,
       "Geometry": 55,
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
       "Physics": 229,
       "Targets": 19,
-      "Topology": 2,
+      "Topology": 3,
       "Util": 5,
       "Validation": 142,
       "Wheeler": 8
@@ -8310,7 +8602,7 @@
       ],
       [
         "Mathlib.Tactic",
-        63
+        70
       ],
       [
         "Mathlib",
@@ -8329,6 +8621,10 @@
         21
       ],
       [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        15
+      ],
+      [
         "Mathlib.Data.Real.StarOrdered",
         15
       ],
@@ -8341,12 +8637,12 @@
         15
       ],
       [
-        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.InnerProductSpace.StarOrder",
         12
       ],
       [
-        "Mathlib.Analysis.InnerProductSpace.StarOrder",
-        12
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        11
       ],
       [
         "Mathlib.MeasureTheory.Integral.Bochner.Basic",
@@ -8369,15 +8665,15 @@
         10
       ],
       [
-        "Mathlib.Analysis.InnerProductSpace.Adjoint",
-        10
-      ],
-      [
         "Mathlib.Analysis.Convolution",
         9
       ],
       [
         "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        9
+      ],
+      [
+        "Mathlib.Tactic.Linarith",
         9
       ],
       [
@@ -8405,11 +8701,11 @@
         8
       ],
       [
-        "Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap",
+        "Mathlib.Analysis.Matrix.Spectrum",
         8
       ],
       [
-        "Mathlib.Tactic.Linarith",
+        "Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap",
         8
       ],
       [
@@ -8421,15 +8717,19 @@
         7
       ],
       [
+        "Mathlib.LinearAlgebra.Matrix.Hermitian",
+        7
+      ],
+      [
+        "Mathlib.LinearAlgebra.UnitaryGroup",
+        6
+      ],
+      [
         "Mathlib.Analysis.SpecialFunctions.Pow.Real",
         6
       ],
       [
         "Mathlib.Analysis.Calculus.LineDeriv.Basic",
-        6
-      ],
-      [
-        "Mathlib.Analysis.Matrix.Spectrum",
         6
       ],
       [
@@ -8445,30 +8745,22 @@
         6
       ],
       [
+        "Mathlib.Computability.Halting",
+        6
+      ],
+      [
         "Mathlib.Logic.Function.Basic",
         6
       ],
       [
-        "Mathlib.LinearAlgebra.Matrix.Hermitian",
-        6
-      ],
-      [
         "Lean.Elab.Command",
-        6
-      ],
-      [
-        "Mathlib.Analysis.Calculus.MeanValue",
-        6
-      ],
-      [
-        "Mathlib.LinearAlgebra.Matrix.Notation",
         6
       ]
     ],
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        282
+        303
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -8495,12 +8787,12 @@
         13
       ],
       [
-        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+        "PhysProof.Util.AssertNotAxiom",
         11
       ],
       [
-        "PhysProof.Util.AssertNotAxiom",
-        10
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+        11
       ],
       [
         "PhysProof.Foundations.Awareness.PhysProof",
@@ -8511,6 +8803,10 @@
         10
       ],
       [
+        "PhysProof.Algebra.LieGroup.CompactSimple",
+        9
+      ],
+      [
         "PhysProof.Analysis.UnboundedOperator.Spectrum",
         9
       ],
@@ -8519,11 +8815,11 @@
         9
       ],
       [
-        "PhysProof.Geometry.FiberBundle.Connection",
+        "PhysProof.Algebra.LieGroup.MatrixLieGroup",
         8
       ],
       [
-        "PhysProof.Algebra.LieGroup.CompactSimple",
+        "PhysProof.Geometry.FiberBundle.Connection",
         8
       ],
       [
@@ -8540,10 +8836,6 @@
       ],
       [
         "PhysProof.Validation.FundamentalConstantsTest",
-        8
-      ],
-      [
-        "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
         8
       ]
     ],
@@ -8597,6 +8889,10 @@
         8
       ],
       [
+        "PhysProof.Physics.QFT.FreeField.ScalarField",
+        8
+      ],
+      [
         "PhysProof.Targets.DigitalPhysicsBootstrap",
         8
       ],
@@ -8623,19 +8919,13 @@
       [
         "PhysProof.Foundations.Metatheory.CommonModelCompiled",
         7
-      ],
-      [
-        "PhysProof.Foundations.Metatheory.CompressionIntelligence",
-        7
       ]
     ]
   },
   "roots": [
-    "PhysProof.Algebra.LieGroup.SU2Sphere",
     "PhysProof.Analysis.ComplexAnalysis.PortChecks",
     "PhysProof.Analysis.Distribution.OVDAdjointCounterexample",
-    "PhysProof.Analysis.Matrix.KroneckerMulVec",
-    "PhysProof.Analysis.Measure.CylindricalExtension",
+    "PhysProof.Analysis.Measure.Cylindrical",
     "PhysProof.Analysis.Measure.SignedRiesz",
     "PhysProof.Analysis.ModularTheory.StoneBridge",
     "PhysProof.Analysis.PerronFrobenius",
@@ -8786,7 +9076,6 @@
     "PhysProof.Wheeler.Catalogue"
   ],
   "leaves": [
-    "PhysProof.Algebra.LieGroup.MatrixLieGroup",
     "PhysProof.Analysis.ComplexAnalysis.Hadamard.Counting",
     "PhysProof.Analysis.ComplexAnalysis.Hadamard.Products",
     "PhysProof.Analysis.ComplexAnalysis.Residues.Rectangle",

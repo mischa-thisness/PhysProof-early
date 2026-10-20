@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <linearGradient id="bg978" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1021"/>
+      <stop offset="50%" stop-color="#111a33"/>
+      <stop offset="100%" stop-color="#0d1326"/>
+    </linearGradient>
+    <linearGradient id="cardTL978" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#172442"/>
+      <stop offset="100%" stop-color="#101930"/>
+    </linearGradient>
+    <linearGradient id="cardTR978" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d2247"/>
+      <stop offset="100%" stop-color="#131735"/>
+    </linearGradient>
+    <linearGradient id="cardBL978" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14293a"/>
+      <stop offset="100%" stop-color="#0d1c29"/>
+    </linearGradient>
+    <linearGradient id="cardBR978" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#231d3f"/>
+      <stop offset="100%" stop-color="#151129"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#bg978)"/>
+
+  <!-- Header -->
+  <rect x="36" y="20" width="1128" height="82" rx="14" fill="#151f38" stroke="#2d3f6b" stroke-width="1.5"/>
+  <text x="58" y="54" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="20.5" font-weight="700">
+    SESSION 978 — 7 AXIOMS RETIRED (131 → 124) &amp; 4-AGENT PURE-KERNEL WAVE (+141 DECLS)
+  </text>
+  <text x="58" y="83" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="14">
+    35 Tasks Integrated • Minlos, SU(n)/PSU(n)/SO(n), ScalarField, LatticeGap Retired • +141 Decls in ScalarField, Cylindrical, SU5, SU2Irreps, SU2Sphere
+  </text>
+
+  <!-- Quadrant 1: 7 Retired Project Axioms -->
+  <rect x="36" y="118" width="548" height="232" rx="14" fill="url(#cardTL978)" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="58" y="150" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="700">
+    1. Seven Project Axioms Retired (131 → 124 Ledger)
+  </text>
+  <text x="58" y="172" fill="#94a3b8" font-family="monospace" font-size="12.5">
+    35 Submitted Branches Integrated (03fc12f9f, 9190-Job Build)
+  </text>
+  <rect x="58" y="184" width="504" height="72" rx="8" fill="#0b1325" stroke="#1e3a5f" stroke-width="1"/>
+  <text x="72" y="206" fill="#a7f3d0" font-family="monospace" font-size="12">
+    • minlos_extension_axiom  • finite_lattice_gap_decidable_axiom
+  </text>
+  <text x="72" y="226" fill="#a7f3d0" font-family="monospace" font-size="12">
+    • su_n_simply_connected_axiom  • psu_simple_axiom  • son_simple_axiom
+  </text>
+  <text x="72" y="246" fill="#7dd3fc" font-family="monospace" font-size="12">
+    • freeScalarField_poincareRep_one_axiom &amp; momentum_selfAdjoint_axiom
+  </text>
+  <text x="58" y="278" fill="#e2e8f0" font-family="monospace" font-size="12.5">
+    • SU(n) simply connected &amp; compact simple for all n ≥ 2 (pure kernel)
+  </text>
+  <text x="58" y="300" fill="#cbd5e1" font-family="monospace" font-size="12.5">
+    • SO(n) compact simple for all n ≥ 3, n ≠ 4 (pure kernel)
+  </text>
+  <text x="58" y="322" fill="#fde68a" font-family="monospace" font-size="12.5">
+    • Active non-standard Lean axioms in source: 48 → 41
+  </text>
+
+  <!-- Quadrant 2: ScalarField CCR & Locality Bridge (+35) -->
+  <rect x="616" y="118" width="548" height="232" rx="14" fill="url(#cardTR978)" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="638" y="150" fill="#fbbf24" font-family="system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="700">
+    2. Layer 9 — Free Scalar CCR &amp; Locality Bridge (+35)
+  </text>
+  <text x="638" y="172" fill="#94a3b8" font-family="monospace" font-size="12.5">
+    PhysProof/Physics/QFT/FreeField/ScalarField.lean (+509 lines)
+  </text>
+  <rect x="638" y="184" width="504" height="68" rx="8" fill="#0b1325" stroke="#3b2f63" stroke-width="1"/>
+  <text x="652" y="208" fill="#fde68a" font-family="monospace" font-size="12">
+    segalFieldFn_commutator_eq_two_I_im_smul :
+  </text>
+  <text x="652" y="228" fill="#a7f3d0" font-family="monospace" font-size="12">
+    [φ(f), φ(g)] Ψ = (2i · Im ⟪f̃, g̃⟫) • Ψ   (∀ Ψ ∈ scalarFPDomain)
+  </text>
+  <text x="652" y="246" fill="#7dd3fc" font-family="monospace" font-size="12">
+    freeScalarField_locality_iff_im_massShell_inner_eq_zero
+  </text>
+  <text x="638" y="276" fill="#e2e8f0" font-family="monospace" font-size="12.5">
+    • segalFieldFn_eq_segalField : φ(f) = BoseFockSpace.segalField f̃
+  </text>
+  <text x="638" y="298" fill="#cbd5e1" font-family="monospace" font-size="12.5">
+    • 1-pt &amp; 2-pt Wightman VEVs: ⟪Ω, φ(f)Ω⟫ = 0, ⟪φ(f)Ω, φ(g)Ω⟫ = ⟪f̃, g̃⟫
+  </text>
+  <text x="638" y="320" fill="#fca5a5" font-family="monospace" font-size="12.5">
+    • Commutation iff: (∀ Ψ ∈ FP, [φ(f), φ(g)]Ψ = 0) ↔ Im ⟪f̃, g̃⟫ = 0
+  </text>
+
+  <!-- Quadrant 3: Minlos Corollaries & SU(5) Liberation (+31) -->
+  <rect x="36" y="366" width="548" height="232" rx="14" fill="url(#cardBL978)" stroke="#10b981" stroke-width="1.5"/>
+  <text x="58" y="398" fill="#34d399" font-family="system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="700">
+    3. Layer 3 &amp; 6 — Minlos Corollaries &amp; SU(5) GUT (+31)
+  </text>
+  <text x="58" y="420" fill="#94a3b8" font-family="monospace" font-size="12.5">
+    Cylindrical.lean (+18) &amp; GeorgiGlashow.lean (+13) (+520 lines)
+  </text>
+  <rect x="58" y="432" width="504" height="68" rx="8" fill="#0b1325" stroke="#14532d" stroke-width="1"/>
+  <text x="72" y="456" fill="#6ee7b7" font-family="monospace" font-size="12">
+    minlos_extension_productExtension : ν.map coeFn = μ.productExtension
+  </text>
+  <text x="72" y="476" fill="#7dd3fc" font-family="monospace" font-size="12">
+    assert_pure_kernel SU5_is_compact_simple &amp; SU5_simplyConnected
+  </text>
+  <text x="72" y="494" fill="#fde68a" font-family="monospace" font-size="12">
+    minlos_extension_ofMeasure : ∃ ν, IsProbabilityMeasure ν ∧ ofMeasure ν = μ
+  </text>
+  <text x="58" y="524" fill="#e2e8f0" font-family="monospace" font-size="12.5">
+    • charFn_eq_of_extends : μ.charFn f = ∫ exp(i ω(f)) dν(ω)
+  </text>
+  <text x="58" y="546" fill="#cbd5e1" font-family="monospace" font-size="12.5">
+    • SU5_simple, SU5_noSmallSubgroups, SU5_center_finite (pure kernel)
+  </text>
+  <text x="58" y="568" fill="#fca5a5" font-family="monospace" font-size="12.5">
+    • Concrete 1D Dirac &amp; Gaussian Minlos extensions on WeakDual ℝ ℝ
+  </text>
+
+  <!-- Quadrant 4: SU2Irreps SpinVec & SU2Sphere Euler Axis (+75) -->
+  <rect x="616" y="366" width="548" height="232" rx="14" fill="url(#cardBR978)" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="638" y="398" fill="#c084fc" font-family="system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="700">
+    4. Layer 6/7 — SpinVec J_z &amp; Euler Axis Trace (+75)
+  </text>
+  <text x="638" y="420" fill="#94a3b8" font-family="monospace" font-size="12.5">
+    SU2Irreps.lean (+50, +564L) &amp; SU2Sphere.lean (+25, +336L)
+  </text>
+  <rect x="638" y="432" width="504" height="68" rx="8" fill="#0b1325" stroke="#4c1d95" stroke-width="1"/>
+  <text x="652" y="456" fill="#e9d5ff" font-family="monospace" font-size="12">
+    clebschGordanVecLinearEquiv : (Idx j₁ × Idx j₂ → ℂ) ≃ₗ[ℂ] (Σ k, Idx k → ℂ)
+  </text>
+  <text x="652" y="476" fill="#a7f3d0" font-family="monospace" font-size="12">
+    so3Matrix_mulVec_quatImVec : (so3Matrix q) (Im q) = Im q
+  </text>
+  <text x="652" y="494" fill="#7dd3fc" font-family="monospace" font-size="12">
+    trace_so3Matrix : tr(so3Matrix q) = 4 q₀² - 1 ∈ [-1, 3]
+  </text>
+  <text x="638" y="524" fill="#e2e8f0" font-family="monospace" font-size="12.5">
+    • spinJzMatrix j : Hermitian, tr(J_z) = 0, tr(J_z²) = j(j+1)(j+2)/12
+  </text>
+  <text x="638" y="546" fill="#cbd5e1" font-family="monospace" font-size="12.5">
+    • clebschGordanChannelParseval : uncoupled norm² = ∑_k coupled norm²
+  </text>
+  <text x="638" y="568" fill="#fca5a5" font-family="monospace" font-size="12.5">
+    • Equatorial π-rotations: tr(so3Matrix q) = -1 ↔ q₀ = 0 &amp; R² = I
+  </text>
+
+  <!-- Footer Banner -->
+  <rect x="36" y="612" width="1128" height="48" rx="10" fill="#111c35" stroke="#2d3f6b" stroke-width="1.2"/>
+  <text x="600" y="642" text-anchor="middle" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">
+    Kernel Verification: [propext, Classical.choice, Quot.sound] • 7 Axioms Retired (131 → 124) • +141 Pure-Kernel Decls • 9,190 Jobs Clean
+  </text>
+</svg>
