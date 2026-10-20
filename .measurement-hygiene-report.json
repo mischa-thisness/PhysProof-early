@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T19:21:31.800610+00:00",
+  "generated": "2026-10-20T20:41:53.764206+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -219,7 +219,7 @@
     {
       "decl": "aluminum_coherence_length",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 406,
+      "line": 407,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -806,7 +806,7 @@
     {
       "decl": "pion_mass_pdg",
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 295,
+      "line": 296,
       "check": "stale-pdg-edition",
       "severity": "informational",
       "detail": "cites PDG 2022; the Review of Particle Physics is updated annually (current 2026).",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T19:21:38.506891+00:00",
+  "generated": "2026-10-20T20:42:00.315132+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -39,7 +39,7 @@
     {
       "decl": "von_klitzing_1980_original",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 343,
+      "line": 344,
       "check": "mistagged-dimensionless",
       "severity": "high",
       "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean; an energy \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
@@ -380,7 +380,7 @@
     {
       "decl": "base_qm_ratio_deviation_2022",
       "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
-      "line": 157,
+      "line": 158,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (a ratio of like quantities) \u2014 the tag may be right, but nothing in-source says which",
@@ -660,6 +660,19 @@
         "frequency"
       ],
       "statement_preview": "|rydbergFrequency.value - rydberg_constant.value * 299792458| < rydbergFrequency.uncertainty"
+    },
+    {
+      "decl": "liv_grb221009a_time_delay_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 581,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: eqg_lower_bound_linear [energy], grb221009a_photon_energy [energy], grb221009a_time_lag_bound [time_]",
+      "tags": [
+        "energy",
+        "time_"
+      ],
+      "statement_preview": "(\u2200 E_TeV E_QG_18 L_over_c : \u211d, E_TeV \u2208 grb221009a_photon_energy.interval \u2192 (eqg_lower_bound_linear.value : \u211d) \u2264 E_QG_18 \u2192 L_over_c \u2208 Set.Icc (0 : \u211d) (8 * 10 ^ 14) \u2192 livTimeDelay (E_TeV * 10 ^ 3) (E_QG"
     }
   ],
   "bound_findings": [
@@ -676,7 +689,7 @@
     {
       "decl": "helium4_lambda_temperature",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 494,
+      "line": 495,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -686,7 +699,7 @@
     {
       "decl": "helium4_lambda_temperature",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 499,
+      "line": 500,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -696,7 +709,7 @@
     {
       "decl": "debye_temperature_copper",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 509,
+      "line": 510,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -706,7 +719,7 @@
     {
       "decl": "bkt_universal_jump_temperature",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 514,
+      "line": 515,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -876,7 +889,7 @@
     {
       "decl": "alpha_antihydrogen_1s2s_2018",
       "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
-      "line": 212,
+      "line": 213,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -916,7 +929,7 @@
     {
       "decl": "glueball_0pp",
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 388,
+      "line": 389,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -926,7 +939,7 @@
     {
       "decl": "pion_mass_pdg",
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 405,
+      "line": 406,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -936,7 +949,7 @@
     {
       "decl": "string_tension",
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 426,
+      "line": 427,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1036,7 +1049,7 @@
     {
       "decl": "lamb_shift_2s_2p",
       "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
-      "line": 289,
+      "line": 290,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1046,7 +1059,7 @@
     {
       "decl": "lamb_shift_qed_prediction",
       "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
-      "line": 313,
+      "line": 314,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1443,15 +1456,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 18388,
+    "statements_scanned": 18461,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 133,
+    "findings_total": 134,
     "by_severity": {
       "medium": 41,
-      "high": 17,
+      "high": 18,
       "informational": 75
     },
-    "gating_findings": 17
+    "gating_findings": 18
   }
 }

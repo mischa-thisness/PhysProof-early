@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T14:36:31.665479",
+  "generated": "2026-10-20T15:55:36.855542",
   "stats": {
     "total": 9,
     "open": 8,
@@ -26251,9 +26251,9 @@
         "jacobson_derivation",
         "pregeometry_target"
       ],
-      "attempts": 36,
-      "last_attempt": "2026-10-17T01:27:28.224875",
-      "last_attempt_notes": "[partial] verification:rederivation: s961 R4 re-derivation (unit 3/3): inspected LCQFT.lean:587 and CausalMixin.lean. Confirmed the Nonempty-Sigma conclusion remains degenerately inhabitable by PEmpty (refused escape) while haagKastler_is_lcqft_on_minkowski_causal proves isotony, separation-grade locality, and causal covariance; remaining blocker is the multiplicative algebra layer on LocCovQFT.algebra (s920-haag-kastler-restatement).",
+      "attempts": 37,
+      "last_attempt": "2026-10-20T15:21:29.248637",
+      "last_attempt_notes": "[partial] verification:rederivation: s981 R4 re-derivation (unit 1/3): inspected LCQFT.lean:540-625. Confirmed the Nonempty-Sigma conclusion at line 587 remains degenerately inhabitable by subalg := fun _ => PEmpty (refused escape), while the causal companion haagKastler_is_lcqft_on_minkowski_causal proves isotony, separation-grade locality, and causal covariance over minkowskiGlobHyp; sole remaining statement-blocker is the multiplicative algebra layer on LocCovQFTTheory.algebra so commuting subalgebras can be typed.",
       "tags": [
         "likely-bug"
       ],
@@ -26518,6 +26518,13 @@
           "result": "partial",
           "reason": "s961 R4 re-derivation (unit 3/3): inspected LCQFT.lean:587 and CausalMixin.lean. Confirmed the Nonempty-Sigma conclusion remains degenerately inhabitable by PEmpty (refused escape) while haagKastler_is_lcqft_on_minkowski_causal proves isotony, separation-grade locality, and causal covariance; remaining blocker is the multiplicative algebra layer on LocCovQFT.algebra (s920-haag-kastler-restatement).",
           "timestamp": "2026-10-17T01:27:28.224875"
+        },
+        {
+          "session": 981,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "s981 R4 re-derivation (unit 1/3): inspected LCQFT.lean:540-625. Confirmed the Nonempty-Sigma conclusion at line 587 remains degenerately inhabitable by subalg := fun _ => PEmpty (refused escape), while the causal companion haagKastler_is_lcqft_on_minkowski_causal proves isotony, separation-grade locality, and causal covariance over minkowskiGlobHyp; sole remaining statement-blocker is the multiplicative algebra layer on LocCovQFTTheory.algebra so commuting subalgebras can be typed.",
+          "timestamp": "2026-10-20T15:21:29.248637"
         }
       ],
       "proof_kind": "open"

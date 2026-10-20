@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T19:21:35.387378+00:00",
+  "generated": "2026-10-20T20:41:56.846417+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -12216,6 +12216,38 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "lamb_shift_one_loop_window_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+      "line": 501,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        "lambShift2P12_MHz",
+        "lambShiftOneLoop2S2P_MHz",
+        null,
+        null
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "lambShift2P12_MHz \u2208 Set.Icc (-13 : \u211d) (-12)",
+          "text_j": "lambShiftOneLoop2S2P_MHz \u2208 TestablePrediction.theoreticalBound (alpha := LambShiftTest)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lambShiftOneLoop2S2P_MHz` (conjunct 2) is defined in this file and its body mentions `lambShift2P12_MHz` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "hom_bosonic_ideal_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
       "line": 547,
@@ -13515,15 +13547,15 @@
   ],
   "stats": {
     "files_scanned": 872,
-    "declarations_scanned": 23199,
+    "declarations_scanned": 23282,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 602,
-    "theorem_conjunctions_flagged": 38,
+    "theorem_conjunctions_seen": 651,
+    "theorem_conjunctions_flagged": 39,
     "instance_duplicate_components": 57,
-    "total_findings": 106
+    "total_findings": 107
   }
 }

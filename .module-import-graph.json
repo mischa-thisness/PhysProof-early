@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T20:38:12.105394+00:00",
+  "generated": "2026-10-20T21:57:18.562192+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -6749,6 +6749,10 @@
       "to": "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast"
     },
     {
+      "from": "PhysProof.Validation.CollectiveComputationTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.CondensedMatter.CasimirCalibrationBridge",
       "to": "PhysProof.Physics.CondensedMatter.TorsionalCalibration"
     },
@@ -7917,6 +7921,10 @@
       "to": "PhysProof.Validation.ParticlePhysics.HiggsTest"
     },
     {
+      "from": "PhysProof.Validation.ParticleZooTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.ProofEconomyTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -8365,6 +8373,10 @@
       "to": "PhysProof.Util.AssertNotAxiom"
     },
     {
+      "from": "PhysProof.Validation.QuantumSpeedLimitDatumTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.QuantumSpeedLimitTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -8631,13 +8643,13 @@
   ],
   "stats": {
     "node_count": 872,
-    "edge_count": 1938,
+    "edge_count": 1941,
     "external_count": 484,
-    "total_bytes": 24895491,
-    "avg_bytes_per_module": 28549.9,
+    "total_bytes": 24978509,
+    "avg_bytes_per_module": 28645.1,
     "root_count": 151,
     "leaf_count": 58,
-    "max_fan_in": 319,
+    "max_fan_in": 322,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 21,
@@ -8824,7 +8836,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        319
+        322
       ],
       [
         "PhysProof.Validation.TestablePrediction",

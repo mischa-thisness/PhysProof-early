@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T14:36:33.967141",
+  "generated": "2026-10-20T15:55:39.049527",
   "total_scored": 8,
   "frontier_count": 0,
   "targets": [
@@ -64,26 +64,6 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 587,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 50,
-      "components": {
-        "base": 60,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
       "name": "latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
       "line": 198,
@@ -124,14 +104,34 @@
       "triage_verdict": "FATIGUED"
     },
     {
+      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 587,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 14,
+      "components": {
+        "base": 24,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
       "name": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
       "line": 574,
       "kind": "theorem",
       "difficulty": "very-hard",
-      "score": 8,
+      "score": 11,
       "components": {
-        "base": 18,
+        "base": 21,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -149,9 +149,9 @@
       "line": 403,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 7,
+      "score": 10,
       "components": {
-        "base": 17,
+        "base": 20,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
