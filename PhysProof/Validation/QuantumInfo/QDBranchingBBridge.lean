@@ -288,10 +288,38 @@ theorem targetB_not_cut_product :
   rw [← heq, ideal_target_above_cut_ceiling.1] at hb
   exact (not_le_of_gt ideal_target_above_cut_ceiling.2) hb
 
+/-- The explicit photon-5 cut product mixture reproduces the central setting-B fidelity
+`qdPhotonicBranchingFidelityB.value`, which lies inside the `[1/2, 1]` prediction window
+and strictly below the derived cut ceiling `(5 + √5) / 8`. -/
+theorem qd_branching_b_center_fidelity_matches_derived :
+    GHZFidelityWitness.ensembleFidelity targetB
+      (mixtureWeight (qdPhotonicBranchingFidelityB.value : ℝ)) productState =
+        (qdPhotonicBranchingFidelityB.value : ℝ) ∧
+    (qdPhotonicBranchingFidelityB.value : ℝ) ∈
+      TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB ∧
+    (qdPhotonicBranchingFidelityB.value : ℝ) < cutCeiling := by
+  have hmem : (qdPhotonicBranchingFidelityB.value : ℝ) ∈ qdPhotonicBranchingFidelityB.interval := by
+    norm_num [Measurement.interval, qdPhotonicBranchingFidelityB]
+  refine ⟨recorded_center_reproduced, ?_, recorded_interval_below_product _ hmem⟩
+  exact qdPhotonicObjectivityTestB_consistent hmem
+
+/-- The two orthogonal Schmidt product states across the photon-5 cut attain the extremal
+fidelities `cutCeiling` and `0`, matching the derived half-angle overlap `(1 + cos(π/5)) / 2`. -/
+theorem qd_photon5_cut_extremal_span_matches_derived :
+    GHZFidelityWitness.pureFidelity targetB (productState 0) = (1 + Real.cos angle5) / 2 ∧
+    GHZFidelityWitness.pureFidelity targetB (productState 1) = 0 ∧
+    cutCeiling < GHZFidelityWitness.pureFidelity targetB targetB := by
+  refine ⟨?_, crossed_product_fidelity, ?_⟩
+  · rw [attaining_product_fidelity, cutCeiling_eq]
+  · rw [ideal_target_above_cut_ceiling.1]
+    exact ideal_target_above_cut_ceiling.2
+
 #check targetB_cut
 #check targetB_cut_product_bound
 #check attaining_product_fidelity
 #check recorded_interval_reproduced
+#check qd_branching_b_center_fidelity_matches_derived
+#check qd_photon5_cut_extremal_span_matches_derived
 assert_pure_kernel leftBasis_orthonormal
 assert_pure_kernel restBasis_orthonormal
 assert_pure_kernel restPair_orthonormal
@@ -308,5 +336,7 @@ assert_pure_kernel recorded_interval_reproduced
 assert_pure_kernel recorded_center_reproduced
 assert_pure_kernel ideal_target_above_cut_ceiling
 assert_pure_kernel targetB_not_cut_product
+assert_pure_kernel qd_branching_b_center_fidelity_matches_derived
+assert_pure_kernel qd_photon5_cut_extremal_span_matches_derived
 
 end PhysProof.Validation.QDBranchingBBridge

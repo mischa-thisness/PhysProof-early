@@ -229,6 +229,31 @@ theorem control_all_path_readouts {X : Type*} [Fintype X] (M : POVM X (Fin 2)) :
     M.measure coherentControl.traceRight = M.measure classicalControl.traceRight := by
   rw [control_path_marginals]
 
+/-- The recombiner port probability imbalance (`16/25 - 9/25 = 7/25`) on the reduced path state
+matches the derived fringe contrast of the partial-coherence phase channel. -/
+theorem ab_port_imbalance_contrast_matches_derived :
+    (portReadout.measure coherentControl.traceRight 0 : ℝ) -
+      (portReadout.measure coherentControl.traceRight 1 : ℝ) =
+      contrast (recordA partialLaw) (recordB partialLaw) ∧
+    contrast (recordA partialLaw) (recordB partialLaw) = 7 / 25 := by
+  refine ⟨?_, partial_contrast⟩
+  rw [control_port_probability 0, control_port_probability 1, partial_contrast]
+  norm_num
+
+/-- Joint path-record readout on correlated outcomes exceeds the classical flagged baseline
+by `49/100 - 1/4 = 6/25`, even though reduced path readouts are identical. -/
+theorem ab_joint_correlation_excess_matches_derived :
+    (jointReadout.measure coherentControl (0, 0) : ℝ) -
+      (jointReadout.measure classicalControl (0, 0) : ℝ) = 6 / 25 ∧
+    portReadout.measure coherentControl.traceRight =
+      portReadout.measure classicalControl.traceRight := by
+  refine ⟨?_, control_all_path_readouts portReadout⟩
+  rw [coherent_joint_probability (0, 0), classical_joint_probability (0, 0)]
+  norm_num
+
+#check ab_port_imbalance_contrast_matches_derived
+#check ab_joint_correlation_excess_matches_derived
+
 assert_pure_kernel portReadout
 assert_pure_kernel control_path_matrix
 assert_pure_kernel control_port_probability
@@ -244,6 +269,8 @@ assert_pure_kernel populated_joint_control
 assert_pure_kernel joint_states_distinct
 assert_pure_kernel same_marginals_distinct_joint
 assert_pure_kernel control_all_path_readouts
+assert_pure_kernel ab_port_imbalance_contrast_matches_derived
+assert_pure_kernel ab_joint_correlation_excess_matches_derived
 
 #check coherentControl
 #check classicalControl

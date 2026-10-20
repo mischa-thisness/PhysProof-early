@@ -150,6 +150,30 @@ theorem access_control {X : Type*} [Fintype X] (M : POVM X Qubit) :
 example : (decisionLaw classicalControl (((0,0),(0,0)),0) : ℝ) < 1/20 :=
   classical_error.2.2
 
+/-- Coherent versus classical paired local readout agreement gap (`49/50 - 1/2 = 12/25`)
+and strict separation of their five-copy all-agreement decision probabilities. -/
+theorem ab_local_paired_agreement_gap_matches_derived :
+    (pairedLaw coherentControl 0 : ℝ) - (pairedLaw classicalControl 0 : ℝ) = 12 / 25 ∧
+    (decisionLaw classicalControl (((0,0),(0,0)),0) : ℝ) <
+      (decisionLaw coherentControl (((0,0),(0,0)),0) : ℝ) := by
+  refine ⟨?_, ?_⟩
+  · rw [coherent_agreement, classical_agreement]
+    norm_num
+  · linarith [classical_error.2.2, coherent_power.2.1]
+
+/-- Sequential path-then-record and record-then-path readouts yield identical Born probabilities,
+while switching the record readout to the Z basis erases the coherent/classical distinction. -/
+theorem ab_sequential_commutation_and_basis_erasure_matches_derived (ρ : MState Pair) (o : Pair) :
+    (Matrix.trace (pathThenRecord o ρ.M.mat)).re =
+      (Matrix.trace (recordThenPath o ρ.M.mat)).re ∧
+    recordZReadout.measure coherentControl o = recordZReadout.measure classicalControl o := by
+  refine ⟨?_, ?_⟩
+  · rw [(both_orders_born ρ o).1, (both_orders_born ρ o).2]
+  · rw [wrong_basis_control]
+
+#check ab_local_paired_agreement_gap_matches_derived
+#check ab_sequential_commutation_and_basis_erasure_matches_derived
+
 assert_pure_kernel effect_identification
 assert_pure_kernel operational_readout
 assert_pure_kernel both_orders_born
@@ -163,5 +187,7 @@ assert_pure_kernel recordZ_local_effect
 assert_pure_kernel recordZ_probability
 assert_pure_kernel wrong_basis_control
 assert_pure_kernel access_control
+assert_pure_kernel ab_local_paired_agreement_gap_matches_derived
+assert_pure_kernel ab_sequential_commutation_and_basis_erasure_matches_derived
 end
 end PhysProof.AharonovBohmLocalDetectionBridge
