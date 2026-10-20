@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "s979-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity lead integrator)",
+  "session_id": "979",
+  "investigation_id": "s979-validation-derivations",
+  "investigation_ids": [
+    "s979-validation-derivations",
+    "s979-val-quantum-optics-info",
+    "s979-val-gravity-holography",
+    "s979-val-condensed-casimir",
+    "s979-val-metrology-pw"
+  ],
+  "title": "Experimental Validation Derivations Wave 1: +63 pure-kernel *_matches_derived theorems across 30 validation modules, N-photon Fock g2(0) = 1 - 1/N, Hawking equal-mass efficiency ceiling 1 - sqrt(2)/2, weak-EP COW limit, and refreshed validation trails",
+  "outcome": "Dispatched and merged 4 parallel subagent worktrees onto main at c6eeee251 adding 63 new sorry-free pure-kernel *_matches_derived theorems (plus 7 supporting definitions/lemmas, +807 lines across 30 validation modules), raising repository derived validation coverage from 97 theorems across 48/142 files to 160 theorems across 78/142 files (+63 theorems, +30 files): (1) Worker 1 (s979-val-quantum-optics-info, e3acdc424) derived the general N-photon Fock-state second-order coherence g2_fock_n_eq (g2Fock N = 1 - 1/N for N >= 1) and g2_fock_two_eq_half (g2Fock 2 = 1/2), proving from first principles why 0.5 is the single-photon antibunching boundary, and added 16 *_matches_derived theorems across HBTCoherenceTest, SuperdenseCapacityTest, AharonovBohmInterferenceBridge, AharonovBohmVisibilityBridge, GHZBipartitionBridge, SorkinEnsembleBridge, and AntibunchingBackgroundBridge; (2) Worker 2 (s979-val-gravity-holography, 8827bb034) derived the equal-mass Schwarzschild merger radiative efficiency ceiling 1 - sqrt(2)/2 in [0.29, 0.30] (radiatedEnergyBound_equal_mass, hawking_equal_mass_efficiency_matches_derived), proved the weak-EP equal-speed limit speedCorrection v v = 1 and cow_weak_ep_equal_speed_matches_derived in NeutronInterferometryTest, and added 13 *_matches_derived theorems across 6 gravity/holography validation modules; (3) Worker 3 (s979-val-condensed-casimir, 584383c6a) added 16 *_matches_derived theorems across 8 Casimir, Josephson, and FQHE thermal-partition bridge modules; and (4) Worker 4 (s979-val-metrology-pw, 729c82d9d) added 18 *_matches_derived theorems across 9 quantum metrology and Page-Wootters relational-time bridge modules. Audited and refreshed all 6 drifted SHA-256 input hashes in data/validation-trails.json and data/validation-evidence-reviews.json and added 3 new reviewed derivation trails (cow_neutron_phase_ratio, HBTCoherenceTest, and GravitationalWaveTest).",
+  "changes": [
+    "Merged Worker 1 (e3acdc424): +16 pure-kernel *_matches_derived theorems and N-photon Fock coherence g2Fock N = 1 - 1/N across 7 QuantumInfo validation modules.",
+    "Merged Worker 2 (8827bb034): +13 pure-kernel *_matches_derived theorems including hawking_equal_mass_efficiency_matches_derived (1 - sqrt(2)/2 in [0.29, 0.30]) and cow_weak_ep_equal_speed_matches_derived across 6 CosmologyGravity/QuantumGravity validation modules.",
+    "Merged Worker 3 (584383c6a): +16 pure-kernel *_matches_derived theorems across 8 CondensedMatter Casimir, Josephson, and FQHE thermal-partition bridge modules.",
+    "Merged Worker 4 (729c82d9d): +18 pure-kernel *_matches_derived theorems across 9 Quantum Metrology and Page-Wootters relational-time bridge modules.",
+    "Audited and refreshed 6 SHA-256 input hashes in data/validation-trails.json and data/validation-evidence-reviews.json and authored 3 new reviewed derivation trails covering 7 benchmark rows."
+  ],
+  "uncertainty": "64 of the 142 validation modules still lack explicit *_matches_derived theorem bridges, and apparatus-level systematics (crystal dynamical diffraction in COW, Kerr spin corrections in binary black hole mergers, and detector dead time in HBT coincidence counting) remain documented in trail limits rather than modeled inside the kernel.",
+  "next_decision": "Launch Experimental Validation Derivations Wave 2 in Session 980 across the remaining 8 QuantumInfo *Bridge.lean files (AharonovBohmLocalDetectionBridge, AharonovBohmPhaseChannelBridge, and the 6 QD*Bridge modules) plus core ParticlePhysics, CondensedMatter, and CosmologyGravity test modules to push derived validation coverage past 105/142 files and 220 theorems.",
+  "evidence": [
+    {
+      "label": "Session 979 journal",
+      "path": "JOURNAL/session-979.md"
+    },
+    {
+      "label": "Reviewed validation trails registry",
+      "path": "data/validation-trails.json"
+    },
+    {
+      "label": "Reviewed validation evidence audits",
+      "path": "data/validation-evidence-reviews.json"
+    }
+  ],
+  "recorded_at": "2026-10-20T19:03:00.000000Z"
+}

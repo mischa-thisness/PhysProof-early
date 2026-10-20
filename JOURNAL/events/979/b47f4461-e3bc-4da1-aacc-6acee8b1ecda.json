@@ -1,0 +1,15 @@
+{
+  "type": "explain",
+  "target": "metrology-aliasing-floor",
+  "message": "Why local Fisher sensitivity does not imply global phase identifiability: in MetrologyEstimatorBridge.lean, detectorProbability(pi/2) = detectorProbability(0) = 3/16 because sin(4*(pi/2)) = sin(2*pi) = 0, making the N-trial binomial weight distributions identical at phi=0 and phi=pi/2; by triangle inequality on the mean-square error, every estimator suffers risk at least (pi/2 - 0)^2 / 4 = pi^2 / 16 at one of those two phases.",
+  "timestamp": "2026-10-20T18:50:37.056954+00:00",
+  "git_hash": "a7a8386e7",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A clock face with four identical hands cannot tell noon from 3 o'clock in a single snapshot; no matter how sharply you read the hand's angle, one of those two times is guaranteed to be misread by at least half the quarter-turn.",
+  "analogy_conf": 94,
+  "event_id": "b47f4461-e3bc-4da1-aacc-6acee8b1ecda",
+  "session_id": "979",
+  "attribution": "explicit"
+}
