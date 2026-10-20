@@ -183,6 +183,7 @@ PAPER: Tkacik, Dubuis, Petkova, Walczak, Gregor & Bialek, "Positional informatio
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 -- Validation files embed long `@dashboard` / `@experiment` YAML blocks
@@ -443,6 +444,47 @@ theorem gapGene_quadruplet_subadditive_redundancy :
       (gapGeneKniMI.value - gapGeneKniMI.uncertainty) := by
   norm_num [gapGeneQuadrupletMI, gapGeneHbMI, gapGeneKrMI, gapGeneGtMI, gapGeneKniMI]
 
+/-- **Derived classical-broadcast plateau and redundancy match sparse-code test.**
+    Connects the idealized `casBroadcastSetup 47` singleton plateau ratio (`1`),
+    full-environment ceiling ratio (`1`), and extensive redundancy (`R = 47`)
+    to the sparse-code-of-conflict consistency certificate
+    (`collectiveSparseCodeTest_consistent`) and KL divergence ratio (`> 5`). -/
+theorem coll_comp_cas_broadcast_matches_derived :
+    QuantumDarwinism.fragmentMutualInfo
+        (QuantumDarwinism.casBroadcastSetup 47) {0} /
+      (QuantumDarwinism.casBroadcastSetup 47).system_entropy = 1 ∧
+    QuantumDarwinism.fragmentMutualInfo
+        (QuantumDarwinism.casBroadcastSetup 47) Finset.univ /
+      (QuantumDarwinism.casBroadcastSetup 47).system_entropy = 1 ∧
+    QuantumDarwinism.redundancy
+      (QuantumDarwinism.casBroadcastSetup 47) (1/2) = 47 ∧
+    dkfDenseKL / dkfSparseKL > 5 ∧
+    TestablePrediction.isConsistent (alpha := CollectiveSparseCodeTest) :=
+  ⟨cas_model_singleton_plateau_ratio_one,
+   cas_model_full_env_ratio_one,
+   cas_model_redundancy_47,
+   dkf_sparse_kl_ratio,
+   collectiveSparseCodeTest_consistent⟩
+
+/-- **Derived Drosophila gap-gene subadditive redundancy and threshold bounds.**
+    Connects the single-gene 1-bit threshold clearances
+    (`gapGene_single_exceeds_on_off_bound`) and 4-gene subadditive redundancy
+    (`gapGene_quadruplet_subadditive_redundancy`) to the explicit 3.2-bit
+    redundancy margin between the sum of single-gene lower uncertainty edges
+    (`7.59` bits) and the quadruplet upper uncertainty edge (`4.37` bits). -/
+theorem coll_comp_gap_gene_redundancy_matches_derived :
+    ((1 : ℚ) < gapGeneKniMI.value - gapGeneKniMI.uncertainty ∧
+     (1 : ℚ) < gapGeneGtMI.value - gapGeneGtMI.uncertainty ∧
+     (1 : ℚ) < gapGeneKrMI.value - gapGeneKrMI.uncertainty ∧
+     (1 : ℚ) < gapGeneHbMI.value - gapGeneHbMI.uncertainty) ∧
+    gapGeneQuadrupletMI.value + gapGeneQuadrupletMI.uncertainty + 32 / 10 <
+      (gapGeneHbMI.value - gapGeneHbMI.uncertainty) +
+      (gapGeneKrMI.value - gapGeneKrMI.uncertainty) +
+      (gapGeneGtMI.value - gapGeneGtMI.uncertainty) +
+      (gapGeneKniMI.value - gapGeneKniMI.uncertainty) := by
+  refine ⟨gapGene_single_exceeds_on_off_bound, ?_⟩
+  norm_num [gapGeneQuadrupletMI, gapGeneHbMI, gapGeneKrMI, gapGeneGtMI, gapGeneKniMI]
+
 /-! ## Type checks -/
 
 #check dkfSparseCodeAccuracy
@@ -461,6 +503,11 @@ theorem gapGene_quadruplet_subadditive_redundancy :
 #check gapGeneQuadrupletMI
 #check gapGene_single_exceeds_on_off_bound
 #check gapGene_quadruplet_subadditive_redundancy
+#check coll_comp_cas_broadcast_matches_derived
+#check coll_comp_gap_gene_redundancy_matches_derived
+
+assert_pure_kernel coll_comp_cas_broadcast_matches_derived
+assert_pure_kernel coll_comp_gap_gene_redundancy_matches_derived
 
 end PhysProof
 
@@ -476,4 +523,9 @@ assert_no_sorry cas_model_redundancy_47
 assert_no_sorry cas_model_redundancy_puchalla_scale
 assert_no_sorry gapGene_single_exceeds_on_off_bound
 assert_no_sorry gapGene_quadruplet_subadditive_redundancy
+assert_no_sorry coll_comp_cas_broadcast_matches_derived
+assert_no_sorry coll_comp_gap_gene_redundancy_matches_derived
+assert_pure_kernel coll_comp_cas_broadcast_matches_derived
+assert_pure_kernel coll_comp_gap_gene_redundancy_matches_derived
 end PhysProof
+

@@ -253,4 +253,61 @@ example : precisionMeasurement.consistentWith (Set.Icc 0 5) := by
   simp [precisionMeasurement]
   norm_num
 
+/-! ### Derived interval propagation and disjointness links -/
+
+/-- **Additive and subtractive interval propagation matches derived endpoints.**
+    For any measurements `m₁, m₂` consistent with `[lo₁, hi₁]` and `[lo₂, hi₂]`,
+    the combined measurements `m₁.addValues m₂` and `m₁.subValues m₂` are
+    consistent with the derived Minkowski sum `[lo₁ + lo₂, hi₁ + hi₂]` and
+    difference `[lo₁ - hi₂, hi₁ - lo₂]`. -/
+theorem consistency_additive_propagation_matches_derived
+    (m₁ m₂ : Measurement) (lo₁ hi₁ lo₂ hi₂ : ℝ)
+    (h₁ : m₁.consistentWith (Set.Icc lo₁ hi₁))
+    (h₂ : m₂.consistentWith (Set.Icc lo₂ hi₂)) :
+    (m₁.addValues m₂).consistentWith (Set.Icc (lo₁ + lo₂) (hi₁ + hi₂)) ∧
+    (m₁.subValues m₂).consistentWith (Set.Icc (lo₁ - hi₂) (hi₁ - lo₂)) := by
+  rw [Measurement.consistentWith_Icc_iff] at h₁ h₂
+  rw [Measurement.consistentWith_Icc_iff, Measurement.consistentWith_Icc_iff]
+  simp only [Measurement.addValues, Measurement.subValues]
+  push_cast
+  exact ⟨⟨by linarith [h₁.1, h₂.1], by linarith [h₁.2, h₂.2]⟩,
+         ⟨by linarith [h₁.1, h₂.2], by linarith [h₁.2, h₂.1]⟩⟩
+
+/-- **Disjoint gap certificate matches derived uncertainty sum.**
+    Whenever the combined uncertainty `(m₁.uncertainty : ℝ) + m₂.uncertainty`
+    is strictly smaller than the central-value separation `(m₂.value : ℝ) - m₁.value`,
+    the intervals of `m₁` and `m₂` are disjoint (`m₁.disjointFrom m₂`) and admit
+    no common value. -/
+theorem consistency_disjoint_gap_matches_derived
+    (m₁ m₂ : Measurement)
+    (hgap : (m₁.uncertainty : ℝ) + m₂.uncertainty < (m₂.value : ℝ) - m₁.value) :
+    m₁.disjointFrom m₂ ∧ ¬∃ x : ℝ, x ∈ m₁.interval ∧ x ∈ m₂.interval := by
+  have hlt : (m₁.value : ℝ) + m₁.uncertainty < (m₂.value : ℝ) - m₂.uncertainty := by linarith
+  have hdisj : m₁.disjointFrom m₂ := Measurement.disjointFrom_of_upper_lt_lower m₁ m₂ hlt
+  exact ⟨hdisj, Measurement.no_common_value_of_disjoint m₁ m₂ hdisj⟩
+
+/-- **Precision and combined test measurements match derived rational endpoints.**
+    Links the exact rational endpoints `111/50 = 242/100 - 20/100` and
+    `131/50 = 242/100 + 20/100` of `precisionMeasurement`, together with the
+    derived sum `testMeasurement.addValues precisionMeasurement` (`221/50 ± 6/5`),
+    to their `consistentWith` interval certificates. -/
+theorem consistency_precision_enclosure_matches_derived :
+    precisionMeasurement.value - precisionMeasurement.uncertainty = 111 / 50 ∧
+    precisionMeasurement.value + precisionMeasurement.uncertainty = 131 / 50 ∧
+    precisionMeasurement.consistentWith (Set.Icc (111 / 50 : ℝ) (131 / 50)) ∧
+    (testMeasurement.addValues precisionMeasurement).consistentWith
+      (Set.Icc (161 / 50 : ℝ) (281 / 50)) := by
+  refine ⟨by simp [precisionMeasurement]; norm_num,
+          by simp [precisionMeasurement]; norm_num, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [precisionMeasurement]; norm_num)
+      (by simp [precisionMeasurement]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [Measurement.addValues, testMeasurement, precisionMeasurement]; norm_num)
+      (by simp [Measurement.addValues, testMeasurement, precisionMeasurement]; norm_num)
+
+#check @consistency_additive_propagation_matches_derived
+#check @consistency_disjoint_gap_matches_derived
+#check @consistency_precision_enclosure_matches_derived
+
 end PhysProof

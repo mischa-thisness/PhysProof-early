@@ -421,4 +421,62 @@ theorem solar_capacity_validation :
 #check current_biosphere_passes_falsifier
 #check solar_capacity_validation
 
+/-! ## Derived Foundations-to-Validation Bridges -/
+
+/-- **Solar Landauer ceiling measurement matches derived thermodynamic rate and 19-OOM margin.**
+    Connects `sun_landauer_rate_measurement.value` directly to the derived
+    `InformationThermodynamics.theSun.landauer_rate_ops_per_s = L_☉ / (k_B T_☉ ln 2)`,
+    the exact Landauer luminosity reconstruction, the 19-order-of-magnitude margin
+    over `biosphereNeuronalRate_ops_per_s`, and `TestablePrediction.isConsistent`
+    for `Biosphere_Below_Sun_Compute_Ceiling`. -/
+theorem solar_compute_landauer_ceiling_matches_derived :
+    sun_landauer_rate_measurement.value =
+      InformationThermodynamics.sunLandauerRate_ops_per_s ∧
+    ((99 : ℚ) / 100 * InformationThermodynamics.solarLuminosity_W ≤
+       sun_landauer_rate_measurement.value * Awareness.kB_J_per_K
+         * InformationThermodynamics.solarTeff_K * Awareness.ln2_lb ∧
+     sun_landauer_rate_measurement.value * Awareness.kB_J_per_K
+         * InformationThermodynamics.solarTeff_K * Awareness.ln2_ub ≤
+       InformationThermodynamics.solarLuminosity_W) ∧
+    10 ^ 19 * InformationThermodynamics.biosphereNeuronalRate_ops_per_s ≤
+      sun_landauer_rate_measurement.value ∧
+    TestablePrediction.isConsistent (alpha := Biosphere_Below_Sun_Compute_Ceiling) :=
+  ⟨sun_ceiling_locked_to_foundation,
+   sun_ceiling_reconstructs_luminosity,
+   by rw [sun_ceiling_locked_to_foundation]
+      exact InformationThermodynamics.sun_landauer_margin_19_OOM,
+   biosphere_consistent_below_sun_ceiling⟩
+
+/-- **Solar Bekenstein capacity and surpass-energy measurements match derived substrate bounds.**
+    Connects `sun_bekenstein_capacity_measurement`, `biosphere_info_measurement`,
+    `energy_to_surpass_biosphere_measurement`, and `solar_luminosity_measurement`
+    to their exact `SolarComputeSubstrate` definitions and to the 44-OOM Bekenstein
+    margin and 15-OOM Landauer power-surpass bound. -/
+theorem solar_compute_bekenstein_and_surpass_matches_derived :
+    sun_bekenstein_capacity_measurement.value =
+      InformationThermodynamics.sunBekensteinCapacity_bits ∧
+    biosphere_info_measurement.value =
+      InformationThermodynamics.biosphereInfo_bits ∧
+    10 ^ 44 * biosphere_info_measurement.value ≤
+      sun_bekenstein_capacity_measurement.value ∧
+    energy_to_surpass_biosphere_measurement.value =
+      InformationThermodynamics.energyToSurpassBiosphere_W ∧
+    solar_luminosity_measurement.value =
+      InformationThermodynamics.solarLuminosity_W ∧
+    10 ^ 15 * energy_to_surpass_biosphere_measurement.value <
+      solar_luminosity_measurement.value :=
+  ⟨by norm_num [sun_bekenstein_capacity_measurement,
+                InformationThermodynamics.sunBekensteinCapacity_bits],
+   by norm_num [biosphere_info_measurement,
+                InformationThermodynamics.biosphereInfo_bits],
+   by norm_num [biosphere_info_measurement, sun_bekenstein_capacity_measurement],
+   by norm_num [energy_to_surpass_biosphere_measurement,
+                InformationThermodynamics.energyToSurpassBiosphere_W],
+   by norm_num [solar_luminosity_measurement,
+                InformationThermodynamics.solarLuminosity_W],
+   by norm_num [energy_to_surpass_biosphere_measurement, solar_luminosity_measurement]⟩
+
+#check solar_compute_landauer_ceiling_matches_derived
+#check solar_compute_bekenstein_and_surpass_matches_derived
+
 end PhysProof

@@ -414,6 +414,35 @@ theorem tao_pairs_estimate :
         51701926874 := by
   simp [etp_enumerated_laws_by_order, Nat.choose_two_right]
 
+/-- **Derived Equational Theories Project implication-graph census.**
+    Connects the complete directed-graph edge formula `N(N - 1) = 22,028,942`
+    (`etp_edges_are_ordered_pairs`), the 22-million threshold bound
+    (`etp_over_22_million`), and the order-0-to-4 enumeration sum reproducing
+    `N = 4,694` (`etp_enumeration_reproduces_law_count`). -/
+theorem math2_val_etp_graph_matches_derived :
+    etp_equational_laws.value * (etp_equational_laws.value - 1) = etp_implication_edges.value ∧
+    (22000000 : ℚ) < etp_implication_edges.value ∧
+    (((etp_enumerated_laws_by_order.take 5).sum : ℕ) : ℚ) = etp_equational_laws.value :=
+  ⟨etp_edges_are_ordered_pairs,
+   etp_over_22_million,
+   etp_enumeration_reproduces_law_count⟩
+
+/-- **Derived Catalan–Bell closed form at order five and Tao's scaling estimates.**
+    Connects the combinatorial closed form `Cat(6) · Bell(7) / 2 = 57,882`
+    (`etp_order_five_closed_form`) to the order-five directed implication counts
+    (`tao_order_five_estimate`) and the order-four pair-implication counts
+    (`tao_pairs_estimate`). -/
+theorem math2_val_order_five_catalan_bell_matches_derived :
+    etp_enumerated_laws_by_order[5] = catalan 6 * Nat.bell 7 / 2 ∧
+    (etp_enumerated_laws_by_order[5] * (etp_enumerated_laws_by_order[5] - 1) = 3350268042 ∧
+     etp_enumerated_laws_by_order.sum * (etp_enumerated_laws_by_order.sum - 1) = 3915693200) ∧
+    (etp_enumerated_laws_by_order[4].choose 2 * etp_enumerated_laws_by_order[4] = 39302212824 ∧
+     etp_enumerated_laws_by_order[4].choose 2 * (etp_enumerated_laws_by_order.take 5).sum =
+       43063629084 ∧
+     (etp_enumerated_laws_by_order.take 5).sum.choose 2 * (etp_enumerated_laws_by_order.take 5).sum =
+       51701926874) :=
+  ⟨etp_order_five_closed_form, tao_order_five_estimate, tao_pairs_estimate⟩
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (etp_edges_are_ordered_pairs)
@@ -422,6 +451,8 @@ theorem tao_pairs_estimate :
 #check (etp_order_five_closed_form)
 #check (tao_order_five_estimate)
 #check (tao_pairs_estimate)
+#check (math2_val_etp_graph_matches_derived)
+#check (math2_val_order_five_catalan_bell_matches_derived)
 
 /-- Regression: all three records are exact counts. -/
 example : etp_equational_laws.uncertainty = 0 ∧ etp_implication_edges.uncertainty = 0 ∧
@@ -438,6 +469,9 @@ example : catalan 6 = 132 ∧ Nat.bell 7 = 877 := by
   · rw [catalan_eq_centralBinom_div]; decide
   · simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
 
+assert_pure_kernel math2_val_etp_graph_matches_derived
+assert_pure_kernel math2_val_order_five_catalan_bell_matches_derived
+
 end PhysProof
 
 -- ============================================================
@@ -450,6 +484,8 @@ assert_no_sorry etp_enumeration_reproduces_law_count
 assert_no_sorry etp_order_five_closed_form
 assert_no_sorry tao_order_five_estimate
 assert_no_sorry tao_pairs_estimate
+assert_no_sorry math2_val_etp_graph_matches_derived
+assert_no_sorry math2_val_order_five_catalan_bell_matches_derived
 assert_pure_kernel etp_edges_are_ordered_pairs
 assert_pure_kernel etp_over_22_million
 assert_pure_kernel igp24_count_matches_slide
@@ -457,5 +493,8 @@ assert_pure_kernel etp_enumeration_reproduces_law_count
 assert_pure_kernel etp_order_five_closed_form
 assert_pure_kernel tao_order_five_estimate
 assert_pure_kernel tao_pairs_estimate
+assert_pure_kernel math2_val_etp_graph_matches_derived
+assert_pure_kernel math2_val_order_five_catalan_bell_matches_derived
 end PhysProof
 -- ============================================================
+

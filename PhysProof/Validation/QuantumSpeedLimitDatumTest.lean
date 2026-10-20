@@ -38,6 +38,7 @@ import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 import PhysProof.Foundations.InformationThermodynamics.MargolusLevitin
 import PhysProof.Util.AssertNotAxiom
+import PhysProof.Util.AssertPureKernel
 import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
@@ -139,6 +140,69 @@ theorem ml_falsified_by_sub_threshold_datum (m : Measurement)
 
 #check ml_axiom_predicts_action_datum_in_Ici
 #check ml_falsified_by_sub_threshold_datum
+
+/-! ## Pure-kernel derivation of the exact SI `h / 4` floor and datum characterization -/
+
+/-- The exact 2019-SI Margolus–Levitin action floor `π ℏ / 2 = h / 4` in J·s,
+    computed directly from `h = (662607015 / 10⁸) × 10⁻³⁴` J·s. -/
+noncomputable def qsl_datum_planckActionFloorJouleSeconds : ℝ :=
+  (662607015 / 100000000) * (10 : ℝ) ^ (-34 : ℤ) / 4
+
+/-- **Derived SI `h / 4` floor and saturation-point lock (pure kernel).**
+    Connects the threshold constant `piHbarHalfJouleSeconds` used in the datum
+    falsifier chain to the exact SI `h / 4` formula
+    `qsl_datum_planckActionFloorJouleSeconds`
+    (`InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four`),
+    proves that the exact saturation point `h / 4` lies in the theoretical bound
+    `Set.Ici piHbarHalfJouleSeconds` while sitting strictly below the pre-s919
+    rounded-up value `1.6566 × 10⁻³⁴` J·s, and bundles the `> 10⁻³⁴` J·s
+    magnitude floor and the rational `(π/2) × (2/π)` reciprocal lock. -/
+theorem qsl_datum_planck_floor_threshold_matches_derived :
+    piHbarHalfJouleSeconds = qsl_datum_planckActionFloorJouleSeconds ∧
+    Set.Ici piHbarHalfJouleSeconds = Set.Ici qsl_datum_planckActionFloorJouleSeconds ∧
+    qsl_datum_planckActionFloorJouleSeconds ∈ Set.Ici piHbarHalfJouleSeconds ∧
+    qsl_datum_planckActionFloorJouleSeconds <
+      (16566 / 10000) * (10 : ℝ) ^ (-34 : ℤ) ∧
+    piHbarHalfJouleSeconds > (1 : ℝ) * (10 : ℝ) ^ (-34 : ℤ) ∧
+    ((15708 : ℚ) / 10000) * ((6366 : ℚ) / 10000) ∈
+      Set.Icc ((998 : ℚ) / 1000) ((1002 : ℚ) / 1000) := by
+  have heq : piHbarHalfJouleSeconds = qsl_datum_planckActionFloorJouleSeconds :=
+    InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+  refine ⟨heq, congrArg Set.Ici heq, ?_, ?_,
+    InformationThermodynamics.margolus_levitin_threshold_above_one,
+    InformationThermodynamics.lloyd_ceiling_from_margolus_levitin_rational⟩
+  · rw [Set.mem_Ici, heq]
+  · unfold qsl_datum_planckActionFloorJouleSeconds
+    norm_num
+
+/-- **Derived pure-kernel characterization of datum consistency and falsification
+    at the exact SI `h / 4` floor.**
+    For any `m : Measurement`, consistency with `Set.Ici piHbarHalfJouleSeconds`
+    is equivalent to the lower 1σ edge `(m.value : ℝ) − m.uncertainty` clearing
+    the derived `h / 4` floor `qsl_datum_planckActionFloorJouleSeconds`, and any
+    violation implies the lower 1σ edge dips strictly below `h / 4`. -/
+theorem qsl_datum_consistency_and_falsifier_matches_derived (m : Measurement) :
+    (m.consistentWith (Set.Ici piHbarHalfJouleSeconds) ↔
+      qsl_datum_planckActionFloorJouleSeconds ≤ (m.value : ℝ) - m.uncertainty) ∧
+    (¬ m.consistentWith (Set.Ici piHbarHalfJouleSeconds) →
+      (m.value : ℝ) - m.uncertainty < qsl_datum_planckActionFloorJouleSeconds) := by
+  have heq : piHbarHalfJouleSeconds = qsl_datum_planckActionFloorJouleSeconds :=
+    InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+  have hiff : m.consistentWith (Set.Ici piHbarHalfJouleSeconds) ↔
+      qsl_datum_planckActionFloorJouleSeconds ≤ (m.value : ℝ) - m.uncertainty := by
+    change Set.Icc ((m.value : ℝ) - m.uncertainty) ((m.value : ℝ) + m.uncertainty) ⊆
+        Set.Ici piHbarHalfJouleSeconds ↔
+      qsl_datum_planckActionFloorJouleSeconds ≤ (m.value : ℝ) - m.uncertainty
+    rw [heq, Set.Icc_subset_Ici_iff m.interval_nonempty]
+  refine ⟨hiff, fun hnot => lt_of_not_ge (mt hiff.mpr hnot)⟩
+
+#check qsl_datum_planckActionFloorJouleSeconds
+#check qsl_datum_planck_floor_threshold_matches_derived
+#check qsl_datum_consistency_and_falsifier_matches_derived
+example : piHbarHalfJouleSeconds = qsl_datum_planckActionFloorJouleSeconds :=
+  qsl_datum_planck_floor_threshold_matches_derived.1
+assert_pure_kernel qsl_datum_planck_floor_threshold_matches_derived
+assert_pure_kernel qsl_datum_consistency_and_falsifier_matches_derived
 
 end PhysProof
 
