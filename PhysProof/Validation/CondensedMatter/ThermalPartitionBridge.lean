@@ -46,8 +46,27 @@ theorem thermal_counterfeit_stored_third_interval :
   norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third]
   exact biased_thermal_positive (by norm_num)
 
+/-- The zero-temperature partition estimator applied to the biased thermal channel
+model yields twice the supplied fractional charge 1/3. -/
+theorem fqhe_thermal_partition_factor_matches_derived :
+    inferredCharge (windowNoise biasedThermalChannels (1/3) 1)
+      (current biasedThermalChannels (1/3) 1) (1/2) = 2 * (1/3 : ℝ) :=
+  thermal_partition_estimator_counterexample.2.2.trans (by norm_num)
+
+/-- Applying the zero-temperature partition estimator to a thermal channel with
+carrier charge 1/6 produces an apparent charge inside the de Picciotto 1997 e/3 interval. -/
+theorem fqhe_thermal_counterfeit_matches_derived :
+    inferredCharge (windowNoise biasedThermalChannels (1/6) 1)
+      (current biasedThermalChannels (1/6) 1) (1/2) ∈
+        depicciotto_1997_fqhe_quasiparticle_charge_third.interval :=
+  thermal_counterfeit_stored_third_interval.1
+
 #check thermal_counterfeit_stored_third_interval
+#check fqhe_thermal_partition_factor_matches_derived
+#check fqhe_thermal_counterfeit_matches_derived
 assert_pure_kernel thermal_partition_estimator_counterexample
 assert_pure_kernel thermal_counterfeit_stored_third_interval
+assert_pure_kernel fqhe_thermal_partition_factor_matches_derived
+assert_pure_kernel fqhe_thermal_counterfeit_matches_derived
 
 end PhysProof

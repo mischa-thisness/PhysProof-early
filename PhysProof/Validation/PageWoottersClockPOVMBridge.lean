@@ -103,8 +103,23 @@ theorem readout_does_not_identify_clock_noise :
       (jointPOVM sharp θ).measure noisyState bj :=
   ⟨noisyState_ne_singlet, clock_state_noise_identical⟩
 
+/-- Derived readout contrast of a finite clock response POVM equals its cosine moment. -/
+theorem pw_povm_moment_contrast_matches_derived (R : Response ι)
+    (hS : sineMoment R = 0) (hC : 0 ≤ cosineMoment R) :
+    readoutContrast (fun θ => conditional R θ false 0
+      (stateDensity singlet singlet_normalized)) = cosineMoment R :=
+  contrast_eq_moment R hS hC
+
+/-- Derived readout contrast for the explicit sixth-turn clock response equals 1/2. -/
+theorem pw_sixth_turn_contrast_matches_derived :
+    readoutContrast (fun θ => conditional sixthTurn θ false 0
+      (stateDensity singlet singlet_normalized)) = 1 / 2 :=
+  sixthTurn_contrast
+
 #check sixthTurn_contrast
 #check readout_does_not_identify_clock_noise
+#check pw_povm_moment_contrast_matches_derived
+#check pw_sixth_turn_contrast_matches_derived
 
 assert_pure_kernel attained_extrema
 assert_pure_kernel contrast_eq_moment
@@ -112,6 +127,8 @@ assert_pure_kernel sixthTurn_contrast
 assert_pure_kernel sixthTurn_positive_clock
 assert_pure_kernel finite_clock_need_not_have_unit_contrast
 assert_pure_kernel readout_does_not_identify_clock_noise
+assert_pure_kernel pw_povm_moment_contrast_matches_derived
+assert_pure_kernel pw_sixth_turn_contrast_matches_derived
 
 end
 

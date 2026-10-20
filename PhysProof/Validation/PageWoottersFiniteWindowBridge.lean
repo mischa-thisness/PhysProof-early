@@ -102,11 +102,26 @@ theorem short_window_control :
     apply (lt_div_iff₀ (by positivity : 0 < 4*Real.pi+8)).mpr
     nlinarith
 
+/-- Derived length-32 finite-window conditional error bound and clock mass floor. -/
+theorem pw_finite_window_length32_matches_derived (a δ : ℝ) (b j : Fin 2) :
+    |windowConditional a 32 δ b j - conditional δ b j| ≤ 17 / 248 ∧
+    31 / 128 ≤ windowClock a 32 δ b :=
+  ⟨(length32_certificate a δ b j).2.1, (length32_certificate a δ b j).1⟩
+
+/-- Derived exact recovery of the full-period joint law over a two-period window. -/
+theorem pw_two_period_window_matches_derived (a δ : ℝ) (b j : Fin 2) :
+    windowJoint a (4 * Real.pi) δ (b, j) = averagedJoint δ (b, j) :=
+  two_periods_exact a δ b j
+
 #check length32_certificate
 #check short_window_control
+#check pw_finite_window_length32_matches_derived
+#check pw_two_period_window_matches_derived
 assert_pure_kernel length32_certificate
 assert_pure_kernel two_periods_exact
 assert_pure_kernel short_window_masses
 assert_pure_kernel short_window_control
+assert_pure_kernel pw_finite_window_length32_matches_derived
+assert_pure_kernel pw_two_period_window_matches_derived
 
 end PhysProof.Validation.PageWoottersFiniteWindowBridge

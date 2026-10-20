@@ -202,6 +202,7 @@ PAPER: LIGO-Virgo-KAGRA Collaborations, "GW250114: Testing Hawking's Area Law an
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -715,5 +716,58 @@ theorem gw150914_mass_deficit_matches_radiated_energy_within_uncertainty :
 #check ligoBBHCountTest_consistent
 #check gw250114InitialAreaTest_consistent
 #check gw250114FinalAreaTest_consistent
+
+/-- The GW250114 pre-merger 1σ upper area edge (`240000 + 24000 = 264000 km²`)
+lies below the remnant area's 1σ lower edge (`400000 - 40000 = 360000 km²`),
+so every point `a` in `gw250114_final_area.interval` exceeds the pre-merger
+1σ upper corner. -/
+theorem gw250114_area_growth_matches_derived :
+    (gw250114_initial_total_area.value : ℝ) + gw250114_initial_total_area.uncertainty ≤
+      (gw250114_final_area.value : ℝ) - gw250114_final_area.uncertainty ∧
+    ∀ a ∈ gw250114_final_area.interval,
+      (gw250114_initial_total_area.value : ℝ) + gw250114_initial_total_area.uncertainty ≤ a := by
+  refine ⟨?_, ?_⟩
+  · simp [gw250114_initial_total_area, gw250114_final_area]; norm_num
+  · intro a ha
+    rw [Measurement.interval, Set.mem_Icc] at ha
+    simp [gw250114_initial_total_area, gw250114_final_area] at ha ⊢
+    linarith [ha.1]
+
+/-- Exact massless GR dispersion predicts `c_g / c = 1`, which lies inside
+`speed_of_gravity.interval` and is consistent with `GravitySpeedTest`. -/
+theorem gw170817_lightlike_speed_matches_derived :
+    (1 : ℝ) ∈ speed_of_gravity.interval ∧
+    TestablePrediction.isConsistent (alpha := GravitySpeedTest) := by
+  refine ⟨?_, gravitySpeedTest_consistent⟩
+  rw [Measurement.interval, Set.mem_Icc]
+  simp [speed_of_gravity]
+  norm_num
+
+/-- The GW150914 initial Schwarzschild mass-squared area proxy
+`M₁² + M₂² = 36² + 29² = 2137` lies below the remnant mass's 1σ lower edge
+squared (`58.5² = 3422.25`) and below `m²` for every `m` in
+`gw150914_final_mass.interval`. -/
+theorem gw150914_mass_conservation_matches_derived :
+    (gw150914_primary_initial_mass.value : ℝ) ^ 2 +
+      (gw150914_secondary_initial_mass.value : ℝ) ^ 2 ≤
+      ((gw150914_final_mass.value : ℝ) - gw150914_final_mass.uncertainty) ^ 2 ∧
+    ∀ m ∈ gw150914_final_mass.interval,
+      (gw150914_primary_initial_mass.value : ℝ) ^ 2 +
+        (gw150914_secondary_initial_mass.value : ℝ) ^ 2 ≤ m ^ 2 := by
+  refine ⟨?_, ?_⟩
+  · simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass, gw150914_final_mass]
+    norm_num
+  · intro m hm
+    rw [Measurement.interval, Set.mem_Icc] at hm
+    simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass, gw150914_final_mass] at hm ⊢
+    nlinarith [hm.1]
+
+#check gw250114_area_growth_matches_derived
+#check gw170817_lightlike_speed_matches_derived
+#check gw150914_mass_conservation_matches_derived
+
+assert_pure_kernel gw250114_area_growth_matches_derived
+assert_pure_kernel gw170817_lightlike_speed_matches_derived
+assert_pure_kernel gw150914_mass_conservation_matches_derived
 
 end PhysProof
