@@ -201,7 +201,7 @@ noncomputable def validationChunk0 : List ValidatedPrediction :=
     { Experiment := AwarenessA4Test, consistent := awarenessA4Test_consistent },
     -- PhysProof/Validation/CognitiveArchitectureTest.lean:720
     { Experiment := CMCPreferenceExperiment, consistent := cmc_preference_consistent },
-    -- PhysProof/Validation/CollectiveComputationTest.lean:262
+    -- PhysProof/Validation/CollectiveComputationTest.lean:263
     { Experiment := CollectiveSparseCodeTest, consistent := collectiveSparseCodeTest_consistent },
     -- PhysProof/Validation/CondensedMatter/CasimirQHETest.lean:277
     { Experiment := CasimirEffectTest, consistent := casimirEffectTest_consistent },
@@ -510,38 +510,38 @@ noncomputable def validationChunk3 : List ValidatedPrediction :=
     { Experiment := WBosonMassTest, consistent := wBosonMassTest_consistent },
     -- PhysProof/Validation/ParticlePhysics/WBosonTest.lean:292
     { Experiment := ZBosonMassTest, consistent := zBosonMassTest_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:701
+    -- PhysProof/Validation/ParticleZooTest.lean:702
     { Experiment := ZooZBosonMassTest, consistent := zooZBosonMassTest_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:717
+    -- PhysProof/Validation/ParticleZooTest.lean:718
     { Experiment := ZBosonWidthTest, consistent := zBosonWidthTest_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:733
+    -- PhysProof/Validation/ParticleZooTest.lean:734
     { Experiment := ElectronMassTest, consistent := electronMassTest_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:749
+    -- PhysProof/Validation/ParticleZooTest.lean:750
     { Experiment := MuonMassTest, consistent := muonMassTest_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:765
+    -- PhysProof/Validation/ParticleZooTest.lean:766
     { Experiment := TauMassTest, consistent := tauMassTest_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:781
+    -- PhysProof/Validation/ParticleZooTest.lean:782
     { Experiment := ProtonMassTest, consistent := protonMassTest_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:797
+    -- PhysProof/Validation/ParticleZooTest.lean:798
     { Experiment := NeutronMassTest, consistent := neutronMassTest_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:813
+    -- PhysProof/Validation/ParticleZooTest.lean:814
     { Experiment := PionChargedMassTest, consistent := pionChargedMassTest_consistent }
   ]
 
 /-- Registry chunk 4 (generated; entries 160–199). -/
 noncomputable def validationChunk4 : List ValidatedPrediction :=
   [
-    -- PhysProof/Validation/ParticleZooTest.lean:829
+    -- PhysProof/Validation/ParticleZooTest.lean:830
     { Experiment := PionNeutralMassTest, consistent := pionNeutralMassTest_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:845
+    -- PhysProof/Validation/ParticleZooTest.lean:846
     { Experiment := KaonMassTest, consistent := kaonMassTest_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:861
+    -- PhysProof/Validation/ParticleZooTest.lean:862
     { Experiment := JpsiMassTest, consistent := jpsiMassTest_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:877
+    -- PhysProof/Validation/ParticleZooTest.lean:878
     { Experiment := UpsilonMassTest, consistent := upsilonMassTest_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:896
+    -- PhysProof/Validation/ParticleZooTest.lean:897
     { Experiment := NeutronLifetimeTest, consistent := neutronLifetimeTest_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:912
+    -- PhysProof/Validation/ParticleZooTest.lean:913
     { Experiment := MuonLifetimeTest, consistent := muonLifetimeTest_consistent },
     -- PhysProof/Validation/QuantumCloningTest.lean:462
     { Experiment := BuzekHilleryCeilingTest, consistent := buzekHilleryCeilingTest_consistent },
@@ -1006,33 +1006,33 @@ noncomputable def bandRegistry : List BandClaim :=
     { datum := hydrogen_1s_2s, band := (Set.Icc (2465000000000000 : ℝ) 2468000000000000), holds := hydrogen_1s_2s_consistent_with_rydberg },
     -- PhysProof/Validation/ParticlePhysics/SpectralTest.lean:407
     { datum := hydrogen_1s_2s, band := (Set.Icc (0 : ℝ) 2470000000000000), holds := hydrogen_1s_2s_consistent_below_2470THz },
-    -- PhysProof/Validation/ParticleZooTest.lean:498
+    -- PhysProof/Validation/ParticleZooTest.lean:499
     { datum := z_boson_mass, band := (Set.Icc 88 95), holds := z_boson_mass_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:506
+    -- PhysProof/Validation/ParticleZooTest.lean:507
     { datum := z_boson_width, band := (Set.Icc 2 3), holds := z_boson_width_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:512
+    -- PhysProof/Validation/ParticleZooTest.lean:513
     { datum := electron_mass_mev, band := (Set.Icc (1/10) 1), holds := electron_mass_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:518
+    -- PhysProof/Validation/ParticleZooTest.lean:519
     { datum := muon_mass_mev, band := (Set.Icc 100 120), holds := muon_mass_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:524
+    -- PhysProof/Validation/ParticleZooTest.lean:525
     { datum := tau_lepton_mass, band := (Set.Icc 1700 1900), holds := tau_mass_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:530
+    -- PhysProof/Validation/ParticleZooTest.lean:531
     { datum := proton_mass_mev, band := (Set.Icc 900 980), holds := proton_mass_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:536
+    -- PhysProof/Validation/ParticleZooTest.lean:537
     { datum := neutron_mass_mev, band := (Set.Icc 900 980), holds := neutron_mass_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:542
+    -- PhysProof/Validation/ParticleZooTest.lean:543
     { datum := pion_charged_mass, band := (Set.Icc 130 150), holds := pion_charged_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:548
+    -- PhysProof/Validation/ParticleZooTest.lean:549
     { datum := pion_neutral_mass, band := (Set.Icc 130 145), holds := pion_neutral_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:554
+    -- PhysProof/Validation/ParticleZooTest.lean:555
     { datum := kaon_charged_mass, band := (Set.Icc 480 510), holds := kaon_mass_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:560
+    -- PhysProof/Validation/ParticleZooTest.lean:561
     { datum := jpsi_mass, band := (Set.Icc 3000 3200), holds := jpsi_mass_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:566
+    -- PhysProof/Validation/ParticleZooTest.lean:567
     { datum := upsilon_mass, band := (Set.Icc 9300 9600), holds := upsilon_mass_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:572
+    -- PhysProof/Validation/ParticleZooTest.lean:573
     { datum := neutron_lifetime, band := (Set.Icc 870 890), holds := neutron_lifetime_consistent },
-    -- PhysProof/Validation/ParticleZooTest.lean:578
+    -- PhysProof/Validation/ParticleZooTest.lean:579
     { datum := muon_lifetime_us, band := (Set.Icc 2 (5/2)), holds := muon_lifetime_consistent },
     -- PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean:632
     { datum := cosmic_horizon_bousso_bound_log10, band := Set.Icc (122 : ℝ) 123, holds := cosmicHorizonBoussoBound_interval_in_unit_band },
