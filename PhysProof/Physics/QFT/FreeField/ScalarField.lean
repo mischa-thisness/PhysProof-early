@@ -1895,6 +1895,443 @@ theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
   rw [h_add, h_smul, hvac_sq, mul_one, hY_zero, add_zero]
   -- REFERENCE: Reed & Simon Vol. II, Prop X.44; Folland, QFT, §4.3
 
+/-! ### Segal field algebra, test-function linearity, and locality reduction (s978)
+
+This section bridges `segalFieldFn m hm f` on `ScalarFockSpace m hm` with the
+abstract Fock-space operator `BoseFockSpace.segalField` (`FockSpace.lean`),
+proves ℝ-linearity of `toComplexSchwartz`, `massShellRestrictionFn`,
+`massShellRestriction`, and `segalFieldFn` in the Schwartz test function `f`,
+establishes vacuum expectation values and symmetry on `scalarFPDomain m hm`,
+and proves that the operator-level locality condition (`freeScalarField_locality_axiom`)
+on `scalarFPDomain m hm` is equivalent to the one-particle Pauli–Jordan vanishing
+condition `Im ⟨f̃_m, g̃_m⟩_{L²(dΩ_m)} = 0` for spacelike-separated test functions.
+
+All declarations in this section are 100% pure-kernel (`[propext, Classical.choice, Quot.sound]`,
+no `sorryAx`, no project axioms). -/
+
+section SegalFieldAlgebraAndLocality
+
+/-- `toComplexSchwartz` maps the zero Schwartz function to zero. -/
+theorem toComplexSchwartz_zero :
+    toComplexSchwartz (0 : SchwartzSpace4) = 0 := by
+  ext x
+  change Complex.ofRealCLM ((0 : SchwartzSpace4) x) = 0
+  simp
+
+/-- `toComplexSchwartz` is additive. -/
+theorem toComplexSchwartz_add (f g : SchwartzSpace4) :
+    toComplexSchwartz (f + g) = toComplexSchwartz f + toComplexSchwartz g := by
+  ext x
+  change Complex.ofRealCLM ((f + g) x) =
+    Complex.ofRealCLM (f x) + Complex.ofRealCLM (g x)
+  simp
+
+/-- `toComplexSchwartz` commutes with negation. -/
+theorem toComplexSchwartz_neg (f : SchwartzSpace4) :
+    toComplexSchwartz (-f) = -toComplexSchwartz f := by
+  ext x
+  change Complex.ofRealCLM ((-f) x) = -Complex.ofRealCLM (f x)
+  simp
+
+/-- `toComplexSchwartz` commutes with subtraction. -/
+theorem toComplexSchwartz_sub (f g : SchwartzSpace4) :
+    toComplexSchwartz (f - g) = toComplexSchwartz f - toComplexSchwartz g := by
+  ext x
+  change Complex.ofRealCLM ((f - g) x) =
+    Complex.ofRealCLM (f x) - Complex.ofRealCLM (g x)
+  simp
+
+/-- `toComplexSchwartz` is ℝ-homogeneous (converting real scalar multiplication
+    to `(r : ℂ) • ·`). -/
+theorem toComplexSchwartz_smul (r : ℝ) (f : SchwartzSpace4) :
+    toComplexSchwartz (r • f) = (r : ℂ) • toComplexSchwartz f := by
+  ext x
+  change Complex.ofRealCLM ((r • f) x) = (r : ℂ) * Complex.ofRealCLM (f x)
+  simp
+
+/-- The mass-shell restriction function of `0 : SchwartzSpace4` is identically zero. -/
+theorem massShellRestrictionFn_zero (m : ℝ) (hm : 0 < m) :
+    massShellRestrictionFn m hm (0 : SchwartzSpace4) = 0 := by
+  ext p
+  simp [massShellRestrictionFn, toComplexSchwartz_zero]
+
+/-- The mass-shell restriction function is additive in the test function. -/
+theorem massShellRestrictionFn_add (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4) :
+    massShellRestrictionFn m hm (f + g) =
+      massShellRestrictionFn m hm f + massShellRestrictionFn m hm g := by
+  ext p
+  simp [massShellRestrictionFn, toComplexSchwartz_add, FourierTransform.fourierInv_add]
+
+/-- The mass-shell restriction function commutes with negation of the test function. -/
+theorem massShellRestrictionFn_neg (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+    massShellRestrictionFn m hm (-f) = -massShellRestrictionFn m hm f := by
+  ext p
+  have h := congr_fun (massShellRestrictionFn_add m hm f (-f)) p
+  rw [add_neg_cancel, massShellRestrictionFn_zero] at h
+  exact eq_neg_of_add_eq_zero_right h.symm
+
+/-- The mass-shell restriction function commutes with subtraction of test functions. -/
+theorem massShellRestrictionFn_sub (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4) :
+    massShellRestrictionFn m hm (f - g) =
+      massShellRestrictionFn m hm f - massShellRestrictionFn m hm g := by
+  rw [sub_eq_add_neg, massShellRestrictionFn_add, massShellRestrictionFn_neg, sub_eq_add_neg]
+
+/-- The mass-shell restriction function is ℝ-homogeneous in the test function. -/
+theorem massShellRestrictionFn_smul (m : ℝ) (hm : 0 < m) (r : ℝ) (f : SchwartzSpace4) :
+    massShellRestrictionFn m hm (r • f) = (r : ℂ) • massShellRestrictionFn m hm f := by
+  ext p
+  unfold massShellRestrictionFn
+  rw [toComplexSchwartz_smul, FourierTransform.fourierInv_smul]
+  rfl
+
+/-- The L² mass-shell restriction is additive in the test function. -/
+theorem massShellRestriction_add (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4) :
+    massShellRestriction m hm (f + g) =
+      massShellRestriction m hm f + massShellRestriction m hm g := by
+  change (massShellRestrictionFn_memLp m hm (f + g)).toLp
+      (massShellRestrictionFn m hm (f + g)) =
+    ((massShellRestrictionFn_memLp m hm f).toLp (massShellRestrictionFn m hm f) +
+     (massShellRestrictionFn_memLp m hm g).toLp (massShellRestrictionFn m hm g) :
+      MeasureTheory.Lp ℂ 2 (massShellMeasure m hm))
+  rw [← MeasureTheory.MemLp.toLp_add]
+  exact MeasureTheory.MemLp.toLp_congr _ _
+    (Filter.EventuallyEq.of_eq (massShellRestrictionFn_add m hm f g))
+
+/-- The L² mass-shell restriction of `0 : SchwartzSpace4` is the zero vector
+    in `OneParticleSpace m hm`. -/
+theorem massShellRestriction_zero (m : ℝ) (hm : 0 < m) :
+    massShellRestriction m hm (0 : SchwartzSpace4) = 0 := by
+  have h := massShellRestriction_add m hm 0 0
+  rw [add_zero] at h
+  exact add_left_cancel (h.symm.trans (add_zero _).symm)
+
+/-- The L² mass-shell restriction commutes with negation of the test function. -/
+theorem massShellRestriction_neg (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+    massShellRestriction m hm (-f) = -massShellRestriction m hm f := by
+  have h := massShellRestriction_add m hm f (-f)
+  rw [add_neg_cancel, massShellRestriction_zero] at h
+  exact eq_neg_of_add_eq_zero_right h.symm
+
+/-- The L² mass-shell restriction commutes with subtraction of test functions. -/
+theorem massShellRestriction_sub (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4) :
+    massShellRestriction m hm (f - g) =
+      massShellRestriction m hm f - massShellRestriction m hm g := by
+  rw [sub_eq_add_neg, massShellRestriction_add, massShellRestriction_neg, sub_eq_add_neg]
+
+/-- The L² mass-shell restriction is ℝ-homogeneous in the test function. -/
+theorem massShellRestriction_smul (m : ℝ) (hm : 0 < m) (r : ℝ) (f : SchwartzSpace4) :
+    massShellRestriction m hm (r • f) = (r : ℂ) • massShellRestriction m hm f := by
+  change (massShellRestrictionFn_memLp m hm (r • f)).toLp
+      (massShellRestrictionFn m hm (r • f)) =
+    ((r : ℂ) • (massShellRestrictionFn_memLp m hm f).toLp (massShellRestrictionFn m hm f) :
+      MeasureTheory.Lp ℂ 2 (massShellMeasure m hm))
+  rw [← MeasureTheory.MemLp.toLp_const_smul]
+  exact MeasureTheory.MemLp.toLp_congr _ _
+    (Filter.EventuallyEq.of_eq (massShellRestrictionFn_smul m hm r f))
+
+/-- `segalFieldFn m hm f` is definitionally
+    `BoseFockSpace.segalField (massShellRestriction m hm f)`. -/
+theorem segalFieldFn_eq_segalField (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4)
+    (x : ScalarFockSpace m hm) :
+    segalFieldFn m hm f x =
+      BoseFockSpace.segalField (massShellRestriction m hm f) x :=
+  rfl
+
+/-- The Segal field operator maps the zero Fock vector to zero. -/
+theorem segalFieldFn_zero_state (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+    segalFieldFn m hm f (0 : ScalarFockSpace m hm) = 0 :=
+  BoseFockSpace.segalField_map_zero (massShellRestriction m hm f)
+
+/-- The Segal field operator commutes with state negation on the finite-particle domain. -/
+theorem segalFieldFn_map_neg (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4)
+    {x : ScalarFockSpace m hm} (hx : x ∈ scalarFPDomain m hm) :
+    segalFieldFn m hm f (-x) = -segalFieldFn m hm f x :=
+  BoseFockSpace.segalField_map_neg (massShellRestriction m hm f) hx
+
+/-- The Segal field operator preserves state subtraction on the finite-particle domain. -/
+theorem segalFieldFn_map_sub (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4)
+    {x y : ScalarFockSpace m hm}
+    (hx : x ∈ scalarFPDomain m hm) (hy : y ∈ scalarFPDomain m hm) :
+    segalFieldFn m hm f (x - y) = segalFieldFn m hm f x - segalFieldFn m hm f y :=
+  BoseFockSpace.segalField_map_sub (massShellRestriction m hm f) hx hy
+
+/-- Smearing the Segal field with the zero test function produces the zero operator
+    on Fock space. -/
+theorem segalFieldFn_zero_test (m : ℝ) (hm : 0 < m) (x : ScalarFockSpace m hm) :
+    segalFieldFn m hm (0 : SchwartzSpace4) x = 0 := by
+  change BoseFockSpace.segalField (massShellRestriction m hm 0) x = 0
+  rw [massShellRestriction_zero]
+  exact BoseFockSpace.segalField_zero x
+
+/-- On the finite-particle domain, the smeared Segal field is additive in the test function:
+    `φ(f + g) Ψ = φ(f) Ψ + φ(g) Ψ`. -/
+theorem segalFieldFn_add_test (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4)
+    {x : ScalarFockSpace m hm} (hx : x ∈ scalarFPDomain m hm) :
+    segalFieldFn m hm (f + g) x = segalFieldFn m hm f x + segalFieldFn m hm g x := by
+  change BoseFockSpace.segalField (massShellRestriction m hm (f + g)) x =
+    BoseFockSpace.segalField (massShellRestriction m hm f) x +
+    BoseFockSpace.segalField (massShellRestriction m hm g) x
+  rw [massShellRestriction_add]
+  exact BoseFockSpace.segalField_add_left
+    (massShellRestriction m hm f) (massShellRestriction m hm g) hx
+
+/-- On the finite-particle domain, the smeared Segal field commutes with negation
+    of the test function: `φ(-f) Ψ = -φ(f) Ψ`. -/
+theorem segalFieldFn_neg_test (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4)
+    {x : ScalarFockSpace m hm} (hx : x ∈ scalarFPDomain m hm) :
+    segalFieldFn m hm (-f) x = -segalFieldFn m hm f x := by
+  change BoseFockSpace.segalField (massShellRestriction m hm (-f)) x =
+    -BoseFockSpace.segalField (massShellRestriction m hm f) x
+  rw [massShellRestriction_neg]
+  exact BoseFockSpace.segalField_neg (massShellRestriction m hm f) hx
+
+/-- On the finite-particle domain, the smeared Segal field preserves subtraction
+    of test functions: `φ(f - g) Ψ = φ(f) Ψ - φ(g) Ψ`. -/
+theorem segalFieldFn_sub_test (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4)
+    {x : ScalarFockSpace m hm} (hx : x ∈ scalarFPDomain m hm) :
+    segalFieldFn m hm (f - g) x = segalFieldFn m hm f x - segalFieldFn m hm g x := by
+  have h1 := segalFieldFn_add_test m hm f (-g) hx
+  have h2 := segalFieldFn_neg_test m hm g hx
+  rw [← sub_eq_add_neg] at h1
+  exact h1.trans (by rw [h2, ← sub_eq_add_neg])
+
+/-- On the finite-particle domain, the smeared Segal field is ℝ-linear in the test function:
+    `φ(r • f) Ψ = (r : ℂ) • φ(f) Ψ`. -/
+theorem segalFieldFn_smul_test (m : ℝ) (hm : 0 < m) (r : ℝ) (f : SchwartzSpace4)
+    {x : ScalarFockSpace m hm} (hx : x ∈ scalarFPDomain m hm) :
+    segalFieldFn m hm (r • f) x = (r : ℂ) • segalFieldFn m hm f x := by
+  change BoseFockSpace.segalField (massShellRestriction m hm (r • f)) x =
+    (r : ℂ) • BoseFockSpace.segalField (massShellRestriction m hm f) x
+  rw [massShellRestriction_smul]
+  exact BoseFockSpace.segalField_smul_real r (massShellRestriction m hm f) hx
+
+/-- The smeared Segal field operator is symmetric on `scalarFPDomain m hm`:
+    `⟨φ(f) x, y⟩ = ⟨x, φ(f) y⟩`. -/
+theorem segalFieldFn_symmetric (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4)
+    {x y : ScalarFockSpace m hm}
+    (hx : x ∈ scalarFPDomain m hm) (hy : y ∈ scalarFPDomain m hm) :
+    @inner ℂ (ScalarFockSpace m hm) _ (segalFieldFn m hm f x) y =
+      @inner ℂ (ScalarFockSpace m hm) _ x (segalFieldFn m hm f y) :=
+  BoseFockSpace.segalField_symmetric (massShellRestriction m hm f) hx hy
+
+/-- The one-point vacuum expectation value of the free scalar field vanishes:
+    `⟨Ω, φ(f) Ω⟩ = 0`. -/
+theorem segalFieldFn_vacuum_vev_zero (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+    @inner ℂ (ScalarFockSpace m hm) _
+      (BoseFockSpace.vacuum (OneParticleSpace m hm))
+      (segalFieldFn m hm f (BoseFockSpace.vacuum (OneParticleSpace m hm))) = 0 :=
+  BoseFockSpace.segalField_vacuum_vev_zero (massShellRestriction m hm f)
+
+/-- The inner product of one-particle states created from the vacuum by `φ(f)` and `φ(g)`
+    equals the mass-shell L² inner product `⟨f̃_m, g̃_m⟩`:
+    `⟨φ(f) Ω, φ(g) Ω⟩ = ⟨f̃_m, g̃_m⟩`. -/
+theorem segalFieldFn_vacuum_inner_eq (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4) :
+    @inner ℂ (ScalarFockSpace m hm) _
+      (segalFieldFn m hm f (BoseFockSpace.vacuum (OneParticleSpace m hm)))
+      (segalFieldFn m hm g (BoseFockSpace.vacuum (OneParticleSpace m hm))) =
+    @inner ℂ (OneParticleSpace m hm) _
+      (massShellRestriction m hm f) (massShellRestriction m hm g) :=
+  BoseFockSpace.segalField_vacuum_inner_eq
+    (massShellRestriction m hm f) (massShellRestriction m hm g)
+
+/-- Acting with `φ(f)` on the Fock vacuum is an isometry from the mass-shell L² space:
+    `‖φ(f) Ω‖ = ‖f̃_m‖`. -/
+theorem segalFieldFn_vacuum_norm (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+    ‖segalFieldFn m hm f (BoseFockSpace.vacuum (OneParticleSpace m hm))‖ =
+      ‖massShellRestriction m hm f‖ :=
+  BoseFockSpace.segalField_vacuum_norm (massShellRestriction m hm f)
+
+/-- **Canonical commutation relation for the smeared free scalar field
+    on `scalarFPDomain m hm`:**
+    `[φ(f), φ(g)] Ψ = (⟨f̃_m, g̃_m⟩ - ⟨g̃_m, f̃_m⟩) • Ψ`. -/
+theorem segalFieldFn_commutator (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4)
+    {x : ScalarFockSpace m hm} (hx : x ∈ scalarFPDomain m hm) :
+    segalFieldFn m hm f (segalFieldFn m hm g x) -
+      segalFieldFn m hm g (segalFieldFn m hm f x) =
+    (@inner ℂ (OneParticleSpace m hm) _
+        (massShellRestriction m hm f) (massShellRestriction m hm g) -
+      @inner ℂ (OneParticleSpace m hm) _
+        (massShellRestriction m hm g) (massShellRestriction m hm f)) • x :=
+  BoseFockSpace.segalField_commutator
+    (massShellRestriction m hm f) (massShellRestriction m hm g) hx
+
+/-- For any two vectors `u, v` in the complex one-particle Hilbert space, the antisymmetrized
+    inner product `⟨u, v⟩ - ⟨v, u⟩` equals `2i · Im ⟨u, v⟩`. -/
+theorem oneParticle_inner_sub_swap_eq_two_I_mul_im (m : ℝ) (hm : 0 < m)
+    (u v : OneParticleSpace m hm) :
+    @inner ℂ (OneParticleSpace m hm) _ u v - @inner ℂ (OneParticleSpace m hm) _ v u =
+      (2 : ℂ) * Complex.I * ↑(@inner ℂ (OneParticleSpace m hm) _ u v).im := by
+  have h : ∀ z : ℂ, z - starRingEnd ℂ z = (2 : ℂ) * Complex.I * ↑z.im := by
+    intro z
+    apply Complex.ext
+    · simp [Complex.sub_re, Complex.mul_re, Complex.mul_im]
+    · simp [Complex.sub_im, Complex.mul_re, Complex.mul_im]
+      ring
+  rw [← inner_conj_symm v u]
+  exact h (@inner ℂ (OneParticleSpace m hm) _ u v)
+
+/-- Two one-particle vectors `u, v` have symmetric inner product `⟨u, v⟩ = ⟨v, u⟩`
+    if and only if `Im ⟨u, v⟩ = 0`. -/
+theorem oneParticle_inner_eq_swap_iff_im_eq_zero (m : ℝ) (hm : 0 < m)
+    (u v : OneParticleSpace m hm) :
+    @inner ℂ (OneParticleSpace m hm) _ u v = @inner ℂ (OneParticleSpace m hm) _ v u ↔
+      (@inner ℂ (OneParticleSpace m hm) _ u v).im = 0 := by
+  rw [← sub_eq_zero, oneParticle_inner_sub_swap_eq_two_I_mul_im]
+  simp [Complex.I_ne_zero]
+
+/-- **Pauli–Jordan form of the Segal field commutator on `scalarFPDomain m hm`:**
+    `[φ(f), φ(g)] Ψ = (2i · Im ⟨f̃_m, g̃_m⟩) • Ψ`. -/
+theorem segalFieldFn_commutator_eq_two_I_im_smul (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4)
+    {x : ScalarFockSpace m hm} (hx : x ∈ scalarFPDomain m hm) :
+    segalFieldFn m hm f (segalFieldFn m hm g x) -
+      segalFieldFn m hm g (segalFieldFn m hm f x) =
+    ((2 : ℂ) * Complex.I *
+      ↑(@inner ℂ (OneParticleSpace m hm) _
+        (massShellRestriction m hm f) (massShellRestriction m hm g)).im) • x := by
+  rw [← oneParticle_inner_sub_swap_eq_two_I_mul_im]
+  exact segalFieldFn_commutator m hm f g hx
+
+/-- Vacuum expectation value of the commutator `[φ(f), φ(g)]`:
+    `⟨Ω, [φ(f), φ(g)] Ω⟩ = 2i · Im ⟨f̃_m, g̃_m⟩`. -/
+theorem segalFieldFn_commutator_vacuum_vev (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4) :
+    @inner ℂ (ScalarFockSpace m hm) _
+      (BoseFockSpace.vacuum (OneParticleSpace m hm))
+      (segalFieldFn m hm f
+          (segalFieldFn m hm g (BoseFockSpace.vacuum (OneParticleSpace m hm))) -
+        segalFieldFn m hm g
+          (segalFieldFn m hm f (BoseFockSpace.vacuum (OneParticleSpace m hm)))) =
+    (2 : ℂ) * Complex.I *
+      ↑(@inner ℂ (OneParticleSpace m hm) _
+        (massShellRestriction m hm f) (massShellRestriction m hm g)).im := by
+  set vac : BoseFockSpace (OneParticleSpace m hm) :=
+    BoseFockSpace.vacuum (OneParticleSpace m hm)
+  set cc : ℂ := (2 : ℂ) * Complex.I *
+    ↑(@inner ℂ (OneParticleSpace m hm) _
+      (massShellRestriction m hm f) (massShellRestriction m hm g)).im
+  have hcomm : segalFieldFn m hm f (segalFieldFn m hm g vac) -
+      segalFieldFn m hm g (segalFieldFn m hm f vac) = cc • vac :=
+    segalFieldFn_commutator_eq_two_I_im_smul m hm f g
+      (BoseFockSpace.vacuum_mem_finiteParticle (OneParticleSpace m hm))
+  rw [hcomm]
+  change @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _ vac (cc • vac) = cc
+  rw [inner_smul_right, inner_self_eq_norm_sq_to_K,
+    BoseFockSpace.vacuum_norm (OneParticleSpace m hm)]
+  simp
+
+/-- **Necessary and sufficient condition for smeared Segal fields to commute
+    on `scalarFPDomain m hm`:**
+    `φ(f)` and `φ(g)` commute on all finite-particle states if and only if
+    `Im ⟨f̃_m, g̃_m⟩ = 0`. -/
+theorem segalFieldFn_commute_iff_im_inner_eq_zero (m : ℝ) (hm : 0 < m)
+    (f g : SchwartzSpace4) :
+    (∀ x ∈ scalarFPDomain m hm,
+      segalFieldFn m hm f (segalFieldFn m hm g x) =
+        segalFieldFn m hm g (segalFieldFn m hm f x)) ↔
+    (@inner ℂ (OneParticleSpace m hm) _
+      (massShellRestriction m hm f) (massShellRestriction m hm g)).im = 0 := by
+  rw [← oneParticle_inner_eq_swap_iff_im_eq_zero]
+  constructor
+  · intro hcomm
+    by_contra hne
+    exact BoseFockSpace.segalField_noncomm_of_inner_ne
+      (massShellRestriction m hm f) (massShellRestriction m hm g) hne
+      (hcomm (BoseFockSpace.vacuum (OneParticleSpace m hm))
+        (BoseFockSpace.vacuum_mem_finiteParticle (OneParticleSpace m hm)))
+  · intro heq x hx
+    exact BoseFockSpace.segalField_comm_of_inner_eq
+      (massShellRestriction m hm f) (massShellRestriction m hm g) heq hx
+
+/-- **Reduction of `freeScalarField_locality_axiom` to the one-particle
+    Pauli–Jordan identity:**
+    the Fock-space locality statement (commutation of `segalFieldFn m hm f` and
+    `segalFieldFn m hm g` on `scalarFPDomain m hm` for spacelike-separated test
+    functions `f, g`) is equivalent to the vanishing of the imaginary part of the
+    mass-shell inner product `Im ⟨f̃_m, g̃_m⟩_{L²(dΩ_m)} = 0` for all
+    spacelike-separated `f, g`. -/
+theorem freeScalarField_locality_iff_im_massShell_inner_eq_zero (m : ℝ) (hm : 0 < m) :
+    (∀ (_α _β : Unit) (f g : SchwartzSpace4),
+      (∀ (x y : EuclideanSpace ℝ (Fin 4)),
+        f.toFun x ≠ 0 → g.toFun y ≠ 0 →
+        lorentzInner (WithLp.equiv 2 (Fin 4 → ℝ) x - WithLp.equiv 2 (Fin 4 → ℝ) y)
+                     (WithLp.equiv 2 (Fin 4 → ℝ) x - WithLp.equiv 2 (Fin 4 → ℝ) y) > 0) →
+      ∀ (x : ScalarFockSpace m hm), x ∈ scalarFPDomain m hm →
+        segalFieldFn m hm f (segalFieldFn m hm g x) =
+        segalFieldFn m hm g (segalFieldFn m hm f x)) ↔
+    (∀ (f g : SchwartzSpace4),
+      (∀ (x y : EuclideanSpace ℝ (Fin 4)),
+        f.toFun x ≠ 0 → g.toFun y ≠ 0 →
+        lorentzInner (WithLp.equiv 2 (Fin 4 → ℝ) x - WithLp.equiv 2 (Fin 4 → ℝ) y)
+                     (WithLp.equiv 2 (Fin 4 → ℝ) x - WithLp.equiv 2 (Fin 4 → ℝ) y) > 0) →
+      (@inner ℂ (OneParticleSpace m hm) _
+        (massShellRestriction m hm f) (massShellRestriction m hm g)).im = 0) := by
+  constructor
+  · intro hloc f g hsep
+    exact (segalFieldFn_commute_iff_im_inner_eq_zero m hm f g).mp (hloc () () f g hsep)
+  · intro him _ _ f g hsep
+    exact (segalFieldFn_commute_iff_im_inner_eq_zero m hm f g).mpr (him f g hsep)
+
+-- Inline #check and concrete m = 1 instantiations (Core Principle 6)
+#check @toComplexSchwartz_zero
+#check @toComplexSchwartz_add
+#check @toComplexSchwartz_neg
+#check @toComplexSchwartz_sub
+#check @toComplexSchwartz_smul
+#check @massShellRestrictionFn_zero
+#check @massShellRestrictionFn_add
+#check @massShellRestrictionFn_neg
+#check @massShellRestrictionFn_sub
+#check @massShellRestrictionFn_smul
+#check @massShellRestriction_zero
+#check @massShellRestriction_add
+#check @massShellRestriction_neg
+#check @massShellRestriction_sub
+#check @massShellRestriction_smul
+#check @segalFieldFn_eq_segalField
+#check @segalFieldFn_zero_state
+#check @segalFieldFn_map_neg
+#check @segalFieldFn_map_sub
+#check @segalFieldFn_zero_test
+#check @segalFieldFn_add_test
+#check @segalFieldFn_neg_test
+#check @segalFieldFn_sub_test
+#check @segalFieldFn_smul_test
+#check @segalFieldFn_symmetric
+#check @segalFieldFn_vacuum_vev_zero
+#check @segalFieldFn_vacuum_inner_eq
+#check @segalFieldFn_vacuum_norm
+#check @segalFieldFn_commutator
+#check @oneParticle_inner_sub_swap_eq_two_I_mul_im
+#check @oneParticle_inner_eq_swap_iff_im_eq_zero
+#check @segalFieldFn_commutator_eq_two_I_im_smul
+#check @segalFieldFn_commutator_vacuum_vev
+#check @segalFieldFn_commute_iff_im_inner_eq_zero
+#check @freeScalarField_locality_iff_im_massShell_inner_eq_zero
+
+example : massShellRestriction 1 one_pos (0 : SchwartzSpace4) = 0 :=
+  massShellRestriction_zero 1 one_pos
+
+example (x : ScalarFockSpace 1 one_pos) :
+    segalFieldFn 1 one_pos (0 : SchwartzSpace4) x = 0 :=
+  segalFieldFn_zero_test 1 one_pos x
+
+example (f : SchwartzSpace4) :
+    @inner ℂ (ScalarFockSpace 1 one_pos) _
+      (BoseFockSpace.vacuum (OneParticleSpace 1 one_pos))
+      (segalFieldFn 1 one_pos f
+        (BoseFockSpace.vacuum (OneParticleSpace 1 one_pos))) = 0 :=
+  segalFieldFn_vacuum_vev_zero 1 one_pos f
+
+example (f g : SchwartzSpace4) :
+    (∀ x ∈ scalarFPDomain 1 one_pos,
+      segalFieldFn 1 one_pos f (segalFieldFn 1 one_pos g x) =
+        segalFieldFn 1 one_pos g (segalFieldFn 1 one_pos f x)) ↔
+    (@inner ℂ (OneParticleSpace 1 one_pos) _
+      (massShellRestriction 1 one_pos f)
+      (massShellRestriction 1 one_pos g)).im = 0 :=
+  segalFieldFn_commute_iff_im_inner_eq_zero 1 one_pos f g
+
+end SegalFieldAlgebraAndLocality
+
 -- @audit type:axiom-trace: inspect the measured closure below. The identity and
 -- self-adjointness assumptions were derived from surviving free-field assumptions
 -- on 2026-10-18; this remains an axiom-backed construction with no sorryAx.
@@ -1961,6 +2398,77 @@ assert_pure_kernel freeScalarField_fieldMap_map_add_yields_false
 assert_pure_kernel segalFieldFn_map_add
 assert_pure_kernel segalFieldFn_mem_fp
 assert_pure_kernel segalFieldFn_vacuum
+-- s978: SegalFieldAlgebraAndLocality pure-kernel and sorry-free guards
+assert_no_sorry toComplexSchwartz_zero
+assert_no_sorry toComplexSchwartz_add
+assert_no_sorry toComplexSchwartz_neg
+assert_no_sorry toComplexSchwartz_sub
+assert_no_sorry toComplexSchwartz_smul
+assert_no_sorry massShellRestrictionFn_zero
+assert_no_sorry massShellRestrictionFn_add
+assert_no_sorry massShellRestrictionFn_neg
+assert_no_sorry massShellRestrictionFn_sub
+assert_no_sorry massShellRestrictionFn_smul
+assert_no_sorry massShellRestriction_zero
+assert_no_sorry massShellRestriction_add
+assert_no_sorry massShellRestriction_neg
+assert_no_sorry massShellRestriction_sub
+assert_no_sorry massShellRestriction_smul
+assert_no_sorry segalFieldFn_eq_segalField
+assert_no_sorry segalFieldFn_zero_state
+assert_no_sorry segalFieldFn_map_neg
+assert_no_sorry segalFieldFn_map_sub
+assert_no_sorry segalFieldFn_zero_test
+assert_no_sorry segalFieldFn_add_test
+assert_no_sorry segalFieldFn_neg_test
+assert_no_sorry segalFieldFn_sub_test
+assert_no_sorry segalFieldFn_smul_test
+assert_no_sorry segalFieldFn_symmetric
+assert_no_sorry segalFieldFn_vacuum_vev_zero
+assert_no_sorry segalFieldFn_vacuum_inner_eq
+assert_no_sorry segalFieldFn_vacuum_norm
+assert_no_sorry segalFieldFn_commutator
+assert_no_sorry oneParticle_inner_sub_swap_eq_two_I_mul_im
+assert_no_sorry oneParticle_inner_eq_swap_iff_im_eq_zero
+assert_no_sorry segalFieldFn_commutator_eq_two_I_im_smul
+assert_no_sorry segalFieldFn_commutator_vacuum_vev
+assert_no_sorry segalFieldFn_commute_iff_im_inner_eq_zero
+assert_no_sorry freeScalarField_locality_iff_im_massShell_inner_eq_zero
+assert_pure_kernel toComplexSchwartz_zero
+assert_pure_kernel toComplexSchwartz_add
+assert_pure_kernel toComplexSchwartz_neg
+assert_pure_kernel toComplexSchwartz_sub
+assert_pure_kernel toComplexSchwartz_smul
+assert_pure_kernel massShellRestrictionFn_zero
+assert_pure_kernel massShellRestrictionFn_add
+assert_pure_kernel massShellRestrictionFn_neg
+assert_pure_kernel massShellRestrictionFn_sub
+assert_pure_kernel massShellRestrictionFn_smul
+assert_pure_kernel massShellRestriction_zero
+assert_pure_kernel massShellRestriction_add
+assert_pure_kernel massShellRestriction_neg
+assert_pure_kernel massShellRestriction_sub
+assert_pure_kernel massShellRestriction_smul
+assert_pure_kernel segalFieldFn_eq_segalField
+assert_pure_kernel segalFieldFn_zero_state
+assert_pure_kernel segalFieldFn_map_neg
+assert_pure_kernel segalFieldFn_map_sub
+assert_pure_kernel segalFieldFn_zero_test
+assert_pure_kernel segalFieldFn_add_test
+assert_pure_kernel segalFieldFn_neg_test
+assert_pure_kernel segalFieldFn_sub_test
+assert_pure_kernel segalFieldFn_smul_test
+assert_pure_kernel segalFieldFn_symmetric
+assert_pure_kernel segalFieldFn_vacuum_vev_zero
+assert_pure_kernel segalFieldFn_vacuum_inner_eq
+assert_pure_kernel segalFieldFn_vacuum_norm
+assert_pure_kernel segalFieldFn_commutator
+assert_pure_kernel oneParticle_inner_sub_swap_eq_two_I_mul_im
+assert_pure_kernel oneParticle_inner_eq_swap_iff_im_eq_zero
+assert_pure_kernel segalFieldFn_commutator_eq_two_I_im_smul
+assert_pure_kernel segalFieldFn_commutator_vacuum_vev
+assert_pure_kernel segalFieldFn_commute_iff_im_inner_eq_zero
+assert_pure_kernel freeScalarField_locality_iff_im_massShell_inner_eq_zero
 assert_no_sorry freeScalarField
 #print axioms freeScalarField
 -- These identifier-based pins fail if either retired theorem becomes an axiom again.
@@ -1968,3 +2476,4 @@ assert_not_axiom freeScalarField uses freeScalarField_poincareRep_one_axiom
 assert_not_axiom freeScalarField uses freeScalarField_momentum_selfAdjoint_axiom
 end PhysProof
 -- ============================================================
+
