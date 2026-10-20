@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_fingerprint": "72c6bd3b92bac2a20574c2bb3497d0e6eadaf3b2d2f1e2e461f3171ff989f207",
+  "source_fingerprint": "3c3240face53bbd63e6a0316543ddec7d4e9abbdcd88d7746a473931a3a5de84",
   "hub": {
     "name": "PhysProof.unified_validation_with_quantum_protocols",
     "file": "PhysProof/Validation/Unified.lean",
@@ -38,8 +38,8 @@
   "counts": {
     "rows": 365,
     "registered": 261,
-    "reviewed": 46,
-    "source_audited": 10,
+    "reviewed": 62,
+    "source_audited": 2,
     "predictions": 249,
     "bands": 60,
     "refutations": 88,
@@ -103,7 +103,7 @@
           "reference": "Mischa & Claude, Participatory Proof §4.1 (2026)",
           "doi": ""
         },
-        "current": true,
+        "current": false,
         "primary_sources": [],
         "steps": [
           {
@@ -141,6 +141,16 @@
           "name": "PhysProof.awareness_A3_matches_derived",
           "file": "PhysProof/Validation/AwarenessTest.lean",
           "line": 341
+        },
+        {
+          "name": "PhysProof.aware_val_A1_closure_witness_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 647
+        },
+        {
+          "name": "PhysProof.aware_val_A2_A4_capstone_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 666
         }
       ],
       "review_status": "unreviewed",
@@ -218,6 +228,16 @@
           "name": "PhysProof.awareness_A3_matches_derived",
           "file": "PhysProof/Validation/AwarenessTest.lean",
           "line": 341
+        },
+        {
+          "name": "PhysProof.aware_val_A1_closure_witness_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 647
+        },
+        {
+          "name": "PhysProof.aware_val_A2_A4_capstone_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 666
         }
       ],
       "review_status": "unreviewed",
@@ -288,6 +308,16 @@
           "name": "PhysProof.awareness_A3_matches_derived",
           "file": "PhysProof/Validation/AwarenessTest.lean",
           "line": 341
+        },
+        {
+          "name": "PhysProof.aware_val_A1_closure_witness_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 647
+        },
+        {
+          "name": "PhysProof.aware_val_A2_A4_capstone_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 666
         }
       ],
       "review_status": "unreviewed",
@@ -358,6 +388,16 @@
           "name": "PhysProof.awareness_A3_matches_derived",
           "file": "PhysProof/Validation/AwarenessTest.lean",
           "line": 341
+        },
+        {
+          "name": "PhysProof.aware_val_A1_closure_witness_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 647
+        },
+        {
+          "name": "PhysProof.aware_val_A2_A4_capstone_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 666
         }
       ],
       "review_status": "unreviewed",
@@ -430,7 +470,7 @@
           "reference": "K.P. Huber & G. Herzberg, Molecular Spectra and Molecular Structure IV (1979), via NIST Chemistry WebBook",
           "doi": "10.1007/978-1-4757-0961-2"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [
           {
             "label": "NIST Chemistry WebBook: carbon monoxide",
@@ -487,6 +527,16 @@
           "name": "PhysProof.co_harmonic_prediction_matches_derived",
           "file": "PhysProof/Validation/COVibrationTest.lean",
           "line": 225
+        },
+        {
+          "name": "PhysProof.covib_dunham_ratio_matches_derived",
+          "file": "PhysProof/Validation/COVibrationTest.lean",
+          "line": 274
+        },
+        {
+          "name": "PhysProof.covib_anharmonic_deficit_matches_derived",
+          "file": "PhysProof/Validation/COVibrationTest.lean",
+          "line": 297
         }
       ],
       "review_status": "unreviewed",
@@ -2391,10 +2441,48 @@
           "name": "PhysProof.dolev_fraction_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
           "line": 633
+        },
+        {
+          "name": "PhysProof.fqhe_val_flux_pumping_bands_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 720
+        },
+        {
+          "name": "PhysProof.fqhe_val_partition_noise_inference_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 746
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.inferred_charge_eq",
+          "file": "PhysProof/Physics/CondensedMatter/PartitionNoise.lean",
+          "line": 195,
+          "role": "law",
+          "label": "Binomial quantum-point-contact shot-noise Fano ratio recovers quasiparticle charge q"
+        },
+        {
+          "name": "PhysProof.fqhe_val_flux_pumping_bands_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 720,
+          "role": "prediction",
+          "label": "Adiabatic flux-pumped charges e/3 and e/4 match Laughlin, de Picciotto, and Dolev intervals"
+        },
+        {
+          "name": "PhysProof.fqhe_val_partition_noise_inference_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 746,
+          "role": "bridge",
+          "label": "Shot-noise inferredCharge for q = 1/3 and q = 1/4 matches stored intervals and excludes q = 1"
+        },
+        {
+          "name": "PhysProof.fqhe_outside_laughlin_band_falsified",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 279,
+          "role": "robustness",
+          "label": "Unfractionated integer electron charge band [0.9, 1.1] e is falsified by nu = 1/3 datum"
+        },
         {
           "name": "PhysProof.depicciotto_1997_fqhe_quasiparticle_charge_third",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
@@ -2418,7 +2506,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the Laughlin adiabatic flux-insertion law Q = nu e (Delta Phi / Phi_0) and the binomial quantum-point-contact shot-noise partition identity S_I = 2 q I <T(1 - T)>, one flux quantum at nu = 1/3 pumps charge e/3 inside the Laughlin and de Picciotto et al. (1997) intervals, a half-fluxon in the paired nu = 5/2 state pumps charge e/4 inside the Dolev et al. (2008) interval, and unfractionated charge q = 1 is excluded.",
+        "inputs_note": "The de Picciotto et al. (1997) nu = 1/3 shot-noise charge, Dolev et al. (2008) nu = 5/2 shot-noise charge, and Laughlin (1983) fractional filling benchmark are external inputs.",
+        "limits": "The derivation combines topological flux-quantum adiabatic pumping with zero-temperature binomial partition noise; finite-temperature Johnson-Nyquist crossover and edge-mode Luttinger renormalization are treated in ThermalPartitionBridge."
+      }
     },
     {
       "name": "dolev_2008_fqhe_quasiparticle_charge_quarter",
@@ -2466,10 +2561,48 @@
           "name": "PhysProof.dolev_fraction_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
           "line": 633
+        },
+        {
+          "name": "PhysProof.fqhe_val_flux_pumping_bands_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 720
+        },
+        {
+          "name": "PhysProof.fqhe_val_partition_noise_inference_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 746
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.inferred_charge_eq",
+          "file": "PhysProof/Physics/CondensedMatter/PartitionNoise.lean",
+          "line": 195,
+          "role": "law",
+          "label": "Binomial quantum-point-contact shot-noise Fano ratio recovers quasiparticle charge q"
+        },
+        {
+          "name": "PhysProof.fqhe_val_flux_pumping_bands_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 720,
+          "role": "prediction",
+          "label": "Adiabatic flux-pumped charges e/3 and e/4 match Laughlin, de Picciotto, and Dolev intervals"
+        },
+        {
+          "name": "PhysProof.fqhe_val_partition_noise_inference_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 746,
+          "role": "bridge",
+          "label": "Shot-noise inferredCharge for q = 1/3 and q = 1/4 matches stored intervals and excludes q = 1"
+        },
+        {
+          "name": "PhysProof.fqhe_outside_laughlin_band_falsified",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 279,
+          "role": "robustness",
+          "label": "Unfractionated integer electron charge band [0.9, 1.1] e is falsified by nu = 1/3 datum"
+        },
         {
           "name": "PhysProof.dolev_2008_fqhe_quasiparticle_charge_quarter",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
@@ -2493,7 +2626,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the Laughlin adiabatic flux-insertion law Q = nu e (Delta Phi / Phi_0) and the binomial quantum-point-contact shot-noise partition identity S_I = 2 q I <T(1 - T)>, one flux quantum at nu = 1/3 pumps charge e/3 inside the Laughlin and de Picciotto et al. (1997) intervals, a half-fluxon in the paired nu = 5/2 state pumps charge e/4 inside the Dolev et al. (2008) interval, and unfractionated charge q = 1 is excluded.",
+        "inputs_note": "The de Picciotto et al. (1997) nu = 1/3 shot-noise charge, Dolev et al. (2008) nu = 5/2 shot-noise charge, and Laughlin (1983) fractional filling benchmark are external inputs.",
+        "limits": "The derivation combines topological flux-quantum adiabatic pumping with zero-temperature binomial partition noise; finite-temperature Johnson-Nyquist crossover and edge-mode Luttinger renormalization are treated in ThermalPartitionBridge."
+      }
     },
     {
       "name": "laughlin_1983_fqhe_fractional_charge_third",
@@ -2541,10 +2681,48 @@
           "name": "PhysProof.dolev_fraction_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
           "line": 633
+        },
+        {
+          "name": "PhysProof.fqhe_val_flux_pumping_bands_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 720
+        },
+        {
+          "name": "PhysProof.fqhe_val_partition_noise_inference_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 746
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.inferred_charge_eq",
+          "file": "PhysProof/Physics/CondensedMatter/PartitionNoise.lean",
+          "line": 195,
+          "role": "law",
+          "label": "Binomial quantum-point-contact shot-noise Fano ratio recovers quasiparticle charge q"
+        },
+        {
+          "name": "PhysProof.fqhe_val_flux_pumping_bands_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 720,
+          "role": "prediction",
+          "label": "Adiabatic flux-pumped charges e/3 and e/4 match Laughlin, de Picciotto, and Dolev intervals"
+        },
+        {
+          "name": "PhysProof.fqhe_val_partition_noise_inference_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 746,
+          "role": "bridge",
+          "label": "Shot-noise inferredCharge for q = 1/3 and q = 1/4 matches stored intervals and excludes q = 1"
+        },
+        {
+          "name": "PhysProof.fqhe_outside_laughlin_band_falsified",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 279,
+          "role": "robustness",
+          "label": "Unfractionated integer electron charge band [0.9, 1.1] e is falsified by nu = 1/3 datum"
+        },
         {
           "name": "PhysProof.laughlin_1983_fqhe_fractional_charge_third",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
@@ -2568,7 +2746,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the Laughlin adiabatic flux-insertion law Q = nu e (Delta Phi / Phi_0) and the binomial quantum-point-contact shot-noise partition identity S_I = 2 q I <T(1 - T)>, one flux quantum at nu = 1/3 pumps charge e/3 inside the Laughlin and de Picciotto et al. (1997) intervals, a half-fluxon in the paired nu = 5/2 state pumps charge e/4 inside the Dolev et al. (2008) interval, and unfractionated charge q = 1 is excluded.",
+        "inputs_note": "The de Picciotto et al. (1997) nu = 1/3 shot-noise charge, Dolev et al. (2008) nu = 5/2 shot-noise charge, and Laughlin (1983) fractional filling benchmark are external inputs.",
+        "limits": "The derivation combines topological flux-quantum adiabatic pumping with zero-temperature binomial partition noise; finite-temperature Johnson-Nyquist crossover and edge-mode Luttinger renormalization are treated in ThermalPartitionBridge."
+      }
     },
     {
       "name": "graphene_rxy_nu2",
@@ -2611,10 +2796,41 @@
           "name": "PhysProof.graphene_berry_phase_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
           "line": 408
+        },
+        {
+          "name": "PhysProof.graphene_qhe_dirac_plateaus_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 626
+        },
+        {
+          "name": "PhysProof.graphene_qhe_no_nu1_and_berry_pi_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 654
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.graphene_qhe_dirac_plateaus_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 626,
+          "role": "prediction",
+          "label": "Dirac Hall formula R_K / (4N + 2) matches nu = 2, 6, 10 plateau intervals for N = 0, 1, 2"
+        },
+        {
+          "name": "PhysProof.graphene_qhe_no_nu1_and_berry_pi_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 654,
+          "role": "bridge",
+          "label": "Pseudospin Berry phase pi enclosure, strict plateau antitonicity, and exclusion of R_K"
+        },
+        {
+          "name": "PhysProof.graphene_no_integer_nu1",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 451,
+          "role": "robustness",
+          "label": "Conventional integer nu = 1 plateau band [25800, 25825] Ohm is falsified by nu = 2 datum"
+        },
         {
           "name": "PhysProof.graphene_rxy_nu2",
           "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
@@ -2638,7 +2854,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "Evaluating the half-integer Dirac Hall resistance law R_xy(N) = R_K / (4N + 2) at Landau indices N = 0, 1, 2 (filling factors nu = 2, 6, 10) yields values inside all three Novoselov et al. (2005) plateau intervals with strict antitonicity in N, excludes the conventional integer nu = 1 plateau R_K from the Dirac range, and encloses the pseudospin Berry phase pi inside the Zhang et al. (2005) interval.",
+        "inputs_note": "The Novoselov et al. (2005) and Zhang et al. (2005) Hall plateau resistances (nu = 2, 6, 10) and Berry phase measurement are external inputs; the 2019 SI von Klitzing constant R_K = h/e^2 fixes the resistance scale.",
+        "limits": "The model evaluates the fourfold valley-spin degenerate single-particle Dirac Landau quantization 4(N + 1/2); disorder broadening and fractional multicomponent plateaus remain external."
+      }
     },
     {
       "name": "graphene_rxy_nu6",
@@ -2681,10 +2904,41 @@
           "name": "PhysProof.graphene_berry_phase_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
           "line": 408
+        },
+        {
+          "name": "PhysProof.graphene_qhe_dirac_plateaus_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 626
+        },
+        {
+          "name": "PhysProof.graphene_qhe_no_nu1_and_berry_pi_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 654
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.graphene_qhe_dirac_plateaus_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 626,
+          "role": "prediction",
+          "label": "Dirac Hall formula R_K / (4N + 2) matches nu = 2, 6, 10 plateau intervals for N = 0, 1, 2"
+        },
+        {
+          "name": "PhysProof.graphene_qhe_no_nu1_and_berry_pi_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 654,
+          "role": "bridge",
+          "label": "Pseudospin Berry phase pi enclosure, strict plateau antitonicity, and exclusion of R_K"
+        },
+        {
+          "name": "PhysProof.graphene_no_integer_nu1",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 451,
+          "role": "robustness",
+          "label": "Conventional integer nu = 1 plateau band [25800, 25825] Ohm is falsified by nu = 2 datum"
+        },
         {
           "name": "PhysProof.graphene_rxy_nu6",
           "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
@@ -2708,7 +2962,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "Evaluating the half-integer Dirac Hall resistance law R_xy(N) = R_K / (4N + 2) at Landau indices N = 0, 1, 2 (filling factors nu = 2, 6, 10) yields values inside all three Novoselov et al. (2005) plateau intervals with strict antitonicity in N, excludes the conventional integer nu = 1 plateau R_K from the Dirac range, and encloses the pseudospin Berry phase pi inside the Zhang et al. (2005) interval.",
+        "inputs_note": "The Novoselov et al. (2005) and Zhang et al. (2005) Hall plateau resistances (nu = 2, 6, 10) and Berry phase measurement are external inputs; the 2019 SI von Klitzing constant R_K = h/e^2 fixes the resistance scale.",
+        "limits": "The model evaluates the fourfold valley-spin degenerate single-particle Dirac Landau quantization 4(N + 1/2); disorder broadening and fractional multicomponent plateaus remain external."
+      }
     },
     {
       "name": "graphene_rxy_nu10",
@@ -2751,10 +3012,41 @@
           "name": "PhysProof.graphene_berry_phase_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
           "line": 408
+        },
+        {
+          "name": "PhysProof.graphene_qhe_dirac_plateaus_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 626
+        },
+        {
+          "name": "PhysProof.graphene_qhe_no_nu1_and_berry_pi_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 654
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.graphene_qhe_dirac_plateaus_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 626,
+          "role": "prediction",
+          "label": "Dirac Hall formula R_K / (4N + 2) matches nu = 2, 6, 10 plateau intervals for N = 0, 1, 2"
+        },
+        {
+          "name": "PhysProof.graphene_qhe_no_nu1_and_berry_pi_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 654,
+          "role": "bridge",
+          "label": "Pseudospin Berry phase pi enclosure, strict plateau antitonicity, and exclusion of R_K"
+        },
+        {
+          "name": "PhysProof.graphene_no_integer_nu1",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 451,
+          "role": "robustness",
+          "label": "Conventional integer nu = 1 plateau band [25800, 25825] Ohm is falsified by nu = 2 datum"
+        },
         {
           "name": "PhysProof.graphene_rxy_nu10",
           "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
@@ -2778,7 +3070,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "Evaluating the half-integer Dirac Hall resistance law R_xy(N) = R_K / (4N + 2) at Landau indices N = 0, 1, 2 (filling factors nu = 2, 6, 10) yields values inside all three Novoselov et al. (2005) plateau intervals with strict antitonicity in N, excludes the conventional integer nu = 1 plateau R_K from the Dirac range, and encloses the pseudospin Berry phase pi inside the Zhang et al. (2005) interval.",
+        "inputs_note": "The Novoselov et al. (2005) and Zhang et al. (2005) Hall plateau resistances (nu = 2, 6, 10) and Berry phase measurement are external inputs; the 2019 SI von Klitzing constant R_K = h/e^2 fixes the resistance scale.",
+        "limits": "The model evaluates the fourfold valley-spin degenerate single-particle Dirac Landau quantization 4(N + 1/2); disorder broadening and fractional multicomponent plateaus remain external."
+      }
     },
     {
       "name": "graphene_berry_phase",
@@ -2821,10 +3120,41 @@
           "name": "PhysProof.graphene_berry_phase_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
           "line": 408
+        },
+        {
+          "name": "PhysProof.graphene_qhe_dirac_plateaus_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 626
+        },
+        {
+          "name": "PhysProof.graphene_qhe_no_nu1_and_berry_pi_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 654
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.graphene_qhe_dirac_plateaus_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 626,
+          "role": "prediction",
+          "label": "Dirac Hall formula R_K / (4N + 2) matches nu = 2, 6, 10 plateau intervals for N = 0, 1, 2"
+        },
+        {
+          "name": "PhysProof.graphene_qhe_no_nu1_and_berry_pi_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 654,
+          "role": "bridge",
+          "label": "Pseudospin Berry phase pi enclosure, strict plateau antitonicity, and exclusion of R_K"
+        },
+        {
+          "name": "PhysProof.graphene_no_integer_nu1",
+          "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+          "line": 451,
+          "role": "robustness",
+          "label": "Conventional integer nu = 1 plateau band [25800, 25825] Ohm is falsified by nu = 2 datum"
+        },
         {
           "name": "PhysProof.graphene_berry_phase",
           "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
@@ -2848,7 +3178,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "Evaluating the half-integer Dirac Hall resistance law R_xy(N) = R_K / (4N + 2) at Landau indices N = 0, 1, 2 (filling factors nu = 2, 6, 10) yields values inside all three Novoselov et al. (2005) plateau intervals with strict antitonicity in N, excludes the conventional integer nu = 1 plateau R_K from the Dirac range, and encloses the pseudospin Berry phase pi inside the Zhang et al. (2005) interval.",
+        "inputs_note": "The Novoselov et al. (2005) and Zhang et al. (2005) Hall plateau resistances (nu = 2, 6, 10) and Berry phase measurement are external inputs; the 2019 SI von Klitzing constant R_K = h/e^2 fixes the resistance scale.",
+        "limits": "The model evaluates the fourfold valley-spin degenerate single-particle Dirac Landau quantization 4(N + 1/2); disorder broadening and fractional multicomponent plateaus remain external."
+      }
     },
     {
       "name": "josephson_cgpm_1988",
@@ -3253,6 +3590,16 @@
           "name": "PhysProof.bcs_gap_ratio_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
           "line": 276
+        },
+        {
+          "name": "PhysProof.sc_val_bcs_precise_enclosure_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+          "line": 557
+        },
+        {
+          "name": "PhysProof.sc_val_nb_ybco_gap_scale_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+          "line": 579
         }
       ],
       "review_status": "reviewed_bound",
@@ -3379,6 +3726,16 @@
           "name": "PhysProof.bcs_gap_ratio_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
           "line": 276
+        },
+        {
+          "name": "PhysProof.sc_val_bcs_precise_enclosure_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+          "line": 557
+        },
+        {
+          "name": "PhysProof.sc_val_nb_ybco_gap_scale_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+          "line": 579
         }
       ],
       "review_status": "unreviewed",
@@ -3456,6 +3813,16 @@
           "name": "PhysProof.bcs_gap_ratio_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
           "line": 276
+        },
+        {
+          "name": "PhysProof.sc_val_bcs_precise_enclosure_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+          "line": 557
+        },
+        {
+          "name": "PhysProof.sc_val_nb_ybco_gap_scale_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+          "line": 579
         }
       ],
       "review_status": "unreviewed",
@@ -3540,6 +3907,16 @@
           "name": "PhysProof.bcs_gap_ratio_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
           "line": 276
+        },
+        {
+          "name": "PhysProof.sc_val_bcs_precise_enclosure_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+          "line": 557
+        },
+        {
+          "name": "PhysProof.sc_val_nb_ybco_gap_scale_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+          "line": 579
         }
       ],
       "review_status": "unreviewed",
@@ -4031,6 +4408,16 @@
           "name": "PhysProof.kerr_shadow_coefficient_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
           "line": 389
+        },
+        {
+          "name": "PhysProof.bh_shadow_m87_thetag_band_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+          "line": 716
+        },
+        {
+          "name": "PhysProof.bh_shadow_sgra_thetag_co_lock_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+          "line": 741
         }
       ],
       "review_status": "unreviewed",
@@ -4101,6 +4488,16 @@
           "name": "PhysProof.kerr_shadow_coefficient_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
           "line": 389
+        },
+        {
+          "name": "PhysProof.bh_shadow_m87_thetag_band_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+          "line": 716
+        },
+        {
+          "name": "PhysProof.bh_shadow_sgra_thetag_co_lock_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+          "line": 741
         }
       ],
       "review_status": "unreviewed",
@@ -4171,6 +4568,16 @@
           "name": "PhysProof.kerr_shadow_coefficient_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
           "line": 389
+        },
+        {
+          "name": "PhysProof.bh_shadow_m87_thetag_band_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+          "line": 716
+        },
+        {
+          "name": "PhysProof.bh_shadow_sgra_thetag_co_lock_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+          "line": 741
         }
       ],
       "review_status": "unreviewed",
@@ -4255,10 +4662,48 @@
           "name": "PhysProof.sgra_kerr_diameter_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
           "line": 296
+        },
+        {
+          "name": "PhysProof.bh_val_m87_kerr_diameter_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 498
+        },
+        {
+          "name": "PhysProof.bh_val_combined_kerr_scaling_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 527
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.sgra_kerr_diameter_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 296,
+          "role": "law",
+          "label": "Schwarzschild critical photon-ring diameter 2 sqrt(27) theta_g for Sgr A* in (51.9, 52.0) uas"
+        },
+        {
+          "name": "PhysProof.bh_val_m87_kerr_diameter_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 498,
+          "role": "prediction",
+          "label": "Derived M87* photon-ring diameter 2 sqrt(27) * 3.8 uas lies inside EHT 2019 interval"
+        },
+        {
+          "name": "PhysProof.bh_val_combined_kerr_scaling_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 527,
+          "role": "bridge",
+          "label": "Scale-free ratio 2 sqrt(27) across 3 orders of magnitude in mass for Sgr A* and M87*"
+        },
+        {
+          "name": "PhysProof.modified_gravity_no_shadow_falsified",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 342,
+          "role": "robustness",
+          "label": "Horizonless/no-shadow compact-object band [0, 10] uas is falsified by EHT M87* datum"
+        },
         {
           "name": "PhysProof.m87_shadow_diameter",
           "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
@@ -4282,7 +4727,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "Evaluating the Schwarzschild critical photon-ring diameter d_sh(theta_g) = 2 sqrt(27) theta_g across the angular gravitational radii theta_g(M87*) = 3.8 uas and theta_g(Sgr A*) = 5.0 uas places both predicted shadow diameters inside the EHT 2019 M87* (42 +- 3 uas) and EHT 2022 Sgr A* (51.8 +- 2.3 uas) intervals with universal scale-free ratio d_sh / theta_g = 2 sqrt(27) in [10.38, 10.40].",
+        "inputs_note": "The EHT 2019 M87* shadow diameter and mass and EHT 2022 Sgr A* shadow diameter, together with the stellar-dynamics/distance priors theta_g = GM/(c^2 D), are external inputs.",
+        "limits": "The formula evaluates the exact Schwarzschild photon-sphere critical impact parameter b_c = 3 sqrt(3) GM/c^2; Kerr spin-inclination asymmetry (~4%) and plasma radiative transfer remain external."
+      }
     },
     {
       "name": "m87_bh_mass",
@@ -4332,10 +4784,48 @@
           "name": "PhysProof.sgra_kerr_diameter_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
           "line": 296
+        },
+        {
+          "name": "PhysProof.bh_val_m87_kerr_diameter_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 498
+        },
+        {
+          "name": "PhysProof.bh_val_combined_kerr_scaling_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 527
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.sgra_kerr_diameter_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 296,
+          "role": "law",
+          "label": "Schwarzschild critical photon-ring diameter 2 sqrt(27) theta_g for Sgr A* in (51.9, 52.0) uas"
+        },
+        {
+          "name": "PhysProof.bh_val_m87_kerr_diameter_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 498,
+          "role": "prediction",
+          "label": "Derived M87* photon-ring diameter 2 sqrt(27) * 3.8 uas lies inside EHT 2019 interval"
+        },
+        {
+          "name": "PhysProof.bh_val_combined_kerr_scaling_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 527,
+          "role": "bridge",
+          "label": "Scale-free ratio 2 sqrt(27) across 3 orders of magnitude in mass for Sgr A* and M87*"
+        },
+        {
+          "name": "PhysProof.modified_gravity_no_shadow_falsified",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 342,
+          "role": "robustness",
+          "label": "Horizonless/no-shadow compact-object band [0, 10] uas is falsified by EHT M87* datum"
+        },
         {
           "name": "PhysProof.m87_bh_mass",
           "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
@@ -4359,7 +4849,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "Evaluating the Schwarzschild critical photon-ring diameter d_sh(theta_g) = 2 sqrt(27) theta_g across the angular gravitational radii theta_g(M87*) = 3.8 uas and theta_g(Sgr A*) = 5.0 uas places both predicted shadow diameters inside the EHT 2019 M87* (42 +- 3 uas) and EHT 2022 Sgr A* (51.8 +- 2.3 uas) intervals with universal scale-free ratio d_sh / theta_g = 2 sqrt(27) in [10.38, 10.40].",
+        "inputs_note": "The EHT 2019 M87* shadow diameter and mass and EHT 2022 Sgr A* shadow diameter, together with the stellar-dynamics/distance priors theta_g = GM/(c^2 D), are external inputs.",
+        "limits": "The formula evaluates the exact Schwarzschild photon-sphere critical impact parameter b_c = 3 sqrt(3) GM/c^2; Kerr spin-inclination asymmetry (~4%) and plasma radiative transfer remain external."
+      }
     },
     {
       "name": "sgra_shadow_diameter",
@@ -4409,10 +4906,48 @@
           "name": "PhysProof.sgra_kerr_diameter_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
           "line": 296
+        },
+        {
+          "name": "PhysProof.bh_val_m87_kerr_diameter_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 498
+        },
+        {
+          "name": "PhysProof.bh_val_combined_kerr_scaling_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 527
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.sgra_kerr_diameter_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 296,
+          "role": "law",
+          "label": "Schwarzschild critical photon-ring diameter 2 sqrt(27) theta_g for Sgr A* in (51.9, 52.0) uas"
+        },
+        {
+          "name": "PhysProof.bh_val_m87_kerr_diameter_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 498,
+          "role": "prediction",
+          "label": "Derived M87* photon-ring diameter 2 sqrt(27) * 3.8 uas lies inside EHT 2019 interval"
+        },
+        {
+          "name": "PhysProof.bh_val_combined_kerr_scaling_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 527,
+          "role": "bridge",
+          "label": "Scale-free ratio 2 sqrt(27) across 3 orders of magnitude in mass for Sgr A* and M87*"
+        },
+        {
+          "name": "PhysProof.modified_gravity_no_shadow_falsified",
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+          "line": 342,
+          "role": "robustness",
+          "label": "Horizonless/no-shadow compact-object band [0, 10] uas is falsified by EHT M87* datum"
+        },
         {
           "name": "PhysProof.sgra_shadow_diameter",
           "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
@@ -4436,7 +4971,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "Evaluating the Schwarzschild critical photon-ring diameter d_sh(theta_g) = 2 sqrt(27) theta_g across the angular gravitational radii theta_g(M87*) = 3.8 uas and theta_g(Sgr A*) = 5.0 uas places both predicted shadow diameters inside the EHT 2019 M87* (42 +- 3 uas) and EHT 2022 Sgr A* (51.8 +- 2.3 uas) intervals with universal scale-free ratio d_sh / theta_g = 2 sqrt(27) in [10.38, 10.40].",
+        "inputs_note": "The EHT 2019 M87* shadow diameter and mass and EHT 2022 Sgr A* shadow diameter, together with the stellar-dynamics/distance priors theta_g = GM/(c^2 D), are external inputs.",
+        "limits": "The formula evaluates the exact Schwarzschild photon-sphere critical impact parameter b_c = 3 sqrt(3) GM/c^2; Kerr spin-inclination asymmetry (~4%) and plasma radiative transfer remain external."
+      }
     },
     {
       "name": "cmb_temperature",
@@ -5257,6 +5799,16 @@
           "name": "PhysProof.gw250114_initial_area_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
           "line": 310
+        },
+        {
+          "name": "PhysProof.gw250114_mass_box_area_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+          "line": 518
+        },
+        {
+          "name": "PhysProof.gw250114_mass_hawking_floor_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+          "line": 541
         }
       ],
       "review_status": "unreviewed",
@@ -5327,6 +5879,16 @@
           "name": "PhysProof.gw250114_initial_area_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
           "line": 310
+        },
+        {
+          "name": "PhysProof.gw250114_mass_box_area_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+          "line": 518
+        },
+        {
+          "name": "PhysProof.gw250114_mass_hawking_floor_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+          "line": 541
         }
       ],
       "review_status": "unreviewed",
@@ -7124,6 +7686,16 @@
           "name": "PhysProof.planck_length_1sigma_matches_derived",
           "file": "PhysProof/Validation/DigitalTest.lean",
           "line": 269
+        },
+        {
+          "name": "PhysProof.digital_val_planck_scale_rescaled_matches_derived",
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "line": 371
+        },
+        {
+          "name": "PhysProof.digital_val_holometer_hogan_exclusion_matches_derived",
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "line": 402
         }
       ],
       "review_status": "unreviewed",
@@ -7196,7 +7768,7 @@
           "reference": "Chou et al., Phys. Rev. Lett. 117, 111102 (2016)",
           "doi": "10.1103/PhysRevLett.117.111102"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [
           {
             "label": "Holometer published PRL abstract (2016)",
@@ -7245,6 +7817,16 @@
           "name": "PhysProof.planck_length_1sigma_matches_derived",
           "file": "PhysProof/Validation/DigitalTest.lean",
           "line": 269
+        },
+        {
+          "name": "PhysProof.digital_val_planck_scale_rescaled_matches_derived",
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "line": 371
+        },
+        {
+          "name": "PhysProof.digital_val_holometer_hogan_exclusion_matches_derived",
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "line": 402
         }
       ],
       "review_status": "unreviewed",
@@ -7317,7 +7899,7 @@
           "reference": "Chou et al., Phys. Rev. Lett. 117, 111102 (2016)",
           "doi": "10.1103/PhysRevLett.117.111102"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [
           {
             "label": "Holometer 2015 preprint, version 1",
@@ -7377,6 +7959,16 @@
           "name": "PhysProof.planck_length_1sigma_matches_derived",
           "file": "PhysProof/Validation/DigitalTest.lean",
           "line": 269
+        },
+        {
+          "name": "PhysProof.digital_val_planck_scale_rescaled_matches_derived",
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "line": 371
+        },
+        {
+          "name": "PhysProof.digital_val_holometer_hogan_exclusion_matches_derived",
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "line": 402
         }
       ],
       "review_status": "unreviewed",
@@ -7755,7 +8347,7 @@
           "reference": "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)",
           "doi": "10.1103/RevModPhys.97.025002"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [
           {
             "label": "NIST CODATA 2022 table",
@@ -7799,6 +8391,16 @@
           "name": "PhysProof.gut_normalization_weinberg_matches_derived",
           "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
           "line": 689
+        },
+        {
+          "name": "PhysProof.fund_const_rydberg_energy_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 748
+        },
+        {
+          "name": "PhysProof.fund_const_proton_mass_chain_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 766
         }
       ],
       "review_status": "unreviewed",
@@ -7869,6 +8471,16 @@
           "name": "PhysProof.gut_normalization_weinberg_matches_derived",
           "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
           "line": 689
+        },
+        {
+          "name": "PhysProof.fund_const_rydberg_energy_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 748
+        },
+        {
+          "name": "PhysProof.fund_const_proton_mass_chain_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 766
         }
       ],
       "review_status": "unreviewed",
@@ -7939,6 +8551,16 @@
           "name": "PhysProof.gut_normalization_weinberg_matches_derived",
           "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
           "line": 689
+        },
+        {
+          "name": "PhysProof.fund_const_rydberg_energy_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 748
+        },
+        {
+          "name": "PhysProof.fund_const_proton_mass_chain_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 766
         }
       ],
       "review_status": "unreviewed",
@@ -8009,6 +8631,16 @@
           "name": "PhysProof.gut_normalization_weinberg_matches_derived",
           "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
           "line": 689
+        },
+        {
+          "name": "PhysProof.fund_const_rydberg_energy_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 748
+        },
+        {
+          "name": "PhysProof.fund_const_proton_mass_chain_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 766
         }
       ],
       "review_status": "unreviewed",
@@ -8079,6 +8711,16 @@
           "name": "PhysProof.gut_normalization_weinberg_matches_derived",
           "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
           "line": 689
+        },
+        {
+          "name": "PhysProof.fund_const_rydberg_energy_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 748
+        },
+        {
+          "name": "PhysProof.fund_const_proton_mass_chain_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 766
         }
       ],
       "review_status": "unreviewed",
@@ -8149,6 +8791,16 @@
           "name": "PhysProof.gut_normalization_weinberg_matches_derived",
           "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
           "line": 689
+        },
+        {
+          "name": "PhysProof.fund_const_rydberg_energy_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 748
+        },
+        {
+          "name": "PhysProof.fund_const_proton_mass_chain_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 766
         }
       ],
       "review_status": "unreviewed",
@@ -8219,6 +8871,16 @@
           "name": "PhysProof.gut_normalization_weinberg_matches_derived",
           "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
           "line": 689
+        },
+        {
+          "name": "PhysProof.fund_const_rydberg_energy_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 748
+        },
+        {
+          "name": "PhysProof.fund_const_proton_mass_chain_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 766
         }
       ],
       "review_status": "unreviewed",
@@ -8870,6 +9532,16 @@
           "name": "PhysProof.shannon_ratio_matches_derived",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
           "line": 574
+        },
+        {
+          "name": "PhysProof.infobench_holevo_qubit_ceiling_matches_derived",
+          "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+          "line": 600
+        },
+        {
+          "name": "PhysProof.infobench_shannon_capacity_envelope_matches_derived",
+          "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+          "line": 617
         }
       ],
       "review_status": "unreviewed",
@@ -8947,6 +9619,16 @@
           "name": "PhysProof.shannon_ratio_matches_derived",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
           "line": 574
+        },
+        {
+          "name": "PhysProof.infobench_holevo_qubit_ceiling_matches_derived",
+          "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+          "line": 600
+        },
+        {
+          "name": "PhysProof.infobench_shannon_capacity_envelope_matches_derived",
+          "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+          "line": 617
         }
       ],
       "review_status": "unreviewed",
@@ -9017,6 +9699,16 @@
           "name": "PhysProof.shannon_ratio_matches_derived",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
           "line": 574
+        },
+        {
+          "name": "PhysProof.infobench_holevo_qubit_ceiling_matches_derived",
+          "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+          "line": 600
+        },
+        {
+          "name": "PhysProof.infobench_shannon_capacity_envelope_matches_derived",
+          "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+          "line": 617
         }
       ],
       "review_status": "unreviewed",
@@ -9927,7 +10619,7 @@
           "reference": "Mutation test (wrong Z mass)",
           "doi": "N/A"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [],
         "steps": [
           {
@@ -9964,17 +10656,17 @@
         {
           "name": "PhysProof.mutation_z_and_alpha_rejection_matches_derived",
           "file": "PhysProof/Validation/MutationTest.lean",
-          "line": 377
+          "line": 376
         },
         {
           "name": "PhysProof.mutation_unit_and_sign_rejection_matches_derived",
           "file": "PhysProof/Validation/MutationTest.lean",
-          "line": 398
+          "line": 393
         },
         {
           "name": "PhysProof.mutation_alpha_s_5sigma_shift_matches_derived",
           "file": "PhysProof/Validation/MutationTest.lean",
-          "line": 419
+          "line": 410
         }
       ],
       "review_status": "unreviewed",
@@ -10047,7 +10739,7 @@
           "reference": "Mutation test (transposed digits)",
           "doi": "N/A"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [
           {
             "label": "NIST CODATA 2022 table",
@@ -10103,17 +10795,17 @@
         {
           "name": "PhysProof.mutation_z_and_alpha_rejection_matches_derived",
           "file": "PhysProof/Validation/MutationTest.lean",
-          "line": 377
+          "line": 376
         },
         {
           "name": "PhysProof.mutation_unit_and_sign_rejection_matches_derived",
           "file": "PhysProof/Validation/MutationTest.lean",
-          "line": 398
+          "line": 393
         },
         {
           "name": "PhysProof.mutation_alpha_s_5sigma_shift_matches_derived",
           "file": "PhysProof/Validation/MutationTest.lean",
-          "line": 419
+          "line": 410
         }
       ],
       "review_status": "unreviewed",
@@ -10191,6 +10883,16 @@
           "name": "PhysProof.page_wootters_ceiling_matches_derived",
           "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
           "line": 535
+        },
+        {
+          "name": "PhysProof.pw_time_malus_visibility_matches_derived",
+          "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+          "line": 559
+        },
+        {
+          "name": "PhysProof.pw_time_internal_stationarity_matches_derived",
+          "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+          "line": 591
         }
       ],
       "review_status": "unreviewed",
@@ -10261,6 +10963,16 @@
           "name": "PhysProof.page_wootters_ceiling_matches_derived",
           "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
           "line": 535
+        },
+        {
+          "name": "PhysProof.pw_time_malus_visibility_matches_derived",
+          "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+          "line": 559
+        },
+        {
+          "name": "PhysProof.pw_time_internal_stationarity_matches_derived",
+          "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+          "line": 591
         }
       ],
       "review_status": "unreviewed",
@@ -10331,6 +11043,16 @@
           "name": "PhysProof.page_wootters_ceiling_matches_derived",
           "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
           "line": 535
+        },
+        {
+          "name": "PhysProof.pw_time_malus_visibility_matches_derived",
+          "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+          "line": 559
+        },
+        {
+          "name": "PhysProof.pw_time_internal_stationarity_matches_derived",
+          "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+          "line": 591
         }
       ],
       "review_status": "unreviewed",
@@ -10401,10 +11123,48 @@
           "name": "PhysProof.asymptotic_freedom_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
           "line": 564
+        },
+        {
+          "name": "PhysProof.asym_free_one_loop_running_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 645
+        },
+        {
+          "name": "PhysProof.asym_free_inverse_strong_coupling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 667
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Constructive.betaCoefficient_SUN_pos",
+          "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+          "line": 206,
+          "role": "law",
+          "label": "Gross-Wilczek-Politzer one-loop SU(3) beta coefficient b_0 > 0 for n_f <= 16"
+        },
+        {
+          "name": "PhysProof.asym_free_one_loop_running_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 645,
+          "role": "prediction",
+          "label": "Derived one-loop n_f = 5 inverse-coupling shift and measured shift both lie in [2.7, 3.15]"
+        },
+        {
+          "name": "PhysProof.asym_free_inverse_strong_coupling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 667,
+          "role": "bridge",
+          "label": "Reciprocal alpha_s(M_Z)^-1 matches stored alpha_3^-1(M_Z) interval and tau-to-TeV running"
+        },
+        {
+          "name": "PhysProof.ir_free_theory_falsified",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 398,
+          "role": "robustness",
+          "label": "IR-free non-decreasing coupling hypothesis is falsified by M_Z vs 1 TeV disjointness"
+        },
         {
           "name": "PhysProof.alpha_s_tau",
           "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
@@ -10428,7 +11188,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the one-loop SU(3) beta-function coefficient b_0 = 11 - 2 n_f / 3 > 0 for n_f = 5 active flavors, the derived inverse-coupling shift (23 / (6 pi)) ln(1000 / 91.19) and measured shift alpha_s(1 TeV)^-1 - alpha_s(M_Z)^-1 both lie in [2.7, 3.15], the reciprocal alpha_s(M_Z)^-1 lies in the stored alpha_3^-1(M_Z) interval with product within 1e-3 of unity, and the 1-sigma intervals from tau to M_Z to 1 TeV are strictly decreasing and pairwise disjoint.",
+        "inputs_note": "The six PDG strong and electroweak coupling measurements (alpha_s at m_tau, M_Z, and 1 TeV, plus inverse couplings alpha_1^-1, alpha_2^-1, alpha_3^-1 at M_Z) are external inputs.",
+        "limits": "The quantitative running lock uses the one-loop 5-flavor beta slope between M_Z and 1 TeV; two-loop and higher-loop beta coefficients and threshold matching at m_b and m_t remain external."
+      }
     },
     {
       "name": "alpha_s_mz",
@@ -10471,10 +11238,48 @@
           "name": "PhysProof.asymptotic_freedom_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
           "line": 564
+        },
+        {
+          "name": "PhysProof.asym_free_one_loop_running_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 645
+        },
+        {
+          "name": "PhysProof.asym_free_inverse_strong_coupling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 667
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Constructive.betaCoefficient_SUN_pos",
+          "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+          "line": 206,
+          "role": "law",
+          "label": "Gross-Wilczek-Politzer one-loop SU(3) beta coefficient b_0 > 0 for n_f <= 16"
+        },
+        {
+          "name": "PhysProof.asym_free_one_loop_running_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 645,
+          "role": "prediction",
+          "label": "Derived one-loop n_f = 5 inverse-coupling shift and measured shift both lie in [2.7, 3.15]"
+        },
+        {
+          "name": "PhysProof.asym_free_inverse_strong_coupling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 667,
+          "role": "bridge",
+          "label": "Reciprocal alpha_s(M_Z)^-1 matches stored alpha_3^-1(M_Z) interval and tau-to-TeV running"
+        },
+        {
+          "name": "PhysProof.ir_free_theory_falsified",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 398,
+          "role": "robustness",
+          "label": "IR-free non-decreasing coupling hypothesis is falsified by M_Z vs 1 TeV disjointness"
+        },
         {
           "name": "PhysProof.alpha_s_mz",
           "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
@@ -10498,7 +11303,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the one-loop SU(3) beta-function coefficient b_0 = 11 - 2 n_f / 3 > 0 for n_f = 5 active flavors, the derived inverse-coupling shift (23 / (6 pi)) ln(1000 / 91.19) and measured shift alpha_s(1 TeV)^-1 - alpha_s(M_Z)^-1 both lie in [2.7, 3.15], the reciprocal alpha_s(M_Z)^-1 lies in the stored alpha_3^-1(M_Z) interval with product within 1e-3 of unity, and the 1-sigma intervals from tau to M_Z to 1 TeV are strictly decreasing and pairwise disjoint.",
+        "inputs_note": "The six PDG strong and electroweak coupling measurements (alpha_s at m_tau, M_Z, and 1 TeV, plus inverse couplings alpha_1^-1, alpha_2^-1, alpha_3^-1 at M_Z) are external inputs.",
+        "limits": "The quantitative running lock uses the one-loop 5-flavor beta slope between M_Z and 1 TeV; two-loop and higher-loop beta coefficients and threshold matching at m_b and m_t remain external."
+      }
     },
     {
       "name": "alpha_s_1tev",
@@ -10541,10 +11353,48 @@
           "name": "PhysProof.asymptotic_freedom_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
           "line": 564
+        },
+        {
+          "name": "PhysProof.asym_free_one_loop_running_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 645
+        },
+        {
+          "name": "PhysProof.asym_free_inverse_strong_coupling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 667
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Constructive.betaCoefficient_SUN_pos",
+          "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+          "line": 206,
+          "role": "law",
+          "label": "Gross-Wilczek-Politzer one-loop SU(3) beta coefficient b_0 > 0 for n_f <= 16"
+        },
+        {
+          "name": "PhysProof.asym_free_one_loop_running_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 645,
+          "role": "prediction",
+          "label": "Derived one-loop n_f = 5 inverse-coupling shift and measured shift both lie in [2.7, 3.15]"
+        },
+        {
+          "name": "PhysProof.asym_free_inverse_strong_coupling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 667,
+          "role": "bridge",
+          "label": "Reciprocal alpha_s(M_Z)^-1 matches stored alpha_3^-1(M_Z) interval and tau-to-TeV running"
+        },
+        {
+          "name": "PhysProof.ir_free_theory_falsified",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 398,
+          "role": "robustness",
+          "label": "IR-free non-decreasing coupling hypothesis is falsified by M_Z vs 1 TeV disjointness"
+        },
         {
           "name": "PhysProof.alpha_s_1tev",
           "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
@@ -10568,7 +11418,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the one-loop SU(3) beta-function coefficient b_0 = 11 - 2 n_f / 3 > 0 for n_f = 5 active flavors, the derived inverse-coupling shift (23 / (6 pi)) ln(1000 / 91.19) and measured shift alpha_s(1 TeV)^-1 - alpha_s(M_Z)^-1 both lie in [2.7, 3.15], the reciprocal alpha_s(M_Z)^-1 lies in the stored alpha_3^-1(M_Z) interval with product within 1e-3 of unity, and the 1-sigma intervals from tau to M_Z to 1 TeV are strictly decreasing and pairwise disjoint.",
+        "inputs_note": "The six PDG strong and electroweak coupling measurements (alpha_s at m_tau, M_Z, and 1 TeV, plus inverse couplings alpha_1^-1, alpha_2^-1, alpha_3^-1 at M_Z) are external inputs.",
+        "limits": "The quantitative running lock uses the one-loop 5-flavor beta slope between M_Z and 1 TeV; two-loop and higher-loop beta coefficients and threshold matching at m_b and m_t remain external."
+      }
     },
     {
       "name": "alpha1_inv_mz",
@@ -10611,10 +11468,48 @@
           "name": "PhysProof.asymptotic_freedom_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
           "line": 564
+        },
+        {
+          "name": "PhysProof.asym_free_one_loop_running_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 645
+        },
+        {
+          "name": "PhysProof.asym_free_inverse_strong_coupling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 667
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Constructive.betaCoefficient_SUN_pos",
+          "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+          "line": 206,
+          "role": "law",
+          "label": "Gross-Wilczek-Politzer one-loop SU(3) beta coefficient b_0 > 0 for n_f <= 16"
+        },
+        {
+          "name": "PhysProof.asym_free_one_loop_running_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 645,
+          "role": "prediction",
+          "label": "Derived one-loop n_f = 5 inverse-coupling shift and measured shift both lie in [2.7, 3.15]"
+        },
+        {
+          "name": "PhysProof.asym_free_inverse_strong_coupling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 667,
+          "role": "bridge",
+          "label": "Reciprocal alpha_s(M_Z)^-1 matches stored alpha_3^-1(M_Z) interval and tau-to-TeV running"
+        },
+        {
+          "name": "PhysProof.ir_free_theory_falsified",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 398,
+          "role": "robustness",
+          "label": "IR-free non-decreasing coupling hypothesis is falsified by M_Z vs 1 TeV disjointness"
+        },
         {
           "name": "PhysProof.alpha1_inv_mz",
           "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
@@ -10638,7 +11533,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the one-loop SU(3) beta-function coefficient b_0 = 11 - 2 n_f / 3 > 0 for n_f = 5 active flavors, the derived inverse-coupling shift (23 / (6 pi)) ln(1000 / 91.19) and measured shift alpha_s(1 TeV)^-1 - alpha_s(M_Z)^-1 both lie in [2.7, 3.15], the reciprocal alpha_s(M_Z)^-1 lies in the stored alpha_3^-1(M_Z) interval with product within 1e-3 of unity, and the 1-sigma intervals from tau to M_Z to 1 TeV are strictly decreasing and pairwise disjoint.",
+        "inputs_note": "The six PDG strong and electroweak coupling measurements (alpha_s at m_tau, M_Z, and 1 TeV, plus inverse couplings alpha_1^-1, alpha_2^-1, alpha_3^-1 at M_Z) are external inputs.",
+        "limits": "The quantitative running lock uses the one-loop 5-flavor beta slope between M_Z and 1 TeV; two-loop and higher-loop beta coefficients and threshold matching at m_b and m_t remain external."
+      }
     },
     {
       "name": "alpha2_inv_mz",
@@ -10681,10 +11583,48 @@
           "name": "PhysProof.asymptotic_freedom_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
           "line": 564
+        },
+        {
+          "name": "PhysProof.asym_free_one_loop_running_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 645
+        },
+        {
+          "name": "PhysProof.asym_free_inverse_strong_coupling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 667
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Constructive.betaCoefficient_SUN_pos",
+          "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+          "line": 206,
+          "role": "law",
+          "label": "Gross-Wilczek-Politzer one-loop SU(3) beta coefficient b_0 > 0 for n_f <= 16"
+        },
+        {
+          "name": "PhysProof.asym_free_one_loop_running_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 645,
+          "role": "prediction",
+          "label": "Derived one-loop n_f = 5 inverse-coupling shift and measured shift both lie in [2.7, 3.15]"
+        },
+        {
+          "name": "PhysProof.asym_free_inverse_strong_coupling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 667,
+          "role": "bridge",
+          "label": "Reciprocal alpha_s(M_Z)^-1 matches stored alpha_3^-1(M_Z) interval and tau-to-TeV running"
+        },
+        {
+          "name": "PhysProof.ir_free_theory_falsified",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 398,
+          "role": "robustness",
+          "label": "IR-free non-decreasing coupling hypothesis is falsified by M_Z vs 1 TeV disjointness"
+        },
         {
           "name": "PhysProof.alpha2_inv_mz",
           "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
@@ -10708,7 +11648,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the one-loop SU(3) beta-function coefficient b_0 = 11 - 2 n_f / 3 > 0 for n_f = 5 active flavors, the derived inverse-coupling shift (23 / (6 pi)) ln(1000 / 91.19) and measured shift alpha_s(1 TeV)^-1 - alpha_s(M_Z)^-1 both lie in [2.7, 3.15], the reciprocal alpha_s(M_Z)^-1 lies in the stored alpha_3^-1(M_Z) interval with product within 1e-3 of unity, and the 1-sigma intervals from tau to M_Z to 1 TeV are strictly decreasing and pairwise disjoint.",
+        "inputs_note": "The six PDG strong and electroweak coupling measurements (alpha_s at m_tau, M_Z, and 1 TeV, plus inverse couplings alpha_1^-1, alpha_2^-1, alpha_3^-1 at M_Z) are external inputs.",
+        "limits": "The quantitative running lock uses the one-loop 5-flavor beta slope between M_Z and 1 TeV; two-loop and higher-loop beta coefficients and threshold matching at m_b and m_t remain external."
+      }
     },
     {
       "name": "alpha3_inv_mz",
@@ -10751,10 +11698,48 @@
           "name": "PhysProof.asymptotic_freedom_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
           "line": 564
+        },
+        {
+          "name": "PhysProof.asym_free_one_loop_running_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 645
+        },
+        {
+          "name": "PhysProof.asym_free_inverse_strong_coupling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 667
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Constructive.betaCoefficient_SUN_pos",
+          "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+          "line": 206,
+          "role": "law",
+          "label": "Gross-Wilczek-Politzer one-loop SU(3) beta coefficient b_0 > 0 for n_f <= 16"
+        },
+        {
+          "name": "PhysProof.asym_free_one_loop_running_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 645,
+          "role": "prediction",
+          "label": "Derived one-loop n_f = 5 inverse-coupling shift and measured shift both lie in [2.7, 3.15]"
+        },
+        {
+          "name": "PhysProof.asym_free_inverse_strong_coupling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 667,
+          "role": "bridge",
+          "label": "Reciprocal alpha_s(M_Z)^-1 matches stored alpha_3^-1(M_Z) interval and tau-to-TeV running"
+        },
+        {
+          "name": "PhysProof.ir_free_theory_falsified",
+          "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+          "line": 398,
+          "role": "robustness",
+          "label": "IR-free non-decreasing coupling hypothesis is falsified by M_Z vs 1 TeV disjointness"
+        },
         {
           "name": "PhysProof.alpha3_inv_mz",
           "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
@@ -10778,7 +11763,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the one-loop SU(3) beta-function coefficient b_0 = 11 - 2 n_f / 3 > 0 for n_f = 5 active flavors, the derived inverse-coupling shift (23 / (6 pi)) ln(1000 / 91.19) and measured shift alpha_s(1 TeV)^-1 - alpha_s(M_Z)^-1 both lie in [2.7, 3.15], the reciprocal alpha_s(M_Z)^-1 lies in the stored alpha_3^-1(M_Z) interval with product within 1e-3 of unity, and the 1-sigma intervals from tau to M_Z to 1 TeV are strictly decreasing and pairwise disjoint.",
+        "inputs_note": "The six PDG strong and electroweak coupling measurements (alpha_s at m_tau, M_Z, and 1 TeV, plus inverse couplings alpha_1^-1, alpha_2^-1, alpha_3^-1 at M_Z) are external inputs.",
+        "limits": "The quantitative running lock uses the one-loop 5-flavor beta slope between M_Z and 1 TeV; two-loop and higher-loop beta coefficients and threshold matching at m_b and m_t remain external."
+      }
     },
     {
       "name": "hensen2015",
@@ -11840,6 +12832,16 @@
           "name": "PhysProof.three_generations_required_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
           "line": 537
+        },
+        {
+          "name": "PhysProof.cp_viol_vub_sq_unitarity_deficit_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 608
+        },
+        {
+          "name": "PhysProof.cp_viol_cabibbo_power_scaling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 632
         }
       ],
       "review_status": "unreviewed",
@@ -11891,6 +12893,16 @@
           "name": "PhysProof.three_generations_required_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
           "line": 537
+        },
+        {
+          "name": "PhysProof.cp_viol_vub_sq_unitarity_deficit_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 608
+        },
+        {
+          "name": "PhysProof.cp_viol_cabibbo_power_scaling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 632
         }
       ],
       "review_status": "unreviewed",
@@ -11942,6 +12954,16 @@
           "name": "PhysProof.three_generations_required_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
           "line": 537
+        },
+        {
+          "name": "PhysProof.cp_viol_vub_sq_unitarity_deficit_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 608
+        },
+        {
+          "name": "PhysProof.cp_viol_cabibbo_power_scaling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 632
         }
       ],
       "review_status": "unreviewed",
@@ -12008,6 +13030,16 @@
           "name": "PhysProof.three_generations_required_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
           "line": 537
+        },
+        {
+          "name": "PhysProof.cp_viol_vub_sq_unitarity_deficit_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 608
+        },
+        {
+          "name": "PhysProof.cp_viol_cabibbo_power_scaling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 632
         }
       ],
       "review_status": "unreviewed",
@@ -12439,6 +13471,16 @@
           "name": "beta_su2_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
           "line": 238
+        },
+        {
+          "name": "cqft_val_mass_gap_2d_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+          "line": 580
+        },
+        {
+          "name": "cqft_val_curvature_and_rg_scaling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+          "line": 598
         }
       ],
       "review_status": "unreviewed",
@@ -12487,6 +13529,16 @@
           "name": "beta_su2_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
           "line": 238
+        },
+        {
+          "name": "cqft_val_mass_gap_2d_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+          "line": 580
+        },
+        {
+          "name": "cqft_val_curvature_and_rg_scaling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+          "line": 598
         }
       ],
       "review_status": "unreviewed",
@@ -12535,6 +13587,16 @@
           "name": "beta_su2_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
           "line": 238
+        },
+        {
+          "name": "cqft_val_mass_gap_2d_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+          "line": 580
+        },
+        {
+          "name": "cqft_val_curvature_and_rg_scaling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+          "line": 598
         }
       ],
       "review_status": "unreviewed",
@@ -12831,6 +13893,16 @@
           "name": "PhysProof.weak_mixing_angle_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
           "line": 506
+        },
+        {
+          "name": "PhysProof.gut_val_proton_stability_floor_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+          "line": 591
+        },
+        {
+          "name": "PhysProof.gut_val_minimal_su5_exclusion_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+          "line": 612
         }
       ],
       "review_status": "unreviewed",
@@ -12893,6 +13965,16 @@
           "name": "PhysProof.weak_mixing_angle_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
           "line": 506
+        },
+        {
+          "name": "PhysProof.gut_val_proton_stability_floor_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+          "line": 591
+        },
+        {
+          "name": "PhysProof.gut_val_minimal_su5_exclusion_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+          "line": 612
         }
       ],
       "review_status": "unreviewed",
@@ -12947,6 +14029,16 @@
           "name": "PhysProof.weak_mixing_angle_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
           "line": 506
+        },
+        {
+          "name": "PhysProof.gut_val_proton_stability_floor_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+          "line": 591
+        },
+        {
+          "name": "PhysProof.gut_val_minimal_su5_exclusion_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+          "line": 612
         }
       ],
       "review_status": "unreviewed",
@@ -13344,6 +14436,16 @@
           "name": "PhysProof.higgs_vev_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
           "line": 426
+        },
+        {
+          "name": "PhysProof.higgs_val_quartic_coupling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+          "line": 440
+        },
+        {
+          "name": "PhysProof.higgs_val_fermi_quartic_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+          "line": 459
         }
       ],
       "review_status": "unreviewed",
@@ -13414,6 +14516,16 @@
           "name": "PhysProof.higgs_vev_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
           "line": 426
+        },
+        {
+          "name": "PhysProof.higgs_val_quartic_coupling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+          "line": 440
+        },
+        {
+          "name": "PhysProof.higgs_val_fermi_quartic_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+          "line": 459
         }
       ],
       "review_status": "unreviewed",
@@ -13486,7 +14598,7 @@
           "reference": "Maisenbacher et al., Nature (2026), Table 1; arXiv:2602.14980v1",
           "doi": "10.1038/s41586-026-10124-3"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [
           {
             "url": "https://arxiv.org/abs/2602.14980v1",
@@ -13595,6 +14707,16 @@
           "name": "PhysProof.hydrogen_correction_residual_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
           "line": 170
+        },
+        {
+          "name": "PhysProof.h2026_dirac_shift_and_residual_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "line": 425
+        },
+        {
+          "name": "PhysProof.h2026_rydberg_ratio_and_budget_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "line": 448
         }
       ],
       "review_status": "reviewed_bound",
@@ -16220,6 +17342,16 @@
           "name": "PhysProof.rydbergFrequency_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
           "line": 510
+        },
+        {
+          "name": "PhysProof.spectral_val_reduced_mass_1s_2s_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+          "line": 670
+        },
+        {
+          "name": "PhysProof.spectral_val_rydberg_josephson_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+          "line": 688
         }
       ],
       "review_status": "unreviewed",
@@ -16288,6 +17420,16 @@
           "name": "PhysProof.rydbergFrequency_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
           "line": 510
+        },
+        {
+          "name": "PhysProof.spectral_val_reduced_mass_1s_2s_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+          "line": 670
+        },
+        {
+          "name": "PhysProof.spectral_val_rydberg_josephson_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+          "line": 688
         }
       ],
       "review_status": "unreviewed",
@@ -16350,6 +17492,16 @@
           "name": "PhysProof.top_yukawa_matches_derived_via_fermi",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
           "line": 381
+        },
+        {
+          "name": "PhysProof.top_quark_lhc_combinations_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 486
+        },
+        {
+          "name": "PhysProof.top_quark_yukawa_vev_identity_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 518
         }
       ],
       "review_status": "unreviewed",
@@ -16396,6 +17548,16 @@
           "name": "PhysProof.top_yukawa_matches_derived_via_fermi",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
           "line": 381
+        },
+        {
+          "name": "PhysProof.top_quark_lhc_combinations_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 486
+        },
+        {
+          "name": "PhysProof.top_quark_yukawa_vev_identity_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 518
         }
       ],
       "review_status": "unreviewed",
@@ -16442,6 +17604,16 @@
           "name": "PhysProof.top_yukawa_matches_derived_via_fermi",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
           "line": 381
+        },
+        {
+          "name": "PhysProof.top_quark_lhc_combinations_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 486
+        },
+        {
+          "name": "PhysProof.top_quark_yukawa_vev_identity_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 518
         }
       ],
       "review_status": "unreviewed",
@@ -16503,6 +17675,16 @@
           "name": "PhysProof.top_yukawa_matches_derived_via_fermi",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
           "line": 381
+        },
+        {
+          "name": "PhysProof.top_quark_lhc_combinations_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 486
+        },
+        {
+          "name": "PhysProof.top_quark_yukawa_vev_identity_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 518
         }
       ],
       "review_status": "unreviewed",
@@ -18959,6 +20141,16 @@
           "name": "PhysProof.bd_2d_chain_action_matches_derived",
           "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
           "line": 291
+        },
+        {
+          "name": "PhysProof.bd_action_coefficients_table_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 413
+        },
+        {
+          "name": "PhysProof.bd_action_two_chain_pair_sum_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 437
         }
       ],
       "review_status": "unreviewed",
@@ -19029,6 +20221,16 @@
           "name": "PhysProof.bd_2d_chain_action_matches_derived",
           "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
           "line": 291
+        },
+        {
+          "name": "PhysProof.bd_action_coefficients_table_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 413
+        },
+        {
+          "name": "PhysProof.bd_action_two_chain_pair_sum_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 437
         }
       ],
       "review_status": "unreviewed",
@@ -19099,6 +20301,16 @@
           "name": "PhysProof.bd_2d_chain_action_matches_derived",
           "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
           "line": 291
+        },
+        {
+          "name": "PhysProof.bd_action_coefficients_table_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 413
+        },
+        {
+          "name": "PhysProof.bd_action_two_chain_pair_sum_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 437
         }
       ],
       "review_status": "unreviewed",
@@ -19169,6 +20381,16 @@
           "name": "PhysProof.bd_2d_chain_action_matches_derived",
           "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
           "line": 291
+        },
+        {
+          "name": "PhysProof.bd_action_coefficients_table_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 413
+        },
+        {
+          "name": "PhysProof.bd_action_two_chain_pair_sum_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 437
         }
       ],
       "review_status": "unreviewed",
@@ -20016,6 +21238,16 @@
           "name": "PhysProof.immirzi_dreyer_matches_derived",
           "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
           "line": 442
+        },
+        {
+          "name": "PhysProof.immirzi_val_abck_dreyer_band_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+          "line": 494
+        },
+        {
+          "name": "PhysProof.immirzi_val_disjoint_qnm_vs_meissner_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+          "line": 520
         }
       ],
       "review_status": "unreviewed",
@@ -20086,6 +21318,16 @@
           "name": "PhysProof.immirzi_dreyer_matches_derived",
           "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
           "line": 442
+        },
+        {
+          "name": "PhysProof.immirzi_val_abck_dreyer_band_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+          "line": 494
+        },
+        {
+          "name": "PhysProof.immirzi_val_disjoint_qnm_vs_meissner_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+          "line": 520
         }
       ],
       "review_status": "unreviewed",
@@ -21767,6 +23009,16 @@
           "name": "PhysProof.somaschi2016_window_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
           "line": 158
+        },
+        {
+          "name": "PhysProof.antibunch_src_poisson_counts_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+          "line": 269
+        },
+        {
+          "name": "PhysProof.antibunch_src_fock_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+          "line": 295
         }
       ],
       "review_status": "reviewed_bound",
@@ -21872,6 +23124,16 @@
           "name": "PhysProof.chshCorpus_window_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
           "line": 702
+        },
+        {
+          "name": "PhysProof.chsh_corpus_pauli_sq_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.chsh_corpus_lhv_gap_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 755
         }
       ],
       "review_status": "reviewed_bound",
@@ -21998,6 +23260,16 @@
           "name": "PhysProof.chshCorpus_window_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
           "line": 702
+        },
+        {
+          "name": "PhysProof.chsh_corpus_pauli_sq_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.chsh_corpus_lhv_gap_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 755
         }
       ],
       "review_status": "reviewed_bound",
@@ -22124,6 +23396,16 @@
           "name": "PhysProof.chshCorpus_window_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
           "line": 702
+        },
+        {
+          "name": "PhysProof.chsh_corpus_pauli_sq_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.chsh_corpus_lhv_gap_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 755
         }
       ],
       "review_status": "reviewed_bound",
@@ -22250,6 +23532,16 @@
           "name": "PhysProof.chshCorpus_window_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
           "line": 702
+        },
+        {
+          "name": "PhysProof.chsh_corpus_pauli_sq_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.chsh_corpus_lhv_gap_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 755
         }
       ],
       "review_status": "reviewed_bound",
@@ -22376,6 +23668,16 @@
           "name": "PhysProof.chshCorpus_window_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
           "line": 702
+        },
+        {
+          "name": "PhysProof.chsh_corpus_pauli_sq_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.chsh_corpus_lhv_gap_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 755
         }
       ],
       "review_status": "reviewed_bound",
@@ -22502,6 +23804,16 @@
           "name": "PhysProof.chshCorpus_window_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
           "line": 702
+        },
+        {
+          "name": "PhysProof.chsh_corpus_pauli_sq_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.chsh_corpus_lhv_gap_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 755
         }
       ],
       "review_status": "reviewed_bound",
@@ -22628,6 +23940,16 @@
           "name": "PhysProof.chshCorpus_window_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
           "line": 702
+        },
+        {
+          "name": "PhysProof.chsh_corpus_pauli_sq_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.chsh_corpus_lhv_gap_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 755
         }
       ],
       "review_status": "reviewed_bound",
@@ -22754,6 +24076,16 @@
           "name": "PhysProof.chshCorpus_window_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
           "line": 702
+        },
+        {
+          "name": "PhysProof.chsh_corpus_pauli_sq_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 724
+        },
+        {
+          "name": "PhysProof.chsh_corpus_lhv_gap_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 755
         }
       ],
       "review_status": "reviewed_bound",
@@ -23536,6 +24868,16 @@
           "name": "PhysProof.mermin_expansion_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
           "line": 216
+        },
+        {
+          "name": "PhysProof.mermin_corpus_ghz_eigenvalue_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 281
+        },
+        {
+          "name": "PhysProof.mermin_corpus_classical_ceiling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 304
         }
       ],
       "review_status": "reviewed_bound",
@@ -23648,6 +24990,16 @@
           "name": "PhysProof.mermin_expansion_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
           "line": 216
+        },
+        {
+          "name": "PhysProof.mermin_corpus_ghz_eigenvalue_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 281
+        },
+        {
+          "name": "PhysProof.mermin_corpus_classical_ceiling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 304
         }
       ],
       "review_status": "reviewed_bound",
@@ -24014,6 +25366,21 @@
           "name": "PhysProof.grover_3qubit_iterations_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
           "line": 494
+        },
+        {
+          "name": "PhysProof.qalgo_grover_bound_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+          "line": 511
+        },
+        {
+          "name": "PhysProof.qalgo_heisenberg_scaling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+          "line": 538
+        },
+        {
+          "name": "PhysProof.qalgo_magic_state_distillation_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+          "line": 570
         }
       ],
       "review_status": "unreviewed",
@@ -24084,6 +25451,21 @@
           "name": "PhysProof.grover_3qubit_iterations_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
           "line": 494
+        },
+        {
+          "name": "PhysProof.qalgo_grover_bound_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+          "line": 511
+        },
+        {
+          "name": "PhysProof.qalgo_heisenberg_scaling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+          "line": 538
+        },
+        {
+          "name": "PhysProof.qalgo_magic_state_distillation_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+          "line": 570
         }
       ],
       "review_status": "unreviewed",
@@ -24154,6 +25536,21 @@
           "name": "PhysProof.grover_3qubit_iterations_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
           "line": 494
+        },
+        {
+          "name": "PhysProof.qalgo_grover_bound_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+          "line": 511
+        },
+        {
+          "name": "PhysProof.qalgo_heisenberg_scaling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+          "line": 538
+        },
+        {
+          "name": "PhysProof.qalgo_magic_state_distillation_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+          "line": 570
         }
       ],
       "review_status": "unreviewed",
@@ -24476,6 +25873,16 @@
           "name": "PhysProof.sorkin_kappa_kauten_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
           "line": 228
+        },
+        {
+          "name": "PhysProof.sorkin_three_sinha_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
+          "line": 321
+        },
+        {
+          "name": "PhysProof.sorkin_three_affine_detector_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
+          "line": 344
         }
       ],
       "review_status": "unreviewed",
@@ -24546,6 +25953,16 @@
           "name": "PhysProof.sorkin_kappa_kauten_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
           "line": 228
+        },
+        {
+          "name": "PhysProof.sorkin_three_sinha_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
+          "line": 321
+        },
+        {
+          "name": "PhysProof.sorkin_three_affine_detector_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
+          "line": 344
         }
       ],
       "review_status": "unreviewed",
@@ -25093,6 +26510,16 @@
           "name": "PhysProof.teleportation_classical_ceiling_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
           "line": 286
+        },
+        {
+          "name": "PhysProof.tele_val_bound_floor_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "line": 327
+        },
+        {
+          "name": "PhysProof.tele_val_universal_exclusion_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "line": 353
         }
       ],
       "review_status": "reviewed_bound",
@@ -25211,6 +26638,16 @@
           "name": "PhysProof.teleportation_classical_ceiling_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
           "line": 286
+        },
+        {
+          "name": "PhysProof.tele_val_bound_floor_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "line": 327
+        },
+        {
+          "name": "PhysProof.tele_val_universal_exclusion_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "line": 353
         }
       ],
       "review_status": "unreviewed",
@@ -25265,6 +26702,16 @@
           "name": "PhysProof.teleportation_classical_ceiling_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
           "line": 286
+        },
+        {
+          "name": "PhysProof.tele_val_bound_floor_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "line": 327
+        },
+        {
+          "name": "PhysProof.tele_val_universal_exclusion_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "line": 353
         }
       ],
       "review_status": "unreviewed",
@@ -26503,6 +27950,16 @@
           "name": "PhysProof.lloyd_gaia_sibling_matches_derived_4digit",
           "file": "PhysProof/Validation/UltimateLaptopTest.lean",
           "line": 485
+        },
+        {
+          "name": "PhysProof.ult_laptop_margolus_levitin_pi_cancellation_matches_derived",
+          "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+          "line": 603
+        },
+        {
+          "name": "PhysProof.ult_laptop_trajectory_headroom_matches_derived",
+          "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+          "line": 633
         }
       ],
       "review_status": "unreviewed",
@@ -26578,6 +28035,16 @@
           "name": "PhysProof.lloyd_gaia_sibling_matches_derived_4digit",
           "file": "PhysProof/Validation/UltimateLaptopTest.lean",
           "line": 485
+        },
+        {
+          "name": "PhysProof.ult_laptop_margolus_levitin_pi_cancellation_matches_derived",
+          "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+          "line": 603
+        },
+        {
+          "name": "PhysProof.ult_laptop_trajectory_headroom_matches_derived",
+          "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+          "line": 633
         }
       ],
       "review_status": "unreviewed",
@@ -26660,6 +28127,16 @@
           "name": "PhysProof.lloyd_gaia_sibling_matches_derived_4digit",
           "file": "PhysProof/Validation/UltimateLaptopTest.lean",
           "line": 485
+        },
+        {
+          "name": "PhysProof.ult_laptop_margolus_levitin_pi_cancellation_matches_derived",
+          "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+          "line": 603
+        },
+        {
+          "name": "PhysProof.ult_laptop_trajectory_headroom_matches_derived",
+          "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+          "line": 633
         }
       ],
       "review_status": "unreviewed",

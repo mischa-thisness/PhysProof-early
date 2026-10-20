@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T20:41:53.764206+00:00",
+  "generated": "2026-10-20T23:28:02.845166+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -173,6 +173,28 @@
       "experimentName": "Stocco et al. 2018 CMC test: participants per task",
       "value": "25",
       "uncertainty": "5"
+    },
+    {
+      "decl": "fanCosine_at_2",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 654,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "HDM cue cosine at fan 2",
+      "value": "71/100",
+      "uncertainty": "1/200"
+    },
+    {
+      "decl": "fanCosine_at_3",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 665,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "HDM cue cosine at fan 3",
+      "value": "29/50",
+      "uncertainty": "1/200"
     },
     {
       "decl": "qhe_resistance",
@@ -1159,12 +1181,12 @@
       "under-quoted": 1,
       "skipped: value written as `exact-rational` \u2014 no decimal resolution is defined for it": 14
     },
-    "findings_total": 78,
+    "findings_total": 80,
     "findings_by_check": {
       "fake-exact-experimental": 3,
       "uncertainty-exceeds-value": 7,
       "sigfig-over-quoted": 1,
-      "empty-doi-on-cited-record": 36,
+      "empty-doi-on-cited-record": 38,
       "year-source-mismatch": 7,
       "stale-codata-edition": 5,
       "cross-source-tension": 4,
@@ -1174,7 +1196,7 @@
     "findings_by_severity": {
       "critical": 3,
       "high": 8,
-      "low": 43,
+      "low": 45,
       "informational": 24
     },
     "duplicate_cluster_count": 0
