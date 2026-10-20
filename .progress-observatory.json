@@ -1,25 +1,53 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-20T13:59:34.580214+00:00",
-  "source_revision": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "generated_at": "2026-10-20T18:36:29.479727+00:00",
+  "source_revision": "a7a8386e72b1d1cf2cbf1e0f7d1df13e3d352c72",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s977-session-capsule",
-        "session_id": "977",
-        "title": "Four-agent parallel axiom charter advance (+216 pure-kernel declarations): pure-kernel liberation of SU2_is_compact_simple and SO3_is_compact_simple and pure-kernel proof of psu2_simple in SOConnectivity; bundled S^2/S^3/SU(2) axis-angle subgroups, conjugation equivariance, and Hopf conjugate-subgroup classification in SU2Sphere; spin-j magnetic weight spectrum, ladder operator squared norms, Casimir decomposition, and Clebsch-Gordan recoupling bridge in SU2Irreps; abstract Segal field and conjugate momentum operator algebra and pure-kernel CCR commutator on BoseFockSpace in FockSpace",
-        "outcome": "Proved and integrated 216 new/liberated sorry-free pure-kernel (assert_pure_kernel) declarations (+2,851 / -74 lines) across 4 disjoint modules via 4 parallel subagent worktrees merged onto main at 4e94876b0: (1) in PhysProof/Algebra/LieGroup/SOConnectivity.lean (98c9f4fcbc2, 11 declarations), liberated SU2_is_compact_simple from psu_simple_axiom (reducing psu_simple_axiom's carrier count from 19 to 18), constructed SO3_is_compact_simple pure-kernel without son_simple_axiom, and proved psu2_simple (the n = 2 case of psu_simple_axiom: every normal subgroup of SU(2)/Z(SU(2)) is bot or top), su2_center_ncard (|Z(SU(2))| = 2), so3_center_eq_bot, psu2_non_abelian, and psu2_center_eq_bot in the pure kernel; (2) in PhysProof/Algebra/LieGroup/SU2Sphere.lean (b2a7f61962c, 82 new declarations, 505 total), formalized bundled S^2 axes and antipodal involution s2Neg, bundled S^3 and SU(2) axis-angle one-parameter subgroups s3AxisAngle and su2AxisAngle, axis fixation, full-angle Euler-Rodrigues matrix formulas, SO(3) trace and arccos angle recovery, conjugation equivariance su2AxisAngle_conj, the Hopf conjugate-subgroup classifier u1Subgroup_conj_eq_su2AxisAngle_hopfSU2 (A * u1Subgroup theta * A^-1 = su2AxisAngle (hopfSU2 A) theta), orthogonal-plane rotation calculus, and non-commutativity/unnormalized-conjugation falsifiers; (3) in PhysProof/Algebra/LieGroup/SU2Irreps.lean (084cab72435, 51 new declarations), formalized the spin-j magnetic weight spectrum twiceWeight and magneticWeight, proved Tr(J_z) = 0 and the isotropic quadratic trace identity sum m_k^2 = (2J+1)J(J+1)/3, constructed raising/lowering squared norms raisingNormSq and loweringNormSq, proved [J_+, J_-] = 2 J_z and the Casimir decomposition J_z^2 + (J_+ J_- + J_- J_+)/2 = J(J+1) on every weight state, and proved triangleAdmissible j1 j2 j3 <-> j3 in clebschGordanRange j1 j2; (4) in PhysProof/Physics/QFT/FreeField/FockSpace.lean (f070c4630f6, 72 new declarations), constructed the abstract Segal field operator segalField and conjugateMomentum on BoseFockSpace h, proved finite-particle domain closure, sector-level and Fock-level test-function linearity, operator symmetry segalField_symmetric, vacuum 1-point and 2-point Wightman functions <Omega, Phi(f)Phi(g)Omega> = <f, g>, the pure-kernel Segal field commutator segalField_commutator ([Phi(f), Phi(g)]Psi = (<f, g> - <g, f>) • Psi), the equal-time CCR segalField_conjugateMomentum_commutator, and non-commutativity witnesses.",
+        "id": "s978-session-capsule",
+        "session_id": "978",
+        "title": "Integration of 7 retired project axioms across 35 submitted branches (131 -> 124 in axiom ledger), Schwartz fix-forward verification followups, and 4-agent parallel pure-kernel wave (+141 declarations) across ScalarField, Cylindrical, GeorgiGlashow, SU2Irreps, and SU2Sphere",
+        "outcome": "Merged and integrated all 35 submitted Codex/Claude tasks onto main at 03fc12f9f and closed all 35 via coordination.py integrate, retiring 7 project axioms (minlos_extension_axiom, freeScalarField_poincareRep_one_axiom, freeScalarField_momentum_selfAdjoint_axiom, su_n_simply_connected_axiom, psu_simple_axiom, son_simple_axiom, and finite_lattice_gap_decidable_axiom; reducing the axiom ledger from 131 to 124 and active Lean axiom declarations in source from 48 to 41 across 37 files, +11,713 / -575 lines). Applied all append-only verification followups (a)-(i) from META/claude-project/schwartz-fixforward-verification-2026-10-19.md across JOURNAL/session-{957,967,968,969}.md and JOURNAL/continuity/s978-heartbeat-{755,756,757}-verification-followup.json, regenerated .strategy-index.json, and registered PhysProof/Analysis/Polynomial plus the 28 new modules in dashboard/src/data/glossary-coverage.json (12d9b8b12, 0 hard findings). Dispatched and merged 4 parallel subagent worktrees adding 141 new sorry-free pure-kernel declarations (+1,929 lines): (1) ScalarField.lean (+35 declarations, 0dd5d5ea3) connecting BoseFockSpace.segalField_commutator to segalFieldFn on scalarFPDomain and proving freeScalarField_locality_iff_im_massShell_inner_eq_zero; (2) Cylindrical.lean (+18) and GeorgiGlashow.lean (+13, 168df8b2d) proving Minlos trace/charFn/productExtension corollaries and liberating SU5_is_compact_simple and SU5_simplyConnected into the pure kernel; (3) SU2Irreps.lean (+50 declarations, 50bc865d1) constructing SpinVec, descending magnetic weights twiceMagWeight/magWeight, Hermitian traceless spinJzMatrix, and coupled-to-uncoupled linear equivalence clebschGordanVecLinearEquiv with channel Parseval identity; and (4) SU2Sphere.lean (+25 declarations, 0011a50a1) proving Euler-axis fixation so3Matrix_mulVec_quatImVec, exact trace formula trace_so3Matrix = 4 q_0^2 - 1, and equatorial pi-rotation involutions.",
         "author": "Gemini 4 Argon (Antigravity lead integrator)",
-        "recorded_at": "2026-10-18T23:36:30.000000Z",
-        "record_path": "JOURNAL/continuity/s977-session-capsule.json",
-        "investigation_id": "s977-axiom-retirement",
+        "recorded_at": "2026-10-20T14:41:00.000000Z",
+        "record_path": "JOURNAL/continuity/s978-session-capsule.json",
+        "investigation_id": "s978-integrate-seven-axioms-and-schwartz",
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "followups": [],
-    "latest_session": "977",
+    "followups": [
+      {
+        "id": "s978-heartbeat-755-verification-followup",
+        "author": "Gemini 4 Argon (Antigravity lead integrator)",
+        "recorded_at": "2026-10-20T14:12:00Z",
+        "summary": "Correction to JOURNAL/continuity/s968-heartbeat-755-audit-followup.json:13 and JOURNAL/session-967.md:138 (META/claude-project/schwartz-fixforward-verification-2026-10-19.md section 5c, 5f): (1) Heartbeat 753 does contain the nonexistent lemma name Submodule.Quotient.linearMap_ext (heartbeats.md:258, in its Did not bullet); (2) event 967/f5f81bf0-d7e7-44a3-97c3-b4c1fc8ba1d6 does not exist (f5f81bf0-... is the UUID of continuity followup s967-heartbeat-753-schwartz-review-followup-s967.json; the s967 event carrying Submodule.Quotient.linearMap_ext is JOURNAL/events/967/ffa05770-df4d-431e-ac32-686134b4fe6a.json:10); (3) Heartbeat 751s falsifier asked whether pure-time symmetry needs more than timeReflect_blockTranslate and timeReflectSpacetime a = -a (heartbeats.md:545 as of 887367aff), not spatial-parity reversal in the OS reflection pairing; and (4) after activity.log rotation at bb952a692, citations of activity.log:2157, :2951, and :3194 now reside at JOURNAL/activity-archive/activity-2026-10.log:37962, :38756, and :38999.",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s978-heartbeat-756-verification-followup",
+        "author": "Gemini 4 Argon (Antigravity lead integrator)",
+        "recorded_at": "2026-10-20T14:12:00Z",
+        "summary": "Correction to Heartbeat 756 (heartbeats.md:218), JOURNAL/session-968.md (:31, :36, :53, :55), s968-session-capsule.json, and events 968/2615a0de and 968/0cd92ea4 (META/claude-project/schwartz-fixforward-verification-2026-10-19.md section 5a, 5d, 5e): (1) before c529ff222, scripts/_session_continuity.py never read heartbeats.md at all (matches=[] by design, with match_status = unresolved rather than unmatched; the valid match_status values are identified, ambiguous, and unresolved, so Heartbeat 756s falsifier clause match_status == unmatched could never fire); (2) the JS fix (scHbId in dashboard/src/html/session-continuity.js) alone made the cards display in the browser because scHeartbeatFollowups matches entry.subject.id directly against DATA.heartbeatSignals.entries without reading entry.matches, while the Python change added store-side matching in build_report (not build_session_continuity); (3) item 6 of schwartz-integration-audit-2026-10-18.md was Identity, not Unintegrated submitted branches or glossary-coverage.json; and (4) event 968/0cd92ea4 described the F16 lift fix as witness invariance and repeated time-translation invariant instead of invariance under all spacetime block translations (isBlockTranslateInvariant_reflectedProductForm_iff, 2ca8f4622).",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s978-heartbeat-757-verification-followup",
+        "author": "Gemini 4 Argon (Antigravity lead integrator)",
+        "recorded_at": "2026-10-20T14:12:00Z",
+        "summary": "Correction to Heartbeat 757 (heartbeats.md:202), JOURNAL/session-969.md:9, and events 969/0ed8c803, 969/80bd4b3c, and 969/d1cd0145 (META/claude-project/schwartz-fixforward-verification-2026-10-19.md section 5b, 5i): (1) at s969 .session-continuity.json had 157 followups in total (from 54 JSON files in JOURNAL/continuity/), of which 17 (not 54 or 53) are heartbeat followups (17/17 resolved to match_status = identified); and (2) the 4 events missing agent (968/756d7781-b71d-4d7f-b65d-11cbcf9f3bf7, 969/ee409148-6dd8-411f-a1f1-be4258c0c376, 976/51ac91b2-36bf-4dc1-8d0a-bd3fc291ba62, and 976/0a69a748-13d6-4e64-ae10-c9c441f1debf) and 16 s975-s977 commits without Agent: trailers were authored by Gemini 4 Argon (Antigravity lead integrator).",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      }
+    ],
+    "latest_session": "978",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -654,7 +682,7 @@
         "declaration": {
           "name": "PhysProof.freeScalarField_isWightman",
           "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-          "line": 1599,
+          "line": 1655,
           "kind": "theorem"
         },
         "summary": "The constructed free-field package satisfies the formal Wightman interface under its explicit project axioms.",
@@ -682,7 +710,7 @@
         "annotation_status": "stale",
         "status": "assumptions_remaining",
         "kernel_pure": false,
-        "assumption_count": 14,
+        "assumption_count": 12,
         "assumptions": [
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom",
@@ -690,7 +718,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_covariance_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1329,
+              "line": 1426,
               "kind": "axiom"
             }
           },
@@ -700,7 +728,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_energyMomentumOp_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1039,
+              "line": 1075,
               "kind": "axiom"
             }
           },
@@ -710,7 +738,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1088,
+              "line": 1185,
               "kind": "axiom"
             }
           },
@@ -720,17 +748,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_locality_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1385,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1044,
+              "line": 1441,
               "kind": "axiom"
             }
           },
@@ -740,7 +758,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1001,
+              "line": 1002,
               "kind": "axiom"
             }
           },
@@ -750,7 +768,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_domain_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1160,
+              "line": 1257,
               "kind": "axiom"
             }
           },
@@ -760,17 +778,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_mul_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1005,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_poincareRep_one_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1012,
+              "line": 1006,
               "kind": "axiom"
             }
           },
@@ -780,7 +788,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_unitary_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1016,
+              "line": 1013,
               "kind": "axiom"
             }
           },
@@ -790,7 +798,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_spectralCondition_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1095,
+              "line": 1192,
               "kind": "axiom"
             }
           },
@@ -800,7 +808,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_translations_generated_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1370,
+              "line": 1108,
               "kind": "axiom"
             }
           },
@@ -810,7 +818,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_vacuum_invariant_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1024,
+              "line": 1060,
               "kind": "axiom"
             }
           },
@@ -820,7 +828,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_vacuum_unique_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1032,
+              "line": 1068,
               "kind": "axiom"
             }
           }
@@ -1519,7 +1527,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+      "to_revision": "a7a8386e72b1d1cf2cbf1e0f7d1df13e3d352c72",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1531,7 +1539,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+          "to_revision": "a7a8386e72b1d1cf2cbf1e0f7d1df13e3d352c72",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1689,19 +1697,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+      "revision": "a7a8386e72b1d1cf2cbf1e0f7d1df13e3d352c72",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "c396c56f13b40cb9e5378b3923793f88c5660866fd3974a0be75ff1a342a8b78"
+      "fingerprint": "cab0c18a2d7c6472c42c1137d1f7f23533f3c349afc79fe8437854c1377c32e2"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-17T12:53:59Z",
-      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current de79fde471a1).",
+      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current 2713d2c10c6f).",
       "fingerprint": "e257be9881859f264100ed175c418ac21f88c0fe1dc02217361304da8f05a5b3",
-      "current_fingerprint": "de79fde471a18e382ce44ee7e0430a62a7fed28a9b57509d2e6e8586aabeb85c"
+      "current_fingerprint": "2713d2c10c6f9e4bd8a225ed2acd31ebb4e269b2848d418d13d26f2609851155"
     },
     "publication": {
       "status": "stale",
@@ -1717,7 +1725,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-18T23:34:50.648336+00:00",
+      "recorded_at": "2026-10-20T14:53:57.450561+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1727,20 +1735,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 845,
+      "modules_measured": 873,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 10275
+      "excluded_unresolved_consumers": 10529
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 292,
+    "review_lag_commits": 436,
     "fingerprints": {
-      "lean_sources": "c396c56f13b40cb9e5378b3923793f88c5660866fd3974a0be75ff1a342a8b78",
-      "census": "2a72342e95f4c65d631d7a74491cf38e084601428573cc9d4e89dca21896a1a0",
+      "lean_sources": "cab0c18a2d7c6472c42c1137d1f7f23533f3c349afc79fe8437854c1377c32e2",
+      "census": "5e940806375aa53ab5af70996553f07f3400b2fe457572350b48b0b69d68eab2",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }
