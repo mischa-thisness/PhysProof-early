@@ -139,6 +139,18 @@ theorem correlated_error (n : ℕ) (hn : 0 < n) :
     central_calibration.1, central_calibration.2]
   norm_num
 
+/-- Derived exact central MSE of the calibrated finite-trial estimator and strict excess over 1/(4n). -/
+theorem metrology_central_mse_matches_derived (n : ℕ) (hn : 0 < n) :
+    meanSquareError (detectorProbability 0) n (calibratedEstimator n) 0 = 8125 / (20172 * n) ∧
+      1 / (4 * (n : ℝ)) < meanSquareError (detectorProbability 0) n (calibratedEstimator n) 0 :=
+  ⟨central_error n hn, central_error_above_local_benchmark n hn⟩
+
+/-- Derived all-estimator global risk floor between aliased phases 0 and π/2. -/
+theorem metrology_alias_risk_floor_matches_derived (n : ℕ) (estimator : Sample n → ℝ) :
+    Real.pi ^ 2 / 16 ≤ meanSquareError (detectorProbability 0) n estimator 0 ∨
+      Real.pi ^ 2 / 16 ≤ meanSquareError (detectorProbability (Real.pi / 2)) n estimator (Real.pi / 2) :=
+  every_estimator_alias_floor n estimator
+
 example : meanSquareError (detectorProbability 0) 10 (calibratedEstimator 10) 0 =
     1625/40344 := by rw [central_error 10 (by norm_num)]; norm_num
 
@@ -147,6 +159,8 @@ example : correlatedMSE (detectorProbability 0) 10 (calibratedEstimator 10) 0 = 
 
 #check exact_error
 #check every_estimator_alias_floor
+#check metrology_central_mse_matches_derived
+#check metrology_alias_risk_floor_matches_derived
 assert_pure_kernel central_calibration
 assert_pure_kernel recorded_visibility_law
 assert_pure_kernel probability_regular
@@ -160,4 +174,6 @@ assert_pure_kernel identical_data_laws
 assert_pure_kernel every_estimator_alias_floor
 assert_pure_kernel alias_error
 assert_pure_kernel correlated_error
+assert_pure_kernel metrology_central_mse_matches_derived
+assert_pure_kernel metrology_alias_risk_floor_matches_derived
 end PhysProof.MetrologyEstimatorBridge

@@ -70,10 +70,31 @@ theorem ideal_advantage_and_loss_counterexample :
   · intro phi
     linarith [half_registration_information_bound phi 0 (by norm_num) (by norm_num)]
 
+/-- Derived upper bound on observed information per photon at 50% registration efficiency. -/
+theorem metrology_half_registration_ceiling_matches_derived (phi dark : ℝ)
+    (hd : 0 ≤ dark) (hd1 : dark ≤ 1) :
+    observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+      (1/2) dark phi ≤ 17161 / 20000 := by
+  have hv : (nagata_four_photon_visibility.value : ℝ) = 41/50 := by
+    norm_num [nagata_four_photon_visibility]
+  rw [hv]
+  exact half_registration_information_bound phi dark hd hd1
+
+/-- Derived strict sub-benchmark information per photon under 50% registration loss. -/
+theorem metrology_registration_loss_matches_derived (phi dark : ℝ)
+    (hd : 0 ≤ dark) (hd1 : dark ≤ 1) :
+    observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+      (1/2) dark phi < 1 :=
+  recorded_visibility_half_registration_below_benchmark phi dark hd hd1
+
 #check recorded_visibility_half_registration_below_benchmark
+#check metrology_half_registration_ceiling_matches_derived
+#check metrology_registration_loss_matches_derived
 example : observedInformationPerPhoton 4 (3/4) (41/50) (1/2) 0 0 < 1 :=
   ideal_advantage_and_loss_counterexample.2 0
 assert_pure_kernel half_registration_information_bound
 assert_pure_kernel recorded_visibility_half_registration_below_benchmark
 assert_pure_kernel ideal_advantage_and_loss_counterexample
+assert_pure_kernel metrology_half_registration_ceiling_matches_derived
+assert_pure_kernel metrology_registration_loss_matches_derived
 end PhysProof.MetrologyDetectionBridge
