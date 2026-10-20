@@ -181,6 +181,7 @@ PAPER: Abbott et al., "Gravitational waves and gamma-rays from a binary neutron 
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -491,5 +492,38 @@ theorem gw_speed_uncertainty_within_lighttravel_bound :
 #check hulse_taylor_gr_deviation_eq
 #check gr_prediction_eq_hulse_taylor_17_16_sigma_upper
 #check gw_speed_uncertainty_within_lighttravel_bound
+
+/-- The PPN light-deflection / Shapiro time-delay factor
+`(1 + γ) / 2 = 1 + (γ - 1) / 2`, parameterized by the fractional deviation
+`γ_dev = γ - 1` from the general-relativistic value `γ = 1`. -/
+noncomputable def ppnShapiroFactor (γ_dev : ℝ) : ℝ := 1 + γ_dev / 2
+
+/-- At the general-relativistic value `γ = 1` (`γ_dev = 0`), the Shapiro factor
+equals `1` (`ppnShapiroFactor 0 - 1 = 0`) and `γ = 1` lies inside Cassini's
+1σ interval `ppn_gamma.interval`. -/
+theorem cassini_ppn_null_matches_derived :
+    ppnShapiroFactor 0 - 1 = 0 ∧ (1 : ℝ) ∈ ppn_gamma.interval := by
+  refine ⟨?_, gr_prediction_mem_ppn_gamma_interval⟩
+  unfold ppnShapiroFactor
+  norm_num
+
+/-- Every `γ` in Cassini's 1σ interval `ppn_gamma.interval` (`[0.999998, 1.000044]`)
+maps under `γ ↦ ppnShapiroFactor (γ - 1)` into `[1 - 22/1000000, 1 + 44/1000000]`. -/
+theorem cassini_shapiro_factor_matches_derived :
+    ∀ γ ∈ ppn_gamma.interval,
+      ppnShapiroFactor (γ - 1) ∈ Set.Icc (1 - 22 / 1000000 : ℝ) (1 + 44 / 1000000) := by
+  intro γ hγ
+  rw [Measurement.interval, Set.mem_Icc] at hγ
+  simp only [ppn_gamma] at hγ
+  unfold ppnShapiroFactor
+  rw [Set.mem_Icc]
+  constructor <;> linarith [hγ.1, hγ.2]
+
+#check ppnShapiroFactor
+#check cassini_ppn_null_matches_derived
+#check cassini_shapiro_factor_matches_derived
+
+assert_pure_kernel cassini_ppn_null_matches_derived
+assert_pure_kernel cassini_shapiro_factor_matches_derived
 
 end PhysProof

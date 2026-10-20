@@ -160,6 +160,7 @@ PAPER: EHT Collaboration, "First Sagittarius A* Event Horizon Telescope Results.
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.Quantum.BekensteinBound
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -517,5 +518,34 @@ theorem m87_entropy_long_chain_via_saturation :
   exact mul_le_mul_of_nonneg_left hsq hpi
 
 #check m87_entropy_long_chain_via_saturation
+
+/-- For any Schwarzschild black hole of mass `M`, both its Bekenstein-Hawking
+entropy and the Bekenstein bound evaluated at `(schwarzschildRadius M, M)`
+equal one-quarter of its horizon area `schwarzschildHorizonArea M / 4`. -/
+theorem bekenstein_area_quarter_matches_derived (M : ℝ) :
+    bekensteinHawkingEntropy M = schwarzschildHorizonArea M / 4 ∧
+    bekensteinBound (schwarzschildRadius M) M = bekensteinHawkingEntropy M :=
+  ⟨bekensteinHawking_eq_area_div_four M, (bh_entropy_saturates_bekenstein M).symm⟩
+
+/-- Both EHT black-hole mass anchors (`sgrA_mass` and `m87_mass`) saturate the
+Bekenstein bound at their respective Schwarzschild radii and pass their
+`TestablePrediction` consistency checks. -/
+theorem sgrA_m87_saturation_matches_derived :
+    bekensteinHawkingEntropy (sgrA_mass.value : ℝ) =
+      bekensteinBound (schwarzschildRadius (sgrA_mass.value : ℝ)) (sgrA_mass.value : ℝ) ∧
+    bekensteinHawkingEntropy (m87_mass.value : ℝ) =
+      bekensteinBound (schwarzschildRadius (m87_mass.value : ℝ)) (m87_mass.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) ∧
+    TestablePrediction.isConsistent (alpha := M87BekensteinTest) :=
+  ⟨sgrA_entropy_saturates,
+   m87_entropy_saturates,
+   sgrABekensteinTest_consistent,
+   m87BekensteinTest_consistent⟩
+
+#check bekenstein_area_quarter_matches_derived
+#check sgrA_m87_saturation_matches_derived
+
+assert_pure_kernel bekenstein_area_quarter_matches_derived
+assert_pure_kernel sgrA_m87_saturation_matches_derived
 
 end PhysProof

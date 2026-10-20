@@ -279,10 +279,62 @@ theorem cow_ep_sensitivity_scenario_inhabited :
   refine ⟨992 / 1000 - speedCorrection 2001 2000, ?_⟩
   norm_num [energyFraction, speedCorrection, cow_neutron_phase_ratio]
 
+/-- Equal lower and upper arm speeds give unit speed-correction factor. -/
+theorem speedCorrection_self (v : ℝ) (hv : v ≠ 0) :
+    speedCorrection v v = 1 := by
+  unfold speedCorrection
+  have h2 : v + v = 2 * v := by ring
+  rw [h2]
+  exact div_self (mul_ne_zero two_ne_zero hv)
+
+/-- Under the weak equivalence principle (`mg = mi = m`) and equal-speed
+kinematics (`u = v`), the normalized COW wavelength-phase ratio times the
+speed-correction factor equals `1` and lies inside the `CowNeutronPhaseTest`
+theoretical bound `[0.99, 1.01]`. -/
+theorem cow_weak_ep_equal_speed_matches_derived
+    {m g area wavelength h v : ℝ}
+    (hm : m ≠ 0) (hv : v ≠ 0)
+    (href : wavelengthPhase m m g area wavelength h ≠ 0) :
+    (wavelengthPhase m m g area wavelength h /
+        wavelengthPhase m m g area wavelength h) *
+      speedCorrection v v = 1 ∧
+    ((1 : ℝ) ∈ Set.Icc (99 / 100 : ℝ) (101 / 100)) := by
+  refine ⟨?_, by norm_num⟩
+  rw [wavelengthPhase_ratio m m g area wavelength h hm href,
+      div_self hm, speedCorrection_self v hv, mul_one]
+
+/-- Specializing `cow_mass_ratio_mem_of_phase_model` to the 0.1% finite-speed
+energy fraction (`eta = 1/1000`) and 1% calibrated offset (`epsilon = 1/100`)
+connects the derived rectangular-arm phase ratio to the mass-ratio envelope
+`[981/1001, 1003/1000]`. -/
+theorem cow_mass_ratio_envelope_matches_derived
+    (mi mg g length height v u hbar wavelength h observed offset : ℝ)
+    (hmi : 0 < mi) (hmg : 0 ≤ mg) (hlam : wavelength ≠ 0) (hh : h ≠ 0)
+    (hv : 0 < v) (hu : 0 ≤ u) (huv : u ≤ v) (hhbar : hbar ≠ 0)
+    (hkin : v = deBroglieSpeed mi wavelength h)
+    (hplanck : hbar = h / (2 * Real.pi))
+    (henergy : mi * v ^ 2 / 2 - mi * u ^ 2 / 2 = mg * g * height)
+    (href : wavelengthPhase mi mi g (length * height) wavelength h ≠ 0)
+    (hsmall : energyFraction v u ≤ 1 / 1000)
+    (hmodel : observed = rectangularPhase mi length v u hbar /
+      wavelengthPhase mi mi g (length * height) wavelength h + offset)
+    (hobs : observed ∈ cow_neutron_phase_ratio.interval)
+    (hoffset : |offset| ≤ 1 / 100) :
+    mg / mi ∈ Set.Icc ((981 : ℝ) / 1001) (1003 / 1000) := by
+  have hb := cow_mass_ratio_mem_of_phase_model mi mg g length height v u hbar
+    wavelength h observed offset (1 / 1000) (1 / 100)
+    hmi hmg hlam hh hv hu huv hhbar hkin hplanck henergy href
+    (by norm_num) hsmall hmodel hobs hoffset
+  norm_num at hb ⊢
+  exact hb
+
 #check cow_mass_ratio_mem_of_phase_model
 #check cow_mass_ratio_sensitivity_envelope
 #check cow_ep_requires_negative_offset
 #check cow_five_percent_mass_deficit_excluded
+#check speedCorrection_self
+#check cow_weak_ep_equal_speed_matches_derived
+#check cow_mass_ratio_envelope_matches_derived
 
 example : (1 : ℝ) ∈ Set.Icc ((981 : ℝ) / 1001) (1003 / 1000) := by norm_num
 
@@ -292,5 +344,8 @@ assert_pure_kernel cow_mass_ratio_sensitivity_envelope
 assert_pure_kernel cow_ep_requires_negative_offset
 assert_pure_kernel cow_five_percent_mass_deficit_excluded
 assert_pure_kernel cow_ep_sensitivity_scenario_inhabited
+assert_pure_kernel speedCorrection_self
+assert_pure_kernel cow_weak_ep_equal_speed_matches_derived
+assert_pure_kernel cow_mass_ratio_envelope_matches_derived
 
 end PhysProof
