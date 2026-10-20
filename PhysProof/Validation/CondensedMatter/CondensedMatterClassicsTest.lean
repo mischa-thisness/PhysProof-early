@@ -303,6 +303,7 @@ TEXTBOOK: Tinkham, "Introduction to Superconductivity", Dover (2nd ed., 2004), I
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -792,5 +793,49 @@ theorem bkt_sigma_jump_prediction_corollary :
       _ = 4294422 / 10 ^ 14 := by norm_num
 
 #check bkt_sigma_jump_prediction_corollary
+
+/-! ## Derived SI-exact von Klitzing and BKT Nelson-Kosterlitz jump locks -/
+
+/-- **Derived SI-exact von Klitzing plateau lock.** The SI-exact von Klitzing
+    constant `R_K = h / e² = (662607015 × 10¹⁴) / 1602176634² Ω` lies inside
+    both the 1980 discovery measurement's 1σ interval (`von_klitzing_1980_original.interval`)
+    and the `VonKlitzing1980Test` theoretical bound `[25812.0, 25813.6] Ω`, while
+    the 1980 measurement certifies `VonKlitzing1980Test` consistency. -/
+theorem von_klitzing_1980_plateau_matches_derived :
+    ((662607015 * 10 ^ 14 : ℝ) / 1602176634 ^ 2) ∈
+      von_klitzing_1980_original.interval ∧
+    ((662607015 * 10 ^ 14 : ℝ) / 1602176634 ^ 2) ∈
+      TestablePrediction.theoreticalBound (alpha := VonKlitzing1980Test) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzing1980Test) := by
+  refine ⟨von_klitzing_1980_matches_si_exact, ?_, von_klitzing_1980_consistent⟩
+  change ((662607015 * 10 ^ 14 : ℝ) / 1602176634 ^ 2) ∈
+    Set.Icc (258120 / 10 : ℝ) (258136 / 10)
+  rw [Set.mem_Icc]
+  constructor <;> norm_num
+
+/-- **Derived BKT Nelson-Kosterlitz universal jump lock.** Connects the derived
+    Nelson-Kosterlitz universal jump constant `8π k_B (m_⁴He / h)² ∈ [3.4912×10⁻⁸, 3.4914×10⁻⁸]`
+    (`nelson_kosterlitz_jump_constant_derived`), the predicted Bishop-Reppy areal
+    superfluid-density jump across `bkt_universal_jump_temperature.interval`
+    (`bkt_sigma_jump_prediction_corollary`), and `BKTUniversalJumpTest` consistency. -/
+theorem bkt_nelson_kosterlitz_jump_matches_derived :
+    8 * Real.pi * (1380649 / 10 ^ 29 : ℝ) *
+        ((66464791 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2 ∈
+      Set.Icc (34912 / 10 ^ 12 : ℝ) (34914 / 10 ^ 12) ∧
+    (∀ T ∈ bkt_universal_jump_temperature.interval,
+      (8 * Real.pi * (1380649 / 10 ^ 29 : ℝ) *
+          ((66464791 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2) * T ∈
+        Set.Icc (3945056 / 10 ^ 14 : ℝ) (4294422 / 10 ^ 14)) ∧
+    TestablePrediction.isConsistent (alpha := BKTUniversalJumpTest) :=
+  ⟨nelson_kosterlitz_jump_constant_derived,
+   bkt_sigma_jump_prediction_corollary,
+   bkt_universal_jump_consistent⟩
+
+#check von_klitzing_1980_plateau_matches_derived
+#check bkt_nelson_kosterlitz_jump_matches_derived
+example : TestablePrediction.isConsistent (alpha := VonKlitzing1980Test) :=
+  von_klitzing_1980_plateau_matches_derived.2.2
+assert_pure_kernel von_klitzing_1980_plateau_matches_derived
+assert_pure_kernel bkt_nelson_kosterlitz_jump_matches_derived
 
 end PhysProof

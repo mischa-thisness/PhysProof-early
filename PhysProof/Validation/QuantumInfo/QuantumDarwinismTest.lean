@@ -410,6 +410,49 @@ assert_pure_kernel qd_A_excludes_balanced_cut_ensemble
 #check ghz_model_plateau_ratio_one
 #check ghz_model_ceiling_ratio_two
 
+/-! ## Part VI: Derived GHZ redundancy profile and Schmidt fidelity locks -/
+
+/-- **Derived GHZ redundancy plateau and quantum ceiling lock.** Connects the
+    in-tree `broadcastQubitSetup` GHZ model's exact single-fragment classical
+    plateau ratio `I(S:E_{0}) / H(S) = 1` and full-environment quantum ceiling
+    ratio `I(S:E) / H(S) = 2` with the pointer-basis decoherence suppression
+    bounds in photonic settings A and B. -/
+theorem qd_ghz_plateau_and_ceiling_matches_derived :
+    QuantumDarwinism.fragmentMutualInfo
+        QuantumDarwinism.broadcastQubitSetup {0} /
+      QuantumDarwinism.broadcastQubitSetup.system_entropy = 1 ∧
+    QuantumDarwinism.fragmentMutualInfo
+        QuantumDarwinism.broadcastQubitSetup Finset.univ /
+      QuantumDarwinism.broadcastQubitSetup.system_entropy = 2 ∧
+    qdPhotonicPointerCoherenceA.consistentWith (Set.Icc (-1 / 100) (5 / 100)) ∧
+    qdPhotonicPointerCoherenceB.consistentWith (Set.Icc (-1 / 100) (5 / 100)) :=
+  ⟨ghz_model_plateau_ratio_one,
+   ghz_model_ceiling_ratio_two,
+   qd_photonic_pointer_coherence_suppressed.1,
+   qd_photonic_pointer_coherence_suppressed.2.1⟩
+
+/-- **Derived setting-A Schmidt biseparability witness lock.** Connects the
+    balanced Schmidt half-amplitude norm square `‖1/√2‖² = 1/2` from
+    `GHZFidelityWitness`, the exclusion of the `1/2` biseparable ceiling from
+    setting A's measured interval `qdPhotonicBranchingFidelityA.interval`, and
+    the consistency certificates of both photonic objectivity tests. -/
+theorem qd_settingA_schmidt_witness_matches_derived :
+    ‖GHZFidelityWitness.halfAmplitude‖ ^ 2 = 1 / 2 ∧
+    (1 / 2 : ℝ) ∉ qdPhotonicBranchingFidelityA.interval ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  refine ⟨GHZFidelityWitness.halfAmplitude_norm_sq, ?_,
+    qdPhotonicObjectivityTestA_consistent, qdPhotonicObjectivityTestB_consistent⟩
+  simp only [Measurement.interval, Set.mem_Icc, qdPhotonicBranchingFidelityA]
+  intro h
+  have hlo := h.1
+  norm_num at hlo
+
+#check qd_ghz_plateau_and_ceiling_matches_derived
+#check qd_settingA_schmidt_witness_matches_derived
+assert_pure_kernel qd_ghz_plateau_and_ceiling_matches_derived
+assert_pure_kernel qd_settingA_schmidt_witness_matches_derived
+
 end PhysProof
 
 -- ============================================================

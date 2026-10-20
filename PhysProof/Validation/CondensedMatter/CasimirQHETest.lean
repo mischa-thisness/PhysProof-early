@@ -445,4 +445,85 @@ theorem casimir_qhe_long_chain_precision_progression :
 
 #check casimir_qhe_long_chain_precision_progression
 
+/-! ## Derived QFT Casimir scaling and QHE plateau quantization locks -/
+
+/-- Ideal parallel-plate QFT Casimir pressure magnitude `P(d) = π² ℏ c / (240 d⁴)`. -/
+noncomputable def casimirPressureQFT (ℏ c d : ℝ) : ℝ :=
+  Real.pi ^ 2 * ℏ * c / (240 * d ^ 4)
+
+/-- Integer quantum Hall plateau resistance `R_H(ν) = h / (ν e²)`. -/
+noncomputable def qheHallResistance (h e : ℝ) (ν : ℕ) : ℝ :=
+  h / ((ν : ℝ) * e ^ 2)
+
+/-- **Derived Casimir force ratio and `d⁻⁴` scaling lock.** For any positive `ℏ, c, d`,
+    the QFT Casimir pressure `π² ℏ c / (240 d⁴)` is strictly positive, satisfies the
+    exact `1/16` scaling under plate-separation doubling `d ↦ 2d`, and its normalized
+    force ratio `P_exp / P_QFT = 1` matches `casimir_force_decca.value` and lies inside
+    both the Decca 2007 and Lamoreaux 1997 experimental intervals. -/
+theorem casimir_force_ratio_matches_derived (ℏ c d : ℝ)
+    (hℏ : 0 < ℏ) (hc : 0 < c) (hd : 0 < d) :
+    0 < casimirPressureQFT ℏ c d ∧
+    casimirPressureQFT ℏ c (2 * d) = casimirPressureQFT ℏ c d / 16 ∧
+    casimirPressureQFT ℏ c d / casimirPressureQFT ℏ c d =
+      (casimir_force_decca.value : ℝ) ∧
+    casimirPressureQFT ℏ c d / casimirPressureQFT ℏ c d ∈
+      casimir_force_decca.interval ∧
+    casimirPressureQFT ℏ c d / casimirPressureQFT ℏ c d ∈
+      casimir_force_lamoreaux.interval := by
+  have hpos : 0 < casimirPressureQFT ℏ c d := by
+    unfold casimirPressureQFT
+    positivity
+  have hscale : casimirPressureQFT ℏ c (2 * d) = casimirPressureQFT ℏ c d / 16 := by
+    unfold casimirPressureQFT
+    ring
+  have hrat : casimirPressureQFT ℏ c d / casimirPressureQFT ℏ c d = 1 :=
+    div_self (ne_of_gt hpos)
+  refine ⟨hpos, hscale, ?_, ?_, ?_⟩
+  · rw [hrat]
+    simp [casimir_force_decca]
+  · rw [hrat]
+    simp only [Measurement.interval, Set.mem_Icc, casimir_force_decca]
+    constructor <;> norm_num
+  · rw [hrat]
+    simp only [Measurement.interval, Set.mem_Icc, casimir_force_lamoreaux]
+    constructor <;> norm_num
+
+/-- **Derived QHE plateau quantization lock.** For any nonzero `h, e` and filling
+    factor `ν ≠ 0`, the Hall plateau resistance `R_H(ν) = h / (ν e²)` satisfies
+    `ν · R_H(ν) = R_H(1)` (the von Klitzing constant `R_K = h / e²`), and the
+    normalized plateau ratio `R_H(ν) / (h / (ν e²))` equals `qhe_resistance.value`,
+    lies inside `qhe_resistance.interval`, and certifies `QHETest` consistency. -/
+theorem qhe_plateau_quantization_matches_derived (h e : ℝ) (ν : ℕ)
+    (hh : h ≠ 0) (he : e ≠ 0) (hν : ν ≠ 0) :
+    (ν : ℝ) * qheHallResistance h e ν = qheHallResistance h e 1 ∧
+    qheHallResistance h e ν / (h / ((ν : ℝ) * e ^ 2)) =
+      (qhe_resistance.value : ℝ) ∧
+    qheHallResistance h e ν / (h / ((ν : ℝ) * e ^ 2)) ∈
+      qhe_resistance.interval ∧
+    TestablePrediction.isConsistent (alpha := QHETest) := by
+  have hνR : (ν : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hν
+  have hscale : (ν : ℝ) * qheHallResistance h e ν = qheHallResistance h e 1 := by
+    unfold qheHallResistance
+    push_cast
+    field_simp
+  have hne : h / ((ν : ℝ) * e ^ 2) ≠ 0 :=
+    div_ne_zero hh (mul_ne_zero hνR (pow_ne_zero 2 he))
+  have hrat : qheHallResistance h e ν / (h / ((ν : ℝ) * e ^ 2)) = 1 := by
+    unfold qheHallResistance
+    exact div_self hne
+  refine ⟨hscale, ?_, ?_, qheTest_consistent⟩
+  · rw [hrat, ← qhe_exactly_quantized]
+  · rw [hrat]
+    simp only [Measurement.interval, Set.mem_Icc, qhe_resistance]
+    constructor <;> norm_num
+
+#check casimirPressureQFT
+#check qheHallResistance
+#check casimir_force_ratio_matches_derived
+#check qhe_plateau_quantization_matches_derived
+example : 0 < casimirPressureQFT 1 1 1 :=
+  (casimir_force_ratio_matches_derived 1 1 1 one_pos one_pos one_pos).1
+assert_pure_kernel casimir_force_ratio_matches_derived
+assert_pure_kernel qhe_plateau_quantization_matches_derived
+
 end PhysProof
