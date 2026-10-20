@@ -4329,6 +4329,267 @@ theorem exists_unnormalized_quat_conj_quatAxisAngle_ne :
   rw [norm_smul, norm_quatOne]
   norm_num
 
+/-! ### Euler axis fixed vector, `SU(2) → SO(3)` trace bounds, and `π`-rotation involutions
+
+We package the raw coordinate imaginary-part extraction `quatImVec : ℝ⁴ → (Fin 3 → ℝ)` and
+purely imaginary quaternion embedding `pureQuat : (Fin 3 → ℝ) → ℝ⁴` suited to direct
+matrix-vector multiplication `(so3Matrix q).mulVec`, and establish:
+
+1. **Quaternion Euler-axis commutation and fixed-vector theorem:** every quaternion `x`
+   decomposes as `(x 0) • quatOne + pureQuat (quatImVec x)` and commutes with its own
+   purely imaginary part (`quatMul_pureQuat_quatImVec_self`). Consequently, for every unit
+   quaternion `q : S3`, the quaternion conjugation action `quatConjAction q.1` fixes
+   `pureQuat (quatImVec q.1)` and the `SO(3)` matrix `so3Matrix q` fixes the Euler axis
+   vector `quatImVec q.1` (`(so3Matrix q).mulVec (quatImVec q.1) = quatImVec q.1`).
+2. **Trace formula, bounds, and spectral characterization on `S³` and `SU(2)`:**
+   the diagonal entries `so3Matrix_diag` sum to `Matrix.trace (so3Matrix q) = 4 * (q.1 0) ^ 2 - 1`,
+   giving the universal `SO(3)` trace bounds `-1 ≤ tr(R(q)) ≤ 3`, the exact double-cover
+   kernel characterization `tr(R(q)) = 3 ↔ q = 1 ∨ q = negOneS3` (`trace_su2ToSO3Hom_eq_three_iff`),
+   and the equatorial `π`-rotation locus `tr(R(q)) = -1 ↔ q.1 0 = 0`
+   (`trace_su2ToSO3Hom_eq_neg_one_iff`).
+3. **Equatorial pure unit quaternions and `π`-rotation involutions:** any unit vector
+   `u : Fin 3 → ℝ` with `u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2 = 1` embeds as an equatorial unit
+   quaternion `pureUnitQuat u hu : S3` whose `SO(3)` rotation has trace `-1`, fixes `u`,
+   squares to `negOneS3` in `S3`, and squares to `1` in `SO(3)`. -/
+
+/-- The raw 3-vector `![x 1, x 2, x 3] : Fin 3 → ℝ` of imaginary coordinates of a
+quaternion `x ∈ ℝ⁴`, directly compatible with `Matrix.mulVec`. -/
+def quatImVec (x : EuclideanSpace ℝ (Fin 4)) : Fin 3 → ℝ :=
+  ![x 1, x 2, x 3]
+
+/-- Embedding of a raw 3-vector `v : Fin 3 → ℝ` as the purely imaginary quaternion
+`(0, v 0, v 1, v 2) ∈ ℝ⁴`. -/
+def pureQuat (v : Fin 3 → ℝ) : EuclideanSpace ℝ (Fin 4) :=
+  WithLp.toLp 2 ![0, v 0, v 1, v 2]
+
+/-- The real (zeroth) coordinate of `pureQuat (quatImVec x)` vanishes. -/
+theorem pureQuat_quatImVec_zero (x : EuclideanSpace ℝ (Fin 4)) :
+    (pureQuat (quatImVec x)) 0 = 0 :=
+  rfl
+
+/-- **Real-imaginary decomposition of a quaternion** in terms of `quatOne` and
+`pureQuat (quatImVec x)`: `x = (x 0) • quatOne + pureQuat (quatImVec x)`. -/
+theorem quat_decomp (x : EuclideanSpace ℝ (Fin 4)) :
+    x = (x 0) • quatOne + pureQuat (quatImVec x) := by
+  ext i
+  fin_cases i <;> simp [quatOne, pureQuat, quatImVec]
+
+/-- **Every quaternion commutes with its own purely imaginary part:**
+`quatMul x (pureQuat (quatImVec x)) = quatMul (pureQuat (quatImVec x)) x`. -/
+theorem quatMul_pureQuat_quatImVec_self (x : EuclideanSpace ℝ (Fin 4)) :
+    quatMul x (pureQuat (quatImVec x)) = quatMul (pureQuat (quatImVec x)) x := by
+  ext i
+  fin_cases i <;> simp [quatMul, pureQuat, quatImVec] <;> ring
+
+/-- **Quaternion conjugation action** `x y x̄ = quatMul (quatMul x y) (quatConj x)` on `ℝ⁴`. -/
+def quatConjAction (x y : EuclideanSpace ℝ (Fin 4)) : EuclideanSpace ℝ (Fin 4) :=
+  quatMul (quatMul x y) (quatConj x)
+
+/-- **Unit quaternion conjugation fixes its own purely imaginary part:** for every
+`q : S3`, `quatConjAction q.1 (pureQuat (quatImVec q.1)) = pureQuat (quatImVec q.1)`. -/
+theorem quatConjAction_pureQuat_quatImVec (q : S3) :
+    quatConjAction q.1 (pureQuat (quatImVec q.1)) = pureQuat (quatImVec q.1) := by
+  have hnorm : ‖q.1‖ = 1 := mem_sphere_zero_iff_norm.mp q.2
+  dsimp [quatConjAction]
+  rw [quatMul_pureQuat_quatImVec_self, quatMul_assoc,
+    quatMul_quatConj_self_eq_norm_sq_smul_quatOne, hnorm, one_pow, one_smul, quatMul_quatOne]
+
+/-- **The `3 × 3` rotation matrix on `ℝ³` associated to a unit quaternion `q : S3`.** -/
+def so3Matrix (q : S3) : Matrix (Fin 3) (Fin 3) ℝ :=
+  quatAdjointMatrix q.1
+
+/-- **Euler's rotation axis theorem for `S³`:** for every unit quaternion `q : S3`,
+`so3Matrix q` fixes the imaginary axis vector `quatImVec q.1`:
+`(so3Matrix q).mulVec (quatImVec q.1) = quatImVec q.1`. -/
+theorem so3Matrix_mulVec_quatImVec (q : S3) :
+    (so3Matrix q).mulVec (quatImVec q.1) = quatImVec q.1 := by
+  have hsq : q.1 0 ^ 2 + q.1 1 ^ 2 + q.1 2 ^ 2 + q.1 3 ^ 2 = 1 := by
+    have hnorm : ‖q.1‖ = 1 := mem_sphere_zero_iff_norm.mp q.2
+    have hns := norm_sq_eq_sum_sq q.1
+    rw [hnorm, one_pow] at hns
+    exact hns.symm
+  ext i
+  fin_cases i
+  · simp [so3Matrix, quatAdjointMatrix, quatImVec, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+    linear_combination (q.1 1) * hsq
+  · simp [so3Matrix, quatAdjointMatrix, quatImVec, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+    linear_combination (q.1 2) * hsq
+  · simp [so3Matrix, quatAdjointMatrix, quatImVec, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+    linear_combination (q.1 3) * hsq
+
+/-- **Explicit diagonal entries of `so3Matrix q`** for a unit quaternion `q : S3`. -/
+theorem so3Matrix_diag (q : S3) :
+    so3Matrix q 0 0 = q.1 0 ^ 2 + q.1 1 ^ 2 - q.1 2 ^ 2 - q.1 3 ^ 2 ∧
+      so3Matrix q 1 1 = q.1 0 ^ 2 - q.1 1 ^ 2 + q.1 2 ^ 2 - q.1 3 ^ 2 ∧
+      so3Matrix q 2 2 = q.1 0 ^ 2 - q.1 1 ^ 2 - q.1 2 ^ 2 + q.1 3 ^ 2 :=
+  ⟨rfl, rfl, rfl⟩
+
+/-- **Trace formula for `so3Matrix q` on `S³`:**
+`Matrix.trace (so3Matrix q) = 4 * (q.1 0) ^ 2 - 1`. -/
+theorem trace_so3Matrix (q : S3) :
+    Matrix.trace (so3Matrix q) = 4 * (q.1 0) ^ 2 - 1 := by
+  have hnorm : ‖q.1‖ = 1 := mem_sphere_zero_iff_norm.mp q.2
+  change Matrix.trace (quatAdjointMatrix q.1) = 4 * (q.1 0) ^ 2 - 1
+  rw [trace_quatAdjointMatrix_eq_four_mul_sq_sub_norm_sq, hnorm, one_pow]
+
+/-- **Universal trace bounds on `SO(3)` via `S³`:** for every `q : S3`,
+`-1 ≤ Matrix.trace (so3Matrix q) ∧ Matrix.trace (so3Matrix q) ≤ 3`. -/
+theorem trace_so3Matrix_bounds (q : S3) :
+    -1 ≤ Matrix.trace (so3Matrix q) ∧ Matrix.trace (so3Matrix q) ≤ 3 := by
+  rw [trace_so3Matrix]
+  have hnorm : ‖q.1‖ = 1 := mem_sphere_zero_iff_norm.mp q.2
+  have h0 : 0 ≤ (q.1 0) ^ 2 := sq_nonneg (q.1 0)
+  have h1 : (q.1 0) ^ 2 ≤ 1 := by
+    have hle := sq_zero_coord_le_norm_sq q.1
+    rwa [hnorm, one_pow] at hle
+  constructor <;> linarith
+
+/-- The antipodal identity element `-1 = (-1, 0, 0, 0) ∈ S3`. -/
+def negOneS3 : S3 :=
+  ⟨-quatOne, by rw [mem_sphere_zero_iff_norm, norm_neg, norm_quatOne]⟩
+
+/-- **Trace characterization of the double-cover kernel `{1, -1}` in `S³`:**
+`Matrix.trace (so3Matrix q) = 3 ↔ q = 1 ∨ q = negOneS3`. -/
+theorem trace_so3Matrix_eq_three_iff (q : S3) :
+    Matrix.trace (so3Matrix q) = 3 ↔ q = 1 ∨ q = negOneS3 := by
+  rw [trace_so3Matrix]
+  have hnorm : ‖q.1‖ = 1 := mem_sphere_zero_iff_norm.mp q.2
+  constructor
+  · intro htr
+    have hsq : (q.1 0) ^ 2 = 1 ^ 2 := by linarith
+    rcases sq_eq_sq_iff_eq_or_eq_neg.mp hsq with h0 | h0
+    · left
+      exact Subtype.ext (eq_quatOne_of_norm_eq_one_of_zero_coord_eq_one hnorm h0)
+    · right
+      exact Subtype.ext (eq_neg_quatOne_of_norm_eq_one_of_zero_coord_eq_neg_one hnorm h0)
+  · rintro (rfl | rfl)
+    · change 4 * (quatOne 0) ^ 2 - 1 = 3
+      simp [quatOne]
+      norm_num
+    · change 4 * ((-quatOne) 0) ^ 2 - 1 = 3
+      simp [quatOne]
+      norm_num
+
+/-- **Trace characterization of equatorial `π`-rotations in `S³`:**
+`Matrix.trace (so3Matrix q) = -1 ↔ q.1 0 = 0`. -/
+theorem trace_so3Matrix_eq_neg_one_iff (q : S3) :
+    Matrix.trace (so3Matrix q) = -1 ↔ q.1 0 = 0 := by
+  rw [trace_so3Matrix]
+  constructor
+  · intro htr
+    have hsq : (q.1 0) ^ 2 = 0 := by linarith
+    exact sq_eq_zero_iff.mp hsq
+  · intro h0
+    rw [h0]
+    norm_num
+
+/-- **Trace formula for the double-cover homomorphism `su2ToSO3Hom`:**
+for every `A ∈ SU(2)`, `Matrix.trace (su2ToSO3Hom A).1 = 4 * (A.1 0 0).re ^ 2 - 1`. -/
+theorem trace_su2ToSO3Hom (A : SpecialUnitaryGroup 2) :
+    Matrix.trace (su2ToSO3Hom A).1 = 4 * (A.1 0 0).re ^ 2 - 1 := by
+  change Matrix.trace (so3Matrix (toSphere A)) = 4 * (A.1 0 0).re ^ 2 - 1
+  rw [trace_so3Matrix]
+  rfl
+
+/-- **Trace characterization of the center `ker(su2ToSO3Hom) = {1, -1}` in `SU(2)`:**
+`Matrix.trace (su2ToSO3Hom A).1 = 3 ↔ A = 1 ∨ A = negOne`. -/
+theorem trace_su2ToSO3Hom_eq_three_iff (A : SpecialUnitaryGroup 2) :
+    Matrix.trace (su2ToSO3Hom A).1 = 3 ↔ A = 1 ∨ A = negOne := by
+  change Matrix.trace (so3Matrix (toSphere A)) = 3 ↔ A = 1 ∨ A = negOne
+  rw [trace_so3Matrix_eq_three_iff]
+  have hneg : toSphere negOne = negOneS3 := by
+    apply Subtype.ext
+    ext i
+    fin_cases i <;> simp [toSphere, toR4_negOne, negOneS3, quatOne]
+  rw [← toSphere_one, ← hneg, toSphere_injective.eq_iff, toSphere_injective.eq_iff]
+
+/-- **Trace characterization of traceless `SU(2)` elements (`π`-rotations in `SO(3)`):**
+`Matrix.trace (su2ToSO3Hom A).1 = -1 ↔ (A.1 0 0).re = 0`. -/
+theorem trace_su2ToSO3Hom_eq_neg_one_iff (A : SpecialUnitaryGroup 2) :
+    Matrix.trace (su2ToSO3Hom A).1 = -1 ↔ (A.1 0 0).re = 0 := by
+  change Matrix.trace (so3Matrix (toSphere A)) = -1 ↔ (toSphere A).1 0 = 0
+  exact trace_so3Matrix_eq_neg_one_iff (toSphere A)
+
+/-- Every unit 3-vector `u : Fin 3 → ℝ` (`u₀² + u₁² + u₂² = 1`) embeds via `pureQuat`
+into the unit 3-sphere `S³`. -/
+theorem pureQuat_mem_S3 (u : Fin 3 → ℝ) (hu : u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2 = 1) :
+    pureQuat u ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 := by
+  rw [mem_sphere_zero_iff_norm]
+  have hsq : ‖pureQuat u‖ ^ 2 = 1 := by
+    rw [norm_sq_eq_sum_sq]
+    simp [pureQuat]
+    linarith
+  nlinarith [norm_nonneg (pureQuat u)]
+
+/-- **Equatorial pure unit quaternion** `(0, u 0, u 1, u 2) ∈ S3` associated to a unit
+vector `u : Fin 3 → ℝ`. -/
+def pureUnitQuat (u : Fin 3 → ℝ) (hu : u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2 = 1) : S3 :=
+  ⟨pureQuat u, pureQuat_mem_S3 u hu⟩
+
+/-- Every equatorial pure unit quaternion `pureUnitQuat u hu` induces a rotation matrix
+of trace `-1` (a rotation by angle `π`). -/
+theorem trace_so3Matrix_pureUnitQuat (u : Fin 3 → ℝ)
+    (hu : u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2 = 1) :
+    Matrix.trace (so3Matrix (pureUnitQuat u hu)) = -1 := by
+  rw [trace_so3Matrix_eq_neg_one_iff]
+  rfl
+
+/-- Every equatorial pure unit quaternion `pureUnitQuat u hu` fixes its axis `u`:
+`(so3Matrix (pureUnitQuat u hu)).mulVec u = u`. -/
+theorem so3Matrix_pureUnitQuat_mulVec_self (u : Fin 3 → ℝ)
+    (hu : u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2 = 1) :
+    (so3Matrix (pureUnitQuat u hu)).mulVec u = u := by
+  have hvec : quatImVec (pureUnitQuat u hu).1 = u := by
+    ext i
+    fin_cases i <;> rfl
+  simpa [hvec] using so3Matrix_mulVec_quatImVec (pureUnitQuat u hu)
+
+/-- **Spinor half-turn identity (`u² = -1` in `S³`):** squaring any equatorial pure unit
+quaternion `pureUnitQuat u hu` in `S3` yields the antipodal identity element `negOneS3`. -/
+theorem pureUnitQuat_sq_eq_negOneS3 (u : Fin 3 → ℝ)
+    (hu : u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2 = 1) :
+    (pureUnitQuat u hu) ^ 2 = negOneS3 := by
+  rw [sq]
+  apply Subtype.ext
+  change quatMul (pureQuat u) (pureQuat u) = -quatOne
+  ext i
+  fin_cases i
+  · simp [quatMul, pureQuat, quatOne]
+    linarith
+  · simp [quatMul, pureQuat, quatOne]; ring
+  · simp [quatMul, pureQuat, quatOne]; ring
+  · simp [quatMul, pureQuat, quatOne]; ring
+
+/-- **Bundled `SO(3)` rotation associated to a unit quaternion `q : S3`.** -/
+def toSO3 (q : S3) : Matrix.specialOrthogonalGroup (Fin 3) ℝ :=
+  ⟨so3Matrix q,
+    quatAdjointMatrix_mem_specialOrthogonalGroup_of_norm_eq_one q.1
+      (mem_sphere_zero_iff_norm.mp q.2)⟩
+
+/-- **Double-cover involution identity in `SO(3)`:** although
+`(pureUnitQuat u hu) ^ 2 = negOneS3 ≠ 1` in `S3`, its image `toSO3 (pureUnitQuat u hu)` in
+`SO(3)` is an involution (`R(u)² = 1`). -/
+theorem toSO3_pureUnitQuat_sq (u : Fin 3 → ℝ)
+    (hu : u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2 = 1) :
+    (toSO3 (pureUnitQuat u hu)) ^ 2 = 1 := by
+  rw [sq]
+  apply Subtype.ext
+  change so3Matrix (pureUnitQuat u hu) * so3Matrix (pureUnitQuat u hu) = 1
+  have hmul : so3Matrix (pureUnitQuat u hu) * so3Matrix (pureUnitQuat u hu) =
+      so3Matrix ((pureUnitQuat u hu) ^ 2) := by
+    rw [sq]
+    exact (quatAdjointMatrix_quatMul (pureQuat u) (pureQuat u)).symm
+  rw [hmul, pureUnitQuat_sq_eq_negOneS3 u hu]
+  change quatAdjointMatrix (-quatOne) = 1
+  rw [quatAdjointMatrix_neg, quatAdjointMatrix_quatOne]
+
+example : Matrix.trace (su2ToSO3Hom 1).1 = 3 :=
+  trace_su2ToSO3Hom_eq_three_iff 1 |>.mpr (Or.inl rfl)
+
+example : Matrix.trace (su2ToSO3Hom pauliI).1 = -1 := by
+  rw [trace_su2ToSO3Hom_eq_neg_one_iff]
+  simp [pauliI]
+
 /-- Control: the subtype-of-Pi topology on `SU(2)` is not the discrete topology, because
 `SU(2)` is connected (`SpecialUnitaryGroup.connected`) and has two distinct points. So
 `homeomorphSphere` is a homeomorphism of a genuinely non-discrete space. -/
@@ -4594,6 +4855,31 @@ example : ¬ DiscreteTopology (SpecialUnitaryGroup 2) := by
 #check @exists_s2_axes_su2AxisAngle_mul_ne
 #check @quatMul_two_quatOne_quatAxisAngle_quatConj_ne
 #check @exists_unnormalized_quat_conj_quatAxisAngle_ne
+#check @quatImVec
+#check @pureQuat
+#check @pureQuat_quatImVec_zero
+#check @quat_decomp
+#check @quatMul_pureQuat_quatImVec_self
+#check @quatConjAction
+#check @quatConjAction_pureQuat_quatImVec
+#check @so3Matrix
+#check @so3Matrix_mulVec_quatImVec
+#check @so3Matrix_diag
+#check @trace_so3Matrix
+#check @trace_so3Matrix_bounds
+#check @negOneS3
+#check @trace_so3Matrix_eq_three_iff
+#check @trace_so3Matrix_eq_neg_one_iff
+#check @trace_su2ToSO3Hom
+#check @trace_su2ToSO3Hom_eq_three_iff
+#check @trace_su2ToSO3Hom_eq_neg_one_iff
+#check @pureQuat_mem_S3
+#check @pureUnitQuat
+#check @trace_so3Matrix_pureUnitQuat
+#check @so3Matrix_pureUnitQuat_mulVec_self
+#check @pureUnitQuat_sq_eq_negOneS3
+#check @toSO3
+#check @toSO3_pureUnitQuat_sq
 
 assert_no_sorry _root_.PhysProof.SpecialUnitaryGroup.instContinuousMul
 assert_no_sorry _root_.PhysProof.SpecialUnitaryGroup.instContinuousInv
@@ -5113,6 +5399,31 @@ assert_no_sorry su2AdjointMatrix_su2AxisAngle_s2Basis0_s2Basis1_pi_div_four_ne
 assert_no_sorry exists_s2_axes_su2AxisAngle_mul_ne
 assert_no_sorry quatMul_two_quatOne_quatAxisAngle_quatConj_ne
 assert_no_sorry exists_unnormalized_quat_conj_quatAxisAngle_ne
+assert_no_sorry quatImVec
+assert_no_sorry pureQuat
+assert_no_sorry pureQuat_quatImVec_zero
+assert_no_sorry quat_decomp
+assert_no_sorry quatMul_pureQuat_quatImVec_self
+assert_no_sorry quatConjAction
+assert_no_sorry quatConjAction_pureQuat_quatImVec
+assert_no_sorry so3Matrix
+assert_no_sorry so3Matrix_mulVec_quatImVec
+assert_no_sorry so3Matrix_diag
+assert_no_sorry trace_so3Matrix
+assert_no_sorry trace_so3Matrix_bounds
+assert_no_sorry negOneS3
+assert_no_sorry trace_so3Matrix_eq_three_iff
+assert_no_sorry trace_so3Matrix_eq_neg_one_iff
+assert_no_sorry trace_su2ToSO3Hom
+assert_no_sorry trace_su2ToSO3Hom_eq_three_iff
+assert_no_sorry trace_su2ToSO3Hom_eq_neg_one_iff
+assert_no_sorry pureQuat_mem_S3
+assert_no_sorry pureUnitQuat
+assert_no_sorry trace_so3Matrix_pureUnitQuat
+assert_no_sorry so3Matrix_pureUnitQuat_mulVec_self
+assert_no_sorry pureUnitQuat_sq_eq_negOneS3
+assert_no_sorry toSO3
+assert_no_sorry toSO3_pureUnitQuat_sq
 
 assert_pure_kernel _root_.PhysProof.SpecialUnitaryGroup.instContinuousMul
 assert_pure_kernel _root_.PhysProof.SpecialUnitaryGroup.instContinuousInv
@@ -5632,6 +5943,31 @@ assert_pure_kernel su2AdjointMatrix_su2AxisAngle_s2Basis0_s2Basis1_pi_div_four_n
 assert_pure_kernel exists_s2_axes_su2AxisAngle_mul_ne
 assert_pure_kernel quatMul_two_quatOne_quatAxisAngle_quatConj_ne
 assert_pure_kernel exists_unnormalized_quat_conj_quatAxisAngle_ne
+assert_pure_kernel quatImVec
+assert_pure_kernel pureQuat
+assert_pure_kernel pureQuat_quatImVec_zero
+assert_pure_kernel quat_decomp
+assert_pure_kernel quatMul_pureQuat_quatImVec_self
+assert_pure_kernel quatConjAction
+assert_pure_kernel quatConjAction_pureQuat_quatImVec
+assert_pure_kernel so3Matrix
+assert_pure_kernel so3Matrix_mulVec_quatImVec
+assert_pure_kernel so3Matrix_diag
+assert_pure_kernel trace_so3Matrix
+assert_pure_kernel trace_so3Matrix_bounds
+assert_pure_kernel negOneS3
+assert_pure_kernel trace_so3Matrix_eq_three_iff
+assert_pure_kernel trace_so3Matrix_eq_neg_one_iff
+assert_pure_kernel trace_su2ToSO3Hom
+assert_pure_kernel trace_su2ToSO3Hom_eq_three_iff
+assert_pure_kernel trace_su2ToSO3Hom_eq_neg_one_iff
+assert_pure_kernel pureQuat_mem_S3
+assert_pure_kernel pureUnitQuat
+assert_pure_kernel trace_so3Matrix_pureUnitQuat
+assert_pure_kernel so3Matrix_pureUnitQuat_mulVec_self
+assert_pure_kernel pureUnitQuat_sq_eq_negOneS3
+assert_pure_kernel toSO3
+assert_pure_kernel toSO3_pureUnitQuat_sq
 
 end
 end SpecialUnitaryGroup.SU2
