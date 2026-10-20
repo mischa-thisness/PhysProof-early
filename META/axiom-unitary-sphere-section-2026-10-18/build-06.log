@@ -1,0 +1,74 @@
+✖ [3287/3287] Building PhysProof.Algebra.LieGroup.UnitarySphereSection (3.3s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/PhysProof/Algebra/LieGroup/UnitarySphereSection.lean -o /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/UnitarySphereSection.olean -i /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/UnitarySphereSection.ilean -c /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/UnitarySphereSection.c --setup /home/mischa/.codex/worktrees/axiom-unitary-sphere-section/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/UnitarySphereSection.setup.json --json
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:363:61: unsolved goals
+case a.«_@»._internal._hyg.0.«0».«0»
+⊢ ∑ x,
+      (1 0 x -
+          vecMulVec (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩)
+            (star (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩)) 0 x) *
+        diagonal
+          (fun i ↦
+            if i = 1 then
+              (starRingEnd ℂ)
+                (1 -
+                    vecMulVec (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩)
+                      (star (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩))).det
+            else 1)
+          x 0 =
+    0
+
+case a.«_@»._internal._hyg.0.«0».«1»
+⊢ ∑ x,
+      (1 0 x -
+          vecMulVec (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩)
+            (star (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩)) 0 x) *
+        diagonal
+          (fun i ↦
+            if i = 1 then
+              (starRingEnd ℂ)
+                (1 -
+                    vecMulVec (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩)
+                      (star (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩))).det
+            else 1)
+          x 1 =
+    -1
+
+case a.«_@»._internal._hyg.0.«1».«0»
+⊢ ∑ x,
+      (1 1 x -
+          vecMulVec (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩)
+            (star (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩)) 1 x) *
+        diagonal
+          (fun i ↦
+            if i = 1 then
+              (starRingEnd ℂ)
+                (1 -
+                    vecMulVec (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩)
+                      (star (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩))).det
+            else 1)
+          x 0 =
+    1
+
+case a.«_@»._internal._hyg.0.«1».«1»
+⊢ ∑ x,
+      (1 1 x -
+          vecMulVec (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩)
+            (star (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩)) 1 x) *
+        diagonal
+          (fun i ↦
+            if i = 1 then
+              (starRingEnd ℂ)
+                (1 -
+                    vecMulVec (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩)
+                      (star (displacement ⟨EuclideanSpace.single 1 1, quarterTurnPoint._proof_2⟩))).det
+            else 1)
+          x 1 =
+    0
+info: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:377:0: PhysProof.SpecialUnitarySphere.northSection (n : ℕ) : C(↑(northBase (n + 1)), SU (n + 2))
+info: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:378:0: PhysProof.SpecialUnitarySphere.southSection (n : ℕ) : C(↑(southBase (n + 1)), SU (n + 2))
+info: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:379:0: PhysProof.SpecialUnitarySphere.firstColumn_surjective (n : ℕ) : Function.Surjective (firstColumn (n + 1))
+error: PhysProof/Algebra/LieGroup/UnitarySphereSection.lean:390:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitarySphere.northSection_quarterTurn' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Algebra.LieGroup.UnitarySphereSection
+error: build failed

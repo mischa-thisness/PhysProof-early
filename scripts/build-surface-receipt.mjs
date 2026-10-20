@@ -4,7 +4,25 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const receiptPath = 'META/validation-batch-publication-2026-10-13/full-build-final.json';
+// A publisher can select its exact current build receipt without replacing an
+// immutable historical record. Selection never relaxes the validation below.
+const defaultReceipt = 'META/validation-batch-publication-2026-10-13/full-build-final.json';
+let receiptPath = process.env.PHYSPROOF_SURFACE_RECEIPT ?? defaultReceipt;
+let checkOnly = false;
+let selectionError = null;
+let explicitReceipt = false;
+const args = process.argv.slice(2);
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === '--check') checkOnly = true;
+  else if (args[i] === '--receipt') {
+    if (explicitReceipt || i + 1 >= args.length || args[i + 1].startsWith('--')) {
+      selectionError = 'Expected exactly one --receipt followed by a repository-relative path';
+    } else {
+      explicitReceipt = true;
+      receiptPath = args[++i];
+    }
+  } else selectionError = 'Unknown option: ' + args[i];
+}
 const hashPattern = /^[a-f0-9]{64}$/;
 const failures = [];
 const requireCheck = (condition, reason) => { if (!condition) throw new Error(reason); };
@@ -50,8 +68,11 @@ function currentInputs() {
 }
 
 let receipt = {};
+let readableReceipt = false;
 try {
+  requireCheck(selectionError === null, selectionError);
   receipt = JSON.parse(readRegularFile(receiptPath));
+  readableReceipt = true;
   requireCheck(receipt !== null && typeof receipt === 'object' && !Array.isArray(receipt), 'Invalid receipt object');
   requireCheck(receipt.schema_version === 1, 'Unsupported receipt schema');
   requireCheck(receipt.exit_code === 0, 'Build did not exit successfully');
@@ -82,10 +103,13 @@ const output = {
   checked_at: typeof receipt?.checked_at === 'string' ? receipt.checked_at : null,
   revision: typeof receipt?.revision === 'string' ? receipt.revision : null,
   scope: verified ? receipt.scope : 'Verification unavailable: ' + failures.join('; '),
-  receipt: 'https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/' + receiptPath,
+  receipt: readableReceipt
+    ? 'https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/' +
+      receiptPath.split('/').map(encodeURIComponent).join('/')
+    : null,
 };
 // Read-only validation is useful before regenerating the dashboard bundle.
-if (process.argv.includes('--check')) {
+if (checkOnly) {
   console.log(JSON.stringify(output));
   process.exitCode = verified ? 0 : 1;
 } else {

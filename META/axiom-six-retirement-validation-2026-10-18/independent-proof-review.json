@@ -1,0 +1,15 @@
+{
+  "recorded_at": "2026-10-19T01:09:45.805683+00:00",
+  "reviewer": "axiom_triage_analysis",
+  "normal_commit": "d6ac9b1ff1ea71f16a7d78702c507ebc978e3c87",
+  "normal_source_sha256": "a503a2a0e859691563227c31fdcc622f038c215bbba462dca7dc821caaabb68e",
+  "normal_review": "passed",
+  "normal_reasoning": "Odd case obtains a nonidentity plane-supported normal commutator, pulls it into SO3, and propagates embedded ranges using subspace conjugacy and reflection-pair generation. Even case obtains normal membership using A and conjugate(A inverse), without requiring B in N; the fixed pair puts the nonidentity commutator in an odd-dimensional stabilizer. Finite center elimination uses the actual matrix-subtype topology and connectedness.",
+  "stabilizer_source_sha256": "28aa34a1a57117bfc07250e041b0ecbc22d112fffacab167485bb5711fc6711b",
+  "stabilizer_review": "passed; genuine SO6 noncentral quarter-turn control",
+  "wrapper_review": "passed at fixed signed and remotely verified checkpoint; build01 passed8290 jobs; all six new strict guards passed including generic SOSimple and concrete SO5/SO6; original normalized type exactly preserved; independent existing private SO3 proof discharges base; actual topology preserved.",
+  "wrapper_source_sha256_observed": "36cc14f811e68aced873f1b4715ee0d2ec669703c4754e0054a48ce014370699",
+  "wrapper_commit": "776f28f87de8bdde7aa2f8b14ce8a33ca8871e89",
+  "findings": [],
+  "review_scope": "Source-proof review; separate fixture, catalogue, full-project and dashboard validation recorded independently."
+}

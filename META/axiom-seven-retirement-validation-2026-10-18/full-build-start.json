@@ -1,0 +1,11 @@
+{
+  "source_commit": "4ba5ed428b22c2570d84ee1f84efde495860d77a",
+  "started_utc": "2026-10-19T02:20:54.597899+00:00",
+  "snapshot": "/home/mischa/.codex/worktrees/axiom-seven-retirement-validation/PhysProof/META/axiom-seven-retirement-validation-2026-10-18/scratch/seven-retirement-source",
+  "input_count": 876,
+  "unchanged_actual_six_input_metadata": 866,
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex seven-retirement validation worker\" PHYSPROOF_INVESTIGATION_ID=axiom-seven-retirement-validation-2026-10-18 LAKE_NO_EMIT=1 LAKE_ARTIFACT_CACHE=false LAKE_NO_CACHE=true LEAN_NUM_THREADS=4 taskset -c 0-7 nice -n10 bash scripts/lake-build.sh",
+  "artifact_cache_restoration": false,
+  "timestamp_normalization": false,
+  "scope": "single genuine full incremental candidate build; retained six-source and Mathlib artifacts; not independent clean replay"
+}

@@ -1,0 +1,651 @@
+{
+  "recorded_at": "2026-10-19T01:14:50.456993+00:00",
+  "scope": "Read-only dependency-submission inventory for six-retirement handoff; not an integration/release action. Refresh against registry before landing.",
+  "roots": [
+    "axiom-five-retirement-validation-2026-10-18",
+    "axiom-son-simplicity-2026-10-18",
+    "axiom-special-orthogonal-normal-2026-10-18",
+    "axiom-special-orthogonal-stabilizer-2026-10-18",
+    "axiom-special-orthogonal-center-2026-10-18",
+    "axiom-catalogue-followup-2026-10-18"
+  ],
+  "tasks": [
+    {
+      "task": "axiom-catalogue-followup-2026-10-18",
+      "owner": "Codex axiom catalogue followup worker",
+      "branch": "codex/axiom-catalogue-followup-2026-10-18",
+      "state": "submitted",
+      "head": "2dec337e0bb4f8aa617f14af4faab52cc86d2deb",
+      "base": "fce306c36a8d270bce3a42556088bc33bd95f6c7",
+      "scopes": [
+        "META/axiom-catalogue-followup-2026-10-18",
+        "PhysProof/Axioms/MathLibDebt.lean",
+        "PhysProof/Util/AxiomCarriers.lean"
+      ],
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "0ad6e6c5738537e61493d4195353168b08ebe96a",
+          "head": "2dec337e0bb4f8aa617f14af4faab52cc86d2deb",
+          "path": "META/axiom-catalogue-followup-2026-10-18/so-final-validation.json",
+          "sha256": "30732daaf2327aec766653bdaffed409ba71a3079bb0c375efab04635f8d59a4"
+        },
+        {
+          "blob": "31df15121b96b083ff8c70782af20a8fa0509adb",
+          "head": "2dec337e0bb4f8aa617f14af4faab52cc86d2deb",
+          "path": "META/axiom-catalogue-followup-2026-10-18/so-retirement-followup.md",
+          "sha256": "268b19ceb2f5f5c234f1eb621b4d52cef47dbda31b7766ac6f2d2a92703c52a6"
+        }
+      ]
+    },
+    {
+      "task": "axiom-cohort-validation-2026-10-18",
+      "owner": "Codex axiom cohort validation worker",
+      "branch": "codex/axiom-cohort-validation-2026-10-18",
+      "state": "submitted",
+      "head": "5789616888a292faa6bd0cb2aa29c073cb09898e",
+      "base": "ce04cec0d2c67fd1e47cfc973afac5e5072008ef",
+      "scopes": [
+        "META/axiom-cohort-validation-2026-10-18"
+      ],
+      "dependencies": [
+        "axiom-minlos-assembly-2026-10-18",
+        "axiom-scalarfield-2026-10-18",
+        "axiom-special-unitary-assembly-2026-10-18"
+      ],
+      "evidence": [
+        {
+          "blob": "9083d2184fd71fd879b2911ade9f21890ff14b0a",
+          "head": "5789616888a292faa6bd0cb2aa29c073cb09898e",
+          "path": "META/axiom-cohort-validation-2026-10-18/report.md",
+          "sha256": "83e03047ef8009177460555b9715b9a148fbedef0091b5be0b4b378aab06b726"
+        },
+        {
+          "blob": "9a2dacc652316e626e0ff0d5e926f3e3fb643357",
+          "head": "5789616888a292faa6bd0cb2aa29c073cb09898e",
+          "path": "META/axiom-cohort-validation-2026-10-18/validation.json",
+          "sha256": "7bd87b3bd68cb348507b2a9d0e54677f93420d50100ee83d31d62d8855552302"
+        },
+        {
+          "blob": "bf59ae6de9dc6eaa3c975f472de426d406301116",
+          "head": "5789616888a292faa6bd0cb2aa29c073cb09898e",
+          "path": "META/axiom-cohort-validation-2026-10-18/candidate-inputs.json",
+          "sha256": "97fb10be4f63fe6d46dfc4df66ff4bdeff4d74ee75dee1f44354aec505ab84fb"
+        },
+        {
+          "blob": "93eb4d61d9d10e9bcfecb563b367b6de5d86092c",
+          "head": "5789616888a292faa6bd0cb2aa29c073cb09898e",
+          "path": "META/axiom-cohort-validation-2026-10-18/full-build01-result.json",
+          "sha256": "3195a7954c973a618278db953b09d5d813199e439a4cf12f0c79a0cbfa5d3019"
+        },
+        {
+          "blob": "fd70cd37a1d0e64a60fd2aba095c8e6c63ef2de7",
+          "head": "5789616888a292faa6bd0cb2aa29c073cb09898e",
+          "path": "META/axiom-cohort-validation-2026-10-18/full-build02-result.json",
+          "sha256": "c2178635d8be2b8f8cb52bb0e9029f2f174dc382985d817f61260f1afd804081"
+        },
+        {
+          "blob": "283cf2e9181aa9ca8fc4a1175f7c2d84c76ace86",
+          "head": "5789616888a292faa6bd0cb2aa29c073cb09898e",
+          "path": "META/axiom-cohort-validation-2026-10-18/full-build02.log",
+          "sha256": "f3dd5ae10ce1217d5643a2bfd814cd15d22b496b436805d18e57f0b6956c7887"
+        },
+        {
+          "blob": "fa53da456277ef64de59e4474879f2ee7a03c585",
+          "head": "5789616888a292faa6bd0cb2aa29c073cb09898e",
+          "path": "META/axiom-cohort-validation-2026-10-18/main-update-input-equivalence.json",
+          "sha256": "196c0ab5457bf49828f80c76e731174ecda6f23b155b487c6b976fbb8344e36e"
+        },
+        {
+          "blob": "ce91b8d78eec4bb12a8e85ec94e09938ac13f581",
+          "head": "5789616888a292faa6bd0cb2aa29c073cb09898e",
+          "path": "META/axiom-cohort-validation-2026-10-18/axiom-census.json",
+          "sha256": "e67eb9f8957e778e7f0425981ea4878b54500642052df398a0a40ad4f1779fcd"
+        },
+        {
+          "blob": "ada6387768db89b7f961796cff24585f4ee8c506",
+          "head": "5789616888a292faa6bd0cb2aa29c073cb09898e",
+          "path": "META/axiom-cohort-validation-2026-10-18/dashboard-validation.json",
+          "sha256": "7d541d442c9d97ee3a8edda4592ef9fbc7d85900649900f10a56a81aedcec83f"
+        },
+        {
+          "blob": "988b29040d4b6b20dedda002e7513583d27644fa",
+          "head": "5789616888a292faa6bd0cb2aa29c073cb09898e",
+          "path": "META/axiom-cohort-validation-2026-10-18/dashboard-smoke-final.log",
+          "sha256": "b144e36e547b3349a4abac8ab272c3bcae35f65b152f97d77437e2fc53ddff3d"
+        },
+        {
+          "blob": "698d0094c1a5918c2508ffce44c75429d84661a9",
+          "head": "5789616888a292faa6bd0cb2aa29c073cb09898e",
+          "path": "META/axiom-cohort-validation-2026-10-18/dashboard-build03.log",
+          "sha256": "af7912e03a90fafc3f0b8b74e90dd1caea50b7fa31a4a727bd8b5505af4c98da"
+        }
+      ]
+    },
+    {
+      "task": "axiom-five-retirement-validation-2026-10-18",
+      "owner": "Codex five-retirement validation worker",
+      "branch": "codex/axiom-five-retirement-validation-2026-10-18",
+      "state": "submitted",
+      "head": "0020d34040433bbb52a2419c31f0a281fb7aa3e2",
+      "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+      "scopes": [
+        "META/axiom-five-retirement-validation-2026-10-18"
+      ],
+      "dependencies": [
+        "axiom-cohort-validation-2026-10-18",
+        "axiom-special-unitary-assembly-2026-10-18",
+        "axiom-psu-normal-reduction-2026-10-18"
+      ],
+      "evidence": [
+        {
+          "blob": "c79b87019fe5bb37cfca833d24d3a0a09c697f15",
+          "head": "0020d34040433bbb52a2419c31f0a281fb7aa3e2",
+          "path": "META/axiom-five-retirement-validation-2026-10-18/validation.json",
+          "sha256": "fe47f41545295478257537bbf06711db6cea68b7b4d47d2b21b1bfa4bb569a3d"
+        },
+        {
+          "blob": "1e79d5a3cae71863e9c0607f3b0663377739aa98",
+          "head": "0020d34040433bbb52a2419c31f0a281fb7aa3e2",
+          "path": "META/axiom-five-retirement-validation-2026-10-18/report.md",
+          "sha256": "2b6967ba43bbf2db80acc5088e725099d520e3212e41204f6a8de03ad3a3d5c2"
+        },
+        {
+          "blob": "8c2d55c3c3e8f5f3cfa71889d9a0be909296ba67",
+          "head": "0020d34040433bbb52a2419c31f0a281fb7aa3e2",
+          "path": "META/axiom-five-retirement-validation-2026-10-18/full-build02-result.json",
+          "sha256": "5a068c154067c3302678a7629f98f9aac3ab28489c6dbd04b9951a76874999ce"
+        },
+        {
+          "blob": "890dee7455e60bc0971be170523a99673ae5fc35",
+          "head": "0020d34040433bbb52a2419c31f0a281fb7aa3e2",
+          "path": "META/axiom-five-retirement-validation-2026-10-18/axiom-census.json",
+          "sha256": "ae8a32bc298628a33a09ae39845d921eeb255663bcfea62f0ccb4a166c2013a6"
+        },
+        {
+          "blob": "1b2a3d538dfc1ab0fb7f2cef5390d942dc578c68",
+          "head": "0020d34040433bbb52a2419c31f0a281fb7aa3e2",
+          "path": "META/axiom-five-retirement-validation-2026-10-18/catalogue-controls-equivalence.json",
+          "sha256": "b8c7308a9d7b6a3253e23e732fe71bbaa181a91f7c683b7f89ea67c5ad105c88"
+        }
+      ]
+    },
+    {
+      "task": "axiom-minlos-assembly-2026-10-18",
+      "owner": "Codex Minlos assembly worker",
+      "branch": "codex/axiom-minlos-assembly-2026-10-18",
+      "state": "submitted",
+      "head": "7bed19f3a6c8677ba9519bb4b8a09e48a4cb12b3",
+      "base": "738ac9695d006856147b3abe485aed8c36e7ecd3",
+      "scopes": [
+        "META/axiom-minlos-assembly-2026-10-18",
+        "PhysProof/Analysis/Measure/Cylindrical.lean",
+        "PhysProof/Analysis/Measure/CylindricalBasic.lean",
+        "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+        "PhysProof/Analysis/Measure/Minlos.lean",
+        "PhysProof/Analysis/Measure/MinlosProjection.lean"
+      ],
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "c19ed64337e8af577eb375d923175c09a4d42660",
+          "head": "7bed19f3a6c8677ba9519bb4b8a09e48a4cb12b3",
+          "path": "META/axiom-minlos-assembly-2026-10-18/targeted-validation.json",
+          "sha256": "c4c6ed5625428276db181360e7b2a091f55d4463a326e862f723ccaa19b6b7a1"
+        },
+        {
+          "blob": "a52f73deb77ad922a4a1ef7cfa17b7272ae42551",
+          "head": "7bed19f3a6c8677ba9519bb4b8a09e48a4cb12b3",
+          "path": "META/axiom-minlos-assembly-2026-10-18/statement-preservation.json",
+          "sha256": "3127eafdc077d39274df5ee1014145afdf537e59bb7296c3e6b07e56e812f0b6"
+        },
+        {
+          "blob": "a10127f49874c8a19f60bc2faacde5cc8a68689c",
+          "head": "7bed19f3a6c8677ba9519bb4b8a09e48a4cb12b3",
+          "path": "META/axiom-minlos-assembly-2026-10-18/full-build-validation.json",
+          "sha256": "3d3e609b517f9b24c9e641ea2079eaeee851d2eb06d574bcdee34ee8637bd67c"
+        },
+        {
+          "blob": "796890a2d1be4e00eeff7de44ed7bbf5a942d024",
+          "head": "7bed19f3a6c8677ba9519bb4b8a09e48a4cb12b3",
+          "path": "META/axiom-minlos-assembly-2026-10-18/full-build-report.md",
+          "sha256": "cd5fe76cc8df7730563f03599124c565b5bf5ec139154990c8f0434a89415d3f"
+        },
+        {
+          "blob": "7da215586a024c46b0033ce013748b60cdd3d40b",
+          "head": "7bed19f3a6c8677ba9519bb4b8a09e48a4cb12b3",
+          "path": "META/axiom-minlos-assembly-2026-10-18/report.md",
+          "sha256": "ae29afcb9725538b71d75217f72ece5277bc23b4dfb11d13178136dabfd0b380"
+        },
+        {
+          "blob": "fe6d98a3b63cff4690db9f3e7ff93cde856d682a",
+          "head": "7bed19f3a6c8677ba9519bb4b8a09e48a4cb12b3",
+          "path": "META/axiom-minlos-assembly-2026-10-18/provenance.json",
+          "sha256": "80cfc06ae6d1e53cabc88877524ea5867a40868069158144ceda2b039f7c267c"
+        },
+        {
+          "blob": "8ba72acce9f651b318ddcdbda795a46a390e5b53",
+          "head": "7bed19f3a6c8677ba9519bb4b8a09e48a4cb12b3",
+          "path": "META/axiom-minlos-assembly-2026-10-18/honesty-review.json",
+          "sha256": "6a37f1cd6ea753dacc5fd2ddef2f643833c2f68ef05df23d73ef152e663f5cde"
+        },
+        {
+          "blob": "a26f9864bb3977b2b3f693489f759cab2bb23bdf",
+          "head": "7bed19f3a6c8677ba9519bb4b8a09e48a4cb12b3",
+          "path": "META/axiom-minlos-assembly-2026-10-18/independent-review.json",
+          "sha256": "d191ba2eceae60ff29d6a3acf897451e1dad8b2f7751c6d5d67dfa7301ba7f14"
+        },
+        {
+          "blob": "a5220a10a8f155ea1863d0a32bfbff010199979f",
+          "head": "7bed19f3a6c8677ba9519bb4b8a09e48a4cb12b3",
+          "path": "META/axiom-minlos-assembly-2026-10-18/final-opportunity-and-ownership-review.json",
+          "sha256": "9a92bfa8cc6084a47353e945b31dc51cb10ba717b0bcb72806a8029a83d81928"
+        }
+      ]
+    },
+    {
+      "task": "axiom-psu-normal-reduction-2026-10-18",
+      "owner": "Codex SO simplicity assembly worker",
+      "branch": "codex/handoff/son-simplicity-2026-10-18-v2",
+      "state": "submitted",
+      "head": "3e1fe2729f109d8e31f8149f23821c4dbf175b5a",
+      "base": "0d913995d5d814bc24e4a4ae20d96e5f4cde92e7",
+      "scopes": [
+        "META/axiom-psu-normal-reduction-2026-10-18",
+        "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryNormalReduction.lean"
+      ],
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "1e226eb6f9674c44faba4113e41062149cb6375e",
+          "head": "3e1fe2729f109d8e31f8149f23821c4dbf175b5a",
+          "path": "META/axiom-son-simplicity-2026-10-18/validation.json",
+          "sha256": "c27d1e5b233008df9e5ffccf9fe1704ae2e7d57c95ea91d8e595a78a16f567cb"
+        },
+        {
+          "blob": "fb3cbc643efe75e3568b794ca7cd6c6d5ad9d718",
+          "head": "3e1fe2729f109d8e31f8149f23821c4dbf175b5a",
+          "path": "META/axiom-son-simplicity-2026-10-18/report.md",
+          "sha256": "af2fa01f83adf34bdee3c93999c57ee5291b1a73e698d6298402b7fa1ce49dae"
+        }
+      ]
+    },
+    {
+      "task": "axiom-scalarfield-2026-10-18",
+      "owner": "Codex ScalarField axiom worker",
+      "branch": "codex/axiom-scalarfield-2026-10-18",
+      "state": "submitted",
+      "head": "80a98a2b673b6d7a2f604c71af74a999d9a01e3b",
+      "base": "738ac9695d006856147b3abe485aed8c36e7ecd3",
+      "scopes": [
+        "META/axiom-scalarfield-2026-10-18",
+        "PhysProof/Physics/QFT/FreeField/ScalarField.lean"
+      ],
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "d8d6bbf0046019057f94c3938797a95e9ce9c613",
+          "head": "80a98a2b673b6d7a2f604c71af74a999d9a01e3b",
+          "path": "META/axiom-scalarfield-2026-10-18/report.md",
+          "sha256": "0ff7dd06d9725b69c0f192dc1eba37d96ebee6f683c7f629b65c39206ef60fc5"
+        },
+        {
+          "blob": "13d555e175a28a4688645f8596388bed441214bb",
+          "head": "80a98a2b673b6d7a2f604c71af74a999d9a01e3b",
+          "path": "META/axiom-scalarfield-2026-10-18/validation.json",
+          "sha256": "cc4bdb68874002f0c24cb2bf4d2206275780cc0c17c99cf388748026851e8251"
+        },
+        {
+          "blob": "8582bb55ee8a1282b6aaf176aa555a676f6c2b3d",
+          "head": "80a98a2b673b6d7a2f604c71af74a999d9a01e3b",
+          "path": "META/axiom-scalarfield-2026-10-18/source-statements.json",
+          "sha256": "05a56851e507301877b8d5b35ecd45d9659abbb02d9a392d0fc71aba8ac4db8a"
+        },
+        {
+          "blob": "03b3549a966872d04c2e1b01893f483ee0a7e7e3",
+          "head": "80a98a2b673b6d7a2f604c71af74a999d9a01e3b",
+          "path": "META/axiom-scalarfield-2026-10-18/attempts.json",
+          "sha256": "4e092069642ab040b21895d0b8e1eda21884ac7693fec4fd0f70e14c55acc341"
+        },
+        {
+          "blob": "6fcab1f6ab27bd4bd95a432ad2bff75859cc1326",
+          "head": "80a98a2b673b6d7a2f604c71af74a999d9a01e3b",
+          "path": "META/axiom-scalarfield-2026-10-18/minlos-source-review.json",
+          "sha256": "c5f134d81434e4e48a8a2d19c7f7c938c3296721a69fb952c400460e474fa6fa"
+        },
+        {
+          "blob": "c65fd219497b252617596e99eb04c23d3d701406",
+          "head": "80a98a2b673b6d7a2f604c71af74a999d9a01e3b",
+          "path": "META/axiom-scalarfield-2026-10-18/targeted-build-02.log",
+          "sha256": "9d6a18111927371b2e68876255754b77f61cc2a1e7ef5705b83c30d63492581c"
+        },
+        {
+          "blob": "d6c73f972f8675766105a48e45791711d1f98192",
+          "head": "80a98a2b673b6d7a2f604c71af74a999d9a01e3b",
+          "path": "META/axiom-scalarfield-2026-10-18/full-build-report.md",
+          "sha256": "34236cd48f430d6a14553159b438b73113747b90e132f27b0837c117cd725ebf"
+        },
+        {
+          "blob": "5336ab914a783da6532d868c54936e0469514461",
+          "head": "80a98a2b673b6d7a2f604c71af74a999d9a01e3b",
+          "path": "META/axiom-scalarfield-2026-10-18/full-build-validation.json",
+          "sha256": "67b460165cd665ee6dbaf251b3412b6bd4377a1365ae42458555b91400b644b2"
+        },
+        {
+          "blob": "45ac33f48211d0d069e61c2dce67ad2ce102ac4b",
+          "head": "80a98a2b673b6d7a2f604c71af74a999d9a01e3b",
+          "path": "META/axiom-scalarfield-2026-10-18/full-build-start.json",
+          "sha256": "d05c9b0fcb83299401cc2027576012ff9eb3dec0d43f724da26d6bd1cfdd6017"
+        },
+        {
+          "blob": "2c1f652c244404009a365efc26bbfe34c2e0e48e",
+          "head": "80a98a2b673b6d7a2f604c71af74a999d9a01e3b",
+          "path": "META/axiom-scalarfield-2026-10-18/full-build-01.log",
+          "sha256": "bdf4be0c20855d95e346164ae39009bec874abaa47a6393f1e97d8d0c7db54fd"
+        }
+      ]
+    },
+    {
+      "task": "axiom-so-reflection-factorization-2026-10-18",
+      "owner": "Codex SO reflection factorization worker",
+      "branch": "codex/axiom-so-reflection-factorization-2026-10-18",
+      "state": "submitted",
+      "head": "f386f84e18984c346e74e68143b12966f8e1c7ad",
+      "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+      "scopes": [
+        "META/axiom-so-reflection-factorization-2026-10-18",
+        "PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean"
+      ],
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "9b071031932f19bc082f8be95b24c8e8d101842d",
+          "head": "f386f84e18984c346e74e68143b12966f8e1c7ad",
+          "path": "META/axiom-so-reflection-factorization-2026-10-18/validation.json",
+          "sha256": "74e6a27401be50a243fb0561fd67ab2234b18ca5d1f491b23b49978ec5a55142"
+        },
+        {
+          "blob": "27c56269a688b630bd63100470d0ec21345642f1",
+          "head": "f386f84e18984c346e74e68143b12966f8e1c7ad",
+          "path": "META/axiom-so-reflection-factorization-2026-10-18/report.md",
+          "sha256": "8e9e4fd89e0cdec8b238d9990d4ec7bec5ef92cd7b41fbd30cf922f93ba437fa"
+        },
+        {
+          "blob": "ca3d935b419a0ca5e5fa8aa5785482e1770f40ef",
+          "head": "f386f84e18984c346e74e68143b12966f8e1c7ad",
+          "path": "META/axiom-so-reflection-factorization-2026-10-18/independent-review.json",
+          "sha256": "54a3b1b7d7ce71aa1b008e27e7fb53e6bfeea1e27577788ac068b803a87c1589"
+        }
+      ]
+    },
+    {
+      "task": "axiom-son-simplicity-2026-10-18",
+      "owner": "Codex SO simplicity assembly worker",
+      "branch": "codex/handoff/son-simplicity-2026-10-18-v2",
+      "state": "submitted",
+      "head": "3e1fe2729f109d8e31f8149f23821c4dbf175b5a",
+      "base": "fba0a93d12c18864e8676ba69d1fa207ea4edced",
+      "scopes": [
+        "META/axiom-son-simplicity-2026-10-18"
+      ],
+      "dependencies": [
+        "axiom-psu-normal-reduction-2026-10-18",
+        "axiom-special-orthogonal-normal-2026-10-18"
+      ],
+      "evidence": [
+        {
+          "blob": "1e226eb6f9674c44faba4113e41062149cb6375e",
+          "head": "3e1fe2729f109d8e31f8149f23821c4dbf175b5a",
+          "path": "META/axiom-son-simplicity-2026-10-18/validation.json",
+          "sha256": "c27d1e5b233008df9e5ffccf9fe1704ae2e7d57c95ea91d8e595a78a16f567cb"
+        },
+        {
+          "blob": "fb3cbc643efe75e3568b794ca7cd6c6d5ad9d718",
+          "head": "3e1fe2729f109d8e31f8149f23821c4dbf175b5a",
+          "path": "META/axiom-son-simplicity-2026-10-18/report.md",
+          "sha256": "af2fa01f83adf34bdee3c93999c57ee5291b1a73e698d6298402b7fa1ce49dae"
+        }
+      ]
+    },
+    {
+      "task": "axiom-special-orthogonal-center-2026-10-18",
+      "owner": "Codex special orthogonal center worker",
+      "branch": "codex/axiom-special-orthogonal-center-2026-10-18",
+      "state": "submitted",
+      "head": "f2addbb40cd49bfddc630f23723780e5640a0619",
+      "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+      "scopes": [
+        "META/axiom-special-orthogonal-center-2026-10-18",
+        "PhysProof/Algebra/LieGroup/SpecialOrthogonalCenter.lean"
+      ],
+      "dependencies": [
+        "axiom-special-orthogonal-centralizer-2026-10-18"
+      ],
+      "evidence": [
+        {
+          "blob": "3d75d2607dcfc6e1889b79fdc4b1c867fb02f162",
+          "head": "f2addbb40cd49bfddc630f23723780e5640a0619",
+          "path": "META/axiom-special-orthogonal-center-2026-10-18/validation.json",
+          "sha256": "eda50133a45db71b2767bef9ea24ff321f330fae6b83f4e7c094b939aa42df9b"
+        },
+        {
+          "blob": "a42449c3535d97778597a7ecb0bed94a317df0d8",
+          "head": "f2addbb40cd49bfddc630f23723780e5640a0619",
+          "path": "META/axiom-special-orthogonal-center-2026-10-18/report.md",
+          "sha256": "beabb7c5310a8c0be90a7e65feadac5d3ccc12e25282448f52afefc9e454507f"
+        },
+        {
+          "blob": "5a2835bfc68fa007ac39b8df905766bafda0f25e",
+          "head": "f2addbb40cd49bfddc630f23723780e5640a0619",
+          "path": "META/axiom-special-orthogonal-center-2026-10-18/review.md",
+          "sha256": "b23298c627855db8097e6885f582272b438f9ab76290ca9acc7c58b7c73e16ad"
+        }
+      ]
+    },
+    {
+      "task": "axiom-special-orthogonal-centralizer-2026-10-18",
+      "owner": "Codex special orthogonal centralizer worker",
+      "branch": "codex/axiom-special-orthogonal-centralizer-2026-10-18",
+      "state": "submitted",
+      "head": "56c6ab33494a8dfe398ae2b41130043055dafdde",
+      "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+      "scopes": [
+        "META/axiom-special-orthogonal-centralizer-2026-10-18",
+        "PhysProof/Algebra/LieGroup/SpecialOrthogonalCentralizer.lean"
+      ],
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "3d434eaeb91934f15060fef6018acef34269b50a",
+          "head": "56c6ab33494a8dfe398ae2b41130043055dafdde",
+          "path": "META/axiom-special-orthogonal-centralizer-2026-10-18/validation.json",
+          "sha256": "a8fa12d2d86c52d06372555d61000216b40fbd787e0c08353c694238beb74d6e"
+        },
+        {
+          "blob": "2d70e892e747b243c0a0f43077bb0d480e05d507",
+          "head": "56c6ab33494a8dfe398ae2b41130043055dafdde",
+          "path": "META/axiom-special-orthogonal-centralizer-2026-10-18/report.md",
+          "sha256": "003c0e94320b8f5fbfa7669c4864d7f0aa9226a00a6b5d0d01a9b1e833f6e23f"
+        },
+        {
+          "blob": "57ecb035cd093fe53083ee1c75ed1b89aaa46abf",
+          "head": "56c6ab33494a8dfe398ae2b41130043055dafdde",
+          "path": "META/axiom-special-orthogonal-centralizer-2026-10-18/build-05.log",
+          "sha256": "41735a42d11e9257a3f2f56a18281787d61ae30c177f205d208df6f61397cb8a"
+        },
+        {
+          "blob": "cbf91b43c0521199be4881ea8aa81027cac9de2b",
+          "head": "56c6ab33494a8dfe398ae2b41130043055dafdde",
+          "path": "META/axiom-special-orthogonal-centralizer-2026-10-18/so-simplicity-plan.md",
+          "sha256": "5e8ab563b3f3bfe5f81d8a5177f7c9ef95ebff9a91cd11758be6b1e502bd11f0"
+        }
+      ]
+    },
+    {
+      "task": "axiom-special-orthogonal-normal-2026-10-18",
+      "owner": "Codex special orthogonal normal worker",
+      "branch": "codex/axiom-special-orthogonal-normal-2026-10-18",
+      "state": "submitted",
+      "head": "d6ac9b1ff1ea71f16a7d78702c507ebc978e3c87",
+      "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+      "scopes": [
+        "META/axiom-special-orthogonal-normal-2026-10-18",
+        "PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean"
+      ],
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "fe00c5bfa43b694d18f44f02a4be434cdda6d2ef",
+          "head": "d6ac9b1ff1ea71f16a7d78702c507ebc978e3c87",
+          "path": "META/axiom-special-orthogonal-normal-2026-10-18/validation.json",
+          "sha256": "2334b6cb3243059bdba82c4acf5a41962f40ee9b8feb2a933754827cdd437238"
+        },
+        {
+          "blob": "0357bcd38d5703540b3e081d98f7ef2532834c2b",
+          "head": "d6ac9b1ff1ea71f16a7d78702c507ebc978e3c87",
+          "path": "META/axiom-special-orthogonal-normal-2026-10-18/report.md",
+          "sha256": "0a58f402475f0bdf83041850e7e5f9cd54ae8152b8b9cb650f6e7fc0b026a2cc"
+        }
+      ]
+    },
+    {
+      "task": "axiom-special-orthogonal-stabilizer-2026-10-18",
+      "owner": "Codex SO stabilizer worker",
+      "branch": "codex/axiom-special-orthogonal-stabilizer-2026-10-18",
+      "state": "submitted",
+      "head": "b8ba5a87c83639bb35df592e71cb5d3271f31644",
+      "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+      "scopes": [
+        "META/axiom-special-orthogonal-stabilizer-2026-10-18",
+        "PhysProof/Algebra/LieGroup/SpecialOrthogonalStabilizer.lean"
+      ],
+      "dependencies": [
+        "axiom-so-reflection-factorization-2026-10-18",
+        "axiom-special-orthogonal-centralizer-2026-10-18",
+        "axiom-special-orthogonal-subspace-2026-10-18"
+      ],
+      "evidence": [
+        {
+          "blob": "7db9aa7c669039ee644b1e3513b9098909795c4e",
+          "head": "b8ba5a87c83639bb35df592e71cb5d3271f31644",
+          "path": "META/axiom-special-orthogonal-stabilizer-2026-10-18/validation.json",
+          "sha256": "748f38fe8663c2b81b3c20798da58844b9e970e91584ce71173257ab6f670398"
+        },
+        {
+          "blob": "08075a86072391954a362d96bcb16bdb16b82720",
+          "head": "b8ba5a87c83639bb35df592e71cb5d3271f31644",
+          "path": "META/axiom-special-orthogonal-stabilizer-2026-10-18/report.md",
+          "sha256": "f6643747459a6a90a07cea79b49ae9cd0895fd301e1761870d178bb7a90b2b89"
+        },
+        {
+          "blob": "6cf930a0c3a291ba0bec60368be6f24f04964100",
+          "head": "b8ba5a87c83639bb35df592e71cb5d3271f31644",
+          "path": "META/axiom-special-orthogonal-stabilizer-2026-10-18/independent-review.json",
+          "sha256": "b029e87ffe5819f03a97c5e81c4923da7dac0d441e47389b0f8db522d9d68c77"
+        },
+        {
+          "blob": "c41f847754531a0d23a3e9a099347e7949a2dbfc",
+          "head": "b8ba5a87c83639bb35df592e71cb5d3271f31644",
+          "path": "META/axiom-special-orthogonal-stabilizer-2026-10-18/build10.log",
+          "sha256": "9f18ff00e8869f13e9234f3fe26d0a0147f6ef6955d15c02cf8f4640399390bc"
+        }
+      ]
+    },
+    {
+      "task": "axiom-special-orthogonal-subspace-2026-10-18",
+      "owner": "Codex special orthogonal subspace worker",
+      "branch": "codex/axiom-special-orthogonal-subspace-2026-10-18",
+      "state": "submitted",
+      "head": "9247da5cbbbb2e8e64652ec8194dc20f38cb3567",
+      "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+      "scopes": [
+        "META/axiom-special-orthogonal-subspace-2026-10-18",
+        "PhysProof/Algebra/LieGroup/SpecialOrthogonalSubspace.lean"
+      ],
+      "dependencies": [
+        "axiom-so-reflection-factorization-2026-10-18"
+      ],
+      "evidence": [
+        {
+          "blob": "9085680ce72fe93920e57a878e2f302efcf68dba",
+          "head": "9247da5cbbbb2e8e64652ec8194dc20f38cb3567",
+          "path": "META/axiom-special-orthogonal-subspace-2026-10-18/validation.json",
+          "sha256": "e2de3f2bb25ffc60d323bd372f97fed9f8770616a97363cb5ebe120dc4bd10c8"
+        },
+        {
+          "blob": "dcf61ea85af5d9b44ce1cae3c0383fa145df73ad",
+          "head": "9247da5cbbbb2e8e64652ec8194dc20f38cb3567",
+          "path": "META/axiom-special-orthogonal-subspace-2026-10-18/report.md",
+          "sha256": "2dae462780e27e8ded9a7d26243707e0d78e05e313aef67de459245e224d9fd5"
+        },
+        {
+          "blob": "d05164ee2b0fc2b775d625715fa4a6c0feecca1e",
+          "head": "9247da5cbbbb2e8e64652ec8194dc20f38cb3567",
+          "path": "META/axiom-special-orthogonal-subspace-2026-10-18/review.md",
+          "sha256": "fe810f33e317a8ac50398c9901ffb9fce594dbe07a9876c9c1cff482a2880b5e"
+        }
+      ]
+    },
+    {
+      "task": "axiom-special-unitary-assembly-2026-10-18",
+      "owner": "Codex SU(n) assembly worker",
+      "branch": "codex/axiom-special-unitary-assembly-2026-10-18",
+      "state": "submitted",
+      "head": "f3bf25a50766d09cba3c851fc6de2ba983a06ee1",
+      "base": "738ac9695d006856147b3abe485aed8c36e7ecd3",
+      "scopes": [
+        "META/axiom-special-unitary-assembly-2026-10-18",
+        "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+        "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
+        "PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean"
+      ],
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "ee7a1b85d668ce3fa00a2ff4cdbb0e4d25beff24",
+          "head": "f3bf25a50766d09cba3c851fc6de2ba983a06ee1",
+          "path": "META/axiom-special-unitary-assembly-2026-10-18/report.md",
+          "sha256": "b929187a1467734cd40e90aa51dfcdb8d5587f40978879348de485b5ed4c3bf7"
+        },
+        {
+          "blob": "e628b049e837d87ee33db5f9ddc51e4eaa3c3de0",
+          "head": "f3bf25a50766d09cba3c851fc6de2ba983a06ee1",
+          "path": "META/axiom-special-unitary-assembly-2026-10-18/targeted-validation.json",
+          "sha256": "059031916864c5dd989ea5dbdbaf5979dc42b8c87e2dbdb7e1a23a2a7bc9a88f"
+        },
+        {
+          "blob": "4fb5a040ad763190fb0b3a01437bfb286bdcfea4",
+          "head": "f3bf25a50766d09cba3c851fc6de2ba983a06ee1",
+          "path": "META/axiom-special-unitary-assembly-2026-10-18/statement-preservation.json",
+          "sha256": "27ed6211cbdbaa71d8fc90ff90b1104013bf4e862c1dcf1cd87875d5235c1d1e"
+        },
+        {
+          "blob": "60e614068c2a6158ec7e44145f58efdfa08233bd",
+          "head": "f3bf25a50766d09cba3c851fc6de2ba983a06ee1",
+          "path": "META/axiom-special-unitary-assembly-2026-10-18/honesty-review.json",
+          "sha256": "e98b8965375f17177cc5b748b2ab575c0f93110aef8a1d490a425365ef4e1adb"
+        },
+        {
+          "blob": "03a3644c3b4446ff0ff395c3076ad92a5f9d3e21",
+          "head": "f3bf25a50766d09cba3c851fc6de2ba983a06ee1",
+          "path": "META/axiom-special-unitary-assembly-2026-10-18/assembly-attempt03.log",
+          "sha256": "0e6979b901f2d349882c1c5559a4edd21546e9c776cd503f1e86868ede3ba644"
+        },
+        {
+          "blob": "97a5877a1ab444d587f122ab54afd6040aa2498c",
+          "head": "f3bf25a50766d09cba3c851fc6de2ba983a06ee1",
+          "path": "META/axiom-special-unitary-assembly-2026-10-18/cohort-and-publication-followup.json",
+          "sha256": "3ef2f1ad6edfbea47609fdcc1373473b2c54237ab5b784bde07df9a799fb9eab"
+        },
+        {
+          "blob": "e482681bd6a0a1ff9d33e05f7c34f60b13b3aa27",
+          "head": "f3bf25a50766d09cba3c851fc6de2ba983a06ee1",
+          "path": "META/axiom-special-unitary-assembly-2026-10-18/integration-handoff.md",
+          "sha256": "e39d31fcd770fb2f874e4f71626a1efe4fb0b8590347ad9e8de57d24dfaa74f2"
+        }
+      ]
+    }
+  ],
+  "missing_task_names": []
+}

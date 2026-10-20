@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-10-19T02:00:15.863378+00:00",
+  "author": "Codex exact lattice assembly worker",
+  "investigation_id": "axiom-lattice-assembly-2026-10-18",
+  "scope": [
+    "PhysProof/Targets/SpectralGapUndecidability.lean",
+    "META/axiom-lattice-assembly-2026-10-18"
+  ],
+  "base": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "dependencies": [
+    "6c4d0f7a5d22e506415039d0dc2bd008bd707b18",
+    "d8c0574dc98a393b58c598f91cc6c1ba781e9662"
+  ],
+  "target": "finite_lattice_gap_decidable_axiom",
+  "preserved_statement": "For every fixed L > 0, ComputablePred (fun desc : LatticeHamiltonianDesc => desc.finiteVolumeHasGap L)",
+  "approach": [
+    "Positive common denominator from the original rational-entry list",
+    "Computable integer-pair bond entries with the original digit-agreement condition",
+    "Sum over the original deduplicated latticeBonds Finset, including coincident L=1 sites",
+    "Computable flat Gaussian integer matrix exactly equal to D times assembled finiteVolumeHamiltonian",
+    "Positive scaling and generic finite matrix gap decision composition"
+  ],
+  "ownership": "Gemini remains the session 977 integrator. No assigned session; worker builds use LAKE_NO_EMIT=1.",
+  "axiom_retired": false
+}

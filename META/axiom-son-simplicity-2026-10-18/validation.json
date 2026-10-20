@@ -1,0 +1,81 @@
+{
+  "author": "Codex SO simplicity assembly worker",
+  "session_id": null,
+  "investigation": "axiom-son-simplicity-2026-10-18",
+  "checked_source_commit": "776f28f87de8bdde7aa2f8b14ce8a33ca8871e89",
+  "source_unchanged_since_checked_commit": true,
+  "final_source_with_comment_only_catalogue_followup": "a9986f5e297c791ad3943f4ee99143e4648fac1c",
+  "catalogue_followup_validation": "See its own so-source-validation.json: executable code and registry strings preserved; annotation targets pass2549. Fixture builds here bind to checked 776f28f source before those comment-only annotations.",
+  "original_type_exactly_preserved": true,
+  "target_build": {
+    "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SOConnectivity",
+    "exit": 0,
+    "jobs": 8290,
+    "strict_added_guards": 6
+  },
+  "fixture_builds": [
+    {
+      "target": "SixRetirementControl",
+      "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh -f META/axiom-son-simplicity-2026-10-18/lakefile.toml SixRetirementControl",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "jobs": 8349,
+      "live_axiom": "PhysProof.freeScalarField_covariance_axiom"
+    },
+    {
+      "target": "MissingScalarImportControl",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "source_error": "error: META/axiom-son-simplicity-2026-10-18/MissingScalarImportControl.lean:7:0: \u274c\ufe0f Docstring on `#guard_msgs` does not match generated message:",
+      "reason": "expected live-axiom diagnostic absent",
+      "log": "META/axiom-son-simplicity-2026-10-18/missing-import-build01.log",
+      "log_sha256": "e7543ac0a86da0b9419c3cde64131c21ae1729f4994fcdb4197fd160e350fa89"
+    },
+    {
+      "target": "HistoricalSonControl",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "source_error": "error: META/axiom-catalogue-followup-2026-10-18/AxiomRetirementControl.lean:17:0: \u274c\ufe0f Docstring on `#guard_msgs` does not match generated message:",
+      "reason": "expected live-axiom diagnostic absent",
+      "log": "META/axiom-son-simplicity-2026-10-18/historical-son-build01.log",
+      "log_sha256": "63b2a74853f1cfce2da918e349eee447a283f27f75d28690c681c84bb79e1b84"
+    }
+  ],
+  "fixture_wrapper": "Each target above used the same scoped lakefile through scripts/lake-build.sh; root configuration unchanged.",
+  "no_new_axioms_or_sorries": true,
+  "canonical_configuration_unchanged": true,
+  "historical_fixtures_byte_identical": true,
+  "fixture_mathematical_declarations": 0,
+  "source_scans": {
+    "conditional-form": {
+      "own_source_findings": 0
+    },
+    "axiom-discharge": {
+      "own_source_findings": 0
+    },
+    "exfalso-vacuous": {
+      "own_source_findings": 0
+    },
+    "unused-hypothesis": {
+      "own_source_findings": 0
+    }
+  },
+  "sha256": {
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "36cc14f811e68aced873f1b4715ee0d2ec669703c4754e0054a48ce014370699",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "PhysProof.lean": "5c2327991699ac6626131dea42b369b3a393063191d43e3c7cd1f294b5978bed",
+    "META/sturm-interlace-s906/probe_retired_negcontrol4.lean": "1fbe3022607bae4cef15f463f7d654baa4fd0c73ef8dd6e3c849915213cfb349",
+    "META/axiom-catalogue-followup-2026-10-18/AxiomRetirementControl.lean": "0d5674f3c1e03fd7a3005e1319c40115b3c0b268fda433e65790eab09aec6150",
+    "META/axiom-son-simplicity-2026-10-18/SixRetirementControl.lean": "fb8086d35de068b20656f28fc3f74881b02cb99c101f24ed8047a780b12ff695",
+    "META/axiom-son-simplicity-2026-10-18/MissingScalarImportControl.lean": "9eec5adc34b747ceb4bdc7a10e5d14645e01e5342d1aef16f336826caaf3692c",
+    "META/axiom-son-simplicity-2026-10-18/lakefile.toml": "ea0d4c7bc1121cf3a6f0f309e154ee8f97732e32718732a9afabd5d55a0ebdb9",
+    "META/axiom-son-simplicity-2026-10-18/build01.log": "4fcd065c1b5911ab20727af4445b59660e125405996e7e13ca056b71f2573589",
+    "META/axiom-son-simplicity-2026-10-18/control-build01.log": "3a813f5223e3f6d4a3f1b91bc598342ca590fe1f09baad09d6cac75eeefcfda4"
+  },
+  "proof_dependency_bound": "strict guards permit only propext, Classical.choice, Quot.sound",
+  "independent_review": "analysis subagent reviewed exact source, actual independent SO3 base, parity cases, subtype topology, six guards and both intentional failure diagnostics; no changes requested",
+  "status": "worker local proof and honesty controls complete; final integration/full candidate validation/publication belong to coordinator",
+  "recorded_at": "2026-10-19T01:12:17.052291+00:00"
+}

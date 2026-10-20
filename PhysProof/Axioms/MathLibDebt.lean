@@ -818,6 +818,11 @@ def mathlibDebtItems : List String :=
     -- | --     proof in MassGapFromLattice.lean then closes via
     -- | --     Cauchy-Schwarz on the product measure (consumer: charter
     -- | --     Layer 10 lattice gauge theory).
+    -- RETIRED 2026-10-19: exact theorem, preserving the original fixed-L
+    -- ComputablePred statement and descriptor. Effective Gaussian-integer
+    -- assembly, determinants and guarded Jacobi mesh counts prove the gap test;
+    -- positive denominator scaling preserves ordered eigenvalue multiplicities.
+    -- Standard Lean foundations only. The registry key and historical plan remain.
     "finite_lattice_gap_decidable_axiom",
       -- Session 239 (docstring-declared Mathlib debt; ledgered s647).
       -- Decidability of the FINITE-volume spectral gap: for fixed
@@ -877,6 +882,13 @@ def mathlibDebtItems : List String :=
     "freeScalarField_poincareRep_axiom",
     "freeScalarField_poincareRep_mul_axiom",
     "freeScalarField_poincareRep_one_axiom",
+      -- Completion followup, 2026-10-18: RETIRED by proof with the same name
+      -- and exact statement in ScalarField.lean. Multiplicativity makes U(1)
+      -- idempotent; inner-product preservation makes it injective, hence U(1)=1.
+      -- The representation, multiplication, and unitarity axioms remain live;
+      -- this removes a redundant assumption, not the representation build.
+      -- Checked source: 80a98a2b673b6d7a2f604c71af74a999d9a01e3b.
+      -- Receipt: META/axiom-scalarfield-2026-10-18/validation.json.
     "freeScalarField_poincareRep_unitary_axiom",
     "freeScalarField_vacuum_invariant_axiom",
     "freeScalarField_vacuum_unique_axiom",
@@ -904,6 +916,13 @@ def mathlibDebtItems : List String :=
       --     its irreducibility — the input to vacuum uniqueness.
     "freeScalarField_energyMomentumOp_axiom",
     "freeScalarField_momentum_selfAdjoint_axiom",
+      -- Completion followup, 2026-10-18: RETIRED by proof with the same name
+      -- and exact statement in ScalarField.lean. The existing translation tie
+      -- identifies the full operator graph with a Stone generator; the proved
+      -- stones_theorem_reverse supplies self-adjointness. The operator and
+      -- translation-generator axioms remain live. Registry string retained.
+      -- Checked source: 80a98a2b673b6d7a2f604c71af74a999d9a01e3b.
+      -- Receipt: META/axiom-scalarfield-2026-10-18/validation.json.
     "freeScalarField_spectralMeasureH_axiom",
       -- s797: freeScalarField_spectralMeasureH_axiom RETIRED (2026-08-06
       -- audit P0; registry name preserved per house convention). At the
@@ -1168,6 +1187,32 @@ def mathlibDebtItems : List String :=
     -- `.refuted-axioms.json` carries it under `retired`.
     "son_simple_axiom",
     "psu_simple_axiom",
+      -- Completion followup, 2026-10-18: RETIRED by proof in SOConnectivity.lean,
+      -- with exactly the original all-n >= 2 abstract-normal-subgroup statement
+      -- for SU(n)/center (stronger than the historical Lie-algebra description
+      -- below). The public psu_algebraically_simple has only the three standard
+      -- Lean axioms. The SU(2) base, diagonalization, coordinate commutators and
+      -- finite phase factorization close the construction. son_simple_axiom
+      -- above remains live; no SO(n) simplicity retirement is claimed.
+      -- Checked source: 0d913995d5d814bc24e4a4ae20d96e5f4cde92e7.
+      -- Receipt: META/axiom-psu-normal-reduction-2026-10-18/validation.json.
+      -- The sibling su_n_simply_connected_axiom is also RETIRED with its exact
+      -- original type: continuous sphere sections, stabilizer product charts,
+      -- two-chart gluing, and induction prove SU(n) simply connected.
+      -- Checked source: 4d0adc23f5163a2e7ac5a59835e8577c6550fe02.
+      -- Receipt: META/axiom-special-unitary-assembly-2026-10-18/targeted-validation.json.
+      -- The older estimates/classifications below remain as historical plans;
+      -- no registry string or classification rule changes in this followup.
+      -- Subsequent sixth-retirement followup, 2026-10-18: son_simple_axiom
+      -- is now RETIRED with exactly the original n >= 5 closed connected normal
+      -- subgroup statement. This supersedes the preceding five-retirement
+      -- note's then-current statement that SO(n) simplicity remained live.
+      -- Actual line commutators, odd-dimensional vector stabilizers, subspace
+      -- conjugacy and reflection-pair generation reduce both parities to the
+      -- independently proved SO(3) theorem. Connectedness removes the finite
+      -- scalar center. SOSimple and concrete SO(5)/SO(6) controls have strict
+      -- pure-kernel checks. The registry strings and historical plans remain.
+      -- Receipt: META/axiom-son-simplicity-2026-10-18/source-validation.json.
       -- Charter Layer 6 (compact simple Lie groups). Simplicity of so(n) and
       -- psu(n) as Lie algebras. ~1.2-1.8 k and ~600-900 LOC respectively.
       -- Sibling `su_n_simply_connected_axiom` is level 3 (established
@@ -1212,6 +1257,17 @@ def mathlibDebtItems : List String :=
       -- Lean4Lean port that also retires the five IsDefEq axioms
       -- (Carneiro arXiv:2403.14064). ~2 k LOC for the whole adapter.
     "minlos_extension_axiom",
+      -- Completion followup, 2026-10-18: RETIRED by proof with the same name
+      -- and exact statement in Cylindrical.lean; assert_pure_kernel checks its
+      -- closure. MinlosSupport/Concentration/Projection/Minlos build the nuclear
+      -- concentration, measurable weak-dual projection and exact finite-marginal
+      -- bridge over the existing cylindrical extension. The Hilbertian real-line
+      -- instance and a nonzero Gaussian control check inhabited hypotheses.
+      -- The Douglas-Hoback port retains its pinned upstream provenance and
+      -- Apache license in the supporting META receipts. Historical plan below
+      -- is preserved; the registry string is not a claim of a live axiom.
+      -- Checked source: 7bed19f3a6c8677ba9519bb4b8a09e48a4cb12b3.
+      -- Receipt: META/axiom-minlos-assembly-2026-10-18/targeted-validation.json.
       -- Analysis/Measure/Cylindrical.lean (s850, prop-2026-08-17-001).
       -- Minlos's theorem: on a separable countably-Hilbert nuclear space a
       -- cylindrical measure with continuous characteristic functional is
