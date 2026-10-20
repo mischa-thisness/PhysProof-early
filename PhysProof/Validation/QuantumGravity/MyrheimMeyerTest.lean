@@ -177,8 +177,8 @@ PAPER: Surya, "The causal set approach to quantum gravity", Living Rev. Relativ.
   cited_by: 200
   "Comprehensive review of causal set theory. Section 5 surveys Myrheim-Meyer and related dimension estimators with numerical benchmarks."
 -/
-
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -608,5 +608,68 @@ theorem mm_ratio_falsifier_closed_form (f_obs : ℝ) (h_above : f_obs > 1 / 2)
 #check mmRatio_succ_lt
 #check mmRatio_le_quarter
 #check mm_ratio_falsifier_closed_form
+
+/-- f(5) = 1/224 from the closed form `5!·3!/(4·8!) = 720 / 161280 = 1/224`. -/
+theorem mmRatio_five : mmRatio 5 = 1 / 224 := by
+  norm_num [mmRatio, Nat.factorial]
+
+/-- For every integer dimension `d ≥ 5`, `mmRatio d ≤ 1 / 224 = mmRatio 5` by
+    induction along `mmRatio_succ_lt`. -/
+theorem mmRatio_le_of_ge_five (d : ℕ) (hd : 5 ≤ d) : mmRatio d ≤ 1 / 224 := by
+  induction d, hd using Nat.le_induction with
+  | base => norm_num [mmRatio_five]
+  | succ n hn ih =>
+    exact le_of_lt (lt_of_lt_of_le (mmRatio_succ_lt n (by omega)) ih)
+
+/-- The closed-form Meyer chain-abundance ratios `mmRatio 2 = 1/4` and
+    `mmRatio 4 = 1/60` equal the recorded `mm_ratio_dim2` and `mm_ratio_dim4`
+    central values, lie inside their respective measurement intervals, and
+    satisfy both `MMRatioDim2Test` and `MMRatioDim4Test` consistency checks. -/
+theorem mm_closed_form_ratios_matches_derived :
+    ((mmRatio 2 : ℚ) : ℝ) ∈ mm_ratio_dim2.interval ∧
+    ((mmRatio 4 : ℚ) : ℝ) ∈ mm_ratio_dim4.interval ∧
+    mm_ratio_dim2.value = mmRatio 2 ∧
+    mm_ratio_dim4.value = mmRatio 4 ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim2Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim4Test) := by
+  refine ⟨?_, ?_, mm_ratio_dim2_eq_closed_form, mm_ratio_dim4_eq_closed_form,
+    mmRatioDim2Test_consistent, mmRatioDim4Test_consistent⟩
+  · rw [mmRatio_two, Measurement.interval, Set.mem_Icc]
+    simp [mm_ratio_dim2]
+  · rw [mmRatio_four, Measurement.interval, Set.mem_Icc]
+    simp [mm_ratio_dim4]
+
+/-- Complete integer-dimension isolation of `d = 4` by the inversion window
+    `[1/70, 1/50]`: `mmRatio 4 = 1/60` lies inside `[1/70, 1/50]`, while
+    `mmRatio 3 = 1/16 > 1/50` lies strictly above the window and every higher
+    dimension `d ≥ 5` satisfies `mmRatio d ≤ 1/224 < 1/70` strictly below the
+    window, with `(4 : ℝ) ∈ mm_dim_inferred_from_ratio.interval` and
+    `MMDimInferredTest` consistent. -/
+theorem mm_dimension_isolation_matches_derived :
+    ((mmRatio 4 : ℚ) : ℝ) ∈ Set.Icc (1 / 70 : ℝ) (1 / 50) ∧
+    ((mmRatio 3 : ℚ) : ℝ) > 1 / 50 ∧
+    (∀ d : ℕ, 5 ≤ d → ((mmRatio d : ℚ) : ℝ) < 1 / 70) ∧
+    (4 : ℝ) ∈ mm_dim_inferred_from_ratio.interval ∧
+    TestablePrediction.isConsistent (alpha := MMDimInferredTest) := by
+  refine ⟨?_, ?_, ?_, ?_, mmDimInferredTest_consistent⟩
+  · rw [mmRatio_four, Set.mem_Icc]
+    push_cast; constructor <;> norm_num
+  · rw [mmRatio_three]
+    push_cast; norm_num
+  · intro d hd
+    have hle : ((mmRatio d : ℚ) : ℝ) ≤ 1 / 224 := by
+      rw [show (1 / 224 : ℝ) = ((1 / 224 : ℚ) : ℝ) by norm_num]
+      exact Rat.cast_le.mpr (mmRatio_le_of_ge_five d hd)
+    linarith
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [mm_dim_inferred_from_ratio]
+
+#check mmRatio_five
+#check mmRatio_le_of_ge_five
+#check mm_closed_form_ratios_matches_derived
+#check mm_dimension_isolation_matches_derived
+
+assert_pure_kernel mm_closed_form_ratios_matches_derived
+assert_pure_kernel mm_dimension_isolation_matches_derived
 
 end PhysProof

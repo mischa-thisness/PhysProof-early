@@ -175,9 +175,41 @@ theorem hydrogen_finite_mass_certificate : HydrogenFiniteMassCertificate :=
     hydrogen_omitted_terms_must_meet_budget, hydrogen_excludes_quadratic_mass_scale,
     hydrogen_finite_mass_first_line_fittable, hydrogen_refutes_finite_mass_band⟩
 
+/-- End-to-end derivation from the CODATA 2022 `α⁻¹`, `m_p/m_e`, and Matveev 2013
+`1S–2S` measurement intervals into `hydrogenFiniteMassBand`, together with the
+refutation of that band by the 2026 `2S–6P` measurement. -/
+theorem hydrogen_codata_finite_mass_band_matches_derived {aInverse rho nu12 : ℝ}
+    (ha : aInverse ∈ alpha_inverse_codata2022.interval)
+    (hr : rho ∈ proton_electron_mass_ratio.interval)
+    (h12 : nu12 ∈ hydrogen_1s_2s.interval) :
+    CoulombFiniteMass.transitionRatio ((1 / aInverse) ^ 2) rho * nu12 ∈
+      hydrogenFiniteMassBand ∧
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenFiniteMassBand :=
+  ⟨hydrogen_finite_mass_prediction_in_band (hydrogen_codata_coupling_input ha)
+    (hydrogen_mass_input hr) h12, hydrogen_refutes_finite_mass_band⟩
+
+/-- End-to-end derivation of the `-5.148 MHz` to `-5.142 MHz` quadratic finite-mass
+recoil shift between the displayed finite-mass model and the one-body Dirac model
+across the CODATA 2022 `α⁻¹`, `m_p/m_e`, and `1S–2S` intervals. -/
+theorem hydrogen_codata_recoil_shift_matches_derived {aInverse rho nu12 : ℝ}
+    (ha : aInverse ∈ alpha_inverse_codata2022.interval)
+    (hr : rho ∈ proton_electron_mass_ratio.interval)
+    (h12 : nu12 ∈ hydrogen_1s_2s.interval) :
+    (-5148000 : ℝ) ≤
+      (CoulombFiniteMass.transitionRatio ((1 / aInverse) ^ 2) rho -
+        CoulombDirac.transitionRatio ((1 / aInverse) ^ 2)) * nu12 ∧
+    (CoulombFiniteMass.transitionRatio ((1 / aInverse) ^ 2) rho -
+      CoulombDirac.transitionRatio ((1 / aInverse) ^ 2)) * nu12 ≤ -5142000 :=
+  hydrogen_quadratic_mass_shift (hydrogen_codata_coupling_input ha)
+    (hydrogen_mass_input hr) h12
+
 #check hydrogen_finite_mass_certificate
+#check hydrogen_codata_finite_mass_band_matches_derived
+#check hydrogen_codata_recoil_shift_matches_derived
 example : CoulombFiniteMass.massRatioBox (proton_electron_mass_ratio.value : ℝ) :=
   hydrogen_mass_input proton_electron_mass_ratio.value_mem_interval
 assert_no_sorry hydrogen_finite_mass_certificate
 assert_pure_kernel hydrogen_finite_mass_certificate
+assert_pure_kernel hydrogen_codata_finite_mass_band_matches_derived
+assert_pure_kernel hydrogen_codata_recoil_shift_matches_derived
 end PhysProof

@@ -140,9 +140,9 @@ PAPER: Fixsen, "The Temperature of the Cosmic Microwave Background", ApJ 707, 91
   cited_by: 3100
   "Most precise CMB temperature: T_CMB = 2.7255 +- 0.0006 K"
 -/
-
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -491,5 +491,77 @@ theorem cmb_long_chain_hubble_tension_with_dark_energy_anchor :
 
 #check cmb_long_chain_hubble_tension_with_dark_energy_anchor
 #check hubble_tension_ge_four_sigma
+
+/-! ## First-principles FLRW / flat-ΛCDM derivations -/
+
+/-- Flat-ΛCDM present-day matter density parameter `Ω_m = 1 - Ω_Λ` from the
+    spatially flat Friedmann closure relation `Ω_m + Ω_Λ = 1`. -/
+noncomputable def flatLCDMMatterDensity (omega_lambda : ℝ) : ℝ :=
+  1 - omega_lambda
+
+/-- Flat-ΛCDM present-day deceleration parameter
+    `q₀ = Ω_m / 2 - Ω_Λ = 1 / 2 - (3 / 2) Ω_Λ` from the second Friedmann
+    (Raychaudhuri) equation `ä / a = -H₀² q₀`. Cosmic acceleration (`ä > 0`)
+    corresponds to `q₀ < 0`, i.e. `Ω_Λ > 1 / 3`. -/
+noncomputable def flatLCDMDeceleration (omega_lambda : ℝ) : ℝ :=
+  1 / 2 - (3 / 2 : ℝ) * omega_lambda
+
+/-- Adiabatic FLRW CMB blackbody temperature scaling `T(z) = T₀ (1 + z)` at
+    cosmological redshift `z`. -/
+noncomputable def cmbRedshiftTemperature (T0 z : ℝ) : ℝ :=
+  T0 * (1 + z)
+
+/-- Across the entire Planck 2018 1σ dark-energy interval
+    `dark_energy_density.interval` (`[0.6774, 0.6920]`), the flat-ΛCDM closure
+    implies `Ω_m ∈ [0.3080, 0.3226]` and a strictly negative deceleration
+    parameter `q₀ ∈ [-0.5380, -0.5161]` (`q₀ < -1/2`), certifying present-day
+    cosmic acceleration together with `DarkEnergyTest` consistency. -/
+theorem cmb_flat_lcdm_deceleration_matches_derived :
+    (∀ ω ∈ dark_energy_density.interval,
+      flatLCDMMatterDensity ω ∈ Set.Icc (3080 / 10000 : ℝ) (3226 / 10000) ∧
+      flatLCDMDeceleration ω ∈ Set.Icc (-538 / 1000 : ℝ) (-5161 / 10000) ∧
+      flatLCDMDeceleration ω < -1 / 2) ∧
+    TestablePrediction.isConsistent (alpha := DarkEnergyTest) := by
+  refine ⟨?_, darkEnergyTest_consistent⟩
+  intro ω hω
+  rw [Measurement.interval, Set.mem_Icc] at hω
+  simp only [dark_energy_density] at hω
+  unfold flatLCDMMatterDensity flatLCDMDeceleration
+  refine ⟨?_, ?_, ?_⟩
+  · rw [Set.mem_Icc]; constructor <;> linarith [hω.1, hω.2]
+  · rw [Set.mem_Icc]; constructor <;> linarith [hω.1, hω.2]
+  · linarith [hω.1]
+
+/-- For every present-day CMB temperature `T₀ ∈ cmb_temperature.interval`
+    (`[2.7249, 2.7261]` K), adiabatic FLRW scaling recovers `T(0) = T₀` at `z = 0`
+    and places the recombination temperature at `z = 1090` inside
+    `[2972.8659, 2974.1751]` K, while `hubble_planck` and `hubble_shoes` remain
+    strictly disjoint at 1σ and `CMBTemperatureTest` is consistent. -/
+theorem cmb_recombination_and_hubble_tension_matches_derived :
+    (∀ T0 ∈ cmb_temperature.interval,
+      cmbRedshiftTemperature T0 0 = T0 ∧
+      cmbRedshiftTemperature T0 1090 ∈ Set.Icc (29728659 / 10000 : ℝ) (29741751 / 10000)) ∧
+    hubble_planck.disjointFrom hubble_shoes ∧
+    TestablePrediction.isConsistent (alpha := CMBTemperatureTest) := by
+  refine ⟨?_, hubble_tension_disjoint, cmbTemperatureTest_consistent⟩
+  intro T0 hT0
+  rw [Measurement.interval, Set.mem_Icc] at hT0
+  simp only [cmb_temperature] at hT0
+  unfold cmbRedshiftTemperature
+  refine ⟨by ring, ?_⟩
+  rw [Set.mem_Icc]
+  constructor <;> linarith [hT0.1, hT0.2]
+
+example : flatLCDMDeceleration (2 / 3) = -1 / 2 := by
+  unfold flatLCDMDeceleration; norm_num
+
+#check flatLCDMMatterDensity
+#check flatLCDMDeceleration
+#check cmbRedshiftTemperature
+#check cmb_flat_lcdm_deceleration_matches_derived
+#check cmb_recombination_and_hubble_tension_matches_derived
+
+assert_pure_kernel cmb_flat_lcdm_deceleration_matches_derived
+assert_pure_kernel cmb_recombination_and_hubble_tension_matches_derived
 
 end PhysProof

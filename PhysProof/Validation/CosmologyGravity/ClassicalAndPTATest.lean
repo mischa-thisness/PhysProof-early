@@ -165,8 +165,8 @@ PAPER: Abbott et al. (LIGO-Virgo), "GW170817: Observation of Gravitational Waves
   cited_by: 8000
   "Inspiral chirp-mass measurement Mc = 1.188 ± 0.004 M☉ from binary neutron star merger GW170817."
 -/
-
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -690,5 +690,52 @@ theorem gw170817_total_mass_floor_derived
 
 #check gw170817_chirp_lower_edge
 #check gw170817_total_mass_floor_derived
+
+/-- The 1PN general-relativistic Mercury perihelion advance
+    `mercuryGRPrecession_arcsec_per_century` (derived with exact π-cancellation
+    from the solar gravitational parameter and Mercury's orbital elements) lies
+    inside both the MESSENGER-fitted 1σ interval
+    `mercury_perihelion_residual.interval` and the `MercuryPerihelionTest`
+    theoretical bound `[42.5, 43.5]`, alongside `MercuryPerihelionTest`
+    consistency. -/
+theorem mercury_gr_precession_matches_derived :
+    (mercuryGRPrecession_arcsec_per_century : ℝ) ∈ mercury_perihelion_residual.interval ∧
+    (mercuryGRPrecession_arcsec_per_century : ℝ) ∈ Set.Icc (425 / 10 : ℝ) (435 / 10) ∧
+    TestablePrediction.isConsistent (alpha := MercuryPerihelionTest) := by
+  refine ⟨?_, mercuryGRPrecession_in_asserted_band, mercuryPerihelionTest_consistent⟩
+  rw [Measurement.interval, Set.mem_Icc]
+  have h := abs_lt.mp mercuryGRPrecession_matches_measured
+  constructor <;> linarith [h.1, h.2]
+
+/-- Any binary neutron star system with positive component masses `m1, m2 > 0`
+    whose 5th-power chirp mass `(m1 * m2) ^ 3 / (m1 + m2)` equals `Mc ^ 5` for
+    some `Mc` in the LIGO-Virgo 1σ interval `gw170817_chirp_mass.interval`
+    (`[1.184, 1.192] M☉`) satisfies the AM-GM total-mass floor
+    `2.71 < m1 + m2` and `Mc ∈ [1, 2]`, while canonical NS component masses in
+    `[1.17, 2.16] M☉` satisfy `(m1 * m2) ^ 3 / (m1 + m2) ∈ [1, 32]`. -/
+theorem gw170817_chirp_and_total_mass_matches_derived :
+    (∀ m1 m2 Mc : ℝ, 0 < m1 → 0 < m2 →
+      Mc ∈ gw170817_chirp_mass.interval →
+      (m1 * m2) ^ 3 / (m1 + m2) = Mc ^ 5 →
+      271 / 100 < m1 + m2 ∧ Mc ∈ Set.Icc (1 : ℝ) 2) ∧
+    TestablePrediction.isConsistent (alpha := GW170817ChirpMassTest) := by
+  refine ⟨?_, gw170817ChirpMassTest_consistent⟩
+  intro m1 m2 Mc hm1 hm2 hMc hEq
+  have hMc_bounds : (1184 / 1000 : ℝ) ≤ Mc ∧ Mc ≤ 1192 / 1000 := by
+    rw [Measurement.interval, Set.mem_Icc] at hMc
+    simp only [gw170817_chirp_mass] at hMc
+    constructor <;> linarith [hMc.1, hMc.2]
+  have hpow5 : ((1184 : ℝ) / 1000) ^ 5 ≤ (m1 * m2) ^ 3 / (m1 + m2) := by
+    rw [hEq]
+    exact pow_le_pow_left₀ (by norm_num) hMc_bounds.1 5
+  refine ⟨gw170817_total_mass_floor_derived m1 m2 hm1 hm2 hpow5, ?_⟩
+  rw [Set.mem_Icc]
+  constructor <;> linarith [hMc_bounds.1, hMc_bounds.2]
+
+#check mercury_gr_precession_matches_derived
+#check gw170817_chirp_and_total_mass_matches_derived
+
+assert_pure_kernel mercury_gr_precession_matches_derived
+assert_pure_kernel gw170817_chirp_and_total_mass_matches_derived
 
 end PhysProof

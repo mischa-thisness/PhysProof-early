@@ -53,6 +53,7 @@ breaks: The split-beam-and-fringe image captures topology-over-local-force but l
 -/
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.CondensedMatter.JosephsonRelation
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -183,5 +184,57 @@ theorem ab_phase_odd_fluxons_pi (n : ℤ) (hn : Odd n) :
 #check ab_phase_n_fluxons
 #check ab_phase_even_fluxons_trivial
 #check ab_phase_odd_fluxons_pi
+
+/-- **Derived one-fluxon AB phase ratio lock.** For any nonzero charge `e` and
+    reduced Planck constant `ℏ`, the one-fluxon Aharonov–Bohm phase
+    `(e / ℏ) · Φ₀(2e)` derived from `fluxQuantumNatural (2 * e) ℏ` in
+    `JosephsonRelation.lean`, normalized by `π`, equals the recorded Tonomura 1986
+    central value `aharonov_bohm_phase_ratio.value = 1`, lies inside
+    `aharonov_bohm_phase_ratio.interval`, and certifies `AharonovBohmTest` consistency. -/
+theorem ab_one_fluxon_phase_ratio_matches_derived (e ℏ : ℝ)
+    (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    ((e / ℏ) * fluxQuantumNatural (2 * e) ℏ) / Real.pi =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    ((e / ℏ) * fluxQuantumNatural (2 * e) ℏ) / Real.pi ∈
+      aharonov_bohm_phase_ratio.interval ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hrat : ((e / ℏ) * fluxQuantumNatural (2 * e) ℏ) / Real.pi = 1 := by
+    rw [ab_phase_one_fluxon e ℏ he hℏ, div_self Real.pi_ne_zero]
+  refine ⟨?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [hrat, ← aharonov_bohm_phase_ratio_value]
+  · rw [hrat]
+    simp only [Measurement.interval, Set.mem_Icc, aharonov_bohm_phase_ratio]
+    constructor <;> norm_num
+
+/-- **Derived `n`-fluxon AB parity dichotomy lock.** Connects the `n`-fluxon
+    Aharonov–Bohm phase `(e / ℏ) · (n · Φ₀(2e)) = n · π` to the Tonomura
+    phase-ratio benchmark and certifies both the even-fluxon (`≡ 0 mod 2π`)
+    in-phase branch and odd-fluxon (`≡ π mod 2π`) anti-phase branch. -/
+theorem ab_fluxon_parity_dichotomy_matches_derived (n : ℤ) (e ℏ : ℝ)
+    (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    (e / ℏ) * ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ) =
+      (n : ℝ) * Real.pi * (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (Even n → ∃ k : ℤ,
+      (e / ℏ) * ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ) =
+        (k : ℝ) * (2 * Real.pi)) ∧
+    (Odd n → ∃ k : ℤ,
+      (e / ℏ) * ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ) =
+        (k : ℝ) * (2 * Real.pi) + Real.pi) := by
+  have hnflux := ab_phase_n_fluxons n e ℏ he hℏ
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hnflux, aharonov_bohm_phase_ratio_value, mul_one]
+  · intro heven
+    rw [hnflux]
+    exact ab_phase_even_fluxons_trivial n heven
+  · intro hodd
+    rw [hnflux]
+    exact ab_phase_odd_fluxons_pi n hodd
+
+#check ab_one_fluxon_phase_ratio_matches_derived
+#check ab_fluxon_parity_dichotomy_matches_derived
+example : TestablePrediction.isConsistent (alpha := AharonovBohmTest) :=
+  (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).2.2
+assert_pure_kernel ab_one_fluxon_phase_ratio_matches_derived
+assert_pure_kernel ab_fluxon_parity_dichotomy_matches_derived
 
 end PhysProof

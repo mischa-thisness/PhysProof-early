@@ -532,6 +532,88 @@ theorem liv_photon_sector_companion_to_gravity_sector :
 #check liv_falsifier_superluminal
 #check liv_photon_sector_companion_to_gravity_sector
 
+/-! ## First-principles LIV velocity-deficit and time-of-flight delay derivations -/
+
+/-- Linear Lorentz-invariance-violating photon time-of-flight delay
+    `Δt = (1 - v(E)/c) · (L / c) = (E / E_QG) · (L / c)` accumulated over a
+    light-travel time `L_over_c = L / c`. -/
+noncomputable def livTimeDelay (E E_QG L_over_c : ℝ) : ℝ :=
+  (1 - livDispersion E E_QG) * L_over_c
+
+/-- Across every photon energy `E_TeV ∈ grb221009a_photon_energy.interval`
+    (`[11, 15]` TeV) and every quantum-gravity scale
+    `E_QG_18 ≥ eqg_lower_bound_linear.value` (`≥ 12` in `10^18 GeV`), the
+    fractional speed deficit `1 - livDispersion (E_TeV · 10³) (E_QG_18 · 10¹⁸)`
+    lies in `[0, 5 / (4 · 10¹⁵)]`, matches `13 / (12 · 10¹⁵)` at the central
+    measurement values, and both `GRBPhotonEnergyTest` and `EQGLowerBoundTest`
+    are consistent. -/
+theorem liv_grb221009a_velocity_deficit_matches_derived :
+    1 - livDispersion ((grb221009a_photon_energy.value : ℝ) * 10 ^ 3)
+        ((eqg_lower_bound_linear.value : ℝ) * 10 ^ 18) = 13 / (12 * 10 ^ 15) ∧
+    (∀ E_TeV E_QG_18 : ℝ,
+      E_TeV ∈ grb221009a_photon_energy.interval →
+      (eqg_lower_bound_linear.value : ℝ) ≤ E_QG_18 →
+      1 - livDispersion (E_TeV * 10 ^ 3) (E_QG_18 * 10 ^ 18) ∈
+        Set.Icc (0 : ℝ) (5 / (4 * 10 ^ 15))) ∧
+    TestablePrediction.isConsistent (alpha := GRBPhotonEnergyTest) ∧
+    TestablePrediction.isConsistent (alpha := EQGLowerBoundTest) := by
+  refine ⟨liv_deviation_at_grb_bound_exact, ?_,
+    grbPhotonEnergyTest_consistent, eqgLowerBoundTest_consistent⟩
+  intro E_TeV E_QG_18 hE hQ
+  rw [Measurement.interval, Set.mem_Icc] at hE
+  simp only [grb221009a_photon_energy] at hE
+  simp only [eqg_lower_bound_linear] at hQ
+  norm_num at hE hQ
+  rw [livDispersion_deviation, Set.mem_Icc]
+  have hQ_pos : (0 : ℝ) < E_QG_18 * 10 ^ 18 := by nlinarith
+  have hE_nn : (0 : ℝ) ≤ E_TeV * 10 ^ 3 := by nlinarith
+  refine ⟨div_nonneg hE_nn hQ_pos.le, ?_⟩
+  rw [div_le_iff₀ hQ_pos]
+  nlinarith
+
+/-- For any photon energy `E_TeV ∈ grb221009a_photon_energy.interval`
+    (`[11, 15]` TeV), quantum-gravity scale
+    `E_QG_18 ≥ eqg_lower_bound_linear.value` (`≥ 12` in `10^18 GeV`), and
+    light-travel time `0 ≤ L_over_c ≤ 8 · 10¹⁴` s, the linear-LIV arrival-time
+    delay `livTimeDelay (E_TeV · 10³) (E_QG_18 · 10¹⁸) L_over_c` lies inside the
+    observed no-lag interval `grb221009a_time_lag_bound.interval` (`[-1, 1]` s),
+    vanishes at zero photon energy, and `GRBTimeLagBoundTest` is consistent. -/
+theorem liv_grb221009a_time_delay_matches_derived :
+    (∀ E_QG L_over_c : ℝ, livTimeDelay 0 E_QG L_over_c = 0) ∧
+    (∀ E_TeV E_QG_18 L_over_c : ℝ,
+      E_TeV ∈ grb221009a_photon_energy.interval →
+      (eqg_lower_bound_linear.value : ℝ) ≤ E_QG_18 →
+      L_over_c ∈ Set.Icc (0 : ℝ) (8 * 10 ^ 14) →
+      livTimeDelay (E_TeV * 10 ^ 3) (E_QG_18 * 10 ^ 18) L_over_c ∈
+        grb221009a_time_lag_bound.interval) ∧
+    TestablePrediction.isConsistent (alpha := GRBTimeLagBoundTest) := by
+  refine ⟨?_, ?_, grbTimeLagBoundTest_consistent⟩
+  · intro E_QG L_over_c
+    unfold livTimeDelay
+    rw [livDispersion_recovers_at_zero_energy]
+    ring
+  · intro E_TeV E_QG_18 L_over_c hE hQ hL
+    have hdef := (liv_grb221009a_velocity_deficit_matches_derived.2.1 E_TeV E_QG_18 hE hQ)
+    rw [Set.mem_Icc] at hdef hL
+    rw [Measurement.interval, Set.mem_Icc]
+    simp only [grb221009a_time_lag_bound]
+    have hnn : (0 : ℝ) ≤ livTimeDelay (E_TeV * 10 ^ 3) (E_QG_18 * 10 ^ 18) L_over_c :=
+      mul_nonneg hdef.1 hL.1
+    have hup : livTimeDelay (E_TeV * 10 ^ 3) (E_QG_18 * 10 ^ 18) L_over_c ≤ 1 := by
+      calc livTimeDelay (E_TeV * 10 ^ 3) (E_QG_18 * 10 ^ 18) L_over_c
+        _ ≤ (5 / (4 * 10 ^ 15 : ℝ)) * (8 * 10 ^ 14) := mul_le_mul hdef.2 hL.2 hL.1 (by norm_num)
+        _ = 1 := by norm_num
+    have hlo : ((0 : ℚ) : ℝ) - ((1 : ℚ) : ℝ) = -1 := by norm_num
+    have hhi : ((0 : ℚ) : ℝ) + ((1 : ℚ) : ℝ) = 1 := by norm_num
+    exact ⟨by linarith, by linarith⟩
+
+#check livTimeDelay
+#check liv_grb221009a_velocity_deficit_matches_derived
+#check liv_grb221009a_time_delay_matches_derived
+
+assert_pure_kernel liv_grb221009a_velocity_deficit_matches_derived
+assert_pure_kernel liv_grb221009a_time_delay_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry livDispersion_le_one
