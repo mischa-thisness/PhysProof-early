@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "s980-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity lead integrator)",
+  "session_id": "980",
+  "investigation_id": "s980-validation-derivations",
+  "investigation_ids": [
+    "s980-validation-derivations",
+    "s980-val-quantum-info-bridges",
+    "s980-val-particle-physics",
+    "s980-val-gravity-cosmology",
+    "s980-val-cm-qi-foundations"
+  ],
+  "title": "Experimental Validation Derivations Wave 2: +65 pure-kernel *_matches_derived theorems across 32 validation modules (110/142 files, 225 theorems) and 37 reviewed validation rows",
+  "outcome": "Dispatched and merged 4 parallel subagent worktrees onto main adding 65 new sorry-free pure-kernel *_matches_derived theorems (+1,665 lines across 32 validation modules), raising repository derived validation coverage from 160 theorems across 78/142 files to 225 theorems across 110/142 files (+65 theorems, +32 files): (1) Worker 1 (s980-val-quantum-info-bridges, f002608a2) added 16 *_matches_derived theorems across 8 Aharonov-Bohm and Quantum Darwinism bridge modules; (2) Worker 2 (s980-val-particle-physics, 5b6abd69d) added 17 *_matches_derived theorems across 8 ParticlePhysics modules (HydrogenDiracEnclosure, HydrogenRecoilEnclosure, HydrogenRecoilTest, CHSHLoopholeFreeTest, CPTTest, ElectronGMinus2Test, MuonGMinus2Test, LambShiftTest); (3) Worker 3 (s980-val-gravity-cosmology, 23f69533d) added 16 *_matches_derived theorems across 8 CosmologyGravity and QuantumGravity modules including integer-dimension causal-set isolation d = 4 in MyrheimMeyerTest and SU(2) spin-network area-gap bounds in SpinNetworkTest; and (4) Worker 4 (s980-val-cm-qi-foundations, 962cf18c1) added 16 *_matches_derived theorems across 8 CondensedMatter, QuantumInfo, Glueball, and Neutrino validation modules. Refreshed SHA-256 input hashes in data/validation-trails.json and data/validation-evidence-reviews.json and authored 3 new reviewed derivation trails (ElectronGMinus2Test, MyrheimMeyerTest, SpinNetworkTest) covering 8 benchmark rows (reviewed rows 29 -> 37).",
+  "changes": [
+    "Merged Worker 1 (f002608a2): +16 pure-kernel *_matches_derived theorems across 8 QuantumInfo Aharonov-Bohm and Quantum Darwinism bridge modules.",
+    "Merged Worker 2 (5b6abd69d): +17 pure-kernel *_matches_derived theorems across 8 ParticlePhysics/QED modules (Dirac/recoil hydrogen enclosures, electron/muon g-2, Lamb shift, loophole-free CHSH, CPT).",
+    "Merged Worker 3 (23f69533d): +16 pure-kernel *_matches_derived theorems across 8 CosmologyGravity and QuantumGravity modules (BBN, CMB, Mercury/GW170817, BMV, graviton/LIV dispersion, Myrheim-Meyer d=4 isolation, LQG spin networks).",
+    "Merged Worker 4 (962cf18c1): +16 pure-kernel *_matches_derived theorems across 8 CondensedMatter, QuantumInfo, Glueball, and Neutrino modules (Casimir d^-4 scaling, von Klitzing R_K, BKT jump, 3-qubit Grover 121/128, Holevo capacity, LEP 3-neutrino bound).",
+    "Refreshed SHA-256 input hashes in data/validation-trails.json and data/validation-evidence-reviews.json and added 3 new reviewed derivation trails covering 8 benchmark rows (29 -> 37 reviewed rows)."
+  ],
+  "uncertainty": "28 validation test modules (plus 4 infrastructure modules Measurement.lean, TestablePrediction.lean, Omnibus.lean, Unified.lean) still lack explicit *_matches_derived theorems, and higher-loop Feynman diagrams and raw apparatus systematics remain documented in trail limits outside the kernel.",
+  "next_decision": "Launch Experimental Validation Derivations Wave 3 in Session 981 across the remaining 28 validation test modules (QCDTest, QuarkMassTest, WBosonTest, ParticleZooTest, MyrheimMeyerHighDimTest, QuantumSpeedLimitDatumTest, SATHardnessTest, SolarComputeTest, and the cognitive/metamathematics/TheoPhysEval modules) to complete repository-wide derived validation coverage.",
+  "evidence": [
+    {
+      "label": "Session 980 journal",
+      "path": "JOURNAL/session-980.md"
+    },
+    {
+      "label": "Reviewed validation trails registry",
+      "path": "data/validation-trails.json"
+    },
+    {
+      "label": "Reviewed validation evidence audits",
+      "path": "data/validation-evidence-reviews.json"
+    }
+  ],
+  "recorded_at": "2026-10-20T20:29:00.000000Z"
+}

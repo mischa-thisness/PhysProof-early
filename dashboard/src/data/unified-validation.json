@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_fingerprint": "44b5ff624e3aeb37de240b5ee8fc9cc33414202ad4e9564df0bcea79cd352566",
+  "source_fingerprint": "9914008664e58c8a1885b6a7648aeada8a016e84c3aca53fc13fd6bf8bc8e1a4",
   "hub": {
     "name": "PhysProof.unified_validation_with_quantum_protocols",
     "file": "PhysProof/Validation/Unified.lean",
@@ -38,7 +38,7 @@
   "counts": {
     "rows": 365,
     "registered": 261,
-    "reviewed": 29,
+    "reviewed": 37,
     "source_audited": 10,
     "predictions": 249,
     "bands": 60,
@@ -1200,7 +1200,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.casimir_force_ratio_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 463
+        },
+        {
+          "name": "PhysProof.qhe_plateau_quantization_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 496
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -1271,7 +1282,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.casimir_force_ratio_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 463
+        },
+        {
+          "name": "PhysProof.qhe_plateau_quantization_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 496
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -1335,7 +1357,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.casimir_force_ratio_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 463
+        },
+        {
+          "name": "PhysProof.qhe_plateau_quantization_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 496
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -1399,7 +1432,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.casimir_force_ratio_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 463
+        },
+        {
+          "name": "PhysProof.qhe_plateau_quantization_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 496
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -1770,33 +1814,44 @@
       "measurement": {
         "name": "PhysProof.helium4_lambda_temperature",
         "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-        "line": 325
+        "line": 326
       },
       "claims": [
         {
           "name": "PhysProof.helium4_lambda_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 519,
+          "line": 520,
           "kind": "prediction",
           "bound": "Set.Icc (217 / 100 : ℝ) (218 / 100)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.von_klitzing_1980_plateau_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+          "line": 804
+        },
+        {
+          "name": "PhysProof.bkt_nelson_kosterlitz_jump_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+          "line": 821
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.helium4_lambda_temperature",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 325,
+          "line": 326,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.helium4_lambda_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 519,
+          "line": 520,
           "kind": "prediction",
           "bound": "Set.Icc (217 / 100 : ℝ) (218 / 100)",
           "role": "comparison",
@@ -1834,33 +1889,44 @@
       "measurement": {
         "name": "PhysProof.von_klitzing_1980_original",
         "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-        "line": 343
+        "line": 344
       },
       "claims": [
         {
           "name": "PhysProof.von_klitzing_1980_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 526,
+          "line": 527,
           "kind": "prediction",
           "bound": "Set.Icc (258120 / 10 : ℝ) (258136 / 10)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.von_klitzing_1980_plateau_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+          "line": 804
+        },
+        {
+          "name": "PhysProof.bkt_nelson_kosterlitz_jump_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+          "line": 821
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.von_klitzing_1980_original",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 343,
+          "line": 344,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.von_klitzing_1980_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 526,
+          "line": 527,
           "kind": "prediction",
           "bound": "Set.Icc (258120 / 10 : ℝ) (258136 / 10)",
           "role": "comparison",
@@ -1898,33 +1964,44 @@
       "measurement": {
         "name": "PhysProof.debye_temperature_copper",
         "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-        "line": 359
+        "line": 360
       },
       "claims": [
         {
           "name": "PhysProof.debye_copper_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 533,
+          "line": 534,
           "kind": "prediction",
           "bound": "Set.Icc (330 : ℝ) 360"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.von_klitzing_1980_plateau_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+          "line": 804
+        },
+        {
+          "name": "PhysProof.bkt_nelson_kosterlitz_jump_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+          "line": 821
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.debye_temperature_copper",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 359,
+          "line": 360,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.debye_copper_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 533,
+          "line": 534,
           "kind": "prediction",
           "bound": "Set.Icc (330 : ℝ) 360",
           "role": "comparison",
@@ -1962,33 +2039,44 @@
       "measurement": {
         "name": "PhysProof.bkt_universal_jump_temperature",
         "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-        "line": 376
+        "line": 377
       },
       "claims": [
         {
           "name": "PhysProof.bkt_universal_jump_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 539,
+          "line": 540,
           "kind": "prediction",
           "bound": "Set.Icc (1 : ℝ) (15 / 10)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.von_klitzing_1980_plateau_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+          "line": 804
+        },
+        {
+          "name": "PhysProof.bkt_nelson_kosterlitz_jump_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+          "line": 821
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.bkt_universal_jump_temperature",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 376,
+          "line": 377,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.bkt_universal_jump_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 539,
+          "line": 540,
           "kind": "prediction",
           "bound": "Set.Icc (1 : ℝ) (15 / 10)",
           "role": "comparison",
@@ -2026,33 +2114,44 @@
       "measurement": {
         "name": "PhysProof.aluminum_coherence_length",
         "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-        "line": 406
+        "line": 407
       },
       "claims": [
         {
           "name": "PhysProof.aluminum_coherence_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 546,
+          "line": 547,
           "kind": "prediction",
           "bound": "Set.Icc (1400 : ℝ) 1800"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.von_klitzing_1980_plateau_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+          "line": 804
+        },
+        {
+          "name": "PhysProof.bkt_nelson_kosterlitz_jump_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+          "line": 821
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.aluminum_coherence_length",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 406,
+          "line": 407,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.aluminum_coherence_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 546,
+          "line": 547,
           "kind": "prediction",
           "bound": "Set.Icc (1400 : ℝ) 1800",
           "role": "comparison",
@@ -3398,7 +3497,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.bbn_helium4_freezeout_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 579
+        },
+        {
+          "name": "PhysProof.bbn_deuterium_concordance_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 608
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -3462,7 +3572,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.bbn_helium4_freezeout_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 579
+        },
+        {
+          "name": "PhysProof.bbn_deuterium_concordance_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 608
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -3526,7 +3647,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.bbn_helium4_freezeout_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 579
+        },
+        {
+          "name": "PhysProof.bbn_deuterium_concordance_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 608
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -3647,7 +3779,18 @@
       ],
       "registered": false,
       "metadata_pass": false,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.bbn_helium4_freezeout_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 579
+        },
+        {
+          "name": "PhysProof.bbn_deuterium_concordance_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 608
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -4166,7 +4309,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.cmb_flat_lcdm_deceleration_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 519
+        },
+        {
+          "name": "PhysProof.cmb_recombination_and_hubble_tension_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 540
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -4237,7 +4391,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.cmb_flat_lcdm_deceleration_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 519
+        },
+        {
+          "name": "PhysProof.cmb_recombination_and_hubble_tension_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 540
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -4308,7 +4473,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.cmb_flat_lcdm_deceleration_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 519
+        },
+        {
+          "name": "PhysProof.cmb_recombination_and_hubble_tension_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 540
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -4372,7 +4548,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.cmb_flat_lcdm_deceleration_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 519
+        },
+        {
+          "name": "PhysProof.cmb_recombination_and_hubble_tension_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 540
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -4443,7 +4630,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.mercury_gr_precession_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 701
+        },
+        {
+          "name": "PhysProof.gw170817_chirp_and_total_mass_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 716
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -4507,7 +4705,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.mercury_gr_precession_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 701
+        },
+        {
+          "name": "PhysProof.gw170817_chirp_and_total_mass_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 716
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -4571,7 +4780,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.mercury_gr_precession_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 701
+        },
+        {
+          "name": "PhysProof.gw170817_chirp_and_total_mass_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 716
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -10648,40 +10868,51 @@
       "measurement": {
         "name": "PhysProof.hensen_chsh",
         "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-        "line": 166
+        "line": 167
       },
       "claims": [
         {
           "name": "PhysProof.hensenCHSHTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 250,
+          "line": 251,
           "kind": "prediction",
           "bound": "Set.Ioi 2"
         },
         {
           "name": "PhysProof.hensen_falsifies_lhv",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 289,
+          "line": 290,
           "kind": "refutation",
           "bound": "(Set.Icc 0 2)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.chsh_loophole_free_lhv_ceiling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 598
+        },
+        {
+          "name": "PhysProof.chsh_loophole_free_tsirelson_cap_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 626
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.hensen_chsh",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 166,
+          "line": 167,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.hensenCHSHTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 250,
+          "line": 251,
           "kind": "prediction",
           "bound": "Set.Ioi 2",
           "role": "comparison",
@@ -10719,40 +10950,51 @@
       "measurement": {
         "name": "PhysProof.shalm_chsh",
         "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-        "line": 178
+        "line": 179
       },
       "claims": [
         {
           "name": "PhysProof.shalmCHSHTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 258,
+          "line": 259,
           "kind": "prediction",
           "bound": "Set.Ioi 2"
         },
         {
           "name": "PhysProof.shalm_falsifies_lhv",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 298,
+          "line": 299,
           "kind": "refutation",
           "bound": "(Set.Icc 0 2)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.chsh_loophole_free_lhv_ceiling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 598
+        },
+        {
+          "name": "PhysProof.chsh_loophole_free_tsirelson_cap_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 626
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.shalm_chsh",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 178,
+          "line": 179,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.shalmCHSHTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 258,
+          "line": 259,
           "kind": "prediction",
           "bound": "Set.Ioi 2",
           "role": "comparison",
@@ -10790,40 +11032,51 @@
       "measurement": {
         "name": "PhysProof.giustina_chsh",
         "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-        "line": 190
+        "line": 191
       },
       "claims": [
         {
           "name": "PhysProof.giustinaCHSHTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 266,
+          "line": 267,
           "kind": "prediction",
           "bound": "Set.Ioi 2"
         },
         {
           "name": "PhysProof.giustina_falsifies_lhv",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 307,
+          "line": 308,
           "kind": "refutation",
           "bound": "(Set.Icc 0 2)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.chsh_loophole_free_lhv_ceiling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 598
+        },
+        {
+          "name": "PhysProof.chsh_loophole_free_tsirelson_cap_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 626
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.giustina_chsh",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 190,
+          "line": 191,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.giustinaCHSHTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 266,
+          "line": 267,
           "kind": "prediction",
           "bound": "Set.Ioi 2",
           "role": "comparison",
@@ -10861,27 +11114,38 @@
       "measurement": {
         "name": "PhysProof.storz_chsh",
         "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-        "line": 206
+        "line": 207
       },
       "claims": [
         {
           "name": "PhysProof.storzCHSHTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 278,
+          "line": 279,
           "kind": "prediction",
           "bound": "Set.Ioi 2"
         },
         {
           "name": "PhysProof.storz_falsifies_lhv",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 318,
+          "line": 319,
           "kind": "refutation",
           "bound": "(Set.Icc 0 2)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.chsh_loophole_free_lhv_ceiling_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 598
+        },
+        {
+          "name": "PhysProof.chsh_loophole_free_tsirelson_cap_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 626
+        }
+      ],
       "review_status": "reviewed_bound",
       "trail": [
         {
@@ -10929,14 +11193,14 @@
         {
           "name": "PhysProof.storz_chsh",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 206,
+          "line": 207,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.storzCHSHTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-          "line": 278,
+          "line": 279,
           "kind": "prediction",
           "bound": "Set.Ioi 2",
           "role": "comparison",
@@ -10981,33 +11245,49 @@
       "measurement": {
         "name": "PhysProof.base_qm_ratio_deviation_2022",
         "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
-        "line": 157
+        "line": 158
       },
       "claims": [
         {
           "name": "PhysProof.baseTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
-          "line": 217,
+          "line": 218,
           "kind": "prediction",
           "bound": "Set.Icc (-(5 : ℝ) / 10 ^ 11) (5 / 10 ^ 11)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.base_cpt_null_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+          "line": 316
+        },
+        {
+          "name": "PhysProof.kaon_cpt_null_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+          "line": 334
+        },
+        {
+          "name": "PhysProof.alpha_rydberg_cpt_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+          "line": 354
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.base_qm_ratio_deviation_2022",
           "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
-          "line": 157,
+          "line": 158,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.baseTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
-          "line": 217,
+          "line": 218,
           "kind": "prediction",
           "bound": "Set.Icc (-(5 : ℝ) / 10 ^ 11) (5 / 10 ^ 11)",
           "role": "comparison",
@@ -11045,33 +11325,49 @@
       "measurement": {
         "name": "PhysProof.alpha_antihydrogen_1s2s_2018",
         "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
-        "line": 170
+        "line": 171
       },
       "claims": [
         {
           "name": "PhysProof.alphaTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
-          "line": 224,
+          "line": 225,
           "kind": "prediction",
           "bound": "Set.Icc (2466061103064100 : ℝ) 2466061103096500"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.base_cpt_null_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+          "line": 316
+        },
+        {
+          "name": "PhysProof.kaon_cpt_null_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+          "line": 334
+        },
+        {
+          "name": "PhysProof.alpha_rydberg_cpt_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+          "line": 354
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.alpha_antihydrogen_1s2s_2018",
           "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
-          "line": 170,
+          "line": 171,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.alphaTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
-          "line": 224,
+          "line": 225,
           "kind": "prediction",
           "bound": "Set.Icc (2466061103064100 : ℝ) 2466061103096500",
           "role": "comparison",
@@ -11109,33 +11405,49 @@
       "measurement": {
         "name": "PhysProof.kaon_cpt_mass_deviation_1999",
         "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
-        "line": 187
+        "line": 188
       },
       "claims": [
         {
           "name": "PhysProof.kaonCPTTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
-          "line": 231,
+          "line": 232,
           "kind": "prediction",
           "bound": "Set.Icc (-(2 : ℝ) / 10 ^ 17) (2 / 10 ^ 17)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.base_cpt_null_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+          "line": 316
+        },
+        {
+          "name": "PhysProof.kaon_cpt_null_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+          "line": 334
+        },
+        {
+          "name": "PhysProof.alpha_rydberg_cpt_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+          "line": 354
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.kaon_cpt_mass_deviation_1999",
           "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
-          "line": 187,
+          "line": 188,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.kaonCPTTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
-          "line": 231,
+          "line": 232,
           "kind": "prediction",
           "bound": "Set.Icc (-(2 : ℝ) / 10 ^ 17) (2 / 10 ^ 17)",
           "role": "comparison",
@@ -11920,47 +12232,86 @@
       "measurement": {
         "name": "PhysProof.electron_ae_measured",
         "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
-        "line": 155
+        "line": 156
       },
       "claims": [
         {
           "name": "PhysProof.electronGMinus2Test_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
-          "line": 286,
+          "line": 287,
           "kind": "prediction",
           "bound": "Set.Icc (1159 / 1000000) (1160 / 1000000)"
         },
         {
           "name": "PhysProof.electron_ae_consistent_with_qed_bound",
           "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
-          "line": 240,
+          "line": 241,
           "kind": "band",
           "bound": "(Set.Icc (1159 / 1000000) (1160 / 1000000))"
         },
         {
           "name": "PhysProof.electron_ae_falsifies_classical",
           "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
-          "line": 259,
+          "line": 260,
           "kind": "refutation",
           "bound": "(Set.Icc (0 : ℝ) 0)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.electron_ae_two_loop_band_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 497
+        },
+        {
+          "name": "PhysProof.electron_ae_schwinger_shift_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 521
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.schwinger_one_loop_overshoots",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 407,
+          "role": "law",
+          "label": "One-loop Schwinger term alpha / (2 pi) exceeds the two-loop band"
+        },
+        {
+          "name": "PhysProof.two_loop_sum_in_band",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 441,
+          "role": "prediction",
+          "label": "Two-loop QED sum alpha/(2 pi) + c_2 (alpha/pi)^2 lies in the theoretical band"
+        },
+        {
+          "name": "PhysProof.electron_ae_two_loop_band_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 497,
+          "role": "bridge",
+          "label": "Two-loop QED formula matches measured and QED values within 2e-8"
+        },
+        {
+          "name": "PhysProof.electron_ae_schwinger_shift_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 521,
+          "role": "robustness",
+          "label": "Negative two-loop shift brackets measured anomaly below one-loop Schwinger"
+        },
         {
           "name": "PhysProof.electron_ae_measured",
           "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
-          "line": 155,
+          "line": 156,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.electronGMinus2Test_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
-          "line": 286,
+          "line": 287,
           "kind": "prediction",
           "bound": "Set.Icc (1159 / 1000000) (1160 / 1000000)",
           "role": "comparison",
@@ -11973,7 +12324,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "Evaluating the two-loop QED anomalous magnetic moment formula alpha / (2 pi) + c_2 (alpha / pi)^2 on the CODATA 2022 fine-structure constant shows that the one-loop Schwinger term alpha / (2 pi) overshoots the ElectronGMinus2Test theoretical band while the negative two-loop Sommerfeld-Petermann shift c_2 (alpha / pi)^2 pulls the prediction inside the theoretical band and within 2e-8 of both electron_ae_measured and electron_ae_qed.",
+        "inputs_note": "The Fan et al. (2023) measured electron anomaly, the five-loop QED reference value, the CODATA 2022 fine-structure constant, and the rounded two-loop coefficient c_2 = -0.328478965 are external inputs.",
+        "limits": "The derivation evaluates the two-loop polynomial at the rational CODATA alpha value using Pi bounds; it does not derive the Feynman-diagram loop integrals for c_2, three-to-five-loop QED coefficients, or hadronic/electroweak corrections inside the kernel."
+      }
     },
     {
       "name": "electron_ae_qed",
@@ -11998,33 +12356,72 @@
       "measurement": {
         "name": "PhysProof.electron_ae_qed",
         "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
-        "line": 170
+        "line": 171
       },
       "claims": [
         {
           "name": "PhysProof.electron_ae_qed_in_bound",
           "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
-          "line": 247,
+          "line": 248,
           "kind": "band",
           "bound": "(Set.Icc (1159 / 1000000) (1160 / 1000000))"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.electron_ae_two_loop_band_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 497
+        },
+        {
+          "name": "PhysProof.electron_ae_schwinger_shift_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 521
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.schwinger_one_loop_overshoots",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 407,
+          "role": "law",
+          "label": "One-loop Schwinger term alpha / (2 pi) exceeds the two-loop band"
+        },
+        {
+          "name": "PhysProof.two_loop_sum_in_band",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 441,
+          "role": "prediction",
+          "label": "Two-loop QED sum alpha/(2 pi) + c_2 (alpha/pi)^2 lies in the theoretical band"
+        },
+        {
+          "name": "PhysProof.electron_ae_two_loop_band_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 497,
+          "role": "bridge",
+          "label": "Two-loop QED formula matches measured and QED values within 2e-8"
+        },
+        {
+          "name": "PhysProof.electron_ae_schwinger_shift_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 521,
+          "role": "robustness",
+          "label": "Negative two-loop shift brackets measured anomaly below one-loop Schwinger"
+        },
         {
           "name": "PhysProof.electron_ae_qed",
           "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
-          "line": 170,
+          "line": 171,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.electron_ae_qed_in_bound",
           "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
-          "line": 247,
+          "line": 248,
           "kind": "band",
           "bound": "(Set.Icc (1159 / 1000000) (1160 / 1000000))",
           "role": "comparison",
@@ -12037,7 +12434,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "Evaluating the two-loop QED anomalous magnetic moment formula alpha / (2 pi) + c_2 (alpha / pi)^2 on the CODATA 2022 fine-structure constant shows that the one-loop Schwinger term alpha / (2 pi) overshoots the ElectronGMinus2Test theoretical band while the negative two-loop Sommerfeld-Petermann shift c_2 (alpha / pi)^2 pulls the prediction inside the theoretical band and within 2e-8 of both electron_ae_measured and electron_ae_qed.",
+        "inputs_note": "The Fan et al. (2023) measured electron anomaly, the five-loop QED reference value, the CODATA 2022 fine-structure constant, and the rounded two-loop coefficient c_2 = -0.328478965 are external inputs.",
+        "limits": "The derivation evaluates the two-loop polynomial at the rational CODATA alpha value using Pi bounds; it does not derive the Feynman-diagram loop integrals for c_2, three-to-five-loop QED coefficients, or hadronic/electroweak corrections inside the kernel."
+      }
     },
     {
       "name": "proton_lifetime_limit",
@@ -12255,33 +12659,44 @@
       "measurement": {
         "name": "PhysProof.glueball_0pp",
         "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-        "line": 227
+        "line": 228
       },
       "claims": [
         {
           "name": "PhysProof.glueballMassGapTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 392,
+          "line": 393,
           "kind": "prediction",
           "bound": "Set.Ioi 0"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.glueball_mass_gap_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 534
+        },
+        {
+          "name": "PhysProof.chiral_pion_confinement_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 549
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.glueball_0pp",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 227,
+          "line": 228,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.glueballMassGapTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 392,
+          "line": 393,
           "kind": "prediction",
           "bound": "Set.Ioi 0",
           "role": "comparison",
@@ -12319,18 +12734,29 @@
       "measurement": {
         "name": "PhysProof.glueball_2pp",
         "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-        "line": 242
+        "line": 243
       },
       "claims": [],
       "registered": false,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.glueball_mass_gap_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 534
+        },
+        {
+          "name": "PhysProof.chiral_pion_confinement_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 549
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.glueball_2pp",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 242,
+          "line": 243,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -12359,18 +12785,29 @@
       "measurement": {
         "name": "PhysProof.glueball_0mp",
         "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-        "line": 254
+        "line": 255
       },
       "claims": [],
       "registered": false,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.glueball_mass_gap_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 534
+        },
+        {
+          "name": "PhysProof.chiral_pion_confinement_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 549
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.glueball_0mp",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 254,
+          "line": 255,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -12399,33 +12836,44 @@
       "measurement": {
         "name": "PhysProof.string_tension",
         "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-        "line": 275
+        "line": 276
       },
       "claims": [
         {
           "name": "PhysProof.stringTensionTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 430,
+          "line": 431,
           "kind": "prediction",
           "bound": "Set.Ioo 0 1"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.glueball_mass_gap_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 534
+        },
+        {
+          "name": "PhysProof.chiral_pion_confinement_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 549
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.string_tension",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 275,
+          "line": 276,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.stringTensionTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 430,
+          "line": 431,
           "kind": "prediction",
           "bound": "Set.Ioo 0 1",
           "role": "comparison",
@@ -12463,33 +12911,44 @@
       "measurement": {
         "name": "PhysProof.pion_mass_pdg",
         "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-        "line": 295
+        "line": 296
       },
       "claims": [
         {
           "name": "PhysProof.pionMassTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 409,
+          "line": 410,
           "kind": "prediction",
           "bound": "Set.Icc 100 200"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.glueball_mass_gap_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 534
+        },
+        {
+          "name": "PhysProof.chiral_pion_confinement_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 549
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.pion_mass_pdg",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 295,
+          "line": 296,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.pionMassTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 409,
+          "line": 410,
           "kind": "prediction",
           "bound": "Set.Icc 100 200",
           "role": "comparison",
@@ -14111,47 +14570,58 @@
       "measurement": {
         "name": "PhysProof.lamb_shift_2s_2p",
         "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
-        "line": 178
+        "line": 179
       },
       "claims": [
         {
           "name": "PhysProof.lambShiftTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
-          "line": 294,
+          "line": 295,
           "kind": "prediction",
           "bound": "Set.Icc 1050 1065"
         },
         {
           "name": "PhysProof.lamb_shift_in_qed_window",
           "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
-          "line": 249,
+          "line": 250,
           "kind": "band",
           "bound": "(Set.Icc 1050 1065)"
         },
         {
           "name": "PhysProof.lamb_shift_falsifies_dirac",
           "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
-          "line": 268,
+          "line": 269,
           "kind": "refutation",
           "bound": "(Set.Icc (0 : ℝ) 1)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.lamb_shift_one_loop_window_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+          "line": 501
+        },
+        {
+          "name": "PhysProof.lamb_shift_uehling_decomposition_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+          "line": 564
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.lamb_shift_2s_2p",
           "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
-          "line": 178,
+          "line": 179,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.lambShiftTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
-          "line": 294,
+          "line": 295,
           "kind": "prediction",
           "bound": "Set.Icc 1050 1065",
           "role": "comparison",
@@ -14189,40 +14659,51 @@
       "measurement": {
         "name": "PhysProof.lamb_shift_qed_prediction",
         "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
-        "line": 192
+        "line": 193
       },
       "claims": [
         {
           "name": "PhysProof.lambShiftQedPredictionTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
-          "line": 319,
+          "line": 320,
           "kind": "prediction",
           "bound": "Set.Icc 1050 1065"
         },
         {
           "name": "PhysProof.lamb_shift_qed_in_window",
           "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
-          "line": 256,
+          "line": 257,
           "kind": "band",
           "bound": "(Set.Icc 1050 1065)"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.lamb_shift_one_loop_window_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+          "line": 501
+        },
+        {
+          "name": "PhysProof.lamb_shift_uehling_decomposition_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+          "line": 564
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.lamb_shift_qed_prediction",
           "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
-          "line": 192,
+          "line": 193,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.lambShiftQedPredictionTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
-          "line": 319,
+          "line": 320,
           "kind": "prediction",
           "bound": "Set.Icc 1050 1065",
           "role": "comparison",
@@ -14287,7 +14768,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.muon_ae_schwinger_scale_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+          "line": 503
+        },
+        {
+          "name": "PhysProof.muon_electron_mass_shift_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+          "line": 523
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -14351,7 +14843,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.muon_ae_schwinger_scale_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+          "line": 503
+        },
+        {
+          "name": "PhysProof.muon_electron_mass_shift_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+          "line": 523
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -14422,7 +14925,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.lep_neutrino_species_count_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+          "line": 520
+        },
+        {
+          "name": "PhysProof.lep_neutrino_two_sigma_and_seesaw_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+          "line": 532
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -14493,7 +15007,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.lep_neutrino_species_count_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+          "line": 520
+        },
+        {
+          "name": "PhysProof.lep_neutrino_two_sigma_and_seesaw_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+          "line": 532
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -14571,7 +15096,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.lep_neutrino_species_count_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+          "line": 520
+        },
+        {
+          "name": "PhysProof.lep_neutrino_two_sigma_and_seesaw_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+          "line": 532
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -18123,7 +18659,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.bmv_newtonian_phase_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+          "line": 567
+        },
+        {
+          "name": "PhysProof.bmv_differential_phase_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+          "line": 588
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -18187,7 +18734,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.bmv_newtonian_phase_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+          "line": 567
+        },
+        {
+          "name": "PhysProof.bmv_differential_phase_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+          "line": 588
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -18251,7 +18809,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.bmv_newtonian_phase_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+          "line": 567
+        },
+        {
+          "name": "PhysProof.bmv_differential_phase_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+          "line": 588
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -18315,7 +18884,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.bmv_newtonian_phase_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+          "line": 567
+        },
+        {
+          "name": "PhysProof.bmv_differential_phase_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+          "line": 588
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -18379,7 +18959,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.graviton_dispersion_bound_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+          "line": 425
+        },
+        {
+          "name": "PhysProof.analog_hawking_temperature_ratio_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+          "line": 456
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -18443,7 +19034,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.graviton_dispersion_bound_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+          "line": 425
+        },
+        {
+          "name": "PhysProof.analog_hawking_temperature_ratio_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+          "line": 456
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -18879,7 +19481,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.liv_grb221009a_velocity_deficit_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+          "line": 550
+        },
+        {
+          "name": "PhysProof.liv_grb221009a_time_delay_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+          "line": 581
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -18943,7 +19556,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.liv_grb221009a_velocity_deficit_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+          "line": 550
+        },
+        {
+          "name": "PhysProof.liv_grb221009a_time_delay_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+          "line": 581
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -19007,7 +19631,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.liv_grb221009a_velocity_deficit_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+          "line": 550
+        },
+        {
+          "name": "PhysProof.liv_grb221009a_time_delay_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+          "line": 581
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -19071,7 +19706,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.liv_grb221009a_velocity_deficit_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+          "line": 550
+        },
+        {
+          "name": "PhysProof.liv_grb221009a_time_delay_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+          "line": 581
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -19327,9 +19973,48 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.mm_closed_form_ratios_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 628
+        },
+        {
+          "name": "PhysProof.mm_dimension_isolation_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 648
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.mmRatio_succ_lt",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 548,
+          "role": "law",
+          "label": "Strict monotonicity mmRatio(d + 1) < mmRatio(d) for d >= 2"
+        },
+        {
+          "name": "PhysProof.mmRatio_le_of_ge_five",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 618,
+          "role": "law",
+          "label": "Every dimension d >= 5 has mmRatio(d) <= 1/224"
+        },
+        {
+          "name": "PhysProof.mm_closed_form_ratios_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 628,
+          "role": "prediction",
+          "label": "Exact values mmRatio(2) = 1/4 and mmRatio(4) = 1/60 match stored intervals"
+        },
+        {
+          "name": "PhysProof.mm_dimension_isolation_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 648,
+          "role": "bridge",
+          "label": "Band [1/70, 1/50] isolates d = 4 and excludes d = 3 and all d >= 5"
+        },
         {
           "name": "PhysProof.mm_ratio_dim2",
           "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
@@ -19353,7 +20038,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the closed-form Myrheim-Meyer causal-set ordering fraction mmRatio(d) = d! (d - 2)! / (4 (2d)!), exact factorial evaluation yields mmRatio(2) = 1/4, mmRatio(3) = 1/16, mmRatio(4) = 1/60, and strict monotonicity mmRatio(d + 1) < mmRatio(d) for d >= 2, isolating d = 4 as the unique integer dimension whose ordering fraction lies in [1/70, 1/50].",
+        "inputs_note": "The stored causal-set ordering-fraction benchmarks (0.250 +- 0.005 at d = 2, 0.0167 +- 0.0010 at d = 4, and inferred dimension 4.00 +- 0.05) are external inputs; the closed-form factorial formula specifies the flat Alexandrov-interval model.",
+        "limits": "The derivation proves exact factorial values and integer-dimension isolation for the continuum Alexandrov-interval formula mmRatio(d); Poisson sprinkling fluctuations and curvature corrections remain external."
+      }
     },
     {
       "name": "mm_ratio_dim4",
@@ -19391,9 +20083,48 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.mm_closed_form_ratios_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 628
+        },
+        {
+          "name": "PhysProof.mm_dimension_isolation_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 648
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.mmRatio_succ_lt",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 548,
+          "role": "law",
+          "label": "Strict monotonicity mmRatio(d + 1) < mmRatio(d) for d >= 2"
+        },
+        {
+          "name": "PhysProof.mmRatio_le_of_ge_five",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 618,
+          "role": "law",
+          "label": "Every dimension d >= 5 has mmRatio(d) <= 1/224"
+        },
+        {
+          "name": "PhysProof.mm_closed_form_ratios_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 628,
+          "role": "prediction",
+          "label": "Exact values mmRatio(2) = 1/4 and mmRatio(4) = 1/60 match stored intervals"
+        },
+        {
+          "name": "PhysProof.mm_dimension_isolation_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 648,
+          "role": "bridge",
+          "label": "Band [1/70, 1/50] isolates d = 4 and excludes d = 3 and all d >= 5"
+        },
         {
           "name": "PhysProof.mm_ratio_dim4",
           "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
@@ -19417,7 +20148,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the closed-form Myrheim-Meyer causal-set ordering fraction mmRatio(d) = d! (d - 2)! / (4 (2d)!), exact factorial evaluation yields mmRatio(2) = 1/4, mmRatio(3) = 1/16, mmRatio(4) = 1/60, and strict monotonicity mmRatio(d + 1) < mmRatio(d) for d >= 2, isolating d = 4 as the unique integer dimension whose ordering fraction lies in [1/70, 1/50].",
+        "inputs_note": "The stored causal-set ordering-fraction benchmarks (0.250 +- 0.005 at d = 2, 0.0167 +- 0.0010 at d = 4, and inferred dimension 4.00 +- 0.05) are external inputs; the closed-form factorial formula specifies the flat Alexandrov-interval model.",
+        "limits": "The derivation proves exact factorial values and integer-dimension isolation for the continuum Alexandrov-interval formula mmRatio(d); Poisson sprinkling fluctuations and curvature corrections remain external."
+      }
     },
     {
       "name": "mm_dim_inferred_from_ratio",
@@ -19455,9 +20193,48 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.mm_closed_form_ratios_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 628
+        },
+        {
+          "name": "PhysProof.mm_dimension_isolation_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 648
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.mmRatio_succ_lt",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 548,
+          "role": "law",
+          "label": "Strict monotonicity mmRatio(d + 1) < mmRatio(d) for d >= 2"
+        },
+        {
+          "name": "PhysProof.mmRatio_le_of_ge_five",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 618,
+          "role": "law",
+          "label": "Every dimension d >= 5 has mmRatio(d) <= 1/224"
+        },
+        {
+          "name": "PhysProof.mm_closed_form_ratios_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 628,
+          "role": "prediction",
+          "label": "Exact values mmRatio(2) = 1/4 and mmRatio(4) = 1/60 match stored intervals"
+        },
+        {
+          "name": "PhysProof.mm_dimension_isolation_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "line": 648,
+          "role": "bridge",
+          "label": "Band [1/70, 1/50] isolates d = 4 and excludes d = 3 and all d >= 5"
+        },
         {
           "name": "PhysProof.mm_dim_inferred_from_ratio",
           "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
@@ -19481,7 +20258,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the closed-form Myrheim-Meyer causal-set ordering fraction mmRatio(d) = d! (d - 2)! / (4 (2d)!), exact factorial evaluation yields mmRatio(2) = 1/4, mmRatio(3) = 1/16, mmRatio(4) = 1/60, and strict monotonicity mmRatio(d + 1) < mmRatio(d) for d >= 2, isolating d = 4 as the unique integer dimension whose ordering fraction lies in [1/70, 1/50].",
+        "inputs_note": "The stored causal-set ordering-fraction benchmarks (0.250 +- 0.005 at d = 2, 0.0167 +- 0.0010 at d = 4, and inferred dimension 4.00 +- 0.05) are external inputs; the closed-form factorial formula specifies the flat Alexandrov-interval model.",
+        "limits": "The derivation proves exact factorial values and integer-dimension isolation for the continuum Alexandrov-interval formula mmRatio(d); Poisson sprinkling fluctuations and curvature corrections remain external."
+      }
     },
     {
       "name": "lqg_min_nonzero_spin_label",
@@ -19519,9 +20303,48 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.lqg_spin_half_casimir_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 487
+        },
+        {
+          "name": "PhysProof.lqg_meissner_area_gap_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 511
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.lqg_area_gap_corresponds_to_min_spin",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 398,
+          "role": "law",
+          "label": "Single k = 1 puncture area spectrum equals SpinNetwork.areaGap"
+        },
+        {
+          "name": "PhysProof.lqg_spin_half_casimir_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 487,
+          "role": "prediction",
+          "label": "Derived k = 1 SU(2) Casimir 3/4 and area spectrum 8 pi gamma sqrt(3/4)"
+        },
+        {
+          "name": "PhysProof.lqg_meissner_area_gap_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 511,
+          "role": "bridge",
+          "label": "Meissner gamma = 0.2375 area-gap coefficient 4 pi sqrt(3) gamma in [5.12, 5.22]"
+        },
+        {
+          "name": "PhysProof.abck_gamma_outside_meissner_band",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 373,
+          "role": "robustness",
+          "label": "ABCK ln(2)/(pi sqrt(3)) value lies outside the Meissner interval"
+        },
         {
           "name": "PhysProof.lqg_min_nonzero_spin_label",
           "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
@@ -19545,7 +20368,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "In the SU(2) spin-network area spectrum A = 8 pi gamma l_P^2 sum sqrt(j(j+1)) parameterized by twice-spin k = 2j >= 1, the minimum nonzero spin k = 1 (j = 1/2) gives Casimir eigenvalue j(j+1) = 3/4 and area gap 4 pi sqrt(3) gamma l_P^2; at the Meissner (2004) black-hole-entropy value gamma = 0.2375, the derived area-gap coefficient lies in [5.12, 5.22] while the earlier ABCK ln(2)/(pi sqrt(3)) value is excluded.",
+        "inputs_note": "The stored minimum spin 1/2, Casimir 3/4, and Meissner Barbero-Immirzi parameter 0.2375 +- 0.0005 are external inputs; the SpinNetwork.su2Casimir and SpinNetwork.areaGap definitions specify the LQG area-operator model.",
+        "limits": "The derivation evaluates the algebraic SU(2) Casimir and area-gap formulas at k = 1 and gamma = 0.2375; the full Ashtekar-Lewandowski holonomy-flux representation and black-hole horizon state-counting asymptotics remain external."
+      }
     },
     {
       "name": "lqg_spin_half_casimir",
@@ -19583,9 +20413,48 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.lqg_spin_half_casimir_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 487
+        },
+        {
+          "name": "PhysProof.lqg_meissner_area_gap_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 511
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.lqg_area_gap_corresponds_to_min_spin",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 398,
+          "role": "law",
+          "label": "Single k = 1 puncture area spectrum equals SpinNetwork.areaGap"
+        },
+        {
+          "name": "PhysProof.lqg_spin_half_casimir_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 487,
+          "role": "prediction",
+          "label": "Derived k = 1 SU(2) Casimir 3/4 and area spectrum 8 pi gamma sqrt(3/4)"
+        },
+        {
+          "name": "PhysProof.lqg_meissner_area_gap_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 511,
+          "role": "bridge",
+          "label": "Meissner gamma = 0.2375 area-gap coefficient 4 pi sqrt(3) gamma in [5.12, 5.22]"
+        },
+        {
+          "name": "PhysProof.abck_gamma_outside_meissner_band",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 373,
+          "role": "robustness",
+          "label": "ABCK ln(2)/(pi sqrt(3)) value lies outside the Meissner interval"
+        },
         {
           "name": "PhysProof.lqg_spin_half_casimir",
           "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
@@ -19609,7 +20478,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "In the SU(2) spin-network area spectrum A = 8 pi gamma l_P^2 sum sqrt(j(j+1)) parameterized by twice-spin k = 2j >= 1, the minimum nonzero spin k = 1 (j = 1/2) gives Casimir eigenvalue j(j+1) = 3/4 and area gap 4 pi sqrt(3) gamma l_P^2; at the Meissner (2004) black-hole-entropy value gamma = 0.2375, the derived area-gap coefficient lies in [5.12, 5.22] while the earlier ABCK ln(2)/(pi sqrt(3)) value is excluded.",
+        "inputs_note": "The stored minimum spin 1/2, Casimir 3/4, and Meissner Barbero-Immirzi parameter 0.2375 +- 0.0005 are external inputs; the SpinNetwork.su2Casimir and SpinNetwork.areaGap definitions specify the LQG area-operator model.",
+        "limits": "The derivation evaluates the algebraic SU(2) Casimir and area-gap formulas at k = 1 and gamma = 0.2375; the full Ashtekar-Lewandowski holonomy-flux representation and black-hole horizon state-counting asymptotics remain external."
+      }
     },
     {
       "name": "lqg_barbero_immirzi_parameter",
@@ -19647,9 +20523,48 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.lqg_spin_half_casimir_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 487
+        },
+        {
+          "name": "PhysProof.lqg_meissner_area_gap_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 511
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.lqg_area_gap_corresponds_to_min_spin",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 398,
+          "role": "law",
+          "label": "Single k = 1 puncture area spectrum equals SpinNetwork.areaGap"
+        },
+        {
+          "name": "PhysProof.lqg_spin_half_casimir_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 487,
+          "role": "prediction",
+          "label": "Derived k = 1 SU(2) Casimir 3/4 and area spectrum 8 pi gamma sqrt(3/4)"
+        },
+        {
+          "name": "PhysProof.lqg_meissner_area_gap_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 511,
+          "role": "bridge",
+          "label": "Meissner gamma = 0.2375 area-gap coefficient 4 pi sqrt(3) gamma in [5.12, 5.22]"
+        },
+        {
+          "name": "PhysProof.abck_gamma_outside_meissner_band",
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "line": 373,
+          "role": "robustness",
+          "label": "ABCK ln(2)/(pi sqrt(3)) value lies outside the Meissner interval"
+        },
         {
           "name": "PhysProof.lqg_barbero_immirzi_parameter",
           "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
@@ -19673,7 +20588,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "In the SU(2) spin-network area spectrum A = 8 pi gamma l_P^2 sum sqrt(j(j+1)) parameterized by twice-spin k = 2j >= 1, the minimum nonzero spin k = 1 (j = 1/2) gives Casimir eigenvalue j(j+1) = 3/4 and area gap 4 pi sqrt(3) gamma l_P^2; at the Meissner (2004) black-hole-entropy value gamma = 0.2375, the derived area-gap coefficient lies in [5.12, 5.22] while the earlier ABCK ln(2)/(pi sqrt(3)) value is excluded.",
+        "inputs_note": "The stored minimum spin 1/2, Casimir 3/4, and Meissner Barbero-Immirzi parameter 0.2375 +- 0.0005 are external inputs; the SpinNetwork.su2Casimir and SpinNetwork.areaGap definitions specify the LQG area-operator model.",
+        "limits": "The derivation evaluates the algebraic SU(2) Casimir and area-gap formulas at k = 1 and gamma = 0.2375; the full Ashtekar-Lewandowski holonomy-flux representation and black-hole horizon state-counting asymptotics remain external."
+      }
     },
     {
       "name": "aharonov_bohm_phase_ratio",
@@ -19698,40 +20620,51 @@
       "measurement": {
         "name": "PhysProof.aharonov_bohm_phase_ratio",
         "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
-        "line": 95
+        "line": 96
       },
       "claims": [
         {
           "name": "PhysProof.aharonovBohmTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
-          "line": 121,
+          "line": 122,
           "kind": "prediction",
           "bound": "Set.Icc (9 / 10) (11 / 10)"
         },
         {
           "name": "PhysProof.aharonov_bohm_no_effect_falsified",
           "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
-          "line": 133,
+          "line": 134,
           "kind": "refutation",
           "bound": "(Set.Icc 0 (1 / 2))"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.ab_one_fluxon_phase_ratio_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+          "line": 194
+        },
+        {
+          "name": "PhysProof.ab_fluxon_parity_dichotomy_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+          "line": 213
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.aharonov_bohm_phase_ratio",
           "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
-          "line": 95,
+          "line": 96,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.aharonovBohmTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
-          "line": 121,
+          "line": 122,
           "kind": "prediction",
           "bound": "Set.Icc (9 / 10) (11 / 10)",
           "role": "comparison",
@@ -22246,7 +23179,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.qd_ghz_plateau_and_ceiling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+          "line": 420
+        },
+        {
+          "name": "PhysProof.qd_settingA_schmidt_witness_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+          "line": 439
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -22310,7 +23254,18 @@
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.qd_ghz_plateau_and_ceiling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+          "line": 420
+        },
+        {
+          "name": "PhysProof.qd_settingA_schmidt_witness_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+          "line": 439
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -22366,7 +23321,18 @@
       "claims": [],
       "registered": false,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.qd_ghz_plateau_and_ceiling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+          "line": 420
+        },
+        {
+          "name": "PhysProof.qd_settingA_schmidt_witness_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+          "line": 439
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
@@ -22406,7 +23372,18 @@
       "claims": [],
       "registered": false,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.qd_ghz_plateau_and_ceiling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+          "line": 420
+        },
+        {
+          "name": "PhysProof.qd_settingA_schmidt_witness_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+          "line": 439
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {

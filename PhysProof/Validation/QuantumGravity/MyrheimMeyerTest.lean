@@ -610,14 +610,14 @@ theorem mm_ratio_falsifier_closed_form (f_obs : ℝ) (h_above : f_obs > 1 / 2)
 #check mm_ratio_falsifier_closed_form
 
 /-- f(5) = 1/224 from the closed form `5!·3!/(4·8!) = 720 / 161280 = 1/224`. -/
-theorem mmRatio_five : mmRatio 5 = 1 / 224 := by
+theorem mmRatio_five_eq : mmRatio 5 = 1 / 224 := by
   norm_num [mmRatio, Nat.factorial]
 
 /-- For every integer dimension `d ≥ 5`, `mmRatio d ≤ 1 / 224 = mmRatio 5` by
     induction along `mmRatio_succ_lt`. -/
 theorem mmRatio_le_of_ge_five (d : ℕ) (hd : 5 ≤ d) : mmRatio d ≤ 1 / 224 := by
   induction d, hd using Nat.le_induction with
-  | base => norm_num [mmRatio_five]
+  | base => norm_num [mmRatio_five_eq]
   | succ n hn ih =>
     exact le_of_lt (lt_of_lt_of_le (mmRatio_succ_lt n (by omega)) ih)
 
@@ -664,7 +664,7 @@ theorem mm_dimension_isolation_matches_derived :
   · rw [Measurement.interval, Set.mem_Icc]
     simp [mm_dim_inferred_from_ratio]
 
-#check mmRatio_five
+#check mmRatio_five_eq
 #check mmRatio_le_of_ge_five
 #check mm_closed_form_ratios_matches_derived
 #check mm_dimension_isolation_matches_derived

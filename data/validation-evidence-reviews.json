@@ -55,7 +55,7 @@
       "date": "2026-10-09",
       "title": "Negative control with a known blind spot",
       "finding": "The transposed constant fails the tight control band, but the same mutant passes the wide catalogue band. Both facts are proved in the source.",
-      "check": "The mutant 137.035999717 ± 0.000000021 lies outside [137.035999156, 137.035999198] and inside [137.03, 137.04]. Its central offset from the recorded CODATA value is 0.000000540.",
+      "check": "The mutant 137.035999717 \u00b1 0.000000021 lies outside [137.035999156, 137.035999198] and inside [137.03, 137.04]. Its central offset from the recorded CODATA value is 0.000000540.",
       "limits": "Rejection depends on the chosen set. The passing wide-band test cannot certify the last digits or a general no-false-negative property.",
       "next_action": "Use the tight control when checking transcription accuracy; retain the wide-band counterexample beside any claim about test quality.",
       "annotation": {
@@ -112,9 +112,9 @@
       "date": "2026-10-09",
       "title": "Ideal-model mismatch",
       "finding": "The encoded low-level CO spacing ratio is below the ideal harmonic ratio of one. This identifies anharmonicity within the stated approximation.",
-      "check": "The ratio is exactly 105833017 / 107161848 in Lean (about 0.987599775), derived from (omega_e − 4 omega_e x_e) / (omega_e − 2 omega_e x_e). It is outside [0.999, 1.001] and inside [0.985, 0.990].",
+      "check": "The ratio is exactly 105833017 / 107161848 in Lean (about 0.987599775), derived from (omega_e \u2212 4 omega_e x_e) / (omega_e \u2212 2 omega_e x_e). It is outside [0.999, 1.001] and inside [0.985, 0.990].",
       "limits": "Zero encoded uncertainty is not a claim of an error-free measurement. The calculation truncates the spectroscopic expansion at the quadratic term, omits propagated uncertainties and assumes the ideal oscillator is applicable. No statistical exclusion significance is proved.",
-      "next_action": "For a precision experimental test, specify levels and isotopologue, retain higher-order terms and propagate the measured constants’ uncertainties.",
+      "next_action": "For a precision experimental test, specify levels and isotopologue, retain higher-order terms and propagate the measured constants\u2019 uncertainties.",
       "annotation": {
         "name": "co_vibrational_spacing_ratio",
         "lean_def": "co_vibrational_spacing_ratio",
@@ -169,15 +169,15 @@
       "title": "Recorded tension; provenance needs refinement",
       "finding": "The encoded stellar lithium interval [1.3, 1.9] is disjoint from [5.37, 5.87]. This is a comparison of imported numbers, not a Lean derivation of primordial nucleosynthesis.",
       "check": "The source proves non-containment, equality of the comparison band to the encoded prediction interval, and absence of a common value. The gap between the nearest endpoints is 3.47 in units of 10^-10.",
-      "limits": "The observation 1.6 ± 0.3 is a rounded symmetric surrogate for a logarithmic stellar abundance. Transforming A(Li) = 2.199 ± 0.086 gives approximately [1.297, 1.928], not exactly [1.3, 1.9]. The prediction also rounds a rates-only table; stellar depletion and cosmological uncertainty remain external.",
-      "next_action": "Preserve the tension while reviewing asymmetric observational errors, stellar-model assumptions and the prediction’s full uncertainty budget before attaching a significance or declaring a theory falsified.",
+      "limits": "The observation 1.6 \u00b1 0.3 is a rounded symmetric surrogate for a logarithmic stellar abundance. Transforming A(Li) = 2.199 \u00b1 0.086 gives approximately [1.297, 1.928], not exactly [1.3, 1.9]. The prediction also rounds a rates-only table; stellar depletion and cosmological uncertainty remain external.",
+      "next_action": "Preserve the tension while reviewing asymmetric observational errors, stellar-model assumptions and the prediction\u2019s full uncertainty budget before attaching a significance or declaring a theory falsified.",
       "annotation": {
         "name": "bbn_lithium7_observed",
         "lean_def": "bbn_lithium7_observed",
         "source_path": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
         "value": 1.6,
         "uncertainty": 0.3,
-        "unit": "×10⁻¹⁰ (dimensionless ratio)",
+        "unit": "\u00d710\u207b\u00b9\u2070 (dimensionless ratio)",
         "theory_bound": "[5.37, 5.87]",
         "theory_bound_name": "Standard BBN prediction (Pitrou 2018)",
         "pass": false,
@@ -187,7 +187,7 @@
         "doi": "10.1051/0004-6361/200913282"
       },
       "inputs": {
-        "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean": "a72d2d45455e0946b69d2f7b0c71bfddd36ad493fd5acc63712bc2c93b7b3e60",
+        "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean": "f40470b9c39743431b9a89fa3860a3a06c79635448b672fbf6f667c055863be6",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c"
       },
@@ -217,7 +217,7 @@
         {
           "label": "Pitrou et al., tables VII and VIII",
           "url": "https://arxiv.org/pdf/1801.08023v3",
-          "note": "Table VII varies nuclear and weak rates. Table VIII also includes baryon-density uncertainty; it quotes D/H = 2.460 ± 0.046 and lithium = 5.627 ± 0.259 in the corresponding scaled units."
+          "note": "Table VII varies nuclear and weak rates. Table VIII also includes baryon-density uncertainty; it quotes D/H = 2.460 \u00b1 0.046 and lithium = 5.627 \u00b1 0.259 in the corresponding scaled units."
         }
       ]
     },
@@ -229,7 +229,7 @@
       "date": "2026-10-09",
       "title": "Encoded exclusion; citation corrected in this audit",
       "finding": "The number 4.6 is a reported exclusion significance encoded as a zero-uncertainty point. The kernel verifies the resulting arithmetic; it does not recompute the Holometer analysis.",
-      "check": "The point 4.6 is outside the normalized null band [−1, 1]; the source also proves disjointness and 4.6 > 3.",
+      "check": "The point 4.6 is outside the normalized null band [\u22121, 1]; the source also proves disjointness and 4.6 > 3.",
       "limits": "The source comment attributes the 4.6-sigma sentence to the 2016 PRL abstract, but it occurs in the 2015 preprint version linked here. This encoding does not derive a noise amplitude, the cross-spectral statistic, the instrument response, or the exclusion of all holographic models.",
       "next_action": "Cite the versioned preprint for the 4.6 claim. A physical derivation review would need the named model, predicted spectrum and experimental likelihood, rather than treating significance as an independently predicted observable.",
       "annotation": {
@@ -240,7 +240,7 @@
         "uncertainty": 0.0,
         "unit": "dimensionless",
         "theory_bound": "[-1, 1]",
-        "theory_bound_name": "Holometer null-consistent band (PRL abstract: excluded to 4.6σ)",
+        "theory_bound_name": "Holometer null-consistent band (PRL abstract: excluded to 4.6\u03c3)",
         "pass": false,
         "lab": "Fermilab",
         "year": 2016,
@@ -341,7 +341,7 @@
       "author": "Codex",
       "date": "2026-10-09",
       "title": "Passing normalization identity",
-      "finding": "The normalized null input is 0 ± 1 and its comparison set is [−1, 1]. Acceptance checks the way the normalization was defined.",
+      "finding": "The normalized null input is 0 \u00b1 1 and its comparison set is [\u22121, 1]. Acceptance checks the way the normalization was defined.",
       "check": "The TestablePrediction instance uses this same null interval; holometer_consistency establishes its containment.",
       "limits": "This is not an independent prediction-versus-observation comparison. The nearby 4.6-sigma exclusion is a separate encoded claim and does not change the status of this identity.",
       "next_action": "Read this row as a normalization check. Follow the separate exclusion row for its versioned source and missing statistical derivation.",
@@ -394,7 +394,7 @@
       "title": "Passing formal witness check",
       "finding": "The zero records the length of the empty code accepted by the stub classifier. It is checked against the design cap of 1000.",
       "check": "The source proves that this classifier labels a code genuine exactly when its length equals the recorded zero, and separately proves containment in [0, 1000].",
-      "limits": "The lock does not identify the witness selected inside the capstone’s existential proof; another witness could satisfy that capstone without breaking this check. This constructed-object property has no instrument or empirical consciousness measurement and establishes no phenomenal experience or biological awareness.",
+      "limits": "The lock does not identify the witness selected inside the capstone\u2019s existential proof; another witness could satisfy that capstone without breaking this check. This constructed-object property has no instrument or empirical consciousness measurement and establishes no phenomenal experience or biological awareness.",
       "next_action": "Keep formal witness checks distinguishable from laboratory measurements when interpreting the catalogue total.",
       "annotation": {
         "name": "awareness_A1_witness_length",
@@ -404,11 +404,11 @@
         "uncertainty": 0.0,
         "unit": "characters",
         "theory_bound": "[0, 1000]",
-        "theory_bound_name": "A1 Alphabetization closure (∃ code, ...) — 1000-char sanity cap",
+        "theory_bound_name": "A1 Alphabetization closure (\u2203 code, ...) \u2014 1000-char sanity cap",
         "pass": true,
         "lab": "PhysProof (self-measurement)",
         "year": 2026,
-        "reference": "Mischa & Claude, Participatory Proof §4.1 (2026)",
+        "reference": "Mischa & Claude, Participatory Proof \u00a74.1 (2026)",
         "doi": ""
       },
       "inputs": {
@@ -438,17 +438,17 @@
       "author": "Codex",
       "date": "2026-10-09",
       "title": "Passing band with a narrower comparison nearby",
-      "finding": "The observed interval [2.497, 2.557] fits [2.2, 2.7]. A separate encoded prediction, 2.459 ± 0.036, has a disjoint one-sigma interval, while the central difference remains below two combined sigmas.",
-      "check": "Lean proves both one-sigma interval disjointness and (2.527 − 2.459)^2 ≤ 4 × (0.030^2 + 0.036^2). The latter uses a sum of squared input uncertainties.",
-      "limits": "The observation is sourced, but the prediction is imported. Its 0.036 uncertainty approximates the rates-only table; the paper’s table including baryon-density uncertainty gives 2.460 ± 0.046. A significance interpretation additionally needs a statistical model and treatment of correlations.",
-      "next_action": "Distinguish the broad-band flag from the encoded quadrature check. Reconcile the prediction’s uncertainty budget before presenting either as a current full cosmological test.",
+      "finding": "The observed interval [2.497, 2.557] fits [2.2, 2.7]. A separate encoded prediction, 2.459 \u00b1 0.036, has a disjoint one-sigma interval, while the central difference remains below two combined sigmas.",
+      "check": "Lean proves both one-sigma interval disjointness and (2.527 \u2212 2.459)^2 \u2264 4 \u00d7 (0.030^2 + 0.036^2). The latter uses a sum of squared input uncertainties.",
+      "limits": "The observation is sourced, but the prediction is imported. Its 0.036 uncertainty approximates the rates-only table; the paper\u2019s table including baryon-density uncertainty gives 2.460 \u00b1 0.046. A significance interpretation additionally needs a statistical model and treatment of correlations.",
+      "next_action": "Distinguish the broad-band flag from the encoded quadrature check. Reconcile the prediction\u2019s uncertainty budget before presenting either as a current full cosmological test.",
       "annotation": {
         "name": "bbn_deuterium_observed",
         "lean_def": "bbn_deuterium_observed",
         "source_path": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
         "value": 2.527,
         "uncertainty": 0.03,
-        "unit": "×10⁻⁵ (dimensionless ratio)",
+        "unit": "\u00d710\u207b\u2075 (dimensionless ratio)",
         "theory_bound": "[2.2, 2.7]",
         "theory_bound_name": "Standard BBN + Planck concordance window",
         "pass": true,
@@ -458,7 +458,7 @@
         "doi": "10.3847/1538-4357/aaab53"
       },
       "inputs": {
-        "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean": "a72d2d45455e0946b69d2f7b0c71bfddd36ad493fd5acc63712bc2c93b7b3e60",
+        "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean": "f40470b9c39743431b9a89fa3860a3a06c79635448b672fbf6f667c055863be6",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c"
       },
@@ -483,12 +483,12 @@
         {
           "label": "Cooke, Pettini and Steidel (2018)",
           "url": "https://arxiv.org/abs/1710.11129",
-          "note": "Seven absorption systems give primordial D/H = (2.527 ± 0.030) × 10^-5."
+          "note": "Seven absorption systems give primordial D/H = (2.527 \u00b1 0.030) \u00d7 10^-5."
         },
         {
           "label": "Pitrou et al., tables VII and VIII",
           "url": "https://arxiv.org/pdf/1801.08023v3",
-          "note": "Table VII varies nuclear and weak rates. Table VIII also includes baryon-density uncertainty; it quotes D/H = 2.460 ± 0.046 and lithium = 5.627 ± 0.259 in the corresponding scaled units."
+          "note": "Table VII varies nuclear and weak rates. Table VIII also includes baryon-density uncertainty; it quotes D/H = 2.460 \u00b1 0.046 and lithium = 5.627 \u00b1 0.259 in the corresponding scaled units."
         }
       ]
     },
@@ -500,9 +500,9 @@
       "date": "2026-10-10",
       "title": "Hydrogen rejects a specified approximation",
       "finding": "The false flag rejects a common-scale inverse-square spectrum at the recorded precision. The published paper reports agreement with its full Standard Model prediction; this flag does not reject QED.",
-      "check": "Lean derives the scale-independent transition ratio 8/27 and proves that no common real scale fits both encoded intervals. The newer one-body Coulomb–Dirac model still leaves a required additional correction between 1.062022 and 1.062026 GHz, conditional on the stated coupling and measurement intervals. A further specified finite-mass model lowers the ratio for every positive mass ratio on that coupling box. Over mass ratio [1836.15267, 1836.15268], the calibrated change lies between −5.148 and −5.142 MHz, and the required omitted combination lies between 1.067167 and 1.067171 GHz.",
-      "limits": "The recorded centroid is 730690248610790 ± 480 Hz, converted exactly from the paper’s kHz value. Interval separation alone assigns no joint confidence level. The radial polynomial model, coupling box and encoded observations are explicit premises; the finite-mass extension specifies CODATA Eq. (30) rather than deriving that physical formula from project axioms. Its displayed terms are retained; higher-order recoil, radiative and finite-size corrections and their physical uncertainty model remain open. No new apparatus measurement is introduced. The uncertainty width bounds input/numerical variation, not the omitted physical terms. Photon recoil and hyperfine corrections already applied to the recorded centroid are not applied again.",
-      "next_action": "Retain all failed approximation tests. Derive and bound the omitted combination delta26 − ratio * delta12, keeping both transition corrections and their correlations explicit. A fitted correction is not a new prediction; source and build receipts remain distinct.",
+      "check": "Lean derives the scale-independent transition ratio 8/27 and proves that no common real scale fits both encoded intervals. The newer one-body Coulomb\u2013Dirac model still leaves a required additional correction between 1.062022 and 1.062026 GHz, conditional on the stated coupling and measurement intervals. A further specified finite-mass model lowers the ratio for every positive mass ratio on that coupling box. Over mass ratio [1836.15267, 1836.15268], the calibrated change lies between \u22125.148 and \u22125.142 MHz, and the required omitted combination lies between 1.067167 and 1.067171 GHz.",
+      "limits": "The recorded centroid is 730690248610790 \u00b1 480 Hz, converted exactly from the paper\u2019s kHz value. Interval separation alone assigns no joint confidence level. The radial polynomial model, coupling box and encoded observations are explicit premises; the finite-mass extension specifies CODATA Eq. (30) rather than deriving that physical formula from project axioms. Its displayed terms are retained; higher-order recoil, radiative and finite-size corrections and their physical uncertainty model remain open. No new apparatus measurement is introduced. The uncertainty width bounds input/numerical variation, not the omitted physical terms. Photon recoil and hyperfine corrections already applied to the recorded centroid are not applied again.",
+      "next_action": "Retain all failed approximation tests. Derive and bound the omitted combination delta26 \u2212 ratio * delta12, keeping both transition corrections and their correlations explicit. A fitted correction is not a new prediction; source and build receipts remain distinct.",
       "annotation": {
         "name": "hydrogen_2s_6p_2026",
         "lean_def": "hydrogen_2s_6p_2026",
@@ -510,7 +510,7 @@
         "value": 730690248610790.0,
         "uncertainty": 480.0,
         "unit": "Hz",
-        "theory_bound": "(8/27) times the Matveev 2013 1S–2S interval",
+        "theory_bound": "(8/27) times the Matveev 2013 1S\u20132S interval",
         "theory_bound_name": "Pure inverse-square spectrum with any common Rydberg scale",
         "pass": false,
         "lab": "Max Planck Institute of Quantum Optics / collaborators",
@@ -520,7 +520,7 @@
       },
       "inputs": {
         "META/hydrogen-correction-936/research.md": "93e690577b7b8032f69d4ac57e4efef3ed42fc48cfc3c0ec9ba7592e9e208ad4",
-        "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4",
+        "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean": "2cc26e0bf98fd3137b8e1b616f439ba4623bb56bad95812e8fcc817eab8cb472",
         "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean": "16bffde6a538542b1103da0b296190c722ea672be963da95328f9f87e532d837",
         "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean": "3b9b49a3da4e52ae82572cd24baf7a27560114bd94f20952073337644c2f8654",
         "PhysProof/Validation/FundamentalConstantsTest.lean": "ee33a548d0c77f2467bb885878f9028ad88641c165910135960b2eeecf63ffbc",
@@ -529,8 +529,8 @@
         "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "63edd4db8971625cc29b82fce0ddacd9568f50598ebb7870225ab98eb876d295",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "PhysProof/Physics/Quantum/CoulombFiniteMass.lean": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b",
-        "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad",
-        "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520",
+        "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean": "2c50501c4068789254fec468b8ae0c5457f1621feef3463216ed0b5ecaa21245",
+        "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean": "7d84116a78817fe9fe6e61c9a350fd9caa74406a383258f07eec2c3a866b99c5",
         "META/hydrogen-recoil-936/research-recoil.md": "e7b0342b4741152ce9e6c9b53c98c0e18468ed77526360d6f0223fc2c7abcaea"
       },
       "steps": [
@@ -583,12 +583,12 @@
         },
         {
           "url": "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1",
-          "label": "CODATA 2022, Eqs. (28)–(30) and Sec. III.1.2",
+          "label": "CODATA 2022, Eqs. (28)\u2013(30) and Sec. III.1.2",
           "note": "The displayed mass expression has total M = me + mp and an ellipsis. The finite-mass extension retains its displayed terms, not complete two-body recoil or QED."
         },
         {
           "url": "https://physics.nist.gov/cgi-bin/cuu/Value?mpsme%7Csearch_for=mass+of+proton",
-          "label": "NIST CODATA 2022 proton–electron mass ratio",
+          "label": "NIST CODATA 2022 proton\u2013electron mass ratio",
           "note": "The existing adjusted input 1836.152673426(32) is enclosed in the broader deterministic box; this is not an additional independent experiment."
         },
         {
