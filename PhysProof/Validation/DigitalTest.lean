@@ -354,4 +354,84 @@ theorem hogan_prediction_not_consistent_with_null_band :
 #check hogan_exclusion_exceeds_3sigma
 #check hogan_prediction_not_consistent_with_null_band
 
+/-- First-principles SI Planck length squared
+    `ℓ_P² = ℏ G / c³ = (h · G) / (2π c³)` in m² evaluated at exact SI-2019
+    `h = 6.62607015 × 10⁻³⁴ J·s`, `c = 299792458 m/s`, and CODATA 2022
+    `G = 6.67430 × 10⁻¹¹ m³/(kg·s²)`. -/
+noncomputable def digital_val_planckLengthSqSI : ℝ :=
+  ((662607015 / 10 ^ 42 : ℝ) * (66743 / 10 ^ 15)) /
+    (2 * Real.pi * (299792458 : ℝ) ^ 3)
+
+/-- **Derived SI Planck-length-squared enclosure and `PlanckLengthTest` consistency lock.**
+    Proves that `digital_val_planckLengthSqSI = h G / (2π c³)` lies inside
+    the squared CODATA 2022 1σ interval `[((v - σ)/10⁴¹)², ((v + σ)/10⁴¹)²]` of
+    `planck_length_codata` (`[1616237/10⁴¹, 1616273/10⁴¹]²` m²) and inside the
+    squared `PlanckLengthTest` theoretical band `[(1.6 × 10⁻³⁵)², (1.7 × 10⁻³⁵)²]` m²,
+    alongside `PlanckLengthTest` consistency. -/
+theorem digital_val_planck_scale_rescaled_matches_derived :
+    digital_val_planckLengthSqSI ∈
+      Set.Icc
+        ((((planck_length_codata.value : ℝ) - (planck_length_codata.uncertainty : ℝ)) /
+          10 ^ 41) ^ 2)
+        ((((planck_length_codata.value : ℝ) + (planck_length_codata.uncertainty : ℝ)) /
+          10 ^ 41) ^ 2) ∧
+    digital_val_planckLengthSqSI ∈
+      Set.Icc ((1600000 / 10 ^ 41 : ℝ) ^ 2) ((1700000 / 10 ^ 41 : ℝ) ^ 2) ∧
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) := by
+  have hlo_eq :
+      ((planck_length_codata.value : ℝ) - (planck_length_codata.uncertainty : ℝ)) / 10 ^ 41 =
+        1616237 / 10 ^ 41 := by
+    simp [planck_length_codata]
+    norm_num
+  have hhi_eq :
+      ((planck_length_codata.value : ℝ) + (planck_length_codata.uncertainty : ℝ)) / 10 ^ 41 =
+        1616273 / 10 ^ 41 := by
+    simp [planck_length_codata]
+    norm_num
+  refine ⟨?_, planck_length_band_matches_derived, planckLengthTest_consistent⟩
+  rw [hlo_eq, hhi_eq]
+  exact planck_length_1sigma_matches_derived
+
+/-- **Derived Holometer 4.6σ signal-to-noise ratio and Hogan-model exclusion lock.**
+    Connects the normalized significance ratio
+    `(hogan_holographic_noise_prediction.value - holometer_null_result.value) / holometer_null_result.uncertainty = 23 / 5`,
+    the >3σ discovery-threshold exclusion (`hogan_exclusion_exceeds_3sigma`),
+    interval disjointness (`hogan_holographic_noise_model_excluded`), refutation
+    of `hogan_holographic_noise_prediction` against `HolographicNoiseTest.theoreticalBound`,
+    and `HolographicNoiseTest` consistency. -/
+theorem digital_val_holometer_hogan_exclusion_matches_derived :
+    (hogan_holographic_noise_prediction.value - holometer_null_result.value) /
+      holometer_null_result.uncertainty = 23 / 5 ∧
+    (holometer_null_result.value : ℝ) + 3 * holometer_null_result.uncertainty <
+      (hogan_holographic_noise_prediction.value : ℝ) ∧
+    holometer_null_result.disjointFrom hogan_holographic_noise_prediction ∧
+    ¬ hogan_holographic_noise_prediction.consistentWith
+      (TestablePrediction.theoreticalBound (alpha := HolographicNoiseTest)) ∧
+    TestablePrediction.isConsistent (alpha := HolographicNoiseTest) := by
+  refine ⟨by norm_num [hogan_holographic_noise_prediction, holometer_null_result],
+    hogan_exclusion_exceeds_3sigma,
+    hogan_holographic_noise_model_excluded,
+    hogan_prediction_not_consistent_with_null_band,
+    holometer_consistency⟩
+
+#check digital_val_planckLengthSqSI
+#check digital_val_planck_scale_rescaled_matches_derived
+#check digital_val_holometer_hogan_exclusion_matches_derived
+
+local elab "assert_pure_kernel " n:ident : command => do
+  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
+  let axs ← Lean.collectAxioms name
+  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let extra := axs.toList.filter (fun a => !standard.contains a)
+  if !extra.isEmpty then
+    Lean.throwError
+      "assert_pure_kernel failed: '{name}' depends on non-standard axiom(s) \
+       {extra} (only propext, Classical.choice, Quot.sound are allowed)."
+
+assert_pure_kernel planck_length_band_matches_derived
+assert_pure_kernel planck_length_1sigma_matches_derived
+assert_pure_kernel digital_val_planck_scale_rescaled_matches_derived
+assert_pure_kernel digital_val_holometer_hogan_exclusion_matches_derived
+
 end PhysProof
+
