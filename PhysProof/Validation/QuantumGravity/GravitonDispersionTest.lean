@@ -406,6 +406,84 @@ theorem analog_does_not_prove_spacetime_hawking
 #check analog_hawking_requires_bridge_to_spacetime
 #check analog_does_not_prove_spacetime_hawking
 
+/-! ## First-principles dispersion and sonic-horizon ratio derivations -/
+
+/-- Dimensionless sonic-horizon temperature agreement ratio
+    `T_meas / T_pred` comparing the measured BEC analog Hawking temperature
+    against the Bogoliubov sonic-horizon prediction (in common `m c_out²`
+    units). -/
+noncomputable def analogHawkingRatio (T_meas T_pred : ℝ) : ℝ :=
+  T_meas / T_pred
+
+/-- At `m_g = 0`, `0` lies in the LIGO-Virgo allowed interval
+    `graviton_mass_upper_limit.interval` (`[0, 1.3]`) and
+    `gravitonDispersion E 0 = speed_of_gravity.value = 1`; and for every
+    allowed graviton mass `m_g ∈ graviton_mass_upper_limit.interval` and every
+    positive GW energy `E > 0`, the dispersion velocity is bounded between
+    `1 - (13 / 10)² / (2 E²)` and `1`, alongside `GravitonMassTest`
+    consistency. -/
+theorem graviton_dispersion_bound_matches_derived :
+    (0 : ℝ) ∈ graviton_mass_upper_limit.interval ∧
+    (∀ E : ℝ, gravitonDispersion E 0 = (speed_of_gravity.value : ℝ)) ∧
+    (∀ E m_g : ℝ, 0 < E → m_g ∈ graviton_mass_upper_limit.interval →
+      1 - (13 / 10 : ℝ) ^ 2 / (2 * E ^ 2) ≤ gravitonDispersion E m_g ∧
+      gravitonDispersion E m_g ≤ 1) ∧
+    TestablePrediction.isConsistent (alpha := GravitonMassTest) := by
+  refine ⟨graviton_massless_consistent_with_bound, ?_, ?_, gravitonMassTest_consistent⟩
+  · intro E
+    rw [gravitonDispersion_massless, graviton_massless_companion_to_speed_of_gravity]
+  · intro E m_g hE hm
+    refine ⟨?_, gravitonDispersion_le_one E m_g hE⟩
+    rw [Measurement.interval, Set.mem_Icc] at hm
+    simp only [graviton_mass_upper_limit] at hm
+    have hm_nn : (0 : ℝ) ≤ m_g := by linarith [hm.1]
+    have hm_hi : m_g ≤ 13 / 10 := by linarith [hm.2]
+    have hsq : m_g ^ 2 ≤ (13 / 10 : ℝ) ^ 2 := pow_le_pow_left₀ hm_nn hm_hi 2
+    have hden : (0 : ℝ) < 2 * E ^ 2 := by positivity
+    have hdiv : m_g ^ 2 / (2 * E ^ 2) ≤ (13 / 10 : ℝ) ^ 2 / (2 * E ^ 2) :=
+      div_le_div_of_nonneg_right hsq hden.le
+    unfold gravitonDispersion
+    linarith
+
+/-- At Steinhauer 2016's reported sonic-horizon temperature
+    `k_B T_H = 0.36 m c_out²`, every predicted temperature
+    `T_pred ∈ [0.26, 0.32] m c_out²` yields an agreement ratio
+    `analogHawkingRatio (36 / 100) T_pred` inside the encoded 1σ interval
+    `bec_analog_hawking_agreement_ratio.interval` (`[0.6, 1.4]`), and every
+    `T_pred` across the full cited `[0.25, 0.32] m c_out²` range lands inside
+    the `AnalogHawkingTest` theoretical bound `[0.3, 2]`, alongside
+    `AnalogHawkingTest` consistency. -/
+theorem analog_hawking_temperature_ratio_matches_derived :
+    (∀ T_pred ∈ Set.Icc (26 / 100 : ℝ) (32 / 100),
+      analogHawkingRatio (36 / 100) T_pred ∈ bec_analog_hawking_agreement_ratio.interval) ∧
+    (∀ T_pred ∈ Set.Icc (25 / 100 : ℝ) (32 / 100),
+      analogHawkingRatio (36 / 100) T_pred ∈ Set.Icc (3 / 10 : ℝ) 2) ∧
+    TestablePrediction.isConsistent (alpha := AnalogHawkingTest) := by
+  refine ⟨?_, ?_, analogHawkingTest_consistent⟩
+  · intro T_pred hT
+    rw [Set.mem_Icc] at hT
+    rw [Measurement.interval, Set.mem_Icc]
+    simp only [bec_analog_hawking_agreement_ratio]
+    unfold analogHawkingRatio
+    have hpos : (0 : ℝ) < T_pred := by linarith [hT.1]
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [hT.2]
+    · rw [div_le_iff₀ hpos]; linarith [hT.1]
+  · intro T_pred hT
+    rw [Set.mem_Icc] at hT ⊢
+    unfold analogHawkingRatio
+    have hpos : (0 : ℝ) < T_pred := by linarith [hT.1]
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [hT.2]
+    · rw [div_le_iff₀ hpos]; linarith [hT.1]
+
+#check analogHawkingRatio
+#check graviton_dispersion_bound_matches_derived
+#check analog_hawking_temperature_ratio_matches_derived
+
+assert_pure_kernel graviton_dispersion_bound_matches_derived
+assert_pure_kernel analog_hawking_temperature_ratio_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry gravitonDispersion_le_one

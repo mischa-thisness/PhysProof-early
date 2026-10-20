@@ -557,6 +557,59 @@ theorem bmv_falsifier_no_entanglement (T : Prop) (measuredPhase : ℝ)
 #check bmvDifferentialPhase_derived_eq
 #check bmv_differential_phase_in_detectable_band
 
+/-- The single-distance Newtonian entangling phase `bmvNewtonianPhase_derived`
+    (`G m² t / (ħ d) = 533944000 / 1054571817 ≈ 0.5063 rad`), computed from
+    CODATA `G`, `ħ`, and the BMV design parameters, lies inside the
+    `BMVDetectabilityTest` detectable-entanglement regime `[0.1, 10]` rad and
+    within `1 / 2` rad of the proposal's order-of-magnitude design phase
+    `bmv_accumulated_entangling_phase`, alongside `BMVDetectabilityTest`
+    consistency. -/
+theorem bmv_newtonian_phase_matches_derived :
+    (bmvNewtonianPhase_derived : ℝ) ∈ Set.Icc (1 / 10 : ℝ) 10 ∧
+    |(bmvNewtonianPhase_derived : ℝ) - (bmv_accumulated_entangling_phase.value : ℝ)| ≤ 1 / 2 ∧
+    TestablePrediction.isConsistent (alpha := BMVDetectabilityTest) := by
+  refine ⟨?_, ?_, bmvDetectabilityTest_consistent⟩
+  · rw [bmvNewtonianPhase_derived_eq, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · rw [bmvNewtonianPhase_derived_eq]
+    simp only [bmv_accumulated_entangling_phase]
+    push_cast
+    rw [abs_le]
+    constructor <;> norm_num
+
+/-- Bose et al.'s branch-resolved differential entangling phase
+    `bmvDifferentialPhase_derived` (`20857187500 / 66438024471 ≈ 0.3139 rad`)
+    lies inside the detectable-entanglement regime `[0.1, 10]` rad, is strictly
+    positive and bounded above by the single-distance estimate
+    `bmvNewtonianPhase_derived`, and all three BMV design-parameter predictions
+    (`BMVTestMassTest`, `BMVSeparationTest`, `BMVCoherenceTimeTest`) are
+    consistent. -/
+theorem bmv_differential_phase_matches_derived :
+    (bmvDifferentialPhase_derived : ℝ) ∈ Set.Icc (1 / 10 : ℝ) 10 ∧
+    (0 : ℝ) < (bmvDifferentialPhase_derived : ℝ) ∧
+    (bmvDifferentialPhase_derived : ℝ) < (bmvNewtonianPhase_derived : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := BMVTestMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVSeparationTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVCoherenceTimeTest) := by
+  refine ⟨?_, ?_, ?_, bmvTestMassTest_consistent,
+    bmvSeparationTest_consistent, bmvCoherenceTimeTest_consistent⟩
+  · rw [bmvDifferentialPhase_derived_eq, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · rw [bmvDifferentialPhase_derived_eq]
+    push_cast
+    norm_num
+  · rw [bmvDifferentialPhase_derived_eq, bmvNewtonianPhase_derived_eq]
+    push_cast
+    norm_num
+
+#check bmv_newtonian_phase_matches_derived
+#check bmv_differential_phase_matches_derived
+
+assert_pure_kernel bmv_newtonian_phase_matches_derived
+assert_pure_kernel bmv_differential_phase_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry bmvNewtonianPhase_derived_eq

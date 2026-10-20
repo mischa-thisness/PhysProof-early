@@ -180,9 +180,9 @@ PAPER: Sbordone et al., "The metal-poor end of the Spite plateau", A&A 522, A26 
   cited_by: 400
   "Spite-plateau lithium 10^10 (7Li/H) ~ 1.6, a factor ~3 below the SBBN prediction"
 -/
-
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -553,5 +553,84 @@ theorem bbn_long_chain_concordance_and_lithium_problem :
 #check bbn_low_deuterium_falsified
 #check bbn_deuterium_generic_falsify
 #check bbn_long_chain_concordance_and_lithium_problem
+
+/-! ## First-principles BBN freeze-out and baryon-to-photon derivations -/
+
+/-- Standard BBN primordial helium-4 mass fraction `Y_p = 2 r / (1 + r)` as a
+    function of the neutron-to-proton number ratio `r = n_n / n_p` at
+    nucleosynthesis freeze-out (`T ≈ 0.07 MeV`), assuming essentially all
+    surviving free neutrons bind into `⁴He` nuclei (2 neutrons + 2 protons per
+    4 nucleons). -/
+noncomputable def bbnHeliumMassFraction (r : ℝ) : ℝ :=
+  2 * r / (1 + r)
+
+/-- Standard BBN baryon-to-photon ratio `η₁₀ = 10¹⁰ (n_b / n_γ) = 273.9 · Ω_b h²`
+    relating the CMB-measured physical baryon density `Ω_b h²` to the
+    nucleosynthesis baryon-to-photon parameter (Steigman 2007; Pitrou et al. 2018). -/
+noncomputable def bbnEta10 (omega_b_h2 : ℝ) : ℝ :=
+  (2739 / 10 : ℝ) * omega_b_h2
+
+/-- At the canonical textbook freeze-out ratio `r = 1 / 7`, the BBN mass-fraction
+    formula yields `Y_p = 1 / 4 = 0.25`, and for every freeze-out ratio
+    `r ∈ [0.138, 0.142]` around the SBBN freeze-out point (`r ≈ 0.140`),
+    `bbnHeliumMassFraction r` lands inside the Aver 2021 1σ observation interval
+    `bbn_helium4_observed.interval` (`[0.2419, 0.2487]`), alongside the Pitrou 2018
+    SBBN central value and `BBNHelium4Test` consistency. -/
+theorem bbn_helium4_freezeout_matches_derived :
+    bbnHeliumMassFraction (1 / 7) = 1 / 4 ∧
+    (bbn_helium4_predicted.value : ℝ) ∈ bbn_helium4_observed.interval ∧
+    (∀ r ∈ Set.Icc (138 / 1000 : ℝ) (142 / 1000),
+      bbnHeliumMassFraction r ∈ bbn_helium4_observed.interval) ∧
+    TestablePrediction.isConsistent (alpha := BBNHelium4Test) := by
+  refine ⟨?_, ?_, ?_, bbnHelium4Test_consistent⟩
+  · unfold bbnHeliumMassFraction
+    norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [bbn_helium4_observed, bbn_helium4_predicted]
+    norm_num
+  · intro r hr
+    rw [Set.mem_Icc] at hr
+    rw [Measurement.interval, Set.mem_Icc]
+    simp only [bbn_helium4_observed]
+    unfold bbnHeliumMassFraction
+    have hpos : (0 : ℝ) < 1 + r := by linarith [hr.1]
+    constructor
+    · rw [le_div_iff₀ hpos]
+      linarith [hr.1]
+    · rw [div_le_iff₀ hpos]
+      linarith [hr.2]
+
+/-- Across the Planck 2018 1σ baryon-density interval `bbn_baryon_density.interval`
+    (`[0.02222, 0.02252]`), the derived baryon-to-photon ratio `bbnEta10` is
+    enclosed in `[6.086, 6.169]`, while the SBBN-predicted and Cooke 2018 observed
+    deuterium abundances agree within 2σ in quadrature and both satisfy their
+    `TestablePrediction` consistency checks. -/
+theorem bbn_deuterium_concordance_matches_derived :
+    (∀ ω ∈ bbn_baryon_density.interval,
+      bbnEta10 ω ∈ Set.Icc (6086 / 1000 : ℝ) (6169 / 1000)) ∧
+    ((bbn_deuterium_observed.value : ℝ) - (bbn_deuterium_predicted.value : ℝ)) ^ 2
+      ≤ 4 * (((bbn_deuterium_observed.uncertainty : ℝ)) ^ 2
+             + ((bbn_deuterium_predicted.uncertainty : ℝ)) ^ 2) ∧
+    TestablePrediction.isConsistent (alpha := BBNDeuteriumTest) ∧
+    TestablePrediction.isConsistent (alpha := BBNDeuteriumPredictedTest) := by
+  refine ⟨?_, bbn_deuterium_within_2sigma, bbnDeuteriumTest_consistent,
+    bbnDeuteriumPredictedTest_consistent⟩
+  intro ω hω
+  rw [Measurement.interval, Set.mem_Icc] at hω
+  simp only [bbn_baryon_density] at hω
+  unfold bbnEta10
+  rw [Set.mem_Icc]
+  constructor <;> linarith [hω.1, hω.2]
+
+example : bbnHeliumMassFraction (1 / 7) = 1 / 4 := by
+  unfold bbnHeliumMassFraction; norm_num
+
+#check bbnHeliumMassFraction
+#check bbnEta10
+#check bbn_helium4_freezeout_matches_derived
+#check bbn_deuterium_concordance_matches_derived
+
+assert_pure_kernel bbn_helium4_freezeout_matches_derived
+assert_pure_kernel bbn_deuterium_concordance_matches_derived
 
 end PhysProof
