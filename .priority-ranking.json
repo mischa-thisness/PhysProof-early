@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T13:16:06.804367",
+  "generated": "2026-10-20T14:36:33.967141",
   "total_scored": 8,
   "frontier_count": 0,
   "targets": [
@@ -84,26 +84,6 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "self_verification_chain",
-      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 574,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 44,
-      "components": {
-        "base": 54,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
       "name": "latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
       "line": 198,
@@ -144,14 +124,34 @@
       "triage_verdict": "FATIGUED"
     },
     {
+      "name": "self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 574,
+      "kind": "theorem",
+      "difficulty": "very-hard",
+      "score": 8,
+      "components": {
+        "base": 18,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
       "name": "uv_stability",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "line": 403,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 4,
+      "score": 7,
       "components": {
-        "base": 14,
+        "base": 17,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,

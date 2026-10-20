@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T19:17:50.986844+00:00",
+  "generated": "2026-10-20T20:38:17.346413+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -348,6 +348,20 @@
       "proof_preview": "by      obtain \u27e8_, \u27e8c, hc\u27e9\u27e9 := hfine         have hsum_c : c = 1 := by     have h1 : \u2211 i, prob i = \u2211 i, c * sd.coefficients i ^ 2 :=       Finset.sum_congr rfl "
     },
     {
+      "name": "casimir_force_ratio_matches_derived",
+      "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+      "line": 463,
+      "unused": [
+        "h\u210f",
+        "hc",
+        "hd"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hpos : 0 < casimirPressureQFT \u210f c d := by     unfold casimirPressureQFT     positivity   have hscale : casimirPressureQFT \u210f c (2 * d) = casimirPressur"
+    },
+    {
       "name": "hidden_zero_all_benchmark_relations",
       "file": "PhysProof/Foundations/Metatheory/TheoPhysEvalGemini.lean",
       "line": 389,
@@ -527,7 +541,7 @@
     {
       "name": "ab_phase_n_fluxons",
       "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
-      "line": 158,
+      "line": 159,
       "unused": [
         "he",
         "h\u210f"
@@ -540,7 +554,7 @@
     {
       "name": "ab_phase_one_fluxon",
       "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
-      "line": 152,
+      "line": 153,
       "unused": [
         "he",
         "h\u210f"
@@ -5338,10 +5352,10 @@
     }
   ],
   "stats": {
-    "total_findings": 433,
-    "findings_with_3plus": 21,
+    "total_findings": 434,
+    "findings_with_3plus": 22,
     "high_confidence": 15,
-    "low_confidence": 418,
+    "low_confidence": 419,
     "high_confidence_3plus": 3
   }
 }

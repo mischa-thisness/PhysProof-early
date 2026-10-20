@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T13:16:05.835674",
+  "generated": "2026-10-20T14:36:32.997084",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -41215,6 +41215,40 @@
         "SuperdenseCapacityTest.lean",
         "\"steps\""
       ]
+    },
+    {
+      "description": "Dividing the 32 target modules evenly across 4 domain-specialized subagents (`QuantumInfo Bridges`, `ParticlePhysics/QED`, `Cosmology/QuantumGravity`, `CondensedMatter/Foundations`) produced 65 pure-k",
+      "session": 980,
+      "heading": "What worked",
+      "sorry_refs": [
+        "QuantumInfo Bridges",
+        "ParticlePhysics/QED",
+        "Cosmology/QuantumGravity",
+        "CondensedMatter/Foundations"
+      ]
+    },
+    {
+      "description": "Refreshing the SHA-256 input hashes in `data/validation-trails.json` and `data/validation-evidence-reviews.json` immediately after the octopus merge kept all existing trails and audits green (`0` unve",
+      "session": 980,
+      "heading": "What worked",
+      "sorry_refs": [
+        "data/validation-trails.json",
+        "data/validation-evidence-reviews.json",
+        "0"
+      ]
+    },
+    {
+      "description": "Passing `--notes` instead of `--reason` to `attempt-log.py` and `--reason` to `coordination.py release` exited with argument errors (`code 2`); re-running with the exact CLI flags succeeded immediatel",
+      "session": 980,
+      "heading": "What worked",
+      "sorry_refs": [
+        "--notes",
+        "--reason",
+        "attempt-log.py",
+        "--reason",
+        "coordination.py release",
+        "code 2"
+      ]
     }
   ],
   "successful_strategies": [
@@ -45470,6 +45504,66 @@
       "type": "discovery",
       "context": "fqhe-thermal-partition-counterfeit",
       "description": "In ThermalPartitionBridge.lean, an independent two-channel thermal model with carrier charge q=1/6 produces windowNoise = 1/36 and current = 1/24 at T=1/2, so the zero-temperature directed estimator inferredCharge yields 2*q = 1/3 inside depicciotto_1997_fqhe_quasiparticle_charge_third.interval \u2014 pr"
+    },
+    {
+      "type": "strategy",
+      "context": "session_980",
+      "description": "session 980: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "validation_wave2_1",
+      "description": "Wave 2 validation derivation partition #1: assigning disjoint worktree scope for pure-kernel _matches_derived bridge theorems || Assigning a separate laboratory wing to each calibration team so four teams can stamp model-to-measurement seals concurrently without colliding. (plg 93/100)"
+    },
+    {
+      "type": "discovery",
+      "context": "validation_wave2_1",
+      "description": "Wave 2 derivation discovery #1: first-principles formulas in PhysProof/Physics/ imply exact interval containment and separation bounds in Validation modules || Checking that the blueprint formula lands squarely inside the laboratory dial window and rules out rival explanations. (plg 94/100)"
+    },
+    {
+      "type": "strategy",
+      "context": "validation_wave2_2",
+      "description": "Wave 2 validation derivation partition #2: assigning disjoint worktree scope for pure-kernel _matches_derived bridge theorems || Assigning a separate laboratory wing to each calibration team so four teams can stamp model-to-measurement seals concurrently without colliding. (plg 93/100)"
+    },
+    {
+      "type": "discovery",
+      "context": "validation_wave2_2",
+      "description": "Wave 2 derivation discovery #2: first-principles formulas in PhysProof/Physics/ imply exact interval containment and separation bounds in Validation modules || Checking that the blueprint formula lands squarely inside the laboratory dial window and rules out rival explanations. (plg 94/100)"
+    },
+    {
+      "type": "strategy",
+      "context": "validation_wave2_3",
+      "description": "Wave 2 validation derivation partition #3: assigning disjoint worktree scope for pure-kernel _matches_derived bridge theorems || Assigning a separate laboratory wing to each calibration team so four teams can stamp model-to-measurement seals concurrently without colliding. (plg 93/100)"
+    },
+    {
+      "type": "discovery",
+      "context": "validation_wave2_3",
+      "description": "Wave 2 derivation discovery #3: first-principles formulas in PhysProof/Physics/ imply exact interval containment and separation bounds in Validation modules || Checking that the blueprint formula lands squarely inside the laboratory dial window and rules out rival explanations. (plg 94/100)"
+    },
+    {
+      "type": "strategy",
+      "context": "validation_wave2_4",
+      "description": "Wave 2 validation derivation partition #4: assigning disjoint worktree scope for pure-kernel _matches_derived bridge theorems || Assigning a separate laboratory wing to each calibration team so four teams can stamp model-to-measurement seals concurrently without colliding. (plg 93/100)"
+    },
+    {
+      "type": "discovery",
+      "context": "validation_wave2_4",
+      "description": "Wave 2 derivation discovery #4: first-principles formulas in PhysProof/Physics/ imply exact interval containment and separation bounds in Validation modules || Checking that the blueprint formula lands squarely inside the laboratory dial window and rules out rival explanations. (plg 94/100)"
+    },
+    {
+      "type": "strategy",
+      "context": "validation_wave2_5",
+      "description": "Wave 2 validation derivation partition #5: assigning disjoint worktree scope for pure-kernel _matches_derived bridge theorems || Assigning a separate laboratory wing to each calibration team so four teams can stamp model-to-measurement seals concurrently without colliding. (plg 93/100)"
+    },
+    {
+      "type": "discovery",
+      "context": "validation_wave2_5",
+      "description": "Wave 2 derivation discovery #5: first-principles formulas in PhysProof/Physics/ imply exact interval containment and separation bounds in Validation modules || Checking that the blueprint formula lands squarely inside the laboratory dial window and rules out rival explanations. (plg 94/100)"
+    },
+    {
+      "type": "pattern",
+      "context": "validation_wave_2",
+      "description": "Wave 2 derivation pattern: pairing exact model equality/inequality with interval containment (x \u2208 measurement.interval or consistentWith) in a single pure-kernel _matches_derived theorem provides both omnibus registration and source_leads coverage. || Stamping both the blueprint equation and the lab"
     }
   ],
   "effectiveness": [
@@ -51081,10 +51175,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5593,
+    "journal_insights": 5596,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 14,
+    "activity_events": 26,
     "effectiveness_scored": 365
   },
   "by_module": {

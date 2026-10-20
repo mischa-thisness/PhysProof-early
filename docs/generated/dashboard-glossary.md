@@ -2512,7 +2512,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p class="entry-references"><a href="https://arxiv.org/abs/1807.06209" target="_blank" rel="noopener">Primary reference 1</a> · <a href="https://arxiv.org/abs/0911.1955" target="_blank" rel="noopener">Primary reference 2</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source review needs renewal · source changed: PhysProof/Validation/CosmologyGravity/CMBTest.lean
 
 ## Bit {#bit-unit}
 
@@ -5471,7 +5471,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Validation/CondensedMatter/CasimirQHETest.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Validation/CondensedMatter/CasimirQHETest.lean
 
 ## Josephson effect {#josephson-effect}
 
@@ -5499,7 +5499,7 @@ Source review needs renewal · source changed: PhysProof/Validation/CondensedMat
 <p>Source: <code>PhysProof/Validation/CondensedMatter/CasimirQHETest.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Validation/CondensedMatter/CasimirQHETest.lean
 
 ## Neutrino oscillation {#neutrino-oscillation}
 
@@ -5509,7 +5509,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean
 
 ## Endosymbiosis {#endosymbiosis}
 
@@ -5932,7 +5932,7 @@ Source review needs renewal · source changed: PhysProof/Physics/Quantum/Hilbert
 <p class="entry-references"><a href="https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1" target="_blank" rel="noopener">CODATA mass terms and separate recoil contributions</a></p>
 
 
-Source reviewed 2026-10-10 at revision cf254fef2d22 · Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed.
+Source review needs renewal · source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean; source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean
 
 ## Finite-mass correction in hydrogen {#finite-mass-correction}
 
@@ -5943,7 +5943,7 @@ Source reviewed 2026-10-10 at revision cf254fef2d22 · Fresh comparison of the d
 <p class="entry-references"><a href="https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1" target="_blank" rel="noopener">CODATA mass terms and separate recoil contributions</a></p>
 
 
-Source reviewed 2026-10-10 at revision cf254fef2d22 · Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed.
+Source review needs renewal · source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean; source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean
 
 ## Fine-structure centroid {#fine-structure-centroid}
 
@@ -5954,7 +5954,7 @@ Source reviewed 2026-10-10 at revision cf254fef2d22 · Fresh comparison of the d
 <p class="entry-references"><a href="https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1" target="_blank" rel="noopener">CODATA mass terms and separate recoil contributions</a></p>
 
 
-Source reviewed 2026-10-10 at revision cf254fef2d22 · Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed.
+Source review needs renewal · source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean; source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean
 
 ## Omitted correction budget {#omitted-correction-budget}
 
@@ -5965,7 +5965,7 @@ Source reviewed 2026-10-10 at revision cf254fef2d22 · Fresh comparison of the d
 <p class="entry-references"><a href="https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1" target="_blank" rel="noopener">CODATA mass terms and separate recoil contributions</a></p>
 
 
-Source reviewed 2026-10-10 at revision cf254fef2d22 · Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed.
+Source review needs renewal · source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean; source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean
 
 ## Wilson plaquette and plaquette action {#wilson-plaquette}
 

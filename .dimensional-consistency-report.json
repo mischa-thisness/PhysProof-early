@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T14:48:23.574105+00:00",
+  "generated": "2026-10-20T19:21:38.506891+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -259,7 +259,7 @@
     {
       "decl": "speed_of_gravity",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 294,
+      "line": 295,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (a time) AND a dimensionless cue (the logarithm of a quantity is a pure number) \u2014 the tag may be right, but nothing in-source says which",
@@ -468,7 +468,7 @@
     {
       "decl": "hbt_coherent_g2_zero",
       "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-      "line": 233,
+      "line": 234,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; the only dimensionful cue is a bare symbol (the word 'rate' (the project's own V4 rate-tag standard treats ops/s and Hz as frequency, SolarComputeTest / SpectralTest)), which is weak evidence \u2014 confirm by hand",
@@ -479,7 +479,7 @@
     {
       "decl": "beveratos_2002_nv_g2_zero",
       "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
-      "line": 249,
+      "line": 250,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (thermodynamic temperature \u0398) AND a dimensionless cue (a count or information measure) \u2014 the tag may be right, but nothing in-source says which",
@@ -756,7 +756,7 @@
     {
       "decl": "gw250114_f_220",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-      "line": 350,
+      "line": 351,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -766,7 +766,7 @@
     {
       "decl": "gw150914_final_mass",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 448,
+      "line": 449,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -776,7 +776,7 @@
     {
       "decl": "gw150914_final_mass",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 455,
+      "line": 456,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -786,7 +786,7 @@
     {
       "decl": "gw150914_primary_initial_mass",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 462,
+      "line": 463,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -796,7 +796,7 @@
     {
       "decl": "gw150914_secondary_initial_mass",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 468,
+      "line": 469,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -806,7 +806,7 @@
     {
       "decl": "gw150914_energy_radiated",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 475,
+      "line": 476,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -816,7 +816,7 @@
     {
       "decl": "gw250114_initial_total_area",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 487,
+      "line": 488,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1306,7 +1306,7 @@
     {
       "decl": "sgrA_mass",
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 418,
+      "line": 419,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1316,7 +1316,7 @@
     {
       "decl": "m87_mass",
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 448,
+      "line": 449,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1443,7 +1443,7 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 18319,
+    "statements_scanned": 18388,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
     "findings_total": 133,
