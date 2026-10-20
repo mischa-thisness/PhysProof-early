@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "generated_at": "2026-10-20T14:46:44Z",
+  "generated_at": "2026-10-20T19:20:06Z",
   "temporal": {
     "date": "2026-10-20",
     "day_of_week": "Tuesday",
-    "captured_at": "2026-10-20T14:46:44Z",
-    "last_session_end": "2026-10-18T23:44:08Z",
-    "last_session_end_source": "JOURNAL/events/977/1888f6e7-1698-4867-a895-47cfde115281.json",
-    "hours_since_last_session": 39.04,
-    "gap_class": "multi-day",
-    "session_number": 978
+    "captured_at": "2026-10-20T19:20:06Z",
+    "last_session_end": "2026-10-20T14:47:31Z",
+    "last_session_end_source": "JOURNAL/events/978/56333caf-1593-4213-baab-3b212813fae0.json",
+    "hours_since_last_session": 4.54,
+    "gap_class": "overnight",
+    "session_number": 979
   },
   "budget": {
     "used_pct": 0,
     "secs_remaining": 0,
     "source": "live-activity-log",
-    "data_age_seconds": 62
+    "data_age_seconds": 30
   },
   "regime": {
     "kind": "PROOF",
@@ -24,9 +24,8 @@
   "directives_active": 52,
   "proposals": {
     "available": true,
-    "open": 4,
+    "open": 3,
     "open_ids": [
-      "prop-2026-09-19-002",
       "prop-2026-09-20-001",
       "prop-2026-09-26-001",
       "prop-2026-10-07-001"
@@ -34,9 +33,9 @@
     "by_status": {
       "approved": 82,
       "withdrawn": 15,
-      "expired": 47,
+      "expired": 48,
       "rejected": 3,
-      "open": 4
+      "open": 3
     }
   },
   "meta_review": {
@@ -44,12 +43,20 @@
     "last_review_session": 971,
     "last_review_date": "2026-10-18T06:45:30Z",
     "next_due_session": 991,
-    "sessions_until_due": 13,
+    "sessions_until_due": 12,
     "next_due_date": "2026-11-17T06:45:30Z",
     "due": false
   },
   "honest_count": {
-    "available": false
+    "available": true,
+    "genuine": 565,
+    "specified": 21,
+    "axiom_discharged": 66,
+    "vacuous": 3,
+    "warrant_empty": 0,
+    "inhabitation_only": 7,
+    "open": 8,
+    "silent": 0
   },
   "anchors": {
     "yang_mills": "0 open sorry records (path heuristic; not kernel health)",

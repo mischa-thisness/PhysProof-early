@@ -2471,7 +2471,7 @@ Source review needs renewal · source changed: PhysProof/Physics/Quantum/Jacobso
 <p>Source: <code>PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean
 
 ## Self-organized criticality {#self-organized-criticality}
 
@@ -5381,7 +5381,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p>Source: <code>PhysProof/Validation/Omnibus.lean</code></p>
 
 
-Source reviewed 2026-10-13 at revision df10c05c9e9d · Independent review of generated source-location changes only; no logical statements changed.
+Source review needs renewal · source changed: PhysProof/Validation/Omnibus.lean
 
 ## Source revision {#source-revision}
 
@@ -5451,7 +5451,7 @@ Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independen
 <p>Source: <code>PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean
 
 ## Grover search {#grover-search}
 

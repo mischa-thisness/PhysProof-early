@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T23:45:03.966551+00:00",
+  "generated": "2026-10-20T14:48:26.978903+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -175,6 +175,325 @@
         }
       ],
       "signature_preview": "(m : \u211d) (hm : 0 < m) (V : EuclideanSpace \u211d (Fin 3) \u2192 \u211d) (\u03c8 : \u211d \u2192 EuclideanSpace \u211d (Fin 3) \u2192 \u2102) (_hschrod : schrodingerWavefunction m hm V \u03c8) (hnorm : \u222b x, \u2016\u03c8 0 x\u2016 ^ 2 = 1) (h"
+    },
+    {
+      "name": "PhysProof.gs_innerProd_sub_left",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 500,
+      "kind": "lemma",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof._root_.Seminorm.IsHilbertian"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+          "base": "IsHilbertian",
+          "bracket": "(",
+          "binder": "hp : p.IsHilbertian",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(p : Seminorm \u211d F) (hp : p.IsHilbertian) (x\u2081 x\u2082 y : F) : p.innerProd (x\u2081 - x\u2082) y = p.innerProd x\u2081 y - p.innerProd x\u2082 y := by rw [sub_eq_add_neg, p.innerProd_add_left hp x\u2081 (-x\u2082) y, p.innerProd_neg_left] ring omit [Topolo"
+    },
+    {
+      "name": "PhysProof.gs_innerProd_smul_right",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 507,
+      "kind": "lemma",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof._root_.Seminorm.IsHilbertian"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+          "base": "IsHilbertian",
+          "bracket": "(",
+          "binder": "hp : p.IsHilbertian",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(p : Seminorm \u211d F) (hp : p.IsHilbertian) (a : \u211d) (x y : F) : p.innerProd x (a \u2022 y) = a * p.innerProd x y := by rw [p.innerProd_comm, p.innerProd_smul_left hp, p.innerProd_comm] omit [TopologicalSpace F] [IsTopologicalAdd"
+    },
+    {
+      "name": "PhysProof.gs_innerProd_sum_right",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 513,
+      "kind": "lemma",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof._root_.Seminorm.IsHilbertian"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+          "base": "IsHilbertian",
+          "bracket": "(",
+          "binder": "hp : p.IsHilbertian",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(p : Seminorm \u211d F) (hp : p.IsHilbertian) {\u03b9 : Type*} (s : Finset \u03b9) (x : F) (f : \u03b9 \u2192 F) : p.innerProd x (\u2211 j \u2208 s, f j) = \u2211 j \u2208 s, p.innerProd x (f j) := by rw [p.innerProd_comm, p.innerProd_sum_left hp] congr 1; ext j; r"
+    },
+    {
+      "name": "PhysProof.gs_pythagoras",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 521,
+      "kind": "lemma",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof._root_.Seminorm.IsHilbertian"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+          "base": "IsHilbertian",
+          "bracket": "(",
+          "binder": "hp : p.IsHilbertian",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(p : Seminorm \u211d F) (hp : p.IsHilbertian) (x y : F) (hxy : p.innerProd x y = 0) : p (x + y) ^ 2 = p x ^ 2 + p y ^ 2 := by have h1 : p (x + y) ^ 2 = p (x - y) ^ 2 := by simp only [Seminorm.innerProd] at hxy; linarith linar"
+    },
+    {
+      "name": "PhysProof.gram_schmidt_seminorm_aux",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 533,
+      "kind": "lemma",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof._root_.Seminorm.IsHilbertian"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+          "base": "IsHilbertian",
+          "bracket": "(",
+          "binder": "hp : p.IsHilbertian",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(p : Seminorm \u211d F) (hp : p.IsHilbertian) (N : \u2115) (d : Fin N \u2192 F) : \u2203 (k : \u2115) (e : Fin k \u2192 F), p.IsOrthonormalSeq e \u2227 (\u2200 (\u03b2 : Fin N \u2192 \u211d), \u2203 (\u03b1 : Fin k \u2192 \u211d), p (\u2211 i, \u03b2 i \u2022 d i - \u2211 j, \u03b1 j \u2022 e j) = 0 \u2227 p (\u2211 i, \u03b2 i \u2022 d i) ^ 2"
+    },
+    {
+      "name": "PhysProof.gram_schmidt_seminorm",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 700,
+      "kind": "lemma",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof._root_.Seminorm.IsHilbertian"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+          "base": "IsHilbertian",
+          "bracket": "(",
+          "binder": "hp : p.IsHilbertian",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(p : Seminorm \u211d E) (hp : p.IsHilbertian) (N : \u2115) (d : Fin N \u2192 E) : \u2203 (k : \u2115) (e : Fin k \u2192 E), p.IsOrthonormalSeq e \u2227 (\u2200 (\u03b2 : Fin N \u2192 \u211d), \u2203 (\u03b1 : Fin k \u2192 \u211d), p (\u2211 i, \u03b2 i \u2022 d i - \u2211 j, \u03b1 j \u2022 e j) = 0 \u2227 p (\u2211 i, \u03b2 i \u2022 d i) ^ 2"
+    },
+    {
+      "name": "PhysProof.tail_bound_uniform",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 1242,
+      "kind": "lemma",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof._root_.Seminorm.IsHilbertian"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+          "base": "IsHilbertian",
+          "bracket": "(",
+          "binder": "hp_inner : p_inner.IsHilbertian",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{E : Type*} [AddCommGroup E] [Module \u211d E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul \u211d E] (\u03a6 : E \u2192 \u2102) (\u03bd : Measure (E \u2192 \u211d)) [IsProbabilityMeasure \u03bd] (h_cf_joint : \u2200 (n : \u2115) (s : Fin n \u2192 \u211d) (x : Fin n "
+    },
+    {
+      "name": "Seminorm.innerProd_add_left",
+      "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
+      "line": 635,
+      "kind": "lemma",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof._root_.Seminorm.IsHilbertian"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+          "base": "IsHilbertian",
+          "bracket": "(",
+          "binder": "hR : R.IsHilbertian",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(R : Seminorm \u211d E) (hR : R.IsHilbertian) (x\u2081 x\u2082 y : E) : R.innerProd (x\u2081 + x\u2082) y = R.innerProd x\u2081 y + R.innerProd x\u2082 y := by simp only [Seminorm.innerProd] have p1 := hR (x\u2081 + y) x\u2082; have p2 := hR (x\u2081 - y) x\u2082 have p3 := "
+    },
+    {
+      "name": "Seminorm.innerProd_sum_left",
+      "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
+      "line": 651,
+      "kind": "lemma",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof._root_.Seminorm.IsHilbertian"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+          "base": "IsHilbertian",
+          "bracket": "(",
+          "binder": "hR : R.IsHilbertian",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(R : Seminorm \u211d E) (hR : R.IsHilbertian) {\u03b9 : Type*} (s : Finset \u03b9) (f : \u03b9 \u2192 E) (y : E) : R.innerProd (\u2211 j \u2208 s, f j) y = \u2211 j \u2208 s, R.innerProd (f j) y := by induction s using Finset.cons_induction with | empty => simp [Se"
+    },
+    {
+      "name": "Seminorm.innerProd_smul_left",
+      "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
+      "line": 684,
+      "kind": "lemma",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof._root_.Seminorm.IsHilbertian"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+          "base": "IsHilbertian",
+          "bracket": "(",
+          "binder": "hR : R.IsHilbertian",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(R : Seminorm \u211d E) (hR : R.IsHilbertian) (a : \u211d) (x y : E) : R.innerProd (a \u2022 x) y = a * R.innerProd x y := by let f : \u211d \u2192+ \u211d := { toFun := fun t => R.innerProd (t \u2022 x) y map_zero' := by simp [Seminorm.innerProd, map_neg"
+    },
+    {
+      "name": "Seminorm.sq_add_of_innerProd_eq_zero",
+      "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
+      "line": 703,
+      "kind": "lemma",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof._root_.Seminorm.IsHilbertian"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+          "base": "IsHilbertian",
+          "bracket": "(",
+          "binder": "hR : R.IsHilbertian",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(R : Seminorm \u211d E) (hR : R.IsHilbertian) (x y : E) (hxy : R.innerProd x y = 0) : R (x + y) ^ 2 = R x ^ 2 + R y ^ 2 := by have h1 : R (x + y) ^ 2 = R (x - y) ^ 2 := by simp only [Seminorm.innerProd] at hxy; linarith linar"
     },
     {
       "name": "PhysProof.Cognition.no_finite_test_certifies_aperiodicity",
@@ -1541,7 +1860,7 @@
           "bracket": "[",
           "binder": "CompactSimpleLieGroup G",
           "state": "supplied",
-          "producer_count": 13,
+          "producer_count": 16,
           "defined_at": "PhysProof/Algebra/LieGroup/CompactSimple.lean:237",
           "defined_kind": "class"
         },
@@ -1707,6 +2026,162 @@
         }
       ],
       "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 "
+    },
+    {
+      "name": "PhysProof.bound_on_good_set",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 335,
+      "kind": "lemma",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof._root_.Seminorm.IsHilbertian"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+          "base": "IsHilbertian",
+          "bracket": "(",
+          "binder": "hp : p.IsHilbertian",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsOrthonormalSeq",
+          "base": "IsOrthonormalSeq",
+          "bracket": "(",
+          "binder": "he : p.IsOrthonormalSeq e",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:62",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(p : Seminorm \u211d E) (hp : p.IsHilbertian) {k : \u2115} (e : Fin k \u2192 E) (he : p.IsOrthonormalSeq e) (R : \u211d) (hR : 0 < R) (\u03c9 : E \u2192 \u211d) (h_linear : \u2200 (\u03b2 : Fin k \u2192 \u211d), \u03c9 (\u2211 j, \u03b2 j \u2022 e j) = \u2211 j, \u03b2 j * \u03c9 (e j)) (h_norm : \u2211 j : Fin k,"
+    },
+    {
+      "name": "PhysProof.concentrationBadSetN_measure_bound",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 719,
+      "kind": "lemma",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof._root_.Seminorm.IsHilbertian"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+          "base": "IsHilbertian",
+          "bracket": "(",
+          "binder": "_hp : p.IsHilbertian",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsOrthonormalSeq",
+          "base": "IsOrthonormalSeq",
+          "bracket": "(",
+          "binder": "_he : p.IsOrthonormalSeq e",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:62",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(\u03a6 : E \u2192 \u2102) (\u03bd : Measure (E \u2192 \u211d)) [IsProbabilityMeasure \u03bd] (h_cf_joint : \u2200 (n : \u2115) (s : Fin n \u2192 \u211d) (x : Fin n \u2192 E), \u222b \u03c9 : E \u2192 \u211d, exp (I * \u2191(\u2211 i, s i * \u03c9 (x i))) \u2202\u03bd = \u03a6 (\u2211 i, s i \u2022 x i)) (h_normalized : \u03a6 0 = 1) (d : \u2115 \u2192 "
+    },
+    {
+      "name": "Seminorm.sq_sum_orthonormal",
+      "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
+      "line": 717,
+      "kind": "lemma",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof._root_.Seminorm.IsHilbertian"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+          "base": "IsHilbertian",
+          "bracket": "(",
+          "binder": "hR : R.IsHilbertian",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsOrthonormalSeq",
+          "base": "IsOrthonormalSeq",
+          "bracket": "(",
+          "binder": "hv : R.IsOrthonormalSeq v",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:62",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(R : Seminorm \u211d E) (hR : R.IsHilbertian) {N : \u2115} (v : Fin N \u2192 E) (hv : R.IsOrthonormalSeq v) (a : Fin N \u2192 \u211d) : R (\u2211 j, a j \u2022 v j) ^ 2 = \u2211 j, a j ^ 2 := by induction N with | zero => simp | succ n ih => rw [Fin.sum_univ_c"
+    },
+    {
+      "name": "<example@808>",
+      "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
+      "line": 808,
+      "kind": "example",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof._root_.Seminorm.IsHilbertian"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+          "base": "IsHilbertian",
+          "bracket": "(",
+          "binder": "hR : R.IsHilbertian",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof._root_.Seminorm.IsOrthonormalSeq",
+          "base": "IsOrthonormalSeq",
+          "bracket": "(",
+          "binder": "hv : R.IsOrthonormalSeq v",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:62",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(R : Seminorm \u211d \u211d) (hR : R.IsHilbertian) (v : Fin 1 \u2192 \u211d) (hv : R.IsOrthonormalSeq v) : R ((3 : \u211d) \u2022 v 0) ^ 2 = 9 := by simpa only [Fin.sum_univ_one, show (3 : \u211d) ^ 2 = 9 by norm_num] using R.sq_sum_orthonormal hR v hv (f"
     },
     {
       "name": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.fixed_eq_state_of_mem_closed_convex_orbit",
@@ -3776,7 +4251,7 @@
           "bracket": "[",
           "binder": "CompactSimpleLieGroup G",
           "state": "supplied",
-          "producer_count": 13,
+          "producer_count": 16,
           "defined_at": "PhysProof/Algebra/LieGroup/CompactSimple.lean:237",
           "defined_kind": "class"
         },
@@ -3851,9 +4326,707 @@
         }
       ],
       "signature_preview": "{\u03b9 : Type*} {S : \u03b9 \u2192 Type*} [DecidableEq \u03b9] (M : NetworkMachine S) (hM : M.LocalUpdates) {i j : \u03b9} (hij : i \u2260 j) (s : \u2200 k, S k) : M.asyncStep i (M.asyncStep j s) = M.asyncStep j (M.asyncStep i s) := by simp only [Network"
+    },
+    {
+      "name": "PhysProof.minlos_extension_axiom",
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 106,
+      "kind": "theorem",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        },
+        {
+          "symbol": "PhysProof.CylindricalMeasure",
+          "base": "CylindricalMeasure",
+          "bracket": "(",
+          "binder": "\u03bc : CylindricalMeasure E",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:146",
+          "defined_kind": "structure"
+        }
+      ],
+      "signature_preview": "{E : Type*} [AddCommGroup E] [Module \u211d E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul \u211d E] [IsHilbertNuclear E] [TopologicalSpace.SeparableSpace E] (\u03bc : CylindricalMeasure E) (hcont : Continuous \u03bc.char"
+    },
+    {
+      "name": "PhysProof.minlos_extension_ofMeasure",
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 213,
+      "kind": "theorem",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        },
+        {
+          "symbol": "PhysProof.CylindricalMeasure",
+          "base": "CylindricalMeasure",
+          "bracket": "(",
+          "binder": "\u03bc : CylindricalMeasure E",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:146",
+          "defined_kind": "structure"
+        }
+      ],
+      "signature_preview": "{E : Type*} [AddCommGroup E] [Module \u211d E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul \u211d E] [IsHilbertNuclear E] [TopologicalSpace.SeparableSpace E] (\u03bc : CylindricalMeasure E) (hcont : Continuous \u03bc.char"
+    },
+    {
+      "name": "PhysProof.minlos_extension_charFn",
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 226,
+      "kind": "theorem",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        },
+        {
+          "symbol": "PhysProof.CylindricalMeasure",
+          "base": "CylindricalMeasure",
+          "bracket": "(",
+          "binder": "\u03bc : CylindricalMeasure E",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:146",
+          "defined_kind": "structure"
+        }
+      ],
+      "signature_preview": "{E : Type*} [AddCommGroup E] [Module \u211d E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul \u211d E] [IsHilbertNuclear E] [TopologicalSpace.SeparableSpace E] (\u03bc : CylindricalMeasure E) (hcont : Continuous \u03bc.char"
+    },
+    {
+      "name": "PhysProof.minlos_extension_productExtension",
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 240,
+      "kind": "theorem",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        },
+        {
+          "symbol": "PhysProof.CylindricalMeasure",
+          "base": "CylindricalMeasure",
+          "bracket": "(",
+          "binder": "\u03bc : CylindricalMeasure E",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:146",
+          "defined_kind": "structure"
+        }
+      ],
+      "signature_preview": "{E : Type*} [AddCommGroup E] [Module \u211d E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul \u211d E] [IsHilbertNuclear E] [TopologicalSpace.SeparableSpace E] (\u03bc : CylindricalMeasure E) (hcont : Continuous \u03bc.char"
+    },
+    {
+      "name": "PhysProof.minlos_extension_diracZero",
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 308,
+      "kind": "theorem",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "{E : Type*} [AddCommGroup E] [Module \u211d E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul \u211d E] [IsHilbertNuclear E] [TopologicalSpace.SeparableSpace E] : \u2203 \u03bd : Measure (WeakDual \u211d E), IsProbabilityMeasure "
+    },
+    {
+      "name": "PhysProof.extensionFun_eq",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 144,
+      "kind": "lemma",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "(d : \u2115 \u2192 E) (hd : DenseRange d) (p : \u2115 \u2192 Seminorm \u211d E) (hp_top : WithSeminorms (fun n => p n)) (\u03c9 : E \u2192 \u211d) (h\u03c9 : \u03c9 \u2208 goodPaths d p) (n : \u2115) [SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] : extensionFun d hd p \u03c9 h\u03c9 "
+    },
+    {
+      "name": "PhysProof.extensionFun_continuous",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 200,
+      "kind": "lemma",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "(d : \u2115 \u2192 E) (hd : DenseRange d) (p : \u2115 \u2192 Seminorm \u211d E) (hp_top : WithSeminorms (fun n => p n)) (\u03c9 : E \u2192 \u211d) (h\u03c9 : \u03c9 \u2208 goodPaths d p) [SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] : Continuous (extensionFun d hd p \u03c9"
+    },
+    {
+      "name": "PhysProof.extensionFun_map_add",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 274,
+      "kind": "lemma",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "(d : \u2115 \u2192 E) (hd : DenseRange d) (p : \u2115 \u2192 Seminorm \u211d E) (hp_top : WithSeminorms (fun n => p n)) (\u03c9 : E \u2192 \u211d) (h\u03c9 : \u03c9 \u2208 goodPaths d p) [SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] : \u2200 x y, extensionFun d hd p \u03c9 h\u03c9 ("
+    },
+    {
+      "name": "PhysProof.extensionFun_map_smul",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 373,
+      "kind": "lemma",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "(d : \u2115 \u2192 E) (hd : DenseRange d) (p : \u2115 \u2192 Seminorm \u211d E) (hp_top : WithSeminorms (fun n => p n)) (\u03c9 : E \u2192 \u211d) (h\u03c9 : \u03c9 \u2208 goodPaths d p) [SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] : \u2200 (r : \u211d) x, extensionFun d hd p "
+    },
+    {
+      "name": "PhysProof.extensionCLM_eq_on_dense",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 483,
+      "kind": "theorem",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "[SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] (d : \u2115 \u2192 E) (hd : DenseRange d) (p : \u2115 \u2192 Seminorm \u211d E) (hp_top : WithSeminorms (fun n => p n)) (\u03c9 : E \u2192 \u211d) (h\u03c9 : \u03c9 \u2208 goodPaths d p) (n : \u2115) : (extensionCLM d hd p hp_t"
+    },
+    {
+      "name": "PhysProof.embed_mem_goodPaths",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 493,
+      "kind": "lemma",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "[SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] (d : \u2115 \u2192 E) (p : \u2115 \u2192 Seminorm \u211d E) (hp_top : WithSeminorms (fun n => p n)) (l : WeakDual \u211d E) : weakDualEmbed E l \u2208 goodPaths d p := by constructor \u00b7 simp only [qLinea"
+    },
+    {
+      "name": "PhysProof.extensionCLM_embed",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 528,
+      "kind": "lemma",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "[SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] (d : \u2115 \u2192 E) (hd : DenseRange d) (p : \u2115 \u2192 Seminorm \u211d E) (hp_top : WithSeminorms (fun n => p n)) (l : WeakDual \u211d E) : extensionCLM d hd p hp_top (weakDualEmbed E l) (emb"
+    },
+    {
+      "name": "PhysProof.measurable_eval_comp_projection",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 576,
+      "kind": "lemma",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "[SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] (f : E) : Measurable (fun \u03c9 : E \u2192 \u211d => (measurableProjection (E := E) \u03c9 : E \u2192L[\u211d] \u211d) f) := by set d := denseSeq E set p := (IsHilbertNuclear.nuclear_hilbert_embeddings"
+    },
+    {
+      "name": "PhysProof.measurable_measurableProjection",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 639,
+      "kind": "theorem",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "[SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] : Measurable (measurableProjection (E := E)) := by rw [measurable_iff_comap_le"
+    },
+    {
+      "name": "PhysProof.projection_embed_eq",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 656,
+      "kind": "lemma",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "[SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] : (measurableProjection (E := E)) \u2218 weakDualEmbed E = id := by ext l simp only [Function.comp_apply, id_eq] have hp_top : WithSeminorms (fun n => (IsHilbertNuclear.nuc"
+    },
+    {
+      "name": "PhysProof.qLinearPaths_ae",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 697,
+      "kind": "theorem",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "[SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] (\u03a6 : E \u2192 \u2102) (\u03bd : Measure (E \u2192 \u211d)) [IsProbabilityMeasure \u03bd] (h_cf_joint : \u2200 (n : \u2115) (s : Fin n \u2192 \u211d) (x : Fin n \u2192 E), \u222b \u03c9 : E \u2192 \u211d, exp (I * \u2191(\u2211 i, s i * \u03c9 (x i))) \u2202\u03bd = \u03a6"
+    },
+    {
+      "name": "PhysProof.boundedPaths_tail_bound",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 775,
+      "kind": "lemma",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "[SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] (\u03a6 : E \u2192 \u2102) (\u03bd : Measure (E \u2192 \u211d)) [IsProbabilityMeasure \u03bd] (h_cf_cont : Continuous \u03a6) (h_cf_joint : \u2200 (n : \u2115) (s : Fin n \u2192 \u211d) (x : Fin n \u2192 E), \u222b \u03c9 : E \u2192 \u211d, exp (I * \u2191("
+    },
+    {
+      "name": "PhysProof.boundedPaths_ae",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 828,
+      "kind": "theorem",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "[SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] (\u03a6 : E \u2192 \u2102) (\u03bd : Measure (E \u2192 \u211d)) [IsProbabilityMeasure \u03bd] (h_cf_cont : Continuous \u03a6) (h_cf_joint : \u2200 (n : \u2115) (s : Fin n \u2192 \u211d) (x : Fin n \u2192 E), \u222b \u03c9 : E \u2192 \u211d, exp (I * \u2191("
+    },
+    {
+      "name": "PhysProof.goodPaths_ae",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 863,
+      "kind": "lemma",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "[SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] (\u03a6 : E \u2192 \u2102) (\u03bd : Measure (E \u2192 \u211d)) [IsProbabilityMeasure \u03bd] (h_cf_joint : \u2200 (n : \u2115) (s : Fin n \u2192 \u211d) (x : Fin n \u2192 E), \u222b \u03c9 : E \u2192 \u211d, exp (I * \u2191(\u2211 i, s i * \u03c9 (x i))) \u2202\u03bd = \u03a6"
+    },
+    {
+      "name": "PhysProof.projection_ae_eq",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 888,
+      "kind": "theorem",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "[SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] (\u03a6 : E \u2192 \u2102) (\u03bd : Measure (E \u2192 \u211d)) [IsProbabilityMeasure \u03bd] (h_cf_joint : \u2200 (n : \u2115) (s : Fin n \u2192 \u211d) (x : Fin n \u2192 E), \u222b \u03c9 : E \u2192 \u211d, exp (I * \u2191(\u2211 i, s i * \u03c9 (x i))) \u2202\u03bd = \u03a6"
+    },
+    {
+      "name": "PhysProof.isProbabilityMeasure_map_projection",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 1000,
+      "kind": "lemma",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "[SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] (\u03bd : Measure (E \u2192 \u211d)) [IsProbabilityMeasure \u03bd] : IsProbabilityMeasure (\u03bd.map (measurableProjection (E := E))) := Measure.isProbabilityMeasure_map measurable_measurable"
+    },
+    {
+      "name": "PhysProof.charFunctional_map_projection",
+      "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+      "line": 1006,
+      "kind": "lemma",
+      "tier": "instance_premise_no_instance",
+      "severity": "low",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [],
+      "placeholder_only": [],
+      "class_without_instance": [
+        "PhysProof.IsHilbertNuclear"
+      ],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.IsHilbertNuclear",
+          "base": "IsHilbertNuclear",
+          "bracket": "[",
+          "binder": "IsHilbertNuclear E",
+          "state": "class-without-instance",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+          "defined_kind": "class"
+        }
+      ],
+      "signature_preview": "[SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] (\u03a6 : E \u2192 \u2102) (\u03bd : Measure (E \u2192 \u211d)) [IsProbabilityMeasure \u03bd] (h_cf_joint : \u2200 (n : \u2115) (s : Fin n \u2192 \u211d) (x : Fin n \u2192 E), \u222b \u03c9 : E \u2192 \u211d, exp (I * \u2191(\u2211 i, s i * \u03c9 (x i))) \u2202\u03bd = \u03a6"
     }
   ],
   "orphan_symbols": [
+    {
+      "symbol": "PhysProof.IsHilbertNuclear",
+      "base": "IsHilbertNuclear",
+      "state": "class-without-instance",
+      "defined_kind": "class",
+      "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:77",
+      "consumer_count": 22,
+      "producer_count": 2,
+      "is_opaque_prop": false
+    },
+    {
+      "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
+      "base": "IsHilbertian",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Analysis/Measure/CylindricalBasic.lean:53",
+      "consumer_count": 15,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
     {
       "symbol": "PhysProof.HorizontalLiftOdeExistenceProperty",
       "base": "HorizontalLiftOdeExistenceProperty",
@@ -4286,41 +5459,45 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 296,
-    "total_occurrences": 12017,
+    "distinct_symbols": 311,
+    "total_occurrences": 12719,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        985
+        1073
       ],
       [
         "Finset",
-        822
+        827
       ],
       [
         "List",
-        818
+        825
       ],
       [
         "Set",
-        535
+        540
       ],
       [
         "Measurable",
-        509
+        510
       ],
       [
         "E",
-        445
+        503
       ],
       [
         "Fintype",
-        363
+        364
       ],
       [
         "NormedAddCommGroup",
         357
+      ],
+      [
+        "Matrix",
+        354
       ],
       [
         "Nat",
@@ -4328,7 +5505,7 @@
       ],
       [
         "EuclideanSpace",
-        336
+        339
       ],
       [
         "InnerProductSpace",
@@ -4339,20 +5516,16 @@
         281
       ],
       [
-        "Matrix",
-        275
+        "TopologicalSpace",
+        248
+      ],
+      [
+        "Measure",
+        241
       ],
       [
         "CompleteSpace",
         230
-      ],
-      [
-        "TopologicalSpace",
-        228
-      ],
-      [
-        "Measure",
-        211
       ],
       [
         "MeasurableSet",
@@ -4360,7 +5533,7 @@
       ],
       [
         "DecidableEq",
-        193
+        194
       ],
       [
         "NeZero",
@@ -4368,7 +5541,7 @@
       ],
       [
         "Continuous",
-        153
+        170
       ],
       [
         "Bool",
@@ -4376,7 +5549,7 @@
       ],
       [
         "Group",
-        124
+        126
       ],
       [
         "Option",
@@ -4403,18 +5576,18 @@
         95
       ],
       [
-        "IsFiniteMeasure",
+        "C",
         82
       ],
       [
-        "C",
-        81
+        "IsFiniteMeasure",
+        82
       ]
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 164,
-    "total_occurrences": 4674,
+    "distinct_symbols": 173,
+    "total_occurrences": 4845,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4423,7 +5596,7 @@
       ],
       [
         "L",
-        307
+        309
       ],
       [
         "State",
@@ -4439,11 +5612,15 @@
       ],
       [
         "K",
-        125
+        126
       ],
       [
         "F",
-        95
+        103
+      ],
+      [
+        "SpinLabel",
+        94
       ],
       [
         "Stmt",
@@ -4470,12 +5647,16 @@
         70
       ],
       [
+        "SpecialUnitaryGroup",
+        66
+      ],
+      [
         "S2",
         64
       ],
       [
-        "SpinLabel",
-        60
+        "SchwartzSpace4",
+        59
       ],
       [
         "QuaternionSphere",
@@ -4484,14 +5665,6 @@
       [
         "unitary",
         57
-      ],
-      [
-        "Test",
-        56
-      ],
-      [
-        "SpecialUnitaryGroup",
-        54
       ],
       [
         "domain",
@@ -4514,8 +5687,16 @@
         41
       ],
       [
+        "Module",
+        40
+      ],
+      [
         "Spacetime",
         40
+      ],
+      [
+        "unitaryGroup",
+        39
       ],
       [
         "Activation",
@@ -4528,14 +5709,6 @@
       [
         "Q",
         36
-      ],
-      [
-        "Itinerary",
-        36
-      ],
-      [
-        "unitaryGroup",
-        35
       ]
     ]
   },
@@ -4597,27 +5770,29 @@
     ]
   },
   "stats": {
-    "files_scanned": 844,
-    "declarations_parsed": 24289,
-    "prop_valued_defs": 129,
-    "prop_def_unfoldings": 147,
-    "definition_sites": 5511,
-    "producer_symbols": 1740,
-    "theorems_with_premises": 9863,
+    "files_scanned": 872,
+    "declarations_parsed": 25180,
+    "prop_valued_defs": 130,
+    "prop_def_unfoldings": 149,
+    "definition_sites": 5628,
+    "producer_symbols": 1762,
+    "theorems_with_premises": 10336,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 4674,
+    "data_alias_premises_skipped": 4845,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
-    "findings_total": 87,
+    "findings_total": 124,
     "by_tier": {
-      "unreachable_theorem": 24,
-      "premise_currently_unsuppliable": 63
+      "unreachable_theorem": 35,
+      "premise_currently_unsuppliable": 67,
+      "instance_premise_no_instance": 22
     },
     "by_severity": {
-      "high": 24,
-      "medium": 63
+      "high": 35,
+      "medium": 67,
+      "low": 22
     },
-    "closed_unreachable": 24,
+    "closed_unreachable": 35,
     "done_and_unreachable": 6
   }
 }

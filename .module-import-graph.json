@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T14:46:14.462304+00:00",
+  "generated": "2026-10-20T19:17:45.670888+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -6961,8 +6961,16 @@
       "to": "PhysProof.Validation.Falsifiability"
     },
     {
+      "from": "PhysProof.Validation.CosmologyGravity.GW250114RingdownTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.CosmologyGravity.GravitationalWaveTest",
       "to": "PhysProof.Validation.TestablePrediction"
+    },
+    {
+      "from": "PhysProof.Validation.CosmologyGravity.GravitationalWaveTest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.CosmologyGravity.HawkingRadiatedEnergy",
@@ -6983,6 +6991,10 @@
     {
       "from": "PhysProof.Validation.CosmologyGravity.PrecisionGRTest",
       "to": "PhysProof.Validation.TestablePrediction"
+    },
+    {
+      "from": "PhysProof.Validation.CosmologyGravity.PrecisionGRTest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.CrossValidation",
@@ -7909,6 +7921,10 @@
       "to": "PhysProof.Physics.Quantum.BekensteinBound"
     },
     {
+      "from": "PhysProof.Validation.QuantumGravity.BekensteinTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.QuantumGravity.BenincasaDowkerTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -8111,6 +8127,10 @@
     {
       "from": "PhysProof.Validation.QuantumInfo.HBTCoherenceTest",
       "to": "PhysProof.Validation.TestablePrediction"
+    },
+    {
+      "from": "PhysProof.Validation.QuantumInfo.HBTCoherenceTest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.QuantumInfo.HOMDipTest",
@@ -8567,13 +8587,13 @@
   ],
   "stats": {
     "node_count": 872,
-    "edge_count": 1922,
+    "edge_count": 1927,
     "external_count": 484,
-    "total_bytes": 24765211,
-    "avg_bytes_per_module": 28400.5,
+    "total_bytes": 24807888,
+    "avg_bytes_per_module": 28449.4,
     "root_count": 151,
     "leaf_count": 58,
-    "max_fan_in": 303,
+    "max_fan_in": 308,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 21,
@@ -8760,7 +8780,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        303
+        308
       ],
       [
         "PhysProof.Validation.TestablePrediction",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T14:46:19.629262+00:00",
+  "generated": "2026-10-20T19:17:50.986844+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1799,7 +1799,7 @@
     {
       "name": "bekensteinHawkingEntropy_pos",
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 263,
+      "line": 264,
       "unused": [
         "hM"
       ],
@@ -2863,6 +2863,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [windowJoint_formula _ _ _ _ _ (by positivity)]   have h2 (d : \u211d) : cosineWindow a ((N:\u211d)*(2*Real.pi)) 2 d = 0 := by     simpa using cosineWindow_period"
+    },
+    {
+      "name": "g2_fock_n_eq",
+      "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+      "line": 714,
+      "unused": [
+        "hN"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hN0 : (N : \u211d) \u2260 0 := by positivity   unfold g2Fock   field_simp"
     },
     {
       "name": "gapDetectorBitmap_correct",
@@ -5326,10 +5338,10 @@
     }
   ],
   "stats": {
-    "total_findings": 432,
+    "total_findings": 433,
     "findings_with_3plus": 21,
     "high_confidence": 15,
-    "low_confidence": 417,
+    "low_confidence": 418,
     "high_confidence_3plus": 3
   }
 }

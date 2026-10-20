@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T08:45:36.083553",
+  "generated": "2026-10-20T13:16:06.804367",
   "total_scored": 8,
   "frontier_count": 0,
   "targets": [
@@ -9,9 +9,9 @@
       "line": 1620,
       "kind": "theorem",
       "difficulty": "hard",
-      "score": 43,
+      "score": 61,
       "components": {
-        "base": 53,
+        "base": 71,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -29,69 +29,9 @@
       "line": 1598,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 42,
+      "score": 60,
       "components": {
-        "base": 52,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
-      "name": "self_verification_chain",
-      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 574,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 38,
-      "components": {
-        "base": 48,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
-      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 587,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 32,
-      "components": {
-        "base": 42,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
-      "name": "uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 403,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 28,
-      "components": {
-        "base": 38,
+        "base": 70,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -109,9 +49,49 @@
       "line": 2068,
       "kind": "theorem",
       "difficulty": "very-hard",
-      "score": 18,
+      "score": 54,
       "components": {
-        "base": 28,
+        "base": 64,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
+      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 587,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 50,
+      "components": {
+        "base": 60,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
+      "name": "self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 574,
+      "kind": "theorem",
+      "difficulty": "very-hard",
+      "score": 44,
+      "components": {
+        "base": 54,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -129,9 +109,9 @@
       "line": 198,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 4,
+      "score": 40,
       "components": {
-        "base": 14,
+        "base": 50,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -149,9 +129,29 @@
       "line": 60,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": -6,
+      "score": 30,
       "components": {
-        "base": 4,
+        "base": 40,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
+      "name": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 403,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 4,
+      "components": {
+        "base": 14,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,

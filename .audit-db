@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T07:56:39.877821",
+  "generated": "2026-10-20T12:33:42.550224",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 844,
+    "files_audited": 872,
     "files_with_findings": 15,
-    "files_clean": 829,
+    "files_clean": 857,
     "integrity_avg": 98
   },
   "findings": [
@@ -167,25 +167,22 @@
       "declaration": "os1VanishingRate_tendsto_zero"
     },
     {
-      "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice",
+      "type": "axiom-trace:",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1842,
-      "declaration": "freeScalarField_twoPoint"
+      "line": 2335,
+      "declaration": "freeScalarField_locality_iff_im_massShell_inner_eq_zero"
     },
     {
-      "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice",
+      "type": "axiom-trace:",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1846,
-      "declaration": "freeScalarField_twoPoint"
+      "line": 2339,
+      "declaration": "freeScalarField_locality_iff_im_massShell_inner_eq_zero"
     },
     {
-      "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice",
+      "type": "axiom-trace:",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1850,
-      "declaration": "freeScalarField_twoPoint"
+      "line": 2343,
+      "declaration": "freeScalarField_locality_iff_im_massShell_inner_eq_zero"
     },
     {
       "type": "axiom-trace",

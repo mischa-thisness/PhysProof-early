@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-20T08:46:46-06:00 -->
+<!-- Last updated: 2026-10-20T13:20:08-06:00 -->
 
 ## Current Project State
 
@@ -50,13 +50,13 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       978 sessions
+       979 sessions
 
 ### Next Priority
-From `JOURNAL/session-978.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-979.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-1. **Charter Layer 9 (`ScalarField.lean` / `PauliJordan.lean`):** Prove Lorentz invariance and oddness of the one-particle mass-shell inner product $\operatorname{Im}\langle\tilde{f}, \tilde{g}\rangle$ so that spacelike-separated test functions satisfy $\operatorname{Im}\langle\tilde{f}, \tilde{g}\rangle = 0$, retiring `freeScalarField_locality_axiom` via `freeScalarField_locality_iff_im_massShell_inner_eq_zero`.
+1. **Experimental Validation Derivations Wave 2 (Session 980):** Attack the remaining 8 QuantumInfo `*Bridge.lean` files (`AharonovBohmLocalDetectionBridge.lean`, `AharonovBohmPhaseChannelBridge.lean`, `QDAttemptedTrialsBridge.lean`, `QDBiseparableBridge.lean`, `QDBranchingBBridge.lean`, `QDDensityWitnessBridge.lean`, `QDReadoutBridge.lean`, `QDRepeatedWitnessBridge.lean`) plus core ParticlePhysics, CondensedMatter, and CosmologyGravity test modules (`BellTest.lean`, `CHSHLoopholeFreeTest.lean`, `JosephsonTest.lean`, `QuantumHallTest.lean`, `CasimirTest.lean`, `PlanckTest.lean`, `BlackHoleEntropyTest.lean`, `PageWoottersTest.lean`, `QuantumMetrologyTest.lean`) with 4 parallel subagents to push `files_with` past `105/142` and `derived` past `220`.
 - …(truncated — see the journal)
 
-No open decision is recorded for session 978 in `JOURNAL/continuity/`.
+No open decision is recorded for session 979 in `JOURNAL/continuity/`.
 50 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.
