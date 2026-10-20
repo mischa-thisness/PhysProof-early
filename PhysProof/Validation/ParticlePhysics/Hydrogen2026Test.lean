@@ -416,4 +416,52 @@ theorem hydrogen_refutes_finite_mass_band :
   norm_num [hydrogenFiniteMassBand, hydrogen_1s_2s, hydrogen_2s_6p_2026] at hb
 
 assert_pure_kernel hydrogen_refutes_finite_mass_band
+
+/-- **One-body Coulomb–Dirac shift and remaining 1.062 GHz residual match derived bounds.**
+    Conjoins the derived relativistic shift bracket `[4.323419 GHz, 4.323422 GHz]`
+    (`hydrogen_dirac_correction_bounds`), the remaining discrepancy bracket
+    `[1.062022 GHz, 1.062026 GHz]` (`hydrogen_additional_correction_required`),
+    and the refutations of the pure one-body Dirac and finite-mass bands. -/
+theorem h2026_dirac_shift_and_residual_matches_derived :
+    (∀ x nu12 : ℝ, CoulombDirac.couplingBox x → nu12 ∈ hydrogen_1s_2s.interval →
+      (4323419000 : ℝ) ≤ (CoulombDirac.transitionRatio x - 8 / 27) * nu12 ∧
+        (CoulombDirac.transitionRatio x - 8 / 27) * nu12 ≤ 4323422000) ∧
+    (∀ x nu12 nu26 : ℝ, CoulombDirac.couplingBox x →
+      nu12 ∈ hydrogen_1s_2s.interval → nu26 ∈ hydrogen_2s_6p_2026.interval →
+      (1062022000 : ℝ) ≤ nu26 - CoulombDirac.transitionRatio x * nu12 ∧
+        nu26 - CoulombDirac.transitionRatio x * nu12 ≤ 1062026000) ∧
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenDiracBand ∧
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenFiniteMassBand :=
+  ⟨fun _ _ => hydrogen_dirac_correction_bounds,
+   fun _ _ _ => hydrogen_additional_correction_required,
+   hydrogen2026_refutes_dirac_band,
+   hydrogen_refutes_finite_mass_band⟩
+
+#check h2026_dirac_shift_and_residual_matches_derived
+assert_pure_kernel h2026_dirac_shift_and_residual_matches_derived
+
+/-- **Rydberg 8/27 two-transition ratio and exact residual interval match derived budget.**
+    Conjoins the derived algebraic `8/27` ratio between `2S–6P` and `1S–2S`
+    (`rydberg_two_transition_ratio`), the exact rational residual interval
+    (`hydrogen_residual_interval_exact`), and the refutation of the leading
+    uncorrected Rydberg band (`hydrogen2026_refutes_leading_band`). -/
+theorem h2026_rydberg_ratio_and_budget_matches_derived :
+    (∀ R : ℚ,
+      rydbergTransition R 2 6 (by norm_num) (by norm_num) =
+        (8 / 27 : ℚ) * rydbergTransition R 1 2 (by norm_num) (by norm_num)) ∧
+    hydrogenCorrectionResidualBand =
+      Set.Icc (145406982138 / 27 : ℝ) (145407008234 / 27 : ℝ) ∧
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenLeadingBand :=
+  ⟨rydberg_two_transition_ratio,
+   hydrogen_residual_interval_exact,
+   hydrogen2026_refutes_leading_band⟩
+
+#check h2026_rydberg_ratio_and_budget_matches_derived
+assert_pure_kernel h2026_rydberg_ratio_and_budget_matches_derived
+
+example :
+    hydrogenCorrectionResidualBand =
+      Set.Icc (145406982138 / 27 : ℝ) (145407008234 / 27 : ℝ) :=
+  h2026_rydberg_ratio_and_budget_matches_derived.2.1
+
 end PhysProof

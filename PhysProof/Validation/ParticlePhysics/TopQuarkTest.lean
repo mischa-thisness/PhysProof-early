@@ -478,4 +478,58 @@ theorem top_quark_long_chain_yukawa_hierarchy_falsifier :
 
 #check top_quark_long_chain_yukawa_hierarchy_falsifier
 
+/-- **LHC Run-1 top-quark combinations match derived Fermi-Yukawa band and 4-way overlap.**
+    Proves that the top Yukawa squared `2 √2 G_F m_t²` evaluated at the ATLAS+CMS
+    joint combination (`top_mass_cms = 172.52 GeV`) lands in `[0.981, 0.983]`, and
+    conjoins the `[172, 173]` / `[172, 174]` consistency certificates and 4-way
+    interval overlap (`top_mass_all_four_overlap`). -/
+theorem top_quark_lhc_combinations_matches_derived :
+    2 * Real.sqrt 2 * fermiConstant_GeVm2 * ((top_mass_cms.value : ℝ)) ^ 2 ∈
+      Set.Icc (981/1000 : ℝ) (983/1000) ∧
+    (top_mass_cms.consistentWith (Set.Icc (172 : ℝ) 173) ∧
+     top_mass_atlas.consistentWith (Set.Icc (172 : ℝ) 173)) ∧
+    (top_mass_atlas_7_8_tev.consistentWith (Set.Icc (172 : ℝ) 174) ∧
+     top_mass_atlas_7_8_tev.consistentWith (Set.Icc (150 : ℝ) 200)) ∧
+    (∃ m : ℝ,
+      m ∈ top_mass_cms.interval ∧
+      m ∈ top_mass_atlas.interval ∧
+      m ∈ top_mass_atlas_7_8_tev.interval ∧
+      m ∈ top_mass_world.interval) := by
+  refine ⟨?_, top_mass_cms_atlas_consistent,
+          top_mass_atlas_7_8_tev_consistent, top_mass_all_four_overlap⟩
+  unfold fermiConstant_GeVm2
+  have h2lo : (14142 / 10000 : ℝ) ≤ Real.sqrt 2 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2hi : Real.sqrt 2 ≤ 14143 / 10000 := by
+    rw [show (14143 / 10000 : ℝ) = Real.sqrt ((14143 / 10000) ^ 2) from
+      (Real.sqrt_sq (by norm_num)).symm]
+    exact Real.sqrt_le_sqrt (by norm_num)
+  simp only [top_mass_cms, Set.mem_Icc]
+  push_cast
+  constructor <;> linarith
+
+#check @top_quark_lhc_combinations_matches_derived
+assert_no_sorry top_quark_lhc_combinations_matches_derived
+
+/-- **Top Yukawa squared 2 (m_t / v)² from VEV literal matches derived Fermi band.**
+    Proves that the direct VEV-ratio formula `2 (m_t / v)²` lands in the same
+    `[0.982, 0.983]` band as `topYukawaSq_derived`, conjoined with the exact VEV
+    divisor identity `(24622 / 100 : ℚ) = higgs_vev.value` (`top_yukawa_divisor_locked`)
+    and `TestablePrediction.isConsistent (alpha := TopQuarkMassTest)`. -/
+theorem top_quark_yukawa_vev_identity_matches_derived :
+    2 * ((top_mass_world.value : ℝ) / (higgs_vev.value : ℝ)) ^ 2 ∈
+      Set.Icc (982/1000 : ℝ) (983/1000) ∧
+    (24622 / 100 : ℚ) = higgs_vev.value ∧
+    TestablePrediction.isConsistent (alpha := TopQuarkMassTest) := by
+  refine ⟨?_, top_yukawa_divisor_locked, topQuarkMassTest_consistent⟩
+  simp only [top_mass_world, higgs_vev, Set.mem_Icc]
+  norm_num
+
+#check @top_quark_yukawa_vev_identity_matches_derived
+assert_no_sorry top_quark_yukawa_vev_identity_matches_derived
+
+example :
+    2 * ((top_mass_world.value : ℝ) / (higgs_vev.value : ℝ)) ^ 2 ∈
+      Set.Icc (982/1000 : ℝ) (983/1000) :=
+  top_quark_yukawa_vev_identity_matches_derived.1
+
 end PhysProof

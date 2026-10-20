@@ -572,4 +572,53 @@ example (g : ℝ) (N : ℕ) :
     massGap_2D_SUN g N = g ^ 2 * killingFormCoefficient_SUN N / 4 := by
   unfold massGap_2D_SUN killingFormCoefficient_SUN; ring
 
+/-- **Exact 2D Yang–Mills mass gaps for SU(2) and SU(3) match derived transfer-matrix spectrum.**
+    Conjoins the exact `g = 1` mass-gap locks for `SU(2)` (`Δ = 1`) and `SU(3)`
+    (`Δ = 3/2`) (`mass_gap_2d_su2_g1_lock`, `mass_gap_2d_su3_g1_lock`) with the
+    transfer-matrix eigenvalue ratio identity
+    `-log(λ₁ / λ₀) = massGap_2D_SU2 g` (`transferMatrix_gap_eq_massGap`). -/
+theorem cqft_val_mass_gap_2d_matches_derived :
+    (massGap_2D_SUN 1 2 = 1 ∧ 0 < massGap_2D_SUN 1 2) ∧
+    (massGap_2D_SUN 1 3 = 3 / 2 ∧ 0 < massGap_2D_SUN 1 3) ∧
+    (∀ g : ℝ,
+      -Real.log (transferMatrixEigenvalue_SU2 g 1 / transferMatrixEigenvalue_SU2 g 0) =
+        massGap_2D_SU2 g) :=
+  ⟨mass_gap_2d_su2_g1_lock,
+   mass_gap_2d_su3_g1_lock,
+   transferMatrix_gap_eq_massGap⟩
+
+#check @cqft_val_mass_gap_2d_matches_derived
+assert_pure_kernel cqft_val_mass_gap_2d_matches_derived
+
+/-- **Bakry–Émery curvature, Killing form, Balaban 2^{4k} RG cancellation, and KP margin match derived formulas.**
+    Conjoins the Lie-algebraic identities `ρ(SU(N)) = B(SU(N)) / 8` and
+    `Δ_2D(g, N) = g² B(SU(N)) / 4`, the Balaban `d = 4` RG-scale invariance
+    `linkDecayProduct 4 vol k = 4 vol⁴`, and the Kotecký–Preiss convergence
+    margin `0 < kpMargin 2 4`. -/
+theorem cqft_val_curvature_and_rg_scaling_matches_derived :
+    (∀ N : ℕ, bakryEmeryCurvature_SUN N = killingFormCoefficient_SUN N / 8) ∧
+    (∀ (g : ℝ) (N : ℕ), massGap_2D_SUN g N = g ^ 2 * killingFormCoefficient_SUN N / 4) ∧
+    (∀ (vol : ℝ) (k : ℕ), linkDecayProduct 4 vol k = 4 * vol ^ (4 : ℝ)) ∧
+    0 < kpMargin 2 4 := by
+  refine ⟨?_, ?_, linkDecayProduct_independent_of_k 4, ?_⟩
+  · intro N
+    unfold bakryEmeryCurvature_SUN killingFormCoefficient_SUN
+    ring
+  · intro g N
+    unfold massGap_2D_SUN killingFormCoefficient_SUN
+    ring
+  · apply kpMargin_pos (by norm_num : (0 : ℝ) < 4)
+    rw [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num, Real.log_pow]
+    have hlog2 : Real.log 2 < 1 := by
+      rw [Real.log_lt_iff_lt_exp (by norm_num : (0 : ℝ) < 2)]
+      exact Real.exp_one_gt_two
+    push_cast
+    linarith
+
+#check @cqft_val_curvature_and_rg_scaling_matches_derived
+assert_pure_kernel cqft_val_curvature_and_rg_scaling_matches_derived
+
+example : 0 < kpMargin 2 4 :=
+  cqft_val_curvature_and_rg_scaling_matches_derived.2.2.2
+
 end
