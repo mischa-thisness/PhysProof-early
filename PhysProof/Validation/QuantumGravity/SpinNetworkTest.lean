@@ -477,4 +477,57 @@ theorem meissner_calibrated_area_gap_positive
 
 #check meissner_calibrated_area_gap_positive
 
+/-- The formal SU(2) representation dimension `spinDim 1 = 2` and Casimir
+    eigenvalue `casimirEigenvalue 1 = 3 / 4` (from
+    `PhysProof.Foundations.Pregeometry.SpinNetwork`) match the recorded
+    `lqg_min_nonzero_spin_label` and `lqg_spin_half_casimir` measurement
+    intervals, determine the LQG area gap
+    `area_gap gamma_lP2 = 8 π gamma_lP2 √(lqg_spin_half_casimir.value)`, and
+    satisfy `LQGMinSpinTest` and `LQGSpinHalfCasimirTest` consistency. -/
+theorem lqg_spin_half_casimir_matches_derived (gamma_lP2 : ℝ) :
+    spinDim 1 = 2 ∧
+    (1 : ℝ) ∈ lqg_min_nonzero_spin_label.interval ∧
+    (casimirEigenvalue 1 : ℝ) ∈ lqg_spin_half_casimir.interval ∧
+    area_gap gamma_lP2 =
+      8 * Real.pi * gamma_lP2 * Real.sqrt (lqg_spin_half_casimir.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := LQGMinSpinTest) ∧
+    TestablePrediction.isConsistent (alpha := LQGSpinHalfCasimirTest) := by
+  refine ⟨lqg_min_nonzero_spin_label_dim_matches, ?_, ?_, ?_,
+    lqgMinSpinTest_consistent, lqgSpinHalfCasimirTest_consistent⟩
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [lqg_min_nonzero_spin_label]
+  · rw [lqg_spin_half_casimir_matches, Measurement.interval, Set.mem_Icc]
+    simp [lqg_spin_half_casimir]
+  · unfold area_gap
+    simp [lqg_spin_half_casimir]
+
+/-- Across every Barbero-Immirzi parameter
+    `γ ∈ lqg_barbero_immirzi_parameter.interval` (`[0.2365, 0.2385]`) and any
+    positive Planck-area scale `ell_P_sq > 0`, the LQG area gap
+    `area_gap (γ · ell_P_sq)` is strictly positive, equals the single spin-1/2
+    edge eigenvalue `areaEigenvalue (γ · ell_P_sq) [1]`, and `γ` strictly
+    exceeds the superseded ABCK 1998 closed form `ln 2 / (π √3)`, alongside
+    `LQGBarberoImmirziTest` consistency. -/
+theorem lqg_meissner_area_gap_matches_derived :
+    (∀ γ ∈ lqg_barbero_immirzi_parameter.interval, ∀ ell_P_sq : ℝ, 0 < ell_P_sq →
+      0 < area_gap (γ * ell_P_sq) ∧
+      area_gap (γ * ell_P_sq) = areaEigenvalue (γ * ell_P_sq) [1] ∧
+      Real.log 2 / (Real.pi * Real.sqrt 3) < γ) ∧
+    TestablePrediction.isConsistent (alpha := LQGBarberoImmirziTest) := by
+  refine ⟨?_, lqgBarberoImmirziTest_consistent⟩
+  intro γ hγ ell_P_sq hell
+  rw [Measurement.interval, Set.mem_Icc] at hγ
+  have hγ_pos : 0 < γ := by
+    simp only [lqg_barbero_immirzi_parameter] at hγ
+    linarith [hγ.1]
+  have habck := abck_gamma_outside_meissner_band
+  refine ⟨area_gap_pos (mul_pos hγ_pos hell), area_gap_eq (γ * ell_P_sq), ?_⟩
+  linarith [habck, hγ.1]
+
+#check lqg_spin_half_casimir_matches_derived
+#check lqg_meissner_area_gap_matches_derived
+
+assert_pure_kernel lqg_spin_half_casimir_matches_derived
+assert_pure_kernel lqg_meissner_area_gap_matches_derived
+
 end PhysProof
