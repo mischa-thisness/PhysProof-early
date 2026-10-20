@@ -952,7 +952,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LieGroup.lean" target="_blank" rel="noopener">LieGroup.lean</a>, <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LeftInvariantDerivation.lean" target="_blank" rel="noopener">LeftInvariantDerivation.lean</a>, <code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Algebra/LieGroup/SU2Irreps.lean
 
 ## Representation / irreducible representation {#representation-theory}
 
@@ -1432,7 +1432,7 @@ Source review needs renewal · source changed: PhysProof/Physics/GUT/StandardMod
 <p class="entry-references">Source review: <a href="https://www.math.ucdavis.edu/~bxn/introduction_to_qss-lecture4-su2.pdf" target="_blank" rel="noopener">introduction_to_qss-lecture4-su2.pdf</a>, <code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Algebra/LieGroup/SU2Irreps.lean
 
 ## Spin / spinor {#spin-spinor}
 
@@ -1442,7 +1442,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://www.math.ucdavis.edu/~bxn/introduction_to_qss-lecture4-su2.pdf" target="_blank" rel="noopener">introduction_to_qss-lecture4-su2.pdf</a>, <code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Algebra/LieGroup/SU2Irreps.lean
 
 ## General relativity / Einstein equations {#general-relativity}
 

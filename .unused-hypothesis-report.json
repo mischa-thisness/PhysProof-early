@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T23:41:25.403457+00:00",
+  "generated": "2026-10-20T14:46:19.629262+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -104,6 +104,18 @@
       "confidence": "high",
       "self_annotated": true,
       "proof_preview": "by      rw [\u2190 h\u0398_intertwines a w hw]      exact \u0398.antiunitary v (qft.poincareRep (a, 1) w)"
+    },
+    {
+      "name": "eigenvalues\u2080_of_eq_real_smul",
+      "file": "PhysProof/Analysis/Hermitian/PositiveScaling.lean",
+      "line": 94,
+      "unused": [
+        "hBA"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "high",
+      "self_annotated": false,
+      "proof_preview": "by   subst B   exact eigenvalues\u2080_real_smul hA hc i"
     },
     {
       "name": "envariance_equal_coefficients",
@@ -1917,6 +1929,30 @@
       "proof_preview": "by   have hT := hsa.isSymmetric      set V := Submodule.span \u2102     (Set.range fun (j : Fin (k + 1)) =>       hT.eigenvectorBasis (rfl : Module.finrank \u2102 H = Mod"
     },
     {
+      "name": "bottom_gap_of_count_eq_one",
+      "file": "PhysProof/Analysis/Hermitian/FiniteGapMesh.lean",
+      "line": 122,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   classical   obtain \u27e8j, hj\u27e9 := Finset.card_eq_one.mp hc   have hjmem : j \u2208 univ.filter (fun i => f i < t) := by rw [hj]; simp   have hjlt := (mem_filter.mp "
+    },
+    {
+      "name": "bound_on_good_set",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 335,
+      "unused": [
+        "hR"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [h_linear]      have h_parseval := Seminorm.sq_sum_orthonormal p hp e he \u03b2      have h_cs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ \u03b2 (fun j => \u03c9 (e"
+    },
+    {
       "name": "boundedPaddedTrace",
       "file": "PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean",
       "line": 410,
@@ -2049,6 +2085,18 @@
       "proof_preview": "by                                       refine \u27e8max 1 \u2191(X \u222a Y).card,     lt_max_of_lt_left one_pos, ?_\u27e9   have hd1 : d \u2264 1 := _hdist   unfold pressure   calc \u2211"
     },
     {
+      "name": "coeff_prod_X_sub_C_le",
+      "file": "PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean",
+      "line": 106,
+      "unused": [
+        "hR"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   classical   induction s using Finset.induction_on generalizing k with   | empty =>     by_cases hk : k = 0     \u00b7 simp [hk]     \u00b7 simp [Polynomial.coeff_one"
+    },
+    {
       "name": "compressibleAtLength_eq",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
       "line": 433,
@@ -2083,6 +2131,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have h : \u00ac (T\u2081 + T\u2082 \u2264 T\u2081) := by linarith   simp only [concatLift, if_neg h]   congr 1   ring_nf  omit [CompleteSpace \ud835\udd38] in"
+    },
+    {
+      "name": "concentrationBadSetN_measure_bound",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 719,
+      "unused": [
+        "hR"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by      choose \u03b1 h\u03b1_ker h\u03b1_parseval using h_decomp      have h_ae_decomp : \u2200\u1d50 \u03c9 \u2202\u03bd, \u2200 c : \u2115 \u2192\u2080 \u211a,       \u03c9 (c.sum (fun i a => (a : \u211d) \u2022 d i)) = \u2211 j, (\u03b1 c) j * \u03c9 "
     },
     {
       "name": "congr",
@@ -2179,6 +2239,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   induction I with   | zero => omega   | succ n ih =>       rcases Nat.eq_zero_or_pos n with h | h       \u00b7 subst h; decide       \u00b7 rw [List.range_succ, List."
+    },
+    {
+      "name": "count_eq_one_of_between",
+      "file": "PhysProof/Analysis/Hermitian/FiniteGapMesh.lean",
+      "line": 101,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   classical   have heq : univ.filter (fun i => f i < t) = {\u27e8n - 1, by omega\u27e9} := by     ext i     simp only [mem_filter, mem_univ, true_and, mem_singleton]  "
     },
     {
       "name": "couplingRecursion_increment_uniform_bound",
@@ -2351,7 +2423,7 @@
     {
       "name": "det_surjective_onto_U1",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1381,
+      "line": 1403,
       "unused": [
         "hn"
       ],
@@ -2517,6 +2589,30 @@
       "proof_preview": "by   field_simp"
     },
     {
+      "name": "eq_top_of_all_range_le",
+      "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean",
+      "line": 332,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   classical   apply eq_top_of_reflectionPair_mem N   intro v w hv hw   have hdim : finrank \u211d ((\u211d \u2219 v) \u2294 (\u211d \u2219 w) : Submodule \u211d (Vec n)) \u2264 2 := by     have h :"
+    },
+    {
+      "name": "eq_top_of_noncommuting_fixed_pair",
+      "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean",
+      "line": 401,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   let C := A * B * A\u207b\u00b9 * B\u207b\u00b9   have hC : C \u2208 N := by     have hconj := (inferInstance : N.Normal).conj_mem A\u207b\u00b9 (N.inv_mem hA) B     simpa only [C, mul_assoc]"
+    },
+    {
       "name": "even_crossing_not_normal",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
       "line": 125,
@@ -2587,6 +2683,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   classical   obtain \u27e8e, he\u27e9 := exists_surjective_nat I   have hcoverNat : \u2200 x : X, \u2203 n : \u2115, dist x (center (e n)) \u2264 r := by     intro x     obtain \u27e8i, hi\u27e9 :"
+    },
+    {
+      "name": "exists_superspace_finrank",
+      "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean",
+      "line": 54,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   induction k generalizing K with   | zero => exact \u27e8K, le_rfl, Nat.eq_zero_of_le_zero hK\u27e9   | succ k ih =>     by_cases heq : finrank \u211d K = k + 1     \u00b7 exac"
     },
     {
       "name": "exists_unit_distance_coloring_of_center_cover",
@@ -2779,6 +2887,30 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   intro y hy   change 0 < z-b*x at hx   change 0 < z-b*y   rcases mem_uIcc.mp hy with h | h <;> rcases h with \u27e8h1,h2\u27e9   \u00b7 by_cases hb : 0 \u2264 b     \u00b7 nlinarith"
+    },
+    {
+      "name": "gaussDensity_integrable'",
+      "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
+      "line": 68,
+      "unused": [
+        "h\u03c3"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set b : \u211d := 1 / (2 * \u03c3 ^ 2)   have hb : 0 < b := by positivity   have hcint : Integrable (fun x : V => cexp (-(b : \u2102) * \u2191(\u2016x\u2016 ^ 2))) := by     have := Gau"
+    },
+    {
+      "name": "gaussDensity_mul_quadForm_integrable'",
+      "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
+      "line": 534,
+      "unused": [
+        "h\u03c3"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set b := 1 / (2 * \u03c3 ^ 2) with hb_def   have hb : 0 < b := by positivity   set C := \u2016S\u2016 * (2 / b)   have hC : 0 \u2264 C := by positivity   have hbound_int : Int"
     },
     {
       "name": "gaussian_cancels_norm_rate",
@@ -2987,7 +3119,7 @@
     {
       "name": "half_le_levyKernel_two_div_mul_of_le_abs",
       "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-      "line": 2224,
+      "line": 2226,
       "unused": [
         "hx"
       ],
@@ -3191,7 +3323,7 @@
     {
       "name": "killingForm_negative_definite",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1312,
+      "line": 1334,
       "unused": [
         "hn"
       ],
@@ -3705,6 +3837,30 @@
       "proof_preview": "by   set B := Set.Ioo (r - \u03b4) (r + \u03b4) with hBdef   set n : \u2115 := \u2308|r| + \u03b4\u2309\u208a with hndef   have hBn : B \u2286 symBddSet id\u2102 n := Ioo_subset_symBddSet_id\u2102 r \u03b4   set x :"
     },
     {
+      "name": "normal_eq_top_of_all_twoPlane",
+      "file": "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean",
+      "line": 138,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply top_unique   intro A _   obtain \u27e8V, D, f, hf, hD, hA\u27e9 :=     SpecialUnitaryDiagonalReduction.exists_diagonalization (by omega : 0 < n) A   have hDN :"
+    },
+    {
+      "name": "normal_le_center_or_eq_top",
+      "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean",
+      "line": 458,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   by_cases hcentral : N \u2264 Subgroup.center (SpecialOrthogonalGroup n)   \u00b7 exact Or.inl hcentral   right   rcases Nat.even_or_odd n with heven | hodd   \u00b7 have "
+    },
+    {
       "name": "normal_leg_internal",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean",
       "line": 97,
@@ -3763,6 +3919,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [inner_smul_left, inner_smul_right, inner_gram_eigenvectors T hSym j k]   by_cases hjk : j = k   \u00b7 subst hjk               simp only [if_true, mul_one] "
+    },
+    {
+      "name": "nuclear_cylindrical_concentration",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 1688,
+      "unused": [
+        "h\u03b5"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by      have h_norm_le : \u2200 x : E, \u2016\u03a6 x\u2016 \u2264 1 := cf_norm_le_one \u03a6 \u03bd h_cf_joint   obtain \u27e8m\u2080, K, hK, h_quad\u27e9 := combined_quadratic_bound \u03a6 \u03bd h_cf_cont h_normalized"
     },
     {
       "name": "null_orthogonal_vanish",
@@ -4089,6 +4257,18 @@
       "proof_preview": "2) (torusPlaquettes 4 4) \u03b2,       (\u222b U, f U \u2202wilsonGibbs (torusPlaquettes 4 4) \u03b2) = 0 \u2192       \u2016blockOperator (torusPlaquettes 4 4) retainedBlock \u03b2 f\u2016 \u2264 r * \u2016f\u2016 "
     },
     {
+      "name": "pureQuat_mem_S3",
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "line": 4515,
+      "unused": [
+        "hu"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [mem_sphere_zero_iff_norm]   have hsq : \u2016pureQuat u\u2016 ^ 2 = 1 := by     rw [norm_sq_eq_sum_sq]     simp [pureQuat]     linarith   nlinarith [norm_nonneg "
+    },
+    {
       "name": "put",
       "file": "PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean",
       "line": 70,
@@ -4111,6 +4291,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [CoulombDirac.energy_eq_scaledBinding a N k ha]   unfold quadraticEnergy binding massCoefficient reducedMass   field_simp [ne_of_gt (show 0 < 1 + rho by"
+    },
+    {
+      "name": "quadratic_bound_outside",
+      "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
+      "line": 122,
+      "unused": [
+        "h\u03b4"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h_re : 1 - (\u03a6 x).re \u2264 2 := one_sub_re_le_two_of_norm_le _ (h_norm_le x)   calc 1 - (\u03a6 x).re \u2264 2 := h_re     _ = (2 / \u03b4 ^ 2) * \u03b4 ^ 2 := by field_simp  "
     },
     {
       "name": "quadratic_symmetric",
@@ -4531,6 +4723,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [signFeature_integral]   exact mul_pos (by norm_num) (sub_pos.mpr (Real.exp_lt_exp.mpr (by linarith)))"
+    },
+    {
+      "name": "simplyConnected",
+      "file": "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
+      "line": 56,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   cases n with   | zero => omega   | succ n => exact simplyConnected_succ n  example : SimplyConnectedSpace (SU 2) := simplyConnected 2 (by omega) example : "
     },
     {
       "name": "sinShift_no_global_modulus",
@@ -5122,10 +5326,10 @@
     }
   ],
   "stats": {
-    "total_findings": 415,
+    "total_findings": 432,
     "findings_with_3plus": 21,
-    "high_confidence": 14,
-    "low_confidence": 401,
+    "high_confidence": 15,
+    "low_confidence": 417,
     "high_confidence_3plus": 3
   }
 }

@@ -1,7 +1,7 @@
 {
-  "generated": "2026-10-18T23:41:27.731488+00:00",
-  "total_axioms": 134,
-  "total_findings": 62,
+  "generated": "2026-10-20T14:46:21.973502+00:00",
+  "total_axioms": 127,
+  "total_findings": 58,
   "findings": [
     {
       "theorem": "killingForm_negative_definite",
@@ -10,30 +10,6 @@
       "axiom": "KillingFormNegativeDefinite.placeholder",
       "axiom_location": "PhysProof/Algebra/LieGroup/CompactSimple.lean:320",
       "proof_preview": "KillingFormNegativeDefinite.placeholder G"
-    },
-    {
-      "theorem": "simply_connected",
-      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1230,
-      "axiom": "su_n_simply_connected_axiom",
-      "axiom_location": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1227",
-      "proof_preview": "su_n_simply_connected_axiom n _hn"
-    },
-    {
-      "theorem": "psu_simple",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3029,
-      "axiom": "psu_simple_axiom",
-      "axiom_location": "PhysProof/Algebra/LieGroup/SOConnectivity.lean:3015",
-      "proof_preview": "psu_simple_axiom n hn"
-    },
-    {
-      "theorem": "son_simple",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3416,
-      "axiom": "son_simple_axiom",
-      "axiom_location": "PhysProof/Algebra/LieGroup/SOConnectivity.lean:3406",
-      "proof_preview": "son_simple_axiom n hn"
     },
     {
       "theorem": "clebschGordanDecomp_unconditional",
@@ -56,7 +32,7 @@
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "line": 212,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
-      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1971",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:2027",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {
@@ -482,14 +458,6 @@
       "axiom": "ConnesTraceFormulaHolds.placeholder",
       "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:1127",
       "proof_preview": "ConnesTraceFormulaHolds.placeholder"
-    },
-    {
-      "theorem": "finite_lattice_gap_decidable",
-      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 1185,
-      "axiom": "finite_lattice_gap_decidable_axiom",
-      "axiom_location": "PhysProof/Targets/SpectralGapUndecidability.lean:1181",
-      "proof_preview": "finite_lattice_gap_decidable_axiom L _hL"
     },
     {
       "theorem": "classical_counts_with_background_floor",

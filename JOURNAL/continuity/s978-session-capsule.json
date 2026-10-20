@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "s978-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity lead integrator)",
+  "session_id": "978",
+  "investigation_id": "s978-integrate-seven-axioms-and-schwartz",
+  "investigation_ids": [
+    "s978-integrate-seven-axioms-and-schwartz",
+    "s978-scalarfield",
+    "s978-cylindrical-minlos",
+    "s978-su2irreps-spinspace",
+    "s978-su2sphere-so3"
+  ],
+  "title": "Integration of 7 retired project axioms across 35 submitted branches (131 -> 124 in axiom ledger), Schwartz fix-forward verification followups, and 4-agent parallel pure-kernel wave (+141 declarations) across ScalarField, Cylindrical, GeorgiGlashow, SU2Irreps, and SU2Sphere",
+  "outcome": "Merged and integrated all 35 submitted Codex/Claude tasks onto main at 03fc12f9f and closed all 35 via coordination.py integrate, retiring 7 project axioms (minlos_extension_axiom, freeScalarField_poincareRep_one_axiom, freeScalarField_momentum_selfAdjoint_axiom, su_n_simply_connected_axiom, psu_simple_axiom, son_simple_axiom, and finite_lattice_gap_decidable_axiom; reducing the axiom ledger from 131 to 124 and active Lean axiom declarations in source from 48 to 41 across 37 files, +11,713 / -575 lines). Applied all append-only verification followups (a)-(i) from META/claude-project/schwartz-fixforward-verification-2026-10-19.md across JOURNAL/session-{957,967,968,969}.md and JOURNAL/continuity/s978-heartbeat-{755,756,757}-verification-followup.json, regenerated .strategy-index.json, and registered PhysProof/Analysis/Polynomial plus the 28 new modules in dashboard/src/data/glossary-coverage.json (12d9b8b12, 0 hard findings). Dispatched and merged 4 parallel subagent worktrees adding 141 new sorry-free pure-kernel declarations (+1,929 lines): (1) ScalarField.lean (+35 declarations, 0dd5d5ea3) connecting BoseFockSpace.segalField_commutator to segalFieldFn on scalarFPDomain and proving freeScalarField_locality_iff_im_massShell_inner_eq_zero; (2) Cylindrical.lean (+18) and GeorgiGlashow.lean (+13, 168df8b2d) proving Minlos trace/charFn/productExtension corollaries and liberating SU5_is_compact_simple and SU5_simplyConnected into the pure kernel; (3) SU2Irreps.lean (+50 declarations, 50bc865d1) constructing SpinVec, descending magnetic weights twiceMagWeight/magWeight, Hermitian traceless spinJzMatrix, and coupled-to-uncoupled linear equivalence clebschGordanVecLinearEquiv with channel Parseval identity; and (4) SU2Sphere.lean (+25 declarations, 0011a50a1) proving Euler-axis fixation so3Matrix_mulVec_quatImVec, exact trace formula trace_so3Matrix = 4 q_0^2 - 1, and equatorial pi-rotation involutions.",
+  "changes": [
+    "Merged and integrated 35 submitted Codex/Claude tasks onto origin/main (03fc12f9f), retiring 7 project axioms (minlos_extension_axiom, freeScalarField_poincareRep_one_axiom, freeScalarField_momentum_selfAdjoint_axiom, su_n_simply_connected_axiom, psu_simple_axiom, son_simple_axiom, and finite_lattice_gap_decidable_axiom; 131 -> 124 ledger entries) and closing all 35 in coordination.py.",
+    "Applied Schwartz fix-forward verification followups (a)-(i) across JOURNAL/session-{957,967,968,969}.md and JOURNAL/continuity/s978-heartbeat-{755,756,757}-verification-followup.json, regenerated .strategy-index.json, and registered PhysProof/Analysis/Polynomial + 28 new modules in dashboard/src/data/glossary-coverage.json (12d9b8b12).",
+    "Extended PhysProof/Physics/QFT/FreeField/ScalarField.lean (0dd5d5ea3) with 35 new pure-kernel declarations establishing massShellRestriction linearity, segalFieldFn_eq_segalField, 1-point and 2-point vacuum expectations, segalFieldFn_commutator_eq_two_I_im_smul, and freeScalarField_locality_iff_im_massShell_inner_eq_zero.",
+    "Extended PhysProof/Analysis/Measure/Cylindrical.lean (+18) and PhysProof/Physics/GUT/GeorgiGlashow.lean (+13, 168df8b2d) with 31 new pure-kernel declarations establishing Minlos ofMeasure/charFn/productExtension corollaries and liberating SU5_is_compact_simple, SU5_simplyConnected, SU5_simple, and SU5_center_finite into the pure kernel.",
+    "Extended PhysProof/Algebra/LieGroup/SU2Irreps.lean (+50, 50bc865d1) and PhysProof/Algebra/LieGroup/SU2Sphere.lean (+25, 0011a50a1) with 75 new pure-kernel declarations establishing SpinVec, spinJzMatrix, clebschGordanVecLinearEquiv, so3Matrix_mulVec_quatImVec, and trace_so3Matrix."
+  ],
+  "uncertainty": "Constructing the second-quantized Poincare representation Gamma(U) and proving vanishing of the one-particle Pauli-Jordan commutator function Im <f_tilde, g_tilde> = 0 at spacelike separation in ScalarField.lean, constructing the ladder matrices J_+, J_- on SpinVec j and Clebsch-Gordan intertwiners for clebschGordan_equivariant_iso_inhabited_axiom in SU2Irreps.lean, and proving det(R - I) = 0 axis existence for Function.Surjective su2ToSO3Hom in SU2Sphere.lean remain open.",
+  "next_decision": "Prove Lorentz invariance and spacelike vanishing of Im <massShellRestriction m hm f, massShellRestriction m hm g> to retire freeScalarField_locality_axiom via freeScalarField_locality_iff_im_massShell_inner_eq_zero, construct explicit raising/lowering matrices on SpinVec j in SU2Irreps.lean, and propagate pure-kernel SU(n)/SO(n) instances to PatiSalam.lean and GrandUnification.lean.",
+  "evidence": [
+    {
+      "label": "Session 978 investigation and integration report",
+      "path": "META/s978-integrate-seven-axioms-and-schwartz/report.md"
+    },
+    {
+      "label": "Seven-axiom retirement validation report",
+      "path": "META/axiom-seven-retirement-validation-2026-10-18/report.md"
+    },
+    {
+      "label": "Schwartz fix-forward verification report",
+      "path": "META/claude-project/schwartz-fixforward-verification-2026-10-19.md"
+    },
+    {
+      "label": "Session 978 journal",
+      "path": "JOURNAL/session-978.md"
+    }
+  ],
+  "recorded_at": "2026-10-20T14:41:00.000000Z"
+}

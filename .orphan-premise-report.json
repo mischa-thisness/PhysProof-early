@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-18T22:48:59.340778+00:00",
+  "generated": "2026-10-18T23:45:03.966551+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -1541,7 +1541,7 @@
           "bracket": "[",
           "binder": "CompactSimpleLieGroup G",
           "state": "supplied",
-          "producer_count": 12,
+          "producer_count": 13,
           "defined_at": "PhysProof/Algebra/LieGroup/CompactSimple.lean:237",
           "defined_kind": "class"
         },
@@ -3776,7 +3776,7 @@
           "bracket": "[",
           "binder": "CompactSimpleLieGroup G",
           "state": "supplied",
-          "producer_count": 12,
+          "producer_count": 13,
           "defined_at": "PhysProof/Algebra/LieGroup/CompactSimple.lean:237",
           "defined_kind": "class"
         },
@@ -4287,12 +4287,12 @@
   ],
   "skipped_external": {
     "distinct_symbols": 296,
-    "total_occurrences": 11909,
+    "total_occurrences": 12017,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        963
+        985
       ],
       [
         "Finset",
@@ -4327,12 +4327,16 @@
         346
       ],
       [
+        "EuclideanSpace",
+        336
+      ],
+      [
         "InnerProductSpace",
         331
       ],
       [
-        "EuclideanSpace",
-        316
+        "h",
+        281
       ],
       [
         "Matrix",
@@ -4345,10 +4349,6 @@
       [
         "TopologicalSpace",
         228
-      ],
-      [
-        "h",
-        225
       ],
       [
         "Measure",
@@ -4376,7 +4376,7 @@
       ],
       [
         "Group",
-        123
+        124
       ],
       [
         "Option",
@@ -4384,7 +4384,7 @@
       ],
       [
         "\u03b1",
-        110
+        112
       ],
       [
         "P",
@@ -4414,7 +4414,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 164,
-    "total_occurrences": 4507,
+    "total_occurrences": 4674,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4466,6 +4466,18 @@
         79
       ],
       [
+        "BoseFockSpace",
+        70
+      ],
+      [
+        "S2",
+        64
+      ],
+      [
+        "SpinLabel",
+        60
+      ],
+      [
         "QuaternionSphere",
         58
       ],
@@ -4478,16 +4490,16 @@
         56
       ],
       [
+        "SpecialUnitaryGroup",
+        54
+      ],
+      [
         "domain",
         54
       ],
       [
         "A",
         53
-      ],
-      [
-        "SpecialUnitaryGroup",
-        50
       ],
       [
         "G",
@@ -4524,18 +4536,6 @@
       [
         "unitaryGroup",
         35
-      ],
-      [
-        "QuantumState",
-        35
-      ],
-      [
-        "OSPreHilbert",
-        33
-      ],
-      [
-        "HalfConfig",
-        33
       ]
     ]
   },
@@ -4598,14 +4598,14 @@
   },
   "stats": {
     "files_scanned": 844,
-    "declarations_parsed": 24053,
+    "declarations_parsed": 24289,
     "prop_valued_defs": 129,
     "prop_def_unfoldings": 147,
-    "definition_sites": 5496,
-    "producer_symbols": 1739,
-    "theorems_with_premises": 9679,
+    "definition_sites": 5511,
+    "producer_symbols": 1740,
+    "theorems_with_premises": 9863,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 4507,
+    "data_alias_premises_skipped": 4674,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 87,
