@@ -1,0 +1,14 @@
+{
+  "type": "pattern",
+  "target": "PhysProof/Validation/MutationTest.lean",
+  "message": "Resolved the Proof Atlas MUTANT bit invariant (EMPR[i] == mutant_rejected whenever EMPQ[MUTANT] is set): in MutationTest.lean, any theorem whose type contains a negated consistentWith clause is tagged with EMPQ[MUTANT], while a *_matches_derived name overrides EMPR to derived; keeping negated consistentWith claims on dedicated *_rejected theorems and stating mutation_*_matches_derived theorems via exact rational endpoint shifts satisfies both invariants || Like separating fire-alarm trip tests from calibration certificates so the building inspector never sees a certificate simultaneously stamp",
+  "timestamp": "2026-10-20T22:53:13.338881+00:00",
+  "git_hash": "6e77435cf",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like separating fire-alarm trip tests from calibration certificates so the building inspector never sees a certificate simultaneously stamped 'calibrated' and 'alarm tripped'.",
+  "event_id": "d2e48972-3278-446a-bf4a-0314d05c47a9",
+  "session_id": "982",
+  "attribution": "explicit"
+}

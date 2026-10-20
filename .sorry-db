@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T15:55:36.855542",
+  "generated": "2026-10-20T17:40:11.618012",
   "stats": {
     "total": 9,
     "open": 8,
@@ -19964,9 +19964,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 61,
-      "last_attempt": "2026-10-17T01:27:27.977841",
-      "last_attempt_notes": "[partial] verification:rederivation: s961 R4 re-derivation (unit 2/3): inspected Connection.lean:1598, HorizontalLiftChoice.lean, and PlanarPathLift.lean. Confirmed live statement is ExistsSchema liveV (HorizontalLiftChoice.live_exists_iff_schema), choice-dependent (true at V0, false at Vstar), and jointly unsatisfiable with horizontalLift_unique (live_pair_unsat); nonabelian genuine-derivative horizontal lift existence/uniqueness on compact intervals is proved pure-kernel in PlanarPathLift.ContinuousPlanarConnection.exists_horizontalAlong_from.",
+      "attempts": 62,
+      "last_attempt": "2026-10-20T16:47:44.855880",
+      "last_attempt_notes": "[partial] verification:rederivation: s982 R4 re-derivation (unit 1/2): inspected Connection.lean:1598-1630 and HorizontalLiftChoice.lean. Confirmed live statement remains choice-dependent over pathVelocity_coords (Exists.choose of PathVelocityCoordsProperty), true at the zero velocity assignment (exists_true_at_zero) and false at Vstar (exists_false_at_Vstar), and jointly unsatisfiable with horizontalLift_unique (live_pair_unsat). Genuine derivative-model existence on compact intervals is proved in PlanarPathLift.ContinuousPlanarConnection.exists_unique_horizontal_Icc; legacy marker awaits joint migration per s920-horizontal-lift-restatement.",
       "tags": [
         "likely-bug"
       ],
@@ -20408,6 +20408,13 @@
           "result": "partial",
           "reason": "s961 R4 re-derivation (unit 2/3): inspected Connection.lean:1598, HorizontalLiftChoice.lean, and PlanarPathLift.lean. Confirmed live statement is ExistsSchema liveV (HorizontalLiftChoice.live_exists_iff_schema), choice-dependent (true at V0, false at Vstar), and jointly unsatisfiable with horizontalLift_unique (live_pair_unsat); nonabelian genuine-derivative horizontal lift existence/uniqueness on compact intervals is proved pure-kernel in PlanarPathLift.ContinuousPlanarConnection.exists_horizontalAlong_from.",
           "timestamp": "2026-10-17T01:27:27.977841"
+        },
+        {
+          "session": 982,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "s982 R4 re-derivation (unit 1/2): inspected Connection.lean:1598-1630 and HorizontalLiftChoice.lean. Confirmed live statement remains choice-dependent over pathVelocity_coords (Exists.choose of PathVelocityCoordsProperty), true at the zero velocity assignment (exists_true_at_zero) and false at Vstar (exists_false_at_Vstar), and jointly unsatisfiable with horizontalLift_unique (live_pair_unsat). Genuine derivative-model existence on compact intervals is proved in PlanarPathLift.ContinuousPlanarConnection.exists_unique_horizontal_Icc; legacy marker awaits joint migration per s920-horizontal-lift-restatement.",
+          "timestamp": "2026-10-20T16:47:44.855880"
         }
       ],
       "proof_kind": "open"
@@ -20433,9 +20440,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 17,
-      "last_attempt": "2026-10-17T01:27:28.098866",
-      "last_attempt_notes": "[partial] verification:rederivation: s961 R4 re-derivation (sibling of unit 2/3): inspected Connection.lean:1620, HorizontalLiftChoice.lean, and PlanarPathLift.lean. Confirmed live statement is UniqSchema liveV <-> ZUniq liveV (live_iff_zuniq), false at V0 (schema_false_at_zero), true at Vstar (schema_true_at_Vstar), and jointly unsatisfiable with horizontalLift_exists_unconditional (live_pair_unsat); genuine-derivative uniqueness on compact intervals is proved pure-kernel in PlanarPathLift.ContinuousPlanarConnection.horizontalAlong_unique.",
+      "attempts": 18,
+      "last_attempt": "2026-10-20T16:47:44.946311",
+      "last_attempt_notes": "[partial] verification:rederivation: s982 R4 re-derivation (unit 2/2): inspected Connection.lean:1620-1630 and HorizontalLiftChoice.lean. Confirmed live statement remains UniqSchema liveV <-> ZUniq liveV (live_iff_zuniq), false at V0 (schema_false_at_zero), true at Vstar (schema_true_at_Vstar), and jointly unsatisfiable with horizontalLift_exists_unconditional (live_pair_unsat); genuine-derivative uniqueness on compact intervals is proved pure-kernel in PlanarPathLift.ContinuousPlanarConnection.horizontalAlong_unique.",
       "tags": [
         "likely-bug"
       ],
@@ -20571,6 +20578,13 @@
           "result": "partial",
           "reason": "s961 R4 re-derivation (sibling of unit 2/3): inspected Connection.lean:1620, HorizontalLiftChoice.lean, and PlanarPathLift.lean. Confirmed live statement is UniqSchema liveV <-> ZUniq liveV (live_iff_zuniq), false at V0 (schema_false_at_zero), true at Vstar (schema_true_at_Vstar), and jointly unsatisfiable with horizontalLift_exists_unconditional (live_pair_unsat); genuine-derivative uniqueness on compact intervals is proved pure-kernel in PlanarPathLift.ContinuousPlanarConnection.horizontalAlong_unique.",
           "timestamp": "2026-10-17T01:27:28.098866"
+        },
+        {
+          "session": 982,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "s982 R4 re-derivation (unit 2/2): inspected Connection.lean:1620-1630 and HorizontalLiftChoice.lean. Confirmed live statement remains UniqSchema liveV <-> ZUniq liveV (live_iff_zuniq), false at V0 (schema_false_at_zero), true at Vstar (schema_true_at_Vstar), and jointly unsatisfiable with horizontalLift_exists_unconditional (live_pair_unsat); genuine-derivative uniqueness on compact intervals is proved pure-kernel in PlanarPathLift.ContinuousPlanarConnection.horizontalAlong_unique.",
+          "timestamp": "2026-10-20T16:47:44.946311"
         }
       ],
       "proof_kind": "open"

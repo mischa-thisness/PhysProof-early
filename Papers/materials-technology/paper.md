@@ -356,7 +356,7 @@ The application cards link to the relevant Lean declarations and experimental or
 
 [Download the claim audit (JSON)](https://physproof.thisness.us/materials-technology/claim-audit.json)  · [Read the text edition](https://physproof.thisness.us/materials-technology/paper.md)  · [Explore the validation catalogue](https://physproof.thisness.us/validation)
 
-Reviewed baseline source: `48ee95d0d934b59251b297033da35e2d4607a167`. QuantumSpeedLimitTest.lean was re-reviewed on 2026-10-13 at `429710016e6ecb25a7711128386193bcd9ec40dc`; the application claims are unchanged. HilbertSpaceQM.lean was re-reviewed on 2026-10-14 at `5218f5a8c61abfd987aa64125819a5d1102e9ed6`; the application claims are unchanged. The page adds no Lean theorem and changes no proof or experimental count. Existing proof guards and historical receipts describe their own scope; browser self-checks verify only the numerical presentation.
+Reviewed baseline source: `48ee95d0d934b59251b297033da35e2d4607a167`. QuantumSpeedLimitTest.lean was re-reviewed on 2026-10-13 at `429710016e6ecb25a7711128386193bcd9ec40dc`; the application claims are unchanged. HilbertSpaceQM.lean was re-reviewed on 2026-10-14 at `5218f5a8c61abfd987aa64125819a5d1102e9ed6`; the application claims are unchanged. CHSHPrediction.lean was re-reviewed on 2026-10-20 at `d7b18bb49d20cb9c374297814ab653b7bcb94738`; the application claims are unchanged. The page adds no Lean theorem and changes no proof or experimental count. Existing proof guards and historical receipts describe their own scope; browser self-checks verify only the numerical presentation.
 
 **PhysProof**  · From Proof to Prototype
 A bridge from formal statements to useful questions.

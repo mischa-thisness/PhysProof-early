@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T21:55:37Z",
+  "generated": "2026-10-20T23:40:12Z",
   "pairs": [
     {
       "sorry": "self_verification_chain",
@@ -63,7 +63,9 @@
         "horizontalLift",
         "horizontalLift_exists",
         "horizontalLift_exists_unconditional",
-        "horizontalLift_unique"
+        "horizontalLift_unique",
+        "pathVelocity",
+        "pathVelocity_coords"
       ],
       "proposal": "prop-2026-08-04-004",
       "title": "Layer-7 endgame: the two horizontalLift ODE axioms CANNOT be retired as stated, and they are NOT consumer-free \u2014 restate over a real derivative, or keep and re-document"
@@ -72,7 +74,8 @@
       "sorry": "horizontalLift_exists_unconditional",
       "tokens": [
         "horizontalLift_exists",
-        "horizontalLift_unique"
+        "horizontalLift_unique",
+        "pathVelocity_coords"
       ],
       "proposal": "prop-2026-08-04-006",
       "title": "SOUNDNESS: horizontalLift_ode_existence and horizontalLift_ode_uniqueness are JOINTLY INCONSISTENT \u2014 False is derivable; at least one must change"
@@ -81,7 +84,8 @@
       "sorry": "horizontalLift_exists_unconditional",
       "tokens": [
         "horizontalLift_exists",
-        "horizontalLift_unique"
+        "horizontalLift_unique",
+        "pathVelocity_coords"
       ],
       "proposal": "prop-2026-08-04-007",
       "title": "Option (1) FAILED: [Nontrivial G] does not contain the ODE inconsistency \u2014 horizontality is bundle-blind, so NO bundle-side hypothesis can. Revert-or-keep, and go to option (2)"
@@ -114,9 +118,11 @@
     {
       "sorry": "horizontalLift_exists_unconditional",
       "tokens": [
+        "PathVelocityCoordsProperty",
         "horizontalLift",
         "horizontalLift_exists",
-        "horizontalLift_exists_unconditional"
+        "horizontalLift_exists_unconditional",
+        "pathVelocity_coords"
       ],
       "proposal": "prop-2026-08-08-003",
       "title": "Retire the jointly-inconsistent horizontalLift ODE axiom pair \u2014 both replacement theorems are now PROVED; migration plan costed"
@@ -334,16 +340,5 @@
     }
   ],
   "age_threshold": 20,
-  "unverified": [
-    {
-      "sorry": "horizontalLift_exists_unconditional",
-      "newest_entry_session": 961,
-      "age_sessions": 20
-    },
-    {
-      "sorry": "horizontalLift_unique",
-      "newest_entry_session": 961,
-      "age_sessions": 20
-    }
-  ]
+  "unverified": []
 }

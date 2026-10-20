@@ -1502,7 +1502,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://arxiv.org/html/gr-qc/9912119" target="_blank" rel="noopener">9912119</a>, <code>PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean
 
 ## Thermodynamic entropy / second law {#thermodynamic-entropy}
 
@@ -2358,7 +2358,7 @@ Source review needs renewal · source changed: PhysProof/Physics/GUT/GeorgiGlash
 <p>Source: <code>PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean
 
 ## Glueball {#glueball}
 
@@ -2501,7 +2501,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Validation/FundamentalConstantsTest.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Validation/FundamentalConstantsTest.lean
 
 ## Planck 2018 results {#planck-2018}
 
@@ -3390,7 +3390,7 @@ Source review needs renewal · source changed: PhysProof/Validation/ParticleZooT
 <p>Source: <code>PhysProof/Validation/FundamentalConstantsTest.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Confirmed versioned adjusted inputs and retained the covariance/statistical-significance limitation.
+Source review needs renewal · source changed: PhysProof/Validation/FundamentalConstantsTest.lean
 
 ## arXiv {#arxiv}
 
@@ -4105,7 +4105,7 @@ Source review needs renewal · source changed: PhysProof/Targets/HolographicEntr
 <p class="entry-references">Source review: <code>PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean</code>, <code>PhysProof/Foundations/Pregeometry/SpinNetwork.lean</code>, <code>PhysProof/Foundations/Pregeometry/Triangle.lean</code>, <a href="https://arxiv.org/abs/gr-qc/9612030" target="_blank" rel="noopener">9612030</a>, <a href="https://arxiv.org/html/gr-qc/0407052" target="_blank" rel="noopener">0407052</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean
 
 ## GUT / grand unification {#gut}
 
@@ -4366,7 +4366,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Validation/PageWoottersTimeEmergenceTest.lean</code>, <a href="https://arxiv.org/html/1310.4691" target="_blank" rel="noopener">1310.4691</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Validation/PageWoottersTimeEmergenceTest.lean
 
 ## Moreva 2014 (time from entanglement) {#moreva-2014}
 
@@ -4376,7 +4376,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Validation/PageWoottersTimeEmergenceTest.lean</code>, <a href="https://arxiv.org/html/1310.4691" target="_blank" rel="noopener">1310.4691</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Validation/PageWoottersTimeEmergenceTest.lean
 
 ## Cubitt–Perez-Garcia–Wolf undecidability {#cubitt-undecidability}
 
@@ -5441,7 +5441,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Validation/QuantumInfo/TeleportationTest.lean</code></p>
 
 
-Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.
+Source review needs renewal · source changed: PhysProof/Validation/QuantumInfo/TeleportationTest.lean
 
 ## Superdense coding {#superdense-coding}
 
@@ -5911,7 +5911,7 @@ Source reviewed 2026-10-10 at revision b549aedc1b7b · Definition, assumptions a
 <p>Source: <code>PhysProof/Validation/QuantumInfo/CHSHPrediction.lean</code>.</p>
 
 
-Source reviewed 2026-10-10 at revision b549aedc1b7b · Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed.
+Source review needs renewal · source changed: PhysProof/Validation/QuantumInfo/CHSHPrediction.lean
 
 ## Quantum survival probability {#survival-probability}
 

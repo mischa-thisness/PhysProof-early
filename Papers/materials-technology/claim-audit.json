@@ -12,6 +12,11 @@
       "revision": "5218f5a8c61abfd987aa64125819a5d1102e9ed6",
       "reviewed": "2026-10-14",
       "scope": "Only REFERENCES comment metadata (DOI/URL fields) was repaired; all Lean declarations, Mandelstam-Tamm / Robertson statements, and proofs are byte-unchanged."
+    },
+    "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": {
+      "revision": "d7b18bb49d20cb9c374297814ab653b7bcb94738",
+      "reviewed": "2026-10-20",
+      "scope": "Appended pure-kernel *_matches_derived companion theorems; all existing CHSH prediction declarations, intervals, and proofs are byte-unchanged."
     }
   },
   "scope": "Source inspection and explicit mathematical scope. No new Lean results, independent experimental confirmation, or world-first novelty claim. Publication and browser receipts are separate.",
@@ -85,9 +90,9 @@
           "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
           "declaration": "chshPredictionCorpus_sharp_radius",
           "line": 75,
-          "sha256": "42df54f1e8f798c126b9215c106e542dc78ab7a503e09cee38301f088db0753a",
+          "sha256": "73774cceda2433705cc11943eba599ceca5f3e783cf0350f1aa1d8ce17f88090",
           "href": "/?file=PhysProof%2FValidation%2FQuantumInfo%2FCHSHPrediction.lean#L75",
-          "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
+          "source_revision": "d7b18bb49d20cb9c374297814ab653b7bcb94738"
         },
         {
           "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
@@ -104,9 +109,9 @@
         "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
         "declaration": "chsh_prediction_certificate",
         "line": 136,
-        "sha256": "42df54f1e8f798c126b9215c106e542dc78ab7a503e09cee38301f088db0753a",
+        "sha256": "73774cceda2433705cc11943eba599ceca5f3e783cf0350f1aa1d8ce17f88090",
         "href": "/?file=PhysProof%2FValidation%2FQuantumInfo%2FCHSHPrediction.lean#L136",
-        "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
+        "source_revision": "d7b18bb49d20cb9c374297814ab653b7bcb94738"
       },
       "application_status": "Proposed application of the inspected model; not a demonstrated engineering outcome"
     },
@@ -390,7 +395,7 @@
     }
   ],
   "chsh_source_hashes": {
-    "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "bbf6964233fb6a7e4a74f439f11f53f93196d8d6f5ea0a450fa70dccd38d8026",
+    "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "4b44fa476dfa720dbe926e638f540631faa009e95a232b80a91732c4a9fbda4b",
     "PhysProof/Validation/ParticlePhysics/BellTest.lean": "74371df2abd740ec861a0d14f9e8eb09bc2301c049bb7922bac329d08f5b5f31",
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "f9b6b8216958fbd4b745e8c8b1a432ede7031201915a01e621ad146d5d6e6c4f"
   }

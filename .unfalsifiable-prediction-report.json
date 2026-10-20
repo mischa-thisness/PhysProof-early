@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T20:42:00.875049+00:00",
+  "generated": "2026-10-20T23:28:10.985360+00:00",
   "root": "PhysProof",
   "thresholds": {
     "sigma": 1000.0,
@@ -157,6 +157,18 @@
     {
       "check": "bound-edge-tied-to-own-measurement",
       "severity": "medium",
+      "name": "infobench_holevo_qubit_ceiling_matches_derived",
+      "decl": "infobench_holevo_qubit_ceiling_matches_derived",
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "line": 600,
+      "alpha": "HolevoQubitTest",
+      "measurement": "holevo_qubit_bound",
+      "detail": "this theorem proves the `HolevoQubitTest` bound equals an expression containing `holevo_qubit_bound.uncertainty` \u2014 the falsification threshold is a documented function of the tested datum's own error bar",
+      "falsifying_outcome": "The stored literal is frozen, so a reading outside it still fires the falsifier; but the RULE that fixes the threshold rescales with \u03c3(holevo_qubit_bound) = 0.02, so a less precise re-measurement would justify a looser threshold."
+    },
+    {
+      "check": "bound-edge-tied-to-own-measurement",
+      "severity": "medium",
       "name": "landauer_jun2014_band_lower_edge_matches_derived",
       "decl": "landauer_jun2014_band_lower_edge_matches_derived",
       "file": "PhysProof/Validation/LandauerLadderTest.lean",
@@ -271,6 +283,18 @@
       "falsifying_outcome": "A reading of 0.99 \u00b1 0.01 outside the declared bound would fire the falsifier \u2014 but with no DOI there is no external record to re-check the datum against, so the refutation is unauditable."
     },
     {
+      "check": "bound-edge-tied-to-own-measurement",
+      "severity": "medium",
+      "name": "qalgo_magic_state_distillation_matches_derived",
+      "decl": "qalgo_magic_state_distillation_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+      "line": 570,
+      "alpha": "MagicStateFidelityTest",
+      "measurement": "magic_state_input_fidelity",
+      "detail": "this theorem proves the `MagicStateFidelityTest` bound equals an expression containing `magic_state_input_fidelity.value` \u2014 the falsification threshold is a documented function of the tested datum's own error bar",
+      "falsifying_outcome": "The stored literal is frozen, so a reading outside it still fires the falsifier; but the RULE that fixes the threshold rescales with \u03c3(magic_state_input_fidelity) = 0.01, so a less precise re-measurement would justify a looser threshold."
+    },
+    {
       "check": "uncited-measurement",
       "severity": "medium",
       "name": "Sat3FirstMomentN60Test",
@@ -325,7 +349,17 @@
       "decl": "(file) PhysProof/Validation/Consistency.lean",
       "file": "PhysProof/Validation/Consistency.lean",
       "line": 1,
-      "detail": "file declares a Measurement and a Set.Icc-family bound but has no TestablePrediction instance and no falsify-shaped declaration \u2014 a 'test' file with no test in it; 3 named theorem(s) DO make the comparison (Measurement.consistentWith_Icc, Measurement.consistentWith_Icc_iff, Measurement.consistentWith_mono) \u2014 what is missing is the refuting direction, not the test",
+      "detail": "file declares a Measurement and a Set.Icc-family bound but has no TestablePrediction instance and no falsify-shaped declaration \u2014 a 'test' file with no test in it; 5 named theorem(s) DO make the comparison (Measurement.consistentWith_Icc, Measurement.consistentWith_Icc_iff, Measurement.consistentWith_mono, \u2026) \u2014 what is missing is the refuting direction, not the test",
+      "falsifying_outcome": "STATED ONE-SIDED. Named theorem(s) assert the datum lies inside the band, but no declaration exhibits a reading that would fall outside it, so the refuting number is never written down."
+    },
+    {
+      "check": "untested-test-file",
+      "severity": "low",
+      "name": "TheoPhysEvalGeminiTest.lean",
+      "decl": "(file) PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+      "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+      "line": 1,
+      "detail": "file declares a Measurement and a Set.Icc-family bound but has no TestablePrediction instance and no falsify-shaped declaration \u2014 a 'test' file with no test in it; 2 named theorem(s) DO make the comparison (gemini_eval_benchmark_partition_matches_derived, gemini_eval_tariff_and_physics_matches_derived) \u2014 what is missing is the refuting direction, not the test",
       "falsifying_outcome": "STATED ONE-SIDED. Named theorem(s) assert the datum lies inside the band, but no declaration exhibits a reading that would fall outside it, so the refuting number is never written down."
     }
   ],
@@ -691,20 +725,20 @@
     "instances_found": 245,
     "instances_resolved": 245,
     "instances_numeric": 241,
-    "theorems_scanned": 16818,
+    "theorems_scanned": 16940,
     "stub_props": 52,
-    "findings_count": 26,
+    "findings_count": 29,
     "informational_count": 31,
     "critical": 0,
     "high": 2,
-    "medium": 23,
-    "low": 1,
+    "medium": 25,
+    "low": 2,
     "by_check": {
       "numeric-unreachable-bound": 1,
       "uncited-measurement": 15,
       "exact-datum-unreachable-bound": 5,
-      "bound-edge-tied-to-own-measurement": 4,
-      "untested-test-file": 1,
+      "bound-edge-tied-to-own-measurement": 6,
+      "untested-test-file": 2,
       "consistency-only-file": 9,
       "construction-floor-edge": 22
     },

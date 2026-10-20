@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T20:42:00.315132+00:00",
+  "generated": "2026-10-20T23:28:10.035128+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -584,6 +584,32 @@
       "statement_preview": "\u2200 m\u2081 : \u211d, 52 \u2264 m\u2081 \u2192 \u2200 m\u2082 \u2208 gw250114_secondary_mass.interval, (gw250114_final_area.value : \u211d) < schwarzschildHorizonArea (m\u2081 * gw250114_gmSunOverC2_km) + schwarzschildHorizonArea (m\u2082 * gw250114_gmSunOv"
     },
     {
+      "decl": "gw250114_mass_box_area_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+      "line": 518,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_initial_total_area [area], gw250114_primary_mass [mass_], gw250114_secondary_mass [mass_]",
+      "tags": [
+        "area",
+        "mass_"
+      ],
+      "statement_preview": "(\u2200 m\u2081 \u2208 gw250114_primary_mass.interval, \u2200 m\u2082 \u2208 gw250114_secondary_mass.interval, schwarzschildHorizonArea (m\u2081 * gw250114_gmSunOverC2_km) + schwarzschildHorizonArea (m\u2082 * gw250114_gmSunOverC2_km) \u2208 gw2"
+    },
+    {
+      "decl": "gw250114_mass_hawking_floor_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+      "line": 541,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_final_area [area], gw250114_secondary_mass [mass_]",
+      "tags": [
+        "area",
+        "mass_"
+      ],
+      "statement_preview": "(\u2200 m\u2081 : \u211d, 52 \u2264 m\u2081 \u2192 \u2200 m\u2082 \u2208 gw250114_secondary_mass.interval, (gw250114_final_area.value : \u211d) < schwarzschildHorizonArea (m\u2081 * gw250114_gmSunOverC2_km) + schwarzschildHorizonArea (m\u2082 * gw250114_gmSunO"
+    },
+    {
       "decl": "proton_mass_chain_exact_gap",
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
       "line": 612,
@@ -600,6 +626,45 @@
       "decl": "proton_mass_chain_within_sigma",
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
       "line": 622,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: electron_mass_mev [energy], proton_electron_mass_ratio [dimensionless], proton_mass_mev [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "|proton_electron_mass_ratio.value * electron_mass_mev.value - proton_mass_mev.value| < proton_mass_mev.uncertainty"
+    },
+    {
+      "decl": "fund_const_proton_mass_chain_matches_derived",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 766,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: electron_mass_mev [energy], proton_electron_mass_ratio [dimensionless], proton_mass_mev [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "proton_electron_mass_ratio.value * electron_mass_mev.value - proton_mass_mev.value = -133787631803 / (5 * 10 ^ 19)"
+    },
+    {
+      "decl": "fund_const_proton_mass_chain_matches_derived",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 766,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: electron_mass_mev [energy], proton_electron_mass_ratio [dimensionless], proton_mass_mev [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "|proton_electron_mass_ratio.value * electron_mass_mev.value - proton_mass_mev.value| < proton_mass_mev.uncertainty"
+    },
+    {
+      "decl": "<example>",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 779,
       "check": "inhomogeneous-comparison",
       "severity": "medium",
       "detail": "statement relates measurements carrying different Dimension tags: electron_mass_mev [energy], proton_electron_mass_ratio [dimensionless], proton_mass_mev [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
@@ -652,6 +717,32 @@
       "decl": "rydberg_mInverse_c_within_sigma",
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
       "line": 565,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: rydbergFrequency [frequency], rydberg_constant [dimensionless] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "frequency"
+      ],
+      "statement_preview": "|rydbergFrequency.value - rydberg_constant.value * 299792458| < rydbergFrequency.uncertainty"
+    },
+    {
+      "decl": "spectral_val_rydberg_josephson_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+      "line": 688,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: rydbergFrequency [frequency], rydberg_constant [dimensionless] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "frequency"
+      ],
+      "statement_preview": "rydbergFrequency.value - rydberg_constant.value * 299792458 = 409220047 / 500000"
+    },
+    {
+      "decl": "spectral_val_rydberg_josephson_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+      "line": 688,
       "check": "inhomogeneous-comparison",
       "severity": "medium",
       "detail": "statement relates measurements carrying different Dimension tags: rydbergFrequency [frequency], rydberg_constant [dimensionless] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
@@ -1179,7 +1270,7 @@
     {
       "decl": "z_boson_mass",
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 699,
+      "line": 700,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1189,7 +1280,7 @@
     {
       "decl": "z_boson_width",
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 715,
+      "line": 716,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1199,7 +1290,7 @@
     {
       "decl": "electron_mass_mev",
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 731,
+      "line": 732,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1209,7 +1300,7 @@
     {
       "decl": "muon_mass_mev",
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 747,
+      "line": 748,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1219,7 +1310,7 @@
     {
       "decl": "tau_lepton_mass",
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 763,
+      "line": 764,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1229,7 +1320,7 @@
     {
       "decl": "proton_mass_mev",
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 779,
+      "line": 780,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1239,7 +1330,7 @@
     {
       "decl": "neutron_mass_mev",
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 795,
+      "line": 796,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1249,7 +1340,7 @@
     {
       "decl": "pion_charged_mass",
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 811,
+      "line": 812,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1259,7 +1350,7 @@
     {
       "decl": "pion_neutral_mass",
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 827,
+      "line": 828,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1269,7 +1360,7 @@
     {
       "decl": "kaon_charged_mass",
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 843,
+      "line": 844,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1279,7 +1370,7 @@
     {
       "decl": "jpsi_mass",
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 859,
+      "line": 860,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1289,7 +1380,7 @@
     {
       "decl": "upsilon_mass",
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 875,
+      "line": 876,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1299,7 +1390,7 @@
     {
       "decl": "neutron_lifetime",
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 894,
+      "line": 895,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1309,7 +1400,7 @@
     {
       "decl": "muon_lifetime_us",
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 910,
+      "line": 911,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1456,15 +1547,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 18461,
+    "statements_scanned": 18627,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 134,
+    "findings_total": 141,
     "by_severity": {
-      "medium": 41,
-      "high": 18,
+      "medium": 46,
+      "high": 20,
       "informational": 75
     },
-    "gating_findings": 18
+    "gating_findings": 20
   }
 }
