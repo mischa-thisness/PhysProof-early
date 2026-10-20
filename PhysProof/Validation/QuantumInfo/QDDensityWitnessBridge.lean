@@ -220,8 +220,35 @@ example : RepresentedBiseparable
       (by norm_num [Measurement.interval, qdPhotonicBranchingFidelityB])).toDensity :=
   (interval_density_control _ _).1
 
+/-- The density-operator witness evaluates to `< 0` on the ideal target density, `= 0` on the
+attaining photon-5 product density, and `> 0` on the represented ensemble for every scalar in
+`qdPhotonicBranchingFidelityB.interval`. -/
+theorem qd_density_witness_sign_separation_matches_derived (f : ℝ)
+    (hf : f ∈ qdPhotonicBranchingFidelityB.interval) :
+    ⟪witness targetB targetB_norm cutCeiling, (density targetB targetB_norm).M⟫ < 0 ∧
+    ⟪witness targetB targetB_norm cutCeiling,
+      (density (productState 0) (productState_norm 0)).M⟫ = 0 ∧
+    0 < ⟪witness targetB targetB_norm cutCeiling, (intervalEnsemble f hf).toDensity.M⟫ :=
+  ⟨ideal_density_detected.1, attaining_density_boundary, (interval_density_control f hf).2.2⟩
+
+/-- The heterogeneous two-cut density has Born acceptance `(9 + √5) / 16` inside the recorded
+setting-B interval and positive witness expectation `(1 + √5) / 16`. -/
+theorem qd_heterogeneous_density_witness_matches_derived :
+    acceptance targetB targetB_norm heterogeneousEnsemble.toDensity ∈
+      qdPhotonicBranchingFidelityB.interval ∧
+    ⟪witness targetB targetB_norm cutCeiling, heterogeneousEnsemble.toDensity.M⟫ =
+      (1 + Real.sqrt 5) / 16 := by
+  refine ⟨?_, ?_⟩
+  · rw [heterogeneous_density_control.2.1]
+    exact heterogeneous_density_control.2.2
+  · rw [witness_expectation, heterogeneous_density_control.2.1]
+    unfold cutCeiling
+    ring
+
 #check negative_witness_excludes_representation
 #check low_fidelity_not_converse
+#check qd_density_witness_sign_separation_matches_derived
+#check qd_heterogeneous_density_witness_matches_derived
 assert_pure_kernel cutEnsemble_acceptance_bound
 assert_pure_kernel represented_witness_nonneg
 assert_pure_kernel negative_witness_excludes_representation
@@ -235,5 +262,7 @@ assert_pure_kernel flippedTarget_norm
 assert_pure_kernel flipped_target_zero_acceptance
 assert_pure_kernel flipped_density_not_represented
 assert_pure_kernel low_fidelity_not_converse
+assert_pure_kernel qd_density_witness_sign_separation_matches_derived
+assert_pure_kernel qd_heterogeneous_density_witness_matches_derived
 
 end PhysProof.Validation.QDDensityWitnessBridge

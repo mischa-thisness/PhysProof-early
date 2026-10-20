@@ -176,8 +176,38 @@ theorem zero_retention_rejects (ρ : MState (Fin 6 → Bool)) (r : Retention)
   rw [acceptFive_formula, loss_yes, hy, no_detection, zero_retention _ _ _ hy hn]
   norm_num
 
+/-- Under fair retention (`fairHalf`), the five-attempt acceptance probability strictly separates
+the `1/2`-fidelity product control (`< 1/20`), the biseparable boundary (`> 1/4`), and the ideal
+target (`1/2`). -/
+theorem qd_fair_loss_ordering_matches_derived :
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) < 1 / 20 ∧
+    (1 / 4 : ℝ) <
+      acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure boundaryDensity) ∧
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+      (density targetB targetB_norm)) = 1 / 2 := by
+  refine ⟨?_, actual_boundary_fair_control.2, ideal_fair_power⟩
+  rw [fair_half_control.1]
+  exact fair_half_control.2
+
+/-- Asymmetric outcome retention (`biasedRetention`) inflates the five-attempt acceptance of the
+biseparable `halfDensity` control above `2/5`, whereas fair retention keeps it below `1/20`. -/
+theorem qd_selective_loss_bias_matches_derived :
+    RepresentedBiseparable halfDensity ∧
+    (2 / 5 : ℝ) <
+      acceptFive ((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity) ∧
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) <
+      acceptFive
+        ((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity) := by
+  refine ⟨half_represented, ?_, ?_⟩
+  · rw [unfair_half_control.1]
+    exact unfair_half_control.2
+  · rw [fair_half_control.1, unfair_half_control.1]
+    norm_num
+
 #check conditional_count_law
 #check unfair_half_control
+#check qd_fair_loss_ordering_matches_derived
+#check qd_selective_loss_bias_matches_derived
 assert_pure_kernel acceptFive_counts
 assert_pure_kernel acceptFive_formula
 assert_pure_kernel conditional_count_law
@@ -190,4 +220,6 @@ assert_pure_kernel ideal_fair_power
 assert_pure_kernel actual_boundary_fair_control
 assert_pure_kernel half_all_raw_outcomes_positive
 assert_pure_kernel zero_retention_rejects
+assert_pure_kernel qd_fair_loss_ordering_matches_derived
+assert_pure_kernel qd_selective_loss_bias_matches_derived
 end PhysProof.Validation.QDAttemptedTrialsBridge

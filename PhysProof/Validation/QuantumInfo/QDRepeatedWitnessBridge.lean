@@ -165,8 +165,42 @@ theorem nonrepresented_zero_power (n : ℕ) :
 example : allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 0 = 1 := by
   rw [allSuccess_eq, pow_zero]
 
+/-- Every represented state realizing a fidelity `f ∈ qdPhotonicBranchingFidelityB.interval`
+has 40-trial all-success probability `f^40` under the ideal target POVM and `< 1/20` under
+any `1/100`-calibrated binary POVM. -/
+theorem qd_forty_trial_interval_control_matches_derived (f : ℝ)
+    (hf : f ∈ qdPhotonicBranchingFidelityB.interval)
+    (Λ : POVM Bool (Fin 6 → Bool))
+    (hcal : |(Λ.measure (intervalEnsemble f hf).toDensity true : ℝ) -
+      acceptance targetB targetB_norm (intervalEnsemble f hf).toDensity| ≤ 1 / 100) :
+    allSuccess ((targetPOVM targetB targetB_norm).measure (intervalEnsemble f hf).toDensity) 40 =
+      f ^ 40 ∧
+    allSuccess (Λ.measure (intervalEnsemble f hf).toDensity) 40 < 1 / 20 := by
+  refine ⟨?_, forty_trial_false_positive _ (interval_density_control f hf).1 Λ hcal⟩
+  rw [allSuccess_eq]
+  change (acceptance targetB targetB_norm (intervalEnsemble f hf).toDensity) ^ 40 = f ^ 40
+  rw [(interval_density_control f hf).2.1]
+
+/-- Across 40 independent copies, the exact target POVM bounds the biseparable boundary pass
+rate below `1/20` while achieving `(99/100)^40 > 1/2` on `highPowerDensity` and `1` on the ideal target. -/
+theorem qd_repeated_witness_power_gap_matches_derived :
+    allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40 < 1 / 20 ∧
+    (1 / 2 : ℝ) < allSuccess ((targetPOVM targetB targetB_norm).measure highPowerDensity) 40 ∧
+    allSuccess ((targetPOVM targetB targetB_norm).measure (density targetB targetB_norm)) 40 = 1 := by
+  have hcal : |((targetPOVM targetB targetB_norm).measure boundaryDensity true : ℝ) -
+      acceptance targetB targetB_norm boundaryDensity| ≤ 1 / 100 := by
+    change |acceptance targetB targetB_norm boundaryDensity -
+      acceptance targetB targetB_norm boundaryDensity| ≤ 1 / 100
+    norm_num
+  refine ⟨forty_trial_false_positive boundaryDensity boundary_represented _ hcal, ?_,
+    ideal_allSuccess 40⟩
+  rw [nondegenerate_sample.2.1]
+  norm_num
+
 #check represented_false_positive
 #check forty_trial_false_positive
+#check qd_forty_trial_interval_control_matches_derived
+#check qd_repeated_witness_power_gap_matches_derived
 assert_pure_kernel represented_false_positive
 assert_pure_kernel ceiling_lt_91
 assert_pure_kernel forty_trial_false_positive
@@ -180,4 +214,6 @@ assert_pure_kernel calibration_failure
 assert_pure_kernel boundary_correlation_control
 assert_pure_kernel boundary_two_chances
 assert_pure_kernel nonrepresented_zero_power
+assert_pure_kernel qd_forty_trial_interval_control_matches_derived
+assert_pure_kernel qd_repeated_witness_power_gap_matches_derived
 end PhysProof.Validation.QDRepeatedWitnessBridge

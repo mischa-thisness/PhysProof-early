@@ -157,8 +157,37 @@ theorem selection_false_positive_control :
   have hnum : (1/2 : ℝ) < (99/100 : ℝ)^40 := by norm_num
   linarith
 
+/-- Under the 1% symmetric confusion channel, the 40-copy all-success rate is below `1/20`
+for every represented biseparable state and above `1/2` for the ideal target density. -/
+theorem qd_noisy_readout_separation_matches_derived (ρ : MState (Fin 6 → Bool))
+    (hρ : RepresentedBiseparable ρ) :
+    allSuccess ((confused (targetPOVM targetB targetB_norm) onePercent).measure ρ) 40 < 1 / 20 ∧
+    (1 / 2 : ℝ) <
+      allSuccess ((confused (targetPOVM targetB targetB_norm) onePercent).measure
+        (density targetB targetB_norm)) 40 := by
+  refine ⟨one_percent_false_positive ρ hρ, ?_⟩
+  rw [noisy_ideal_power.1]
+  exact noisy_ideal_power.2.1
+
+/-- The 1%-confusion readout separates the ideal and phase-flipped targets by `49/50` per copy,
+whereas biased retention inflates the biseparable boundary's 40-copy pass rate above `1/2`. -/
+theorem qd_readout_endpoint_gap_and_selection_matches_derived :
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      (density targetB targetB_norm) -
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      (density flippedTarget flippedTarget_norm) = 49 / 50 ∧
+    allSuccess ((confused (targetPOVM targetB targetB_norm) onePercent).measure
+      boundaryDensity) 40 < 1 / 20 ∧
+    (1 / 2 : ℝ) < allSuccess selectedBoundary 40 := by
+  refine ⟨?_, one_percent_false_positive boundaryDensity boundary_represented,
+    selection_false_positive_control.2⟩
+  rw [endpoints_attained.1, endpoints_attained.2]
+  norm_num
+
 #check one_percent_false_positive
 #check selection_false_positive_control
+#check qd_noisy_readout_separation_matches_derived
+#check qd_readout_endpoint_gap_and_selection_matches_derived
 assert_pure_kernel one_percent_uniform
 assert_pure_kernel one_percent_false_positive
 assert_pure_kernel one_percent_null_sharp
@@ -169,4 +198,6 @@ assert_pure_kernel boundary_retention_positive
 assert_pure_kernel all_loss_outcomes_populated
 assert_pure_kernel selection_exceeds_99
 assert_pure_kernel selection_false_positive_control
+assert_pure_kernel qd_noisy_readout_separation_matches_derived
+assert_pure_kernel qd_readout_endpoint_gap_and_selection_matches_derived
 end PhysProof.Validation.QDReadoutBridge

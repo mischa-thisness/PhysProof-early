@@ -237,8 +237,37 @@ example : ¬ (∅ : Finset (Fin 6)).Nonempty := by simp
 example : ‖targetB‖ = 1 := targetB_norm
 example : (mixedCuts 0).val ≠ (mixedCuts 1).val := mixedCuts_distinct
 
+/-- Every fidelity in the recorded setting-B interval lies strictly below the sharp all-cut
+biseparable ceiling `(5 + √5) / 8`, which is attained by a normalized cut product. -/
+theorem qd_all_cut_ceiling_and_interval_matches_derived (f : ℝ)
+    (hf : f ∈ qdPhotonicBranchingFidelityB.interval) :
+    f < cutCeiling ∧
+    ∃ (S : NontrivialCut 6) (x : LeftSpace S.val) (y : RightSpace S.val),
+      ‖x‖ = 1 ∧ ‖y‖ = 1 ∧
+      GHZFidelityWitness.pureFidelity targetB (cutProduct S.val x y) = cutCeiling :=
+  ⟨recorded_interval_below_product f hf, all_cut_ceiling_attained⟩
+
+/-- The heterogeneous two-cut product mixture achieves exact fidelity `(9 + √5) / 16` inside
+`qdPhotonicBranchingFidelityB.interval` and obeys the all-cut ceiling `cutCeiling`. -/
+theorem qd_heterogeneous_cut_ensemble_matches_derived :
+    GHZFidelityWitness.ensembleFidelity targetB (fun _ : Fin 2 => (1 : ℝ) / 2) mixedState =
+      (9 + Real.sqrt 5) / 16 ∧
+    GHZFidelityWitness.ensembleFidelity targetB (fun _ : Fin 2 => (1 : ℝ) / 2) mixedState ∈
+      qdPhotonicBranchingFidelityB.interval ∧
+    GHZFidelityWitness.ensembleFidelity targetB (fun _ : Fin 2 => (1 : ℝ) / 2) mixedState <
+      cutCeiling := by
+  have hval := heterogeneous_mixture_control.2.2.2.2.1
+  have hmem := heterogeneous_mixture_control.2.2.2.2.2
+  refine ⟨hval, ?_, ?_⟩
+  · rw [hval]
+    exact hmem
+  · rw [hval]
+    exact recorded_interval_below_product _ hmem
+
 #check branchingVector_eq_targetB
 #check targetB_biseparable_bound
+#check qd_all_cut_ceiling_and_interval_matches_derived
+#check qd_heterogeneous_cut_ensemble_matches_derived
 assert_pure_kernel system_overlap_zero
 assert_pure_kernel local_overlap_bounds
 assert_pure_kernel rotatedProduct_halfAngles
@@ -253,5 +282,7 @@ assert_pure_kernel heterogeneous_mixture_control
 assert_pure_kernel targetB_not_product
 assert_pure_kernel empty_rotated_branch
 assert_pure_kernel empty_cut_control
+assert_pure_kernel qd_all_cut_ceiling_and_interval_matches_derived
+assert_pure_kernel qd_heterogeneous_cut_ensemble_matches_derived
 
 end PhysProof.Validation.QDBiseparableBridge
