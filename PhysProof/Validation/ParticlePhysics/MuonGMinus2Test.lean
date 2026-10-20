@@ -496,4 +496,56 @@ theorem muon_schwinger_term_excluded_from_fnal_interval :
 
 #check muon_schwinger_term_excluded_from_fnal_interval
 
+/-- The derived lepton-universal one-loop Schwinger term `α/(2π)` lies inside
+`MuonGMinus2Test.theoreticalBound` (`[0.00116, 0.00117]`) and matches both the
+2023 experimental world average (`muon_amu_fnal`) and the 2020 SM prediction
+(`muon_amu_sm`) to within `5 × 10⁻⁶`. -/
+theorem muon_ae_schwinger_scale_matches_derived :
+    alphaCODATA2022 / (2 * Real.pi) ∈
+      TestablePrediction.theoreticalBound (alpha := MuonGMinus2Test) ∧
+    |(muon_amu_fnal.value : ℝ) - alphaCODATA2022 / (2 * Real.pi)| < 5 / 10 ^ 6 ∧
+    |(muon_amu_sm.value : ℝ) - alphaCODATA2022 / (2 * Real.pi)| < 5 / 10 ^ 6 := by
+  have h1 := schwinger_term_in_band
+  have hfnal : (muon_amu_fnal.value : ℝ) = 116592059 / 100000000000 := by
+    simp [muon_amu_fnal]
+  have hsm : (muon_amu_sm.value : ℝ) = 116591810 / 100000000000 := by
+    simp [muon_amu_sm]
+  refine ⟨muonGMinus2_band_contains_schwinger_derived, ?_, ?_⟩
+  · rw [abs_lt, hfnal]
+    constructor <;> linarith [h1.1, h1.2]
+  · rw [abs_lt, hsm]
+    constructor <;> linarith [h1.1, h1.2]
+
+/-- The lepton-universal one-loop Schwinger term `α/(2π)` strictly separates the
+electron magnetic anomaly below from the muon magnetic anomaly above, and the
+muon residual relative to the two-loop electron QED formula `α/(2π) + c₂(α/π)²`
+is bracketed in `(6.28 × 10⁻⁶, 6.29 × 10⁻⁶)`. -/
+theorem muon_electron_mass_shift_matches_derived :
+    (electron_ae_measured.value : ℝ) < alphaCODATA2022 / (2 * Real.pi) ∧
+    alphaCODATA2022 / (2 * Real.pi) < (muon_amu_fnal.value : ℝ) ∧
+    (628 / 10 ^ 8 : ℝ) <
+      (muon_amu_fnal.value : ℝ) -
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) ∧
+    (muon_amu_fnal.value : ℝ) -
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) <
+      629 / 10 ^ 8 := by
+  have h1 := schwinger_term_in_band
+  have h2 := two_loop_sum_in_band
+  have he : (electron_ae_measured.value : ℝ) = 115965218059 / 100000000000000 := by
+    simp [electron_ae_measured]
+  have hmu : (muon_amu_fnal.value : ℝ) = 116592059 / 100000000000 := by
+    simp [muon_amu_fnal]
+  refine ⟨by rw [he]; linarith [h1.1],
+    by rw [hmu]; linarith [h1.2],
+    by rw [hmu]; linarith [h2.2],
+    by rw [hmu]; linarith [h2.1]⟩
+
+#check muon_ae_schwinger_scale_matches_derived
+#check muon_electron_mass_shift_matches_derived
+
+assert_pure_kernel muon_ae_schwinger_scale_matches_derived
+assert_pure_kernel muon_electron_mass_shift_matches_derived
+
 end PhysProof

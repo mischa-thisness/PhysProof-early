@@ -152,6 +152,7 @@ PAPER: Lamb & Retherford, "Fine Structure of the Hydrogen Atom by a Microwave Me
 
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Util.AssertPureKernel
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Real.Pi.Bounds
 
@@ -466,5 +467,130 @@ theorem lamb_shift_window_leading_order_bracket :
 
 #check lambShiftLeadingOrder_band
 #check lamb_shift_window_leading_order_bracket
+
+/-- Bethe logarithm `ln k₀(2,1) = -0.030016709` for the hydrogen `2P` state
+(Drake & Swainson, Phys. Rev. A 41, 1243 (1990)). -/
+def betheLog2P : ℚ := -30016709 / 1000000000
+
+/-- Same-order (`α(Zα)⁴ m c²`) `2P_{1/2}` radiative shift in MHz:
+`(α³/(3π)) · Ry_MHz · (-ln k₀(2,1) - 1/8) ≈ -12.88 MHz`, combining the `2P`
+Bethe logarithm and the `j = 1/2, l = 1` anomalous magnetic moment term `-1/8`. -/
+noncomputable def lambShift2P12_MHz : ℝ :=
+  ((137035999 : ℝ) / 1000000)⁻¹ ^ 3 / (3 * Real.pi) * 3289841960 *
+    (-(betheLog2P : ℝ) - 1 / 8)
+
+/-- Full one-loop (`α(Zα)⁴ m c²`) `2S_{1/2} - 2P_{1/2}` Lamb shift in MHz:
+`E(2S_{1/2}) - E(2P_{1/2}) = lambShiftLeadingOrder_MHz - lambShift2P12_MHz ≈ 1052.2 MHz`. -/
+noncomputable def lambShiftOneLoop2S2P_MHz : ℝ :=
+  lambShiftLeadingOrder_MHz - lambShift2P12_MHz
+
+/-- Leading-order `2S_{1/2}` electron self-energy contribution (constant `5/6`) in MHz. -/
+noncomputable def lambShiftSelfEnergy2S_MHz : ℝ :=
+  ((137035999 : ℝ) / 1000000)⁻¹ ^ 3 / (3 * Real.pi) * 3289841960 *
+    (2 * Real.log ((137035999 : ℝ) / 1000000) - (betheLog2S : ℝ) + 5 / 6)
+
+/-- Leading-order `2S_{1/2}` Uehling vacuum-polarization contribution (constant `-1/5`)
+in MHz (`≈ -27.13 MHz`). -/
+noncomputable def lambShiftUehling2S_MHz : ℝ :=
+  ((137035999 : ℝ) / 1000000)⁻¹ ^ 3 / (3 * Real.pi) * 3289841960 * (-1 / 5)
+
+/-- Including the same-order `2P_{1/2}` radiative shift (`lambShift2P12_MHz ∈ [-13, -12]` MHz)
+places the derived one-loop `2S_{1/2} - 2P_{1/2}` splitting `lambShiftOneLoop2S2P_MHz`
+directly inside `LambShiftTest.theoreticalBound` (`[1050, 1065]` MHz) and within
+`8` MHz of both `lamb_shift_2s_2p` and `lamb_shift_qed_prediction`. -/
+theorem lamb_shift_one_loop_window_matches_derived :
+    lambShift2P12_MHz ∈ Set.Icc (-13 : ℝ) (-12) ∧
+    lambShiftOneLoop2S2P_MHz ∈ TestablePrediction.theoreticalBound (alpha := LambShiftTest) ∧
+    |(lamb_shift_2s_2p.value : ℝ) - lambShiftOneLoop2S2P_MHz| < 8 ∧
+    |(lamb_shift_qed_prediction.value : ℝ) - lambShiftOneLoop2S2P_MHz| < 8 := by
+  have hπl := Real.pi_gt_d6
+  have hπu := Real.pi_lt_d6
+  have h2l := Real.log_two_gt_d9
+  have h3π : (0 : ℝ) < 3 * Real.pi := by positivity
+  have h2P : lambShift2P12_MHz ∈ Set.Icc (-13 : ℝ) (-12) := by
+    rw [Set.mem_Icc]
+    unfold lambShift2P12_MHz
+    rw [show ((137035999 : ℝ) / 1000000)⁻¹ = 1000000 / 137035999 by norm_num]
+    simp only [betheLog2P]
+    push_cast
+    constructor
+    · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, le_div_iff₀ h3π]
+      nlinarith
+    · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_le_iff₀ h3π]
+      nlinarith
+  have h2S_lo : (1038 : ℝ) ≤ lambShiftLeadingOrder_MHz := by
+    have hsplit : Real.log ((137035999 : ℝ) / 1000000) =
+        Real.log ((137035999 : ℝ) / 128000000) + 7 * Real.log 2 := by
+      rw [show ((137035999 : ℝ) / 1000000) = (137035999 / 128000000) * 2 ^ 7 by norm_num,
+          Real.log_mul (by norm_num) (by positivity), Real.log_pow]
+      push_cast; ring
+    have hlo : (9035999 / 137035999 : ℝ) ≤ Real.log ((137035999 : ℝ) / 128000000) := by
+      have h := Real.one_sub_inv_le_log_of_pos
+        (x := ((137035999 : ℝ) / 128000000)) (by norm_num)
+      have hinv : (((137035999 : ℝ) / 128000000))⁻¹ = 128000000 / 137035999 := by norm_num
+      rw [hinv] at h
+      linarith
+    have hLlo : (4917969 / 1000000 : ℝ) ≤ Real.log ((137035999 : ℝ) / 1000000) := by
+      rw [hsplit]; nlinarith
+    unfold lambShiftLeadingOrder_MHz
+    rw [show ((137035999 : ℝ) / 1000000)⁻¹ = 1000000 / 137035999 by norm_num]
+    simp only [betheLog2S]
+    push_cast
+    rw [div_mul_eq_mul_div, div_mul_eq_mul_div, le_div_iff₀ h3π]
+    nlinarith
+  have h2S_hi : lambShiftLeadingOrder_MHz ≤ 1041 := lambShiftLeadingOrder_band.2
+  have h1loop_lo : (1050 : ℝ) ≤ lambShiftOneLoop2S2P_MHz := by
+    unfold lambShiftOneLoop2S2P_MHz
+    linarith [h2S_lo, h2P.2]
+  have h1loop_hi : lambShiftOneLoop2S2P_MHz ≤ 1054 := by
+    unfold lambShiftOneLoop2S2P_MHz
+    linarith [h2S_hi, h2P.1]
+  have hmeas : (lamb_shift_2s_2p.value : ℝ) = 1057845 / 1000 := by
+    simp [lamb_shift_2s_2p]
+  have hqed : (lamb_shift_qed_prediction.value : ℝ) = 1057833 / 1000 := by
+    simp [lamb_shift_qed_prediction]
+  refine ⟨h2P, ?_, ?_, ?_⟩
+  · change lambShiftOneLoop2S2P_MHz ∈ Set.Icc (1050 : ℝ) 1065
+    rw [Set.mem_Icc]
+    exact ⟨h1loop_lo, by linarith [h1loop_hi]⟩
+  · rw [abs_lt, hmeas]
+    constructor <;> linarith [h1loop_lo, h1loop_hi]
+  · rw [abs_lt, hqed]
+    constructor <;> linarith [h1loop_lo, h1loop_hi]
+
+/-- Exact additive decomposition of the leading-order `2S_{1/2}` Lamb shift into
+the positive electron self-energy piece (`lambShiftSelfEnergy2S_MHz ∈ [1062, 1069]` MHz)
+and the negative Uehling vacuum-polarization piece (`lambShiftUehling2S_MHz ∈ [-28, -27]` MHz). -/
+theorem lamb_shift_uehling_decomposition_matches_derived :
+    lambShiftLeadingOrder_MHz =
+      lambShiftSelfEnergy2S_MHz + lambShiftUehling2S_MHz ∧
+    lambShiftUehling2S_MHz ∈ Set.Icc (-28 : ℝ) (-27) ∧
+    lambShiftSelfEnergy2S_MHz ∈ Set.Icc (1062 : ℝ) 1069 := by
+  have hπl := Real.pi_gt_d6
+  have hπu := Real.pi_lt_d6
+  have h3π : (0 : ℝ) < 3 * Real.pi := by positivity
+  have hdecomp : lambShiftLeadingOrder_MHz =
+      lambShiftSelfEnergy2S_MHz + lambShiftUehling2S_MHz := by
+    unfold lambShiftLeadingOrder_MHz lambShiftSelfEnergy2S_MHz lambShiftUehling2S_MHz
+    ring
+  have hueh : lambShiftUehling2S_MHz ∈ Set.Icc (-28 : ℝ) (-27) := by
+    rw [Set.mem_Icc]
+    unfold lambShiftUehling2S_MHz
+    rw [show ((137035999 : ℝ) / 1000000)⁻¹ = 1000000 / 137035999 by norm_num]
+    constructor
+    · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, le_div_iff₀ h3π]
+      nlinarith
+    · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_le_iff₀ h3π]
+      nlinarith
+  have hband := lambShiftLeadingOrder_band
+  refine ⟨hdecomp, hueh, ?_⟩
+  rw [Set.mem_Icc]
+  constructor <;> linarith [hdecomp, hband.1, hband.2, hueh.1, hueh.2]
+
+#check lamb_shift_one_loop_window_matches_derived
+#check lamb_shift_uehling_decomposition_matches_derived
+
+assert_pure_kernel lamb_shift_one_loop_window_matches_derived
+assert_pure_kernel lamb_shift_uehling_decomposition_matches_derived
 
 end PhysProof
