@@ -4,7 +4,7 @@
     {
       "author": "Codex",
       "date": "2026-10-09",
-      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2√2]. The ten-record corpus preserves this separation exactly for 0 ≤ k < 35/18 times the encoded uncertainties.",
+      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2\u221a2]. The ten-record corpus preserves this separation exactly for 0 \u2264 k < 35/18 times the encoded uncertainties.",
       "inputs_note": "Encoded measurements and uncertainties are external inputs. Self-adjoint involutions, cross-party commutation, and normalized vector states specify the quantum model; the mathematical constraints are inhabited by explicit Pauli observables.",
       "limits": "The state theorem concerns finite-dimensional vector states. It does not prove the devices realize that model or that a state realizes each recorded score. Interval scaling is deterministic arithmetic, not a confidence level, p-value, or proof of experimental loophole closure. The eight older corpus sources were not re-audited in this continuation.",
       "steps": [
@@ -24,13 +24,13 @@
           "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
           "name": "PhysProof.Quantum.CHSH.Observables.score_mem_quantum",
           "role": "prediction",
-          "label": "Every normalized vector: |S| ≤ 2√2"
+          "label": "Every normalized vector: |S| \u2264 2\u221a2"
         },
         {
           "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
           "name": "PhysProof.Quantum.PauliCHSH.chsh_pauli_norm",
           "role": "law",
-          "label": "Pauli norm: 2√2"
+          "label": "Pauli norm: 2\u221a2"
         },
         {
           "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
@@ -53,7 +53,7 @@
         "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "bbf6964233fb6a7e4a74f439f11f53f93196d8d6f5ea0a450fa70dccd38d8026",
         "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": "42df54f1e8f798c126b9215c106e542dc78ab7a503e09cee38301f088db0753a",
         "PhysProof/Validation/ParticlePhysics/BellTest.lean": "74371df2abd740ec861a0d14f9e8eb09bc2301c049bb7922bac329d08f5b5f31",
-        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "c57a75bbf4ecea92b2c0060bc8af2c796b08bc5b65a3b8b09decd64735be31e9"
+        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "f9b6b8216958fbd4b745e8c8b1a432ede7031201915a01e621ad146d5d6e6c4f"
       },
       "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
       "measurements": [
@@ -70,7 +70,7 @@
     {
       "author": "Codex",
       "date": "2026-10-09",
-      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2√2]. The ten-record corpus preserves this separation exactly for 0 ≤ k < 35/18 times the encoded uncertainties.",
+      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2\u221a2]. The ten-record corpus preserves this separation exactly for 0 \u2264 k < 35/18 times the encoded uncertainties.",
       "inputs_note": "Encoded measurements and uncertainties are external inputs. Self-adjoint involutions, cross-party commutation, and normalized vector states specify the quantum model; the mathematical constraints are inhabited by explicit Pauli observables.",
       "limits": "The state theorem concerns finite-dimensional vector states. It does not prove the devices realize that model or that a state realizes each recorded score. Interval scaling is deterministic arithmetic, not a confidence level, p-value, or proof of experimental loophole closure. The eight older corpus sources were not re-audited in this continuation. Hensen 2015 central value and uncertainty were checked against the primary abstract: https://arxiv.org/abs/1508.05949. Its duplicate benchmark entry is not a second experimental record in this certificate.",
       "steps": [
@@ -90,13 +90,13 @@
           "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
           "name": "PhysProof.Quantum.CHSH.Observables.score_mem_quantum",
           "role": "prediction",
-          "label": "Every normalized vector: |S| ≤ 2√2"
+          "label": "Every normalized vector: |S| \u2264 2\u221a2"
         },
         {
           "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
           "name": "PhysProof.Quantum.PauliCHSH.chsh_pauli_norm",
           "role": "law",
-          "label": "Pauli norm: 2√2"
+          "label": "Pauli norm: 2\u221a2"
         },
         {
           "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
@@ -119,7 +119,7 @@
         "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "bbf6964233fb6a7e4a74f439f11f53f93196d8d6f5ea0a450fa70dccd38d8026",
         "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": "42df54f1e8f798c126b9215c106e542dc78ab7a503e09cee38301f088db0753a",
         "PhysProof/Validation/ParticlePhysics/BellTest.lean": "74371df2abd740ec861a0d14f9e8eb09bc2301c049bb7922bac329d08f5b5f31",
-        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "c57a75bbf4ecea92b2c0060bc8af2c796b08bc5b65a3b8b09decd64735be31e9"
+        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "f9b6b8216958fbd4b745e8c8b1a432ede7031201915a01e621ad146d5d6e6c4f"
       },
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
       "measurements": [
@@ -129,7 +129,7 @@
     {
       "author": "Codex",
       "date": "2026-10-09",
-      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2√2]. The ten-record corpus preserves this separation exactly for 0 ≤ k < 35/18 times the encoded uncertainties.",
+      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2\u221a2]. The ten-record corpus preserves this separation exactly for 0 \u2264 k < 35/18 times the encoded uncertainties.",
       "inputs_note": "Encoded measurements and uncertainties are external inputs. Self-adjoint involutions, cross-party commutation, and normalized vector states specify the quantum model; the mathematical constraints are inhabited by explicit Pauli observables.",
       "limits": "The state theorem concerns finite-dimensional vector states. It does not prove the devices realize that model or that a state realizes each recorded score. Interval scaling is deterministic arithmetic, not a confidence level, p-value, or proof of experimental loophole closure. The eight older corpus sources were not re-audited in this continuation. Storz 2023 central value and uncertainty were checked against the primary abstract: https://www.nature.com/articles/s41586-023-05885-0. The paper uses a relabelled CHSH sign convention; applicability of that laboratory convention remains an external modeling step.",
       "steps": [
@@ -149,13 +149,13 @@
           "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
           "name": "PhysProof.Quantum.CHSH.Observables.score_mem_quantum",
           "role": "prediction",
-          "label": "Every normalized vector: |S| ≤ 2√2"
+          "label": "Every normalized vector: |S| \u2264 2\u221a2"
         },
         {
           "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
           "name": "PhysProof.Quantum.PauliCHSH.chsh_pauli_norm",
           "role": "law",
-          "label": "Pauli norm: 2√2"
+          "label": "Pauli norm: 2\u221a2"
         },
         {
           "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
@@ -178,7 +178,7 @@
         "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "bbf6964233fb6a7e4a74f439f11f53f93196d8d6f5ea0a450fa70dccd38d8026",
         "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": "42df54f1e8f798c126b9215c106e542dc78ab7a503e09cee38301f088db0753a",
         "PhysProof/Validation/ParticlePhysics/BellTest.lean": "74371df2abd740ec861a0d14f9e8eb09bc2301c049bb7922bac329d08f5b5f31",
-        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "c57a75bbf4ecea92b2c0060bc8af2c796b08bc5b65a3b8b09decd64735be31e9"
+        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "f9b6b8216958fbd4b745e8c8b1a432ede7031201915a01e621ad146d5d6e6c4f"
       },
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
       "measurements": [
@@ -193,7 +193,7 @@
         "erven2014_mermin",
         "hamel2014_mermin"
       ],
-      "claim": "Every normalized finite mixture of deterministic local ±1 outcomes has absolute Mermin correlation at most two. Both reported intervals lie above two and at most the derived Pauli operator norm four, and exclude every such finite model.",
+      "claim": "Every normalized finite mixture of deterministic local \u00b11 outcomes has absolute Mermin correlation at most two. Both reported intervals lie above two and at most the derived Pauli operator norm four, and exclude every such finite model.",
       "inputs_note": "Weights, normalization and local outcomes specify the formal model; the two published values and uncertainties are external inputs.",
       "limits": "This does not establish detection-loophole closure or genuine tripartite nonlocality. The norm calculation is for the concrete Pauli operator, not a theorem that every state realizes each reported value. Erven reports one-standard-deviation Poisson errors; Hamel Table I reports counting uncertainty. https://arxiv.org/abs/1309.1379 and https://arxiv.org/abs/1404.7131.",
       "steps": [
@@ -213,7 +213,7 @@
           "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
           "name": "PhysProof.FiniteMerminModel.abs_correlation_le_two",
           "role": "prediction",
-          "label": "Mixtures also obey |M| ≤ 2"
+          "label": "Mixtures also obey |M| \u2264 2"
         },
         {
           "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
@@ -271,7 +271,7 @@
       ],
       "claim": "The reported fitted capacity interval lies strictly above log2(3) and below log2(4)=2. The logarithms are derived in-house; the ideal four-state reference also has a separate Bell-state operator derivation.",
       "inputs_note": "Fitted conditional channel probabilities and the reported capacity uncertainty are external inputs. Three outcome classes (two resolved Bell states and an unresolved pair) describe a restricted conventional analyzer. Williams uses time-polarization hyperentanglement as an extra resource.",
-      "limits": "The source fits channel capacity by maximum likelihood and includes accidental coincidences. Its ± convention was not established. The resource-restricted analyzer no-go and a general operational capacity theorem are not proved here. Primary source: https://arxiv.org/abs/1609.00713. Follow-up 2026-10-13: a separate finite single-use theorem now proves a sharp four-message zero-error limit for sending one qubit, arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. That theorem does not derive this noisy fitted capacity or a general mutual-information/asymptotic capacity upper bound. The preceding review is preserved at META/validation-next-trails-2026-10-13/prior-coding-reviews.json.",
+      "limits": "The source fits channel capacity by maximum likelihood and includes accidental coincidences. Its \u00b1 convention was not established. The resource-restricted analyzer no-go and a general operational capacity theorem are not proved here. Primary source: https://arxiv.org/abs/1609.00713. Follow-up 2026-10-13: a separate finite single-use theorem now proves a sharp four-message zero-error limit for sending one qubit, arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. That theorem does not derive this noisy fitted capacity or a general mutual-information/asymptotic capacity upper bound. The preceding review is preserved at META/validation-next-trails-2026-10-13/prior-coding-reviews.json.",
       "steps": [
         {
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
@@ -318,7 +318,7 @@
       "measurements": [
         "hydrogen_2s_6p_2026"
       ],
-      "claim": "The two hydrogen intervals constrain a correction combination near 5.385444266 GHz. Finite polynomial solutions of both radial Coulomb–Dirac equations derive the relativistic energy formula; exact radical enclosures bound its contribution at 4.323419–4.323422 GHz. The one-body model still fails, requiring an additional 1.062022–1.062026 GHz. Both negative comparisons remain registered. The extension evaluates the displayed finite-mass terms of CODATA Eq. (30): they lower the transition ratio for every positive mass ratio on the coupling box. The quantitative envelope gives a calibrated shift of −5.148 to −5.142 MHz and requires an omitted correction combination of 1.067167–1.067171 GHz. The additional failed comparison reuses the same observation.",
+      "claim": "The two hydrogen intervals constrain a correction combination near 5.385444266 GHz. Finite polynomial solutions of both radial Coulomb\u2013Dirac equations derive the relativistic energy formula; exact radical enclosures bound its contribution at 4.323419\u20134.323422 GHz. The one-body model still fails, requiring an additional 1.062022\u20131.062026 GHz. Both negative comparisons remain registered. The extension evaluates the displayed finite-mass terms of CODATA Eq. (30): they lower the transition ratio for every positive mass ratio on the coupling box. The quantitative envelope gives a calibrated shift of \u22125.148 to \u22125.142 MHz and requires an omitted correction combination of 1.067167\u20131.067171 GHz. The additional failed comparison reuses the same observation.",
       "inputs_note": "The two hyperfine-centroid frequencies and encoded uncertainties, plus the recommended-constant input, remain external inputs. The coupled radial Dirac equations define a one-body point-nucleus model. All four required polynomial states are constructed. The authored coupling envelope is not fitted to the transition discrepancy, and the common scale is calibrated to the first line before testing the second. The proton/electron mass ratio is the existing CODATA adjusted input, enclosed in the authored box [1836.15267, 1836.15268]. The finite-mass energy expression is a specified physical model. Its algebraic consequences are proved using the derived one-body energy; its physical law is not derived from the current project axioms.",
       "limits": "This excludes the specified approximations, not full QED. Polynomial radial existence is not a proof of operator domains, angular separation, normalization or spectral completeness. Common reduced mass cancels. The extension includes only the displayed mass terms: their angular part cancels in the 1:2 centroid, while their quadratic part survives. Higher-order recoil, radiative, finite-size and residual convention corrections and a physical remainder bound remain open. The remaining budget is not an isolated Lamb shift. No joint confidence level or complete statistical independence is assigned. Primary sources and conventions are recorded in META/hydrogen-correction-936/research.md. Recoil source conventions and the distinction between the earlier narrow research box and the implemented broader mass envelope are recorded in META/hydrogen-recoil-936/research-recoil.md and META/hydrogen-recoil-936/dashboard-evidence-finalization.md. The already applied apparatus photon-recoil correction is not an extra level-energy term.",
       "steps": [
@@ -374,7 +374,7 @@
           "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
           "name": "PhysProof.hydrogen_additional_correction_required",
           "role": "prediction",
-          "label": "Additional correction required: 1.062022–1.062026 GHz"
+          "label": "Additional correction required: 1.062022\u20131.062026 GHz"
         },
         {
           "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
@@ -416,13 +416,13 @@
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
           "name": "PhysProof.hydrogen_quadratic_mass_shift",
           "role": "prediction",
-          "label": "Calibrated mass correction: −5.148 to −5.142 MHz"
+          "label": "Calibrated mass correction: \u22125.148 to \u22125.142 MHz"
         },
         {
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
           "name": "PhysProof.hydrogen_omitted_terms_must_meet_budget",
           "role": "bridge",
-          "label": "Both omitted transition corrections must meet the 1.067167–1.067171 GHz budget"
+          "label": "Both omitted transition corrections must meet the 1.067167\u20131.067171 GHz budget"
         },
         {
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
@@ -445,15 +445,15 @@
       ],
       "inputs": {
         "META/hydrogen-correction-936/research.md": "93e690577b7b8032f69d4ac57e4efef3ed42fc48cfc3c0ec9ba7592e9e208ad4",
-        "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4",
+        "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean": "2cc26e0bf98fd3137b8e1b616f439ba4623bb56bad95812e8fcc817eab8cb472",
         "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean": "16bffde6a538542b1103da0b296190c722ea672be963da95328f9f87e532d837",
         "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean": "3b9b49a3da4e52ae82572cd24baf7a27560114bd94f20952073337644c2f8654",
         "PhysProof/Validation/FundamentalConstantsTest.lean": "ee33a548d0c77f2467bb885878f9028ad88641c165910135960b2eeecf63ffbc",
         "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean": "fa00ec00b20f4ab9cb00dbb9ca463a0cdcbda87fd6e1dd8e215406a625223242",
         "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "63edd4db8971625cc29b82fce0ddacd9568f50598ebb7870225ab98eb876d295",
         "PhysProof/Physics/Quantum/CoulombFiniteMass.lean": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b",
-        "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad",
-        "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520",
+        "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean": "2c50501c4068789254fec468b8ae0c5457f1621feef3463216ed0b5ecaa21245",
+        "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean": "7d84116a78817fe9fe6e61c9a350fd9caa74406a383258f07eec2c3a866b99c5",
         "META/hydrogen-recoil-936/research-recoil.md": "e7b0342b4741152ce9e6c9b53c98c0e18468ed77526360d6f0223fc2c7abcaea"
       }
     },
@@ -615,7 +615,7 @@
     {
       "author": "Codex validation dashboard worker",
       "date": "2026-10-13",
-      "claim": "For every CPTP channel from one qubit to two qubits, any common fidelity guaranteed for both clones on every pure input is at most 5/6. An explicit CPTP Bužek-Hillery channel attains 5/6 on both clones for every pure input, and the stored theoretical reference differs from 5/6 by at most 0.0001.",
+      "claim": "For every CPTP channel from one qubit to two qubits, any common fidelity guaranteed for both clones on every pure input is at most 5/6. An explicit CPTP Bu\u017eek-Hillery channel attains 5/6 on both clones for every pure input, and the stored theoretical reference differs from 5/6 by at most 0.0001.",
       "inputs_note": "Complete positivity, trace preservation and normalized pure qubit inputs specify the channel model. The rounded reference coefficient is among the external inputs to the comparison; it is not an apparatus observation. The universal upper bound assumes neither covariance nor exchange symmetry.",
       "limits": "The finite six-Pauli-state Choi certificate proves the worst-case common guarantee bound and the explicit channel proves sharpness. It does not establish a Haar-integral identity, general 1-to-N or phase-covariant optimality, or that a postselected apparatus is a deterministic CPTP channel.",
       "steps": [
@@ -995,6 +995,146 @@
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       }
+    },
+    {
+      "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+      "measurements": [
+        "electron_ae_measured",
+        "electron_ae_qed"
+      ],
+      "claim": "Evaluating the two-loop QED anomalous magnetic moment formula alpha / (2 pi) + c_2 (alpha / pi)^2 on the CODATA 2022 fine-structure constant shows that the one-loop Schwinger term alpha / (2 pi) overshoots the ElectronGMinus2Test theoretical band while the negative two-loop Sommerfeld-Petermann shift c_2 (alpha / pi)^2 pulls the prediction inside the theoretical band and within 2e-8 of both electron_ae_measured and electron_ae_qed.",
+      "inputs_note": "The Fan et al. (2023) measured electron anomaly, the five-loop QED reference value, the CODATA 2022 fine-structure constant, and the rounded two-loop coefficient c_2 = -0.328478965 are external inputs.",
+      "limits": "The derivation evaluates the two-loop polynomial at the rational CODATA alpha value using Pi bounds; it does not derive the Feynman-diagram loop integrals for c_2, three-to-five-loop QED coefficients, or hadronic/electroweak corrections inside the kernel.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "name": "PhysProof.schwinger_one_loop_overshoots",
+          "role": "law",
+          "label": "One-loop Schwinger term alpha / (2 pi) exceeds the two-loop band"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "name": "PhysProof.two_loop_sum_in_band",
+          "role": "prediction",
+          "label": "Two-loop QED sum alpha/(2 pi) + c_2 (alpha/pi)^2 lies in the theoretical band"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "name": "PhysProof.electron_ae_two_loop_band_matches_derived",
+          "role": "bridge",
+          "label": "Two-loop QED formula matches measured and QED values within 2e-8"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "name": "PhysProof.electron_ae_schwinger_shift_matches_derived",
+          "role": "robustness",
+          "label": "Negative two-loop shift brackets measured anomaly below one-loop Schwinger"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean": "e54fc12fc5d50366b0cbe18f6223575a409cae0c44d5dd0de977eb2296b2f364",
+        "PhysProof/Validation/FundamentalConstantsTest.lean": "ee33a548d0c77f2467bb885878f9028ad88641c165910135960b2eeecf63ffbc",
+        "PhysProof/Validation/Falsifiability.lean": "bb969dded66e872853e516e705bea8c7f289f9cf05c35c8f0825e08389102317",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+      "measurements": [
+        "mm_ratio_dim2",
+        "mm_ratio_dim4",
+        "mm_dim_inferred_from_ratio"
+      ],
+      "claim": "From the closed-form Myrheim-Meyer causal-set ordering fraction mmRatio(d) = d! (d - 2)! / (4 (2d)!), exact factorial evaluation yields mmRatio(2) = 1/4, mmRatio(3) = 1/16, mmRatio(4) = 1/60, and strict monotonicity mmRatio(d + 1) < mmRatio(d) for d >= 2, isolating d = 4 as the unique integer dimension whose ordering fraction lies in [1/70, 1/50].",
+      "inputs_note": "The stored causal-set ordering-fraction benchmarks (0.250 +- 0.005 at d = 2, 0.0167 +- 0.0010 at d = 4, and inferred dimension 4.00 +- 0.05) are external inputs; the closed-form factorial formula specifies the flat Alexandrov-interval model.",
+      "limits": "The derivation proves exact factorial values and integer-dimension isolation for the continuum Alexandrov-interval formula mmRatio(d); Poisson sprinkling fluctuations and curvature corrections remain external.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "name": "PhysProof.mmRatio_succ_lt",
+          "role": "law",
+          "label": "Strict monotonicity mmRatio(d + 1) < mmRatio(d) for d >= 2"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "name": "PhysProof.mmRatio_le_of_ge_five",
+          "role": "law",
+          "label": "Every dimension d >= 5 has mmRatio(d) <= 1/224"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "name": "PhysProof.mm_closed_form_ratios_matches_derived",
+          "role": "prediction",
+          "label": "Exact values mmRatio(2) = 1/4 and mmRatio(4) = 1/60 match stored intervals"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+          "name": "PhysProof.mm_dimension_isolation_matches_derived",
+          "role": "bridge",
+          "label": "Band [1/70, 1/50] isolates d = 4 and excludes d = 3 and all d >= 5"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean": "c4204125e11d5fb8ff617a80e55d3617610333c3adc2fa85b038c5503cfc6706",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+      "measurements": [
+        "lqg_min_nonzero_spin_label",
+        "lqg_spin_half_casimir",
+        "lqg_barbero_immirzi_parameter"
+      ],
+      "claim": "In the SU(2) spin-network area spectrum A = 8 pi gamma l_P^2 sum sqrt(j(j+1)) parameterized by twice-spin k = 2j >= 1, the minimum nonzero spin k = 1 (j = 1/2) gives Casimir eigenvalue j(j+1) = 3/4 and area gap 4 pi sqrt(3) gamma l_P^2; at the Meissner (2004) black-hole-entropy value gamma = 0.2375, the derived area-gap coefficient lies in [5.12, 5.22] while the earlier ABCK ln(2)/(pi sqrt(3)) value is excluded.",
+      "inputs_note": "The stored minimum spin 1/2, Casimir 3/4, and Meissner Barbero-Immirzi parameter 0.2375 +- 0.0005 are external inputs; the SpinNetwork.su2Casimir and SpinNetwork.areaGap definitions specify the LQG area-operator model.",
+      "limits": "The derivation evaluates the algebraic SU(2) Casimir and area-gap formulas at k = 1 and gamma = 0.2375; the full Ashtekar-Lewandowski holonomy-flux representation and black-hole horizon state-counting asymptotics remain external.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "name": "PhysProof.lqg_area_gap_corresponds_to_min_spin",
+          "role": "law",
+          "label": "Single k = 1 puncture area spectrum equals SpinNetwork.areaGap"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "name": "PhysProof.lqg_spin_half_casimir_matches_derived",
+          "role": "prediction",
+          "label": "Derived k = 1 SU(2) Casimir 3/4 and area spectrum 8 pi gamma sqrt(3/4)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "name": "PhysProof.lqg_meissner_area_gap_matches_derived",
+          "role": "bridge",
+          "label": "Meissner gamma = 0.2375 area-gap coefficient 4 pi sqrt(3) gamma in [5.12, 5.22]"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+          "name": "PhysProof.abck_gamma_outside_meissner_band",
+          "role": "robustness",
+          "label": "ABCK ln(2)/(pi sqrt(3)) value lies outside the Meissner interval"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Foundations/Pregeometry/SpinNetwork.lean": "3f8a5ab1bec2648160281dbc2f0ed279778b8dc03266eb33e5a2865c4322e399",
+        "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean": "240f40e740220698d6f8f98efbb5b3416a9d2c6c3b801ed980703c8e4f817542",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
     }
   ],
   "chsh_certificate": {
@@ -1054,7 +1194,7 @@
       "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "bbf6964233fb6a7e4a74f439f11f53f93196d8d6f5ea0a450fa70dccd38d8026",
       "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": "42df54f1e8f798c126b9215c106e542dc78ab7a503e09cee38301f088db0753a",
       "PhysProof/Validation/ParticlePhysics/BellTest.lean": "74371df2abd740ec861a0d14f9e8eb09bc2301c049bb7922bac329d08f5b5f31",
-      "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "c57a75bbf4ecea92b2c0060bc8af2c796b08bc5b65a3b8b09decd64735be31e9"
+      "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "f9b6b8216958fbd4b745e8c8b1a432ede7031201915a01e621ad146d5d6e6c4f"
     }
   }
 }
