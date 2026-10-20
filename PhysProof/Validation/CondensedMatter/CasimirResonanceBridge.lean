@@ -99,12 +99,36 @@ theorem frequency_error_example :
 example : ∀ t, OscillatorAt 1 (stiffness 4 1 3) (mode 1 1) (modeVelocity 1 1) t :=
   populated_stable_control.2.2
 
+/-- Bounded frequency readout error propagates to the derived quadratic bound
+on inferred force gradient. -/
+theorem casimir_resonance_gradient_matches_derived (I k b g wm δ : ℝ)
+    (hI : 0 < I) (hb : b ≠ 0) (hK : 0 ≤ stiffness k b g) (hδ : 0 ≤ δ)
+    (herr : |wm - frequency I (stiffness k b g)| ≤ δ) :
+    |inferredGradient I k b wm - g| ≤
+      (I / b ^ 2) * δ * (2 * frequency I (stiffness k b g) + δ) :=
+  frequency_error_to_gradient I k b g wm δ hI hb hK hδ herr
+
+/-- The shifted torsional resonance frequency lies inside the interval defined by
+the first-order perturbation formula and its quadratic remainder bounds. -/
+theorem casimir_first_order_shift_matches_derived (I k b g : ℝ)
+    (hI : 0 < I) (hk : 0 < k) (hK : 0 ≤ stiffness k b g)
+    (hε : 0 ≤ perturbation k b g) (hε1 : perturbation k b g ≤ 1) :
+    frequency I (stiffness k b g) ∈
+      Set.Icc (frequency I k * (1 - perturbation k b g / 2 - (perturbation k b g) ^ 2 / 2))
+        (frequency I k * (1 - perturbation k b g / 2 - (perturbation k b g) ^ 2 / 8)) := by
+  have h := first_order_readout_error I k b g hI hk hK hε hε1
+  constructor <;> linarith [h.1, h.2]
+
 #check casimir_matches_qft
 #check frequency_error_to_gradient
 #check first_order_readout_error
+#check casimir_resonance_gradient_matches_derived
+#check casimir_first_order_shift_matches_derived
 assert_pure_kernel frequency_error_to_gradient
 assert_pure_kernel first_order_readout_error
 assert_pure_kernel force_interval_unidentifiable
 assert_pure_kernel frequency_error_example
+assert_pure_kernel casimir_resonance_gradient_matches_derived
+assert_pure_kernel casimir_first_order_shift_matches_derived
 
 end PhysProof.CasimirResonanceBridge

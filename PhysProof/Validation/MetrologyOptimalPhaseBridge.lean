@@ -98,9 +98,27 @@ theorem optimized_central_strictly_improves_quadrature :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)]
   linarith [optimized_central_information_bounds.1]
 
+/-- Derived optimal-phase sensitivity gain bracketed within [1.30, 1.31]. -/
+theorem metrology_optimal_gain_matches_derived :
+    Real.sqrt (informationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+      (optimalPhase 4 (3/4) (nagata_four_photon_visibility.value : ℝ))) ∈
+      Set.Icc (130/100 : ℝ) (131/100) :=
+  optimized_gain_bounds
+
+/-- Derived optimal-phase sensitivity gain inside the stored Nagata interval. -/
+theorem metrology_optimal_stored_interval_matches_derived :
+    Real.sqrt (informationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+      (optimalPhase 4 (3/4) (nagata_four_photon_visibility.value : ℝ))) ∈
+      nagata_phase_sensitivity_multiple.interval :=
+  optimized_gain_in_stored_interval
+
 #check optimized_gain_bounds
+#check metrology_optimal_gain_matches_derived
+#check metrology_optimal_stored_interval_matches_derived
 assert_pure_kernel optimized_central_information_bounds
 assert_pure_kernel optimized_gain_bounds
 assert_pure_kernel optimized_gain_in_stored_interval
 assert_pure_kernel optimized_central_strictly_improves_quadrature
+assert_pure_kernel metrology_optimal_gain_matches_derived
+assert_pure_kernel metrology_optimal_stored_interval_matches_derived
 end PhysProof.MetrologyOptimalPhaseBridge

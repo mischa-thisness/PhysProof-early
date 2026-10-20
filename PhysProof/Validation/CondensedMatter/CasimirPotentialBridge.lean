@@ -120,8 +120,25 @@ theorem strong_moving_solution :
   exact exists_local_trajectory 1 4 1 1 0 (1/10) strongForce
     ((quadratic_regularity 0 1 60 1).of_le (by norm_num)).contDiffOn (by norm_num)
 
+/-- The cubic potential-error budget from TorsionalPotentialError matches the
+exact deviation from the harmonic potential. -/
+theorem casimir_cubic_budget_matches_derived (x : ℝ) :
+    |potential 4 1 1 syntheticForce x - 3 * x ^ 2 / 2| = budget 2 1 x ∧
+    stiffness 4 1 (deriv syntheticForce 1) = 3 :=
+  ⟨cubic_sharpness x, synthetic_stiffness⟩
+
+/-- The certified nonlinear trajectory conserves its exact initial energy while
+remaining strictly inside the barrier excursion bound. -/
+theorem casimir_nonlinear_energy_matches_derived :
+    ∃ ε > 0, ∃ q v : ℝ → ℝ, q 0 = 1/10 ∧ v 0 = 1/10 ∧
+      ∀ t ∈ Ioo (-ε) ε, energy 1 4 1 1 syntheticForce (q t) (v t) = 61 / 3000 ∧ |q t| < 1 / 5 := by
+  obtain ⟨ε, hε, q, v, hq, hv, hd⟩ := certified_moving_solution
+  exact ⟨ε, hε, q, v, hq, hv, fun t ht => ⟨(hd t ht).2.2.1, (hd t ht).2.2.2⟩⟩
+
 #check certified_moving_solution
 #check tangent_only_certificate_fails
+#check casimir_cubic_budget_matches_derived
+#check casimir_nonlinear_energy_matches_derived
 example : budget 2 1 (-1/5) = (1/375 : ℝ) := by norm_num [budget]
 assert_pure_kernel cubic_sharpness
 assert_pure_kernel populated_criterion
@@ -129,5 +146,7 @@ assert_pure_kernel certified_moving_solution
 assert_pure_kernel strong_potential
 assert_pure_kernel tangent_only_certificate_fails
 assert_pure_kernel strong_moving_solution
+assert_pure_kernel casimir_cubic_budget_matches_derived
+assert_pure_kernel casimir_nonlinear_energy_matches_derived
 
 end PhysProof.CasimirPotentialBridge

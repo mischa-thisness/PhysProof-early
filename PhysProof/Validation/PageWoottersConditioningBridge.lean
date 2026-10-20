@@ -107,11 +107,26 @@ theorem coarse_clock_nonzero_denominators (θ : ℝ) :
     forgottenClockProb singlet (Real.pi / 2) 0 + forgottenClockProb singlet 0 0 = 1 := by
   norm_num [singlet_clockMass, second_clockMass, forgotten_clock_flat]
 
+/-- Derived ideal conditional fringe contrast matches the preserved QM ceiling 1. -/
+theorem pw_ideal_contrast_ceiling_matches_derived :
+    readoutContrast (fun θ => conditionalProb singlet (clockKet θ) 0) =
+      (page_wootters_qm_ceiling.value : ℝ) ∧
+    readoutContrast (fun θ => conditionalProb singlet (clockKet θ) 0) = 1 :=
+  ⟨ideal_contrast_matches_preserved_ceiling,
+    by norm_num [readoutContrast, singlet_prob_H]⟩
+
+/-- Derived forgotten-clock coarse readout erases fringe contrast on a normalized singlet. -/
+theorem pw_coarse_clock_erasure_matches_derived :
+    readoutContrast (fun θ => forgottenClockProb singlet θ 0) = 0 ∧ mass singlet = 1 :=
+  ⟨coarse_clock_zero_contrast.2.2, coarse_clock_zero_contrast.1⟩
+
 example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
   norm_num [readoutContrast]
 
 #check ideal_contrast_matches_preserved_ceiling
 #check coarse_clock_zero_contrast
+#check pw_ideal_contrast_ceiling_matches_derived
+#check pw_coarse_clock_erasure_matches_derived
 
 assert_pure_kernel contrast_range
 assert_pure_kernel ideal_fringe_extrema
@@ -119,6 +134,8 @@ assert_pure_kernel ideal_contrast_matches_preserved_ceiling
 assert_pure_kernel external_global_stationarity
 assert_pure_kernel coarse_clock_zero_contrast
 assert_pure_kernel coarse_clock_nonzero_denominators
+assert_pure_kernel pw_ideal_contrast_ceiling_matches_derived
+assert_pure_kernel pw_coarse_clock_erasure_matches_derived
 
 end
 
