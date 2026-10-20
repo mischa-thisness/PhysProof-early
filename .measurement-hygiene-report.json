@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T14:48:16.922265+00:00",
+  "generated": "2026-10-20T19:21:31.800610+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -44,7 +44,7 @@
     {
       "decl": "gw250114_delta_f_220",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-      "line": 205,
+      "line": 206,
       "check": "uncertainty-exceeds-value",
       "severity": "high",
       "detail": "uncertainty 1/50 \u2265 |value| 1/50 \u2014 the interval [0, 1/25] contains 0, so the record is statistically consistent with the quantity not existing, yet it is encoded as a positive anchor.",
@@ -55,7 +55,7 @@
     {
       "decl": "gw250114_delta_tau_220",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-      "line": 222,
+      "line": 223,
       "check": "uncertainty-exceeds-value",
       "severity": "high",
       "detail": "uncertainty 1/10 \u2265 |value| 1/100 \u2014 the interval [-11/100, 9/100] contains 0, so the record is statistically consistent with the quantity not existing, yet it is encoded as a positive anchor.",
@@ -66,7 +66,7 @@
     {
       "decl": "gw250114_delta_f_221",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-      "line": 241,
+      "line": 242,
       "check": "uncertainty-exceeds-value",
       "severity": "high",
       "detail": "uncertainty 3/10 \u2265 |value| 9/100 \u2014 the interval [-21/100, 39/100] contains 0, so the record is statistically consistent with the quantity not existing, yet it is encoded as a positive anchor.",
@@ -77,7 +77,7 @@
     {
       "decl": "gw250114_imr_delta_mass",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-      "line": 261,
+      "line": 262,
       "check": "uncertainty-exceeds-value",
       "severity": "high",
       "detail": "uncertainty 7/100 \u2265 |value| 1/50 \u2014 the interval [-1/20, 9/100] contains 0, so the record is statistically consistent with the quantity not existing, yet it is encoded as a positive anchor.",
@@ -88,7 +88,7 @@
     {
       "decl": "gw250114_imr_delta_spin",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
-      "line": 278,
+      "line": 279,
       "check": "uncertainty-exceeds-value",
       "severity": "high",
       "detail": "uncertainty 11/100 \u2265 |value| 1/100 \u2014 the interval [-3/25, 1/10] contains 0, so the record is statistically consistent with the quantity not existing, yet it is encoded as a positive anchor.",

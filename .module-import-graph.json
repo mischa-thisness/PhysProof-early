@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T19:17:45.670888+00:00",
+  "generated": "2026-10-20T20:38:12.105394+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -6817,6 +6817,10 @@
       "to": "PhysProof.Validation.Falsifiability"
     },
     {
+      "from": "PhysProof.Validation.CondensedMatter.CondensedMatterClassicsTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.CondensedMatter.FQHEFractionalChargeTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -6877,6 +6881,10 @@
       "to": "PhysProof.Validation.TestablePrediction"
     },
     {
+      "from": "PhysProof.Validation.CosmologyGravity.BBNDeuteriumTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.CosmologyGravity.BlackHoleShadowTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -6901,8 +6909,16 @@
       "to": "PhysProof.Validation.TestablePrediction"
     },
     {
+      "from": "PhysProof.Validation.CosmologyGravity.CMBTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.CosmologyGravity.ClassicalAndPTATest",
       "to": "PhysProof.Validation.TestablePrediction"
+    },
+    {
+      "from": "PhysProof.Validation.CosmologyGravity.ClassicalAndPTATest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
@@ -7609,6 +7625,10 @@
       "to": "PhysProof.Validation.ParticlePhysics.BellTest"
     },
     {
+      "from": "PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.ParticlePhysics.CPTTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -7619,6 +7639,10 @@
     {
       "from": "PhysProof.Validation.ParticlePhysics.CPTTest",
       "to": "PhysProof.Validation.ParticlePhysics.SpectralTest"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.CPTTest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.ParticlePhysics.CPViolationTest",
@@ -7681,6 +7705,10 @@
       "to": "PhysProof.Validation.FundamentalConstantsTest"
     },
     {
+      "from": "PhysProof.Validation.ParticlePhysics.ElectronGMinus2Test",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.ParticlePhysics.GUTTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -7695,6 +7723,10 @@
     {
       "from": "PhysProof.Validation.ParticlePhysics.GlueballTest",
       "to": "PhysProof.Validation.TestablePrediction"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.GlueballTest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.ParticlePhysics.HiggsTest",
@@ -7783,6 +7815,10 @@
     {
       "from": "PhysProof.Validation.ParticlePhysics.LambShiftTest",
       "to": "PhysProof.Validation.TestablePrediction"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.LambShiftTest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.ParticlePhysics.MuonGMinus2Test",
@@ -8001,6 +8037,10 @@
       "to": "PhysProof.Validation.TestablePrediction"
     },
     {
+      "from": "PhysProof.Validation.QuantumGravity.MyrheimMeyerTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -8039,6 +8079,10 @@
     {
       "from": "PhysProof.Validation.QuantumInfo.AharonovBohmTest",
       "to": "PhysProof.Physics.CondensedMatter.JosephsonRelation"
+    },
+    {
+      "from": "PhysProof.Validation.QuantumInfo.AharonovBohmTest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge",
@@ -8587,13 +8631,13 @@
   ],
   "stats": {
     "node_count": 872,
-    "edge_count": 1927,
+    "edge_count": 1938,
     "external_count": 484,
-    "total_bytes": 24807888,
-    "avg_bytes_per_module": 28449.4,
+    "total_bytes": 24895491,
+    "avg_bytes_per_module": 28549.9,
     "root_count": 151,
     "leaf_count": 58,
-    "max_fan_in": 308,
+    "max_fan_in": 319,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 21,
@@ -8780,7 +8824,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        308
+        319
       ],
       [
         "PhysProof.Validation.TestablePrediction",

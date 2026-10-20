@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T13:16:04.516152",
+  "generated": "2026-10-20T14:36:31.665479",
   "stats": {
     "total": 9,
     "open": 8,
@@ -15881,9 +15881,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 27,
-      "last_attempt": "2026-10-16T21:05:25.165643",
-      "last_attempt_notes": "[partial] verification:rederivation: Re-derived blocker (unit 6/8): confirmed VEnv.defeqs : VDefEq -> Prop embeds Set VDefEq (venvOfDefeqSet_inj), making VEnv uncountable so no injective encoder VEnv -> List UInt8 exists (no_injective_venv_byte_encoder via Function.cantor_injective), while the unpinned existential conclusion is degenerately inhabited by bfEcho (self_verification_chain_conclusion_degenerate); honest closure remains blocked on refactoring VEnv in VExpr.lean to a finite/countable environment representation.",
+      "attempts": 28,
+      "last_attempt": "2026-10-20T14:00:28.193882",
+      "last_attempt_notes": "[partial] verification:rederivation: R4 re-derivation from Soundness.lean:574-675: self_verification_chain remains an honest sorry; its literal conclusion is degenerately satisfiable by bfEcho [BFInstruction.input, BFInstruction.output] (kernel-checked in self_verification_chain_conclusion_degenerate at line 667) because inp is existentially quantified inside the universal quantifier. Honest closure requires strengthening the statement to pin inp to godelEncode(env, decl, fuel) once finite-VEnv environments and RM simulation-correctness land.",
       "tags": [
         "likely-bug"
       ],
@@ -16085,6 +16085,13 @@
           "result": "partial",
           "reason": "Re-derived blocker (unit 6/8): confirmed VEnv.defeqs : VDefEq -> Prop embeds Set VDefEq (venvOfDefeqSet_inj), making VEnv uncountable so no injective encoder VEnv -> List UInt8 exists (no_injective_venv_byte_encoder via Function.cantor_injective), while the unpinned existential conclusion is degenerately inhabited by bfEcho (self_verification_chain_conclusion_degenerate); honest closure remains blocked on refactoring VEnv in VExpr.lean to a finite/countable environment representation.",
           "timestamp": "2026-10-16T21:05:25.165643"
+        },
+        {
+          "session": 980,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "R4 re-derivation from Soundness.lean:574-675: self_verification_chain remains an honest sorry; its literal conclusion is degenerately satisfiable by bfEcho [BFInstruction.input, BFInstruction.output] (kernel-checked in self_verification_chain_conclusion_degenerate at line 667) because inp is existentially quantified inside the universal quantifier. Honest closure requires strengthening the statement to pin inp to godelEncode(env, decl, fuel) once finite-VEnv environments and RM simulation-correctness land.",
+          "timestamp": "2026-10-20T14:00:28.193882"
         }
       ],
       "proof_kind": "open"

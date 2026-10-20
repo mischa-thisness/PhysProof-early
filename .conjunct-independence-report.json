@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T14:48:20.461926+00:00",
+  "generated": "2026-10-20T19:21:35.387378+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -11968,12 +11968,74 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "casimir_harmonic_confinement_matches_derived",
+      "file": "PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean",
+      "line": 118,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 3,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        "q",
+        "v",
+        "q"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "q 0 = 1/10",
+          "text_j": "v 0 = 1/10",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 1 and 2 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "certified_inverse_cube_solution",
       "file": "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean",
       "line": 58,
       "kind": "theorem-conclusion",
       "advertised_arity": 3,
       "top_level_arity": 6,
+      "conjunct_heads": [
+        "q",
+        "v",
+        "q"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "q 0 = 1/10",
+          "text_j": "v 0 = 1/10",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 1 and 2 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "casimir_inverse_cube_confinement_matches_derived",
+      "file": "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean",
+      "line": 92,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 3,
+      "top_level_arity": 5,
       "conjunct_heads": [
         "q",
         "v",
@@ -12009,6 +12071,37 @@
         "q",
         "v",
         "q"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "q 0 = 1/10",
+          "text_j": "v 0 = 1/10",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 1 and 2 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "casimir_nonlinear_energy_matches_derived",
+      "file": "PhysProof/Validation/CondensedMatter/CasimirPotentialBridge.lean",
+      "line": 132,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 3,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        "q",
+        "v",
+        "energy"
       ],
       "proof_components": 0,
       "suspicious_pairs": [
@@ -13422,15 +13515,15 @@
   ],
   "stats": {
     "files_scanned": 872,
-    "declarations_scanned": 23127,
+    "declarations_scanned": 23199,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 595,
-    "theorem_conjunctions_flagged": 35,
+    "theorem_conjunctions_seen": 602,
+    "theorem_conjunctions_flagged": 38,
     "instance_duplicate_components": 57,
-    "total_findings": 103
+    "total_findings": 106
   }
 }
