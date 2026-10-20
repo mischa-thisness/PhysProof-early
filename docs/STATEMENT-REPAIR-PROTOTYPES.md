@@ -305,12 +305,12 @@ the unique configuration. This does not smuggle a constant Schwartz function
 into a positive-dimensional space. `Normalized` states that contract; no full
 normalized OS family is claimed by the integration example.
 
-### Prototype extensions s960–967 (2026-10-17)
+### Prototype extensions s960–967 (2026-10-17; wording corrected 2026-10-19)
 
-Sections 8–11 of `SchwartzTestFunctions.lean` (sessions 963–967, following block
-reflection/permutation/spatial-translation symmetry helpers in sessions 960–962)
-specify, for a single fixed order `n` and a single real bilinear form
-`B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ`, a reflection-twisted pairing on the
+Sections 8–11 of `SchwartzTestFunctions.lean` (sessions 963–967, following the
+block-translation, time-reflection, permutation and spatial-parity helpers of
+sessions 960–962) specify, for a single fixed order `n` and a single real bilinear
+form `B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ`, a reflection-twisted pairing on the
 positive-time subspace `positiveTimeSubmodule n`, the single-order bilinear
 positivity predicate `IsOSReflectionPositive B`, its null-submodule quotient
 `OSPreHilbert B hB` with inner product, spatial-parity (`osSpaceReflect`) and
@@ -321,9 +321,11 @@ log-convexity. Companion module
 that the factorized witness `reflectedProductForm L` in `SchwartzTestFunctions.lean`
 has quotient dimension at most `1` for every `L`
 (`rank_osPreHilbert_reflectedProductForm_le_one`) and identity time evolution
-when `L` is time-translation invariant, constructs a positive-time `shiftedBump`
-certifying nontriviality of `OSPreHilbert (reflectedProductForm integralCLM)` at
-every order `n`, refutes exponential decay for `reflectedProductForm integralCLM`
+wherever `osTimeTranslate` is defined on it, that is, when `L` is invariant under
+all block (spacetime) translations (`isBlockTranslateInvariant_reflectedProductForm_iff`,
+`osTimeTranslate_reflectedProductForm_eq_id`), constructs a positive-time
+`shiftedBump` certifying nontriviality of `OSPreHilbert (reflectedProductForm (integral n))`
+at every order `n`, refutes exponential decay for `reflectedProductForm (integral n)`
 at every `n` (`reflectedProductForm_integral_not_exponential_decay`), and builds
 a rank-one time-kernel form `timeKernelForm` on `Test 1` with `T(t) = e^{-t} • id`
 (a toy control, not a mass-gap model).
