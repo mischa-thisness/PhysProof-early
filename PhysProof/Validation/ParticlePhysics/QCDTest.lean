@@ -409,6 +409,59 @@ theorem strong_coupling_mz_alpha_s_mz_duplicate_lock :
 
 #check @strong_coupling_mz_alpha_s_mz_duplicate_lock
 
+/-! ### Derived `su(3)` adjoint dimension and QCD one-loop running locks -/
+
+/-- Dimension `N² − 1` of the special unitary Lie algebra `su(N)` (number of
+    adjoint gauge bosons / gluons in `SU(N)` Yang–Mills theory). -/
+def qcd_sunAdjointDim (N : ℕ) : ℕ := N ^ 2 - 1
+
+/-- **Derived `su(3)` adjoint-dimension and beta-coefficient lock.**
+    Connects the `SU(3)` adjoint-representation formula `qcd_sunAdjointDim 3 = 3² − 1 = 8`
+    and the `Fin 8` generator count (`Fintype.card (Fin 8)`) to `su3_gauge_dimension`
+    (central value and interval membership), positivity of the one-loop `SU(3)`
+    beta-function coefficient `Constructive.betaCoefficient_SUN 3`, and the
+    `Su3DimensionTest` consistency certificate. -/
+theorem qcd_su3_adjoint_dimension_matches_derived :
+    qcd_sunAdjointDim 3 = Fintype.card (Fin 8) ∧
+    su3_gauge_dimension.value = (qcd_sunAdjointDim 3 : ℚ) ∧
+    ((qcd_sunAdjointDim 3 : ℕ) : ℝ) ∈ su3_gauge_dimension.interval ∧
+    (0 : ℝ) < Constructive.betaCoefficient_SUN 3 ∧
+    TestablePrediction.isConsistent (alpha := Su3DimensionTest) := by
+  refine ⟨by decide, ?_, ?_, Constructive.betaCoefficient_SUN_pos 3 (by norm_num),
+    su3_dimension_matches_gauge_algebra⟩
+  · simp [su3_gauge_dimension, qcd_sunAdjointDim]
+  · simp [su3_gauge_dimension, qcd_sunAdjointDim, Measurement.interval]
+
+/-- **Derived one-loop QCD running and proton mass-gap scale lock.**
+    Connects the measured inverse-coupling shift
+    `(α_s(1 TeV))⁻¹ − (strong_coupling_mz)⁻¹ ∈ [2.7, 3.15]` to the one-loop
+    `n_f = 5` QCD prediction `(23 / (6π)) ln(100000 / 9119) ∈ [2.7, 3.15]`
+    (`alpha_s_one_loop_slope_lock`), the cross-file proton-mass vintage
+    consistency (`proton_mass_pdg_within_sigma`), and the consistency
+    certificates for `StrongCouplingMZTest` and `MassGapScaleTest`. -/
+theorem qcd_strong_coupling_running_and_mass_gap_matches_derived :
+    ((alpha_s_1tev.value : ℝ)⁻¹ - (strong_coupling_mz.value : ℝ)⁻¹) ∈
+      Set.Icc (27 / 10 : ℝ) (63 / 20) ∧
+    (23 / (6 * Real.pi)) * Real.log (100000 / 9119) ∈
+      Set.Icc (27 / 10 : ℝ) (63 / 20) ∧
+    |proton_mass_mev.value - proton_mass_pdg.value| <
+      proton_mass_mev.uncertainty + proton_mass_pdg.uncertainty ∧
+    TestablePrediction.isConsistent (alpha := StrongCouplingMZTest) ∧
+    TestablePrediction.isConsistent (alpha := MassGapScaleTest) := by
+  refine ⟨?_, alpha_s_one_loop_slope_lock.2, proton_mass_pdg_within_sigma,
+    strongCouplingMZTest_consistent, proton_mass_supports_gap⟩
+  rw [strong_coupling_mz_alpha_s_mz_duplicate_lock.1]
+  exact alpha_s_one_loop_slope_lock.1
+
+#check qcd_sunAdjointDim
+#check qcd_su3_adjoint_dimension_matches_derived
+#check qcd_strong_coupling_running_and_mass_gap_matches_derived
+example : qcd_sunAdjointDim 3 = 8 := rfl
+example : su3_gauge_dimension.value = (qcd_sunAdjointDim 3 : ℚ) :=
+  qcd_su3_adjoint_dimension_matches_derived.2.1
+assert_pure_kernel qcd_su3_adjoint_dimension_matches_derived
+assert_pure_kernel qcd_strong_coupling_running_and_mass_gap_matches_derived
+
 end PhysProof
 
 -- ============================================================
