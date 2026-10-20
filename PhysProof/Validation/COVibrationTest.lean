@@ -259,4 +259,82 @@ theorem equal_spacing_theory_falsified (T : Prop)
 #check equal_spacing_theory_falsified
 #check @HO_energy_eigenstate
 
+/-- First-order Dunham vibrational level spacing
+    `ΔG(v + 1/2) = G(v + 1) - G(v) = ω_e - 2 ω_e x_e (v + 1)`. -/
+noncomputable def covib_dunhamInterval (ω_e ω_e_x_e : ℝ) (v : ℕ) : ℝ :=
+  ω_e - 2 * ω_e_x_e * ((v : ℝ) + 1)
+
+/-- **Derived Dunham spacing ratio and harmonic-limit recovery lock.**
+    At zero anharmonicity (`ω_e x_e = 0`, `ω_e ≠ 0`), the Dunham ratio
+    `covib_dunhamInterval ω_e 0 1 / covib_dunhamInterval ω_e 0 0` coincides with
+    the harmonic-oscillator spacing ratio `(HO_level ω_e 2 - HO_level ω_e 1) / (HO_level ω_e 1 - HO_level ω_e 0) = 1`;
+    at the Huber–Herzberg ¹²C¹⁶O constants (`ω_e = 2169.81358`, `ω_e x_e = 13.28831`),
+    it equals `(co_vibrational_spacing_ratio.value : ℝ)` and satisfies
+    `co_vibrational_spacing_ratio.consistentWith [0.985, 0.99]`. -/
+theorem covib_dunham_ratio_matches_derived :
+    (∀ ω_e : ℝ, ω_e ≠ 0 →
+      covib_dunhamInterval ω_e 0 1 / covib_dunhamInterval ω_e 0 0 =
+        (HO_level ω_e 2 - HO_level ω_e 1) / (HO_level ω_e 1 - HO_level ω_e 0)) ∧
+    covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 1 /
+        covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 0 =
+      (co_vibrational_spacing_ratio.value : ℝ) ∧
+    co_vibrational_spacing_ratio.consistentWith (Set.Icc (985 / 1000 : ℝ) (99 / 100)) := by
+  refine ⟨?_, ?_, co_spacing_ratio_within_anharmonic_band⟩
+  · intro ω_e hω
+    rw [HO_spacing_ratio_one ω_e hω]
+    unfold covib_dunhamInterval
+    simp [div_self hω]
+  · unfold covib_dunhamInterval
+    simp [co_vibrational_spacing_ratio]
+    norm_num
+
+/-- **Derived Dunham anharmonicity deficit identity and CO bracket lock.**
+    For any `ω_e, ω_e x_e` with nonzero fundamental spacing `ΔG(1/2) ≠ 0`, the
+    deviation of the vibrational spacing ratio from unity satisfies the exact
+    algebraic identity `1 - ΔG(3/2) / ΔG(1/2) = 2 ω_e x_e / ΔG(1/2)`; evaluated
+    at the Huber–Herzberg ¹²C¹⁶O constants, this derived deficit equals
+    `1 - (co_vibrational_spacing_ratio.value : ℝ)` and lies in `(0.0123, 0.0125)`. -/
+theorem covib_anharmonic_deficit_matches_derived :
+    (∀ ω_e ω_e_x_e : ℝ, covib_dunhamInterval ω_e ω_e_x_e 0 ≠ 0 →
+      1 - covib_dunhamInterval ω_e ω_e_x_e 1 / covib_dunhamInterval ω_e ω_e_x_e 0 =
+        2 * ω_e_x_e / covib_dunhamInterval ω_e ω_e_x_e 0) ∧
+    2 * (1328831 / 100000 : ℝ) /
+        covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 0 =
+      1 - (co_vibrational_spacing_ratio.value : ℝ) ∧
+    1 - (co_vibrational_spacing_ratio.value : ℝ) ∈
+      Set.Ioo (123 / 10 ^ 4 : ℝ) (125 / 10 ^ 4) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro ω_e ω_e_x_e h0
+    have hnum : covib_dunhamInterval ω_e ω_e_x_e 0 - covib_dunhamInterval ω_e ω_e_x_e 1 =
+        2 * ω_e_x_e := by
+      unfold covib_dunhamInterval
+      push_cast
+      ring
+    rw [one_sub_div h0, hnum]
+  · unfold covib_dunhamInterval
+    simp [co_vibrational_spacing_ratio]
+    norm_num
+  · rw [Set.mem_Ioo]
+    simp [co_vibrational_spacing_ratio]
+    norm_num
+
+#check covib_dunhamInterval
+#check covib_dunham_ratio_matches_derived
+#check covib_anharmonic_deficit_matches_derived
+
+local elab "assert_pure_kernel " n:ident : command => do
+  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
+  let axs ← Lean.collectAxioms name
+  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let extra := axs.toList.filter (fun a => !standard.contains a)
+  if !extra.isEmpty then
+    Lean.throwError
+      "assert_pure_kernel failed: '{name}' depends on non-standard axiom(s) \
+       {extra} (only propext, Classical.choice, Quot.sound are allowed)."
+
+assert_pure_kernel co_harmonic_prediction_matches_derived
+assert_pure_kernel covib_dunham_ratio_matches_derived
+assert_pure_kernel covib_anharmonic_deficit_matches_derived
+
 end PhysProof
+
