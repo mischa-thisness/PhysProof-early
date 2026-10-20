@@ -602,4 +602,94 @@ theorem graphene_plateau_family_antitone (M N : ℕ) (h : M < N) :
 #check graphene_no_integer_nu1_derived
 #check graphene_plateau_family_antitone
 
+/-! ## Session 982: Dirac half-integer Hall plateau family and Berry-phase π derived bridges -/
+
+/-- **Von Klitzing resistance constant** `R_K = h/e² = 25812.80745 Ω` used in the
+    monolayer graphene Dirac Hall resistance sequence. -/
+noncomputable def graphene_qhe_rk_ohm : ℝ := 2581280745 / 100000
+
+/-- **Monolayer graphene Dirac half-integer Hall resistance** `R_xy(N) = R_K / (4N + 2)`
+    for Landau index `N : ℕ` (filling factor `ν = 4N + 2 = 2, 6, 10, ...`). -/
+noncomputable def graphene_qhe_diracHallResistance (N : ℕ) : ℝ :=
+  graphene_qhe_rk_ohm / (4 * (N : ℝ) + 2)
+
+/-- **Monolayer graphene Dirac Hall plateau sequence (`N = 0, 1, 2`) derived bridge
+    (`graphene_qhe_dirac_plateaus_matches_derived`):**
+    1. At `N = 0` (`ν = 2`), `graphene_qhe_diracHallResistance 0 = graphene_rxy_nu2.value`
+       and lies in `graphene_rxy_nu2.interval`;
+    2. At `N = 1` (`ν = 6`), `graphene_qhe_diracHallResistance 1` (`R_K / 6 ≈ 4302.1346 Ω`)
+       lies in `graphene_rxy_nu6.interval` (`4302.13 ± 0.01 Ω`);
+    3. At `N = 2` (`ν = 10`), `graphene_qhe_diracHallResistance 2 = graphene_rxy_nu10.value`
+       and lies in `graphene_rxy_nu10.interval`;
+    4. All three plateau `TestablePrediction` instances (`GrapheneRxyNu2Test`,
+       `GrapheneRxyNu6Test`, `GrapheneRxyNu10Test`) satisfy `TestablePrediction.isConsistent`. -/
+theorem graphene_qhe_dirac_plateaus_matches_derived :
+    graphene_qhe_diracHallResistance 0 = (graphene_rxy_nu2.value : ℝ) ∧
+    graphene_qhe_diracHallResistance 0 ∈ graphene_rxy_nu2.interval ∧
+    graphene_qhe_diracHallResistance 1 ∈ graphene_rxy_nu6.interval ∧
+    graphene_qhe_diracHallResistance 2 = (graphene_rxy_nu10.value : ℝ) ∧
+    graphene_qhe_diracHallResistance 2 ∈ graphene_rxy_nu10.interval ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu2Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu6Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu10Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, graphene_rxy_nu2_consistent,
+    graphene_rxy_nu6_consistent, graphene_rxy_nu10_consistent⟩
+  · simp [graphene_qhe_diracHallResistance, graphene_qhe_rk_ohm, graphene_rxy_nu2]; norm_num
+  · simp [graphene_qhe_diracHallResistance, graphene_qhe_rk_ohm,
+      Measurement.interval, graphene_rxy_nu2]; norm_num
+  · simp [graphene_qhe_diracHallResistance, graphene_qhe_rk_ohm,
+      Measurement.interval, graphene_rxy_nu6]; norm_num
+  · simp [graphene_qhe_diracHallResistance, graphene_qhe_rk_ohm, graphene_rxy_nu10]; norm_num
+  · simp [graphene_qhe_diracHallResistance, graphene_qhe_rk_ohm,
+      Measurement.interval, graphene_rxy_nu10]; norm_num
+
+/-- **Dirac Berry-phase `π` enclosure & universal `ν = 1` exclusion derived bridge
+    (`graphene_qhe_no_nu1_and_berry_pi_matches_derived`):**
+    1. The mathematical constant `π` lies inside `graphene_berry_phase.interval`
+       (`3.14159 ± 0.001`) and `TestablePrediction.theoreticalBound (alpha := GrapheneBerryPhaseTest)`;
+    2. The conventional `ν = 1` Hall resistance `graphene_qhe_rk_ohm` lies outside
+       `Set.range graphene_qhe_diracHallResistance` across all Landau indices `N : ℕ`;
+    3. `graphene_qhe_diracHallResistance` is strictly decreasing in `N`;
+    4. `GrapheneBerryPhaseTest` satisfies `TestablePrediction.isConsistent`. -/
+theorem graphene_qhe_no_nu1_and_berry_pi_matches_derived :
+    Real.pi ∈ graphene_berry_phase.interval ∧
+    Real.pi ∈ TestablePrediction.theoreticalBound (alpha := GrapheneBerryPhaseTest) ∧
+    graphene_qhe_rk_ohm ∉ Set.range graphene_qhe_diracHallResistance ∧
+    (∀ M N : ℕ, M < N →
+      graphene_qhe_diracHallResistance N < graphene_qhe_diracHallResistance M) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneBerryPhaseTest) := by
+  refine ⟨?_, graphene_berry_phase_matches_derived.1, ?_, ?_,
+    graphene_berry_phase_consistent⟩
+  · simpa [Measurement.interval] using graphene_berry_phase_literal_encloses_pi
+  · simpa [graphene_qhe_diracHallResistance, graphene_qhe_rk_ohm] using
+      graphene_no_integer_nu1_derived
+  · intro M N hMN
+    simpa [graphene_qhe_diracHallResistance, graphene_qhe_rk_ohm] using
+      graphene_plateau_family_antitone M N hMN
+
+example : graphene_qhe_diracHallResistance 0 = (graphene_rxy_nu2.value : ℝ) :=
+  graphene_qhe_dirac_plateaus_matches_derived.1
+
+example : Real.pi ∈ graphene_berry_phase.interval :=
+  graphene_qhe_no_nu1_and_berry_pi_matches_derived.1
+
+#check graphene_qhe_rk_ohm
+#check graphene_qhe_diracHallResistance
+#check graphene_qhe_dirac_plateaus_matches_derived
+#check graphene_qhe_no_nu1_and_berry_pi_matches_derived
+
+open Lean Elab Command in
+local elab "assert_pure_kernel " id:ident : command => do
+  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
+  let axioms ← collectAxioms n
+  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  let nonStd := axioms.filter fun a => !std.contains a
+  if !nonStd.isEmpty then
+    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
+
+assert_pure_kernel graphene_berry_phase_matches_derived
+assert_pure_kernel graphene_qhe_dirac_plateaus_matches_derived
+assert_pure_kernel graphene_qhe_no_nu1_and_berry_pi_matches_derived
+
 end PhysProof
+

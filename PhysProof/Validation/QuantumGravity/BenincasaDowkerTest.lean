@@ -399,4 +399,78 @@ theorem bd_2d_chain_action_eq_three_c0 :
 #check bd_chain_example_value_matches_measurement
 #check bd_2d_chain_action_eq_three_c0
 
+/-! ## Session 982: 2D BD coefficient table and 2-chain causal-pair action derived bridges -/
+
+/-- **2D Benincasa–Dowker Table I coefficient & layer-cancellation derived bridge
+    (`bd_action_coefficients_table_matches_derived`):**
+    1. The kernel's `bdCoefficient 2 k` (`k = 0, 1, 2`) lies inside the respective
+       validation intervals `bd_2d_coeff_c0.interval`, `bd_2d_coeff_c1.interval`,
+       `bd_2d_coeff_c2.interval`;
+    2. The non-trivial causal-interval layers cancel (`bdCoefficient2d 1 + bdCoefficient2d 2 = 0`),
+       leaving `bdCoefficient2d 0 + bdCoefficient2d 1 + bdCoefficient2d 2 = bdCoefficient2d 0`;
+    3. All three Table I `TestablePrediction` instances (`BD2DCoeffC0Test`, `BD2DCoeffC1Test`,
+       `BD2DCoeffC2Test`) satisfy `TestablePrediction.isConsistent`. -/
+theorem bd_action_coefficients_table_matches_derived :
+    bdCoefficient 2 0 ∈ bd_2d_coeff_c0.interval ∧
+    bdCoefficient 2 1 ∈ bd_2d_coeff_c1.interval ∧
+    bdCoefficient 2 2 ∈ bd_2d_coeff_c2.interval ∧
+    bdCoefficient2d 1 + bdCoefficient2d 2 = 0 ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC0Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC1Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC2Test) := by
+  refine ⟨?_, ?_, ?_, ?_, bd2DCoeffC0Test_consistent,
+    bd2DCoeffC1Test_consistent, bd2DCoeffC2Test_consistent⟩
+  · simp [bdCoefficient, bdCoefficient2d, Measurement.interval, bd_2d_coeff_c0]
+  · simp [bdCoefficient, bdCoefficient2d, Measurement.interval, bd_2d_coeff_c1]
+  · simp [bdCoefficient, bdCoefficient2d, Measurement.interval, bd_2d_coeff_c2]
+  · decide
+
+/-- **2D Benincasa–Dowker 2-chain causal-pair action derived bridge
+    (`bd_action_two_chain_pair_sum_matches_derived`):**
+    1. Evaluating `3 · bdCoefficient 2 0` (the 3 reflexive/ordered causal pairs `(0,0)`,
+       `(0,1)`, `(1,1)` of the 2-element chain weighted by `C₀ = 2`) equals
+       `(bd_2d_chain_action.value : ℝ)` and lies inside `bd_2d_chain_action.interval`
+       and `TestablePrediction.theoreticalBound (alpha := BD2DChainActionTest)`;
+    2. A concrete 2-element causal set achieves `@benincasaDowkerAction C ... 2 2 = bd_2d_chain_action.value`
+       (`bd_2d_chain_action_matches_derived`);
+    3. `BD2DChainActionTest` satisfies `TestablePrediction.isConsistent`. -/
+theorem bd_action_two_chain_pair_sum_matches_derived :
+    3 * bdCoefficient 2 0 = (bd_2d_chain_action.value : ℝ) ∧
+    3 * bdCoefficient 2 0 ∈ bd_2d_chain_action.interval ∧
+    3 * bdCoefficient 2 0 ∈
+      TestablePrediction.theoreticalBound (alpha := BD2DChainActionTest) ∧
+    (∃ (C : Type) (_inst1 : CausalSet C) (_inst2 : DecidableEq C)
+      (_inst3 : Fintype C) (_inst4 : DecidableLE C),
+      @benincasaDowkerAction C _inst1 _inst2 _inst3 _inst4 2 2
+        = (bd_2d_chain_action.value : ℝ)) ∧
+    TestablePrediction.isConsistent (alpha := BD2DChainActionTest) := by
+  refine ⟨?_, ?_, ?_, bd_2d_chain_action_matches_derived, bd2DChainActionTest_consistent⟩
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+  · simp [bdCoefficient, bdCoefficient2d, Measurement.interval, bd_2d_chain_action]; norm_num
+  · change 3 * bdCoefficient 2 0 ∈ Set.Icc (0 : ℝ) 20
+    simp [bdCoefficient, bdCoefficient2d]; norm_num
+
+example : bdCoefficient 2 0 ∈ bd_2d_coeff_c0.interval :=
+  bd_action_coefficients_table_matches_derived.1
+
+example : 3 * bdCoefficient 2 0 ∈ bd_2d_chain_action.interval :=
+  bd_action_two_chain_pair_sum_matches_derived.2.1
+
+#check bd_action_coefficients_table_matches_derived
+#check bd_action_two_chain_pair_sum_matches_derived
+
+open Lean Elab Command in
+local elab "assert_pure_kernel " id:ident : command => do
+  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
+  let axioms ← collectAxioms n
+  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  let nonStd := axioms.filter fun a => !std.contains a
+  if !nonStd.isEmpty then
+    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
+
+assert_pure_kernel bd_2d_chain_action_matches_derived
+assert_pure_kernel bd_action_coefficients_table_matches_derived
+assert_pure_kernel bd_action_two_chain_pair_sum_matches_derived
+
 end PhysProof
+
