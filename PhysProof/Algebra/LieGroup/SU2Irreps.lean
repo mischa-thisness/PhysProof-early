@@ -1032,6 +1032,402 @@ theorem casimirEigenvalue_add (j1 j2 : SpinLabel) :
   ring
 
 -- ============================================================
+-- CONCRETE SPIN-J HILBERT SPACE, J_Z MATRIX, AND COUPLED VECTOR EQUIVALENCE
+-- ============================================================
+
+/-- Concrete basis index type `Fin (spinDim j)` for the spin-`j` carrier space
+(`j + 1` magnetic basis states in twice-spin encoding). -/
+abbrev SpinBasisIdx (j : SpinLabel) := Fin (spinDim j)
+
+/-- Concrete complex spin-`j` representation vector space `SpinBasisIdx j → ℂ`
+of dimension `spinDim j = j + 1`. -/
+abbrev SpinVec (j : SpinLabel) := SpinBasisIdx j → ℂ
+
+/-- Twice-magnetic quantum number `2m_z = j - 2m` in the standard physics
+descending weight ordering (`m = 0` is highest weight `+j`, stepping by `-2`
+down to lowest weight `-j` at `m = j`), matching the conventional diagonal
+form of the Pauli matrix `σ_z = diag(+1, -1)` at `j = 1`. -/
+def twiceMagWeight (j : SpinLabel) (m : SpinBasisIdx j) : ℤ :=
+  (j : ℤ) - 2 * (m.val : ℤ)
+
+/-- `twiceMagWeight` is the negation of the ascending `twiceWeight`. -/
+theorem twiceMagWeight_eq_neg_twiceWeight (j : SpinLabel) (m : SpinBasisIdx j) :
+    twiceMagWeight j m = -twiceWeight j m := by
+  unfold twiceMagWeight twiceWeight
+  ring
+
+/-- `twiceMagWeight` coincides with `twiceWeight` composed with order reversal
+`Fin.rev`. -/
+theorem twiceMagWeight_eq_twiceWeight_rev (j : SpinLabel) (m : SpinBasisIdx j) :
+    twiceMagWeight j m = twiceWeight j m.rev := by
+  rw [twiceWeight_rev, twiceMagWeight_eq_neg_twiceWeight]
+
+/-- At index `m = 0`, `twiceMagWeight` attains the highest weight `+j`. -/
+theorem twiceMagWeight_highest (j : SpinLabel) :
+    twiceMagWeight j ⟨0, spinDim_pos j⟩ = (j : ℤ) := by
+  unfold twiceMagWeight
+  simp
+
+/-- At index `m = j`, `twiceMagWeight` attains the lowest weight `-j`. -/
+theorem twiceMagWeight_lowest (j : SpinLabel) :
+    twiceMagWeight j ⟨j, Nat.lt_succ_self j⟩ = -(j : ℤ) := by
+  unfold twiceMagWeight
+  simp only
+  ring
+
+/-- Reversing the basis index via `Fin.rev` negates `twiceMagWeight`. -/
+theorem twiceMagWeight_rev (j : SpinLabel) (m : SpinBasisIdx j) :
+    twiceMagWeight j (Fin.rev m) = -twiceMagWeight j m := by
+  rw [twiceMagWeight_eq_neg_twiceWeight, twiceWeight_rev,
+      twiceMagWeight_eq_neg_twiceWeight, neg_neg]
+
+/-- Under the reversal permutation `Fin.revPerm`, `twiceMagWeight` negates:
+`twiceMagWeight j (Fin.revPerm m) = -twiceMagWeight j m`. -/
+theorem twiceMagWeight_revPerm (j : SpinLabel) (m : SpinBasisIdx j) :
+    twiceMagWeight j (Fin.revPerm m) = -twiceMagWeight j m :=
+  twiceMagWeight_rev j m
+
+/-- `twiceMagWeight j` is strictly decreasing (`StrictAnti`) in the basis index `m`. -/
+theorem twiceMagWeight_strictAnti (j : SpinLabel) :
+    StrictAnti (twiceMagWeight j) := by
+  intro a b hab
+  unfold twiceMagWeight
+  have hlt : (a : ℕ) < (b : ℕ) := hab
+  omega
+
+/-- `twiceMagWeight j` is injective: distinct basis states carry distinct magnetic weights. -/
+theorem twiceMagWeight_injective (j : SpinLabel) :
+    Function.Injective (twiceMagWeight j) :=
+  (twiceMagWeight_strictAnti j).injective
+
+/-- Weight-step parity identity: `(j : ℤ) - twiceMagWeight j m = 2 * m`. -/
+theorem twiceMagWeight_parity (j : SpinLabel) (m : SpinBasisIdx j) :
+    (j : ℤ) - twiceMagWeight j m = 2 * (m.val : ℤ) := by
+  unfold twiceMagWeight
+  ring
+
+/-- Modular parity congruence: `twiceMagWeight j m ≡ j [ZMOD 2]`. -/
+theorem twiceMagWeight_modEq (j : SpinLabel) (m : SpinBasisIdx j) :
+    twiceMagWeight j m ≡ (j : ℤ) [ZMOD 2] := by
+  rw [Int.modEq_iff_dvd]
+  exact ⟨(m.val : ℤ), by unfold twiceMagWeight; ring⟩
+
+/-- Every `twiceMagWeight` in the spin-`j` representation lies in `[-j, +j]`. -/
+theorem twiceMagWeight_bounds (j : SpinLabel) (m : SpinBasisIdx j) :
+    -(j : ℤ) ≤ twiceMagWeight j m ∧ twiceMagWeight j m ≤ (j : ℤ) := by
+  have hm : (m : ℕ) < j + 1 := m.isLt
+  unfold twiceMagWeight
+  omega
+
+/-- The sum of `twiceMagWeight j m` over all basis indices `m : SpinBasisIdx j` is zero. -/
+theorem sum_twiceMagWeight_eq_zero (j : SpinLabel) :
+    ∑ m : SpinBasisIdx j, twiceMagWeight j m = 0 := by
+  simp_rw [twiceMagWeight_eq_neg_twiceWeight, Finset.sum_neg_distrib,
+      sum_twiceWeight_eq_zero, neg_zero]
+
+/-- Physical magnetic weight `m_z = (j - 2m) / 2 : ℝ` in descending order from
+`+j/2` at `m = 0` down to `-j/2` at `m = j`. -/
+noncomputable def magWeight (j : SpinLabel) (m : SpinBasisIdx j) : ℝ :=
+  (twiceMagWeight j m : ℝ) / 2
+
+/-- `magWeight` is the negation of the ascending `magneticWeight`. -/
+theorem magWeight_eq_neg_magneticWeight (j : SpinLabel) (m : SpinBasisIdx j) :
+    magWeight j m = -magneticWeight j m := by
+  unfold magWeight magneticWeight
+  rw [twiceMagWeight_eq_neg_twiceWeight]
+  push_cast
+  ring
+
+/-- At `m = 0`, `magWeight` equals the highest magnetic quantum number `+j/2`. -/
+theorem magWeight_highest (j : SpinLabel) :
+    magWeight j ⟨0, spinDim_pos j⟩ = (j : ℝ) / 2 := by
+  unfold magWeight
+  rw [twiceMagWeight_highest]
+  push_cast
+  ring
+
+/-- At `m = j`, `magWeight` equals the lowest magnetic quantum number `-j/2`. -/
+theorem magWeight_lowest (j : SpinLabel) :
+    magWeight j ⟨j, Nat.lt_succ_self j⟩ = -(j : ℝ) / 2 := by
+  unfold magWeight
+  rw [twiceMagWeight_lowest]
+  push_cast
+  ring
+
+/-- Under `Fin.revPerm`, `magWeight` negates: `magWeight j (Fin.revPerm m) = -magWeight j m`. -/
+theorem magWeight_revPerm (j : SpinLabel) (m : SpinBasisIdx j) :
+    magWeight j (Fin.revPerm m) = -magWeight j m := by
+  unfold magWeight
+  rw [twiceMagWeight_revPerm]
+  push_cast
+  ring
+
+/-- `magWeight j` is strictly decreasing (`StrictAnti`) in the basis index `m`. -/
+theorem magWeight_strictAnti (j : SpinLabel) :
+    StrictAnti (magWeight j) := by
+  intro a b hab
+  unfold magWeight
+  have hlt : (twiceMagWeight j b : ℝ) < (twiceMagWeight j a : ℝ) := by
+    exact_mod_cast twiceMagWeight_strictAnti j hab
+  linarith
+
+/-- `magWeight j` is injective on `SpinBasisIdx j`. -/
+theorem magWeight_injective (j : SpinLabel) :
+    Function.Injective (magWeight j) :=
+  (magWeight_strictAnti j).injective
+
+/-- The sum of all physical magnetic weights `magWeight j m` is zero. -/
+theorem sum_magWeight_eq_zero (j : SpinLabel) :
+    ∑ m : SpinBasisIdx j, magWeight j m = 0 := by
+  simp_rw [magWeight_eq_neg_magneticWeight, Finset.sum_neg_distrib,
+      sum_magneticWeight_eq_zero, neg_zero]
+
+/-- The sum of squared magnetic weights `(magWeight j m)^2` equals
+`(spinDim j) * casimirEigenvalue j / 3`. -/
+theorem sum_magWeight_sq (j : SpinLabel) :
+    ∑ m : SpinBasisIdx j, (magWeight j m) ^ 2 =
+      (spinDim j : ℝ) * casimirEigenvalue j / 3 := by
+  have h_sq : ∀ m : SpinBasisIdx j, (magWeight j m) ^ 2 = (magneticWeight j m) ^ 2 := by
+    intro m
+    rw [magWeight_eq_neg_magneticWeight, neg_sq]
+  simp_rw [h_sq]
+  exact sum_magneticWeight_sq j
+
+/-- Explicit diagonal matrix of the Cartan generator `J_z` on the spin-`j`
+weight basis `SpinBasisIdx j`, with diagonal entries `magWeight j m : ℂ`. -/
+noncomputable def spinJzMatrix (j : SpinLabel) :
+    Matrix (SpinBasisIdx j) (SpinBasisIdx j) ℂ :=
+  Matrix.diagonal (fun m => (magWeight j m : ℂ))
+
+/-- Diagonal entry of `spinJzMatrix j` at `(m, m)` is `(magWeight j m : ℂ)`. -/
+theorem spinJzMatrix_apply_same (j : SpinLabel) (m : SpinBasisIdx j) :
+    spinJzMatrix j m m = (magWeight j m : ℂ) :=
+  Matrix.diagonal_apply_eq _ m
+
+/-- Off-diagonal entry of `spinJzMatrix j` at `m ≠ n` vanishes. -/
+theorem spinJzMatrix_apply_ne (j : SpinLabel) {m n : SpinBasisIdx j} (h : m ≠ n) :
+    spinJzMatrix j m n = 0 :=
+  Matrix.diagonal_apply_ne _ h
+
+/-- The Cartan generator matrix `spinJzMatrix j` is Hermitian (`J_z† = J_z`),
+since its diagonal eigenvalues are real magnetic quantum numbers. -/
+theorem spinJzMatrix_isHermitian (j : SpinLabel) :
+    (spinJzMatrix j).IsHermitian := by
+  ext m n
+  by_cases h : m = n
+  · subst h
+    simp [spinJzMatrix, Matrix.conjTranspose_apply, Complex.conj_ofReal]
+  · simp [spinJzMatrix, Matrix.conjTranspose_apply,
+        Matrix.diagonal_apply_ne _ h, Matrix.diagonal_apply_ne _ (Ne.symm h)]
+
+/-- **Tracelessness of `spinJzMatrix j`**: `Tr(J_z) = 0` on every spin-`j`
+representation, reflecting `su(2) = sl(2)`. -/
+theorem trace_spinJzMatrix_eq_zero (j : SpinLabel) :
+    Matrix.trace (spinJzMatrix j) = 0 := by
+  unfold spinJzMatrix
+  rw [Matrix.trace_diagonal, ← Complex.ofReal_sum, sum_magWeight_eq_zero,
+      Complex.ofReal_zero]
+
+/-- **Quadratic trace identity for `spinJzMatrix j`**:
+`Tr(J_z^2) = (spinDim j) * C(j) / 3`. -/
+theorem trace_spinJzMatrix_sq (j : SpinLabel) :
+    Matrix.trace (spinJzMatrix j * spinJzMatrix j) =
+      (((spinDim j : ℝ) * casimirEigenvalue j / 3 : ℝ) : ℂ) := by
+  unfold spinJzMatrix
+  rw [Matrix.diagonal_mul_diagonal, Matrix.trace_diagonal]
+  have h_sq : (∑ x : SpinBasisIdx j, (magWeight j x : ℂ) * (magWeight j x : ℂ)) =
+      ∑ x : SpinBasisIdx j, (((magWeight j x) ^ 2 : ℝ) : ℂ) := by
+    refine Finset.sum_congr rfl (fun x _ => ?_)
+    push_cast
+    ring
+  rw [h_sq, ← Complex.ofReal_sum, sum_magWeight_sq]
+
+/-- Concrete check at `j = 0` (trivial spin-`0` representation): `Tr(J_z) = 0`. -/
+theorem trace_spinJzMatrix_zero :
+    Matrix.trace (spinJzMatrix 0) = 0 :=
+  trace_spinJzMatrix_eq_zero 0
+
+/-- Concrete check at `j = 0` (spin `0`): the single eigenvalue is `0`. -/
+theorem spinJzMatrix_zero_zero :
+    spinJzMatrix 0 ⟨0, by decide⟩ ⟨0, by decide⟩ = 0 := by
+  rw [spinJzMatrix_apply_same, magWeight_highest]
+  norm_num
+
+/-- Concrete check at `j = 1` (spin `1/2`, fundamental doublet): highest-weight
+eigenvalue at `m = 0` is `+1/2`. -/
+theorem spinJzMatrix_one_zero :
+    spinJzMatrix 1 ⟨0, by decide⟩ ⟨0, by decide⟩ = (1 : ℂ) / 2 := by
+  rw [spinJzMatrix_apply_same, magWeight_highest]
+  norm_num
+
+/-- Concrete check at `j = 1` (spin `1/2`, fundamental doublet): lowest-weight
+eigenvalue at `m = 1` is `-1/2`. -/
+theorem spinJzMatrix_one_one :
+    spinJzMatrix 1 ⟨1, by decide⟩ ⟨1, by decide⟩ = -(1 : ℂ) / 2 := by
+  rw [spinJzMatrix_apply_same, magWeight_lowest]
+  norm_num
+
+/-- Concrete check at `j = 2` (spin `1`, adjoint triplet): highest-weight
+eigenvalue at `m = 0` is `+1`. -/
+theorem spinJzMatrix_two_zero :
+    spinJzMatrix 2 ⟨0, by decide⟩ ⟨0, by decide⟩ = 1 := by
+  rw [spinJzMatrix_apply_same, magWeight_highest]
+  norm_num
+
+/-- Concrete check at `j = 2` (spin `1`, adjoint triplet): middle-weight
+eigenvalue at `m = 1` is `0`. -/
+theorem spinJzMatrix_two_one :
+    spinJzMatrix 2 ⟨1, by decide⟩ ⟨1, by decide⟩ = 0 := by
+  rw [spinJzMatrix_apply_same]
+  unfold magWeight twiceMagWeight
+  norm_num
+
+/-- Concrete check at `j = 2` (spin `1`, adjoint triplet): lowest-weight
+eigenvalue at `m = 2` is `-1`. -/
+theorem spinJzMatrix_two_two :
+    spinJzMatrix 2 ⟨2, by decide⟩ ⟨2, by decide⟩ = -1 := by
+  rw [spinJzMatrix_apply_same, magWeight_lowest]
+  norm_num
+
+/-- Cardinality of the dependent sum of coupled basis indices
+`Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1` equals the cardinality of the
+uncoupled product basis `SpinBasisIdx j1 × SpinBasisIdx j2`. -/
+theorem clebschGordanSigmaCard (j1 j2 : SpinLabel) :
+    Fintype.card (Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1) =
+      Fintype.card (SpinBasisIdx j1 × SpinBasisIdx j2) := by
+  rw [Fintype.card_sigma, Fintype.card_prod]
+  simp only [Fintype.card_fin]
+  rw [Finset.sum_coe_sort (clebschGordanRange j1 j2) spinDim]
+  exact clebschGordanDecomp j1 j2
+
+/-- Equivalence between the coupled Clebsch-Gordan basis index type
+`Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1` and the uncoupled product
+basis index type `SpinBasisIdx j1 × SpinBasisIdx j2`. -/
+noncomputable def clebschGordanSigmaEquivProd (j1 j2 : SpinLabel) :
+    (Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1) ≃
+      SpinBasisIdx j1 × SpinBasisIdx j2 :=
+  Fintype.equivOfCardEq (clebschGordanSigmaCard j1 j2)
+
+/-- Symmetric equivalence mapping uncoupled product basis indices
+`SpinBasisIdx j1 × SpinBasisIdx j2` to coupled Clebsch-Gordan channel indices
+`Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1`. -/
+noncomputable def clebschGordanChannelEquiv (j1 j2 : SpinLabel) :
+    SpinBasisIdx j1 × SpinBasisIdx j2 ≃
+      (Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1) :=
+  (clebschGordanSigmaEquivProd j1 j2).symm
+
+/-- Explicit `ℂ`-linear isomorphism between the uncoupled two-spin tensor
+carrier `(SpinBasisIdx j1 × SpinBasisIdx j2 → ℂ)` and the direct sum of coupled
+Clebsch-Gordan spin channels `((Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1) → ℂ)`. -/
+noncomputable def clebschGordanVecLinearEquiv (j1 j2 : SpinLabel) :
+    (SpinBasisIdx j1 × SpinBasisIdx j2 → ℂ) ≃ₗ[ℂ]
+      ((Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1) → ℂ) where
+  toFun ψ idx := ψ (clebschGordanSigmaEquivProd j1 j2 idx)
+  invFun φ p := φ ((clebschGordanSigmaEquivProd j1 j2).symm p)
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+  left_inv ψ := by
+    funext p
+    simp
+  right_inv φ := by
+    funext idx
+    simp
+
+/-- Evaluation rule for `clebschGordanVecLinearEquiv` on a coupled basis index `idx`. -/
+@[simp]
+theorem clebschGordanVecLinearEquiv_apply (j1 j2 : SpinLabel)
+    (ψ : SpinBasisIdx j1 × SpinBasisIdx j2 → ℂ)
+    (idx : Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1) :
+    clebschGordanVecLinearEquiv j1 j2 ψ idx =
+      ψ (clebschGordanSigmaEquivProd j1 j2 idx) := rfl
+
+/-- Evaluation rule for `(clebschGordanVecLinearEquiv j1 j2).symm` on an
+uncoupled basis pair `p`. -/
+@[simp]
+theorem clebschGordanVecLinearEquiv_symm_apply (j1 j2 : SpinLabel)
+    (φ : (Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1) → ℂ)
+    (p : SpinBasisIdx j1 × SpinBasisIdx j2) :
+    (clebschGordanVecLinearEquiv j1 j2).symm φ p =
+      φ ((clebschGordanSigmaEquivProd j1 j2).symm p) := rfl
+
+/-- **Inner-product preservation (`clebschGordanVecInner_eq`)**: the standard
+Hermitian inner product `∑ star(ψ_i) φ_i` is preserved between the coupled
+direct-sum carrier and the uncoupled product carrier under
+`clebschGordanVecLinearEquiv`. -/
+theorem clebschGordanVecInner_eq (j1 j2 : SpinLabel)
+    (ψ φ : SpinBasisIdx j1 × SpinBasisIdx j2 → ℂ) :
+    (∑ idx : (Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1),
+        star (clebschGordanVecLinearEquiv j1 j2 ψ idx) *
+          clebschGordanVecLinearEquiv j1 j2 φ idx) =
+      ∑ p : SpinBasisIdx j1 × SpinBasisIdx j2, star (ψ p) * φ p := by
+  exact Equiv.sum_comp (clebschGordanSigmaEquivProd j1 j2)
+    (fun p => star (ψ p) * φ p)
+
+/-- **Squared-norm preservation**: the `ℓ²` norm squared `∑ ‖ψ_i‖^2` is
+preserved under `clebschGordanVecLinearEquiv`. -/
+theorem clebschGordanVecNormSq_eq (j1 j2 : SpinLabel)
+    (ψ : SpinBasisIdx j1 × SpinBasisIdx j2 → ℂ) :
+    (∑ idx : (Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1),
+        ‖clebschGordanVecLinearEquiv j1 j2 ψ idx‖ ^ 2) =
+      ∑ p : SpinBasisIdx j1 × SpinBasisIdx j2, ‖ψ p‖ ^ 2 := by
+  exact Equiv.sum_comp (clebschGordanSigmaEquivProd j1 j2)
+    (fun p => ‖ψ p‖ ^ 2)
+
+/-- **Channel-by-channel Parseval identity**: summing the squared norm over
+each coupled spin channel `k ∈ clebschGordanRange j1 j2` and magnetic index
+`m : SpinBasisIdx k.1` equals the double sum over uncoupled basis indices
+`m1 : SpinBasisIdx j1` and `m2 : SpinBasisIdx j2`. -/
+theorem clebschGordanChannelParseval (j1 j2 : SpinLabel)
+    (ψ : SpinBasisIdx j1 × SpinBasisIdx j2 → ℂ) :
+    (∑ k : clebschGordanRange j1 j2,
+        ∑ m : SpinBasisIdx k.1,
+          ‖clebschGordanVecLinearEquiv j1 j2 ψ ⟨k, m⟩‖ ^ 2) =
+      ∑ m1 : SpinBasisIdx j1, ∑ m2 : SpinBasisIdx j2, ‖ψ (m1, m2)‖ ^ 2 := by
+  have h1 : (∑ k : clebschGordanRange j1 j2,
+      ∑ m : SpinBasisIdx k.1,
+        ‖clebschGordanVecLinearEquiv j1 j2 ψ ⟨k, m⟩‖ ^ 2) =
+      ∑ idx : (Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1),
+        ‖clebschGordanVecLinearEquiv j1 j2 ψ idx‖ ^ 2 :=
+    (Fintype.sum_sigma (f := fun idx => ‖clebschGordanVecLinearEquiv j1 j2 ψ idx‖ ^ 2)).symm
+  rw [h1, clebschGordanVecNormSq_eq, Fintype.sum_prod_type]
+
+/-- Twice-magnetic weight `2(m1 + m2)` of an uncoupled tensor-product basis state
+`p = (m1, m2) ∈ SpinBasisIdx j1 × SpinBasisIdx j2` under `J_z^{(1)} ⊗ I + I ⊗ J_z^{(2)}`. -/
+def uncoupledTwiceMagWeight (j1 j2 : SpinLabel)
+    (p : SpinBasisIdx j1 × SpinBasisIdx j2) : ℤ :=
+  twiceMagWeight j1 p.1 + twiceMagWeight j2 p.2
+
+/-- The stretched uncoupled highest-weight state `(0, 0)` has total twice-weight
+`j1 + j2`, matching the highest weight of the stretched coupled channel `j1 + j2`. -/
+theorem uncoupledTwiceMagWeight_highest (j1 j2 : SpinLabel) :
+    uncoupledTwiceMagWeight j1 j2 (⟨0, spinDim_pos j1⟩, ⟨0, spinDim_pos j2⟩) =
+      twiceMagWeight (j1 + j2) ⟨0, spinDim_pos (j1 + j2)⟩ := by
+  unfold uncoupledTwiceMagWeight
+  rw [twiceMagWeight_highest, twiceMagWeight_highest, twiceMagWeight_highest]
+  push_cast
+  ring
+
+/-- The sum of uncoupled twice-magnetic weights over `SpinBasisIdx j1 × SpinBasisIdx j2`
+is zero (`Tr(J_z^{(1)} ⊗ I + I ⊗ J_z^{(2)}) = 0`). -/
+theorem sum_uncoupledTwiceMagWeight_eq_zero (j1 j2 : SpinLabel) :
+    ∑ p : SpinBasisIdx j1 × SpinBasisIdx j2, uncoupledTwiceMagWeight j1 j2 p = 0 := by
+  rw [Fintype.sum_prod_type]
+  unfold uncoupledTwiceMagWeight
+  simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
+      Fintype.card_fin, sum_twiceMagWeight_eq_zero, add_zero,
+      ← Finset.smul_sum, smul_zero]
+
+/-- The sum of coupled twice-magnetic weights over all Clebsch-Gordan channels
+`Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1` is zero, matching the
+uncoupled tensor-product trace. -/
+theorem sum_coupledTwiceMagWeight_eq_zero (j1 j2 : SpinLabel) :
+    (∑ idx : (Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1),
+        twiceMagWeight idx.1.1 idx.2) = 0 := by
+  rw [Fintype.sum_sigma (f := fun idx : (Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1) =>
+    twiceMagWeight idx.1.1 idx.2)]
+  simp [sum_twiceMagWeight_eq_zero]
+
+-- ============================================================
 -- INLINE SANITY PINS AND PURE-KERNEL VERIFICATION
 -- ============================================================
 
@@ -1047,6 +1443,56 @@ theorem casimirEigenvalue_add (j1 j2 : SpinLabel) :
 #check @sum_trivalentIntertwinerDim_clebschGordanRange
 #check @raisingNormSq_castSucc_eq_loweringNormSq_succ
 #check @casimirEigenvalue_add
+#check @SpinBasisIdx
+#check @SpinVec
+#check @twiceMagWeight
+#check @twiceMagWeight_eq_neg_twiceWeight
+#check @twiceMagWeight_eq_twiceWeight_rev
+#check @twiceMagWeight_highest
+#check @twiceMagWeight_lowest
+#check @twiceMagWeight_rev
+#check @twiceMagWeight_revPerm
+#check @twiceMagWeight_strictAnti
+#check @twiceMagWeight_injective
+#check @twiceMagWeight_parity
+#check @twiceMagWeight_modEq
+#check @twiceMagWeight_bounds
+#check @sum_twiceMagWeight_eq_zero
+#check @magWeight
+#check @magWeight_eq_neg_magneticWeight
+#check @magWeight_highest
+#check @magWeight_lowest
+#check @magWeight_revPerm
+#check @magWeight_strictAnti
+#check @magWeight_injective
+#check @sum_magWeight_eq_zero
+#check @sum_magWeight_sq
+#check @spinJzMatrix
+#check @spinJzMatrix_apply_same
+#check @spinJzMatrix_apply_ne
+#check @spinJzMatrix_isHermitian
+#check @trace_spinJzMatrix_eq_zero
+#check @trace_spinJzMatrix_sq
+#check @trace_spinJzMatrix_zero
+#check @spinJzMatrix_zero_zero
+#check @spinJzMatrix_one_zero
+#check @spinJzMatrix_one_one
+#check @spinJzMatrix_two_zero
+#check @spinJzMatrix_two_one
+#check @spinJzMatrix_two_two
+#check @clebschGordanSigmaCard
+#check @clebschGordanSigmaEquivProd
+#check @clebschGordanChannelEquiv
+#check @clebschGordanVecLinearEquiv
+#check @clebschGordanVecLinearEquiv_apply
+#check @clebschGordanVecLinearEquiv_symm_apply
+#check @clebschGordanVecInner_eq
+#check @clebschGordanVecNormSq_eq
+#check @clebschGordanChannelParseval
+#check @uncoupledTwiceMagWeight
+#check @uncoupledTwiceMagWeight_highest
+#check @sum_uncoupledTwiceMagWeight_eq_zero
+#check @sum_coupledTwiceMagWeight_eq_zero
 
 /-- Concrete spin-`1/2` (`j = 1`) weight check: `2m ∈ {-1, +1}`. -/
 example : twiceWeight 1 ⟨0, by decide⟩ = -1 ∧
@@ -1057,11 +1503,29 @@ example : twiceWeight 2 ⟨0, by decide⟩ = -2 ∧
     twiceWeight 2 ⟨1, by decide⟩ = 0 ∧
     twiceWeight 2 ⟨2, by decide⟩ = 2 := by decide
 
+/-- Concrete descending `twiceMagWeight` check at `j = 1` (`+1, -1`) and
+`j = 2` (`+2, 0, -2`). -/
+example : twiceMagWeight 1 ⟨0, by decide⟩ = 1 ∧
+    twiceMagWeight 1 ⟨1, by decide⟩ = -1 ∧
+    twiceMagWeight 2 ⟨0, by decide⟩ = 2 ∧
+    twiceMagWeight 2 ⟨1, by decide⟩ = 0 ∧
+    twiceMagWeight 2 ⟨2, by decide⟩ = -2 := by decide
+
 /-- Concrete spin-`1` (`j = 2`, physical `J = 1`) raising norm-squared on `m = 0`
 (`k = 1`): `J(J+1) - 0 = 2`. -/
 example : raisingNormSq 2 ⟨1, by decide⟩ = 2 := by
   rw [raisingNormSq_eq]
   norm_num
+
+/-- Concrete check of `spinJzMatrix` eigenvalues at `j = 1` (`+1/2, -1/2`) and
+`j = 2` (`+1, 0, -1`). -/
+example : spinJzMatrix 1 ⟨0, by decide⟩ ⟨0, by decide⟩ = (1 : ℂ) / 2 ∧
+    spinJzMatrix 1 ⟨1, by decide⟩ ⟨1, by decide⟩ = -(1 : ℂ) / 2 ∧
+    spinJzMatrix 2 ⟨0, by decide⟩ ⟨0, by decide⟩ = 1 ∧
+    spinJzMatrix 2 ⟨1, by decide⟩ ⟨1, by decide⟩ = 0 ∧
+    spinJzMatrix 2 ⟨2, by decide⟩ ⟨2, by decide⟩ = -1 :=
+  ⟨spinJzMatrix_one_zero, spinJzMatrix_one_one,
+   spinJzMatrix_two_zero, spinJzMatrix_two_one, spinJzMatrix_two_two⟩
 
 assert_pure_kernel spinDim_zero
 assert_pure_kernel spinDim_fundamental
@@ -1128,6 +1592,56 @@ assert_pure_kernel raisingNormSq_castSucc_eq_loweringNormSq_succ
 assert_pure_kernel stretched_mem_clebschGordanRange
 assert_pure_kernel antistretched_mem_clebschGordanRange
 assert_pure_kernel casimirEigenvalue_add
+assert_pure_kernel SpinBasisIdx
+assert_pure_kernel SpinVec
+assert_pure_kernel twiceMagWeight
+assert_pure_kernel twiceMagWeight_eq_neg_twiceWeight
+assert_pure_kernel twiceMagWeight_eq_twiceWeight_rev
+assert_pure_kernel twiceMagWeight_highest
+assert_pure_kernel twiceMagWeight_lowest
+assert_pure_kernel twiceMagWeight_rev
+assert_pure_kernel twiceMagWeight_revPerm
+assert_pure_kernel twiceMagWeight_strictAnti
+assert_pure_kernel twiceMagWeight_injective
+assert_pure_kernel twiceMagWeight_parity
+assert_pure_kernel twiceMagWeight_modEq
+assert_pure_kernel twiceMagWeight_bounds
+assert_pure_kernel sum_twiceMagWeight_eq_zero
+assert_pure_kernel magWeight
+assert_pure_kernel magWeight_eq_neg_magneticWeight
+assert_pure_kernel magWeight_highest
+assert_pure_kernel magWeight_lowest
+assert_pure_kernel magWeight_revPerm
+assert_pure_kernel magWeight_strictAnti
+assert_pure_kernel magWeight_injective
+assert_pure_kernel sum_magWeight_eq_zero
+assert_pure_kernel sum_magWeight_sq
+assert_pure_kernel spinJzMatrix
+assert_pure_kernel spinJzMatrix_apply_same
+assert_pure_kernel spinJzMatrix_apply_ne
+assert_pure_kernel spinJzMatrix_isHermitian
+assert_pure_kernel trace_spinJzMatrix_eq_zero
+assert_pure_kernel trace_spinJzMatrix_sq
+assert_pure_kernel trace_spinJzMatrix_zero
+assert_pure_kernel spinJzMatrix_zero_zero
+assert_pure_kernel spinJzMatrix_one_zero
+assert_pure_kernel spinJzMatrix_one_one
+assert_pure_kernel spinJzMatrix_two_zero
+assert_pure_kernel spinJzMatrix_two_one
+assert_pure_kernel spinJzMatrix_two_two
+assert_pure_kernel clebschGordanSigmaCard
+assert_pure_kernel clebschGordanSigmaEquivProd
+assert_pure_kernel clebschGordanChannelEquiv
+assert_pure_kernel clebschGordanVecLinearEquiv
+assert_pure_kernel clebschGordanVecLinearEquiv_apply
+assert_pure_kernel clebschGordanVecLinearEquiv_symm_apply
+assert_pure_kernel clebschGordanVecInner_eq
+assert_pure_kernel clebschGordanVecNormSq_eq
+assert_pure_kernel clebschGordanChannelParseval
+assert_pure_kernel uncoupledTwiceMagWeight
+assert_pure_kernel uncoupledTwiceMagWeight_highest
+assert_pure_kernel sum_uncoupledTwiceMagWeight_eq_zero
+assert_pure_kernel sum_coupledTwiceMagWeight_eq_zero
 
 end PhysProof.SU2Irreps
 
@@ -1136,5 +1650,55 @@ end PhysProof.SU2Irreps
 namespace PhysProof.SU2Irreps
 assert_no_sorry clebschGordanDecomp
 assert_no_sorry clebschGordanDecomp_unconditional
+assert_no_sorry SpinBasisIdx
+assert_no_sorry SpinVec
+assert_no_sorry twiceMagWeight
+assert_no_sorry twiceMagWeight_eq_neg_twiceWeight
+assert_no_sorry twiceMagWeight_eq_twiceWeight_rev
+assert_no_sorry twiceMagWeight_highest
+assert_no_sorry twiceMagWeight_lowest
+assert_no_sorry twiceMagWeight_rev
+assert_no_sorry twiceMagWeight_revPerm
+assert_no_sorry twiceMagWeight_strictAnti
+assert_no_sorry twiceMagWeight_injective
+assert_no_sorry twiceMagWeight_parity
+assert_no_sorry twiceMagWeight_modEq
+assert_no_sorry twiceMagWeight_bounds
+assert_no_sorry sum_twiceMagWeight_eq_zero
+assert_no_sorry magWeight
+assert_no_sorry magWeight_eq_neg_magneticWeight
+assert_no_sorry magWeight_highest
+assert_no_sorry magWeight_lowest
+assert_no_sorry magWeight_revPerm
+assert_no_sorry magWeight_strictAnti
+assert_no_sorry magWeight_injective
+assert_no_sorry sum_magWeight_eq_zero
+assert_no_sorry sum_magWeight_sq
+assert_no_sorry spinJzMatrix
+assert_no_sorry spinJzMatrix_apply_same
+assert_no_sorry spinJzMatrix_apply_ne
+assert_no_sorry spinJzMatrix_isHermitian
+assert_no_sorry trace_spinJzMatrix_eq_zero
+assert_no_sorry trace_spinJzMatrix_sq
+assert_no_sorry trace_spinJzMatrix_zero
+assert_no_sorry spinJzMatrix_zero_zero
+assert_no_sorry spinJzMatrix_one_zero
+assert_no_sorry spinJzMatrix_one_one
+assert_no_sorry spinJzMatrix_two_zero
+assert_no_sorry spinJzMatrix_two_one
+assert_no_sorry spinJzMatrix_two_two
+assert_no_sorry clebschGordanSigmaCard
+assert_no_sorry clebschGordanSigmaEquivProd
+assert_no_sorry clebschGordanChannelEquiv
+assert_no_sorry clebschGordanVecLinearEquiv
+assert_no_sorry clebschGordanVecLinearEquiv_apply
+assert_no_sorry clebschGordanVecLinearEquiv_symm_apply
+assert_no_sorry clebschGordanVecInner_eq
+assert_no_sorry clebschGordanVecNormSq_eq
+assert_no_sorry clebschGordanChannelParseval
+assert_no_sorry uncoupledTwiceMagWeight
+assert_no_sorry uncoupledTwiceMagWeight_highest
+assert_no_sorry sum_uncoupledTwiceMagWeight_eq_zero
+assert_no_sorry sum_coupledTwiceMagWeight_eq_zero
 end PhysProof.SU2Irreps
 -- ============================================================
