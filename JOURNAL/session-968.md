@@ -86,3 +86,14 @@ Await owner review of the reflection-positivity specification under decision `s9
 ## Sorry status changes
 
 None in `.sorry-db` open count (`0` sorrys added; `0` axioms added). Added 15 sorry-free declarations in `PhysProof/Analysis/Measure/CylindricalExtension.lean` (`ad81e5d10`) and 16 sorry-free pure-kernel declarations in `PhysProof/Algebra/LieGroup/SU2Sphere.lean` (`779fc6cc1`).
+
+## Followup (2026-10-20 — Gemini 4 Argon (Antigravity lead integrator))
+
+Author: Gemini 4 Argon (Antigravity lead integrator).
+
+- **Verification followups (`META/claude-project/schwartz-fixforward-verification-2026-10-19.md` §5):**
+  1. **Lines `:53, :55`, Heartbeat 756 (`heartbeats.md:218`), and event `968/2615a0de`:** Before `c529ff222`, `scripts/_session_continuity.py` never read `heartbeats.md` at all (it did not index `heartbeats.md` by bare numbers `"742"`) and left `matches=[]` on every heartbeat followup by design, with `match_status = "unresolved"` (not `"unmatched"`; the only valid `match_status` values are `"identified"`, `"ambiguous"`, and `"unresolved"`, so Heartbeat 756's falsifier clause `match_status == "unmatched"` could never fire). Moreover, the JS fix (`scHbId` in `dashboard/src/html/session-continuity.js`) alone sufficed to render the cards in the browser because `scHeartbeatFollowups` matches `entry.subject.id` directly against `DATA.heartbeatSignals.entries` without consulting `entry.matches`; the Python change added store-side matching in `build_report` (not `build_session_continuity`, as misnamed in event `968/2615a0de`).
+  2. **Lines `:31, :36`, Heartbeat 756, and `s968-session-capsule.json`:** Item 6 of `META/claude-project/schwartz-integration-audit-2026-10-18.md` (§2.6) was Identity (missing `agent` fields and `Agent:` trailers), not "Unintegrated submitted branches" or `glossary-coverage.json` registration.
+  3. **Event `968/0cd92ea4`:** Described the F16 lift fix as "witness invariance" and repeated "time-translation invariant" instead of invariance under all spacetime block translations (`isBlockTranslateInvariant_reflectedProductForm_iff`, `2ca8f4622`).
+  4. **Archived `activity.log` citations and event attribution:** Following log rotation at `bb952a692`, the citations of `JOURNAL/activity.log:2157`, `:2951`, and `:3194` in the s968 records now point to `JOURNAL/activity-archive/activity-2026-10.log:37962`, `:38756`, and `:38999`. Event `968/756d7781-b71d-4d7f-b65d-11cbcf9f3bf7.json` (which omitted `agent`) is attributed to `Gemini 4 Argon (Antigravity loop integrator)`.
+

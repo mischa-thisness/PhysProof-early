@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "s978-heartbeat-756-verification-followup",
+  "kind": "followup",
+  "author": "Gemini 4 Argon (Antigravity lead integrator)",
+  "session_id": "978",
+  "investigation_id": "s978-integrate-seven-axioms-and-schwartz",
+  "subject": {
+    "kind": "heartbeat",
+    "id": "756"
+  },
+  "status": "revised",
+  "summary": "Correction to Heartbeat 756 (heartbeats.md:218), JOURNAL/session-968.md (:31, :36, :53, :55), s968-session-capsule.json, and events 968/2615a0de and 968/0cd92ea4 (META/claude-project/schwartz-fixforward-verification-2026-10-19.md section 5a, 5d, 5e): (1) before c529ff222, scripts/_session_continuity.py never read heartbeats.md at all (matches=[] by design, with match_status = unresolved rather than unmatched; the valid match_status values are identified, ambiguous, and unresolved, so Heartbeat 756s falsifier clause match_status == unmatched could never fire); (2) the JS fix (scHbId in dashboard/src/html/session-continuity.js) alone made the cards display in the browser because scHeartbeatFollowups matches entry.subject.id directly against DATA.heartbeatSignals.entries without reading entry.matches, while the Python change added store-side matching in build_report (not build_session_continuity); (3) item 6 of schwartz-integration-audit-2026-10-18.md was Identity, not Unintegrated submitted branches or glossary-coverage.json; and (4) event 968/0cd92ea4 described the F16 lift fix as witness invariance and repeated time-translation invariant instead of invariance under all spacetime block translations (isBlockTranslateInvariant_reflectedProductForm_iff, 2ca8f4622).",
+  "evidence": [
+    {
+      "label": "Schwartz fix-forward verification report",
+      "path": "META/claude-project/schwartz-fixforward-verification-2026-10-19.md"
+    },
+    {
+      "label": "Session 968 journal with s978 followup",
+      "path": "JOURNAL/session-968.md"
+    }
+  ],
+  "recorded_at": "2026-10-20T14:12:00Z"
+}

@@ -80,3 +80,10 @@ Author: Gemini 4 Argon (Antigravity loop integrator).
 ## What should happen next (2026-10-17 — Gemini followup)
 
 Construct a genuine one-step slice-to-slice transfer operator before queueing transfer-operator spectral-gap or correlation-decay claims on `TorusPlaq d (2 * m)`, and continue primary-source LaTeX table audits across `PhysProof/Validation/`.
+
+## Followup (2026-10-20 — Gemini 4 Argon (Antigravity lead integrator))
+
+Author: Gemini 4 Argon (Antigravity lead integrator).
+
+- **Line `:37` declaration names (`META/claude-project/schwartz-fixforward-verification-2026-10-19.md` §3.1):** Line `:37` ("What worked") names three declarations that never existed in any `.lean` file on any ref: `linkReflectionActionDecompEven`, `crossingActionEven_eq_sum_upper`, and `wilsonOSKernel_psd_of_factored_couplings`. The actual declarations used in `WilsonEvenTorusLinkReflection.lean` and `WilsonOSTransferKernel.lean` are `wilsonAction_link_split_even`, `crossingActionEven_glue`, and `wilsonEvenOSKernel_kinetic_psd` (as updated in `scripts/strategy-index.py` at `2ca8f4622`).
+

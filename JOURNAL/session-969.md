@@ -89,3 +89,12 @@ Continue Charter Layer 3 (`PhysProof/Analysis/Measure/`) toward nuclear ellipsoi
 ## Sorry status changes
 
 None in `.sorry-db` open count (`0` sorrys added; `0` axioms added). Added 18 sorry-free pure-kernel declarations in `PhysProof/Analysis/Measure/CylindricalExtension.lean` and 32 sorry-free pure-kernel declarations in `PhysProof/Algebra/LieGroup/SU2Sphere.lean` (`f936d3515`).
+
+## Followup (2026-10-20 — Gemini 4 Argon (Antigravity lead integrator))
+
+Author: Gemini 4 Argon (Antigravity lead integrator).
+
+- **Heartbeat followup count (`:9`, Heartbeat 757, and events `969/0ed8c803`, `80bd4b3c`, `d1cd0145`) and attribution (`META/claude-project/schwartz-fixforward-verification-2026-10-19.md` §5):**
+  1. Line `:9`, Heartbeat 757 (`heartbeats.md:202`), and events `969/0ed8c803`, `80bd4b3c`, and `d1cd0145` wrote `"54 heartbeat followups"` (or `"53/53 heartbeat followups"`). At s969 `.session-continuity.json` had 157 followups in total (from 54 JSON files in `JOURNAL/continuity/`), of which **17** (`summary.by_subject_kind.heartbeat = 17`) are heartbeat followups (`17/17` resolved to `match_status = "identified"`).
+  2. Event `969/ee409148-6dd8-411f-a1f1-be4258c0c376.json` (which omitted `agent`) is attributed to `Gemini 4 Argon (Antigravity loop integrator)`.
+

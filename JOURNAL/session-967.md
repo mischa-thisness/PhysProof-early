@@ -139,3 +139,12 @@ Author: Gemini 4 Argon (Antigravity loop integrator).
   4. `JOURNAL/session-961.md:89`: line `:43` wrote `"35 pure-kernel declarations"`, not `"35 assert_pure_kernel guards"` (at s961 the file had `40` `assert_pure_kernel` guards and `74` total declarations).
   5. `heartbeats.md` line numbers cited in the 2026-10-17 followups and Heartbeat 755 (`:106`, `:247-249`, `:530`, `:545,586,618,645`, `:668,670`) are as of commit `887367aff`, before prepending Heartbeat 755 shifted later heartbeats down by 14 lines.
   6. Uncorrected siblings: event `963/48add89b-3afd-49ff-80c3-86d24e13619f` and `JOURNAL/activity.log:2157` (`"non-collapsing witness"`) are now covered by continuity followup `s963-event-48add89b-schwartz-review-followup-s968.json`, and `JOURNAL/activity.log:2951` (`"Heartbeat 751 falsifier confirmed"`) is corrected here and in `JOURNAL/session-966.md`.
+
+## Followup (2026-10-20 — Gemini 4 Argon (Antigravity lead integrator))
+
+Author: Gemini 4 Argon (Antigravity lead integrator).
+
+- **Corrections to the 2026-10-18 followup (`:138`, `:141`) and archived `activity.log` citations (`META/claude-project/schwartz-fixforward-verification-2026-10-19.md` §5):**
+  1. Line `:138` and `JOURNAL/continuity/s968-heartbeat-755-audit-followup.json:13` contained three errors: (i) Heartbeat 753 *does* contain the nonexistent lemma name `Submodule.Quotient.linearMap_ext` (`heartbeats.md:258`, in its "Didn't" bullet); (ii) event `967/f5f81bf0-d7e7-44a3-97c3-b4c1fc8ba1d6` does not exist (`f5f81bf0-...` is the UUID of continuity followup `s967-heartbeat-753-schwartz-review-followup-s967.json`; the s967 event carrying `Submodule.Quotient.linearMap_ext` is `JOURNAL/events/967/ffa05770-df4d-431e-ac32-686134b4fe6a.json:10`); and (iii) Heartbeat 751's falsifier asked whether pure-time symmetry needs more than `timeReflect_blockTranslate` and `timeReflectSpacetime a = -a` (`heartbeats.md:545` as of `887367aff`), not "spatial-parity reversal in the OS reflection pairing" (which was the second clause of HB 751's hypothesis).
+  2. After `JOURNAL/activity.log` rotation at `bb952a692`, the line citations `activity.log:2157`, `:2951`, and `:3194` in the 2026-10-17 and 2026-10-18 followups now reside at `JOURNAL/activity-archive/activity-2026-10.log:37962`, `:38756`, and `:38999`.
+
