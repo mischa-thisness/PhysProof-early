@@ -121,6 +121,10 @@ import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Algebra.Star.BigOperators
 import Mathlib.Data.Rat.Denumerable
 import Mathlib.Computability.Primrec.List
+import PhysProof.Foundations.ComputableAnalysis.FiniteMatrixGap
+import PhysProof.Analysis.Hermitian.PositiveScaling
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.Data.List.GetD
 
 /- REFERENCES
 PAPER: Cubitt, Perez-Garcia & Wolf 2015
@@ -490,7 +494,7 @@ smallest. So E₀ = eigenvalues₀(N-1) and E₁ = eigenvalues₀(N-2).
 For L = 0, the Hilbert space is 1-dimensional (d⁰ = 1), so there are not
 enough eigenvalues for a gap; we return 0.
 
-If the interaction matrix is not Hermitian (unphysical case), returns 0.
+If the assembled Hamiltonian is not Hermitian, returns 0.
 This uses `Classical.dec` for the Hermiticity check. -/
 noncomputable def LatticeHamiltonianDesc.finiteVolumeGap
     (desc : LatticeHamiltonianDesc) (L : ℕ) : ℝ :=
@@ -514,7 +518,7 @@ noncomputable def LatticeHamiltonianDesc.finiteVolumeGap
     let iE₁ : Fin (Fintype.card (Fin N)) := ⟨N - 2, by omega⟩
     evals iE₁ - evals iE₀
   else
-    -- Non-Hermitian interaction (unphysical) — default to 0
+    -- Non-Hermitian assembled Hamiltonian — default to 0
     0
 
 /-- Whether a lattice Hamiltonian has a spectral gap in the thermodynamic limit.
@@ -1145,47 +1149,522 @@ def LatticeHamiltonianDesc.finiteVolumeHasGap
     (desc : LatticeHamiltonianDesc) (L : ℕ) : Prop :=
   desc.finiteVolumeGap L > 0
 
-/-- **Mathlib debt axiom (session 239):** Decidability of spectral gap at
-    finite lattice size.
+/-! ## Effective denominator clearing for the exact lattice descriptor
 
-    **Mathematical content.** For any fixed lattice size `L > 0`, the
-    predicate `fun desc => desc.finiteVolumeHasGap L` is decidable by a
-    computable (in the `ComputablePred` sense) algorithm. The argument:
-    the finite-volume Hamiltonian `H_L` is a `d^(L²) × d^(L²)` Hermitian
-    matrix with rational (ℚ[i]) entries; its spectral gap is positive
-    iff the characteristic polynomial has a distinguished simple minimal
-    root, which is decidable over ℚ by Sturm-sequence sign-change
-    counting (Yap, *Fundamental Problems of Algorithmic Algebra*, Ch. 6).
+The original descriptor, bond set and finite-volume matrix stay unchanged.
+This layer supplies a positive integer scale and exact integer data for that
+matrix. The finite-lattice decision theorem below composes the proved matrix
+decision procedure with this effective assembly.
+-/
 
-    **Mathlib gap (v4.30).** Formalization is blocked by five upstream
-    missing pieces:
-      1. `Primcodable`/`Computable` instances for `Polynomial ℚ`.
-      2. `Computable` infrastructure for `Matrix` operations.
-      3. `Matrix.charpoly` is currently noncomputable (uses ring
-         operations that invoke `Classical.choice`).
-      4. No Sturm-sequence formalization in Mathlib.
-      5. No `Computable` ℚ-polynomial GCD.
+private theorem computable_range_map {α β : Type*} [Primcodable α] [Primcodable β]
+    {n : α → ℕ} {f : α → ℕ → β} (hn : Computable n) (hf : Computable₂ f) :
+    Computable (fun a => (List.range (n a)).map (f a)) := by
+  have h := Computable.nat_rec hn (Computable.const ([] : List β))
+    (Computable.list_concat.comp (Computable.snd.comp Computable.snd)
+      (hf.comp Computable.fst (Computable.fst.comp Computable.snd))).to₂
+  apply h.of_eq
+  intro a
+  induction n a with
+  | zero => rfl
+  | succ k ih => simp [List.range_succ, List.map_append, ih]
 
-    **Contrast with `spectral_gap_undecidable`.** That result says the
-    *thermodynamic-limit* gap is undecidable; this axiom says the
-    *finite-size* gap IS decidable. The distinction is physically
-    essential: every real material has finitely many atoms, and the
-    finite-size gap is a computable quantity.
+private theorem computable_list_map {α β : Type*} [Primcodable α] [Primcodable β]
+    [Inhabited α] {f : α → β} (hf : Computable f) :
+    Computable (fun l : List α => l.map f) := by
+  have hget : Computable₂ (fun (l : List α) k => l.getD k default) :=
+    (Computable.option_getD
+      (Computable.list_getElem?.comp Computable.fst Computable.snd)
+      (Computable.const default)).of_eq (fun _ => by simp [List.getD_eq_getElem?_getD])
+  apply (computable_range_map Computable.list_length (hf.comp₂ hget)).of_eq
+  intro l
+  apply List.ext_getElem
+  · simp
+  · intro k hk hk'
+    have hk0 : k < l.length := by simpa using hk
+    simp [hk0]
 
-    **References.**
-    * Cubitt, Perez-Garcia & Wolf (2015), *Nature* 528, §2 (finite-size
-      decidability as counterpoint to undecidability).
-    * Yap, *Fundamental Problems of Algorithmic Algebra* (OUP 2000),
-      Ch. 6 (Sturm sequences, root isolation).
-    * Mishra, *Algorithmic Algebra* (Springer 1993), §7.4. -/
-private axiom finite_lattice_gap_decidable_axiom (L : ℕ) (_hL : 0 < L) :
+private theorem primrec_nat_list_prod : Primrec (fun l : List ℕ => l.prod) := by
+  simpa only [List.prod_eq_foldr] using
+    (Primrec.list_foldr Primrec.id (Primrec.const 1)
+      (Primrec.nat_mul.comp (Primrec.fst.comp Primrec.snd)
+        (Primrec.snd.comp Primrec.snd)).to₂)
+
+theorem LatticeHamiltonianDesc.primrec_localDim : Primrec LatticeHamiltonianDesc.localDim :=
+  Primrec.fst.comp (Primrec.subtype_val.comp
+    (Primrec.of_equiv (e := LatticeHamiltonianDesc.equivSubtype)))
+
+theorem LatticeHamiltonianDesc.primrec_interactionData :
+    Primrec LatticeHamiltonianDesc.interactionData :=
+  Primrec.snd.comp (Primrec.subtype_val.comp
+    (Primrec.of_equiv (e := LatticeHamiltonianDesc.equivSubtype)))
+
+/-- A positive common denominator for every real and imaginary interaction entry. -/
+def LatticeHamiltonianDesc.commonDenom (desc : LatticeHamiltonianDesc) : ℕ :=
+  (desc.interactionData.map (fun p => p.1.den * p.2.den)).prod
+
+theorem LatticeHamiltonianDesc.computable_commonDenom :
+    Computable LatticeHamiltonianDesc.commonDenom := by
+  apply primrec_nat_list_prod.to_comp.comp
+  apply (computable_list_map (f := fun p : ℚ × ℚ => p.1.den * p.2.den)
+    (Primrec.nat_mul.to_comp.comp
+      (EncodedIntegerRational.computable_rat_den.comp Computable.fst)
+      (EncodedIntegerRational.computable_rat_den.comp Computable.snd))).comp
+  exact LatticeHamiltonianDesc.primrec_interactionData.to_comp
+
+theorem LatticeHamiltonianDesc.commonDenom_pos (desc : LatticeHamiltonianDesc) :
+    0 < desc.commonDenom := by
+  unfold commonDenom
+  apply List.prod_pos
+  intro x hx
+  obtain ⟨p, _, rfl⟩ := List.mem_map.mp hx
+  exact Nat.mul_pos p.1.den_pos p.2.den_pos
+
+theorem LatticeHamiltonianDesc.den_dvd_commonDenom (desc : LatticeHamiltonianDesc)
+    (p : ℚ × ℚ) (hp : p ∈ desc.interactionData) :
+    p.1.den ∣ desc.commonDenom ∧ p.2.den ∣ desc.commonDenom := by
+  have h : p.1.den * p.2.den ∣ desc.commonDenom :=
+    List.dvd_prod (List.mem_map.mpr ⟨p, hp, rfl⟩)
+  exact ⟨dvd_trans (dvd_mul_right _ _) h, dvd_trans (dvd_mul_left _ _) h⟩
+
+private def scaledRat (D : ℕ) (q : ℚ) : ℤ := (D / q.den : ℕ) * q.num
+
+private theorem computable_scaledRat : Computable₂ scaledRat :=
+  EncodedIntegerRational.primrec_int_mul.to_comp.comp
+    (EncodedIntegerRational.primrec_int_ofNat.to_comp.comp
+      (Primrec.nat_div.to_comp.comp Computable.fst
+        (EncodedIntegerRational.computable_rat_den.comp Computable.snd)))
+    (EncodedIntegerRational.computable_rat_num.comp Computable.snd)
+
+private theorem scaledRat_cast (D : ℕ) (q : ℚ) (hq : q.den ∣ D) :
+    (scaledRat D q : ℂ) = (D : ℂ) * (q : ℂ) := by
+  have hd : (q.den : ℂ) ≠ 0 := by exact_mod_cast q.den_ne_zero
+  have hm : ((D / q.den : ℕ) : ℂ) * (q.den : ℂ) = D := by
+    exact_mod_cast Nat.div_mul_cancel hq
+  rw [scaledRat, Int.cast_mul, Int.cast_natCast, Rat.cast_def, ← mul_div_assoc]
+  apply (eq_div_iff hd).mpr
+  calc
+    _ = ((D / q.den : ℕ) : ℂ) * (q.den : ℂ) * (q.num : ℂ) := by ring
+    _ = (D : ℂ) * (q.num : ℂ) := by rw [hm]
+
+/-- The original interaction entry multiplied by the common denominator. -/
+def LatticeHamiltonianDesc.scaledInteractionEntry (desc : LatticeHamiltonianDesc)
+    (k : ℕ) : ℤ × ℤ :=
+  let e := desc.interactionData.getD k (0, 0)
+  (scaledRat desc.commonDenom e.1, scaledRat desc.commonDenom e.2)
+
+theorem LatticeHamiltonianDesc.computable_scaledInteractionEntry :
+    Computable₂ LatticeHamiltonianDesc.scaledInteractionEntry := by
+  have he : Computable₂ (fun (desc : LatticeHamiltonianDesc) k =>
+      desc.interactionData.getD k (0, 0)) :=
+    (Computable.option_getD
+      (Computable.list_getElem?.comp
+        (LatticeHamiltonianDesc.primrec_interactionData.to_comp.comp Computable.fst)
+        Computable.snd) (Computable.const (0, 0))).of_eq
+          (fun _ => by simp [List.getD_eq_getElem?_getD])
+  exact (computable_scaledRat.comp
+    (LatticeHamiltonianDesc.computable_commonDenom.comp Computable.fst)
+    (Computable.fst.comp he)).pair (computable_scaledRat.comp
+      (LatticeHamiltonianDesc.computable_commonDenom.comp Computable.fst)
+      (Computable.snd.comp he))
+
+theorem LatticeHamiltonianDesc.scaledInteractionEntry_cast (desc : LatticeHamiltonianDesc)
+    (k : ℕ) :
+    GaussianInt.toComplex ⟨(desc.scaledInteractionEntry k).1,
+      (desc.scaledInteractionEntry k).2⟩ =
+      (desc.commonDenom : ℂ) *
+        (⟨(desc.interactionData.getD k (0, 0)).1,
+          (desc.interactionData.getD k (0, 0)).2⟩ : ℂ) := by
+  let e := desc.interactionData.getD k (0, 0)
+  have hd : e.1.den ∣ desc.commonDenom ∧ e.2.den ∣ desc.commonDenom := by
+    by_cases hk : k < desc.interactionData.length
+    · apply desc.den_dvd_commonDenom
+      simpa only [e, List.getD_eq_getElem desc.interactionData (0, 0) hk] using
+        List.getElem_mem hk
+    · have hn : desc.interactionData[k]? = none := List.getElem?_eq_none (Nat.not_lt.mp hk)
+      simp [e, List.getD_eq_getElem?_getD, hn]
+  change GaussianInt.toComplex ⟨scaledRat desc.commonDenom e.1,
+    scaledRat desc.commonDenom e.2⟩ = (desc.commonDenom : ℂ) * (⟨e.1, e.2⟩ : ℂ)
+  have he : (⟨e.1, e.2⟩ : ℂ) = (e.1 : ℂ) + (e.2 : ℂ) * Complex.I := by
+    apply Complex.ext <;> simp
+  rw [GaussianInt.toComplex_def', scaledRat_cast _ _ hd.1,
+    scaledRat_cast _ _ hd.2, he]
+  ring
+
+private theorem primrec_nat_power : Primrec₂ (fun d k : ℕ => d ^ k) := by
+  have h := Primrec.nat_rec (α := ℕ) (Primrec.const 1)
+    (Primrec.nat_mul.comp (Primrec.snd.comp Primrec.snd) Primrec.fst).to₂
+  apply h.of_eq
+  intro d k
+  induction k with
+  | zero => rfl
+  | succ k ih => simp [pow_succ, ih]
+
+private theorem primrec_siteValue :
+    Primrec (fun p : ℕ × ℕ × ℕ => siteValue p.1 p.2.1 p.2.2) :=
+  Primrec.nat_mod.comp
+    (Primrec.nat_div.comp (Primrec.fst.comp Primrec.snd)
+      (primrec_nat_power.comp Primrec.fst (Primrec.snd.comp Primrec.snd))) Primrec.fst
+
+/-- Agreement away from a bond, with natural indices for the effective algorithm. -/
+def LatticeHamiltonianDesc.bondAgreement (L site1 site2 d s t : ℕ) : Prop :=
+  ∀ k < L * L, k ≠ site1 → k ≠ site2 → siteValue d s k = siteValue d t k
+
+instance (L site1 site2 d s t : ℕ) :
+    Decidable (LatticeHamiltonianDesc.bondAgreement L site1 site2 d s t) :=
+  inferInstanceAs (Decidable (∀ k < L * L, k ≠ site1 → k ≠ site2 →
+    siteValue d s k = siteValue d t k))
+
+theorem LatticeHamiltonianDesc.primrec_bondAgreement (L site1 site2 : ℕ) :
+    PrimrecPred (fun p : ℕ × ℕ × ℕ => bondAgreement L site1 site2 p.1 p.2.1 p.2.2) := by
+  have hs : Primrec (fun p : ℕ × (ℕ × ℕ × ℕ) =>
+      siteValue p.2.1 p.2.2.1 p.1) :=
+    primrec_siteValue.comp ((Primrec.fst.comp Primrec.snd).pair
+      ((Primrec.fst.comp (Primrec.snd.comp Primrec.snd)).pair Primrec.fst))
+  have ht : Primrec (fun p : ℕ × (ℕ × ℕ × ℕ) =>
+      siteValue p.2.1 p.2.2.2 p.1) :=
+    primrec_siteValue.comp ((Primrec.fst.comp Primrec.snd).pair
+      ((Primrec.snd.comp (Primrec.snd.comp Primrec.snd)).pair Primrec.fst))
+  have hp : PrimrecRel (fun k (p : ℕ × ℕ × ℕ) =>
+      k = site1 ∨ k = site2 ∨ siteValue p.1 p.2.1 k = siteValue p.1 p.2.2 k) :=
+    (Primrec.eq.comp Primrec.fst (Primrec.const site1)).or
+      ((Primrec.eq.comp Primrec.fst (Primrec.const site2)).or (Primrec.eq.comp hs ht))
+  apply (hp.forall_mem_list.comp (Primrec.const (List.range (L * L))) Primrec.id).of_eq
+  intro p
+  simp only [bondAgreement, List.mem_range, or_iff_not_imp_left, id_eq]
+
+def LatticeHamiltonianDesc.scaledBondEntry (desc : LatticeHamiltonianDesc)
+    (L site1 site2 s t : ℕ) : ℤ × ℤ :=
+  if bondAgreement L site1 site2 desc.localDim s t then
+    desc.scaledInteractionEntry
+      ((siteValue desc.localDim s site1 * desc.localDim +
+          siteValue desc.localDim s site2) * (desc.localDim * desc.localDim) +
+        (siteValue desc.localDim t site1 * desc.localDim +
+          siteValue desc.localDim t site2))
+  else (0, 0)
+
+theorem LatticeHamiltonianDesc.computable_scaledBondEntry (L site1 site2 : ℕ) :
+    Computable₂ (fun desc : LatticeHamiltonianDesc => fun st : ℕ × ℕ =>
+      desc.scaledBondEntry L site1 site2 st.1 st.2) := by
+  have hd : Primrec (fun p : LatticeHamiltonianDesc × (ℕ × ℕ) => p.1.localDim) :=
+    primrec_localDim.comp Primrec.fst
+  have hs : Primrec (fun p : LatticeHamiltonianDesc × (ℕ × ℕ) => p.2.1) :=
+    Primrec.fst.comp Primrec.snd
+  have ht : Primrec (fun p : LatticeHamiltonianDesc × (ℕ × ℕ) => p.2.2) :=
+    Primrec.snd.comp Primrec.snd
+  have hsi (k : ℕ) : Primrec (fun p : LatticeHamiltonianDesc × (ℕ × ℕ) =>
+      siteValue p.1.localDim p.2.1 k) :=
+    primrec_siteValue.comp (hd.pair (hs.pair (Primrec.const k)))
+  have hti (k : ℕ) : Primrec (fun p : LatticeHamiltonianDesc × (ℕ × ℕ) =>
+      siteValue p.1.localDim p.2.2 k) :=
+    primrec_siteValue.comp (hd.pair (ht.pair (Primrec.const k)))
+  have hi : Primrec (fun p : LatticeHamiltonianDesc × (ℕ × ℕ) =>
+      (siteValue p.1.localDim p.2.1 site1 * p.1.localDim +
+        siteValue p.1.localDim p.2.1 site2) * (p.1.localDim * p.1.localDim) +
+        (siteValue p.1.localDim p.2.2 site1 * p.1.localDim +
+          siteValue p.1.localDim p.2.2 site2)) :=
+    Primrec.nat_add.comp
+      (Primrec.nat_mul.comp
+        (Primrec.nat_add.comp (Primrec.nat_mul.comp (hsi site1) hd) (hsi site2))
+        (Primrec.nat_mul.comp hd hd))
+      (Primrec.nat_add.comp (Primrec.nat_mul.comp (hti site1) hd) (hti site2))
+  have ha := (primrec_bondAgreement L site1 site2).comp (hd.pair (hs.pair ht))
+  simpa only [scaledBondEntry, Bool.cond_decide] using
+    ha.decide.to_comp.cond
+      (computable_scaledInteractionEntry.comp Computable.fst hi.to_comp)
+      (Computable.const (0, 0))
+
+theorem LatticeHamiltonianDesc.scaledBondEntry_cast (desc : LatticeHamiltonianDesc)
+    (L : ℕ) (site1 site2 : Fin (L * L))
+    (s t : Fin (desc.localDim ^ (L * L))) :
+    GaussianInt.toComplex (EncodedGaussianMatrix.toGaussian
+      (desc.scaledBondEntry L site1 site2 s t)) =
+      (desc.commonDenom : ℂ) *
+        embedBondInteraction desc.localDim L site1 site2 desc.interaction s t := by
+  have hiff : bondAgreement L site1 site2 desc.localDim s t ↔
+      ∀ k : Fin (L * L), k ≠ site1 → k ≠ site2 →
+        siteValue desc.localDim s k = siteValue desc.localDim t k := by
+    constructor
+    · intro h k h1 h2
+      exact h k k.isLt (fun e => h1 (Fin.ext e)) (fun e => h2 (Fin.ext e))
+    · intro h k hk h1 h2
+      exact h ⟨k, hk⟩ (fun e => h1 (congrArg Fin.val e))
+        (fun e => h2 (congrArg Fin.val e))
+  have hd : desc.localDim ≠ 0 := by have := desc.localDim_ge; omega
+  simp only [scaledBondEntry, embedBondInteraction, dif_neg hd, Matrix.of_apply, ← hiff]
+  split_ifs with ha
+  · exact desc.scaledInteractionEntry_cast _
+  · simp [EncodedGaussianMatrix.toGaussian, GaussianInt.toComplex_def']
+
+/-- Sum over the original deduplicated bond set, after exact denominator clearing. -/
+noncomputable def LatticeHamiltonianDesc.scaledFiniteVolumeEntry
+    (desc : LatticeHamiltonianDesc) (L s t : ℕ) : EncodedGaussianMatrix.Code :=
+  EncodedGaussianMatrix.sum ((latticeBonds L).toList.map fun b =>
+    desc.scaledBondEntry L b.1 b.2 s t)
+
+theorem LatticeHamiltonianDesc.computable_scaledFiniteVolumeEntry (L : ℕ) :
+    Computable₂ (fun desc : LatticeHamiltonianDesc => fun st : ℕ × ℕ =>
+      desc.scaledFiniteVolumeEntry L st.1 st.2) := by
+  have h (bs : List (Fin (L * L) × Fin (L * L))) :
+      Computable₂ (fun desc : LatticeHamiltonianDesc => fun st : ℕ × ℕ =>
+        EncodedGaussianMatrix.sum (bs.map fun b =>
+          desc.scaledBondEntry L b.1 b.2 st.1 st.2)) := by
+    induction bs with
+    | nil => exact Computable.const (0, 0)
+    | cons b bs ih =>
+      exact EncodedGaussianMatrix.primrec_add.to_comp.comp
+        (computable_scaledBondEntry L b.1 b.2) ih
+  exact h (latticeBonds L).toList
+
+theorem LatticeHamiltonianDesc.scaledFiniteVolumeEntry_cast
+    (desc : LatticeHamiltonianDesc) (L : ℕ)
+    (s t : Fin (desc.localDim ^ (L * L))) :
+    GaussianInt.toComplex (EncodedGaussianMatrix.toGaussian
+      (desc.scaledFiniteVolumeEntry L s t)) =
+      (desc.commonDenom : ℂ) * desc.finiteVolumeHamiltonian L s t := by
+  unfold scaledFiniteVolumeEntry
+  rw [EncodedGaussianMatrix.toGaussian_sum, map_list_sum]
+  simp only [List.map_map, Function.comp_def, scaledBondEntry_cast]
+  rw [List.sum_map_mul_left]
+  congr 1
+  simp [finiteVolumeHamiltonian, Matrix.sum_apply]
+
+/-- A flat integer matrix whose complex interpretation is the original Hamiltonian
+multiplied by its positive common denominator. -/
+noncomputable def LatticeHamiltonianDesc.scaledFiniteVolumeData
+    (desc : LatticeHamiltonianDesc) (L : ℕ) : EncodedGaussianMatrix.Data :=
+  let N := desc.localDim ^ (L * L)
+  (N, (List.range (N * N)).map fun k => desc.scaledFiniteVolumeEntry L (k / N) (k % N))
+
+theorem LatticeHamiltonianDesc.computable_scaledFiniteVolumeData (L : ℕ) :
+    Computable (fun desc : LatticeHamiltonianDesc => desc.scaledFiniteVolumeData L) := by
+  unfold scaledFiniteVolumeData
+  have hN : Computable (fun desc : LatticeHamiltonianDesc => desc.localDim ^ (L * L)) :=
+    (primrec_nat_power.comp primrec_localDim (Primrec.const (L * L))).to_comp
+  have hi : Computable (fun p : LatticeHamiltonianDesc × ℕ =>
+      (p.2 / p.1.localDim ^ (L * L), p.2 % p.1.localDim ^ (L * L))) :=
+    (Computable₂.comp Primrec.nat_div.to_comp Computable.snd
+      (Computable.comp hN Computable.fst)).pair
+      (Computable₂.comp Primrec.nat_mod.to_comp Computable.snd
+        (Computable.comp hN Computable.fst))
+  have hc := Computable₂.comp
+    (f := fun (desc : LatticeHamiltonianDesc) (st : ℕ × ℕ) =>
+      desc.scaledFiniteVolumeEntry L st.1 st.2)
+    (g := fun p : LatticeHamiltonianDesc × ℕ => p.1)
+    (h := fun p : LatticeHamiltonianDesc × ℕ =>
+      (p.2 / p.1.localDim ^ (L * L), p.2 % p.1.localDim ^ (L * L)))
+    (computable_scaledFiniteVolumeEntry L) Computable.fst hi
+  have hf : Computable₂ (fun desc : LatticeHamiltonianDesc => fun k : ℕ =>
+      desc.scaledFiniteVolumeEntry L (k / desc.localDim ^ (L * L))
+        (k % desc.localDim ^ (L * L))) := hc
+  exact hN.pair (computable_range_map (Primrec.nat_mul.to_comp.comp hN hN) hf)
+
+theorem LatticeHamiltonianDesc.scaledFiniteVolumeData_entry
+    (desc : LatticeHamiltonianDesc) (L : ℕ)
+    (i j : Fin (desc.localDim ^ (L * L))) :
+    EncodedGaussianMatrix.entry (desc.scaledFiniteVolumeData L) i j =
+      desc.scaledFiniteVolumeEntry L i j := by
+  let N := desc.localDim ^ (L * L)
+  have hN : 0 < N := pow_pos (by have := desc.localDim_ge; omega) _
+  have hi : (i : ℕ) < N := i.isLt
+  have hj : (j : ℕ) < N := j.isLt
+  have hk : (i : ℕ) * N + j < N * N := by nlinarith
+  change ((List.range (N * N)).map fun k =>
+    desc.scaledFiniteVolumeEntry L (k / N) (k % N)).getD ((i : ℕ) * N + j) (0, 0) = _
+  rw [List.getD_eq_getElem _ _ (by simpa using hk)]
+  simp only [List.getElem_map, List.getElem_range]
+  have hdiv : ((i : ℕ) * N + j) / N = i := by
+    apply Nat.div_eq_of_lt_le
+    · omega
+    · nlinarith
+  have hmod : ((i : ℕ) * N + j) % N = j := by
+    simp [Nat.add_mod, Nat.mod_eq_of_lt hj]
+  rw [hdiv, hmod]
+
+theorem LatticeHamiltonianDesc.scaledFiniteVolumeData_toMatrix
+    (desc : LatticeHamiltonianDesc) (L : ℕ) :
+    (EncodedGaussianMatrix.toMatrix (desc.scaledFiniteVolumeData L)).map
+      GaussianInt.toComplex =
+        (desc.commonDenom : ℂ) • desc.finiteVolumeHamiltonian L := by
+  funext i j
+  change GaussianInt.toComplex (EncodedGaussianMatrix.toGaussian
+    (EncodedGaussianMatrix.entry (desc.scaledFiniteVolumeData L) i j)) =
+    (desc.commonDenom : ℂ) * desc.finiteVolumeHamiltonian L i j
+  rw [scaledFiniteVolumeData_entry]
+  exact desc.scaledFiniteVolumeEntry_cast L i j
+
+/-- Denominator clearing preserves Hermiticity of the assembled Hamiltonian itself. -/
+theorem LatticeHamiltonianDesc.scaledFiniteVolumeData_isHermitian_iff
+    (desc : LatticeHamiltonianDesc) (L : ℕ) :
+    ((EncodedGaussianMatrix.toMatrix (desc.scaledFiniteVolumeData L)).map
+      GaussianInt.toComplex).IsHermitian ↔ (desc.finiteVolumeHamiltonian L).IsHermitian := by
+  rw [scaledFiniteVolumeData_toMatrix]
+  have hD : (desc.commonDenom : ℝ) ≠ 0 := by exact_mod_cast desc.commonDenom_pos.ne'
+  simpa only [Complex.ofReal_natCast] using
+    HermitianPositiveScaling.isHermitian_complex_smul_iff (desc.finiteVolumeHamiltonian L) hD
+
+/-- The original positive gap is the strict bottom gap after exact positive scaling. -/
+theorem LatticeHamiltonianDesc.finiteVolumeHasGap_iff_scaled_eigenvalues
+    (desc : LatticeHamiltonianDesc) (L : ℕ) (hN : 2 ≤ desc.localDim ^ (L * L))
+    (hA : (desc.finiteVolumeHamiltonian L).IsHermitian)
+    (hB : ((EncodedGaussianMatrix.toMatrix (desc.scaledFiniteVolumeData L)).map
+      GaussianInt.toComplex).IsHermitian) :
+    desc.finiteVolumeHasGap L ↔
+      hB.eigenvalues₀ ⟨desc.localDim ^ (L * L) - 1, by
+        rw [Fintype.card_fin]
+        change desc.localDim ^ (L * L) - 1 < desc.localDim ^ (L * L)
+        omega⟩ <
+      hB.eigenvalues₀ ⟨desc.localDim ^ (L * L) - 2, by
+        rw [Fintype.card_fin]
+        change desc.localDim ^ (L * L) - 2 < desc.localDim ^ (L * L)
+        omega⟩ := by
+  have hD : (0 : ℝ) < desc.commonDenom := by exact_mod_cast desc.commonDenom_pos
+  have heq := desc.scaledFiniteVolumeData_toMatrix L
+  have hs := HermitianPositiveScaling.gap_pos_iff_of_eq_complex_smul hA hB hD
+    (by simpa only [Complex.ofReal_natCast] using heq)
+    ⟨desc.localDim ^ (L * L) - 2, by simp only [Fintype.card_fin]; omega⟩
+    ⟨desc.localDim ^ (L * L) - 1, by simp only [Fintype.card_fin]; omega⟩
+  simpa only [finiteVolumeHasGap, finiteVolumeGap, dif_neg (not_lt.mpr hN),
+    dif_pos hA, gt_iff_lt, sub_pos] using hs.symm
+
+/-- The original finite-volume gap agrees with the effective matrix predicate,
+including low dimensions and non-Hermitian assembled matrices. -/
+theorem LatticeHamiltonianDesc.finiteVolumeHasGap_iff_matrixGap
+    (desc : LatticeHamiltonianDesc) (L : ℕ) :
+    desc.finiteVolumeHasGap L ↔
+      FiniteMatrixGap.HasBottomGap (desc.scaledFiniteVolumeData L) := by
+  by_cases hN : 2 ≤ desc.localDim ^ (L * L)
+  · by_cases hA : (desc.finiteVolumeHamiltonian L).IsHermitian
+    · have hB := (desc.scaledFiniteVolumeData_isHermitian_iff L).mpr hA
+      exact (desc.finiteVolumeHasGap_iff_scaled_eigenvalues L hN hA hB).trans
+        (FiniteMatrixGap.hasBottomGap_iff (desc.scaledFiniteVolumeData L) hN hB).symm
+    · constructor
+      · intro h
+        simp only [finiteVolumeHasGap, finiteVolumeGap, dif_neg (not_lt.mpr hN),
+          dif_neg hA, gt_iff_lt, lt_self_iff_false] at h
+      · rintro ⟨_, hB, _⟩
+        exact (hA ((desc.scaledFiniteVolumeData_isHermitian_iff L).mp hB)).elim
+  · constructor
+    · intro h
+      simp only [finiteVolumeHasGap, finiteVolumeGap, dif_pos (Nat.lt_of_not_ge hN),
+        gt_iff_lt, lt_self_iff_false] at h
+    · rintro ⟨hN', _, _⟩
+      exact (hN hN').elim
+
+/-- Effective finite-lattice gap decision for every L, including the empty lattice. -/
+theorem LatticeHamiltonianDesc.computable_finiteVolumeHasGap (L : ℕ) :
+    ComputablePred (fun desc : LatticeHamiltonianDesc => desc.finiteVolumeHasGap L) := by
+  classical
+  have hc := Computable.comp
+    (f := fun d : EncodedGaussianMatrix.Data => decide (FiniteMatrixGap.HasBottomGap d))
+    (g := fun desc : LatticeHamiltonianDesc => desc.scaledFiniteVolumeData L)
+    FiniteMatrixGap.computable_hasBottomGap.decide (computable_scaledFiniteVolumeData L)
+  exact hc.computablePred.of_eq (fun desc => (desc.finiteVolumeHasGap_iff_matrixGap L).symm)
+
+-- A non-Hermitian interaction can still assemble to a Hermitian matrix at L=1.
+private def finiteVolumeAssemblyControl : LatticeHamiltonianDesc where
+  localDim := 2
+  localDim_ge := by decide
+  interactionData := [(0, 0), (1, 0), (0, 0), (0, 0),
+    (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0),
+    (0, 0), (0, 0), (0, 0), (1 / 2, 0)]
+  interactionData_length := by decide
+
+private theorem latticeBonds_one : latticeBonds 1 = {(0, 0)} := by decide
+
+private theorem finiteVolumeAssemblyControl_not_hermitian :
+    ¬ finiteVolumeAssemblyControl.interaction.IsHermitian := by
+  intro h
+  have he := congrArg Complex.re (congrFun (congrFun h (0 : Fin 4)) (1 : Fin 4))
+  norm_num [Matrix.conjTranspose, LatticeHamiltonianDesc.interaction,
+    finiteVolumeAssemblyControl] at he
+
+private theorem finiteVolumeAssemblyControl_matrix :
+    finiteVolumeAssemblyControl.finiteVolumeHamiltonian 1 = Matrix.diagonal
+      (fun i : Fin 2 => if i.val = 0 then (0 : ℂ) else 1 / 2) := by
+  rw [LatticeHamiltonianDesc.finiteVolumeHamiltonian, latticeBonds_one, Finset.sum_singleton]
+  apply Matrix.ext
+  intro i j
+  have hguard : ∀ k : Fin (1 * 1), k ≠ 0 → k ≠ 0 →
+      siteValue 2 i.val k.val = siteValue 2 j.val k.val := by
+    intro k hk
+    have he : k = 0 := by apply Fin.ext; have := k.isLt; omega
+    exact (hk he).elim
+  change embedBondInteraction 2 1 0 0 finiteVolumeAssemblyControl.interaction i j = _
+  rw [embedBondInteraction, dif_neg (by decide : (2 : ℕ) ≠ 0)]
+  simp only [Matrix.of_apply, if_pos hguard]
+  fin_cases i <;> fin_cases j
+  all_goals first
+    | change (⟨(0 : ℚ), (0 : ℚ)⟩ : ℂ) = (0 : ℂ)
+      apply Complex.ext <;> norm_num
+    | change (⟨(1 / 2 : ℚ), (0 : ℚ)⟩ : ℂ) = (1 / 2 : ℂ)
+      apply Complex.ext <;> norm_num
+
+private theorem finiteVolumeAssemblyControl_hermitian :
+    (finiteVolumeAssemblyControl.finiteVolumeHamiltonian 1).IsHermitian := by
+  rw [finiteVolumeAssemblyControl_matrix]
+  apply Matrix.isHermitian_diagonal_iff.mpr
+  intro i
+  by_cases hi : i.val = 0 <;> simp [hi, IsSelfAdjoint]
+
+example : finiteVolumeAssemblyControl.commonDenom = 2 := by norm_num
+  [LatticeHamiltonianDesc.commonDenom, finiteVolumeAssemblyControl]
+
+-- Coincident horizontal and vertical bonds are deduplicated by the original definition.
+example : (latticeBonds 1).card = 1 := by decide
+example : latticeBonds 0 = ∅ := by decide
+
+#check LatticeHamiltonianDesc.commonDenom
+assert_pure_kernel LatticeHamiltonianDesc.primrec_localDim
+assert_pure_kernel LatticeHamiltonianDesc.primrec_interactionData
+assert_pure_kernel LatticeHamiltonianDesc.computable_commonDenom
+assert_pure_kernel LatticeHamiltonianDesc.commonDenom_pos
+assert_pure_kernel LatticeHamiltonianDesc.den_dvd_commonDenom
+assert_pure_kernel LatticeHamiltonianDesc.computable_scaledInteractionEntry
+assert_pure_kernel LatticeHamiltonianDesc.scaledInteractionEntry_cast
+assert_pure_kernel LatticeHamiltonianDesc.primrec_bondAgreement
+assert_pure_kernel LatticeHamiltonianDesc.computable_scaledBondEntry
+assert_pure_kernel LatticeHamiltonianDesc.scaledBondEntry_cast
+assert_pure_kernel LatticeHamiltonianDesc.computable_scaledFiniteVolumeEntry
+assert_pure_kernel LatticeHamiltonianDesc.scaledFiniteVolumeEntry_cast
+assert_pure_kernel LatticeHamiltonianDesc.computable_scaledFiniteVolumeData
+assert_pure_kernel LatticeHamiltonianDesc.scaledFiniteVolumeData_entry
+assert_pure_kernel LatticeHamiltonianDesc.scaledFiniteVolumeData_toMatrix
+assert_pure_kernel LatticeHamiltonianDesc.scaledFiniteVolumeData_isHermitian_iff
+assert_pure_kernel LatticeHamiltonianDesc.finiteVolumeHasGap_iff_scaled_eigenvalues
+assert_pure_kernel LatticeHamiltonianDesc.finiteVolumeHasGap_iff_matrixGap
+assert_pure_kernel LatticeHamiltonianDesc.computable_finiteVolumeHasGap
+assert_pure_kernel finiteVolumeAssemblyControl_not_hermitian
+assert_pure_kernel finiteVolumeAssemblyControl_matrix
+assert_pure_kernel finiteVolumeAssemblyControl_hermitian
+
+/-- **Retired Mathlib debt (2026-10-19; original session 239 statement).**
+For each fixed finite lattice size, the original spectral-gap predicate is computable.
+
+The proof clears the actual rational interaction denominators, assembles the exact
+Gaussian-integer Hamiltonian over the original deduplicated bond set, and tests its
+Hermiticity. A primitive-recursive determinant algorithm evaluates guarded Jacobi
+counts on an explicit finite rational mesh. The tensor-difference characteristic
+polynomial gives a positive lower bound on every nonzero eigenvalue difference;
+this ensures a mesh threshold between the two lowest eigenvalues that avoids all
+leading-minor zeros. Positive scaling preserves ordering and multiplicity.
+
+The original descriptor, assembled matrix and gap definition are unchanged. This
+finite-size decision theorem is distinct from the thermodynamic-limit undecidability
+result and does not prove any uniform gap as the lattice size tends to infinity. -/
+private theorem finite_lattice_gap_decidable_axiom (L : ℕ) (_hL : 0 < L) :
     ComputablePred (fun desc : LatticeHamiltonianDesc =>
-      desc.finiteVolumeHasGap L)
+      desc.finiteVolumeHasGap L) :=
+  LatticeHamiltonianDesc.computable_finiteVolumeHasGap L
 
 theorem finite_lattice_gap_decidable (L : ℕ) (_hL : 0 < L) :
     ComputablePred (fun desc : LatticeHamiltonianDesc =>
       desc.finiteVolumeHasGap L) :=
   finite_lattice_gap_decidable_axiom L _hL
+
+assert_pure_kernel finite_lattice_gap_decidable_axiom
+assert_pure_kernel finite_lattice_gap_decidable
+#print axioms finite_lattice_gap_decidable
 
 end PhysProof
 

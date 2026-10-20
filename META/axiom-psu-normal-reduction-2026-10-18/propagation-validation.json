@@ -1,0 +1,18 @@
+{
+  "stage": "all-plane propagation checked",
+  "result": "passed",
+  "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
+  "jobs": 8268,
+  "log": "META/axiom-psu-normal-reduction-2026-10-18/build04.log",
+  "source_sha256": "2d330266d1baa0e059d783c0a9dc683af099456a333164b3e2666c8f809ee5a6",
+  "dependencies": {
+    "diagonal_checked_at_build": "4c371972440676c87116c2fbc7c2ab178e99158c",
+    "two_plane_checked_at_build": "84d5ac37863f2129b06d82ed33353ee48ae383e0"
+  },
+  "pure_kernel_guards": [
+    "eq_top_of_map_center_eq_top",
+    "quotient_center_simple_of_normal_dichotomy",
+    "all_twoPlane_le_of_one"
+  ],
+  "recorded_at": "2026-10-19T00:10:35.050257+00:00"
+}

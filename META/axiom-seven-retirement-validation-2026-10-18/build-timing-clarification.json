@@ -1,0 +1,11 @@
+{
+  "recorded_utc": "2026-10-19T02:25:55.233014+00:00",
+  "historical_record": "full-build-start.json",
+  "historical_record_sha256": "5d84434cbc6f76670c5a045dd2a0cc79d6e4132234c6839914bae3c62eeea2cd",
+  "clarification": "The historical started_utc field records when the launch-status note was authored, after the wrapper had already launched. It is not an exact process start timestamp. The original record is preserved unchanged.",
+  "record_created_utc": "2026-10-19T02:20:54.597899+00:00",
+  "actual_launch_time": "Not separately timestamped; after source freeze and before the earliest output artifacts of this build. No exact launch time is asserted.",
+  "source_freeze_receipt": "snapshot-before.json",
+  "evidence": "Independent reviewer verified all 876 source hashes and metadata against the frozen Git revision and genuine six-source lineage, and all 6984 artifact records. Eighteen rebuilt ileans predate the note, consistent with its late authorship. Full wrapper log and successful exit remain the build-completion evidence.",
+  "effect_on_validation": "No source, artifact timestamp, original note, or build output was changed to make this correction."
+}

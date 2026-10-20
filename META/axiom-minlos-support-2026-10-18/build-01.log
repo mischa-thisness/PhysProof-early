@@ -1,0 +1,137 @@
+✔ [3462/3463] Built PhysProof.Analysis.Measure.CylindricalBasic (4.8s)
+✖ [3463/3463] Building PhysProof.Analysis.Measure.MinlosSupport (6.8s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/PhysProof/Analysis/Measure/MinlosSupport.lean -o /home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/.lake/build/lib/lean/PhysProof/Analysis/Measure/MinlosSupport.olean -i /home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/.lake/build/lib/lean/PhysProof/Analysis/Measure/MinlosSupport.ilean -c /home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/.lake/build/ir/PhysProof/Analysis/Measure/MinlosSupport.c --setup /home/mischa/.codex/worktrees/axiom-minlos-support/PhysProof/.lake/build/ir/PhysProof/Analysis/Measure/MinlosSupport.setup.json --json
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:74:4: 'simp at this' is a flexible tactic modifying 'this'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:74:4: Try this:
+  [apply] simp only [ofReal_pow, neg_mul] at this
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:74:18: 'convert this using 1' uses 'this'!
+error: PhysProof/Analysis/Measure/MinlosSupport.lean:117:47: Unknown identifier `ProbabilityMeasure`
+
+Note: It is not possible to treat `ProbabilityMeasure` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: PhysProof/Analysis/Measure/MinlosSupport.lean:118:79: unsolved goals
+V : Type u_1
+inst✝² : NormedAddCommGroup V
+inst✝¹ : MeasurableSpace V
+inst✝ : BorelSpace V
+μ : sorry
+σ : ℝ
+_hσ : 0 < σ
+⊢ IsFiniteMeasure sorry
+error: PhysProof/Analysis/Measure/MinlosSupport.lean:128:48: Unknown identifier `ProbabilityMeasure`
+
+Note: It is not possible to treat `ProbabilityMeasure` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: PhysProof/Analysis/Measure/MinlosSupport.lean:136:51: Unknown identifier `ProbabilityMeasure`
+
+Note: It is not possible to treat `ProbabilityMeasure` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: PhysProof/Analysis/Measure/MinlosSupport.lean:138:68: unsolved goals
+V : Type u_1
+inst✝⁵ : NormedAddCommGroup V
+inst✝⁴ : InnerProductSpace ℝ V
+inst✝³ : FiniteDimensional ℝ V
+inst✝² : MeasurableSpace V
+inst✝¹ : BorelSpace V
+inst✝ : SecondCountableTopology V
+μ : sorry
+φ : V → ℂ
+hφ : ∀ (t : V), charFun sorry t = φ t
+σ : ℝ
+hσ : 0 < σ
+⊢ Integrable (fun x ↦ gaussDensity σ x * (φ x).re) volume
+error: PhysProof/Analysis/Measure/MinlosSupport.lean:151:56: Unknown identifier `ProbabilityMeasure`
+
+Note: It is not possible to treat `ProbabilityMeasure` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: PhysProof/Analysis/Measure/MinlosSupport.lean:153:69: unsolved goals
+V : Type u_1
+inst✝⁵ : NormedAddCommGroup V
+inst✝⁴ : InnerProductSpace ℝ V
+inst✝³ : FiniteDimensional ℝ V
+inst✝² : MeasurableSpace V
+inst✝¹ : BorelSpace V
+inst✝ : SecondCountableTopology V
+μ : sorry
+φ : V → ℂ
+hφ : ∀ (t : V), charFun sorry t = φ t
+σ : ℝ
+hσ : 0 < σ
+⊢ Integrable (fun x ↦ ↑(gaussDensity σ x) * φ x) volume
+error: PhysProof/Analysis/Measure/MinlosSupport.lean:170:9: Unknown identifier `ProbabilityMeasure`
+
+Note: It is not possible to treat `ProbabilityMeasure` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: PhysProof/Analysis/Measure/MinlosSupport.lean:174:52: unsolved goals
+V : Type u_1
+inst✝⁵ : NormedAddCommGroup V
+inst✝⁴ : InnerProductSpace ℝ V
+inst✝³ : FiniteDimensional ℝ V
+inst✝² : MeasurableSpace V
+inst✝¹ : BorelSpace V
+inst✝ : SecondCountableTopology V
+μ : sorry
+φ : V → ℂ
+hφ : ∀ (t : V), charFun sorry t = φ t
+σ : ℝ
+hσ : 0 < σ
+C : ℝ := ∫ (x : V), gaussDensity σ x
+hC_pos : 0 < C
+hC_ne : C ≠ 0
+⊢ ∫ (y : ?m.127 μ φ hφ σ hσ), 1 - rexp (-(σ ^ 2 * ‖y‖ ^ 2 / 2)) ∂sorry =
+    C⁻¹ * ∫ (x : V), gaussDensity σ x * (1 - (φ x).re)
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:348:6: 'simp [zero_mul, Real.exp_zero] at this' is a flexible tactic modifying 'this'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:348:46: 'exact this' uses 'this'!
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:401:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+error: PhysProof/Analysis/Measure/MinlosSupport.lean:491:8: Unknown identifier `integral_finsetSum`
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:672:10: 'simp [hRx]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:672:22: 'exact hε' uses '⊢'!
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:694:44: 'simp [sub_eq_add_neg] at this ⊢' is a flexible tactic modifying 'this'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:694:77: 'exact this' uses 'this'!
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:694:44: 'simp [sub_eq_add_neg] at this ⊢' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:694:77: 'exact this' uses '⊢'!
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:697:2: 'simp [f] at hsmul' is a flexible tactic modifying 'hsmul'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:697:21: 'exact hsmul' uses 'hsmul'!
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:690:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:712:20: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:712:31: 'rw [R.innerProd_self] at h' uses 'h'!
+warning: PhysProof/Analysis/Measure/MinlosSupport.lean:734:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+error: PhysProof/Analysis/Measure/MinlosSupport.lean:790:7: Unknown identifier `PhysProof.fubini_gaussian_charFun`
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:791:0: PhysProof.gaussian_quadForm_integral_le.{u_1, u_2} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V] (σ : ℝ) (hσ : 0 < σ)
+  (S : V →L[ℝ] V) (hS : S.IsPositive) (T : ℝ) (_hT : 0 ≤ T)
+  (h_trace : ∀ (ι : Type u_2) [inst : Fintype ι] (b : OrthonormalBasis ι ℝ V), ∑ i, ⟪b i, S (b i)⟫_ℝ ≤ T) :
+  (∫ (x : V), PhysProof.gaussDensity σ x)⁻¹ * ∫ (x : V), PhysProof.gaussDensity σ x * PhysProof.quadForm S x ≤ σ ^ 2 * T
+info: PhysProof/Analysis/Measure/MinlosSupport.lean:792:0: Seminorm.sq_sum_orthonormal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (R : Seminorm ℝ E) (hR : R.IsHilbertian)
+  {N : ℕ} (v : Fin N → E) (hv : R.IsOrthonormalSeq v) (a : Fin N → ℝ) : R (∑ j, a j • v j) ^ 2 = ∑ j, a j ^ 2
+error: PhysProof/Analysis/Measure/MinlosSupport.lean:810:2: Type mismatch: After simplification, term
+  Seminorm.sq_sum_orthonormal R hR v hv fun x ↦ 3
+ has type
+  R (3 * v 0) = 3
+but is expected to have type
+  R (3 * v 0) ^ 2 = 9
+error: PhysProof/Analysis/Measure/MinlosSupport.lean:816:19: Unknown constant `PhysProof.gaussDensity_mul_charFun_re_integrable'`
+error: PhysProof/Analysis/Measure/MinlosSupport.lean:817:19: Unknown constant `PhysProof.fubini_gaussian_charFun`
+error: PhysProof/Analysis/Measure/MinlosSupport.lean:818:0: assert_pure_kernel failed: 'PhysProof.gaussian_quadForm_integral_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Analysis.Measure.MinlosSupport
+error: build failed

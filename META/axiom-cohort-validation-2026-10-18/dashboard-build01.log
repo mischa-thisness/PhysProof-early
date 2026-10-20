@@ -1,0 +1,40 @@
+npm notice run physproof-dash@0.2.0 build
+npm notice run node esbuild.config.mjs
+Built /home/mischa/.codex/worktrees/axiom-cohort-validation/PhysProof/META/axiom-cohort-validation-2026-10-18/scratch/dashboard-source/Papers/heritable-whole/index.html: 243,868 bytes
+Compassionate intelligence: all 12 reading inputs and 40 explanations match.
+fatal: not a git repository (or any of the parent directories): .git
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/axiom-cohort-validation/PhysProof/META/axiom-cohort-validation-2026-10-18/scratch/dashboard-source/Papers/materials-technology/build.py", line 24, in <module>
+    full_revision=subprocess.check_output(['git','rev-parse',revision],cwd=ROOT,text=True).strip()
+                  ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'rev-parse', '48ee95d0d']' returned non-zero exit status 128.
+node:internal/errors:999
+  const err = new Error(message);
+              ^
+
+Error: Command failed: python3 /home/mischa/.codex/worktrees/axiom-cohort-validation/PhysProof/META/axiom-cohort-validation-2026-10-18/scratch/dashboard-source/Papers/materials-technology/build.py
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at checkExecSyncError (node:child_process:988:11)
+    at execFileSync (node:child_process:1024:15)
+    at file:///home/mischa/.codex/worktrees/axiom-cohort-validation/PhysProof/META/axiom-cohort-validation-2026-10-18/scratch/dashboard-source/dashboard/esbuild.config.mjs:13:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {
+  status: 1,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 1641742,
+  stdout: null,
+  stderr: null
+}
+
+Node.js v26.11.1

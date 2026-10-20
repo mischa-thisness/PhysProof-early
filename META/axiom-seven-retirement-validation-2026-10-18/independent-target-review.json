@@ -1,0 +1,36 @@
+{
+  "reviewer": "Codex foundations agent; independent from target author",
+  "recorded_utc": "2026-10-19T02:20:54.597216+00:00",
+  "source": "/home/mischa/.codex/worktrees/axiom-lattice-assembly/PhysProof/PhysProof/Targets/SpectralGapUndecidability.lean",
+  "source_sha256": "9f63a4c3956b6a60bfb9292e30e561caafbf163c869fc568dec8e0e52d7010f6",
+  "fixed_commit_pending": false,
+  "passed": true,
+  "exact_old_axiom_signature_preserved": true,
+  "baseline": "3aecebab5513f1cbebc199eb30ebd2efe37c6e10",
+  "unchanged_definitions": [
+    "LatticeHamiltonianDesc",
+    "LatticeHamiltonianDesc.equivSubtype",
+    "LatticeHamiltonianDesc.interaction",
+    "siteValue",
+    "embedBondInteraction",
+    "latticeBonds",
+    "LatticeHamiltonianDesc.finiteVolumeHamiltonian",
+    "LatticeHamiltonianDesc.finiteVolumeGap"
+  ],
+  "findings": [],
+  "reasoning": [
+    "Every selected rational denominator divides the strictly positive product; out-of-range defaults are zero with denominator1.",
+    "Summation is over the original Finset.toList, retaining deduplicated coincident bonds and vertical orientation.",
+    "Row-major div/mod retrieves the original finite-volume entries with N>0.",
+    "Hermiticity is tested on the assembled Hamiltonian, not imposed on the interaction.",
+    "Positive scalar spectral transport preserves sorted eigenvalue indices and multiplicity.",
+    "N<2 and non-Hermitian total-predicate branches both correctly return false.",
+    "Computable composition uses the original LHD encoding and actual Gaussian integer data.",
+    "The exact historical private axiom type becomes a theorem; no new premise, axiom, sorry or alternative gap predicate replaces it."
+  ],
+  "control": "L=1 with interaction index1=1 and index15=1/2 is non-Hermitian, but the original deduplicated matrix is diag(0,1/2); common denominator2.",
+  "grade": "Independent read-only source review bound to signed target and frozen combined source; full build running separately",
+  "followup": "Final source wraps two index proof lines and corrects the old doccomment to the actual assembled-Hamiltonian Hermiticity check. Mathematical review unchanged; exact commit binding pending.",
+  "target_commit": "6b7fd6332a6eb234401342effd29677deefc8073",
+  "combined_source_commit": "4ba5ed428b22c2570d84ee1f84efde495860d77a"
+}

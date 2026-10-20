@@ -1,0 +1,23 @@
+{
+  "stage": "checked SU2 and generic lifting prerequisite; original all-n axiom still present",
+  "result": "passed",
+  "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SOConnectivity",
+  "jobs": 8276,
+  "log": "META/axiom-psu-normal-reduction-2026-10-18/build03.log",
+  "source_sha256": {
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "3c5633d123dfe5ade80bbdb578fba8fa1aa367572d64149b0183dfe021a102f4",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryNormalReduction.lean": "85862dc35d4677ae7ef0141b60ee06627ce647e4389b1960acf3a1d06145c277"
+  },
+  "pure_kernel_guards": [
+    "eq_top_of_map_center_eq_top",
+    "quotient_center_simple_of_normal_dichotomy",
+    "su2_square_surjective",
+    "su2_center_sq_eq_one",
+    "su2_normal_noncentral_eq_top"
+  ],
+  "failed_logs": [
+    "build01.log",
+    "build02.log"
+  ],
+  "recorded_at": "2026-10-19T00:02:20.210221+00:00"
+}

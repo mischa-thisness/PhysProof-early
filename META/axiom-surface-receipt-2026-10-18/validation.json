@@ -1,0 +1,9 @@
+{
+  "source_sha256": "9b0c266d8ad7c01a7ff3707e5964a5c5ad8ac71881cdeaae87c8cb2ff86a7f93",
+  "syntax_check": "node --check scripts/build-surface-receipt.mjs: exit 0",
+  "integrity_fixture_cases": 38,
+  "selection_fixture_cases": 15,
+  "read_only_check_and_generation": "tested for default, explicit option and environment selection",
+  "scope": "Receipt selection only; all source/config/log checks remain required. No production publication.",
+  "actual_six_preview": "Pending downstream actual receipt and smoke/browser validation by cohort worker."
+}
