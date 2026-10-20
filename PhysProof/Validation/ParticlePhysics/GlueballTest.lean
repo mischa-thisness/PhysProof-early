@@ -202,6 +202,7 @@ PAPER: PDG 2022, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
 
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -521,5 +522,47 @@ theorem heavy_glueball_falsified (T : Prop)
 #check stringTensionTest_consistent
 #check glueball_2pp_positive
 #check glueball_0mp_positive
+
+/-! ## Derived glueball mass-gap and chiral-confinement hierarchy locks -/
+
+/-- **Derived glueball mass-gap and `0++`/`2++` separation lock.** Connects the
+    strictly positive 1σ lower edge of the lightest scalar glueball `m(0++)`,
+    the rigorous 1σ interval disjointness between the `0++` ground state and
+    `2++` excited tensor state (`glueball_0pp_2pp_disjoint`), the dimensionless
+    mass-to-string-tension ratio `m(0++) / √σ ∈ [3.5, 4.3]`, and
+    `GlueballMassGapTest` consistency. -/
+theorem glueball_mass_gap_hierarchy_matches_derived :
+    (0 : ℝ) < (glueball_0pp.value : ℝ) - glueball_0pp.uncertainty ∧
+    glueball_0pp.disjointFrom glueball_2pp ∧
+    (glueball_0pp.value : ℝ) / string_tension.value ∈
+      Set.Icc (35 / 10 : ℝ) (43 / 10) ∧
+    TestablePrediction.isConsistent (alpha := GlueballMassGapTest) :=
+  ⟨glueball_mass_gap_positive,
+   glueball_0pp_2pp_disjoint,
+   glueball_string_ratio_consistent,
+   glueballMassGapTest_consistent⟩
+
+/-- **Derived chiral-to-confinement scale hierarchy lock.** Connects the
+    MeV-to-GeV converted 1σ separation `(m_π + σ_π)/1000 < √σ - σ_{√σ}` and
+    `√σ + σ_{√σ} < m(0++) - σ_{0++}` (`chiral_scale_hierarchy_chain`) with
+    the consistency certificates of `PionMassTest` and `StringTensionTest`. -/
+theorem chiral_pion_confinement_hierarchy_matches_derived :
+    ((pion_mass_pdg.value : ℝ) + pion_mass_pdg.uncertainty) / 1000 <
+      (string_tension.value : ℝ) - string_tension.uncertainty ∧
+    (string_tension.value : ℝ) + string_tension.uncertainty <
+      (glueball_0pp.value : ℝ) - glueball_0pp.uncertainty ∧
+    TestablePrediction.isConsistent (alpha := PionMassTest) ∧
+    TestablePrediction.isConsistent (alpha := StringTensionTest) :=
+  ⟨chiral_scale_hierarchy_chain.2.1,
+   chiral_scale_hierarchy_chain.2.2,
+   pionMassTest_consistent,
+   stringTensionTest_consistent⟩
+
+#check glueball_mass_gap_hierarchy_matches_derived
+#check chiral_pion_confinement_hierarchy_matches_derived
+example : glueball_0pp.disjointFrom glueball_2pp :=
+  glueball_mass_gap_hierarchy_matches_derived.2.1
+assert_pure_kernel glueball_mass_gap_hierarchy_matches_derived
+assert_pure_kernel chiral_pion_confinement_hierarchy_matches_derived
 
 end PhysProof
