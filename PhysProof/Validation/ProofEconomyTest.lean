@@ -431,11 +431,44 @@ theorem physproof_indigestion_falsifier :
   constructor <;>
     norm_num [physproof_external_referee_reports, physproof_canonicalized_results]
 
+/-- **Derived Tao-chain pipeline saturation on the measured PhysProof profile.**
+    Connects the monotonic stage-profile decay (`physproof_stage_profile_monotone`),
+    the zero end-to-end capacity of `ProofEconomy.taoChain` at the measured
+    profile (`physproof_definitive_rate_eq_zero`), and the absorption of arbitrary
+    upstream generation gains (`physproof_generation_gains_absorbed`). -/
+theorem proof_econ_pipeline_saturation_matches_derived :
+    ((physproof_canonicalized_results.value : ℝ) ≤ (physproof_external_referee_reports.value : ℝ) ∧
+     (physproof_external_referee_reports.value : ℝ) < (physproof_published_papers.value : ℝ) ∧
+     (physproof_published_papers.value : ℝ) < (physproof_verified_declarations.value : ℝ)) ∧
+    (ProofEconomy.taoChain 682 682 682 13 0).capacity = 0 ∧
+    (∀ gen' : ℝ, (ProofEconomy.taoChain gen' 682 682 13 0).capacity ≤ 0) :=
+  ⟨physproof_stage_profile_monotone,
+   physproof_definitive_rate_eq_zero,
+   physproof_generation_gains_absorbed⟩
+
+/-- **Derived First Proof second-batch solve majority, cost spread, and consistency.**
+    Connects the 7-of-10 majority solve certificate (`firstProof_majority_solved`),
+    the two-order-of-magnitude per-submission cost ratio (`firstProof_cost_spread_two_orders`),
+    and the testable-prediction consistency certificate on `Fin 1`. -/
+theorem proof_econ_first_proof_batch_matches_derived :
+    ((5 : ℝ) < (firstProof_passing_problems.value : ℝ) ∧
+     (firstProof_passing_problems.value : ℝ) ≤ 10) ∧
+    100 * (firstProof_min_cost_usd.value : ℝ) ≤ (firstProof_max_cost_usd.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := Fin 1) := by
+  refine ⟨firstProof_majority_solved, firstProof_cost_spread_two_orders, ?_⟩
+  change firstProof_passing_problems.consistentWith (Set.Ici 1)
+  intro x hx
+  simp only [Measurement.interval, firstProof_passing_problems, Set.mem_Icc, Set.mem_Ici] at hx ⊢
+  norm_num at hx
+  linarith
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (firstProof_majority_solved)
 #check (physproof_definitive_rate_eq_zero)
 #check (physproof_indigestion_falsifier)
+#check (proof_econ_pipeline_saturation_matches_derived)
+#check (proof_econ_first_proof_batch_matches_derived)
 
 /-- Regression: the cheapest submission really is under ten dollars and the
     dearest really is under a thousand — Tao's slide-14 bracket, checked. -/
@@ -448,6 +481,9 @@ example :
 example : ∀ pub' : ℝ, (ProofEconomy.taoChain 682 682 682 pub' 0).capacity ≤ 0 :=
   fun pub' => ProofEconomy.taoChain_le_canonicalization 682 682 682 pub' 0
 
+assert_pure_kernel proof_econ_pipeline_saturation_matches_derived
+assert_pure_kernel proof_econ_first_proof_batch_matches_derived
+
 end PhysProof
 
 -- ============================================================
@@ -459,9 +495,14 @@ assert_no_sorry physproof_stage_profile_monotone
 assert_no_sorry physproof_definitive_rate_eq_zero
 assert_no_sorry physproof_generation_gains_absorbed
 assert_no_sorry physproof_indigestion_falsifier
+assert_no_sorry proof_econ_pipeline_saturation_matches_derived
+assert_no_sorry proof_econ_first_proof_batch_matches_derived
 assert_pure_kernel firstProof_majority_solved
 assert_pure_kernel physproof_stage_profile_monotone
 assert_pure_kernel physproof_definitive_rate_eq_zero
 assert_pure_kernel physproof_indigestion_falsifier
+assert_pure_kernel proof_econ_pipeline_saturation_matches_derived
+assert_pure_kernel proof_econ_first_proof_batch_matches_derived
 end PhysProof
 -- ============================================================
+

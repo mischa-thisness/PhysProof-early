@@ -398,11 +398,50 @@ theorem exposition_measurement_falsifier :
     norm_num [expo_attempts_observed, expo_attempts_shuffled,
       expo_prooflen_observed, expo_prooflen_shuffled]
 
+/-- **Derived exposition-channel KL divergence ordering across both proxies.**
+    Connects the three-point divergence chain `flat < observed < shuffled` on both
+    the `.sorry-db` attempts proxy and the source proof-length proxy
+    (`docstrings_worse_than_flat`, `docstrings_beat_chance`) with their cross-proxy
+    sign agreement (`proxies_agree_on_both_signs`). -/
+theorem expo_chan_kl_ordering_matches_derived :
+    (expo_attempts_flat.value : ℝ) < (expo_attempts_observed.value : ℝ) ∧
+    (expo_attempts_observed.value : ℝ) < (expo_attempts_shuffled.value : ℝ) ∧
+    (expo_prooflen_flat.value : ℝ) < (expo_prooflen_observed.value : ℝ) ∧
+    (expo_prooflen_observed.value : ℝ) < (expo_prooflen_shuffled.value : ℝ) ∧
+    (((expo_attempts_observed.value : ℝ) < (expo_attempts_shuffled.value : ℝ) ↔
+      (expo_prooflen_observed.value : ℝ) < (expo_prooflen_shuffled.value : ℝ)) ∧
+     ((expo_attempts_flat.value : ℝ) < (expo_attempts_observed.value : ℝ) ↔
+      (expo_prooflen_flat.value : ℝ) < (expo_prooflen_observed.value : ℝ))) :=
+  ⟨docstrings_worse_than_flat.1,
+   docstrings_beat_chance.1,
+   docstrings_worse_than_flat.2,
+   docstrings_beat_chance.2,
+   proxies_agree_on_both_signs⟩
+
+/-- **Derived signal-recovery fraction bracket and falsifier across both proxies.**
+    Connects the two-sided `[28%, 31%]` signal-recovery bracket
+    (`signal_fraction_bracket`) to the strict positivity of the recovered signal
+    (`exposition_measurement_falsifier`) on both independent instruments. -/
+theorem expo_chan_signal_recovery_matches_derived :
+    ((28 : ℝ) / 100 * (expo_attempts_shuffled.value : ℝ)
+        < (expo_attempts_shuffled.value : ℝ) - (expo_attempts_observed.value : ℝ) ∧
+     (expo_attempts_shuffled.value : ℝ) - (expo_attempts_observed.value : ℝ)
+        < (31 : ℝ) / 100 * (expo_attempts_shuffled.value : ℝ) ∧
+     (28 : ℝ) / 100 * (expo_prooflen_shuffled.value : ℝ)
+        < (expo_prooflen_shuffled.value : ℝ) - (expo_prooflen_observed.value : ℝ) ∧
+     (expo_prooflen_shuffled.value : ℝ) - (expo_prooflen_observed.value : ℝ)
+        < (31 : ℝ) / 100 * (expo_prooflen_shuffled.value : ℝ)) ∧
+    ((0 : ℝ) < (expo_attempts_shuffled.value : ℝ) - (expo_attempts_observed.value : ℝ) ∧
+     (0 : ℝ) < (expo_prooflen_shuffled.value : ℝ) - (expo_prooflen_observed.value : ℝ)) :=
+  ⟨signal_fraction_bracket, exposition_measurement_falsifier⟩
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (docstrings_beat_chance)
 #check (docstrings_worse_than_flat)
 #check (signal_fraction_bracket)
+#check (expo_chan_kl_ordering_matches_derived)
+#check (expo_chan_signal_recovery_matches_derived)
 
 /-- Concrete instance: the prooflen corpus is more than forty times the size of
     the attempts corpus (7338 vs 161 declarations), so the agreement between
@@ -421,6 +460,9 @@ example :
     norm_num [expo_attempts_observed, expo_attempts_shuffled, expo_attempts_flat,
       expo_prooflen_observed, expo_prooflen_shuffled, expo_prooflen_flat]
 
+assert_pure_kernel expo_chan_kl_ordering_matches_derived
+assert_pure_kernel expo_chan_signal_recovery_matches_derived
+
 end PhysProof
 
 -- ============================================================
@@ -431,9 +473,14 @@ assert_no_sorry docstrings_worse_than_flat
 assert_no_sorry proxies_agree_on_both_signs
 assert_no_sorry signal_fraction_bracket
 assert_no_sorry exposition_measurement_falsifier
+assert_no_sorry expo_chan_kl_ordering_matches_derived
+assert_no_sorry expo_chan_signal_recovery_matches_derived
 assert_pure_kernel docstrings_beat_chance
 assert_pure_kernel docstrings_worse_than_flat
 assert_pure_kernel signal_fraction_bracket
 assert_pure_kernel exposition_measurement_falsifier
+assert_pure_kernel expo_chan_kl_ordering_matches_derived
+assert_pure_kernel expo_chan_signal_recovery_matches_derived
 end PhysProof
 -- ============================================================
+
