@@ -739,11 +739,53 @@ theorem cmc_preference_falsifier :
     (1 : ℚ) / 2 < mixedCMC_exceedance_family.value := by
   norm_num [mixedCMC_exceedance_family]
 
+/-- **Derived Landauer bit-erasure ceiling and thermodynamic-vs-architectural margin.**
+    Connects the first-principles Landauer bit-erasure ceiling bracket at body
+    temperature (`landauer_brain_ceiling_bracket`) and the nine-order-of-magnitude
+    headroom (`brain_far_below_landauer_ceiling`) to the recorded resting brain
+    power (`brain_power_W.value = 20`), neuron count (`brain_neuron_count.value`),
+    and the derived cognitive cycle period (`cognitive_cycle_s.value = cognitiveCyclePeriod`). -/
+theorem cog_arch_landauer_ceiling_matches_derived :
+    (brain_power_W.value : ℝ) = 20 ∧
+    (brain_neuron_count.value : ℝ) * 10 * 10 ^ 9 < (67 : ℝ) / 10 * 10 ^ 21 ∧
+    cognitive_cycle_s.value = cognitiveCyclePeriod ∧
+    (∀ l : ℝ, (6931 : ℝ) / 10000 < l → l < 6932 / 10000 →
+      (67 : ℝ) / 10 * 10 ^ 21 < (brain_power_W.value : ℝ) / (1380649 / 10 ^ 29 * 310 * l) ∧
+      (brain_power_W.value : ℝ) / (1380649 / 10 ^ 29 * 310 * l) < 68 / 10 * 10 ^ 21) := by
+  refine ⟨by norm_num [brain_power_W], ?_,
+    by norm_num [cognitive_cycle_s, cognitiveCyclePeriod], ?_⟩
+  · norm_num [brain_neuron_count]
+  · intro l hlo hhi
+    have hpow : (brain_power_W.value : ℝ) = 20 := by norm_num [brain_power_W]
+    rw [hpow]
+    exact landauer_brain_ceiling_bracket l hlo hhi
+
+/-- **Derived holographic-memory fan-effect cosines match measurement intervals.**
+    Connects the proved orthonormal cue-cosine law `1 / √f` at fan 2 and fan 3
+    (`fan_cosine_measurements_match_theory`) directly to the measurement
+    uncertainty intervals of `fanCosine_at_2` (`[0.705, 0.715]`) and
+    `fanCosine_at_3` (`[0.575, 0.585]`), together with the Common Model
+    Bayesian model-selection consistency certificate (`cmc_preference_consistent`). -/
+theorem cog_arch_fan_cosine_matches_derived :
+    (fanCosine_at_2.value : ℝ) - fanCosine_at_2.uncertainty < 1 / Real.sqrt 2 ∧
+    1 / Real.sqrt 2 < (fanCosine_at_2.value : ℝ) + fanCosine_at_2.uncertainty ∧
+    (fanCosine_at_3.value : ℝ) - fanCosine_at_3.uncertainty < 1 / Real.sqrt 3 ∧
+    1 / Real.sqrt 3 < (fanCosine_at_3.value : ℝ) + fanCosine_at_3.uncertainty ∧
+    TestablePrediction.isConsistent (alpha := CMCPreferenceExperiment) := by
+  obtain ⟨h2lo, h2hi, h3lo, h3hi⟩ := fan_cosine_measurements_match_theory
+  refine ⟨?_, ?_, ?_, ?_, cmc_preference_consistent⟩
+  · exact lt_of_eq_of_lt (by norm_num [fanCosine_at_2]) h2lo
+  · exact lt_of_lt_of_eq h2hi (by norm_num [fanCosine_at_2])
+  · exact lt_of_eq_of_lt (by norm_num [fanCosine_at_3]) h3lo
+  · exact lt_of_lt_of_eq h3hi (by norm_num [fanCosine_at_3])
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (hcp_participants)
 #check (bms_normalization_refutes_text_value)
 #check (landauer_brain_ceiling_bracket)
+#check (cog_arch_landauer_ceiling_matches_derived)
+#check (cog_arch_fan_cosine_matches_derived)
 
 /-- Regression: the cognitive-cycle Measurement agrees with the value the
     `Cognition/CognitiveCycle.lean` theorems are stated at. -/
@@ -765,6 +807,9 @@ example : (1 : ℚ) / 2 < mixedCMC_exceedance_family.value ∧
   refine ⟨by norm_num [mixedCMC_exceedance_family],
           by norm_num [mixedCMC_exceedance_family, mixedCMC_exceedance_vs_alternatives]⟩
 
+assert_pure_kernel cog_arch_landauer_ceiling_matches_derived
+assert_pure_kernel cog_arch_fan_cosine_matches_derived
+
 end PhysProof
 
 -- ============================================================
@@ -778,9 +823,14 @@ assert_no_sorry thermal_voltage_is_290K_not_310K
 assert_no_sorry fan_cosine_measurements_match_theory
 assert_no_sorry cmc_preference_consistent
 assert_no_sorry cmc_preference_falsifier
+assert_no_sorry cog_arch_landauer_ceiling_matches_derived
+assert_no_sorry cog_arch_fan_cosine_matches_derived
 assert_pure_kernel bms_posteriors_normalize
 assert_pure_kernel bms_normalization_refutes_text_value
 assert_pure_kernel brain_far_below_landauer_ceiling
 assert_pure_kernel thermal_voltage_is_290K_not_310K
+assert_pure_kernel cog_arch_landauer_ceiling_matches_derived
+assert_pure_kernel cog_arch_fan_cosine_matches_derived
 end PhysProof
 -- ============================================================
+
