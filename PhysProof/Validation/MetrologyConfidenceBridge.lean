@@ -123,6 +123,18 @@ theorem alias_outside_branch : Real.pi/2 ∉ phaseBranch := by
   have hh := h.2
   linarith [Real.pi_pos]
 
+/-- Derived finite-trial branch inversion and nominal loss-channel fringe law. -/
+theorem metrology_branch_inversion_matches_derived (phi : ℝ) (h : phi ∈ phaseBranch) :
+    inversePhase (detectorProbability phi) = phi ∧
+      detectorProbability phi = 3/16 + (123/800) * Real.sin (4 * phi) :=
+  ⟨branch_inverse phi h, nominal_fringe phi⟩
+
+/-- Derived 500-trial calibrated confidence coverage lower bound on the identifiable branch. -/
+theorem metrology_coverage_500_matches_derived (truth : ℝ) (htruth : truth ∈ phaseBranch) :
+    (19/20 : ℝ) ≤ eventMass (detectorProbability truth) 500
+      (fun s => truth ∈ confidenceSet detectorProbability phaseBranch 500 (1/10) (1/100) s) :=
+  exact_model_coverage_500 truth htruth
+
 example : (19/20 : ℝ) ≤ eventMass (3/16) 500
     (fun s => (0 : ℝ) ∈ confidenceSet detectorProbability phaseBranch 500 (1/10) (1/100) s) := by
   have h0 : (0 : ℝ) ∈ phaseBranch := by
@@ -133,6 +145,8 @@ example : inversePhase (3/16) = 0 := by norm_num [inversePhase]
 example : 0 < weight (detectorProbability 0) 16 sample16 := sample16_positive
 #check coverage_500
 #check populated_confidence_set
+#check metrology_branch_inversion_matches_derived
+#check metrology_coverage_500_matches_derived
 assert_pure_kernel nominal_fringe
 assert_pure_kernel branch_angle
 assert_pure_kernel branch_inverse
@@ -144,4 +158,6 @@ assert_pure_kernel sample16_positive
 assert_pure_kernel populated_confidence_set
 assert_pure_kernel unrestricted_alias
 assert_pure_kernel alias_outside_branch
+assert_pure_kernel metrology_branch_inversion_matches_derived
+assert_pure_kernel metrology_coverage_500_matches_derived
 end PhysProof.MetrologyConfidenceBridge

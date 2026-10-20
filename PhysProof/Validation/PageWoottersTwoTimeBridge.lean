@@ -52,9 +52,24 @@ theorem positive_selection (δ : ℝ) (b : Fin 2) :
   rw [selection_success, averagedClock_eq]
   norm_num
 
+/-- Derived two-time conditional HV readout lies inside the interval [1/4, 3/4]. -/
+theorem pw_two_time_envelope_matches_derived (δ : ℝ) :
+    conditional δ 0 1 ∈ Set.Icc (1 / 4 : ℝ) (3 / 4) :=
+  conditional_HV_bounds δ
+
+/-- Derived two-time conditional HV readout attains its 3/4 and 1/4 extrema at 0 and π/2. -/
+theorem pw_two_time_extrema_matches_derived :
+    conditional 0 0 1 = 3 / 4 ∧ conditional (Real.pi / 2) 0 1 = 1 / 4 :=
+  ⟨attained_extrema.1, attained_extrema.2.1⟩
+
+#check pw_two_time_envelope_matches_derived
+#check pw_two_time_extrema_matches_derived
+
 assert_pure_kernel conditional_HV_bounds
 assert_pure_kernel attained_extrema
 assert_pure_kernel positive_selection
+assert_pure_kernel pw_two_time_envelope_matches_derived
+assert_pure_kernel pw_two_time_extrema_matches_derived
 
 end
 end PhysProof.Validation.PageWoottersTwoTimeBridge

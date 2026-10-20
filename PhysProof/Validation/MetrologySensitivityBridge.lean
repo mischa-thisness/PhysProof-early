@@ -77,10 +77,26 @@ example : 1 < informationPerPhoton 4 (3 / 4)
   rw [recorded_visibility_model_quadrature]
   norm_num
 
+/-- Derived exact quadrature Fisher information per photon at recorded visibility. -/
+theorem metrology_quadrature_info_matches_derived :
+    informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0 = 5043 / 3125 :=
+  recorded_visibility_model_quadrature
+
+/-- Derived quadrature SQL sensitivity gain inside the stored Nagata interval. -/
+theorem metrology_quadrature_gain_matches_derived :
+    Real.sqrt (informationPerPhoton 4 (3 / 4)
+      (nagata_four_photon_visibility.value : ℝ) 0) ∈
+      nagata_phase_sensitivity_multiple.interval :=
+  quadrature_gain_in_stored_interval
+
 #check quadrature_gain_in_stored_interval
 #check stored_visibility_low_efficiency_control
+#check metrology_quadrature_info_matches_derived
+#check metrology_quadrature_gain_matches_derived
 assert_pure_kernel recorded_visibility_model_quadrature
 assert_pure_kernel quadrature_gain_in_stored_interval
 assert_pure_kernel stored_visibility_low_efficiency_control
+assert_pure_kernel metrology_quadrature_info_matches_derived
+assert_pure_kernel metrology_quadrature_gain_matches_derived
 
 end PhysProof.MetrologySensitivityBridge
