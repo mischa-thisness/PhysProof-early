@@ -135,6 +135,7 @@ breaks: The bell image suggests we compute the predicted pitch here — we do no
 -/
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -452,5 +453,46 @@ theorem gw250114_ringdown_dimensions :
 #check gw250114_kerr_deviations_all_include_gr_null
 #check non_kerr_ringdown_theory_falsified
 #check gw250114_ringdown_dimensions
+
+/-- Fractional quasinormal-mode deviation `(obs - pred) / pred` relative to
+the single-Kerr prediction `pred`. -/
+noncomputable def kerrFractionalDeviation (obs pred : ℝ) : ℝ :=
+  (obs - pred) / pred
+
+/-- When an observed ringdown parameter matches the Kerr prediction (`obs = pred`),
+its fractional deviation is identically `0`. -/
+theorem kerrFractionalDeviation_self (pred : ℝ) :
+    kerrFractionalDeviation pred pred = 0 := by
+  unfold kerrFractionalDeviation
+  ring
+
+/-- The Kerr no-hair null prediction `kerrFractionalDeviation pred pred = 0` for
+the `221` overtone frequency lies inside `gw250114_delta_f_221.interval` and is
+consistent with `GW250114DeltaF221Test`. -/
+theorem gw250114_kerr_221_null_matches_derived (pred : ℝ) :
+    kerrFractionalDeviation pred pred = 0 ∧
+    (0 : ℝ) ∈ gw250114_delta_f_221.interval ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF221Test) :=
+  ⟨kerrFractionalDeviation_self pred,
+   gw250114_kerr_deviations_all_include_gr_null.2.2.1,
+   gw250114DeltaF221Test_consistent⟩
+
+/-- The Kerr no-hair null prediction `0` for the dominant `220` mode damping
+time and frequency lies inside both `gw250114_delta_tau_220.interval` and
+`gw250114_delta_f_220.interval`. -/
+theorem gw250114_kerr_tau220_null_matches_derived :
+    (0 : ℝ) ∈ gw250114_delta_tau_220.interval ∧
+    (0 : ℝ) ∈ gw250114_delta_f_220.interval :=
+  ⟨gw250114_kerr_deviations_all_include_gr_null.2.1,
+   gw250114_kerr_deviations_all_include_gr_null.1⟩
+
+#check kerrFractionalDeviation
+#check kerrFractionalDeviation_self
+#check gw250114_kerr_221_null_matches_derived
+#check gw250114_kerr_tau220_null_matches_derived
+
+assert_pure_kernel kerrFractionalDeviation_self
+assert_pure_kernel gw250114_kerr_221_null_matches_derived
+assert_pure_kernel gw250114_kerr_tau220_null_matches_derived
 
 end PhysProof
