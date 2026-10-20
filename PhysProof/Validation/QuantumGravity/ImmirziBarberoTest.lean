@@ -472,4 +472,95 @@ theorem immirzi_dreyer_matches_derived :
 
 #check immirzi_dreyer_matches_derived
 
+/-! ## Session 982: Closed-form Dreyer / ABCK Immirzi parameter and Meissner separation bridges -/
+
+/-- **Dreyer (2003) closed-form Barbero–Immirzi parameter** `γ_D = ln 3 / (2π√2)`. -/
+noncomputable def immirzi_val_dreyerGamma : ℝ :=
+  Real.log 3 / (2 * Real.pi * Real.sqrt 2)
+
+/-- **Ashtekar–Baez–Corichi–Krasnov (1998) `j = 1/2` closed-form Immirzi parameter**
+    `γ_ABCK = ln 2 / (π√3)`. -/
+noncomputable def immirzi_val_abckGamma : ℝ :=
+  Real.log 2 / (Real.pi * Real.sqrt 3)
+
+/-- **Dreyer and ABCK closed-form LQG band enclosure & Meissner exclusion derived bridge
+    (`immirzi_val_abck_dreyer_band_matches_derived`):**
+    1. Both closed-form LQG expressions `immirzi_val_dreyerGamma` (`ln 3/(2π√2)`) and
+       `immirzi_val_abckGamma` (`ln 2/(π√3)`) lie inside
+       `TestablePrediction.theoreticalBound (alpha := ImmirziDreyer2003Test)` (`[0.12, 0.13]`);
+    2. Both closed forms lie strictly outside
+       `TestablePrediction.theoreticalBound (alpha := ImmirziMeissner2004Test)` (`[0.235, 0.24]`);
+    3. `ImmirziDreyer2003Test` satisfies `TestablePrediction.isConsistent`. -/
+theorem immirzi_val_abck_dreyer_band_matches_derived :
+    immirzi_val_dreyerGamma ∈
+      TestablePrediction.theoreticalBound (alpha := ImmirziDreyer2003Test) ∧
+    immirzi_val_abckGamma ∈
+      TestablePrediction.theoreticalBound (alpha := ImmirziDreyer2003Test) ∧
+    immirzi_val_dreyerGamma ∉
+      TestablePrediction.theoreticalBound (alpha := ImmirziMeissner2004Test) ∧
+    immirzi_val_abckGamma ∉
+      TestablePrediction.theoreticalBound (alpha := ImmirziMeissner2004Test) ∧
+    TestablePrediction.isConsistent (alpha := ImmirziDreyer2003Test) := by
+  refine ⟨immirzi_dreyer_matches_derived, abck_gamma_in_dreyer_band, ?_,
+    abck_gamma_not_in_meissner_band, immirziDreyer2003Test_consistent⟩
+  intro hM
+  change immirzi_val_dreyerGamma ∈ Set.Icc (235 / 1000 : ℝ) (24 / 100) at hM
+  have hD : immirzi_val_dreyerGamma ∈ Set.Icc (12 / 100 : ℝ) (13 / 100) :=
+    immirzi_dreyer_matches_derived
+  rw [Set.mem_Icc] at hM hD
+  linarith [hM.1, hD.2]
+
+/-- **Dreyer QNM vs Meissner state-counting 1σ separation derived bridge
+    (`immirzi_val_disjoint_qnm_vs_meissner_matches_derived`):**
+    1. Both closed forms `immirzi_val_dreyerGamma` and `immirzi_val_abckGamma` sit
+       strictly below the 1σ lower edge of `immirzi_meissner_2004` (`0.23743`);
+    2. The measurement records `immirzi_dreyer_2003` and `immirzi_meissner_2004`
+       are 1σ-disjoint (`Measurement.disjointFrom`);
+    3. `ImmirziMeissner2004Test` satisfies `TestablePrediction.isConsistent`. -/
+theorem immirzi_val_disjoint_qnm_vs_meissner_matches_derived :
+    immirzi_val_dreyerGamma <
+      (immirzi_meissner_2004.value : ℝ) - immirzi_meissner_2004.uncertainty ∧
+    immirzi_val_abckGamma <
+      (immirzi_meissner_2004.value : ℝ) - immirzi_meissner_2004.uncertainty ∧
+    immirzi_dreyer_2003.disjointFrom immirzi_meissner_2004 ∧
+    TestablePrediction.isConsistent (alpha := ImmirziMeissner2004Test) := by
+  have hD : immirzi_val_dreyerGamma ∈ Set.Icc (12 / 100 : ℝ) (13 / 100) :=
+    immirzi_dreyer_matches_derived
+  have hA : immirzi_val_abckGamma ∈ Set.Icc (12 / 100 : ℝ) (13 / 100) :=
+    abck_gamma_in_dreyer_band
+  rw [Set.mem_Icc] at hD hA
+  refine ⟨?_, ?_, ?_, immirziMeissner2004Test_consistent⟩
+  · simp [immirzi_meissner_2004]; linarith [hD.2]
+  · simp [immirzi_meissner_2004]; linarith [hA.2]
+  · unfold Measurement.disjointFrom Measurement.interval
+    rw [Set.disjoint_left]
+    rintro γ ⟨_, hhi⟩ ⟨hlo, _⟩
+    have hsep := immirzi_long_chain_1sigma_bands_disjoint.2.2.2.2
+    linarith
+
+example : immirzi_val_dreyerGamma ∈ Set.Icc (12 / 100 : ℝ) (13 / 100) :=
+  immirzi_val_abck_dreyer_band_matches_derived.1
+
+example : immirzi_dreyer_2003.disjointFrom immirzi_meissner_2004 :=
+  immirzi_val_disjoint_qnm_vs_meissner_matches_derived.2.2.1
+
+#check immirzi_val_dreyerGamma
+#check immirzi_val_abckGamma
+#check immirzi_val_abck_dreyer_band_matches_derived
+#check immirzi_val_disjoint_qnm_vs_meissner_matches_derived
+
+open Lean Elab Command in
+local elab "assert_pure_kernel " id:ident : command => do
+  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
+  let axioms ← collectAxioms n
+  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  let nonStd := axioms.filter fun a => !std.contains a
+  if !nonStd.isEmpty then
+    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
+
+assert_pure_kernel immirzi_dreyer_matches_derived
+assert_pure_kernel immirzi_val_abck_dreyer_band_matches_derived
+assert_pure_kernel immirzi_val_disjoint_qnm_vs_meissner_matches_derived
+
 end PhysProof
+

@@ -477,4 +477,97 @@ theorem bh_shadow_long_chain_mass_independent_gr_validation :
 
 #check bh_shadow_long_chain_mass_independent_gr_validation
 
+/-! ## Session 982: M87* Kerr shadow derivation and cross-scale Kerr ratio bridges -/
+
+/-- **M87\* angular gravitational radius** `θ_g = GM/(c²D) = 3.8 μas` from EHT
+    M87 Paper VI (ApJL 875, L6, 2019), matching the stellar-dynamics mass scale
+    `M = 6.5 × 10⁹ M_⊙` at `D = 16.8 Mpc`. -/
+def bh_val_m87_theta_g : ℚ := 38 / 10
+
+/-- **Schwarzschild / zero-spin Kerr shadow angular diameter** `d_sh(θ_g) = 2√27 · θ_g`
+    for an angular gravitational radius `θ_g = GM/(c²D)` (Synge 1966; Bardeen 1973). -/
+noncomputable def bh_val_kerrShadowDiameter (theta_g : ℝ) : ℝ :=
+  2 * Real.sqrt 27 * theta_g
+
+/-- **M87\* derived Kerr shadow bridge (`bh_val_m87_kerr_diameter_matches_derived`):**
+    Evaluating the analytic photon-ring shadow law `bh_val_kerrShadowDiameter` at
+    `bh_val_m87_theta_g = 3.8 μas` places `2√27 · 3.8 ≈ 39.491 μas` simultaneously inside:
+    1. the `M87ShadowTest` theoretical bound `[38, 46]` μas,
+    2. the measured `m87_shadow_diameter.interval` (`[39, 45]` μas, `42 ± 3`),
+    together with the `TestablePrediction.isConsistent` certificate for `M87ShadowTest`. -/
+theorem bh_val_m87_kerr_diameter_matches_derived :
+    bh_val_kerrShadowDiameter (bh_val_m87_theta_g : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := M87ShadowTest) ∧
+    bh_val_kerrShadowDiameter (bh_val_m87_theta_g : ℝ) ∈
+      m87_shadow_diameter.interval ∧
+    TestablePrediction.isConsistent (alpha := M87ShadowTest) := by
+  have h1 : (519 / 100 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2 : Real.sqrt 27 < 520 / 100 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  refine ⟨?_, ?_, m87ShadowTest_consistent⟩
+  · change 2 * Real.sqrt 27 * (bh_val_m87_theta_g : ℝ) ∈ Set.Icc (38 : ℝ) 46
+    simp only [bh_val_m87_theta_g, Set.mem_Icc]
+    push_cast
+    constructor <;> nlinarith [h1, h2]
+  · simp only [bh_val_kerrShadowDiameter, bh_val_m87_theta_g,
+      Measurement.interval, m87_shadow_diameter, Set.mem_Icc]
+    push_cast
+    constructor <;> nlinarith [h1, h2]
+
+/-- **Universal Kerr shadow-to-θ_g ratio and Sgr A\* / M87\* mass-scale bridge
+    (`bh_val_combined_kerr_scaling_matches_derived`):**
+    1. For every nonzero angular gravitational radius `θ_g`, the normalized shadow
+       diameter `bh_val_kerrShadowDiameter θ_g / θ_g` equals the mass-independent
+       general-relativistic constant `2√27`;
+    2. `2√27` is bracketed in `[10.38, 10.40]` (`10.3923...`);
+    3. Evaluating `bh_val_kerrShadowDiameter` at the GRAVITY S2-astrometry prior
+       `sgra_theta_g = 5.125 μas` lands inside `sgra_shadow_diameter.interval`;
+    4. Both `SgrAShadowTest` and `M87MassTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem bh_val_combined_kerr_scaling_matches_derived :
+    (∀ theta_g : ℝ, theta_g ≠ 0 →
+      bh_val_kerrShadowDiameter theta_g / theta_g = 2 * Real.sqrt 27) ∧
+    2 * Real.sqrt 27 ∈ Set.Icc (1038 / 100 : ℝ) (1040 / 100) ∧
+    bh_val_kerrShadowDiameter (sgra_theta_g : ℝ) ∈ sgra_shadow_diameter.interval ∧
+    TestablePrediction.isConsistent (alpha := SgrAShadowTest) ∧
+    TestablePrediction.isConsistent (alpha := M87MassTest) := by
+  have h1 : (519 / 100 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2 : Real.sqrt 27 < 520 / 100 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  refine ⟨?_, ?_, ?_, sgrAShadowTest_consistent,
+    m87MassTest_consistent_with_estimate_bracket⟩
+  · intro theta_g hne
+    unfold bh_val_kerrShadowDiameter
+    exact mul_div_cancel_right₀ (2 * Real.sqrt 27) hne
+  · simp only [Set.mem_Icc]
+    constructor <;> linarith [h1, h2]
+  · simpa [bh_val_kerrShadowDiameter, Measurement.interval] using
+      sgra_kerr_diameter_matches_derived.2
+
+example : bh_val_kerrShadowDiameter (bh_val_m87_theta_g : ℝ) ∈ m87_shadow_diameter.interval :=
+  bh_val_m87_kerr_diameter_matches_derived.2.1
+
+example : bh_val_kerrShadowDiameter 1 = 2 * Real.sqrt 27 := by
+  simp [bh_val_kerrShadowDiameter]
+
+#check bh_val_m87_theta_g
+#check bh_val_kerrShadowDiameter
+#check bh_val_m87_kerr_diameter_matches_derived
+#check bh_val_combined_kerr_scaling_matches_derived
+
+open Lean Elab Command in
+local elab "assert_pure_kernel " id:ident : command => do
+  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
+  let axioms ← collectAxioms n
+  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  let nonStd := axioms.filter fun a => !std.contains a
+  if !nonStd.isEmpty then
+    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
+
+assert_pure_kernel sgra_kerr_diameter_matches_derived
+assert_pure_kernel bh_val_m87_kerr_diameter_matches_derived
+assert_pure_kernel bh_val_combined_kerr_scaling_matches_derived
+
 end PhysProof
+
