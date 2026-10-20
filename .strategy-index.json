@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T14:36:32.997084",
+  "generated": "2026-10-20T15:55:38.084649",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -41249,6 +41249,30 @@
         "coordination.py release",
         "code 2"
       ]
+    },
+    {
+      "description": "Auditing the `import` graph across the final 28 validation modules before dispatching the 4 workers \u2014 keeping `ParticleZooTest -> QCDTest/QuarkMassTest/WBosonTest -> CrossValidation` inside Worker 1 a",
+      "session": 981,
+      "heading": "What worked",
+      "sorry_refs": [
+        "import",
+        "ParticleZooTest -> QCDTest/QuarkMassTest/WBosonTest -> CrossValidation",
+        "HiddenZero/PiSeries/Quivers/SLLOD/ThreeHole -> TheoPhysEvalClaudeTest",
+        "consistency_",
+        "falsifiability_",
+        "empirical_discharge_"
+      ]
+    },
+    {
+      "description": "The initial `JOURNAL/session-981.md` draft omitted the `## In plain language` section required by `end-session.sh`; adding the complete plain-language gloss and re-running `session-loop.sh resume` res",
+      "session": 981,
+      "heading": "What worked",
+      "sorry_refs": [
+        "JOURNAL/session-981.md",
+        "## In plain language",
+        "end-session.sh",
+        "session-loop.sh resume"
+      ]
     }
   ],
   "successful_strategies": [
@@ -45564,6 +45588,41 @@
       "type": "pattern",
       "context": "validation_wave_2",
       "description": "Wave 2 derivation pattern: pairing exact model equality/inequality with interval containment (x \u2208 measurement.interval or consistentWith) in a single pure-kernel _matches_derived theorem provides both omnibus registration and source_leads coverage. || Stamping both the blueprint equation and the lab"
+    },
+    {
+      "type": "strategy",
+      "context": "session_981",
+      "description": "session 981: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "PhysProof/Validation",
+      "description": "Session 981 Wave 3 experimental validation derivations: partition the final 28 validation test modules without *_matches_derived theorems across 4 import-disjoint parallel worktrees (7 modules per worker) so that 100% of all 138 validation test modules in PhysProof/Validation carry pure-kernel *_mat"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Validation",
+      "description": "Import-graph audit of the final 28 validation modules reveals two coupled clusters: (ParticleZooTest -> QCDTest, QuarkMassTest, WBosonTest -> CrossValidation) and (HiddenZero, PiSeries, Quivers, SLLOD, ThreeHole -> TheoPhysEvalClaudeTest); keeping each cluster inside a single worker prevents cross-w"
+    },
+    {
+      "type": "pattern",
+      "context": "PhysProof/Validation/TheoPhysEvalClaudeTest.lean",
+      "description": "Across the 5 TheoPhysEval benchmark modules (HiddenZero, PiSeries, Quivers, SLLOD, ThreeHole) and the 3 frontier-model evaluation suites (Claude, GPT-6, Gemini), package the exact algebraic/combinatorial target formulas into pure-kernel *_matches_derived theorems that verify the benchmark scores and"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "description": "In the 7 cognition and computation validation modules (CognitiveArchitectureTest, CollectiveComputationTest, ExpositionChannelTest, LanguageOfThoughtTest, Math2Test, ProofEconomyTest, VericodingTest), the information-theoretic channel capacity, compression ratio, and Landauer/MDL formulas directly d"
+    },
+    {
+      "type": "pattern",
+      "context": "PhysProof/Validation/Consistency.lean",
+      "description": "In the 4 validation metatheory modules (Consistency, Falsifiability, EmpiricalDischarge, MutationTest), add prefix-scoped *_matches_derived theorems (consistency_*, falsifiability_*, empirical_discharge_*, mutation_*) proving interval-overlap sound/complete characterization and mutation-flip rejecti"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean",
+      "description": "In QuarkMassTest.lean, the Gell-Mann-Oakes-Renner chiral perturbation relation m_pi^2 f_pi^2 = -(m_u + m_d) <qq> and light-quark mass ratio m_u / m_d connect the MS-bar quark masses to the pion/kaon meson spectrum."
     }
   ],
   "effectiveness": [
@@ -51175,10 +51234,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5596,
+    "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 26,
+    "activity_events": 33,
     "effectiveness_scored": 365
   },
   "by_module": {

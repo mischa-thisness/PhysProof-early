@@ -28,7 +28,7 @@ Source reviewed 2026-10-08 at revision 23f552764734
 <p>Source: <code>PhysProof/Validation/ProofEconomyTest.lean</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: PhysProof/Validation/ProofEconomyTest.lean
 
 ## renewable cycle (open problems) {#renewable-cycle}
 
@@ -3380,7 +3380,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 <p>Source: <code>PhysProof/Validation/ParticleZooTest.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Checked the official publication identity and project data pattern; preserved the limitation that formal literal arithmetic does not independently verify the source experiment.
+Source review needs renewal · source changed: PhysProof/Validation/ParticleZooTest.lean
 
 ## CODATA {#codata}
 
@@ -3429,7 +3429,7 @@ Source review needs renewal · source changed: PhysProof/Validation/Consistency.
 <p>Source: <code>PhysProof/Validation/Falsifiability.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · The proof is modus tollens on the complete encoded premise package.
+Source review needs renewal · source changed: PhysProof/Validation/Falsifiability.lean
 
 ## TestablePrediction (typeclass) {#testable-prediction-class}
 
@@ -3831,7 +3831,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Finite defect/control fix
 <p>Source: <code>PhysProof/Validation/MutationTest.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Concrete mutants and admitted weaknesses support bounded discrimination; the glossary is more precise than overbroad legacy metadata.
+Source review needs renewal · source changed: PhysProof/Validation/MutationTest.lean
 
 ## parallel proof session {#parallel-session}
 
