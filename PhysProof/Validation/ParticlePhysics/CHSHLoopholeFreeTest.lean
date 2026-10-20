@@ -149,6 +149,7 @@ PAPER: Storz et al., "Loophole-free Bell inequality violation with superconducti
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.Quantum.BellTheorem
 import PhysProof.Validation.ParticlePhysics.BellTest
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -589,5 +590,59 @@ theorem chsh_cross_file_measurement_coherence :
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 #check chsh_cross_file_measurement_coherence
+
+/-- Unified model-level LHV ceiling derivation across all four loophole-free CHSH
+benchmarks: for every `model : LocalHiddenVariableModel`, its derived CHSH combination
+satisfies `|S_lhv| ≤ 2` (`chsh_inequality`) and sits strictly below the 1σ floor of
+Hensen 2015, Shalm 2015, Giustina 2015, and Storz 2023. -/
+theorem chsh_loophole_free_lhv_ceiling_matches_derived (model : LocalHiddenVariableModel) :
+    |model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1| ≤ 2 ∧
+    model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1 <
+      (hensen_chsh.value : ℝ) - hensen_chsh.uncertainty ∧
+    model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1 <
+      (shalm_chsh.value : ℝ) - shalm_chsh.uncertainty ∧
+    model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1 <
+      (giustina_chsh.value : ℝ) - giustina_chsh.uncertainty ∧
+    model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1 <
+      (storz_chsh.value : ℝ) - storz_chsh.uncertainty :=
+  ⟨chsh_inequality model,
+   hensen_chsh_long_chain model,
+   shalm_chsh_long_chain model,
+   giustina_chsh_long_chain model,
+   storz_chsh_long_chain model⟩
+
+open scoped Matrix.Norms.L2Operator
+
+/-- Unified quantum Tsirelson ceiling derivation across all four loophole-free CHSH
+benchmarks: the concrete 4×4 Pauli CHSH operator norm `‖chshOp‖ = 2√2`
+(`PauliCHSH.chsh_pauli_norm`) strictly exceeds the classical bound `2`
+(`tsirelson_bound.2`) and bounds the 1σ upper edge of all four loophole-free
+experiments from above. -/
+theorem chsh_loophole_free_tsirelson_cap_matches_derived :
+    ‖PhysProof.Quantum.PauliCHSH.chshOp‖ = 2 * Real.sqrt 2 ∧
+    (2 : ℝ) < ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ∧
+    (hensen_chsh.value : ℝ) + hensen_chsh.uncertainty ≤ ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ∧
+    (shalm_chsh.value : ℝ) + shalm_chsh.uncertainty ≤ ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ∧
+    (giustina_chsh.value : ℝ) + giustina_chsh.uncertainty ≤ ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ∧
+    (storz_chsh.value : ℝ) + storz_chsh.uncertainty ≤ ‖PhysProof.Quantum.PauliCHSH.chshOp‖ := by
+  have hnorm := PhysProof.Quantum.PauliCHSH.chsh_pauli_norm
+  have hbands := chsh_four_experiment_bands_below_tsirelson
+  refine ⟨hnorm, ?_, ?_, ?_, ?_, ?_⟩ <;> rw [hnorm]
+  · exact tsirelson_bound.2
+  · exact hbands.1
+  · exact hbands.2.1
+  · exact hbands.2.2.1
+  · exact hbands.2.2.2
+
+#check chsh_loophole_free_lhv_ceiling_matches_derived
+#check chsh_loophole_free_tsirelson_cap_matches_derived
+
+assert_pure_kernel chsh_loophole_free_lhv_ceiling_matches_derived
+assert_pure_kernel chsh_loophole_free_tsirelson_cap_matches_derived
 
 end PhysProof

@@ -192,12 +192,52 @@ theorem centroid_scale_cancels (a scale : ℝ) (ha : 0 < a) (hx : couplingBox (a
   unfold transitionRatio
   field_simp [ne_of_gt (transition12_pos hx)]
 
+/-- The radial Dirac polynomial witnesses for `1S_{1/2}` (`N = 0, k = -1`) and
+`2S_{1/2}` (`N = 1, k = -1`) match the scaled `1S–2S` transition formula
+`a ^ 2 * transition12 (a ^ 2)` and are strictly positive on `couplingBox (a ^ 2)`. -/
+theorem radial_transition12_matches_derived (a : ℝ) (ha : 0 < a) (hx : couplingBox (a ^ 2))
+    (s1 : RegularPolynomialLevel a 0 (-1)) (s2 : RegularPolynomialLevel a 1 (-1)) :
+    s2.E - s1.E = a ^ 2 * transition12 (a ^ 2) ∧ 0 < s2.E - s1.E := by
+  have heq : s2.E - s1.E = a ^ 2 * transition12 (a ^ 2) := by
+    rw [s2.energy_eq, s1.energy_eq, energy_neg_k, energy_neg_k]
+    exact transition12_matches_energy a ha
+  refine ⟨heq, ?_⟩
+  rw [heq]
+  exact mul_pos (sq_pos_of_pos ha) (transition12_pos hx)
+
+/-- The radial Dirac polynomial witnesses for `1S_{1/2}`, `2S_{1/2}`, `6P_{1/2}`,
+and `6P_{3/2}` match `transitionRatio (a ^ 2)` and lie inside its certified rational
+enclosure on `couplingBox (a ^ 2)`. -/
+theorem radial_transitionRatio_matches_derived (a : ℝ) (ha : 0 < a) (hx : couplingBox (a ^ 2))
+    (s1 : RegularPolynomialLevel a 0 (-1)) (s2 : RegularPolynomialLevel a 1 (-1))
+    (p1 : RegularPolynomialLevel a 5 1) (p3 : RegularPolynomialLevel a 4 (-2)) :
+    ((p1.E + 2 * p3.E) / 3 - s2.E) / (s2.E - s1.E) = transitionRatio (a ^ 2) ∧
+    (29629804946397 / 100000000000000 : ℝ) ≤ ((p1.E + 2 * p3.E) / 3 - s2.E) / (s2.E - s1.E) ∧
+    ((p1.E + 2 * p3.E) / 3 - s2.E) / (s2.E - s1.E) ≤ (29629804946488 / 100000000000000 : ℝ) := by
+  have h12 : s2.E - s1.E = a ^ 2 * transition12 (a ^ 2) := by
+    rw [s2.energy_eq, s1.energy_eq, energy_neg_k, energy_neg_k]
+    exact transition12_matches_energy a ha
+  have h26 : (p1.E + 2 * p3.E) / 3 - s2.E = a ^ 2 * transition26 (a ^ 2) := by
+    rw [p1.energy_eq, p3.energy_eq, s2.energy_eq, energy_neg_k, energy_neg_k]
+    exact transition26_matches_energy a ha
+  have hrat : ((p1.E + 2 * p3.E) / 3 - s2.E) / (s2.E - s1.E) = transitionRatio (a ^ 2) := by
+    rw [h12, h26]
+    unfold transitionRatio
+    exact mul_div_mul_left (transition26 (a ^ 2)) (transition12 (a ^ 2))
+      (ne_of_gt (sq_pos_of_pos ha))
+  rw [hrat]
+  exact ⟨rfl, (transitionRatio_bounds hx).1, (transitionRatio_bounds hx).2⟩
+
 #check transitionRatio_bounds
 #check centroid_scale_cancels
+#check radial_transition12_matches_derived
+#check radial_transitionRatio_matches_derived
 example : couplingBox ((72973525643 / 10000000000000 : ℝ) ^ 2) := by
   apply alpha_envelope_in_couplingBox <;> norm_num
 
 assert_pure_kernel alpha_envelope_in_couplingBox
 assert_pure_kernel transitionRatio_bounds
 assert_pure_kernel centroid_scale_cancels
+assert_pure_kernel radial_transition12_matches_derived
+assert_pure_kernel radial_transitionRatio_matches_derived
 end PhysProof.CoulombDirac

@@ -84,6 +84,7 @@ breaks: "Weigh the same" is the readable version of three technically different 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.ParticlePhysics.SpectralTest
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -294,6 +295,82 @@ theorem cpt_test_dimensions :
     base_qm_ratio_deviation_2022.dimension = Dimension.dimensionless ∧
     kaon_cpt_mass_deviation_1999.dimension = Dimension.dimensionless := ⟨rfl, rfl, rfl⟩
 
+/-! ## First-principles CPT symmetry invariant derivations -/
+
+/-- Fractional deviation of the antiparticle-to-particle charge-to-mass ratio from `-1`:
+`-(qm_pbar / qm_p) - 1`. Under exact CPT charge-conjugation antisymmetry
+(`qm_pbar = -qm_p`, `qm_p ≠ 0`), this observable vanishes identically. -/
+noncomputable def cptQMRatioDeviation (qm_p qm_pbar : ℝ) : ℝ :=
+  -(qm_pbar / qm_p) - 1
+
+/-- Fractional particle-antiparticle mass difference normalized by the average mass:
+`(m - m_bar) / ((m + m_bar) / 2)`. Under exact CPT mass equality (`m = m_bar`),
+this observable vanishes identically. -/
+noncomputable def cptFractionalMassDiff (m m_bar : ℝ) : ℝ :=
+  (m - m_bar) / ((m + m_bar) / 2)
+
+/-- Under exact CPT charge-to-mass antisymmetry (`qm_pbar = -qm_p`, `qm_p ≠ 0`),
+the derived fractional deviation `cptQMRatioDeviation qm_p qm_pbar` equals `0` and
+lies inside both the BASE 2022 1σ measurement interval and the `BaseQMRatioTest`
+theoretical bound. -/
+theorem base_cpt_null_matches_derived (qm_p qm_pbar : ℝ)
+    (h_cpt : qm_pbar = -qm_p) (hne : qm_p ≠ 0) :
+    cptQMRatioDeviation qm_p qm_pbar = 0 ∧
+    cptQMRatioDeviation qm_p qm_pbar ∈ base_qm_ratio_deviation_2022.interval ∧
+    cptQMRatioDeviation qm_p qm_pbar ∈
+      TestablePrediction.theoreticalBound (alpha := BaseQMRatioTest) := by
+  have hzero : cptQMRatioDeviation qm_p qm_pbar = 0 := by
+    unfold cptQMRatioDeviation
+    rw [h_cpt, neg_div, neg_neg, div_self hne, sub_self]
+  rw [hzero]
+  refine ⟨rfl, base_deviation_includes_zero, ?_⟩
+  change (0 : ℝ) ∈ Set.Icc (-(5 : ℝ) / 10 ^ 11) (5 / 10 ^ 11)
+  rw [Set.mem_Icc]
+  constructor <;> norm_num
+
+/-- Under exact CPT mass equality (`m_K0 = m_K0bar`), the derived fractional mass
+difference `cptFractionalMassDiff m_K0 m_K0bar` equals `0` and lies inside both the
+CPLEAR 1999 1σ measurement interval and the `KaonCPTMassTest` theoretical bound. -/
+theorem kaon_cpt_null_matches_derived (m_K0 m_K0bar : ℝ)
+    (h_cpt : m_K0 = m_K0bar) :
+    cptFractionalMassDiff m_K0 m_K0bar = 0 ∧
+    cptFractionalMassDiff m_K0 m_K0bar ∈ kaon_cpt_mass_deviation_1999.interval ∧
+    cptFractionalMassDiff m_K0 m_K0bar ∈
+      TestablePrediction.theoreticalBound (alpha := KaonCPTMassTest) := by
+  have hzero : cptFractionalMassDiff m_K0 m_K0bar = 0 := by
+    unfold cptFractionalMassDiff
+    rw [h_cpt, sub_self, zero_div]
+  rw [hzero]
+  refine ⟨rfl, kaon_deviation_includes_zero, ?_⟩
+  change (0 : ℝ) ∈ Set.Icc (-(2 : ℝ) / 10 ^ 17) (2 / 10 ^ 17)
+  rw [Set.mem_Icc]
+  constructor <;> norm_num
+
+/-- Under exact CPT spectral invariance (`nu_hbar = 2466061103080300`), the
+antihydrogen `1S–2S` `d–d` transition frequency lies in both the `AlphaAntihydrogenTest`
+theoretical bound and the ALPHA 2018 1σ measurement interval, and sits within
+`1.35 THz` (`< 6 × 10⁻⁴` relative) of the non-relativistic Bohr-Rydberg `1S–2S`
+formula `rydbergTransition rydbergFrequency.value 1 2` from `SpectralTest`. -/
+theorem alpha_rydberg_cpt_matches_derived (nu_hbar : ℝ)
+    (h_cpt : nu_hbar = (2466061103080300 : ℝ)) :
+    nu_hbar ∈ alpha_antihydrogen_1s2s_2018.interval ∧
+    nu_hbar ∈ TestablePrediction.theoreticalBound (alpha := AlphaAntihydrogenTest) ∧
+    |nu_hbar - (rydbergTransition rydbergFrequency.value 1 2 (by norm_num) (by norm_num) : ℝ)| <
+      135 * 10 ^ 10 := by
+  rw [h_cpt]
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [Measurement.interval, Set.mem_Icc, alpha_antihydrogen_1s2s_2018]
+    push_cast
+    constructor <;> norm_num
+  · change (2466061103080300 : ℝ) ∈ Set.Icc (2466061103064100 : ℝ) 2466061103096500
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · rw [rydbergTransition_1s_2s]
+    simp only [rydbergFrequency]
+    rw [abs_lt]
+    push_cast
+    constructor <;> norm_num
+
 #check base_qm_ratio_deviation_2022
 #check alpha_antihydrogen_1s2s_2018
 #check kaon_cpt_mass_deviation_1999
@@ -306,5 +383,12 @@ theorem cpt_test_dimensions :
 #check alpha_dd_vs_centroid_shift_bracket
 #check cpt_violation_theory_falsified
 #check cpt_test_dimensions
+#check base_cpt_null_matches_derived
+#check kaon_cpt_null_matches_derived
+#check alpha_rydberg_cpt_matches_derived
+
+assert_pure_kernel base_cpt_null_matches_derived
+assert_pure_kernel kaon_cpt_null_matches_derived
+assert_pure_kernel alpha_rydberg_cpt_matches_derived
 
 end PhysProof
