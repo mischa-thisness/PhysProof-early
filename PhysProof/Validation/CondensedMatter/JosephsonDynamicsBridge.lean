@@ -113,9 +113,28 @@ example : bareVoltage 1 1 (resonant 1 2) (resonant 2 1) 0 ≠ 0 := by
   rw [populated_bare_voltage_counterexample.2.2.1]
   norm_num
 
+/-- Under equal mode populations, the two-mode phase-derivative voltage inference
+matches the calibrated voltage with zero finite-population correction. -/
+theorem josephson_balanced_voltage_matches_derived {h EL ER K q V t : ℝ} {a b : ℝ → ℂ}
+    (hh : 0 < h) (hq : q ≠ 0) (hab : CoupledAt h EL ER K a b t)
+    (ha : a t ∈ slitPlane) (hb : b t ∈ slitPlane) (hcal : EL - ER = q * V)
+    (heq : population (a t) = population (b t)) :
+    bareVoltage h q a b t = V ∧ voltageCorrection q K (a t) (b t) = 0 :=
+  ⟨(balanced_voltage hh hq hab ha hb hcal heq).symm, by simp [voltageCorrection, heq]⟩
+
+/-- For the unequal-population resonant solution at zero bias, subtracting the derived
+finite-population correction from the bare phase-rate voltage recovers zero voltage. -/
+theorem josephson_imbalance_correction_matches_derived :
+    bareVoltage 1 1 (resonant 1 2) (resonant 2 1) 0 -
+      voltageCorrection 1 1 (resonant 1 2 0) (resonant 2 1 0) = 0 := by
+  rw [populated_bare_voltage_counterexample.2.2.1, populated_bare_voltage_counterexample.2.2.2]
+  norm_num
+
 #check calibrated_voltage
 #check bare_voltage_error_bound
 #check populated_bare_voltage_counterexample
+#check josephson_balanced_voltage_matches_derived
+#check josephson_imbalance_correction_matches_derived
 
 end PhysProof.Validation.JosephsonDynamicsBridge
 
@@ -125,3 +144,5 @@ assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.balanced_voltage
 open PhysProof.Validation.JosephsonDynamicsBridge in
 assert_pure_kernel populated_bare_voltage_counterexample
 assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.polar_voltage_correction_bound
+assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.josephson_balanced_voltage_matches_derived
+assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.josephson_imbalance_correction_matches_derived

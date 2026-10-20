@@ -113,9 +113,30 @@ theorem four_error_dynamics (t : ℝ) :
   convert harmonic_solution (11/10) (stiffness (41/10) (11/10) (2769/1210))
     1 t (by norm_num) (by norm_num [stiffness]) using 1 <;> rw [hf]
 
+/-- The calibrated force-gradient interval derived from harmonic ODE dynamics
+and apparatus tolerances encloses the true gradient. -/
+theorem casimir_calibrated_gradient_matches_derived (c a : Readout) (e : Tolerance) (g A : ℝ)
+    (herr : Within c a e) (hfloor : e.lever < c.lever) (hI : 0 < a.inertia) (hA : A ≠ 0)
+    (h : OscillatorAt a.inertia (stiffness a.spring a.lever g)
+      (mode A a.omega) (modeVelocity A a.omega) 0) :
+    g ∈ Set.Icc (gradient c - errorBound c e (c.lever - e.lever))
+      (gradient c + errorBound c e (c.lever - e.lever)) :=
+  calibrated_gradient_interval c a e g A herr hfloor hI hA h
+
+/-- The four-parameter calibration error bound certifies the actual synthetic readout deviation. -/
+theorem casimir_four_error_bound_matches_derived :
+    |gradient exampleActual - gradient exampleNominal| ≤
+      errorBound exampleNominal exampleTolerance (9/10) ∧
+    gradient exampleActual = 2769 / 1210 := by
+  refine ⟨?_, four_error_example.2.2.1⟩
+  rw [four_error_example.2.2.2.1, four_error_example.2.2.2.2.1]
+  exact le_of_lt four_error_example.2.2.2.2.2
+
 example : mode 1 (11/10) 0 = 1 := by simp [mode]
 #check casimir_matches_qft
 #check calibrated_gradient_interval
+#check casimir_calibrated_gradient_matches_derived
+#check casimir_four_error_bound_matches_derived
 assert_pure_kernel gradient_from_dynamics
 assert_pure_kernel calibrated_gradient_interval
 assert_pure_kernel positive_gradient_of_margin
@@ -123,4 +144,6 @@ assert_pure_kernel calibration_nonidentifiable
 assert_pure_kernel frequency_only_control
 assert_pure_kernel four_error_example
 assert_pure_kernel four_error_dynamics
+assert_pure_kernel casimir_calibrated_gradient_matches_derived
+assert_pure_kernel casimir_four_error_bound_matches_derived
 end PhysProof.CasimirCalibrationBridge
