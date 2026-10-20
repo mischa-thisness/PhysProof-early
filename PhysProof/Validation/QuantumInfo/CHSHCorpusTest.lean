@@ -713,6 +713,77 @@ theorem chshCorpus_window_matches_derived :
 
 #check chshCorpus_window_matches_derived
 
+open scoped Matrix.Norms.L2Operator in
+/-- **Derived Landau square and operator-norm window for the CHSH corpus.**
+    (1) `Matrix.mulVec (chshOp * chshOp) chshMaxVec = (8 : ℂ) • chshMaxVec` — the explicit
+    4×4 Landau sum-of-squares eigenvalue equation (`chshSq_mulVec_chshMaxVec`);
+    (2) `‖chshOp‖ ^ 2 = 8` — the squared Pauli CHSH operator norm;
+    (3) every corpus 1σ upper edge `(m.value : ℝ) + m.uncertainty` has square at
+    most `‖chshOp‖ ^ 2 = 8`, and every `m ∈ chshCorpus` is consistent with the
+    derived window `Set.Ioc 2 ‖chshOp‖`. -/
+theorem chsh_corpus_pauli_sq_window_matches_derived :
+    Matrix.mulVec (PhysProof.Quantum.PauliCHSH.chshOp * PhysProof.Quantum.PauliCHSH.chshOp)
+      PhysProof.Quantum.PauliCHSH.chshMaxVec =
+      (8 : ℂ) • PhysProof.Quantum.PauliCHSH.chshMaxVec ∧
+    ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 = 8 ∧
+    (∀ m ∈ chshCorpus,
+      ((m.value : ℝ) + m.uncertainty) ^ 2 ≤ ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 ∧
+      m.consistentWith (Set.Ioc 2 ‖PhysProof.Quantum.PauliCHSH.chshOp‖)) := by
+  have hnorm_sq : ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 = 8 := by
+    rw [PhysProof.Quantum.PauliCHSH.chsh_pauli_norm]
+    have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+    nlinarith [h2]
+  refine ⟨PhysProof.Quantum.PauliCHSH.chshSq_mulVec_chshMaxVec, hnorm_sq, ?_⟩
+  intro m hm
+  refine ⟨?_, chshCorpus_window_matches_derived.2.2 m hm⟩
+  rw [hnorm_sq]
+  simp only [chshCorpus, List.mem_cons, List.not_mem_nil, or_false] at hm
+  rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    norm_num [rosenfeld2017_chsh, weihs1998_chsh, nadlinger2022_chsh, hensen2016_chsh,
+      zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh, ansmann2009_chsh]
+
+#check chsh_corpus_pauli_sq_window_matches_derived
+
+open scoped Matrix.Norms.L2Operator in
+/-- **Derived LHV-to-corpus separation and endpoint lock.**
+    Connects the universal `LocalHiddenVariableModel` bound `|S_LHV| ≤ 2`
+    (`chsh_inequality`) and the derived Pauli operator norm `‖chshOp‖ = 2√2` to
+    the tightest-above-LHV corpus datum (`ansmann2009_chsh`, 1σ floor `20729/10000`)
+    and highest-violation datum (`weihs1998_chsh`, 1σ ceiling `278/100`), certifying
+    a strict positive gap of at least `729/10000` above every LHV correlation across
+    the entire 8-experiment corpus while remaining inside `Set.Ioc 2 ‖chshOp‖`. -/
+theorem chsh_corpus_lhv_gap_matches_derived :
+    (∀ model : LocalHiddenVariableModel,
+      |model.correlation 0 0 + model.correlation 0 1 +
+        model.correlation 1 0 - model.correlation 1 1| ≤ 2) ∧
+    (ansmann2009_chsh.value : ℝ) - ansmann2009_chsh.uncertainty = 20729 / 10000 ∧
+    (∀ (model : LocalHiddenVariableModel), ∀ m ∈ chshCorpus,
+      model.correlation 0 0 + model.correlation 0 1 +
+        model.correlation 1 0 - model.correlation 1 1 + 729 / 10000 ≤
+        (m.value : ℝ) - m.uncertainty) ∧
+    weihs1998_chsh.consistentWith (Set.Ioc 2 ‖PhysProof.Quantum.PauliCHSH.chshOp‖) ∧
+    ansmann2009_chsh.consistentWith (Set.Ioc 2 ‖PhysProof.Quantum.PauliCHSH.chshOp‖) := by
+  refine ⟨chsh_inequality, by norm_num [ansmann2009_chsh], ?_,
+    chshCorpus_window_matches_derived.2.2 weihs1998_chsh (by simp [chshCorpus]),
+    chshCorpus_window_matches_derived.2.2 ansmann2009_chsh (by simp [chshCorpus])⟩
+  intro model m hm
+  have hlhv : model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1 ≤ 2 :=
+    (abs_le.mp (chsh_inequality model)).2
+  have hsep : (20729 / 10000 : ℝ) ≤ (m.value : ℝ) - m.uncertainty := by
+    simp only [chshCorpus, List.mem_cons, List.not_mem_nil, or_false] at hm
+    rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      norm_num [rosenfeld2017_chsh, weihs1998_chsh, nadlinger2022_chsh, hensen2016_chsh,
+        zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh, ansmann2009_chsh]
+  linarith
+
+#check chsh_corpus_lhv_gap_matches_derived
+
+open scoped Matrix.Norms.L2Operator in
+example : ((weihs1998_chsh.value : ℝ) + weihs1998_chsh.uncertainty) ^ 2 ≤
+    ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 :=
+  (chsh_corpus_pauli_sq_window_matches_derived.2.2 weihs1998_chsh (by simp [chshCorpus])).1
+
 /-! ## Falsifier (Popper, modus tollens over the corpus)
 
 Any theory predicting that the corpus lies in the LHV band `[0, 2]` is refuted by
@@ -752,6 +823,8 @@ assert_no_sorry chshCorpus_all_lower_edges_exceed_two
 assert_no_sorry chshCorpus_all_in_window
 assert_no_sorry chshCorpus_lhv_separation
 assert_no_sorry chshCorpus_window_matches_derived
+assert_no_sorry chsh_corpus_pauli_sq_window_matches_derived
+assert_no_sorry chsh_corpus_lhv_gap_matches_derived
 assert_no_sorry lhv_falsified_by_chsh_corpus
 
 assert_pure_kernel chshCorpus_in_window
@@ -776,6 +849,8 @@ assert_pure_kernel chshCorpus_all_lower_edges_exceed_two
 assert_pure_kernel chshCorpus_all_in_window
 assert_pure_kernel chshCorpus_lhv_separation
 assert_pure_kernel chshCorpus_window_matches_derived
+assert_pure_kernel chsh_corpus_pauli_sq_window_matches_derived
+assert_pure_kernel chsh_corpus_lhv_gap_matches_derived
 assert_pure_kernel lhv_falsified_by_chsh_corpus
 
 end PhysProof

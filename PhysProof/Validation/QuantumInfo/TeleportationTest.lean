@@ -318,4 +318,67 @@ assert_pure_kernel teleportation_classical_ceiling_matches_derived
 assert_pure_kernel teleportation_interval_above_classical_channel
 assert_pure_kernel teleportation_shifted_interval_rejected
 
+/-- **Derived Pauli-channel floor and `TeleportationTest` consistency lock.**
+    (1) `sixStateFidelity pauliChannel = 2 / 3` — the concrete six-state measure-and-prepare
+    channel attains the classical ceiling (`pauliChannel_sixStateFidelity`);
+    (2) `TestablePrediction.theoreticalBound (alpha := TeleportationTest) = Set.Icc (sixStateFidelity pauliChannel) 1`;
+    (3) `teleportation_fidelity` is consistent with `Set.Icc (sixStateFidelity pauliChannel) 1`
+    and its 1σ lower edge strictly exceeds `sixStateFidelity pauliChannel`. -/
+theorem tele_val_bound_floor_matches_derived :
+    Quantum.ClassicalTeleportation.sixStateFidelity
+      Quantum.ClassicalTeleportation.pauliChannel = 2 / 3 ∧
+    TestablePrediction.theoreticalBound (alpha := TeleportationTest) =
+      Set.Icc (Quantum.ClassicalTeleportation.sixStateFidelity
+        Quantum.ClassicalTeleportation.pauliChannel) 1 ∧
+    teleportation_fidelity.consistentWith
+      (Set.Icc (Quantum.ClassicalTeleportation.sixStateFidelity
+        Quantum.ClassicalTeleportation.pauliChannel) 1) ∧
+    Quantum.ClassicalTeleportation.sixStateFidelity
+      Quantum.ClassicalTeleportation.pauliChannel <
+      (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty := by
+  have hp : Quantum.ClassicalTeleportation.sixStateFidelity
+      Quantum.ClassicalTeleportation.pauliChannel = 2 / 3 :=
+    Quantum.ClassicalTeleportation.pauliChannel_sixStateFidelity
+  refine ⟨hp, ?_, ?_, teleportation_interval_above_classical_channel _⟩
+  · rw [hp]; rfl
+  · rw [hp]; exact teleportationTest_consistent
+
+/-- **Derived universal classical-channel exclusion against the Micius 1σ floor.**
+    For every finite measure-and-prepare channel `C : Channel ι`:
+    (1) `sixStateFidelity C ≤ sixStateFidelity pauliChannel` (optimality of `pauliChannel`);
+    (2) `sixStateFidelity C` lies strictly below the 1σ lower edge of `teleportation_fidelity`;
+    (3) `C` cannot achieve a worst-case pure-state fidelity at or above the 1σ lower edge
+    `(teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty = 79 / 100`
+    (`universal_fidelity_le`). -/
+theorem tele_val_universal_exclusion_matches_derived {ι : Type*} [Fintype ι]
+    (C : Quantum.ClassicalTeleportation.Channel ι) :
+    Quantum.ClassicalTeleportation.sixStateFidelity C ≤
+      Quantum.ClassicalTeleportation.sixStateFidelity
+        Quantum.ClassicalTeleportation.pauliChannel ∧
+    Quantum.ClassicalTeleportation.sixStateFidelity C <
+      (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty ∧
+    ¬ (∀ P : Quantum.UniversalCloning.QMatrix, Quantum.UniversalCloning.IsPureInput P →
+      (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty ≤
+        Quantum.ClassicalTeleportation.fidelity C P) := by
+  refine ⟨?_, teleportation_interval_above_classical_channel C, ?_⟩
+  · rw [Quantum.ClassicalTeleportation.pauliChannel_sixStateFidelity]
+    exact Quantum.ClassicalTeleportation.sixStateFidelity_le C
+  · intro hall
+    have hle := Quantum.ClassicalTeleportation.universal_fidelity_le C
+      ((teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty) hall
+    have hgt : (2 / 3 : ℝ) <
+        (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty :=
+      exceeds_classical_limit
+    linarith
+
+example : ¬ (∀ P : Quantum.UniversalCloning.QMatrix, Quantum.UniversalCloning.IsPureInput P →
+    (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty ≤
+      Quantum.ClassicalTeleportation.fidelity Quantum.ClassicalTeleportation.pauliChannel P) :=
+  (tele_val_universal_exclusion_matches_derived Quantum.ClassicalTeleportation.pauliChannel).2.2
+
+#check tele_val_bound_floor_matches_derived
+#check tele_val_universal_exclusion_matches_derived
+assert_pure_kernel tele_val_bound_floor_matches_derived
+assert_pure_kernel tele_val_universal_exclusion_matches_derived
+
 end PhysProof

@@ -312,7 +312,61 @@ theorem sorkin_calibrated_detector_in_kauten_interval (a b c : ℂ) (g d η : �
 #check sorkin_affine_detector_in_recorded_intervals
 #check sorkin_calibrated_detector_in_kauten_interval
 
+/-- **The Sinha bound tests the derived normalized Sorkin parameter `κ = 0`.**
+    (1) for every `φ ψA ψB ψC : ℂ` and every normalisation scale `delta : ℝ`,
+    the normalized Sorkin parameter `(I_ABC - I_AB - I_AC - I_BC + I_A + I_B + I_C) / delta`
+    vanishes identically (`sorkin_kappa_normalized_zero`);
+    (2) that derived `0` belongs to `Set.Icc (-(1 : ℝ) / 40) (1 / 40)`;
+    (3) `sorkin_kappa_sinha2010` is consistent with `Set.Icc (-(1 : ℝ) / 40) (1 / 40)`. -/
+theorem sorkin_three_sinha_matches_derived :
+    (∀ (φ ψA ψB ψC : ℂ) (delta : ℝ),
+      (bornProbability φ (ψA + ψB + ψC)
+        - bornProbability φ (ψA + ψB)
+        - bornProbability φ (ψA + ψC)
+        - bornProbability φ (ψB + ψC)
+        + bornProbability φ ψA + bornProbability φ ψB + bornProbability φ ψC) / delta = 0)
+    ∧ (0 : ℝ) ∈ Set.Icc (-(1 : ℝ) / 40) (1 / 40)
+    ∧ sorkin_kappa_sinha2010.consistentWith (Set.Icc (-(1 : ℝ) / 40) (1 / 40)) := by
+  refine ⟨fun φ ψA ψB ψC delta => sorkin_kappa_normalized_zero φ ψA ψB ψC delta, ?_, ?_⟩
+  · rw [Set.mem_Icc]; norm_num
+  · exact sorkinSinhaTest_consistent
+
+/-- **Derived affine-detector null response and dual-experiment interval lock.**
+    For every path triple `a b c : ℂ`, positive gain `g > 0`, dark offset `d : ℝ`,
+    and positive `pairScale`:
+    (1) the ideal Born residual `(ideal a b c).residual = 0` (`ideal_residual`) and
+    the affine-detector normalized `κ` vanishes with positive `pairScale`
+    (`Quantum.SorkinDetectorResponse.affine_ideal_zero`);
+    (2) the derived detector observable `((ideal a b c).affine g d).kappa` belongs
+    to both `sorkin_kappa_kauten2017.interval` and `sorkin_kappa_sinha2010.interval`;
+    (3) both `sorkin_kappa_kauten2017` and `sorkin_kappa_sinha2010` are consistent
+    with their respective `TestablePrediction.theoreticalBound` windows. -/
+theorem sorkin_three_affine_detector_matches_derived (a b c : ℂ) (g d : ℝ)
+    (hg : 0 < g)
+    (hδ : 0 < (Quantum.SorkinDetectorResponse.ideal a b c).pairScale) :
+    (Quantum.SorkinDetectorResponse.ideal a b c).residual = 0 ∧
+    0 < ((Quantum.SorkinDetectorResponse.ideal a b c).affine g d).pairScale ∧
+    ((Quantum.SorkinDetectorResponse.ideal a b c).affine g d).kappa = 0 ∧
+    ((Quantum.SorkinDetectorResponse.ideal a b c).affine g d).kappa ∈
+      sorkin_kappa_kauten2017.interval ∧
+    ((Quantum.SorkinDetectorResponse.ideal a b c).affine g d).kappa ∈
+      sorkin_kappa_sinha2010.interval ∧
+    TestablePrediction.isConsistent (alpha := SorkinKautenTest) ∧
+    TestablePrediction.isConsistent (alpha := SorkinSinhaTest) := by
+  have haff := Quantum.SorkinDetectorResponse.affine_ideal_zero a b c g d hg hδ
+  have hinter := sorkin_affine_detector_in_recorded_intervals a b c g d hg hδ
+  exact ⟨Quantum.SorkinDetectorResponse.ideal_residual a b c, haff.1, haff.2,
+    hinter.1, hinter.2, sorkinKautenTest_consistent, sorkinSinhaTest_consistent⟩
+
+example : sorkin_kappa_sinha2010.consistentWith (Set.Icc (-(1 : ℝ) / 40) (1 / 40)) :=
+  sorkin_three_sinha_matches_derived.2.2
+
+#check sorkin_three_sinha_matches_derived
+#check sorkin_three_affine_detector_matches_derived
+
 end PhysProof
 
 assert_pure_kernel PhysProof.sorkin_affine_detector_in_recorded_intervals
 assert_pure_kernel PhysProof.sorkin_calibrated_detector_in_kauten_interval
+assert_pure_kernel PhysProof.sorkin_three_sinha_matches_derived
+assert_pure_kernel PhysProof.sorkin_three_affine_detector_matches_derived
