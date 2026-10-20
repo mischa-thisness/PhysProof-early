@@ -726,4 +726,65 @@ theorem mm_hi_ratio_falsifier_closed_form (f_obs : ℝ) (h_above : f_obs > 1 / 2
 #check @mm_window_excludes_neighbor_integer_dims
 #check @mm_window_excludes_dim2
 
+/-! ## Derived high-dimensional Myrheim–Meyer closed-form and band-separation locks -/
+
+/-- **Derived high-dimensional Myrheim–Meyer closed-form ratios lock.**
+    Connects the Meyer chain-abundance closed form `mmRatio d` at `d = 5, 6, 7`
+    (`1/224`, `1/840`, `1/3168`) to the recorded `mm_ratio_dim5`, `mm_ratio_dim6`,
+    and `mm_ratio_dim7` central values and intervals, together with the
+    `MMRatioDim5Test`, `MMRatioDim6Test`, and `MMRatioDim7Test` consistency
+    certificates. -/
+theorem mm_hi_closed_form_ratios_matches_derived :
+    ((mmRatio 5 : ℚ) : ℝ) ∈ mm_ratio_dim5.interval ∧
+    ((mmRatio 6 : ℚ) : ℝ) ∈ mm_ratio_dim6.interval ∧
+    ((mmRatio 7 : ℚ) : ℝ) ∈ mm_ratio_dim7.interval ∧
+    mm_ratio_dim5.value = mmRatio 5 ∧
+    mm_ratio_dim6.value = mmRatio 6 ∧
+    mm_ratio_dim7.value = mmRatio 7 ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim5Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim6Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim7Test) := by
+  refine ⟨?_, ?_, ?_, mm_ratio_dim5_eq_closed_form, mm_ratio_dim6_eq_closed_form,
+    mm_ratio_dim7_eq_closed_form, mmRatioDim5Test_consistent,
+    mmRatioDim6Test_consistent, mmRatioDim7Test_consistent⟩
+  · rw [mmRatio_five, Measurement.interval, Set.mem_Icc]
+    simp [mm_ratio_dim5]
+  · rw [mmRatio_six, Measurement.interval, Set.mem_Icc]
+    simp [mm_ratio_dim6]
+  · rw [mmRatio_seven, Measurement.interval, Set.mem_Icc]
+    simp [mm_ratio_dim7]
+
+/-- **Derived high-dimensional Myrheim–Meyer strict descent and band-disjointness lock.**
+    Connects the closed-form strict descent `mmRatio 7 < mmRatio 6 < mmRatio 5`,
+    the general `d ≥ 5` ceiling `∀ d ≥ 5, mmRatio d ≤ mmRatio 5`, the 4D
+    inversion-window membership `mmRatio 4 ∈ [1/70, 1/50]` with `d = 3, 5`
+    exclusions, and pairwise disjointness of the three high-d theoretical bands. -/
+theorem mm_hi_dimension_separation_matches_derived :
+    mmRatio 7 < mmRatio 6 ∧
+    mmRatio 6 < mmRatio 5 ∧
+    (∀ d : ℕ, 5 ≤ d → mmRatio d ≤ mmRatio 5) ∧
+    ((mmRatio 4 : ℚ) : ℝ) ∈ Set.Icc (1 / 70 : ℝ) (1 / 50) ∧
+    Disjoint (TestablePrediction.theoreticalBound (alpha := MMRatioDim5Test))
+             (TestablePrediction.theoreticalBound (alpha := MMRatioDim6Test)) ∧
+    Disjoint (TestablePrediction.theoreticalBound (alpha := MMRatioDim6Test))
+             (TestablePrediction.theoreticalBound (alpha := MMRatioDim7Test)) ∧
+    Disjoint (TestablePrediction.theoreticalBound (alpha := MMRatioDim5Test))
+             (TestablePrediction.theoreticalBound (alpha := MMRatioDim7Test)) := by
+  refine ⟨mmRatio_succ_lt 6 (by omega), mmRatio_succ_lt 5 (by omega), ?_, ?_,
+    mm_hi_bands_disjoint_5_6, mm_hi_bands_disjoint_6_7, mm_hi_bands_disjoint_5_7⟩
+  · intro d hd
+    rw [mmRatio_five]
+    exact mmRatio_le_of_five_le d hd
+  · rw [mmRatio_four, Set.mem_Icc]
+    push_cast; constructor <;> norm_num
+
+#check mm_hi_closed_form_ratios_matches_derived
+#check mm_hi_dimension_separation_matches_derived
+example : mm_ratio_dim6.value = mmRatio 6 :=
+  mm_hi_closed_form_ratios_matches_derived.2.2.2.2.1
+example : mmRatio 7 < mmRatio 6 :=
+  mm_hi_dimension_separation_matches_derived.1
+assert_pure_kernel mm_hi_closed_form_ratios_matches_derived
+assert_pure_kernel mm_hi_dimension_separation_matches_derived
+
 end PhysProof

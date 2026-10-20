@@ -383,4 +383,78 @@ theorem crossvalidation_long_chain_4_domain_meta_witness :
 
 #check crossvalidation_long_chain_4_domain_meta_witness
 
+/-! ## Derived cross-experiment reproducibility and gauge-sector resolution locks -/
+
+open scoped Matrix.Norms.L2Operator in
+/-- **Derived Bell-test cross-experiment reproducibility and Tsirelson norm lock.**
+    Connects the pairwise interval overlap of the three 2015 loophole-free Bell
+    experiments (`bell_2015_pairwise_consistent`), the apparatus-dependent
+    disjointness of Aspect 1982 (`aspect_disjoint_from_2015_tests`), the exact
+    Pauli CHSH operator norm ceiling `‖chshOp‖ = 2√2`
+    (`chsh_tsirelson_matches_derived.1`), and the `TestablePrediction`
+    consistency certificates for `HensenBellTest`, `GiustinaBellTest`,
+    `ShalmBellTest`, and `AspectBellTest`. -/
+theorem crossval_bell_reproducibility_tsirelson_matches_derived :
+    ‖PhysProof.Quantum.PauliCHSH.chshOp‖ = 2 * Real.sqrt 2 ∧
+    ((∃ x : ℝ, x ∈ hensen2015.interval ∧ x ∈ giustina2015.interval) ∧
+     (∃ x : ℝ, x ∈ hensen2015.interval ∧ x ∈ shalm2015.interval) ∧
+     (∃ x : ℝ, x ∈ giustina2015.interval ∧ x ∈ shalm2015.interval)) ∧
+    (hensen2015.disjointFrom aspect1982 ∧
+     giustina2015.disjointFrom aspect1982 ∧
+     shalm2015.disjointFrom aspect1982) ∧
+    TestablePrediction.isConsistent (alpha := HensenBellTest) ∧
+    TestablePrediction.isConsistent (alpha := GiustinaBellTest) ∧
+    TestablePrediction.isConsistent (alpha := ShalmBellTest) ∧
+    TestablePrediction.isConsistent (alpha := AspectBellTest) :=
+  ⟨chsh_tsirelson_matches_derived.1,
+   bell_2015_pairwise_consistent,
+   aspect_disjoint_from_2015_tests,
+   hensenBellTest_consistent,
+   giustinaBellTest_consistent,
+   shalmBellTest_consistent,
+   aspectBellTest_consistent⟩
+
+/-- **Derived gauge-sector cross-validation and renormalization lock.**
+    Connects the cross-experiment interval disjointness across the electroweak
+    (`w_z_distinct_particles`, `higgs_w_distinct_particles`), perturbative QCD
+    (`alpha_s_running_fully_resolved`), and lattice glueball
+    (`glueball_spectrum_resolved`) sectors to the derived `SU(3)` beta-function
+    positivity (`(0 : ℝ) < Constructive.betaCoefficient_SUN 3`), the derived
+    Sirlin on-shell weak mixing angle (`sin_sq_thetaW_onshell_in_band`), the
+    derived Higgs VEV (`higgsVev_derived_mem_band`), and the consistency
+    certificates for `WBosonMassTest`, `AsymptoticFreedomTest`, and
+    `GlueballMassGapTest`. -/
+theorem crossval_gauge_sector_resolution_matches_derived :
+    (0 : ℝ) < Constructive.betaCoefficient_SUN 3 ∧
+    sin_sq_thetaW_onshell ∈ Set.Icc (22337 / 100000 : ℝ) (22339 / 100000) ∧
+    higgsVev_derived ∈ Set.Icc (246 : ℝ) 247 ∧
+    w_boson_mass_cms.disjointFrom z_boson_mass_pdg ∧
+    w_boson_mass_cms.disjointFrom higgs_mass_combined ∧
+    (alpha_s_1tev.disjointFrom alpha_s_mz ∧
+     alpha_s_mz.disjointFrom alpha_s_tau ∧
+     alpha_s_1tev.disjointFrom alpha_s_tau) ∧
+    (glueball_0pp.disjointFrom glueball_2pp ∧
+     glueball_0pp.disjointFrom glueball_0mp ∧
+     (∃ x : ℝ, x ∈ glueball_2pp.interval ∧ x ∈ glueball_0mp.interval)) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) ∧
+    TestablePrediction.isConsistent (alpha := GlueballMassGapTest) :=
+  ⟨asymptotic_freedom_matches_derived.2,
+   sin_sq_thetaW_onshell_in_band,
+   higgsVev_derived_mem_band,
+   w_z_distinct_particles,
+   higgs_w_distinct_particles,
+   alpha_s_running_fully_resolved,
+   glueball_spectrum_resolved,
+   wBosonMassTest_consistent,
+   asymptoticFreedomTest_consistent,
+   glueballMassGapTest_consistent⟩
+
+#check crossval_bell_reproducibility_tsirelson_matches_derived
+#check crossval_gauge_sector_resolution_matches_derived
+example : w_boson_mass_cms.disjointFrom higgs_mass_combined :=
+  crossval_gauge_sector_resolution_matches_derived.2.2.2.2.1
+assert_pure_kernel crossval_bell_reproducibility_tsirelson_matches_derived
+assert_pure_kernel crossval_gauge_sector_resolution_matches_derived
+
 end PhysProof

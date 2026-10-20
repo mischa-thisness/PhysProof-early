@@ -518,4 +518,54 @@ example : ∀ m : ℚ, 804241/10000 ≤ m → m ≤ 804429/10000 →
 #check cmsWMassDischarge
 #check cms_w_mass_sm_compatible_not_cdf
 
+/-! ## Derived on-shell Weinberg angle and electroweak discharge locks -/
+
+/-- **Derived Sirlin on-shell weak mixing angle and scheme-gap lock.**
+    Connects the kinematic on-shell weak mixing angle
+    `sin_sq_thetaW_onshell = 1 − (m_W / m_Z)² ∈ [0.22337, 0.22339]`, its
+    radiative scheme gap against the MS-bar `weak_mixing_angle_pdg`
+    (`thetaW_scheme_gap_in_band`), the mass ratio `m_W / m_Z ∈ [0.87, 0.89]`,
+    the cross-file Z-mass lock (`z_mass_cross_file_kernel_lock`), and the
+    `WBosonMassTest` and `ZBosonMassTest` consistency certificates. -/
+theorem wboson_onshell_weinberg_angle_matches_derived :
+    sin_sq_thetaW_onshell ∈ Set.Icc (22337 / 100000 : ℝ) (22339 / 100000) ∧
+    (weak_mixing_angle_pdg.value : ℝ) - sin_sq_thetaW_onshell ∈
+      Set.Icc (7 / 1000 : ℝ) (9 / 1000) ∧
+    (w_boson_mass_cms.value : ℝ) / z_boson_mass_pdg.value ∈
+      Set.Icc (87 / 100 : ℝ) (89 / 100) ∧
+    z_boson_mass_pdg.value = z_boson_mass.value ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) :=
+  ⟨sin_sq_thetaW_onshell_in_band,
+   thetaW_scheme_gap_in_band,
+   w_z_ratio_consistent,
+   z_mass_cross_file_kernel_lock.1,
+   wBosonMassTest_consistent,
+   zBosonMassTest_consistent⟩
+
+/-- **Derived CMS W-mass empirical discharge and CDF II exclusion lock.**
+    Connects the `EmpiricalDischarge` certificate
+    `cms_w_mass_sm_compatible_not_cdf` (`wMassSMFitCompatibleExcludesCDF w_boson_mass_cms.value`),
+    the 1σ interval disjointness between CMS 2024 and CDF II 2022
+    (`cdf_w_mass_as_measurement_disjoint`), the 1σ W–Z mass disjointness
+    (`w_z_mass_disjoint`), and `WBosonMassTest` consistency. -/
+theorem wboson_sm_fit_discharge_matches_derived :
+    wMassSMFitCompatibleExcludesCDF w_boson_mass_cms.value ∧
+    w_boson_mass_cms.disjointFrom w_boson_mass_cdf ∧
+    w_boson_mass_cms.disjointFrom z_boson_mass_pdg ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) :=
+  ⟨cms_w_mass_sm_compatible_not_cdf,
+   cdf_w_mass_as_measurement_disjoint,
+   w_z_mass_disjoint,
+   wBosonMassTest_consistent⟩
+
+#check wboson_onshell_weinberg_angle_matches_derived
+#check wboson_sm_fit_discharge_matches_derived
+example : sin_sq_thetaW_onshell ∈ Set.Icc (22337 / 100000 : ℝ) (22339 / 100000) :=
+  wboson_onshell_weinberg_angle_matches_derived.1
+example : w_boson_mass_cms.disjointFrom w_boson_mass_cdf :=
+  wboson_sm_fit_discharge_matches_derived.2.1
+assert_pure_kernel wboson_onshell_weinberg_angle_matches_derived
+assert_pure_kernel wboson_sm_fit_discharge_matches_derived
+
 end PhysProof
