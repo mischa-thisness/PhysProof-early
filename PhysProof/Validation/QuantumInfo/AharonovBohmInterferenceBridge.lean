@@ -90,8 +90,22 @@ theorem stored_ratio_preserved :
     aharonov_bohm_phase_ratio.value = 1 ∧ aharonov_bohm_phase_ratio.uncertainty = 3/100 := by
   constructor <;> rfl
 
+/-- Derived one-fluxon half-fringe shift sends the bright zero-flux port to a dark null. -/
+theorem ab_one_fluxon_null_matches_derived :
+    fluxProbability 1 1 (fluxQuantumNatural 2 1) 0 = 0 ∧
+    fluxProbability 1 1 0 0 = 1 :=
+  ⟨populated_electron_control.1, populated_electron_control.2.2⟩
+
+/-- Derived one-fluxon phase shift swaps the two interferometer output port probabilities. -/
+theorem ab_fluxon_port_swap_matches_derived (e ℏ θ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxProbability e ℏ (fluxQuantumNatural (2*e) ℏ) θ + fluxProbability e ℏ 0 θ = 1 := by
+  rw [one_fluxon_swaps_ports e ℏ θ he hℏ]
+  ring
+
 #check transport_to_flux
 #check one_fluxon_half_fringe
+#check ab_one_fluxon_null_matches_derived
+#check ab_fluxon_port_swap_matches_derived
 example : fluxProbability 1 1 0 0 = 1 := populated_electron_control.2.2
 
 assert_pure_kernel flux_prediction
@@ -103,5 +117,7 @@ assert_pure_kernel orientation_ambiguity
 assert_pure_kernel populated_electron_control
 assert_pure_kernel recorded_flux_control
 assert_pure_kernel stored_ratio_preserved
+assert_pure_kernel ab_one_fluxon_null_matches_derived
+assert_pure_kernel ab_fluxon_port_swap_matches_derived
 
 end PhysProof.AharonovBohmInterferenceBridge

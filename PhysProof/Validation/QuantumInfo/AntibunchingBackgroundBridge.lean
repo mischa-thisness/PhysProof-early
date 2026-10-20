@@ -71,15 +71,34 @@ example : observedG2 (ofPoissonMixture steadyIntensity.poissonCounts)
 example : observedG2 (point 1) (poisson 1 (by norm_num)) = 3/4 :=
   one_photon_with_background.2.2.2.2
 
+/-- Derived classical Poisson-mixture floor with independent Poisson background
+excludes Somaschi 2016's interval. -/
+theorem antibunching_poisson_background_floor_matches_derived {n : ℕ}
+    (m : FiniteIntensityModel n) (rate : ℝ) (hr : 0 ≤ rate) :
+    1 ≤ observedG2 (ofPoissonMixture m.poissonCounts) (poisson rate hr) ∧
+      observedG2 (ofPoissonMixture m.poissonCounts) (poisson rate hr) ∉
+        somaschi2016_g2.interval :=
+  ⟨classical_counts_with_background_floor m rate hr,
+    somaschi2016_excludes_independent_poisson_background m rate hr⟩
+
+/-- Derived single-photon point source with unit-rate Poisson background gives `g²(0) = 3/4`. -/
+theorem antibunching_one_photon_background_matches_derived :
+    observedG2 (point 1) (poisson 1 (by norm_num)) = 3 / 4 :=
+  one_photon_with_background.2.2.2.2
+
 #check classical_counts_with_background_floor
 #check somaschi2016_excludes_independent_poisson_background
 #check subunit_observation_requires_subunit_signal
+#check antibunching_poisson_background_floor_matches_derived
+#check antibunching_one_photon_background_matches_derived
 
 end PhysProof
 
 assert_pure_kernel PhysProof.classical_counts_with_background_floor
 assert_pure_kernel PhysProof.somaschi2016_excludes_independent_poisson_background
 assert_pure_kernel PhysProof.subunit_observation_requires_subunit_signal
+assert_pure_kernel PhysProof.antibunching_poisson_background_floor_matches_derived
+assert_pure_kernel PhysProof.antibunching_one_photon_background_matches_derived
 #print axioms PhysProof.somaschi2016_excludes_independent_poisson_background
 
 -- ============================================================

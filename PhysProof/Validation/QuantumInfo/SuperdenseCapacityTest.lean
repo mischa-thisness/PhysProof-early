@@ -109,9 +109,30 @@ theorem superdense_capacity_certificate : SuperdenseCapacityCertificate :=
     williams2017CapacityTest_consistent, barreiro2008_window_matches_derived,
     williams2017_excludes_three_state_rates⟩
 
+/-- The derived two-bit Bell ceiling `log₂ 4 = 2` sits at the upper boundary of
+the Williams 2017 capacity window and strictly above the measured interval. -/
+theorem williams2017_two_bit_ceiling_matches_derived :
+    Real.logb 2 4 = 2 ∧ (2 : ℝ) ∈ Set.Icc (3 / 2 : ℝ) 2 ∧
+    (2 : ℝ) ∈ TestablePrediction.theoreticalBound (alpha := Williams2017CapacityTest) := by
+  refine ⟨log2_four_eq_two, ⟨by norm_num, le_refl 2⟩, ?_⟩
+  change (2 : ℝ) ∈ Set.Ioc (Real.logb 2 3) (Real.logb 2 4)
+  rw [Set.mem_Ioc, log2_four_eq_two]
+  exact ⟨by linarith [sdc_log2_three_bracket.2], le_refl 2⟩
+
+/-- The derived three-outcome reference `log₂ 3` lies below `83/50 = 1.66` and
+strictly below every point of the Williams 2017 fitted capacity interval. -/
+theorem williams2017_three_state_exclusion_matches_derived :
+    Real.logb 2 3 < 83 / 50 ∧
+    ∀ x ∈ williams2017_sdc_capacity.interval, Real.logb 2 3 < x := by
+  refine ⟨by linarith [sdc_log2_three_bracket.2], ?_⟩
+  intro x hx
+  exact (williams2017CapacityTest_consistent hx).1
+
 #check williams2017_sdc_capacity
 #check williams2017CapacityTest_consistent
 #check superdense_capacity_certificate
+#check williams2017_two_bit_ceiling_matches_derived
+#check williams2017_three_state_exclusion_matches_derived
 
 example : Real.logb 2 3 ∉ williams2017_sdc_capacity.interval :=
   williams2017_excludes_three_state_rates _ le_rfl
@@ -119,5 +140,7 @@ example : Real.logb 2 3 ∉ williams2017_sdc_capacity.interval :=
 assert_no_sorry superdense_capacity_certificate
 assert_pure_kernel superdense_capacity_certificate
 assert_pure_kernel williams2017_refutes_three_state_band
+assert_pure_kernel williams2017_two_bit_ceiling_matches_derived
+assert_pure_kernel williams2017_three_state_exclusion_matches_derived
 
 end PhysProof

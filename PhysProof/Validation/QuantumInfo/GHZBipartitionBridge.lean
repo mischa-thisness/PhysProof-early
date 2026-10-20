@@ -66,9 +66,36 @@ theorem qd_A_excludes_explicit_six_qubit_products {J : Type*} [Fintype J]
   norm_num [Measurement.interval, qdPhotonicBranchingFidelityA] at hlo
   linarith
 
+/-- Derived all-cut product-mixture fidelity ceiling `≤ 1/2` for the six-qubit GHZ state. -/
+theorem ghz_six_qubit_product_ceiling_matches_derived {J : Type*} [Fintype J]
+    (cuts : J → GHZBipartitionMap.NontrivialCut 6) (weight : J → ℝ)
+    (x : ∀ j, GHZBipartitionMap.LeftSpace (cuts j).val)
+    (y : ∀ j, GHZBipartitionMap.RightSpace (cuts j).val)
+    (hweight : ∀ j, 0 ≤ weight j) (hsum : ∑ j, weight j = 1)
+    (hx : ∀ j, ‖x j‖ = 1) (hy : ∀ j, ‖y j‖ = 1) :
+    GHZFidelityWitness.ensembleFidelity (GHZBipartitionMap.ghz 6) weight
+      (fun j => GHZBipartitionMap.cutProduct (cuts j).val (x j) (y j)) ≤ 1 / 2 :=
+  GHZBipartitionMap.ghz_product_ensemble_fidelity_le cuts weight x y hweight hsum hx hy
+
+/-- Derived six-qubit product-mixture fidelity bound excludes setting A's recorded interval. -/
+theorem ghz_six_qubit_separation_matches_derived {J : Type*} [Fintype J]
+    (cuts : J → GHZBipartitionMap.NontrivialCut 6) (weight : J → ℝ)
+    (x : ∀ j, GHZBipartitionMap.LeftSpace (cuts j).val)
+    (y : ∀ j, GHZBipartitionMap.RightSpace (cuts j).val)
+    (hweight : ∀ j, 0 ≤ weight j) (hsum : ∑ j, weight j = 1)
+    (hx : ∀ j, ‖x j‖ = 1) (hy : ∀ j, ‖y j‖ = 1) :
+    GHZFidelityWitness.ensembleFidelity (GHZBipartitionMap.ghz 6) weight
+      (fun j => GHZBipartitionMap.cutProduct (cuts j).val (x j) (y j)) ∉
+      qdPhotonicBranchingFidelityA.interval :=
+  qd_A_excludes_explicit_six_qubit_products cuts weight x y hweight hsum hx hy
+
 example : ‖GHZBipartitionMap.ghz 6‖ = 1 := GHZBipartitionMap.ghz_norm (by norm_num)
 
 #check qd_A_excludes_explicit_six_qubit_products
+#check ghz_six_qubit_product_ceiling_matches_derived
+#check ghz_six_qubit_separation_matches_derived
 assert_pure_kernel qd_A_excludes_explicit_six_qubit_products
+assert_pure_kernel ghz_six_qubit_product_ceiling_matches_derived
+assert_pure_kernel ghz_six_qubit_separation_matches_derived
 
 end PhysProof

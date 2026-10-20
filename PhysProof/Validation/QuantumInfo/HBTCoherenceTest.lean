@@ -195,6 +195,7 @@ PAPER: Beveratos, Kühn, Brouri, Gacoin, Poizat, Grangier, "Room temperature sta
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Util.AssertPureKernel
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Data.Nat.Choose.Cast
@@ -686,5 +687,102 @@ theorem beveratos_long_chain_strictly_non_classical :
 #check beveratos2002NVTest_consistent
 #check negative_g2_zero_falsified
 #check classical_quantum_g2_zero_boundary
+
+/-! ## General N-photon Fock state coherence and derived-model bridges -/
+
+/-- **Second-order zero-delay coherence of an `N`-photon Fock state `|N⟩`.**
+    For a photon-number point mass at `N`, `⟨n(n − 1)⟩ = N(N − 1)` and
+    `⟨n⟩² = N²`. -/
+noncomputable def g2Fock (N : ℕ) : ℝ :=
+  ((N : ℝ) * ((N : ℝ) - 1)) / (N : ℝ) ^ 2
+
+/-- The factorial-moment functional `g2ofDist` evaluated on the Fock `|N⟩`
+    point-mass distribution equals `g2Fock N`. -/
+theorem g2ofDist_fock_eq_g2Fock (N : ℕ) :
+    g2ofDist (fun n => if n = N then (1 : ℝ) else 0) = g2Fock N := by
+  have hnum : (∑' n : ℕ, (n : ℝ) * ((n : ℝ) - 1) * (if n = N then (1 : ℝ) else 0)) =
+      (N : ℝ) * ((N : ℝ) - 1) := by
+    rw [tsum_eq_single N (fun b' hb' => by simp [hb'])]
+    simp
+  have hden : (∑' n : ℕ, (n : ℝ) * (if n = N then (1 : ℝ) else 0)) = (N : ℝ) := by
+    rw [tsum_eq_single N (fun b' hb' => by simp [hb'])]
+    simp
+  simp only [g2ofDist, g2Fock, hnum, hden]
+
+/-- For every `N ≥ 1`, the `N`-photon Fock state has second-order coherence
+    `g²(0) = 1 − 1/N`. -/
+theorem g2_fock_n_eq (N : ℕ) (hN : 1 ≤ N) :
+    g2Fock N = 1 - 1 / (N : ℝ) := by
+  have hN0 : (N : ℝ) ≠ 0 := by positivity
+  unfold g2Fock
+  field_simp
+
+/-- The two-photon Fock state `|2⟩` has `g²(0) = 1/2`, the exact upper threshold
+    separating single-photon emitters from multi-photon Fock states. -/
+theorem g2_fock_two_eq_half : g2Fock 2 = 1 / 2 := by
+  rw [g2_fock_n_eq 2 (by omega)]
+  norm_num
+
+/-- Derived thermal Bose-Einstein `g²(0) = 2` matches `hbt_thermal_g2_zero`
+    and lies in `HBTThermalTest`'s theoretical bound. -/
+theorem hbt_thermal_g2_matches_derived {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+    g2ofDist (fun n => (1 - x) * x ^ n) = (hbt_thermal_g2_zero.value : ℝ) ∧
+    g2ofDist (fun n => (1 - x) * x ^ n) ∈
+      TestablePrediction.theoreticalBound (alpha := HBTThermalTest) := by
+  refine ⟨hbt_thermal_g2_derived hx0 hx1, ?_⟩
+  rw [g2_geometric_eq_two hx0 hx1]
+  change (2 : ℝ) ∈ Set.Icc 2 2
+  exact ⟨le_refl 2, le_refl 2⟩
+
+/-- Derived coherent Poisson `g²(0) = 1` matches `hbt_coherent_g2_zero`
+    and lies in `HBTCoherentTest`'s theoretical bound. -/
+theorem hbt_coherent_g2_matches_derived {lam : ℝ} (hlam : 0 < lam) :
+    g2ofDist (fun n => Real.exp (-lam) * lam ^ n / (n.factorial : ℝ)) =
+      (hbt_coherent_g2_zero.value : ℝ) ∧
+    g2ofDist (fun n => Real.exp (-lam) * lam ^ n / (n.factorial : ℝ)) ∈
+      TestablePrediction.theoreticalBound (alpha := HBTCoherentTest) := by
+  refine ⟨hbt_coherent_g2_derived hlam, ?_⟩
+  rw [g2_poisson_eq_one hlam]
+  change (1 : ℝ) ∈ Set.Icc 1 1
+  exact ⟨le_refl 1, le_refl 1⟩
+
+/-- Derived single-photon Fock `|1⟩` value `g²(0) = 0` sits at the floor of
+    `Beveratos2002NVTest`'s antibunching band `[0, 3/10]`. -/
+theorem hbt_fock_one_floor_matches_derived :
+    g2ofDist (fun n => if n = 1 then (1 : ℝ) else 0) = 0 ∧
+    g2ofDist (fun n => if n = 1 then (1 : ℝ) else 0) ∈
+      TestablePrediction.theoreticalBound (alpha := Beveratos2002NVTest) :=
+  ⟨g2_fock_one_eq_zero, fock_one_at_antibunching_band_floor⟩
+
+/-- Derived two-photon Fock `|2⟩` threshold `g²(0) = 1/2` strictly bounds
+    every point in `Beveratos2002NVTest`'s antibunching band `[0, 3/10]`. -/
+theorem hbt_fock_two_threshold_matches_derived :
+    g2ofDist (fun n => if n = 2 then (1 : ℝ) else 0) = 1 / 2 ∧
+    g2Fock 2 = 1 / 2 ∧
+    ∀ v ∈ TestablePrediction.theoreticalBound (alpha := Beveratos2002NVTest),
+      v < g2Fock 2 := by
+  refine ⟨?_, g2_fock_two_eq_half, ?_⟩
+  · rw [g2ofDist_fock_eq_g2Fock 2, g2_fock_two_eq_half]
+  · intro v hv
+    change v ∈ Set.Icc (0 : ℝ) (3 / 10) at hv
+    rw [g2_fock_two_eq_half]
+    linarith [hv.2]
+
+#check g2Fock
+#check g2ofDist_fock_eq_g2Fock
+#check g2_fock_n_eq
+#check g2_fock_two_eq_half
+#check hbt_thermal_g2_matches_derived
+#check hbt_coherent_g2_matches_derived
+#check hbt_fock_one_floor_matches_derived
+#check hbt_fock_two_threshold_matches_derived
+
+assert_pure_kernel g2ofDist_fock_eq_g2Fock
+assert_pure_kernel g2_fock_n_eq
+assert_pure_kernel g2_fock_two_eq_half
+assert_pure_kernel hbt_thermal_g2_matches_derived
+assert_pure_kernel hbt_coherent_g2_matches_derived
+assert_pure_kernel hbt_fock_one_floor_matches_derived
+assert_pure_kernel hbt_fock_two_threshold_matches_derived
 
 end PhysProof

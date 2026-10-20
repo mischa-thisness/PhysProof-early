@@ -69,11 +69,33 @@ theorem sorkin_two_draw_control_outside_kauten_interval :
   rw [finite_sample_ratio_bias.2]
   norm_num [Measurement.interval, sorkin_kappa_kauten2017]
 
+/-- Derived affine-ideal Born cancellation yields `ratioOfMeans = 0` inside Kauten 2017's interval. -/
+theorem sorkin_ensemble_born_null_matches_derived {ι : Type*} [Fintype ι]
+    (e : Ensemble ι) (a b c : ι → ℂ) (g background : ι → ℝ)
+    (hmodel : ∀ i, e.cycle i = (ideal (a i) (b i) (c i)).affine (g i) (background i))
+    (hscale : 0 < e.scaleMean) :
+    e.ratioOfMeans = 0 ∧ e.ratioOfMeans ∈ sorkin_kappa_kauten2017.interval :=
+  ⟨(e.affine_ideal_null a b c g background hmodel hscale).2,
+    (sorkin_ensemble_null_in_recorded_intervals e a b c g background hmodel hscale).1⟩
+
+/-- Derived calibrated ensemble error envelope places `ratioOfMeans` in Kauten 2017's interval. -/
+theorem sorkin_calibrated_budget_matches_derived {ι : Type*} [Fintype ι]
+    (e : Ensemble ι) (a b c : ι → ℂ) (g background eta : ι → ℝ)
+    (herror : ∀ i, ErrorBounds ((ideal (a i) (b i) (c i)).affine (g i) (background i))
+      (e.cycle i) (eta i)) (hscale : 0 < e.scaleMean)
+    (hbudget : 8 * e.average eta / e.scaleMean ≤ 31 / 10 ^ 6) :
+    e.ratioOfMeans ∈ sorkin_kappa_kauten2017.interval :=
+  sorkin_ensemble_calibrated_in_kauten_interval e a b c g background eta herror hscale hbudget
+
 #check sorkin_ensemble_null_in_recorded_intervals
 #check sorkin_ensemble_calibrated_in_kauten_interval
+#check sorkin_ensemble_born_null_matches_derived
+#check sorkin_calibrated_budget_matches_derived
 
 assert_pure_kernel sorkin_ensemble_null_in_recorded_intervals
 assert_pure_kernel sorkin_ensemble_calibrated_in_kauten_interval
 assert_pure_kernel sorkin_two_draw_control_outside_kauten_interval
+assert_pure_kernel sorkin_ensemble_born_null_matches_derived
+assert_pure_kernel sorkin_calibrated_budget_matches_derived
 
 end PhysProof
