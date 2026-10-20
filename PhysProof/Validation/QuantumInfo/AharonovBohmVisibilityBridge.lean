@@ -134,6 +134,23 @@ theorem stored_measurement_preserved :
     aharonov_bohm_phase_ratio.value = 1 ∧ aharonov_bohm_phase_ratio.uncertainty = 3 / 100 := by
   constructor <;> rfl
 
+/-- Identical path records recover the ideal Aharonov-Bohm two-port interference probability. -/
+theorem ab_visibility_ideal_limit_matches_derived (e ℏ Φ θ : ℝ) :
+    fluxBorn referenceRecord referenceRecord e ℏ Φ θ =
+      AharonovBohmInterferenceBridge.fluxProbability e ℏ Φ θ :=
+  ideal_recovered e ℏ Φ θ
+
+/-- Partial-overlap quadrature readout separates opposite quarter-flux phases by `1/2`. -/
+theorem ab_quadrature_separation_matches_derived :
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) 1 1 (Real.pi / 2) (Real.pi / 2) -
+      fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) 1 1 (-Real.pi / 2) (Real.pi / 2) =
+      1 / 2 := by
+  rw [biased_reference_control.1, biased_reference_control.2.1]
+  norm_num
+
+#check ab_visibility_ideal_limit_matches_derived
+#check ab_quadrature_separation_matches_derived
+
 assert_pure_kernel flux_readout
 assert_pure_kernel path_record_to_flux
 assert_pure_kernel ideal_recovered
@@ -144,5 +161,7 @@ assert_pure_kernel biased_reference_control
 assert_pure_kernel recorded_flux_flat
 assert_pure_kernel one_fluxon_partial_fringe
 assert_pure_kernel stored_measurement_preserved
+assert_pure_kernel ab_visibility_ideal_limit_matches_derived
+assert_pure_kernel ab_quadrature_separation_matches_derived
 
 end PhysProof.AharonovBohmVisibilityBridge
