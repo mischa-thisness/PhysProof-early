@@ -108,11 +108,65 @@ theorem dqb_w7_singlet_born_chsh_tsirelson_matches_derived :
   · simp only [SingletBorn.expectation_eq_bell_correlation]
     exact bells_theorem
 
+/-- **Derived 3-qubit Grover unmarked-state suppression and total failure-mass lock.**
+    After two Grover iterations on eight basis states, each unmarked state carries Born
+    probability `1 / 128`, the marked-to-unmarked probability ratio is `121`, the total
+    failure probability across all seven unmarked states is `7 / 128`, and the optimal
+    iteration bound equals `Set.Icc ((⌊(π/4)√8⌋ : ℤ) : ℝ) ((⌊(π/4)√8⌋ : ℤ) : ℝ)`. -/
+theorem dqb_w3_grover_unmarked_suppression_and_failure_mass_matches_derived :
+    GroverThreeQubit.afterTwo 1 ^ 2 = 1 / 128 ∧
+    GroverThreeQubit.successProbability / (GroverThreeQubit.afterTwo 1 ^ 2) = 121 ∧
+    1 - GroverThreeQubit.successProbability =
+      7 * (GroverThreeQubit.afterTwo 1 ^ 2) ∧
+    TestablePrediction.theoreticalBound (alpha := GroverThreeQubitTest) =
+      Set.Icc ((⌊(Real.pi / 4) * Real.sqrt 8⌋ : ℤ) : ℝ)
+        ((⌊(Real.pi / 4) * Real.sqrt 8⌋ : ℤ) : ℝ) := by
+  have hunmarked : GroverThreeQubit.afterTwo 1 ^ 2 = 1 / 128 := by
+    norm_num [GroverThreeQubit.afterTwo_amplitude, div_pow, mul_pow, Real.sq_sqrt]
+  refine ⟨hunmarked, ?_, ?_, qalgo_grover_bound_matches_derived.1⟩
+  · rw [GroverThreeQubit.successProbability_eq, hunmarked]
+    norm_num
+  · rw [GroverThreeQubit.successProbability_eq, hunmarked]
+    norm_num
+
+/-- **Derived singlet Born quadrature correlations and Tsirelson-square lock.**
+    Connects anti-aligned (`a, a + π → 1`) and orthogonal (`a, a + π/2 → 0`) singlet Born
+    expectations, the exact Tsirelson evaluation `dqb_w7_singletBornCHSH = 2 * √2`, and
+    the squared CHSH identity `dqb_w7_singletBornCHSH ^ 2 = 4 * grover_3qubit_iterations.value = 8`. -/
+theorem dqb_w3_singlet_quadrature_and_tsirelson_square_matches_derived (a : ℝ) :
+    SingletBorn.expectation a (a + Real.pi) = 1 ∧
+    SingletBorn.expectation a (a + Real.pi / 2) = 0 ∧
+    dqb_w7_singletBornCHSH = 2 * Real.sqrt 2 ∧
+    dqb_w7_singletBornCHSH ^ 2 = 4 * (grover_3qubit_iterations.value : ℝ) := by
+  have hchsh_eq : dqb_w7_singletBornCHSH = 2 * Real.sqrt 2 := by
+    unfold dqb_w7_singletBornCHSH
+    simp only [SingletBorn.expectation_eq_neg_cos]
+    have h1 : (0 : ℝ) - Real.pi / 4 = -(Real.pi / 4) := by ring
+    have h2 : (0 : ℝ) - -(Real.pi / 4) = Real.pi / 4 := by ring
+    have h3 : Real.pi / 2 - Real.pi / 4 = Real.pi / 4 := by ring
+    have h4 : Real.pi / 2 - -(Real.pi / 4) = Real.pi - Real.pi / 4 := by ring
+    rw [h1, h2, h3, h4, Real.cos_neg, Real.cos_pi_sub, Real.cos_pi_div_four]
+    have hsqrt2_pos : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+    have hval : -(Real.sqrt 2 / 2) + -(Real.sqrt 2 / 2) +
+        -(Real.sqrt 2 / 2) - -(-(Real.sqrt 2 / 2)) = -(2 * Real.sqrt 2) := by ring
+    rw [hval, abs_neg, abs_of_pos (by linarith)]
+  refine ⟨?_, ?_, hchsh_eq, ?_⟩
+  · rw [SingletBorn.expectation_eq_neg_cos, show a - (a + Real.pi) = -Real.pi by ring,
+      Real.cos_neg, Real.cos_pi]
+    norm_num
+  · rw [SingletBorn.expectation_eq_neg_cos, show a - (a + Real.pi / 2) = -(Real.pi / 2) by ring,
+      Real.cos_neg, Real.cos_pi_div_two]
+    norm_num
+  · rw [hchsh_eq, grover_3qubit_iterations_value, mul_pow, Real.sq_sqrt (by norm_num)]
+    norm_num
+
 #check grover_three_qubit_benchmark_matches_derived
 #check singlet_born_correlation_matches_derived
 #check dqb_w7_singletBornCHSH
 #check dqb_w7_grover_unitarity_and_amplification_matches_derived
 #check dqb_w7_singlet_born_chsh_tsirelson_matches_derived
+#check dqb_w3_grover_unmarked_suppression_and_failure_mass_matches_derived
+#check dqb_w3_singlet_quadrature_and_tsirelson_square_matches_derived
 example :
     GroverThreeQubit.successProbability / (GroverThreeQubit.initial 0 ^ 2) = 121 / 16 :=
   dqb_w7_grover_unitarity_and_amplification_matches_derived.2.2.2.1
@@ -121,4 +175,6 @@ assert_pure_kernel singlet_born_correlation_matches_derived
 assert_pure_kernel dqb_w7_singletBornCHSH
 assert_pure_kernel dqb_w7_grover_unitarity_and_amplification_matches_derived
 assert_pure_kernel dqb_w7_singlet_born_chsh_tsirelson_matches_derived
+assert_pure_kernel dqb_w3_grover_unmarked_suppression_and_failure_mass_matches_derived
+assert_pure_kernel dqb_w3_singlet_quadrature_and_tsirelson_square_matches_derived
 end PhysProof

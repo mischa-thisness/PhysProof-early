@@ -274,15 +274,73 @@ theorem ab_test_w6_cooper_vs_single_charge_ratio_matches_derived (e ℏ : ℝ)
   · rw [ab_phase_one_fluxon e ℏ he hℏ, aharonov_bohm_phase_ratio_value]
     field_simp
 
+/-- **Derived Josephson metrology reciprocity and AC phase-winding lock.**
+    Connects the AC Josephson phase-winding voltage relation `josephson_ac_voltage`,
+    the exact reciprocal identity `(K_J · Φ₀) / 10^6 = aharonov_bohm_phase_ratio.value = 1`,
+    the 10-GHz Shapiro step enclosure `[20.6, 20.8]` µV, and the Josephson constant
+    enclosure `[483597.847, 483597.849]` GHz/V. -/
+theorem ab_test_w3_josephson_metrology_and_ac_winding_matches_derived
+    (φ₀ e ℏ V t : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    deriv (josephsonPhase φ₀ (2 * e / ℏ) V) t / (2 * e / ℏ) = V ∧
+    (josephsonConstantGHzPerVolt * fluxQuantumFemtoWeber) / (10 : ℝ) ^ 6 =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    shapiroStepMicroVolt ∈ Set.Icc ((206 : ℝ) / 10) ((208 : ℝ) / 10) ∧
+    josephsonConstantGHzPerVolt ∈
+      Set.Icc ((483597847 : ℝ) / 1000) ((483597849 : ℝ) / 1000) := by
+  have h2e : 2 * e / ℏ ≠ 0 := div_ne_zero (mul_ne_zero two_ne_zero he) hℏ
+  refine ⟨(josephson_ac_voltage φ₀ (2 * e / ℏ) V t h2e).symm, ?_,
+    shapiroStepMicroVolt_mem_band, josephsonConstantGHzPerVolt_mem_band⟩
+  rw [josephsonConstant_mul_fluxQuantum, aharonov_bohm_phase_ratio_value]
+  norm_num
+
+/-- **Derived single-fluxon step increment, condensate vs electron winding, and 1σ gap lock.**
+    Stepping the enclosed flux from `n` to `n + 1` Cooper-pair fluxons increments the
+    normalized electron AB phase by `aharonov_bohm_phase_ratio.value = 1` (in units of `π`),
+    the Cooper-pair condensate closes its winding at one fluxon while the electron closes its
+    full `2π` winding at two fluxons, and every point in `aharonov_bohm_phase_ratio.interval`
+    exceeds the falsified `1/2` ceiling by at least `47/100`. -/
+theorem ab_test_w3_fluxon_step_increment_and_condensate_winding_matches_derived
+    (n : ℤ) (e ℏ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    (((e / ℏ) * (((n + 1 : ℤ) : ℝ) * fluxQuantumNatural (2 * e) ℏ) -
+      (e / ℏ) * ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi) =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    Complex.exp (Complex.I * (((2 * e / ℏ) * fluxQuantumNatural (2 * e) ℏ : ℝ) : ℂ)) = 1 ∧
+    Complex.exp (Complex.I * (((e / ℏ) * (2 * fluxQuantumNatural (2 * e) ℏ) : ℝ) : ℂ)) = 1 ∧
+    (∀ v ∈ aharonov_bohm_phase_ratio.interval, 1 / 2 + 47 / 100 ≤ v) := by
+  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [ab_phase_n_fluxons (n + 1) e ℏ he hℏ, ab_phase_n_fluxons n e ℏ he hℏ,
+      aharonov_bohm_phase_ratio_value]
+    push_cast
+    field_simp
+    ring
+  · rw [condensate_singlevalued_iff]
+    refine ⟨1, ?_⟩
+    unfold fluxQuantumNatural
+    push_cast
+    field_simp
+  · rw [condensate_singlevalued_iff]
+    refine ⟨1, ?_⟩
+    unfold fluxQuantumNatural
+    push_cast
+    field_simp
+  · intro v hv
+    norm_num [Measurement.interval, aharonov_bohm_phase_ratio] at hv
+    linarith [hv.1]
+
 #check ab_one_fluxon_phase_ratio_matches_derived
 #check ab_fluxon_parity_dichotomy_matches_derived
 #check ab_test_w6_singlevalued_condensate_phase_matches_derived
 #check ab_test_w6_cooper_vs_single_charge_ratio_matches_derived
+#check ab_test_w3_josephson_metrology_and_ac_winding_matches_derived
+#check ab_test_w3_fluxon_step_increment_and_condensate_winding_matches_derived
 example : TestablePrediction.isConsistent (alpha := AharonovBohmTest) :=
   (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).2.2
 assert_pure_kernel ab_one_fluxon_phase_ratio_matches_derived
 assert_pure_kernel ab_fluxon_parity_dichotomy_matches_derived
 assert_pure_kernel ab_test_w6_singlevalued_condensate_phase_matches_derived
 assert_pure_kernel ab_test_w6_cooper_vs_single_charge_ratio_matches_derived
+assert_pure_kernel ab_test_w3_josephson_metrology_and_ac_winding_matches_derived
+assert_pure_kernel ab_test_w3_fluxon_step_increment_and_condensate_winding_matches_derived
 
 end PhysProof

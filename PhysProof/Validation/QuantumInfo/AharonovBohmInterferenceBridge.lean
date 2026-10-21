@@ -140,12 +140,57 @@ theorem ab_int_w6_charge_factor_and_which_path_erasure_matches_derived (e ℏ : 
     aharonov_bohm_phase_ratio_value]
   simp
 
+/-- Derived concrete two-edge `diamond` holonomy loop carries normalized flux `1`
+(`aharonov_bohm_phase_ratio.value`), destructive interference `0` matching the one-fluxon
+null, and complementary splitter ports summing to `aharonov_bohm_phase_ratio.value = 1`. -/
+theorem ab_int_w3_diamond_loop_and_complementary_port_matches_derived
+    (e ℏ Φ θ : ℝ) :
+    (action diamond upperPath 2 - action diamond lowerPath 2) / Real.pi =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    Complex.normSq ((transport 1 diamond upperPath 2 +
+        transport 1 diamond lowerPath 2) / 2) =
+      fluxProbability 1 1 (fluxQuantumNatural 2 1) 0 ∧
+    fluxProbability e ℏ Φ θ + fluxProbability e ℏ Φ (θ + Real.pi) =
+      (aharonov_bohm_phase_ratio.value : ℝ) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [populated_diamond.2.2, div_self Real.pi_ne_zero, aharonov_bohm_phase_ratio_value]
+  · rw [diamond_destructive, populated_electron_control.1]
+  · unfold fluxProbability
+    rw [complementary_ports, aharonov_bohm_phase_ratio_value]
+
+/-- Derived two-fluxon (`2 · Φ₀(2e)`) full-turn periodicity restores the zero-flux
+interference fringe at arbitrary bias `θ`, yields unit bright-port probability at `θ = 0`,
+and preserves the one-fluxon dark null under flux reversal `-Φ₀(2e)`. -/
+theorem ab_int_w3_two_fluxon_periodicity_and_orientation_matches_derived
+    (e ℏ θ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxProbability e ℏ (2 * fluxQuantumNatural (2 * e) ℏ) θ =
+      fluxProbability e ℏ 0 θ ∧
+    fluxProbability e ℏ (2 * fluxQuantumNatural (2 * e) ℏ) 0 =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    fluxProbability e ℏ (-fluxQuantumNatural (2 * e) ℏ) 0 = 0 := by
+  have h2 : (e / ℏ) * (2 * fluxQuantumNatural (2 * e) ℏ) = 2 * Real.pi := by
+    unfold fluxQuantumNatural
+    field_simp
+  have hper : ∀ β : ℝ,
+      fluxProbability e ℏ (2 * fluxQuantumNatural (2 * e) ℏ) β =
+        fluxProbability e ℏ 0 β := by
+    intro β
+    rw [flux_prediction, flux_prediction, h2]
+    simp [Real.cos_sub, Real.cos_two_pi, Real.sin_two_pi]
+  refine ⟨hper θ, ?_, ?_⟩
+  · rw [hper 0, flux_prediction, aharonov_bohm_phase_ratio_value]
+    simp
+  · rw [orientation_ambiguity, one_fluxon_half_fringe e ℏ 0 he hℏ]
+    simp
+
 #check transport_to_flux
 #check one_fluxon_half_fringe
 #check ab_one_fluxon_null_matches_derived
 #check ab_fluxon_port_swap_matches_derived
 #check ab_int_w6_gauge_invariant_fluxon_transport_matches_derived
 #check ab_int_w6_charge_factor_and_which_path_erasure_matches_derived
+#check ab_int_w3_diamond_loop_and_complementary_port_matches_derived
+#check ab_int_w3_two_fluxon_periodicity_and_orientation_matches_derived
 example : fluxProbability 1 1 0 0 = 1 := populated_electron_control.2.2
 
 assert_pure_kernel flux_prediction
@@ -161,5 +206,7 @@ assert_pure_kernel ab_one_fluxon_null_matches_derived
 assert_pure_kernel ab_fluxon_port_swap_matches_derived
 assert_pure_kernel ab_int_w6_gauge_invariant_fluxon_transport_matches_derived
 assert_pure_kernel ab_int_w6_charge_factor_and_which_path_erasure_matches_derived
+assert_pure_kernel ab_int_w3_diamond_loop_and_complementary_port_matches_derived
+assert_pure_kernel ab_int_w3_two_fluxon_periodicity_and_orientation_matches_derived
 
 end PhysProof.AharonovBohmInterferenceBridge
