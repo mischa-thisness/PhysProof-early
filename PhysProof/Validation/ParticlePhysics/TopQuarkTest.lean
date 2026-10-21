@@ -602,6 +602,82 @@ theorem top_w7_top_to_higgs_mass_ratio_matches_derived :
 assert_no_sorry top_w7_top_to_higgs_mass_ratio_matches_derived
 assert_pure_kernel top_w7_top_to_higgs_mass_ratio_matches_derived
 
+/-- **Uncorrelated inverse-variance ATLAS+CMS 7+8 TeV weighted mean and four-determination Yukawa spread lock.**
+    Proves that the uncorrelated inverse-variance weighted average
+    `(m_CMS σ_ATLAS² + m_ATLAS σ_CMS²) / (σ_CMS² + σ_ATLAS²) = 1950407 / 11300 ≈ 172.602` GeV
+    of the CMS-only (`top_mass_atlas`) and ATLAS-only (`top_mass_atlas_7_8_tev`) 7+8 TeV
+    combinations lies inside all four recorded 1σ intervals (`top_mass_cms`, `top_mass_atlas`,
+    `top_mass_atlas_7_8_tev`, `top_mass_world`), differs from `top_mass_world.value` by `< 0.04` GeV,
+    and brackets the spread in `y_t² = 2 (m_t / v)²` across the four determinations in
+    `[0.0021, 0.0022]`. -/
+theorem top_w9_inverse_variance_combination_and_yukawa_spread_matches_derived :
+    let m_iv : ℝ :=
+      ((top_mass_atlas.value : ℝ) * (top_mass_atlas_7_8_tev.uncertainty : ℝ) ^ 2 +
+        (top_mass_atlas_7_8_tev.value : ℝ) * (top_mass_atlas.uncertainty : ℝ) ^ 2) /
+        ((top_mass_atlas.uncertainty : ℝ) ^ 2 + (top_mass_atlas_7_8_tev.uncertainty : ℝ) ^ 2)
+    m_iv = 1950407 / 11300 ∧
+    m_iv ∈ top_mass_cms.interval ∧
+    m_iv ∈ top_mass_atlas.interval ∧
+    m_iv ∈ top_mass_atlas_7_8_tev.interval ∧
+    m_iv ∈ top_mass_world.interval ∧
+    |m_iv - (top_mass_world.value : ℝ)| < 4 / 100 ∧
+    2 * ((top_mass_atlas_7_8_tev.value : ℝ) / (higgs_vev.value : ℝ)) ^ 2 -
+      2 * ((top_mass_cms.value : ℝ) / (higgs_vev.value : ℝ)) ^ 2 ∈
+      Set.Icc (21 / 10000 : ℝ) (22 / 10000) := by
+  intro m_iv
+  have hm : m_iv = 1950407 / 11300 := by
+    dsimp [m_iv]
+    simp only [top_mass_atlas, top_mass_atlas_7_8_tev]
+    norm_num
+  refine ⟨hm, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hm]; simp only [Measurement.interval, Set.mem_Icc, top_mass_cms]; constructor <;> norm_num
+  · rw [hm]; simp only [Measurement.interval, Set.mem_Icc, top_mass_atlas]; constructor <;> norm_num
+  · rw [hm]; simp only [Measurement.interval, Set.mem_Icc, top_mass_atlas_7_8_tev]; constructor <;> norm_num
+  · rw [hm]; simp only [Measurement.interval, Set.mem_Icc, top_mass_world]; constructor <;> norm_num
+  · rw [hm, abs_lt]; simp only [top_mass_world]; constructor <;> norm_num
+  · simp only [top_mass_atlas_7_8_tev, top_mass_cms, higgs_vev, Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- **One-loop Higgs quartic beta-function top-box dominance (`16 π² β_λ^{(t,H)} ∈ [-3.87, -3.86] < 0`) lock.**
+    Evaluates the one-loop `(y_t, λ)`-sector renormalization-group combination
+    `24 λ² + 12 λ y_t² − 6 y_t⁴` from the tree-level couplings
+    `y_t² = 2 (m_t / v)²` and `λ = m_H² / (2 v²)`, proving the exact VEV-quartic identity
+    `24 λ² + 12 λ y_t² − 6 y_t⁴ = 6 (m_H⁴ + 2 m_H² m_t² − 4 m_t⁴) / v⁴`, enclosing its
+    value at `top_mass_world` in `[-3.87, -3.86]` (negative because the `-6 y_t⁴` top-quark
+    box loop dominates `+24 λ² + 12 λ y_t²`), and contrasting it with the positive sign at
+    a hypothetical light top mass `m_t = 80` GeV (`technicolor_light_top_violates`). -/
+theorem top_w9_electroweak_vacuum_beta_lambda_top_dominance_matches_derived :
+    let yt2 : ℝ := 2 * ((top_mass_world.value : ℝ) / (higgs_vev.value : ℝ)) ^ 2
+    let lam : ℝ := (higgs_mass_combined.value : ℝ) ^ 2 / (2 * (higgs_vev.value : ℝ) ^ 2)
+    24 * lam ^ 2 + 12 * lam * yt2 - 6 * yt2 ^ 2 =
+      6 * ((higgs_mass_combined.value : ℝ) ^ 4 +
+        2 * (higgs_mass_combined.value : ℝ) ^ 2 * (top_mass_world.value : ℝ) ^ 2 -
+        4 * (top_mass_world.value : ℝ) ^ 4) / (higgs_vev.value : ℝ) ^ 4 ∧
+    24 * lam ^ 2 + 12 * lam * yt2 - 6 * yt2 ^ 2 ∈
+      Set.Icc (-387 / 100 : ℝ) (-386 / 100) ∧
+    0 < 24 * lam ^ 2 + 12 * lam * (2 * ((80 : ℝ) / (higgs_vev.value : ℝ)) ^ 2) -
+      6 * (2 * ((80 : ℝ) / (higgs_vev.value : ℝ)) ^ 2) ^ 2 ∧
+    ¬ top_mass_world.consistentWith (Set.Icc (0 : ℝ) 100) ∧
+    TestablePrediction.isConsistent (alpha := TopQuarkMassTest) := by
+  intro yt2 lam
+  refine ⟨?_, ?_, ?_, technicolor_light_top_violates, topQuarkMassTest_consistent⟩
+  · dsimp [yt2, lam]
+    simp only [top_mass_world, higgs_vev, higgs_mass_combined]
+    norm_num
+  · dsimp [yt2, lam]
+    simp only [top_mass_world, higgs_vev, higgs_mass_combined, Set.mem_Icc]
+    constructor <;> norm_num
+  · dsimp [lam]
+    simp only [higgs_vev, higgs_mass_combined]
+    norm_num
+
+#check @top_w9_inverse_variance_combination_and_yukawa_spread_matches_derived
+#check @top_w9_electroweak_vacuum_beta_lambda_top_dominance_matches_derived
+assert_no_sorry top_w9_inverse_variance_combination_and_yukawa_spread_matches_derived
+assert_no_sorry top_w9_electroweak_vacuum_beta_lambda_top_dominance_matches_derived
+assert_pure_kernel top_w9_inverse_variance_combination_and_yukawa_spread_matches_derived
+assert_pure_kernel top_w9_electroweak_vacuum_beta_lambda_top_dominance_matches_derived
+
 example :
     (top_mass_world.value : ℝ) ^ 2 / (higgs_mass_combined.value : ℝ) ^ 2 ∈
       Set.Icc (189 / 100 : ℝ) (191 / 100) :=
