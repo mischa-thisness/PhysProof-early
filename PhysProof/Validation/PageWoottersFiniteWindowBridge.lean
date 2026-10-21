@@ -113,15 +113,34 @@ theorem pw_two_period_window_matches_derived (a δ : ℝ) (b j : Fin 2) :
     windowJoint a (4 * Real.pi) δ (b, j) = averagedJoint δ (b, j) :=
   two_periods_exact a δ b j
 
+/-- Derived short-window conditional law and strict departure from the full-period law. -/
+theorem pw_win_w6_short_window_departure_matches_derived :
+    0 < windowClock 0 (Real.pi/4) 0 0 ∧
+    0 < windowClock 0 (Real.pi/4) 0 1 ∧
+    windowConditional 0 (Real.pi/4) 0 0 1 = (3*Real.pi+8)/(4*Real.pi+8) ∧
+    conditional 0 0 1 < windowConditional 0 (Real.pi/4) 0 0 1 :=
+  short_window_control
+
+/-- Derived exact joint and clock marginal masses on the short window [0, π/4]. -/
+theorem pw_win_w6_short_window_masses_matches_derived :
+    windowJoint 0 (Real.pi/4) 0 (0,1) = 3/16 + 1/(2*Real.pi) ∧
+    windowClock 0 (Real.pi/4) 0 0 = 1/4 + 1/(2*Real.pi) ∧
+    windowClock 0 (Real.pi/4) 0 1 = 1/4 - 1/(2*Real.pi) :=
+  short_window_masses
+
 #check length32_certificate
 #check short_window_control
 #check pw_finite_window_length32_matches_derived
 #check pw_two_period_window_matches_derived
+#check pw_win_w6_short_window_departure_matches_derived
+#check pw_win_w6_short_window_masses_matches_derived
 assert_pure_kernel length32_certificate
 assert_pure_kernel two_periods_exact
 assert_pure_kernel short_window_masses
 assert_pure_kernel short_window_control
 assert_pure_kernel pw_finite_window_length32_matches_derived
 assert_pure_kernel pw_two_period_window_matches_derived
+assert_pure_kernel pw_win_w6_short_window_departure_matches_derived
+assert_pure_kernel pw_win_w6_short_window_masses_matches_derived
 
 end PhysProof.Validation.PageWoottersFiniteWindowBridge

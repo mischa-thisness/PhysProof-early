@@ -120,6 +120,23 @@ theorem pw_coarse_clock_erasure_matches_derived :
     readoutContrast (fun θ => forgottenClockProb singlet θ 0) = 0 ∧ mass singlet = 1 :=
   ⟨coarse_clock_zero_contrast.2.2, coarse_clock_zero_contrast.1⟩
 
+/-- Derived conditional fringe extrema and unit external global stationarity fidelity. -/
+theorem pw_cond_w6_fringe_extrema_and_stationarity_matches_derived (θ : ℝ) :
+    (conditionalProb singlet (clockKet 0) 0 ≤ conditionalProb singlet (clockKet θ) 0 ∧
+      conditionalProb singlet (clockKet θ) 0 ≤
+        conditionalProb singlet (clockKet (Real.pi / 2)) 0) ∧
+    fidelity singlet (evolve (rotation θ) (rotation θ) singlet) =
+      (page_wootters_qm_ceiling.value : ℝ) := by
+  refine ⟨ideal_fringe_extrema θ, ?_⟩
+  rw [external_global_stationarity θ]
+  norm_num [page_wootters_qm_ceiling_value]
+
+/-- Derived positive clock-basis mass normalization and forgotten-clock readout sum. -/
+theorem pw_cond_w6_coarse_clock_normalization_matches_derived (θ : ℝ) :
+    clockMass singlet (clockKet θ) + clockMass singlet (systemKet θ) = 1 ∧
+      forgottenClockProb singlet (Real.pi / 2) 0 + forgottenClockProb singlet 0 0 = 1 :=
+  coarse_clock_nonzero_denominators θ
+
 example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
   norm_num [readoutContrast]
 
@@ -127,6 +144,8 @@ example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
 #check coarse_clock_zero_contrast
 #check pw_ideal_contrast_ceiling_matches_derived
 #check pw_coarse_clock_erasure_matches_derived
+#check pw_cond_w6_fringe_extrema_and_stationarity_matches_derived
+#check pw_cond_w6_coarse_clock_normalization_matches_derived
 
 assert_pure_kernel contrast_range
 assert_pure_kernel ideal_fringe_extrema
@@ -136,6 +155,8 @@ assert_pure_kernel coarse_clock_zero_contrast
 assert_pure_kernel coarse_clock_nonzero_denominators
 assert_pure_kernel pw_ideal_contrast_ceiling_matches_derived
 assert_pure_kernel pw_coarse_clock_erasure_matches_derived
+assert_pure_kernel pw_cond_w6_fringe_extrema_and_stationarity_matches_derived
+assert_pure_kernel pw_cond_w6_coarse_clock_normalization_matches_derived
 
 end
 

@@ -62,14 +62,34 @@ theorem pw_two_time_extrema_matches_derived :
     conditional 0 0 1 = 3 / 4 ∧ conditional (Real.pi / 2) 0 1 = 1 / 4 :=
   ⟨attained_extrema.1, attained_extrema.2.1⟩
 
+/-- Derived initial selection success, uniform clock marginal, and conditional sum. -/
+theorem pw_two_w6_positive_selection_and_distribution_matches_derived (δ : ℝ) (b : Fin 2) :
+    (∑ x, Complex.normSq (selected x)) = 1 / 2 ∧
+      averagedClock δ b = 1 / 4 ∧
+      (∑ j, conditional δ b j) = 1 :=
+  ⟨(positive_selection δ b).1, averagedClock_eq δ b, (conditional_distribution δ b).2⟩
+
+/-- Derived non-commutativity between phase-averaged conditioning and averaged conditionals. -/
+theorem pw_two_w6_averaging_order_control_matches_derived :
+    twoPhaseConditional = 17 / 20 ∧
+      averageConditionals = 5 / 8 ∧
+      twoPhaseConditional ≠ averageConditionals := by
+  refine ⟨averaging_order_control.2.2.1, averaging_order_control.2.2.2, ?_⟩
+  rw [averaging_order_control.2.2.1, averaging_order_control.2.2.2]
+  norm_num
+
 #check pw_two_time_envelope_matches_derived
 #check pw_two_time_extrema_matches_derived
+#check pw_two_w6_positive_selection_and_distribution_matches_derived
+#check pw_two_w6_averaging_order_control_matches_derived
 
 assert_pure_kernel conditional_HV_bounds
 assert_pure_kernel attained_extrema
 assert_pure_kernel positive_selection
 assert_pure_kernel pw_two_time_envelope_matches_derived
 assert_pure_kernel pw_two_time_extrema_matches_derived
+assert_pure_kernel pw_two_w6_positive_selection_and_distribution_matches_derived
+assert_pure_kernel pw_two_w6_averaging_order_control_matches_derived
 
 end
 end PhysProof.Validation.PageWoottersTwoTimeBridge

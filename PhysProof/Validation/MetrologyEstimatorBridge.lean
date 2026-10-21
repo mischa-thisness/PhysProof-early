@@ -151,6 +151,20 @@ theorem metrology_alias_risk_floor_matches_derived (n : ℕ) (estimator : Sample
       Real.pi ^ 2 / 16 ≤ meanSquareError (detectorProbability (Real.pi / 2)) n estimator (Real.pi / 2) :=
   every_estimator_alias_floor n estimator
 
+/-- Derived exact variance-plus-bias MSE decomposition of the calibrated finite-trial estimator. -/
+theorem met_est_w6_exact_phase_mse_matches_derived (n : ℕ) (hn : 0 < n) (phi : ℝ) :
+    meanSquareError (detectorProbability phi) n (calibratedEstimator n) phi =
+      detectorProbability phi * (1 - detectorProbability phi) / (n * (123/200 : ℝ)^2) +
+        ((detectorProbability phi - 3/16) / (123/200) - phi)^2 :=
+  exact_error n hn phi
+
+/-- Derived correlated-repetition MSE saturation and exact MSE at the aliased phase π/2. -/
+theorem met_est_w6_correlated_vs_alias_mse_matches_derived (n : ℕ) (hn : 0 < n) :
+    correlatedMSE (detectorProbability 0) n (calibratedEstimator n) 0 = 8125 / 20172 ∧
+      meanSquareError (detectorProbability (Real.pi/2)) n (calibratedEstimator n) (Real.pi/2) =
+        8125 / (20172 * n) + (Real.pi/2)^2 :=
+  ⟨correlated_error n hn, alias_error n hn⟩
+
 example : meanSquareError (detectorProbability 0) 10 (calibratedEstimator 10) 0 =
     1625/40344 := by rw [central_error 10 (by norm_num)]; norm_num
 
@@ -161,6 +175,8 @@ example : correlatedMSE (detectorProbability 0) 10 (calibratedEstimator 10) 0 = 
 #check every_estimator_alias_floor
 #check metrology_central_mse_matches_derived
 #check metrology_alias_risk_floor_matches_derived
+#check met_est_w6_exact_phase_mse_matches_derived
+#check met_est_w6_correlated_vs_alias_mse_matches_derived
 assert_pure_kernel central_calibration
 assert_pure_kernel recorded_visibility_law
 assert_pure_kernel probability_regular
@@ -176,4 +192,6 @@ assert_pure_kernel alias_error
 assert_pure_kernel correlated_error
 assert_pure_kernel metrology_central_mse_matches_derived
 assert_pure_kernel metrology_alias_risk_floor_matches_derived
+assert_pure_kernel met_est_w6_exact_phase_mse_matches_derived
+assert_pure_kernel met_est_w6_correlated_vs_alias_mse_matches_derived
 end PhysProof.MetrologyEstimatorBridge
