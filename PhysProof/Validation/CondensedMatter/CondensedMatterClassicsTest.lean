@@ -835,7 +835,116 @@ theorem bkt_nelson_kosterlitz_jump_matches_derived :
 #check bkt_nelson_kosterlitz_jump_matches_derived
 example : TestablePrediction.isConsistent (alpha := VonKlitzing1980Test) :=
   von_klitzing_1980_plateau_matches_derived.2.2
+
+/-- Characteristic Debye phonon cutoff thermal energy `E_D = k_B · Θ_D`
+    associated with a Debye temperature `Θ_D`. -/
+def cm_classics_w5_debyeEnergy (kB thetaD : ℚ) : ℚ :=
+  kB * thetaD
+
+/-- Dimensionless Debye low-temperature specific-heat scaling factor
+    `(12 / 5) · (T / Θ_D)³` entering `C_V / (N k_B π⁴) = (12/5)(T/Θ_D)³`. -/
+def cm_classics_w5_debyeT3Factor (T thetaD : ℚ) : ℚ :=
+  (12 / 5) * (T / thetaD) ^ 3
+
+/-- Squared thermal de Broglie wavelength `λ_th² = h² / (2π m k_B T)` of a
+    boson of mass `m` at temperature `T`. -/
+noncomputable def cm_classics_w5_thermalDeBroglieSq (h m kB T : ℝ) : ℝ :=
+  h ^ 2 / (2 * Real.pi * m * kB * T)
+
+/-- Nelson-Kosterlitz universal superfluid areal mass-density jump
+    `Δσ_s = 4 m / λ_th² = 8π k_B (m / h)² T`, corresponding to the critical
+    2D phase-space density `n_s · λ_th² = 4`. -/
+noncomputable def cm_classics_w5_nelsonKosterlitzJump (h m kB T : ℝ) : ℝ :=
+  4 * m / cm_classics_w5_thermalDeBroglieSq h m kB T
+
+/-- **Derived Debye copper cutoff energy and T³ phonon scaling lock.**
+    Connects the Debye cutoff energy `E_D = k_B Θ_D` at the Kittel copper
+    calorimetric value `debye_temperature_copper.value = 343 K` (using SI-2019
+    exact `k_B = 1.380649 × 10⁻²³ J/K`) to the `10⁻²¹ J` bracket `[4.73, 4.74] × 10⁻²¹ J`,
+    the exact `1/8` scaling of `cm_classics_w5_debyeT3Factor` under `T ↦ T/2`,
+    unit normalization `(5/12) · cm_classics_w5_debyeT3Factor Θ_D Θ_D = 1` at
+    `T = Θ_D`, and `DebyeCopperTest` consistency. -/
+theorem cm_classics_w5_debye_copper_cutoff_matches_derived :
+    cm_classics_w5_debyeEnergy (1380649 / 10 ^ 29) debye_temperature_copper.value /
+        (1380649 / 10 ^ 29) = debye_temperature_copper.value ∧
+    ((cm_classics_w5_debyeEnergy (1380649 / 10 ^ 29)
+        debye_temperature_copper.value : ℚ) : ℝ) ∈
+      Set.Icc (473 / 10 ^ 23 : ℝ) (474 / 10 ^ 23) ∧
+    (∀ T : ℚ,
+      cm_classics_w5_debyeT3Factor (T / 2) debye_temperature_copper.value =
+        cm_classics_w5_debyeT3Factor T debye_temperature_copper.value / 8) ∧
+    (5 / 12 : ℚ) * cm_classics_w5_debyeT3Factor
+        debye_temperature_copper.value debye_temperature_copper.value = 1 ∧
+    (debye_temperature_copper.value : ℝ) ∈ debye_temperature_copper.interval ∧
+    TestablePrediction.isConsistent (alpha := DebyeCopperTest) := by
+  refine ⟨by norm_num [cm_classics_w5_debyeEnergy, debye_temperature_copper],
+          ?_,
+          ?_,
+          by norm_num [cm_classics_w5_debyeT3Factor, debye_temperature_copper],
+          ?_,
+          debye_copper_consistent⟩
+  · rw [Set.mem_Icc]
+    simp only [cm_classics_w5_debyeEnergy, debye_temperature_copper]
+    push_cast; constructor <;> norm_num
+  · intro T
+    unfold cm_classics_w5_debyeT3Factor
+    ring
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [debye_temperature_copper]
+
+/-- **Derived ⁴He lambda transition and thermal de Broglie phase-space lock.**
+    Proves that for any `h ≠ 0`, the Nelson-Kosterlitz jump expressed via the
+    thermal de Broglie wavelength `4 m / λ_th²` equals `8π k_B (m / h)² T`,
+    and connects the bulk ⁴He lambda point `helium4_lambda_temperature`
+    (`2.1768 ± 0.0001 K`, `Helium4LambdaTest`) and the 2D film BKT jump
+    temperature `bkt_universal_jump_temperature` (`1.18 ± 0.05 K`,
+    `BKTUniversalJumpTest`), establishing strict dimensional suppression of the
+    2D film transition below the 3D bulk lambda transition across their
+    measured intervals. -/
+theorem cm_classics_w5_helium_lambda_and_de_broglie_matches_derived :
+    (∀ h m kB T : ℝ, h ≠ 0 →
+      cm_classics_w5_nelsonKosterlitzJump h m kB T =
+        (8 * Real.pi * kB * (m / h) ^ 2) * T) ∧
+    (helium4_lambda_temperature.value : ℝ) ∈ helium4_lambda_temperature.interval ∧
+    (helium4_lambda_temperature.value : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := Helium4LambdaTest) ∧
+    (∀ T_2d ∈ bkt_universal_jump_temperature.interval,
+      ∀ T_3d ∈ helium4_lambda_temperature.interval,
+        T_2d < T_3d) ∧
+    TestablePrediction.isConsistent (alpha := Helium4LambdaTest) ∧
+    TestablePrediction.isConsistent (alpha := BKTUniversalJumpTest) := by
+  refine ⟨?_, ?_, ?_, ?_, helium4_lambda_consistent, bkt_universal_jump_consistent⟩
+  · intro h m kB T hh
+    unfold cm_classics_w5_nelsonKosterlitzJump cm_classics_w5_thermalDeBroglieSq
+    have hh2 : h ^ 2 ≠ 0 := pow_ne_zero 2 hh
+    field_simp [hh, hh2]
+    ring
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [helium4_lambda_temperature]
+  · change (helium4_lambda_temperature.value : ℝ) ∈
+      Set.Icc (217 / 100 : ℝ) (218 / 100)
+    rw [Set.mem_Icc]
+    simp only [helium4_lambda_temperature]
+    push_cast; constructor <;> norm_num
+  · intro T_2d h2d T_3d h3d
+    rw [Measurement.interval, Set.mem_Icc] at h2d h3d
+    simp only [bkt_universal_jump_temperature] at h2d
+    simp only [helium4_lambda_temperature] at h3d
+    push_cast at h2d h3d
+    linarith [h2d.2, h3d.1]
+
+#check cm_classics_w5_debyeEnergy
+#check cm_classics_w5_debyeT3Factor
+#check cm_classics_w5_thermalDeBroglieSq
+#check cm_classics_w5_nelsonKosterlitzJump
+#check cm_classics_w5_debye_copper_cutoff_matches_derived
+#check cm_classics_w5_helium_lambda_and_de_broglie_matches_derived
+example : TestablePrediction.isConsistent (alpha := DebyeCopperTest) :=
+  cm_classics_w5_debye_copper_cutoff_matches_derived.2.2.2.2.2
+
 assert_pure_kernel von_klitzing_1980_plateau_matches_derived
 assert_pure_kernel bkt_nelson_kosterlitz_jump_matches_derived
+assert_pure_kernel cm_classics_w5_debye_copper_cutoff_matches_derived
+assert_pure_kernel cm_classics_w5_helium_lambda_and_de_broglie_matches_derived
 
 end PhysProof

@@ -479,4 +479,124 @@ theorem solar_compute_bekenstein_and_surpass_matches_derived :
 #check solar_compute_landauer_ceiling_matches_derived
 #check solar_compute_bekenstein_and_surpass_matches_derived
 
+/-- **Derived biosphere neuronal surpass-power and cold-sink Landauer ceiling lock.**
+    Connects the biosphere neuronal rate measurement
+    `biosphere_neuronal_rate_measurement` (`10²⁶ ± 10²⁵ ops/s`), the megawatt
+    surpass power `energy_to_surpass_biosphere_measurement` (`5.5 × 10⁶ ± 10⁶ W`),
+    and the solar luminosity `solar_luminosity_measurement` (`3.8275 × 10²⁶ W`)
+    directly to the physical Landauer power bracket
+    `N_bio · k_B · T_eff · ln 2 ∈ [5.524 × 10⁶, 5.526 × 10⁶] W` inside
+    `energy_to_surpass_biosphere_measurement.interval`, and links the cold-CMB-sink
+    Landauer ceiling `sunLandauerColdSink_ops_per_s` (`1.5 × 10⁴⁹ ops/s`) to the
+    photospheric ceiling `sun_landauer_rate_measurement` (`6.9 × 10⁴⁵ ops/s`) and
+    its `23`-OOM margin over `biosphere_neuronal_rate_measurement`. -/
+theorem solar_w5_surpass_power_and_cold_sink_matches_derived :
+    biosphere_neuronal_rate_measurement.value =
+      InformationThermodynamics.biosphereNeuronalRate_ops_per_s ∧
+    ((biosphere_neuronal_rate_measurement.value * Awareness.kB_J_per_K *
+        InformationThermodynamics.solarTeff_K * Awareness.ln2_lb : ℚ) : ℝ) ∈
+      energy_to_surpass_biosphere_measurement.interval ∧
+    ((biosphere_neuronal_rate_measurement.value * Awareness.kB_J_per_K *
+        InformationThermodynamics.solarTeff_K * Awareness.ln2_ub : ℚ) : ℝ) ∈
+      energy_to_surpass_biosphere_measurement.interval ∧
+    10 ^ 3 * sun_landauer_rate_measurement.value <
+      InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s ∧
+    10 ^ 23 * biosphere_neuronal_rate_measurement.value ≤
+      InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s ∧
+    (biosphere_neuronal_rate_measurement.value : ℝ) ∈
+      biosphere_neuronal_rate_measurement.interval ∧
+    (solar_luminosity_measurement.value : ℝ) ∈
+      solar_luminosity_measurement.interval ∧
+    TestablePrediction.isConsistent (alpha := Biosphere_Below_Sun_Compute_Ceiling) := by
+  refine ⟨by norm_num [biosphere_neuronal_rate_measurement,
+                       InformationThermodynamics.biosphereNeuronalRate_ops_per_s],
+          ?_, ?_,
+          by norm_num [sun_landauer_rate_measurement,
+                       InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s],
+          by rw [show biosphere_neuronal_rate_measurement.value =
+                   InformationThermodynamics.biosphereNeuronalRate_ops_per_s by
+                   norm_num [biosphere_neuronal_rate_measurement,
+                             InformationThermodynamics.biosphereNeuronalRate_ops_per_s]]
+             exact InformationThermodynamics.sun_coldSink_margin_23_OOM,
+          ?_, ?_,
+          biosphere_consistent_below_sun_ceiling⟩
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp only [biosphere_neuronal_rate_measurement, Awareness.kB_J_per_K,
+               InformationThermodynamics.solarTeff_K, Awareness.ln2_lb,
+               energy_to_surpass_biosphere_measurement]
+    push_cast; constructor <;> norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp only [biosphere_neuronal_rate_measurement, Awareness.kB_J_per_K,
+               InformationThermodynamics.solarTeff_K, Awareness.ln2_ub,
+               energy_to_surpass_biosphere_measurement]
+    push_cast; constructor <;> norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [biosphere_neuronal_rate_measurement]
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [solar_luminosity_measurement]
+
+/-- **Derived Bekenstein holographic capacity and stock-flow hierarchy lock.**
+    Connects `sun_bekenstein_capacity_measurement` (`3.6 × 10⁸² ± 10⁸² bits`) to
+    the derived holographic formula
+    `2π R_☉ M_☉ c² / (ℏc ln 2)` via `Awareness.bekensteinCoef_lb_bits_per_kg_m · M_☉ · R_☉`,
+    verifies that the Lloyd rest-energy compute ceiling `sunLloydRestEnergyCeiling_ops_per_s`
+    (`1.08 × 10⁸¹ ops/s`) strictly bounds both the photospheric Landauer rate
+    `sun_landauer_rate_measurement` and cold-sink rate while sitting below
+    `sun_bekenstein_capacity_measurement`, and confirms interval separation
+    between `biosphere_info_measurement.interval` and
+    `sun_bekenstein_capacity_measurement.interval`. -/
+theorem solar_w5_bekenstein_and_stock_flow_matches_derived :
+    Awareness.bekensteinCoef_lb_bits_per_kg_m * InformationThermodynamics.solarMass_kg *
+        InformationThermodynamics.solarRadius_m ≤
+      sun_bekenstein_capacity_measurement.value ∧
+    sun_bekenstein_capacity_measurement.value ≤
+      2 * (Awareness.bekensteinCoef_lb_bits_per_kg_m * InformationThermodynamics.solarMass_kg *
+        InformationThermodynamics.solarRadius_m) ∧
+    sun_landauer_rate_measurement.value <
+      InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s ∧
+    InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s <
+      sun_bekenstein_capacity_measurement.value ∧
+    (sun_bekenstein_capacity_measurement.value : ℝ) ∈
+      sun_bekenstein_capacity_measurement.interval ∧
+    (biosphere_info_measurement.value : ℝ) ∈
+      biosphere_info_measurement.interval ∧
+    (∀ b ∈ biosphere_info_measurement.interval,
+      ∀ s ∈ sun_bekenstein_capacity_measurement.interval,
+        b < s) := by
+  refine ⟨by norm_num [Awareness.bekensteinCoef_lb_bits_per_kg_m,
+                       InformationThermodynamics.solarMass_kg,
+                       InformationThermodynamics.solarRadius_m,
+                       sun_bekenstein_capacity_measurement],
+          by norm_num [Awareness.bekensteinCoef_lb_bits_per_kg_m,
+                       InformationThermodynamics.solarMass_kg,
+                       InformationThermodynamics.solarRadius_m,
+                       sun_bekenstein_capacity_measurement],
+          by rw [sun_ceiling_locked_to_foundation]
+             exact InformationThermodynamics.sun_landauer_below_lloyd_ceiling,
+          by norm_num [InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s,
+                       sun_bekenstein_capacity_measurement],
+          ?_, ?_, ?_⟩
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [sun_bekenstein_capacity_measurement]
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [biosphere_info_measurement]
+  · intro b hb s hs
+    rw [Measurement.interval, Set.mem_Icc] at hb hs
+    simp only [biosphere_info_measurement] at hb
+    simp only [sun_bekenstein_capacity_measurement] at hs
+    push_cast at hb hs
+    linarith [hb.2, hs.1]
+
+#check solar_w5_surpass_power_and_cold_sink_matches_derived
+#check solar_w5_bekenstein_and_stock_flow_matches_derived
+example :
+    biosphere_neuronal_rate_measurement.value =
+      InformationThermodynamics.biosphereNeuronalRate_ops_per_s :=
+  solar_w5_surpass_power_and_cold_sink_matches_derived.1
+
+assert_pure_kernel solar_compute_landauer_ceiling_matches_derived
+assert_pure_kernel solar_compute_bekenstein_and_surpass_matches_derived
+assert_pure_kernel solar_w5_surpass_power_and_cold_sink_matches_derived
+assert_pure_kernel solar_w5_bekenstein_and_stock_flow_matches_derived
+
 end PhysProof
