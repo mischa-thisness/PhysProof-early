@@ -542,10 +542,130 @@ theorem muon_electron_mass_shift_matches_derived :
     by rw [hmu]; linarith [h2.2],
     by rw [hmu]; linarith [h2.1]⟩
 
+/-- Mass-dependent two-loop QED contribution `A₂⁽⁴⁾(m_μ/m_e) = 1.094258311…`
+    from the electron vacuum-polarization loop inserted into the muon vertex
+    (Suura & Wichmann 1957; Petermann 1957; Elend 1966). -/
+def mg2_w6_muonMassDepTwoLoopCoeff : ℚ := 1094258311 / 10 ^ 9
+
+/-- Two-loop QED prediction for the muon anomalous magnetic moment:
+    `α/(2π) + (A₁⁽⁴⁾ + A₂⁽⁴⁾(m_μ/m_e)) · (α/π)²` evaluated at `alphaCODATA2022`. -/
+noncomputable def mg2_w6_muonTwoLoopSum : ℝ :=
+  alphaCODATA2022 / (2 * Real.pi) +
+    ((qedTwoLoopCoeff : ℝ) + (mg2_w6_muonMassDepTwoLoopCoeff : ℝ)) *
+      (alphaCODATA2022 / Real.pi) ^ 2
+
+/-- Including the positive electron-loop vacuum-polarization coefficient
+    `mg2_w6_muonMassDepTwoLoopCoeff` raises the two-loop muon QED prediction
+    `mg2_w6_muonTwoLoopSum` into `(0.00116554, 0.00116555)` inside
+    `MuonGMinus2Test.theoreticalBound`, reducing the one-loop residual against
+    both `muon_amu_fnal` and `muon_amu_sm` by an order of magnitude to `< 4 × 10⁻⁷`. -/
+theorem mg2_w6_two_loop_muon_qed_matches_derived :
+    mg2_w6_muonTwoLoopSum ∈
+      TestablePrediction.theoreticalBound (alpha := MuonGMinus2Test) ∧
+    alphaCODATA2022 / (2 * Real.pi) < mg2_w6_muonTwoLoopSum ∧
+    |(muon_amu_fnal.value : ℝ) - mg2_w6_muonTwoLoopSum| < 4 / 10 ^ 7 ∧
+    |(muon_amu_sm.value : ℝ) - mg2_w6_muonTwoLoopSum| < 4 / 10 ^ 7 := by
+  have h2 := two_loop_sum_in_band
+  have hα : alphaCODATA2022 = 10 ^ 9 / 137035999177 := by
+    unfold alphaCODATA2022
+    simp only [alpha_inverse_codata2022]
+    push_cast
+    norm_num
+  have hπ2pos : (0 : ℝ) < Real.pi ^ 2 := by positivity
+  have hmass_lo : (59039 / 10 ^ 10 : ℝ) <
+      (mg2_w6_muonMassDepTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 := by
+    rw [div_pow, ← mul_div_assoc, lt_div_iff₀ hπ2pos, hα]
+    simp only [mg2_w6_muonMassDepTwoLoopCoeff]
+    push_cast
+    nlinarith [Real.pi_gt_d6, Real.pi_lt_d6]
+  have hmass_hi : (mg2_w6_muonMassDepTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 <
+      59042 / 10 ^ 10 := by
+    rw [div_pow, ← mul_div_assoc, div_lt_iff₀ hπ2pos, hα]
+    simp only [mg2_w6_muonMassDepTwoLoopCoeff]
+    push_cast
+    nlinarith [Real.pi_gt_d6, Real.pi_lt_d6]
+  have hsplit : mg2_w6_muonTwoLoopSum =
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) +
+      (mg2_w6_muonMassDepTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 := by
+    unfold mg2_w6_muonTwoLoopSum
+    ring
+  have h1 := schwinger_term_in_band
+  have hfnal : (muon_amu_fnal.value : ℝ) = 116592059 / 100000000000 := by
+    simp [muon_amu_fnal]
+  have hsm : (muon_amu_sm.value : ℝ) = 116591810 / 100000000000 := by
+    simp [muon_amu_sm]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · change mg2_w6_muonTwoLoopSum ∈ Set.Icc (116 / 100000 : ℝ) (117 / 100000)
+    rw [Set.mem_Icc, hsplit]
+    constructor <;> linarith [h2.1, h2.2, hmass_lo, hmass_hi]
+  · rw [hsplit]
+    linarith [h1.2, h2.1, hmass_lo]
+  · rw [abs_lt, hfnal, hsplit]
+    constructor <;> linarith [h2.1, h2.2, hmass_lo, hmass_hi]
+  · rw [abs_lt, hsm, hsplit]
+    constructor <;> linarith [h2.1, h2.2, hmass_lo, hmass_hi]
+
+/-- Strict scale hierarchy from the 2020/2023 experimental-vs-SM tension
+    (`Δa_μ = 2.49 × 10⁻⁹`, exceeding `5.1σ` in quadrature) up to the post-two-loop
+    SM contribution (`a_μ^SM − a_μ^{(2)} > 3.6 × 10⁻⁷`) and the two-loop muon QED
+    shift (`a_μ^{(2)} − α/(2π) > 4.1 × 10⁻⁶`). -/
+theorem mg2_w6_anomaly_loop_hierarchy_matches_derived :
+    0 < (muon_amu_fnal.value : ℝ) - (muon_amu_sm.value : ℝ) ∧
+    (muon_amu_fnal.value : ℝ) - (muon_amu_sm.value : ℝ) <
+      (muon_amu_sm.value : ℝ) - mg2_w6_muonTwoLoopSum ∧
+    (muon_amu_sm.value : ℝ) - mg2_w6_muonTwoLoopSum <
+      mg2_w6_muonTwoLoopSum - alphaCODATA2022 / (2 * Real.pi) ∧
+    ((51 : ℝ) / 10) ^ 2 *
+        ((muon_amu_fnal.uncertainty : ℝ) ^ 2 + (muon_amu_sm.uncertainty : ℝ) ^ 2) ≤
+      ((muon_amu_fnal.value : ℝ) - (muon_amu_sm.value : ℝ)) ^ 2 ∧
+    TestablePrediction.isConsistent (alpha := MuonGMinus2Test) := by
+  have h1 := schwinger_term_in_band
+  have h2 := two_loop_sum_in_band
+  have hα : alphaCODATA2022 = 10 ^ 9 / 137035999177 := by
+    unfold alphaCODATA2022
+    simp only [alpha_inverse_codata2022]
+    push_cast
+    norm_num
+  have hπ2pos : (0 : ℝ) < Real.pi ^ 2 := by positivity
+  have hmass_lo : (59039 / 10 ^ 10 : ℝ) <
+      (mg2_w6_muonMassDepTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 := by
+    rw [div_pow, ← mul_div_assoc, lt_div_iff₀ hπ2pos, hα]
+    simp only [mg2_w6_muonMassDepTwoLoopCoeff]
+    push_cast
+    nlinarith [Real.pi_gt_d6, Real.pi_lt_d6]
+  have hmass_hi : (mg2_w6_muonMassDepTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 <
+      59042 / 10 ^ 10 := by
+    rw [div_pow, ← mul_div_assoc, div_lt_iff₀ hπ2pos, hα]
+    simp only [mg2_w6_muonMassDepTwoLoopCoeff]
+    push_cast
+    nlinarith [Real.pi_gt_d6, Real.pi_lt_d6]
+  have hsplit : mg2_w6_muonTwoLoopSum =
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) +
+      (mg2_w6_muonMassDepTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 := by
+    unfold mg2_w6_muonTwoLoopSum
+    ring
+  have hfnal : (muon_amu_fnal.value : ℝ) = 116592059 / 100000000000 := by
+    simp [muon_amu_fnal]
+  have hsm : (muon_amu_sm.value : ℝ) = 116591810 / 100000000000 := by
+    simp [muon_amu_sm]
+  refine ⟨by rw [hfnal, hsm]; norm_num,
+    by rw [hfnal, hsm, hsplit]; linarith [h2.2, hmass_hi],
+    by rw [hsm, hsplit]; linarith [h1.2, h2.1, hmass_lo],
+    muon_gminus2_five_sigma_derived.1,
+    muonGMinus2Test_consistent⟩
+
 #check muon_ae_schwinger_scale_matches_derived
 #check muon_electron_mass_shift_matches_derived
+#check mg2_w6_muonMassDepTwoLoopCoeff
+#check mg2_w6_muonTwoLoopSum
+#check mg2_w6_two_loop_muon_qed_matches_derived
+#check mg2_w6_anomaly_loop_hierarchy_matches_derived
 
 assert_pure_kernel muon_ae_schwinger_scale_matches_derived
 assert_pure_kernel muon_electron_mass_shift_matches_derived
+assert_pure_kernel mg2_w6_two_loop_muon_qed_matches_derived
+assert_pure_kernel mg2_w6_anomaly_loop_hierarchy_matches_derived
 
 end PhysProof
