@@ -607,12 +607,100 @@ theorem liv_grb221009a_time_delay_matches_derived :
     have hhi : ((0 : ℚ) : ℝ) + ((1 : ℚ) : ℝ) = 1 := by norm_num
     exact ⟨by linarith, by linarith⟩
 
+/-- Inverse time-of-flight LIV relation `E_QG = E · (L / c) / Δt` giving the
+    quantum-gravity energy scale implied by a photon energy `E`, light-travel
+    time `L_over_c = L / c`, and maximum arrival-time lag `delta_t`. -/
+noncomputable def lv_grb_w5_eqgLowerBoundFromLag (E delta_t L_over_c : ℝ) : ℝ :=
+  E * L_over_c / delta_t
+
+/-- Fractional velocity deficit `1 - v(E)/c = 1 - livDispersion (E_TeV · 10³) (E_QG_18 · 10¹⁸)`
+    for a photon of energy `E_TeV` (in TeV) and linear LIV scale `E_QG_18` (in `10¹⁸` GeV). -/
+noncomputable def lv_grb_w5_highEnergyVelocityDeficit (E_TeV E_QG_18 : ℝ) : ℝ :=
+  1 - livDispersion (E_TeV * 10 ^ 3) (E_QG_18 * 10 ^ 18)
+
+/-- Across the LHAASO 1σ photon-energy interval `grb221009a_photon_energy.interval`
+    (`[11, 15]` TeV) at unit lag `Δt = 1` s (`grb221009a_time_lag_bound.uncertainty`)
+    and cosmological baseline `L / c = 10¹⁵` s, the inverted quantum-gravity scale
+    `lv_grb_w5_eqgLowerBoundFromLag (E_TeV · 10³) 1 (10¹⁵)` lies in
+    `[11 · 10¹⁸, 15 · 10¹⁸]` GeV (enclosing `eqg_lower_bound_linear.value · 10¹⁸ = 12 · 10¹⁸` GeV),
+    with `EQGLowerBoundTest` and `GRBTimeLagBoundTest` consistent. -/
+theorem lv_grb_w5_eqg_inversion_matches_derived :
+    lv_grb_w5_eqgLowerBoundFromLag
+        ((grb221009a_photon_energy.value : ℝ) * 10 ^ 3)
+        (grb221009a_time_lag_bound.uncertainty : ℝ) (10 ^ 15) = 13 * 10 ^ 18 ∧
+    (eqg_lower_bound_linear.value : ℝ) * 10 ^ 18 ∈
+      Set.Icc (11 * 10 ^ 18 : ℝ) (15 * 10 ^ 18) ∧
+    (∀ E_TeV ∈ grb221009a_photon_energy.interval,
+      lv_grb_w5_eqgLowerBoundFromLag (E_TeV * 10 ^ 3)
+        (grb221009a_time_lag_bound.uncertainty : ℝ) (10 ^ 15) ∈
+        Set.Icc (11 * 10 ^ 18 : ℝ) (15 * 10 ^ 18)) ∧
+    TestablePrediction.isConsistent (alpha := EQGLowerBoundTest) ∧
+    TestablePrediction.isConsistent (alpha := GRBTimeLagBoundTest) := by
+  refine ⟨?_, ?_, ?_, eqgLowerBoundTest_consistent, grbTimeLagBoundTest_consistent⟩
+  · unfold lv_grb_w5_eqgLowerBoundFromLag
+    simp [grb221009a_photon_energy, grb221009a_time_lag_bound]
+    norm_num
+  · simp [eqg_lower_bound_linear]
+    norm_num
+  · intro E_TeV hE
+    rw [Measurement.interval, Set.mem_Icc] at hE
+    simp only [grb221009a_photon_energy] at hE
+    unfold lv_grb_w5_eqgLowerBoundFromLag
+    simp only [grb221009a_time_lag_bound]
+    rw [Set.mem_Icc]
+    push_cast at hE ⊢
+    constructor <;> linarith [hE.1, hE.2]
+
+/-- Across the Carpet-2 high-energy interval `grb221009a_photon_energy_high.interval`
+    (`[241, 261]` TeV) and every `E_QG_18 ≥ eqg_lower_bound_linear.value` (`12`),
+    the fractional velocity deficit `lv_grb_w5_highEnergyVelocityDeficit E_TeV E_QG_18`
+    equals `251 / (12 · 10¹⁵)` at the central values and lies in
+    `[0, 87 / (4 · 10¹⁵)]`, with `GRBPhotonEnergyHighTest` and `EQGLowerBoundTest`
+    consistent. -/
+theorem lv_grb_w5_high_energy_velocity_deficit_matches_derived :
+    lv_grb_w5_highEnergyVelocityDeficit
+        (grb221009a_photon_energy_high.value : ℝ)
+        (eqg_lower_bound_linear.value : ℝ) = 251 / (12 * 10 ^ 15) ∧
+    (∀ E_TeV E_QG_18 : ℝ,
+      E_TeV ∈ grb221009a_photon_energy_high.interval →
+      (eqg_lower_bound_linear.value : ℝ) ≤ E_QG_18 →
+      lv_grb_w5_highEnergyVelocityDeficit E_TeV E_QG_18 ∈
+        Set.Icc (0 : ℝ) (87 / (4 * 10 ^ 15))) ∧
+    TestablePrediction.isConsistent (alpha := GRBPhotonEnergyHighTest) ∧
+    TestablePrediction.isConsistent (alpha := EQGLowerBoundTest) := by
+  refine ⟨?_, ?_, grbPhotonEnergyHighTest_consistent, eqgLowerBoundTest_consistent⟩
+  · unfold lv_grb_w5_highEnergyVelocityDeficit
+    rw [livDispersion_deviation]
+    simp [grb221009a_photon_energy_high, eqg_lower_bound_linear]
+    norm_num
+  · intro E_TeV E_QG_18 hE hQ
+    rw [Measurement.interval, Set.mem_Icc] at hE
+    simp only [grb221009a_photon_energy_high] at hE
+    simp only [eqg_lower_bound_linear] at hQ
+    norm_num at hE hQ
+    unfold lv_grb_w5_highEnergyVelocityDeficit
+    rw [livDispersion_deviation, Set.mem_Icc]
+    have hQ_pos : (0 : ℝ) < E_QG_18 * 10 ^ 18 := by nlinarith
+    have hE_nn : (0 : ℝ) ≤ E_TeV * 10 ^ 3 := by nlinarith
+    refine ⟨div_nonneg hE_nn hQ_pos.le, ?_⟩
+    rw [div_le_iff₀ hQ_pos]
+    nlinarith
+
+example : lv_grb_w5_eqgLowerBoundFromLag (13 * 10 ^ 3) 1 (10 ^ 15) = 13 * 10 ^ 18 := by
+  unfold lv_grb_w5_eqgLowerBoundFromLag; norm_num
+
 #check livTimeDelay
+#check lv_grb_w5_eqgLowerBoundFromLag
+#check lv_grb_w5_highEnergyVelocityDeficit
 #check liv_grb221009a_velocity_deficit_matches_derived
 #check liv_grb221009a_time_delay_matches_derived
+#check lv_grb_w5_eqg_inversion_matches_derived
+#check lv_grb_w5_high_energy_velocity_deficit_matches_derived
 
 assert_pure_kernel liv_grb221009a_velocity_deficit_matches_derived
 assert_pure_kernel liv_grb221009a_time_delay_matches_derived
+assert_pure_kernel lv_grb_w5_eqg_inversion_matches_derived
+assert_pure_kernel lv_grb_w5_high_energy_velocity_deficit_matches_derived
 
 /-! ## Sorry / axiom regression guards -/
 

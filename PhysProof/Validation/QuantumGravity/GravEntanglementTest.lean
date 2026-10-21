@@ -604,11 +604,85 @@ theorem bmv_differential_phase_matches_derived :
     push_cast
     norm_num
 
+/-- Closer-branch (`RL`) differential entangling phase
+    `Δφ_RL = (G m² τ / ħ) · (1 / (d - Δx) - 1 / d)` at Bose et al.'s
+    interferometer design point (`d = 450 µm`, `Δx = bmv_superposition_separation.value = 250 µm`,
+    `τ = 5 / 2` s). -/
+noncomputable def grav_ent_w5_bmvBranchPhaseRL_derived : ℚ :=
+  (gravitational_constant_scaled.value / 10 ^ 11) *
+    (bmv_test_mass.value / 10 ^ 14) ^ 2 * (5 / 2) /
+    (1054571817 / 10 ^ 43) *
+    (1 / (450 / 10 ^ 6 - bmv_superposition_separation.value / 10 ^ 6) -
+     1 / (450 / 10 ^ 6))
+
+/-- Linear-in-time Newtonian entangling phase scaling
+    `φ(t) = bmvNewtonianPhase_derived · (t / bmv_required_coherence_time.value)`
+    as a function of interferometer coherence time `t` (in seconds). -/
+noncomputable def grav_ent_w5_bmvPhaseLinearInTime (t_sec : ℝ) : ℝ :=
+  (bmvNewtonianPhase_derived : ℝ) * (t_sec / (bmv_required_coherence_time.value : ℝ))
+
+/-- The closer-branch (`RL`) differential entangling phase
+    `grav_ent_w5_bmvBranchPhaseRL_derived` evaluates to
+    `4171437500 / 9491146353 ≈ 0.4395 rad` (matching Bose et al.'s `≈ 0.44 rad`),
+    lies inside the `BMVDetectabilityTest` `[0.1, 10]` rad band, strictly exceeds
+    the total branch sum `bmvDifferentialPhase_derived` (since `Δφ_LR < 0`), and
+    is consistent with `BMVDetectabilityTest` and `BMVSeparationTest`. -/
+theorem grav_ent_w5_bmv_branch_rl_phase_matches_derived :
+    grav_ent_w5_bmvBranchPhaseRL_derived = 4171437500 / 9491146353 ∧
+    (grav_ent_w5_bmvBranchPhaseRL_derived : ℝ) ∈ Set.Icc (1 / 10 : ℝ) 10 ∧
+    (bmvDifferentialPhase_derived : ℝ) < (grav_ent_w5_bmvBranchPhaseRL_derived : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := BMVDetectabilityTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVSeparationTest) := by
+  have hRL : grav_ent_w5_bmvBranchPhaseRL_derived = 4171437500 / 9491146353 := by
+    unfold grav_ent_w5_bmvBranchPhaseRL_derived
+    simp only [gravitational_constant_scaled, bmv_test_mass, bmv_superposition_separation]
+    norm_num
+  refine ⟨hRL, ?_, ?_, bmvDetectabilityTest_consistent, bmvSeparationTest_consistent⟩
+  · rw [hRL, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · rw [bmvDifferentialPhase_derived_eq, hRL]
+    push_cast
+    norm_num
+
+/-- At the design coherence time `bmv_required_coherence_time.value` (`2` s),
+    `grav_ent_w5_bmvPhaseLinearInTime` recovers `bmvNewtonianPhase_derived`, and
+    across every coherence time `t_sec ∈ [1, 10]` s inside the `BMVCoherenceTimeTest`
+    regime, the accumulated phase remains inside the detectable-entanglement
+    band `[0.1, 10]` rad, with `BMVCoherenceTimeTest` and `BMVTestMassTest`
+    consistent. -/
+theorem grav_ent_w5_bmv_coherence_scaling_matches_derived :
+    grav_ent_w5_bmvPhaseLinearInTime (bmv_required_coherence_time.value : ℝ) =
+      (bmvNewtonianPhase_derived : ℝ) ∧
+    (∀ t_sec ∈ Set.Icc (1 : ℝ) 10,
+      grav_ent_w5_bmvPhaseLinearInTime t_sec ∈ Set.Icc (1 / 10 : ℝ) 10) ∧
+    TestablePrediction.isConsistent (alpha := BMVCoherenceTimeTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVTestMassTest) := by
+  refine ⟨?_, ?_, bmvCoherenceTimeTest_consistent, bmvTestMassTest_consistent⟩
+  · unfold grav_ent_w5_bmvPhaseLinearInTime
+    simp [bmv_required_coherence_time]
+  · intro t_sec ht
+    rw [Set.mem_Icc] at ht ⊢
+    unfold grav_ent_w5_bmvPhaseLinearInTime
+    rw [bmvNewtonianPhase_derived_eq]
+    simp only [bmv_required_coherence_time]
+    push_cast
+    constructor <;> linarith [ht.1, ht.2]
+
+example : grav_ent_w5_bmvBranchPhaseRL_derived = 4171437500 / 9491146353 :=
+  grav_ent_w5_bmv_branch_rl_phase_matches_derived.1
+
+#check grav_ent_w5_bmvBranchPhaseRL_derived
+#check grav_ent_w5_bmvPhaseLinearInTime
 #check bmv_newtonian_phase_matches_derived
 #check bmv_differential_phase_matches_derived
+#check grav_ent_w5_bmv_branch_rl_phase_matches_derived
+#check grav_ent_w5_bmv_coherence_scaling_matches_derived
 
 assert_pure_kernel bmv_newtonian_phase_matches_derived
 assert_pure_kernel bmv_differential_phase_matches_derived
+assert_pure_kernel grav_ent_w5_bmv_branch_rl_phase_matches_derived
+assert_pure_kernel grav_ent_w5_bmv_coherence_scaling_matches_derived
 
 /-! ## Sorry / axiom regression guards -/
 
