@@ -761,16 +761,73 @@ theorem fqhe_val_partition_noise_inference_matches_derived (M : Trials Ω ι)
   rw [M.inferred_charge_eq hn (by norm_num) hT hp hp1]
   norm_num [Measurement.interval, laughlin_1983_fqhe_fractional_charge_third]
 
+/-- **Derived Laughlin vs. Moore–Read flux-pumping separation & cross-interval exclusion bridge
+    (`fqhe_val_w1_flux_pumping_charge_difference_matches_derived`):**
+    For all nonzero `e, h`, the Laughlin full-flux pumped charge ratio `1/3` and
+    Moore–Read half-flux pumped charge ratio `1/4` differ by `1/12` with ratio `4/3`,
+    each is excluded from the other experiment's 1σ interval, and the de Picciotto
+    (`ν = 1/3`) and Dolev (`ν = 5/2`) 1σ intervals are separated by a positive gap `1/25`. -/
+theorem fqhe_val_w1_flux_pumping_charge_difference_matches_derived
+    (e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0) :
+    pumpedCharge (1 / 3) e h / e - pumpedChargeHalfFlux (1 / 2) e h / e = 1 / 12 ∧
+    (pumpedCharge (1 / 3) e h / e) / (pumpedChargeHalfFlux (1 / 2) e h / e) = 4 / 3 ∧
+    pumpedChargeHalfFlux (1 / 2) e h / e ∉
+      depicciotto_1997_fqhe_quasiparticle_charge_third.interval ∧
+    pumpedCharge (1 / 3) e h / e ∉
+      dolev_2008_fqhe_quasiparticle_charge_quarter.interval ∧
+    ((depicciotto_1997_fqhe_quasiparticle_charge_third.value : ℝ) -
+      depicciotto_1997_fqhe_quasiparticle_charge_third.uncertainty) -
+    ((dolev_2008_fqhe_quasiparticle_charge_quarter.value : ℝ) +
+      dolev_2008_fqhe_quasiparticle_charge_quarter.uncertainty) = 1 / 25 := by
+  rw [laughlin_third_quasiparticle_charge e h he hh,
+      mooreRead_quarter_charge e h he hh]
+  refine ⟨by norm_num, by norm_num, ?_, ?_, ?_⟩
+  · norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third]
+  · norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+  · norm_num [depicciotto_1997_fqhe_quasiparticle_charge_third,
+      dolev_2008_fqhe_quasiparticle_charge_quarter]
+
+/-- **Concrete `independentPair (1/2)` Fano-factor recovery & correlated counterfeit exclusion bridge
+    (`fqhe_val_w1_independent_pair_fano_ratio_matches_derived`):**
+    On the canonical two-trial independent Bernoulli ensemble `independentPair (1/2)`,
+    the `q = 1/3` transmitted current is `1/3` and finite-window partition noise is `1/9`,
+    recovering `inferredCharge = 1/3` and `1/4 = dolev.value` for `q = 1/4`, whereas the
+    perfectly correlated two-trial counterfeit charge `2/3` is excluded from
+    `depicciotto_1997_fqhe_quasiparticle_charge_third.interval`. -/
+theorem fqhe_val_w1_independent_pair_fano_ratio_matches_derived :
+    let M := independentPair (1 / 2) (by norm_num) (by norm_num)
+    M.current (1 / 3) 1 = 1 / 3 ∧
+    M.windowNoise (1 / 3) 1 = 1 / 9 ∧
+    inferredCharge (M.windowNoise (1 / 3) 1) (M.current (1 / 3) 1) M.p = 1 / 3 ∧
+    inferredCharge (M.windowNoise (1 / 4) 1) (M.current (1 / 4) 1) M.p =
+      (dolev_2008_fqhe_quasiparticle_charge_quarter.value : ℝ) ∧
+    (2 / 3 : ℝ) ∉ depicciotto_1997_fqhe_quasiparticle_charge_third.interval := by
+  dsimp
+  have hcur : (independentPair (1 / 2) (by norm_num) (by norm_num)).current (1 / 3) 1 = 1 / 3 := by
+    rw [Trials.current, Trials.mean_charge]
+    norm_num [independentPair]
+  have hnoise : (independentPair (1 / 2) (by norm_num) (by norm_num)).windowNoise (1 / 3) 1 = 1 / 9 := by
+    rw [Trials.partition_noise, hcur]
+    norm_num [independentPair]
+  refine ⟨hcur, hnoise, independent_fractional_controls.1, ?_, ?_⟩
+  · rw [independent_fractional_controls.2, dolev_2008_fqhe_quasiparticle_charge_quarter_value]
+    norm_num
+  · norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third]
+
 example : pumpedCharge (1 / 3) 1 1 / 1 ∈ laughlin_1983_fqhe_fractional_charge_third.interval :=
   (fqhe_val_flux_pumping_bands_matches_derived 1 1 one_ne_zero one_ne_zero).1
 
 #check fqhe_val_flux_pumping_bands_matches_derived
 #check fqhe_val_partition_noise_inference_matches_derived
+#check fqhe_val_w1_flux_pumping_charge_difference_matches_derived
+#check fqhe_val_w1_independent_pair_fano_ratio_matches_derived
 
 assert_pure_kernel laughlin_fraction_matches_derived
 assert_pure_kernel dolev_fraction_matches_derived
 assert_pure_kernel fqhe_val_flux_pumping_bands_matches_derived
 assert_pure_kernel fqhe_val_partition_noise_inference_matches_derived
+assert_pure_kernel fqhe_val_w1_flux_pumping_charge_difference_matches_derived
+assert_pure_kernel fqhe_val_w1_independent_pair_fano_ratio_matches_derived
 end FQHEPartitionNoiseBridge
 
 end PhysProof

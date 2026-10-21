@@ -166,11 +166,46 @@ theorem cas_fin_w6_populated_margin_enclosure_matches_derived :
     (by norm_num) (by norm_num) (by norm_num) hmarg
   exact ⟨hint, hmarg, hpos⟩
 
+/-- For `quadraticForce 0 1 2 0`, the force remainder at `-x` is `x²`, the
+balanced torque remainder relative to the tangent spring is `-x²` (attaining
+magnitude `1/100` at `x = 1/10`), and the opposite one-sided secant gradients at
+`±1/10` differ by `1/5`. -/
+theorem cas_fin_w1_torque_and_force_remainder_sharpness_matches_derived (x : ℝ) :
+    forceRemainder (quadraticForce 0 1 2 0) 0 (-x) = x ^ 2 ∧
+    torque 4 1 0 (quadraticForce 0 1 2 0) x +
+      stiffness 4 1 (deriv (quadraticForce 0 1 2 0) 0) * x = -x ^ 2 ∧
+    |torque 4 1 0 (quadraticForce 0 1 2 0) (1 / 10) +
+      stiffness 4 1 (deriv (quadraticForce 0 1 2 0) 0) * (1 / 10)| = 1 / 100 ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (-1 / 10) -
+      secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 10) = 1 / 5 := by
+  rw [zero_amplitude_control.2.2]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [quadratic_remainder]; ring
+  · unfold torque stiffness quadraticForce; ring
+  · norm_num [torque, stiffness, quadraticForce]
+  · norm_num [secantGradient, torque, quadraticForce]
+
+/-- At the negative excursion `x = -1/10`, the secant gradient `11/10` encloses
+`deriv (quadraticForce 0 1 2 0) 0 = 1` at the lower endpoint of `[1, 6/5]`, dual
+to the positive-excursion upper endpoint of `[4/5, 1]`. -/
+theorem cas_fin_w1_negative_excursion_enclosure_matches_derived :
+    deriv (quadraticForce 0 1 2 0) 0 ∈
+      Set.Icc (secantGradient (quadraticForce 0 1 2 0) 4 1 0 (-1 / 10) - 2 * 1 * (1 / 10) / 2)
+        (secantGradient (quadraticForce 0 1 2 0) 4 1 0 (-1 / 10) + 2 * 1 * (1 / 10) / 2) ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (-1 / 10) - 2 * 1 * (1 / 10) / 2 =
+      deriv (quadraticForce 0 1 2 0) 0 ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 10) + 2 * 1 * (1 / 10) / 2 =
+      deriv (quadraticForce 0 1 2 0) 0 := by
+  rw [zero_amplitude_control.2.2, opposite_excursion_control.1, opposite_excursion_control.2.1]
+  norm_num [Set.mem_Icc]
+
 #check tangent_gradient_interval
 #check casimir_secant_enclosure_matches_derived
 #check casimir_symmetric_gradient_matches_derived
 #check cas_fin_w6_quadratic_secant_midpoint_matches_derived
 #check cas_fin_w6_populated_margin_enclosure_matches_derived
+#check cas_fin_w1_torque_and_force_remainder_sharpness_matches_derived
+#check cas_fin_w1_negative_excursion_enclosure_matches_derived
 example : (0 : ℝ) < 1/10 := by norm_num
 assert_pure_kernel amplitude_gradient_bound
 assert_pure_kernel tangent_gradient_interval
@@ -183,5 +218,7 @@ assert_pure_kernel casimir_secant_enclosure_matches_derived
 assert_pure_kernel casimir_symmetric_gradient_matches_derived
 assert_pure_kernel cas_fin_w6_quadratic_secant_midpoint_matches_derived
 assert_pure_kernel cas_fin_w6_populated_margin_enclosure_matches_derived
+assert_pure_kernel cas_fin_w1_torque_and_force_remainder_sharpness_matches_derived
+assert_pure_kernel cas_fin_w1_negative_excursion_enclosure_matches_derived
 
 end PhysProof.CasimirFiniteMotionBridge

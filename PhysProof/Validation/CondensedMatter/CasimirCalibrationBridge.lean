@@ -178,6 +178,40 @@ theorem cas_cal_w6_numerator_lever_decomposition_matches_derived :
     by norm_num [numeratorError, exampleNominal, exampleTolerance],
     numerator_error exampleNominal exampleActual exampleTolerance four_error_example.1⟩
 
+/-- Small lever arm `b > 0` amplifies a spring perturbation `b` into an inferred
+gradient shift `1 / b`, while distinct apparatus tuples `(1, 4, 1, 1)` and
+`(2, 10, 2, 1)` share the exact same resonance frequency `1` yet yield gradients
+`3` and `2` differing by `1`. -/
+theorem cas_cal_w1_lever_amplification_and_nonidentifiability_matches_derived
+    (b : ℝ) (hb : 0 < b) :
+    |inferredGradient 1 (2 + b) b 1 - inferredGradient 1 2 b 1| = 1 / b ∧
+    inferredGradient 1 4 1 1 = 3 ∧
+    inferredGradient 2 10 2 1 = 2 ∧
+    frequency 1 (stiffness 4 1 3) = frequency 2 (stiffness 10 2 2) ∧
+    |inferredGradient 2 10 2 1 - inferredGradient 1 4 1 1| = 1 := by
+  refine ⟨(small_lever_amplification b hb).2,
+    calibration_nonidentifiable.1,
+    calibration_nonidentifiable.2.1,
+    by norm_num [frequency, stiffness],
+    frequency_only_control.2⟩
+
+/-- The calibrated interval around `gradient exampleNominal = 3` with lever floor
+`9/10` has exact rational endpoints `[98919/65610, 294741/65610]`, enclosing
+`gradient exampleActual = 2769/1210` with slack `619821/793881` between the
+worst-case bound `97911/65610` and actual deviation `861/1210`. -/
+theorem cas_cal_w1_explicit_calibrated_endpoints_matches_derived :
+    gradient exampleNominal = 3 ∧
+    gradient exampleNominal - errorBound exampleNominal exampleTolerance (9 / 10) =
+      98919 / 65610 ∧
+    gradient exampleNominal + errorBound exampleNominal exampleTolerance (9 / 10) =
+      294741 / 65610 ∧
+    gradient exampleActual ∈ Set.Icc (98919 / 65610 : ℝ) (294741 / 65610) ∧
+    errorBound exampleNominal exampleTolerance (9 / 10) -
+      |gradient exampleActual - gradient exampleNominal| = 619821 / 793881 := by
+  norm_num [exampleNominal, exampleActual, exampleTolerance,
+    TorsionalCalibration.gradient, inferredGradient, errorBound, numeratorError,
+    numerator, Set.mem_Icc]
+
 example : mode 1 (11/10) 0 = 1 := by simp [mode]
 #check casimir_matches_qft
 #check calibrated_gradient_interval
@@ -185,6 +219,8 @@ example : mode 1 (11/10) 0 = 1 := by simp [mode]
 #check casimir_four_error_bound_matches_derived
 #check cas_cal_w6_synthetic_calibration_enclosure_matches_derived
 #check cas_cal_w6_numerator_lever_decomposition_matches_derived
+#check cas_cal_w1_lever_amplification_and_nonidentifiability_matches_derived
+#check cas_cal_w1_explicit_calibrated_endpoints_matches_derived
 assert_pure_kernel gradient_from_dynamics
 assert_pure_kernel calibrated_gradient_interval
 assert_pure_kernel positive_gradient_of_margin
@@ -196,4 +232,6 @@ assert_pure_kernel casimir_calibrated_gradient_matches_derived
 assert_pure_kernel casimir_four_error_bound_matches_derived
 assert_pure_kernel cas_cal_w6_synthetic_calibration_enclosure_matches_derived
 assert_pure_kernel cas_cal_w6_numerator_lever_decomposition_matches_derived
+assert_pure_kernel cas_cal_w1_lever_amplification_and_nonidentifiability_matches_derived
+assert_pure_kernel cas_cal_w1_explicit_calibrated_endpoints_matches_derived
 end PhysProof.CasimirCalibrationBridge
