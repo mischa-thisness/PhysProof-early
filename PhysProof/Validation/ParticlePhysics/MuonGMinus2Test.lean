@@ -656,16 +656,84 @@ theorem mg2_w6_anomaly_loop_hierarchy_matches_derived :
     muon_gminus2_five_sigma_derived.1,
     muonGMinus2Test_consistent⟩
 
+/-- **Net two-loop muon QED coefficient and muon–electron magnetic anomaly splitting lock.**
+    Proves that the net two-loop muon QED coefficient `qedTwoLoopCoeff + mg2_w6_muonMassDepTwoLoopCoeff`
+    equals `+765779345421 / 10 ^ 12` (reversing the negative sign of the universal two-loop
+    coefficient `qedTwoLoopCoeff = -328478965579 / 10 ^ 12`), that the two-loop muon-minus-electron
+    QED difference equals the pure electron-loop vacuum-polarization term
+    `mg2_w6_muonMassDepTwoLoopCoeff * (alphaCODATA2022 / π) ^ 2` (with both universal
+    1-loop and 2-loop terms canceling), and that this mass-dependent two-loop term matches
+    the measured difference `muon_amu_fnal.value - electron_ae_measured.value = 626840941 / 10 ^ 14`
+    to within `5 × 10⁻⁷`. -/
+theorem mg2_w9_net_two_loop_coeff_and_muon_electron_splitting_matches_derived :
+    qedTwoLoopCoeff + mg2_w6_muonMassDepTwoLoopCoeff = 765779345421 / 10 ^ 12 ∧
+    mg2_w6_muonTwoLoopSum -
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) =
+      (mg2_w6_muonMassDepTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 ∧
+    (muon_amu_fnal.value : ℝ) - (electron_ae_measured.value : ℝ) =
+      626840941 / 10 ^ 14 ∧
+    |((muon_amu_fnal.value : ℝ) - (electron_ae_measured.value : ℝ)) -
+      (mg2_w6_muonTwoLoopSum -
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2))| < 5 / 10 ^ 7 := by
+  have hshift := muon_electron_mass_shift_matches_derived
+  have hm2 := (abs_lt.mp mg2_w6_two_loop_muon_qed_matches_derived.2.2.1)
+  have hdiff : (muon_amu_fnal.value : ℝ) - (electron_ae_measured.value : ℝ) =
+      626840941 / 10 ^ 14 := by
+    simp only [muon_amu_fnal, electron_ae_measured]
+    norm_num
+  refine ⟨?_, ?_, hdiff, ?_⟩
+  · unfold qedTwoLoopCoeff mg2_w6_muonMassDepTwoLoopCoeff
+    norm_num
+  · unfold mg2_w6_muonTwoLoopSum
+    ring
+  · rw [abs_lt, hdiff]
+    constructor <;> linarith [hshift.2.2.1, hshift.2.2.2, hm2.1, hm2.2]
+
+/-- **Exact 2020/2023 experimental-vs-SM 1σ separation gap, quadrature variance, and SM post-Schwinger bracket.**
+    Proves that the 1σ lower edge of `muon_amu_fnal` sits strictly above the 1σ upper edge
+    of `muon_amu_sm` by `184 × 10⁻¹¹`, locks the central-value discrepancy `249 × 10⁻¹¹`
+    and quadrature variance `2333 × 10⁻²²`, brackets the SM post-Schwinger higher-order
+    contribution `muon_amu_sm.value - α/(2π)` in `(4.4181 × 10⁻⁶, 4.5181 × 10⁻⁶)`, and
+    conjoins `muon_amu_sm_consistent_with_qed_band` and `muon_gminus2_tension`. -/
+theorem mg2_w9_sm_discrepancy_and_schwinger_gap_matches_derived :
+    ((muon_amu_fnal.value : ℝ) - muon_amu_fnal.uncertainty) -
+      ((muon_amu_sm.value : ℝ) + muon_amu_sm.uncertainty) = 184 / 10 ^ 11 ∧
+    (muon_amu_fnal.value : ℝ) - (muon_amu_sm.value : ℝ) = 249 / 10 ^ 11 ∧
+    (muon_amu_fnal.uncertainty : ℝ) ^ 2 + (muon_amu_sm.uncertainty : ℝ) ^ 2 =
+      2333 / 10 ^ 22 ∧
+    (44181 / 10 ^ 10 : ℝ) <
+      (muon_amu_sm.value : ℝ) - alphaCODATA2022 / (2 * Real.pi) ∧
+    (muon_amu_sm.value : ℝ) - alphaCODATA2022 / (2 * Real.pi) <
+      45181 / 10 ^ 10 ∧
+    muon_amu_sm.consistentWith
+      (TestablePrediction.theoreticalBound (alpha := MuonGMinus2Test)) ∧
+    muon_amu_sm.disjointFrom muon_amu_fnal := by
+  have h1 := schwinger_term_in_band
+  have hsm : (muon_amu_sm.value : ℝ) = 116591810 / 100000000000 := by
+    simp [muon_amu_sm]
+  refine ⟨?_, ?_, ?_, ?_, ?_, muon_amu_sm_consistent_with_qed_band, muon_gminus2_tension⟩
+  · simp only [muon_amu_fnal, muon_amu_sm]; norm_num
+  · simp only [muon_amu_fnal, muon_amu_sm]; norm_num
+  · simp only [muon_amu_fnal, muon_amu_sm]; norm_num
+  · rw [hsm]; linarith [h1.2]
+  · rw [hsm]; linarith [h1.1]
+
 #check muon_ae_schwinger_scale_matches_derived
 #check muon_electron_mass_shift_matches_derived
 #check mg2_w6_muonMassDepTwoLoopCoeff
 #check mg2_w6_muonTwoLoopSum
 #check mg2_w6_two_loop_muon_qed_matches_derived
 #check mg2_w6_anomaly_loop_hierarchy_matches_derived
+#check mg2_w9_net_two_loop_coeff_and_muon_electron_splitting_matches_derived
+#check mg2_w9_sm_discrepancy_and_schwinger_gap_matches_derived
 
 assert_pure_kernel muon_ae_schwinger_scale_matches_derived
 assert_pure_kernel muon_electron_mass_shift_matches_derived
 assert_pure_kernel mg2_w6_two_loop_muon_qed_matches_derived
 assert_pure_kernel mg2_w6_anomaly_loop_hierarchy_matches_derived
+assert_pure_kernel mg2_w9_net_two_loop_coeff_and_muon_electron_splitting_matches_derived
+assert_pure_kernel mg2_w9_sm_discrepancy_and_schwinger_gap_matches_derived
 
 end PhysProof

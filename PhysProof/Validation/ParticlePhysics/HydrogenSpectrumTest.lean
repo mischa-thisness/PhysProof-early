@@ -622,6 +622,72 @@ theorem hydrogen_ionization_dirac_sandwich :
     proton_mass_mev, electron_mass_mev]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num
 
+/-- **Ritz combination principle and scale-invariant Balmer-α / Lyman-α wavelength ratio lock.**
+    Proves that on the computable Bohr ladder `hydrogenTransition 3 1 = hydrogenTransition 3 2 + hydrogenTransition 2 1 = 8/9 · E_R`,
+    that both the reduced-mass and infinite-mass Balmer-α to Lyman-α wavelength ratios equal
+    `27 / 5 = 5.4` (with `hc/e`, `E_R`, and `μ/m_e` canceling exactly), and that the NIST
+    vacuum wavelength ratio `hydrogen_balmer_alpha_nist.value / hydrogen_lyman_alpha_nist.value`
+    agrees with `27 / 5` to within `2 × 10⁻⁵`, conjoined with `LymanAlphaReducedMassTest` and
+    `BalmerAlphaReducedMassTest` consistency. -/
+theorem hspec_w9_reduced_mass_wavelength_ratio_and_ritz_matches_derived :
+    hydrogenTransition 3 1 = hydrogenTransition 3 2 + hydrogenTransition 2 1 ∧
+    hydrogenTransition 3 1 = 8 / 9 * rydbergEnergy_eV ∧
+    balmerAlpha_reducedMass_nm / lymanAlpha_reducedMass_nm = 27 / 5 ∧
+    balmerAlpha_bohr_nm / lymanAlpha_bohr_nm = 27 / 5 ∧
+    0 < (27 / 5 : ℚ) - hydrogen_balmer_alpha_nist.value / hydrogen_lyman_alpha_nist.value ∧
+    (27 / 5 : ℚ) - hydrogen_balmer_alpha_nist.value / hydrogen_lyman_alpha_nist.value <
+      2 / 10 ^ 5 ∧
+    TestablePrediction.isConsistent (alpha := LymanAlphaReducedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BalmerAlphaReducedMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    lymanAlphaReducedMassTest_consistent, balmerAlphaReducedMassTest_consistent⟩
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · unfold balmerAlpha_reducedMass_nm lymanAlpha_reducedMass_nm hcOverE_eVnm reducedMassFactor
+    simp only [proton_mass_mev, electron_mass_mev]
+    norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · unfold balmerAlpha_bohr_nm lymanAlpha_bohr_nm hcOverE_eVnm
+    norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · simp only [hydrogen_balmer_alpha_nist, hydrogen_lyman_alpha_nist]
+    norm_num
+  · simp only [hydrogen_balmer_alpha_nist, hydrogen_lyman_alpha_nist]
+    norm_num
+
+/-- **Four-rung ionization energy ladder and reduced-mass wavelength scaling lock.**
+    Proves the exact reduced-mass scaling relations
+    `lymanAlpha_bohr_nm = lymanAlpha_reducedMass_nm * reducedMassFactor` and
+    `balmerAlpha_bohr_nm = balmerAlpha_reducedMass_nm * reducedMassFactor`, establishes
+    the strict ordering of the ionization energy ladder
+    `ionization_reducedMass_codata_eV < hydrogen_ionization_nist.value < ionization_dirac_codata_eV < rydbergEnergy_codata_eV < rydbergEnergy_eV`,
+    and conjoins `hydrogenIonizationReducedMassTest_consistent` and
+    `ionization_infiniteMass_bohr_falsified`. -/
+theorem hspec_w9_ionization_dirac_ladder_and_reduced_mass_matches_derived :
+    lymanAlpha_bohr_nm = lymanAlpha_reducedMass_nm * reducedMassFactor ∧
+    balmerAlpha_bohr_nm = balmerAlpha_reducedMass_nm * reducedMassFactor ∧
+    ionization_reducedMass_codata_eV < hydrogen_ionization_nist.value ∧
+    hydrogen_ionization_nist.value < ionization_dirac_codata_eV ∧
+    ionization_dirac_codata_eV < rydbergEnergy_codata_eV ∧
+    rydbergEnergy_codata_eV < rydbergEnergy_eV ∧
+    TestablePrediction.isConsistent (alpha := HydrogenIonizationReducedMassTest) ∧
+    ¬ hydrogen_ionization_nist.consistentWith (Set.Icc (13605292 / 10 ^ 6) (13606108 / 10 ^ 6)) := by
+  refine ⟨?_, ?_, hydrogen_ionization_dirac_sandwich.1,
+    hydrogen_ionization_dirac_sandwich.2.1, ?_, ?_,
+    hydrogenIonizationReducedMassTest_consistent,
+    ionization_infiniteMass_bohr_falsified⟩
+  · unfold lymanAlpha_bohr_nm lymanAlpha_reducedMass_nm hcOverE_eVnm reducedMassFactor
+    simp only [proton_mass_mev, electron_mass_mev]
+    norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · unfold balmerAlpha_bohr_nm balmerAlpha_reducedMass_nm hcOverE_eVnm reducedMassFactor
+    simp only [proton_mass_mev, electron_mass_mev]
+    norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · unfold ionization_dirac_codata_eV ionization_reducedMass_codata_eV rydbergEnergy_codata_eV
+      reducedMassFactor eOverH_HzPerEV
+    simp only [rydbergFrequency, alpha_inverse_codata2022, proton_mass_mev, electron_mass_mev]
+    norm_num
+  · unfold rydbergEnergy_codata_eV eOverH_HzPerEV rydbergEnergy_eV
+    simp only [rydbergFrequency]
+    norm_num
+
 /-! ## Type checks and guards -/
 
 #check hcOverE_eVnm
@@ -641,6 +707,8 @@ theorem hydrogen_ionization_dirac_sandwich :
 #check ionization_infiniteMass_bohr_falsified
 #check infiniteMass_bohr_theory_refuted_by_lymanAlpha
 #check hydrogen_ionization_dirac_sandwich
+#check hspec_w9_reduced_mass_wavelength_ratio_and_ritz_matches_derived
+#check hspec_w9_ionization_dirac_ladder_and_reduced_mass_matches_derived
 
 assert_no_sorry rydbergEnergy_eV_matches_derived
 assert_no_sorry hydrogen_lyman_alpha_matches_derived
@@ -650,6 +718,7 @@ assert_no_sorry hydrogenIonizationReducedMassTest_consistent
 assert_no_sorry lymanAlpha_infiniteMass_bohr_falsified
 assert_no_sorry hydrogen_ionization_dirac_sandwich
 assert_pure_kernel rydbergEnergy_eV_matches_derived
+assert_pure_kernel hydrogen_ground_state_matches_derived
 assert_pure_kernel hydrogen_lyman_alpha_matches_derived
 assert_pure_kernel hydrogen_balmer_alpha_matches_derived
 assert_pure_kernel lymanAlpha_reducedMass_band_lock
@@ -660,5 +729,7 @@ assert_pure_kernel lymanAlpha_infiniteMass_bohr_falsified
 assert_pure_kernel balmerAlpha_infiniteMass_bohr_falsified
 assert_pure_kernel ionization_infiniteMass_bohr_falsified
 assert_pure_kernel hydrogen_ionization_dirac_sandwich
+assert_pure_kernel hspec_w9_reduced_mass_wavelength_ratio_and_ritz_matches_derived
+assert_pure_kernel hspec_w9_ionization_dirac_ladder_and_reduced_mass_matches_derived
 
 end PhysProof
