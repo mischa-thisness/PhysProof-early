@@ -784,6 +784,60 @@ example : ((weihs1998_chsh.value : ℝ) + weihs1998_chsh.uncertainty) ^ 2 ≤
     ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 :=
   (chsh_corpus_pauli_sq_window_matches_derived.2.2 weihs1998_chsh (by simp [chshCorpus])).1
 
+open scoped Kronecker Matrix Matrix.Norms.L2Operator in
+/-- **Derived Pauli commutator obstruction and Weihs ceiling margin.**
+    (1) `(A0 * A1 - A1 * A0) * (B0 * B1 - B1 * B0) = (-4 : ℂ) • (σY ⊗ₖ σY)` — the concrete
+    su(2) commutator obstruction (`chsh_obstruction`);
+    (2) `(σY ⊗ₖ σY) *ᵥ chshMaxVec = chshMaxVec` — the off-diagonal Bell state is a `+1`
+    eigenvector of the obstruction factor (`σYσY_mulVec_chshMaxVec`);
+    (3) the highest-S datum in the corpus (`weihs1998_chsh`, 1σ ceiling `11/4`) has squared
+    1σ ceiling `121/16`, strictly below `‖chshOp‖ ^ 2 = 8` by `7/16`, while every
+    `m ∈ chshCorpus` is consistent with `Set.Ioc 2 ‖chshOp‖`. -/
+theorem chsh_corpus_commutator_obstruction_matches_derived :
+    (PhysProof.Quantum.PauliCHSH.A0 * PhysProof.Quantum.PauliCHSH.A1 -
+      PhysProof.Quantum.PauliCHSH.A1 * PhysProof.Quantum.PauliCHSH.A0) *
+    (PhysProof.Quantum.PauliCHSH.B0 * PhysProof.Quantum.PauliCHSH.B1 -
+      PhysProof.Quantum.PauliCHSH.B1 * PhysProof.Quantum.PauliCHSH.B0) =
+      (-4 : ℂ) • (PhysProof.Quantum.Pauli.σY ⊗ₖ PhysProof.Quantum.Pauli.σY) ∧
+    (PhysProof.Quantum.Pauli.σY ⊗ₖ PhysProof.Quantum.Pauli.σY) *ᵥ
+      PhysProof.Quantum.PauliCHSH.chshMaxVec =
+      PhysProof.Quantum.PauliCHSH.chshMaxVec ∧
+    ((weihs1998_chsh.value : ℝ) + weihs1998_chsh.uncertainty) ^ 2 = 121 / 16 ∧
+    ((weihs1998_chsh.value : ℝ) + weihs1998_chsh.uncertainty) ^ 2 + 7 / 16 =
+      ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 ∧
+    ∀ m ∈ chshCorpus,
+      m.consistentWith (Set.Ioc 2 ‖PhysProof.Quantum.PauliCHSH.chshOp‖) := by
+  refine ⟨PhysProof.Quantum.PauliCHSH.chsh_obstruction,
+    PhysProof.Quantum.PauliCHSH.σYσY_mulVec_chshMaxVec,
+    by norm_num [weihs1998_chsh], ?_, chshCorpus_window_matches_derived.2.2⟩
+  rw [chsh_corpus_pauli_sq_window_matches_derived.2.1]
+  norm_num [weihs1998_chsh]
+
+#check chsh_corpus_commutator_obstruction_matches_derived
+
+open scoped Matrix.Norms.L2Operator in
+/-- **Derived Tsirelson ceiling/saturation sandwich and 2022 DIQKD node margins.**
+    Connects the C*-algebra Tsirelson upper bound `‖chshOp‖ ≤ 2√2` (`chsh_pauli_ceiling`)
+    and Bell-state lower saturation `2√2 ≤ ‖chshOp‖` (`chsh_pauli_saturation`) to the two
+    2022 device-independent QKD CHSH benchmarks (`nadlinger2022_chsh` and `zhang2022_chsh`),
+    certifying exact 1σ excesses of `671/1000` and `503/1000` above the universal LHV bound `2`
+    and full containment inside `Set.Ioc 2 ‖chshOp‖`. -/
+theorem chsh_corpus_diqkd_nodes_matches_derived :
+    ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ≤ 2 * Real.sqrt 2 ∧
+    2 * Real.sqrt 2 ≤ ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ∧
+    (nadlinger2022_chsh.value : ℝ) - nadlinger2022_chsh.uncertainty - 2 = 671 / 1000 ∧
+    (zhang2022_chsh.value : ℝ) - zhang2022_chsh.uncertainty - 2 = 503 / 1000 ∧
+    nadlinger2022_chsh.consistentWith (Set.Ioc 2 ‖PhysProof.Quantum.PauliCHSH.chshOp‖) ∧
+    zhang2022_chsh.consistentWith (Set.Ioc 2 ‖PhysProof.Quantum.PauliCHSH.chshOp‖) := by
+  refine ⟨PhysProof.Quantum.PauliCHSH.chsh_pauli_ceiling,
+    PhysProof.Quantum.PauliCHSH.chsh_pauli_saturation,
+    by norm_num [nadlinger2022_chsh],
+    by norm_num [zhang2022_chsh],
+    chshCorpus_window_matches_derived.2.2 nadlinger2022_chsh (by simp [chshCorpus]),
+    chshCorpus_window_matches_derived.2.2 zhang2022_chsh (by simp [chshCorpus])⟩
+
+#check chsh_corpus_diqkd_nodes_matches_derived
+
 /-! ## Falsifier (Popper, modus tollens over the corpus)
 
 Any theory predicting that the corpus lies in the LHV band `[0, 2]` is refuted by
@@ -825,6 +879,8 @@ assert_no_sorry chshCorpus_lhv_separation
 assert_no_sorry chshCorpus_window_matches_derived
 assert_no_sorry chsh_corpus_pauli_sq_window_matches_derived
 assert_no_sorry chsh_corpus_lhv_gap_matches_derived
+assert_no_sorry chsh_corpus_commutator_obstruction_matches_derived
+assert_no_sorry chsh_corpus_diqkd_nodes_matches_derived
 assert_no_sorry lhv_falsified_by_chsh_corpus
 
 assert_pure_kernel chshCorpus_in_window
@@ -851,6 +907,8 @@ assert_pure_kernel chshCorpus_lhv_separation
 assert_pure_kernel chshCorpus_window_matches_derived
 assert_pure_kernel chsh_corpus_pauli_sq_window_matches_derived
 assert_pure_kernel chsh_corpus_lhv_gap_matches_derived
+assert_pure_kernel chsh_corpus_commutator_obstruction_matches_derived
+assert_pure_kernel chsh_corpus_diqkd_nodes_matches_derived
 assert_pure_kernel lhv_falsified_by_chsh_corpus
 
 end PhysProof
