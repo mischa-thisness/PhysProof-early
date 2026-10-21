@@ -190,10 +190,57 @@ theorem ab_vis_w6_quadrature_norm_and_orthogonal_erasure_matches_derived
   refine ⟨?_, recorded_flux_flat e ℏ Φ 0⟩
   rw [hcos, hsin, Real.cos_sq_add_sin_sq, aharonov_bohm_phase_ratio_value]
 
+/-- Derived intermediate-overlap (`η = π/3`, `cos η = 1/2`) zero-flux bright maximum `3/4`,
+one-fluxon dark minimum `1/4`, fringe contrast `1/2`, and lossless two-port probability
+conservation summing to `aharonov_bohm_phase_ratio.value = 1`. -/
+theorem ab_vis_w3_intermediate_record_extrema_and_port_conservation_matches_derived
+    (a b : E) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (e ℏ Φ θ : ℝ)
+    (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) e ℏ 0 0 = 3 / 4 ∧
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) e ℏ
+      (fluxQuantumNatural (2 * e) ℏ) 0 = 1 / 4 ∧
+    contrast referenceRecord (tiltedRecord (Real.pi / 3)) = 1 / 2 ∧
+    fluxBorn a b e ℏ Φ θ + ‖otherPort a b ((e / ℏ) * Φ) θ‖ ^ 2 =
+      (aharonov_bohm_phase_ratio.value : ℝ) := by
+  refine ⟨?_, (ab_vis_w6_one_fluxon_contrast_inversion_matches_derived
+    referenceRecord (tiltedRecord (Real.pi / 3)) referenceRecord_norm
+    (tiltedRecord_norm _) (Real.cos (Real.pi / 3)) (records_overlap _) e ℏ he hℏ).2.2,
+    intermediate_control.2.2, ?_⟩
+  · unfold fluxBorn
+    rw [mul_zero]
+    exact intermediate_control.1
+  · unfold fluxBorn
+    rw [ports_normalized a b ha hb ((e / ℏ) * Φ) θ, aharonov_bohm_phase_ratio_value]
+
+/-- At one Cooper-pair fluxon `(e/ℏ)Φ = π`, the orientation difference between `+Φ₀(2e)` and
+`-Φ₀(2e)` vanishes at every reference bias `θ` (`sin π = 0`), while a purely imaginary record
+overlap `I • referenceRecord` shifts the `0 / π` ports to `1/2` and attains full `1 - 0 = 1`
+(`aharonov_bohm_phase_ratio.value`) separation at quadrature settings `± π/2`. -/
+theorem ab_vis_w3_complex_record_phase_shift_and_fluxon_orientation_matches_derived
+    (a b : E) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (r : ℝ) (hab : inner ℂ a b = (r : ℂ)) (e ℏ θ : ℝ)
+    (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxBorn a b e ℏ (fluxQuantumNatural (2 * e) ℏ) θ -
+      fluxBorn a b e ℏ (-fluxQuantumNatural (2 * e) ℏ) θ = 0 ∧
+    born referenceRecord (Complex.I • referenceRecord) 0 0 = 1 / 2 ∧
+    born referenceRecord (Complex.I • referenceRecord) Real.pi 0 = 1 / 2 ∧
+    born referenceRecord (Complex.I • referenceRecord) (Real.pi / 2) 0 -
+      born referenceRecord (Complex.I • referenceRecord) (-Real.pi / 2) 0 =
+        (aharonov_bohm_phase_ratio.value : ℝ) := by
+  refine ⟨?_, complex_overlap_control.2.1, complex_overlap_control.2.2.1, ?_⟩
+  · rw [orientation_difference a b ha hb r hab e ℏ (fluxQuantumNatural (2 * e) ℏ) θ,
+      ab_phase_one_fluxon e ℏ he hℏ, Real.sin_pi]
+    ring
+  · rw [complex_overlap_control.2.2.2.1, complex_overlap_control.2.2.2.2,
+      aharonov_bohm_phase_ratio_value]
+    norm_num
+
 #check ab_visibility_ideal_limit_matches_derived
 #check ab_quadrature_separation_matches_derived
 #check ab_vis_w6_one_fluxon_contrast_inversion_matches_derived
 #check ab_vis_w6_quadrature_norm_and_orthogonal_erasure_matches_derived
+#check ab_vis_w3_intermediate_record_extrema_and_port_conservation_matches_derived
+#check ab_vis_w3_complex_record_phase_shift_and_fluxon_orientation_matches_derived
 
 assert_pure_kernel flux_readout
 assert_pure_kernel path_record_to_flux
@@ -209,5 +256,7 @@ assert_pure_kernel ab_visibility_ideal_limit_matches_derived
 assert_pure_kernel ab_quadrature_separation_matches_derived
 assert_pure_kernel ab_vis_w6_one_fluxon_contrast_inversion_matches_derived
 assert_pure_kernel ab_vis_w6_quadrature_norm_and_orthogonal_erasure_matches_derived
+assert_pure_kernel ab_vis_w3_intermediate_record_extrema_and_port_conservation_matches_derived
+assert_pure_kernel ab_vis_w3_complex_record_phase_shift_and_fluxon_orientation_matches_derived
 
 end PhysProof.AharonovBohmVisibilityBridge
