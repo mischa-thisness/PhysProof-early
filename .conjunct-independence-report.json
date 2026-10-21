@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-21T09:49:47.036562+00:00",
+  "generated": "2026-10-21T15:38:13.999956+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -12984,6 +12984,134 @@
       "evidence_strength": "moderate"
     },
     {
+      "name": "met_est_s987_calibration_parameters_and_local_unbiasedness_matches_derived",
+      "file": "PhysProof/Validation/MetrologyEstimatorBridge.lean",
+      "line": 169,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        "observedProbability",
+        "detectorProbability",
+        "observedSlope",
+        "average",
+        "HasDerivAt"
+      ],
+      "proof_components": 5,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "observedProbability 4 (3/4) (nagata_four_photon_visibility.value : \u211d) (1/2) 0 0 = 3 / 16",
+          "text_j": "detectorProbability 0 = 3 / 16",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`detectorProbability` (conjunct 2) is defined in this file and its body mentions `observedProbability` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "charge_unitarity_w6_beta_decay_charge_conservation_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+      "line": 833,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 11,
+      "top_level_arity": 9,
+      "conjunct_heads": [
+        "electricCharge",
+        "electricCharge",
+        "electricCharge",
+        null,
+        "electricCharge",
+        "electricCharge",
+        "neutronChargeSM",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "matter_neutrality.consistentWith",
+        "neutron_charge.consistentWith"
+      ],
+      "proof_components": 9,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 6,
+          "text_i": "electricCharge .quarkDoubletL (1 / 2) = electricCharge .upQuarkR 0",
+          "text_j": "neutronChargeSM = hydrogenChargeSM + electricCharge .leptonDoubletL (1 / 2)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`neutronChargeSM` (conjunct 7) is defined in this file and its body mentions `electricCharge` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 6,
+          "text_i": "electricCharge .quarkDoubletL (-(1 / 2)) = electricCharge .downQuarkR 0",
+          "text_j": "neutronChargeSM = hydrogenChargeSM + electricCharge .leptonDoubletL (1 / 2)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`neutronChargeSM` (conjunct 7) is defined in this file and its body mentions `electricCharge` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 6,
+          "text_i": "electricCharge .leptonDoubletL (-(1 / 2)) = electricCharge .electronR 0",
+          "text_j": "neutronChargeSM = hydrogenChargeSM + electricCharge .leptonDoubletL (1 / 2)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`neutronChargeSM` (conjunct 7) is defined in this file and its body mentions `electricCharge` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 4,
+          "conjunct_j": 6,
+          "text_i": "electricCharge .electronR 0 = -1",
+          "text_j": "neutronChargeSM = hydrogenChargeSM + electricCharge .leptonDoubletL (1 / 2)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`neutronChargeSM` (conjunct 7) is defined in this file and its body mentions `electricCharge` (conjunct 5)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 5,
+          "conjunct_j": 6,
+          "text_i": "electricCharge .leptonDoubletL (1 / 2) = 0",
+          "text_j": "neutronChargeSM = hydrogenChargeSM + electricCharge .leptonDoubletL (1 / 2)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`neutronChargeSM` (conjunct 7) is defined in this file and its body mentions `electricCharge` (conjunct 6)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "hydrogen_ionization_dirac_sandwich",
       "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
       "line": 612,
@@ -14902,15 +15030,15 @@
   ],
   "stats": {
     "files_scanned": 872,
-    "declarations_scanned": 23807,
+    "declarations_scanned": 23897,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 1002,
-    "theorem_conjunctions_flagged": 65,
+    "theorem_conjunctions_seen": 1071,
+    "theorem_conjunctions_flagged": 67,
     "instance_duplicate_components": 57,
-    "total_findings": 133
+    "total_findings": 135
   }
 }

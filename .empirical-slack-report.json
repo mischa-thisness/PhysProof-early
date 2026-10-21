@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-21T09:49:54.873423+00:00",
+  "generated": "2026-10-21T15:38:21.798100+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
@@ -9,7 +9,7 @@
       "UNFALSIFIABLE_BY_WIDTH": 2,
       "SELF_BANDED_TAUTOLOGY": 46,
       "UNDEFINED_ZERO_WIDTH": 47,
-      "NEGATED_CLAIM": 97,
+      "NEGATED_CLAIM": 99,
       "HYPOTHESIS_POSITION": 39
     },
     "median_approach_margin_decades": 0.6689,
@@ -13376,7 +13376,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/LandauerTest.lean",
       "measurement_value": "1/2",
       "measurement_uncertainty": "1/20",
@@ -13403,7 +13403,14 @@
       "approach_margin": null,
       "binding_side": null,
       "klass": "NEGATED_CLAIM",
-      "negated_but_contained": false
+      "negated_but_contained": false,
+      "also_at": [
+        {
+          "name": "landauer_w6_nbit_scaling_and_overlap_matches_derived",
+          "line": 722,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "AphasicInductionExperiment",
@@ -15044,7 +15051,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
       "measurement_value": "121/50",
       "measurement_uncertainty": "1/5",
@@ -15083,6 +15090,11 @@
         {
           "name": "bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived",
           "line": 687,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "bell_w6_singlet_exact_tsirelson_and_bells_nogo_matches_derived",
+          "line": 795,
           "site_kind": "consistentWith"
         }
       ]
@@ -15918,7 +15930,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
       "measurement_value": "77/2500000",
       "measurement_uncertainty": "3/2000000",
@@ -15947,7 +15959,14 @@
       "approach_margin": null,
       "binding_side": null,
       "klass": "NEGATED_CLAIM",
-      "negated_but_contained": false
+      "negated_but_contained": false,
+      "also_at": [
+        {
+          "name": "cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_derived",
+          "line": 667,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cp_conservation_falsified_by_jarlskog",
@@ -16446,7 +16465,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
       "measurement_value": "-1/10",
       "measurement_uncertainty": "11/10",
@@ -16473,7 +16492,14 @@
       "approach_margin": null,
       "binding_side": null,
       "klass": "NEGATED_CLAIM",
-      "negated_but_contained": false
+      "negated_but_contained": false,
+      "also_at": [
+        {
+          "name": "charge_unitarity_w6_beta_decay_charge_conservation_matches_derived",
+          "line": 843,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "lyttleton_bondi_charge_excess_falsified",
@@ -16523,7 +16549,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
       "measurement_value": "-1/5",
       "measurement_uncertainty": "4/5",
@@ -16550,7 +16576,14 @@
       "approach_margin": null,
       "binding_side": null,
       "klass": "NEGATED_CLAIM",
-      "negated_but_contained": false
+      "negated_but_contained": false,
+      "also_at": [
+        {
+          "name": "charge_unitarity_w6_beta_decay_charge_conservation_matches_derived",
+          "line": 844,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "charged_neutron_falsified",
@@ -16600,7 +16633,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
       "measurement_value": "29963/10000",
       "measurement_uncertainty": "37/5000",
@@ -16627,7 +16660,14 @@
       "approach_margin": null,
       "binding_side": null,
       "klass": "NEGATED_CLAIM",
-      "negated_but_contained": false
+      "negated_but_contained": false,
+      "also_at": [
+        {
+          "name": "charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived",
+          "line": 875,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "fourth_light_neutrino_falsified",
@@ -16760,7 +16800,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
       "measurement_value": "115965218161/100000000000000",
       "measurement_uncertainty": "23/100000000000000",
@@ -16786,7 +16826,14 @@
       "approach_margin_raw": 5.8786,
       "binding_side": "hi",
       "approach_margin": 5.8786,
-      "klass": "WEAK"
+      "klass": "WEAK",
+      "also_at": [
+        {
+          "name": "eg2_quadrature_tension_window_and_falsification_matches_derived",
+          "line": 727,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "electron_ae_falsifies_classical",
@@ -16798,7 +16845,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
       "measurement_value": "115965218059/100000000000000",
       "measurement_uncertainty": "13/100000000000000",
@@ -16832,6 +16879,11 @@
         {
           "name": "electron_ae_long_chain_QED_with_tension_bundle",
           "line": 334,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "eg2_quadrature_tension_window_and_falsification_matches_derived",
+          "line": 728,
           "site_kind": "consistentWith"
         }
       ]
@@ -17335,6 +17387,86 @@
       "approach_margin": null,
       "binding_side": null,
       "klass": "HYPOTHESIS_POSITION"
+    },
+    {
+      "name": "glueball_w6_excited_splitting_and_bag_falsification_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+      "line": 689,
+      "site_kind": "consistentWith",
+      "measurement": "glueball_0pp",
+      "bound_raw": "Set.Icc 0 (1 / 2)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+      "measurement_value": "171/100",
+      "measurement_uncertainty": "47/500",
+      "measurement_interval": [
+        "202/125",
+        "451/250"
+      ],
+      "bound": [
+        "0",
+        "1/2"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/2",
+      "measurement_width": "47/250",
+      "dist_to_lo": "202/125",
+      "dist_to_hi": "-163/125",
+      "contained": false,
+      "positivity_floor_excluded": [
+        "lo"
+      ],
+      "data_set_edges": [],
+      "slack_decades": 0.4248,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
+    },
+    {
+      "name": "glueball_w6_excited_splitting_and_bag_falsification_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+      "line": 690,
+      "site_kind": "consistentWith",
+      "measurement": "glueball_0pp",
+      "bound_raw": "Set.Icc 3 5",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+      "measurement_value": "171/100",
+      "measurement_uncertainty": "47/500",
+      "measurement_interval": [
+        "202/125",
+        "451/250"
+      ],
+      "bound": [
+        "3",
+        "5"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "2",
+      "measurement_width": "47/250",
+      "dist_to_lo": "-173/125",
+      "dist_to_hi": "799/250",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 1.0269,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
     },
     {
       "name": "HiggsMassTest",
@@ -28279,10 +28411,10 @@
   "stats": {
     "files_scanned": 872,
     "measurements_indexed": 404,
-    "claims_total": 597,
-    "claims_parsed": 515,
+    "claims_total": 599,
+    "claims_parsed": 517,
     "claims_unparsed": 82,
-    "coverage_pct": 86.26,
+    "coverage_pct": 86.31,
     "findings_count": 66,
     "suppressed_count": 6,
     "containment_violation_count": 0,
