@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T23:28:10.985360+00:00",
+  "generated": "2026-10-21T01:05:12.744354+00:00",
   "root": "PhysProof",
   "thresholds": {
     "sigma": 1000.0,
@@ -355,11 +355,21 @@
     {
       "check": "untested-test-file",
       "severity": "low",
+      "name": "Math2Test.lean",
+      "decl": "(file) PhysProof/Validation/Math2Test.lean",
+      "file": "PhysProof/Validation/Math2Test.lean",
+      "line": 1,
+      "detail": "file declares a Measurement and a Set.Icc-family bound but has no TestablePrediction instance and no falsify-shaped declaration \u2014 a 'test' file with no test in it; 1 named theorem(s) DO make the comparison (math2_w5_population_bounds_and_igp24_matches_derived) \u2014 what is missing is the refuting direction, not the test",
+      "falsifying_outcome": "STATED ONE-SIDED. Named theorem(s) assert the datum lies inside the band, but no declaration exhibits a reading that would fall outside it, so the refuting number is never written down."
+    },
+    {
+      "check": "untested-test-file",
+      "severity": "low",
       "name": "TheoPhysEvalGeminiTest.lean",
       "decl": "(file) PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
       "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
       "line": 1,
-      "detail": "file declares a Measurement and a Set.Icc-family bound but has no TestablePrediction instance and no falsify-shaped declaration \u2014 a 'test' file with no test in it; 2 named theorem(s) DO make the comparison (gemini_eval_benchmark_partition_matches_derived, gemini_eval_tariff_and_physics_matches_derived) \u2014 what is missing is the refuting direction, not the test",
+      "detail": "file declares a Measurement and a Set.Icc-family bound but has no TestablePrediction instance and no falsify-shaped declaration \u2014 a 'test' file with no test in it; 3 named theorem(s) DO make the comparison (gemini_eval_benchmark_partition_matches_derived, gemini_eval_tariff_and_physics_matches_derived, gemini_eval_w5_score_hierarchy_and_cache_discounts_matches_derived) \u2014 what is missing is the refuting direction, not the test",
       "falsifying_outcome": "STATED ONE-SIDED. Named theorem(s) assert the datum lies inside the band, but no declaration exhibits a reading that would fall outside it, so the refuting number is never written down."
     }
   ],
@@ -725,20 +735,20 @@
     "instances_found": 245,
     "instances_resolved": 245,
     "instances_numeric": 241,
-    "theorems_scanned": 16940,
+    "theorems_scanned": 17004,
     "stub_props": 52,
-    "findings_count": 29,
+    "findings_count": 30,
     "informational_count": 31,
     "critical": 0,
     "high": 2,
     "medium": 25,
-    "low": 2,
+    "low": 3,
     "by_check": {
       "numeric-unreachable-bound": 1,
       "uncited-measurement": 15,
       "exact-datum-unreachable-bound": 5,
       "bound-edge-tied-to-own-measurement": 6,
-      "untested-test-file": 2,
+      "untested-test-file": 3,
       "consistency-only-file": 9,
       "construction-floor-edge": 22
     },

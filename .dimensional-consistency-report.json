@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T23:28:10.035128+00:00",
+  "generated": "2026-10-21T01:05:11.756575+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -610,6 +610,32 @@
       "statement_preview": "(\u2200 m\u2081 : \u211d, 52 \u2264 m\u2081 \u2192 \u2200 m\u2082 \u2208 gw250114_secondary_mass.interval, (gw250114_final_area.value : \u211d) < schwarzschildHorizonArea (m\u2081 * gw250114_gmSunOverC2_km) + schwarzschildHorizonArea (m\u2082 * gw250114_gmSunO"
     },
     {
+      "decl": "gw250114_qnm_220_damping_cycles_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 522,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_f_220 [frequency], gw250114_tau_220 [time_]",
+      "tags": [
+        "frequency",
+        "time_"
+      ],
+      "statement_preview": "ringdown_w5_qnmCycles (gw250114_f_220.value : \u211d) (gw250114_tau_220.value : \u211d) = 1029453 / 1000000"
+    },
+    {
+      "decl": "gw250114_qnm_220_damping_cycles_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 522,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_f_220 [frequency], gw250114_tau_220 [time_]",
+      "tags": [
+        "frequency",
+        "time_"
+      ],
+      "statement_preview": "(\u2200 f \u2208 gw250114_f_220.interval, \u2200 tau \u2208 gw250114_tau_220.interval, ringdown_w5_qnmCycles f tau \u2208 Set.Icc (905022 / 1000000 : \u211d) (1158168 / 1000000))"
+    },
+    {
       "decl": "proton_mass_chain_exact_gap",
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
       "line": 612,
@@ -701,6 +727,19 @@
       "statement_preview": "hydrogen_lamb_1s_berkeland1995.value - (ionization_dirac_codata_eV - hydrogen_ionization_nist.value) * eOverH_HzPerEV / 10 ^ 6 < 251 / 10"
     },
     {
+      "decl": "neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+      "line": 573,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: delta_m21_squared [dimensionless], neutrino_mass_katrin [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "(delta_m21_squared.value : \u211d) * (1 / 100000 : \u211d) < (neutrino_mass_katrin.value : \u211d) ^ 2"
+    },
+    {
       "decl": "rydberg_mInverse_c_exact_gap",
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
       "line": 555,
@@ -753,6 +792,19 @@
       "statement_preview": "|rydbergFrequency.value - rydberg_constant.value * 299792458| < rydbergFrequency.uncertainty"
     },
     {
+      "decl": "wboson_w5_custodial_rho_and_running_weinberg_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
+      "line": 614,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: w_boson_mass_cms [energy], weak_mixing_angle_pdg [dimensionless], z_boson_mass_pdg [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "wboson_w5_custodialRho w_boson_mass_cms.value z_boson_mass_pdg.value weak_mixing_angle_pdg.value \u2208 Set.Icc (1010 / 1000 : \u211d) (1011 / 1000)"
+    },
+    {
       "decl": "liv_grb221009a_time_delay_matches_derived",
       "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
       "line": 581,
@@ -764,6 +816,58 @@
         "time_"
       ],
       "statement_preview": "(\u2200 E_TeV E_QG_18 L_over_c : \u211d, E_TeV \u2208 grb221009a_photon_energy.interval \u2192 (eqg_lower_bound_linear.value : \u211d) \u2264 E_QG_18 \u2192 L_over_c \u2208 Set.Icc (0 : \u211d) (8 * 10 ^ 14) \u2192 livTimeDelay (E_TeV * 10 ^ 3) (E_QG"
+    },
+    {
+      "decl": "lv_grb_w5_eqg_inversion_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 627,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: grb221009a_photon_energy [energy], grb221009a_time_lag_bound [time_]",
+      "tags": [
+        "energy",
+        "time_"
+      ],
+      "statement_preview": "lv_grb_w5_eqgLowerBoundFromLag ((grb221009a_photon_energy.value : \u211d) * 10 ^ 3) (grb221009a_time_lag_bound.uncertainty : \u211d) (10 ^ 15) = 13 * 10 ^ 18"
+    },
+    {
+      "decl": "lv_grb_w5_eqg_inversion_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 627,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: grb221009a_photon_energy [energy], grb221009a_time_lag_bound [time_]",
+      "tags": [
+        "energy",
+        "time_"
+      ],
+      "statement_preview": "(\u2200 E_TeV \u2208 grb221009a_photon_energy.interval, lv_grb_w5_eqgLowerBoundFromLag (E_TeV * 10 ^ 3) (grb221009a_time_lag_bound.uncertainty : \u211d) (10 ^ 15) \u2208 Set.Icc (11 * 10 ^ 18 : \u211d) (15 * 10 ^ 18))"
+    },
+    {
+      "decl": "solar_w5_surpass_power_and_cold_sink_matches_derived",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 493,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: biosphere_neuronal_rate_measurement [frequency], energy_to_surpass_biosphere_measurement [power]",
+      "tags": [
+        "frequency",
+        "power"
+      ],
+      "statement_preview": "((biosphere_neuronal_rate_measurement.value * Awareness.kB_J_per_K * InformationThermodynamics.solarTeff_K * Awareness.ln2_lb : \u211a) : \u211d) \u2208 energy_to_surpass_biosphere_measurement.interval"
+    },
+    {
+      "decl": "solar_w5_surpass_power_and_cold_sink_matches_derived",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 493,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: biosphere_neuronal_rate_measurement [frequency], energy_to_surpass_biosphere_measurement [power]",
+      "tags": [
+        "frequency",
+        "power"
+      ],
+      "statement_preview": "((biosphere_neuronal_rate_measurement.value * Awareness.kB_J_per_K * InformationThermodynamics.solarTeff_K * Awareness.ln2_ub : \u211a) : \u211d) \u2208 energy_to_surpass_biosphere_measurement.interval"
     }
   ],
   "bound_findings": [
@@ -1547,15 +1651,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 18627,
+    "statements_scanned": 18706,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 141,
+    "findings_total": 149,
     "by_severity": {
-      "medium": 46,
-      "high": 20,
+      "medium": 48,
+      "high": 26,
       "informational": 75
     },
-    "gating_findings": 20
+    "gating_findings": 26
   }
 }
