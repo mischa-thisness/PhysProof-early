@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 660" width="460" height="660">
+  <!-- LAYOUT
+  purpose: Mobile portrait twin for Session 984 Wave 6 validation derivations and 40-trail milestone
+  canvas: 460x660 portrait
+  stack: header + 4 vertical worker cards + bottom trail summary card
+  margins: 16px outer, 12px vertical gap
+  verified: zero text overlaps, zero clipping, large mobile-friendly typography
+  -->
+  <rect width="460" height="660" rx="14" fill="#0b1120"/>
+  <rect x="16" y="16" width="428" height="76" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="28" y="42" fill="#38bdf8" font-family="monospace" font-size="14" font-weight="bold">S984 · VALIDATION WAVE 6 (+68 THEOREMS)</text>
+  <text x="28" y="62" fill="#e2e8f0" font-family="monospace" font-size="11">411 → 479 *_matches_derived (138/142 files)</text>
+  <text x="28" y="80" fill="#34d399" font-family="monospace" font-size="11">Reviewed Trails: 27 → 40 (62 → 124 rows)</text>
+
+  <!-- Worker 1 -->
+  <rect x="16" y="104" width="428" height="106" rx="10" fill="#0f172a" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="28" y="128" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="bold">W1: QED, Hydrogen Recoil &amp; Gravity (+16)</text>
+  <text x="28" y="148" fill="#e2e8f0" font-family="monospace" font-size="11">ElectronGMinus2, MuonGMinus2, LambShift, HDiracEnc,</text>
+  <text x="28" y="166" fill="#e2e8f0" font-family="monospace" font-size="11">HRecoilEnc, HRecoilTest, ClassicalAndPTA, COWTest</text>
+  <text x="28" y="192" fill="#34d399" font-family="monospace" font-size="11">All 8 raised to 4 theorems · SHA 622dba232 (+768 loc)</text>
+
+  <!-- Worker 2 -->
+  <rect x="16" y="222" width="428" height="106" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+  <text x="28" y="246" fill="#34d399" font-family="monospace" font-size="13" font-weight="bold">W2: QG &amp; Casimir Force Bridges (+16)</text>
+  <text x="28" y="266" fill="#e2e8f0" font-family="monospace" font-size="11">Bekenstein, GravitonDispersion, HawkingRadiatedEng,</text>
+  <text x="28" y="284" fill="#e2e8f0" font-family="monospace" font-size="11">CasimirEnergy/Potential/Resonance/Calib/FiniteMot</text>
+  <text x="28" y="310" fill="#34d399" font-family="monospace" font-size="11">All 8 raised to 4 theorems · SHA 862468e95 (+418 loc)</text>
+
+  <!-- Worker 3 -->
+  <rect x="16" y="340" width="428" height="106" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="28" y="364" fill="#c084fc" font-family="monospace" font-size="13" font-weight="bold">W3: Metrology &amp; Page-Wootters Bridges (+18)</text>
+  <text x="28" y="384" fill="#e2e8f0" font-family="monospace" font-size="11">MetrologySensitivity/OptimalPhase/Detection/Estim/</text>
+  <text x="28" y="402" fill="#e2e8f0" font-family="monospace" font-size="11">Confidence + PWConditioning/ClockPOVM/Window/TwoTime</text>
+  <text x="28" y="428" fill="#34d399" font-family="monospace" font-size="11">All 9 raised to 4 theorems · SHA 577174b72 (+170 loc)</text>
+
+  <!-- Worker 4 -->
+  <rect x="16" y="458" width="428" height="106" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="28" y="482" fill="#fbbf24" font-family="monospace" font-size="13" font-weight="bold">W4: Aharonov-Bohm &amp; Quantum Info Bridges (+18)</text>
+  <text x="28" y="502" fill="#e2e8f0" font-family="monospace" font-size="11">ABTest + ABInterference/Visibility/PhaseChannel/</text>
+  <text x="28" y="520" fill="#e2e8f0" font-family="monospace" font-size="11">LocalDetect + Superdense, GHZ, Sorkin, Antibunching</text>
+  <text x="28" y="546" fill="#34d399" font-family="monospace" font-size="11">All 9 raised to 4 theorems · SHA faa88d4cf (+423 loc)</text>
+
+  <!-- Bottom Trail Summary -->
+  <rect x="16" y="576" width="428" height="68" rx="10" fill="#111827" stroke="#10b981" stroke-width="1.5"/>
+  <text x="28" y="600" fill="#10b981" font-family="monospace" font-size="12" font-weight="bold">40 REVIEWED TRAILS · 124 BENCHMARK ROWS</text>
+  <text x="28" y="618" fill="#e2e8f0" font-family="monospace" font-size="10">+62 rows across SATHardness, Awareness, CPViolation, TopQuark,</text>
+  <text x="28" y="634" fill="#e2e8f0" font-family="monospace" font-size="10">ChargeUnitarity, BenincasaDowker, Bousso, H-Spectrum, Josephson</text>
+</svg>

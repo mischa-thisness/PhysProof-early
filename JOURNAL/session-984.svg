@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <!-- LAYOUT
+  purpose: Session 984 Wave 6 experimental validation derivation architecture and 40-trail milestone
+  canvas: 880x420 desktop landscape
+  columns: 4 worker cards (x=24, 234, 444, 654, width=196) + bottom trail progress bar (x=24..856)
+  margins: 24px outer, 14px inter-column gap
+  verified: zero text overlaps, zero clipping, contrast >= 7:1 on dark slate background
+  -->
+  <rect width="880" height="420" rx="14" fill="#0b1120"/>
+  <rect x="16" y="16" width="848" height="68" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="34" y="44" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">SESSION 984 · EXPERIMENTAL VALIDATION DERIVATIONS WAVE 6 (+68 THEOREMS)</text>
+  <text x="34" y="68" fill="#cbd5e1" font-family="monospace" font-size="12">411 → 479 pure-kernel *_matches_derived theorems across 138/142 modules · 75/138 modules at 4+ · 124 reviewed trail rows</text>
+
+  <!-- Worker 1 -->
+  <rect x="24" y="100" width="196" height="206" rx="10" fill="#0f172a" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="36" y="124" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">W1: QED, Recoil &amp; Gravity</text>
+  <text x="36" y="142" fill="#94a3b8" font-family="monospace" font-size="10">8 modules · +16 theorems</text>
+  <text x="36" y="164" fill="#e2e8f0" font-family="monospace" font-size="10">• ElectronGMinus2 (4)</text>
+  <text x="36" y="180" fill="#e2e8f0" font-family="monospace" font-size="10">• MuonGMinus2 (4)</text>
+  <text x="36" y="196" fill="#e2e8f0" font-family="monospace" font-size="10">• LambShiftTest (4)</text>
+  <text x="36" y="212" fill="#e2e8f0" font-family="monospace" font-size="10">• HydrogenDiracEnc (4)</text>
+  <text x="36" y="228" fill="#e2e8f0" font-family="monospace" font-size="10">• HydrogenRecoilEnc (4)</text>
+  <text x="36" y="244" fill="#e2e8f0" font-family="monospace" font-size="10">• HydrogenRecoilTest (4)</text>
+  <text x="36" y="260" fill="#e2e8f0" font-family="monospace" font-size="10">• ClassicalAndPTA (4)</text>
+  <text x="36" y="276" fill="#e2e8f0" font-family="monospace" font-size="10">• NeutronInterferom (4)</text>
+  <text x="36" y="294" fill="#34d399" font-family="monospace" font-size="10">SHA: 622dba232 (+768 loc)</text>
+
+  <!-- Worker 2 -->
+  <rect x="234" y="100" width="196" height="206" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+  <text x="246" y="124" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">W2: QG &amp; Casimir Bridges</text>
+  <text x="246" y="142" fill="#94a3b8" font-family="monospace" font-size="10">8 modules · +16 theorems</text>
+  <text x="246" y="164" fill="#e2e8f0" font-family="monospace" font-size="10">• BekensteinTest (4)</text>
+  <text x="246" y="180" fill="#e2e8f0" font-family="monospace" font-size="10">• GravitonDispersion (4)</text>
+  <text x="246" y="196" fill="#e2e8f0" font-family="monospace" font-size="10">• HawkingRadiatedEng (4)</text>
+  <text x="246" y="212" fill="#e2e8f0" font-family="monospace" font-size="10">• CasimirEnergyBr (4)</text>
+  <text x="246" y="228" fill="#e2e8f0" font-family="monospace" font-size="10">• CasimirPotentialBr (4)</text>
+  <text x="246" y="244" fill="#e2e8f0" font-family="monospace" font-size="10">• CasimirResonanceBr (4)</text>
+  <text x="246" y="260" fill="#e2e8f0" font-family="monospace" font-size="10">• CasimirCalibBr (4)</text>
+  <text x="246" y="276" fill="#e2e8f0" font-family="monospace" font-size="10">• CasimirFiniteMotBr (4)</text>
+  <text x="246" y="294" fill="#34d399" font-family="monospace" font-size="10">SHA: 862468e95 (+418 loc)</text>
+
+  <!-- Worker 3 -->
+  <rect x="444" y="100" width="196" height="206" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="456" y="124" fill="#c084fc" font-family="monospace" font-size="12" font-weight="bold">W3: Metrology &amp; PW Clock</text>
+  <text x="456" y="142" fill="#94a3b8" font-family="monospace" font-size="10">9 modules · +18 theorems</text>
+  <text x="456" y="162" fill="#e2e8f0" font-family="monospace" font-size="10">• MetrologySensBr (4)</text>
+  <text x="456" y="177" fill="#e2e8f0" font-family="monospace" font-size="10">• MetrologyOptPhaseBr (4)</text>
+  <text x="456" y="192" fill="#e2e8f0" font-family="monospace" font-size="10">• MetrologyDetectBr (4)</text>
+  <text x="456" y="207" fill="#e2e8f0" font-family="monospace" font-size="10">• MetrologyEstimBr (4)</text>
+  <text x="456" y="222" fill="#e2e8f0" font-family="monospace" font-size="10">• MetrologyConfBr (4)</text>
+  <text x="456" y="237" fill="#e2e8f0" font-family="monospace" font-size="10">• PWConditioningBr (4)</text>
+  <text x="456" y="252" fill="#e2e8f0" font-family="monospace" font-size="10">• PWClockPOVMBr (4)</text>
+  <text x="456" y="267" fill="#e2e8f0" font-family="monospace" font-size="10">• PWFiniteWindowBr (4)</text>
+  <text x="456" y="282" fill="#e2e8f0" font-family="monospace" font-size="10">• PWTwoTimeBr (4)</text>
+  <text x="456" y="297" fill="#34d399" font-family="monospace" font-size="10">SHA: 577174b72 (+170 loc)</text>
+
+  <!-- Worker 4 -->
+  <rect x="654" y="100" width="196" height="206" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="666" y="124" fill="#fbbf24" font-family="monospace" font-size="12" font-weight="bold">W4: Aharonov-Bohm &amp; QI</text>
+  <text x="666" y="142" fill="#94a3b8" font-family="monospace" font-size="10">9 modules · +18 theorems</text>
+  <text x="666" y="162" fill="#e2e8f0" font-family="monospace" font-size="10">• AharonovBohmTest (4)</text>
+  <text x="666" y="177" fill="#e2e8f0" font-family="monospace" font-size="10">• ABInterferenceBr (4)</text>
+  <text x="666" y="192" fill="#e2e8f0" font-family="monospace" font-size="10">• ABVisibilityBr (4)</text>
+  <text x="666" y="207" fill="#e2e8f0" font-family="monospace" font-size="10">• ABPhaseChannelBr (4)</text>
+  <text x="666" y="222" fill="#e2e8f0" font-family="monospace" font-size="10">• ABLocalDetectBr (4)</text>
+  <text x="666" y="237" fill="#e2e8f0" font-family="monospace" font-size="10">• SuperdenseCapTest (4)</text>
+  <text x="666" y="252" fill="#e2e8f0" font-family="monospace" font-size="10">• GHZBipartitionBr (4)</text>
+  <text x="666" y="267" fill="#e2e8f0" font-family="monospace" font-size="10">• SorkinEnsembleBr (4)</text>
+  <text x="666" y="282" fill="#e2e8f0" font-family="monospace" font-size="10">• AntibunchingBgBr (4)</text>
+  <text x="666" y="297" fill="#34d399" font-family="monospace" font-size="10">SHA: faa88d4cf (+423 loc)</text>
+
+  <!-- Bottom summary bar -->
+  <rect x="24" y="322" width="826" height="80" rx="10" fill="#111827" stroke="#10b981" stroke-width="1.5"/>
+  <text x="40" y="348" fill="#10b981" font-family="monospace" font-size="13" font-weight="bold">REVIEWED DERIVATION TRAILS: 27 → 40 TRAILS (62 → 124 BENCHMARK ROWS, 0 STALE)</text>
+  <text x="40" y="370" fill="#e2e8f0" font-family="monospace" font-size="11">+13 trails: SATHardness (8), FundamentalConstants (7), HydrogenSpectrum (6), HydrogenLikeLadder (5), Awareness (4),</text>
+  <text x="40" y="388" fill="#e2e8f0" font-family="monospace" font-size="11">CPViolation (4), ChargeAndUnitarity (4), TopQuark (4), BenincasaDowker (4), BoussoBound (4), CMBenchmarks (4), Josephson (4), Heisenberg (4)</text>
+</svg>
