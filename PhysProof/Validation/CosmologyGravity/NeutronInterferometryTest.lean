@@ -402,6 +402,72 @@ theorem cow_w6_two_wavelength_difference_matches_derived
   change (1 : ℝ) ∈ Set.Icc (99 / 100 : ℝ) (101 / 100)
   norm_num
 
+/-- Tilt-reversal offset cancellation in COW neutron interferometry: reversing
+    the projected interferometer area (`area ↦ -area`) reverses the gravitational
+    phase (`wavelengthPhase_reverse_area`), so the normalized half-difference of
+    tilted-up (`+area`) and tilted-down (`-area`) phases cancels any tilt-independent
+    crystal phase offset `delta` and equals `(mg / mi) * factor`; under weak EP
+    (`mg = mi`) and `speedCorrection v u ∈ [1, 1 + 1 / 1000]`, this tilt-reversal
+    ratio lies inside `CowNeutronPhaseTest.theoreticalBound` (`[0.99, 1.01]`). -/
+theorem cow_s987_tilt_reversal_offset_cancellation_matches_derived
+    (mi mg g area wavelength h factor delta v u : ℝ)
+    (hmi : mi ≠ 0)
+    (href : wavelengthPhase mi mi g area wavelength h ≠ 0)
+    (hv : 0 < v) (hu : 0 ≤ u) (huv : u ≤ v)
+    (hsmall : energyFraction v u ≤ 1 / 1000) :
+    ((wavelengthPhase mi mg g area wavelength h * factor + delta) -
+     (wavelengthPhase mi mg g (-area) wavelength h * factor + delta)) /
+      (2 * wavelengthPhase mi mi g area wavelength h) =
+      (mg / mi) * factor ∧
+    ((wavelengthPhase mi mi g area wavelength h * speedCorrection v u + delta) -
+     (wavelengthPhase mi mi g (-area) wavelength h * speedCorrection v u + delta)) /
+      (2 * wavelengthPhase mi mi g area wavelength h) ∈
+      TestablePrediction.theoreticalBound (alpha := CowNeutronPhaseTest) := by
+  have hdiff : ∀ m' f : ℝ,
+      ((wavelengthPhase mi m' g area wavelength h * f + delta) -
+       (wavelengthPhase mi m' g (-area) wavelength h * f + delta)) /
+        (2 * wavelengthPhase mi mi g area wavelength h) =
+      (wavelengthPhase mi m' g area wavelength h /
+        wavelengthPhase mi mi g area wavelength h) * f := by
+    intro m' f
+    rw [wavelengthPhase_reverse_area mi m' g area wavelength h]
+    field_simp [href]
+    ring
+  have hsc := speedCorrection_bounds hv hu huv hsmall
+  refine ⟨?_, ?_⟩
+  · rw [hdiff mg factor, wavelengthPhase_ratio mi mg g area wavelength h hmi href]
+  · rw [hdiff mi (speedCorrection v u), div_self href, one_mul]
+    change speedCorrection v u ∈ Set.Icc (99 / 100 : ℝ) (101 / 100)
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hsc.1, hsc.2]
+
+/-- Connects the derived uniform-gravity energy fraction law
+    `energyFraction v u = 2 * mg * g * height / (mi * v ^ 2)` to the inhabited
+    COW benchmark `(v, u) = (2001, 2000)`, where `speedCorrection 2001 2000 = 4002 / 4001`
+    lies inside `CowNeutronPhaseTest.theoreticalBound`, the offset from the stored
+    central ratio `cow_neutron_phase_ratio.value - speedCorrection 2001 2000` lies
+    in `[-9 / 1000, -8 / 1000]`, the statistical deficit equals `8σ`, and
+    `CowNeutronPhaseTest` is consistent. -/
+theorem cow_s987_energy_fraction_and_benchmark_offset_matches_derived :
+    (∀ mi mg g height v u : ℝ, mi ≠ 0 → v ≠ 0 →
+      mi * v ^ 2 / 2 - mi * u ^ 2 / 2 = mg * g * height →
+      energyFraction v u = 2 * mg * g * height / (mi * v ^ 2)) ∧
+    speedCorrection 2001 2000 = 4002 / 4001 ∧
+    speedCorrection 2001 2000 ∈
+      TestablePrediction.theoreticalBound (alpha := CowNeutronPhaseTest) ∧
+    ((cow_neutron_phase_ratio.value : ℝ) - speedCorrection 2001 2000) ∈
+      Set.Icc (-9 / 1000 : ℝ) (-8 / 1000) ∧
+    (1 : ℝ) - cow_neutron_phase_ratio.value = 8 * cow_neutron_phase_ratio.uncertainty ∧
+    TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) := by
+  refine ⟨energyFraction_from_energy,
+          by norm_num [speedCorrection],
+          ?_, ?_, cow_deficit_eq_eight_sigma, cowNeutronPhaseTest_consistent⟩
+  · change speedCorrection 2001 2000 ∈ Set.Icc (99 / 100 : ℝ) (101 / 100)
+    rw [Set.mem_Icc]
+    norm_num [speedCorrection]
+  · rw [Set.mem_Icc]
+    norm_num [cow_neutron_phase_ratio, speedCorrection]
+
 #check cow_mass_ratio_mem_of_phase_model
 #check cow_mass_ratio_sensitivity_envelope
 #check cow_ep_requires_negative_offset
@@ -411,6 +477,8 @@ theorem cow_w6_two_wavelength_difference_matches_derived
 #check cow_mass_ratio_envelope_matches_derived
 #check cow_w6_phase_model_offset_and_deficit_matches_derived
 #check cow_w6_two_wavelength_difference_matches_derived
+#check cow_s987_tilt_reversal_offset_cancellation_matches_derived
+#check cow_s987_energy_fraction_and_benchmark_offset_matches_derived
 
 example : (1 : ℝ) ∈ Set.Icc ((981 : ℝ) / 1001) (1003 / 1000) := by norm_num
 
@@ -425,5 +493,7 @@ assert_pure_kernel cow_weak_ep_equal_speed_matches_derived
 assert_pure_kernel cow_mass_ratio_envelope_matches_derived
 assert_pure_kernel cow_w6_phase_model_offset_and_deficit_matches_derived
 assert_pure_kernel cow_w6_two_wavelength_difference_matches_derived
+assert_pure_kernel cow_s987_tilt_reversal_offset_cancellation_matches_derived
+assert_pure_kernel cow_s987_energy_fraction_and_benchmark_offset_matches_derived
 
 end PhysProof

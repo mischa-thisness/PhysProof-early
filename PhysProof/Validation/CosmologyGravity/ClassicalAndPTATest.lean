@@ -827,15 +827,107 @@ theorem pta_w6_equal_mass_bns_and_gwb_matches_derived :
       pow_le_pow_left₀ (by linarith) hA_hi 3
     exact ⟨hmem, by linarith [hA3_lo], by linarith [hA3_hi]⟩
 
+/-- Per-orbit 1PN general-relativistic perihelion advance of Mercury in arcseconds
+    per orbit (`6 · 648000 · GM_⊙ / (c² a (1 - e²))`, after exact π-cancellation). -/
+noncomputable def pta_s987_mercuryGRPerOrbit_arcsec : ℚ :=
+  3888000 * sunGravParam_m3_s2 /
+    (speedOfLight_m_s ^ 2 * mercurySemiMajorAxis_m * (1 - mercuryEccentricity ^ 2))
+
+/-- Number of Mercury sidereal orbits per Julian century (`36525 / T_days`). -/
+noncomputable def pta_s987_mercuryOrbitsPerCentury : ℚ :=
+  julianCentury_days / mercuryPeriod_days
+
+/-- Dimensionless symmetric mass ratio `η = m₁ m₂ / (m₁ + m₂)²` of a compact binary. -/
+noncomputable def pta_s987_symmetricMassRatio (m1 m2 : ℝ) : ℝ :=
+  m1 * m2 / (m1 + m2) ^ 2
+
+/-- Mercury's centennial 1PN precession `mercuryGRPrecession_arcsec_per_century`
+    factors exactly as `pta_s987_mercuryGRPerOrbit_arcsec * pta_s987_mercuryOrbitsPerCentury`,
+    with per-orbit advance enclosed in `(0.1035, 0.1036)` arcsec/orbit (`≈ 0.10352″/orbit`),
+    orbit count enclosed in `(415.2, 415.3)` orbits/century (`≈ 415.2026`), and their
+    product landing inside `mercury_perihelion_residual.interval`. -/
+theorem pta_s987_mercury_per_orbit_decomposition_matches_derived :
+    mercuryGRPrecession_arcsec_per_century =
+      pta_s987_mercuryGRPerOrbit_arcsec * pta_s987_mercuryOrbitsPerCentury ∧
+    (1035 / 10000 : ℚ) < pta_s987_mercuryGRPerOrbit_arcsec ∧
+    pta_s987_mercuryGRPerOrbit_arcsec < 1036 / 10000 ∧
+    (4152 / 10 : ℚ) < pta_s987_mercuryOrbitsPerCentury ∧
+    pta_s987_mercuryOrbitsPerCentury < 4153 / 10 ∧
+    ((pta_s987_mercuryGRPerOrbit_arcsec * pta_s987_mercuryOrbitsPerCentury : ℚ) : ℝ) ∈
+      mercury_perihelion_residual.interval := by
+  refine ⟨rfl, ?_, ?_, ?_, ?_, mercury_gr_precession_matches_derived.1⟩
+  · unfold pta_s987_mercuryGRPerOrbit_arcsec sunGravParam_m3_s2
+      mercurySemiMajorAxis_m mercuryEccentricity speedOfLight_m_s
+    norm_num
+  · unfold pta_s987_mercuryGRPerOrbit_arcsec sunGravParam_m3_s2
+      mercurySemiMajorAxis_m mercuryEccentricity speedOfLight_m_s
+    norm_num
+  · unfold pta_s987_mercuryOrbitsPerCentury julianCentury_days mercuryPeriod_days
+    norm_num
+  · unfold pta_s987_mercuryOrbitsPerCentury julianCentury_days mercuryPeriod_days
+    norm_num
+
+/-- For any positive binary component masses `m1, m2 > 0`, the symmetric mass ratio
+    `pta_s987_symmetricMassRatio m1 m2` attains `1 / 4` at equal masses, lies in
+    `(0, 1 / 4]`, and relates the 5th-power chirp mass to total mass via the exact
+    inspiral identity `(m1 * m2) ^ 3 / (m1 + m2) = η ^ 3 * (m1 + m2) ^ 5`, which
+    forces `2.71 < m1 + m2` whenever `(m1 * m2) ^ 3 / (m1 + m2) = Mc ^ 5` with
+    `Mc ∈ gw170817_chirp_mass.interval`. -/
+theorem pta_s987_symmetric_mass_ratio_chirp_matches_derived :
+    (∀ m : ℝ, m ≠ 0 → pta_s987_symmetricMassRatio m m = 1 / 4) ∧
+    (∀ m1 m2 : ℝ, 0 < m1 → 0 < m2 →
+      0 < pta_s987_symmetricMassRatio m1 m2 ∧
+      pta_s987_symmetricMassRatio m1 m2 ≤ 1 / 4 ∧
+      (m1 * m2) ^ 3 / (m1 + m2) =
+        (pta_s987_symmetricMassRatio m1 m2) ^ 3 * (m1 + m2) ^ 5) ∧
+    (∀ m1 m2 Mc : ℝ, 0 < m1 → 0 < m2 →
+      Mc ∈ gw170817_chirp_mass.interval →
+      (pta_s987_symmetricMassRatio m1 m2) ^ 3 * (m1 + m2) ^ 5 = Mc ^ 5 →
+      271 / 100 < m1 + m2) ∧
+    TestablePrediction.isConsistent (alpha := GW170817ChirpMassTest) := by
+  have hsym_id : ∀ m1 m2 : ℝ, 0 < m1 → 0 < m2 →
+      (m1 * m2) ^ 3 / (m1 + m2) =
+        (pta_s987_symmetricMassRatio m1 m2) ^ 3 * (m1 + m2) ^ 5 := by
+    intro m1 m2 hm1 hm2
+    have hsum : m1 + m2 ≠ 0 := by linarith
+    unfold pta_s987_symmetricMassRatio
+    field_simp
+  refine ⟨?_, ?_, ?_, gw170817ChirpMassTest_consistent⟩
+  · intro m hm
+    unfold pta_s987_symmetricMassRatio
+    have h2m : m + m ≠ 0 := by
+      intro h0
+      apply hm
+      linarith
+    field_simp
+    ring
+  · intro m1 m2 hm1 hm2
+    have hsq : 0 < (m1 + m2) ^ 2 := by positivity
+    refine ⟨by unfold pta_s987_symmetricMassRatio; positivity, ?_, hsym_id m1 m2 hm1 hm2⟩
+    unfold pta_s987_symmetricMassRatio
+    rw [div_le_iff₀ hsq]
+    nlinarith [sq_nonneg (m1 - m2)]
+  · intro m1 m2 Mc hm1 hm2 hMc hEq
+    have hEq' : (m1 * m2) ^ 3 / (m1 + m2) = Mc ^ 5 := by
+      rw [hsym_id m1 m2 hm1 hm2, hEq]
+    exact (gw170817_chirp_and_total_mass_matches_derived.1 m1 m2 Mc hm1 hm2 hMc hEq').1
+
 #check mercury_gr_precession_matches_derived
 #check gw170817_chirp_and_total_mass_matches_derived
 #check pta_w6_ppnFactor
+#check pta_s987_mercuryGRPerOrbit_arcsec
+#check pta_s987_mercuryOrbitsPerCentury
+#check pta_s987_symmetricMassRatio
 #check pta_w6_mercury_ppn_factor_matches_derived
 #check pta_w6_equal_mass_bns_and_gwb_matches_derived
+#check pta_s987_mercury_per_orbit_decomposition_matches_derived
+#check pta_s987_symmetric_mass_ratio_chirp_matches_derived
 
 assert_pure_kernel mercury_gr_precession_matches_derived
 assert_pure_kernel gw170817_chirp_and_total_mass_matches_derived
 assert_pure_kernel pta_w6_mercury_ppn_factor_matches_derived
 assert_pure_kernel pta_w6_equal_mass_bns_and_gwb_matches_derived
+assert_pure_kernel pta_s987_mercury_per_orbit_decomposition_matches_derived
+assert_pure_kernel pta_s987_symmetric_mass_ratio_chirp_matches_derived
 
 end PhysProof

@@ -688,6 +688,65 @@ theorem cyclic_w5_lambda_planck_closure_matches_derived :
           measuredDeSitterPatch_cosmologicalConstant,
           deSitterTemperatureTest_consistent⟩
 
+/-- On the measured-Λ de Sitter static patch `measuredDeSitterPatch`, the
+    Gibbons-Hawking patch entropy `measuredDeSitterPatch.entropy` equals
+    `dS_entropy 1 measuredLambdaPlanck`, the horizon area `measuredDeSitterPatch.horizonArea`
+    equals `4 * dS_entropy 1 measuredLambdaPlanck` and is bracketed in
+    `[4 × 10¹²⁰, 4 × 10¹²⁵]`, and `Real.logb 10 measuredDeSitterPatch.entropy` lies
+    inside `DeSitterEntropyTest.theoreticalBound` (`[118, 126]`). -/
+theorem cyclic_s987_patch_entropy_and_area_matches_derived :
+    measuredDeSitterPatch.entropy = dS_entropy 1 measuredLambdaPlanck ∧
+    measuredDeSitterPatch.horizonArea = 4 * dS_entropy 1 measuredLambdaPlanck ∧
+    measuredDeSitterPatch.horizonArea ∈
+      Set.Icc (4 * (10 : ℝ) ^ 120) (4 * (10 : ℝ) ^ 125) ∧
+    Real.logb 10 measuredDeSitterPatch.entropy ∈
+      TestablePrediction.theoreticalBound (alpha := DeSitterEntropyTest) := by
+  have hent : measuredDeSitterPatch.entropy = dS_entropy 1 measuredLambdaPlanck := by
+    rw [measuredDeSitterPatch.entropy_eq_via_Lambda,
+        measuredDeSitterPatch_cosmologicalConstant]
+    rfl
+  have harea : measuredDeSitterPatch.horizonArea = 4 * dS_entropy 1 measuredLambdaPlanck := by
+    have h4 : measuredDeSitterPatch.entropy = measuredDeSitterPatch.horizonArea / 4 := by
+      simpa [measuredDeSitterPatch] using measuredDeSitterPatch.entropy_eq_area_div_four
+    linarith [hent, h4]
+  obtain ⟨hlo, hhi⟩ := dS_entropy_measured_bracket
+  refine ⟨hent, harea, ?_, ?_⟩
+  · rw [harea, Set.mem_Icc]
+    constructor <;> linarith
+  · rw [hent]
+    exact de_sitter_entropy_log10_band_is_derived
+
+/-- On `measuredDeSitterPatch`, the Gibbons-Hawking entropy-temperature product
+    `measuredDeSitterPatch.entropy * measuredDeSitterPatch.temperature` equals half
+    the de Sitter horizon radius `measuredDeSitterPatch.horizonRadius / 2` and is
+    bracketed in `[10⁶³ / 198, 10⁶³ / 196]` Planck units, while the derived log₁₀
+    temperature in eV lies inside `DeSitterTemperatureTest.theoreticalBound` (`[-35, -31]`). -/
+theorem cyclic_s987_entropy_temperature_product_matches_derived :
+    measuredDeSitterPatch.entropy * measuredDeSitterPatch.temperature =
+      measuredDeSitterPatch.horizonRadius / 2 ∧
+    measuredDeSitterPatch.entropy * measuredDeSitterPatch.temperature ∈
+      Set.Icc ((10 : ℝ) ^ 63 / 198) ((10 : ℝ) ^ 63 / 196) ∧
+    Real.logb 10 derived_dS_temperature_eV ∈
+      TestablePrediction.theoreticalBound (alpha := DeSitterTemperatureTest) := by
+  have hprod :
+      measuredDeSitterPatch.entropy * measuredDeSitterPatch.temperature =
+        1 / (2 * Real.sqrt (measuredLambdaPlanck / 3)) := by
+    simpa [measuredDeSitterPatch] using measuredDeSitterPatch.entropy_temperature_product
+  have hrad :
+      measuredDeSitterPatch.entropy * measuredDeSitterPatch.temperature =
+        measuredDeSitterPatch.horizonRadius / 2 := by
+    rw [hprod]
+    unfold DeSitterPatch.horizonRadius measuredDeSitterPatch
+    ring
+  obtain ⟨hlo, hhi⟩ := measuredH_bracket
+  have hpos : (0 : ℝ) < 2 * Real.sqrt (measuredLambdaPlanck / 3) := by linarith [hlo]
+  refine ⟨hrad, ?_, ?_⟩
+  · rw [hprod, Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [hhi]
+    · rw [div_le_iff₀ hpos]; linarith [hlo]
+  · exact de_sitter_temperature_log10_matches_derived.2.1 dS_temperature_log10_band_derived
+
 example : cyclic_w5_entropyGapDex 122 104 = 18 := by
   unfold cyclic_w5_entropyGapDex; norm_num
 
@@ -702,10 +761,14 @@ example : cyclic_w5_entropyGapDex 122 104 = 18 := by
 #check cyclic_w5_flatLCDMLambdaPlanck
 #check cyclic_w5_entropy_hierarchy_gap_matches_derived
 #check cyclic_w5_lambda_planck_closure_matches_derived
+#check cyclic_s987_patch_entropy_and_area_matches_derived
+#check cyclic_s987_entropy_temperature_product_matches_derived
 
 assert_pure_kernel de_sitter_entropy_log10_matches_derived
 assert_pure_kernel de_sitter_temperature_log10_matches_derived
 assert_pure_kernel cyclic_w5_entropy_hierarchy_gap_matches_derived
 assert_pure_kernel cyclic_w5_lambda_planck_closure_matches_derived
+assert_pure_kernel cyclic_s987_patch_entropy_and_area_matches_derived
+assert_pure_kernel cyclic_s987_entropy_temperature_product_matches_derived
 
 end PhysProof
