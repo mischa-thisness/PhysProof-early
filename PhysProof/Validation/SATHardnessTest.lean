@@ -913,9 +913,59 @@ theorem sat_hardness_phase_transition_profile_matches_derived :
      sat3_doubling_between_12_and_14.1
      sat3_doubling_between_12_and_14.2⟩
 
+/-- **Popper cell at α = 7.0 matches derived first-moment probability and Markov bound.**
+    Links the foundations first-moment inequality `satProb 60 420 ≤ 2^60 · (7/8)^420`
+    at `(n, m) = (60, 420)` to the 200-instance expected count bound
+    `200 * satProb 60 420 ≤ sat3_expected_sat_count_n60_a70 < 1/1000`, the `k = 1`
+    Markov falsifier, the observed zero count `sat3_sat_count_n60_a70.value = 0`, and
+    the exact verifier cost `sat3_verifyCost 420 = 1260`. -/
+theorem sat_hardness_popper_cell_markov_matches_derived :
+    satProb 60 420 ≤ (2 : ℚ) ^ 60 * (7 / 8 : ℚ) ^ 420 ∧
+    200 * satProb 60 420 < 1 / 1000 ∧
+    sat3_expected_sat_count_n60_a70 < 1 / 1000 ∧
+    sat3_sat_count_n60_a70.value = 0 ∧
+    sat3_sat_count_n60_a70.consistentWith (Set.Icc (0 : ℝ) (999 / 1000)) ∧
+    sat3_verifyCost 420 = 1260 := by
+  have hprob : satProb 60 420 ≤ (2 : ℚ) ^ 60 * (7 / 8 : ℚ) ^ 420 :=
+    satProb_le 60 420 (by norm_num)
+  have hexp : 200 * satProb 60 420 ≤ sat3_expected_sat_count_n60_a70 := by
+    unfold sat3_expected_sat_count_n60_a70
+    linarith
+  refine ⟨hprob, lt_of_le_of_lt hexp sat3_expected_count_tiny,
+          sat3_expected_count_tiny, sat3_popper_cell_observed_zero,
+          Measurement.consistentWith_Icc _ _ _
+            (by norm_num [sat3_sat_count_n60_a70])
+            (by norm_num [sat3_sat_count_n60_a70]),
+          rfl⟩
+
+/-- **UNSAT-side decision descent, visit separation, and finite-size crossover drift match derived clause scaling.**
+    Links the exact verifier costs `sat3_verifyCost m = 3m` across the `n = 60` sweep
+    (`m ∈ {180, 256, 330, 360, 420}`), the pairwise-disjoint monotonic decrease of
+    median decisions on the UNSAT branch (`4.26 → 5.5 → 6.0 → 7.0`), the disjoint
+    visit separation at `α = 4.26`, and the finite-size crossover drift and flattening
+    across `n = 20, 60, 100`. -/
+theorem sat_hardness_unsat_descent_and_crossover_matches_derived :
+    (sat3_verifyCost 180 = 540 ∧ sat3_verifyCost 256 = 768 ∧
+     sat3_verifyCost 330 = 990 ∧ sat3_verifyCost 360 = 1080 ∧
+     sat3_verifyCost 420 = 1260) ∧
+    (sat3_median_decisions_n60_a55.disjointFrom sat3_median_decisions_n60_a426 ∧
+     sat3_median_decisions_n60_a60.disjointFrom sat3_median_decisions_n60_a55 ∧
+     sat3_median_decisions_n60_a70.disjointFrom sat3_median_decisions_n60_a60) ∧
+    (sat3_median_visits_n60_a30.disjointFrom sat3_median_visits_n60_a426 ∧
+     sat3_median_visits_n60_a60.disjointFrom sat3_median_visits_n60_a426) ∧
+    sat3_alpha_half_n60.disjointFrom sat3_alpha_half_n20 ∧
+    (sat3_alpha_half_n60.value : ℝ) ∈ sat3_alpha_half_n100.interval :=
+  ⟨⟨rfl, rfl, rfl, rfl, rfl⟩,
+   sat3_unsat_side_decreases,
+   sat3_easy_hard_easy_visits_n60,
+   sat3_crossover_drifts_down,
+   sat3_crossover_flattens⟩
+
 #check sat_hardness_first_moment_bound_matches_derived
 #check sat_hardness_verify_cost_asymmetry_matches_derived
 #check sat_hardness_phase_transition_profile_matches_derived
+#check sat_hardness_popper_cell_markov_matches_derived
+#check sat_hardness_unsat_descent_and_crossover_matches_derived
 
 end PhysProof
 
@@ -946,6 +996,8 @@ assert_no_sorry sat3_doubling_between_12_and_14
 assert_no_sorry sat_hardness_first_moment_bound_matches_derived
 assert_no_sorry sat_hardness_verify_cost_asymmetry_matches_derived
 assert_no_sorry sat_hardness_phase_transition_profile_matches_derived
+assert_no_sorry sat_hardness_popper_cell_markov_matches_derived
+assert_no_sorry sat_hardness_unsat_descent_and_crossover_matches_derived
 assert_pure_kernel sat3FirstMomentN60Test_consistent
 assert_pure_kernel sat3_bound_edge_is_theorem_backed
 assert_pure_kernel sat3_expected_count_n60_a55_lt
@@ -970,5 +1022,7 @@ assert_pure_kernel sat3_doubling_between_12_and_14
 assert_pure_kernel sat_hardness_first_moment_bound_matches_derived
 assert_pure_kernel sat_hardness_verify_cost_asymmetry_matches_derived
 assert_pure_kernel sat_hardness_phase_transition_profile_matches_derived
+assert_pure_kernel sat_hardness_popper_cell_markov_matches_derived
+assert_pure_kernel sat_hardness_unsat_descent_and_crossover_matches_derived
 end PhysProof
 -- ============================================================

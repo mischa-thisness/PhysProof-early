@@ -616,7 +616,55 @@ theorem cqft_val_curvature_and_rg_scaling_matches_derived :
     linarith
 
 #check @cqft_val_curvature_and_rg_scaling_matches_derived
+assert_pure_kernel beta_su2_matches_derived
 assert_pure_kernel cqft_val_curvature_and_rg_scaling_matches_derived
+
+/-- **SU(N) one-loop beta-coefficient scaling, SU(3)/SU(2) ratio, and SU(3) band match derived formula.**
+    Proves that `betaCoefficient_SUN N = N * betaCoefficient_SUN 1` for all `N : ℕ`,
+    that the QCD-to-electroweak ratio satisfies `betaCoefficient_SUN 3 = (3 / 2) * betaCoefficient_SUN 2`,
+    and that `betaCoefficient_SUN 3 = 33 / (48 π²)` lies in `(13929 / 200000, 13935 / 200000)`
+    (`(0.069645, 0.069675)`). -/
+theorem cqft_val_beta_su3_and_ratio_matches_derived :
+    (∀ N : ℕ, betaCoefficient_SUN N = (N : ℝ) * betaCoefficient_SUN 1) ∧
+    betaCoefficient_SUN 3 = (3 / 2 : ℝ) * betaCoefficient_SUN 2 ∧
+    (13929 / 200000 : ℝ) < betaCoefficient_SUN 3 ∧
+    betaCoefficient_SUN 3 < 13935 / 200000 := by
+  have h32 : betaCoefficient_SUN 3 = (3 / 2 : ℝ) * betaCoefficient_SUN 2 := by
+    unfold betaCoefficient_SUN
+    push_cast
+    ring
+  refine ⟨?_, h32,
+          by linarith [betaCoefficient_SU2_in_band.1, h32],
+          by linarith [betaCoefficient_SU2_in_band.2, h32]⟩
+  intro N
+  unfold betaCoefficient_SUN
+  push_cast
+  ring
+
+/-- **SU(2) Casimir spectrum, fourth Haar moment universality, and KP ε-degradation match derived identities.**
+    Conjoins the SU(2) quadratic Casimir spectrum (`C₂(0) = 0`, `C₂(1) = 2`, `C₂(2) = 6`,
+    `C₂(1) - C₂(0) = 2`), the `SU(2)` and `SU(3)` Bakry–Émery curvatures (`1/2` and `3/4`),
+    the universal Weingarten fourth Haar moment `fourthHaarMoment_SUN N = 2`, and the
+    Kotecký–Preiss margin degradation identity `kpMargin (κ - ε) C = kpMargin κ C - ε`. -/
+theorem cqft_val_casimir_haar_and_kp_matches_derived :
+    (quadraticCasimir_SU2 0 = 0 ∧ quadraticCasimir_SU2 1 = 2 ∧
+     quadraticCasimir_SU2 2 = 6 ∧
+     quadraticCasimir_SU2 1 - quadraticCasimir_SU2 0 = 2) ∧
+    (bakryEmeryCurvature_SUN 2 = 1 / 2 ∧ bakryEmeryCurvature_SUN 3 = 3 / 4) ∧
+    (∀ N : ℕ, fourthHaarMoment_SUN N = 2) ∧
+    (∀ κ C ε : ℝ, kpMargin (κ - ε) C = kpMargin κ C - ε) :=
+  ⟨⟨by simp [quadraticCasimir_SU2],
+    by simp [quadraticCasimir_SU2]; ring,
+    by simp [quadraticCasimir_SU2]; ring,
+    casimir_gap_SU2⟩,
+   ⟨bakryEmeryCurvature_SU2, bakryEmeryCurvature_SU3⟩,
+   fun _ => rfl,
+   fun _ _ _ => kpMargin_sub⟩
+
+#check @cqft_val_beta_su3_and_ratio_matches_derived
+#check @cqft_val_casimir_haar_and_kp_matches_derived
+assert_pure_kernel cqft_val_beta_su3_and_ratio_matches_derived
+assert_pure_kernel cqft_val_casimir_haar_and_kp_matches_derived
 
 example : 0 < kpMargin 2 4 :=
   cqft_val_curvature_and_rg_scaling_matches_derived.2.2.2

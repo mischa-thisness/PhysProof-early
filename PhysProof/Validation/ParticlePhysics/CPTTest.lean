@@ -371,6 +371,53 @@ theorem alpha_rydberg_cpt_matches_derived (nu_hbar : ℝ)
     push_cast
     constructor <;> norm_num
 
+/-- **CPT observable swap antisymmetry, scale invariance, and BASE/CPLEAR 1σ intervals match derived bounds.**
+    Proves that `cptFractionalMassDiff` is antisymmetric under particle–antiparticle
+    exchange (`cptFractionalMassDiff m_bar m = -cptFractionalMassDiff m m_bar`),
+    `cptQMRatioDeviation` is invariant under nonzero unit rescaling, and the derived
+    1σ intervals of `base_qm_ratio_deviation_2022` (`[-13, 19] × 10⁻¹²`) and
+    `kaon_cpt_mass_deviation_1999` (`[-7, 1] × 10⁻¹⁸`) satisfy their `TestablePrediction` bounds. -/
+theorem cpt_observable_symmetries_and_intervals_matches_derived :
+    (∀ m m_bar : ℝ, cptFractionalMassDiff m_bar m = -cptFractionalMassDiff m m_bar) ∧
+    (∀ (c qm_p qm_pbar : ℝ), c ≠ 0 →
+      cptQMRatioDeviation (c * qm_p) (c * qm_pbar) = cptQMRatioDeviation qm_p qm_pbar) ∧
+    base_qm_ratio_deviation_2022.value - base_qm_ratio_deviation_2022.uncertainty = -13 / 10 ^ 12 ∧
+    base_qm_ratio_deviation_2022.value + base_qm_ratio_deviation_2022.uncertainty = 19 / 10 ^ 12 ∧
+    kaon_cpt_mass_deviation_1999.value - kaon_cpt_mass_deviation_1999.uncertainty = -7 / 10 ^ 18 ∧
+    kaon_cpt_mass_deviation_1999.value + kaon_cpt_mass_deviation_1999.uncertainty = 1 / 10 ^ 18 ∧
+    TestablePrediction.isConsistent (alpha := BaseQMRatioTest) ∧
+    TestablePrediction.isConsistent (alpha := KaonCPTMassTest) := by
+  refine ⟨?_, ?_,
+          by simp [base_qm_ratio_deviation_2022]; norm_num,
+          by simp [base_qm_ratio_deviation_2022]; norm_num,
+          by simp [kaon_cpt_mass_deviation_1999]; norm_num,
+          by simp [kaon_cpt_mass_deviation_1999]; norm_num,
+          baseTest_consistent, kaonCPTTest_consistent⟩
+  · intro m m_bar
+    unfold cptFractionalMassDiff
+    ring
+  · intro c qm_p qm_pbar hc
+    unfold cptQMRatioDeviation
+    rw [mul_div_mul_left qm_pbar qm_p hc]
+
+/-- **ALPHA antihydrogen 3σ theoretical band, 1/6-sigma offset, and field-free centroid shift match derived values.**
+    Proves that the `AlphaAntihydrogenTest` theoretical window `[2466061103064100, 2466061103096500]`
+    equals the expected hydrogen `d–d` frequency `2466061103080300 Hz` ± `3 * uncertainty` (`3 × 5400 Hz`),
+    that the measured antihydrogen offset `900 Hz` is_exact `1/6` of the `1σ` uncertainty `5400 Hz`,
+    and that the shift from the field-free `hydrogen_1s_2s` centroid is `310107618 Hz` (`∈ (310 MHz, 311 MHz)`). -/
+theorem alpha_antihydrogen_3sigma_band_and_shift_matches_derived :
+    (2466061103080300 : ℚ) - 3 * alpha_antihydrogen_1s2s_2018.uncertainty = 2466061103064100 ∧
+    (2466061103080300 : ℚ) + 3 * alpha_antihydrogen_1s2s_2018.uncertainty = 2466061103096500 ∧
+    ((2466061103080300 : ℚ) - alpha_antihydrogen_1s2s_2018.value) /
+      alpha_antihydrogen_1s2s_2018.uncertainty = 1 / 6 ∧
+    hydrogen_1s_2s.value - alpha_antihydrogen_1s2s_2018.value = 310107618 ∧
+    TestablePrediction.isConsistent (alpha := AlphaAntihydrogenTest) :=
+  ⟨by simp [alpha_antihydrogen_1s2s_2018]; norm_num,
+   by simp [alpha_antihydrogen_1s2s_2018]; norm_num,
+   by simp [alpha_antihydrogen_1s2s_2018]; norm_num,
+   by simp [hydrogen_1s_2s, alpha_antihydrogen_1s2s_2018]; norm_num,
+   alphaTest_consistent⟩
+
 #check base_qm_ratio_deviation_2022
 #check alpha_antihydrogen_1s2s_2018
 #check kaon_cpt_mass_deviation_1999
@@ -386,9 +433,13 @@ theorem alpha_rydberg_cpt_matches_derived (nu_hbar : ℝ)
 #check base_cpt_null_matches_derived
 #check kaon_cpt_null_matches_derived
 #check alpha_rydberg_cpt_matches_derived
+#check cpt_observable_symmetries_and_intervals_matches_derived
+#check alpha_antihydrogen_3sigma_band_and_shift_matches_derived
 
 assert_pure_kernel base_cpt_null_matches_derived
 assert_pure_kernel kaon_cpt_null_matches_derived
 assert_pure_kernel alpha_rydberg_cpt_matches_derived
+assert_pure_kernel cpt_observable_symmetries_and_intervals_matches_derived
+assert_pure_kernel alpha_antihydrogen_3sigma_band_and_shift_matches_derived
 
 end PhysProof

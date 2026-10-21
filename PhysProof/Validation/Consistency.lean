@@ -306,8 +306,67 @@ theorem consistency_precision_enclosure_matches_derived :
       (by simp [Measurement.addValues, testMeasurement, precisionMeasurement]; norm_num)
       (by simp [Measurement.addValues, testMeasurement, precisionMeasurement]; norm_num)
 
+/-- **Positive-scale and subtractive interval propagation match derived rational endpoints.**
+    Links the exact rational endpoints `111/100` and `131/100` of
+    `Measurement.scaleValue (1/2) precisionMeasurement` (`121/100 ± 10/100`), together
+    with `precisionMeasurement.subValues testMeasurement` (`21/50 ± 6/5`), to their
+    `consistentWith` interval certificates. -/
+theorem consistency_scale_and_sub_propagation_matches_derived :
+    (Measurement.scaleValue (1 / 2) precisionMeasurement).value -
+      (Measurement.scaleValue (1 / 2) precisionMeasurement).uncertainty = 111 / 100 ∧
+    (Measurement.scaleValue (1 / 2) precisionMeasurement).value +
+      (Measurement.scaleValue (1 / 2) precisionMeasurement).uncertainty = 131 / 100 ∧
+    (Measurement.scaleValue (1 / 2) precisionMeasurement).consistentWith
+      (Set.Icc (111 / 100 : ℝ) (131 / 100)) ∧
+    (precisionMeasurement.subValues testMeasurement).consistentWith
+      (Set.Icc (-39 / 50 : ℝ) (81 / 50)) := by
+  refine ⟨by simp [Measurement.scaleValue, precisionMeasurement]; norm_num,
+          by simp [Measurement.scaleValue, precisionMeasurement]; norm_num, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [Measurement.scaleValue, precisionMeasurement]; norm_num)
+      (by simp [Measurement.scaleValue, precisionMeasurement]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [Measurement.subValues, precisionMeasurement, testMeasurement]; norm_num)
+      (by simp [Measurement.subValues, precisionMeasurement, testMeasurement]; norm_num)
+
+/-- **Theoretical bound width lower bound and symmetric disjointness match derived uncertainty width.**
+    For any measurement `m` consistent with `[lo, hi]`, the theoretical window width
+    `hi - lo` is at least the derived interval width `2 * (m.uncertainty : ℝ)`;
+    and when `(m₂.value : ℝ) + m₂.uncertainty < (m₁.value : ℝ) - m₁.uncertainty`,
+    symmetric disjointness `m₁.disjointFrom m₂` holds and rules out any common value. -/
+theorem consistency_window_width_and_symm_disjoint_matches_derived
+    (m m₁ m₂ : Measurement) (lo hi : ℝ)
+    (hcons : m.consistentWith (Set.Icc lo hi))
+    (hsymm : (m₂.value : ℝ) + m₂.uncertainty < (m₁.value : ℝ) - m₁.uncertainty) :
+    ((m.value : ℝ) + m.uncertainty) - ((m.value : ℝ) - m.uncertainty) = 2 * m.uncertainty ∧
+    2 * (m.uncertainty : ℝ) ≤ hi - lo ∧
+    m₁.disjointFrom m₂ ∧
+    ¬∃ x : ℝ, x ∈ m₁.interval ∧ x ∈ m₂.interval := by
+  rw [Measurement.consistentWith_Icc_iff] at hcons
+  have hdisj : m₁.disjointFrom m₂ := Measurement.disjointFrom_of_upper_lt_lower' m₁ m₂ hsymm
+  exact ⟨by ring, by linarith [hcons.1, hcons.2], hdisj,
+         Measurement.no_common_value_of_disjoint m₁ m₂ hdisj⟩
+
 #check @consistency_additive_propagation_matches_derived
 #check @consistency_disjoint_gap_matches_derived
 #check @consistency_precision_enclosure_matches_derived
+#check @consistency_scale_and_sub_propagation_matches_derived
+#check @consistency_window_width_and_symm_disjoint_matches_derived
+
+local elab "assert_pure_kernel " n:ident : command => do
+  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
+  let axs ← Lean.collectAxioms name
+  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let extra := axs.toList.filter (fun a => !standard.contains a)
+  if !extra.isEmpty then
+    Lean.throwError
+      "assert_pure_kernel failed: '{name}' depends on non-standard axiom(s) \
+       {extra} (only propext, Classical.choice, Quot.sound are allowed)."
+
+assert_pure_kernel consistency_additive_propagation_matches_derived
+assert_pure_kernel consistency_disjoint_gap_matches_derived
+assert_pure_kernel consistency_precision_enclosure_matches_derived
+assert_pure_kernel consistency_scale_and_sub_propagation_matches_derived
+assert_pure_kernel consistency_window_width_and_symm_disjoint_matches_derived
 
 end PhysProof

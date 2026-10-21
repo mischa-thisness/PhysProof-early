@@ -232,8 +232,62 @@ theorem falsifiability_toy_margin_matches_derived :
    by simp [toyMeasurement]; norm_num,
    toy_violates⟩
 
+/-- **Disjoint-measurement mutual refutation matches derived endpoint separation.**
+    When the upper endpoint `(m₁.value : ℝ) + m₁.uncertainty` lies strictly below the
+    lower endpoint `(m₂.value : ℝ) - m₂.uncertainty`, neither measurement is consistent
+    with the other's interval (`¬ m₂.consistentWith m₁.interval` and
+    `¬ m₁.consistentWith m₂.interval`), and any theory `T` predicting either containment
+    is falsified (`¬ T`). -/
+theorem falsifiability_disjoint_interval_refutation_matches_derived
+    (m₁ m₂ : Measurement)
+    (hgap : (m₁.value : ℝ) + m₁.uncertainty < (m₂.value : ℝ) - m₂.uncertainty) :
+    ¬ m₂.consistentWith m₁.interval ∧
+    ¬ m₁.consistentWith m₂.interval ∧
+    (∀ (T : Prop), (T → m₂.consistentWith m₁.interval) → ¬ T) ∧
+    (∀ (T : Prop), (T → m₁.consistentWith m₂.interval) → ¬ T) := by
+  have h₂ := falsifiability_upper_overflow_matches_derived
+    m₂ ((m₁.value : ℝ) - m₁.uncertainty) ((m₁.value : ℝ) + m₁.uncertainty) hgap
+  have h₁ := falsifiability_lower_underflow_matches_derived
+    m₁ ((m₂.value : ℝ) - m₂.uncertainty) ((m₂.value : ℝ) + m₂.uncertainty) hgap
+  exact ⟨h₂.1, h₁.1, h₂.2, h₁.2⟩
+
+/-- **Toy measurement overflow/underflow margins and interval falsification match derived endpoints.**
+    Pins the exact lower-endpoint overflow margin `(3 - 1/10) - 2 = 9/10` above `[0, 2]`,
+    the upper-endpoint underflow margin `4 - (3 + 1/10) = 9/10` below `[4, 5]`, the
+    resulting underflow refutation `¬ toyMeasurement.consistentWith (Set.Icc 4 5)`, and
+    the `Measurement.falsifies'` contrapositive on `toyMeasurement.interval`. -/
+theorem falsifiability_toy_dual_bounds_matches_derived :
+    (toyMeasurement.value - toyMeasurement.uncertainty) - 2 = 9 / 10 ∧
+    4 - (toyMeasurement.value + toyMeasurement.uncertainty) = 9 / 10 ∧
+    ¬ toyMeasurement.consistentWith (Set.Icc (4 : ℝ) 5) ∧
+    (∀ (T : Prop), (T → toyMeasurement.interval ⊆ Set.Icc (0 : ℝ) 2) → ¬ T) := by
+  refine ⟨by simp [toyMeasurement]; norm_num,
+          by simp [toyMeasurement]; norm_num,
+          ?_,
+          fun _ hT => Measurement.falsifies' hT toy_violates⟩
+  exact (falsifiability_lower_underflow_matches_derived toyMeasurement 4 5
+    (by simp [toyMeasurement]; norm_num)).1
+
 #check @falsifiability_upper_overflow_matches_derived
 #check @falsifiability_lower_underflow_matches_derived
 #check @falsifiability_toy_margin_matches_derived
+#check @falsifiability_disjoint_interval_refutation_matches_derived
+#check @falsifiability_toy_dual_bounds_matches_derived
+
+local elab "assert_pure_kernel " n:ident : command => do
+  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
+  let axs ← Lean.collectAxioms name
+  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let extra := axs.toList.filter (fun a => !standard.contains a)
+  if !extra.isEmpty then
+    Lean.throwError
+      "assert_pure_kernel failed: '{name}' depends on non-standard axiom(s) \
+       {extra} (only propext, Classical.choice, Quot.sound are allowed)."
+
+assert_pure_kernel falsifiability_upper_overflow_matches_derived
+assert_pure_kernel falsifiability_lower_underflow_matches_derived
+assert_pure_kernel falsifiability_toy_margin_matches_derived
+assert_pure_kernel falsifiability_disjoint_interval_refutation_matches_derived
+assert_pure_kernel falsifiability_toy_dual_bounds_matches_derived
 
 end PhysProof
