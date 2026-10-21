@@ -1904,6 +1904,126 @@ theorem vericoding_w5_mips_feynman_engels_matches_derived :
       (by simp [engels_weekday_tasks])
       (by simp [engels_weekday_tasks])
 
+/-- Audited extractable share on the vericoding manual sample:
+    `1 - (weak_spec_share + poor_translation_share) = 1 - (13/100 + 11/100) = 76/100`. -/
+def vericoding_w4_audited_extractable_share : ℚ :=
+  1 - (vericoding_weak_spec_share + vericoding_poor_translation_share)
+
+/-- Genuine extractable rate across all `680` kernel-accepted PhysProof theorems:
+    `physproof_genuine.value / physproofKernelAccepted = 557 / 680`. -/
+def vericoding_w4_kernel_extractable_rate : ℚ :=
+  physproof_genuine.value / physproofKernelAccepted
+
+/-- **Cross-corpus specification-defect complementarity, sorry taxonomy, and falsifier match derived bounds.**
+    Connects the exact kernel-accepted extractable rate `557 / 680` and its complementarity
+    `557 / 680 + 123 / 680 = 1` with `physproofSpecFailures / physproofKernelAccepted`,
+    the vericoding manual-audit defect sum `9/100 + 15/100 = 24/100` and complementary
+    extractable share `76 / 100`, `extractable_fraction_falsifier`,
+    axiom-discharge dominance (`123 < 2 * 79`), minor-bucket smallness (`3 + 13 + 7 < 21 + 79`),
+    the sorry-token decomposition (`7 + 26 = 33` and `7 < 26`), and the exact-point
+    interval consistency of `physproof_genuine`, `physproof_done_headline`, and
+    `physproof_axiom_discharged`. -/
+theorem vericoding_w4_cross_corpus_defect_and_sorry_taxonomy_matches_derived :
+    vericoding_w4_kernel_extractable_rate = 557 / 680 ∧
+    vericoding_w4_kernel_extractable_rate +
+      physproofSpecFailures / physproofKernelAccepted = 1 ∧
+    vericoding_weak_spec_share + vericoding_poor_translation_share = 24 / 100 ∧
+    vericoding_w4_audited_extractable_share = 76 / 100 ∧
+    (physproof_genuine.value < physproof_done_headline.value ∧
+     (15 : ℚ) / 100 < physproofSpecFailures / physproofKernelAccepted ∧
+     (15 : ℚ) / 100 < vericoding_weak_spec_share + vericoding_poor_translation_share) ∧
+    (physproofSpecFailures < 2 * physproof_axiom_discharged.value ∧
+     physproof_vacuous.value + physproof_warrant_empty.value +
+       physproof_inhabitation_only.value <
+       physproof_specified.value + physproof_axiom_discharged.value) ∧
+    (physproof_open_sorrys.value + physproof_permanent_sorrys.value = 33 ∧
+     physproof_open_sorrys.value < physproof_permanent_sorrys.value) ∧
+    physproof_genuine.consistentWith (Set.Icc (557 : ℝ) 557) ∧
+    physproof_done_headline.consistentWith (Set.Icc (657 : ℝ) 657) ∧
+    physproof_axiom_discharged.consistentWith (Set.Icc (79 : ℝ) 79) := by
+  refine ⟨by norm_num [vericoding_w4_kernel_extractable_rate, physproof_genuine,
+                physproofKernelAccepted],
+          by norm_num [vericoding_w4_kernel_extractable_rate, physproof_genuine,
+                physproofSpecFailures, physproofKernelAccepted],
+          vericoding_success_spec_defect_rate,
+          by norm_num [vericoding_w4_audited_extractable_share,
+                vericoding_weak_spec_share, vericoding_poor_translation_share],
+          extractable_fraction_falsifier,
+          ⟨physproof_axiom_discharge_dominates,
+           physproof_minor_buckets_small⟩,
+          ⟨physproof_sorry_tokens, physproof_permanent_exceed_open⟩,
+          ?_, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_genuine])
+      (by simp [physproof_genuine])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_done_headline])
+      (by simp [physproof_done_headline])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_axiom_discharged])
+      (by simp [physproof_axiom_discharged])
+
+/-- **Language-size vs union-rate inversion, DafnyBench climb, and Yao search gain match derived bounds.**
+    Connects the benchmark size ordering (`Verus < Dafny < Lean`, with Lean holding `> 1/2` of all
+    `12504` tasks and Dafny exceeding `dafnybench_program_count = 782`) to the
+    inverted union-success ordering (`Lean 268/1000 < Verus 443/1000 < Dafny 822/1000`, with Lean
+    below one-third of Dafny), the DafnyBench `68% → 96%` rate climb, the Yao tree-search
+    `3×–4×` gain over single-shot GPT-5.4 (`3 * 0.246 < 0.950 < 4 * 0.246` and `0.322 < 0.950`),
+    the Engels weekday ranking reversal (`Mistral 125 < Llama3 143` on months while
+    `Llama3 29 < Mistral 31` on weekdays) and GPT-2 chance bounds,
+    and the exact-point interval consistency of `dafnybench_program_count`,
+    `vericoding_spec_count_dafny`, `vericoding_spec_count_verus`, and `vericoding_spec_count_lean`. -/
+theorem vericoding_w4_language_obligation_inversion_and_search_gain_matches_derived :
+    (vericoding_spec_count_total.value < 2 * vericoding_spec_count_lean.value ∧
+     vericoding_spec_count_verus.value < vericoding_spec_count_dafny.value ∧
+     vericoding_spec_count_dafny.value < vericoding_spec_count_lean.value ∧
+     dafnybench_program_count.value < vericoding_spec_count_dafny.value) ∧
+    (vericoding_union_rate_lean < vericoding_union_rate_verus ∧
+     vericoding_union_rate_verus < vericoding_union_rate_dafny ∧
+     3 * vericoding_union_rate_lean < vericoding_union_rate_dafny) ∧
+    (dafnybench_claude3opus_rate < dafnybench_union_rate_2025 ∧
+     (3 * yao_gpt54_single_call_rate < yao_gpt54_k50_rate ∧
+      yao_gpt54_k50_rate < 4 * yao_gpt54_single_call_rate) ∧
+     yao_six_model_union_rate < yao_gpt54_k50_rate ∧
+     yao_subset_bignum.value < yao_subset_verified_cogen.value ∧
+     yao_subset_verified_cogen.value < yao_subset_verina.value) ∧
+    (mistral_month_correct.value < llama3_month_correct.value ∧
+     llama3_weekday_correct.value < mistral_weekday_correct.value ∧
+     (gpt2_month_correct.value * 12 ≤ engels_month_tasks.value ∧
+      engels_weekday_tasks.value ≤ gpt2_weekday_correct.value * 7)) ∧
+    dafnybench_program_count.consistentWith (Set.Icc (782 : ℝ) 782) ∧
+    vericoding_spec_count_dafny.consistentWith (Set.Icc (3029 : ℝ) 3029) ∧
+    vericoding_spec_count_verus.consistentWith (Set.Icc (2334 : ℝ) 2334) ∧
+    vericoding_spec_count_lean.consistentWith (Set.Icc (7141 : ℝ) 7141) := by
+  refine ⟨⟨vericoding_lean_majority,
+           vericoding_language_order.1,
+           vericoding_language_order.2,
+           vericoding_dafny_exceeds_dafnybench⟩,
+          ⟨vericoding_union_rates_ordered.1,
+           vericoding_union_rates_ordered.2,
+           lean_union_below_dafny_third⟩,
+          ⟨dafnybench_rate_climb,
+           yao_search_multiplier,
+           yao_union_below_search,
+           yao_subset_order.1,
+           yao_subset_order.2⟩,
+          ⟨engels_weekday_ranking_reverses.1,
+           engels_weekday_ranking_reverses.2,
+           engels_gpt2_at_chance⟩,
+          ?_, ?_, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [dafnybench_program_count])
+      (by simp [dafnybench_program_count])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [vericoding_spec_count_dafny])
+      (by simp [vericoding_spec_count_dafny])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [vericoding_spec_count_verus])
+      (by simp [vericoding_spec_count_verus])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [vericoding_spec_count_lean])
+      (by simp [vericoding_spec_count_lean])
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (dafnybench_program_count)
@@ -1917,6 +2037,8 @@ theorem vericoding_w5_mips_feynman_engels_matches_derived :
 #check (vericoding_spec_failure_rate_matches_derived)
 #check (vericoding_w5_benchmark_and_subset_partition_matches_derived)
 #check (vericoding_w5_mips_feynman_engels_matches_derived)
+#check (vericoding_w4_cross_corpus_defect_and_sorry_taxonomy_matches_derived)
+#check (vericoding_w4_language_obligation_inversion_and_search_gain_matches_derived)
 
 /-- Regression: the raw literals behind the four sum theorems, checked by
     kernel evaluation over ℕ (the `.value` forms are ℚ and go through
@@ -1955,6 +2077,8 @@ assert_pure_kernel vericoding_extractable_fraction_matches_derived
 assert_pure_kernel vericoding_spec_failure_rate_matches_derived
 assert_pure_kernel vericoding_w5_benchmark_and_subset_partition_matches_derived
 assert_pure_kernel vericoding_w5_mips_feynman_engels_matches_derived
+assert_pure_kernel vericoding_w4_cross_corpus_defect_and_sorry_taxonomy_matches_derived
+assert_pure_kernel vericoding_w4_language_obligation_inversion_and_search_gain_matches_derived
 
 end PhysProof
 
@@ -2010,6 +2134,8 @@ assert_no_sorry vericoding_extractable_fraction_matches_derived
 assert_no_sorry vericoding_spec_failure_rate_matches_derived
 assert_no_sorry vericoding_w5_benchmark_and_subset_partition_matches_derived
 assert_no_sorry vericoding_w5_mips_feynman_engels_matches_derived
+assert_no_sorry vericoding_w4_cross_corpus_defect_and_sorry_taxonomy_matches_derived
+assert_no_sorry vericoding_w4_language_obligation_inversion_and_search_gain_matches_derived
 assert_pure_kernel vericoding_counts_add
 assert_pure_kernel vericoding_lean_majority
 assert_pure_kernel vericoding_language_order
@@ -2059,6 +2185,8 @@ assert_pure_kernel vericoding_extractable_fraction_matches_derived
 assert_pure_kernel vericoding_spec_failure_rate_matches_derived
 assert_pure_kernel vericoding_w5_benchmark_and_subset_partition_matches_derived
 assert_pure_kernel vericoding_w5_mips_feynman_engels_matches_derived
+assert_pure_kernel vericoding_w4_cross_corpus_defect_and_sorry_taxonomy_matches_derived
+assert_pure_kernel vericoding_w4_language_obligation_inversion_and_search_gain_matches_derived
 end PhysProof
 -- ============================================================
 

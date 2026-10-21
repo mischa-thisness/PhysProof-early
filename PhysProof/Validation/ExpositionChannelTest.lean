@@ -511,6 +511,77 @@ theorem expo_w5_cross_proxy_concordance_and_misallocation_matches_derived :
       expo_attempts_observed, expo_attempts_shuffled, expo_attempts_flat,
       expo_prooflen_observed, expo_prooflen_shuffled, expo_prooflen_flat]
 
+/-- Absolute KL-divergence reduction `D_KL(p ‖ q_shuf) - D_KL(p ‖ q_obs)` (nats)
+    recovered by paired docstrings over the shuffled-docstring null. -/
+def expo_w4_signal_saved_nats (obs shuf : ℚ) : ℚ :=
+  shuf - obs
+
+/-- Total KL-divergence span `D_KL(p ‖ q_shuf) - D_KL(p ‖ u)` (nats) separating
+    the shuffled-docstring baseline from the flat uniform prior. -/
+def expo_w4_total_gap_span (shuf flat : ℚ) : ℚ :=
+  shuf - flat
+
+/-- **Exposition KL-gap additive partition and recovered nats match derived channel bounds.**
+    Proves that on both difficulty proxies (`attempts` and `prooflen`), the total KL span
+    between the shuffled null and the flat baseline partitions additively into the signal
+    saved by paired docstrings plus the misallocation excess over a flat prior
+    (`(shuf - obs) + (obs - flat) = shuf - flat`), evaluates the exact saved nats
+    (`2025 / 10000 = 0.2025` nats on `attempts`; `3294 / 10000 = 0.3294` nats on `prooflen`)
+    and total spans (`4131 / 10000` and `7200 / 10000` nats), and verifies strict Gibbs
+    positivity (`0 < D_KL`) across all six recorded measurements. -/
+theorem expo_w4_gap_partition_and_saved_nats_matches_derived :
+    (expo_w4_signal_saved_nats expo_attempts_observed.value expo_attempts_shuffled.value =
+       2025 / 10000 ∧
+     expo_w4_total_gap_span expo_attempts_shuffled.value expo_attempts_flat.value =
+       4131 / 10000 ∧
+     expo_w4_signal_saved_nats expo_attempts_observed.value expo_attempts_shuffled.value +
+       expo_w5_misallocation_excess expo_attempts_observed.value expo_attempts_flat.value =
+       expo_w4_total_gap_span expo_attempts_shuffled.value expo_attempts_flat.value) ∧
+    (expo_w4_signal_saved_nats expo_prooflen_observed.value expo_prooflen_shuffled.value =
+       3294 / 10000 ∧
+     expo_w4_total_gap_span expo_prooflen_shuffled.value expo_prooflen_flat.value =
+       7200 / 10000 ∧
+     expo_w4_signal_saved_nats expo_prooflen_observed.value expo_prooflen_shuffled.value +
+       expo_w5_misallocation_excess expo_prooflen_observed.value expo_prooflen_flat.value =
+       expo_w4_total_gap_span expo_prooflen_shuffled.value expo_prooflen_flat.value) ∧
+    (0 < expo_attempts_flat.value ∧
+     0 < expo_attempts_observed.value ∧
+     0 < expo_attempts_shuffled.value ∧
+     0 < expo_prooflen_flat.value ∧
+     0 < expo_prooflen_observed.value ∧
+     0 < expo_prooflen_shuffled.value) := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩⟩ <;>
+    norm_num [expo_w4_signal_saved_nats, expo_w4_total_gap_span,
+      expo_w5_misallocation_excess,
+      expo_attempts_observed, expo_attempts_shuffled, expo_attempts_flat,
+      expo_prooflen_observed, expo_prooflen_shuffled, expo_prooflen_flat]
+
+/-- **Misallocation dominance over recovered signal and cross-proxy KL scaling match derived bounds.**
+    Proves that on both difficulty proxies the misallocation excess over a flat baseline
+    strictly exceeds the signal recovered from shuffling (`signal_saved_nats < misallocation_excess`,
+    equivalently `observed` sits strictly above the midpoint `(flat + shuffled) / 2` of
+    `[flat, shuffled]`), and that every `prooflen` KL divergence (`N = 7338`) strictly exceeds
+    its corresponding `attempts` KL divergence (`N = 161`) across `flat`, `observed`, and
+    `shuffled` regimes, alongside the exposition falsifier. -/
+theorem expo_w4_prooflen_to_attempts_scaling_and_midpoint_matches_derived :
+    (expo_w4_signal_saved_nats expo_attempts_observed.value expo_attempts_shuffled.value <
+       expo_w5_misallocation_excess expo_attempts_observed.value expo_attempts_flat.value ∧
+     (expo_attempts_flat.value + expo_attempts_shuffled.value) / 2 <
+       expo_attempts_observed.value) ∧
+    (expo_w4_signal_saved_nats expo_prooflen_observed.value expo_prooflen_shuffled.value <
+       expo_w5_misallocation_excess expo_prooflen_observed.value expo_prooflen_flat.value ∧
+     (expo_prooflen_flat.value + expo_prooflen_shuffled.value) / 2 <
+       expo_prooflen_observed.value) ∧
+    (expo_attempts_flat.value < expo_prooflen_flat.value ∧
+     expo_attempts_observed.value < expo_prooflen_observed.value ∧
+     expo_attempts_shuffled.value < expo_prooflen_shuffled.value) ∧
+    ((0 : ℝ) < (expo_attempts_shuffled.value : ℝ) - (expo_attempts_observed.value : ℝ) ∧
+     (0 : ℝ) < (expo_prooflen_shuffled.value : ℝ) - (expo_prooflen_observed.value : ℝ)) := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩, exposition_measurement_falsifier⟩ <;>
+    norm_num [expo_w4_signal_saved_nats, expo_w5_misallocation_excess,
+      expo_attempts_observed, expo_attempts_shuffled, expo_attempts_flat,
+      expo_prooflen_observed, expo_prooflen_shuffled, expo_prooflen_flat]
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (docstrings_beat_chance)
@@ -520,6 +591,8 @@ theorem expo_w5_cross_proxy_concordance_and_misallocation_matches_derived :
 #check (expo_chan_signal_recovery_matches_derived)
 #check (expo_w5_attempts_and_prooflen_bounds_matches_derived)
 #check (expo_w5_cross_proxy_concordance_and_misallocation_matches_derived)
+#check (expo_w4_gap_partition_and_saved_nats_matches_derived)
+#check (expo_w4_prooflen_to_attempts_scaling_and_midpoint_matches_derived)
 
 /-- Concrete instance: the prooflen corpus is more than forty times the size of
     the attempts corpus (7338 vs 161 declarations), so the agreement between
@@ -542,6 +615,8 @@ assert_pure_kernel expo_chan_kl_ordering_matches_derived
 assert_pure_kernel expo_chan_signal_recovery_matches_derived
 assert_pure_kernel expo_w5_attempts_and_prooflen_bounds_matches_derived
 assert_pure_kernel expo_w5_cross_proxy_concordance_and_misallocation_matches_derived
+assert_pure_kernel expo_w4_gap_partition_and_saved_nats_matches_derived
+assert_pure_kernel expo_w4_prooflen_to_attempts_scaling_and_midpoint_matches_derived
 
 end PhysProof
 
@@ -557,6 +632,8 @@ assert_no_sorry expo_chan_kl_ordering_matches_derived
 assert_no_sorry expo_chan_signal_recovery_matches_derived
 assert_no_sorry expo_w5_attempts_and_prooflen_bounds_matches_derived
 assert_no_sorry expo_w5_cross_proxy_concordance_and_misallocation_matches_derived
+assert_no_sorry expo_w4_gap_partition_and_saved_nats_matches_derived
+assert_no_sorry expo_w4_prooflen_to_attempts_scaling_and_midpoint_matches_derived
 assert_pure_kernel docstrings_beat_chance
 assert_pure_kernel docstrings_worse_than_flat
 assert_pure_kernel signal_fraction_bracket
@@ -565,6 +642,8 @@ assert_pure_kernel expo_chan_kl_ordering_matches_derived
 assert_pure_kernel expo_chan_signal_recovery_matches_derived
 assert_pure_kernel expo_w5_attempts_and_prooflen_bounds_matches_derived
 assert_pure_kernel expo_w5_cross_proxy_concordance_and_misallocation_matches_derived
+assert_pure_kernel expo_w4_gap_partition_and_saved_nats_matches_derived
+assert_pure_kernel expo_w4_prooflen_to_attempts_scaling_and_midpoint_matches_derived
 end PhysProof
 -- ============================================================
 

@@ -896,4 +896,62 @@ example : 1 / Real.sqrt 2 < (nagata_four_photon_visibility.value : ℝ) :=
 #check nagataSubSQLDischarge
 #check nagata_beats_subSQL_threshold
 
+/-- **Nagata phase-sensitivity multiple matches derived GLM SQL baseline and N=4 Heisenberg ceiling.**
+    Proves that the SQL baseline is `glmHeisenbergSqlRatio 1 = 1` and the `N = 4`
+    Heisenberg enhancement ceiling is `(glmHeisenbergSqlRatio 4)⁻¹ = 2`, and that
+    `nagata_phase_sensitivity_multiple` (`1.3 ± 0.1`) is consistent with
+    `[glmHeisenbergSqlRatio 1, (glmHeisenbergSqlRatio 4)⁻¹]` with strict 1σ margins
+    `1/5` above SQL and `3/5` below the Heisenberg ceiling. -/
+theorem nagata_sensitivity_glm_ceiling_matches_derived :
+    glmHeisenbergSqlRatio 1 = 1 ∧
+    (glmHeisenbergSqlRatio 4)⁻¹ = 2 ∧
+    nagata_phase_sensitivity_multiple.consistentWith
+      (Set.Icc (glmHeisenbergSqlRatio 1) (glmHeisenbergSqlRatio 4)⁻¹) ∧
+    (nagata_phase_sensitivity_multiple.value - nagata_phase_sensitivity_multiple.uncertainty) - 1 =
+      1 / 5 ∧
+    2 - (nagata_phase_sensitivity_multiple.value + nagata_phase_sensitivity_multiple.uncertainty) =
+      3 / 5 := by
+  have h1 : glmHeisenbergSqlRatio 1 = 1 := by
+    simp [glmHeisenbergSqlRatio]
+  have h4 : (glmHeisenbergSqlRatio 4)⁻¹ = 2 := by
+    rw [heisenberg_to_sql_ratio_n4_matches_derived, heisenberg_to_sql_ratio_n4_value]
+    norm_num
+  refine ⟨h1, h4, ?_,
+          by simp [nagata_phase_sensitivity_multiple]; norm_num,
+          by simp [nagata_phase_sensitivity_multiple]; norm_num⟩
+  rw [h1, h4]
+  exact nagataSensitivityTest_consistent
+
+/-- **GLM scaling chain across N = 1, 2, 3, 4 and disjoint N=3/N=4 benchmark intervals match derived law.**
+    Connects `glmHeisenbergSqlRatio` across `N = 1, 2, 3, 4` (`glm(4) < glm(3) < glm(2) < glm(1) = 1`),
+    proves that the `N = 4` and `N = 3` benchmark intervals are mutually disjoint
+    (`heisenberg_to_sql_ratio_n4.disjointFrom heisenberg_to_sql_ratio_n3`), and shows that
+    `nagata_four_photon_visibility` is consistent with `[glmHeisenbergSqlRatio 2, glmHeisenbergSqlRatio 1]`. -/
+theorem glm_scaling_chain_and_disjoint_ratios_matches_derived :
+    glmHeisenbergSqlRatio 4 < glmHeisenbergSqlRatio 3 ∧
+    glmHeisenbergSqlRatio 3 < glmHeisenbergSqlRatio 2 ∧
+    glmHeisenbergSqlRatio 2 < glmHeisenbergSqlRatio 1 ∧
+    heisenberg_to_sql_ratio_n4.disjointFrom heisenberg_to_sql_ratio_n3 ∧
+    nagata_four_photon_visibility.consistentWith
+      (Set.Icc (glmHeisenbergSqlRatio 2) (glmHeisenbergSqlRatio 1)) := by
+  refine ⟨glmHeisenbergSqlRatio_strictAnti (by norm_num) (by norm_num),
+          glmHeisenbergSqlRatio_strictAnti (by norm_num) (by norm_num),
+          glmHeisenbergSqlRatio_strictAnti (by norm_num) (by norm_num),
+          Measurement.disjointFrom_of_upper_lt_lower _ _
+            (by simp [heisenberg_to_sql_ratio_n4, heisenberg_to_sql_ratio_n3]; norm_num),
+          ?_⟩
+  have h1 : glmHeisenbergSqlRatio 1 = 1 := by simp [glmHeisenbergSqlRatio]
+  have h2 : glmHeisenbergSqlRatio 2 = 1 / Real.sqrt 2 := by simp [glmHeisenbergSqlRatio]
+  rw [h1, h2]
+  exact nagata_visibility_exact_threshold_matches_derived.1
+
+#check nagata_sensitivity_glm_ceiling_matches_derived
+#check glm_scaling_chain_and_disjoint_ratios_matches_derived
+
+assert_pure_kernel heisenberg_to_sql_ratio_n4_matches_derived
+assert_pure_kernel heisenberg_to_sql_ratio_n3_matches_derived
+assert_pure_kernel nagata_visibility_exact_threshold_matches_derived
+assert_pure_kernel nagata_sensitivity_glm_ceiling_matches_derived
+assert_pure_kernel glm_scaling_chain_and_disjoint_ratios_matches_derived
+
 end PhysProof

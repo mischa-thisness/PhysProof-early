@@ -635,9 +635,97 @@ theorem infobench_shannon_capacity_envelope_matches_derived :
   rw [hcap_eq, Set.mem_Ioo]
   constructor <;> linarith
 
+/-- Binary Shannon entropy `H₂(p) = -p log₂ p - (1 - p) log₂(1 - p)` in bits. -/
+noncomputable def infobench_binaryEntropyBits (p : ℝ) : ℝ :=
+  -p * Real.logb 2 p - (1 - p) * Real.logb 2 (1 - p)
+
+/-- Shor–Preskill / Lo–Chau BB84 asymptotic secure-key-rate ceiling
+    `R_max(e) = 1 - 2 H₂(e)` in bits per sifted key bit. -/
+noncomputable def infobench_shorPreskillKeyRate (e : ℝ) : ℝ :=
+  1 - 2 * infobench_binaryEntropyBits e
+
+/-- **Derived Shor–Preskill / Lo–Chau BB84 key-rate ceiling and Micius QKD bound lock
+    (`infobench_shor_preskill_qkd_ceiling_matches_derived`):**
+    1. At zero QBER (`e = 0`), `infobench_binaryEntropyBits 0 = 0` and
+       `infobench_shorPreskillKeyRate 0 = 1 = Real.logb 2 2` (saturating the 1-bit Holevo
+       qubit ceiling);
+    2. At maximal binary disorder (`e = 1/2`), `infobench_binaryEntropyBits (1/2) = 1 = (holevo_qubit_bound.value : ℝ)`;
+    3. The 1σ upper edge of `micius_qkd_rate_ratio` (`0.15`) lies strictly below
+       `infobench_shorPreskillKeyRate 0`, which equals the upper endpoint of
+       `TestablePrediction.theoreticalBound (alpha := MiciusQKDTest) = Set.Icc 0 1`;
+    4. `MiciusQKDTest` satisfies `TestablePrediction.isConsistent`. -/
+theorem infobench_shor_preskill_qkd_ceiling_matches_derived :
+    infobench_binaryEntropyBits 0 = 0 ∧
+    infobench_shorPreskillKeyRate 0 = 1 ∧
+    infobench_shorPreskillKeyRate 0 = Real.logb 2 2 ∧
+    infobench_binaryEntropyBits (1 / 2) = (holevo_qubit_bound.value : ℝ) ∧
+    (micius_qkd_rate_ratio.value : ℝ) + (micius_qkd_rate_ratio.uncertainty : ℝ) <
+      infobench_shorPreskillKeyRate 0 ∧
+    TestablePrediction.theoreticalBound (alpha := MiciusQKDTest) =
+      Set.Icc 0 (infobench_shorPreskillKeyRate 0) ∧
+    TestablePrediction.isConsistent (alpha := MiciusQKDTest) := by
+  have hH0 : infobench_binaryEntropyBits 0 = 0 := by
+    unfold infobench_binaryEntropyBits
+    simp
+  have hR0 : infobench_shorPreskillKeyRate 0 = 1 := by
+    unfold infobench_shorPreskillKeyRate
+    rw [hH0]
+    ring
+  have hlog_half : Real.logb 2 (1 / 2 : ℝ) = -1 := by
+    rw [one_div, Real.logb_inv, holevo_qubit_ceiling_eq_log2_dim]
+  refine ⟨hH0, hR0, ?_, ?_, ?_, ?_, miciusQKDTest_consistent⟩
+  · rw [hR0, holevo_qubit_ceiling_eq_log2_dim]
+  · unfold infobench_binaryEntropyBits
+    rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by ring, hlog_half, holevo_qubit_bound_value]
+    ring
+  · rw [hR0]; simp [micius_qkd_rate_ratio]; norm_num
+  · rw [hR0]; rfl
+
+/-- **Derived dyadic Shannon–Hartley capacities (`2¹⁶ - 1`, `2¹⁷ - 1`) and unit-SNR Holevo identity
+    (`infobench_dyadic_shannon_and_unit_snr_matches_derived`):**
+    1. At unit bandwidth and unit SNR (`B = 1`, `S/N = 1`), `infobench_shannonCapacity 1 1`
+       equals `Real.logb 2 2 = (holevo_qubit_bound.value : ℝ) = 1`;
+    2. At the dyadic SNR brackets `2¹⁶ - 1 = 65535` and `2¹⁷ - 1 = 131071` on a `3 kHz` channel,
+       `infobench_shannonCapacity 3000 (2 ^ 16 - 1) = 48000` and
+       `infobench_shannonCapacity 3000 (2 ^ 17 - 1) = 51000`;
+    3. Both dyadic throughput ratios `53000 / 48000` and `53000 / 51000` lie inside
+       `shannon_hartley_v92.interval` (`[0.96, 1.16]`). -/
+theorem infobench_dyadic_shannon_and_unit_snr_matches_derived :
+    infobench_shannonCapacity 1 1 = (holevo_qubit_bound.value : ℝ) ∧
+    infobench_shannonCapacity 3000 ((2 : ℝ) ^ (16 : ℕ) - 1) = 48000 ∧
+    infobench_shannonCapacity 3000 ((2 : ℝ) ^ (17 : ℕ) - 1) = 51000 ∧
+    (53000 : ℝ) / infobench_shannonCapacity 3000 ((2 : ℝ) ^ (16 : ℕ) - 1) ∈
+      shannon_hartley_v92.interval ∧
+    (53000 : ℝ) / infobench_shannonCapacity 3000 ((2 : ℝ) ^ (17 : ℕ) - 1) ∈
+      shannon_hartley_v92.interval := by
+  have h16 : infobench_shannonCapacity 3000 ((2 : ℝ) ^ (16 : ℕ) - 1) = 48000 := by
+    unfold infobench_shannonCapacity
+    rw [show (1 : ℝ) + ((2 : ℝ) ^ (16 : ℕ) - 1) = (2 : ℝ) ^ (16 : ℕ) by ring,
+        Real.logb_pow, holevo_qubit_ceiling_eq_log2_dim]
+    norm_num
+  have h17 : infobench_shannonCapacity 3000 ((2 : ℝ) ^ (17 : ℕ) - 1) = 51000 := by
+    unfold infobench_shannonCapacity
+    rw [show (1 : ℝ) + ((2 : ℝ) ^ (17 : ℕ) - 1) = (2 : ℝ) ^ (17 : ℕ) by ring,
+        Real.logb_pow, holevo_qubit_ceiling_eq_log2_dim]
+    norm_num
+  refine ⟨?_, h16, h17, ?_, ?_⟩
+  · unfold infobench_shannonCapacity
+    rw [show (1 : ℝ) + 1 = 2 by ring, holevo_qubit_ceiling_eq_log2_dim,
+        holevo_qubit_bound_value, mul_one]
+  · rw [h16]
+    simp only [Measurement.interval, shannon_hartley_v92, Set.mem_Icc]
+    norm_num
+  · rw [h17]
+    simp only [Measurement.interval, shannon_hartley_v92, Set.mem_Icc]
+    norm_num
+
 #check infobench_shannonCapacity
+#check infobench_binaryEntropyBits
+#check infobench_shorPreskillKeyRate
 #check infobench_holevo_qubit_ceiling_matches_derived
 #check infobench_shannon_capacity_envelope_matches_derived
+#check infobench_shor_preskill_qkd_ceiling_matches_derived
+#check infobench_dyadic_shannon_and_unit_snr_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -652,6 +740,7 @@ local elab "assert_pure_kernel " n:ident : command => do
 assert_pure_kernel shannon_ratio_matches_derived
 assert_pure_kernel infobench_holevo_qubit_ceiling_matches_derived
 assert_pure_kernel infobench_shannon_capacity_envelope_matches_derived
+assert_pure_kernel infobench_shor_preskill_qkd_ceiling_matches_derived
+assert_pure_kernel infobench_dyadic_shannon_and_unit_snr_matches_derived
 
 end PhysProof
-

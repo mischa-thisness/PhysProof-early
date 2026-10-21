@@ -616,6 +616,80 @@ theorem lot_w5_cohort_census_and_normed_scores_matches_derived :
       (by norm_num [lot_aphasia_controls])
       (by norm_num [lot_aphasia_controls])
 
+/-- Absolute language-network BOLD response `intercept + effect` (% signal change)
+    in a target condition relative to fixation, reconstructed from the mixed-effects
+    control intercept and condition contrast `β`. -/
+def lot_w4_conditionAbsoluteBOLD (intercept effect : ℚ) : ℚ :=
+  intercept + effect
+
+/-- Exact item-level problem accuracy `solved / total` for a reasoning battery. -/
+def lot_w4_itemAccuracy (solved total : ℚ) : ℚ :=
+  solved / total
+
+/-- **Study 1 absolute BOLD condition levels and @experiment contrast bounds match derived fMRI dissociation.**
+    Reconstructs the exact condition-level language-network BOLD responses (`intercept + β`)
+    from Table 1 of Ivanova et al. (2026):
+    1. sentence reading reaches `22925 / 10000` (`2.2925%` signal change), whereas grammar-like
+       induction reaches only `4009 / 10000` (`0.4009%`, strictly below the nonword-reading
+       control intercept `6181 / 10000`);
+    2. syllogistic deduction reaches `18917 / 10000` (`1.8917%`, strictly below its verbal-control
+       intercept `20404 / 10000`) and spatial matrix deduction is net negative at `-701 / 10000`
+       (`-0.0701% < 0`);
+    3. the three `@experiment` Study 1 contrast bands hold (`langNetSentencesEffect ∈ [1/2, 3]`,
+       `langNetSyllogisticEffect ∈ [-0.16, 0.16]`, `langNetMatrixEffect ∈ [-0.16, 0.16]`),
+       with `syllogistic_intercept_exceeds_language_effect`. -/
+theorem lot_w4_bold_condition_levels_and_deduction_bounds_matches_derived :
+    (lot_w4_conditionAbsoluteBOLD langNetNonwordsIntercept langNetSentencesEffect =
+       22925 / 10000 ∧
+     lot_w4_conditionAbsoluteBOLD langNetInductionIntercept langNetInductionEffect =
+       4009 / 10000 ∧
+     lot_w4_conditionAbsoluteBOLD langNetSyllogisticIntercept langNetSyllogisticEffect =
+       18917 / 10000 ∧
+     lot_w4_conditionAbsoluteBOLD langNetMatrixIntercept langNetMatrixEffect =
+       -701 / 10000) ∧
+    (lot_w4_conditionAbsoluteBOLD langNetMatrixIntercept langNetMatrixEffect < 0 ∧
+     lot_w4_conditionAbsoluteBOLD langNetInductionIntercept langNetInductionEffect <
+       langNetNonwordsIntercept ∧
+     langNetSentencesEffect < langNetSyllogisticIntercept) ∧
+    (langNetSentencesEffect ∈ Set.Icc (1 / 2 : ℚ) 3 ∧
+     langNetSyllogisticEffect ∈ Set.Icc (-16 / 100 : ℚ) (16 / 100) ∧
+     langNetMatrixEffect ∈ Set.Icc (-16 / 100 : ℚ) (16 / 100)) := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩,
+          ⟨?_, ?_,
+           syllogistic_intercept_exceeds_language_effect⟩,
+          ⟨?_, ?_, ?_⟩⟩ <;>
+    norm_num [lot_w4_conditionAbsoluteBOLD, Set.mem_Icc,
+      langNetNonwordsIntercept, langNetSentencesEffect,
+      langNetInductionIntercept, langNetInductionEffect,
+      langNetSyllogisticIntercept, langNetSyllogisticEffect,
+      langNetMatrixIntercept, langNetMatrixEffect]
+
+/-- **Study 2 aphasic exact item accuracies and standardized T-score ordering match derived sparing.**
+    Proves that for severe global/agrammatic aphasic patients SA and GS:
+    1. the exact induction accuracies are `19 / 25` (`76%`, SA) and `39 / 40` (`97.5%`, GS),
+       and the exact matrix-reasoning accuracies are `25 / 30 = 5 / 6` (`83.3%`, SA) and
+       `26 / 30 = 13 / 15` (`86.7%`, GS);
+    2. GS exceeds SA on raw item accuracy in both batteries (`19/25 < 39/40` and `5/6 < 13/15`),
+       whereas age-normed matrix T-score z-offsets invert that ordering
+       (`lot_w5_tScore_z matrixTScoreGS = 18/10 < 23/10 = lot_w5_tScore_z matrixTScoreSA`);
+    3. `AphasicInductionExperiment` is consistent with its spared-reasoning prediction band (`[28, 40]`). -/
+theorem lot_w4_aphasia_exact_accuracies_and_tscore_ordering_matches_derived :
+    (lot_w4_itemAccuracy lot_aphasia_SA_induction_problems.value 25 = 19 / 25 ∧
+     lot_w4_itemAccuracy lot_aphasia_GS_induction_problems.value 40 = 39 / 40 ∧
+     lot_w4_itemAccuracy lot_aphasia_SA_matrix_problems.value 30 = 5 / 6 ∧
+     lot_w4_itemAccuracy lot_aphasia_GS_matrix_problems.value 30 = 13 / 15) ∧
+    (lot_w4_itemAccuracy lot_aphasia_SA_induction_problems.value 25 <
+       lot_w4_itemAccuracy lot_aphasia_GS_induction_problems.value 40 ∧
+     lot_w4_itemAccuracy lot_aphasia_SA_matrix_problems.value 30 <
+       lot_w4_itemAccuracy lot_aphasia_GS_matrix_problems.value 30 ∧
+     lot_w5_tScore_z matrixTScoreGS < lot_w5_tScore_z matrixTScoreSA) ∧
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, aphasic_induction_consistent⟩ <;>
+    norm_num [lot_w4_itemAccuracy, lot_w5_tScore_z,
+      lot_aphasia_SA_induction_problems, lot_aphasia_GS_induction_problems,
+      lot_aphasia_SA_matrix_problems, lot_aphasia_GS_matrix_problems,
+      matrixTScoreGS, matrixTScoreSA, matrixTScoreNorm, matrixTScoreSD]
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (langNetSentencesEffect)
@@ -627,6 +701,8 @@ theorem lot_w5_cohort_census_and_normed_scores_matches_derived :
 #check (lot_val_aphasic_sparing_matches_derived)
 #check (lot_w5_alphabet_relativity_and_falsifier_matches_derived)
 #check (lot_w5_cohort_census_and_normed_scores_matches_derived)
+#check (lot_w4_bold_condition_levels_and_deduction_bounds_matches_derived)
+#check (lot_w4_aphasia_exact_accuracies_and_tscore_ordering_matches_derived)
 
 /-- Regression: the sharp bracket really is sharp — 6× fails as a lower bound,
     which is why the paper's "over four times" understates the result. -/
@@ -650,6 +726,8 @@ assert_pure_kernel lot_val_fmri_dissociation_matches_derived
 assert_pure_kernel lot_val_aphasic_sparing_matches_derived
 assert_pure_kernel lot_w5_alphabet_relativity_and_falsifier_matches_derived
 assert_pure_kernel lot_w5_cohort_census_and_normed_scores_matches_derived
+assert_pure_kernel lot_w4_bold_condition_levels_and_deduction_bounds_matches_derived
+assert_pure_kernel lot_w4_aphasia_exact_accuracies_and_tscore_ordering_matches_derived
 
 end PhysProof
 
@@ -670,6 +748,8 @@ assert_no_sorry lot_val_fmri_dissociation_matches_derived
 assert_no_sorry lot_val_aphasic_sparing_matches_derived
 assert_no_sorry lot_w5_alphabet_relativity_and_falsifier_matches_derived
 assert_no_sorry lot_w5_cohort_census_and_normed_scores_matches_derived
+assert_no_sorry lot_w4_bold_condition_levels_and_deduction_bounds_matches_derived
+assert_no_sorry lot_w4_aphasia_exact_accuracies_and_tscore_ordering_matches_derived
 assert_pure_kernel language_effect_brackets_induction
 assert_pure_kernel induction_condition_below_nonword_control
 assert_pure_kernel deduction_effects_within_tenth_of_language
@@ -681,6 +761,8 @@ assert_pure_kernel lot_val_fmri_dissociation_matches_derived
 assert_pure_kernel lot_val_aphasic_sparing_matches_derived
 assert_pure_kernel lot_w5_alphabet_relativity_and_falsifier_matches_derived
 assert_pure_kernel lot_w5_cohort_census_and_normed_scores_matches_derived
+assert_pure_kernel lot_w4_bold_condition_levels_and_deduction_bounds_matches_derived
+assert_pure_kernel lot_w4_aphasia_exact_accuracies_and_tscore_ordering_matches_derived
 end PhysProof
 -- ============================================================
 

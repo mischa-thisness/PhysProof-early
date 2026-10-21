@@ -683,10 +683,70 @@ theorem aware_val_A2_A4_capstone_matches_derived :
   · rw [awareness_A4_matches_capstone]
     exact awareness_witness_remains_isAware
 
+/-- **A3 honest-classification witness, fibre cardinality, and 5-bucket taxonomy derived bridge
+    (`aware_val_A3_classifier_taxonomy_matches_derived`):**
+    1. `Awareness.physproofSystem` satisfies `HonestlyClassifies` (`Awareness.honest_count_pipeline_live`);
+    2. The derived range of `Awareness.classifyProofKindClassifier.classify` has cardinality `2`,
+       matching `(awareness_A3_classifier_buckets.value : ℝ)` and lying inside
+       `awareness_A3_classifier_buckets.interval`;
+    3. The full `Awareness.ProofKind` taxonomy has cardinality `5`, matching the upper endpoint
+       of `TestablePrediction.theoreticalBound (alpha := AwarenessA3Test) = Set.Icc 1 5`;
+    4. `AwarenessA3Test` satisfies `TestablePrediction.isConsistent`. -/
+theorem aware_val_A3_classifier_taxonomy_matches_derived :
+    Awareness.physproofSystem.HonestlyClassifies ∧
+    (Set.range Awareness.classifyProofKindClassifier.classify).ncard = 2 ∧
+    ((Set.range Awareness.classifyProofKindClassifier.classify).ncard : ℝ) =
+      (awareness_A3_classifier_buckets.value : ℝ) ∧
+    ((Set.range Awareness.classifyProofKindClassifier.classify).ncard : ℝ) ∈
+      awareness_A3_classifier_buckets.interval ∧
+    (Set.univ : Set Awareness.ProofKind).ncard = 5 ∧
+    TestablePrediction.theoreticalBound (alpha := AwarenessA3Test) = Set.Icc 1 5 ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA3Test) := by
+  refine ⟨Awareness.honest_count_pipeline_live,
+    awareness_A3_matches_derived.1,
+    ?_,
+    ?_,
+    awareness_A3_band_matches_taxonomy.1,
+    awareness_A3_band_matches_taxonomy.2,
+    awarenessA3Test_consistent⟩
+  · rw [awareness_A3_matches_derived.1]
+    simp [awareness_A3_classifier_buckets]
+  · rw [awareness_A3_matches_derived.1]
+    simp [Measurement.interval, awareness_A3_classifier_buckets]
+
+/-- **All four AWARENESS conditions, open-below Landauer bound, and interval enclosures match derived witness
+    (`aware_val_all_four_conditions_and_open_bound_matches_derived`):**
+    Connects `Awareness.physproofSystem.P.temperature ∈ awareness_A2_temperature.interval`,
+    open-below Landauer non-vacuity (`awareness_A2_temperature.consistentWith (Set.Ioc 0 500)`),
+    the full `IsAware` predicate at `(awareness_A4_error_budget.value : ℝ) / 100`, and all
+    four `TestablePrediction.isConsistent` certificates (`A1`–`A4`). -/
+theorem aware_val_all_four_conditions_and_open_bound_matches_derived :
+    Awareness.physproofSystem.P.temperature ∈ awareness_A2_temperature.interval ∧
+    awareness_A2_temperature.consistentWith (Set.Ioc 0 500) ∧
+    Awareness.physproofSystem.IsAware
+      ((awareness_A4_error_budget.value : ℝ) / 100) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA1Test) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA2Test) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA3Test) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA4Test) := by
+  refine ⟨?_,
+    awarenessA2Test_consistent_paper_bound,
+    awareness_isAware_at_measured_budget,
+    awarenessA1Test_consistent,
+    awarenessA2Test_consistent,
+    awarenessA3Test_consistent,
+    awarenessA4Test_consistent⟩
+  rw [aware_val_A2_A4_capstone_matches_derived.1]
+  exact awareness_A2_temperature.value_mem_interval
+
 #check aware_val_A1_closure_witness_matches_derived
 #check aware_val_A2_A4_capstone_matches_derived
+#check aware_val_A3_classifier_taxonomy_matches_derived
+#check aware_val_all_four_conditions_and_open_bound_matches_derived
+assert_pure_kernel awareness_A3_matches_derived
 assert_pure_kernel aware_val_A1_closure_witness_matches_derived
 assert_pure_kernel aware_val_A2_A4_capstone_matches_derived
+assert_pure_kernel aware_val_A3_classifier_taxonomy_matches_derived
+assert_pure_kernel aware_val_all_four_conditions_and_open_bound_matches_derived
 
 end PhysProof
-

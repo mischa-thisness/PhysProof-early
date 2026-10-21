@@ -323,9 +323,79 @@ example : hamel2014_mermin.consistentWith
 
 #check mermin_corpus_ghz_eigenvalue_matches_derived
 #check mermin_corpus_classical_ceiling_matches_derived
+
+/-- **Derived four-observable GHZ stabilizer decomposition and product lock.**
+    (1) `XYY * YXY * YYX * XXX = -1` — the symmetric four-observable all-versus-nothing
+    product (`mermin_product_eq_neg_one`);
+    (2) `XYY`, `YXY`, and `YYX` each stabilize `ghzState` with eigenvalue `+1` while `XXX`
+    flips `ghzState` to `-ghzState`;
+    (3) both `erven2014_mermin` and `hamel2014_mermin` lie inside
+    `Set.Ioc 2 ‖Quantum.MerminGHZ.merminOp‖`. -/
+theorem mermin_corpus_four_observable_product_matches_derived :
+    Quantum.MerminGHZ.XYY * Quantum.MerminGHZ.YXY *
+      Quantum.MerminGHZ.YYX * Quantum.MerminGHZ.XXX = -1 ∧
+    Matrix.mulVec Quantum.MerminGHZ.XYY Quantum.MerminGHZ.ghzState =
+      Quantum.MerminGHZ.ghzState ∧
+    Matrix.mulVec Quantum.MerminGHZ.YXY Quantum.MerminGHZ.ghzState =
+      Quantum.MerminGHZ.ghzState ∧
+    Matrix.mulVec Quantum.MerminGHZ.YYX Quantum.MerminGHZ.ghzState =
+      Quantum.MerminGHZ.ghzState ∧
+    Matrix.mulVec Quantum.MerminGHZ.XXX Quantum.MerminGHZ.ghzState =
+      -Quantum.MerminGHZ.ghzState ∧
+    erven2014_mermin.consistentWith (Set.Ioc 2 ‖Quantum.MerminGHZ.merminOp‖) ∧
+    hamel2014_mermin.consistentWith (Set.Ioc 2 ‖Quantum.MerminGHZ.merminOp‖) :=
+  ⟨Quantum.MerminGHZ.mermin_product_eq_neg_one,
+    Quantum.MerminGHZ.XYY_mulVec_ghz,
+    Quantum.MerminGHZ.YXY_mulVec_ghz,
+    Quantum.MerminGHZ.YYX_mulVec_ghz,
+    Quantum.MerminGHZ.XXX_mulVec_ghz,
+    erven2014MerminTest_consistent,
+    hamel2014MerminTest_consistent⟩
+
+/-- **Derived finite-mixture separation margins and quantum ceiling headroom.**
+    For every finite probabilistic local model `m : FiniteMerminModel n`:
+    (1) `|m.correlation| + 69 / 100 ≤ (erven2014_mermin.value : ℝ) - erven2014_mermin.uncertainty`
+    (the Erven 2014 1σ lower edge `2.69` exceeds every classical mixture by at least `0.69`);
+    (2) `|m.correlation| + 94 / 100 ≤ (hamel2014_mermin.value : ℝ) - hamel2014_mermin.uncertainty`
+    (the Hamel 2014 1σ lower edge `2.94` exceeds every classical mixture by at least `0.94`);
+    (3) the 1σ upper edges of both measurements have positive headroom `115/100` and `86/100`
+    below the derived quantum operator norm `‖merminOp‖ = 4`. -/
+theorem mermin_corpus_mixture_gap_matches_derived :
+    (∀ n (m : FiniteMerminModel n),
+      |m.correlation| + 69 / 100 ≤
+        (erven2014_mermin.value : ℝ) - erven2014_mermin.uncertainty) ∧
+    (∀ n (m : FiniteMerminModel n),
+      |m.correlation| + 94 / 100 ≤
+        (hamel2014_mermin.value : ℝ) - hamel2014_mermin.uncertainty) ∧
+    (erven2014_mermin.value : ℝ) + erven2014_mermin.uncertainty + 115 / 100 =
+      ‖Quantum.MerminGHZ.merminOp‖ ∧
+    (hamel2014_mermin.value : ℝ) + hamel2014_mermin.uncertainty + 86 / 100 =
+      ‖Quantum.MerminGHZ.merminOp‖ := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro n m
+    have hle := m.abs_correlation_le_two
+    have he : (erven2014_mermin.value : ℝ) - erven2014_mermin.uncertainty = 269 / 100 := by
+      norm_num [erven2014_mermin]
+    linarith
+  · intro n m
+    have hle := m.abs_correlation_le_two
+    have hh : (hamel2014_mermin.value : ℝ) - hamel2014_mermin.uncertainty = 294 / 100 := by
+      norm_num [hamel2014_mermin]
+    linarith
+  · rw [Quantum.MerminGHZ.norm_merminOp_eq_four]
+    norm_num [erven2014_mermin]
+  · rw [Quantum.MerminGHZ.norm_merminOp_eq_four]
+    norm_num [hamel2014_mermin]
+
+#check mermin_corpus_four_observable_product_matches_derived
+#check mermin_corpus_mixture_gap_matches_derived
 assert_no_sorry mermin_corpus_ghz_eigenvalue_matches_derived
 assert_no_sorry mermin_corpus_classical_ceiling_matches_derived
+assert_no_sorry mermin_corpus_four_observable_product_matches_derived
+assert_no_sorry mermin_corpus_mixture_gap_matches_derived
 assert_pure_kernel mermin_corpus_ghz_eigenvalue_matches_derived
 assert_pure_kernel mermin_corpus_classical_ceiling_matches_derived
+assert_pure_kernel mermin_corpus_four_observable_product_matches_derived
+assert_pure_kernel mermin_corpus_mixture_gap_matches_derived
 
 end PhysProof

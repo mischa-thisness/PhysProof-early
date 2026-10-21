@@ -419,8 +419,80 @@ theorem mutation_alpha_s_5sigma_shift_matches_derived :
    alpha_s_5sigma_still_passes,
    alpha_s_tighter_band_repair_certificate.1⟩
 
+/-- Dimensionless sigma-offset ratio `(mutant_val - real_val) / sigma` measuring
+    how many real experimental standard deviations a mutant value is shifted from
+    the canonical datum. -/
+def mutation_w4_sigma_offset (mutant_val real_val sigma : ℚ) : ℚ :=
+  (mutant_val - real_val) / sigma
+
+/-- **Z-boson and fine-structure mutant sigma perturbations match derived offsets and band contrast.**
+    Proves that `z_mass_mutant` (`100.0 ± 0.0020` GeV) shifts `z_boson_mass` (`91.1880 ± 0.0020` GeV)
+    by exactly `+4406 σ` (`(100 - 91.1880) / 0.0020 = 4406`) while preserving its uncertainty,
+    contrasting `z_boson_mass_consistent` (`[88, 95]` GeV) with `z_mass_mutant_rejected`;
+    and that `alpha_inverse_mutant` shifts `alpha_inverse_codata2022` by `+180 / 7 ≈ +25.714 σ`
+    (`540 / 21 = 180 / 7`), contrasting `alpha_transposed_passes_canonical_band` (`[137.03, 137.04]`)
+    with `alpha_mutant_rejected` (CODATA 1σ band). -/
+theorem mutation_w4_z_and_alpha_sigma_perturbation_matches_derived :
+    mutation_w4_sigma_offset z_mass_mutant.value z_boson_mass.value z_boson_mass.uncertainty =
+      4406 ∧
+    z_mass_mutant.uncertainty = z_boson_mass.uncertainty ∧
+    z_boson_mass.consistentWith (Set.Icc 88 95) ∧
+    ¬ z_mass_mutant.consistentWith (Set.Icc 88 95) ∧
+    mutation_w4_sigma_offset alpha_inverse_mutant.value alpha_inverse_codata2022.value
+        alpha_inverse_codata2022.uncertainty = 180 / 7 ∧
+    alpha_inverse_mutant.consistentWith (Set.Icc ((13703 : ℝ) / 100) (13704 / 100)) ∧
+    ¬ alpha_inverse_mutant.consistentWith
+        (Set.Icc ((137035999156 : ℝ) / 1000000000) ((137035999198 : ℝ) / 1000000000)) :=
+  ⟨by unfold mutation_w4_sigma_offset z_mass_mutant z_boson_mass; norm_num,
+   by unfold z_mass_mutant z_boson_mass; norm_num,
+   z_boson_mass_consistent,
+   z_mass_mutant_rejected,
+   by unfold mutation_w4_sigma_offset alpha_inverse_mutant alpha_inverse_codata2022; norm_num,
+   alpha_transposed_passes_canonical_band,
+   alpha_mutant_rejected⟩
+
+/-- **Unit-confusion, sign-flip, and strong-coupling repair controls match derived offsets.**
+    Proves that converting the real PDG proton mass `proton_mass_mev.value` (`938.2720886` MeV)
+    to GeV (`÷ 1000`) lands strictly inside the `[0.8, 1.2]` GeV band while the unscaled MeV-in-GeV
+    mutant `proton_mass_gev_mutant` (`938.27`) sits within `3 × 10⁻³` of `proton_mass_mev.value`
+    and is rejected; that `electron_mass_negative` (`-0.51099895` MeV, CODATA 2018 literal) is the
+    sign-flipped counterpart of `electron_mass_mev` (`0.51099895069` MeV, CODATA 2022, consistent with
+    `[0.1, 1.0]` MeV) up to the exact `69 / 10¹¹` CODATA 2018→2022 revision and is rejected; and that
+    `alpha_s_5sigma_high` has exact sigma offset `+5` relative to `alpha_s_mz` and satisfies the
+    tighter-band repair certificate `[0.115, 0.121]`. -/
+theorem mutation_w4_unit_and_sign_control_contrast_matches_derived :
+    ((8 / 10 : ℚ) < proton_mass_mev.value / 1000 ∧
+     proton_mass_mev.value / 1000 < 12 / 10) ∧
+    |proton_mass_gev_mutant.value - proton_mass_mev.value| < 3 / 1000 ∧
+    ¬ proton_mass_gev_mutant.consistentWith (Set.Icc (8 / 10) (12 / 10)) ∧
+    electron_mass_negative.value + electron_mass_mev.value = 69 / 100000000000 ∧
+    electron_mass_mev.consistentWith (Set.Icc (1 / 10) 1) ∧
+    ¬ electron_mass_negative.consistentWith (Set.Icc (1 / 10) 1) ∧
+    mutation_w4_sigma_offset alpha_s_5sigma_high.value alpha_s_mz.value alpha_s_mz.uncertainty = 5 ∧
+    (alpha_s_mz.consistentWith (Set.Icc (115 / 1000) (121 / 1000)) ∧
+     ¬ alpha_s_5sigma_high.consistentWith (Set.Icc (115 / 1000) (121 / 1000))) :=
+  ⟨⟨by unfold proton_mass_mev; norm_num,
+    by unfold proton_mass_mev; norm_num⟩,
+   by unfold proton_mass_gev_mutant proton_mass_mev; norm_num,
+   proton_unit_mutant_rejected,
+   by unfold electron_mass_negative electron_mass_mev; norm_num,
+   electron_mass_consistent,
+   negative_electron_rejected,
+   by unfold mutation_w4_sigma_offset alpha_s_5sigma_high alpha_s_mz; norm_num,
+   alpha_s_tighter_band_repair_certificate⟩
+
+#check mutation_w4_sigma_offset
 #check mutation_z_and_alpha_rejection_matches_derived
 #check mutation_unit_and_sign_rejection_matches_derived
 #check mutation_alpha_s_5sigma_shift_matches_derived
+#check mutation_w4_z_and_alpha_sigma_perturbation_matches_derived
+#check mutation_w4_unit_and_sign_control_contrast_matches_derived
+
+assert_pure_kernel mutation_z_and_alpha_rejection_matches_derived
+assert_pure_kernel mutation_unit_and_sign_rejection_matches_derived
+assert_pure_kernel mutation_alpha_s_5sigma_shift_matches_derived
+assert_pure_kernel mutation_w4_z_and_alpha_sigma_perturbation_matches_derived
+assert_pure_kernel mutation_w4_unit_and_sign_control_contrast_matches_derived
 
 end PhysProof
+

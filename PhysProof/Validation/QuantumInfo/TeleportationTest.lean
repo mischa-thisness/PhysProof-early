@@ -378,7 +378,67 @@ example : ¬ (∀ P : Quantum.UniversalCloning.QMatrix, Quantum.UniversalCloning
 
 #check tele_val_bound_floor_matches_derived
 #check tele_val_universal_exclusion_matches_derived
+
+/-- **Derived Pauli-channel depolarizing map and Micius pure-input fidelity margin.**
+    For every pure qubit input `P : QMatrix` (`IsPureInput P`):
+    (1) `pauliChannel.map P = (1 / 3 : ℂ) • (P + P.trace • (1 : QMatrix))` (`pauliChannel_map`)
+    and `pauliChannel.toCPTP.map P = pauliChannel.map P` (`Channel.toCPTP_map`);
+    (2) `fidelity pauliChannel P = 2 / 3` (`pauliChannel_fidelity`);
+    (3) the Micius central value `(teleportation_fidelity.value : ℝ)` exceeds `fidelity pauliChannel P`
+    by `2 / 15`, and the 1σ lower edge exceeds `fidelity pauliChannel P` by `37 / 300`. -/
+theorem tele_val_depolarizing_pauli_channel_matches_derived
+    (P : Quantum.UniversalCloning.QMatrix)
+    (hP : Quantum.UniversalCloning.IsPureInput P) :
+    Quantum.ClassicalTeleportation.pauliChannel.map P =
+      (1 / 3 : ℂ) • (P + P.trace • (1 : Quantum.UniversalCloning.QMatrix)) ∧
+    Quantum.ClassicalTeleportation.pauliChannel.toCPTP.map P =
+      Quantum.ClassicalTeleportation.pauliChannel.map P ∧
+    Quantum.ClassicalTeleportation.fidelity
+      Quantum.ClassicalTeleportation.pauliChannel P = 2 / 3 ∧
+    (teleportation_fidelity.value : ℝ) -
+      Quantum.ClassicalTeleportation.fidelity
+        Quantum.ClassicalTeleportation.pauliChannel P = 2 / 15 ∧
+    (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty -
+      Quantum.ClassicalTeleportation.fidelity
+        Quantum.ClassicalTeleportation.pauliChannel P = 37 / 300 := by
+  have hf := Quantum.ClassicalTeleportation.pauliChannel_fidelity P hP
+  refine ⟨Quantum.ClassicalTeleportation.pauliChannel_map P,
+    Quantum.ClassicalTeleportation.pauliChannel.toCPTP_map P, hf, ?_, ?_⟩
+  · rw [hf]; norm_num [teleportation_fidelity]
+  · rw [hf]; norm_num [teleportation_fidelity]
+
+/-- **Derived Pauli second-moment identity and Micius central-value channel exclusion.**
+    (1) for every `A B : QMatrix`, the six-state Pauli projector second moment satisfies
+    `∑ s : Fin 6, (A * pauliInput s).trace * (B * pauliInput s).trace = A.trace * B.trace + (A * B).trace`
+    (`pauli_second_moment`);
+    (2) no finite measure-and-prepare channel `C : Channel ι` can guarantee the Micius
+    central fidelity `(teleportation_fidelity.value : ℝ) = 80 / 100` across all pure inputs
+    (`fidelity_eighty_percent_rejected`);
+    (3) both `TeleportationTest` and `SycamoreXebTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem tele_val_micius_central_exclusion_matches_derived {ι : Type*} [Fintype ι]
+    (C : Quantum.ClassicalTeleportation.Channel ι) :
+    (∀ A B : Quantum.UniversalCloning.QMatrix,
+      ∑ s : Fin 6,
+        (A * Quantum.UniversalCloning.pauliInput s).trace *
+          (B * Quantum.UniversalCloning.pauliInput s).trace =
+        A.trace * B.trace + (A * B).trace) ∧
+    ¬ (∀ P : Quantum.UniversalCloning.QMatrix, Quantum.UniversalCloning.IsPureInput P →
+      (teleportation_fidelity.value : ℝ) ≤
+        Quantum.ClassicalTeleportation.fidelity C P) ∧
+    TestablePrediction.isConsistent (alpha := TeleportationTest) ∧
+    TestablePrediction.isConsistent (alpha := SycamoreXebTest) := by
+  refine ⟨Quantum.ClassicalTeleportation.pauli_second_moment, ?_,
+    teleportationTest_consistent, sycamoreXebTest_consistent⟩
+  have hval : (teleportation_fidelity.value : ℝ) = 80 / 100 := by
+    norm_num [teleportation_fidelity]
+  rw [hval]
+  exact Quantum.ClassicalTeleportation.fidelity_eighty_percent_rejected C
+
+#check tele_val_depolarizing_pauli_channel_matches_derived
+#check tele_val_micius_central_exclusion_matches_derived
 assert_pure_kernel tele_val_bound_floor_matches_derived
 assert_pure_kernel tele_val_universal_exclusion_matches_derived
+assert_pure_kernel tele_val_depolarizing_pauli_channel_matches_derived
+assert_pure_kernel tele_val_micius_central_exclusion_matches_derived
 
 end PhysProof

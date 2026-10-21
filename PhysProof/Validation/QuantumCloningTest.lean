@@ -992,9 +992,86 @@ theorem supra_derived_universal_cloner_impossible
 
 #check universal_cloning_ceiling_from_channels
 #check buzek_hillery_optimality_matches_derived
+
+/-- **Derived 1→3 phase-covariant vs universal law lock for the Sciarrino benchmark.**
+    (1) `((wernerUniversalFidelity 3 : ℚ) : ℝ) = 7 / 9` and
+    `((phaseCovariantFidelityOdd 3 : ℚ) : ℝ) = 5 / 6`, with
+    `phaseCovariantFidelityOdd 3 = wernerUniversalFidelity 2`;
+    (2) the Sciarrino 2005 1σ lower edge `(sciarrino_1to3_phase_covariant_cloning.value : ℝ) - sciarrino_1to3_phase_covariant_cloning.uncertainty = 813 / 1000`
+    strictly exceeds the 1→3 universal cloning ceiling `((wernerUniversalFidelity 3 : ℚ) : ℝ)`;
+    (3) the exact phase-covariant optimum `((phaseCovariantFidelityOdd 3 : ℚ) : ℝ)` belongs to
+    `sciarrino_1to3_phase_covariant_cloning.interval`, and `sciarrino_1to3_phase_covariant_cloning`
+    is consistent with `Set.Icc ((wernerUniversalFidelity 3 : ℚ) : ℝ) (86 / 100)`. -/
+theorem phase_covariant_sciarrino_matches_derived :
+    ((wernerUniversalFidelity 3 : ℚ) : ℝ) = 7 / 9 ∧
+    ((phaseCovariantFidelityOdd 3 : ℚ) : ℝ) = 5 / 6 ∧
+    phaseCovariantFidelityOdd 3 = wernerUniversalFidelity 2 ∧
+    ((wernerUniversalFidelity 3 : ℚ) : ℝ) <
+      (sciarrino_1to3_phase_covariant_cloning.value : ℝ) -
+        sciarrino_1to3_phase_covariant_cloning.uncertainty ∧
+    ((phaseCovariantFidelityOdd 3 : ℚ) : ℝ) ∈
+      sciarrino_1to3_phase_covariant_cloning.interval ∧
+    sciarrino_1to3_phase_covariant_cloning.consistentWith
+      (Set.Icc ((wernerUniversalFidelity 3 : ℚ) : ℝ) (86 / 100)) := by
+  refine ⟨by rw [wernerUniversalFidelity_three]; norm_num,
+    by rw [phaseCovariantFidelityOdd_three]; norm_num,
+    phase_covariant_1to3_eq_universal_1to2, ?_, ?_, ?_⟩
+  · rw [wernerUniversalFidelity_three]
+    norm_num [sciarrino_1to3_phase_covariant_cloning]
+  · rw [phaseCovariantFidelityOdd_three]
+    norm_num [Measurement.interval, sciarrino_1to3_phase_covariant_cloning]
+  · rw [wernerUniversalFidelity_three]
+    push_cast
+    exact sciarrinoPhaseCovariantTest_consistent
+
+/-- **Derived CPTP six-state average cloning ceiling and Cummins/Lamas-Linares comparison.**
+    (1) every CPTP one-to-two-qubit channel `C : Channel` satisfies
+    `Quantum.UniversalCloning.sixStateFidelity C ≤ ((wernerUniversalFidelity 2 : ℚ) : ℝ)`
+    (`sixStateFidelity_le`), with equality attained by `bhChannel`;
+    (2) the exact optimal fidelity `((wernerUniversalFidelity 2 : ℚ) : ℝ) = 5 / 6` belongs to
+    both `buzek_hillery_universal_1to2_ceiling.interval` and `cummins_nmr_cloning_fidelity.interval`;
+    (3) the Lamas-Linares 1σ upper edge lies strictly below
+    `Quantum.UniversalCloning.sixStateFidelity Quantum.UniversalCloning.bhChannel`. -/
+theorem cloning_cptp_six_state_and_experiments_matches_derived :
+    (∀ C : Quantum.UniversalCloning.Channel,
+      Quantum.UniversalCloning.sixStateFidelity C ≤ ((wernerUniversalFidelity 2 : ℚ) : ℝ)) ∧
+    Quantum.UniversalCloning.sixStateFidelity Quantum.UniversalCloning.bhChannel =
+      ((wernerUniversalFidelity 2 : ℚ) : ℝ) ∧
+    ((wernerUniversalFidelity 2 : ℚ) : ℝ) ∈
+      buzek_hillery_universal_1to2_ceiling.interval ∧
+    ((wernerUniversalFidelity 2 : ℚ) : ℝ) ∈
+      cummins_nmr_cloning_fidelity.interval ∧
+    (lamas_linares_photon_cloning_fidelity.value : ℝ) +
+      lamas_linares_photon_cloning_fidelity.uncertainty <
+      Quantum.UniversalCloning.sixStateFidelity Quantum.UniversalCloning.bhChannel := by
+  have hbh : Quantum.UniversalCloning.sixStateFidelity Quantum.UniversalCloning.bhChannel =
+      ((wernerUniversalFidelity 2 : ℚ) : ℝ) := by
+    rw [wernerUniversalFidelity_two]
+    unfold Quantum.UniversalCloning.sixStateFidelity
+    simp only [fun s => (Quantum.UniversalCloning.bhChannel_fidelity
+        (Quantum.UniversalCloning.pauliInput s) (Quantum.UniversalCloning.pauliInput_pure s)).1,
+      fun s => (Quantum.UniversalCloning.bhChannel_fidelity
+        (Quantum.UniversalCloning.pauliInput s) (Quantum.UniversalCloning.pauliInput_pure s)).2]
+    norm_num
+  refine ⟨?_, hbh, ?_, ?_, ?_⟩
+  · intro C
+    rw [wernerUniversalFidelity_two]
+    push_cast
+    exact Quantum.UniversalCloning.sixStateFidelity_le C
+  · rw [wernerUniversalFidelity_two]
+    norm_num [Measurement.interval, buzek_hillery_universal_1to2_ceiling]
+  · rw [wernerUniversalFidelity_two]
+    norm_num [Measurement.interval, cummins_nmr_cloning_fidelity]
+  · rw [hbh]
+    exact lamas_linares_below_derived_cloning_ceiling
+
+#check phase_covariant_sciarrino_matches_derived
+#check cloning_cptp_six_state_and_experiments_matches_derived
 assert_pure_kernel universal_cloning_ceiling_from_channels
 assert_pure_kernel buzek_hillery_optimality_matches_derived
 assert_pure_kernel lamas_linares_below_derived_cloning_ceiling
 assert_pure_kernel supra_derived_universal_cloner_impossible
+assert_pure_kernel phase_covariant_sciarrino_matches_derived
+assert_pure_kernel cloning_cptp_six_state_and_experiments_matches_derived
 
 end PhysProof
