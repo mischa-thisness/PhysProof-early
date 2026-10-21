@@ -645,4 +645,89 @@ theorem chsh_loophole_free_tsirelson_cap_matches_derived :
 assert_pure_kernel chsh_loophole_free_lhv_ceiling_matches_derived
 assert_pure_kernel chsh_loophole_free_tsirelson_cap_matches_derived
 
+/-! ## Wave 5: Pauli CHSH eigenstate saturation and squared Tsirelson visibility locks -/
+
+open scoped Matrix Kronecker
+
+/-- Squared Tsirelson visibility fraction `V² := (S / (2√2))² = S² / 8`, which
+    maps the classical LHV threshold `S = 2` to `V² = 1/2` and the quantum
+    Tsirelson ceiling `S = 2√2` to `V² = 1`. -/
+noncomputable def chsh_lf_w5_visibilitySq (s : ℝ) : ℝ := s ^ 2 / 8
+
+/-- **Derived Pauli CHSH `+8` eigenstate, singlet anticorrelation, and four-platform consistency lock.**
+    Connects the concrete 4×4 Pauli CHSH squared-operator eigenvalue equation
+    `(chshOp * chshOp) *ᵥ chshMaxVec = 8 • chshMaxVec`
+    (`PauliCHSH.chshSq_mulVec_chshMaxVec`), the singlet `σZ ⊗ σZ` anticorrelation
+    identity (`singlet_correlation_matches_derived`), the cross-file measurement
+    coherence lock (`chsh_cross_file_measurement_coherence`), and the
+    `TestablePrediction` consistency certificates for all four loophole-free
+    experiments (`HensenCHSHTest`, `ShalmCHSHTest`, `GiustinaCHSHTest`,
+    `StorzCHSHTest`). -/
+theorem chsh_lf_w5_pauli_eigenstate_and_consistency_matches_derived :
+    (PhysProof.Quantum.PauliCHSH.chshOp * PhysProof.Quantum.PauliCHSH.chshOp) *ᵥ
+      PhysProof.Quantum.PauliCHSH.chshMaxVec =
+      (8 : ℂ) • PhysProof.Quantum.PauliCHSH.chshMaxVec ∧
+    (Quantum.Pauli.σZ ⊗ₖ Quantum.Pauli.σZ) *ᵥ Quantum.MerminGHZ.singletState =
+      (quantumCorrelation_singlet 0 0 : ℂ) • Quantum.MerminGHZ.singletState ∧
+    hensen_chsh.value = hensen2015.value ∧
+    shalm_chsh.value = shalm2015.value ∧
+    giustina_chsh.value = giustina2015.value ∧
+    TestablePrediction.isConsistent (alpha := HensenCHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := ShalmCHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := GiustinaCHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := StorzCHSHTest) :=
+  ⟨PhysProof.Quantum.PauliCHSH.chshSq_mulVec_chshMaxVec,
+   singlet_correlation_matches_derived,
+   chsh_cross_file_measurement_coherence.1,
+   chsh_cross_file_measurement_coherence.2.2.1,
+   chsh_cross_file_measurement_coherence.2.2.2.2.1,
+   hensenCHSHTest_consistent,
+   shalmCHSHTest_consistent,
+   giustinaCHSHTest_consistent,
+   storzCHSHTest_consistent⟩
+
+/-- **Derived squared Tsirelson visibility window `(1/2, 1]` and four-platform LHV falsification lock.**
+    Proves that `chsh_lf_w5_visibilitySq 2 = 1/2` (classical LHV boundary) and
+    `chsh_lf_w5_visibilitySq ‖chshOp‖ = 1` (quantum Tsirelson saturation), that
+    all four loophole-free experiments satisfy `1/2 < V²(S − σ)` at their 1σ
+    lower edge and `V²(S + σ) ≤ 1` at their 1σ upper edge, and bundles all four
+    LHV falsifiers (`hensen_falsifies_lhv`, `shalm_falsifies_lhv`,
+    `giustina_falsifies_lhv`, `storz_falsifies_lhv`). -/
+theorem chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived :
+    chsh_lf_w5_visibilitySq 2 = 1 / 2 ∧
+    chsh_lf_w5_visibilitySq ‖PhysProof.Quantum.PauliCHSH.chshOp‖ = 1 ∧
+    1 / 2 < chsh_lf_w5_visibilitySq ((hensen_chsh.value : ℝ) - hensen_chsh.uncertainty) ∧
+    chsh_lf_w5_visibilitySq ((hensen_chsh.value : ℝ) + hensen_chsh.uncertainty) ≤ 1 ∧
+    1 / 2 < chsh_lf_w5_visibilitySq ((shalm_chsh.value : ℝ) - shalm_chsh.uncertainty) ∧
+    chsh_lf_w5_visibilitySq ((shalm_chsh.value : ℝ) + shalm_chsh.uncertainty) ≤ 1 ∧
+    1 / 2 < chsh_lf_w5_visibilitySq ((giustina_chsh.value : ℝ) - giustina_chsh.uncertainty) ∧
+    chsh_lf_w5_visibilitySq ((giustina_chsh.value : ℝ) + giustina_chsh.uncertainty) ≤ 1 ∧
+    1 / 2 < chsh_lf_w5_visibilitySq ((storz_chsh.value : ℝ) - storz_chsh.uncertainty) ∧
+    chsh_lf_w5_visibilitySq ((storz_chsh.value : ℝ) + storz_chsh.uncertainty) ≤ 1 ∧
+    ¬ hensen_chsh.consistentWith (Set.Icc 0 2) ∧
+    ¬ shalm_chsh.consistentWith (Set.Icc 0 2) ∧
+    ¬ giustina_chsh.consistentWith (Set.Icc 0 2) ∧
+    ¬ storz_chsh.consistentWith (Set.Icc 0 2) := by
+  refine ⟨by unfold chsh_lf_w5_visibilitySq; norm_num, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    hensen_falsifies_lhv, shalm_falsifies_lhv, giustina_falsifies_lhv, storz_falsifies_lhv⟩
+  · rw [PhysProof.Quantum.PauliCHSH.chsh_pauli_norm, tsirelson_bound.1]
+    unfold chsh_lf_w5_visibilitySq
+    rw [Real.sq_sqrt (by norm_num)]
+    norm_num
+  · unfold chsh_lf_w5_visibilitySq; simp [hensen_chsh]; norm_num
+  · unfold chsh_lf_w5_visibilitySq; simp [hensen_chsh]; norm_num
+  · unfold chsh_lf_w5_visibilitySq; simp [shalm_chsh]; norm_num
+  · unfold chsh_lf_w5_visibilitySq; simp [shalm_chsh]; norm_num
+  · unfold chsh_lf_w5_visibilitySq; simp [giustina_chsh]; norm_num
+  · unfold chsh_lf_w5_visibilitySq; simp [giustina_chsh]; norm_num
+  · unfold chsh_lf_w5_visibilitySq; simp [storz_chsh]; norm_num
+  · unfold chsh_lf_w5_visibilitySq; simp [storz_chsh]; norm_num
+
+#check chsh_lf_w5_pauli_eigenstate_and_consistency_matches_derived
+#check chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived
+example : chsh_lf_w5_visibilitySq 2 = 1 / 2 :=
+  chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived.1
+assert_pure_kernel chsh_lf_w5_pauli_eigenstate_and_consistency_matches_derived
+assert_pure_kernel chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived
+
 end PhysProof

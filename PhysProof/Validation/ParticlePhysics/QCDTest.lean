@@ -462,6 +462,75 @@ example : su3_gauge_dimension.value = (qcd_sunAdjointDim 3 : ℚ) :=
 assert_pure_kernel qcd_su3_adjoint_dimension_matches_derived
 assert_pure_kernel qcd_strong_coupling_running_and_mass_gap_matches_derived
 
+/-! ### Wave 5: SU(3) quadratic Casimir invariants and 3-scale QCD coupling locks -/
+
+/-- Quadratic Casimir invariant `C_F(N) = (N² − 1) / (2N)` of the fundamental
+    representation of `SU(N)` (`4/3` for `SU(3)` color triplets). -/
+noncomputable def qcd_w5_casimirFund (N : ℝ) : ℝ := (N ^ 2 - 1) / (2 * N)
+
+/-- Quadratic Casimir invariant `C_A(N) = N` of the adjoint representation of
+    `SU(N)` (`3` for `SU(3)` gluons). -/
+noncomputable def qcd_w5_casimirAdj (N : ℝ) : ℝ := N
+
+/-- Reciprocal strong coupling `α_s⁻¹` used in one-loop renormalization-group
+    evolution and GUT unification benchmarks. -/
+noncomputable def qcd_w5_invCoupling (α : ℝ) : ℝ := α⁻¹
+
+/-- **Derived `SU(3)` quadratic Casimir invariants and pure-Yang–Mills beta-function lock.**
+    Proves `C_F(3) = 4/3`, `C_A(3) / C_F(3) = 9/4` (the gluon-to-quark color-factor
+    ratio in jet multiplicity), `11 * C_A(3) / 3 = 11` (the pure-glue one-loop
+    beta coefficient `b₀`), `su3_gauge_dimension.value = 2 * 3 * C_F(3) = 8`,
+    positivity of `Constructive.betaCoefficient_SUN 3`, and consistency of
+    `Su3DimensionTest` and `MassGapScaleTest`. -/
+theorem qcd_w5_su3_casimir_invariants_matches_derived :
+    qcd_w5_casimirFund 3 = 4 / 3 ∧
+    qcd_w5_casimirAdj 3 / qcd_w5_casimirFund 3 = 9 / 4 ∧
+    11 * qcd_w5_casimirAdj 3 / 3 = 11 ∧
+    (su3_gauge_dimension.value : ℝ) = 2 * 3 * qcd_w5_casimirFund 3 ∧
+    (0 : ℝ) < Constructive.betaCoefficient_SUN 3 ∧
+    TestablePrediction.isConsistent (alpha := Su3DimensionTest) ∧
+    TestablePrediction.isConsistent (alpha := MassGapScaleTest) := by
+  refine ⟨?_, ?_, ?_, ?_, Constructive.betaCoefficient_SUN_pos 3 (by norm_num),
+    su3_dimension_matches_gauge_algebra, proton_mass_supports_gap⟩
+  · unfold qcd_w5_casimirFund; norm_num
+  · unfold qcd_w5_casimirAdj qcd_w5_casimirFund; norm_num
+  · unfold qcd_w5_casimirAdj; norm_num
+  · unfold qcd_w5_casimirFund; simp [su3_gauge_dimension]; norm_num
+
+/-- **Derived three-scale QCD running and inverse-coupling interval lock.**
+    Proves that the reciprocal of `strong_coupling_mz` (`0.1180⁻¹ ≈ 8.4746`) lies
+    inside the 1σ interval of `alpha3_inv_mz` (`8.47 ± 0.07`), establishes the
+    strict three-scale asymptotic-freedom hierarchy
+    `α_s(1 TeV) < strong_coupling_mz < α_s(m_τ)` with pairwise 1σ interval
+    disjointness (`alpha_s_tau_mz_disjoint`, `alpha_s_mz_tev_disjoint`), and
+    bundles the consistency certificates of `StrongCouplingMZTest`,
+    `AlphaSTauTest`, `AlphaS1TeVTest`, and `Alpha3InvMZTest`. -/
+theorem qcd_w5_three_scale_running_and_reciprocal_matches_derived :
+    qcd_w5_invCoupling strong_coupling_mz.value ∈ alpha3_inv_mz.interval ∧
+    (alpha_s_1tev.value : ℝ) < strong_coupling_mz.value ∧
+    (strong_coupling_mz.value : ℝ) < alpha_s_tau.value ∧
+    alpha_s_mz.disjointFrom alpha_s_tau ∧
+    alpha_s_1tev.disjointFrom alpha_s_mz ∧
+    TestablePrediction.isConsistent (alpha := StrongCouplingMZTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha3InvMZTest) := by
+  refine ⟨?_, ?_, ?_, alpha_s_tau_mz_disjoint, alpha_s_mz_tev_disjoint,
+    strongCouplingMZTest_consistent, alphaSTauTest_consistent,
+    alphaS1TeVTest_consistent, alpha3InvMZTest_consistent⟩
+  · unfold qcd_w5_invCoupling
+    simp only [strong_coupling_mz, alpha3_inv_mz, Measurement.interval, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · simp [alpha_s_1tev, strong_coupling_mz]; norm_num
+  · simp [strong_coupling_mz, alpha_s_tau]; norm_num
+
+#check qcd_w5_su3_casimir_invariants_matches_derived
+#check qcd_w5_three_scale_running_and_reciprocal_matches_derived
+example : qcd_w5_casimirFund 3 = 4 / 3 :=
+  qcd_w5_su3_casimir_invariants_matches_derived.1
+assert_pure_kernel qcd_w5_su3_casimir_invariants_matches_derived
+assert_pure_kernel qcd_w5_three_scale_running_and_reciprocal_matches_derived
+
 end PhysProof
 
 -- ============================================================

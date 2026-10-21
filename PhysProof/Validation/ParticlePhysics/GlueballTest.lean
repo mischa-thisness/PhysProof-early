@@ -565,4 +565,86 @@ example : glueball_0pp.disjointFrom glueball_2pp :=
 assert_pure_kernel glueball_mass_gap_hierarchy_matches_derived
 assert_pure_kernel chiral_pion_confinement_hierarchy_matches_derived
 
+/-! ## Wave 5: Excited glueball spectrum ratios, Regge slope, and Goldstone suppression locks -/
+
+/-- Dimensionless mass ratio `m_num / m_den` for comparing excited glueball states
+    against the `0++` ground state or the confinement string scale `√σ`. -/
+noncomputable def glueball_w5_massRatio (m_num m_den : ℝ) : ℝ := m_num / m_den
+
+/-- Bosonic-string Regge slope `α' := 1 / (2π σ) = 1 / (2π (√σ)²)` (in GeV⁻²)
+    derived from the QCD string-tension scale `√σ`. -/
+noncomputable def glueball_w5_reggeSlope (sqrt_sigma : ℝ) : ℝ :=
+  1 / (2 * Real.pi * sqrt_sigma ^ 2)
+
+/-- **Derived excited glueball spectrum ratios and `0++`/`0-+` 1σ separation lock.**
+    Establishes the excited-to-ground mass ratios
+    `m(2++) / m(0++) ∈ [1.39, 1.40]` and `m(0-+) / m(0++) ∈ [1.49, 1.50]`,
+    the string-scale ratios `m(2++) / √σ ∈ [5.4, 5.5]` and `m(0-+) / √σ ∈ [5.8, 5.9]`,
+    1σ interval disjointness between the `0++` scalar ground state and `0-+`
+    pseudoscalar excited state (`1.804 < 2.435` GeV), and consistency of
+    `GlueballMassGapTest` and `StringTensionTest`. -/
+theorem glueball_w5_excited_spectrum_ratios_matches_derived :
+    glueball_w5_massRatio glueball_2pp.value glueball_0pp.value ∈
+      Set.Icc (139 / 100 : ℝ) (140 / 100) ∧
+    glueball_w5_massRatio glueball_0mp.value glueball_0pp.value ∈
+      Set.Icc (149 / 100 : ℝ) (150 / 100) ∧
+    glueball_w5_massRatio glueball_2pp.value string_tension.value ∈
+      Set.Icc (54 / 10 : ℝ) (55 / 10) ∧
+    glueball_w5_massRatio glueball_0mp.value string_tension.value ∈
+      Set.Icc (58 / 10 : ℝ) (59 / 10) ∧
+    glueball_0pp.disjointFrom glueball_0mp ∧
+    TestablePrediction.isConsistent (alpha := GlueballMassGapTest) ∧
+    TestablePrediction.isConsistent (alpha := StringTensionTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, glueballMassGapTest_consistent, stringTensionTest_consistent⟩
+  · unfold glueball_w5_massRatio
+    simp only [glueball_2pp, glueball_0pp, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold glueball_w5_massRatio
+    simp only [glueball_0mp, glueball_0pp, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold glueball_w5_massRatio
+    simp only [glueball_2pp, string_tension, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold glueball_w5_massRatio
+    simp only [glueball_0mp, string_tension, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · apply Measurement.disjointFrom_of_upper_lt_lower
+    simp [glueball_0pp, glueball_0mp]; norm_num
+
+/-- **Derived QCD string Regge slope and Goldstone pion-to-glueball suppression lock.**
+    Proves that the Regge slope `α' = 1 / (2π σ)` at `√σ = 0.440` GeV lies in
+    `[0.82, 0.83]` GeV⁻², the chiral Goldstone-to-mass-gap ratio
+    `(m_π / 1000) / m(0++)` lies in `[0.081, 0.082]`, the excited `2++` and `0-+`
+    1σ intervals overlap (`glueball_2pp_0mp_overlap`), and `PionMassTest`,
+    `GlueballMassGapTest`, and `StringTensionTest` are consistent. -/
+theorem glueball_w5_regge_slope_and_goldstone_ratio_matches_derived :
+    glueball_w5_reggeSlope string_tension.value ∈
+      Set.Icc (82 / 100 : ℝ) (83 / 100) ∧
+    glueball_w5_massRatio ((pion_mass_pdg.value : ℝ) / 1000) glueball_0pp.value ∈
+      Set.Icc (81 / 1000 : ℝ) (82 / 1000) ∧
+    (∃ x : ℝ, x ∈ glueball_2pp.interval ∧ x ∈ glueball_0mp.interval) ∧
+    TestablePrediction.isConsistent (alpha := PionMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GlueballMassGapTest) ∧
+    TestablePrediction.isConsistent (alpha := StringTensionTest) := by
+  refine ⟨?_, ?_, glueball_2pp_0mp_overlap, pionMassTest_consistent,
+    glueballMassGapTest_consistent, stringTensionTest_consistent⟩
+  · unfold glueball_w5_reggeSlope
+    simp only [string_tension, Set.mem_Icc]
+    have hpi_lo : (3.1415 : ℝ) < Real.pi := Real.pi_gt_d4
+    have hpi_hi : Real.pi < (3.1416 : ℝ) := Real.pi_lt_d4
+    have hden_pos : (0 : ℝ) < 2 * Real.pi * ((440 / 1000 : ℚ) : ℝ) ^ 2 := by positivity
+    rw [le_div_iff₀ hden_pos, div_le_iff₀ hden_pos]
+    push_cast
+    constructor <;> linarith
+  · unfold glueball_w5_massRatio
+    simp only [pion_mass_pdg, glueball_0pp, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+#check glueball_w5_excited_spectrum_ratios_matches_derived
+#check glueball_w5_regge_slope_and_goldstone_ratio_matches_derived
+example : glueball_0pp.disjointFrom glueball_0mp :=
+  glueball_w5_excited_spectrum_ratios_matches_derived.2.2.2.2.1
+assert_pure_kernel glueball_w5_excited_spectrum_ratios_matches_derived
+assert_pure_kernel glueball_w5_regge_slope_and_goldstone_ratio_matches_derived
+
 end PhysProof

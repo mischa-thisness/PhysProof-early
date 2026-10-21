@@ -568,4 +568,75 @@ example : w_boson_mass_cms.disjointFrom w_boson_mass_cdf :=
 assert_pure_kernel wboson_onshell_weinberg_angle_matches_derived
 assert_pure_kernel wboson_sm_fit_discharge_matches_derived
 
+/-! ## Wave 5: Electroweak SU(2)_L gauge coupling, Higgs VEV, and custodial ρ-parameter locks -/
+
+/-- Tree-level `SU(2)_L` weak gauge coupling squared `g₂² := 4 m_W² / v²` from the
+    electroweak symmetry-breaking relation `m_W = g₂ v / 2`. -/
+noncomputable def wboson_w5_su2GaugeCouplingSq (m_W v : ℝ) : ℝ :=
+  4 * m_W ^ 2 / v ^ 2
+
+/-- Tree-level Veltman–Sirlin custodial parameter `ρ := m_W² / (m_Z² (1 − sin²θ_W))`.
+    Identically `1` in the Sirlin on-shell scheme (`sin²θ_W = 1 − m_W²/m_Z²`), and
+    shifted above `1` by radiative loop corrections when evaluated against the
+    MS-bar weak mixing angle `sin²θ_W(M_Z) = 0.23121`. -/
+noncomputable def wboson_w5_custodialRho (m_W m_Z sin2_thetaW : ℝ) : ℝ :=
+  m_W ^ 2 / (m_Z ^ 2 * (1 - sin2_thetaW))
+
+/-- **Derived `SU(2)_L` gauge coupling squared, Fermi-derived Higgs VEV, and on-shell `cos²θ_W` lock.**
+    Connects the tree-level weak coupling `g₂² = 4 m_W² / v² ∈ [0.425, 0.427]`
+    (giving `g₂ ≈ 0.6528`), the Fermi-constant-derived Higgs VEV band
+    `higgsVev_derived ∈ [246, 247]` GeV (`higgsVev_derived_mem_band`), the exact
+    on-shell cosine-squared identity `1 − sin_sq_thetaW_onshell = (m_W / m_Z)²`,
+    and the W-boson positivity and mass-ordering theorems (`w_boson_mass_positive`,
+    `w_lighter_than_z`). -/
+theorem wboson_w5_su2_gauge_coupling_and_vev_matches_derived :
+    wboson_w5_su2GaugeCouplingSq w_boson_mass_cms.value higgs_vev.value ∈
+      Set.Icc (425 / 1000 : ℝ) (427 / 1000) ∧
+    higgsVev_derived ∈ Set.Icc (246 : ℝ) 247 ∧
+    1 - sin_sq_thetaW_onshell =
+      ((w_boson_mass_cms.value : ℝ) / z_boson_mass_pdg.value) ^ 2 ∧
+    (0 : ℝ) < (w_boson_mass_cms.value : ℝ) - w_boson_mass_cms.uncertainty ∧
+    (w_boson_mass_cms.value : ℝ) < z_boson_mass_pdg.value := by
+  refine ⟨?_, higgsVev_derived_mem_band, ?_, w_boson_mass_positive, w_lighter_than_z⟩
+  · unfold wboson_w5_su2GaugeCouplingSq
+    simp only [w_boson_mass_cms, higgs_vev, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold sin_sq_thetaW_onshell
+    ring
+
+/-- **Derived Veltman–Sirlin custodial `ρ`-parameter and running Weinberg-angle lock.**
+    Proves that `wboson_w5_custodialRho` is identically `1` in the Sirlin on-shell
+    scheme (`sin_sq_thetaW_onshell`), lies in `[1.010, 1.011]` when evaluated at
+    the PDG MS-bar angle `weak_mixing_angle_pdg` (`0.23121`), and connects this
+    to the GUT-running Weinberg-angle prediction `weinbergAngle_running 59.0 29.57 ∈ [0.231, 0.2315]`
+    (`weinbergAngle_running_MZ_band`) and the consistency certificates of
+    `WeakMixingAngleTest`, `WBosonMassTest`, and `ZBosonMassTest`. -/
+theorem wboson_w5_custodial_rho_and_running_weinberg_matches_derived :
+    wboson_w5_custodialRho w_boson_mass_cms.value z_boson_mass_pdg.value
+      sin_sq_thetaW_onshell = 1 ∧
+    wboson_w5_custodialRho w_boson_mass_cms.value z_boson_mass_pdg.value
+      weak_mixing_angle_pdg.value ∈ Set.Icc (1010 / 1000 : ℝ) (1011 / 1000) ∧
+    weinbergAngle_running 59.0 29.57 ∈
+      Set.Icc (231 / 1000 : ℝ) (2315 / 10000) ∧
+    TestablePrediction.isConsistent (alpha := WeakMixingAngleTest) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) := by
+  refine ⟨?_, ?_, weinbergAngle_running_MZ_band, weakMixingAngleTest_consistent,
+    wBosonMassTest_consistent, zBosonMassTest_consistent⟩
+  · unfold wboson_w5_custodialRho sin_sq_thetaW_onshell
+    simp only [w_boson_mass_cms, z_boson_mass_pdg]
+    push_cast
+    norm_num
+  · unfold wboson_w5_custodialRho
+    simp only [w_boson_mass_cms, z_boson_mass_pdg, weak_mixing_angle_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+#check wboson_w5_su2_gauge_coupling_and_vev_matches_derived
+#check wboson_w5_custodial_rho_and_running_weinberg_matches_derived
+example : wboson_w5_custodialRho w_boson_mass_cms.value z_boson_mass_pdg.value
+    sin_sq_thetaW_onshell = 1 :=
+  wboson_w5_custodial_rho_and_running_weinberg_matches_derived.1
+assert_pure_kernel wboson_w5_su2_gauge_coupling_and_vev_matches_derived
+assert_pure_kernel wboson_w5_custodial_rho_and_running_weinberg_matches_derived
+
 end PhysProof
