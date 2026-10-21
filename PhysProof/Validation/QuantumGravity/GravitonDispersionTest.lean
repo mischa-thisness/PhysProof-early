@@ -477,12 +477,89 @@ theorem analog_hawking_temperature_ratio_matches_derived :
     · rw [le_div_iff₀ hpos]; linarith [hT.2]
     · rw [div_le_iff₀ hpos]; linarith [hT.1]
 
+/-- Fractional subluminal velocity defect `1 - v(E)/c = m_g² / (2 E²)` for a
+massive graviton of mass `m_g` at GW energy `E`. -/
+noncomputable def gdisp_w6_velocityDefect (E m_g : ℝ) : ℝ :=
+  1 - gravitonDispersion E m_g
+
+/-- The fractional velocity defect `gdisp_w6_velocityDefect E m_g` equals
+`m_g² / (2 E²)`, vanishes in the massless GR limit `m_g = 0`, and for every
+allowed graviton mass `m_g ∈ graviton_mass_upper_limit.interval` (`[0, 1.3]`)
+and GW energy `E ≥ 1.3` (in `10^-23 eV` units) stays bounded in `[0, 1/2]`
+so `gravitonDispersion E m_g ∈ [1/2, 1]`, alongside `GravitonMassTest`
+consistency. -/
+theorem gdisp_w6_graviton_velocity_defect_matches_derived :
+    (∀ E m_g : ℝ, gdisp_w6_velocityDefect E m_g = m_g ^ 2 / (2 * E ^ 2)) ∧
+    (∀ E : ℝ, gdisp_w6_velocityDefect E 0 = 0) ∧
+    (∀ E m_g : ℝ, (13 / 10 : ℝ) ≤ E → m_g ∈ graviton_mass_upper_limit.interval →
+      gdisp_w6_velocityDefect E m_g ∈ Set.Icc (0 : ℝ) (1 / 2) ∧
+      gravitonDispersion E m_g ∈ Set.Icc (1 / 2 : ℝ) 1) ∧
+    TestablePrediction.isConsistent (alpha := GravitonMassTest) := by
+  refine ⟨?_, ?_, ?_, gravitonMassTest_consistent⟩
+  · intro E m_g
+    unfold gdisp_w6_velocityDefect gravitonDispersion
+    ring
+  · intro E
+    unfold gdisp_w6_velocityDefect
+    rw [gravitonDispersion_massless]
+    ring
+  · intro E m_g hE hm
+    rw [Measurement.interval, Set.mem_Icc] at hm
+    simp only [graviton_mass_upper_limit] at hm
+    have hm_nn : (0 : ℝ) ≤ m_g := by linarith [hm.1]
+    have hm_hi : m_g ≤ 13 / 10 := by linarith [hm.2]
+    have hE_pos : (0 : ℝ) < E := by linarith
+    have hmsq : m_g ^ 2 ≤ (13 / 10 : ℝ) ^ 2 := pow_le_pow_left₀ hm_nn hm_hi 2
+    have hEsq : (13 / 10 : ℝ) ^ 2 ≤ E ^ 2 := pow_le_pow_left₀ (by norm_num) hE 2
+    have hden : (0 : ℝ) < 2 * E ^ 2 := by positivity
+    have hdef_nn : (0 : ℝ) ≤ m_g ^ 2 / (2 * E ^ 2) :=
+      div_nonneg (sq_nonneg m_g) hden.le
+    have hdef_hi : m_g ^ 2 / (2 * E ^ 2) ≤ 1 / 2 := by
+      rw [div_le_iff₀ hden]
+      nlinarith
+    unfold gdisp_w6_velocityDefect gravitonDispersion
+    refine ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
+
+/-- For any positive predicted sonic-horizon temperature `T_pred > 0`, the
+agreement ratio `analogHawkingRatio T_meas T_pred` lies in the 1σ interval
+`bec_analog_hawking_agreement_ratio.interval` (`[0.6, 1.4]`) if and only if
+`T_meas ∈ [0.6 T_pred, 1.4 T_pred]`, and at matched temperature
+`T_meas = T_pred = 0.36` it equals the nominal `bec_analog_hawking_agreement_ratio.value = 1`,
+alongside `AnalogHawkingTest` consistency. -/
+theorem gdisp_w6_analog_hawking_inversion_matches_derived :
+    (∀ T_meas T_pred : ℝ, 0 < T_pred →
+      (analogHawkingRatio T_meas T_pred ∈ bec_analog_hawking_agreement_ratio.interval ↔
+        T_meas ∈ Set.Icc ((3 / 5 : ℝ) * T_pred) ((7 / 5 : ℝ) * T_pred))) ∧
+    analogHawkingRatio (36 / 100) (36 / 100) = (bec_analog_hawking_agreement_ratio.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := AnalogHawkingTest) := by
+  refine ⟨?_, ?_, analogHawkingTest_consistent⟩
+  · intro T_meas T_pred hpos
+    rw [Measurement.interval, Set.mem_Icc, Set.mem_Icc]
+    simp only [bec_analog_hawking_agreement_ratio]
+    unfold analogHawkingRatio
+    constructor
+    · rintro ⟨hlo, hhi⟩
+      rw [le_div_iff₀ hpos] at hlo
+      rw [div_le_iff₀ hpos] at hhi
+      exact ⟨by linarith, by linarith⟩
+    · rintro ⟨hlo, hhi⟩
+      constructor
+      · rw [le_div_iff₀ hpos]; linarith
+      · rw [div_le_iff₀ hpos]; linarith
+  · unfold analogHawkingRatio
+    norm_num [bec_analog_hawking_agreement_ratio]
+
 #check analogHawkingRatio
+#check gdisp_w6_velocityDefect
 #check graviton_dispersion_bound_matches_derived
 #check analog_hawking_temperature_ratio_matches_derived
+#check gdisp_w6_graviton_velocity_defect_matches_derived
+#check gdisp_w6_analog_hawking_inversion_matches_derived
 
 assert_pure_kernel graviton_dispersion_bound_matches_derived
 assert_pure_kernel analog_hawking_temperature_ratio_matches_derived
+assert_pure_kernel gdisp_w6_graviton_velocity_defect_matches_derived
+assert_pure_kernel gdisp_w6_analog_hawking_inversion_matches_derived
 
 /-! ## Sorry / axiom regression guards -/
 
