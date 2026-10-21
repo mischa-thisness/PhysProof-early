@@ -616,12 +616,86 @@ theorem neutrino_w5_z_invisible_width_and_species_matches_derived :
     push_cast
     norm_num
 
+/-- **Derived KATRIN Type-I seesaw threshold Majorana mass and GUT solar-splitting lock.**
+    Proves that at `v = 174` GeV and unit Yukawa coupling, the KATRIN kinematic upper
+    bound `m_ν = 0.45` eV corresponds to the exact threshold Majorana mass
+    `M_R^{min} = 6.728 × 10¹³` GeV (`neutrino_w5_seesawMass_eV 174 (6728 * 10 ^ 10) = neutrino_mass_katrin.value`),
+    while at the canonical GUT seesaw scale `M_R = 3.5 × 10¹⁵` GeV the squared seesaw
+    mass `(neutrino_w5_seesawMass_eV 174 (35 * 10 ^ 14))² × 10⁵ ≈ 7.483` (in `10⁻⁵` eV² units)
+    lands directly inside the 1σ interval of `delta_m21_squared` (`7.53 ± 0.18`) and inside
+    `NeutrinoDeltaM21SolarTest.theoreticalBound` (`[6, 9]`). -/
+theorem neutrino_w9_seesaw_katrin_threshold_and_gut_solar_matches_derived :
+    neutrino_w5_seesawMass_eV 174 (6728 * (10 : ℝ) ^ 10) =
+      (neutrino_mass_katrin.value : ℝ) ∧
+    (neutrino_w5_seesawMass_eV 174 (35 * (10 : ℝ) ^ 14)) ^ 2 * (10 : ℝ) ^ 5 ∈
+      delta_m21_squared.interval ∧
+    (neutrino_w5_seesawMass_eV 174 (35 * (10 : ℝ) ^ 14)) ^ 2 * (10 : ℝ) ^ 5 ∈
+      TestablePrediction.theoreticalBound (alpha := NeutrinoDeltaM21SolarTest) ∧
+    neutrino_w5_seesawMass_eV 174 (35 * (10 : ℝ) ^ 14) <
+      neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 14) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoKatrinSeesawTest) := by
+  refine ⟨?_, ?_, ?_, ?_, neutrinoKatrinSeesawTest_consistent⟩
+  · unfold neutrino_w5_seesawMass_eV
+    simp only [neutrino_mass_katrin]
+    push_cast
+    norm_num
+  · unfold neutrino_w5_seesawMass_eV
+    simp only [delta_m21_squared, Measurement.interval, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · change (neutrino_w5_seesawMass_eV 174 (35 * (10 : ℝ) ^ 14)) ^ 2 * (10 : ℝ) ^ 5 ∈
+      Set.Icc (6 : ℝ) 9
+    unfold neutrino_w5_seesawMass_eV
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold neutrino_w5_seesawMass_eV
+    norm_num
+
+/-- **Derived Z-boson invisible width 3-vs-4 generation step and LEP exclusion lock.**
+    Proves that the single-generation Z invisible partial width step
+    `Γ_inv(4) − Γ_inv(3) = 0.1671` GeV separates the 3-generation SM prediction
+    `Γ_inv(3) = 0.5013` GeV from the 4-generation prediction `Γ_inv(4) = 0.6684` GeV,
+    that the LEP-measured width `Γ_inv(N_ν^{LEP})` matches `Γ_inv(3)` to within `0.003` GeV
+    while falling more than `0.169` GeV below `Γ_inv(4)`, and conjoins `not_four_generations`
+    and `lep_nnu_two_sigma_tension_lock`. -/
+theorem neutrino_w9_z_invisible_width_fourth_generation_exclusion_matches_derived :
+    neutrino_w5_zInvisibleWidthGeV 3 (1671 / 10000) = 5013 / 10000 ∧
+    neutrino_w5_zInvisibleWidthGeV 4 (1671 / 10000) = 6684 / 10000 ∧
+    neutrino_w5_zInvisibleWidthGeV 4 (1671 / 10000) -
+      neutrino_w5_zInvisibleWidthGeV 3 (1671 / 10000) = 1671 / 10000 ∧
+    |neutrino_w5_zInvisibleWidthGeV neutrino_generations_lep.value (1671 / 10000) -
+      neutrino_w5_zInvisibleWidthGeV 3 (1671 / 10000)| < 3 / 1000 ∧
+    (169 / 1000 : ℝ) <
+      neutrino_w5_zInvisibleWidthGeV 4 (1671 / 10000) -
+        neutrino_w5_zInvisibleWidthGeV neutrino_generations_lep.value (1671 / 10000) ∧
+    ¬ neutrino_generations_lep.consistentWith (Set.Icc (39 / 10 : ℝ) (41 / 10)) ∧
+    ((3 : ℝ) ∉ neutrino_generations_lep.interval ∧
+      (3 : ℝ) ∈ Set.Icc
+        ((neutrino_generations_lep.value : ℝ) - 2 * neutrino_generations_lep.uncertainty)
+        ((neutrino_generations_lep.value : ℝ) + 2 * neutrino_generations_lep.uncertainty)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, not_four_generations, lep_nnu_two_sigma_tension_lock⟩
+  · unfold neutrino_w5_zInvisibleWidthGeV; norm_num
+  · unfold neutrino_w5_zInvisibleWidthGeV; norm_num
+  · unfold neutrino_w5_zInvisibleWidthGeV; norm_num
+  · unfold neutrino_w5_zInvisibleWidthGeV
+    simp only [neutrino_generations_lep]
+    rw [abs_lt]
+    constructor <;> push_cast <;> norm_num
+  · unfold neutrino_w5_zInvisibleWidthGeV
+    simp only [neutrino_generations_lep]
+    push_cast
+    norm_num
+
 #check neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived
 #check neutrino_w5_z_invisible_width_and_species_matches_derived
+#check neutrino_w9_seesaw_katrin_threshold_and_gut_solar_matches_derived
+#check neutrino_w9_z_invisible_width_fourth_generation_exclusion_matches_derived
 example : neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 14) <
     (neutrino_mass_katrin.value : ℝ) :=
   neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived.2.1
 assert_pure_kernel neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived
 assert_pure_kernel neutrino_w5_z_invisible_width_and_species_matches_derived
+assert_pure_kernel neutrino_w9_seesaw_katrin_threshold_and_gut_solar_matches_derived
+assert_pure_kernel neutrino_w9_z_invisible_width_fourth_generation_exclusion_matches_derived
 
 end PhysProof

@@ -106,14 +106,75 @@ theorem idcap_w7_finite_block_converse_and_falsifiers_matches_derived :
     have hle := Quantum.IdentityChannel.achievable_le_one hach
     norm_num [holevo_superluminal_claim] at hle
 
+/-- **Derived Hilbert-space dimension trace bound, finite-block message-count converse,
+    and basis codebook scaling lock.** Connects
+    `Quantum.IdentityChannel.code_success_dim_bound` (`≤ 2^n`),
+    `Quantum.IdentityChannel.code_messages_bound` (`≤ 2 · 2^n` when `averageError ≤ 1/2`),
+    and the computational-basis codebook size `(basisCode n).messages = (2 · capacity)^n`
+    to the single-qubit (`n = 1`) codebook size `2 · holevo_qubit_bound.value` and membership
+    of the 1σ lower edge `holevo_qubit_bound.value - σ` in `HolevoQubitTest.theoreticalBound`. -/
+theorem idcap_w4_code_dimension_and_messages_bound_matches_derived :
+    (∀ {n : ℕ} (C : Quantum.IdentityChannel.Code n),
+      (∑ a, (C.decoding a * C.encoding a).trace.re) ≤ (2 : ℝ) ^ n) ∧
+    (∀ {n : ℕ} (C : Quantum.IdentityChannel.Code n),
+      Quantum.IdentityChannel.averageError C ≤ 1 / 2 →
+      (C.messages : ℝ) ≤ 2 * (2 : ℝ) ^ n) ∧
+    (∀ n : ℕ,
+      ((Quantum.IdentityChannel.basisCode n).messages : ℝ) =
+        (2 * Quantum.IdentityChannel.capacity) ^ n) ∧
+    ((Quantum.IdentityChannel.basisCode 1).messages : ℝ) =
+      2 * (holevo_qubit_bound.value : ℝ) ∧
+    (holevo_qubit_bound.value : ℝ) - holevo_qubit_bound.uncertainty ∈
+      TestablePrediction.theoreticalBound (alpha := HolevoQubitTest) := by
+  refine ⟨fun C => Quantum.IdentityChannel.code_success_dim_bound C,
+    fun C he => Quantum.IdentityChannel.code_messages_bound C he, ?_, ?_, ?_⟩
+  · intro n
+    rw [Quantum.IdentityChannel.capacity_eq_one, mul_one]
+    simp [Quantum.IdentityChannel.basisCode]
+  · rw [holevo_qubit_bound_value]
+    simp [Quantum.IdentityChannel.basisCode]
+  · change (holevo_qubit_bound.value : ℝ) - holevo_qubit_bound.uncertainty ∈
+      Set.Icc (0 : ℝ) (102 / 100)
+    simp only [Set.mem_Icc, holevo_qubit_bound]
+    constructor <;> norm_num
+
+/-- **Derived operational capacity, binary entropy maximum, and Shor–Preskill zero-QBER
+    ceiling lock.** Connects `Quantum.IdentityChannel.capacity` to the zero-QBER Shor–Preskill
+    BB84 ceiling `infobench_shorPreskillKeyRate 0`, the maximal binary Shannon entropy
+    `infobench_binaryEntropyBits (1 / 2)`, the unit-bandwidth unit-SNR Shannon–Hartley capacity
+    `infobench_shannonCapacity 1 1`, and the Micius QKD theoretical bound `[0, capacity]`. -/
+theorem idcap_w4_capacity_entropy_and_shor_preskill_lock_matches_derived :
+    Quantum.IdentityChannel.capacity = infobench_shorPreskillKeyRate 0 ∧
+    Quantum.IdentityChannel.capacity = infobench_binaryEntropyBits (1 / 2) ∧
+    Quantum.IdentityChannel.capacity = infobench_shannonCapacity 1 1 ∧
+    (micius_qkd_rate_ratio.value : ℝ) + micius_qkd_rate_ratio.uncertainty <
+      Quantum.IdentityChannel.capacity ∧
+    TestablePrediction.theoreticalBound (alpha := MiciusQKDTest) =
+      Set.Icc 0 Quantum.IdentityChannel.capacity := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [Quantum.IdentityChannel.capacity_eq_one,
+      infobench_shor_preskill_qkd_ceiling_matches_derived.2.1]
+  · rw [← holevo_benchmark_eq_identity_capacity,
+      infobench_shor_preskill_qkd_ceiling_matches_derived.2.2.2.1]
+  · rw [← holevo_benchmark_eq_identity_capacity,
+      infobench_dyadic_shannon_and_unit_snr_matches_derived.1]
+  · rw [Quantum.IdentityChannel.capacity_eq_one]
+    norm_num [micius_qkd_rate_ratio]
+  · rw [Quantum.IdentityChannel.capacity_eq_one]
+    rfl
+
 #check holevo_identity_capacity_matches_derived
 #check holevo_achievable_rate_matches_derived
 #check idcap_w7_basis_code_and_log2_dim_matches_derived
 #check idcap_w7_finite_block_converse_and_falsifiers_matches_derived
+#check idcap_w4_code_dimension_and_messages_bound_matches_derived
+#check idcap_w4_capacity_entropy_and_shor_preskill_lock_matches_derived
 example : ¬ Quantum.IdentityChannel.Achievable (holevo_superluminal_claim.value : ℝ) :=
   idcap_w7_finite_block_converse_and_falsifiers_matches_derived.2.2.1
 assert_pure_kernel holevo_identity_capacity_matches_derived
 assert_pure_kernel holevo_achievable_rate_matches_derived
 assert_pure_kernel idcap_w7_basis_code_and_log2_dim_matches_derived
 assert_pure_kernel idcap_w7_finite_block_converse_and_falsifiers_matches_derived
+assert_pure_kernel idcap_w4_code_dimension_and_messages_bound_matches_derived
+assert_pure_kernel idcap_w4_capacity_entropy_and_shor_preskill_lock_matches_derived
 end PhysProof

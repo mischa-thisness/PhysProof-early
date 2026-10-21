@@ -314,12 +314,77 @@ theorem qd_bis_w7_nontrivial_vs_empty_cut_separation_matches_derived :
   exact qdPhotonicObjectivityTestB_consistent
     qd_heterogeneous_cut_ensemble_matches_derived.2.1
 
+/-- Connects the vanishing global branch overlap `overlap halfAngles = 0`, the global branch pair
+orthonormality `Orthonormal ℂ ![zeroVector (Fin 6), rotatedProduct halfAngles]`, the vanishing
+local cosines on the system and first three environment qubits (`i ∈ {0, 1, 2, 3}`), and the
+photon-5 half-angle identity `(1 + Real.cos (halfAngles 4)) / 2 = cutCeiling` to the exclusion
+of `cutCeiling` from both `qdPhotonicBranchingFidelityB.interval` and
+`qdPhotonicBranchingFidelityA.interval`. -/
+theorem qd_bis_w4_global_branch_orthonormality_and_strong_angles_matches_derived :
+    overlap halfAngles = 0 ∧
+    Orthonormal ℂ ![zeroVector (Fin 6), rotatedProduct halfAngles] ∧
+    Real.cos (halfAngles 0) = 0 ∧
+    Real.cos (halfAngles 1) = 0 ∧
+    Real.cos (halfAngles 2) = 0 ∧
+    Real.cos (halfAngles 3) = 0 ∧
+    (1 + Real.cos (halfAngles 4)) / 2 = cutCeiling ∧
+    cutCeiling ∉ qdPhotonicBranchingFidelityB.interval ∧
+    cutCeiling ∉ qdPhotonicBranchingFidelityA.interval := by
+  have hov : overlap halfAngles = 0 := overlap_eq_zero halfAngles 0 system_overlap_zero
+  refine ⟨hov, zero_rotated_orthonormal halfAngles hov, system_overlap_zero,
+    by norm_num [halfAngles, Fin.ext_iff],
+    by norm_num [halfAngles, Fin.ext_iff],
+    by norm_num [halfAngles, Fin.ext_iff], ?_, ?_, ?_⟩
+  · have h4 : halfAngles 4 = angle5 := by norm_num [halfAngles, Fin.ext_iff]
+    rw [h4, cutCeiling_eq]
+  · intro hmem
+    exact (lt_irrefl cutCeiling) (recorded_interval_below_product cutCeiling hmem)
+  · intro hmem
+    have hhi := hmem.2
+    norm_num [Measurement.interval, qdPhotonicBranchingFidelityA] at hhi
+    unfold cutCeiling at hhi
+    have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+    nlinarith [Real.sqrt_nonneg 5]
+
+/-- Connects the distinct nontrivial cuts `(mixedCuts 0).val ≠ (mixedCuts 1).val`, the component
+pure fidelities `GHZFidelityWitness.pureFidelity targetB (mixedState 0) = cutCeiling` and
+`GHZFidelityWitness.pureFidelity targetB (mixedState 1) = 1 / 2`, and the midpoint identity
+`ensembleFidelity targetB (fun _ => 1 / 2) mixedState = (cutCeiling + 1 / 2) / 2` to its placement
+inside `qdPhotonicBranchingFidelityB.interval` and strict separation below setting A's 1σ floor. -/
+theorem qd_bis_w4_mixed_cut_component_fidelities_and_midpoint_matches_derived :
+    (mixedCuts 0).val ≠ (mixedCuts 1).val ∧
+    GHZFidelityWitness.pureFidelity targetB (mixedState 0) = cutCeiling ∧
+    GHZFidelityWitness.pureFidelity targetB (mixedState 1) = 1 / 2 ∧
+    GHZFidelityWitness.ensembleFidelity targetB (fun _ : Fin 2 => (1 : ℝ) / 2) mixedState =
+      (cutCeiling + 1 / 2) / 2 ∧
+    (cutCeiling + 1 / 2) / 2 ∈ qdPhotonicBranchingFidelityB.interval ∧
+    (cutCeiling + 1 / 2) / 2 <
+      (qdPhotonicBranchingFidelityA.value : ℝ) - qdPhotonicBranchingFidelityA.uncertainty := by
+  have hmid : (cutCeiling + 1 / 2) / 2 = (9 + Real.sqrt 5) / 16 := by
+    unfold cutCeiling
+    ring
+  refine ⟨mixedCuts_distinct, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [mixedState_zero]
+    exact attaining_product_fidelity
+  · rw [mixedState_one]
+    exact zero_product_fidelity
+  · rw [heterogeneous_mixture_control.2.2.2.2.1, hmid]
+  · rw [hmid]
+    exact heterogeneous_mixture_control.2.2.2.2.2
+  · rw [hmid]
+    have hhi := heterogeneous_mixture_control.2.2.2.2.2.2
+    norm_num [Measurement.interval, qdPhotonicBranchingFidelityB] at hhi
+    norm_num [qdPhotonicBranchingFidelityA]
+    linarith
+
 #check branchingVector_eq_targetB
 #check targetB_biseparable_bound
 #check qd_all_cut_ceiling_and_interval_matches_derived
 #check qd_heterogeneous_cut_ensemble_matches_derived
 #check qd_bis_w7_branching_vector_and_zero_product_matches_derived
 #check qd_bis_w7_nontrivial_vs_empty_cut_separation_matches_derived
+#check qd_bis_w4_global_branch_orthonormality_and_strong_angles_matches_derived
+#check qd_bis_w4_mixed_cut_component_fidelities_and_midpoint_matches_derived
 example :
     GHZFidelityWitness.pureFidelity targetB (zeroVector (Fin 6)) ∈
       TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB :=
@@ -342,5 +407,7 @@ assert_pure_kernel qd_all_cut_ceiling_and_interval_matches_derived
 assert_pure_kernel qd_heterogeneous_cut_ensemble_matches_derived
 assert_pure_kernel qd_bis_w7_branching_vector_and_zero_product_matches_derived
 assert_pure_kernel qd_bis_w7_nontrivial_vs_empty_cut_separation_matches_derived
+assert_pure_kernel qd_bis_w4_global_branch_orthonormality_and_strong_angles_matches_derived
+assert_pure_kernel qd_bis_w4_mixed_cut_component_fidelities_and_midpoint_matches_derived
 
 end PhysProof.Validation.QDBiseparableBridge

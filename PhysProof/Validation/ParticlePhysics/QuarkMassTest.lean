@@ -714,6 +714,83 @@ theorem qmass_w5_hqet_quarkonium_and_leutwyler_ellipse_matches_derived :
   · simp only [qmass_w5_hqetQuarkoniumRatio, upsilon_mass, bottom_quark_mass,
       jpsi_mass, charm_quark_mass]; norm_num
 
+/-- Leading-order Gell-Mann–Oakes–Renner (GMOR) chiral-condensate mass parameter
+    `B₀ = m_π² / (m_u + m_d)` (in MeV) from `m_π² = 2 B₀ m̂` with `m̂ = (m_u + m_d) / 2`. -/
+noncomputable def qmass_w9_gmorCondensateB0 (m_pi m_u m_d : ℝ) : ℝ :=
+  m_pi ^ 2 / (m_u + m_d)
+
+/-- **Derived Gell-Mann–Oakes–Renner chiral condensate scale `B₀` and NLO Leutwyler route shift lock.**
+    Proves that the GMOR chiral condensate scale `B₀ = m_{π⁰}² / (m_u + m_d) ≈ 2655.79` MeV
+    lies in `[2655, 2656]` MeV, that substituting the LO kaon GMOR relation
+    `m_K²(LO) = B₀ (m̂ + m_s)` into `(2 m_K² − m_π²) / m_π²` reproduces
+    `quark_mass_leutwylerQuarkRatio m_u m_d m_s` identically, and that the NLO shift
+    between the MS-bar quark route (`27.26`) and the physical meson route (`25.75`)
+    lies in `[1.5, 1.6]`. -/
+theorem qmass_w9_gell_mann_oakes_renner_condensate_scale_matches_derived :
+    qmass_w9_gmorCondensateB0 pion_neutral_mass.value up_quark_mass.value
+      down_quark_mass.value ∈ Set.Icc (2655 : ℝ) 2656 ∧
+    (2 * (qmass_w9_gmorCondensateB0 pion_neutral_mass.value up_quark_mass.value
+        down_quark_mass.value *
+        (((up_quark_mass.value : ℝ) + down_quark_mass.value) / 2 + strange_quark_mass.value)) -
+      (pion_neutral_mass.value : ℝ) ^ 2) / (pion_neutral_mass.value : ℝ) ^ 2 =
+      quark_mass_leutwylerQuarkRatio up_quark_mass.value down_quark_mass.value
+        strange_quark_mass.value ∧
+    quark_mass_leutwylerQuarkRatio up_quark_mass.value down_quark_mass.value
+      strange_quark_mass.value -
+      quark_mass_gmorMesonRatio kaon_charged_mass.value pion_neutral_mass.value ∈
+      Set.Icc (15 / 10 : ℝ) (16 / 10) ∧
+    TestablePrediction.isConsistent (alpha := PionNeutralMassTest) ∧
+    TestablePrediction.isConsistent (alpha := KaonMassTest) := by
+  refine ⟨?_, ?_, ?_, pionNeutralMassTest_consistent, kaonMassTest_consistent⟩
+  · unfold qmass_w9_gmorCondensateB0
+    simp only [pion_neutral_mass, up_quark_mass, down_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold qmass_w9_gmorCondensateB0 quark_mass_leutwylerQuarkRatio
+    simp only [pion_neutral_mass, up_quark_mass, down_quark_mass, strange_quark_mass]
+    norm_num
+  · unfold quark_mass_leutwylerQuarkRatio quark_mass_gmorMesonRatio
+    simp only [up_quark_mass, down_quark_mass, strange_quark_mass,
+      kaon_charged_mass, pion_neutral_mass, Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- **Derived neutron `(udd)` QCD binding fraction, quark-vs-nucleon EM isospin offset, and inter-generation ratios.**
+    Proves that the neutron valence quark mass sum `m_u + 2 m_d = 11.56` MeV leaves
+    `qmass_w5_qcdBindingFraction ∈ [0.987, 0.988]`, that the quark-level isospin
+    difference `m_d − m_u = 2.54` MeV exceeds the physical neutron-proton mass splitting
+    `m_n − m_p ≈ 1.293` MeV by `[1.24, 1.25]` MeV (the opposing electromagnetic
+    self-energy shift), and brackets the inter-generation mass ratios `m_b / m_c ∈ [3.28, 3.29]`
+    and `1000 m_c / m_s ∈ [13.6, 13.7]`. -/
+theorem qmass_w9_neutron_qcd_binding_and_isospin_asymmetry_matches_derived :
+    qmass_w5_neutronValenceMass up_quark_mass.value down_quark_mass.value = 1156 / 100 ∧
+    qmass_w5_qcdBindingFraction neutron_mass_mev.value
+      (qmass_w5_neutronValenceMass up_quark_mass.value down_quark_mass.value) ∈
+      Set.Icc (987 / 1000 : ℝ) (988 / 1000) ∧
+    (qmass_w5_neutronValenceMass up_quark_mass.value down_quark_mass.value -
+      qmass_w5_protonValenceMass up_quark_mass.value down_quark_mass.value) -
+      ((neutron_mass_mev.value : ℝ) - proton_mass_mev.value) ∈
+      Set.Icc (124 / 100 : ℝ) (125 / 100) ∧
+    (bottom_quark_mass.value : ℝ) / charm_quark_mass.value ∈
+      Set.Icc (328 / 100 : ℝ) (329 / 100) ∧
+    (charm_quark_mass.value : ℝ) * 1000 / strange_quark_mass.value ∈
+      Set.Icc (136 / 10 : ℝ) (137 / 10) ∧
+    TestablePrediction.isConsistent (alpha := NeutronMassTest) ∧
+    TestablePrediction.isConsistent (alpha := CharmQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BottomQuarkMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    neutronMassTest_consistent, charmQuarkMassTest_consistent,
+    bottomQuarkMassTest_consistent⟩
+  · simp only [qmass_w5_neutronValenceMass, up_quark_mass, down_quark_mass]; norm_num
+  · simp only [qmass_w5_qcdBindingFraction, qmass_w5_neutronValenceMass,
+      neutron_mass_mev, up_quark_mass, down_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [qmass_w5_neutronValenceMass, qmass_w5_protonValenceMass,
+      up_quark_mass, down_quark_mass, neutron_mass_mev, proton_mass_mev, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [bottom_quark_mass, charm_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [charm_quark_mass, strange_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+
 #check qmass_w5_protonValenceMass
 #check qmass_w5_neutronValenceMass
 #check qmass_w5_qcdBindingFraction
@@ -721,6 +798,9 @@ theorem qmass_w5_hqet_quarkonium_and_leutwyler_ellipse_matches_derived :
 #check qmass_w5_hqetQuarkoniumRatio
 #check qmass_w5_proton_valence_qcd_binding_matches_derived
 #check qmass_w5_hqet_quarkonium_and_leutwyler_ellipse_matches_derived
+#check qmass_w9_gmorCondensateB0
+#check qmass_w9_gell_mann_oakes_renner_condensate_scale_matches_derived
+#check qmass_w9_neutron_qcd_binding_and_isospin_asymmetry_matches_derived
 example :
     qmass_w5_protonValenceMass up_quark_mass.value down_quark_mass.value = 902 / 100 :=
   qmass_w5_proton_valence_qcd_binding_matches_derived.1
@@ -730,5 +810,7 @@ example :
   qmass_w5_hqet_quarkonium_and_leutwyler_ellipse_matches_derived.1
 assert_pure_kernel qmass_w5_proton_valence_qcd_binding_matches_derived
 assert_pure_kernel qmass_w5_hqet_quarkonium_and_leutwyler_ellipse_matches_derived
+assert_pure_kernel qmass_w9_gell_mann_oakes_renner_condensate_scale_matches_derived
+assert_pure_kernel qmass_w9_neutron_qcd_binding_and_isospin_asymmetry_matches_derived
 
 end PhysProof

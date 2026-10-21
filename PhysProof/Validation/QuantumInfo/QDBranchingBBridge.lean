@@ -365,6 +365,74 @@ theorem qd_br_w7_cut_isometry_and_setting_gap_matches_derived :
     have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
     nlinarith [Real.sqrt_nonneg 5]
 
+/-- Connects the golden-ratio local cosine `Real.cos angle5 = (1 + √5) / 4`, the major and minor
+squared Schmidt coefficients at the photon-5 cut (`‖coefficients (Real.cos angle5) 0‖ ^ 2 = cutCeiling`
+and `‖coefficients (Real.cos angle5) 1‖ ^ 2 = (3 - √5) / 8`), and their unit normalization sum to
+the strict sandwiching of `qdPhotonicBranchingFidelityB`'s 1σ interval between the two squared
+Schmidt weights. -/
+theorem qd_br_w4_schmidt_coefficient_squares_and_golden_cosine_matches_derived :
+    Real.cos angle5 = (1 + Real.sqrt 5) / 4 ∧
+    ‖coefficients (Real.cos angle5) 0‖ ^ 2 = cutCeiling ∧
+    ‖coefficients (Real.cos angle5) 1‖ ^ 2 = (3 - Real.sqrt 5) / 8 ∧
+    ‖coefficients (Real.cos angle5) 0‖ ^ 2 + ‖coefficients (Real.cos angle5) 1‖ ^ 2 =
+      GHZFidelityWitness.pureFidelity targetB targetB ∧
+    ‖coefficients (Real.cos angle5) 1‖ ^ 2 <
+      (qdPhotonicBranchingFidelityB.value : ℝ) - qdPhotonicBranchingFidelityB.uncertainty ∧
+    (qdPhotonicBranchingFidelityB.value : ℝ) + qdPhotonicBranchingFidelityB.uncertainty <
+      ‖coefficients (Real.cos angle5) 0‖ ^ 2 := by
+  have hcos : Real.cos angle5 = (1 + Real.sqrt 5) / 4 := by
+    rw [angle5, Real.cos_pi_div_five]
+  have hsq := coefficient_squares (Real.cos angle5) overlap5_domain.1 overlap5_domain.2
+  have hsq0 : ‖coefficients (Real.cos angle5) 0‖ ^ 2 = cutCeiling :=
+    hsq.1.trans cutCeiling_eq
+  have hsq1 : ‖coefficients (Real.cos angle5) 1‖ ^ 2 = (3 - Real.sqrt 5) / 8 := by
+    rw [hsq.2, hcos]
+    ring
+  refine ⟨hcos, hsq0, hsq1, ?_, ?_, ?_⟩
+  · rw [hsq0, hsq1, ideal_target_above_cut_ceiling.1]
+    unfold cutCeiling
+    ring
+  · rw [hsq1]
+    norm_num [qdPhotonicBranchingFidelityB]
+    have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+    nlinarith [Real.sqrt_nonneg 5]
+  · rw [hsq0]
+    apply recorded_interval_below_product
+    norm_num [Measurement.interval, qdPhotonicBranchingFidelityB]
+
+/-- Proves that for every fidelity `f ∈ qdPhotonicBranchingFidelityB.interval`, both interpolating
+weights `mixtureWeight f 0` and `mixtureWeight f 1` lie strictly in `(0, 1)`, and the photon-5 cut
+product mixture exactly reproduces both the lower and upper 1σ endpoints of
+`qdPhotonicBranchingFidelityB.interval`. -/
+theorem qd_br_w4_interval_endpoints_and_strict_weights_matches_derived :
+    (∀ f ∈ qdPhotonicBranchingFidelityB.interval,
+      0 < mixtureWeight f 0 ∧ mixtureWeight f 0 < 1 ∧
+      0 < mixtureWeight f 1 ∧ mixtureWeight f 1 < 1) ∧
+    GHZFidelityWitness.ensembleFidelity targetB
+      (mixtureWeight
+        ((qdPhotonicBranchingFidelityB.value : ℝ) - qdPhotonicBranchingFidelityB.uncertainty))
+      productState =
+      (qdPhotonicBranchingFidelityB.value : ℝ) - qdPhotonicBranchingFidelityB.uncertainty ∧
+    GHZFidelityWitness.ensembleFidelity targetB
+      (mixtureWeight
+        ((qdPhotonicBranchingFidelityB.value : ℝ) + qdPhotonicBranchingFidelityB.uncertainty))
+      productState =
+      (qdPhotonicBranchingFidelityB.value : ℝ) + qdPhotonicBranchingFidelityB.uncertainty := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro f hf
+    have hlo := hf.1
+    norm_num [Measurement.interval, qdPhotonicBranchingFidelityB] at hlo
+    have hf_pos : 0 < f := by linarith
+    have hf_lt : f < cutCeiling := recorded_interval_below_product f hf
+    have hw0_pos : 0 < f / cutCeiling := div_pos hf_pos cutCeiling_pos
+    have hw0_lt : f / cutCeiling < 1 := (div_lt_one cutCeiling_pos).mpr hf_lt
+    simp only [mixtureWeight, Matrix.cons_val_zero, Matrix.cons_val_one]
+    exact ⟨hw0_pos, hw0_lt, by linarith, by linarith⟩
+  · exact (recorded_interval_reproduced _ (by
+      norm_num [Measurement.interval, qdPhotonicBranchingFidelityB])).2.2.2
+  · exact (recorded_interval_reproduced _ (by
+      norm_num [Measurement.interval, qdPhotonicBranchingFidelityB])).2.2.2
+
 #check targetB_cut
 #check targetB_cut_product_bound
 #check attaining_product_fidelity
@@ -373,6 +441,8 @@ theorem qd_br_w7_cut_isometry_and_setting_gap_matches_derived :
 #check qd_photon5_cut_extremal_span_matches_derived
 #check qd_br_w7_interval_product_mixture_reproduction_matches_derived
 #check qd_br_w7_cut_isometry_and_setting_gap_matches_derived
+#check qd_br_w4_schmidt_coefficient_squares_and_golden_cosine_matches_derived
+#check qd_br_w4_interval_endpoints_and_strict_weights_matches_derived
 example :
     (qdPhotonicBranchingFidelityA.value : ℝ) + qdPhotonicBranchingFidelityA.uncertainty <
       cutCeiling :=
@@ -397,5 +467,7 @@ assert_pure_kernel qd_branching_b_center_fidelity_matches_derived
 assert_pure_kernel qd_photon5_cut_extremal_span_matches_derived
 assert_pure_kernel qd_br_w7_interval_product_mixture_reproduction_matches_derived
 assert_pure_kernel qd_br_w7_cut_isometry_and_setting_gap_matches_derived
+assert_pure_kernel qd_br_w4_schmidt_coefficient_squares_and_golden_cosine_matches_derived
+assert_pure_kernel qd_br_w4_interval_endpoints_and_strict_weights_matches_derived
 
 end PhysProof.Validation.QDBranchingBBridge

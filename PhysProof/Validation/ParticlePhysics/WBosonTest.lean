@@ -639,4 +639,98 @@ example : wboson_w5_custodialRho w_boson_mass_cms.value z_boson_mass_pdg.value
 assert_pure_kernel wboson_w5_su2_gauge_coupling_and_vev_matches_derived
 assert_pure_kernel wboson_w5_custodial_rho_and_running_weinberg_matches_derived
 
+/-- Tree-level `U(1)_Y` hypercharge gauge coupling squared
+    `g'² := 4 (m_Z² − m_W²) / v²` from `m_Z² = (g₂² + g'²) v² / 4` and
+    `m_W² = g₂² v² / 4`. -/
+noncomputable def wboson_s988_u1HyperchargeCouplingSq (m_W m_Z v : ℝ) : ℝ :=
+  4 * (m_Z ^ 2 - m_W ^ 2) / v ^ 2
+
+/-- On-shell weak mixing tangent squared `tan²θ_W^{on-shell} := sin²θ_W / (1 − sin²θ_W)`. -/
+noncomputable def wboson_s988_tanSqThetaW_onshell : ℝ :=
+  sin_sq_thetaW_onshell / (1 - sin_sq_thetaW_onshell)
+
+/-- Kinematic Sirlin on-shell weak mixing angle `sin²θ_W(m_W, m_Z) := 1 − (m_W / m_Z)²`
+    as a function of arbitrary W and Z masses. -/
+noncomputable def wboson_s988_sinSqThetaW (m_W m_Z : ℝ) : ℝ :=
+  1 - (m_W / m_Z) ^ 2
+
+/-- **Derived `U(1)_Y` hypercharge coupling squared and on-shell `tan²θ_W` lock.**
+    Proves the tree-level neutral-current coupling sum identity
+    `g₂² + g'² = 4 m_Z² / v²`, the exact on-shell tangent-squared formula
+    `tan²θ_W^{on-shell} = (m_Z² − m_W²) / m_W² ∈ [0.2876, 0.2877]`, the
+    `U(1)_Y` coupling enclosure `g'²(m_W, m_Z, v) ∈ [0.1225, 0.1227]` at the
+    CMS/PDG/Higgs-VEV benchmarks, and connects them to `WBosonMassTest` and
+    `ZBosonMassTest` consistency. -/
+theorem wboson_s988_u1_hypercharge_and_tan_theta_matches_derived :
+    (∀ m_W m_Z v : ℝ,
+      wboson_w5_su2GaugeCouplingSq m_W v +
+        wboson_s988_u1HyperchargeCouplingSq m_W m_Z v = 4 * m_Z ^ 2 / v ^ 2) ∧
+    wboson_s988_tanSqThetaW_onshell =
+      ((z_boson_mass_pdg.value : ℝ) ^ 2 - (w_boson_mass_cms.value : ℝ) ^ 2) /
+        (w_boson_mass_cms.value : ℝ) ^ 2 ∧
+    wboson_s988_tanSqThetaW_onshell ∈ Set.Icc (2876 / 10000 : ℝ) (2877 / 10000) ∧
+    wboson_s988_u1HyperchargeCouplingSq w_boson_mass_cms.value
+      z_boson_mass_pdg.value higgs_vev.value ∈
+      Set.Icc (1225 / 10000 : ℝ) (1227 / 10000) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, wBosonMassTest_consistent, zBosonMassTest_consistent⟩
+  · intro m_W m_Z v
+    unfold wboson_w5_su2GaugeCouplingSq wboson_s988_u1HyperchargeCouplingSq
+    ring
+  · unfold wboson_s988_tanSqThetaW_onshell sin_sq_thetaW_onshell
+    simp only [w_boson_mass_cms, z_boson_mass_pdg]
+    push_cast
+    norm_num
+  · unfold wboson_s988_tanSqThetaW_onshell sin_sq_thetaW_onshell
+    simp only [w_boson_mass_cms, z_boson_mass_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold wboson_s988_u1HyperchargeCouplingSq
+    simp only [w_boson_mass_cms, z_boson_mass_pdg, higgs_vev, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived Z–W mass-squared splitting and CDF II on-shell angle shift lock.**
+    Connects the exact mass-squared splitting identity
+    `m_Z² − m_W² = m_Z² · sin_sq_thetaW_onshell ∈ [1857, 1858]` GeV² at the
+    CMS 2024 / PDG 2024 values to the downward shift of the on-shell weak
+    mixing angle evaluated at the anomalous CDF II 2022 W mass
+    (`wboson_s988_sinSqThetaW w_boson_mass_cdf.value z_boson_mass_pdg.value ∈ [0.2219, 0.2220]`,
+    strictly below the CMS on-shell band `[0.22337, 0.22339]`), alongside
+    `cdf_w_mass_as_measurement_disjoint` and `WBosonMassTest` consistency. -/
+theorem wboson_s988_mass_squared_splitting_and_cdf_shift_matches_derived :
+    (z_boson_mass_pdg.value : ℝ) ^ 2 - (w_boson_mass_cms.value : ℝ) ^ 2 =
+      (z_boson_mass_pdg.value : ℝ) ^ 2 * sin_sq_thetaW_onshell ∧
+    (z_boson_mass_pdg.value : ℝ) ^ 2 - (w_boson_mass_cms.value : ℝ) ^ 2 ∈
+      Set.Icc (1857 : ℝ) 1858 ∧
+    wboson_s988_sinSqThetaW w_boson_mass_cms.value z_boson_mass_pdg.value =
+      sin_sq_thetaW_onshell ∧
+    wboson_s988_sinSqThetaW w_boson_mass_cdf.value z_boson_mass_pdg.value ∈
+      Set.Icc (2219 / 10000 : ℝ) (2220 / 10000) ∧
+    wboson_s988_sinSqThetaW w_boson_mass_cdf.value z_boson_mass_pdg.value <
+      22337 / 100000 ∧
+    w_boson_mass_cms.disjointFrom w_boson_mass_cdf ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) := by
+  refine ⟨?_, ?_, rfl, ?_, ?_, cdf_w_mass_as_measurement_disjoint, wBosonMassTest_consistent⟩
+  · unfold sin_sq_thetaW_onshell
+    simp only [w_boson_mass_cms, z_boson_mass_pdg]
+    push_cast
+    norm_num
+  · simp only [w_boson_mass_cms, z_boson_mass_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold wboson_s988_sinSqThetaW
+    simp only [w_boson_mass_cdf, z_boson_mass_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold wboson_s988_sinSqThetaW
+    simp only [w_boson_mass_cdf, z_boson_mass_pdg]
+    push_cast
+    norm_num
+
+#check wboson_s988_u1HyperchargeCouplingSq
+#check wboson_s988_tanSqThetaW_onshell
+#check wboson_s988_sinSqThetaW
+#check wboson_s988_u1_hypercharge_and_tan_theta_matches_derived
+#check wboson_s988_mass_squared_splitting_and_cdf_shift_matches_derived
+assert_pure_kernel wboson_s988_u1_hypercharge_and_tan_theta_matches_derived
+assert_pure_kernel wboson_s988_mass_squared_splitting_and_cdf_shift_matches_derived
+
 end PhysProof

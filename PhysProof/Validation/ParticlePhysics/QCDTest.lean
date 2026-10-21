@@ -524,12 +524,65 @@ theorem qcd_w5_three_scale_running_and_reciprocal_matches_derived :
   · simp [alpha_s_1tev, strong_coupling_mz]; norm_num
   · simp [strong_coupling_mz, alpha_s_tau]; norm_num
 
+/-- One-loop `SU(N)` QCD beta-function coefficient `b₀(N, n_f) = (11/3) C_A(N) − (2/3) n_f`
+    with `n_f` light Dirac fermion flavors in the fundamental representation (`T_F = 1/2`). -/
+noncomputable def qcd_w9_beta0 (N n_f : ℝ) : ℝ :=
+  (11 / 3) * qcd_w5_casimirAdj N - (2 / 3) * n_f
+
+/-- **Derived `SU(3)` one-loop beta-function flavor ladder and asymptotic-freedom threshold lock.**
+    Evaluates `b₀(3, n_f) = 11 − 2 n_f / 3` across the pure-Yang–Mills (`b₀(3,0) = 11`),
+    tau-scale (`b₀(3,3) = 9`), Z-pole (`b₀(3,5) = 23/3`), and 6-flavor SM (`b₀(3,6) = 7`)
+    regimes, proves the Banks–Zaks / asymptotic-freedom sign transition between
+    `n_f = 16` (`b₀(3,16) = 1/3 > 0`) and `n_f = 17` (`b₀(3,17) = -1/3 < 0`), and
+    conjoins `Su3DimensionTest` and `StrongCouplingMZTest` consistency. -/
+theorem qcd_w9_one_loop_beta_color_decomposition_matches_derived :
+    qcd_w9_beta0 3 0 = 11 ∧
+    qcd_w9_beta0 3 3 = 9 ∧
+    qcd_w9_beta0 3 5 = 23 / 3 ∧
+    qcd_w9_beta0 3 6 = 7 ∧
+    0 < qcd_w9_beta0 3 16 ∧
+    qcd_w9_beta0 3 17 < 0 ∧
+    TestablePrediction.isConsistent (alpha := Su3DimensionTest) ∧
+    TestablePrediction.isConsistent (alpha := StrongCouplingMZTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    su3_dimension_matches_gauge_algebra, strongCouplingMZTest_consistent⟩ <;>
+    (unfold qcd_w9_beta0 qcd_w5_casimirAdj; norm_num)
+
+/-- **Derived proton-to-pion chiral scale ratio, color-weighted `C_F α_s(M_Z)` coupling, and vintage lock.**
+    Proves that the proton-to-neutral-pion mass ratio `proton_mass_pdg.value / pion_neutral_mass.value`
+    lies in `[6.9, 7.0]`, that the fundamental color-weighted strong coupling at the Z pole
+    `C_F(3) · strong_coupling_mz.value = (4/3) × 0.1180` lies in `[0.157, 0.158]`, and
+    conjoins the exact cross-file proton-mass vintage delta `proton_mass_pdg_truncation_exact`
+    with `MassGapScaleTest`, `StrongCouplingMZTest`, and `PionNeutralMassTest` consistency. -/
+theorem qcd_w9_proton_mass_gap_and_pion_chiral_hierarchy_matches_derived :
+    proton_mass_mev.value - proton_mass_pdg.value = 143 / 100000000 ∧
+    (proton_mass_pdg.value : ℝ) / (pion_neutral_mass.value : ℝ) ∈
+      Set.Icc (69 / 10 : ℝ) (70 / 10) ∧
+    qcd_w5_casimirFund 3 * (strong_coupling_mz.value : ℝ) ∈
+      Set.Icc (157 / 1000 : ℝ) (158 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := MassGapScaleTest) ∧
+    TestablePrediction.isConsistent (alpha := StrongCouplingMZTest) ∧
+    TestablePrediction.isConsistent (alpha := PionNeutralMassTest) := by
+  refine ⟨proton_mass_pdg_truncation_exact, ?_, ?_,
+    proton_mass_supports_gap, strongCouplingMZTest_consistent,
+    pionNeutralMassTest_consistent⟩
+  · simp only [proton_mass_pdg, pion_neutral_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold qcd_w5_casimirFund
+    simp only [strong_coupling_mz, Set.mem_Icc]
+    constructor <;> norm_num
+
 #check qcd_w5_su3_casimir_invariants_matches_derived
 #check qcd_w5_three_scale_running_and_reciprocal_matches_derived
+#check qcd_w9_beta0
+#check qcd_w9_one_loop_beta_color_decomposition_matches_derived
+#check qcd_w9_proton_mass_gap_and_pion_chiral_hierarchy_matches_derived
 example : qcd_w5_casimirFund 3 = 4 / 3 :=
   qcd_w5_su3_casimir_invariants_matches_derived.1
 assert_pure_kernel qcd_w5_su3_casimir_invariants_matches_derived
 assert_pure_kernel qcd_w5_three_scale_running_and_reciprocal_matches_derived
+assert_pure_kernel qcd_w9_one_loop_beta_color_decomposition_matches_derived
+assert_pure_kernel qcd_w9_proton_mass_gap_and_pion_chiral_hierarchy_matches_derived
 
 end PhysProof
 

@@ -715,16 +715,83 @@ theorem lamb_w6_self_energy_uehling_window_matches_derived :
     intro hmem
     linarith [hmem.2, hSE_gt]
 
+/-- **Exact prefactor cancellation between the `2S` Uehling vacuum polarization
+    shift and the `2P_{1/2}` radiative shift, plus net screening bracket.**
+    Proves the exact polynomial identity
+    `(-94983291 / 10 ^ 9) * lambShiftUehling2S_MHz = (-1 / 5) * lambShift2P12_MHz`
+    (where `α⁻¹`, `π`, and `Ry_MHz` cancel out of the ratio), proves that the
+    non-`2S`-self-energy remainder `lambShiftOneLoop2S2P_MHz - lambShiftSelfEnergy2S_MHz`
+    equals `lambShiftUehling2S_MHz - lambShift2P12_MHz` and lies in `[-16, -14]` MHz,
+    and conjoins `lamb_shift_consistent_with_qed` and `lambShiftTest_consistent`. -/
+theorem lamb_w9_uehling_to_2p12_ratio_and_net_screening_matches_derived :
+    (-94983291 / 1000000000 : ℝ) * lambShiftUehling2S_MHz =
+      (-1 / 5 : ℝ) * lambShift2P12_MHz ∧
+    lambShiftOneLoop2S2P_MHz - lambShiftSelfEnergy2S_MHz =
+      lambShiftUehling2S_MHz - lambShift2P12_MHz ∧
+    lambShiftUehling2S_MHz - lambShift2P12_MHz ∈ Set.Icc (-16 : ℝ) (-14) ∧
+    ¬ lamb_shift_2s_2p.disjointFrom lamb_shift_qed_prediction ∧
+    TestablePrediction.isConsistent (alpha := LambShiftTest) := by
+  have hdecomp := lamb_shift_uehling_decomposition_matches_derived
+  have h1loop := lamb_shift_one_loop_window_matches_derived
+  refine ⟨?_, ?_, ?_, lamb_shift_consistent_with_qed, lambShiftTest_consistent⟩
+  · unfold lambShiftUehling2S_MHz lambShift2P12_MHz betheLog2P
+    push_cast
+    ring
+  · unfold lambShiftOneLoop2S2P_MHz
+    linarith [hdecomp.1]
+  · rw [Set.mem_Icc]
+    constructor <;> linarith [hdecomp.2.1.1, hdecomp.2.1.2, h1loop.1.1, h1loop.1.2]
+
+/-- **Three-stage radiative ladder (`2S` leading order `<` full one-loop `2S–2P`
+    `<` two-term with Baranger-Bethe-Feynman `α(Zα)⁵`) and total increment bracket.**
+    Proves the strict monotone hierarchy
+    `lambShiftLeadingOrder_MHz < lambShiftOneLoop2S2P_MHz < lamb_w6_twoTerm2S2P_MHz`,
+    brackets the combined `2P_{1/2}` + `α(Zα)⁵` correction
+    `lamb_w6_twoTerm2S2P_MHz - lambShiftLeadingOrder_MHz = -lambShift2P12_MHz + lamb_w6_bbfShift2S_MHz`
+    in `[19, 20.5]` MHz, brackets `(lamb_shift_qed_prediction.value : ℝ) - lambShiftLeadingOrder_MHz`
+    in `[16.8, 22.9]` MHz, and conjoins `lamb_shift_falsifies_dirac`. -/
+theorem lamb_w9_three_stage_radiative_ladder_matches_derived :
+    lambShiftLeadingOrder_MHz < lambShiftOneLoop2S2P_MHz ∧
+    lambShiftOneLoop2S2P_MHz < lamb_w6_twoTerm2S2P_MHz ∧
+    lamb_w6_twoTerm2S2P_MHz - lambShiftLeadingOrder_MHz =
+      -lambShift2P12_MHz + lamb_w6_bbfShift2S_MHz ∧
+    lamb_w6_twoTerm2S2P_MHz - lambShiftLeadingOrder_MHz ∈
+      Set.Icc (19 : ℝ) (41 / 2) ∧
+    (lamb_shift_qed_prediction.value : ℝ) - lambShiftLeadingOrder_MHz ∈
+      Set.Icc (168 / 10 : ℝ) (229 / 10) ∧
+    ¬ lamb_shift_2s_2p.consistentWith (Set.Icc (0 : ℝ) 1) := by
+  have h2S := lambShiftLeadingOrder_band
+  have h1loop := lamb_shift_one_loop_window_matches_derived
+  have hbbf := lamb_w6_bbf_relativistic_shift_matches_derived
+  have hqed : (lamb_shift_qed_prediction.value : ℝ) = 1057833 / 1000 := by
+    simp [lamb_shift_qed_prediction]
+  refine ⟨?_, ?_, ?_, ?_, ?_, lamb_shift_falsifies_dirac⟩
+  · unfold lambShiftOneLoop2S2P_MHz
+    linarith [h1loop.1.2]
+  · unfold lamb_w6_twoTerm2S2P_MHz
+    linarith [hbbf.1.1]
+  · unfold lamb_w6_twoTerm2S2P_MHz lambShiftOneLoop2S2P_MHz
+    ring
+  · unfold lamb_w6_twoTerm2S2P_MHz lambShiftOneLoop2S2P_MHz
+    rw [Set.mem_Icc]
+    constructor <;> linarith [h1loop.1.1, h1loop.1.2, hbbf.1.1, hbbf.1.2]
+  · rw [Set.mem_Icc, hqed]
+    constructor <;> linarith [h2S.1, h2S.2]
+
 #check lamb_shift_one_loop_window_matches_derived
 #check lamb_shift_uehling_decomposition_matches_derived
 #check lamb_w6_bbfShift2S_MHz
 #check lamb_w6_twoTerm2S2P_MHz
 #check lamb_w6_bbf_relativistic_shift_matches_derived
 #check lamb_w6_self_energy_uehling_window_matches_derived
+#check lamb_w9_uehling_to_2p12_ratio_and_net_screening_matches_derived
+#check lamb_w9_three_stage_radiative_ladder_matches_derived
 
 assert_pure_kernel lamb_shift_one_loop_window_matches_derived
 assert_pure_kernel lamb_shift_uehling_decomposition_matches_derived
 assert_pure_kernel lamb_w6_bbf_relativistic_shift_matches_derived
 assert_pure_kernel lamb_w6_self_energy_uehling_window_matches_derived
+assert_pure_kernel lamb_w9_uehling_to_2p12_ratio_and_net_screening_matches_derived
+assert_pure_kernel lamb_w9_three_stage_radiative_ladder_matches_derived
 
 end PhysProof

@@ -601,4 +601,113 @@ assert_pure_kernel lqc_area_gap_matches_derived
 assert_pure_kernel lqc_w5_bounce_friedmann_null_matches_derived
 assert_pure_kernel lqc_w5_area_gap_critical_density_bridge_matches_derived
 
+/-- Dimensionless effective Hubble-squared parabola
+    `(ρ / ρ_c) (1 - ρ / ρ_c)` in the LQC modified Friedmann equation
+    `H² = (8πG ρ_c / 3) (ρ / ρ_c) (1 - ρ / ρ_c)`. -/
+noncomputable def lqc_s988_effectiveHubbleFactor (rho rho_c : ℝ) : ℝ :=
+  (rho / rho_c) * lqc_w5_modifiedFriedmannFactor rho rho_c
+
+/-- **Derived LQC modified-Friedmann parabola and half-bounce maximum lock.**
+    Proves the completed-square identity
+    `lqc_s988_effectiveHubbleFactor ρ ρ_c = 1/4 − (ρ/ρ_c − 1/2)² ≤ 1/4`,
+    that the effective Hubble factor attains its universal maximum `1 / 4` at the
+    half-bounce density `ρ = ρ_c / 2 = 41 / 200` (`ρ_c = lqc_critical_density_ratio.value`)
+    and vanishes at both vacuum (`ρ = 0`) and the quantum bounce
+    (`ρ = lqc_critical_density_ratio.value * lqc_bounce_identity.value`),
+    alongside `LQCCriticalDensityTest` and `LQCBounceIdentityTest` consistency. -/
+theorem lqc_s988_effective_friedmann_parabola_matches_derived :
+    (∀ rho rho_c : ℝ,
+      lqc_s988_effectiveHubbleFactor rho rho_c = 1 / 4 - (rho / rho_c - 1 / 2) ^ 2 ∧
+      lqc_s988_effectiveHubbleFactor rho rho_c ≤ 1 / 4) ∧
+    lqc_s988_effectiveHubbleFactor (41 / 200) (lqc_critical_density_ratio.value : ℝ) = 1 / 4 ∧
+    lqc_s988_effectiveHubbleFactor 0 (lqc_critical_density_ratio.value : ℝ) = 0 ∧
+    lqc_s988_effectiveHubbleFactor
+      ((lqc_critical_density_ratio.value : ℝ) * (lqc_bounce_identity.value : ℝ))
+      (lqc_critical_density_ratio.value : ℝ) = 0 ∧
+    TestablePrediction.isConsistent (alpha := LQCCriticalDensityTest) ∧
+    TestablePrediction.isConsistent (alpha := LQCBounceIdentityTest) := by
+  refine ⟨?_, ?_, ?_, ?_, lqcCriticalDensityTest_consistent, lqcBounceIdentityTest_consistent⟩
+  · intro rho rho_c
+    have hsq :
+        lqc_s988_effectiveHubbleFactor rho rho_c = 1 / 4 - (rho / rho_c - 1 / 2) ^ 2 := by
+      unfold lqc_s988_effectiveHubbleFactor lqc_w5_modifiedFriedmannFactor
+      ring
+    refine ⟨hsq, ?_⟩
+    rw [hsq]
+    linarith [sq_nonneg (rho / rho_c - 1 / 2)]
+  · unfold lqc_s988_effectiveHubbleFactor lqc_w5_modifiedFriedmannFactor
+    rw [lqc_critical_density_ratio_value]
+    norm_num
+  · unfold lqc_s988_effectiveHubbleFactor lqc_w5_modifiedFriedmannFactor
+    norm_num
+  · unfold lqc_s988_effectiveHubbleFactor lqc_w5_modifiedFriedmannFactor
+    rw [lqc_critical_density_ratio_value, lqc_bounce_identity_value]
+    norm_num
+
+/-- **Derived `π`-free LQC area-gap/critical-density invariant `(Δ/ℓ_P²)² (ρ_c/ρ_Pl) = 3√3 / (2γ)` lock.**
+    Proves that for any positive Barbero-Immirzi parameter `γ > 0`, the product of
+    the squared dimensionless area gap `(4√3 π γ)²` and the dimensionless critical
+    density `√3 / (32π² γ³)` cancels `π²` identically to give `3√3 / (2γ)`, and
+    that at the Meissner value `γ_M = immirzi_meissner_2004.value` both the exact
+    invariant `3√3 / (2 γ_M)` and every empirical product `Δ² · ρ_c` across
+    `Δ ∈ lqc_area_gap_over_planck_squared.interval` (`[5.15, 5.19]`) and
+    `ρ_c ∈ lqc_critical_density_ratio.interval` (`[0.40, 0.42]`) lie inside
+    `[10.609, 11.314]`, alongside `LQCAreaGapTest` and `LQCCriticalDensityTest`
+    consistency. -/
+theorem lqc_s988_pi_free_area_density_invariant_matches_derived :
+    (∀ γ : ℝ, 0 < γ →
+      (4 * Real.sqrt 3 * Real.pi * γ) ^ 2 *
+        (Real.sqrt 3 / (32 * Real.pi ^ 2 * γ ^ 3)) = 3 * Real.sqrt 3 / (2 * γ)) ∧
+    3 * Real.sqrt 3 / (2 * (immirzi_meissner_2004.value : ℝ)) ∈
+      Set.Icc (10609 / 1000 : ℝ) (11314 / 1000) ∧
+    (∀ d_gap ∈ lqc_area_gap_over_planck_squared.interval,
+      ∀ rho_c ∈ lqc_critical_density_ratio.interval,
+        d_gap ^ 2 * rho_c ∈ Set.Icc (10609 / 1000 : ℝ) (11314 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := LQCAreaGapTest) ∧
+    TestablePrediction.isConsistent (alpha := LQCCriticalDensityTest) := by
+  refine ⟨?_, ?_, ?_, lqcAreaGapTest_consistent, lqcCriticalDensityTest_consistent⟩
+  · intro γ hγ
+    have h3 : (Real.sqrt 3 : ℝ) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+    have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+    have hγ_ne : γ ≠ 0 := ne_of_gt hγ
+    have hfac : 16 * Real.pi ^ 2 * γ ^ 2 ≠ 0 := by positivity
+    calc (4 * Real.sqrt 3 * Real.pi * γ) ^ 2 *
+          (Real.sqrt 3 / (32 * Real.pi ^ 2 * γ ^ 3))
+      _ = (16 * (Real.sqrt 3 : ℝ) ^ 2 * Real.pi ^ 2 * γ ^ 2) *
+            (Real.sqrt 3 / (32 * Real.pi ^ 2 * γ ^ 3)) := by ring
+      _ = (48 * Real.pi ^ 2 * γ ^ 2) *
+            (Real.sqrt 3 / (32 * Real.pi ^ 2 * γ ^ 3)) := by rw [h3]; ring
+      _ = ((16 * Real.pi ^ 2 * γ ^ 2) * (3 * Real.sqrt 3)) /
+            ((16 * Real.pi ^ 2 * γ ^ 2) * (2 * γ)) := by ring
+      _ = 3 * Real.sqrt 3 / (2 * γ) :=
+            mul_div_mul_left (3 * Real.sqrt 3) (2 * γ) hfac
+  · rw [immirzi_meissner_2004_value, Set.mem_Icc]
+    have hs_lo : (1.732 : ℝ) < Real.sqrt 3 := by
+      nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3]
+    have hs_hi : Real.sqrt 3 < 1.7321 := by
+      nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3]
+    have hden : (0 : ℝ) < 2 * (23753 / 100000 : ℝ) := by norm_num
+    constructor
+    · rw [le_div_iff₀ hden]; linarith
+    · rw [div_le_iff₀ hden]; linarith
+  · intro d_gap hd rho_c hr
+    rw [Measurement.interval, Set.mem_Icc] at hd hr
+    simp only [lqc_area_gap_over_planck_squared] at hd
+    simp only [lqc_critical_density_ratio] at hr
+    have hd_lo : (515 / 100 : ℝ) ≤ d_gap := by push_cast at hd; linarith [hd.1]
+    have hd_hi : d_gap ≤ 519 / 100 := by push_cast at hd; linarith [hd.2]
+    have hr_lo : (40 / 100 : ℝ) ≤ rho_c := by push_cast at hr; linarith [hr.1]
+    have hr_hi : rho_c ≤ 42 / 100 := by push_cast at hr; linarith [hr.2]
+    have hd_nn : (0 : ℝ) ≤ d_gap := by linarith
+    have hsq_lo : (515 / 100 : ℝ) ^ 2 ≤ d_gap ^ 2 := pow_le_pow_left₀ (by norm_num) hd_lo 2
+    have hsq_hi : d_gap ^ 2 ≤ (519 / 100 : ℝ) ^ 2 := pow_le_pow_left₀ hd_nn hd_hi 2
+    rw [Set.mem_Icc]
+    constructor <;> nlinarith
+
+#check lqc_s988_effectiveHubbleFactor
+#check lqc_s988_effective_friedmann_parabola_matches_derived
+#check lqc_s988_pi_free_area_density_invariant_matches_derived
+assert_pure_kernel lqc_s988_effective_friedmann_parabola_matches_derived
+assert_pure_kernel lqc_s988_pi_free_area_density_invariant_matches_derived
+
 end PhysProof
