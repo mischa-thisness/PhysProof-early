@@ -1801,7 +1801,7 @@ theorem vericoding_extractable_fraction_matches_derived :
   rw [physproof_extractable_fraction]
   exact physproof_extractable_fraction_bracket
 
-/-- **Derived spec-level failure rate, consistency certificate, and cross-corpus lower bound.**
+/-/-- **Derived spec-level failure rate, consistency certificate, and cross-corpus lower bound.**
     Connects the five-bucket spec-failure sum (`physproof_spec_failures_from_records`),
     the kernel-accepted denominator (`physproof_kernel_accepted_from_records`),
     the exact spec-failure rate `123 / 680` (`physproof_spec_failure_rate`),
@@ -1825,6 +1825,85 @@ theorem vericoding_spec_failure_rate_matches_derived :
   rw [physproof_spec_failure_rate]
   exact physproof_spec_failure_bracket
 
+/-- Ratio of Yao's 423-specification Lean evaluation subset to the 7,141 Lean
+    specifications in the full vericoding benchmark. -/
+def vericoding_w5_lean_subset_ratio : ℚ :=
+  yao_lean_subset_count.value / vericoding_spec_count_lean.value
+
+/-- Certified defect rate across Lean theorem-proving benchmarks in
+    Ammanamanchi, Bhat & Biderman (2026): `398 / 4833`. -/
+def vericoding_w5_certified_defect_rate : ℚ :=
+  faults_findings_certified.value / faults_findings_total.value
+
+/-- Inclusion-exclusion union of tasks solved by MIPS or GPT-4 on the 62-task
+    MIPS benchmark. -/
+def vericoding_w5_mips_gpt4_union : ℚ :=
+  mips_tasks_solved.value + gpt4_tasks_solved.value -
+    (mips_tasks_solved.value - mips_only_tasks.value)
+
+/-- **Derived vericoding 3-language partition, Yao Lean subset ratio, and benchmark defect rate.**
+    Connects the 3-language vericoding specification sum (`12,504`), the 3-slice
+    Yao Lean subset sum (`423`), the two-sided subset ratio bracket
+    (`1/17 < 423/7141 < 1/16`), the `[8%, 9%]` certified benchmark-defect rate
+    bracket (`398/4833`), and the singleton interval consistency of
+    `vericoding_spec_count_total` and `yao_lean_subset_count`. -/
+theorem vericoding_w5_benchmark_and_subset_partition_matches_derived :
+    vericoding_spec_count_dafny.value + vericoding_spec_count_verus.value +
+      vericoding_spec_count_lean.value = vericoding_spec_count_total.value ∧
+    yao_subset_bignum.value + yao_subset_verified_cogen.value +
+      yao_subset_verina.value = yao_lean_subset_count.value ∧
+    ((1 : ℚ) / 17 < vericoding_w5_lean_subset_ratio ∧
+     vericoding_w5_lean_subset_ratio < 1 / 16) ∧
+    ((8 : ℚ) / 100 < vericoding_w5_certified_defect_rate ∧
+     vericoding_w5_certified_defect_rate < 9 / 100) ∧
+    vericoding_spec_count_total.consistentWith (Set.Icc (12504 : ℝ) 12504) ∧
+    yao_lean_subset_count.consistentWith (Set.Icc (423 : ℝ) 423) := by
+  refine ⟨vericoding_counts_add, yao_subset_counts_add, ?_,
+          faults_certified_rate_bracket, ?_, ?_⟩
+  · constructor <;>
+      norm_num [vericoding_w5_lean_subset_ratio, yao_lean_subset_count,
+        vericoding_spec_count_lean]
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [vericoding_spec_count_total])
+      (by simp [vericoding_spec_count_total])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [yao_lean_subset_count])
+      (by simp [yao_lean_subset_count])
+
+/-- **Derived MIPS inclusion-exclusion union, AI Feynman recovery laws, and Engels circular-feature grids.**
+    Connects the MIPS/GPT-4 inclusion-exclusion union (`43 ≤ 62`), the AI Feynman
+    main-set (`100 = 100`, `71 + 29 = 100`) and bonus-set (`6 · 3 = 18`) recovery
+    identities, the Engels et al. `12² = 144` and `7² = 49` circular-feature task
+    grids and derived Llama-3 accuracy (`143/144`), and the interval consistency
+    of `aifeynman_solved`, `engels_month_tasks`, and `engels_weekday_tasks`. -/
+theorem vericoding_w5_mips_feynman_engels_matches_derived :
+    (vericoding_w5_mips_gpt4_union = 43 ∧
+     vericoding_w5_mips_gpt4_union ≤ mips_task_count.value) ∧
+    (aifeynman_solved.value = feynman_equation_count.value ∧
+     eureqa_solved.value + 29 = feynman_equation_count.value ∧
+     6 * eureqa_bonus_solved.value = aifeynman_bonus_solved.value) ∧
+    (engels_month_tasks.value = 12 * 12 ∧
+     engels_weekday_tasks.value = 7 * 7 ∧
+     engels_llama3_month_rate = 143 / 144) ∧
+    aifeynman_solved.consistentWith (Set.Icc (100 : ℝ) 100) ∧
+    engels_month_tasks.consistentWith (Set.Icc (144 : ℝ) 144) ∧
+    engels_weekday_tasks.consistentWith (Set.Icc (49 : ℝ) 49) := by
+  refine ⟨⟨by norm_num [vericoding_w5_mips_gpt4_union, mips_tasks_solved,
+                gpt4_tasks_solved, mips_only_tasks],
+            mips_gpt4_union_le_tasks⟩,
+          ⟨aifeynman_complete, eureqa_gap, eureqa_bonus_gap⟩,
+          ⟨engels_task_grids.1, engels_task_grids.2, engels_llama3_month_rate_eq⟩,
+          ?_, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [aifeynman_solved])
+      (by simp [aifeynman_solved])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [engels_month_tasks])
+      (by simp [engels_month_tasks])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [engels_weekday_tasks])
+      (by simp [engels_weekday_tasks])
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (dafnybench_program_count)
@@ -1836,6 +1915,8 @@ theorem vericoding_spec_failure_rate_matches_derived :
 #check (extractable_fraction_falsifier)
 #check (vericoding_extractable_fraction_matches_derived)
 #check (vericoding_spec_failure_rate_matches_derived)
+#check (vericoding_w5_benchmark_and_subset_partition_matches_derived)
+#check (vericoding_w5_mips_feynman_engels_matches_derived)
 
 /-- Regression: the raw literals behind the four sum theorems, checked by
     kernel evaluation over ℕ (the `.value` forms are ℚ and go through
@@ -1872,6 +1953,8 @@ example : (123 : ℚ) / 680 < 24 / 100 := by norm_num
 
 assert_pure_kernel vericoding_extractable_fraction_matches_derived
 assert_pure_kernel vericoding_spec_failure_rate_matches_derived
+assert_pure_kernel vericoding_w5_benchmark_and_subset_partition_matches_derived
+assert_pure_kernel vericoding_w5_mips_feynman_engels_matches_derived
 
 end PhysProof
 
@@ -1925,6 +2008,8 @@ assert_no_sorry physproof_falsifies_free_spec
 assert_no_sorry extractable_fraction_falsifier
 assert_no_sorry vericoding_extractable_fraction_matches_derived
 assert_no_sorry vericoding_spec_failure_rate_matches_derived
+assert_no_sorry vericoding_w5_benchmark_and_subset_partition_matches_derived
+assert_no_sorry vericoding_w5_mips_feynman_engels_matches_derived
 assert_pure_kernel vericoding_counts_add
 assert_pure_kernel vericoding_lean_majority
 assert_pure_kernel vericoding_language_order
@@ -1972,6 +2057,8 @@ assert_pure_kernel physproof_falsifies_free_spec
 assert_pure_kernel extractable_fraction_falsifier
 assert_pure_kernel vericoding_extractable_fraction_matches_derived
 assert_pure_kernel vericoding_spec_failure_rate_matches_derived
+assert_pure_kernel vericoding_w5_benchmark_and_subset_partition_matches_derived
+assert_pure_kernel vericoding_w5_mips_feynman_engels_matches_derived
 end PhysProof
 -- ============================================================
 

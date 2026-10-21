@@ -485,6 +485,96 @@ theorem coll_comp_gap_gene_redundancy_matches_derived :
   refine ⟨gapGene_single_exceeds_on_off_bound, ?_⟩
   norm_num [gapGeneQuadrupletMI, gapGeneHbMI, gapGeneKrMI, gapGeneGtMI, gapGeneKniMI]
 
+/-- **Derived sum of single-gene positional mutual informations**
+    `I_hb + I_kr + I_gt + I_kni = 2.26 + 1.95 + 1.84 + 1.75 = 7.80` bits
+    (Dubuis et al. 2013). -/
+def coll_comp_w5_gap_gene_sum_value : ℚ :=
+  gapGeneHbMI.value + gapGeneKrMI.value + gapGeneGtMI.value + gapGeneKniMI.value
+
+/-- **Derived fractional redundancy of the 4-gene gap code**
+    `(∑ I_g − I_{4-gene}) / I_{4-gene} = (7.80 − 4.25) / 4.25 = 355 / 425 = 71 / 85`
+    (Dubuis et al. 2013). -/
+def coll_comp_w5_fractional_redundancy : ℚ :=
+  (coll_comp_w5_gap_gene_sum_value - gapGeneQuadrupletMI.value) / gapGeneQuadrupletMI.value
+
+/-- **Derived CAS broadcast minimum sufficient fraction, Puchalla-scale redundancy, and DKF interval separation.**
+    Connects the exact `QuantumDarwinism.casBroadcast_minSufficientFraction`
+    laws at `n = 47` (`f_min = 1/47`) and `n = 10` (`f_min = 1/10`), the
+    Puchalla-scale redundancy `R_δ = 10` (`cas_model_redundancy_puchalla_scale`),
+    the mixed-state witness `IsEmpty (PureGlobalState (casBroadcastSetup 47))`
+    (`casBroadcast_not_pure`), and the `21:4` dense-to-sparse KL ratio
+    (`dkf_sparse_kl_ratio`) to the interval consistency and strict uncertainty-edge
+    separation of `dkfDenseNullAccuracy` (`[0.17, 0.43]`) and
+    `dkfSparseCodeAccuracy` (`[0.64, 0.80]`). -/
+theorem coll_comp_w5_min_fraction_and_interval_separation_matches_derived :
+    (QuantumDarwinism.minSufficientFraction (QuantumDarwinism.casBroadcastSetup 47) (1 / 2) = 1 / 47 ∧
+     QuantumDarwinism.minSufficientFraction (QuantumDarwinism.casBroadcastSetup 10) (1 / 2) = 1 / 10 ∧
+     QuantumDarwinism.redundancy (QuantumDarwinism.casBroadcastSetup 10) (1 / 2) = 10 ∧
+     IsEmpty (QuantumDarwinism.PureGlobalState (QuantumDarwinism.casBroadcastSetup 47))) ∧
+    (dkfDenseKL / dkfSparseKL = 21 / 4 ∧ dkfDenseKL / dkfSparseKL > 5) ∧
+    dkfDenseNullAccuracy.value + dkfDenseNullAccuracy.uncertainty <
+      dkfSparseCodeAccuracy.value - dkfSparseCodeAccuracy.uncertainty ∧
+    dkfDenseNullAccuracy.consistentWith (Set.Icc (17 / 100 : ℝ) (43 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := CollectiveSparseCodeTest) := by
+  refine ⟨⟨?_, ?_, cas_model_redundancy_puchalla_scale,
+            QuantumDarwinism.casBroadcast_not_pure 47⟩,
+          ⟨by norm_num [dkfDenseKL, dkfSparseKL], dkf_sparse_kl_ratio⟩,
+          by norm_num [dkfDenseNullAccuracy, dkfSparseCodeAccuracy],
+          ?_, collectiveSparseCodeTest_consistent⟩
+  · have h := QuantumDarwinism.casBroadcast_minSufficientFraction 47 (by decide) (1 / 2)
+      (by norm_num) (by norm_num)
+    simpa using h
+  · have h := QuantumDarwinism.casBroadcast_minSufficientFraction 10 (by decide) (1 / 2)
+      (by norm_num) (by norm_num)
+    simpa using h
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [dkfDenseNullAccuracy]; norm_num)
+      (by simp [dkfDenseNullAccuracy]; norm_num)
+
+/-- **Derived Drosophila gap-gene fractional redundancy, strict hierarchy, and interval bounds.**
+    Connects the exact single-gene sum (`7.80` bits), the `[80%, 85%]` fractional
+    redundancy bracket (`71/85 ≈ 83.5%`), and the strict positional-information
+    ordering `I_kni < I_gt < I_kr < I_hb` to the theoretical interval bounds of
+    all five gap-gene `Measurement` records (`gapGeneHbMI`, `gapGeneKrMI`,
+    `gapGeneGtMI`, `gapGeneKniMI`, `gapGeneQuadrupletMI`). -/
+theorem coll_comp_w5_gap_gene_fractional_redundancy_matches_derived :
+    (coll_comp_w5_gap_gene_sum_value = 780 / 100 ∧
+     (80 : ℚ) / 100 < coll_comp_w5_fractional_redundancy ∧
+     coll_comp_w5_fractional_redundancy < 85 / 100) ∧
+    (gapGeneKniMI.value < gapGeneGtMI.value ∧
+     gapGeneGtMI.value < gapGeneKrMI.value ∧
+     gapGeneKrMI.value < gapGeneHbMI.value) ∧
+    gapGeneHbMI.consistentWith (Set.Icc (1 : ℝ) 3) ∧
+    gapGeneKrMI.consistentWith (Set.Icc (1 : ℝ) 3) ∧
+    gapGeneGtMI.consistentWith (Set.Icc (1 : ℝ) 3) ∧
+    gapGeneKniMI.consistentWith (Set.Icc (1 : ℝ) 3) ∧
+    gapGeneQuadrupletMI.consistentWith (Set.Icc (3 : ℝ) 5) := by
+  refine ⟨⟨by norm_num [coll_comp_w5_gap_gene_sum_value, gapGeneHbMI, gapGeneKrMI,
+                        gapGeneGtMI, gapGeneKniMI],
+            by norm_num [coll_comp_w5_fractional_redundancy, coll_comp_w5_gap_gene_sum_value,
+                        gapGeneHbMI, gapGeneKrMI, gapGeneGtMI, gapGeneKniMI, gapGeneQuadrupletMI],
+            by norm_num [coll_comp_w5_fractional_redundancy, coll_comp_w5_gap_gene_sum_value,
+                        gapGeneHbMI, gapGeneKrMI, gapGeneGtMI, gapGeneKniMI, gapGeneQuadrupletMI]⟩,
+          ⟨by norm_num [gapGeneKniMI, gapGeneGtMI],
+           by norm_num [gapGeneGtMI, gapGeneKrMI],
+           by norm_num [gapGeneKrMI, gapGeneHbMI]⟩,
+          ?_, ?_, ?_, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [gapGeneHbMI]; norm_num)
+      (by simp [gapGeneHbMI]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [gapGeneKrMI]; norm_num)
+      (by simp [gapGeneKrMI]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [gapGeneGtMI]; norm_num)
+      (by simp [gapGeneGtMI]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [gapGeneKniMI]; norm_num)
+      (by simp [gapGeneKniMI]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [gapGeneQuadrupletMI]; norm_num)
+      (by simp [gapGeneQuadrupletMI]; norm_num)
+
 /-! ## Type checks -/
 
 #check dkfSparseCodeAccuracy
@@ -505,9 +595,13 @@ theorem coll_comp_gap_gene_redundancy_matches_derived :
 #check gapGene_quadruplet_subadditive_redundancy
 #check coll_comp_cas_broadcast_matches_derived
 #check coll_comp_gap_gene_redundancy_matches_derived
+#check coll_comp_w5_min_fraction_and_interval_separation_matches_derived
+#check coll_comp_w5_gap_gene_fractional_redundancy_matches_derived
 
 assert_pure_kernel coll_comp_cas_broadcast_matches_derived
 assert_pure_kernel coll_comp_gap_gene_redundancy_matches_derived
+assert_pure_kernel coll_comp_w5_min_fraction_and_interval_separation_matches_derived
+assert_pure_kernel coll_comp_w5_gap_gene_fractional_redundancy_matches_derived
 
 end PhysProof
 
@@ -525,7 +619,12 @@ assert_no_sorry gapGene_single_exceeds_on_off_bound
 assert_no_sorry gapGene_quadruplet_subadditive_redundancy
 assert_no_sorry coll_comp_cas_broadcast_matches_derived
 assert_no_sorry coll_comp_gap_gene_redundancy_matches_derived
+assert_no_sorry coll_comp_w5_min_fraction_and_interval_separation_matches_derived
+assert_no_sorry coll_comp_w5_gap_gene_fractional_redundancy_matches_derived
 assert_pure_kernel coll_comp_cas_broadcast_matches_derived
 assert_pure_kernel coll_comp_gap_gene_redundancy_matches_derived
+assert_pure_kernel coll_comp_w5_min_fraction_and_interval_separation_matches_derived
+assert_pure_kernel coll_comp_w5_gap_gene_fractional_redundancy_matches_derived
 end PhysProof
+
 

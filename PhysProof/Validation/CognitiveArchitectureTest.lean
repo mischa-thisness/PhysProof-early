@@ -779,6 +779,74 @@ theorem cog_arch_fan_cosine_matches_derived :
   · exact lt_of_eq_of_lt (by norm_num [fanCosine_at_3]) h3lo
   · exact lt_of_lt_of_eq h3hi (by norm_num [fanCosine_at_3])
 
+/-- Three-model Bayesian model selection posterior simplex sum. -/
+def cog_arch_w5_bms_simplex_sum (p1 p2 p3 : ℚ) : ℚ := p1 + p2 + p3
+
+/-- **Derived Bayesian model-selection simplex normalization and HCP sample expansion.**
+    Connects the three-model simplex normalization constraint (`cog_arch_w5_bms_simplex_sum = 1`)
+    applied to the recorded `mixedCMC_expected_family`, `mixedCMC_exceedance_family`,
+    and `mixedCMC_expected_vs_alternatives` posteriors, the refutation of the
+    Discussion text's `65%` figure (`bms_normalization_refutes_text_value`),
+    the eightfold sample expansion (`hcp_sample_eightfold_larger`), and the
+    interval consistency of `mixedCMC_expected_family` and
+    `mixedCMC_expected_vs_alternatives` with `(0, 1)`. -/
+theorem cog_arch_w5_bms_simplex_and_hcp_matches_derived :
+    cog_arch_w5_bms_simplex_sum (271 / 1000) (335 / 1000) mixedCMC_expected_family.value = 1 ∧
+    cog_arch_w5_bms_simplex_sum (33 / 1000) (196 / 1000) mixedCMC_exceedance_family.value = 1 ∧
+    cog_arch_w5_bms_simplex_sum mixedCMC_expected_vs_alternatives.value (300 / 1000) (80 / 1000) = 1 ∧
+    cog_arch_w5_bms_simplex_sum (65 / 100) (300 / 1000) (80 / 1000) ≠ 1 ∧
+    8 * (prior_study_participants_per_task.value : ℚ) < hcp_participants.value ∧
+    mixedCMC_expected_family.consistentWith (Set.Icc (1 / 1000 : ℝ) (999 / 1000)) ∧
+    mixedCMC_expected_vs_alternatives.consistentWith (Set.Icc (1 / 1000 : ℝ) (999 / 1000)) := by
+  refine ⟨by norm_num [cog_arch_w5_bms_simplex_sum, mixedCMC_expected_family],
+          by norm_num [cog_arch_w5_bms_simplex_sum, mixedCMC_exceedance_family],
+          by norm_num [cog_arch_w5_bms_simplex_sum, mixedCMC_expected_vs_alternatives],
+          by norm_num [cog_arch_w5_bms_simplex_sum],
+          hcp_sample_eightfold_larger, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [mixedCMC_expected_family]; norm_num)
+      (by simp [mixedCMC_expected_family]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [mixedCMC_expected_vs_alternatives]; norm_num)
+      (by simp [mixedCMC_expected_vs_alternatives]; norm_num)
+
+/-- **Derived 20 Hz cognitive-cycle throughput ceiling, HDM linear latency law, and thermal-voltage bracket.**
+    Connects the Common Model 50 ms cycle period and 20 Hz serial throughput ceiling
+    (`cmc_throughput_le_cycleRate`, `cognitiveCycle_between_circuit_and_act`),
+    the Holographic Declarative Memory linear latency law `RT = F · (f - 1)` at
+    fan 2 and fan 3 (`hdm_retrievalTime_linear_in_fan`), the room-vs-body
+    thermal-voltage bracket (`thermal_voltage_is_290K_not_310K`), and the
+    interval consistency of `cognitive_cycle_s` and `landauer_energy_310K_J`. -/
+theorem cog_arch_w5_cycle_latency_and_thermal_matches_derived :
+    (cognitive_cycle_s.value * cognitiveCycleRate = 1 ∧
+     (10 : ℚ) / 1000 < cognitive_cycle_s.value ∧
+     cognitive_cycle_s.value < 100 / 1000) ∧
+    (∀ moduleCap : ℝ, (cmcNet moduleCap).capacity ≤ (cognitiveCycleRate : ℝ)) ∧
+    (∀ F : ℝ,
+      retrievalTime F (activationOfCosine (1 / Real.sqrt ((2 : ℕ) : ℝ))) = F * 1 ∧
+      retrievalTime F (activationOfCosine (1 / Real.sqrt ((3 : ℕ) : ℝ))) = F * 2) ∧
+    ((2498 : ℚ) / 100000 < thermalVoltage 290 ∧
+     thermalVoltage 290 < 2500 / 100000 ∧
+     (2670 : ℚ) / 100000 < thermalVoltage 310 ∧
+     thermalVoltage 310 < 2672 / 100000) ∧
+    cognitive_cycle_s.consistentWith (Set.Icc (5 / 100 : ℝ) (5 / 100)) ∧
+    landauer_energy_310K_J.consistentWith
+      (Set.Icc (2966 / 1000 / 1000000000000000000000 : ℝ)
+               (2968 / 1000 / 1000000000000000000000 : ℝ)) := by
+  refine ⟨⟨by norm_num [cognitive_cycle_s, cognitiveCycleRate],
+            by norm_num [cognitive_cycle_s],
+            by norm_num [cognitive_cycle_s]⟩,
+          cmc_throughput_le_cycleRate,
+          fun F => ⟨by rw [hdm_retrievalTime_linear_in_fan F (f := 2) (by norm_num)]; norm_num,
+                    by rw [hdm_retrievalTime_linear_in_fan F (f := 3) (by norm_num)]; norm_num⟩,
+          thermal_voltage_is_290K_not_310K, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [cognitive_cycle_s])
+      (by simp [cognitive_cycle_s])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [landauer_energy_310K_J]; norm_num)
+      (by simp [landauer_energy_310K_J]; norm_num)
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (hcp_participants)
@@ -786,6 +854,8 @@ theorem cog_arch_fan_cosine_matches_derived :
 #check (landauer_brain_ceiling_bracket)
 #check (cog_arch_landauer_ceiling_matches_derived)
 #check (cog_arch_fan_cosine_matches_derived)
+#check (cog_arch_w5_bms_simplex_and_hcp_matches_derived)
+#check (cog_arch_w5_cycle_latency_and_thermal_matches_derived)
 
 /-- Regression: the cognitive-cycle Measurement agrees with the value the
     `Cognition/CognitiveCycle.lean` theorems are stated at. -/
@@ -809,6 +879,8 @@ example : (1 : ℚ) / 2 < mixedCMC_exceedance_family.value ∧
 
 assert_pure_kernel cog_arch_landauer_ceiling_matches_derived
 assert_pure_kernel cog_arch_fan_cosine_matches_derived
+assert_pure_kernel cog_arch_w5_bms_simplex_and_hcp_matches_derived
+assert_pure_kernel cog_arch_w5_cycle_latency_and_thermal_matches_derived
 
 end PhysProof
 
@@ -825,12 +897,16 @@ assert_no_sorry cmc_preference_consistent
 assert_no_sorry cmc_preference_falsifier
 assert_no_sorry cog_arch_landauer_ceiling_matches_derived
 assert_no_sorry cog_arch_fan_cosine_matches_derived
+assert_no_sorry cog_arch_w5_bms_simplex_and_hcp_matches_derived
+assert_no_sorry cog_arch_w5_cycle_latency_and_thermal_matches_derived
 assert_pure_kernel bms_posteriors_normalize
 assert_pure_kernel bms_normalization_refutes_text_value
 assert_pure_kernel brain_far_below_landauer_ceiling
 assert_pure_kernel thermal_voltage_is_290K_not_310K
 assert_pure_kernel cog_arch_landauer_ceiling_matches_derived
 assert_pure_kernel cog_arch_fan_cosine_matches_derived
+assert_pure_kernel cog_arch_w5_bms_simplex_and_hcp_matches_derived
+assert_pure_kernel cog_arch_w5_cycle_latency_and_thermal_matches_derived
 end PhysProof
 -- ============================================================
 
