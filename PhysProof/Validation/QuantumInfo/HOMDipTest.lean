@@ -619,6 +619,71 @@ theorem hom_modern_excludes_randomized_classical_model
 #check hom_1987_excludes_randomized_classical_model
 #check hom_modern_excludes_randomized_classical_model
 
+/-- **Phase-averaged classical ceiling and 4-phase mixture attainment match HOM dip exclusions.**
+    Connects the integral phase-average derivation `hom_classical_ceiling_matches_derived`,
+    the exact attainment of `hom_classical_ceiling.value = 1 / 2` by the 4-phase randomized
+    classical pulse mixture (`Quantum.ClassicalHOM.fourPhases_attains_half`), the exclusion
+    of any randomized classical mixture from both the 1987 and modern HOM dip intervals,
+    and the consistency certificates for `HOMClassicalCeilingTest`, `HOMDipTest`, and
+    `HOMDipModernTest`. -/
+theorem hom_w7_randomized_mixture_and_phase_average_matches_derived :
+    (hom_classical_ceiling.value : ℝ) =
+      1 - (1 / (2 * Real.pi)) * ∫ φ in (0 : ℝ)..(2 * Real.pi), Real.sin φ ^ 2 ∧
+    (Quantum.ClassicalHOM.singlePulse Quantum.ClassicalHOM.unitPulse
+      Quantum.ClassicalHOM.fourPhases).visibility = (hom_classical_ceiling.value : ℝ) ∧
+    (∀ (m : Quantum.ClassicalHOM.Mixture (Fin 1) (Fin 4)),
+      m.Randomized → 0 < m.baseline →
+        m.visibility ∉ hom_dip_hom_1987.interval ∧
+        m.visibility ∉ hom_dip_on_chip_modern.interval) ∧
+    TestablePrediction.isConsistent (alpha := HOMClassicalCeilingTest) ∧
+    TestablePrediction.isConsistent (alpha := HOMDipTest) ∧
+    TestablePrediction.isConsistent (alpha := HOMDipModernTest) := by
+  refine ⟨hom_classical_ceiling_matches_derived, ?_,
+          fun m hm hD => ⟨hom_1987_excludes_randomized_classical_model m hm hD,
+                          hom_modern_excludes_randomized_classical_model m hm hD⟩,
+          homClassicalCeilingTest_consistent, homDipTest_consistent,
+          homDipModernTest_consistent⟩
+  rw [Quantum.ClassicalHOM.fourPhases_attains_half.2.2]
+  simp [hom_classical_ceiling]
+
+#check hom_w7_randomized_mixture_and_phase_average_matches_derived
+assert_pure_kernel hom_w7_randomized_mixture_and_phase_average_matches_derived
+
+/-- **Unitary two-photon output normalization and bosonic `V = 1` ideal match 35-year HOM progression.**
+    Connects the unitary two-photon output probability normalization
+    (`boson_output_normalized` at `balancedAmplitude`), the bosonic ideal visibility `V = 1`
+    and `1 / 2` distinguishable baseline (`hom_bosonic_ideal_matches_derived`),
+    the 35-year progression chain (`hom_long_chain_35_year_progression_via_classical_ceiling`),
+    and 1σ interval disjointness (`hom_eras_improvement_disjoint`). -/
+theorem hom_w7_unitary_splitter_and_35yr_progression_matches_derived :
+    totalProbability (evolve balancedAmplitude balancedAmplitude
+      (bosonInput balancedAmplitude)) = 1 ∧
+    (homVisibility balancedAmplitude balancedAmplitude = 1 ∧
+     homDistinguishableProb balancedAmplitude balancedAmplitude = 1 / 2 ∧
+     (hom_dip_on_chip_modern.value : ℝ) + (hom_dip_on_chip_modern.uncertainty : ℝ) =
+       homVisibility balancedAmplitude balancedAmplitude) ∧
+    ((hom_classical_ceiling.value : ℝ) <
+       (hom_dip_hom_1987.value : ℝ) - (hom_dip_hom_1987.uncertainty : ℝ) ∧
+     (hom_dip_hom_1987.value : ℝ) + (hom_dip_hom_1987.uncertainty : ℝ) <
+       (hom_dip_on_chip_modern.value : ℝ) - (hom_dip_on_chip_modern.uncertainty : ℝ) ∧
+     (hom_dip_on_chip_modern.value : ℝ) + (hom_dip_on_chip_modern.uncertainty : ℝ) ≤ 1) ∧
+    hom_dip_hom_1987.disjointFrom hom_dip_on_chip_modern :=
+  ⟨boson_output_normalized balancedAmplitude balancedAmplitude balancedAmplitude
+     (by rw [balancedAmplitude_sq]; norm_num)
+     (by rw [balancedAmplitude_sq]; norm_num),
+   hom_bosonic_ideal_matches_derived balancedAmplitude balancedAmplitude
+     balancedAmplitude_sq balancedAmplitude_sq,
+   hom_long_chain_35_year_progression_via_classical_ceiling,
+   hom_eras_improvement_disjoint⟩
+
+#check hom_w7_unitary_splitter_and_35yr_progression_matches_derived
+assert_pure_kernel hom_w7_unitary_splitter_and_35yr_progression_matches_derived
+
+example :
+    totalProbability (evolve balancedAmplitude balancedAmplitude
+      (bosonInput balancedAmplitude)) = 1 :=
+  hom_w7_unitary_splitter_and_35yr_progression_matches_derived.1
+
 end PhysProof
 
 assert_pure_kernel PhysProof.homCoincidenceProb_matches_state_derived

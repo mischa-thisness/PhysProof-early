@@ -702,4 +702,58 @@ example :
     ((eOverH_HzPerEV : ℚ) : ℝ) * 2 = josephsonConstantGHzPerVolt * 10 ^ 9 :=
   spectral_val_rydberg_josephson_matches_derived.2.2
 
+/-- **Bohr Coulomb level ratio `1/4` and `3/4` transition fraction match 1S–2S spectroscopy bounds.**
+    Connects the structural Coulomb inverse-square level ratio
+    `(-c R_∞ / 2²) / (-c R_∞ / 1²) = 1 / 4` (`energy_ratio`), the `3/4` Bohr transition
+    identity (`rydbergTransition_1s_2s`), the sub-per-mille measured-to-predicted ratio
+    bracket `(0.999, 1)` (`measured_to_predicted_ratio_bounds`), the prediction band
+    membership (`rydbergPrediction_in_interval`), and the `Hydrogen1S2STest` consistency
+    certificate. -/
+theorem spec_w7_bohr_ratio_and_1s_2s_fraction_matches_derived :
+    (-rydbergFrequency.value / (2 : ℚ) ^ 2) / (-rydbergFrequency.value / (1 : ℚ) ^ 2) = 1 / 4 ∧
+    rydbergTransition rydbergFrequency.value 1 2 (by norm_num) (by norm_num) =
+      rydbergPrediction_1s_2s ∧
+    ((999 : ℚ) / 1000 < hydrogen_1s_2s.value / rydbergPrediction_1s_2s ∧
+     hydrogen_1s_2s.value / rydbergPrediction_1s_2s < 1) ∧
+    (rydbergPrediction_1s_2s : ℝ) ∈ Set.Icc (2465000000000000 : ℝ) 2468000000000000 ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S2STest) := by
+  refine ⟨?_, rydbergTransition_1s_2s rydbergFrequency.value,
+          measured_to_predicted_ratio_bounds, rydbergPrediction_in_interval,
+          hydrogen1S2STest_consistent⟩
+  exact (energy_ratio 1 2 (by norm_num) (by norm_num)
+    rydbergFrequency.value (by norm_num [rydbergFrequency])).trans (by norm_num)
+
+#check spec_w7_bohr_ratio_and_1s_2s_fraction_matches_derived
+assert_pure_kernel spec_w7_bohr_ratio_and_1s_2s_fraction_matches_derived
+
+/-- **Reduced-mass Bohr shift identity and derived Rydberg frequency band match 1S–2S residual.**
+    Connects the exact algebraic reduced-mass shift identity
+    `rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s = rydbergPrediction_1s_2s / (m_p/m_e + 1)`,
+    the derived Rydberg energy-to-frequency bracket (`rydbergFrequency_matches_derived`),
+    the `(15 GHz, 30 GHz)` reduced-mass residual bracket (`reduced_mass_residual_bracket`),
+    and the `2470 THz` consistency bound (`hydrogen_1s_2s_consistent_below_2470THz`). -/
+theorem spec_w7_reduced_mass_and_rydberg_energy_matches_derived :
+    rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s =
+      rydbergPrediction_1s_2s / (proton_electron_mass_ratio.value + 1) ∧
+    ((136056 : ℚ) / 10000 * eOverH_HzPerEV < rydbergFrequency.value ∧
+     rydbergFrequency.value < (136058 : ℚ) / 10000 * eOverH_HzPerEV) ∧
+    ((15 * 10 ^ 9 : ℚ) < hydrogen_1s_2s.value - reducedMassPrediction_1s_2s ∧
+     hydrogen_1s_2s.value - reducedMassPrediction_1s_2s < 30 * 10 ^ 9) ∧
+    hydrogen_1s_2s.consistentWith (Set.Icc (0 : ℝ) 2470000000000000) := by
+  refine ⟨?_, ⟨rydbergFrequency_matches_derived.1, rydbergFrequency_matches_derived.2.1⟩,
+          reduced_mass_residual_bracket, hydrogen_1s_2s_consistent_below_2470THz⟩
+  unfold reducedMassPrediction_1s_2s
+  have h : proton_electron_mass_ratio.value + 1 ≠ 0 := by
+    norm_num [proton_electron_mass_ratio]
+  field_simp
+  ring
+
+#check spec_w7_reduced_mass_and_rydberg_energy_matches_derived
+assert_pure_kernel spec_w7_reduced_mass_and_rydberg_energy_matches_derived
+
+example :
+    rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s =
+      rydbergPrediction_1s_2s / (proton_electron_mass_ratio.value + 1) :=
+  spec_w7_reduced_mass_and_rydberg_energy_matches_derived.1
+
 end PhysProof

@@ -464,4 +464,80 @@ example :
       Set.Icc (145406982138 / 27 : ℝ) (145407008234 / 27 : ℝ) :=
   h2026_rydberg_ratio_and_budget_matches_derived.2.1
 
+/-- **Finite-nuclear-mass relativistic recoil enclosure and transition-ratio bounds match `hydrogenFiniteMassBand`.**
+    Connects the CODATA-2022 proton-electron mass ratio interval containment in
+    `CoulombFiniteMass.massRatioBox`, the two-body recoil transition-ratio enclosure
+    mapping `hydrogen_1s_2s.interval` into `hydrogenFiniteMassBand`
+    (`CoulombFiniteMass.transitionRatio_bounds`), the strict recoil lowering relative
+    to the one-body Dirac ratio (`CoulombFiniteMass.transitionRatio_lt_dirac`), and
+    the refutation `¬ hydrogen_2s_6p_2026.consistentWith hydrogenFiniteMassBand`. -/
+theorem h2026_w7_finite_mass_recoil_enclosure_matches_derived :
+    (∀ rho ∈ proton_electron_mass_ratio.interval, CoulombFiniteMass.massRatioBox rho) ∧
+    (∀ x rho nu12 : ℝ, CoulombDirac.couplingBox x → CoulombFiniteMass.massRatioBox rho →
+      nu12 ∈ hydrogen_1s_2s.interval →
+      CoulombFiniteMass.transitionRatio x rho * nu12 ∈ hydrogenFiniteMassBand) ∧
+    (∀ x rho : ℝ, CoulombDirac.couplingBox x → CoulombFiniteMass.massRatioBox rho →
+      CoulombFiniteMass.transitionRatio x rho < CoulombDirac.transitionRatio x) ∧
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenFiniteMassBand := by
+  refine ⟨?_, ?_,
+          fun _ _ hx hrho =>
+            CoulombFiniteMass.transitionRatio_lt_dirac hx (by linarith [hrho.1]),
+          hydrogen_refutes_finite_mass_band⟩
+  · intro rho hrho
+    rcases hrho with ⟨hl, hu⟩
+    norm_num [Measurement.interval, proton_electron_mass_ratio] at hl hu
+    exact ⟨by linarith, by linarith⟩
+  · intro x rho nu12 hx hrho h12
+    have hr := CoulombFiniteMass.transitionRatio_bounds hx hrho
+    have hn : 0 ≤ nu12 := by
+      have h := h12.1
+      norm_num [Measurement.interval, hydrogen_1s_2s] at h
+      linarith
+    change _ ≤ _ ∧ _ ≤ _
+    exact ⟨mul_le_mul hr.1 h12.1 (by norm_num [hydrogen_1s_2s]) (by linarith [hr.1]),
+           mul_le_mul hr.2 h12.2 hn (by norm_num)⟩
+
+#check h2026_w7_finite_mass_recoil_enclosure_matches_derived
+assert_pure_kernel h2026_w7_finite_mass_recoil_enclosure_matches_derived
+
+/-- **CODATA inverse-alpha coupling envelope and four-state radial polynomial model match derived exclusion.**
+    Connects the deterministic containment of `alpha_inverse_codata2022.interval` inside
+    `CoulombDirac.couplingBox` (`hydrogen_codata_coupling_input`), the four-state
+    radial polynomial model exclusion (`hydrogen2026_excludes_radial_model`), explicit
+    radial eigenstate inhabitation (`hydrogen_dirac_model_inhabited`), first-transition
+    scale fittability (`hydrogen_dirac_first_transition_fittable`), and
+    `HydrogenCorrectionCertificate`. -/
+theorem h2026_w7_radial_levels_and_codata_alpha_matches_derived :
+    (∀ aInverse ∈ alpha_inverse_codata2022.interval,
+      CoulombDirac.couplingBox ((1 / aInverse) ^ 2)) ∧
+    (∀ (a scale : ℝ), 0 < a → CoulombDirac.couplingBox (a ^ 2) →
+      ∀ (s1 : CoulombDirac.RegularPolynomialLevel a 0 (-1))
+        (s2 : CoulombDirac.RegularPolynomialLevel a 1 (-1))
+        (p1 : CoulombDirac.RegularPolynomialLevel a 5 1)
+        (p3 : CoulombDirac.RegularPolynomialLevel a 4 (-2)),
+      scale * (s2.E - s1.E) ∈ hydrogen_1s_2s.interval →
+        scale * ((p1.E + 2 * p3.E) / 3 - s2.E) ∉ hydrogen_2s_6p_2026.interval) ∧
+    (∀ a : ℝ, 0 < a → CoulombDirac.couplingBox (a ^ 2) →
+      Nonempty (CoulombDirac.RegularPolynomialLevel a 0 (-1)) ∧
+      Nonempty (CoulombDirac.RegularPolynomialLevel a 1 (-1)) ∧
+      Nonempty (CoulombDirac.RegularPolynomialLevel a 5 1) ∧
+      Nonempty (CoulombDirac.RegularPolynomialLevel a 4 (-2))) ∧
+    (∀ a : ℝ, 0 < a → CoulombDirac.couplingBox (a ^ 2) →
+      ∃ scale : ℝ, 0 < scale ∧
+        scale * (CoulombDirac.energy a 1 1 - CoulombDirac.energy a 0 1) =
+          (hydrogen_1s_2s.value : ℝ)) ∧
+    HydrogenCorrectionCertificate :=
+  ⟨fun _ => hydrogen_codata_coupling_input,
+   hydrogen2026_excludes_radial_model,
+   hydrogen_dirac_model_inhabited,
+   hydrogen_dirac_first_transition_fittable,
+   hydrogen_correction_certificate⟩
+
+#check h2026_w7_radial_levels_and_codata_alpha_matches_derived
+assert_pure_kernel h2026_w7_radial_levels_and_codata_alpha_matches_derived
+
+example :
+    ∀ rho ∈ proton_electron_mass_ratio.interval, CoulombFiniteMass.massRatioBox rho :=
+  h2026_w7_finite_mass_recoil_enclosure_matches_derived.1
+
 end PhysProof
