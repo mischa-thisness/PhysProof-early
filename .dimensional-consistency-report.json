@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-21T15:38:17.210949+00:00",
+  "generated": "2026-10-21T21:49:54.881349+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -870,6 +870,19 @@
       "statement_preview": "bekensteinHawkingEntropy (m87_mass.value : \u211d) / (schwarzschildHorizonArea (m87_mass.value : \u211d) / 4) = (schwarzschild_bousso_saturation_ratio.value : \u211d)"
     },
     {
+      "decl": "grav_ent_s988_bmv_mass_separation_scaling_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 744,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: bmv_superposition_separation [length_], bmv_test_mass [mass_]",
+      "tags": [
+        "length_",
+        "mass_"
+      ],
+      "statement_preview": "grav_ent_s988_bmvPhaseMassSep (bmv_test_mass.value : \u211d) (bmv_superposition_separation.value : \u211d) = (bmvNewtonianPhase_derived : \u211d)"
+    },
+    {
       "decl": "liv_grb221009a_time_delay_matches_derived",
       "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
       "line": 581,
@@ -907,6 +920,19 @@
         "time_"
       ],
       "statement_preview": "(\u2200 E_TeV \u2208 grb221009a_photon_energy.interval, lv_grb_w5_eqgLowerBoundFromLag (E_TeV * 10 ^ 3) (grb221009a_time_lag_bound.uncertainty : \u211d) (10 ^ 15) \u2208 Set.Icc (11 * 10 ^ 18 : \u211d) (15 * 10 ^ 18))"
+    },
+    {
+      "decl": "lv_grb_s988_ten_planck_lhaaso_scale_comparison_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 761,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: eqg_lower_bound_linear [energy], grb221009a_photon_energy_high [energy], grb221009a_time_lag_bound [time_]",
+      "tags": [
+        "energy",
+        "time_"
+      ],
+      "statement_preview": "(\u2200 E_TeV \u2208 grb221009a_photon_energy_high.interval, \u2200 L_over_c \u2208 Set.Icc (0 : \u211d) (4 * 10 ^ 14), livTimeDelay (E_TeV * 10 ^ 3) (10 * (eqg_lower_bound_linear.value : \u211d) * 10 ^ 18) L_over_c \u2208 grb221009a_t"
     },
     {
       "decl": "solar_w5_surpass_power_and_cold_sink_matches_derived",
@@ -1716,15 +1742,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 19018,
+    "statements_scanned": 19093,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 154,
+    "findings_total": 156,
     "by_severity": {
       "medium": 50,
-      "high": 29,
+      "high": 31,
       "informational": 75
     },
-    "gating_findings": 29
+    "gating_findings": 31
   }
 }

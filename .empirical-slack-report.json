@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-21T15:38:21.798100+00:00",
+  "generated": "2026-10-21T21:49:59.754432+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
@@ -9,7 +9,7 @@
       "UNFALSIFIABLE_BY_WIDTH": 2,
       "SELF_BANDED_TAUTOLOGY": 46,
       "UNDEFINED_ZERO_WIDTH": 47,
-      "NEGATED_CLAIM": 99,
+      "NEGATED_CLAIM": 100,
       "HYPOTHESIS_POSITION": 39
     },
     "median_approach_margin_decades": 0.6689,
@@ -4334,6 +4334,21 @@
       "measurement_file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:unsupported-token:\u2016"
+    },
+    {
+      "name": "hbt_w3_glauber_hierarchy_gaps_and_falsifier_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+      "line": 806,
+      "site_kind": "consistentWith",
+      "measurement": "beveratos_2002_nv_g2_zero",
+      "bound_raw": "(Set.Icc (g2Fock 1) (g2Fock 2))",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:g2Fock"
     },
     {
       "name": "Erven2014MerminTest",
@@ -18761,7 +18776,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
       "measurement_value": "6799217299851/500000000000",
       "measurement_uncertainty": "3/250000000000",
@@ -18788,7 +18803,14 @@
       "approach_margin": null,
       "binding_side": null,
       "klass": "NEGATED_CLAIM",
-      "negated_but_contained": false
+      "negated_but_contained": false,
+      "also_at": [
+        {
+          "name": "hspec_w9_ionization_dirac_ladder_and_reduced_mass_matches_derived",
+          "line": 672,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "infiniteMass_bohr_theory_refuted_by_lymanAlpha",
@@ -18933,7 +18955,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
       "measurement_value": "211569/200",
       "measurement_uncertainty": "9/1000",
@@ -18967,6 +18989,11 @@
         {
           "name": "lamb_shift_long_chain_QED_consistency_with_dirac_falsification",
           "line": 366,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "lamb_w9_three_stage_radiative_ladder_matches_derived",
+          "line": 762,
           "site_kind": "consistentWith"
         }
       ]
@@ -19268,7 +19295,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
       "measurement_value": "11659181/10000000000",
       "measurement_uncertainty": "43/100000000000",
@@ -19294,7 +19321,14 @@
       "approach_margin_raw": 3.6763,
       "binding_side": "hi",
       "approach_margin": 3.6763,
-      "klass": "WEAK"
+      "klass": "WEAK",
+      "also_at": [
+        {
+          "name": "mg2_w9_sm_discrepancy_and_schwinger_gap_matches_derived",
+          "line": 710,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "muon_amu_sm_consistent_with_qed_band",
@@ -19597,7 +19631,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
       "measurement_value": "373/125",
       "measurement_uncertainty": "41/5000",
@@ -19624,7 +19658,14 @@
       "approach_margin": null,
       "binding_side": null,
       "klass": "NEGATED_CLAIM",
-      "negated_but_contained": false
+      "negated_but_contained": false,
+      "also_at": [
+        {
+          "name": "neutrino_w9_z_invisible_width_fourth_generation_exclusion_matches_derived",
+          "line": 671,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "MassGapScaleTest",
@@ -20485,7 +20526,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
       "measurement_value": "17257/100",
       "measurement_uncertainty": "29/100",
@@ -20519,6 +20560,11 @@
         {
           "name": "top_quark_long_chain_yukawa_hierarchy_falsifier",
           "line": 473,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "top_w9_electroweak_vacuum_beta_lambda_top_dominance_matches_derived",
+          "line": 660,
           "site_kind": "consistentWith"
         }
       ]
@@ -25191,6 +25237,60 @@
       "negated_but_contained": false
     },
     {
+      "name": "hbt_w3_glauber_hierarchy_gaps_and_falsifier_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+      "line": 806,
+      "site_kind": "consistentWith",
+      "measurement": "beveratos_2002_nv_g2_zero",
+      "bound_raw": "(Set.Icc (g2Fock 1) (g2Fock 2))",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:g2Fock"
+    },
+    {
+      "name": "hbt_w3_glauber_hierarchy_gaps_and_falsifier_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+      "line": 810,
+      "site_kind": "consistentWith",
+      "measurement": "beveratos_2002_nv_g2_zero",
+      "bound_raw": "Set.Iic (-1 / 10 : \u211d)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+      "measurement_value": "7/100",
+      "measurement_uncertainty": "1/50",
+      "measurement_interval": [
+        "1/20",
+        "9/100"
+      ],
+      "bound": [
+        null,
+        "-1/10"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": true,
+      "bound_unbounded_above": false,
+      "bound_width": null,
+      "measurement_width": "1/25",
+      "dist_to_lo": null,
+      "dist_to_hi": "-19/100",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": "+inf",
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
+    },
+    {
       "name": "HOMDipTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
       "line": 312,
@@ -26206,7 +26306,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
       "measurement_value": "2",
       "measurement_uncertainty": "0",
@@ -26235,7 +26335,14 @@
       "approach_margin": null,
       "binding_side": null,
       "klass": "NEGATED_CLAIM",
-      "negated_but_contained": false
+      "negated_but_contained": false,
+      "also_at": [
+        {
+          "name": "qalgo_w4_grover_chebyshev_success_probabilities_matches_derived",
+          "line": 609,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "qalgo_grover_bound_matches_derived",
@@ -28411,10 +28518,10 @@
   "stats": {
     "files_scanned": 872,
     "measurements_indexed": 404,
-    "claims_total": 599,
-    "claims_parsed": 517,
-    "claims_unparsed": 82,
-    "coverage_pct": 86.31,
+    "claims_total": 601,
+    "claims_parsed": 518,
+    "claims_unparsed": 83,
+    "coverage_pct": 86.19,
     "findings_count": 66,
     "suppressed_count": 6,
     "containment_violation_count": 0,
@@ -28427,10 +28534,10 @@
       "bound-unparsed:unresolved-identifier:Real.logb": 4,
       "bound-unparsed:unresolved-identifier:glmHeisenbergSqlRatio": 2,
       "bound-unparsed:unresolved-identifier:g2ofDist": 2,
+      "bound-unparsed:unresolved-identifier:g2Fock": 2,
       "bound-unparsed:unbalanced-parentheses": 1,
       "bound-unparsed:unresolved-identifier:_": 1,
       "bound-unparsed:unresolved-identifier:wernerUniversalFidelity": 1,
-      "bound-unparsed:unresolved-identifier:g2Fock": 1,
       "bound-unparsed:unresolved-identifier:merminAllPlus.correlation": 1,
       "bound-unparsed:unresolved-identifier:mermin_ghz_lhv_ceiling.value": 1,
       "bound-unparsed:unsupported-token:\u230a": 1,
