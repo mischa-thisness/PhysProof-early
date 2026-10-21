@@ -148,8 +148,52 @@ theorem ab_quadrature_separation_matches_derived :
   rw [biased_reference_control.1, biased_reference_control.2.1]
   norm_num
 
+/-- Derived one-fluxon half-turn shifts the partial-visibility fringe so the difference
+between zero flux and one Cooper-pair fluxon at zero bias equals `contrast a b`, while
+their sum equals `aharonov_bohm_phase_ratio.value = 1`. -/
+theorem ab_vis_w6_one_fluxon_contrast_inversion_matches_derived
+    (a b : E) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (r : ℝ) (hab : inner ℂ a b = (r : ℂ)) (e ℏ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxBorn a b e ℏ 0 0 - fluxBorn a b e ℏ (fluxQuantumNatural (2 * e) ℏ) 0 =
+      contrast a b ∧
+    fluxBorn a b e ℏ 0 0 + fluxBorn a b e ℏ (fluxQuantumNatural (2 * e) ℏ) 0 =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) e ℏ
+      (fluxQuantumNatural (2 * e) ℏ) 0 = 1 / 4 := by
+  have h0 := flux_readout a b ha hb r hab e ℏ 0 0
+  have h1 := one_fluxon_partial_fringe a b ha hb r hab e ℏ 0 he hℏ
+  have hc := contrast_eq_overlap a b ha hb r hab
+  refine ⟨?_, ?_, ?_⟩
+  · rw [h0, h1, hc]
+    simp [Real.cos_zero]
+    ring
+  · rw [h0, h1, aharonov_bohm_phase_ratio_value]
+    simp [Real.cos_zero]
+    ring
+  · have ht := one_fluxon_partial_fringe referenceRecord (tiltedRecord (Real.pi / 3))
+      referenceRecord_norm (tiltedRecord_norm _) (Real.cos (Real.pi / 3))
+      (records_overlap _) e ℏ 0 he hℏ
+    rw [ht, Real.cos_zero, Real.cos_pi_div_three]
+    norm_num
+
+/-- Calibrated two-setting quadrature observables satisfy the Pythagorean unit-circle
+identity matching `aharonov_bohm_phase_ratio.value = 1`, whereas orthogonal records
+(`tiltedRecord (π / 2)`) erase the readout to `1 / 2`. -/
+theorem ab_vis_w6_quadrature_norm_and_orthogonal_erasure_matches_derived
+    (a b : E) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (r : ℝ) (hr : r ≠ 0) (hab : inner ℂ a b = (r : ℂ)) (e ℏ Φ : ℝ) :
+    ((2 * fluxBorn a b e ℏ Φ 0 - 1) / r) ^ 2 +
+      ((2 * fluxBorn a b e ℏ Φ (Real.pi / 2) - 1) / r) ^ 2 =
+        (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 2)) e ℏ Φ 0 = 1 / 2 := by
+  obtain ⟨hcos, hsin⟩ := quadrature_readout a b ha hb r hr hab e ℏ Φ
+  refine ⟨?_, recorded_flux_flat e ℏ Φ 0⟩
+  rw [hcos, hsin, Real.cos_sq_add_sin_sq, aharonov_bohm_phase_ratio_value]
+
 #check ab_visibility_ideal_limit_matches_derived
 #check ab_quadrature_separation_matches_derived
+#check ab_vis_w6_one_fluxon_contrast_inversion_matches_derived
+#check ab_vis_w6_quadrature_norm_and_orthogonal_erasure_matches_derived
 
 assert_pure_kernel flux_readout
 assert_pure_kernel path_record_to_flux
@@ -163,5 +207,7 @@ assert_pure_kernel one_fluxon_partial_fringe
 assert_pure_kernel stored_measurement_preserved
 assert_pure_kernel ab_visibility_ideal_limit_matches_derived
 assert_pure_kernel ab_quadrature_separation_matches_derived
+assert_pure_kernel ab_vis_w6_one_fluxon_contrast_inversion_matches_derived
+assert_pure_kernel ab_vis_w6_quadrature_norm_and_orthogonal_erasure_matches_derived
 
 end PhysProof.AharonovBohmVisibilityBridge

@@ -128,11 +128,53 @@ theorem williams2017_three_state_exclusion_matches_derived :
   intro x hx
   exact (williams2017CapacityTest_consistent hx).1
 
+/-- Derived strict ordering of the linear-optics three-state interval `[1.584, 1.586]`,
+Barreiro 2008's interval `[1.624, 1.636]`, Williams 2017's interval `[1.647, 1.683]`,
+and the four-Bell-state logarithm ceiling `log₂ 4 = 2`, together with interval
+disjointness of the two experiments. -/
+theorem sdc_w6_dual_experiment_capacity_hierarchy_matches_derived :
+    (∀ x ∈ sdc_linear_optics_classical_bound.interval,
+      ∀ y ∈ barreiro_2008_sdc_capacity.interval,
+        ∀ z ∈ williams2017_sdc_capacity.interval,
+          x < y ∧ y < z ∧ z < Real.logb 2 4) ∧
+    barreiro_2008_sdc_capacity.disjointFrom williams2017_sdc_capacity ∧
+    SuperdenseCapacityCertificate := by
+  refine ⟨?_, ?_, superdense_capacity_certificate⟩
+  · intro x hx y hy z hz
+    norm_num [Measurement.interval, sdc_linear_optics_classical_bound] at hx
+    norm_num [Measurement.interval, barreiro_2008_sdc_capacity] at hy
+    norm_num [Measurement.interval, williams2017_sdc_capacity] at hz
+    rw [log2_four_eq_two]
+    exact ⟨by linarith [hx.2, hy.1], by linarith [hy.2, hz.1], by linarith [hz.2]⟩
+  · apply Measurement.disjointFrom_of_upper_lt_lower
+    simp [barreiro_2008_sdc_capacity, williams2017_sdc_capacity]
+    norm_num
+
+/-- Operational single-use Bell code capacity `log₂(bellCode.messages) = 2` matches
+`sdc_quantum_theoretical_maximum.value` and strictly upper-bounds every point of the
+Williams 2017 fitted capacity interval above `log₂ 3`. -/
+theorem sdc_w6_operational_bell_ceiling_above_williams_matches_derived :
+    Real.logb 2 (Quantum.SuperdenseCoding.bellCode.messages : ℝ) =
+      (sdc_quantum_theoretical_maximum.value : ℝ) ∧
+    (∀ v ∈ williams2017_sdc_capacity.interval,
+      Real.logb 2 3 < v ∧
+      v < Real.logb 2 (Quantum.SuperdenseCoding.bellCode.messages : ℝ)) ∧
+    TestablePrediction.isConsistent (alpha := Williams2017CapacityTest) := by
+  have hbell := sdc_quantum_max_operational_matches_derived.1.symm
+  refine ⟨hbell, ?_, williams2017CapacityTest_consistent⟩
+  intro v hv
+  have hlo := (williams2017CapacityTest_consistent hv).1
+  norm_num [Measurement.interval, williams2017_sdc_capacity] at hv
+  rw [hbell, sdc_quantum_theoretical_maximum_value]
+  exact ⟨hlo, by linarith [hv.2]⟩
+
 #check williams2017_sdc_capacity
 #check williams2017CapacityTest_consistent
 #check superdense_capacity_certificate
 #check williams2017_two_bit_ceiling_matches_derived
 #check williams2017_three_state_exclusion_matches_derived
+#check sdc_w6_dual_experiment_capacity_hierarchy_matches_derived
+#check sdc_w6_operational_bell_ceiling_above_williams_matches_derived
 
 example : Real.logb 2 3 ∉ williams2017_sdc_capacity.interval :=
   williams2017_excludes_three_state_rates _ le_rfl
@@ -142,5 +184,7 @@ assert_pure_kernel superdense_capacity_certificate
 assert_pure_kernel williams2017_refutes_three_state_band
 assert_pure_kernel williams2017_two_bit_ceiling_matches_derived
 assert_pure_kernel williams2017_three_state_exclusion_matches_derived
+assert_pure_kernel sdc_w6_dual_experiment_capacity_hierarchy_matches_derived
+assert_pure_kernel sdc_w6_operational_bell_ceiling_above_williams_matches_derived
 
 end PhysProof

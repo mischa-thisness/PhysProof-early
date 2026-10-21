@@ -135,10 +135,51 @@ theorem casimir_nonlinear_energy_matches_derived :
   obtain ⟨ε, hε, q, v, hq, hv, hd⟩ := certified_moving_solution
   exact ⟨ε, hε, q, v, hq, hv, fun t ht => ⟨(hd t ht).2.2.1, (hd t ht).2.2.2⟩⟩
 
+/-- For every displacement `x`, `potential 4 1 1 syntheticForce x` lies inside
+the cubic-budget interval `[3 x² / 2 - budget 2 1 x, 3 x² / 2 + budget 2 1 x]`,
+and at `A = 1/5`, `(q₀, v₀) = (1/10, 1/10)` the sufficient criterion
+`BarrierCriterion` certifies both actual energy barriers with lower bound
+`3 * (1/5)² / 2 - budget 2 1 (1/5) = 43/750`. -/
+theorem cas_pot_w6_certified_barrier_enclosure_matches_derived (x : ℝ) :
+    potential 4 1 1 syntheticForce x ∈
+      Set.Icc (3 * x ^ 2 / 2 - budget 2 1 x) (3 * x ^ 2 / 2 + budget 2 1 x) ∧
+    (1 : ℝ) * (1 / 10) ^ 2 / 2 + 3 * (1 / 10) ^ 2 / 2 + budget 2 1 (1 / 10) = 61 / 3000 ∧
+    3 * (1 / 5 : ℝ) ^ 2 / 2 - budget 2 1 (1 / 5) = 43 / 750 ∧
+    energy 1 4 1 1 syntheticForce (1 / 10) (1 / 10) <
+      potential 4 1 1 syntheticForce (-1 / 5) ∧
+    energy 1 4 1 1 syntheticForce (1 / 10) (1 / 10) <
+      potential 4 1 1 syntheticForce (1 / 5) := by
+  have hsharp := abs_le.mp (le_of_eq (cubic_sharpness x))
+  have hbar := actual_barriers syntheticForce 1 4 1 1 (1 / 5) 2 (1 / 10) (1 / 10)
+    (quadratic_regularity 0 1 2 1) (synthetic_uniform _)
+    (by rw [synthetic_stiffness]; exact populated_criterion.1)
+  refine ⟨⟨by linarith [hsharp.1], by linarith [hsharp.2]⟩,
+    populated_criterion.2.1, populated_criterion.2.2,
+    by simpa [neg_div] using hbar.1, hbar.2⟩
+
+/-- Although `strongForce` and `syntheticForce` share the exact same tangent
+stiffness `3`, the cubic curvature budget `budget 60 1 (-1/5) = 2/25` of
+`strongForce` exceeds the harmonic potential `3 * (-1/5)² / 2 = 3/50`,
+driving the left potential barrier to `-1/50` below the initial kinetic energy
+`energy 1 4 1 1 strongForce 0 (1/10) = 1/200`. -/
+theorem cas_pot_w6_strong_curvature_breakdown_matches_derived :
+    stiffness 4 1 (deriv strongForce 1) = stiffness 4 1 (deriv syntheticForce 1) ∧
+    budget 60 1 (-1 / 5) = 2 / 25 ∧
+    potential 4 1 1 strongForce (-1 / 5) =
+      3 * (-1 / 5 : ℝ) ^ 2 / 2 - budget 60 1 (-1 / 5) ∧
+    potential 4 1 1 strongForce (-1 / 5) < energy 1 4 1 1 strongForce 0 (1 / 10) ∧
+    ¬ BarrierCriterion 1 3 60 1 (1 / 5) 0 (1 / 10) := by
+  refine ⟨?_, by norm_num [budget], ?_, ?_, tangent_only_certificate_fails.2.2.2.2.2.2⟩
+  · rw [tangent_only_certificate_fails.1, synthetic_stiffness]
+  · norm_num [strong_potential, budget]
+  · norm_num [strong_potential, energy]
+
 #check certified_moving_solution
 #check tangent_only_certificate_fails
 #check casimir_cubic_budget_matches_derived
 #check casimir_nonlinear_energy_matches_derived
+#check cas_pot_w6_certified_barrier_enclosure_matches_derived
+#check cas_pot_w6_strong_curvature_breakdown_matches_derived
 example : budget 2 1 (-1/5) = (1/375 : ℝ) := by norm_num [budget]
 assert_pure_kernel cubic_sharpness
 assert_pure_kernel populated_criterion
@@ -148,5 +189,7 @@ assert_pure_kernel tangent_only_certificate_fails
 assert_pure_kernel strong_moving_solution
 assert_pure_kernel casimir_cubic_budget_matches_derived
 assert_pure_kernel casimir_nonlinear_energy_matches_derived
+assert_pure_kernel cas_pot_w6_certified_barrier_enclosure_matches_derived
+assert_pure_kernel cas_pot_w6_strong_curvature_breakdown_matches_derived
 
 end PhysProof.CasimirPotentialBridge

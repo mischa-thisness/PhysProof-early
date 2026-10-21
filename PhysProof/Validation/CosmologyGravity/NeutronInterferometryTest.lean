@@ -328,6 +328,80 @@ theorem cow_mass_ratio_envelope_matches_derived
   norm_num at hb ⊢
   exact hb
 
+/-- In the derived rectangular-arm COW phase model, weak EP (`mg = mi`) with
+    `0 < v`, `0 ≤ u ≤ v`, and `observed ∈ cow_neutron_phase_ratio.interval`
+    requires a negative apparatus offset `offset ≤ -7 / 1000`, while for general
+    `mg, mi` under `energyFraction v u ≤ 1 / 1000` and `|offset| ≤ 1 / 100`, any
+    5% gravitational-to-inertial mass deficit (`mg / mi ≤ 95 / 100`) is excluded
+    from `cow_neutron_phase_ratio.interval`. -/
+theorem cow_w6_phase_model_offset_and_deficit_matches_derived
+    (mi mg g length height v u hbar wavelength h observed offset : ℝ)
+    (hmi : 0 < mi) (hmg : 0 ≤ mg) (hlam : wavelength ≠ 0) (hh : h ≠ 0)
+    (hv : 0 < v) (hu : 0 ≤ u) (huv : u ≤ v) (hhbar : hbar ≠ 0)
+    (hkin : v = deBroglieSpeed mi wavelength h)
+    (hplanck : hbar = h / (2 * Real.pi))
+    (henergy : mi * v ^ 2 / 2 - mi * u ^ 2 / 2 = mg * g * height)
+    (href : wavelengthPhase mi mi g (length * height) wavelength h ≠ 0)
+    (hmodel : observed = rectangularPhase mi length v u hbar /
+      wavelengthPhase mi mi g (length * height) wavelength h + offset) :
+    (mg = mi → observed ∈ cow_neutron_phase_ratio.interval →
+      offset ≤ -(7 : ℝ) / 1000) ∧
+    (energyFraction v u ≤ 1 / 1000 → |offset| ≤ 1 / 100 → mg / mi ≤ 95 / 100 →
+      observed ∉ cow_neutron_phase_ratio.interval) := by
+  have hsum : v + u ≠ 0 := ne_of_gt (by linarith)
+  have hratio := rectangularPhase_ratio_from_energy mi mg g length height v u hbar
+    wavelength h (ne_of_gt hmi) hlam hh (ne_of_gt hv) hsum hhbar hkin hplanck henergy href
+  refine ⟨?_, ?_⟩
+  · intro hmg_eq hobs
+    have hmodel_ep : observed = speedCorrection v u + offset := by
+      rw [hratio, hmg_eq, div_self (ne_of_gt hmi), one_mul] at hmodel
+      exact hmodel
+    exact cow_ep_requires_negative_offset hv hu huv hmodel_ep hobs
+  · intro hsmall hoffset hdef hobs
+    have hmem := cow_mass_ratio_envelope_matches_derived mi mg g length height v u hbar
+      wavelength h observed offset hmi hmg hlam hh hv hu huv hhbar hkin hplanck
+      henergy href hsmall hmodel hobs hoffset
+    linarith [hmem.1]
+
+/-- Littrell-Allman-Werner (1997) two-wavelength-difference linearity: the
+    derived COW phase `wavelengthPhase` satisfies
+    `wavelengthPhase mi mg g area lam1 h - wavelengthPhase mi mg g area lam2 h =
+      wavelengthPhase mi mg g area (lam1 - lam2) h`,
+    its normalized two-wavelength difference ratio equals `mg / mi`, and under
+    weak EP (`mg = mi`) it equals `1 ∈ CowNeutronPhaseTest.theoreticalBound`. -/
+theorem cow_w6_two_wavelength_difference_matches_derived
+    (mi mg g area lam1 lam2 h : ℝ)
+    (hmi : mi ≠ 0)
+    (href_diff : wavelengthPhase mi mi g area (lam1 - lam2) h ≠ 0) :
+    wavelengthPhase mi mg g area lam1 h - wavelengthPhase mi mg g area lam2 h =
+      wavelengthPhase mi mg g area (lam1 - lam2) h ∧
+    (wavelengthPhase mi mg g area lam1 h - wavelengthPhase mi mg g area lam2 h) /
+      (wavelengthPhase mi mi g area lam1 h - wavelengthPhase mi mi g area lam2 h) =
+      mg / mi ∧
+    (wavelengthPhase mi mi g area lam1 h - wavelengthPhase mi mi g area lam2 h) /
+      (wavelengthPhase mi mi g area lam1 h - wavelengthPhase mi mi g area lam2 h) ∈
+      TestablePrediction.theoreticalBound (alpha := CowNeutronPhaseTest) ∧
+    TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) := by
+  have hlin : ∀ m' : ℝ,
+      wavelengthPhase mi m' g area lam1 h - wavelengthPhase mi m' g area lam2 h =
+        wavelengthPhase mi m' g area (lam1 - lam2) h := by
+    intro m'
+    unfold wavelengthPhase
+    ring
+  have hrat : (wavelengthPhase mi mg g area lam1 h - wavelengthPhase mi mg g area lam2 h) /
+      (wavelengthPhase mi mi g area lam1 h - wavelengthPhase mi mi g area lam2 h) =
+      mg / mi := by
+    rw [hlin mg, hlin mi]
+    exact wavelengthPhase_ratio mi mg g area (lam1 - lam2) h hmi href_diff
+  have hep : (wavelengthPhase mi mi g area lam1 h - wavelengthPhase mi mi g area lam2 h) /
+      (wavelengthPhase mi mi g area lam1 h - wavelengthPhase mi mi g area lam2 h) = 1 := by
+    rw [hlin mi]
+    exact div_self href_diff
+  refine ⟨hlin mg, hrat, ?_, cowNeutronPhaseTest_consistent⟩
+  rw [hep]
+  change (1 : ℝ) ∈ Set.Icc (99 / 100 : ℝ) (101 / 100)
+  norm_num
+
 #check cow_mass_ratio_mem_of_phase_model
 #check cow_mass_ratio_sensitivity_envelope
 #check cow_ep_requires_negative_offset
@@ -335,6 +409,8 @@ theorem cow_mass_ratio_envelope_matches_derived
 #check speedCorrection_self
 #check cow_weak_ep_equal_speed_matches_derived
 #check cow_mass_ratio_envelope_matches_derived
+#check cow_w6_phase_model_offset_and_deficit_matches_derived
+#check cow_w6_two_wavelength_difference_matches_derived
 
 example : (1 : ℝ) ∈ Set.Icc ((981 : ℝ) / 1001) (1003 / 1000) := by norm_num
 
@@ -347,5 +423,7 @@ assert_pure_kernel cow_ep_sensitivity_scenario_inhabited
 assert_pure_kernel speedCorrection_self
 assert_pure_kernel cow_weak_ep_equal_speed_matches_derived
 assert_pure_kernel cow_mass_ratio_envelope_matches_derived
+assert_pure_kernel cow_w6_phase_model_offset_and_deficit_matches_derived
+assert_pure_kernel cow_w6_two_wavelength_difference_matches_derived
 
 end PhysProof

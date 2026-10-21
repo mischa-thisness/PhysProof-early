@@ -87,15 +87,64 @@ theorem sorkin_calibrated_budget_matches_derived {ι : Type*} [Fintype ι]
     e.ratioOfMeans ∈ sorkin_kappa_kauten2017.interval :=
   sorkin_ensemble_calibrated_in_kauten_interval e a b c g background eta herror hscale hbudget
 
+/-- Common positive detector gain `g > 0` and dark offset `background` across an ensemble
+preserve `ratioOfMeans`, placing any affine-ideal Born ensemble null inside both
+Kauten 2017 and Sinha 2010 intervals. -/
+theorem sorkin_ens_w6_common_gain_invariance_and_dual_bounds_matches_derived
+    {ι : Type*} [Fintype ι]
+    (e : Ensemble ι) (a b c : ι → ℂ) (g_i background_i : ι → ℝ)
+    (g background : ℝ) (hg : 0 < g)
+    (hmodel : ∀ i, e.cycle i = (ideal (a i) (b i) (c i)).affine (g_i i) (background_i i))
+    (hscale : 0 < e.scaleMean) :
+    (e.affine g background).ratioOfMeans = e.ratioOfMeans ∧
+    (e.affine g background).ratioOfMeans = 0 ∧
+    (e.affine g background).ratioOfMeans ∈ sorkin_kappa_kauten2017.interval ∧
+    (e.affine g background).ratioOfMeans ∈ sorkin_kappa_sinha2010.interval ∧
+    TestablePrediction.isConsistent (alpha := SorkinKautenTest) ∧
+    TestablePrediction.isConsistent (alpha := SorkinSinhaTest) := by
+  have haff := (e.affine_ratioOfMeans g background hg hscale).2
+  have hnull := (e.affine_ideal_null a b c g_i background_i hmodel hscale).2
+  have hinter := sorkin_ensemble_null_in_recorded_intervals e a b c g_i background_i hmodel hscale
+  refine ⟨haff, ?_, ?_, ?_, sorkinKautenTest_consistent, sorkinSinhaTest_consistent⟩
+  · rw [haff, hnull]
+  · rw [haff]; exact hinter.1
+  · rw [haff]; exact hinter.2
+
+/-- Derived covariance discrepancy between `twoCycles.ratioOfMeans = 0` (inside Kauten's
+interval) and `twoCycles.meanOfRatios = 1/24` (outside `SorkinKautenTest.theoreticalBound`),
+together with exclusion of the two-draw finite-sample ratio bias `1/48` from Kauten's interval. -/
+theorem sorkin_ens_w6_covariance_discrepancy_and_two_draw_exclusion_matches_derived :
+    twoCycles.ratioOfMeans = 0 ∧
+    twoCycles.ratioOfMeans ∈ sorkin_kappa_kauten2017.interval ∧
+    twoCycles.meanOfRatios = 1 / 24 ∧
+    twoCycles.meanOfRatios ∉
+      TestablePrediction.theoreticalBound (alpha := SorkinKautenTest) ∧
+    (∑ sample : Bool × Bool, (1 / 4 : ℝ) * (twoDrawBatch sample).ratioOfMeans) = 1 / 48 ∧
+    (∑ sample : Bool × Bool, (1 / 4 : ℝ) * (twoDrawBatch sample).ratioOfMeans) ∉
+      sorkin_kappa_kauten2017.interval := by
+  refine ⟨averaging_order_counterexample.2.2.1, ?_,
+    averaging_order_counterexample.2.2.2.1, ?_,
+    finite_sample_ratio_bias.2,
+    sorkin_two_draw_control_outside_kauten_interval⟩
+  · rw [averaging_order_counterexample.2.2.1]
+    exact sorkin_measurements_both_contain_derived_zero.1
+  · change twoCycles.meanOfRatios ∉ Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4)
+    rw [averaging_order_counterexample.2.2.2.1, Set.mem_Icc]
+    norm_num
+
 #check sorkin_ensemble_null_in_recorded_intervals
 #check sorkin_ensemble_calibrated_in_kauten_interval
 #check sorkin_ensemble_born_null_matches_derived
 #check sorkin_calibrated_budget_matches_derived
+#check sorkin_ens_w6_common_gain_invariance_and_dual_bounds_matches_derived
+#check sorkin_ens_w6_covariance_discrepancy_and_two_draw_exclusion_matches_derived
 
 assert_pure_kernel sorkin_ensemble_null_in_recorded_intervals
 assert_pure_kernel sorkin_ensemble_calibrated_in_kauten_interval
 assert_pure_kernel sorkin_two_draw_control_outside_kauten_interval
 assert_pure_kernel sorkin_ensemble_born_null_matches_derived
 assert_pure_kernel sorkin_calibrated_budget_matches_derived
+assert_pure_kernel sorkin_ens_w6_common_gain_invariance_and_dual_bounds_matches_derived
+assert_pure_kernel sorkin_ens_w6_covariance_discrepancy_and_two_draw_exclusion_matches_derived
 
 end PhysProof

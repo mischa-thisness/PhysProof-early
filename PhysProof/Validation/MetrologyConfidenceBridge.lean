@@ -135,6 +135,21 @@ theorem metrology_coverage_500_matches_derived (truth : ℝ) (htruth : truth ∈
       (fun s => truth ∈ confidenceSet detectorProbability phaseBranch 500 (1/10) (1/100) s) :=
   exact_model_coverage_500 truth htruth
 
+/-- Derived 16-trial populated confidence-set discrimination between phase 0 and π/8. -/
+theorem met_conf_w6_populated_confidence_discrimination_matches_derived :
+    (0 : ℝ) ∈ confidenceSet detectorProbability phaseBranch 16 (1/10) (1/100) sample16 ∧
+      Real.pi/8 ∉ confidenceSet detectorProbability phaseBranch 16 (1/10) (1/100) sample16 ∧
+      0 < weight (detectorProbability 0) 16 sample16 :=
+  ⟨populated_confidence_set.1, populated_confidence_set.2, sample16_positive⟩
+
+/-- Derived unrestricted alias membership equivalence between 0 and π/2 with branch exclusion. -/
+theorem met_conf_w6_unrestricted_alias_equivalence_matches_derived
+    (n : ℕ) (eps delta : ℝ) (s : Sample n) :
+    ((0 : ℝ) ∈ confidenceSet detectorProbability Set.univ n eps delta s ↔
+      Real.pi/2 ∈ confidenceSet detectorProbability Set.univ n eps delta s) ∧
+      Real.pi/2 ∉ phaseBranch :=
+  ⟨unrestricted_alias n eps delta s, alias_outside_branch⟩
+
 example : (19/20 : ℝ) ≤ eventMass (3/16) 500
     (fun s => (0 : ℝ) ∈ confidenceSet detectorProbability phaseBranch 500 (1/10) (1/100) s) := by
   have h0 : (0 : ℝ) ∈ phaseBranch := by
@@ -147,6 +162,8 @@ example : 0 < weight (detectorProbability 0) 16 sample16 := sample16_positive
 #check populated_confidence_set
 #check metrology_branch_inversion_matches_derived
 #check metrology_coverage_500_matches_derived
+#check met_conf_w6_populated_confidence_discrimination_matches_derived
+#check met_conf_w6_unrestricted_alias_equivalence_matches_derived
 assert_pure_kernel nominal_fringe
 assert_pure_kernel branch_angle
 assert_pure_kernel branch_inverse
@@ -160,4 +177,6 @@ assert_pure_kernel unrestricted_alias
 assert_pure_kernel alias_outside_branch
 assert_pure_kernel metrology_branch_inversion_matches_derived
 assert_pure_kernel metrology_coverage_500_matches_derived
+assert_pure_kernel met_conf_w6_populated_confidence_discrimination_matches_derived
+assert_pure_kernel met_conf_w6_unrestricted_alias_equivalence_matches_derived
 end PhysProof.MetrologyConfidenceBridge

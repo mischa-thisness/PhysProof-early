@@ -545,6 +545,121 @@ theorem electron_ae_schwinger_shift_matches_derived :
   · rw [hmeas, hunc]
     linarith [h1.1]
 
+/-- Laporta-Remiddi (Phys. Lett. B 379, 283, 1996) analytic three-loop QED
+    coefficient `A₁⁽⁶⁾ = 1.181241456…`, encoded as the 10-significant-figure
+    rational literal. -/
+def eg2_w6_qedThreeLoopCoeff : ℚ := 1181241456 / 10 ^ 9
+
+/-- Three-loop QED universal series `α/(2π) + c₂(α/π)² + c₃(α/π)³` evaluated at
+    `alphaCODATA2022`. -/
+noncomputable def eg2_w6_threeLoopSum : ℝ :=
+  alphaCODATA2022 / (2 * Real.pi) +
+    (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 +
+    (eg2_w6_qedThreeLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 3
+
+/-- The CODATA-2018 fine-structure constant `α₂₀₁₈ = 1 / 137.035999084` from
+    `alpha_inverse_codata2018`. -/
+noncomputable def eg2_w6_alphaCODATA2018 : ℝ :=
+  1 / (alpha_inverse_codata2018.value : ℝ)
+
+/-- Adding the positive Laporta-Remiddi three-loop term `c₃(α/π)³` to the
+    two-loop QED sum keeps `eg2_w6_threeLoopSum` inside
+    `ElectronGMinus2Test.theoreticalBound` (`[0.001159, 0.001160]`) and tightens
+    agreement with both `electron_ae_measured` and `electron_ae_qed` from the
+    two-loop residual (`> 1.4 × 10⁻⁸`) to within `10⁻⁹`. -/
+theorem eg2_w6_three_loop_qed_matches_derived :
+    eg2_w6_threeLoopSum ∈
+      TestablePrediction.theoreticalBound (alpha := ElectronGMinus2Test) ∧
+    (14 / 10 ^ 9 : ℝ) <
+      (electron_ae_measured.value : ℝ) -
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) ∧
+    |(electron_ae_measured.value : ℝ) - eg2_w6_threeLoopSum| < 1 / 10 ^ 9 ∧
+    |(electron_ae_qed.value : ℝ) - eg2_w6_threeLoopSum| < 1 / 10 ^ 9 := by
+  have h2 := two_loop_sum_in_band
+  have hα : alphaCODATA2022 = 10 ^ 9 / 137035999177 := by
+    unfold alphaCODATA2022
+    simp only [alpha_inverse_codata2022]
+    push_cast
+    norm_num
+  have hπpos : (0 : ℝ) < Real.pi := Real.pi_pos
+  have hπ3pos : (0 : ℝ) < Real.pi ^ 3 := by positivity
+  have h3_lo : (147 / 10 ^ 10 : ℝ) <
+      (eg2_w6_qedThreeLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 3 := by
+    rw [div_pow, ← mul_div_assoc, lt_div_iff₀ hπ3pos, hα]
+    simp only [eg2_w6_qedThreeLoopCoeff]
+    push_cast
+    have hπu := Real.pi_lt_d6
+    have hπ_nonneg : (0 : ℝ) ≤ Real.pi := Real.pi_pos.le
+    have hπ3_bound := pow_le_pow_left₀ hπ_nonneg hπu.le 3
+    linarith
+  have h3_hi : (eg2_w6_qedThreeLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 3 <
+      149 / 10 ^ 10 := by
+    rw [div_pow, ← mul_div_assoc, div_lt_iff₀ hπ3pos, hα]
+    simp only [eg2_w6_qedThreeLoopCoeff]
+    push_cast
+    have hπl := Real.pi_gt_d6
+    have hπ3_bound := pow_le_pow_left₀ (by norm_num) hπl.le 3
+    linarith
+  have hmeas : (electron_ae_measured.value : ℝ) = 115965218059 / 100000000000000 := by
+    simp [electron_ae_measured]
+  have hqed : (electron_ae_qed.value : ℝ) = 115965218161 / 100000000000000 := by
+    simp [electron_ae_qed]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · change eg2_w6_threeLoopSum ∈ Set.Icc (1159 / 1000000 : ℝ) (1160 / 1000000)
+    rw [Set.mem_Icc]
+    unfold eg2_w6_threeLoopSum
+    constructor <;> linarith [h2.1, h2.2, h3_lo, h3_hi]
+  · rw [hmeas]
+    linarith [h2.2]
+  · rw [abs_lt, hmeas]
+    unfold eg2_w6_threeLoopSum
+    constructor <;> linarith [h2.1, h2.2, h3_lo, h3_hi]
+  · rw [abs_lt, hqed]
+    unfold eg2_w6_threeLoopSum
+    constructor <;> linarith [h2.1, h2.2, h3_lo, h3_hi]
+
+/-- Evaluating the one-loop Schwinger formula `α/(2π)` at `eg2_w6_alphaCODATA2018`
+    versus `alphaCODATA2022` produces a positive shift bracketed in
+    `(7.8 × 10⁻¹³, 7.9 × 10⁻¹³)`, matching the sign and scale of the
+    `electron_ae_qed` vs `electron_ae_measured` shift (`1.02 × 10⁻¹²`). -/
+theorem eg2_w6_alpha_shift_tension_matches_derived :
+    (78 / 10 ^ 14 : ℝ) <
+      eg2_w6_alphaCODATA2018 / (2 * Real.pi) - alphaCODATA2022 / (2 * Real.pi) ∧
+    eg2_w6_alphaCODATA2018 / (2 * Real.pi) - alphaCODATA2022 / (2 * Real.pi) <
+      79 / 10 ^ 14 ∧
+    eg2_w6_alphaCODATA2018 / (2 * Real.pi) - alphaCODATA2022 / (2 * Real.pi) <
+      (electron_ae_qed.value : ℝ) - (electron_ae_measured.value : ℝ) ∧
+    electron_ae_measured.disjointFrom electron_ae_qed := by
+  have hα22 : alphaCODATA2022 = 10 ^ 9 / 137035999177 := by
+    unfold alphaCODATA2022
+    simp only [alpha_inverse_codata2022]
+    push_cast
+    norm_num
+  have hα18 : eg2_w6_alphaCODATA2018 = 10 ^ 9 / 137035999084 := by
+    unfold eg2_w6_alphaCODATA2018
+    simp only [alpha_inverse_codata2018]
+    push_cast
+    norm_num
+  have h2π : (0 : ℝ) < 2 * Real.pi := by positivity
+  have hdiff : eg2_w6_alphaCODATA2018 / (2 * Real.pi) - alphaCODATA2022 / (2 * Real.pi) =
+      (eg2_w6_alphaCODATA2018 - alphaCODATA2022) / (2 * Real.pi) := by ring
+  have hlo : (78 / 10 ^ 14 : ℝ) <
+      eg2_w6_alphaCODATA2018 / (2 * Real.pi) - alphaCODATA2022 / (2 * Real.pi) := by
+    rw [hdiff, lt_div_iff₀ h2π, hα18, hα22]
+    nlinarith [Real.pi_lt_d4]
+  have hhi : eg2_w6_alphaCODATA2018 / (2 * Real.pi) - alphaCODATA2022 / (2 * Real.pi) <
+      79 / 10 ^ 14 := by
+    rw [hdiff, div_lt_iff₀ h2π, hα18, hα22]
+    nlinarith [Real.pi_gt_d4]
+  have hmeas : (electron_ae_measured.value : ℝ) = 115965218059 / 100000000000000 := by
+    simp [electron_ae_measured]
+  have hqed : (electron_ae_qed.value : ℝ) = 115965218161 / 100000000000000 := by
+    simp [electron_ae_qed]
+  refine ⟨hlo, hhi, ?_, electron_ae_qed_tension⟩
+  rw [hmeas, hqed]
+  linarith [hhi]
+
 #check alphaCODATA2022
 #check schwinger_term_in_band
 #check schwinger_term_matches_measured
@@ -554,8 +669,15 @@ theorem electron_ae_schwinger_shift_matches_derived :
 #check two_loop_qed_residual_derived
 #check electron_ae_two_loop_band_matches_derived
 #check electron_ae_schwinger_shift_matches_derived
+#check eg2_w6_qedThreeLoopCoeff
+#check eg2_w6_threeLoopSum
+#check eg2_w6_alphaCODATA2018
+#check eg2_w6_three_loop_qed_matches_derived
+#check eg2_w6_alpha_shift_tension_matches_derived
 
 assert_pure_kernel electron_ae_two_loop_band_matches_derived
 assert_pure_kernel electron_ae_schwinger_shift_matches_derived
+assert_pure_kernel eg2_w6_three_loop_qed_matches_derived
+assert_pure_kernel eg2_w6_alpha_shift_tension_matches_derived
 
 end PhysProof

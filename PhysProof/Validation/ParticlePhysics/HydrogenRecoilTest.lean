@@ -203,13 +203,94 @@ theorem hydrogen_codata_recoil_shift_matches_derived {aInverse rho nu12 : ℝ}
   hydrogen_quadratic_mass_shift (hydrogen_codata_coupling_input ha)
     (hydrogen_mass_input hr) h12
 
+/-- Across the CODATA 2022 `α⁻¹` and `m_p/m_e` intervals, any pair of transition
+    remainders `(delta12, delta26)` fitting `hydrogen_1s_2s.interval` and
+    `hydrogen_2s_6p_2026.interval` satisfies the `1.067167–1.067171 GHz` budget,
+    and the finite-mass remainder exceeds the one-body Dirac remainder by
+    `[5.142 MHz, 5.148 MHz]`. -/
+theorem hrecoil_w6_omitted_budget_and_widening_matches_derived
+    {aInverse rho scale delta12 delta26 nu12 nu26 : ℝ}
+    (ha : aInverse ∈ alpha_inverse_codata2022.interval)
+    (hr : rho ∈ proton_electron_mass_ratio.interval)
+    (h12_fit : scale * CoulombFiniteMass.transition12 ((1 / aInverse) ^ 2) rho + delta12 ∈
+      hydrogen_1s_2s.interval)
+    (h26_fit : scale * CoulombFiniteMass.transition26 ((1 / aInverse) ^ 2) rho + delta26 ∈
+      hydrogen_2s_6p_2026.interval)
+    (h12 : nu12 ∈ hydrogen_1s_2s.interval)
+    (h26 : nu26 ∈ hydrogen_2s_6p_2026.interval) :
+    delta26 - CoulombFiniteMass.transitionRatio ((1 / aInverse) ^ 2) rho * delta12 ∈
+      Set.Icc (1067167000 : ℝ) 1067171000 ∧
+    (5142000 : ℝ) ≤
+      (nu26 - CoulombFiniteMass.transitionRatio ((1 / aInverse) ^ 2) rho * nu12) -
+        (nu26 - CoulombDirac.transitionRatio ((1 / aInverse) ^ 2) * nu12) ∧
+    (nu26 - CoulombFiniteMass.transitionRatio ((1 / aInverse) ^ 2) rho * nu12) -
+      (nu26 - CoulombDirac.transitionRatio ((1 / aInverse) ^ 2) * nu12) ≤ 5148000 := by
+  have hx := hydrogen_codata_coupling_input ha
+  have hm := hydrogen_mass_input hr
+  have hbud := hydrogen_omitted_terms_must_meet_budget ((1 / aInverse) ^ 2) rho scale
+    delta12 delta26 hx hm h12_fit h26_fit
+  have hshift := hydrogen_codata_recoil_shift_matches_derived ha hr h12
+  have _ := h26
+  refine ⟨⟨hbud.1, hbud.2⟩, by linarith [hshift.2], by linarith [hshift.1]⟩
+
+/-- Across the CODATA 2022 `α⁻¹` and `m_p/m_e` intervals, the first transition
+    is exactly fittable by a positive scale, while any scale fitting the
+    `1S–2S` interval on the constructed Laguerre radial levels `hydrogen1SLevel`
+    and `hydrogen2SLevel` is excluded from `hydrogen_2s_6p_2026.interval` on
+    `hydrogen6PHalfLevel` and `hydrogen6PThreeHalvesLevel`. -/
+theorem hrecoil_w6_radial_exclusion_and_fittability_matches_derived
+    {aInverse rho : ℝ}
+    (ha : aInverse ∈ alpha_inverse_codata2022.interval)
+    (hr : rho ∈ proton_electron_mass_ratio.interval) :
+    let a : ℝ := 1 / aInverse
+    have ha_pos : 0 < a := by
+      have hl := ha.1
+      norm_num [Measurement.interval, alpha_inverse_codata2022] at hl
+      exact one_div_pos.mpr (by linarith)
+    have ha_lt1 : a < 1 := by
+      have hl := ha.1
+      norm_num [Measurement.interval, alpha_inverse_codata2022] at hl
+      rw [div_lt_iff₀ (by linarith)]
+      linarith
+    (∃ scale : ℝ, 0 < scale ∧
+      scale * CoulombFiniteMass.transition12 (a ^ 2) rho = (hydrogen_1s_2s.value : ℝ)) ∧
+    (∀ scale : ℝ,
+      scale * (CoulombFiniteMass.displayedEnergy (a ^ 2) rho
+        (CoulombDirac.hydrogen2SLevel ha_pos ha_lt1).E 2 0 (-1) -
+        CoulombFiniteMass.displayedEnergy (a ^ 2) rho
+        (CoulombDirac.hydrogen1SLevel ha_pos ha_lt1).E 1 0 (-1)) ∈ hydrogen_1s_2s.interval →
+      scale * ((CoulombFiniteMass.displayedEnergy (a ^ 2) rho
+        (CoulombDirac.hydrogen6PHalfLevel ha_pos ha_lt1).E 6 1 1 +
+        2 * CoulombFiniteMass.displayedEnergy (a ^ 2) rho
+        (CoulombDirac.hydrogen6PThreeHalvesLevel ha_pos ha_lt1).E 6 1 (-2)) / 3 -
+        CoulombFiniteMass.displayedEnergy (a ^ 2) rho
+        (CoulombDirac.hydrogen2SLevel ha_pos ha_lt1).E 2 0 (-1)) ∉
+        hydrogen_2s_6p_2026.interval) ∧
+    HydrogenFiniteMassCertificate := by
+  intro a ha_pos ha_lt1
+  have hx := hydrogen_codata_coupling_input ha
+  have hm := hydrogen_mass_input hr
+  have hr_pos : 0 < rho := by linarith [hm.1]
+  refine ⟨hydrogen_finite_mass_first_line_fittable (a ^ 2) rho hx hr_pos, ?_,
+    hydrogen_finite_mass_certificate⟩
+  intro scale h12
+  exact hydrogen_excludes_displayed_mass_model a rho scale ha_pos hx hr_pos
+    (CoulombDirac.hydrogen1SLevel ha_pos ha_lt1)
+    (CoulombDirac.hydrogen2SLevel ha_pos ha_lt1)
+    (CoulombDirac.hydrogen6PHalfLevel ha_pos ha_lt1)
+    (CoulombDirac.hydrogen6PThreeHalvesLevel ha_pos ha_lt1) h12
+
 #check hydrogen_finite_mass_certificate
 #check hydrogen_codata_finite_mass_band_matches_derived
 #check hydrogen_codata_recoil_shift_matches_derived
+#check hrecoil_w6_omitted_budget_and_widening_matches_derived
+#check hrecoil_w6_radial_exclusion_and_fittability_matches_derived
 example : CoulombFiniteMass.massRatioBox (proton_electron_mass_ratio.value : ℝ) :=
   hydrogen_mass_input proton_electron_mass_ratio.value_mem_interval
 assert_no_sorry hydrogen_finite_mass_certificate
 assert_pure_kernel hydrogen_finite_mass_certificate
 assert_pure_kernel hydrogen_codata_finite_mass_band_matches_derived
 assert_pure_kernel hydrogen_codata_recoil_shift_matches_derived
+assert_pure_kernel hrecoil_w6_omitted_budget_and_widening_matches_derived
+assert_pure_kernel hrecoil_w6_radial_exclusion_and_fittability_matches_derived
 end PhysProof

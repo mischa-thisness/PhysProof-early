@@ -251,8 +251,54 @@ theorem ab_joint_correlation_excess_matches_derived :
   rw [coherent_joint_probability (0, 0), classical_joint_probability (0, 0)]
   norm_num
 
+/-- Both recombiner output port probabilities on the reduced path state match the
+Stinespring dilation record-amplitude Born probabilities at phases `0` and `π` (`16/25`
+and `9/25`), and sum to `aharonov_bohm_phase_ratio.value = 1`. -/
+theorem ab_chan_w6_both_ports_dilation_agreement_matches_derived :
+    (portReadout.measure coherentControl.traceRight 0 : ℝ) =
+      born (recordA partialLaw) (recordB partialLaw) 0 0 ∧
+    (portReadout.measure coherentControl.traceRight 1 : ℝ) =
+      born (recordA partialLaw) (recordB partialLaw) Real.pi 0 ∧
+    (portReadout.measure classicalControl.traceRight 0 : ℝ) +
+      (portReadout.measure classicalControl.traceRight 1 : ℝ) =
+        (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (portReadout.measure coherentControl.traceRight 0 : ℝ) = 16 / 25 ∧
+    (portReadout.measure coherentControl.traceRight 1 : ℝ) = 9 / 25 := by
+  refine ⟨port_amplitude_agreement, ?_, ?_, control_port_probability 0,
+    control_port_probability 1⟩
+  · rw [control_port_probability 1, partial_fringe Real.pi 0]
+    norm_num [Real.cos_pi]
+  · rw [← control_all_path_readouts portReadout,
+      control_port_probability 0, control_port_probability 1,
+      aharonov_bohm_phase_ratio_value]
+    norm_num
+
+/-- Full four-outcome joint parity contrast (correlated minus anticorrelated outcomes)
+equals `24/25` for the coherent record channel and `0` for the classical flagged channel,
+despite identical path and record marginals. -/
+theorem ab_chan_w6_joint_parity_contrast_matches_derived :
+    ((jointReadout.measure coherentControl (0, 0) : ℝ) +
+      (jointReadout.measure coherentControl (1, 1) : ℝ)) -
+    ((jointReadout.measure coherentControl (0, 1) : ℝ) +
+      (jointReadout.measure coherentControl (1, 0) : ℝ)) = 24 / 25 ∧
+    ((jointReadout.measure classicalControl (0, 0) : ℝ) +
+      (jointReadout.measure classicalControl (1, 1) : ℝ)) -
+    ((jointReadout.measure classicalControl (0, 1) : ℝ) +
+      (jointReadout.measure classicalControl (1, 0) : ℝ)) = 0 ∧
+    coherentControl.traceRight = classicalControl.traceRight ∧
+    coherentControl.traceLeft = classicalControl.traceLeft := by
+  refine ⟨?_, ?_, control_path_marginals, control_record_marginals⟩
+  · rw [coherent_joint_probability (0, 0), coherent_joint_probability (1, 1),
+      coherent_joint_probability (0, 1), coherent_joint_probability (1, 0)]
+    norm_num
+  · rw [classical_joint_probability (0, 0), classical_joint_probability (1, 1),
+      classical_joint_probability (0, 1), classical_joint_probability (1, 0)]
+    norm_num
+
 #check ab_port_imbalance_contrast_matches_derived
 #check ab_joint_correlation_excess_matches_derived
+#check ab_chan_w6_both_ports_dilation_agreement_matches_derived
+#check ab_chan_w6_joint_parity_contrast_matches_derived
 
 assert_pure_kernel portReadout
 assert_pure_kernel control_path_matrix
@@ -271,6 +317,8 @@ assert_pure_kernel same_marginals_distinct_joint
 assert_pure_kernel control_all_path_readouts
 assert_pure_kernel ab_port_imbalance_contrast_matches_derived
 assert_pure_kernel ab_joint_correlation_excess_matches_derived
+assert_pure_kernel ab_chan_w6_both_ports_dilation_agreement_matches_derived
+assert_pure_kernel ab_chan_w6_joint_parity_contrast_matches_derived
 
 #check coherentControl
 #check classicalControl

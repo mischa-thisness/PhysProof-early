@@ -732,10 +732,110 @@ theorem gw170817_chirp_and_total_mass_matches_derived :
   rw [Set.mem_Icc]
   constructor <;> linarith [hMc_bounds.1, hMc_bounds.2]
 
+/-- Park et al. (2017) Eq. (1) PPN gravitoelectric scaling factor
+    `(2 - β + 2γ) / 3`, which equals `1` in general relativity (`β = γ = 1`). -/
+noncomputable def pta_w6_ppnFactor (beta gamma : ℝ) : ℝ :=
+  (2 - beta + 2 * gamma) / 3
+
+/-- Across the MESSENGER 1σ interval for `β - 1 ∈ [-6.6 × 10⁻⁵, 1.2 × 10⁻⁵]`
+    (Park et al. 2017) and Cassini 1σ interval for `γ - 1 ∈ [-0.2 × 10⁻⁵, 4.4 × 10⁻⁵]`
+    (Bertotti et al. 2003), the PPN factor `pta_w6_ppnFactor beta gamma` equals `1` at
+    `β = γ = 1`, deviates from `1` by at most `5.2 × 10⁻⁵`, and keeps the PPN-scaled
+    Mercury perihelion advance inside `MercuryPerihelionTest.theoreticalBound`
+    (`[42.5, 43.5]`) and within `4σ` (`0.0036″/century`) of `mercury_perihelion_residual`. -/
+theorem pta_w6_mercury_ppn_factor_matches_derived :
+    pta_w6_ppnFactor 1 1 = 1 ∧
+    (∀ beta gamma : ℝ,
+      -66 / 10 ^ 6 ≤ beta - 1 → beta - 1 ≤ 12 / 10 ^ 6 →
+      -2 / 10 ^ 6 ≤ gamma - 1 → gamma - 1 ≤ 44 / 10 ^ 6 →
+      |pta_w6_ppnFactor beta gamma - 1| ≤ 52 / 10 ^ 6 ∧
+      pta_w6_ppnFactor beta gamma * (mercuryGRPrecession_arcsec_per_century : ℝ) ∈
+        TestablePrediction.theoreticalBound (alpha := MercuryPerihelionTest) ∧
+      |pta_w6_ppnFactor beta gamma * (mercuryGRPrecession_arcsec_per_century : ℝ) -
+        (mercury_perihelion_residual.value : ℝ)| <
+        4 * (mercury_perihelion_residual.uncertainty : ℝ)) := by
+  refine ⟨by unfold pta_w6_ppnFactor; norm_num, ?_⟩
+  intro beta gamma hb_lo hb_hi hg_lo hg_hi
+  have hppn_lo : -16 / 10 ^ 6 ≤ pta_w6_ppnFactor beta gamma - 1 := by
+    unfold pta_w6_ppnFactor
+    linarith
+  have hppn_hi : pta_w6_ppnFactor beta gamma - 1 ≤ 52 / 10 ^ 6 := by
+    unfold pta_w6_ppnFactor
+    linarith
+  obtain ⟨hgr_lo_q, hgr_hi_q⟩ := mercuryGRPrecession_enclosure
+  have hgr_lo : (4298 / 100 : ℝ) < (mercuryGRPrecession_arcsec_per_century : ℝ) := by
+    have := (Rat.cast_lt (K := ℝ)).mpr hgr_lo_q
+    push_cast at this ⊢
+    linarith
+  have hgr_hi : (mercuryGRPrecession_arcsec_per_century : ℝ) < 42981 / 1000 := by
+    have := (Rat.cast_lt (K := ℝ)).mpr hgr_hi_q
+    push_cast at this ⊢
+    linarith
+  have hval : (mercury_perihelion_residual.value : ℝ) = 429799 / 10000 :=
+    mercury_perihelion_residual_value
+  have hunc : (mercury_perihelion_residual.uncertainty : ℝ) = 9 / 10000 := by
+    simp [mercury_perihelion_residual]
+  refine ⟨abs_le.mpr ⟨by linarith, hppn_hi⟩, ?_, ?_⟩
+  · change _ ∈ Set.Icc (425 / 10 : ℝ) (435 / 10)
+    rw [Set.mem_Icc]
+    constructor <;> nlinarith
+  · rw [hval, hunc, abs_lt]
+    constructor <;> nlinarith
+
+/-- For any equal-mass binary neutron star (`m1 = m2 = m ∈ [1.361, 1.368] M☉`),
+    the 5th-power chirp mass `(m * m) ^ 3 / (m + m) = m ^ 5 / 2` lies inside the
+    5th-power GW170817 1σ interval `[(1.184)^5, (1.192)^5]` and satisfies the
+    AM-GM total-mass floor `2.71 < m + m`, while the NANOGrav 15-yr amplitude
+    and its `f^{-2/3}`-scaled half-frequency cube `4 * A ^ 3` lie inside the
+    cubed `NANOGravGWBTest` theoretical bound `[(10⁻¹⁵)^3, (5 × 10⁻¹⁵)^3]`. -/
+theorem pta_w6_equal_mass_bns_and_gwb_matches_derived :
+    (∀ m : ℝ, 1361 / 1000 ≤ m → m ≤ 1368 / 1000 →
+      (m * m) ^ 3 / (m + m) = m ^ 5 / 2 ∧
+      ((1184 : ℝ) / 1000) ^ 5 ≤ (m * m) ^ 3 / (m + m) ∧
+      (m * m) ^ 3 / (m + m) ≤ ((1192 : ℝ) / 1000) ^ 5 ∧
+      271 / 100 < m + m) ∧
+    (∀ A : ℝ, A ∈ nanograv_15yr_amplitude.interval →
+      A ∈ TestablePrediction.theoreticalBound (alpha := NANOGravGWBTest) ∧
+      (1 / 1000000000000000 : ℝ) ^ 3 ≤ 4 * A ^ 3 ∧
+      4 * A ^ 3 ≤ (5 / 1000000000000000 : ℝ) ^ 3) := by
+  refine ⟨?_, ?_⟩
+  · intro m hmlo hmhi
+    have hm_pos : (0 : ℝ) < m := by linarith
+    have heq : (m * m) ^ 3 / (m + m) = m ^ 5 / 2 := by
+      have h2m : m + m ≠ 0 := by linarith
+      field_simp
+      ring
+    have hm5_lo : ((1361 : ℝ) / 1000) ^ 5 ≤ m ^ 5 :=
+      pow_le_pow_left₀ (by norm_num) hmlo 5
+    have hm5_hi : m ^ 5 ≤ ((1368 : ℝ) / 1000) ^ 5 :=
+      pow_le_pow_left₀ hm_pos.le hmhi 5
+    have hlo : ((1184 : ℝ) / 1000) ^ 5 ≤ (m * m) ^ 3 / (m + m) := by
+      rw [heq]; linarith [hm5_lo]
+    have hhi : (m * m) ^ 3 / (m + m) ≤ ((1192 : ℝ) / 1000) ^ 5 := by
+      rw [heq]; linarith [hm5_hi]
+    exact ⟨heq, hlo, hhi, gw170817_total_mass_floor_derived m m hm_pos hm_pos hlo⟩
+  · intro A hA
+    have hmem : A ∈ TestablePrediction.theoreticalBound (alpha := NANOGravGWBTest) :=
+      nanoGravGWBTest_consistent hA
+    rw [Measurement.interval, Set.mem_Icc] at hA
+    simp only [nanograv_15yr_amplitude] at hA
+    have hA_lo : (17 / 10000000000000000 : ℝ) ≤ A := by linarith [hA.1]
+    have hA_hi : A ≤ 31 / 10000000000000000 := by linarith [hA.2]
+    have hA3_lo : (17 / 10000000000000000 : ℝ) ^ 3 ≤ A ^ 3 :=
+      pow_le_pow_left₀ (by norm_num) hA_lo 3
+    have hA3_hi : A ^ 3 ≤ (31 / 10000000000000000 : ℝ) ^ 3 :=
+      pow_le_pow_left₀ (by linarith) hA_hi 3
+    exact ⟨hmem, by linarith [hA3_lo], by linarith [hA3_hi]⟩
+
 #check mercury_gr_precession_matches_derived
 #check gw170817_chirp_and_total_mass_matches_derived
+#check pta_w6_ppnFactor
+#check pta_w6_mercury_ppn_factor_matches_derived
+#check pta_w6_equal_mass_bns_and_gwb_matches_derived
 
 assert_pure_kernel mercury_gr_precession_matches_derived
 assert_pure_kernel gw170817_chirp_and_total_mass_matches_derived
+assert_pure_kernel pta_w6_mercury_ppn_factor_matches_derived
+assert_pure_kernel pta_w6_equal_mass_bns_and_gwb_matches_derived
 
 end PhysProof

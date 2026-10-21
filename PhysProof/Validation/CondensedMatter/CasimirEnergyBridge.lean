@@ -127,9 +127,42 @@ theorem casimir_harmonic_confinement_matches_derived :
   rw [(hd t ht).2.2.1, populated_barriers.2.1, populated_barriers.2.2.1]
   exact populated_barriers.2.2.2
 
+/-- The cubic anharmonicity of `syntheticForce` produces an exact barrier
+asymmetry and positive safety margins `37/1000` and `127/3000` above the initial
+trajectory energy `61/3000`. -/
+theorem cas_eng_w6_barrier_asymmetry_matches_derived :
+    potential 4 1 1 syntheticForce (1/5) -
+      potential 4 1 1 syntheticForce (-1/5) = 2 / 375 ∧
+    potential 4 1 1 syntheticForce (-1/5) -
+      energy 1 4 1 1 syntheticForce (1/10) (1/10) = 37 / 1000 ∧
+    potential 4 1 1 syntheticForce (1/5) -
+      energy 1 4 1 1 syntheticForce (1/10) (1/10) = 127 / 3000 ∧
+    energy 1 4 1 1 syntheticForce (1/10) (1/10) ∈
+      Set.Icc (0 : ℝ) (potential 4 1 1 syntheticForce (-1/5)) := by
+  norm_num [energy, synthetic_potential, Set.mem_Icc]
+
+/-- At initial displacement `q 0 = 1/10`, any solution of the nonlinear inertial
+dynamics `Dynamics 1 4 1 1 syntheticForce q v 0` has exact acceleration
+`deriv v 0 = -31/100`, differing from the tangent harmonic acceleration
+`-stiffness 4 1 1 * q 0 = -3/10` by `-1/100` and refuting `OscillatorAt 1 3 q v 0`. -/
+theorem cas_eng_w6_initial_acceleration_defect_matches_derived
+    (q v : ℝ → ℝ) (hq : q 0 = 1 / 10)
+    (hd : Dynamics 1 4 1 1 syntheticForce q v 0) :
+    deriv v 0 = -31 / 100 ∧
+    deriv v 0 - (-stiffness 4 1 1 * q 0) = -1 / 100 ∧
+    ¬ OscillatorAt 1 3 q v 0 := by
+  have hinert := dynamics_inertial 1 4 1 1 syntheticForce q v 0 (by norm_num) hd
+  rw [one_mul, synthetic_torque, hq] at hinert
+  have hdv : deriv v 0 = -31 / 100 := by linarith
+  refine ⟨hdv, ?_, tangent_model_fails q v hq hd⟩
+  rw [hdv, hq]
+  norm_num [stiffness]
+
 #check nonlinear_confined_solution
 #check casimir_energy_conservation_matches_derived
 #check casimir_harmonic_confinement_matches_derived
+#check cas_eng_w6_barrier_asymmetry_matches_derived
+#check cas_eng_w6_initial_acceleration_defect_matches_derived
 example : (0 : ℝ) < 1-1*(1/10) := by norm_num
 assert_pure_kernel synthetic_potential
 assert_pure_kernel populated_barriers
@@ -138,5 +171,7 @@ assert_pure_kernel tangent_model_fails
 assert_pure_kernel kinematics_not_conservation
 assert_pure_kernel casimir_energy_conservation_matches_derived
 assert_pure_kernel casimir_harmonic_confinement_matches_derived
+assert_pure_kernel cas_eng_w6_barrier_asymmetry_matches_derived
+assert_pure_kernel cas_eng_w6_initial_acceleration_defect_matches_derived
 
 end PhysProof.CasimirEnergyBridge
