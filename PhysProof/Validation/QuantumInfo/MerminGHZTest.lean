@@ -175,6 +175,7 @@ import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 import PhysProof.Physics.Quantum.MerminGHZ
 import PhysProof.Physics.Quantum.PauliCHSH
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -593,5 +594,68 @@ theorem pan_witnesses_all_versus_nothing :
 
 #check pan_witnesses_all_versus_nothing
 assert_no_sorry pan_witnesses_all_versus_nothing
+
+/-- **Derived GHZ four-observable stabilizer decomposition and Pan consistency.**
+    (1) `XYY`, `YXY`, and `YYX` each stabilize `ghzState` (`+1` eigenvalue) while `XXX`
+    flips `ghzState` to `-ghzState`;
+    (2) their product satisfies `XYY * YXY * YYX * XXX = -1` (`mermin_product_eq_neg_one`);
+    (3) any scalar `c` with `merminOp *ᵥ ghzState = c • ghzState` equals
+    `(mermin_ghz_qm_ideal.value : ℂ)`, and `mermin_ghz_pan_2000` is consistent with
+    `Set.Icc 0 ‖Quantum.MerminGHZ.merminOp‖`. -/
+theorem mermin_ghz_stabilizer_decomp_matches_derived :
+    Quantum.MerminGHZ.XYY *ᵥ Quantum.MerminGHZ.ghzState = Quantum.MerminGHZ.ghzState ∧
+    Quantum.MerminGHZ.YXY *ᵥ Quantum.MerminGHZ.ghzState = Quantum.MerminGHZ.ghzState ∧
+    Quantum.MerminGHZ.YYX *ᵥ Quantum.MerminGHZ.ghzState = Quantum.MerminGHZ.ghzState ∧
+    Quantum.MerminGHZ.XXX *ᵥ Quantum.MerminGHZ.ghzState = -Quantum.MerminGHZ.ghzState ∧
+    Quantum.MerminGHZ.XYY * Quantum.MerminGHZ.YXY *
+      Quantum.MerminGHZ.YYX * Quantum.MerminGHZ.XXX = -1 ∧
+    (∀ c : ℂ, Quantum.MerminGHZ.merminOp *ᵥ Quantum.MerminGHZ.ghzState =
+      c • Quantum.MerminGHZ.ghzState → c = (mermin_ghz_qm_ideal.value : ℂ)) ∧
+    mermin_ghz_pan_2000.consistentWith (Set.Icc 0 ‖Quantum.MerminGHZ.merminOp‖) := by
+  refine ⟨Quantum.MerminGHZ.XYY_mulVec_ghz,
+    Quantum.MerminGHZ.YXY_mulVec_ghz,
+    Quantum.MerminGHZ.YYX_mulVec_ghz,
+    Quantum.MerminGHZ.XXX_mulVec_ghz,
+    Quantum.MerminGHZ.mermin_product_eq_neg_one, ?_, ?_⟩
+  · intro c hc
+    have h4 := mermin_ghz_eigenvalue_unique c hc
+    rw [h4]
+    norm_num [mermin_ghz_qm_ideal]
+  · rw [Quantum.MerminGHZ.norm_merminOp_eq_four]
+    exact mermin_pan_consistent_quantum
+
+/-- **Derived quantum-classical operator gap, CHSH violation ratio, and 9σ Pan bracket.**
+    (1) `‖merminOp‖ - (mermin_ghz_lhv_ceiling.value : ℝ) = 2` — the operator-norm quantum
+    ceiling exceeds the local-realistic ceiling by `2`;
+    (2) `‖merminOp‖ / (mermin_ghz_lhv_ceiling.value : ℝ) > ‖chshOp‖ / 2` — the GHZ
+    violation ratio strictly exceeds the CHSH Tsirelson ratio (`mermin_violation_ratio_exceeds_chsh`);
+    (3) the Pan et al. 2000 excess `(mermin_ghz_pan_2000.value : ℝ) - (mermin_ghz_lhv_ceiling.value : ℝ)`
+    lies strictly between `9σ` and `10σ` (`mermin_pan_nine_sigma_derived`), and the full 1σ interval
+    lies inside `Set.Ioc (mermin_ghz_lhv_ceiling.value : ℝ) ‖merminOp‖`. -/
+theorem mermin_ghz_pan_gap_and_ratio_matches_derived :
+    ‖Quantum.MerminGHZ.merminOp‖ - (mermin_ghz_lhv_ceiling.value : ℝ) = 2 ∧
+    ‖Quantum.MerminGHZ.merminOp‖ / (mermin_ghz_lhv_ceiling.value : ℝ) >
+      ‖Quantum.PauliCHSH.chshOp‖ / 2 ∧
+    9 * (mermin_ghz_pan_2000.uncertainty : ℝ) <
+      (mermin_ghz_pan_2000.value : ℝ) - (mermin_ghz_lhv_ceiling.value : ℝ) ∧
+    (mermin_ghz_pan_2000.value : ℝ) - (mermin_ghz_lhv_ceiling.value : ℝ) <
+      10 * (mermin_ghz_pan_2000.uncertainty : ℝ) ∧
+    mermin_ghz_pan_2000.consistentWith
+      (Set.Ioc (mermin_ghz_lhv_ceiling.value : ℝ) ‖Quantum.MerminGHZ.merminOp‖) := by
+  refine ⟨?_, mermin_violation_ratio_exceeds_chsh,
+    mermin_pan_nine_sigma_derived.1, mermin_pan_nine_sigma_derived.2, ?_⟩
+  · rw [Quantum.MerminGHZ.norm_merminOp_eq_four]
+    norm_num [mermin_ghz_lhv_ceiling]
+  · rw [Quantum.MerminGHZ.norm_merminOp_eq_four]
+    intro v hv
+    norm_num [Measurement.interval, mermin_ghz_pan_2000, mermin_ghz_lhv_ceiling] at hv ⊢
+    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+
+#check mermin_ghz_stabilizer_decomp_matches_derived
+#check mermin_ghz_pan_gap_and_ratio_matches_derived
+assert_no_sorry mermin_ghz_stabilizer_decomp_matches_derived
+assert_no_sorry mermin_ghz_pan_gap_and_ratio_matches_derived
+assert_pure_kernel mermin_ghz_stabilizer_decomp_matches_derived
+assert_pure_kernel mermin_ghz_pan_gap_and_ratio_matches_derived
 
 end PhysProof

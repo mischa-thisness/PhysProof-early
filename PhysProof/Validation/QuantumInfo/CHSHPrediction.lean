@@ -202,9 +202,62 @@ theorem chsh_pred_sharp_radius_window_matches_derived :
 example : hensen2015.consistentWith (Set.Ioc 2 ‖Quantum.CHSH.pauliObservables.operator‖) :=
   chsh_pred_pauli_observables_matches_derived.2.2 _ (by simp [chshPredictionCorpus])
 
+/-- **Derived universal finite-dimensional score ceiling and loophole-free endpoint bounds.**
+    (1) for every finite-dimensional CHSH observable system `q : Observables (Fin (n + 1))`
+    and normalized state `ψ`, the state expectation score is bounded in magnitude by the
+    concrete two-qubit Pauli operator norm: `|q.score ψ| ≤ ‖chshOp‖`;
+    (2) both `hensen2015` and `storz_chsh` lie in `Set.Ioc 2 ‖chshOp‖` and remain at or
+    above the LHV ceiling `2` even when their uncertainties are expanded by the corpus-wide
+    critical factor `35 / 18`. -/
+theorem chsh_pred_loophole_free_endpoints_matches_derived :
+    (∀ (n : ℕ) (q : Quantum.CHSH.Observables (Fin (n + 1)))
+      (ψ : EuclideanSpace ℂ (Fin (n + 1))), ‖ψ‖ = 1 →
+      |q.score ψ| ≤ ‖Quantum.PauliCHSH.chshOp‖) ∧
+    hensen2015.consistentWith (Set.Ioc 2 ‖Quantum.PauliCHSH.chshOp‖) ∧
+    storz_chsh.consistentWith (Set.Ioc 2 ‖Quantum.PauliCHSH.chshOp‖) ∧
+    (2 : ℝ) ≤ (hensen2015.value : ℝ) - (35 / 18 : ℝ) * hensen2015.uncertainty ∧
+    (2 : ℝ) ≤ (storz_chsh.value : ℝ) - (35 / 18 : ℝ) * storz_chsh.uncertainty := by
+  refine ⟨?_,
+    chshPredictionCorpus_matches_derived hensen2015 (by simp [chshPredictionCorpus]),
+    chshPredictionCorpus_matches_derived storz_chsh (by simp [chshPredictionCorpus]),
+    (chshPredictionCorpus_endpoint_bounds hensen2015 (by simp [chshPredictionCorpus])).2.1,
+    (chshPredictionCorpus_endpoint_bounds storz_chsh (by simp [chshPredictionCorpus])).2.1⟩
+  intro n q ψ hψ
+  rw [Quantum.PauliCHSH.chsh_pauli_norm]
+  exact (q.abs_score_le_norm ψ hψ).trans q.operator_norm_le
+
+/-- **Derived critical-radius boundary failure on the LHV side vs quantum ceiling preservation.**
+    At the exact corpus-wide critical multiplier `k = 35 / 18`:
+    (1) the lower edge of `hensen2016_chsh` touches the LHV bound `2`
+    (`(hensen2016_chsh.value : ℝ) - (35 / 18 : ℝ) * hensen2016_chsh.uncertainty = 2`), so
+    the strict window containment `∀ m ∈ chshPredictionCorpus, chshScaledInterval m (35 / 18) ⊆ Set.Ioc 2 ‖chshOp‖`
+    fails;
+    (2) yet every `m ∈ chshPredictionCorpus` still obeys the derived quantum upper ceiling
+    `(m.value : ℝ) + (35 / 18 : ℝ) * m.uncertainty ≤ ‖chshOp‖`. -/
+theorem chsh_pred_critical_radius_exclusion_matches_derived :
+    (hensen2016_chsh.value : ℝ) - (35 / 18 : ℝ) * hensen2016_chsh.uncertainty = 2 ∧
+    ¬ (∀ m ∈ chshPredictionCorpus,
+      chshScaledInterval m (35 / 18) ⊆ Set.Ioc 2 ‖Quantum.PauliCHSH.chshOp‖) ∧
+    ∀ m ∈ chshPredictionCorpus,
+      (m.value : ℝ) + (35 / 18 : ℝ) * m.uncertainty ≤ ‖Quantum.PauliCHSH.chshOp‖ := by
+  refine ⟨by norm_num [hensen2016_chsh], ?_, ?_⟩
+  · rw [Quantum.PauliCHSH.chsh_pauli_norm,
+      chshPredictionCorpus_sharp_radius (35 / 18) (by norm_num)]
+    norm_num
+  · intro m hm
+    rw [Quantum.PauliCHSH.chsh_pauli_norm]
+    exact (chshPredictionCorpus_endpoint_bounds m hm).2.2
+
+#check chsh_pred_loophole_free_endpoints_matches_derived
+#check chsh_pred_critical_radius_exclusion_matches_derived
+
 assert_no_sorry chsh_pred_pauli_observables_matches_derived
 assert_no_sorry chsh_pred_sharp_radius_window_matches_derived
+assert_no_sorry chsh_pred_loophole_free_endpoints_matches_derived
+assert_no_sorry chsh_pred_critical_radius_exclusion_matches_derived
 assert_pure_kernel chsh_pred_pauli_observables_matches_derived
 assert_pure_kernel chsh_pred_sharp_radius_window_matches_derived
+assert_pure_kernel chsh_pred_loophole_free_endpoints_matches_derived
+assert_pure_kernel chsh_pred_critical_radius_exclusion_matches_derived
 
 end PhysProof
