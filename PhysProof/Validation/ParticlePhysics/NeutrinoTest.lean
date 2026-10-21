@@ -548,4 +548,80 @@ theorem lep_neutrino_two_sigma_and_seesaw_matches_derived :
 assert_pure_kernel lep_neutrino_species_count_matches_derived
 assert_pure_kernel lep_neutrino_two_sigma_and_seesaw_matches_derived
 
+/-! ## Wave 5: Type-I seesaw mass scale and LEP Z-boson invisible width locks -/
+
+/-- Type-I seesaw light-neutrino mass scale `m_ν = v² × 10⁹ / M_R` (in eV) for
+    unit Yukawa coupling `y = 1`, where the Higgs VEV scale `v` and heavy
+    right-handed Majorana mass `M_R` are in GeV (`1 GeV = 10⁹ eV`). -/
+noncomputable def neutrino_w5_seesawMass_eV (v_gev m_R_gev : ℝ) : ℝ :=
+  v_gev ^ 2 * (10 : ℝ) ^ 9 / m_R_gev
+
+/-- Z-boson invisible partial width `Γ_inv = N_ν × Γ(Z → ν_ℓ ν̄_ℓ)` (in GeV) as a
+    function of the effective light-neutrino species count `N_ν` and the Standard
+    Model single-generation partial width `Γ_ν`. -/
+noncomputable def neutrino_w5_zInvisibleWidthGeV (N_nu gamma_nu_gev : ℝ) : ℝ :=
+  N_nu * gamma_nu_gev
+
+/-- **Derived Type-I seesaw benchmark and solar mass-squared hierarchy lock.**
+    Proves that at the electroweak scale `v = 174` GeV and GUT-adjacent Majorana
+    scale `M_R = 10¹⁴` GeV, the seesaw mass `m_ν = v² / M_R = 0.30276` eV lies in
+    `[0.30, 0.31]` eV and sits strictly below the KATRIN direct kinematic upper
+    bound (`0.45` eV), while the solar mass-squared splitting
+    `Δm²₂₁ × 10⁻⁵ = 7.53 × 10⁻⁵` eV² sits strictly below `(m_ν^{KATRIN})² = 0.2025` eV²,
+    conjoined with `NeutrinoKatrinSeesawTest` and `NeutrinoDeltaM21SolarTest`
+    consistency. -/
+theorem neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived :
+    neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 14) ∈
+      Set.Icc (30 / 100 : ℝ) (31 / 100) ∧
+    neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 14) <
+      (neutrino_mass_katrin.value : ℝ) ∧
+    (delta_m21_squared.value : ℝ) * (1 / 100000 : ℝ) <
+      (neutrino_mass_katrin.value : ℝ) ^ 2 ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoKatrinSeesawTest) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoDeltaM21SolarTest) := by
+  refine ⟨?_, ?_, ?_, neutrinoKatrinSeesawTest_consistent,
+    neutrinoDeltaM21SolarTest_consistent⟩
+  · unfold neutrino_w5_seesawMass_eV
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold neutrino_w5_seesawMass_eV
+    simp only [neutrino_mass_katrin]
+    push_cast
+    norm_num
+  · simp only [delta_m21_squared, neutrino_mass_katrin]
+    push_cast
+    norm_num
+
+/-- **Derived Z-boson invisible width and unique three-generation discharge lock.**
+    Evaluates the Z invisible width `Γ_inv = N_ν × 0.1671` GeV at the LEP 2006
+    measurement `N_ν = 2.9840`, proving `Γ_inv ∈ [0.498, 0.499]` GeV and
+    `Γ_inv(N_ν^{LEP}) < Γ_inv(3) = 0.5013` GeV (reflecting the historic 1σ deficit
+    `three_outside_lep_one_sigma`), conjoined with the pure-kernel species discharge
+    `lep_nnu_uniquely_three` and `NeutrinoGenerationTest` consistency. -/
+theorem neutrino_w5_z_invisible_width_and_species_matches_derived :
+    neutrino_w5_zInvisibleWidthGeV neutrino_generations_lep.value (1671 / 10000) ∈
+      Set.Icc (498 / 1000 : ℝ) (499 / 1000) ∧
+    neutrino_w5_zInvisibleWidthGeV neutrino_generations_lep.value (1671 / 10000) <
+      neutrino_w5_zInvisibleWidthGeV 3 (1671 / 10000) ∧
+    neutrino_generations_lep.value + neutrino_generations_lep.uncertainty < 3 ∧
+    uniquelyThreeLightSpecies neutrino_generations_lep.value ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoGenerationTest) := by
+  refine ⟨?_, ?_, three_outside_lep_one_sigma, lep_nnu_uniquely_three,
+    neutrinoGenerationTest_consistent⟩
+  · unfold neutrino_w5_zInvisibleWidthGeV
+    simp only [neutrino_generations_lep, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold neutrino_w5_zInvisibleWidthGeV
+    simp only [neutrino_generations_lep]
+    push_cast
+    norm_num
+
+#check neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived
+#check neutrino_w5_z_invisible_width_and_species_matches_derived
+example : neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 14) <
+    (neutrino_mass_katrin.value : ℝ) :=
+  neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived.2.1
+assert_pure_kernel neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived
+assert_pure_kernel neutrino_w5_z_invisible_width_and_species_matches_derived
+
 end PhysProof

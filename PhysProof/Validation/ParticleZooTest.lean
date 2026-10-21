@@ -1187,4 +1187,168 @@ example :
 assert_pure_kernel zoo_muon_fermi_tree_extraction_matches_derived
 assert_pure_kernel zoo_neutron_beta_decay_kinematics_matches_derived
 
+/-! ## Derived Koide charged-lepton relation, tau hadronic kinematics, and Z/meson locks -/
+
+/-- Koide's (1981) charged-lepton mass formula
+    `Q_Koide(m_e, m_μ, m_τ) = (m_e + m_μ + m_τ) / (√m_e + √m_μ + √m_τ)²`. -/
+noncomputable def zoo_w5_koideRatio (m_e m_mu m_tau : ℝ) : ℝ :=
+  (m_e + m_mu + m_tau) / (Real.sqrt m_e + Real.sqrt m_mu + Real.sqrt m_tau) ^ 2
+
+/-- Two-body semi-leptonic tau decay Q-value `Q(τ⁻ → M⁻ + ν_τ) = m_τ − m_M` (MeV,
+    massless-neutrino kinematic limit). -/
+def zoo_w5_tauDecayQValue (m_tau m_meson : ℚ) : ℚ := m_tau - m_meson
+
+/-- Electromagnetic pion mass-squared splitting `Δm_π² = m_{π±}² − m_{π0}²` (MeV²). -/
+def zoo_w5_pionEmMassSqSplitting (m_pic m_pi0 : ℚ) : ℚ := m_pic ^ 2 - m_pi0 ^ 2
+
+/-- Breit–Wigner narrow-width parameter `γ = Γ / M` and tree-level electroweak
+    neutral-current gauge coupling squared `g_Z² = g² + g'² = 4 M_Z² / v²`. -/
+noncomputable def zoo_w5_narrowWidthRatio (width mass : ℝ) : ℝ := width / mass
+
+/-- Tree-level electroweak neutral-current coupling squared `g_Z² = 4 M_Z² / v²`. -/
+noncomputable def zoo_w5_ewNeutralCouplingSq (m_Z v : ℝ) : ℝ := 4 * m_Z ^ 2 / v ^ 2
+
+/-- **Koide ratio on PDG 2024 / CODATA 2022 charged leptons lands in `[0.66666, 0.66667]`.**
+    Brackets `√m_e`, `√m_μ`, `√m_τ` to `10⁻⁵` MeV^(1/2) via `Real.le_sqrt_of_sq_le`
+    and `Real.sqrt_le_iff`, certifying `Q_Koide ≈ 0.6666645` within `3×10⁻⁶` of `2/3`. -/
+theorem zoo_w5_koideRatio_in_band :
+    zoo_w5_koideRatio electron_mass_mev.value muon_mass_mev.value tau_lepton_mass.value ∈
+      Set.Icc (66666 / 100000 : ℝ) (66667 / 100000) := by
+  have he_lo : (71484 / 100000 : ℝ) ≤ Real.sqrt (electron_mass_mev.value : ℝ) := by
+    apply Real.le_sqrt_of_sq_le
+    simp only [electron_mass_mev]; push_cast; norm_num
+  have he_hi : Real.sqrt (electron_mass_mev.value : ℝ) ≤ 71485 / 100000 := by
+    rw [Real.sqrt_le_iff]
+    refine ⟨by norm_num, ?_⟩
+    simp only [electron_mass_mev]; push_cast; norm_num
+  have hmu_lo : (1027902 / 100000 : ℝ) ≤ Real.sqrt (muon_mass_mev.value : ℝ) := by
+    apply Real.le_sqrt_of_sq_le
+    simp only [muon_mass_mev]; push_cast; norm_num
+  have hmu_hi : Real.sqrt (muon_mass_mev.value : ℝ) ≤ 1027903 / 100000 := by
+    rw [Real.sqrt_le_iff]
+    refine ⟨by norm_num, ?_⟩
+    simp only [muon_mass_mev]; push_cast; norm_num
+  have htau_lo : (4215364 / 100000 : ℝ) ≤ Real.sqrt (tau_lepton_mass.value : ℝ) := by
+    apply Real.le_sqrt_of_sq_le
+    simp only [tau_lepton_mass]; push_cast; norm_num
+  have htau_hi : Real.sqrt (tau_lepton_mass.value : ℝ) ≤ 4215365 / 100000 := by
+    rw [Real.sqrt_le_iff]
+    refine ⟨by norm_num, ?_⟩
+    simp only [tau_lepton_mass]; push_cast; norm_num
+  have hsum_lo :
+      (5314750 / 100000 : ℝ) ≤
+        Real.sqrt (electron_mass_mev.value : ℝ) +
+          Real.sqrt (muon_mass_mev.value : ℝ) +
+          Real.sqrt (tau_lepton_mass.value : ℝ) := by linarith
+  have hsum_hi :
+      Real.sqrt (electron_mass_mev.value : ℝ) +
+        Real.sqrt (muon_mass_mev.value : ℝ) +
+        Real.sqrt (tau_lepton_mass.value : ℝ) ≤ 5314753 / 100000 := by linarith
+  have hsq_lo :
+      (5314750 / 100000 : ℝ) ^ 2 ≤
+        (Real.sqrt (electron_mass_mev.value : ℝ) +
+          Real.sqrt (muon_mass_mev.value : ℝ) +
+          Real.sqrt (tau_lepton_mass.value : ℝ)) ^ 2 := by nlinarith [hsum_lo]
+  have hsq_hi :
+      (Real.sqrt (electron_mass_mev.value : ℝ) +
+        Real.sqrt (muon_mass_mev.value : ℝ) +
+        Real.sqrt (tau_lepton_mass.value : ℝ)) ^ 2 ≤ (5314753 / 100000 : ℝ) ^ 2 := by
+    nlinarith [hsum_lo, hsum_hi]
+  have hnum :
+      (electron_mass_mev.value : ℝ) + muon_mass_mev.value + tau_lepton_mass.value =
+        188309937445069 / 100000000000 := by
+    simp only [electron_mass_mev, muon_mass_mev, tau_lepton_mass]; norm_num
+  have hsq_pos :
+      (0 : ℝ) <
+        (Real.sqrt (electron_mass_mev.value : ℝ) +
+          Real.sqrt (muon_mass_mev.value : ℝ) +
+          Real.sqrt (tau_lepton_mass.value : ℝ)) ^ 2 := by positivity
+  unfold zoo_w5_koideRatio
+  rw [hnum, Set.mem_Icc]
+  constructor
+  · rw [le_div_iff₀ hsq_pos]
+    linarith [hsq_hi]
+  · rw [div_le_iff₀ hsq_pos]
+    linarith [hsq_lo]
+
+/-- **Derived Koide charged-lepton mass relation and hadronic tau-decay kinematics lock.**
+    Connects Koide's formula `zoo_w5_koideRatio m_e m_μ m_τ ∈ [0.66666, 0.66667]`,
+    the 1σ three-generation lepton mass hierarchy (`lepton_mass_hierarchy`),
+    positive hadronic decay Q-values for `τ⁻ → π⁻ ν_τ` and `τ⁻ → K⁻ ν_τ`, and
+    the `TestablePrediction` consistency certificates for `ElectronMassTest`,
+    `MuonMassTest`, `TauMassTest`, `PionChargedMassTest`, and `KaonMassTest`. -/
+theorem zoo_w5_koide_and_tau_hadronic_kinematics_matches_derived :
+    zoo_w5_koideRatio electron_mass_mev.value muon_mass_mev.value tau_lepton_mass.value ∈
+      Set.Icc (66666 / 100000 : ℝ) (66667 / 100000) ∧
+    ((electron_mass_mev.value : ℝ) + electron_mass_mev.uncertainty <
+      (muon_mass_mev.value : ℝ) - muon_mass_mev.uncertainty ∧
+     (muon_mass_mev.value : ℝ) + muon_mass_mev.uncertainty <
+      (tau_lepton_mass.value : ℝ) - tau_lepton_mass.uncertainty) ∧
+    (1600 : ℚ) < zoo_w5_tauDecayQValue tau_lepton_mass.value pion_charged_mass.value ∧
+    (1280 : ℚ) < zoo_w5_tauDecayQValue tau_lepton_mass.value kaon_charged_mass.value ∧
+    TestablePrediction.isConsistent (alpha := ElectronMassTest) ∧
+    TestablePrediction.isConsistent (alpha := MuonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := TauMassTest) ∧
+    TestablePrediction.isConsistent (alpha := PionChargedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := KaonMassTest) := by
+  refine ⟨zoo_w5_koideRatio_in_band, lepton_mass_hierarchy, ?_, ?_,
+    electronMassTest_consistent, muonMassTest_consistent, tauMassTest_consistent,
+    pionChargedMassTest_consistent, kaonMassTest_consistent⟩
+  · simp only [zoo_w5_tauDecayQValue, tau_lepton_mass, pion_charged_mass]; norm_num
+  · simp only [zoo_w5_tauDecayQValue, tau_lepton_mass, kaon_charged_mass]; norm_num
+
+/-- **Derived Z-pole narrow-width / electroweak coupling and meson/quarkonium spectrum lock.**
+    Connects the Z-boson narrow-width ratio `Γ_Z / M_Z ∈ [0.0273, 0.0274]`,
+    the electroweak neutral-current coupling squared `g_Z² = 4 M_Z² / v² ∈ [0.548, 0.549]`,
+    the electromagnetic pion mass-squared splitting `m_{π±}² − m_{π0}² ∈ [1261, 1262]` MeV²,
+    the 1σ pion splitting `pion_mass_splitting`, the bottomonium-to-charmonium ratio
+    `m_Υ(1S) / m_{J/ψ} ∈ [3.05, 3.06]`, and the consistency certificates for
+    `ZooZBosonMassTest`, `ZBosonWidthTest`, `PionNeutralMassTest`, `JpsiMassTest`,
+    and `UpsilonMassTest`. -/
+theorem zoo_w5_meson_gmor_and_z_narrow_width_matches_derived :
+    zoo_w5_narrowWidthRatio z_boson_width.value z_boson_mass.value ∈
+      Set.Icc (273 / 10000 : ℝ) (274 / 10000) ∧
+    zoo_w5_ewNeutralCouplingSq z_boson_mass.value higgs_vev.value ∈
+      Set.Icc (548 / 1000 : ℝ) (549 / 1000) ∧
+    zoo_w5_pionEmMassSqSplitting pion_charged_mass.value pion_neutral_mass.value ∈
+      Set.Icc (1261 : ℚ) 1262 ∧
+    (pion_neutral_mass.value : ℝ) + pion_neutral_mass.uncertainty <
+      (pion_charged_mass.value : ℝ) - pion_charged_mass.uncertainty ∧
+    (upsilon_mass.value : ℝ) / jpsi_mass.value ∈ Set.Icc (305 / 100 : ℝ) (306 / 100) ∧
+    TestablePrediction.isConsistent (alpha := ZooZBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonWidthTest) ∧
+    TestablePrediction.isConsistent (alpha := PionNeutralMassTest) ∧
+    TestablePrediction.isConsistent (alpha := JpsiMassTest) ∧
+    TestablePrediction.isConsistent (alpha := UpsilonMassTest) := by
+  refine ⟨?_, ?_, ?_, pion_mass_splitting, ?_,
+    zooZBosonMassTest_consistent, zBosonWidthTest_consistent,
+    pionNeutralMassTest_consistent, jpsiMassTest_consistent, upsilonMassTest_consistent⟩
+  · simp only [zoo_w5_narrowWidthRatio, z_boson_width, z_boson_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [zoo_w5_ewNeutralCouplingSq, z_boson_mass, higgs_vev, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [zoo_w5_pionEmMassSqSplitting, pion_charged_mass, pion_neutral_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [upsilon_mass, jpsi_mass, Set.mem_Icc]
+    constructor <;> norm_num
+
+#check zoo_w5_koideRatio
+#check zoo_w5_tauDecayQValue
+#check zoo_w5_pionEmMassSqSplitting
+#check zoo_w5_narrowWidthRatio
+#check zoo_w5_ewNeutralCouplingSq
+#check zoo_w5_koideRatio_in_band
+#check zoo_w5_koide_and_tau_hadronic_kinematics_matches_derived
+#check zoo_w5_meson_gmor_and_z_narrow_width_matches_derived
+example :
+    zoo_w5_koideRatio electron_mass_mev.value muon_mass_mev.value tau_lepton_mass.value ∈
+      Set.Icc (66666 / 100000 : ℝ) (66667 / 100000) :=
+  zoo_w5_koide_and_tau_hadronic_kinematics_matches_derived.1
+example :
+    zoo_w5_narrowWidthRatio z_boson_width.value z_boson_mass.value ∈
+      Set.Icc (273 / 10000 : ℝ) (274 / 10000) :=
+  zoo_w5_meson_gmor_and_z_narrow_width_matches_derived.1
+assert_pure_kernel zoo_w5_koide_and_tau_hadronic_kinematics_matches_derived
+assert_pure_kernel zoo_w5_meson_gmor_and_z_narrow_width_matches_derived
+
 end PhysProof

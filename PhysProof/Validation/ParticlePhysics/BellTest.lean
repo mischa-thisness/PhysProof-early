@@ -657,4 +657,93 @@ theorem hensen_witnesses_bells_theorem :
 assert_no_sorry hensen_and_singlet_both_violate_chsh
 assert_no_sorry hensen_witnesses_bells_theorem
 
+/-! ## Wave 5: Four-experiment Pauli CHSH operator norm and model-level LHV separation locks -/
+
+/-- The singlet CHSH correlation magnitude at the optimal Bell angles
+    `(a₀, a₁, b₀, b₁) = (0, π/2, π/4, −π/4)`. -/
+noncomputable def bell_w5_singletOptimalCHSH : ℝ :=
+  |quantumCorrelation_singlet 0 (Real.pi / 4) +
+    quantumCorrelation_singlet 0 (-(Real.pi / 4)) +
+    quantumCorrelation_singlet (Real.pi / 2) (Real.pi / 4) -
+    quantumCorrelation_singlet (Real.pi / 2) (-(Real.pi / 4))|
+
+open scoped Matrix.Norms.L2Operator in
+/-- **Derived Pauli CHSH operator norm, `+8` eigenstate, and four-experiment consistency lock.**
+    Connects the concrete two-qubit Pauli CHSH operator norm
+    `‖chshOp‖ = 2√2` (`PauliCHSH.chsh_pauli_norm`) and the squared-operator
+    eigenvalue identity `(chshOp * chshOp) *ᵥ chshMaxVec = 8 • chshMaxVec`
+    (`PauliCHSH.chshSq_mulVec_chshMaxVec`) to the `TestablePrediction` consistency
+    certificates and LHV violations of all four Bell experiments
+    (`HensenBellTest`, `AspectBellTest`, `GiustinaBellTest`, `ShalmBellTest`). -/
+theorem bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived :
+    ‖PhysProof.Quantum.PauliCHSH.chshOp‖ = 2 * Real.sqrt 2 ∧
+    (PhysProof.Quantum.PauliCHSH.chshOp * PhysProof.Quantum.PauliCHSH.chshOp) *ᵥ
+      PhysProof.Quantum.PauliCHSH.chshMaxVec =
+      (8 : ℂ) • PhysProof.Quantum.PauliCHSH.chshMaxVec ∧
+    TestablePrediction.isConsistent (alpha := HensenBellTest) ∧
+    TestablePrediction.isConsistent (alpha := AspectBellTest) ∧
+    TestablePrediction.isConsistent (alpha := GiustinaBellTest) ∧
+    TestablePrediction.isConsistent (alpha := ShalmBellTest) ∧
+    ¬ hensen2015.consistentWith (Set.Icc 0 2) ∧
+    ¬ aspect1982.consistentWith (Set.Icc 0 2) ∧
+    ¬ giustina2015.consistentWith (Set.Icc 0 2) ∧
+    ¬ shalm2015.consistentWith (Set.Icc 0 2) :=
+  ⟨PhysProof.Quantum.PauliCHSH.chsh_pauli_norm,
+   PhysProof.Quantum.PauliCHSH.chshSq_mulVec_chshMaxVec,
+   hensenBellTest_consistent,
+   aspectBellTest_consistent,
+   giustinaBellTest_consistent,
+   shalmBellTest_consistent,
+   hensen_violates_lhv,
+   aspect_violates_lhv,
+   giustina_violates_lhv,
+   shalm_violates_lhv⟩
+
+/-- **Derived singlet CHSH violation and four-experiment model-level LHV floor lock.**
+    Connects the singlet CHSH violation `2 < bell_w5_singletOptimalCHSH`
+    (`quantum_violates_chsh`) and the operator-to-formula anticorrelation identity
+    `singlet_correlation_matches_derived` with the universal model-level separation
+    proving that every `model : LocalHiddenVariableModel` produces a CHSH value
+    strictly below the 1σ floor of `hensen2015`, `aspect1982`, `giustina2015`,
+    and `shalm2015`. -/
+theorem bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived
+    (model : LocalHiddenVariableModel) :
+    (2 : ℝ) < bell_w5_singletOptimalCHSH ∧
+    (Quantum.Pauli.σZ ⊗ₖ Quantum.Pauli.σZ) *ᵥ Quantum.MerminGHZ.singletState =
+      (quantumCorrelation_singlet 0 0 : ℂ) • Quantum.MerminGHZ.singletState ∧
+    (model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1) <
+      (hensen2015.value : ℝ) - hensen2015.uncertainty ∧
+    (model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1) <
+      (aspect1982.value : ℝ) - aspect1982.uncertainty ∧
+    (model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1) <
+      (giustina2015.value : ℝ) - giustina2015.uncertainty ∧
+    (model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1) <
+      (shalm2015.value : ℝ) - shalm2015.uncertainty := by
+  have hS_upper :
+      model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1 ≤ 2 :=
+    (abs_le.mp (chsh_inequality model)).2
+  refine ⟨quantum_violates_chsh, singlet_correlation_matches_derived,
+    hensen2015_chsh_long_chain model, ?_, ?_, ?_⟩
+  · have h : (2 : ℝ) < (aspect1982.value : ℝ) - aspect1982.uncertainty := by
+      simp [aspect1982]; norm_num
+    linarith
+  · have h : (2 : ℝ) < (giustina2015.value : ℝ) - giustina2015.uncertainty := by
+      simp [giustina2015]; norm_num
+    linarith
+  · have h : (2 : ℝ) < (shalm2015.value : ℝ) - shalm2015.uncertainty := by
+      simp [shalm2015]; norm_num
+    linarith
+
+#check bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived
+#check bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived
+assert_pure_kernel singlet_correlation_matches_derived
+assert_pure_kernel chsh_tsirelson_matches_derived
+assert_pure_kernel bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived
+assert_pure_kernel bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived
+
 end PhysProof
