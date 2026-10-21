@@ -249,12 +249,97 @@ theorem qd_ro_w7_retained_bias_and_loss_outcomes_matches_derived :
     rwa [hdiff] at hb
   · linarith [ceiling_lt_91]
 
+/-- Proves that `boundaryDensity` attains the sharp `one_percent_null_sharp` ceiling at every
+trial count `n : ℕ` with single-copy confused yes-probability `(249 + 49 * √5) / 400`, and connects
+the signed endpoint readout errors (`-1/100` on `targetB`, `+1/100` on `flippedTarget`) to the
+uniform calibration envelope `one_percent_uniform`. -/
+theorem qd_ro_w4_boundary_attains_sharp_confused_null_matches_derived :
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent) boundaryDensity =
+      (249 + 49 * Real.sqrt 5) / 400 ∧
+    (∀ n : ℕ,
+      allSuccess ((confused (targetPOVM targetB targetB_norm) onePercent).measure
+        boundaryDensity) n =
+        (1 / 100 + (98 / 100) * cutCeiling) ^ n) ∧
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      (density targetB targetB_norm) -
+      acceptance targetB targetB_norm (density targetB targetB_norm) = -(1 / 100) ∧
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      (density flippedTarget flippedTarget_norm) -
+      acceptance targetB targetB_norm (density flippedTarget flippedTarget_norm) = 1 / 100 ∧
+    (∀ ρ : MState (Fin 6 → Bool),
+      |yesProbability (confused (targetPOVM targetB targetB_norm) onePercent) ρ -
+        acceptance targetB targetB_norm ρ| ≤ 1 / 100) := by
+  have hbd_yes :
+      yesProbability (confused (targetPOVM targetB targetB_norm) onePercent) boundaryDensity =
+        1 / 100 + (98 / 100) * cutCeiling := by
+    rw [confused_affine]
+    change onePercent.alpha + (1 - onePercent.alpha - onePercent.beta) *
+      acceptance targetB targetB_norm boundaryDensity = _
+    rw [boundary_acceptance]
+    norm_num [onePercent]
+  refine ⟨?_, ?_, ?_, ?_, one_percent_uniform⟩
+  · rw [hbd_yes]
+    unfold cutCeiling
+    ring
+  · intro n
+    rw [allSuccess_eq]
+    change (yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      boundaryDensity) ^ n = _
+    rw [hbd_yes]
+  · rw [endpoints_attained.1, acceptance_pure, ideal_target_above_cut_ceiling.1]
+    norm_num
+  · rw [endpoints_attained.2, flipped_target_zero_acceptance]
+    norm_num
+
+/-- Computes the exact 1%-confused readout probability of `heterogeneousEnsemble.toDensity`
+(`(449 + 49 * √5) / 800`), proves that it lies in `QDPhotonicObjectivityTestB.theoreticalBound`
+and strictly below `boundaryDensity`'s confused readout, and evaluates the exact total retention
+probability `(453 + 89 * √5) / 800` on `boundaryDensity` under `biasedRetention`. -/
+theorem qd_ro_w4_heterogeneous_confused_readout_and_retention_matches_derived :
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      heterogeneousEnsemble.toDensity = (449 + 49 * Real.sqrt 5) / 800 ∧
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      heterogeneousEnsemble.toDensity <
+      yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+        boundaryDensity ∧
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      heterogeneousEnsemble.toDensity ∈
+      TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB ∧
+    retention (targetPOVM targetB targetB_norm) boundaryDensity biasedRetention =
+      (453 + 89 * Real.sqrt 5) / 800 := by
+  have hhet_yes :
+      yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+        heterogeneousEnsemble.toDensity = (449 + 49 * Real.sqrt 5) / 800 := by
+    rw [confused_affine]
+    change onePercent.alpha + (1 - onePercent.alpha - onePercent.beta) *
+      acceptance targetB targetB_norm heterogeneousEnsemble.toDensity = _
+    rw [heterogeneous_density_control.2.1]
+    norm_num [onePercent]
+    ring
+  refine ⟨hhet_yes, ?_, ?_, ?_⟩
+  · rw [hhet_yes, qd_ro_w4_boundary_attains_sharp_confused_null_matches_derived.1]
+    nlinarith [Real.sqrt_nonneg 5]
+  · rw [hhet_yes]
+    change (449 + 49 * Real.sqrt 5) / 800 ∈ Set.Icc (1 / 2 : ℝ) 1
+    rw [Set.mem_Icc]
+    have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+    constructor <;> nlinarith [Real.sqrt_nonneg 5]
+  · rw [retention_eq]
+    change biasedRetention.yes * acceptance targetB targetB_norm boundaryDensity +
+      biasedRetention.no * (1 - acceptance targetB targetB_norm boundaryDensity) = _
+    rw [boundary_acceptance]
+    unfold cutCeiling
+    norm_num [biasedRetention]
+    ring
+
 #check one_percent_false_positive
 #check selection_false_positive_control
 #check qd_noisy_readout_separation_matches_derived
 #check qd_readout_endpoint_gap_and_selection_matches_derived
 #check qd_ro_w7_affine_confused_interval_readout_matches_derived
 #check qd_ro_w7_retained_bias_and_loss_outcomes_matches_derived
+#check qd_ro_w4_boundary_attains_sharp_confused_null_matches_derived
+#check qd_ro_w4_heterogeneous_confused_readout_and_retention_matches_derived
 example : cutCeiling < (99 / 100 : ℝ) :=
   qd_ro_w7_retained_bias_and_loss_outcomes_matches_derived.2.1
 assert_pure_kernel one_percent_uniform
@@ -271,4 +356,6 @@ assert_pure_kernel qd_noisy_readout_separation_matches_derived
 assert_pure_kernel qd_readout_endpoint_gap_and_selection_matches_derived
 assert_pure_kernel qd_ro_w7_affine_confused_interval_readout_matches_derived
 assert_pure_kernel qd_ro_w7_retained_bias_and_loss_outcomes_matches_derived
+assert_pure_kernel qd_ro_w4_boundary_attains_sharp_confused_null_matches_derived
+assert_pure_kernel qd_ro_w4_heterogeneous_confused_readout_and_retention_matches_derived
 end PhysProof.Validation.QDReadoutBridge

@@ -33,7 +33,7 @@ The sampling law requires independently and identically prepared copies.
 set_option linter.style.longLine false
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
-open scoped BigOperators
+open scoped BigOperators RealInnerProductSpace
 noncomputable section
 namespace PhysProof.Validation.QDRepeatedWitnessBridge
 open FiniteEnsembleWitness RepeatedMeasurementWitness GHZBipartitionMap
@@ -249,12 +249,95 @@ theorem qd_rep_w7_protocol_soundness_and_zero_power_matches_derived :
   ⟨calibration_failure, boundary_correlation_control, nonrepresented_zero_power 39,
     qdPhotonicObjectivityTestB_consistent⟩
 
+/-- Connects the exact two-block union probability identity `two_block_probability` on
+`boundaryDensity` (`2 * cutCeiling^40 - (cutCeiling^40)^2`), the strict optional-stopping
+inflation `boundary_two_chances`, and the single-copy cloning identity `copied_allSuccess`
+(`= cutCeiling`) to the placement of `cutCeiling` inside `QDPhotonicObjectivityTestB.theoreticalBound`. -/
+theorem qd_rep_w4_two_block_and_copied_law_identities_matches_derived :
+    eventMass
+      ((trials ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40).prod
+        (trials ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40))
+      (fun s => s.1 = constantSample 40 true ∨ s.2 = constantSample 40 true) =
+      2 * cutCeiling ^ 40 - (cutCeiling ^ 40) ^ 2 ∧
+    allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40 <
+      eventMass
+        ((trials ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40).prod
+          (trials ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40))
+        (fun s => s.1 = constantSample 40 true ∨ s.2 = constantSample 40 true) ∧
+    eventMass (copiedLaw ((targetPOVM targetB targetB_norm).measure boundaryDensity) 39)
+      (fun s => s = constantSample 40 true) = cutCeiling ∧
+    allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40 <
+      eventMass (copiedLaw ((targetPOVM targetB targetB_norm).measure boundaryDensity) 39)
+        (fun s => s = constantSample 40 true) ∧
+    cutCeiling ∈ TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB := by
+  have hcopy :
+      eventMass (copiedLaw ((targetPOVM targetB targetB_norm).measure boundaryDensity) 39)
+        (fun s => s = constantSample 40 true) = cutCeiling := by
+    rw [copied_allSuccess]
+    exact boundary_acceptance
+  have hhalf_c : (1 / 2 : ℝ) ≤ cutCeiling := by
+    unfold cutCeiling
+    nlinarith [Real.sqrt_nonneg 5]
+  refine ⟨?_, boundary_two_chances, hcopy, ?_, ?_⟩
+  · rw [two_block_probability, (boundary_allSuccess 40).1]
+  · rw [hcopy]
+    have h40 := qd_repeated_witness_power_gap_matches_derived.1
+    linarith
+  · change cutCeiling ∈ Set.Icc (1 / 2 : ℝ) 1
+    rw [Set.mem_Icc]
+    exact ⟨hhalf_c, ideal_target_above_cut_ceiling.2.le⟩
+
+/-- Proves that `highPowerDensity` has negative witness expectation `cutCeiling - 99/100 < 0` and
+is therefore excluded from `RepresentedBiseparable`, while the central setting-B ensemble
+`(intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ) qd_den_w7_centerMem).toDensity` has
+40-copy all-success probability `(qdPhotonicBranchingFidelityB.value : ℝ)^40` strictly below
+`boundaryDensity`'s `cutCeiling^40`. -/
+theorem qd_rep_w4_high_power_witness_and_center_forty_trial_matches_derived :
+    ⟪witness targetB targetB_norm cutCeiling, highPowerDensity.M⟫ =
+      cutCeiling - 99 / 100 ∧
+    ⟪witness targetB targetB_norm cutCeiling, highPowerDensity.M⟫ < 0 ∧
+    ¬ RepresentedBiseparable highPowerDensity ∧
+    allSuccess
+      ((targetPOVM targetB targetB_norm).measure
+        (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+          qd_den_w7_centerMem).toDensity) 40 =
+      (qdPhotonicBranchingFidelityB.value : ℝ) ^ 40 ∧
+    allSuccess
+      ((targetPOVM targetB targetB_norm).measure
+        (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+          qd_den_w7_centerMem).toDensity) 40 <
+      allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40 := by
+  have hw :
+      ⟪witness targetB targetB_norm cutCeiling, highPowerDensity.M⟫ =
+        cutCeiling - 99 / 100 := by
+    rw [witness_expectation, highPower_acceptance]
+  have hw_neg : ⟪witness targetB targetB_norm cutCeiling, highPowerDensity.M⟫ < 0 := by
+    rw [hw]
+    linarith [ceiling_lt_91]
+  have h40 :
+      allSuccess
+        ((targetPOVM targetB targetB_norm).measure
+          (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+            qd_den_w7_centerMem).toDensity) 40 =
+        (qdPhotonicBranchingFidelityB.value : ℝ) ^ 40 := by
+    rw [allSuccess_eq]
+    change (acceptance targetB targetB_norm
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+        qd_den_w7_centerMem).toDensity) ^ 40 = _
+    rw [(interval_density_control _ qd_den_w7_centerMem).2.1]
+  refine ⟨hw, hw_neg, negative_witness_excludes_representation highPowerDensity hw_neg, h40, ?_⟩
+  rw [h40, (boundary_allSuccess 40).1]
+  exact pow_lt_pow_left₀ (recorded_interval_below_product _ qd_den_w7_centerMem)
+    (by norm_num [qdPhotonicBranchingFidelityB]) (by decide)
+
 #check represented_false_positive
 #check forty_trial_false_positive
 #check qd_forty_trial_interval_control_matches_derived
 #check qd_repeated_witness_power_gap_matches_derived
 #check qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived
 #check qd_rep_w7_protocol_soundness_and_zero_power_matches_derived
+#check qd_rep_w4_two_block_and_copied_law_identities_matches_derived
+#check qd_rep_w4_high_power_witness_and_center_forty_trial_matches_derived
 example :
     allSuccess ((targetPOVM targetB targetB_norm).measure heterogeneousEnsemble.toDensity) 40 <
       allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40 :=
@@ -276,4 +359,6 @@ assert_pure_kernel qd_forty_trial_interval_control_matches_derived
 assert_pure_kernel qd_repeated_witness_power_gap_matches_derived
 assert_pure_kernel qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived
 assert_pure_kernel qd_rep_w7_protocol_soundness_and_zero_power_matches_derived
+assert_pure_kernel qd_rep_w4_two_block_and_copied_law_identities_matches_derived
+assert_pure_kernel qd_rep_w4_high_power_witness_and_center_forty_trial_matches_derived
 end PhysProof.Validation.QDRepeatedWitnessBridge
