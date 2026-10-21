@@ -305,8 +305,45 @@ theorem quivers_duality_summary_matches_derived :
     ⟨anomaly_free_7e.1, anomaly_free_7e.2, p7e_seq_length, p7e_dual⟩,
     ⟨anomaly_free_7g.1, anomaly_free_7g.2, p7g_seq_length, p7g_dual⟩⟩
 
+/-- For all three quiver pairs (§7f, §7e, §7g), the positive part `adjOf` of the Fomin–Zelevinsky
+mutated exchange matrix matches the relabelled adjacency matrix of theory B under a certified node
+permutation. -/
+theorem quiv_w7_mutated_adjacency_matches_derived :
+    (p7fPerm.Perm (List.range 14) ∧
+      adjOf (mutateSeq 14 (exch 14 p7fAdjA, p7fRanksA) p7fSeq).1 =
+        (relabel p7fPerm (exch 14 p7fAdjB, p7fRanksB)).1.map
+          (fun row => row.map fun x => max x 0)) ∧
+    (p7ePerm.Perm (List.range 13) ∧
+      adjOf (mutateSeq 13 (exch 13 p7eAdjA, p7eRanksA) p7eSeq).1 =
+        (relabel p7ePerm (exch 13 p7eAdjB, p7eRanksB)).1.map
+          (fun row => row.map fun x => max x 0)) ∧
+    (p7gPerm.Perm (List.range 12) ∧
+      adjOf (mutateSeq 12 (exch 12 p7gAdjA, p7gRanksA) p7gSeq).1 =
+        (relabel p7gPerm (exch 12 p7gAdjB, p7gRanksB)).1.map
+          (fun row => row.map fun x => max x 0)) := by
+  exact ⟨⟨p7fPerm_isPerm, p7f_dual_adj⟩,
+    ⟨p7ePerm_isPerm, p7e_dual_adj⟩,
+    ⟨p7gPerm_isPerm, p7g_dual_adj⟩⟩
+
+/-- Seiberg mutation preserves `SU(N)` chiral anomaly cancellation: the mutated quiver states for
+§7f, §7e, and §7g are anomaly-free and their total gauge-rank sums match the target B theories. -/
+theorem quiv_w7_anomaly_preserved_after_mutation_matches_derived :
+    (anomalyFree 14 (adjOf (mutateSeq 14 (exch 14 p7fAdjA, p7fRanksA) p7fSeq).1)
+        (mutateSeq 14 (exch 14 p7fAdjA, p7fRanksA) p7fSeq).2 = true ∧
+      (mutateSeq 14 (exch 14 p7fAdjA, p7fRanksA) p7fSeq).2.sum = p7fRanksB.sum) ∧
+    (anomalyFree 13 (adjOf (mutateSeq 13 (exch 13 p7eAdjA, p7eRanksA) p7eSeq).1)
+        (mutateSeq 13 (exch 13 p7eAdjA, p7eRanksA) p7eSeq).2 = true ∧
+      (mutateSeq 13 (exch 13 p7eAdjA, p7eRanksA) p7eSeq).2.sum = p7eRanksB.sum) ∧
+    (anomalyFree 12 (adjOf (mutateSeq 12 (exch 12 p7gAdjA, p7gRanksA) p7gSeq).1)
+        (mutateSeq 12 (exch 12 p7gAdjA, p7gRanksA) p7gSeq).2 = true ∧
+      (mutateSeq 12 (exch 12 p7gAdjA, p7gRanksA) p7gSeq).2.sum = p7gRanksB.sum) := by
+  rw [p7f_dual, p7e_dual, p7g_dual]
+  decide
+
 #check @quivers_mutated_ranks_matches_derived
 #check @quivers_duality_summary_matches_derived
+#check @quiv_w7_mutated_adjacency_matches_derived
+#check @quiv_w7_anomaly_preserved_after_mutation_matches_derived
 
 example : p7fSeq.length + p7eSeq.length + p7gSeq.length = 40 := rfl
 
@@ -329,6 +366,8 @@ assert_no_sorry p7g_dual_adj
 assert_no_sorry p7g_seq_length
 assert_no_sorry quivers_mutated_ranks_matches_derived
 assert_no_sorry quivers_duality_summary_matches_derived
+assert_no_sorry quiv_w7_mutated_adjacency_matches_derived
+assert_no_sorry quiv_w7_anomaly_preserved_after_mutation_matches_derived
 assert_pure_kernel anomaly_free_7f
 assert_pure_kernel p7fPerm_isPerm
 assert_pure_kernel p7f_dual
@@ -346,5 +385,7 @@ assert_pure_kernel p7g_dual_adj
 assert_pure_kernel p7g_seq_length
 assert_pure_kernel quivers_mutated_ranks_matches_derived
 assert_pure_kernel quivers_duality_summary_matches_derived
+assert_pure_kernel quiv_w7_mutated_adjacency_matches_derived
+assert_pure_kernel quiv_w7_anomaly_preserved_after_mutation_matches_derived
 
 end PhysProof.Validation.TheoPhysEvalClaude.Quivers

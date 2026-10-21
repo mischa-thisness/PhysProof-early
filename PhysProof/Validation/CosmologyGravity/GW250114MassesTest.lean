@@ -558,6 +558,165 @@ example : gw250114_derivedInitialArea_km2 ∈ gw250114_initial_total_area.interv
 #check gw250114_mass_box_area_matches_derived
 #check gw250114_mass_hawking_floor_matches_derived
 
+/-! ## Session 985: Component Schwarzschild radii / Bekenstein entropy and Kerr spin-ceiling area derived bridges -/
+
+/-- **Component Schwarzschild radius in kilometres**
+    `R_s(m) = schwarzschildRadius (m · GM_⊙/c²) = 2 m (GM_⊙/c²)` for a mass `m` in `M_⊙`. -/
+noncomputable def gwmass_w7_componentSchwarzschildRadius_km (m_sun : ℝ) : ℝ :=
+  schwarzschildRadius (m_sun * gw250114_gmSunOverC2_km)
+
+/-- **Component Schwarzschild horizon area in square kilometres**
+    `A(m) = schwarzschildHorizonArea (m · GM_⊙/c²)` for a mass `m` in `M_⊙`. -/
+noncomputable def gwmass_w7_componentHorizonArea_km2 (m_sun : ℝ) : ℝ :=
+  schwarzschildHorizonArea (m_sun * gw250114_gmSunOverC2_km)
+
+/-- **Kerr horizon-area spin reduction factor**
+    `f_Kerr(χ) = (1 + √(1 - χ²)) / 2` relative to the non-spinning Schwarzschild area `16π M²`. -/
+noncomputable def gwmass_w7_kerrAreaFactor (chi : ℝ) : ℝ :=
+  (1 + Real.sqrt (1 - chi ^ 2)) / 2
+
+/-- **Kerr spin-corrected GW250114 initial total horizon area** (in `km²`) assuming equal
+    dimensionless spin magnitude `χ` on both components. -/
+noncomputable def gwmass_w7_kerrInitialArea_km2 (chi : ℝ) : ℝ :=
+  gw250114_derivedInitialArea_km2 * gwmass_w7_kerrAreaFactor chi
+
+/-- **Symmetric binary mass ratio** `η(m₁, m₂) = m₁ m₂ / (m₁ + m₂)² ≤ 1/4`. -/
+noncomputable def gwmass_w7_symmetricMassRatio (m1 m2 : ℝ) : ℝ :=
+  (m1 * m2) / (m1 + m2) ^ 2
+
+/-- **Component Schwarzschild radii, individual horizon areas & Bekenstein entropy saturation derived bridge
+    (`gwmass_w7_component_radii_and_bekenstein_area_matches_derived`):**
+    1. For every component mass `m_sun : ℝ`, the geometric Bekenstein–Hawking entropy
+       `bekensteinHawkingEntropy (m_sun * gw250114_gmSunOverC2_km)` equals
+       `gwmass_w7_componentHorizonArea_km2 m_sun / 4` and saturates
+       `bekensteinBound (gwmass_w7_componentSchwarzschildRadius_km m_sun) (m_sun * gw250114_gmSunOverC2_km)`;
+    2. At the GW250114 central masses (`33.6 M_⊙`, `32.2 M_⊙`), the primary Schwarzschild radius
+       lies in `[99.2, 99.3] km` and the secondary Schwarzschild radius lies in `[95.0, 95.2] km`;
+    3. The primary horizon area lies in `[123733, 123735] km²`, the secondary horizon area lies in
+       `[113637, 113639] km²`, and their sum `gw250114_derivedInitialArea_km2` lies in both
+       `gw250114_initial_total_area.interval` and
+       `TestablePrediction.theoreticalBound (alpha := GW250114InitialAreaTest)`;
+    4. `GW250114PrimaryMassTest`, `GW250114SecondaryMassTest`, and `GW250114InitialAreaTest`
+       all satisfy `TestablePrediction.isConsistent`. -/
+theorem gwmass_w7_component_radii_and_bekenstein_area_matches_derived :
+    (∀ m_sun : ℝ,
+      bekensteinHawkingEntropy (m_sun * gw250114_gmSunOverC2_km) =
+        gwmass_w7_componentHorizonArea_km2 m_sun / 4 ∧
+      bekensteinHawkingEntropy (m_sun * gw250114_gmSunOverC2_km) =
+        bekensteinBound (gwmass_w7_componentSchwarzschildRadius_km m_sun)
+          (m_sun * gw250114_gmSunOverC2_km)) ∧
+    gwmass_w7_componentSchwarzschildRadius_km (gw250114_primary_mass.value : ℝ) ∈
+      Set.Icc (992 / 10 : ℝ) (993 / 10) ∧
+    gwmass_w7_componentSchwarzschildRadius_km (gw250114_secondary_mass.value : ℝ) ∈
+      Set.Icc (950 / 10 : ℝ) (952 / 10) ∧
+    gwmass_w7_componentHorizonArea_km2 (gw250114_primary_mass.value : ℝ) ∈
+      Set.Icc (123733 : ℝ) 123735 ∧
+    gwmass_w7_componentHorizonArea_km2 (gw250114_secondary_mass.value : ℝ) ∈
+      Set.Icc (113637 : ℝ) 113639 ∧
+    gw250114_derivedInitialArea_km2 ∈
+      TestablePrediction.theoreticalBound (alpha := GW250114InitialAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114PrimaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114SecondaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114InitialAreaTest) := by
+  have hpi_lo := Real.pi_gt_d6
+  have hpi_hi := Real.pi_lt_d6
+  obtain ⟨hA_lo, hA_hi⟩ := gw250114_initial_area_derived_bounds
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    gw250114PrimaryMassTest_consistent, gw250114SecondaryMassTest_consistent,
+    gw250114InitialAreaTest_consistent⟩
+  · intro m_sun
+    exact ⟨bekensteinHawking_eq_area_div_four (m_sun * gw250114_gmSunOverC2_km),
+      bh_entropy_saturates_bekenstein (m_sun * gw250114_gmSunOverC2_km)⟩
+  · unfold gwmass_w7_componentSchwarzschildRadius_km schwarzschildRadius
+    rw [gw250114_gmSunOverC2_km_cast]
+    simp only [gw250114_primary_mass, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · unfold gwmass_w7_componentSchwarzschildRadius_km schwarzschildRadius
+    rw [gw250114_gmSunOverC2_km_cast]
+    simp only [gw250114_secondary_mass, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · unfold gwmass_w7_componentHorizonArea_km2 schwarzschildHorizonArea schwarzschildRadius
+    rw [gw250114_gmSunOverC2_km_cast]
+    simp only [gw250114_primary_mass, Set.mem_Icc]
+    push_cast
+    constructor <;> nlinarith [hpi_lo, hpi_hi]
+  · unfold gwmass_w7_componentHorizonArea_km2 schwarzschildHorizonArea schwarzschildRadius
+    rw [gw250114_gmSunOverC2_km_cast]
+    simp only [gw250114_secondary_mass, Set.mem_Icc]
+    push_cast
+    constructor <;> nlinarith [hpi_lo, hpi_hi]
+  · change gw250114_derivedInitialArea_km2 ∈ Set.Icc (100000 : ℝ) 500000
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hA_lo, hA_hi]
+
+/-- **GW250114 Kerr spin-ceiling (`χ = 0.26`) horizon area & symmetric mass-ratio derived bridge
+    (`gwmass_w7_kerr_spin_bound_and_mass_ratio_matches_derived`):**
+    1. At the LVK 90%-credible spin ceiling `χ = 0.26`, the Kerr area factor
+       `gwmass_w7_kerrAreaFactor (26 / 100)` is bracketed in `[0.9828, 0.98285]`;
+    2. The Kerr spin-corrected initial total horizon area `gwmass_w7_kerrInitialArea_km2 (26 / 100)`
+       lies in `[233288, 233302] km²`, inside `gw250114_initial_total_area.interval` (`[216000, 264000] km²`)
+       and strictly below the 1σ lower corner of `gw250114_final_area` (`360000 km²`);
+    3. At the central GW250114 masses (`33.6 M_⊙, 32.2 M_⊙`), the symmetric mass ratio
+       `gwmass_w7_symmetricMassRatio 33.6 32.2 = 27048 / 108241` lies in `[0.2498, 1/4]`;
+    4. Both `GW250114PrimaryMassTest` and `GW250114SecondaryMassTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem gwmass_w7_kerr_spin_bound_and_mass_ratio_matches_derived :
+    gwmass_w7_kerrAreaFactor (26 / 100) ∈ Set.Icc (9828 / 10000 : ℝ) (98285 / 100000) ∧
+    gwmass_w7_kerrInitialArea_km2 (26 / 100) ∈ Set.Icc (233288 : ℝ) 233302 ∧
+    gwmass_w7_kerrInitialArea_km2 (26 / 100) ∈ gw250114_initial_total_area.interval ∧
+    gwmass_w7_kerrInitialArea_km2 (26 / 100) <
+      (gw250114_final_area.value : ℝ) - gw250114_final_area.uncertainty ∧
+    gwmass_w7_symmetricMassRatio (gw250114_primary_mass.value : ℝ)
+      (gw250114_secondary_mass.value : ℝ) ∈ Set.Icc (2498 / 10000 : ℝ) (1 / 4) ∧
+    TestablePrediction.isConsistent (alpha := GW250114PrimaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114SecondaryMassTest) := by
+  have hsqrt_lo : (9656 / 10000 : ℝ) ≤ Real.sqrt (1 - (26 / 100 : ℝ) ^ 2) :=
+    Real.le_sqrt_of_sq_le (by norm_num)
+  have hsqrt_hi : Real.sqrt (1 - (26 / 100 : ℝ) ^ 2) < 9657 / 10000 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hfac : gwmass_w7_kerrAreaFactor (26 / 100) ∈
+      Set.Icc (9828 / 10000 : ℝ) (98285 / 100000) := by
+    unfold gwmass_w7_kerrAreaFactor
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hsqrt_lo, hsqrt_hi]
+  obtain ⟨hA_lo, hA_hi⟩ := gw250114_initial_area_derived_bounds
+  have hkerr_bounds : gwmass_w7_kerrInitialArea_km2 (26 / 100) ∈
+      Set.Icc (233288 : ℝ) 233302 := by
+    unfold gwmass_w7_kerrInitialArea_km2
+    rw [Set.mem_Icc] at hfac ⊢
+    constructor <;> nlinarith [hfac.1, hfac.2, hA_lo, hA_hi]
+  refine ⟨hfac, hkerr_bounds, ?_, ?_, ?_,
+    gw250114PrimaryMassTest_consistent, gw250114SecondaryMassTest_consistent⟩
+  · rw [Set.mem_Icc] at hkerr_bounds
+    simp only [Measurement.interval, gw250114_initial_total_area, Set.mem_Icc]
+    push_cast
+    constructor <;> linarith [hkerr_bounds.1, hkerr_bounds.2]
+  · rw [Set.mem_Icc] at hkerr_bounds
+    simp only [gw250114_final_area]
+    push_cast
+    linarith [hkerr_bounds.2]
+  · unfold gwmass_w7_symmetricMassRatio
+    simp only [gw250114_primary_mass, gw250114_secondary_mass, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+
+example : gwmass_w7_kerrInitialArea_km2 (26 / 100) ∈ gw250114_initial_total_area.interval :=
+  gwmass_w7_kerr_spin_bound_and_mass_ratio_matches_derived.2.2.1
+
+example : gwmass_w7_componentSchwarzschildRadius_km (gw250114_primary_mass.value : ℝ) ∈
+    Set.Icc (992 / 10 : ℝ) (993 / 10) :=
+  gwmass_w7_component_radii_and_bekenstein_area_matches_derived.2.1
+
+#check gwmass_w7_componentSchwarzschildRadius_km
+#check gwmass_w7_componentHorizonArea_km2
+#check gwmass_w7_kerrAreaFactor
+#check gwmass_w7_kerrInitialArea_km2
+#check gwmass_w7_symmetricMassRatio
+#check gwmass_w7_component_radii_and_bekenstein_area_matches_derived
+#check gwmass_w7_kerr_spin_bound_and_mass_ratio_matches_derived
+
 -- ============================================================
 -- Guards. Every theorem in this module rests on nothing but propext,
 -- Classical.choice and Quot.sound: `schwarzschildHorizonArea` is a plain
@@ -580,6 +739,8 @@ assert_no_sorry gw250114SecondaryMassTest_consistent
 assert_no_sorry gw250114_masses_dimensions
 assert_no_sorry gw250114_mass_box_area_matches_derived
 assert_no_sorry gw250114_mass_hawking_floor_matches_derived
+assert_no_sorry gwmass_w7_component_radii_and_bekenstein_area_matches_derived
+assert_no_sorry gwmass_w7_kerr_spin_bound_and_mass_ratio_matches_derived
 
 assert_pure_kernel gw250114_area_sum_factored
 assert_pure_kernel gw250114_gmSunOverC2_km_cast
@@ -596,6 +757,9 @@ assert_pure_kernel gw250114SecondaryMassTest_consistent
 assert_pure_kernel gw250114_masses_dimensions
 assert_pure_kernel gw250114_mass_box_area_matches_derived
 assert_pure_kernel gw250114_mass_hawking_floor_matches_derived
+assert_pure_kernel gwmass_w7_component_radii_and_bekenstein_area_matches_derived
+assert_pure_kernel gwmass_w7_kerr_spin_bound_and_mass_ratio_matches_derived
 
 end PhysProof
+
 

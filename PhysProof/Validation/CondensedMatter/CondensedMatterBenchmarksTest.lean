@@ -606,4 +606,127 @@ theorem josephson_KJ_literal_is_floor :
 #check von_klitzing_RK_literal_is_floor
 #check josephson_KJ_literal_is_floor
 
+/-! ## Session 985: SI quantum-metrology triangle and precise BCS Sn/Al gap-ratio derived bridges -/
+
+/-- **SI quantum-metrology combination** `K_J² · R_K = (2e/h)² · (h/e²) = 4/h`
+    in the module's scaled units (`(GHz/V)² · Ω`), equal to `4 × 10²⁴ / 662607015`. -/
+noncomputable def cmbench_w7_quantumMetrologyProduct : ℝ :=
+  josephsonConstantGHzPerVolt ^ 2 * vonKlitzingConstantOhm
+
+/-- **Absolute deviation of a superconductor's measured gap ratio from the exact
+    weak-coupling BCS constant** `bcsGapRatio = 2π e^{-γ_E}`. -/
+noncomputable def cmbench_w7_bcsGapRatioDeviation (m : Measurement) : ℝ :=
+  |bcsGapRatio - (m.value : ℝ)|
+
+/-- **SI quantum-metrology triangle (`K_J`, `R_K`, `Φ_0`) & graphene plateau derived bridge
+    (`cmbench_w7_quantum_metrology_triangle_matches_derived`):**
+    1. The derived Josephson and von Klitzing constants satisfy the exact SI identity
+       `cmbench_w7_quantumMetrologyProduct = 4 * 10 ^ 24 / 662607015` and the reciprocal
+       identity `josephsonConstantGHzPerVolt * fluxQuantumFemtoWeber = 10 ^ 6`;
+    2. `josephsonConstantGHzPerVolt` lies in `TestablePrediction.theoreticalBound (alpha := JosephsonKJTest)`
+       and `vonKlitzingConstantOhm` lies in `TestablePrediction.theoreticalBound (alpha := VonKlitzingRKTest)`,
+       with their stored literals pinned as exact decimal floors (`von_klitzing_RK_literal_is_floor`,
+       `josephson_KJ_literal_is_floor`);
+    3. The monolayer graphene Hall plateaus (`ν = 2, 10`) pin `von_klitzing_constant_RK_2019.value`
+       via `2 * R_xy(2) = 10 * R_xy(10) = R_K`;
+    4. Both `JosephsonKJTest` and `VonKlitzingRKTest` satisfy `TestablePrediction.isConsistent`,
+       and the pre-2019 CODATA value `483597.8525 GHz/V` is excluded from the `JosephsonKJTest` band. -/
+theorem cmbench_w7_quantum_metrology_triangle_matches_derived :
+    cmbench_w7_quantumMetrologyProduct = 4 * 10 ^ 24 / 662607015 ∧
+    josephsonConstantGHzPerVolt * fluxQuantumFemtoWeber = 10 ^ 6 ∧
+    josephsonConstantGHzPerVolt ∈
+      TestablePrediction.theoreticalBound (alpha := JosephsonKJTest) ∧
+    vonKlitzingConstantOhm ∈
+      TestablePrediction.theoreticalBound (alpha := VonKlitzingRKTest) ∧
+    ((von_klitzing_constant_RK_2019.value : ℝ) ≤ vonKlitzingConstantOhm ∧
+      vonKlitzingConstantOhm < (von_klitzing_constant_RK_2019.value : ℝ) + 1 / 10 ^ 5) ∧
+    ((josephson_constant_KJ_2019.value : ℝ) ≤ josephsonConstantGHzPerVolt ∧
+      josephsonConstantGHzPerVolt < (josephson_constant_KJ_2019.value : ℝ) + 1 / 10 ^ 4) ∧
+    2 * graphene_rxy_nu2.value = von_klitzing_constant_RK_2019.value ∧
+    10 * graphene_rxy_nu10.value = von_klitzing_constant_RK_2019.value ∧
+    TestablePrediction.isConsistent (alpha := JosephsonKJTest) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzingRKTest) ∧
+    (4835978525 / 10000 : ℝ) ∉
+      TestablePrediction.theoreticalBound (alpha := JosephsonKJTest) := by
+  refine ⟨josephsonConstant_sq_mul_vonKlitzing,
+    josephsonConstant_mul_fluxQuantum,
+    josephson_KJ_band_matches_derived.1,
+    ?_,
+    von_klitzing_RK_literal_is_floor,
+    josephson_KJ_literal_is_floor,
+    graphene_plateaus_pin_RK.1,
+    graphene_plateaus_pin_RK.2.1,
+    josephsonKJTest_consistent,
+    vonKlitzingRKTest_consistent,
+    pre2019_KJ_excluded⟩
+  change vonKlitzingConstantOhm ∈ Set.Icc (258128074 / 10000 : ℝ) (258128075 / 10000)
+  unfold vonKlitzingConstantOhm
+  exact von_klitzing_RK_band_matches_derived.1
+
+/-- **Precise BCS Euler–Mascheroni ratio (`2π e^{-γ_E}`) vs. Sn/Al tunneling & cuprate exclusion derived bridge
+    (`cmbench_w7_bcs_tin_al_precise_enclosure_matches_derived`):**
+    1. The closed-form BCS constant satisfies `bcsGapRatio * Real.exp Real.eulerMascheroniConstant = 2 * Real.pi`
+       and is bracketed in `[3.52, 3.54]`;
+    2. `bcsGapRatio` lies inside the measured tin 1σ tunneling interval `bcs_ratio_tin.interval`
+       (`3.46 ± 0.1 = [3.36, 3.56]`), with deviation `cmbench_w7_bcsGapRatioDeviation bcs_ratio_tin ≤ 8 / 100`;
+    3. For aluminum (`3.4 ± 0.1`), `cmbench_w7_bcsGapRatioDeviation bcs_ratio_aluminum ≤ 14 / 100`,
+       and `bcsGapRatio` lies in `TestablePrediction.theoreticalBound (alpha := BCSRatioAluminumTest)` (`[3, 4]`);
+    4. Both `BCSRatioTinTest` and `BCSRatioAluminumTest` satisfy `TestablePrediction.isConsistent`,
+       and the high-`T_c` cuprate band `[5.8, 6.2]` is disjoint from `[3, 4]`. -/
+theorem cmbench_w7_bcs_tin_al_precise_enclosure_matches_derived :
+    bcsGapRatio * Real.exp Real.eulerMascheroniConstant = 2 * Real.pi ∧
+    bcsGapRatio ∈ Set.Icc (352 / 100 : ℝ) (354 / 100) ∧
+    bcsGapRatio ∈ bcs_ratio_tin.interval ∧
+    cmbench_w7_bcsGapRatioDeviation bcs_ratio_tin ≤ 8 / 100 ∧
+    cmbench_w7_bcsGapRatioDeviation bcs_ratio_aluminum ≤ 14 / 100 ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioTinTest) ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioAluminumTest) ∧
+    Disjoint (Set.Icc (58 / 10 : ℝ) (62 / 10))
+             (TestablePrediction.theoreticalBound (alpha := BCSRatioTinTest)) := by
+  have hbcs := bcsGapRatio_mem_precise_band
+  rw [Set.mem_Icc] at hbcs
+  refine ⟨bcsGapRatio_mul_exp_eulerMascheroni, bcsGapRatio_mem_precise_band,
+    ?_, ?_, ?_, bcsRatioTinTest_consistent, bcsRatioAluminumTest_consistent,
+    cuprate_bcs_band_disjoint⟩
+  · simp only [Measurement.interval, bcs_ratio_tin, Set.mem_Icc]
+    push_cast
+    constructor <;> linarith [hbcs.1, hbcs.2]
+  · unfold cmbench_w7_bcsGapRatioDeviation
+    simp only [bcs_ratio_tin]
+    push_cast
+    rw [abs_le]
+    constructor <;> linarith [hbcs.1, hbcs.2]
+  · unfold cmbench_w7_bcsGapRatioDeviation
+    simp only [bcs_ratio_aluminum]
+    push_cast
+    rw [abs_le]
+    constructor <;> linarith [hbcs.1, hbcs.2]
+
+example : bcsGapRatio ∈ bcs_ratio_tin.interval :=
+  cmbench_w7_bcs_tin_al_precise_enclosure_matches_derived.2.2.1
+
+example : cmbench_w7_quantumMetrologyProduct = 4 * 10 ^ 24 / 662607015 :=
+  cmbench_w7_quantum_metrology_triangle_matches_derived.1
+
+#check cmbench_w7_quantumMetrologyProduct
+#check cmbench_w7_bcsGapRatioDeviation
+#check cmbench_w7_quantum_metrology_triangle_matches_derived
+#check cmbench_w7_bcs_tin_al_precise_enclosure_matches_derived
+
+open Lean Elab Command in
+local elab "assert_pure_kernel " id:ident : command => do
+  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
+  let axioms ← collectAxioms n
+  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  let nonStd := axioms.filter fun a => !std.contains a
+  if !nonStd.isEmpty then
+    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
+
+assert_pure_kernel bcs_weak_coupling_band_matches_derived
+assert_pure_kernel josephson_KJ_band_matches_derived
+assert_pure_kernel von_klitzing_RK_band_matches_derived
+assert_pure_kernel cmbench_w7_quantum_metrology_triangle_matches_derived
+assert_pure_kernel cmbench_w7_bcs_tin_al_precise_enclosure_matches_derived
+
 end PhysProof
+

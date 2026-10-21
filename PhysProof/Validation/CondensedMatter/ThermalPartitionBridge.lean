@@ -61,12 +61,49 @@ theorem fqhe_thermal_counterfeit_matches_derived :
         depicciotto_1997_fqhe_quasiparticle_charge_third.interval :=
   thermal_counterfeit_stored_third_interval.1
 
+/-- When the carrier charge is `q = 1/3`, the uncalibrated zero-temperature partition estimator
+applied to `biasedThermalChannels` doubles the apparent charge to `2/3`, falling outside both
+the de Picciotto 1997 and Laughlin 1983 `e/3` intervals while `1/3` lies inside both. -/
+theorem therm_part_w7_laughlin_charge_thermal_overshoot_matches_derived :
+    inferredCharge (windowNoise biasedThermalChannels (1/3) 1)
+      (current biasedThermalChannels (1/3) 1) (1/2) ∉
+        depicciotto_1997_fqhe_quasiparticle_charge_third.interval ∧
+    inferredCharge (windowNoise biasedThermalChannels (1/3) 1)
+      (current biasedThermalChannels (1/3) 1) (1/2) ∉
+        laughlin_1983_fqhe_fractional_charge_third.interval ∧
+    (1/3 : ℝ) ∈ depicciotto_1997_fqhe_quasiparticle_charge_third.interval ∧
+    (1/3 : ℝ) ∈ laughlin_1983_fqhe_fractional_charge_third.interval := by
+  rw [thermal_partition_estimator_counterexample.2.2]
+  norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third,
+    laughlin_1983_fqhe_fractional_charge_third]
+
+/-- Applying the zero-temperature partition estimator to `biasedThermalChannels` with input
+charge `q = 1/8` yields positive current `1/32`, window noise `1/128`, and an apparent charge
+`1/4` inside the Dolev 2008 `e/4` interval while `1/8` lies outside it. -/
+theorem therm_part_w7_dolev_quarter_thermal_counterfeit_matches_derived :
+    current biasedThermalChannels (1/8) 1 = 1/32 ∧
+    windowNoise biasedThermalChannels (1/8) 1 = 1/128 ∧
+    inferredCharge (windowNoise biasedThermalChannels (1/8) 1)
+      (current biasedThermalChannels (1/8) 1) (1/2) ∈
+        dolev_2008_fqhe_quasiparticle_charge_quarter.interval ∧
+    (1/8 : ℝ) ∉ dolev_2008_fqhe_quasiparticle_charge_quarter.interval := by
+  have hc := biased_thermal_charge (1/8)
+  have he := biased_thermal_estimator (by norm_num : (0 : ℝ) < 1/8)
+  refine ⟨by linarith [hc.1], by norm_num [hc.2], ?_, ?_⟩
+  · rw [he]
+    norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+  · norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+
 #check thermal_counterfeit_stored_third_interval
 #check fqhe_thermal_partition_factor_matches_derived
 #check fqhe_thermal_counterfeit_matches_derived
+#check therm_part_w7_laughlin_charge_thermal_overshoot_matches_derived
+#check therm_part_w7_dolev_quarter_thermal_counterfeit_matches_derived
 assert_pure_kernel thermal_partition_estimator_counterexample
 assert_pure_kernel thermal_counterfeit_stored_third_interval
 assert_pure_kernel fqhe_thermal_partition_factor_matches_derived
 assert_pure_kernel fqhe_thermal_counterfeit_matches_derived
+assert_pure_kernel therm_part_w7_laughlin_charge_thermal_overshoot_matches_derived
+assert_pure_kernel therm_part_w7_dolev_quarter_thermal_counterfeit_matches_derived
 
 end PhysProof

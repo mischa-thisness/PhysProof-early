@@ -781,4 +781,66 @@ example :
       - proton_mass_mev.value| < proton_mass_mev.uncertainty :=
   fund_const_proton_mass_chain_matches_derived.2.1
 
+/-- **Weinberg angle GUT limit, M_Z running formula, and on-shell/MS-bar scheme separation match derived bounds.**
+    Connects the exact `SU(5)` GUT-scale limit `weinbergAngle_running α⁻¹ α⁻¹ = 3 / 8`
+    (`weinbergAngle_at_GUT`), the GUT-normalized running value at `M_Z` in `[0.2310, 0.2315]`
+    (`gut_normalization_weinberg_matches_derived`), the Sirlin radiative scheme separation
+    between the on-shell tree value `1 - m_W² / m_Z²` and the MS-bar 1σ lower edge
+    (`sin2_theta_w_msbar_above_onshell`), the swap-exclusion negation
+    (`gut_normalization_swap_excluded`), and the `sin2_theta_w` consistency certificate. -/
+theorem fc_w7_weinberg_scheme_and_gut_limit_matches_derived :
+    weinbergAngle_running (alpha1_inv_mz.value : ℝ) (alpha1_inv_mz.value : ℝ) = 3 / 8 ∧
+    weinbergAngle_running (alpha1_inv_mz.value : ℝ) (alpha2_inv_mz.value : ℝ) ∈
+      Set.Icc ((2310 : ℝ) / 10000) ((2315 : ℝ) / 10000) ∧
+    sin_sq_thetaW_onshell < (sin2_theta_w.value : ℝ) - sin2_theta_w.uncertainty ∧
+    weinbergAngle_running (alpha2_inv_mz.value : ℝ) (alpha1_inv_mz.value : ℝ) ∉
+      Set.Icc ((22 : ℝ) / 100) ((24 : ℝ) / 100) ∧
+    sin2_theta_w.consistentWith (Set.Icc (22 / 100) (24 / 100)) :=
+  ⟨weinbergAngle_at_GUT (alpha1_inv_mz.value : ℝ) (by norm_num [alpha1_inv_mz]),
+   gut_normalization_weinberg_matches_derived.1,
+   sin2_theta_w_msbar_above_onshell,
+   gut_normalization_swap_excluded,
+   sin2_theta_w_consistent⟩
+
+#check @fc_w7_weinberg_scheme_and_gut_limit_matches_derived
+assert_pure_kernel fc_w7_weinberg_scheme_and_gut_limit_matches_derived
+
+/-- The Rydberg energy `Ry = α² (m_e c²) / 2` evaluated at the CODATA-2018 inverse
+    fine-structure constant `alpha_inverse_codata2018` and `electron_mass_mev`. -/
+noncomputable def fc_w7_rydbergEnergy_2018_eV : ℚ :=
+  (electron_mass_mev.value * 1000000) / (alpha_inverse_codata2018.value) ^ 2 / 2
+
+/-- **CODATA 2018→2022 fine-structure shift and derived Rydberg energies match spectroscopy bounds.**
+    Proves that the Bohr-derived Rydberg energies evaluated at both CODATA-2022 and
+    CODATA-2018 `α⁻¹` lie inside `(13.6056, 13.6058) eV` with strict ordering
+    `rydbergEnergy_derived_eV < fc_w7_rydbergEnergy_2018_eV` induced by the upward shift
+    in `α⁻¹`, conjoined with 1σ interval disjointness (`alpha_codata_shift_detected`),
+    the `[3.1σ, 3.2σ)` significance bracket (`alpha_codata_shift_is_3_1_sigma`), and the
+    consistency certificates for both CODATA epochs. -/
+theorem fc_w7_codata_epoch_rydberg_shift_matches_derived :
+    ((136056 : ℚ) / 10000 < rydbergEnergy_derived_eV ∧
+      rydbergEnergy_derived_eV < fc_w7_rydbergEnergy_2018_eV ∧
+      fc_w7_rydbergEnergy_2018_eV < (136058 : ℚ) / 10000) ∧
+    alpha_inverse_codata2018.disjointFrom alpha_inverse_codata2022 ∧
+    (((31 : ℝ) / 10) ^ 2 * ((alpha_inverse_codata2018.uncertainty : ℝ) ^ 2 +
+        (alpha_inverse_codata2022.uncertainty : ℝ) ^ 2) ≤
+      ((alpha_inverse_codata2022.value : ℝ) - (alpha_inverse_codata2018.value : ℝ)) ^ 2 ∧
+     ((alpha_inverse_codata2022.value : ℝ) - (alpha_inverse_codata2018.value : ℝ)) ^ 2 <
+      ((32 : ℝ) / 10) ^ 2 * ((alpha_inverse_codata2018.uncertainty : ℝ) ^ 2 +
+        (alpha_inverse_codata2022.uncertainty : ℝ) ^ 2)) ∧
+    alpha_inverse_codata2018.consistentWith (Set.Icc (13703 / 100) (13704 / 100)) ∧
+    alpha_inverse_codata2022.consistentWith (Set.Icc (13703 / 100) (13704 / 100)) := by
+  refine ⟨?_, alpha_codata_shift_detected, alpha_codata_shift_is_3_1_sigma,
+          alpha_inverse_2018_consistent, alpha_inverse_2022_consistent⟩
+  unfold rydbergEnergy_derived_eV fc_w7_rydbergEnergy_2018_eV
+  simp only [alpha_inverse_codata2022, alpha_inverse_codata2018, electron_mass_mev]
+  norm_num
+
+#check @fc_w7_codata_epoch_rydberg_shift_matches_derived
+assert_pure_kernel fc_w7_codata_epoch_rydberg_shift_matches_derived
+
+example :
+    rydbergEnergy_derived_eV < fc_w7_rydbergEnergy_2018_eV :=
+  fc_w7_codata_epoch_rydberg_shift_matches_derived.1.2.1
+
 end PhysProof

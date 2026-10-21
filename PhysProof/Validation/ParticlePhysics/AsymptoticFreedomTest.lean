@@ -681,4 +681,63 @@ example :
     (alpha_s_mz.value : ℝ)⁻¹ ∈ alpha3_inv_mz.interval :=
   asym_free_inverse_strong_coupling_matches_derived.1
 
+/-- **Constructive SU(3) RG flow and three-scale empirical running match derived β₀.**
+    Links the constructive existence of an asymptotically free SU(3) renormalization-group
+    flow (`Constructive.asymptotic_freedom_SUN 3`) and the exact pure-gauge one-loop
+    coefficient `Constructive.betaCoefficient_SUN 3 = 11 / (16 * π²)` to the pairwise
+    1σ interval disjointness across all three measured energy scales (`m_τ`, `M_Z`, `1 TeV`)
+    and the three perturbative-QCD consistency certificates (`AlphaSTauTest`,
+    `AsymptoticFreedomTest`, `AlphaS1TeVTest`). -/
+theorem af_w7_rg_flow_and_3scale_running_matches_derived :
+    (∃ rg : Constructive.RGFlow,
+      Constructive.AsymptoticFreedom rg ∧
+      rg.betaFunction = fun g => -(Constructive.betaCoefficient_SUN 3) * g ^ 3) ∧
+    Constructive.betaCoefficient_SUN 3 = 11 / (16 * Real.pi ^ 2) ∧
+    alpha_s_1tev.disjointFrom alpha_s_mz ∧
+    alpha_s_mz.disjointFrom alpha_s_tau ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) ∧
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) := by
+  refine ⟨Constructive.asymptotic_freedom_SUN 3 (by norm_num), ?_,
+          alpha_s_mz_tev_disjoint, alpha_s_tau_mz_disjoint,
+          alphaSTauTest_consistent, asymptoticFreedomTest_consistent,
+          alphaS1TeVTest_consistent⟩
+  unfold Constructive.betaCoefficient_SUN
+  push_cast
+  ring
+
+#check af_w7_rg_flow_and_3scale_running_matches_derived
+assert_pure_kernel af_w7_rg_flow_and_3scale_running_matches_derived
+
+/-- **Non-abelian SU(2)/SU(3) beta-function hierarchy matches inverse-coupling ordering at M_Z.**
+    Connects the derived Casimir scaling of the pure-gauge one-loop beta coefficients
+    `0 < Constructive.betaCoefficient_SUN 2 < Constructive.betaCoefficient_SUN 3`
+    (faster ultraviolet running for larger `N` in `SU(N)`) to the empirical hierarchy
+    of the three Standard Model inverse gauge couplings at `M_Z`
+    (`α₃⁻¹(M_Z) < α₂⁻¹(M_Z) < α₁⁻¹(M_Z)`) and the consistency certificates for
+    `Alpha1InvMZTest`, `Alpha2InvMZTest`, and `Alpha3InvMZTest`. -/
+theorem af_w7_ew_gut_inverse_couplings_matches_derived :
+    (0 : ℝ) < Constructive.betaCoefficient_SUN 2 ∧
+    Constructive.betaCoefficient_SUN 2 < Constructive.betaCoefficient_SUN 3 ∧
+    (alpha3_inv_mz.value : ℝ) < alpha2_inv_mz.value ∧
+    (alpha2_inv_mz.value : ℝ) < alpha1_inv_mz.value ∧
+    TestablePrediction.isConsistent (alpha := Alpha1InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha2InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha3InvMZTest) := by
+  refine ⟨Constructive.betaCoefficient_SUN_pos 2 (by norm_num), ?_, ?_,
+          coupling_ordering_at_mz, alpha1InvMZTest_consistent,
+          alpha2InvMZTest_consistent, alpha3InvMZTest_consistent⟩
+  · unfold Constructive.betaCoefficient_SUN
+    push_cast
+    exact div_lt_div_of_pos_right (by norm_num) (by positivity)
+  · simp [alpha3_inv_mz, alpha2_inv_mz]
+    norm_num
+
+#check af_w7_ew_gut_inverse_couplings_matches_derived
+assert_pure_kernel af_w7_ew_gut_inverse_couplings_matches_derived
+
+example :
+    Constructive.betaCoefficient_SUN 2 < Constructive.betaCoefficient_SUN 3 :=
+  af_w7_ew_gut_inverse_couplings_matches_derived.2.1
+
 end PhysProof

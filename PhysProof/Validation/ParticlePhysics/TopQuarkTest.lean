@@ -532,4 +532,79 @@ example :
       Set.Icc (982/1000 : ℝ) (983/1000) :=
   top_quark_yukawa_vev_identity_matches_derived.1
 
+local elab "assert_pure_kernel " n:ident : command => do
+  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
+  let axs ← Lean.collectAxioms name
+  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let extra := axs.toList.filter (fun a => !standard.contains a)
+  if !extra.isEmpty then
+    Lean.throwError "assert_pure_kernel failed: '{name}' depends on {extra}"
+
+/-- **ATLAS Run-1 top-quark combination matches derived Fermi-Yukawa and VEV-ratio bands.**
+    Proves that both the Fermi-derived Yukawa squared `2 √2 G_F m_t²` and the VEV-ratio
+    formula `2 (m_t / v)²` evaluated at the ATLAS-only 7+8 TeV combination
+    (`top_mass_atlas_7_8_tev = 172.71 GeV`) land in `[0.983, 0.985]`, conjoined with
+    `top_mass_atlas_7_8_tev_consistent` and `top_mass_all_four_overlap`. -/
+theorem top_w7_atlas_run1_yukawa_and_consistency_matches_derived :
+    2 * Real.sqrt 2 * fermiConstant_GeVm2 * ((top_mass_atlas_7_8_tev.value : ℝ)) ^ 2 ∈
+      Set.Icc (983 / 1000 : ℝ) (985 / 1000) ∧
+    2 * ((top_mass_atlas_7_8_tev.value : ℝ) / (higgs_vev.value : ℝ)) ^ 2 ∈
+      Set.Icc (983 / 1000 : ℝ) (985 / 1000) ∧
+    (top_mass_atlas_7_8_tev.consistentWith (Set.Icc (172 : ℝ) 174) ∧
+     top_mass_atlas_7_8_tev.consistentWith (Set.Icc (150 : ℝ) 200)) ∧
+    (∃ m : ℝ,
+      m ∈ top_mass_cms.interval ∧
+      m ∈ top_mass_atlas.interval ∧
+      m ∈ top_mass_atlas_7_8_tev.interval ∧
+      m ∈ top_mass_world.interval) := by
+  refine ⟨?_, ?_, top_mass_atlas_7_8_tev_consistent, top_mass_all_four_overlap⟩
+  · unfold fermiConstant_GeVm2
+    have h2lo : (14142 / 10000 : ℝ) ≤ Real.sqrt 2 := Real.le_sqrt_of_sq_le (by norm_num)
+    have h2hi : Real.sqrt 2 ≤ 14143 / 10000 := by
+      rw [show (14143 / 10000 : ℝ) = Real.sqrt ((14143 / 10000) ^ 2) from
+        (Real.sqrt_sq (by norm_num)).symm]
+      exact Real.sqrt_le_sqrt (by norm_num)
+    simp only [top_mass_atlas_7_8_tev, Set.mem_Icc]
+    push_cast
+    constructor <;> linarith
+  · simp only [top_mass_atlas_7_8_tev, higgs_vev, Set.mem_Icc]
+    norm_num
+
+#check @top_w7_atlas_run1_yukawa_and_consistency_matches_derived
+assert_no_sorry top_w7_atlas_run1_yukawa_and_consistency_matches_derived
+assert_pure_kernel top_w7_atlas_run1_yukawa_and_consistency_matches_derived
+
+/-- **Top-to-Higgs squared mass ratio matches derived Yukawa-to-quartic coupling ratio `y_t² / (4 λ)`.**
+    Proves that the tree-level coupling ratio `y_t² / (4 λ)` (where `y_t² = 2 (m_t / v)²`
+    and `λ = m_H² / (2 v²)`) equals `m_t² / m_H²` with common VEV `v` canceling out, that
+    `m_t² / m_H² ∈ [1.89, 1.91]`, and conjoins `topYukawaSq_derived_mem_band`,
+    `higgs_quartic_lambda_derived`, and the consistency certificates for `TopQuarkMassTest`
+    and `HiggsMassTest`. -/
+theorem top_w7_top_to_higgs_mass_ratio_matches_derived :
+    (2 * ((top_mass_world.value : ℝ) / (higgs_vev.value : ℝ)) ^ 2) /
+      (4 * ((higgs_mass_combined.value : ℝ) ^ 2 / (2 * (higgs_vev.value : ℝ) ^ 2))) =
+      (top_mass_world.value : ℝ) ^ 2 / (higgs_mass_combined.value : ℝ) ^ 2 ∧
+    (top_mass_world.value : ℝ) ^ 2 / (higgs_mass_combined.value : ℝ) ^ 2 ∈
+      Set.Icc (189 / 100 : ℝ) (191 / 100) ∧
+    topYukawaSq_derived ∈ Set.Icc (982 / 1000 : ℝ) (983 / 1000) ∧
+    (higgs_mass_combined.value : ℝ) ^ 2 / (2 * (higgs_vev.value : ℝ) ^ 2) ∈
+      Set.Icc (129 / 1000 : ℝ) (130 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := TopQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) := by
+  refine ⟨?_, ?_, topYukawaSq_derived_mem_band, higgs_quartic_lambda_derived,
+          topQuarkMassTest_consistent, higgsMassTest_consistent⟩
+  · simp only [top_mass_world, higgs_vev, higgs_mass_combined]
+    norm_num
+  · simp only [top_mass_world, higgs_mass_combined, Set.mem_Icc]
+    norm_num
+
+#check @top_w7_top_to_higgs_mass_ratio_matches_derived
+assert_no_sorry top_w7_top_to_higgs_mass_ratio_matches_derived
+assert_pure_kernel top_w7_top_to_higgs_mass_ratio_matches_derived
+
+example :
+    (top_mass_world.value : ℝ) ^ 2 / (higgs_mass_combined.value : ℝ) ^ 2 ∈
+      Set.Icc (189 / 100 : ℝ) (191 / 100) :=
+  top_w7_top_to_higgs_mass_ratio_matches_derived.2.1
+
 end PhysProof
