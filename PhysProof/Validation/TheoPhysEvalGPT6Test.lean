@@ -724,8 +724,47 @@ theorem a11a_and_a2d_certificates_matches_derived :
   unfold a11aRadiusSq
   nlinarith [hs]
 
+/-- On the concrete global B1 particle flow, the weighted squared momentum norm is conserved at `22`
+for all real times, and the thermostat and companion shear moments at `t = 0, 1, 2` match the
+closed-form rational solutions `(3/4, 17/31, 7/19)` and `(11/8, 11/76)`. -/
+theorem tpe_gpt6_w7_a3a_moments_and_trajectory_matches_derived :
+    (∀ t : ℝ, weightedNormSq (fun _ : Unit => 1) (fun _ => a3aFlowX t)
+      (fun _ => a3aFlowY t) (fun _ => a3aFlowZ t) = 22) ∧
+    a3aFlowAlpha 0 = 3 / 4 ∧
+    a3aFlowAlpha 1 = 17 / 31 ∧
+    a3aFlowAlpha 2 = 7 / 19 ∧
+    analyticBeta (3 / 4) (1 / 4) 0 = 11 / 8 ∧
+    analyticBeta (3 / 4) (1 / 4) 2 = 11 / 76 := by
+  refine ⟨a3a_flow_norm, a3a_flow_initial_data.1, ?_, a3a_global_flow_answer, ?_, ?_⟩
+  · rw [a3a_flow_alpha]
+    norm_num [analyticAlpha, thermostatDenominator, initialBeta]
+  · norm_num [analyticBeta, thermostatDenominator, initialBeta]
+  · norm_num [analyticBeta, thermostatDenominator, initialBeta]
+
+/-- In A11a, the positive-sign root `a11aRadiusSq` lies strictly in `(14/3, 16/3)` while the smaller
+root gives a negative `ellSq`, and in A2d the simplex saddle strategies `(a2dPStar, a2dQStar)`
+enforce the exact minimax value `2/3`. -/
+theorem tpe_gpt6_w7_a11a_root_selection_and_a2d_bounds_matches_derived :
+    (14 / 3 : ℝ) < a11aRadiusSq ∧ a11aRadiusSq < 16 / 3 ∧
+    0 < a11aEllSq ∧
+    (¬ normalizedCurvature 3 ∧ ¬ normalizedCurvature 2) ∧
+    (∀ q, a2dSimplex q → a2dExpectedPayoff a2dPStar q = 2 / 3) ∧
+    (∀ p, a2dSimplex p → a2dExpectedPayoff p a2dQStar ≤ 2 / 3) := by
+  have h3 : (3 : ℝ) < Real.sqrt 13 := by
+    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 3)]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have h4 : Real.sqrt 13 < 4 := by
+    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 4)]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  refine ⟨?_, ?_, a11a_real_coefficient_certificate.2.1, a11a_domain_mismatch,
+    a2d_maximizer_constant_payoff, a2d_minimizer_upper_bound⟩
+  · unfold a11aRadiusSq; linarith
+  · unfold a11aRadiusSq; linarith
+
 #check @a3a_global_flow_bracket_matches_derived
 #check @a11a_and_a2d_certificates_matches_derived
+#check @tpe_gpt6_w7_a3a_moments_and_trajectory_matches_derived
+#check @tpe_gpt6_w7_a11a_root_selection_and_a2d_bounds_matches_derived
 
 /-! Every theorem is checked transitively for admitted gaps and nonstandard axioms. -/
 
@@ -821,6 +860,10 @@ assert_no_sorry a3a_global_flow_bracket_matches_derived
 assert_pure_kernel a3a_global_flow_bracket_matches_derived
 assert_no_sorry a11a_and_a2d_certificates_matches_derived
 assert_pure_kernel a11a_and_a2d_certificates_matches_derived
+assert_no_sorry tpe_gpt6_w7_a3a_moments_and_trajectory_matches_derived
+assert_pure_kernel tpe_gpt6_w7_a3a_moments_and_trajectory_matches_derived
+assert_no_sorry tpe_gpt6_w7_a11a_root_selection_and_a2d_bounds_matches_derived
+assert_pure_kernel tpe_gpt6_w7_a11a_root_selection_and_a2d_bounds_matches_derived
 
 #print axioms a2d_saddle_certificate
 
