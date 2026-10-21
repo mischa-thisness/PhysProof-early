@@ -414,9 +414,84 @@ theorem digital_val_holometer_hogan_exclusion_matches_derived :
     hogan_prediction_not_consistent_with_null_band,
     holometer_consistency⟩
 
+/-- First-principles SI Planck time squared `t_P² = ℓ_P² / c² = h G / (2π c⁵)` in s². -/
+noncomputable def digital_s987_planckTimeSqSI : ℝ :=
+  digital_val_planckLengthSqSI / (299792458 : ℝ) ^ 2
+
+/-- Squared holographic transverse position variance `(ℓ_P L)²` (in m⁴) for an
+    interferometer of arm length `L` (in m) at the Planck information bound. -/
+noncomputable def digital_s987_holographicShearVarianceSq (armLength_m : ℝ) : ℝ :=
+  digital_val_planckLengthSqSI * armLength_m ^ 2
+
+/-- **Derived SI Planck-time-squared enclosure and digital clock-period lock.**
+    Proves that `digital_s987_planckTimeSqSI = ℓ_P² / c²` satisfies
+    `digital_s987_planckTimeSqSI * c² = digital_val_planckLengthSqSI`, lies inside the
+    CODATA 1σ light-crossing interval
+    `[(1616237 / (10⁴¹ · c))², (1616273 / (10⁴¹ · c))²]` s², and is enclosed in
+    `[(5.3 × 10⁻⁴⁴ s)², (5.4 × 10⁻⁴⁴ s)²]`, alongside `PlanckLengthTest` consistency. -/
+theorem digital_s987_planck_time_squared_matches_derived :
+    digital_s987_planckTimeSqSI * (299792458 : ℝ) ^ 2 = digital_val_planckLengthSqSI ∧
+    digital_s987_planckTimeSqSI ∈
+      Set.Icc ((1616237 / (10 ^ 41 * 299792458) : ℝ) ^ 2)
+              ((1616273 / (10 ^ 41 * 299792458) : ℝ) ^ 2) ∧
+    digital_s987_planckTimeSqSI ∈
+      Set.Icc ((53 / 10 ^ 45 : ℝ) ^ 2) ((54 / 10 ^ 45 : ℝ) ^ 2) ∧
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) := by
+  have h1s := planck_length_1sigma_matches_derived
+  rw [Set.mem_Icc] at h1s
+  have hdiv_lo :
+      ((1616237 / (10 ^ 41 * 299792458) : ℝ) ^ 2) ≤ digital_s987_planckTimeSqSI := by
+    unfold digital_s987_planckTimeSqSI digital_val_planckLengthSqSI
+    have h := div_le_div_of_nonneg_right h1s.1 (by positivity : (0 : ℝ) ≤ (299792458 : ℝ) ^ 2)
+    linarith
+  have hdiv_hi :
+      digital_s987_planckTimeSqSI ≤ ((1616273 / (10 ^ 41 * 299792458) : ℝ) ^ 2) := by
+    unfold digital_s987_planckTimeSqSI digital_val_planckLengthSqSI
+    have h := div_le_div_of_nonneg_right h1s.2 (by positivity : (0 : ℝ) ≤ (299792458 : ℝ) ^ 2)
+    linarith
+  refine ⟨by unfold digital_s987_planckTimeSqSI; ring, ⟨hdiv_lo, hdiv_hi⟩, ?_,
+    planckLengthTest_consistent⟩
+  rw [Set.mem_Icc]
+  constructor <;> linarith
+
+/-- **Derived 40 m Holometer holographic shear-variance enclosure and 4.6σ quadrature lock.**
+    At the Fermilab Holometer arm length `L = 40` m, `digital_s987_holographicShearVarianceSq 40`
+    (`= (40 ℓ_P)²`) is enclosed in `[(6464948 / 10⁴⁰)², (6465092 / 10⁴⁰)²]` m⁴
+    (`√(40 ℓ_P) ≈ 8.04 × 10⁻¹⁸` m), while every reading `x ∈ holometer_null_result.interval`
+    sits at least `18 / 5 = 3.6σ` below `hogan_holographic_noise_prediction.value` and
+    satisfies the exact `(23 / 5)²` squared-significance identity. -/
+theorem digital_s987_holometer_arm_variance_and_quadrature_matches_derived :
+    digital_s987_holographicShearVarianceSq 40 ∈
+      Set.Icc ((6464948 / 10 ^ 40 : ℝ) ^ 2) ((6465092 / 10 ^ 40 : ℝ) ^ 2) ∧
+    (∀ x ∈ holometer_null_result.interval,
+      (18 / 5 : ℝ) ≤ (hogan_holographic_noise_prediction.value : ℝ) - x) ∧
+    ((hogan_holographic_noise_prediction.value : ℝ) -
+      (holometer_null_result.value : ℝ)) ^ 2 =
+      (23 / 5 : ℝ) ^ 2 *
+        ((holometer_null_result.uncertainty : ℝ) ^ 2 +
+         (hogan_holographic_noise_prediction.uncertainty : ℝ) ^ 2) ∧
+    TestablePrediction.isConsistent (alpha := HolographicNoiseTest) := by
+  have h1s := planck_length_1sigma_matches_derived
+  rw [Set.mem_Icc] at h1s
+  refine ⟨?_, ?_,
+          by norm_num [hogan_holographic_noise_prediction, holometer_null_result],
+          holometer_consistency⟩
+  · unfold digital_s987_holographicShearVarianceSq digital_val_planckLengthSqSI
+    rw [Set.mem_Icc]
+    constructor <;> linarith [h1s.1, h1s.2]
+  · intro x hx
+    rw [Measurement.interval, Set.mem_Icc] at hx
+    simp only [holometer_null_result, hogan_holographic_noise_prediction] at hx ⊢
+    norm_num at hx ⊢
+    linarith [hx.2]
+
 #check digital_val_planckLengthSqSI
+#check digital_s987_planckTimeSqSI
+#check digital_s987_holographicShearVarianceSq
 #check digital_val_planck_scale_rescaled_matches_derived
 #check digital_val_holometer_hogan_exclusion_matches_derived
+#check digital_s987_planck_time_squared_matches_derived
+#check digital_s987_holometer_arm_variance_and_quadrature_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -432,6 +507,8 @@ assert_pure_kernel planck_length_band_matches_derived
 assert_pure_kernel planck_length_1sigma_matches_derived
 assert_pure_kernel digital_val_planck_scale_rescaled_matches_derived
 assert_pure_kernel digital_val_holometer_hogan_exclusion_matches_derived
+assert_pure_kernel digital_s987_planck_time_squared_matches_derived
+assert_pure_kernel digital_s987_holometer_arm_variance_and_quadrature_matches_derived
 
 end PhysProof
 

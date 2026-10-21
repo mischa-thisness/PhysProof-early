@@ -175,13 +175,105 @@ theorem hawk_rad_w6_gw150914_central_bracket_matches_derived :
   simp only [gw150914_energy_radiated]
   constructor <;> norm_num
 
+/-- Minimum Schwarzschild remnant mass `m_{f,min} = √(m₁² + m₂²)` permitted by the
+    Hawking area theorem `m₁² + m₂² ≤ mf²`. -/
+def hawk_rad_s987_minRemnantMass (m₁ m₂ : ℝ) : ℝ :=
+  Real.sqrt (m₁ ^ 2 + m₂ ^ 2)
+
+/-- Rationalized conjugate identity for the Hawking radiated-energy bound:
+    for all `m₁, m₂ : ℝ`,
+    `radiatedEnergyBound m₁ m₂ * (m₁ + m₂ + √(m₁² + m₂²)) = 2 * m₁ * m₂`
+    (which equals `2088` for GW150914's central masses `36` and `29`), while
+    the GW150914 radiated energy fraction `E / (36 + 29)` across
+    `E ∈ gw150914_energy_radiated.interval` (`[2.5, 3.5]`) lies in
+    `[1 / 26, 7 / 130]` (`[3.84%, 5.38%]`), strictly below the central-mass
+    Hawking efficiency ceiling `radiatedEnergyBound 36 29 / 65 ∈ [93 / 325, 94 / 325]`. -/
+theorem hawk_rad_s987_conjugate_identity_and_efficiency_matches_derived :
+    (∀ m₁ m₂ : ℝ,
+      radiatedEnergyBound m₁ m₂ * (m₁ + m₂ + Real.sqrt (m₁ ^ 2 + m₂ ^ 2)) =
+        2 * m₁ * m₂) ∧
+    radiatedEnergyBound 36 29 * (36 + 29 + Real.sqrt ((36 : ℝ) ^ 2 + 29 ^ 2)) = 2088 ∧
+    radiatedEnergyBound 36 29 / (36 + 29) ∈ Set.Icc (93 / 325 : ℝ) (94 / 325) ∧
+    (∀ E ∈ gw150914_energy_radiated.interval,
+      E / (36 + 29) ∈ Set.Icc (1 / 26 : ℝ) (7 / 130) ∧
+      E / (36 + 29) < radiatedEnergyBound 36 29 / (36 + 29)) := by
+  have hconj : ∀ m₁ m₂ : ℝ,
+      radiatedEnergyBound m₁ m₂ * (m₁ + m₂ + Real.sqrt (m₁ ^ 2 + m₂ ^ 2)) =
+        2 * m₁ * m₂ := by
+    intro m₁ m₂
+    calc radiatedEnergyBound m₁ m₂ * (m₁ + m₂ + Real.sqrt (m₁ ^ 2 + m₂ ^ 2))
+        = (m₁ + m₂) ^ 2 - Real.sqrt (m₁ ^ 2 + m₂ ^ 2) ^ 2 := by
+          unfold radiatedEnergyBound; ring
+      _ = (m₁ + m₂) ^ 2 - (m₁ ^ 2 + m₂ ^ 2) := by
+          rw [Real.sq_sqrt (by positivity)]
+      _ = 2 * m₁ * m₂ := by ring
+  have hbr := hawk_rad_w6_gw150914_central_bracket_matches_derived.1
+  simp only [gw150914_primary_initial_mass, gw150914_secondary_initial_mass] at hbr
+  push_cast at hbr
+  rw [Set.mem_Icc] at hbr
+  refine ⟨hconj, by linear_combination hconj 36 29, ?_, ?_⟩
+  · rw [Set.mem_Icc]
+    constructor <;> linarith [hbr.1, hbr.2]
+  · intro E hE
+    rw [Measurement.interval, Set.mem_Icc] at hE
+    simp only [gw150914_energy_radiated] at hE
+    refine ⟨?_, by linarith [hE.2, hbr.1]⟩
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hE.1, hE.2]
+
+/-- The minimum remnant mass `hawk_rad_s987_minRemnantMass m₁ m₂ = √(m₁² + m₂²)`
+    satisfies `m₁ + m₂ = hawk_rad_s987_minRemnantMass m₁ m₂ + radiatedEnergyBound m₁ m₂`,
+    saturates the Schwarzschild area theorem
+    `schwarzschildHorizonArea (hawk_rad_s987_minRemnantMass m₁ m₂) =
+      schwarzschildHorizonArea m₁ + schwarzschildHorizonArea m₂`,
+    lies in `[231 / 5, 232 / 5]` (`[46.2, 46.4] M_sun`) for GW150914's central
+    initial masses `(36, 29)`, and sits at least `12.1 M_sun` below every
+    remnant mass `mf ∈ gw150914_final_mass.interval` (`[58.5, 65.9] M_sun`). -/
+theorem hawk_rad_s987_min_remnant_mass_and_horizon_area_matches_derived :
+    (∀ m₁ m₂ : ℝ,
+      hawk_rad_s987_minRemnantMass m₁ m₂ + radiatedEnergyBound m₁ m₂ = m₁ + m₂ ∧
+      schwarzschildHorizonArea (hawk_rad_s987_minRemnantMass m₁ m₂) =
+        schwarzschildHorizonArea m₁ + schwarzschildHorizonArea m₂) ∧
+    hawk_rad_s987_minRemnantMass
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) ∈ Set.Icc (231 / 5 : ℝ) (232 / 5) ∧
+    (∀ mf ∈ gw150914_final_mass.interval,
+      121 / 10 ≤ mf - hawk_rad_s987_minRemnantMass
+        (gw150914_primary_initial_mass.value : ℝ)
+        (gw150914_secondary_initial_mass.value : ℝ)) := by
+  have hbr := hawk_rad_w6_gw150914_central_bracket_matches_derived.1
+  simp only [gw150914_primary_initial_mass, gw150914_secondary_initial_mass] at hbr ⊢
+  push_cast at hbr ⊢
+  rw [Set.mem_Icc] at hbr
+  have hsum_id : hawk_rad_s987_minRemnantMass 36 29 = 65 - radiatedEnergyBound 36 29 := by
+    unfold hawk_rad_s987_minRemnantMass radiatedEnergyBound
+    ring
+  refine ⟨?_, ?_, ?_⟩
+  · intro m₁ m₂
+    refine ⟨by unfold hawk_rad_s987_minRemnantMass radiatedEnergyBound; ring, ?_⟩
+    unfold hawk_rad_s987_minRemnantMass schwarzschildHorizonArea schwarzschildRadius
+    calc 4 * Real.pi * (2 * Real.sqrt (m₁ ^ 2 + m₂ ^ 2)) ^ 2
+        = 16 * Real.pi * Real.sqrt (m₁ ^ 2 + m₂ ^ 2) ^ 2 := by ring
+      _ = 16 * Real.pi * (m₁ ^ 2 + m₂ ^ 2) := by rw [Real.sq_sqrt (by positivity)]
+      _ = 4 * Real.pi * (2 * m₁) ^ 2 + 4 * Real.pi * (2 * m₂) ^ 2 := by ring
+  · rw [hsum_id, Set.mem_Icc]
+    constructor <;> linarith [hbr.1, hbr.2]
+  · intro mf hmf
+    rw [Measurement.interval, Set.mem_Icc] at hmf
+    simp only [gw150914_final_mass] at hmf
+    rw [hsum_id]
+    linarith [hmf.1, hbr.1]
+
 #check radiatedEnergy_le_of_mass_area
 #check hawkingRadiatedEnergyTest_consistent
 #check radiatedEnergyBound_equal_mass
+#check hawk_rad_s987_minRemnantMass
 #check hawking_equal_mass_efficiency_matches_derived
 #check hawking_gw150914_energy_bound_matches_derived
 #check hawk_rad_w6_gw150914_interval_robustness_matches_derived
 #check hawk_rad_w6_gw150914_central_bracket_matches_derived
+#check hawk_rad_s987_conjugate_identity_and_efficiency_matches_derived
+#check hawk_rad_s987_min_remnant_mass_and_horizon_area_matches_derived
 example : (3 : ℝ) ≤ radiatedEnergyBound 36 29 := by
   have h := gw150914_energy_endpoint_le_bound (m₁ := 36) (m₂ := 29)
     (by norm_num) (by norm_num)
@@ -195,4 +287,6 @@ assert_pure_kernel hawking_equal_mass_efficiency_matches_derived
 assert_pure_kernel hawking_gw150914_energy_bound_matches_derived
 assert_pure_kernel hawk_rad_w6_gw150914_interval_robustness_matches_derived
 assert_pure_kernel hawk_rad_w6_gw150914_central_bracket_matches_derived
+assert_pure_kernel hawk_rad_s987_conjugate_identity_and_efficiency_matches_derived
+assert_pure_kernel hawk_rad_s987_min_remnant_mass_and_horizon_area_matches_derived
 end PhysProof.Holography
