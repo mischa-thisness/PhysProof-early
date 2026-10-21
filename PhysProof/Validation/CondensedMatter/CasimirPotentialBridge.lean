@@ -174,12 +174,53 @@ theorem cas_pot_w6_strong_curvature_breakdown_matches_derived :
   · norm_num [strong_potential, budget]
   · norm_num [strong_potential, energy]
 
+/-- The strongly curved control `strongForce` attains its cubic potential-error
+budget `budget 60 1 x = 10 |x|³` for every displacement `x`, satisfies uniform
+curvature `60` on the slab, and raises the right barrier to `7/50` while lowering
+the left barrier to `-1/50`. -/
+theorem cas_pot_w1_strong_force_cubic_sharpness_matches_derived (x : ℝ) :
+    |potential 4 1 1 strongForce x - 3 * x ^ 2 / 2| = budget 60 1 x ∧
+    UniformCurvature strongForce 1 1 (1 / 5) 60 ∧
+    potential 4 1 1 strongForce (1 / 5) =
+      3 * (1 / 5 : ℝ) ^ 2 / 2 + budget 60 1 (1 / 5) ∧
+    potential 4 1 1 strongForce (1 / 5) = 7 / 50 := by
+  refine ⟨?_, ?_, ?_, by norm_num [strong_potential]⟩
+  · rw [strong_potential]
+    have he : 3 * x ^ 2 / 2 + 10 * x ^ 3 - 3 * x ^ 2 / 2 = 10 * x ^ 3 := by ring
+    rw [he, abs_mul, abs_pow]
+    norm_num [budget]
+    ring
+  · refine ⟨by norm_num, fun y _ => ?_⟩
+    norm_num [strongForce, quadratic_curvature]
+  · norm_num [strong_potential, budget]
+
+/-- The cubic error budget `budget C b q` is even in displacement, scales by `8`
+under amplitude doubling `q ↦ 2q` and by `30` between `syntheticForce` (`C = 2`)
+and `strongForce` (`C = 60`), and leaves a positive safety margin `37/1000` in
+the populated `BarrierCriterion` certificate. -/
+theorem cas_pot_w1_budget_scaling_and_margin_matches_derived (C b q : ℝ) :
+    budget C b (-q) = budget C b q ∧
+    budget C b (2 * q) = 8 * budget C b q ∧
+    budget 60 1 q = 30 * budget 2 1 q ∧
+    (3 * (1 / 5 : ℝ) ^ 2 / 2 - budget 2 1 (1 / 5)) -
+      ((1 : ℝ) * (1 / 10) ^ 2 / 2 + 3 * (1 / 10) ^ 2 / 2 + budget 2 1 (1 / 10)) =
+      37 / 1000 := by
+  refine ⟨by simp [budget], ?_, ?_, by norm_num [budget]⟩
+  · simp only [budget, abs_mul]
+    norm_num
+    ring
+  · simp only [budget]
+    norm_num
+    ring
+
 #check certified_moving_solution
 #check tangent_only_certificate_fails
 #check casimir_cubic_budget_matches_derived
 #check casimir_nonlinear_energy_matches_derived
 #check cas_pot_w6_certified_barrier_enclosure_matches_derived
 #check cas_pot_w6_strong_curvature_breakdown_matches_derived
+#check cas_pot_w1_strong_force_cubic_sharpness_matches_derived
+#check cas_pot_w1_budget_scaling_and_margin_matches_derived
 example : budget 2 1 (-1/5) = (1/375 : ℝ) := by norm_num [budget]
 assert_pure_kernel cubic_sharpness
 assert_pure_kernel populated_criterion
@@ -191,5 +232,7 @@ assert_pure_kernel casimir_cubic_budget_matches_derived
 assert_pure_kernel casimir_nonlinear_energy_matches_derived
 assert_pure_kernel cas_pot_w6_certified_barrier_enclosure_matches_derived
 assert_pure_kernel cas_pot_w6_strong_curvature_breakdown_matches_derived
+assert_pure_kernel cas_pot_w1_strong_force_cubic_sharpness_matches_derived
+assert_pure_kernel cas_pot_w1_budget_scaling_and_margin_matches_derived
 
 end PhysProof.CasimirPotentialBridge

@@ -823,6 +823,67 @@ theorem charge_and_unitarity_dimensions :
 #check exact_unitarity_at_direct_precision_falsified
 #check charge_and_unitarity_dimensions
 
+/-- **Derived Standard Model β-decay charge conservation, chirality-blind charge assignments, and Lyttleton–Bondi refutation lock.**
+    Connects the chirality-blindness of `electricCharge` (`electricCharge_chirality_blind`),
+    the exact proton charge `Q(uud) = +1`, electron charge `Q(e) = −1`, and neutrino
+    charge `Q(ν_L) = 0`, and the exact β-decay charge-balance identity
+    `neutronChargeSM = hydrogenChargeSM + Q(ν_L)` to the consistency certificates of
+    `NeutronChargeTest` and `MatterNeutralityTest` and the refutations of the
+    Lyttleton–Bondi charge-excess cosmology. -/
+theorem charge_unitarity_w6_beta_decay_charge_conservation_matches_derived :
+    (electricCharge .quarkDoubletL (1 / 2) = electricCharge .upQuarkR 0 ∧
+     electricCharge .quarkDoubletL (-(1 / 2)) = electricCharge .downQuarkR 0 ∧
+     electricCharge .leptonDoubletL (-(1 / 2)) = electricCharge .electronR 0) ∧
+    2 * electricCharge .quarkDoubletL (1 / 2) + electricCharge .quarkDoubletL (-(1 / 2)) = 1 ∧
+    electricCharge .electronR 0 = -1 ∧
+    electricCharge .leptonDoubletL (1 / 2) = 0 ∧
+    neutronChargeSM = hydrogenChargeSM + electricCharge .leptonDoubletL (1 / 2) ∧
+    TestablePrediction.isConsistent (alpha := NeutronChargeTest) ∧
+    TestablePrediction.isConsistent (alpha := MatterNeutralityTest) ∧
+    ¬ matter_neutrality.consistentWith (Set.Ici (1000 : ℝ)) ∧
+    ¬ neutron_charge.consistentWith (Set.Ici (1000 : ℝ)) :=
+  ⟨electricCharge_chirality_blind,
+   by norm_num [electricCharge, hypercharge],
+   by norm_num [electricCharge, hypercharge],
+   by norm_num [electricCharge, hypercharge],
+   by norm_num [neutronChargeSM, hydrogenChargeSM, electricCharge, hypercharge],
+   neutronChargeTest_consistent,
+   matterNeutralityTest_consistent,
+   matter_neutrality_not_consistent_with_charge_excess,
+   neutron_charge_not_consistent_with_charge_excess⟩
+
+/-- **Derived `U(4)` partial-row ceiling, `16/7` Cabibbo-angle anomaly pull, and LEP luminosity resolution lock.**
+    Connects the four-generation partial-row ceiling `∑_{j<3} ‖U₀ⱼ‖² ≤ 1`
+    (`unitary4_row1_partial_normsq_le_one`), the exact `16/7` pull of the direct
+    CKM first-row sum (`ckm_direct_row1_pull_eq`), its 2σ exclusion and 3σ inclusion of `1`,
+    its 1σ disjointness from the unitarity-imposed global fit (`ckm_direct_disjoint_from_fit`),
+    and the resolution of the historic LEP `N_ν` deficit (`lep_nnu_deficit_resolved_by_luminosity_correction`)
+    alongside the refutation of a fourth light neutrino species. -/
+theorem charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived :
+    (∀ U : Matrix.unitaryGroup (Fin 4) ℂ,
+      (∑ j : Fin 3, ‖(U : Matrix (Fin 4) (Fin 4) ℂ) 0 (Fin.castSucc j)‖ ^ 2) ≤ 1) ∧
+    (1 - ckm_row1_direct_sum.value) / ckm_row1_direct_sum.uncertainty = 16 / 7 ∧
+    (1 : ℝ) ∉ Set.Icc
+      ((ckm_row1_direct_sum.value : ℝ) - 2 * ckm_row1_direct_sum.uncertainty)
+      ((ckm_row1_direct_sum.value : ℝ) + 2 * ckm_row1_direct_sum.uncertainty) ∧
+    (1 : ℝ) ∈ Set.Icc
+      ((ckm_row1_direct_sum.value : ℝ) - 3 * ckm_row1_direct_sum.uncertainty)
+      ((ckm_row1_direct_sum.value : ℝ) + 3 * ckm_row1_direct_sum.uncertainty) ∧
+    ckm_row1_direct_sum.disjointFrom ckm_row1_sum_sq ∧
+    ((3 : ℝ) ∉ neutrino_generations_lep.interval ∧
+     (3 : ℝ) ∈ neutrino_generations_lep_corrected.interval) ∧
+    ¬ neutrino_generations_lep_corrected.consistentWith (Set.Ioo (7 / 2 : ℝ) (9 / 2)) :=
+  ⟨unitary4_row1_partial_normsq_le_one,
+   ckm_direct_row1_pull_eq,
+   unitarity_point_not_mem_ckm_direct_2sigma,
+   unitarity_point_mem_ckm_direct_3sigma,
+   ckm_direct_disjoint_from_fit,
+   lep_nnu_deficit_resolved_by_luminosity_correction,
+   neutrino_count_corrected_not_consistent_with_four⟩
+
+#check charge_unitarity_w6_beta_decay_charge_conservation_matches_derived
+#check charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived
+
 /-- Concrete instance (Core Principle 6): the derived neutron charge, cast to `ℝ`, is
     the real number `0`, and it sits in the PDG interval. -/
 example : ((neutronChargeSM : ℚ) : ℝ) ∈ neutron_charge.interval :=
@@ -873,6 +934,8 @@ assert_no_sorry neutrino_count_corrected_not_consistent_with_four
 assert_no_sorry fourth_light_neutrino_falsified
 assert_no_sorry exact_unitarity_at_direct_precision_falsified
 assert_no_sorry charge_and_unitarity_dimensions
+assert_no_sorry charge_unitarity_w6_beta_decay_charge_conservation_matches_derived
+assert_no_sorry charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived
 assert_pure_kernel electricCharge_chirality_blind
 assert_pure_kernel neutronChargeSM_eq_zero
 assert_pure_kernel hydrogenChargeSM_eq_zero
@@ -906,5 +969,7 @@ assert_pure_kernel neutrino_count_corrected_not_consistent_with_four
 assert_pure_kernel fourth_light_neutrino_falsified
 assert_pure_kernel exact_unitarity_at_direct_precision_falsified
 assert_pure_kernel charge_and_unitarity_dimensions
+assert_pure_kernel charge_unitarity_w6_beta_decay_charge_conservation_matches_derived
+assert_pure_kernel charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived
 end PhysProof
 -- ============================================================

@@ -619,6 +619,82 @@ theorem cmb_w5_reduced_hubble_intervals_matches_derived :
     unfold cmb_w5_reducedHubble
     linarith [hp.2, hs.1]
 
+/-- Cubed acceleration-transition scale factor `(1 + z_acc)³ = 2 Ω_Λ / (1 - Ω_Λ)`
+    in a spatially flat ΛCDM universe (`ρ_m(z_acc) = 2 ρ_Λ`, so `ä(z_acc) = 0`). -/
+noncomputable def cmb_s987_accelTransitionCubed (omega_lambda : ℝ) : ℝ :=
+  2 * omega_lambda / (1 - omega_lambda)
+
+/-- Physical dark-energy density parameter `Ω_Λ h² = Ω_Λ · (H₀ / 100)²`. -/
+noncomputable def cmb_s987_physicalDarkEnergy (omega_lambda H0 : ℝ) : ℝ :=
+  omega_lambda * (cmb_w5_reducedHubble H0) ^ 2
+
+/-- At the critical deceleration-to-acceleration boundary `Ω_Λ = 1 / 3`,
+    `flatLCDMDeceleration (1 / 3) = 0` and `cmb_s987_accelTransitionCubed (1 / 3) = 1`
+    (`z_acc = 0`), while across the Planck 2018 1σ interval `dark_energy_density.interval`
+    (`[0.6774, 0.6920]`), `(1 + z_acc)³` is enclosed in `[6774 / 1613, 346 / 77] ⊆ [4.19, 4.50]`,
+    pinning the cosmic acceleration onset redshift to `z_acc ∈ [0.60, 0.66]`, with
+    `DarkEnergyTest` consistent. -/
+theorem cmb_s987_acceleration_transition_matches_derived :
+    flatLCDMDeceleration (1 / 3) = 0 ∧
+    cmb_s987_accelTransitionCubed (1 / 3) = 1 ∧
+    (∀ ω ∈ dark_energy_density.interval,
+      cmb_s987_accelTransitionCubed ω ∈ Set.Icc (6774 / 1613 : ℝ) (346 / 77) ∧
+      ((16 / 10 : ℝ) ^ 3 < cmb_s987_accelTransitionCubed ω ∧
+       cmb_s987_accelTransitionCubed ω < (166 / 100 : ℝ) ^ 3)) ∧
+    TestablePrediction.isConsistent (alpha := DarkEnergyTest) := by
+  refine ⟨by unfold flatLCDMDeceleration; norm_num,
+          by unfold cmb_s987_accelTransitionCubed; norm_num,
+          ?_, darkEnergyTest_consistent⟩
+  intro ω hω
+  rw [Measurement.interval, Set.mem_Icc] at hω
+  simp only [dark_energy_density] at hω
+  unfold cmb_s987_accelTransitionCubed
+  have hden_pos : (0 : ℝ) < 1 - ω := by linarith [hω.2]
+  have hlo : (6774 / 1613 : ℝ) ≤ 2 * ω / (1 - ω) := by
+    rw [le_div_iff₀ hden_pos]; linarith [hω.1]
+  have hhi : 2 * ω / (1 - ω) ≤ (346 / 77 : ℝ) := by
+    rw [div_le_iff₀ hden_pos]; linarith [hω.2]
+  refine ⟨⟨hlo, hhi⟩, ?_, ?_⟩ <;> linarith
+
+/-- Across the Planck 2018 1σ intervals `dark_energy_density.interval` (`[0.6774, 0.6920]`)
+    and `hubble_planck.interval` (`[66.82, 67.90]`), the physical dark-energy density
+    `cmb_s987_physicalDarkEnergy ω H_p = Ω_Λ h²` lies inside `[0.302, 0.320]`, while for
+    every `T0 ∈ cmb_temperature.interval` (`[2.7249, 2.7261]` K), the matter-radiation
+    equality CMB temperature `cmbRedshiftTemperature T0 3402` (`z_eq = 3402`) lies in
+    `[9272.8347, 9276.9183]` K, alongside `CMBTemperatureTest` and `HubblePlanckTest`
+    consistency. -/
+theorem cmb_s987_physical_dark_energy_and_equality_temp_matches_derived :
+    (∀ ω ∈ dark_energy_density.interval, ∀ H_p ∈ hubble_planck.interval,
+      cmb_s987_physicalDarkEnergy ω H_p ∈ Set.Icc (302 / 1000 : ℝ) (320 / 1000)) ∧
+    (∀ T0 ∈ cmb_temperature.interval,
+      cmbRedshiftTemperature T0 3402 ∈ Set.Icc (92728347 / 10000 : ℝ) (92769183 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := CMBTemperatureTest) ∧
+    TestablePrediction.isConsistent (alpha := HubblePlanckTest) := by
+  refine ⟨?_, ?_, cmbTemperatureTest_consistent, hubblePlanckTest_consistent⟩
+  · intro ω hω H_p hp
+    rw [Measurement.interval, Set.mem_Icc] at hω hp
+    simp only [dark_energy_density] at hω
+    simp only [hubble_planck] at hp
+    unfold cmb_s987_physicalDarkEnergy cmb_w5_reducedHubble
+    have hsq_lo : (6682 / 10000 : ℝ) ^ 2 ≤ (H_p / 100) ^ 2 :=
+      pow_le_pow_left₀ (by norm_num) (by linarith [hp.1]) 2
+    have hsq_hi : (H_p / 100) ^ 2 ≤ (6790 / 10000 : ℝ) ^ 2 :=
+      pow_le_pow_left₀ (by linarith [hp.1]) (by linarith [hp.2]) 2
+    have hω_lo : (6774 / 10000 : ℝ) ≤ ω := by linarith [hω.1]
+    have hω_hi : ω ≤ (6920 / 10000 : ℝ) := by linarith [hω.2]
+    have hmul_lo : (6774 / 10000 : ℝ) * (6682 / 10000) ^ 2 ≤ ω * (H_p / 100) ^ 2 :=
+      mul_le_mul hω_lo hsq_lo (by positivity) (by linarith [hω_lo])
+    have hmul_hi : ω * (H_p / 100) ^ 2 ≤ (6920 / 10000 : ℝ) * (6790 / 10000) ^ 2 :=
+      mul_le_mul hω_hi hsq_hi (by positivity) (by norm_num)
+    rw [Set.mem_Icc]
+    constructor <;> linarith
+  · intro T0 hT0
+    rw [Measurement.interval, Set.mem_Icc] at hT0
+    simp only [cmb_temperature] at hT0
+    unfold cmbRedshiftTemperature
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hT0.1, hT0.2]
+
 example : flatLCDMDeceleration (2 / 3) = -1 / 2 := by
   unfold flatLCDMDeceleration; norm_num
 
@@ -630,14 +706,20 @@ example : cmb_w5_matterToDarkEnergyRatio (2 / 3) = 1 / 2 :=
 #check cmbRedshiftTemperature
 #check cmb_w5_matterToDarkEnergyRatio
 #check cmb_w5_reducedHubble
+#check cmb_s987_accelTransitionCubed
+#check cmb_s987_physicalDarkEnergy
 #check cmb_flat_lcdm_deceleration_matches_derived
 #check cmb_recombination_and_hubble_tension_matches_derived
 #check cmb_w5_matter_dark_energy_ratio_matches_derived
 #check cmb_w5_reduced_hubble_intervals_matches_derived
+#check cmb_s987_acceleration_transition_matches_derived
+#check cmb_s987_physical_dark_energy_and_equality_temp_matches_derived
 
 assert_pure_kernel cmb_flat_lcdm_deceleration_matches_derived
 assert_pure_kernel cmb_recombination_and_hubble_tension_matches_derived
 assert_pure_kernel cmb_w5_matter_dark_energy_ratio_matches_derived
 assert_pure_kernel cmb_w5_reduced_hubble_intervals_matches_derived
+assert_pure_kernel cmb_s987_acceleration_transition_matches_derived
+assert_pure_kernel cmb_s987_physical_dark_energy_and_equality_temp_matches_derived
 
 end PhysProof

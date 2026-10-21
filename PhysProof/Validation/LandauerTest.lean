@@ -657,9 +657,92 @@ theorem landauer_w5_room_temp_joule_bound_matches_derived :
 example : landauerCompatible landauer_erasure_jun.value :=
   landauer_w5_jun_encoding_and_discharge_matches_derived.1
 
+/-- Generalized incomplete-erasure heat floor in units of $k_B T$ for reset
+    success probability $r \in (0, 1]$ (Bérut et al. 2012, Eq. 1):
+    $$\frac{\langle Q \rangle_{\min}}{k_B T} = \ln 2 + r \ln r + (1 - r) \ln (1 - r).$$
+    At unbiased no-erasure ($r = 1/2$) the floor vanishes; at complete erasure
+    ($r = 1$, using the convention $0 \ln 0 = 0$ built into `Real.log 0 = 0`)
+    it recovers the exact Landauer limit $\ln 2$. -/
+noncomputable def landauer_w6_generalizedFloorKT (r : ℝ) : ℝ :=
+  Real.log 2 + r * Real.log r + (1 - r) * Real.log (1 - r)
+
+/-- Derived comparison 5 (Incomplete-erasure binary-entropy floor and rule bridge):
+    Proves that the generalized incomplete-erasure floor `landauer_w6_generalizedFloorKT r`
+    vanishes identically at $r = 1/2$ ($\ln 2 + \frac{1}{2}\ln(1/2) + \frac{1}{2}\ln(1/2) = 0$),
+    evaluates to the exact Landauer limit $\ln 2$ at complete reset $r = 1$,
+    normalizes to `1` in units of $k_B T \ln 2$, matches the rule-based prediction
+    `landauer_instance_bound_matches_rule`, and lies inside both the Jun 2014 and
+    Bérut 2012 experimental intervals. -/
+theorem landauer_w6_incomplete_erasure_entropy_and_bound_rule_matches_derived :
+    landauer_w6_generalizedFloorKT (1 / 2) = 0 ∧
+    landauer_w6_generalizedFloorKT 1 = Real.log 2 ∧
+    landauer_w6_generalizedFloorKT 1 / Real.log 2 = 1 ∧
+    (TestablePrediction.theoreticalBound (alpha := LandauerTest) =
+       Set.Icc (1 - (landauer_erasure_berut.uncertainty : ℝ)) 2 ∧
+     TestablePrediction.theoreticalBound (alpha := LandauerBerutTest) =
+       Set.Icc (1 - (landauer_erasure_berut.uncertainty : ℝ)) 2) ∧
+    landauer_w6_generalizedFloorKT 1 / Real.log 2 ∈ landauer_erasure_jun.interval ∧
+    landauer_w6_generalizedFloorKT 1 / Real.log 2 ∈ landauer_erasure_berut.interval := by
+  have hlog2_pos : (0 : ℝ) < Real.log 2 := by
+    have h := Real.log_two_gt_d9
+    linarith
+  have hlog2_ne : Real.log 2 ≠ 0 := ne_of_gt hlog2_pos
+  have h_half : landauer_w6_generalizedFloorKT (1 / 2) = 0 := by
+    unfold landauer_w6_generalizedFloorKT
+    have h12 : (1 : ℝ) - 1 / 2 = 1 / 2 := by ring
+    rw [h12, one_div, Real.log_inv]
+    ring
+  have h_one : landauer_w6_generalizedFloorKT 1 = Real.log 2 := by
+    unfold landauer_w6_generalizedFloorKT
+    simp
+  have h_norm : landauer_w6_generalizedFloorKT 1 / Real.log 2 = 1 := by
+    rw [h_one, div_self hlog2_ne]
+  refine ⟨h_half, h_one, h_norm, landauer_instance_bound_matches_rule, ?_, ?_⟩
+  · rw [h_norm, Measurement.interval, Set.mem_Icc]
+    simp [landauer_erasure_jun]; norm_num
+  · rw [h_norm, Measurement.interval, Set.mem_Icc]
+    simp [landauer_erasure_berut]; norm_num
+
+/-- Derived comparison 6 (Multi-bit Landauer additivity, interval inclusion, and falsification):
+    Proves that the $N$-bit erasure heat floor $N \cdot k_B T \ln 2$ scales linearly
+    with bit count (`n * landauer_w5_jouleFloor kB T = landauer_w5_jouleFloor kB (n * T)`),
+    that the tighter Jun 2014 feedback-trap measurement interval `[0.93, 1.09]` is
+    strictly contained in the Bérut 2012 optical-tweezer interval `[0.93, 1.19]` while
+    sharing the exact lower edge `0.93`, that Jun's central value is strictly closer
+    to the reversible Landauer limit `1`, and that the sub-Landauer mutant `0.50 ± 0.05`
+    is falsified by the `LandauerTest` theoretical bound. -/
+theorem landauer_w6_nbit_scaling_and_overlap_matches_derived :
+    (∀ kB T n : ℝ,
+      n * landauer_w5_jouleFloor kB T = landauer_w5_jouleFloor kB (n * T)) ∧
+    landauer_erasure_jun.interval ⊆ landauer_erasure_berut.interval ∧
+    (landauer_erasure_jun.value : ℝ) - landauer_erasure_jun.uncertainty =
+      (landauer_erasure_berut.value : ℝ) - landauer_erasure_berut.uncertainty ∧
+    |(landauer_erasure_jun.value : ℝ) - 1| <
+      |(landauer_erasure_berut.value : ℝ) - 1| ∧
+    ¬ sub_landauer_mutant.consistentWith
+        (TestablePrediction.theoreticalBound (alpha := LandauerTest)) := by
+  refine ⟨?_, ?_, ?_, jun_closer_to_limit, sub_landauer_claim_falsified⟩
+  · intro kB T n
+    unfold landauer_w5_jouleFloor
+    ring
+  · intro x hx
+    rw [Measurement.interval, Set.mem_Icc] at hx ⊢
+    simp only [landauer_erasure_jun, landauer_erasure_berut] at hx ⊢
+    push_cast at hx ⊢
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  · simp [landauer_erasure_jun, landauer_erasure_berut]
+    norm_num
+
+#check landauer_w6_generalizedFloorKT
+#check landauer_w6_incomplete_erasure_entropy_and_bound_rule_matches_derived
+#check landauer_w6_nbit_scaling_and_overlap_matches_derived
+
 assert_pure_kernel berut_encoding_matches_derived
 assert_pure_kernel landauer_band_lower_edge_matches_derived
 assert_pure_kernel landauer_w5_jun_encoding_and_discharge_matches_derived
 assert_pure_kernel landauer_w5_room_temp_joule_bound_matches_derived
+assert_pure_kernel landauer_w6_incomplete_erasure_entropy_and_bound_rule_matches_derived
+assert_pure_kernel landauer_w6_nbit_scaling_and_overlap_matches_derived
 
 end PhysProof
+

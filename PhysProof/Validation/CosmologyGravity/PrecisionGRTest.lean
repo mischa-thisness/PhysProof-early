@@ -575,20 +575,97 @@ theorem pgr_w5_perihelion_and_gw_speed_matches_derived :
   rw [Set.mem_Icc]
   constructor <;> linarith [hγ.1, hγ.2, hβ.1, hβ.2]
 
+/-- Reconstructed PPN parameter `β = (η_N + γ + 3) / 4` from the Nordtvedt
+    strong-equivalence-principle parameter `η_N = 4β - γ - 3` and `γ`. -/
+noncomputable def pgr_s987_betaFromGammaNordtvedt (gamma eta_N : ℝ) : ℝ :=
+  (eta_N + gamma + 3) / 4
+
+/-- Fractional gravitational-wave speed bound `Δt · c / D` from arrival-time
+    lag allowance `Δt` (in s) and luminosity distance `D` (in m). -/
+def pgr_s987_gwFractionalSpeedBound (delta_t_s dist_m : ℚ) : ℚ :=
+  delta_t_s * 299792458 / dist_m
+
+/-- Exact PPN syzygy linking the three solar-system observables: for all `γ, β : ℝ`,
+    `pgr_w5_nordtvedtParameter γ β = 14 * ppnShapiroFactor (γ - 1) - 12 * pgr_w5_perihelionFactor γ β - 2`
+    and `pgr_s987_betaFromGammaNordtvedt γ (pgr_w5_nordtvedtParameter γ β) = β`,
+    while under exact SEP (`η_N = 0`), every `γ ∈ ppn_gamma.interval` maps under
+    `γ ↦ pgr_s987_betaFromGammaNordtvedt γ 0` into `[3999998 / 4000000, 4000044 / 4000000] ⊆ ppn_beta.interval`,
+    alongside `PPNGammaTest` and `PPNBetaTest` consistency. -/
+theorem pgr_s987_ppn_syzygy_and_sep_beta_matches_derived :
+    (∀ γ β : ℝ,
+      pgr_w5_nordtvedtParameter γ β =
+        14 * ppnShapiroFactor (γ - 1) - 12 * pgr_w5_perihelionFactor γ β - 2 ∧
+      pgr_s987_betaFromGammaNordtvedt γ (pgr_w5_nordtvedtParameter γ β) = β) ∧
+    (∀ γ ∈ ppn_gamma.interval,
+      pgr_s987_betaFromGammaNordtvedt γ 0 ∈
+        Set.Icc (3999998 / 4000000 : ℝ) (4000044 / 4000000) ∧
+      pgr_s987_betaFromGammaNordtvedt γ 0 ∈ ppn_beta.interval) ∧
+    TestablePrediction.isConsistent (alpha := PPNGammaTest) ∧
+    TestablePrediction.isConsistent (alpha := PPNBetaTest) := by
+  refine ⟨?_, ?_, ppnGammaTest_consistent, ppnBetaTest_consistent⟩
+  · intro γ β
+    unfold pgr_w5_nordtvedtParameter ppnShapiroFactor pgr_w5_perihelionFactor
+      pgr_s987_betaFromGammaNordtvedt
+    constructor <;> ring
+  · intro γ hγ
+    rw [Measurement.interval, Set.mem_Icc] at hγ
+    simp only [ppn_gamma] at hγ
+    unfold pgr_s987_betaFromGammaNordtvedt
+    refine ⟨?_, ?_⟩
+    · rw [Set.mem_Icc]
+      constructor <;> linarith [hγ.1, hγ.2]
+    · rw [Measurement.interval, Set.mem_Icc]
+      simp only [ppn_beta]
+      constructor <;> linarith [hγ.1, hγ.2]
+
+/-- Connects the Abbott et al. (2017) GW170817 light-travel fractional speed bound
+    `pgr_s987_gwFractionalSpeedBound (10 - 174 / 100) (26 * 30857 * 10 ^ 18)`
+    bracketing `gw_speed_ratio.uncertainty` in `[3 × 10⁻¹⁵, 3.5 × 10⁻¹⁵)` to the
+    Weisberg–Huang (2016) Hulse–Taylor `17 / 16 σ` residual identity, 1σ exclusion,
+    and 2σ enclosure of the GR prediction `1`. -/
+theorem pgr_s987_hulse_taylor_and_gw_lighttravel_matches_derived :
+    gw_speed_ratio.uncertainty ≤
+      pgr_s987_gwFractionalSpeedBound (10 - 174 / 100) (26 * 30857 * 10 ^ 18) ∧
+    pgr_s987_gwFractionalSpeedBound (10 - 174 / 100) (26 * 30857 * 10 ^ 18) <
+      35 / 10 ^ 16 ∧
+    (∀ v ∈ gw_speed_ratio.interval, |v - 1| ≤ 3 / 10 ^ 15) ∧
+    (1 : ℝ) - hulse_taylor_ratio.value = (17 / 16) * hulse_taylor_ratio.uncertainty ∧
+    (1 : ℝ) ∉ hulse_taylor_ratio.interval ∧
+    (1 : ℝ) ∈ Set.Icc
+      ((hulse_taylor_ratio.value : ℝ) - 2 * hulse_taylor_ratio.uncertainty)
+      ((hulse_taylor_ratio.value : ℝ) + 2 * hulse_taylor_ratio.uncertainty) := by
+  refine ⟨gw_speed_uncertainty_within_lighttravel_bound.1,
+          gw_speed_uncertainty_within_lighttravel_bound.2,
+          ?_,
+          hulse_taylor_gr_deviation_eq,
+          gr_prediction_not_mem_hulse_taylor_1sigma,
+          gr_prediction_mem_hulse_taylor_2sigma⟩
+  intro v hv
+  rw [Measurement.interval, Set.mem_Icc] at hv
+  simp only [gw_speed_ratio] at hv
+  rw [abs_le]
+  constructor <;> linarith [hv.1, hv.2]
+
 example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
   pgr_w5_nordtvedt_ppn_matches_derived.1
 
 #check ppnShapiroFactor
 #check pgr_w5_nordtvedtParameter
 #check pgr_w5_perihelionFactor
+#check pgr_s987_betaFromGammaNordtvedt
+#check pgr_s987_gwFractionalSpeedBound
 #check cassini_ppn_null_matches_derived
 #check cassini_shapiro_factor_matches_derived
 #check pgr_w5_nordtvedt_ppn_matches_derived
 #check pgr_w5_perihelion_and_gw_speed_matches_derived
+#check pgr_s987_ppn_syzygy_and_sep_beta_matches_derived
+#check pgr_s987_hulse_taylor_and_gw_lighttravel_matches_derived
 
 assert_pure_kernel cassini_ppn_null_matches_derived
 assert_pure_kernel cassini_shapiro_factor_matches_derived
 assert_pure_kernel pgr_w5_nordtvedt_ppn_matches_derived
 assert_pure_kernel pgr_w5_perihelion_and_gw_speed_matches_derived
+assert_pure_kernel pgr_s987_ppn_syzygy_and_sep_beta_matches_derived
+assert_pure_kernel pgr_s987_hulse_taylor_and_gw_lighttravel_matches_derived
 
 end PhysProof

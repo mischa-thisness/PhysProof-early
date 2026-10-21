@@ -125,11 +125,52 @@ theorem met_opt_w6_strict_quadrature_improvement_matches_derived :
         (optimalPhase 4 (3/4) (nagata_four_photon_visibility.value : ℝ)) :=
   optimized_central_strictly_improves_quadrature
 
+/-- Derived excess-noise coefficients, interior negative optimal sine bias, and phase attainment at stored visibility. -/
+theorem met_opt_s987_excess_coefficients_and_negative_bias_matches_derived :
+    excessA (3/4) (nagata_four_photon_visibility.value : ℝ) = 7457 / 10000 ∧
+    excessB (3/4) (nagata_four_photon_visibility.value : ℝ) = 41 / 100 ∧
+    -1 < optimalSine (3/4) (nagata_four_photon_visibility.value : ℝ) ∧
+    optimalSine (3/4) (nagata_four_photon_visibility.value : ℝ) < 0 ∧
+    Real.sin (4 * optimalPhase 4 (3/4) (nagata_four_photon_visibility.value : ℝ)) =
+      optimalSine (3/4) (nagata_four_photon_visibility.value : ℝ) := by
+  refine ⟨by norm_num [excessA, nagata_four_photon_visibility],
+    by norm_num [excessB, nagata_four_photon_visibility],
+    (optimal_sine_interior (3/4) (nagata_four_photon_visibility.value : ℝ)
+      (by norm_num) (by norm_num) (by norm_num [nagata_four_photon_visibility])
+      (by norm_num [nagata_four_photon_visibility])).1,
+    inefficient_positive_visibility_shifts_bias (3/4) (nagata_four_photon_visibility.value : ℝ)
+      (by norm_num) (by norm_num) (by norm_num [nagata_four_photon_visibility])
+      (by norm_num [nagata_four_photon_visibility]),
+    optimal_phase_attains_sine 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+      (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num [nagata_four_photon_visibility]) (by norm_num [nagata_four_photon_visibility])⟩
+
+/-- Derived all-phase rational upper bound, unit-efficiency limit, and dark-fringe totalized information at stored visibility. -/
+theorem met_opt_s987_global_phase_dominance_and_unit_efficiency_matches_derived (phi : ℝ) :
+    informationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) phi ≤ 17161 / 10000 ∧
+    optimalPhase 4 1 (nagata_four_photon_visibility.value : ℝ) = 0 ∧
+    maximumInformation 4 1 (nagata_four_photon_visibility.value : ℝ) = 1681 / 625 ∧
+    informationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) ((-Real.pi/2)/(4 : ℝ)) = 0 := by
+  have hv : (nagata_four_photon_visibility.value : ℝ) = 41/50 := by
+    norm_num [nagata_four_photon_visibility]
+  have hunit := unit_efficiency_control 4 (41/50) (by norm_num) (by norm_num) (by norm_num)
+  refine ⟨?_, ?_, ?_,
+    exact_dark_totalized_information 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (by norm_num)⟩
+  · rw [hv]
+    exact (information_le_maximum 4 (3/4) (41/50) phi
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).trans
+      optimized_central_information_bounds.2
+  · rw [hv, hunit.1]
+  · rw [hv, hunit.2]
+    norm_num
+
 #check optimized_gain_bounds
 #check metrology_optimal_gain_matches_derived
 #check metrology_optimal_stored_interval_matches_derived
 #check met_opt_w6_central_information_bounds_matches_derived
 #check met_opt_w6_strict_quadrature_improvement_matches_derived
+#check met_opt_s987_excess_coefficients_and_negative_bias_matches_derived
+#check met_opt_s987_global_phase_dominance_and_unit_efficiency_matches_derived
 assert_pure_kernel optimized_central_information_bounds
 assert_pure_kernel optimized_gain_bounds
 assert_pure_kernel optimized_gain_in_stored_interval
@@ -138,4 +179,6 @@ assert_pure_kernel metrology_optimal_gain_matches_derived
 assert_pure_kernel metrology_optimal_stored_interval_matches_derived
 assert_pure_kernel met_opt_w6_central_information_bounds_matches_derived
 assert_pure_kernel met_opt_w6_strict_quadrature_improvement_matches_derived
+assert_pure_kernel met_opt_s987_excess_coefficients_and_negative_bias_matches_derived
+assert_pure_kernel met_opt_s987_global_phase_dominance_and_unit_efficiency_matches_derived
 end PhysProof.MetrologyOptimalPhaseBridge

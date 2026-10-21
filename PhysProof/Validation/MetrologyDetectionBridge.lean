@@ -100,11 +100,39 @@ theorem met_det_w6_herald_half_registration_matches_derived (phi : ℝ) :
   herald_information_per_incident_photon 4 (3/4)
     (nagata_four_photon_visibility.value : ℝ) (1/2) phi
 
+/-- Derived exact quadrature click probability, slope, and observed Fisher information under 50% registration loss. -/
+theorem met_det_s987_quadrature_loss_channel_exact_matches_derived :
+    observedProbability 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) 0 0 = 3 / 16 ∧
+    observedSlope 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) 0 0 = 123 / 200 ∧
+    observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) 0 0 = 5043 / 8125 := by
+  norm_num [observedInformationPerPhoton, observedProbability, observedSlope,
+    clickProbability, responseGain, eventProbability, eventSlope,
+    information, score, bitWeight, nagata_four_photon_visibility]
+
+/-- Derived heralded quadrature Fisher information, strict advantage over click-only detection, and 4-photon registration weight. -/
+theorem met_det_s987_herald_quadrature_and_coincidence_weight_matches_derived :
+    heraldInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) 0 = 5043 / 6250 ∧
+    observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) 0 0 <
+      heraldInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) 0 ∧
+    weight (3/4) 4 (allRegistered 4) = 81 / 256 := by
+  have hherald :
+      heraldInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) 0 =
+        5043 / 6250 := by
+    rw [herald_information_per_incident_photon, recorded_visibility_model_quadrature]
+    norm_num
+  refine ⟨hherald, ?_, ?_⟩
+  · rw [met_det_s987_quadrature_loss_channel_exact_matches_derived.2.2, hherald]
+    norm_num
+  · rw [independent_all_photons_registration]
+    norm_num
+
 #check recorded_visibility_half_registration_below_benchmark
 #check metrology_half_registration_ceiling_matches_derived
 #check metrology_registration_loss_matches_derived
 #check met_det_w6_ideal_vs_loss_contrast_matches_derived
 #check met_det_w6_herald_half_registration_matches_derived
+#check met_det_s987_quadrature_loss_channel_exact_matches_derived
+#check met_det_s987_herald_quadrature_and_coincidence_weight_matches_derived
 example : observedInformationPerPhoton 4 (3/4) (41/50) (1/2) 0 0 < 1 :=
   ideal_advantage_and_loss_counterexample.2 0
 assert_pure_kernel half_registration_information_bound
@@ -114,4 +142,6 @@ assert_pure_kernel metrology_half_registration_ceiling_matches_derived
 assert_pure_kernel metrology_registration_loss_matches_derived
 assert_pure_kernel met_det_w6_ideal_vs_loss_contrast_matches_derived
 assert_pure_kernel met_det_w6_herald_half_registration_matches_derived
+assert_pure_kernel met_det_s987_quadrature_loss_channel_exact_matches_derived
+assert_pure_kernel met_det_s987_herald_quadrature_and_coincidence_weight_matches_derived
 end PhysProof.MetrologyDetectionBridge

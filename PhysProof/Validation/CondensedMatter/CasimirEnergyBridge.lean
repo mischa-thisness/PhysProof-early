@@ -158,11 +158,53 @@ theorem cas_eng_w6_initial_acceleration_defect_matches_derived
   rw [hdv, hq]
   norm_num [stiffness]
 
+/-- The cubic potential of `syntheticForce` decomposes into its odd cubic barrier
+asymmetry `2 x³ / 3` and its even average matching the tangent harmonic potential
+`stiffness 4 1 1 * x² / 2`, while its derivative at `x = 1/10` recovers minus the
+nonlinear torque. -/
+theorem cas_eng_w1_torque_potential_antiderivative_matches_derived (x : ℝ) :
+    potential 4 1 1 syntheticForce x - potential 4 1 1 syntheticForce (-x) = 2 * x ^ 3 / 3 ∧
+    (potential 4 1 1 syntheticForce x + potential 4 1 1 syntheticForce (-x)) / 2 =
+      stiffness 4 1 1 * x ^ 2 / 2 ∧
+    torque 4 1 1 syntheticForce x + torque 4 1 1 syntheticForce (-x) = -2 * x ^ 2 ∧
+    HasDerivAt (potential 4 1 1 syntheticForce) (-torque 4 1 1 syntheticForce (1 / 10)) (1 / 10) := by
+  refine ⟨?_, ?_, ?_,
+    potential_derivative 4 1 1 (1 / 10) syntheticForce synthetic_regular.continuousOn
+      (by norm_num) (by norm_num [GapDomain])⟩
+  · rw [synthetic_potential x, synthetic_potential (-x)]; ring
+  · rw [synthetic_potential x, synthetic_potential (-x)]; norm_num [stiffness]; ring
+  · rw [synthetic_torque x, synthetic_torque (-x)]; ring
+
+/-- The initial trajectory energy `61/3000` decomposes additively into pure
+potential energy `46/3000` at `(1/10, 0)` and pure kinetic energy `1/200` at
+`(0, 1/10)`, contrasting with the non-conservative prescribed-motion gain `23/1500`
+while any true solution of `Dynamics 1 4 1 1 syntheticForce q v t` in `GapDomain 1 1`
+has zero instantaneous energy derivative. -/
+theorem cas_eng_w1_kinematic_power_defect_matches_derived :
+    energy 1 4 1 1 syntheticForce (1 / 10) 0 = 46 / 3000 ∧
+    energy 1 4 1 1 syntheticForce 0 (1 / 10) = 1 / 200 ∧
+    energy 1 4 1 1 syntheticForce (1 / 10) (1 / 10) =
+      energy 1 4 1 1 syntheticForce 0 (1 / 10) +
+        energy 1 4 1 1 syntheticForce (1 / 10) 0 ∧
+    energy 1 4 1 1 syntheticForce (1 / 10) 1 -
+      energy 1 4 1 1 syntheticForce 0 1 = 23 / 1500 ∧
+    ∀ (q v : ℝ → ℝ) (t : ℝ), q t ∈ GapDomain 1 1 →
+      Dynamics 1 4 1 1 syntheticForce q v t →
+      HasDerivAt (fun s => energy 1 4 1 1 syntheticForce (q s) (v s)) 0 t := by
+  refine ⟨by norm_num [energy, synthetic_potential],
+    by norm_num [energy, synthetic_potential],
+    by norm_num [energy, synthetic_potential],
+    kinematics_not_conservation.2,
+    fun q v t hg hd => energy_derivative 1 4 1 1 syntheticForce q v t
+      (by norm_num) (by norm_num) synthetic_regular.continuousOn hg hd⟩
+
 #check nonlinear_confined_solution
 #check casimir_energy_conservation_matches_derived
 #check casimir_harmonic_confinement_matches_derived
 #check cas_eng_w6_barrier_asymmetry_matches_derived
 #check cas_eng_w6_initial_acceleration_defect_matches_derived
+#check cas_eng_w1_torque_potential_antiderivative_matches_derived
+#check cas_eng_w1_kinematic_power_defect_matches_derived
 example : (0 : ℝ) < 1-1*(1/10) := by norm_num
 assert_pure_kernel synthetic_potential
 assert_pure_kernel populated_barriers
@@ -173,5 +215,7 @@ assert_pure_kernel casimir_energy_conservation_matches_derived
 assert_pure_kernel casimir_harmonic_confinement_matches_derived
 assert_pure_kernel cas_eng_w6_barrier_asymmetry_matches_derived
 assert_pure_kernel cas_eng_w6_initial_acceleration_defect_matches_derived
+assert_pure_kernel cas_eng_w1_torque_potential_antiderivative_matches_derived
+assert_pure_kernel cas_eng_w1_kinematic_power_defect_matches_derived
 
 end PhysProof.CasimirEnergyBridge

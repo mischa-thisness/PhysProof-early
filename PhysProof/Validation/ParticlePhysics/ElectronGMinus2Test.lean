@@ -660,6 +660,82 @@ theorem eg2_w6_alpha_shift_tension_matches_derived :
   rw [hmeas, hqed]
   linarith [hhi]
 
+/-- The electron gyromagnetic factor `g = 2 (1 + a_e)` as a function of the
+    anomalous magnetic moment `a_e`. -/
+noncomputable def eg2_electronGFactor (ae : ℝ) : ℝ := 2 * (1 + ae)
+
+/-- **Derived Dirac gyromagnetic baseline `g(0) = 2`, alternating loop bracket, and strict 1→2→3-loop residual convergence.**
+    Proves that `eg2_electronGFactor 0 = 2` (tree-level Dirac value) and
+    `(eg2_electronGFactor a_e − 2) / 2 = a_e`, that the Fan 2023 measurement is
+    strictly bracketed between two-loop QED (below) and one-loop Schwinger QED (above),
+    and that the absolute residual `|a_e^{meas} − a_e^{(n)}|` strictly decreases at
+    each loop order from 1-loop to 2-loop to 3-loop. -/
+theorem eg2_dirac_gyromagnetic_and_loop_hierarchy_matches_derived :
+    eg2_electronGFactor 0 = 2 ∧
+    (eg2_electronGFactor (electron_ae_measured.value : ℝ) - 2) / 2 =
+      (electron_ae_measured.value : ℝ) ∧
+    alphaCODATA2022 / (2 * Real.pi) +
+      (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 <
+      (electron_ae_measured.value : ℝ) ∧
+    (electron_ae_measured.value : ℝ) < alphaCODATA2022 / (2 * Real.pi) ∧
+    |(electron_ae_measured.value : ℝ) - eg2_w6_threeLoopSum| <
+      |(electron_ae_measured.value : ℝ) -
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2)| ∧
+    |(electron_ae_measured.value : ℝ) -
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2)| <
+      |(electron_ae_measured.value : ℝ) - alphaCODATA2022 / (2 * Real.pi)| := by
+  have h3 := eg2_w6_three_loop_qed_matches_derived
+  have h2 := two_loop_qed_residual_derived
+  have h1 := schwinger_one_loop_overshoots
+  have habs2 : (14 / 10 ^ 9 : ℝ) <
+      |(electron_ae_measured.value : ℝ) -
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2)| :=
+    lt_of_lt_of_le h3.2.1 (le_abs_self _)
+  have habs1 : (174781941 / 10 ^ 14 : ℝ) <
+      |(electron_ae_measured.value : ℝ) - alphaCODATA2022 / (2 * Real.pi)| := by
+    rw [abs_sub_comm]
+    exact lt_of_lt_of_le h1.2.2.1 (le_abs_self _)
+  refine ⟨by unfold eg2_electronGFactor; ring,
+    by unfold eg2_electronGFactor; ring,
+    by linarith [h3.2.1],
+    h1.1,
+    by linarith [h3.2.2.1, habs2],
+    by linarith [h2, habs1]⟩
+
+/-- **Derived `(3σ, 4σ)` quadrature significance bracket, 2σ disjointness / 3σ overlap, and Dirac falsification lock.**
+    Proves that the squared difference between `electron_ae_qed` and `electron_ae_measured`
+    is strictly greater than `9 (σ_meas² + σ_qed²)` (`> 3σ` in quadrature) and strictly
+    less than `16 (σ_meas² + σ_qed²)` (`< 4σ` in quadrature), that the intervals are
+    disjoint at 2σ (`electron_ae_qed_tension_2sigma`) yet overlap at 3σ, and that both
+    sit inside `ElectronGMinus2Test.theoreticalBound` while `electron_ae_measured`
+    falsifies the tree-level Dirac prediction `[0, 0]`. -/
+theorem eg2_quadrature_tension_window_and_falsification_matches_derived :
+    9 * ((electron_ae_measured.uncertainty : ℝ) ^ 2 +
+      (electron_ae_qed.uncertainty : ℝ) ^ 2) <
+      ((electron_ae_qed.value : ℝ) - (electron_ae_measured.value : ℝ)) ^ 2 ∧
+    ((electron_ae_qed.value : ℝ) - (electron_ae_measured.value : ℝ)) ^ 2 <
+      16 * ((electron_ae_measured.uncertainty : ℝ) ^ 2 +
+        (electron_ae_qed.uncertainty : ℝ) ^ 2) ∧
+    (electron_ae_measured.value : ℝ) + 2 * electron_ae_measured.uncertainty <
+      (electron_ae_qed.value : ℝ) - 2 * electron_ae_qed.uncertainty ∧
+    (electron_ae_qed.value : ℝ) - 3 * electron_ae_qed.uncertainty <
+      (electron_ae_measured.value : ℝ) + 3 * electron_ae_measured.uncertainty ∧
+    TestablePrediction.isConsistent (alpha := ElectronGMinus2Test) ∧
+    electron_ae_qed.consistentWith (Set.Icc (1159 / 1000000) (1160 / 1000000)) ∧
+    ¬ electron_ae_measured.consistentWith (Set.Icc (0 : ℝ) 0) := by
+  refine ⟨electron_ae_tension_exceeds_3sigma, ?_,
+    electron_ae_qed_tension_2sigma, ?_,
+    electronGMinus2Test_consistent,
+    electron_ae_qed_in_bound,
+    electron_ae_falsifies_classical⟩
+  · simp only [electron_ae_measured, electron_ae_qed]
+    push_cast; norm_num
+  · simp only [electron_ae_measured, electron_ae_qed]
+    push_cast; norm_num
+
 #check alphaCODATA2022
 #check schwinger_term_in_band
 #check schwinger_term_matches_measured
@@ -674,10 +750,15 @@ theorem eg2_w6_alpha_shift_tension_matches_derived :
 #check eg2_w6_alphaCODATA2018
 #check eg2_w6_three_loop_qed_matches_derived
 #check eg2_w6_alpha_shift_tension_matches_derived
+#check eg2_electronGFactor
+#check eg2_dirac_gyromagnetic_and_loop_hierarchy_matches_derived
+#check eg2_quadrature_tension_window_and_falsification_matches_derived
 
 assert_pure_kernel electron_ae_two_loop_band_matches_derived
 assert_pure_kernel electron_ae_schwinger_shift_matches_derived
 assert_pure_kernel eg2_w6_three_loop_qed_matches_derived
 assert_pure_kernel eg2_w6_alpha_shift_tension_matches_derived
+assert_pure_kernel eg2_dirac_gyromagnetic_and_loop_hierarchy_matches_derived
+assert_pure_kernel eg2_quadrature_tension_window_and_falsification_matches_derived
 
 end PhysProof

@@ -128,12 +128,46 @@ theorem pw_win_w6_short_window_masses_matches_derived :
     windowClock 0 (Real.pi/4) 0 1 = 1/4 - 1/(2*Real.pi) :=
   short_window_masses
 
+/-- Derived length-32 raw joint and clock marginal error bounds with total
+    probability conservation. -/
+theorem pw_win_s987_length32_raw_joint_and_clock_error_matches_derived (a δ : ℝ) (b j : Fin 2) :
+    |windowJoint a 32 δ (b, j) - averagedJoint δ (b, j)| ≤ 9 / 1024 ∧
+    |windowClock a 32 δ b - 1 / 4| ≤ 1 / 128 ∧
+    (∑ z : D, windowJoint a 32 δ z) = 1 / 2 ∧
+    (∑ k, windowConditional a 32 δ b k) = 1 := by
+  refine ⟨?_, ?_, windowJoint_total a 32 δ (by norm_num), (length32_certificate a δ b j).2.2⟩
+  · have h := windowJoint_error a 32 δ b j (by norm_num)
+    norm_num at h
+    exact h
+  · have h := windowClock_error a 32 δ b (by norm_num)
+    norm_num at h
+    exact h
+
+/-- Derived single-period exact recovery, exact rational short-window HH joint mass 1/16,
+    and clock marginal sum. -/
+theorem pw_win_s987_single_period_exact_and_short_complement_matches_derived
+    (a δ : ℝ) (b j : Fin 2) :
+    windowJoint a (2 * Real.pi) δ (b, j) = averagedJoint δ (b, j) ∧
+    windowJoint 0 (Real.pi / 4) 0 (0, 0) = 1 / 16 ∧
+    windowClock 0 (Real.pi / 4) 0 0 + windowClock 0 (Real.pi / 4) 0 1 = 1 / 2 := by
+  have h1 : windowJoint a (2 * Real.pi) δ (b, j) = averagedJoint δ (b, j) := by
+    simpa only [Nat.cast_one, one_mul] using full_periods_exact a δ 1 (by norm_num) b j
+  have hsum : windowClock 0 (Real.pi / 4) 0 0 =
+      windowJoint 0 (Real.pi / 4) 0 (0, 0) + windowJoint 0 (Real.pi / 4) 0 (0, 1) := by
+    unfold windowClock
+    exact Fin.sum_univ_two _
+  refine ⟨h1, ?_, ?_⟩
+  · linarith [short_window_masses.1, short_window_masses.2.1, hsum]
+  · linarith [short_window_masses.2.1, short_window_masses.2.2]
+
 #check length32_certificate
 #check short_window_control
 #check pw_finite_window_length32_matches_derived
 #check pw_two_period_window_matches_derived
 #check pw_win_w6_short_window_departure_matches_derived
 #check pw_win_w6_short_window_masses_matches_derived
+#check pw_win_s987_length32_raw_joint_and_clock_error_matches_derived
+#check pw_win_s987_single_period_exact_and_short_complement_matches_derived
 assert_pure_kernel length32_certificate
 assert_pure_kernel two_periods_exact
 assert_pure_kernel short_window_masses
@@ -142,5 +176,7 @@ assert_pure_kernel pw_finite_window_length32_matches_derived
 assert_pure_kernel pw_two_period_window_matches_derived
 assert_pure_kernel pw_win_w6_short_window_departure_matches_derived
 assert_pure_kernel pw_win_w6_short_window_masses_matches_derived
+assert_pure_kernel pw_win_s987_length32_raw_joint_and_clock_error_matches_derived
+assert_pure_kernel pw_win_s987_single_period_exact_and_short_complement_matches_derived
 
 end PhysProof.Validation.PageWoottersFiniteWindowBridge

@@ -723,11 +723,76 @@ theorem chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived :
   · unfold chsh_lf_w5_visibilitySq; simp [storz_chsh]; norm_num
   · unfold chsh_lf_w5_visibilitySq; simp [storz_chsh]; norm_num
 
+/-- **Derived Pauli observable dichotomy, explicit squared CHSH operator, and exact 1σ LHV excess margins.**
+    Connects the four Pauli observable involutions `A0² = A1² = B0² = B1² = 1`
+    (`PauliCHSH.A0_sq`, `A1_sq`, `B0_sq`, `B1_sq`) and the explicit squared CHSH
+    identity `chshOp * chshOp = 4 + (4 : ℂ) • (σY ⊗ₖ σY)` (`PauliCHSH.pauli_chsh_sq_explicit`)
+    to the exact rational 1σ lower-edge LHV violation margins `(S − σ) − 2` across
+    `hensen_chsh` (`22/100`), `shalm_chsh` (`28/100`), `giustina_chsh` (`26/100`),
+    and `storz_chsh` (`714/10000`). -/
+theorem chsh_lf_w6_excess_over_lhv_and_pauli_dichotomy_matches_derived :
+    PhysProof.Quantum.PauliCHSH.A0 * PhysProof.Quantum.PauliCHSH.A0 = 1 ∧
+    PhysProof.Quantum.PauliCHSH.A1 * PhysProof.Quantum.PauliCHSH.A1 = 1 ∧
+    PhysProof.Quantum.PauliCHSH.B0 * PhysProof.Quantum.PauliCHSH.B0 = 1 ∧
+    PhysProof.Quantum.PauliCHSH.B1 * PhysProof.Quantum.PauliCHSH.B1 = 1 ∧
+    PhysProof.Quantum.PauliCHSH.chshOp * PhysProof.Quantum.PauliCHSH.chshOp =
+      4 + (4 : ℂ) • (Quantum.Pauli.σY ⊗ₖ Quantum.Pauli.σY) ∧
+    ((hensen_chsh.value : ℝ) - hensen_chsh.uncertainty) - 2 = 22 / 100 ∧
+    ((shalm_chsh.value : ℝ) - shalm_chsh.uncertainty) - 2 = 28 / 100 ∧
+    ((giustina_chsh.value : ℝ) - giustina_chsh.uncertainty) - 2 = 26 / 100 ∧
+    ((storz_chsh.value : ℝ) - storz_chsh.uncertainty) - 2 = 714 / 10000 :=
+  ⟨PhysProof.Quantum.PauliCHSH.A0_sq,
+   PhysProof.Quantum.PauliCHSH.A1_sq,
+   PhysProof.Quantum.PauliCHSH.B0_sq,
+   PhysProof.Quantum.PauliCHSH.B1_sq,
+   PhysProof.Quantum.PauliCHSH.pauli_chsh_sq_explicit,
+   by simp [hensen_chsh]; norm_num,
+   by simp [shalm_chsh]; norm_num,
+   by simp [giustina_chsh]; norm_num,
+   by simp [storz_chsh]; norm_num⟩
+
+/-- **Derived squared Tsirelson headroom, quantum-over-classical visibility span, and four-platform uncertainty hierarchy.**
+    Proves that `‖chshOp‖ ^ 2 = 8` and the quantum-to-classical squared visibility span is
+    `V²(‖chshOp‖) − V²(2) = 1/2`, that every loophole-free 1σ upper edge has strictly
+    positive squared Tsirelson headroom `0 < 8 − (S + σ)²`, and that the uncertainty
+    hierarchy `σ_Storz < σ_Shalm < σ_Giustina < σ_Hensen` holds alongside
+    `Nonempty LocalHiddenVariableModel`. -/
+theorem chsh_lf_w6_platform_hierarchy_and_tsirelson_headroom_matches_derived :
+    ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 = 8 ∧
+    chsh_lf_w5_visibilitySq ‖PhysProof.Quantum.PauliCHSH.chshOp‖ -
+      chsh_lf_w5_visibilitySq 2 = 1 / 2 ∧
+    0 < 8 - ((hensen_chsh.value : ℝ) + hensen_chsh.uncertainty) ^ 2 ∧
+    0 < 8 - ((shalm_chsh.value : ℝ) + shalm_chsh.uncertainty) ^ 2 ∧
+    0 < 8 - ((giustina_chsh.value : ℝ) + giustina_chsh.uncertainty) ^ 2 ∧
+    0 < 8 - ((storz_chsh.value : ℝ) + storz_chsh.uncertainty) ^ 2 ∧
+    storz_chsh.uncertainty < shalm_chsh.uncertainty ∧
+    shalm_chsh.uncertainty < giustina_chsh.uncertainty ∧
+    giustina_chsh.uncertainty < hensen_chsh.uncertainty ∧
+    Nonempty LocalHiddenVariableModel := by
+  refine ⟨?_, ?_,
+    by simp [hensen_chsh]; norm_num,
+    by simp [shalm_chsh]; norm_num,
+    by simp [giustina_chsh]; norm_num,
+    by simp [storz_chsh]; norm_num,
+    by simp [storz_chsh, shalm_chsh]; norm_num,
+    by simp [shalm_chsh, giustina_chsh]; norm_num,
+    by simp [giustina_chsh, hensen_chsh]; norm_num,
+    localHiddenVariableModel_nonempty⟩
+  · rw [PhysProof.Quantum.PauliCHSH.chsh_pauli_norm, tsirelson_bound.1]
+    exact Real.sq_sqrt (by norm_num)
+  · rw [chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived.2.1,
+        chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived.1]
+    norm_num
+
 #check chsh_lf_w5_pauli_eigenstate_and_consistency_matches_derived
 #check chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived
+#check chsh_lf_w6_excess_over_lhv_and_pauli_dichotomy_matches_derived
+#check chsh_lf_w6_platform_hierarchy_and_tsirelson_headroom_matches_derived
 example : chsh_lf_w5_visibilitySq 2 = 1 / 2 :=
   chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived.1
 assert_pure_kernel chsh_lf_w5_pauli_eigenstate_and_consistency_matches_derived
 assert_pure_kernel chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived
+assert_pure_kernel chsh_lf_w6_excess_over_lhv_and_pauli_dichotomy_matches_derived
+assert_pure_kernel chsh_lf_w6_platform_hierarchy_and_tsirelson_headroom_matches_derived
 
 end PhysProof
