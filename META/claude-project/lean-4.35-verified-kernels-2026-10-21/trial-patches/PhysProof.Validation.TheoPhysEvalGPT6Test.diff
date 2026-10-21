@@ -1,0 +1,101 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Validation/TheoPhysEvalGPT6Test.lean	2026-10-19 08:42:56.448476277 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Validation/TheoPhysEvalGPT6Test.lean	2026-10-19 09:14:11.930997041 -0600
+@@ -1,4 +1,6 @@
++import Mathlib.Analysis.Calculus.Deriv.Inv
+ import Mathlib.Analysis.Calculus.Deriv.Prod
++import Mathlib.Analysis.ODE.ExistUnique
+ import Mathlib.Analysis.ODE.Gronwall
+ import Mathlib.Analysis.SpecialFunctions.Sqrt
+ import Mathlib.Tactic
+@@ -62,6 +64,7 @@
+     ((hasDerivAt_id t).const_mul (2 * C0))).add
+       (((hasDerivAt_id t).pow 2).const_mul (initialBeta C0 C1))
+   convert h using 1
++  · rfl
+   simp only [id_eq]
+   ring
+ 
+@@ -72,9 +75,10 @@
+       (analyticBeta C0 C1 t - 2 * analyticAlpha C0 C1 t ^ 2) t := by
+   have hN : HasDerivAt (fun s : ℝ => C0 + initialBeta C0 C1 * s)
+       (initialBeta C0 C1) t := by
+-    simpa only [mul_one] using
++    simpa only [mul_one, id_eq] using
+       ((hasDerivAt_id t).const_mul (initialBeta C0 C1)).const_add C0
+   convert hN.div (denominator_hasDerivAt C0 C1 t) hD using 1
++  · rfl
+   unfold analyticAlpha analyticBeta
+   field_simp
+ 
+@@ -85,6 +89,7 @@
+       (-2 * analyticAlpha C0 C1 t * analyticBeta C0 C1 t) t := by
+   convert (hasDerivAt_const t (initialBeta C0 C1)).div
+     (denominator_hasDerivAt C0 C1 t) hD using 1
++  · rfl
+   unfold analyticAlpha analyticBeta
+   field_simp
+   ring
+@@ -234,6 +239,7 @@
+   have h := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =>
+     ((((hx i).pow 2).add ((hy i).pow 2)).add ((hz i).pow 2)).const_mul (w i))
+   convert h using 1
++  · rfl
+   simp only [weightedNormSq, shearMoment, Finset.mul_sum, ← Finset.sum_sub_distrib]
+   apply Finset.sum_congr rfl
+   intro i _
+@@ -250,6 +256,7 @@
+   have h := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =>
+     ((hx i).const_mul (w i)).mul (hy i))
+   convert h using 1
++  · rfl
+   simp only [shearMoment, transverseMoment, Finset.mul_sum, ← Finset.sum_sub_distrib]
+   apply Finset.sum_congr rfl
+   intro i _
+@@ -263,6 +270,7 @@
+   have h := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =>
+     ((hy i).pow 2).const_mul (w i))
+   convert h using 1
++  · rfl
+   simp only [transverseMoment, Finset.mul_sum]
+   apply Finset.sum_congr rfl
+   intro i _
+@@ -308,12 +316,14 @@
+   refine ⟨hN, ?_, ?_⟩
+   · have hS := (shearMoment_hasDerivAt w x y γ a t hx hy).const_mul (-γ)
+     convert hS.div hN hQ using 1
++    · rfl
+     rw [ha]
+     unfold particleAlpha particleBeta
+     field_simp
+     ring
+   · have hY := (transverseMoment_hasDerivAt w y a t hy).const_mul (γ ^ 2)
+     convert hY.div hN hQ using 1
++    · rfl
+     unfold particleBeta
+     field_simp
+     ring
+@@ -553,6 +563,7 @@
+     ne_of_gt (Real.sqrt_pos.2 hD)
+   have h := ((denominator_hasDerivAt (3 / 4) (1 / 4) t).sqrt (ne_of_gt hD)).inv hs
+   convert h using 1
++  · rfl
+   unfold analyticAlpha a3aFlowScale
+   have hsq := Real.sq_sqrt (le_of_lt hD)
+   field_simp
+@@ -568,12 +579,14 @@
+   have hs := a3aFlowScale_hasDerivAt t
+   refine ⟨?_, hs, ?_⟩
+   · have hn : HasDerivAt (fun s : ℝ => -3 - (11 / 2) * s) (-(11 / 2)) t := by
+-      simpa only [zero_sub, mul_one] using
+-        (hasDerivAt_const t (-3 : ℝ)).sub ((hasDerivAt_id t).const_mul (11 / 2))
++      simpa only [zero_sub, mul_one, id_eq] using
++        (hasDerivAt_const t (-3 : ℝ)).fun_sub ((hasDerivAt_id t).const_mul (11 / 2))
+     convert hn.mul hs using 1
++    · rfl
+     unfold a3aFlowX a3aFlowY
+     ring
+   · convert hs.const_mul (Real.sqrt 12) using 1
++    · rfl
+     unfold a3aFlowZ
+     ring
+ 

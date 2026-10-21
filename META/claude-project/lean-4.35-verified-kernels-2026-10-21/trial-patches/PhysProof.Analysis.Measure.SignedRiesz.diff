@@ -1,0 +1,29 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Analysis/Measure/SignedRiesz.lean	2026-10-19 08:42:57.930482233 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Analysis/Measure/SignedRiesz.lean	2026-10-19 09:44:08.467949910 -0600
+@@ -1106,7 +1106,7 @@
+   -- the integrals coincide and `convert` closes definitionally.
+   convert RealRMK.integral_rieszMeasure
+             (bddPosPartExtPLMcs φ)
+-            (CompactlySupportedContinuousMap.continuousMapEquiv f) using 2
++            (CompactlySupportedContinuousMap.continuousMapEquiv f) using 2 <;> rfl
+ 
+ /-- **Integral pairing for the negative part:** for any `f : C(K, ℝ)`,
+     `∫ x, f x ∂μ⁻ = bddNegPartExtCLM φ f`. Same proof shape as
+@@ -1117,7 +1117,7 @@
+   unfold signedRieszNegMeasure
+   convert RealRMK.integral_rieszMeasure
+             (bddNegPartExtPLMcs φ)
+-            (CompactlySupportedContinuousMap.continuousMapEquiv f) using 2
++            (CompactlySupportedContinuousMap.continuousMapEquiv f) using 2 <;> rfl
+ 
+ /-! ### Final assembly: signed Riesz representation
+ 
+@@ -1273,7 +1273,7 @@
+     -- `fc : C_c(K, ℝ)` corresponds to a `f : C(K, ℝ)` via `continuousMapEquiv.symm`.
+     have h := h_int_add (CompactlySupportedContinuousMap.continuousMapEquiv.symm fc)
+     -- The underlying functions agree pointwise.
+-    convert h using 2
++    convert h using 2 <;> rfl
+   -- Step 4: convert measure equality into signed-measure equality
+   -- and then to `μ' = signedRieszMeasure φ`.
+   -- Reformulate as: μ'.pos.toSignedMeasure - μ'.neg.toSignedMeasure

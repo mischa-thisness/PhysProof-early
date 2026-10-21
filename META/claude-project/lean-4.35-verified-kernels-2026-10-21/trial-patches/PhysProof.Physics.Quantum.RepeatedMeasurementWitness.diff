@@ -1,0 +1,13 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean	2026-10-19 08:42:56.009474512 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean	2026-10-21 16:16:22.135084014 -0600
+@@ -71,7 +71,9 @@
+ theorem constant_probability (D : ProbDistribution Bool) (b : Bool) (n : ℕ) :
+     (trials D n (constantSample n b) : ℝ) = (D b : ℝ)^n := by
+   induction n with
+-  | zero => simp [trials, constantSample]
++  | zero =>
++    change ((ProbDistribution.constant () : ProbDistribution Unit) () : ℝ) = (D b : ℝ)^0
++    simp
+   | succ n ih =>
+     change (D b : ℝ) * (trials D n (constantSample n b) : ℝ) = (D b : ℝ)^(n+1)
+     rw [ih, pow_succ]

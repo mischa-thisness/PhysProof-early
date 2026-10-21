@@ -1,0 +1,63 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Algebra/LieGroup/MatrixLieGroup.lean	2026-10-19 08:42:57.715481369 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Algebra/LieGroup/MatrixLieGroup.lean	2026-10-19 09:13:10.168842890 -0600
+@@ -178,9 +178,9 @@
+           linarith
+     , by
+       intro f
+-      refine ⟨⟨fun i j => if h : i < j then f ⟨(i, j), h⟩
++      refine ⟨⟨Matrix.of fun i j => if h : i < j then f ⟨(i, j), h⟩
+         else if h' : j < i then -f ⟨(j, i), h'⟩ else 0, (hsoN _).mpr ?_⟩, ?_⟩
+-      · ext i j; simp only [transpose_apply, neg_apply]
++      · ext i j; simp only [transpose_apply, Matrix.neg_apply, of_apply]
+         by_cases hij : i < j
+         · simp only [dif_pos hij, dif_neg (not_lt.mpr (le_of_lt hij))]
+         · by_cases hji : j < i
+@@ -279,7 +279,7 @@
+                            f (Sum.inl (Sum.inr ⟨(j, i), h'⟩))⟩)
+         else ⟨0, diagIm i⟩
+       refine ⟨⟨X, (hsuN X).mpr ⟨?_, ?_⟩⟩, ?_⟩
+-      · ext i j; simp only [conjTranspose_apply, neg_apply, X]
++      · ext i j; rw [conjTranspose_apply, neg_apply]; simp only [X]
+         by_cases hij : i < j
+         · simp only [dif_pos hij, dif_neg (not_lt.mpr hij.le), dif_pos hij]
+           simp
+@@ -670,8 +670,8 @@
+   -- Step 1: Convert to symmetric linear maps
+   set T_A := A.toEuclideanLin with hT_A_def
+   set T_B := B.toEuclideanLin with hT_B_def
+-  have hTA : T_A.IsSymmetric := Matrix.isHermitian_iff_isSymmetric.mp hA
+-  have hTB : T_B.IsSymmetric := Matrix.isHermitian_iff_isSymmetric.mp hB
++  have hTA : T_A.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
++  have hTB : T_B.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hB
+   -- Step 2: Show the linear maps commute
+   have hcommLin : Commute T_A T_B := by
+     rw [Commute, SemiconjBy]
+@@ -872,7 +872,7 @@
+     rw [neg_smul, smul_sub, neg_sub]
+     -- Goal: 2⁻¹ • I • star M - 2⁻¹ • I • M = 2⁻¹ • I • (star M - M)
+     ext i j
+-    simp only [smul_apply, sub_apply, Pi.smul_apply, smul_eq_mul]
++    simp only [Matrix.smul_apply, Matrix.sub_apply, Pi.smul_apply, smul_eq_mul]
+     ring
+   -- Step 4: A_re and A_im commute
+   have hcomm : A_re * A_im = A_im * A_re := by
+@@ -917,8 +917,8 @@
+   have hU_reconstr : M = A_re + Complex.I • A_im := by
+     simp only [hA_re_def, hA_im_def]
+     ext i j
+-    simp only [add_apply, smul_apply, Pi.smul_apply, smul_eq_mul,
+-      star_apply, sub_apply, starRingEnd_apply]
++    simp only [Matrix.add_apply, Matrix.smul_apply, Pi.smul_apply, smul_eq_mul,
++      star_apply, Matrix.sub_apply, starRingEnd_apply]
+     -- Goal: M i j = 2⁻¹ * (M i j + star(M j i)) + I * (2⁻¹ * (I * (star(M j i) - M i j)))
+     -- The key is I*I = -1. Rearrange to use it.
+     have hI2 : Complex.I * Complex.I = -1 := I_mul_I
+@@ -934,7 +934,7 @@
+     rw [hU_reconstr, hA_re_diag, hA_im_diag]
+     -- Both sides are V * (some diagonal) * V*. Work entirely entry-level.
+     ext i j
+-    simp only [mul_apply, add_apply, smul_apply, diagonal_apply,
++    simp only [mul_apply, Matrix.add_apply, Matrix.smul_apply, diagonal_apply,
+       Pi.smul_apply, smul_eq_mul, hf_def, star_apply]
+     -- Reduce: combine the two sums via distributivity
+     -- LHS: ∑_k (∑_l V_il * δ_lk * a_l) * V*_kj + I * ∑_k (∑_l V_il * δ_lk * b_l) * V*_kj

@@ -1,0 +1,47 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/Quantum/DirichletBox.lean	2026-10-19 08:42:55.997474464 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/Quantum/DirichletBox.lean	2026-10-19 09:21:40.223707312 -0600
+@@ -116,7 +116,7 @@
+   -- regularity
+   have hf1 : Differentiable ℝ f := hf.differentiable (by norm_num)
+   have hf2 : Differentiable ℝ (deriv f) := by
+-    have h := (contDiff_succ_iff_deriv (n := 1)).mp (by simpa using hf)
++    have h := (contDiff_succ_iff_deriv (n := 1)).mp (by simpa using! hf)
+     exact h.2.2.differentiable (by norm_num)
+   have hdf : ∀ x, HasDerivAt f (deriv f x) x := fun x => (hf1 x).hasDerivAt
+   have hddf : ∀ x, HasDerivAt (deriv f) (-(k ^ 2) * f x) x := by
+@@ -124,11 +124,11 @@
+   have hsin : ∀ x, HasDerivAt (fun x => Real.sin (k * x)) (Real.cos (k * x) * k) x := by
+     intro x
+     have := (Real.hasDerivAt_sin (k * x)).comp x ((hasDerivAt_id x).const_mul k)
+-    simpa using this
++    simpa using! this
+   have hcos : ∀ x, HasDerivAt (fun x => Real.cos (k * x)) (-Real.sin (k * x) * k) x := by
+     intro x
+     have := (Real.hasDerivAt_cos (k * x)).comp x ((hasDerivAt_id x).const_mul k)
+-    simpa using this
++    simpa using! this
+   -- invariant A
+   set A : ℝ → ℝ := fun x => deriv f x * Real.cos (k * x) + k * f x * Real.sin (k * x) with hA
+   have hAd : ∀ x, HasDerivAt A 0 x := by
+@@ -176,6 +176,7 @@
+       intro x
+       have h := (hdf x).sub ((hasDerivAt_id x).const_mul (deriv f 0))
+       convert h using 1
++      · funext y; simp [hC]
+       rw [hconst x]; simp
+     have hlin : ∀ x, f x = deriv f 0 * x := by
+       intro x
+@@ -275,11 +276,11 @@
+   have h1 : deriv (fun x => Real.sin (k * x)) = fun x => k * Real.cos (k * x) := by
+     funext y
+     have := (Real.hasDerivAt_sin (k * y)).comp y ((hasDerivAt_id y).const_mul k)
+-    simpa [mul_comm] using this.deriv
++    simpa [mul_comm] using! this.deriv
+   rw [h1]
+   have h2 : HasDerivAt (fun x => Real.cos (k * x)) (-Real.sin (k * x) * k) x := by
+     have := (Real.hasDerivAt_cos (k * x)).comp x ((hasDerivAt_id x).const_mul k)
+-    simpa using this
++    simpa using! this
+   rw [(h2.const_mul k).deriv]; ring
+ 
+ /-- The `(n+1)`-th sine mode of `[0, L]`, `sin((n+1)πx/L)`: an EXISTENCE

@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Analysis/ModularTheory/TomitaFundamental.lean	2026-10-19 08:42:57.931482237 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Analysis/ModularTheory/TomitaFundamental.lean	2026-10-19 09:56:40.207089258 -0600
+@@ -92,7 +92,7 @@
+ omit [CompleteSpace H] in
+ lemma re_vectorState_mono (xi : H) {a b : H →L[ℂ] H} (hab : a ≤ b) :
+     (vectorStateLM xi a).re ≤ (vectorStateLM xi b).re := by
+-  have hp := ((ContinuousLinearMap.le_def a b).mp hab).re_inner_nonneg_right xi
++  have hp := (ContinuousLinearMap.le_def.mp hab).re_inner_nonneg_right xi
+   change 0 ≤ (inner ℂ xi ((b - a) xi)).re at hp
+   change (inner ℂ xi (a xi)).re ≤ (inner ℂ xi (b xi)).re
+   simpa only [ContinuousLinearMap.sub_apply, inner_sub_right, Complex.sub_re, sub_nonneg] using hp

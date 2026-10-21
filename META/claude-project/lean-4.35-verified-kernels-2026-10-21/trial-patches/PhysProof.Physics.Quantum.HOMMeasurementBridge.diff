@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/Quantum/HOMMeasurementBridge.lean	2026-10-19 08:42:56.003474488 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/Quantum/HOMMeasurementBridge.lean	2026-10-21 16:08:04.680911548 -0600
+@@ -123,7 +123,7 @@
+ theorem coincidence_measure_density (ψ : State) (hψ : totalProbability ψ = 1) :
+     (coincidenceMeasurement.measure (density ψ hψ) true : ℝ) = coincidence ψ := by
+   unfold coincidenceMeasurement
+-  rw [event_measure_density]
++  rw [event_measure_density _ ψ hψ]
+   simp [coincidence, Fintype.sum_prod_type, Fin.sum_univ_two]
+ 
+ /-- Shared finite-quantum bridge: channel plus POVM equals the derived HOM Born event. -/

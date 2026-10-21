@@ -1,0 +1,21 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Topology/SphereCover.lean	2026-10-19 08:42:56.216063050 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Topology/SphereCover.lean	2026-10-21 16:20:23.450832618 -0600
+@@ -130,13 +130,15 @@
+     (fun _ => isOpen_compl_singleton) (by simpa only [iUnion_const, isOpen_compl_singleton.interior_eq] using cap_cover v)
+     (fun _ _ h => False.elim (h (Subsingleton.elim _ _)))
+     (fun _ => overlap_pathConnected n hd v) (fun _ => inferInstance) b
+-  obtain ⟨q,hq⟩ := hs (Path.Homotopic.Quotient.mk p)
++  obtain ⟨q,hq⟩ := hs (.of (Path.Homotopic.Quotient.mk p))
+   have hq' : q = 1 := by
+     have hu : Nonempty (Unique (Path.Homotopic.Quotient b b)) :=
+       (simply_connected_iff_unique_homotopic (Cap v)).mp inferInstance |>.2 b b
+-    exact @Subsingleton.elim (Path.Homotopic.Quotient b b)
+-      (@Unique.instSubsingleton _ hu.some) q (Path.Homotopic.Quotient.refl b)
++    exact CategoryTheory.End.ext <| @Subsingleton.elim (Path.Homotopic.Quotient b b)
++      (@Unique.instSubsingleton _ hu.some) q.asHom (Path.Homotopic.Quotient.refl b)
+   apply Path.Homotopic.Quotient.eq.mp
++  change (CategoryTheory.End.of (Path.Homotopic.Quotient.mk p) :
++    FundamentalGroup (Sphere E) x).asHom = _
+   rw [← hq,hq',map_one]
+   rfl
+ end

@@ -1,0 +1,13 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/Quantum/PhotonCountingBackground.lean	2026-10-19 08:42:56.008474508 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/Quantum/PhotonCountingBackground.lean	2026-10-21 16:33:38.321766243 -0600
+@@ -99,7 +99,9 @@
+ 
+ /-- The joint distribution over all count pairs is normalized. -/
+ theorem jointWeight_hasSum (s b : CountLaw) : HasSum (jointWeight s b) 1 := by
+-  simpa [jointWeight] using hasSum_product s.normalized b.normalized s.nonneg b.nonneg
++  have h := hasSum_product s.normalized b.normalized s.nonneg b.nonneg
++  rw [mul_one] at h
++  exact h
+ 
+ /-- Mean of the actual summed count on the product probability space. -/
+ theorem independent_first_hasSum (s b : CountLaw) :

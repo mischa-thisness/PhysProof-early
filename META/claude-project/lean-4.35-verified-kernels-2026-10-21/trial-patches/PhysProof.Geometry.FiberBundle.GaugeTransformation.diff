@@ -1,0 +1,35 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Geometry/FiberBundle/GaugeTransformation.lean	2026-10-19 08:42:58.143483089 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Geometry/FiberBundle/GaugeTransformation.lean	2026-10-21 16:28:47.927540596 -0600
+@@ -1021,7 +1021,7 @@
+     ⟨(show Equiv.Perm ℚ from q) * (show Equiv.Perm ℚ from p)⁻¹, by
+       change (show Equiv.Perm ℚ from q) * (show Equiv.Perm ℚ from p)⁻¹ *
+         (show Equiv.Perm ℚ from p) = q
+-      group⟩
++      exact inv_mul_cancel_right _ _⟩
+ 
+ /-- `p ↦ p σ⁻¹`: a continuous, fibre-preserving, equivariant automorphism. -/
+ noncomputable def cexGauge : GaugeTransformationWithoutDivision cexBundle where
+@@ -1035,6 +1035,7 @@
+     change (show Equiv.Perm ℚ from x) * doubling⁻¹ * (doubling * h * doubling⁻¹) ∈ U at this
+     change (show Equiv.Perm ℚ from x) * h * doubling⁻¹ ∈ U
+     convert this using 1
++    generalize (show Equiv.Perm ℚ from x) = a
+     group
+   covers_id := fun _ => rfl
+   equivariant := fun p g => by
+@@ -1050,6 +1051,7 @@
+   apply GaugeTransformationWithoutDivision.gaugeElement_unique
+   change (show Equiv.Perm ℚ from p) * doubling⁻¹ * (show Equiv.Perm ℚ from p)⁻¹ *
+     (show Equiv.Perm ℚ from p) = (show Equiv.Perm ℚ from p) * doubling⁻¹
++  generalize (show Equiv.Perm ℚ from p) = a
+   group
+ 
+ /-- The map the retired axiom called continuous is `p ↦ p σ` on the counter-model. -/
+@@ -1059,6 +1061,7 @@
+   rw [cexGauge_gaugeElement]
+   change ((show Equiv.Perm ℚ from p) * doubling⁻¹ * (show Equiv.Perm ℚ from p)⁻¹)⁻¹ *
+     (show Equiv.Perm ℚ from p) = (show Equiv.Perm ℚ from p) * doubling
++  generalize (show Equiv.Perm ℚ from p) = a
+   group
+ 
+ /-- `p ↦ p σ` is not continuous on the counter-model. -/

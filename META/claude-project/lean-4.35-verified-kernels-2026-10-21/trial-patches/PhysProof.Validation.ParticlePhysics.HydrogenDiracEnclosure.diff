@@ -1,0 +1,12 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean	2026-10-19 08:42:56.229475397 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean	2026-10-21 16:28:09.365010454 -0600
+@@ -50,7 +50,8 @@
+ theorem alpha_envelope_in_couplingBox {a : ℝ}
+     (ha : (729735255 / 100000000000 : ℝ) ≤ a)
+     (hb : a ≤ (729735259 / 100000000000 : ℝ)) : couplingBox (a ^ 2) := by
+-  constructor <;> dsimp [couplingBox] <;> nlinarith
++  dsimp only [couplingBox]
++  constructor <;> nlinarith
+ 
+ private theorem sqrt_bounds {x lo hi : ℝ} (hhi : 0 ≤ hi)
+     (hl : lo ^ 2 ≤ x) (hh : x ≤ hi ^ 2) : lo ≤ Real.sqrt x ∧ Real.sqrt x ≤ hi := by

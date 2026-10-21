@@ -1,0 +1,25 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean	2026-10-19 08:42:57.948482305 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean	2026-10-19 09:53:39.317762282 -0600
+@@ -75,7 +75,8 @@
+       (cfg (some 2) bits scratch output (natBits (n + m))) := by
+   induction n generalizing m with
+   | zero =>
+-    simpa only [Nat.zero_add] using
++    simpa only [Nat.zero_add, natBits, List.replicate_zero, List.nil_append,
++      List.singleton_append] using
+       Trace.cons (headerFalse bits scratch output (natBits m)) (Trace.refl _)
+   | succ n ih =>
+     have step : (TM2.step program)
+@@ -153,7 +154,11 @@
+   have start := startStep (pairBits (word, certificate))
+   simp only [pairBits, List.append_assoc] at start
+   have h := Trace.cons start (header.trans (take.trans restore))
+-  convert h using 1 <;> simp [pairBits, List.append_assoc, Nat.mul_comm] <;> omega
++  have hn : 3 * word.length + 4 =
++      word.length + 1 + (word.length + 1 + (word.length + 1)) + 1 := by omega
++  rw [hn]
++  simp only [pairBits, List.append_assoc]
++  exact h
+ 
+ theorem splitTimeBound (word certificate : List Bool) :
+     3 * word.length + 4 ≤ 2 * (pairBits (word, certificate)).length + 2 := by

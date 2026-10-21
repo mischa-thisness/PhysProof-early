@@ -1,0 +1,10 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Pregeometry/ReggeCalculus.lean	2026-10-19 08:42:58.138483069 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Pregeometry/ReggeCalculus.lean	2026-10-19 09:59:04.526077568 -0600
+@@ -358,6 +358,7 @@
+   change hingeArea h = 1
+   unfold hingeArea simplexVolume
+   conv_lhs => rw [show h.hingeVertices.card = 1 from hc]
++  rfl
+ 
+ -- `hingeArea_vertex` instantiated on the s904 witness: the theorem is not
+ -- vacuous, a concrete `Hinge 2 _` exists and its area is the conventional 1.

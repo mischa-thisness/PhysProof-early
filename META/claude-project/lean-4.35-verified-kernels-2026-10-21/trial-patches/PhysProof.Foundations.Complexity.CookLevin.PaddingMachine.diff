@@ -1,0 +1,36 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean	2026-10-19 08:42:57.948482305 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean	2026-10-19 09:46:58.057044156 -0600
+@@ -149,7 +149,8 @@
+       (cfg 1 bits scratch output (List.replicate (n + m) true) header) := by
+   induction n generalizing m with
+   | zero =>
+-    simpa only [Nat.zero_add] using
++    simpa only [Nat.zero_add, natBits, List.replicate_zero, List.nil_append,
++      List.singleton_append] using
+       Trace.cons (headerFalse bits scratch output (List.replicate m true) header) (.refl _)
+   | succ n ih =>
+     simpa [natBits, List.replicate_succ, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
+@@ -239,8 +240,10 @@
+     (List.replicate (2 * (bound - certificate.length)) false) certificate.length
+   simp only [List.length_reverse, List.reverse_reverse] at restore
+   have h := header.trans (scan.trans (zeros.trans restore))
+-  convert h using 1
+-  omega
++  rw [show bound + 1 + (certificate.length + 1 + (bound - certificate.length + 1 +
++      (certificate.length + certificate.length + 2))) =
++      bound + 3 * certificate.length + (bound - certificate.length) + 5 by omega] at h
++  exact h
+ 
+ theorem paddingTimeBound (bound : ℕ) (certificate : List Bool) :
+     bound + 3 * certificate.length + (bound - certificate.length) + 5 ≤
+@@ -262,7 +265,9 @@
+     · change (flip bind machine.step)^[steps]
+         (some (initList machine ((inputBits p).map id))) =
+           some (haltList machine ((CertificatePadding.pad p.1 p.2).map id))
+-      simpa only [List.map_id] using (paddingTrace p.1 p.2).iterate_eq
++      have e := (paddingTrace p.1 p.2).iterate_eq
++      rw [← List.map_id (inputBits _), ← List.map_id (CertificatePadding.pad _ _)] at e
++      exact e
+     · simpa [steps] using paddingTimeBound p.1 p.2
+ 
+ theorem finiteAlphabet : FiniteAlphabet machine := by

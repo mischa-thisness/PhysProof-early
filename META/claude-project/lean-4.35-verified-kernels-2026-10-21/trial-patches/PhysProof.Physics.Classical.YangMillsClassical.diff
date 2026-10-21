@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/Classical/YangMillsClassical.lean	2026-10-19 08:42:55.957474303 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/Classical/YangMillsClassical.lean	2026-10-19 09:54:09.464869023 -0600
+@@ -720,7 +720,7 @@
+   simp only [covariantDerivative, fieldStrength]
+   -- == Part 1: Smoothness infrastructure ==
+   have hAi : ∀ i, ContDiff ℝ ⊤ (fun y => A.toFun y i) := fun i =>
+-    (contDiff_apply ℝ gAlg i).comp A.smooth
++    (contDiff_apply ℝ (fun _ : Fin 4 => gAlg) i).comp A.smooth
+   have hfAi : ∀ i, ContDiff ℝ ⊤ (fderiv ℝ (fun y => A.toFun y i)) := fun i =>
+     (hAi i).fderiv_right le_top
+   -- == Part 2: fderiv expansion of field-strength components ==

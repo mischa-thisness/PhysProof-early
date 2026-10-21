@@ -1,0 +1,10 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Analysis/Hermitian/CauchyInterlacing.lean	2026-10-19 08:42:57.928482225 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Analysis/Hermitian/CauchyInterlacing.lean	2026-10-19 10:02:50.790745595 -0600
+@@ -797,6 +797,7 @@
+       = (if (0:ℝ) < s then 1 else 0) + (if (1:ℝ) < s then 1 else 0) := by
+   rw [Finset.card_filter, Fin.sum_univ_two]
+   simp
++  rfl
+ 
+ -- non-degeneracy: the common value is `1`, not `0`, so the equality below has content.
+ example : (Finset.univ.filter (fun j : Fin 2 => ![(0:ℝ), 1] j < 1)).card = 1 := by

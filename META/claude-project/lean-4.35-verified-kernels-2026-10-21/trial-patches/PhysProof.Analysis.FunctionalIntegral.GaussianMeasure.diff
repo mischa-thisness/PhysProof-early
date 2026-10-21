@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean	2026-10-19 08:42:57.928482225 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean	2026-10-19 09:57:07.819470347 -0600
+@@ -381,7 +381,7 @@
+     (b : OrthonormalBasis ι ℝ H) (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) :
+     IsProbabilityMeasure (gaussianMeasureOnH b m S) := by
+   unfold gaussianMeasureOnH
+-  exact Measure.isProbabilityMeasure_map b.repr.symm.continuous.aemeasurable
++  infer_instance
+ 
+ open Matrix in
+ /-- The matrix quadratic form `star x ⬝ᵥ (covarianceMatrix b cov) *ᵥ x`
