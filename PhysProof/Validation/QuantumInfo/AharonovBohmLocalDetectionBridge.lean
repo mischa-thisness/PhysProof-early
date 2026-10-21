@@ -171,8 +171,51 @@ theorem ab_sequential_commutation_and_basis_erasure_matches_derived (ρ : MState
   · rw [(both_orders_born ρ o).1, (both_orders_born ρ o).2]
   · rw [wrong_basis_control]
 
+/-- Exact five-copy all-agreement decision probabilities (`(49/50)^5` for coherent vs `1/32`
+for classical) place the coherent detection power inside the `[9/10, 11/10]`
+`AharonovBohmTest` band while excluding the classical false-positive rate. -/
+theorem ab_loc_w6_five_copy_decision_bounds_matches_derived :
+    (decisionLaw coherentControl (((0,0),(0,0)),0) : ℝ) = (49 / 50 : ℝ) ^ 5 ∧
+    (decisionLaw classicalControl (((0,0),(0,0)),0) : ℝ) = 1 / 32 ∧
+    (decisionLaw coherentControl (((0,0),(0,0)),0) : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := AharonovBohmTest) ∧
+    (decisionLaw classicalControl (((0,0),(0,0)),0) : ℝ) ∉
+      TestablePrediction.theoreticalBound (alpha := AharonovBohmTest) := by
+  refine ⟨coherent_power.1, classical_error.1, ?_, ?_⟩
+  · change (decisionLaw coherentControl (((0,0),(0,0)),0) : ℝ) ∈ Set.Icc (9 / 10) (11 / 10)
+    rw [coherent_power.1, Set.mem_Icc]
+    constructor <;> norm_num
+  · change (decisionLaw classicalControl (((0,0),(0,0)),0) : ℝ) ∉ Set.Icc (9 / 10) (11 / 10)
+    rw [classical_error.1, Set.mem_Icc]
+    norm_num
+
+/-- Measuring the record in the Z basis yields identical outcome probabilities (`8/25` when
+`o.2 = 0` and `9/50` when `o.2 = 1`) for both coherent and classical extensions, whereas
+the X-basis paired agreement/disagreement law is normalized to `aharonov_bohm_phase_ratio.value = 1`
+with agreement `49/50` vs `1/2`. -/
+theorem ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived :
+    (∀ o : Pair, (recordZReadout.measure coherentControl o : ℝ) =
+      if o.2 = 0 then 8 / 25 else 9 / 50) ∧
+    (∀ o : Pair, (recordZReadout.measure classicalControl o : ℝ) =
+      if o.2 = 0 then 8 / 25 else 9 / 50) ∧
+    (pairedLaw coherentControl 0 : ℝ) + (pairedLaw coherentControl 1 : ℝ) =
+      (aharonov_bohm_phase_ratio.value : ℝ) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro ⟨a, b⟩
+    rw [recordZ_probability, coherentControl_matrix]
+    fin_cases a <;> fin_cases b <;> norm_num [controlAmplitude]
+  · intro ⟨a, b⟩
+    rw [← wrong_basis_control, recordZ_probability, coherentControl_matrix]
+    fin_cases a <;> fin_cases b <;> norm_num [controlAmplitude]
+  · have hnorm := (pairedLaw coherentControl).normalized
+    simp only [Fin.sum_univ_two] at hnorm
+    rw [aharonov_bohm_phase_ratio_value]
+    exact hnorm
+
 #check ab_local_paired_agreement_gap_matches_derived
 #check ab_sequential_commutation_and_basis_erasure_matches_derived
+#check ab_loc_w6_five_copy_decision_bounds_matches_derived
+#check ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived
 
 assert_pure_kernel effect_identification
 assert_pure_kernel operational_readout
@@ -189,5 +232,7 @@ assert_pure_kernel wrong_basis_control
 assert_pure_kernel access_control
 assert_pure_kernel ab_local_paired_agreement_gap_matches_derived
 assert_pure_kernel ab_sequential_commutation_and_basis_erasure_matches_derived
+assert_pure_kernel ab_loc_w6_five_copy_decision_bounds_matches_derived
+assert_pure_kernel ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived
 end
 end PhysProof.AharonovBohmLocalDetectionBridge
