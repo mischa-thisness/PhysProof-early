@@ -624,11 +624,76 @@ theorem margolus_levitin_attained_coefficient_mem_interval :
   rw [Quantum.MargolusLevitinFinite.balancedState_saturates.2.2]
   exact margolus_levitin_derived_coefficient_mem_interval
 
+/-- **Finite-spectrum balanced two-level saturation of the MT/ML speed-limit intervals
+    (`qsl_balanced_qubit_saturation_matches_derived`):**
+    1. The explicit two-level state `Quantum.MargolusLevitinFinite.balancedState` has unit norm
+       and orthogonalizes at `t = π` (`ℏ = 1`) with mean-energy action equal to
+       `mtSaturationCoefficient` (`= π / 2`);
+    2. That attained action lies inside both `mandelstam_tamm_saturation_coefficient.interval`
+       and `margolus_levitin_saturation_coefficient.interval` (`[1.5707, 1.5709]`);
+    3. Both `MandelstamTammCoefficientTest` and `MargolusLevitinCoefficientTest` satisfy
+       `TestablePrediction.isConsistent`. -/
+theorem qsl_balanced_qubit_saturation_matches_derived :
+    ‖Quantum.MargolusLevitinFinite.balancedState‖ = 1 ∧
+    inner ℂ Quantum.MargolusLevitinFinite.balancedState
+      (Quantum.MargolusLevitinFinite.evolve (fun i : Fin 2 => (i.val : ℝ)) 1 Real.pi
+        Quantum.MargolusLevitinFinite.balancedState) = 0 ∧
+    Quantum.MargolusLevitinFinite.meanEnergy
+      (Quantum.MargolusLevitinFinite.populations Quantum.MargolusLevitinFinite.balancedState)
+      (fun i : Fin 2 => (i.val : ℝ)) * Real.pi = mtSaturationCoefficient ∧
+    mtSaturationCoefficient ∈ mandelstam_tamm_saturation_coefficient.interval ∧
+    mtSaturationCoefficient ∈ margolus_levitin_saturation_coefficient.interval ∧
+    TestablePrediction.isConsistent (alpha := MandelstamTammCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := MargolusLevitinCoefficientTest) := by
+  have hsat := Quantum.MargolusLevitinFinite.balancedState_saturates
+  have hband := mtSaturationCoefficient_mem_band
+  refine ⟨hsat.1, hsat.2.1, hsat.2.2, ?_, margolus_levitin_derived_coefficient_mem_interval,
+    mandelstamTammCoefficientTest_consistent, margolusLevitinCoefficientTest_consistent⟩
+  norm_num [Measurement.interval, mandelstam_tamm_saturation_coefficient] at hband ⊢
+  exact hband
+
+/-- **Lloyd reciprocal transition-rate ceiling and balanced-qubit action-inverse bridge
+    (`qsl_lloyd_reciprocal_rate_matches_derived`):**
+    1. The inverse of the attained balanced-qubit action
+       `(meanEnergy (populations balancedState) E * π)⁻¹` equals
+       `lloydCeilingCoefficient` (`= 2 / π`);
+    2. `lloydCeilingCoefficient` lies inside `lloyd_computation_ceiling_coefficient.interval`
+       (`[0.6365, 0.6367]`) and `TestablePrediction.theoreticalBound (alpha := LloydComputationCoefficientTest)`
+       (`[0.6, 0.7]`);
+    3. The exact product `mtSaturationCoefficient * lloydCeilingCoefficient = 1` holds and
+       `LloydComputationCoefficientTest` satisfies `TestablePrediction.isConsistent`. -/
+theorem qsl_lloyd_reciprocal_rate_matches_derived :
+    (Quantum.MargolusLevitinFinite.meanEnergy
+      (Quantum.MargolusLevitinFinite.populations Quantum.MargolusLevitinFinite.balancedState)
+      (fun i : Fin 2 => (i.val : ℝ)) * Real.pi)⁻¹ = lloydCeilingCoefficient ∧
+    lloydCeilingCoefficient ∈ lloyd_computation_ceiling_coefficient.interval ∧
+    lloydCeilingCoefficient ∈
+      TestablePrediction.theoreticalBound (alpha := LloydComputationCoefficientTest) ∧
+    mtSaturationCoefficient * lloydCeilingCoefficient = 1 ∧
+    TestablePrediction.isConsistent (alpha := LloydComputationCoefficientTest) := by
+  have hsat := Quantum.MargolusLevitinFinite.balancedState_saturates.2.2
+  have hband := lloydCeilingCoefficient_mem_band
+  have hmem : lloydCeilingCoefficient ∈ lloyd_computation_ceiling_coefficient.interval := by
+    simp only [Measurement.interval, lloyd_computation_ceiling_coefficient, Set.mem_Icc] at hband ⊢
+    constructor <;> linarith
+  refine ⟨?_, hmem, lloydComputationCoefficientTest_consistent hmem,
+    mt_lloyd_product_eq_one, lloydComputationCoefficientTest_consistent⟩
+  rw [hsat]
+  unfold lloydCeilingCoefficient
+  exact inv_div Real.pi 2
+
 #check margolus_levitin_finite_inequality_derived
 #check margolus_levitin_attained_coefficient_mem_interval
+#check qsl_balanced_qubit_saturation_matches_derived
+#check qsl_lloyd_reciprocal_rate_matches_derived
 
+assert_pure_kernel mandelstam_tamm_matches_derived
+assert_pure_kernel margolus_levitin_matches_derived
+assert_pure_kernel lloyd_matches_derived
 assert_pure_kernel margolus_levitin_finite_inequality_derived
 assert_pure_kernel margolus_levitin_derived_coefficient_mem_interval
 assert_pure_kernel margolus_levitin_attained_coefficient_mem_interval
+assert_pure_kernel qsl_balanced_qubit_saturation_matches_derived
+assert_pure_kernel qsl_lloyd_reciprocal_rate_matches_derived
 
 end PhysProof

@@ -771,4 +771,77 @@ theorem bousso_long_chain_4_measurement_1sigma_witness :
 
 #check bousso_long_chain_4_measurement_1sigma_witness
 
+/-! ## Session 986: Astrophysical SMBH Bousso saturation and de Sitter headroom derived bridges -/
+
+/-- **Astrophysical SMBH (Sgr A*, M87*) Bekenstein–Hawking / Bousso saturation derived bridge
+    (`bousso_bekenstein_astro_smbh_saturation_matches_derived`):**
+    1. Evaluating the Bekenstein–Hawking / Bousso ratio `S_BH(M) / (A(M) / 4)` at the
+       EHT supermassive black-hole masses `sgrA_mass` (`4.15 × 10⁶ M_sun`) and `m87_mass`
+       (`6.5 × 10⁹ M_sun`) reproduces `(schwarzschild_bousso_saturation_ratio.value : ℝ) = 1`;
+    2. For every mass `M : ℝ`, the Bekenstein bound at the Schwarzschild radius
+       `bekensteinBound (schwarzschildRadius M) M` equals
+       `(schwarzschild_bousso_saturation_ratio.value : ℝ) * (schwarzschildHorizonArea M / 4)`;
+    3. Both `SmbhEntropyDominanceTest` and `SchwarzschildBoussoSaturationTest` satisfy
+       `TestablePrediction.isConsistent`. -/
+theorem bousso_bekenstein_astro_smbh_saturation_matches_derived :
+    bekensteinHawkingEntropy (sgrA_mass.value : ℝ) /
+      (schwarzschildHorizonArea (sgrA_mass.value : ℝ) / 4) =
+      (schwarzschild_bousso_saturation_ratio.value : ℝ) ∧
+    bekensteinHawkingEntropy (m87_mass.value : ℝ) /
+      (schwarzschildHorizonArea (m87_mass.value : ℝ) / 4) =
+      (schwarzschild_bousso_saturation_ratio.value : ℝ) ∧
+    (∀ M : ℝ, bekensteinBound (schwarzschildRadius M) M =
+      (schwarzschild_bousso_saturation_ratio.value : ℝ) *
+        (schwarzschildHorizonArea M / 4)) ∧
+    TestablePrediction.isConsistent (alpha := SmbhEntropyDominanceTest) ∧
+    TestablePrediction.isConsistent (alpha := SchwarzschildBoussoSaturationTest) := by
+  refine ⟨?_, ?_, ?_, smbhEntropyDominanceTest_consistent,
+    schwarzschildBoussoSaturationTest_consistent⟩
+  · exact (schwarzschild_bousso_saturation_ratio_matches_derived
+      (sgrA_mass.value : ℝ) (by simp [sgrA_mass])).symm
+  · exact (schwarzschild_bousso_saturation_ratio_matches_derived
+      (m87_mass.value : ℝ) (by simp [m87_mass])).symm
+  · intro M
+    rw [← bh_entropy_saturates_bekenstein, bekensteinHawking_eq_area_div_four,
+        schwarzschild_bousso_saturation_ratio_value, one_mul]
+
+/-- **Observable-universe entropy vs derived Gibbons–Hawking de Sitter horizon headroom bridge
+    (`bousso_universe_entropy_headroom_matches_derived`):**
+    1. The 1σ upper edge of `universe_entropy_egan_lineweaver_log10` (`104.79`) plus `17`
+       orders of magnitude remains strictly below the derived Gibbons–Hawking de Sitter
+       entropy `Real.logb 10 (dS_entropy 1 measuredLambdaPlanck)` (`≥ 122`);
+    2. The upper endpoint of `TestablePrediction.theoreticalBound (alpha := UniverseEntropyEganLineweaverTest)`
+       equals the 1σ lower edge of `cosmic_horizon_bousso_bound_log10` (`122.31`);
+    3. The propagated difference `(cosmic_horizon_bousso_bound_log10.subValues universe_entropy_egan_lineweaver_log10).value`
+       equals `1792 / 100` (`17.92` decades), and `UniverseEntropyEganLineweaverTest` is consistent. -/
+theorem bousso_universe_entropy_headroom_matches_derived :
+    (universe_entropy_egan_lineweaver_log10.value : ℝ) +
+      (universe_entropy_egan_lineweaver_log10.uncertainty : ℝ) + 17 <
+      Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) ∧
+    TestablePrediction.theoreticalBound (alpha := UniverseEntropyEganLineweaverTest) =
+      Set.Icc 100 ((cosmic_horizon_bousso_bound_log10.value : ℝ) -
+        (cosmic_horizon_bousso_bound_log10.uncertainty : ℝ)) ∧
+    ((cosmic_horizon_bousso_bound_log10.subValues
+        universe_entropy_egan_lineweaver_log10).value : ℝ) = 1792 / 100 ∧
+    TestablePrediction.isConsistent (alpha := UniverseEntropyEganLineweaverTest) := by
+  have hdS := cosmic_horizon_dS_log10_in_unit_band.1
+  refine ⟨?_, ?_, ?_, universeEntropyEganLineweaverTest_consistent⟩
+  · simp only [universe_entropy_egan_lineweaver_log10]
+    linarith
+  · change Set.Icc (100 : ℝ) (12231 / 100) = _
+    simp only [cosmic_horizon_bousso_bound_log10]
+    norm_num
+  · simp [Measurement.subValues, cosmic_horizon_bousso_bound_log10,
+          universe_entropy_egan_lineweaver_log10]
+    norm_num
+
+#check bousso_bekenstein_astro_smbh_saturation_matches_derived
+#check bousso_universe_entropy_headroom_matches_derived
+
+assert_pure_kernel schwarzschild_bousso_saturation_ratio_matches_derived
+assert_pure_kernel cosmic_horizon_bousso_bound_log10_matches_derived
+assert_pure_kernel cosmic_horizon_bousso_bound_log10_matches_derived_tight
+assert_pure_kernel bousso_bekenstein_astro_smbh_saturation_matches_derived
+assert_pure_kernel bousso_universe_entropy_headroom_matches_derived
+
 end PhysProof

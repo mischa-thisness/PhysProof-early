@@ -1332,14 +1332,120 @@ theorem zoo_w5_meson_gmor_and_z_narrow_width_matches_derived :
   · simp only [upsilon_mass, jpsi_mass, Set.mem_Icc]
     constructor <;> norm_num
 
+/-- Squared pseudoscalar meson mass ratio `m_K² / m_π²` governing the
+    Gell-Mann–Oakes–Renner chiral perturbation ratio `(m_s + m_u) / (m_u + m_d)`. -/
+def zoo_w4_gmorMassSqRatio (m_K m_pi : ℚ) : ℚ :=
+  m_K ^ 2 / m_pi ^ 2
+
+/-- Rest-frame Q-value `m_{K⁺} - m_{π⁺} - m_{π⁰}` (MeV) for the hadronic two-pion
+    kaon decay `K⁺ → π⁺ π⁰`. -/
+def zoo_w4_kaonTwoPionQValue (m_K m_pic m_pi0 : ℚ) : ℚ :=
+  m_K - m_pic - m_pi0
+
+/-- Rest-frame Q-value `m_{K⁺} - 3 m_{π⁺}` (MeV) for the hadronic three-pion
+    kaon decay `K⁺ → π⁺ π⁺ π⁻`. -/
+def zoo_w4_kaonThreePionQValue (m_K m_pic : ℚ) : ℚ :=
+  m_K - 3 * m_pic
+
+/-- **Chiral GMOR kaon-to-pion squared-mass ratio and kaon decay Q-values match PDG 2024 data.**
+    Proves that on the PDG 2024 charged-kaon (`493.677` MeV), charged-pion (`139.57039` MeV),
+    neutral-pion (`134.9768` MeV), and muon (`105.6583755` MeV) masses:
+    1. `zoo_w4_gmorMassSqRatio` lies inside `[12.51, 12.52]` (`m_{K⁺}² / m_{π⁺}² ≈ 12.5133`);
+    2. `zoo_w4_kaonTwoPionQValue` equals `21912981 / 100000` MeV (`219.12981` MeV);
+    3. `zoo_w4_kaonThreePionQValue` equals `7496583 / 100000` MeV (`74.96583` MeV);
+    4. the pion-to-muon weak decay Q-value `m_{π⁺} - m_μ` equals `67824029 / 2000000` MeV (`33.9120145` MeV);
+    5. the 7-link 1σ interval-separated mass hierarchy `e < μ < π⁰ < π⁺ < K⁺ < p < n` holds,
+       with `KaonChargedMassTest`, `PionChargedMassTest`, and `PionNeutralMassTest` consistent. -/
+theorem zoo_w4_chiral_gmor_and_kaon_decay_kinematics_matches_derived :
+    zoo_w4_gmorMassSqRatio kaon_charged_mass.value pion_charged_mass.value ∈
+      Set.Icc (1251 / 100 : ℚ) (1252 / 100) ∧
+    zoo_w4_kaonTwoPionQValue kaon_charged_mass.value pion_charged_mass.value
+        pion_neutral_mass.value = 21912981 / 100000 ∧
+    zoo_w4_kaonThreePionQValue kaon_charged_mass.value pion_charged_mass.value =
+      7496583 / 100000 ∧
+    pion_charged_mass.value - muon_mass_mev.value = 67824029 / 2000000 ∧
+    ((electron_mass_mev.value : ℝ) + electron_mass_mev.uncertainty <
+       (muon_mass_mev.value : ℝ) - muon_mass_mev.uncertainty ∧
+     (muon_mass_mev.value : ℝ) + muon_mass_mev.uncertainty <
+       (pion_neutral_mass.value : ℝ) - pion_neutral_mass.uncertainty ∧
+     (pion_neutral_mass.value : ℝ) + pion_neutral_mass.uncertainty <
+       (pion_charged_mass.value : ℝ) - pion_charged_mass.uncertainty ∧
+     (pion_charged_mass.value : ℝ) + pion_charged_mass.uncertainty <
+       (kaon_charged_mass.value : ℝ) - kaon_charged_mass.uncertainty ∧
+     (kaon_charged_mass.value : ℝ) + kaon_charged_mass.uncertainty <
+       (proton_mass_mev.value : ℝ) - proton_mass_mev.uncertainty ∧
+     (proton_mass_mev.value : ℝ) + proton_mass_mev.uncertainty <
+       (neutron_mass_mev.value : ℝ) - neutron_mass_mev.uncertainty) ∧
+    TestablePrediction.isConsistent (alpha := KaonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := PionChargedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := PionNeutralMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    kaonMassTest_consistent, pionChargedMassTest_consistent,
+    pionNeutralMassTest_consistent⟩
+  · simp only [zoo_w4_gmorMassSqRatio, kaon_charged_mass, pion_charged_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold zoo_w4_kaonTwoPionQValue kaon_charged_mass pion_charged_mass pion_neutral_mass
+    norm_num
+  · unfold zoo_w4_kaonThreePionQValue kaon_charged_mass pion_charged_mass
+    norm_num
+  · unfold pion_charged_mass muon_mass_mev
+    norm_num
+  · refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+      norm_num [electron_mass_mev, muon_mass_mev, pion_neutral_mass,
+        pion_charged_mass, kaon_charged_mass, proton_mass_mev, neutron_mass_mev]
+
+/-- **Proton-electron and muon-electron mass ratios and nucleon isospin splitting match PDG 2024 data.**
+    Proves that on the PDG 2024 nucleon and lepton masses:
+    1. the proton-to-electron mass ratio `m_p / m_e` lies inside `[1836.1526, 1836.1527]`;
+    2. the muon-to-electron mass ratio `m_μ / m_e` lies inside `[206.7682, 206.7683]`;
+    3. the neutron-proton isospin mass splitting `m_n - m_p` equals `129333251 / 100000000` MeV
+       (`1.29333251` MeV) and decomposes identically as `Q_β + m_e`;
+    4. the heavy quarkonium and electroweak scale ordering `m_p < m_{J/ψ} < m_Υ < 1000 · m_Z`
+       holds, with `ProtonMassTest`, `NeutronMassTest`, `ElectronMassTest`, and `MuonMassTest`
+       consistent. -/
+theorem zoo_w4_nucleon_lepton_mass_ratios_and_isospin_matches_derived :
+    proton_mass_mev.value / electron_mass_mev.value ∈
+      Set.Icc (18361526 / 10000 : ℚ) (18361527 / 10000) ∧
+    muon_mass_mev.value / electron_mass_mev.value ∈
+      Set.Icc (2067682 / 10000 : ℚ) (2067683 / 10000) ∧
+    neutron_mass_mev.value - proton_mass_mev.value = 129333251 / 100000000 ∧
+    neutron_mass_mev.value - proton_mass_mev.value =
+      zoo_betaDecayQValue neutron_mass_mev.value proton_mass_mev.value
+        electron_mass_mev.value + electron_mass_mev.value ∧
+    (proton_mass_mev.value < jpsi_mass.value ∧
+     jpsi_mass.value < upsilon_mass.value ∧
+     upsilon_mass.value < z_boson_mass.value * 1000) ∧
+    TestablePrediction.isConsistent (alpha := ProtonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := NeutronMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ElectronMassTest) ∧
+    TestablePrediction.isConsistent (alpha := MuonMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    protonMassTest_consistent, neutronMassTest_consistent,
+    electronMassTest_consistent, muonMassTest_consistent⟩
+  · simp only [proton_mass_mev, electron_mass_mev, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [muon_mass_mev, electron_mass_mev, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold neutron_mass_mev proton_mass_mev
+    norm_num
+  · unfold zoo_betaDecayQValue
+    ring
+  · unfold proton_mass_mev jpsi_mass upsilon_mass z_boson_mass
+    refine ⟨by norm_num, by norm_num, by norm_num⟩
+
 #check zoo_w5_koideRatio
 #check zoo_w5_tauDecayQValue
 #check zoo_w5_pionEmMassSqSplitting
 #check zoo_w5_narrowWidthRatio
 #check zoo_w5_ewNeutralCouplingSq
 #check zoo_w5_koideRatio_in_band
+#check zoo_w4_gmorMassSqRatio
+#check zoo_w4_kaonTwoPionQValue
+#check zoo_w4_kaonThreePionQValue
 #check zoo_w5_koide_and_tau_hadronic_kinematics_matches_derived
 #check zoo_w5_meson_gmor_and_z_narrow_width_matches_derived
+#check zoo_w4_chiral_gmor_and_kaon_decay_kinematics_matches_derived
+#check zoo_w4_nucleon_lepton_mass_ratios_and_isospin_matches_derived
 example :
     zoo_w5_koideRatio electron_mass_mev.value muon_mass_mev.value tau_lepton_mass.value ∈
       Set.Icc (66666 / 100000 : ℝ) (66667 / 100000) :=
@@ -1350,5 +1456,8 @@ example :
   zoo_w5_meson_gmor_and_z_narrow_width_matches_derived.1
 assert_pure_kernel zoo_w5_koide_and_tau_hadronic_kinematics_matches_derived
 assert_pure_kernel zoo_w5_meson_gmor_and_z_narrow_width_matches_derived
+assert_pure_kernel zoo_w4_chiral_gmor_and_kaon_decay_kinematics_matches_derived
+assert_pure_kernel zoo_w4_nucleon_lepton_mass_ratios_and_isospin_matches_derived
 
 end PhysProof
+

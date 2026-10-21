@@ -364,9 +364,60 @@ example : sorkin_kappa_sinha2010.consistentWith (Set.Icc (-(1 : ℝ) / 40) (1 / 
 #check sorkin_three_sinha_matches_derived
 #check sorkin_three_affine_detector_matches_derived
 
+/-- **Derived eight-setting error propagation budget and Kauten interval lock.**
+    For every path triple `a b c : ℂ`, affine parameters `g d : ℝ`, per-setting error
+    bound `η : ℝ`, and measured readout `m : Readings` satisfying
+    `ErrorBounds ((ideal a b c).affine g d) m η` with `0 < m.pairScale` and
+    `8 * η / m.pairScale ≤ 31 / 10 ^ 6`:
+    (1) `|m.kappa| ≤ 8 * η / m.pairScale` (`calibrated_kappa_bound`);
+    (2) `m.kappa ∈ sorkin_kappa_kauten2017.interval` (`sorkin_calibrated_detector_in_kauten_interval`);
+    (3) `m.kappa ∈ Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4)` (the `SorkinKautenTest` theoretical bound). -/
+theorem sorkin_three_calibrated_error_budget_matches_derived (a b c : ℂ) (g d η : ℝ)
+    (m : Quantum.SorkinDetectorResponse.Readings)
+    (h : Quantum.SorkinDetectorResponse.ErrorBounds
+      ((Quantum.SorkinDetectorResponse.ideal a b c).affine g d) m η)
+    (hδ : 0 < m.pairScale) (hbudget : 8 * η / m.pairScale ≤ 31 / 10 ^ 6) :
+    |m.kappa| ≤ 8 * η / m.pairScale ∧
+    m.kappa ∈ sorkin_kappa_kauten2017.interval ∧
+    m.kappa ∈ Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4) := by
+  have hmem := sorkin_calibrated_detector_in_kauten_interval a b c g d η m h hδ hbudget
+  refine ⟨Quantum.SorkinDetectorResponse.calibrated_kappa_bound a b c g d η m h hδ,
+    hmem, sorkinKautenTest_consistent hmem⟩
+
+/-- **Derived quadratic-detector false-positive exclusion against the Kauten bound.**
+    Connects `Quantum.SorkinDetectorResponse.quadratic_false_positive` and
+    `Quantum.SorkinDetectorResponse.quadratic_counterexample` to `sorkin_kappa_kauten2017`:
+    (1) for equal unit amplitudes `ideal 1 1 1`, the ideal Born residual vanishes
+    `(ideal 1 1 1).residual = 0`, whereas a quadratic detector `(ideal 1 1 1).quadratic 1 (1 / 1000)`
+    yields `pairScale = 3021 / 500` and spurious `kappa = 6 / 1007`;
+    (2) that spurious nonlinear reading `((ideal 1 1 1).quadratic 1 (1 / 1000)).kappa` is
+    strictly excluded from both `sorkin_kappa_kauten2017.interval` and the Kauten theoretical
+    window `Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4)`. -/
+theorem sorkin_three_quadratic_nonlinearity_exclusion_matches_derived :
+    (Quantum.SorkinDetectorResponse.ideal 1 1 1).residual = 0 ∧
+    ((Quantum.SorkinDetectorResponse.ideal 1 1 1).quadratic 1 (1 / 1000)).pairScale =
+      3021 / 500 ∧
+    ((Quantum.SorkinDetectorResponse.ideal 1 1 1).quadratic 1 (1 / 1000)).kappa =
+      6 / 1007 ∧
+    ((Quantum.SorkinDetectorResponse.ideal 1 1 1).quadratic 1 (1 / 1000)).kappa ∉
+      sorkin_kappa_kauten2017.interval ∧
+    ((Quantum.SorkinDetectorResponse.ideal 1 1 1).quadratic 1 (1 / 1000)).kappa ∉
+      Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4) := by
+  have hq := Quantum.SorkinDetectorResponse.quadratic_counterexample
+  refine ⟨Quantum.SorkinDetectorResponse.ideal_residual 1 1 1, hq.1, hq.2, ?_, ?_⟩
+  · rw [hq.2]
+    norm_num [Measurement.interval, sorkin_kappa_kauten2017]
+  · rw [hq.2]
+    norm_num
+
+#check sorkin_three_calibrated_error_budget_matches_derived
+#check sorkin_three_quadratic_nonlinearity_exclusion_matches_derived
+
 end PhysProof
 
 assert_pure_kernel PhysProof.sorkin_affine_detector_in_recorded_intervals
 assert_pure_kernel PhysProof.sorkin_calibrated_detector_in_kauten_interval
 assert_pure_kernel PhysProof.sorkin_three_sinha_matches_derived
 assert_pure_kernel PhysProof.sorkin_three_affine_detector_matches_derived
+assert_pure_kernel PhysProof.sorkin_three_calibrated_error_budget_matches_derived
+assert_pure_kernel PhysProof.sorkin_three_quadratic_nonlinearity_exclusion_matches_derived

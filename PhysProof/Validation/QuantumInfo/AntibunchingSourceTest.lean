@@ -318,9 +318,71 @@ example : (somaschi2016_g2.value : ℝ) < g2Fock 2 :=
 
 #check antibunch_src_poisson_counts_matches_derived
 #check antibunch_src_fock_hierarchy_matches_derived
+
+/-- **Derived Mandel shot-noise variance decomposition and Somaschi 1σ gap.**
+    For every finite classical intensity model `m : FiniteIntensityModel n`:
+    (1) the count variance of `m.poissonCounts` decomposes into shot noise `m.poissonCounts.mean`
+    plus nonnegative rate variance `m.poissonCounts.rateVariance ≥ 0` (`count_variance_eq`,
+    `rateVariance_nonneg`);
+    (2) the 1σ upper edge `(somaschi2016_g2.value : ℝ) + somaschi2016_g2.uncertainty = 1 / 250`
+    lies below `g2ofDist m.poissonCounts.countWeight` by at least `249 / 250`. -/
+theorem antibunch_src_shot_noise_variance_matches_derived {n : ℕ}
+    (m : FiniteIntensityModel n) :
+    (∑' k : ℕ, (k : ℝ) ^ 2 * m.poissonCounts.countWeight k) -
+      (∑' k : ℕ, (k : ℝ) * m.poissonCounts.countWeight k) ^ 2 =
+      m.poissonCounts.mean + m.poissonCounts.rateVariance ∧
+    0 ≤ m.poissonCounts.rateVariance ∧
+    (somaschi2016_g2.value : ℝ) + somaschi2016_g2.uncertainty = 1 / 250 ∧
+    (somaschi2016_g2.value : ℝ) + somaschi2016_g2.uncertainty + 249 / 250 ≤
+      g2ofDist m.poissonCounts.countWeight := by
+  refine ⟨m.poissonCounts.count_variance_eq, m.poissonCounts.rateVariance_nonneg,
+    by norm_num [somaschi2016_g2], ?_⟩
+  rw [m.poissonCounts_g2]
+  have h1 : 1 ≤ m.g2 := m.one_le_g2
+  have hs : (somaschi2016_g2.value : ℝ) + somaschi2016_g2.uncertainty = 1 / 250 := by
+    norm_num [somaschi2016_g2]
+  linarith
+
+/-- **Derived threshold-detector saturation control and raw-vs-factorial moment lock.**
+    Connects `threshold_response_counterexample` and `unitRate_raw_ratio_control` to
+    `somaschi2016_g2`:
+    (1) for the coherent-state `unitRate` Poisson law, the factorial correlation is
+    `g2ofDist unitRate.countWeight = 1` while the raw second-moment ratio is `2`
+    (`unitRate_raw_ratio_control`);
+    (2) a single saturating threshold detector gives `g2ofDist (thresholdWeight 1) = 0`
+    with positive click mean `0 < ∑' k : ℕ, (k : ℝ) * thresholdWeight 1 k`;
+    (3) `somaschi2016_g2` is consistent with
+    `Set.Ico (g2ofDist (thresholdWeight 1)) (g2ofDist unitRate.countWeight)` and excludes
+    `g2ofDist unitRate.countWeight` from `somaschi2016_g2.interval`. -/
+theorem antibunch_src_threshold_control_matches_derived :
+    g2ofDist unitRate.countWeight = 1 ∧
+    (∑' k : ℕ, (k : ℝ) ^ 2 * unitRate.countWeight k) /
+      (∑' k : ℕ, (k : ℝ) * unitRate.countWeight k) ^ 2 = 2 ∧
+    g2ofDist (thresholdWeight 1) = 0 ∧
+    0 < (∑' k : ℕ, (k : ℝ) * thresholdWeight 1 k) ∧
+    somaschi2016_g2.consistentWith
+      (Set.Ico (g2ofDist (thresholdWeight 1)) (g2ofDist unitRate.countWeight)) ∧
+    g2ofDist unitRate.countWeight ∉ somaschi2016_g2.interval := by
+  have htc := threshold_response_counterexample
+  have hu : g2ofDist unitRate.countWeight = 1 := by
+    rw [g2ofDist_eq_factorialG2]; exact htc.1
+  have htw : g2ofDist (thresholdWeight 1) = 0 := by
+    rw [g2ofDist_eq_factorialG2]; exact htc.2.1
+  refine ⟨hu, unitRate_raw_ratio_control, htw, htc.2.2, ?_, ?_⟩
+  · rw [htw, hu]
+    exact somaschi2016AntibunchingTest_consistent
+  · rw [hu]
+    norm_num [Measurement.interval, somaschi2016_g2]
+
+#check antibunch_src_shot_noise_variance_matches_derived
+#check antibunch_src_threshold_control_matches_derived
 assert_no_sorry antibunch_src_poisson_counts_matches_derived
 assert_no_sorry antibunch_src_fock_hierarchy_matches_derived
+assert_no_sorry antibunch_src_shot_noise_variance_matches_derived
+assert_no_sorry antibunch_src_threshold_control_matches_derived
 assert_pure_kernel antibunch_src_poisson_counts_matches_derived
 assert_pure_kernel antibunch_src_fock_hierarchy_matches_derived
+assert_pure_kernel antibunch_src_shot_noise_variance_matches_derived
+assert_pure_kernel antibunch_src_threshold_control_matches_derived
 
 end PhysProof
