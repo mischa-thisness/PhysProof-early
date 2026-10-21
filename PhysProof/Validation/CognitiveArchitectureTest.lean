@@ -847,6 +847,89 @@ theorem cog_arch_w5_cycle_latency_and_thermal_matches_derived :
       (by simp [landauer_energy_310K_J]; norm_num)
       (by simp [landauer_energy_310K_J]; norm_num)
 
+/-- Number of cognitive cycles `duration_s / cycle_s` elapsed across a temporal
+    window of duration `duration_s` seconds at cycle period `cycle_s` seconds. -/
+def cog_arch_w4_cycles_per_duration (duration_s cycle_s : ℚ) : ℚ :=
+  duration_s / cycle_s
+
+/-- **Newell cognitive-band rung ratios and HCP fMRI TR cycle-sampling match derived cycle bounds.**
+    Connects the `50 ms` cognitive cycle (`cognitive_cycle_s.value = 5 / 100` s) to Newell's
+    cognitive band (`100 ms = 2` cycles at lower edge, `10 s = 200` cycles at upper edge, and
+    strict inclusion in the `[10⁻², 10⁻¹]` s biological decade via `cognitiveCycle_in_biological_decade`),
+    proves that one HCP `720 ms` fMRI repetition time (`hcp_repetitionTime_s.value = 72 / 100` s)
+    spans exactly `72 / 5 = 14.4` cognitive cycles (`> 14` cycles per TR), links parallel-module
+    serial-bottleneck throughput `cmcParallel_throughput_le_cycleRate`, and establishes exact-point
+    interval consistency for `hcp_participants`, `prior_study_participants_per_task`, and
+    `hcp_repetitionTime_s`. -/
+theorem cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived :
+    (cog_arch_w4_cycles_per_duration (100 / 1000) cognitive_cycle_s.value = 2 ∧
+     cog_arch_w4_cycles_per_duration 10 cognitive_cycle_s.value = 200 ∧
+     cog_arch_w4_cycles_per_duration hcp_repetitionTime_s.value cognitive_cycle_s.value =
+       72 / 5 ∧
+     (14 : ℚ) < cog_arch_w4_cycles_per_duration hcp_repetitionTime_s.value
+       cognitive_cycle_s.value) ∧
+    (cognitiveCyclePeriod ∉ Set.Icc ((1 : ℚ) / 10) 10 ∧
+     cognitiveCyclePeriod ∈ Set.Ico ((1 : ℚ) / 100) (1 / 10)) ∧
+    (∀ percep motor decl proc : ℝ,
+      (cmcParallelNet percep motor decl proc).capacity ≤ (cognitiveCycleRate : ℝ)) ∧
+    hcp_participants.consistentWith (Set.Icc (206 : ℝ) 206) ∧
+    prior_study_participants_per_task.consistentWith (Set.Icc (20 : ℝ) 30) ∧
+    hcp_repetitionTime_s.consistentWith (Set.Icc (72 / 100 : ℝ) (72 / 100)) := by
+  refine ⟨⟨by norm_num [cog_arch_w4_cycles_per_duration, cognitive_cycle_s],
+           by norm_num [cog_arch_w4_cycles_per_duration, cognitive_cycle_s],
+           by norm_num [cog_arch_w4_cycles_per_duration, hcp_repetitionTime_s, cognitive_cycle_s],
+           by norm_num [cog_arch_w4_cycles_per_duration, hcp_repetitionTime_s, cognitive_cycle_s]⟩,
+          cognitiveCycle_in_biological_decade,
+          cmcParallel_throughput_le_cycleRate,
+          ?_, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [hcp_participants])
+      (by simp [hcp_participants])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [prior_study_participants_per_task]; norm_num)
+      (by simp [prior_study_participants_per_task]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [hcp_repetitionTime_s])
+      (by simp [hcp_repetitionTime_s])
+
+/-- **Holographic fan-cosine strict antitonicity, thermal-voltage shift, and CMC preference match derived bounds.**
+    Connects the theoretical strict decrease `1 / √3 < 1 / √2` (`fan_cosine_strictAnti` on `2 < 3`)
+    to the strict 1σ interval separation `fanCosine_at_3.value + σ < fanCosine_at_2.value - σ`
+    (`0.585 < 0.705`), the exact relative thermal-voltage shift
+    `(thermalVoltage 310 - thermalVoltage 290) / thermalVoltage 290 = 2 / 29` between 290 K and
+    310 K physiological temperature, the CMC exceedance preference contrast and falsifier, and
+    interval consistency of `fanCosine_at_2`, `fanCosine_at_3`, `brain_power_W`, and
+    `brain_neuron_count`. -/
+theorem cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived :
+    1 / Real.sqrt (3 : ℝ) < 1 / Real.sqrt (2 : ℝ) ∧
+    (fanCosine_at_3.value : ℝ) + fanCosine_at_3.uncertainty <
+      (fanCosine_at_2.value : ℝ) - fanCosine_at_2.uncertainty ∧
+    (thermalVoltage 310 - thermalVoltage 290) / thermalVoltage 290 = 2 / 29 ∧
+    ((mixedCMC_exceedance_family.value : ℚ) < mixedCMC_exceedance_vs_alternatives.value ∧
+     (1 : ℚ) / 2 < mixedCMC_exceedance_family.value) ∧
+    fanCosine_at_2.consistentWith (Set.Icc (705 / 1000 : ℝ) (715 / 1000)) ∧
+    fanCosine_at_3.consistentWith (Set.Icc (575 / 1000 : ℝ) (585 / 1000)) ∧
+    brain_power_W.consistentWith (Set.Icc (18 : ℝ) 22) ∧
+    brain_neuron_count.consistentWith
+      (Set.Icc (78000000000 : ℝ) (94200000000 : ℝ)) := by
+  refine ⟨fan_cosine_strictAnti (by norm_num) (by norm_num),
+          by norm_num [fanCosine_at_3, fanCosine_at_2],
+          by norm_num [thermalVoltage],
+          cmc_preference_strong_outside_narrow_inside,
+          ?_, ?_, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [fanCosine_at_2]; norm_num)
+      (by simp [fanCosine_at_2]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [fanCosine_at_3]; norm_num)
+      (by simp [fanCosine_at_3]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [brain_power_W]; norm_num)
+      (by simp [brain_power_W]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [brain_neuron_count]; norm_num)
+      (by simp [brain_neuron_count]; norm_num)
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (hcp_participants)
@@ -856,6 +939,8 @@ theorem cog_arch_w5_cycle_latency_and_thermal_matches_derived :
 #check (cog_arch_fan_cosine_matches_derived)
 #check (cog_arch_w5_bms_simplex_and_hcp_matches_derived)
 #check (cog_arch_w5_cycle_latency_and_thermal_matches_derived)
+#check (cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived)
+#check (cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived)
 
 /-- Regression: the cognitive-cycle Measurement agrees with the value the
     `Cognition/CognitiveCycle.lean` theorems are stated at. -/
@@ -881,6 +966,8 @@ assert_pure_kernel cog_arch_landauer_ceiling_matches_derived
 assert_pure_kernel cog_arch_fan_cosine_matches_derived
 assert_pure_kernel cog_arch_w5_bms_simplex_and_hcp_matches_derived
 assert_pure_kernel cog_arch_w5_cycle_latency_and_thermal_matches_derived
+assert_pure_kernel cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived
+assert_pure_kernel cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived
 
 end PhysProof
 
@@ -899,6 +986,8 @@ assert_no_sorry cog_arch_landauer_ceiling_matches_derived
 assert_no_sorry cog_arch_fan_cosine_matches_derived
 assert_no_sorry cog_arch_w5_bms_simplex_and_hcp_matches_derived
 assert_no_sorry cog_arch_w5_cycle_latency_and_thermal_matches_derived
+assert_no_sorry cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived
+assert_no_sorry cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived
 assert_pure_kernel bms_posteriors_normalize
 assert_pure_kernel bms_normalization_refutes_text_value
 assert_pure_kernel brain_far_below_landauer_ceiling
@@ -907,6 +996,8 @@ assert_pure_kernel cog_arch_landauer_ceiling_matches_derived
 assert_pure_kernel cog_arch_fan_cosine_matches_derived
 assert_pure_kernel cog_arch_w5_bms_simplex_and_hcp_matches_derived
 assert_pure_kernel cog_arch_w5_cycle_latency_and_thermal_matches_derived
+assert_pure_kernel cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived
+assert_pure_kernel cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived
 end PhysProof
 -- ============================================================
 

@@ -538,6 +538,93 @@ theorem gw250114_qnm_220_damping_cycles_matches_derived :
     rw [Set.mem_Icc]
     constructor <;> nlinarith [hf.1, hf.2, htau.1, htau.2]
 
+/-- Quasinormal-mode oscillation period `T_220 = 1 / f_220` (seconds) for the
+    dominant quadrupolar ringdown mode. -/
+noncomputable def ringdown_w4_wavePeriod (f : ℝ) : ℝ :=
+  1 / f
+
+/-- Quasinormal-mode exponential damping rate `γ_220 = 1 / τ_220` (`s⁻¹`) for the
+    dominant quadrupolar ringdown mode. -/
+noncomputable def ringdown_w4_dampingRate (tau : ℝ) : ℝ :=
+  1 / tau
+
+/-- **GW250114 220 wave period and damping rate match derived QNM scale bounds.**
+    At the measured GW250114 central frequency `gw250114_f_220.value = 251.7` Hz and
+    damping time `gw250114_tau_220.value = 4.09` ms (`0.00409` s):
+    1. the oscillation period `ringdown_w4_wavePeriod` equals `10 / 2517` s (`≈ 3.973` ms),
+       lies in `[3.97, 3.98]` ms (`[397/100000, 398/100000]` s), and is strictly shorter
+       than the e-folding damping time `gw250114_tau_220.value`;
+    2. the damping rate `ringdown_w4_dampingRate` equals `100000 / 409` `s⁻¹` (`≈ 244.50` `s⁻¹`),
+       lies in `[244, 245]` `s⁻¹`, and is strictly smaller than `gw250114_f_220.value`;
+    3. the cycle product satisfies `ringdown_w5_qnmCycles f τ * ringdown_w4_wavePeriod f = τ`
+       and `gw250114_ringdown_dimensions` locks the frequency and time dimensions. -/
+theorem gw250114_qnm_220_period_and_damping_rate_matches_derived :
+    ringdown_w4_wavePeriod (gw250114_f_220.value : ℝ) = 10 / 2517 ∧
+    ringdown_w4_dampingRate (gw250114_tau_220.value : ℝ) = 100000 / 409 ∧
+    ringdown_w4_wavePeriod (gw250114_f_220.value : ℝ) ∈
+      Set.Icc (397 / 100000 : ℝ) (398 / 100000) ∧
+    ringdown_w4_dampingRate (gw250114_tau_220.value : ℝ) ∈
+      Set.Icc (244 : ℝ) 245 ∧
+    ringdown_w4_wavePeriod (gw250114_f_220.value : ℝ) < (gw250114_tau_220.value : ℝ) ∧
+    ringdown_w4_dampingRate (gw250114_tau_220.value : ℝ) < (gw250114_f_220.value : ℝ) ∧
+    ringdown_w5_qnmCycles (gw250114_f_220.value : ℝ) (gw250114_tau_220.value : ℝ) *
+      ringdown_w4_wavePeriod (gw250114_f_220.value : ℝ) = (gw250114_tau_220.value : ℝ) ∧
+    (gw250114_f_220.dimension = Dimension.frequency ∧
+     gw250114_tau_220.dimension = Dimension.time_) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, gw250114_ringdown_dimensions⟩
+  · unfold ringdown_w4_wavePeriod; simp [gw250114_f_220]
+  · unfold ringdown_w4_dampingRate; simp [gw250114_tau_220]
+  · unfold ringdown_w4_wavePeriod; simp only [gw250114_f_220, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold ringdown_w4_dampingRate; simp only [gw250114_tau_220, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold ringdown_w4_wavePeriod; simp [gw250114_f_220, gw250114_tau_220]; norm_num
+  · unfold ringdown_w4_dampingRate; simp [gw250114_f_220, gw250114_tau_220]; norm_num
+  · unfold ringdown_w5_qnmCycles ringdown_w4_wavePeriod
+    simp [gw250114_f_220, gw250114_tau_220]; norm_num
+
+/-- **GW250114 null-boundary saturation on `δf̂₂₂₀`, strict interior containment, and uncertainty hierarchy.**
+    Proves the spectroscopy precision hierarchy highlighted in the module narrative:
+    1. the lower 1σ endpoint of `gw250114_delta_f_220` (`0.02 - 0.02 = 0`) sits *exactly* on
+       the Kerr null prediction `kerrFractionalDeviation pred pred = 0`;
+    2. the other four null-test parameters (`δτ̂₂₂₀`, `δf̂₂₂₁`, `ΔM_f/M̄_f`, `Δχ_f/χ̄_f`)
+       contain `0` strictly in the interior of their 1σ intervals (`lower < 0 < upper`);
+    3. the 1σ uncertainty widens by `5×` from `δf̂₂₂₀` (`0.02`) to `δτ̂₂₂₀` (`0.10`) and by
+       `15×` from `δf̂₂₂₀` (`0.02`) to the first overtone `δf̂₂₂₁` (`0.30`), with all three
+       QNM `TestablePrediction` instances consistent. -/
+theorem gw250114_overtone_precision_hierarchy_and_null_boundary_matches_derived (pred : ℝ) :
+    (gw250114_delta_f_220.value : ℝ) - gw250114_delta_f_220.uncertainty =
+      kerrFractionalDeviation pred pred ∧
+    ((gw250114_delta_tau_220.value : ℝ) - gw250114_delta_tau_220.uncertainty < 0 ∧
+     0 < (gw250114_delta_tau_220.value : ℝ) + gw250114_delta_tau_220.uncertainty ∧
+     (gw250114_delta_f_221.value : ℝ) - gw250114_delta_f_221.uncertainty < 0 ∧
+     0 < (gw250114_delta_f_221.value : ℝ) + gw250114_delta_f_221.uncertainty ∧
+     (gw250114_imr_delta_mass.value : ℝ) - gw250114_imr_delta_mass.uncertainty < 0 ∧
+     0 < (gw250114_imr_delta_mass.value : ℝ) + gw250114_imr_delta_mass.uncertainty ∧
+     (gw250114_imr_delta_spin.value : ℝ) - gw250114_imr_delta_spin.uncertainty < 0 ∧
+     0 < (gw250114_imr_delta_spin.value : ℝ) + gw250114_imr_delta_spin.uncertainty) ∧
+    (gw250114_delta_tau_220.uncertainty = 5 * gw250114_delta_f_220.uncertainty ∧
+     gw250114_delta_f_221.uncertainty = 15 * gw250114_delta_f_220.uncertainty) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaTau220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF221Test) := by
+  refine ⟨?_, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩,
+    gw250114DeltaF220Test_consistent,
+    gw250114DeltaTau220Test_consistent,
+    gw250114DeltaF221Test_consistent⟩
+  · rw [kerrFractionalDeviation_self pred]
+    simp [gw250114_delta_f_220]
+  · norm_num [gw250114_delta_tau_220]
+  · norm_num [gw250114_delta_tau_220]
+  · norm_num [gw250114_delta_f_221]
+  · norm_num [gw250114_delta_f_221]
+  · norm_num [gw250114_imr_delta_mass]
+  · norm_num [gw250114_imr_delta_mass]
+  · norm_num [gw250114_imr_delta_spin]
+  · norm_num [gw250114_imr_delta_spin]
+  · norm_num [gw250114_delta_tau_220, gw250114_delta_f_220]
+  · norm_num [gw250114_delta_f_221, gw250114_delta_f_220]
+
 example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
   (gw250114_imr_mass_spin_consistency_matches_derived 62 0).1
 
@@ -545,15 +632,22 @@ example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
 #check kerrFractionalDeviation_self
 #check ringdown_w5_imrFractionalConsistency
 #check ringdown_w5_qnmCycles
+#check ringdown_w4_wavePeriod
+#check ringdown_w4_dampingRate
 #check gw250114_kerr_221_null_matches_derived
 #check gw250114_kerr_tau220_null_matches_derived
 #check gw250114_imr_mass_spin_consistency_matches_derived
 #check gw250114_qnm_220_damping_cycles_matches_derived
+#check gw250114_qnm_220_period_and_damping_rate_matches_derived
+#check gw250114_overtone_precision_hierarchy_and_null_boundary_matches_derived
 
 assert_pure_kernel kerrFractionalDeviation_self
 assert_pure_kernel gw250114_kerr_221_null_matches_derived
 assert_pure_kernel gw250114_kerr_tau220_null_matches_derived
 assert_pure_kernel gw250114_imr_mass_spin_consistency_matches_derived
 assert_pure_kernel gw250114_qnm_220_damping_cycles_matches_derived
+assert_pure_kernel gw250114_qnm_220_period_and_damping_rate_matches_derived
+assert_pure_kernel gw250114_overtone_precision_hierarchy_and_null_boundary_matches_derived
 
 end PhysProof
+

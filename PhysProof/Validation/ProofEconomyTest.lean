@@ -564,6 +564,93 @@ theorem proof_econ_w5_backlog_indigestion_and_cost_matches_derived :
       (by norm_num [firstProof_max_cost_usd])
       (by norm_num [firstProof_max_cost_usd])
 
+/-- **Bottleneck migration under generation scaling and Amdahl's law match derived pipeline laws.**
+    Connects `ProofEconomy.bottleneck_migrates` instantiated at the PhysProof pipeline
+    (`g = 682` declarations vs `d = 13` published papers),
+    `ProofEconomy.taoChain_generation_saturates` (for all `gen' : ℝ`, `taoChain gen' 682 682 13 0`
+    is bounded by the downstream minimum), the verification upper bound
+    `ProofEconomy.taoNet_le_verification`, and the indigestion falsifier
+    `physproof_indigestion_falsifier`. -/
+theorem proof_econ_w4_bottleneck_migration_and_amdahl_matches_derived :
+    ((ProofEconomy.Net.series
+        (.stage "generation" (physproof_verified_declarations.value : ℝ))
+        (.stage "downstream" (physproof_published_papers.value : ℝ))).capacity =
+       (physproof_published_papers.value : ℝ) ∧
+     ∀ g' : ℝ, (physproof_published_papers.value : ℝ) ≤ g' →
+       (ProofEconomy.Net.series
+          (.stage "generation" g')
+          (.stage "downstream" (physproof_published_papers.value : ℝ))).capacity =
+         (physproof_published_papers.value : ℝ)) ∧
+    (∀ gen' : ℝ,
+      (ProofEconomy.taoChain gen'
+         (physproof_verified_declarations.value : ℝ)
+         (physproof_verified_declarations.value : ℝ)
+         (physproof_published_papers.value : ℝ)
+         (physproof_external_referee_reports.value : ℝ)).capacity ≤
+        min (physproof_verified_declarations.value : ℝ)
+          (min (physproof_verified_declarations.value : ℝ)
+            (min (physproof_published_papers.value : ℝ)
+              (physproof_external_referee_reports.value : ℝ)))) ∧
+    (∀ gen ver expo pub canon dig : ℝ,
+      (ProofEconomy.taoNet gen ver expo pub canon dig).capacity ≤ ver) ∧
+    ((physproof_external_referee_reports.value : ℝ) = 0 ∧
+     (physproof_canonicalized_results.value : ℝ) = 0) := by
+  refine ⟨⟨(ProofEconomy.bottleneck_migrates
+              (physproof_verified_declarations.value : ℝ)
+              (physproof_published_papers.value : ℝ)).2.1
+            (by norm_num [physproof_published_papers, physproof_verified_declarations]),
+           (ProofEconomy.bottleneck_migrates
+              (physproof_verified_declarations.value : ℝ)
+              (physproof_published_papers.value : ℝ)).2.2⟩,
+          ProofEconomy.taoChain_generation_saturates _ _ _ _,
+          ProofEconomy.taoNet_le_verification,
+          physproof_indigestion_falsifier⟩
+
+/-- **Unbounded backlog growth and stage compression ratios match derived queueing bounds.**
+    Proves from `ProofEconomy.backlog_unbounded` that both the verification-to-publication
+    backlog (`arrival = 682 > 13 = service`) and the publication-to-refereeing backlog
+    (`arrival = 13 > 0 = service`) exceed any arbitrary threshold `B : ℝ` after sufficiently
+    many sessions `k : ℕ`, links the stage compression ratio
+    `physproof_verified_declarations.value / physproof_published_papers.value = 682 / 13 ∈ (52, 53)`
+    and the First Proof cost ratio `950 / 8 ∈ (118, 119)`, and verifies exact-point interval
+    consistency of `physproof_verified_declarations`, `physproof_published_papers`, and
+    `physproof_external_referee_reports`. -/
+theorem proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived :
+    (∀ B : ℝ, ∃ k : ℕ,
+      B < ProofEconomy.backlog
+        (physproof_verified_declarations.value : ℝ)
+        (physproof_published_papers.value : ℝ) k) ∧
+    (∀ B : ℝ, ∃ k : ℕ,
+      B < ProofEconomy.backlog
+        (physproof_published_papers.value : ℝ)
+        (physproof_external_referee_reports.value : ℝ) k) ∧
+    ((52 : ℚ) < physproof_verified_declarations.value / physproof_published_papers.value ∧
+     physproof_verified_declarations.value / physproof_published_papers.value < 53) ∧
+    ((118 : ℚ) < firstProof_max_cost_usd.value / firstProof_min_cost_usd.value ∧
+     firstProof_max_cost_usd.value / firstProof_min_cost_usd.value < 119) ∧
+    physproof_verified_declarations.consistentWith (Set.Icc (682 : ℝ) 682) ∧
+    physproof_published_papers.consistentWith (Set.Icc (13 : ℝ) 13) ∧
+    physproof_external_referee_reports.consistentWith (Set.Icc (0 : ℝ) 0) := by
+  refine ⟨?_, ?_,
+          ⟨by norm_num [physproof_verified_declarations, physproof_published_papers],
+           by norm_num [physproof_verified_declarations, physproof_published_papers]⟩,
+          ⟨by norm_num [firstProof_max_cost_usd, firstProof_min_cost_usd],
+           by norm_num [firstProof_max_cost_usd, firstProof_min_cost_usd]⟩,
+          ?_, ?_, ?_⟩
+  · exact ProofEconomy.backlog_unbounded
+      (by norm_num [physproof_verified_declarations, physproof_published_papers])
+  · exact ProofEconomy.backlog_unbounded
+      (by norm_num [physproof_published_papers, physproof_external_referee_reports])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_verified_declarations])
+      (by norm_num [physproof_verified_declarations])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_published_papers])
+      (by norm_num [physproof_published_papers])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_external_referee_reports])
+      (by norm_num [physproof_external_referee_reports])
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (firstProof_majority_solved)
@@ -573,6 +660,8 @@ theorem proof_econ_w5_backlog_indigestion_and_cost_matches_derived :
 #check (proof_econ_first_proof_batch_matches_derived)
 #check (proof_econ_w5_digestion_bypass_and_min_cut_matches_derived)
 #check (proof_econ_w5_backlog_indigestion_and_cost_matches_derived)
+#check (proof_econ_w4_bottleneck_migration_and_amdahl_matches_derived)
+#check (proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived)
 
 /-- Regression: the cheapest submission really is under ten dollars and the
     dearest really is under a thousand — Tao's slide-14 bracket, checked. -/
@@ -589,6 +678,8 @@ assert_pure_kernel proof_econ_pipeline_saturation_matches_derived
 assert_pure_kernel proof_econ_first_proof_batch_matches_derived
 assert_pure_kernel proof_econ_w5_digestion_bypass_and_min_cut_matches_derived
 assert_pure_kernel proof_econ_w5_backlog_indigestion_and_cost_matches_derived
+assert_pure_kernel proof_econ_w4_bottleneck_migration_and_amdahl_matches_derived
+assert_pure_kernel proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived
 
 end PhysProof
 
@@ -605,6 +696,8 @@ assert_no_sorry proof_econ_pipeline_saturation_matches_derived
 assert_no_sorry proof_econ_first_proof_batch_matches_derived
 assert_no_sorry proof_econ_w5_digestion_bypass_and_min_cut_matches_derived
 assert_no_sorry proof_econ_w5_backlog_indigestion_and_cost_matches_derived
+assert_no_sorry proof_econ_w4_bottleneck_migration_and_amdahl_matches_derived
+assert_no_sorry proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived
 assert_pure_kernel firstProof_majority_solved
 assert_pure_kernel physproof_stage_profile_monotone
 assert_pure_kernel physproof_definitive_rate_eq_zero
@@ -613,6 +706,8 @@ assert_pure_kernel proof_econ_pipeline_saturation_matches_derived
 assert_pure_kernel proof_econ_first_proof_batch_matches_derived
 assert_pure_kernel proof_econ_w5_digestion_bypass_and_min_cut_matches_derived
 assert_pure_kernel proof_econ_w5_backlog_indigestion_and_cost_matches_derived
+assert_pure_kernel proof_econ_w4_bottleneck_migration_and_amdahl_matches_derived
+assert_pure_kernel proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived
 end PhysProof
 -- ============================================================
 
