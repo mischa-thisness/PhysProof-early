@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-21T15:38:13.999956+00:00",
+  "generated": "2026-10-21T21:49:51.491911+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -13146,6 +13146,134 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "hspec_w9_reduced_mass_wavelength_ratio_and_ritz_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "line": 632,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 8,
+      "top_level_arity": 8,
+      "conjunct_heads": [
+        "hydrogenTransition",
+        "hydrogenTransition",
+        "balmerAlpha_reducedMass_nm",
+        "balmerAlpha_bohr_nm",
+        null,
+        null,
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 8,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "hydrogenTransition 3 1 = hydrogenTransition 3 2 + hydrogenTransition 2 1",
+          "text_j": "balmerAlpha_reducedMass_nm / lymanAlpha_reducedMass_nm = 27 / 5",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`balmerAlpha_reducedMass_nm` (conjunct 3) is defined in this file and its body mentions `hydrogenTransition` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "hydrogenTransition 3 1 = hydrogenTransition 3 2 + hydrogenTransition 2 1",
+          "text_j": "balmerAlpha_bohr_nm / lymanAlpha_bohr_nm = 27 / 5",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`balmerAlpha_bohr_nm` (conjunct 4) is defined in this file and its body mentions `hydrogenTransition` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "hydrogenTransition 3 1 = 8 / 9 * rydbergEnergy_eV",
+          "text_j": "balmerAlpha_reducedMass_nm / lymanAlpha_reducedMass_nm = 27 / 5",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`balmerAlpha_reducedMass_nm` (conjunct 3) is defined in this file and its body mentions `hydrogenTransition` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "hydrogenTransition 3 1 = 8 / 9 * rydbergEnergy_eV",
+          "text_j": "balmerAlpha_bohr_nm / lymanAlpha_bohr_nm = 27 / 5",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`balmerAlpha_bohr_nm` (conjunct 4) is defined in this file and its body mentions `hydrogenTransition` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "hspec_w9_ionization_dirac_ladder_and_reduced_mass_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "line": 664,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 8,
+      "top_level_arity": 8,
+      "conjunct_heads": [
+        "lymanAlpha_bohr_nm",
+        "balmerAlpha_bohr_nm",
+        "ionization_reducedMass_codata_eV",
+        "hydrogen_ionization_nist.value",
+        "ionization_dirac_codata_eV",
+        "rydbergEnergy_codata_eV",
+        "TestablePrediction.isConsistent",
+        "hydrogen_ionization_nist.consistentWith"
+      ],
+      "proof_components": 8,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 4,
+          "text_i": "ionization_reducedMass_codata_eV < hydrogen_ionization_nist.value",
+          "text_j": "ionization_dirac_codata_eV < rydbergEnergy_codata_eV",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`ionization_dirac_codata_eV` (conjunct 5) is defined in this file and its body mentions `ionization_reducedMass_codata_eV` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 5,
+          "text_i": "ionization_reducedMass_codata_eV < hydrogen_ionization_nist.value",
+          "text_j": "rydbergEnergy_codata_eV < rydbergEnergy_eV",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`ionization_reducedMass_codata_eV` (conjunct 3) is defined in this file and its body mentions `rydbergEnergy_codata_eV` (conjunct 6)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "lamb_shift_one_loop_window_matches_derived",
       "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
       "line": 501,
@@ -13210,6 +13338,68 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "lamb_w9_three_stage_radiative_ladder_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+      "line": 753,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        "lambShiftLeadingOrder_MHz",
+        "lambShiftOneLoop2S2P_MHz",
+        "lamb_w6_twoTerm2S2P_MHz",
+        "lamb_w6_twoTerm2S2P_MHz",
+        null,
+        "lamb_shift_2s_2p.consistentWith"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "lambShiftLeadingOrder_MHz < lambShiftOneLoop2S2P_MHz",
+          "text_j": "lambShiftOneLoop2S2P_MHz < lamb_w6_twoTerm2S2P_MHz",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lambShiftOneLoop2S2P_MHz` (conjunct 2) is defined in this file and its body mentions `lambShiftLeadingOrder_MHz` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "lambShiftOneLoop2S2P_MHz < lamb_w6_twoTerm2S2P_MHz",
+          "text_j": "lamb_w6_twoTerm2S2P_MHz - lambShiftLeadingOrder_MHz = -lambShift2P12_MHz + lamb_w6_bbfShift2S_MHz",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lamb_w6_twoTerm2S2P_MHz` (conjunct 3) is defined in this file and its body mentions `lambShiftOneLoop2S2P_MHz` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "lambShiftOneLoop2S2P_MHz < lamb_w6_twoTerm2S2P_MHz",
+          "text_j": "lamb_w6_twoTerm2S2P_MHz - lambShiftLeadingOrder_MHz \u2208 Set.Icc (19 : \u211d) (41 / 2)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lamb_w6_twoTerm2S2P_MHz` (conjunct 4) is defined in this file and its body mentions `lambShiftOneLoop2S2P_MHz` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "mg2_w6_two_loop_muon_qed_matches_derived",
       "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
       "line": 562,
@@ -13233,6 +13423,114 @@
             {
               "kind": "definitional-overlap",
               "detail": "`mg2_w6_muonTwoLoopSum` (conjunct 1) is defined in this file and its body mentions `alphaCODATA2022` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "mg2_w9_net_two_loop_coeff_and_muon_electron_splitting_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+      "line": 668,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        "qedTwoLoopCoeff",
+        "mg2_w6_muonTwoLoopSum",
+        null,
+        null
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "qedTwoLoopCoeff + mg2_w6_muonMassDepTwoLoopCoeff = 765779345421 / 10 ^ 12",
+          "text_j": "mg2_w6_muonTwoLoopSum - (alphaCODATA2022 / (2 * Real.pi) + (qedTwoLoopCoeff : \u211d) * (alphaCODATA2022 / Real.pi) ^ 2) = (m",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`mg2_w6_muonTwoLoopSum` (conjunct 2) is defined in this file and its body mentions `qedTwoLoopCoeff` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "gdisp_s988_energy_monotonicity_and_quadruple_scaling_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 573,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        "gdisp_w6_velocityDefect",
+        "gdisp_w6_velocityDefect",
+        "gravitonDispersion",
+        "gravitonDispersion",
+        null,
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 6,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "(\u2200 E m_g : \u211d, gdisp_w6_velocityDefect (2 * E) m_g = (1 / 4) * gdisp_w6_velocityDefect E m_g \u2227 gdisp_w6_velocityDefect E ",
+          "text_j": "gravitonDispersion (13 / 10) (graviton_mass_upper_limit.value : \u211d) = 7 / 8",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`gdisp_w6_velocityDefect` (conjunct 1) is defined in this file and its body mentions `gravitonDispersion` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "(\u2200 E m_g : \u211d, gdisp_w6_velocityDefect (2 * E) m_g = (1 / 4) * gdisp_w6_velocityDefect E m_g \u2227 gdisp_w6_velocityDefect E ",
+          "text_j": "gravitonDispersion (13 / 10) ((graviton_mass_upper_limit.value : \u211d) + graviton_mass_upper_limit.uncertainty) = 1 / 2",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`gdisp_w6_velocityDefect` (conjunct 1) is defined in this file and its body mentions `gravitonDispersion` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "gdisp_w6_velocityDefect (13 / 10) (graviton_mass_upper_limit.value : \u211d) = 1 / 8",
+          "text_j": "gravitonDispersion (13 / 10) (graviton_mass_upper_limit.value : \u211d) = 7 / 8",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`gdisp_w6_velocityDefect` (conjunct 2) is defined in this file and its body mentions `gravitonDispersion` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "gdisp_w6_velocityDefect (13 / 10) (graviton_mass_upper_limit.value : \u211d) = 1 / 8",
+          "text_j": "gravitonDispersion (13 / 10) ((graviton_mass_upper_limit.value : \u211d) + graviton_mass_upper_limit.uncertainty) = 1 / 2",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`gdisp_w6_velocityDefect` (conjunct 2) is defined in this file and its body mentions `gravitonDispersion` (conjunct 4)"
             }
           ],
           "pair_strength": "weak",
@@ -13333,6 +13631,66 @@
             {
               "kind": "same-lemma-discharge",
               "detail": "the same lemma `control_port_probability` heads the proof components discharging conjuncts 4 and 5 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "ab_vis_w3_complex_record_phase_shift_and_fluxon_orientation_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean",
+      "line": 219,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        "fluxBorn",
+        "born",
+        "born",
+        "born"
+      ],
+      "proof_components": 4,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "fluxBorn a b e \u210f (fluxQuantumNatural (2 * e) \u210f) \u03b8 - fluxBorn a b e \u210f (-fluxQuantumNatural (2 * e) \u210f) \u03b8 = 0",
+          "text_j": "born referenceRecord (Complex.I \u2022 referenceRecord) 0 0 = 1 / 2",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`fluxBorn` (conjunct 1) is defined in this file and its body mentions `born` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "fluxBorn a b e \u210f (fluxQuantumNatural (2 * e) \u210f) \u03b8 - fluxBorn a b e \u210f (-fluxQuantumNatural (2 * e) \u210f) \u03b8 = 0",
+          "text_j": "born referenceRecord (Complex.I \u2022 referenceRecord) Real.pi 0 = 1 / 2",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`fluxBorn` (conjunct 1) is defined in this file and its body mentions `born` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "fluxBorn a b e \u210f (fluxQuantumNatural (2 * e) \u210f) \u03b8 - fluxBorn a b e \u210f (-fluxQuantumNatural (2 * e) \u210f) \u03b8 = 0",
+          "text_j": "born referenceRecord (Complex.I \u2022 referenceRecord) (Real.pi / 2) 0 - born referenceRecord (Complex.I \u2022 referenceRecord) ",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`fluxBorn` (conjunct 1) is defined in this file and its body mentions `born` (conjunct 4)"
             }
           ],
           "pair_strength": "weak",
@@ -15030,15 +15388,15 @@
   ],
   "stats": {
     "files_scanned": 872,
-    "declarations_scanned": 23897,
+    "declarations_scanned": 23984,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 1071,
-    "theorem_conjunctions_flagged": 67,
+    "theorem_conjunctions_seen": 1139,
+    "theorem_conjunctions_flagged": 73,
     "instance_duplicate_components": 57,
-    "total_findings": 135
+    "total_findings": 141
   }
 }
