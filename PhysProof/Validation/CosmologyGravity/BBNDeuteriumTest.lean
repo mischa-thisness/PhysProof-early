@@ -622,15 +622,90 @@ theorem bbn_deuterium_concordance_matches_derived :
   rw [Set.mem_Icc]
   constructor <;> linarith [hω.1, hω.2]
 
+/-- Inverse BBN freeze-out relation `r = Y_p / (2 - Y_p)` recovering the
+    neutron-to-proton number ratio `r = n_n / n_p` from the primordial `⁴He`
+    mass fraction `Y_p = 2r / (1 + r)`. -/
+noncomputable def bbn_w5_neutronProtonFromYp (Y_p : ℝ) : ℝ :=
+  Y_p / (2 - Y_p)
+
+/-- Cosmological `⁷Li` depletion ratio `(⁷Li/H)_pred / (⁷Li/H)_obs` quantifying
+    the factor-of-3.5 Spite-plateau suppression relative to standard BBN. -/
+noncomputable def bbn_w5_lithiumDepletionRatio (li_pred li_obs : ℝ) : ℝ :=
+  li_pred / li_obs
+
+/-- Inverting `bbnHeliumMassFraction` at `Y_p = 1 / 4` recovers the canonical
+    freeze-out ratio `r = 1 / 7`, while every `Y_p` in the Pitrou 2018 SBBN 1σ
+    interval `bbn_helium4_predicted.interval` (`[0.24692, 0.24726]`) maps under
+    `bbn_w5_neutronProtonFromYp` into `[0.140, 0.142]`, alongside 2σ helium-4
+    concordance and `BBNHelium4Test` consistency. -/
+theorem bbn_w5_helium4_predicted_inversion_matches_derived :
+    bbn_w5_neutronProtonFromYp (bbnHeliumMassFraction (1 / 7)) = 1 / 7 ∧
+    (∀ Y_p ∈ bbn_helium4_predicted.interval,
+      bbn_w5_neutronProtonFromYp Y_p ∈ Set.Icc (140 / 1000 : ℝ) (142 / 1000)) ∧
+    ((bbn_helium4_observed.value : ℝ) - (bbn_helium4_predicted.value : ℝ)) ^ 2
+      ≤ 4 * (((bbn_helium4_observed.uncertainty : ℝ)) ^ 2
+             + ((bbn_helium4_predicted.uncertainty : ℝ)) ^ 2) ∧
+    TestablePrediction.isConsistent (alpha := BBNHelium4Test) := by
+  refine ⟨?_, ?_, bbn_helium4_within_2sigma, bbnHelium4Test_consistent⟩
+  · unfold bbn_w5_neutronProtonFromYp bbnHeliumMassFraction
+    norm_num
+  · intro Y_p hY
+    rw [Measurement.interval, Set.mem_Icc] at hY
+    simp only [bbn_helium4_predicted] at hY
+    unfold bbn_w5_neutronProtonFromYp
+    have hpos : (0 : ℝ) < 2 - Y_p := by linarith [hY.2]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [hY.1]
+    · rw [div_le_iff₀ hpos]; linarith [hY.2]
+
+/-- Across the Pitrou 2018 SBBN 1σ interval `bbn_lithium7_predicted.interval`
+    (`[5.37, 5.87]`) and the Fields 2011 Spite-plateau 1σ interval
+    `bbn_lithium7_observed.interval` (`[1.3, 1.9]`), the derived lithium
+    depletion factor `bbn_w5_lithiumDepletionRatio` equals `281 / 80 = 3.5125`
+    at the central values and lies in `[537 / 190, 587 / 130]` (`> 2.8`),
+    witnessing the cosmological lithium problem alongside 1σ disjointness. -/
+theorem bbn_w5_lithium7_depletion_factor_matches_derived :
+    bbn_w5_lithiumDepletionRatio (bbn_lithium7_predicted.value : ℝ)
+      (bbn_lithium7_observed.value : ℝ) = 281 / 80 ∧
+    (∀ li_p ∈ bbn_lithium7_predicted.interval,
+      ∀ li_o ∈ bbn_lithium7_observed.interval,
+        bbn_w5_lithiumDepletionRatio li_p li_o ∈
+          Set.Icc (537 / 190 : ℝ) (587 / 130)) ∧
+    bbn_lithium7_observed.disjointFrom bbn_lithium7_predicted := by
+  refine ⟨?_, ?_, bbn_lithium7_disjoint⟩
+  · unfold bbn_w5_lithiumDepletionRatio
+    simp [bbn_lithium7_predicted, bbn_lithium7_observed]
+    norm_num
+  · intro li_p hp li_o ho
+    rw [Measurement.interval, Set.mem_Icc] at hp ho
+    simp only [bbn_lithium7_predicted] at hp
+    simp only [bbn_lithium7_observed] at ho
+    unfold bbn_w5_lithiumDepletionRatio
+    have ho_pos : (0 : ℝ) < li_o := by linarith [ho.1]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ ho_pos]; linarith [hp.1, ho.2]
+    · rw [div_le_iff₀ ho_pos]; linarith [hp.2, ho.1]
+
 example : bbnHeliumMassFraction (1 / 7) = 1 / 4 := by
   unfold bbnHeliumMassFraction; norm_num
 
+example : bbn_w5_neutronProtonFromYp (1 / 4) = 1 / 7 := by
+  unfold bbn_w5_neutronProtonFromYp; norm_num
+
 #check bbnHeliumMassFraction
 #check bbnEta10
+#check bbn_w5_neutronProtonFromYp
+#check bbn_w5_lithiumDepletionRatio
 #check bbn_helium4_freezeout_matches_derived
 #check bbn_deuterium_concordance_matches_derived
+#check bbn_w5_helium4_predicted_inversion_matches_derived
+#check bbn_w5_lithium7_depletion_factor_matches_derived
 
 assert_pure_kernel bbn_helium4_freezeout_matches_derived
 assert_pure_kernel bbn_deuterium_concordance_matches_derived
+assert_pure_kernel bbn_w5_helium4_predicted_inversion_matches_derived
+assert_pure_kernel bbn_w5_lithium7_depletion_factor_matches_derived
 
 end PhysProof

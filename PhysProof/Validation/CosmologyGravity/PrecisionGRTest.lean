@@ -519,11 +519,76 @@ theorem cassini_shapiro_factor_matches_derived :
   rw [Set.mem_Icc]
   constructor <;> linarith [hγ.1, hγ.2]
 
+/-- The PPN Nordtvedt strong-equivalence-principle parameter
+`η_N = 4β - γ - 3`, which vanishes identically at the general-relativistic
+point `γ = β = 1`. -/
+noncomputable def pgr_w5_nordtvedtParameter (gamma beta : ℝ) : ℝ :=
+  4 * beta - gamma - 3
+
+/-- The PPN Mercury perihelion-precession factor `(2 + 2γ - β) / 3`, which
+equals `1` at the general-relativistic point `γ = β = 1`. -/
+noncomputable def pgr_w5_perihelionFactor (gamma beta : ℝ) : ℝ :=
+  (2 + 2 * gamma - beta) / 3
+
+/-- At `γ = β = 1`, the Nordtvedt parameter `pgr_w5_nordtvedtParameter 1 1`
+vanishes, `β = 1` lies inside LLR's 1σ interval `ppn_beta.interval`, and across
+`ppn_gamma.interval × ppn_beta.interval` the derived Nordtvedt parameter is
+bounded within `[-208 / 1000000, 478 / 1000000]`, with `PPNBetaTest` consistent. -/
+theorem pgr_w5_nordtvedt_ppn_matches_derived :
+    pgr_w5_nordtvedtParameter 1 1 = 0 ∧
+    (1 : ℝ) ∈ ppn_beta.interval ∧
+    (∀ γ ∈ ppn_gamma.interval, ∀ β ∈ ppn_beta.interval,
+      pgr_w5_nordtvedtParameter γ β ∈
+        Set.Icc (-208 / 1000000 : ℝ) (478 / 1000000)) ∧
+    TestablePrediction.isConsistent (alpha := PPNBetaTest) := by
+  refine ⟨by unfold pgr_w5_nordtvedtParameter; norm_num,
+          gr_prediction_mem_ppn_beta_interval, ?_, ppnBetaTest_consistent⟩
+  intro γ hγ β hβ
+  rw [Measurement.interval, Set.mem_Icc] at hγ hβ
+  simp only [ppn_gamma] at hγ
+  simp only [ppn_beta] at hβ
+  unfold pgr_w5_nordtvedtParameter
+  rw [Set.mem_Icc]
+  constructor <;> linarith [hγ.1, hγ.2, hβ.1, hβ.2]
+
+/-- At `γ = β = 1`, the PPN perihelion factor `pgr_w5_perihelionFactor 1 1 = 1`,
+every `(γ, β) ∈ ppn_gamma.interval × ppn_beta.interval` maps into
+`[1 - 41 / 1000000, 1 + 43 / 1000000]`, the GR tensor-propagation ratio `1`
+lies inside `gw_speed_ratio.interval`, and both `GWSpeedTest` and
+`HulseTaylorTest` are consistent. -/
+theorem pgr_w5_perihelion_and_gw_speed_matches_derived :
+    pgr_w5_perihelionFactor 1 1 = 1 ∧
+    (∀ γ ∈ ppn_gamma.interval, ∀ β ∈ ppn_beta.interval,
+      pgr_w5_perihelionFactor γ β ∈
+        Set.Icc (1 - 41 / 1000000 : ℝ) (1 + 43 / 1000000)) ∧
+    (1 : ℝ) ∈ gw_speed_ratio.interval ∧
+    TestablePrediction.isConsistent (alpha := GWSpeedTest) ∧
+    TestablePrediction.isConsistent (alpha := HulseTaylorTest) := by
+  refine ⟨by unfold pgr_w5_perihelionFactor; norm_num, ?_,
+          gr_prediction_mem_gw_speed_interval,
+          gwSpeedTest_consistent, hulseTaylorTest_consistent⟩
+  intro γ hγ β hβ
+  rw [Measurement.interval, Set.mem_Icc] at hγ hβ
+  simp only [ppn_gamma] at hγ
+  simp only [ppn_beta] at hβ
+  unfold pgr_w5_perihelionFactor
+  rw [Set.mem_Icc]
+  constructor <;> linarith [hγ.1, hγ.2, hβ.1, hβ.2]
+
+example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
+  pgr_w5_nordtvedt_ppn_matches_derived.1
+
 #check ppnShapiroFactor
+#check pgr_w5_nordtvedtParameter
+#check pgr_w5_perihelionFactor
 #check cassini_ppn_null_matches_derived
 #check cassini_shapiro_factor_matches_derived
+#check pgr_w5_nordtvedt_ppn_matches_derived
+#check pgr_w5_perihelion_and_gw_speed_matches_derived
 
 assert_pure_kernel cassini_ppn_null_matches_derived
 assert_pure_kernel cassini_shapiro_factor_matches_derived
+assert_pure_kernel pgr_w5_nordtvedt_ppn_matches_derived
+assert_pure_kernel pgr_w5_perihelion_and_gw_speed_matches_derived
 
 end PhysProof

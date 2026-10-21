@@ -549,4 +549,117 @@ example : (9/10 : ℚ) ≤ landauer_erasure_jun.value ∧ landauer_erasure_jun.v
 #check junLandauerDischarge
 #check jun_is_landauer_compatible
 
+/-- Normalized Landauer erasure heat `(Q / kT) / ln 2` converting a raw `kT`
+    measurement `q_kT` to `kT ln 2` units via a rational `ln 2` approximation. -/
+def landauer_w5_normalizedHeat (q_kT ln2_approx : ℚ) : ℚ :=
+  q_kT / ln2_approx
+
+/-- Physical Landauer single-bit erasure energy floor `Q_min(T) = k_B T ln 2` in
+    joules at bath temperature `T`. -/
+noncomputable def landauer_w5_jouleFloor (kB T : ℝ) : ℝ :=
+  kB * T * Real.log 2
+
+/-- **Derived Jun 2014 feedback-trap encoding and empirical discharge lock.**
+    Connects the Jun et al. (2014) measurement `landauer_erasure_jun` (`0.99 ± 0.04`
+    in `kT ln 2` units) to the empirical discharge certificate `junLandauerDischarge`
+    (`jun_is_landauer_compatible`), the `[9/10, 6/5]` rational band
+    `Measurement.withinBandQ landauer_erasure_jun 1 (9/10) (6/5)`, the raw Table I
+    asymptotic full-erasure work `0.71 ± 0.03 kT` converted via `Real.log 2` into
+    `(1.02, 1.03) kT ln 2`, and the `LandauerTest` and `LandauerBerutTest`
+    consistency certificates. -/
+theorem landauer_w5_jun_encoding_and_discharge_matches_derived :
+    landauerCompatible landauer_erasure_jun.value ∧
+    landauer_erasure_jun.withinBandQ 1 (9 / 10) (6 / 5) ∧
+    (landauer_erasure_jun.value : ℝ) ∈ landauer_erasure_jun.interval ∧
+    (landauer_erasure_jun.value : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := LandauerTest) ∧
+    ((71 / 100 : ℝ) / Real.log 2 ∈ Set.Icc (102 / 100 : ℝ) (103 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := LandauerTest) ∧
+    TestablePrediction.isConsistent (alpha := LandauerBerutTest) := by
+  have hlog_lo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hlog_hi : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
+  have hlog_pos : (0 : ℝ) < Real.log 2 := by linarith
+  refine ⟨jun_is_landauer_compatible,
+          junLandauerDischarge.evidence,
+          ?_, ?_, ?_,
+          landauerTest_consistent,
+          landauerBerutTest_consistent⟩
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [landauer_erasure_jun]; norm_num
+  · change (landauer_erasure_jun.value : ℝ) ∈ Set.Icc (93 / 100 : ℝ) 2
+    rw [Set.mem_Icc]
+    simp only [landauer_erasure_jun]
+    push_cast; constructor <;> norm_num
+  · rw [Set.mem_Icc]
+    refine ⟨?_, ?_⟩
+    · rw [le_div_iff₀ hlog_pos]
+      linarith
+    · rw [div_le_iff₀ hlog_pos]
+      linarith
+
+/-- **Derived SI-2019 room-temperature Landauer joule floor and normalized heat lock.**
+    Connects the physical Landauer floor `landauer_w5_jouleFloor k_B T = k_B T ln 2`
+    at SI-2019 exact `k_B = 1.380649 × 10⁻²³ J/K` and room temperature `T = 295 K`
+    (`≈ 2.823 × 10⁻²¹ J`) to the normalized unit identity
+    `(q · landauer_w5_jouleFloor k_B T) / landauer_w5_jouleFloor k_B T = q`
+    for every `k_B > 0` and `T > 0`, placing both `landauer_erasure_berut.value`
+    and `landauer_erasure_jun.value` inside their respective measurement intervals
+    and `TestablePrediction.theoreticalBound (alpha := LandauerTest)` while
+    excluding `sub_landauer_mutant.value`. -/
+theorem landauer_w5_room_temp_joule_bound_matches_derived :
+    (∀ kB T q : ℝ, 0 < kB → 0 < T →
+      0 < landauer_w5_jouleFloor kB T ∧
+      (q * landauer_w5_jouleFloor kB T) / landauer_w5_jouleFloor kB T = q) ∧
+    landauer_w5_jouleFloor (1380649 / 10 ^ 29) 295 ∈
+      Set.Icc (282 / 10 ^ 23 : ℝ) (283 / 10 ^ 23) ∧
+    (landauer_erasure_berut.value : ℝ) *
+        landauer_w5_jouleFloor (1380649 / 10 ^ 29) 295 /
+        landauer_w5_jouleFloor (1380649 / 10 ^ 29) 295 ∈
+      landauer_erasure_berut.interval ∧
+    (landauer_erasure_jun.value : ℝ) *
+        landauer_w5_jouleFloor (1380649 / 10 ^ 29) 295 /
+        landauer_w5_jouleFloor (1380649 / 10 ^ 29) 295 ∈
+      landauer_erasure_jun.interval ∧
+    (sub_landauer_mutant.value : ℝ) ∉
+      TestablePrediction.theoreticalBound (alpha := LandauerTest) := by
+  have hlog_lo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hlog_hi : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
+  have hlog_pos : (0 : ℝ) < Real.log 2 := by linarith
+  have hfloor_pos : 0 < landauer_w5_jouleFloor (1380649 / 10 ^ 29) 295 := by
+    unfold landauer_w5_jouleFloor
+    positivity
+  have hfloor_ne : landauer_w5_jouleFloor (1380649 / 10 ^ 29) 295 ≠ 0 :=
+    ne_of_gt hfloor_pos
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro kB T q hkB hT
+    have hf : 0 < landauer_w5_jouleFloor kB T := by
+      unfold landauer_w5_jouleFloor
+      positivity
+    exact ⟨hf, mul_div_cancel_right₀ q (ne_of_gt hf)⟩
+  · rw [Set.mem_Icc]
+    unfold landauer_w5_jouleFloor
+    refine ⟨by linarith, by linarith⟩
+  · rw [mul_div_cancel_right₀ _ hfloor_ne, Measurement.interval, Set.mem_Icc]
+    simp [landauer_erasure_berut]; norm_num
+  · rw [mul_div_cancel_right₀ _ hfloor_ne, Measurement.interval, Set.mem_Icc]
+    simp [landauer_erasure_jun]; norm_num
+  · change (sub_landauer_mutant.value : ℝ) ∉ Set.Icc (93 / 100 : ℝ) 2
+    rw [Set.mem_Icc]
+    simp only [sub_landauer_mutant]
+    intro h
+    push_cast at h
+    linarith [h.1]
+
+#check landauer_w5_normalizedHeat
+#check landauer_w5_jouleFloor
+#check landauer_w5_jun_encoding_and_discharge_matches_derived
+#check landauer_w5_room_temp_joule_bound_matches_derived
+example : landauerCompatible landauer_erasure_jun.value :=
+  landauer_w5_jun_encoding_and_discharge_matches_derived.1
+
+assert_pure_kernel berut_encoding_matches_derived
+assert_pure_kernel landauer_band_lower_edge_matches_derived
+assert_pure_kernel landauer_w5_jun_encoding_and_discharge_matches_derived
+assert_pure_kernel landauer_w5_room_temp_joule_bound_matches_derived
+
 end PhysProof

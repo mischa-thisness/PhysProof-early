@@ -527,7 +527,121 @@ theorem lqg_meissner_area_gap_matches_derived :
 #check lqg_spin_half_casimir_matches_derived
 #check lqg_meissner_area_gap_matches_derived
 
+/-- **Derived SU(2) area spectrum floor and multi-edge additivity lock.**
+    Connects the non-triviality floor `areaEigenvalue gamma_lP2 js ≥ area_gap gamma_lP2`
+    from `PhysProof.Foundations.Pregeometry.SpinNetwork` (`areaSpectrum_discrete`),
+    two-edge spin-1/2 additivity `areaEigenvalue gamma_lP2 [1, 1] = 2 * area_gap gamma_lP2`,
+    and strict ordering between the `j = 1/2` (`1`) and `j = 1` (`2`) Casimir eigenvalues
+    (`3/4 < 2`) to `lqg_min_nonzero_spin_label.interval`, `lqg_spin_half_casimir.interval`,
+    and the `LQGMinSpinTest` and `LQGSpinHalfCasimirTest` theoretical bounds. -/
+theorem spin_net_w5_area_spectrum_gap_matches_derived :
+    (∀ gamma_lP2 : ℝ, 0 < gamma_lP2 →
+      ∀ js : List ℕ, (∃ j ∈ js, (j : ℝ) > 0) →
+        area_gap gamma_lP2 ≤ areaEigenvalue gamma_lP2 js) ∧
+    (∀ gamma_lP2 : ℝ,
+      areaEigenvalue gamma_lP2 [1, 1] = 2 * area_gap gamma_lP2) ∧
+    casimirEigenvalue 1 < casimirEigenvalue 2 ∧
+    ((spinDim 1 : ℝ) - 1) ∈ lqg_min_nonzero_spin_label.interval ∧
+    (casimirEigenvalue 1 : ℝ) ∈ lqg_spin_half_casimir.interval ∧
+    (casimirEigenvalue 1 : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := LQGSpinHalfCasimirTest) ∧
+    (casimirEigenvalue 2 : ℝ) ∉
+      TestablePrediction.theoreticalBound (alpha := LQGSpinHalfCasimirTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro gamma_lP2 hγ js hne
+    exact areaSpectrum_discrete hγ js hne
+  · intro gamma_lP2
+    unfold areaEigenvalue area_gap
+    simp
+    norm_num
+    ring
+  · unfold casimirEigenvalue
+    norm_num
+  · rw [lqg_min_nonzero_spin_label_dim_matches, Measurement.interval, Set.mem_Icc]
+    simp [lqg_min_nonzero_spin_label]
+    norm_num
+  · rw [lqg_spin_half_casimir_matches, Measurement.interval, Set.mem_Icc]
+    simp [lqg_spin_half_casimir]
+  · change (casimirEigenvalue 1 : ℝ) ∈ Set.Icc (1 / 2 : ℝ) 1
+    rw [lqg_spin_half_casimir_matches, Set.mem_Icc]
+    simp only [lqg_spin_half_casimir]
+    push_cast; constructor <;> norm_num
+  · change (casimirEigenvalue 2 : ℝ) ∉ Set.Icc (1 / 2 : ℝ) 1
+    unfold casimirEigenvalue
+    rw [Set.mem_Icc]
+    intro h
+    push_cast at h
+    linarith [h.2]
+
+/-- **Derived dimensionless Meissner-calibrated LQG area gap bracket lock.**
+    Connects the dimensionless LQG area gap
+    `area_gap γ = 8π γ √(casimirEigenvalue 1) = 4π√3 · γ` across the Meissner
+    Barbero-Immirzi interval `γ ∈ lqg_barbero_immirzi_parameter.interval`
+    (`[0.2365, 0.2385]`) to the numerical bracket `[5.14, 5.20]` in Planck-area
+    units and strict separation above the superseded ABCK 1998 area gap `4 ln 2`. -/
+theorem spin_net_w5_dimensionless_area_gap_matches_derived :
+    (∀ γ : ℝ,
+      area_gap γ = 8 * Real.pi * γ * Real.sqrt (casimirEigenvalue 1 : ℝ) ∧
+      area_gap γ = 4 * Real.pi * Real.sqrt 3 * γ) ∧
+    (∀ γ ∈ lqg_barbero_immirzi_parameter.interval,
+      area_gap γ ∈ Set.Icc (514 / 100 : ℝ) (520 / 100) ∧
+      4 * Real.log 2 < area_gap γ) ∧
+    ((lqg_barbero_immirzi_parameter.value : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := LQGBarberoImmirziTest)) := by
+  have hpi_lo := Real.pi_gt_d6
+  have hpi_hi := Real.pi_lt_d6
+  have hsqrt3_lo : (173205 / 100000 : ℝ) < Real.sqrt 3 := by
+    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 173205 / 100000)]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hsqrt3_hi : Real.sqrt 3 < 173206 / 100000 := by
+    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 173206 / 100000)]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hsqrt_cas : Real.sqrt (3 / 4 : ℝ) = Real.sqrt 3 / 2 := by
+    rw [Real.sqrt_div (by norm_num : (0 : ℝ) ≤ 3),
+        show (4 : ℝ) = 2 ^ 2 by norm_num,
+        Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)]
+  refine ⟨?_, ?_, ?_⟩
+  · intro γ
+    refine ⟨?_, ?_⟩
+    · unfold area_gap casimirEigenvalue
+      congr 1
+      norm_num
+    · unfold area_gap
+      rw [hsqrt_cas]
+      ring
+  · intro γ hγ
+    have hform : area_gap γ = 4 * Real.pi * Real.sqrt 3 * γ := by
+      unfold area_gap
+      rw [hsqrt_cas]
+      ring
+    rw [Measurement.interval, Set.mem_Icc] at hγ
+    simp only [lqg_barbero_immirzi_parameter] at hγ
+    have hγ_lo : (2365 / 10000 : ℝ) ≤ γ := by push_cast at hγ; linarith [hγ.1]
+    have hγ_hi : γ ≤ 2385 / 10000 := by push_cast at hγ; linarith [hγ.2]
+    have hfac_lo : (21765 / 1000 : ℝ) < 4 * Real.pi * Real.sqrt 3 := by
+      nlinarith [hpi_lo, hsqrt3_lo]
+    have hfac_hi : 4 * Real.pi * Real.sqrt 3 < 21766 / 1000 := by
+      nlinarith [hpi_hi, hsqrt3_hi]
+    have hlog2_hi := Real.log_two_lt_d9
+    refine ⟨?_, ?_⟩
+    · rw [Set.mem_Icc, hform]
+      refine ⟨by nlinarith [hfac_lo, hγ_lo], by nlinarith [hfac_hi, hγ_hi]⟩
+    · rw [hform]
+      nlinarith [hfac_lo, hγ_lo, hlog2_hi]
+  · change (lqg_barbero_immirzi_parameter.value : ℝ) ∈
+      Set.Icc (2 / 10 : ℝ) (3 / 10)
+    rw [Set.mem_Icc]
+    simp only [lqg_barbero_immirzi_parameter]
+    push_cast; constructor <;> norm_num
+
+#check spin_net_w5_area_spectrum_gap_matches_derived
+#check spin_net_w5_dimensionless_area_gap_matches_derived
+example : casimirEigenvalue 1 < casimirEigenvalue 2 :=
+  spin_net_w5_area_spectrum_gap_matches_derived.2.2.1
+
 assert_pure_kernel lqg_spin_half_casimir_matches_derived
 assert_pure_kernel lqg_meissner_area_gap_matches_derived
+assert_pure_kernel spin_net_w5_area_spectrum_gap_matches_derived
+assert_pure_kernel spin_net_w5_dimensionless_area_gap_matches_derived
 
 end PhysProof

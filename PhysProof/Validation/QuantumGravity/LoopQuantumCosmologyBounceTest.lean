@@ -501,4 +501,104 @@ theorem lqc_critical_density_long_chain_robustly_subplanckian :
 
 #check lqc_critical_density_long_chain_robustly_subplanckian
 
+/-- Dimensionless holonomy-correction factor `1 - ρ / ρ_c` in the LQC modified
+    Friedmann equation `H² = (8πG / 3) ρ (1 - ρ / ρ_c)`, which vanishes at the
+    quantum bounce `ρ = ρ_c`. -/
+noncomputable def lqc_w5_modifiedFriedmannFactor (rho rho_c : ℝ) : ℝ :=
+  1 - rho / rho_c
+
+/-- LQC critical density ratio `ρ_c / ρ_Planck = 3√3 / (2 (Δ/ℓ_P²)² γ)` expressed
+    directly in terms of the dimensionless LQG area gap `delta_ratio = Δ / ℓ_P²`
+    and Barbero-Immirzi parameter `gamma`. -/
+noncomputable def lqc_w5_criticalDensityFromAreaGap (delta_ratio gamma : ℝ) : ℝ :=
+  3 * Real.sqrt 3 / (2 * delta_ratio ^ 2 * gamma)
+
+/-- At the LQC bounce (`ρ / ρ_c = lqc_bounce_identity.value = 1`), the modified
+    Friedmann factor `lqc_w5_modifiedFriedmannFactor` vanishes identically, while
+    at the APS 2006 critical density `lqc_critical_density_ratio.value = 0.41`
+    relative to Planck density `1` it leaves a positive sub-Planckian headroom
+    `59 / 100`, with `(lqc_bounce_identity.value : ℝ) ∈ lqc_bounce_identity.interval`
+    and `LQCBounceIdentityTest` consistent. -/
+theorem lqc_w5_bounce_friedmann_null_matches_derived :
+    lqc_w5_modifiedFriedmannFactor (lqc_bounce_identity.value : ℝ) 1 = 0 ∧
+    lqc_w5_modifiedFriedmannFactor (lqc_critical_density_ratio.value : ℝ) 1 = 59 / 100 ∧
+    (lqc_bounce_identity.value : ℝ) ∈ lqc_bounce_identity.interval ∧
+    TestablePrediction.isConsistent (alpha := LQCBounceIdentityTest) := by
+  refine ⟨?_, ?_, ?_, lqcBounceIdentityTest_consistent⟩
+  · unfold lqc_w5_modifiedFriedmannFactor
+    rw [lqc_bounce_identity_value]
+    norm_num
+  · unfold lqc_w5_modifiedFriedmannFactor
+    rw [lqc_critical_density_ratio_value]
+    norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [lqc_bounce_identity]
+
+/-- Evaluating `lqc_w5_criticalDensityFromAreaGap` at the derived area gap
+    `Δ / ℓ_P² = 4√3 π γ_M` and Meissner Barbero-Immirzi parameter
+    `γ_M = immirzi_meissner_2004.value` recovers the APS closed form
+    `√3 / (32 π² γ_M³)` and lands inside the `[0.40, 0.42]` 1σ band alongside
+    `lqc_area_gap_derived_in_theory_band`, `LQCCriticalDensityTest`, and
+    `LQCAreaGapTest` consistency. -/
+theorem lqc_w5_area_gap_critical_density_bridge_matches_derived :
+    lqc_w5_criticalDensityFromAreaGap
+        (4 * Real.sqrt 3 * Real.pi * (immirzi_meissner_2004.value : ℝ))
+        (immirzi_meissner_2004.value : ℝ) =
+      Real.sqrt 3 / (32 * Real.pi ^ 2 * (immirzi_meissner_2004.value : ℝ) ^ 3) ∧
+    lqc_w5_criticalDensityFromAreaGap
+        (4 * Real.sqrt 3 * Real.pi * (immirzi_meissner_2004.value : ℝ))
+        (immirzi_meissner_2004.value : ℝ) ∈ Set.Icc (40 / 100 : ℝ) (42 / 100) ∧
+    4 * Real.sqrt 3 * Real.pi * (23753 / 100000) ∈ Set.Icc (5 : ℝ) (54 / 10) ∧
+    TestablePrediction.isConsistent (alpha := LQCCriticalDensityTest) ∧
+    TestablePrediction.isConsistent (alpha := LQCAreaGapTest) := by
+  have hbridge :
+      lqc_w5_criticalDensityFromAreaGap
+        (4 * Real.sqrt 3 * Real.pi * (immirzi_meissner_2004.value : ℝ))
+        (immirzi_meissner_2004.value : ℝ) =
+      Real.sqrt 3 / (32 * Real.pi ^ 2 * (immirzi_meissner_2004.value : ℝ) ^ 3) := by
+    unfold lqc_w5_criticalDensityFromAreaGap
+    have h3 : (Real.sqrt 3 : ℝ) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+    have hsq :
+        (4 * Real.sqrt 3 * Real.pi * (immirzi_meissner_2004.value : ℝ)) ^ 2 =
+          48 * Real.pi ^ 2 * (immirzi_meissner_2004.value : ℝ) ^ 2 := by
+      calc (4 * Real.sqrt 3 * Real.pi * (immirzi_meissner_2004.value : ℝ)) ^ 2
+        _ = 16 * (Real.sqrt 3 : ℝ) ^ 2 * Real.pi ^ 2 *
+              (immirzi_meissner_2004.value : ℝ) ^ 2 := by ring
+        _ = 48 * Real.pi ^ 2 * (immirzi_meissner_2004.value : ℝ) ^ 2 := by
+              rw [h3]; ring
+    rw [hsq]
+    have hden :
+        2 * (48 * Real.pi ^ 2 * (immirzi_meissner_2004.value : ℝ) ^ 2) *
+          (immirzi_meissner_2004.value : ℝ) =
+        3 * (32 * Real.pi ^ 2 * (immirzi_meissner_2004.value : ℝ) ^ 3) := by ring
+    rw [hden]
+    exact mul_div_mul_left (Real.sqrt 3)
+      (32 * Real.pi ^ 2 * (immirzi_meissner_2004.value : ℝ) ^ 3) (by norm_num)
+  refine ⟨hbridge, ?_, lqc_area_gap_derived_in_theory_band,
+    lqcCriticalDensityTest_consistent, lqcAreaGapTest_consistent⟩
+  rw [hbridge]
+  exact lqc_critical_density_matches_derived.1
+
+example : lqc_w5_modifiedFriedmannFactor 1 1 = 0 := by
+  unfold lqc_w5_modifiedFriedmannFactor; norm_num
+
+#check lqc_w5_modifiedFriedmannFactor
+#check lqc_w5_criticalDensityFromAreaGap
+#check lqc_w5_bounce_friedmann_null_matches_derived
+#check lqc_w5_area_gap_critical_density_bridge_matches_derived
+
+open Lean Elab Command in
+local elab "assert_pure_kernel " id:ident : command => do
+  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
+  let axioms ← collectAxioms n
+  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  let nonStd := axioms.filter fun a => !std.contains a
+  if !nonStd.isEmpty then
+    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
+
+assert_pure_kernel lqc_critical_density_matches_derived
+assert_pure_kernel lqc_area_gap_matches_derived
+assert_pure_kernel lqc_w5_bounce_friedmann_null_matches_derived
+assert_pure_kernel lqc_w5_area_gap_critical_density_bridge_matches_derived
+
 end PhysProof

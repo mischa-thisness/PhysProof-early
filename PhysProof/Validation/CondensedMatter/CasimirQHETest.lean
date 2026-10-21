@@ -523,7 +523,139 @@ theorem qhe_plateau_quantization_matches_derived (h e : ℝ) (ν : ℕ)
 #check qhe_plateau_quantization_matches_derived
 example : 0 < casimirPressureQFT 1 1 1 :=
   (casimir_force_ratio_matches_derived 1 1 1 one_pos one_pos one_pos).1
+
+/-- Fine-structure constant inverse `α⁻¹ = 2 R_K / (μ₀ c)` reconstructed from
+    the von Klitzing plateau resistance `R_K = h / e²`, vacuum permeability `μ₀`,
+    and speed of light `c`. -/
+noncomputable def cas_qhe_w5_alphaInverseFromQHE (rK mu0 c : ℝ) : ℝ :=
+  2 * rK / (mu0 * c)
+
+/-- Rydberg binding energy scale `E_R = m_e c² / (2 (α⁻¹)²)` (in eV when
+    `m_e * c2_over_e` is the electron rest energy in eV). -/
+noncomputable def cas_qhe_w5_rydbergEnergyFromQHEAlpha_eV
+    (m_e c2_over_e alpha_inv : ℝ) : ℝ :=
+  m_e * c2_over_e / (2 * alpha_inv ^ 2)
+
+/-- Parallel-plate Casimir vacuum energy per unit area
+    `E_Cas(d) / A = -π² ℏ c / (720 d³)` whose negative derivative `-d(E/A)/dd`
+    yields the attractive pressure magnitude `casimirPressureQFT ℏ c d`. -/
+noncomputable def cas_qhe_w5_casimirEnergyPerAreaQFT (ℏ c d : ℝ) : ℝ :=
+  -(Real.pi ^ 2 * ℏ * c / (720 * d ^ 3))
+
+/-- **Derived QHE metrological fine-structure and Rydberg energy lock.**
+    Connects the QHE plateau identity `R_K = qheHallResistance h e 1 = h / e²`
+    to the metrological fine-structure constant inverse
+    `cas_qhe_w5_alphaInverseFromQHE (qheHallResistance h e 1) μ₀ c = 2 h / (μ₀ c e²)`,
+    verifies `qhe_alpha_inverse.value = alpha_inverse_codata2018.value` inside
+    `qhe_alpha_inverse.interval` and `QHEAlphaInverseTest.theoreticalBound`, and
+    proves that the Rydberg energy scale `m_e c² / (2 (α⁻¹)²)` computed from
+    `qhe_alpha_inverse.value` using CODATA electron rest energy `510998.95 eV`
+    lies inside `[13.605, 13.606] eV`, alongside `QHEAlphaInverseTest` consistency
+    and `rydberg_constant` consistency. -/
+theorem cas_qhe_w5_alpha_inverse_qhe_metrology_matches_derived :
+    (∀ h e mu0 c : ℝ,
+      cas_qhe_w5_alphaInverseFromQHE (qheHallResistance h e 1) mu0 c =
+        2 * h / (mu0 * c * e ^ 2)) ∧
+    qhe_alpha_inverse.value = alpha_inverse_codata2018.value ∧
+    (qhe_alpha_inverse.value : ℝ) ∈ qhe_alpha_inverse.interval ∧
+    (qhe_alpha_inverse.value : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := QHEAlphaInverseTest) ∧
+    cas_qhe_w5_rydbergEnergyFromQHEAlpha_eV 1 (51099895 / 100)
+        (qhe_alpha_inverse.value : ℝ) ∈
+      Set.Icc (13605 / 1000 : ℝ) (13606 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := QHEAlphaInverseTest) ∧
+    rydberg_constant.consistentWith (Set.Icc 10973731 10973732) := by
+  refine ⟨?_, qhe_alpha_shares_codata2018_literal.1, ?_, ?_, ?_,
+    qheAlphaInverseTest_consistent, rydberg_consistent⟩
+  · intro h e mu0 c
+    unfold cas_qhe_w5_alphaInverseFromQHE qheHallResistance
+    push_cast
+    ring
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [qhe_alpha_inverse]; norm_num
+  · change (qhe_alpha_inverse.value : ℝ) ∈ Set.Icc (13703 / 100 : ℝ) (13704 / 100)
+    rw [Set.mem_Icc]
+    simp only [qhe_alpha_inverse]
+    push_cast; constructor <;> norm_num
+  · rw [Set.mem_Icc]
+    unfold cas_qhe_w5_rydbergEnergyFromQHEAlpha_eV
+    simp only [qhe_alpha_inverse]
+    push_cast; constructor <;> norm_num
+
+/-- **Derived Casimir vacuum energy-pressure virial identity and Decca/Lamoreaux lock.**
+    Connects the Casimir vacuum energy per unit area
+    `cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d = -π² ℏ c / (720 d³)` to the
+    attractive pressure magnitude `casimirPressureQFT ℏ c d` via the exact `d⁻³`
+    virial relation `-3 · (E_Cas(d) / A) = d · P_Cas(d)`, `1/8` energy-density
+    scaling under `d ↦ 2d`, and the Decca 2003 and Lamoreaux 1997 experimental
+    consistency and `10×` precision improvement. -/
+theorem cas_qhe_w5_casimir_energy_pressure_matches_derived :
+    (∀ ℏ c d : ℝ, d ≠ 0 →
+      -3 * cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d =
+        d * casimirPressureQFT ℏ c d ∧
+      cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c (2 * d) =
+        cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d / 8) ∧
+    (∀ ℏ c d : ℝ, 0 < ℏ → 0 < c → 0 < d →
+      cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d < 0 ∧
+      ((-3 * cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d) /
+        (d * casimirPressureQFT ℏ c d)) ∈
+          TestablePrediction.theoreticalBound (alpha := CasimirEffectTest) ∧
+      ((-3 * cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d) /
+        (d * casimirPressureQFT ℏ c d)) ∈
+          TestablePrediction.theoreticalBound (alpha := CasimirLamoreauxTest)) ∧
+    10 * casimir_force_decca.uncertainty = casimir_force_lamoreaux.uncertainty ∧
+    TestablePrediction.isConsistent (alpha := CasimirEffectTest) ∧
+    TestablePrediction.isConsistent (alpha := CasimirLamoreauxTest) := by
+  refine ⟨?_, ?_, by norm_num [casimir_force_decca, casimir_force_lamoreaux],
+    casimirEffectTest_consistent, casimirLamoreauxTest_consistent⟩
+  · intro ℏ c d hd
+    refine ⟨?_, ?_⟩
+    · unfold cas_qhe_w5_casimirEnergyPerAreaQFT casimirPressureQFT
+      have hd3 : d ^ 3 ≠ 0 := pow_ne_zero 3 hd
+      have hd4 : d ^ 4 ≠ 0 := pow_ne_zero 4 hd
+      field_simp [hd, hd3, hd4]
+      ring
+    · unfold cas_qhe_w5_casimirEnergyPerAreaQFT
+      ring
+  · intro ℏ c d hℏ hc hd
+    have hpos_E : 0 < Real.pi ^ 2 * ℏ * c / (720 * d ^ 3) := by positivity
+    have hneg : cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d < 0 := by
+      unfold cas_qhe_w5_casimirEnergyPerAreaQFT
+      linarith
+    have hvir : -3 * cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d =
+        d * casimirPressureQFT ℏ c d := by
+      unfold cas_qhe_w5_casimirEnergyPerAreaQFT casimirPressureQFT
+      have hd_ne : d ≠ 0 := ne_of_gt hd
+      have hd3 : d ^ 3 ≠ 0 := pow_ne_zero 3 hd_ne
+      have hd4 : d ^ 4 ≠ 0 := pow_ne_zero 4 hd_ne
+      field_simp [hd_ne, hd3, hd4]
+      ring
+    have hPpos : 0 < casimirPressureQFT ℏ c d := by
+      unfold casimirPressureQFT; positivity
+    have hdP_ne : d * casimirPressureQFT ℏ c d ≠ 0 :=
+      ne_of_gt (mul_pos hd hPpos)
+    have hrat : (-3 * cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d) /
+        (d * casimirPressureQFT ℏ c d) = 1 := by
+      rw [hvir, div_self hdP_ne]
+    refine ⟨hneg, ?_, ?_⟩
+    · rw [hrat]
+      change (1 : ℝ) ∈ Set.Icc (99 / 100 : ℝ) (101 / 100)
+      rw [Set.mem_Icc]; constructor <;> norm_num
+    · rw [hrat]
+      change (1 : ℝ) ∈ Set.Icc (9 / 10 : ℝ) (11 / 10)
+      rw [Set.mem_Icc]; constructor <;> norm_num
+
+#check cas_qhe_w5_alphaInverseFromQHE
+#check cas_qhe_w5_rydbergEnergyFromQHEAlpha_eV
+#check cas_qhe_w5_casimirEnergyPerAreaQFT
+#check cas_qhe_w5_alpha_inverse_qhe_metrology_matches_derived
+#check cas_qhe_w5_casimir_energy_pressure_matches_derived
+example : qhe_alpha_inverse.value = alpha_inverse_codata2018.value :=
+  cas_qhe_w5_alpha_inverse_qhe_metrology_matches_derived.2.1
+
 assert_pure_kernel casimir_force_ratio_matches_derived
 assert_pure_kernel qhe_plateau_quantization_matches_derived
+assert_pure_kernel cas_qhe_w5_alpha_inverse_qhe_metrology_matches_derived
+assert_pure_kernel cas_qhe_w5_casimir_energy_pressure_matches_derived
 
 end PhysProof
