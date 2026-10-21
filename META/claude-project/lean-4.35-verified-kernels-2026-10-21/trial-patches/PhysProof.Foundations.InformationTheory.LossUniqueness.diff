@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/InformationTheory/LossUniqueness.lean	2026-10-19 08:42:57.955482333 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/InformationTheory/LossUniqueness.lean	2026-10-19 09:41:50.999062586 -0600
+@@ -198,7 +198,7 @@
+     have htne : t ≠ 0 := ht.1.ne'
+     have hlog : HasDerivAt (fun s : ℝ => c * Real.log s) (c * t⁻¹) t :=
+       (Real.hasDerivAt_log htne).const_mul c
+-    have hsub := (hF t ht).sub hlog
++    have hsub := (hF t ht).fun_sub hlog
+     have hzero : F' t - c * t⁻¹ = 0 := by
+       have hct := hc t ht
+       field_simp

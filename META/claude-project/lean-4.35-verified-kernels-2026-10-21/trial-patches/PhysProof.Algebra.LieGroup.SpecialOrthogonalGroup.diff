@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean	2026-10-19 08:42:57.719481385 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean	2026-10-21 16:37:21.227930759 -0600
+@@ -738,7 +738,7 @@
+ private def negIdentitySU2 : SpecialUnitaryGroup 2 :=
+   ⟨-1, by
+     constructor
+-    · simp [Matrix.conjTranspose_neg, Matrix.conjTranspose_one]; exact neg_neg _
++    · simp [Matrix.conjTranspose_neg, Matrix.conjTranspose_one]
+     · simp [Matrix.det_neg, Fintype.card_fin]⟩
+ 
+ /-- -I ≠ I in SU(2). -/

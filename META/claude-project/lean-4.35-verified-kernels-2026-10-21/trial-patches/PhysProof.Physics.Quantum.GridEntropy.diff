@@ -1,0 +1,13 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/Quantum/GridEntropy.lean	2026-10-19 08:42:56.002474484 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/Quantum/GridEntropy.lean	2026-10-21 16:16:38.142218199 -0600
+@@ -65,8 +65,8 @@
+   M := ⟨reducedDensity Ω A, reducedDensity_isHermitian Ω A⟩
+   nonneg := HermitianMat.zero_le_iff.mpr (reducedDensity_posSemidef Ω A)
+   tr := by
+-    rw [HermitianMat.trace_eq_re_trace]
+-    simpa [hΩ] using reducedDensity_trace_re Ω A
++    refine (HermitianMat.trace_eq_re_trace _).trans ?_
++    exact (reducedDensity_trace_re Ω A).trans (by rw [hΩ]; norm_num)
+ 
+ @[simp] theorem reducedMState_matrix (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+     (A : Finset (Vertex L)) : (reducedMState Ω hΩ A).m = reducedDensity Ω A := rfl

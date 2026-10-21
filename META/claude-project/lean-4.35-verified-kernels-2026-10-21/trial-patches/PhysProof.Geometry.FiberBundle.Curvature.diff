@@ -1,0 +1,21 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Geometry/FiberBundle/Curvature.lean	2026-10-19 08:42:58.143483089 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Geometry/FiberBundle/Curvature.lean	2026-10-19 09:27:04.675043150 -0600
+@@ -2248,6 +2248,10 @@
+ `gellMann` structure constants, transporting `gellMann_satisfiesJacobi` onto
+ the matrix commutator and retiring the 512-case slices — is the next brick. -/
+ 
++-- v4.35 port: Mathlib demoted `LieRing.ofAssociativeRing` from a global instance to a
++-- def; Mathlib itself re-enables it per file with this local attribute.
++attribute [local instance 100] LieRing.ofAssociativeRing
++
+ /-- The eight **Gell-Mann matrices**: the `su(3)` generators realised as
+     concrete `3 × 3` complex matrices, in the rescaled basis
+     (`gellMannMatrix 7 = √3 · λ₈`, the diagonal matrix with entries `1, 1, -2`,
+@@ -2638,6 +2642,7 @@
+                        + gellMann a p j * gellMann p k i) : ℝ) : ℂ) = 0 := by
+     push_cast
+     convert hC using 1
++    rw [jacSumC]
+   exact_mod_cast hReal
+ 
+ /-- **`su(3)` as a valid structure-constant table** — the Gell-Mann table

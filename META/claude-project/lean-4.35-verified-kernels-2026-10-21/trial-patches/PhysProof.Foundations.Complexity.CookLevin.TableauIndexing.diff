@@ -1,0 +1,23 @@
+--- PhysProof/Foundations/Complexity/CookLevin/TableauIndexing.lean	2026-10-19 08:42:57.949482309 -0600
++++ .scratch/port-v435/src/PhysProof/Foundations/Complexity/CookLevin/TableauIndexing.lean	2026-10-21 16:37:49.317868788 -0600
+@@ -97,11 +97,15 @@
+       intro e
+       obtain ⟨i,hi⟩ := decodeEvent_surjective H S e
+       have hh := hA i
+-      simp only [canonicalVerifier,NumberedCSP.eventValue,Function.comp_def,
+-        Equiv.symm_apply_apply] at hh
+-      change C.accepts (decodeEvent H S i)
+-        (fun s => A (variableIndex H S _ (C.query (decodeEvent H S i) s))) = true at hh
+-      rw [hi] at hh
++      change C.accepts (decodeEvent H S i) ((A ∘ fun j => variableIndex H S _
++        (C.query (decodeEvent H S i) ((slotIndex V).symm j))) ∘ slotIndex V) = true at hh
++      have hp : ((A ∘ fun j => variableIndex H S _
++          (C.query (decodeEvent H S i) ((slotIndex V).symm j))) ∘ slotIndex V) =
++          fun s => A (variableIndex H S _ (C.query (decodeEvent H S i) s)) := by
++        funext s
++        exact congrArg (fun t => A (variableIndex H S _ (C.query (decodeEvent H S i) t)))
++          ((slotIndex V).symm_apply_apply s)
++      rw [hp, hi] at hh
+       exact hh
+     · rintro ⟨A,hA⟩
+       refine ⟨A ∘ (variableIndex H S _).symm,?_⟩

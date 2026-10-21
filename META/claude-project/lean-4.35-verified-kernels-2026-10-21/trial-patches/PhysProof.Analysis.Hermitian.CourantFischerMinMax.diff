@@ -1,0 +1,10 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean	2026-10-19 08:42:57.928482225 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean	2026-10-19 09:56:55.967567784 -0600
+@@ -270,6 +270,7 @@
+   -- (the ℝ-equality goal aligns to Mathlib's iInf form because
+   -- `T.rayleighQuotient x = RCLike.re ⟪Tx, x⟫ / ‖x‖²` definitionally).
+   convert hMathlib using 2
++  exact congrArg _ hInfEq
+ 
+ /-- **Sub-helper for the inductive step.** If `v₀` is an eigenvector
+ of the self-adjoint operator `T` (i.e., `T v₀ = μ • v₀` for some

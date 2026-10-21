@@ -1,0 +1,14 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Analysis/CoulombForm/Variational/FatouIntegrable.lean	2026-10-19 08:42:57.927482221 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Analysis/CoulombForm/Variational/FatouIntegrable.lean	2026-10-19 09:57:26.477323205 -0600
+@@ -16,9 +16,9 @@
+ noncomputable section
+ 
+ open MeasureTheory Filter
+-open scoped Topology BigOperators ContDiff
++open scoped Topology BigOperators
+ open MeasureTheory Filter
+-open scoped Topology BigOperators ContDiff InnerProductSpace Convolution
++open scoped Topology BigOperators InnerProductSpace Convolution
+ namespace CoulombAtom
+ variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
+ 

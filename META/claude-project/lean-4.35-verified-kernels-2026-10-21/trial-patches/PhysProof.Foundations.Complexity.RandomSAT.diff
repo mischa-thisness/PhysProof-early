@@ -1,0 +1,25 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Complexity/RandomSAT.lean	2026-10-19 08:42:57.950482313 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Complexity/RandomSAT.lean	2026-10-19 09:22:24.802724483 -0600
+@@ -363,10 +363,12 @@
+     (Finset.univ.filter (fun l : Literal n => litTrue σ l = false)).card = n := by
+   have h : Finset.univ.filter (fun l : Literal n => litTrue σ l = false) =
+       Finset.univ.map ⟨fun i : Fin n => ((i, !σ i) : Literal n),
+-        fun i j hij => (Prod.mk.inj hij).1⟩ := by
++        show Function.Injective (fun i : Fin n => ((i, !σ i) : Literal n)) from
++          fun i j hij => (Prod.mk.inj hij).1⟩ := by
+     ext ⟨i, b⟩
+     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_map,
+-      Function.Embedding.coeFn_mk, Prod.mk.injEq, litTrue]
++      Function.Embedding.coeFn_mk, Prod.mk.injEq]
++    simp only [litTrue]
+     constructor
+     · intro hb
+       refine ⟨i, rfl, ?_⟩
+@@ -437,6 +439,7 @@
+       Fintype.piFinset (fun _ : Fin m =>
+         Finset.univ.filter (fun c : Clause3 n => satisfies σ c = true)) := by
+     ext F
++    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+     simp [Formula.Sat, Fintype.mem_piFinset]
+   rw [h, Fintype.card_piFinset_const, satisfied_card]
+ 

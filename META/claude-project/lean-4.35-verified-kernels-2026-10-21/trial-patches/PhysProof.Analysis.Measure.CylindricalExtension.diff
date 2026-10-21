@@ -1,0 +1,89 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Analysis/Measure/CylindricalExtension.lean	2026-10-19 08:42:57.929482229 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Analysis/Measure/CylindricalExtension.lean	2026-10-19 10:37:30.225591399 -0600
+@@ -296,7 +296,7 @@
+ measurable for the product σ-algebras. -/
+ theorem measurable_toFinsetCoords (S : Finset E) :
+     Measurable (fun v : Fin S.card → ℝ => fun x : S => v (S.equivFin x)) :=
+-  measurable_pi_lambda _ fun _ => measurable_pi_apply _
++  Measurable.of_eval fun _ => measurable_pi_apply _
+ 
+ /-- **Marginal on a finite set of test vectors.** `finsetMarginal μ S` is the
+ marginal of `μ` for the family enumerated by `S.equivFin.symm : Fin S.card → S`,
+@@ -307,8 +307,8 @@
+     (fun v (x : S) => v (S.equivFin x))
+ 
+ instance (μ : CylindricalMeasure E) (S : Finset E) :
+-    IsProbabilityMeasure (μ.finsetMarginal S) :=
+-  Measure.isProbabilityMeasure_map (measurable_toFinsetCoords S).aemeasurable
++    IsProbabilityMeasure (μ.finsetMarginal S) := by
++  unfold finsetMarginal; infer_instance
+ 
+ /-- **Projectivity.** Restricting the marginal on `S` to `T ⊆ S` gives the
+ marginal on `T`: this is `marginal_comp` at the reindexing
+@@ -323,7 +323,7 @@
+     funext j
+     simp [σ]
+   have hσ : Measurable (fun v : Fin S.card → ℝ => v ∘ σ) :=
+-    measurable_pi_lambda _ fun _ => measurable_pi_apply _
++    Measurable.of_eval fun _ => measurable_pi_apply _
+   simp only [finsetMarginal]
+   rw [Measure.map_map (Finset.measurable_restrict₂ (X := fun _ : E => ℝ) hTS)
+       (measurable_toFinsetCoords S),
+@@ -371,7 +371,7 @@
+ measurable for the product σ-algebras. -/
+ theorem measurable_evalFamily {n : ℕ} (f : Fin n → E) :
+     Measurable (fun ω : E → ℝ => fun i => ω (f i)) :=
+-  measurable_pi_lambda _ fun _ => measurable_pi_apply _
++  Measurable.of_eval fun _ => measurable_pi_apply _
+ 
+ /-- A projective limit of the `Finset E`-indexed family reproduces every
+ marginal in the `Fin n → E` language. The family `f` need not be injective: the
+@@ -392,12 +392,12 @@
+   rw [← hf] at hcomp
+   have h1 : ν.map (fun ω i => ω (f i)) =
+       (ν.map (S.restrict (π := fun _ : E => ℝ))).map (fun w (i : Fin n) => w ⟨f i, hS i⟩) := by
+-    rw [Measure.map_map (measurable_pi_lambda _ fun _ => measurable_pi_apply _)
++    rw [Measure.map_map (Measurable.of_eval fun _ => measurable_pi_apply _)
+       (Finset.measurable_restrict (X := fun _ : E => ℝ) S)]
+     rfl
+   rw [h1, hν S, hcomp]
+   simp only [finsetMarginal]
+-  rw [Measure.map_map (measurable_pi_lambda _ fun _ => measurable_pi_apply _)
++  rw [Measure.map_map (Measurable.of_eval fun _ => measurable_pi_apply _)
+     (measurable_toFinsetCoords S)]
+   rfl
+ 
+@@ -551,7 +551,6 @@
+     exact measurable_const.mul (measurable_pi_apply (Fin.castSucc i))
+   have hmap := congrArg (fun m : Measure (Fin (n + 1) → ℝ) => m.map L)
+     ((h (n + 1) g).trans hcons)
+-  simp only at hmap
+   rw [Measure.map_map hL (measurable_evalFamily g),
+     Measure.map_map hL (measurable_mulVec M)] at hmap
+   have hcomp1 : (L ∘ fun (ω : E → ℝ) (i : Fin (n + 1)) => ω (g i)) =
+@@ -2598,7 +2597,7 @@
+ `WeakDual.cylinderMeasurableSpace` to the product σ-algebra `MeasurableSpace.pi`. -/
+ theorem _root_.PhysProof.WeakDual.measurable_coeFn :
+     Measurable (fun ω : WeakDual ℝ E => (ω : E → ℝ)) :=
+-  measurable_pi_lambda _ fun f => WeakDual.measurable_eval f
++  Measurable.of_eval fun f => WeakDual.measurable_eval f
+ 
+ /-- Pushing forward a measure `ν_dual` on `WeakDual ℝ E` that satisfies
+ `CylindricalMeasure.Extends ν_dual μ` along the coercion `WeakDual ℝ E → (E → ℝ)`
+@@ -2635,7 +2634,7 @@
+ def gaussianLine : CylindricalMeasure ℝ where
+   marginal _ f := (ProbabilityTheory.gaussianReal 0 1).map (fun x i => f i * x)
+   isProbabilityMeasure _ f :=
+-    Measure.isProbabilityMeasure_map (measurable_gaussianLineCoords f).aemeasurable
++    inferInstance
+   consistent f M := by
+     rw [Measure.map_map (measurable_mulVec M) (measurable_gaussianLineCoords f)]
+     congr 1
+@@ -2786,7 +2785,6 @@
+   change ν.map (fun ω (_ : Fin 1) => ω 1)
+     = (ProbabilityTheory.gaussianReal 0 1).map (fun x (_ : Fin 1) => (1 : ℝ) * x) at h1
+   have h2 := congrArg (fun m : Measure (Fin 1 → ℝ) => m.map (fun v => v 0)) h1
+-  simp only at h2
+   rw [Measure.map_map (measurable_pi_apply 0) (measurable_evalFamily (fun _ : Fin 1 => (1 : ℝ))),
+     Measure.map_map (measurable_pi_apply 0)
+       (measurable_gaussianLineCoords (fun _ : Fin 1 => (1 : ℝ)))] at h2

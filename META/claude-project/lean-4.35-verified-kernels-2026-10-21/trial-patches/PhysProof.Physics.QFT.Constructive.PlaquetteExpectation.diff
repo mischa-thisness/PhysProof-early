@@ -1,0 +1,10 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean	2026-10-19 08:42:55.972474364 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean	2026-10-21 16:21:25.879629771 -0600
+@@ -134,6 +134,7 @@
+     (Filter.Eventually.of_forall fun U => by
+       rw [Real.norm_eq_abs]; exact abs_plaqObservable_le_one p U)
+   rw [Real.norm_eq_abs] at h
++  unfold plaqExpectation
+   simpa [probReal_univ] using h
+ 
+ /-- Upper half of the two-sided bound. -/

@@ -1,0 +1,19 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Analysis/UnboundedOperator/HilleYosida.lean	2026-10-19 08:42:57.938482265 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Analysis/UnboundedOperator/HilleYosida.lean	2026-10-21 16:24:39.513805081 -0600
+@@ -2101,6 +2101,8 @@
+           -- Step 4: Show the evaluation commutes with ℝ-smul and sub:
+           -- (c • (f - g)) v = c • (f v - g v) for c : ℝ, f g : H →L[ℂ] H
+           convert hslope_v using 1
++          funext t
++          rfl
+         rw [Metric.tendsto_nhdsWithin_nhds] at hderiv_met
+         obtain ⟨δ, hδ_pos, hδ⟩ := hderiv_met (ε / 3) (by linarith)
+         -- Now combine. For 0 < h < δ:
+@@ -2285,6 +2287,7 @@
+         -- We need: Re⟨hx_mem.choose, x⟩ ≤ 0
+         suffices h : ((@inner ℂ H _ hx_mem.choose x) : ℂ).re ≤ 0 by
+           convert h using 1
++          rw [hGx_eq]
+         -- The function t ↦ Re⟨h⁻¹(T(h)x - x), x⟩ for h > 0 is ≤ 0, and tends to
+         -- Re⟨Gx, x⟩. By le_of_tendsto, Re⟨Gx, x⟩ ≤ 0.
+         apply le_of_tendsto

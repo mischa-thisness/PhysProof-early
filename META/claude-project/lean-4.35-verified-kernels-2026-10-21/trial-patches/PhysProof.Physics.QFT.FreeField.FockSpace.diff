@@ -1,0 +1,366 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/QFT/FreeField/FockSpace.lean	2026-10-19 08:42:55.992474444 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/QFT/FreeField/FockSpace.lean	2026-10-19 09:30:52.407197223 -0600
+@@ -359,6 +359,7 @@
+     ⟨f₁ ⊗ₛ ... ⊗ₛ fₙ, g₁ ⊗ₛ ... ⊗ₛ gₙ⟩ = (1/n!) ∑_{σ ∈ Sₙ} ∏ᵢ ⟨fᵢ, g_{σ(i)}⟩
+ 
+     Reference: Reed & Simon Vol. II, Ch. X.7. -/
++@[implicit_reducible]
+ def BosonNParticleSpaceAlg (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+     (n : ℕ) : Type u :=
+   Sym[ℂ]^n h
+@@ -391,7 +392,7 @@
+ private lemma bosonZeroPiTensorToℂ_respects (h : Type u) [NormedAddCommGroup h]
+     [InnerProductSpace ℂ h] :
+     addConGen (SymmetricPower.Rel ℂ (Fin 0) h) ≤ AddCon.ker (bosonZeroPiTensorToℂ h) := by
+-  apply AddCon.addConGen_le; intro a b hab
++  apply AddCon.addConGen_le.mpr; intro a b hab
+   cases hab with | perm σ g =>
+     change bosonZeroPiTensorToℂ h (⨂ₜ[ℂ] i, g i) = bosonZeroPiTensorToℂ h (⨂ₜ[ℂ] i, g (σ i))
+     simp [bosonZeroPiTensorToℂ, PiTensorProduct.isEmptyEquiv_apply_tprod]
+@@ -539,7 +540,7 @@
+     calc ‖∏ i, @inner ℂ h _ (f i) (g (σ i))‖
+         = ∏ i, ‖@inner ℂ h _ (f i) (g (σ i))‖ := norm_prod _ _
+       _ ≤ ∏ i, ‖f i‖ * ‖g (σ i)‖ :=
+-          Finset.prod_le_prod (fun _ _ => norm_nonneg _)
++          Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
+             (fun _ _ => norm_inner_le_norm _ _)
+       _ = (∏ i, ‖f i‖) * (∏ i, ‖g (σ i)‖) := Finset.prod_mul_distrib
+       _ = (∏ i, ‖f i‖) * (∏ i, ‖g i‖) := by
+@@ -621,7 +622,7 @@
+     [InnerProductSpace ℂ h] {n : ℕ} (f : Fin n → h) :
+     addConGen (SymmetricPower.Rel ℂ (Fin n) h) ≤
+     AddCon.ker (bosonGramOnPiTensor_right h f).toAddMonoidHom := by
+-  apply AddCon.addConGen_le
++  apply AddCon.addConGen_le.mpr
+   intro a b hab
+   cases hab with
+   | perm σ g =>
+@@ -954,7 +955,7 @@
+     [InnerProductSpace ℂ h] {n : ℕ} (y : Sym[ℂ]^n h) :
+     addConGen (SymmetricPower.Rel ℂ (Fin n) h) ≤
+     AddCon.ker (conjGramOnPiTensor_left h y) := by
+-  apply AddCon.addConGen_le
++  apply AddCon.addConGen_le.mpr
+   intro a b hab
+   cases hab with
+   | perm σ g =>
+@@ -1052,6 +1053,7 @@
+   · -- a = x₁ + x₂
+     rw [map_add, map_add, map_add, ih₁, ih₂, add_add_add_comm]
+ 
++attribute [local implicit_reducible] SymmetricPower in
+ /-- Conjugate symmetry of the bosonic inner product:
+     `star(conjGramOnSym_left h x y) = conjGramOnSym_left h y x`.
+     Proof by double quotient induction, then double PiTensorProduct induction.
+@@ -1273,6 +1275,7 @@
+     0 ≤ RCLike.re (inner ℂ (PhysProof.symMap ℂ h n a) (PhysProof.symMap ℂ h n a)) :=
+   inner_self_nonneg
+ 
++attribute [local implicit_reducible] SymmetricPower in
+ /-- **Bilinear bridge (session 232)**: for any `a, b : ⨂[ℂ] Fin n, h`, the
+     lift of the Gram permanent pairing through the symmetric quotient equals
+     `1/n!` times the inner product of the symmetrized tensors in `IterTensor`.
+@@ -1635,6 +1638,7 @@
+     ⟨f₁ ∧ ... ∧ fₙ, g₁ ∧ ... ∧ gₙ⟩ = det(⟨fᵢ, gⱼ⟩)
+ 
+     Reference: Reed & Simon Vol. II, Ch. X.7. -/
++@[implicit_reducible]
+ def FermionNParticleSpaceAlg (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+     (n : ℕ) : Type u :=
+   ↥(⋀[ℂ]^n h)
+@@ -2176,7 +2180,7 @@
+     calc ‖∏ i, @inner ℂ h _ (f i) (g (ρ i))‖
+         = ∏ i, ‖@inner ℂ h _ (f i) (g (ρ i))‖ := norm_prod _ _
+       _ ≤ ∏ i, ‖f i‖ * ‖g (ρ i)‖ :=
+-          Finset.prod_le_prod (fun _ _ => norm_nonneg _)
++          Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
+             (fun _ _ => norm_inner_le_norm _ _)
+       _ = (∏ i, ‖f i‖) * (∏ i, ‖g (ρ i)‖) := Finset.prod_mul_distrib
+       _ = (∏ i, ‖f i‖) * (∏ i, ‖g i‖) := by
+@@ -2515,6 +2519,7 @@
+     this is the Reed-Simon Vol. II Ch. X.7 Hilbert direct sum.
+ 
+     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
++@[implicit_reducible]
+ noncomputable def BoseFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+     [CompleteSpace h] : Type u :=
+   ↥(lp (fun n : ℕ => BosonNParticleSpace h n) 2)
+@@ -2657,7 +2662,7 @@
+ private lemma creationOnPiTensor_respects (f : h) (n : ℕ) :
+     addConGen (SymmetricPower.Rel ℂ (Fin n) h) ≤
+     AddCon.ker (creationOnPiTensor h f n).toAddMonoidHom := by
+-  apply AddCon.addConGen_le
++  apply AddCon.addConGen_le.mpr
+   intro a b hab
+   cases hab with
+   | perm σ g =>
+@@ -2836,7 +2841,7 @@
+ private lemma annihilationOnPiTensor_respects (f : h) (n : ℕ) :
+     addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h) ≤
+     AddCon.ker (annihilationOnPiTensor h f n).toAddMonoidHom := by
+-  apply AddCon.addConGen_le
++  apply AddCon.addConGen_le.mpr
+   intro a b hab
+   cases hab with
+   | perm σ g =>
+@@ -4453,18 +4458,9 @@
+                     + ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' a₂ :
+                         BosonNParticleSpaceAlg h 0) :=
+         ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk').map_add a₁ a₂
+-      calc ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' (a₁ + a₂) :
+-              BosonNParticleSpaceAlg h 0)
+-          = ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' a₁ :
+-              BosonNParticleSpaceAlg h 0)
+-            + ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' a₂ :
+-                BosonNParticleSpaceAlg h 0) := h_add
+-        _ = c₁ • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h)
+-            + c₂ • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h) := by
+-              -- h₁, h₂ are about ↑a₁, ↑a₂; ↑a = mk' a definitionally so exact closes.
+-              exact congr_arg₂ (· + ·) h₁ h₂
+-        _ = (c₁ + c₂) • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h) := by
+-              rw [← add_smul]
++      -- h₁, h₂ are about ↑a₁, ↑a₂; ↑a = mk' a definitionally so exact closes.
++      exact h_add.trans ((congr_arg₂ (· + ·) h₁ h₂).trans
++        (add_smul (M := BosonNParticleSpaceAlg h 0) c₁ c₂ _).symm)
+ 
+ /-- **Norm of `tprod Fin.elim0` in Sym^0 h** equals 1.
+ 
+@@ -4932,7 +4928,7 @@
+       change creationH h g (k + 1) ((vacuum h).1 (k + 1)) = 0
+       rw [hvac_succ]; exact map_zero _
+   have hmem : Memℓp component 2 := by
+-    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
++    apply (memℓp_zero ?_).of_exponent_ge (zero_le (a := 2))
+     apply (Set.finite_singleton 1).subset
+     intro k hk
+     simp only [Set.mem_setOf_eq, Ne] at hk
+@@ -5127,7 +5123,7 @@
+       rw [hm]; exact hcv (m + 2) ▸ rfl
+     rw [this, map_zero]
+   have hmem : Memℓp ann_comp 2 := by
+-    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
++    apply (memℓp_zero ?_).of_exponent_ge (zero_le (a := 2))
+     apply (Set.finite_singleton 0).subset
+     intro k hk
+     simp only [Set.mem_setOf_eq, Ne] at hk
+@@ -5262,7 +5258,7 @@
+     -- RHS: smul on vacuum at sector n+1
+     symm; change (inner (𝕜 := ℂ) f g) • (vacuum h).1 (n + 1) = 0
+     rw [show (vacuum h).1 (n + 1) = (0 : BosonNParticleSpace h (n + 1)) from by
+-      simp [vacuum]]
++      simp only [vacuum]; exact lp.single_apply_ne 2 0 _ (by omega : n + 1 ≠ 0)]
+     exact smul_zero _
+ 
+ /-! ### Algebraic sector-level CCR (session 653)
+@@ -5327,7 +5323,6 @@
+   refine (map_sum (creationComponent h g m) _ Finset.univ).trans ?_
+   refine Finset.sum_congr rfl fun i _ => ?_
+   erw [LinearMap.map_smul, creationComponent_tprod]
+-  rfl
+ 
+ /-- **Algebraic sector CCR, sector 0.**
+     `a(f) a†(g) = ⟨f,g⟩` on `Sym[ℂ]^0 h` (the second commutator term is absent at
+@@ -5384,7 +5379,8 @@
+   refine UniformSpace.Completion.induction_on y ?_ (fun a => ?_)
+   · exact isClosed_eq
+       ((annihilationH h f 0).continuous.comp (creationH h g 0).continuous)
+-      (continuous_const.smul continuous_id)
++      (continuous_const_smul (inner (𝕜 := ℂ) f g : ℂ) :
++        Continuous fun y : BosonNParticleSpace h 0 => (inner (𝕜 := ℂ) f g : ℂ) • y)
+   · rw [show creationH h g 0 ((a : BosonNParticleSpaceAlg h 0) :
+             UniformSpace.Completion (BosonNParticleSpaceAlg h 0))
+           = ((creationComponentL h g 0 a : BosonNParticleSpaceAlg h 1) :
+@@ -5410,7 +5406,8 @@
+   · exact isClosed_eq
+       (((annihilationH h f (m + 1)).continuous.comp (creationH h g (m + 1)).continuous).sub
+         ((creationH h g m).continuous.comp (annihilationH h f m).continuous))
+-      (continuous_const.smul continuous_id)
++      (continuous_const_smul (inner (𝕜 := ℂ) f g : ℂ) :
++        Continuous fun y : BosonNParticleSpace h (m + 1) => (inner (𝕜 := ℂ) f g : ℂ) • y)
+   · rw [show creationH h g (m + 1) ((a : BosonNParticleSpaceAlg h (m + 1)) :
+             UniformSpace.Completion (BosonNParticleSpaceAlg h (m + 1)))
+           = ((creationComponentL h g (m + 1) a : BosonNParticleSpaceAlg h (m + 2)) :
+@@ -5457,7 +5454,7 @@
+     Memℓp (fun n => match n with
+       | 0 => (0 : BosonNParticleSpace h 0)
+       | k + 1 => creationH h g k (Ψ.1 k)) 2 := by
+-  apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
++  apply (memℓp_zero ?_).of_exponent_ge (zero_le (a := 2))
+   apply Set.Finite.subset (Set.finite_Iic N)
+   intro n hn
+   simp only [Set.mem_setOf_eq, ne_eq] at hn
+@@ -5476,7 +5473,7 @@
+ lemma annihilation_memℓp_of_finite (f : h) (Ψ : BoseFockSpace h) (N : ℕ)
+     (hΨ : ∀ n, N ≤ n → Ψ.1 n = 0) :
+     Memℓp (fun n => annihilationH h f n (Ψ.1 (n + 1))) 2 := by
+-  apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
++  apply (memℓp_zero ?_).of_exponent_ge (zero_le (a := 2))
+   apply Set.Finite.subset (Set.finite_Iic N)
+   intro n hn
+   simp only [Set.mem_setOf_eq, ne_eq] at hn
+@@ -5781,7 +5778,7 @@
+     simp only [vacuum]
+     exact lp.single_apply_ne 2 0 _ (by omega : n + 1 ≠ 0)
+   have hCmem : Memℓp C 2 := by
+-    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
++    apply (memℓp_zero ?_).of_exponent_ge (zero_le (a := 2))
+     apply Set.Finite.subset (Set.finite_Iic 1)
+     intro n hn
+     simp only [Set.mem_setOf_eq, ne_eq] at hn
+@@ -5866,7 +5863,7 @@
+       | 0 => (0 : BosonNParticleSpace h 0)
+       | k + 1 => creationH h f k (Ψ.1 k)) 2 := by
+   obtain ⟨N, hN⟩ := hΨ
+-  apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
++  apply (memℓp_zero ?_).of_exponent_ge (zero_le (a := 2))
+   apply Set.Finite.subset (Set.finite_Iic N)
+   intro n hn
+   simp only [Set.mem_setOf_eq, ne_eq] at hn
+@@ -5883,7 +5880,7 @@
+ lemma annMem (f : h) (Ψ : BoseFockSpace h) (hΨ : FP Ψ) :
+     Memℓp (fun n => annihilationH h f n (Ψ.1 (n + 1))) 2 := by
+   obtain ⟨N, hN⟩ := hΨ
+-  apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
++  apply (memℓp_zero ?_).of_exponent_ge (zero_le (a := 2))
+   apply Set.Finite.subset (Set.finite_Iic N)
+   intro n hn
+   simp only [Set.mem_setOf_eq, ne_eq] at hn
+@@ -6221,7 +6218,8 @@
+   rw [creationComponent_tprod, creationComponent_tprod, creationComponent_tprod]
+   have h1 := (SymmetricPower.tprod ℂ (ι := Fin (n + 1)) (M := h)).map_update_add
+     (Fin.cons f v) 0 f g
+-  simpa [fin_cons_update_zero] using h1
++  simp only [fin_cons_update_zero] at h1
++  exact h1
+ 
+ private lemma creationComponent_smul_left (c : ℂ) (f : h) (n : ℕ)
+     (x : BosonNParticleSpaceAlg h n) :
+@@ -6297,7 +6295,7 @@
+     creationH h (c • f) n y = c • creationH h f n y := by
+   refine UniformSpace.Completion.induction_on y ?_ (fun a => ?_)
+   · exact isClosed_eq (creationH h (c • f) n).continuous
+-      (continuous_const.smul (creationH h f n).continuous)
++      ((creationH h f n).continuous.const_smul c)
+   · rw [show creationH h (c • f) n ((a : BosonNParticleSpaceAlg h n) :
+             UniformSpace.Completion (BosonNParticleSpaceAlg h n))
+           = ((creationComponentL h (c • f) n a : BosonNParticleSpaceAlg h (n + 1)) :
+@@ -6511,9 +6509,10 @@
+     (hΦ : hasFiniteParticles Φ) (hΨ : hasFiniteParticles Ψ) :
+     @inner ℂ (BoseFockSpace h) _ (annihilation h f Φ) Ψ =
+     @inner ℂ (BoseFockSpace h) _ Φ (creation h f Ψ) := by
+-  rw [← inner_conj_symm (annihilation h f Φ) Ψ,
++  erw [← inner_conj_symm (annihilation h f Φ) Ψ,
+       ← creation_adjoint_of_finite f hΨ hΦ,
+       inner_conj_symm]
++  rfl
+ 
+ /-- **Creation operators commute on the finite-particle domain:**
+     `a†(f) a†(g) Ψ = a†(g) a†(f) Ψ`. -/
+@@ -6637,10 +6636,11 @@
+     @inner ℂ (BoseFockSpace h) _ (segalField f Ψ₁) Ψ₂ =
+     @inner ℂ (BoseFockSpace h) _ Ψ₁ (segalField f Ψ₂) := by
+   unfold segalField
+-  rw [inner_add_left, inner_add_right,
++  erw [inner_add_left, inner_add_right,
+       annihilation_adjoint_of_finite f h₁ h₂,
+       creation_adjoint_of_finite f h₁ h₂,
+       add_comm]
++  rfl
+ 
+ /-! #### Vacuum expectation values (1-point and 2-point Wightman functions) -/
+ 
+@@ -6654,7 +6654,8 @@
+ /-- The vacuum is normalized to unit inner product with itself: `⟨Ω, Ω⟩ = 1`. -/
+ theorem vacuum_inner_self :
+     @inner ℂ (BoseFockSpace h) _ (vacuum h) (vacuum h) = 1 := by
+-  rw [inner_self_eq_norm_sq_to_K, vacuum_norm]
++  erw [inner_self_eq_norm_sq_to_K]
++  rw [vacuum_norm]
+   simp
+ 
+ /-- Any creation image of a finite-particle state is orthogonal to the vacuum:
+@@ -6663,7 +6664,8 @@
+     (hΨ : hasFiniteParticles Ψ) :
+     @inner ℂ (BoseFockSpace h) _ (vacuum h) (creation h f Ψ) = 0 := by
+   rw [← annihilation_adjoint_of_finite f vacuum_hasFiniteParticles hΨ,
+-      annihilation_vacuum, inner_zero_left]
++      annihilation_vacuum]
++  exact inner_zero_left _
+ 
+ /-- **Vanishing 1-point vacuum expectation value of the Segal field:**
+     `⟨Ω, Φ(f)Ω⟩ = 0`. -/
+@@ -6689,7 +6691,7 @@
+     @inner ℂ h _ f g := by
+   rw [segalField_vacuum g]
+   unfold segalField
+-  rw [inner_add_right,
++  erw [inner_add_right,
+       annihilation_creation_vacuum f g,
+       vacuum_inner_creation f (creation_preserve_finiteParticles g vacuum_hasFiniteParticles),
+       add_zero, inner_smul_right, vacuum_inner_self, mul_one]
+@@ -6706,8 +6708,8 @@
+ /-- Squared norm of a one-particle Segal excitation: `‖Φ(f)Ω‖² = ‖f‖²`. -/
+ theorem segalField_vacuum_norm_sq (f : h) :
+     ‖segalField f (vacuum h)‖ ^ 2 = ‖f‖ ^ 2 := by
+-  rw [← inner_self_eq_norm_sq (𝕜 := ℂ), ← inner_self_eq_norm_sq (𝕜 := ℂ),
+-      segalField_vacuum_inner_eq f f]
++  rw [← inner_self_eq_norm_sq (𝕜 := ℂ), ← inner_self_eq_norm_sq (𝕜 := ℂ)]
++  exact congrArg (fun z : ℂ => RCLike.re z) (segalField_vacuum_inner_eq f f)
+ 
+ /-- Norm of a one-particle Segal excitation: `‖Φ(f)Ω‖ = ‖f‖`. -/
+ theorem segalField_vacuum_norm (f : h) :
+@@ -6920,6 +6922,7 @@
+     this is the Reed-Simon Vol. II Ch. X.7 Hilbert direct sum.
+ 
+     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
++@[implicit_reducible]
+ noncomputable def FermiFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+     [CompleteSpace h] : Type u :=
+   ↥(lp (fun n : ℕ => FermionNParticleSpace h n) 2)
+@@ -8280,7 +8283,7 @@
+       rw [hvac_succ]; exact map_zero _
+   -- Show Memℓp
+   have hmem : Memℓp component 2 := by
+-    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
++    apply (memℓp_zero ?_).of_exponent_ge (zero_le (a := 2))
+     apply (Set.finite_singleton 1).subset
+     intro k hk
+     simp only [Set.mem_setOf_eq, Ne] at hk
+@@ -8338,7 +8341,7 @@
+       rw [hm]; exact hcv (m + 2) ▸ rfl
+     rw [this, map_zero]
+   have hmem : Memℓp ann_comp 2 := by
+-    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
++    apply (memℓp_zero ?_).of_exponent_ge (zero_le (a := 2))
+     apply (Set.finite_singleton 0).subset
+     intro k hk
+     simp only [Set.mem_setOf_eq, Ne] at hk
+@@ -8431,7 +8434,7 @@
+     -- RHS: smul on vacuum at sector n+1
+     symm; change (inner (𝕜 := ℂ) f g) • (vacuum h).1 (n + 1) = 0
+     rw [show (vacuum h).1 (n + 1) = (0 : FermionNParticleSpace h (n + 1)) from by
+-      simp [vacuum]]
++      simp only [vacuum]; exact lp.single_apply_ne 2 0 _ (by omega : n + 1 ≠ 0)]
+     exact smul_zero _
+ 
+ 
+@@ -8598,7 +8601,8 @@
+   refine UniformSpace.Completion.induction_on y ?_ (fun a => ?_)
+   · exact isClosed_eq
+       ((fermionicAnnihilationH h f 0).continuous.comp (fermionicCreationH h g 0).continuous)
+-      (continuous_const.smul continuous_id)
++      (continuous_const_smul (inner (𝕜 := ℂ) f g : ℂ) :
++        Continuous fun y : FermionNParticleSpace h 0 => (inner (𝕜 := ℂ) f g : ℂ) • y)
+   · rw [show fermionicCreationH h g 0 ((a : FermionNParticleSpaceAlg h 0) :
+             UniformSpace.Completion (FermionNParticleSpaceAlg h 0))
+           = ((fermionicCreationComponentL h g 0 a : FermionNParticleSpaceAlg h 1) :
+@@ -8626,7 +8630,8 @@
+       (((fermionicAnnihilationH h f (m + 1)).continuous.comp
+           (fermionicCreationH h g (m + 1)).continuous).add
+         ((fermionicCreationH h g m).continuous.comp (fermionicAnnihilationH h f m).continuous))
+-      (continuous_const.smul continuous_id)
++      (continuous_const_smul (inner (𝕜 := ℂ) f g : ℂ) :
++        Continuous fun y : FermionNParticleSpace h (m + 1) => (inner (𝕜 := ℂ) f g : ℂ) • y)
+   · rw [show fermionicCreationH h g (m + 1) ((a : FermionNParticleSpaceAlg h (m + 1)) :
+             UniformSpace.Completion (FermionNParticleSpaceAlg h (m + 1)))
+           = ((fermionicCreationComponentL h g (m + 1) a : FermionNParticleSpaceAlg h (m + 2)) :

@@ -1,0 +1,25 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean	2026-10-19 08:42:57.927482221 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean	2026-10-19 09:59:25.979740597 -0600
+@@ -72,7 +72,7 @@
+   exact and_assoc
+ 
+ lemma square_neg (p : ℂ) (c : ℝ) : Square p (-c) = Square p c := by
+-  simpa [Square] using Rectangle.symm
++  simpa [Square, sub_eq_add_neg] using Rectangle.symm
+ 
+ theorem Set.left_not_mem_uIoo {a b : ℝ} : a ∉ Set.uIoo a b :=
+   fun ⟨h1, h2⟩ ↦ (left_lt_sup.mp h2) (le_of_not_ge (inf_lt_left.mp h1))
+@@ -242,8 +242,11 @@
+   suffices
+       (𝓝 p.re ×ˢ 𝓝 p.im).HasBasis (0 < ·)
+         (equivRealProdCLM.symm.toHomeomorph ⁻¹' Square p ·)
+-    by simpa only [← nhds_prod_eq, Homeomorph.map_nhds_eq, Homeomorph.image_preimage]
+-      using this.map equivRealProdCLM.symm.toHomeomorph
++    by
++      have hp : equivRealProdCLM.symm.toHomeomorph (p.re, p.im) = p := by
++        rw [ContinuousLinearEquiv.coe_toHomeomorph, equivRealProdCLM_symm_apply, re_add_im]
++      simpa only [← nhds_prod_eq, Homeomorph.map_nhds_eq, Homeomorph.image_preimage, hp]
++        using this.map equivRealProdCLM.symm.toHomeomorph
+   apply ((nhds_basis_Icc_pos p.re).prod_same_index_mono (nhds_basis_Icc_pos p.im) ?_ ?_).congr
+   · intro; rfl
+   · intros

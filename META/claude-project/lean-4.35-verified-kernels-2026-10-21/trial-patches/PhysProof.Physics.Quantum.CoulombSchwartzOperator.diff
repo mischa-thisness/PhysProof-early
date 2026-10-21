@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/Quantum/CoulombSchwartzOperator.lean	2026-10-19 08:42:55.996474460 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/Quantum/CoulombSchwartzOperator.lean	2026-10-21 16:36:31.581217612 -0600
+@@ -162,7 +162,7 @@
+ theorem coulombControl_nonzero : schwartzEmbedding coulombControl ≠ 0 := by
+   intro h
+   have hf : coulombControl = 0 := (SchwartzMap.injective_toLp 2 volume)
+-    (by simpa [schwartzEmbedding] using h)
++    (by simpa [schwartzEmbedding] using! h)
+   have hc := coulombControl_center
+   rw [hf] at hc
+   simp at hc

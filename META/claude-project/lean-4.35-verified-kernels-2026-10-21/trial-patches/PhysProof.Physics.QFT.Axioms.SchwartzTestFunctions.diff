@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean	2026-10-19 08:42:55.969474352 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean	2026-10-19 09:41:35.889975097 -0600
+@@ -289,7 +289,7 @@
+   rw [blockPermConfig_coord]
+   apply congrArg (WithLp.equiv 2 (Fin (4 * n) → ℝ) x)
+   ext
+-  simp [Nat.div_add_mod]
++  simp [pull_end, Nat.div_add_mod]
+ 
+ theorem blockPermConfig_symm_apply (n : ℕ) (σ : Equiv.Perm (Fin n))
+     (x : Configuration n) :

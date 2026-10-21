@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/Quantum/BranchingStateCuts.lean	2026-10-19 08:42:55.994474452 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/Quantum/BranchingStateCuts.lean	2026-10-19 09:46:37.068821845 -0600
+@@ -127,7 +127,7 @@
+   let i : α := Classical.choice inferInstance
+   calc
+     overlap θ ≤ ∏ j ∈ ({i} : Finset α), Real.cos (θ j) :=
+-      Finset.prod_le_prod_of_subset_of_le_one (Finset.subset_univ _)
++      Finset.prod_le_prod_of_subset_of_le_one₀ (Finset.subset_univ _)
+         (fun j _ => h0 j) (fun j _ _ => (hr j).trans hr1)
+     _ = Real.cos (θ i) := by simp
+     _ ≤ r := hr i

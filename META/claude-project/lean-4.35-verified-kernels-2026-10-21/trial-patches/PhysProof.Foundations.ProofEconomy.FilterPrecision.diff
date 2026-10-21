@@ -1,0 +1,23 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/ProofEconomy/FilterPrecision.lean	2026-10-19 08:42:58.139483073 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/ProofEconomy/FilterPrecision.lean	2026-10-19 09:29:53.364082765 -0600
+@@ -455,7 +455,9 @@
+       ((tendsto_const_nhds.sub tendsto_id).mul tendsto_const_nhds)
+   have hne : (0 * c + (1 - 0) * ε) ≠ 0 := by simpa using hε.ne'
+   have h3 := h1.div h2 hne
+-  simpa [precision] using h3
++  have h0 : 0 * c / (0 * c + (1 - 0) * ε) = 0 := by simp
++  rw [h0] at h3
++  exact h3
+ 
+ /-- **The false-pass rate a target precision requires.** For a base rate
+     strictly between 0 and 1, a filter with completeness `c > 0` delivers
+@@ -488,7 +490,8 @@
+     Tendsto (searchSuccess p) atTop (𝓝 1) := by
+   have h := tendsto_pow_atTop_nhds_zero_of_lt_one (sub_nonneg.2 hp1) (by linarith : 1 - p < 1)
+   have h' := (tendsto_const_nhds (x := (1 : ℝ))).sub h
+-  simpa [searchSuccess] using h'
++  rw [sub_zero] at h'
++  exact h'
+ 
+ /-- **Completeness below one still drives success to one.** Retrying against
+     a sound verifier that accepts each good attempt with probability

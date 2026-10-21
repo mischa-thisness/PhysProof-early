@@ -1,0 +1,13 @@
+--- PhysProof/Foundations/Complexity/CookLevin/SerializedTableau.lean	2026-10-19 08:42:57.948482305 -0600
++++ .scratch/port-v435/src/PhysProof/Foundations/Complexity/CookLevin/SerializedTableau.lean	2026-10-21 16:32:14.812332239 -0600
+@@ -56,8 +56,8 @@
+ 
+ theorem indexed_satisfiable_iff (V : NPVerifier) (input : List Bool) :
+     (indexed V input).Satisfiable ↔ V.Accepts input := by
+-  rw [indexed, LocalCSP.reindex_satisfiable_iff, LocalCSP.booleanize_satisfiable_iff,
+-    NPTableau.tests_satisfiable_iff]
++  exact (LocalCSP.reindex_satisfiable_iff _ _ _ _).trans <|
++    (LocalCSP.booleanize_satisfiable_iff _ _).trans (NPTableau.tests_satisfiable_iff V input)
+ 
+ noncomputable def formula (V : NPVerifier) (input : List Bool) : Formula ℕ :=
+   CNFSerialization.numberVariables (compile (indexed V input))
