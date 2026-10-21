@@ -784,7 +784,130 @@ example : mm_ratio_dim6.value = mmRatio 6 :=
   mm_hi_closed_form_ratios_matches_derived.2.2.2.2.1
 example : mmRatio 7 < mmRatio 6 :=
   mm_hi_dimension_separation_matches_derived.1
+
+/-- For every integer dimension `d ≥ 6`, `mmRatio d ≤ 1 / 840 = mmRatio 6` by
+    induction along `mmRatio_succ_lt`. -/
+theorem mm_hi_w5_le_of_six_le (d : ℕ) (hd : 6 ≤ d) : mmRatio d ≤ 1 / 840 := by
+  induction d, hd using Nat.le_induction with
+  | base => rw [mmRatio_six]
+  | succ k hk ih =>
+    have hstep : mmRatio (k + 1) < mmRatio k := mmRatio_succ_lt k (by omega)
+    linarith
+
+/-- For every integer dimension `d ≥ 7`, `mmRatio d ≤ 1 / 3168 = mmRatio 7` by
+    induction along `mmRatio_succ_lt`. -/
+theorem mm_hi_w5_le_of_seven_le (d : ℕ) (hd : 7 ≤ d) : mmRatio d ≤ 1 / 3168 := by
+  induction d, hd using Nat.le_induction with
+  | base => rw [mmRatio_seven]
+  | succ k hk ih =>
+    have hstep : mmRatio (k + 1) < mmRatio k := mmRatio_succ_lt k (by omega)
+    linarith
+
+/-- **Derived high-dimensional Meyer recurrence step-ratio lock.** Connects the
+    exact dimension-stepping recurrence multipliers `f(5)/f(4) = 15/56`,
+    `f(6)/f(5) = 4/15`, and `f(7)/f(6) = 35/132` from `mmRatio_step` directly
+    to `mm_ratio_dim5.value`, `mm_ratio_dim6.value`, and `mm_ratio_dim7.value`
+    and their respective measurement intervals and theoretical bounds. -/
+theorem mm_hi_w5_step_recurrence_matches_derived :
+    mmRatio 5 = mmRatio 4 * (15 / 56) ∧
+    mmRatio 6 = mmRatio 5 * (4 / 15) ∧
+    mmRatio 7 = mmRatio 6 * (35 / 132) ∧
+    mm_ratio_dim6.value = mm_ratio_dim5.value * (4 / 15) ∧
+    mm_ratio_dim7.value = mm_ratio_dim6.value * (35 / 132) ∧
+    mm_ratio_dim7.value = mmRatio 4 * (5 / 264) ∧
+    ((mm_ratio_dim5.value * (4 / 15) : ℚ) : ℝ) ∈ mm_ratio_dim6.interval ∧
+    ((mm_ratio_dim6.value * (35 / 132) : ℚ) : ℝ) ∈ mm_ratio_dim7.interval ∧
+    ((mm_ratio_dim5.value * (4 / 15) : ℚ) : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := MMRatioDim6Test) ∧
+    ((mm_ratio_dim6.value * (35 / 132) : ℚ) : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := MMRatioDim7Test) := by
+  refine ⟨by norm_num [mmRatio_five, mmRatio_four],
+          by norm_num [mmRatio_six, mmRatio_five],
+          by norm_num [mmRatio_seven, mmRatio_six],
+          by norm_num [mm_ratio_dim6, mm_ratio_dim5],
+          by norm_num [mm_ratio_dim7, mm_ratio_dim6],
+          by norm_num [mm_ratio_dim7, mmRatio_four],
+          ?_, ?_, ?_, ?_⟩
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp only [mm_ratio_dim5, mm_ratio_dim6]
+    push_cast; constructor <;> norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp only [mm_ratio_dim6, mm_ratio_dim7]
+    push_cast; constructor <;> norm_num
+  · change ((mm_ratio_dim5.value * (4 / 15) : ℚ) : ℝ) ∈
+      Set.Icc (1 / 1000 : ℝ) (1 / 800)
+    rw [Set.mem_Icc]
+    simp only [mm_ratio_dim5]
+    push_cast; constructor <;> norm_num
+  · change ((mm_ratio_dim6.value * (35 / 132) : ℚ) : ℝ) ∈
+      Set.Icc (1 / 4000 : ℝ) (1 / 3000)
+    rw [Set.mem_Icc]
+    simp only [mm_ratio_dim6]
+    push_cast; constructor <;> norm_num
+
+/-- **Derived high-dimensional tail ceilings and band-separation lock.**
+    Connects the inductively proved tail ceilings `∀ d ≥ 6, mmRatio d ≤ 1/840`
+    and `∀ d ≥ 7, mmRatio d ≤ 1/3168` to strict exclusion of every `d ≥ 6` from
+    `MMRatioDim5Test`'s theoretical bound `[1/250, 1/200]` and every `d ≥ 7`
+    from `MMRatioDim6Test`'s theoretical bound `[1/1000, 1/800]`, together with
+    interval membership of `mmRatio 5`, `mmRatio 6`, and `mmRatio 7` in their
+    own `theoreticalBound` windows. -/
+theorem mm_hi_w5_tail_ceilings_and_intervals_matches_derived :
+    (∀ d : ℕ, 6 ≤ d →
+      mmRatio d ≤ mm_ratio_dim6.value ∧
+      ((mmRatio d : ℚ) : ℝ) ∉
+        TestablePrediction.theoreticalBound (alpha := MMRatioDim5Test)) ∧
+    (∀ d : ℕ, 7 ≤ d →
+      mmRatio d ≤ mm_ratio_dim7.value ∧
+      ((mmRatio d : ℚ) : ℝ) ∉
+        TestablePrediction.theoreticalBound (alpha := MMRatioDim6Test)) ∧
+    ((mmRatio 5 : ℚ) : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := MMRatioDim5Test) ∧
+    ((mmRatio 6 : ℚ) : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := MMRatioDim6Test) ∧
+    ((mmRatio 7 : ℚ) : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := MMRatioDim7Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro d hd
+    have hle6 : mmRatio d ≤ 1 / 840 := mm_hi_w5_le_of_six_le d hd
+    refine ⟨by simpa [mm_ratio_dim6] using hle6, ?_⟩
+    change ((mmRatio d : ℚ) : ℝ) ∉ Set.Icc (1 / 250 : ℝ) (1 / 200)
+    rw [Set.mem_Icc]
+    intro h
+    have hleR : ((mmRatio d : ℚ) : ℝ) ≤ 1 / 840 := by
+      rw [show (1 / 840 : ℝ) = ((1 / 840 : ℚ) : ℝ) by norm_num]
+      exact Rat.cast_le.mpr hle6
+    linarith [h.1, hleR]
+  · intro d hd
+    have hle7 : mmRatio d ≤ 1 / 3168 := mm_hi_w5_le_of_seven_le d hd
+    refine ⟨by simpa [mm_ratio_dim7] using hle7, ?_⟩
+    change ((mmRatio d : ℚ) : ℝ) ∉ Set.Icc (1 / 1000 : ℝ) (1 / 800)
+    rw [Set.mem_Icc]
+    intro h
+    have hleR : ((mmRatio d : ℚ) : ℝ) ≤ 1 / 3168 := by
+      rw [show (1 / 3168 : ℝ) = ((1 / 3168 : ℚ) : ℝ) by norm_num]
+      exact Rat.cast_le.mpr hle7
+    linarith [h.1, hleR]
+  · change ((mmRatio 5 : ℚ) : ℝ) ∈ Set.Icc (1 / 250 : ℝ) (1 / 200)
+    rw [mmRatio_five, Set.mem_Icc]
+    push_cast; constructor <;> norm_num
+  · change ((mmRatio 6 : ℚ) : ℝ) ∈ Set.Icc (1 / 1000 : ℝ) (1 / 800)
+    rw [mmRatio_six, Set.mem_Icc]
+    push_cast; constructor <;> norm_num
+  · change ((mmRatio 7 : ℚ) : ℝ) ∈ Set.Icc (1 / 4000 : ℝ) (1 / 3000)
+    rw [mmRatio_seven, Set.mem_Icc]
+    push_cast; constructor <;> norm_num
+
+#check @mm_hi_w5_le_of_six_le
+#check @mm_hi_w5_le_of_seven_le
+#check mm_hi_w5_step_recurrence_matches_derived
+#check mm_hi_w5_tail_ceilings_and_intervals_matches_derived
+example : mm_ratio_dim6.value = mm_ratio_dim5.value * (4 / 15) :=
+  mm_hi_w5_step_recurrence_matches_derived.2.2.2.1
+
 assert_pure_kernel mm_hi_closed_form_ratios_matches_derived
 assert_pure_kernel mm_hi_dimension_separation_matches_derived
+assert_pure_kernel mm_hi_w5_step_recurrence_matches_derived
+assert_pure_kernel mm_hi_w5_tail_ceilings_and_intervals_matches_derived
 
 end PhysProof

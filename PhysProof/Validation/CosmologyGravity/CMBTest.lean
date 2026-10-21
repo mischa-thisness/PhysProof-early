@@ -552,16 +552,92 @@ theorem cmb_recombination_and_hubble_tension_matches_derived :
   rw [Set.mem_Icc]
   constructor <;> linarith [hT0.1, hT0.2]
 
+/-- Present-day flat-ΛCDM matter-to-dark-energy density ratio
+    `Ω_m / Ω_Λ = (1 - Ω_Λ) / Ω_Λ`. -/
+noncomputable def cmb_w5_matterToDarkEnergyRatio (omega_lambda : ℝ) : ℝ :=
+  (1 - omega_lambda) / omega_lambda
+
+/-- Dimensionless reduced Hubble parameter `h = H₀ / (100 km s⁻¹ Mpc⁻¹)`. -/
+noncomputable def cmb_w5_reducedHubble (H0 : ℝ) : ℝ :=
+  H0 / 100
+
+/-- At the zero-acceleration transition `Ω_Λ = 2 / 3`, the matter-to-dark-energy
+    ratio equals `1 / 2`, while across the entire Planck 2018 1σ dark-energy
+    interval `dark_energy_density.interval` (`[0.6774, 0.6920]`),
+    `cmb_w5_matterToDarkEnergyRatio ω` lies inside `[3080 / 6920, 3226 / 6774]`
+    and is strictly below `1 / 2`, with `DarkEnergyTest` consistent. -/
+theorem cmb_w5_matter_dark_energy_ratio_matches_derived :
+    cmb_w5_matterToDarkEnergyRatio (2 / 3) = 1 / 2 ∧
+    (∀ ω ∈ dark_energy_density.interval,
+      cmb_w5_matterToDarkEnergyRatio ω ∈ Set.Icc (3080 / 6920 : ℝ) (3226 / 6774) ∧
+      cmb_w5_matterToDarkEnergyRatio ω < 1 / 2) ∧
+    TestablePrediction.isConsistent (alpha := DarkEnergyTest) := by
+  refine ⟨by unfold cmb_w5_matterToDarkEnergyRatio; norm_num, ?_, darkEnergyTest_consistent⟩
+  intro ω hω
+  rw [Measurement.interval, Set.mem_Icc] at hω
+  simp only [dark_energy_density] at hω
+  unfold cmb_w5_matterToDarkEnergyRatio
+  have hω_pos : (0 : ℝ) < ω := by linarith [hω.1]
+  refine ⟨?_, ?_⟩
+  · rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hω_pos]; linarith [hω.2]
+    · rw [div_le_iff₀ hω_pos]; linarith [hω.1]
+  · rw [div_lt_iff₀ hω_pos]; linarith [hω.1]
+
+/-- Across the Planck 2018 1σ interval `hubble_planck.interval` (`[66.82, 67.90]`)
+    and SH0ES 2022 1σ interval `hubble_shoes.interval` (`[72.00, 74.08]`), the
+    reduced Hubble parameter `cmb_w5_reducedHubble` maps into `[0.6682, 0.6790]`
+    and `[0.7200, 0.7408]` with a minimum 1σ gap of at least `0.041`, and both
+    `HubblePlanckTest` and `HubbleShoesTest` are consistent. -/
+theorem cmb_w5_reduced_hubble_intervals_matches_derived :
+    (∀ H_p ∈ hubble_planck.interval,
+      cmb_w5_reducedHubble H_p ∈ Set.Icc (6682 / 10000 : ℝ) (6790 / 10000)) ∧
+    (∀ H_s ∈ hubble_shoes.interval,
+      cmb_w5_reducedHubble H_s ∈ Set.Icc (7200 / 10000 : ℝ) (7408 / 10000)) ∧
+    (∀ H_p ∈ hubble_planck.interval, ∀ H_s ∈ hubble_shoes.interval,
+      41 / 1000 ≤ cmb_w5_reducedHubble H_s - cmb_w5_reducedHubble H_p) ∧
+    TestablePrediction.isConsistent (alpha := HubblePlanckTest) ∧
+    TestablePrediction.isConsistent (alpha := HubbleShoesTest) := by
+  refine ⟨?_, ?_, ?_, hubblePlanckTest_consistent, hubbleShoesTest_consistent⟩
+  · intro H_p hp
+    rw [Measurement.interval, Set.mem_Icc] at hp
+    simp only [hubble_planck] at hp
+    unfold cmb_w5_reducedHubble
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hp.1, hp.2]
+  · intro H_s hs
+    rw [Measurement.interval, Set.mem_Icc] at hs
+    simp only [hubble_shoes] at hs
+    unfold cmb_w5_reducedHubble
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hs.1, hs.2]
+  · intro H_p hp H_s hs
+    rw [Measurement.interval, Set.mem_Icc] at hp hs
+    simp only [hubble_planck] at hp
+    simp only [hubble_shoes] at hs
+    unfold cmb_w5_reducedHubble
+    linarith [hp.2, hs.1]
+
 example : flatLCDMDeceleration (2 / 3) = -1 / 2 := by
   unfold flatLCDMDeceleration; norm_num
+
+example : cmb_w5_matterToDarkEnergyRatio (2 / 3) = 1 / 2 :=
+  cmb_w5_matter_dark_energy_ratio_matches_derived.1
 
 #check flatLCDMMatterDensity
 #check flatLCDMDeceleration
 #check cmbRedshiftTemperature
+#check cmb_w5_matterToDarkEnergyRatio
+#check cmb_w5_reducedHubble
 #check cmb_flat_lcdm_deceleration_matches_derived
 #check cmb_recombination_and_hubble_tension_matches_derived
+#check cmb_w5_matter_dark_energy_ratio_matches_derived
+#check cmb_w5_reduced_hubble_intervals_matches_derived
 
 assert_pure_kernel cmb_flat_lcdm_deceleration_matches_derived
 assert_pure_kernel cmb_recombination_and_hubble_tension_matches_derived
+assert_pure_kernel cmb_w5_matter_dark_energy_ratio_matches_derived
+assert_pure_kernel cmb_w5_reduced_hubble_intervals_matches_derived
 
 end PhysProof

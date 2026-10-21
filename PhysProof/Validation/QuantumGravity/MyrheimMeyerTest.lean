@@ -669,7 +669,116 @@ theorem mm_dimension_isolation_matches_derived :
 #check mm_closed_form_ratios_matches_derived
 #check mm_dimension_isolation_matches_derived
 
+/-- The Meyer dimension-stepping rational multiplier
+    `f(d+1) / f(d) = (d + 1)(d - 1) / ((2d)(2d - 1))` from the recurrence
+    for `mmRatio d` (`d ≥ 2`). -/
+def mm_w5_stepFactor (d : ℕ) : ℚ :=
+  (d + 1 : ℚ) * (d - 1) / ((2 * d) * (2 * d - 1))
+
+/-- Expected causal 2-chain abundance `⟨C₂⟩ = f(d) · N²` in a causal-set
+    sprinkling of `N` elements into a `d`-dimensional Alexandrov interval. -/
+def mm_w5_expectedTwoChains (d : ℕ) (n : ℚ) : ℚ :=
+  mmRatio d * n ^ 2
+
+/-- **Derived Meyer recurrence step-ratio lock.** Connects the exact
+    dimension-stepping factor `mm_w5_stepFactor d = (d+1)(d-1)/((2d)(2d-1))`
+    at `d = 2, 3, 4` (`1/4`, `4/15`, `15/56`) to the closed-form ratios
+    `mmRatio 2 = 1/4`, `mmRatio 3 = 1/16`, `mmRatio 4 = 1/60`, and
+    `mmRatio 5 = 1/224`, equates the two-step transition
+    `mmRatio 2 * mm_w5_stepFactor 2 * mm_w5_stepFactor 3` with `mm_ratio_dim4.value`,
+    and verifies membership in `mm_ratio_dim2.interval` and `mm_ratio_dim4.interval`
+    plus strict separation of `mmRatio 3` and `mmRatio 5` from
+    `TestablePrediction.theoreticalBound (alpha := MMRatioDim4Test)`. -/
+theorem mm_w5_recurrence_step_ratio_matches_derived :
+    mm_w5_stepFactor 2 = 1 / 4 ∧
+    mm_w5_stepFactor 3 = 4 / 15 ∧
+    mm_w5_stepFactor 4 = 15 / 56 ∧
+    mmRatio 3 = mmRatio 2 * mm_w5_stepFactor 2 ∧
+    mmRatio 4 = mmRatio 3 * mm_w5_stepFactor 3 ∧
+    mmRatio 5 = mmRatio 4 * mm_w5_stepFactor 4 ∧
+    mmRatio 2 * mm_w5_stepFactor 2 * mm_w5_stepFactor 3 = mm_ratio_dim4.value ∧
+    ((mmRatio 2 * mm_w5_stepFactor 2 * mm_w5_stepFactor 3 : ℚ) : ℝ) ∈
+      mm_ratio_dim4.interval ∧
+    ((mmRatio 2 : ℚ) : ℝ) ∈ mm_ratio_dim2.interval ∧
+    ((mmRatio 3 : ℚ) : ℝ) ∉
+      TestablePrediction.theoreticalBound (alpha := MMRatioDim4Test) ∧
+    ((mmRatio 5 : ℚ) : ℝ) ∉
+      TestablePrediction.theoreticalBound (alpha := MMRatioDim4Test) := by
+  refine ⟨by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mmRatio_three, mmRatio_two, mm_w5_stepFactor],
+          by norm_num [mmRatio_four, mmRatio_three, mm_w5_stepFactor],
+          by norm_num [mmRatio_five_eq, mmRatio_four, mm_w5_stepFactor],
+          by norm_num [mmRatio_two, mm_w5_stepFactor, mm_ratio_dim4],
+          ?_, ?_, ?_, ?_⟩
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp only [mmRatio_two, mm_w5_stepFactor, mm_ratio_dim4]
+    push_cast; constructor <;> norm_num
+  · rw [mmRatio_two, Measurement.interval, Set.mem_Icc]
+    simp [mm_ratio_dim2]
+  · change ((mmRatio 3 : ℚ) : ℝ) ∉ Set.Icc (1 / 100 : ℝ) (1 / 40)
+    rw [mmRatio_three, Set.mem_Icc]
+    intro h
+    push_cast at h
+    linarith [h.2]
+  · change ((mmRatio 5 : ℚ) : ℝ) ∉ Set.Icc (1 / 100 : ℝ) (1 / 40)
+    rw [mmRatio_five_eq, Set.mem_Icc]
+    intro h
+    push_cast at h
+    linarith [h.1]
+
+/-- **Derived causal 2-chain abundance quadratic scaling lock.** Connects the
+    quadratic sprinkling law `mm_w5_expectedTwoChains d N = mmRatio d · N²`
+    to the normalized pair ratio `mm_w5_expectedTwoChains d N / N² = mmRatio d`
+    for every `N ≠ 0`, the exact `15×` suppression of 4D causal 2-chain
+    abundance relative to 2D (`15 · ⟨C₂⟩₄ = ⟨C₂⟩₂`), the benchmark `N = 60`
+    evaluations `⟨C₂⟩₂(60) = 900` and `⟨C₂⟩₄(60) = 60`, and interval membership
+    in `mm_ratio_dim2.interval`, `mm_ratio_dim4.interval`, and
+    `mm_dim_inferred_from_ratio.interval`. -/
+theorem mm_w5_chain_abundance_scaling_matches_derived :
+    (∀ n : ℚ, n ≠ 0 →
+      mm_w5_expectedTwoChains 2 n / n ^ 2 = mm_ratio_dim2.value ∧
+      mm_w5_expectedTwoChains 4 n / n ^ 2 = mm_ratio_dim4.value ∧
+      15 * mm_w5_expectedTwoChains 4 n = mm_w5_expectedTwoChains 2 n) ∧
+    mm_w5_expectedTwoChains 2 60 = 900 ∧
+    mm_w5_expectedTwoChains 4 60 = 60 ∧
+    ((mm_w5_expectedTwoChains 2 60 / 60 ^ 2 : ℚ) : ℝ) ∈ mm_ratio_dim2.interval ∧
+    ((mm_w5_expectedTwoChains 4 60 / 60 ^ 2 : ℚ) : ℝ) ∈ mm_ratio_dim4.interval ∧
+    (4 : ℝ) ∈ mm_dim_inferred_from_ratio.interval := by
+  refine ⟨?_,
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_two],
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_four],
+          ?_, ?_, ?_⟩
+  · intro n hn
+    have hn2 : n ^ 2 ≠ 0 := pow_ne_zero 2 hn
+    refine ⟨?_, ?_, ?_⟩
+    · unfold mm_w5_expectedTwoChains
+      rw [mul_div_cancel_right₀ _ hn2, mm_ratio_dim2_eq_closed_form]
+    · unfold mm_w5_expectedTwoChains
+      rw [mul_div_cancel_right₀ _ hn2, mm_ratio_dim4_eq_closed_form]
+    · unfold mm_w5_expectedTwoChains
+      rw [mmRatio_four, mmRatio_two]
+      ring
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp only [mm_w5_expectedTwoChains, mmRatio_two, mm_ratio_dim2]
+    push_cast; constructor <;> norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp only [mm_w5_expectedTwoChains, mmRatio_four, mm_ratio_dim4]
+    push_cast; constructor <;> norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [mm_dim_inferred_from_ratio]
+
+#check mm_w5_stepFactor
+#check mm_w5_expectedTwoChains
+#check mm_w5_recurrence_step_ratio_matches_derived
+#check mm_w5_chain_abundance_scaling_matches_derived
+example : mm_w5_expectedTwoChains 4 60 = 60 :=
+  mm_w5_chain_abundance_scaling_matches_derived.2.2.1
+
 assert_pure_kernel mm_closed_form_ratios_matches_derived
 assert_pure_kernel mm_dimension_isolation_matches_derived
+assert_pure_kernel mm_w5_recurrence_step_ratio_matches_derived
+assert_pure_kernel mm_w5_chain_abundance_scaling_matches_derived
 
 end PhysProof

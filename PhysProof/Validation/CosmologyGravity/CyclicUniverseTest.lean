@@ -630,6 +630,67 @@ theorem measuredLambdaPlanck_flat_LCDM_corner_bracket :
   push_cast
   constructor <;> norm_num
 
+/-- Log-base-10 entropy hierarchy gap `Δ log₁₀ S = log₁₀ S_dS - log₁₀ S_obs`
+    between the asymptotic de Sitter horizon entropy and the observable-universe
+    entropy (in dex). -/
+noncomputable def cyclic_w5_entropyGapDex (s_dS_log10 s_obs_log10 : ℝ) : ℝ :=
+  s_dS_log10 - s_obs_log10
+
+/-- Flat-ΛCDM cosmological constant in Planck units
+    `Λ l_P² = 3 Ω_Λ (H₀ / c)² l_P²` as a function of `Ω_Λ` and `H₀` (in km s⁻¹ Mpc⁻¹). -/
+noncomputable def cyclic_w5_flatLCDMLambdaPlanck (omega_lambda H0 : ℝ) : ℝ :=
+  3 * omega_lambda * (H0 * 1000 / megaparsec_m / 299792458 * planckLength_m) ^ 2
+
+/-- For every observable-universe log₁₀ entropy `s_obs ∈ observable_universe_entropy_log10.interval`
+    (`[103, 105]`), the derived Gibbons-Hawking horizon entropy
+    `Real.logb 10 (dS_entropy 1 measuredLambdaPlanck)` (`∈ [120, 125]`) exceeds `s_obs`
+    by `cyclic_w5_entropyGapDex ∈ [15, 22]` dex (matching `18` dex at the central
+    measurement literals), with both `UniverseEntropyTest` and `DeSitterEntropyTest`
+    consistent. -/
+theorem cyclic_w5_entropy_hierarchy_gap_matches_derived :
+    cyclic_w5_entropyGapDex (de_sitter_entropy_log10.value : ℝ)
+      (observable_universe_entropy_log10.value : ℝ) = 18 ∧
+    (∀ s_obs ∈ observable_universe_entropy_log10.interval,
+      cyclic_w5_entropyGapDex (Real.logb 10 (dS_entropy 1 measuredLambdaPlanck)) s_obs ∈
+        Set.Icc (15 : ℝ) 22) ∧
+    TestablePrediction.isConsistent (alpha := UniverseEntropyTest) ∧
+    TestablePrediction.isConsistent (alpha := DeSitterEntropyTest) := by
+  refine ⟨?_, ?_, universeEntropyTest_consistent, deSitterEntropyTest_consistent⟩
+  · unfold cyclic_w5_entropyGapDex
+    simp [de_sitter_entropy_log10, observable_universe_entropy_log10]
+    norm_num
+  · intro s_obs hobs
+    have hdS := dS_entropy_log10_band_derived
+    rw [Set.mem_Icc] at hdS
+    rw [Measurement.interval, Set.mem_Icc] at hobs
+    simp only [observable_universe_entropy_log10] at hobs
+    push_cast at hobs
+    unfold cyclic_w5_entropyGapDex
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hdS.1, hdS.2, hobs.1, hobs.2]
+
+/-- Evaluating `cyclic_w5_flatLCDMLambdaPlanck` at the 1σ lower and upper corners of
+    `dark_energy_density` and `hubble_planck` brackets `measuredLambdaPlanck`,
+    which equals `measuredDeSitterPatch.cosmologicalConstant`, alongside
+    `DeSitterTemperatureTest` consistency. -/
+theorem cyclic_w5_lambda_planck_closure_matches_derived :
+    cyclic_w5_flatLCDMLambdaPlanck
+      ((dark_energy_density.value : ℝ) - dark_energy_density.uncertainty)
+      ((hubble_planck.value : ℝ) - hubble_planck.uncertainty) ≤ measuredLambdaPlanck ∧
+    measuredLambdaPlanck ≤
+      cyclic_w5_flatLCDMLambdaPlanck
+        ((dark_energy_density.value : ℝ) + dark_energy_density.uncertainty)
+        ((hubble_planck.value : ℝ) + hubble_planck.uncertainty) ∧
+    measuredDeSitterPatch.cosmologicalConstant = measuredLambdaPlanck ∧
+    TestablePrediction.isConsistent (alpha := DeSitterTemperatureTest) := by
+  refine ⟨measuredLambdaPlanck_flat_LCDM_corner_bracket.1,
+          measuredLambdaPlanck_flat_LCDM_corner_bracket.2,
+          measuredDeSitterPatch_cosmologicalConstant,
+          deSitterTemperatureTest_consistent⟩
+
+example : cyclic_w5_entropyGapDex 122 104 = 18 := by
+  unfold cyclic_w5_entropyGapDex; norm_num
+
 #check measuredDeSitterPatch
 #check @measuredDeSitterPatch_cosmologicalConstant
 #check @measuredH_bracket
@@ -637,5 +698,14 @@ theorem measuredLambdaPlanck_flat_LCDM_corner_bracket :
 #check @dS_temperature_log10_band_derived
 #check @de_sitter_temperature_log10_matches_derived
 #check @measuredLambdaPlanck_flat_LCDM_corner_bracket
+#check cyclic_w5_entropyGapDex
+#check cyclic_w5_flatLCDMLambdaPlanck
+#check cyclic_w5_entropy_hierarchy_gap_matches_derived
+#check cyclic_w5_lambda_planck_closure_matches_derived
+
+assert_pure_kernel de_sitter_entropy_log10_matches_derived
+assert_pure_kernel de_sitter_temperature_log10_matches_derived
+assert_pure_kernel cyclic_w5_entropy_hierarchy_gap_matches_derived
+assert_pure_kernel cyclic_w5_lambda_planck_closure_matches_derived
 
 end PhysProof

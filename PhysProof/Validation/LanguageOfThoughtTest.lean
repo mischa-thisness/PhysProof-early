@@ -531,6 +531,91 @@ theorem lot_val_aphasic_sparing_matches_derived :
    aphasia_matrix_above_eighty_percent,
    aphasic_induction_consistent⟩
 
+/-- **Derived WASI-II matrix-reasoning z-score transformation.**
+    Maps a T-score to its population-normed standard-deviation displacement
+    `z = (T − μ_T) / σ_T` relative to `matrixTScoreNorm = 50` and
+    `matrixTScoreSD = 10`. -/
+def lot_w5_tScore_z (tScore : ℚ) : ℚ :=
+  (tScore - matrixTScoreNorm) / matrixTScoreSD
+
+/-- **Derived Alphabet-Relativity formal bridge and neural-behavioral dissociation falsifier.**
+    Connects the formal Alphabet-Relativity theorem (`isAware_not_determined_by_expressive_data`
+    and `a1Rich_not_determined_by_expressive_data`: `execSystem` and `inertSystem`
+    share identical expressive-alphabet data yet diverge on `IsAware` and
+    `A1Rich` because closure runs on `execAlph`, not `inertAlph`) to the negative
+    syllogistic language-network slope (`syllogistic_deduction_effect_negative`),
+    the baseline-above-sentences intercept (`syllogistic_intercept_exceeds_language_effect`),
+    and the composite neural-behavioral dissociation falsifier
+    (`lot_dissociation_falsifier`). -/
+theorem lot_w5_alphabet_relativity_and_falsifier_matches_derived :
+    (execSystem.P = inertSystem.P ∧
+     execSystem.A = inertSystem.A ∧
+     execSystem.f.enc = inertSystem.f.enc ∧
+     execSystem.f.f = inertSystem.f.f ∧
+     execSystem.classifier = inertSystem.classifier ∧
+     execSystem.benchmark = inertSystem.benchmark ∧
+     Awareness.PhysicalAwareSystem.IsAware execSystem 0.03 ∧
+     ¬ Awareness.PhysicalAwareSystem.IsAware inertSystem 0.03) ∧
+    (execSystem.f.enc = inertSystem.f.enc ∧
+     execSystem.f.f = inertSystem.f.f ∧
+     Awareness.A1Rich execSystem ∧
+     ¬ Awareness.A1Rich inertSystem) ∧
+    langNetSyllogisticEffect < 0 ∧
+    langNetSentencesEffect < langNetSyllogisticIntercept ∧
+    (langNetSyllogisticEffect ≤ 0 ∧
+     langNetMatrixEffect ≤ ((1 : ℚ) / 10) * langNetSentencesEffect ∧
+     (7 : ℚ) / 10 < lot_aphasia_SA_induction_problems.value / 25 ∧
+     (7 : ℚ) / 10 < lot_aphasia_GS_induction_problems.value / 40) :=
+  ⟨isAware_not_determined_by_expressive_data,
+   a1Rich_not_determined_by_expressive_data,
+   syllogistic_deduction_effect_negative,
+   syllogistic_intercept_exceeds_language_effect,
+   lot_dissociation_falsifier⟩
+
+/-- **Derived Study 1 & Study 2 cohort census, normed z-scores, and item-count bounds.**
+    Connects the exact WASI-II matrix-reasoning z-scores (`z(SA) = +2.3`,
+    `z(GS) = +1.8`), the 20:1 healthy-control-to-patient ratio in Study 2
+    (`40 = 20 · 2`), and the fMRI cohort threshold (`17 < 29`) to the
+    theoretical interval bounds for all seven `Measurement` records in this
+    module (`lot_aphasia_GS_induction_problems`, `lot_aphasia_SA_induction_problems`,
+    `lot_aphasia_SA_matrix_problems`, `lot_aphasia_GS_matrix_problems`,
+    `lot_fmri_participants`, `lot_aphasia_participants`, `lot_aphasia_controls`). -/
+theorem lot_w5_cohort_census_and_normed_scores_matches_derived :
+    (lot_w5_tScore_z matrixTScoreSA = 23 / 10 ∧
+     lot_w5_tScore_z matrixTScoreGS = 18 / 10) ∧
+    (lot_aphasia_controls.value = 20 * lot_aphasia_participants.value ∧
+     (17 : ℚ) < lot_fmri_participants.value) ∧
+    lot_aphasia_GS_induction_problems.consistentWith (Set.Icc (28 : ℝ) 40) ∧
+    lot_aphasia_SA_induction_problems.consistentWith (Set.Icc (18 : ℝ) 25) ∧
+    lot_aphasia_SA_matrix_problems.consistentWith (Set.Icc (25 : ℝ) 30) ∧
+    lot_aphasia_GS_matrix_problems.consistentWith (Set.Icc (25 : ℝ) 30) ∧
+    lot_fmri_participants.consistentWith (Set.Icc (18 : ℝ) 50) ∧
+    lot_aphasia_participants.consistentWith (Set.Icc (2 : ℝ) 20) ∧
+    lot_aphasia_controls.consistentWith (Set.Icc (20 : ℝ) 100) := by
+  refine ⟨⟨by norm_num [lot_w5_tScore_z, matrixTScoreSA, matrixTScoreNorm, matrixTScoreSD],
+            by norm_num [lot_w5_tScore_z, matrixTScoreGS, matrixTScoreNorm, matrixTScoreSD]⟩,
+          ⟨by norm_num [lot_aphasia_controls, lot_aphasia_participants],
+           by norm_num [lot_fmri_participants]⟩,
+          aphasic_induction_consistent, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [lot_aphasia_SA_induction_problems])
+      (by norm_num [lot_aphasia_SA_induction_problems])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [lot_aphasia_SA_matrix_problems])
+      (by norm_num [lot_aphasia_SA_matrix_problems])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [lot_aphasia_GS_matrix_problems])
+      (by norm_num [lot_aphasia_GS_matrix_problems])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [lot_fmri_participants])
+      (by norm_num [lot_fmri_participants])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [lot_aphasia_participants])
+      (by norm_num [lot_aphasia_participants])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [lot_aphasia_controls])
+      (by norm_num [lot_aphasia_controls])
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (langNetSentencesEffect)
@@ -540,6 +625,8 @@ theorem lot_val_aphasic_sparing_matches_derived :
 #check (aphasic_induction_consistent)
 #check (lot_val_fmri_dissociation_matches_derived)
 #check (lot_val_aphasic_sparing_matches_derived)
+#check (lot_w5_alphabet_relativity_and_falsifier_matches_derived)
+#check (lot_w5_cohort_census_and_normed_scores_matches_derived)
 
 /-- Regression: the sharp bracket really is sharp — 6× fails as a lower bound,
     which is why the paper's "over four times" understates the result. -/
@@ -561,6 +648,8 @@ example : 0 < langNetInductionEffect := by norm_num [langNetInductionEffect]
 
 assert_pure_kernel lot_val_fmri_dissociation_matches_derived
 assert_pure_kernel lot_val_aphasic_sparing_matches_derived
+assert_pure_kernel lot_w5_alphabet_relativity_and_falsifier_matches_derived
+assert_pure_kernel lot_w5_cohort_census_and_normed_scores_matches_derived
 
 end PhysProof
 
@@ -579,6 +668,8 @@ assert_no_sorry aphasic_induction_consistent
 assert_no_sorry lot_dissociation_falsifier
 assert_no_sorry lot_val_fmri_dissociation_matches_derived
 assert_no_sorry lot_val_aphasic_sparing_matches_derived
+assert_no_sorry lot_w5_alphabet_relativity_and_falsifier_matches_derived
+assert_no_sorry lot_w5_cohort_census_and_normed_scores_matches_derived
 assert_pure_kernel language_effect_brackets_induction
 assert_pure_kernel induction_condition_below_nonword_control
 assert_pure_kernel deduction_effects_within_tenth_of_language
@@ -588,6 +679,9 @@ assert_pure_kernel aphasia_induction_above_seventy_percent
 assert_pure_kernel lot_dissociation_falsifier
 assert_pure_kernel lot_val_fmri_dissociation_matches_derived
 assert_pure_kernel lot_val_aphasic_sparing_matches_derived
+assert_pure_kernel lot_w5_alphabet_relativity_and_falsifier_matches_derived
+assert_pure_kernel lot_w5_cohort_census_and_normed_scores_matches_derived
 end PhysProof
 -- ============================================================
+
 

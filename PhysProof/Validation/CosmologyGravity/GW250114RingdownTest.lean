@@ -486,13 +486,74 @@ theorem gw250114_kerr_tau220_null_matches_derived :
   ⟨gw250114_kerr_deviations_all_include_gr_null.2.1,
    gw250114_kerr_deviations_all_include_gr_null.1⟩
 
+/-- Symmetric inspiral–merger–ringdown (IMR) fractional consistency parameter
+`(inspiral - postmerger) / ((inspiral + postmerger) / 2)` for remnant mass and spin. -/
+noncomputable def ringdown_w5_imrFractionalConsistency (inspiral postmerger : ℝ) : ℝ :=
+  (inspiral - postmerger) / ((inspiral + postmerger) / 2)
+
+/-- Dimensionless ringdown damping cycle count `N_220 = f_220 · τ_220` for the
+dominant quadrupolar quasinormal mode. -/
+noncomputable def ringdown_w5_qnmCycles (f tau : ℝ) : ℝ :=
+  f * tau
+
+/-- In General Relativity, the inspiral and post-merger remnant parameters
+agree (`inspiral = postmerger`), yielding `ringdown_w5_imrFractionalConsistency = 0`
+for both final mass `M_f` and spin `χ_f`, which lies inside both GW250114 IMR
+1σ intervals alongside `GW250114IMRMassTest` and `GW250114IMRSpinTest` consistency. -/
+theorem gw250114_imr_mass_spin_consistency_matches_derived (M_f chi_f : ℝ) :
+    ringdown_w5_imrFractionalConsistency M_f M_f = 0 ∧
+    ringdown_w5_imrFractionalConsistency chi_f chi_f = 0 ∧
+    (0 : ℝ) ∈ gw250114_imr_delta_mass.interval ∧
+    (0 : ℝ) ∈ gw250114_imr_delta_spin.interval ∧
+    TestablePrediction.isConsistent (alpha := GW250114IMRMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114IMRSpinTest) := by
+  refine ⟨by unfold ringdown_w5_imrFractionalConsistency; ring,
+          by unfold ringdown_w5_imrFractionalConsistency; ring,
+          gw250114_kerr_deviations_all_include_gr_null.2.2.2.1,
+          gw250114_kerr_deviations_all_include_gr_null.2.2.2.2,
+          gw250114IMRMassTest_consistent,
+          gw250114IMRSpinTest_consistent⟩
+
+/-- Across the GW250114 1σ frequency interval `gw250114_f_220.interval` (`[246.6, 256.8]` Hz)
+and damping-time interval `gw250114_tau_220.interval` (`[3.67, 4.51]` ms), the derived
+damping-cycle product `ringdown_w5_qnmCycles f tau = f · τ` evaluates to `1.029453` at
+the central values and lies in `[0.905022, 1.158168]` across the 1σ box, with both
+`GW250114F220Test` and `GW250114Tau220Test` consistent. -/
+theorem gw250114_qnm_220_damping_cycles_matches_derived :
+    ringdown_w5_qnmCycles (gw250114_f_220.value : ℝ) (gw250114_tau_220.value : ℝ) =
+      1029453 / 1000000 ∧
+    (∀ f ∈ gw250114_f_220.interval, ∀ tau ∈ gw250114_tau_220.interval,
+      ringdown_w5_qnmCycles f tau ∈ Set.Icc (905022 / 1000000 : ℝ) (1158168 / 1000000)) ∧
+    TestablePrediction.isConsistent (alpha := GW250114F220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114Tau220Test) := by
+  refine ⟨?_, ?_, gw250114F220Test_consistent, gw250114Tau220Test_consistent⟩
+  · unfold ringdown_w5_qnmCycles
+    simp [gw250114_f_220, gw250114_tau_220]
+    norm_num
+  · intro f hf tau htau
+    rw [Measurement.interval, Set.mem_Icc] at hf htau
+    simp only [gw250114_f_220] at hf
+    simp only [gw250114_tau_220] at htau
+    unfold ringdown_w5_qnmCycles
+    rw [Set.mem_Icc]
+    constructor <;> nlinarith [hf.1, hf.2, htau.1, htau.2]
+
+example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
+  (gw250114_imr_mass_spin_consistency_matches_derived 62 0).1
+
 #check kerrFractionalDeviation
 #check kerrFractionalDeviation_self
+#check ringdown_w5_imrFractionalConsistency
+#check ringdown_w5_qnmCycles
 #check gw250114_kerr_221_null_matches_derived
 #check gw250114_kerr_tau220_null_matches_derived
+#check gw250114_imr_mass_spin_consistency_matches_derived
+#check gw250114_qnm_220_damping_cycles_matches_derived
 
 assert_pure_kernel kerrFractionalDeviation_self
 assert_pure_kernel gw250114_kerr_221_null_matches_derived
 assert_pure_kernel gw250114_kerr_tau220_null_matches_derived
+assert_pure_kernel gw250114_imr_mass_spin_consistency_matches_derived
+assert_pure_kernel gw250114_qnm_220_damping_cycles_matches_derived
 
 end PhysProof

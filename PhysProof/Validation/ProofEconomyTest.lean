@@ -462,6 +462,108 @@ theorem proof_econ_first_proof_batch_matches_derived :
   norm_num at hx
   linarith
 
+/-- Tao's full slide-43 network (`taoNet`, including the dotted digestion bypass
+    of capacity `dig`) instantiated at PhysProof's measured stage profile. -/
+noncomputable def proof_econ_w5_measured_taoNet (dig : ℝ) : ProofEconomy.Net :=
+  ProofEconomy.taoNet
+    (physproof_verified_declarations.value : ℝ)
+    (physproof_verified_declarations.value : ℝ)
+    (physproof_verified_declarations.value : ℝ)
+    (physproof_published_papers.value : ℝ)
+    (physproof_canonicalized_results.value : ℝ)
+    dig
+
+/-- **Derived min-cut chain characterization, digestion-bypass capacity, and stage bounds.**
+    Connects the chain min-cut theorem (`ProofEconomy.Net.chain_capacity_isLeast`),
+    the exact digestion-bypass capacity `(proof_econ_w5_measured_taoNet dig).capacity = min 682 dig`
+    for `0 ≤ dig` when canonicalization is zero (`physproof_canonicalized_results.value = 0`),
+    and the interval consistency of `physproof_external_referee_reports`,
+    `physproof_canonicalized_results`, and `physproof_published_papers`. -/
+theorem proof_econ_w5_digestion_bypass_and_min_cut_matches_derived :
+    IsLeast
+      {c : ℝ | c ∈ (ProofEconomy.taoChain 682 682 682 13 0).stageCaps}
+      (ProofEconomy.taoChain 682 682 682 13 0).capacity ∧
+    (∀ dig : ℝ, 0 ≤ dig → dig ≤ 682 →
+      (proof_econ_w5_measured_taoNet dig).capacity = dig) ∧
+    physproof_external_referee_reports.consistentWith (Set.Icc (0 : ℝ) 0) ∧
+    physproof_canonicalized_results.consistentWith (Set.Icc (0 : ℝ) 0) ∧
+    physproof_published_papers.consistentWith (Set.Icc (1 : ℝ) 681) := by
+  refine ⟨ProofEconomy.Net.chain_capacity_isLeast (ProofEconomy.taoChain_isChain 682 682 682 13 0),
+          ?_, ?_, ?_, ?_⟩
+  · intro dig h0 hle
+    simp only [proof_econ_w5_measured_taoNet, ProofEconomy.taoNet_capacity,
+      physproof_verified_declarations, physproof_published_papers,
+      physproof_canonicalized_results]
+    norm_num
+    exact hle
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_external_referee_reports])
+      (by norm_num [physproof_external_referee_reports])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_canonicalized_results])
+      (by norm_num [physproof_canonicalized_results])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_published_papers])
+      (by norm_num [physproof_published_papers])
+
+/-- **Derived discrete backlog growth on PhysProof's stage profile and First Proof cost bounds.**
+    Connects the discrete backlog recurrence theorems (`ProofEconomy.backlog_eq_zero_of_le`,
+    `ProofEconomy.backlog_ge_linear`) to PhysProof's measured stage profile —
+    zero verification backlog (`backlog 682 682 k = 0`), linear publication
+    backlog (`669 · k ≤ backlog 682 13 k`), and linear referee-digestion backlog
+    (`13 · k ≤ backlog 13 0 k`) — alongside interval consistency for
+    `firstProof_passing_problems`, `firstProof_min_cost_usd`, and `firstProof_max_cost_usd`. -/
+theorem proof_econ_w5_backlog_indigestion_and_cost_matches_derived :
+    (∀ k : ℕ,
+      ProofEconomy.backlog
+        (physproof_verified_declarations.value : ℝ)
+        (physproof_verified_declarations.value : ℝ) k = 0) ∧
+    (∀ k : ℕ,
+      (k : ℝ) * 669 ≤
+        ProofEconomy.backlog
+          (physproof_verified_declarations.value : ℝ)
+          (physproof_published_papers.value : ℝ) k) ∧
+    (∀ k : ℕ,
+      (k : ℝ) * 13 ≤
+        ProofEconomy.backlog
+          (physproof_published_papers.value : ℝ)
+          (physproof_external_referee_reports.value : ℝ) k) ∧
+    firstProof_passing_problems.consistentWith (Set.Icc (6 : ℝ) 10) ∧
+    firstProof_min_cost_usd.consistentWith (Set.Icc (1 : ℝ) 9) ∧
+    firstProof_max_cost_usd.consistentWith (Set.Icc (800 : ℝ) 999) := by
+  refine ⟨ProofEconomy.backlog_eq_zero_of_le le_rfl, ?_, ?_, ?_, ?_, ?_⟩
+  · intro k
+    have h := ProofEconomy.backlog_ge_linear
+      (arrival := (physproof_verified_declarations.value : ℝ))
+      (service := (physproof_published_papers.value : ℝ))
+      (by norm_num [physproof_verified_declarations, physproof_published_papers]) k
+    have hdiff :
+        (physproof_verified_declarations.value : ℝ) -
+          (physproof_published_papers.value : ℝ) = 669 := by
+      norm_num [physproof_verified_declarations, physproof_published_papers]
+    rw [hdiff] at h
+    exact h
+  · intro k
+    have h := ProofEconomy.backlog_ge_linear
+      (arrival := (physproof_published_papers.value : ℝ))
+      (service := (physproof_external_referee_reports.value : ℝ))
+      (by norm_num [physproof_published_papers, physproof_external_referee_reports]) k
+    have hdiff :
+        (physproof_published_papers.value : ℝ) -
+          (physproof_external_referee_reports.value : ℝ) = 13 := by
+      norm_num [physproof_published_papers, physproof_external_referee_reports]
+    rw [hdiff] at h
+    exact h
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [firstProof_passing_problems])
+      (by norm_num [firstProof_passing_problems])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [firstProof_min_cost_usd])
+      (by norm_num [firstProof_min_cost_usd])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [firstProof_max_cost_usd])
+      (by norm_num [firstProof_max_cost_usd])
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (firstProof_majority_solved)
@@ -469,6 +571,8 @@ theorem proof_econ_first_proof_batch_matches_derived :
 #check (physproof_indigestion_falsifier)
 #check (proof_econ_pipeline_saturation_matches_derived)
 #check (proof_econ_first_proof_batch_matches_derived)
+#check (proof_econ_w5_digestion_bypass_and_min_cut_matches_derived)
+#check (proof_econ_w5_backlog_indigestion_and_cost_matches_derived)
 
 /-- Regression: the cheapest submission really is under ten dollars and the
     dearest really is under a thousand — Tao's slide-14 bracket, checked. -/
@@ -483,6 +587,8 @@ example : ∀ pub' : ℝ, (ProofEconomy.taoChain 682 682 682 pub' 0).capacity �
 
 assert_pure_kernel proof_econ_pipeline_saturation_matches_derived
 assert_pure_kernel proof_econ_first_proof_batch_matches_derived
+assert_pure_kernel proof_econ_w5_digestion_bypass_and_min_cut_matches_derived
+assert_pure_kernel proof_econ_w5_backlog_indigestion_and_cost_matches_derived
 
 end PhysProof
 
@@ -497,12 +603,16 @@ assert_no_sorry physproof_generation_gains_absorbed
 assert_no_sorry physproof_indigestion_falsifier
 assert_no_sorry proof_econ_pipeline_saturation_matches_derived
 assert_no_sorry proof_econ_first_proof_batch_matches_derived
+assert_no_sorry proof_econ_w5_digestion_bypass_and_min_cut_matches_derived
+assert_no_sorry proof_econ_w5_backlog_indigestion_and_cost_matches_derived
 assert_pure_kernel firstProof_majority_solved
 assert_pure_kernel physproof_stage_profile_monotone
 assert_pure_kernel physproof_definitive_rate_eq_zero
 assert_pure_kernel physproof_indigestion_falsifier
 assert_pure_kernel proof_econ_pipeline_saturation_matches_derived
 assert_pure_kernel proof_econ_first_proof_batch_matches_derived
+assert_pure_kernel proof_econ_w5_digestion_bypass_and_min_cut_matches_derived
+assert_pure_kernel proof_econ_w5_backlog_indigestion_and_cost_matches_derived
 end PhysProof
 -- ============================================================
 
