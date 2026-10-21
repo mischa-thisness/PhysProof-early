@@ -734,4 +734,135 @@ theorem josephson_long_chain_metrology_quantization_falsifier :
 
 #check josephson_long_chain_metrology_quantization_falsifier
 
+/-! ## Session 985: Condensate winding quantization and AC Shapiro harmonic ladder derived bridges -/
+
+/-- **Quantized magnetic flux** `Φ_n = n · Φ_0` in femtowebers (`10⁻¹⁵ Wb`) for integer
+    winding number `n : ℤ`. -/
+noncomputable def jos_w7_quantizedFluxFemtoWeber (n : ℤ) : ℝ :=
+  (n : ℝ) * fluxQuantumFemtoWeber
+
+/-- **AC Josephson harmonic Shapiro step voltage** `V_n(f) = n · (10⁶ · f_GHz / K_J)`
+    in microvolts (`µV`, `1 V = 10⁶ µV`) for step index `n : ℕ` and microwave drive
+    frequency `f_GHz` (in GHz). -/
+noncomputable def jos_w7_shapiroHarmonicMicroVolt (n : ℕ) (f_GHz : ℝ) : ℝ :=
+  (n : ℝ) * (10 ^ 6 * f_GHz / josephsonConstantGHzPerVolt)
+
+/-- **Condensate single-valuedness (`Φ = n · Φ_0`) & quantum-metrology reciprocal derived bridge
+    (`jos_w7_condensate_winding_and_reciprocal_matches_derived`):**
+    1. Condensate wavefunction single-valuedness `exp(i (q/ℏ) Φ) = 1` holds iff `(q/ℏ) Φ = 2π n`
+       (`condensate_singlevalued_iff`), with Cooper-pair spacing `2π / (2e/ℏ) = fluxQuantumNatural (2e) ℏ`;
+    2. The AC and DC Josephson constants satisfy the exact reciprocal identity
+       `josephsonConstantGHzPerVolt * fluxQuantumFemtoWeber = 10 ^ 6`;
+    3. The `n = 1` flux quantum `jos_w7_quantizedFluxFemtoWeber 1` lies inside
+       `flux_quantum_deaver_fairbank.interval` (`[2.04, 2.10] fWb`), whereas `n = 0` and `n = 2`
+       lie outside `flux_quantum_deaver_fairbank.interval`;
+    4. `josephsonConstantGHzPerVolt` lies inside both `josephson_si_2019.interval` and
+       `josephson_cgpm_1988.interval`, and `JosephsonCgpmTest`, `JosephsonSi2019Test`, and
+       `FluxQuantumDeaverFairbankTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem jos_w7_condensate_winding_and_reciprocal_matches_derived :
+    (∀ qOverHbar Φ : ℝ,
+      Complex.exp (Complex.I * ((qOverHbar * Φ : ℝ) : ℂ)) = 1 ↔
+        ∃ n : ℤ, qOverHbar * Φ = 2 * Real.pi * (n : ℝ)) ∧
+    (∀ e ℏ : ℝ, e ≠ 0 → ℏ ≠ 0 →
+      2 * Real.pi / (2 * e / ℏ) = fluxQuantumNatural (2 * e) ℏ) ∧
+    josephsonConstantGHzPerVolt * fluxQuantumFemtoWeber = 10 ^ 6 ∧
+    jos_w7_quantizedFluxFemtoWeber 1 ∈ flux_quantum_deaver_fairbank.interval ∧
+    jos_w7_quantizedFluxFemtoWeber 0 ∉ flux_quantum_deaver_fairbank.interval ∧
+    jos_w7_quantizedFluxFemtoWeber 2 ∉ flux_quantum_deaver_fairbank.interval ∧
+    josephsonConstantGHzPerVolt ∈ josephson_si_2019.interval ∧
+    josephsonConstantGHzPerVolt ∈ josephson_cgpm_1988.interval ∧
+    TestablePrediction.isConsistent (alpha := JosephsonCgpmTest) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonSi2019Test) ∧
+    TestablePrediction.isConsistent (alpha := FluxQuantumDeaverFairbankTest) := by
+  have hflux := fluxQuantumFemtoWeber_mem_band
+  rw [Set.mem_Icc] at hflux
+  refine ⟨condensate_singlevalued_iff, flux_quantum_cooper_pair,
+    josephsonConstant_mul_fluxQuantum, ?_, ?_, ?_, ?_, ?_,
+    josephsonCgpmTest_consistent, josephsonSi2019Test_consistent,
+    fluxQuantumDeaverFairbankTest_consistent⟩
+  · simpa [jos_w7_quantizedFluxFemtoWeber, Measurement.interval] using
+      flux_quantum_literal_encloses_derived
+  · simp only [jos_w7_quantizedFluxFemtoWeber, Measurement.interval,
+      flux_quantum_deaver_fairbank, Set.mem_Icc]
+    rintro ⟨hlo, _⟩
+    norm_num at hlo
+  · simp only [jos_w7_quantizedFluxFemtoWeber, Measurement.interval,
+      flux_quantum_deaver_fairbank, Set.mem_Icc]
+    push_cast
+    rintro ⟨_, hhi⟩
+    linarith [hflux.1]
+  · simpa [Measurement.interval] using josephson_si_literal_encloses_derived
+  · simpa [Measurement.interval] using josephson_cgpm_literal_encloses_derived
+
+/-- **AC Josephson phase-winding ODE (`V = (ℏ/2e) dφ/dt`) & Shapiro harmonic ladder derived bridge
+    (`jos_w7_ac_phase_and_shapiro_ladder_matches_derived`):**
+    1. For every nonzero coupling `twoEoverHbar`, the DC bias `V` is recovered from the
+       time derivative of `josephsonPhase`: `V = deriv (josephsonPhase φ₀ twoEoverHbar V) t / twoEoverHbar`;
+    2. Evaluating the AC harmonic step `jos_w7_shapiroHarmonicMicroVolt n f_GHz` at `n = 1`
+       and `f_GHz = 10` equals `shapiroStepMicroVolt` via `K_J · Φ_0 = 10⁶`;
+    3. The `n = 1` fundamental step `jos_w7_shapiroHarmonicMicroVolt 1 10` lies inside
+       `shapiro_step_10ghz.interval` (`20.7 ± 0.5 µV`), whereas the `n = 0` (`0 µV`) and
+       `n = 2` (`≈ 41.36 µV`) harmonics lie outside `shapiro_step_10ghz.interval`;
+    4. `ShapiroStep10GHzTest` satisfies `TestablePrediction.isConsistent`, and the classical
+       band `[0, 1] GHz/V` is refuted by `josephson_cgpm_1988`. -/
+theorem jos_w7_ac_phase_and_shapiro_ladder_matches_derived :
+    (∀ φ₀ twoEoverHbar V t : ℝ, twoEoverHbar ≠ 0 →
+      V = deriv (josephsonPhase φ₀ twoEoverHbar V) t / twoEoverHbar) ∧
+    jos_w7_shapiroHarmonicMicroVolt 1 10 = shapiroStepMicroVolt ∧
+    jos_w7_shapiroHarmonicMicroVolt 1 10 ∈ shapiro_step_10ghz.interval ∧
+    jos_w7_shapiroHarmonicMicroVolt 0 10 ∉ shapiro_step_10ghz.interval ∧
+    jos_w7_shapiroHarmonicMicroVolt 2 10 ∉ shapiro_step_10ghz.interval ∧
+    TestablePrediction.isConsistent (alpha := ShapiroStep10GHzTest) ∧
+    ¬ josephson_cgpm_1988.consistentWith (Set.Icc (0 : ℝ) 1) := by
+  have hstep_eq : jos_w7_shapiroHarmonicMicroVolt 1 10 = shapiroStepMicroVolt := by
+    unfold jos_w7_shapiroHarmonicMicroVolt shapiroStepMicroVolt
+      josephsonConstantGHzPerVolt fluxQuantumFemtoWeber
+    norm_num
+  have hstep2_eq : jos_w7_shapiroHarmonicMicroVolt 2 10 = 2 * shapiroStepMicroVolt := by
+    unfold jos_w7_shapiroHarmonicMicroVolt shapiroStepMicroVolt
+      josephsonConstantGHzPerVolt fluxQuantumFemtoWeber
+    norm_num
+  have hband := shapiroStepMicroVolt_mem_band
+  rw [Set.mem_Icc] at hband
+  refine ⟨josephson_ac_voltage, hstep_eq, ?_, ?_, ?_,
+    shapiroStep10GHzTest_consistent, josephson_cgpm_disjoint_from_classical⟩
+  · rw [hstep_eq]
+    simpa [Measurement.interval] using shapiro_step_literal_encloses_derived
+  · simp only [jos_w7_shapiroHarmonicMicroVolt, Measurement.interval,
+      shapiro_step_10ghz, Set.mem_Icc]
+    rintro ⟨hlo, _⟩
+    norm_num at hlo
+  · rw [hstep2_eq]
+    simp only [Measurement.interval, shapiro_step_10ghz, Set.mem_Icc]
+    push_cast
+    rintro ⟨_, hhi⟩
+    linarith [hband.1]
+
+example : jos_w7_quantizedFluxFemtoWeber 1 ∈ flux_quantum_deaver_fairbank.interval :=
+  jos_w7_condensate_winding_and_reciprocal_matches_derived.2.2.2.1
+
+example : jos_w7_shapiroHarmonicMicroVolt 1 10 = shapiroStepMicroVolt :=
+  jos_w7_ac_phase_and_shapiro_ladder_matches_derived.2.1
+
+#check jos_w7_quantizedFluxFemtoWeber
+#check jos_w7_shapiroHarmonicMicroVolt
+#check jos_w7_condensate_winding_and_reciprocal_matches_derived
+#check jos_w7_ac_phase_and_shapiro_ladder_matches_derived
+
+open Lean Elab Command in
+local elab "assert_pure_kernel " id:ident : command => do
+  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
+  let axioms ← collectAxioms n
+  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  let nonStd := axioms.filter fun a => !std.contains a
+  if !nonStd.isEmpty then
+    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
+
+assert_pure_kernel josephson_constant_matches_derived
+assert_pure_kernel flux_quantum_matches_derived
+assert_pure_kernel shapiro_step_matches_derived
+assert_pure_kernel jos_w7_condensate_winding_and_reciprocal_matches_derived
+assert_pure_kernel jos_w7_ac_phase_and_shapiro_ladder_matches_derived
+
 end PhysProof
+

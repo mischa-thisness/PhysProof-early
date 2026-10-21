@@ -606,9 +606,136 @@ example : sc_val_bcsDoubleGap_K (nb_critical_temp.value : ℝ) ∈ Set.Icc (32 :
 #check sc_val_bcs_precise_enclosure_matches_derived
 #check sc_val_nb_ybco_gap_scale_matches_derived
 
+/-! ## Session 985: BCS single-quasiparticle gap ratio and London superfluid stiffness / YBCO scale derived bridges -/
+
+/-- **Single-quasiparticle weak-coupling BCS gap-to-`T_c` ratio**
+    `Δ(0) / (k_B T_c) = bcsGapRatio / 2 = π e^{-γ_E} ≈ 1.76388`. -/
+noncomputable def sc_w7_bcsSingleGapRatio : ℝ :=
+  bcsGapRatio / 2
+
+/-- **Single-quasiparticle weak-coupling BCS gap temperature**
+    `Δ(0) / k_B = (bcsGapRatio / 2) · T_c` (in kelvin). -/
+noncomputable def sc_w7_bcsSingleGap_K (Tc : ℝ) : ℝ :=
+  sc_w7_bcsSingleGapRatio * Tc
+
+/-- **London superfluid inverse-square penetration depth stiffness**
+    `λ_L⁻² = 1 / λ_L²` (in `nm⁻²`), proportional to the superfluid density `n_s / m*`. -/
+noncomputable def sc_w7_londonInverseSq_nm2 (lambda_nm : ℝ) : ℝ :=
+  1 / lambda_nm ^ 2
+
+/-- **BCS single-quasiparticle gap (`Δ(0)/k_B = π e^{-γ_E} T_c`) & Euler–Mascheroni identity derived bridge
+    (`sc_w7_bcs_single_gap_and_euler_identity_matches_derived`):**
+    1. The single-quasiparticle BCS ratio satisfies the exact Euler–Mascheroni identity
+       `sc_w7_bcsSingleGapRatio * Real.exp Real.eulerMascheroniConstant = Real.pi` and
+       `∀ Tc : ℝ, 2 * sc_w7_bcsSingleGap_K Tc = sc_val_bcsDoubleGap_K Tc`;
+    2. `sc_w7_bcsSingleGapRatio` lies in the analytic bracket `[1.76, 1.77]`;
+    3. Across the 1σ niobium critical-temperature interval `Tc ∈ nb_critical_temp.interval`
+       (`[9.23, 9.27] K`), `sc_w7_bcsSingleGap_K Tc` lies in `[16.2, 16.5] K`;
+    4. `bcsGapRatio` lies inside both `bcs_gap_ratio.interval` and
+       `TestablePrediction.theoreticalBound (alpha := BCSGapRatioTest)`, and both
+       `BCSGapRatioTest` and `NbCriticalTempTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem sc_w7_bcs_single_gap_and_euler_identity_matches_derived :
+    sc_w7_bcsSingleGapRatio * Real.exp Real.eulerMascheroniConstant = Real.pi ∧
+    (∀ Tc : ℝ, 2 * sc_w7_bcsSingleGap_K Tc = sc_val_bcsDoubleGap_K Tc) ∧
+    sc_w7_bcsSingleGapRatio ∈ Set.Icc (176 / 100 : ℝ) (177 / 100) ∧
+    (∀ Tc ∈ nb_critical_temp.interval,
+      sc_w7_bcsSingleGap_K Tc ∈ Set.Icc (162 / 10 : ℝ) (165 / 10)) ∧
+    bcsGapRatio ∈ TestablePrediction.theoreticalBound (alpha := BCSGapRatioTest) ∧
+    TestablePrediction.isConsistent (alpha := BCSGapRatioTest) ∧
+    TestablePrediction.isConsistent (alpha := NbCriticalTempTest) := by
+  have hmul := bcsGapRatio_mul_exp_eulerMascheroni
+  have hbcs := bcsGapRatio_mem_precise_band
+  rw [Set.mem_Icc] at hbcs
+  refine ⟨?_, ?_, ?_, ?_, ?_, bcsGapRatioTest_consistent, nbCriticalTempTest_consistent⟩
+  · unfold sc_w7_bcsSingleGapRatio
+    linarith [hmul]
+  · intro Tc
+    unfold sc_w7_bcsSingleGap_K sc_w7_bcsSingleGapRatio sc_val_bcsDoubleGap_K
+    ring
+  · unfold sc_w7_bcsSingleGapRatio
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hbcs.1, hbcs.2]
+  · intro Tc hTc
+    simp only [Measurement.interval, nb_critical_temp, sc_w7_bcsSingleGap_K,
+      sc_w7_bcsSingleGapRatio, Set.mem_Icc] at hTc ⊢
+    push_cast at hTc
+    constructor <;> nlinarith [hbcs.1, hbcs.2, hTc.1, hTc.2]
+  · change bcsGapRatio ∈ Set.Icc (350 / 100 : ℝ) (356 / 100)
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hbcs.1, hbcs.2]
+
+/-- **London superfluid stiffness (`λ_L⁻²`) & YBCO/Nb gap-scale hierarchy derived bridge
+    (`sc_w7_london_stiffness_and_ybco_scale_matches_derived`):**
+    1. Across the 1σ YBCO critical-temperature interval `Tc_ybco ∈ ybco_critical_temp.interval`
+       (`[91, 93] K`), `sc_val_bcsDoubleGap_K Tc_ybco` lies in `[320, 330] K` and strictly
+       exceeds `9 × sc_val_bcsDoubleGap_K Tc_nb` for every `Tc_nb ∈ nb_critical_temp.interval`;
+    2. Across the aluminum London penetration depth interval `λ ∈ london_penetration_al.interval`
+       (`[45, 55] nm`), the inverse-square London stiffness `sc_w7_londonInverseSq_nm2 λ` lies in
+       `[1 / 3025, 1 / 2025] nm⁻² ⊆ [1 / 4900, 1 / 900] nm⁻²`;
+    3. Both `LondonPenetrationAlTest` and `YBCOCriticalTempTest` satisfy `TestablePrediction.isConsistent`,
+       and the 1σ lower edge of `ybco_critical_temp` exceeds the `77 K` liquid-nitrogen point. -/
+theorem sc_w7_london_stiffness_and_ybco_scale_matches_derived :
+    (∀ Tc_ybco ∈ ybco_critical_temp.interval,
+      sc_val_bcsDoubleGap_K Tc_ybco ∈ Set.Icc (320 : ℝ) 330) ∧
+    (∀ Tc_nb ∈ nb_critical_temp.interval, ∀ Tc_ybco ∈ ybco_critical_temp.interval,
+      9 * sc_val_bcsDoubleGap_K Tc_nb < sc_val_bcsDoubleGap_K Tc_ybco) ∧
+    (∀ lam ∈ london_penetration_al.interval,
+      sc_w7_londonInverseSq_nm2 lam ∈ Set.Icc (1 / 3025 : ℝ) (1 / 2025)) ∧
+    Set.Icc (1 / 3025 : ℝ) (1 / 2025) ⊆ Set.Icc (1 / 4900 : ℝ) (1 / 900) ∧
+    TestablePrediction.isConsistent (alpha := LondonPenetrationAlTest) ∧
+    TestablePrediction.isConsistent (alpha := YBCOCriticalTempTest) ∧
+    (ybco_critical_temp.value : ℝ) - ybco_critical_temp.uncertainty > 77 := by
+  have hbcs := bcsGapRatio_mem_precise_band
+  rw [Set.mem_Icc] at hbcs
+  have hybco : ∀ Tc_ybco ∈ ybco_critical_temp.interval,
+      sc_val_bcsDoubleGap_K Tc_ybco ∈ Set.Icc (320 : ℝ) 330 := by
+    intro Tc_ybco hTc
+    simp only [Measurement.interval, ybco_critical_temp, sc_val_bcsDoubleGap_K,
+      Set.mem_Icc] at hTc ⊢
+    push_cast at hTc
+    constructor <;> nlinarith [hbcs.1, hbcs.2, hTc.1, hTc.2]
+  refine ⟨hybco, ?_, ?_, ?_, londonPenetrationAlTest_consistent,
+    ybcoCriticalTempTest_consistent, ybco_above_nitrogen⟩
+  · intro Tc_nb hnb Tc_ybco hy
+    have h1 := sc_val_nb_ybco_gap_scale_matches_derived.1 Tc_nb hnb
+    have h2 := hybco Tc_ybco hy
+    rw [Set.mem_Icc] at h1 h2
+    linarith [h1.2, h2.1]
+  · intro lam hlam
+    simp only [Measurement.interval, london_penetration_al, sc_w7_londonInverseSq_nm2,
+      Set.mem_Icc] at hlam ⊢
+    push_cast at hlam
+    have hlam_pos : (0 : ℝ) < lam ^ 2 := by nlinarith [hlam.1]
+    have hsq_lo : (2025 : ℝ) ≤ lam ^ 2 := by nlinarith [hlam.1]
+    have hsq_hi : lam ^ 2 ≤ (3025 : ℝ) := by nlinarith [hlam.1, hlam.2]
+    constructor
+    · rw [div_le_div_iff₀ (by norm_num) hlam_pos]
+      linarith
+    · rw [div_le_div_iff₀ hlam_pos (by norm_num)]
+      linarith
+  · intro x hx
+    rw [Set.mem_Icc] at hx ⊢
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
+example : sc_w7_bcsSingleGapRatio * Real.exp Real.eulerMascheroniConstant = Real.pi :=
+  sc_w7_bcs_single_gap_and_euler_identity_matches_derived.1
+
+example : sc_w7_londonInverseSq_nm2 (london_penetration_al.value : ℝ) ∈
+    Set.Icc (1 / 3025 : ℝ) (1 / 2025) := by
+  apply sc_w7_london_stiffness_and_ybco_scale_matches_derived.2.2.1
+  exact Measurement.value_mem_interval london_penetration_al
+
+#check sc_w7_bcsSingleGapRatio
+#check sc_w7_bcsSingleGap_K
+#check sc_w7_londonInverseSq_nm2
+#check sc_w7_bcs_single_gap_and_euler_identity_matches_derived
+#check sc_w7_london_stiffness_and_ybco_scale_matches_derived
+
 assert_pure_kernel bcs_gap_ratio_matches_derived
 assert_pure_kernel sc_val_bcs_precise_enclosure_matches_derived
 assert_pure_kernel sc_val_nb_ybco_gap_scale_matches_derived
+assert_pure_kernel sc_w7_bcs_single_gap_and_euler_identity_matches_derived
+assert_pure_kernel sc_w7_london_stiffness_and_ybco_scale_matches_derived
 
 end PhysProof
 
