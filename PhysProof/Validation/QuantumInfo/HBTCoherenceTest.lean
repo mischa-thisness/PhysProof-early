@@ -768,6 +768,59 @@ theorem hbt_fock_two_threshold_matches_derived :
     rw [g2_fock_two_eq_half]
     linarith [hv.2]
 
+/-- Derived general `N`-photon Fock coherence `g2ofDist = 1 - 1/N` (`N ≥ 1`), strict
+sub-Poissonian inequality below the coherent Poisson `g2ofDist = 1`, three-photon Fock
+value `g2Fock 3 = 2/3`, and the exact `41/100` margin between Beveratos 2002's 1σ upper
+edge (`9/100`) and the two-photon Fock threshold `g2Fock 2 = 1/2`. -/
+theorem hbt_w3_fock_ladder_subpoisson_and_beveratos_margin_matches_derived
+    (N : ℕ) (hN : 1 ≤ N) {lam : ℝ} (hlam : 0 < lam) :
+    g2ofDist (fun n => if n = N then (1 : ℝ) else 0) = 1 - 1 / (N : ℝ) ∧
+    g2Fock N <
+      g2ofDist (fun n => Real.exp (-lam) * lam ^ n / (n.factorial : ℝ)) ∧
+    g2Fock 3 = 2 / 3 ∧
+    (beveratos_2002_nv_g2_zero.value : ℝ) +
+      (beveratos_2002_nv_g2_zero.uncertainty : ℝ) + 41 / 100 = g2Fock 2 := by
+  have hNpos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr (by omega)
+  have hpos : (0 : ℝ) < 1 / (N : ℝ) := div_pos one_pos hNpos
+  refine ⟨by rw [g2ofDist_fock_eq_g2Fock N, g2_fock_n_eq N hN], ?_, ?_, ?_⟩
+  · rw [g2_fock_n_eq N hN, g2_poisson_eq_one hlam]
+    linarith
+  · rw [g2_fock_n_eq 3 (by omega)]
+    norm_num
+  · rw [g2_fock_two_eq_half]
+    simp [beveratos_2002_nv_g2_zero]
+    norm_num
+
+/-- Derived unit coherence gaps across the single-mode Glauber hierarchy (thermal Bose-Einstein
+minus coherent Poisson `= 1`, coherent Poisson minus Fock `|1⟩` `= 1`), enclosure of the
+Beveratos 2002 1σ interval inside `[g2Fock 1, g2Fock 2]`, and all three HBT consistency
+certificates plus the negative-`g²(0)` falsifier. -/
+theorem hbt_w3_glauber_hierarchy_gaps_and_falsifier_matches_derived
+    {x lam : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hlam : 0 < lam) :
+    g2ofDist (fun n => (1 - x) * x ^ n) -
+      g2ofDist (fun n => Real.exp (-lam) * lam ^ n / (n.factorial : ℝ)) =
+        (hbt_coherent_g2_zero.value : ℝ) ∧
+    g2ofDist (fun n => Real.exp (-lam) * lam ^ n / (n.factorial : ℝ)) -
+      g2ofDist (fun n => if n = 1 then (1 : ℝ) else 0) =
+        (hbt_coherent_g2_zero.value : ℝ) ∧
+    beveratos_2002_nv_g2_zero.consistentWith (Set.Icc (g2Fock 1) (g2Fock 2)) ∧
+    TestablePrediction.isConsistent (alpha := HBTThermalTest) ∧
+    TestablePrediction.isConsistent (alpha := HBTCoherentTest) ∧
+    TestablePrediction.isConsistent (alpha := Beveratos2002NVTest) ∧
+    ¬ beveratos_2002_nv_g2_zero.consistentWith (Set.Iic (-1 / 10 : ℝ)) := by
+  have hf1 : g2Fock 1 = 0 := by
+    rw [g2_fock_n_eq 1 (le_refl 1)]
+    norm_num
+  refine ⟨?_, ?_, ?_, hbtThermalTest_consistent, hbtCoherentTest_consistent,
+    beveratos2002NVTest_consistent, negative_g2_zero_falsified⟩
+  · rw [g2_geometric_eq_two hx0 hx1, g2_poisson_eq_one hlam, hbt_coherent_g2_zero_value]
+    norm_num
+  · rw [g2_poisson_eq_one hlam, g2_fock_one_eq_zero, hbt_coherent_g2_zero_value]
+    norm_num
+  · rw [hf1, g2_fock_two_eq_half, Measurement.consistentWith_Icc_iff]
+    simp [beveratos_2002_nv_g2_zero]
+    norm_num
+
 #check g2Fock
 #check g2ofDist_fock_eq_g2Fock
 #check g2_fock_n_eq
@@ -776,6 +829,8 @@ theorem hbt_fock_two_threshold_matches_derived :
 #check hbt_coherent_g2_matches_derived
 #check hbt_fock_one_floor_matches_derived
 #check hbt_fock_two_threshold_matches_derived
+#check hbt_w3_fock_ladder_subpoisson_and_beveratos_margin_matches_derived
+#check hbt_w3_glauber_hierarchy_gaps_and_falsifier_matches_derived
 
 assert_pure_kernel g2ofDist_fock_eq_g2Fock
 assert_pure_kernel g2_fock_n_eq
@@ -784,5 +839,7 @@ assert_pure_kernel hbt_thermal_g2_matches_derived
 assert_pure_kernel hbt_coherent_g2_matches_derived
 assert_pure_kernel hbt_fock_one_floor_matches_derived
 assert_pure_kernel hbt_fock_two_threshold_matches_derived
+assert_pure_kernel hbt_w3_fock_ladder_subpoisson_and_beveratos_margin_matches_derived
+assert_pure_kernel hbt_w3_glauber_hierarchy_gaps_and_falsifier_matches_derived
 
 end PhysProof

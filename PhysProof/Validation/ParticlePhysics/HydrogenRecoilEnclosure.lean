@@ -317,12 +317,84 @@ theorem hrecoil_enc_w6_constructed_levels_recoil_matches_derived (a rho : ℝ)
     transitionRatio_lt_dirac hx hr_pos,
     ⟨hdisp.2.1, hdisp.2.2⟩⟩
 
+/-- The displayed finite-mass `2S–6P` centroid transition energy evaluated on
+    radial Dirac polynomial witnesses `s2`, `p1`, and `p3` matches
+    `reducedMass rho * a ^ 2 * transition26 (a ^ 2) rho`, is strictly positive on
+    `couplingBox (a ^ 2)` and `massRatioBox rho`, and encloses `transition26 (a ^ 2) rho`
+    in `[111113124753233816 / 10 ^ 18, 333339374259938467 / (3 * 10 ^ 18)]`. -/
+theorem hrecoil_enc_w9_displayed_transition26_bounds_matches_derived (a rho : ℝ) (ha : 0 < a)
+    (hx : CoulombDirac.couplingBox (a ^ 2)) (hr : massRatioBox rho)
+    (s2 : CoulombDirac.RegularPolynomialLevel a 1 (-1))
+    (p1 : CoulombDirac.RegularPolynomialLevel a 5 1)
+    (p3 : CoulombDirac.RegularPolynomialLevel a 4 (-2)) :
+    (displayedEnergy (a ^ 2) rho p1.E 6 1 1 +
+      2 * displayedEnergy (a ^ 2) rho p3.E 6 1 (-2)) / 3 -
+      displayedEnergy (a ^ 2) rho s2.E 2 0 (-1) =
+      reducedMass rho * a ^ 2 * transition26 (a ^ 2) rho ∧
+    (111113124753233816 / 1000000000000000000 : ℝ) ≤ transition26 (a ^ 2) rho ∧
+    transition26 (a ^ 2) rho ≤ (333339374259938467 / 3000000000000000000 : ℝ) ∧
+    0 < (displayedEnergy (a ^ 2) rho p1.E 6 1 1 +
+      2 * displayedEnergy (a ^ 2) rho p3.E 6 1 (-2)) / 3 -
+      displayedEnergy (a ^ 2) rho s2.E 2 0 (-1) := by
+  have hr_pos : 0 < rho := by linarith [hr.1]
+  have hrm : 0 < reducedMass rho := by unfold reducedMass; positivity
+  have h26 : (displayedEnergy (a ^ 2) rho p1.E 6 1 1 +
+      2 * displayedEnergy (a ^ 2) rho p3.E 6 1 (-2)) / 3 -
+      displayedEnergy (a ^ 2) rho s2.E 2 0 (-1) =
+      reducedMass rho * a ^ 2 * transition26 (a ^ 2) rho := by
+    rw [p1.energy_eq, p3.energy_eq, s2.energy_eq, CoulombDirac.energy_neg_k,
+      CoulombDirac.energy_neg_k]
+    exact transition26_matches_energy a rho ha hr_pos
+  have h2 := twoS_binding_bounds hx hr
+  have h3 := sixP1_binding_bounds hx hr
+  have h4 := sixP3_binding_bounds hx hr
+  have hlo : (111113124753233816 / 1000000000000000000 : ℝ) ≤ transition26 (a ^ 2) rho := by
+    dsimp [transition26]
+    linarith [h2.1, h3.2, h4.2]
+  have hhi : transition26 (a ^ 2) rho ≤ (333339374259938467 / 3000000000000000000 : ℝ) := by
+    dsimp [transition26]
+    linarith [h2.2, h3.1, h4.1]
+  have ht26_pos : 0 < transition26 (a ^ 2) rho := by linarith
+  refine ⟨h26, hlo, hhi, ?_⟩
+  rw [h26]
+  exact mul_pos (mul_pos hrm (sq_pos_of_pos ha)) ht26_pos
+
+/-- On `couplingBox x` and `massRatioBox rho`, encloses the `1S–2S` scaled binding
+    difference `transition12 x rho` in
+    `[375004579801936314 / 10 ^ 18, 375004579802801309 / 10 ^ 18]`, encloses the
+    `6P_{1/2}–6P_{3/2}` finite-mass fine-structure binding splitting
+    `binding x rho 5 1 - binding x rho 4 2` in
+    `[61635424897 / 10 ^ 18, 61635428545 / 10 ^ 18]`, and locks the reduced-mass
+    scale-cancellation identity. -/
+theorem hrecoil_enc_w9_transition12_and_6p_splitting_matches_derived (x rho : ℝ)
+    (hx : CoulombDirac.couplingBox x) (hr : massRatioBox rho) :
+    (375004579801936314 / 1000000000000000000 : ℝ) ≤ transition12 x rho ∧
+    transition12 x rho ≤ (375004579802801309 / 1000000000000000000 : ℝ) ∧
+    (61635424897 / 1000000000000000000 : ℝ) ≤
+      binding x rho 5 1 - binding x rho 4 2 ∧
+    binding x rho 5 1 - binding x rho 4 2 ≤
+      (61635428545 / 1000000000000000000 : ℝ) ∧
+    (reducedMass rho * x) * transition26 x rho =
+      transitionRatio x rho * ((reducedMass rho * x) * transition12 x rho) := by
+  have h1 := oneS_binding_bounds hx hr
+  have h2 := twoS_binding_bounds hx hr
+  have h3 := sixP1_binding_bounds hx hr
+  have h4 := sixP3_binding_bounds hx hr
+  have hr_pos : 0 < rho := by linarith [hr.1]
+  refine ⟨?_, ?_, ?_, ?_, scale_cancels x rho (reducedMass rho * x) hx hr_pos⟩
+  · dsimp [transition12]; linarith [h1.1, h2.2]
+  · dsimp [transition12]; linarith [h1.2, h2.1]
+  · linarith [h3.1, h4.2]
+  · linarith [h3.2, h4.1]
+
 #check transitionRatio_lt_dirac
 #check transitionRatio_bounds
 #check displayed_transition12_matches_derived
 #check displayed_transitionRatio_matches_derived
 #check hrecoil_enc_w6_ratio_shift_bounds_matches_derived
 #check hrecoil_enc_w6_constructed_levels_recoil_matches_derived
+#check hrecoil_enc_w9_displayed_transition26_bounds_matches_derived
+#check hrecoil_enc_w9_transition12_and_6p_splitting_matches_derived
 example : massRatioBox (1836152673426 / 1000000000 : ℝ) := by norm_num [massRatioBox]
 assert_pure_kernel transitionRatio_lt_dirac
 assert_pure_kernel transitionRatio_bounds
@@ -331,4 +403,6 @@ assert_pure_kernel displayed_transition12_matches_derived
 assert_pure_kernel displayed_transitionRatio_matches_derived
 assert_pure_kernel hrecoil_enc_w6_ratio_shift_bounds_matches_derived
 assert_pure_kernel hrecoil_enc_w6_constructed_levels_recoil_matches_derived
+assert_pure_kernel hrecoil_enc_w9_displayed_transition26_bounds_matches_derived
+assert_pure_kernel hrecoil_enc_w9_transition12_and_6p_splitting_matches_derived
 end PhysProof.CoulombFiniteMass

@@ -586,6 +586,69 @@ theorem qalgo_magic_state_distillation_matches_derived :
 example : qalgo_bk15to1OutputError (6 / 100) = 189 / 25000 := by
   norm_num [qalgo_bk15to1OutputError]
 
+/-- Exact 1-query Grover amplitude-amplification success probability
+    `sin²(3θ) = s · (3 - 4s)²` in terms of initial marked-state fraction `s = sin² θ = M / N`. -/
+noncomputable def qalgo_groverSuccessProb1 (s : ℝ) : ℝ := s * (3 - 4 * s) ^ 2
+
+/-- Exact 2-query Grover amplitude-amplification success probability
+    `sin²(5θ) = s · (5 - 20s + 16s²)²` in terms of initial marked-state fraction `s = sin² θ = M / N`. -/
+noncomputable def qalgo_groverSuccessProb2 (s : ℝ) : ℝ :=
+  s * (5 - 20 * s + 16 * s ^ 2) ^ 2
+
+/-- **Derived 3-qubit Grover Chebyshev success probabilities (`25/32` vs `121/128`) and optimal-query lock.**
+    For `N = 8, M = 1` (`s = 1 / 8`), 1 Grover iteration reaches `qalgo_groverSuccessProb1 (1 / 8) = 25 / 32`
+    while the optimal `grover_3qubit_iterations.value = ⌊(π/4)√8⌋ = 2` iterations reach
+    `qalgo_groverSuccessProb2 (1 / 8) = 121 / 128 ∈ magic_state_input_fidelity.interval`, paired with
+    `grover_sub_optimal_iterations_falsified`. -/
+theorem qalgo_w4_grover_chebyshev_success_probabilities_matches_derived :
+    qalgo_groverSuccessProb1 (1 / 8) = 25 / 32 ∧
+    qalgo_groverSuccessProb2 (1 / 8) = 121 / 128 ∧
+    qalgo_groverSuccessProb1 (1 / 8) < qalgo_groverSuccessProb2 (1 / 8) ∧
+    qalgo_groverSuccessProb2 (1 / 8) ∈ magic_state_input_fidelity.interval ∧
+    ((⌊(Real.pi / 4) * Real.sqrt 8⌋ : ℤ) : ℝ) = (grover_3qubit_iterations.value : ℝ) ∧
+    ¬ grover_3qubit_iterations.consistentWith (Set.Icc (0 : ℝ) 1) := by
+  refine ⟨by norm_num [qalgo_groverSuccessProb1],
+    by norm_num [qalgo_groverSuccessProb2],
+    by norm_num [qalgo_groverSuccessProb1, qalgo_groverSuccessProb2],
+    ?_, grover_3qubit_iterations_matches_derived.symm,
+    grover_sub_optimal_iterations_falsified⟩
+  simp only [Measurement.interval, Set.mem_Icc, magic_state_input_fidelity,
+    qalgo_groverSuccessProb2]
+  constructor <;> norm_num
+
+/-- **Derived Quantum Fisher Information scaling band and two-round Bravyi–Kitaev 15-to-1 distillation lock.**
+    Connects `qalgo_fisherScalingExponent (17 / 10) = heisenberg_phase_scaling.value` and the QFI
+    exponent interval `[81/50, 89/50]` mapping into `heisenberg_phase_scaling.interval` with the
+    central Ye 2023 input error `ε₀ = 1 - magic_state_input_fidelity.value = 5/100`, where one round
+    yields output error `qalgo_bk15to1OutputError ε₀ = 7/1600` (output fidelity `1593/1600` strictly
+    above the 1σ input upper edge) and two rounds suppress error below `10⁻⁵`. -/
+theorem qalgo_w4_fisher_exponent_and_bk_distillation_rounds_matches_derived :
+    qalgo_fisherScalingExponent (17 / 10) = (heisenberg_phase_scaling.value : ℝ) ∧
+    (∀ p ∈ Set.Icc (81 / 50 : ℝ) (89 / 50),
+      qalgo_fisherScalingExponent p ∈ heisenberg_phase_scaling.interval) ∧
+    qalgo_bk15to1OutputError (1 - (magic_state_input_fidelity.value : ℝ)) = 7 / 1600 ∧
+    (magic_state_input_fidelity.value : ℝ) + magic_state_input_fidelity.uncertainty <
+      1 - qalgo_bk15to1OutputError (1 - (magic_state_input_fidelity.value : ℝ)) ∧
+    1 - qalgo_bk15to1OutputError (1 - (magic_state_input_fidelity.value : ℝ)) ∈
+      TestablePrediction.theoreticalBound (alpha := MagicStateFidelityTest) ∧
+    qalgo_bk15to1OutputError
+      (qalgo_bk15to1OutputError (1 - (magic_state_input_fidelity.value : ℝ))) <
+      1 / 10 ^ 5 := by
+  refine ⟨by norm_num [qalgo_fisherScalingExponent, heisenberg_phase_scaling], ?_,
+    by norm_num [qalgo_bk15to1OutputError, magic_state_input_fidelity],
+    by norm_num [qalgo_bk15to1OutputError, magic_state_input_fidelity], ?_,
+    by norm_num [qalgo_bk15to1OutputError, magic_state_input_fidelity]⟩
+  · intro p hp
+    rcases hp with ⟨hlo, hhi⟩
+    simp only [Measurement.interval, Set.mem_Icc, heisenberg_phase_scaling,
+      qalgo_fisherScalingExponent]
+    push_cast
+    constructor <;> linarith
+  · change 1 - qalgo_bk15to1OutputError (1 - (magic_state_input_fidelity.value : ℝ)) ∈
+      Set.Icc (8585 / 10000 : ℝ) 1
+    rw [Set.mem_Icc]
+    norm_num [qalgo_bk15to1OutputError, magic_state_input_fidelity]
+
 /-! ## Type checks -/
 
 #check grover_3qubit_iterations
@@ -609,8 +672,27 @@ example : qalgo_bk15to1OutputError (6 / 100) = 189 / 25000 := by
 #check qalgo_grover_bound_matches_derived
 #check qalgo_heisenberg_scaling_matches_derived
 #check qalgo_magic_state_distillation_matches_derived
+#check qalgo_w4_grover_chebyshev_success_probabilities_matches_derived
+#check qalgo_w4_fisher_exponent_and_bk_distillation_rounds_matches_derived
 #print axioms qalgo_grover_bound_matches_derived
 #print axioms qalgo_heisenberg_scaling_matches_derived
 #print axioms qalgo_magic_state_distillation_matches_derived
+
+local elab "assert_pure_kernel " n:ident : command => do
+  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
+  let axs ← Lean.collectAxioms name
+  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let extra := axs.toList.filter (fun a => !standard.contains a)
+  if !extra.isEmpty then
+    Lean.throwError
+      "assert_pure_kernel failed: '{name}' depends on non-standard axiom(s) \
+       {extra} (only propext, Classical.choice, Quot.sound are allowed)."
+
+assert_pure_kernel grover_3qubit_iterations_matches_derived
+assert_pure_kernel qalgo_grover_bound_matches_derived
+assert_pure_kernel qalgo_heisenberg_scaling_matches_derived
+assert_pure_kernel qalgo_magic_state_distillation_matches_derived
+assert_pure_kernel qalgo_w4_grover_chebyshev_success_probabilities_matches_derived
+assert_pure_kernel qalgo_w4_fisher_exponent_and_bk_distillation_rounds_matches_derived
 
 end PhysProof

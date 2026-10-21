@@ -303,12 +303,101 @@ theorem qd_att_w7_interval_fair_retention_and_boundary_matches_derived (f : ℝ)
     have h5 : f ^ 5 < cutCeiling ^ 5 := pow_lt_pow_left₀ hf_lt_c hf_nn (by decide)
     linarith
 
+/-- Under fair retention (`fairHalf`), every state `ρ` has state-independent 5-attempt retained
+count probabilities `countMass ... 5 0 = 1/32`, `countMass ... 5 3 = 5/16`, `countMass ... 5 4 = 5/32`,
+and `countMass ... 5 5 = 1/32` whose threshold sum `{3, 4, 5}` equals `1/2`, matching the ideal
+target's five-attempt pass probability and lying strictly below every fidelity in
+`qdPhotonicBranchingFidelityB.interval`. -/
+theorem qd_att_w4_fair_count_distribution_and_ideal_clean_matches_derived
+    (ρ : MState (Fin 6 → Bool)) :
+    countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 0 = 1 / 32 ∧
+    countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 3 = 5 / 16 ∧
+    countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 4 = 5 / 32 ∧
+    countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 5 = 1 / 32 ∧
+    countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 3 +
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 4 +
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 5 =
+      acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+        (density targetB targetB_norm)) ∧
+    (∀ f ∈ qdPhotonicBranchingFidelityB.interval,
+      acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+        (density targetB targetB_norm)) < f) := by
+  have hc0 : countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 0 = 1 / 32 := by
+    rw [lossy_count, qd_att_w7_fairHalf_retention_eq ρ]
+    norm_num [Nat.choose]
+  have hc3 : countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 3 = 5 / 16 := by
+    rw [lossy_count, qd_att_w7_fairHalf_retention_eq ρ]
+    norm_num [Nat.choose]
+  have hc4 : countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 4 = 5 / 32 := by
+    rw [lossy_count, qd_att_w7_fairHalf_retention_eq ρ]
+    norm_num [Nat.choose]
+  have hc5 : countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 5 = 1 / 32 := by
+    rw [lossy_count, qd_att_w7_fairHalf_retention_eq ρ]
+    norm_num [Nat.choose]
+  refine ⟨hc0, hc3, hc4, hc5, ?_, ?_⟩
+  · rw [hc3, hc4, hc5, ideal_fair_power]
+    norm_num
+  · intro f hf
+    rw [ideal_fair_power]
+    have hlo := hf.1
+    norm_num [Measurement.interval, qdPhotonicBranchingFidelityB] at hlo
+    linarith
+
+/-- Evaluates the 5-attempt fair-retention acceptance of `heterogeneousEnsemble.toDensity`
+at its exact fidelity `(9 + √5) / 16 ∈ qdPhotonicBranchingFidelityB.interval`, proves that it lies
+strictly between `halfDensity`'s fair acceptance `51/1024` and `boundaryDensity`'s fair acceptance,
+and pairs this with `half_all_raw_outcomes_positive` and `zero_retention_rejects`. -/
+theorem qd_att_w4_heterogeneous_fair_attempt_and_zero_retention_matches_derived :
+    acceptFive
+      ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+        heterogeneousEnsemble.toDensity) =
+      (10 * ((9 + Real.sqrt 5) / 16) ^ 3 +
+        5 * ((9 + Real.sqrt 5) / 16) ^ 4 +
+        ((9 + Real.sqrt 5) / 16) ^ 5) / 32 ∧
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) <
+      acceptFive
+        ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+          heterogeneousEnsemble.toDensity) ∧
+    acceptFive
+      ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+        heterogeneousEnsemble.toDensity) <
+      acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure boundaryDensity) ∧
+    (∀ o : Option Bool,
+      0 < ((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure
+        halfDensity o : ℝ)) ∧
+    (∀ (ρ : MState (Fin 6 → Bool)) (r : Retention),
+      r.yes = 0 → r.no = 0 →
+      acceptFive ((lossy (targetPOVM targetB targetB_norm) r).measure ρ) = 0 ∧
+      countMass ((lossy (targetPOVM targetB targetB_norm) r).measure ρ) 5 0 = 1) := by
+  have hp :
+      yesProbability (targetPOVM targetB targetB_norm) heterogeneousEnsemble.toDensity =
+        (9 + Real.sqrt 5) / 16 := heterogeneous_density_control.2.1
+  have hform :
+      acceptFive
+        ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+          heterogeneousEnsemble.toDensity) =
+        (10 * ((9 + Real.sqrt 5) / 16) ^ 3 +
+          5 * ((9 + Real.sqrt 5) / 16) ^ 4 +
+          ((9 + Real.sqrt 5) / 16) ^ 5) / 32 := by
+    rw [acceptFive_formula, loss_yes, loss_discard, hp]
+    simp only [fairHalf]
+    ring
+  have hint := qd_att_w7_interval_fair_retention_and_boundary_matches_derived
+    ((9 + Real.sqrt 5) / 16) heterogeneous_density_control.2.2
+  refine ⟨hform, ?_, ?_, half_all_raw_outcomes_positive, zero_retention_rejects⟩
+  · rw [hform, ← hint.1]
+    exact hint.2.1
+  · rw [hform, ← hint.1]
+    exact hint.2.2.1
+
 #check conditional_count_law
 #check unfair_half_control
 #check qd_fair_loss_ordering_matches_derived
 #check qd_selective_loss_bias_matches_derived
 #check qd_att_w7_fair_vs_biased_retention_factorization_matches_derived
 #check qd_att_w7_interval_fair_retention_and_boundary_matches_derived
+#check qd_att_w4_fair_count_distribution_and_ideal_clean_matches_derived
+#check qd_att_w4_heterogeneous_fair_attempt_and_zero_retention_matches_derived
 example :
     retention (targetPOVM targetB targetB_norm) halfDensity fairHalf = 1 / 2 :=
   qd_att_w7_fair_vs_biased_retention_factorization_matches_derived.1
@@ -331,4 +420,6 @@ assert_pure_kernel qd_att_w7_fairHalf_retention_pos
 assert_pure_kernel qd_att_w7_fairHalf_retention_lt_one
 assert_pure_kernel qd_att_w7_fair_vs_biased_retention_factorization_matches_derived
 assert_pure_kernel qd_att_w7_interval_fair_retention_and_boundary_matches_derived
+assert_pure_kernel qd_att_w4_fair_count_distribution_and_ideal_clean_matches_derived
+assert_pure_kernel qd_att_w4_heterogeneous_fair_attempt_and_zero_retention_matches_derived
 end PhysProof.Validation.QDAttemptedTrialsBridge

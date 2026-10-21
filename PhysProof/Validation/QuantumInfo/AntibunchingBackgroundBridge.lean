@@ -128,6 +128,45 @@ theorem antib_bg_w6_ideal_single_photon_and_correlated_control_matches_derived :
     rw [correlated_poisson_counterexample.2.2.1, Set.mem_Ico]
     norm_num
 
+/-- Derived zero-signal Poisson background control (`observedG2 (point 0) (poisson 1) = 1`),
+correlated-background vs independent-background gap (`3/2 - 1 = 1/2`), and exclusion of both
+from Somaschi 2016's recorded interval. -/
+theorem antib_bg_w3_zero_signal_and_correlated_moment_exclusion_matches_derived :
+    (point 0).mean = 0 ∧
+    signalFraction (point 0) 1 = 0 ∧
+    observedG2 (point 0) (poisson 1 (by norm_num)) = 1 ∧
+    observedG2 (point 0) (poisson 1 (by norm_num)) ∉ somaschi2016_g2.interval ∧
+    sameCountG2 1 - observedG2 (poisson 1 (by norm_num)) (poisson 1 (by norm_num)) = 1 / 2 ∧
+    sameCountG2 1 ∉ somaschi2016_g2.interval := by
+  refine ⟨zero_signal_control.1, zero_signal_control.2.1, zero_signal_control.2.2,
+    ?_, ?_, ?_⟩
+  · rw [zero_signal_control.2.2]
+    norm_num [Measurement.interval, somaschi2016_g2]
+  · rw [correlated_poisson_counterexample.2.2.1, correlated_poisson_counterexample.2.2.2]
+    norm_num
+  · rw [correlated_poisson_counterexample.2.2.1]
+    norm_num [Measurement.interval, somaschi2016_g2]
+
+/-- Derived exact background-dilution and inversion identities for any positive-mean signal
+count law `s`, together with the `249 / 250` separation margin between every finite classical
+intensity mixture with independent Poisson background and Somaschi 2016's recorded interval. -/
+theorem antib_bg_w3_background_inversion_and_somaschi_margin_matches_derived
+    {n : ℕ} (m : FiniteIntensityModel n) (s : CountLaw) (rate : ℝ)
+    (hs : 0 < s.mean) (hr : 0 ≤ rate) :
+    observedG2 s (poisson rate hr) =
+      1 + (signalFraction s rate) ^ 2 * (s.g2 - 1) ∧
+    s.g2 =
+      1 + (observedG2 s (poisson rate hr) - 1) / (signalFraction s rate) ^ 2 ∧
+    (∀ v ∈ somaschi2016_g2.interval,
+      v + 249 / 250 ≤
+        observedG2 (ofPoissonMixture m.poissonCounts) (poisson rate hr)) := by
+  refine ⟨poisson_background_dilution s rate hs hr,
+    poisson_background_inversion s rate hs hr, ?_⟩
+  intro v hv
+  have hfloor := classical_counts_with_background_floor m rate hr
+  norm_num [Measurement.interval, somaschi2016_g2] at hv
+  linarith [hv.2, hfloor]
+
 #check classical_counts_with_background_floor
 #check somaschi2016_excludes_independent_poisson_background
 #check subunit_observation_requires_subunit_signal
@@ -135,8 +174,12 @@ theorem antib_bg_w6_ideal_single_photon_and_correlated_control_matches_derived :
 #check antibunching_one_photon_background_matches_derived
 #check antib_bg_w6_signal_fraction_floor_and_subunit_inversion_matches_derived
 #check antib_bg_w6_ideal_single_photon_and_correlated_control_matches_derived
+#check antib_bg_w3_zero_signal_and_correlated_moment_exclusion_matches_derived
+#check antib_bg_w3_background_inversion_and_somaschi_margin_matches_derived
 assert_pure_kernel antib_bg_w6_signal_fraction_floor_and_subunit_inversion_matches_derived
 assert_pure_kernel antib_bg_w6_ideal_single_photon_and_correlated_control_matches_derived
+assert_pure_kernel antib_bg_w3_zero_signal_and_correlated_moment_exclusion_matches_derived
+assert_pure_kernel antib_bg_w3_background_inversion_and_somaschi_margin_matches_derived
 
 end PhysProof
 
@@ -147,6 +190,8 @@ assert_pure_kernel PhysProof.antibunching_poisson_background_floor_matches_deriv
 assert_pure_kernel PhysProof.antibunching_one_photon_background_matches_derived
 assert_pure_kernel PhysProof.antib_bg_w6_signal_fraction_floor_and_subunit_inversion_matches_derived
 assert_pure_kernel PhysProof.antib_bg_w6_ideal_single_photon_and_correlated_control_matches_derived
+assert_pure_kernel PhysProof.antib_bg_w3_zero_signal_and_correlated_moment_exclusion_matches_derived
+assert_pure_kernel PhysProof.antib_bg_w3_background_inversion_and_somaschi_margin_matches_derived
 #print axioms PhysProof.somaschi2016_excludes_independent_poisson_background
 
 -- ============================================================

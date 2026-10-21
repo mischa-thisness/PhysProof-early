@@ -212,10 +212,61 @@ theorem ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived :
     rw [aharonov_bohm_phase_ratio_value]
     exact hnorm
 
+/-- Derived paired disagreement probabilities (`1/50` coherent vs `1/2` classical) and
+single-copy parity expectations (`24/25` coherent vs `0` classical), with the coherent
+parity expectation lying inside `TestablePrediction.theoreticalBound (alpha := AharonovBohmTest)`. -/
+theorem ab_loc_w3_paired_disagreement_and_parity_expectation_matches_derived :
+    (pairedLaw coherentControl 1 : ℝ) = 1 / 50 ∧
+    (pairedLaw classicalControl 1 : ℝ) = 1 / 2 ∧
+    (pairedLaw coherentControl 0 : ℝ) - (pairedLaw coherentControl 1 : ℝ) = 24 / 25 ∧
+    (pairedLaw classicalControl 0 : ℝ) - (pairedLaw classicalControl 1 : ℝ) = 0 ∧
+    (pairedLaw coherentControl 0 : ℝ) - (pairedLaw coherentControl 1 : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := AharonovBohmTest) := by
+  have hnorm_coh := (pairedLaw coherentControl).normalized
+  simp only [Fin.sum_univ_two] at hnorm_coh
+  have hcoh1 : (pairedLaw coherentControl 1 : ℝ) = 1 / 50 := by
+    linarith [hnorm_coh, coherent_agreement]
+  have hnorm_cls := (pairedLaw classicalControl).normalized
+  simp only [Fin.sum_univ_two] at hnorm_cls
+  have hcls1 : (pairedLaw classicalControl 1 : ℝ) = 1 / 2 := by
+    linarith [hnorm_cls, classical_agreement]
+  refine ⟨hcoh1, hcls1, ?_, ?_, ?_⟩
+  · rw [coherent_agreement, hcoh1]
+    norm_num
+  · rw [classical_agreement, hcls1]
+    norm_num
+  · change (pairedLaw coherentControl 0 : ℝ) - (pairedLaw coherentControl 1 : ℝ) ∈
+      Set.Icc (9 / 10) (11 / 10)
+    rw [coherent_agreement, hcoh1, Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- Derived five-copy all-agreement likelihood ratio (`32 * (49/50)^5`), Youden informedness
+lower bound (`> 17/20`), combined type-I plus type-II error upper bound (`< 3/20`), and
+path-only recombiner indistinguishability. -/
+theorem ab_loc_w3_five_copy_likelihood_ratio_and_error_sum_matches_derived :
+    (decisionLaw coherentControl (((0,0),(0,0)),0) : ℝ) /
+      (decisionLaw classicalControl (((0,0),(0,0)),0) : ℝ) =
+      32 * (49 / 50 : ℝ) ^ 5 ∧
+    17 / 20 < (decisionLaw coherentControl (((0,0),(0,0)),0) : ℝ) -
+      (decisionLaw classicalControl (((0,0),(0,0)),0) : ℝ) ∧
+    (decisionLaw classicalControl (((0,0),(0,0)),0) : ℝ) +
+      ((aharonov_bohm_phase_ratio.value : ℝ) -
+        (decisionLaw coherentControl (((0,0),(0,0)),0) : ℝ)) < 3 / 20 ∧
+    portReadout.measure coherentControl.traceRight =
+      portReadout.measure classicalControl.traceRight := by
+  refine ⟨?_, ?_, ?_, access_control portReadout⟩
+  · rw [coherent_power.1, classical_error.1]
+    ring
+  · linarith [coherent_power.2.1, classical_error.2.2]
+  · rw [aharonov_bohm_phase_ratio_value]
+    linarith [coherent_power.2.1, classical_error.2.2]
+
 #check ab_local_paired_agreement_gap_matches_derived
 #check ab_sequential_commutation_and_basis_erasure_matches_derived
 #check ab_loc_w6_five_copy_decision_bounds_matches_derived
 #check ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived
+#check ab_loc_w3_paired_disagreement_and_parity_expectation_matches_derived
+#check ab_loc_w3_five_copy_likelihood_ratio_and_error_sum_matches_derived
 
 assert_pure_kernel effect_identification
 assert_pure_kernel operational_readout
@@ -234,5 +285,7 @@ assert_pure_kernel ab_local_paired_agreement_gap_matches_derived
 assert_pure_kernel ab_sequential_commutation_and_basis_erasure_matches_derived
 assert_pure_kernel ab_loc_w6_five_copy_decision_bounds_matches_derived
 assert_pure_kernel ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived
+assert_pure_kernel ab_loc_w3_paired_disagreement_and_parity_expectation_matches_derived
+assert_pure_kernel ab_loc_w3_five_copy_likelihood_ratio_and_error_sum_matches_derived
 end
 end PhysProof.AharonovBohmLocalDetectionBridge

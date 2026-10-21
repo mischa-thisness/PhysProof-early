@@ -781,4 +781,122 @@ assert_pure_kernel mm_dimension_isolation_matches_derived
 assert_pure_kernel mm_w5_recurrence_step_ratio_matches_derived
 assert_pure_kernel mm_w5_chain_abundance_scaling_matches_derived
 
+/-- For every integer dimension `d ≥ 3`, `mmRatio d ≤ 1 / 16 = mmRatio 3` by
+    induction along `mmRatio_succ_lt`. -/
+theorem mm_s988_le_of_ge_three (d : ℕ) (hd : 3 ≤ d) : mmRatio d ≤ 1 / 16 := by
+  induction d, hd using Nat.le_induction with
+  | base => norm_num [mmRatio_three]
+  | succ n hn ih =>
+    exact le_of_lt (lt_of_lt_of_le (mmRatio_succ_lt n (by omega)) ih)
+
+/-- **Derived universal recurrence identity and step-factor `[1/4, 1/3)` bounds lock.**
+    Proves that for every integer dimension `d ≥ 2`, `mmRatio (d + 1) = mmRatio d * mm_w5_stepFactor d`
+    and the dimension-stepping multiplier satisfies `1 / 4 ≤ mm_w5_stepFactor d < 1 / 3`
+    (attaining its minimum `1 / 4 = mm_ratio_dim2.value` at `d = 2`), alongside
+    `mmRatioDim2Test_consistent` and `mmRatioDim4Test_consistent`. -/
+theorem mm_s988_step_factor_universal_bounds_matches_derived :
+    (∀ d : ℕ, 2 ≤ d →
+      mmRatio (d + 1) = mmRatio d * mm_w5_stepFactor d ∧
+      1 / 4 ≤ mm_w5_stepFactor d ∧
+      mm_w5_stepFactor d < 1 / 3) ∧
+    mm_w5_stepFactor 2 = mm_ratio_dim2.value ∧
+    mm_w5_stepFactor 2 * (4 / 15) = 4 * mm_ratio_dim4.value ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim2Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim4Test) := by
+  refine ⟨?_, by norm_num [mm_w5_stepFactor, mm_ratio_dim2],
+          by norm_num [mm_w5_stepFactor, mm_ratio_dim4],
+          mmRatioDim2Test_consistent, mmRatioDim4Test_consistent⟩
+  intro d hd
+  refine ⟨?_, ?_, ?_⟩
+  · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hd
+    rw [show 2 + m + 1 = m + 3 from by omega, show 2 + m = m + 2 from by omega]
+    simp only [mmRatio, mm_w5_stepFactor]
+    rw [show m + 3 - 2 = m + 1 from by omega,
+        show 2 * (m + 3) - 2 = 2 * m + 4 from by omega,
+        show m + 2 - 2 = m from by omega,
+        show 2 * (m + 2) - 2 = 2 * m + 2 from by omega]
+    have e1 : (m + 3).factorial = (m + 3) * (m + 2).factorial := Nat.factorial_succ (m + 2)
+    have e2 : (m + 1).factorial = (m + 1) * m.factorial := Nat.factorial_succ m
+    have e3 : (2 * m + 4).factorial = (2 * m + 4) * (2 * m + 3).factorial :=
+      Nat.factorial_succ (2 * m + 3)
+    have e4 : (2 * m + 3).factorial = (2 * m + 3) * (2 * m + 2).factorial :=
+      Nat.factorial_succ (2 * m + 2)
+    rw [e1, e2, e3, e4]
+    push_cast
+    have hfac : ((2 * m + 2).factorial : ℚ) ≠ 0 := by
+      exact_mod_cast (2 * m + 2).factorial_ne_zero
+    have hm : (0 : ℚ) ≤ (m : ℚ) := Nat.cast_nonneg m
+    have hm4 : (2 * (m : ℚ) + 4) ≠ 0 := by linarith
+    have hm3 : (2 * (m : ℚ) + 3) ≠ 0 := by linarith
+    have hm2 : (2 * ((m : ℚ) + 2)) ≠ 0 := by linarith
+    have hm1 : (2 * ((m : ℚ) + 2) - 1) ≠ 0 := by linarith
+    field_simp
+    ring
+  · unfold mm_w5_stepFactor
+    have hd_q : (2 : ℚ) ≤ d := by exact_mod_cast hd
+    have hden : (0 : ℚ) < (2 * d) * (2 * d - 1) := by nlinarith
+    rw [le_div_iff₀ hden]
+    nlinarith
+  · unfold mm_w5_stepFactor
+    have hd_q : (2 : ℚ) ≤ d := by exact_mod_cast hd
+    have hden : (0 : ℚ) < (2 * d) * (2 * d - 1) := by nlinarith
+    rw [div_lt_iff₀ hden]
+    nlinarith [sq_nonneg ((d : ℚ) - 1)]
+
+/-- **Derived complete integer-dimension isolation of `d = 2` and `d = 4` across all `d ≥ 2` lock.**
+    Proves that among all integer dimensions `d ≥ 2`, `d = 2` is the unique dimension
+    whose closed-form ratio `mmRatio d` lies in `MMRatioDim2Test`'s theoretical
+    bound `[1/5, 3/10]`, and `d = 4` is the unique dimension whose `mmRatio d`
+    lies in `MMRatioDim4Test`'s theoretical bound `[1/100, 1/40]`, alongside
+    `mmRatioDim2Test_consistent`, `mmRatioDim4Test_consistent`, and
+    `mmDimInferredTest_consistent`. -/
+theorem mm_s988_complete_all_dim_isolation_of_dim2_and_dim4_matches_derived :
+    (∀ d : ℕ, 2 ≤ d →
+      (((mmRatio d : ℚ) : ℝ) ∈
+        TestablePrediction.theoreticalBound (alpha := MMRatioDim2Test) ↔ d = 2)) ∧
+    (∀ d : ℕ, 2 ≤ d →
+      (((mmRatio d : ℚ) : ℝ) ∈
+        TestablePrediction.theoreticalBound (alpha := MMRatioDim4Test) ↔ d = 4)) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim2Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim4Test) ∧
+    TestablePrediction.isConsistent (alpha := MMDimInferredTest) := by
+  refine ⟨?_, ?_, mmRatioDim2Test_consistent, mmRatioDim4Test_consistent,
+    mmDimInferredTest_consistent⟩
+  · intro d hd
+    change ((mmRatio d : ℚ) : ℝ) ∈ Set.Icc (1 / 5 : ℝ) (3 / 10) ↔ d = 2
+    rw [Set.mem_Icc]
+    constructor
+    · rintro ⟨hlo, _⟩
+      by_contra hne
+      have hd3 : 3 ≤ d := by omega
+      have hle3 : ((mmRatio d : ℚ) : ℝ) ≤ 1 / 16 := by
+        rw [show (1 / 16 : ℝ) = ((1 / 16 : ℚ) : ℝ) by norm_num]
+        exact Rat.cast_le.mpr (mm_s988_le_of_ge_three d hd3)
+      linarith
+    · rintro rfl
+      rw [mmRatio_two]
+      push_cast; constructor <;> norm_num
+  · intro d hd
+    change ((mmRatio d : ℚ) : ℝ) ∈ Set.Icc (1 / 100 : ℝ) (1 / 40) ↔ d = 4
+    rw [Set.mem_Icc]
+    constructor
+    · rintro ⟨hlo, hhi⟩
+      by_contra hne
+      rcases (show d = 2 ∨ d = 3 ∨ 5 ≤ d by omega) with rfl | rfl | hd5
+      · rw [mmRatio_two] at hhi; push_cast at hhi; linarith
+      · rw [mmRatio_three] at hhi; push_cast at hhi; linarith
+      · have hle5 : ((mmRatio d : ℚ) : ℝ) ≤ 1 / 224 := by
+          rw [show (1 / 224 : ℝ) = ((1 / 224 : ℚ) : ℝ) by norm_num]
+          exact Rat.cast_le.mpr (mmRatio_le_of_ge_five d hd5)
+        linarith
+    · rintro rfl
+      rw [mmRatio_four]
+      push_cast; constructor <;> norm_num
+
+#check @mm_s988_le_of_ge_three
+#check mm_s988_step_factor_universal_bounds_matches_derived
+#check mm_s988_complete_all_dim_isolation_of_dim2_and_dim4_matches_derived
+assert_pure_kernel mm_s988_step_factor_universal_bounds_matches_derived
+assert_pure_kernel mm_s988_complete_all_dim_isolation_of_dim2_and_dim4_matches_derived
+
 end PhysProof

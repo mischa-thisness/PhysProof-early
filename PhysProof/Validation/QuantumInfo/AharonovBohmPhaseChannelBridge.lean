@@ -295,10 +295,63 @@ theorem ab_chan_w6_joint_parity_contrast_matches_derived :
       classical_joint_probability (0, 1), classical_joint_probability (1, 0)]
     norm_num
 
+/-- Derived reduced-path off-diagonal coherence (`2 * ρ₀₁ = coherence partialLaw = 7/25`),
+unit trace (`aharonov_bohm_phase_ratio.value = 1`), complementary-phase fringe conservation,
+and quadrature midpoint probability `1/2`. -/
+theorem ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived
+    (α β : ℝ) :
+    2 * coherentControl.traceRight.M.mat 0 1 = coherence partialLaw ∧
+    coherentControl.traceRight.M.mat 0 0 + coherentControl.traceRight.M.mat 1 1 =
+      ((aharonov_bohm_phase_ratio.value : ℝ) : ℂ) ∧
+    born (recordA partialLaw) (recordB partialLaw) α β +
+      born (recordA partialLaw) (recordB partialLaw) (α + Real.pi) β =
+        (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    born (recordA partialLaw) (recordB partialLaw) (Real.pi / 2) 0 = 1 / 2 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [control_path_matrix 0 1, partialLaw_coherence]
+    norm_num
+  · rw [control_path_matrix 0 0, control_path_matrix 1 1, aharonov_bohm_phase_ratio_value]
+    norm_num
+  · rw [partial_fringe α β, partial_fringe (α + Real.pi) β,
+      show β - (α + Real.pi) = (β - α) - Real.pi by ring, Real.cos_sub_pi,
+      aharonov_bohm_phase_ratio_value]
+    ring
+  · rw [partial_fringe (Real.pi / 2) 0]
+    simp [Real.cos_neg, Real.cos_pi_div_two]
+
+/-- Derived joint readout correlated-to-anticorrelated odds ratio (`49` for the coherent
+record channel vs `aharonov_bohm_phase_ratio.value = 1` for the classical flagged channel),
+anticorrelated suppression `6/25`, and record-basis off-diagonal matrix coherence (`6/25`
+vs `0`). -/
+theorem ab_chan_w3_joint_odds_ratio_and_offdiagonal_erasure_matches_derived :
+    (jointReadout.measure coherentControl (0, 0) : ℝ) /
+      (jointReadout.measure coherentControl (0, 1) : ℝ) = 49 ∧
+    (jointReadout.measure classicalControl (0, 0) : ℝ) /
+      (jointReadout.measure classicalControl (0, 1) : ℝ) =
+        (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (jointReadout.measure classicalControl (0, 1) : ℝ) -
+      (jointReadout.measure coherentControl (0, 1) : ℝ) = 6 / 25 ∧
+    coherentControl.M.mat (0, 0) (0, 1) = 6 / 25 ∧
+    classicalControl.M.mat (0, 0) (0, 1) = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [coherent_joint_probability (0, 0), coherent_joint_probability (0, 1)]
+    norm_num
+  · rw [classical_joint_probability (0, 0), classical_joint_probability (0, 1),
+      aharonov_bohm_phase_ratio_value]
+    norm_num
+  · rw [classical_joint_probability (0, 1), coherent_joint_probability (0, 1)]
+    norm_num
+  · rw [coherentControl_matrix (0, 0) (0, 1)]
+    norm_num [controlAmplitude]
+  · rw [classicalControl_matrix (0, 0) (0, 1)]
+    norm_num
+
 #check ab_port_imbalance_contrast_matches_derived
 #check ab_joint_correlation_excess_matches_derived
 #check ab_chan_w6_both_ports_dilation_agreement_matches_derived
 #check ab_chan_w6_joint_parity_contrast_matches_derived
+#check ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived
+#check ab_chan_w3_joint_odds_ratio_and_offdiagonal_erasure_matches_derived
 
 assert_pure_kernel portReadout
 assert_pure_kernel control_path_matrix
@@ -319,6 +372,8 @@ assert_pure_kernel ab_port_imbalance_contrast_matches_derived
 assert_pure_kernel ab_joint_correlation_excess_matches_derived
 assert_pure_kernel ab_chan_w6_both_ports_dilation_agreement_matches_derived
 assert_pure_kernel ab_chan_w6_joint_parity_contrast_matches_derived
+assert_pure_kernel ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived
+assert_pure_kernel ab_chan_w3_joint_odds_ratio_and_offdiagonal_erasure_matches_derived
 
 #check coherentControl
 #check classicalControl

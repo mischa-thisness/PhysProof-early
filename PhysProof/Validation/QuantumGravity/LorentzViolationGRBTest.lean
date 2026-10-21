@@ -702,6 +702,113 @@ assert_pure_kernel liv_grb221009a_time_delay_matches_derived
 assert_pure_kernel lv_grb_w5_eqg_inversion_matches_derived
 assert_pure_kernel lv_grb_w5_high_energy_velocity_deficit_matches_derived
 
+/-- Differential arrival-time lag `Δt(E_hi, E_lo) = livTimeDelay E_hi E_QG L_over_c - livTimeDelay E_lo E_QG L_over_c`
+    between two simultaneously emitted photons of energies `E_hi` and `E_lo`. -/
+noncomputable def lv_grb_s988_differentialTimeDelay (E_hi E_lo E_QG L_over_c : ℝ) : ℝ :=
+  livTimeDelay E_hi E_QG L_over_c - livTimeDelay E_lo E_QG L_over_c
+
+/-- **Derived two-photon differential LIV time-delay and Carpet-vs-KM2A deficit gap lock.**
+    Proves the exact differential time-of-flight identity
+    `lv_grb_s988_differentialTimeDelay E_hi E_lo E_QG L_over_c = ((E_hi - E_lo) / E_QG) * L_over_c`,
+    computes the exact fractional speed-deficit gap `119 / (6 · 10¹⁵)` between
+    the Carpet-2 251 TeV channel (`grb221009a_photon_energy_high`) and the LHAASO
+    KM2A 13 TeV channel (`grb221009a_photon_energy`) at `eqg_lower_bound_linear`,
+    and proves strict deficit separation across their 1σ intervals, alongside
+    `GRBPhotonEnergyTest` and `GRBPhotonEnergyHighTest` consistency. -/
+theorem lv_grb_s988_differential_channel_lag_matches_derived :
+    (∀ E_hi E_lo E_QG L_over_c : ℝ,
+      lv_grb_s988_differentialTimeDelay E_hi E_lo E_QG L_over_c =
+        ((E_hi - E_lo) / E_QG) * L_over_c) ∧
+    lv_grb_w5_highEnergyVelocityDeficit
+        (grb221009a_photon_energy_high.value : ℝ)
+        (eqg_lower_bound_linear.value : ℝ) -
+      lv_grb_w5_highEnergyVelocityDeficit
+        (grb221009a_photon_energy.value : ℝ)
+        (eqg_lower_bound_linear.value : ℝ) = 119 / (6 * 10 ^ 15) ∧
+    (∀ E_lo ∈ grb221009a_photon_energy.interval,
+      ∀ E_hi ∈ grb221009a_photon_energy_high.interval,
+        lv_grb_w5_highEnergyVelocityDeficit E_lo (eqg_lower_bound_linear.value : ℝ) <
+        lv_grb_w5_highEnergyVelocityDeficit E_hi (eqg_lower_bound_linear.value : ℝ)) ∧
+    TestablePrediction.isConsistent (alpha := GRBPhotonEnergyTest) ∧
+    TestablePrediction.isConsistent (alpha := GRBPhotonEnergyHighTest) := by
+  refine ⟨?_, ?_, ?_, grbPhotonEnergyTest_consistent, grbPhotonEnergyHighTest_consistent⟩
+  · intro E_hi E_lo E_QG L_over_c
+    unfold lv_grb_s988_differentialTimeDelay livTimeDelay livDispersion
+    ring
+  · unfold lv_grb_w5_highEnergyVelocityDeficit
+    rw [livDispersion_deviation, livDispersion_deviation]
+    simp [grb221009a_photon_energy_high, grb221009a_photon_energy, eqg_lower_bound_linear]
+    norm_num
+  · intro E_lo hlo E_hi hhi
+    rw [Measurement.interval, Set.mem_Icc] at hlo hhi
+    simp only [grb221009a_photon_energy] at hlo
+    simp only [grb221009a_photon_energy_high] at hhi
+    unfold lv_grb_w5_highEnergyVelocityDeficit
+    rw [livDispersion_deviation, livDispersion_deviation]
+    simp only [eqg_lower_bound_linear]
+    push_cast at hlo hhi ⊢
+    linarith [hlo.2, hhi.1]
+
+/-- **Derived `10 E_Pl` LHAASO scale decimation and high-energy time-lag enclosure lock.**
+    Proves that scaling the quantum-gravity energy scale by a factor of `10`
+    (`E_QG → 10 E_QG`, matching LHAASO PRL 133, 071501's `E_QG,1 > 10 E_Pl`)
+    divides `livTimeDelay` by `10`, evaluates the KM2A and Carpet-2 velocity
+    deficits at `10 * eqg_lower_bound_linear.value = 120` (`× 10¹⁸` GeV, inside
+    `EQGLowerBoundTest`'s `[1, 1000]` window), and proves that across the entire
+    Carpet-2 `[241, 261]` TeV interval and baseline `L / c ∈ [0, 4 · 10¹⁴]` s the
+    arrival-time delay lies inside `grb221009a_time_lag_bound.interval` (`[-1, 1]` s),
+    alongside `EQGLowerBoundTest` and `GRBTimeLagBoundTest` consistency. -/
+theorem lv_grb_s988_ten_planck_lhaaso_scale_comparison_matches_derived :
+    (∀ E E_QG L_over_c : ℝ,
+      livTimeDelay E (10 * E_QG) L_over_c = (1 / 10) * livTimeDelay E E_QG L_over_c) ∧
+    lv_grb_w5_highEnergyVelocityDeficit
+        (grb221009a_photon_energy.value : ℝ)
+        (10 * (eqg_lower_bound_linear.value : ℝ)) = 13 / (12 * 10 ^ 16) ∧
+    lv_grb_w5_highEnergyVelocityDeficit
+        (grb221009a_photon_energy_high.value : ℝ)
+        (10 * (eqg_lower_bound_linear.value : ℝ)) = 251 / (12 * 10 ^ 16) ∧
+    (10 * (eqg_lower_bound_linear.value : ℝ)) ∈
+      TestablePrediction.theoreticalBound (alpha := EQGLowerBoundTest) ∧
+    (∀ E_TeV ∈ grb221009a_photon_energy_high.interval,
+      ∀ L_over_c ∈ Set.Icc (0 : ℝ) (4 * 10 ^ 14),
+        livTimeDelay (E_TeV * 10 ^ 3)
+          (10 * (eqg_lower_bound_linear.value : ℝ) * 10 ^ 18) L_over_c ∈
+          grb221009a_time_lag_bound.interval) ∧
+    TestablePrediction.isConsistent (alpha := EQGLowerBoundTest) ∧
+    TestablePrediction.isConsistent (alpha := GRBTimeLagBoundTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, eqgLowerBoundTest_consistent, grbTimeLagBoundTest_consistent⟩
+  · intro E E_QG L_over_c
+    unfold livTimeDelay livDispersion
+    ring
+  · unfold lv_grb_w5_highEnergyVelocityDeficit
+    rw [livDispersion_deviation]
+    simp [grb221009a_photon_energy, eqg_lower_bound_linear]
+    norm_num
+  · unfold lv_grb_w5_highEnergyVelocityDeficit
+    rw [livDispersion_deviation]
+    simp [grb221009a_photon_energy_high, eqg_lower_bound_linear]
+    norm_num
+  · change (10 * (eqg_lower_bound_linear.value : ℝ)) ∈ Set.Icc (1 : ℝ) 1000
+    rw [Set.mem_Icc]
+    simp [eqg_lower_bound_linear]
+    norm_num
+  · intro E_TeV hE L_over_c hL
+    rw [Measurement.interval, Set.mem_Icc] at hE
+    rw [Set.mem_Icc] at hL
+    simp only [grb221009a_photon_energy_high] at hE
+    rw [Measurement.interval, Set.mem_Icc]
+    simp only [grb221009a_time_lag_bound, eqg_lower_bound_linear]
+    unfold livTimeDelay
+    rw [livDispersion_deviation]
+    push_cast at hE ⊢
+    constructor <;> nlinarith [hE.1, hE.2, hL.1, hL.2]
+
+#check lv_grb_s988_differentialTimeDelay
+#check lv_grb_s988_differential_channel_lag_matches_derived
+#check lv_grb_s988_ten_planck_lhaaso_scale_comparison_matches_derived
+assert_pure_kernel lv_grb_s988_differential_channel_lag_matches_derived
+assert_pure_kernel lv_grb_s988_ten_planck_lhaaso_scale_comparison_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry livDispersion_le_one
