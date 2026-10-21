@@ -645,11 +645,72 @@ theorem cas_qhe_w5_casimir_energy_pressure_matches_derived :
       change (1 : ℝ) ∈ Set.Icc (9 / 10 : ℝ) (11 / 10)
       rw [Set.mem_Icc]; constructor <;> norm_num
 
+/-- **Derived integer QHE plateau resistance division and conductance additivity lock.**
+    For any nonzero `h, e`, the plateau resistances `qheHallResistance h e ν` at
+    `ν = 1, 2, 3` satisfy `R_H(2) = R_H(1) / 2`, `R_H(3) = R_H(1) / 3`, and exact
+    conductance additivity `(R_H(1))⁻¹ + (R_H(2))⁻¹ = (R_H(3))⁻¹`, while the
+    normalized `ν = 2` plateau ratio matches `qhe_resistance.value = 1` and lies
+    inside `QHETest.theoreticalBound`. -/
+theorem cas_qhe_w1_hall_conductance_plateau_hierarchy_matches_derived
+    (h e : ℝ) (hh : h ≠ 0) (he : e ≠ 0) :
+    qheHallResistance h e 1 = h / e ^ 2 ∧
+    qheHallResistance h e 2 = qheHallResistance h e 1 / 2 ∧
+    qheHallResistance h e 3 = qheHallResistance h e 1 / 3 ∧
+    (qheHallResistance h e 1)⁻¹ + (qheHallResistance h e 2)⁻¹ =
+      (qheHallResistance h e 3)⁻¹ ∧
+    qheHallResistance h e 2 / (h / (2 * e ^ 2)) = (qhe_resistance.value : ℝ) ∧
+    qheHallResistance h e 2 / (h / (2 * e ^ 2)) ∈
+      TestablePrediction.theoreticalBound (alpha := QHETest) := by
+  have h2 := qhe_plateau_quantization_matches_derived h e 2 hh he (by decide)
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold qheHallResistance; push_cast; ring
+  · unfold qheHallResistance; push_cast; ring
+  · unfold qheHallResistance; push_cast; ring
+  · simp only [qheHallResistance, Nat.cast_one, Nat.cast_ofNat, inv_div]
+    ring
+  · simpa using h2.2.1
+  · have hval : qheHallResistance h e 2 / (h / (2 * e ^ 2)) = 1 := by
+      have h2val := h2.2.1
+      rw [qhe_exactly_quantized] at h2val
+      simpa using h2val
+    rw [hval]
+    change (1 : ℝ) ∈ Set.Icc (999 / 1000 : ℝ) (1001 / 1000)
+    rw [Set.mem_Icc]; constructor <;> norm_num
+
+/-- **Derived Casimir `3d` scaling and four-level Decca/Lamoreaux interval refinement lock.**
+    Tripling the plate separation `d ↦ 3d` scales `casimirPressureQFT` by `1/81`
+    and `cas_qhe_w5_casimirEnergyPerAreaQFT` by `1/27`, while the experimental and
+    theoretical intervals form the four-level nested chain
+    `casimir_force_decca.interval ⊆ CasimirEffectTest.theoreticalBound ⊆
+     casimir_force_lamoreaux.interval ⊆ CasimirLamoreauxTest.theoreticalBound`. -/
+theorem cas_qhe_w1_casimir_decca_lamoreaux_refinement_matches_derived
+    (ℏ c d : ℝ) (hℏ : 0 < ℏ) (hc : 0 < c) (hd : 0 < d) :
+    casimirPressureQFT ℏ c (3 * d) = casimirPressureQFT ℏ c d / 81 ∧
+    cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c (3 * d) =
+      cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d / 27 ∧
+    casimir_force_decca.interval ⊆
+      TestablePrediction.theoreticalBound (alpha := CasimirEffectTest) ∧
+    TestablePrediction.theoreticalBound (alpha := CasimirEffectTest) ⊆
+      casimir_force_lamoreaux.interval ∧
+    casimir_force_lamoreaux.interval ⊆
+      TestablePrediction.theoreticalBound (alpha := CasimirLamoreauxTest) ∧
+    casimirPressureQFT ℏ c d / casimirPressureQFT ℏ c d ∈
+      casimir_force_decca.interval := by
+  refine ⟨?_, ?_, casimirEffectTest_consistent, ?_, casimirLamoreauxTest_consistent,
+    (casimir_force_ratio_matches_derived ℏ c d hℏ hc hd).2.2.2.1⟩
+  · unfold casimirPressureQFT; ring
+  · unfold cas_qhe_w5_casimirEnergyPerAreaQFT; ring
+  · change Set.Icc (99 / 100 : ℝ) (101 / 100) ⊆ casimir_force_lamoreaux.interval
+    simp only [Measurement.interval, casimir_force_lamoreaux]
+    exact Set.Icc_subset_Icc (by norm_num) (by norm_num)
+
 #check cas_qhe_w5_alphaInverseFromQHE
 #check cas_qhe_w5_rydbergEnergyFromQHEAlpha_eV
 #check cas_qhe_w5_casimirEnergyPerAreaQFT
 #check cas_qhe_w5_alpha_inverse_qhe_metrology_matches_derived
 #check cas_qhe_w5_casimir_energy_pressure_matches_derived
+#check cas_qhe_w1_hall_conductance_plateau_hierarchy_matches_derived
+#check cas_qhe_w1_casimir_decca_lamoreaux_refinement_matches_derived
 example : qhe_alpha_inverse.value = alpha_inverse_codata2018.value :=
   cas_qhe_w5_alpha_inverse_qhe_metrology_matches_derived.2.1
 
@@ -657,5 +718,7 @@ assert_pure_kernel casimir_force_ratio_matches_derived
 assert_pure_kernel qhe_plateau_quantization_matches_derived
 assert_pure_kernel cas_qhe_w5_alpha_inverse_qhe_metrology_matches_derived
 assert_pure_kernel cas_qhe_w5_casimir_energy_pressure_matches_derived
+assert_pure_kernel cas_qhe_w1_hall_conductance_plateau_hierarchy_matches_derived
+assert_pure_kernel cas_qhe_w1_casimir_decca_lamoreaux_refinement_matches_derived
 
 end PhysProof

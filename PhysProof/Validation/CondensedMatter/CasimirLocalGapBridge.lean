@@ -126,12 +126,61 @@ theorem cas_loc_w7_potential_error_and_center_curvature_matches_derived :
   rw [h1, h2] at hp
   exact ⟨hp, center_curvature_fails.2.2.1, center_curvature_fails.2.2.2⟩
 
+/-- At equilibrium separation `z = 2`, the ideal sphere-plane force `inverseCube 1`
+has value `-1/8`, gradient `3/16`, second derivative `-3/8`, and worst-case slab
+curvature `inverseCubeCurvature 1 (2 - |1| * (1/5)) = 12500/19683` bounding the
+potential error at `q = 1/10`. -/
+theorem cas_loc_w1_inverse_cube_derivatives_and_curvature_matches_derived :
+    inverseCube 1 2 = -1 / 8 ∧
+    deriv (inverseCube 1) 2 = 3 / 16 ∧
+    deriv (deriv (inverseCube 1)) 2 = -3 / 8 ∧
+    inverseCubeCurvature 1 (2 - |1| * (1 / 5)) = 12500 / 19683 ∧
+    |potential (51 / 16) 1 2 (inverseCube 1) (1 / 10) -
+      stiffness (51 / 16) 1 (3 * 1 / 2 ^ 4) * (1 / 10) ^ 2 / 2| ≤
+      2 * |1| * |1| ^ 3 * |1 / 10| ^ 3 / (2 - |1| * (1 / 5)) ^ 5 := by
+  have hd := (inverseCube_derivative 1 2 (by norm_num)).deriv
+  have hdd := inverseCube_second 1 2 (by norm_num)
+  have hpe := inverseCube_potential_error 1 (51 / 16) 1 2 (1 / 5) (1 / 10)
+    (by norm_num) (by norm_num)
+  exact ⟨by norm_num [inverseCube], by linarith, by linarith,
+    by norm_num [inverseCubeCurvature], hpe⟩
+
+/-- At both excursion endpoints `q = ±1/5`, the inverse-cube potential is enclosed
+in `[22/375, 46/750]`, while the initial energy at `(1/10, 1/10)` is bounded above
+by `121/6000` with positive barrier safety margin `77/2000`. -/
+theorem cas_loc_w1_barrier_endpoint_enclosure_matches_derived :
+    potential (51 / 16) 1 2 (inverseCube 1) (1 / 5) ∈
+      Set.Icc (22 / 375 : ℝ) (46 / 750) ∧
+    potential (51 / 16) 1 2 (inverseCube 1) (-(1 / 5)) ∈
+      Set.Icc (22 / 375 : ℝ) (46 / 750) ∧
+    energy 1 (51 / 16) 1 2 (inverseCube 1) (1 / 10) (1 / 10) ≤ 121 / 6000 ∧
+    (22 / 375 : ℝ) - 121 / 6000 = 77 / 2000 := by
+  have hp_pos := abs_le.mp (potential_error_bound (inverseCube 1) (51 / 16) 1 2 (1 / 5) 1 (1 / 5)
+    (inverseCube_regular 1) local_uniform populated_local_criterion.1 (by norm_num))
+  have hp_neg := abs_le.mp (potential_error_bound (inverseCube 1) (51 / 16) 1 2 (1 / 5) 1 (-(1 / 5))
+    (inverseCube_regular 1) local_uniform populated_local_criterion.1 (by norm_num))
+  have hp_init := (abs_le.mp (potential_error_bound (inverseCube 1) (51 / 16) 1 2 (1 / 5) 1 (1 / 10)
+    (inverseCube_regular 1) local_uniform populated_local_criterion.1 (by norm_num))).2
+  rw [local_stiffness] at hp_pos hp_neg hp_init
+  have hb1 : budget 1 1 (1 / 5) = 1 / 750 := by norm_num [budget]
+  have hb2 : budget 1 1 (-(1 / 5)) = 1 / 750 := by norm_num [budget]
+  have hb3 : budget 1 1 (1 / 10) = 1 / 6000 := by norm_num [budget]
+  rw [hb1] at hp_pos
+  rw [hb2] at hp_neg
+  rw [hb3] at hp_init
+  refine ⟨⟨by linarith [hp_pos.1], by linarith [hp_pos.2]⟩,
+    ⟨by linarith [hp_neg.1], by linarith [hp_neg.2]⟩, ?_, by norm_num⟩
+  unfold energy
+  linarith
+
 #check certified_inverse_cube_solution
 #check center_curvature_fails
 #check casimir_inverse_cube_barrier_matches_derived
 #check casimir_inverse_cube_confinement_matches_derived
 #check cas_loc_w7_energy_below_potential_barriers_matches_derived
 #check cas_loc_w7_potential_error_and_center_curvature_matches_derived
+#check cas_loc_w1_inverse_cube_derivatives_and_curvature_matches_derived
+#check cas_loc_w1_barrier_endpoint_enclosure_matches_derived
 assert_pure_kernel populated_local_criterion
 assert_pure_kernel certified_inverse_cube_solution
 assert_pure_kernel center_curvature_fails
@@ -140,5 +189,7 @@ assert_pure_kernel casimir_inverse_cube_barrier_matches_derived
 assert_pure_kernel casimir_inverse_cube_confinement_matches_derived
 assert_pure_kernel cas_loc_w7_energy_below_potential_barriers_matches_derived
 assert_pure_kernel cas_loc_w7_potential_error_and_center_curvature_matches_derived
+assert_pure_kernel cas_loc_w1_inverse_cube_derivatives_and_curvature_matches_derived
+assert_pure_kernel cas_loc_w1_barrier_endpoint_enclosure_matches_derived
 
 end PhysProof.CasimirLocalGapBridge
