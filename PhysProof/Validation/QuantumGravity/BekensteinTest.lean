@@ -607,4 +607,88 @@ assert_pure_kernel sgrA_m87_saturation_matches_derived
 assert_pure_kernel bek_w6_sgrA_interval_saturation_matches_derived
 assert_pure_kernel bek_w6_m87_interval_saturation_matches_derived
 
+/-- Hawking temperature `T_H(M) = 1 / (8πM)` of a Schwarzschild black hole of
+    mass `M` in Planck units (`G = c = ħ = k_B = 1`). -/
+noncomputable def bek_s988_hawkingTemperature (M : ℝ) : ℝ :=
+  1 / (8 * Real.pi * M)
+
+/-- **Derived quadratic mass-scaling law and EHT M87*-to-Sgr A* ratio lock.**
+    Proves that `bekensteinHawkingEntropy (c * M) = c² * bekensteinHawkingEntropy M`
+    and `schwarzschildHorizonArea (c * M) = c² * schwarzschildHorizonArea M` for all
+    `c, M : ℝ`, and connects the dimensionless EHT central-value ratio
+    `m87_mass.value / sgrA_mass.value = 130 / 83` to the exact entropy ratio
+    `bekensteinHawkingEntropy m87_mass.value = (130 / 83)² * bekensteinHawkingEntropy sgrA_mass.value`
+    with `(130 / 83)² ∈ [2.45, 2.46]`, alongside `sgrA_bekenstein_pos`,
+    `m87_bekenstein_pos`, and both `TestablePrediction` consistency proofs. -/
+theorem bek_s988_quadratic_mass_scaling_and_eht_ratio_matches_derived :
+    (∀ c M : ℝ,
+      bekensteinHawkingEntropy (c * M) = c ^ 2 * bekensteinHawkingEntropy M ∧
+      schwarzschildHorizonArea (c * M) = c ^ 2 * schwarzschildHorizonArea M) ∧
+    (m87_mass.value : ℝ) / (sgrA_mass.value : ℝ) = 130 / 83 ∧
+    bekensteinHawkingEntropy (m87_mass.value : ℝ) =
+      (130 / 83 : ℝ) ^ 2 * bekensteinHawkingEntropy (sgrA_mass.value : ℝ) ∧
+    (130 / 83 : ℝ) ^ 2 ∈ Set.Icc (245 / 100 : ℝ) (246 / 100) ∧
+    0 < bekensteinBound (schwarzschildRadius (sgrA_mass.value : ℝ)) (sgrA_mass.value : ℝ) ∧
+    0 < bekensteinBound (schwarzschildRadius (m87_mass.value : ℝ)) (m87_mass.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) ∧
+    TestablePrediction.isConsistent (alpha := M87BekensteinTest) := by
+  refine ⟨?_, ?_, ?_, ?_, sgrA_bekenstein_pos, m87_bekenstein_pos,
+    sgrABekensteinTest_consistent, m87BekensteinTest_consistent⟩
+  · intro c M
+    constructor
+    · unfold bekensteinHawkingEntropy; ring
+    · unfold schwarzschildHorizonArea schwarzschildRadius; ring
+  · simp [m87_mass, sgrA_mass]; norm_num
+  · unfold bekensteinHawkingEntropy
+    simp only [m87_mass, sgrA_mass]
+    push_cast
+    ring
+  · rw [Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- **Derived Schwarzschild Smarr thermodynamic identity `2 T_H(M) S_BH(M) = M` lock.**
+    Proves that for every non-zero mass `M ≠ 0`, twice the product of the Hawking
+    temperature `bek_s988_hawkingTemperature M = 1 / (8πM)` and the
+    Bekenstein-Hawking entropy `bekensteinHawkingEntropy M = 4πM²` (or the
+    saturated Bekenstein bound) recovers the mass-energy `M` identically,
+    instantiates this Smarr relation at both EHT benchmark masses `sgrA_mass.value`
+    and `m87_mass.value`, and bundles `m87_entropy_long_chain_via_saturation`
+    and both `TestablePrediction` consistency certificates. -/
+theorem bek_s988_hawking_temperature_smarr_identity_matches_derived :
+    (∀ M : ℝ, M ≠ 0 →
+      2 * bek_s988_hawkingTemperature M * bekensteinHawkingEntropy M = M ∧
+      2 * bek_s988_hawkingTemperature M * bekensteinBound (schwarzschildRadius M) M = M) ∧
+    2 * bek_s988_hawkingTemperature (sgrA_mass.value : ℝ) *
+      bekensteinHawkingEntropy (sgrA_mass.value : ℝ) = (sgrA_mass.value : ℝ) ∧
+    2 * bek_s988_hawkingTemperature (m87_mass.value : ℝ) *
+      bekensteinHawkingEntropy (m87_mass.value : ℝ) = (m87_mass.value : ℝ) ∧
+    bekensteinHawkingEntropy ((m87_mass.value : ℝ) - m87_mass.uncertainty) ≤
+      bekensteinHawkingEntropy (m87_mass.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) ∧
+    TestablePrediction.isConsistent (alpha := M87BekensteinTest) := by
+  have hsmarr : ∀ M : ℝ, M ≠ 0 →
+      2 * bek_s988_hawkingTemperature M * bekensteinHawkingEntropy M = M := by
+    intro M hM
+    unfold bek_s988_hawkingTemperature bekensteinHawkingEntropy
+    have hden : 8 * Real.pi * M ≠ 0 :=
+      mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero) hM
+    calc 2 * (1 / (8 * Real.pi * M)) * (4 * Real.pi * M ^ 2)
+      _ = (8 * Real.pi * M) / (8 * Real.pi * M) * M := by ring
+      _ = 1 * M := by rw [div_self hden]
+      _ = M := one_mul M
+  refine ⟨?_, ?_, ?_, m87_entropy_long_chain_via_saturation,
+    sgrABekensteinTest_consistent, m87BekensteinTest_consistent⟩
+  · intro M hM
+    refine ⟨hsmarr M hM, ?_⟩
+    rw [← bh_entropy_saturates_bekenstein M]
+    exact hsmarr M hM
+  · exact hsmarr (sgrA_mass.value : ℝ) (by simp [sgrA_mass])
+  · exact hsmarr (m87_mass.value : ℝ) (by simp [m87_mass])
+
+#check bek_s988_hawkingTemperature
+#check bek_s988_quadratic_mass_scaling_and_eht_ratio_matches_derived
+#check bek_s988_hawking_temperature_smarr_identity_matches_derived
+assert_pure_kernel bek_s988_quadratic_mass_scaling_and_eht_ratio_matches_derived
+assert_pure_kernel bek_s988_hawking_temperature_smarr_identity_matches_derived
+
 end PhysProof

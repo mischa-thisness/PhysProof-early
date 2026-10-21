@@ -561,6 +561,78 @@ assert_pure_kernel analog_hawking_temperature_ratio_matches_derived
 assert_pure_kernel gdisp_w6_graviton_velocity_defect_matches_derived
 assert_pure_kernel gdisp_w6_analog_hawking_inversion_matches_derived
 
+/-- **Derived graviton dispersion quadratic scaling and midpoint/upper-edge benchmark lock.**
+    Proves that the velocity defect `gdisp_w6_velocityDefect E m_g = m_g² / (2 E²)`
+    scales as `1 / 4` upon doubling energy `E → 2 E` and as `4` upon doubling
+    graviton mass `m_g → 2 m_g`, and evaluates `gravitonDispersion` and
+    `gdisp_w6_velocityDefect` at `E = 1.3` (`13 / 10` in `10⁻²³ eV` units) for both
+    the LIGO-Virgo midpoint `graviton_mass_upper_limit.value = 0.65` (`v/c = 7/8`,
+    defect `1/8`) and the 90% CL upper edge `1.3` (`v/c = 1/2`, defect `1/2`),
+    alongside `graviton_massless_consistent_with_bound` and `GravitonMassTest`
+    consistency. -/
+theorem gdisp_s988_energy_monotonicity_and_quadruple_scaling_matches_derived :
+    (∀ E m_g : ℝ,
+      gdisp_w6_velocityDefect (2 * E) m_g = (1 / 4) * gdisp_w6_velocityDefect E m_g ∧
+      gdisp_w6_velocityDefect E (2 * m_g) = 4 * gdisp_w6_velocityDefect E m_g) ∧
+    gdisp_w6_velocityDefect (13 / 10) (graviton_mass_upper_limit.value : ℝ) = 1 / 8 ∧
+    gravitonDispersion (13 / 10) (graviton_mass_upper_limit.value : ℝ) = 7 / 8 ∧
+    gravitonDispersion (13 / 10)
+      ((graviton_mass_upper_limit.value : ℝ) + graviton_mass_upper_limit.uncertainty) = 1 / 2 ∧
+    (0 : ℝ) ∈ graviton_mass_upper_limit.interval ∧
+    TestablePrediction.isConsistent (alpha := GravitonMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, graviton_massless_consistent_with_bound, gravitonMassTest_consistent⟩
+  · intro E m_g
+    unfold gdisp_w6_velocityDefect gravitonDispersion
+    constructor <;> ring
+  · unfold gdisp_w6_velocityDefect gravitonDispersion
+    simp [graviton_mass_upper_limit]
+    norm_num
+  · unfold gravitonDispersion
+    simp [graviton_mass_upper_limit]
+    norm_num
+  · unfold gravitonDispersion
+    simp [graviton_mass_upper_limit]
+    norm_num
+
+/-- **Derived Steinhauer sonic-horizon endpoint ratios and strict antitonicity lock.**
+    Connects the exact endpoint evaluations of `analogHawkingRatio (36 / 100) T_pred`
+    at the Bogoliubov prediction bounds `T_pred = 0.32` (`ratio = 9 / 8 = 1.125`,
+    inside `bec_analog_hawking_agreement_ratio.interval = [0.6, 1.4]`) and
+    `T_pred = 0.25` (`ratio = 36 / 25 = 1.44`, inside
+    `TestablePrediction.theoreticalBound (alpha := AnalogHawkingTest) = [0.3, 2]`),
+    strict antitonicity in `T_pred > 0`, and `AnalogHawkingTest` consistency. -/
+theorem gdisp_s988_steinhauer_sonic_horizon_band_matches_derived :
+    analogHawkingRatio (36 / 100) (32 / 100) = 9 / 8 ∧
+    analogHawkingRatio (36 / 100) (25 / 100) = 36 / 25 ∧
+    analogHawkingRatio (36 / 100) (32 / 100) ∈
+      bec_analog_hawking_agreement_ratio.interval ∧
+    analogHawkingRatio (36 / 100) (25 / 100) ∈
+      TestablePrediction.theoreticalBound (alpha := AnalogHawkingTest) ∧
+    (∀ T1 T2 : ℝ, 0 < T1 → T1 < T2 →
+      analogHawkingRatio (36 / 100) T2 < analogHawkingRatio (36 / 100) T1) ∧
+    TestablePrediction.isConsistent (alpha := AnalogHawkingTest) := by
+  refine ⟨by unfold analogHawkingRatio; norm_num,
+          by unfold analogHawkingRatio; norm_num,
+          ?_, ?_, ?_, analogHawkingTest_consistent⟩
+  · unfold analogHawkingRatio
+    rw [Measurement.interval, Set.mem_Icc]
+    simp [bec_analog_hawking_agreement_ratio]
+    norm_num
+  · change analogHawkingRatio (36 / 100) (25 / 100) ∈ Set.Icc (3 / 10 : ℝ) 2
+    unfold analogHawkingRatio
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · intro T1 T2 hT1 hT12
+    have hT2 : 0 < T2 := lt_trans hT1 hT12
+    unfold analogHawkingRatio
+    rw [div_lt_div_iff₀ hT2 hT1]
+    linarith
+
+#check gdisp_s988_energy_monotonicity_and_quadruple_scaling_matches_derived
+#check gdisp_s988_steinhauer_sonic_horizon_band_matches_derived
+assert_pure_kernel gdisp_s988_energy_monotonicity_and_quadruple_scaling_matches_derived
+assert_pure_kernel gdisp_s988_steinhauer_sonic_horizon_band_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry gravitonDispersion_le_one

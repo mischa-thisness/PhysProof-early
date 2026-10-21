@@ -684,6 +684,104 @@ assert_pure_kernel bmv_differential_phase_matches_derived
 assert_pure_kernel grav_ent_w5_bmv_branch_rl_phase_matches_derived
 assert_pure_kernel grav_ent_w5_bmv_coherence_scaling_matches_derived
 
+/-- Farther-branch (`LR`) differential entangling phase
+    `Δφ_LR = (G m² τ / ħ) · (1 / (d + Δx) - 1 / d)` at Bose et al.'s
+    interferometer design point (`d = 450 µm`, `Δx = bmv_superposition_separation.value = 250 µm`,
+    `τ = 5 / 2` s). -/
+noncomputable def grav_ent_s988_bmvBranchPhaseLR_derived : ℚ :=
+  (gravitational_constant_scaled.value / 10 ^ 11) *
+    (bmv_test_mass.value / 10 ^ 14) ^ 2 * (5 / 2) /
+    (1054571817 / 10 ^ 43) *
+    (1 / (450 / 10 ^ 6 + bmv_superposition_separation.value / 10 ^ 6) -
+     1 / (450 / 10 ^ 6))
+
+/-- Newtonian entangling phase scaling `φ(m_14, d_um)` as a function of test mass
+    `m_14` (in `10⁻¹⁴` kg) and arm separation `d_um` (in `µm`) at the design
+    coherence time `bmv_required_coherence_time.value`. -/
+noncomputable def grav_ent_s988_bmvPhaseMassSep (m_14 d_um : ℝ) : ℝ :=
+  (bmvNewtonianPhase_derived : ℝ) * m_14 ^ 2 *
+    ((bmv_superposition_separation.value : ℝ) / d_um)
+
+/-- **Derived BMV farther-branch (`LR`) phase and two-branch sum decomposition lock.**
+    Proves that `grav_ent_s988_bmvBranchPhaseLR_derived = -8342875000 / 66438024471 ≈ -0.1256 rad`
+    satisfies the exact geometric ratio `Δφ_LR = -(2 / 7) Δφ_RL`, that the two
+    interferometer branches sum identically to Bose et al.'s total witness phase
+    `Δφ_RL + Δφ_LR = bmvDifferentialPhase_derived = (5 / 7) Δφ_RL`, and that even
+    the magnitude `|Δφ_LR|` lies inside the detectable `[0.1, 10]` rad regime,
+    alongside `BMVDetectabilityTest` and `BMVSeparationTest` consistency. -/
+theorem grav_ent_s988_bmv_branch_lr_decomposition_matches_derived :
+    grav_ent_s988_bmvBranchPhaseLR_derived = -8342875000 / 66438024471 ∧
+    grav_ent_s988_bmvBranchPhaseLR_derived =
+      -(2 / 7) * grav_ent_w5_bmvBranchPhaseRL_derived ∧
+    grav_ent_w5_bmvBranchPhaseRL_derived + grav_ent_s988_bmvBranchPhaseLR_derived =
+      bmvDifferentialPhase_derived ∧
+    bmvDifferentialPhase_derived =
+      (5 / 7) * grav_ent_w5_bmvBranchPhaseRL_derived ∧
+    (|(grav_ent_s988_bmvBranchPhaseLR_derived : ℝ)|) ∈ Set.Icc (1 / 10 : ℝ) 10 ∧
+    TestablePrediction.isConsistent (alpha := BMVDetectabilityTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVSeparationTest) := by
+  have hLR : grav_ent_s988_bmvBranchPhaseLR_derived = -8342875000 / 66438024471 := by
+    unfold grav_ent_s988_bmvBranchPhaseLR_derived
+    simp only [gravitational_constant_scaled, bmv_test_mass, bmv_superposition_separation]
+    norm_num
+  have hRL := grav_ent_w5_bmv_branch_rl_phase_matches_derived.1
+  refine ⟨hLR, ?_, ?_, ?_, ?_, bmvDetectabilityTest_consistent, bmvSeparationTest_consistent⟩
+  · rw [hLR, hRL]; norm_num
+  · rw [hRL, hLR, bmvDifferentialPhase_derived_eq]; norm_num
+  · rw [bmvDifferentialPhase_derived_eq, hRL]; norm_num
+  · rw [hLR, Set.mem_Icc]
+    push_cast
+    rw [abs_of_neg (by norm_num)]
+    constructor <;> norm_num
+
+/-- **Derived BMV quadratic-mass and inverse-separation phase scaling lock.**
+    Proves that `grav_ent_s988_bmvPhaseMassSep` recovers `bmvNewtonianPhase_derived`
+    at the design point `(bmv_test_mass.value, bmv_superposition_separation.value)`,
+    scales quadratically with mass (`φ(c · m, d) = c² · φ(m, d)`), and remains
+    inside the `BMVDetectabilityTest` `[0.1, 10]` rad band across all separations
+    `d_um ∈ [100, 1000]` µm at design mass, alongside all four BMV
+    `TestablePrediction` consistency certificates. -/
+theorem grav_ent_s988_bmv_mass_separation_scaling_matches_derived :
+    grav_ent_s988_bmvPhaseMassSep
+      (bmv_test_mass.value : ℝ) (bmv_superposition_separation.value : ℝ) =
+      (bmvNewtonianPhase_derived : ℝ) ∧
+    (∀ c m_14 d_um : ℝ,
+      grav_ent_s988_bmvPhaseMassSep (c * m_14) d_um =
+        c ^ 2 * grav_ent_s988_bmvPhaseMassSep m_14 d_um) ∧
+    (∀ d_um ∈ Set.Icc (100 : ℝ) 1000,
+      grav_ent_s988_bmvPhaseMassSep (bmv_test_mass.value : ℝ) d_um ∈
+        Set.Icc (1 / 10 : ℝ) 10) ∧
+    TestablePrediction.isConsistent (alpha := BMVDetectabilityTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVTestMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVSeparationTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVCoherenceTimeTest) := by
+  refine ⟨?_, ?_, ?_, bmvDetectabilityTest_consistent, bmvTestMassTest_consistent,
+    bmvSeparationTest_consistent, bmvCoherenceTimeTest_consistent⟩
+  · unfold grav_ent_s988_bmvPhaseMassSep
+    simp [bmv_test_mass, bmv_superposition_separation]
+  · intro c m_14 d_um
+    unfold grav_ent_s988_bmvPhaseMassSep
+    ring
+  · intro d_um hd
+    rw [Set.mem_Icc] at hd ⊢
+    have hd_pos : (0 : ℝ) < d_um := by linarith [hd.1]
+    unfold grav_ent_s988_bmvPhaseMassSep
+    rw [bmvNewtonianPhase_derived_eq]
+    simp only [bmv_test_mass, bmv_superposition_separation]
+    push_cast
+    rw [show (533944000 / 1054571817 : ℝ) * 1 ^ 2 * (250 / d_um) =
+        (533944000 * 250 / 1054571817 : ℝ) / d_um by ring]
+    constructor
+    · rw [le_div_iff₀ hd_pos]; linarith [hd.2]
+    · rw [div_le_iff₀ hd_pos]; linarith [hd.1]
+
+#check grav_ent_s988_bmvBranchPhaseLR_derived
+#check grav_ent_s988_bmvPhaseMassSep
+#check grav_ent_s988_bmv_branch_lr_decomposition_matches_derived
+#check grav_ent_s988_bmv_mass_separation_scaling_matches_derived
+assert_pure_kernel grav_ent_s988_bmv_branch_lr_decomposition_matches_derived
+assert_pure_kernel grav_ent_s988_bmv_mass_separation_scaling_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry bmvNewtonianPhase_derived_eq
