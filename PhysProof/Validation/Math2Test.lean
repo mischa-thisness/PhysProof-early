@@ -443,6 +443,65 @@ theorem math2_val_order_five_catalan_bell_matches_derived :
        51701926874) :=
   ⟨etp_order_five_closed_form, tao_order_five_estimate, tao_pairs_estimate⟩
 
+/-- **Derived Catalan–Bell odd-order closed form**
+    `Cat(n + 1) · Bell(n + 2) / 2` for odd order `n`, where a magma equation of
+    odd total operation count `n` has unequal left- and right-hand tree sizes
+    and therefore has no `LHS ↔ RHS` fixed points. -/
+def math2_w5_odd_order_closed_form (n : ℕ) : ℕ :=
+  catalan (n + 1) * Nat.bell (n + 2) / 2
+
+/-- **Derived complete-digraph directed-edge function** `n(n − 1)`. -/
+def math2_w5_directed_edges (n : ℚ) : ℚ :=
+  n * (n - 1)
+
+/-- **Derived Catalan–Bell closed-form verification across all odd orders `n = 1, 3, 5`.**
+    Proves that the odd-order combinatorial formula
+    `math2_w5_odd_order_closed_form n = Cat(n + 1) · Bell(n + 2) / 2` exactly
+    reproduces every odd-order entry of `etp_enumerated_laws_by_order`:
+    - `n = 1`: `Cat(2) · Bell(3) / 2 = 2 · 5 / 2 = 5`,
+    - `n = 3`: `Cat(4) · Bell(5) / 2 = 14 · 52 / 2 = 364`,
+    - `n = 5`: `Cat(6) · Bell(7) / 2 = 132 · 877 / 2 = 57,882`,
+    and verifies that the total through order five is `62,576`. -/
+theorem math2_w5_odd_order_catalan_bell_matches_derived :
+    etp_enumerated_laws_by_order[1] = math2_w5_odd_order_closed_form 1 ∧
+    etp_enumerated_laws_by_order[3] = math2_w5_odd_order_closed_form 3 ∧
+    etp_enumerated_laws_by_order[5] = math2_w5_odd_order_closed_form 5 ∧
+    etp_enumerated_laws_by_order.sum = 62576 := by
+  refine ⟨?_, ?_, etp_order_five_closed_form, rfl⟩
+  · unfold math2_w5_odd_order_closed_form
+    have hc : catalan 2 = 2 := by rw [catalan_eq_centralBinom_div]; decide
+    have hb : Nat.bell 3 = 5 := by simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
+    rw [hc, hb]
+    rfl
+  · unfold math2_w5_odd_order_closed_form
+    have hc : catalan 4 = 14 := by rw [catalan_eq_centralBinom_div]; decide
+    have hb : Nat.bell 5 = 52 := by simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
+    rw [hc, hb]
+    rfl
+
+/-- **Derived ETP complete-digraph identity, IGP24 degree-24 transitive-group census, and exact interval bounds.**
+    Connects the complete-digraph edge law `math2_w5_directed_edges 4694 = 22,028,942`,
+    the 22-million threshold clearance (`etp_over_22_million`), the degree-24
+    transitive permutation group count (`25,000` up to conjugacy,
+    `igp24_count_matches_slide`), and the order-5 implication-graph bracket
+    (`[3.35 × 10⁹, 4.0 × 10⁹]`) to the exact singleton interval bounds of all
+    three `Measurement` records (`etp_implication_edges`, `etp_equational_laws`,
+    `igp24_transitive_groups_degree24`). -/
+theorem math2_w5_population_bounds_and_igp24_matches_derived :
+    math2_w5_directed_edges etp_equational_laws.value = etp_implication_edges.value ∧
+    (22000000 : ℚ) < etp_implication_edges.value ∧
+    igp24_transitive_groups_degree24.value = 25000 ∧
+    (3350000000 < etp_enumerated_laws_by_order[5] * (etp_enumerated_laws_by_order[5] - 1) ∧
+     etp_enumerated_laws_by_order.sum * (etp_enumerated_laws_by_order.sum - 1) < 4000000000) ∧
+    (etp_implication_edges.value : ℝ) ∈ Set.Icc (22028942 : ℝ) 22028942 ∧
+    (etp_equational_laws.value : ℝ) ∈ Set.Icc (4694 : ℝ) 4694 ∧
+    (igp24_transitive_groups_degree24.value : ℝ) ∈ Set.Icc (25000 : ℝ) 25000 := by
+  refine ⟨etp_edges_are_ordered_pairs, etp_over_22_million, igp24_count_matches_slide,
+          by decide, ?_, ?_, ?_⟩
+  · simp [etp_implication_edges]
+  · simp [etp_equational_laws]
+  · simp [igp24_transitive_groups_degree24]
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (etp_edges_are_ordered_pairs)
@@ -453,6 +512,8 @@ theorem math2_val_order_five_catalan_bell_matches_derived :
 #check (tao_pairs_estimate)
 #check (math2_val_etp_graph_matches_derived)
 #check (math2_val_order_five_catalan_bell_matches_derived)
+#check (math2_w5_odd_order_catalan_bell_matches_derived)
+#check (math2_w5_population_bounds_and_igp24_matches_derived)
 
 /-- Regression: all three records are exact counts. -/
 example : etp_equational_laws.uncertainty = 0 ∧ etp_implication_edges.uncertainty = 0 ∧
@@ -471,6 +532,8 @@ example : catalan 6 = 132 ∧ Nat.bell 7 = 877 := by
 
 assert_pure_kernel math2_val_etp_graph_matches_derived
 assert_pure_kernel math2_val_order_five_catalan_bell_matches_derived
+assert_pure_kernel math2_w5_odd_order_catalan_bell_matches_derived
+assert_pure_kernel math2_w5_population_bounds_and_igp24_matches_derived
 
 end PhysProof
 
@@ -486,6 +549,8 @@ assert_no_sorry tao_order_five_estimate
 assert_no_sorry tao_pairs_estimate
 assert_no_sorry math2_val_etp_graph_matches_derived
 assert_no_sorry math2_val_order_five_catalan_bell_matches_derived
+assert_no_sorry math2_w5_odd_order_catalan_bell_matches_derived
+assert_no_sorry math2_w5_population_bounds_and_igp24_matches_derived
 assert_pure_kernel etp_edges_are_ordered_pairs
 assert_pure_kernel etp_over_22_million
 assert_pure_kernel igp24_count_matches_slide
@@ -495,6 +560,9 @@ assert_pure_kernel tao_order_five_estimate
 assert_pure_kernel tao_pairs_estimate
 assert_pure_kernel math2_val_etp_graph_matches_derived
 assert_pure_kernel math2_val_order_five_catalan_bell_matches_derived
+assert_pure_kernel math2_w5_odd_order_catalan_bell_matches_derived
+assert_pure_kernel math2_w5_population_bounds_and_igp24_matches_derived
 end PhysProof
 -- ============================================================
+
 

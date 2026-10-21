@@ -435,6 +435,82 @@ theorem expo_chan_signal_recovery_matches_derived :
      (0 : ℝ) < (expo_prooflen_shuffled.value : ℝ) - (expo_prooflen_observed.value : ℝ)) :=
   ⟨signal_fraction_bracket, exposition_measurement_falsifier⟩
 
+/-- **Derived exposition-channel signal-recovery fraction**
+    `(D_KL^shuffled − D_KL^observed) / D_KL^shuffled`. -/
+def expo_w5_signal_fraction (obs shuf : ℚ) : ℚ :=
+  (shuf - obs) / shuf
+
+/-- **Derived exposition-channel misallocation excess over the flat baseline**
+    `D_KL^observed − D_KL^flat`. -/
+def expo_w5_misallocation_excess (obs flat : ℚ) : ℚ :=
+  obs - flat
+
+/-- **Derived interval consistency across all six KL-divergence measurements.**
+    Verifies that all three `attempts` KL-divergence records (`expo_attempts_observed`,
+    `expo_attempts_shuffled`, `expo_attempts_flat`) and all three `prooflen`
+    KL-divergence records (`expo_prooflen_observed`, `expo_prooflen_shuffled`,
+    `expo_prooflen_flat`) satisfy their theoretical interval bounds, anchored by
+    `proxies_agree_on_both_signs`. -/
+theorem expo_w5_attempts_and_prooflen_bounds_matches_derived :
+    (((expo_attempts_observed.value : ℝ) < (expo_attempts_shuffled.value : ℝ) ↔
+      (expo_prooflen_observed.value : ℝ) < (expo_prooflen_shuffled.value : ℝ)) ∧
+     ((expo_attempts_flat.value : ℝ) < (expo_attempts_observed.value : ℝ) ↔
+      (expo_prooflen_flat.value : ℝ) < (expo_prooflen_observed.value : ℝ))) ∧
+    expo_attempts_observed.consistentWith (Set.Icc (2862 / 10000 : ℝ) (6993 / 10000)) ∧
+    expo_attempts_shuffled.consistentWith (Set.Icc (4968 / 10000 : ℝ) 2) ∧
+    expo_attempts_flat.consistentWith (Set.Icc (0 : ℝ) (4968 / 10000)) ∧
+    expo_prooflen_observed.consistentWith (Set.Icc (3726 / 10000 : ℝ) (10926 / 10000)) ∧
+    expo_prooflen_shuffled.consistentWith (Set.Icc (7632 / 10000 : ℝ) 2) ∧
+    expo_prooflen_flat.consistentWith (Set.Icc (0 : ℝ) (7632 / 10000)) := by
+  refine ⟨proxies_agree_on_both_signs, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [expo_attempts_observed]; norm_num)
+      (by simp [expo_attempts_observed]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [expo_attempts_shuffled]; norm_num)
+      (by simp [expo_attempts_shuffled]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [expo_attempts_flat]; norm_num)
+      (by simp [expo_attempts_flat]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [expo_prooflen_observed]; norm_num)
+      (by simp [expo_prooflen_observed]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [expo_prooflen_shuffled]; norm_num)
+      (by simp [expo_prooflen_shuffled]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [expo_prooflen_flat]; norm_num)
+      (by simp [expo_prooflen_flat]; norm_num)
+
+/-- **Derived cross-proxy signal-fraction concordance, misallocation excess, and uncertainty-edge separation.**
+    Proves that the signal-recovery fractions on the `attempts` proxy (`1653/5884 ≈ 28.09%`)
+    and the `prooflen` proxy (`2707/9073 ≈ 29.84%`) agree to within `1.8%`
+    despite a `45×` sample-size ratio (`161` vs `7,338`), establishes the exact
+    misallocation excess over the flat baseline (`0.2106` bits on `attempts`,
+    `0.3906` bits on `prooflen`), and verifies that all three conditions
+    (`flat < observed < shuffled`) remain strictly separated even after accounting
+    for their `±0.0001`-bit rounding uncertainties. -/
+theorem expo_w5_cross_proxy_concordance_and_misallocation_matches_derived :
+    |expo_w5_signal_fraction expo_attempts_observed.value expo_attempts_shuffled.value -
+     expo_w5_signal_fraction expo_prooflen_observed.value expo_prooflen_shuffled.value| <
+      18 / 1000 ∧
+    (expo_w5_misallocation_excess expo_attempts_observed.value expo_attempts_flat.value =
+       2106 / 10000 ∧
+     expo_w5_misallocation_excess expo_prooflen_observed.value expo_prooflen_flat.value =
+       3906 / 10000) ∧
+    (expo_attempts_flat.value + expo_attempts_flat.uncertainty <
+       expo_attempts_observed.value - expo_attempts_observed.uncertainty ∧
+     expo_attempts_observed.value + expo_attempts_observed.uncertainty <
+       expo_attempts_shuffled.value - expo_attempts_shuffled.uncertainty ∧
+     expo_prooflen_flat.value + expo_prooflen_flat.uncertainty <
+       expo_prooflen_observed.value - expo_prooflen_observed.uncertainty ∧
+     expo_prooflen_observed.value + expo_prooflen_observed.uncertainty <
+       expo_prooflen_shuffled.value - expo_prooflen_shuffled.uncertainty) := by
+  refine ⟨?_, ⟨?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;>
+    norm_num [expo_w5_signal_fraction, expo_w5_misallocation_excess,
+      expo_attempts_observed, expo_attempts_shuffled, expo_attempts_flat,
+      expo_prooflen_observed, expo_prooflen_shuffled, expo_prooflen_flat]
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (docstrings_beat_chance)
@@ -442,6 +518,8 @@ theorem expo_chan_signal_recovery_matches_derived :
 #check (signal_fraction_bracket)
 #check (expo_chan_kl_ordering_matches_derived)
 #check (expo_chan_signal_recovery_matches_derived)
+#check (expo_w5_attempts_and_prooflen_bounds_matches_derived)
+#check (expo_w5_cross_proxy_concordance_and_misallocation_matches_derived)
 
 /-- Concrete instance: the prooflen corpus is more than forty times the size of
     the attempts corpus (7338 vs 161 declarations), so the agreement between
@@ -462,6 +540,8 @@ example :
 
 assert_pure_kernel expo_chan_kl_ordering_matches_derived
 assert_pure_kernel expo_chan_signal_recovery_matches_derived
+assert_pure_kernel expo_w5_attempts_and_prooflen_bounds_matches_derived
+assert_pure_kernel expo_w5_cross_proxy_concordance_and_misallocation_matches_derived
 
 end PhysProof
 
@@ -475,12 +555,17 @@ assert_no_sorry signal_fraction_bracket
 assert_no_sorry exposition_measurement_falsifier
 assert_no_sorry expo_chan_kl_ordering_matches_derived
 assert_no_sorry expo_chan_signal_recovery_matches_derived
+assert_no_sorry expo_w5_attempts_and_prooflen_bounds_matches_derived
+assert_no_sorry expo_w5_cross_proxy_concordance_and_misallocation_matches_derived
 assert_pure_kernel docstrings_beat_chance
 assert_pure_kernel docstrings_worse_than_flat
 assert_pure_kernel signal_fraction_bracket
 assert_pure_kernel exposition_measurement_falsifier
 assert_pure_kernel expo_chan_kl_ordering_matches_derived
 assert_pure_kernel expo_chan_signal_recovery_matches_derived
+assert_pure_kernel expo_w5_attempts_and_prooflen_bounds_matches_derived
+assert_pure_kernel expo_w5_cross_proxy_concordance_and_misallocation_matches_derived
 end PhysProof
 -- ============================================================
+
 
