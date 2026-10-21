@@ -1712,7 +1712,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 <p class="entry-references">Source review: <a href="https://arxiv.org/html/1402.5907" target="_blank" rel="noopener">1402.5907</a>, <code>PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean</code>, <code>PhysProof/Validation/LandauerTest.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Corrected the encoded Landauer defect disclosure and its source; preserved the ideal-cycle and arithmetic-only qualifications.
+Source review needs renewal · source changed: PhysProof/Validation/LandauerTest.lean
 
 ## Mandelstam–Tamm bound {#mandelstam-tamm}
 
@@ -1734,7 +1734,7 @@ Source review needs renewal · source changed: PhysProof/Physics/Quantum/Hilbert
 <p class="entry-references"><a href="https://arxiv.org/abs/1306.4352" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source review needs renewal · source changed: PhysProof/Validation/LandauerTest.lean
 
 ## Superconducting flux and Josephson metrology {#josephson-metrology}
 

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-21T01:05:08.740849+00:00",
+  "generated": "2026-10-21T02:10:32.738401+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -12444,6 +12444,70 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "lamb_w6_bbf_relativistic_shift_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+      "line": 611,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        "lamb_w6_bbfShift2S_MHz",
+        "lamb_w6_twoTerm2S2P_MHz",
+        null,
+        null
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "lamb_w6_bbfShift2S_MHz \u2208 Set.Icc (7 : \u211d) (15 / 2)",
+          "text_j": "lamb_w6_twoTerm2S2P_MHz \u2208 TestablePrediction.theoreticalBound (alpha := LambShiftTest)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lamb_w6_twoTerm2S2P_MHz` (conjunct 2) is defined in this file and its body mentions `lamb_w6_bbfShift2S_MHz` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "mg2_w6_two_loop_muon_qed_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+      "line": 562,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        "mg2_w6_muonTwoLoopSum",
+        "alphaCODATA2022",
+        null,
+        null
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "mg2_w6_muonTwoLoopSum \u2208 TestablePrediction.theoreticalBound (alpha := MuonGMinus2Test)",
+          "text_j": "alphaCODATA2022 / (2 * Real.pi) < mg2_w6_muonTwoLoopSum",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`mg2_w6_muonTwoLoopSum` (conjunct 1) is defined in this file and its body mentions `alphaCODATA2022` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "lv_grb_w5_high_energy_velocity_deficit_matches_derived",
       "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
       "line": 660,
@@ -12502,6 +12566,39 @@
             {
               "kind": "same-lemma-discharge",
               "detail": "the same lemma `mmRatio_succ_lt` heads the proof components discharging conjuncts 1 and 2 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "ab_chan_w6_both_ports_dilation_agreement_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean",
+      "line": 257,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "proof_components": 5,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 4,
+          "text_i": "(portReadout.measure coherentControl.traceRight 0 : \u211d) = 16 / 25",
+          "text_j": "(portReadout.measure coherentControl.traceRight 1 : \u211d) = 9 / 25",
+          "evidence": [
+            {
+              "kind": "same-lemma-discharge",
+              "detail": "the same lemma `control_port_probability` heads the proof components discharging conjuncts 4 and 5 (weak: different arguments are ordinary mathematics)"
             }
           ],
           "pair_strength": "weak",
@@ -13933,15 +14030,15 @@
   ],
   "stats": {
     "files_scanned": 872,
-    "declarations_scanned": 23547,
+    "declarations_scanned": 23625,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 823,
-    "theorem_conjunctions_flagged": 49,
+    "theorem_conjunctions_seen": 868,
+    "theorem_conjunctions_flagged": 52,
     "instance_duplicate_components": 57,
-    "total_findings": 117
+    "total_findings": 120
   }
 }

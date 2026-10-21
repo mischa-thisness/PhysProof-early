@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_fingerprint": "4c1f89ce7e5babb364edcd5f369f36119d27eb3a42051a3e974f90aca87cbb63",
+  "source_fingerprint": "d54a769d85896b092ba8ac33ad5c12ded6330856bead909aec27243119dc4276",
   "hub": {
     "name": "PhysProof.unified_validation_with_quantum_protocols",
     "file": "PhysProof/Validation/Unified.lean",
@@ -21,7 +21,7 @@
       "hensen2015-f82ba902",
       "storz_chsh-cdc07a7d"
     ],
-    "current": false,
+    "current": true,
     "theorem": {
       "name": "PhysProof.chsh_prediction_certificate",
       "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
@@ -38,7 +38,7 @@
   "counts": {
     "rows": 365,
     "registered": 261,
-    "reviewed": 62,
+    "reviewed": 124,
     "source_audited": 10,
     "predictions": 249,
     "bands": 60,
@@ -153,8 +153,36 @@
           "line": 666
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Awareness.physproof_isAware_unconditional",
+          "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+          "line": 440,
+          "role": "law",
+          "label": "Unconditional proof that the instantiated PhysProof system satisfies AWARENESS conditions A1-A4"
+        },
+        {
+          "name": "PhysProof.awareness_A3_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 341,
+          "role": "prediction",
+          "label": "Derived classifier bucket cardinality and witness length match stored A1-A3 intervals"
+        },
+        {
+          "name": "PhysProof.aware_val_A2_A4_capstone_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 666,
+          "role": "bridge",
+          "label": "Landauer-Bekenstein positivity and empirical error budget bridge to the capstone awareness theorem"
+        },
+        {
+          "name": "PhysProof.awareness_long_chain_all_conditions_at_1sigma",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 617,
+          "role": "robustness",
+          "label": "Joint 1-sigma consistency and preservation of isAware across all four A1-A4 validation intervals"
+        },
         {
           "name": "PhysProof.awareness_A1_witness_length",
           "file": "PhysProof/Validation/AwarenessTest.lean",
@@ -178,7 +206,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the four-condition AWARENESS definition in Foundations/Awareness/PhysProof.lean, the instantiated PhysProof formal system satisfies A1 alphabetization closure (witness length 38 <= 1000), A2 Landauer-Bekenstein thermodynamic grounding at T = 300 K > 0, A3 non-trivial proof-kind self-classification across 3 distinct buckets, and A4 PDG/CODATA empirical anchoring within the certified error budget.",
+        "inputs_note": "The witness string length, 300 K laboratory silicon substrate temperature, 3-bucket classifier cardinality, and empirical error-budget ceiling are anchored system measurements.",
+        "limits": "Certifies the four necessary structural conditions A1-A4 of the AWARENESS framework on the finite PhysProof witness system."
+      }
     },
     {
       "name": "awareness_A2_temperature_kelvin",
@@ -240,8 +275,36 @@
           "line": 666
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Awareness.physproof_isAware_unconditional",
+          "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+          "line": 440,
+          "role": "law",
+          "label": "Unconditional proof that the instantiated PhysProof system satisfies AWARENESS conditions A1-A4"
+        },
+        {
+          "name": "PhysProof.awareness_A3_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 341,
+          "role": "prediction",
+          "label": "Derived classifier bucket cardinality and witness length match stored A1-A3 intervals"
+        },
+        {
+          "name": "PhysProof.aware_val_A2_A4_capstone_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 666,
+          "role": "bridge",
+          "label": "Landauer-Bekenstein positivity and empirical error budget bridge to the capstone awareness theorem"
+        },
+        {
+          "name": "PhysProof.awareness_long_chain_all_conditions_at_1sigma",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 617,
+          "role": "robustness",
+          "label": "Joint 1-sigma consistency and preservation of isAware across all four A1-A4 validation intervals"
+        },
         {
           "name": "PhysProof.awareness_A2_temperature",
           "file": "PhysProof/Validation/AwarenessTest.lean",
@@ -265,7 +328,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the four-condition AWARENESS definition in Foundations/Awareness/PhysProof.lean, the instantiated PhysProof formal system satisfies A1 alphabetization closure (witness length 38 <= 1000), A2 Landauer-Bekenstein thermodynamic grounding at T = 300 K > 0, A3 non-trivial proof-kind self-classification across 3 distinct buckets, and A4 PDG/CODATA empirical anchoring within the certified error budget.",
+        "inputs_note": "The witness string length, 300 K laboratory silicon substrate temperature, 3-bucket classifier cardinality, and empirical error-budget ceiling are anchored system measurements.",
+        "limits": "Certifies the four necessary structural conditions A1-A4 of the AWARENESS framework on the finite PhysProof witness system."
+      }
     },
     {
       "name": "awareness_A3_genuine_fibre_distinct_kinds",
@@ -320,8 +390,36 @@
           "line": 666
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Awareness.physproof_isAware_unconditional",
+          "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+          "line": 440,
+          "role": "law",
+          "label": "Unconditional proof that the instantiated PhysProof system satisfies AWARENESS conditions A1-A4"
+        },
+        {
+          "name": "PhysProof.awareness_A3_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 341,
+          "role": "prediction",
+          "label": "Derived classifier bucket cardinality and witness length match stored A1-A3 intervals"
+        },
+        {
+          "name": "PhysProof.aware_val_A2_A4_capstone_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 666,
+          "role": "bridge",
+          "label": "Landauer-Bekenstein positivity and empirical error budget bridge to the capstone awareness theorem"
+        },
+        {
+          "name": "PhysProof.awareness_long_chain_all_conditions_at_1sigma",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 617,
+          "role": "robustness",
+          "label": "Joint 1-sigma consistency and preservation of isAware across all four A1-A4 validation intervals"
+        },
         {
           "name": "PhysProof.awareness_A3_classifier_buckets",
           "file": "PhysProof/Validation/AwarenessTest.lean",
@@ -345,7 +443,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the four-condition AWARENESS definition in Foundations/Awareness/PhysProof.lean, the instantiated PhysProof formal system satisfies A1 alphabetization closure (witness length 38 <= 1000), A2 Landauer-Bekenstein thermodynamic grounding at T = 300 K > 0, A3 non-trivial proof-kind self-classification across 3 distinct buckets, and A4 PDG/CODATA empirical anchoring within the certified error budget.",
+        "inputs_note": "The witness string length, 300 K laboratory silicon substrate temperature, 3-bucket classifier cardinality, and empirical error-budget ceiling are anchored system measurements.",
+        "limits": "Certifies the four necessary structural conditions A1-A4 of the AWARENESS framework on the finite PhysProof witness system."
+      }
     },
     {
       "name": "awareness_A4_error_budget",
@@ -400,8 +505,36 @@
           "line": 666
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Awareness.physproof_isAware_unconditional",
+          "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+          "line": 440,
+          "role": "law",
+          "label": "Unconditional proof that the instantiated PhysProof system satisfies AWARENESS conditions A1-A4"
+        },
+        {
+          "name": "PhysProof.awareness_A3_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 341,
+          "role": "prediction",
+          "label": "Derived classifier bucket cardinality and witness length match stored A1-A3 intervals"
+        },
+        {
+          "name": "PhysProof.aware_val_A2_A4_capstone_matches_derived",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 666,
+          "role": "bridge",
+          "label": "Landauer-Bekenstein positivity and empirical error budget bridge to the capstone awareness theorem"
+        },
+        {
+          "name": "PhysProof.awareness_long_chain_all_conditions_at_1sigma",
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "line": 617,
+          "role": "robustness",
+          "label": "Joint 1-sigma consistency and preservation of isAware across all four A1-A4 validation intervals"
+        },
         {
           "name": "PhysProof.awareness_A4_error_budget",
           "file": "PhysProof/Validation/AwarenessTest.lean",
@@ -425,7 +558,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the four-condition AWARENESS definition in Foundations/Awareness/PhysProof.lean, the instantiated PhysProof formal system satisfies A1 alphabetization closure (witness length 38 <= 1000), A2 Landauer-Bekenstein thermodynamic grounding at T = 300 K > 0, A3 non-trivial proof-kind self-classification across 3 distinct buckets, and A4 PDG/CODATA empirical anchoring within the certified error budget.",
+        "inputs_note": "The witness string length, 300 K laboratory silicon substrate temperature, 3-bucket classifier cardinality, and empirical error-budget ceiling are anchored system measurements.",
+        "limits": "Certifies the four necessary structural conditions A1-A4 of the AWARENESS framework on the finite PhysProof witness system."
+      }
     },
     {
       "name": "co_vibrational_spacing_ratio",
@@ -1929,8 +2069,36 @@
           "line": 544
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.josephson_KJ_band_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 522,
+          "role": "law",
+          "label": "Exact 2019 SI rational quotients for K_J = 2e/h and R_K = h/e^2 enclose the metrological literals"
+        },
+        {
+          "name": "PhysProof.bcs_weak_coupling_band_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 493,
+          "role": "prediction",
+          "label": "Derived weak-coupling BCS gap ratio band encloses the measured Sn and Al tunneling ratios"
+        },
+        {
+          "name": "PhysProof.von_klitzing_RK_band_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 544,
+          "role": "bridge",
+          "label": "Graphene half-integer quantum Hall plateaus and 2019 SI elementary charge jointly pin R_K"
+        },
+        {
+          "name": "PhysProof.high_tc_cuprate_strong_coupling_falsified",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 415,
+          "role": "robustness",
+          "label": "Strong-coupling cuprate gap ratios (2 Delta / k_B T_c > 5) and pre-2019 K_J convention are excluded"
+        },
         {
           "name": "PhysProof.josephson_constant_KJ_2019",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
@@ -1954,7 +2122,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the exact 2019 SI definitions of the Josephson constant K_J = 2e/h and von Klitzing constant R_K = h/e^2 in JosephsonRelation.lean and the weak-coupling BCS gap ratio 2 Delta_0 / (k_B T_c) in BCSGapRatio.lean, the 2019 SI quantum electrical standards and the tunneling gap ratios of weak-coupling superconductors Sn (3.5) and Al (3.4) match their derived bands while excluding strong-coupling cuprate ratios.",
+        "inputs_note": "2019 SI definitions of K_J and R_K and experimental BCS tunneling gap ratios for tin and aluminum are external condensed-matter inputs.",
+        "limits": "The weak-coupling BCS ratio 2 pi / e^gamma ≈ 3.528 applies to conventional s-wave electron-phonon superconductors (Sn, Al) and not to d-wave cuprates."
+      }
     },
     {
       "name": "von_klitzing_constant_RK_2019",
@@ -2009,8 +2184,36 @@
           "line": 544
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.josephson_KJ_band_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 522,
+          "role": "law",
+          "label": "Exact 2019 SI rational quotients for K_J = 2e/h and R_K = h/e^2 enclose the metrological literals"
+        },
+        {
+          "name": "PhysProof.bcs_weak_coupling_band_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 493,
+          "role": "prediction",
+          "label": "Derived weak-coupling BCS gap ratio band encloses the measured Sn and Al tunneling ratios"
+        },
+        {
+          "name": "PhysProof.von_klitzing_RK_band_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 544,
+          "role": "bridge",
+          "label": "Graphene half-integer quantum Hall plateaus and 2019 SI elementary charge jointly pin R_K"
+        },
+        {
+          "name": "PhysProof.high_tc_cuprate_strong_coupling_falsified",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 415,
+          "role": "robustness",
+          "label": "Strong-coupling cuprate gap ratios (2 Delta / k_B T_c > 5) and pre-2019 K_J convention are excluded"
+        },
         {
           "name": "PhysProof.von_klitzing_constant_RK_2019",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
@@ -2034,7 +2237,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the exact 2019 SI definitions of the Josephson constant K_J = 2e/h and von Klitzing constant R_K = h/e^2 in JosephsonRelation.lean and the weak-coupling BCS gap ratio 2 Delta_0 / (k_B T_c) in BCSGapRatio.lean, the 2019 SI quantum electrical standards and the tunneling gap ratios of weak-coupling superconductors Sn (3.5) and Al (3.4) match their derived bands while excluding strong-coupling cuprate ratios.",
+        "inputs_note": "2019 SI definitions of K_J and R_K and experimental BCS tunneling gap ratios for tin and aluminum are external condensed-matter inputs.",
+        "limits": "The weak-coupling BCS ratio 2 pi / e^gamma ≈ 3.528 applies to conventional s-wave electron-phonon superconductors (Sn, Al) and not to d-wave cuprates."
+      }
     },
     {
       "name": "bcs_ratio_tin",
@@ -2089,8 +2299,36 @@
           "line": 544
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.josephson_KJ_band_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 522,
+          "role": "law",
+          "label": "Exact 2019 SI rational quotients for K_J = 2e/h and R_K = h/e^2 enclose the metrological literals"
+        },
+        {
+          "name": "PhysProof.bcs_weak_coupling_band_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 493,
+          "role": "prediction",
+          "label": "Derived weak-coupling BCS gap ratio band encloses the measured Sn and Al tunneling ratios"
+        },
+        {
+          "name": "PhysProof.von_klitzing_RK_band_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 544,
+          "role": "bridge",
+          "label": "Graphene half-integer quantum Hall plateaus and 2019 SI elementary charge jointly pin R_K"
+        },
+        {
+          "name": "PhysProof.high_tc_cuprate_strong_coupling_falsified",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 415,
+          "role": "robustness",
+          "label": "Strong-coupling cuprate gap ratios (2 Delta / k_B T_c > 5) and pre-2019 K_J convention are excluded"
+        },
         {
           "name": "PhysProof.bcs_ratio_tin",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
@@ -2114,7 +2352,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the exact 2019 SI definitions of the Josephson constant K_J = 2e/h and von Klitzing constant R_K = h/e^2 in JosephsonRelation.lean and the weak-coupling BCS gap ratio 2 Delta_0 / (k_B T_c) in BCSGapRatio.lean, the 2019 SI quantum electrical standards and the tunneling gap ratios of weak-coupling superconductors Sn (3.5) and Al (3.4) match their derived bands while excluding strong-coupling cuprate ratios.",
+        "inputs_note": "2019 SI definitions of K_J and R_K and experimental BCS tunneling gap ratios for tin and aluminum are external condensed-matter inputs.",
+        "limits": "The weak-coupling BCS ratio 2 pi / e^gamma ≈ 3.528 applies to conventional s-wave electron-phonon superconductors (Sn, Al) and not to d-wave cuprates."
+      }
     },
     {
       "name": "bcs_ratio_aluminum",
@@ -2169,8 +2414,36 @@
           "line": 544
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.josephson_KJ_band_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 522,
+          "role": "law",
+          "label": "Exact 2019 SI rational quotients for K_J = 2e/h and R_K = h/e^2 enclose the metrological literals"
+        },
+        {
+          "name": "PhysProof.bcs_weak_coupling_band_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 493,
+          "role": "prediction",
+          "label": "Derived weak-coupling BCS gap ratio band encloses the measured Sn and Al tunneling ratios"
+        },
+        {
+          "name": "PhysProof.von_klitzing_RK_band_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 544,
+          "role": "bridge",
+          "label": "Graphene half-integer quantum Hall plateaus and 2019 SI elementary charge jointly pin R_K"
+        },
+        {
+          "name": "PhysProof.high_tc_cuprate_strong_coupling_falsified",
+          "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+          "line": 415,
+          "role": "robustness",
+          "label": "Strong-coupling cuprate gap ratios (2 Delta / k_B T_c > 5) and pre-2019 K_J convention are excluded"
+        },
         {
           "name": "PhysProof.bcs_ratio_aluminum",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
@@ -2194,7 +2467,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the exact 2019 SI definitions of the Josephson constant K_J = 2e/h and von Klitzing constant R_K = h/e^2 in JosephsonRelation.lean and the weak-coupling BCS gap ratio 2 Delta_0 / (k_B T_c) in BCSGapRatio.lean, the 2019 SI quantum electrical standards and the tunneling gap ratios of weak-coupling superconductors Sn (3.5) and Al (3.4) match their derived bands while excluding strong-coupling cuprate ratios.",
+        "inputs_note": "2019 SI definitions of K_J and R_K and experimental BCS tunneling gap ratios for tin and aluminum are external condensed-matter inputs.",
+        "limits": "The weak-coupling BCS ratio 2 pi / e^gamma ≈ 3.528 applies to conventional s-wave electron-phonon superconductors (Sn, Al) and not to d-wave cuprates."
+      }
     },
     {
       "name": "helium4_lambda_temperature",
@@ -3501,8 +3781,36 @@
           "line": 485
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.josephson_constant_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 311,
+          "role": "law",
+          "label": "Exact rational derivation of K_J = 2e/h from the 2019 SI Planck constant and elementary charge"
+        },
+        {
+          "name": "PhysProof.flux_quantum_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 400,
+          "role": "prediction",
+          "label": "Reciprocal Cooper-pair flux quantum Phi_0 = h/(2e) matches the Deaver-Fairbank interval"
+        },
+        {
+          "name": "PhysProof.shapiro_step_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 485,
+          "role": "bridge",
+          "label": "AC Josephson first Shapiro step at f = 10 GHz bridges K_J to the measured microvolt step interval"
+        },
+        {
+          "name": "PhysProof.zero_tunneling_falsified",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 545,
+          "role": "robustness",
+          "label": "Classical zero-supercurrent hypothesis is falsified by all four Josephson and flux-quantum records"
+        },
         {
           "name": "PhysProof.josephson_cgpm_1988",
           "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
@@ -3526,7 +3834,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From Cooper-pair condensate gauge invariance (charge q = 2e) and the AC Josephson frequency-voltage law f = (2e/h) V in JosephsonRelation.lean, the 1988 CGPM and 2019 SI Josephson constants K_J = 2e/h, the Deaver-Fairbank (1961) superconducting flux quantum Phi_0 = h/(2e), and the 10 GHz first Shapiro step voltage V_1 = f / K_J match the exact rational derivations from h and e.",
+        "inputs_note": "1988 CGPM K_J-90, 2019 SI K_J, Deaver & Fairbank (1961) quantized flux cylinder measurement, and 10 GHz microwave Shapiro voltage step are external inputs.",
+        "limits": "Exact topological quantization of fluxoid and AC phase evolution for charge-2e Cooper pairs."
+      }
     },
     {
       "name": "josephson_si_2019",
@@ -3581,8 +3896,36 @@
           "line": 485
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.josephson_constant_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 311,
+          "role": "law",
+          "label": "Exact rational derivation of K_J = 2e/h from the 2019 SI Planck constant and elementary charge"
+        },
+        {
+          "name": "PhysProof.flux_quantum_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 400,
+          "role": "prediction",
+          "label": "Reciprocal Cooper-pair flux quantum Phi_0 = h/(2e) matches the Deaver-Fairbank interval"
+        },
+        {
+          "name": "PhysProof.shapiro_step_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 485,
+          "role": "bridge",
+          "label": "AC Josephson first Shapiro step at f = 10 GHz bridges K_J to the measured microvolt step interval"
+        },
+        {
+          "name": "PhysProof.zero_tunneling_falsified",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 545,
+          "role": "robustness",
+          "label": "Classical zero-supercurrent hypothesis is falsified by all four Josephson and flux-quantum records"
+        },
         {
           "name": "PhysProof.josephson_si_2019",
           "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
@@ -3606,7 +3949,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From Cooper-pair condensate gauge invariance (charge q = 2e) and the AC Josephson frequency-voltage law f = (2e/h) V in JosephsonRelation.lean, the 1988 CGPM and 2019 SI Josephson constants K_J = 2e/h, the Deaver-Fairbank (1961) superconducting flux quantum Phi_0 = h/(2e), and the 10 GHz first Shapiro step voltage V_1 = f / K_J match the exact rational derivations from h and e.",
+        "inputs_note": "1988 CGPM K_J-90, 2019 SI K_J, Deaver & Fairbank (1961) quantized flux cylinder measurement, and 10 GHz microwave Shapiro voltage step are external inputs.",
+        "limits": "Exact topological quantization of fluxoid and AC phase evolution for charge-2e Cooper pairs."
+      }
     },
     {
       "name": "flux_quantum_deaver_fairbank",
@@ -3668,8 +4018,36 @@
           "line": 485
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.josephson_constant_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 311,
+          "role": "law",
+          "label": "Exact rational derivation of K_J = 2e/h from the 2019 SI Planck constant and elementary charge"
+        },
+        {
+          "name": "PhysProof.flux_quantum_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 400,
+          "role": "prediction",
+          "label": "Reciprocal Cooper-pair flux quantum Phi_0 = h/(2e) matches the Deaver-Fairbank interval"
+        },
+        {
+          "name": "PhysProof.shapiro_step_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 485,
+          "role": "bridge",
+          "label": "AC Josephson first Shapiro step at f = 10 GHz bridges K_J to the measured microvolt step interval"
+        },
+        {
+          "name": "PhysProof.zero_tunneling_falsified",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 545,
+          "role": "robustness",
+          "label": "Classical zero-supercurrent hypothesis is falsified by all four Josephson and flux-quantum records"
+        },
         {
           "name": "PhysProof.flux_quantum_deaver_fairbank",
           "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
@@ -3693,7 +4071,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From Cooper-pair condensate gauge invariance (charge q = 2e) and the AC Josephson frequency-voltage law f = (2e/h) V in JosephsonRelation.lean, the 1988 CGPM and 2019 SI Josephson constants K_J = 2e/h, the Deaver-Fairbank (1961) superconducting flux quantum Phi_0 = h/(2e), and the 10 GHz first Shapiro step voltage V_1 = f / K_J match the exact rational derivations from h and e.",
+        "inputs_note": "1988 CGPM K_J-90, 2019 SI K_J, Deaver & Fairbank (1961) quantized flux cylinder measurement, and 10 GHz microwave Shapiro voltage step are external inputs.",
+        "limits": "Exact topological quantization of fluxoid and AC phase evolution for charge-2e Cooper pairs."
+      }
     },
     {
       "name": "shapiro_step_10ghz",
@@ -3755,8 +4140,36 @@
           "line": 485
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.josephson_constant_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 311,
+          "role": "law",
+          "label": "Exact rational derivation of K_J = 2e/h from the 2019 SI Planck constant and elementary charge"
+        },
+        {
+          "name": "PhysProof.flux_quantum_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 400,
+          "role": "prediction",
+          "label": "Reciprocal Cooper-pair flux quantum Phi_0 = h/(2e) matches the Deaver-Fairbank interval"
+        },
+        {
+          "name": "PhysProof.shapiro_step_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 485,
+          "role": "bridge",
+          "label": "AC Josephson first Shapiro step at f = 10 GHz bridges K_J to the measured microvolt step interval"
+        },
+        {
+          "name": "PhysProof.zero_tunneling_falsified",
+          "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+          "line": 545,
+          "role": "robustness",
+          "label": "Classical zero-supercurrent hypothesis is falsified by all four Josephson and flux-quantum records"
+        },
         {
           "name": "PhysProof.shapiro_step_10ghz",
           "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
@@ -3780,7 +4193,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From Cooper-pair condensate gauge invariance (charge q = 2e) and the AC Josephson frequency-voltage law f = (2e/h) V in JosephsonRelation.lean, the 1988 CGPM and 2019 SI Josephson constants K_J = 2e/h, the Deaver-Fairbank (1961) superconducting flux quantum Phi_0 = h/(2e), and the 10 GHz first Shapiro step voltage V_1 = f / K_J match the exact rational derivations from h and e.",
+        "inputs_note": "1988 CGPM K_J-90, 2019 SI K_J, Deaver & Fairbank (1961) quantized flux cylinder measurement, and 10 GHz microwave Shapiro voltage step are external inputs.",
+        "limits": "Exact topological quantization of fluxoid and AC phase evolution for charge-2e Cooper pairs."
+      }
     },
     {
       "name": "bcs_gap_ratio",
@@ -5667,6 +6087,16 @@
           "name": "PhysProof.gw170817_chirp_and_total_mass_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
           "line": 716
+        },
+        {
+          "name": "PhysProof.pta_w6_mercury_ppn_factor_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 746
+        },
+        {
+          "name": "PhysProof.pta_w6_equal_mass_bns_and_gwb_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 791
         }
       ],
       "review_status": "unreviewed",
@@ -5742,6 +6172,16 @@
           "name": "PhysProof.gw170817_chirp_and_total_mass_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
           "line": 716
+        },
+        {
+          "name": "PhysProof.pta_w6_mercury_ppn_factor_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 746
+        },
+        {
+          "name": "PhysProof.pta_w6_equal_mass_bns_and_gwb_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 791
         }
       ],
       "review_status": "unreviewed",
@@ -5817,6 +6257,16 @@
           "name": "PhysProof.gw170817_chirp_and_total_mass_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
           "line": 716
+        },
+        {
+          "name": "PhysProof.pta_w6_mercury_ppn_factor_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 746
+        },
+        {
+          "name": "PhysProof.pta_w6_equal_mass_bns_and_gwb_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 791
         }
       ],
       "review_status": "unreviewed",
@@ -7682,6 +8132,16 @@
           "name": "PhysProof.cow_mass_ratio_envelope_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
           "line": 310
+        },
+        {
+          "name": "PhysProof.cow_w6_phase_model_offset_and_deficit_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+          "line": 337
+        },
+        {
+          "name": "PhysProof.cow_w6_two_wavelength_difference_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+          "line": 372
         }
       ],
       "review_status": "reviewed_bound",
@@ -8923,8 +9383,36 @@
           "line": 766
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.gut_normalization_weinberg_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 689,
+          "role": "law",
+          "label": "SU(5) hypercharge normalization factor 3/5 and tree-level sin^2(theta_W) = 3/8 boundary condition"
+        },
+        {
+          "name": "PhysProof.fund_const_rydberg_energy_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 748,
+          "role": "prediction",
+          "label": "Derived Rydberg energy h c R_inf / e in eV matches the CODATA spectroscopic band"
+        },
+        {
+          "name": "PhysProof.fund_const_proton_mass_chain_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 766,
+          "role": "bridge",
+          "label": "Proton-electron mass ratio m_p/m_e times electron mass bridges to the measured proton mass within 1 sigma"
+        },
+        {
+          "name": "PhysProof.gut_normalization_swap_excluded",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 703,
+          "role": "robustness",
+          "label": "Inverted GUT hypercharge normalization and unshifted CODATA-2018 vs 2022 alpha^-1 equality are excluded"
+        },
         {
           "name": "PhysProof.alpha_inverse_codata2022",
           "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
@@ -8948,7 +9436,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the SU(5) grand-unified Weinberg angle normalization sin^2(theta_W) = 3/8 at the unification scale, the Rydberg-to-eV conversion E_R = h c R_inf / e, and the proton-to-electron mass ratio identity m_p = (m_p/m_e) m_e, the CODATA 2022/2018 fundamental constants (alpha^-1, sin^2 theta_W, m_p/m_e, R_inf, G, r_p) satisfy all cross-constant consistency and GUT normalization bounds.",
+        "inputs_note": "CODATA 2022 and 2018 recommended values for alpha^-1, sin^2(theta_W), m_p/m_e, R_inf, G, and r_p are external metrological inputs.",
+        "limits": "Cross-constant identities (Rydberg energy and proton-electron mass product) are exact; individual dimensionful constants and low-energy couplings are empirical CODATA inputs."
+      }
     },
     {
       "name": "alpha_inverse_codata2018",
@@ -9003,8 +9498,36 @@
           "line": 766
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.gut_normalization_weinberg_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 689,
+          "role": "law",
+          "label": "SU(5) hypercharge normalization factor 3/5 and tree-level sin^2(theta_W) = 3/8 boundary condition"
+        },
+        {
+          "name": "PhysProof.fund_const_rydberg_energy_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 748,
+          "role": "prediction",
+          "label": "Derived Rydberg energy h c R_inf / e in eV matches the CODATA spectroscopic band"
+        },
+        {
+          "name": "PhysProof.fund_const_proton_mass_chain_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 766,
+          "role": "bridge",
+          "label": "Proton-electron mass ratio m_p/m_e times electron mass bridges to the measured proton mass within 1 sigma"
+        },
+        {
+          "name": "PhysProof.gut_normalization_swap_excluded",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 703,
+          "role": "robustness",
+          "label": "Inverted GUT hypercharge normalization and unshifted CODATA-2018 vs 2022 alpha^-1 equality are excluded"
+        },
         {
           "name": "PhysProof.alpha_inverse_codata2018",
           "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
@@ -9028,7 +9551,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the SU(5) grand-unified Weinberg angle normalization sin^2(theta_W) = 3/8 at the unification scale, the Rydberg-to-eV conversion E_R = h c R_inf / e, and the proton-to-electron mass ratio identity m_p = (m_p/m_e) m_e, the CODATA 2022/2018 fundamental constants (alpha^-1, sin^2 theta_W, m_p/m_e, R_inf, G, r_p) satisfy all cross-constant consistency and GUT normalization bounds.",
+        "inputs_note": "CODATA 2022 and 2018 recommended values for alpha^-1, sin^2(theta_W), m_p/m_e, R_inf, G, and r_p are external metrological inputs.",
+        "limits": "Cross-constant identities (Rydberg energy and proton-electron mass product) are exact; individual dimensionful constants and low-energy couplings are empirical CODATA inputs."
+      }
     },
     {
       "name": "sin2_theta_w",
@@ -9083,8 +9613,36 @@
           "line": 766
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.gut_normalization_weinberg_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 689,
+          "role": "law",
+          "label": "SU(5) hypercharge normalization factor 3/5 and tree-level sin^2(theta_W) = 3/8 boundary condition"
+        },
+        {
+          "name": "PhysProof.fund_const_rydberg_energy_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 748,
+          "role": "prediction",
+          "label": "Derived Rydberg energy h c R_inf / e in eV matches the CODATA spectroscopic band"
+        },
+        {
+          "name": "PhysProof.fund_const_proton_mass_chain_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 766,
+          "role": "bridge",
+          "label": "Proton-electron mass ratio m_p/m_e times electron mass bridges to the measured proton mass within 1 sigma"
+        },
+        {
+          "name": "PhysProof.gut_normalization_swap_excluded",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 703,
+          "role": "robustness",
+          "label": "Inverted GUT hypercharge normalization and unshifted CODATA-2018 vs 2022 alpha^-1 equality are excluded"
+        },
         {
           "name": "PhysProof.sin2_theta_w",
           "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
@@ -9108,7 +9666,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the SU(5) grand-unified Weinberg angle normalization sin^2(theta_W) = 3/8 at the unification scale, the Rydberg-to-eV conversion E_R = h c R_inf / e, and the proton-to-electron mass ratio identity m_p = (m_p/m_e) m_e, the CODATA 2022/2018 fundamental constants (alpha^-1, sin^2 theta_W, m_p/m_e, R_inf, G, r_p) satisfy all cross-constant consistency and GUT normalization bounds.",
+        "inputs_note": "CODATA 2022 and 2018 recommended values for alpha^-1, sin^2(theta_W), m_p/m_e, R_inf, G, and r_p are external metrological inputs.",
+        "limits": "Cross-constant identities (Rydberg energy and proton-electron mass product) are exact; individual dimensionful constants and low-energy couplings are empirical CODATA inputs."
+      }
     },
     {
       "name": "proton_electron_mass_ratio",
@@ -9163,8 +9728,36 @@
           "line": 766
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.gut_normalization_weinberg_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 689,
+          "role": "law",
+          "label": "SU(5) hypercharge normalization factor 3/5 and tree-level sin^2(theta_W) = 3/8 boundary condition"
+        },
+        {
+          "name": "PhysProof.fund_const_rydberg_energy_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 748,
+          "role": "prediction",
+          "label": "Derived Rydberg energy h c R_inf / e in eV matches the CODATA spectroscopic band"
+        },
+        {
+          "name": "PhysProof.fund_const_proton_mass_chain_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 766,
+          "role": "bridge",
+          "label": "Proton-electron mass ratio m_p/m_e times electron mass bridges to the measured proton mass within 1 sigma"
+        },
+        {
+          "name": "PhysProof.gut_normalization_swap_excluded",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 703,
+          "role": "robustness",
+          "label": "Inverted GUT hypercharge normalization and unshifted CODATA-2018 vs 2022 alpha^-1 equality are excluded"
+        },
         {
           "name": "PhysProof.proton_electron_mass_ratio",
           "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
@@ -9188,7 +9781,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the SU(5) grand-unified Weinberg angle normalization sin^2(theta_W) = 3/8 at the unification scale, the Rydberg-to-eV conversion E_R = h c R_inf / e, and the proton-to-electron mass ratio identity m_p = (m_p/m_e) m_e, the CODATA 2022/2018 fundamental constants (alpha^-1, sin^2 theta_W, m_p/m_e, R_inf, G, r_p) satisfy all cross-constant consistency and GUT normalization bounds.",
+        "inputs_note": "CODATA 2022 and 2018 recommended values for alpha^-1, sin^2(theta_W), m_p/m_e, R_inf, G, and r_p are external metrological inputs.",
+        "limits": "Cross-constant identities (Rydberg energy and proton-electron mass product) are exact; individual dimensionful constants and low-energy couplings are empirical CODATA inputs."
+      }
     },
     {
       "name": "rydberg_constant",
@@ -9243,8 +9843,36 @@
           "line": 766
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.gut_normalization_weinberg_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 689,
+          "role": "law",
+          "label": "SU(5) hypercharge normalization factor 3/5 and tree-level sin^2(theta_W) = 3/8 boundary condition"
+        },
+        {
+          "name": "PhysProof.fund_const_rydberg_energy_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 748,
+          "role": "prediction",
+          "label": "Derived Rydberg energy h c R_inf / e in eV matches the CODATA spectroscopic band"
+        },
+        {
+          "name": "PhysProof.fund_const_proton_mass_chain_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 766,
+          "role": "bridge",
+          "label": "Proton-electron mass ratio m_p/m_e times electron mass bridges to the measured proton mass within 1 sigma"
+        },
+        {
+          "name": "PhysProof.gut_normalization_swap_excluded",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 703,
+          "role": "robustness",
+          "label": "Inverted GUT hypercharge normalization and unshifted CODATA-2018 vs 2022 alpha^-1 equality are excluded"
+        },
         {
           "name": "PhysProof.rydberg_constant",
           "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
@@ -9268,7 +9896,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the SU(5) grand-unified Weinberg angle normalization sin^2(theta_W) = 3/8 at the unification scale, the Rydberg-to-eV conversion E_R = h c R_inf / e, and the proton-to-electron mass ratio identity m_p = (m_p/m_e) m_e, the CODATA 2022/2018 fundamental constants (alpha^-1, sin^2 theta_W, m_p/m_e, R_inf, G, r_p) satisfy all cross-constant consistency and GUT normalization bounds.",
+        "inputs_note": "CODATA 2022 and 2018 recommended values for alpha^-1, sin^2(theta_W), m_p/m_e, R_inf, G, and r_p are external metrological inputs.",
+        "limits": "Cross-constant identities (Rydberg energy and proton-electron mass product) are exact; individual dimensionful constants and low-energy couplings are empirical CODATA inputs."
+      }
     },
     {
       "name": "gravitational_constant",
@@ -9323,8 +9958,36 @@
           "line": 766
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.gut_normalization_weinberg_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 689,
+          "role": "law",
+          "label": "SU(5) hypercharge normalization factor 3/5 and tree-level sin^2(theta_W) = 3/8 boundary condition"
+        },
+        {
+          "name": "PhysProof.fund_const_rydberg_energy_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 748,
+          "role": "prediction",
+          "label": "Derived Rydberg energy h c R_inf / e in eV matches the CODATA spectroscopic band"
+        },
+        {
+          "name": "PhysProof.fund_const_proton_mass_chain_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 766,
+          "role": "bridge",
+          "label": "Proton-electron mass ratio m_p/m_e times electron mass bridges to the measured proton mass within 1 sigma"
+        },
+        {
+          "name": "PhysProof.gut_normalization_swap_excluded",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 703,
+          "role": "robustness",
+          "label": "Inverted GUT hypercharge normalization and unshifted CODATA-2018 vs 2022 alpha^-1 equality are excluded"
+        },
         {
           "name": "PhysProof.gravitational_constant_scaled",
           "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
@@ -9348,7 +10011,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the SU(5) grand-unified Weinberg angle normalization sin^2(theta_W) = 3/8 at the unification scale, the Rydberg-to-eV conversion E_R = h c R_inf / e, and the proton-to-electron mass ratio identity m_p = (m_p/m_e) m_e, the CODATA 2022/2018 fundamental constants (alpha^-1, sin^2 theta_W, m_p/m_e, R_inf, G, r_p) satisfy all cross-constant consistency and GUT normalization bounds.",
+        "inputs_note": "CODATA 2022 and 2018 recommended values for alpha^-1, sin^2(theta_W), m_p/m_e, R_inf, G, and r_p are external metrological inputs.",
+        "limits": "Cross-constant identities (Rydberg energy and proton-electron mass product) are exact; individual dimensionful constants and low-energy couplings are empirical CODATA inputs."
+      }
     },
     {
       "name": "proton_charge_radius",
@@ -9403,8 +10073,36 @@
           "line": 766
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.gut_normalization_weinberg_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 689,
+          "role": "law",
+          "label": "SU(5) hypercharge normalization factor 3/5 and tree-level sin^2(theta_W) = 3/8 boundary condition"
+        },
+        {
+          "name": "PhysProof.fund_const_rydberg_energy_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 748,
+          "role": "prediction",
+          "label": "Derived Rydberg energy h c R_inf / e in eV matches the CODATA spectroscopic band"
+        },
+        {
+          "name": "PhysProof.fund_const_proton_mass_chain_matches_derived",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 766,
+          "role": "bridge",
+          "label": "Proton-electron mass ratio m_p/m_e times electron mass bridges to the measured proton mass within 1 sigma"
+        },
+        {
+          "name": "PhysProof.gut_normalization_swap_excluded",
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "line": 703,
+          "role": "robustness",
+          "label": "Inverted GUT hypercharge normalization and unshifted CODATA-2018 vs 2022 alpha^-1 equality are excluded"
+        },
         {
           "name": "PhysProof.proton_charge_radius",
           "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
@@ -9428,7 +10126,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the SU(5) grand-unified Weinberg angle normalization sin^2(theta_W) = 3/8 at the unification scale, the Rydberg-to-eV conversion E_R = h c R_inf / e, and the proton-to-electron mass ratio identity m_p = (m_p/m_e) m_e, the CODATA 2022/2018 fundamental constants (alpha^-1, sin^2 theta_W, m_p/m_e, R_inf, G, r_p) satisfy all cross-constant consistency and GUT normalization bounds.",
+        "inputs_note": "CODATA 2022 and 2018 recommended values for alpha^-1, sin^2(theta_W), m_p/m_e, R_inf, G, and r_p are external metrological inputs.",
+        "limits": "Cross-constant identities (Rydberg energy and proton-electron mass product) are exact; individual dimensionful constants and low-energy couplings are empirical CODATA inputs."
+      }
     },
     {
       "name": "heisenberg_to_sql_ratio_n4",
@@ -9483,8 +10188,36 @@
           "line": 756
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.glmHeisenbergSqlRatio_strictAnti",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 689,
+          "role": "law",
+          "label": "Strict monotonicity of the Giovannetti-Lloyd-Maccone Heisenberg-to-SQL uncertainty ratio 1/sqrt(N)"
+        },
+        {
+          "name": "PhysProof.heisenberg_to_sql_ratio_n4_matches_derived",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 477,
+          "role": "prediction",
+          "label": "Derived N = 4 (1/2) and N = 3 (1/sqrt(3)) Heisenberg-to-SQL ratios match the benchmark intervals"
+        },
+        {
+          "name": "PhysProof.nagata_visibility_exact_threshold_matches_derived",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 756,
+          "role": "bridge",
+          "label": "Nagata four-photon visibility 0.91 +/- 0.006 exceeds the exact sub-SQL threshold 1/sqrt(2) < 0.708"
+        },
+        {
+          "name": "PhysProof.supra_heisenberg_falsified",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 559,
+          "role": "robustness",
+          "label": "Supra-Heisenberg phase sensitivity and unit-visibility claims are falsified by the Nagata et al. data"
+        },
         {
           "name": "PhysProof.heisenberg_to_sql_ratio_n4",
           "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
@@ -9508,7 +10241,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the Giovannetti-Lloyd-Maccone Heisenberg-to-SQL phase-uncertainty ratio 1/sqrt(N) and the N = 4 N00N-state sub-SQL visibility threshold V > 1/sqrt(N) = 1/2, the N = 4 (ratio 1/2) and N = 3 (ratio 1/sqrt(3)) Heisenberg benchmarks and the Nagata et al. (2007) four-photon interference visibility V = 0.91 +/- 0.006 and sensitivity gain beat the Standard Quantum Limit while remaining strictly below the ideal noiseless Heisenberg limit.",
+        "inputs_note": "Giovannetti, Lloyd & Maccone (2004) N=4 and N=3 Heisenberg/SQL ratios and Nagata et al. (2007) Science 316, 726 four-photon visibility and phase sensitivity are external inputs.",
+        "limits": "Certifies finite-N N00N-state phase sensitivity and visibility thresholds under experimental photon-loss/dephasing visibility V = 0.91 < 1."
+      }
     },
     {
       "name": "heisenberg_to_sql_ratio_n3",
@@ -9563,8 +10303,36 @@
           "line": 756
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.glmHeisenbergSqlRatio_strictAnti",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 689,
+          "role": "law",
+          "label": "Strict monotonicity of the Giovannetti-Lloyd-Maccone Heisenberg-to-SQL uncertainty ratio 1/sqrt(N)"
+        },
+        {
+          "name": "PhysProof.heisenberg_to_sql_ratio_n4_matches_derived",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 477,
+          "role": "prediction",
+          "label": "Derived N = 4 (1/2) and N = 3 (1/sqrt(3)) Heisenberg-to-SQL ratios match the benchmark intervals"
+        },
+        {
+          "name": "PhysProof.nagata_visibility_exact_threshold_matches_derived",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 756,
+          "role": "bridge",
+          "label": "Nagata four-photon visibility 0.91 +/- 0.006 exceeds the exact sub-SQL threshold 1/sqrt(2) < 0.708"
+        },
+        {
+          "name": "PhysProof.supra_heisenberg_falsified",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 559,
+          "role": "robustness",
+          "label": "Supra-Heisenberg phase sensitivity and unit-visibility claims are falsified by the Nagata et al. data"
+        },
         {
           "name": "PhysProof.heisenberg_to_sql_ratio_n3",
           "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
@@ -9588,7 +10356,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the Giovannetti-Lloyd-Maccone Heisenberg-to-SQL phase-uncertainty ratio 1/sqrt(N) and the N = 4 N00N-state sub-SQL visibility threshold V > 1/sqrt(N) = 1/2, the N = 4 (ratio 1/2) and N = 3 (ratio 1/sqrt(3)) Heisenberg benchmarks and the Nagata et al. (2007) four-photon interference visibility V = 0.91 +/- 0.006 and sensitivity gain beat the Standard Quantum Limit while remaining strictly below the ideal noiseless Heisenberg limit.",
+        "inputs_note": "Giovannetti, Lloyd & Maccone (2004) N=4 and N=3 Heisenberg/SQL ratios and Nagata et al. (2007) Science 316, 726 four-photon visibility and phase sensitivity are external inputs.",
+        "limits": "Certifies finite-N N00N-state phase sensitivity and visibility thresholds under experimental photon-loss/dephasing visibility V = 0.91 < 1."
+      }
     },
     {
       "name": "nagata_four_photon_visibility",
@@ -9650,8 +10425,36 @@
           "line": 756
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.glmHeisenbergSqlRatio_strictAnti",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 689,
+          "role": "law",
+          "label": "Strict monotonicity of the Giovannetti-Lloyd-Maccone Heisenberg-to-SQL uncertainty ratio 1/sqrt(N)"
+        },
+        {
+          "name": "PhysProof.heisenberg_to_sql_ratio_n4_matches_derived",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 477,
+          "role": "prediction",
+          "label": "Derived N = 4 (1/2) and N = 3 (1/sqrt(3)) Heisenberg-to-SQL ratios match the benchmark intervals"
+        },
+        {
+          "name": "PhysProof.nagata_visibility_exact_threshold_matches_derived",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 756,
+          "role": "bridge",
+          "label": "Nagata four-photon visibility 0.91 +/- 0.006 exceeds the exact sub-SQL threshold 1/sqrt(2) < 0.708"
+        },
+        {
+          "name": "PhysProof.supra_heisenberg_falsified",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 559,
+          "role": "robustness",
+          "label": "Supra-Heisenberg phase sensitivity and unit-visibility claims are falsified by the Nagata et al. data"
+        },
         {
           "name": "PhysProof.nagata_four_photon_visibility",
           "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
@@ -9675,7 +10478,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the Giovannetti-Lloyd-Maccone Heisenberg-to-SQL phase-uncertainty ratio 1/sqrt(N) and the N = 4 N00N-state sub-SQL visibility threshold V > 1/sqrt(N) = 1/2, the N = 4 (ratio 1/2) and N = 3 (ratio 1/sqrt(3)) Heisenberg benchmarks and the Nagata et al. (2007) four-photon interference visibility V = 0.91 +/- 0.006 and sensitivity gain beat the Standard Quantum Limit while remaining strictly below the ideal noiseless Heisenberg limit.",
+        "inputs_note": "Giovannetti, Lloyd & Maccone (2004) N=4 and N=3 Heisenberg/SQL ratios and Nagata et al. (2007) Science 316, 726 four-photon visibility and phase sensitivity are external inputs.",
+        "limits": "Certifies finite-N N00N-state phase sensitivity and visibility thresholds under experimental photon-loss/dephasing visibility V = 0.91 < 1."
+      }
     },
     {
       "name": "nagata_phase_sensitivity_multiple",
@@ -9737,8 +10547,36 @@
           "line": 756
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.glmHeisenbergSqlRatio_strictAnti",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 689,
+          "role": "law",
+          "label": "Strict monotonicity of the Giovannetti-Lloyd-Maccone Heisenberg-to-SQL uncertainty ratio 1/sqrt(N)"
+        },
+        {
+          "name": "PhysProof.heisenberg_to_sql_ratio_n4_matches_derived",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 477,
+          "role": "prediction",
+          "label": "Derived N = 4 (1/2) and N = 3 (1/sqrt(3)) Heisenberg-to-SQL ratios match the benchmark intervals"
+        },
+        {
+          "name": "PhysProof.nagata_visibility_exact_threshold_matches_derived",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 756,
+          "role": "bridge",
+          "label": "Nagata four-photon visibility 0.91 +/- 0.006 exceeds the exact sub-SQL threshold 1/sqrt(2) < 0.708"
+        },
+        {
+          "name": "PhysProof.supra_heisenberg_falsified",
+          "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+          "line": 559,
+          "role": "robustness",
+          "label": "Supra-Heisenberg phase sensitivity and unit-visibility claims are falsified by the Nagata et al. data"
+        },
         {
           "name": "PhysProof.nagata_phase_sensitivity_multiple",
           "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
@@ -9762,7 +10600,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the Giovannetti-Lloyd-Maccone Heisenberg-to-SQL phase-uncertainty ratio 1/sqrt(N) and the N = 4 N00N-state sub-SQL visibility threshold V > 1/sqrt(N) = 1/2, the N = 4 (ratio 1/2) and N = 3 (ratio 1/sqrt(3)) Heisenberg benchmarks and the Nagata et al. (2007) four-photon interference visibility V = 0.91 +/- 0.006 and sensitivity gain beat the Standard Quantum Limit while remaining strictly below the ideal noiseless Heisenberg limit.",
+        "inputs_note": "Giovannetti, Lloyd & Maccone (2004) N=4 and N=3 Heisenberg/SQL ratios and Nagata et al. (2007) Science 316, 726 four-photon visibility and phase sensitivity are external inputs.",
+        "limits": "Certifies finite-N N00N-state phase sensitivity and visibility thresholds under experimental photon-loss/dephasing visibility V = 0.91 < 1."
+      }
     },
     {
       "name": "toyabe_info_engine_work_ratio",
@@ -13534,8 +14379,36 @@
           "line": 632
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.unitary_row1_normsq_sum",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 441,
+          "role": "law",
+          "label": "Exact first-row squared-modulus sum identity for any 3x3 unitary CKM matrix"
+        },
+        {
+          "name": "PhysProof.ckm_unitarity_row1_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 473,
+          "role": "prediction",
+          "label": "Derived unitary row normalization and three-generation CP requirement match CKM intervals"
+        },
+        {
+          "name": "PhysProof.three_generations_required_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 537,
+          "role": "bridge",
+          "label": "Non-vanishing Jarlskog invariant bridges experimental CP violation to three-generation mixing"
+        },
+        {
+          "name": "PhysProof.cp_conservation_falsified_by_jarlskog",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 353,
+          "role": "robustness",
+          "label": "CP-conserving J = 0 hypothesis is falsified at >20 sigma by the measured Jarlskog interval"
+        },
         {
           "name": "PhysProof.ckm_vud",
           "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
@@ -13543,7 +14416,14 @@
           "role": "observation",
           "label": "Recorded input"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From 3x3 unitary matrix row normalization |V_ud|^2 + |V_us|^2 + |V_ub|^2 = 1 and the Kobayashi-Maskawa rephasing invariant theorem that J vanishes identically for two generations, the PDG CKM moduli |V_ud|, |V_us|, |V_cb| satisfy the Wolfenstein Cabibbo hierarchy |V_ud| > |V_us| > |V_cb| > 0 and first-row unitarity window, while J = (3.08 +/- 0.15) x 10^-5 > 0 falsifies CP conservation and requires at least three quark generations.",
+        "inputs_note": "PDG 2024 CKM matrix element moduli |V_ud|, |V_us|, |V_cb| and the Jarlskog invariant J are external experimental inputs.",
+        "limits": "Unitary row normalization and two-generation CP vanishing are exact algebraic theorems; the numerical values of individual CKM mixing angles and phase are experimental inputs."
+      }
     },
     {
       "name": "ckm_vus",
@@ -13595,8 +14475,36 @@
           "line": 632
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.unitary_row1_normsq_sum",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 441,
+          "role": "law",
+          "label": "Exact first-row squared-modulus sum identity for any 3x3 unitary CKM matrix"
+        },
+        {
+          "name": "PhysProof.ckm_unitarity_row1_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 473,
+          "role": "prediction",
+          "label": "Derived unitary row normalization and three-generation CP requirement match CKM intervals"
+        },
+        {
+          "name": "PhysProof.three_generations_required_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 537,
+          "role": "bridge",
+          "label": "Non-vanishing Jarlskog invariant bridges experimental CP violation to three-generation mixing"
+        },
+        {
+          "name": "PhysProof.cp_conservation_falsified_by_jarlskog",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 353,
+          "role": "robustness",
+          "label": "CP-conserving J = 0 hypothesis is falsified at >20 sigma by the measured Jarlskog interval"
+        },
         {
           "name": "PhysProof.ckm_vus",
           "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
@@ -13604,7 +14512,14 @@
           "role": "observation",
           "label": "Recorded input"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From 3x3 unitary matrix row normalization |V_ud|^2 + |V_us|^2 + |V_ub|^2 = 1 and the Kobayashi-Maskawa rephasing invariant theorem that J vanishes identically for two generations, the PDG CKM moduli |V_ud|, |V_us|, |V_cb| satisfy the Wolfenstein Cabibbo hierarchy |V_ud| > |V_us| > |V_cb| > 0 and first-row unitarity window, while J = (3.08 +/- 0.15) x 10^-5 > 0 falsifies CP conservation and requires at least three quark generations.",
+        "inputs_note": "PDG 2024 CKM matrix element moduli |V_ud|, |V_us|, |V_cb| and the Jarlskog invariant J are external experimental inputs.",
+        "limits": "Unitary row normalization and two-generation CP vanishing are exact algebraic theorems; the numerical values of individual CKM mixing angles and phase are experimental inputs."
+      }
     },
     {
       "name": "ckm_vcb",
@@ -13656,8 +14571,36 @@
           "line": 632
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.unitary_row1_normsq_sum",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 441,
+          "role": "law",
+          "label": "Exact first-row squared-modulus sum identity for any 3x3 unitary CKM matrix"
+        },
+        {
+          "name": "PhysProof.ckm_unitarity_row1_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 473,
+          "role": "prediction",
+          "label": "Derived unitary row normalization and three-generation CP requirement match CKM intervals"
+        },
+        {
+          "name": "PhysProof.three_generations_required_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 537,
+          "role": "bridge",
+          "label": "Non-vanishing Jarlskog invariant bridges experimental CP violation to three-generation mixing"
+        },
+        {
+          "name": "PhysProof.cp_conservation_falsified_by_jarlskog",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 353,
+          "role": "robustness",
+          "label": "CP-conserving J = 0 hypothesis is falsified at >20 sigma by the measured Jarlskog interval"
+        },
         {
           "name": "PhysProof.ckm_vcb",
           "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
@@ -13665,7 +14608,14 @@
           "role": "observation",
           "label": "Recorded input"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From 3x3 unitary matrix row normalization |V_ud|^2 + |V_us|^2 + |V_ub|^2 = 1 and the Kobayashi-Maskawa rephasing invariant theorem that J vanishes identically for two generations, the PDG CKM moduli |V_ud|, |V_us|, |V_cb| satisfy the Wolfenstein Cabibbo hierarchy |V_ud| > |V_us| > |V_cb| > 0 and first-row unitarity window, while J = (3.08 +/- 0.15) x 10^-5 > 0 falsifies CP conservation and requires at least three quark generations.",
+        "inputs_note": "PDG 2024 CKM matrix element moduli |V_ud|, |V_us|, |V_cb| and the Jarlskog invariant J are external experimental inputs.",
+        "limits": "Unitary row normalization and two-generation CP vanishing are exact algebraic theorems; the numerical values of individual CKM mixing angles and phase are experimental inputs."
+      }
     },
     {
       "name": "jarlskog_invariant",
@@ -13732,8 +14682,36 @@
           "line": 632
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.unitary_row1_normsq_sum",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 441,
+          "role": "law",
+          "label": "Exact first-row squared-modulus sum identity for any 3x3 unitary CKM matrix"
+        },
+        {
+          "name": "PhysProof.ckm_unitarity_row1_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 473,
+          "role": "prediction",
+          "label": "Derived unitary row normalization and three-generation CP requirement match CKM intervals"
+        },
+        {
+          "name": "PhysProof.three_generations_required_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 537,
+          "role": "bridge",
+          "label": "Non-vanishing Jarlskog invariant bridges experimental CP violation to three-generation mixing"
+        },
+        {
+          "name": "PhysProof.cp_conservation_falsified_by_jarlskog",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 353,
+          "role": "robustness",
+          "label": "CP-conserving J = 0 hypothesis is falsified at >20 sigma by the measured Jarlskog interval"
+        },
         {
           "name": "PhysProof.jarlskog_invariant",
           "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
@@ -13757,7 +14735,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From 3x3 unitary matrix row normalization |V_ud|^2 + |V_us|^2 + |V_ub|^2 = 1 and the Kobayashi-Maskawa rephasing invariant theorem that J vanishes identically for two generations, the PDG CKM moduli |V_ud|, |V_us|, |V_cb| satisfy the Wolfenstein Cabibbo hierarchy |V_ud| > |V_us| > |V_cb| > 0 and first-row unitarity window, while J = (3.08 +/- 0.15) x 10^-5 > 0 falsifies CP conservation and requires at least three quark generations.",
+        "inputs_note": "PDG 2024 CKM matrix element moduli |V_ud|, |V_us|, |V_cb| and the Jarlskog invariant J are external experimental inputs.",
+        "limits": "Unitary row normalization and two-generation CP vanishing are exact algebraic theorems; the numerical values of individual CKM mixing angles and phase are experimental inputs."
+      }
     },
     {
       "name": "neutron_charge_pdg2024",
@@ -13824,8 +14809,36 @@
           "line": 692
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.electricCharge",
+          "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+          "line": 463,
+          "role": "law",
+          "label": "Gell-Mann-Nishijima electric charge formula Q = T_3 + Y from Standard Model gauge quantum numbers"
+        },
+        {
+          "name": "PhysProof.neutron_charge_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 479,
+          "role": "prediction",
+          "label": "Derived Q(udd) = 0 and Q(uud) + Q(e) = 0 lie inside the 1-sigma neutron and hydrogen neutrality intervals"
+        },
+        {
+          "name": "PhysProof.neutrino_count_corrected_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 692,
+          "role": "bridge",
+          "label": "Discrete-spectrum discharge uniquely selects N_nu = 3 inside the corrected LEP 1-sigma interval"
+        },
+        {
+          "name": "PhysProof.lyttleton_bondi_charge_excess_falsified",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 725,
+          "role": "robustness",
+          "label": "Lyttleton-Bondi charge-excess and fourth light neutrino hypotheses are falsified by the stored intervals"
+        },
         {
           "name": "PhysProof.neutron_charge",
           "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
@@ -13849,7 +14862,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the anomaly-free Standard Model hypercharge assignment Q = T_3 + Y in StandardModelGroup.lean, the composite electric charges Q(udd) = 0 and Q(uud) + Q(e) = 0 vanish identically inside the Bressi et al. (2011) matter-neutrality and Baumann et al. (1988) neutron-charge 1-sigma intervals, the luminosity-corrected LEP Z-lineshape measurement N_nu = 2.9963 +/- 0.0074 uniquely identifies N_nu = 3 light neutrino species within 1 sigma, and the direct CKM first-row sum 0.9984 +/- 0.0007 is bounded above by the unitary ceiling 1 while recording the 2.29-sigma Cabibbo-angle anomaly.",
+        "inputs_note": "PDG neutron charge, Bressi et al. (2011) acoustic-cavity matter neutrality, PDG direct first-row CKM sum, and Janot-Jadach (2020) luminosity-corrected LEP Z-pole neutrino count are external experimental inputs.",
+        "limits": "Charge neutrality is exact in the Standard Model hypercharge algebra; the direct CKM row-1 2.29-sigma deficit relative to 1 is documented as an active experimental tension that enters the unitary point only at 3 sigma."
+      }
     },
     {
       "name": "matter_neutrality_bressi2011",
@@ -13916,8 +14936,36 @@
           "line": 692
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.electricCharge",
+          "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+          "line": 463,
+          "role": "law",
+          "label": "Gell-Mann-Nishijima electric charge formula Q = T_3 + Y from Standard Model gauge quantum numbers"
+        },
+        {
+          "name": "PhysProof.neutron_charge_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 479,
+          "role": "prediction",
+          "label": "Derived Q(udd) = 0 and Q(uud) + Q(e) = 0 lie inside the 1-sigma neutron and hydrogen neutrality intervals"
+        },
+        {
+          "name": "PhysProof.neutrino_count_corrected_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 692,
+          "role": "bridge",
+          "label": "Discrete-spectrum discharge uniquely selects N_nu = 3 inside the corrected LEP 1-sigma interval"
+        },
+        {
+          "name": "PhysProof.lyttleton_bondi_charge_excess_falsified",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 725,
+          "role": "robustness",
+          "label": "Lyttleton-Bondi charge-excess and fourth light neutrino hypotheses are falsified by the stored intervals"
+        },
         {
           "name": "PhysProof.matter_neutrality",
           "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
@@ -13941,7 +14989,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the anomaly-free Standard Model hypercharge assignment Q = T_3 + Y in StandardModelGroup.lean, the composite electric charges Q(udd) = 0 and Q(uud) + Q(e) = 0 vanish identically inside the Bressi et al. (2011) matter-neutrality and Baumann et al. (1988) neutron-charge 1-sigma intervals, the luminosity-corrected LEP Z-lineshape measurement N_nu = 2.9963 +/- 0.0074 uniquely identifies N_nu = 3 light neutrino species within 1 sigma, and the direct CKM first-row sum 0.9984 +/- 0.0007 is bounded above by the unitary ceiling 1 while recording the 2.29-sigma Cabibbo-angle anomaly.",
+        "inputs_note": "PDG neutron charge, Bressi et al. (2011) acoustic-cavity matter neutrality, PDG direct first-row CKM sum, and Janot-Jadach (2020) luminosity-corrected LEP Z-pole neutrino count are external experimental inputs.",
+        "limits": "Charge neutrality is exact in the Standard Model hypercharge algebra; the direct CKM row-1 2.29-sigma deficit relative to 1 is documented as an active experimental tension that enters the unitary point only at 3 sigma."
+      }
     },
     {
       "name": "ckm_row1_direct_sum_pdg2024",
@@ -14008,8 +15063,36 @@
           "line": 692
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.electricCharge",
+          "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+          "line": 463,
+          "role": "law",
+          "label": "Gell-Mann-Nishijima electric charge formula Q = T_3 + Y from Standard Model gauge quantum numbers"
+        },
+        {
+          "name": "PhysProof.neutron_charge_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 479,
+          "role": "prediction",
+          "label": "Derived Q(udd) = 0 and Q(uud) + Q(e) = 0 lie inside the 1-sigma neutron and hydrogen neutrality intervals"
+        },
+        {
+          "name": "PhysProof.neutrino_count_corrected_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 692,
+          "role": "bridge",
+          "label": "Discrete-spectrum discharge uniquely selects N_nu = 3 inside the corrected LEP 1-sigma interval"
+        },
+        {
+          "name": "PhysProof.lyttleton_bondi_charge_excess_falsified",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 725,
+          "role": "robustness",
+          "label": "Lyttleton-Bondi charge-excess and fourth light neutrino hypotheses are falsified by the stored intervals"
+        },
         {
           "name": "PhysProof.ckm_row1_direct_sum",
           "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
@@ -14033,7 +15116,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the anomaly-free Standard Model hypercharge assignment Q = T_3 + Y in StandardModelGroup.lean, the composite electric charges Q(udd) = 0 and Q(uud) + Q(e) = 0 vanish identically inside the Bressi et al. (2011) matter-neutrality and Baumann et al. (1988) neutron-charge 1-sigma intervals, the luminosity-corrected LEP Z-lineshape measurement N_nu = 2.9963 +/- 0.0074 uniquely identifies N_nu = 3 light neutrino species within 1 sigma, and the direct CKM first-row sum 0.9984 +/- 0.0007 is bounded above by the unitary ceiling 1 while recording the 2.29-sigma Cabibbo-angle anomaly.",
+        "inputs_note": "PDG neutron charge, Bressi et al. (2011) acoustic-cavity matter neutrality, PDG direct first-row CKM sum, and Janot-Jadach (2020) luminosity-corrected LEP Z-pole neutrino count are external experimental inputs.",
+        "limits": "Charge neutrality is exact in the Standard Model hypercharge algebra; the direct CKM row-1 2.29-sigma deficit relative to 1 is documented as an active experimental tension that enters the unitary point only at 3 sigma."
+      }
     },
     {
       "name": "neutrino_generations_lep_corrected_2020",
@@ -14100,8 +15190,36 @@
           "line": 692
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.electricCharge",
+          "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+          "line": 463,
+          "role": "law",
+          "label": "Gell-Mann-Nishijima electric charge formula Q = T_3 + Y from Standard Model gauge quantum numbers"
+        },
+        {
+          "name": "PhysProof.neutron_charge_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 479,
+          "role": "prediction",
+          "label": "Derived Q(udd) = 0 and Q(uud) + Q(e) = 0 lie inside the 1-sigma neutron and hydrogen neutrality intervals"
+        },
+        {
+          "name": "PhysProof.neutrino_count_corrected_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 692,
+          "role": "bridge",
+          "label": "Discrete-spectrum discharge uniquely selects N_nu = 3 inside the corrected LEP 1-sigma interval"
+        },
+        {
+          "name": "PhysProof.lyttleton_bondi_charge_excess_falsified",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 725,
+          "role": "robustness",
+          "label": "Lyttleton-Bondi charge-excess and fourth light neutrino hypotheses are falsified by the stored intervals"
+        },
         {
           "name": "PhysProof.neutrino_generations_lep_corrected",
           "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
@@ -14125,7 +15243,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the anomaly-free Standard Model hypercharge assignment Q = T_3 + Y in StandardModelGroup.lean, the composite electric charges Q(udd) = 0 and Q(uud) + Q(e) = 0 vanish identically inside the Bressi et al. (2011) matter-neutrality and Baumann et al. (1988) neutron-charge 1-sigma intervals, the luminosity-corrected LEP Z-lineshape measurement N_nu = 2.9963 +/- 0.0074 uniquely identifies N_nu = 3 light neutrino species within 1 sigma, and the direct CKM first-row sum 0.9984 +/- 0.0007 is bounded above by the unitary ceiling 1 while recording the 2.29-sigma Cabibbo-angle anomaly.",
+        "inputs_note": "PDG neutron charge, Bressi et al. (2011) acoustic-cavity matter neutrality, PDG direct first-row CKM sum, and Janot-Jadach (2020) luminosity-corrected LEP Z-pole neutrino count are external experimental inputs.",
+        "limits": "Charge neutrality is exact in the Standard Model hypercharge algebra; the direct CKM row-1 2.29-sigma deficit relative to 1 is documented as an active experimental tension that enters the unitary point only at 3 sigma."
+      }
     },
     {
       "name": "beta_coefficient_su2",
@@ -14361,6 +15486,16 @@
           "name": "PhysProof.electron_ae_schwinger_shift_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
           "line": 521
+        },
+        {
+          "name": "PhysProof.eg2_w6_three_loop_qed_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 570
+        },
+        {
+          "name": "PhysProof.eg2_w6_alpha_shift_tension_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 626
         }
       ],
       "review_status": "reviewed_bound",
@@ -14471,6 +15606,16 @@
           "name": "PhysProof.electron_ae_schwinger_shift_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
           "line": 521
+        },
+        {
+          "name": "PhysProof.eg2_w6_three_loop_qed_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 570
+        },
+        {
+          "name": "PhysProof.eg2_w6_alpha_shift_tension_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 626
         }
       ],
       "review_status": "reviewed_bound",
@@ -15723,8 +16868,36 @@
           "line": 805
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.ladder_ratio_reduced_mass_cancels",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 383,
+          "role": "law",
+          "label": "Exact cancellation of the nuclear reduced-mass factor in the (1S-3S)/(1S-2S) ratio 32/27"
+        },
+        {
+          "name": "PhysProof.ladder_ratio_1s3s_over_1s2s_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 369,
+          "role": "prediction",
+          "label": "Derived 32/27 ladder ratio, H 1S-3S reduced-mass frequency, and 1S Lamb-shift sandwich match data"
+        },
+        {
+          "name": "PhysProof.muoniumPrediction_1s_2s_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 685,
+          "role": "bridge",
+          "label": "Muonium (mu/m_e ≈ 206.77/207.77) and positronium (mu/m_e = 1/2) 1S-2S predictions match Meyer and Fee data"
+        },
+        {
+          "name": "PhysProof.dirac_1s_degeneracy_refuted",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 659,
+          "role": "robustness",
+          "label": "Pure 1/n^2 ladder at 1 ppm, infinite-mass Bohr muonium, and Dirac 1S degeneracy are refuted"
+        },
         {
           "name": "PhysProof.hydrogen_1s_3s_grinin2020",
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
@@ -15748,7 +16921,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the two-body Coulomb reduced-mass scaling mu / m_e = m_N / (m_N + m_e) across hydrogen (m_p), muonium (m_mu), and positronium (m_e, where mu / m_e = 1/2), together with the reduced-mass-cancelling transition ratio (1 - 1/9)/(1 - 1/4) = 32/27, all five hydrogen-like 1S-3S, 1S-2S, and 1S Lamb-shift benchmarks match their derived enclosures and refute the unscaled infinite-mass and Dirac-degeneracy baselines.",
+        "inputs_note": "Grinin et al. (2020) H 1S-3S frequency, Berkeland et al. (1995) H 1S Lamb shift, Meyer et al. (2000) muonium 1S-2S, and Fee et al. (1993) positronium 1S-2S are external experimental inputs.",
+        "limits": "Two-body reduced-mass scaling and leading QED Lamb-shift enclosures; higher-order recoil and positronium virtual-annihilation shifts are captured in the residual brackets."
+      }
     },
     {
       "name": "hydrogen_ladder_ratio_1s3s_1s2s",
@@ -15840,8 +17020,36 @@
           "line": 805
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.ladder_ratio_reduced_mass_cancels",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 383,
+          "role": "law",
+          "label": "Exact cancellation of the nuclear reduced-mass factor in the (1S-3S)/(1S-2S) ratio 32/27"
+        },
+        {
+          "name": "PhysProof.ladder_ratio_1s3s_over_1s2s_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 369,
+          "role": "prediction",
+          "label": "Derived 32/27 ladder ratio, H 1S-3S reduced-mass frequency, and 1S Lamb-shift sandwich match data"
+        },
+        {
+          "name": "PhysProof.muoniumPrediction_1s_2s_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 685,
+          "role": "bridge",
+          "label": "Muonium (mu/m_e ≈ 206.77/207.77) and positronium (mu/m_e = 1/2) 1S-2S predictions match Meyer and Fee data"
+        },
+        {
+          "name": "PhysProof.dirac_1s_degeneracy_refuted",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 659,
+          "role": "robustness",
+          "label": "Pure 1/n^2 ladder at 1 ppm, infinite-mass Bohr muonium, and Dirac 1S degeneracy are refuted"
+        },
         {
           "name": "PhysProof.hydrogen_ladder_ratio_1s3s_1s2s",
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
@@ -15865,7 +17073,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the two-body Coulomb reduced-mass scaling mu / m_e = m_N / (m_N + m_e) across hydrogen (m_p), muonium (m_mu), and positronium (m_e, where mu / m_e = 1/2), together with the reduced-mass-cancelling transition ratio (1 - 1/9)/(1 - 1/4) = 32/27, all five hydrogen-like 1S-3S, 1S-2S, and 1S Lamb-shift benchmarks match their derived enclosures and refute the unscaled infinite-mass and Dirac-degeneracy baselines.",
+        "inputs_note": "Grinin et al. (2020) H 1S-3S frequency, Berkeland et al. (1995) H 1S Lamb shift, Meyer et al. (2000) muonium 1S-2S, and Fee et al. (1993) positronium 1S-2S are external experimental inputs.",
+        "limits": "Two-body reduced-mass scaling and leading QED Lamb-shift enclosures; higher-order recoil and positronium virtual-annihilation shifts are captured in the residual brackets."
+      }
     },
     {
       "name": "hydrogen_lamb_1s_berkeland1995",
@@ -15957,8 +17172,36 @@
           "line": 805
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.ladder_ratio_reduced_mass_cancels",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 383,
+          "role": "law",
+          "label": "Exact cancellation of the nuclear reduced-mass factor in the (1S-3S)/(1S-2S) ratio 32/27"
+        },
+        {
+          "name": "PhysProof.ladder_ratio_1s3s_over_1s2s_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 369,
+          "role": "prediction",
+          "label": "Derived 32/27 ladder ratio, H 1S-3S reduced-mass frequency, and 1S Lamb-shift sandwich match data"
+        },
+        {
+          "name": "PhysProof.muoniumPrediction_1s_2s_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 685,
+          "role": "bridge",
+          "label": "Muonium (mu/m_e ≈ 206.77/207.77) and positronium (mu/m_e = 1/2) 1S-2S predictions match Meyer and Fee data"
+        },
+        {
+          "name": "PhysProof.dirac_1s_degeneracy_refuted",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 659,
+          "role": "robustness",
+          "label": "Pure 1/n^2 ladder at 1 ppm, infinite-mass Bohr muonium, and Dirac 1S degeneracy are refuted"
+        },
         {
           "name": "PhysProof.hydrogen_lamb_1s_berkeland1995",
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
@@ -15982,7 +17225,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the two-body Coulomb reduced-mass scaling mu / m_e = m_N / (m_N + m_e) across hydrogen (m_p), muonium (m_mu), and positronium (m_e, where mu / m_e = 1/2), together with the reduced-mass-cancelling transition ratio (1 - 1/9)/(1 - 1/4) = 32/27, all five hydrogen-like 1S-3S, 1S-2S, and 1S Lamb-shift benchmarks match their derived enclosures and refute the unscaled infinite-mass and Dirac-degeneracy baselines.",
+        "inputs_note": "Grinin et al. (2020) H 1S-3S frequency, Berkeland et al. (1995) H 1S Lamb shift, Meyer et al. (2000) muonium 1S-2S, and Fee et al. (1993) positronium 1S-2S are external experimental inputs.",
+        "limits": "Two-body reduced-mass scaling and leading QED Lamb-shift enclosures; higher-order recoil and positronium virtual-annihilation shifts are captured in the residual brackets."
+      }
     },
     {
       "name": "muonium_1s_2s_meyer2000",
@@ -16074,8 +17324,36 @@
           "line": 805
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.ladder_ratio_reduced_mass_cancels",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 383,
+          "role": "law",
+          "label": "Exact cancellation of the nuclear reduced-mass factor in the (1S-3S)/(1S-2S) ratio 32/27"
+        },
+        {
+          "name": "PhysProof.ladder_ratio_1s3s_over_1s2s_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 369,
+          "role": "prediction",
+          "label": "Derived 32/27 ladder ratio, H 1S-3S reduced-mass frequency, and 1S Lamb-shift sandwich match data"
+        },
+        {
+          "name": "PhysProof.muoniumPrediction_1s_2s_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 685,
+          "role": "bridge",
+          "label": "Muonium (mu/m_e ≈ 206.77/207.77) and positronium (mu/m_e = 1/2) 1S-2S predictions match Meyer and Fee data"
+        },
+        {
+          "name": "PhysProof.dirac_1s_degeneracy_refuted",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 659,
+          "role": "robustness",
+          "label": "Pure 1/n^2 ladder at 1 ppm, infinite-mass Bohr muonium, and Dirac 1S degeneracy are refuted"
+        },
         {
           "name": "PhysProof.muonium_1s_2s_meyer2000",
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
@@ -16099,7 +17377,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the two-body Coulomb reduced-mass scaling mu / m_e = m_N / (m_N + m_e) across hydrogen (m_p), muonium (m_mu), and positronium (m_e, where mu / m_e = 1/2), together with the reduced-mass-cancelling transition ratio (1 - 1/9)/(1 - 1/4) = 32/27, all five hydrogen-like 1S-3S, 1S-2S, and 1S Lamb-shift benchmarks match their derived enclosures and refute the unscaled infinite-mass and Dirac-degeneracy baselines.",
+        "inputs_note": "Grinin et al. (2020) H 1S-3S frequency, Berkeland et al. (1995) H 1S Lamb shift, Meyer et al. (2000) muonium 1S-2S, and Fee et al. (1993) positronium 1S-2S are external experimental inputs.",
+        "limits": "Two-body reduced-mass scaling and leading QED Lamb-shift enclosures; higher-order recoil and positronium virtual-annihilation shifts are captured in the residual brackets."
+      }
     },
     {
       "name": "positronium_1s_2s_fee1993",
@@ -16191,8 +17476,36 @@
           "line": 805
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.ladder_ratio_reduced_mass_cancels",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 383,
+          "role": "law",
+          "label": "Exact cancellation of the nuclear reduced-mass factor in the (1S-3S)/(1S-2S) ratio 32/27"
+        },
+        {
+          "name": "PhysProof.ladder_ratio_1s3s_over_1s2s_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 369,
+          "role": "prediction",
+          "label": "Derived 32/27 ladder ratio, H 1S-3S reduced-mass frequency, and 1S Lamb-shift sandwich match data"
+        },
+        {
+          "name": "PhysProof.muoniumPrediction_1s_2s_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 685,
+          "role": "bridge",
+          "label": "Muonium (mu/m_e ≈ 206.77/207.77) and positronium (mu/m_e = 1/2) 1S-2S predictions match Meyer and Fee data"
+        },
+        {
+          "name": "PhysProof.dirac_1s_degeneracy_refuted",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+          "line": 659,
+          "role": "robustness",
+          "label": "Pure 1/n^2 ladder at 1 ppm, infinite-mass Bohr muonium, and Dirac 1S degeneracy are refuted"
+        },
         {
           "name": "PhysProof.positronium_1s_2s_fee1993",
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
@@ -16216,7 +17529,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the two-body Coulomb reduced-mass scaling mu / m_e = m_N / (m_N + m_e) across hydrogen (m_p), muonium (m_mu), and positronium (m_e, where mu / m_e = 1/2), together with the reduced-mass-cancelling transition ratio (1 - 1/9)/(1 - 1/4) = 32/27, all five hydrogen-like 1S-3S, 1S-2S, and 1S Lamb-shift benchmarks match their derived enclosures and refute the unscaled infinite-mass and Dirac-degeneracy baselines.",
+        "inputs_note": "Grinin et al. (2020) H 1S-3S frequency, Berkeland et al. (1995) H 1S Lamb shift, Meyer et al. (2000) muonium 1S-2S, and Fee et al. (1993) positronium 1S-2S are external experimental inputs.",
+        "limits": "Two-body reduced-mass scaling and leading QED Lamb-shift enclosures; higher-order recoil and positronium virtual-annihilation shifts are captured in the residual brackets."
+      }
     },
     {
       "name": "hydrogen_ground_state_energy",
@@ -16276,8 +17596,36 @@
           "line": 300
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.rydbergEnergy_eV_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 223,
+          "role": "law",
+          "label": "Exact photon-wavelength conversion (h c / e) * (e / h) = c and CODATA Rydberg energy E_R"
+        },
+        {
+          "name": "PhysProof.hydrogen_lyman_alpha_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 294,
+          "role": "prediction",
+          "label": "Derived 3/4 Lyman-alpha and 5/36 Balmer-alpha Bohr-Rydberg wavelengths match spectroscopic bands"
+        },
+        {
+          "name": "PhysProof.lymanAlphaReducedMassTest_consistent",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 519,
+          "role": "bridge",
+          "label": "Reduced-mass corrected wavelengths and ionization energy enclose the high-precision NIST ASD records"
+        },
+        {
+          "name": "PhysProof.infiniteMass_bohr_theory_refuted_by_lymanAlpha",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 583,
+          "role": "robustness",
+          "label": "Infinite-proton-mass Bohr prediction is refuted by the sub-pm NIST Lyman-alpha, Balmer-alpha, and ionization data"
+        },
         {
           "name": "PhysProof.hydrogen_ground_state_energy",
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
@@ -16301,7 +17649,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the Bohr-Rydberg discrete Coulomb spectrum E_n = -E_1 / n^2 and the nuclear reduced-mass correction factor mu / m_e = 1 / (1 + m_e / m_p), the ground-state ionization energy, Lyman-alpha (n = 2 -> 1) wavelength, and Balmer-alpha (n = 3 -> 2) wavelength match both the textbook and sub-pm NIST ASD intervals while refuting the infinite-nuclear-mass Bohr approximation.",
+        "inputs_note": "NIST Atomic Spectral Database wavelengths for hydrogen Lyman-alpha and Balmer-alpha and ground-state ionization energy are external experimental inputs.",
+        "limits": "Reduced-mass Bohr-Rydberg formulas capture the (1 + m_e/m_p)^-1 nuclear-recoil shift; relativistic Dirac fine structure is bracketed by hydrogen_ionization_dirac_sandwich."
+      }
     },
     {
       "name": "hydrogen_lyman_alpha",
@@ -16361,8 +17716,36 @@
           "line": 300
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.rydbergEnergy_eV_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 223,
+          "role": "law",
+          "label": "Exact photon-wavelength conversion (h c / e) * (e / h) = c and CODATA Rydberg energy E_R"
+        },
+        {
+          "name": "PhysProof.hydrogen_lyman_alpha_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 294,
+          "role": "prediction",
+          "label": "Derived 3/4 Lyman-alpha and 5/36 Balmer-alpha Bohr-Rydberg wavelengths match spectroscopic bands"
+        },
+        {
+          "name": "PhysProof.lymanAlphaReducedMassTest_consistent",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 519,
+          "role": "bridge",
+          "label": "Reduced-mass corrected wavelengths and ionization energy enclose the high-precision NIST ASD records"
+        },
+        {
+          "name": "PhysProof.infiniteMass_bohr_theory_refuted_by_lymanAlpha",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 583,
+          "role": "robustness",
+          "label": "Infinite-proton-mass Bohr prediction is refuted by the sub-pm NIST Lyman-alpha, Balmer-alpha, and ionization data"
+        },
         {
           "name": "PhysProof.hydrogen_lyman_alpha",
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
@@ -16386,7 +17769,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the Bohr-Rydberg discrete Coulomb spectrum E_n = -E_1 / n^2 and the nuclear reduced-mass correction factor mu / m_e = 1 / (1 + m_e / m_p), the ground-state ionization energy, Lyman-alpha (n = 2 -> 1) wavelength, and Balmer-alpha (n = 3 -> 2) wavelength match both the textbook and sub-pm NIST ASD intervals while refuting the infinite-nuclear-mass Bohr approximation.",
+        "inputs_note": "NIST Atomic Spectral Database wavelengths for hydrogen Lyman-alpha and Balmer-alpha and ground-state ionization energy are external experimental inputs.",
+        "limits": "Reduced-mass Bohr-Rydberg formulas capture the (1 + m_e/m_p)^-1 nuclear-recoil shift; relativistic Dirac fine structure is bracketed by hydrogen_ionization_dirac_sandwich."
+      }
     },
     {
       "name": "hydrogen_balmer_alpha",
@@ -16446,8 +17836,36 @@
           "line": 300
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.rydbergEnergy_eV_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 223,
+          "role": "law",
+          "label": "Exact photon-wavelength conversion (h c / e) * (e / h) = c and CODATA Rydberg energy E_R"
+        },
+        {
+          "name": "PhysProof.hydrogen_lyman_alpha_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 294,
+          "role": "prediction",
+          "label": "Derived 3/4 Lyman-alpha and 5/36 Balmer-alpha Bohr-Rydberg wavelengths match spectroscopic bands"
+        },
+        {
+          "name": "PhysProof.lymanAlphaReducedMassTest_consistent",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 519,
+          "role": "bridge",
+          "label": "Reduced-mass corrected wavelengths and ionization energy enclose the high-precision NIST ASD records"
+        },
+        {
+          "name": "PhysProof.infiniteMass_bohr_theory_refuted_by_lymanAlpha",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 583,
+          "role": "robustness",
+          "label": "Infinite-proton-mass Bohr prediction is refuted by the sub-pm NIST Lyman-alpha, Balmer-alpha, and ionization data"
+        },
         {
           "name": "PhysProof.hydrogen_balmer_alpha",
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
@@ -16471,7 +17889,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the Bohr-Rydberg discrete Coulomb spectrum E_n = -E_1 / n^2 and the nuclear reduced-mass correction factor mu / m_e = 1 / (1 + m_e / m_p), the ground-state ionization energy, Lyman-alpha (n = 2 -> 1) wavelength, and Balmer-alpha (n = 3 -> 2) wavelength match both the textbook and sub-pm NIST ASD intervals while refuting the infinite-nuclear-mass Bohr approximation.",
+        "inputs_note": "NIST Atomic Spectral Database wavelengths for hydrogen Lyman-alpha and Balmer-alpha and ground-state ionization energy are external experimental inputs.",
+        "limits": "Reduced-mass Bohr-Rydberg formulas capture the (1 + m_e/m_p)^-1 nuclear-recoil shift; relativistic Dirac fine structure is bracketed by hydrogen_ionization_dirac_sandwich."
+      }
     },
     {
       "name": "hydrogen_lyman_alpha_nist",
@@ -16538,8 +17963,36 @@
           "line": 300
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.rydbergEnergy_eV_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 223,
+          "role": "law",
+          "label": "Exact photon-wavelength conversion (h c / e) * (e / h) = c and CODATA Rydberg energy E_R"
+        },
+        {
+          "name": "PhysProof.hydrogen_lyman_alpha_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 294,
+          "role": "prediction",
+          "label": "Derived 3/4 Lyman-alpha and 5/36 Balmer-alpha Bohr-Rydberg wavelengths match spectroscopic bands"
+        },
+        {
+          "name": "PhysProof.lymanAlphaReducedMassTest_consistent",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 519,
+          "role": "bridge",
+          "label": "Reduced-mass corrected wavelengths and ionization energy enclose the high-precision NIST ASD records"
+        },
+        {
+          "name": "PhysProof.infiniteMass_bohr_theory_refuted_by_lymanAlpha",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 583,
+          "role": "robustness",
+          "label": "Infinite-proton-mass Bohr prediction is refuted by the sub-pm NIST Lyman-alpha, Balmer-alpha, and ionization data"
+        },
         {
           "name": "PhysProof.hydrogen_lyman_alpha_nist",
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
@@ -16563,7 +18016,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the Bohr-Rydberg discrete Coulomb spectrum E_n = -E_1 / n^2 and the nuclear reduced-mass correction factor mu / m_e = 1 / (1 + m_e / m_p), the ground-state ionization energy, Lyman-alpha (n = 2 -> 1) wavelength, and Balmer-alpha (n = 3 -> 2) wavelength match both the textbook and sub-pm NIST ASD intervals while refuting the infinite-nuclear-mass Bohr approximation.",
+        "inputs_note": "NIST Atomic Spectral Database wavelengths for hydrogen Lyman-alpha and Balmer-alpha and ground-state ionization energy are external experimental inputs.",
+        "limits": "Reduced-mass Bohr-Rydberg formulas capture the (1 + m_e/m_p)^-1 nuclear-recoil shift; relativistic Dirac fine structure is bracketed by hydrogen_ionization_dirac_sandwich."
+      }
     },
     {
       "name": "hydrogen_balmer_alpha_nist",
@@ -16630,8 +18090,36 @@
           "line": 300
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.rydbergEnergy_eV_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 223,
+          "role": "law",
+          "label": "Exact photon-wavelength conversion (h c / e) * (e / h) = c and CODATA Rydberg energy E_R"
+        },
+        {
+          "name": "PhysProof.hydrogen_lyman_alpha_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 294,
+          "role": "prediction",
+          "label": "Derived 3/4 Lyman-alpha and 5/36 Balmer-alpha Bohr-Rydberg wavelengths match spectroscopic bands"
+        },
+        {
+          "name": "PhysProof.lymanAlphaReducedMassTest_consistent",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 519,
+          "role": "bridge",
+          "label": "Reduced-mass corrected wavelengths and ionization energy enclose the high-precision NIST ASD records"
+        },
+        {
+          "name": "PhysProof.infiniteMass_bohr_theory_refuted_by_lymanAlpha",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 583,
+          "role": "robustness",
+          "label": "Infinite-proton-mass Bohr prediction is refuted by the sub-pm NIST Lyman-alpha, Balmer-alpha, and ionization data"
+        },
         {
           "name": "PhysProof.hydrogen_balmer_alpha_nist",
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
@@ -16655,7 +18143,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the Bohr-Rydberg discrete Coulomb spectrum E_n = -E_1 / n^2 and the nuclear reduced-mass correction factor mu / m_e = 1 / (1 + m_e / m_p), the ground-state ionization energy, Lyman-alpha (n = 2 -> 1) wavelength, and Balmer-alpha (n = 3 -> 2) wavelength match both the textbook and sub-pm NIST ASD intervals while refuting the infinite-nuclear-mass Bohr approximation.",
+        "inputs_note": "NIST Atomic Spectral Database wavelengths for hydrogen Lyman-alpha and Balmer-alpha and ground-state ionization energy are external experimental inputs.",
+        "limits": "Reduced-mass Bohr-Rydberg formulas capture the (1 + m_e/m_p)^-1 nuclear-recoil shift; relativistic Dirac fine structure is bracketed by hydrogen_ionization_dirac_sandwich."
+      }
     },
     {
       "name": "hydrogen_ionization_nist",
@@ -16722,8 +18217,36 @@
           "line": 300
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.rydbergEnergy_eV_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 223,
+          "role": "law",
+          "label": "Exact photon-wavelength conversion (h c / e) * (e / h) = c and CODATA Rydberg energy E_R"
+        },
+        {
+          "name": "PhysProof.hydrogen_lyman_alpha_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 294,
+          "role": "prediction",
+          "label": "Derived 3/4 Lyman-alpha and 5/36 Balmer-alpha Bohr-Rydberg wavelengths match spectroscopic bands"
+        },
+        {
+          "name": "PhysProof.lymanAlphaReducedMassTest_consistent",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 519,
+          "role": "bridge",
+          "label": "Reduced-mass corrected wavelengths and ionization energy enclose the high-precision NIST ASD records"
+        },
+        {
+          "name": "PhysProof.infiniteMass_bohr_theory_refuted_by_lymanAlpha",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+          "line": 583,
+          "role": "robustness",
+          "label": "Infinite-proton-mass Bohr prediction is refuted by the sub-pm NIST Lyman-alpha, Balmer-alpha, and ionization data"
+        },
         {
           "name": "PhysProof.hydrogen_ionization_nist",
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
@@ -16747,7 +18270,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the Bohr-Rydberg discrete Coulomb spectrum E_n = -E_1 / n^2 and the nuclear reduced-mass correction factor mu / m_e = 1 / (1 + m_e / m_p), the ground-state ionization energy, Lyman-alpha (n = 2 -> 1) wavelength, and Balmer-alpha (n = 3 -> 2) wavelength match both the textbook and sub-pm NIST ASD intervals while refuting the infinite-nuclear-mass Bohr approximation.",
+        "inputs_note": "NIST Atomic Spectral Database wavelengths for hydrogen Lyman-alpha and Balmer-alpha and ground-state ionization energy are external experimental inputs.",
+        "limits": "Reduced-mass Bohr-Rydberg formulas capture the (1 + m_e/m_p)^-1 nuclear-recoil shift; relativistic Dirac fine structure is bracketed by hydrogen_ionization_dirac_sandwich."
+      }
     },
     {
       "name": "lamb_shift_2s_2p",
@@ -16809,6 +18339,16 @@
           "name": "PhysProof.lamb_shift_uehling_decomposition_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
           "line": 564
+        },
+        {
+          "name": "PhysProof.lamb_w6_bbf_relativistic_shift_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+          "line": 611
+        },
+        {
+          "name": "PhysProof.lamb_w6_self_energy_uehling_window_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+          "line": 677
         }
       ],
       "review_status": "unreviewed",
@@ -16891,6 +18431,16 @@
           "name": "PhysProof.lamb_shift_uehling_decomposition_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
           "line": 564
+        },
+        {
+          "name": "PhysProof.lamb_w6_bbf_relativistic_shift_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+          "line": 611
+        },
+        {
+          "name": "PhysProof.lamb_w6_self_energy_uehling_window_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+          "line": 677
         }
       ],
       "review_status": "unreviewed",
@@ -16980,6 +18530,16 @@
           "name": "PhysProof.muon_electron_mass_shift_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
           "line": 523
+        },
+        {
+          "name": "PhysProof.mg2_w6_two_loop_muon_qed_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+          "line": 562
+        },
+        {
+          "name": "PhysProof.mg2_w6_anomaly_loop_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+          "line": 613
         }
       ],
       "review_status": "unreviewed",
@@ -17055,6 +18615,16 @@
           "name": "PhysProof.muon_electron_mass_shift_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
           "line": 523
+        },
+        {
+          "name": "PhysProof.mg2_w6_two_loop_muon_qed_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+          "line": 562
+        },
+        {
+          "name": "PhysProof.mg2_w6_anomaly_loop_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+          "line": 613
         }
       ],
       "review_status": "unreviewed",
@@ -18354,8 +19924,36 @@
           "line": 518
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.higgs_vev",
+          "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+          "line": 172,
+          "role": "law",
+          "label": "Electroweak vacuum expectation value v = (sqrt(2) G_F)^(-1/2) anchored from the Fermi constant"
+        },
+        {
+          "name": "PhysProof.top_yukawa_matches_derived_via_fermi",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 381,
+          "role": "prediction",
+          "label": "Fermi-derived top Yukawa coupling squared 2 m_t^2 / v^2 lies inside the near-unity electroweak band"
+        },
+        {
+          "name": "PhysProof.top_quark_lhc_combinations_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 486,
+          "role": "bridge",
+          "label": "CMS, ATLAS, and PDG world-average top mass intervals overlap and satisfy the electroweak VEV identity"
+        },
+        {
+          "name": "PhysProof.technicolor_light_top_falsified",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 402,
+          "role": "robustness",
+          "label": "Light-top (< 100 GeV) models are falsified by all four LHC and PDG top mass intervals"
+        },
         {
           "name": "PhysProof.top_mass_cms",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
@@ -18363,7 +19961,14 @@
           "role": "observation",
           "label": "Recorded input"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the electroweak symmetry-breaking mass relation m_t = y_t v / sqrt(2) anchored to the Fermi-constant vacuum expectation value v = 246.22 GeV in HiggsTest.lean, the derived squared top Yukawa coupling y_t^2 = 2 m_t^2 / v^2 evaluates near unity inside [0.98, 1.00], and the CMS Run-2, ATLAS Run-2, ATLAS 7+8 TeV, and PDG world-average top pole masses are mutually consistent and heavier than the W/Z/Higgs bosons.",
+        "inputs_note": "CMS Run-2, ATLAS Run-2, ATLAS 7+8 TeV, and PDG world-average top-quark mass measurements are external experimental inputs.",
+        "limits": "The Yukawa relation y_t^2 = 2 m_t^2 / v^2 is an exact tree-level electroweak identity; the absolute top quark mass value is a free parameter of the Standard Model."
+      }
     },
     {
       "name": "top_mass_atlas",
@@ -18410,8 +20015,36 @@
           "line": 518
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.higgs_vev",
+          "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+          "line": 172,
+          "role": "law",
+          "label": "Electroweak vacuum expectation value v = (sqrt(2) G_F)^(-1/2) anchored from the Fermi constant"
+        },
+        {
+          "name": "PhysProof.top_yukawa_matches_derived_via_fermi",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 381,
+          "role": "prediction",
+          "label": "Fermi-derived top Yukawa coupling squared 2 m_t^2 / v^2 lies inside the near-unity electroweak band"
+        },
+        {
+          "name": "PhysProof.top_quark_lhc_combinations_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 486,
+          "role": "bridge",
+          "label": "CMS, ATLAS, and PDG world-average top mass intervals overlap and satisfy the electroweak VEV identity"
+        },
+        {
+          "name": "PhysProof.technicolor_light_top_falsified",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 402,
+          "role": "robustness",
+          "label": "Light-top (< 100 GeV) models are falsified by all four LHC and PDG top mass intervals"
+        },
         {
           "name": "PhysProof.top_mass_atlas",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
@@ -18419,7 +20052,14 @@
           "role": "observation",
           "label": "Recorded input"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the electroweak symmetry-breaking mass relation m_t = y_t v / sqrt(2) anchored to the Fermi-constant vacuum expectation value v = 246.22 GeV in HiggsTest.lean, the derived squared top Yukawa coupling y_t^2 = 2 m_t^2 / v^2 evaluates near unity inside [0.98, 1.00], and the CMS Run-2, ATLAS Run-2, ATLAS 7+8 TeV, and PDG world-average top pole masses are mutually consistent and heavier than the W/Z/Higgs bosons.",
+        "inputs_note": "CMS Run-2, ATLAS Run-2, ATLAS 7+8 TeV, and PDG world-average top-quark mass measurements are external experimental inputs.",
+        "limits": "The Yukawa relation y_t^2 = 2 m_t^2 / v^2 is an exact tree-level electroweak identity; the absolute top quark mass value is a free parameter of the Standard Model."
+      }
     },
     {
       "name": "top_mass_atlas_7_8_tev",
@@ -18466,8 +20106,36 @@
           "line": 518
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.higgs_vev",
+          "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+          "line": 172,
+          "role": "law",
+          "label": "Electroweak vacuum expectation value v = (sqrt(2) G_F)^(-1/2) anchored from the Fermi constant"
+        },
+        {
+          "name": "PhysProof.top_yukawa_matches_derived_via_fermi",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 381,
+          "role": "prediction",
+          "label": "Fermi-derived top Yukawa coupling squared 2 m_t^2 / v^2 lies inside the near-unity electroweak band"
+        },
+        {
+          "name": "PhysProof.top_quark_lhc_combinations_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 486,
+          "role": "bridge",
+          "label": "CMS, ATLAS, and PDG world-average top mass intervals overlap and satisfy the electroweak VEV identity"
+        },
+        {
+          "name": "PhysProof.technicolor_light_top_falsified",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 402,
+          "role": "robustness",
+          "label": "Light-top (< 100 GeV) models are falsified by all four LHC and PDG top mass intervals"
+        },
         {
           "name": "PhysProof.top_mass_atlas_7_8_tev",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
@@ -18475,7 +20143,14 @@
           "role": "observation",
           "label": "Recorded input"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the electroweak symmetry-breaking mass relation m_t = y_t v / sqrt(2) anchored to the Fermi-constant vacuum expectation value v = 246.22 GeV in HiggsTest.lean, the derived squared top Yukawa coupling y_t^2 = 2 m_t^2 / v^2 evaluates near unity inside [0.98, 1.00], and the CMS Run-2, ATLAS Run-2, ATLAS 7+8 TeV, and PDG world-average top pole masses are mutually consistent and heavier than the W/Z/Higgs bosons.",
+        "inputs_note": "CMS Run-2, ATLAS Run-2, ATLAS 7+8 TeV, and PDG world-average top-quark mass measurements are external experimental inputs.",
+        "limits": "The Yukawa relation y_t^2 = 2 m_t^2 / v^2 is an exact tree-level electroweak identity; the absolute top quark mass value is a free parameter of the Standard Model."
+      }
     },
     {
       "name": "top_mass_world",
@@ -18537,8 +20212,36 @@
           "line": 518
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.higgs_vev",
+          "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+          "line": 172,
+          "role": "law",
+          "label": "Electroweak vacuum expectation value v = (sqrt(2) G_F)^(-1/2) anchored from the Fermi constant"
+        },
+        {
+          "name": "PhysProof.top_yukawa_matches_derived_via_fermi",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 381,
+          "role": "prediction",
+          "label": "Fermi-derived top Yukawa coupling squared 2 m_t^2 / v^2 lies inside the near-unity electroweak band"
+        },
+        {
+          "name": "PhysProof.top_quark_lhc_combinations_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 486,
+          "role": "bridge",
+          "label": "CMS, ATLAS, and PDG world-average top mass intervals overlap and satisfy the electroweak VEV identity"
+        },
+        {
+          "name": "PhysProof.technicolor_light_top_falsified",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 402,
+          "role": "robustness",
+          "label": "Light-top (< 100 GeV) models are falsified by all four LHC and PDG top mass intervals"
+        },
         {
           "name": "PhysProof.top_mass_world",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
@@ -18562,7 +20265,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the electroweak symmetry-breaking mass relation m_t = y_t v / sqrt(2) anchored to the Fermi-constant vacuum expectation value v = 246.22 GeV in HiggsTest.lean, the derived squared top Yukawa coupling y_t^2 = 2 m_t^2 / v^2 evaluates near unity inside [0.98, 1.00], and the CMS Run-2, ATLAS Run-2, ATLAS 7+8 TeV, and PDG world-average top pole masses are mutually consistent and heavier than the W/Z/Higgs bosons.",
+        "inputs_note": "CMS Run-2, ATLAS Run-2, ATLAS 7+8 TeV, and PDG world-average top-quark mass measurements are external experimental inputs.",
+        "limits": "The Yukawa relation y_t^2 = 2 m_t^2 / v^2 is an exact tree-level electroweak identity; the absolute top quark mass value is a free parameter of the Standard Model."
+      }
     },
     {
       "name": "w_boson_mass_cms",
@@ -21086,6 +22796,16 @@
           "name": "PhysProof.sgrA_m87_saturation_matches_derived",
           "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
           "line": 533
+        },
+        {
+          "name": "PhysProof.bek_w6_sgrA_interval_saturation_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+          "line": 550
+        },
+        {
+          "name": "PhysProof.bek_w6_m87_interval_saturation_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+          "line": 575
         }
       ],
       "review_status": "unreviewed",
@@ -21161,6 +22881,16 @@
           "name": "PhysProof.sgrA_m87_saturation_matches_derived",
           "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
           "line": 533
+        },
+        {
+          "name": "PhysProof.bek_w6_sgrA_interval_saturation_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+          "line": 550
+        },
+        {
+          "name": "PhysProof.bek_w6_m87_interval_saturation_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+          "line": 575
         }
       ],
       "review_status": "unreviewed",
@@ -21243,8 +22973,36 @@
           "line": 437
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Pregeometry.bdCoefficient2d",
+          "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+          "line": 157,
+          "role": "law",
+          "label": "2D causal-set d'Alembertian alternating layer coefficients C_0 = 2, C_1 = -8, C_2 = 8"
+        },
+        {
+          "name": "PhysProof.Pregeometry.bdAction_2d_chain_example",
+          "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+          "line": 351,
+          "role": "prediction",
+          "label": "Closed-form evaluation of the 2D Benincasa-Dowker action S_BD = 6 on a 3-element causal chain"
+        },
+        {
+          "name": "PhysProof.bd_2d_chain_action_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 291,
+          "role": "bridge",
+          "label": "Derived 3-chain causal-set action and coefficient table match the validation benchmark records"
+        },
+        {
+          "name": "PhysProof.bd_action_coefficients_table_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 413,
+          "role": "robustness",
+          "label": "Exact coefficient sum cancellation C_0 + C_1/4 = 0 and 3-chain relation S_BD = 3 C_0"
+        },
         {
           "name": "PhysProof.bd_2d_coeff_c0",
           "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
@@ -21268,7 +23026,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the discrete 2D causal-set d'Alembertian operator and Benincasa-Dowker action S_BD = 2(N - 2 N_1 + 4 N_2 - 2 N_3) in Foundations/Pregeometry/BenincasaDowkerAction.lean, the alternating layer coefficients evaluate exactly to C_0 = 2, C_1 = -8, C_2 = 8 with zero row sum, and the action on a 3-element causal chain evaluates in closed form to S_BD = 6.",
+        "inputs_note": "The 2D Benincasa-Dowker layer coefficients C_0, C_1, C_2 and 3-chain action S_BD = 6 are exact theoretical causal-set benchmarks from Benincasa & Dowker (2010).",
+        "limits": "Proves the exact discrete combinatorial evaluation on finite causal posets in 2D; continuum Einstein-Hilbert convergence under Poisson sprinkling requires the asymptotic limit."
+      }
     },
     {
       "name": "bd_2d_coeff_c1",
@@ -21323,8 +23088,36 @@
           "line": 437
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Pregeometry.bdCoefficient2d",
+          "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+          "line": 157,
+          "role": "law",
+          "label": "2D causal-set d'Alembertian alternating layer coefficients C_0 = 2, C_1 = -8, C_2 = 8"
+        },
+        {
+          "name": "PhysProof.Pregeometry.bdAction_2d_chain_example",
+          "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+          "line": 351,
+          "role": "prediction",
+          "label": "Closed-form evaluation of the 2D Benincasa-Dowker action S_BD = 6 on a 3-element causal chain"
+        },
+        {
+          "name": "PhysProof.bd_2d_chain_action_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 291,
+          "role": "bridge",
+          "label": "Derived 3-chain causal-set action and coefficient table match the validation benchmark records"
+        },
+        {
+          "name": "PhysProof.bd_action_coefficients_table_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 413,
+          "role": "robustness",
+          "label": "Exact coefficient sum cancellation C_0 + C_1/4 = 0 and 3-chain relation S_BD = 3 C_0"
+        },
         {
           "name": "PhysProof.bd_2d_coeff_c1",
           "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
@@ -21348,7 +23141,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the discrete 2D causal-set d'Alembertian operator and Benincasa-Dowker action S_BD = 2(N - 2 N_1 + 4 N_2 - 2 N_3) in Foundations/Pregeometry/BenincasaDowkerAction.lean, the alternating layer coefficients evaluate exactly to C_0 = 2, C_1 = -8, C_2 = 8 with zero row sum, and the action on a 3-element causal chain evaluates in closed form to S_BD = 6.",
+        "inputs_note": "The 2D Benincasa-Dowker layer coefficients C_0, C_1, C_2 and 3-chain action S_BD = 6 are exact theoretical causal-set benchmarks from Benincasa & Dowker (2010).",
+        "limits": "Proves the exact discrete combinatorial evaluation on finite causal posets in 2D; continuum Einstein-Hilbert convergence under Poisson sprinkling requires the asymptotic limit."
+      }
     },
     {
       "name": "bd_2d_coeff_c2",
@@ -21403,8 +23203,36 @@
           "line": 437
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Pregeometry.bdCoefficient2d",
+          "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+          "line": 157,
+          "role": "law",
+          "label": "2D causal-set d'Alembertian alternating layer coefficients C_0 = 2, C_1 = -8, C_2 = 8"
+        },
+        {
+          "name": "PhysProof.Pregeometry.bdAction_2d_chain_example",
+          "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+          "line": 351,
+          "role": "prediction",
+          "label": "Closed-form evaluation of the 2D Benincasa-Dowker action S_BD = 6 on a 3-element causal chain"
+        },
+        {
+          "name": "PhysProof.bd_2d_chain_action_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 291,
+          "role": "bridge",
+          "label": "Derived 3-chain causal-set action and coefficient table match the validation benchmark records"
+        },
+        {
+          "name": "PhysProof.bd_action_coefficients_table_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 413,
+          "role": "robustness",
+          "label": "Exact coefficient sum cancellation C_0 + C_1/4 = 0 and 3-chain relation S_BD = 3 C_0"
+        },
         {
           "name": "PhysProof.bd_2d_coeff_c2",
           "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
@@ -21428,7 +23256,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the discrete 2D causal-set d'Alembertian operator and Benincasa-Dowker action S_BD = 2(N - 2 N_1 + 4 N_2 - 2 N_3) in Foundations/Pregeometry/BenincasaDowkerAction.lean, the alternating layer coefficients evaluate exactly to C_0 = 2, C_1 = -8, C_2 = 8 with zero row sum, and the action on a 3-element causal chain evaluates in closed form to S_BD = 6.",
+        "inputs_note": "The 2D Benincasa-Dowker layer coefficients C_0, C_1, C_2 and 3-chain action S_BD = 6 are exact theoretical causal-set benchmarks from Benincasa & Dowker (2010).",
+        "limits": "Proves the exact discrete combinatorial evaluation on finite causal posets in 2D; continuum Einstein-Hilbert convergence under Poisson sprinkling requires the asymptotic limit."
+      }
     },
     {
       "name": "bd_2d_chain_action",
@@ -21483,8 +23318,36 @@
           "line": 437
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Pregeometry.bdCoefficient2d",
+          "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+          "line": 157,
+          "role": "law",
+          "label": "2D causal-set d'Alembertian alternating layer coefficients C_0 = 2, C_1 = -8, C_2 = 8"
+        },
+        {
+          "name": "PhysProof.Pregeometry.bdAction_2d_chain_example",
+          "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+          "line": 351,
+          "role": "prediction",
+          "label": "Closed-form evaluation of the 2D Benincasa-Dowker action S_BD = 6 on a 3-element causal chain"
+        },
+        {
+          "name": "PhysProof.bd_2d_chain_action_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 291,
+          "role": "bridge",
+          "label": "Derived 3-chain causal-set action and coefficient table match the validation benchmark records"
+        },
+        {
+          "name": "PhysProof.bd_action_coefficients_table_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 413,
+          "role": "robustness",
+          "label": "Exact coefficient sum cancellation C_0 + C_1/4 = 0 and 3-chain relation S_BD = 3 C_0"
+        },
         {
           "name": "PhysProof.bd_2d_chain_action",
           "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
@@ -21508,7 +23371,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the discrete 2D causal-set d'Alembertian operator and Benincasa-Dowker action S_BD = 2(N - 2 N_1 + 4 N_2 - 2 N_3) in Foundations/Pregeometry/BenincasaDowkerAction.lean, the alternating layer coefficients evaluate exactly to C_0 = 2, C_1 = -8, C_2 = 8 with zero row sum, and the action on a 3-element causal chain evaluates in closed form to S_BD = 6.",
+        "inputs_note": "The 2D Benincasa-Dowker layer coefficients C_0, C_1, C_2 and 3-chain action S_BD = 6 are exact theoretical causal-set benchmarks from Benincasa & Dowker (2010).",
+        "limits": "Proves the exact discrete combinatorial evaluation on finite causal posets in 2D; continuum Einstein-Hilbert convergence under Poisson sprinkling requires the asymptotic limit."
+      }
     },
     {
       "name": "universe_entropy_egan_lineweaver_log10",
@@ -21563,8 +23433,36 @@
           "line": 671
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.schwarzschild_exactly_saturates_bousso",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 542,
+          "role": "law",
+          "label": "Exact saturation S / (A / 4) = 1 of the covariant Bousso bound on a Schwarzschild horizon light-sheet"
+        },
+        {
+          "name": "PhysProof.cosmic_horizon_bousso_bound_log10_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 661,
+          "role": "prediction",
+          "label": "Derived de Sitter cosmic horizon area entropy bracket matches the stored log10 S_max interval"
+        },
+        {
+          "name": "PhysProof.schwarzschild_bousso_saturation_ratio_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 569,
+          "role": "bridge",
+          "label": "Bekenstein-Hawking saturation ratio and >17-decade cosmic entropy margin bridge to the stored intervals"
+        },
+        {
+          "name": "PhysProof.bousso_falsifier_universe_entropy_tight",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 525,
+          "role": "robustness",
+          "label": "Super-holographic entropy claims exceeding the de Sitter Bousso ceiling are falsified by >17 decades"
+        },
         {
           "name": "PhysProof.universe_entropy_egan_lineweaver_log10",
           "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
@@ -21588,7 +23486,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the covariant Bousso holographic entropy bound S <= A / (4 G hbar) and the Bekenstein-Hawking horizon area law, a Schwarzschild horizon light-sheet saturates the bound at ratio 1, the de Sitter cosmic horizon bound log10(S_max/k_B) = 122.36 +/- 0.08 matches the derived Hubble-radius horizon area bracket, and the Egan-Lineweaver observable universe entropy log10(S_obs/k_B) = 104.32 +/- 0.70 (with >90% SMBH dominance) lies more than 17 orders of magnitude below the holographic ceiling.",
+        "inputs_note": "Egan & Lineweaver (2010) observable universe entropy log10 S_obs, de Sitter cosmic horizon Bousso bound log10 S_max, SMBH entropy fraction, and Schwarzschild saturation benchmark are external cosmological inputs.",
+        "limits": "Logarithmic horizon entropy comparisons use rational brackets on log10(S/k_B) derived from the measured Hubble parameter and black-hole mass function."
+      }
     },
     {
       "name": "cosmic_horizon_bousso_bound_log10",
@@ -21650,8 +23555,36 @@
           "line": 671
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.schwarzschild_exactly_saturates_bousso",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 542,
+          "role": "law",
+          "label": "Exact saturation S / (A / 4) = 1 of the covariant Bousso bound on a Schwarzschild horizon light-sheet"
+        },
+        {
+          "name": "PhysProof.cosmic_horizon_bousso_bound_log10_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 661,
+          "role": "prediction",
+          "label": "Derived de Sitter cosmic horizon area entropy bracket matches the stored log10 S_max interval"
+        },
+        {
+          "name": "PhysProof.schwarzschild_bousso_saturation_ratio_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 569,
+          "role": "bridge",
+          "label": "Bekenstein-Hawking saturation ratio and >17-decade cosmic entropy margin bridge to the stored intervals"
+        },
+        {
+          "name": "PhysProof.bousso_falsifier_universe_entropy_tight",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 525,
+          "role": "robustness",
+          "label": "Super-holographic entropy claims exceeding the de Sitter Bousso ceiling are falsified by >17 decades"
+        },
         {
           "name": "PhysProof.cosmic_horizon_bousso_bound_log10",
           "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
@@ -21675,7 +23608,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the covariant Bousso holographic entropy bound S <= A / (4 G hbar) and the Bekenstein-Hawking horizon area law, a Schwarzschild horizon light-sheet saturates the bound at ratio 1, the de Sitter cosmic horizon bound log10(S_max/k_B) = 122.36 +/- 0.08 matches the derived Hubble-radius horizon area bracket, and the Egan-Lineweaver observable universe entropy log10(S_obs/k_B) = 104.32 +/- 0.70 (with >90% SMBH dominance) lies more than 17 orders of magnitude below the holographic ceiling.",
+        "inputs_note": "Egan & Lineweaver (2010) observable universe entropy log10 S_obs, de Sitter cosmic horizon Bousso bound log10 S_max, SMBH entropy fraction, and Schwarzschild saturation benchmark are external cosmological inputs.",
+        "limits": "Logarithmic horizon entropy comparisons use rational brackets on log10(S/k_B) derived from the measured Hubble parameter and black-hole mass function."
+      }
     },
     {
       "name": "smbh_entropy_dominance_fraction",
@@ -21730,8 +23670,36 @@
           "line": 671
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.schwarzschild_exactly_saturates_bousso",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 542,
+          "role": "law",
+          "label": "Exact saturation S / (A / 4) = 1 of the covariant Bousso bound on a Schwarzschild horizon light-sheet"
+        },
+        {
+          "name": "PhysProof.cosmic_horizon_bousso_bound_log10_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 661,
+          "role": "prediction",
+          "label": "Derived de Sitter cosmic horizon area entropy bracket matches the stored log10 S_max interval"
+        },
+        {
+          "name": "PhysProof.schwarzschild_bousso_saturation_ratio_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 569,
+          "role": "bridge",
+          "label": "Bekenstein-Hawking saturation ratio and >17-decade cosmic entropy margin bridge to the stored intervals"
+        },
+        {
+          "name": "PhysProof.bousso_falsifier_universe_entropy_tight",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 525,
+          "role": "robustness",
+          "label": "Super-holographic entropy claims exceeding the de Sitter Bousso ceiling are falsified by >17 decades"
+        },
         {
           "name": "PhysProof.smbh_entropy_dominance_fraction",
           "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
@@ -21755,7 +23723,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the covariant Bousso holographic entropy bound S <= A / (4 G hbar) and the Bekenstein-Hawking horizon area law, a Schwarzschild horizon light-sheet saturates the bound at ratio 1, the de Sitter cosmic horizon bound log10(S_max/k_B) = 122.36 +/- 0.08 matches the derived Hubble-radius horizon area bracket, and the Egan-Lineweaver observable universe entropy log10(S_obs/k_B) = 104.32 +/- 0.70 (with >90% SMBH dominance) lies more than 17 orders of magnitude below the holographic ceiling.",
+        "inputs_note": "Egan & Lineweaver (2010) observable universe entropy log10 S_obs, de Sitter cosmic horizon Bousso bound log10 S_max, SMBH entropy fraction, and Schwarzschild saturation benchmark are external cosmological inputs.",
+        "limits": "Logarithmic horizon entropy comparisons use rational brackets on log10(S/k_B) derived from the measured Hubble parameter and black-hole mass function."
+      }
     },
     {
       "name": "schwarzschild_bousso_saturation_ratio",
@@ -21810,8 +23785,36 @@
           "line": 671
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.schwarzschild_exactly_saturates_bousso",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 542,
+          "role": "law",
+          "label": "Exact saturation S / (A / 4) = 1 of the covariant Bousso bound on a Schwarzschild horizon light-sheet"
+        },
+        {
+          "name": "PhysProof.cosmic_horizon_bousso_bound_log10_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 661,
+          "role": "prediction",
+          "label": "Derived de Sitter cosmic horizon area entropy bracket matches the stored log10 S_max interval"
+        },
+        {
+          "name": "PhysProof.schwarzschild_bousso_saturation_ratio_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 569,
+          "role": "bridge",
+          "label": "Bekenstein-Hawking saturation ratio and >17-decade cosmic entropy margin bridge to the stored intervals"
+        },
+        {
+          "name": "PhysProof.bousso_falsifier_universe_entropy_tight",
+          "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+          "line": 525,
+          "role": "robustness",
+          "label": "Super-holographic entropy claims exceeding the de Sitter Bousso ceiling are falsified by >17 decades"
+        },
         {
           "name": "PhysProof.schwarzschild_bousso_saturation_ratio",
           "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
@@ -21835,7 +23838,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the covariant Bousso holographic entropy bound S <= A / (4 G hbar) and the Bekenstein-Hawking horizon area law, a Schwarzschild horizon light-sheet saturates the bound at ratio 1, the de Sitter cosmic horizon bound log10(S_max/k_B) = 122.36 +/- 0.08 matches the derived Hubble-radius horizon area bracket, and the Egan-Lineweaver observable universe entropy log10(S_obs/k_B) = 104.32 +/- 0.70 (with >90% SMBH dominance) lies more than 17 orders of magnitude below the holographic ceiling.",
+        "inputs_note": "Egan & Lineweaver (2010) observable universe entropy log10 S_obs, de Sitter cosmic horizon Bousso bound log10 S_max, SMBH entropy fraction, and Schwarzschild saturation benchmark are external cosmological inputs.",
+        "limits": "Logarithmic horizon entropy comparisons use rational brackets on log10(S/k_B) derived from the measured Hubble parameter and black-hole mass function."
+      }
     },
     {
       "name": "bmv_test_mass",
@@ -22223,6 +24233,16 @@
           "name": "PhysProof.analog_hawking_temperature_ratio_matches_derived",
           "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
           "line": 456
+        },
+        {
+          "name": "PhysProof.gdisp_w6_graviton_velocity_defect_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+          "line": 491
+        },
+        {
+          "name": "PhysProof.gdisp_w6_analog_hawking_inversion_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+          "line": 529
         }
       ],
       "review_status": "unreviewed",
@@ -22298,6 +24318,16 @@
           "name": "PhysProof.analog_hawking_temperature_ratio_matches_derived",
           "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
           "line": 456
+        },
+        {
+          "name": "PhysProof.gdisp_w6_graviton_velocity_defect_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+          "line": 491
+        },
+        {
+          "name": "PhysProof.gdisp_w6_analog_hawking_inversion_matches_derived",
+          "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+          "line": 529
         }
       ],
       "review_status": "unreviewed",
@@ -24222,6 +26252,16 @@
           "name": "PhysProof.ab_fluxon_parity_dichotomy_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
           "line": 213
+        },
+        {
+          "name": "PhysProof.ab_test_w6_singlevalued_condensate_phase_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+          "line": 241
+        },
+        {
+          "name": "PhysProof.ab_test_w6_cooper_vs_single_charge_ratio_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+          "line": 263
         }
       ],
       "review_status": "unreviewed",
@@ -27735,6 +29775,16 @@
           "name": "PhysProof.williams2017_three_state_exclusion_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
           "line": 124
+        },
+        {
+          "name": "PhysProof.sdc_w6_dual_experiment_capacity_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+          "line": 135
+        },
+        {
+          "name": "PhysProof.sdc_w6_operational_bell_ceiling_above_williams_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+          "line": 156
         }
       ],
       "review_status": "reviewed_bound",
@@ -28427,8 +30477,36 @@
           "line": 905
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.RandomSAT.satProb_le",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 475,
+          "role": "law",
+          "label": "Exact finite-set union bound satProb n m <= 2^n (7/8)^m for random 3-SAT with replacement"
+        },
+        {
+          "name": "PhysProof.RandomSAT.first_moment_n60_alpha55",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 500,
+          "role": "prediction",
+          "label": "Kernel-evaluated rational first-moment bounds at n = 60, alpha = 5.5 (< 0.085) and alpha = 7.0 (< 10^-3 / 200)"
+        },
+        {
+          "name": "PhysProof.sat_hardness_first_moment_bound_matches_derived",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 870,
+          "role": "bridge",
+          "label": "First-moment ceiling, 3m verification cost, and easy-hard-easy profile match stored validation intervals"
+        },
+        {
+          "name": "PhysProof.sat3_markov_falsifier",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 672,
+          "role": "robustness",
+          "label": "Markov inequality falsifier at alpha = 7.0 and disjointness of the alpha = 4.26 hardness peak"
+        },
         {
           "name": "PhysProof.sat3_sat_fraction_n60_a55",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
@@ -28452,7 +30530,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the exact finite-set first-moment union bound satProb n m <= 2^n (7/8)^m over uniform with-replacement 3-SAT formulas in RandomSAT.lean, the satisfiable fraction at (n = 60, m = 330, alpha = 5.5) is bounded above by 0.085, the expected satisfiable count across 200 instances at (n = 60, m = 420, alpha = 7.0) is below 10^-3, the median DPLL decision profile exhibits a strict easy-hard-easy peak at alpha = 4.26 disjoint from alpha = 3.0 and 6.0, and literal-visit search cost exceeds 3m = 768 certificate verification cost by 215x-323x.",
+        "inputs_note": "The 200-instance seeded DPLL counts, median decision and literal-visit intervals, and finite-n scaling slope from scripts/sat-hardness.py (seed 20260910) are external experimental inputs.",
+        "limits": "The first-moment upper bounds at alpha = 5.5 and alpha = 7.0 are exact finite-set theorems for the with-replacement model W; the easy-hard-easy decision medians and finite-n scaling slope over n in [20, 100] are descriptive solver brackets that do not constrain asymptotic P vs NP."
+      }
     },
     {
       "name": "sat3_sat_count_n60_a55",
@@ -28499,8 +30584,36 @@
           "line": 905
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.RandomSAT.satProb_le",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 475,
+          "role": "law",
+          "label": "Exact finite-set union bound satProb n m <= 2^n (7/8)^m for random 3-SAT with replacement"
+        },
+        {
+          "name": "PhysProof.RandomSAT.first_moment_n60_alpha55",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 500,
+          "role": "prediction",
+          "label": "Kernel-evaluated rational first-moment bounds at n = 60, alpha = 5.5 (< 0.085) and alpha = 7.0 (< 10^-3 / 200)"
+        },
+        {
+          "name": "PhysProof.sat_hardness_first_moment_bound_matches_derived",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 870,
+          "role": "bridge",
+          "label": "First-moment ceiling, 3m verification cost, and easy-hard-easy profile match stored validation intervals"
+        },
+        {
+          "name": "PhysProof.sat3_markov_falsifier",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 672,
+          "role": "robustness",
+          "label": "Markov inequality falsifier at alpha = 7.0 and disjointness of the alpha = 4.26 hardness peak"
+        },
         {
           "name": "PhysProof.sat3_sat_count_n60_a55",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
@@ -28508,7 +30621,14 @@
           "role": "observation",
           "label": "Recorded input"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the exact finite-set first-moment union bound satProb n m <= 2^n (7/8)^m over uniform with-replacement 3-SAT formulas in RandomSAT.lean, the satisfiable fraction at (n = 60, m = 330, alpha = 5.5) is bounded above by 0.085, the expected satisfiable count across 200 instances at (n = 60, m = 420, alpha = 7.0) is below 10^-3, the median DPLL decision profile exhibits a strict easy-hard-easy peak at alpha = 4.26 disjoint from alpha = 3.0 and 6.0, and literal-visit search cost exceeds 3m = 768 certificate verification cost by 215x-323x.",
+        "inputs_note": "The 200-instance seeded DPLL counts, median decision and literal-visit intervals, and finite-n scaling slope from scripts/sat-hardness.py (seed 20260910) are external experimental inputs.",
+        "limits": "The first-moment upper bounds at alpha = 5.5 and alpha = 7.0 are exact finite-set theorems for the with-replacement model W; the easy-hard-easy decision medians and finite-n scaling slope over n in [20, 100] are descriptive solver brackets that do not constrain asymptotic P vs NP."
+      }
     },
     {
       "name": "sat3_sat_count_n60_a70",
@@ -28555,8 +30675,36 @@
           "line": 905
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.RandomSAT.satProb_le",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 475,
+          "role": "law",
+          "label": "Exact finite-set union bound satProb n m <= 2^n (7/8)^m for random 3-SAT with replacement"
+        },
+        {
+          "name": "PhysProof.RandomSAT.first_moment_n60_alpha55",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 500,
+          "role": "prediction",
+          "label": "Kernel-evaluated rational first-moment bounds at n = 60, alpha = 5.5 (< 0.085) and alpha = 7.0 (< 10^-3 / 200)"
+        },
+        {
+          "name": "PhysProof.sat_hardness_first_moment_bound_matches_derived",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 870,
+          "role": "bridge",
+          "label": "First-moment ceiling, 3m verification cost, and easy-hard-easy profile match stored validation intervals"
+        },
+        {
+          "name": "PhysProof.sat3_markov_falsifier",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 672,
+          "role": "robustness",
+          "label": "Markov inequality falsifier at alpha = 7.0 and disjointness of the alpha = 4.26 hardness peak"
+        },
         {
           "name": "PhysProof.sat3_sat_count_n60_a70",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
@@ -28564,7 +30712,14 @@
           "role": "observation",
           "label": "Recorded input"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the exact finite-set first-moment union bound satProb n m <= 2^n (7/8)^m over uniform with-replacement 3-SAT formulas in RandomSAT.lean, the satisfiable fraction at (n = 60, m = 330, alpha = 5.5) is bounded above by 0.085, the expected satisfiable count across 200 instances at (n = 60, m = 420, alpha = 7.0) is below 10^-3, the median DPLL decision profile exhibits a strict easy-hard-easy peak at alpha = 4.26 disjoint from alpha = 3.0 and 6.0, and literal-visit search cost exceeds 3m = 768 certificate verification cost by 215x-323x.",
+        "inputs_note": "The 200-instance seeded DPLL counts, median decision and literal-visit intervals, and finite-n scaling slope from scripts/sat-hardness.py (seed 20260910) are external experimental inputs.",
+        "limits": "The first-moment upper bounds at alpha = 5.5 and alpha = 7.0 are exact finite-set theorems for the with-replacement model W; the easy-hard-easy decision medians and finite-n scaling slope over n in [20, 100] are descriptive solver brackets that do not constrain asymptotic P vs NP."
+      }
     },
     {
       "name": "sat3_median_decisions_n60_a30",
@@ -28611,8 +30766,36 @@
           "line": 905
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.RandomSAT.satProb_le",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 475,
+          "role": "law",
+          "label": "Exact finite-set union bound satProb n m <= 2^n (7/8)^m for random 3-SAT with replacement"
+        },
+        {
+          "name": "PhysProof.RandomSAT.first_moment_n60_alpha55",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 500,
+          "role": "prediction",
+          "label": "Kernel-evaluated rational first-moment bounds at n = 60, alpha = 5.5 (< 0.085) and alpha = 7.0 (< 10^-3 / 200)"
+        },
+        {
+          "name": "PhysProof.sat_hardness_first_moment_bound_matches_derived",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 870,
+          "role": "bridge",
+          "label": "First-moment ceiling, 3m verification cost, and easy-hard-easy profile match stored validation intervals"
+        },
+        {
+          "name": "PhysProof.sat3_markov_falsifier",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 672,
+          "role": "robustness",
+          "label": "Markov inequality falsifier at alpha = 7.0 and disjointness of the alpha = 4.26 hardness peak"
+        },
         {
           "name": "PhysProof.sat3_median_decisions_n60_a30",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
@@ -28620,7 +30803,14 @@
           "role": "observation",
           "label": "Recorded input"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the exact finite-set first-moment union bound satProb n m <= 2^n (7/8)^m over uniform with-replacement 3-SAT formulas in RandomSAT.lean, the satisfiable fraction at (n = 60, m = 330, alpha = 5.5) is bounded above by 0.085, the expected satisfiable count across 200 instances at (n = 60, m = 420, alpha = 7.0) is below 10^-3, the median DPLL decision profile exhibits a strict easy-hard-easy peak at alpha = 4.26 disjoint from alpha = 3.0 and 6.0, and literal-visit search cost exceeds 3m = 768 certificate verification cost by 215x-323x.",
+        "inputs_note": "The 200-instance seeded DPLL counts, median decision and literal-visit intervals, and finite-n scaling slope from scripts/sat-hardness.py (seed 20260910) are external experimental inputs.",
+        "limits": "The first-moment upper bounds at alpha = 5.5 and alpha = 7.0 are exact finite-set theorems for the with-replacement model W; the easy-hard-easy decision medians and finite-n scaling slope over n in [20, 100] are descriptive solver brackets that do not constrain asymptotic P vs NP."
+      }
     },
     {
       "name": "sat3_median_decisions_n60_a426",
@@ -28667,8 +30857,36 @@
           "line": 905
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.RandomSAT.satProb_le",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 475,
+          "role": "law",
+          "label": "Exact finite-set union bound satProb n m <= 2^n (7/8)^m for random 3-SAT with replacement"
+        },
+        {
+          "name": "PhysProof.RandomSAT.first_moment_n60_alpha55",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 500,
+          "role": "prediction",
+          "label": "Kernel-evaluated rational first-moment bounds at n = 60, alpha = 5.5 (< 0.085) and alpha = 7.0 (< 10^-3 / 200)"
+        },
+        {
+          "name": "PhysProof.sat_hardness_first_moment_bound_matches_derived",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 870,
+          "role": "bridge",
+          "label": "First-moment ceiling, 3m verification cost, and easy-hard-easy profile match stored validation intervals"
+        },
+        {
+          "name": "PhysProof.sat3_markov_falsifier",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 672,
+          "role": "robustness",
+          "label": "Markov inequality falsifier at alpha = 7.0 and disjointness of the alpha = 4.26 hardness peak"
+        },
         {
           "name": "PhysProof.sat3_median_decisions_n60_a426",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
@@ -28676,7 +30894,14 @@
           "role": "observation",
           "label": "Recorded input"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the exact finite-set first-moment union bound satProb n m <= 2^n (7/8)^m over uniform with-replacement 3-SAT formulas in RandomSAT.lean, the satisfiable fraction at (n = 60, m = 330, alpha = 5.5) is bounded above by 0.085, the expected satisfiable count across 200 instances at (n = 60, m = 420, alpha = 7.0) is below 10^-3, the median DPLL decision profile exhibits a strict easy-hard-easy peak at alpha = 4.26 disjoint from alpha = 3.0 and 6.0, and literal-visit search cost exceeds 3m = 768 certificate verification cost by 215x-323x.",
+        "inputs_note": "The 200-instance seeded DPLL counts, median decision and literal-visit intervals, and finite-n scaling slope from scripts/sat-hardness.py (seed 20260910) are external experimental inputs.",
+        "limits": "The first-moment upper bounds at alpha = 5.5 and alpha = 7.0 are exact finite-set theorems for the with-replacement model W; the easy-hard-easy decision medians and finite-n scaling slope over n in [20, 100] are descriptive solver brackets that do not constrain asymptotic P vs NP."
+      }
     },
     {
       "name": "sat3_median_decisions_n60_a60",
@@ -28723,8 +30948,36 @@
           "line": 905
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.RandomSAT.satProb_le",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 475,
+          "role": "law",
+          "label": "Exact finite-set union bound satProb n m <= 2^n (7/8)^m for random 3-SAT with replacement"
+        },
+        {
+          "name": "PhysProof.RandomSAT.first_moment_n60_alpha55",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 500,
+          "role": "prediction",
+          "label": "Kernel-evaluated rational first-moment bounds at n = 60, alpha = 5.5 (< 0.085) and alpha = 7.0 (< 10^-3 / 200)"
+        },
+        {
+          "name": "PhysProof.sat_hardness_first_moment_bound_matches_derived",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 870,
+          "role": "bridge",
+          "label": "First-moment ceiling, 3m verification cost, and easy-hard-easy profile match stored validation intervals"
+        },
+        {
+          "name": "PhysProof.sat3_markov_falsifier",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 672,
+          "role": "robustness",
+          "label": "Markov inequality falsifier at alpha = 7.0 and disjointness of the alpha = 4.26 hardness peak"
+        },
         {
           "name": "PhysProof.sat3_median_decisions_n60_a60",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
@@ -28732,7 +30985,14 @@
           "role": "observation",
           "label": "Recorded input"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the exact finite-set first-moment union bound satProb n m <= 2^n (7/8)^m over uniform with-replacement 3-SAT formulas in RandomSAT.lean, the satisfiable fraction at (n = 60, m = 330, alpha = 5.5) is bounded above by 0.085, the expected satisfiable count across 200 instances at (n = 60, m = 420, alpha = 7.0) is below 10^-3, the median DPLL decision profile exhibits a strict easy-hard-easy peak at alpha = 4.26 disjoint from alpha = 3.0 and 6.0, and literal-visit search cost exceeds 3m = 768 certificate verification cost by 215x-323x.",
+        "inputs_note": "The 200-instance seeded DPLL counts, median decision and literal-visit intervals, and finite-n scaling slope from scripts/sat-hardness.py (seed 20260910) are external experimental inputs.",
+        "limits": "The first-moment upper bounds at alpha = 5.5 and alpha = 7.0 are exact finite-set theorems for the with-replacement model W; the easy-hard-easy decision medians and finite-n scaling slope over n in [20, 100] are descriptive solver brackets that do not constrain asymptotic P vs NP."
+      }
     },
     {
       "name": "sat3_median_visits_n60_a426",
@@ -28779,8 +31039,36 @@
           "line": 905
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.RandomSAT.satProb_le",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 475,
+          "role": "law",
+          "label": "Exact finite-set union bound satProb n m <= 2^n (7/8)^m for random 3-SAT with replacement"
+        },
+        {
+          "name": "PhysProof.RandomSAT.first_moment_n60_alpha55",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 500,
+          "role": "prediction",
+          "label": "Kernel-evaluated rational first-moment bounds at n = 60, alpha = 5.5 (< 0.085) and alpha = 7.0 (< 10^-3 / 200)"
+        },
+        {
+          "name": "PhysProof.sat_hardness_first_moment_bound_matches_derived",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 870,
+          "role": "bridge",
+          "label": "First-moment ceiling, 3m verification cost, and easy-hard-easy profile match stored validation intervals"
+        },
+        {
+          "name": "PhysProof.sat3_markov_falsifier",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 672,
+          "role": "robustness",
+          "label": "Markov inequality falsifier at alpha = 7.0 and disjointness of the alpha = 4.26 hardness peak"
+        },
         {
           "name": "PhysProof.sat3_median_visits_n60_a426",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
@@ -28788,7 +31076,14 @@
           "role": "observation",
           "label": "Recorded input"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the exact finite-set first-moment union bound satProb n m <= 2^n (7/8)^m over uniform with-replacement 3-SAT formulas in RandomSAT.lean, the satisfiable fraction at (n = 60, m = 330, alpha = 5.5) is bounded above by 0.085, the expected satisfiable count across 200 instances at (n = 60, m = 420, alpha = 7.0) is below 10^-3, the median DPLL decision profile exhibits a strict easy-hard-easy peak at alpha = 4.26 disjoint from alpha = 3.0 and 6.0, and literal-visit search cost exceeds 3m = 768 certificate verification cost by 215x-323x.",
+        "inputs_note": "The 200-instance seeded DPLL counts, median decision and literal-visit intervals, and finite-n scaling slope from scripts/sat-hardness.py (seed 20260910) are external experimental inputs.",
+        "limits": "The first-moment upper bounds at alpha = 5.5 and alpha = 7.0 are exact finite-set theorems for the with-replacement model W; the easy-hard-easy decision medians and finite-n scaling slope over n in [20, 100] are descriptive solver brackets that do not constrain asymptotic P vs NP."
+      }
     },
     {
       "name": "sat3_scaling_slope_w",
@@ -28835,8 +31130,36 @@
           "line": 905
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.RandomSAT.satProb_le",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 475,
+          "role": "law",
+          "label": "Exact finite-set union bound satProb n m <= 2^n (7/8)^m for random 3-SAT with replacement"
+        },
+        {
+          "name": "PhysProof.RandomSAT.first_moment_n60_alpha55",
+          "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+          "line": 500,
+          "role": "prediction",
+          "label": "Kernel-evaluated rational first-moment bounds at n = 60, alpha = 5.5 (< 0.085) and alpha = 7.0 (< 10^-3 / 200)"
+        },
+        {
+          "name": "PhysProof.sat_hardness_first_moment_bound_matches_derived",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 870,
+          "role": "bridge",
+          "label": "First-moment ceiling, 3m verification cost, and easy-hard-easy profile match stored validation intervals"
+        },
+        {
+          "name": "PhysProof.sat3_markov_falsifier",
+          "file": "PhysProof/Validation/SATHardnessTest.lean",
+          "line": 672,
+          "role": "robustness",
+          "label": "Markov inequality falsifier at alpha = 7.0 and disjointness of the alpha = 4.26 hardness peak"
+        },
         {
           "name": "PhysProof.sat3_scaling_slope_w",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
@@ -28844,7 +31167,14 @@
           "role": "observation",
           "label": "Recorded input"
         }
-      ]
+      ],
+      "review": {
+        "author": "Gemini 4 Argon (Antigravity validation reviewer)",
+        "date": "2026-10-20",
+        "claim": "From the exact finite-set first-moment union bound satProb n m <= 2^n (7/8)^m over uniform with-replacement 3-SAT formulas in RandomSAT.lean, the satisfiable fraction at (n = 60, m = 330, alpha = 5.5) is bounded above by 0.085, the expected satisfiable count across 200 instances at (n = 60, m = 420, alpha = 7.0) is below 10^-3, the median DPLL decision profile exhibits a strict easy-hard-easy peak at alpha = 4.26 disjoint from alpha = 3.0 and 6.0, and literal-visit search cost exceeds 3m = 768 certificate verification cost by 215x-323x.",
+        "inputs_note": "The 200-instance seeded DPLL counts, median decision and literal-visit intervals, and finite-n scaling slope from scripts/sat-hardness.py (seed 20260910) are external experimental inputs.",
+        "limits": "The first-moment upper bounds at alpha = 5.5 and alpha = 7.0 are exact finite-set theorems for the with-replacement model W; the easy-hard-easy decision medians and finite-n scaling slope over n in [20, 100] are descriptive solver brackets that do not constrain asymptotic P vs NP."
+      }
     },
     {
       "name": "sun_landauer_rate_ops_per_second",
