@@ -137,6 +137,34 @@ theorem pw_cond_w6_coarse_clock_normalization_matches_derived (θ : ℝ) :
       forgottenClockProb singlet (Real.pi / 2) 0 + forgottenClockProb singlet 0 0 = 1 :=
   coarse_clock_nonzero_denominators θ
 
+/-- Derived V-polarization conditional fringe contrast, H/V complementarity, and half clock mass. -/
+theorem pw_cond_s987_vertical_branch_contrast_and_complementarity_matches_derived (θ : ℝ) :
+    readoutContrast (fun φ => conditionalProb singlet (clockKet φ) 1) =
+      (page_wootters_qm_ceiling.value : ℝ) ∧
+    conditionalProb singlet (clockKet θ) 0 + conditionalProb singlet (clockKet θ) 1 =
+      (page_wootters_qm_ceiling.value : ℝ) ∧
+    clockMass singlet (clockKet θ) = 1 / 2 := by
+  refine ⟨?_, ?_, singlet_clockMass θ⟩
+  · norm_num [readoutContrast, singlet_prob_V, page_wootters_qm_ceiling]
+  · rw [(conditional_distribution θ).2.2, page_wootters_qm_ceiling_value]
+
+/-- Derived separable stationary zero-contrast control, unequal-generator fidelity loss,
+    and 1σ ceiling bound. -/
+theorem pw_cond_s987_separable_stationary_vs_unequal_generator_matches_derived (θ : ℝ) :
+    evolve (rotation θ) (rotation θ) productEigen = productEigen ∧
+    readoutContrast (fun φ => conditionalProb productEigen (clockKet φ) 0) = 0 ∧
+    fidelity singlet (evolve (rotation (Real.pi / 2)) (rotation 0) singlet) = 0 ∧
+    (moreva_2014_external_visibility.value : ℝ) +
+      (moreva_2014_external_visibility.uncertainty : ℝ) ≤
+      readoutContrast (fun φ => conditionalProb singlet (clockKet φ) 0) := by
+  refine ⟨productEigen_stationary θ, ?_, unequal_generator_control.2, ?_⟩
+  · rw [readoutContrast,
+      (stationary_product_control (Real.pi / 2) 0).2.2.2,
+      (stationary_product_control 0 0).2.2.2]
+    norm_num
+  · rw [ideal_contrast_matches_preserved_ceiling]
+    exact moreva_dual_observer_long_chain_via_qm_ceiling.1
+
 example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
   norm_num [readoutContrast]
 
@@ -146,6 +174,8 @@ example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
 #check pw_coarse_clock_erasure_matches_derived
 #check pw_cond_w6_fringe_extrema_and_stationarity_matches_derived
 #check pw_cond_w6_coarse_clock_normalization_matches_derived
+#check pw_cond_s987_vertical_branch_contrast_and_complementarity_matches_derived
+#check pw_cond_s987_separable_stationary_vs_unequal_generator_matches_derived
 
 assert_pure_kernel contrast_range
 assert_pure_kernel ideal_fringe_extrema
@@ -157,6 +187,8 @@ assert_pure_kernel pw_ideal_contrast_ceiling_matches_derived
 assert_pure_kernel pw_coarse_clock_erasure_matches_derived
 assert_pure_kernel pw_cond_w6_fringe_extrema_and_stationarity_matches_derived
 assert_pure_kernel pw_cond_w6_coarse_clock_normalization_matches_derived
+assert_pure_kernel pw_cond_s987_vertical_branch_contrast_and_complementarity_matches_derived
+assert_pure_kernel pw_cond_s987_separable_stationary_vs_unequal_generator_matches_derived
 
 end
 
