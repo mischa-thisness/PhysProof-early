@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-21T03:22:07.364635+00:00",
-  "source_revision": "3dc5ac15f705b1848bfdc3b8dc295fd8fd95cdda",
+  "generated_at": "2026-10-21T09:51:13.336319+00:00",
+  "source_revision": "8cec2199a881374a71da7e18ff1398b16f0ef013",
   "session_activity": {
     "status": "available",
     "items": [
@@ -1499,7 +1499,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "3dc5ac15f705b1848bfdc3b8dc295fd8fd95cdda",
+      "to_revision": "8cec2199a881374a71da7e18ff1398b16f0ef013",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1511,7 +1511,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "3dc5ac15f705b1848bfdc3b8dc295fd8fd95cdda",
+          "to_revision": "8cec2199a881374a71da7e18ff1398b16f0ef013",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1669,19 +1669,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "3dc5ac15f705b1848bfdc3b8dc295fd8fd95cdda",
+      "revision": "8cec2199a881374a71da7e18ff1398b16f0ef013",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
-      "lean_source_unchanged": true,
-      "fingerprint": "2d25fec9edb28bf1dbfa47d31bbb10abe1399f9ff007be8dcf12ba7ef412a05d"
+      "lean_source_unchanged": false,
+      "fingerprint": "153ca05437c1be5e9042983f81fd9d5aa519a66b83ab73e1bc8484e5e9af06a0"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-17T12:53:59Z",
-      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current 4ead6b20eeac).",
+      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current bd16fd1e8278).",
       "fingerprint": "e257be9881859f264100ed175c418ac21f88c0fe1dc02217361304da8f05a5b3",
-      "current_fingerprint": "4ead6b20eeac351e898ffd1c4562677abb6a0468f9fa4fbab9008d7b57b0dd51"
+      "current_fingerprint": "bd16fd1e8278b4e87550b5381ffd20360883a97caedc3ff61dedf6d6e6d075ac"
     },
     "publication": {
       "status": "stale",
@@ -1697,7 +1697,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-21T03:17:07.527512+00:00",
+      "recorded_at": "2026-10-21T09:46:46.445136+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1711,16 +1711,16 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 11438
+      "excluded_unresolved_consumers": 11577
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 481,
+    "review_lag_commits": 487,
     "fingerprints": {
-      "lean_sources": "2d25fec9edb28bf1dbfa47d31bbb10abe1399f9ff007be8dcf12ba7ef412a05d",
-      "census": "8cef6febea7e8843f367cf1555821e66eba11525059fc5335e0cf5f7f0234925",
+      "lean_sources": "153ca05437c1be5e9042983f81fd9d5aa519a66b83ab73e1bc8484e5e9af06a0",
+      "census": "3aa178f8b5be719a67b7121e46e8c7409511d5eda1cf465c2571788ca4b5cc2e",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

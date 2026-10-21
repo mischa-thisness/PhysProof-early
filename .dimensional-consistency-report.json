@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-21T03:20:43.457882+00:00",
+  "generated": "2026-10-21T09:49:50.141906+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -636,6 +636,45 @@
       "statement_preview": "(\u2200 f \u2208 gw250114_f_220.interval, \u2200 tau \u2208 gw250114_tau_220.interval, ringdown_w5_qnmCycles f tau \u2208 Set.Icc (905022 / 1000000 : \u211d) (1158168 / 1000000))"
     },
     {
+      "decl": "gw250114_qnm_220_period_and_damping_rate_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 561,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_f_220 [frequency], gw250114_tau_220 [time_]",
+      "tags": [
+        "frequency",
+        "time_"
+      ],
+      "statement_preview": "ringdown_w4_wavePeriod (gw250114_f_220.value : \u211d) < (gw250114_tau_220.value : \u211d)"
+    },
+    {
+      "decl": "gw250114_qnm_220_period_and_damping_rate_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 561,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_f_220 [frequency], gw250114_tau_220 [time_]",
+      "tags": [
+        "frequency",
+        "time_"
+      ],
+      "statement_preview": "ringdown_w4_dampingRate (gw250114_tau_220.value : \u211d) < (gw250114_f_220.value : \u211d)"
+    },
+    {
+      "decl": "gw250114_qnm_220_period_and_damping_rate_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 561,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_f_220 [frequency], gw250114_tau_220 [time_]",
+      "tags": [
+        "frequency",
+        "time_"
+      ],
+      "statement_preview": "ringdown_w5_qnmCycles (gw250114_f_220.value : \u211d) (gw250114_tau_220.value : \u211d) * ringdown_w4_wavePeriod (gw250114_f_220.value : \u211d) = (gw250114_tau_220.value : \u211d)"
+    },
+    {
       "decl": "proton_mass_chain_exact_gap",
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
       "line": 612,
@@ -803,6 +842,32 @@
         "energy"
       ],
       "statement_preview": "wboson_w5_custodialRho w_boson_mass_cms.value z_boson_mass_pdg.value weak_mixing_angle_pdg.value \u2208 Set.Icc (1010 / 1000 : \u211d) (1011 / 1000)"
+    },
+    {
+      "decl": "bousso_bekenstein_astro_smbh_saturation_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+      "line": 786,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: schwarzschild_bousso_saturation_ratio [dimensionless], sgrA_mass [mass_] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "mass_"
+      ],
+      "statement_preview": "bekensteinHawkingEntropy (sgrA_mass.value : \u211d) / (schwarzschildHorizonArea (sgrA_mass.value : \u211d) / 4) = (schwarzschild_bousso_saturation_ratio.value : \u211d)"
+    },
+    {
+      "decl": "bousso_bekenstein_astro_smbh_saturation_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+      "line": 786,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: m87_mass [mass_], schwarzschild_bousso_saturation_ratio [dimensionless] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "mass_"
+      ],
+      "statement_preview": "bekensteinHawkingEntropy (m87_mass.value : \u211d) / (schwarzschildHorizonArea (m87_mass.value : \u211d) / 4) = (schwarzschild_bousso_saturation_ratio.value : \u211d)"
     },
     {
       "decl": "liv_grb221009a_time_delay_matches_derived",
@@ -1651,15 +1716,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 18884,
+    "statements_scanned": 18946,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 149,
+    "findings_total": 154,
     "by_severity": {
-      "medium": 48,
-      "high": 26,
+      "medium": 50,
+      "high": 29,
       "informational": 75
     },
-    "gating_findings": 26
+    "gating_findings": 29
   }
 }

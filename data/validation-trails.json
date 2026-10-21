@@ -47,13 +47,17 @@
       ],
       "inputs": {
         "PhysProof/Physics/Quantum/BellTheorem.lean": "3a01220ce112bfe7c12d3dc018f59f009511308add8a9daec5a40bc2d151ccb9",
-        "PhysProof/Physics/Quantum/TsirelsonBound.lean": "fd58eb53e8b2447d7e19f9494ca1f279ffc9904e474f702fa2affed7eca96e4d",
-        "PhysProof/Physics/Quantum/PauliCHSH.lean": "3dc0d5f7d64ad61976a317ef154ed50a4edabb1d78bc34ce9bdb10f77d3b45c3",
         "PhysProof/Physics/Quantum/CHSHExpectation.lean": "8c5dcc961f23003071f8308c3514df37fe1aa13db0a54185b1bb6a2e5fcd82a3",
-        "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "4b44fa476dfa720dbe926e638f540631faa009e95a232b80a91732c4a9fbda4b",
-        "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": "73774cceda2433705cc11943eba599ceca5f3e783cf0350f1aa1d8ce17f88090",
+        "PhysProof/Physics/Quantum/PauliCHSH.lean": "3dc0d5f7d64ad61976a317ef154ed50a4edabb1d78bc34ce9bdb10f77d3b45c3",
+        "PhysProof/Physics/Quantum/TsirelsonBound.lean": "fd58eb53e8b2447d7e19f9494ca1f279ffc9904e474f702fa2affed7eca96e4d",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/ParticlePhysics/BellTest.lean": "552e6bd3291f57bbf9555447eaa62d520540baeade024bcb1938b50951dd74c4",
-        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "3103122922f8f060ea27a4b6cecdf99418c9c9c7ecfe6f4b2ded83d4e1bb988f"
+        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "3103122922f8f060ea27a4b6cecdf99418c9c9c7ecfe6f4b2ded83d4e1bb988f",
+        "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "98807a03a363f1ed6384aa46c6d335b2328405477ca6a1c61d5e7951a5e12870",
+        "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": "3909f58e86176d88904f36e0016dde7ca1b8624bb8004b64d4f6780f16591576",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       },
       "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
       "measurements": [
@@ -113,17 +117,24 @@
       ],
       "inputs": {
         "PhysProof/Physics/Quantum/BellTheorem.lean": "3a01220ce112bfe7c12d3dc018f59f009511308add8a9daec5a40bc2d151ccb9",
-        "PhysProof/Physics/Quantum/TsirelsonBound.lean": "fd58eb53e8b2447d7e19f9494ca1f279ffc9904e474f702fa2affed7eca96e4d",
-        "PhysProof/Physics/Quantum/PauliCHSH.lean": "3dc0d5f7d64ad61976a317ef154ed50a4edabb1d78bc34ce9bdb10f77d3b45c3",
         "PhysProof/Physics/Quantum/CHSHExpectation.lean": "8c5dcc961f23003071f8308c3514df37fe1aa13db0a54185b1bb6a2e5fcd82a3",
-        "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "4b44fa476dfa720dbe926e638f540631faa009e95a232b80a91732c4a9fbda4b",
-        "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": "73774cceda2433705cc11943eba599ceca5f3e783cf0350f1aa1d8ce17f88090",
+        "PhysProof/Physics/Quantum/PauliCHSH.lean": "3dc0d5f7d64ad61976a317ef154ed50a4edabb1d78bc34ce9bdb10f77d3b45c3",
+        "PhysProof/Physics/Quantum/TsirelsonBound.lean": "fd58eb53e8b2447d7e19f9494ca1f279ffc9904e474f702fa2affed7eca96e4d",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/ParticlePhysics/BellTest.lean": "552e6bd3291f57bbf9555447eaa62d520540baeade024bcb1938b50951dd74c4",
-        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "3103122922f8f060ea27a4b6cecdf99418c9c9c7ecfe6f4b2ded83d4e1bb988f"
+        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "3103122922f8f060ea27a4b6cecdf99418c9c9c7ecfe6f4b2ded83d4e1bb988f",
+        "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "98807a03a363f1ed6384aa46c6d335b2328405477ca6a1c61d5e7951a5e12870",
+        "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": "3909f58e86176d88904f36e0016dde7ca1b8624bb8004b64d4f6780f16591576",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       },
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
       "measurements": [
-        "hensen2015"
+        "hensen2015",
+        "aspect1982",
+        "giustina2015",
+        "shalm2015"
       ]
     },
     {
@@ -172,17 +183,24 @@
       ],
       "inputs": {
         "PhysProof/Physics/Quantum/BellTheorem.lean": "3a01220ce112bfe7c12d3dc018f59f009511308add8a9daec5a40bc2d151ccb9",
-        "PhysProof/Physics/Quantum/TsirelsonBound.lean": "fd58eb53e8b2447d7e19f9494ca1f279ffc9904e474f702fa2affed7eca96e4d",
-        "PhysProof/Physics/Quantum/PauliCHSH.lean": "3dc0d5f7d64ad61976a317ef154ed50a4edabb1d78bc34ce9bdb10f77d3b45c3",
         "PhysProof/Physics/Quantum/CHSHExpectation.lean": "8c5dcc961f23003071f8308c3514df37fe1aa13db0a54185b1bb6a2e5fcd82a3",
-        "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "4b44fa476dfa720dbe926e638f540631faa009e95a232b80a91732c4a9fbda4b",
-        "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": "73774cceda2433705cc11943eba599ceca5f3e783cf0350f1aa1d8ce17f88090",
+        "PhysProof/Physics/Quantum/PauliCHSH.lean": "3dc0d5f7d64ad61976a317ef154ed50a4edabb1d78bc34ce9bdb10f77d3b45c3",
+        "PhysProof/Physics/Quantum/TsirelsonBound.lean": "fd58eb53e8b2447d7e19f9494ca1f279ffc9904e474f702fa2affed7eca96e4d",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/ParticlePhysics/BellTest.lean": "552e6bd3291f57bbf9555447eaa62d520540baeade024bcb1938b50951dd74c4",
-        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "3103122922f8f060ea27a4b6cecdf99418c9c9c7ecfe6f4b2ded83d4e1bb988f"
+        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "3103122922f8f060ea27a4b6cecdf99418c9c9c7ecfe6f4b2ded83d4e1bb988f",
+        "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "98807a03a363f1ed6384aa46c6d335b2328405477ca6a1c61d5e7951a5e12870",
+        "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": "3909f58e86176d88904f36e0016dde7ca1b8624bb8004b64d4f6780f16591576",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       },
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
       "measurements": [
-        "storz_chsh"
+        "storz_chsh",
+        "hensen_chsh",
+        "shalm_chsh",
+        "giustina_chsh"
       ]
     },
     {
@@ -224,7 +242,11 @@
       ],
       "inputs": {
         "PhysProof/Physics/Quantum/MerminGHZ.lean": "885d8f834e03b9eb9f5878ca865688f4ca99e8722dde318620f6b17b418ae8cd",
-        "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean": "e288b1eaf61881f0fd40b9bb8d0d9e4f5d7e1b7ae757c3267eaa8bd16d30c66a"
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean": "98c0600ba3e02702ea8acb35e223b033ee94137c2a1298f9e3e7fdc4f15efc10",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       }
     },
     {
@@ -258,8 +280,12 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean": "5360ee8f2a8ea28ffb7f04c46075e9b2c2c7e1739eb8496c34411337d5dd63c7",
-        "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean": "a08de33a0d5e32d5e30b1d772ce6d37e91832d73e4ce243dc5adf842a0e47950"
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean": "d36abc0c8cf4bb32f25bf19f6af83916d5634ef8486a21bc5b34efa6ab0f78de",
+        "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean": "a08de33a0d5e32d5e30b1d772ce6d37e91832d73e4ce243dc5adf842a0e47950",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       }
     },
     {
@@ -384,13 +410,13 @@
         },
         {
           "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
-          "name": "PhysProof.CoulombFiniteMass.quadraticEnergy_eq_binding",
+          "name": "PhysProof.CoulombFiniteMass.displayedEnergy",
           "role": "bridge",
           "label": "Mass-model algebra uses the derived one-body energy"
         },
         {
           "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
-          "name": "PhysProof.CoulombFiniteMass.angular_centroid_cancels",
+          "name": "PhysProof.CoulombFiniteMass.displayedEnergy",
           "role": "bridge",
           "label": "Displayed angular mass term cancels in the 1:2 centroid"
         },
@@ -445,16 +471,20 @@
       ],
       "inputs": {
         "META/hydrogen-correction-936/research.md": "93e690577b7b8032f69d4ac57e4efef3ed42fc48cfc3c0ec9ba7592e9e208ad4",
-        "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean": "655b9721c9814283f96282e284478701cd0d105c10c5eeb2a578a8074816971d",
+        "META/hydrogen-recoil-936/research-recoil.md": "e7b0342b4741152ce9e6c9b53c98c0e18468ed77526360d6f0223fc2c7abcaea",
         "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean": "16bffde6a538542b1103da0b296190c722ea672be963da95328f9f87e532d837",
         "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean": "3b9b49a3da4e52ae82572cd24baf7a27560114bd94f20952073337644c2f8654",
-        "PhysProof/Validation/FundamentalConstantsTest.lean": "d20d9ca02355965402892230cda7ec2ead27d290a490ab4ed78585cc0d24f7bf",
-        "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean": "cd0b9af6c0601aa3f7970df77fffb1bc1b75ae3f0c6d7049b1d3e12411df0574",
-        "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "e1dd8f860b177eeea52f4bb0761abe3a894a8e1abf25f276d57a4e07139dde28",
         "PhysProof/Physics/Quantum/CoulombFiniteMass.lean": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b",
+        "PhysProof/Validation/FundamentalConstantsTest.lean": "d20d9ca02355965402892230cda7ec2ead27d290a490ab4ed78585cc0d24f7bf",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean": "cd0b9af6c0601aa3f7970df77fffb1bc1b75ae3f0c6d7049b1d3e12411df0574",
+        "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean": "655b9721c9814283f96282e284478701cd0d105c10c5eeb2a578a8074816971d",
         "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean": "d30b9c62d4c8b13a4d743f1410e86db33588d84ea3facd991f9029ae7165ef0c",
         "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean": "d65cf53028c48c69e899054cb508f2fcbc3942643276d14583d3c5f862365741",
-        "META/hydrogen-recoil-936/research-recoil.md": "e7b0342b4741152ce9e6c9b53c98c0e18468ed77526360d6f0223fc2c7abcaea"
+        "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "e1dd8f860b177eeea52f4bb0761abe3a894a8e1abf25f276d57a4e07139dde28",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       }
     },
     {
@@ -546,14 +576,17 @@
       "inputs": {
         "PhysProof/Physics/Quantum/MandelstamTammConstant.lean": "9522e7ed12934a456d5d31b68961ba4ed137087a7c6a8b4166b13d2eee908a99",
         "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean": "c1fffe78f34b58c6e7f7a2c4f1a8ba0507159b66759ce1eaa004ad75159b9c4f",
-        "PhysProof/Validation/QuantumSpeedLimitTest.lean": "87fa7394c85fc181b9d1024128451bcfbe7717ef7aa73474b177afdd022b9134",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumSpeedLimitTest.lean": "c4fc3ffcb0d496d3e00a90080555184ea8bda121b57adead9ef093b14b36086b",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       },
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
       "measurements": [
-        "margolus_levitin_saturation_coefficient"
+        "margolus_levitin_saturation_coefficient",
+        "mandelstam_tamm_saturation_coefficient",
+        "lloyd_computation_ceiling_coefficient"
       ]
     },
     {
@@ -603,13 +636,17 @@
       "inputs": {
         "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean": "422abbe54cdc5373c2d2594b5d35811b14afb529722a4c011617c4af05c711ba",
         "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean": "9b197fc149cf054a5358e80808c7672cdb6b12a42a042f615a63b4ba6ea1c85e",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       },
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
       "measurements": [
-        "bcs_gap_ratio"
+        "bcs_gap_ratio",
+        "london_penetration_al",
+        "nb_critical_temp",
+        "ybco_critical_temp"
       ]
     },
     {
@@ -654,7 +691,8 @@
         "PhysProof/Physics/Quantum/BuzekHillery.lean": "dcc7405bfd4e602b99daa8e8cb379ad904ba8f807bbd6e08e3fe599477bc2b6d",
         "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean": "14386157120f34bbea503b2ddf7fc0ef1fe3faf4530114e465f811ce08384ccd",
         "PhysProof/Physics/Quantum/UniversalCloningBound.lean": "e8051abaacb894e8c6e6c82b5dd1a0057148656258ccf0f1424aa9e31e4bc2fb",
-        "PhysProof/Validation/QuantumCloningTest.lean": "9b23a63c019303e8ded87874fa41d54a45ff88f2720e0d99be9db0ae9481bfc1",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumCloningTest.lean": "66b0d4435487cf99747236bd8c99af99c985602bc12eda63726664cc919e77cf",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -699,14 +737,17 @@
       "inputs": {
         "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean": "14386157120f34bbea503b2ddf7fc0ef1fe3faf4530114e465f811ce08384ccd",
         "PhysProof/Physics/Quantum/UniversalCloningBound.lean": "e8051abaacb894e8c6e6c82b5dd1a0057148656258ccf0f1424aa9e31e4bc2fb",
-        "PhysProof/Validation/QuantumCloningTest.lean": "9b23a63c019303e8ded87874fa41d54a45ff88f2720e0d99be9db0ae9481bfc1",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumCloningTest.lean": "66b0d4435487cf99747236bd8c99af99c985602bc12eda63726664cc919e77cf",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       },
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
       "measurements": [
-        "lamas_linares_photon_cloning_fidelity"
+        "lamas_linares_photon_cloning_fidelity",
+        "cummins_nmr_cloning_fidelity",
+        "sciarrino_1to3_phase_covariant_cloning"
       ]
     },
     {
@@ -714,7 +755,9 @@
       "date": "2026-10-13",
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
       "measurements": [
-        "teleportation_fidelity"
+        "teleportation_fidelity",
+        "entanglement_distance",
+        "sycamore_xeb"
       ],
       "claim": "Every finite deterministic measure-and-prepare qubit channel has equal-weight six-Pauli-input average fidelity at most 2/3. An explicit Pauli measurement-and-preparation channel attains 2/3 on every pure input. The entire encoded Micius interval [0.79, 0.81] lies above every such classical six-state mean.",
       "inputs_note": "The stored central value and uncertainty are external inputs. The theorem specifies arbitrary finite positive measurement effects summing to identity and positive trace-one prepared states, and verifies the corresponding CPTP channel action.",
@@ -768,7 +811,7 @@
         "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean": "14386157120f34bbea503b2ddf7fc0ef1fe3faf4530114e465f811ce08384ccd",
         "PhysProof/Physics/Quantum/UniversalCloningBound.lean": "e8051abaacb894e8c6e6c82b5dd1a0057148656258ccf0f1424aa9e31e4bc2fb",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
-        "PhysProof/Validation/QuantumInfo/TeleportationTest.lean": "93ccc86522a5e7765c8d5995f13d72beaa616146a8a46c3d79a17db26a7b6d5f",
+        "PhysProof/Validation/QuantumInfo/TeleportationTest.lean": "316e5b2d056b23ca8bfd31a4f56ffd7b2d313a64d01e4819aed8d522b52f47cc",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -779,7 +822,8 @@
       "date": "2026-10-13",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
       "measurements": [
-        "sdc_quantum_theoretical_maximum"
+        "sdc_quantum_theoretical_maximum",
+        "sdc_linear_optics_classical_bound"
       ],
       "claim": "One transmitted qubit supports at most four perfectly distinguishable messages under arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. The explicit local Pauli encoding and normalized Bell measurement achieve four, so the ideal single-use zero-error alphabet carries log2(4) = 2 bits.",
       "inputs_note": "The stored two-bit value is an exact theoretical reference, not an apparatus observation. Quantum state, CPTP and Born/POVM rules specify the finite operational model. Measured noisy channel capacities in neighboring rows remain external inputs.",
@@ -936,8 +980,8 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean": "a08de33a0d5e32d5e30b1d772ce6d37e91832d73e4ce243dc5adf842a0e47950",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean": "a08de33a0d5e32d5e30b1d772ce6d37e91832d73e4ce243dc5adf842a0e47950",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -950,7 +994,12 @@
       "measurements": [
         "gw150914_energy_radiated",
         "gw250114_final_area",
-        "speed_of_gravity"
+        "speed_of_gravity",
+        "gw150914_final_mass",
+        "gw150914_primary_initial_mass",
+        "gw150914_secondary_initial_mass",
+        "ligo_bbh_count",
+        "gw250114_initial_total_area"
       ],
       "claim": "Under Hawking's non-decreasing horizon-area theorem A_f >= A_1 + A_2, two non-spinning black holes of masses m_1, m_2 can radiate at most m_1 + m_2 - sqrt(m_1^2 + m_2^2) (efficiency 1 - sqrt(2)/2 in [0.29, 0.30] for equal masses, and >= 3 solar masses for 36 + 29), while the GW250114 remnant area interval [370, 430] strictly exceeds the initial area sum 225 + 64 = 289 and the massless GR dispersion relation delta_c / c = 0 lies inside the GW170817 speed bound.",
       "inputs_note": "The stored GW150914 masses (36, 29, 62 +- 4, radiated 3.0 +- 0.5), GW250114 areas (225 + 64 and 400 +- 30), and GW170817 speed bound are external inputs.",
@@ -988,8 +1037,8 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean": "d8ba795856a92221696be2333f13303e11c11d209d653b36a6b8e1e815e261b6",
         "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean": "ee673716bfa81548174c6e7251bb6ba0c049ceaa686308bbb8f046aa14ec79ce",
+        "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean": "d8ba795856a92221696be2333f13303e11c11d209d653b36a6b8e1e815e261b6",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
@@ -1034,10 +1083,10 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean": "2d6228e35454ce6b043f4afa353ec6b833c03590cf9050ca86b2a6bdc67458a3",
+        "PhysProof/Validation/Falsifiability.lean": "3635b49443ee8eb8b44fcc37d8d15002ff8ff10497a321f6ad45860dd2360c50",
         "PhysProof/Validation/FundamentalConstantsTest.lean": "d20d9ca02355965402892230cda7ec2ead27d290a490ab4ed78585cc0d24f7bf",
-        "PhysProof/Validation/Falsifiability.lean": "d9b0ddaff1f0abbd27b0233fcb70ceb248558588bf00785711d178a8fa49a3bf",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean": "2d6228e35454ce6b043f4afa353ec6b833c03590cf9050ca86b2a6bdc67458a3",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1082,8 +1131,8 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean": "e318fd3b659577a1eda70f67ebeb635bfb28b00fcd7ba77e31b8d40e9e168012",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean": "e318fd3b659577a1eda70f67ebeb635bfb28b00fcd7ba77e31b8d40e9e168012",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1129,8 +1178,8 @@
       ],
       "inputs": {
         "PhysProof/Foundations/Pregeometry/SpinNetwork.lean": "3f8a5ab1bec2648160281dbc2f0ed279778b8dc03266eb33e5a2865c4322e399",
-        "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean": "aeff8227565887c726ff25025100c3cc67da1186f3ddf1a99d8147a0362676ca",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean": "aeff8227565887c726ff25025100c3cc67da1186f3ddf1a99d8147a0362676ca",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1175,10 +1224,10 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/ParticlePhysics/QCDTest.lean": "5e3faad75e093c0b23ff19438802b11fc52b1f17cd7ff63393021e34fb8dcff8",
-        "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean": "ef0187fdd1be3fd8b6f838d522e7ffdb86dac60df234829df3288f12f1ade9b5",
-        "PhysProof/Validation/ParticleZooTest.lean": "477df5ea5f00f5bbaca7d1f27a5003fd9045720d5e4f612c1d2f8c96e672454b",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean": "ef0187fdd1be3fd8b6f838d522e7ffdb86dac60df234829df3288f12f1ade9b5",
+        "PhysProof/Validation/ParticlePhysics/QCDTest.lean": "5e3faad75e093c0b23ff19438802b11fc52b1f17cd7ff63393021e34fb8dcff8",
+        "PhysProof/Validation/ParticleZooTest.lean": "369b49a6471a91150d3d7155dfd28187f7650e7150aae5247c2de24a01e33205",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1223,9 +1272,9 @@
         }
       ],
       "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean": "09f9a3e1cf2d228567bf12de931612c985da77beff7cb70264630fe9da7c48cb",
         "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean": "e318fd3b659577a1eda70f67ebeb635bfb28b00fcd7ba77e31b8d40e9e168012",
-        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1270,12 +1319,12 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/ParticlePhysics/WBosonTest.lean": "7df261b76308033914027cb1537dcee11f755fe380118d2a9cb6fac549378051",
-        "PhysProof/Validation/ParticlePhysics/GUTTest.lean": "a8002d516d458226dd702c1ed9613c8a2449cee5a78c71fa514f44aad3f8cf14",
-        "PhysProof/Validation/ParticleZooTest.lean": "477df5ea5f00f5bbaca7d1f27a5003fd9045720d5e4f612c1d2f8c96e672454b",
-        "PhysProof/Validation/EmpiricalDischarge.lean": "d0561d0d778232709d0be923644d1dcb6b09d6564c42106642d232e07f712973",
-        "PhysProof/Validation/Falsifiability.lean": "d9b0ddaff1f0abbd27b0233fcb70ceb248558588bf00785711d178a8fa49a3bf",
+        "PhysProof/Validation/EmpiricalDischarge.lean": "bc8b809b7a4cbb60c74ff230ecd9729624560eaab9dfd59e6188383ab9647a78",
+        "PhysProof/Validation/Falsifiability.lean": "3635b49443ee8eb8b44fcc37d8d15002ff8ff10497a321f6ad45860dd2360c50",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/GUTTest.lean": "a8002d516d458226dd702c1ed9613c8a2449cee5a78c71fa514f44aad3f8cf14",
+        "PhysProof/Validation/ParticlePhysics/WBosonTest.lean": "7df261b76308033914027cb1537dcee11f755fe380118d2a9cb6fac549378051",
+        "PhysProof/Validation/ParticleZooTest.lean": "369b49a6471a91150d3d7155dfd28187f7650e7150aae5247c2de24a01e33205",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1323,10 +1372,10 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean": "ef0187fdd1be3fd8b6f838d522e7ffdb86dac60df234829df3288f12f1ade9b5",
         "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean": "0ccab3ea1a533c61dc6800d669a5d1d19183d8b72607fb12b062d9306fe3a38e",
-        "PhysProof/Validation/Falsifiability.lean": "d9b0ddaff1f0abbd27b0233fcb70ceb248558588bf00785711d178a8fa49a3bf",
+        "PhysProof/Validation/Falsifiability.lean": "3635b49443ee8eb8b44fcc37d8d15002ff8ff10497a321f6ad45860dd2360c50",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean": "ef0187fdd1be3fd8b6f838d522e7ffdb86dac60df234829df3288f12f1ade9b5",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1413,7 +1462,7 @@
       ],
       "inputs": {
         "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean": "404b1c2fd2e5e9c52db8768725c4a40f52b557e0bd666ff40664a7fbf2c05fc3",
-        "PhysProof/Validation/Falsifiability.lean": "d9b0ddaff1f0abbd27b0233fcb70ceb248558588bf00785711d178a8fa49a3bf",
+        "PhysProof/Validation/Falsifiability.lean": "3635b49443ee8eb8b44fcc37d8d15002ff8ff10497a321f6ad45860dd2360c50",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
@@ -1459,8 +1508,8 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean": "b6da9e81ec5283412c2b1bd2bd5d27935d2cad07fb532d86bcf6a8be7a0bd1ae",
         "PhysProof/Physics/CondensedMatter/PartitionNoise.lean": "e7a028d834e73d1dd92f3d27fd6691b7d01907a37accf067311705d118be0763",
+        "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean": "b6da9e81ec5283412c2b1bd2bd5d27935d2cad07fb532d86bcf6a8be7a0bd1ae",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
@@ -1512,8 +1561,8 @@
       ],
       "inputs": {
         "PhysProof/Foundations/Complexity/RandomSAT.lean": "746e891451be3d0e652d16143d7b76ac451fb6fc38c4c9c9cb86c3eec33e45d9",
-        "PhysProof/Validation/SATHardnessTest.lean": "4a2ad11811d7a1581629c1f512aaef1598c581419a0f1a073193226c011166da",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/SATHardnessTest.lean": "97c2f982a8d18aabdc80b0518e03a76c5b91c2543e8b48b67e0fa353d28711b6",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1560,7 +1609,7 @@
       ],
       "inputs": {
         "PhysProof/Foundations/Awareness/PhysProof.lean": "fccc89c460203caf952069a00a9a8ace7e27bbf72691bbe9c48bc96011885fa0",
-        "PhysProof/Validation/AwarenessTest.lean": "04bb60c965d22bda352edec5b47394214f354c1f80c6a2f5802fac780d634c3e",
+        "PhysProof/Validation/AwarenessTest.lean": "d8ce2d4240e890b4e1f2bf13802fc68a52e720ddc887df61b77eac7595beaf68",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
@@ -1607,8 +1656,8 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean": "1ceaa26d4c123f8b7804be0282b8c0433375dbecec158f816fda9a8e3098db78",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean": "1ceaa26d4c123f8b7804be0282b8c0433375dbecec158f816fda9a8e3098db78",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1655,10 +1704,10 @@
       ],
       "inputs": {
         "PhysProof/Physics/GUT/StandardModelGroup.lean": "cc6f4835b129c0460ddefc2798025c976dda2c982b14ffbbffc6be331a12b724",
-        "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean": "1ceaa26d4c123f8b7804be0282b8c0433375dbecec158f816fda9a8e3098db78",
-        "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean": "dd3fe202cddf8e7ed1860a394eb7fb1b290cc5d057e1e1d8515c402c1b9bb5be",
-        "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean": "b46e60f42556e5d2b0865dd3f0fc97b1f696396c4f0662baceb32c9962ccf589",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean": "1ceaa26d4c123f8b7804be0282b8c0433375dbecec158f816fda9a8e3098db78",
+        "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean": "b46e60f42556e5d2b0865dd3f0fc97b1f696396c4f0662baceb32c9962ccf589",
+        "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean": "dd3fe202cddf8e7ed1860a394eb7fb1b290cc5d057e1e1d8515c402c1b9bb5be",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1704,9 +1753,9 @@
         }
       ],
       "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/ParticlePhysics/HiggsTest.lean": "c7e703d08bed29e6baed8a75bb323d919872a092986df3c950a755eb4ad6ce3d",
         "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean": "adfe848eaa3e88df065a1e2a79659d26e68724f4ba5622293dd1561073185e58",
-        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1753,8 +1802,8 @@
       ],
       "inputs": {
         "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean": "173b55e0451762921a7193322c9e2f48e00331964fce8dee41152e5cbbcb4581",
-        "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean": "efcb8b961a854fd05a2e4356ab8a4bccca83304c20b893e9c1a53e53889b6b45",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean": "75b05c82a412e9c15c12e1a97da1d737e15d50937f74936ffcd1516ff0176c2a",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1800,10 +1849,10 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/QuantumGravity/BekensteinTest.lean": "5a32529be87f72d232125f5ab7089715d978e0dea37b76168972da1d4b8196da",
         "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean": "9ba55537e461a7c3d1e5075319f74d4173b9608d38419abc82b39adba982c7bb",
-        "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean": "dffba11be5c54f7220de1269bc5487a53f4631f5ded45c074df3d9d762708895",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumGravity/BekensteinTest.lean": "5a32529be87f72d232125f5ab7089715d978e0dea37b76168972da1d4b8196da",
+        "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean": "6f6058fc628cfaec5772ed320363da0c7dfe0583030539abdc8d95d2648eeed9",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1853,11 +1902,11 @@
       ],
       "inputs": {
         "PhysProof/Physics/GUT/CouplingUnification.lean": "b4826149f9e103425f5453f38b2b8cc1f7f62ba3b0471ca08509d50ef86822b6",
-        "PhysProof/Validation/ParticleZooTest.lean": "477df5ea5f00f5bbaca7d1f27a5003fd9045720d5e4f612c1d2f8c96e672454b",
-        "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean": "ef0187fdd1be3fd8b6f838d522e7ffdb86dac60df234829df3288f12f1ade9b5",
-        "PhysProof/Validation/ParticlePhysics/WBosonTest.lean": "7df261b76308033914027cb1537dcee11f755fe380118d2a9cb6fac549378051",
         "PhysProof/Validation/FundamentalConstantsTest.lean": "d20d9ca02355965402892230cda7ec2ead27d290a490ab4ed78585cc0d24f7bf",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean": "ef0187fdd1be3fd8b6f838d522e7ffdb86dac60df234829df3288f12f1ade9b5",
+        "PhysProof/Validation/ParticlePhysics/WBosonTest.lean": "7df261b76308033914027cb1537dcee11f755fe380118d2a9cb6fac549378051",
+        "PhysProof/Validation/ParticleZooTest.lean": "369b49a6471a91150d3d7155dfd28187f7650e7150aae5247c2de24a01e33205",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1906,10 +1955,10 @@
       ],
       "inputs": {
         "PhysProof/Computable/HydrogenSpectrum.lean": "cc12caf42c56514cef09a074beb9bb723db2b490a8a2e1e872b2a6d7ca98405b",
-        "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "e1dd8f860b177eeea52f4bb0761abe3a894a8e1abf25f276d57a4e07139dde28",
-        "PhysProof/Validation/ParticleZooTest.lean": "477df5ea5f00f5bbaca7d1f27a5003fd9045720d5e4f612c1d2f8c96e672454b",
-        "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean": "2fe12fdac35b7820aa6a55509bd70f54b385bfecf4ccee9983f69e5d5d42219a",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean": "2fe12fdac35b7820aa6a55509bd70f54b385bfecf4ccee9983f69e5d5d42219a",
+        "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "e1dd8f860b177eeea52f4bb0761abe3a894a8e1abf25f276d57a4e07139dde28",
+        "PhysProof/Validation/ParticleZooTest.lean": "369b49a6471a91150d3d7155dfd28187f7650e7150aae5247c2de24a01e33205",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1956,11 +2005,11 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "e1dd8f860b177eeea52f4bb0761abe3a894a8e1abf25f276d57a4e07139dde28",
-        "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean": "2fe12fdac35b7820aa6a55509bd70f54b385bfecf4ccee9983f69e5d5d42219a",
-        "PhysProof/Validation/ParticleZooTest.lean": "477df5ea5f00f5bbaca7d1f27a5003fd9045720d5e4f612c1d2f8c96e672454b",
-        "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean": "f4699c59c466ab7770fb0c9bc16d800a888f9ac4f64d41402122c8f8249cfdcd",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean": "f4699c59c466ab7770fb0c9bc16d800a888f9ac4f64d41402122c8f8249cfdcd",
+        "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean": "2fe12fdac35b7820aa6a55509bd70f54b385bfecf4ccee9983f69e5d5d42219a",
+        "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "e1dd8f860b177eeea52f4bb0761abe3a894a8e1abf25f276d57a4e07139dde28",
+        "PhysProof/Validation/ParticleZooTest.lean": "369b49a6471a91150d3d7155dfd28187f7650e7150aae5247c2de24a01e33205",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -2008,8 +2057,8 @@
       "inputs": {
         "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean": "422abbe54cdc5373c2d2594b5d35811b14afb529722a4c011617c4af05c711ba",
         "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean": "4c4412479ed0c603d94f6978d66baff3f56139dbf5acb40dbc4cd4585b977947",
-        "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean": "3614d25bffa16db2e221d075bb6441c34593bd04632a3d3203bc3fb7b9795f65",
         "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean": "8e92a5705509f06209c18234f293ee780c029ef62154a1f69ae6eefc66006495",
+        "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean": "3614d25bffa16db2e221d075bb6441c34593bd04632a3d3203bc3fb7b9795f65",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
@@ -2104,7 +2153,7 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/HeisenbergMetrologyTest.lean": "54b68a5656b955130a6d321a2985d2498fe2daef7e3846c2a292e018a2c1bbb7",
+        "PhysProof/Validation/HeisenbergMetrologyTest.lean": "6e8135ec37d8f295a7c222018c6f042960f8fe26a75eece1d2dceac6ae572615",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
@@ -2161,9 +2210,9 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/ParticlePhysics/HiggsTest.lean": "c7e703d08bed29e6baed8a75bb323d919872a092986df3c950a755eb4ad6ce3d",
-        "PhysProof/Validation/ParticleZooTest.lean": "477df5ea5f00f5bbaca7d1f27a5003fd9045720d5e4f612c1d2f8c96e672454b",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/HiggsTest.lean": "c7e703d08bed29e6baed8a75bb323d919872a092986df3c950a755eb4ad6ce3d",
+        "PhysProof/Validation/ParticleZooTest.lean": "369b49a6471a91150d3d7155dfd28187f7650e7150aae5247c2de24a01e33205",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -2212,7 +2261,7 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean": "aea16af123e746bafb2ab5ad3e9513ca6a94c775df4fd96cad91b03b62d25257",
+        "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean": "3d99e6581c90fff2ac98938e8514ca8d2aa3865d94e04a2d319aa4d5f01edf92",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
@@ -2308,8 +2357,8 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/ParticlePhysics/GlueballTest.lean": "56181f57271461e068ef858b550af4abbf727d333cee1e1f2f5a1342ea32b873",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/GlueballTest.lean": "56181f57271461e068ef858b550af4abbf727d333cee1e1f2f5a1342ea32b873",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -2356,9 +2405,9 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/ParticleZooTest.lean": "477df5ea5f00f5bbaca7d1f27a5003fd9045720d5e4f612c1d2f8c96e672454b",
-        "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean": "00c10f1cbc3688ed72f08caf643d9a17344bcb657079d0e09d690ad2b4dfd547",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean": "00c10f1cbc3688ed72f08caf643d9a17344bcb657079d0e09d690ad2b4dfd547",
+        "PhysProof/Validation/ParticleZooTest.lean": "369b49a6471a91150d3d7155dfd28187f7650e7150aae5247c2de24a01e33205",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -2404,8 +2453,8 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/FundamentalConstantsTest.lean": "d20d9ca02355965402892230cda7ec2ead27d290a490ab4ed78585cc0d24f7bf",
         "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean": "6e9833acbf9600f2dc3a372d0066838b4f5751c86079f49015d23c19307e6ebc",
+        "PhysProof/Validation/FundamentalConstantsTest.lean": "d20d9ca02355965402892230cda7ec2ead27d290a490ab4ed78585cc0d24f7bf",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
@@ -2593,10 +2642,10 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/QuantumGravity/BekensteinTest.lean": "5a32529be87f72d232125f5ab7089715d978e0dea37b76168972da1d4b8196da",
         "PhysProof/Validation/FundamentalConstantsTest.lean": "d20d9ca02355965402892230cda7ec2ead27d290a490ab4ed78585cc0d24f7bf",
-        "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean": "ba8c8d86fff0223676056774a6e4e55d22454dff5bd79549198d3fa80d989f3e",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumGravity/BekensteinTest.lean": "5a32529be87f72d232125f5ab7089715d978e0dea37b76168972da1d4b8196da",
+        "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean": "ba8c8d86fff0223676056774a6e4e55d22454dff5bd79549198d3fa80d989f3e",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -2643,8 +2692,8 @@
       ],
       "inputs": {
         "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean": "ee673716bfa81548174c6e7251bb6ba0c049ceaa686308bbb8f046aa14ec79ce",
-        "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean": "fa72aed3ca54991dcdbbc40313239e87b77e081881f6160c7218547d42001e83",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean": "fa72aed3ca54991dcdbbc40313239e87b77e081881f6160c7218547d42001e83",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -2692,8 +2741,8 @@
       "inputs": {
         "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean": "ec8ca0b65464172351592097438d88f86bce1d97fc0fdffd6dc4053cf6479d6d",
         "PhysProof/Physics/Quantum/GHZFidelityWitness.lean": "990613d192c0f797da5879cbcb9f3e7e747e214aa411294ab74f9e74a773cb14",
-        "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean": "14246ef092c0e008717d55f12dbe3a96e702c30634de89c6e006968930789857",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean": "14246ef092c0e008717d55f12dbe3a96e702c30634de89c6e006968930789857",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -2739,11 +2788,1796 @@
         }
       ],
       "inputs": {
-        "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean": "dff5072f01eb9944d25d1dc16e44f6be4dd622596bb578637c9dd19959cfffa8",
         "PhysProof/Foundations/Awareness/Thermo.lean": "637fac4d8b1e09908d98e0bb1e29b6957407fc34ddf03901f6e402a7c1145803",
+        "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean": "dff5072f01eb9944d25d1dc16e44f6be4dd622596bb578637c9dd19959cfffa8",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/SolarComputeTest.lean": "8af9dc10be124321a7fd6802ee2cf35addb578fb05d28538415dd7f24cb34753",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "measurements": [
+        "dafnybench_program_count",
+        "vericoding_spec_count_total",
+        "vericoding_spec_count_dafny",
+        "vericoding_spec_count_verus",
+        "vericoding_spec_count_lean",
+        "yao_lean_subset_count",
+        "yao_subset_bignum",
+        "yao_subset_verified_cogen",
+        "yao_subset_verina",
+        "mips_task_count",
+        "mips_tasks_solved",
+        "gpt4_tasks_solved",
+        "mips_only_tasks",
+        "feynman_equation_count",
+        "aifeynman_solved",
+        "eureqa_solved",
+        "bonus_count",
+        "aifeynman_bonus_solved",
+        "eureqa_bonus_solved",
+        "engels_month_tasks",
+        "engels_weekday_tasks",
+        "llama3_month_correct",
+        "llama3_weekday_correct",
+        "mistral_month_correct",
+        "mistral_weekday_correct",
+        "gpt2_month_correct",
+        "gpt2_weekday_correct",
+        "faults_findings_total",
+        "faults_findings_certified",
+        "physproof_done_headline",
+        "physproof_genuine",
+        "physproof_specified",
+        "physproof_axiom_discharged",
+        "physproof_vacuous",
+        "physproof_warrant_empty",
+        "physproof_inhabitation_only",
+        "physproof_permanent_sorrys",
+        "physproof_open_sorrys",
+        "physproof_spec_failures_count"
+      ],
+      "claim": "Vericoding benchmark partition identities, pass@k search gain bounds, symbolic-regression solve fractions, circular feature accuracies, and PhysProof specification-audit extractable fraction.",
+      "inputs_note": "Benchmark counts and outcomes from DafnyBench, Vericoding (Dafny/Verus/Lean), Yao Lean subsets, MIPS, AI Feynman, Engels circular representations, Faults, and PhysProof audit.",
+      "limits": "Evaluates exact discrete benchmark counts and rational solve-rate inequalities; does not model continuous LLM training dynamics.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/VericodingTest.lean",
+          "name": "PhysProof.vericoding_counts_add",
+          "role": "law",
+          "label": "Extractable specification fraction derived from audited genuine vs total headline declarations"
+        },
+        {
+          "file": "PhysProof/Validation/VericodingTest.lean",
+          "name": "PhysProof.vericoding_lean_majority",
+          "role": "prediction",
+          "label": "Exact partition identities across Vericoding languages and Yao Lean subsets"
+        },
+        {
+          "file": "PhysProof/Validation/VericodingTest.lean",
+          "name": "PhysProof.yao_subset_counts_add",
+          "role": "bridge",
+          "label": "MIPS synthesis, AI Feynman symbolic regression, and Engels circular-feature accuracy bounds"
+        },
+        {
+          "file": "PhysProof/Validation/VericodingTest.lean",
+          "name": "PhysProof.vericoding_extractable_fraction_matches_derived",
+          "role": "robustness",
+          "label": "Cross-corpus defect taxonomy, sorry partition, and extractable-fraction falsifier"
+        }
+      ],
+      "inputs": {
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "PhysProof/Validation/VericodingTest.lean": "ec94fda759436a7293cd3b2afec2b16000dcdc9a2ac151800ce6fce3996c5fd7",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "measurements": [
+        "hcp_participants",
+        "prior_study_participants_per_task",
+        "hcp_repetitionTime_s",
+        "mixedCMC_expected_family",
+        "mixedCMC_exceedance_family",
+        "mixedCMC_expected_vs_alternatives",
+        "mixedCMC_exceedance_vs_alternatives",
+        "brain_power_W",
+        "brain_neuron_count",
+        "cognitive_cycle_s",
+        "landauer_energy_310K_J",
+        "fanCosine_at_2",
+        "fanCosine_at_3"
+      ],
+      "claim": "Common Model of Cognition (CMC) Bayesian model selection simplex identities, Newell cognitive-band cycle rates, ACT-R fan-effect cosine retrieval spacing, and Landauer 310 K brain-power bounds.",
+      "inputs_note": "Human Connectome Project (N=200) fMRI TR and BMS posteriors (Stocco et al. 2021), ACT-R fan cosines, and 20 W / 8.6e10 neuron metabolic parameters.",
+      "limits": "Rational interval and algebraic model-selection checks at fixed physiological temperature (310 K) and 50 ms cognitive cycle.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+          "name": "PhysProof.cog_arch_landauer_ceiling_matches_derived",
+          "role": "law",
+          "label": "Landauer 310 K per-bit erasure floor vs whole-brain metabolic power per neuron per cycle"
+        },
+        {
+          "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+          "name": "PhysProof.cog_arch_fan_cosine_matches_derived",
+          "role": "prediction",
+          "label": "ACT-R associative fan cosine retrieval-time predictions at fan 2 and fan 3"
+        },
+        {
+          "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+          "name": "PhysProof.cog_arch_w5_bms_simplex_and_hcp_matches_derived",
+          "role": "bridge",
+          "label": "Bayesian model selection posterior normalization and HCP 8x cohort scaling"
+        },
+        {
+          "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+          "name": "PhysProof.cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived",
+          "role": "robustness",
+          "label": "Newell temporal-band cycle counts, fMRI TR sampling ratio, and Amdahl parallel ceiling"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/CognitiveArchitectureTest.lean": "fcabf21857d4bb9a8ea403b29f00c2bf6f78f2c5c6d7605641b851fa62b71996",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "measurements": [
+        "firstProof_passing_problems",
+        "firstProof_min_cost_usd",
+        "firstProof_max_cost_usd",
+        "physproof_verified_declarations",
+        "physproof_published_papers",
+        "physproof_external_referee_reports",
+        "physproof_canonicalized_results"
+      ],
+      "claim": "Proof-economy max-flow/min-cut pipeline bottleneck analysis comparing formal verification throughput against peer-review and canonicalization capacity.",
+      "inputs_note": "FirstProof benchmark solve counts and API cost range, plus PhysProof verified declarations, companion papers, referee reports, and canonicalized results.",
+      "limits": "Discrete series-network capacity model; treats stage capacities as aggregate counts over the benchmark window.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/ProofEconomyTest.lean",
+          "name": "PhysProof.proof_econ_pipeline_saturation_matches_derived",
+          "role": "law",
+          "label": "Series-pipeline min-cut saturation at zero external referee/canonicalization throughput"
+        },
+        {
+          "file": "PhysProof/Validation/ProofEconomyTest.lean",
+          "name": "PhysProof.proof_econ_first_proof_batch_matches_derived",
+          "role": "prediction",
+          "label": "FirstProof majority solve fraction and two-order-of-magnitude cost spread"
+        },
+        {
+          "file": "PhysProof/Validation/ProofEconomyTest.lean",
+          "name": "PhysProof.proof_econ_w5_digestion_bypass_and_min_cut_matches_derived",
+          "role": "bridge",
+          "label": "Verification bypass capacity vs traditional referee bottleneck"
+        },
+        {
+          "file": "PhysProof/Validation/ProofEconomyTest.lean",
+          "name": "PhysProof.proof_econ_w5_backlog_indigestion_and_cost_matches_derived",
+          "role": "robustness",
+          "label": "Stage capacity ratios, series associativity, and sorrys-per-kLOC density contrast"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ProofEconomyTest.lean": "0d3f80b9f60b3a137151f7bfec3930bfcb2a6152f4e7b29f9deb922635917a3f",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/ExpositionChannelTest.lean",
+      "measurements": [
+        "expo_attempts_observed",
+        "expo_attempts_shuffled",
+        "expo_attempts_flat",
+        "expo_prooflen_observed",
+        "expo_prooflen_shuffled",
+        "expo_prooflen_flat"
+      ],
+      "claim": "Exposition channel KL-divergence ordering and signal-fraction bounds across observed, shuffled, and flat docstring conditions under attempts and proof-length proxies.",
+      "inputs_note": "Observed, shuffled, and flat docstring condition metrics across attempts and proof-length proxies, plus arXiv AI-adoption category effects.",
+      "limits": "Finite-sample rational interval comparison across three docstring conditions and two proxy observables.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/ExpositionChannelTest.lean",
+          "name": "PhysProof.expo_chan_kl_ordering_matches_derived",
+          "role": "law",
+          "label": "Strict ordering of observed between chance (shuffled) and flat docstring conditions"
+        },
+        {
+          "file": "PhysProof/Validation/ExpositionChannelTest.lean",
+          "name": "PhysProof.expo_chan_signal_recovery_matches_derived",
+          "role": "prediction",
+          "label": "Signal recovery fraction and sample-size scaling requirement"
+        },
+        {
+          "file": "PhysProof/Validation/ExpositionChannelTest.lean",
+          "name": "PhysProof.expo_w5_cross_proxy_concordance_and_misallocation_matches_derived",
+          "role": "bridge",
+          "label": "Concordance between attempts and proof-length proxies and misallocation excess"
+        },
+        {
+          "file": "PhysProof/Validation/ExpositionChannelTest.lean",
+          "name": "PhysProof.expo_w5_cross_proxy_concordance_and_misallocation_matches_derived",
+          "role": "robustness",
+          "label": "Null-favoring Bayes factor BF_01 > 6 in Math+Stat and 80% vs 50% power scaling"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/ExpositionChannelTest.lean": "2d7bb9140f9beeff22bdaad81c88417bfad89770e4b8d2726dd391be7193ce16",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+      "measurements": [
+        "langNetSentencesEffect",
+        "langNetSyllogisticEffect",
+        "langNetMatrixEffect",
+        "lot_aphasia_GS_induction_problems"
+      ],
+      "claim": "Double dissociation between core language network activation (sentences vs nonwords) and algebraic/deductive reasoning (algebraic induction and syllogistic/matrix tasks) in fMRI and global aphasia.",
+      "inputs_note": "Monti et al. (2009) language-network fMRI contrast effects and Varley & Siegal (2000) / Bek et al. severe aphasia reasoning accuracies.",
+      "limits": "Region-of-interest fMRI percent-signal-change and binomial accuracy intervals across tested cohorts.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+          "name": "PhysProof.lot_val_fmri_dissociation_matches_derived",
+          "role": "law",
+          "label": "Language-network fMRI contrast responds to sentences while sparing algebraic induction and matrix reasoning"
+        },
+        {
+          "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+          "name": "PhysProof.lot_val_aphasic_sparing_matches_derived",
+          "role": "prediction",
+          "label": "Severe agrammatic aphasia patient GS solves 39/40 algebraic induction problems"
+        },
+        {
+          "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+          "name": "PhysProof.lot_w5_alphabet_relativity_and_falsifier_matches_derived",
+          "role": "bridge",
+          "label": "Alphabet-invariance of algebraic complexity and refutation of strict lingualism"
+        },
+        {
+          "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+          "name": "PhysProof.lot_w4_bold_condition_levels_and_deduction_bounds_matches_derived",
+          "role": "robustness",
+          "label": "Absolute BOLD levels across all four conditions and aphasia normed T-score ordering"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/LanguageOfThoughtTest.lean": "bf0bf0717e6a67447877443160e274cfff44c742dec8f76b1f942579d4dafbcd",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+      "measurements": [
+        "eht_m87_2019_ring_diameter_uas",
+        "eht_sgr_a_2022_ring_diameter_uas",
+        "kerr_shadow_radius_coefficient"
+      ],
+      "claim": "Schwarzschild/Kerr photon-ring shadow diameter d_sh = 2 sqrt(27) theta_g = 6 sqrt(3) GM/(c^2 D) across EHT M87* (2019) and Sgr A* (2022) horizon-scale images.",
+      "inputs_note": "Event Horizon Telescope Collaboration (2019, 2022) ring diameters in microarcseconds and dimensionless Kerr shadow radius coefficient.",
+      "limits": "Uses prior mass-to-distance ratios theta_g from stellar/maser dynamics and weak spin dependence of the shadow diameter (~4%).",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+          "name": "PhysProof.kerr_shadow_coefficient_matches_derived",
+          "role": "law",
+          "label": "Critical photon impact parameter b_c = 3 sqrt(3) M enclosures around 5.196"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+          "name": "PhysProof.bh_shadow_m87_thetag_band_matches_derived",
+          "role": "prediction",
+          "label": "M87* ring diameter 42 +- 3 uas matches derived 2 sqrt(27) theta_g angular band"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+          "name": "PhysProof.bh_shadow_sgra_thetag_co_lock_matches_derived",
+          "role": "bridge",
+          "label": "Sgr A* ring diameter 51.8 +- 2.3 uas co-locks with GRAVITY/Keck theta_g prior"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+          "name": "PhysProof.bhshad_w7_bardeen_impact_and_m87_scale_matches_derived",
+          "role": "robustness",
+          "label": "Bardeen Kerr spin-extremal shadow bounds and M87*/Sgr A* angular ratio"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean": "7131b5bf4a00462803ca01c61228e5a845ff55ffbe8a71527541a0f9225f1783",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "measurements": [
+        "mercury_perihelion_residual",
+        "nanograv_15yr_amplitude",
+        "gw170817_chirp_mass"
+      ],
+      "claim": "Einstein 42.98 arcsec/century Mercury perihelion precession,GW170817 binary neutron star chirp mass M_c = (m1 m2)^(3/5)/(m1+m2)^(1/5), and NANOGrav 15-year Hellings-Downs GWB strain.",
+      "inputs_note": "MESSENGER/ephemeris Mercury anomalous precession, LIGO/Virgo GW170817 chirp mass, and NANOGrav 15-year characteristic strain amplitude at f = 1 yr^-1.",
+      "limits": "First post-Newtonian perihelion formula and leading quadrupole inspiral chirp-mass relation.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "name": "PhysProof.mercury_gr_precession_matches_derived",
+          "role": "law",
+          "label": "General-relativistic perihelion shift 6 pi GM / (a (1 - e^2) c^2) matches 42.98 arcsec/century"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "name": "PhysProof.gw170817_chirp_and_total_mass_matches_derived",
+          "role": "prediction",
+          "label": "GW170817 chirp mass 1.188 M_sun and equal-mass BNS total mass relation"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "name": "PhysProof.pta_w6_mercury_ppn_factor_matches_derived",
+          "role": "bridge",
+          "label": "PPN (2 - beta + 2 gamma)/3 = 1 factor and Newtonian zero-precession refutation"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "name": "PhysProof.pta_w6_equal_mass_bns_and_gwb_matches_derived",
+          "role": "robustness",
+          "label": "Equal-mass 2^(1/5) chirp-mass scaling and NANOGrav 15-year GWB strain consistency"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean": "34b4a4ad130e2dde87e220ec4922e146d5f961118a29bb9ca62554995012e711",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "measurements": [
+        "de_sitter_entropy_log10",
+        "de_sitter_temperature_log10_eV",
+        "observable_universe_entropy_log10"
+      ],
+      "claim": "Gibbons-Hawking de Sitter horizon entropy S_dS = 3 pi / (Lambda l_P^2) ~ 10^122.46, de Sitter temperature T_dS ~ 10^-32.63 eV, and the 18-order holographic headroom above observable matter entropy.",
+      "inputs_note": "Planck 2018 cosmological constant Lambda, Gibbons-Hawking horizon entropy and temperature in log10 units, and Egan-Lineweaver observable universe entropy.",
+      "limits": "Logarithmic order-of-magnitude enclosures in flat LambdaCDM de Sitter asymptotics.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+          "name": "PhysProof.de_sitter_entropy_log10_matches_derived",
+          "role": "law",
+          "label": "Gibbons-Hawking horizon entropy log10(S_dS) derived from cosmological constant scale"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+          "name": "PhysProof.de_sitter_temperature_log10_matches_derived",
+          "role": "prediction",
+          "label": "Gibbons-Hawking horizon temperature log10(T_dS / eV) matches -32.63"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+          "name": "PhysProof.cyclic_w5_entropy_hierarchy_gap_matches_derived",
+          "role": "bridge",
+          "label": "18-order-of-magnitude gap between de Sitter horizon ceiling and observable universe entropy"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+          "name": "PhysProof.cyclic_w5_lambda_planck_closure_matches_derived",
+          "role": "robustness",
+          "label": "Reciprocal scaling between Lambda l_P^2, horizon area, and Hilbert-space dimension"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean": "9ba55537e461a7c3d1e5075319f74d4173b9608d38419abc82b39adba982c7bb",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/DigitalTest.lean",
+      "measurements": [
+        "planck_length_codata",
+        "holometer_null_result",
+        "hogan_holographic_noise_prediction"
+      ],
+      "claim": "CODATA 2022 Planck length l_P = sqrt(hbar G / c^3) = 1.616255e-35 m and Fermilab Holometer exclusion of Hogan transverse holographic position-noise model.",
+      "inputs_note": "CODATA 2022 Planck length and Chou et al. (2016) Fermilab Holometer cross-correlated interferometer strain vs Hogan prediction.",
+      "limits": "Tests the specific transverse pixel-diffusion model of holographic noise; does not exclude Lorentz-invariant causal-set or LQG discreteness.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "name": "PhysProof.planck_length_band_matches_derived",
+          "role": "law",
+          "label": "Derived Planck length sqrt(hbar G / c^3) enclosures from CODATA fundamental constants"
+        },
+        {
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "name": "PhysProof.planck_length_1sigma_matches_derived",
+          "role": "prediction",
+          "label": "1-sigma CODATA 2022 Planck length interval agreement"
+        },
+        {
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "name": "PhysProof.digital_val_holometer_hogan_exclusion_matches_derived",
+          "role": "bridge",
+          "label": "Holometer null result excludes Hogan transverse holographic noise at > 3 sigma"
+        },
+        {
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "name": "PhysProof.digital_val_planck_scale_rescaled_matches_derived",
+          "role": "robustness",
+          "label": "Rescaled Planck-area and interferometer power-spectral-density consistency"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/DigitalTest.lean": "a5772d11f3cc4c8cc59cba4f6fe0967bd14e5e3be91826c4090d5139c670470a",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/InformationEngineTest.lean",
+      "measurements": [
+        "toyabe_info_engine_work_ratio",
+        "koski_set_demon_work_ratio",
+        "szilard_theoretical_ceiling"
+      ],
+      "claim": "Generalized second law for feedback information engines W <= k_B T ln 2, bounded by the Szilard ceiling across colloidal rotary-motor (Toyabe 2010) and single-electron-box (Koski 2014) realizations.",
+      "inputs_note": "Toyabe et al. (2010) colloidal staircase demon work ratio, Koski et al. (2014) SET Szilard engine work ratio, and ln 2 theoretical ceiling.",
+      "limits": "Isothermal two-state feedback cycle in units of k_B T per bit of mutual information.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/InformationEngineTest.lean",
+          "name": "PhysProof.szilard_ceiling_matches_derived",
+          "role": "law",
+          "label": "Szilard single-bit work extraction ceiling k_B T ln 2 enclosed in [0.6930, 0.6932]"
+        },
+        {
+          "file": "PhysProof/Validation/InformationEngineTest.lean",
+          "name": "PhysProof.toyabe_fraction_of_ceiling_matches_derived",
+          "role": "prediction",
+          "label": "Toyabe and Koski extracted work ratios strictly below the ln 2 Szilard ceiling"
+        },
+        {
+          "file": "PhysProof/Validation/InformationEngineTest.lean",
+          "name": "PhysProof.canonical_binary_engine_witness_matches_derived",
+          "role": "bridge",
+          "label": "Canonical binary InformationEngine maxWork = Real.log 2 links foundations to validation"
+        },
+        {
+          "file": "PhysProof/Validation/InformationEngineTest.lean",
+          "name": "PhysProof.koski_and_szilard_ceiling_ratio_matches_derived",
+          "role": "robustness",
+          "label": "Efficiency fractions (~75% Koski, ~40% Toyabe) and joint 1-sigma consistency"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/InformationEngineTest.lean": "1466bc031a56ee4d53bcc6ba25e4b40a5dcbedfedb61141d414d14157794a19f",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "measurements": [
+        "shannon_hartley_v92",
+        "holevo_qubit_bound",
+        "micius_qkd_rate_ratio"
+      ],
+      "claim": "Shannon-Hartley AWGN channel capacity C = B log2(1 + SNR), single-qubit Holevo capacity ceiling chi <= 1 bit, and Shor-Preskill QKD secret-key rate bounds.",
+      "inputs_note": "ITU V.92 modem / Voyager telemetry efficiency ratios, single-qubit Holevo bound, and Micius satellite QKD key-rate ratio.",
+      "limits": "Memoryless AWGN and Pauli-channel capacity bounds without finite-blocklength second-order dispersion.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+          "name": "PhysProof.infobench_holevo_qubit_ceiling_matches_derived",
+          "role": "law",
+          "label": "Single-qubit Holevo bound chi <= 1 bit and superdense coding 2-bit comparison"
+        },
+        {
+          "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+          "name": "PhysProof.shannon_ratio_matches_derived",
+          "role": "prediction",
+          "label": "Shannon-Hartley capacity envelope bounds V.92 and Voyager coding efficiency"
+        },
+        {
+          "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+          "name": "PhysProof.infobench_shor_preskill_qkd_ceiling_matches_derived",
+          "role": "bridge",
+          "label": "Shor-Preskill key rate 1 - 2 h_2(Q) bounds Micius satellite QKD rate"
+        },
+        {
+          "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+          "name": "PhysProof.infobench_dyadic_shannon_and_unit_snr_matches_derived",
+          "role": "robustness",
+          "label": "Dyadic SNR capacity recurrence log2(4) = 2 log2(2) and unit-SNR exactness"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/InformationTheoryBenchmarksTest.lean": "497017515896a70b9efda98e4ea583a0cb835f0f390d9d4db06f7780eb107c58",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/COVibrationTest.lean",
+      "measurements": [
+        "co_vibrational_spacing_ratio"
+      ],
+      "claim": "Dunham anharmonic Morse vibrational ladder G(v) = omega_e(v+1/2) - omega_e x_e(v+1/2)^2 for 12C16O fundamental (1<-0) and first overtone (2<-0) infrared transitions, falsifying the harmonic 2:1 ratio.",
+      "inputs_note": "NIST/HITRAN 12C16O fundamental 2143.2711 cm^-1, first overtone 4260.0622 cm^-1, and overtone-to-fundamental ratio.",
+      "limits": "Second-order Dunham expansion for J=0 vibrational band origins without centrifugal distortion.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/COVibrationTest.lean",
+          "name": "PhysProof.co_harmonic_prediction_matches_derived",
+          "role": "law",
+          "label": "Morse anharmonicity produces overtone deficit and Dunham vibrational spacing"
+        },
+        {
+          "file": "PhysProof/Validation/COVibrationTest.lean",
+          "name": "PhysProof.covib_dunham_ratio_matches_derived",
+          "role": "prediction",
+          "label": "Derived Morse overtone-to-fundamental spacing ratio matches measured 12C16O ratio"
+        },
+        {
+          "file": "PhysProof/Validation/COVibrationTest.lean",
+          "name": "PhysProof.covib_anharmonic_deficit_matches_derived",
+          "role": "bridge",
+          "label": "Dunham second-difference crowding law and fundamental/overtone intervals"
+        },
+        {
+          "file": "PhysProof/Validation/COVibrationTest.lean",
+          "name": "PhysProof.covib_second_difference_and_intervals_matches_derived",
+          "role": "robustness",
+          "label": "Harmonic oscillator unit spacing ratio 1 is falsified by > 0.0114 margin"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/COVibrationTest.lean": "f936c4944fa071ad5571feb17c664a7b546b118f547d73796b9426ca668511c7",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/LandauerLadderTest.lean",
+      "measurements": [
+        "landauer_hong2016_nanomagnet",
+        "landauer_jun2014_asymptotic",
+        "landauer_gaudenzi2018_fe8"
+      ],
+      "claim": "Landauer k_B T ln 2 single-bit erasure heat floor across Hong 2016 nanomagnet, Jun 2014 colloidal feedback trap, and Gaudenzi 2018 Fe8 molecular-spin benchmarks.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/LandauerLadderTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/LandauerLadderTest.lean",
+          "name": "PhysProof.landauer_ladder_floor_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (landauer_ladder_floor_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/LandauerLadderTest.lean",
+          "name": "PhysProof.landauer_hong2016_encoding_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (landauer_hong2016_encoding_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/LandauerLadderTest.lean",
+          "name": "PhysProof.landauer_jun2014_encoding_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (landauer_jun2014_encoding_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/LandauerLadderTest.lean",
+          "name": "PhysProof.landauer_gaudenzi2018_encoding_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (landauer_gaudenzi2018_encoding_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/LandauerLadderTest.lean": "514cb0a1c23f7058e3fece59656993b98daa309357db6713e3e92247c9958068",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/Math2Test.lean",
+      "measurements": [
+        "etp_implication_edges",
+        "etp_equational_laws",
+        "igp24_transitive_groups_degree24"
+      ],
+      "claim": "Equational Theories Project (ETP) directed implication graph size (4694^2 = 22,033,636 edges), Catalan-Bell order-5 law enumeration, and degree-24 transitive permutation group census.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/Math2Test.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/Math2Test.lean",
+          "name": "PhysProof.math2_val_etp_graph_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (math2_val_etp_graph_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/Math2Test.lean",
+          "name": "PhysProof.math2_val_order_five_catalan_bell_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (math2_val_order_five_catalan_bell_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/Math2Test.lean",
+          "name": "PhysProof.math2_w5_odd_order_catalan_bell_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (math2_w5_odd_order_catalan_bell_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/Math2Test.lean",
+          "name": "PhysProof.math2_w5_population_bounds_and_igp24_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (math2_w5_population_bounds_and_igp24_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Math2Test.lean": "2600d197c157768bebd0aeff25184125ade802930caecbccdd667048c5ce0146",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "measurements": [
+        "moreva_2014_external_visibility",
+        "moreva_2014_internal_stationarity_fidelity",
+        "page_wootters_qm_ceiling"
+      ],
+      "claim": "Page-Wootters timeless Wheeler-DeWitt clock-system conditioning across Moreva et al. (2014) internal relational visibility and external stationarity fidelity.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/PageWoottersTimeEmergenceTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+          "name": "PhysProof.page_wootters_ceiling_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (page_wootters_ceiling_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+          "name": "PhysProof.pw_time_malus_visibility_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (pw_time_malus_visibility_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+          "name": "PhysProof.pw_time_internal_stationarity_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (pw_time_internal_stationarity_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+          "name": "PhysProof.pw_time_quadrature_and_conservation_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (pw_time_quadrature_and_conservation_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean": "0a4e439562d358666b834b287b90caae74836e360c74a9db4c1d9fe1a52c937c",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+      "measurements": [
+        "base_qm_ratio_deviation_2022",
+        "alpha_antihydrogen_1s2s_2018",
+        "kaon_cpt_mass_deviation_1999"
+      ],
+      "claim": "CPT invariance null tests across BASE antiproton/proton charge-to-mass ratio (2022), ALPHA antihydrogen 1S-2S spectroscopy (2018), and neutral kaon mass difference (1999).",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/ParticlePhysics/CPTTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+          "name": "PhysProof.base_cpt_null_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (base_cpt_null_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+          "name": "PhysProof.kaon_cpt_null_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (kaon_cpt_null_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+          "name": "PhysProof.alpha_rydberg_cpt_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (alpha_rydberg_cpt_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+          "name": "PhysProof.cpt_observable_symmetries_and_intervals_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (cpt_observable_symmetries_and_intervals_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/CPTTest.lean": "b7078c0199c62bb891505dbd694db6df8d8854c9758ae11dbb04dcff0709d97a",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+      "measurements": [
+        "proton_lifetime_limit",
+        "proton_lifetime_nuK_limit",
+        "weak_mixing_angle_pdg"
+      ],
+      "claim": "Grand Unified Theory proton-decay lifetime bounds (Super-Kamiokande p -> e+ pi0 and p -> nu K+) excluding minimal SU(5), and sin^2(theta_W) running from 3/8.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/ParticlePhysics/GUTTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+          "name": "PhysProof.weak_mixing_angle_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (weak_mixing_angle_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+          "name": "PhysProof.gut_val_proton_stability_floor_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (gut_val_proton_stability_floor_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+          "name": "PhysProof.gut_val_minimal_su5_exclusion_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (gut_val_minimal_su5_exclusion_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+          "name": "PhysProof.gut_w7_sm_mssm_unification_asymmetry_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (gut_w7_sm_mssm_unification_asymmetry_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/GUTTest.lean": "a8002d516d458226dd702c1ed9613c8a2449cee5a78c71fa514f44aad3f8cf14",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+      "measurements": [
+        "neutrino_mass_katrin",
+        "delta_m21_squared",
+        "neutrino_generations_lep"
+      ],
+      "claim": "LEP Z-pole invisible-width active neutrino generation count N_nu = 3, solar KamLAND/SNO Delta m^2_21 mass-squared splitting, and KATRIN direct tritium beta-decay mass bound.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+          "name": "PhysProof.lep_neutrino_species_count_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (lep_neutrino_species_count_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+          "name": "PhysProof.lep_neutrino_two_sigma_and_seesaw_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (lep_neutrino_two_sigma_and_seesaw_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+          "name": "PhysProof.neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+          "name": "PhysProof.neutrino_w5_z_invisible_width_and_species_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (neutrino_w5_z_invisible_width_and_species_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean": "dd3fe202cddf8e7ed1860a394eb7fb1b290cc5d057e1e1d8515c402c1b9bb5be",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean",
+      "measurements": [
+        "lqc_critical_density_ratio",
+        "lqc_area_gap_over_planck_squared",
+        "lqc_bounce_identity"
+      ],
+      "claim": "Loop Quantum Cosmology holonomy-corrected Friedmann equation H^2 = (8 pi G / 3) rho (1 - rho / rho_c) with critical bounce density rho_c / rho_P and minimum area gap Delta / l_P^2.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean",
+          "name": "PhysProof.lqc_critical_density_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (lqc_critical_density_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean",
+          "name": "PhysProof.lqc_area_gap_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (lqc_area_gap_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean",
+          "name": "PhysProof.lqc_w5_bounce_friedmann_null_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (lqc_w5_bounce_friedmann_null_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean",
+          "name": "PhysProof.lqc_w5_area_gap_critical_density_bridge_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (lqc_w5_area_gap_critical_density_bridge_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean": "4c93c4f2bd19b60b4bce2fa4d512d1aab9d4b473a34bcda31bf32803682d9f1e",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+      "measurements": [
+        "hom_dip_hom_1987",
+        "hom_dip_on_chip_modern",
+        "hom_classical_ceiling"
+      ],
+      "claim": "Hong-Ou-Mandel two-photon bosonic interference dip visibility exceeding the 50% classical wave/distinguishable-particle ceiling in 1987 bulk-optics and modern waveguide experiments.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/QuantumInfo/HOMDipTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "name": "PhysProof.hom_classical_ceiling_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (hom_classical_ceiling_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "name": "PhysProof.hom_bosonic_ideal_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (hom_bosonic_ideal_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "name": "PhysProof.hom_polarization_visibility_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (hom_polarization_visibility_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "name": "PhysProof.hom_w7_randomized_mixture_and_phase_average_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (hom_w7_randomized_mixture_and_phase_average_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumInfo/HOMDipTest.lean": "4348254962ae8baad7b98a8d7a52731dd4048ef0a39b0f546f9b8b459b30305f",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "measurements": [
+        "mermin_ghz_pan_2000",
+        "mermin_ghz_qm_ideal",
+        "mermin_ghz_lhv_ceiling"
+      ],
+      "claim": "Three-photon GHZ Mermin inequality test (Pan et al. 2000) demonstrating |M| > 2 local hidden-variable refutation and consistency with the quantum stabilizer eigenvalue 4.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/QuantumInfo/MerminGHZTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+          "name": "PhysProof.mermin_quantum_value_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (mermin_quantum_value_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+          "name": "PhysProof.mermin_ceiling_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (mermin_ceiling_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+          "name": "PhysProof.mermin_lhv_ceiling_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (mermin_lhv_ceiling_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+          "name": "PhysProof.mermin_ghz_stabilizer_decomp_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (mermin_ghz_stabilizer_decomp_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean": "54399f23e9615b40b548ee61856c159a8cba5c7584ca4bd08dae4b4887ea2581",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "measurements": [
+        "dkfSparseCodeAccuracy",
+        "dkfDenseNullAccuracy"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in CollectiveComputationTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/CollectiveComputationTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+          "name": "PhysProof.coll_comp_cas_broadcast_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (coll_comp_cas_broadcast_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+          "name": "PhysProof.coll_comp_gap_gene_redundancy_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (coll_comp_gap_gene_redundancy_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+          "name": "PhysProof.coll_comp_w5_min_fraction_and_interval_separation_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (coll_comp_w5_min_fraction_and_interval_separation_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+          "name": "PhysProof.coll_comp_w5_gap_gene_fractional_redundancy_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (coll_comp_w5_gap_gene_fractional_redundancy_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/CollectiveComputationTest.lean": "2ca273f23b64b83f3cb845195f472b0a3d24db47f040f0cc1e1f83f97a8e501a",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+      "measurements": [
+        "gw250114_primary_mass",
+        "gw250114_secondary_mass"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in GW250114MassesTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+          "name": "PhysProof.gw250114_initial_area_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (gw250114_initial_area_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+          "name": "PhysProof.gw250114_mass_box_area_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (gw250114_mass_box_area_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+          "name": "PhysProof.gw250114_mass_hawking_floor_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (gw250114_mass_hawking_floor_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+          "name": "PhysProof.gwmass_w7_component_radii_and_bekenstein_area_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (gwmass_w7_component_radii_and_bekenstein_area_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean": "4a623d5d68f05fc5dd0bbe238dbe78d69695601b04f642f96a00af6e7110f8cb",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/LandauerTest.lean",
+      "measurements": [
+        "landauer_erasure_berut",
+        "landauer_erasure_jun"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in LandauerTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/LandauerTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/LandauerTest.lean",
+          "name": "PhysProof.berut_encoding_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (berut_encoding_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/LandauerTest.lean",
+          "name": "PhysProof.landauer_band_lower_edge_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (landauer_band_lower_edge_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/LandauerTest.lean",
+          "name": "PhysProof.landauer_w5_jun_encoding_and_discharge_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (landauer_w5_jun_encoding_and_discharge_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/LandauerTest.lean",
+          "name": "PhysProof.landauer_w5_room_temp_joule_bound_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (landauer_w5_room_temp_joule_bound_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/LandauerTest.lean": "f3e0f40a5acf2dce9f4f713ae7108a4965a28b1bbcc8700a3ffb08ec3796d4c6",
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/MutationTest.lean",
+      "measurements": [
+        "z_mass_mutant",
+        "alpha_inverse_mutant"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in MutationTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/MutationTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/MutationTest.lean",
+          "name": "PhysProof.mutation_z_and_alpha_rejection_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (mutation_z_and_alpha_rejection_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/MutationTest.lean",
+          "name": "PhysProof.mutation_unit_and_sign_rejection_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (mutation_unit_and_sign_rejection_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/MutationTest.lean",
+          "name": "PhysProof.mutation_alpha_s_5sigma_shift_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (mutation_alpha_s_5sigma_shift_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/MutationTest.lean",
+          "name": "PhysProof.mutation_w4_z_and_alpha_sigma_perturbation_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (mutation_w4_z_and_alpha_sigma_perturbation_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/MutationTest.lean": "05f55cc748f85a8d9afab20757e48aeb81261bf35c30708dd06fef6ebec84fa0",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+      "measurements": [
+        "betaCoefficient_SUN",
+        "massGap_2D_SUN"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in ConstructiveQFTTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+          "name": "beta_su2_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (beta_su2_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+          "name": "cqft_val_mass_gap_2d_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (cqft_val_mass_gap_2d_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+          "name": "cqft_val_curvature_and_rg_scaling_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (cqft_val_curvature_and_rg_scaling_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+          "name": "cqft_val_beta_su3_and_ratio_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (cqft_val_beta_su3_and_ratio_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean": "34b5b7e8abf0bc8d8f2064a17dac71f26b24eb66daaaa2d9e262473cff2c9685",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+      "measurements": [
+        "higgs_mass_combined",
+        "higgs_vev"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in HiggsTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/ParticlePhysics/HiggsTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+          "name": "PhysProof.higgs_vev_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (higgs_vev_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+          "name": "PhysProof.higgs_val_quartic_coupling_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (higgs_val_quartic_coupling_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+          "name": "PhysProof.higgs_val_fermi_quartic_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (higgs_val_fermi_quartic_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+          "name": "PhysProof.higgs_w7_vev_interval_and_fermi_square_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (higgs_w7_vev_interval_and_fermi_square_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/HiggsTest.lean": "c7e703d08bed29e6baed8a75bb323d919872a092986df3c950a755eb4ad6ce3d",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+      "measurements": [
+        "lamb_shift_2s_2p",
+        "lamb_shift_qed_prediction"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in LambShiftTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/ParticlePhysics/LambShiftTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+          "name": "PhysProof.lamb_shift_one_loop_window_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (lamb_shift_one_loop_window_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+          "name": "PhysProof.lamb_shift_uehling_decomposition_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (lamb_shift_uehling_decomposition_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+          "name": "PhysProof.lamb_w6_bbf_relativistic_shift_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (lamb_w6_bbf_relativistic_shift_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+          "name": "PhysProof.lamb_w6_self_energy_uehling_window_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (lamb_w6_self_energy_uehling_window_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean": "ddf06a4f4af3045adbc7d74020f356e1669b690e6d9cf7fac75604317e13bf2d",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+      "measurements": [
+        "muon_amu_fnal",
+        "muon_amu_sm"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in MuonGMinus2Test.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+          "name": "PhysProof.muon_ae_schwinger_scale_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (muon_ae_schwinger_scale_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+          "name": "PhysProof.muon_electron_mass_shift_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (muon_electron_mass_shift_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+          "name": "PhysProof.mg2_w6_two_loop_muon_qed_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (mg2_w6_two_loop_muon_qed_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+          "name": "PhysProof.mg2_w6_anomaly_loop_hierarchy_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (mg2_w6_anomaly_loop_hierarchy_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean": "f64da582dac2c52c92712f29762404fc47c15348822c994e94bb4e93bfd5cf48",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+      "measurements": [
+        "rydbergFrequency",
+        "hydrogen_1s_2s"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in SpectralTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/ParticlePhysics/SpectralTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+          "name": "PhysProof.rydbergFrequency_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (rydbergFrequency_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+          "name": "PhysProof.spectral_val_reduced_mass_1s_2s_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (spectral_val_reduced_mass_1s_2s_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+          "name": "PhysProof.spectral_val_rydberg_josephson_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (spectral_val_rydberg_josephson_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+          "name": "PhysProof.spec_w7_bohr_ratio_and_1s_2s_fraction_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (spec_w7_bohr_ratio_and_1s_2s_fraction_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "e1dd8f860b177eeea52f4bb0761abe3a894a8e1abf25f276d57a4e07139dde28",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+      "measurements": [
+        "sgrA_mass",
+        "m87_mass"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in BekensteinTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/QuantumGravity/BekensteinTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+          "name": "PhysProof.bekenstein_area_quarter_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (bekenstein_area_quarter_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+          "name": "PhysProof.sgrA_m87_saturation_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (sgrA_m87_saturation_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+          "name": "PhysProof.bek_w6_sgrA_interval_saturation_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (bek_w6_sgrA_interval_saturation_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+          "name": "PhysProof.bek_w6_m87_interval_saturation_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (bek_w6_m87_interval_saturation_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumGravity/BekensteinTest.lean": "5a32529be87f72d232125f5ab7089715d978e0dea37b76168972da1d4b8196da",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "measurements": [
+        "graviton_mass_upper_limit",
+        "bec_analog_hawking_agreement_ratio"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in GravitonDispersionTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+          "name": "PhysProof.graviton_dispersion_bound_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (graviton_dispersion_bound_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+          "name": "PhysProof.analog_hawking_temperature_ratio_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (analog_hawking_temperature_ratio_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+          "name": "PhysProof.gdisp_w6_graviton_velocity_defect_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (gdisp_w6_graviton_velocity_defect_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+          "name": "PhysProof.gdisp_w6_analog_hawking_inversion_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (gdisp_w6_analog_hawking_inversion_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean": "03a44fde55e0b477970b6f74f6d9cd085f9b565df2d84a0ddbb61a0a81e55ff7",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+      "measurements": [
+        "immirzi_dreyer_2003",
+        "immirzi_meissner_2004"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in ImmirziBarberoTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+          "name": "PhysProof.immirzi_dreyer_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (immirzi_dreyer_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+          "name": "PhysProof.immirzi_val_abck_dreyer_band_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (immirzi_val_abck_dreyer_band_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+          "name": "PhysProof.immirzi_val_disjoint_qnm_vs_meissner_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (immirzi_val_disjoint_qnm_vs_meissner_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+          "name": "PhysProof.immirzi_lqg_area_entropy_matching_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (immirzi_lqg_area_entropy_matching_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean": "c2ef73bec224c351baf347ad7beefcedfc76dd7e3a8567234a406c176b0602be",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+      "measurements": [
+        "aharonov_bohm_phase_ratio"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in AharonovBohmTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+          "name": "PhysProof.ab_one_fluxon_phase_ratio_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (ab_one_fluxon_phase_ratio_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+          "name": "PhysProof.ab_fluxon_parity_dichotomy_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (ab_fluxon_parity_dichotomy_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+          "name": "PhysProof.ab_test_w6_singlevalued_condensate_phase_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (ab_test_w6_singlevalued_condensate_phase_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+          "name": "PhysProof.ab_test_w6_cooper_vs_single_charge_ratio_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (ab_test_w6_cooper_vs_single_charge_ratio_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean": "2ee091c4b8cee31bfd54cd2a2326b047e7bac9c1f5bf3ebb54551abc79c385ad",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+      "measurements": [
+        "grover_3qubit_iterations",
+        "heisenberg_phase_scaling",
+        "magic_state_input_fidelity"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in QuantumAlgorithmBenchmarksTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+          "name": "PhysProof.grover_3qubit_iterations_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (grover_3qubit_iterations_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+          "name": "PhysProof.qalgo_grover_bound_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (qalgo_grover_bound_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+          "name": "PhysProof.qalgo_heisenberg_scaling_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (qalgo_heisenberg_scaling_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+          "name": "PhysProof.qalgo_magic_state_distillation_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (qalgo_magic_state_distillation_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean": "ef1fcce3a0ac3e94a9ec542d390e189bb808b67467fea2d83a613fe1189882e9",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
+      "measurements": [
+        "sorkin_kappa_kauten2017",
+        "sorkin_kappa_sinha2010"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in SorkinThreeSlitTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
+          "name": "PhysProof.sorkin_kappa_kauten_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (sorkin_kappa_kauten_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
+          "name": "PhysProof.sorkin_three_sinha_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (sorkin_three_sinha_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
+          "name": "PhysProof.sorkin_three_affine_detector_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (sorkin_three_affine_detector_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
+          "name": "PhysProof.sorkin_three_calibrated_error_budget_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (sorkin_three_calibrated_error_budget_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean": "243e63eafe2edda9160ab99329f4e309157c00320819e56bbf1bbea1d111e150",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+      "measurements": [
+        "theophyseval_total_problems",
+        "theophyseval_astra_repo_score",
+        "theophyseval_cited_references"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in TheoPhysEvalGeminiTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/TheoPhysEvalGeminiTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+          "name": "PhysProof.gemini_eval_benchmark_partition_matches_derived",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (gemini_eval_benchmark_partition_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+          "name": "PhysProof.gemini_eval_tariff_and_physics_matches_derived",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (gemini_eval_tariff_and_physics_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+          "name": "PhysProof.gemini_eval_w5_score_hierarchy_and_cache_discounts_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (gemini_eval_w5_score_hierarchy_and_cache_discounts_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+          "name": "PhysProof.gemini_eval_w5_delay_radion_and_horizon_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (gemini_eval_w5_delay_radion_and_horizon_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "PhysProof/Validation/TheoPhysEvalGeminiTest.lean": "4f3d5254173a47c2479c658a7c0850006df2ca3d51fa22534d2d3f70d924a867",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Gemini 4 Argon",
+      "date": "2026-10-20",
+      "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+      "measurements": [
+        "commodity_laptop_2003_ops_per_second",
+        "apple_m4_max_2025_ops_per_second",
+        "lloyd_2000_ultimate_ceiling_ops_per_second"
+      ],
+      "claim": "First-principles pure-kernel derivation and interval consistency for all benchmark measurements in UltimateLaptopTest.",
+      "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/UltimateLaptopTest.lean.",
+      "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+          "name": "PhysProof.lloyd_literal_matches_derived_4digit",
+          "role": "law",
+          "label": "Pure-kernel law derivation step (lloyd_literal_matches_derived_4digit)"
+        },
+        {
+          "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+          "name": "PhysProof.lloyd_gaia_sibling_matches_derived_4digit",
+          "role": "prediction",
+          "label": "Pure-kernel prediction derivation step (lloyd_gaia_sibling_matches_derived_4digit)"
+        },
+        {
+          "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+          "name": "PhysProof.ult_laptop_margolus_levitin_pi_cancellation_matches_derived",
+          "role": "bridge",
+          "label": "Pure-kernel bridge derivation step (ult_laptop_margolus_levitin_pi_cancellation_matches_derived)"
+        },
+        {
+          "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+          "name": "PhysProof.ult_laptop_trajectory_headroom_matches_derived",
+          "role": "robustness",
+          "label": "Pure-kernel robustness derivation step (ult_laptop_trajectory_headroom_matches_derived)"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
+        "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
+        "PhysProof/Validation/UltimateLaptopTest.lean": "c5e8aacb993446b808295327e5296f5b9650ad807bcd4dcbeed0263fb142de80",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       }

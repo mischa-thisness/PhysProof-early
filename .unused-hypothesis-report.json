@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-21T03:26:31.903490+00:00",
+  "generated": "2026-10-21T09:58:48.370686+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -771,6 +771,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by         refine hsa.isSymmetric.eigenvalues_antitone     (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) ?_   show (j : \u2115) \u2264 m - 1   have : (j : \u2115) < m := j.i"
+    },
+    {
+      "name": "empirical_discharge_enclosure_monotonicity_matches_derived",
+      "file": "PhysProof/Validation/EmpiricalDischarge.lean",
+      "line": 298,
+      "unused": [
+        "hlo",
+        "hhi"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hk' : m.withinBandQ k lo' hi' := by     unfold Measurement.withinBandQ at hband \u22a2     exact \u27e8by linarith [hband.1], by linarith [hband.2]\u27e9   have h1' "
     },
     {
       "name": "energyFraction_from_energy",
@@ -5352,10 +5365,10 @@
     }
   ],
   "stats": {
-    "total_findings": 434,
+    "total_findings": 435,
     "findings_with_3plus": 22,
     "high_confidence": 15,
-    "low_confidence": 419,
+    "low_confidence": 420,
     "high_confidence_3plus": 3
   }
 }

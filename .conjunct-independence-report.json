@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-21T03:20:40.193778+00:00",
+  "generated": "2026-10-21T09:49:47.036562+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -12786,6 +12786,144 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "glm_scaling_chain_and_disjoint_ratios_matches_derived",
+      "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+      "line": 930,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        "glmHeisenbergSqlRatio",
+        "glmHeisenbergSqlRatio",
+        "glmHeisenbergSqlRatio",
+        "heisenberg_to_sql_ratio_n4.disjointFrom",
+        "nagata_four_photon_visibility.consistentWith"
+      ],
+      "proof_components": 5,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "glmHeisenbergSqlRatio 4 < glmHeisenbergSqlRatio 3",
+          "text_j": "glmHeisenbergSqlRatio 3 < glmHeisenbergSqlRatio 2",
+          "evidence": [
+            {
+              "kind": "shared-proof-component",
+              "detail": "proof components 1 and 2 are identical: `glmHeisenbergSqlRatio_strictAnti (by norm_num) (by norm_num)`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "glmHeisenbergSqlRatio 4 < glmHeisenbergSqlRatio 3",
+          "text_j": "glmHeisenbergSqlRatio 2 < glmHeisenbergSqlRatio 1",
+          "evidence": [
+            {
+              "kind": "shared-proof-component",
+              "detail": "proof components 1 and 3 are identical: `glmHeisenbergSqlRatio_strictAnti (by norm_num) (by norm_num)`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "glmHeisenbergSqlRatio 3 < glmHeisenbergSqlRatio 2",
+          "text_j": "glmHeisenbergSqlRatio 2 < glmHeisenbergSqlRatio 1",
+          "evidence": [
+            {
+              "kind": "shared-proof-component",
+              "detail": "proof components 2 and 3 are identical: `glmHeisenbergSqlRatio_strictAnti (by norm_num) (by norm_num)`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "moderate"
+    },
+    {
+      "name": "infobench_shor_preskill_qkd_ceiling_matches_derived",
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "line": 657,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 7,
+      "top_level_arity": 7,
+      "conjunct_heads": [
+        "infobench_binaryEntropyBits",
+        "infobench_shorPreskillKeyRate",
+        "infobench_shorPreskillKeyRate",
+        "infobench_binaryEntropyBits",
+        null,
+        "TestablePrediction.theoreticalBound",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "infobench_binaryEntropyBits 0 = 0",
+          "text_j": "infobench_shorPreskillKeyRate 0 = 1",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`infobench_shorPreskillKeyRate` (conjunct 2) is defined in this file and its body mentions `infobench_binaryEntropyBits` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "infobench_binaryEntropyBits 0 = 0",
+          "text_j": "infobench_shorPreskillKeyRate 0 = Real.logb 2 2",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`infobench_shorPreskillKeyRate` (conjunct 3) is defined in this file and its body mentions `infobench_binaryEntropyBits` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "infobench_shorPreskillKeyRate 0 = 1",
+          "text_j": "infobench_binaryEntropyBits (1 / 2) = (holevo_qubit_bound.value : \u211d)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`infobench_shorPreskillKeyRate` (conjunct 2) is defined in this file and its body mentions `infobench_binaryEntropyBits` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 3,
+          "text_i": "infobench_shorPreskillKeyRate 0 = Real.logb 2 2",
+          "text_j": "infobench_binaryEntropyBits (1 / 2) = (holevo_qubit_bound.value : \u211d)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`infobench_shorPreskillKeyRate` (conjunct 3) is defined in this file and its body mentions `infobench_binaryEntropyBits` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "lot_w5_alphabet_relativity_and_falsifier_matches_derived",
       "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
       "line": 550,
@@ -13100,6 +13238,73 @@
             {
               "kind": "same-lemma-discharge",
               "detail": "the same lemma `chshCorpus_window_matches_derived.2.2` heads the proof components discharging conjuncts 4 and 5 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "chsh_corpus_diqkd_nodes_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+      "line": 825,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        null,
+        null,
+        null,
+        null,
+        "nadlinger2022_chsh.consistentWith",
+        "zhang2022_chsh.consistentWith"
+      ],
+      "proof_components": 6,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 4,
+          "conjunct_j": 5,
+          "text_i": "nadlinger2022_chsh.consistentWith (Set.Ioc 2 \u2016PhysProof.Quantum.PauliCHSH.chshOp\u2016)",
+          "text_j": "zhang2022_chsh.consistentWith (Set.Ioc 2 \u2016PhysProof.Quantum.PauliCHSH.chshOp\u2016)",
+          "evidence": [
+            {
+              "kind": "same-lemma-discharge",
+              "detail": "the same lemma `chshCorpus_window_matches_derived.2.2` heads the proof components discharging conjuncts 5 and 6 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "chsh_pred_loophole_free_endpoints_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+      "line": 212,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        null,
+        "hensen2015.consistentWith",
+        "storz_chsh.consistentWith",
+        null,
+        null
+      ],
+      "proof_components": 5,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "hensen2015.consistentWith (Set.Ioc 2 \u2016Quantum.PauliCHSH.chshOp\u2016)",
+          "text_j": "storz_chsh.consistentWith (Set.Ioc 2 \u2016Quantum.PauliCHSH.chshOp\u2016)",
+          "evidence": [
+            {
+              "kind": "same-lemma-discharge",
+              "detail": "the same lemma `chshPredictionCorpus_matches_derived` heads the proof components discharging conjuncts 2 and 3 (weak: different arguments are ordinary mathematics)"
             }
           ],
           "pair_strength": "weak",
@@ -14697,15 +14902,15 @@
   ],
   "stats": {
     "files_scanned": 872,
-    "declarations_scanned": 23732,
+    "declarations_scanned": 23807,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 940,
-    "theorem_conjunctions_flagged": 61,
+    "theorem_conjunctions_seen": 1002,
+    "theorem_conjunctions_flagged": 65,
     "instance_duplicate_components": 57,
-    "total_findings": 129
+    "total_findings": 133
   }
 }
