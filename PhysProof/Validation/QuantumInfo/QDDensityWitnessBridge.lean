@@ -245,10 +245,75 @@ theorem qd_heterogeneous_density_witness_matches_derived :
     unfold cutCeiling
     ring
 
+theorem qd_den_w7_centerMem :
+    (qdPhotonicBranchingFidelityB.value : ℝ) ∈ qdPhotonicBranchingFidelityB.interval := by
+  norm_num [Measurement.interval, qdPhotonicBranchingFidelityB]
+
+/-- At the recorded setting-B central fidelity `qdPhotonicBranchingFidelityB.value`, the
+represented cut-ensemble density `(intervalEnsemble _ qd_den_w7_centerMem).toDensity` has exact
+Born acceptance `qdPhotonicBranchingFidelityB.value ∈ QDPhotonicObjectivityTestB.theoreticalBound`
+and positive witness expectation `cutCeiling - qdPhotonicBranchingFidelityB.value`, whereas the
+ideal target density has negative witness expectation `cutCeiling - 1 < 0`. -/
+theorem qd_den_w7_center_density_witness_expectation_matches_derived :
+    RepresentedBiseparable
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ) qd_den_w7_centerMem).toDensity ∧
+    acceptance targetB targetB_norm
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ) qd_den_w7_centerMem).toDensity =
+      (qdPhotonicBranchingFidelityB.value : ℝ) ∧
+    ⟪witness targetB targetB_norm cutCeiling,
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+        qd_den_w7_centerMem).toDensity.M⟫ =
+      cutCeiling - (qdPhotonicBranchingFidelityB.value : ℝ) ∧
+    ⟪witness targetB targetB_norm cutCeiling, (density targetB targetB_norm).M⟫ =
+      cutCeiling - 1 ∧
+    acceptance targetB targetB_norm
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ) qd_den_w7_centerMem).toDensity ∈
+      TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB := by
+  have hctrl :=
+    interval_density_control (qdPhotonicBranchingFidelityB.value : ℝ) qd_den_w7_centerMem
+  refine ⟨hctrl.1, hctrl.2.1, ?_, ?_, ?_⟩
+  · rw [witness_expectation, hctrl.2.1]
+  · rw [witness_expectation, acceptance_pure, ideal_target_above_cut_ceiling.1]
+  · rw [hctrl.2.1]
+    exact qdPhotonicObjectivityTestB_consistent qd_den_w7_centerMem
+
+/-- Both `targetB` and the orthogonal phase-flipped target `flippedTarget` are excluded from
+`RepresentedBiseparable`, while `flippedTarget` has zero `targetB` acceptance and witness
+expectation `cutCeiling` strictly exceeding every fidelity in
+`qdPhotonicBranchingFidelityB.interval`. -/
+theorem qd_den_w7_flipped_target_and_witness_exclusion_matches_derived :
+    ¬ RepresentedBiseparable (density targetB targetB_norm) ∧
+    ¬ RepresentedBiseparable (density flippedTarget flippedTarget_norm) ∧
+    acceptance targetB targetB_norm (density flippedTarget flippedTarget_norm) = 0 ∧
+    ⟪witness targetB targetB_norm cutCeiling, (density flippedTarget flippedTarget_norm).M⟫ =
+      cutCeiling ∧
+    (∀ f ∈ qdPhotonicBranchingFidelityB.interval,
+      acceptance targetB targetB_norm (density flippedTarget flippedTarget_norm) < f ∧
+      f < ⟪witness targetB targetB_norm cutCeiling,
+        (density flippedTarget flippedTarget_norm).M⟫) := by
+  have hw_flip :
+      ⟪witness targetB targetB_norm cutCeiling, (density flippedTarget flippedTarget_norm).M⟫ =
+        cutCeiling := by
+    rw [witness_expectation, flipped_target_zero_acceptance, sub_zero]
+  refine ⟨ideal_density_detected.2, flipped_density_not_represented,
+    flipped_target_zero_acceptance, hw_flip, ?_⟩
+  intro f hf
+  rw [flipped_target_zero_acceptance, hw_flip]
+  refine ⟨?_, recorded_interval_below_product f hf⟩
+  have hlo := hf.1
+  norm_num [Measurement.interval, qdPhotonicBranchingFidelityB] at hlo
+  linarith
+
 #check negative_witness_excludes_representation
 #check low_fidelity_not_converse
 #check qd_density_witness_sign_separation_matches_derived
 #check qd_heterogeneous_density_witness_matches_derived
+#check qd_den_w7_center_density_witness_expectation_matches_derived
+#check qd_den_w7_flipped_target_and_witness_exclusion_matches_derived
+example :
+    ⟪witness targetB targetB_norm cutCeiling, (density targetB targetB_norm).M⟫ =
+      cutCeiling - 1 :=
+  qd_den_w7_center_density_witness_expectation_matches_derived.2.2.2.1
 assert_pure_kernel cutEnsemble_acceptance_bound
 assert_pure_kernel represented_witness_nonneg
 assert_pure_kernel negative_witness_excludes_representation
@@ -264,5 +329,8 @@ assert_pure_kernel flipped_density_not_represented
 assert_pure_kernel low_fidelity_not_converse
 assert_pure_kernel qd_density_witness_sign_separation_matches_derived
 assert_pure_kernel qd_heterogeneous_density_witness_matches_derived
+assert_pure_kernel qd_den_w7_centerMem
+assert_pure_kernel qd_den_w7_center_density_witness_expectation_matches_derived
+assert_pure_kernel qd_den_w7_flipped_target_and_witness_exclusion_matches_derived
 
 end PhysProof.Validation.QDDensityWitnessBridge

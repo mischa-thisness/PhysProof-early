@@ -197,10 +197,68 @@ theorem qd_repeated_witness_power_gap_matches_derived :
   rw [nondegenerate_sample.2.1]
   norm_num
 
+/-- Under 40 independent copies of the exact `targetPOVM`, the heterogeneous two-cut density
+`heterogeneousEnsemble.toDensity` achieves all-success probability `((9 + √5) / 16)^40`, strictly
+below the biseparable boundary rate `cutCeiling^40 < 1/20`, while its single-copy acceptance lies
+in `qdPhotonicBranchingFidelityB.interval` and `QDPhotonicObjectivityTestB.theoreticalBound`. -/
+theorem qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived :
+    allSuccess ((targetPOVM targetB targetB_norm).measure heterogeneousEnsemble.toDensity) 40 =
+      ((9 + Real.sqrt 5) / 16) ^ 40 ∧
+    allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40 =
+      cutCeiling ^ 40 ∧
+    allSuccess ((targetPOVM targetB targetB_norm).measure heterogeneousEnsemble.toDensity) 40 <
+      allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40 ∧
+    allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40 < 1 / 20 ∧
+    acceptance targetB targetB_norm heterogeneousEnsemble.toDensity ∈
+      qdPhotonicBranchingFidelityB.interval ∧
+    acceptance targetB targetB_norm heterogeneousEnsemble.toDensity ∈
+      TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB := by
+  have hhet :
+      allSuccess ((targetPOVM targetB targetB_norm).measure heterogeneousEnsemble.toDensity) 40 =
+        ((9 + Real.sqrt 5) / 16) ^ 40 := by
+    rw [allSuccess_eq]
+    change (acceptance targetB targetB_norm heterogeneousEnsemble.toDensity) ^ 40 = _
+    rw [heterogeneous_density_control.2.1]
+  have hbd :
+      allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40 =
+        cutCeiling ^ 40 := (boundary_allSuccess 40).1
+  refine ⟨hhet, hbd, ?_, qd_repeated_witness_power_gap_matches_derived.1,
+    qd_heterogeneous_density_witness_matches_derived.1,
+    qdPhotonicObjectivityTestB_consistent qd_heterogeneous_density_witness_matches_derived.1⟩
+  rw [hhet, hbd]
+  have hlt : (9 + Real.sqrt 5) / 16 < cutCeiling :=
+    recorded_interval_below_product _ heterogeneous_density_control.2.2
+  have hnn : (0 : ℝ) ≤ (9 + Real.sqrt 5) / 16 := by
+    nlinarith [Real.sqrt_nonneg 5]
+  exact pow_lt_pow_left₀ hlt hnn (by decide)
+
+/-- Connects the repeated-trial protocol soundness controls (`calibration_failure`,
+`boundary_correlation_control`, and `nonrepresented_zero_power 39`) to
+`qdPhotonicObjectivityTestB_consistent`. -/
+theorem qd_rep_w7_protocol_soundness_and_zero_power_matches_derived :
+    (allSuccess (alwaysYes.measure boundaryDensity) 40 = 1 ∧
+      ¬ |(alwaysYes.measure boundaryDensity true : ℝ) -
+        acceptance targetB targetB_norm boundaryDensity| ≤ (1 / 100 : ℝ)) ∧
+    allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 2 <
+      eventMass (copiedLaw ((targetPOVM targetB targetB_norm).measure boundaryDensity) 1)
+        (fun s => s = constantSample 2 true) ∧
+    (¬ RepresentedBiseparable (density flippedTarget flippedTarget_norm) ∧
+      allSuccess ((targetPOVM targetB targetB_norm).measure
+        (density flippedTarget flippedTarget_norm)) 40 = 0) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) :=
+  ⟨calibration_failure, boundary_correlation_control, nonrepresented_zero_power 39,
+    qdPhotonicObjectivityTestB_consistent⟩
+
 #check represented_false_positive
 #check forty_trial_false_positive
 #check qd_forty_trial_interval_control_matches_derived
 #check qd_repeated_witness_power_gap_matches_derived
+#check qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived
+#check qd_rep_w7_protocol_soundness_and_zero_power_matches_derived
+example :
+    allSuccess ((targetPOVM targetB targetB_norm).measure heterogeneousEnsemble.toDensity) 40 <
+      allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40 :=
+  qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived.2.2.1
 assert_pure_kernel represented_false_positive
 assert_pure_kernel ceiling_lt_91
 assert_pure_kernel forty_trial_false_positive
@@ -216,4 +274,6 @@ assert_pure_kernel boundary_two_chances
 assert_pure_kernel nonrepresented_zero_power
 assert_pure_kernel qd_forty_trial_interval_control_matches_derived
 assert_pure_kernel qd_repeated_witness_power_gap_matches_derived
+assert_pure_kernel qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived
+assert_pure_kernel qd_rep_w7_protocol_soundness_and_zero_power_matches_derived
 end PhysProof.Validation.QDRepeatedWitnessBridge

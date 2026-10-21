@@ -204,10 +204,114 @@ theorem qd_selective_loss_bias_matches_derived :
   · rw [fair_half_control.1, unfair_half_control.1]
     norm_num
 
+theorem qd_att_w7_fairHalf_retention_eq (ρ : MState (Fin 6 → Bool)) :
+    retention (targetPOVM targetB targetB_norm) ρ fairHalf = 1 / 2 := by
+  rw [retention_eq]
+  norm_num [fairHalf]
+  ring
+
+theorem qd_att_w7_fairHalf_retention_pos (ρ : MState (Fin 6 → Bool)) :
+    0 < retention (targetPOVM targetB targetB_norm) ρ fairHalf := by
+  rw [qd_att_w7_fairHalf_retention_eq]
+  norm_num
+
+theorem qd_att_w7_fairHalf_retention_lt_one (ρ : MState (Fin 6 → Bool)) :
+    retention (targetPOVM targetB targetB_norm) ρ fairHalf < 1 := by
+  rw [qd_att_w7_fairHalf_retention_eq]
+  norm_num
+
+/-- Under fair retention (`fairHalf`), `halfDensity` has state-independent total retention `1/2`,
+unbiased conditional yes-probability `1/2` (`equal_retention`), and conditional `k`-of-`n` clean
+ratio `(1/2)^k` (`conditional_count_law`), while its five-attempt pass rate jumps from `51/1024`
+under `fairHalf` to `3206871/8000000` under `biasedRetention`. -/
+theorem qd_att_w7_fair_vs_biased_retention_factorization_matches_derived :
+    retention (targetPOVM targetB targetB_norm) halfDensity fairHalf = 1 / 2 ∧
+    (retained (targetPOVM targetB targetB_norm) halfDensity fairHalf
+      (qd_att_w7_fairHalf_retention_pos halfDensity) true : ℝ) = 1 / 2 ∧
+    (∀ n k : ℕ, k ≤ n →
+      cleanMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) n k /
+        countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) n k =
+          (1 / 2 : ℝ) ^ k) ∧
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) =
+      51 / 1024 ∧
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity) =
+      3206871 / 8000000 ∧
+    acceptance targetB targetB_norm halfDensity ∈
+      TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB := by
+  have hret_yes :
+      (retained (targetPOVM targetB targetB_norm) halfDensity fairHalf
+        (qd_att_w7_fairHalf_retention_pos halfDensity) true : ℝ) = 1 / 2 := by
+    rw [equal_retention _ _ _ (qd_att_w7_fairHalf_retention_pos halfDensity)
+      (by rfl : fairHalf.yes = fairHalf.no)]
+    exact half_acceptance
+  refine ⟨qd_att_w7_fairHalf_retention_eq halfDensity, hret_yes, ?_,
+    fair_half_control.1, unfair_half_control.1, ?_⟩
+  · intro n k hk
+    rw [conditional_count_law halfDensity fairHalf
+      (qd_att_w7_fairHalf_retention_pos halfDensity)
+      (qd_att_w7_fairHalf_retention_lt_one halfDensity) n k hk, hret_yes]
+  · rw [half_acceptance]
+    change (1 / 2 : ℝ) ∈ Set.Icc (1 / 2 : ℝ) 1
+    rw [Set.mem_Icc]
+    norm_num
+
+/-- For every fidelity `f` in `qdPhotonicBranchingFidelityB.interval`, the five-attempt acceptance
+of `(intervalEnsemble f hf).toDensity` under `fairHalf` equals `(10 * f^3 + 5 * f^4 + f^5) / 32`,
+strictly above `halfDensity`'s fair acceptance `51/1024` and strictly below `boundaryDensity`'s fair
+acceptance `(10 * cutCeiling^3 + 5 * cutCeiling^4 + cutCeiling^5) / 32`. -/
+theorem qd_att_w7_interval_fair_retention_and_boundary_matches_derived (f : ℝ)
+    (hf : f ∈ qdPhotonicBranchingFidelityB.interval) :
+    acceptFive
+      ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+        (intervalEnsemble f hf).toDensity) =
+      (10 * f ^ 3 + 5 * f ^ 4 + f ^ 5) / 32 ∧
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) <
+      acceptFive
+        ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+          (intervalEnsemble f hf).toDensity) ∧
+    acceptFive
+      ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+        (intervalEnsemble f hf).toDensity) <
+      acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure boundaryDensity) ∧
+    f ∈ TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB := by
+  have hp :
+      yesProbability (targetPOVM targetB targetB_norm) (intervalEnsemble f hf).toDensity = f :=
+    (interval_density_control f hf).2.1
+  have hform :
+      acceptFive
+        ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+          (intervalEnsemble f hf).toDensity) =
+        (10 * f ^ 3 + 5 * f ^ 4 + f ^ 5) / 32 := by
+    rw [acceptFive_formula, loss_yes, loss_discard, hp]
+    simp only [fairHalf]
+    ring
+  have hlo := hf.1
+  norm_num [Measurement.interval, qdPhotonicBranchingFidelityB] at hlo
+  have hhalf_lt : (1 / 2 : ℝ) < f := by linarith
+  have hf_lt_c : f < cutCeiling := recorded_interval_below_product f hf
+  have hf_nn : (0 : ℝ) ≤ f := by linarith
+  refine ⟨hform, ?_, ?_, qdPhotonicObjectivityTestB_consistent hf⟩
+  · rw [fair_half_control.1, hform]
+    have h3 : (1 / 2 : ℝ) ^ 3 < f ^ 3 := pow_lt_pow_left₀ hhalf_lt (by norm_num) (by decide)
+    have h4 : (1 / 2 : ℝ) ^ 4 < f ^ 4 := pow_lt_pow_left₀ hhalf_lt (by norm_num) (by decide)
+    have h5 : (1 / 2 : ℝ) ^ 5 < f ^ 5 := pow_lt_pow_left₀ hhalf_lt (by norm_num) (by decide)
+    norm_num at h3 h4 h5
+    linarith
+  · rw [hform, actual_boundary_fair_control.1]
+    have h3 : f ^ 3 < cutCeiling ^ 3 := pow_lt_pow_left₀ hf_lt_c hf_nn (by decide)
+    have h4 : f ^ 4 < cutCeiling ^ 4 := pow_lt_pow_left₀ hf_lt_c hf_nn (by decide)
+    have h5 : f ^ 5 < cutCeiling ^ 5 := pow_lt_pow_left₀ hf_lt_c hf_nn (by decide)
+    linarith
+
 #check conditional_count_law
 #check unfair_half_control
 #check qd_fair_loss_ordering_matches_derived
 #check qd_selective_loss_bias_matches_derived
+#check qd_att_w7_fair_vs_biased_retention_factorization_matches_derived
+#check qd_att_w7_interval_fair_retention_and_boundary_matches_derived
+example :
+    retention (targetPOVM targetB targetB_norm) halfDensity fairHalf = 1 / 2 :=
+  qd_att_w7_fair_vs_biased_retention_factorization_matches_derived.1
 assert_pure_kernel acceptFive_counts
 assert_pure_kernel acceptFive_formula
 assert_pure_kernel conditional_count_law
@@ -222,4 +326,9 @@ assert_pure_kernel half_all_raw_outcomes_positive
 assert_pure_kernel zero_retention_rejects
 assert_pure_kernel qd_fair_loss_ordering_matches_derived
 assert_pure_kernel qd_selective_loss_bias_matches_derived
+assert_pure_kernel qd_att_w7_fairHalf_retention_eq
+assert_pure_kernel qd_att_w7_fairHalf_retention_pos
+assert_pure_kernel qd_att_w7_fairHalf_retention_lt_one
+assert_pure_kernel qd_att_w7_fair_vs_biased_retention_factorization_matches_derived
+assert_pure_kernel qd_att_w7_interval_fair_retention_and_boundary_matches_derived
 end PhysProof.Validation.QDAttemptedTrialsBridge

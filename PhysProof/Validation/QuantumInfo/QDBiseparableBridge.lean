@@ -264,10 +264,66 @@ theorem qd_heterogeneous_cut_ensemble_matches_derived :
   · rw [hval]
     exact recorded_interval_below_product _ hmem
 
+/-- Connects the global branching-vector identity `branchingVector halfAngles = targetB`,
+the system-qubit orthogonality `cos(halfAngles 0) = 0`, the uniform local cosine bounds
+`0 ≤ cos(halfAngles i) ≤ cos angle5`, and the derived all-zero product fidelity `1/2` to
+its placement at the lower edge of `QDPhotonicObjectivityTestB.theoreticalBound` and strictly
+below every fidelity `f` in `qdPhotonicBranchingFidelityB.interval`. -/
+theorem qd_bis_w7_branching_vector_and_zero_product_matches_derived :
+    branchingVector halfAngles = targetB ∧
+    Real.cos (halfAngles 0) = 0 ∧
+    (∀ i : Fin 6, 0 ≤ Real.cos (halfAngles i) ∧ Real.cos (halfAngles i) ≤ Real.cos angle5) ∧
+    GHZFidelityWitness.pureFidelity targetB (zeroVector (Fin 6)) = 1 / 2 ∧
+    GHZFidelityWitness.pureFidelity targetB (zeroVector (Fin 6)) ∈
+      TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB ∧
+    (∀ f ∈ qdPhotonicBranchingFidelityB.interval,
+      GHZFidelityWitness.pureFidelity targetB (zeroVector (Fin 6)) < f ∧
+      f < cutCeiling) := by
+  refine ⟨branchingVector_eq_targetB, system_overlap_zero, local_overlap_bounds,
+    zero_product_fidelity, ?_, ?_⟩
+  · rw [zero_product_fidelity]
+    change (1 / 2 : ℝ) ∈ Set.Icc (1 / 2 : ℝ) 1
+    rw [Set.mem_Icc]
+    norm_num
+  · intro f hf
+    refine ⟨?_, recorded_interval_below_product f hf⟩
+    rw [zero_product_fidelity]
+    have hlo := hf.1
+    norm_num [Measurement.interval, qdPhotonicBranchingFidelityB] at hlo
+    linarith
+
+/-- Connects universal non-separability `targetB_not_product` and the all-nontrivial-cut
+product bound `targetB_all_cut_product_bound` to the trivial empty-cut control `empty_cut_control`
+(where `targetB` achieves unit product fidelity), the heterogeneous two-cut ensemble membership in
+`QDPhotonicObjectivityTestB.theoreticalBound`, and `qdPhotonicObjectivityTestB_consistent`. -/
+theorem qd_bis_w7_nontrivial_vs_empty_cut_separation_matches_derived :
+    (∀ S : NontrivialCut 6,
+      ¬ ∃ (x : LeftSpace S.val) (y : RightSpace S.val),
+        ‖x‖ = 1 ∧ ‖y‖ = 1 ∧ targetB = cutProduct S.val x y) ∧
+    (∀ (S : NontrivialCut 6) (x : LeftSpace S.val) (y : RightSpace S.val),
+      ‖x‖ = 1 → ‖y‖ = 1 →
+      GHZFidelityWitness.pureFidelity targetB (cutProduct S.val x y) ≤ cutCeiling) ∧
+    (∃ (x : LeftSpace (∅ : Finset (Fin 6))) (y : RightSpace (∅ : Finset (Fin 6))),
+      ‖x‖ = 1 ∧ ‖y‖ = 1 ∧ targetB = cutProduct ∅ x y ∧
+      GHZFidelityWitness.pureFidelity targetB (cutProduct ∅ x y) = 1) ∧
+    GHZFidelityWitness.ensembleFidelity targetB (fun _ : Fin 2 => (1 : ℝ) / 2) mixedState ∈
+      TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  refine ⟨targetB_not_product, targetB_all_cut_product_bound, empty_cut_control, ?_,
+    qdPhotonicObjectivityTestB_consistent⟩
+  exact qdPhotonicObjectivityTestB_consistent
+    qd_heterogeneous_cut_ensemble_matches_derived.2.1
+
 #check branchingVector_eq_targetB
 #check targetB_biseparable_bound
 #check qd_all_cut_ceiling_and_interval_matches_derived
 #check qd_heterogeneous_cut_ensemble_matches_derived
+#check qd_bis_w7_branching_vector_and_zero_product_matches_derived
+#check qd_bis_w7_nontrivial_vs_empty_cut_separation_matches_derived
+example :
+    GHZFidelityWitness.pureFidelity targetB (zeroVector (Fin 6)) ∈
+      TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB :=
+  qd_bis_w7_branching_vector_and_zero_product_matches_derived.2.2.2.2.1
 assert_pure_kernel system_overlap_zero
 assert_pure_kernel local_overlap_bounds
 assert_pure_kernel rotatedProduct_halfAngles
@@ -284,5 +340,7 @@ assert_pure_kernel empty_rotated_branch
 assert_pure_kernel empty_cut_control
 assert_pure_kernel qd_all_cut_ceiling_and_interval_matches_derived
 assert_pure_kernel qd_heterogeneous_cut_ensemble_matches_derived
+assert_pure_kernel qd_bis_w7_branching_vector_and_zero_product_matches_derived
+assert_pure_kernel qd_bis_w7_nontrivial_vs_empty_cut_separation_matches_derived
 
 end PhysProof.Validation.QDBiseparableBridge

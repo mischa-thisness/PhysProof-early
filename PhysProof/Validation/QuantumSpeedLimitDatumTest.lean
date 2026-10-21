@@ -196,13 +196,96 @@ theorem qsl_datum_consistency_and_falsifier_matches_derived (m : Measurement) :
     rw [heq, Set.Icc_subset_Ici_iff m.interval_nonempty]
   refine ⟨hiff, fun hnot => lt_of_not_ge (mt hiff.mpr hnot)⟩
 
+/-- The exact 2019-SI Planck constant `h = (662607015 / 10⁸) × 10⁻³⁴` J·s. -/
+noncomputable def qsl_dat_w7_planckConstantJouleSeconds : ℝ :=
+  (662607015 / 100000000) * (10 : ℝ) ^ (-34 : ℤ)
+
+/-- The exact 2019-SI Lloyd reciprocal action factor `2 / (π ℏ) = 4 / h` in `(J·s)⁻¹`. -/
+noncomputable def qsl_dat_w7_lloydReciprocalFloorPerJouleSecond : ℝ :=
+  4 / qsl_dat_w7_planckConstantJouleSeconds
+
+/-- **Derived 2019-SI Planck quarter-action and Lloyd reciprocity lock (pure kernel).**
+    Connects `piHbarHalfJouleSeconds` to `qsl_dat_w7_planckConstantJouleSeconds / 4`,
+    the fourfold action identity `4 * piHbarHalfJouleSeconds = h`, the exact reciprocal
+    identity `piHbarHalfJouleSeconds * (4 / h) = 1`, the s919 positivity and rounding guards
+    (`piHbarHalfJouleSeconds_pos`, `piHbarHalfJouleSeconds_le_planck_div_four`), and
+    strict containment of `piHbarHalfJouleSeconds` in `(10⁻³⁴, 1.6566 × 10⁻³⁴)` J·s. -/
+theorem qsl_dat_w7_si_planck_quarter_and_reciprocity_matches_derived :
+    piHbarHalfJouleSeconds = qsl_dat_w7_planckConstantJouleSeconds / 4 ∧
+    4 * piHbarHalfJouleSeconds = qsl_dat_w7_planckConstantJouleSeconds ∧
+    piHbarHalfJouleSeconds * qsl_dat_w7_lloydReciprocalFloorPerJouleSecond = 1 ∧
+    (0 : ℝ) < piHbarHalfJouleSeconds ∧
+    piHbarHalfJouleSeconds ≤ qsl_dat_w7_planckConstantJouleSeconds / 4 ∧
+    piHbarHalfJouleSeconds ∈
+      Set.Ioo ((1 : ℝ) * (10 : ℝ) ^ (-34 : ℤ))
+        ((16566 / 10000) * (10 : ℝ) ^ (-34 : ℤ)) := by
+  have heq : piHbarHalfJouleSeconds = qsl_dat_w7_planckConstantJouleSeconds / 4 :=
+    InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+  refine ⟨heq, ?_, ?_, InformationThermodynamics.piHbarHalfJouleSeconds_pos,
+    InformationThermodynamics.piHbarHalfJouleSeconds_le_planck_div_four, ?_⟩
+  · rw [heq]
+    ring
+  · rw [heq]
+    unfold qsl_dat_w7_lloydReciprocalFloorPerJouleSecond qsl_dat_w7_planckConstantJouleSeconds
+    norm_num
+  · rw [Set.mem_Ioo]
+    refine ⟨InformationThermodynamics.margolus_levitin_threshold_above_one, ?_⟩
+    rw [heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds
+    norm_num
+
+/-- **Derived saturating-datum and sub-threshold falsification equivalence (pure kernel).**
+    For any `m : Measurement`, consistency with `Set.Ici piHbarHalfJouleSeconds` holds iff
+    every point in `m.interval` clears `h / 4`, any datum whose lower 1σ edge saturates `h / 4`
+    is consistent with `Set.Ici piHbarHalfJouleSeconds` and contains `piHbarHalfJouleSeconds`
+    in `m.interval` while sitting strictly below the pre-s919 rounded-up value
+    `1.6566 × 10⁻³⁴` J·s, and a sub-threshold lower 1σ edge is equivalent to
+    `¬ m.consistentWith (Set.Ici piHbarHalfJouleSeconds)`. -/
+theorem qsl_dat_w7_saturating_and_sub_threshold_datum_matches_derived (m : Measurement) :
+    (m.consistentWith (Set.Ici piHbarHalfJouleSeconds) ↔
+      ∀ x ∈ m.interval, qsl_dat_w7_planckConstantJouleSeconds / 4 ≤ x) ∧
+    ((m.value : ℝ) - m.uncertainty = qsl_dat_w7_planckConstantJouleSeconds / 4 →
+      m.consistentWith (Set.Ici piHbarHalfJouleSeconds) ∧
+      piHbarHalfJouleSeconds ∈ m.interval ∧
+      (m.value : ℝ) - m.uncertainty < (16566 / 10000) * (10 : ℝ) ^ (-34 : ℤ)) ∧
+    ((m.value : ℝ) - m.uncertainty < qsl_dat_w7_planckConstantJouleSeconds / 4 ↔
+      ¬ m.consistentWith (Set.Ici piHbarHalfJouleSeconds)) := by
+  have heq : piHbarHalfJouleSeconds = qsl_dat_w7_planckConstantJouleSeconds / 4 :=
+    InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+  have hcons := (qsl_datum_consistency_and_falsifier_matches_derived m).1
+  change m.consistentWith (Set.Ici piHbarHalfJouleSeconds) ↔
+    qsl_dat_w7_planckConstantJouleSeconds / 4 ≤ (m.value : ℝ) - m.uncertainty at hcons
+  refine ⟨?_, ?_, ?_⟩
+  · change (∀ x ∈ m.interval, x ∈ Set.Ici piHbarHalfJouleSeconds) ↔ _
+    simp only [Set.mem_Ici, heq]
+  · intro hsat
+    refine ⟨hcons.mpr (le_of_eq hsat.symm), ?_, ?_⟩
+    · rw [Measurement.interval, Set.mem_Icc, heq, hsat]
+      have hu : (0 : ℝ) ≤ m.uncertainty := by exact_mod_cast m.uncertainty_nonneg
+      refine ⟨le_refl _, ?_⟩
+      linarith
+    · rw [hsat]
+      unfold qsl_dat_w7_planckConstantJouleSeconds
+      norm_num
+  · rw [hcons, not_le]
+
 #check qsl_datum_planckActionFloorJouleSeconds
 #check qsl_datum_planck_floor_threshold_matches_derived
 #check qsl_datum_consistency_and_falsifier_matches_derived
+#check qsl_dat_w7_planckConstantJouleSeconds
+#check qsl_dat_w7_lloydReciprocalFloorPerJouleSecond
+#check qsl_dat_w7_si_planck_quarter_and_reciprocity_matches_derived
+#check qsl_dat_w7_saturating_and_sub_threshold_datum_matches_derived
 example : piHbarHalfJouleSeconds = qsl_datum_planckActionFloorJouleSeconds :=
   qsl_datum_planck_floor_threshold_matches_derived.1
+example : piHbarHalfJouleSeconds * qsl_dat_w7_lloydReciprocalFloorPerJouleSecond = 1 :=
+  qsl_dat_w7_si_planck_quarter_and_reciprocity_matches_derived.2.2.1
 assert_pure_kernel qsl_datum_planck_floor_threshold_matches_derived
 assert_pure_kernel qsl_datum_consistency_and_falsifier_matches_derived
+assert_pure_kernel qsl_dat_w7_planckConstantJouleSeconds
+assert_pure_kernel qsl_dat_w7_lloydReciprocalFloorPerJouleSecond
+assert_pure_kernel qsl_dat_w7_si_planck_quarter_and_reciprocity_matches_derived
+assert_pure_kernel qsl_dat_w7_saturating_and_sub_threshold_datum_matches_derived
 
 end PhysProof
 

@@ -314,12 +314,69 @@ theorem qd_photon5_cut_extremal_span_matches_derived :
   · rw [ideal_target_above_cut_ceiling.1]
     exact ideal_target_above_cut_ceiling.2
 
+/-- Every scalar fidelity `f` in `qdPhotonicBranchingFidelityB.interval` lies strictly above the
+balanced-GHZ ceiling `‖halfAmplitude‖² = 1/2`, inside `QDPhotonicObjectivityTestB.theoreticalBound`,
+and strictly below the derived photon-5 cut ceiling `(1 + cos(π/5)) / 2 = (5 + √5) / 8`, while
+being exactly reproduced by the convex cut-product mixture `mixtureWeight f` over `productState`. -/
+theorem qd_br_w7_interval_product_mixture_reproduction_matches_derived (f : ℝ)
+    (hf : f ∈ qdPhotonicBranchingFidelityB.interval) :
+    (∀ i, 0 ≤ mixtureWeight f i) ∧ (∑ i, mixtureWeight f i) = 1 ∧
+    (∀ i, ‖productState i‖ = 1) ∧
+    GHZFidelityWitness.ensembleFidelity targetB (mixtureWeight f) productState = f ∧
+    ‖GHZFidelityWitness.halfAmplitude‖ ^ 2 < f ∧
+    f < (1 + Real.cos angle5) / 2 ∧
+    f ∈ TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB := by
+  have hrep := recorded_interval_reproduced f hf
+  have hlo := hf.1
+  norm_num [Measurement.interval, qdPhotonicBranchingFidelityB] at hlo
+  refine ⟨hrep.1, hrep.2.1, hrep.2.2.1, hrep.2.2.2, ?_, ?_,
+    qdPhotonicObjectivityTestB_consistent hf⟩
+  · rw [GHZFidelityWitness.halfAmplitude_norm_sq]
+    linarith
+  · rw [cutCeiling_eq]
+    exact recorded_interval_below_product f hf
+
+/-- Connects the global 6-qubit photon-5 cut decomposition `targetB_cut`, the universal cut-product
+fidelity bound `(1 + cos(π/5)) / 2`, the non-product certificate `targetB_not_cut_product`, and the
+strict ordering between setting B's 1σ upper edge, setting A's 1σ interval, and `cutCeiling`. -/
+theorem qd_br_w7_cut_isometry_and_setting_gap_matches_derived :
+    cutIsometry photon5Cut targetB =
+      branchTarget (leftBasis 0) (rotated leftBasis angle5) restPair ∧
+    (∀ (x : LeftSpace photon5Cut) (y : RightSpace photon5Cut),
+      ‖x‖ = 1 → ‖y‖ = 1 →
+      GHZFidelityWitness.pureFidelity targetB (cutProduct photon5Cut x y) ≤
+        (1 + Real.cos angle5) / 2) ∧
+    (¬ ∃ (x : LeftSpace photon5Cut) (y : RightSpace photon5Cut),
+      ‖x‖ = 1 ∧ ‖y‖ = 1 ∧ targetB = cutProduct photon5Cut x y) ∧
+    (qdPhotonicBranchingFidelityB.value : ℝ) + qdPhotonicBranchingFidelityB.uncertainty <
+      (qdPhotonicBranchingFidelityA.value : ℝ) - qdPhotonicBranchingFidelityA.uncertainty ∧
+    (qdPhotonicBranchingFidelityA.value : ℝ) + qdPhotonicBranchingFidelityA.uncertainty <
+      cutCeiling ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  refine ⟨targetB_cut, ?_, targetB_not_cut_product, ?_, ?_,
+    qdPhotonicObjectivityTestA_consistent, qdPhotonicObjectivityTestB_consistent⟩
+  · intro x y hx hy
+    rw [cutCeiling_eq]
+    exact targetB_cut_product_bound x y hx hy
+  · norm_num [qdPhotonicBranchingFidelityB, qdPhotonicBranchingFidelityA]
+  · norm_num [qdPhotonicBranchingFidelityA]
+    unfold cutCeiling
+    have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+    nlinarith [Real.sqrt_nonneg 5]
+
 #check targetB_cut
 #check targetB_cut_product_bound
 #check attaining_product_fidelity
 #check recorded_interval_reproduced
 #check qd_branching_b_center_fidelity_matches_derived
 #check qd_photon5_cut_extremal_span_matches_derived
+#check qd_br_w7_interval_product_mixture_reproduction_matches_derived
+#check qd_br_w7_cut_isometry_and_setting_gap_matches_derived
+example :
+    (qdPhotonicBranchingFidelityA.value : ℝ) + qdPhotonicBranchingFidelityA.uncertainty <
+      cutCeiling :=
+  qd_br_w7_cut_isometry_and_setting_gap_matches_derived.2.2.2.2.1
 assert_pure_kernel leftBasis_orthonormal
 assert_pure_kernel restBasis_orthonormal
 assert_pure_kernel restPair_orthonormal
@@ -338,5 +395,7 @@ assert_pure_kernel ideal_target_above_cut_ceiling
 assert_pure_kernel targetB_not_cut_product
 assert_pure_kernel qd_branching_b_center_fidelity_matches_derived
 assert_pure_kernel qd_photon5_cut_extremal_span_matches_derived
+assert_pure_kernel qd_br_w7_interval_product_mixture_reproduction_matches_derived
+assert_pure_kernel qd_br_w7_cut_isometry_and_setting_gap_matches_derived
 
 end PhysProof.Validation.QDBranchingBBridge
