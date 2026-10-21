@@ -291,6 +291,65 @@ theorem hdirac_w6_constructed_levels_ratio_matches_derived (a : ℝ)
     finitePolynomialLevel_degree ha (by nlinarith) (Or.inr (Or.inr (Or.inl rfl))) (Or.inl (by norm_num)),
     ⟨hrat.2.1, hrat.2.2⟩⟩
 
+/-- The radial Dirac polynomial witnesses for `2S_{1/2}` (`N = 1, k = -1`),
+    `6P_{1/2}` (`N = 5, k = 1`), and `6P_{3/2}` (`N = 4, k = -2`) match the scaled
+    `2S–6P` centroid formula `a ^ 2 * transition26 (a ^ 2)`, with `transition26 (a ^ 2)`
+    enclosed in `[111113124529 / 10 ^ 12, 111113124530 / 10 ^ 12]` and `transition12 (a ^ 2)`
+    enclosed in `[375004576406 / 10 ^ 12, 375004576408 / 10 ^ 12]` across `couplingBox (a ^ 2)`. -/
+theorem hdirac_w6_radial_transition26_enclosure_matches_derived (a : ℝ) (ha : 0 < a)
+    (hx : couplingBox (a ^ 2))
+    (s2 : RegularPolynomialLevel a 1 (-1))
+    (p1 : RegularPolynomialLevel a 5 1) (p3 : RegularPolynomialLevel a 4 (-2)) :
+    (p1.E + 2 * p3.E) / 3 - s2.E = a ^ 2 * transition26 (a ^ 2) ∧
+    (111113124529 / 10 ^ 12 : ℝ) ≤ transition26 (a ^ 2) ∧
+    transition26 (a ^ 2) ≤ (111113124530 / 10 ^ 12 : ℝ) ∧
+    (375004576406 / 10 ^ 12 : ℝ) ≤ transition12 (a ^ 2) ∧
+    transition12 (a ^ 2) ≤ (375004576408 / 10 ^ 12 : ℝ) ∧
+    0 < (p1.E + 2 * p3.E) / 3 - s2.E := by
+  have h1 := oneS_binding_bounds hx
+  have h2 := twoS_binding_bounds hx
+  have h3 := sixP1_binding_bounds hx
+  have h4 := sixP3_binding_bounds hx
+  have heq : (p1.E + 2 * p3.E) / 3 - s2.E = a ^ 2 * transition26 (a ^ 2) := by
+    rw [p1.energy_eq, p3.energy_eq, s2.energy_eq, energy_neg_k, energy_neg_k]
+    exact transition26_matches_energy a ha
+  have h26lo : (111113124529 / 10 ^ 12 : ℝ) ≤ transition26 (a ^ 2) := by
+    unfold transition26
+    linarith [h2.1, h3.2, h4.2]
+  have h26hi : transition26 (a ^ 2) ≤ (111113124530 / 10 ^ 12 : ℝ) := by
+    unfold transition26
+    linarith [h2.2, h3.1, h4.1]
+  have h12lo : (375004576406 / 10 ^ 12 : ℝ) ≤ transition12 (a ^ 2) := by
+    unfold transition12
+    linarith [h1.1, h2.2]
+  have h12hi : transition12 (a ^ 2) ≤ (375004576408 / 10 ^ 12 : ℝ) := by
+    unfold transition12
+    linarith [h1.2, h2.1]
+  refine ⟨heq, h26lo, h26hi, h12lo, h12hi, ?_⟩
+  rw [heq]
+  exact mul_pos (sq_pos_of_pos ha) (by linarith [h26lo])
+
+/-- Across `couplingBox x`, all four Dirac scaled binding energies strictly exceed
+    their non-relativistic Schrödinger–Bohr limits `1 / (2 n²)` (`1/2, 1/8, 1/72, 1/72`),
+    and the relativistic `2S–6P / 1S–2S` transition ratio `transitionRatio x` strictly
+    exceeds the non-relativistic Bohr ratio `(1/8 − 1/72) / (1/2 − 1/8) = 8/27` with
+    shift bracketed in `[175316767 / 10 ^ 14, 175316859 / 10 ^ 14]`. -/
+theorem hdirac_w6_relativistic_bohr_excess_matches_derived {x : ℝ} (hx : couplingBox x) :
+    (1 / 2 : ℝ) < scaledBinding x 0 1 ∧
+    (1 / 8 : ℝ) < scaledBinding x 1 1 ∧
+    (1 / 72 : ℝ) < scaledBinding x 5 1 ∧
+    (1 / 72 : ℝ) < scaledBinding x 4 2 ∧
+    ((1 / 8 - 1 / 72 : ℝ) / (1 / 2 - 1 / 8) = 8 / 27) ∧
+    (175316767 / 10 ^ 14 : ℝ) ≤ transitionRatio x - 8 / 27 ∧
+    transitionRatio x - 8 / 27 ≤ (175316859 / 10 ^ 14 : ℝ) := by
+  have h1 := oneS_binding_bounds hx
+  have h2 := twoS_binding_bounds hx
+  have h3 := sixP1_binding_bounds hx
+  have h4 := sixP3_binding_bounds hx
+  have hr := transitionRatio_bounds hx
+  refine ⟨by linarith [h1.1], by linarith [h2.1], by linarith [h3.1], by linarith [h4.1],
+    by norm_num, by linarith [hr.1], by linarith [hr.2]⟩
+
 #check transitionRatio_bounds
 #check centroid_scale_cancels
 #check radial_transition12_matches_derived
@@ -298,6 +357,8 @@ theorem hdirac_w6_constructed_levels_ratio_matches_derived (a : ℝ)
 #check hdirac_w6_fineStructure6P
 #check hdirac_w6_fine_structure_6p_matches_derived
 #check hdirac_w6_constructed_levels_ratio_matches_derived
+#check hdirac_w6_radial_transition26_enclosure_matches_derived
+#check hdirac_w6_relativistic_bohr_excess_matches_derived
 example : couplingBox ((72973525643 / 10000000000000 : ℝ) ^ 2) := by
   apply alpha_envelope_in_couplingBox <;> norm_num
 
@@ -308,4 +369,6 @@ assert_pure_kernel radial_transition12_matches_derived
 assert_pure_kernel radial_transitionRatio_matches_derived
 assert_pure_kernel hdirac_w6_fine_structure_6p_matches_derived
 assert_pure_kernel hdirac_w6_constructed_levels_ratio_matches_derived
+assert_pure_kernel hdirac_w6_radial_transition26_enclosure_matches_derived
+assert_pure_kernel hdirac_w6_relativistic_bohr_excess_matches_derived
 end PhysProof.CoulombDirac

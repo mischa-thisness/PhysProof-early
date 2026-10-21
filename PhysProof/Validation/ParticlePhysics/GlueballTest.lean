@@ -640,11 +640,72 @@ theorem glueball_w5_regge_slope_and_goldstone_ratio_matches_derived :
     simp only [pion_mass_pdg, glueball_0pp, Set.mem_Icc]
     constructor <;> push_cast <;> norm_num
 
+/-- Hadronic Sommer scale `r₀⁻¹ = 0.410` GeV (`410` MeV) used by
+    Morningstar & Peardon (1999) and Chen et al. (2006) Table IV. -/
+noncomputable def glueball_w6_sommerScaleGeV : ℝ := 410 / 1000
+
+/-- **Derived Sommer-scale dimensionless glueball products `m · r₀` and scale-cancellation invariance lock.**
+    Proves that at the lattice Sommer scale `r₀⁻¹ = 0.410` GeV, the dimensionless
+    products `m · r₀ = m / r₀⁻¹` satisfy `m(0++) r₀ ∈ [4.17, 4.18]`,
+    `m(2++) r₀ ∈ [5.82, 5.83]`, `m(0-+) r₀ ∈ [6.24, 6.25]`, and
+    `√σ r₀ ∈ [1.07, 1.08]`, and that the Sommer scale cancels identically from
+    the excited-to-ground mass ratio `(m(2++) r₀) / (m(0++) r₀) = m(2++) / m(0++)`. -/
+theorem glueball_w6_sommer_scale_dimensionless_products_matches_derived :
+    (glueball_0pp.value : ℝ) / glueball_w6_sommerScaleGeV ∈
+      Set.Icc (417 / 100 : ℝ) (418 / 100) ∧
+    (glueball_2pp.value : ℝ) / glueball_w6_sommerScaleGeV ∈
+      Set.Icc (582 / 100 : ℝ) (583 / 100) ∧
+    (glueball_0mp.value : ℝ) / glueball_w6_sommerScaleGeV ∈
+      Set.Icc (624 / 100 : ℝ) (625 / 100) ∧
+    (string_tension.value : ℝ) / glueball_w6_sommerScaleGeV ∈
+      Set.Icc (107 / 100 : ℝ) (108 / 100) ∧
+    ((glueball_2pp.value : ℝ) / glueball_w6_sommerScaleGeV) /
+      ((glueball_0pp.value : ℝ) / glueball_w6_sommerScaleGeV) =
+      glueball_w5_massRatio glueball_2pp.value glueball_0pp.value := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · unfold glueball_w6_sommerScaleGeV
+    simp only [glueball_0pp, Set.mem_Icc]; constructor <;> push_cast <;> norm_num
+  · unfold glueball_w6_sommerScaleGeV
+    simp only [glueball_2pp, Set.mem_Icc]; constructor <;> push_cast <;> norm_num
+  · unfold glueball_w6_sommerScaleGeV
+    simp only [glueball_0mp, Set.mem_Icc]; constructor <;> push_cast <;> norm_num
+  · unfold glueball_w6_sommerScaleGeV
+    simp only [string_tension, Set.mem_Icc]; constructor <;> push_cast <;> norm_num
+  · unfold glueball_w6_sommerScaleGeV glueball_w5_massRatio
+    simp only [glueball_2pp, glueball_0pp]; push_cast; norm_num
+
+/-- **Derived glueball excitation splittings, excited-state 1σ positivity, and massless/heavy falsification lock.**
+    Proves the exact excitation splittings `m(2++) − m(0++) = 68/100` GeV,
+    `m(0-+) − m(0++) = 85/100` GeV, and `m(0-+) − m(2++) = 17/100` GeV,
+    1σ lower-bound positivity of both `glueball_2pp` and `glueball_0mp`, and
+    the falsification of both sub-confinement (`[0, 1/2]` GeV) and heavy bag-model
+    (`[3, 5]` GeV) mass-gap intervals. -/
+theorem glueball_w6_excited_splitting_and_bag_falsification_matches_derived :
+    (glueball_2pp.value : ℝ) - glueball_0pp.value = 68 / 100 ∧
+    (glueball_0mp.value : ℝ) - glueball_0pp.value = 85 / 100 ∧
+    (glueball_0mp.value : ℝ) - glueball_2pp.value = 17 / 100 ∧
+    (0 : ℝ) < (glueball_2pp.value : ℝ) - glueball_2pp.uncertainty ∧
+    (0 : ℝ) < (glueball_0mp.value : ℝ) - glueball_0mp.uncertainty ∧
+    ¬ glueball_0pp.consistentWith (Set.Icc 0 (1 / 2)) ∧
+    ¬ glueball_0pp.consistentWith (Set.Icc 3 5) := by
+  refine ⟨by simp [glueball_2pp, glueball_0pp]; norm_num,
+    by simp [glueball_0mp, glueball_0pp]; norm_num,
+    by simp [glueball_0mp, glueball_2pp]; norm_num,
+    glueball_2pp_positive,
+    glueball_0mp_positive,
+    massless_spectrum_falsified _ id,
+    heavy_glueball_falsified _ id⟩
+
 #check glueball_w5_excited_spectrum_ratios_matches_derived
 #check glueball_w5_regge_slope_and_goldstone_ratio_matches_derived
+#check glueball_w6_sommerScaleGeV
+#check glueball_w6_sommer_scale_dimensionless_products_matches_derived
+#check glueball_w6_excited_splitting_and_bag_falsification_matches_derived
 example : glueball_0pp.disjointFrom glueball_0mp :=
   glueball_w5_excited_spectrum_ratios_matches_derived.2.2.2.2.1
 assert_pure_kernel glueball_w5_excited_spectrum_ratios_matches_derived
 assert_pure_kernel glueball_w5_regge_slope_and_goldstone_ratio_matches_derived
+assert_pure_kernel glueball_w6_sommer_scale_dimensionless_products_matches_derived
+assert_pure_kernel glueball_w6_excited_splitting_and_bag_falsification_matches_derived
 
 end PhysProof
