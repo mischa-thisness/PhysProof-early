@@ -165,6 +165,40 @@ theorem met_est_w6_correlated_vs_alias_mse_matches_derived (n : ℕ) (hn : 0 < n
         8125 / (20172 * n) + (Real.pi/2)^2 :=
   ⟨correlated_error n hn, alias_error n hn⟩
 
+/-- Derived central calibration parameters at stored visibility and local unbiasedness with unit derivative. -/
+theorem met_est_s987_calibration_parameters_and_local_unbiasedness_matches_derived
+    (n : ℕ) (hn : 0 < n) :
+    observedProbability 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) 0 0 = 3 / 16 ∧
+    detectorProbability 0 = 3 / 16 ∧
+    observedSlope 4 (3/4) (41/50) (1/2) 0 0 = 123 / 200 ∧
+    average (detectorProbability 0) n (calibratedEstimator n) = 0 ∧
+    HasDerivAt (fun phi => average (detectorProbability phi) n (calibratedEstimator n)) 1 0 :=
+  ⟨by rw [recorded_visibility_law 0, central_calibration.1],
+   central_calibration.1,
+   central_calibration.2,
+   (estimator_locally_calibrated n hn).1,
+   (estimator_locally_calibrated n hn).2⟩
+
+/-- Derived alias MSE sum decomposition, two-phase risk sum floor π²/8, and identical sample weights between 0 and π/2. -/
+theorem met_est_s987_alias_sum_identity_and_data_law_matches_derived
+    (n : ℕ) (estimator : Sample n → ℝ) :
+    meanSquareError (detectorProbability 0) n estimator 0 +
+      meanSquareError (detectorProbability (Real.pi / 2)) n estimator (Real.pi / 2) =
+      2 * meanSquareError (detectorProbability 0) n estimator (Real.pi / 4) + Real.pi ^ 2 / 8 ∧
+    Real.pi ^ 2 / 8 ≤
+      meanSquareError (detectorProbability 0) n estimator 0 +
+        meanSquareError (detectorProbability (Real.pi / 2)) n estimator (Real.pi / 2) ∧
+    (∀ s : Sample n, weight (detectorProbability (Real.pi / 2)) n s = weight (detectorProbability 0) n s) := by
+  have hid := alias_risk_identity (detectorProbability 0) 0 (Real.pi / 2) n estimator
+  have hlb := alias_risk_lower_bound (detectorProbability 0) 0 (Real.pi / 2) n estimator
+    (probability_regular 0).1.le (probability_regular 0).2.le
+  have hmid : (0 + Real.pi / 2) / 2 = Real.pi / 4 := by ring
+  have hgap : (0 - Real.pi / 2) ^ 2 / 2 = Real.pi ^ 2 / 8 := by ring
+  refine ⟨?_, ?_, identical_data_laws n⟩
+  · rw [aliased_probability, hid, hmid, hgap]
+  · rw [aliased_probability]
+    linarith [hlb, hgap]
+
 example : meanSquareError (detectorProbability 0) 10 (calibratedEstimator 10) 0 =
     1625/40344 := by rw [central_error 10 (by norm_num)]; norm_num
 
@@ -177,6 +211,8 @@ example : correlatedMSE (detectorProbability 0) 10 (calibratedEstimator 10) 0 = 
 #check metrology_alias_risk_floor_matches_derived
 #check met_est_w6_exact_phase_mse_matches_derived
 #check met_est_w6_correlated_vs_alias_mse_matches_derived
+#check met_est_s987_calibration_parameters_and_local_unbiasedness_matches_derived
+#check met_est_s987_alias_sum_identity_and_data_law_matches_derived
 assert_pure_kernel central_calibration
 assert_pure_kernel recorded_visibility_law
 assert_pure_kernel probability_regular
@@ -194,4 +230,6 @@ assert_pure_kernel metrology_central_mse_matches_derived
 assert_pure_kernel metrology_alias_risk_floor_matches_derived
 assert_pure_kernel met_est_w6_exact_phase_mse_matches_derived
 assert_pure_kernel met_est_w6_correlated_vs_alias_mse_matches_derived
+assert_pure_kernel met_est_s987_calibration_parameters_and_local_unbiasedness_matches_derived
+assert_pure_kernel met_est_s987_alias_sum_identity_and_data_law_matches_derived
 end PhysProof.MetrologyEstimatorBridge

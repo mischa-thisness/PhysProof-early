@@ -133,12 +133,49 @@ theorem pw_povm_w6_noise_nonidentification_matches_derived :
       (jointPOVM sharp θ).measure noisyState bj :=
   readout_does_not_identify_clock_noise
 
+/-- Derived sixth-turn conditional probability extrema (1/4 and 3/4), Moreva band floor
+    membership, and half clock marginal. -/
+theorem pw_povm_s987_sixth_turn_extrema_and_lower_bound_matches_derived (θ : ℝ) (b : Bool) :
+    conditional sixthTurn 0 false 0 (stateDensity singlet singlet_normalized) = 1 / 4 ∧
+    conditional sixthTurn (Real.pi / 2) false 0 (stateDensity singlet singlet_normalized) = 3 / 4 ∧
+    readoutContrast (fun φ => conditional sixthTurn φ false 0
+      (stateDensity singlet singlet_normalized)) ∈
+      TestablePrediction.theoreticalBound (alpha := Moreva2014ExternalVisibilityTest) ∧
+    clockProbability sixthTurn θ b (stateDensity singlet singlet_normalized) = 1 / 2 := by
+  refine ⟨?_, ?_, ?_, singlet_clock_probability sixthTurn θ b⟩
+  · rw [sixthTurn_conditional_H]
+    norm_num
+  · rw [sixthTurn_conditional_H, Real.sin_pi_div_two]
+    norm_num
+  · rw [sixthTurn_contrast]
+    change (1 / 2 : ℝ) ∈ Set.Icc (5 / 10 : ℝ) 1
+    norm_num
+
+/-- Derived sharp clock POVM unit contrast, symmetric-jitter cosine-moment contrast law,
+    and non-projectivity of sixthTurn. -/
+theorem pw_povm_s987_sharp_ceiling_and_symmetric_jitter_matches_derived
+    (δ : ℝ) (hcos : 0 ≤ Real.cos (2 * δ)) :
+    readoutContrast (fun θ => conditional sharp θ false 0
+      (stateDensity singlet singlet_normalized)) =
+      (page_wootters_qm_ceiling.value : ℝ) ∧
+    readoutContrast (fun θ => conditional (symmetric δ) θ false 0
+      (stateDensity singlet singlet_normalized)) = Real.cos (2 * δ) ∧
+    (effect sixthTurn 0 false).mat * (effect sixthTurn 0 false).mat ≠
+      (effect sixthTurn 0 false).mat := by
+  refine ⟨?_, ?_, sixthTurn_not_projective⟩
+  · norm_num [readoutContrast, sharp_conditional_H, page_wootters_qm_ceiling]
+  · rw [contrast_eq_moment (symmetric δ) (symmetric_sine δ)
+        (by simpa [symmetric_cosine] using hcos),
+      symmetric_cosine]
+
 #check sixthTurn_contrast
 #check readout_does_not_identify_clock_noise
 #check pw_povm_moment_contrast_matches_derived
 #check pw_sixth_turn_contrast_matches_derived
 #check pw_povm_w6_attained_extrema_matches_derived
 #check pw_povm_w6_noise_nonidentification_matches_derived
+#check pw_povm_s987_sixth_turn_extrema_and_lower_bound_matches_derived
+#check pw_povm_s987_sharp_ceiling_and_symmetric_jitter_matches_derived
 
 assert_pure_kernel attained_extrema
 assert_pure_kernel contrast_eq_moment
@@ -150,6 +187,8 @@ assert_pure_kernel pw_povm_moment_contrast_matches_derived
 assert_pure_kernel pw_sixth_turn_contrast_matches_derived
 assert_pure_kernel pw_povm_w6_attained_extrema_matches_derived
 assert_pure_kernel pw_povm_w6_noise_nonidentification_matches_derived
+assert_pure_kernel pw_povm_s987_sixth_turn_extrema_and_lower_bound_matches_derived
+assert_pure_kernel pw_povm_s987_sharp_ceiling_and_symmetric_jitter_matches_derived
 
 end
 
