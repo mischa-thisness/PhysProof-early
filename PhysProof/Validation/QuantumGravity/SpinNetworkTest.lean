@@ -644,4 +644,91 @@ assert_pure_kernel lqg_meissner_area_gap_matches_derived
 assert_pure_kernel spin_net_w5_area_spectrum_gap_matches_derived
 assert_pure_kernel spin_net_w5_dimensionless_area_gap_matches_derived
 
+/-- **Derived `SU(2)` Casimir–dimension identity and unique spin-1/2 band isolation lock.**
+    Proves that for every spin label `j : SpinLabel`, the Casimir eigenvalue satisfies
+    `casimirEigenvalue j = ((spinDim j : ℝ)² − 1) / 4`, and that `j = 1`
+    (`lqg_min_nonzero_spin_label`) is the unique spin label in `ℕ` whose Casimir
+    eigenvalue lies in `LQGSpinHalfCasimirTest`'s theoretical bound `[1/2, 1]`,
+    alongside `LQGMinSpinTest` and `LQGSpinHalfCasimirTest` consistency. -/
+theorem spin_net_s988_casimir_spin_dim_identity_and_isolation_matches_derived :
+    (∀ j : SpinLabel,
+      casimirEigenvalue j = ((spinDim j : ℝ) ^ 2 - 1) / 4) ∧
+    (∀ j : SpinLabel,
+      (casimirEigenvalue j ∈
+        TestablePrediction.theoreticalBound (alpha := LQGSpinHalfCasimirTest) ↔ j = 1)) ∧
+    casimirEigenvalue 0 = 0 ∧
+    casimirEigenvalue 1 = (lqg_spin_half_casimir.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := LQGMinSpinTest) ∧
+    TestablePrediction.isConsistent (alpha := LQGSpinHalfCasimirTest) := by
+  refine ⟨?_, ?_, by unfold casimirEigenvalue; norm_num,
+          lqg_spin_half_casimir_matches,
+          lqgMinSpinTest_consistent, lqgSpinHalfCasimirTest_consistent⟩
+  · intro j
+    unfold casimirEigenvalue spinDim
+    push_cast
+    ring
+  · intro j
+    change casimirEigenvalue j ∈ Set.Icc (1 / 2 : ℝ) 1 ↔ j = 1
+    rw [Set.mem_Icc]
+    unfold casimirEigenvalue
+    constructor
+    · rintro ⟨hlo, hhi⟩
+      rcases j with _ | _ | k
+      · norm_num at hlo
+      · rfl
+      · exfalso
+        have hk : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
+        push_cast at hhi
+        nlinarith [sq_nonneg (k : ℝ)]
+    · rintro rfl
+      constructor <;> norm_num
+
+/-- **Derived LQG multi-puncture area scaling and higher-spin Casimir ratio lock.**
+    Proves that the LQG area operator satisfies `areaEigenvalue gamma_lP2 [] = 0`,
+    `areaEigenvalue gamma_lP2 [1, 1, 1] = 3 * area_gap gamma_lP2`, and
+    `areaEigenvalue gamma_lP2 [1, 1, 1, 1] = 4 * area_gap gamma_lP2`, connects the
+    spin-`3/2` (`j = 3`) and spin-`2` (`j = 4`) Casimir eigenvalues to integer
+    multiples of `lqg_spin_half_casimir.value` (`5×` and `8×`), and brackets the
+    two-puncture dimensionless area `areaEigenvalue γ [1, 1]` across
+    `γ ∈ lqg_barbero_immirzi_parameter.interval` into `[10.28, 10.40]`, alongside
+    `LQGBarberoImmirziTest` consistency. -/
+theorem spin_net_s988_edge_list_additivity_and_higher_spin_ratios_matches_derived :
+    (∀ gamma_lP2 : ℝ,
+      areaEigenvalue gamma_lP2 [] = 0 ∧
+      areaEigenvalue gamma_lP2 [1, 1, 1] = 3 * area_gap gamma_lP2 ∧
+      areaEigenvalue gamma_lP2 [1, 1, 1, 1] = 4 * area_gap gamma_lP2) ∧
+    casimirEigenvalue 3 = 5 * (lqg_spin_half_casimir.value : ℝ) ∧
+    casimirEigenvalue 4 = 8 * (lqg_spin_half_casimir.value : ℝ) ∧
+    (∀ γ ∈ lqg_barbero_immirzi_parameter.interval,
+      areaEigenvalue γ [1, 1] ∈ Set.Icc (1028 / 100 : ℝ) (1040 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := LQGBarberoImmirziTest) := by
+  refine ⟨?_, ?_, ?_, ?_, lqgBarberoImmirziTest_consistent⟩
+  · intro gamma_lP2
+    refine ⟨areaEigenvalue_empty gamma_lP2, ?_, ?_⟩
+    · unfold areaEigenvalue area_gap
+      simp
+      norm_num
+      ring
+    · unfold areaEigenvalue area_gap
+      simp
+      norm_num
+      ring
+  · unfold casimirEigenvalue
+    simp [lqg_spin_half_casimir]
+    norm_num
+  · unfold casimirEigenvalue
+    simp [lqg_spin_half_casimir]
+    norm_num
+  · intro γ hγ
+    have h1 := (spin_net_w5_area_spectrum_gap_matches_derived.2.1 γ)
+    have h2 := (spin_net_w5_dimensionless_area_gap_matches_derived.2.1 γ hγ).1
+    rw [Set.mem_Icc] at h2 ⊢
+    rw [h1]
+    exact ⟨by linarith [h2.1], by linarith [h2.2]⟩
+
+#check spin_net_s988_casimir_spin_dim_identity_and_isolation_matches_derived
+#check spin_net_s988_edge_list_additivity_and_higher_spin_ratios_matches_derived
+assert_pure_kernel spin_net_s988_casimir_spin_dim_identity_and_isolation_matches_derived
+assert_pure_kernel spin_net_s988_edge_list_additivity_and_higher_spin_ratios_matches_derived
+
 end PhysProof

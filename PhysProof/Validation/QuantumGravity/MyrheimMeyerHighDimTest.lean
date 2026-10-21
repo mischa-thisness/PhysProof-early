@@ -910,4 +910,130 @@ assert_pure_kernel mm_hi_dimension_separation_matches_derived
 assert_pure_kernel mm_hi_w5_step_recurrence_matches_derived
 assert_pure_kernel mm_hi_w5_tail_ceilings_and_intervals_matches_derived
 
+/-- f(8) = 1/12012 from the Meyer closed form `8! · 6! / (4 · 14!) = 1 / 12012`. -/
+theorem mmRatio_eight : mmRatio 8 = 1 / 12012 := by
+  norm_num [mmRatio, Nat.factorial]
+
+/-- For every integer dimension `d ≥ 8`, `mmRatio d ≤ 1 / 12012 = mmRatio 8` by
+    induction along `mmRatio_succ_lt`. -/
+theorem mm_hi_s988_le_of_eight_le (d : ℕ) (hd : 8 ≤ d) : mmRatio d ≤ 1 / 12012 := by
+  induction d, hd using Nat.le_induction with
+  | base => rw [mmRatio_eight]
+  | succ k hk ih =>
+    have hstep : mmRatio (k + 1) < mmRatio k := mmRatio_succ_lt k (by omega)
+    linarith
+
+/-- **Derived high-dimensional step factors and expected 2-chain abundance ratios lock.**
+    Connects `mm_w5_stepFactor 5 = 4 / 15`, `mm_w5_stepFactor 6 = 35 / 132`, and
+    `mm_w5_stepFactor 7 = 24 / 91` to `mmRatio 5, 6, 7, 8` and proves that for every
+    non-zero sprinkling cardinality `n ≠ 0` the expected 2-chain count
+    `mm_w5_expectedTwoChains d n = mmRatio d · n²` recovers `mm_ratio_dim{5,6,7}.value`
+    upon normalization by `n²` and satisfies the exact cross-dimensional abundance
+    identities `15 ⟨C₂⟩₆ = 4 ⟨C₂⟩₅` and `132 ⟨C₂⟩₇ = 35 ⟨C₂⟩₆`, alongside
+    consistency of `MMRatioDim5Test`, `MMRatioDim6Test`, and `MMRatioDim7Test`. -/
+theorem mm_hi_s988_step_factor_chain_and_abundance_ratios_matches_derived :
+    mm_w5_stepFactor 5 = 4 / 15 ∧
+    mm_w5_stepFactor 6 = 35 / 132 ∧
+    mm_w5_stepFactor 7 = 24 / 91 ∧
+    mmRatio 6 = mmRatio 5 * mm_w5_stepFactor 5 ∧
+    mmRatio 7 = mmRatio 6 * mm_w5_stepFactor 6 ∧
+    mmRatio 8 = mmRatio 7 * mm_w5_stepFactor 7 ∧
+    (∀ n : ℚ, n ≠ 0 →
+      mm_w5_expectedTwoChains 5 n / n ^ 2 = mm_ratio_dim5.value ∧
+      mm_w5_expectedTwoChains 6 n / n ^ 2 = mm_ratio_dim6.value ∧
+      mm_w5_expectedTwoChains 7 n / n ^ 2 = mm_ratio_dim7.value ∧
+      15 * mm_w5_expectedTwoChains 6 n = 4 * mm_w5_expectedTwoChains 5 n ∧
+      132 * mm_w5_expectedTwoChains 7 n = 35 * mm_w5_expectedTwoChains 6 n) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim5Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim6Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim7Test) := by
+  refine ⟨by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mmRatio_six, mmRatio_five, mm_w5_stepFactor],
+          by norm_num [mmRatio_seven, mmRatio_six, mm_w5_stepFactor],
+          by norm_num [mmRatio_eight, mmRatio_seven, mm_w5_stepFactor],
+          ?_, mmRatioDim5Test_consistent, mmRatioDim6Test_consistent,
+          mmRatioDim7Test_consistent⟩
+  intro n hn
+  have hn2 : n ^ 2 ≠ 0 := pow_ne_zero 2 hn
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · unfold mm_w5_expectedTwoChains
+    rw [mul_div_cancel_right₀ _ hn2, mm_ratio_dim5_eq_closed_form]
+  · unfold mm_w5_expectedTwoChains
+    rw [mul_div_cancel_right₀ _ hn2, mm_ratio_dim6_eq_closed_form]
+  · unfold mm_w5_expectedTwoChains
+    rw [mul_div_cancel_right₀ _ hn2, mm_ratio_dim7_eq_closed_form]
+  · unfold mm_w5_expectedTwoChains
+    rw [mmRatio_six, mmRatio_five]; ring
+  · unfold mm_w5_expectedTwoChains
+    rw [mmRatio_seven, mmRatio_six]; ring
+
+/-- **Derived `d ≥ 8` tail ceiling, `d = 7` band isolation, and 1σ measurement-interval disjointness lock.**
+    Proves that every integer dimension `d ≥ 8` satisfies `mmRatio d ≤ 1/12012 < 1/4000`
+    and is therefore strictly excluded below `MMRatioDim7Test`'s theoretical bound
+    `[1/4000, 1/3000]`, and proves pairwise disjointness of the 1σ measurement
+    intervals `mm_ratio_dim4.interval`, `mm_ratio_dim5.interval`,
+    `mm_ratio_dim6.interval`, and `mm_ratio_dim7.interval`. -/
+theorem mm_hi_s988_interval_disjointness_and_dim8_ceiling_matches_derived :
+    mmRatio 8 = 1 / 12012 ∧
+    (∀ d : ℕ, 8 ≤ d →
+      mmRatio d ≤ 1 / 12012 ∧
+      ((mmRatio d : ℚ) : ℝ) ∉
+        TestablePrediction.theoreticalBound (alpha := MMRatioDim7Test)) ∧
+    Disjoint mm_ratio_dim4.interval mm_ratio_dim5.interval ∧
+    Disjoint mm_ratio_dim5.interval mm_ratio_dim6.interval ∧
+    Disjoint mm_ratio_dim6.interval mm_ratio_dim7.interval ∧
+    Disjoint mm_ratio_dim5.interval mm_ratio_dim7.interval ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim5Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim6Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim7Test) := by
+  refine ⟨mmRatio_eight, ?_, ?_, ?_, ?_, ?_,
+    mmRatioDim5Test_consistent, mmRatioDim6Test_consistent, mmRatioDim7Test_consistent⟩
+  · intro d hd
+    have hle8 : mmRatio d ≤ 1 / 12012 := mm_hi_s988_le_of_eight_le d hd
+    refine ⟨hle8, ?_⟩
+    change ((mmRatio d : ℚ) : ℝ) ∉ Set.Icc (1 / 4000 : ℝ) (1 / 3000)
+    rw [Set.mem_Icc]
+    intro h
+    have hleR : ((mmRatio d : ℚ) : ℝ) ≤ 1 / 12012 := by
+      rw [show (1 / 12012 : ℝ) = ((1 / 12012 : ℚ) : ℝ) by norm_num]
+      exact Rat.cast_le.mpr hle8
+    linarith [h.1, hleR]
+  · rw [Set.disjoint_left]
+    rintro x hx4 hx5
+    rw [Measurement.interval, Set.mem_Icc] at hx4 hx5
+    simp only [mm_ratio_dim4] at hx4
+    simp only [mm_ratio_dim5] at hx5
+    push_cast at hx4 hx5
+    linarith [hx4.1, hx5.2]
+  · rw [Set.disjoint_left]
+    rintro x hx5 hx6
+    rw [Measurement.interval, Set.mem_Icc] at hx5 hx6
+    simp only [mm_ratio_dim5] at hx5
+    simp only [mm_ratio_dim6] at hx6
+    push_cast at hx5 hx6
+    linarith [hx5.1, hx6.2]
+  · rw [Set.disjoint_left]
+    rintro x hx6 hx7
+    rw [Measurement.interval, Set.mem_Icc] at hx6 hx7
+    simp only [mm_ratio_dim6] at hx6
+    simp only [mm_ratio_dim7] at hx7
+    push_cast at hx6 hx7
+    linarith [hx6.1, hx7.2]
+  · rw [Set.disjoint_left]
+    rintro x hx5 hx7
+    rw [Measurement.interval, Set.mem_Icc] at hx5 hx7
+    simp only [mm_ratio_dim5] at hx5
+    simp only [mm_ratio_dim7] at hx7
+    push_cast at hx5 hx7
+    linarith [hx5.1, hx7.2]
+
+#check mmRatio_eight
+#check @mm_hi_s988_le_of_eight_le
+#check mm_hi_s988_step_factor_chain_and_abundance_ratios_matches_derived
+#check mm_hi_s988_interval_disjointness_and_dim8_ceiling_matches_derived
+assert_pure_kernel mm_hi_s988_step_factor_chain_and_abundance_ratios_matches_derived
+assert_pure_kernel mm_hi_s988_interval_disjointness_and_dim8_ceiling_matches_derived
+
 end PhysProof
