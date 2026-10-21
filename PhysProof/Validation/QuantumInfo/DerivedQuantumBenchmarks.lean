@@ -52,8 +52,73 @@ theorem singlet_born_correlation_matches_derived (a b : ℝ) :
   refine ⟨SingletBorn.expectation_eq_bell_correlation a b, ?_⟩
   rw [SingletBorn.expectation_eq_neg_cos, sub_self, Real.cos_zero]
 
+/-- The CHSH correlator evaluated directly from the explicit two-qubit singlet Born expectations
+`SingletBorn.expectation` at the Tsirelson angles `(0, π/2, π/4, -π/4)`. -/
+noncomputable def dqb_w7_singletBornCHSH : ℝ :=
+  |SingletBorn.expectation 0 (Real.pi / 4) +
+    SingletBorn.expectation 0 (-(Real.pi / 4)) +
+    SingletBorn.expectation (Real.pi / 2) (Real.pi / 4) -
+    SingletBorn.expectation (Real.pi / 2) (-(Real.pi / 4))|
+
+/-- **Derived 3-qubit Grover unitarity, amplitude-amplification ratio, and falsifier lock.**
+    Connects the initial and two-step norm conservation (`GroverThreeQubit.initial_unit`,
+    `GroverThreeQubit.afterTwo_unit`), the initial Born probability `initial 0 ^ 2 = 1 / 8`,
+    the two-step amplification ratio `successProbability / (initial 0 ^ 2) = 121 / 16`,
+    membership of `(grover_3qubit_iterations.value : ℝ)` in `GroverThreeQubitTest.theoreticalBound`,
+    and the sub-optimal query falsifier `grover_sub_optimal_iterations_falsified`. -/
+theorem dqb_w7_grover_unitarity_and_amplification_matches_derived :
+    (∑ i, GroverThreeQubit.initial i ^ 2) = 1 ∧
+    (∑ i, GroverThreeQubit.afterTwo i ^ 2) = 1 ∧
+    GroverThreeQubit.initial 0 ^ 2 = 1 / 8 ∧
+    GroverThreeQubit.successProbability / (GroverThreeQubit.initial 0 ^ 2) = 121 / 16 ∧
+    (grover_3qubit_iterations.value : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := GroverThreeQubitTest) ∧
+    ¬ grover_3qubit_iterations.consistentWith (Set.Icc (0 : ℝ) 1) := by
+  have hinit0 : GroverThreeQubit.initial 0 ^ 2 = 1 / 8 := by
+    norm_num [GroverThreeQubit.initial, div_pow, Real.sq_sqrt]
+  refine ⟨GroverThreeQubit.initial_unit, GroverThreeQubit.afterTwo_unit, hinit0, ?_, ?_,
+    grover_sub_optimal_iterations_falsified⟩
+  · rw [GroverThreeQubit.successProbability_eq, hinit0]
+    norm_num
+  · change (grover_3qubit_iterations.value : ℝ) ∈ Set.Icc (2 : ℝ) 2
+    rw [grover_3qubit_iterations_value, Set.mem_Icc]
+    norm_num
+
+/-- **Derived singlet Born-rule CHSH Tsirelson violation and Bell no-go lock.**
+    Connects `SingletBorn.singlet_unit`, observable involutivity `SingletBorn.axis_sq`,
+    the Tsirelson identity `2 * √2 = √8`, the strict CHSH violation
+    `(grover_3qubit_iterations.value : ℝ) < dqb_w7_singletBornCHSH`, and the Bell no-go
+    theorem excluding any `LocalHiddenVariableModel` from reproducing the four
+    `SingletBorn.expectation` values. -/
+theorem dqb_w7_singlet_born_chsh_tsirelson_matches_derived :
+    (∑ i : Fin 2 × Fin 2, SingletBorn.singlet i ^ 2) = 1 ∧
+    (∀ θ : ℝ, SingletBorn.axis θ * SingletBorn.axis θ = 1) ∧
+    2 * Real.sqrt 2 = Real.sqrt 8 ∧
+    (grover_3qubit_iterations.value : ℝ) < dqb_w7_singletBornCHSH ∧
+    (¬ ∃ (model : LocalHiddenVariableModel),
+      model.correlation 0 0 = SingletBorn.expectation 0 (Real.pi / 4) ∧
+      model.correlation 0 1 = SingletBorn.expectation 0 (-(Real.pi / 4)) ∧
+      model.correlation 1 0 = SingletBorn.expectation (Real.pi / 2) (Real.pi / 4) ∧
+      model.correlation 1 1 = SingletBorn.expectation (Real.pi / 2) (-(Real.pi / 4))) := by
+  refine ⟨SingletBorn.singlet_unit, SingletBorn.axis_sq, tsirelson_bound.1, ?_, ?_⟩
+  · rw [grover_3qubit_iterations_value]
+    unfold dqb_w7_singletBornCHSH
+    simp only [SingletBorn.expectation_eq_bell_correlation]
+    exact quantum_violates_chsh
+  · simp only [SingletBorn.expectation_eq_bell_correlation]
+    exact bells_theorem
+
 #check grover_three_qubit_benchmark_matches_derived
 #check singlet_born_correlation_matches_derived
+#check dqb_w7_singletBornCHSH
+#check dqb_w7_grover_unitarity_and_amplification_matches_derived
+#check dqb_w7_singlet_born_chsh_tsirelson_matches_derived
+example :
+    GroverThreeQubit.successProbability / (GroverThreeQubit.initial 0 ^ 2) = 121 / 16 :=
+  dqb_w7_grover_unitarity_and_amplification_matches_derived.2.2.2.1
 assert_pure_kernel grover_three_qubit_benchmark_matches_derived
 assert_pure_kernel singlet_born_correlation_matches_derived
+assert_pure_kernel dqb_w7_singletBornCHSH
+assert_pure_kernel dqb_w7_grover_unitarity_and_amplification_matches_derived
+assert_pure_kernel dqb_w7_singlet_born_chsh_tsirelson_matches_derived
 end PhysProof

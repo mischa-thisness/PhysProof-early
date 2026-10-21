@@ -184,10 +184,79 @@ theorem qd_readout_endpoint_gap_and_selection_matches_derived :
   rw [endpoints_attained.1, endpoints_attained.2]
   norm_num
 
+/-- For every scalar fidelity `f` in `qdPhotonicBranchingFidelityB.interval`, the 1%-confused
+readout of `(intervalEnsemble f hf).toDensity` has exact yes-probability `1/100 + (98/100) * f`
+inside `QDPhotonicObjectivityTestB.theoreticalBound`, deviates from `f` by at most `1/100`, and
+satisfies the sharp 40-copy bound `(1/100 + (98/100) * cutCeiling)^40 < 1/20`. -/
+theorem qd_ro_w7_affine_confused_interval_readout_matches_derived (f : ℝ)
+    (hf : f ∈ qdPhotonicBranchingFidelityB.interval) :
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      (intervalEnsemble f hf).toDensity = 1 / 100 + (98 / 100) * f ∧
+    |yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      (intervalEnsemble f hf).toDensity - f| ≤ 1 / 100 ∧
+    allSuccess ((confused (targetPOVM targetB targetB_norm) onePercent).measure
+      (intervalEnsemble f hf).toDensity) 40 ≤ (1 / 100 + (98 / 100) * cutCeiling) ^ 40 ∧
+    allSuccess ((confused (targetPOVM targetB targetB_norm) onePercent).measure
+      (intervalEnsemble f hf).toDensity) 40 < 1 / 20 ∧
+    1 / 100 + (98 / 100) * f ∈ TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB := by
+  have hctrl := interval_density_control f hf
+  have haff :
+      yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+        (intervalEnsemble f hf).toDensity = 1 / 100 + (98 / 100) * f := by
+    rw [confused_affine]
+    change onePercent.alpha + (1 - onePercent.alpha - onePercent.beta) *
+      acceptance targetB targetB_norm (intervalEnsemble f hf).toDensity = _
+    rw [hctrl.2.1]
+    norm_num [onePercent]
+  refine ⟨haff, ?_, one_percent_null_sharp _ hctrl.1 40,
+    one_percent_false_positive _ hctrl.1, ?_⟩
+  · have hunif := one_percent_uniform (intervalEnsemble f hf).toDensity
+    rwa [hctrl.2.1] at hunif
+  · change 1 / 100 + (98 / 100) * f ∈ Set.Icc (1 / 2 : ℝ) 1
+    rw [Set.mem_Icc]
+    have hlo := hf.1
+    have hhi := hf.2
+    norm_num [Measurement.interval, qdPhotonicBranchingFidelityB] at hlo hhi
+    constructor <;> linarith
+
+/-- Connects the exact postselection bias identity `retained_bias` on `boundaryDensity` under
+`biasedRetention` (`(selectedBoundary true : ℝ) - cutCeiling = cutCeiling * (1 - cutCeiling) * (89 / 100) / retention ...`),
+the strict separation `cutCeiling < 99/100 < selectedBoundary true`, positivity of all three raw
+lossy outcomes `all_loss_outcomes_populated`, and `qdPhotonicObjectivityTestB_consistent`. -/
+theorem qd_ro_w7_retained_bias_and_loss_outcomes_matches_derived :
+    (selectedBoundary true : ℝ) - cutCeiling =
+      cutCeiling * (1 - cutCeiling) * (89 / 100) /
+        retention (targetPOVM targetB targetB_norm) boundaryDensity biasedRetention ∧
+    cutCeiling < (99 / 100 : ℝ) ∧
+    (99 / 100 : ℝ) < (selectedBoundary true : ℝ) ∧
+    (∀ o : Option Bool,
+      0 < ((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure
+        boundaryDensity o : ℝ)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  refine ⟨?_, ?_, selection_exceeds_99, all_loss_outcomes_populated,
+    qdPhotonicObjectivityTestB_consistent⟩
+  · have hb := retained_bias (targetPOVM targetB targetB_norm) boundaryDensity
+      biasedRetention boundary_retention_positive
+    change (selectedBoundary true : ℝ) -
+      acceptance targetB targetB_norm boundaryDensity =
+      acceptance targetB targetB_norm boundaryDensity *
+        (1 - acceptance targetB targetB_norm boundaryDensity) *
+        (biasedRetention.yes - biasedRetention.no) /
+        retention (targetPOVM targetB targetB_norm) boundaryDensity biasedRetention at hb
+    rw [boundary_acceptance] at hb
+    have hdiff : biasedRetention.yes - biasedRetention.no = 89 / 100 := by
+      norm_num [biasedRetention]
+    rwa [hdiff] at hb
+  · linarith [ceiling_lt_91]
+
 #check one_percent_false_positive
 #check selection_false_positive_control
 #check qd_noisy_readout_separation_matches_derived
 #check qd_readout_endpoint_gap_and_selection_matches_derived
+#check qd_ro_w7_affine_confused_interval_readout_matches_derived
+#check qd_ro_w7_retained_bias_and_loss_outcomes_matches_derived
+example : cutCeiling < (99 / 100 : ℝ) :=
+  qd_ro_w7_retained_bias_and_loss_outcomes_matches_derived.2.1
 assert_pure_kernel one_percent_uniform
 assert_pure_kernel one_percent_false_positive
 assert_pure_kernel one_percent_null_sharp
@@ -200,4 +269,6 @@ assert_pure_kernel selection_exceeds_99
 assert_pure_kernel selection_false_positive_control
 assert_pure_kernel qd_noisy_readout_separation_matches_derived
 assert_pure_kernel qd_readout_endpoint_gap_and_selection_matches_derived
+assert_pure_kernel qd_ro_w7_affine_confused_interval_readout_matches_derived
+assert_pure_kernel qd_ro_w7_retained_bias_and_loss_outcomes_matches_derived
 end PhysProof.Validation.QDReadoutBridge
