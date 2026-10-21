@@ -87,9 +87,24 @@ theorem metrology_registration_loss_matches_derived (phi dark : ℝ)
       (1/2) dark phi < 1 :=
   recorded_visibility_half_registration_below_benchmark phi dark hd hd1
 
+/-- Derived contrast between ideal optimal-phase advantage and sub-SQL 50% registration loss. -/
+theorem met_det_w6_ideal_vs_loss_contrast_matches_derived :
+    1 < informationPerPhoton 4 (3/4) (41/50) (optimalPhase 4 (3/4) (41/50)) ∧
+    ∀ phi : ℝ, observedInformationPerPhoton 4 (3/4) (41/50) (1/2) 0 phi < 1 :=
+  ideal_advantage_and_loss_counterexample
+
+/-- Derived heralded Fisher information scaling at 50% registration and stored visibility. -/
+theorem met_det_w6_herald_half_registration_matches_derived (phi : ℝ) :
+    heraldInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) phi =
+      (1/2) * informationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) phi :=
+  herald_information_per_incident_photon 4 (3/4)
+    (nagata_four_photon_visibility.value : ℝ) (1/2) phi
+
 #check recorded_visibility_half_registration_below_benchmark
 #check metrology_half_registration_ceiling_matches_derived
 #check metrology_registration_loss_matches_derived
+#check met_det_w6_ideal_vs_loss_contrast_matches_derived
+#check met_det_w6_herald_half_registration_matches_derived
 example : observedInformationPerPhoton 4 (3/4) (41/50) (1/2) 0 0 < 1 :=
   ideal_advantage_and_loss_counterexample.2 0
 assert_pure_kernel half_registration_information_bound
@@ -97,4 +112,6 @@ assert_pure_kernel recorded_visibility_half_registration_below_benchmark
 assert_pure_kernel ideal_advantage_and_loss_counterexample
 assert_pure_kernel metrology_half_registration_ceiling_matches_derived
 assert_pure_kernel metrology_registration_loss_matches_derived
+assert_pure_kernel met_det_w6_ideal_vs_loss_contrast_matches_derived
+assert_pure_kernel met_det_w6_herald_half_registration_matches_derived
 end PhysProof.MetrologyDetectionBridge

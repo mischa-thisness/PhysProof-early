@@ -89,14 +89,32 @@ theorem metrology_quadrature_gain_matches_derived :
       nagata_phase_sensitivity_multiple.interval :=
   quadrature_gain_in_stored_interval
 
+/-- Derived low-efficiency Fisher information ceiling at the stored central visibility. -/
+theorem met_sens_w6_low_efficiency_ceiling_matches_derived (phi : ℝ) :
+    (1 / 2 : ℝ) < (nagata_four_photon_visibility.value : ℝ) ^ 2 ∧
+      informationPerPhoton 4 (1 / 4) (nagata_four_photon_visibility.value : ℝ) phi ≤ 1 :=
+  stored_visibility_low_efficiency_control phi
+
+/-- Derived strict super-SQL quadrature Fisher information and Nagata sensitivity consistency. -/
+theorem met_sens_w6_quadrature_beats_sql_matches_derived :
+    1 < informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0 ∧
+      TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨?_, nagataSensitivityTest_consistent⟩
+  rw [recorded_visibility_model_quadrature]
+  norm_num
+
 #check quadrature_gain_in_stored_interval
 #check stored_visibility_low_efficiency_control
 #check metrology_quadrature_info_matches_derived
 #check metrology_quadrature_gain_matches_derived
+#check met_sens_w6_low_efficiency_ceiling_matches_derived
+#check met_sens_w6_quadrature_beats_sql_matches_derived
 assert_pure_kernel recorded_visibility_model_quadrature
 assert_pure_kernel quadrature_gain_in_stored_interval
 assert_pure_kernel stored_visibility_low_efficiency_control
 assert_pure_kernel metrology_quadrature_info_matches_derived
 assert_pure_kernel metrology_quadrature_gain_matches_derived
+assert_pure_kernel met_sens_w6_low_efficiency_ceiling_matches_derived
+assert_pure_kernel met_sens_w6_quadrature_beats_sql_matches_derived
 
 end PhysProof.MetrologySensitivityBridge

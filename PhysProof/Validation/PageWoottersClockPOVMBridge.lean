@@ -116,10 +116,29 @@ theorem pw_sixth_turn_contrast_matches_derived :
       (stateDensity singlet singlet_normalized)) = 1 / 2 :=
   sixthTurn_contrast
 
+/-- Derived conditional probability extrema for a symmetric non-inverting clock POVM. -/
+theorem pw_povm_w6_attained_extrema_matches_derived (R : Response ι)
+    (hS : sineMoment R = 0) (hC : 0 ≤ cosineMoment R) (θ : ℝ) :
+    conditional R 0 false 0 (stateDensity singlet singlet_normalized) ≤
+      conditional R θ false 0 (stateDensity singlet singlet_normalized) ∧
+    conditional R θ false 0 (stateDensity singlet singlet_normalized) ≤
+      conditional R (Real.pi / 2) false 0 (stateDensity singlet singlet_normalized) :=
+  attained_extrema R hS hC θ
+
+/-- Derived observational equivalence of sixth-turn POVM on singlet and sharp POVM on noise. -/
+theorem pw_povm_w6_noise_nonidentification_matches_derived :
+    noisyState ≠ stateDensity singlet singlet_normalized ∧
+    ∀ θ bj, ((jointPOVM sixthTurn θ).measure
+      (stateDensity singlet singlet_normalized) bj : ℝ) =
+      (jointPOVM sharp θ).measure noisyState bj :=
+  readout_does_not_identify_clock_noise
+
 #check sixthTurn_contrast
 #check readout_does_not_identify_clock_noise
 #check pw_povm_moment_contrast_matches_derived
 #check pw_sixth_turn_contrast_matches_derived
+#check pw_povm_w6_attained_extrema_matches_derived
+#check pw_povm_w6_noise_nonidentification_matches_derived
 
 assert_pure_kernel attained_extrema
 assert_pure_kernel contrast_eq_moment
@@ -129,6 +148,8 @@ assert_pure_kernel finite_clock_need_not_have_unit_contrast
 assert_pure_kernel readout_does_not_identify_clock_noise
 assert_pure_kernel pw_povm_moment_contrast_matches_derived
 assert_pure_kernel pw_sixth_turn_contrast_matches_derived
+assert_pure_kernel pw_povm_w6_attained_extrema_matches_derived
+assert_pure_kernel pw_povm_w6_noise_nonidentification_matches_derived
 
 end
 
