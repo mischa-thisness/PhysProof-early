@@ -480,4 +480,69 @@ example :
       Set.Icc (129/1000 : ℝ) (130/1000) :=
   higgs_val_fermi_quartic_matches_derived.1
 
+local elab "assert_pure_kernel " n:ident : command => do
+  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
+  let axs ← Lean.collectAxioms name
+  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let extra := axs.toList.filter (fun a => !standard.contains a)
+  if !extra.isEmpty then
+    Lean.throwError "assert_pure_kernel failed: '{name}' depends on {extra}"
+
+/-- **Derived Fermi-VEV square identity and quartic coupling match electroweak VEV bounds.**
+    Proves the exact tree-level electroweak inverse-Fermi identity
+    `higgsVev_derived ^ 2 = 1 / (√2 G_F)` from `higgsVev_derived`, conjoined with
+    the VEV band agreement `higgs_vev_matches_derived`, the Fermi-derived quartic
+    self-coupling band `[0.129, 0.130]`, and `TestablePrediction.isConsistent (alpha := HiggsVEVTest)`. -/
+theorem higgs_w7_vev_interval_and_fermi_square_matches_derived :
+    higgsVev_derived ^ 2 = 1 / (Real.sqrt 2 * fermiConstant_GeVm2) ∧
+    ((higgs_vev.value : ℝ) ∈ Set.Icc (246 : ℝ) 247 ∧
+      higgsVev_derived ∈ Set.Icc (246 : ℝ) 247) ∧
+    (higgs_mass_combined.value : ℝ) ^ 2 * (Real.sqrt 2 * fermiConstant_GeVm2) / 2 ∈
+      Set.Icc (129 / 1000 : ℝ) (130 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := HiggsVEVTest) := by
+  refine ⟨?_, higgs_vev_matches_derived,
+          higgs_val_fermi_quartic_matches_derived.1, higgsVEVTest_consistent⟩
+  unfold higgsVev_derived
+  have hgF : (0 : ℝ) < fermiConstant_GeVm2 := fermiConstant_pos
+  have h2pos : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  exact Real.sq_sqrt (le_of_lt (div_pos one_pos (mul_pos h2pos hgF)))
+
+#check @higgs_w7_vev_interval_and_fermi_square_matches_derived
+assert_no_sorry higgs_w7_vev_interval_and_fermi_square_matches_derived
+assert_pure_kernel higgs_w7_vev_interval_and_fermi_square_matches_derived
+
+/-- **Electroweak mass-to-VEV hierarchy and quartic self-coupling match SM window and falsifiers.**
+    Conjoins the derived Higgs quartic self-coupling `λ = m_H² / (2 v²) ∈ [0.129, 0.130]`
+    (`higgs_quartic_lambda_derived`), the electroweak hierarchy witness
+    (`higgs_long_chain_electroweak_hierarchy_via_quartic`), positivity and sub-VEV ordering
+    (`0 < m_H - σ < m_H < v`), `TestablePrediction.isConsistent (alpha := HiggsMassTest)`,
+    and the refutations of minimal technicolor `[500, 1000] GeV` and sequential fourth-generation
+    `[600, 1000] GeV` windows. -/
+theorem higgs_w7_electroweak_hierarchy_and_falsifiers_matches_derived :
+    (higgs_mass_combined.value : ℝ) ^ 2 / (2 * (higgs_vev.value : ℝ) ^ 2) ∈
+      Set.Icc (129 / 1000 : ℝ) (130 / 1000) ∧
+    ((higgs_mass_combined.value : ℝ) / (higgs_vev.value : ℝ) ∈
+      Set.Icc (505 / 1000 : ℝ) (515 / 1000) ∧
+     (80 : ℝ) + 1 < (higgs_mass_combined.value : ℝ) -
+      (higgs_mass_combined.uncertainty : ℝ)) ∧
+    ((0 : ℝ) < (higgs_mass_combined.value : ℝ) - higgs_mass_combined.uncertainty ∧
+     (higgs_mass_combined.value : ℝ) < higgs_vev.value) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) ∧
+    ¬ higgs_mass_combined.consistentWith (Set.Icc 500 1000) ∧
+    ¬ higgs_mass_combined.consistentWith (Set.Icc 600 1000) :=
+  ⟨higgs_quartic_lambda_derived,
+   higgs_long_chain_electroweak_hierarchy_via_quartic,
+   ⟨higgs_mass_positive, higgs_mass_lt_vev⟩,
+   higgsMassTest_consistent,
+   technicolor_falsified _ id,
+   fourth_generation_falsified _ id⟩
+
+#check @higgs_w7_electroweak_hierarchy_and_falsifiers_matches_derived
+assert_no_sorry higgs_w7_electroweak_hierarchy_and_falsifiers_matches_derived
+assert_pure_kernel higgs_w7_electroweak_hierarchy_and_falsifiers_matches_derived
+
+example :
+    higgsVev_derived ^ 2 = 1 / (Real.sqrt 2 * fermiConstant_GeVm2) :=
+  higgs_w7_vev_interval_and_fermi_square_matches_derived.1
+
 end PhysProof
