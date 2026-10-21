@@ -766,8 +766,162 @@ theorem gw150914_mass_conservation_matches_derived :
 #check gw170817_lightlike_speed_matches_derived
 #check gw150914_mass_conservation_matches_derived
 
+/-! ## Session 985: GW150914 Hawking radiative efficiency bound and GW250114 relative area-growth derived bridges -/
+
+/-- **Relativistic BBH merger radiated mass-energy** `E_rad(m₁, m₂, m_f) = m₁ + m₂ - m_f`
+    (in units of `M_⊙ c²`). -/
+noncomputable def gw_w7_mergerRadiatedEnergy (m1 m2 mf : ℝ) : ℝ :=
+  m1 + m2 - mf
+
+/-- **Hawking irreducible-mass upper bound on radiative efficiency**
+    `η_max(m₁, m₂) = 1 - √(m₁² + m₂²) / (m₁ + m₂)` for non-spinning Schwarzschild mergers. -/
+noncomputable def gw_w7_hawkingMaxRadiatedEfficiency (m1 m2 : ℝ) : ℝ :=
+  1 - Real.sqrt (m1 ^ 2 + m2 ^ 2) / (m1 + m2)
+
+/-- **Relative horizon-area (and Bekenstein–Hawking entropy) growth**
+    `ΔA / A_init = (A_final - A_init) / A_init`. -/
+noncomputable def gw_w7_relativeAreaGrowth (A_init A_final : ℝ) : ℝ :=
+  (A_final - A_init) / A_init
+
+/-- **Fractional speed-of-gravity deviation from luminal propagation**
+    `|c_g / c - 1|`. -/
+noncomputable def gw_w7_fractionalSpeedDeviation (cg_over_c : ℝ) : ℝ :=
+  |cg_over_c - 1|
+
+/-- **GW150914 mass-deficit energy budget & Hawking radiative-efficiency ceiling derived bridge
+    (`gw_w7_gw150914_energy_budget_and_hawking_bound_matches_derived`):**
+    1. At the central GW150914 masses (`36, 29, 62.2 M_⊙`), the mass-deficit radiated energy
+       `gw_w7_mergerRadiatedEnergy 36 29 62.2 = 2.8 M_⊙ c²` lies inside
+       `gw150914_energy_radiated.interval` (`[2.5, 3.5] M_⊙ c²`) and inside
+       `TestablePrediction.theoreticalBound (alpha := GW150914EnergyRadiatedTest)` (`(0, 10)`);
+    2. The Hawking irreducible final-mass floor `√(36² + 29²) = √2137` is bracketed in
+       `[46.2, 46.3] M_⊙`, bounding the maximum Schwarzschild radiative efficiency
+       `gw_w7_hawkingMaxRadiatedEfficiency 36 29 ∈ [0.287, 0.290]` (`< 29%`), and every
+       `E ∈ gw150914_energy_radiated.interval` lies strictly below the Hawking energy ceiling
+       `36 + 29 - √2137`;
+    3. The 1σ corner Schwarzschild area-increase inequality `gw150914_area_increase_1sigma` holds;
+    4. `GW150914PrimaryMassTest`, `GW150914SecondaryMassTest`, `GW150914FinalMassTest`, and
+       `GW150914EnergyRadiatedTest` all satisfy `TestablePrediction.isConsistent`. -/
+theorem gw_w7_gw150914_energy_budget_and_hawking_bound_matches_derived :
+    gw_w7_mergerRadiatedEnergy (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) (gw150914_final_mass.value : ℝ) ∈
+      gw150914_energy_radiated.interval ∧
+    gw_w7_mergerRadiatedEnergy (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) (gw150914_final_mass.value : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := GW150914EnergyRadiatedTest) ∧
+    Real.sqrt ((gw150914_primary_initial_mass.value : ℝ) ^ 2 +
+      (gw150914_secondary_initial_mass.value : ℝ) ^ 2) ∈ Set.Icc (462 / 10 : ℝ) (463 / 10) ∧
+    gw_w7_hawkingMaxRadiatedEfficiency (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) ∈ Set.Icc (287 / 1000 : ℝ) (290 / 1000) ∧
+    (∀ E ∈ gw150914_energy_radiated.interval,
+      E < (gw150914_primary_initial_mass.value : ℝ) +
+        (gw150914_secondary_initial_mass.value : ℝ) -
+        Real.sqrt ((gw150914_primary_initial_mass.value : ℝ) ^ 2 +
+          (gw150914_secondary_initial_mass.value : ℝ) ^ 2)) ∧
+    (((gw150914_primary_initial_mass.value : ℝ) + gw150914_primary_initial_mass.uncertainty) ^ 2 +
+      ((gw150914_secondary_initial_mass.value : ℝ) + gw150914_secondary_initial_mass.uncertainty) ^ 2 <
+      ((gw150914_final_mass.value : ℝ) - gw150914_final_mass.uncertainty) ^ 2) ∧
+    TestablePrediction.isConsistent (alpha := GW150914PrimaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914SecondaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914FinalMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914EnergyRadiatedTest) := by
+  have hsqrt_lo : (462 / 10 : ℝ) ≤ Real.sqrt 2137 := Real.le_sqrt_of_sq_le (by norm_num)
+  have hsqrt_hi : Real.sqrt 2137 < 463 / 10 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have h2137 : (gw150914_primary_initial_mass.value : ℝ) ^ 2 +
+      (gw150914_secondary_initial_mass.value : ℝ) ^ 2 = 2137 := by
+    simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass]
+    norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_, gw150914_area_increase_1sigma,
+    gw150914PrimaryMassTest_consistent, gw150914SecondaryMassTest_consistent,
+    gw150914FinalMassTest_consistent, gw150914EnergyRadiatedTest_consistent⟩
+  · simp [gw_w7_mergerRadiatedEnergy, Measurement.interval, gw150914_primary_initial_mass,
+      gw150914_secondary_initial_mass, gw150914_final_mass, gw150914_energy_radiated]
+    norm_num
+  · change gw_w7_mergerRadiatedEnergy (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) (gw150914_final_mass.value : ℝ) ∈ Set.Ioo (0 : ℝ) 10
+    simp [gw_w7_mergerRadiatedEnergy, gw150914_primary_initial_mass,
+      gw150914_secondary_initial_mass, gw150914_final_mass]
+    norm_num
+  · rw [h2137, Set.mem_Icc]
+    exact ⟨hsqrt_lo, le_of_lt hsqrt_hi⟩
+  · unfold gw_w7_hawkingMaxRadiatedEfficiency
+    rw [h2137]
+    simp only [gw150914_primary_initial_mass, gw150914_secondary_initial_mass, Set.mem_Icc]
+    push_cast
+    constructor <;> linarith [hsqrt_lo, hsqrt_hi]
+  · intro E hE
+    rw [h2137]
+    simp only [Measurement.interval, gw150914_energy_radiated,
+      gw150914_primary_initial_mass, gw150914_secondary_initial_mass, Set.mem_Icc] at hE ⊢
+    push_cast at hE ⊢
+    linarith [hE.2, hsqrt_hi]
+
+/-- **GW250114 relative horizon-area growth (`ΔA / A_i`) & GW170817 luminal dispersion derived bridge
+    (`gw_w7_gw250114_entropy_growth_and_dispersion_matches_derived`):**
+    1. At the central GW250114 areas (`240000 km²`, `400000 km²`), the relative horizon-area
+       (and Bekenstein–Hawking entropy) growth is `gw_w7_relativeAreaGrowth 240000 400000 = 2 / 3`;
+    2. Across the entire 1σ box `A_i ∈ gw250114_initial_total_area.interval` (`[216000, 264000] km²`)
+       and `A_f ∈ gw250114_final_area.interval` (`[360000, 440000] km²`),
+       `gw_w7_relativeAreaGrowth A_i A_f ∈ [4 / 11, 28 / 27]` (`[36.36%, 103.70%]`, strictly positive);
+    3. Across `v ∈ speed_of_gravity.interval`, the fractional speed-of-gravity deviation satisfies
+       `gw_w7_fractionalSpeedDeviation v ≤ 3 / 10 ^ 15 < 1 / 10 ^ 14`;
+    4. `GW250114InitialAreaTest`, `GW250114FinalAreaTest`, `GravitySpeedTest`, and
+       `LigoBBHCountTest` all satisfy `TestablePrediction.isConsistent`. -/
+theorem gw_w7_gw250114_entropy_growth_and_dispersion_matches_derived :
+    gw_w7_relativeAreaGrowth (gw250114_initial_total_area.value : ℝ)
+      (gw250114_final_area.value : ℝ) = 2 / 3 ∧
+    (∀ A_i ∈ gw250114_initial_total_area.interval, ∀ A_f ∈ gw250114_final_area.interval,
+      gw_w7_relativeAreaGrowth A_i A_f ∈ Set.Icc (4 / 11 : ℝ) (28 / 27)) ∧
+    (∀ v ∈ speed_of_gravity.interval,
+      gw_w7_fractionalSpeedDeviation v ≤ 3 / 10 ^ 15) ∧
+    TestablePrediction.isConsistent (alpha := GW250114InitialAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114FinalAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := GravitySpeedTest) ∧
+    TestablePrediction.isConsistent (alpha := LigoBBHCountTest) := by
+  refine ⟨?_, ?_, ?_, gw250114InitialAreaTest_consistent, gw250114FinalAreaTest_consistent,
+    gravitySpeedTest_consistent, ligoBBHCountTest_consistent⟩
+  · simp [gw_w7_relativeAreaGrowth, gw250114_initial_total_area, gw250114_final_area]
+    norm_num
+  · intro A_i hAi A_f hAf
+    simp only [Measurement.interval, gw250114_initial_total_area, gw250114_final_area,
+      gw_w7_relativeAreaGrowth, Set.mem_Icc] at hAi hAf ⊢
+    push_cast at hAi hAf
+    have hAi_pos : (0 : ℝ) < A_i := by linarith [hAi.1]
+    constructor
+    · rw [le_div_iff₀ hAi_pos]
+      linarith [hAi.2, hAf.1]
+    · rw [div_le_iff₀ hAi_pos]
+      linarith [hAi.1, hAf.2]
+  · intro v hv
+    simp only [Measurement.interval, speed_of_gravity, gw_w7_fractionalSpeedDeviation,
+      Set.mem_Icc] at hv ⊢
+    push_cast at hv
+    rw [abs_le]
+    constructor <;> linarith [hv.1, hv.2]
+
+example : gw_w7_relativeAreaGrowth (gw250114_initial_total_area.value : ℝ)
+    (gw250114_final_area.value : ℝ) = 2 / 3 :=
+  gw_w7_gw250114_entropy_growth_and_dispersion_matches_derived.1
+
+example : gw_w7_mergerRadiatedEnergy (gw150914_primary_initial_mass.value : ℝ)
+    (gw150914_secondary_initial_mass.value : ℝ) (gw150914_final_mass.value : ℝ) ∈
+    gw150914_energy_radiated.interval :=
+  gw_w7_gw150914_energy_budget_and_hawking_bound_matches_derived.1
+
+#check gw_w7_mergerRadiatedEnergy
+#check gw_w7_hawkingMaxRadiatedEfficiency
+#check gw_w7_relativeAreaGrowth
+#check gw_w7_fractionalSpeedDeviation
+#check gw_w7_gw150914_energy_budget_and_hawking_bound_matches_derived
+#check gw_w7_gw250114_entropy_growth_and_dispersion_matches_derived
+
 assert_pure_kernel gw250114_area_growth_matches_derived
 assert_pure_kernel gw170817_lightlike_speed_matches_derived
 assert_pure_kernel gw150914_mass_conservation_matches_derived
+assert_pure_kernel gw_w7_gw150914_energy_budget_and_hawking_bound_matches_derived
+assert_pure_kernel gw_w7_gw250114_entropy_growth_and_dispersion_matches_derived
 
 end PhysProof
+

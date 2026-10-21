@@ -678,6 +678,156 @@ example : Real.pi ∈ graphene_berry_phase.interval :=
 #check graphene_qhe_dirac_plateaus_matches_derived
 #check graphene_qhe_no_nu1_and_berry_pi_matches_derived
 
+/-! ## Session 985: Dirac Hall conductance quantization step and bilayer-sequence parity exclusion -/
+
+/-- **Monolayer graphene Dirac filling factor** `ν(N) = 4N + 2` for Landau index `N : ℕ`
+    (4-fold spin/valley degeneracy with `+1/2` Dirac zero-mode shift). -/
+noncomputable def gqhe_w7_diracFillingFactor (N : ℕ) : ℝ :=
+  4 * (N : ℝ) + 2
+
+/-- **Monolayer graphene quantized Hall conductance** `σ_xy(N) = (4N + 2) / R_K` in `Ω⁻¹`
+    (SI ohms inverse). -/
+noncomputable def gqhe_w7_diracHallConductance (N : ℕ) : ℝ :=
+  gqhe_w7_diracFillingFactor N / graphene_qhe_rk_ohm
+
+/-- **Bilayer graphene Hall resistance sequence** `R_xy^(BLG)(N) = R_K / (4(N + 1))`
+    for `N : ℕ` (`ν = 4, 8, 12, ...`, massive chiral fermions with Berry phase `2π`
+    and no half-integer shift). -/
+noncomputable def gqhe_w7_bilayerHallResistance (N : ℕ) : ℝ :=
+  graphene_qhe_rk_ohm / (4 * ((N : ℝ) + 1))
+
+/-- **Shubnikov–de Haas Berry-phase offset** `β(Φ_B) = Φ_B / (2π)`, which equals `1/2`
+    at the Dirac-cone Berry phase `Φ_B = π`. -/
+noncomputable def gqhe_w7_sdhPhaseOffset (berryPhase : ℝ) : ℝ :=
+  berryPhase / (2 * Real.pi)
+
+/-- **Dirac Hall conductance step quantization & theoretical-bound enclosure derived bridge
+    (`gqhe_w7_hall_conductance_spacing_matches_derived`):**
+    1. For every Landau index `N : ℕ`, Hall conductance and Hall resistance are exact
+       reciprocals: `gqhe_w7_diracHallConductance N * graphene_qhe_diracHallResistance N = 1`;
+    2. Successive Dirac Hall conductance plateaus are separated by the universal
+       4-fold spin-valley quantum `4 / R_K`:
+       `gqhe_w7_diracHallConductance (N + 1) - gqhe_w7_diracHallConductance N = 4 / graphene_qhe_rk_ohm`;
+    3. The measured `ν = 2` (`N = 0`) and `ν = 10` (`N = 2`) Hall resistances satisfy the
+       exact two-step reciprocal spacing `1 / R_xy(10) - 1 / R_xy(2) = 8 / R_K`;
+    4. Each derived Dirac plateau `graphene_qhe_diracHallResistance 0, 1, 2` lies inside its
+       committed `TestablePrediction.theoreticalBound` (`GrapheneRxyNu2Test`,
+       `GrapheneRxyNu6Test`, `GrapheneRxyNu10Test`), which are pairwise disjoint. -/
+theorem gqhe_w7_hall_conductance_spacing_matches_derived :
+    (∀ N : ℕ, gqhe_w7_diracHallConductance N * graphene_qhe_diracHallResistance N = 1) ∧
+    (∀ N : ℕ,
+      gqhe_w7_diracHallConductance (N + 1) - gqhe_w7_diracHallConductance N =
+        4 / graphene_qhe_rk_ohm) ∧
+    1 / (graphene_rxy_nu10.value : ℝ) - 1 / (graphene_rxy_nu2.value : ℝ) =
+      8 / graphene_qhe_rk_ohm ∧
+    graphene_qhe_diracHallResistance 0 ∈
+      TestablePrediction.theoreticalBound (alpha := GrapheneRxyNu2Test) ∧
+    graphene_qhe_diracHallResistance 1 ∈
+      TestablePrediction.theoreticalBound (alpha := GrapheneRxyNu6Test) ∧
+    graphene_qhe_diracHallResistance 2 ∈
+      TestablePrediction.theoreticalBound (alpha := GrapheneRxyNu10Test) ∧
+    Disjoint (TestablePrediction.theoreticalBound (alpha := GrapheneRxyNu2Test))
+             (TestablePrediction.theoreticalBound (alpha := GrapheneRxyNu6Test)) ∧
+    Disjoint (TestablePrediction.theoreticalBound (alpha := GrapheneRxyNu6Test))
+             (TestablePrediction.theoreticalBound (alpha := GrapheneRxyNu10Test)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    graphene_plateau_bands_disjoint_2_6, graphene_plateau_bands_disjoint_6_10⟩
+  · intro N
+    unfold gqhe_w7_diracHallConductance gqhe_w7_diracFillingFactor
+      graphene_qhe_diracHallResistance graphene_qhe_rk_ohm
+    have hN : (0 : ℝ) < 4 * (N : ℝ) + 2 := by positivity
+    have hne : 4 * (N : ℝ) + 2 ≠ 0 := ne_of_gt hN
+    field_simp [hne]
+  · intro N
+    unfold gqhe_w7_diracHallConductance gqhe_w7_diracFillingFactor
+    push_cast
+    ring
+  · simp [graphene_rxy_nu10, graphene_rxy_nu2, graphene_qhe_rk_ohm]
+    norm_num
+  · change graphene_qhe_diracHallResistance 0 ∈ Set.Icc (129064 / 10 : ℝ) (1290641 / 100)
+    simp [graphene_qhe_diracHallResistance, graphene_qhe_rk_ohm]
+    norm_num
+  · change graphene_qhe_diracHallResistance 1 ∈ Set.Icc (43021 / 10 : ℝ) (430215 / 100)
+    simp [graphene_qhe_diracHallResistance, graphene_qhe_rk_ohm]
+    norm_num
+  · change graphene_qhe_diracHallResistance 2 ∈ Set.Icc (2581279 / 1000 : ℝ) (2581282 / 1000)
+    simp [graphene_qhe_diracHallResistance, graphene_qhe_rk_ohm]
+    norm_num
+
+/-- **Bilayer-vs-monolayer parity exclusion & Shubnikov–de Haas Berry-phase `π` derived bridge
+    (`gqhe_w7_bilayer_exclusion_and_sdh_phase_matches_derived`):**
+    1. At `Φ_B = π`, the SdH phase offset is `gqhe_w7_sdhPhaseOffset Real.pi = 1 / 2`,
+       generating the Dirac filling factor `4 * (N + gqhe_w7_sdhPhaseOffset Real.pi) = gqhe_w7_diracFillingFactor N`;
+    2. For every measured phase `ϕ ∈ graphene_berry_phase.interval` (`3.14159 ± 0.001`),
+       the SdH offset `gqhe_w7_sdhPhaseOffset ϕ` is bracketed in `[0.499, 0.501]`;
+    3. Across all Landau indices `M N : ℕ`, the monolayer half-integer plateau
+       `graphene_qhe_diracHallResistance M` never equals the bilayer integer plateau
+       `gqhe_w7_bilayerHallResistance N`;
+    4. The fundamental `ν = 4` bilayer plateau `gqhe_w7_bilayerHallResistance 0` (`R_K / 4`)
+       is excluded from all three monolayer `TestablePrediction.theoreticalBound` bands. -/
+theorem gqhe_w7_bilayer_exclusion_and_sdh_phase_matches_derived :
+    gqhe_w7_sdhPhaseOffset Real.pi = 1 / 2 ∧
+    (∀ N : ℕ, 4 * ((N : ℝ) + gqhe_w7_sdhPhaseOffset Real.pi) = gqhe_w7_diracFillingFactor N) ∧
+    (∀ ϕ ∈ graphene_berry_phase.interval,
+      gqhe_w7_sdhPhaseOffset ϕ ∈ Set.Icc (499 / 1000 : ℝ) (501 / 1000)) ∧
+    (∀ M N : ℕ, graphene_qhe_diracHallResistance M ≠ gqhe_w7_bilayerHallResistance N) ∧
+    gqhe_w7_bilayerHallResistance 0 ∉
+      (TestablePrediction.theoreticalBound (alpha := GrapheneRxyNu2Test) ∪
+       TestablePrediction.theoreticalBound (alpha := GrapheneRxyNu6Test) ∪
+       TestablePrediction.theoreticalBound (alpha := GrapheneRxyNu10Test)) := by
+  have hsdh : gqhe_w7_sdhPhaseOffset Real.pi = 1 / 2 := by
+    unfold gqhe_w7_sdhPhaseOffset
+    have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+    field_simp [hpi]
+  refine ⟨hsdh, ?_, ?_, ?_, ?_⟩
+  · intro N
+    rw [hsdh]
+    unfold gqhe_w7_diracFillingFactor
+    ring
+  · intro ϕ hϕ
+    simp only [Measurement.interval, graphene_berry_phase, Set.mem_Icc] at hϕ ⊢
+    push_cast at hϕ
+    unfold gqhe_w7_sdhPhaseOffset
+    have hpi_pos : (0 : ℝ) < 2 * Real.pi := by linarith [Real.pi_pos]
+    have hpi_lo := Real.pi_gt_d4
+    have hpi_hi := Real.pi_lt_d4
+    constructor
+    · rw [le_div_iff₀ hpi_pos]
+      linarith [hϕ.1, hpi_hi]
+    · rw [div_le_iff₀ hpi_pos]
+      linarith [hϕ.2, hpi_lo]
+  · intro M N hEq
+    unfold graphene_qhe_diracHallResistance gqhe_w7_bilayerHallResistance
+      graphene_qhe_rk_ohm at hEq
+    have hM : (0 : ℝ) < 4 * (M : ℝ) + 2 := by positivity
+    have hN : (0 : ℝ) < 4 * ((N : ℝ) + 1) := by positivity
+    have hMN_real : (2 * M + 1 : ℝ) = (2 * N + 2 : ℝ) := by
+      have h1 := (div_eq_div_iff (ne_of_gt hM) (ne_of_gt hN)).mp hEq
+      linarith
+    have hMN_nat : 2 * M + 1 = 2 * N + 2 := by exact_mod_cast hMN_real
+    omega
+  · change gqhe_w7_bilayerHallResistance 0 ∉
+      (Set.Icc (129064 / 10 : ℝ) (1290641 / 100) ∪
+       Set.Icc (43021 / 10 : ℝ) (430215 / 100) ∪
+       Set.Icc (2581279 / 1000 : ℝ) (2581282 / 1000))
+    intro hmem
+    simp only [gqhe_w7_bilayerHallResistance, graphene_qhe_rk_ohm,
+      Set.mem_union, Set.mem_Icc] at hmem
+    rcases hmem with (⟨hb, _⟩ | ⟨_, hb⟩) | ⟨_, hb⟩ <;> norm_num at hb
+
+example : gqhe_w7_sdhPhaseOffset Real.pi = 1 / 2 :=
+  gqhe_w7_bilayer_exclusion_and_sdh_phase_matches_derived.1
+
+example : gqhe_w7_diracHallConductance 0 * graphene_qhe_diracHallResistance 0 = 1 :=
+  gqhe_w7_hall_conductance_spacing_matches_derived.1 0
+
+#check gqhe_w7_diracFillingFactor
+#check gqhe_w7_diracHallConductance
+#check gqhe_w7_bilayerHallResistance
+#check gqhe_w7_sdhPhaseOffset
+#check gqhe_w7_hall_conductance_spacing_matches_derived
+#check gqhe_w7_bilayer_exclusion_and_sdh_phase_matches_derived
+
 open Lean Elab Command in
 local elab "assert_pure_kernel " id:ident : command => do
   let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
@@ -690,6 +840,8 @@ local elab "assert_pure_kernel " id:ident : command => do
 assert_pure_kernel graphene_berry_phase_matches_derived
 assert_pure_kernel graphene_qhe_dirac_plateaus_matches_derived
 assert_pure_kernel graphene_qhe_no_nu1_and_berry_pi_matches_derived
+assert_pure_kernel gqhe_w7_hall_conductance_spacing_matches_derived
+assert_pure_kernel gqhe_w7_bilayer_exclusion_and_sdh_phase_matches_derived
 
 end PhysProof
 

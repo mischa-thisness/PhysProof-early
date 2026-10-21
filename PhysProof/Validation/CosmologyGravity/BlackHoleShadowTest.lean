@@ -766,6 +766,124 @@ example : 2 * Real.sqrt 27 * (sgra_theta_g : ℝ) ∈ eht_sgr_a_2022_ring_diamet
 #check bh_shadow_m87_thetag_band_matches_derived
 #check bh_shadow_sgra_thetag_co_lock_matches_derived
 
+/-! ## Session 985: Bardeen critical impact parameter and Sgr A* θ_g sweep / EHT band-nesting derived bridges -/
+
+/-- **Bardeen–Synge critical impact parameter** `b_crit / (GM/c²) = √27 = 3√3` for
+    unstable circular photon orbits in Schwarzschild spacetime. -/
+noncomputable def bhshad_w7_bardeenCriticalImpact : ℝ :=
+  Real.sqrt 27
+
+/-- **Schwarzschild shadow angular-diameter coefficient** `2 b_crit / (GM/c²) = 2√27`. -/
+noncomputable def bhshad_w7_shadowDiameterCoeff : ℝ :=
+  2 * bhshad_w7_bardeenCriticalImpact
+
+/-- **Kerr/Schwarzschild shadow angular diameter** `d_sh(θ_g) = 2√27 · θ_g` (in μas). -/
+noncomputable def bhshad_w7_kerrRingPrediction (theta_g : ℝ) : ℝ :=
+  bhshad_w7_shadowDiameterCoeff * theta_g
+
+/-- **Bardeen–Synge critical impact parameter (`√27`) vs. diameter (`2√27`) & M87\* scale derived bridge
+    (`bhshad_w7_bardeen_impact_and_m87_scale_matches_derived`):**
+    1. `bhshad_w7_bardeenCriticalImpact ^ 2 = 27` and for all `θ : ℝ`,
+       `bhshad_w7_kerrRingPrediction θ = bh_val_kerrShadowDiameter θ`;
+    2. `bhshad_w7_bardeenCriticalImpact` lies in `kerr_shadow_radius_coefficient.interval`
+       with central-value error `|bhshad_w7_bardeenCriticalImpact - 5.196| ≤ 1 / 1000`, whereas
+       `bhshad_w7_shadowDiameterCoeff` lies in `[10.38, 10.40]` and outside
+       `TestablePrediction.theoreticalBound (alpha := KerrShadowCoefficientTest)`;
+    3. The M87\* 1σ upper edge satisfies the implied-scale bound
+       `eht_m87_upper ≤ 9 · kerr_coeff_lower` (`m87_kerr_implied_ratio_long_chain`);
+    4. Both `KerrShadowCoefficientTest` and `EHTM872019Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem bhshad_w7_bardeen_impact_and_m87_scale_matches_derived :
+    bhshad_w7_bardeenCriticalImpact ^ 2 = 27 ∧
+    (∀ θ : ℝ, bhshad_w7_kerrRingPrediction θ = bh_val_kerrShadowDiameter θ) ∧
+    |bhshad_w7_bardeenCriticalImpact - (kerr_shadow_radius_coefficient.value : ℝ)| ≤ 1 / 1000 ∧
+    bhshad_w7_shadowDiameterCoeff ∉
+      TestablePrediction.theoreticalBound (alpha := KerrShadowCoefficientTest) ∧
+    bhshad_w7_shadowDiameterCoeff ∈ Set.Icc (1038 / 100 : ℝ) (1040 / 100) ∧
+    ((eht_m87_2019_ring_diameter_uas.value : ℝ) +
+       (eht_m87_2019_ring_diameter_uas.uncertainty : ℝ)) ≤
+      9 * ((kerr_shadow_radius_coefficient.value : ℝ) -
+           (kerr_shadow_radius_coefficient.uncertainty : ℝ)) ∧
+    TestablePrediction.isConsistent (alpha := KerrShadowCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := EHTM872019Test) := by
+  have hlo : (5196 / 1000 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have hhi : Real.sqrt 27 < 5197 / 1000 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  refine ⟨Real.sq_sqrt (by norm_num), ?_, ?_,
+    kerr_diameter_coefficient_not_in_radius_band.1,
+    kerr_diameter_coefficient_not_in_radius_band.2,
+    m87_kerr_implied_ratio_long_chain,
+    kerrShadowCoefficientTest_consistent,
+    ehtM872019Test_consistent⟩
+  · intro θ
+    rfl
+  · unfold bhshad_w7_bardeenCriticalImpact
+    simp only [kerr_shadow_radius_coefficient]
+    push_cast
+    rw [abs_le]
+    constructor <;> linarith [hlo, hhi]
+
+/-- **Sgr A\* `θ_g` sweep, cross-file EHT band nesting & angular-coincidence derived bridge
+    (`bhshad_w7_sgra_thetag_sweep_and_nesting_matches_derived`):**
+    1. Across the Sgr A\* gravitational-radius sweep `θ ∈ [sgra_theta_g - 0.1, sgra_theta_g + 0.1]`
+       (`[5.025, 5.225] μas`), `bhshad_w7_kerrRingPrediction θ` lies inside both the tight
+       `SgrAShadowTest` bound `[47, 56] μas` and the wide `EHTSgrA2022Test` bound `[40, 60] μas`;
+    2. The ratio of derived Sgr A\* and M87\* ring predictions equals the rational `θ_g` ratio
+       `(sgra_theta_g : ℝ) / (m87_theta_g : ℝ) = 205 / 152`, while the measured ring ratio lies in
+       `[1.1, 1.3]` (`sgr_a_over_m87_ratio_in_coincidence_band`);
+    3. Both tight EHT windows nest inside their wide siblings (`[38, 46] ⊆ [30, 55]` and
+       `[47, 56] ⊆ [40, 60]`), and both M87\* and Sgr A\* measurement records are co-locked
+       across `BlackHoleTest` and `BlackHoleShadowTest`;
+    4. `EHTSgrA2022Test` satisfies `TestablePrediction.isConsistent`. -/
+theorem bhshad_w7_sgra_thetag_sweep_and_nesting_matches_derived :
+    (∀ θ : ℝ, θ ∈ Set.Icc ((sgra_theta_g : ℝ) - 1 / 10) ((sgra_theta_g : ℝ) + 1 / 10) →
+      bhshad_w7_kerrRingPrediction θ ∈
+        TestablePrediction.theoreticalBound (alpha := SgrAShadowTest) ∧
+      bhshad_w7_kerrRingPrediction θ ∈
+        TestablePrediction.theoreticalBound (alpha := EHTSgrA2022Test)) ∧
+    bhshad_w7_kerrRingPrediction (sgra_theta_g : ℝ) /
+      bhshad_w7_kerrRingPrediction (m87_theta_g : ℝ) = 205 / 152 ∧
+    (eht_sgr_a_2022_ring_diameter_uas.value : ℚ) /
+      eht_m87_2019_ring_diameter_uas.value ∈ Set.Icc ((11 : ℚ) / 10) (13 / 10) ∧
+    (Set.Icc (38 : ℝ) 46 ⊆ Set.Icc (30 : ℝ) 55 ∧
+     Set.Icc (47 : ℝ) 56 ⊆ Set.Icc (40 : ℝ) 60) ∧
+    (m87_shadow_diameter.value = eht_m87_2019_ring_diameter_uas.value ∧
+     sgra_shadow_diameter.value = eht_sgr_a_2022_ring_diameter_uas.value) ∧
+    TestablePrediction.isConsistent (alpha := EHTSgrA2022Test) := by
+  have h1 : (519 / 100 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2 : Real.sqrt 27 < 520 / 100 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hpos : (0 : ℝ) < 2 * Real.sqrt 27 := by linarith [h1]
+  refine ⟨?_, ?_, sgr_a_over_m87_ratio_in_coincidence_band,
+    ⟨eht_band_nesting_mono_lock.1, eht_band_nesting_mono_lock.2.1⟩,
+    ⟨eht_shadow_shared_literal_co_lock.1, eht_shadow_shared_literal_co_lock.2.2.1⟩,
+    ehtSgrA2022Test_consistent⟩
+  · intro θ hθ
+    change 2 * Real.sqrt 27 * θ ∈ Set.Icc (47 : ℝ) 56 ∧
+      2 * Real.sqrt 27 * θ ∈ Set.Icc (40 : ℝ) 60
+    simp only [sgra_theta_g, Set.mem_Icc] at hθ ⊢
+    push_cast at hθ
+    refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> nlinarith [h1, h2, hθ.1, hθ.2]
+  · unfold bhshad_w7_kerrRingPrediction bhshad_w7_shadowDiameterCoeff
+      bhshad_w7_bardeenCriticalImpact
+    rw [mul_div_mul_left (sgra_theta_g : ℝ) (m87_theta_g : ℝ) (ne_of_gt hpos)]
+    simp [sgra_theta_g, m87_theta_g]
+    norm_num
+
+example : bhshad_w7_bardeenCriticalImpact ^ 2 = 27 :=
+  bhshad_w7_bardeen_impact_and_m87_scale_matches_derived.1
+
+example : bhshad_w7_kerrRingPrediction (sgra_theta_g : ℝ) /
+    bhshad_w7_kerrRingPrediction (m87_theta_g : ℝ) = 205 / 152 :=
+  bhshad_w7_sgra_thetag_sweep_and_nesting_matches_derived.2.1
+
+#check bhshad_w7_bardeenCriticalImpact
+#check bhshad_w7_shadowDiameterCoeff
+#check bhshad_w7_kerrRingPrediction
+#check bhshad_w7_bardeen_impact_and_m87_scale_matches_derived
+#check bhshad_w7_sgra_thetag_sweep_and_nesting_matches_derived
+
 open Lean Elab Command in
 local elab "assert_pure_kernel " id:ident : command => do
   let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
@@ -778,6 +896,8 @@ local elab "assert_pure_kernel " id:ident : command => do
 assert_pure_kernel kerr_shadow_coefficient_matches_derived
 assert_pure_kernel bh_shadow_m87_thetag_band_matches_derived
 assert_pure_kernel bh_shadow_sgra_thetag_co_lock_matches_derived
+assert_pure_kernel bhshad_w7_bardeen_impact_and_m87_scale_matches_derived
+assert_pure_kernel bhshad_w7_sgra_thetag_sweep_and_nesting_matches_derived
 
 end PhysProof
 
