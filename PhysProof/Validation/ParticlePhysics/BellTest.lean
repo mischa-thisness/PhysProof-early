@@ -739,11 +739,90 @@ theorem bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived
       simp [shalm2015]; norm_num
     linarith
 
+open scoped Matrix.Norms.L2Operator in
+/-- **Derived Landau commutator obstruction, squared Tsirelson ceiling `‖chshOp‖² = 8`, and four-experiment squared window `(4, 8)` lock.**
+    Connects the explicit Pauli CHSH commutator obstruction
+    `(A0 * A1 - A1 * A0) * (B0 * B1 - B1 * B0) = (-4 : ℂ) • (σY ⊗ₖ σY)`
+    (`PauliCHSH.chsh_obstruction`), the squared operator identity
+    `chshOp * chshOp = 4 + (4 : ℂ) • (σY ⊗ₖ σY)` (`PauliCHSH.pauli_chsh_sq_explicit`),
+    and the squared operator norm `‖chshOp‖ ^ 2 = 8` to the strict squared 1σ bounds
+    `4 < (S − σ)²` and `(S + σ)² < 8` across `hensen2015`, `aspect1982`,
+    `giustina2015`, and `shalm2015`. -/
+theorem bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived :
+    (PhysProof.Quantum.PauliCHSH.A0 * PhysProof.Quantum.PauliCHSH.A1 -
+      PhysProof.Quantum.PauliCHSH.A1 * PhysProof.Quantum.PauliCHSH.A0) *
+     (PhysProof.Quantum.PauliCHSH.B0 * PhysProof.Quantum.PauliCHSH.B1 -
+      PhysProof.Quantum.PauliCHSH.B1 * PhysProof.Quantum.PauliCHSH.B0) =
+      (-4 : ℂ) • (Quantum.Pauli.σY ⊗ₖ Quantum.Pauli.σY) ∧
+    PhysProof.Quantum.PauliCHSH.chshOp * PhysProof.Quantum.PauliCHSH.chshOp =
+      4 + (4 : ℂ) • (Quantum.Pauli.σY ⊗ₖ Quantum.Pauli.σY) ∧
+    ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 = 8 ∧
+    (4 : ℝ) < ((hensen2015.value : ℝ) - hensen2015.uncertainty) ^ 2 ∧
+    ((hensen2015.value : ℝ) + hensen2015.uncertainty) ^ 2 < 8 ∧
+    (4 : ℝ) < ((aspect1982.value : ℝ) - aspect1982.uncertainty) ^ 2 ∧
+    ((aspect1982.value : ℝ) + aspect1982.uncertainty) ^ 2 < 8 ∧
+    (4 : ℝ) < ((giustina2015.value : ℝ) - giustina2015.uncertainty) ^ 2 ∧
+    ((giustina2015.value : ℝ) + giustina2015.uncertainty) ^ 2 < 8 ∧
+    (4 : ℝ) < ((shalm2015.value : ℝ) - shalm2015.uncertainty) ^ 2 ∧
+    ((shalm2015.value : ℝ) + shalm2015.uncertainty) ^ 2 < 8 := by
+  refine ⟨PhysProof.Quantum.PauliCHSH.chsh_obstruction,
+    PhysProof.Quantum.PauliCHSH.pauli_chsh_sq_explicit, ?_,
+    by simp [hensen2015]; norm_num,
+    by simp [hensen2015]; norm_num,
+    by simp [aspect1982]; norm_num,
+    by simp [aspect1982]; norm_num,
+    by simp [giustina2015]; norm_num,
+    by simp [giustina2015]; norm_num,
+    by simp [shalm2015]; norm_num,
+    by simp [shalm2015]; norm_num⟩
+  rw [PhysProof.Quantum.PauliCHSH.chsh_pauli_norm, tsirelson_bound.1]
+  exact Real.sq_sqrt (by norm_num)
+
+open scoped Matrix.Norms.L2Operator in
+/-- **Derived singlet CHSH saturation `bell_w5_singletOptimalCHSH = ‖chshOp‖ = 2√2`, unique `σZ ⊗ σZ` eigenvalue, and Bell no-go lock.**
+    Proves that the singlet CHSH correlation magnitude at optimal angles `(0, π/2, π/4, −π/4)`
+    equals `2 * Real.sqrt 2` and matches the concrete Pauli CHSH operator norm `‖chshOp‖`,
+    bundles the uniqueness of the singlet `σZ ⊗ σZ` anticorrelation eigenvalue `-1`
+    (`singlet_ZZ_eigenvalue_unique`) and non-degeneracy (`singletState_ne_zero`),
+    and links `bells_theorem` and `localHiddenVariableModel_nonempty` to `hensen_witnesses_bells_theorem`. -/
+theorem bell_w6_singlet_exact_tsirelson_and_bells_nogo_matches_derived :
+    bell_w5_singletOptimalCHSH = 2 * Real.sqrt 2 ∧
+    bell_w5_singletOptimalCHSH = ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ∧
+    Quantum.MerminGHZ.singletState ≠ 0 ∧
+    (∀ c : ℂ, (Quantum.Pauli.σZ ⊗ₖ Quantum.Pauli.σZ) *ᵥ Quantum.MerminGHZ.singletState =
+      c • Quantum.MerminGHZ.singletState → c = -1) ∧
+    Nonempty LocalHiddenVariableModel ∧
+    ¬ hensen2015.consistentWith (Set.Icc 0 2) ∧
+    ¬ ∃ (model : LocalHiddenVariableModel),
+      model.correlation 0 0 = quantumCorrelation_singlet 0 (Real.pi / 4) ∧
+      model.correlation 0 1 = quantumCorrelation_singlet 0 (-(Real.pi / 4)) ∧
+      model.correlation 1 0 = quantumCorrelation_singlet (Real.pi / 2) (Real.pi / 4) ∧
+      model.correlation 1 1 = quantumCorrelation_singlet (Real.pi / 2) (-(Real.pi / 4)) := by
+  have hsing : bell_w5_singletOptimalCHSH = 2 * Real.sqrt 2 := by
+    unfold bell_w5_singletOptimalCHSH
+    simp only [quantumCorrelation_singlet]
+    have h1 : (0 : ℝ) - Real.pi / 4 = -(Real.pi / 4) := by ring
+    have h2 : (0 : ℝ) - -(Real.pi / 4) = Real.pi / 4 := by ring
+    have h3 : Real.pi / 2 - Real.pi / 4 = Real.pi / 4 := by ring
+    have h4 : Real.pi / 2 - -(Real.pi / 4) = Real.pi - Real.pi / 4 := by ring
+    rw [h1, h2, h3, h4, Real.cos_neg, Real.cos_pi_sub, Real.cos_pi_div_four]
+    have hsqrt2_pos : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+    have hval : -(Real.sqrt 2 / 2) + -(Real.sqrt 2 / 2) + -(Real.sqrt 2 / 2) - -(-(Real.sqrt 2 / 2)) =
+      -(2 * Real.sqrt 2) := by ring
+    rw [hval, abs_neg, abs_of_pos (by positivity)]
+  refine ⟨hsing, hsing.trans PhysProof.Quantum.PauliCHSH.chsh_pauli_norm.symm,
+    singletState_ne_zero, singlet_ZZ_eigenvalue_unique,
+    localHiddenVariableModel_nonempty, hensen_violates_lhv, bells_theorem⟩
+
 #check bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived
 #check bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived
+#check bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived
+#check bell_w6_singlet_exact_tsirelson_and_bells_nogo_matches_derived
 assert_pure_kernel singlet_correlation_matches_derived
 assert_pure_kernel chsh_tsirelson_matches_derived
 assert_pure_kernel bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived
 assert_pure_kernel bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived
+assert_pure_kernel bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived
+assert_pure_kernel bell_w6_singlet_exact_tsirelson_and_bells_nogo_matches_derived
 
 end PhysProof

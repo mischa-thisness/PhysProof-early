@@ -502,6 +502,79 @@ theorem math2_w5_population_bounds_and_igp24_matches_derived :
   · simp [etp_equational_laws]
   · simp [igp24_transitive_groups_degree24]
 
+/-! ## Wave-6 Catalan tree convolution and directed/undirected edge decomposition -/
+
+/-- Derived comparison 5 (Catalan binary-tree convolution and odd-order ETP law bridge):
+    A binary magma term of odd order $2m+1$ decomposes at its root operation into a
+    left subtree of $k$ operations and a right subtree of $2m - k$ operations, so
+    the Catalan tree-shape count satisfies Segner's convolution recurrence
+    $C_{n+1} = \sum_{k=0}^n C_k C_{n-k}$. Proves this convolution at the odd ETP
+    operation orders $n = 1, 3, 5$ ($C_2 = 2$, $C_4 = 14$, $C_6 = 132$), shows that
+    substituting the order-5 tree convolution directly into the reflection-halved
+    Catalan–Bell formula reproduces the exact order-5 law count `57882`, and links
+    the order-0 count (`catalan 1 * Nat.bell 2 = 2`) and cumulative order-$\le 4$
+    count (`4694`) to `etp_equational_laws.value`. -/
+theorem math2_w6_catalan_tree_convolution_and_odd_orders_matches_derived :
+    catalan 0 * catalan 1 + catalan 1 * catalan 0 = catalan 2 ∧
+    catalan 0 * catalan 3 + catalan 1 * catalan 2 +
+      catalan 2 * catalan 1 + catalan 3 * catalan 0 = catalan 4 ∧
+    catalan 0 * catalan 5 + catalan 1 * catalan 4 + catalan 2 * catalan 3 +
+      catalan 3 * catalan 2 + catalan 4 * catalan 1 + catalan 5 * catalan 0 = catalan 6 ∧
+    (catalan 0 * catalan 5 + catalan 1 * catalan 4 + catalan 2 * catalan 3 +
+      catalan 3 * catalan 2 + catalan 4 * catalan 1 + catalan 5 * catalan 0) *
+      Nat.bell 7 / 2 = etp_enumerated_laws_by_order[5] ∧
+    catalan 1 * Nat.bell 2 = etp_enumerated_laws_by_order[0] ∧
+    (((etp_enumerated_laws_by_order.take 5).sum : ℕ) : ℚ) = etp_equational_laws.value := by
+  have hc0 : catalan 0 = 1 := by rw [catalan_eq_centralBinom_div]; decide
+  have hc1 : catalan 1 = 1 := by rw [catalan_eq_centralBinom_div]; decide
+  have hc2 : catalan 2 = 2 := by rw [catalan_eq_centralBinom_div]; decide
+  have hc3 : catalan 3 = 5 := by rw [catalan_eq_centralBinom_div]; decide
+  have hc4 : catalan 4 = 14 := by rw [catalan_eq_centralBinom_div]; decide
+  have hc5 : catalan 5 = 42 := by rw [catalan_eq_centralBinom_div]; decide
+  have hc6 : catalan 6 = 132 := by rw [catalan_eq_centralBinom_div]; decide
+  have hb2 : Nat.bell 2 = 2 := by simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
+  have hb7 : Nat.bell 7 = 877 := by simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hc0, hc1, hc2]
+  · rw [hc0, hc1, hc2, hc3, hc4]
+  · rw [hc0, hc1, hc2, hc3, hc4, hc5, hc6]
+  · change (catalan 0 * catalan 5 + catalan 1 * catalan 4 + catalan 2 * catalan 3 +
+      catalan 3 * catalan 2 + catalan 4 * catalan 1 + catalan 5 * catalan 0) *
+      Nat.bell 7 / 2 = 57882
+    rw [hc0, hc1, hc2, hc3, hc4, hc5, hb7]
+  · change catalan 1 * Nat.bell 2 = 2
+    rw [hc1, hb2]
+  · exact_mod_cast etp_enumeration_reproduces_law_count
+
+/-- Derived comparison 6 (Undirected pair duality and order-4 / order-5 edge partition):
+    Proves that the `22,028,942` directed implication edges on the `4,694` order-$\le 4$
+    magma laws equal twice the `11,014,471` unordered 2-element subsets
+    (`2 * Nat.choose 4694 2 = 22028942`), that expanding the graph from order $\le 4$
+    (`4,694` laws) to order $\le 5$ (`62,576` laws) partitions the `3,915,693,200`
+    total directed edges into `22,028,942` settled order-$\le 4$ edges plus
+    `3,350,268,042` pure order-5 edges plus `543,396,216` bidirectional cross-order
+    edges, that the order-4 pair-implication search space splits additively into
+    pure order-4 targets (`39,306,464,904`) and lower-order targets (`3,761,824,410`),
+    and that `igp24_transitive_groups_degree24` matches the `25,000` slide benchmark. -/
+theorem math2_w6_edge_decomposition_and_pair_duality_matches_derived :
+    2 * (etp_enumerated_laws_by_order.take 5).sum.choose 2 = 22028942 ∧
+    (((2 * (etp_enumerated_laws_by_order.take 5).sum.choose 2 : ℕ) : ℚ) =
+      etp_implication_edges.value) ∧
+    (etp_enumerated_laws_by_order.take 5).sum *
+        ((etp_enumerated_laws_by_order.take 5).sum - 1) +
+      etp_enumerated_laws_by_order[5] * (etp_enumerated_laws_by_order[5] - 1) +
+      2 * (etp_enumerated_laws_by_order.take 5).sum * etp_enumerated_laws_by_order[5] =
+      etp_enumerated_laws_by_order.sum * (etp_enumerated_laws_by_order.sum - 1) ∧
+    etp_enumerated_laws_by_order[4].choose 2 * etp_enumerated_laws_by_order[4] +
+      etp_enumerated_laws_by_order[4].choose 2 * (etp_enumerated_laws_by_order.take 4).sum =
+      etp_enumerated_laws_by_order[4].choose 2 * (etp_enumerated_laws_by_order.take 5).sum ∧
+    igp24_transitive_groups_degree24.value = 25000 := by
+  have h2 : 2 * (etp_enumerated_laws_by_order.take 5).sum.choose 2 = 22028942 := by
+    simp [etp_enumerated_laws_by_order, Nat.choose_two_right]
+  refine ⟨h2, ?_, by decide, ?_, igp24_count_matches_slide⟩
+  · rw [h2]; rfl
+  · simp [etp_enumerated_laws_by_order, Nat.choose_two_right]
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (etp_edges_are_ordered_pairs)
@@ -514,6 +587,8 @@ theorem math2_w5_population_bounds_and_igp24_matches_derived :
 #check (math2_val_order_five_catalan_bell_matches_derived)
 #check (math2_w5_odd_order_catalan_bell_matches_derived)
 #check (math2_w5_population_bounds_and_igp24_matches_derived)
+#check (math2_w6_catalan_tree_convolution_and_odd_orders_matches_derived)
+#check (math2_w6_edge_decomposition_and_pair_duality_matches_derived)
 
 /-- Regression: all three records are exact counts. -/
 example : etp_equational_laws.uncertainty = 0 ∧ etp_implication_edges.uncertainty = 0 ∧
@@ -534,6 +609,8 @@ assert_pure_kernel math2_val_etp_graph_matches_derived
 assert_pure_kernel math2_val_order_five_catalan_bell_matches_derived
 assert_pure_kernel math2_w5_odd_order_catalan_bell_matches_derived
 assert_pure_kernel math2_w5_population_bounds_and_igp24_matches_derived
+assert_pure_kernel math2_w6_catalan_tree_convolution_and_odd_orders_matches_derived
+assert_pure_kernel math2_w6_edge_decomposition_and_pair_duality_matches_derived
 
 end PhysProof
 
@@ -551,6 +628,8 @@ assert_no_sorry math2_val_etp_graph_matches_derived
 assert_no_sorry math2_val_order_five_catalan_bell_matches_derived
 assert_no_sorry math2_w5_odd_order_catalan_bell_matches_derived
 assert_no_sorry math2_w5_population_bounds_and_igp24_matches_derived
+assert_no_sorry math2_w6_catalan_tree_convolution_and_odd_orders_matches_derived
+assert_no_sorry math2_w6_edge_decomposition_and_pair_duality_matches_derived
 assert_pure_kernel etp_edges_are_ordered_pairs
 assert_pure_kernel etp_over_22_million
 assert_pure_kernel igp24_count_matches_slide
@@ -562,7 +641,10 @@ assert_pure_kernel math2_val_etp_graph_matches_derived
 assert_pure_kernel math2_val_order_five_catalan_bell_matches_derived
 assert_pure_kernel math2_w5_odd_order_catalan_bell_matches_derived
 assert_pure_kernel math2_w5_population_bounds_and_igp24_matches_derived
+assert_pure_kernel math2_w6_catalan_tree_convolution_and_odd_orders_matches_derived
+assert_pure_kernel math2_w6_edge_decomposition_and_pair_duality_matches_derived
 end PhysProof
 -- ============================================================
+
 
 
