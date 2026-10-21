@@ -450,8 +450,107 @@ theorem qd_settingA_schmidt_witness_matches_derived :
 
 #check qd_ghz_plateau_and_ceiling_matches_derived
 #check qd_settingA_schmidt_witness_matches_derived
+
+/-- **Derived 2-fragment GHZ broadcast redundancy and einselection lock.**
+    Connects the in-tree `broadcastQubitSetup` theorems from
+    `PhysProof.Foundations.QuantumDarwinism.ObjectivityBound` —
+    specifically `broadcastQubit_redundancy` (`redundancy (1/2) = 2`),
+    `broadcastQubit_minSufficientFraction` (`minSufficientFraction (1/2) = 1/2`),
+    and `broadcastQubit_mutualInfo_of_ne` (every non-empty proper fragment `F`
+    reaches the classical plateau `I(S:E_F) = H(S)`) — to the pointer-basis
+    decoherence suppression measurements `qdPhotonicPointerCoherenceA`
+    and `qdPhotonicPointerCoherenceB` and their strict separation below
+    the setting-B branching fidelity `qdPhotonicBranchingFidelityB`. -/
+theorem qd_w5_broadcast_redundancy_and_einselection_matches_derived :
+    QuantumDarwinism.redundancy QuantumDarwinism.broadcastQubitSetup (1 / 2) = 2 ∧
+    QuantumDarwinism.minSufficientFraction
+      QuantumDarwinism.broadcastQubitSetup (1 / 2) = 1 / 2 ∧
+    (∀ F : Finset (Fin 2), F ≠ ∅ → F ≠ Finset.univ →
+      QuantumDarwinism.fragmentMutualInfo
+        QuantumDarwinism.broadcastQubitSetup F =
+        QuantumDarwinism.broadcastQubitSetup.system_entropy) ∧
+    (qdPhotonicPointerCoherenceA.value : ℝ) ∈ qdPhotonicPointerCoherenceA.interval ∧
+    (qdPhotonicPointerCoherenceB.value : ℝ) ∈ qdPhotonicPointerCoherenceB.interval ∧
+    qdPhotonicPointerCoherenceA.value + qdPhotonicPointerCoherenceA.uncertainty <
+      qdPhotonicBranchingFidelityB.value - qdPhotonicBranchingFidelityB.uncertainty ∧
+    qdPhotonicPointerCoherenceB.value + qdPhotonicPointerCoherenceB.uncertainty <
+      qdPhotonicBranchingFidelityB.value - qdPhotonicBranchingFidelityB.uncertainty := by
+  refine ⟨QuantumDarwinism.broadcastQubit_redundancy,
+          QuantumDarwinism.broadcastQubit_minSufficientFraction,
+          QuantumDarwinism.broadcastQubit_mutualInfo_of_ne,
+          ?_, ?_,
+          by norm_num [qdPhotonicPointerCoherenceA, qdPhotonicBranchingFidelityB],
+          by norm_num [qdPhotonicPointerCoherenceB, qdPhotonicBranchingFidelityB]⟩
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [qdPhotonicPointerCoherenceA]; norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [qdPhotonicPointerCoherenceB]; norm_num
+
+/-- **Derived GHZ branch-mixture saturation and setting A/B fidelity lock.**
+    Connects `GHZFidelityWitness.balanced_branch_mixture_saturates` (every convex
+    branch mixture of orthonormal product states has fidelity `1/2` against
+    `balancedTarget`) and `halfAmplitude_norm_sq` (`‖halfAmplitude‖² = 1/2`)
+    to strict exclusion of `‖halfAmplitude‖²` from both photonic branching-fidelity
+    intervals (`qdPhotonicBranchingFidelityA.interval` and
+    `qdPhotonicBranchingFidelityB.interval`) and membership of both measured
+    fidelities in their intervals and `[1/2, 1]` theoretical bounds. -/
+theorem qd_w5_branch_mixture_and_fidelity_separation_matches_derived :
+    (∀ (p : ℝ),
+      let a := EuclideanSpace.basisFun (Fin 2) ℂ
+      GHZFidelityWitness.ensembleFidelity
+        (GHZFidelityWitness.balancedTarget a a) ![p, 1 - p]
+        (fun i : Fin 2 => a i ⊗ₜ[ℂ] a i) = 1 / 2) ∧
+    ‖GHZFidelityWitness.halfAmplitude‖ ^ 2 = 1 / 2 ∧
+    ‖GHZFidelityWitness.halfAmplitude‖ ^ 2 ∉
+      qdPhotonicBranchingFidelityA.interval ∧
+    ‖GHZFidelityWitness.halfAmplitude‖ ^ 2 ∉
+      qdPhotonicBranchingFidelityB.interval ∧
+    (qdPhotonicBranchingFidelityA.value : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := QDPhotonicObjectivityTestA) ∧
+    (qdPhotonicBranchingFidelityB.value : ℝ) ∈
+      TestablePrediction.theoreticalBound (alpha := QDPhotonicObjectivityTestB) ∧
+    (qdPhotonicBranchingFidelityA.value : ℝ) ∈
+      qdPhotonicBranchingFidelityA.interval ∧
+    (qdPhotonicBranchingFidelityB.value : ℝ) ∈
+      qdPhotonicBranchingFidelityB.interval := by
+  have hhalf : ‖GHZFidelityWitness.halfAmplitude‖ ^ 2 = 1 / 2 :=
+    GHZFidelityWitness.halfAmplitude_norm_sq
+  refine ⟨?_, hhalf, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro p
+    exact GHZFidelityWitness.balanced_branch_mixture_saturates
+      (EuclideanSpace.basisFun (Fin 2) ℂ) (EuclideanSpace.basisFun (Fin 2) ℂ)
+      (EuclideanSpace.basisFun (Fin 2) ℂ).orthonormal
+      (EuclideanSpace.basisFun (Fin 2) ℂ).orthonormal p
+  · rw [hhalf]
+    exact qd_settingA_schmidt_witness_matches_derived.2.1
+  · rw [hhalf, Measurement.interval, Set.mem_Icc]
+    simp only [qdPhotonicBranchingFidelityB]
+    intro h
+    push_cast at h
+    linarith [h.1]
+  · change (qdPhotonicBranchingFidelityA.value : ℝ) ∈ Set.Icc (1 / 2 : ℝ) 1
+    rw [Set.mem_Icc]
+    simp only [qdPhotonicBranchingFidelityA]
+    push_cast; constructor <;> norm_num
+  · change (qdPhotonicBranchingFidelityB.value : ℝ) ∈ Set.Icc (1 / 2 : ℝ) 1
+    rw [Set.mem_Icc]
+    simp only [qdPhotonicBranchingFidelityB]
+    push_cast; constructor <;> norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [qdPhotonicBranchingFidelityA]; norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [qdPhotonicBranchingFidelityB]; norm_num
+
+#check qd_w5_broadcast_redundancy_and_einselection_matches_derived
+#check qd_w5_branch_mixture_and_fidelity_separation_matches_derived
+example :
+    QuantumDarwinism.redundancy QuantumDarwinism.broadcastQubitSetup (1 / 2) = 2 :=
+  qd_w5_broadcast_redundancy_and_einselection_matches_derived.1
+
 assert_pure_kernel qd_ghz_plateau_and_ceiling_matches_derived
 assert_pure_kernel qd_settingA_schmidt_witness_matches_derived
+assert_pure_kernel qd_w5_broadcast_redundancy_and_einselection_matches_derived
+assert_pure_kernel qd_w5_branch_mixture_and_fidelity_separation_matches_derived
 
 end PhysProof
 
