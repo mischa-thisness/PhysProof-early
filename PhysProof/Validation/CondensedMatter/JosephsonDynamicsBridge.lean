@@ -130,11 +130,47 @@ theorem josephson_imbalance_correction_matches_derived :
   rw [populated_bare_voltage_counterexample.2.2.1, populated_bare_voltage_counterexample.2.2.2]
   norm_num
 
+/-- For the balanced resonant two-mode state `(resonant 1 I, resonant I 1)` at `t = 0`,
+both mode populations equal `1`, the Josephson transfer current equals `2`, and the bare
+phase-rate voltage and finite-population voltage correction both vanish. -/
+theorem jos_dyn_w7_resonant_balanced_transfer_matches_derived :
+    population (resonant 1 I 0) = 1 ∧
+    population (resonant I 1 0) = 1 ∧
+    transferCurrent 1 1 (resonant 1 I 0) (resonant I 1 0) = 2 ∧
+    bareVoltage 1 1 (resonant 1 I) (resonant I 1) 0 = 0 ∧
+    voltageCorrection 1 1 (resonant 1 I 0) (resonant I 1 0) = 0 := by
+  have hpop := populated_transfer_example
+  have ha : resonant 1 I 0 ∈ slitPlane := by simp [slitPlane]
+  have hb : resonant I 1 0 ∈ slitPlane := Or.inr (by simp)
+  have hbal := josephson_balanced_voltage_matches_derived (V := 0)
+    (by norm_num : (0 : ℝ) < 1) one_ne_zero hpop.1 ha hb (by norm_num)
+    (hpop.2.1.trans hpop.2.2.1.symm)
+  exact ⟨hpop.2.1, hpop.2.2.1, hpop.2.2.2, hbal.1, hbal.2⟩
+
+/-- At zero relative phase `(θ, φ) = (0, 0)` and unequal radii `(r, s) = (1, 2)`, the polar
+states coincide with `(resonant 1 2 0, resonant 2 1 0)` and saturate the phase-independent
+amplitude-imbalance upper bound `|K / q| * |r² - s²| / (r * s) = 3/2`. -/
+theorem jos_dyn_w7_polar_imbalance_bound_saturation_matches_derived :
+    polar 1 0 = resonant 1 2 0 ∧
+    polar 2 0 = resonant 2 1 0 ∧
+    |voltageCorrection 1 1 (polar 1 0) (polar 2 0)| = 3 / 2 ∧
+    |voltageCorrection 1 1 (polar 1 0) (polar 2 0)| ≤
+      |(1 : ℝ) / 1| * |1 ^ 2 - 2 ^ 2| / (1 * 2) ∧
+    |(1 : ℝ) / 1| * |1 ^ 2 - 2 ^ 2| / (1 * 2) = 3 / 2 := by
+  have hp1 : polar 1 0 = resonant 1 2 0 := by simp [polar]
+  have hp2 : polar 2 0 = resonant 2 1 0 := by simp [polar]
+  refine ⟨hp1, hp2, ?_, polar_voltage_correction_bound 1 1 1 2 0 0 (by norm_num) (by norm_num),
+    by norm_num⟩
+  rw [hp1, hp2, populated_bare_voltage_counterexample.2.2.2]
+  norm_num
+
 #check calibrated_voltage
 #check bare_voltage_error_bound
 #check populated_bare_voltage_counterexample
 #check josephson_balanced_voltage_matches_derived
 #check josephson_imbalance_correction_matches_derived
+#check jos_dyn_w7_resonant_balanced_transfer_matches_derived
+#check jos_dyn_w7_polar_imbalance_bound_saturation_matches_derived
 
 end PhysProof.Validation.JosephsonDynamicsBridge
 
@@ -146,3 +182,7 @@ assert_pure_kernel populated_bare_voltage_counterexample
 assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.polar_voltage_correction_bound
 assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.josephson_balanced_voltage_matches_derived
 assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.josephson_imbalance_correction_matches_derived
+open PhysProof.Validation.JosephsonDynamicsBridge in
+assert_pure_kernel jos_dyn_w7_resonant_balanced_transfer_matches_derived
+open PhysProof.Validation.JosephsonDynamicsBridge in
+assert_pure_kernel jos_dyn_w7_polar_imbalance_bound_saturation_matches_derived

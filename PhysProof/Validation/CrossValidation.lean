@@ -457,4 +457,77 @@ example : w_boson_mass_cms.disjointFrom higgs_mass_combined :=
 assert_pure_kernel crossval_bell_reproducibility_tsirelson_matches_derived
 assert_pure_kernel crossval_gauge_sector_resolution_matches_derived
 
+/-- **Electroweak boson mass-interval disjointness (`W`, `Z`, `H`) matches derived VEV, quartic, and Weinberg bounds.**
+    Proves complete pairwise interval disjointness among all three massive electroweak bosons
+    (`W`, `Z`, and `H`, adding `z_boson_mass_pdg.disjointFrom higgs_mass_combined`),
+    and connects it to the derived Fermi VEV band (`higgsVev_derived_mem_band`),
+    the derived Higgs quartic self-coupling (`higgs_quartic_lambda_derived`),
+    the derived Sirlin on-shell weak mixing angle (`sin_sq_thetaW_onshell_in_band`),
+    and the consistency certificates for `WBosonMassTest`, `ZBosonMassTest`,
+    `HiggsMassTest`, and `HiggsVEVTest`. -/
+theorem xval_w7_electroweak_boson_hierarchy_matches_derived :
+    higgsVev_derived ∈ Set.Icc (246 : ℝ) 247 ∧
+    (higgs_mass_combined.value : ℝ) ^ 2 / (2 * (higgs_vev.value : ℝ) ^ 2) ∈
+      Set.Icc (129 / 1000 : ℝ) (130 / 1000) ∧
+    sin_sq_thetaW_onshell ∈ Set.Icc (22337 / 100000 : ℝ) (22339 / 100000) ∧
+    (w_boson_mass_cms.disjointFrom z_boson_mass_pdg ∧
+     z_boson_mass_pdg.disjointFrom higgs_mass_combined ∧
+     w_boson_mass_cms.disjointFrom higgs_mass_combined) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsVEVTest) := by
+  refine ⟨higgsVev_derived_mem_band, higgs_quartic_lambda_derived,
+          sin_sq_thetaW_onshell_in_band,
+          ⟨w_z_distinct_particles, ?_, higgs_w_distinct_particles⟩,
+          wBosonMassTest_consistent, zBosonMassTest_consistent,
+          higgsMassTest_consistent, higgsVEVTest_consistent⟩
+  exact Measurement.disjointFrom_of_upper_lt_lower _ _
+    (by simp [z_boson_mass_pdg, higgs_mass_combined]; norm_num)
+
+#check xval_w7_electroweak_boson_hierarchy_matches_derived
+assert_pure_kernel xval_w7_electroweak_boson_hierarchy_matches_derived
+
+/-- **One-loop QCD running shift, inverse strong coupling, and lattice glueball spectrum match derived bounds.**
+    Connects the derived 5-flavor one-loop inverse-coupling shift across `M_Z` to `1 TeV`
+    (`alpha_s_one_loop_slope_lock`), the derived reciprocal inclusion
+    `(alpha_s_mz.value : ℝ)⁻¹ ∈ alpha3_inv_mz.interval`, the complete 3-scale pairwise
+    disjointness (`alpha_s_running_fully_resolved`), the lattice glueball ground-state
+    resolution (`glueball_spectrum_resolved`), and the five strong-sector consistency
+    certificates (`AlphaSTauTest`, `AsymptoticFreedomTest`, `AlphaS1TeVTest`,
+    `Alpha3InvMZTest`, `GlueballMassGapTest`). -/
+theorem xval_w7_qcd_running_and_glueball_gap_matches_derived :
+    (((alpha_s_1tev.value : ℝ)⁻¹ - (alpha_s_mz.value : ℝ)⁻¹) ∈
+      Set.Icc (27 / 10 : ℝ) (63 / 20) ∧
+     (23 / (6 * Real.pi)) * Real.log (100000 / 9119) ∈
+      Set.Icc (27 / 10 : ℝ) (63 / 20)) ∧
+    (alpha_s_mz.value : ℝ)⁻¹ ∈ alpha3_inv_mz.interval ∧
+    (alpha_s_1tev.disjointFrom alpha_s_mz ∧
+     alpha_s_mz.disjointFrom alpha_s_tau ∧
+     alpha_s_1tev.disjointFrom alpha_s_tau) ∧
+    (glueball_0pp.disjointFrom glueball_2pp ∧
+     glueball_0pp.disjointFrom glueball_0mp ∧
+     (∃ x : ℝ, x ∈ glueball_2pp.interval ∧ x ∈ glueball_0mp.interval)) ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) ∧
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha3InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := GlueballMassGapTest) :=
+  ⟨alpha_s_one_loop_slope_lock,
+   asym_free_inverse_strong_coupling_matches_derived.1,
+   alpha_s_running_fully_resolved,
+   glueball_spectrum_resolved,
+   alphaSTauTest_consistent,
+   asymptoticFreedomTest_consistent,
+   alphaS1TeVTest_consistent,
+   alpha3InvMZTest_consistent,
+   glueballMassGapTest_consistent⟩
+
+#check xval_w7_qcd_running_and_glueball_gap_matches_derived
+assert_pure_kernel xval_w7_qcd_running_and_glueball_gap_matches_derived
+
+example :
+    z_boson_mass_pdg.disjointFrom higgs_mass_combined :=
+  xval_w7_electroweak_boson_hierarchy_matches_derived.2.2.2.1.2.1
+
 end PhysProof

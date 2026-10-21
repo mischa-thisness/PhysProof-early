@@ -627,6 +627,73 @@ example :
     minimalSU5_lifetime_years (10 ^ 15) (1 / 40) < 5 * 10 ^ 31 :=
   gut_val_minimal_su5_exclusion_matches_derived.1
 
+/-- **One-loop SM/MSSM unification asymmetry and Weinberg-angle GUT limit match `M_Z` bounds.**
+    Connects the exact one-loop SM non-unification (`sm_couplings_do_not_unify`),
+    the `< 0.5%` MSSM crossing-scale agreement (`mssm_crossing_scales_agree`),
+    the `> 25%` SM crossing-scale disagreement (`sm_crossing_scales_disagree`),
+    the exclusion of the un-run `3/8` GUT Weinberg angle from the `[0.22, 0.24]`
+    `M_Z` window (`weinberg_GUT_literal_excluded_from_MZ_band`), and
+    `TestablePrediction.isConsistent (alpha := WeakMixingAngleTest)`. -/
+theorem gut_w7_sm_mssm_unification_asymmetry_matches_derived :
+    (∀ M : ℝ, ¬ unification_condition betaCoeff_SM measuredCouplings M) ∧
+    (|(measuredCouplings.α1_inv - measuredCouplings.α2_inv) /
+        ((betaCoeff_MSSM.b2 : ℝ) - (betaCoeff_MSSM.b1 : ℝ)) -
+      (measuredCouplings.α2_inv - measuredCouplings.α3_inv) /
+        ((betaCoeff_MSSM.b3 : ℝ) - (betaCoeff_MSSM.b2 : ℝ))| <
+      (1 / 200) * ((measuredCouplings.α2_inv - measuredCouplings.α3_inv) /
+        ((betaCoeff_MSSM.b3 : ℝ) - (betaCoeff_MSSM.b2 : ℝ)))) ∧
+    ((1 / 4) * ((measuredCouplings.α2_inv - measuredCouplings.α3_inv) /
+        ((betaCoeff_SM.b3 : ℝ) - (betaCoeff_SM.b2 : ℝ))) <
+      |(measuredCouplings.α1_inv - measuredCouplings.α2_inv) /
+        ((betaCoeff_SM.b2 : ℝ) - (betaCoeff_SM.b1 : ℝ)) -
+      (measuredCouplings.α2_inv - measuredCouplings.α3_inv) /
+        ((betaCoeff_SM.b3 : ℝ) - (betaCoeff_SM.b2 : ℝ))|) ∧
+    ((weinbergAngle_GUT : ℝ) = weinbergAngle_running 1 1 ∧
+      (weinbergAngle_GUT : ℝ) ∉ Set.Icc ((22 : ℝ) / 100) ((24 : ℝ) / 100)) ∧
+    TestablePrediction.isConsistent (alpha := WeakMixingAngleTest) :=
+  ⟨sm_couplings_do_not_unify,
+   mssm_crossing_scales_agree,
+   sm_crossing_scales_disagree,
+   weinberg_GUT_literal_excluded_from_MZ_band,
+   weakMixingAngleTest_consistent⟩
+
+#check gut_w7_sm_mssm_unification_asymmetry_matches_derived
+assert_pure_kernel gut_w7_sm_mssm_unification_asymmetry_matches_derived
+
+/-- **Georgi-Glashow `M_X⁴` proton-lifetime scaling and parametric two-channel exclusions match Super-K floors.**
+    Connects the Georgi-Glashow/GUT scaling identity `protonLifetime_scaling_eq_from_gut`,
+    the parametric two-decade (`κ ∈ [1/100, 100]`) exclusions for both Super-Kamiokande
+    channels (`superk_nuK_excludes_minimalSU5_region` up to `M_X ≤ 1.06 × 10¹⁵ GeV` and
+    `superk_epi0_excludes_minimalSU5_region` up to `M_X ≤ 1.4 × 10¹⁵ GeV`), the kaon-channel
+    refutation (`minimal_susy_su5_refuted_by_superk`), and `superK_excludes_5e33_lifetimes`. -/
+theorem gut_w7_parametric_su5_and_susy_kaon_exclusion_matches_derived :
+    (∀ M_X α_GUT m_p : ℝ, ∀ (hM : 0 < M_X) (hα : 0 < α_GUT) (hm : 0 < m_p),
+      protonLifetime_scaling M_X α_GUT m_p hM hα hm =
+        protonLifetime_from_gut M_X α_GUT m_p) ∧
+    (∀ M_X : ℝ, 0 < M_X → M_X ≤ 106 * 10 ^ 13 →
+      ∀ κ : ℝ, 1 / 100 ≤ κ → κ ≤ 100 →
+        κ * minimalSU5_lifetime_years M_X (1 / 40) < 59 * 10 ^ 32) ∧
+    (∀ M_X : ℝ, 0 < M_X → M_X ≤ 14 * 10 ^ 14 →
+      ∀ κ : ℝ, 1 / 100 ≤ κ → κ ≤ 100 →
+        κ * minimalSU5_lifetime_years M_X (1 / 40) < 24 * 10 ^ 33) ∧
+    ¬ ((10 : ℝ) ^ 31 ≥ (proton_lifetime_nuK_limit.value : ℝ)
+        - proton_lifetime_nuK_limit.uncertainty) ∧
+    ¬ proton_lifetime_limit.consistentWith (Set.Iic (5 * 10 ^ 33 : ℝ)) ∧
+    TestablePrediction.isConsistent (alpha := ProtonStabilityTest) :=
+  ⟨protonLifetime_scaling_eq_from_gut,
+   superk_nuK_excludes_minimalSU5_region,
+   superk_epi0_excludes_minimalSU5_region,
+   minimal_susy_su5_refuted_by_superk,
+   superK_excludes_5e33_lifetimes,
+   protonStabilityTest_consistent⟩
+
+#check gut_w7_parametric_su5_and_susy_kaon_exclusion_matches_derived
+assert_pure_kernel gut_w7_parametric_su5_and_susy_kaon_exclusion_matches_derived
+
+example :
+    ∀ M : ℝ, ¬ unification_condition betaCoeff_SM measuredCouplings M :=
+  gut_w7_sm_mssm_unification_asymmetry_matches_derived.1
+
 end PhysProof
 
 -- ============================================================

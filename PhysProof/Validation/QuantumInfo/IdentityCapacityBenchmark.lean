@@ -57,8 +57,63 @@ theorem holevo_achievable_rate_matches_derived {R : ℝ}
       exact_mod_cast holevo_qubit_bound.uncertainty_nonneg
     linarith
 
+/-- **Derived zero-error computational-basis code and `log₂ 2` capacity lock.**
+    Connects `Quantum.IdentityChannel.basisCode` (`averageError = 0` at every block length `n`
+    and block rate `= capacity` for `0 < n`), the dimensional identity `capacity = Real.logb 2 2`,
+    the band-rule equality `HolevoQubitTest.theoreticalBound = [0, capacity + σ]`, and membership
+    of `capacity` in `HolevoQubitTest.theoreticalBound`. -/
+theorem idcap_w7_basis_code_and_log2_dim_matches_derived :
+    (∀ n : ℕ, Quantum.IdentityChannel.averageError (Quantum.IdentityChannel.basisCode n) = 0) ∧
+    (∀ {n : ℕ}, 0 < n →
+      Real.log ((Quantum.IdentityChannel.basisCode n).messages : ℝ) / Real.log 2 / (n : ℝ) =
+        Quantum.IdentityChannel.capacity) ∧
+    Quantum.IdentityChannel.capacity = Real.logb 2 2 ∧
+    TestablePrediction.theoreticalBound (alpha := HolevoQubitTest) =
+      Set.Icc 0 (Quantum.IdentityChannel.capacity + (holevo_qubit_bound.uncertainty : ℝ)) ∧
+    Quantum.IdentityChannel.capacity ∈
+      TestablePrediction.theoreticalBound (alpha := HolevoQubitTest) := by
+  have hcap_log : Quantum.IdentityChannel.capacity = Real.logb 2 2 := by
+    rw [Quantum.IdentityChannel.capacity_eq_one, holevo_qubit_ceiling_eq_log2_dim]
+  refine ⟨Quantum.IdentityChannel.basisCode_error, ?_, hcap_log, ?_, ?_⟩
+  · intro n hn
+    rw [Quantum.IdentityChannel.basisCode_rate hn, Quantum.IdentityChannel.capacity_eq_one]
+  · rw [hcap_log]
+    exact holevo_bound_eq_ceiling_plus_sigma
+  · exact holevoQubitTest_consistent holevo_identity_capacity_matches_derived.2.1
+
+/-- **Derived finite-block converse, achievability of the Holevo benchmark, and falsifier lock.**
+    Connects the finite-block rate upper bound `code_rate_bound` (`≤ holevo_qubit_bound.value + 1/n`
+    whenever `averageError ≤ 1/2`), operational achievability of `holevo_qubit_bound.value`,
+    operational non-achievability of `holevo_superluminal_claim.value`, and both Holevo falsifiers
+    (`holevo_sub_capacity_falsified`, `holevo_superluminal_rate_falsified`). -/
+theorem idcap_w7_finite_block_converse_and_falsifiers_matches_derived :
+    (∀ {n : ℕ}, 0 < n → ∀ C : Quantum.IdentityChannel.Code n,
+      Quantum.IdentityChannel.averageError C ≤ 1 / 2 →
+      Real.log (C.messages : ℝ) / Real.log 2 / (n : ℝ) ≤
+        (holevo_qubit_bound.value : ℝ) + 1 / (n : ℝ)) ∧
+    Quantum.IdentityChannel.Achievable (holevo_qubit_bound.value : ℝ) ∧
+    ¬ Quantum.IdentityChannel.Achievable (holevo_superluminal_claim.value : ℝ) ∧
+    ¬ holevo_qubit_bound.consistentWith (Set.Icc (0 : ℝ) (1 / 2)) ∧
+    ¬ holevo_superluminal_claim.consistentWith
+        (TestablePrediction.theoreticalBound (alpha := HolevoQubitTest)) := by
+  refine ⟨?_, ?_, ?_, holevo_sub_capacity_falsified, holevo_superluminal_rate_falsified⟩
+  · intro n hn C he
+    rw [holevo_qubit_bound_value]
+    exact Quantum.IdentityChannel.code_rate_bound hn C he
+  · rw [holevo_qubit_bound_value]
+    exact Quantum.IdentityChannel.one_achievable
+  · intro hach
+    have hle := Quantum.IdentityChannel.achievable_le_one hach
+    norm_num [holevo_superluminal_claim] at hle
+
 #check holevo_identity_capacity_matches_derived
 #check holevo_achievable_rate_matches_derived
+#check idcap_w7_basis_code_and_log2_dim_matches_derived
+#check idcap_w7_finite_block_converse_and_falsifiers_matches_derived
+example : ¬ Quantum.IdentityChannel.Achievable (holevo_superluminal_claim.value : ℝ) :=
+  idcap_w7_finite_block_converse_and_falsifiers_matches_derived.2.2.1
 assert_pure_kernel holevo_identity_capacity_matches_derived
 assert_pure_kernel holevo_achievable_rate_matches_derived
+assert_pure_kernel idcap_w7_basis_code_and_log2_dim_matches_derived
+assert_pure_kernel idcap_w7_finite_block_converse_and_falsifiers_matches_derived
 end PhysProof

@@ -556,6 +556,146 @@ example : bh_val_kerrShadowDiameter 1 = 2 * Real.sqrt 27 := by
 #check bh_val_m87_kerr_diameter_matches_derived
 #check bh_val_combined_kerr_scaling_matches_derived
 
+/-! ## Session 985: Photon-sphere lensing geometry, inferred θ_g, and M87* mass-to-shadow scaling derived bridges -/
+
+/-- **Schwarzschild photon-sphere angular radius** `r_ph(θ_g) = 3 · θ_g` in units of the
+    angular gravitational radius `θ_g = GM/(c²D)`. -/
+noncomputable def bh_w7_photonSphereRadius (theta_g : ℝ) : ℝ :=
+  3 * theta_g
+
+/-- **Gravitational-lensing apparent shadow angular radius**
+    `r_sh(θ_g) = √3 · r_ph(θ_g) = 3√3 · θ_g = √27 · θ_g`. -/
+noncomputable def bh_w7_shadowRadius (theta_g : ℝ) : ℝ :=
+  Real.sqrt 3 * bh_w7_photonSphereRadius theta_g
+
+/-- **Inferred angular gravitational radius** `θ_g(d_sh) = d_sh / (2√27)` from a measured
+    shadow angular diameter `d_sh`. -/
+noncomputable def bh_w7_inferredThetaG (d_sh : ℝ) : ℝ :=
+  d_sh / (2 * Real.sqrt 27)
+
+/-- **M87\* angular gravitational radius as a linear function of mass `M_9` (in `10⁹ M_⊙`)**
+    at the EHT distance calibration (`3.8 μas` at `6.5 × 10⁹ M_⊙`). -/
+noncomputable def bh_w7_m87ThetaGFromMass (M_9 : ℝ) : ℝ :=
+  (38 / 65 : ℝ) * M_9
+
+/-- **Photon-sphere lensing (`d_sh = 2√3 r_ph = 2√27 θ_g`) & inferred `θ_g` interval derived bridge
+    (`bh_w7_photon_sphere_inferred_thetag_matches_derived`):**
+    1. For every `theta_g : ℝ`, twice the lensed photon-sphere shadow radius equals the Kerr
+       shadow diameter: `2 * bh_w7_shadowRadius theta_g = bh_val_kerrShadowDiameter theta_g`,
+       and `bh_w7_inferredThetaG (bh_val_kerrShadowDiameter theta_g) = theta_g`;
+    2. Across the 1σ M87\* shadow interval `d ∈ m87_shadow_diameter.interval` (`[39, 45] μas`),
+       the inferred gravitational radius `bh_w7_inferredThetaG d` lies in `[3.7, 4.4] μas`,
+       which encloses `bh_val_m87_theta_g = 3.8 μas`;
+    3. Across the 1σ Sgr A\* shadow interval `d ∈ sgra_shadow_diameter.interval` (`[49.5, 54.1] μas`),
+       the inferred gravitational radius `bh_w7_inferredThetaG d` lies in `[4.7, 5.3] μas`,
+       which encloses the GRAVITY S2-astrometry prior `sgra_theta_g = 5.125 μas`;
+    4. Both `M87ShadowTest` and `SgrAShadowTest` satisfy `TestablePrediction.isConsistent`, and
+       `m87_shadow_diameter` refutes the `[0, 10] μas` no-shadow band. -/
+theorem bh_w7_photon_sphere_inferred_thetag_matches_derived :
+    (∀ theta_g : ℝ, 2 * bh_w7_shadowRadius theta_g = bh_val_kerrShadowDiameter theta_g) ∧
+    (∀ theta_g : ℝ, bh_w7_inferredThetaG (bh_val_kerrShadowDiameter theta_g) = theta_g) ∧
+    (∀ d ∈ m87_shadow_diameter.interval,
+      bh_w7_inferredThetaG d ∈ Set.Icc (37 / 10 : ℝ) (44 / 10)) ∧
+    (bh_val_m87_theta_g : ℝ) ∈ Set.Icc (37 / 10 : ℝ) (44 / 10) ∧
+    (∀ d ∈ sgra_shadow_diameter.interval,
+      bh_w7_inferredThetaG d ∈ Set.Icc (47 / 10 : ℝ) (53 / 10)) ∧
+    (sgra_theta_g : ℝ) ∈ Set.Icc (47 / 10 : ℝ) (53 / 10) ∧
+    TestablePrediction.isConsistent (alpha := M87ShadowTest) ∧
+    TestablePrediction.isConsistent (alpha := SgrAShadowTest) ∧
+    ¬ m87_shadow_diameter.consistentWith (Set.Icc (0 : ℝ) 10) := by
+  have h1 : (519 / 100 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2 : Real.sqrt 27 < 520 / 100 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hsqrt27 : Real.sqrt 27 = 3 * Real.sqrt 3 := by
+    have h27 : (27 : ℝ) = 3 ^ 2 * 3 := by norm_num
+    rw [h27, Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]
+  have hpos : (0 : ℝ) < 2 * Real.sqrt 27 := by linarith [h1]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, m87ShadowTest_consistent, sgrAShadowTest_consistent,
+    modified_gravity_no_shadow_violates⟩
+  · intro theta_g
+    unfold bh_w7_shadowRadius bh_w7_photonSphereRadius bh_val_kerrShadowDiameter
+    rw [hsqrt27]
+    ring
+  · intro theta_g
+    unfold bh_w7_inferredThetaG bh_val_kerrShadowDiameter
+    exact mul_div_cancel_left₀ theta_g (ne_of_gt hpos)
+  · intro d hd
+    simp only [Measurement.interval, m87_shadow_diameter, bh_w7_inferredThetaG,
+      Set.mem_Icc] at hd ⊢
+    push_cast at hd
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [hd.1, h2]
+    · rw [div_le_iff₀ hpos]; linarith [hd.2, h1]
+  · simp [bh_val_m87_theta_g]; norm_num
+  · intro d hd
+    simp only [Measurement.interval, sgra_shadow_diameter, bh_w7_inferredThetaG,
+      Set.mem_Icc] at hd ⊢
+    push_cast at hd
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [hd.1, h2]
+    · rw [div_le_iff₀ hpos]; linarith [hd.2, h1]
+  · simp [sgra_theta_g]; norm_num
+
+/-- **M87\* mass-to-shadow calibration & Sgr A\*/M87\* cross-scale ratio derived bridge
+    (`bh_w7_mass_to_thetag_and_cross_scale_ratio_matches_derived`):**
+    1. At the central EHT mass `m87_bh_mass.value = 6.5` (`10⁹ M_⊙`),
+       `bh_w7_m87ThetaGFromMass (m87_bh_mass.value : ℝ) = (bh_val_m87_theta_g : ℝ)` (`3.8 μas`);
+    2. Across the 1σ M87\* mass interval `M_9 ∈ m87_bh_mass.interval` (`[5.8, 7.2] × 10⁹ M_⊙`),
+       the predicted Kerr shadow diameter `bh_val_kerrShadowDiameter (bh_w7_m87ThetaGFromMass M_9)`
+       lies in `[35, 44] μas`;
+    3. The ratio of derived Sgr A\* and M87\* Kerr shadow diameters equals the exact rational
+       gravitational-radius ratio `205 / 152` (canceling `2√27`), which agrees with the measured
+       shadow ratio `sgra_shadow_diameter.value / m87_shadow_diameter.value` within `12 / 100`;
+    4. All three `TestablePrediction` instances (`M87ShadowTest`, `SgrAShadowTest`, `M87MassTest`)
+       satisfy `TestablePrediction.isConsistent`. -/
+theorem bh_w7_mass_to_thetag_and_cross_scale_ratio_matches_derived :
+    bh_w7_m87ThetaGFromMass (m87_bh_mass.value : ℝ) = (bh_val_m87_theta_g : ℝ) ∧
+    (∀ M_9 ∈ m87_bh_mass.interval,
+      bh_val_kerrShadowDiameter (bh_w7_m87ThetaGFromMass M_9) ∈ Set.Icc (35 : ℝ) 44) ∧
+    bh_val_kerrShadowDiameter (sgra_theta_g : ℝ) /
+      bh_val_kerrShadowDiameter (bh_val_m87_theta_g : ℝ) =
+      (sgra_theta_g : ℝ) / (bh_val_m87_theta_g : ℝ) ∧
+    |((sgra_shadow_diameter.value : ℝ) / (m87_shadow_diameter.value : ℝ)) -
+      ((sgra_theta_g : ℝ) / (bh_val_m87_theta_g : ℝ))| ≤ 12 / 100 ∧
+    TestablePrediction.isConsistent (alpha := M87ShadowTest) ∧
+    TestablePrediction.isConsistent (alpha := SgrAShadowTest) ∧
+    TestablePrediction.isConsistent (alpha := M87MassTest) := by
+  have h1 : (519 / 100 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2 : Real.sqrt 27 < 520 / 100 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hpos : (0 : ℝ) < 2 * Real.sqrt 27 := by linarith [h1]
+  refine ⟨?_, ?_, ?_, ?_, m87ShadowTest_consistent, sgrAShadowTest_consistent,
+    m87MassTest_consistent_with_estimate_bracket⟩
+  · simp [bh_w7_m87ThetaGFromMass, m87_bh_mass, bh_val_m87_theta_g]
+    norm_num
+  · intro M_9 hM
+    simp only [Measurement.interval, m87_bh_mass, bh_val_kerrShadowDiameter,
+      bh_w7_m87ThetaGFromMass, Set.mem_Icc] at hM ⊢
+    push_cast at hM
+    constructor <;> nlinarith [h1, h2, hM.1, hM.2]
+  · unfold bh_val_kerrShadowDiameter
+    exact mul_div_mul_left (sgra_theta_g : ℝ) (bh_val_m87_theta_g : ℝ) (ne_of_gt hpos)
+  · simp only [sgra_shadow_diameter, m87_shadow_diameter, sgra_theta_g, bh_val_m87_theta_g]
+    push_cast
+    rw [abs_le]
+    constructor <;> norm_num
+
+example : 2 * bh_w7_shadowRadius (bh_val_m87_theta_g : ℝ) =
+    bh_val_kerrShadowDiameter (bh_val_m87_theta_g : ℝ) :=
+  bh_w7_photon_sphere_inferred_thetag_matches_derived.1 (bh_val_m87_theta_g : ℝ)
+
+example : bh_w7_m87ThetaGFromMass (m87_bh_mass.value : ℝ) = (bh_val_m87_theta_g : ℝ) :=
+  bh_w7_mass_to_thetag_and_cross_scale_ratio_matches_derived.1
+
+#check bh_w7_photonSphereRadius
+#check bh_w7_shadowRadius
+#check bh_w7_inferredThetaG
+#check bh_w7_m87ThetaGFromMass
+#check bh_w7_photon_sphere_inferred_thetag_matches_derived
+#check bh_w7_mass_to_thetag_and_cross_scale_ratio_matches_derived
+
 open Lean Elab Command in
 local elab "assert_pure_kernel " id:ident : command => do
   let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
@@ -568,6 +708,8 @@ local elab "assert_pure_kernel " id:ident : command => do
 assert_pure_kernel sgra_kerr_diameter_matches_derived
 assert_pure_kernel bh_val_m87_kerr_diameter_matches_derived
 assert_pure_kernel bh_val_combined_kerr_scaling_matches_derived
+assert_pure_kernel bh_w7_photon_sphere_inferred_thetag_matches_derived
+assert_pure_kernel bh_w7_mass_to_thetag_and_cross_scale_ratio_matches_derived
 
 end PhysProof
 

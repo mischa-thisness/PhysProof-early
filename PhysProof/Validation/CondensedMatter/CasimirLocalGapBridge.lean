@@ -96,15 +96,49 @@ theorem casimir_inverse_cube_confinement_matches_derived :
   obtain ⟨ε, hε, q, v, hq, hv, hd⟩ := certified_inverse_cube_solution
   exact ⟨ε, hε, q, v, hq, hv, fun t ht => ⟨(hd t ht).1, (hd t ht).2.1, (hd t ht).2.2.2⟩⟩
 
+/-- At the initial state `(q₀, v₀) = (1/10, 1/10)`, the exact inverse-cube mechanical energy lies
+strictly below both potential barriers at `±1/5`, with certified upper energy bound `121/6000`
+and lower barrier bound `22/375`. -/
+theorem cas_loc_w7_energy_below_potential_barriers_matches_derived :
+    energy 1 (51/16) 1 2 (inverseCube 1) (1/10) (1/10) <
+      potential (51/16) 1 2 (inverseCube 1) (-(1/5)) ∧
+    energy 1 (51/16) 1 2 (inverseCube 1) (1/10) (1/10) <
+      potential (51/16) 1 2 (inverseCube 1) (1/5) ∧
+    (1 : ℝ)*(1/10)^2/2 + 3*(1/10)^2/2 + budget 1 1 (1/10) = 121/6000 ∧
+    3*(1/5 : ℝ)^2/2 - budget 1 1 (1/5) = 22/375 := by
+  have hb := actual_barriers (inverseCube 1) 1 (51/16) 1 2 (1/5) 1 (1/10) (1/10)
+    (inverseCube_regular 1) local_uniform populated_local_criterion.1
+    (by rw [local_stiffness]; exact populated_local_criterion.2.1)
+  exact ⟨hb.1, hb.2, populated_local_criterion.2.2.1, populated_local_criterion.2.2.2⟩
+
+/-- The cubic potential-error bound at `q = 1/10` confines the deviation from the harmonic
+approximation `3/200` within `1/6000`, whereas center-only curvature at `z = 1, h = -1/2`
+underestimates the actual force remainder `11/2`. -/
+theorem cas_loc_w7_potential_error_and_center_curvature_matches_derived :
+    |potential (51/16) 1 2 (inverseCube 1) (1/10) - (3 / 200 : ℝ)| ≤ 1 / 6000 ∧
+    |forceRemainder (inverseCube 1) 1 (-1/2)| = 11 / 2 ∧
+    ¬ |forceRemainder (inverseCube 1) 1 (-1/2)| ≤ 12 * (-1/2 : ℝ)^2 / 2 := by
+  have hp := potential_error_bound (inverseCube 1) (51/16) 1 2 (1/5) 1 (1/10)
+    (inverseCube_regular 1) local_uniform populated_local_criterion.1 (by norm_num)
+  rw [local_stiffness] at hp
+  have h1 : (3 : ℝ) * (1 / 10) ^ 2 / 2 = 3 / 200 := by norm_num
+  have h2 : budget 1 1 (1 / 10) = 1 / 6000 := by norm_num [budget]
+  rw [h1, h2] at hp
+  exact ⟨hp, center_curvature_fails.2.2.1, center_curvature_fails.2.2.2⟩
+
 #check certified_inverse_cube_solution
 #check center_curvature_fails
 #check casimir_inverse_cube_barrier_matches_derived
 #check casimir_inverse_cube_confinement_matches_derived
+#check cas_loc_w7_energy_below_potential_barriers_matches_derived
+#check cas_loc_w7_potential_error_and_center_curvature_matches_derived
 assert_pure_kernel populated_local_criterion
 assert_pure_kernel certified_inverse_cube_solution
 assert_pure_kernel center_curvature_fails
 assert_pure_kernel contact_excluded
 assert_pure_kernel casimir_inverse_cube_barrier_matches_derived
 assert_pure_kernel casimir_inverse_cube_confinement_matches_derived
+assert_pure_kernel cas_loc_w7_energy_below_potential_barriers_matches_derived
+assert_pure_kernel cas_loc_w7_potential_error_and_center_curvature_matches_derived
 
 end PhysProof.CasimirLocalGapBridge
