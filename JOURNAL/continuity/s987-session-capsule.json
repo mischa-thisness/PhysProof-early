@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "s987-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity lead integrator)",
+  "session_id": "987",
+  "investigation_id": "s987-validation-derivations-wave9",
+  "investigation_ids": [
+    "s987-validation-derivations-wave9",
+    "s987-val-cm-casimir-fqhe",
+    "s987-val-metrology-pw-cm",
+    "s987-val-cosmo-info-math",
+    "s987-val-pp-landauer-math2"
+  ],
+  "title": "Experimental Validation Derivations Wave 9: +72 pure-kernel *_matches_derived theorems across 36 modules (687 total across 138/142 files; 104/138 modules at 5+ derived theorems, 43 at 6+) and 365/365 reviewed benchmark rows across 91 trails",
+  "outcome": "Dispatched and merged 4 import-disjoint parallel subagent worktrees onto main adding 72 new sorry-free pure-kernel *_matches_derived theorems (+2,112 lines across 36 validation modules), raising 36 derived=4 validation modules to derived=6 and lifting total derived theorems from 615 to 687 across 138/142 files (104/138 = 75.4% of modules at 5+ derived theorems and 43/138 at 6+): (1) Worker 1 (s987-val-cm-casimir-fqhe, 16c8ca1b2) added 18 *_matches_derived theorems across CasimirEnergyBridge, CasimirPotentialBridge, CasimirQHETest, CasimirResonanceBridge, CasimirCalibrationBridge, CasimirFiniteMotionBridge, CasimirLocalGapBridge, FQHEFractionalChargeTest, and ThermalPartitionBridge; (2) Worker 2 (s987-val-metrology-pw-cm, 0ee69de6f) added 18 *_matches_derived theorems across MetrologySensitivityBridge, MetrologyOptimalPhaseBridge, MetrologyDetectionBridge, MetrologyEstimatorBridge, MetrologyConfidenceBridge, PageWoottersConditioningBridge, PageWoottersClockPOVMBridge, PageWoottersFiniteWindowBridge, and PageWoottersTwoTimeBridge; (3) Worker 3 (s987-val-cosmo-info-math, 4c69f3ccb) added 18 *_matches_derived theorems across BBNDeuteriumTest, CMBTest, CyclicUniverseTest, ClassicalAndPTATest, HawkingRadiatedEnergy, NeutronInterferometryTest, PrecisionGRTest, CollectiveComputationTest, and DigitalTest; and (4) Worker 4 (s987-val-pp-landauer-math2, 65b110a04) added 18 *_matches_derived theorems across BellTest, CHSHLoopholeFreeTest, CPViolationTest, ChargeAndUnitarityTest, ElectronGMinus2Test, GlueballTest, HydrogenDiracEnclosure, LandauerTest, and Math2Test. Refreshed all SHA-256 receipts across data/validation-trails.json, data/validation-evidence-reviews.json, and Papers/materials-technology/build.py, maintaining 365/365 (100.0%) reviewed benchmark rows across 91 trails with 0 stale.",
+  "changes": [
+    "Merged Worker 1 (16c8ca1b2): +18 pure-kernel *_matches_derived theorems across 9 CondensedMatter Casimir, FQHE, and ThermalPartition modules (all raised from 4 to 6).",
+    "Merged Worker 2 (0ee69de6f): +18 pure-kernel *_matches_derived theorems across 9 Quantum Metrology and Page-Wootters bridge modules (all raised from 4 to 6).",
+    "Merged Worker 3 (4c69f3ccb): +18 pure-kernel *_matches_derived theorems across 9 Cosmology/Gravity, CollectiveComputation, and Digital validation modules (all raised from 4 to 6).",
+    "Merged Worker 4 (65b110a04): +18 pure-kernel *_matches_derived theorems across 9 ParticlePhysics, Landauer, and Math2 validation modules (all raised from 4 to 6).",
+    "Refreshed all SHA-256 inputs receipts in data/validation-trails.json, data/validation-evidence-reviews.json, and Papers/materials-technology/build.py, maintaining 365/365 reviewed benchmark rows (0 stale)."
+  ],
+  "uncertainty": "687 pure-kernel *_matches_derived theorems now span 138/142 validation modules with zero derived<4 modules remaining (52 modules at 4, 41 at 5, 43 at 6, 1 at 7, 1 at 9); 91 trails in data/validation-trails.json cover 365 of 365 benchmark rows (100.0%, 0 stale).",
+  "next_decision": "Continue Wave 10 in Session 988: raise the remaining 52 derived=4 validation modules toward derived=6+ while maintaining 365/365 reviewed trail coverage.",
+  "evidence": [
+    {
+      "label": "Session 987 journal",
+      "path": "JOURNAL/session-987.md"
+    },
+    {
+      "label": "Reviewed validation trails registry",
+      "path": "data/validation-trails.json"
+    }
+  ],
+  "recorded_at": "2026-10-21T09:35:00.000000Z"
+}

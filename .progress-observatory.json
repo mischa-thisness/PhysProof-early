@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-21T09:51:13.336319+00:00",
-  "source_revision": "8cec2199a881374a71da7e18ff1398b16f0ef013",
+  "generated_at": "2026-10-21T15:39:41.257117+00:00",
+  "source_revision": "a49ffe9b7adb54408f92b745503af96e9f9bc127",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s985-session-capsule",
-        "session_id": "985",
-        "title": "Experimental Validation Derivations Wave 7: +72 pure-kernel *_matches_derived theorems across 36 modules (eliminating all 20 remaining derived=2 modules, reaching 551 total across 138/142 files) and 192 reviewed benchmark rows across 53 trails",
-        "outcome": "Dispatched and merged 4 import-disjoint parallel subagent worktrees onto main adding 72 new sorry-free pure-kernel *_matches_derived theorems (+2,709 lines across 36 validation modules), eliminating all 20 remaining derived=2 validation modules in PhysProof/Validation (so every one of the 138 validation test and bridge modules now carries at least 3 pure-kernel *_matches_derived theorems, and 113 of 138 carry 4 or more) and lifting total derived theorems from 479 to 551 across 138/142 files: (1) Worker 1 (s985-val-qd-qi-qsl, 4b9e82add) added 18 *_matches_derived theorems across QDBranchingBBridge, QDBiseparableBridge, QDDensityWitnessBridge, QDRepeatedWitnessBridge, QDReadoutBridge, QDAttemptedTrialsBridge, DerivedQuantumBenchmarks, IdentityCapacityBenchmark, and QuantumSpeedLimitDatumTest; (2) Worker 2 (s985-val-theophyseval-cm, e28e779e7) added 20 *_matches_derived theorems across HiddenZero, PiSeries, Quivers, SLLOD, ThreeHole, TheoPhysEvalClaudeTest, TheoPhysEvalGPT6Test, CasimirLocalGapBridge, JosephsonDynamicsBridge, and ThermalPartitionBridge; (3) Worker 3 (s985-val-sm-crossval-h2026, b1b7a0991) added 18 *_matches_derived theorems across AsymptoticFreedomTest, FundamentalConstantsTest, SpectralTest, Hydrogen2026Test, HiggsTest, TopQuarkTest, GUTTest, CrossValidation, and HOMDipTest; and (4) Worker 4 (s985-val-cm-cosmo-gw, f3bcec84e) added 16 *_matches_derived theorems across GrapheneQHETest, CondensedMatterBenchmarksTest, JosephsonTest, SuperconductorTest, BlackHoleTest, BlackHoleShadowTest, GravitationalWaveTest, and GW250114MassesTest. Added 13 new reviewed derivation trails (+68 benchmark rows) in data/validation-trails.json, lifting reviewed benchmark rows from 124 to 192 across 53 trails (crossing 50% of all 365 validation rows, with 0 stale).",
+        "id": "s987-session-capsule",
+        "session_id": "987",
+        "title": "Experimental Validation Derivations Wave 9: +72 pure-kernel *_matches_derived theorems across 36 modules (687 total across 138/142 files; 104/138 modules at 5+ derived theorems, 43 at 6+) and 365/365 reviewed benchmark rows across 91 trails",
+        "outcome": "Dispatched and merged 4 import-disjoint parallel subagent worktrees onto main adding 72 new sorry-free pure-kernel *_matches_derived theorems (+2,112 lines across 36 validation modules), raising 36 derived=4 validation modules to derived=6 and lifting total derived theorems from 615 to 687 across 138/142 files (104/138 = 75.4% of modules at 5+ derived theorems and 43/138 at 6+): (1) Worker 1 (s987-val-cm-casimir-fqhe, 16c8ca1b2) added 18 *_matches_derived theorems across CasimirEnergyBridge, CasimirPotentialBridge, CasimirQHETest, CasimirResonanceBridge, CasimirCalibrationBridge, CasimirFiniteMotionBridge, CasimirLocalGapBridge, FQHEFractionalChargeTest, and ThermalPartitionBridge; (2) Worker 2 (s987-val-metrology-pw-cm, 0ee69de6f) added 18 *_matches_derived theorems across MetrologySensitivityBridge, MetrologyOptimalPhaseBridge, MetrologyDetectionBridge, MetrologyEstimatorBridge, MetrologyConfidenceBridge, PageWoottersConditioningBridge, PageWoottersClockPOVMBridge, PageWoottersFiniteWindowBridge, and PageWoottersTwoTimeBridge; (3) Worker 3 (s987-val-cosmo-info-math, 4c69f3ccb) added 18 *_matches_derived theorems across BBNDeuteriumTest, CMBTest, CyclicUniverseTest, ClassicalAndPTATest, HawkingRadiatedEnergy, NeutronInterferometryTest, PrecisionGRTest, CollectiveComputationTest, and DigitalTest; and (4) Worker 4 (s987-val-pp-landauer-math2, 65b110a04) added 18 *_matches_derived theorems across BellTest, CHSHLoopholeFreeTest, CPViolationTest, ChargeAndUnitarityTest, ElectronGMinus2Test, GlueballTest, HydrogenDiracEnclosure, LandauerTest, and Math2Test. Refreshed all SHA-256 receipts across data/validation-trails.json, data/validation-evidence-reviews.json, and Papers/materials-technology/build.py, maintaining 365/365 (100.0%) reviewed benchmark rows across 91 trails with 0 stale.",
         "author": "Gemini 4 Argon (Antigravity lead integrator)",
-        "recorded_at": "2026-10-21T03:16:00.000000Z",
-        "record_path": "JOURNAL/continuity/s985-session-capsule.json",
-        "investigation_id": "s985-validation-derivations-wave7",
+        "recorded_at": "2026-10-21T09:35:00.000000Z",
+        "record_path": "JOURNAL/continuity/s987-session-capsule.json",
+        "investigation_id": "s987-validation-derivations-wave9",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "985",
+    "latest_session": "987",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1499,7 +1499,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "8cec2199a881374a71da7e18ff1398b16f0ef013",
+      "to_revision": "a49ffe9b7adb54408f92b745503af96e9f9bc127",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1511,7 +1511,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "8cec2199a881374a71da7e18ff1398b16f0ef013",
+          "to_revision": "a49ffe9b7adb54408f92b745503af96e9f9bc127",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1669,19 +1669,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "8cec2199a881374a71da7e18ff1398b16f0ef013",
+      "revision": "a49ffe9b7adb54408f92b745503af96e9f9bc127",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
-      "lean_source_unchanged": false,
-      "fingerprint": "153ca05437c1be5e9042983f81fd9d5aa519a66b83ab73e1bc8484e5e9af06a0"
+      "lean_source_unchanged": true,
+      "fingerprint": "e8656e82a33b197cb21bb3503085c1ed8b1d3e15983dd08835142fb017ccecf3"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-17T12:53:59Z",
-      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current bd16fd1e8278).",
+      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current 63bf71258bbc).",
       "fingerprint": "e257be9881859f264100ed175c418ac21f88c0fe1dc02217361304da8f05a5b3",
-      "current_fingerprint": "bd16fd1e8278b4e87550b5381ffd20360883a97caedc3ff61dedf6d6e6d075ac"
+      "current_fingerprint": "63bf71258bbcf1375483873558c67dbeaab33d11c3926e24d020c0dff6653e88"
     },
     "publication": {
       "status": "stale",
@@ -1697,7 +1697,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-21T09:46:46.445136+00:00",
+      "recorded_at": "2026-10-21T15:35:11.403145+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1711,16 +1711,16 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 11577
+      "excluded_unresolved_consumers": 11667
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 487,
+    "review_lag_commits": 493,
     "fingerprints": {
-      "lean_sources": "153ca05437c1be5e9042983f81fd9d5aa519a66b83ab73e1bc8484e5e9af06a0",
-      "census": "3aa178f8b5be719a67b7121e46e8c7409511d5eda1cf465c2571788ca4b5cc2e",
+      "lean_sources": "e8656e82a33b197cb21bb3503085c1ed8b1d3e15983dd08835142fb017ccecf3",
+      "census": "fc88ec0b268c01bb230c46aee1315bdd6c4e6f4b9f9b28bb6612956726f1ec5e",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

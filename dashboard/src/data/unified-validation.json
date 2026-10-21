@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_fingerprint": "2beef673f20a17c9e840f0c4dd59a080c6f3dbbd26901be017c48c2a9da22789",
+  "source_fingerprint": "e7408d2bccc3fcd2598fe1dc0ae82d1551db37903ea58923c02267ff44f36538",
   "hub": {
     "name": "PhysProof.unified_validation_with_quantum_protocols",
     "file": "PhysProof/Validation/Unified.lean",
@@ -21,7 +21,7 @@
       "hensen2015-f82ba902",
       "storz_chsh-cdc07a7d"
     ],
-    "current": false,
+    "current": true,
     "theorem": {
       "name": "PhysProof.chsh_prediction_certificate",
       "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
@@ -39,7 +39,7 @@
     "rows": 365,
     "registered": 261,
     "reviewed": 365,
-    "source_audited": 7,
+    "source_audited": 10,
     "predictions": 249,
     "bands": 60,
     "refutations": 88,
@@ -2249,6 +2249,16 @@
           "name": "PhysProof.coll_comp_w5_gap_gene_fractional_redundancy_matches_derived",
           "file": "PhysProof/Validation/CollectiveComputationTest.lean",
           "line": 540
+        },
+        {
+          "name": "PhysProof.coll_comp_s987_holevo_delta_invariance_and_dkf_disjoint_matches_derived",
+          "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+          "line": 590
+        },
+        {
+          "name": "PhysProof.coll_comp_s987_gap_gene_interval_redundancy_enclosure_matches_derived",
+          "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+          "line": 626
         }
       ],
       "review_status": "reviewed_bound",
@@ -2361,6 +2371,16 @@
           "name": "PhysProof.coll_comp_w5_gap_gene_fractional_redundancy_matches_derived",
           "file": "PhysProof/Validation/CollectiveComputationTest.lean",
           "line": 540
+        },
+        {
+          "name": "PhysProof.coll_comp_s987_holevo_delta_invariance_and_dkf_disjoint_matches_derived",
+          "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+          "line": 590
+        },
+        {
+          "name": "PhysProof.coll_comp_s987_gap_gene_interval_redundancy_enclosure_matches_derived",
+          "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+          "line": 626
         }
       ],
       "review_status": "reviewed_bound",
@@ -2465,6 +2485,16 @@
           "name": "PhysProof.cas_qhe_w5_casimir_energy_pressure_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
           "line": 592
+        },
+        {
+          "name": "PhysProof.cas_qhe_w1_hall_conductance_plateau_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 654
+        },
+        {
+          "name": "PhysProof.cas_qhe_w1_casimir_decca_lamoreaux_refinement_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 686
         }
       ],
       "review_status": "reviewed_bound",
@@ -2592,6 +2622,16 @@
           "name": "PhysProof.cas_qhe_w5_casimir_energy_pressure_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
           "line": 592
+        },
+        {
+          "name": "PhysProof.cas_qhe_w1_hall_conductance_plateau_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 654
+        },
+        {
+          "name": "PhysProof.cas_qhe_w1_casimir_decca_lamoreaux_refinement_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 686
         }
       ],
       "review_status": "reviewed_bound",
@@ -2712,6 +2752,16 @@
           "name": "PhysProof.cas_qhe_w5_casimir_energy_pressure_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
           "line": 592
+        },
+        {
+          "name": "PhysProof.cas_qhe_w1_hall_conductance_plateau_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 654
+        },
+        {
+          "name": "PhysProof.cas_qhe_w1_casimir_decca_lamoreaux_refinement_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 686
         }
       ],
       "review_status": "reviewed_bound",
@@ -2832,6 +2882,16 @@
           "name": "PhysProof.cas_qhe_w5_casimir_energy_pressure_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
           "line": 592
+        },
+        {
+          "name": "PhysProof.cas_qhe_w1_hall_conductance_plateau_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 654
+        },
+        {
+          "name": "PhysProof.cas_qhe_w1_casimir_decca_lamoreaux_refinement_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "line": 686
         }
       ],
       "review_status": "reviewed_bound",
@@ -4066,6 +4126,16 @@
           "name": "PhysProof.fqhe_val_partition_noise_inference_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
           "line": 746
+        },
+        {
+          "name": "PhysProof.fqhe_val_w1_flux_pumping_charge_difference_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 770
+        },
+        {
+          "name": "PhysProof.fqhe_val_w1_independent_pair_fano_ratio_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 797
         }
       ],
       "review_status": "reviewed_bound",
@@ -4186,6 +4256,16 @@
           "name": "PhysProof.fqhe_val_partition_noise_inference_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
           "line": 746
+        },
+        {
+          "name": "PhysProof.fqhe_val_w1_flux_pumping_charge_difference_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 770
+        },
+        {
+          "name": "PhysProof.fqhe_val_w1_independent_pair_fano_ratio_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 797
         }
       ],
       "review_status": "reviewed_bound",
@@ -4306,6 +4386,16 @@
           "name": "PhysProof.fqhe_val_partition_noise_inference_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
           "line": 746
+        },
+        {
+          "name": "PhysProof.fqhe_val_w1_flux_pumping_charge_difference_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 770
+        },
+        {
+          "name": "PhysProof.fqhe_val_w1_independent_pair_fano_ratio_matches_derived",
+          "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "line": 797
         }
       ],
       "review_status": "reviewed_bound",
@@ -6081,6 +6171,16 @@
           "name": "PhysProof.bbn_w5_lithium7_depletion_factor_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
           "line": 668
+        },
+        {
+          "name": "PhysProof.bbn_s987_hydrogen_helium_mass_conservation_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 713
+        },
+        {
+          "name": "PhysProof.bbn_s987_helium_number_ratio_and_eta_inversion_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 739
         }
       ],
       "review_status": "reviewed_bound",
@@ -6201,6 +6301,16 @@
           "name": "PhysProof.bbn_w5_lithium7_depletion_factor_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
           "line": 668
+        },
+        {
+          "name": "PhysProof.bbn_s987_hydrogen_helium_mass_conservation_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 713
+        },
+        {
+          "name": "PhysProof.bbn_s987_helium_number_ratio_and_eta_inversion_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 739
         }
       ],
       "review_status": "reviewed_bound",
@@ -6321,6 +6431,16 @@
           "name": "PhysProof.bbn_w5_lithium7_depletion_factor_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
           "line": 668
+        },
+        {
+          "name": "PhysProof.bbn_s987_hydrogen_helium_mass_conservation_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 713
+        },
+        {
+          "name": "PhysProof.bbn_s987_helium_number_ratio_and_eta_inversion_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 739
         }
       ],
       "review_status": "reviewed_bound",
@@ -6498,6 +6618,16 @@
           "name": "PhysProof.bbn_w5_lithium7_depletion_factor_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
           "line": 668
+        },
+        {
+          "name": "PhysProof.bbn_s987_hydrogen_helium_mass_conservation_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 713
+        },
+        {
+          "name": "PhysProof.bbn_s987_helium_number_ratio_and_eta_inversion_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "line": 739
         }
       ],
       "review_status": "reviewed_bound",
@@ -7403,6 +7533,16 @@
           "name": "PhysProof.cmb_w5_reduced_hubble_intervals_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
           "line": 593
+        },
+        {
+          "name": "PhysProof.cmb_s987_acceleration_transition_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 637
+        },
+        {
+          "name": "PhysProof.cmb_s987_physical_dark_energy_and_equality_temp_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 666
         }
       ],
       "review_status": "reviewed_bound",
@@ -7530,6 +7670,16 @@
           "name": "PhysProof.cmb_w5_reduced_hubble_intervals_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
           "line": 593
+        },
+        {
+          "name": "PhysProof.cmb_s987_acceleration_transition_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 637
+        },
+        {
+          "name": "PhysProof.cmb_s987_physical_dark_energy_and_equality_temp_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 666
         }
       ],
       "review_status": "reviewed_bound",
@@ -7657,6 +7807,16 @@
           "name": "PhysProof.cmb_w5_reduced_hubble_intervals_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
           "line": 593
+        },
+        {
+          "name": "PhysProof.cmb_s987_acceleration_transition_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 637
+        },
+        {
+          "name": "PhysProof.cmb_s987_physical_dark_energy_and_equality_temp_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 666
         }
       ],
       "review_status": "reviewed_bound",
@@ -7777,6 +7937,16 @@
           "name": "PhysProof.cmb_w5_reduced_hubble_intervals_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
           "line": 593
+        },
+        {
+          "name": "PhysProof.cmb_s987_acceleration_transition_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 637
+        },
+        {
+          "name": "PhysProof.cmb_s987_physical_dark_energy_and_equality_temp_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "line": 666
         }
       ],
       "review_status": "reviewed_bound",
@@ -7904,6 +8074,16 @@
           "name": "PhysProof.pta_w6_equal_mass_bns_and_gwb_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
           "line": 791
+        },
+        {
+          "name": "PhysProof.pta_s987_mercury_per_orbit_decomposition_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 849
+        },
+        {
+          "name": "PhysProof.pta_s987_symmetric_mass_ratio_chirp_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 876
         }
       ],
       "review_status": "reviewed_bound",
@@ -8024,6 +8204,16 @@
           "name": "PhysProof.pta_w6_equal_mass_bns_and_gwb_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
           "line": 791
+        },
+        {
+          "name": "PhysProof.pta_s987_mercury_per_orbit_decomposition_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 849
+        },
+        {
+          "name": "PhysProof.pta_s987_symmetric_mass_ratio_chirp_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 876
         }
       ],
       "review_status": "reviewed_bound",
@@ -8144,6 +8334,16 @@
           "name": "PhysProof.pta_w6_equal_mass_bns_and_gwb_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
           "line": 791
+        },
+        {
+          "name": "PhysProof.pta_s987_mercury_per_orbit_decomposition_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 849
+        },
+        {
+          "name": "PhysProof.pta_s987_symmetric_mass_ratio_chirp_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "line": 876
         }
       ],
       "review_status": "reviewed_bound",
@@ -8264,6 +8464,16 @@
           "name": "PhysProof.cyclic_w5_lambda_planck_closure_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
           "line": 676
+        },
+        {
+          "name": "PhysProof.cyclic_s987_patch_entropy_and_area_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+          "line": 697
+        },
+        {
+          "name": "PhysProof.cyclic_s987_entropy_temperature_product_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+          "line": 724
         }
       ],
       "review_status": "reviewed_bound",
@@ -8384,6 +8594,16 @@
           "name": "PhysProof.cyclic_w5_lambda_planck_closure_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
           "line": 676
+        },
+        {
+          "name": "PhysProof.cyclic_s987_patch_entropy_and_area_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+          "line": 697
+        },
+        {
+          "name": "PhysProof.cyclic_s987_entropy_temperature_product_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+          "line": 724
         }
       ],
       "review_status": "reviewed_bound",
@@ -8504,6 +8724,16 @@
           "name": "PhysProof.cyclic_w5_lambda_planck_closure_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
           "line": 676
+        },
+        {
+          "name": "PhysProof.cyclic_s987_patch_entropy_and_area_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+          "line": 697
+        },
+        {
+          "name": "PhysProof.cyclic_s987_entropy_temperature_product_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+          "line": 724
         }
       ],
       "review_status": "reviewed_bound",
@@ -10854,6 +11084,16 @@
           "name": "PhysProof.cow_w6_two_wavelength_difference_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
           "line": 372
+        },
+        {
+          "name": "PhysProof.cow_s987_tilt_reversal_offset_cancellation_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+          "line": 412
+        },
+        {
+          "name": "PhysProof.cow_s987_energy_fraction_and_benchmark_offset_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+          "line": 451
         }
       ],
       "review_status": "reviewed_bound",
@@ -10981,6 +11221,16 @@
           "name": "PhysProof.pgr_w5_perihelion_and_gw_speed_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
           "line": 559
+        },
+        {
+          "name": "PhysProof.pgr_s987_ppn_syzygy_and_sep_beta_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 594
+        },
+        {
+          "name": "PhysProof.pgr_s987_hulse_taylor_and_gw_lighttravel_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 626
         }
       ],
       "review_status": "reviewed_bound",
@@ -11101,6 +11351,16 @@
           "name": "PhysProof.pgr_w5_perihelion_and_gw_speed_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
           "line": 559
+        },
+        {
+          "name": "PhysProof.pgr_s987_ppn_syzygy_and_sep_beta_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 594
+        },
+        {
+          "name": "PhysProof.pgr_s987_hulse_taylor_and_gw_lighttravel_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 626
         }
       ],
       "review_status": "reviewed_bound",
@@ -11221,6 +11481,16 @@
           "name": "PhysProof.pgr_w5_perihelion_and_gw_speed_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
           "line": 559
+        },
+        {
+          "name": "PhysProof.pgr_s987_ppn_syzygy_and_sep_beta_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 594
+        },
+        {
+          "name": "PhysProof.pgr_s987_hulse_taylor_and_gw_lighttravel_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 626
         }
       ],
       "review_status": "reviewed_bound",
@@ -11348,6 +11618,16 @@
           "name": "PhysProof.pgr_w5_perihelion_and_gw_speed_matches_derived",
           "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
           "line": 559
+        },
+        {
+          "name": "PhysProof.pgr_s987_ppn_syzygy_and_sep_beta_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 594
+        },
+        {
+          "name": "PhysProof.pgr_s987_hulse_taylor_and_gw_lighttravel_matches_derived",
+          "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "line": 626
         }
       ],
       "review_status": "reviewed_bound",
@@ -11468,6 +11748,16 @@
           "name": "PhysProof.digital_val_holometer_hogan_exclusion_matches_derived",
           "file": "PhysProof/Validation/DigitalTest.lean",
           "line": 402
+        },
+        {
+          "name": "PhysProof.digital_s987_planck_time_squared_matches_derived",
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "line": 432
+        },
+        {
+          "name": "PhysProof.digital_s987_holometer_arm_variance_and_quadrature_matches_derived",
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "line": 463
         }
       ],
       "review_status": "reviewed_bound",
@@ -11634,6 +11924,16 @@
           "name": "PhysProof.digital_val_holometer_hogan_exclusion_matches_derived",
           "file": "PhysProof/Validation/DigitalTest.lean",
           "line": 402
+        },
+        {
+          "name": "PhysProof.digital_s987_planck_time_squared_matches_derived",
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "line": 432
+        },
+        {
+          "name": "PhysProof.digital_s987_holometer_arm_variance_and_quadrature_matches_derived",
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "line": 463
         }
       ],
       "review_status": "reviewed_bound",
@@ -11811,6 +12111,16 @@
           "name": "PhysProof.digital_val_holometer_hogan_exclusion_matches_derived",
           "file": "PhysProof/Validation/DigitalTest.lean",
           "line": 402
+        },
+        {
+          "name": "PhysProof.digital_s987_planck_time_squared_matches_derived",
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "line": 432
+        },
+        {
+          "name": "PhysProof.digital_s987_holometer_arm_variance_and_quadrature_matches_derived",
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "line": 463
         }
       ],
       "review_status": "reviewed_bound",
@@ -12554,7 +12864,7 @@
           "reference": "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)",
           "doi": "10.1103/RevModPhys.97.025002"
         },
-        "current": false,
+        "current": true,
         "primary_sources": [
           {
             "label": "NIST CODATA 2022 table",
@@ -15178,6 +15488,16 @@
           "name": "PhysProof.landauer_w5_room_temp_joule_bound_matches_derived",
           "file": "PhysProof/Validation/LandauerTest.lean",
           "line": 609
+        },
+        {
+          "name": "PhysProof.landauer_w6_incomplete_erasure_entropy_and_bound_rule_matches_derived",
+          "file": "PhysProof/Validation/LandauerTest.lean",
+          "line": 676
+        },
+        {
+          "name": "PhysProof.landauer_w6_nbit_scaling_and_overlap_matches_derived",
+          "file": "PhysProof/Validation/LandauerTest.lean",
+          "line": 714
         }
       ],
       "review_status": "reviewed_bound",
@@ -15298,6 +15618,16 @@
           "name": "PhysProof.landauer_w5_room_temp_joule_bound_matches_derived",
           "file": "PhysProof/Validation/LandauerTest.lean",
           "line": 609
+        },
+        {
+          "name": "PhysProof.landauer_w6_incomplete_erasure_entropy_and_bound_rule_matches_derived",
+          "file": "PhysProof/Validation/LandauerTest.lean",
+          "line": 676
+        },
+        {
+          "name": "PhysProof.landauer_w6_nbit_scaling_and_overlap_matches_derived",
+          "file": "PhysProof/Validation/LandauerTest.lean",
+          "line": 714
         }
       ],
       "review_status": "reviewed_bound",
@@ -15858,6 +16188,16 @@
           "name": "PhysProof.math2_w5_population_bounds_and_igp24_matches_derived",
           "file": "PhysProof/Validation/Math2Test.lean",
           "line": 490
+        },
+        {
+          "name": "PhysProof.math2_w6_catalan_tree_convolution_and_odd_orders_matches_derived",
+          "file": "PhysProof/Validation/Math2Test.lean",
+          "line": 517
+        },
+        {
+          "name": "PhysProof.math2_w6_edge_decomposition_and_pair_duality_matches_derived",
+          "file": "PhysProof/Validation/Math2Test.lean",
+          "line": 559
         }
       ],
       "review_status": "reviewed_bound",
@@ -15954,6 +16294,16 @@
           "name": "PhysProof.math2_w5_population_bounds_and_igp24_matches_derived",
           "file": "PhysProof/Validation/Math2Test.lean",
           "line": 490
+        },
+        {
+          "name": "PhysProof.math2_w6_catalan_tree_convolution_and_odd_orders_matches_derived",
+          "file": "PhysProof/Validation/Math2Test.lean",
+          "line": 517
+        },
+        {
+          "name": "PhysProof.math2_w6_edge_decomposition_and_pair_duality_matches_derived",
+          "file": "PhysProof/Validation/Math2Test.lean",
+          "line": 559
         }
       ],
       "review_status": "reviewed_bound",
@@ -16050,6 +16400,16 @@
           "name": "PhysProof.math2_w5_population_bounds_and_igp24_matches_derived",
           "file": "PhysProof/Validation/Math2Test.lean",
           "line": 490
+        },
+        {
+          "name": "PhysProof.math2_w6_catalan_tree_convolution_and_odd_orders_matches_derived",
+          "file": "PhysProof/Validation/Math2Test.lean",
+          "line": 517
+        },
+        {
+          "name": "PhysProof.math2_w6_edge_decomposition_and_pair_duality_matches_derived",
+          "file": "PhysProof/Validation/Math2Test.lean",
+          "line": 559
         }
       ],
       "review_status": "reviewed_bound",
@@ -16141,7 +16501,7 @@
           "reference": "Mutation test (wrong Z mass)",
           "doi": "N/A"
         },
-        "current": false,
+        "current": true,
         "primary_sources": [],
         "steps": [
           {
@@ -16306,7 +16666,7 @@
           "reference": "Mutation test (transposed digits)",
           "doi": "N/A"
         },
-        "current": false,
+        "current": true,
         "primary_sources": [
           {
             "label": "NIST CODATA 2022 table",
@@ -17649,6 +18009,16 @@
           "name": "PhysProof.bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
           "line": 709
+        },
+        {
+          "name": "PhysProof.bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+          "line": 751
+        },
+        {
+          "name": "PhysProof.bell_w6_singlet_exact_tsirelson_and_bells_nogo_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+          "line": 788
         }
       ],
       "review_status": "reviewed_bound",
@@ -17797,6 +18167,16 @@
           "name": "PhysProof.bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
           "line": 709
+        },
+        {
+          "name": "PhysProof.bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+          "line": 751
+        },
+        {
+          "name": "PhysProof.bell_w6_singlet_exact_tsirelson_and_bells_nogo_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+          "line": 788
         }
       ],
       "review_status": "reviewed_bound",
@@ -17945,6 +18325,16 @@
           "name": "PhysProof.bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
           "line": 709
+        },
+        {
+          "name": "PhysProof.bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+          "line": 751
+        },
+        {
+          "name": "PhysProof.bell_w6_singlet_exact_tsirelson_and_bells_nogo_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+          "line": 788
         }
       ],
       "review_status": "reviewed_bound",
@@ -18093,6 +18483,16 @@
           "name": "PhysProof.bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
           "line": 709
+        },
+        {
+          "name": "PhysProof.bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+          "line": 751
+        },
+        {
+          "name": "PhysProof.bell_w6_singlet_exact_tsirelson_and_bells_nogo_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+          "line": 788
         }
       ],
       "review_status": "reviewed_bound",
@@ -18234,6 +18634,16 @@
           "name": "PhysProof.chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
           "line": 696
+        },
+        {
+          "name": "PhysProof.chsh_lf_w6_excess_over_lhv_and_pauli_dichotomy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 733
+        },
+        {
+          "name": "PhysProof.chsh_lf_w6_platform_hierarchy_and_tsirelson_headroom_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 760
         }
       ],
       "review_status": "reviewed_bound",
@@ -18375,6 +18785,16 @@
           "name": "PhysProof.chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
           "line": 696
+        },
+        {
+          "name": "PhysProof.chsh_lf_w6_excess_over_lhv_and_pauli_dichotomy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 733
+        },
+        {
+          "name": "PhysProof.chsh_lf_w6_platform_hierarchy_and_tsirelson_headroom_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 760
         }
       ],
       "review_status": "reviewed_bound",
@@ -18516,6 +18936,16 @@
           "name": "PhysProof.chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
           "line": 696
+        },
+        {
+          "name": "PhysProof.chsh_lf_w6_excess_over_lhv_and_pauli_dichotomy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 733
+        },
+        {
+          "name": "PhysProof.chsh_lf_w6_platform_hierarchy_and_tsirelson_headroom_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 760
         }
       ],
       "review_status": "reviewed_bound",
@@ -18657,6 +19087,16 @@
           "name": "PhysProof.chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
           "line": 696
+        },
+        {
+          "name": "PhysProof.chsh_lf_w6_excess_over_lhv_and_pauli_dichotomy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 733
+        },
+        {
+          "name": "PhysProof.chsh_lf_w6_platform_hierarchy_and_tsirelson_headroom_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+          "line": 760
         }
       ],
       "review_status": "reviewed_bound",
@@ -19158,6 +19598,16 @@
           "name": "PhysProof.cp_viol_cabibbo_power_scaling_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
           "line": 632
+        },
+        {
+          "name": "PhysProof.cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 658
+        },
+        {
+          "name": "PhysProof.cp_viol_w6_wolfenstein_jarlskog_scale_and_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 694
         }
       ],
       "review_status": "reviewed_bound",
@@ -19254,6 +19704,16 @@
           "name": "PhysProof.cp_viol_cabibbo_power_scaling_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
           "line": 632
+        },
+        {
+          "name": "PhysProof.cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 658
+        },
+        {
+          "name": "PhysProof.cp_viol_w6_wolfenstein_jarlskog_scale_and_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 694
         }
       ],
       "review_status": "reviewed_bound",
@@ -19350,6 +19810,16 @@
           "name": "PhysProof.cp_viol_cabibbo_power_scaling_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
           "line": 632
+        },
+        {
+          "name": "PhysProof.cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 658
+        },
+        {
+          "name": "PhysProof.cp_viol_w6_wolfenstein_jarlskog_scale_and_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 694
         }
       ],
       "review_status": "reviewed_bound",
@@ -19461,6 +19931,16 @@
           "name": "PhysProof.cp_viol_cabibbo_power_scaling_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
           "line": 632
+        },
+        {
+          "name": "PhysProof.cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 658
+        },
+        {
+          "name": "PhysProof.cp_viol_w6_wolfenstein_jarlskog_scale_and_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+          "line": 694
         }
       ],
       "review_status": "reviewed_bound",
@@ -19588,6 +20068,16 @@
           "name": "PhysProof.neutrino_count_corrected_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
           "line": 692
+        },
+        {
+          "name": "PhysProof.charge_unitarity_w6_beta_decay_charge_conservation_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 833
+        },
+        {
+          "name": "PhysProof.charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 862
         }
       ],
       "review_status": "reviewed_bound",
@@ -19715,6 +20205,16 @@
           "name": "PhysProof.neutrino_count_corrected_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
           "line": 692
+        },
+        {
+          "name": "PhysProof.charge_unitarity_w6_beta_decay_charge_conservation_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 833
+        },
+        {
+          "name": "PhysProof.charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 862
         }
       ],
       "review_status": "reviewed_bound",
@@ -19842,6 +20342,16 @@
           "name": "PhysProof.neutrino_count_corrected_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
           "line": 692
+        },
+        {
+          "name": "PhysProof.charge_unitarity_w6_beta_decay_charge_conservation_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 833
+        },
+        {
+          "name": "PhysProof.charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 862
         }
       ],
       "review_status": "reviewed_bound",
@@ -19969,6 +20479,16 @@
           "name": "PhysProof.neutrino_count_corrected_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
           "line": 692
+        },
+        {
+          "name": "PhysProof.charge_unitarity_w6_beta_decay_charge_conservation_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 833
+        },
+        {
+          "name": "PhysProof.charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+          "line": 862
         }
       ],
       "review_status": "reviewed_bound",
@@ -20412,6 +20932,16 @@
           "name": "PhysProof.eg2_w6_alpha_shift_tension_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
           "line": 626
+        },
+        {
+          "name": "PhysProof.eg2_dirac_gyromagnetic_and_loop_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 673
+        },
+        {
+          "name": "PhysProof.eg2_quadrature_tension_window_and_falsification_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 715
         }
       ],
       "review_status": "reviewed_bound",
@@ -20532,6 +21062,16 @@
           "name": "PhysProof.eg2_w6_alpha_shift_tension_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
           "line": 626
+        },
+        {
+          "name": "PhysProof.eg2_dirac_gyromagnetic_and_loop_hierarchy_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 673
+        },
+        {
+          "name": "PhysProof.eg2_quadrature_tension_window_and_falsification_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+          "line": 715
         }
       ],
       "review_status": "reviewed_bound",
@@ -21010,6 +21550,16 @@
           "name": "PhysProof.glueball_w5_regge_slope_and_goldstone_ratio_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
           "line": 620
+        },
+        {
+          "name": "PhysProof.glueball_w6_sommer_scale_dimensionless_products_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 653
+        },
+        {
+          "name": "PhysProof.glueball_w6_excited_splitting_and_bag_falsification_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 683
         }
       ],
       "review_status": "reviewed_bound",
@@ -21122,6 +21672,16 @@
           "name": "PhysProof.glueball_w5_regge_slope_and_goldstone_ratio_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
           "line": 620
+        },
+        {
+          "name": "PhysProof.glueball_w6_sommer_scale_dimensionless_products_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 653
+        },
+        {
+          "name": "PhysProof.glueball_w6_excited_splitting_and_bag_falsification_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 683
         }
       ],
       "review_status": "reviewed_bound",
@@ -21218,6 +21778,16 @@
           "name": "PhysProof.glueball_w5_regge_slope_and_goldstone_ratio_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
           "line": 620
+        },
+        {
+          "name": "PhysProof.glueball_w6_sommer_scale_dimensionless_products_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 653
+        },
+        {
+          "name": "PhysProof.glueball_w6_excited_splitting_and_bag_falsification_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 683
         }
       ],
       "review_status": "reviewed_bound",
@@ -21322,6 +21892,16 @@
           "name": "PhysProof.glueball_w5_regge_slope_and_goldstone_ratio_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
           "line": 620
+        },
+        {
+          "name": "PhysProof.glueball_w6_sommer_scale_dimensionless_products_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 653
+        },
+        {
+          "name": "PhysProof.glueball_w6_excited_splitting_and_bag_falsification_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 683
         }
       ],
       "review_status": "reviewed_bound",
@@ -21442,6 +22022,16 @@
           "name": "PhysProof.glueball_w5_regge_slope_and_goldstone_ratio_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
           "line": 620
+        },
+        {
+          "name": "PhysProof.glueball_w6_sommer_scale_dimensionless_products_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 653
+        },
+        {
+          "name": "PhysProof.glueball_w6_excited_splitting_and_bag_falsification_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "line": 683
         }
       ],
       "review_status": "reviewed_bound",
