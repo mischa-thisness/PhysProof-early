@@ -120,9 +120,57 @@ theorem casimir_symmetric_gradient_matches_derived :
   rw [zero_amplitude_control.2.2]
   exact ⟨opposite_excursion_control.2.2, finite_motion_populated.2.2.2.2.2⟩
 
+/-- For any quadratic force `quadraticForce F0 g q z`, nonzero lever `b ≠ 0`,
+and nonzero angular excursion `x ≠ 0`, averaging the opposite one-sided secant
+gradients cancels the linear curvature bias `-q b x / 2` and matches both the
+equilibrium derivative `deriv (quadraticForce F0 g q z) z = g` and
+`symmetricGradient (quadraticForce F0 g q z) z (b * x)`. -/
+theorem cas_fin_w6_quadratic_secant_midpoint_matches_derived
+    (F0 g q z k b x : ℝ) (hb : b ≠ 0) (hx : x ≠ 0) :
+    (secantGradient (quadraticForce F0 g q z) k b z x +
+      secantGradient (quadraticForce F0 g q z) k b z (-x)) / 2 =
+      deriv (quadraticForce F0 g q z) z ∧
+    symmetricGradient (quadraticForce F0 g q z) z (b * x) =
+      deriv (quadraticForce F0 g q z) z ∧
+    secantGradient (quadraticForce F0 g q z) k b z x -
+      deriv (quadraticForce F0 g q z) z = -q * b * x / 2 := by
+  have hd : deriv (quadraticForce F0 g q z) z = g := by
+    simpa using (quadratic_force_derivative F0 g q z z).deriv
+  have hs1 := quadratic_secant F0 g q z k b x hb hx
+  have hs2 := quadratic_secant F0 g q z k b (-x) hb (neg_ne_zero.mpr hx)
+  have hsym := quadratic_symmetric F0 g q z (b * x) (mul_ne_zero hb hx)
+  rw [hd, hs1, hs2, hsym]
+  refine ⟨by ring, rfl, by ring⟩
+
+/-- On the populated quadratic control `(F, k, b, z, x, A, C) =
+(quadraticForce 0 1 2 0, 4, 1, 0, 1/10, 1/10, 2)`, the secant gradient `9/10`
+exceeds the half-width error budget `2 * 1 * (1/10) / 2 = 1/10`, certifying
+`0 < deriv (quadraticForce 0 1 2 0) 0` and enclosing `deriv (quadraticForce 0 1 2 0) 0 = 1`
+at the upper edge of `[4/5, 1]`. -/
+theorem cas_fin_w6_populated_margin_enclosure_matches_derived :
+    deriv (quadraticForce 0 1 2 0) 0 ∈
+      Set.Icc (secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 10) - 2 * 1 * (1 / 10) / 2)
+        (secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 10) + 2 * 1 * (1 / 10) / 2) ∧
+    (2 : ℝ) * 1 * (1 / 10) / 2 < secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 10) ∧
+    0 < deriv (quadraticForce 0 1 2 0) 0 := by
+  have hcurv : CurvatureBound (quadraticForce 0 1 2 0) 0 (-1 * (1 / 10)) 2 := by
+    simpa using quadratic_curvature_bound 0 1 2 0 (-1 * (1 / 10))
+  have hint := tangent_gradient_interval (quadraticForce 0 1 2 0) 4 1 0 (1 / 10) (1 / 10) 2
+    finite_motion_populated.1 hcurv
+    (by norm_num) (by norm_num) (by norm_num)
+  have hmarg : (2 : ℝ) * 1 * (1 / 10) / 2 <
+      secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 10) := by
+    rw [finite_motion_populated.2.2.2.2.1]; norm_num
+  have hpos := positive_gradient_of_margin (quadraticForce 0 1 2 0) 4 1 0 (1 / 10) (1 / 10) 2
+    finite_motion_populated.1 hcurv
+    (by norm_num) (by norm_num) (by norm_num) hmarg
+  exact ⟨hint, hmarg, hpos⟩
+
 #check tangent_gradient_interval
 #check casimir_secant_enclosure_matches_derived
 #check casimir_symmetric_gradient_matches_derived
+#check cas_fin_w6_quadratic_secant_midpoint_matches_derived
+#check cas_fin_w6_populated_margin_enclosure_matches_derived
 example : (0 : ℝ) < 1/10 := by norm_num
 assert_pure_kernel amplitude_gradient_bound
 assert_pure_kernel tangent_gradient_interval
@@ -133,5 +181,7 @@ assert_pure_kernel zero_amplitude_control
 assert_pure_kernel zero_lever_control
 assert_pure_kernel casimir_secant_enclosure_matches_derived
 assert_pure_kernel casimir_symmetric_gradient_matches_derived
+assert_pure_kernel cas_fin_w6_quadratic_secant_midpoint_matches_derived
+assert_pure_kernel cas_fin_w6_populated_margin_enclosure_matches_derived
 
 end PhysProof.CasimirFiniteMotionBridge

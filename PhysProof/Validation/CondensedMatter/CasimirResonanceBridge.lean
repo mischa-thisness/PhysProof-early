@@ -119,16 +119,57 @@ theorem casimir_first_order_shift_matches_derived (I k b g : ℝ)
   have h := first_order_readout_error I k b g hI hk hK hε hε1
   constructor <;> linarith [h.1, h.2]
 
+/-- Bounded frequency readout error `|wm - frequency I (stiffness k b g)| ≤ δ`
+encloses the true force gradient `g` inside the symmetric interval around
+`inferredGradient I k b wm` of half-width `(I / b²) δ (2 ω + δ)`, which is
+attained at `(I, k, b, g, wm, δ) = (1, 4, 1, 3, 11/10, 1/10)` with
+`inferredGradient 1 4 1 (11/10) = 279/100`. -/
+theorem cas_res_w6_gradient_enclosure_interval_matches_derived (I k b g wm δ : ℝ)
+    (hI : 0 < I) (hb : b ≠ 0) (hK : 0 ≤ stiffness k b g) (hδ : 0 ≤ δ)
+    (herr : |wm - frequency I (stiffness k b g)| ≤ δ) :
+    g ∈ Set.Icc
+      (inferredGradient I k b wm - (I / b ^ 2) * δ * (2 * frequency I (stiffness k b g) + δ))
+      (inferredGradient I k b wm + (I / b ^ 2) * δ * (2 * frequency I (stiffness k b g) + δ)) ∧
+    inferredGradient 1 4 1 (11 / 10) = 279 / 100 ∧
+    |inferredGradient 1 4 1 (11 / 10) - 3| =
+      (1 : ℝ) / (1 : ℝ) ^ 2 * (1 / 10) * (2 * frequency 1 (stiffness 4 1 3) + 1 / 10) := by
+  have hbound := abs_le.mp (frequency_error_to_gradient I k b g wm δ hI hb hK hδ herr)
+  refine ⟨⟨by linarith [hbound.2], by linarith [hbound.1]⟩,
+    by norm_num [inferredGradient], ?_⟩
+  rw [frequency_error_example.1, frequency_error_example.2]
+
+/-- In the populated stable control `(I, k, b, g) = (1, 4, 1, 3)`, exact
+resonance inversion recovers `inferredGradient 1 4 1 (frequency 1 (stiffness 4 1 3)) = 3`,
+while the first-order frequency approximation `frequency 1 4 * (1 - perturbation 4 1 3 / 2) = 5/4`
+exceeds the exact shifted frequency `frequency 1 (stiffness 4 1 3) = 1` by `1/4`,
+which lies inside the quadratic remainder bracket `[9/64, 9/16]`. -/
+theorem cas_res_w6_perturbation_recovery_matches_derived :
+    inferredGradient 1 4 1 (frequency 1 (stiffness 4 1 3)) = 3 ∧
+    frequency 1 4 * (1 - perturbation 4 1 3 / 2) - frequency 1 (stiffness 4 1 3) = 1 / 4 ∧
+    (frequency 1 4 * (1 - perturbation 4 1 3 / 2) - frequency 1 (stiffness 4 1 3)) ∈
+      Set.Icc (frequency 1 4 * (perturbation 4 1 3) ^ 2 / 8)
+        (frequency 1 4 * (perturbation 4 1 3) ^ 2 / 2) := by
+  have hrec := gradient_recovered 1 4 1 3 (by norm_num) (by norm_num)
+    (by norm_num [stiffness])
+  have herr := first_order_readout_error 1 4 1 3 (by norm_num) (by norm_num)
+    (by norm_num [stiffness]) (by norm_num [perturbation]) (by norm_num [perturbation])
+  refine ⟨hrec, ?_, ⟨herr.1, herr.2⟩⟩
+  norm_num [frequency, stiffness, perturbation]
+
 #check casimir_matches_qft
 #check frequency_error_to_gradient
 #check first_order_readout_error
 #check casimir_resonance_gradient_matches_derived
 #check casimir_first_order_shift_matches_derived
+#check cas_res_w6_gradient_enclosure_interval_matches_derived
+#check cas_res_w6_perturbation_recovery_matches_derived
 assert_pure_kernel frequency_error_to_gradient
 assert_pure_kernel first_order_readout_error
 assert_pure_kernel force_interval_unidentifiable
 assert_pure_kernel frequency_error_example
 assert_pure_kernel casimir_resonance_gradient_matches_derived
 assert_pure_kernel casimir_first_order_shift_matches_derived
+assert_pure_kernel cas_res_w6_gradient_enclosure_interval_matches_derived
+assert_pure_kernel cas_res_w6_perturbation_recovery_matches_derived
 
 end PhysProof.CasimirResonanceBridge

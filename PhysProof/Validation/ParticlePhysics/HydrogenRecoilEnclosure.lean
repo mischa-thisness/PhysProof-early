@@ -256,14 +256,79 @@ theorem displayed_transitionRatio_matches_derived (a rho : ℝ) (ha : 0 < a)
   rw [hrat]
   exact ⟨rfl, (transitionRatio_bounds hx hr).1, (transitionRatio_bounds hx hr).2⟩
 
+/-- On `couplingBox (a ^ 2)` and `massRatioBox rho`, the difference between the
+    displayed finite-mass transition ratio and the one-body Dirac transition
+    ratio evaluated on radial polynomial witnesses `s1, s2, p1, p3` equals
+    `transitionRatio (a ^ 2) rho - CoulombDirac.transitionRatio (a ^ 2)` and lies
+    in `[-208727 / 10 ^ 14, -208545 / 10 ^ 14]`. -/
+theorem hrecoil_enc_w6_ratio_shift_bounds_matches_derived (a rho : ℝ) (ha : 0 < a)
+    (hx : CoulombDirac.couplingBox (a ^ 2)) (hr : massRatioBox rho)
+    (s1 : CoulombDirac.RegularPolynomialLevel a 0 (-1))
+    (s2 : CoulombDirac.RegularPolynomialLevel a 1 (-1))
+    (p1 : CoulombDirac.RegularPolynomialLevel a 5 1)
+    (p3 : CoulombDirac.RegularPolynomialLevel a 4 (-2)) :
+    (((displayedEnergy (a ^ 2) rho p1.E 6 1 1 +
+      2 * displayedEnergy (a ^ 2) rho p3.E 6 1 (-2)) / 3 -
+      displayedEnergy (a ^ 2) rho s2.E 2 0 (-1)) /
+      (displayedEnergy (a ^ 2) rho s2.E 2 0 (-1) -
+      displayedEnergy (a ^ 2) rho s1.E 1 0 (-1)) -
+      ((p1.E + 2 * p3.E) / 3 - s2.E) / (s2.E - s1.E) =
+      transitionRatio (a ^ 2) rho - CoulombDirac.transitionRatio (a ^ 2)) ∧
+    (-208727 / 100000000000000 : ℝ) ≤
+      transitionRatio (a ^ 2) rho - CoulombDirac.transitionRatio (a ^ 2) ∧
+    transitionRatio (a ^ 2) rho - CoulombDirac.transitionRatio (a ^ 2) ≤
+      (-208545 / 100000000000000 : ℝ) := by
+  have hdisp := displayed_transitionRatio_matches_derived a rho ha hx hr s1 s2 p1 p3
+  have hdirac := CoulombDirac.radial_transitionRatio_matches_derived a ha hx s1 s2 p1 p3
+  have hrb := transitionRatio_bounds hx hr
+  have hdb := CoulombDirac.transitionRatio_bounds hx
+  refine ⟨by rw [hdisp.1, hdirac.1], ?_, ?_⟩ <;> linarith [hrb.1, hrb.2, hdb.1, hdb.2]
+
+/-- Instantiating the displayed finite-mass model on the explicitly constructed
+    Laguerre radial polynomial levels `hydrogen1SLevel`, `hydrogen2SLevel`,
+    `hydrogen6PHalfLevel`, and `hydrogen6PThreeHalvesLevel` across the authored
+    `a` and `rho` boxes yields exact `6P` angular-centroid cancellation, strict
+    recoil lowering below `CoulombDirac.transitionRatio (a ^ 2)`, and the
+    certified rational enclosure `[29629804737761 / 10 ^ 14, 29629804737852 / 10 ^ 14]`. -/
+theorem hrecoil_enc_w6_constructed_levels_recoil_matches_derived (a rho : ℝ)
+    (ha_lo : (729735255 / 100000000000 : ℝ) ≤ a)
+    (ha_hi : a ≤ (729735259 / 100000000000 : ℝ))
+    (hr : massRatioBox rho) :
+    let ha : 0 < a := by linarith
+    let ha1 : a < 1 := by linarith
+    (angularShift (a ^ 2) rho 6 1 1 + 2 * angularShift (a ^ 2) rho 6 1 (-2)) / 3 = 0 ∧
+    transitionRatio (a ^ 2) rho < CoulombDirac.transitionRatio (a ^ 2) ∧
+    ((displayedEnergy (a ^ 2) rho (CoulombDirac.hydrogen6PHalfLevel ha ha1).E 6 1 1 +
+      2 * displayedEnergy (a ^ 2) rho (CoulombDirac.hydrogen6PThreeHalvesLevel ha ha1).E 6 1 (-2)) / 3 -
+      displayedEnergy (a ^ 2) rho (CoulombDirac.hydrogen2SLevel ha ha1).E 2 0 (-1)) /
+      (displayedEnergy (a ^ 2) rho (CoulombDirac.hydrogen2SLevel ha ha1).E 2 0 (-1) -
+      displayedEnergy (a ^ 2) rho (CoulombDirac.hydrogen1SLevel ha ha1).E 1 0 (-1)) ∈
+      Set.Icc (29629804737761 / 100000000000000 : ℝ) (29629804737852 / 100000000000000) := by
+  intro ha ha1
+  have hx : CoulombDirac.couplingBox (a ^ 2) :=
+    CoulombDirac.alpha_envelope_in_couplingBox ha_lo ha_hi
+  have hr_pos : 0 < rho := by linarith [hr.1]
+  have hdisp := displayed_transitionRatio_matches_derived a rho ha hx hr
+    (CoulombDirac.hydrogen1SLevel ha ha1)
+    (CoulombDirac.hydrogen2SLevel ha ha1)
+    (CoulombDirac.hydrogen6PHalfLevel ha ha1)
+    (CoulombDirac.hydrogen6PThreeHalvesLevel ha ha1)
+  exact ⟨angular_centroid_cancels (a ^ 2) rho,
+    transitionRatio_lt_dirac hx hr_pos,
+    ⟨hdisp.2.1, hdisp.2.2⟩⟩
+
 #check transitionRatio_lt_dirac
 #check transitionRatio_bounds
 #check displayed_transition12_matches_derived
 #check displayed_transitionRatio_matches_derived
+#check hrecoil_enc_w6_ratio_shift_bounds_matches_derived
+#check hrecoil_enc_w6_constructed_levels_recoil_matches_derived
 example : massRatioBox (1836152673426 / 1000000000 : ℝ) := by norm_num [massRatioBox]
 assert_pure_kernel transitionRatio_lt_dirac
 assert_pure_kernel transitionRatio_bounds
 assert_pure_kernel scale_cancels
 assert_pure_kernel displayed_transition12_matches_derived
 assert_pure_kernel displayed_transitionRatio_matches_derived
+assert_pure_kernel hrecoil_enc_w6_ratio_shift_bounds_matches_derived
+assert_pure_kernel hrecoil_enc_w6_constructed_levels_recoil_matches_derived
 end PhysProof.CoulombFiniteMass

@@ -86,11 +86,57 @@ theorem antibunching_one_photon_background_matches_derived :
     observedG2 (point 1) (poisson 1 (by norm_num)) = 3 / 4 :=
   one_photon_with_background.2.2.2.2
 
+/-- Derived signal-fraction lower bound (`249/250 ≤ (signalFraction s rate)^2`) and
+undiluted signal ordering (`s.g2 ≤ observedG2 s (poisson rate hr) < 1`) whenever the
+background-diluted correlation lies in Somaschi 2016's recorded interval `[0.0016, 0.0040]`. -/
+theorem antib_bg_w6_signal_fraction_floor_and_subunit_inversion_matches_derived
+    (s : CountLaw) (rate : ℝ) (hs : 0 < s.mean) (hr : 0 ≤ rate)
+    (h : observedG2 s (poisson rate hr) ∈ somaschi2016_g2.interval) :
+    s.g2 < 1 ∧
+    s.g2 ≤ observedG2 s (poisson rate hr) ∧
+    observedG2 s (poisson rate hr) ≤ 1 / 250 ∧
+    249 / 250 ≤ (signalFraction s rate) ^ 2 := by
+  have hsub : s.g2 < 1 := subunit_observation_requires_subunit_signal s rate hs hr h
+  have hdil := subunit_dilution_range s rate hs hr (le_of_lt hsub)
+  have hhi : observedG2 s (poisson rate hr) ≤ 1 / 250 := by
+    norm_num [Measurement.interval, somaschi2016_g2] at h
+    linarith [h.2]
+  refine ⟨hsub, hdil.2.1, hhi, ?_⟩
+  linarith [hdil.1, hhi]
+
+/-- Derived single-photon Fock point law with unit-rate independent Poisson background
+(`observedG2 = 3/4`) lies inside the nonclassical `Somaschi2016AntibunchingTest` window
+`[0, 1)`, whereas the correlated-background counterexample (`sameCountG2 1 = 3/2`) lies
+outside `[0, 1)`. -/
+theorem antib_bg_w6_ideal_single_photon_and_correlated_control_matches_derived :
+    (point 1).g2 = 0 ∧
+    observedG2 (point 1) (poisson 1 (by norm_num)) = 3 / 4 ∧
+    observedG2 (point 1) (poisson 1 (by norm_num)) ∈
+      TestablePrediction.theoreticalBound (alpha := Somaschi2016AntibunchingTest) ∧
+    sameCountG2 1 = 3 / 2 ∧
+    sameCountG2 1 ∉
+      TestablePrediction.theoreticalBound (alpha := Somaschi2016AntibunchingTest) ∧
+    TestablePrediction.isConsistent (alpha := Somaschi2016AntibunchingTest) := by
+  refine ⟨one_photon_with_background.2.2.1,
+    antibunching_one_photon_background_matches_derived, ?_,
+    correlated_poisson_counterexample.2.2.1, ?_,
+    somaschi2016AntibunchingTest_consistent⟩
+  · change observedG2 (point 1) (poisson 1 (by norm_num)) ∈ Set.Ico 0 1
+    rw [antibunching_one_photon_background_matches_derived, Set.mem_Ico]
+    norm_num
+  · change sameCountG2 1 ∉ Set.Ico 0 1
+    rw [correlated_poisson_counterexample.2.2.1, Set.mem_Ico]
+    norm_num
+
 #check classical_counts_with_background_floor
 #check somaschi2016_excludes_independent_poisson_background
 #check subunit_observation_requires_subunit_signal
 #check antibunching_poisson_background_floor_matches_derived
 #check antibunching_one_photon_background_matches_derived
+#check antib_bg_w6_signal_fraction_floor_and_subunit_inversion_matches_derived
+#check antib_bg_w6_ideal_single_photon_and_correlated_control_matches_derived
+assert_pure_kernel antib_bg_w6_signal_fraction_floor_and_subunit_inversion_matches_derived
+assert_pure_kernel antib_bg_w6_ideal_single_photon_and_correlated_control_matches_derived
 
 end PhysProof
 
@@ -99,6 +145,8 @@ assert_pure_kernel PhysProof.somaschi2016_excludes_independent_poisson_backgroun
 assert_pure_kernel PhysProof.subunit_observation_requires_subunit_signal
 assert_pure_kernel PhysProof.antibunching_poisson_background_floor_matches_derived
 assert_pure_kernel PhysProof.antibunching_one_photon_background_matches_derived
+assert_pure_kernel PhysProof.antib_bg_w6_signal_fraction_floor_and_subunit_inversion_matches_derived
+assert_pure_kernel PhysProof.antib_bg_w6_ideal_single_photon_and_correlated_control_matches_derived
 #print axioms PhysProof.somaschi2016_excludes_independent_poisson_background
 
 -- ============================================================

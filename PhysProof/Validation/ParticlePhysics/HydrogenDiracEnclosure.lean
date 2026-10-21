@@ -228,10 +228,76 @@ theorem radial_transitionRatio_matches_derived (a : ℝ) (ha : 0 < a) (hx : coup
   rw [hrat]
   exact ⟨rfl, (transitionRatio_bounds hx).1, (transitionRatio_bounds hx).2⟩
 
+/-- Scaled `6P_{1/2} - 6P_{3/2}` binding-energy fine-structure splitting, with
+    common `α²` factored out. -/
+noncomputable def hdirac_w6_fineStructure6P (x : ℝ) : ℝ :=
+  scaledBinding x 5 1 - scaledBinding x 4 2
+
+/-- The radial Dirac polynomial witnesses `p1` (`6P_{1/2}`, `N = 5, κ = 1`) and
+    `p3` (`6P_{3/2}`, `N = 4, κ = -2`) satisfy `p3.E - p1.E = a ^ 2 * hdirac_w6_fineStructure6P (a ^ 2)`,
+    with `hdirac_w6_fineStructure6P (a ^ 2)` bracketed in
+    `[6163542 / 10 ^ 14, 6163543 / 10 ^ 14]` and `0 < p3.E - p1.E` across `couplingBox (a ^ 2)`. -/
+theorem hdirac_w6_fine_structure_6p_matches_derived (a : ℝ) (ha : 0 < a)
+    (hx : couplingBox (a ^ 2))
+    (p1 : RegularPolynomialLevel a 5 1) (p3 : RegularPolynomialLevel a 4 (-2)) :
+    p3.E - p1.E = a ^ 2 * hdirac_w6_fineStructure6P (a ^ 2) ∧
+    (6163542 / 10 ^ 14 : ℝ) ≤ hdirac_w6_fineStructure6P (a ^ 2) ∧
+    hdirac_w6_fineStructure6P (a ^ 2) ≤ (6163543 / 10 ^ 14 : ℝ) ∧
+    0 < p3.E - p1.E := by
+  have h3 := sixP1_binding_bounds hx
+  have h4 := sixP3_binding_bounds hx
+  have heq : p3.E - p1.E = a ^ 2 * hdirac_w6_fineStructure6P (a ^ 2) := by
+    rw [p3.energy_eq, p1.energy_eq, energy_neg_k,
+      energy_eq_scaledBinding a 4 2 ha, energy_eq_scaledBinding a 5 1 ha]
+    unfold hdirac_w6_fineStructure6P
+    ring
+  have hlo : (6163542 / 10 ^ 14 : ℝ) ≤ hdirac_w6_fineStructure6P (a ^ 2) := by
+    unfold hdirac_w6_fineStructure6P
+    linarith [h3.1, h4.2]
+  have hhi : hdirac_w6_fineStructure6P (a ^ 2) ≤ (6163543 / 10 ^ 14 : ℝ) := by
+    unfold hdirac_w6_fineStructure6P
+    linarith [h3.2, h4.1]
+  refine ⟨heq, hlo, hhi, ?_⟩
+  rw [heq]
+  exact mul_pos (sq_pos_of_pos ha) (by linarith [hlo])
+
+/-- For any coupling `a` in the authored fine-structure envelope
+    `[729735255 / 10 ^ 11, 729735259 / 10 ^ 11]`, the explicitly constructed
+    Laguerre radial polynomial witnesses `hydrogen1SLevel`, `hydrogen2SLevel`,
+    `hydrogen6PHalfLevel`, and `hydrogen6PThreeHalvesLevel` have exact upper
+    polynomial degrees `0, 1, 5, 4` and transition ratio inside
+    `[29629804946397 / 10 ^ 14, 29629804946488 / 10 ^ 14]`. -/
+theorem hdirac_w6_constructed_levels_ratio_matches_derived (a : ℝ)
+    (ha_lo : (729735255 / 100000000000 : ℝ) ≤ a)
+    (ha_hi : a ≤ (729735259 / 100000000000 : ℝ)) :
+    let ha : 0 < a := by linarith
+    let ha1 : a < 1 := by linarith
+    (hydrogen1SLevel ha ha1).p.natDegree = 0 ∧
+    (hydrogen2SLevel ha ha1).p.natDegree = 1 ∧
+    (hydrogen6PHalfLevel ha ha1).p.natDegree = 5 ∧
+    (hydrogen6PThreeHalvesLevel ha ha1).p.natDegree = 4 ∧
+    (((hydrogen6PHalfLevel ha ha1).E + 2 * (hydrogen6PThreeHalvesLevel ha ha1).E) / 3 -
+      (hydrogen2SLevel ha ha1).E) /
+      ((hydrogen2SLevel ha ha1).E - (hydrogen1SLevel ha ha1).E) ∈
+      Set.Icc (29629804946397 / 100000000000000 : ℝ) (29629804946488 / 100000000000000) := by
+  intro ha ha1
+  have hx : couplingBox (a ^ 2) := alpha_envelope_in_couplingBox ha_lo ha_hi
+  have hrat := radial_transitionRatio_matches_derived a ha hx
+    (hydrogen1SLevel ha ha1) (hydrogen2SLevel ha ha1)
+    (hydrogen6PHalfLevel ha ha1) (hydrogen6PThreeHalvesLevel ha ha1)
+  refine ⟨finitePolynomialLevel_degree ha (by nlinarith) (Or.inl rfl) (Or.inr (by norm_num)),
+    finitePolynomialLevel_degree ha (by nlinarith) (Or.inr (Or.inl rfl)) (Or.inl (by norm_num)),
+    finitePolynomialLevel_degree ha (by nlinarith) (Or.inr (Or.inr (Or.inr rfl))) (Or.inl (by norm_num)),
+    finitePolynomialLevel_degree ha (by nlinarith) (Or.inr (Or.inr (Or.inl rfl))) (Or.inl (by norm_num)),
+    ⟨hrat.2.1, hrat.2.2⟩⟩
+
 #check transitionRatio_bounds
 #check centroid_scale_cancels
 #check radial_transition12_matches_derived
 #check radial_transitionRatio_matches_derived
+#check hdirac_w6_fineStructure6P
+#check hdirac_w6_fine_structure_6p_matches_derived
+#check hdirac_w6_constructed_levels_ratio_matches_derived
 example : couplingBox ((72973525643 / 10000000000000 : ℝ) ^ 2) := by
   apply alpha_envelope_in_couplingBox <;> norm_num
 
@@ -240,4 +306,6 @@ assert_pure_kernel transitionRatio_bounds
 assert_pure_kernel centroid_scale_cancels
 assert_pure_kernel radial_transition12_matches_derived
 assert_pure_kernel radial_transitionRatio_matches_derived
+assert_pure_kernel hdirac_w6_fine_structure_6p_matches_derived
+assert_pure_kernel hdirac_w6_constructed_levels_ratio_matches_derived
 end PhysProof.CoulombDirac

@@ -542,10 +542,69 @@ theorem sgrA_m87_saturation_matches_derived :
    sgrABekensteinTest_consistent,
    m87BekensteinTest_consistent⟩
 
+/-- Every mass `M` in the EHT 2022 Sgr A* 1σ interval `sgrA_mass.interval`
+(`[4.02, 4.28]` in `10^6 M_sun`) saturates the Bekenstein bound at its
+Schwarzschild radius and has its Bekenstein-Hawking entropy bracketed by the
+interval endpoints `[bekensteinHawkingEntropy 4.02, bekensteinHawkingEntropy 4.28]`,
+alongside `SgrABekensteinTest` consistency. -/
+theorem bek_w6_sgrA_interval_saturation_matches_derived :
+    (∀ M ∈ sgrA_mass.interval,
+      bekensteinHawkingEntropy M = bekensteinBound (schwarzschildRadius M) M ∧
+      bekensteinHawkingEntropy (402 / 100 : ℝ) ≤ bekensteinHawkingEntropy M ∧
+      bekensteinHawkingEntropy M ≤ bekensteinHawkingEntropy (428 / 100 : ℝ)) ∧
+    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) := by
+  refine ⟨?_, sgrABekensteinTest_consistent⟩
+  intro M hM
+  rw [Measurement.interval, Set.mem_Icc] at hM
+  simp only [sgrA_mass] at hM
+  have hpi : (0 : ℝ) ≤ 4 * Real.pi := by linarith [Real.pi_pos]
+  have hlo : (402 / 100 : ℝ) ≤ M := by linarith [hM.1]
+  have hhi : M ≤ (428 / 100 : ℝ) := by linarith [hM.2]
+  have hM_nn : (0 : ℝ) ≤ M := by linarith [hlo]
+  refine ⟨bh_entropy_saturates_bekenstein M, ?_, ?_⟩
+  · unfold bekensteinHawkingEntropy
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num) hlo 2) hpi
+  · unfold bekensteinHawkingEntropy
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hM_nn hhi 2) hpi
+
+/-- Every mass `M` in the EHT 2019 M87* 1σ interval `m87_mass.interval`
+(`[5.8, 7.2]` in `10^9 M_sun`) saturates the Bekenstein bound and has its
+horizon area and Bekenstein-Hawking entropy bracketed by `[5.8, 7.2]`,
+with strict separation above the Sgr A* dimensionless upper endpoint,
+alongside `M87BekensteinTest` consistency. -/
+theorem bek_w6_m87_interval_saturation_matches_derived :
+    (∀ M ∈ m87_mass.interval,
+      bekensteinHawkingEntropy M = schwarzschildHorizonArea M / 4 ∧
+      bekensteinHawkingEntropy (58 / 10 : ℝ) ≤ bekensteinHawkingEntropy M ∧
+      bekensteinHawkingEntropy M ≤ bekensteinHawkingEntropy (72 / 10 : ℝ)) ∧
+    bekensteinHawkingEntropy (428 / 100 : ℝ) < bekensteinHawkingEntropy (58 / 10 : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := M87BekensteinTest) := by
+  refine ⟨?_, ?_, m87BekensteinTest_consistent⟩
+  · intro M hM
+    rw [Measurement.interval, Set.mem_Icc] at hM
+    simp only [m87_mass] at hM
+    have hpi : (0 : ℝ) ≤ 4 * Real.pi := by linarith [Real.pi_pos]
+    have hlo : (58 / 10 : ℝ) ≤ M := by linarith [hM.1]
+    have hhi : M ≤ (72 / 10 : ℝ) := by linarith [hM.2]
+    have hM_nn : (0 : ℝ) ≤ M := by linarith [hlo]
+    refine ⟨bekensteinHawking_eq_area_div_four M, ?_, ?_⟩
+    · unfold bekensteinHawkingEntropy
+      exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num) hlo 2) hpi
+    · unfold bekensteinHawkingEntropy
+      exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hM_nn hhi 2) hpi
+  · unfold bekensteinHawkingEntropy
+    have hpi : (0 : ℝ) < 4 * Real.pi := by linarith [Real.pi_pos]
+    have hsq : ((428 / 100 : ℝ) ^ 2) < (58 / 10 : ℝ) ^ 2 := by norm_num
+    exact mul_lt_mul_of_pos_left hsq hpi
+
 #check bekenstein_area_quarter_matches_derived
 #check sgrA_m87_saturation_matches_derived
+#check bek_w6_sgrA_interval_saturation_matches_derived
+#check bek_w6_m87_interval_saturation_matches_derived
 
 assert_pure_kernel bekenstein_area_quarter_matches_derived
 assert_pure_kernel sgrA_m87_saturation_matches_derived
+assert_pure_kernel bek_w6_sgrA_interval_saturation_matches_derived
+assert_pure_kernel bek_w6_m87_interval_saturation_matches_derived
 
 end PhysProof
