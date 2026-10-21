@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-20T23:28:06.799336+00:00",
+  "generated": "2026-10-21T01:05:08.740849+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -11937,6 +11937,45 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "coll_comp_w5_gap_gene_fractional_redundancy_matches_derived",
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "line": 540,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 11,
+      "top_level_arity": 7,
+      "conjunct_heads": [
+        "coll_comp_w5_gap_gene_sum_value",
+        null,
+        "coll_comp_w5_fractional_redundancy",
+        "gapGeneKniMI.value",
+        "gapGeneGtMI.value",
+        "gapGeneKrMI.value",
+        "gapGeneHbMI.consistentWith",
+        "gapGeneKrMI.consistentWith",
+        "gapGeneGtMI.consistentWith",
+        "gapGeneKniMI.consistentWith",
+        "gapGeneQuadrupletMI.consistentWith"
+      ],
+      "proof_components": 7,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "coll_comp_w5_gap_gene_sum_value = 780 / 100",
+          "text_j": "coll_comp_w5_fractional_redundancy < 85 / 100",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`coll_comp_w5_fractional_redundancy` (conjunct 3) is defined in this file and its body mentions `coll_comp_w5_gap_gene_sum_value` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "nonlinear_confined_solution",
       "file": "PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean",
       "line": 76,
@@ -12279,6 +12318,66 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "lot_w5_alphabet_relativity_and_falsifier_matches_derived",
+      "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+      "line": 550,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 18,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        "execSystem.P",
+        "execSystem.A",
+        "execSystem.f.enc",
+        "execSystem.f.f",
+        "execSystem.classifier",
+        "execSystem.benchmark",
+        "Awareness.PhysicalAwareSystem.IsAware",
+        "Awareness.PhysicalAwareSystem.IsAware",
+        "execSystem.f.enc",
+        "execSystem.f.f",
+        "Awareness.A1Rich",
+        "Awareness.A1Rich",
+        "langNetSyllogisticEffect",
+        "langNetSentencesEffect",
+        "langNetSyllogisticEffect",
+        "langNetMatrixEffect",
+        null,
+        null
+      ],
+      "proof_components": 5,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 8,
+          "text_i": "execSystem.f.enc = inertSystem.f.enc",
+          "text_j": "execSystem.f.enc = inertSystem.f.enc",
+          "evidence": [
+            {
+              "kind": "identical-conjunct",
+              "detail": "conjuncts 3 and 9 are byte-identical modulo whitespace: `execSystem.f.enc = inertSystem.f.enc`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 9,
+          "text_i": "execSystem.f.f = inertSystem.f.f",
+          "text_j": "execSystem.f.f = inertSystem.f.f",
+          "evidence": [
+            {
+              "kind": "identical-conjunct",
+              "detail": "conjuncts 4 and 10 are byte-identical modulo whitespace: `execSystem.f.f = inertSystem.f.f`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "moderate"
+    },
+    {
       "name": "hydrogen_ionization_dirac_sandwich",
       "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
       "line": 612,
@@ -12336,6 +12435,38 @@
             {
               "kind": "definitional-overlap",
               "detail": "`lambShiftOneLoop2S2P_MHz` (conjunct 2) is defined in this file and its body mentions `lambShift2P12_MHz` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "lv_grb_w5_high_energy_velocity_deficit_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 660,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        "lv_grb_w5_highEnergyVelocityDeficit",
+        "E_TeV",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 4,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "lv_grb_w5_highEnergyVelocityDeficit (grb221009a_photon_energy_high.value : \u211d) (eqg_lower_bound_linear.value : \u211d) = 251 /",
+          "text_j": "(\u2200 E_TeV E_QG_18 : \u211d, E_TeV \u2208 grb221009a_photon_energy_high.interval \u2192 (eqg_lower_bound_linear.value : \u211d) \u2264 E_QG_18 \u2192 lv",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lv_grb_w5_highEnergyVelocityDeficit` (conjunct 1) is defined in this file and its body mentions `E_TeV` (conjunct 2)"
             }
           ],
           "pair_strength": "weak",
@@ -13802,15 +13933,15 @@
   ],
   "stats": {
     "files_scanned": 872,
-    "declarations_scanned": 23424,
+    "declarations_scanned": 23547,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 762,
-    "theorem_conjunctions_flagged": 46,
+    "theorem_conjunctions_seen": 823,
+    "theorem_conjunctions_flagged": 49,
     "instance_duplicate_components": 57,
-    "total_findings": 114
+    "total_findings": 117
   }
 }
