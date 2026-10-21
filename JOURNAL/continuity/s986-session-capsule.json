@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "s986-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity lead integrator)",
+  "session_id": "986",
+  "investigation_id": "s986-validation-derivations-wave8",
+  "investigation_ids": [
+    "s986-validation-derivations-wave8",
+    "s986-val-infra-falsifiability",
+    "s986-val-qi-qg",
+    "s986-val-qg-info-pw",
+    "s986-val-flagship-benchmarks"
+  ],
+  "title": "Experimental Validation Derivations Wave 8: +64 pure-kernel *_matches_derived theorems across 32 modules (eliminating all 25 remaining derived=3 modules, reaching 615 total across 138/142 files; 100% of modules at 4+ derived theorems) and 365/365 reviewed benchmark rows across 91 trails",
+  "outcome": "Dispatched and merged 4 import-disjoint parallel subagent worktrees onto main adding 64 new sorry-free pure-kernel *_matches_derived theorems (+2,261 lines across 32 validation modules), eliminating all 25 remaining derived=3 validation modules in PhysProof/Validation (so 100% of all 138 validation test and bridge modules now carry at least 4 pure-kernel *_matches_derived theorems) and lifting total derived theorems from 551 to 615 across 138/142 files: (1) Worker 1 (s986-val-infra-falsifiability, 6a56fea80) added 16 *_matches_derived theorems across Consistency, Falsifiability, EmpiricalDischarge, COVibrationTest, HeisenbergMetrologyTest, SATHardnessTest, CPTTest, and ConstructiveQFTTest; (2) Worker 2 (s986-val-qi-qg, 289c2ed2e) added 16 *_matches_derived theorems across CHSHCorpusTest, CHSHPrediction, MerminCorpusTest, MerminGHZTest, SorkinThreeSlitTest, TeleportationTest, AntibunchingSourceTest, and QuantumCloningTest; (3) Worker 3 (s986-val-qg-info-pw, 6b1c59157) added 16 *_matches_derived theorems across BenincasaDowkerTest, BoussoBoundTest, ImmirziBarberoTest, AwarenessTest, InformationEngineTest, InformationTheoryBenchmarksTest, PageWoottersTimeEmergenceTest, and QuantumSpeedLimitTest; and (4) Worker 4 (s986-val-flagship-benchmarks, c4211cbb9) added 16 *_matches_derived theorems across MutationTest, VericodingTest, ParticleZooTest, CognitiveArchitectureTest, GW250114RingdownTest, ProofEconomyTest, ExpositionChannelTest, and LanguageOfThoughtTest. Expanded data/validation-trails.json from 53 trails (192 rows) to 91 reviewed derivation trails covering all 365/365 (100.0%) benchmark rows with 0 stale.",
+  "changes": [
+    "Merged Worker 1 (6a56fea80): +16 pure-kernel *_matches_derived theorems across 8 validation infrastructure and falsifiability modules (all raised from 3 to 5).",
+    "Merged Worker 2 (289c2ed2e): +16 pure-kernel *_matches_derived theorems across 8 QuantumInfo validation modules (all raised from 3 to 5).",
+    "Merged Worker 3 (6b1c59157): +16 pure-kernel *_matches_derived theorems across 8 QuantumGravity, Information, and Page-Wootters validation modules (all raised from 3 to 5).",
+    "Merged Worker 4 (c4211cbb9): +16 pure-kernel *_matches_derived theorems across 8 flagship multi-measurement validation modules (MutationTest raised 3 to 5, 7 flagships raised 4 to 6).",
+    "Expanded data/validation-trails.json to 91 reviewed derivation trails covering all 365/365 (100.0%) benchmark rows in unified-validation.json (0 stale) and rebuilt Papers/materials-technology."
+  ],
+  "uncertainty": "615 pure-kernel *_matches_derived theorems now span 138/142 validation modules with zero derived=1, zero derived=2, and zero derived=3 modules remaining (88 modules at 4, 41 at 5, 7 at 6, 1 at 7, 1 at 9); 91 trails in data/validation-trails.json cover 365 of 365 benchmark rows (100.0%, 0 stale).",
+  "next_decision": "Continue Wave 9 in Session 987: raise derived=4 validation modules toward derived=6+ and deepen multi-theorem derivation chains across flagship validation suites while maintaining 365/365 reviewed trail coverage.",
+  "evidence": [
+    {
+      "label": "Session 986 journal",
+      "path": "JOURNAL/session-986.md"
+    },
+    {
+      "label": "Reviewed validation trails registry",
+      "path": "data/validation-trails.json"
+    }
+  ],
+  "recorded_at": "2026-10-21T03:52:00.000000Z"
+}

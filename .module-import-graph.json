@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-21T03:26:26.539824+00:00",
+  "generated": "2026-10-21T09:58:43.301046+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -8237,6 +8237,10 @@
       "to": "PhysProof.Physics.Quantum.PauliCHSH"
     },
     {
+      "from": "PhysProof.Validation.QuantumInfo.MerminGHZTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
       "to": "PhysProof.Physics.Quantum.AttemptedMeasurementTrials"
     },
@@ -8643,13 +8647,13 @@
   ],
   "stats": {
     "node_count": 872,
-    "edge_count": 1941,
+    "edge_count": 1942,
     "external_count": 484,
-    "total_bytes": 25511626,
-    "avg_bytes_per_module": 29256.5,
+    "total_bytes": 25650718,
+    "avg_bytes_per_module": 29416.0,
     "root_count": 151,
     "leaf_count": 58,
-    "max_fan_in": 322,
+    "max_fan_in": 323,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 21,
@@ -8836,7 +8840,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        322
+        323
       ],
       [
         "PhysProof.Validation.TestablePrediction",
