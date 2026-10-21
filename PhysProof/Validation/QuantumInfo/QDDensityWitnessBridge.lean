@@ -304,12 +304,71 @@ theorem qd_den_w7_flipped_target_and_witness_exclusion_matches_derived :
   norm_num [Measurement.interval, qdPhotonicBranchingFidelityB] at hlo
   linarith
 
+/-- For every scalar fidelity `f ∈ qdPhotonicBranchingFidelityB.interval`, the represented density
+`(intervalEnsemble f hf).toDensity` has witness expectation `cutCeiling - f` strictly bracketed in
+`(19/100, 21/100)`, whereas the ideal target density has negative witness expectation
+`(-3 + √5) / 8 < 0`. -/
+theorem qd_den_w4_interval_witness_expectation_bracket_matches_derived (f : ℝ)
+    (hf : f ∈ qdPhotonicBranchingFidelityB.interval) :
+    ⟪witness targetB targetB_norm cutCeiling, (intervalEnsemble f hf).toDensity.M⟫ =
+      cutCeiling - f ∧
+    (19 / 100 : ℝ) <
+      ⟪witness targetB targetB_norm cutCeiling, (intervalEnsemble f hf).toDensity.M⟫ ∧
+    ⟪witness targetB targetB_norm cutCeiling, (intervalEnsemble f hf).toDensity.M⟫ <
+      21 / 100 ∧
+    ⟪witness targetB targetB_norm cutCeiling, (density targetB targetB_norm).M⟫ =
+      (-3 + Real.sqrt 5) / 8 ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hw :
+      ⟪witness targetB targetB_norm cutCeiling, (intervalEnsemble f hf).toDensity.M⟫ =
+        cutCeiling - f := by
+    rw [witness_expectation, (interval_density_control f hf).2.1]
+  have hlo := hf.1
+  have hhi := hf.2
+  norm_num [Measurement.interval, qdPhotonicBranchingFidelityB] at hlo hhi
+  have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+  refine ⟨hw, ?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [hw]
+    unfold cutCeiling
+    nlinarith [Real.sqrt_nonneg 5]
+  · rw [hw]
+    unfold cutCeiling
+    nlinarith [Real.sqrt_nonneg 5]
+  · rw [witness_expectation, acceptance_pure, ideal_target_above_cut_ceiling.1]
+    unfold cutCeiling
+    ring
+
+/-- Exhibits the exact Born-acceptance and witness-expectation degeneracy between the orthogonal
+cut-product state `density (productState 1) (productState_norm 1)` and the non-biseparable
+phase-flipped target `density flippedTarget flippedTarget_norm` (`acceptance = 0` and
+`⟪witness ..., _.M⟫ = cutCeiling` for both), paired with `represented_witness_nonneg`. -/
+theorem qd_den_w4_crossed_product_vs_flipped_target_degeneracy_matches_derived :
+    acceptance targetB targetB_norm (density (productState 1) (productState_norm 1)) = 0 ∧
+    acceptance targetB targetB_norm (density flippedTarget flippedTarget_norm) = 0 ∧
+    ⟪witness targetB targetB_norm cutCeiling,
+      (density (productState 1) (productState_norm 1)).M⟫ = cutCeiling ∧
+    ⟪witness targetB targetB_norm cutCeiling,
+      (density flippedTarget flippedTarget_norm).M⟫ = cutCeiling ∧
+    ¬ RepresentedBiseparable (density flippedTarget flippedTarget_norm) ∧
+    (∀ ρ : MState (Fin 6 → Bool),
+      RepresentedBiseparable ρ →
+      0 ≤ ⟪witness targetB targetB_norm cutCeiling, ρ.M⟫) := by
+  have hp1 :
+      acceptance targetB targetB_norm (density (productState 1) (productState_norm 1)) = 0 := by
+    rw [acceptance_pure, crossed_product_fidelity]
+  refine ⟨hp1, flipped_target_zero_acceptance, ?_, ?_,
+    flipped_density_not_represented, represented_witness_nonneg⟩
+  · rw [witness_expectation, hp1, sub_zero]
+  · rw [witness_expectation, flipped_target_zero_acceptance, sub_zero]
+
 #check negative_witness_excludes_representation
 #check low_fidelity_not_converse
 #check qd_density_witness_sign_separation_matches_derived
 #check qd_heterogeneous_density_witness_matches_derived
 #check qd_den_w7_center_density_witness_expectation_matches_derived
 #check qd_den_w7_flipped_target_and_witness_exclusion_matches_derived
+#check qd_den_w4_interval_witness_expectation_bracket_matches_derived
+#check qd_den_w4_crossed_product_vs_flipped_target_degeneracy_matches_derived
 example :
     ⟪witness targetB targetB_norm cutCeiling, (density targetB targetB_norm).M⟫ =
       cutCeiling - 1 :=
@@ -332,5 +391,7 @@ assert_pure_kernel qd_heterogeneous_density_witness_matches_derived
 assert_pure_kernel qd_den_w7_centerMem
 assert_pure_kernel qd_den_w7_center_density_witness_expectation_matches_derived
 assert_pure_kernel qd_den_w7_flipped_target_and_witness_exclusion_matches_derived
+assert_pure_kernel qd_den_w4_interval_witness_expectation_bracket_matches_derived
+assert_pure_kernel qd_den_w4_crossed_product_vs_flipped_target_degeneracy_matches_derived
 
 end PhysProof.Validation.QDDensityWitnessBridge
