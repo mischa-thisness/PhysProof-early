@@ -318,9 +318,57 @@ theorem covib_anharmonic_deficit_matches_derived :
     simp [co_vibrational_spacing_ratio]
     norm_num
 
+/-- **Dunham constant second-difference law and Huber–Herzberg interval values match derived formulas.**
+    Proves that successive Dunham vibrational intervals crowd by the constant step
+    `ΔG(v + 1/2) - ΔG(v + 3/2) = 2 ω_e x_e` for every `v : ℕ` (vanishing in the
+    harmonic limit), and pins the derived ¹²C¹⁶O fundamental and first overtone
+    spacings `ΔG(1/2) = 2143.23696 cm⁻¹` and `ΔG(3/2) = 2116.66034 cm⁻¹`. -/
+theorem covib_second_difference_and_intervals_matches_derived :
+    (∀ (ω_e ω_e_x_e : ℝ) (v : ℕ),
+      covib_dunhamInterval ω_e ω_e_x_e v - covib_dunhamInterval ω_e ω_e_x_e (v + 1) =
+        2 * ω_e_x_e) ∧
+    covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 0 = 214323696 / 100000 ∧
+    covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 1 = 211666034 / 100000 ∧
+    covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 0 -
+      covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 1 =
+        2 * (1328831 / 100000) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro ω_e ω_e_x_e v
+    unfold covib_dunhamInterval
+    push_cast
+    ring
+  · unfold covib_dunhamInterval; norm_num
+  · unfold covib_dunhamInterval; norm_num
+  · unfold covib_dunhamInterval; norm_num
+
+/-- **Universal n-step harmonic ratio, zero-point energy, and harmonic-band miss margin match derived formulas.**
+    Proves that for every `n : ℕ` and `ω ≠ 0`, the harmonic oscillator has zero-point
+    energy `HO_level ω 0 = ω / 2` and unit adjacent interval ratio
+    `(HO_level ω (n + 2) - HO_level ω (n + 1)) / (HO_level ω (n + 1) - HO_level ω n) = 1`,
+    while the measured ¹²C¹⁶O ratio misses the `[0.999, 1.001]` lower edge `0.999` by
+    a margin in `(0.0114, 0.0115)`. -/
+theorem covib_harmonic_ladder_and_miss_margin_matches_derived :
+    (∀ ω : ℝ, HO_level ω 0 = ω / 2) ∧
+    (∀ (ω : ℝ) (n : ℕ), ω ≠ 0 →
+      (HO_level ω (n + 2) - HO_level ω (n + 1)) / (HO_level ω (n + 1) - HO_level ω n) = 1) ∧
+    (114 / 10000 : ℚ) < 999 / 1000 - co_vibrational_spacing_ratio.value ∧
+    999 / 1000 - co_vibrational_spacing_ratio.value < 115 / 10000 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro ω
+    unfold HO_level
+    ring
+  · intro ω n hω
+    have h1 : HO_level ω (n + 2) - HO_level ω (n + 1) = ω := HO_level_spacing ω (n + 1)
+    have h2 : HO_level ω (n + 1) - HO_level ω n = ω := HO_level_spacing ω n
+    rw [h1, h2, div_self hω]
+  · norm_num [co_vibrational_spacing_ratio]
+  · norm_num [co_vibrational_spacing_ratio]
+
 #check covib_dunhamInterval
 #check covib_dunham_ratio_matches_derived
 #check covib_anharmonic_deficit_matches_derived
+#check covib_second_difference_and_intervals_matches_derived
+#check covib_harmonic_ladder_and_miss_margin_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -335,6 +383,8 @@ local elab "assert_pure_kernel " n:ident : command => do
 assert_pure_kernel co_harmonic_prediction_matches_derived
 assert_pure_kernel covib_dunham_ratio_matches_derived
 assert_pure_kernel covib_anharmonic_deficit_matches_derived
+assert_pure_kernel covib_second_difference_and_intervals_matches_derived
+assert_pure_kernel covib_harmonic_ladder_and_miss_margin_matches_derived
 
 end PhysProof
 

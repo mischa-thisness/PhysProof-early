@@ -290,9 +290,46 @@ theorem empirical_discharge_demo_certificate_matches_derived :
    (demoMeasurement.withinBandQ_one_iff 2 3).mp demoCertificate.evidence,
    demoCertificate.discharge⟩
 
+/-- **Rational window widening and real enclosure composition match derived k-sigma bounds.**
+    Whenever `m.withinBandQ k lo hi` holds with `1 ≤ k` and a rational outer window
+    satisfies `lo' ≤ lo` and `hi ≤ hi'`, `m` also satisfies `m.withinBandQ k lo' hi'`,
+    `m.withinBandQ 1 lo' hi'`, and `m.consistentWith (Set.Icc L H)` for any real
+    enclosure `L ≤ (lo' : ℝ)` and `(hi' : ℝ) ≤ H`. -/
+theorem empirical_discharge_enclosure_monotonicity_matches_derived
+    (m : Measurement) {k lo hi lo' hi' : ℚ} {L H : ℝ}
+    (hk : 1 ≤ k) (hlo : lo' ≤ lo) (hhi : hi ≤ hi')
+    (hL : L ≤ (lo' : ℝ)) (hH : (hi' : ℝ) ≤ H)
+    (hband : m.withinBandQ k lo hi) :
+    m.withinBandQ k lo' hi' ∧
+    m.withinBandQ 1 lo' hi' ∧
+    m.consistentWith (Set.Icc L H) := by
+  have hk' : m.withinBandQ k lo' hi' := by
+    unfold Measurement.withinBandQ at hband ⊢
+    exact ⟨by linarith [hband.1], by linarith [hband.2]⟩
+  have h1' : m.withinBandQ 1 lo' hi' :=
+    (empirical_discharge_k_sigma_monotonicity_matches_derived m le_rfl hk hk').1
+  exact ⟨hk', h1', Measurement.consistentWith_of_withinBandQ_enclosure m lo' hi' hL hH h1'⟩
+
+/-- **Demo certificate critical k-sigma threshold and discriminating slack margin match derived values.**
+    Verifies that `demoMeasurement` remains inside `[2, 3]` up to the exact critical
+    multiplier `k = 21/10` (`2.1σ`, where `value - k * uncertainty = 2`), fails at `k = 3`,
+    and satisfies the `demoCertificate` discriminating slack bound with exact margin `1/5`. -/
+theorem empirical_discharge_demo_critical_sigma_matches_derived :
+    demoMeasurement.value - (21 / 10) * demoMeasurement.uncertainty = 2 ∧
+    demoMeasurement.withinBandQ (21 / 10) 2 3 ∧
+    ¬ demoMeasurement.withinBandQ 3 2 3 ∧
+    demoCertificate.slackFactor * (2 * demoMeasurement.uncertainty) -
+      (demoCertificate.hi - demoCertificate.lo) = 1 / 5 := by
+  refine ⟨by unfold demoMeasurement; norm_num,
+          by unfold Measurement.withinBandQ demoMeasurement; norm_num,
+          by unfold Measurement.withinBandQ demoMeasurement; norm_num,
+          by unfold demoCertificate demoMeasurement; norm_num⟩
+
 #check @empirical_discharge_window_consistency_matches_derived
 #check @empirical_discharge_k_sigma_monotonicity_matches_derived
 #check @empirical_discharge_demo_certificate_matches_derived
+#check @empirical_discharge_enclosure_monotonicity_matches_derived
+#check @empirical_discharge_demo_critical_sigma_matches_derived
 
 end PhysProof
 
@@ -307,6 +344,8 @@ assert_no_sorry EmpiricalDischarge.discharge
 assert_no_sorry empirical_discharge_window_consistency_matches_derived
 assert_no_sorry empirical_discharge_k_sigma_monotonicity_matches_derived
 assert_no_sorry empirical_discharge_demo_certificate_matches_derived
+assert_no_sorry empirical_discharge_enclosure_monotonicity_matches_derived
+assert_no_sorry empirical_discharge_demo_critical_sigma_matches_derived
 assert_pure_kernel Measurement.withinBandQ_one_iff
 assert_pure_kernel Measurement.consistentWith_of_withinBandQ_enclosure
 assert_pure_kernel EmpiricalDischarge.discharge
@@ -314,5 +353,7 @@ assert_pure_kernel EmpiricalDischarge.falsifier
 assert_pure_kernel empirical_discharge_window_consistency_matches_derived
 assert_pure_kernel empirical_discharge_k_sigma_monotonicity_matches_derived
 assert_pure_kernel empirical_discharge_demo_certificate_matches_derived
+assert_pure_kernel empirical_discharge_enclosure_monotonicity_matches_derived
+assert_pure_kernel empirical_discharge_demo_critical_sigma_matches_derived
 end PhysProof
 -- ============================================================
