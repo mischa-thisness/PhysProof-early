@@ -587,10 +587,144 @@ theorem lamb_shift_uehling_decomposition_matches_derived :
   rw [Set.mem_Icc]
   constructor <;> linarith [hdecomp, hband.1, hband.2, hueh.1, hueh.2]
 
+/-- Order-`α(Zα)⁵ m_e c²` relativistic binding correction to the `2S_{1/2}`
+    Lamb shift (Baranger, Bethe & Feynman 1953; Karplus, Klein & Schwinger 1952;
+    Wichmann & Kroll 1956):
+    `α⁴ · Ry_MHz · (427/384 − (1/2) ln 2) ≈ +7.14 MHz`,
+    where `π` cancels between the loop factor `α/π` and the `4π` relativistic
+    wavefunction factor. -/
+noncomputable def lamb_w6_bbfShift2S_MHz : ℝ :=
+  ((137035999 : ℝ) / 1000000)⁻¹ ^ 4 * 3289841960 *
+    (427 / 384 - Real.log 2 / 2)
+
+/-- Two-term (`α(Zα)⁴ + α(Zα)⁵`) `2S_{1/2} - 2P_{1/2}` Lamb shift in MHz,
+    combining `lambShiftOneLoop2S2P_MHz` with `lamb_w6_bbfShift2S_MHz`. -/
+noncomputable def lamb_w6_twoTerm2S2P_MHz : ℝ :=
+  lambShiftOneLoop2S2P_MHz + lamb_w6_bbfShift2S_MHz
+
+/-- Adding the derived order-`α(Zα)⁵` Baranger-Bethe-Feynman shift
+    (`lamb_w6_bbfShift2S_MHz ∈ [7, 7.5]` MHz) to `lambShiftOneLoop2S2P_MHz`
+    places `lamb_w6_twoTerm2S2P_MHz` inside both `LambShiftTest.theoreticalBound`
+    and `LambShiftQedPredictionTest.theoreticalBound` (`[1050, 1065]` MHz) and
+    tightens the residual against both `lamb_shift_2s_2p` and
+    `lamb_shift_qed_prediction` from `< 8` MHz to `< 4` MHz. -/
+theorem lamb_w6_bbf_relativistic_shift_matches_derived :
+    lamb_w6_bbfShift2S_MHz ∈ Set.Icc (7 : ℝ) (15 / 2) ∧
+    lamb_w6_twoTerm2S2P_MHz ∈
+      TestablePrediction.theoreticalBound (alpha := LambShiftTest) ∧
+    |(lamb_shift_2s_2p.value : ℝ) - lamb_w6_twoTerm2S2P_MHz| < 4 ∧
+    |(lamb_shift_qed_prediction.value : ℝ) - lamb_w6_twoTerm2S2P_MHz| < 4 := by
+  have h2l := Real.log_two_gt_d9
+  have h2u := Real.log_two_lt_d9
+  have hbbf : lamb_w6_bbfShift2S_MHz ∈ Set.Icc (7 : ℝ) (15 / 2) := by
+    rw [Set.mem_Icc]
+    unfold lamb_w6_bbfShift2S_MHz
+    rw [show ((137035999 : ℝ) / 1000000)⁻¹ = 1000000 / 137035999 by norm_num]
+    constructor <;> linarith
+  have h1 := lamb_shift_one_loop_window_matches_derived
+  have h2P := h1.1
+  have h2S_lo : (1038 : ℝ) ≤ lambShiftLeadingOrder_MHz := by
+    have hπu := Real.pi_lt_d6
+    have h3π : (0 : ℝ) < 3 * Real.pi := by positivity
+    have hsplit : Real.log ((137035999 : ℝ) / 1000000) =
+        Real.log ((137035999 : ℝ) / 128000000) + 7 * Real.log 2 := by
+      rw [show ((137035999 : ℝ) / 1000000) = (137035999 / 128000000) * 2 ^ 7 by norm_num,
+          Real.log_mul (by norm_num) (by positivity), Real.log_pow]
+      push_cast; ring
+    have hlo : (9035999 / 137035999 : ℝ) ≤ Real.log ((137035999 : ℝ) / 128000000) := by
+      have h := Real.one_sub_inv_le_log_of_pos
+        (x := ((137035999 : ℝ) / 128000000)) (by norm_num)
+      have hinv : (((137035999 : ℝ) / 128000000))⁻¹ = 128000000 / 137035999 := by norm_num
+      rw [hinv] at h
+      linarith
+    have hLlo : (4917969 / 1000000 : ℝ) ≤ Real.log ((137035999 : ℝ) / 1000000) := by
+      rw [hsplit]; nlinarith
+    unfold lambShiftLeadingOrder_MHz
+    rw [show ((137035999 : ℝ) / 1000000)⁻¹ = 1000000 / 137035999 by norm_num]
+    simp only [betheLog2S]
+    push_cast
+    rw [div_mul_eq_mul_div, div_mul_eq_mul_div, le_div_iff₀ h3π]
+    nlinarith
+  have h2S_hi : lambShiftLeadingOrder_MHz ≤ 1041 := lambShiftLeadingOrder_band.2
+  have h1loop_lo : (1050 : ℝ) ≤ lambShiftOneLoop2S2P_MHz := by
+    unfold lambShiftOneLoop2S2P_MHz
+    linarith [h2S_lo, h2P.2]
+  have h1loop_hi : lambShiftOneLoop2S2P_MHz ≤ 1054 := by
+    unfold lambShiftOneLoop2S2P_MHz
+    linarith [h2S_hi, h2P.1]
+  have hmeas : (lamb_shift_2s_2p.value : ℝ) = 1057845 / 1000 := by
+    simp [lamb_shift_2s_2p]
+  have hqed : (lamb_shift_qed_prediction.value : ℝ) = 1057833 / 1000 := by
+    simp [lamb_shift_qed_prediction]
+  refine ⟨hbbf, ?_, ?_, ?_⟩
+  · change lamb_w6_twoTerm2S2P_MHz ∈ Set.Icc (1050 : ℝ) 1065
+    rw [Set.mem_Icc]
+    unfold lamb_w6_twoTerm2S2P_MHz
+    constructor <;> linarith [h1loop_lo, h1loop_hi, hbbf.1, hbbf.2]
+  · rw [abs_lt, hmeas]
+    unfold lamb_w6_twoTerm2S2P_MHz
+    constructor <;> linarith [h1loop_lo, h1loop_hi, hbbf.1, hbbf.2]
+  · rw [abs_lt, hqed]
+    unfold lamb_w6_twoTerm2S2P_MHz
+    constructor <;> linarith [h1loop_lo, h1loop_hi, hbbf.1, hbbf.2]
+
+/-- The `2S_{1/2}` electron self-energy alone (`lambShiftSelfEnergy2S_MHz > 1065` MHz)
+    overshoots the `LambShiftTest` window `[1050, 1065]` MHz, and the negative
+    Uehling vacuum-polarization shift (`lambShiftUehling2S_MHz < -27` MHz)
+    combined with `-lambShift2P12_MHz` restores the full one-loop splitting
+    `lambShiftOneLoop2S2P_MHz = lambShiftSelfEnergy2S_MHz + lambShiftUehling2S_MHz - lambShift2P12_MHz`
+    into `LambShiftQedPredictionTest.theoreticalBound`. -/
+theorem lamb_w6_self_energy_uehling_window_matches_derived :
+    lambShiftOneLoop2S2P_MHz =
+      lambShiftSelfEnergy2S_MHz + lambShiftUehling2S_MHz - lambShift2P12_MHz ∧
+    lambShiftSelfEnergy2S_MHz ∉
+      TestablePrediction.theoreticalBound (alpha := LambShiftTest) ∧
+    lambShiftOneLoop2S2P_MHz ∈
+      TestablePrediction.theoreticalBound (alpha := LambShiftQedPredictionTest) ∧
+    TestablePrediction.isConsistent (alpha := LambShiftQedPredictionTest) := by
+  have hdecomp := lamb_shift_uehling_decomposition_matches_derived
+  have h1loop := lamb_shift_one_loop_window_matches_derived
+  have hSE_gt : (1065 : ℝ) < lambShiftSelfEnergy2S_MHz := by
+    have hπu := Real.pi_lt_d6
+    have h2l := Real.log_two_gt_d9
+    have h3π : (0 : ℝ) < 3 * Real.pi := by positivity
+    have hsplit : Real.log ((137035999 : ℝ) / 1000000) =
+        Real.log ((137035999 : ℝ) / 128000000) + 7 * Real.log 2 := by
+      rw [show ((137035999 : ℝ) / 1000000) = (137035999 / 128000000) * 2 ^ 7 by norm_num,
+          Real.log_mul (by norm_num) (by positivity), Real.log_pow]
+      push_cast; ring
+    have hlo : (9035999 / 137035999 : ℝ) ≤ Real.log ((137035999 : ℝ) / 128000000) := by
+      have h := Real.one_sub_inv_le_log_of_pos
+        (x := ((137035999 : ℝ) / 128000000)) (by norm_num)
+      have hinv : (((137035999 : ℝ) / 128000000))⁻¹ = 128000000 / 137035999 := by norm_num
+      rw [hinv] at h
+      linarith
+    have hLlo : (4917969 / 1000000 : ℝ) ≤ Real.log ((137035999 : ℝ) / 1000000) := by
+      rw [hsplit]; nlinarith
+    unfold lambShiftSelfEnergy2S_MHz
+    rw [show ((137035999 : ℝ) / 1000000)⁻¹ = 1000000 / 137035999 by norm_num]
+    simp only [betheLog2S]
+    push_cast
+    rw [div_mul_eq_mul_div, div_mul_eq_mul_div, lt_div_iff₀ h3π]
+    nlinarith
+  refine ⟨?_, ?_, h1loop.2.1, lambShiftQedPredictionTest_consistent⟩
+  · unfold lambShiftOneLoop2S2P_MHz
+    linarith [hdecomp.1]
+  · change ¬ (lambShiftSelfEnergy2S_MHz ∈ Set.Icc (1050 : ℝ) 1065)
+    rw [Set.mem_Icc]
+    intro hmem
+    linarith [hmem.2, hSE_gt]
+
 #check lamb_shift_one_loop_window_matches_derived
 #check lamb_shift_uehling_decomposition_matches_derived
+#check lamb_w6_bbfShift2S_MHz
+#check lamb_w6_twoTerm2S2P_MHz
+#check lamb_w6_bbf_relativistic_shift_matches_derived
+#check lamb_w6_self_energy_uehling_window_matches_derived
 
 assert_pure_kernel lamb_shift_one_loop_window_matches_derived
 assert_pure_kernel lamb_shift_uehling_decomposition_matches_derived
+assert_pure_kernel lamb_w6_bbf_relativistic_shift_matches_derived
+assert_pure_kernel lamb_w6_self_energy_uehling_window_matches_derived
 
 end PhysProof
