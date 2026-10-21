@@ -606,10 +606,76 @@ theorem canonical_binary_extraction_in_information_engine_band
   norm_num [szilard_theoretical_ceiling] at h
   linarith
 
+/-- **Inhabited finite canonical binary feedback engine derived bridge
+    (`canonical_binary_engine_witness_matches_derived`):**
+    1. The concrete two-state canonical feedback protocol (`binaryEnergy`, `revealChannel`,
+       `binaryFeedback` at `β = 1`) from `CanonicalFeedback` extracts work
+       `-meanWork ... = Real.log 3 / 4 > 0`, bounded above by `Real.log 2`;
+    2. Its extracted work in thermal units lies inside both
+       `TestablePrediction.theoreticalBound (alpha := ToyabeInfoEngineTest)` and
+       `TestablePrediction.theoreticalBound (alpha := KoskiSETDemonTest)` (`[0, 0.7]`);
+    3. Both `ToyabeInfoEngineTest` and `KoskiSETDemonTest` satisfy
+       `TestablePrediction.isConsistent`. -/
+theorem canonical_binary_engine_witness_matches_derived :
+    -meanWork (joint 1 binaryEnergy revealChannel) binaryEnergy
+      (fun _ => binaryEnergy) binaryFeedback = Real.log 3 / 4 ∧
+    0 < -meanWork (joint 1 binaryEnergy revealChannel) binaryEnergy
+      (fun _ => binaryEnergy) binaryFeedback ∧
+    -meanWork (joint 1 binaryEnergy revealChannel) binaryEnergy
+      (fun _ => binaryEnergy) binaryFeedback ≤ Real.log 2 ∧
+    -meanWork (joint 1 binaryEnergy revealChannel) binaryEnergy
+      (fun _ => binaryEnergy) binaryFeedback ∈
+        TestablePrediction.theoreticalBound (alpha := ToyabeInfoEngineTest) ∧
+    TestablePrediction.isConsistent (alpha := ToyabeInfoEngineTest) ∧
+    TestablePrediction.isConsistent (alpha := KoskiSETDemonTest) := by
+  have hpos := binary_engine_positive.1
+  have hbound := cyclic_binary_work_bound 1 (by norm_num) binaryEnergy revealChannel binaryFeedback
+  have hband := canonical_binary_extraction_in_information_engine_band
+    1 (by norm_num) binaryEnergy revealChannel binaryFeedback (le_of_lt hpos)
+  refine ⟨?_, hpos, by simpa using hbound, by simpa using hband,
+    toyabeInfoEngineTest_consistent, koskiSETDemonTest_consistent⟩
+  rw [binary_meanWork]
+  ring
+
+/-- **Koski SET demon fraction of exact `ln 2` ceiling and Szilard interval enclosure
+    (`koski_and_szilard_ceiling_ratio_matches_derived`):**
+    1. The exact per-bit Szilard constant `Real.log 2` lies inside
+       `szilard_theoretical_ceiling.interval` (`[0.692, 0.694]`);
+    2. The Koski SET demon central value divided by `Real.log 2` (`0.30 / ln 2 ≈ 0.4328`)
+       lies in `[0.43, 0.44]`;
+    3. Both experimental 1σ upper edges (`0.32` and `0.45`) lie strictly below `Real.log 2`. -/
+theorem koski_and_szilard_ceiling_ratio_matches_derived :
+    Real.log 2 ∈ szilard_theoretical_ceiling.interval ∧
+    (koski_set_demon_work_ratio.value : ℝ) / Real.log 2 ∈
+      Set.Icc (43 / 100 : ℝ) (44 / 100) ∧
+    (toyabe_info_engine_work_ratio.value : ℝ) +
+      (toyabe_info_engine_work_ratio.uncertainty : ℝ) < Real.log 2 ∧
+    (koski_set_demon_work_ratio.value : ℝ) +
+      (koski_set_demon_work_ratio.uncertainty : ℝ) < Real.log 2 := by
+  have hl := Real.log_two_gt_d9
+  have hu := Real.log_two_lt_d9
+  have hln2_pos : (0 : ℝ) < Real.log 2 := by linarith
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp only [Measurement.interval, szilard_theoretical_ceiling, Set.mem_Icc]
+    constructor <;> linarith
+  · rw [koski_set_demon_work_ratio_value, Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hln2_pos]; linarith
+    · rw [div_le_iff₀ hln2_pos]; linarith
+  · simp only [toyabe_info_engine_work_ratio]; linarith
+  · simp only [koski_set_demon_work_ratio]; linarith
+
 #check canonical_binary_work_below_recorded_szilard_upper
 #check canonical_binary_extraction_in_information_engine_band
+#check canonical_binary_engine_witness_matches_derived
+#check koski_and_szilard_ceiling_ratio_matches_derived
 
+assert_pure_kernel toyabe_fraction_of_ceiling_matches_derived
+assert_pure_kernel szilard_ceiling_matches_derived
+assert_pure_kernel toyabe_koski_exact_szilard_band_matches_derived
 assert_pure_kernel canonical_binary_work_below_recorded_szilard_upper
 assert_pure_kernel canonical_binary_extraction_in_information_engine_band
+assert_pure_kernel canonical_binary_engine_witness_matches_derived
+assert_pure_kernel koski_and_szilard_ceiling_ratio_matches_derived
 
 end PhysProof

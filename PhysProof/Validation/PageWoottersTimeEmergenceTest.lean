@@ -609,12 +609,99 @@ theorem pw_time_internal_stationarity_matches_derived :
   simp only [TestablePrediction.theoreticalBound, Set.mem_Icc]
   constructor <;> norm_num
 
+/-- **Derived Page–Wootters rest-photon probability conservation and quadrature clock reading
+    (`pw_time_quadrature_and_conservation_matches_derived`):**
+    1. At every clock angle `θ_C : ℝ`, summing `pw_time_malusProb` over orthogonal rest-photon
+       polarizations `θ_R` and `θ_R + π` yields `(page_wootters_qm_ceiling.value : ℝ) = 1`;
+    2. At aligned clock reading `θ_R = θ_C`, `pw_time_malusProb θ_C θ_C` lies in
+       `page_wootters_qm_ceiling.interval` (`[1, 1]`), and at orthogonal reading
+       `θ_R = θ_C + π`, `pw_time_malusProb (θ_C + π) θ_C = 0`;
+    3. At quadrature clock displacement `θ_R = θ_C + π/2`, `pw_time_malusProb (θ_C + π/2) θ_C = 1/2`,
+       matching the lower endpoint of `TestablePrediction.theoreticalBound (alpha := Moreva2014ExternalVisibilityTest)`. -/
+theorem pw_time_quadrature_and_conservation_matches_derived :
+    (∀ θ_R θ_C : ℝ,
+      pw_time_malusProb θ_R θ_C + pw_time_malusProb (θ_R + Real.pi) θ_C =
+        (page_wootters_qm_ceiling.value : ℝ)) ∧
+    (∀ θ_C : ℝ, pw_time_malusProb θ_C θ_C ∈ page_wootters_qm_ceiling.interval) ∧
+    (∀ θ_C : ℝ, pw_time_malusProb (θ_C + Real.pi) θ_C = 0) ∧
+    (∀ θ_C : ℝ,
+      pw_time_malusProb (θ_C + Real.pi / 2) θ_C ∈
+        TestablePrediction.theoreticalBound (alpha := Moreva2014ExternalVisibilityTest)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro θ_R θ_C
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [show θ_R + Real.pi - θ_C = (θ_R - θ_C) + Real.pi by ring,
+        Real.cos_add_pi, page_wootters_qm_ceiling_value]
+    ring
+  · intro θ_C
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [sub_self, Real.cos_zero]
+    simp [Measurement.interval, page_wootters_qm_ceiling]
+  · intro θ_C
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [add_sub_cancel_left, Real.cos_pi]
+    ring
+  · intro θ_C
+    change pw_time_malusProb (θ_C + Real.pi / 2) θ_C ∈ Set.Icc (5 / 10 : ℝ) 1
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [add_sub_cancel_left, Real.cos_pi_div_two]
+    simp only [Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- **Derived partially-decohered Moreva 2014 visibility contrast and dual-interval enclosure
+    (`pw_time_decohered_visibility_envelope_matches_derived`):**
+    1. Weighting the singlet correlation `quantumCorrelation_singlet` by the measured
+       external visibility `V = (moreva_2014_external_visibility.value : ℝ)` yields a
+       conditional fringe contrast identically equal to `V` at every clock angle `θ : ℝ`,
+       which lies inside both `moreva_2014_external_visibility.interval` and
+       `TestablePrediction.theoreticalBound (alpha := Moreva2014ExternalVisibilityTest)`;
+    2. Both `moreva_2014_external_visibility.interval` (`[0.75, 0.95]`) and
+       `moreva_2014_internal_stationarity_fidelity.interval` (`[0.90, 1.00]`) are subsets of
+       `TestablePrediction.theoreticalBound (alpha := Moreva2014InternalStationarityTest)` (`[0.7, 1.0]`). -/
+theorem pw_time_decohered_visibility_envelope_matches_derived :
+    (∀ θ : ℝ,
+      (1 - (moreva_2014_external_visibility.value : ℝ) *
+          quantumCorrelation_singlet θ θ) / 2 -
+        (1 - (moreva_2014_external_visibility.value : ℝ) *
+          quantumCorrelation_singlet (θ + Real.pi) θ) / 2 =
+        (moreva_2014_external_visibility.value : ℝ)) ∧
+    ((1 - (moreva_2014_external_visibility.value : ℝ) *
+        quantumCorrelation_singlet 0 0) / 2 -
+      (1 - (moreva_2014_external_visibility.value : ℝ) *
+        quantumCorrelation_singlet Real.pi 0) / 2) ∈
+      moreva_2014_external_visibility.interval ∧
+    moreva_2014_external_visibility.interval ⊆
+      TestablePrediction.theoreticalBound (alpha := Moreva2014InternalStationarityTest) ∧
+    moreva_2014_internal_stationarity_fidelity.interval ⊆
+      TestablePrediction.theoreticalBound (alpha := Moreva2014InternalStationarityTest) := by
+  have hV : ∀ θ : ℝ,
+      (1 - (moreva_2014_external_visibility.value : ℝ) *
+          quantumCorrelation_singlet θ θ) / 2 -
+        (1 - (moreva_2014_external_visibility.value : ℝ) *
+          quantumCorrelation_singlet (θ + Real.pi) θ) / 2 =
+        (moreva_2014_external_visibility.value : ℝ) := by
+    intro θ
+    unfold quantumCorrelation_singlet
+    rw [sub_self, add_sub_cancel_left, Real.cos_zero, Real.cos_pi]
+    ring
+  refine ⟨hV, ?_, ?_, moreva2014InternalStationarityTest_consistent⟩
+  · have h0 := hV 0
+    rw [zero_add] at h0
+    rw [h0]
+    exact moreva_2014_external_visibility.value_mem_interval
+  · change moreva_2014_external_visibility.consistentWith (Set.Icc (7 / 10) 1)
+    rw [Measurement.consistentWith_Icc_iff]
+    refine ⟨?_, ?_⟩ <;> simp [moreva_2014_external_visibility] <;> norm_num
+
 #check pw_time_malusProb
 #check pw_time_malus_visibility_matches_derived
 #check pw_time_internal_stationarity_matches_derived
+#check pw_time_quadrature_and_conservation_matches_derived
+#check pw_time_decohered_visibility_envelope_matches_derived
 assert_pure_kernel page_wootters_ceiling_matches_derived
 assert_pure_kernel pw_time_malus_visibility_matches_derived
 assert_pure_kernel pw_time_internal_stationarity_matches_derived
+assert_pure_kernel pw_time_quadrature_and_conservation_matches_derived
+assert_pure_kernel pw_time_decohered_visibility_envelope_matches_derived
 
 end PhysProof
-
