@@ -648,8 +648,72 @@ theorem cp_viol_cabibbo_power_scaling_matches_derived :
     simp [ckm_vus]
     norm_num
 
+/-- **Derived `2×2` Cabibbo-sector unitarity conservation, vanishing 2-generation CP phase, and PDG hierarchy lock.**
+    For every `U ∈ U(2)`, proves the exact two-generation first-row conservation law
+    `‖U₀₀‖² + ‖U₀₁‖² = 1` alongside the vanishing two-generation Jarlskog quartet
+    (`two_generation_jarlskog_vanishes`), and connects this to the exact rational
+    PDG 2022 first-row partial sum (`ckm_row1_sum_sq_value_eq`), the strict Cabibbo
+    hierarchy (`ckm_hierarchy`), and the falsification of CP-conserving bounds
+    (`cp_conserving_falsified`). -/
+theorem cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_derived :
+    (∀ U : Matrix.unitaryGroup (Fin 2) ℂ,
+      ‖(U : Matrix (Fin 2) (Fin 2) ℂ) 0 0‖ ^ 2 +
+        ‖(U : Matrix (Fin 2) (Fin 2) ℂ) 0 1‖ ^ 2 = 1 ∧
+      ((U : Matrix (Fin 2) (Fin 2) ℂ) 0 0 * (U : Matrix (Fin 2) (Fin 2) ℂ) 1 1 *
+        star ((U : Matrix (Fin 2) (Fin 2) ℂ) 0 1) *
+        star ((U : Matrix (Fin 2) (Fin 2) ℂ) 1 0)).im = 0) ∧
+    ckm_row1_sum_sq.value = 9999829225 / 10000000000 ∧
+    ((ckm_vcb.value : ℝ) < ckm_vus.value ∧ (ckm_vus.value : ℝ) < ckm_vud.value) ∧
+    ¬ jarlskog_invariant.consistentWith (Set.Icc (0 : ℝ) (1 / 10000000)) := by
+  refine ⟨fun U => ⟨?_, two_generation_jarlskog_vanishes U⟩,
+    ckm_row1_sum_sq_value_eq, ckm_hierarchy, cp_conserving_falsified⟩
+  have h : (U : Matrix (Fin 2) (Fin 2) ℂ) * star (U : Matrix (Fin 2) (Fin 2) ℂ) = 1 :=
+    Matrix.mem_unitaryGroup_iff.mp U.2
+  have h00 := congrFun (congrFun h 0) 0
+  rw [Matrix.mul_apply, Matrix.one_apply_eq] at h00
+  have key : (((∑ j : Fin 2, ‖(U : Matrix (Fin 2) (Fin 2) ℂ) 0 j‖ ^ 2 : ℝ)) : ℂ) = 1 := by
+    rw [Complex.ofReal_sum, ← h00]
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    rw [Matrix.star_apply, Complex.ofReal_pow]
+    exact (Complex.mul_conj' ((U : Matrix (Fin 2) (Fin 2) ℂ) 0 k)).symm
+  have hreal : (∑ j : Fin 2, ‖(U : Matrix (Fin 2) (Fin 2) ℂ) 0 j‖ ^ 2) = 1 := by
+    exact_mod_cast key
+  simpa [Fin.sum_univ_two] using hreal
+
+/-- Leading Wolfenstein Jarlskog scale `|V_ud| · |V_us| · |V_cb|² ≈ A² λ⁴` built
+    from the three measured CKM magnitudes. -/
+noncomputable def cp_viol_w6_wolfensteinJMax : ℝ :=
+  (ckm_vud.value : ℝ) * (ckm_vus.value : ℝ) * (ckm_vcb.value : ℝ) ^ 2
+
+/-- **Derived Wolfenstein Jarlskog scale envelope, step-ratio suppression, and 1σ CP floor lock.**
+    Proves that `jarlskog_invariant.value` sits strictly below the Wolfenstein
+    product scale `cp_viol_w6_wolfensteinJMax = |V_ud| |V_us| |V_cb|² ∈ [3.8 × 10⁻⁴, 3.9 × 10⁻⁴]`,
+    that the second-to-first off-diagonal step ratio satisfies
+    `|V_cb| / |V_us| < |V_us| / |V_ud|`, that the 1σ lower edge of `J` is
+    `2.93 × 10⁻⁵`, and that both `CKMUnitarityTest` and `JarlskogCPTest` are consistent. -/
+theorem cp_viol_w6_wolfenstein_jarlskog_scale_and_hierarchy_matches_derived :
+    (jarlskog_invariant.value : ℝ) < cp_viol_w6_wolfensteinJMax ∧
+    cp_viol_w6_wolfensteinJMax ∈ Set.Icc (38 / 10 ^ 5 : ℝ) (39 / 10 ^ 5) ∧
+    (ckm_vcb.value : ℝ) / (ckm_vus.value : ℝ) <
+      (ckm_vus.value : ℝ) / (ckm_vud.value : ℝ) ∧
+    (jarlskog_invariant.value : ℝ) - jarlskog_invariant.uncertainty =
+      293 / 10000000 ∧
+    TestablePrediction.isConsistent (alpha := CKMUnitarityTest) ∧
+    TestablePrediction.isConsistent (alpha := JarlskogCPTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ckmUnitarityTest_consistent, jarlskogCPTest_consistent⟩
+  · unfold cp_viol_w6_wolfensteinJMax
+    simp [jarlskog_invariant, ckm_vud, ckm_vus, ckm_vcb]; norm_num
+  · unfold cp_viol_w6_wolfensteinJMax
+    rw [Set.mem_Icc]
+    simp [ckm_vud, ckm_vus, ckm_vcb]; norm_num
+  · simp [ckm_vud, ckm_vus, ckm_vcb]; norm_num
+  · simp [jarlskog_invariant]; norm_num
+
 #check cp_viol_vub_sq_unitarity_deficit_matches_derived
 #check cp_viol_cabibbo_power_scaling_matches_derived
+#check cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_derived
+#check cp_viol_w6_wolfensteinJMax
+#check cp_viol_w6_wolfenstein_jarlskog_scale_and_hierarchy_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -665,6 +729,8 @@ assert_pure_kernel ckm_unitarity_row1_matches_derived
 assert_pure_kernel three_generations_required_matches_derived
 assert_pure_kernel cp_viol_vub_sq_unitarity_deficit_matches_derived
 assert_pure_kernel cp_viol_cabibbo_power_scaling_matches_derived
+assert_pure_kernel cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_derived
+assert_pure_kernel cp_viol_w6_wolfenstein_jarlskog_scale_and_hierarchy_matches_derived
 
 end PhysProof
 

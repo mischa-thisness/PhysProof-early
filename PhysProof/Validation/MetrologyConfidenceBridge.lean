@@ -150,6 +150,31 @@ theorem met_conf_w6_unrestricted_alias_equivalence_matches_derived
       Real.pi/2 ∉ phaseBranch :=
   ⟨unrestricted_alias n eps delta s, alias_outside_branch⟩
 
+/-- Derived branch injectivity, central inverse zero, and exact nominal fringe extrema on [-π/8, π/8]. -/
+theorem met_conf_s987_branch_injectivity_and_fringe_endpoints_matches_derived :
+    Set.InjOn detectorProbability phaseBranch ∧
+    inversePhase (3 / 16) = 0 ∧
+    detectorProbability (-Real.pi / 8) = 27 / 800 ∧
+    detectorProbability (Real.pi / 8) = 273 / 800 := by
+  refine ⟨branch_identifiable, by norm_num [inversePhase], ?_, ?_⟩
+  · rw [nominal_fringe, show 4 * (-Real.pi / 8) = -(Real.pi / 2) by ring,
+      Real.sin_neg, Real.sin_pi_div_two]
+    norm_num
+  · rw [nominal_fringe, show 4 * (Real.pi / 8) = Real.pi / 2 by ring,
+      Real.sin_pi_div_two]
+    norm_num
+
+/-- Derived 500-trial calibrated coverage under 0.01 probability tolerance and 16-trial exact central frequency match. -/
+theorem met_conf_s987_calibrated_500_tolerance_and_sample16_matches_derived
+    (p truth : ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1)
+    (htruth : truth ∈ phaseBranch) (hcal : |p - detectorProbability truth| ≤ 1 / 100) :
+    (19 / 20 : ℝ) ≤ eventMass p 500
+      (fun s => truth ∈ confidenceSet detectorProbability phaseBranch 500 (1 / 10) (1 / 100) s) ∧
+    frequency 16 sample16 = 3 / 16 ∧
+    frequency 16 sample16 = detectorProbability 0 :=
+  ⟨coverage_500 p truth hp hp1 htruth hcal, sample16_frequency,
+    sample16_frequency.trans central_calibration.1.symm⟩
+
 example : (19/20 : ℝ) ≤ eventMass (3/16) 500
     (fun s => (0 : ℝ) ∈ confidenceSet detectorProbability phaseBranch 500 (1/10) (1/100) s) := by
   have h0 : (0 : ℝ) ∈ phaseBranch := by
@@ -164,6 +189,8 @@ example : 0 < weight (detectorProbability 0) 16 sample16 := sample16_positive
 #check metrology_coverage_500_matches_derived
 #check met_conf_w6_populated_confidence_discrimination_matches_derived
 #check met_conf_w6_unrestricted_alias_equivalence_matches_derived
+#check met_conf_s987_branch_injectivity_and_fringe_endpoints_matches_derived
+#check met_conf_s987_calibrated_500_tolerance_and_sample16_matches_derived
 assert_pure_kernel nominal_fringe
 assert_pure_kernel branch_angle
 assert_pure_kernel branch_inverse
@@ -179,4 +206,6 @@ assert_pure_kernel metrology_branch_inversion_matches_derived
 assert_pure_kernel metrology_coverage_500_matches_derived
 assert_pure_kernel met_conf_w6_populated_confidence_discrimination_matches_derived
 assert_pure_kernel met_conf_w6_unrestricted_alias_equivalence_matches_derived
+assert_pure_kernel met_conf_s987_branch_injectivity_and_fringe_endpoints_matches_derived
+assert_pure_kernel met_conf_s987_calibrated_500_tolerance_and_sample16_matches_derived
 end PhysProof.MetrologyConfidenceBridge

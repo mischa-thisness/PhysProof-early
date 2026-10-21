@@ -688,6 +688,75 @@ theorem bbn_w5_lithium7_depletion_factor_matches_derived :
     · rw [le_div_iff₀ ho_pos]; linarith [hp.1, ho.2]
     · rw [div_le_iff₀ ho_pos]; linarith [hp.2, ho.1]
 
+/-- Primordial hydrogen (`¹H`) mass fraction `X_p = (1 - r) / (1 + r)` as a
+    function of the freeze-out neutron-to-proton ratio `r = n_n / n_p`, in the
+    standard two-species (`¹H + ⁴He`) BBN approximation where `X_p + Y_p = 1`. -/
+noncomputable def bbn_s987_hydrogenMassFraction (r : ℝ) : ℝ :=
+  (1 - r) / (1 + r)
+
+/-- Primordial helium-to-hydrogen number ratio `y_He = n(⁴He) / n(¹H) = Y_p / (4 (1 - Y_p))`
+    from the `⁴He` mass fraction `Y_p` (4 nucleons per `⁴He` nucleus). -/
+noncomputable def bbn_s987_heliumToHydrogenNumberRatio (Y_p : ℝ) : ℝ :=
+  Y_p / (4 * (1 - Y_p))
+
+/-- Inverse BBN baryon-to-photon relation `Ω_b h² = η₁₀ / 273.9` recovering the
+    physical baryon density from `η₁₀ = 10¹⁰ (n_b / n_γ)`. -/
+noncomputable def bbn_s987_omegaBFromEta10 (eta10 : ℝ) : ℝ :=
+  eta10 / (2739 / 10 : ℝ)
+
+/-- Two-species BBN nucleon mass conservation: for every freeze-out ratio `r`
+    with `1 + r ≠ 0`, `bbn_s987_hydrogenMassFraction r + bbnHeliumMassFraction r = 1`,
+    at `r = 1 / 7` the hydrogen mass fraction is `3 / 4`, and for every
+    `r ∈ [0.138, 0.142]` the derived hydrogen mass fraction lies inside the
+    Aver 2021 complementary 1σ interval `[0.7513, 0.7581]`, with `BBNHelium4Test`
+    consistent. -/
+theorem bbn_s987_hydrogen_helium_mass_conservation_matches_derived :
+    bbn_s987_hydrogenMassFraction (1 / 7) = 3 / 4 ∧
+    (∀ r : ℝ, 1 + r ≠ 0 →
+      bbn_s987_hydrogenMassFraction r + bbnHeliumMassFraction r = 1) ∧
+    (∀ r ∈ Set.Icc (138 / 1000 : ℝ) (142 / 1000),
+      bbn_s987_hydrogenMassFraction r ∈ Set.Icc (7513 / 10000 : ℝ) (7581 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := BBNHelium4Test) := by
+  refine ⟨by unfold bbn_s987_hydrogenMassFraction; norm_num, ?_, ?_, bbnHelium4Test_consistent⟩
+  · intro r hr
+    unfold bbn_s987_hydrogenMassFraction bbnHeliumMassFraction
+    field_simp [hr]
+    ring
+  · intro r hr
+    rw [Set.mem_Icc] at hr
+    unfold bbn_s987_hydrogenMassFraction
+    have hpos : (0 : ℝ) < 1 + r := by linarith [hr.1]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [hr.2]
+    · rw [div_le_iff₀ hpos]; linarith [hr.1]
+
+/-- At the canonical freeze-out helium fraction `Y_p = 1 / 4`, the helium-to-hydrogen
+    number ratio `bbn_s987_heliumToHydrogenNumberRatio (1 / 4)` equals `1 / 12`,
+    every `Y_p ∈ bbn_helium4_observed.interval` (`[0.2419, 0.2487]`) maps into
+    `[0.079, 0.083]`, and `bbn_s987_omegaBFromEta10` inverts `bbnEta10` on
+    `bbn_baryon_density.value`, alongside `BBNDeuteriumTest` consistency. -/
+theorem bbn_s987_helium_number_ratio_and_eta_inversion_matches_derived :
+    bbn_s987_heliumToHydrogenNumberRatio (1 / 4) = 1 / 12 ∧
+    (∀ Y_p ∈ bbn_helium4_observed.interval,
+      bbn_s987_heliumToHydrogenNumberRatio Y_p ∈ Set.Icc (79 / 1000 : ℝ) (83 / 1000)) ∧
+    bbn_s987_omegaBFromEta10 (bbnEta10 (bbn_baryon_density.value : ℝ)) =
+      (bbn_baryon_density.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := BBNDeuteriumTest) := by
+  refine ⟨by unfold bbn_s987_heliumToHydrogenNumberRatio; norm_num, ?_, ?_,
+    bbnDeuteriumTest_consistent⟩
+  · intro Y_p hY
+    rw [Measurement.interval, Set.mem_Icc] at hY
+    simp only [bbn_helium4_observed] at hY
+    unfold bbn_s987_heliumToHydrogenNumberRatio
+    have hpos : (0 : ℝ) < 4 * (1 - Y_p) := by linarith [hY.2]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [hY.1]
+    · rw [div_le_iff₀ hpos]; linarith [hY.2]
+  · unfold bbn_s987_omegaBFromEta10 bbnEta10
+    ring
+
 example : bbnHeliumMassFraction (1 / 7) = 1 / 4 := by
   unfold bbnHeliumMassFraction; norm_num
 
@@ -698,14 +767,21 @@ example : bbn_w5_neutronProtonFromYp (1 / 4) = 1 / 7 := by
 #check bbnEta10
 #check bbn_w5_neutronProtonFromYp
 #check bbn_w5_lithiumDepletionRatio
+#check bbn_s987_hydrogenMassFraction
+#check bbn_s987_heliumToHydrogenNumberRatio
+#check bbn_s987_omegaBFromEta10
 #check bbn_helium4_freezeout_matches_derived
 #check bbn_deuterium_concordance_matches_derived
 #check bbn_w5_helium4_predicted_inversion_matches_derived
 #check bbn_w5_lithium7_depletion_factor_matches_derived
+#check bbn_s987_hydrogen_helium_mass_conservation_matches_derived
+#check bbn_s987_helium_number_ratio_and_eta_inversion_matches_derived
 
 assert_pure_kernel bbn_helium4_freezeout_matches_derived
 assert_pure_kernel bbn_deuterium_concordance_matches_derived
 assert_pure_kernel bbn_w5_helium4_predicted_inversion_matches_derived
 assert_pure_kernel bbn_w5_lithium7_depletion_factor_matches_derived
+assert_pure_kernel bbn_s987_hydrogen_helium_mass_conservation_matches_derived
+assert_pure_kernel bbn_s987_helium_number_ratio_and_eta_inversion_matches_derived
 
 end PhysProof

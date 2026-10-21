@@ -575,6 +575,90 @@ theorem coll_comp_w5_gap_gene_fractional_redundancy_matches_derived :
       (by simp [gapGeneQuadrupletMI]; norm_num)
       (by simp [gapGeneQuadrupletMI]; norm_num)
 
+/-- Real-valued 4-gene gap-code fractional redundancy
+    `R = (I_hb + I_kr + I_gt + I_kni - I_quad) / I_quad`. -/
+noncomputable def coll_comp_s987_gapGeneFractionalRedundancy
+    (i_hb i_kr i_gt i_kni i_quad : ℝ) : ℝ :=
+  (i_hb + i_kr + i_gt + i_kni - i_quad) / i_quad
+
+/-- **Derived `casBroadcastSetup 47` δ-invariance, Holevo/Araki-Lieb classicality, and DKF 1σ disjointness.**
+    For every information-deficit threshold `δ ∈ [0, 1)`, the `N = 47` classical
+    broadcast model has `minSufficientFraction = 1 / 47` and `redundancy = 47`,
+    vanishing empty-fragment mutual information, and universal Holevo and Araki–Lieb
+    bounds across all fragments `F : Finset (Fin 47)`, while `dkfDenseNullAccuracy`
+    and `dkfSparseCodeAccuracy` are strictly disjoint at 1σ with a gap of `21 / 100`. -/
+theorem coll_comp_s987_holevo_delta_invariance_and_dkf_disjoint_matches_derived :
+    (∀ δ : ℝ, 0 ≤ δ → δ < 1 →
+      QuantumDarwinism.minSufficientFraction
+        (QuantumDarwinism.casBroadcastSetup 47) δ = 1 / 47 ∧
+      QuantumDarwinism.redundancy
+        (QuantumDarwinism.casBroadcastSetup 47) δ = 47) ∧
+    QuantumDarwinism.fragmentMutualInfo
+      (QuantumDarwinism.casBroadcastSetup 47) ∅ = 0 ∧
+    (∀ F : Finset (Fin 47),
+      QuantumDarwinism.fragmentMutualInfo
+        (QuantumDarwinism.casBroadcastSetup 47) F ≤
+        (QuantumDarwinism.casBroadcastSetup 47).S_fragment F ∧
+      (QuantumDarwinism.casBroadcastSetup 47).system_entropy -
+        (QuantumDarwinism.casBroadcastSetup 47).S_fragment F ≤
+        (QuantumDarwinism.casBroadcastSetup 47).S_system_fragment F) ∧
+    dkfDenseNullAccuracy.disjointFrom dkfSparseCodeAccuracy ∧
+    (dkfSparseCodeAccuracy.value : ℝ) - dkfSparseCodeAccuracy.uncertainty -
+      ((dkfDenseNullAccuracy.value : ℝ) + dkfDenseNullAccuracy.uncertainty) = 21 / 100 := by
+  refine ⟨?_, QuantumDarwinism.casBroadcast_I_empty 47, ?_, ?_,
+          by norm_num [dkfSparseCodeAccuracy, dkfDenseNullAccuracy]⟩
+  · intro δ hδ0 hδ1
+    refine ⟨?_, ?_⟩
+    · simpa using QuantumDarwinism.casBroadcast_minSufficientFraction 47 (by decide) δ hδ0 hδ1
+    · simpa using QuantumDarwinism.casBroadcast_redundancy 47 (by decide) δ hδ0 hδ1
+  · intro F
+    exact ⟨QuantumDarwinism.casBroadcast_holevo_all 47 F,
+           QuantumDarwinism.casBroadcast_arakiLieb 47 F⟩
+  · apply Measurement.disjointFrom_of_upper_lt_lower
+    norm_num [dkfDenseNullAccuracy, dkfSparseCodeAccuracy]
+
+/-- **Derived 5-interval enclosure of the Drosophila 4-gene fractional redundancy.**
+    At the central values, `coll_comp_s987_gapGeneFractionalRedundancy` equals
+    `35 / 43` (`≈ 0.814`), and across all `(i_hb, i_kr, i_gt, i_kni, i_quad)` in the
+    five 1σ intervals (`[2.22, 2.30]`, `[1.88, 2.02]`, `[1.79, 1.89]`, `[1.70, 1.80]`,
+    `[4.23, 4.37]` bits), the single-gene sum lies in `[7.59, 8.01]` bits and the
+    fractional redundancy is tightly enclosed in `[14 / 19, 42 / 47]` (`[73.68%, 89.36%]`). -/
+theorem coll_comp_s987_gap_gene_interval_redundancy_enclosure_matches_derived :
+    coll_comp_s987_gapGeneFractionalRedundancy
+      (gapGeneHbMI.value : ℝ) (gapGeneKrMI.value : ℝ)
+      (gapGeneGtMI.value : ℝ) (gapGeneKniMI.value : ℝ)
+      (gapGeneQuadrupletMI.value : ℝ) = 35 / 43 ∧
+    (∀ i_hb ∈ gapGeneHbMI.interval,
+      ∀ i_kr ∈ gapGeneKrMI.interval,
+        ∀ i_gt ∈ gapGeneGtMI.interval,
+          ∀ i_kni ∈ gapGeneKniMI.interval,
+            ∀ i_quad ∈ gapGeneQuadrupletMI.interval,
+              i_hb + i_kr + i_gt + i_kni ∈ Set.Icc (759 / 100 : ℝ) (801 / 100) ∧
+              coll_comp_s987_gapGeneFractionalRedundancy
+                i_hb i_kr i_gt i_kni i_quad ∈ Set.Icc (14 / 19 : ℝ) (42 / 47)) := by
+  refine ⟨?_, ?_⟩
+  · unfold coll_comp_s987_gapGeneFractionalRedundancy
+    simp [gapGeneHbMI, gapGeneKrMI, gapGeneGtMI, gapGeneKniMI, gapGeneQuadrupletMI]
+    norm_num
+  · intro i_hb h_hb i_kr h_kr i_gt h_gt i_kni h_kni i_quad h_quad
+    rw [Measurement.interval, Set.mem_Icc] at h_hb h_kr h_gt h_kni h_quad
+    simp only [gapGeneHbMI] at h_hb
+    simp only [gapGeneKrMI] at h_kr
+    simp only [gapGeneGtMI] at h_gt
+    simp only [gapGeneKniMI] at h_kni
+    simp only [gapGeneQuadrupletMI] at h_quad
+    unfold coll_comp_s987_gapGeneFractionalRedundancy
+    have hq_pos : (0 : ℝ) < i_quad := by linarith [h_quad.1]
+    refine ⟨?_, ?_⟩
+    · rw [Set.mem_Icc]
+      constructor <;> linarith [h_hb.1, h_hb.2, h_kr.1, h_kr.2, h_gt.1, h_gt.2, h_kni.1, h_kni.2]
+    · rw [Set.mem_Icc]
+      constructor
+      · rw [le_div_iff₀ hq_pos]
+        linarith [h_hb.1, h_kr.1, h_gt.1, h_kni.1, h_quad.2]
+      · rw [div_le_iff₀ hq_pos]
+        linarith [h_hb.2, h_kr.2, h_gt.2, h_kni.2, h_quad.1]
+
 /-! ## Type checks -/
 
 #check dkfSparseCodeAccuracy
@@ -593,15 +677,20 @@ theorem coll_comp_w5_gap_gene_fractional_redundancy_matches_derived :
 #check gapGeneQuadrupletMI
 #check gapGene_single_exceeds_on_off_bound
 #check gapGene_quadruplet_subadditive_redundancy
+#check coll_comp_s987_gapGeneFractionalRedundancy
 #check coll_comp_cas_broadcast_matches_derived
 #check coll_comp_gap_gene_redundancy_matches_derived
 #check coll_comp_w5_min_fraction_and_interval_separation_matches_derived
 #check coll_comp_w5_gap_gene_fractional_redundancy_matches_derived
+#check coll_comp_s987_holevo_delta_invariance_and_dkf_disjoint_matches_derived
+#check coll_comp_s987_gap_gene_interval_redundancy_enclosure_matches_derived
 
 assert_pure_kernel coll_comp_cas_broadcast_matches_derived
 assert_pure_kernel coll_comp_gap_gene_redundancy_matches_derived
 assert_pure_kernel coll_comp_w5_min_fraction_and_interval_separation_matches_derived
 assert_pure_kernel coll_comp_w5_gap_gene_fractional_redundancy_matches_derived
+assert_pure_kernel coll_comp_s987_holevo_delta_invariance_and_dkf_disjoint_matches_derived
+assert_pure_kernel coll_comp_s987_gap_gene_interval_redundancy_enclosure_matches_derived
 
 end PhysProof
 
@@ -621,10 +710,14 @@ assert_no_sorry coll_comp_cas_broadcast_matches_derived
 assert_no_sorry coll_comp_gap_gene_redundancy_matches_derived
 assert_no_sorry coll_comp_w5_min_fraction_and_interval_separation_matches_derived
 assert_no_sorry coll_comp_w5_gap_gene_fractional_redundancy_matches_derived
+assert_no_sorry coll_comp_s987_holevo_delta_invariance_and_dkf_disjoint_matches_derived
+assert_no_sorry coll_comp_s987_gap_gene_interval_redundancy_enclosure_matches_derived
 assert_pure_kernel coll_comp_cas_broadcast_matches_derived
 assert_pure_kernel coll_comp_gap_gene_redundancy_matches_derived
 assert_pure_kernel coll_comp_w5_min_fraction_and_interval_separation_matches_derived
 assert_pure_kernel coll_comp_w5_gap_gene_fractional_redundancy_matches_derived
+assert_pure_kernel coll_comp_s987_holevo_delta_invariance_and_dkf_disjoint_matches_derived
+assert_pure_kernel coll_comp_s987_gap_gene_interval_redundancy_enclosure_matches_derived
 end PhysProof
 
 

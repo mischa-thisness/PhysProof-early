@@ -156,6 +156,35 @@ theorem cas_res_w6_perturbation_recovery_matches_derived :
   refine ⟨hrec, ?_, ⟨herr.1, herr.2⟩⟩
   norm_num [frequency, stiffness, perturbation]
 
+/-- At the populated control `(I, k, b, g) = (1, 4, 1, 3)` with perturbation
+`perturbation 4 1 3 = 3/4`, the exact frequency ratio is `1/2`, and the signed
+first-order remainder `1 - (3/4)/2 - 1/2 = 1/8` equals the exact algebraic
+remainder `(3/4)² / (2 (1 + √(1 - 3/4))²)` inside `[9/128, 9/32]`. -/
+theorem cas_res_w1_exact_remainder_and_large_shift_matches_derived :
+    frequency 1 (stiffness 4 1 3) / frequency 1 4 = 1 / 2 ∧
+    1 - perturbation 4 1 3 / 2 -
+      frequency 1 (stiffness 4 1 3) / frequency 1 4 = 1 / 8 ∧
+    (perturbation 4 1 3) ^ 2 /
+      (2 * (1 + Real.sqrt (1 - perturbation 4 1 3)) ^ 2) = 1 / 8 ∧
+    (1 / 8 : ℝ) ∈ Set.Icc ((perturbation 4 1 3) ^ 2 / 8) ((perturbation 4 1 3) ^ 2 / 2) := by
+  norm_num [frequency, stiffness, perturbation, Set.mem_Icc]
+
+/-- Shifting the equilibrium force offset from `affineForce (-1) 3` to
+`affineForce (-2) 3` leaves the balanced torque `-stiffness 4 1 3 * x`, resonance
+frequency `1`, and inferred gradient `3` invariant, while moving the normalized
+equilibrium force ratio out of `casimir_force_decca.interval`. -/
+theorem cas_res_w1_affine_offset_invariance_matches_derived (x : ℝ) :
+    torque 4 1 0 (affineForce (-1) 3) x = -stiffness 4 1 3 * x ∧
+    torque 4 1 0 (affineForce (-2) 3) x = torque 4 1 0 (affineForce (-1) 3) x ∧
+    inferredGradient 1 4 1 (frequency 1 (stiffness 4 1 3)) = 3 ∧
+    affineForce (-1) 3 0 / (-1) ∈ casimir_force_decca.interval ∧
+    affineForce (-2) 3 0 / (-1) ∉ casimir_force_decca.interval := by
+  refine ⟨affine_torque 4 1 0 (-1) 3 x,
+    (force_interval_unidentifiable.1 x).symm,
+    cas_res_w6_perturbation_recovery_matches_derived.1, ?_, ?_⟩
+  · norm_num [affineForce, Measurement.interval, casimir_force_decca]
+  · norm_num [affineForce, Measurement.interval, casimir_force_decca]
+
 #check casimir_matches_qft
 #check frequency_error_to_gradient
 #check first_order_readout_error
@@ -163,6 +192,8 @@ theorem cas_res_w6_perturbation_recovery_matches_derived :
 #check casimir_first_order_shift_matches_derived
 #check cas_res_w6_gradient_enclosure_interval_matches_derived
 #check cas_res_w6_perturbation_recovery_matches_derived
+#check cas_res_w1_exact_remainder_and_large_shift_matches_derived
+#check cas_res_w1_affine_offset_invariance_matches_derived
 assert_pure_kernel frequency_error_to_gradient
 assert_pure_kernel first_order_readout_error
 assert_pure_kernel force_interval_unidentifiable
@@ -171,5 +202,7 @@ assert_pure_kernel casimir_resonance_gradient_matches_derived
 assert_pure_kernel casimir_first_order_shift_matches_derived
 assert_pure_kernel cas_res_w6_gradient_enclosure_interval_matches_derived
 assert_pure_kernel cas_res_w6_perturbation_recovery_matches_derived
+assert_pure_kernel cas_res_w1_exact_remainder_and_large_shift_matches_derived
+assert_pure_kernel cas_res_w1_affine_offset_invariance_matches_derived
 
 end PhysProof.CasimirResonanceBridge

@@ -103,12 +103,52 @@ theorem met_sens_w6_quadrature_beats_sql_matches_derived :
   rw [recorded_visibility_model_quadrature]
   norm_num
 
+/-- Derived quadrature event probability, fringe slope, and all-phase efficiency ceiling at stored visibility. -/
+theorem met_sens_s987_quadrature_event_prob_and_slope_matches_derived (phi : ℝ) :
+    eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0 = 3 / 8 ∧
+      eventSlope 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0 = 123 / 100 ∧
+      informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) phi ≤ 3 := by
+  have hp := event_probability_regular 4 (3 / 4)
+    (nagata_four_photon_visibility.value : ℝ) phi (by norm_num) (by norm_num)
+    (by norm_num [nagata_four_photon_visibility]) (by norm_num [nagata_four_photon_visibility])
+  refine ⟨by norm_num [eventProbability, nagata_four_photon_visibility],
+    by norm_num [eventSlope, nagata_four_photon_visibility], ?_⟩
+  have hceil := information_efficiency_ceiling 4 (3 / 4)
+    (nagata_four_photon_visibility.value : ℝ) phi (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [nagata_four_photon_visibility]) (by norm_num [nagata_four_photon_visibility])
+    hp.1 hp.2
+  linarith
+
+/-- Derived 1-trial local phase variance and 1σ-lower-visibility quadrature SQL advantage. -/
+theorem met_sens_s987_local_variance_and_1sigma_visibility_matches_derived :
+    localPhaseVariance 1
+      (eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0)
+      (eventSlope 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0) = 3125 / 20172 ∧
+    informationPerPhoton 4 (3 / 4)
+      ((nagata_four_photon_visibility.value : ℝ) - (nagata_four_photon_visibility.uncertainty : ℝ)) 0 =
+      4332 / 3125 ∧
+    1 < informationPerPhoton 4 (3 / 4)
+      ((nagata_four_photon_visibility.value : ℝ) - (nagata_four_photon_visibility.uncertainty : ℝ)) 0 := by
+  have h1sigma :
+      informationPerPhoton 4 (3 / 4)
+        ((nagata_four_photon_visibility.value : ℝ) - (nagata_four_photon_visibility.uncertainty : ℝ)) 0 =
+        4332 / 3125 := by
+    rw [quadrature_information 4 (3 / 4) _ (by norm_num) (by norm_num) (by norm_num)]
+    norm_num [nagata_four_photon_visibility]
+  refine ⟨?_, h1sigma, ?_⟩
+  · rw [localPhaseVariance, variance_count]
+    norm_num [eventProbability, eventSlope, nagata_four_photon_visibility]
+  · rw [h1sigma]
+    norm_num
+
 #check quadrature_gain_in_stored_interval
 #check stored_visibility_low_efficiency_control
 #check metrology_quadrature_info_matches_derived
 #check metrology_quadrature_gain_matches_derived
 #check met_sens_w6_low_efficiency_ceiling_matches_derived
 #check met_sens_w6_quadrature_beats_sql_matches_derived
+#check met_sens_s987_quadrature_event_prob_and_slope_matches_derived
+#check met_sens_s987_local_variance_and_1sigma_visibility_matches_derived
 assert_pure_kernel recorded_visibility_model_quadrature
 assert_pure_kernel quadrature_gain_in_stored_interval
 assert_pure_kernel stored_visibility_low_efficiency_control
@@ -116,5 +156,7 @@ assert_pure_kernel metrology_quadrature_info_matches_derived
 assert_pure_kernel metrology_quadrature_gain_matches_derived
 assert_pure_kernel met_sens_w6_low_efficiency_ceiling_matches_derived
 assert_pure_kernel met_sens_w6_quadrature_beats_sql_matches_derived
+assert_pure_kernel met_sens_s987_quadrature_event_prob_and_slope_matches_derived
+assert_pure_kernel met_sens_s987_local_variance_and_1sigma_visibility_matches_derived
 
 end PhysProof.MetrologySensitivityBridge
