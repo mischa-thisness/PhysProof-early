@@ -459,6 +459,63 @@ example : 3 * bdCoefficient 2 0 ∈ bd_2d_chain_action.interval :=
 #check bd_action_coefficients_table_matches_derived
 #check bd_action_two_chain_pair_sum_matches_derived
 
+/-- **2D Benincasa–Dowker layer-moment and truncation derived bridge
+    (`bd_2d_layer_moment_and_truncation_matches_derived`):**
+    1. The full 3-layer sum `bdCoefficient 2 0 + bdCoefficient 2 1 + bdCoefficient 2 2`
+       reduces to `(bd_2d_coeff_c0.value : ℝ)` (`= 2`);
+    2. The first layer-weighted moment `0 · C₀ + 1 · C₁ + 2 · C₂` equals
+       `(bd_2d_coeff_c2.value : ℝ)` (`= 8`);
+    3. The `k = 1` and `k = 2` layers are exact opposites (`bdCoefficient 2 2 = -bdCoefficient 2 1`)
+       and their propagated measurement sum `(bd_2d_coeff_c1.addValues bd_2d_coeff_c2).value` vanishes;
+    4. All higher causal-interval layers truncate identically (`∀ k ≥ 3, bdCoefficient 2 k = 0`). -/
+theorem bd_2d_layer_moment_and_truncation_matches_derived :
+    bdCoefficient 2 0 + bdCoefficient 2 1 + bdCoefficient 2 2 =
+      (bd_2d_coeff_c0.value : ℝ) ∧
+    0 * bdCoefficient 2 0 + 1 * bdCoefficient 2 1 + 2 * bdCoefficient 2 2 =
+      (bd_2d_coeff_c2.value : ℝ) ∧
+    bdCoefficient 2 2 = -bdCoefficient 2 1 ∧
+    (∀ k : ℕ, 3 ≤ k → bdCoefficient 2 k = 0) ∧
+    ((bd_2d_coeff_c1.addValues bd_2d_coeff_c2).value : ℝ) = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_coeff_c0]
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_coeff_c2]; norm_num
+  · simp [bdCoefficient, bdCoefficient2d]
+  · intro k hk
+    rcases k with _ | _ | _ | k
+    · omega
+    · omega
+    · omega
+    · simp [bdCoefficient, bdCoefficient2d]
+  · simp [Measurement.addValues, bd_2d_coeff_c1, bd_2d_coeff_c2]
+
+/-- **2D Benincasa–Dowker per-causal-pair scaling and alternating-sum derived bridge
+    (`bd_2d_chain_per_pair_scaling_matches_derived`):**
+    1. Dividing the 2-element chain action `(bd_2d_chain_action.value : ℝ)` (`= 6`) by the
+       3 causally related pairs recovers `bdCoefficient 2 0` (`= 2`);
+    2. Scaling `bd_2d_coeff_c0` by `3` via `Measurement.scaleValue` reproduces
+       `bd_2d_chain_action.value`;
+    3. The per-pair action `(bd_2d_chain_action.value : ℝ) / 3` lies in both
+       `bd_2d_coeff_c0.interval` and `TestablePrediction.theoreticalBound (alpha := BD2DCoeffC0Test)`;
+    4. The alternating layer sum `C₀ - C₁ + C₂ = 18` equals `3 * (bd_2d_chain_action.value : ℝ)`. -/
+theorem bd_2d_chain_per_pair_scaling_matches_derived :
+    (bd_2d_chain_action.value : ℝ) / 3 = bdCoefficient 2 0 ∧
+    ((bd_2d_coeff_c0.scaleValue 3).value : ℝ) = (bd_2d_chain_action.value : ℝ) ∧
+    (bd_2d_chain_action.value : ℝ) / 3 ∈ bd_2d_coeff_c0.interval ∧
+    (bd_2d_chain_action.value : ℝ) / 3 ∈
+      TestablePrediction.theoreticalBound (alpha := BD2DCoeffC0Test) ∧
+    bdCoefficient 2 0 - bdCoefficient 2 1 + bdCoefficient 2 2 =
+      3 * (bd_2d_chain_action.value : ℝ) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+  · simp [Measurement.scaleValue, bd_2d_coeff_c0, bd_2d_chain_action]; norm_num
+  · simp [Measurement.interval, bd_2d_coeff_c0, bd_2d_chain_action]; norm_num
+  · change (bd_2d_chain_action.value : ℝ) / 3 ∈ Set.Icc (1 : ℝ) 3
+    simp [bd_2d_chain_action]; norm_num
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+
+#check bd_2d_layer_moment_and_truncation_matches_derived
+#check bd_2d_chain_per_pair_scaling_matches_derived
+
 open Lean Elab Command in
 local elab "assert_pure_kernel " id:ident : command => do
   let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
@@ -471,6 +528,7 @@ local elab "assert_pure_kernel " id:ident : command => do
 assert_pure_kernel bd_2d_chain_action_matches_derived
 assert_pure_kernel bd_action_coefficients_table_matches_derived
 assert_pure_kernel bd_action_two_chain_pair_sum_matches_derived
+assert_pure_kernel bd_2d_layer_moment_and_truncation_matches_derived
+assert_pure_kernel bd_2d_chain_per_pair_scaling_matches_derived
 
 end PhysProof
-
