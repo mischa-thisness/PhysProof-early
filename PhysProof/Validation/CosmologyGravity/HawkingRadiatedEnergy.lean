@@ -116,11 +116,72 @@ theorem hawking_gw150914_energy_bound_matches_derived :
     (by norm_num) (by norm_num)
   constructor <;> linarith
 
+/-- Across the entire GW150914 1σ initial-mass intervals
+`m₁ ∈ gw150914_primary_initial_mass.interval` (`[31, 41]`) and
+`m₂ ∈ gw150914_secondary_initial_mass.interval` (`[25, 33]`), every radiated
+energy `E ∈ gw150914_energy_radiated.interval` (`[2.5, 3.5]`) satisfies the
+Hawking mass–area ceiling `E ∈ Set.Icc 0 (radiatedEnergyBound m₁ m₂)`,
+alongside `HawkingRadiatedEnergyTest` consistency. -/
+theorem hawk_rad_w6_gw150914_interval_robustness_matches_derived :
+    (∀ m₁ ∈ gw150914_primary_initial_mass.interval,
+      ∀ m₂ ∈ gw150914_secondary_initial_mass.interval,
+        ∀ E ∈ gw150914_energy_radiated.interval,
+          E ∈ Set.Icc (0 : ℝ) (radiatedEnergyBound m₁ m₂)) ∧
+    TestablePrediction.isConsistent (alpha := HawkingRadiatedEnergyTest) := by
+  refine ⟨?_, hawkingRadiatedEnergyTest_consistent⟩
+  intro m₁ hm₁ m₂ hm₂ E hE
+  rw [Measurement.interval, Set.mem_Icc] at hm₁ hm₂ hE
+  norm_num [gw150914_primary_initial_mass] at hm₁
+  norm_num [gw150914_secondary_initial_mass] at hm₂
+  norm_num [gw150914_energy_radiated] at hE
+  have hbound := gw150914_energy_endpoint_le_bound (m₁ := m₁) (m₂ := m₂)
+    hm₁.1 hm₂.1
+  rw [Set.mem_Icc]
+  exact ⟨by linarith [hE.1], by linarith [hE.2, hbound]⟩
+
+/-- The GW150914 central-mass Hawking bound
+`radiatedEnergyBound 36 29 = 65 - √2137` lies inside `[93/5, 94/5]`
+(`[18.6, 18.8] M_sun c²`), and the central mass defect
+`36 + 29 - 62.2 = 14/5` (`2.8 M_sun c²`) lies inside the measured radiated
+energy 1σ interval `gw150914_energy_radiated.interval` (`[2.5, 3.5]`) and
+strictly below `radiatedEnergyBound 36 29`. -/
+theorem hawk_rad_w6_gw150914_central_bracket_matches_derived :
+    radiatedEnergyBound (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) ∈ Set.Icc (93 / 5 : ℝ) (94 / 5) ∧
+    ((gw150914_primary_initial_mass.value : ℝ) +
+      (gw150914_secondary_initial_mass.value : ℝ) -
+      (gw150914_final_mass.value : ℝ)) ∈ gw150914_energy_radiated.interval ∧
+    ((gw150914_primary_initial_mass.value : ℝ) +
+      (gw150914_secondary_initial_mass.value : ℝ) -
+      (gw150914_final_mass.value : ℝ)) <
+      radiatedEnergyBound (gw150914_primary_initial_mass.value : ℝ)
+        (gw150914_secondary_initial_mass.value : ℝ) := by
+  simp only [gw150914_primary_initial_mass, gw150914_secondary_initial_mass,
+    gw150914_final_mass]
+  push_cast
+  have hsq_sum : (36 : ℝ) ^ 2 + 29 ^ 2 = 2137 := by norm_num
+  have hlo_sqrt : (231 / 5 : ℝ) ≤ Real.sqrt ((36 : ℝ) ^ 2 + 29 ^ 2) := by
+    rw [hsq_sum, ← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 231 / 5)]
+    exact Real.sqrt_le_sqrt (by norm_num)
+  have hhi_sqrt : Real.sqrt ((36 : ℝ) ^ 2 + 29 ^ 2) ≤ (232 / 5 : ℝ) := by
+    rw [hsq_sum, Real.sqrt_le_iff]
+    constructor <;> norm_num
+  have hrad_lo : (93 / 5 : ℝ) ≤ radiatedEnergyBound 36 29 := by
+    unfold radiatedEnergyBound; linarith
+  have hrad_hi : radiatedEnergyBound 36 29 ≤ (94 / 5 : ℝ) := by
+    unfold radiatedEnergyBound; linarith
+  refine ⟨⟨hrad_lo, hrad_hi⟩, ?_, by linarith⟩
+  rw [Measurement.interval, Set.mem_Icc]
+  simp only [gw150914_energy_radiated]
+  constructor <;> norm_num
+
 #check radiatedEnergy_le_of_mass_area
 #check hawkingRadiatedEnergyTest_consistent
 #check radiatedEnergyBound_equal_mass
 #check hawking_equal_mass_efficiency_matches_derived
 #check hawking_gw150914_energy_bound_matches_derived
+#check hawk_rad_w6_gw150914_interval_robustness_matches_derived
+#check hawk_rad_w6_gw150914_central_bracket_matches_derived
 example : (3 : ℝ) ≤ radiatedEnergyBound 36 29 := by
   have h := gw150914_energy_endpoint_le_bound (m₁ := 36) (m₂ := 29)
     (by norm_num) (by norm_num)
@@ -132,4 +193,6 @@ assert_pure_kernel hawkingRadiatedEnergyTest_consistent
 assert_pure_kernel radiatedEnergyBound_equal_mass
 assert_pure_kernel hawking_equal_mass_efficiency_matches_derived
 assert_pure_kernel hawking_gw150914_energy_bound_matches_derived
+assert_pure_kernel hawk_rad_w6_gw150914_interval_robustness_matches_derived
+assert_pure_kernel hawk_rad_w6_gw150914_central_bracket_matches_derived
 end PhysProof.Holography

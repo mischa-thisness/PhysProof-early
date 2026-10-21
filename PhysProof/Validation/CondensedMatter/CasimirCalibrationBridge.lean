@@ -132,11 +132,59 @@ theorem casimir_four_error_bound_matches_derived :
   rw [four_error_example.2.2.2.1, four_error_example.2.2.2.2.1]
   exact le_of_lt four_error_example.2.2.2.2.2
 
+/-- Combining the inhabited harmonic dynamics `four_error_dynamics` with
+`calibrated_gradient_interval` and `positive_gradient_of_margin` certifies that
+`exampleActual`'s true gradient `2769/1210` is strictly positive and enclosed in
+`[gradient exampleNominal - errorBound exampleNominal exampleTolerance (9/10),
+  gradient exampleNominal + errorBound exampleNominal exampleTolerance (9/10)]`. -/
+theorem cas_cal_w6_synthetic_calibration_enclosure_matches_derived :
+    (2769 / 1210 : ℝ) ∈ Set.Icc
+      (gradient exampleNominal - errorBound exampleNominal exampleTolerance (9 / 10))
+      (gradient exampleNominal + errorBound exampleNominal exampleTolerance (9 / 10)) ∧
+    errorBound exampleNominal exampleTolerance (exampleNominal.lever - exampleTolerance.lever) <
+      gradient exampleNominal ∧
+    0 < gradient exampleActual := by
+  have henc := calibrated_gradient_interval exampleNominal exampleActual exampleTolerance
+    (2769 / 1210) 1 four_error_example.1 four_error_example.2.1
+    (by norm_num [exampleActual]) (by norm_num) (four_error_dynamics 0)
+  have hlev : exampleNominal.lever - exampleTolerance.lever = 9 / 10 := by
+    norm_num [exampleNominal, exampleTolerance]
+  rw [hlev] at henc
+  have hmarg : errorBound exampleNominal exampleTolerance
+      (exampleNominal.lever - exampleTolerance.lever) < gradient exampleNominal := by
+    rw [hlev, four_error_example.2.2.2.2.1]
+    norm_num [exampleNominal, TorsionalCalibration.gradient, inferredGradient]
+  exact ⟨henc, hmarg,
+    positive_gradient_of_margin exampleNominal exampleActual exampleTolerance
+      four_error_example.1 four_error_example.2.1 hmarg⟩
+
+/-- The exact two-term algebraic decomposition `gradient_difference` separates
+`gradient exampleActual - gradient exampleNominal = -861/1210` into its
+numerator deviation `-231/1000` (bounded in magnitude by
+`numeratorError exampleNominal exampleTolerance = 431/1000`) and lever
+denominator contribution. -/
+theorem cas_cal_w6_numerator_lever_decomposition_matches_derived :
+    gradient exampleActual - gradient exampleNominal =
+      (numerator exampleActual - numerator exampleNominal) / exampleActual.lever ^ 2 +
+        numerator exampleNominal * (exampleNominal.lever ^ 2 - exampleActual.lever ^ 2) /
+          (exampleActual.lever ^ 2 * exampleNominal.lever ^ 2) ∧
+    |numerator exampleActual - numerator exampleNominal| = 231 / 1000 ∧
+    numeratorError exampleNominal exampleTolerance = 431 / 1000 ∧
+    |numerator exampleActual - numerator exampleNominal| ≤
+      numeratorError exampleNominal exampleTolerance := by
+  refine ⟨gradient_difference exampleNominal exampleActual
+      (by norm_num [exampleNominal]) (by norm_num [exampleActual]),
+    by norm_num [numerator, exampleNominal, exampleActual],
+    by norm_num [numeratorError, exampleNominal, exampleTolerance],
+    numerator_error exampleNominal exampleActual exampleTolerance four_error_example.1⟩
+
 example : mode 1 (11/10) 0 = 1 := by simp [mode]
 #check casimir_matches_qft
 #check calibrated_gradient_interval
 #check casimir_calibrated_gradient_matches_derived
 #check casimir_four_error_bound_matches_derived
+#check cas_cal_w6_synthetic_calibration_enclosure_matches_derived
+#check cas_cal_w6_numerator_lever_decomposition_matches_derived
 assert_pure_kernel gradient_from_dynamics
 assert_pure_kernel calibrated_gradient_interval
 assert_pure_kernel positive_gradient_of_margin
@@ -146,4 +194,6 @@ assert_pure_kernel four_error_example
 assert_pure_kernel four_error_dynamics
 assert_pure_kernel casimir_calibrated_gradient_matches_derived
 assert_pure_kernel casimir_four_error_bound_matches_derived
+assert_pure_kernel cas_cal_w6_synthetic_calibration_enclosure_matches_derived
+assert_pure_kernel cas_cal_w6_numerator_lever_decomposition_matches_derived
 end PhysProof.CasimirCalibrationBridge
