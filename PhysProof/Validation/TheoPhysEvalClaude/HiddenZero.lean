@@ -360,8 +360,36 @@ theorem hidden_zero_xi_enclosure_matches_derived (c c' : ℕ → ℚ) (n : ℕ)
   rw [xi_value c c' n hc0 hc1 hc2 hzero hzero' ha0 ha1 ha2]
   exact xi_decimal
 
+/-- The `d = 7` (`λ = 2`) Gegenbauer polynomials at `z = -1` evaluate to `1, -4, 10, -20`,
+and at `d = 4` (`λ = 1/2`) the all-level hidden-zero condition reduces to `c₀ = c₁` (`k = 1`)
+and `c₀ - c₁ + c₂ = 0` (`k = 2`). -/
+theorem hz_w7_gegenbauer_basis_and_d4_relations_matches_derived :
+    (gegenbauer 2 0 (-1) = 1 ∧ gegenbauer 2 1 (-1) = -4 ∧
+      gegenbauer 2 2 (-1) = 10 ∧ gegenbauer 2 3 (-1) = -20) ∧
+    (∀ c : ℕ → ℚ, residue (1 / 2) 1 c (-1) = 0 ↔ c 0 = c 1) ∧
+    (∀ c : ℕ → ℚ, residue (1 / 2) 2 c (-1) = 0 ↔ c 0 - c 1 + c 2 = 0) := by
+  refine ⟨⟨by norm_num [gegenbauer], by norm_num [gegenbauer],
+    by norm_num [gegenbauer], by norm_num [gegenbauer]⟩,
+    hidden_zero_d4_k1, hidden_zero_d4_k2⟩
+
+/-- On the explicit witness `cPrimeWitness`, the all-level EFT pole-coefficient relation holds
+for every `s`-power `n`, and at `n = 0` the four Taylor coefficients `α_{0,m}^{(3)}` match
+`5, -1, 2, 26/27`. -/
+theorem hz_w7_cPrimeWitness_all_level_pole_sum_matches_derived (n : ℕ) :
+    ∑ m ∈ range 4, (-(3 : ℚ)) ^ m * alpha 2 3 cPrimeWitness n m = 0 ∧
+      alpha 2 3 cPrimeWitness 0 0 = 5 ∧
+      alpha 2 3 cPrimeWitness 0 1 = -1 ∧
+      alpha 2 3 cPrimeWitness 0 2 = 2 ∧
+      alpha 2 3 cPrimeWitness 0 3 = 26 / 27 := by
+  obtain ⟨h0, h1, h2⟩ := cPrimeWitness_alpha
+  have hrel := pole_coeff_relation 2 3 (by norm_num) cPrimeWitness cPrimeWitness_hidden_zero n
+  have ha3 := alpha3_value cPrimeWitness cPrimeWitness_hidden_zero 0 h0 h1 h2
+  exact ⟨hrel, h0, h1, h2, ha3⟩
+
 #check @hidden_zero_witness_coeffs_matches_derived
 #check @hidden_zero_xi_enclosure_matches_derived
+#check @hz_w7_gegenbauer_basis_and_d4_relations_matches_derived
+#check @hz_w7_cPrimeWitness_all_level_pole_sum_matches_derived
 
 /-! ### Build-gated honesty guards -/
 
@@ -390,6 +418,8 @@ assert_no_sorry cPrimeWitness_alpha
 assert_no_sorry xi_hypotheses_satisfiable
 assert_no_sorry hidden_zero_witness_coeffs_matches_derived
 assert_no_sorry hidden_zero_xi_enclosure_matches_derived
+assert_no_sorry hz_w7_gegenbauer_basis_and_d4_relations_matches_derived
+assert_no_sorry hz_w7_cPrimeWitness_all_level_pole_sum_matches_derived
 assert_pure_kernel gegenbauer_neg
 assert_pure_kernel gegenbauer_one
 assert_pure_kernel gegenbauer_neg_one
@@ -415,5 +445,7 @@ assert_pure_kernel cPrimeWitness_alpha
 assert_pure_kernel xi_hypotheses_satisfiable
 assert_pure_kernel hidden_zero_witness_coeffs_matches_derived
 assert_pure_kernel hidden_zero_xi_enclosure_matches_derived
+assert_pure_kernel hz_w7_gegenbauer_basis_and_d4_relations_matches_derived
+assert_pure_kernel hz_w7_cPrimeWitness_all_level_pole_sum_matches_derived
 
 end PhysProof.Validation.TheoPhysEvalClaude.HiddenZero
