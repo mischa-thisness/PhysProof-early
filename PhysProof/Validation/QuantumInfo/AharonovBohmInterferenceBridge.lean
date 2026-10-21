@@ -102,10 +102,50 @@ theorem ab_fluxon_port_swap_matches_derived (e ℏ θ : ℝ) (he : e ≠ 0) (h�
   rw [one_fluxon_swaps_ports e ℏ θ he hℏ]
   ring
 
+/-- Derived gauge-invariant discrete path transport across one superconducting fluxon
+reproduces the half-fringe probability `(1 - cos θ) / 2` and matches the Tonomura
+unit phase-ratio benchmark. -/
+theorem ab_int_w6_gauge_invariant_fluxon_transport_matches_derived {V : Type*}
+    (e ℏ θ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0)
+    (a : V → V → ℝ) (χ : V → ℝ) (p q : ℕ → V) (n m : ℕ)
+    (hstart : p 0 = q 0) (hend : p n = q m)
+    (hflux : action a p n - action a q m = fluxQuantumNatural (2 * e) ℏ) :
+    Complex.normSq ((transport (e / ℏ) (gauge a χ) p n +
+        phase θ * transport (e / ℏ) (gauge a χ) q m) / 2) =
+      (1 - Real.cos θ) / 2 ∧
+    ((e / ℏ) * (action a p n - action a q m)) / Real.pi =
+      (aharonov_bohm_phase_ratio.value : ℝ) := by
+  refine ⟨?_, ?_⟩
+  · rw [path_fringe_gauge_invariant (e / ℏ) θ a χ p q n m hstart hend,
+      transport_to_flux e ℏ (fluxQuantumNatural (2 * e) ℏ) θ a p q n m hflux,
+      one_fluxon_half_fringe e ℏ θ he hℏ]
+  · rw [hflux]
+    exact (ab_one_fluxon_phase_ratio_matches_derived e ℏ he hℏ).1
+
+/-- Derived contrast between wrong pair-charge coupling (`2e`, full-turn bright port `1`)
+and true single-electron coupling (`e`, half-turn dark port `0`) at one superconducting
+fluxon equals the Tonomura benchmark value `1`, while orthogonal path records flatten
+the output to `1/2`. -/
+theorem ab_int_w6_charge_factor_and_which_path_erasure_matches_derived (e ℏ : ℝ)
+    (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxProbability (2 * e) ℏ (fluxQuantumNatural (2 * e) ℏ) 0 -
+      fluxProbability e ℏ (fluxQuantumNatural (2 * e) ℏ) 0 =
+        (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    recordedProbability ((e / ℏ) * fluxQuantumNatural (2 * e) ℏ) 0 = 1 / 2 ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  refine ⟨?_, recorded_flux_control e ℏ (fluxQuantumNatural (2 * e) ℏ) 0,
+    aharonovBohmTest_consistent⟩
+  rw [pair_charge_wrong_control e ℏ 0 he hℏ,
+    one_fluxon_half_fringe e ℏ 0 he hℏ, flux_prediction,
+    aharonov_bohm_phase_ratio_value]
+  simp
+
 #check transport_to_flux
 #check one_fluxon_half_fringe
 #check ab_one_fluxon_null_matches_derived
 #check ab_fluxon_port_swap_matches_derived
+#check ab_int_w6_gauge_invariant_fluxon_transport_matches_derived
+#check ab_int_w6_charge_factor_and_which_path_erasure_matches_derived
 example : fluxProbability 1 1 0 0 = 1 := populated_electron_control.2.2
 
 assert_pure_kernel flux_prediction
@@ -119,5 +159,7 @@ assert_pure_kernel recorded_flux_control
 assert_pure_kernel stored_ratio_preserved
 assert_pure_kernel ab_one_fluxon_null_matches_derived
 assert_pure_kernel ab_fluxon_port_swap_matches_derived
+assert_pure_kernel ab_int_w6_gauge_invariant_fluxon_transport_matches_derived
+assert_pure_kernel ab_int_w6_charge_factor_and_which_path_erasure_matches_derived
 
 end PhysProof.AharonovBohmInterferenceBridge

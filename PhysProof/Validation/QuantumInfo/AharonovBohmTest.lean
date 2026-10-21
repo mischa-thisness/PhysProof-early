@@ -230,11 +230,59 @@ theorem ab_fluxon_parity_dichotomy_matches_derived (n : ℤ) (e ℏ : ℝ)
     rw [hnflux]
     exact ab_phase_odd_fluxons_pi n hodd
 
+/-- **Derived condensate single-valuedness to AB phase quantization lock.**
+    Connects the superconducting condensate winding theorem `flux_quantized` and
+    Cooper-pair spacing `flux_quantum_cooper_pair` (`JosephsonRelation.lean`) to the
+    Aharonov–Bohm electron phase and the Tonomura 1986 benchmark: whenever a Cooper-pair
+    condensate is single-valued around flux `Φ`, `Φ` is an integer multiple of
+    `fluxQuantumNatural (2 * e) ℏ`, the electron AB phase is `n · π` times
+    `aharonov_bohm_phase_ratio.value`, and the unit-fluxon normalized phase ratio lies
+    in `TestablePrediction.theoreticalBound (alpha := AharonovBohmTest)`. -/
+theorem ab_test_w6_singlevalued_condensate_phase_matches_derived (e ℏ Φ : ℝ)
+    (he : e ≠ 0) (hℏ : ℏ ≠ 0)
+    (hcond : Complex.exp (Complex.I * (((2 * e / ℏ) * Φ : ℝ) : ℂ)) = 1) :
+    (∃ n : ℤ,
+      Φ = (n : ℝ) * fluxQuantumNatural (2 * e) ℏ ∧
+      (e / ℏ) * Φ = (n : ℝ) * Real.pi * (aharonov_bohm_phase_ratio.value : ℝ)) ∧
+    ((e / ℏ) * fluxQuantumNatural (2 * e) ℏ) / Real.pi ∈
+      TestablePrediction.theoreticalBound (alpha := AharonovBohmTest) := by
+  have h2e : 2 * e / ℏ ≠ 0 := div_ne_zero (mul_ne_zero two_ne_zero he) hℏ
+  obtain ⟨n, hn⟩ := flux_quantized (2 * e / ℏ) Φ h2e hcond
+  rw [flux_quantum_cooper_pair e ℏ he hℏ] at hn
+  refine ⟨⟨n, hn, ?_⟩, ?_⟩
+  · rw [hn, ab_phase_n_fluxons n e ℏ he hℏ, aharonov_bohm_phase_ratio_value, mul_one]
+  · exact aharonovBohmTest_consistent
+      (ab_one_fluxon_phase_ratio_matches_derived e ℏ he hℏ).2.1
+
+/-- **Derived Cooper-pair vs single-electron fluxon ratio and falsifier lock.**
+    The Cooper-pair flux quantum `fluxQuantumNatural (2 * e) ℏ` is exactly half the
+    single-electron flux quantum `fluxQuantumNatural e ℏ`, so two Cooper-pair fluxons
+    yield one full `2π` electron phase turn (`aharonov_bohm_phase_ratio.value = 1`),
+    while the SI flux quantum lies in `[2.06, 2.08]` fWb and any `≤ 1/2` phase-suppressed
+    theory is falsified by Tonomura's measurement. -/
+theorem ab_test_w6_cooper_vs_single_charge_ratio_matches_derived (e ℏ : ℝ)
+    (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxQuantumNatural (2 * e) ℏ / fluxQuantumNatural e ℏ = 1 / 2 ∧
+    2 * (((e / ℏ) * fluxQuantumNatural (2 * e) ℏ) / (2 * Real.pi)) =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    fluxQuantumFemtoWeber ∈ Set.Icc ((206 : ℝ) / 100) ((208 : ℝ) / 100) ∧
+    ¬ aharonov_bohm_phase_ratio.consistentWith (Set.Icc 0 (1 / 2)) := by
+  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+  refine ⟨?_, ?_, fluxQuantumFemtoWeber_mem_band, aharonov_bohm_no_effect_falsified⟩
+  · unfold fluxQuantumNatural
+    field_simp
+  · rw [ab_phase_one_fluxon e ℏ he hℏ, aharonov_bohm_phase_ratio_value]
+    field_simp
+
 #check ab_one_fluxon_phase_ratio_matches_derived
 #check ab_fluxon_parity_dichotomy_matches_derived
+#check ab_test_w6_singlevalued_condensate_phase_matches_derived
+#check ab_test_w6_cooper_vs_single_charge_ratio_matches_derived
 example : TestablePrediction.isConsistent (alpha := AharonovBohmTest) :=
   (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).2.2
 assert_pure_kernel ab_one_fluxon_phase_ratio_matches_derived
 assert_pure_kernel ab_fluxon_parity_dichotomy_matches_derived
+assert_pure_kernel ab_test_w6_singlevalued_condensate_phase_matches_derived
+assert_pure_kernel ab_test_w6_cooper_vs_single_charge_ratio_matches_derived
 
 end PhysProof

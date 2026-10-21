@@ -89,13 +89,66 @@ theorem ghz_six_qubit_separation_matches_derived {J : Type*} [Fintype J]
       qdPhotonicBranchingFidelityA.interval :=
   qd_A_excludes_explicit_six_qubit_products cuts weight x y hweight hsum hx hy
 
+/-- Derived six-qubit computational branch fidelity `1/2` across every nontrivial cut
+saturates the biseparable ceiling at the lower edge of `QDPhotonicObjectivityTestA` and
+sits at least `357/1000` below every point of setting A's recorded interval. -/
+theorem ghz_bip_w6_six_qubit_branch_saturation_and_gap_matches_derived :
+    ‖GHZBipartitionMap.ghz 6‖ = 1 ∧
+    (∀ (S : GHZBipartitionMap.NontrivialCut 6) (i : Fin 2),
+      GHZFidelityWitness.pureFidelity (GHZBipartitionMap.ghz 6)
+        (GHZBipartitionMap.branches (Fin 6) i) = 1 / 2) ∧
+    (∀ v ∈ qdPhotonicBranchingFidelityA.interval,
+      ∀ (S : GHZBipartitionMap.NontrivialCut 6) (i : Fin 2),
+        GHZFidelityWitness.pureFidelity (GHZBipartitionMap.ghz 6)
+          (GHZBipartitionMap.branches (Fin 6) i) + 357 / 1000 ≤ v) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) := by
+  refine ⟨GHZBipartitionMap.ghz_norm (by norm_num),
+    fun S i => GHZBipartitionMap.ghz_branch_fidelity S i, ?_,
+    qdPhotonicObjectivityTestA_consistent⟩
+  intro v hv S i
+  rw [GHZBipartitionMap.ghz_branch_fidelity S i]
+  norm_num [Measurement.interval, qdPhotonicBranchingFidelityA] at hv
+  linarith [hv.1]
+
+/-- Derived unit self-fidelity of the six-qubit GHZ state lies at the upper endpoint of
+`QDPhotonicObjectivityTestA.theoreticalBound` and proves `ghz 6` is not a normalized
+product state across any nontrivial six-qubit bipartition. -/
+theorem ghz_bip_w6_six_qubit_not_cut_product_matches_derived :
+    GHZFidelityWitness.pureFidelity (GHZBipartitionMap.ghz 6)
+      (GHZBipartitionMap.ghz 6) = 1 ∧
+    GHZFidelityWitness.pureFidelity (GHZBipartitionMap.ghz 6)
+      (GHZBipartitionMap.ghz 6) ∈
+      TestablePrediction.theoreticalBound (alpha := QDPhotonicObjectivityTestA) ∧
+    (∀ (S : GHZBipartitionMap.NontrivialCut 6),
+      ¬ ∃ (x : GHZBipartitionMap.LeftSpace S.val)
+          (y : GHZBipartitionMap.RightSpace S.val),
+        ‖x‖ = 1 ∧ ‖y‖ = 1 ∧
+        GHZBipartitionMap.ghz 6 = GHZBipartitionMap.cutProduct S.val x y) := by
+  have hself : GHZFidelityWitness.pureFidelity (GHZBipartitionMap.ghz 6)
+      (GHZBipartitionMap.ghz 6) = 1 := by
+    simp [GHZFidelityWitness.pureFidelity, inner_self_eq_norm_sq_to_K,
+      GHZBipartitionMap.ghz_norm (show 0 < 6 by norm_num)]
+  refine ⟨hself, ?_, ?_⟩
+  · change GHZFidelityWitness.pureFidelity (GHZBipartitionMap.ghz 6)
+      (GHZBipartitionMap.ghz 6) ∈ Set.Icc (1 / 2) 1
+    rw [hself, Set.mem_Icc]
+    constructor <;> norm_num
+  · rintro S ⟨x, y, hx, hy, heq⟩
+    have hle := GHZBipartitionMap.ghz_cut_product_fidelity_le S x y hx hy
+    rw [← heq, hself] at hle
+    norm_num at hle
+
 example : ‖GHZBipartitionMap.ghz 6‖ = 1 := GHZBipartitionMap.ghz_norm (by norm_num)
 
 #check qd_A_excludes_explicit_six_qubit_products
 #check ghz_six_qubit_product_ceiling_matches_derived
 #check ghz_six_qubit_separation_matches_derived
+#check ghz_bip_w6_six_qubit_branch_saturation_and_gap_matches_derived
+#check ghz_bip_w6_six_qubit_not_cut_product_matches_derived
 assert_pure_kernel qd_A_excludes_explicit_six_qubit_products
 assert_pure_kernel ghz_six_qubit_product_ceiling_matches_derived
 assert_pure_kernel ghz_six_qubit_separation_matches_derived
+assert_pure_kernel ghz_bip_w6_six_qubit_branch_saturation_and_gap_matches_derived
+assert_pure_kernel ghz_bip_w6_six_qubit_not_cut_product_matches_derived
 
 end PhysProof
