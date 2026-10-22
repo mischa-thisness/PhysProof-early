@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T04:34:25.848160",
+  "generated": "2026-10-22T05:30:06.891948",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45858,6 +45858,26 @@
       "type": "pattern",
       "context": "PhysProof/Validation/MetrologyConfidenceBridge.lean",
       "description": "Topological compilation of the 5-module quantum metrology bridge chain (Sensitivity -> OptimalPhase -> Detection -> Estimator -> Confidence) in Worker 4 avoids redundant rebuilds while raising all 5 bridges to 10 pure-kernel *_matches_derived theorems || Like inspecting a five-stage optical interfer"
+    },
+    {
+      "type": "strategy",
+      "context": "session_996",
+      "description": "session 996: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "Session 996 Wave 18 targets 32 derived=8 validation modules across Page-Wootters, Particle Physics (Bell/CHSH/CP/Neutrin",
+      "description": "--plg"
+    },
+    {
+      "type": "discovery",
+      "context": "Validation.Wave18",
+      "description": "Session 996 Wave 18 targets 32 derived=8 validation modules across Page-Wootters, Particle Physics, Quantum Gravity, Aharonov-Bohm, and Quantum Darwinism (+64 pure-kernel *_matches_derived theorems) || Grouping multi-step bridge chains into single-worker topological clusters acts like assigning each"
+    },
+    {
+      "type": "pattern",
+      "context": "Validation.DAGPartition",
+      "description": "Grouping entire domain bridge chains (5-node Aharonov-Bohm and 8-node Quantum Darwinism) into dedicated workers eliminates cross-worktree .olean compilation races || Keeping a root test module and all its downstream bridges in one worktree ensures every intermediate proof artifact is built once in t"
     }
   ],
   "effectiveness": [
@@ -51472,7 +51492,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 80,
+    "activity_events": 84,
     "effectiveness_scored": 365
   },
   "by_module": {

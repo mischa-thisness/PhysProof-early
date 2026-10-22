@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T10:36:15.590735+00:00",
+  "generated": "2026-10-22T11:31:57.261762+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -565,6 +565,32 @@
       "proof_preview": "by   have hb := probability_bounds ((e / \u210f) * \u03a6) \u03b8   have h3 : (e / \u210f) * (3 * fluxQuantumNatural (2 * e) \u210f) = Real.pi + 2 * Real.pi := by     unfold fluxQuantum"
     },
     {
+      "name": "ab_int_s996_flux_shift_inversion_and_two_fluxon_translation_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean",
+      "line": 243,
+      "unused": [
+        "he",
+        "h\u210f"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "AharonovBohmTest) := by   have hshift1 :       (e / \u210f) * (\u03a6 + fluxQuantumNatural (2 * e) \u210f) - \u03b8 =         ((e / \u210f) * \u03a6 - \u03b8) + Real.pi := by     unfold fluxQuant"
+    },
+    {
+      "name": "ab_int_s996_third_and_two_thirds_fluxon_fringes_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean",
+      "line": 281,
+      "unused": [
+        "he",
+        "h\u210f"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h13 : (e / \u210f) * ((1 / 3) * fluxQuantumNatural (2 * e) \u210f) = Real.pi / 3 := by     unfold fluxQuantumNatural     field_simp   have h23 : (e / \u210f) * ((2 /"
+    },
+    {
       "name": "ab_phase_n_fluxons",
       "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
       "line": 159,
@@ -602,6 +628,32 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "AharonovBohmTest) := by   have hpos : (e / \u210f) * ((1 / 2) * fluxQuantumNatural (2 * e) \u210f) = Real.pi / 2 := by     unfold fluxQuantumNatural     field_simp   have"
+    },
+    {
+      "name": "ab_vis_s996_general_flux_translation_inversion_and_periodicity_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean",
+      "line": 301,
+      "unused": [
+        "he",
+        "h\u210f"
+      ],
+      "total_hypotheses": 10,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "AharonovBohmTest) := by   have hshift1 :       (e / \u210f) * (\u03a6 + fluxQuantumNatural (2 * e) \u210f) - \u03b8 =         ((e / \u210f) * \u03a6 - \u03b8) + Real.pi := by     unfold fluxQuant"
+    },
+    {
+      "name": "ab_vis_s996_third_and_two_thirds_fluxon_partial_visibility_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean",
+      "line": 346,
+      "unused": [
+        "he",
+        "h\u210f"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hoverlap :       inner \u2102 referenceRecord (tiltedRecord (Real.pi / 3)) =         ((Real.cos (Real.pi / 3) : \u211d) : \u2102) :=     records_overlap (Real.pi / 3"
     },
     {
       "name": "activationProbability_le_uniform",
@@ -5404,10 +5456,10 @@
     }
   ],
   "stats": {
-    "total_findings": 438,
+    "total_findings": 442,
     "findings_with_3plus": 22,
     "high_confidence": 15,
-    "low_confidence": 423,
+    "low_confidence": 427,
     "high_confidence_3plus": 3
   }
 }
