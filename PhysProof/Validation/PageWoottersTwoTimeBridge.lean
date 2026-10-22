@@ -112,12 +112,69 @@ theorem pw_two_s987_protocol_distinction_and_moreva_eq11_matches_derived (φ : �
    by norm_num [averagedJoint_HV],
    by norm_num [averagedJoint_VV]⟩
 
+/-- Michelson fringe visibility `(pMax - pMin) / (pMax + pMin)` for a two-time readout. -/
+def pw_two_w14_fringeVisibility (pMax pMin : ℝ) : ℝ := (pMax - pMin) / (pMax + pMin)
+
+/-- **Derived joint Bayes factorization, cross-branch sum invariance, and
+    `[1/16, 3/16]` joint envelope.**
+    Proves that the phase-averaged joint probabilities factorize as
+    `averagedJoint δ (b, 1) = averagedClock δ b * conditional δ b 1`,
+    sum to `1/4` across the `b = 0` (HV) and `b = 1` (VV) branches for every delay `δ`,
+    and remain enclosed in `[1/16, 3/16]`. -/
+theorem pw_two_w14_joint_bayes_factorization_and_envelope_matches_derived (δ : ℝ) :
+    averagedJoint δ (0, 1) = averagedClock δ 0 * conditional δ 0 1 ∧
+    averagedJoint δ (1, 1) = averagedClock δ 1 * conditional δ 1 1 ∧
+    averagedJoint δ (0, 1) + averagedJoint δ (1, 1) = 1 / 4 ∧
+    averagedJoint δ (0, 1) ∈ Set.Icc (1 / 16 : ℝ) (3 / 16) ∧
+    averagedJoint δ (1, 1) ∈ Set.Icc (1 / 16 : ℝ) (3 / 16) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [averagedJoint_HV, averagedClock_eq, conditional_HV]; ring
+  · rw [averagedJoint_VV, averagedClock_eq, conditional_VV]; ring
+  · rw [averagedJoint_HV, averagedJoint_VV]
+    nlinarith [Real.sin_sq_add_cos_sq δ]
+  · rw [Set.mem_Icc, averagedJoint_HV]
+    constructor
+    · nlinarith [sq_nonneg (Real.cos δ)]
+    · nlinarith [sq_nonneg (Real.sin δ), Real.sin_sq_add_cos_sq δ]
+  · rw [Set.mem_Icc, averagedJoint_VV]
+    constructor
+    · nlinarith [sq_nonneg (Real.sin δ)]
+    · nlinarith [sq_nonneg (Real.cos δ), Real.sin_sq_add_cos_sq δ]
+
+/-- **Derived two-time Michelson fringe visibility `1/2`, branch contrast envelope
+    `[-1/2, 1/2]`, and conditioning-order Jensen gap `9/40`.**
+    Proves that the intermediate measurement reduces the HV fringe visibility to `1/2`,
+    that the HV-minus-VV conditional contrast equals `(cos² δ - sin² δ) / 2 ∈ [-1/2, 1/2]`,
+    and that the discrepancy between `twoPhaseConditional` and `averageConditionals`
+    is `9/40 ∈ [22/100, 23/100]`. -/
+theorem pw_two_w14_fringe_visibility_and_jensen_gap_matches_derived (δ : ℝ) :
+    pw_two_w14_fringeVisibility (conditional 0 0 1) (conditional (Real.pi / 2) 0 1) = 1 / 2 ∧
+    conditional δ 0 1 - conditional δ 1 1 = (Real.cos δ ^ 2 - Real.sin δ ^ 2) / 2 ∧
+    conditional δ 0 1 - conditional δ 1 1 ∈ Set.Icc (-1 / 2 : ℝ) (1 / 2) ∧
+    twoPhaseConditional - averageConditionals = 9 / 40 ∧
+    twoPhaseConditional - averageConditionals ∈ Set.Icc (22 / 100 : ℝ) (23 / 100) := by
+  have h01 := conditional_HV_bounds δ
+  have h11 := (pw_two_s987_vv_branch_envelope_and_complementarity_matches_derived δ).1
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · unfold pw_two_w14_fringeVisibility
+    rw [attained_extrema.1, attained_extrema.2.1]
+    norm_num
+  · rw [conditional_HV, conditional_VV]; ring
+  · rw [Set.mem_Icc]
+    constructor <;> linarith [h01.1, h01.2, h11.1, h11.2]
+  · rw [averaging_order_control.2.2.1, averaging_order_control.2.2.2]
+    norm_num
+  · rw [Set.mem_Icc, averaging_order_control.2.2.1, averaging_order_control.2.2.2]
+    constructor <;> norm_num
+
 #check pw_two_time_envelope_matches_derived
 #check pw_two_time_extrema_matches_derived
 #check pw_two_w6_positive_selection_and_distribution_matches_derived
 #check pw_two_w6_averaging_order_control_matches_derived
 #check pw_two_s987_vv_branch_envelope_and_complementarity_matches_derived
 #check pw_two_s987_protocol_distinction_and_moreva_eq11_matches_derived
+#check pw_two_w14_joint_bayes_factorization_and_envelope_matches_derived
+#check pw_two_w14_fringe_visibility_and_jensen_gap_matches_derived
 
 assert_pure_kernel conditional_HV_bounds
 assert_pure_kernel attained_extrema
@@ -128,6 +185,9 @@ assert_pure_kernel pw_two_w6_positive_selection_and_distribution_matches_derived
 assert_pure_kernel pw_two_w6_averaging_order_control_matches_derived
 assert_pure_kernel pw_two_s987_vv_branch_envelope_and_complementarity_matches_derived
 assert_pure_kernel pw_two_s987_protocol_distinction_and_moreva_eq11_matches_derived
+assert_pure_kernel pw_two_w14_joint_bayes_factorization_and_envelope_matches_derived
+assert_pure_kernel pw_two_w14_fringe_visibility_and_jensen_gap_matches_derived
 
 end
 end PhysProof.Validation.PageWoottersTwoTimeBridge
+
