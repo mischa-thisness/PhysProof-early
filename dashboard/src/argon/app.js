@@ -159,16 +159,6 @@ export async function bootPhysProofArgon() {
 
   const canvas = document.getElementById('argon-gl-canvas');
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const resizeCanvas = () => {
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-  };
-  resizeCanvas();
-
-  setBootStatus('Initializing WebGL2 instanced multi-pass renderer…');
-  const glEngine = createArgonGL3D(canvas, physicsKernel);
-  window.addEventListener('resize', resizeCanvas);
 
   const appState = {
     atlas: null,
@@ -202,8 +192,226 @@ export async function bootPhysProofArgon() {
     activeRightTab: 'inspector',
     activeStatModal: 'proved',
     shockwaves: [],
-    activeFilaments: []
+    activeFilaments: [],
+    paused: typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('paused') === '1',
+    leftDockCollapsed: typeof window !== 'undefined' && window.innerWidth <= 1120,
+    rightDockCollapsed: typeof window !== 'undefined' && window.innerWidth <= 900,
+    mobileView: '3d',
+    safeBounds: { left: 322, right: 1180, top: 120, bottom: 850 }
   };
+
+  let pinSelectedEl = null;
+  let pinHoveredEl = null;
+  const continentTagEls = [];
+
+  setBootStatus('Initializing WebGL2 instanced multi-pass renderer…');
+  const glEngine = createArgonGL3D(canvas, physicsKernel);
+
+  let lastTopH = 0;
+  let lastBotH = 0;
+
+  function getViewportBucket(w) {
+    if (w <= 900) return 'mobile';
+    if (w <= 1120) return 'medium';
+    return 'wide';
+  }
+  let lastViewportBucket = getViewportBucket(window.innerWidth || 1280);
+
+  function syncViewportLayout(snap = false) {
+    const w = Math.max(window.innerWidth || 1280, 1);
+    const h = Math.max(window.innerHeight || 800, 1);
+
+    const topBar = document.getElementById('argon-top-bar');
+    const bottomBar = document.getElementById('argon-bottom-bar');
+    const leftDock = document.getElementById('argon-left-dock');
+    const rightDock = document.getElementById('argon-right-dock');
+    const restoreLeft = document.getElementById('argon-restore-left');
+    const restoreRight = document.getElementById('argon-restore-right');
+    const zenBtn = document.getElementById('argon-zen-btn');
+    const paperModal = document.getElementById('argon-paper-reader-modal');
+
+    const bucket = getViewportBucket(w);
+    if (bucket !== lastViewportBucket) {
+      lastViewportBucket = bucket;
+      const paperOpen = paperModal && !paperModal.hidden;
+      if (bucket === 'mobile') {
+        appState.leftDockCollapsed = true;
+        appState.rightDockCollapsed = true;
+        appState.mobileView = '3d';
+        document.querySelectorAll('[data-mob-view]').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-mob-view') === '3d');
+        });
+      } else if (bucket === 'medium') {
+        appState.leftDockCollapsed = true;
+        appState.rightDockCollapsed = false;
+      } else {
+        appState.leftDockCollapsed = !!paperOpen;
+        appState.rightDockCollapsed = false;
+      }
+    }
+
+    if (w <= 900 && !appState.leftDockCollapsed && !appState.rightDockCollapsed) {
+      appState.leftDockCollapsed = true;
+    }
+
+    const topH = topBar ? Math.ceil(topBar.getBoundingClientRect().height) : 112;
+    const botH = bottomBar ? Math.ceil(bottomBar.getBoundingClientRect().height) : 48;
+    if (topH !== lastTopH) {
+      lastTopH = topH;
+      document.documentElement.style.setProperty('--argon-top-h', `${topH}px`);
+    }
+    if (botH !== lastBotH) {
+      lastBotH = botH;
+      document.documentElement.style.setProperty('--argon-bottom-h', `${botH}px`);
+    }
+
+    if (leftDock) {
+      leftDock.classList.toggle('dock-collapsed', !!appState.leftDockCollapsed);
+    }
+    if (rightDock) {
+      rightDock.classList.toggle('dock-collapsed', !!appState.rightDockCollapsed);
+    }
+    if (restoreLeft) {
+      restoreLeft.hidden = !appState.leftDockCollapsed || w <= 900;
+    }
+    if (restoreRight) {
+      restoreRight.hidden = !appState.rightDockCollapsed || w <= 900;
+    }
+    if (zenBtn) {
+      zenBtn.classList.toggle('active', !!(appState.leftDockCollapsed && appState.rightDockCollapsed));
+    }
+
+    let leftOcc = 0;
+    let rightOcc = 0;
+    let botOcc = botH + 8;
+
+    if (w > 900) {
+      if (paperModal && !paperModal.hidden) {
+        const pr = paperModal.getBoundingClientRect();
+        leftOcc = Math.max(leftOcc, pr.right);
+      } else if (leftDock && !appState.leftDockCollapsed) {
+        const lr = leftDock.getBoundingClientRect();
+        leftOcc = Math.max(0, lr.width + 20);
+      }
+      if (rightDock && !appState.rightDockCollapsed) {
+        const rr = rightDock.getBoundingClientRect();
+        rightOcc = Math.max(0, rr.width + 20);
+      }
+    } else {
+      botOcc = botH + 54;
+      if ((leftDock && !appState.leftDockCollapsed) || (rightDock && !appState.rightDockCollapsed)) {
+        botOcc = Math.round(h * 0.48) + botH + 46;
+      }
+    }
+
+    appState.safeBounds = {
+      left: leftOcc,
+      right: Math.max(leftOcc + 120, w - rightOcc),
+      top: topH + 8,
+      bottom: Math.max(topH + 120, h - botOcc)
+    };
+
+    const ndcShiftX = (leftOcc - rightOcc) / w;
+    const ndcShiftY = (botOcc - topH) / h;
+    glEngine.setViewportCenterOffset(ndcShiftX, ndcShiftY, snap);
+    if (appState.bodies.length > 0) {
+      updateProjected3DLabels();
+    }
+  }
+
+  function toggleLeftDock(forceCollapsed) {
+    lastViewportBucket = getViewportBucket(window.innerWidth || 1280);
+    appState.leftDockCollapsed = typeof forceCollapsed === 'boolean' ? forceCollapsed : !appState.leftDockCollapsed;
+    if ((window.innerWidth || 1280) <= 900 && !appState.leftDockCollapsed) {
+      appState.rightDockCollapsed = true;
+    }
+    syncViewportLayout(true);
+  }
+
+  function toggleRightDock(forceCollapsed) {
+    lastViewportBucket = getViewportBucket(window.innerWidth || 1280);
+    appState.rightDockCollapsed = typeof forceCollapsed === 'boolean' ? forceCollapsed : !appState.rightDockCollapsed;
+    if ((window.innerWidth || 1280) <= 900 && !appState.rightDockCollapsed) {
+      appState.leftDockCollapsed = true;
+    }
+    syncViewportLayout(true);
+  }
+
+  function toggleZenMode(forceZen) {
+    lastViewportBucket = getViewportBucket(window.innerWidth || 1280);
+    const currentlyZen = appState.leftDockCollapsed && appState.rightDockCollapsed;
+    const targetZen = typeof forceZen === 'boolean' ? forceZen : !currentlyZen;
+    appState.leftDockCollapsed = targetZen;
+    appState.rightDockCollapsed = targetZen;
+    syncViewportLayout(true);
+  }
+
+  function setMobileView(viewId) {
+    lastViewportBucket = getViewportBucket(window.innerWidth || 1280);
+    appState.mobileView = viewId;
+    document.querySelectorAll('[data-mob-view]').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-mob-view') === viewId);
+    });
+    if (viewId === '3d') {
+      appState.leftDockCollapsed = true;
+      appState.rightDockCollapsed = true;
+    } else if (viewId === 'left') {
+      appState.leftDockCollapsed = false;
+      appState.rightDockCollapsed = true;
+    } else {
+      appState.leftDockCollapsed = true;
+      appState.rightDockCollapsed = false;
+      switchRightTab(viewId);
+    }
+    syncViewportLayout(true);
+  }
+
+  var rafId = 0;
+
+  function setPaused(paused) {
+    appState.paused = typeof paused === 'boolean' ? paused : !appState.paused;
+    document.body.classList.toggle('argon-paused', appState.paused);
+    const pauseBtn = document.getElementById('argon-pause-btn');
+    if (pauseBtn) {
+      pauseBtn.classList.toggle('active', appState.paused);
+      pauseBtn.textContent = appState.paused ? '▶ Resume' : '⏸ Pause';
+    }
+    if (appState.paused) {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      renderOnce();
+    } else {
+      lastTime = performance.now();
+      if (!rafId) {
+        rafId = requestAnimationFrame(frame);
+      }
+    }
+  }
+
+  function renderOnce() {
+    const now = performance.now();
+    physicsKernel.stepPhysics(glEngine.getBodyCount(), 0.016, 7.8, 0.82, 0.42);
+    if (appState.activeFilaments.length > 0 || appState.shockwaves.length > 0) {
+      glEngine.setDynamicFilaments(appState.activeFilaments, appState.shockwaves);
+    }
+    glEngine.renderFrame(now * 0.001, 0.016);
+    updateProjected3DLabels();
+  }
+
+  syncViewportLayout(true);
+  window.addEventListener('resize', () => {
+    syncViewportLayout(true);
+  });
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => syncViewportLayout(false));
+    const tb = document.getElementById('argon-top-bar');
+    const bb = document.getElementById('argon-bottom-bar');
+    if (tb) ro.observe(tb);
+    if (bb) ro.observe(bb);
+  }
 
   window.ARGON_APP = {
     appState,
@@ -216,7 +424,14 @@ export async function bootPhysProofArgon() {
     selectPaperIn3D,
     selectGlossaryIn3D,
     triggerCascadeFromBody,
-    openStatLens
+    openStatLens,
+    toggleLeftDock,
+    toggleRightDock,
+    toggleZenMode,
+    setMobileView,
+    setPaused,
+    syncViewportLayout,
+    renderOnce
   };
 
   setBootStatus('Fetching live Proof Atlas binary & Node Dependency Graph…');
@@ -261,6 +476,7 @@ export async function bootPhysProofArgon() {
   renderLeftActivityStream();
   renderRightStudio();
   bindUIInteractions();
+  syncViewportLayout(true);
 
   if (appState.milestoneBodies.length > 0) {
     const ymNode = appState.milestoneBodies.find((b) => /ym_mass_gap|yang_mills|compact_simple/i.test(b.id + ' ' + b.name)) || appState.milestoneBodies[0];
@@ -279,6 +495,13 @@ export async function bootPhysProofArgon() {
   let lastHudSync = 0;
 
   function frame(now) {
+    if (appState.paused) {
+      rafId = 0;
+      lastTime = now;
+      return;
+    }
+    rafId = requestAnimationFrame(frame);
+
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
     lastTime = now;
     const timeSec = now * 0.001;
@@ -301,33 +524,37 @@ export async function bootPhysProofArgon() {
       emitCognitiveEventIn3D(appState.events[appState.activeEventIdx], { autoScrollSource: false });
     }
 
+    let dirtyFilaments = false;
     if (appState.shockwaves.length > 0) {
-      let dirtySw = false;
       for (let i = appState.shockwaves.length - 1; i >= 0; i--) {
         const sw = appState.shockwaves[i];
         sw.radius += dt * sw.speed;
         sw.a -= dt * 0.38;
-        dirtySw = true;
+        dirtyFilaments = true;
         if (sw.a <= 0.02) {
           appState.shockwaves.splice(i, 1);
         }
       }
-      if (dirtySw) {
-        glEngine.setDynamicFilaments(appState.activeFilaments, appState.shockwaves);
-      }
     }
 
-    physicsKernel.stepPhysics(glEngine.getBodyCount(), dt, 7.8, 0.82, 0.42);
+    const motion = physicsKernel.stepPhysics(glEngine.getBodyCount(), dt, 7.8, 0.82, 0.42);
+    if (dirtyFilaments || (motion > 0.15 && appState.activeFilaments.length > 0)) {
+      glEngine.setDynamicFilaments(appState.activeFilaments, appState.shockwaves);
+    }
+
     glEngine.renderFrame(timeSec, dt);
 
-    if (now - lastHudSync > 32) {
+    if (now - lastHudSync > 45) {
       lastHudSync = now;
       updateProjected3DLabels();
     }
-
-    requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  if (appState.paused) {
+    setPaused(true);
+  } else {
+    renderOnce();
+    rafId = requestAnimationFrame(frame);
+  }
 
   setInterval(pollLiveUpdates, 15000);
 
@@ -355,7 +582,7 @@ export async function bootPhysProofArgon() {
         const modFile = atlas.moduleFile ? atlas.moduleFile(modIdx) : '';
         const modPath = modFile
           ? (modFile.startsWith('PhysProof') ? modFile : 'PhysProof/' + modFile.replace(/\.lean$/, '') + '.lean')
-          : 'PhysProof/Basic.lean';
+          : 'PhysProof.lean';
         const name = atlas.name ? atlas.name(i) : ('decl_' + i);
         const kind = S.KIND ? S.KIND[i] : 0;
         const status = S.STAT ? S.STAT[i] : 0;
@@ -464,7 +691,7 @@ export async function bootPhysProofArgon() {
       if (bodies.length >= MAX_BODIES - 1100) break;
       const nd = rawNodes[m];
       const bodyIdx = bodies.length;
-      const file = nd.file || 'PhysProof/Basic.lean';
+      const file = nd.file || 'PhysProof.lean';
       const phase = typeof nd.phase === 'number' ? nd.phase : 5;
       const isSorry = (nd.sorry_count && nd.sorry_count > 0) || (nd.status && nd.status !== 'done' && nd.status !== 'proved');
       const isEmp = nd.track === 'V' || /Validation/i.test(file);
@@ -1195,7 +1422,16 @@ export async function bootPhysProofArgon() {
   // Live-Updated Lean 4 Source Inspector
   // -------------------------------------------------------------------------
   async function openLeanFileInDock(filePath, line = 1, opts = {}) {
-    const cleanPath = String(filePath || 'PhysProof/Algebra/LieGroup/CompactSimple.lean').replace(/^\.\//, '');
+    let cleanPath = String(filePath || 'PhysProof/Algebra/LieGroup/CompactSimple.lean').replace(/^\.\//, '');
+    if (!cleanPath.endsWith('.lean') || (appState.moduleToAtlasIdxs.size > 0 && !appState.moduleToAtlasIdxs.has(cleanPath))) {
+      const stem = cleanPath.replace(/\.lean$/, '').replace(/\/+$/, '');
+      for (const mPath of appState.moduleToAtlasIdxs.keys()) {
+        if (mPath.includes(stem)) {
+          cleanPath = mPath;
+          break;
+        }
+      }
+    }
     appState.currentLeanFile = cleanPath;
     appState.currentLeanLine = line || 1;
 
@@ -1651,7 +1887,16 @@ export async function bootPhysProofArgon() {
 
     const firstMod = p.leanPaths && p.leanPaths[0];
     if (firstMod) {
-      const list = appState.moduleToAtlasIdxs.get(firstMod);
+      let list = appState.moduleToAtlasIdxs.get(firstMod);
+      if (!list || list.length === 0) {
+        const stem = firstMod.replace(/\.lean$/, '').replace(/\/+$/, '');
+        for (const [mPath, mList] of appState.moduleToAtlasIdxs.entries()) {
+          if (mPath.includes(stem) && mList.length > 0) {
+            list = mList;
+            break;
+          }
+        }
+      }
       if (list && list.length > 0) {
         const idx = list[0];
         const { posX, posY, posZ } = physicsKernel.views;
@@ -1682,7 +1927,13 @@ export async function bootPhysProofArgon() {
         ).join('') +
         `<a class="argon-mini-btn" href="${esc(p.href)}" target="_blank" rel="noopener">Open Full Page ↗</a>`;
     }
+    appState.paperHadLeftOpen = !appState.leftDockCollapsed;
+    if (!appState.leftDockCollapsed) {
+      toggleLeftDock(true);
+    }
     modal.hidden = false;
+    syncViewportLayout(false);
+    if (appState.paused) renderOnce();
   }
 
   // -------------------------------------------------------------------------
@@ -1856,49 +2107,108 @@ export async function bootPhysProofArgon() {
   }
 
   // -------------------------------------------------------------------------
-  // 3D Projected HTML Labels & Hover Tooltip
+  // 3D Projected HTML Labels & Hover Tooltip (Persistent DOM + Safe Bounds)
   // -------------------------------------------------------------------------
+  function ensureProjectedLabelDOM(layer, rNames) {
+    if (!pinSelectedEl) {
+      pinSelectedEl = document.createElement('div');
+      pinSelectedEl.className = 'argon-3d-pin pin-selected';
+      pinSelectedEl.hidden = true;
+      layer.appendChild(pinSelectedEl);
+    }
+    if (!pinHoveredEl) {
+      pinHoveredEl = document.createElement('div');
+      pinHoveredEl.className = 'argon-3d-pin pin-hovered';
+      pinHoveredEl.hidden = true;
+      layer.appendChild(pinHoveredEl);
+    }
+    while (continentTagEls.length < rNames.length) {
+      const r = continentTagEls.length;
+      const btn = document.createElement('button');
+      btn.className = 'argon-continent-tag';
+      btn.setAttribute('data-region-filter', String(r));
+      btn.textContent = rNames[r] || DEFAULT_REGION_NAMES[r] || `Region ${r}`;
+      btn.hidden = true;
+      layer.appendChild(btn);
+      continentTagEls.push(btn);
+    }
+  }
+
+  function updatePinElement(el, idx, posX, posY, posZ, sb) {
+    if (!el) return;
+    if (idx >= 0 && idx < appState.bodies.length) {
+      const b = appState.bodies[idx];
+      const scr = glEngine.projectToScreen(posX[idx], posY[idx] + 0.03, posZ[idx]);
+      if (
+        scr &&
+        scr.w > 0.15 &&
+        scr.x >= sb.left + 20 &&
+        scr.x <= sb.right - 20 &&
+        scr.y >= sb.top + 16 &&
+        scr.y <= sb.bottom - 16
+      ) {
+        if (el.dataset.bodyIdx !== String(idx)) {
+          el.dataset.bodyIdx = String(idx);
+          el.innerHTML =
+            `<span class="pin-kind">${esc(b.type === 'milestone' ? 'DEPENDENCY NODE' : b.kindName.toUpperCase())}</span>` +
+            `<strong>${esc(b.name.split('.').slice(-2).join('.'))}</strong>` +
+            `<span class="pin-mod">${esc(b.modulePath.replace(/^PhysProof\//, ''))}</span>`;
+        }
+        el.style.transform = `translate3d(${scr.x.toFixed(1)}px,${scr.y.toFixed(1)}px,0)`;
+        el.hidden = false;
+        return;
+      }
+    }
+    el.hidden = true;
+  }
+
   function updateProjected3DLabels() {
     const layer = document.getElementById('argon-3d-labels');
     if (!layer) return;
 
-    const { posX, posY, posZ } = physicsKernel.views;
-    const html = [];
-
-    for (const idx of [appState.selectedIdx, appState.hoveredIdx]) {
-      if (idx >= 0 && idx < appState.bodies.length) {
-        const b = appState.bodies[idx];
-        const scr = glEngine.projectToScreen(posX[idx], posY[idx] + 0.03, posZ[idx]);
-        if (scr && scr.x >= 0 && scr.x <= window.innerWidth && scr.y >= 0 && scr.y <= window.innerHeight) {
-          const isSel = idx === appState.selectedIdx;
-          html.push(
-            `<div class="argon-3d-pin ${isSel ? 'pin-selected' : 'pin-hovered'}" style="transform:translate3d(${scr.x.toFixed(1)}px,${scr.y.toFixed(1)}px,0)">` +
-              `<span class="pin-kind">${esc(b.type === 'milestone' ? 'DEPENDENCY NODE' : b.kindName.toUpperCase())}</span>` +
-              `<strong>${esc(b.name.split('.').slice(-2).join('.'))}</strong>` +
-              `<span class="pin-mod">${esc(b.modulePath.replace(/^PhysProof\//, ''))}</span>` +
-            `</div>`
-          );
-        }
-      }
-    }
-
     const rNames = appState.regionNames;
-    for (let r = 0; r < rNames.length; r++) {
+    ensureProjectedLabelDOM(layer, rNames);
+
+    const { posX, posY, posZ } = physicsKernel.views;
+    const sb = appState.safeBounds || {
+      left: 0,
+      right: window.innerWidth,
+      top: 112,
+      bottom: window.innerHeight - 48
+    };
+
+    updatePinElement(pinSelectedEl, appState.selectedIdx, posX, posY, posZ, sb);
+    const hovIdx = appState.hoveredIdx !== appState.selectedIdx ? appState.hoveredIdx : -1;
+    updatePinElement(pinHoveredEl, hovIdx, posX, posY, posZ, sb);
+
+    for (let r = 0; r < continentTagEls.length; r++) {
+      const btn = continentTagEls[r];
+      if (r >= rNames.length) {
+        btn.hidden = true;
+        continue;
+      }
+      if (btn.textContent !== rNames[r]) {
+        btn.textContent = rNames[r];
+      }
       const ang = (r / Math.max(1, rNames.length)) * Math.PI * 2 + 0.32;
       const wx = Math.cos(ang) * 1.12;
       const wz = Math.sin(ang) * 1.12;
       const wy = appState.geometry === 'bridge' ? -0.34 : 0.02;
       const scr = glEngine.projectToScreen(wx, wy, wz);
-      if (scr && scr.w > 0.4 && scr.x > 40 && scr.x < window.innerWidth - 40 && scr.y > 50 && scr.y < window.innerHeight - 40) {
-        html.push(
-          `<button class="argon-continent-tag" data-region-filter="${r}" style="transform:translate3d(${scr.x.toFixed(1)}px,${scr.y.toFixed(1)}px,0)">` +
-            `${esc(rNames[r])}` +
-          `</button>`
-        );
+      if (
+        scr &&
+        scr.w > 0.4 &&
+        scr.x >= sb.left + 54 &&
+        scr.x <= sb.right - 54 &&
+        scr.y >= sb.top + 22 &&
+        scr.y <= sb.bottom - 24
+      ) {
+        btn.style.transform = `translate3d(${scr.x.toFixed(1)}px,${scr.y.toFixed(1)}px,0)`;
+        btn.hidden = false;
+      } else {
+        btn.hidden = true;
       }
     }
-
-    layer.innerHTML = html.join('');
   }
 
   function updateActiveFilterChip() {
@@ -1925,10 +2235,16 @@ export async function bootPhysProofArgon() {
   }
 
   function setGeometry(geom) {
+    const aliasMap = {
+      cascade: 'strata',
+      sphere: 'cosmos',
+      helix: 'bridge'
+    };
+    const canonical = aliasMap[geom] || geom;
     document.querySelectorAll('[data-geom]').forEach((b) => {
-      b.classList.toggle('active', b.getAttribute('data-geom') === geom);
+      b.classList.toggle('active', b.getAttribute('data-geom') === canonical);
     });
-    computeGeometryTargets(geom, false);
+    computeGeometryTargets(canonical, false);
   }
 
   function setLens(lens) {
@@ -1971,6 +2287,7 @@ export async function bootPhysProofArgon() {
           glEngine.camera.goalYaw -= dx * 0.0065;
           glEngine.camera.goalPitch = Math.max(-1.35, Math.min(1.42, glEngine.camera.goalPitch + dy * 0.0065));
         }
+        if (appState.paused) renderOnce();
         return;
       }
 
@@ -1990,6 +2307,7 @@ export async function bootPhysProofArgon() {
           glEngine.highlightArr[hitIdx] = 1.0;
         }
         canvas.style.cursor = hitIdx >= 0 ? 'pointer' : 'grab';
+        if (appState.paused) renderOnce();
       }
     });
 
@@ -2018,9 +2336,16 @@ export async function bootPhysProofArgon() {
       glEngine.camera.autoOrbit = false;
       const factor = Math.exp(e.deltaY * 0.0012);
       glEngine.camera.goalDistance = Math.max(0.18, Math.min(8.5, glEngine.camera.goalDistance * factor));
+      if (appState.paused) renderOnce();
     }, { passive: false });
 
     document.addEventListener('click', (e) => {
+      const mobBtn = e.target.closest('[data-mob-view]');
+      if (mobBtn) {
+        setMobileView(mobBtn.getAttribute('data-mob-view'));
+        return;
+      }
+
       const geomBtn = e.target.closest('[data-geom]');
       if (geomBtn) {
         setGeometry(geomBtn.getAttribute('data-geom'));
@@ -2055,7 +2380,15 @@ export async function bootPhysProofArgon() {
       const actEl = e.target.closest('[data-action]');
       if (actEl) {
         const act = actEl.getAttribute('data-action');
-        if (act === 'cascade-body') {
+        if (act === 'toggle-left-dock') {
+          toggleLeftDock();
+        } else if (act === 'toggle-right-dock') {
+          toggleRightDock();
+        } else if (act === 'toggle-zen') {
+          toggleZenMode();
+        } else if (act === 'toggle-pause') {
+          setPaused(!appState.paused);
+        } else if (act === 'cascade-body') {
           triggerCascadeFromBody(Number(actEl.getAttribute('data-body-idx')));
         } else if (act === 'fly-body') {
           selectBody(Number(actEl.getAttribute('data-body-idx')), { fly: true, loadSource: false });
@@ -2078,6 +2411,7 @@ export async function bootPhysProofArgon() {
           selectGlossaryIn3D(actEl.getAttribute('data-glossary-id'));
         } else if (act === 'reset-camera') {
           glEngine.resetView();
+          if (appState.paused) renderOnce();
         } else if (act === 'toggle-orbit') {
           glEngine.camera.autoOrbit = !glEngine.camera.autoOrbit;
           actEl.classList.toggle('active', glEngine.camera.autoOrbit);
@@ -2150,6 +2484,44 @@ export async function bootPhysProofArgon() {
       }
     });
 
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) {
+        return;
+      }
+      if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleZenMode();
+      } else if (e.key === '[') {
+        e.preventDefault();
+        toggleLeftDock();
+      } else if (e.key === ']') {
+        e.preventDefault();
+        toggleRightDock();
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        setPaused(!appState.paused);
+      } else if (e.key === 'Escape') {
+        const modal = document.getElementById('argon-paper-reader-modal');
+        if (modal && !modal.hidden) {
+          modal.hidden = true;
+          if (appState.paperHadLeftOpen && window.innerWidth > 1120) {
+            appState.leftDockCollapsed = false;
+          }
+          syncViewportLayout(false);
+          if (appState.paused) renderOnce();
+        } else if (appState.filterLabel) {
+          appState.filterPredicate = null;
+          appState.filterLabel = '';
+          appState.activePaper = null;
+          appState.activeGlossary = null;
+          applyShaderLens(appState.lens);
+          rebuildSelectionFilaments();
+          updateActiveFilterChip();
+        }
+      }
+    });
+
     const globalSearch = document.getElementById('argon-global-search');
     if (globalSearch) {
       globalSearch.addEventListener('input', (e) => {
@@ -2191,6 +2563,11 @@ export async function bootPhysProofArgon() {
       closeReader.addEventListener('click', () => {
         const modal = document.getElementById('argon-paper-reader-modal');
         if (modal) modal.hidden = true;
+        if (appState.paperHadLeftOpen && window.innerWidth > 1120) {
+          appState.leftDockCollapsed = false;
+        }
+        syncViewportLayout(false);
+        if (appState.paused) renderOnce();
       });
     }
   }
