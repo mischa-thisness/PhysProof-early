@@ -929,10 +929,54 @@ theorem charge_unitarity_w14_lep_luminosity_shift_and_unitarity_deficit_matches_
    ckmDirectRow1Test_consistent,
    neutrinoCountCorrectedTest_consistent⟩
 
+/-- **Derived fractional quark charges (`+2/3`, `−1/3`), weak-isospin unit charge step, and exact `1/4σ` and `1/11σ` neutrality pulls.**
+    Proves that `Q(u_L) = 2/3`, `Q(d_L) = −1/3`, and the weak-isospin doublet step satisfies
+    `Q(u_L) − Q(d_L) = 1`, and computes the exact rational neutrality pulls
+    `|q_n − Q_SM(n)| / σ_n = 1/4` and `|q_H − Q_SM(H)| / σ_H = 1/11` alongside
+    `NeutronChargeTest` and `MatterNeutralityTest` consistency. -/
+theorem charge_unitarity_w18_fractional_quark_charges_and_sub_quarter_sigma_neutrality_pulls_matches_derived :
+    electricCharge .quarkDoubletL (1 / 2) = 2 / 3 ∧
+    electricCharge .quarkDoubletL (-(1 / 2)) = -(1 / 3) ∧
+    electricCharge .quarkDoubletL (1 / 2) - electricCharge .quarkDoubletL (-(1 / 2)) = 1 ∧
+    |(neutron_charge.value : ℝ) - neutronChargeSM| / neutron_charge.uncertainty = 1 / 4 ∧
+    |(matter_neutrality.value : ℝ) - hydrogenChargeSM| / matter_neutrality.uncertainty = 1 / 11 ∧
+    TestablePrediction.isConsistent (alpha := NeutronChargeTest) ∧
+    TestablePrediction.isConsistent (alpha := MatterNeutralityTest) :=
+  ⟨by norm_num [electricCharge, hypercharge],
+   by norm_num [electricCharge, hypercharge],
+   by norm_num [electricCharge, hypercharge],
+   by simp [neutron_charge, neutronChargeSM_eq_zero]; norm_num,
+   by simp [matter_neutrality, hydrogenChargeSM_eq_zero]; norm_num,
+   neutronChargeTest_consistent,
+   matterNeutralityTest_consistent⟩
+
+/-- **Derived exact `1/2σ` corrected LEP neutrino-species pull, 1σ intervals for `N_ν^corr` and direct CKM row-1 sum, and global-vs-direct CKM shift.**
+    Proves that `(3 − N_ν^corr) / σ_corr = 1/2` (`37/74`), locks the exact rational 1σ intervals
+    `neutrino_generations_lep_corrected.interval = [29889/10000, 30037/10000]` and
+    `ckm_row1_direct_sum.interval = [9977/10000, 9991/10000]`, computes the exact rational
+    shift `633169 / 400000000` between the global-fit and direct first-row CKM sums, and
+    bundles `CKMDirectRow1Test` and `NeutrinoCountCorrectedTest` consistency. -/
+theorem charge_unitarity_w18_lep_corrected_half_sigma_pull_and_direct_ckm_intervals_matches_derived :
+    (3 - (neutrino_generations_lep_corrected.value : ℝ)) /
+      neutrino_generations_lep_corrected.uncertainty = 1 / 2 ∧
+    neutrino_generations_lep_corrected.interval = Set.Icc (29889 / 10000 : ℝ) (30037 / 10000) ∧
+    ckm_row1_direct_sum.interval = Set.Icc (9977 / 10000 : ℝ) (9991 / 10000) ∧
+    (ckm_row1_sum_sq.value : ℝ) - ckm_row1_direct_sum.value = 633169 / 400000000 ∧
+    TestablePrediction.isConsistent (alpha := CKMDirectRow1Test) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoCountCorrectedTest) :=
+  ⟨by simp [neutrino_generations_lep_corrected]; norm_num,
+   by unfold Measurement.interval; simp [neutrino_generations_lep_corrected]; norm_num,
+   by unfold Measurement.interval; simp [ckm_row1_direct_sum]; norm_num,
+   by simp [ckm_row1_sum_sq, ckm_row1_direct_sum]; norm_num,
+   ckmDirectRow1Test_consistent,
+   neutrinoCountCorrectedTest_consistent⟩
+
 #check charge_unitarity_w6_beta_decay_charge_conservation_matches_derived
 #check charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived
 #check charge_unitarity_w14_generation_anomaly_cancellation_and_neutrality_window_matches_derived
 #check charge_unitarity_w14_lep_luminosity_shift_and_unitarity_deficit_matches_derived
+#check charge_unitarity_w18_fractional_quark_charges_and_sub_quarter_sigma_neutrality_pulls_matches_derived
+#check charge_unitarity_w18_lep_corrected_half_sigma_pull_and_direct_ckm_intervals_matches_derived
 
 /-- Concrete instance (Core Principle 6): the derived neutron charge, cast to `ℝ`, is
     the real number `0`, and it sits in the PDG interval. -/
@@ -988,6 +1032,8 @@ assert_no_sorry charge_unitarity_w6_beta_decay_charge_conservation_matches_deriv
 assert_no_sorry charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived
 assert_no_sorry charge_unitarity_w14_generation_anomaly_cancellation_and_neutrality_window_matches_derived
 assert_no_sorry charge_unitarity_w14_lep_luminosity_shift_and_unitarity_deficit_matches_derived
+assert_no_sorry charge_unitarity_w18_fractional_quark_charges_and_sub_quarter_sigma_neutrality_pulls_matches_derived
+assert_no_sorry charge_unitarity_w18_lep_corrected_half_sigma_pull_and_direct_ckm_intervals_matches_derived
 assert_pure_kernel electricCharge_chirality_blind
 assert_pure_kernel neutronChargeSM_eq_zero
 assert_pure_kernel hydrogenChargeSM_eq_zero
@@ -1025,6 +1071,8 @@ assert_pure_kernel charge_unitarity_w6_beta_decay_charge_conservation_matches_de
 assert_pure_kernel charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived
 assert_pure_kernel charge_unitarity_w14_generation_anomaly_cancellation_and_neutrality_window_matches_derived
 assert_pure_kernel charge_unitarity_w14_lep_luminosity_shift_and_unitarity_deficit_matches_derived
+assert_pure_kernel charge_unitarity_w18_fractional_quark_charges_and_sub_quarter_sigma_neutrality_pulls_matches_derived
+assert_pure_kernel charge_unitarity_w18_lep_corrected_half_sigma_pull_and_direct_ckm_intervals_matches_derived
 end PhysProof
 -- ============================================================
 
