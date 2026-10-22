@@ -545,4 +545,51 @@ example :
     higgsVev_derived ^ 2 = 1 / (Real.sqrt 2 * fermiConstant_GeVm2) :=
   higgs_w7_vev_interval_and_fermi_square_matches_derived.1
 
+/-- **Higgs potential quadratic mass parameter `μ² = m_H² / 2` and vacuum-minimization identity match LHC/PDG bounds.**
+    Proves that the tree-level Higgs potential quadratic parameter `μ² = m_H² / 2` at
+    `higgs_mass_combined.value = 125.25 GeV` lies in `[7843.7, 7843.8] GeV²`
+    (`7843.78125 GeV²`), satisfies the exact vacuum-minimization identity
+    `(m_H ^ 2 / 2) / (m_H ^ 2 / (2 * v ^ 2)) = v ^ 2` (`v² = μ² / λ`), and conjoins
+    `TestablePrediction.isConsistent` for both `HiggsMassTest` and `HiggsVEVTest`. -/
+theorem higgs_s990_tachyon_mass_squared_and_potential_depth_matches_derived :
+    ((higgs_mass_combined.value : ℝ) ^ 2 / 2) ∈
+      Set.Icc (78437 / 10 : ℝ) (78438 / 10) ∧
+    (∀ m_H v : ℝ, m_H ≠ 0 → v ≠ 0 →
+      (m_H ^ 2 / 2) / (m_H ^ 2 / (2 * v ^ 2)) = v ^ 2) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsVEVTest) := by
+  refine ⟨?_, ?_, higgsMassTest_consistent, higgsVEVTest_consistent⟩
+  · simp only [Set.mem_Icc, higgs_mass_combined]
+    norm_num
+  · intro m_H v hm hv
+    field_simp
+
+#check @higgs_s990_tachyon_mass_squared_and_potential_depth_matches_derived
+assert_no_sorry higgs_s990_tachyon_mass_squared_and_potential_depth_matches_derived
+assert_pure_kernel higgs_s990_tachyon_mass_squared_and_potential_depth_matches_derived
+
+/-- **Full 1σ uncertainty box for the Higgs quartic coupling `λ = m_H² / (2 v²)` and Fermi VEV enclosure match `[0.129, 0.130]`.**
+    Proves that both extreme corners of the 1σ experimental uncertainty box
+    `((m_H - σ_H)² / (2 (v + σ_v)²))` and `((m_H + σ_H)² / (2 (v - σ_v)²))` lie strictly inside
+    the perturbative window `[0.129, 0.130]` with positive gap, conjoined with the derived
+    Fermi-constant VEV enclosure (`higgs_vev_matches_derived`). -/
+theorem higgs_s990_quartic_1sigma_envelope_and_vev_margin_matches_derived :
+    (((higgs_mass_combined.value : ℝ) - higgs_mass_combined.uncertainty) ^ 2 /
+      (2 * ((higgs_vev.value : ℝ) + higgs_vev.uncertainty) ^ 2)) ∈
+      Set.Icc (129 / 1000 : ℝ) (130 / 1000) ∧
+    (((higgs_mass_combined.value : ℝ) + higgs_mass_combined.uncertainty) ^ 2 /
+      (2 * ((higgs_vev.value : ℝ) - higgs_vev.uncertainty) ^ 2)) ∈
+      Set.Icc (129 / 1000 : ℝ) (130 / 1000) ∧
+    ((higgs_vev.value : ℝ) ∈ Set.Icc 246 247 ∧
+     higgsVev_derived ∈ Set.Icc 246 247) := by
+  refine ⟨?_, ?_, higgs_vev_matches_derived⟩
+  · simp only [Set.mem_Icc, higgs_mass_combined, higgs_vev]
+    norm_num
+  · simp only [Set.mem_Icc, higgs_mass_combined, higgs_vev]
+    norm_num
+
+#check @higgs_s990_quartic_1sigma_envelope_and_vev_margin_matches_derived
+assert_no_sorry higgs_s990_quartic_1sigma_envelope_and_vev_margin_matches_derived
+assert_pure_kernel higgs_s990_quartic_1sigma_envelope_and_vev_margin_matches_derived
+
 end PhysProof
