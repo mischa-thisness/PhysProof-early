@@ -693,15 +693,84 @@ theorem pw_time_decohered_visibility_envelope_matches_derived :
     rw [Measurement.consistentWith_Icc_iff]
     refine ⟨?_, ?_⟩ <;> simp [moreva_2014_external_visibility] <;> norm_num
 
+/-- **Relational time-shift invariance, clock-rest exchange symmetry, and probability bounds
+    (`pw_time_shift_invariance_and_exchange_symmetry_matches_derived`):**
+    1. `pw_time_malusProb` is invariant under simultaneous relational phase shifts:
+       `∀ θ_R θ_C δ : ℝ, pw_time_malusProb (θ_R + δ) (θ_C + δ) = pw_time_malusProb θ_R θ_C`;
+    2. `pw_time_malusProb` is symmetric under exchanging the clock and rest subsystems:
+       `∀ θ_R θ_C : ℝ, pw_time_malusProb θ_R θ_C = pw_time_malusProb θ_C θ_R`;
+    3. For all `θ_R θ_C : ℝ`, `pw_time_malusProb θ_R θ_C ∈ Set.Icc 0 (page_wootters_qm_ceiling.value : ℝ)`;
+    4. `PageWoottersQMCeilingTest` satisfies `TestablePrediction.isConsistent`. -/
+theorem pw_time_shift_invariance_and_exchange_symmetry_matches_derived :
+    (∀ θ_R θ_C δ : ℝ,
+      pw_time_malusProb (θ_R + δ) (θ_C + δ) = pw_time_malusProb θ_R θ_C) ∧
+    (∀ θ_R θ_C : ℝ,
+      pw_time_malusProb θ_R θ_C = pw_time_malusProb θ_C θ_R) ∧
+    (∀ θ_R θ_C : ℝ,
+      pw_time_malusProb θ_R θ_C ∈
+        Set.Icc (0 : ℝ) (page_wootters_qm_ceiling.value : ℝ)) ∧
+    TestablePrediction.isConsistent (alpha := PageWoottersQMCeilingTest) := by
+  refine ⟨?_, ?_, ?_, pageWoottersQMCeilingTest_consistent⟩
+  · intro θ_R θ_C δ
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [show (θ_R + δ) - (θ_C + δ) = θ_R - θ_C by ring]
+  · intro θ_R θ_C
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [show θ_R - θ_C = -(θ_C - θ_R) by ring, Real.cos_neg]
+  · intro θ_R θ_C
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [page_wootters_qm_ceiling_value, Set.mem_Icc]
+    have hcos_lo := Real.neg_one_le_cos (θ_R - θ_C)
+    have hcos_hi := Real.cos_le_one (θ_R - θ_C)
+    constructor <;> linarith
+
+/-- **Moreva 2014 external-visibility vs internal-stationarity deficit ratio and overlap bridge
+    (`pw_time_visibility_fidelity_deficit_and_sum_matches_derived`):**
+    1. The external visibility deficit from the QM ceiling `1 - V_ext = 15 / 100` equals
+       exactly `3` times the internal stationarity deficit `1 - F_int = 5 / 100`;
+    2. Their midpoint `((moreva_2014_external_visibility.value : ℝ) + (moreva_2014_internal_stationarity_fidelity.value : ℝ)) / 2 = 9 / 10`
+       lies in the intersection `moreva_2014_external_visibility.interval ∩ moreva_2014_internal_stationarity_fidelity.interval`;
+    3. Both `Moreva2014ExternalVisibilityTest` and `Moreva2014InternalStationarityTest` satisfy
+       `TestablePrediction.isConsistent`. -/
+theorem pw_time_visibility_fidelity_deficit_and_sum_matches_derived :
+    (page_wootters_qm_ceiling.value : ℝ) -
+      (moreva_2014_external_visibility.value : ℝ) = 15 / 100 ∧
+    (page_wootters_qm_ceiling.value : ℝ) -
+      (moreva_2014_internal_stationarity_fidelity.value : ℝ) = 5 / 100 ∧
+    (page_wootters_qm_ceiling.value : ℝ) -
+      (moreva_2014_external_visibility.value : ℝ) =
+      3 * ((page_wootters_qm_ceiling.value : ℝ) -
+        (moreva_2014_internal_stationarity_fidelity.value : ℝ)) ∧
+    ((moreva_2014_external_visibility.value : ℝ) +
+      (moreva_2014_internal_stationarity_fidelity.value : ℝ)) / 2 ∈
+      moreva_2014_external_visibility.interval ∩
+        moreva_2014_internal_stationarity_fidelity.interval ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014InternalStationarityTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    moreva2014ExternalVisibilityTest_consistent,
+    moreva2014InternalStationarityTest_consistent⟩
+  · simp [page_wootters_qm_ceiling, moreva_2014_external_visibility]; norm_num
+  · simp [page_wootters_qm_ceiling, moreva_2014_internal_stationarity_fidelity]; norm_num
+  · simp [page_wootters_qm_ceiling, moreva_2014_external_visibility,
+          moreva_2014_internal_stationarity_fidelity]; norm_num
+  · simp [Measurement.interval, moreva_2014_external_visibility,
+          moreva_2014_internal_stationarity_fidelity, Set.mem_Icc]; norm_num
+
 #check pw_time_malusProb
 #check pw_time_malus_visibility_matches_derived
 #check pw_time_internal_stationarity_matches_derived
 #check pw_time_quadrature_and_conservation_matches_derived
 #check pw_time_decohered_visibility_envelope_matches_derived
+#check pw_time_shift_invariance_and_exchange_symmetry_matches_derived
+#check pw_time_visibility_fidelity_deficit_and_sum_matches_derived
 assert_pure_kernel page_wootters_ceiling_matches_derived
 assert_pure_kernel pw_time_malus_visibility_matches_derived
 assert_pure_kernel pw_time_internal_stationarity_matches_derived
 assert_pure_kernel pw_time_quadrature_and_conservation_matches_derived
 assert_pure_kernel pw_time_decohered_visibility_envelope_matches_derived
+assert_pure_kernel pw_time_shift_invariance_and_exchange_symmetry_matches_derived
+assert_pure_kernel pw_time_visibility_fidelity_deficit_and_sum_matches_derived
 
 end PhysProof
+
