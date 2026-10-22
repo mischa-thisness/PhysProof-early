@@ -264,6 +264,78 @@ theorem hawk_rad_s987_min_remnant_mass_and_horizon_area_matches_derived :
     rw [hsum_id]
     linarith [hmf.1, hbr.1]
 
+/-- **Exchange symmetry, scale homogeneity, and GW150914 symmetric mass ratio.**
+    Proves that both `radiatedEnergyBound m₁ m₂` and `hawk_rad_s987_minRemnantMass m₁ m₂`
+    are symmetric under progenitor label exchange `(m₁, m₂) ↔ (m₂, m₁)`, that
+    `radiatedEnergyBound` is positively homogeneous of degree 1 for `0 ≤ c`,
+    and that the GW150914 central progenitor masses `(36, 29) M_⊙` yield the exact
+    symmetric mass ratio `η = m₁ m₂ / (m₁ + m₂)² = 1044 / 4225 ∈ [0.24, 0.25]`
+    near the equal-mass maximum `1/4`, alongside `HawkingRadiatedEnergyTest` consistency. -/
+theorem hawk_rad_s991_symmetry_and_chirp_product_matches_derived :
+    (∀ m₁ m₂ : ℝ, radiatedEnergyBound m₁ m₂ = radiatedEnergyBound m₂ m₁) ∧
+    (∀ m₁ m₂ : ℝ, hawk_rad_s987_minRemnantMass m₁ m₂ = hawk_rad_s987_minRemnantMass m₂ m₁) ∧
+    (∀ c m₁ m₂ : ℝ, 0 ≤ c →
+      radiatedEnergyBound (c * m₁) (c * m₂) = c * radiatedEnergyBound m₁ m₂) ∧
+    ((gw150914_primary_initial_mass.value : ℝ) * gw150914_secondary_initial_mass.value) /
+      ((gw150914_primary_initial_mass.value : ℝ) + gw150914_secondary_initial_mass.value) ^ 2 =
+      1044 / 4225 ∧
+    (1044 / 4225 : ℝ) ∈ Set.Icc (24 / 100 : ℝ) (25 / 100) ∧
+    TestablePrediction.isConsistent (alpha := HawkingRadiatedEnergyTest) := by
+  refine ⟨?_, ?_, ?_,
+          by norm_num [gw150914_primary_initial_mass, gw150914_secondary_initial_mass],
+          by rw [Set.mem_Icc]; norm_num,
+          hawkingRadiatedEnergyTest_consistent⟩
+  · intro m₁ m₂
+    unfold radiatedEnergyBound
+    rw [add_comm (m₁ ^ 2) (m₂ ^ 2)]
+    ring
+  · intro m₁ m₂
+    unfold hawk_rad_s987_minRemnantMass
+    rw [add_comm (m₁ ^ 2) (m₂ ^ 2)]
+  · intro c m₁ m₂ hc
+    unfold radiatedEnergyBound
+    have hsq : (c * m₁) ^ 2 + (c * m₂) ^ 2 = c ^ 2 * (m₁ ^ 2 + m₂ ^ 2) := by ring
+    rw [hsq, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc]
+    ring
+
+/-- **Schwarzschild horizon area surplus and GW150914 radiative slack margin.**
+    Proves the exact horizon area excess identity
+    `A(mf) - (A(m₁) + A(m₂)) = 16 π (mf² - (m₁² + m₂²))`, evaluates the GW150914
+    central mass-squared excess `62.2² - (36² + 29²) = 43296 / 25 ∈ [1731, 1732] M_⊙²`,
+    and shows that every radiated energy reading `E ∈ gw150914_energy_radiated.interval`
+    leaves a positive Hawking slack margin `radiatedEnergyBound 36 29 - E ∈ [15.1, 16.3] M_⊙`. -/
+theorem hawk_rad_s991_area_surplus_and_slack_margin_matches_derived :
+    (∀ m₁ m₂ mf : ℝ,
+      schwarzschildHorizonArea mf -
+        (schwarzschildHorizonArea m₁ + schwarzschildHorizonArea m₂) =
+      16 * Real.pi * (mf ^ 2 - (m₁ ^ 2 + m₂ ^ 2))) ∧
+    ((gw150914_final_mass.value : ℝ) ^ 2 -
+      ((gw150914_primary_initial_mass.value : ℝ) ^ 2 +
+       (gw150914_secondary_initial_mass.value : ℝ) ^ 2)) = 43296 / 25 ∧
+    (43296 / 25 : ℝ) ∈ Set.Icc (1731 : ℝ) 1732 ∧
+    (∀ E ∈ gw150914_energy_radiated.interval,
+      radiatedEnergyBound 36 29 - E ∈ Set.Icc (151 / 10 : ℝ) (163 / 10)) ∧
+    TestablePrediction.isConsistent (alpha := HawkingRadiatedEnergyTest) := by
+  have hbr := hawk_rad_w6_gw150914_central_bracket_matches_derived.1
+  rw [Set.mem_Icc] at hbr
+  simp only [gw150914_primary_initial_mass, gw150914_secondary_initial_mass] at hbr
+  norm_num at hbr
+  refine ⟨?_,
+          by norm_num [gw150914_final_mass, gw150914_primary_initial_mass,
+                       gw150914_secondary_initial_mass],
+          by rw [Set.mem_Icc]; norm_num,
+          ?_,
+          hawkingRadiatedEnergyTest_consistent⟩
+  · intro m₁ m₂ mf
+    unfold schwarzschildHorizonArea schwarzschildRadius
+    ring
+  · intro E hE
+    rw [Measurement.interval, Set.mem_Icc] at hE
+    simp only [gw150914_energy_radiated] at hE
+    norm_num at hE
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hbr.1, hbr.2, hE.1, hE.2]
+
 #check radiatedEnergy_le_of_mass_area
 #check hawkingRadiatedEnergyTest_consistent
 #check radiatedEnergyBound_equal_mass
@@ -274,6 +346,8 @@ theorem hawk_rad_s987_min_remnant_mass_and_horizon_area_matches_derived :
 #check hawk_rad_w6_gw150914_central_bracket_matches_derived
 #check hawk_rad_s987_conjugate_identity_and_efficiency_matches_derived
 #check hawk_rad_s987_min_remnant_mass_and_horizon_area_matches_derived
+#check hawk_rad_s991_symmetry_and_chirp_product_matches_derived
+#check hawk_rad_s991_area_surplus_and_slack_margin_matches_derived
 example : (3 : ℝ) ≤ radiatedEnergyBound 36 29 := by
   have h := gw150914_energy_endpoint_le_bound (m₁ := 36) (m₂ := 29)
     (by norm_num) (by norm_num)
@@ -289,4 +363,6 @@ assert_pure_kernel hawk_rad_w6_gw150914_interval_robustness_matches_derived
 assert_pure_kernel hawk_rad_w6_gw150914_central_bracket_matches_derived
 assert_pure_kernel hawk_rad_s987_conjugate_identity_and_efficiency_matches_derived
 assert_pure_kernel hawk_rad_s987_min_remnant_mass_and_horizon_area_matches_derived
+assert_pure_kernel hawk_rad_s991_symmetry_and_chirp_product_matches_derived
+assert_pure_kernel hawk_rad_s991_area_surplus_and_slack_margin_matches_derived
 end PhysProof.Holography

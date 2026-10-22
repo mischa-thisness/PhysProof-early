@@ -733,9 +733,66 @@ theorem landauer_w6_nbit_scaling_and_overlap_matches_derived :
   · simp [landauer_erasure_jun, landauer_erasure_berut]
     norm_num
 
+/-- **Incomplete-erasure bit-flip symmetry `r ↔ 1 - r`, zero-reset limit, and `1` K cryogenic Landauer floor match derived thermodynamics.**
+    Proves that the generalized incomplete-erasure heat floor `landauer_w6_generalizedFloorKT r`
+    is invariant under bit-state complementation `r ↦ 1 - r` (`landauer_w6_generalizedFloorKT (1 - r) = landauer_w6_generalizedFloorKT r`),
+    recovers the full `ln 2` floor at `r = 0` (`0`-state reset), and bounds the `T = 1` K
+    cryogenic single-bit floor `landauer_w5_jouleFloor (1380649 / 10 ^ 29) 1 ∈ [9.56 × 10⁻²⁴, 9.58 × 10⁻²⁴]` J
+    (Hong et al. 2016 cryogenic nanomagnetic regime), alongside `LandauerTest` and `LandauerBerutTest` consistency. -/
+theorem landauer_s991_incomplete_erasure_symmetry_and_cryogenic_matches_derived :
+    (∀ r : ℝ,
+      landauer_w6_generalizedFloorKT (1 - r) = landauer_w6_generalizedFloorKT r) ∧
+    landauer_w6_generalizedFloorKT 0 = Real.log 2 ∧
+    landauer_w5_jouleFloor (1380649 / 10 ^ 29) 1 ∈
+      Set.Icc (956 / 10 ^ 26 : ℝ) (958 / 10 ^ 26) ∧
+    TestablePrediction.isConsistent (alpha := LandauerTest) ∧
+    TestablePrediction.isConsistent (alpha := LandauerBerutTest) := by
+  have hlog_lo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hlog_hi : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
+  refine ⟨?_,
+          by unfold landauer_w6_generalizedFloorKT; simp,
+          ?_,
+          landauerTest_consistent,
+          landauerBerutTest_consistent⟩
+  · intro r
+    unfold landauer_w6_generalizedFloorKT
+    have h1 : 1 - (1 - r) = r := by ring
+    rw [h1]
+    ring
+  · rw [Set.mem_Icc]
+    unfold landauer_w5_jouleFloor
+    constructor <;> linarith
+
+/-- **Rational `ln 2` unit-conversion brackets for Bérut `0.71 ± 0.05 kT` and `sub_landauer_mutant` interval disjointness match derived Landauer bounds.**
+    Proves that `landauer_w5_normalizedHeat` at the 6-digit `ln 2 ≈ 0.693147` rational proxy
+    maps Bérut et al.'s raw `0.71 kT` mean and `0.05 kT` uncertainty into `[1.024, 1.025]`
+    and `[0.072, 0.073]` `kT ln 2` (rounding to `1.02 ± 0.07`), proves 1σ interval disjointness
+    of `sub_landauer_mutant` (`0.50 ± 0.05`) from both `landauer_erasure_jun` and
+    `landauer_erasure_berut`, and confirms `landauerCompatible` for both experiments. -/
+theorem landauer_s991_rational_ln2_conversion_and_mutant_disjoint_matches_derived :
+    landauer_w5_normalizedHeat (71 / 100) (693147 / 1000000) ∈
+      Set.Icc (1024 / 1000 : ℚ) (1025 / 1000) ∧
+    landauer_w5_normalizedHeat (5 / 100) (693147 / 1000000) ∈
+      Set.Icc (72 / 1000 : ℚ) (73 / 1000) ∧
+    (sub_landauer_mutant.disjointFrom landauer_erasure_jun ∧
+     sub_landauer_mutant.disjointFrom landauer_erasure_berut) ∧
+    landauerCompatible landauer_erasure_jun.value ∧
+    landauerCompatible landauer_erasure_berut.value := by
+  refine ⟨by rw [Set.mem_Icc]; norm_num [landauer_w5_normalizedHeat],
+          by rw [Set.mem_Icc]; norm_num [landauer_w5_normalizedHeat],
+          ⟨?_, ?_⟩,
+          jun_is_landauer_compatible,
+          by unfold landauerCompatible; norm_num [landauer_erasure_berut]⟩
+  · exact Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by simp [sub_landauer_mutant, landauer_erasure_jun]; norm_num)
+  · exact Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by simp [sub_landauer_mutant, landauer_erasure_berut]; norm_num)
+
 #check landauer_w6_generalizedFloorKT
 #check landauer_w6_incomplete_erasure_entropy_and_bound_rule_matches_derived
 #check landauer_w6_nbit_scaling_and_overlap_matches_derived
+#check landauer_s991_incomplete_erasure_symmetry_and_cryogenic_matches_derived
+#check landauer_s991_rational_ln2_conversion_and_mutant_disjoint_matches_derived
 
 assert_pure_kernel berut_encoding_matches_derived
 assert_pure_kernel landauer_band_lower_edge_matches_derived
@@ -743,6 +800,8 @@ assert_pure_kernel landauer_w5_jun_encoding_and_discharge_matches_derived
 assert_pure_kernel landauer_w5_room_temp_joule_bound_matches_derived
 assert_pure_kernel landauer_w6_incomplete_erasure_entropy_and_bound_rule_matches_derived
 assert_pure_kernel landauer_w6_nbit_scaling_and_overlap_matches_derived
+assert_pure_kernel landauer_s991_incomplete_erasure_symmetry_and_cryogenic_matches_derived
+assert_pure_kernel landauer_s991_rational_ln2_conversion_and_mutant_disjoint_matches_derived
 
 end PhysProof
 
