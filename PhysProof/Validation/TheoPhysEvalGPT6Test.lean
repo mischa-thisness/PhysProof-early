@@ -867,6 +867,59 @@ theorem tpe_gpt6_w15_a11a_minimal_polynomials_and_a2d_simplex_slack_matches_deri
       Matrix.cons_val, zero_mul, add_zero]
     ring
 
+/-- Along the B1 Gaussian thermostat trajectory for `(C₀, C₁) = (3/4, 1/4)`, at `t = 4` and
+`t = 5` the normalizing denominator evaluates to `D(4) = 29` and `D(5) = 343/8` with flow scale
+squares `s(4)² = 1/29` and `s(5)² = 8/343`, the rational moment solutions simplify to
+`(α(4), β(4)) = (25/116, 11/232)` and `(α(5), β(5)) = (61/343, 44/1372)`, and `α(4)` lies inside
+the decimal bracket `(0.215517, 0.215518)` with `α(5) < α(4) < α(3)`. -/
+theorem tpe_gpt6_s997_a3a_four_and_five_step_and_scale_decay_matches_derived :
+    thermostatDenominator (3 / 4) (1 / 4) 4 = 29 ∧
+    analyticAlpha (3 / 4) (1 / 4) 4 = 25 / 116 ∧
+    analyticBeta (3 / 4) (1 / 4) 4 = 11 / 232 ∧
+    thermostatDenominator (3 / 4) (1 / 4) 5 = 343 / 8 ∧
+    analyticAlpha (3 / 4) (1 / 4) 5 = 61 / 343 ∧
+    a3aFlowScale 4 ^ 2 = 1 / 29 ∧
+    a3aFlowScale 5 ^ 2 = 8 / 343 ∧
+    analyticAlpha (3 / 4) (1 / 4) 5 < analyticAlpha (3 / 4) (1 / 4) 4 ∧
+    analyticAlpha (3 / 4) (1 / 4) 4 < analyticAlpha (3 / 4) (1 / 4) 3 ∧
+    (0.215517 : ℝ) < analyticAlpha (3 / 4) (1 / 4) 4 ∧
+    analyticAlpha (3 / 4) (1 / 4) 4 < 0.215518 := by
+  refine ⟨by norm_num [thermostatDenominator, initialBeta],
+    by norm_num [analyticAlpha, thermostatDenominator, initialBeta],
+    by norm_num [analyticBeta, thermostatDenominator, initialBeta],
+    by norm_num [thermostatDenominator, initialBeta],
+    by norm_num [analyticAlpha, thermostatDenominator, initialBeta],
+    by rw [a3aFlowScale_sq 4]; norm_num [thermostatDenominator, initialBeta],
+    by rw [a3aFlowScale_sq 5]; norm_num [thermostatDenominator, initialBeta],
+    by norm_num [analyticAlpha, thermostatDenominator, initialBeta],
+    by norm_num [analyticAlpha, thermostatDenominator, initialBeta],
+    by norm_num [analyticAlpha, thermostatDenominator, initialBeta],
+    by norm_num [analyticAlpha, thermostatDenominator, initialBeta]⟩
+
+/-- In A11a, `a11aRadiusSq = (8 + 2√13)/3` and its algebraic conjugate `r_- = (8 - 2√13)/3`
+satisfy Vieta's sum and product identities `R_+ + R_- = 16/3` and `R_+ · R_- = 4/3` while the
+corresponding squared AdS length sum with `L_-² = 4 - 16√13/13` equals `8`, and in A2d the
+maximizing strategy `a2dPStar` evaluates to `2/3` against each pure column strategy `e₀, e₁, e₂`. -/
+theorem tpe_gpt6_s997_a11a_vieta_relations_and_a2d_pure_columns_matches_derived :
+    a11aRadiusSq + (8 - 2 * Real.sqrt 13) / 3 = 16 / 3 ∧
+    a11aRadiusSq * ((8 - 2 * Real.sqrt 13) / 3) = 4 / 3 ∧
+    a11aEllSq + (4 - 16 * Real.sqrt 13 / 13) = 8 ∧
+    a11aEllSq * (4 - 16 * Real.sqrt 13 / 13) = -48 / 13 ∧
+    a2dExpectedPayoff a2dPStar ![1, 0, 0] = 2 / 3 ∧
+    a2dExpectedPayoff a2dPStar ![0, 1, 0] = 2 / 3 ∧
+    a2dExpectedPayoff a2dPStar ![0, 0, 1] = 2 / 3 := by
+  have hs : Real.sqrt 13 ^ 2 = 13 := Real.sq_sqrt (by norm_num)
+  have hell : a11aEllSq = 4 + 16 * Real.sqrt 13 / 13 :=
+    a11a_and_a2d_certificates_matches_derived.1
+  have hrow := tpe_gpt6_w15_a11a_minimal_polynomials_and_a2d_simplex_slack_matches_derived.2.2.2.2
+  refine ⟨by unfold a11aRadiusSq; ring,
+    by unfold a11aRadiusSq; nlinarith [hs],
+    by rw [hell]; ring,
+    by rw [hell]; nlinarith [hs],
+    by rw [hrow]; simp,
+    by rw [hrow]; simp,
+    by rw [hrow]; simp⟩
+
 #check @a3a_global_flow_bracket_matches_derived
 #check @a11a_and_a2d_certificates_matches_derived
 #check @tpe_gpt6_w7_a3a_moments_and_trajectory_matches_derived
@@ -875,6 +928,8 @@ theorem tpe_gpt6_w15_a11a_minimal_polynomials_and_a2d_simplex_slack_matches_deri
 #check @tpe_gpt6_s989_a11a_ell_bounds_and_a2d_column_payoff_matches_derived
 #check @tpe_gpt6_w15_a3a_linear_invariant_and_particle_ratios_matches_derived
 #check @tpe_gpt6_w15_a11a_minimal_polynomials_and_a2d_simplex_slack_matches_derived
+#check @tpe_gpt6_s997_a3a_four_and_five_step_and_scale_decay_matches_derived
+#check @tpe_gpt6_s997_a11a_vieta_relations_and_a2d_pure_columns_matches_derived
 
 /-! Every theorem is checked transitively for admitted gaps and nonstandard axioms. -/
 
@@ -982,6 +1037,10 @@ assert_no_sorry tpe_gpt6_w15_a3a_linear_invariant_and_particle_ratios_matches_de
 assert_pure_kernel tpe_gpt6_w15_a3a_linear_invariant_and_particle_ratios_matches_derived
 assert_no_sorry tpe_gpt6_w15_a11a_minimal_polynomials_and_a2d_simplex_slack_matches_derived
 assert_pure_kernel tpe_gpt6_w15_a11a_minimal_polynomials_and_a2d_simplex_slack_matches_derived
+assert_no_sorry tpe_gpt6_s997_a3a_four_and_five_step_and_scale_decay_matches_derived
+assert_pure_kernel tpe_gpt6_s997_a3a_four_and_five_step_and_scale_decay_matches_derived
+assert_no_sorry tpe_gpt6_s997_a11a_vieta_relations_and_a2d_pure_columns_matches_derived
+assert_pure_kernel tpe_gpt6_s997_a11a_vieta_relations_and_a2d_pure_columns_matches_derived
 
 #print axioms a2d_saddle_certificate
 
