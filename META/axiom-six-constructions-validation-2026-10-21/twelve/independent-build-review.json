@@ -1,0 +1,75 @@
+{
+  "reviewer": "/root/axiom_triage_foundations",
+  "verdict": "PASS",
+  "revision": "5a89d47a8efe87bafab138ac9c0f788a2aba522a",
+  "scope": "Independent read-only exact-Git source census, source/hash/actual-mtime and artifact rehash, predecessor and explicit UnitBorel leaf verification. No duplicate build, writes, independent clean kernel replay, dashboard review, integration or publication.",
+  "receipt_sha256": "5010ec5d78e042fa628079048da4d1c851f2dbfad4d5f8e24ebfc3a2505edf18",
+  "full_log_sha256": "cd15b71f79ae556fe911acbf98c61c4ebec72c014244a6b850003fd47e931923",
+  "target": "",
+  "exit_code": 0,
+  "jobs": 9202,
+  "input_count": 889,
+  "git_keyset_exact": true,
+  "source_hash_or_mtime_mismatches": [],
+  "unchanged_predecessor_input_metadata": 886,
+  "predecessor_revision": "0756a92cbfbdbd965023e6c17d6b539cf8765c4b",
+  "predecessor_source_artifact_mismatches": [],
+  "project_artifacts_rehashed": 7088,
+  "artifact_reuse": {
+    "exact_hash_mtime_size": 6936,
+    "changed": 136,
+    "new": 16
+  },
+  "artifact_mismatches": [],
+  "ilean_count": 886,
+  "missing_or_stale_ileans": [],
+  "fresh_ileans": 19,
+  "fresh_ileans_outside_recorded_build_interval": [],
+  "dependency_traces_compared": 8323,
+  "dependency_trace_mismatches": [],
+  "private_lake_not_symlink": true,
+  "no_env_file": true,
+  "explicit_unitary_leaf": {
+    "success_jobs": 2977,
+    "log_sha256": "267a4f393627110fddb74840881a8e059b724a251a17db27dbd3ff2992b75975",
+    "source_sha256": "38f8d4237aa751bd7f0e3bab33ee43dd57789175d2d4eb3f624357ca651c0ef6",
+    "same_source_and_all_eight_artifact_hashes_and_mtimes_as_original_six_snapshot": true
+  },
+  "root_linters": {
+    "linters": 6,
+    "errors": 0,
+    "declarations": 26771,
+    "generated": 25019
+  },
+  "independent_census": {
+    "baseline_revision": "85c4d81a79765e098c7f06a4ebec0b32e4982553",
+    "baseline": 124,
+    "candidate": 112,
+    "removed": [
+      "G\u2082",
+      "instGroupG\u2082",
+      "instTopologicalSpaceG\u2082",
+      "Spin10",
+      "Spin10.instGroup",
+      "Spin10.instTopologicalSpace",
+      "freeScalarField_energyMomentumOp_axiom",
+      "freeScalarField_poincareRep_domain_axiom",
+      "freeScalarField_poincareRep_mul_axiom",
+      "freeScalarField_poincareRep_unitary_axiom",
+      "freeScalarField_translations_generated_axiom",
+      "freeScalarField_vacuum_unique_axiom"
+    ],
+    "added": []
+  },
+  "metadata_sha256s": {
+    "build-lineage.json": "9f64fb6eeeb2f37705758087b2a276bc86c8cc7aedc7a81962e4e59b0db14de6",
+    "snapshot-before.json": "1853c85a8d54a81e0a38a01f8fa0f20038006df55f1d9c98429bad2154fb8e5a",
+    "seed-lineage.json": "9ce942c9a7d40ce3ff497c20248ac0da96405e7128d0731158b68a8fc93b9f8e",
+    "axiom-census.json": "567e5b1937af41d5000f55b1c281a0f06bb7b8d4ac32d8c4182f11f101fd774f"
+  },
+  "findings": [],
+  "source_commit": "5a89d47a8efe87bafab138ac9c0f788a2aba522a",
+  "passed": true,
+  "recorded_utc": "2026-10-22T04:31:11.353947+00:00",
+  "provenance": "Verbatim reviewer audit fields received through collaboration; parent added these normalized status/source/provenance fields after rechecking evidence hashes."
+}

@@ -1,0 +1,130 @@
+(node:2055936) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/axiom-six-constructions-validation/PhysProof/META/axiom-six-constructions-validation-2026-10-21/scratch/source/dashboard/src/atlas/data/format.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/axiom-six-constructions-validation/PhysProof/META/axiom-six-constructions-validation-2026-10-21/scratch/source/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   contract mirrors agree (305 fields)
+  ok   fixture: bin for manifest hash present
+  ok   fixture: parses (crc ok)
+  ok   fixture: N=11 matches manifest
+  ok   fixture: POLR has N rows
+  ok   fixture: DPTH has N rows
+  ok   fixture: HGHT has N rows
+  ok   fixture: REGN has N rows
+  ok   fixture: CLUS has N rows
+  ok   fixture: MODL has N rows
+  ok   fixture: KIND has N rows
+  ok   fixture: STAT has N rows
+  ok   fixture: TRST has N rows
+  ok   fixture: FLAG has N rows
+  ok   fixture: LOC has N rows
+  ok   fixture: FANI has N rows
+  ok   fixture: FANO has N rows
+  ok   fixture: BRTH has N rows
+  ok   fixture: PROV has N rows
+  ok   fixture: LINE has N rows
+  ok   fixture: NAME has N rows
+  ok   fixture: CSR offsets length N+1
+  ok   fixture: EOFF monotone
+  ok   fixture: CSR totals match target counts
+  ok   fixture: no self-loops
+  ok   fixture: internal edges target decls only
+  ok   fixture: CSR rows sorted
+  ok   fixture: star edges target stars/plates only
+  ok   fixture: STRO ends at STRB length
+  ok   fixture: first name decodes: Toy.Op
+  ok   fixture: MOFF covers all decls (7)
+  ok   fixture: decls contiguous per module
+  ok   fixture: ROFF covers clusters
+  ok   fixture: COFF covers modules
+  ok   fixture: RING ends at R_MAX
+  ok   fixture: STAT/KIND within enums
+  ok   fixture: bedrock rows flagged as star/plate
+  ok   fixture rebuild is byte-stable (58a9dfa82d7d)
+  ok   empirical fixture: bin for manifest hash present
+  ok   empirical fixture: parses (crc ok)
+  ok   empirical fixture: N=11 matches manifest
+  ok   empirical fixture: POLR has N rows
+  ok   empirical fixture: DPTH has N rows
+  ok   empirical fixture: HGHT has N rows
+  ok   empirical fixture: REGN has N rows
+  ok   empirical fixture: CLUS has N rows
+  ok   empirical fixture: MODL has N rows
+  ok   empirical fixture: KIND has N rows
+  ok   empirical fixture: STAT has N rows
+  ok   empirical fixture: TRST has N rows
+  ok   empirical fixture: FLAG has N rows
+  ok   empirical fixture: LOC has N rows
+  ok   empirical fixture: FANI has N rows
+  ok   empirical fixture: FANO has N rows
+  ok   empirical fixture: BRTH has N rows
+  ok   empirical fixture: PROV has N rows
+  ok   empirical fixture: LINE has N rows
+  ok   empirical fixture: NAME has N rows
+  ok   empirical fixture: EMPR has N rows
+  ok   empirical fixture: EMPQ has N rows
+  ok   empirical fixture: EMPP has N rows
+  ok   empirical fixture: EMPX has N rows
+  ok   empirical fixture: CSR offsets length N+1
+  ok   empirical fixture: EOFF monotone
+  ok   empirical fixture: CSR totals match target counts
+  ok   empirical fixture: no self-loops
+  ok   empirical fixture: internal edges target decls only
+  ok   empirical fixture: CSR rows sorted
+  ok   empirical fixture: star edges target stars/plates only
+  ok   empirical fixture: STRO ends at STRB length
+  ok   empirical fixture: first name decodes: Toy.Op
+  ok   empirical fixture: MOFF covers all decls (7)
+  ok   empirical fixture: decls contiguous per module
+  ok   empirical fixture: ROFF covers clusters
+  ok   empirical fixture: COFF covers modules
+  ok   empirical fixture: RING ends at R_MAX
+  ok   empirical fixture: STAT/KIND within enums
+  ok   empirical fixture: bedrock rows flagged as star/plate
+  ok   empirical fixture: EMP* sections present with N rows
+  ok   empirical fixture: manifest.validation present
+  ok   empirical fixture: EMPR within the role enum
+  ok   empirical fixture: bedrock rows carry no role
+  ok   empirical fixture: a band position implies a role
+  ok   empirical fixture: manifest.validation.roles == bin histogram
+  ok   committed fixture carries no EMP* sections (byte-identical to before s888)
+  ok   artefact .proof-atlas: bin for manifest hash present
+  ok   artefact .proof-atlas: parses (crc ok)
+  ok   artefact .proof-atlas: N=24794 matches manifest
+  ok   artefact .proof-atlas: POLR has N rows
+  ok   artefact .proof-atlas: DPTH has N rows
+  ok   artefact .proof-atlas: HGHT has N rows
+  ok   artefact .proof-atlas: REGN has N rows
+  ok   artefact .proof-atlas: CLUS has N rows
+  ok   artefact .proof-atlas: MODL has N rows
+  ok   artefact .proof-atlas: KIND has N rows
+  ok   artefact .proof-atlas: STAT has N rows
+  ok   artefact .proof-atlas: TRST has N rows
+  ok   artefact .proof-atlas: FLAG has N rows
+  ok   artefact .proof-atlas: LOC has N rows
+  ok   artefact .proof-atlas: FANI has N rows
+  ok   artefact .proof-atlas: FANO has N rows
+  ok   artefact .proof-atlas: BRTH has N rows
+  ok   artefact .proof-atlas: PROV has N rows
+  ok   artefact .proof-atlas: LINE has N rows
+  ok   artefact .proof-atlas: NAME has N rows
+  ok   artefact .proof-atlas: EMPR has N rows
+  ok   artefact .proof-atlas: EMPQ has N rows
+  ok   artefact .proof-atlas: EMPP has N rows
+  ok   artefact .proof-atlas: EMPX has N rows
+  ok   artefact .proof-atlas: CSR offsets length N+1
+  ok   artefact .proof-atlas: EOFF monotone
+  ok   artefact .proof-atlas: CSR totals match target counts
+  ok   artefact .proof-atlas: no self-loops
+  ok   artefact .proof-atlas: internal edges target decls only
+  ok   artefact .proof-atlas: CSR rows sorted
+  ok   artefact .proof-atlas: star edges target stars/plates only
+  ok   artefact .proof-atlas: STRO ends at STRB length
+  ok   artefact .proof-atlas: first name decodes: PhysProof.ModularTheory.BoundedRecovery.spectralCharacter
+  ok   artefact .proof-atlas: MOFF covers all decls (24578)
+  ok   artefact .proof-atlas: decls contiguous per module
+  ok   artefact .proof-atlas: ROFF covers clusters
+  ok   artefact .proof-atlas: COFF covers modules
+  ok   artefact .proof-atlas: RING ends at R_MAX
+  ok   artefact .proof-atlas: STAT/KIND within enums
+  ok   artefact .proof-atlas: bedrock rows flagged as star/plate
+ALL OK

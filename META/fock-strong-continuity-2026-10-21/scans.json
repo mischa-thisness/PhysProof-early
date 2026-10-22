@@ -1,0 +1,87 @@
+{
+  "source_sha256": "16d7200aa2ae508570211910b9c8bfceaba82a212fed1478f0924c46bf38d012",
+  "scope": "Exact owned-source byte copy; .lean scan copy retained as .lean.txt afterward to avoid a duplicate Lean source. --root prevents production-report writes.",
+  "results": {
+    "detect-conditional-form": {
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/fock-strong-continuity/PhysProof/META/fock-strong-continuity-2026-10-21/scan-scope",
+        "--json"
+      ],
+      "summary": {
+        "total_theorems": 9,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      }
+    },
+    "detect-axiom-discharge": {
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/fock-strong-continuity/PhysProof/META/fock-strong-continuity-2026-10-21/scan-scope",
+        "--json"
+      ],
+      "summary": {}
+    },
+    "detect-exfalso-vacuous": {
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/fock-strong-continuity/PhysProof/META/fock-strong-continuity-2026-10-21/scan-scope",
+        "--json"
+      ],
+      "summary": {}
+    },
+    "detect-unused-hypothesis": {
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "scripts/detect-unused-hypothesis.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/fock-strong-continuity/PhysProof/META/fock-strong-continuity-2026-10-21/scan-scope",
+        "--json"
+      ],
+      "summary": {
+        "total_findings": 0,
+        "findings_with_3plus": 0,
+        "high_confidence": 0,
+        "low_confidence": 0,
+        "high_confidence_3plus": 0
+      }
+    },
+    "detect-degenerate-witness": {
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "scripts/detect-degenerate-witness.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/fock-strong-continuity/PhysProof/META/fock-strong-continuity-2026-10-21/scan-scope",
+        "--json"
+      ],
+      "summary": {
+        "files_scanned": 1,
+        "done_theorems_scanned": 9,
+        "open_sorries_checked": 0,
+        "registry_entries": 0,
+        "registry_missing": true,
+        "sorry_db_loaded": false,
+        "stub_structures": [],
+        "stub_types_resolved": {},
+        "mode_a_count": 0,
+        "mode_b_count": 0,
+        "registry_violation_count": 0,
+        "mode_b_critical": 0
+      }
+    }
+  }
+}

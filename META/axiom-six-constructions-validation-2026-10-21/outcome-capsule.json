@@ -1,0 +1,35 @@
+{
+  "authored_utc": "2026-10-22T03:16:08.166520+00:00",
+  "agent": "Codex axiom construction validation worker",
+  "investigation": "axiom-six-constructions-validation-2026-10-21",
+  "session_id": null,
+  "canonical_session": "989 belongs to Gemini; worker does not borrow it",
+  "source_commit": "3d27fd5312f299677a8b311a9e8e3827f759872f",
+  "fixed_submissions": [
+    {
+      "task": "g2-octonion-construction-2026-10-21",
+      "head": "50221a2ea463864374834e935a0ad860bc3536c5",
+      "retired_axioms": 3
+    },
+    {
+      "task": "spin10-construction-2026-10-21",
+      "head": "58dac9a047fbc44a216fd9e02b7276596499ffbf",
+      "retired_axioms": 3
+    },
+    {
+      "task": "unitary-borel-conjugation-2026-10-21",
+      "head": "ce519c00a59fbf7ecfe894ac61c51c2cafff35c2",
+      "retired_axioms": 0
+    },
+    {
+      "task": "axiom-mass-shell-density-2026-10-21",
+      "head": "e39bafa25b69441c5f3835f5a5b377bfb3d036f2",
+      "retired_axioms": 0
+    }
+  ],
+  "outcome": "Full wrapper build PASS9193; separate standalone UnitaryBorel leaf PASS2977; independent source census124 to118, zero added. Source and actual timestamps unchanged.",
+  "decision": "Freeze and validate six actual data constructions separately from later free-field support work. Preserve original statements and remaining property axioms.",
+  "coordination": "Gemini experimental validation paths and canonical checkout untouched. Claude Lean4.35 assessment META scope untouched. No global lifecycle, canonical report writes, main push, or publication.",
+  "remaining": "Private candidate dashboard refresh and browser evidence, signed submission; canonical integrator must review, merge fixed SHA, regenerate canonical reports and publish.",
+  "scope": "Local incremental build and source-bound artifacts; not independent kernel replay"
+}

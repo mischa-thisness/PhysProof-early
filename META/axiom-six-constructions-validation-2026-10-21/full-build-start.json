@@ -1,0 +1,7 @@
+{
+  "recorded_utc": "2026-10-22T03:01:26.133881+00:00",
+  "source_commit": "3d27fd5312f299677a8b311a9e8e3827f759872f",
+  "source_inputs_unchanged_before_build": true,
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=Codex axiom construction validation worker PHYSPROOF_INVESTIGATION_ID=axiom-six-constructions-validation-2026-10-21 LAKE_NO_EMIT=1 LAKE_ARTIFACT_CACHE=false LAKE_NO_CACHE=true LEAN_NUM_THREADS=4 taskset -c 0-7 nice -n10 bash scripts/lake-build.sh",
+  "note": "Authored before launch; next shell operation launches wrapper."
+}

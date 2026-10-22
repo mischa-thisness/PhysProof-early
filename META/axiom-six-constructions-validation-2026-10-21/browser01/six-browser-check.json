@@ -1,0 +1,30 @@
+{
+  "source_commit": "3d27fd5312f299677a8b311a9e8e3827f759872f",
+  "checked_utc": "2026-10-22T03:18:09.443Z",
+  "origin": "http://127.0.0.1:8800",
+  "api_interception": false,
+  "assertions": [
+    {
+      "name": "actual intelligence contains118 axioms",
+      "ok": true,
+      "detail": "{\"count\":118}"
+    },
+    {
+      "name": "instCompactSimpleLieGroupG₂ remains an axiom",
+      "ok": true
+    },
+    {
+      "name": "Spin10.instCompactSimpleLieGroup remains an axiom",
+      "ok": true
+    },
+    {
+      "name": "G₂ absent from axiom ledger",
+      "ok": false
+    }
+  ],
+  "targets": [],
+  "page_errors": [],
+  "console_errors": [],
+  "pass": false,
+  "error": "AssertionError [ERR_ASSERTION]: G₂ absent from axiom ledger\n    at check (/home/mischa/.codex/worktrees/axiom-six-constructions-validation/PhysProof/META/axiom-six-constructions-validation-2026-10-21/browser-check.cjs:15:116)\n    at /home/mischa/.codex/worktrees/axiom-six-constructions-validation/PhysProof/META/axiom-six-constructions-validation-2026-10-21/browser-check.cjs:21:30\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+}

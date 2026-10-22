@@ -1,0 +1,279 @@
+{
+  "source_commit": "5a89d47a8efe87bafab138ac9c0f788a2aba522a",
+  "recorded_utc": "2026-10-22T04:38:06.438918+00:00",
+  "source_inputs": 889,
+  "source_hash_or_mtime_changes_after_producers": [],
+  "axiom_count": 112,
+  "atlas_hash": "2aca6c3d82c4",
+  "atlas_nodes": 24982,
+  "artifacts": {
+    "scratch/payload.json": {
+      "sha256": "1e1febeed150ddf0b0cdb1ebc544278508e54101e17f0e6fab5121c3c7b2eb2c",
+      "bytes": 17281168
+    },
+    "scratch/source/dashboard/dist/index.js": {
+      "sha256": "a836583b00b2cd37bb77aa8c1895ef312ea72550030d53c29f809808e93be7eb",
+      "bytes": 17851906
+    },
+    "scratch/source/.proof-atlas/manifest.json": {
+      "sha256": "7f9d5b04fbc182848298a7a7a5c5327d4bada8e9e5fb6d74e0f450db5d36fe9f",
+      "bytes": 173316
+    },
+    "scratch/source/.proof-atlas/atlas-2aca6c3d82c4.bin.gz": {
+      "sha256": "7a571f563a2d62a2afeee43ef850e7304f10a87930c25caaeba6c11324346b03",
+      "bytes": 759374
+    },
+    "scratch/source/.axiom-closure-census.json": {
+      "sha256": "83bf9b1ec20eb7cb0f0cf4003d9315ea825720ad13f12bb61fc0602a2d626d74",
+      "bytes": 311741
+    },
+    "scratch/source/.axiom-closure-pure.json": {
+      "sha256": "736bd84c0dce7bffdbff233bbd7ad50d15da38f3d47dc754018e9563c0de83e1",
+      "bytes": 2203247
+    }
+  },
+  "browser_pass": true,
+  "browser_assertions": 95,
+  "local_url": "http://127.0.0.1:8804/",
+  "live_http_status": 200,
+  "local_only": true,
+  "published": false,
+  "independent_kernel_replay": false,
+  "retired_declarations": [
+    {
+      "name": "G\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3559,
+      "kind": "def",
+      "pure": true,
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.G\u2082",
+        "index": 11631,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 3559,
+        "inspector_text": "G\u2082\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSOConnectivity.lean\n\u203a\nG\u2082\nSOURCE STATEMENT EXCERPT\ndef G\u2082 : Type\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe exceptional group G\u2082, constructed as all real linear automorphisms of the Cayley\u2013Dickson octonion algebra. The carrier no longer needs an axiom; the compact-simple Lie group property remains a separate obligation below.\nIN PLAIN LANGUAGE\nThink of a number like 12 that breaks into smaller factors versus a prime like 7 that does not. This file shows that the groups describing rotations in space and certain quantum symmetries are the **primes of symmetry**: they form one indivisible block that cannot be cleanly broken into smaller symmetry pieces. It also flags the one famous oddball \u2014 four-dimensional rotations \u2014 that *does* split into two, much like noting an exception to an otherwise clean rule.\nconfidence 76 \u00b7 fair analogy\nWhere this breaks: Prime/factoring captures 'no proper normal subgroups' but drops the continuous Lie-group and Lie-algebra machinery and blurs the algebraic PSU(n) case into the geometric SO(n) case.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n4 steps above bedrock \u00b7 height 1\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Algebra/LieGroup/SOConnectivity.lean:3559\nleans on it\n6 \u00b7 rests on 1 \u00b7 cites 0 bedrock constants\nextent\n4 source lines\nRESTS ON (1)\nAut\n11\nRESTED ON BY (6)\ninst Topological Space G\u2082\n0\ninst Group G\u2082\n0\ninst Compact Simple Lie Group G\u2082\n0\ninst T2 Space G\u2082\n0\ninst Is Topological Group G\u2082\n0\nG\u2082 nontrivial\n0\nPROVENANCE\nfile origin estimate\nsession 141\nfile last commit\n2026-10-22 02:52:58 UTC \u00b7 Construct octonion automorphisms and replace G2 data axioms\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "3559\ndef G\u2082 : Type := Octonion.Aut"
+    },
+    {
+      "name": "instGroupG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3569,
+      "kind": "def",
+      "pure": true,
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.instGroupG\u2082",
+        "index": 11633,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 3569,
+        "inspector_text": "inst Group G\u2082\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSOConnectivity.lean\n\u203a\ninstGroupG\u2082\nSOURCE STATEMENT EXCERPT\n@[implicit_reducible] def instGroupG\u2082 : Group G\u2082\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nGroup operations are composition and inversion of octonion automorphisms.\nIN PLAIN LANGUAGE\nThink of a number like 12 that breaks into smaller factors versus a prime like 7 that does not. This file shows that the groups describing rotations in space and certain quantum symmetries are the **primes of symmetry**: they form one indivisible block that cannot be cleanly broken into smaller symmetry pieces. It also flags the one famous oddball \u2014 four-dimensional rotations \u2014 that *does* split into two, much like noting an exception to an otherwise clean rule.\nconfidence 76 \u00b7 fair analogy\nWhere this breaks: Prime/factoring captures 'no proper normal subgroups' but drops the continuous Lie-group and Lie-algebra machinery and blurs the algebraic PSU(n) case into the geometric SO(n) case.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n5 steps above bedrock \u00b7 height 0\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Algebra/LieGroup/SOConnectivity.lean:3569\nleans on it\n0 \u00b7 rests on 2 \u00b7 cites 2 bedrock constants\nextent\n2 source lines\nRESTS ON (2)\nAut\n11\nG\u2082\n6\nbedrock: Mathlib.Algebra, Group\nRESTED ON BY (0)\nnothing rests on it yet (a frontier statement)\nPROVENANCE\nfile origin estimate\nsession 141\nfile last commit\n2026-10-22 02:52:58 UTC \u00b7 Construct octonion automorphisms and replace G2 data axioms\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "3569\n@[implicit_reducible] def instGroupG\u2082 : Group G\u2082 := inferInstanceAs (Group Octonion.Aut)"
+    },
+    {
+      "name": "instTopologicalSpaceG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3563,
+      "kind": "def",
+      "pure": true,
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.instTopologicalSpaceG\u2082",
+        "index": 11632,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 3563,
+        "inspector_text": "inst Topological Space G\u2082\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSOConnectivity.lean\n\u203a\ninstTopologicalSpaceG\u2082\nSOURCE STATEMENT EXCERPT\n@[implicit_reducible] def instTopologicalSpaceG\u2082 : TopologicalSpace G\u2082\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe canonical subspace topology from invertible continuous endomorphisms of the eight-dimensional real octonion space.\nIN PLAIN LANGUAGE\nThink of a number like 12 that breaks into smaller factors versus a prime like 7 that does not. This file shows that the groups describing rotations in space and certain quantum symmetries are the **primes of symmetry**: they form one indivisible block that cannot be cleanly broken into smaller symmetry pieces. It also flags the one famous oddball \u2014 four-dimensional rotations \u2014 that *does* split into two, much like noting an exception to an otherwise clean rule.\nconfidence 76 \u00b7 fair analogy\nWhere this breaks: Prime/factoring captures 'no proper normal subgroups' but drops the continuous Lie-group and Lie-algebra machinery and blurs the algebraic PSU(n) case into the geometric SO(n) case.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n5 steps above bedrock \u00b7 height 0\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Algebra/LieGroup/SOConnectivity.lean:3563\nleans on it\n0 \u00b7 rests on 2 \u00b7 cites 2 bedrock constants\nextent\n4 source lines\nRESTS ON (2)\nAut\n11\nG\u2082\n6\nbedrock: Mathlib.Topology, TopologicalSpace\nRESTED ON BY (0)\nnothing rests on it yet (a frontier statement)\nPROVENANCE\nfile origin estimate\nsession 141\nfile last commit\n2026-10-22 02:52:58 UTC \u00b7 Construct octonion automorphisms and replace G2 data axioms\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "3563\n@[implicit_reducible] def instTopologicalSpaceG\u2082 : TopologicalSpace G\u2082 :="
+    },
+    {
+      "name": "Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 148,
+      "kind": "def",
+      "pure": true,
+      "source_sha256": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.Spin10",
+        "index": 11985,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 148,
+        "inspector_text": "Spin10\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSpin10Model.lean\n\u203a\nSpin10\nSOURCE STATEMENT EXCERPT\ndef Spin10 : Type\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nSpin(10), concretely the even Clifford spin group of the positive Euclidean quadratic form on `Fin 10 \u2192 \u211d`. The Clifford algebra is equipped with its canonical finite-dimensional real vector-space topology. Mathlib's Clifford conjugation negates vectors, so positive unit vectors enter this spin group in pairs; `EuclideanSpin.pair` verifies membership directly. This definition does not itself prove the covering map to SO(10) or the compact-simple properties assumed below. Reference: Lawson & Michelsohn, *Spin Geometry*, Ch. I.\nIN PLAIN LANGUAGE\nPicture a set of nesting gift boxes: the Standard Model box fits inside the SU(5) box, which fits inside the big **Spin(10)** box, and there are two routes inward that the file declares always end up in the exact same place. One special drawer inside holds a four-by-four grid of exactly sixteen slots (2\u2074 = 16) for one family of particles \u2014 and the highlighted sixteenth slot, the one that demands a right-handed neutrino, is what makes the set fit snugly. The large Spin(10) box now has a concrete Clifford-algebra construction, including its group operations and usual topology. The file also checks slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of machinery). Its compact-simple properties, the two routes, and their agreement remain assumptions; the sixteen slots alone do not construct a spinor representation.\nconfidence 80 \u00b7 strong analogy\nWhere this breaks: Nesting boxes suggest set containment, but the real relations are group embeddings (homomorphisms); the 4\u00d74 grid shows the proved count 2\u2074=16, not the 10+5bar+1 branching substructure.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n2 steps above bedrock \u00b7 height 4\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Physics/GUT/Spin10Model.lean:148\nleans on it\n15 \u00b7 rests on 1 \u00b7 cites 0 bedrock constants\nextent\n11 source lines\nRESTS ON (1)\nSpin\n9\nRESTED ON BY (15)\nincl SU5 Spin10\n4\nincl PS Spin10\n4\ninst Group\n1\ninst Topological Space\n1\ninst Compact Simple Lie Group\n1\ngrand unified proof spin10\n0\nmass gap universality\n0\ngrand unified proof spin10 unconditional\n0\nmass gap universality unconditional\n0\ninst Group Spin10\n0\ninst Topological Space Spin10\n0\nis Topological Group\n0\nshow all 15\nPROVENANCE\nfile origin estimate\nsession 87\nfile last commit\n2026-10-22 02:52:28 UTC \u00b7 Construct Spin10 from the Euclidean Clifford spin group\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "148\ndef Spin10 : Type := EuclideanSpin.Spin 10"
+    },
+    {
+      "name": "Spin10.instGroup",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 151,
+      "kind": "def",
+      "pure": true,
+      "source_sha256": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.Spin10.instGroup",
+        "index": 11986,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 151,
+        "inspector_text": "inst Group\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSpin10Model.lean\n\u203a\ninstGroup\nSOURCE STATEMENT EXCERPT\n@[reducible] def Spin10.instGroup : Group Spin10\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe inherited Clifford spin-group law.\nIN PLAIN LANGUAGE\nPicture a set of nesting gift boxes: the Standard Model box fits inside the SU(5) box, which fits inside the big **Spin(10)** box, and there are two routes inward that the file declares always end up in the exact same place. One special drawer inside holds a four-by-four grid of exactly sixteen slots (2\u2074 = 16) for one family of particles \u2014 and the highlighted sixteenth slot, the one that demands a right-handed neutrino, is what makes the set fit snugly. The large Spin(10) box now has a concrete Clifford-algebra construction, including its group operations and usual topology. The file also checks slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of machinery). Its compact-simple properties, the two routes, and their agreement remain assumptions; the sixteen slots alone do not construct a spinor representation.\nconfidence 80 \u00b7 strong analogy\nWhere this breaks: Nesting boxes suggest set containment, but the real relations are group embeddings (homomorphisms); the 4\u00d74 grid shows the proved count 2\u2074=16, not the 10+5bar+1 branching substructure.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n3 steps above bedrock \u00b7 height 1\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Physics/GUT/Spin10Model.lean:151\nleans on it\n1 \u00b7 rests on 2 \u00b7 cites 2 bedrock constants\nextent\n2 source lines\nRESTS ON (2)\nSpin10\n15\nSpin\n9\nbedrock: Mathlib.Algebra, Group\nRESTED ON BY (1)\ninst Group Spin10\n0\nPROVENANCE\nfile origin estimate\nsession 87\nfile last commit\n2026-10-22 02:52:28 UTC \u00b7 Construct Spin10 from the Euclidean Clifford spin group\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "151\n@[reducible] def Spin10.instGroup : Group Spin10 := inferInstanceAs (Group (EuclideanSpin.Spin 10))"
+    },
+    {
+      "name": "Spin10.instTopologicalSpace",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 154,
+      "kind": "def",
+      "pure": true,
+      "source_sha256": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.Spin10.instTopologicalSpace",
+        "index": 11987,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 154,
+        "inspector_text": "inst Topological Space\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSpin10Model.lean\n\u203a\ninstTopologicalSpace\nSOURCE STATEMENT EXCERPT\n@[reducible] def Spin10.instTopologicalSpace : TopologicalSpace Spin10\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe topology induced by the canonical finite-dimensional Clifford topology.\nIN PLAIN LANGUAGE\nPicture a set of nesting gift boxes: the Standard Model box fits inside the SU(5) box, which fits inside the big **Spin(10)** box, and there are two routes inward that the file declares always end up in the exact same place. One special drawer inside holds a four-by-four grid of exactly sixteen slots (2\u2074 = 16) for one family of particles \u2014 and the highlighted sixteenth slot, the one that demands a right-handed neutrino, is what makes the set fit snugly. The large Spin(10) box now has a concrete Clifford-algebra construction, including its group operations and usual topology. The file also checks slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of machinery). Its compact-simple properties, the two routes, and their agreement remain assumptions; the sixteen slots alone do not construct a spinor representation.\nconfidence 80 \u00b7 strong analogy\nWhere this breaks: Nesting boxes suggest set containment, but the real relations are group embeddings (homomorphisms); the 4\u00d74 grid shows the proved count 2\u2074=16, not the 10+5bar+1 branching substructure.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n3 steps above bedrock \u00b7 height 1\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Physics/GUT/Spin10Model.lean:154\nleans on it\n1 \u00b7 rests on 2 \u00b7 cites 2 bedrock constants\nextent\n3 source lines\nRESTS ON (2)\nSpin10\n15\nSpin\n9\nbedrock: Mathlib.Topology, TopologicalSpace\nRESTED ON BY (1)\ninst Topological Space Spin10\n0\nPROVENANCE\nfile origin estimate\nsession 87\nfile last commit\n2026-10-22 02:52:28 UTC \u00b7 Construct Spin10 from the Euclidean Clifford spin group\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "154\n@[reducible] def Spin10.instTopologicalSpace : TopologicalSpace Spin10 :="
+    },
+    {
+      "name": "freeScalarField_poincareRep_mul_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1641,
+      "kind": "theorem",
+      "pure": false,
+      "source_sha256": "637fcc2374ac53376403e06e30ffbbf68e6773ea13dc6f66d78ded8e90d6d32c",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_poincareRep_mul_axiom",
+        "index": 5384,
+        "kind": 0,
+        "status": 7,
+        "trust": 1,
+        "line": 1641,
+        "inspector_text": "free Scalar Field poincare Rep mul axiom\nstatement\nproved, resting on project assumptions\ntheorem\n\u00d7\nAtlas\n\u203a\nQuantum Field Theory\n\u203a\nScalarField.lean\n\u203a\nfreeScalarField_poincareRep_mul_axiom\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem\u2019s hypotheses still apply.\nloading\u2026\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nloading\u2026\nIN PLAIN LANGUAGE\nloading\u2026\nHONESTY\nstatus\nproved, resting on project assumptions (carries axiom)\ntrust\nL2 Mathlib debt\nPOSITION\ndepth\n37 steps above bedrock \u00b7 height 11\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarField.lean:1641\nleans on it\n4 \u00b7 rests on 14 \u00b7 cites 5 bedrock constants\nextent\n18 source lines\nRESTS ON (14)\nvacuum\n81\nOne Particle Space\n54\nsegal Field Fn\n35\nPoincare Cover\n35\npoincare Act Test Fn\n28\nscalar FPDomain\n21\nfree Scalar Field poincare Rep axiom\n14\nvacuum mem finite Particle\n9\nfree Scalar Field vacuum invariant axiom\n8\nfree Scalar Field covariance axiom\n6\npoincare Act Test Fn mul\n3\nsegal Field Fn mem fp\n3\nshow all 14\nbedrock: Mathlib.Data, Init, Real, Set, Unit.unit\nRESTED ON BY (4)\nfree Scalar Field\n6\nfree Scalar Field poincare Rep one axiom\n3\nfree Scalar Field translation Group\n2\nfree Scalar Field poincare Unitary Op\n1\nPROVENANCE\nfile origin estimate\nsession 1\nfile last commit\ncommit provenance not recorded\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "1641\nprivate theorem freeScalarField_poincareRep_mul_axiom (m : \u211d) (hm : 0 < m) :"
+    },
+    {
+      "name": "freeScalarField_poincareRep_domain_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1664,
+      "kind": "theorem",
+      "pure": false,
+      "source_sha256": "637fcc2374ac53376403e06e30ffbbf68e6773ea13dc6f66d78ded8e90d6d32c",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_poincareRep_domain_axiom",
+        "index": 5385,
+        "kind": 0,
+        "status": 7,
+        "trust": 1,
+        "line": 1664,
+        "inspector_text": "free Scalar Field poincare Rep domain axiom\nstatement\nproved, resting on project assumptions\ntheorem\n\u00d7\nAtlas\n\u203a\nQuantum Field Theory\n\u203a\nScalarField.lean\n\u203a\nfreeScalarField_poincareRep_domain_axiom\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem\u2019s hypotheses still apply.\nprivate theorem freeScalarField_poincareRep_domain_axiom (m : \u211d) (hm : 0 < m) : \u2200 (g : PoincareCover) (x : ScalarFockSpace m hm), x \u2208 scalarFPDomain m hm \u2192 freeScalarField_poincareRep_axiom m hm g x \u2208 scalarFPDomain m hm\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\n**Redundant axiom retired (2026-10-21):** covariance maps a finite field word to a word of the same length. The closure of the bounded-length span is exactly the completed finite-sector cutoff. Boundedness of the opaque representation therefore extends this invariance to every finite-particle vector. Only covariance and vacuum invariance remain as model assumptions; neither multiplication nor domain invariance is assumed in the proof. This is the exact s904 domain statement, preserving the genuine finite-particle domain introduced there.\nIN PLAIN LANGUAGE\nThis file is the rulebook for the simplest imaginable quantum instrument \u2014 one that plays a single kind of note and only ever adds or removes whole copies of it. It proves the clean parts: above an empty vacuum, every allowed energy sits on a ladder that starts no lower than a fixed minimum heft m, leaving a forbidden **mass gap** below it that energy can never dip into, and a basic two-note reading equals a tidy overlap count of the input signals. The trickier rules \u2014 how the instrument behaves when you move or spin the whole laboratory \u2014 are still written down as assumptions to be earned later, so the headline 'gap equals m' result is stated as a recipe that waits on those pieces.\nconfidence 68 \u00b7 fair analogy\nWhere this breaks: The discrete level-ticks read as a quantized ladder, but the real spectrum above m is a continuum [m,\u221e), and the picture cannot show the continuum of momentum states or the line between the proved energy-floor backbone and the still-conditional 'gap equals m' headline.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\nproved, resting on project assumptions (carries axiom)\ntrust\nL2 Mathlib debt\naxiom closure\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom\nPOSITION\ndepth\n37 steps above bedrock \u00b7 height 3\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarField.lean:1664\nleans on it\n1 \u00b7 rests on 18 \u00b7 cites 14 bedrock constants\nextent\n33 source lines\nRESTS ON (18)\nvacuum\n81\nOne Particle Space\n54\nScalar Fock Space\n52\nmass Shell Restriction\n47\nsegal Field Fn\n35\nPoincare Cover\n35\npoincare Act Test Fn\n28\nscalar FPDomain\n21\nfree Scalar Field poincare Rep axiom\n14\nsegal Word Span LE\n11\nvacuum mem finite Particle\n9\nfree Scalar Field vacuum invariant axiom\n8\nshow all 18\nbedrock: Mathlib.Data, Init, Real, Mathlib.Topology, rfl, Mathlib.LinearAlgebra, Iff.mpr, Set \u2026\nRESTED ON BY (1)\nfree Scalar Field\n6\nPROVENANCE\nfile origin estimate\nsession 1\nfile last commit\n2026-10-22 04:22:18 UTC \u00b7 Derive free scalar vacuum uniqueness from spatial weak mixing\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "1664\nprivate theorem freeScalarField_poincareRep_domain_axiom (m : \u211d) (hm : 0 < m) :"
+    },
+    {
+      "name": "freeScalarField_poincareRep_unitary_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1586,
+      "kind": "theorem",
+      "pure": false,
+      "source_sha256": "637fcc2374ac53376403e06e30ffbbf68e6773ea13dc6f66d78ded8e90d6d32c",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_poincareRep_unitary_axiom",
+        "index": 5383,
+        "kind": 0,
+        "status": 7,
+        "trust": 1,
+        "line": 1586,
+        "inspector_text": "free Scalar Field poincare Rep unitary axiom\nstatement\nproved, resting on project assumptions\ntheorem\n\u00d7\nAtlas\n\u203a\nQuantum Field Theory\n\u203a\nScalarField.lean\n\u203a\nfreeScalarField_poincareRep_unitary_axiom\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem\u2019s hypotheses still apply.\nprivate theorem freeScalarField_poincareRep_unitary_axiom (m : \u211d) (hm : 0 < m) : \u2200 (g : PoincareCover) (x y : ScalarFockSpace m hm), @inner \u2102 (ScalarFockSpace m hm) _ (freeScalarField_poincareRep_axiom m hm g x) (freeScalarField_poincareRep_axiom m hm g y) = @inner \u2102 (ScalarFockSpace m hm) _ x y\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\n**Redundant axiom retired (2026-10-21):** bounded covariance and vacuum invariance for a Poincar\u00e9 transformation and its inverse force an isometric one-particle action. The actual Fock pure-tensor contractions and their dense complex span then give inner-product preservation on the whole Fock space. This preserves the exact historical statement and uses neither the former unitarity axiom nor the multiplication or domain-invariance theorems. The opaque maps, covariance and vacuum-invariance assumptions remain.\nIN PLAIN LANGUAGE\nThis file is the rulebook for the simplest imaginable quantum instrument \u2014 one that plays a single kind of note and only ever adds or removes whole copies of it. It proves the clean parts: above an empty vacuum, every allowed energy sits on a ladder that starts no lower than a fixed minimum heft m, leaving a forbidden **mass gap** below it that energy can never dip into, and a basic two-note reading equals a tidy overlap count of the input signals. The trickier rules \u2014 how the instrument behaves when you move or spin the whole laboratory \u2014 are still written down as assumptions to be earned later, so the headline 'gap equals m' result is stated as a recipe that waits on those pieces.\nconfidence 68 \u00b7 fair analogy\nWhere this breaks: The discrete level-ticks read as a quantized ladder, but the real spectrum above m is a continuum [m,\u221e), and the picture cannot show the continuum of momentum states or the line between the proved energy-floor backbone and the still-conditional 'gap equals m' headline.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\nproved, resting on project assumptions (carries axiom)\ntrust\nL2 Mathlib debt\naxiom closure\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom\nPOSITION\ndepth\n42 steps above bedrock \u00b7 height 11\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarField.lean:1586\nleans on it\n3 \u00b7 rests on 17 \u00b7 cites 12 bedrock constants\nextent\n40 source lines\nRESTS ON (17)\nBose Fock Space\n156\nSchwartz Space4\n109\nOne Particle Space\n54\nsegal Field\n52\nScalar Fock Space\n52\nmass Shell Restriction\n47\nfinite Particle\n39\nPoincare Cover\n35\npoincare Act Test Fn\n28\nfree Scalar Field poincare Rep axiom\n14\nfree Scalar Field vacuum invariant axiom\n8\nmass Shell Restriction dense span\n6\nshow all 17\nbedrock: Mathlib.Data, Init, Real, Mathlib.Analysis, Complex, Mathlib.Topology, Mathlib.LinearAlgebra, Iff.mpr \u2026\nRESTED ON BY (3)\nfree Scalar Field\n6\nfree Scalar Field poincare Rep one axiom\n3\nfree Scalar Field poincare Unitary Op\n1\nPROVENANCE\nfile origin estimate\nsession 1\nfile last commit\n2026-10-22 04:22:18 UTC \u00b7 Derive free scalar vacuum uniqueness from spatial weak mixing\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "1586\nprivate theorem freeScalarField_poincareRep_unitary_axiom (m : \u211d) (hm : 0 < m) :"
+    },
+    {
+      "name": "freeScalarField_energyMomentumOp_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1935,
+      "kind": "def",
+      "pure": false,
+      "source_sha256": "637fcc2374ac53376403e06e30ffbbf68e6773ea13dc6f66d78ded8e90d6d32c",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_energyMomentumOp_axiom",
+        "index": 5394,
+        "kind": 2,
+        "status": 10,
+        "trust": 1,
+        "line": 1935,
+        "inspector_text": "free Scalar Field energy Momentum Op axiom\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nQuantum Field Theory\n\u203a\nScalarField.lean\n\u203a\nfreeScalarField_energyMomentumOp_axiom\nSOURCE STATEMENT EXCERPT\nprivate noncomputable def freeScalarField_energyMomentumOp_axiom (m : \u211d) (hm : 0 < m) : Fin 4 \u2192 UnboundedOperator (ScalarFockSpace m hm)\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\n**Data axiom retired (2026-10-21):** the energy-momentum operators are the actual generators of the proved coordinate-translation groups. The carrier and historical declaration type are unchanged. No separate choice of operators or graph-tie assumption is introduced.\nIN PLAIN LANGUAGE\nThis file is the rulebook for the simplest imaginable quantum instrument \u2014 one that plays a single kind of note and only ever adds or removes whole copies of it. It proves the clean parts: above an empty vacuum, every allowed energy sits on a ladder that starts no lower than a fixed minimum heft m, leaving a forbidden **mass gap** below it that energy can never dip into, and a basic two-note reading equals a tidy overlap count of the input signals. The trickier rules \u2014 how the instrument behaves when you move or spin the whole laboratory \u2014 are still written down as assumptions to be earned later, so the headline 'gap equals m' result is stated as a recipe that waits on those pieces.\nconfidence 68 \u00b7 fair analogy\nWhere this breaks: The discrete level-ticks read as a quantized ladder, but the real spectrum above m is a continuum [m,\u221e), and the picture cannot show the continuum of momentum states or the line between the proved energy-floor backbone and the still-conditional 'gap equals m' headline.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nL2 Mathlib debt\naxiom closure\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom\nPOSITION\ndepth\n46 steps above bedrock \u00b7 height 7\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarField.lean:1935\nleans on it\n7 \u00b7 rests on 4 \u00b7 cites 4 bedrock constants\nextent\n7 source lines\nRESTS ON (4)\nUnbounded Operator\n678\ngenerator\n61\nScalar Fock Space\n52\nfree Scalar Field translation Group\n2\nbedrock: Mathlib.Data, Init, Real, Fin\nRESTED ON BY (7)\nfree Scalar Field\n6\nfree Scalar Field momentum self Adjoint axiom\n3\nfree Scalar Field translations generated axiom\n2\nfree Scalar Field joint Spectral Measure axiom\n2\nfree Scalar Field spectral Measure H def\n1\nscalar Vacuum mem energy Momentum domain\n1\nscalar Vacuum energy Momentum eq zero\n0\nPROVENANCE\nfile origin estimate\nsession 1\nfile last commit\n2026-10-22 04:22:18 UTC \u00b7 Derive free scalar vacuum uniqueness from spatial weak mixing\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "1935\nprivate noncomputable def freeScalarField_energyMomentumOp_axiom (m : \u211d) (hm : 0 < m) :"
+    },
+    {
+      "name": "freeScalarField_translations_generated_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1945,
+      "kind": "theorem",
+      "pure": false,
+      "source_sha256": "637fcc2374ac53376403e06e30ffbbf68e6773ea13dc6f66d78ded8e90d6d32c",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_translations_generated_axiom",
+        "index": 5395,
+        "kind": 0,
+        "status": 7,
+        "trust": 1,
+        "line": 1945,
+        "inspector_text": "free Scalar Field translations generated axiom\nstatement\nproved, resting on project assumptions\ntheorem\n\u00d7\nAtlas\n\u203a\nQuantum Field Theory\n\u203a\nScalarField.lean\n\u203a\nfreeScalarField_translations_generated_axiom\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem\u2019s hypotheses still apply.\nprivate theorem freeScalarField_translations_generated_axiom (m : \u211d) (hm : 0 < m) : \u2200 (\u03bc : Fin 4), \u2203 (G : StronglyContUnitaryGroup (ScalarFockSpace m hm)), (\u2200 t : \u211d, (G.U t).toClm = freeScalarField_poincareRep_axiom m hm ((Pi.single \u03bc t : MinkowskiSpace), 1)) \u2227 G.generator.IsExtensionOf (freeScalarField_energyMomentumOp_axiom m hm \u03bc) \u2227 (freeScalarField_energyMomentumOp_axiom m hm \u03bc).IsExtensionOf G.generator\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\n**Stone-tie axiom retired (2026-10-21):** the actual representation's coordinate translations form the group constructed above. Its generator defines `P_\u03bc`, so both graph inclusions hold on the full generator domain. Strong continuity was proved first from Fourier phases and Fock density, independently of either historical axiom. The exact old existential and both graph-inclusion conclusions are retained.\nIN PLAIN LANGUAGE\nThis file is the rulebook for the simplest imaginable quantum instrument \u2014 one that plays a single kind of note and only ever adds or removes whole copies of it. It proves the clean parts: above an empty vacuum, every allowed energy sits on a ladder that starts no lower than a fixed minimum heft m, leaving a forbidden **mass gap** below it that energy can never dip into, and a basic two-note reading equals a tidy overlap count of the input signals. The trickier rules \u2014 how the instrument behaves when you move or spin the whole laboratory \u2014 are still written down as assumptions to be earned later, so the headline 'gap equals m' result is stated as a recipe that waits on those pieces.\nconfidence 68 \u00b7 fair analogy\nWhere this breaks: The discrete level-ticks read as a quantized ladder, but the real spectrum above m is a continuum [m,\u221e), and the picture cannot show the continuum of momentum states or the line between the proved energy-floor backbone and the still-conditional 'gap equals m' headline.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\nproved, resting on project assumptions (carries axiom)\ntrust\nL2 Mathlib debt\naxiom closure\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom\nPOSITION\ndepth\n47 steps above bedrock \u00b7 height 6\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarField.lean:1945\nleans on it\n2 \u00b7 rests on 9 \u00b7 cites 6 bedrock constants\nextent\n22 source lines\nRESTS ON (9)\nMinkowski Space\n98\nStrongly Cont Unitary Group\n83\nUnitary Op\n76\ngenerator\n61\nScalar Fock Space\n52\nIs Extension Of\n28\nfree Scalar Field poincare Rep axiom\n14\nfree Scalar Field energy Momentum Op axiom\n7\nfree Scalar Field translation Group\n2\nbedrock: Mathlib.Data, Init, Real, Mathlib.Algebra, Fin, Pi.single\nRESTED ON BY (2)\nfree Scalar Field\n6\nfree Scalar Field momentum self Adjoint axiom\n3\nPROVENANCE\nfile origin estimate\nsession 1\nfile last commit\n2026-10-22 04:22:18 UTC \u00b7 Derive free scalar vacuum uniqueness from spatial weak mixing\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "1945\nprivate theorem freeScalarField_translations_generated_axiom (m : \u211d) (hm : 0 < m) :"
+    },
+    {
+      "name": "freeScalarField_vacuum_unique_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1811,
+      "kind": "theorem",
+      "pure": false,
+      "source_sha256": "637fcc2374ac53376403e06e30ffbbf68e6773ea13dc6f66d78ded8e90d6d32c",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_vacuum_unique_axiom",
+        "index": 5391,
+        "kind": 0,
+        "status": 7,
+        "trust": 1,
+        "line": 1811,
+        "inspector_text": "free Scalar Field vacuum unique axiom\nstatement\nproved, resting on project assumptions\ntheorem\n\u00d7\nAtlas\n\u203a\nQuantum Field Theory\n\u203a\nScalarField.lean\n\u203a\nfreeScalarField_vacuum_unique_axiom\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem\u2019s hypotheses still apply.\nprivate theorem freeScalarField_vacuum_unique_axiom (m : \u211d) (hm : 0 < m) : \u2200 (\u03c8 : ScalarFockSpace m hm), (\u2200 g : PoincareCover, freeScalarField_poincareRep_axiom m hm g \u03c8 = \u03c8) \u2192 \u2203 c : \u2102, \u03c8 = c \u2022 (BoseFockSpace.vacuum (OneParticleSpace m hm) : ScalarFockSpace m hm)\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\n**Vacuum-uniqueness axiom retired (2026-10-21):** spatial translations are weakly mixing on the actual one-particle mass-shell space. Covariance lifts this decay to every positive-particle sector and then to completed Fock vectors. A vector invariant under all Poincar\u00e9 transformations is invariant under this spatial subgroup, so it lies in the vacuum line. No spectral condition, joint spectral measure or translation-generator premise enters this proof. The exact historical statement is preserved.\nIN PLAIN LANGUAGE\nThis file is the rulebook for the simplest imaginable quantum instrument \u2014 one that plays a single kind of note and only ever adds or removes whole copies of it. It proves the clean parts: above an empty vacuum, every allowed energy sits on a ladder that starts no lower than a fixed minimum heft m, leaving a forbidden **mass gap** below it that energy can never dip into, and a basic two-note reading equals a tidy overlap count of the input signals. The trickier rules \u2014 how the instrument behaves when you move or spin the whole laboratory \u2014 are still written down as assumptions to be earned later, so the headline 'gap equals m' result is stated as a recipe that waits on those pieces.\nconfidence 68 \u00b7 fair analogy\nWhere this breaks: The discrete level-ticks read as a quantized ladder, but the real spectrum above m is a continuum [m,\u221e), and the picture cannot show the continuum of momentum states or the line between the proved energy-floor backbone and the still-conditional 'gap equals m' headline.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\nproved, resting on project assumptions (carries axiom)\ntrust\nL2 Mathlib debt\naxiom closure\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom\nPOSITION\ndepth\n42 steps above bedrock \u00b7 height 3\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarField.lean:1811\nleans on it\n1 \u00b7 rests on 20 \u00b7 cites 15 bedrock constants\nextent\n48 source lines\nRESTS ON (20)\nBose Fock Space\n156\nSchwartz Space4\n109\nvacuum\n81\nOne Particle Space\n54\nsegal Field\n52\nScalar Fock Space\n52\nmass Shell Restriction\n47\nfinite Particle\n39\nPoincare Cover\n35\npoincare Act Test Fn\n28\nfree Scalar Field poincare Rep axiom\n14\nfree Scalar Field vacuum invariant axiom\n8\nshow all 20\nbedrock: Mathlib.Data, Init, Real, Mathlib.Analysis, Complex, Mathlib.Order, Mathlib.Topology, Mathlib.LinearAlgebra \u2026\nRESTED ON BY (1)\nfree Scalar Field\n6\nPROVENANCE\nfile origin estimate\nsession 1\nfile last commit\n2026-10-22 04:22:18 UTC \u00b7 Derive free scalar vacuum uniqueness from spatial weak mixing\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "1811\nprivate theorem freeScalarField_vacuum_unique_axiom (m : \u211d) (hm : 0 < m) :"
+    }
+  ],
+  "selected_surface_receipt": {
+    "verified": true,
+    "checked_at": "2026-10-22T04:28:32.188166+00:00",
+    "revision": "5a89d47a8efe87bafab138ac9c0f788a2aba522a",
+    "scope": "Local full wrapper build of twelve axiom retirements, six Lie-group data constructions, three covariance consequences and two constructed translation-generator declarations and derived vacuum uniqueness; changed closure regenerated from genuinely retained prior project and Mathlib artifacts; not independent clean kernel replay",
+    "receipt": "https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/META/axiom-six-constructions-validation-2026-10-21/twelve/full-build01-result.json"
+  }
+}

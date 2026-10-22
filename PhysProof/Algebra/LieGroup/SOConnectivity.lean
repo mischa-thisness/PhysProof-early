@@ -78,6 +78,7 @@ import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction
 import PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal
 import PhysProof.Algebra.LieGroup.SU2Sphere
+import PhysProof.Algebra.LieGroup.OctonionAutomorphism
 import Mathlib.Util.AssertNoSorry
 
 
@@ -3552,23 +3553,20 @@ theorem SO6_is_compact_simple : CompactSimpleLieGroup (SpecialOrthogonalGroup 6)
 ### The exceptional groups
 -/
 
-/-- The exceptional Lie group G2: the automorphism group of the octonions.
-    Axiomatized as an opaque type with postulated structure. The 14-dimensional
-    compact simple Lie group corresponding to the Dynkin diagram G₂. -/
-axiom G₂ : Type
--- gemini-suggest: Consider constructing G2 as `Mathlib.Algebra.Lie.SerreConstruction`
--- for the G2 Cartan matrix, or use `Mathlib.Algebra.Octonion.AutomorphismGroup`.
--- STATUS: ACCEPTED — Mathlib.Algebra.Lie.SerreConstruction confirmed. SerreConstruction from the G2 Cartan matrix provides the Lie algebra; the compact group follows from exponentiation.
+/-- The exceptional group G₂, constructed as all real linear automorphisms of
+    the Cayley–Dickson octonion algebra. The carrier no longer needs an axiom;
+    the compact-simple Lie group property remains a separate obligation below. -/
+def G₂ : Type := Octonion.Aut
 
-/-- G2 has a topology (axiomatized). As a 14-dimensional compact manifold,
-    G₂ carries a natural topology from its embedding in GL(7,ℝ). -/
-axiom instTopologicalSpaceG₂ : TopologicalSpace G₂
+/-- The canonical subspace topology from invertible continuous endomorphisms
+    of the eight-dimensional real octonion space. -/
+@[implicit_reducible] def instTopologicalSpaceG₂ : TopologicalSpace G₂ :=
+  inferInstanceAs (TopologicalSpace Octonion.Aut)
 
 attribute [instance] instTopologicalSpaceG₂
 
-/-- G2 is a group (axiomatized). The group operation comes from composition
-    of octonion automorphisms. -/
-axiom instGroupG₂ : Group G₂
+/-- Group operations are composition and inversion of octonion automorphisms. -/
+@[implicit_reducible] def instGroupG₂ : Group G₂ := inferInstanceAs (Group Octonion.Aut)
 
 attribute [instance] instGroupG₂
 
@@ -3580,11 +3578,19 @@ axiom instCompactSimpleLieGroupG₂ : CompactSimpleLieGroup G₂
 
 attribute [instance] instCompactSimpleLieGroupG₂
 
-/-- G₂ is Hausdorff. Until session 919 this was its own axiom, declared before
-    `instCompactSimpleLieGroupG₂`; the s919 axiom sweep found it redundant, since
-    `CompactSimpleLieGroup` carries a `t2 : T2Space` field. It is now that field of
-    the sibling axiom, under the same name and type, so it adds no axiom of its own. -/
-instance instT2SpaceG₂ : T2Space G₂ := instCompactSimpleLieGroupG₂.t2
+/-- G₂ is Hausdorff by its concrete endomorphism topology, independently of
+    the compact-simple property axiom. This declaration was already a theorem
+    since s919; the present construction removes its remaining axiom dependency. -/
+instance instT2SpaceG₂ : T2Space G₂ := Octonion.instT2SpaceAut
+
+/-- Composition and inversion are continuous in the concrete G₂ topology. -/
+instance instIsTopologicalGroupG₂ : IsTopologicalGroup G₂ :=
+  Octonion.instIsTopologicalGroupAut
+
+/-- A concrete nonidentity G₂ automorphism, independent of the remaining
+    compact-simple Lie group axiom. -/
+theorem G₂_nontrivial : ∃ g : G₂, g ≠ 1 :=
+  ⟨Octonion.gradingAut, Octonion.gradingAut_ne_one⟩
 
 /-- The exceptional Lie group E8: the largest exceptional simple group.
     Axiomatized as an opaque type with postulated structure. The 248-dimensional
@@ -3703,5 +3709,11 @@ assert_pure_kernel so_normal_le_center_or_eq_top
 assert_pure_kernel SOSimple
 assert_pure_kernel SO5_is_compact_simple
 assert_pure_kernel SO6_is_compact_simple
+assert_pure_kernel G₂
+assert_pure_kernel instTopologicalSpaceG₂
+assert_pure_kernel instGroupG₂
+assert_pure_kernel instT2SpaceG₂
+assert_pure_kernel instIsTopologicalGroupG₂
+assert_pure_kernel G₂_nontrivial
 end PhysProof
 -- ============================================================
