@@ -1,0 +1,27 @@
+{
+  "recorded_utc": "2026-10-22T04:14:14.467392+00:00",
+  "source_commit": "0756a92cbfbdbd965023e6c17d6b539cf8765c4b",
+  "cause": "Copied finisher retained the old nine destination string without a trailing slash; only disposable eleven snapshot metadata was affected.",
+  "repair": "Fixed script destination; restored inherited nine receipt/log from exact Git blobs; copied unchanged authoritative eleven receipt/log to explicit eleven path before dashboard bundling.",
+  "files": {
+    "full-build01.log": {
+      "temporary_wrong_hash": "90331247a8dd3c8956e529b2a4ad882a9b579393e344aebd59f95bc9f09e07d5",
+      "restored_git_sha256": "7a697979d3504954209bd7e1bfa1afbb6736378780ee6aa8a980e09b6fa9919d",
+      "correct_eleven_sha256": "90331247a8dd3c8956e529b2a4ad882a9b579393e344aebd59f95bc9f09e07d5"
+    },
+    "full-build01-result.json": {
+      "temporary_wrong_hash": "75be9111c3e0e6fea460c85dd8cdb373e90dcf33cb15715e3f8f71e194c3584f",
+      "restored_git_sha256": "f437ee428ba8d5c76bc2e4359637c63a24de770615a4e505e9b71a7482d9f5a8",
+      "correct_eleven_sha256": "75be9111c3e0e6fea460c85dd8cdb373e90dcf33cb15715e3f8f71e194c3584f"
+    }
+  },
+  "authoritative_receipts_unchanged": {
+    "full-build01.log": "90331247a8dd3c8956e529b2a4ad882a9b579393e344aebd59f95bc9f09e07d5",
+    "full-build01-result.json": "75be9111c3e0e6fea460c85dd8cdb373e90dcf33cb15715e3f8f71e194c3584f",
+    "build-lineage.json": "cfe4212dfc86a33c655a224d8bdc6606c5aa4044a8bde72148bbe7e9dd97e841"
+  },
+  "source_input_count": 887,
+  "source_hash_or_mtime_changes": [],
+  "original_nine_checkpoint_untouched": true,
+  "frontend_build_had_not_started": true
+}
