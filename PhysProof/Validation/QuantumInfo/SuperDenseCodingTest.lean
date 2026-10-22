@@ -611,4 +611,73 @@ assert_pure_kernel sdc_perfect_code_bits_le_derived
 assert_pure_kernel sdc_quantum_max_operational_matches_derived
 #print axioms sdc_quantum_max_operational_matches_derived
 
+/-- Local Pauli unitarity, Bell codeword preparation `localConj (pauliEncoding s) (bellDensity 0) = bellCode.encoding s`,
+common maximally mixed Bob marginal `(1/2) • 1`, Kronecker-delta POVM orthodecoding across all 16
+message pairs, and impossibility of any 5-message zero-error single-use code, bundled with
+`SDCQuantumMaxTest` consistency and rival-band refutation `trans_quantum_sdc_rate_falsified`. -/
+theorem sdc_s989_local_pauli_encoding_and_five_message_nogo_matches_derived :
+    (∀ s : Fin 4,
+      (Quantum.SuperdenseCoding.pauliEncoding s)ᴴ *
+        Quantum.SuperdenseCoding.pauliEncoding s = 1) ∧
+    (∀ s : Fin 4,
+      Quantum.SuperdenseCoding.localConj (Quantum.SuperdenseCoding.pauliEncoding s)
+        (Quantum.SuperdenseCoding.bellDensity 0) =
+        Quantum.SuperdenseCoding.bellCode.encoding s) ∧
+    (∀ s : Fin 4,
+      (Quantum.SuperdenseCoding.bellDensity s).traceLeft =
+        (1 / 2 : ℂ) • (1 : Matrix Quantum.SuperdenseCoding.Qubit Quantum.SuperdenseCoding.Qubit ℂ)) ∧
+    (∀ s t : Fin 4,
+      (Quantum.SuperdenseCoding.bellDensity s *
+        Quantum.SuperdenseCoding.bellDensity t).trace.re = if s = t then 1 else 0) ∧
+    (∀ (B : Type) [Fintype B] [DecidableEq B] (C : Quantum.SuperdenseCoding.Code B),
+      C.messages = 5 → ¬ (∀ a, (C.decoding a * C.encoding a).trace.re = 1)) ∧
+    TestablePrediction.isConsistent (alpha := SDCQuantumMaxTest) ∧
+    ¬ barreiro_2008_sdc_capacity.consistentWith (Set.Ici (21 / 10 : ℝ)) :=
+  ⟨Quantum.SuperdenseCoding.pauliEncoding_unitary,
+   Quantum.SuperdenseCoding.bell_encoding_local,
+   Quantum.SuperdenseCoding.bellDensity_marginal,
+   Quantum.SuperdenseCoding.bell_decoding_probability,
+   fun _ _ _ C hM => Quantum.SuperdenseCoding.five_messages_rejected C hM,
+   sdcQuantumMaxTest_consistent,
+   trans_quantum_sdc_rate_falsified⟩
+
+/-- Entanglement-assisted doubling `sdc_quantum_theoretical_maximum.value = 2 * log₂ 2` over the
+1-bit unassisted qubit capacity `log₂ 2 = 1`, 1σ interval disjointness of `barreiro_2008_sdc_capacity`
+from both `sdc_linear_optics_classical_bound` and `sdc_quantum_theoretical_maximum`, and explicit
+excess/deficit bounds `0.038 < x - log₂ 3` and `0.364 ≤ log₂ 4 - x` across `barreiro_2008_sdc_capacity.interval`. -/
+theorem sdc_s989_entanglement_doubling_and_barreiro_margins_matches_derived :
+    Real.logb 2 2 = 1 ∧
+    (sdc_quantum_theoretical_maximum.value : ℝ) = 2 * Real.logb 2 2 ∧
+    sdc_linear_optics_classical_bound.disjointFrom barreiro_2008_sdc_capacity ∧
+    barreiro_2008_sdc_capacity.disjointFrom sdc_quantum_theoretical_maximum ∧
+    (∀ x ∈ barreiro_2008_sdc_capacity.interval,
+      38 / 1000 < x - Real.logb 2 3 ∧
+      364 / 1000 ≤ Real.logb 2 4 - x) ∧
+    TestablePrediction.isConsistent (alpha := Barreiro2008SDCTest) ∧
+    TestablePrediction.isConsistent (alpha := SDCLinearOpticsBoundTest) ∧
+    TestablePrediction.isConsistent (alpha := SDCQuantumMaxTest) := by
+  have hlog2 : Real.logb 2 2 = 1 := Real.logb_self_eq_one (by norm_num)
+  refine ⟨hlog2,
+          by rw [sdc_quantum_theoretical_maximum_value, hlog2, mul_one],
+          Measurement.disjointFrom_of_upper_lt_lower _ _
+            (by simp [sdc_linear_optics_classical_bound, barreiro_2008_sdc_capacity]; norm_num),
+          Measurement.disjointFrom_of_upper_lt_lower _ _
+            (by simp [barreiro_2008_sdc_capacity, sdc_quantum_theoretical_maximum]; norm_num),
+          ?_,
+          barreiro2008SDCTest_consistent,
+          sdcLinearOpticsBoundTest_consistent,
+          sdcQuantumMaxTest_consistent⟩
+  intro x hx
+  rw [Measurement.interval, Set.mem_Icc] at hx
+  simp only [barreiro_2008_sdc_capacity] at hx
+  push_cast at hx
+  have h3 := sdc_log2_three_bracket.2
+  rw [log2_four_eq_two]
+  constructor <;> linarith [hx.1, hx.2, h3]
+
+#check sdc_s989_local_pauli_encoding_and_five_message_nogo_matches_derived
+#check sdc_s989_entanglement_doubling_and_barreiro_margins_matches_derived
+assert_pure_kernel sdc_s989_local_pauli_encoding_and_five_message_nogo_matches_derived
+assert_pure_kernel sdc_s989_entanglement_doubling_and_barreiro_margins_matches_derived
+
 end PhysProof

@@ -268,11 +268,64 @@ theorem falsifiability_toy_dual_bounds_matches_derived :
   exact (falsifiability_lower_underflow_matches_derived toyMeasurement 4 5
     (by simp [toyMeasurement]; norm_num)).1
 
+/-- **Under-resolved theoretical window refutation matches derived 2-sigma width floor.**
+    Any theoretical bound `[lo, hi]` with width `hi - lo < 2 * (m.uncertainty : ℝ)` is
+    refuted by `m` regardless of centering (`¬ m.consistentWith (Set.Icc lo hi)`),
+    falsifying every theory `T` predicting that bound; concretely, `toyMeasurement`
+    (`3 ± 1/10`, width `1/5`) refutes the centered narrower window `[59/20, 61/20]`
+    (`width = 1/10`) with exact derived width deficit `1/10`. -/
+theorem falsifiability_narrow_window_refutation_matches_derived :
+    (∀ (m : Measurement) (lo hi : ℝ),
+      hi - lo < 2 * (m.uncertainty : ℝ) →
+      ¬ m.consistentWith (Set.Icc lo hi) ∧
+      ∀ (T : Prop), (T → m.consistentWith (Set.Icc lo hi)) → ¬ T) ∧
+    2 * toyMeasurement.uncertainty - (61 / 20 - 59 / 20) = 1 / 10 ∧
+    ¬ toyMeasurement.consistentWith (Set.Icc (59 / 20 : ℝ) (61 / 20)) := by
+  refine ⟨?_, by simp [toyMeasurement]; norm_num, ?_⟩
+  · intro m lo hi hnarrow
+    have hviol : ¬ m.consistentWith (Set.Icc lo hi) := by
+      rw [Measurement.consistentWith_Icc_iff]
+      rintro ⟨hlo, hhi⟩
+      linarith
+    exact ⟨hviol, fun _ hT => Measurement.falsifies hT hviol⟩
+  · rw [Measurement.consistentWith_Icc_iff]
+    push_neg
+    intro _
+    simp [toyMeasurement]
+    norm_num
+
+/-- **Contrapositive sub-window falsification and scaled toy overflow match derived bounds.**
+    Whenever `B₁ ⊆ B₂` and `¬ m.consistentWith B₂`, consistency with the tighter bound
+    `B₁` is also refuted (`¬ m.consistentWith B₁`) and falsifies any theory predicting `B₁`;
+    concretely, `Measurement.scaleValue 2 toyMeasurement` (`6 ± 1/5`) overflows `[0, 5]`
+    by `4/5` and refutes both `[0, 5]` and its sub-window `[1, 4]`. -/
+theorem falsifiability_monotonic_subset_and_scaled_toy_matches_derived :
+    (∀ (m : Measurement) (B₁ B₂ : Set ℝ),
+      B₁ ⊆ B₂ → ¬ m.consistentWith B₂ →
+      ¬ m.consistentWith B₁ ∧ ∀ (T : Prop), (T → m.consistentWith B₁) → ¬ T) ∧
+    ((Measurement.scaleValue 2 toyMeasurement).value -
+      (Measurement.scaleValue 2 toyMeasurement).uncertainty) - 5 = 4 / 5 ∧
+    ¬ (Measurement.scaleValue 2 toyMeasurement).consistentWith (Set.Icc (0 : ℝ) 5) ∧
+    ¬ (Measurement.scaleValue 2 toyMeasurement).consistentWith (Set.Icc (1 : ℝ) 4) := by
+  refine ⟨?_, by simp [Measurement.scaleValue, toyMeasurement]; norm_num, ?_, ?_⟩
+  · intro m B₁ B₂ hsub hnotB₂
+    have hnotB₁ : ¬ m.consistentWith B₁ :=
+      fun hB₁ => hnotB₂ (Measurement.consistentWith_mono hB₁ hsub)
+    exact ⟨hnotB₁, fun _ hT => Measurement.falsifies hT hnotB₁⟩
+  · exact (falsifiability_upper_overflow_matches_derived
+      (Measurement.scaleValue 2 toyMeasurement) 0 5
+      (by simp [Measurement.scaleValue, toyMeasurement]; norm_num)).1
+  · exact (falsifiability_upper_overflow_matches_derived
+      (Measurement.scaleValue 2 toyMeasurement) 1 4
+      (by simp [Measurement.scaleValue, toyMeasurement]; norm_num)).1
+
 #check @falsifiability_upper_overflow_matches_derived
 #check @falsifiability_lower_underflow_matches_derived
 #check @falsifiability_toy_margin_matches_derived
 #check @falsifiability_disjoint_interval_refutation_matches_derived
 #check @falsifiability_toy_dual_bounds_matches_derived
+#check @falsifiability_narrow_window_refutation_matches_derived
+#check @falsifiability_monotonic_subset_and_scaled_toy_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -289,5 +342,7 @@ assert_pure_kernel falsifiability_lower_underflow_matches_derived
 assert_pure_kernel falsifiability_toy_margin_matches_derived
 assert_pure_kernel falsifiability_disjoint_interval_refutation_matches_derived
 assert_pure_kernel falsifiability_toy_dual_bounds_matches_derived
+assert_pure_kernel falsifiability_narrow_window_refutation_matches_derived
+assert_pure_kernel falsifiability_monotonic_subset_and_scaled_toy_matches_derived
 
 end PhysProof

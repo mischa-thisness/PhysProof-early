@@ -661,10 +661,63 @@ theorem cqft_val_casimir_haar_and_kp_matches_derived :
    fun _ => rfl,
    fun _ _ _ => kpMargin_sub⟩
 
+/-- **2D Yang–Mills coupling quadratic scaling, SU(3)/SU(2) ratio, and transfer-matrix eigenvalues match derived formulas.**
+    Proves that `massGap_2D_SUN g N = g ^ 2 * massGap_2D_SUN 1 N` and
+    `massGap_2D_SUN g 3 = (3 / 2) * massGap_2D_SUN g 2` for all `g : ℝ`, pins the `g = 2`
+    benchmarks `massGap_2D_SUN 2 2 = 4` and `massGap_2D_SUN 2 3 = 6`, and connects the
+    `g = 1` `SU(2)` transfer-matrix eigenvalues `λ₀ = 1` and `λ₁ = exp(-Δ_2D(1, 2))`. -/
+theorem cqft_val_mass_gap_coupling_scaling_matches_derived :
+    (∀ (g : ℝ) (N : ℕ), massGap_2D_SUN g N = g ^ 2 * massGap_2D_SUN 1 N) ∧
+    (∀ g : ℝ, massGap_2D_SUN g 3 = (3 / 2 : ℝ) * massGap_2D_SUN g 2) ∧
+    massGap_2D_SUN 2 2 = 4 ∧
+    massGap_2D_SUN 2 3 = 6 ∧
+    transferMatrixEigenvalue_SU2 1 0 = 1 ∧
+    transferMatrixEigenvalue_SU2 1 1 = Real.exp (-massGap_2D_SUN 1 2) := by
+  refine ⟨?_, ?_,
+          by unfold massGap_2D_SUN; norm_num,
+          by unfold massGap_2D_SUN; norm_num,
+          by simp,
+          ?_⟩
+  · intro g N; unfold massGap_2D_SUN; ring
+  · intro g; unfold massGap_2D_SUN; push_cast; ring
+  · rw [transferMatrixEigenvalue_SU2_adjoint, massGap_2D_SU2_g1_exact]
+    norm_num
+
+/-- **GUT SU(5) beta-coefficient band, Lie-algebraic constants, and Balaban 3D/4D scale invariance match derived formulas.**
+    Proves `betaCoefficient_SUN 5 = (5 / 2) * betaCoefficient_SUN 2`, brackets
+    `betaCoefficient_SUN 5 = 55 / (48 π²)` in `(23215 / 200000, 23225 / 200000)`,
+    pins `killingFormCoefficient_SUN 5 = 10` and `bakryEmeryCurvature_SUN 5 = 5 / 4`,
+    and verifies Balaban `linkDecayProduct` scale invariance in `d = 3` and `d = 4`. -/
+theorem cqft_val_gut_su5_and_balaban_3d_4d_matches_derived :
+    betaCoefficient_SUN 5 = (5 / 2 : ℝ) * betaCoefficient_SUN 2 ∧
+    (23215 / 200000 : ℝ) < betaCoefficient_SUN 5 ∧
+    betaCoefficient_SUN 5 < 23225 / 200000 ∧
+    killingFormCoefficient_SUN 5 = 10 ∧
+    bakryEmeryCurvature_SUN 5 = 5 / 4 ∧
+    (∀ (vol : ℝ) (k : ℕ),
+      linkDecayProduct 3 vol k = 4 * vol ^ (3 : ℝ) ∧
+      linkDecayProduct 4 vol k = linkDecayProduct 4 vol 0) := by
+  have h52 : betaCoefficient_SUN 5 = (5 / 2 : ℝ) * betaCoefficient_SUN 2 := by
+    unfold betaCoefficient_SUN
+    push_cast
+    ring
+  refine ⟨h52,
+          by linarith [betaCoefficient_SU2_in_band.1, h52],
+          by linarith [betaCoefficient_SU2_in_band.2, h52],
+          by unfold killingFormCoefficient_SUN; norm_num,
+          by unfold bakryEmeryCurvature_SUN; norm_num,
+          fun vol k => ⟨linkDecayProduct_independent_of_k 3 vol k,
+                        by rw [linkDecayProduct_independent_of_k,
+                               linkDecayProduct_independent_of_k]⟩⟩
+
 #check @cqft_val_beta_su3_and_ratio_matches_derived
 #check @cqft_val_casimir_haar_and_kp_matches_derived
+#check @cqft_val_mass_gap_coupling_scaling_matches_derived
+#check @cqft_val_gut_su5_and_balaban_3d_4d_matches_derived
 assert_pure_kernel cqft_val_beta_su3_and_ratio_matches_derived
 assert_pure_kernel cqft_val_casimir_haar_and_kp_matches_derived
+assert_pure_kernel cqft_val_mass_gap_coupling_scaling_matches_derived
+assert_pure_kernel cqft_val_gut_su5_and_balaban_3d_4d_matches_derived
 
 example : 0 < kpMargin 2 4 :=
   cqft_val_curvature_and_rg_scaling_matches_derived.2.2.2

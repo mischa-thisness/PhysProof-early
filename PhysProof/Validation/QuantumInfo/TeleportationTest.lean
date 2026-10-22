@@ -436,9 +436,89 @@ theorem tele_val_micius_central_exclusion_matches_derived {ι : Type*} [Fintype 
 
 #check tele_val_depolarizing_pauli_channel_matches_derived
 #check tele_val_micius_central_exclusion_matches_derived
+
+open scoped ComplexOrder in
+/-- **Derived Choi-matrix CPTP realization, POVM-overlap formula, and Micius 1σ margin.**
+    For every finite measure-and-prepare channel `C : Channel ι`:
+    (1) the Choi matrix `C.choi` is positive semidefinite with unit left partial trace
+    (`Channel.choi_pos`, `Channel.choi_traceLeft`), and `C.toCPTP` preserves both the
+    Born map and trace (`Channel.toCPTP_map`, `Channel.map_trace`);
+    (2) `sixStateFidelity C = (∑ i, ((C.effect i).trace.re + (C.effect i * C.prepared i).trace.re)) / 6`
+    (`sixStateFidelity_formula`);
+    (3) `sixStateFidelity C + 37 / 300 ≤ (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty`
+    and `sixStateFidelity C ∉ teleportation_fidelity.interval`. -/
+theorem tele_val_choi_cptp_and_overlap_formula_matches_derived {ι : Type*} [Fintype ι]
+    (C : Quantum.ClassicalTeleportation.Channel ι) :
+    C.choi.PosSemidef ∧
+    C.choi.traceLeft = 1 ∧
+    (∀ P : Quantum.UniversalCloning.QMatrix,
+      C.toCPTP.map P = C.map P ∧ (C.map P).trace = P.trace) ∧
+    Quantum.ClassicalTeleportation.sixStateFidelity C =
+      (∑ i, ((C.effect i).trace.re + (C.effect i * C.prepared i).trace.re)) / 6 ∧
+    Quantum.ClassicalTeleportation.sixStateFidelity C + 37 / 300 ≤
+      (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty ∧
+    Quantum.ClassicalTeleportation.sixStateFidelity C ∉ teleportation_fidelity.interval := by
+  have hle := Quantum.ClassicalTeleportation.sixStateFidelity_le C
+  have hlo : (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty = 79 / 100 := by
+    norm_num [teleportation_fidelity]
+  refine ⟨C.choi_pos, C.choi_traceLeft, fun P => ⟨C.toCPTP_map P, C.map_trace P⟩,
+    Quantum.ClassicalTeleportation.sixStateFidelity_formula C,
+    by linarith, ?_⟩
+  intro hmem
+  norm_num [Measurement.interval, teleportation_fidelity] at hmem
+  linarith [hmem.1]
+
+/-- **Derived pointwise-known-input control vs six-state classical ceiling for Micius.**
+    Connects `fixedOutputChannel_known_input` and `ceiling_below_two_thirds_rejected` to
+    `teleportation_fidelity`:
+    (1) `fidelity fixedOutputChannel (pauliInput 0) = 1`, which strictly exceeds the Micius
+    1σ upper edge `(teleportation_fidelity.value : ℝ) + teleportation_fidelity.uncertainty = 81 / 100`,
+    whereas its six-state average still satisfies
+    `sixStateFidelity fixedOutputChannel ≤ 2 / 3 < (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty`;
+    (2) `¬ fidelity pauliChannel (pauliInput 0) ≤ (66 / 100 : ℝ)` (`ceiling_below_two_thirds_rejected`);
+    (3) `teleportation_fidelity.interval ⊆ Set.Ioo (sixStateFidelity pauliChannel) (fidelity fixedOutputChannel (pauliInput 0))`. -/
+theorem tele_val_pointwise_vs_six_state_control_matches_derived :
+    Quantum.ClassicalTeleportation.fidelity
+      Quantum.ClassicalTeleportation.fixedOutputChannel
+      (Quantum.UniversalCloning.pauliInput 0) = 1 ∧
+    (teleportation_fidelity.value : ℝ) + teleportation_fidelity.uncertainty <
+      Quantum.ClassicalTeleportation.fidelity
+        Quantum.ClassicalTeleportation.fixedOutputChannel
+        (Quantum.UniversalCloning.pauliInput 0) ∧
+    Quantum.ClassicalTeleportation.sixStateFidelity
+      Quantum.ClassicalTeleportation.fixedOutputChannel ≤ 2 / 3 ∧
+    Quantum.ClassicalTeleportation.sixStateFidelity
+      Quantum.ClassicalTeleportation.fixedOutputChannel <
+      (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty ∧
+    ¬ Quantum.ClassicalTeleportation.fidelity
+        Quantum.ClassicalTeleportation.pauliChannel
+        (Quantum.UniversalCloning.pauliInput 0) ≤ (66 / 100 : ℝ) ∧
+    teleportation_fidelity.interval ⊆
+      Set.Ioo
+        (Quantum.ClassicalTeleportation.sixStateFidelity
+          Quantum.ClassicalTeleportation.pauliChannel)
+        (Quantum.ClassicalTeleportation.fidelity
+          Quantum.ClassicalTeleportation.fixedOutputChannel
+          (Quantum.UniversalCloning.pauliInput 0)) := by
+  have hfix := Quantum.ClassicalTeleportation.fixedOutputChannel_known_input
+  have hpauli := Quantum.ClassicalTeleportation.pauliChannel_sixStateFidelity
+  refine ⟨hfix, ?_,
+    Quantum.ClassicalTeleportation.sixStateFidelity_le _,
+    teleportation_interval_above_classical_channel _,
+    Quantum.ClassicalTeleportation.ceiling_below_two_thirds_rejected, ?_⟩
+  · rw [hfix]; exact fidelity_below_one
+  · intro x hx
+    rw [Set.mem_Ioo, hpauli, hfix]
+    norm_num [Measurement.interval, teleportation_fidelity] at hx
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
+#check tele_val_choi_cptp_and_overlap_formula_matches_derived
+#check tele_val_pointwise_vs_six_state_control_matches_derived
 assert_pure_kernel tele_val_bound_floor_matches_derived
 assert_pure_kernel tele_val_universal_exclusion_matches_derived
 assert_pure_kernel tele_val_depolarizing_pauli_channel_matches_derived
 assert_pure_kernel tele_val_micius_central_exclusion_matches_derived
+assert_pure_kernel tele_val_choi_cptp_and_overlap_formula_matches_derived
+assert_pure_kernel tele_val_pointwise_vs_six_state_control_matches_derived
 
 end PhysProof

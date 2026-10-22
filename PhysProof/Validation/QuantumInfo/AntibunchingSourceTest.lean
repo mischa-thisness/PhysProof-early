@@ -376,13 +376,79 @@ theorem antibunch_src_threshold_control_matches_derived :
 
 #check antibunch_src_shot_noise_variance_matches_derived
 #check antibunch_src_threshold_control_matches_derived
+
+/-- **Derived super-Poissonian flickering mixture, thermal equivalence, and two-photon Fock margin.**
+    Connects the classical super-Poissonian mixture `flickeringRate` (`flickeringRate.mean = 1`,
+    `flickeringRate.rateVariance = 1`, `g2ofDist flickeringRate.countWeight = 2`) and the
+    two-photon Fock threshold `g2Fock 2 = 1 / 2` to `somaschi2016_g2`:
+    (1) `flickeringRate.mean = 1`, `flickeringRate.rateVariance = 1`, and
+    `g2ofDist flickeringRate.countWeight = (hbt_thermal_g2_zero.value : ℝ) = 2`;
+    (2) the Somaschi 2016 1σ upper edge `(somaschi2016_g2.value : ℝ) + somaschi2016_g2.uncertainty = 1 / 250`
+    has headroom `124 / 250` below `g2Fock 2 = 1 / 2`;
+    (3) `somaschi2016_g2.consistentWith (Set.Ico (g2Fock 1) (g2Fock 2))`. -/
+theorem antibunch_src_flickering_superpoisson_and_qd_purity_matches_derived :
+    flickeringRate.mean = 1 ∧
+    flickeringRate.rateVariance = 1 ∧
+    g2ofDist flickeringRate.countWeight = (hbt_thermal_g2_zero.value : ℝ) ∧
+    (somaschi2016_g2.value : ℝ) + somaschi2016_g2.uncertainty + 124 / 250 = g2Fock 2 ∧
+    somaschi2016_g2.consistentWith (Set.Ico (g2Fock 1) (g2Fock 2)) := by
+  refine ⟨by norm_num [PoissonMixture.mean, flickeringRate, Fin.sum_univ_two], ?_, ?_, ?_, ?_⟩
+  · rw [flickeringRate.rateVariance_eq]
+    norm_num [PoissonMixture.mean, PoissonMixture.second, flickeringRate, Fin.sum_univ_two]
+  · rw [g2ofDist_eq_factorialG2, flickeringRate.factorialG2_eq, hbt_thermal_g2_zero_value]
+    norm_num [PoissonMixture.mean, PoissonMixture.second, flickeringRate, Fin.sum_univ_two]
+  · rw [g2_fock_two_eq_half]
+    norm_num [somaschi2016_g2]
+  · intro v hv
+    exact antibunch_src_fock_hierarchy_matches_derived.2.2.2.2 v hv
+
+/-- **Derived gain-scaled factorial moments, multi-photon Fock exclusion, and QD3-vs-NV ordering.**
+    (1) for every `n : ℕ`, `m : FiniteIntensityModel n`, and positive gain `gain > 0`,
+    `(m.poissonCounts.scale gain hg.le).mean = gain * m.poissonCounts.mean`,
+    `(m.poissonCounts.scale gain hg.le).second = gain ^ 2 * m.poissonCounts.second`, and
+    `1 ≤ g2ofDist (m.poissonCounts.scale gain hg.le).countWeight`;
+    (2) for every multi-photon Fock state `N ≥ 2`, `(1 / 2 : ℝ) ≤ g2Fock N` and
+    `g2Fock N ∉ somaschi2016_g2.interval`;
+    (3) the Somaschi 2016 QD3 1σ upper edge (`1 / 250`) lies strictly below the Beveratos 2002
+    NV-center 1σ lower edge (`5 / 100`), with both intervals inside `Set.Ico (g2Fock 1) (g2Fock 2)`. -/
+theorem antibunch_src_scale_moments_and_nv_comparison_matches_derived :
+    (∀ n (m : FiniteIntensityModel n) (gain : ℝ) (hg : 0 < gain),
+      (m.poissonCounts.scale gain hg.le).mean = gain * m.poissonCounts.mean ∧
+      (m.poissonCounts.scale gain hg.le).second = gain ^ 2 * m.poissonCounts.second ∧
+      1 ≤ g2ofDist (m.poissonCounts.scale gain hg.le).countWeight) ∧
+    (∀ N : ℕ, 2 ≤ N → (1 / 2 : ℝ) ≤ g2Fock N ∧ g2Fock N ∉ somaschi2016_g2.interval) ∧
+    (somaschi2016_g2.value : ℝ) + somaschi2016_g2.uncertainty <
+      (beveratos_2002_nv_g2_zero.value : ℝ) - beveratos_2002_nv_g2_zero.uncertainty := by
+  refine ⟨?_, ?_, by norm_num [somaschi2016_g2, beveratos_2002_nv_g2_zero]⟩
+  · intro n m gain hg
+    refine ⟨m.poissonCounts.scale_mean gain hg.le,
+      m.poissonCounts.scale_second gain hg.le, ?_⟩
+    rw [m.poissonCounts_gain_g2 gain hg]
+    exact m.one_le_g2
+  · intro N hN
+    have hge : (1 / 2 : ℝ) ≤ g2Fock N := by
+      rw [g2_fock_n_eq N (by omega)]
+      have hdiv : 1 / (N : ℝ) ≤ 1 / 2 :=
+        one_div_le_one_div_of_le (by norm_num) (by exact_mod_cast hN)
+      linarith
+    refine ⟨hge, ?_⟩
+    intro hmem
+    norm_num [Measurement.interval, somaschi2016_g2] at hmem
+    linarith [hmem.2]
+
+#check antibunch_src_flickering_superpoisson_and_qd_purity_matches_derived
+#check antibunch_src_scale_moments_and_nv_comparison_matches_derived
 assert_no_sorry antibunch_src_poisson_counts_matches_derived
 assert_no_sorry antibunch_src_fock_hierarchy_matches_derived
 assert_no_sorry antibunch_src_shot_noise_variance_matches_derived
 assert_no_sorry antibunch_src_threshold_control_matches_derived
+assert_no_sorry antibunch_src_flickering_superpoisson_and_qd_purity_matches_derived
+assert_no_sorry antibunch_src_scale_moments_and_nv_comparison_matches_derived
 assert_pure_kernel antibunch_src_poisson_counts_matches_derived
 assert_pure_kernel antibunch_src_fock_hierarchy_matches_derived
 assert_pure_kernel antibunch_src_shot_noise_variance_matches_derived
 assert_pure_kernel antibunch_src_threshold_control_matches_derived
+assert_pure_kernel antibunch_src_flickering_superpoisson_and_qd_purity_matches_derived
+assert_pure_kernel antibunch_src_scale_moments_and_nv_comparison_matches_derived
 
 end PhysProof
