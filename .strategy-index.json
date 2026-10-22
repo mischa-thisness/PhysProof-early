@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T01:35:33.196402",
+  "generated": "2026-10-22T02:34:05.421334",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45748,6 +45748,51 @@
       "type": "strategy",
       "context": "Validation.Trails",
       "description": "Refresh SHA-256 file hashes in data/validation-trails.json and data/validation-evidence-reviews.json after merging all 4 Wave 14 branches so 91/91 trails remain 0 stale."
+    },
+    {
+      "type": "strategy",
+      "context": "session_993",
+      "description": "session 993: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Validation.Wave15",
+      "description": "Partition all 26 remaining derived=6 validation modules plus MutationTest and 5 derived=7 modules across 4 isolated worker branches (+64 pure-kernel *_matches_derived theorems) to reach 100% 7+ derived depth across all 138 validation modules (1,079 total)."
+    },
+    {
+      "type": "discovery",
+      "context": "Validation.Empirical",
+      "description": "After Wave 14 crossed 1,000+ derived theorems (1,015 total), only 26 derived=6 modules remain across QuantumGravity (1), QuantumInfo (15), QSL/SolarCompute (2), and TheoPhysEval (8); Wave 15 eliminates all 26."
+    },
+    {
+      "type": "pattern",
+      "context": "Validation.TheoPhysEvalClaude",
+      "description": "HiddenZero, PiSeries, Quivers, SLLOD, ThreeHole, and the Claude/GPT6/Gemini TheoPhysEval suites pair exact rational and algebraic physics benchmark identities with bilateral interval brackets."
+    },
+    {
+      "type": "discovery",
+      "context": "Validation.QuantumInfo.SuperdenseCapacityTest",
+      "description": "Holevo-Werner superdense capacity C = log2(d) + S(rho_B) for maximally entangled qubits yields 2 bits and satisfies exact additive depolarizing channel bounds."
+    },
+    {
+      "type": "discovery",
+      "context": "Validation.TheoPhysEvalClaude.PiSeries",
+      "description": "Ramanujan-type hypergeometric and Pochhammer pi series partial sums converge monotonically with exact rational step increments."
+    },
+    {
+      "type": "discovery",
+      "context": "Validation.TheoPhysEvalClaude.Quivers",
+      "description": "Seiberg duality quiver rank mutations N_c' = N_f - N_c preserve anomaly-matching combinations and satisfy involution under double mutation."
+    },
+    {
+      "type": "pattern",
+      "context": "Validation.Empirical",
+      "description": "Every new *_matches_derived theorem pairs a symbolic derivation proved via ring/norm_num/linarith with a bilateral rational interval or consistentWith witness and assert_pure_kernel."
+    },
+    {
+      "type": "strategy",
+      "context": "Validation.Trails",
+      "description": "Refresh SHA-256 file hashes in data/validation-trails.json and data/validation-evidence-reviews.json after merging all 4 Wave 15 branches so 91/91 trails remain 0 stale."
     }
   ],
   "effectiveness": [
@@ -51362,7 +51407,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 58,
+    "activity_events": 67,
     "effectiveness_scored": 365
   },
   "by_module": {

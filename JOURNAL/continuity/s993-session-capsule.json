@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "s993-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity lead integrator)",
+  "session_id": "993",
+  "investigation_id": "s993-validation-derivations-wave15",
+  "investigation_ids": [
+    "s993-validation-derivations-wave15",
+    "s993-val-qi-qd-w15",
+    "s993-val-qd-sdc-w15",
+    "s993-val-theophyseval-w15",
+    "s993-val-tpe-cm-w15"
+  ],
+  "title": "Experimental Validation Derivations Wave 15: +64 pure-kernel *_matches_derived theorems across 32 modules (eliminating all remaining derived=6 modules and reaching 1,079 total across 138/142 files; 100% of all 138 modules at 7+ derived theorems, 105/138 at 8+) and 365/365 reviewed benchmark rows across 91 trails",
+  "outcome": "Dispatched and merged 4 import-disjoint parallel subagent worktrees onto main adding 64 new sorry-free pure-kernel *_matches_derived theorems (+2,115 lines across 32 validation modules), eliminating all 16 remaining derived=6 validation modules and raising 16 derived=7 modules to derived=9 (lifting total derived theorems from 1,015 to 1,079 across 138/142 files, with 100% of all 138 validation test and bridge modules at 7+, 105/138 = 76.1% at 8+, and 18/138 = 13.0% at 9+): (1) Worker 1 (s993-val-qi-qd-w15, a94c10dce) added 16 *_matches_derived theorems across BoussoBoundTest, DerivedQuantumBenchmarks, GHZBipartitionBridge, HBTCoherenceTest, IdentityCapacityBenchmark, QDAttemptedTrialsBridge, QDBiseparableBridge, and QDBranchingBBridge; (2) Worker 2 (s993-val-qd-sdc-w15, d9f998055) added 16 *_matches_derived theorems across QDDensityWitnessBridge, QDReadoutBridge, QDRepeatedWitnessBridge, QuantumAlgorithmBenchmarksTest, QuantumDarwinismTest, SorkinEnsembleBridge, SuperDenseCodingTest, and SuperdenseCapacityTest; (3) Worker 3 (s993-val-theophyseval-w15, d339de01c) added 16 *_matches_derived theorems across QuantumSpeedLimitDatumTest, SolarComputeTest, HiddenZero, PiSeries, Quivers, SLLOD, ThreeHole, and TheoPhysEvalClaudeTest; and (4) Worker 4 (s993-val-tpe-cm-w15, 1ce69ca9f) added 16 *_matches_derived theorems across TheoPhysEvalGPT6Test, TheoPhysEvalGeminiTest, MutationTest, AwarenessTest, COVibrationTest, CondensedMatterBenchmarksTest, GrapheneQHETest, and JosephsonTest. Refreshed all SHA-256 receipts across data/validation-trails.json and data/validation-evidence-reviews.json, maintaining 365/365 (100.0%) reviewed benchmark rows across 91 trails with 0 stale.",
+  "changes": [
+    "Merged Worker 1 (a94c10dce): +16 pure-kernel *_matches_derived theorems across 8 QuantumGravity and QuantumInfo/Darwinism modules.",
+    "Merged Worker 2 (d9f998055): +16 pure-kernel *_matches_derived theorems across 8 QuantumDarwinism, QuantumAlgorithm, Sorkin, and SuperdenseCoding modules.",
+    "Merged Worker 3 (d339de01c): +16 pure-kernel *_matches_derived theorems across 8 QuantumSpeedLimitDatum, SolarCompute, and TheoPhysEvalClaude modules.",
+    "Merged Worker 4 (1ce69ca9f): +16 pure-kernel *_matches_derived theorems across 8 TheoPhysEvalGPT6/Gemini, Mutation, Awareness, COVibration, and CondensedMatter modules.",
+    "Refreshed all SHA-256 inputs receipts in data/validation-trails.json and data/validation-evidence-reviews.json, maintaining 365/365 reviewed benchmark rows (0 stale)."
+  ],
+  "uncertainty": "1,079 pure-kernel *_matches_derived theorems now span 138/142 validation modules with zero derived<7 modules remaining (33 modules at 7, 87 at 8, 17 at 9, 1 at 11); 91 trails in data/validation-trails.json cover 365 of 365 benchmark rows (100.0%, 0 stale).",
+  "next_decision": "Continue Wave 16 in Session 994: raise 32 of the 33 remaining derived=7 validation modules to derived=9 (+64 theorems, reaching 1,143 total across 138/142 files and 137/138 = 99.3% of validation modules at 8+) while maintaining 365/365 reviewed trail coverage.",
+  "evidence": [
+    {
+      "label": "Session 993 journal",
+      "path": "JOURNAL/session-993.md"
+    },
+    {
+      "label": "Reviewed validation trails registry",
+      "path": "data/validation-trails.json"
+    }
+  ],
+  "recorded_at": "2026-10-22T08:28:00.000000Z"
+}
