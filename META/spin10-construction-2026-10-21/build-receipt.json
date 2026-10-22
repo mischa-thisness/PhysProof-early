@@ -1,0 +1,108 @@
+{
+  "source": "0fb2e9f045cafd8f376ead4d08163b053c5218d9",
+  "base": "85c4d81a79765e098c7f06a4ebec0b32e4982553",
+  "created_utc": "2026-10-22T02:54:18.261099+00:00",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "source_files": {
+    "PhysProof/Algebra/LieGroup/EuclideanSpin.lean": {
+      "sha256": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25",
+      "git_blob": "0bb49f5f71f12c3559513fa7b5e9feebea6ebf41"
+    },
+    "PhysProof/Physics/GUT/Spin10Model.lean": {
+      "sha256": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4",
+      "git_blob": "16463d20f0dcb5d0f1b86d73c53ac9ce2a77df08"
+    }
+  },
+  "input_count": 876,
+  "input_manifest_sha256": "5b5ec04cae9da4117c78f7693aca82003356d1fb1391bc6d2ae2301b38fc1878",
+  "selected_build": "build07.log",
+  "builds": [
+    {
+      "name": "build01.log",
+      "sha256": "2c5cedf385118d0236494fa7beb05bc5bb284ae33050e3f5fdf80a1ee93ecd0b",
+      "archive": "build-logs/build01.log.gz",
+      "archive_sha256": "6a65b231a82a13a1a3d17e7a05dc77c6ae20f5201c683c33a28e320157b11890",
+      "exit": 1,
+      "target": "PhysProof.Algebra.LieGroup.EuclideanSpin",
+      "success_line": []
+    },
+    {
+      "name": "build02.log",
+      "sha256": "7e98061aa033577558722b2e6b1cf50999fcb90b64bcae322c003bf3fd409f73",
+      "archive": "build-logs/build02.log.gz",
+      "archive_sha256": "9ea666f7f8b144c2c05fdf74cb34abe4dc58051553547bc1c832b60daef42298",
+      "exit": 1,
+      "target": "PhysProof.Algebra.LieGroup.EuclideanSpin",
+      "success_line": []
+    },
+    {
+      "name": "build03.log",
+      "sha256": "c2cdab7510d8fc069cdc2480c9d9c238bff8a0aa8b9229833fc471b844fec80a",
+      "archive": "build-logs/build03.log.gz",
+      "archive_sha256": "a6b6ac271b91d84ff71969f6edacd550b5a3c0e8cfd9f6ffda51e5d14a0bfbe7",
+      "exit": 1,
+      "target": "PhysProof.Physics.GUT.Spin10Model",
+      "success_line": []
+    },
+    {
+      "name": "build04.log",
+      "sha256": "efda88001f3b4d12b9d6dd2aad8e0f799ab92ba9417202dfd3ec7a8490b46d57",
+      "archive": "build-logs/build04.log.gz",
+      "archive_sha256": "4a6f66531716badc95f41dbee9b76129fc7450800646eabf47e00f98f71a090e",
+      "exit": 1,
+      "target": "PhysProof.Physics.GUT.Spin10Model",
+      "success_line": []
+    },
+    {
+      "name": "build05.log",
+      "sha256": "826608402b35e9f6dc218c1b0f612bbe1a55efcdd2bf8cfcf964ee9c292d8c7f",
+      "archive": "build-logs/build05.log.gz",
+      "archive_sha256": "a3fe3d2806bed41bbc74d69e5f10ef76b7d82bc34f75dd5c6053b5e019a11f57",
+      "exit": 0,
+      "target": "PhysProof.Physics.GUT.Spin10Model",
+      "success_line": [
+        "Build completed successfully (8363 jobs)."
+      ]
+    },
+    {
+      "name": "build06.log",
+      "sha256": "bde88b6596428f2228b3a08054c52b17187df38f2ef76d347acd450e5ff88086",
+      "archive": "build-logs/build06.log.gz",
+      "archive_sha256": "150e06e15cc5d25d98fa649516812546c72ad7d1eb99fee175c31ef30e38d554",
+      "exit": 0,
+      "target": "PhysProof.Physics.GUT.Spin10Model",
+      "success_line": [
+        "Build completed successfully (8363 jobs)."
+      ]
+    },
+    {
+      "name": "build07.log",
+      "sha256": "3c95449557fcb14b58b3c602295ef4a53768381229c2dc8eb02dd99b3d4420e8",
+      "archive": "build-logs/build07.log.gz",
+      "archive_sha256": "4e3146f756164f8ffb646ab69c7273a9175aeaafbe6c46a6dae751b8336d371e",
+      "exit": 0,
+      "target": "PhysProof.Physics.GUT.Spin10Model",
+      "success_line": [
+        "Build completed successfully (8363 jobs)."
+      ]
+    }
+  ],
+  "pure_kernel_guards": [
+    "clifford_finrank",
+    "cliffordCoordinates",
+    "spinTopologicalGroup",
+    "unit_vector_star_mul",
+    "pair_mem_spin",
+    "minusOne_ne_one",
+    "axes_orthogonal",
+    "pair_sq_of_orthogonal",
+    "Spin10",
+    "Spin10.instGroup",
+    "Spin10.instTopologicalSpace",
+    "Spin10.isTopologicalGroup",
+    "Spin10.t2Space",
+    "Spin10.exists_ne_one"
+  ],
+  "scope": "Local targeted wrapper build with inherited dependency cache; not full integration or independent clean kernel replay",
+  "source_signature_status": "G"
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T15:44:07.756556+00:00",
+  "generated": "2026-10-22T16:06:38.932071+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1553,7 +1553,9 @@
   ],
   "module_tiers": {
     "PhysProof.Algebra.LieGroup.CompactSimple": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.EuclideanSpin": "kernel-pure",
     "PhysProof.Algebra.LieGroup.MatrixLieGroup": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.OctonionAutomorphism": "kernel-pure",
     "PhysProof.Algebra.LieGroup.Representations": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SOConnectivity": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SU2Irreps": "kernel-pure",
@@ -1598,6 +1600,7 @@
     "PhysProof.Analysis.CoulombForm.Variational.FatouIntegrable": "kernel-pure",
     "PhysProof.Analysis.CoulombForm.Variational.HardySquare": "kernel-pure",
     "PhysProof.Analysis.CoulombForm.Variational.WeightedVariance": "kernel-pure",
+    "PhysProof.Analysis.Distribution.GraphRestrictionDensity": "kernel-pure",
     "PhysProof.Analysis.Distribution.OVDAdjointCounterexample": "kernel-pure",
     "PhysProof.Analysis.Distribution.OperatorValuedDistribution": "kernel-pure",
     "PhysProof.Analysis.Distribution.SchwartzSpace": "kernel-pure",
@@ -1675,6 +1678,7 @@
     "PhysProof.Analysis.UnboundedOperator.Closure": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.ConjugateBoundedRange": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2": "kernel-pure",
+    "PhysProof.Analysis.UnboundedOperator.CyclicCovariance": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.DiagonalAdjointOnHilbertBasis": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.DiagonalCPTInstance": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.DiagonalEigenstatesOnHilbertBasis": "kernel-pure",
@@ -1698,6 +1702,7 @@
     "PhysProof.Analysis.UnboundedOperator.PVMIntegration": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration": "kernel-pure",
+    "PhysProof.Analysis.UnboundedOperator.PhaseMultiplicationOnL2": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.RealResolventCriterion": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.Semigroup": "kernel-pure",
@@ -1709,7 +1714,9 @@
     "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationOnL2": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSelfAdjoint": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum": "kernel-pure",
+    "PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.UnitaryConjugation": "kernel-pure",
+    "PhysProof.Analysis.UnboundedOperator.WeightedPhaseWeakMixing": "kernel-pure",
     "PhysProof.Axioms.DegenerateStatements": "kernel-pure",
     "PhysProof.Axioms.MathLibDebt": "kernel-pure",
     "PhysProof.Bridge.QuantumInfoBridge": "kernel-pure",
@@ -2149,8 +2156,14 @@
     "PhysProof.Physics.QFT.Constructive.WilsonTransferL2": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FockCyclicity": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FockImplementerRigidity": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockSpace": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FockStrongContinuity": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FockWeakMixing": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.PoincareActionLaw": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.ScalarField": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect": "kernel-pure",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser": "kernel-pure",
@@ -2426,9 +2439,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 872,
-    "modules": 872,
-    "import_edges": 1942,
+    "files_scanned": 885,
+    "modules": 885,
+    "import_edges": 1972,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2447,14 +2460,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 789,
+      "kernel-pure": 802,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
     "module_tier_pct": {
-      "kernel-pure": 90.5,
+      "kernel-pure": 90.6,
       "compiler-trusted-direct": 0.7,
-      "compiler-trusted-transitive": 8.8
+      "compiler-trusted-transitive": 8.7
     },
     "headline_anchors": 19,
     "headline_direct": 0,

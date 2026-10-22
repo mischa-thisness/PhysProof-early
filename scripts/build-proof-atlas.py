@@ -41,7 +41,7 @@ and the script prints which one ran.
 """
 from __future__ import annotations
 
-__version__ = "1.1.2"
+__version__ = "1.1.3"
 
 import argparse
 import bisect
@@ -106,6 +106,80 @@ MIN_JS_RULES = 87
 KERNEL_THREE = {"propext", "Classical.choice", "Quot.sound"}
 COMPILER_TRUSTED_NAMES = {"Lean.ofReduceBool", "Lean.trustCompiler"}
 GZ_BUDGET = 768 * 1024
+
+
+_PATL_SECTION_BLOCK_STEPS = {
+    "POLR": 2560, "DPTH": 8192, "HGHT": 8192, "KIND": 16384, "STAT": 16384,
+    "LOC": 12288, "FANI": 24576, "FANO": 16384, "LINE": 12288, "ETGT": 6144,
+    "EOFF": 65536, "SOFF": 65536, "STGT": 65536, "STRB": 65536,
+    "EMPR": 12288, "EMPQ": 12288, "EMPP": 12288, "EMPX": 12288,
+}
+
+
+def _patl_section_gzip(blob: bytes, memory_level: int = 9) -> bytes | None:
+    """Emit a single-member gzip stream with Z_BLOCK boundaries aligned to PATL sections."""
+    import struct
+    if len(blob) < 16 or blob[:4] != b"PATL":
+        return None
+    version, header_len, count, _pad = struct.unpack_from("<HHII", blob, 4)
+    if version != 1 or header_len + count * 24 > len(blob):
+        return None
+    c = zlib.compressobj(level=9, wbits=31, memLevel=memory_level)
+    out = []
+    prev = 0
+    for i in range(count):
+        o = header_len + i * 24
+        tag_b, _dt, _cols, _p, _n, off, ln, _crc = struct.unpack_from("<4sBBHIIII", blob, o)
+        if off < prev or off + ln > len(blob):
+            return None
+        tag = tag_b.rstrip(b"\0").decode("ascii", errors="ignore")
+        if ln >= 1024 and off > prev:
+            out.append(c.compress(blob[prev:off]))
+            out.append(c.flush(zlib.Z_BLOCK))
+            prev = off
+        end = off + ln
+        st = _PATL_SECTION_BLOCK_STEPS.get(tag, 0)
+        if st > 0 and ln > st:
+            cur = prev
+            while cur + st < end:
+                out.append(c.compress(blob[cur:cur + st]))
+                out.append(c.flush(zlib.Z_BLOCK))
+                cur += st
+            out.append(c.compress(blob[cur:end]))
+            out.append(c.flush(zlib.Z_BLOCK))
+            prev = end
+        elif ln >= 1024:
+            out.append(c.compress(blob[prev:end]))
+            out.append(c.flush(zlib.Z_BLOCK))
+            prev = end
+    if prev < len(blob):
+        out.append(c.compress(blob[prev:]))
+    out.append(c.flush())
+    return b"".join(out)
+
+
+def compress_atlas_gzip(blob: bytes) -> bytes:
+    """Losslessly pack the full PATL payload without changing its byte budget.
+
+    Smaller zlib memory levels and PATL section-aligned Z_BLOCK boundaries use
+    entropy-coding blocks matched to each columnar/string section rather than
+    mixing numeric and UTF-8 tables in one Huffman tree.
+    Keep the former gzip output as a candidate, so this cannot increase size.
+    The fixed candidate order and zero timestamp are deterministic for a given
+    zlib runtime; normalize the gzip OS marker to avoid platform-only drift.
+    """
+    best = gzip.compress(blob, compresslevel=9, mtime=0)
+    for memory_level in (5, 6, 7, 9):  # the baseline already uses memLevel 8
+        compressor = zlib.compressobj(level=9, wbits=31, memLevel=memory_level)
+        candidate = compressor.compress(blob) + compressor.flush()
+        if len(candidate) < len(best):
+            best = candidate
+    for memory_level in (8, 9):
+        candidate = _patl_section_gzip(blob, memory_level)
+        if candidate is not None and len(candidate) < len(best):
+            best = candidate
+    return best[:9] + b"\xff" + best[10:]
+
 S_MIN = 4.0          # minimum node spacing (world units)
 RING_FLOOR = 6.0     # minimum ring width (world units)
 GUTTER_REGION = math.radians(2.5)
@@ -2876,7 +2950,7 @@ def stage10_write(A, regions_json):
         w.add("EMPR", "u8", 1, EMPR); w.add("EMPQ", "u8", 1, EMPQv); w.add("EMPP", "u8", 1, EMPP); w.add("EMPX", "u8", 1, EMPXv)
     w.add_bytes("STRB", strb); w.add("STRO", "u32", 1, stro)
     blob = w.finish()
-    gz = gzip.compress(blob, compresslevel=9, mtime=0)
+    gz = compress_atlas_gzip(blob)
     st["binBytes"] = len(blob)
     st["binGzBytes"] = len(gz)
     st["strings"] = len(stt)
@@ -3303,7 +3377,13 @@ def check_invariants(A):
         ok(False, "decl names unique (%d/%d): duplicates %s" % (len(names), nD, ", ".join(_dups[:5])))
     else:
         ok(True, "decl names unique (%d/%d)" % (len(names), nD))
-    ok(len(gzip.compress(open(os.path.join(out, "atlas-%s.bin" % man["hash"]), "rb").read())) <= GZ_BUDGET, "gz budget")
+    bin_path = os.path.join(out, "atlas-%s.bin" % man["hash"])
+    with open(bin_path, "rb") as f:
+        raw_bin = f.read()
+    with open(bin_path + ".gz", "rb") as f:
+        emitted_gzip = f.read()
+    ok(len(emitted_gzip) <= GZ_BUDGET, "emitted gz budget")
+    ok(gzip.decompress(emitted_gzip) == raw_bin, "emitted gzip preserves all binary bytes")
     # blueprint manifest text (s856) — every field optional for the client, but when the
     # pipeline writes one it must be well-formed
     nmod = man["counts"]["modules"]

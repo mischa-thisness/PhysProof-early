@@ -1,0 +1,101 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+10:22PM INF 0 commits scanned.
+10:22PM INF scanned ~4329081 bytes (4.33 MB) in 351ms
+10:22PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  sorry-db-guard: WARN                                  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Staged 1 .lean file(s), but `.sorry-db` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  a3c06e23 → 15ac28ea).
+  Your working-tree .sorry-db was NOT modified by this check.
+
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
+      git add .sorry-db && git commit --amend --no-edit
+
+  Or, if the drift is intended noise, proceed as-is — `make end` runs
+  the full scan+classify pipeline at close-out.
+
+  Bypass switches:
+      SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check
+      git commit --no-verify                  # skip all hooks
+      STRICT=1                                # escalates this WARN
+                                              # to a BLOCK in shell env
+
+✅ Pre-commit checks passed - proceeding with commit
+[codex/axiom-mass-shell-density-2026-10-21 2e921dbb4] Derive free scalar vacuum uniqueness from spatial weak mixing
+ 58 files changed, 51375 insertions(+), 10 deletions(-)
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build26-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build26-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build26.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build26.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build26.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build27-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build27-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build27.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build27.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build27.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build28-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build28-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build28.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build28.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build28.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build29-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build29-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build29.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build29.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build29.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build30-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build30-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build30.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build30.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build30.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build31-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build31-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build31.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build31.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build31.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build32-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build32-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build32.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build32.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build32.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build33-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build33-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build33.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build33.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build33.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-adapter-checkpoint.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-axiom-closures.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-census.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-axiom-discharge.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-axiom-discharge.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-conditional-form.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-conditional-form.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-exfalso-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-exfalso-vacuous.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-vacuous.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-independent-review.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-preservation.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-report.md
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-scan-source.lean.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-scans.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/verify-vacuum-preservation.py

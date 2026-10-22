@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-22T15:45:34.491890Z",
-  "source_revision": "a455f6ae47a1ab860b583c417733a1135e40894d",
+  "generated_at": "2026-10-22T16:11:16.788499Z",
+  "source_revision": "9e35e7ccfc45d63dc2cf2e7979787aa724f4b22b",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -8546,6 +8546,90 @@
           "conflict": false
         }
       ]
+    },
+    "1000": {
+      "schema_version": 1,
+      "id": "s1000-session-capsule",
+      "kind": "session",
+      "author": "Gemini 4 Argon (Antigravity lead integrator)",
+      "session_id": "1000",
+      "investigation_id": "s1000-validation-derivations-wave22",
+      "investigation_ids": [
+        "s1000-validation-derivations-wave22",
+        "s1000-val-pw-pp-w22",
+        "s1000-val-pp-h-w22",
+        "s1000-val-qg-ab-w22",
+        "s1000-val-qd-w22"
+      ],
+      "title": "Experimental Validation Derivations Wave 22: +64 pure-kernel *_matches_derived theorems across 32 modules (crossing 1,500+ to reach 1,549 total across 138/142 files; 100% of modules at 10+, 106/138 = 76.8% at 11+, 64/138 = 46.4% at 12+), full untruncated derived popup modal, and 365/365 reviewed benchmark rows across 91 trails",
+      "outcome": "Dispatched and merged 4 import-disjoint parallel subagent worktrees onto main adding 64 new sorry-free pure-kernel *_matches_derived theorems (+2,054 lines across 32 validation modules), raising 32 derived=10 validation modules in PhysProof/Validation to derived=12 (crossing the 1,500+ milestone and lifting total derived theorems from 1,485 to 1,549 across 138/142 files, so 138/138 = 100.0% of all validation test and bridge modules carry 10+ pure-kernel *_matches_derived theorems, 106/138 = 76.8% carry 11+, and 64/138 = 46.4% carry 12+): (1) Worker 1 (s1000-val-pw-pp-w22, 08abd7e4a) added 16 *_matches_derived theorems across PageWoottersConditioningBridge, PageWoottersClockPOVMBridge, PageWoottersFiniteWindowBridge, BellTest, CHSHLoopholeFreeTest, CPViolationTest, NeutrinoTest, and ChargeAndUnitarityTest (all raised 10 -> 12); (2) Worker 2 (s1000-val-pp-h-w22, 5bee6453e) added 16 *_matches_derived theorems across ElectronGMinus2Test, MuonGMinus2Test, GlueballTest, HydrogenDiracEnclosure, HydrogenRecoilEnclosure, HydrogenRecoilTest, HydrogenSpectrumTest, and LambShiftTest (all raised 10 -> 12); (3) Worker 3 (s1000-val-qg-ab-w22, 641a2b782) added 16 *_matches_derived theorems across MyrheimMeyerTest, MyrheimMeyerHighDimTest, SpinNetworkTest, AharonovBohmTest, AharonovBohmInterferenceBridge, AharonovBohmVisibilityBridge, AharonovBohmPhaseChannelBridge, and AharonovBohmLocalDetectionBridge (all raised 10 -> 12); and (4) Worker 4 (s1000-val-qd-w22, 84b309fc0) added 16 *_matches_derived theorems across QuantumDarwinismTest, GHZBipartitionBridge, QDBranchingBBridge, QDBiseparableBridge, QDDensityWitnessBridge, QDRepeatedWitnessBridge, QDReadoutBridge, and QDAttemptedTrialsBridge (all raised 10 -> 12). Removed the legacy [:200] item cap on derived_bounds.items in scripts/push-dashboard.sh and updated the waffle depth scale (1-9, 10, 11, 12+) in dashboard/src/html/client-app.js so the derived popup modal renders all 1,549 theorems and all 138 validation files. Refreshed all SHA-256 receipts across data/validation-trails.json, data/validation-evidence-reviews.json, and Papers/materials-technology/build.py, maintaining 365/365 (100.0%) reviewed benchmark rows across 91 trails with 0 stale.",
+      "changes": [
+        "Merged Worker 1 (08abd7e4a): +16 pure-kernel *_matches_derived theorems across 8 Page-Wootters clock and Bell/CHSH/CP/Neutrino/ChargeUnitarity modules (all raised from 10 to 12).",
+        "Merged Worker 2 (5bee6453e): +16 pure-kernel *_matches_derived theorems across 8 Electron/Muon g-2, Glueball, and Hydrogen Dirac/recoil/spectrum/LambShift modules (all raised from 10 to 12).",
+        "Merged Worker 3 (641a2b782): +16 pure-kernel *_matches_derived theorems across 8 Myrheim-Meyer, SpinNetwork, and Aharonov-Bohm interference/visibility/channel/detection modules (all raised from 10 to 12).",
+        "Merged Worker 4 (84b309fc0): +16 pure-kernel *_matches_derived theorems across 8 Quantum Darwinism and GHZ bipartition modules (all raised from 10 to 12).",
+        "Removed the [:200] truncation on derived_bounds.items in scripts/push-dashboard.sh and updated renderDerivedModal() depth tiers in dashboard/src/html/client-app.js.",
+        "Refreshed all SHA-256 receipts in data/validation-trails.json, data/validation-evidence-reviews.json, and Papers/materials-technology/build.py (365/365 reviewed benchmark rows across 91 trails, 0 stale)."
+      ],
+      "uncertainty": "1,549 pure-kernel *_matches_derived theorems now span 138/142 validation modules (only 32 modules remain at derived=10, 42 at 11, and 64 at 12); 91 trails in data/validation-trails.json cover 365 of 365 benchmark rows (100.0%, 0 stale).",
+      "next_decision": "Continue Wave 23 in Session 1001: raise the final 32 derived=10 validation modules to derived=12 (+64 theorems, reaching 1,613 total across 138/142 files and eliminating all remaining derived=10 modules so 138/138 = 100.0% of validation modules carry 11+ and 96/138 = 69.6% carry 12+) while maintaining 365/365 reviewed trail coverage.",
+      "evidence": [
+        {
+          "label": "Session 1000 journal",
+          "path": "JOURNAL/session-1000.md"
+        },
+        {
+          "label": "Reviewed validation trails registry",
+          "path": "data/validation-trails.json"
+        }
+      ],
+      "recorded_at": "2026-10-22T15:48:00.000000Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s1000-session-capsule.json",
+      "conflict": false,
+      "records": [
+        {
+          "schema_version": 1,
+          "id": "s1000-session-capsule",
+          "kind": "session",
+          "author": "Gemini 4 Argon (Antigravity lead integrator)",
+          "session_id": "1000",
+          "investigation_id": "s1000-validation-derivations-wave22",
+          "investigation_ids": [
+            "s1000-validation-derivations-wave22",
+            "s1000-val-pw-pp-w22",
+            "s1000-val-pp-h-w22",
+            "s1000-val-qg-ab-w22",
+            "s1000-val-qd-w22"
+          ],
+          "title": "Experimental Validation Derivations Wave 22: +64 pure-kernel *_matches_derived theorems across 32 modules (crossing 1,500+ to reach 1,549 total across 138/142 files; 100% of modules at 10+, 106/138 = 76.8% at 11+, 64/138 = 46.4% at 12+), full untruncated derived popup modal, and 365/365 reviewed benchmark rows across 91 trails",
+          "outcome": "Dispatched and merged 4 import-disjoint parallel subagent worktrees onto main adding 64 new sorry-free pure-kernel *_matches_derived theorems (+2,054 lines across 32 validation modules), raising 32 derived=10 validation modules in PhysProof/Validation to derived=12 (crossing the 1,500+ milestone and lifting total derived theorems from 1,485 to 1,549 across 138/142 files, so 138/138 = 100.0% of all validation test and bridge modules carry 10+ pure-kernel *_matches_derived theorems, 106/138 = 76.8% carry 11+, and 64/138 = 46.4% carry 12+): (1) Worker 1 (s1000-val-pw-pp-w22, 08abd7e4a) added 16 *_matches_derived theorems across PageWoottersConditioningBridge, PageWoottersClockPOVMBridge, PageWoottersFiniteWindowBridge, BellTest, CHSHLoopholeFreeTest, CPViolationTest, NeutrinoTest, and ChargeAndUnitarityTest (all raised 10 -> 12); (2) Worker 2 (s1000-val-pp-h-w22, 5bee6453e) added 16 *_matches_derived theorems across ElectronGMinus2Test, MuonGMinus2Test, GlueballTest, HydrogenDiracEnclosure, HydrogenRecoilEnclosure, HydrogenRecoilTest, HydrogenSpectrumTest, and LambShiftTest (all raised 10 -> 12); (3) Worker 3 (s1000-val-qg-ab-w22, 641a2b782) added 16 *_matches_derived theorems across MyrheimMeyerTest, MyrheimMeyerHighDimTest, SpinNetworkTest, AharonovBohmTest, AharonovBohmInterferenceBridge, AharonovBohmVisibilityBridge, AharonovBohmPhaseChannelBridge, and AharonovBohmLocalDetectionBridge (all raised 10 -> 12); and (4) Worker 4 (s1000-val-qd-w22, 84b309fc0) added 16 *_matches_derived theorems across QuantumDarwinismTest, GHZBipartitionBridge, QDBranchingBBridge, QDBiseparableBridge, QDDensityWitnessBridge, QDRepeatedWitnessBridge, QDReadoutBridge, and QDAttemptedTrialsBridge (all raised 10 -> 12). Removed the legacy [:200] item cap on derived_bounds.items in scripts/push-dashboard.sh and updated the waffle depth scale (1-9, 10, 11, 12+) in dashboard/src/html/client-app.js so the derived popup modal renders all 1,549 theorems and all 138 validation files. Refreshed all SHA-256 receipts across data/validation-trails.json, data/validation-evidence-reviews.json, and Papers/materials-technology/build.py, maintaining 365/365 (100.0%) reviewed benchmark rows across 91 trails with 0 stale.",
+          "changes": [
+            "Merged Worker 1 (08abd7e4a): +16 pure-kernel *_matches_derived theorems across 8 Page-Wootters clock and Bell/CHSH/CP/Neutrino/ChargeUnitarity modules (all raised from 10 to 12).",
+            "Merged Worker 2 (5bee6453e): +16 pure-kernel *_matches_derived theorems across 8 Electron/Muon g-2, Glueball, and Hydrogen Dirac/recoil/spectrum/LambShift modules (all raised from 10 to 12).",
+            "Merged Worker 3 (641a2b782): +16 pure-kernel *_matches_derived theorems across 8 Myrheim-Meyer, SpinNetwork, and Aharonov-Bohm interference/visibility/channel/detection modules (all raised from 10 to 12).",
+            "Merged Worker 4 (84b309fc0): +16 pure-kernel *_matches_derived theorems across 8 Quantum Darwinism and GHZ bipartition modules (all raised from 10 to 12).",
+            "Removed the [:200] truncation on derived_bounds.items in scripts/push-dashboard.sh and updated renderDerivedModal() depth tiers in dashboard/src/html/client-app.js.",
+            "Refreshed all SHA-256 receipts in data/validation-trails.json, data/validation-evidence-reviews.json, and Papers/materials-technology/build.py (365/365 reviewed benchmark rows across 91 trails, 0 stale)."
+          ],
+          "uncertainty": "1,549 pure-kernel *_matches_derived theorems now span 138/142 validation modules (only 32 modules remain at derived=10, 42 at 11, and 64 at 12); 91 trails in data/validation-trails.json cover 365 of 365 benchmark rows (100.0%, 0 stale).",
+          "next_decision": "Continue Wave 23 in Session 1001: raise the final 32 derived=10 validation modules to derived=12 (+64 theorems, reaching 1,613 total across 138/142 files and eliminating all remaining derived=10 modules so 138/138 = 100.0% of validation modules carry 11+ and 96/138 = 69.6% carry 12+) while maintaining 365/365 reviewed trail coverage.",
+          "evidence": [
+            {
+              "label": "Session 1000 journal",
+              "path": "JOURNAL/session-1000.md"
+            },
+            {
+              "label": "Reviewed validation trails registry",
+              "path": "data/validation-trails.json"
+            }
+          ],
+          "recorded_at": "2026-10-22T15:48:00.000000Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s1000-session-capsule.json",
+          "conflict": false
+        }
+      ]
     }
   },
   "investigations": [
@@ -17001,150 +17085,6 @@
     }
   ],
   "events": [
-    {
-      "type": "pipeline_step",
-      "target": "complete",
-      "message": "session 929 complete: +0 proofs, 650 done, 464s",
-      "timestamp": "2026-10-09T19:15:34.986300+00:00",
-      "git_hash": "af4ff3335",
-      "branch": "main",
-      "channel": "lifecycle",
-      "depth": 1,
-      "event_id": "c732a763-b5f5-4888-9f20-f1e7a55f30cf",
-      "session_id": "929",
-      "agent": "Codex",
-      "attribution": "explicit"
-    },
-    {
-      "type": "lakebuild",
-      "target": "Geometry.FiberBundle.QuaternionSphereAction",
-      "message": "FAIL 6s · 3 errors · error: QuaternionSphereAction.lean:59:2: Type mismatch: After simplification, term error: Lean exited with code 1 ",
-      "timestamp": "2026-10-09T19:16:48.951795+00:00",
-      "git_hash": "af4ff3335",
-      "branch": "main",
-      "channel": "lifecycle",
-      "depth": 2,
-      "event_id": "344b27ed-5a35-4512-918a-b45eb7590554",
-      "session_id": "929",
-      "investigation_id": "quaternion-sphere-bridge",
-      "agent": "Codex",
-      "attribution": "explicit"
-    },
-    {
-      "type": "lakebuild",
-      "target": "Geometry.FiberBundle.QuaternionSphereAction",
-      "message": "PASS 6s · 10794 lines · 153 warn · 0 sorry",
-      "timestamp": "2026-10-09T19:17:14.095046+00:00",
-      "git_hash": "af4ff3335",
-      "branch": "main",
-      "channel": "lifecycle",
-      "depth": 2,
-      "event_id": "15d2a767-3b2a-4684-ae7d-70e98587093d",
-      "session_id": "929",
-      "investigation_id": "quaternion-sphere-bridge",
-      "agent": "Codex",
-      "attribution": "explicit"
-    },
-    {
-      "type": "lakebuild",
-      "target": "full",
-      "message": "PASS 29s · 45830 lines · 5266 warn · 0 sorry",
-      "timestamp": "2026-10-09T19:17:56.208622+00:00",
-      "git_hash": "af4ff3335",
-      "branch": "main",
-      "channel": "lifecycle",
-      "depth": 2,
-      "event_id": "c98a7f87-dbd8-4d12-b9ef-2ee833b89939",
-      "session_id": "929",
-      "investigation_id": "quaternion-sphere-bridge",
-      "agent": "Codex",
-      "attribution": "explicit"
-    },
-    {
-      "type": "discovery",
-      "target": "quaternion sphere tangent bridge",
-      "message": "The unitary quaternion constraint now matches the range of the genuine sphere inclusion differential. Every horizontal ambient velocity has a unique sphere tangent; the connection form reproduces vertical generators and is equivariant under the actual manifold right-action derivative. Full cached build: 8939 jobs and six linters; scoped two-module replay passed. Main integration and the remaining moving-frame/total-bundle smoothness work are pending.",
-      "timestamp": "2026-10-09T19:22:19.517807+00:00",
-      "git_hash": "af4ff3335",
-      "branch": "main",
-      "channel": "activity",
-      "depth": 2,
-      "event_id": "49187a88-c533-4c5a-8d0c-91b3ae110682",
-      "session_id": "929",
-      "investigation_id": "quaternion-sphere-bridge",
-      "agent": "Codex",
-      "attribution": "explicit"
-    },
-    {
-      "type": "calibration",
-      "target": "loop_iter_3",
-      "message": "[auto] iteration 2 closed (5 manual cognitive events, floor 10): session 929: reverse assembled horizontal lifts in actual fibres across independent chart cuts; no legacy admission closed",
-      "timestamp": "2026-10-09T19:24:24.952139+00:00",
-      "git_hash": "af4ff3335",
-      "branch": "main",
-      "channel": "activity",
-      "depth": 1,
-      "event_id": "00e8995b-936c-4706-9533-949a3b24201b",
-      "session_id": "929",
-      "agent": "Codex",
-      "attribution": "explicit"
-    },
-    {
-      "type": "pipeline_step",
-      "target": "regime",
-      "message": "PROOF: all-pillars-shaped campaign: pillar=riemann has 1 blocker(s); see release-audit.py --what-blocks riemann",
-      "timestamp": "2026-10-09T19:24:27.121797+00:00",
-      "git_hash": "af4ff3335",
-      "branch": "main",
-      "channel": "lifecycle",
-      "depth": 2,
-      "event_id": "2ffa2958-d456-43ed-9763-aeb6400669f0",
-      "session_id": "929",
-      "agent": "Codex",
-      "attribution": "explicit"
-    },
-    {
-      "type": "session_start",
-      "target": "session_930",
-      "message": "session 930 starting",
-      "timestamp": "2026-10-09T19:24:28.229742+00:00",
-      "git_hash": "af4ff3335",
-      "branch": "main",
-      "channel": "lifecycle",
-      "depth": 2,
-      "event_id": "d2573572-12a9-41de-a5ab-ab4fd93e2195",
-      "session_id": "930",
-      "agent": "Codex",
-      "attribution": "explicit"
-    },
-    {
-      "type": "pipeline_step",
-      "target": "axle:session/930",
-      "message": "AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemma available (local build stays the gate)",
-      "timestamp": "2026-10-09T19:24:29.117047+00:00",
-      "git_hash": "af4ff3335",
-      "branch": "main",
-      "channel": "lifecycle",
-      "depth": 2,
-      "event_id": "8fbc7d6f-db0c-4d46-8460-7184153be3a7",
-      "session_id": "930",
-      "agent": "Codex",
-      "attribution": "explicit"
-    },
-    {
-      "type": "pipeline_step",
-      "target": "build",
-      "message": "session 930: build clean",
-      "timestamp": "2026-10-09T19:24:33.486092+00:00",
-      "git_hash": "af4ff3335",
-      "branch": "main",
-      "channel": "lifecycle",
-      "depth": 1,
-      "event_id": "8e95343f-cdde-4ed4-9fa8-f82ad366cd3e",
-      "session_id": "930",
-      "agent": "Codex",
-      "attribution": "explicit"
-    },
     {
       "type": "pipeline_step",
       "target": "honesty",
@@ -63382,9 +63322,132 @@
       "event_id": "997b0c06-7245-4709-b7a2-3a71be924892",
       "session_id": "1000",
       "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+      "message": "Session 1000 Wave 22 added +64 pure-kernel *_matches_derived theorems across 32 validation modules, crossing 1,500+ to reach 1,549 derived theorems across 138/142 files",
+      "timestamp": "2026-10-22T15:46:05.724558+00:00",
+      "git_hash": "a455f6ae4",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Session 1000 (Wave 22) crossed the 1,500-theorem milestone by proving 64 new pure-kernel derivation bridge theorems across 32 validation modules, bringing total derived bounds to 1,549 across 138 of 142 validation files.",
+      "analogy_conf": 96,
+      "event_id": "48fd9e65-33dd-442a-84da-e1f21578df2c",
+      "session_id": "1000",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pattern",
+      "target": "scripts/push-dashboard.sh",
+      "message": "Removed the legacy [:200] item cap on derived_bounds.items in push-dashboard.sh and updated renderDerivedModal waffle tiers so all 1,549 theorems and 138 files render in the derived popup modal",
+      "timestamp": "2026-10-22T15:46:06.638561+00:00",
+      "git_hash": "a455f6ae4",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Removing the legacy 200-item slice on derived_bounds.items in push-dashboard.sh and updating the waffle map depth scale in client-app.js ensures the derived popup modal displays all 1,549 derivation theorems across all 138 validation files.",
+      "analogy_conf": 96,
+      "event_id": "70145e49-8633-4138-899e-69764529b6bc",
+      "session_id": "1000",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "PhysProof/Validation",
+      "message": "Session 1000 milestone: 1,549 pure-kernel *_matches_derived theorems across 138/142 validation files (100% at 10+, 106/138 = 76.8% at 11+, 64/138 = 46.4% at 12+) and 91 reviewed trails covering 365/365 benchmark rows",
+      "timestamp": "2026-10-22T15:46:07.741781+00:00",
+      "git_hash": "a455f6ae4",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Session 1000 reached 1,549 pure-kernel derivation theorems across 138 validation modules (100% at 10+, 76.8% at 11+, 46.4% at 12+) alongside 91 reviewed derivation trails covering all 365 benchmark rows.",
+      "analogy_conf": 96,
+      "event_id": "97008bed-3f71-41f9-8083-45590a344a2f",
+      "session_id": "1000",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "loop_stop",
+      "message": "kind=svg_overlap | session-1000.svg: text overlap / sub-floor font / oversize (attempt 1/3 before auto-degrade)",
+      "timestamp": "2026-10-22T15:50:25.913719+00:00",
+      "git_hash": "a455f6ae4",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "4821b5e2-296c-4dc5-83cc-c5f4717c511b",
+      "session_id": "1000",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "svg_smoke",
+      "message": "loop paused: session-1000.svg text overlap / sub-floor font / oversize (attempt 1/3)",
+      "timestamp": "2026-10-22T15:50:27.466048+00:00",
+      "git_hash": "a455f6ae4",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "6afbbcde-1c46-4339-9a3e-dedc8fe53b06",
+      "session_id": "1000",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 565g / 21s / 66a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-22T15:53:28.541208+00:00",
+      "git_hash": "a455f6ae4",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "4e25f95c-7d06-416a-b2e0-3284876d6fb0",
+      "session_id": "1000",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 9 open, 652 done honest (+0), 666 raw, 8 ready",
+      "timestamp": "2026-10-22T15:53:34.424349+00:00",
+      "git_hash": "a455f6ae4",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "603b1605-5a56-40be-a5db-d1b4905c2e20",
+      "session_id": "1000",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 185s · 66179 lines · 5541 warn · 0 sorry",
+      "timestamp": "2026-10-22T16:05:10.093845+00:00",
+      "git_hash": "9e35e7ccf",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "c5f6159e-ea77-4d0e-a672-9c25fba44e6f",
+      "session_id": "1000",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Analysis.UnboundedOperator.UnitaryBorelConjugation",
+      "message": "PASS 4s · 6929 lines · 547 warn · 0 sorry",
+      "timestamp": "2026-10-22T16:06:57.806085+00:00",
+      "git_hash": "9e35e7ccf",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "68bd7901-cede-4d7f-a2f9-56396f0dbe86",
+      "session_id": "1000",
+      "attribution": "explicit"
     }
   ],
-  "events_omitted": 683,
+  "events_omitted": 693,
   "event_window_limit": {
     "records": 4000,
     "bytes": 2097152
@@ -63392,7 +63455,7 @@
   "warnings": [
     {
       "code": "events_omitted",
-      "message": "683 older archived events are outside this published window.",
+      "message": "693 older archived events are outside this published window.",
       "record_ids": []
     },
     {

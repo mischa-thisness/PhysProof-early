@@ -1,0 +1,50 @@
+--- a/PhysProof/Axioms/MathLibDebt.lean
++++ b/PhysProof/Axioms/MathLibDebt.lean
+@@ -881,6 +881,15 @@
+       --     space via a countable dense set of finite-particle vectors.
+     "freeScalarField_poincareRep_axiom",
+     "freeScalarField_poincareRep_mul_axiom",
++      -- Completion followup, 2026-10-21: RETIRED by proof with the same name
++      -- and exact statement in ScalarField.lean.
++      -- Covariance, vacuum invariance, the exact test-function action law,
++      -- and dense vacuum-word span prove multiplication of the bounded maps.
++      -- Remaining model assumptions: representation data, covariance, and vacuum
++      -- invariance. This does not yet construct the complete Poincare action.
++      -- Checked source: 441b83fc465169d6dc691c1dcfe0ef4bfeb818c2.
++      -- Evidence: META/axiom-mass-shell-density-2026-10-21/unitarity-report.md.
++      -- The historical entry and original plan below are preserved.
+     "freeScalarField_poincareRep_one_axiom",
+       -- Completion followup, 2026-10-18: RETIRED by proof with the same name
+       -- and exact statement in ScalarField.lean. Multiplicativity makes U(1)
+@@ -890,6 +899,15 @@
+       -- Checked source: 80a98a2b673b6d7a2f604c71af74a999d9a01e3b.
+       -- Receipt: META/axiom-scalarfield-2026-10-18/validation.json.
+     "freeScalarField_poincareRep_unitary_axiom",
++      -- Completion followup, 2026-10-21: RETIRED by proof with the same name
++      -- and exact statement in ScalarField.lean.
++      -- Reversible covariance and factorial Fock growth construct the actual
++      -- one-particle isometry; the completed Fock lift preserves inner products.
++      -- Remaining model assumptions: representation data, covariance, and vacuum
++      -- invariance. This does not yet construct the complete Poincare action.
++      -- Checked source: 441b83fc465169d6dc691c1dcfe0ef4bfeb818c2.
++      -- Evidence: META/axiom-mass-shell-density-2026-10-21/unitarity-report.md.
++      -- The historical entry and original plan below are preserved.
+     "freeScalarField_vacuum_invariant_axiom",
+     "freeScalarField_vacuum_unique_axiom",
+       -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
+@@ -987,6 +1005,15 @@
+       -- additivity is the theorem `segalFieldFn_map_add`. What that
+       -- narrowing COSTS is the one new (true) axiom below.
+     "freeScalarField_poincareRep_domain_axiom",
++      -- Completion followup, 2026-10-21: RETIRED by proof with the same name
++      -- and exact statement in ScalarField.lean.
++      -- Covariance preserves vacuum-word length; its completed length-N span
++      -- is the closed particle cutoff N, so every finite-particle vector stays finite.
++      -- Remaining model assumptions: representation data, covariance, and vacuum
++      -- invariance. This does not yet construct the complete Poincare action.
++      -- Checked source: 441b83fc465169d6dc691c1dcfe0ef4bfeb818c2.
++      -- Evidence: META/axiom-mass-shell-density-2026-10-21/unitarity-report.md.
++      -- The historical entry and original plan below are preserved.
+       -- Session 904 (prop-2026-09-09-002, option (a)). The axiomatized Fock
+       -- Poincaré representation `freeScalarField_poincareRep_axiom`
+       -- preserves the finite-particle submodule. TRUE for the genuine second

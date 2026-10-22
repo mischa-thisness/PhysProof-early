@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T15:44:05.622971+00:00",
+  "generated": "2026-10-22T16:06:37.008242+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5459,33 +5459,33 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 311,
-    "total_occurrences": 12769,
+    "distinct_symbols": 315,
+    "total_occurrences": 13076,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        1081
+        1097
+      ],
+      [
+        "List",
+        837
       ],
       [
         "Finset",
         827
       ],
       [
-        "List",
-        825
+        "Set",
+        583
       ],
       [
-        "Set",
-        540
+        "Measurable",
+        526
       ],
       [
         "E",
         511
-      ],
-      [
-        "Measurable",
-        510
       ],
       [
         "Fintype",
@@ -5493,7 +5493,7 @@
       ],
       [
         "NormedAddCommGroup",
-        357
+        362
       ],
       [
         "Matrix",
@@ -5505,19 +5505,19 @@
       ],
       [
         "EuclideanSpace",
-        339
-      ],
-      [
-        "InnerProductSpace",
-        331
+        343
       ],
       [
         "h",
-        281
+        342
+      ],
+      [
+        "InnerProductSpace",
+        333
       ],
       [
         "TopologicalSpace",
-        248
+        254
       ],
       [
         "Measure",
@@ -5529,7 +5529,7 @@
       ],
       [
         "MeasurableSet",
-        210
+        219
       ],
       [
         "DecidableEq",
@@ -5541,7 +5541,7 @@
       ],
       [
         "Continuous",
-        170
+        177
       ],
       [
         "Bool",
@@ -5557,7 +5557,7 @@
       ],
       [
         "\u03b1",
-        112
+        115
       ],
       [
         "P",
@@ -5572,31 +5572,31 @@
         101
       ],
       [
+        "\u03b9",
+        97
+      ],
+      [
         "HasDerivWithinAt",
         95
       ],
       [
-        "C",
-        82
-      ],
-      [
-        "IsFiniteMeasure",
-        82
+        "Nontrivial",
+        83
       ]
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 173,
-    "total_occurrences": 4871,
+    "distinct_symbols": 174,
+    "total_occurrences": 5008,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        1139
+        1170
       ],
       [
         "L",
-        309
+        340
       ],
       [
         "State",
@@ -5612,7 +5612,7 @@
       ],
       [
         "K",
-        126
+        132
       ],
       [
         "F",
@@ -5631,6 +5631,10 @@
         90
       ],
       [
+        "BoseFockSpace",
+        85
+      ],
+      [
         "GaugeGroup",
         82
       ],
@@ -5643,7 +5647,7 @@
         79
       ],
       [
-        "BoseFockSpace",
+        "SchwartzSpace4",
         70
       ],
       [
@@ -5655,12 +5659,12 @@
         64
       ],
       [
-        "SchwartzSpace4",
-        59
-      ],
-      [
         "QuaternionSphere",
         58
+      ],
+      [
+        "Space",
+        57
       ],
       [
         "unitary",
@@ -5676,7 +5680,7 @@
       ],
       [
         "G",
-        50
+        51
       ],
       [
         "positiveTimeSubmodule",
@@ -5701,10 +5705,6 @@
       [
         "Activation",
         38
-      ],
-      [
-        "Space",
-        37
       ],
       [
         "Q",
@@ -5770,15 +5770,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 872,
-    "declarations_parsed": 27118,
+    "files_scanned": 885,
+    "declarations_parsed": 27447,
     "prop_valued_defs": 130,
     "prop_def_unfoldings": 149,
-    "definition_sites": 5971,
-    "producer_symbols": 1777,
-    "theorems_with_premises": 10446,
+    "definition_sites": 6022,
+    "producer_symbols": 1787,
+    "theorems_with_premises": 10636,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 4871,
+    "data_alias_premises_skipped": 5008,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 124,

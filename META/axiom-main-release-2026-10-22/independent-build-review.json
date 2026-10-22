@@ -1,0 +1,82 @@
+{
+  "reviewer": "/root/axiom_triage_foundations",
+  "checked_at": "2026-10-22T14:42:00.271716+00:00",
+  "source_commit": "931956883e6690fcf5f09c96f440f769d3400a30",
+  "passed": true,
+  "errors": [],
+  "receipt_sha256": "f10a4095076eadc63017cbcc82d950538eebc992e467bf10b3b043741d39d3c0",
+  "full_log_sha256": "1e933032945e78f518e8e703a433401a0757f3994ca47bdef566aabcf6498238",
+  "lineage_sha256": "58729382295a841beb3a999cc2543c606ff2db89505f6ede84a300fe9ef3c202",
+  "snapshot_before_sha256": "a71decc5bdb4d318b0e2d2a8828975084f28e983355a154804eb1f5e1c13bcf0",
+  "inputs_rehashed": 889,
+  "source_hash_and_actual_mtime_changes": 0,
+  "artifacts_rehashed": 7088,
+  "fresh_ileans": 886,
+  "predecessor_source": "5a89d47a8efe87bafab138ac9c0f788a2aba522a",
+  "unchanged_source_metadata_preserved": 750,
+  "artifacts_identical_to_predecessor": 5584,
+  "artifacts_changed": 1504,
+  "artifacts_new": 0,
+  "dependency_traces_identical": 8323,
+  "dependency_traces_changed": 0,
+  "batch_lean_bytes_preserved": 28,
+  "main_validation_bytes_preserved": 142,
+  "census": {
+    "before": 124,
+    "after": 112,
+    "removed": [
+      {
+        "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+        "name": "G\u2082"
+      },
+      {
+        "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+        "name": "instGroupG\u2082"
+      },
+      {
+        "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+        "name": "instTopologicalSpaceG\u2082"
+      },
+      {
+        "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+        "name": "Spin10"
+      },
+      {
+        "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+        "name": "Spin10.instGroup"
+      },
+      {
+        "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+        "name": "Spin10.instTopologicalSpace"
+      },
+      {
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "name": "freeScalarField_energyMomentumOp_axiom"
+      },
+      {
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "name": "freeScalarField_poincareRep_domain_axiom"
+      },
+      {
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "name": "freeScalarField_poincareRep_mul_axiom"
+      },
+      {
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "name": "freeScalarField_poincareRep_unitary_axiom"
+      },
+      {
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "name": "freeScalarField_translations_generated_axiom"
+      },
+      {
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "name": "freeScalarField_vacuum_unique_axiom"
+      }
+    ],
+    "added": []
+  },
+  "full_jobs": 9202,
+  "observed_built_modules": 188,
+  "scope": "Read-only independent source/artifact/actual-metadata audit of existing local incremental full-wrapper evidence. No duplicate build, independent clean kernel replay, deployment or public readback claimed."
+}
