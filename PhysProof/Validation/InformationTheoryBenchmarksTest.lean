@@ -719,6 +719,72 @@ theorem infobench_dyadic_shannon_and_unit_snr_matches_derived :
     simp only [Measurement.interval, shannon_hartley_v92, Set.mem_Icc]
     norm_num
 
+/-- **Binary Shannon entropy bit-flip symmetry and Shor–Preskill QBER reflection derived bridge
+    (`infobench_binary_entropy_symmetry_and_quarter_qber_matches_derived`):**
+    1. Binary Shannon entropy is symmetric under bit-flip `p ↦ 1 - p`:
+       `∀ p : ℝ, infobench_binaryEntropyBits (1 - p) = infobench_binaryEntropyBits p`;
+    2. Consequently, the Shor–Preskill asymptotic key rate is symmetric:
+       `∀ p : ℝ, infobench_shorPreskillKeyRate (1 - p) = infobench_shorPreskillKeyRate p`;
+    3. At `p = 1`, `infobench_binaryEntropyBits 1 = 0` and `infobench_shorPreskillKeyRate 1 = 1`,
+       while at maximally mixed `p = 1 / 2`, `infobench_shorPreskillKeyRate (1 / 2) = -1 < 0`;
+    4. Both `MiciusQKDTest` and `HolevoQubitTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem infobench_binary_entropy_symmetry_and_quarter_qber_matches_derived :
+    (∀ p : ℝ, infobench_binaryEntropyBits (1 - p) = infobench_binaryEntropyBits p) ∧
+    (∀ p : ℝ, infobench_shorPreskillKeyRate (1 - p) = infobench_shorPreskillKeyRate p) ∧
+    infobench_binaryEntropyBits 1 = 0 ∧
+    infobench_shorPreskillKeyRate (1 / 2) = -1 ∧
+    TestablePrediction.isConsistent (alpha := MiciusQKDTest) ∧
+    TestablePrediction.isConsistent (alpha := HolevoQubitTest) := by
+  have hsym : ∀ p : ℝ, infobench_binaryEntropyBits (1 - p) = infobench_binaryEntropyBits p := by
+    intro p
+    unfold infobench_binaryEntropyBits
+    rw [show 1 - (1 - p) = p by ring]
+    ring
+  have hSP_sym : ∀ p : ℝ, infobench_shorPreskillKeyRate (1 - p) = infobench_shorPreskillKeyRate p := by
+    intro p
+    unfold infobench_shorPreskillKeyRate
+    rw [hsym p]
+  refine ⟨hsym, hSP_sym, ?_, ?_, miciusQKDTest_consistent, holevoQubitTest_consistent⟩
+  · have h10 := hsym 1
+    rw [sub_self] at h10
+    rw [← h10]
+    exact infobench_shor_preskill_qkd_ceiling_matches_derived.1
+  · unfold infobench_shorPreskillKeyRate
+    rw [infobench_shor_preskill_qkd_ceiling_matches_derived.2.2.2.1, holevo_qubit_bound_value]
+    ring
+
+/-- **Linear bandwidth scaling of Shannon–Hartley capacity and 64 kbps PCM line-card ceiling bracket
+    (`infobench_shannon_bandwidth_scaling_and_v92_margin_matches_derived`):**
+    1. `infobench_shannonCapacity (α * B) snr = α * infobench_shannonCapacity B snr` for all `α B snr : ℝ`;
+    2. The 64 kbps G.711 PCM line-card ceiling divided by `infobench_shannonCapacity 3000 (10 ^ 5)`
+       lies in `Set.Icc (64 / 51 : ℝ) (64 / 48)` (`[1.2549, 1.3333]`), strictly above the V.92
+       53 kbps ratio `53000 / infobench_shannonCapacity 3000 (10 ^ 5)`;
+    3. The V.92 53 kbps ratio lies inside `TestablePrediction.theoreticalBound (alpha := ShannonHartleyV92Test)`,
+       and `ShannonHartleyV92Test` is consistent. -/
+theorem infobench_shannon_bandwidth_scaling_and_v92_margin_matches_derived :
+    (∀ α B snr : ℝ,
+      infobench_shannonCapacity (α * B) snr = α * infobench_shannonCapacity B snr) ∧
+    (64000 : ℝ) / infobench_shannonCapacity 3000 (10 ^ 5) ∈
+      Set.Icc (64 / 51 : ℝ) (64 / 48) ∧
+    (53000 : ℝ) / infobench_shannonCapacity 3000 (10 ^ 5) <
+      (64000 : ℝ) / infobench_shannonCapacity 3000 (10 ^ 5) ∧
+    (53000 : ℝ) / infobench_shannonCapacity 3000 (10 ^ 5) ∈
+      TestablePrediction.theoreticalBound (alpha := ShannonHartleyV92Test) ∧
+    TestablePrediction.isConsistent (alpha := ShannonHartleyV92Test) := by
+  have henv := infobench_shannon_capacity_envelope_matches_derived
+  have hC := henv.1
+  simp only [Set.mem_Ioo] at hC
+  have hC_pos : (0 : ℝ) < infobench_shannonCapacity 3000 (10 ^ 5) := by linarith
+  refine ⟨?_, ?_, ?_, henv.2.2.1, shannonHartleyV92Test_consistent⟩
+  · intro α B snr
+    unfold infobench_shannonCapacity
+    ring
+  · simp only [Set.mem_Icc]
+    constructor
+    · rw [div_le_div_iff₀ (by norm_num) hC_pos]; linarith
+    · rw [div_le_div_iff₀ hC_pos (by norm_num)]; linarith
+  · exact div_lt_div_of_pos_right (by norm_num) hC_pos
+
 #check infobench_shannonCapacity
 #check infobench_binaryEntropyBits
 #check infobench_shorPreskillKeyRate
@@ -726,6 +792,8 @@ theorem infobench_dyadic_shannon_and_unit_snr_matches_derived :
 #check infobench_shannon_capacity_envelope_matches_derived
 #check infobench_shor_preskill_qkd_ceiling_matches_derived
 #check infobench_dyadic_shannon_and_unit_snr_matches_derived
+#check infobench_binary_entropy_symmetry_and_quarter_qber_matches_derived
+#check infobench_shannon_bandwidth_scaling_and_v92_margin_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -742,5 +810,8 @@ assert_pure_kernel infobench_holevo_qubit_ceiling_matches_derived
 assert_pure_kernel infobench_shannon_capacity_envelope_matches_derived
 assert_pure_kernel infobench_shor_preskill_qkd_ceiling_matches_derived
 assert_pure_kernel infobench_dyadic_shannon_and_unit_snr_matches_derived
+assert_pure_kernel infobench_binary_entropy_symmetry_and_quarter_qber_matches_derived
+assert_pure_kernel infobench_shannon_bandwidth_scaling_and_v92_margin_matches_derived
 
 end PhysProof
+
