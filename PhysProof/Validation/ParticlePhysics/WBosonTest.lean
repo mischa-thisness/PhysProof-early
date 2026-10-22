@@ -893,16 +893,115 @@ theorem wboson_w19_neutral_charged_coupling_ratio_and_double_angle_cosine_matche
   · simp only [w_boson_mass_cms, w_boson_mass_cdf]; push_cast; norm_num
   · simp only [w_boson_mass_cms, w_boson_mass_cdf]; push_cast; norm_num
 
+/-- Standard Model Z-boson vector coupling `g_V^ℓ(s_W²) = -1/2 + 2 s_W²` to charged leptons. -/
+noncomputable def wboson_w23_chargedLeptonVectorCoupling (s2 : ℝ) : ℝ :=
+  -1 / 2 + 2 * s2
+
+/-- Tree-level combined neutral-current gauge coupling squared `g_Z² = g₂² + g'² = 4 m_Z² / v²`. -/
+noncomputable def wboson_w23_neutralCurrentCouplingSq (m_Z v : ℝ) : ℝ :=
+  4 * m_Z ^ 2 / v ^ 2
+
+/-- **Derived Z-pole charged-lepton vector coupling `g_V^ℓ = -1/2 + 2 sin²θ_W` and
+    on-shell vs MS-bar radiative scheme shift.**
+    Proves the exact identities `g_V^ℓ(sin²θ_W(m_W, m_Z)) = 1/2 - cos(2θ_W(m_W, m_Z))` and
+    `g_V^ℓ(s₂)² + (-1/2)² = 1/2 - 2 s₂ + 4 s₂²`, evaluates the MS-bar vector coupling
+    `g_V^ℓ(0.23121) = -1879 / 50000 ∈ [-0.038, -0.037]`, encloses the on-shell vector coupling
+    `g_V^ℓ(sin_sq_thetaW_onshell)` in `[-0.0533, -0.0532]` with scheme shift in `[0.0156, 0.0157]`,
+    and conjoins `WBosonMassTest`, `ZBosonMassTest`, and `WeakMixingAngleTest` consistency. -/
+theorem wboson_w23_lepton_vector_coupling_and_scheme_sensitivity_matches_derived :
+    (∀ m_W m_Z : ℝ, m_Z ≠ 0 →
+      wboson_w23_chargedLeptonVectorCoupling (wboson_s988_sinSqThetaW m_W m_Z) =
+        1 / 2 - wboson_w19_cosTwoThetaW m_W m_Z) ∧
+    (∀ s2 : ℝ,
+      wboson_w23_chargedLeptonVectorCoupling s2 ^ 2 + (-1 / 2 : ℝ) ^ 2 =
+        1 / 2 - 2 * s2 + 4 * s2 ^ 2) ∧
+    wboson_w23_chargedLeptonVectorCoupling weak_mixing_angle_pdg.value = -1879 / 50000 ∧
+    wboson_w23_chargedLeptonVectorCoupling weak_mixing_angle_pdg.value ∈
+      Set.Icc (-38 / 1000 : ℝ) (-37 / 1000) ∧
+    wboson_w23_chargedLeptonVectorCoupling sin_sq_thetaW_onshell ∈
+      Set.Icc (-533 / 10000 : ℝ) (-532 / 10000) ∧
+    wboson_w23_chargedLeptonVectorCoupling weak_mixing_angle_pdg.value -
+      wboson_w23_chargedLeptonVectorCoupling sin_sq_thetaW_onshell ∈
+      Set.Icc (156 / 10000 : ℝ) (157 / 10000) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := WeakMixingAngleTest) := by
+  refine ⟨?_, fun s2 => by unfold wboson_w23_chargedLeptonVectorCoupling; ring,
+    ?_, ?_, ?_, ?_,
+    wBosonMassTest_consistent, zBosonMassTest_consistent, weakMixingAngleTest_consistent⟩
+  · intro m_W m_Z hmZ
+    unfold wboson_w23_chargedLeptonVectorCoupling wboson_s988_sinSqThetaW wboson_w19_cosTwoThetaW
+    field_simp
+    ring
+  · unfold wboson_w23_chargedLeptonVectorCoupling
+    simp only [weak_mixing_angle_pdg]; push_cast; norm_num
+  · unfold wboson_w23_chargedLeptonVectorCoupling
+    simp only [weak_mixing_angle_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold wboson_w23_chargedLeptonVectorCoupling sin_sq_thetaW_onshell
+    simp only [w_boson_mass_cms, z_boson_mass_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold wboson_w23_chargedLeptonVectorCoupling sin_sq_thetaW_onshell
+    simp only [weak_mixing_angle_pdg, w_boson_mass_cms, z_boson_mass_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived reciprocal coupling additivity `1/e² = 1/g₂² + 1/g'²`, neutral-current
+    product `g_Z² e² = g₂² g'²`, and `g_Z² ∈ [0.548, 0.549]` enclosure.**
+    Proves the exact electroweak coupling identities `1/g₂² + 1/g'² = 1/e²` and
+    `g_Z² · e² = g₂² · g'²`, encloses the combined neutral-current coupling squared
+    `g_Z² = 4 m_Z² / v²` in `[0.548, 0.549]` and the reciprocal electric charge squared
+    `1 / e²` in `[10.50, 10.51]` at the CMS/PDG/Higgs-VEV values, and conjoins
+    `WBosonMassTest` and `ZBosonMassTest` consistency. -/
+theorem wboson_w23_inverse_charge_additivity_and_gz_coupling_matches_derived :
+    (∀ m_W m_Z v : ℝ, m_W ≠ 0 → m_Z ^ 2 - m_W ^ 2 ≠ 0 → v ≠ 0 →
+      1 / wboson_w5_su2GaugeCouplingSq m_W v +
+        1 / wboson_s988_u1HyperchargeCouplingSq m_W m_Z v =
+        1 / wboson_s992_electricChargeSq m_W m_Z v) ∧
+    (∀ m_W m_Z v : ℝ, m_Z ≠ 0 → v ≠ 0 →
+      wboson_w23_neutralCurrentCouplingSq m_Z v *
+        wboson_s992_electricChargeSq m_W m_Z v =
+        wboson_w5_su2GaugeCouplingSq m_W v *
+          wboson_s988_u1HyperchargeCouplingSq m_W m_Z v) ∧
+    wboson_w23_neutralCurrentCouplingSq z_boson_mass_pdg.value higgs_vev.value ∈
+      Set.Icc (548 / 1000 : ℝ) (549 / 1000) ∧
+    1 / wboson_s992_electricChargeSq
+        w_boson_mass_cms.value z_boson_mass_pdg.value higgs_vev.value ∈
+      Set.Icc (1050 / 100 : ℝ) (1051 / 100) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, wBosonMassTest_consistent, zBosonMassTest_consistent⟩
+  · intro m_W m_Z v hmW hdiff hv
+    unfold wboson_w5_su2GaugeCouplingSq wboson_s988_u1HyperchargeCouplingSq
+      wboson_s992_electricChargeSq
+    field_simp
+    ring
+  · intro m_W m_Z v hmZ hv
+    unfold wboson_w23_neutralCurrentCouplingSq wboson_s992_electricChargeSq
+      wboson_w5_su2GaugeCouplingSq wboson_s988_u1HyperchargeCouplingSq
+    field_simp
+  · unfold wboson_w23_neutralCurrentCouplingSq
+    simp only [z_boson_mass_pdg, higgs_vev, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold wboson_s992_electricChargeSq
+    simp only [w_boson_mass_cms, z_boson_mass_pdg, higgs_vev, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
 #check wboson_s992_electricChargeSq
 #check wboson_s992_electric_charge_harmonic_relation_matches_derived
 #check wboson_s992_linear_mass_gap_and_pdg2024_pull_matches_derived
 #check wboson_w19_cosTwoThetaW
 #check wboson_w19_veltman_delta_rho_from_scheme_gap_and_cdf_rho_shift_matches_derived
 #check wboson_w19_neutral_charged_coupling_ratio_and_double_angle_cosine_matches_derived
+#check wboson_w23_chargedLeptonVectorCoupling
+#check wboson_w23_neutralCurrentCouplingSq
+#check wboson_w23_lepton_vector_coupling_and_scheme_sensitivity_matches_derived
+#check wboson_w23_inverse_charge_additivity_and_gz_coupling_matches_derived
 assert_pure_kernel wboson_s992_electric_charge_harmonic_relation_matches_derived
 assert_pure_kernel wboson_s992_linear_mass_gap_and_pdg2024_pull_matches_derived
 assert_pure_kernel wboson_w19_veltman_delta_rho_from_scheme_gap_and_cdf_rho_shift_matches_derived
 assert_pure_kernel wboson_w19_neutral_charged_coupling_ratio_and_double_angle_cosine_matches_derived
+assert_pure_kernel wboson_w23_lepton_vector_coupling_and_scheme_sensitivity_matches_derived
+assert_pure_kernel wboson_w23_inverse_charge_additivity_and_gz_coupling_matches_derived
 
 end PhysProof
 

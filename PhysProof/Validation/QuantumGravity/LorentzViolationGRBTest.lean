@@ -1020,6 +1020,133 @@ theorem lv_grb_s997_energy_uncertainty_band_differential_lag_matches_derived :
 assert_pure_kernel lv_grb_s997_baseline_linearity_and_eqg_lower_corner_lag_matches_derived
 assert_pure_kernel lv_grb_s997_energy_uncertainty_band_differential_lag_matches_derived
 
+/-! ## Wave 23 (s1001): Midpoint-energy dispersion/delay averaging & 1σ lower-edge photon deficits -/
+
+/-- **Derived midpoint-energy averaging of `livDispersion`/`livTimeDelay` and `132` TeV lag lock.**
+    Proves that the arithmetic mean of `livDispersion` (and of `livTimeDelay`) at energies
+    `E₁, E₂` equals the evaluation at the midpoint energy `(E₁ + E₂) / 2`, evaluates the
+    KM2A–Carpet-2 midpoint photon energy `(13 + 251) / 2 = 132` TeV and its arrival delay
+    at `eqg_lower_bound_linear.value = 12` (`× 10¹⁸` GeV) and reference baseline `24 × 10¹²` s
+    to `33 / 125 = 0.264 ∈ [0.263, 0.265]` s (inside `grb221009a_time_lag_bound.interval`),
+    alongside `GRBPhotonEnergyTest` and `GRBPhotonEnergyHighTest` consistency. -/
+theorem lv_grb_s1001_dispersion_average_and_midpoint_energy_lag_matches_derived :
+    (∀ E₁ E₂ E_QG : ℝ,
+      (livDispersion E₁ E_QG + livDispersion E₂ E_QG) / 2 =
+        livDispersion ((E₁ + E₂) / 2) E_QG) ∧
+    (∀ E₁ E₂ E_QG L_over_c : ℝ,
+      (livTimeDelay E₁ E_QG L_over_c + livTimeDelay E₂ E_QG L_over_c) / 2 =
+        livTimeDelay ((E₁ + E₂) / 2) E_QG L_over_c) ∧
+    ((grb221009a_photon_energy.value : ℝ) +
+      (grb221009a_photon_energy_high.value : ℝ)) / 2 = 132 ∧
+    livTimeDelay
+        ((((grb221009a_photon_energy.value : ℝ) +
+          (grb221009a_photon_energy_high.value : ℝ)) / 2) * 10 ^ 3)
+        ((eqg_lower_bound_linear.value : ℝ) * 10 ^ 18)
+        (24 * 10 ^ 12) = 33 / 125 ∧
+    livTimeDelay
+        ((((grb221009a_photon_energy.value : ℝ) +
+          (grb221009a_photon_energy_high.value : ℝ)) / 2) * 10 ^ 3)
+        ((eqg_lower_bound_linear.value : ℝ) * 10 ^ 18)
+        (24 * 10 ^ 12) ∈ Set.Icc (263 / 1000 : ℝ) (265 / 1000) ∧
+    livTimeDelay
+        ((((grb221009a_photon_energy.value : ℝ) +
+          (grb221009a_photon_energy_high.value : ℝ)) / 2) * 10 ^ 3)
+        ((eqg_lower_bound_linear.value : ℝ) * 10 ^ 18)
+        (24 * 10 ^ 12) ∈ grb221009a_time_lag_bound.interval ∧
+    TestablePrediction.isConsistent (alpha := GRBPhotonEnergyTest) ∧
+    TestablePrediction.isConsistent (alpha := GRBPhotonEnergyHighTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    grbPhotonEnergyTest_consistent, grbPhotonEnergyHighTest_consistent⟩
+  · intro E₁ E₂ E_QG
+    unfold livDispersion
+    ring
+  · intro E₁ E₂ E_QG L_over_c
+    unfold livTimeDelay livDispersion
+    ring
+  · simp only [grb221009a_photon_energy, grb221009a_photon_energy_high]
+    push_cast
+    norm_num
+  · unfold livTimeDelay
+    rw [livDispersion_deviation]
+    simp only [grb221009a_photon_energy, grb221009a_photon_energy_high, eqg_lower_bound_linear]
+    push_cast
+    norm_num
+  · rw [Set.mem_Icc]
+    unfold livTimeDelay
+    rw [livDispersion_deviation]
+    simp only [grb221009a_photon_energy, grb221009a_photon_energy_high, eqg_lower_bound_linear]
+    constructor <;> push_cast <;> norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    unfold livTimeDelay
+    rw [livDispersion_deviation]
+    simp only [grb221009a_photon_energy, grb221009a_photon_energy_high,
+               eqg_lower_bound_linear, grb221009a_time_lag_bound]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived 1σ lower-edge photon-energy velocity deficits (`11` TeV and `241` TeV) and midpoint band.**
+    Proves the telescoping identity `livTimeDelay E₁ + differentialTimeDelay E₂ E₁ = livTimeDelay E₂`,
+    evaluates the 1σ lower-edge velocity deficits for KM2A (`13 − 2 = 11` TeV) and Carpet-2
+    (`251 − 10 = 241` TeV) at `eqg_lower_bound_linear.value = 12` along with their ratio
+    `241 / 11 ∈ [21.90, 21.91]`, and proves that across all `E₁ ∈ grb221009a_photon_energy.interval`
+    and `E₂ ∈ grb221009a_photon_energy_high.interval` the midpoint energy `(E₁ + E₂) / 2` lies in
+    `[126, 138]` TeV, alongside `EQGLowerBoundTest` and `GRBTimeLagBoundTest` consistency. -/
+theorem lv_grb_s1001_lower_edge_photon_energy_deficits_and_lag_sum_matches_derived :
+    (∀ E₂ E₁ E_QG L_over_c : ℝ,
+      livTimeDelay E₁ E_QG L_over_c +
+        lv_grb_s988_differentialTimeDelay E₂ E₁ E_QG L_over_c =
+        livTimeDelay E₂ E_QG L_over_c) ∧
+    lv_grb_w5_highEnergyVelocityDeficit
+        ((grb221009a_photon_energy.value : ℝ) - grb221009a_photon_energy.uncertainty)
+        (eqg_lower_bound_linear.value : ℝ) =
+      11 / (12 * 10 ^ 15) ∧
+    lv_grb_w5_highEnergyVelocityDeficit
+        ((grb221009a_photon_energy_high.value : ℝ) - grb221009a_photon_energy_high.uncertainty)
+        (eqg_lower_bound_linear.value : ℝ) =
+      241 / (12 * 10 ^ 15) ∧
+    lv_grb_w5_highEnergyVelocityDeficit
+        ((grb221009a_photon_energy_high.value : ℝ) - grb221009a_photon_energy_high.uncertainty)
+        (eqg_lower_bound_linear.value : ℝ) /
+      lv_grb_w5_highEnergyVelocityDeficit
+        ((grb221009a_photon_energy.value : ℝ) - grb221009a_photon_energy.uncertainty)
+        (eqg_lower_bound_linear.value : ℝ) ∈
+      Set.Icc (2190 / 100 : ℝ) (2191 / 100) ∧
+    (∀ E₁ ∈ grb221009a_photon_energy.interval,
+      ∀ E₂ ∈ grb221009a_photon_energy_high.interval,
+        (E₁ + E₂) / 2 ∈ Set.Icc (126 : ℝ) 138) ∧
+    TestablePrediction.isConsistent (alpha := EQGLowerBoundTest) ∧
+    TestablePrediction.isConsistent (alpha := GRBTimeLagBoundTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, eqgLowerBoundTest_consistent, grbTimeLagBoundTest_consistent⟩
+  · intro E₂ E₁ E_QG L_over_c
+    unfold lv_grb_s988_differentialTimeDelay
+    ring
+  · unfold lv_grb_w5_highEnergyVelocityDeficit
+    rw [livDispersion_deviation]
+    simp only [grb221009a_photon_energy, eqg_lower_bound_linear]
+    push_cast
+    norm_num
+  · unfold lv_grb_w5_highEnergyVelocityDeficit
+    rw [livDispersion_deviation]
+    simp only [grb221009a_photon_energy_high, eqg_lower_bound_linear]
+    push_cast
+    norm_num
+  · rw [Set.mem_Icc]
+    unfold lv_grb_w5_highEnergyVelocityDeficit
+    rw [livDispersion_deviation, livDispersion_deviation]
+    simp only [grb221009a_photon_energy_high, grb221009a_photon_energy, eqg_lower_bound_linear]
+    constructor <;> push_cast <;> norm_num
+  · intro E₁ hE₁ E₂ hE₂
+    rw [Measurement.interval, Set.mem_Icc] at hE₁ hE₂
+    simp only [grb221009a_photon_energy] at hE₁
+    simp only [grb221009a_photon_energy_high] at hE₂
+    rw [Set.mem_Icc]
+    push_cast at hE₁ hE₂
+    constructor <;> linarith [hE₁.1, hE₁.2, hE₂.1, hE₂.2]
+
+#check lv_grb_s1001_dispersion_average_and_midpoint_energy_lag_matches_derived
+#check lv_grb_s1001_lower_edge_photon_energy_deficits_and_lag_sum_matches_derived
+assert_pure_kernel lv_grb_s1001_dispersion_average_and_midpoint_energy_lag_matches_derived
+assert_pure_kernel lv_grb_s1001_lower_edge_photon_energy_deficits_and_lag_sum_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry livDispersion_le_one

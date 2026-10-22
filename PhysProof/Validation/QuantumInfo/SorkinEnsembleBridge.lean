@@ -338,17 +338,94 @@ theorem sorkin_ens_w19_scale_covariance_identity_and_interval_widths_matches_der
   · simp [sorkin_kappa_sinha2010, sorkin_kappa_kauten2017]
     norm_num
 
+/-- Wave 23 derived two-draw batch pairwise scale means (`6` on `(false, false)`, `12` on
+`(true, true)`, and `9` on the heterogeneous draws `(false, true)` and `(true, false)`), proving
+that the four-sample average scale equals `twoCycles.scaleMean = 9` without finite-sample bias,
+paired with `SorkinKautenTest` and `SorkinSinhaTest` consistency. -/
+theorem sorkin_ens_w23_two_draw_scale_means_and_unbiased_scale_expectation_matches_derived :
+    (twoDrawBatch (false, false)).scaleMean = 6 ∧
+    (twoDrawBatch (true, true)).scaleMean = 12 ∧
+    (twoDrawBatch (false, true)).scaleMean = 9 ∧
+    (twoDrawBatch (true, false)).scaleMean = 9 ∧
+    (∑ sample : Bool × Bool, (1 / 4 : ℝ) * (twoDrawBatch sample).scaleMean) =
+      twoCycles.scaleMean ∧
+    TestablePrediction.isConsistent (alpha := SorkinKautenTest) ∧
+    TestablePrediction.isConsistent (alpha := SorkinSinhaTest) := by
+  have hs_ff : (twoDrawBatch (false, false)).scaleMean = 6 := by
+    norm_num [twoDrawBatch, Ensemble.scaleMean, Ensemble.average, contrastCycle,
+      ideal, Readings.affine, Readings.map, Readings.pairScale, Readings.pairAB,
+      Readings.pairAC, Readings.pairBC]
+  have hs_tt : (twoDrawBatch (true, true)).scaleMean = 12 := by
+    norm_num [twoDrawBatch, Ensemble.scaleMean, Ensemble.average, contrastCycle,
+      ideal, Readings.affine, Readings.map, Readings.pairScale, Readings.pairAB,
+      Readings.pairAC, Readings.pairBC]
+  have hs_ft : (twoDrawBatch (false, true)).scaleMean = 9 := by
+    norm_num [twoDrawBatch, Ensemble.scaleMean, Ensemble.average, contrastCycle,
+      ideal, Readings.affine, Readings.map, Readings.pairScale, Readings.pairAB,
+      Readings.pairAC, Readings.pairBC]
+  have hs_tf : (twoDrawBatch (true, false)).scaleMean = 9 := by
+    norm_num [twoDrawBatch, Ensemble.scaleMean, Ensemble.average, contrastCycle,
+      ideal, Readings.affine, Readings.map, Readings.pairScale, Readings.pairAB,
+      Readings.pairAC, Readings.pairBC]
+  refine ⟨hs_ff, hs_tt, hs_ft, hs_tf, ?_,
+    sorkinKautenTest_consistent, sorkinSinhaTest_consistent⟩
+  rw [Fintype.sum_prod_type]
+  simp only [Fintype.sum_bool, hs_ff, hs_tt, hs_ft, hs_tf,
+    averaging_order_counterexample.2.1]
+  norm_num
+
+/-- Wave 23 derived affine detector-gain and background invariance of `ratioOfMeans` and linear
+scaling of `scaleMean` on `twoCycles` (`9 * g`) and `oppositePhases` (`2 * g`) for all `g > 0`,
+together with single-cycle `contrastCycle` kappa evaluations (`1/6` and `-1/12`) and 1σ consistency
+of `sorkin_kappa_kauten2017` and `sorkin_kappa_sinha2010`. -/
+theorem sorkin_ens_w23_affine_gain_invariance_and_contrast_cycle_kappas_matches_derived :
+    (∀ (g b : ℝ), 0 < g →
+      (twoCycles.affine g b).scaleMean = 9 * g ∧
+      (twoCycles.affine g b).ratioOfMeans = 0 ∧
+      (oppositePhases.affine g b).scaleMean = 2 * g ∧
+      (oppositePhases.affine g b).ratioOfMeans = 0) ∧
+    (contrastCycle false).kappa = 1 / 6 ∧
+    (contrastCycle true).kappa = -(1 / 12) ∧
+    sorkin_kappa_kauten2017.consistentWith (Set.Icc (-31 / 1000000 : ℝ) (31 / 1000000)) ∧
+    sorkin_kappa_sinha2010.consistentWith (Set.Icc (-55 / 10000 : ℝ) (183 / 10000)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro g b hg
+    have hsm_tc : twoCycles.scaleMean = 9 := averaging_order_counterexample.2.1
+    have hrm_tc : twoCycles.ratioOfMeans = 0 := averaging_order_counterexample.2.2.1
+    have hsm_op : oppositePhases.scaleMean = 2 := normalization_order_counterexample.1
+    have hrm_op : oppositePhases.ratioOfMeans = 0 := normalization_order_counterexample.2.2
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · rw [twoCycles.affine_scaleMean g b (le_of_lt hg), hsm_tc]; ring
+    · rw [(twoCycles.affine_ratioOfMeans g b hg (by linarith [hsm_tc])).2, hrm_tc]
+    · rw [oppositePhases.affine_scaleMean g b (le_of_lt hg), hsm_op]; ring
+    · rw [(oppositePhases.affine_ratioOfMeans g b hg (by linarith [hsm_op])).2, hrm_op]
+  · norm_num [contrastCycle, ideal, Readings.kappa, Readings.residual,
+      Readings.pairScale, Readings.pairAB, Readings.pairAC, Readings.pairBC]
+  · norm_num [contrastCycle, ideal, Readings.affine, Readings.map, Readings.kappa,
+      Readings.residual, Readings.pairScale, Readings.pairAB, Readings.pairAC,
+      Readings.pairBC]
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [sorkin_kappa_kauten2017]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [sorkin_kappa_sinha2010]
+    norm_num
+
 #check sorkin_ens_s989_constant_scale_and_covariance_cancellation_matches_derived
 #check sorkin_ens_s989_opposite_phase_normalization_and_dual_envelope_matches_derived
 #check sorkin_ens_w15_two_draw_batch_table_and_regime_split_matches_derived
 #check sorkin_ens_w15_calibrated_margin_inside_kauten_and_sinha_matches_derived
 #check sorkin_ens_w19_two_draw_batch_spread_and_sinha_exclusion_matches_derived
 #check sorkin_ens_w19_scale_covariance_identity_and_interval_widths_matches_derived
+#check sorkin_ens_w23_two_draw_scale_means_and_unbiased_scale_expectation_matches_derived
+#check sorkin_ens_w23_affine_gain_invariance_and_contrast_cycle_kappas_matches_derived
 assert_pure_kernel sorkin_ens_s989_constant_scale_and_covariance_cancellation_matches_derived
 assert_pure_kernel sorkin_ens_s989_opposite_phase_normalization_and_dual_envelope_matches_derived
 assert_pure_kernel sorkin_ens_w15_two_draw_batch_table_and_regime_split_matches_derived
 assert_pure_kernel sorkin_ens_w15_calibrated_margin_inside_kauten_and_sinha_matches_derived
 assert_pure_kernel sorkin_ens_w19_two_draw_batch_spread_and_sinha_exclusion_matches_derived
 assert_pure_kernel sorkin_ens_w19_scale_covariance_identity_and_interval_widths_matches_derived
+assert_pure_kernel sorkin_ens_w23_two_draw_scale_means_and_unbiased_scale_expectation_matches_derived
+assert_pure_kernel sorkin_ens_w23_affine_gain_invariance_and_contrast_cycle_kappas_matches_derived
 
 end PhysProof

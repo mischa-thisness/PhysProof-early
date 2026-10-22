@@ -878,5 +878,99 @@ theorem solar_s997_iau_to_sorce_luminosity_shift_and_mass_power_density_matches_
 assert_pure_kernel solar_s997_bekenstein_refresh_time_and_biosphere_headroom_matches_derived
 assert_pure_kernel solar_s997_iau_to_sorce_luminosity_shift_and_mass_power_density_matches_derived
 
+/-! ## Wave 23 (s1001): Bekenstein-to-biosphere memory advantage (`3.6 × 10⁴⁴`) & cold-sink gain factor (`50000 / 23`) -/
+
+/-- **Derived solar Bekenstein-to-biosphere memory advantage (`36 × 10⁴³`) and 1σ capacity enclosure.**
+    Proves that `sunBekensteinCapacity_bits` equals `sun_bekenstein_capacity_measurement.value = 36 × 10⁸¹` bits,
+    evaluates the solar-to-biosphere state-space ratio
+    `sunBekensteinCapacity_bits / biosphere_info_measurement.value = 36 × 10⁴³`, proves that across
+    `c_sun ∈ sun_bekenstein_capacity_measurement.interval` (`[26 × 10⁸¹, 46 × 10⁸¹]` bits) the ratio
+    `c_sun / biosphere_info_measurement.value` lies in `[26 × 10⁴³, 46 × 10⁴³]`, proves that across
+    `i_bio ∈ biosphere_info_measurement.interval` (`[0.9 × 10³⁸, 1.1 × 10³⁸]` bits) the net capacity
+    headroom `sunBekensteinCapacity_bits − i_bio` lies in `[3599 × 10⁷⁹, 3600 × 10⁷⁹]` bits, and
+    verifies `sun_bekenstein_capacity_measurement.consistentWith (Set.Icc (26 * 10 ^ 81) (46 * 10 ^ 81))`. -/
+theorem solar_s1001_bekenstein_to_biosphere_memory_ratio_and_interval_matches_derived :
+    InformationThermodynamics.sunBekensteinCapacity_bits =
+      sun_bekenstein_capacity_measurement.value ∧
+    InformationThermodynamics.sunBekensteinCapacity_bits /
+      biosphere_info_measurement.value = 36 * 10 ^ 43 ∧
+    (∀ c_sun ∈ sun_bekenstein_capacity_measurement.interval,
+      c_sun / ((biosphere_info_measurement.value : ℚ) : ℝ) ∈
+        Set.Icc (26 * 10 ^ 43 : ℝ) (46 * 10 ^ 43 : ℝ)) ∧
+    (∀ i_bio ∈ biosphere_info_measurement.interval,
+      ((InformationThermodynamics.sunBekensteinCapacity_bits : ℚ) : ℝ) - i_bio ∈
+        Set.Icc (3599 * 10 ^ 79 : ℝ) (3600 * 10 ^ 79 : ℝ)) ∧
+    sun_bekenstein_capacity_measurement.consistentWith
+      (Set.Icc (26 * 10 ^ 81 : ℝ) (46 * 10 ^ 81 : ℝ)) := by
+  refine ⟨rfl, ?_, ?_, ?_, ?_⟩
+  · norm_num [InformationThermodynamics.sunBekensteinCapacity_bits,
+              biosphere_info_measurement]
+  · intro c_sun hc
+    rw [Measurement.interval, Set.mem_Icc] at hc
+    simp only [sun_bekenstein_capacity_measurement] at hc
+    rw [Set.mem_Icc]
+    simp only [biosphere_info_measurement]
+    push_cast at hc ⊢
+    constructor <;> linarith [hc.1, hc.2]
+  · intro i_bio hi
+    rw [Measurement.interval, Set.mem_Icc] at hi
+    simp only [biosphere_info_measurement] at hi
+    rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.sunBekensteinCapacity_bits]
+    push_cast at hi ⊢
+    constructor <;> linarith [hi.1, hi.2]
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp only [sun_bekenstein_capacity_measurement]
+    push_cast
+    constructor <;> norm_num
+
+/-- **Derived CMB cold-sink-to-photosphere Landauer gain (`50000 / 23`) and 1σ rate-ratio enclosure.**
+    Evaluates the exact CMB cold-sink (`2.725` K) to photosphere (`5772` K) Landauer rate boost
+    `sunLandauerRate_coldSink_ops_per_s / sunLandauerRate_ops_per_s = 50000 / 23 ∈ [2173, 2174]`,
+    evaluates the cold-sink-to-biosphere rate ratio
+    `sunLandauerRate_coldSink_ops_per_s / biosphere_neuronal_rate_measurement.value = 15 × 10²²`,
+    proves that across the full 1σ solar Landauer interval `r_sun ∈ sun_landauer_rate_measurement.interval`
+    (`[39 × 10⁴⁴, 99 × 10⁴⁴]` ops/s) the ratio `r_sun / biosphere_neuronal_rate_measurement.value`
+    lies in `[39 × 10¹⁸, 99 × 10¹⁸]`, and verifies
+    `sun_landauer_rate_measurement.consistentWith (Set.Icc (39 * 10 ^ 44) (99 * 10 ^ 44))`. -/
+theorem solar_s1001_cold_sink_to_photosphere_efficiency_and_landauer_interval_matches_derived :
+    InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s /
+      InformationThermodynamics.sunLandauerRate_ops_per_s = 50000 / 23 ∧
+    InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s /
+      InformationThermodynamics.sunLandauerRate_ops_per_s ∈
+      Set.Icc (2173 : ℚ) 2174 ∧
+    InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s /
+      biosphere_neuronal_rate_measurement.value = 15 * 10 ^ 22 ∧
+    (∀ r_sun ∈ sun_landauer_rate_measurement.interval,
+      r_sun / ((biosphere_neuronal_rate_measurement.value : ℚ) : ℝ) ∈
+        Set.Icc (39 * 10 ^ 18 : ℝ) (99 * 10 ^ 18 : ℝ)) ∧
+    sun_landauer_rate_measurement.consistentWith
+      (Set.Icc (39 * 10 ^ 44 : ℝ) (99 * 10 ^ 44 : ℝ)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · norm_num [InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s,
+              InformationThermodynamics.sunLandauerRate_ops_per_s]
+  · rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s,
+               InformationThermodynamics.sunLandauerRate_ops_per_s]
+    constructor <;> norm_num
+  · norm_num [InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s,
+              biosphere_neuronal_rate_measurement]
+  · intro r_sun hr
+    rw [Measurement.interval, Set.mem_Icc] at hr
+    simp only [sun_landauer_rate_measurement] at hr
+    rw [Set.mem_Icc]
+    simp only [biosphere_neuronal_rate_measurement]
+    push_cast at hr ⊢
+    constructor <;> linarith [hr.1, hr.2]
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp only [sun_landauer_rate_measurement]
+    push_cast
+    constructor <;> norm_num
+
+#check solar_s1001_bekenstein_to_biosphere_memory_ratio_and_interval_matches_derived
+#check solar_s1001_cold_sink_to_photosphere_efficiency_and_landauer_interval_matches_derived
+assert_pure_kernel solar_s1001_bekenstein_to_biosphere_memory_ratio_and_interval_matches_derived
+assert_pure_kernel solar_s1001_cold_sink_to_photosphere_efficiency_and_landauer_interval_matches_derived
+
 end PhysProof
 

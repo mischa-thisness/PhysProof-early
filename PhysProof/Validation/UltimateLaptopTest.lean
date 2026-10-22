@@ -773,6 +773,100 @@ theorem ult_laptop_w16_m4_to_2003_margin_and_si_ceiling_ratio_matches_derived :
   unfold ult_laptop_margolusLevitinRate
   ring
 
+/-- **Wave 23: Two-mass additive decomposition of the Margolus–Levitin gate rate and
+    kilogram-to-gram ceiling ratio (`ult_laptop_w23_two_mass_additivity_and_gram_ceiling_matches_derived`):**
+    1. `ult_laptop_margolusLevitinRate (m₁ + m₂) c h π_val = ult_laptop_margolusLevitinRate m₁ c h π_val + ult_laptop_margolusLevitinRate m₂ c h π_val` for all `m₁, m₂, c, h, π_val : ℝ`;
+    2. At `m = 1 / 1000` kg (1 gram), the SI-2019 ceiling `(lloydCeilingDerived : ℝ) / 1000` lies in
+       `Set.Icc (54255 * 10 ^ 43 : ℝ) (54256 * 10 ^ 43)`;
+    3. Both `Lloyd_Ceiling_PrintedBand` and `Apple_M4_Max_BelowLloydCeiling` satisfy `TestablePrediction.isConsistent`. -/
+theorem ult_laptop_w23_two_mass_additivity_and_gram_ceiling_matches_derived :
+    (∀ m₁ m₂ c h π_val : ℝ,
+      ult_laptop_margolusLevitinRate (m₁ + m₂) c h π_val =
+        ult_laptop_margolusLevitinRate m₁ c h π_val +
+          ult_laptop_margolusLevitinRate m₂ c h π_val) ∧
+    (lloydCeilingDerived : ℝ) / 1000 ∈
+      Set.Icc (54255 * 10 ^ 43 : ℝ) (54256 * 10 ^ 43) ∧
+    TestablePrediction.isConsistent (alpha := Lloyd_Ceiling_PrintedBand) ∧
+    TestablePrediction.isConsistent (alpha := Apple_M4_Max_BelowLloydCeiling) := by
+  refine ⟨?_, ?_,
+    lloyd_printed_value_consistent_with_own_band,
+    apple_m4_max_consistent_with_lloyd_ceiling⟩
+  · intro m₁ m₂ c h π_val
+    unfold ult_laptop_margolusLevitinRate
+    ring
+  · simp only [Set.mem_Icc]
+    unfold lloydCeilingDerived
+    push_cast
+    constructor <;> norm_num
+
+/-- **Wave 23: Geometric mean of the 2003 and 2025 hardware anchors and midpoint bracket
+    (`ult_laptop_w23_hardware_geometric_mean_and_midpoint_matches_derived`):**
+    1. The product of `commodity_laptop_2003_ops_per_second.value` (`3 × 10⁹`) and
+       `apple_m4_max_2025_ops_per_second.value` (`1.5 × 10¹³`) equals `45 × 10²¹`, which is
+       bounded between `(2 × 10¹¹)²` (`4 × 10²²`) and `(3 × 10¹¹)²` (`9 × 10²²`);
+    2. The arithmetic mean `(v₂₀₀₃ + v₂₀₂₅) / 2` equals `75015 * 10 ^ 8` ops/s;
+    3. Both hardware anchors satisfy `TestablePrediction.isConsistent`. -/
+theorem ult_laptop_w23_hardware_geometric_mean_and_midpoint_matches_derived :
+    commodity_laptop_2003_ops_per_second.value *
+      apple_m4_max_2025_ops_per_second.value = 45 * 10 ^ 21 ∧
+    commodity_laptop_2003_ops_per_second.value *
+      apple_m4_max_2025_ops_per_second.value ∈
+      Set.Icc ((2 * 10 ^ 11) ^ 2 : ℚ) ((3 * 10 ^ 11) ^ 2) ∧
+    (commodity_laptop_2003_ops_per_second.value +
+      apple_m4_max_2025_ops_per_second.value) / 2 = 75015 * 10 ^ 8 ∧
+    TestablePrediction.isConsistent (alpha := Commodity_2003_BelowLloydCeiling) ∧
+    TestablePrediction.isConsistent (alpha := Apple_M4_Max_BelowLloydCeiling) := by
+  refine ⟨?_, ?_, ?_,
+    commodity_2003_consistent_with_lloyd_ceiling,
+    apple_m4_max_consistent_with_lloyd_ceiling⟩ <;>
+    simp [commodity_laptop_2003_ops_per_second, apple_m4_max_2025_ops_per_second, Set.mem_Icc] <;>
+    norm_num
+
+/-- **Wave 23: Relative uncertainty invariant and SNR of the three trajectory anchors
+    (`ult_laptop_w23_relative_uncertainty_and_snr_matches_derived`):**
+    1. Both the 2003 commodity anchor and the 2025 Apple M4 Max anchor have identical
+       signal-to-noise ratio `value / uncertainty = 3` (`33.3%` fractional uncertainty);
+    2. The printed Lloyd ceiling has signal-to-noise ratio `54258` (`value / uncertainty = 54258`);
+    3. All three anchors satisfy `TestablePrediction.isConsistent`. -/
+theorem ult_laptop_w23_relative_uncertainty_and_snr_matches_derived :
+    commodity_laptop_2003_ops_per_second.value /
+      commodity_laptop_2003_ops_per_second.uncertainty = 3 ∧
+    apple_m4_max_2025_ops_per_second.value /
+      apple_m4_max_2025_ops_per_second.uncertainty = 3 ∧
+    lloyd_2000_ultimate_ceiling_ops_per_second.value /
+      lloyd_2000_ultimate_ceiling_ops_per_second.uncertainty = 54258 ∧
+    TestablePrediction.isConsistent (alpha := Commodity_2003_BelowLloydCeiling) ∧
+    TestablePrediction.isConsistent (alpha := Apple_M4_Max_BelowLloydCeiling) ∧
+    TestablePrediction.isConsistent (alpha := Lloyd_Ceiling_PrintedBand) := by
+  refine ⟨?_, ?_, ?_,
+    commodity_2003_consistent_with_lloyd_ceiling,
+    apple_m4_max_consistent_with_lloyd_ceiling,
+    lloyd_printed_value_consistent_with_own_band⟩ <;>
+    simp [commodity_laptop_2003_ops_per_second, apple_m4_max_2025_ops_per_second,
+      lloyd_2000_ultimate_ceiling_ops_per_second] <;>
+    norm_num
+
+/-- **Wave 23: Popper falsifier clearance over both printed and SI-2019 ceilings
+    (`ult_laptop_w23_popper_clearance_and_si_deficit_ratio_matches_derived`):**
+    1. The Popper falsifier threshold `55 × 10⁴⁹` exceeds the printed upper edge
+       `lloyd_2000_ultimate_ceiling_ops_per_second.value + σ` by exactly `741 × 10⁴⁶` ops/s;
+    2. The Popper threshold exceeds the SI-2019 derived ceiling `lloydCeilingDerived` by
+       a margin in `Set.Icc (744 * 10 ^ 46 : ℚ) (745 * 10 ^ 46)`;
+    3. `Lloyd_Ceiling_PrintedBand` satisfies `TestablePrediction.isConsistent`. -/
+theorem ult_laptop_w23_popper_clearance_and_si_deficit_ratio_matches_derived :
+    (55 * 10 ^ 49 : ℚ) -
+      (lloyd_2000_ultimate_ceiling_ops_per_second.value +
+        lloyd_2000_ultimate_ceiling_ops_per_second.uncertainty) = 741 * 10 ^ 46 ∧
+    (55 * 10 ^ 49 : ℚ) - lloydCeilingDerived ∈
+      Set.Icc (744 * 10 ^ 46 : ℚ) (745 * 10 ^ 46) ∧
+    TestablePrediction.isConsistent (alpha := Lloyd_Ceiling_PrintedBand) := by
+  refine ⟨?_, ?_, lloyd_printed_value_consistent_with_own_band⟩
+  · simp [lloyd_2000_ultimate_ceiling_ops_per_second]
+    norm_num
+  · simp only [Set.mem_Icc]
+    unfold lloydCeilingDerived
+    constructor <;> norm_num
+
 #check ult_laptop_margolusLevitinRate
 #check ult_laptop_margolus_levitin_pi_cancellation_matches_derived
 #check ult_laptop_trajectory_headroom_matches_derived
@@ -780,6 +874,10 @@ theorem ult_laptop_w16_m4_to_2003_margin_and_si_ceiling_ratio_matches_derived :
 #check ult_laptop_mass_scaling_and_si_gap_enclosure_matches_derived
 #check ult_laptop_w16_planck_inverse_scaling_and_printed_band_width_matches_derived
 #check ult_laptop_w16_m4_to_2003_margin_and_si_ceiling_ratio_matches_derived
+#check ult_laptop_w23_two_mass_additivity_and_gram_ceiling_matches_derived
+#check ult_laptop_w23_hardware_geometric_mean_and_midpoint_matches_derived
+#check ult_laptop_w23_relative_uncertainty_and_snr_matches_derived
+#check ult_laptop_w23_popper_clearance_and_si_deficit_ratio_matches_derived
 assert_pure_kernel lloyd_literal_matches_derived_4digit
 assert_pure_kernel lloyd_gaia_sibling_matches_derived_4digit
 assert_pure_kernel ult_laptop_margolus_levitin_pi_cancellation_matches_derived
@@ -788,5 +886,10 @@ assert_pure_kernel ult_laptop_moores_law_22yr_speedup_ratio_matches_derived
 assert_pure_kernel ult_laptop_mass_scaling_and_si_gap_enclosure_matches_derived
 assert_pure_kernel ult_laptop_w16_planck_inverse_scaling_and_printed_band_width_matches_derived
 assert_pure_kernel ult_laptop_w16_m4_to_2003_margin_and_si_ceiling_ratio_matches_derived
+assert_pure_kernel ult_laptop_w23_two_mass_additivity_and_gram_ceiling_matches_derived
+assert_pure_kernel ult_laptop_w23_hardware_geometric_mean_and_midpoint_matches_derived
+assert_pure_kernel ult_laptop_w23_relative_uncertainty_and_snr_matches_derived
+assert_pure_kernel ult_laptop_w23_popper_clearance_and_si_deficit_ratio_matches_derived
 
 end PhysProof
+

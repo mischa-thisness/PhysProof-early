@@ -4,7 +4,7 @@
     {
       "author": "Codex",
       "date": "2026-10-09",
-      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2\u221a2]. The ten-record corpus preserves this separation exactly for 0 \u2264 k < 35/18 times the encoded uncertainties.",
+      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2√2]. The ten-record corpus preserves this separation exactly for 0 ≤ k < 35/18 times the encoded uncertainties.",
       "inputs_note": "Encoded measurements and uncertainties are external inputs. Self-adjoint involutions, cross-party commutation, and normalized vector states specify the quantum model; the mathematical constraints are inhabited by explicit Pauli observables.",
       "limits": "The state theorem concerns finite-dimensional vector states. It does not prove the devices realize that model or that a state realizes each recorded score. Interval scaling is deterministic arithmetic, not a confidence level, p-value, or proof of experimental loophole closure. The eight older corpus sources were not re-audited in this continuation.",
       "steps": [
@@ -24,13 +24,13 @@
           "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
           "name": "PhysProof.Quantum.CHSH.Observables.score_mem_quantum",
           "role": "prediction",
-          "label": "Every normalized vector: |S| \u2264 2\u221a2"
+          "label": "Every normalized vector: |S| ≤ 2√2"
         },
         {
           "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
           "name": "PhysProof.Quantum.PauliCHSH.chsh_pauli_norm",
           "role": "law",
-          "label": "Pauli norm: 2\u221a2"
+          "label": "Pauli norm: 2√2"
         },
         {
           "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
@@ -74,7 +74,7 @@
     {
       "author": "Codex",
       "date": "2026-10-09",
-      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2\u221a2]. The ten-record corpus preserves this separation exactly for 0 \u2264 k < 35/18 times the encoded uncertainties.",
+      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2√2]. The ten-record corpus preserves this separation exactly for 0 ≤ k < 35/18 times the encoded uncertainties.",
       "inputs_note": "Encoded measurements and uncertainties are external inputs. Self-adjoint involutions, cross-party commutation, and normalized vector states specify the quantum model; the mathematical constraints are inhabited by explicit Pauli observables.",
       "limits": "The state theorem concerns finite-dimensional vector states. It does not prove the devices realize that model or that a state realizes each recorded score. Interval scaling is deterministic arithmetic, not a confidence level, p-value, or proof of experimental loophole closure. The eight older corpus sources were not re-audited in this continuation. Hensen 2015 central value and uncertainty were checked against the primary abstract: https://arxiv.org/abs/1508.05949. Its duplicate benchmark entry is not a second experimental record in this certificate.",
       "steps": [
@@ -94,13 +94,13 @@
           "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
           "name": "PhysProof.Quantum.CHSH.Observables.score_mem_quantum",
           "role": "prediction",
-          "label": "Every normalized vector: |S| \u2264 2\u221a2"
+          "label": "Every normalized vector: |S| ≤ 2√2"
         },
         {
           "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
           "name": "PhysProof.Quantum.PauliCHSH.chsh_pauli_norm",
           "role": "law",
-          "label": "Pauli norm: 2\u221a2"
+          "label": "Pauli norm: 2√2"
         },
         {
           "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
@@ -140,7 +140,7 @@
     {
       "author": "Codex",
       "date": "2026-10-09",
-      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2\u221a2]. The ten-record corpus preserves this separation exactly for 0 \u2264 k < 35/18 times the encoded uncertainties.",
+      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2√2]. The ten-record corpus preserves this separation exactly for 0 ≤ k < 35/18 times the encoded uncertainties.",
       "inputs_note": "Encoded measurements and uncertainties are external inputs. Self-adjoint involutions, cross-party commutation, and normalized vector states specify the quantum model; the mathematical constraints are inhabited by explicit Pauli observables.",
       "limits": "The state theorem concerns finite-dimensional vector states. It does not prove the devices realize that model or that a state realizes each recorded score. Interval scaling is deterministic arithmetic, not a confidence level, p-value, or proof of experimental loophole closure. The eight older corpus sources were not re-audited in this continuation. Storz 2023 central value and uncertainty were checked against the primary abstract: https://www.nature.com/articles/s41586-023-05885-0. The paper uses a relabelled CHSH sign convention; applicability of that laboratory convention remains an external modeling step.",
       "steps": [
@@ -160,13 +160,13 @@
           "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
           "name": "PhysProof.Quantum.CHSH.Observables.score_mem_quantum",
           "role": "prediction",
-          "label": "Every normalized vector: |S| \u2264 2\u221a2"
+          "label": "Every normalized vector: |S| ≤ 2√2"
         },
         {
           "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
           "name": "PhysProof.Quantum.PauliCHSH.chsh_pauli_norm",
           "role": "law",
-          "label": "Pauli norm: 2\u221a2"
+          "label": "Pauli norm: 2√2"
         },
         {
           "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
@@ -211,7 +211,7 @@
         "erven2014_mermin",
         "hamel2014_mermin"
       ],
-      "claim": "Every normalized finite mixture of deterministic local \u00b11 outcomes has absolute Mermin correlation at most two. Both reported intervals lie above two and at most the derived Pauli operator norm four, and exclude every such finite model.",
+      "claim": "Every normalized finite mixture of deterministic local ±1 outcomes has absolute Mermin correlation at most two. Both reported intervals lie above two and at most the derived Pauli operator norm four, and exclude every such finite model.",
       "inputs_note": "Weights, normalization and local outcomes specify the formal model; the two published values and uncertainties are external inputs.",
       "limits": "This does not establish detection-loophole closure or genuine tripartite nonlocality. The norm calculation is for the concrete Pauli operator, not a theorem that every state realizes each reported value. Erven reports one-standard-deviation Poisson errors; Hamel Table I reports counting uncertainty. https://arxiv.org/abs/1309.1379 and https://arxiv.org/abs/1404.7131.",
       "steps": [
@@ -231,7 +231,7 @@
           "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
           "name": "PhysProof.FiniteMerminModel.abs_correlation_le_two",
           "role": "prediction",
-          "label": "Mixtures also obey |M| \u2264 2"
+          "label": "Mixtures also obey |M| ≤ 2"
         },
         {
           "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
@@ -282,7 +282,7 @@
       "inputs": {
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean": "d330e69178117458f3482bfeeec8f3608cbc68f023caa603e35ea3d9e285c587",
-        "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean": "48aa2430a619870b2f697ee660e1bd22675fac6d9500c37201b124f0a7e2bad9",
+        "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean": "9ab3e2941d0628cddce11040cda071d83189ec88812f1adfbac724526941b675",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -297,7 +297,7 @@
       ],
       "claim": "The reported fitted capacity interval lies strictly above log2(3) and below log2(4)=2. The logarithms are derived in-house; the ideal four-state reference also has a separate Bell-state operator derivation.",
       "inputs_note": "Fitted conditional channel probabilities and the reported capacity uncertainty are external inputs. Three outcome classes (two resolved Bell states and an unresolved pair) describe a restricted conventional analyzer. Williams uses time-polarization hyperentanglement as an extra resource.",
-      "limits": "The source fits channel capacity by maximum likelihood and includes accidental coincidences. Its \u00b1 convention was not established. The resource-restricted analyzer no-go and a general operational capacity theorem are not proved here. Primary source: https://arxiv.org/abs/1609.00713. Follow-up 2026-10-13: a separate finite single-use theorem now proves a sharp four-message zero-error limit for sending one qubit, arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. That theorem does not derive this noisy fitted capacity or a general mutual-information/asymptotic capacity upper bound. The preceding review is preserved at META/validation-next-trails-2026-10-13/prior-coding-reviews.json.",
+      "limits": "The source fits channel capacity by maximum likelihood and includes accidental coincidences. Its ± convention was not established. The resource-restricted analyzer no-go and a general operational capacity theorem are not proved here. Primary source: https://arxiv.org/abs/1609.00713. Follow-up 2026-10-13: a separate finite single-use theorem now proves a sharp four-message zero-error limit for sending one qubit, arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. That theorem does not derive this noisy fitted capacity or a general mutual-information/asymptotic capacity upper bound. The preceding review is preserved at META/validation-next-trails-2026-10-13/prior-coding-reviews.json.",
       "steps": [
         {
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
@@ -330,8 +330,8 @@
         "PhysProof/Physics/Quantum/Pauli.lean": "2820b8a26acacf2a91b5bfa77ec4147c27c74460706a848b77db97b4217b4874",
         "PhysProof/Physics/Quantum/SuperdenseCoding.lean": "889ce6246573870947bc75323d1470b8b97e139d4f3062a52857c90a1c31a3de",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
-        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "44bd75f53c9e3eba73ce96e1cf7f60bd081aa407924ddec0c89701ef2e119ed5",
-        "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean": "89cebfc105c5d768ea4a902a6681220492ac49fdd7b1b3229a7ca82e4c852d64",
+        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "62d405035eba8c3b259e70e2b054dddbe457d32be22563dcc6d9b22dbd4ac60a",
+        "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean": "6a3bcc5352aedd4f138df3f5ccd8eb3ce6e537904c7b2fb37bbbe7109f5c3b2e",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -344,7 +344,7 @@
       "measurements": [
         "hydrogen_2s_6p_2026"
       ],
-      "claim": "The two hydrogen intervals constrain a correction combination near 5.385444266 GHz. Finite polynomial solutions of both radial Coulomb\u2013Dirac equations derive the relativistic energy formula; exact radical enclosures bound its contribution at 4.323419\u20134.323422 GHz. The one-body model still fails, requiring an additional 1.062022\u20131.062026 GHz. Both negative comparisons remain registered. The extension evaluates the displayed finite-mass terms of CODATA Eq. (30): they lower the transition ratio for every positive mass ratio on the coupling box. The quantitative envelope gives a calibrated shift of \u22125.148 to \u22125.142 MHz and requires an omitted correction combination of 1.067167\u20131.067171 GHz. The additional failed comparison reuses the same observation.",
+      "claim": "The two hydrogen intervals constrain a correction combination near 5.385444266 GHz. Finite polynomial solutions of both radial Coulomb–Dirac equations derive the relativistic energy formula; exact radical enclosures bound its contribution at 4.323419–4.323422 GHz. The one-body model still fails, requiring an additional 1.062022–1.062026 GHz. Both negative comparisons remain registered. The extension evaluates the displayed finite-mass terms of CODATA Eq. (30): they lower the transition ratio for every positive mass ratio on the coupling box. The quantitative envelope gives a calibrated shift of −5.148 to −5.142 MHz and requires an omitted correction combination of 1.067167–1.067171 GHz. The additional failed comparison reuses the same observation.",
       "inputs_note": "The two hyperfine-centroid frequencies and encoded uncertainties, plus the recommended-constant input, remain external inputs. The coupled radial Dirac equations define a one-body point-nucleus model. All four required polynomial states are constructed. The authored coupling envelope is not fitted to the transition discrepancy, and the common scale is calibrated to the first line before testing the second. The proton/electron mass ratio is the existing CODATA adjusted input, enclosed in the authored box [1836.15267, 1836.15268]. The finite-mass energy expression is a specified physical model. Its algebraic consequences are proved using the derived one-body energy; its physical law is not derived from the current project axioms.",
       "limits": "This excludes the specified approximations, not full QED. Polynomial radial existence is not a proof of operator domains, angular separation, normalization or spectral completeness. Common reduced mass cancels. The extension includes only the displayed mass terms: their angular part cancels in the 1:2 centroid, while their quadratic part survives. Higher-order recoil, radiative, finite-size and residual convention corrections and a physical remainder bound remain open. The remaining budget is not an isolated Lamb shift. No joint confidence level or complete statistical independence is assigned. Primary sources and conventions are recorded in META/hydrogen-correction-936/research.md. Recoil source conventions and the distinction between the earlier narrow research box and the implemented broader mass envelope are recorded in META/hydrogen-recoil-936/research-recoil.md and META/hydrogen-recoil-936/dashboard-evidence-finalization.md. The already applied apparatus photon-recoil correction is not an extra level-energy term.",
       "steps": [
@@ -400,7 +400,7 @@
           "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
           "name": "PhysProof.hydrogen_additional_correction_required",
           "role": "prediction",
-          "label": "Additional correction required: 1.062022\u20131.062026 GHz"
+          "label": "Additional correction required: 1.062022–1.062026 GHz"
         },
         {
           "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
@@ -442,13 +442,13 @@
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
           "name": "PhysProof.hydrogen_quadratic_mass_shift",
           "role": "prediction",
-          "label": "Calibrated mass correction: \u22125.148 to \u22125.142 MHz"
+          "label": "Calibrated mass correction: −5.148 to −5.142 MHz"
         },
         {
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
           "name": "PhysProof.hydrogen_omitted_terms_must_meet_budget",
           "role": "bridge",
-          "label": "Both omitted transition corrections must meet the 1.067167\u20131.067171 GHz budget"
+          "label": "Both omitted transition corrections must meet the 1.067167–1.067171 GHz budget"
         },
         {
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
@@ -529,7 +529,7 @@
         "PhysProof/Physics/Quantum/Pauli.lean": "2820b8a26acacf2a91b5bfa77ec4147c27c74460706a848b77db97b4217b4874",
         "PhysProof/Physics/Quantum/SuperdenseCoding.lean": "889ce6246573870947bc75323d1470b8b97e139d4f3062a52857c90a1c31a3de",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
-        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "44bd75f53c9e3eba73ce96e1cf7f60bd081aa407924ddec0c89701ef2e119ed5",
+        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "62d405035eba8c3b259e70e2b054dddbe457d32be22563dcc6d9b22dbd4ac60a",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -652,7 +652,7 @@
     {
       "author": "Codex validation dashboard worker",
       "date": "2026-10-13",
-      "claim": "For every CPTP channel from one qubit to two qubits, any common fidelity guaranteed for both clones on every pure input is at most 5/6. An explicit CPTP Bu\u017eek-Hillery channel attains 5/6 on both clones for every pure input, and the stored theoretical reference differs from 5/6 by at most 0.0001.",
+      "claim": "For every CPTP channel from one qubit to two qubits, any common fidelity guaranteed for both clones on every pure input is at most 5/6. An explicit CPTP Bužek-Hillery channel attains 5/6 on both clones for every pure input, and the stored theoretical reference differs from 5/6 by at most 0.0001.",
       "inputs_note": "Complete positivity, trace preservation and normalized pure qubit inputs specify the channel model. The rounded reference coefficient is among the external inputs to the comparison; it is not an apparatus observation. The universal upper bound assumes neither covariance nor exchange symmetry.",
       "limits": "The finite six-Pauli-state Choi certificate proves the worst-case common guarantee bound and the explicit channel proves sharpness. It does not establish a Haar-integral identity, general 1-to-N or phase-covariant optimality, or that a postselected apparatus is a deterministic CPTP channel.",
       "steps": [
@@ -878,7 +878,7 @@
         "PhysProof/Physics/Quantum/Pauli.lean": "2820b8a26acacf2a91b5bfa77ec4147c27c74460706a848b77db97b4217b4874",
         "PhysProof/Physics/Quantum/SuperdenseCoding.lean": "889ce6246573870947bc75323d1470b8b97e139d4f3062a52857c90a1c31a3de",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
-        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "44bd75f53c9e3eba73ce96e1cf7f60bd081aa407924ddec0c89701ef2e119ed5",
+        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "62d405035eba8c3b259e70e2b054dddbe457d32be22563dcc6d9b22dbd4ac60a",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -981,7 +981,7 @@
       ],
       "inputs": {
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
-        "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean": "48aa2430a619870b2f697ee660e1bd22675fac6d9500c37201b124f0a7e2bad9",
+        "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean": "9ab3e2941d0628cddce11040cda071d83189ec88812f1adfbac724526941b675",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1226,8 +1226,8 @@
       "inputs": {
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean": "37bd96b3be42d26fe8a59df2d52828ec2db180217348a1a28d098e964626eecd",
-        "PhysProof/Validation/ParticlePhysics/QCDTest.lean": "0e6d24b3e05d9f7d3da903dab8bf90f8e49e2743b22f441d7dc45894d8850837",
-        "PhysProof/Validation/ParticleZooTest.lean": "dc2cc588292ca150f18909a55c86fe3eafae06ae2d2cb3a62e5013f4523f29e0",
+        "PhysProof/Validation/ParticlePhysics/QCDTest.lean": "ddd3c01c881e9a07b235359bcd50eec77f41de2546d469ae2b802c49c19cd66d",
+        "PhysProof/Validation/ParticleZooTest.lean": "73bb69aae8ac0f484efc7b2fdd3970d77a8a76078566498f948e4fbd3cdde4e6",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1323,8 +1323,8 @@
         "PhysProof/Validation/Falsifiability.lean": "cf36aced6edff1d95199835f3b55bbc1a3d592f855897d76f08da1e6bad7b558",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/ParticlePhysics/GUTTest.lean": "2c7136cbdc5298115ba7df31b8f3e09a90739b95e7cdd5bb9b14c7262ae56891",
-        "PhysProof/Validation/ParticlePhysics/WBosonTest.lean": "3eda579b17261565ee704c73dd4ea2165d9271e666fee6d9b759b02d3ed4ccda",
-        "PhysProof/Validation/ParticleZooTest.lean": "dc2cc588292ca150f18909a55c86fe3eafae06ae2d2cb3a62e5013f4523f29e0",
+        "PhysProof/Validation/ParticlePhysics/WBosonTest.lean": "1b0d597dd90d4eb4e75dfa27aef330f469d7a8cb6d50585b807a38d91d8f9605",
+        "PhysProof/Validation/ParticleZooTest.lean": "73bb69aae8ac0f484efc7b2fdd3970d77a8a76078566498f948e4fbd3cdde4e6",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1755,7 +1755,7 @@
       "inputs": {
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/ParticlePhysics/HiggsTest.lean": "a36d45d6fc0e9f9c241d7f8209eb1312d17bac73110b322e150a5b7f5046b4ce",
-        "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean": "8fcfab19e51382eb245c5d360547a871f62369da025542ba6ae4c63d837b8989",
+        "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean": "eeb8d767d56a4517ed38481be9bb966cf3ea24de8129c0ef14cefb84aafe2eab",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1851,8 +1851,8 @@
       "inputs": {
         "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean": "3ea02480631a819f6be0d543d998ccf2326c84c36f2b532d248514a93ad48b5e",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
-        "PhysProof/Validation/QuantumGravity/BekensteinTest.lean": "c17845973563e9a532880d647b4cee205e326030b3baf4933e72f087a198f184",
-        "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean": "118585d104e76689a7576a25945789e3e46464e3dad69e04a9adf6f3cecf7ab8",
+        "PhysProof/Validation/QuantumGravity/BekensteinTest.lean": "9a572198a3ccad615f47716cc5ed46a741e194927d22c216f893713ffbd3bce8",
+        "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean": "e2d0d5a0f9a0e60301fbb0e029ada9449e8ef6313b3892d7da0ddb0d8372d5d7",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1905,8 +1905,8 @@
         "PhysProof/Validation/FundamentalConstantsTest.lean": "757b0f6138bd25cc4b5b81f7285639b9066d2e7c798413701e1caaceec859671",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean": "37bd96b3be42d26fe8a59df2d52828ec2db180217348a1a28d098e964626eecd",
-        "PhysProof/Validation/ParticlePhysics/WBosonTest.lean": "3eda579b17261565ee704c73dd4ea2165d9271e666fee6d9b759b02d3ed4ccda",
-        "PhysProof/Validation/ParticleZooTest.lean": "dc2cc588292ca150f18909a55c86fe3eafae06ae2d2cb3a62e5013f4523f29e0",
+        "PhysProof/Validation/ParticlePhysics/WBosonTest.lean": "1b0d597dd90d4eb4e75dfa27aef330f469d7a8cb6d50585b807a38d91d8f9605",
+        "PhysProof/Validation/ParticleZooTest.lean": "73bb69aae8ac0f484efc7b2fdd3970d77a8a76078566498f948e4fbd3cdde4e6",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1958,7 +1958,7 @@
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean": "f6d33a75588b374e42704fd3fea60a1692465faaaf4716f8dc323f730e6aff08",
         "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "be303b0472048921bce51ddba1b2debf2f21673b8b6c5d497dc033a90150cfca",
-        "PhysProof/Validation/ParticleZooTest.lean": "dc2cc588292ca150f18909a55c86fe3eafae06ae2d2cb3a62e5013f4523f29e0",
+        "PhysProof/Validation/ParticleZooTest.lean": "73bb69aae8ac0f484efc7b2fdd3970d77a8a76078566498f948e4fbd3cdde4e6",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -1995,7 +1995,7 @@
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
           "name": "PhysProof.muoniumPrediction_1s_2s_matches_derived",
           "role": "bridge",
-          "label": "Muonium (mu/m_e \u2248 206.77/207.77) and positronium (mu/m_e = 1/2) 1S-2S predictions match Meyer and Fee data"
+          "label": "Muonium (mu/m_e ≈ 206.77/207.77) and positronium (mu/m_e = 1/2) 1S-2S predictions match Meyer and Fee data"
         },
         {
           "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
@@ -2009,7 +2009,7 @@
         "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean": "4c0dd11ef5bf7a0be8720790a445e46bc3ed6702af14b2ca353d994586650b00",
         "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean": "f6d33a75588b374e42704fd3fea60a1692465faaaf4716f8dc323f730e6aff08",
         "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "be303b0472048921bce51ddba1b2debf2f21673b8b6c5d497dc033a90150cfca",
-        "PhysProof/Validation/ParticleZooTest.lean": "dc2cc588292ca150f18909a55c86fe3eafae06ae2d2cb3a62e5013f4523f29e0",
+        "PhysProof/Validation/ParticleZooTest.lean": "73bb69aae8ac0f484efc7b2fdd3970d77a8a76078566498f948e4fbd3cdde4e6",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -2027,7 +2027,7 @@
       ],
       "claim": "From the exact 2019 SI definitions of the Josephson constant K_J = 2e/h and von Klitzing constant R_K = h/e^2 in JosephsonRelation.lean and the weak-coupling BCS gap ratio 2 Delta_0 / (k_B T_c) in BCSGapRatio.lean, the 2019 SI quantum electrical standards and the tunneling gap ratios of weak-coupling superconductors Sn (3.5) and Al (3.4) match their derived bands while excluding strong-coupling cuprate ratios.",
       "inputs_note": "2019 SI definitions of K_J and R_K and experimental BCS tunneling gap ratios for tin and aluminum are external condensed-matter inputs.",
-      "limits": "The weak-coupling BCS ratio 2 pi / e^gamma \u2248 3.528 applies to conventional s-wave electron-phonon superconductors (Sn, Al) and not to d-wave cuprates.",
+      "limits": "The weak-coupling BCS ratio 2 pi / e^gamma ≈ 3.528 applies to conventional s-wave electron-phonon superconductors (Sn, Al) and not to d-wave cuprates.",
       "steps": [
         {
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
@@ -2200,7 +2200,7 @@
           "file": "PhysProof/Validation/ParticleZooTest.lean",
           "name": "PhysProof.zoo_w5_koide_and_tau_hadronic_kinematics_matches_derived",
           "role": "bridge",
-          "label": "Koide charged-lepton ratio Q \u2248 2/3 and tau -> pi/K hadronic phase-space thresholds match PDG intervals"
+          "label": "Koide charged-lepton ratio Q ≈ 2/3 and tau -> pi/K hadronic phase-space thresholds match PDG intervals"
         },
         {
           "file": "PhysProof/Validation/ParticleZooTest.lean",
@@ -2212,7 +2212,7 @@
       "inputs": {
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/ParticlePhysics/HiggsTest.lean": "a36d45d6fc0e9f9c241d7f8209eb1312d17bac73110b322e150a5b7f5046b4ce",
-        "PhysProof/Validation/ParticleZooTest.lean": "dc2cc588292ca150f18909a55c86fe3eafae06ae2d2cb3a62e5013f4523f29e0",
+        "PhysProof/Validation/ParticleZooTest.lean": "73bb69aae8ac0f484efc7b2fdd3970d77a8a76078566498f948e4fbd3cdde4e6",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -2327,7 +2327,7 @@
         "string_tension",
         "pion_mass_pdg"
       ],
-      "claim": "From pure-gauge SU(3) Yang-Mills confinement string tension sqrt(sigma) \u2248 440 MeV and the Morningstar-Peardon / Athenodorou-Teper lattice glueball spectrum ratios m(0++)/sqrt(sigma), m(2++)/m(0++), and m(0-+)/m(2++), the scalar, tensor, and pseudoscalar glueball masses satisfy 0 < m_pi << sqrt(sigma) < m(0++) < m(2++) < m(0-+) and exclude a massless Yang-Mills spectrum.",
+      "claim": "From pure-gauge SU(3) Yang-Mills confinement string tension sqrt(sigma) ≈ 440 MeV and the Morningstar-Peardon / Athenodorou-Teper lattice glueball spectrum ratios m(0++)/sqrt(sigma), m(2++)/m(0++), and m(0-+)/m(2++), the scalar, tensor, and pseudoscalar glueball masses satisfy 0 < m_pi << sqrt(sigma) < m(0++) < m(2++) < m(0-+) and exclude a massless Yang-Mills spectrum.",
       "inputs_note": "Morningstar & Peardon (1999) / lattice QCD 0++, 2++, and 0-+ glueball masses, QCD string tension sqrt(sigma), and PDG pion mass are external inputs.",
       "limits": "Quenched SU(3) lattice QCD glueball spectrum and Regge/string-tension scaling ratios.",
       "steps": [
@@ -2406,8 +2406,8 @@
       ],
       "inputs": {
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
-        "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean": "08118940684e530ef63c4017bca25a5e737e62d3c0201e2b08a81beaf9c21627",
-        "PhysProof/Validation/ParticleZooTest.lean": "dc2cc588292ca150f18909a55c86fe3eafae06ae2d2cb3a62e5013f4523f29e0",
+        "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean": "5a5d71641f8f0019a1acf32ad1416b6229a43605781470b9cc60cd0309470176",
+        "PhysProof/Validation/ParticleZooTest.lean": "73bb69aae8ac0f484efc7b2fdd3970d77a8a76078566498f948e4fbd3cdde4e6",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -2471,7 +2471,7 @@
         "bbn_helium4_observed",
         "bbn_lithium7_observed"
       ],
-      "claim": "From weak-interaction neutron-proton freeze-out and primordial nucleosynthesis mass-fraction conservation Y_p = 2(n/p) / (1 + n/p) at n/p \u2248 1/7, the predicted primordial 4He mass fraction Y_p = 1/4 = 0.25 and Planck-anchored deuterium abundance D/H match the Cooke et al. (2018) and Aver et al. (2015) observations within 2 sigma, while the observed 7Li abundance documents the >4-sigma cosmological lithium depletion problem.",
+      "claim": "From weak-interaction neutron-proton freeze-out and primordial nucleosynthesis mass-fraction conservation Y_p = 2(n/p) / (1 + n/p) at n/p ≈ 1/7, the predicted primordial 4He mass fraction Y_p = 1/4 = 0.25 and Planck-anchored deuterium abundance D/H match the Cooke et al. (2018) and Aver et al. (2015) observations within 2 sigma, while the observed 7Li abundance documents the >4-sigma cosmological lithium depletion problem.",
       "inputs_note": "Cooke et al. (2018) quasar-absorption D/H, Pitrou et al. (2018) SBBN D/H prediction, Aver et al. (2015) primordial 4He mass fraction Y_p, and Sbordone et al. (2010) Spite-plateau 7Li/H are external inputs.",
       "limits": "Canonical freeze-out ratio n/p = 1/7 gives Y_p = 0.25; full nuclear-reaction-network integration is summarized by the Pitrou et al. SBBN prediction and the documented 7Li tension.",
       "steps": [
@@ -2532,7 +2532,7 @@
           "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
           "name": "PhysProof.cmb_recombination_and_hubble_tension_matches_derived",
           "role": "prediction",
-          "label": "Adiabatic recombination temperature T(z_* = 1090) \u2248 2973.5 K and >4-sigma Planck-SH0ES H_0 separation"
+          "label": "Adiabatic recombination temperature T(z_* = 1090) ≈ 2973.5 K and >4-sigma Planck-SH0ES H_0 separation"
         },
         {
           "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
@@ -2612,7 +2612,7 @@
         "bmv_required_coherence_time",
         "bmv_accumulated_entangling_phase"
       ],
-      "claim": "From the Bose-Marletto-Vedral (BMV) Newtonian gravitational interaction phase Delta phi = G m^2 tau / (hbar d) across two spatially superposed mesoscopic test masses (m = 10^-14 kg, Delta x = 250 um, tau = 2.5 s) and the LOCC non-entangling theorem for classical channels, the derived entangling phase Delta phi \u2248 0.994 rad lies inside the O(1) rad interferometric detectability band.",
+      "claim": "From the Bose-Marletto-Vedral (BMV) Newtonian gravitational interaction phase Delta phi = G m^2 tau / (hbar d) across two spatially superposed mesoscopic test masses (m = 10^-14 kg, Delta x = 250 um, tau = 2.5 s) and the LOCC non-entangling theorem for classical channels, the derived entangling phase Delta phi ≈ 0.994 rad lies inside the O(1) rad interferometric detectability band.",
       "inputs_note": "Bose et al. (2017) PRL 119, 240401 and Marletto & Vedral (2017) PRL 119, 240402 benchmark parameters for tabletop gravitational entanglement are external design inputs.",
       "limits": "Evaluates the Newtonian two-branch differential phase; experimental realization of 10^-14 kg spatial superpositions for 2.5 s remains a proposed laboratory benchmark.",
       "steps": [
@@ -2644,8 +2644,8 @@
       "inputs": {
         "PhysProof/Validation/FundamentalConstantsTest.lean": "757b0f6138bd25cc4b5b81f7285639b9066d2e7c798413701e1caaceec859671",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
-        "PhysProof/Validation/QuantumGravity/BekensteinTest.lean": "c17845973563e9a532880d647b4cee205e326030b3baf4933e72f087a198f184",
-        "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean": "9535847f5a399be9cc75e213d78da9987b0e99c430b25e162c21277f634b1425",
+        "PhysProof/Validation/QuantumGravity/BekensteinTest.lean": "9a572198a3ccad615f47716cc5ed46a741e194927d22c216f893713ffbd3bce8",
+        "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean": "2d94f6868120c59b692cb2d75b638dacd2e083f03adb38df03c6131a4b28a593",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -2661,7 +2661,7 @@
         "grb221009a_time_lag_bound",
         "eqg_lower_bound_linear"
       ],
-      "claim": "From the linear Lorentz-invariance-violating (LIV) modified photon dispersion relation v(E)/c = 1 - E / E_QG,1 and cosmological time-of-flight delay Delta t = (E / E_QG,1) D_eff / c across GRB 221009A (z = 0.151), the LHAASO 13 TeV and 18 TeV photon arrivals within Delta t <= 2000 s invert to E_QG,1 >= 10^20 GeV > E_Planck \u2248 1.22 x 10^19 GeV, excluding Planck-scale linear Lorentz violation.",
+      "claim": "From the linear Lorentz-invariance-violating (LIV) modified photon dispersion relation v(E)/c = 1 - E / E_QG,1 and cosmological time-of-flight delay Delta t = (E / E_QG,1) D_eff / c across GRB 221009A (z = 0.151), the LHAASO 13 TeV and 18 TeV photon arrivals within Delta t <= 2000 s invert to E_QG,1 >= 10^20 GeV > E_Planck ≈ 1.22 x 10^19 GeV, excluding Planck-scale linear Lorentz violation.",
       "inputs_note": "Cao et al. (LHAASO Collaboration, 2023) GRB 221009A multi-TeV photon energies, arrival-time lag bound, and linear LIV scale E_QG,1 lower bound are external astrophysical inputs.",
       "limits": "Constrains linear (n = 1) subluminal photon dispersion in vacuum; quadratic (n = 2) Planck-suppressed dispersion terms remain unconstrained at 18 TeV.",
       "steps": [
@@ -2693,7 +2693,7 @@
       "inputs": {
         "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean": "e59b45d9d65469fd76c8666271ba2f5f67715d4dac10dceee9f4e47c51c14cfd",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
-        "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean": "3642eed6a3980a2fe3cc2455c2555fd10c80194759eac1a31da40bc9a5a5f112",
+        "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean": "62b0e10bbfd86d6491252d5141ef4431235adcfa33cbfe057b53c8dfe3033333",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -2791,7 +2791,7 @@
         "PhysProof/Foundations/Awareness/Thermo.lean": "637fac4d8b1e09908d98e0bb1e29b6957407fc34ddf03901f6e402a7c1145803",
         "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean": "dff5072f01eb9944d25d1dc16e44f6be4dd622596bb578637c9dd19959cfffa8",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
-        "PhysProof/Validation/SolarComputeTest.lean": "c046dc5336706ec363c19b04fe895ff85d929a235317d2398ebf3702d41c19ff",
+        "PhysProof/Validation/SolarComputeTest.lean": "ba098953be542c9c0c42110be08b7299e885b2d749c308790d4288fa8ad5b1fe",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -2874,7 +2874,7 @@
       "inputs": {
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
-        "PhysProof/Validation/VericodingTest.lean": "440767415733723be351b4dc1aaa5e28230bc02b79149c2651a8e6f90d746314",
+        "PhysProof/Validation/VericodingTest.lean": "7debcc9d9df0cb759ec7d2505b4c0b432bd53f506abe6892129cf05d66c7ebc6",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       }
@@ -2979,7 +2979,7 @@
       ],
       "inputs": {
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
-        "PhysProof/Validation/ProofEconomyTest.lean": "babad33192f49ea0db249b7c4c1cc302927d3ef3e32d448ec6001b70f77a39da",
+        "PhysProof/Validation/ProofEconomyTest.lean": "b33b389175ee423f60858b3aa520ee953160927533c45dd0258bced7f7ac34fd",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -3717,7 +3717,7 @@
       ],
       "inputs": {
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
-        "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean": "8ea00537a2cb3fbdb929db0f65651cc44af29131558940dbd2857a3d9dd64f6b",
+        "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean": "fd2ce5b986791b4f1467ebe0f3be3433325b1c64ef6dac9ce61011fa9140d346",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -4259,7 +4259,7 @@
       ],
       "inputs": {
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
-        "PhysProof/Validation/QuantumGravity/BekensteinTest.lean": "c17845973563e9a532880d647b4cee205e326030b3baf4933e72f087a198f184",
+        "PhysProof/Validation/QuantumGravity/BekensteinTest.lean": "9a572198a3ccad615f47716cc5ed46a741e194927d22c216f893713ffbd3bce8",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -4304,7 +4304,7 @@
       ],
       "inputs": {
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
-        "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean": "ea92ffe89baa5ffdc9de3e3718cbd392a06c52b55abe4c9638958a1dc1e90101",
+        "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean": "897f77e5a167b111964a639abce611beaa9a6205c7fa1e9dd3dbe09ee6c52381",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -4439,7 +4439,7 @@
       ],
       "inputs": {
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
-        "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean": "b41fe8f7d4f98ac6a29274addbb7cf682891259379383552e38322ae9f73325f",
+        "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean": "d9d5c24bb3297f93f723c78e1b46d3f149b8005cc5a70e74c1c919ece09c1a10",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
@@ -4531,7 +4531,7 @@
       "inputs": {
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
-        "PhysProof/Validation/TheoPhysEvalGeminiTest.lean": "dc9ea86085ca1252a04293f92ec52e8f9dee81fba7db28bba6ead4bc6028dfc4",
+        "PhysProof/Validation/TheoPhysEvalGeminiTest.lean": "52961bf1eb714dbe0efb5ffe7c80e2e3faa0d2b67476cc4dee78dbff1ea65b7c",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       }
@@ -4577,7 +4577,7 @@
       "inputs": {
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/TestablePrediction.lean": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c",
-        "PhysProof/Validation/UltimateLaptopTest.lean": "212618b53cf045d0afe902ee7f082079655d97ca7cf2258390191a1a42624b91",
+        "PhysProof/Validation/UltimateLaptopTest.lean": "70b55fe8b71f4852a51b4a3e3ce04174bb392660cc7c6c8ecbb7bd33240fcbfa",
         "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
         "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       }

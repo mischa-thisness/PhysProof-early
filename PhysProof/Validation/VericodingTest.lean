@@ -2352,6 +2352,177 @@ theorem vericoding_w19_feynman_combined_recovery_and_failure_mode_shares_matches
   · exact Measurement.consistentWith_Icc _ _ _
       (by simp [physproof_spec_failures_count]) (by simp [physproof_spec_failures_count])
 
+/-- Jaccard similarity index `|A ∩ B| / |A ∪ B|` between two solved-task sets. -/
+def vericoding_w23_jaccardSimilarity (inter union_count : ℚ) : ℚ :=
+  inter / union_count
+
+/-- Pooled micro-averaged accuracy `(month_ok + weekday_ok) / (144 + 49)` across all `193`
+    circular-feature tasks in Engels et al. Table 1. -/
+def vericoding_w23_engels_combined_accuracy (month_ok weekday_ok : ℚ) : ℚ :=
+  (month_ok + weekday_ok) / (engels_month_tasks.value + engels_weekday_tasks.value)
+
+/-- **Derived MIPS vs GPT-4 Jaccard similarity `19 / 43`, symmetric-difference complement `24 / 43`,
+    and conditional rescue rates (`13 / 32` and `11 / 30`).**
+    Proves the general Jaccard + symmetric-difference partition identity
+    `inter / (a_only + inter + b_only) + (a_only + b_only) / (a_only + inter + b_only) = 1`,
+    evaluates the MIPS/GPT-4 Jaccard similarity `19 / 43 ∈ [0.441, 0.442]` and symmetric-difference
+    share `24 / 43 ∈ [0.558, 0.559]`, proves that MIPS rescues `13 / 32 ∈ [0.406, 0.407]` of GPT-4's
+    unsolved tasks while GPT-4 rescues `11 / 30 ∈ [0.366, 0.367]` of MIPS's unsolved tasks, and
+    conjoins interval consistency of `mips_task_count`, `mips_tasks_solved`, `gpt4_tasks_solved`,
+    and `mips_only_tasks`. -/
+theorem vericoding_w23_mips_gpt4_jaccard_similarity_and_conditional_rescue_matches_derived :
+    (∀ a_only b_only inter : ℚ, a_only + inter + b_only ≠ 0 →
+      vericoding_w23_jaccardSimilarity inter (a_only + inter + b_only) +
+        (a_only + b_only) / (a_only + inter + b_only) = 1) ∧
+    (vericoding_w23_jaccardSimilarity
+       vericoding_w12_mips_gpt4_overlap vericoding_w5_mips_gpt4_union = 19 / 43 ∧
+     vericoding_w23_jaccardSimilarity
+       vericoding_w12_mips_gpt4_overlap vericoding_w5_mips_gpt4_union ∈
+       Set.Icc (441 / 1000 : ℚ) (442 / 1000) ∧
+     (mips_only_tasks.value + vericoding_w12_gpt4_only_tasks) /
+       vericoding_w5_mips_gpt4_union = 24 / 43 ∧
+     (mips_only_tasks.value + vericoding_w12_gpt4_only_tasks) /
+       vericoding_w5_mips_gpt4_union ∈ Set.Icc (558 / 1000 : ℚ) (559 / 1000)) ∧
+    (mips_only_tasks.value / (mips_task_count.value - gpt4_tasks_solved.value) = 13 / 32 ∧
+     mips_only_tasks.value / (mips_task_count.value - gpt4_tasks_solved.value) ∈
+       Set.Icc (406 / 1000 : ℚ) (407 / 1000) ∧
+     vericoding_w12_gpt4_only_tasks / (mips_task_count.value - mips_tasks_solved.value) =
+       11 / 30 ∧
+     vericoding_w12_gpt4_only_tasks / (mips_task_count.value - mips_tasks_solved.value) ∈
+       Set.Icc (366 / 1000 : ℚ) (367 / 1000)) ∧
+    mips_task_count.consistentWith (Set.Icc (62 : ℝ) 62) ∧
+    mips_tasks_solved.consistentWith (Set.Icc (32 : ℝ) 32) ∧
+    gpt4_tasks_solved.consistentWith (Set.Icc (30 : ℝ) 30) ∧
+    mips_only_tasks.consistentWith (Set.Icc (13 : ℝ) 13) := by
+  refine ⟨?_,
+          ⟨by norm_num [vericoding_w23_jaccardSimilarity, vericoding_w12_mips_gpt4_overlap,
+                 vericoding_w5_mips_gpt4_union, mips_tasks_solved, gpt4_tasks_solved,
+                 mips_only_tasks],
+           by simp only [vericoding_w23_jaccardSimilarity, vericoding_w12_mips_gpt4_overlap,
+                 vericoding_w5_mips_gpt4_union, mips_tasks_solved, gpt4_tasks_solved,
+                 mips_only_tasks, Set.mem_Icc]
+              constructor <;> norm_num,
+           by norm_num [vericoding_w12_gpt4_only_tasks, vericoding_w12_mips_gpt4_overlap,
+                 vericoding_w5_mips_gpt4_union, mips_tasks_solved, gpt4_tasks_solved,
+                 mips_only_tasks],
+           by simp only [vericoding_w12_gpt4_only_tasks, vericoding_w12_mips_gpt4_overlap,
+                 vericoding_w5_mips_gpt4_union, mips_tasks_solved, gpt4_tasks_solved,
+                 mips_only_tasks, Set.mem_Icc]
+              constructor <;> norm_num⟩,
+          ⟨by norm_num [mips_only_tasks, mips_task_count, gpt4_tasks_solved],
+           by simp only [mips_only_tasks, mips_task_count, gpt4_tasks_solved, Set.mem_Icc]
+              constructor <;> norm_num,
+           by norm_num [vericoding_w12_gpt4_only_tasks, vericoding_w12_mips_gpt4_overlap,
+                 gpt4_tasks_solved, mips_tasks_solved, mips_only_tasks, mips_task_count],
+           by simp only [vericoding_w12_gpt4_only_tasks, vericoding_w12_mips_gpt4_overlap,
+                 gpt4_tasks_solved, mips_tasks_solved, mips_only_tasks, mips_task_count,
+                 Set.mem_Icc]
+              constructor <;> norm_num⟩,
+          ?_, ?_, ?_, ?_⟩
+  · intro a_only b_only inter hne
+    unfold vericoding_w23_jaccardSimilarity
+    field_simp
+    ring
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [mips_task_count]) (by simp [mips_task_count])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [mips_tasks_solved]) (by simp [mips_tasks_solved])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [gpt4_tasks_solved]) (by simp [gpt4_tasks_solved])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [mips_only_tasks]) (by simp [mips_only_tasks])
+
+/-- **Derived Engels 193-task pooled accuracies (`172/193`, `156/193`, `18/193`) and
+    PhysProof kernel-accepted genuine-vs-failure complement (`557/680 + 123/680 = 1`).**
+    Proves that across the combined `144 + 49 = 193` circular-feature tasks in Engels et al. Table 1,
+    the pooled accuracies are `172 / 193 ∈ [0.891, 0.892]` (Llama 3), `156 / 193 ∈ [0.808, 0.809]`
+    (Mistral), and `18 / 193 ∈ [0.093, 0.094]` (GPT-2), proves that across all `680` kernel-accepted
+    PhysProof closures the genuine share `557 / 680 ∈ [0.819, 0.820]` and spec-failure rate `123 / 680`
+    sum to `1`, and conjoins `TestablePrediction.isConsistent (alpha := SpecFailureExperiment)` with
+    interval consistency of the Engels and PhysProof measurements. -/
+theorem vericoding_w23_engels_pooled_accuracy_and_kernel_accepted_genuine_share_matches_derived :
+    (engels_month_tasks.value + engels_weekday_tasks.value = 193 ∧
+     vericoding_w23_engels_combined_accuracy
+       llama3_month_correct.value llama3_weekday_correct.value = 172 / 193 ∧
+     vericoding_w23_engels_combined_accuracy
+       llama3_month_correct.value llama3_weekday_correct.value ∈
+       Set.Icc (891 / 1000 : ℚ) (892 / 1000) ∧
+     vericoding_w23_engels_combined_accuracy
+       mistral_month_correct.value mistral_weekday_correct.value = 156 / 193 ∧
+     vericoding_w23_engels_combined_accuracy
+       mistral_month_correct.value mistral_weekday_correct.value ∈
+       Set.Icc (808 / 1000 : ℚ) (809 / 1000) ∧
+     vericoding_w23_engels_combined_accuracy
+       gpt2_month_correct.value gpt2_weekday_correct.value = 18 / 193 ∧
+     vericoding_w23_engels_combined_accuracy
+       gpt2_month_correct.value gpt2_weekday_correct.value ∈
+       Set.Icc (93 / 1000 : ℚ) (94 / 1000)) ∧
+    (physproof_genuine.value + physproofSpecFailures = physproofKernelAccepted ∧
+     physproof_genuine.value / physproofKernelAccepted = 557 / 680 ∧
+     physproof_genuine.value / physproofKernelAccepted ∈
+       Set.Icc (819 / 1000 : ℚ) (820 / 1000) ∧
+     physproof_genuine.value / physproofKernelAccepted +
+       physproofSpecFailures / physproofKernelAccepted = 1) ∧
+    TestablePrediction.isConsistent (alpha := SpecFailureExperiment) ∧
+    engels_month_tasks.consistentWith (Set.Icc (144 : ℝ) 144) ∧
+    engels_weekday_tasks.consistentWith (Set.Icc (49 : ℝ) 49) ∧
+    llama3_month_correct.consistentWith (Set.Icc (143 : ℝ) 143) ∧
+    llama3_weekday_correct.consistentWith (Set.Icc (29 : ℝ) 29) ∧
+    mistral_month_correct.consistentWith (Set.Icc (125 : ℝ) 125) ∧
+    mistral_weekday_correct.consistentWith (Set.Icc (31 : ℝ) 31) ∧
+    gpt2_month_correct.consistentWith (Set.Icc (10 : ℝ) 10) ∧
+    gpt2_weekday_correct.consistentWith (Set.Icc (8 : ℝ) 8) ∧
+    physproof_genuine.consistentWith (Set.Icc (557 : ℝ) 557) ∧
+    physproof_done_headline.consistentWith (Set.Icc (657 : ℝ) 657) := by
+  refine ⟨⟨by norm_num [engels_month_tasks, engels_weekday_tasks],
+           by norm_num [vericoding_w23_engels_combined_accuracy,
+                 llama3_month_correct, llama3_weekday_correct,
+                 engels_month_tasks, engels_weekday_tasks],
+           by simp only [vericoding_w23_engels_combined_accuracy,
+                 llama3_month_correct, llama3_weekday_correct,
+                 engels_month_tasks, engels_weekday_tasks, Set.mem_Icc]
+              constructor <;> norm_num,
+           by norm_num [vericoding_w23_engels_combined_accuracy,
+                 mistral_month_correct, mistral_weekday_correct,
+                 engels_month_tasks, engels_weekday_tasks],
+           by simp only [vericoding_w23_engels_combined_accuracy,
+                 mistral_month_correct, mistral_weekday_correct,
+                 engels_month_tasks, engels_weekday_tasks, Set.mem_Icc]
+              constructor <;> norm_num,
+           by norm_num [vericoding_w23_engels_combined_accuracy,
+                 gpt2_month_correct, gpt2_weekday_correct,
+                 engels_month_tasks, engels_weekday_tasks],
+           by simp only [vericoding_w23_engels_combined_accuracy,
+                 gpt2_month_correct, gpt2_weekday_correct,
+                 engels_month_tasks, engels_weekday_tasks, Set.mem_Icc]
+              constructor <;> norm_num⟩,
+          ⟨by norm_num [physproof_genuine, physproofSpecFailures, physproofKernelAccepted],
+           by norm_num [physproof_genuine, physproofKernelAccepted],
+           by simp only [physproof_genuine, physproofKernelAccepted, Set.mem_Icc]
+              constructor <;> norm_num,
+           by norm_num [physproof_genuine, physproofSpecFailures, physproofKernelAccepted]⟩,
+          spec_failure_consistent, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [engels_month_tasks]) (by simp [engels_month_tasks])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [engels_weekday_tasks]) (by simp [engels_weekday_tasks])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [llama3_month_correct]) (by simp [llama3_month_correct])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [llama3_weekday_correct]) (by simp [llama3_weekday_correct])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [mistral_month_correct]) (by simp [mistral_month_correct])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [mistral_weekday_correct]) (by simp [mistral_weekday_correct])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [gpt2_month_correct]) (by simp [gpt2_month_correct])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [gpt2_weekday_correct]) (by simp [gpt2_weekday_correct])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_genuine]) (by simp [physproof_genuine])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_done_headline]) (by simp [physproof_done_headline])
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (dafnybench_program_count)
@@ -2373,6 +2544,10 @@ theorem vericoding_w19_feynman_combined_recovery_and_failure_mode_shares_matches
 #check (vericoding_w19_feynman_total_equations)
 #check (vericoding_w19_language_share_partition_and_weighted_union_rate_matches_derived)
 #check (vericoding_w19_feynman_combined_recovery_and_failure_mode_shares_matches_derived)
+#check (vericoding_w23_jaccardSimilarity)
+#check (vericoding_w23_engels_combined_accuracy)
+#check (vericoding_w23_mips_gpt4_jaccard_similarity_and_conditional_rescue_matches_derived)
+#check (vericoding_w23_engels_pooled_accuracy_and_kernel_accepted_genuine_share_matches_derived)
 
 /-- Regression: the raw literals behind the four sum theorems, checked by
     kernel evaluation over ℕ (the `.value` forms are ℚ and go through
@@ -2417,6 +2592,8 @@ assert_pure_kernel vericoding_w12_mips_overlap_and_feynman_bonus_rates_matches_d
 assert_pure_kernel vericoding_w12_engels_task_drop_and_faults_uncertified_matches_derived
 assert_pure_kernel vericoding_w19_language_share_partition_and_weighted_union_rate_matches_derived
 assert_pure_kernel vericoding_w19_feynman_combined_recovery_and_failure_mode_shares_matches_derived
+assert_pure_kernel vericoding_w23_mips_gpt4_jaccard_similarity_and_conditional_rescue_matches_derived
+assert_pure_kernel vericoding_w23_engels_pooled_accuracy_and_kernel_accepted_genuine_share_matches_derived
 
 end PhysProof
 
@@ -2478,6 +2655,8 @@ assert_no_sorry vericoding_w12_mips_overlap_and_feynman_bonus_rates_matches_deri
 assert_no_sorry vericoding_w12_engels_task_drop_and_faults_uncertified_matches_derived
 assert_no_sorry vericoding_w19_language_share_partition_and_weighted_union_rate_matches_derived
 assert_no_sorry vericoding_w19_feynman_combined_recovery_and_failure_mode_shares_matches_derived
+assert_no_sorry vericoding_w23_mips_gpt4_jaccard_similarity_and_conditional_rescue_matches_derived
+assert_no_sorry vericoding_w23_engels_pooled_accuracy_and_kernel_accepted_genuine_share_matches_derived
 assert_pure_kernel vericoding_counts_add
 assert_pure_kernel vericoding_lean_majority
 assert_pure_kernel vericoding_language_order
@@ -2533,6 +2712,8 @@ assert_pure_kernel vericoding_w12_mips_overlap_and_feynman_bonus_rates_matches_d
 assert_pure_kernel vericoding_w12_engels_task_drop_and_faults_uncertified_matches_derived
 assert_pure_kernel vericoding_w19_language_share_partition_and_weighted_union_rate_matches_derived
 assert_pure_kernel vericoding_w19_feynman_combined_recovery_and_failure_mode_shares_matches_derived
+assert_pure_kernel vericoding_w23_mips_gpt4_jaccard_similarity_and_conditional_rescue_matches_derived
+assert_pure_kernel vericoding_w23_engels_pooled_accuracy_and_kernel_accepted_genuine_share_matches_derived
 end PhysProof
 -- ============================================================
 

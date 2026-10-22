@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T15:53:09.490479+00:00",
+  "generated": "2026-10-22T21:47:25.749165+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1929,6 +1929,18 @@
       "proof_preview": "by   have hd (s : \u211d) : HasDerivAt (fun \u03c6 => Real.sin (n*\u03c6+d)/n)       (Real.cos (n*s+d)) s := by     convert ((((hasDerivAt_id s).const_mul n).add_const d).sin)"
     },
     {
+      "name": "axes_orthogonal",
+      "file": "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+      "line": 143,
+      "unused": [
+        "hij"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   classical   simp only [QuadraticMap.isOrtho_def, quadraticForm_apply, Pi.add_apply,     \u2190 Finset.sum_add_distrib]   apply Finset.sum_congr rfl   intro k _ "
+    },
+    {
       "name": "bakryEmeryCurvature_SUN_pos",
       "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
       "line": 378,
@@ -2709,6 +2721,18 @@
       "proof_preview": "by            refine hsa.isSymmetric.eigenvalues_antitone     (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) ?_      show Module.finrank \u2102 H - 1 - k \u2264 Module.f"
     },
     {
+      "name": "energy_contDiff",
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 43,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   exact ((contDiff_norm_sq \u211d).add contDiff_const).sqrt (fun p => by positivity)"
+    },
+    {
       "name": "energy_eq_scaledBinding",
       "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
       "line": 181,
@@ -2719,6 +2743,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   let d := (N : \u211d) + Real.sqrt (k ^ 2 - a ^ 2)   have hd : 0 \u2264 d := by dsimp [d]; positivity   have hx : 0 < d ^ 2 + a ^ 2 := by positivity   have hs := Real"
+    },
+    {
+      "name": "energy_pos",
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 33,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold energy   positivity"
     },
     {
       "name": "energy_ratio",
@@ -3727,6 +3763,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hn' : (n : \u211d) \u2260 0 := by exact_mod_cast (Nat.ne_of_gt hn)   have h : linearEstimator n reference q0 slope0 =       (fun s => (1/(n*slope0))*count n s +"
+    },
+    {
+      "name": "measurable_phaseSymbol",
+      "file": "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean",
+      "line": 85,
+      "unused": [
+        "h\u03c9"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold phaseSymbol   fun_prop"
     },
     {
       "name": "minSufficientFraction_ge_inv_card",
@@ -5217,6 +5265,30 @@
       "proof_preview": "by   rw [Metric.tendsto_atTop]   intro eps heps   obtain \u27e8v,\u27e8q,hq,k,rfl\u27e9,hv\u27e9 := D.nondegenerate.exists_dist_lt h     (show 0 < eps / (C + \u2016g\u2016 + 1) by positivity"
     },
     {
+      "name": "tendsto_inner_of_dense_bounded",
+      "file": "PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean",
+      "line": 22,
+      "unused": [
+        "hC"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [Metric.tendsto_nhds]   intro \u03b5 h\u03b5   obtain \u27e8y, hy, hxy\u27e9 := Metric.mem_closure_iff.mp (hD x)     (\u03b5 / (2 * (C + 1))) (by positivity)   have hsmall : \u2016x "
+    },
+    {
+      "name": "tendsto_inner_pureFock",
+      "file": "PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean",
+      "line": 62,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   induction n generalizing m with   | zero =>     cases m with     | zero => omega     | succ m =>       simpa only [pureFock_zero, vacuum_inner_pureFock_suc"
+    },
+    {
       "name": "timeTranslateTestFn_preserves_positiveTime",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
       "line": 547,
@@ -5482,10 +5554,10 @@
     }
   ],
   "stats": {
-    "total_findings": 444,
+    "total_findings": 450,
     "findings_with_3plus": 22,
     "high_confidence": 15,
-    "low_confidence": 429,
+    "low_confidence": 435,
     "high_confidence_3plus": 3
   }
 }

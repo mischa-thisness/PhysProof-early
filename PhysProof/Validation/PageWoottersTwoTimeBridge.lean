@@ -229,6 +229,85 @@ theorem pw_two_w19_subpopulation_bayes_weights_and_collision_purity_matches_deri
         mul_nonneg (by linarith [h01.1]) (by linarith [h01.2])
       nlinarith [hprod]
 
+/-- Bernoulli readout variance `p (1 - p)` of a binary detector outcome. -/
+def pw_two_w23_bernoulliVariance (p : ℝ) : ℝ := p * (1 - p)
+
+/-- **Derived two-time Bernoulli readout variance envelope `[3/16, 1/4]` and four-outcome
+    phase-averaged joint probability partition.**
+    Proves that the conditional detector-1 variance `pw_two_w23_bernoulliVariance (conditional δ 0 1)`
+    equals the cross-branch product `conditional δ 0 1 * conditional δ 1 1` and the centered
+    parabola `1/4 - (conditional δ 0 1 - 1/2)²`, remains bounded in `[3/16, 1/4]` for every delay `δ`,
+    and proves that the four phase-averaged joint outcomes `(b, j) ∈ Fin 2 × Fin 2` satisfy
+    `averagedJoint δ (0, 0) = averagedJoint δ (1, 1)`, `averagedJoint δ (1, 0) = averagedJoint δ (0, 1)`,
+    and sum to the initial selection success `1/2`. -/
+theorem pw_two_w23_bernoulli_variance_and_four_outcome_partition_matches_derived (δ : ℝ) :
+    pw_two_w23_bernoulliVariance (conditional δ 0 1) =
+      conditional δ 0 1 * conditional δ 1 1 ∧
+    pw_two_w23_bernoulliVariance (conditional δ 0 1) =
+      1 / 4 - (conditional δ 0 1 - 1 / 2) ^ 2 ∧
+    pw_two_w23_bernoulliVariance (conditional δ 0 1) ∈ Set.Icc (3 / 16 : ℝ) (1 / 4) ∧
+    averagedJoint δ (0, 0) = averagedJoint δ (1, 1) ∧
+    averagedJoint δ (1, 0) = averagedJoint δ (0, 1) ∧
+    averagedJoint δ (0, 0) + averagedJoint δ (0, 1) +
+      averagedJoint δ (1, 0) + averagedJoint δ (1, 1) = 1 / 2 := by
+  have hcomp := (pw_two_s987_vv_branch_envelope_and_complementarity_matches_derived δ).2.2.2
+  have h01 := conditional_HV_bounds δ
+  have hvar_eq :
+      pw_two_w23_bernoulliVariance (conditional δ 0 1) =
+        1 / 4 - (conditional δ 0 1 - 1 / 2) ^ 2 := by
+    unfold pw_two_w23_bernoulliVariance; ring
+  have hclock0 : averagedJoint δ (0, 0) + averagedJoint δ (0, 1) = 1 / 4 := by
+    simpa [averagedClock, Fin.sum_univ_two] using averagedClock_eq δ 0
+  have hclock1 : averagedJoint δ (1, 0) + averagedJoint δ (1, 1) = 1 / 4 := by
+    simpa [averagedClock, Fin.sum_univ_two] using averagedClock_eq δ 1
+  have hjoint1 : averagedJoint δ (0, 1) + averagedJoint δ (1, 1) = 1 / 4 :=
+    (pw_two_w14_joint_bayes_factorization_and_envelope_matches_derived δ).2.2.1
+  refine ⟨?_, hvar_eq, ?_, by linarith, by linarith, by linarith⟩
+  · unfold pw_two_w23_bernoulliVariance
+    have h11 : conditional δ 1 1 = 1 - conditional δ 0 1 := by linarith [hcomp]
+    rw [h11]
+  · rw [Set.mem_Icc]
+    constructor
+    · unfold pw_two_w23_bernoulliVariance
+      have hprod : 0 ≤ (conditional δ 0 1 - 1 / 4) * (3 / 4 - conditional δ 0 1) :=
+        mul_nonneg (by linarith [h01.1]) (by linarith [h01.2])
+      nlinarith [hprod]
+    · rw [hvar_eq]
+      nlinarith [sq_nonneg (conditional δ 0 1 - 1 / 2)]
+
+/-- **Derived `δ = π/3` two-time readout fractions (`3/8` and `5/8`) and conditioning-order
+    harmonic-vs-arithmetic mean bounds.**
+    Proves that at delay `δ = π/3`, the HV and VV conditional readouts equal `3/8` and `5/8`
+    with raw joint masses `3/32` and `5/32` (so `conditional (π/3) 1 1 = averageConditionals`),
+    and proves that the harmonic mean of `twoPhaseConditional` (`17/20`) and `averageConditionals`
+    (`5/8`) is `85/118 ∈ [0.72, 0.73]`, strictly below their arithmetic mean `59/80 ∈ [0.73, 0.74]`. -/
+theorem pw_two_w23_pi_div_three_readout_and_conditioning_means_matches_derived :
+    conditional (Real.pi / 3) 0 1 = 3 / 8 ∧
+    conditional (Real.pi / 3) 1 1 = 5 / 8 ∧
+    averagedJoint (Real.pi / 3) (0, 1) = 3 / 32 ∧
+    averagedJoint (Real.pi / 3) (1, 1) = 5 / 32 ∧
+    2 * twoPhaseConditional * averageConditionals /
+      (twoPhaseConditional + averageConditionals) = 85 / 118 ∧
+    2 * twoPhaseConditional * averageConditionals /
+      (twoPhaseConditional + averageConditionals) ∈ Set.Icc (72 / 100 : ℝ) (73 / 100) ∧
+    (twoPhaseConditional + averageConditionals) / 2 = 59 / 80 ∧
+    (twoPhaseConditional + averageConditionals) / 2 ∈ Set.Icc (73 / 100 : ℝ) (74 / 100) := by
+  have hs : Real.sin (Real.pi / 3) ^ 2 = 3 / 4 := by
+    have h := Real.sin_sq_add_cos_sq (Real.pi / 3)
+    rw [Real.cos_pi_div_three] at h
+    nlinarith
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [conditional_HV, Real.cos_pi_div_three]; norm_num
+  · rw [conditional_VV, hs]; norm_num
+  · rw [averagedJoint_HV, Real.cos_pi_div_three]; norm_num
+  · rw [averagedJoint_VV, hs]; norm_num
+  · rw [averaging_order_control.2.2.1, averaging_order_control.2.2.2]; norm_num
+  · rw [Set.mem_Icc, averaging_order_control.2.2.1, averaging_order_control.2.2.2]
+    constructor <;> norm_num
+  · rw [averaging_order_control.2.2.1, averaging_order_control.2.2.2]; norm_num
+  · rw [Set.mem_Icc, averaging_order_control.2.2.1, averaging_order_control.2.2.2]
+    constructor <;> norm_num
+
 #check pw_two_time_envelope_matches_derived
 #check pw_two_time_extrema_matches_derived
 #check pw_two_w6_positive_selection_and_distribution_matches_derived
@@ -239,6 +318,9 @@ theorem pw_two_w19_subpopulation_bayes_weights_and_collision_purity_matches_deri
 #check pw_two_w14_fringe_visibility_and_jensen_gap_matches_derived
 #check pw_two_w19_complementary_outcomes_and_cross_branch_duality_matches_derived
 #check pw_two_w19_subpopulation_bayes_weights_and_collision_purity_matches_derived
+#check pw_two_w23_bernoulliVariance
+#check pw_two_w23_bernoulli_variance_and_four_outcome_partition_matches_derived
+#check pw_two_w23_pi_div_three_readout_and_conditioning_means_matches_derived
 
 assert_pure_kernel conditional_HV_bounds
 assert_pure_kernel attained_extrema
@@ -253,7 +335,10 @@ assert_pure_kernel pw_two_w14_joint_bayes_factorization_and_envelope_matches_der
 assert_pure_kernel pw_two_w14_fringe_visibility_and_jensen_gap_matches_derived
 assert_pure_kernel pw_two_w19_complementary_outcomes_and_cross_branch_duality_matches_derived
 assert_pure_kernel pw_two_w19_subpopulation_bayes_weights_and_collision_purity_matches_derived
+assert_pure_kernel pw_two_w23_bernoulli_variance_and_four_outcome_partition_matches_derived
+assert_pure_kernel pw_two_w23_pi_div_three_readout_and_conditioning_means_matches_derived
 
 end
 end PhysProof.Validation.PageWoottersTwoTimeBridge
+
 
