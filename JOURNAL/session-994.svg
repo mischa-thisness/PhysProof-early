@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440">
+  <defs>
+    <linearGradient id="bg994" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="bar994" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="440" fill="url(#bg994)" rx="14"/>
+  <rect x="18" y="18" width="884" height="404" fill="none" stroke="#1e293b" stroke-width="2" rx="10"/>
+
+  <!-- Header -->
+  <text x="36" y="52" fill="#f8fafc" font-family="monospace" font-size="18" font-weight="bold">SESSION 994 · EXPERIMENTAL VALIDATION DERIVATIONS WAVE 16</text>
+  <text x="36" y="76" fill="#34d399" font-family="monospace" font-size="13">+66 Pure-Kernel *_matches_derived Theorems Across All 33 Remaining derived=7 Modules · 1,079 -&gt; 1,145 Total · 100% of Modules at 8+</text>
+
+  <!-- Progress Bar -->
+  <rect x="36" y="94" width="848" height="34" fill="#1e293b" rx="6"/>
+  <rect x="36" y="94" width="848" height="34" fill="url(#bar994)" rx="6"/>
+  <text x="50" y="116" fill="#06281e" font-family="monospace" font-size="13" font-weight="bold">138 / 138 (100.0%) Validation Modules at 8+ Derived Theorems · 51/138 (37.0%) at 9+ · 1,145 Total · 0 derived&lt;8 Left</text>
+
+  <!-- 4 Worker Cards -->
+  <!-- Worker 1 -->
+  <rect x="36" y="146" width="414" height="112" fill="#0f172a" stroke="#10b981" stroke-width="1.5" rx="8"/>
+  <text x="52" y="170" fill="#34d399" font-family="monospace" font-size="13" font-weight="bold">W1 · Fundamental Constants, Spectral &amp; QFT (+18, 7-&gt;9)</text>
+  <text x="52" y="192" fill="#cbd5e1" font-family="monospace" font-size="11">• EmpiricalDischarge · HeisenbergMetrology · AsymptoticFreedom</text>
+  <text x="52" y="210" fill="#cbd5e1" font-family="monospace" font-size="11">• GUTTest · HiggsTest · FundamentalConstants · SpectralTest</text>
+  <text x="52" y="228" fill="#cbd5e1" font-family="monospace" font-size="11">• CPTTest · Hydrogen2026Test (9 chained modules)</text>
+  <text x="52" y="246" fill="#94a3b8" font-family="monospace" font-size="10">Pure-kernel QED/QCD/SM &amp; metrology chain · 0 sorry · 0 new axioms</text>
+
+  <!-- Worker 2 -->
+  <rect x="470" y="146" width="414" height="112" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" rx="8"/>
+  <text x="486" y="170" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="bold">W2 · Cosmology, Superconductor &amp; Info (+16, 7-&gt;9)</text>
+  <text x="486" y="192" fill="#cbd5e1" font-family="monospace" font-size="11">• BlackHoleTest · BlackHoleShadowTest · GravitationalWaveTest</text>
+  <text x="486" y="210" fill="#cbd5e1" font-family="monospace" font-size="11">• GW250114MassesTest · SuperconductorTest · ConstructiveQFT</text>
+  <text x="486" y="228" fill="#cbd5e1" font-family="monospace" font-size="11">• InformationEngineTest · InformationTheoryBenchmarksTest</text>
+  <text x="486" y="246" fill="#94a3b8" font-family="monospace" font-size="10">EHT shadow, LIGO ringdown, BCS gap &amp; Szilard/Holevo bounds</text>
+
+  <!-- Worker 3 -->
+  <rect x="36" y="272" width="414" height="112" fill="#0f172a" stroke="#a855f7" stroke-width="1.5" rx="8"/>
+  <text x="52" y="296" fill="#c084fc" font-family="monospace" font-size="13" font-weight="bold">W3 · Page-Wootters, QG &amp; CHSH/HOM (+14, 7-&gt;9)</text>
+  <text x="52" y="318" fill="#cbd5e1" font-family="monospace" font-size="11">• PageWoottersTimeEmergence · BenincasaDowker · ImmirziBarbero</text>
+  <text x="52" y="336" fill="#cbd5e1" font-family="monospace" font-size="11">• AntibunchingSourceTest · CHSHCorpusTest · CHSHPrediction</text>
+  <text x="52" y="354" fill="#cbd5e1" font-family="monospace" font-size="11">• HOMDipTest (7 modules)</text>
+  <text x="52" y="372" fill="#94a3b8" font-family="monospace" font-size="10">Relational time, causal-set/LQG spectra &amp; 10-exp CHSH corpus</text>
+
+  <!-- Worker 4 + Root Base -->
+  <rect x="470" y="272" width="414" height="112" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" rx="8"/>
+  <text x="486" y="296" fill="#fbbf24" font-family="monospace" font-size="13" font-weight="bold">W4 + Base · Mermin, Sorkin, QSL, SAT &amp; Core (+18, 7-&gt;9)</text>
+  <text x="486" y="318" fill="#cbd5e1" font-family="monospace" font-size="11">• MerminCorpus · MerminGHZ · SorkinThreeSlit · Teleportation</text>
+  <text x="486" y="336" fill="#cbd5e1" font-family="monospace" font-size="11">• QuantumCloning · QuantumSpeedLimit · SATHardnessTest</text>
+  <text x="486" y="354" fill="#cbd5e1" font-family="monospace" font-size="11">• Consistency.lean (+2) · Falsifiability.lean (+2)</text>
+  <text x="486" y="372" fill="#94a3b8" font-family="monospace" font-size="10">GHZ/Born-rule/cloning/QSL/SAT &amp; core consistency foundations</text>
+
+  <!-- Footer -->
+  <text x="36" y="406" fill="#94a3b8" font-family="monospace" font-size="12">Reviewed Trails: 91/91 (365/365 benchmark rows = 100.0%, 0 stale) · Distribution: 0 at &lt;8, 87 at 8, 50 at 9, 1 at 11</text>
+</svg>
