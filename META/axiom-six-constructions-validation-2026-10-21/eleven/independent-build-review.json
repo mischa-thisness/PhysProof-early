@@ -1,0 +1,31 @@
+{
+  "reviewer": "Codex mass-shell density worker (/root/axiom_triage_physics)",
+  "received_utc": "2026-10-22T04:16:50.453914+00:00",
+  "source_commit": "0756a92cbfbdbd965023e6c17d6b539cf8765c4b",
+  "passed": true,
+  "source_inputs_rehashed": 887,
+  "unchanged_seed_inputs_actual_mtimes": 884,
+  "artifact_records_rehashed": 7072,
+  "artifact_bytes": 4934970365,
+  "missing_or_stale_ileans": [],
+  "input_mismatches": [],
+  "jobs": 9200,
+  "exit_code": 0,
+  "retained_unitary_leaf_artifacts": 8,
+  "census": {
+    "baseline": 124,
+    "candidate": 113,
+    "removed": 11,
+    "added": 0
+  },
+  "hashes": {
+    "full-build01.log": "90331247a8dd3c8956e529b2a4ad882a9b579393e344aebd59f95bc9f09e07d5",
+    "full-build01-result.json": "75be9111c3e0e6fea460c85dd8cdb373e90dcf33cb15715e3f8f71e194c3584f",
+    "build-lineage.json": "cfe4212dfc86a33c655a224d8bdc6606c5aa4044a8bde72148bbe7e9dd97e841",
+    "axiom-census.json": "d65222ef5de73b54ca8dc20651550d15f11134abbf877f5d8f8c96dc3e11171c",
+    "receipt-path-repair.json": "1994a6be3435060d5908f4b7f61d31fae151d8f36a2f79e137979f6499098cbd"
+  },
+  "method": "Read-only independent rehash vs before/receipt/Git/current source; artifact sizes/hashes/mtimes; exact source scanner on both Git revisions; unchanged standalone leaf; metadata destination repair checked.",
+  "repair_verified": true,
+  "grade": "Incremental local full build; not independent clean kernel replay or publication"
+}

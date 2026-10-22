@@ -1,0 +1,124 @@
+/-! ### Representation laws forced by the actual cyclic vacuum -/
+
+/-- The abstract word API is exactly the actual Segal word on mass-shell packets. -/
+private theorem scalarWord_eq_segalWord (m : ℝ) (hm : 0 < m) (fs : List SchwartzSpace4) :
+    CyclicCovariance.word (segalFieldFn m hm)
+      (BoseFockSpace.vacuum (OneParticleSpace m hm)) fs =
+      BoseFockSpace.segalWord (OneParticleSpace m hm)
+        (fs.map (massShellRestriction m hm)) := by
+  induction fs with
+  | nil => rfl
+  | cons f fs ih =>
+    change segalFieldFn m hm f (CyclicCovariance.word (segalFieldFn m hm)
+      (BoseFockSpace.vacuum (OneParticleSpace m hm)) fs) =
+      segalFieldFn m hm f (BoseFockSpace.segalWord (OneParticleSpace m hm)
+        (fs.map (massShellRestriction m hm)))
+    rw [ih]
+
+/-- The vacuum is cyclic for the actual free-field operators, independently of
+    any axiom about the opaque Poincaré maps. -/
+theorem scalarField_vacuum_cyclic (m : ℝ) (hm : 0 < m) :
+    Dense ((Submodule.span ℂ (Set.range (CyclicCovariance.word (segalFieldFn m hm)
+      (BoseFockSpace.vacuum (OneParticleSpace m hm))))) : Set (ScalarFockSpace m hm)) := by
+  have hd := BoseFockSpace.dense_span_range_segalWord_map (OneParticleSpace m hm)
+    (massShellRestriction m hm)
+    (Submodule.dense_iff_topologicalClosure_eq_top.mpr (massShellRestriction_dense_span m hm))
+  have hw : (fun fs : List SchwartzSpace4 => BoseFockSpace.segalWord (OneParticleSpace m hm)
+      (fs.map (massShellRestriction m hm))) = CyclicCovariance.word (segalFieldFn m hm)
+      (BoseFockSpace.vacuum (OneParticleSpace m hm)) :=
+    funext (fun fs => (scalarWord_eq_segalWord m hm fs).symm)
+  rw [hw] at hd
+  exact hd
+
+/-- **Redundant axiom retired (2026-10-21):** covariance, vacuum invariance and
+    the actual cyclic vacuum force the Poincaré multiplication law.
+    The exact historical statement is preserved. The opaque representation,
+    covariance and vacuum-invariance assumptions remain; no unitarity or
+    domain-invariance assumption enters this proof. -/
+private theorem freeScalarField_poincareRep_mul_axiom (m : ℝ) (hm : 0 < m) :
+    ∀ (g₁ g₂ : PoincareCover),
+      freeScalarField_poincareRep_axiom m hm (g₁ * g₂) =
+      freeScalarField_poincareRep_axiom m hm g₁ *
+      freeScalarField_poincareRep_axiom m hm g₂ := by
+  apply CyclicCovariance.mul_eq_of_covariance (segalFieldFn m hm)
+    (BoseFockSpace.vacuum (OneParticleSpace m hm)) (scalarFPDomain m hm : Set _)
+    (BoseFockSpace.vacuum_mem_finiteParticle (OneParticleSpace m hm))
+    (fun f _ hx => segalFieldFn_mem_fp m hm f hx) (scalarField_vacuum_cyclic m hm)
+    poincareActTestFn poincareActTestFn_mul (freeScalarField_poincareRep_axiom m hm)
+    (freeScalarField_vacuum_invariant_axiom m hm)
+  intro g f x hx
+  simpa using freeScalarField_covariance_axiom m hm g () f x hx
+
+/-- **Redundant axiom retired (2026-10-21):** covariance maps a finite field
+    word to a word of the same length. The closure of the bounded-length span
+    is exactly the completed finite-sector cutoff. Boundedness of the opaque
+    representation therefore extends this invariance to every finite-particle
+    vector. Only covariance and vacuum invariance remain as model assumptions;
+    neither multiplication nor domain invariance is assumed in the proof.
+
+    This is the exact s904 domain statement, preserving the genuine
+    finite-particle domain introduced there. -/
+private theorem freeScalarField_poincareRep_domain_axiom (m : ℝ) (hm : 0 < m) :
+    ∀ (g : PoincareCover) (x : ScalarFockSpace m hm),
+      x ∈ scalarFPDomain m hm →
+        freeScalarField_poincareRep_axiom m hm g x ∈ scalarFPDomain m hm := by
+  intro g x hx
+  apply BoseFockSpace.map_mem_finiteParticle_of_indexed_word_length
+    (OneParticleSpace m hm) (massShellRestriction m hm)
+    (Submodule.dense_iff_topologicalClosure_eq_top.mpr (massShellRestriction_dense_span m hm))
+    (freeScalarField_poincareRep_axiom m hm g) (fun ts => ?_) hx
+  have hw := CyclicCovariance.map_word_reindex (segalFieldFn m hm)
+    (BoseFockSpace.vacuum (OneParticleSpace m hm)) (scalarFPDomain m hm : Set _)
+    (BoseFockSpace.vacuum_mem_finiteParticle (OneParticleSpace m hm))
+    (fun f _ hy => segalFieldFn_mem_fp m hm f hy) (poincareActTestFn g)
+    (freeScalarField_poincareRep_axiom m hm g) (freeScalarField_vacuum_invariant_axiom m hm g)
+    (fun f y hy => by simpa using freeScalarField_covariance_axiom m hm g () f y hy) ts
+  rw [scalarWord_eq_segalWord, scalarWord_eq_segalWord] at hw
+  refine Eq.mpr (congrArg (fun z : ScalarFockSpace m hm =>
+    z ∈ BoseFockSpace.segalWordSpanLE (OneParticleSpace m hm)
+      (Set.range (massShellRestriction m hm)) ts.length) hw) ?_
+  apply Submodule.subset_span
+  refine ⟨(ts.map (poincareActTestFn g)).map (massShellRestriction m hm), ?_, by simp, rfl⟩
+  intro y hy
+  obtain ⟨f, _, rfl⟩ := List.mem_map.mp hy
+  exact ⟨f, rfl⟩
+
+#check @scalarField_vacuum_cyclic
+assert_pure_kernel scalarField_vacuum_cyclic
+assert_no_sorry freeScalarField_poincareRep_mul_axiom
+assert_no_sorry freeScalarField_poincareRep_domain_axiom
+assert_not_axiom freeScalarField_poincareRep_mul_axiom uses freeScalarField_poincareRep_mul_axiom
+assert_not_axiom freeScalarField_poincareRep_domain_axiom
+  uses freeScalarField_poincareRep_domain_axiom
+-- Exact surviving assumptions are positively pinned; unitarity is absent.
+assert_not_axiom freeScalarField_poincareRep_mul_axiom
+  uses freeScalarField_poincareRep_unitary_axiom
+assert_not_axiom freeScalarField_poincareRep_domain_axiom
+  uses freeScalarField_poincareRep_unitary_axiom
+assert_uses_axiom_matching freeScalarField_poincareRep_mul_axiom
+  uses "PhysProof.freeScalarField_poincareRep_axiom"
+assert_uses_axiom_matching freeScalarField_poincareRep_mul_axiom
+  uses "PhysProof.freeScalarField_covariance_axiom"
+assert_uses_axiom_matching freeScalarField_poincareRep_mul_axiom
+  uses "PhysProof.freeScalarField_vacuum_invariant_axiom"
+assert_uses_axiom_matching freeScalarField_poincareRep_domain_axiom
+  uses "PhysProof.freeScalarField_poincareRep_axiom"
+assert_uses_axiom_matching freeScalarField_poincareRep_domain_axiom
+  uses "PhysProof.freeScalarField_covariance_axiom"
+assert_uses_axiom_matching freeScalarField_poincareRep_domain_axiom
+  uses "PhysProof.freeScalarField_vacuum_invariant_axiom"
+
+example (g₁ g₂ : PoincareCover) :
+    freeScalarField_poincareRep_axiom 1 zero_lt_one (g₁ * g₂) =
+      freeScalarField_poincareRep_axiom 1 zero_lt_one g₁ *
+        freeScalarField_poincareRep_axiom 1 zero_lt_one g₂ :=
+  freeScalarField_poincareRep_mul_axiom 1 zero_lt_one g₁ g₂
+
+example (g : PoincareCover) (x : ScalarFockSpace 1 zero_lt_one)
+    (hx : x ∈ scalarFPDomain 1 zero_lt_one) :
+    freeScalarField_poincareRep_axiom 1 zero_lt_one g x ∈ scalarFPDomain 1 zero_lt_one :=
+  freeScalarField_poincareRep_domain_axiom 1 zero_lt_one g x hx
+
+#print axioms freeScalarField_poincareRep_mul_axiom
+#print axioms freeScalarField_poincareRep_domain_axiom
+

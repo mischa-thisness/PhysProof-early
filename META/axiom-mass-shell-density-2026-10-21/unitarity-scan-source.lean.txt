@@ -1,0 +1,57 @@
+/-- **Redundant axiom retired (2026-10-21):** bounded covariance and vacuum
+    invariance for a Poincaré transformation and its inverse force an isometric
+    one-particle action. The actual Fock pure-tensor contractions and their dense
+    complex span then give inner-product preservation on the whole Fock space.
+    This preserves the exact historical statement and uses neither the former
+    unitarity axiom nor the multiplication or domain-invariance theorems. The
+    opaque maps, covariance and vacuum-invariance assumptions remain. -/
+private theorem freeScalarField_poincareRep_unitary_axiom (m : ℝ) (hm : 0 < m) :
+    ∀ (g : PoincareCover) (x y : ScalarFockSpace m hm),
+      @inner ℂ (ScalarFockSpace m hm) _
+        (freeScalarField_poincareRep_axiom m hm g x)
+        (freeScalarField_poincareRep_axiom m hm g y) =
+      @inner ℂ (ScalarFockSpace m hm) _ x y := by
+  intro g x y
+  let R := massShellRestriction m hm
+  let U := freeScalarField_poincareRep_axiom m hm
+  have hR : Dense ((Submodule.span ℂ (Set.range R)) : Set (OneParticleSpace m hm)) :=
+    Submodule.dense_iff_topologicalClosure_eq_top.mpr (massShellRestriction_dense_span m hm)
+  have hcov (a : PoincareCover) (f : SchwartzSpace4)
+      (z : BoseFockSpace (OneParticleSpace m hm))
+      (hz : z ∈ BoseFockSpace.finiteParticle (OneParticleSpace m hm)) :
+      U a (BoseFockSpace.segalField (R f) z) =
+        BoseFockSpace.segalField (R (poincareActTestFn a f)) (U a z) := by
+    simpa using freeScalarField_covariance_axiom m hm a () f z hz
+  let T := BoseFockSpace.oneParticleIsometryOfCovariance (OneParticleSpace m hm)
+    R hR (U g) (U g⁻¹) (poincareActTestFn g) (poincareActTestFn g⁻¹)
+    (poincareActTestFn_inv_act g)
+    (freeScalarField_vacuum_invariant_axiom m hm g)
+    (freeScalarField_vacuum_invariant_axiom m hm g⁻¹) (hcov g) (hcov g⁻¹)
+  have hT (f : SchwartzSpace4) : T (R f) = R (poincareActTestFn g f) :=
+    BoseFockSpace.oneParticleIsometryOfCovariance_label (OneParticleSpace m hm)
+      R hR (U g) (U g⁻¹) (poincareActTestFn g) (poincareActTestFn g⁻¹)
+      (poincareActTestFn_inv_act g)
+      (freeScalarField_vacuum_invariant_axiom m hm g)
+      (freeScalarField_vacuum_invariant_axiom m hm g⁻¹) (hcov g) (hcov g⁻¹) f
+  apply FockIsometricIntertwiner.inner_map_map_of_covariance (OneParticleSpace m hm)
+    (Set.range R) hR T (U g) (freeScalarField_vacuum_invariant_axiom m hm g) _ x y
+  rintro f ⟨q, rfl⟩ z hz
+  rw [hT]
+  exact hcov g q z hz
+
+assert_no_sorry freeScalarField_poincareRep_unitary_axiom
+assert_not_axiom freeScalarField_poincareRep_unitary_axiom
+  uses freeScalarField_poincareRep_unitary_axiom
+assert_uses_axiom_matching freeScalarField_poincareRep_unitary_axiom
+  uses "PhysProof.freeScalarField_poincareRep_axiom"
+assert_uses_axiom_matching freeScalarField_poincareRep_unitary_axiom
+  uses "PhysProof.freeScalarField_covariance_axiom"
+assert_uses_axiom_matching freeScalarField_poincareRep_unitary_axiom
+  uses "PhysProof.freeScalarField_vacuum_invariant_axiom"
+#print axioms freeScalarField_poincareRep_unitary_axiom
+
+example (g : PoincareCover) (x y : ScalarFockSpace 1 zero_lt_one) :
+    inner ℂ (freeScalarField_poincareRep_axiom 1 zero_lt_one g x)
+      (freeScalarField_poincareRep_axiom 1 zero_lt_one g y) = inner ℂ x y :=
+  freeScalarField_poincareRep_unitary_axiom 1 zero_lt_one g x y
+
