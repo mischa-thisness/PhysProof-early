@@ -1,0 +1,7 @@
+{
+  "reviewer": "/root/axiom_triage_analysis",
+  "result": "PASS",
+  "generator_sha256": "c67a59da3370b341a1b7e1955cb29d63c69b5f11ea865463f1b83f411788ff88",
+  "tests_sha256": "4812853769a1ac47c20fbd7faa5d99ade852736ccc2624176e461a5b214718c2",
+  "review": "Independently decompressed actual gzip and checked exact original/final raw3143140-byte payload equality, SHA25640b43885370e784a46eb5556ee4eef1ebf40e2ecfc82cf989b53e634714a5d90. Final782480 gzip below unchanged786432 by3952; baseline candidate guarantees no size regression. Fixed candidate order, mtime0, OS255 provide runtime-scoped determinism. Version bump feeds compute_inputs_sha. Read unit4PASS, strict full output, selftest17modules/445decls/1744edges PASS, and unchanged JS decoder ALL OK. No graph/format filtering or weakened gate; diff contains helper, writer call, stronger actual-output selftest. Two code paths+META match claim. Disclosed new generated-only parent META output incident retained; corrected own absolute-output run verified. Read-only, no edits or duplicate tests."
+}
