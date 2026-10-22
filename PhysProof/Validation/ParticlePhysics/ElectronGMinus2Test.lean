@@ -809,6 +809,66 @@ theorem eg2_w14_three_loop_increment_and_fine_structure_ratio_matches_derived :
   rw [hinc, Set.mem_Icc]
   exact ⟨h3_lo, h3_hi⟩
 
+/-- **Derived 3-loop QED window `[11596519 × 10⁻¹⁰, 11596526 × 10⁻¹⁰]` and net post-Schwinger
+    2+3-loop radiative shift `[-18481 × 10⁻¹⁰, -17474 × 10⁻¹⁰]`.**
+    Proves the algebraic decomposition of `eg2_w6_threeLoopSum - α/(2π)` into the sum of
+    the 2-loop Sommerfield–Petermann and 3-loop Laporta–Remiddi terms, encloses
+    `eg2_w6_threeLoopSum` in `[11596519 / 10 ^ 10, 11596526 / 10 ^ 10]`, encloses the
+    net post-Schwinger shift in `[-18481 / 10 ^ 10, -17474 / 10 ^ 10]`, and conjoins
+    `ElectronGMinus2Test` consistency. -/
+theorem eg2_w18_three_loop_window_and_post_schwinger_shift_matches_derived :
+    eg2_w6_threeLoopSum - alphaCODATA2022 / (2 * Real.pi) =
+      (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 +
+        (eg2_w6_qedThreeLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 3 ∧
+    eg2_w6_threeLoopSum ∈
+      Set.Icc (11596519 / 10 ^ 10 : ℝ) (11596526 / 10 ^ 10) ∧
+    eg2_w6_threeLoopSum - alphaCODATA2022 / (2 * Real.pi) ∈
+      Set.Icc (-18481 / 10 ^ 10 : ℝ) (-17474 / 10 ^ 10) ∧
+    TestablePrediction.isConsistent (alpha := ElectronGMinus2Test) := by
+  have h1 := schwinger_term_in_band
+  have h2 := two_loop_sum_in_band
+  have h3 := (Set.mem_Icc.mp
+    eg2_w14_three_loop_increment_and_fine_structure_ratio_matches_derived.2.1)
+  have hsum : eg2_w6_threeLoopSum =
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) +
+      (eg2_w6_threeLoopSum -
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2)) := by ring
+  refine ⟨by unfold eg2_w6_threeLoopSum; ring, ?_, ?_, electronGMinus2Test_consistent⟩
+  · rw [Set.mem_Icc]
+    constructor <;> linarith [hsum, h2.1, h2.2, h3.1, h3.2]
+  · rw [Set.mem_Icc]
+    constructor <;> linarith [hsum, h1.1, h1.2, h2.1, h2.2, h3.1, h3.2]
+
+/-- **Derived 3-loop gyromagnetic factor enclosure and sub-ppt relative uncertainties
+    of Fan 2023 (`0.112` ppt) and 5-loop QED (`0.198` ppt).**
+    Proves `g(a_e^{(3)}) - 2 = 2 a_e^{(3)}`, encloses `eg2_electronGFactor eg2_w6_threeLoopSum`
+    in `[20023193038 / 10 ^ 10, 20023193052 / 10 ^ 10]`, brackets the relative uncertainty
+    `σ_meas / a_e^meas` in `[112 / 10 ^ 12, 113 / 10 ^ 12]` and `σ_QED / a_e^QED` in
+    `[198 / 10 ^ 12, 199 / 10 ^ 12]`, and conjoins `electron_ae_qed_in_bound`. -/
+theorem eg2_w18_gyromagnetic_three_loop_and_sub_ppt_precision_matches_derived :
+    eg2_electronGFactor eg2_w6_threeLoopSum - 2 = 2 * eg2_w6_threeLoopSum ∧
+    eg2_electronGFactor eg2_w6_threeLoopSum ∈
+      Set.Icc (20023193038 / 10 ^ 10 : ℝ) (20023193052 / 10 ^ 10) ∧
+    (electron_ae_measured.uncertainty : ℝ) / electron_ae_measured.value ∈
+      Set.Icc (112 / 10 ^ 12 : ℝ) (113 / 10 ^ 12) ∧
+    (electron_ae_qed.uncertainty : ℝ) / electron_ae_qed.value ∈
+      Set.Icc (198 / 10 ^ 12 : ℝ) (199 / 10 ^ 12) ∧
+    electron_ae_qed.consistentWith (Set.Icc (1159 / 1000000) (1160 / 1000000)) := by
+  have h3 := (Set.mem_Icc.mp
+    eg2_w18_three_loop_window_and_post_schwinger_shift_matches_derived.2.1)
+  refine ⟨by unfold eg2_electronGFactor; ring, ?_, ?_, ?_, electron_ae_qed_in_bound⟩
+  · unfold eg2_electronGFactor
+    rw [Set.mem_Icc]
+    constructor <;> linarith [h3.1, h3.2]
+  · rw [Set.mem_Icc]
+    simp only [electron_ae_measured]
+    norm_num
+  · rw [Set.mem_Icc]
+    simp only [electron_ae_qed]
+    norm_num
+
 #check alphaCODATA2022
 #check schwinger_term_in_band
 #check schwinger_term_matches_measured
@@ -828,6 +888,8 @@ theorem eg2_w14_three_loop_increment_and_fine_structure_ratio_matches_derived :
 #check eg2_quadrature_tension_window_and_falsification_matches_derived
 #check eg2_w14_gyromagnetic_factor_window_and_shift_matches_derived
 #check eg2_w14_three_loop_increment_and_fine_structure_ratio_matches_derived
+#check eg2_w18_three_loop_window_and_post_schwinger_shift_matches_derived
+#check eg2_w18_gyromagnetic_three_loop_and_sub_ppt_precision_matches_derived
 
 assert_pure_kernel electron_ae_two_loop_band_matches_derived
 assert_pure_kernel electron_ae_schwinger_shift_matches_derived
@@ -837,6 +899,8 @@ assert_pure_kernel eg2_dirac_gyromagnetic_and_loop_hierarchy_matches_derived
 assert_pure_kernel eg2_quadrature_tension_window_and_falsification_matches_derived
 assert_pure_kernel eg2_w14_gyromagnetic_factor_window_and_shift_matches_derived
 assert_pure_kernel eg2_w14_three_loop_increment_and_fine_structure_ratio_matches_derived
+assert_pure_kernel eg2_w18_three_loop_window_and_post_schwinger_shift_matches_derived
+assert_pure_kernel eg2_w18_gyromagnetic_three_loop_and_sub_ppt_precision_matches_derived
 
 end PhysProof
 
