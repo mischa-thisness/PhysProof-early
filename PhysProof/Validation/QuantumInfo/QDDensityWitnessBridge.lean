@@ -446,6 +446,74 @@ theorem qd_den_w15_witness_separation_identity_and_interval_span_matches_derived
   · rw [hgap _ qd_den_w7_centerMem]
     norm_num [qdPhotonicBranchingFidelityB]
 
+/-- Connects the boundary witness expectation `0` on `productState 0` and `cutCeiling` on
+`productState 1` to the unit witness-expectation gap `1` between the orthogonal targets
+`flippedTarget` and `targetB`, paired with `qdPhotonicBranchingFidelityB` 1σ consistency
+`[699/1000, 707/1000]` and `QDPhotonicObjectivityTestB`. -/
+theorem qd_den_w18_attaining_vs_crossed_witness_span_and_unit_gap_matches_derived :
+    acceptance targetB targetB_norm (density (productState 0) (productState_norm 0)) =
+      cutCeiling ∧
+    ⟪witness targetB targetB_norm cutCeiling,
+      (density (productState 0) (productState_norm 0)).M⟫ = 0 ∧
+    ⟪witness targetB targetB_norm cutCeiling,
+      (density (productState 1) (productState_norm 1)).M⟫ -
+      ⟪witness targetB targetB_norm cutCeiling,
+        (density (productState 0) (productState_norm 0)).M⟫ = cutCeiling ∧
+    ⟪witness targetB targetB_norm cutCeiling,
+      (density flippedTarget flippedTarget_norm).M⟫ -
+      ⟪witness targetB targetB_norm cutCeiling,
+        (density targetB targetB_norm).M⟫ = 1 ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  refine ⟨?_, attaining_density_boundary, ?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [acceptance_pure, attaining_product_fidelity]
+  · rw [qd_den_w4_crossed_product_vs_flipped_target_degeneracy_matches_derived.2.2.1,
+        attaining_density_boundary, sub_zero]
+  · rw [qd_den_w7_flipped_target_and_witness_exclusion_matches_derived.2.2.2.1,
+        qd_den_w7_center_density_witness_expectation_matches_derived.2.2.2.1]
+    ring
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
+/-- Evaluates the exact witness-expectation difference `(281 - 125 * √5) / 2000 > 0` between
+`heterogeneousEnsemble.toDensity` and the central interval density
+`(intervalEnsemble qdPhotonicBranchingFidelityB.value qd_den_w7_centerMem).toDensity`, proving
+strict ordering of their witness expectations and pairing with `qdPhotonicPointerCoherenceB`
+1σ consistency `[14/1000, 26/1000]` and `QDPhotonicObjectivityTestB`. -/
+theorem qd_den_w18_heterogeneous_vs_center_witness_and_ordering_matches_derived :
+    ⟪witness targetB targetB_norm cutCeiling, heterogeneousEnsemble.toDensity.M⟫ =
+      (1 + Real.sqrt 5) / 16 ∧
+    ⟪witness targetB targetB_norm cutCeiling, heterogeneousEnsemble.toDensity.M⟫ -
+      ⟪witness targetB targetB_norm cutCeiling,
+        (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+          qd_den_w7_centerMem).toDensity.M⟫ =
+      (281 - 125 * Real.sqrt 5) / 2000 ∧
+    ⟪witness targetB targetB_norm cutCeiling,
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+        qd_den_w7_centerMem).toDensity.M⟫ <
+      ⟪witness targetB targetB_norm cutCeiling, heterogeneousEnsemble.toDensity.M⟫ ∧
+    qdPhotonicPointerCoherenceB.consistentWith (Set.Icc (14 / 1000 : ℝ) (26 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hhet := qd_heterogeneous_density_witness_matches_derived.2
+  have hctr := qd_den_w7_center_density_witness_expectation_matches_derived.2.2.1
+  have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+  have hdiff :
+      ⟪witness targetB targetB_norm cutCeiling, heterogeneousEnsemble.toDensity.M⟫ -
+        ⟪witness targetB targetB_norm cutCeiling,
+          (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+            qd_den_w7_centerMem).toDensity.M⟫ =
+        (281 - 125 * Real.sqrt 5) / 2000 := by
+    rw [hhet, hctr]
+    unfold cutCeiling
+    norm_num [qdPhotonicBranchingFidelityB]
+    ring
+  refine ⟨hhet, hdiff, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · have hpos : (0 : ℝ) < (281 - 125 * Real.sqrt 5) / 2000 := by
+      nlinarith [Real.sqrt_nonneg 5]
+    linarith [hdiff, hpos]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicPointerCoherenceB]
+
 #check negative_witness_excludes_representation
 #check low_fidelity_not_converse
 #check qd_density_witness_sign_separation_matches_derived
@@ -456,6 +524,8 @@ theorem qd_den_w15_witness_separation_identity_and_interval_span_matches_derived
 #check qd_den_w4_crossed_product_vs_flipped_target_degeneracy_matches_derived
 #check qd_den_w15_heterogeneous_witness_bracket_and_conservation_matches_derived
 #check qd_den_w15_witness_separation_identity_and_interval_span_matches_derived
+#check qd_den_w18_attaining_vs_crossed_witness_span_and_unit_gap_matches_derived
+#check qd_den_w18_heterogeneous_vs_center_witness_and_ordering_matches_derived
 example :
     ⟪witness targetB targetB_norm cutCeiling, (density targetB targetB_norm).M⟫ =
       cutCeiling - 1 :=
@@ -482,5 +552,7 @@ assert_pure_kernel qd_den_w4_interval_witness_expectation_bracket_matches_derive
 assert_pure_kernel qd_den_w4_crossed_product_vs_flipped_target_degeneracy_matches_derived
 assert_pure_kernel qd_den_w15_heterogeneous_witness_bracket_and_conservation_matches_derived
 assert_pure_kernel qd_den_w15_witness_separation_identity_and_interval_span_matches_derived
+assert_pure_kernel qd_den_w18_attaining_vs_crossed_witness_span_and_unit_gap_matches_derived
+assert_pure_kernel qd_den_w18_heterogeneous_vs_center_witness_and_ordering_matches_derived
 
 end PhysProof.Validation.QDDensityWitnessBridge

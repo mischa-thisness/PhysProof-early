@@ -257,6 +257,78 @@ theorem ghz_bip_w15_cut_isometry_norm_and_setting_ab_gap_matches_derived :
 
 example : ‖GHZBipartitionMap.ghz 6‖ = 1 := GHZBipartitionMap.ghz_norm (by norm_num)
 
+/-- Connects the partition of unit six-qubit GHZ self-fidelity across the two computational branches
+`branches (Fin 6) 0` and `branches (Fin 6) 1` and their exact cut-product factorization across every
+nontrivial cut `S : NontrivialCut 6` to the `4 / 1000` 1σ interval width and consistency certificate
+of `qdPhotonicBranchingFidelityA` (`QDPhotonicObjectivityTestA`). -/
+theorem ghz_bip_w18_branch_sum_unity_and_setting_a_interval_span_matches_derived :
+    (∀ S : GHZBipartitionMap.NontrivialCut 6,
+      GHZFidelityWitness.pureFidelity (GHZBipartitionMap.ghz 6)
+        (GHZBipartitionMap.branches (Fin 6) 0) +
+      GHZFidelityWitness.pureFidelity (GHZBipartitionMap.ghz 6)
+        (GHZBipartitionMap.branches (Fin 6) 1) =
+      GHZFidelityWitness.pureFidelity (GHZBipartitionMap.ghz 6)
+        (GHZBipartitionMap.ghz 6)) ∧
+    (∀ S : GHZBipartitionMap.NontrivialCut 6,
+      GHZBipartitionMap.cutProduct S.val
+        (GHZBipartitionMap.branches {k // k ∈ S.val} 0)
+        (GHZBipartitionMap.branches {k // k ∉ S.val} 0) =
+        GHZBipartitionMap.branches (Fin 6) 0 ∧
+      GHZBipartitionMap.cutProduct S.val
+        (GHZBipartitionMap.branches {k // k ∈ S.val} 1)
+        (GHZBipartitionMap.branches {k // k ∉ S.val} 1) =
+        GHZBipartitionMap.branches (Fin 6) 1) ∧
+    ((qdPhotonicBranchingFidelityA.value : ℝ) + qdPhotonicBranchingFidelityA.uncertainty) -
+      ((qdPhotonicBranchingFidelityA.value : ℝ) - qdPhotonicBranchingFidelityA.uncertainty) =
+      4 / 1000 ∧
+    qdPhotonicBranchingFidelityA.consistentWith (Set.Icc (857 / 1000 : ℝ) (861 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) := by
+  refine ⟨?_, fun S => ⟨GHZBipartitionMap.cutProduct_branch S.val 0,
+    GHZBipartitionMap.cutProduct_branch S.val 1⟩, ?_, ?_,
+    qdPhotonicObjectivityTestA_consistent⟩
+  · intro S
+    rw [GHZBipartitionMap.ghz_branch_fidelity S 0,
+        GHZBipartitionMap.ghz_branch_fidelity S 1,
+        ghz_bip_w6_six_qubit_not_cut_product_matches_derived.1]
+    norm_num
+  · norm_num [qdPhotonicBranchingFidelityA]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityA]
+
+/-- Lower-bounds the fidelity gaps from any normalized six-qubit nontrivial-cut product ensemble to
+setting A's central fidelity (`≥ 359 / 1000`), setting B's central fidelity (`≥ 203 / 1000`), and the
+ideal six-qubit GHZ self-fidelity (`≥ 1 / 2`), paired with `qdPhotonicBranchingFidelityB` 1σ
+consistency `[699/1000, 707/1000]` and `QDPhotonicObjectivityTestB`. -/
+theorem ghz_bip_w18_cut_ensemble_headroom_and_setting_b_margin_matches_derived
+    {J : Type*} [Fintype J]
+    (cuts : J → GHZBipartitionMap.NontrivialCut 6) (weight : J → ℝ)
+    (x : ∀ j, GHZBipartitionMap.LeftSpace (cuts j).val)
+    (y : ∀ j, GHZBipartitionMap.RightSpace (cuts j).val)
+    (hweight : ∀ j, 0 ≤ weight j) (hsum : ∑ j, weight j = 1)
+    (hx : ∀ j, ‖x j‖ = 1) (hy : ∀ j, ‖y j‖ = 1) :
+    (359 / 1000 : ℝ) ≤
+      (qdPhotonicBranchingFidelityA.value : ℝ) -
+        GHZFidelityWitness.ensembleFidelity (GHZBipartitionMap.ghz 6) weight
+          (fun j => GHZBipartitionMap.cutProduct (cuts j).val (x j) (y j)) ∧
+    (203 / 1000 : ℝ) ≤
+      (qdPhotonicBranchingFidelityB.value : ℝ) -
+        GHZFidelityWitness.ensembleFidelity (GHZBipartitionMap.ghz 6) weight
+          (fun j => GHZBipartitionMap.cutProduct (cuts j).val (x j) (y j)) ∧
+    (1 / 2 : ℝ) ≤
+      1 - GHZFidelityWitness.ensembleFidelity (GHZBipartitionMap.ghz 6) weight
+        (fun j => GHZBipartitionMap.cutProduct (cuts j).val (x j) (y j)) ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hle := GHZBipartitionMap.ghz_product_ensemble_fidelity_le cuts weight x y
+    hweight hsum hx hy
+  refine ⟨?_, ?_, by linarith [hle], ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · norm_num [qdPhotonicBranchingFidelityA]
+    linarith [hle]
+  · norm_num [qdPhotonicBranchingFidelityB]
+    linarith [hle]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
 #check qd_A_excludes_explicit_six_qubit_products
 #check ghz_six_qubit_product_ceiling_matches_derived
 #check ghz_six_qubit_separation_matches_derived
@@ -266,6 +338,8 @@ example : ‖GHZBipartitionMap.ghz 6‖ = 1 := GHZBipartitionMap.ghz_norm (by no
 #check ghz_bip_w3_cut_product_gap_and_trivial_cut_control_matches_derived
 #check ghz_bip_w15_three_qubit_saturation_and_setting_a_excess_matches_derived
 #check ghz_bip_w15_cut_isometry_norm_and_setting_ab_gap_matches_derived
+#check ghz_bip_w18_branch_sum_unity_and_setting_a_interval_span_matches_derived
+#check ghz_bip_w18_cut_ensemble_headroom_and_setting_b_margin_matches_derived
 assert_pure_kernel qd_A_excludes_explicit_six_qubit_products
 assert_pure_kernel ghz_six_qubit_product_ceiling_matches_derived
 assert_pure_kernel ghz_six_qubit_separation_matches_derived
@@ -275,5 +349,7 @@ assert_pure_kernel ghz_bip_w3_six_qubit_mixed_cut_branch_ensemble_matches_derive
 assert_pure_kernel ghz_bip_w3_cut_product_gap_and_trivial_cut_control_matches_derived
 assert_pure_kernel ghz_bip_w15_three_qubit_saturation_and_setting_a_excess_matches_derived
 assert_pure_kernel ghz_bip_w15_cut_isometry_norm_and_setting_ab_gap_matches_derived
+assert_pure_kernel ghz_bip_w18_branch_sum_unity_and_setting_a_interval_span_matches_derived
+assert_pure_kernel ghz_bip_w18_cut_ensemble_headroom_and_setting_b_margin_matches_derived
 
 end PhysProof
