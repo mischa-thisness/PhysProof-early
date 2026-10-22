@@ -625,6 +625,116 @@ theorem gw250114_overtone_precision_hierarchy_and_null_boundary_matches_derived 
   · norm_num [gw250114_delta_tau_220, gw250114_delta_f_220]
   · norm_num [gw250114_delta_f_221, gw250114_delta_f_220]
 
+/-- Quasinormal-mode quality factor `Q_220 = π · f_220 · τ_220 = π · N_220` measuring
+    radians of oscillation per e-folding damping time. -/
+noncomputable def ringdown_w12_qualityFactor (f tau : ℝ) : ℝ :=
+  Real.pi * f * tau
+
+/-- Fractional 1σ measurement uncertainty `σ / v` for a positive scale observable. -/
+def ringdown_w12_relativeUncertainty (val sigma : ℚ) : ℚ :=
+  sigma / val
+
+/-- Dimensionless pull `|δ| / σ` of a ringdown null-test parameter from the Kerr null `0`. -/
+def ringdown_w12_nullPull (val sigma : ℚ) : ℚ :=
+  |val| / sigma
+
+/-- **Derived GW250114 220 quality factor `Q_220 = π f_220 τ_220` and scale relative uncertainties.**
+    Proves that:
+    1. `ringdown_w12_qualityFactor f tau = Real.pi * ringdown_w5_qnmCycles f tau` holds identically
+       and evaluates into `[3.234, 3.235]` at the measured GW250114 central values (`251.7` Hz, `4.09` ms);
+    2. the direct 220 frequency relative uncertainty `5.1 / 251.7 = 51 / 2517 ∈ [0.020, 0.021]` is
+       more than five times tighter than the damping-time relative uncertainty
+       `0.42 / 4.09 = 42 / 409 ∈ [0.102, 0.103]`;
+    3. `GW250114F220Test`, `GW250114Tau220Test`, `GW250114DeltaF220Test`, and
+       `GW250114DeltaTau220Test` are all consistent. -/
+theorem gw250114_qnm_220_quality_factor_and_fractional_precision_matches_derived :
+    (∀ f tau : ℝ, ringdown_w12_qualityFactor f tau = Real.pi * ringdown_w5_qnmCycles f tau) ∧
+    ringdown_w12_qualityFactor (gw250114_f_220.value : ℝ) (gw250114_tau_220.value : ℝ) ∈
+      Set.Icc (3234 / 1000 : ℝ) (3235 / 1000) ∧
+    (ringdown_w12_relativeUncertainty gw250114_f_220.value gw250114_f_220.uncertainty = 51 / 2517 ∧
+     ringdown_w12_relativeUncertainty gw250114_f_220.value gw250114_f_220.uncertainty ∈
+       Set.Icc (20 / 1000 : ℚ) (21 / 1000) ∧
+     ringdown_w12_relativeUncertainty gw250114_tau_220.value gw250114_tau_220.uncertainty = 42 / 409 ∧
+     ringdown_w12_relativeUncertainty gw250114_tau_220.value gw250114_tau_220.uncertainty ∈
+       Set.Icc (102 / 1000 : ℚ) (103 / 1000) ∧
+     5 * ringdown_w12_relativeUncertainty gw250114_f_220.value gw250114_f_220.uncertainty <
+       ringdown_w12_relativeUncertainty gw250114_tau_220.value gw250114_tau_220.uncertainty) ∧
+    TestablePrediction.isConsistent (alpha := GW250114F220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114Tau220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaTau220Test) := by
+  refine ⟨fun f tau => by unfold ringdown_w12_qualityFactor ringdown_w5_qnmCycles; ring,
+    ?_, ⟨?_, ?_, ?_, ?_, ?_⟩,
+    gw250114F220Test_consistent, gw250114Tau220Test_consistent,
+    gw250114DeltaF220Test_consistent, gw250114DeltaTau220Test_consistent⟩
+  · unfold ringdown_w12_qualityFactor
+    simp only [gw250114_f_220, gw250114_tau_220, Set.mem_Icc]
+    push_cast
+    constructor <;> nlinarith [Real.pi_gt_d4, Real.pi_lt_d4]
+  · unfold ringdown_w12_relativeUncertainty gw250114_f_220; norm_num
+  · simp only [ringdown_w12_relativeUncertainty, gw250114_f_220, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold ringdown_w12_relativeUncertainty gw250114_tau_220; norm_num
+  · simp only [ringdown_w12_relativeUncertainty, gw250114_tau_220, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold ringdown_w12_relativeUncertainty gw250114_f_220 gw250114_tau_220; norm_num
+
+/-- **Derived five-parameter GW250114 null-pull spectrum and IMR fractional antisymmetry.**
+    Proves that:
+    1. `ringdown_w5_imrFractionalConsistency a b = - ringdown_w5_imrFractionalConsistency b a`
+       under exchange of inspiral and post-merger remnant estimates;
+    2. the five dimensionless pulls `|δ| / σ` evaluate to `1/11` (`Δχ_f/χ̄_f`), `1/10` (`δτ̂₂₂₀`),
+       `2/7` (`ΔM_f/M̄_f`), `3/10` (`δf̂₂₂₁`), and `1` (`δf̂₂₂₀`), satisfying the strict hierarchy
+       `1/11 < 1/10 < 2/7 < 3/10 < 1`;
+    3. all five intervals contain the GR null `0` (`gw250114_kerr_deviations_all_include_gr_null`)
+       and all five `TestablePrediction` instances are consistent. -/
+theorem gw250114_five_parameter_pull_and_imr_antisymmetry_matches_derived :
+    (∀ a b : ℝ,
+       ringdown_w5_imrFractionalConsistency a b = - ringdown_w5_imrFractionalConsistency b a) ∧
+    (ringdown_w12_nullPull gw250114_imr_delta_spin.value gw250114_imr_delta_spin.uncertainty =
+       1 / 11 ∧
+     ringdown_w12_nullPull gw250114_delta_tau_220.value gw250114_delta_tau_220.uncertainty =
+       1 / 10 ∧
+     ringdown_w12_nullPull gw250114_imr_delta_mass.value gw250114_imr_delta_mass.uncertainty =
+       2 / 7 ∧
+     ringdown_w12_nullPull gw250114_delta_f_221.value gw250114_delta_f_221.uncertainty =
+       3 / 10 ∧
+     ringdown_w12_nullPull gw250114_delta_f_220.value gw250114_delta_f_220.uncertainty = 1 ∧
+     ringdown_w12_nullPull gw250114_imr_delta_spin.value gw250114_imr_delta_spin.uncertainty <
+       ringdown_w12_nullPull gw250114_delta_tau_220.value gw250114_delta_tau_220.uncertainty ∧
+     ringdown_w12_nullPull gw250114_delta_tau_220.value gw250114_delta_tau_220.uncertainty <
+       ringdown_w12_nullPull gw250114_imr_delta_mass.value gw250114_imr_delta_mass.uncertainty ∧
+     ringdown_w12_nullPull gw250114_imr_delta_mass.value gw250114_imr_delta_mass.uncertainty <
+       ringdown_w12_nullPull gw250114_delta_f_221.value gw250114_delta_f_221.uncertainty ∧
+     ringdown_w12_nullPull gw250114_delta_f_221.value gw250114_delta_f_221.uncertainty <
+       ringdown_w12_nullPull gw250114_delta_f_220.value gw250114_delta_f_220.uncertainty) ∧
+    ((0 : ℝ) ∈ gw250114_delta_f_220.interval ∧
+     (0 : ℝ) ∈ gw250114_delta_tau_220.interval ∧
+     (0 : ℝ) ∈ gw250114_delta_f_221.interval ∧
+     (0 : ℝ) ∈ gw250114_imr_delta_mass.interval ∧
+     (0 : ℝ) ∈ gw250114_imr_delta_spin.interval) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaTau220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF221Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114IMRMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114IMRSpinTest) := by
+  refine ⟨fun a b => by unfold ringdown_w5_imrFractionalConsistency; ring,
+    ⟨by norm_num [ringdown_w12_nullPull, gw250114_imr_delta_spin],
+     by norm_num [ringdown_w12_nullPull, gw250114_delta_tau_220],
+     by norm_num [ringdown_w12_nullPull, gw250114_imr_delta_mass],
+     by norm_num [ringdown_w12_nullPull, gw250114_delta_f_221],
+     by norm_num [ringdown_w12_nullPull, gw250114_delta_f_220],
+     by norm_num [ringdown_w12_nullPull, gw250114_imr_delta_spin, gw250114_delta_tau_220],
+     by norm_num [ringdown_w12_nullPull, gw250114_delta_tau_220, gw250114_imr_delta_mass],
+     by norm_num [ringdown_w12_nullPull, gw250114_imr_delta_mass, gw250114_delta_f_221],
+     by norm_num [ringdown_w12_nullPull, gw250114_delta_f_221, gw250114_delta_f_220]⟩,
+    gw250114_kerr_deviations_all_include_gr_null,
+    gw250114DeltaF220Test_consistent,
+    gw250114DeltaTau220Test_consistent,
+    gw250114DeltaF221Test_consistent,
+    gw250114IMRMassTest_consistent,
+    gw250114IMRSpinTest_consistent⟩
+
 example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
   (gw250114_imr_mass_spin_consistency_matches_derived 62 0).1
 
@@ -634,12 +744,17 @@ example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
 #check ringdown_w5_qnmCycles
 #check ringdown_w4_wavePeriod
 #check ringdown_w4_dampingRate
+#check ringdown_w12_qualityFactor
+#check ringdown_w12_relativeUncertainty
+#check ringdown_w12_nullPull
 #check gw250114_kerr_221_null_matches_derived
 #check gw250114_kerr_tau220_null_matches_derived
 #check gw250114_imr_mass_spin_consistency_matches_derived
 #check gw250114_qnm_220_damping_cycles_matches_derived
 #check gw250114_qnm_220_period_and_damping_rate_matches_derived
 #check gw250114_overtone_precision_hierarchy_and_null_boundary_matches_derived
+#check gw250114_qnm_220_quality_factor_and_fractional_precision_matches_derived
+#check gw250114_five_parameter_pull_and_imr_antisymmetry_matches_derived
 
 assert_pure_kernel kerrFractionalDeviation_self
 assert_pure_kernel gw250114_kerr_221_null_matches_derived
@@ -648,6 +763,8 @@ assert_pure_kernel gw250114_imr_mass_spin_consistency_matches_derived
 assert_pure_kernel gw250114_qnm_220_damping_cycles_matches_derived
 assert_pure_kernel gw250114_qnm_220_period_and_damping_rate_matches_derived
 assert_pure_kernel gw250114_overtone_precision_hierarchy_and_null_boundary_matches_derived
+assert_pure_kernel gw250114_qnm_220_quality_factor_and_fractional_precision_matches_derived
+assert_pure_kernel gw250114_five_parameter_pull_and_imr_antisymmetry_matches_derived
 
 end PhysProof
 

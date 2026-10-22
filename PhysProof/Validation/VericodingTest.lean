@@ -2024,6 +2024,161 @@ theorem vericoding_w4_language_obligation_inversion_and_search_gain_matches_deri
       (by simp [vericoding_spec_count_lean])
       (by simp [vericoding_spec_count_lean])
 
+/-- Exact intersection of MIPS and GPT-4 solved task sets on the 62-task MIPS benchmark:
+    `mips_tasks_solved - mips_only_tasks = 32 - 13 = 19`. -/
+def vericoding_w12_mips_gpt4_overlap : ℚ :=
+  mips_tasks_solved.value - mips_only_tasks.value
+
+/-- Tasks solved by GPT-4 exclusively (not solved by MIPS):
+    `gpt4_tasks_solved - overlap = 30 - 19 = 11`. -/
+def vericoding_w12_gpt4_only_tasks : ℚ :=
+  gpt4_tasks_solved.value - vericoding_w12_mips_gpt4_overlap
+
+/-- Uncertified defect findings in Ammanamanchi, Bhat & Biderman (2026):
+    `faults_findings_total - faults_findings_certified = 4833 - 398 = 4435`. -/
+def vericoding_w12_faults_uncertified : ℚ :=
+  faults_findings_total.value - faults_findings_certified.value
+
+/-- **Derived MIPS/GPT-4 three-way Venn partition and AI Feynman vs Eureqa bonus recovery rates.**
+    Connects the three-way disjoint Venn partition of `vericoding_w5_mips_gpt4_union = 43` into
+    `mips_only_tasks = 13`, `vericoding_w12_mips_gpt4_overlap = 19`, and
+    `vericoding_w12_gpt4_only_tasks = 11` (`13 + 19 + 11 = 43`, leaving `62 - 43 = 19` unsolved),
+    the MIPS majority (`mips_solved_over_half`), advantage (`mips_beats_gpt4`), and overlap
+    bound (`mips_overlap_fits_gpt4`), the AI Feynman vs Eureqa bonus-set recovery rates
+    (`18/20 = 9/10` vs `3/20`, difference `3/4`, with `bonus_not_complete`), and the exact-point
+    interval consistency of `mips_task_count`, `mips_tasks_solved`, `gpt4_tasks_solved`,
+    `mips_only_tasks`, `feynman_equation_count`, `eureqa_solved`, `bonus_count`,
+    `aifeynman_bonus_solved`, and `eureqa_bonus_solved`. -/
+theorem vericoding_w12_mips_overlap_and_feynman_bonus_rates_matches_derived :
+    (vericoding_w12_mips_gpt4_overlap = 19 ∧
+     vericoding_w12_gpt4_only_tasks = 11 ∧
+     mips_only_tasks.value + vericoding_w12_mips_gpt4_overlap +
+       vericoding_w12_gpt4_only_tasks = vericoding_w5_mips_gpt4_union ∧
+     mips_task_count.value - vericoding_w5_mips_gpt4_union = 19 ∧
+     mips_task_count.value < 2 * mips_tasks_solved.value ∧
+     gpt4_tasks_solved.value < mips_tasks_solved.value ∧
+     mips_tasks_solved.value - mips_only_tasks.value ≤ gpt4_tasks_solved.value) ∧
+    (aifeynman_bonus_solved.value / bonus_count.value = 9 / 10 ∧
+     eureqa_bonus_solved.value / bonus_count.value = 3 / 20 ∧
+     aifeynman_bonus_solved.value / bonus_count.value -
+       eureqa_bonus_solved.value / bonus_count.value = 3 / 4 ∧
+     aifeynman_bonus_solved.value < bonus_count.value) ∧
+    mips_task_count.consistentWith (Set.Icc (62 : ℝ) 62) ∧
+    mips_tasks_solved.consistentWith (Set.Icc (32 : ℝ) 32) ∧
+    gpt4_tasks_solved.consistentWith (Set.Icc (30 : ℝ) 30) ∧
+    mips_only_tasks.consistentWith (Set.Icc (13 : ℝ) 13) ∧
+    feynman_equation_count.consistentWith (Set.Icc (100 : ℝ) 100) ∧
+    eureqa_solved.consistentWith (Set.Icc (71 : ℝ) 71) ∧
+    bonus_count.consistentWith (Set.Icc (20 : ℝ) 20) ∧
+    aifeynman_bonus_solved.consistentWith (Set.Icc (18 : ℝ) 18) ∧
+    eureqa_bonus_solved.consistentWith (Set.Icc (3 : ℝ) 3) := by
+  refine ⟨⟨by norm_num [vericoding_w12_mips_gpt4_overlap, mips_tasks_solved, mips_only_tasks],
+           by norm_num [vericoding_w12_gpt4_only_tasks, vericoding_w12_mips_gpt4_overlap,
+                 gpt4_tasks_solved, mips_tasks_solved, mips_only_tasks],
+           by norm_num [vericoding_w12_mips_gpt4_overlap, vericoding_w12_gpt4_only_tasks,
+                 vericoding_w5_mips_gpt4_union, mips_tasks_solved, gpt4_tasks_solved,
+                 mips_only_tasks],
+           by norm_num [vericoding_w5_mips_gpt4_union, mips_task_count, mips_tasks_solved,
+                 gpt4_tasks_solved, mips_only_tasks],
+           mips_solved_over_half,
+           mips_beats_gpt4,
+           mips_overlap_fits_gpt4⟩,
+          ⟨by norm_num [aifeynman_bonus_solved, bonus_count],
+           by norm_num [eureqa_bonus_solved, bonus_count],
+           by norm_num [aifeynman_bonus_solved, eureqa_bonus_solved, bonus_count],
+           bonus_not_complete⟩,
+          ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [mips_task_count]) (by simp [mips_task_count])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [mips_tasks_solved]) (by simp [mips_tasks_solved])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [gpt4_tasks_solved]) (by simp [gpt4_tasks_solved])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [mips_only_tasks]) (by simp [mips_only_tasks])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [feynman_equation_count]) (by simp [feynman_equation_count])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [eureqa_solved]) (by simp [eureqa_solved])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [bonus_count]) (by simp [bonus_count])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [aifeynman_bonus_solved]) (by simp [aifeynman_bonus_solved])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [eureqa_bonus_solved]) (by simp [eureqa_bonus_solved])
+
+/-- **Derived Engels month-to-weekday accuracy drop and Ammanamanchi uncertified defect complement.**
+    Connects the Engels et al. Table 1 bounds (`engels_counts_within_tasks`,
+    `engels_months_near_perfect`, `engels_weekdays_below_two_thirds`) and exact month-to-weekday
+    accuracy drops for Llama-3 (`143/144 - 29/49 = 2831/7056 > 2/5`) and Mistral
+    (`125/144 - 31/49 = 1661/7056 > 1/5`), the Ammanamanchi et al. uncertified finding count
+    `vericoding_w12_faults_uncertified = 4435`, complementary rate identity
+    `4435/4833 + 398/4833 = 1`, and `[91%, 92%]` bracket, and the exact-point interval
+    consistency of `faults_findings_total`, `faults_findings_certified`, `yao_subset_bignum`,
+    `yao_subset_verified_cogen`, `yao_subset_verina`, `physproof_specified`, `physproof_vacuous`,
+    `physproof_warrant_empty`, `physproof_inhabitation_only`, `physproof_permanent_sorrys`, and
+    `physproof_open_sorrys`. -/
+theorem vericoding_w12_engels_task_drop_and_faults_uncertified_matches_derived :
+    ((140 : ℚ) ≤ llama3_month_correct.value ∧
+     llama3_weekday_correct.value * 3 < engels_weekday_tasks.value * 2 ∧
+     llama3_month_correct.value / engels_month_tasks.value -
+       llama3_weekday_correct.value / engels_weekday_tasks.value = 2831 / 7056 ∧
+     mistral_month_correct.value / engels_month_tasks.value -
+       mistral_weekday_correct.value / engels_weekday_tasks.value = 1661 / 7056) ∧
+    (vericoding_w12_faults_uncertified = 4435 ∧
+     vericoding_w12_faults_uncertified / faults_findings_total.value +
+       vericoding_w5_certified_defect_rate = 1 ∧
+     (91 : ℚ) / 100 < vericoding_w12_faults_uncertified / faults_findings_total.value ∧
+     vericoding_w12_faults_uncertified / faults_findings_total.value < 92 / 100) ∧
+    faults_findings_total.consistentWith (Set.Icc (4833 : ℝ) 4833) ∧
+    faults_findings_certified.consistentWith (Set.Icc (398 : ℝ) 398) ∧
+    yao_subset_bignum.consistentWith (Set.Icc (62 : ℝ) 62) ∧
+    yao_subset_verified_cogen.consistentWith (Set.Icc (172 : ℝ) 172) ∧
+    yao_subset_verina.consistentWith (Set.Icc (189 : ℝ) 189) ∧
+    physproof_specified.consistentWith (Set.Icc (21 : ℝ) 21) ∧
+    physproof_vacuous.consistentWith (Set.Icc (3 : ℝ) 3) ∧
+    physproof_warrant_empty.consistentWith (Set.Icc (13 : ℝ) 13) ∧
+    physproof_inhabitation_only.consistentWith (Set.Icc (7 : ℝ) 7) ∧
+    physproof_permanent_sorrys.consistentWith (Set.Icc (26 : ℝ) 26) ∧
+    physproof_open_sorrys.consistentWith (Set.Icc (7 : ℝ) 7) := by
+  refine ⟨⟨engels_months_near_perfect,
+           engels_weekdays_below_two_thirds,
+           by norm_num [llama3_month_correct, engels_month_tasks,
+                 llama3_weekday_correct, engels_weekday_tasks],
+           by norm_num [mistral_month_correct, engels_month_tasks,
+                 mistral_weekday_correct, engels_weekday_tasks]⟩,
+          ⟨by norm_num [vericoding_w12_faults_uncertified,
+                 faults_findings_total, faults_findings_certified],
+           by norm_num [vericoding_w12_faults_uncertified, vericoding_w5_certified_defect_rate,
+                 faults_findings_total, faults_findings_certified],
+           by norm_num [vericoding_w12_faults_uncertified,
+                 faults_findings_total, faults_findings_certified],
+           by norm_num [vericoding_w12_faults_uncertified,
+                 faults_findings_total, faults_findings_certified]⟩,
+          ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [faults_findings_total]) (by simp [faults_findings_total])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [faults_findings_certified]) (by simp [faults_findings_certified])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [yao_subset_bignum]) (by simp [yao_subset_bignum])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [yao_subset_verified_cogen]) (by simp [yao_subset_verified_cogen])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [yao_subset_verina]) (by simp [yao_subset_verina])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_specified]) (by simp [physproof_specified])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_vacuous]) (by simp [physproof_vacuous])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_warrant_empty]) (by simp [physproof_warrant_empty])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_inhabitation_only]) (by simp [physproof_inhabitation_only])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_permanent_sorrys]) (by simp [physproof_permanent_sorrys])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_open_sorrys]) (by simp [physproof_open_sorrys])
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (dafnybench_program_count)
@@ -2039,6 +2194,8 @@ theorem vericoding_w4_language_obligation_inversion_and_search_gain_matches_deri
 #check (vericoding_w5_mips_feynman_engels_matches_derived)
 #check (vericoding_w4_cross_corpus_defect_and_sorry_taxonomy_matches_derived)
 #check (vericoding_w4_language_obligation_inversion_and_search_gain_matches_derived)
+#check (vericoding_w12_mips_overlap_and_feynman_bonus_rates_matches_derived)
+#check (vericoding_w12_engels_task_drop_and_faults_uncertified_matches_derived)
 
 /-- Regression: the raw literals behind the four sum theorems, checked by
     kernel evaluation over ℕ (the `.value` forms are ℚ and go through
@@ -2079,6 +2236,8 @@ assert_pure_kernel vericoding_w5_benchmark_and_subset_partition_matches_derived
 assert_pure_kernel vericoding_w5_mips_feynman_engels_matches_derived
 assert_pure_kernel vericoding_w4_cross_corpus_defect_and_sorry_taxonomy_matches_derived
 assert_pure_kernel vericoding_w4_language_obligation_inversion_and_search_gain_matches_derived
+assert_pure_kernel vericoding_w12_mips_overlap_and_feynman_bonus_rates_matches_derived
+assert_pure_kernel vericoding_w12_engels_task_drop_and_faults_uncertified_matches_derived
 
 end PhysProof
 
@@ -2136,6 +2295,8 @@ assert_no_sorry vericoding_w5_benchmark_and_subset_partition_matches_derived
 assert_no_sorry vericoding_w5_mips_feynman_engels_matches_derived
 assert_no_sorry vericoding_w4_cross_corpus_defect_and_sorry_taxonomy_matches_derived
 assert_no_sorry vericoding_w4_language_obligation_inversion_and_search_gain_matches_derived
+assert_no_sorry vericoding_w12_mips_overlap_and_feynman_bonus_rates_matches_derived
+assert_no_sorry vericoding_w12_engels_task_drop_and_faults_uncertified_matches_derived
 assert_pure_kernel vericoding_counts_add
 assert_pure_kernel vericoding_lean_majority
 assert_pure_kernel vericoding_language_order
@@ -2187,6 +2348,8 @@ assert_pure_kernel vericoding_w5_benchmark_and_subset_partition_matches_derived
 assert_pure_kernel vericoding_w5_mips_feynman_engels_matches_derived
 assert_pure_kernel vericoding_w4_cross_corpus_defect_and_sorry_taxonomy_matches_derived
 assert_pure_kernel vericoding_w4_language_obligation_inversion_and_search_gain_matches_derived
+assert_pure_kernel vericoding_w12_mips_overlap_and_feynman_bonus_rates_matches_derived
+assert_pure_kernel vericoding_w12_engels_task_drop_and_faults_uncertified_matches_derived
 end PhysProof
 -- ============================================================
 
