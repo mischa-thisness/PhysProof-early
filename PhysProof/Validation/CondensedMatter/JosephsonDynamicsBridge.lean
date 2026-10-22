@@ -380,6 +380,74 @@ theorem jos_dyn_s995_resonant_half_period_revival_and_coupling_linearity_matches
 #check jos_dyn_s995_polar_amplitude_scale_invariance_and_phase_parity_matches_derived
 #check jos_dyn_s995_resonant_half_period_revival_and_coupling_linearity_matches_derived
 
+/-- Global `U(1)` gauge-shift invariance `(θ, φ) ↦ (θ + δ, φ + δ)` of `transferCurrent`
+and `voltageCorrection` on polar condensate states, together with negative-quadrature
+(`φ = θ - π/2`) extremal reverse current `-2(K/h)rs`, vanishing voltage correction, and
+cancellation of opposite-quadrature currents. -/
+theorem jos_dyn_s999_polar_global_gauge_invariance_and_quadrature_shift_matches_derived
+    (h q K r s θ φ δ : ℝ) (hr : r ≠ 0) (hs : s ≠ 0) :
+    transferCurrent h K (polar r (θ + δ)) (polar s (φ + δ)) =
+      transferCurrent h K (polar r θ) (polar s φ) ∧
+    voltageCorrection q K (polar r (θ + δ)) (polar s (φ + δ)) =
+      voltageCorrection q K (polar r θ) (polar s φ) ∧
+    transferCurrent h K (polar r θ) (polar s (θ - Real.pi / 2)) =
+      -2 * (K / h) * r * s ∧
+    voltageCorrection q K (polar r θ) (polar s (θ - Real.pi / 2)) = 0 ∧
+    transferCurrent h K (polar r θ) (polar s (θ + Real.pi / 2)) +
+      transferCurrent h K (polar r θ) (polar s (θ - Real.pi / 2)) = 0 := by
+  have hshift : (φ + δ) - (θ + δ) = φ - θ := by ring
+  have hqneg : (θ - Real.pi / 2) - θ = -(Real.pi / 2) := by ring
+  have hqpos := (jos_dyn_s989_polar_quadrature_max_current_zero_correction_matches_derived
+    h q K r s θ hr hs).1
+  have hcur_neg : transferCurrent h K (polar r θ) (polar s (θ - Real.pi / 2)) =
+      -2 * (K / h) * r * s := by
+    rw [sinusoidal_current, hqneg, Real.sin_neg, Real.sin_pi_div_two]
+    ring
+  refine ⟨?_, ?_, hcur_neg, ?_, ?_⟩
+  · rw [sinusoidal_current, sinusoidal_current, hshift]
+  · unfold voltageCorrection
+    rw [polar_phase_correction q K r s (θ + δ) (φ + δ) hr hs,
+        polar_phase_correction q K r s θ φ hr hs, hshift]
+  · unfold voltageCorrection
+    rw [polar_phase_correction q K r s θ (θ - Real.pi / 2) hr hs,
+        hqneg, Real.cos_neg, Real.cos_pi_div_two, mul_zero]
+  · rw [hqpos, hcur_neg]
+    ring
+
+/-- Full-period (`t = 2π`) amplitude and observable periodicity of `(resonant 1 2, resonant 2 1)`,
+`(1, 3)` initial population ratio `1 : 9` with voltage correction `-8 / 3`, and inverse Planck
+scaling (`h ↦ 2h`) of `transferCurrent`. -/
+theorem jos_dyn_s999_resonant_full_period_and_imbalance_hierarchy_matches_derived :
+    population (resonant 1 2 (2 * Real.pi)) = 1 ∧
+    population (resonant 2 1 (2 * Real.pi)) = 4 ∧
+    voltageCorrection 1 1 (resonant 1 2 (2 * Real.pi)) (resonant 2 1 (2 * Real.pi)) = -3 / 2 ∧
+    population (resonant 1 3 0) = 1 ∧
+    population (resonant 3 1 0) = 9 ∧
+    voltageCorrection 1 1 (resonant 1 3 0) (resonant 3 1 0) = -8 / 3 ∧
+    (∀ h K : ℝ, ∀ a b : ℂ,
+      transferCurrent (2 * h) K a b = transferCurrent h K a b / 2) := by
+  have hr12 : resonant 1 2 (2 * Real.pi) = 1 := by
+    simp [resonant, Real.cos_two_pi, Real.sin_two_pi]
+  have hr21 : resonant 2 1 (2 * Real.pi) = 2 := by
+    simp [resonant, Real.cos_two_pi, Real.sin_two_pi]
+  have hr13 : resonant 1 3 0 = 1 := by
+    simp [resonant]
+  have hr31 : resonant 3 1 0 = 3 := by
+    simp [resonant]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hr12]; norm_num [population, normSq_apply]
+  · rw [hr21]; norm_num [population, normSq_apply]
+  · rw [hr12, hr21]; norm_num [voltageCorrection, coherence, population, normSq_apply]
+  · rw [hr13]; norm_num [population, normSq_apply]
+  · rw [hr31]; norm_num [population, normSq_apply]
+  · rw [hr13, hr31]; norm_num [voltageCorrection, coherence, population, normSq_apply]
+  · intro h K a b
+    unfold transferCurrent
+    ring
+
+#check jos_dyn_s999_polar_global_gauge_invariance_and_quadrature_shift_matches_derived
+#check jos_dyn_s999_resonant_full_period_and_imbalance_hierarchy_matches_derived
+
 end PhysProof.Validation.JosephsonDynamicsBridge
 
 assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.calibrated_voltage
@@ -406,4 +474,8 @@ open PhysProof.Validation.JosephsonDynamicsBridge in
 assert_pure_kernel jos_dyn_s995_polar_amplitude_scale_invariance_and_phase_parity_matches_derived
 open PhysProof.Validation.JosephsonDynamicsBridge in
 assert_pure_kernel jos_dyn_s995_resonant_half_period_revival_and_coupling_linearity_matches_derived
+open PhysProof.Validation.JosephsonDynamicsBridge in
+assert_pure_kernel jos_dyn_s999_polar_global_gauge_invariance_and_quadrature_shift_matches_derived
+open PhysProof.Validation.JosephsonDynamicsBridge in
+assert_pure_kernel jos_dyn_s999_resonant_full_period_and_imbalance_hierarchy_matches_derived
 

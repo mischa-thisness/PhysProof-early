@@ -209,6 +209,37 @@ theorem met_det_s995_optimal_phase_herald_enclosure_and_click_deficit_matches_de
     exact observed_information_le_registration 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
       (1/2) dark phi hp hp1 (by norm_num) (by norm_num) hd0 hd1
 
+/-- Derived noisy quadrature channel metrics under 50% registration loss (`eff = 1/2`) and 10% dark-count probability (`dark = 1/10`): response gain `9/20`, click probability `43/160`, slope `1107/2000`, observed Fisher information `136161/349375`, and strict degradation below the zero-dark-count channel (`5043/8125`). -/
+theorem met_det_s999_noisy_quadrature_dark_count_degradation_matches_derived :
+    responseGain (1/2) (1/10) = 9 / 20 ∧
+    observedProbability 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) (1/10) 0 = 43 / 160 ∧
+    observedSlope 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) (1/10) 0 = 1107 / 2000 ∧
+    observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) (1/10) 0 =
+      136161 / 349375 ∧
+    observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) (1/10) 0 <
+      observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) 0 0 := by
+  norm_num [observedInformationPerPhoton, observedProbability, observedSlope,
+    clickProbability, responseGain, eventProbability, eventSlope,
+    information, score, bitWeight, nagata_four_photon_visibility]
+
+/-- Derived 4-photon coincidence-efficiency (`eff = (3/4)^4 = 81/256`) heralded quadrature Fisher information (`408483/800000`), three-outcome herald log-likelihood score evaluations (`0` none, `82/25` click, `-246/125` no-click), and Nagata sensitivity consistency. -/
+theorem met_det_s999_coincidence_efficiency_registration_and_herald_score_matches_derived :
+    heraldInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+      (weight (3/4) 4 (allRegistered 4)) 0 = 408483 / 800000 ∧
+    heraldScore (3/8) (123/100) none = 0 ∧
+    heraldScore (3/8) (123/100) (some true) = 82 / 25 ∧
+    heraldScore (3/8) (123/100) (some false) = -246 / 125 ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨?_,
+          by norm_num [heraldScore],
+          by norm_num [heraldScore, score],
+          by norm_num [heraldScore, score],
+          nagataSensitivityTest_consistent⟩
+  rw [independent_all_photons_registration,
+      herald_information_per_incident_photon,
+      recorded_visibility_model_quadrature]
+  norm_num
+
 #check recorded_visibility_half_registration_below_benchmark
 #check metrology_half_registration_ceiling_matches_derived
 #check metrology_registration_loss_matches_derived
@@ -220,6 +251,8 @@ theorem met_det_s995_optimal_phase_herald_enclosure_and_click_deficit_matches_de
 #check met_det_s991_herald_outcomes_and_variance_gap_matches_derived
 #check met_det_s995_herald_conditional_and_discarded_resource_matches_derived
 #check met_det_s995_optimal_phase_herald_enclosure_and_click_deficit_matches_derived
+#check met_det_s999_noisy_quadrature_dark_count_degradation_matches_derived
+#check met_det_s999_coincidence_efficiency_registration_and_herald_score_matches_derived
 example : observedInformationPerPhoton 4 (3/4) (41/50) (1/2) 0 0 < 1 :=
   ideal_advantage_and_loss_counterexample.2 0
 assert_pure_kernel half_registration_information_bound
@@ -235,4 +268,6 @@ assert_pure_kernel met_det_s991_perfect_vs_dark_and_noisy_channel_matches_derive
 assert_pure_kernel met_det_s991_herald_outcomes_and_variance_gap_matches_derived
 assert_pure_kernel met_det_s995_herald_conditional_and_discarded_resource_matches_derived
 assert_pure_kernel met_det_s995_optimal_phase_herald_enclosure_and_click_deficit_matches_derived
+assert_pure_kernel met_det_s999_noisy_quadrature_dark_count_degradation_matches_derived
+assert_pure_kernel met_det_s999_coincidence_efficiency_registration_and_herald_score_matches_derived
 end PhysProof.MetrologyDetectionBridge

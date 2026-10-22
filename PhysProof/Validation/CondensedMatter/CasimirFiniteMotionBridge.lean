@@ -298,6 +298,55 @@ theorem cas_fin_s995_quadratic_force_remainder_and_stiffness_shift_matches_deriv
   · rw [quadratic_remainder, quadratic_remainder]; ring
   · rw [hs]; unfold stiffness; ring
 
+/-- **Session 999 derived witness (opposite-excursion secant stiffness midpoint and spread):**
+    Evaluating `stiffness k b` at opposite finite-motion secant gradients `±x` (`b ≠ 0, x ≠ 0`)
+    averages to the exact tangent stiffness `stiffness k b g` and differs by `q * b^3 * x`. At
+    `(F0, g, q, z, k, b, x) = (0, 1, 2, 0, 4, 1, 1/10)`, the negative-excursion secant stiffness
+    is `29/10 ∈ [14/5, 3]` with positive-to-negative stiffness ratio `31/29 ∈ [1, 11/10]`. -/
+theorem cas_fin_s999_secant_stiffness_average_and_asymmetry_matches_derived
+    (F0 g q z k b x : ℝ) (hb : b ≠ 0) (hx : x ≠ 0) :
+    (stiffness k b (secantGradient (quadraticForce F0 g q z) k b z x) +
+      stiffness k b (secantGradient (quadraticForce F0 g q z) k b z (-x))) / 2 =
+      stiffness k b g ∧
+    stiffness k b (secantGradient (quadraticForce F0 g q z) k b z x) -
+      stiffness k b (secantGradient (quadraticForce F0 g q z) k b z (-x)) =
+      q * b ^ 3 * x ∧
+    stiffness 4 1 (secantGradient (quadraticForce 0 1 2 0) 4 1 0 (-1 / 10)) = 29 / 10 ∧
+    stiffness 4 1 (secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 10)) /
+      stiffness 4 1 (secantGradient (quadraticForce 0 1 2 0) 4 1 0 (-1 / 10)) ∈
+      Set.Icc (1 : ℝ) (11 / 10) := by
+  have hs_pos := quadratic_secant F0 g q z k b x hb hx
+  have hs_neg := quadratic_secant F0 g q z k b (-x) hb (neg_ne_zero.mpr hx)
+  refine ⟨?_, ?_,
+    by norm_num [stiffness, secantGradient, torque, quadraticForce],
+    by norm_num [stiffness, secantGradient, torque, quadraticForce, Set.mem_Icc]⟩
+  · rw [hs_pos, hs_neg]; unfold stiffness; ring
+  · rw [hs_pos, hs_neg]; unfold stiffness; ring
+
+/-- **Session 999 derived witness (triadic secant extrapolation and three-point collinearity):**
+    Across the excursion triad `(x, 2x, 3x)` (`b ≠ 0, x ≠ 0`), the secant gradient at `2x` is the
+    exact arithmetic mean of the secant gradients at `x` and `3x`, while
+    `(3 * secant(x) - secant(3x)) / 2` eliminates `q` and recovers `g`. At
+    `(F0, g, q, z, k, b, x) = (0, 1, 2, 0, 4, 1, 1/10)`, `secant(3/10) = 7/10 ∈ [3/5, 4/5]`. -/
+theorem cas_fin_s999_triadic_secant_interpolation_and_torque_ratio_matches_derived
+    (F0 g q z k b x : ℝ) (hb : b ≠ 0) (hx : x ≠ 0) :
+    (3 * secantGradient (quadraticForce F0 g q z) k b z x -
+      secantGradient (quadraticForce F0 g q z) k b z (3 * x)) / 2 = g ∧
+    (secantGradient (quadraticForce F0 g q z) k b z x +
+      secantGradient (quadraticForce F0 g q z) k b z (3 * x)) / 2 =
+      secantGradient (quadraticForce F0 g q z) k b z (2 * x) ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (3 / 10) = 7 / 10 ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (3 / 10) ∈
+      Set.Icc (3 / 5 : ℝ) (4 / 5) := by
+  have hs1 := quadratic_secant F0 g q z k b x hb hx
+  have hs2 := quadratic_secant F0 g q z k b (2 * x) hb (mul_ne_zero two_ne_zero hx)
+  have hs3 := quadratic_secant F0 g q z k b (3 * x) hb (mul_ne_zero (by norm_num) hx)
+  refine ⟨?_, ?_,
+    by norm_num [secantGradient, torque, quadraticForce],
+    by norm_num [secantGradient, torque, quadraticForce, Set.mem_Icc]⟩
+  · rw [hs1, hs3]; ring
+  · rw [hs1, hs2, hs3]; ring
+
 #check tangent_gradient_interval
 #check casimir_secant_enclosure_matches_derived
 #check casimir_symmetric_gradient_matches_derived
@@ -309,6 +358,8 @@ theorem cas_fin_s995_quadratic_force_remainder_and_stiffness_shift_matches_deriv
 #check cas_fin_s991_lever_scaling_and_symmetric_torque_cancellation_matches_derived
 #check cas_fin_s995_richardson_secant_extrapolation_matches_derived
 #check cas_fin_s995_quadratic_force_remainder_and_stiffness_shift_matches_derived
+#check cas_fin_s999_secant_stiffness_average_and_asymmetry_matches_derived
+#check cas_fin_s999_triadic_secant_interpolation_and_torque_ratio_matches_derived
 example : (0 : ℝ) < 1/10 := by norm_num
 assert_pure_kernel amplitude_gradient_bound
 assert_pure_kernel tangent_gradient_interval
@@ -327,5 +378,7 @@ assert_pure_kernel cas_fin_s991_secant_difference_recovers_curvature_matches_der
 assert_pure_kernel cas_fin_s991_lever_scaling_and_symmetric_torque_cancellation_matches_derived
 assert_pure_kernel cas_fin_s995_richardson_secant_extrapolation_matches_derived
 assert_pure_kernel cas_fin_s995_quadratic_force_remainder_and_stiffness_shift_matches_derived
+assert_pure_kernel cas_fin_s999_secant_stiffness_average_and_asymmetry_matches_derived
+assert_pure_kernel cas_fin_s999_triadic_secant_interpolation_and_torque_ratio_matches_derived
 
 end PhysProof.CasimirFiniteMotionBridge

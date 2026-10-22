@@ -1300,6 +1300,120 @@ theorem cm_classics_s995_pippard_dirty_limit_and_debye_helium_gap_matches_derive
 assert_pure_kernel cm_classics_s995_qhe_parallel_resistance_and_harmonic_sum_matches_derived
 assert_pure_kernel cm_classics_s995_pippard_dirty_limit_and_debye_helium_gap_matches_derived
 
+/-- Adjacent integer quantum Hall plateau resistance step
+    `ΔR_xy(ν) = R_xy(ν) - R_xy(ν + 1)`. -/
+noncomputable def cm_classics_s999_hallPlateauStep (ν : ℕ) : ℝ :=
+  cm_classics_s989_hallPlateau ν - cm_classics_s989_hallPlateau (ν + 1)
+
+/-- Inverse Pippard dirty-limit mean free path `ℓ = 1 / (1 / ξ_eff - 1 / ξ_0)`
+    recovered from effective coherence length `ξ_eff` and clean BCS coherence length `ξ_0`. -/
+noncomputable def cm_classics_s999_meanFreePathFromCoherence (xi_eff xi0 : ℝ) : ℝ :=
+  1 / (1 / xi_eff - 1 / xi0)
+
+/-- **Derived QHE adjacent plateau step identity `ΔR_xy(ν) = R_xy(ν(ν+1))`, 3-step telescoping, and `ν = 12` bracket lock.**
+    Proves that for every nonzero filling factor `ν`, the adjacent plateau step
+    `R_xy(ν) - R_xy(ν + 1)` equals `R_xy(ν (ν + 1))`, establishes the 3-step telescoping sum
+    `ΔR_xy(1) + ΔR_xy(2) + ΔR_xy(3) = 3 R_xy(4)`, brackets `R_xy(12) ∈ [2151.06, 2151.07] Ω`
+    and `G_xy(4) ∈ [1.54961 × 10⁻⁴, 1.54962 × 10⁻⁴] S`, and certifies `VonKlitzing1980Test`
+    consistency. -/
+theorem cm_classics_s999_qhe_adjacent_plateau_step_and_telescoping_matches_derived :
+    (∀ ν : ℕ, ν ≠ 0 →
+      cm_classics_s999_hallPlateauStep ν =
+        cm_classics_s989_hallPlateau (ν * (ν + 1))) ∧
+    cm_classics_s999_hallPlateauStep 1 + cm_classics_s999_hallPlateauStep 2 +
+      cm_classics_s999_hallPlateauStep 3 = 3 * cm_classics_s989_hallPlateau 4 ∧
+    cm_classics_s989_hallPlateau 12 ∈
+      Set.Icc (215106 / 100 : ℝ) (215107 / 100) ∧
+    cm_classics_s991_hallConductance 4 ∈
+      Set.Icc (154961 / 10 ^ 9 : ℝ) (154962 / 10 ^ 9) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzing1980Test) := by
+  refine ⟨?_, ?_, ?_, ?_, von_klitzing_1980_consistent⟩
+  · intro ν hν
+    have hνR : (ν : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hν
+    have hν1R : (ν : ℝ) + 1 ≠ 0 := by
+      have hpos : (0 : ℝ) < (ν : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hν)
+      linarith
+    unfold cm_classics_s999_hallPlateauStep cm_classics_s989_hallPlateau
+    push_cast
+    field_simp [hνR, hν1R]
+    ring
+  · unfold cm_classics_s999_hallPlateauStep cm_classics_s989_hallPlateau
+    push_cast
+    ring
+  · unfold cm_classics_s989_hallPlateau cm_classics_s989_vonKlitzingSI
+    rw [Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · unfold cm_classics_s991_hallConductance cm_classics_s989_conductanceQuantumSI
+    rw [Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+
+/-- **Derived Pippard mean-free-path inversion, aluminum dirty-limit `ℓ` enclosure, and Debye-to-lambda ratio lock.**
+    Proves that `cm_classics_s999_meanFreePathFromCoherence xi_eff xi0 = (xi_eff * xi0) / (xi0 - xi_eff)`
+    and that it inverts `cm_classics_s995_bcsDirtyEffectiveCoherence`, brackets the implied elastic
+    mean free path `ℓ` across `aluminum_coherence_length.interval` (`[1500, 1700] nm`) against the
+    clean reference `ξ_0 = 2362 nm` inside `[1771500 / 431, 2007700 / 331] nm`, and brackets the
+    copper-Debye-to-⁴He-lambda temperature ratio `T_Cu / T_λ ∈ [338000 / 2178, 348000 / 2172]`,
+    with `AluminumCoherenceTest`, `DebyeCopperTest`, and `Helium4LambdaTest` consistent. -/
+theorem cm_classics_s999_pippard_mean_free_path_inversion_and_debye_lambda_ratio_matches_derived :
+    (∀ xi_eff xi0 : ℝ, xi_eff ≠ 0 → xi0 ≠ 0 → xi0 - xi_eff ≠ 0 →
+      cm_classics_s999_meanFreePathFromCoherence xi_eff xi0 =
+        (xi_eff * xi0) / (xi0 - xi_eff)) ∧
+    (∀ xi0 ell : ℝ, xi0 ≠ 0 → ell ≠ 0 →
+      cm_classics_s999_meanFreePathFromCoherence
+        (cm_classics_s995_bcsDirtyEffectiveCoherence xi0 ell) xi0 = ell) ∧
+    (∀ xi_eff ∈ aluminum_coherence_length.interval,
+      cm_classics_s999_meanFreePathFromCoherence xi_eff 2362 ∈
+        Set.Icc (1771500 / 431 : ℝ) (2007700 / 331)) ∧
+    (∀ T_Cu ∈ debye_temperature_copper.interval,
+      ∀ T_He ∈ helium4_lambda_temperature.interval,
+        T_Cu / T_He ∈ Set.Icc (338000 / 2178 : ℝ) (348000 / 2172)) ∧
+    TestablePrediction.isConsistent (alpha := AluminumCoherenceTest) ∧
+    TestablePrediction.isConsistent (alpha := DebyeCopperTest) ∧
+    TestablePrediction.isConsistent (alpha := Helium4LambdaTest) := by
+  have hinv_form : ∀ xi_eff xi0 : ℝ, xi_eff ≠ 0 → xi0 ≠ 0 → xi0 - xi_eff ≠ 0 →
+      cm_classics_s999_meanFreePathFromCoherence xi_eff xi0 =
+        (xi_eff * xi0) / (xi0 - xi_eff) := by
+    intro xi_eff xi0 heff hxi0 _hdiff
+    unfold cm_classics_s999_meanFreePathFromCoherence
+    have hsub : 1 / xi_eff - 1 / xi0 = (xi0 - xi_eff) / (xi_eff * xi0) := by
+      field_simp [heff, hxi0]
+    rw [hsub, one_div_div]
+  refine ⟨hinv_form, ?_, ?_, ?_,
+    aluminum_coherence_consistent, debye_copper_consistent, helium4_lambda_consistent⟩
+  · intro xi0 ell _hxi0 hell
+    unfold cm_classics_s999_meanFreePathFromCoherence cm_classics_s995_bcsDirtyEffectiveCoherence
+    rw [one_div_one_div, add_sub_cancel_left, one_div_one_div]
+  · intro xi_eff hxi
+    rw [Measurement.interval, Set.mem_Icc] at hxi
+    simp only [aluminum_coherence_length] at hxi
+    push_cast at hxi
+    have heff_ne : xi_eff ≠ 0 := by linarith [hxi.1]
+    have hdiff_pos : (0 : ℝ) < 2362 - xi_eff := by linarith [hxi.2]
+    have hdiff_ne : (2362 : ℝ) - xi_eff ≠ 0 := ne_of_gt hdiff_pos
+    rw [hinv_form xi_eff 2362 heff_ne (by norm_num) hdiff_ne, Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hdiff_pos]; linarith [hxi.1]
+    · rw [div_le_iff₀ hdiff_pos]; linarith [hxi.2]
+  · intro T_Cu hCu T_He hHe
+    rw [Measurement.interval, Set.mem_Icc] at hCu hHe
+    simp only [debye_temperature_copper] at hCu
+    simp only [helium4_lambda_temperature] at hHe
+    push_cast at hCu hHe
+    have hHe_pos : (0 : ℝ) < T_He := by linarith [hHe.1]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hHe_pos]; linarith [hCu.1, hHe.2]
+    · rw [div_le_iff₀ hHe_pos]; linarith [hCu.2, hHe.1]
+
+#check cm_classics_s999_hallPlateauStep
+#check cm_classics_s999_meanFreePathFromCoherence
+#check cm_classics_s999_qhe_adjacent_plateau_step_and_telescoping_matches_derived
+#check cm_classics_s999_pippard_mean_free_path_inversion_and_debye_lambda_ratio_matches_derived
+assert_pure_kernel cm_classics_s999_qhe_adjacent_plateau_step_and_telescoping_matches_derived
+assert_pure_kernel cm_classics_s999_pippard_mean_free_path_inversion_and_debye_lambda_ratio_matches_derived
+
 end PhysProof
 
 

@@ -283,6 +283,51 @@ theorem cas_eng_s995_barrier_torque_work_identity_matches_derived (x : ℝ) :
   rw [synthetic_potential x, synthetic_torque x]
   ring
 
+/-- Session 999 Wave 21: Dyadic displacement combinations `8 V(x) - V(2x) = 6 x²` and
+`τ(2x) - 4 τ(x) = 6 x` eliminate the anharmonic Casimir terms, while the barrier-to-initial
+potential ratio `V(1/5) / V(1/10)` equals `94 / 23 ∈ [4, 21/5]`. -/
+theorem cas_eng_s999_dyadic_displacement_potential_and_torque_matches_derived :
+    (∀ x : ℝ,
+      8 * potential 4 1 1 syntheticForce x - potential 4 1 1 syntheticForce (2 * x) =
+        6 * x ^ 2 ∧
+      torque 4 1 1 syntheticForce (2 * x) - 4 * torque 4 1 1 syntheticForce x =
+        6 * x) ∧
+    8 * potential 4 1 1 syntheticForce (1 / 10) - potential 4 1 1 syntheticForce (1 / 5) =
+      3 / 50 ∧
+    potential 4 1 1 syntheticForce (1 / 5) / potential 4 1 1 syntheticForce (1 / 10) =
+      94 / 23 ∧
+    potential 4 1 1 syntheticForce (1 / 5) / potential 4 1 1 syntheticForce (1 / 10) ∈
+      Set.Icc (4 : ℝ) (21 / 5) := by
+  refine ⟨?_, by norm_num [synthetic_potential],
+    by norm_num [synthetic_potential],
+    by norm_num [synthetic_potential, Set.mem_Icc]⟩
+  intro x
+  rw [synthetic_potential x, synthetic_potential (2 * x),
+      synthetic_torque x, synthetic_torque (2 * x)]
+  exact ⟨by ring, by ring⟩
+
+/-- Session 999 Wave 21: At the unstable Casimir pull-in saddle `x = -3`, the restoring torque
+vanishes (`τ(-3) = 0`), the escape barrier is `V(-3) = 9/2` with saddle expansion
+`V(-3) - V(-3 + u) = 3 u² / 2 - u³ / 3`, and the initial energy fraction `E(1/10, 1/10) / V(-3)`
+equals `61 / 13500 ∈ [4/1000, 5/1000]`. -/
+theorem cas_eng_s999_saddle_escape_energy_and_barrier_gap_matches_derived :
+    torque 4 1 1 syntheticForce (-3) = 0 ∧
+    potential 4 1 1 syntheticForce (-3) = 9 / 2 ∧
+    (∀ u : ℝ,
+      potential 4 1 1 syntheticForce (-3) - potential 4 1 1 syntheticForce (-3 + u) =
+        3 * u ^ 2 / 2 - u ^ 3 / 3) ∧
+    energy 1 4 1 1 syntheticForce (1 / 10) (1 / 10) /
+      potential 4 1 1 syntheticForce (-3) = 61 / 13500 ∧
+    energy 1 4 1 1 syntheticForce (1 / 10) (1 / 10) /
+      potential 4 1 1 syntheticForce (-3) ∈
+      Set.Icc (4 / 1000 : ℝ) (5 / 1000) := by
+  refine ⟨by norm_num [synthetic_torque], by norm_num [synthetic_potential], ?_,
+    by norm_num [energy, synthetic_potential],
+    by norm_num [energy, synthetic_potential, Set.mem_Icc]⟩
+  intro u
+  rw [synthetic_potential (-3), synthetic_potential (-3 + u)]
+  ring
+
 #check nonlinear_confined_solution
 #check casimir_energy_conservation_matches_derived
 #check casimir_harmonic_confinement_matches_derived
@@ -294,6 +339,8 @@ theorem cas_eng_s995_barrier_torque_work_identity_matches_derived (x : ℝ) :
 #check cas_eng_s991_turning_point_torque_and_barrier_ratio_matches_derived
 #check cas_eng_s995_opposite_initial_state_energy_split_matches_derived
 #check cas_eng_s995_barrier_torque_work_identity_matches_derived
+#check cas_eng_s999_dyadic_displacement_potential_and_torque_matches_derived
+#check cas_eng_s999_saddle_escape_energy_and_barrier_gap_matches_derived
 example : (0 : ℝ) < 1-1*(1/10) := by norm_num
 assert_pure_kernel synthetic_potential
 assert_pure_kernel populated_barriers
@@ -310,5 +357,7 @@ assert_pure_kernel cas_eng_s991_energy_decomposition_and_velocity_bound_matches_
 assert_pure_kernel cas_eng_s991_turning_point_torque_and_barrier_ratio_matches_derived
 assert_pure_kernel cas_eng_s995_opposite_initial_state_energy_split_matches_derived
 assert_pure_kernel cas_eng_s995_barrier_torque_work_identity_matches_derived
+assert_pure_kernel cas_eng_s999_dyadic_displacement_potential_and_torque_matches_derived
+assert_pure_kernel cas_eng_s999_saddle_escape_energy_and_barrier_gap_matches_derived
 
 end PhysProof.CasimirEnergyBridge

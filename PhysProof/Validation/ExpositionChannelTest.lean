@@ -779,11 +779,112 @@ theorem expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived :
   unfold expo_w5_signal_fraction expo_s995_flatToNullRatio expo_w12_span_recovered_share
   field_simp [hshuf, hsf]
 
+/-- **Wave 21 (s999): Fractional KL divergence penalty `(obs - flat) / flat` above the flat uniform prior.** -/
+def expo_s999_flatExcessRatio (obs flat : ℚ) : ℚ :=
+  (obs - flat) / flat
+
+/-- **Wave 21 (s999): Normalized span asymmetry `misallocated_share - recovered_share` measuring twice the midpoint displacement.** -/
+def expo_s999_spanAsymmetry (obs shuf flat : ℚ) : ℚ :=
+  expo_w12_span_misallocated_share obs shuf flat -
+    expo_w12_span_recovered_share obs shuf flat
+
+/-- **Derived residual-null affine decomposition and flat-prior fractional excess ratio.**
+    Proves that `expo_w12_residual_null_fraction obs shuf = flat / shuf + (1 - flat / shuf) * expo_w12_span_misallocated_share obs shuf flat`
+    for `shuf ≠ 0, shuf - flat ≠ 0` and `(1 + expo_s999_flatExcessRatio obs flat) * flat = obs`
+    for `flat ≠ 0`, evaluates `expo_s999_flatExcessRatio` to `39 / 53 ∈ [0.735, 0.736]` on `attempts`
+    and `217 / 207 ∈ [1.048, 1.049]` on `prooflen`, and verifies interval consistency for all six
+    KL measurements. -/
+theorem expo_s999_residual_null_decomposition_and_flat_excess_ratio_matches_derived :
+    (∀ obs shuf flat : ℚ, shuf ≠ 0 → shuf - flat ≠ 0 →
+      expo_w12_residual_null_fraction obs shuf =
+        expo_s995_flatToNullRatio flat shuf +
+          (1 - expo_s995_flatToNullRatio flat shuf) *
+            expo_w12_span_misallocated_share obs shuf flat) ∧
+    (∀ obs flat : ℚ, flat ≠ 0 →
+      (1 + expo_s999_flatExcessRatio obs flat) * flat = obs) ∧
+    (expo_s999_flatExcessRatio expo_attempts_observed.value expo_attempts_flat.value =
+       39 / 53 ∧
+     (39 / 53 : ℚ) ∈ Set.Icc (735 / 1000 : ℚ) (736 / 1000)) ∧
+    (expo_s999_flatExcessRatio expo_prooflen_observed.value expo_prooflen_flat.value =
+       217 / 207 ∧
+     (217 / 207 : ℚ) ∈ Set.Icc (1048 / 1000 : ℚ) (1049 / 1000)) ∧
+    expo_attempts_observed.consistentWith (Set.Icc (2862 / 10000 : ℝ) (6993 / 10000)) ∧
+    expo_attempts_shuffled.consistentWith (Set.Icc (4968 / 10000 : ℝ) 2) ∧
+    expo_attempts_flat.consistentWith (Set.Icc (0 : ℝ) (4968 / 10000)) ∧
+    expo_prooflen_observed.consistentWith (Set.Icc (3726 / 10000 : ℝ) (10926 / 10000)) ∧
+    expo_prooflen_shuffled.consistentWith (Set.Icc (7632 / 10000 : ℝ) 2) ∧
+    expo_prooflen_flat.consistentWith (Set.Icc (0 : ℝ) (7632 / 10000)) := by
+  refine ⟨?_, ?_,
+          ⟨by norm_num [expo_s999_flatExcessRatio, expo_attempts_observed, expo_attempts_flat],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ⟨by norm_num [expo_s999_flatExcessRatio, expo_prooflen_observed, expo_prooflen_flat],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          expo_w5_attempts_and_prooflen_bounds_matches_derived.2⟩
+  · intro obs shuf flat hshuf hsf
+    unfold expo_w12_residual_null_fraction expo_s995_flatToNullRatio
+      expo_w12_span_misallocated_share
+    field_simp [hshuf, hsf]
+    ring
+  · intro obs flat hflat
+    unfold expo_s999_flatExcessRatio
+    field_simp [hflat]
+    ring
+
+/-- **Derived span-asymmetry midpoint identity and cross-proxy saved-nats ratio.**
+    Proves that `expo_s999_spanAsymmetry obs shuf flat = 2 * (obs - (flat + shuf) / 2) / (shuf - flat)`
+    and reconstructs both span shares via `(1 ± asymmetry) / 2`, evaluates the span asymmetry to
+    `1 / 51 ∈ [0.019, 0.020]` on `attempts` and `17 / 200 = 0.085` on `prooflen` alongside the
+    cross-proxy saved-nats ratio `3294 / 2025 = 122 / 75 ∈ [1.62, 1.63]`, and confirms interval
+    consistency for all six KL measurements. -/
+theorem expo_s999_span_asymmetry_and_midpoint_excess_matches_derived :
+    (∀ obs shuf flat : ℚ, shuf - flat ≠ 0 →
+      expo_s999_spanAsymmetry obs shuf flat =
+        2 * (obs - (flat + shuf) / 2) / (shuf - flat) ∧
+      expo_w12_span_misallocated_share obs shuf flat =
+        (1 + expo_s999_spanAsymmetry obs shuf flat) / 2 ∧
+      expo_w12_span_recovered_share obs shuf flat =
+        (1 - expo_s999_spanAsymmetry obs shuf flat) / 2) ∧
+    (expo_s999_spanAsymmetry expo_attempts_observed.value
+       expo_attempts_shuffled.value expo_attempts_flat.value = 1 / 51 ∧
+     (1 / 51 : ℚ) ∈ Set.Icc (19 / 1000 : ℚ) (20 / 1000)) ∧
+    (expo_s999_spanAsymmetry expo_prooflen_observed.value
+       expo_prooflen_shuffled.value expo_prooflen_flat.value = 17 / 200 ∧
+     expo_w4_signal_saved_nats expo_prooflen_observed.value expo_prooflen_shuffled.value /
+       expo_w4_signal_saved_nats expo_attempts_observed.value expo_attempts_shuffled.value =
+         122 / 75 ∧
+     (122 / 75 : ℚ) ∈ Set.Icc (162 / 100 : ℚ) (163 / 100)) ∧
+    expo_attempts_observed.consistentWith (Set.Icc (2862 / 10000 : ℝ) (6993 / 10000)) ∧
+    expo_attempts_shuffled.consistentWith (Set.Icc (4968 / 10000 : ℝ) 2) ∧
+    expo_attempts_flat.consistentWith (Set.Icc (0 : ℝ) (4968 / 10000)) ∧
+    expo_prooflen_observed.consistentWith (Set.Icc (3726 / 10000 : ℝ) (10926 / 10000)) ∧
+    expo_prooflen_shuffled.consistentWith (Set.Icc (7632 / 10000 : ℝ) 2) ∧
+    expo_prooflen_flat.consistentWith (Set.Icc (0 : ℝ) (7632 / 10000)) := by
+  refine ⟨?_,
+          ⟨by norm_num [expo_s999_spanAsymmetry, expo_w12_span_misallocated_share,
+                        expo_w12_span_recovered_share, expo_attempts_observed,
+                        expo_attempts_shuffled, expo_attempts_flat],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ⟨by norm_num [expo_s999_spanAsymmetry, expo_w12_span_misallocated_share,
+                        expo_w12_span_recovered_share, expo_prooflen_observed,
+                        expo_prooflen_shuffled, expo_prooflen_flat],
+           by norm_num [expo_w4_signal_saved_nats, expo_prooflen_observed,
+                        expo_prooflen_shuffled, expo_attempts_observed, expo_attempts_shuffled],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          expo_w5_attempts_and_prooflen_bounds_matches_derived.2⟩
+  intro obs shuf flat hsf
+  unfold expo_s999_spanAsymmetry expo_w12_span_misallocated_share
+    expo_w12_span_recovered_share
+  refine ⟨by field_simp [hsf]; ring,
+          by field_simp [hsf]; ring,
+          by field_simp [hsf]; ring⟩
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (docstrings_beat_chance)
 #check (docstrings_worse_than_flat)
 #check (signal_fraction_bracket)
+#check (expo_s999_flatExcessRatio)
+#check (expo_s999_spanAsymmetry)
 #check (expo_chan_kl_ordering_matches_derived)
 #check (expo_chan_signal_recovery_matches_derived)
 #check (expo_w5_attempts_and_prooflen_bounds_matches_derived)
@@ -794,6 +895,8 @@ theorem expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived :
 #check (expo_w12_cross_proxy_ratios_and_residual_share_matches_derived)
 #check (expo_s995_misallocation_to_signal_odds_and_logistic_inversion_matches_derived)
 #check (expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived)
+#check (expo_s999_residual_null_decomposition_and_flat_excess_ratio_matches_derived)
+#check (expo_s999_span_asymmetry_and_midpoint_excess_matches_derived)
 
 /-- Concrete instance: the prooflen corpus is more than forty times the size of
     the attempts corpus (7338 vs 161 declarations), so the agreement between
@@ -822,6 +925,8 @@ assert_pure_kernel expo_w12_span_recovered_share_and_exact_signal_fractions_matc
 assert_pure_kernel expo_w12_cross_proxy_ratios_and_residual_share_matches_derived
 assert_pure_kernel expo_s995_misallocation_to_signal_odds_and_logistic_inversion_matches_derived
 assert_pure_kernel expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived
+assert_pure_kernel expo_s999_residual_null_decomposition_and_flat_excess_ratio_matches_derived
+assert_pure_kernel expo_s999_span_asymmetry_and_midpoint_excess_matches_derived
 
 end PhysProof
 
@@ -843,6 +948,8 @@ assert_no_sorry expo_w12_span_recovered_share_and_exact_signal_fractions_matches
 assert_no_sorry expo_w12_cross_proxy_ratios_and_residual_share_matches_derived
 assert_no_sorry expo_s995_misallocation_to_signal_odds_and_logistic_inversion_matches_derived
 assert_no_sorry expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived
+assert_no_sorry expo_s999_residual_null_decomposition_and_flat_excess_ratio_matches_derived
+assert_no_sorry expo_s999_span_asymmetry_and_midpoint_excess_matches_derived
 assert_pure_kernel docstrings_beat_chance
 assert_pure_kernel docstrings_worse_than_flat
 assert_pure_kernel signal_fraction_bracket
@@ -857,6 +964,8 @@ assert_pure_kernel expo_w12_span_recovered_share_and_exact_signal_fractions_matc
 assert_pure_kernel expo_w12_cross_proxy_ratios_and_residual_share_matches_derived
 assert_pure_kernel expo_s995_misallocation_to_signal_odds_and_logistic_inversion_matches_derived
 assert_pure_kernel expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived
+assert_pure_kernel expo_s999_residual_null_decomposition_and_flat_excess_ratio_matches_derived
+assert_pure_kernel expo_s999_span_asymmetry_and_midpoint_excess_matches_derived
 end PhysProof
 -- ============================================================
 

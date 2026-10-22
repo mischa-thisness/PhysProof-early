@@ -614,11 +614,85 @@ theorem digital_s995_holometer_arm_difference_and_hogan_chi_sq_matches_derived :
     norm_num
     constructor <;> linarith [hx.1, hx.2]
 
+/-- **Wave 21 (s999): Bekenstein–Hawking horizon entropy `S = A / (4 ℓ_P²)` in nats.** -/
+noncomputable def digital_s999_bekensteinEntropyNats (A : ℝ) : ℝ :=
+  A / digital_s995_bekensteinNatAreaSI
+
+/-- **Wave 21 (s999): Squared Michelson round-trip light-travel time `(2 L / c)²` in `s²`.** -/
+noncomputable def digital_s999_roundTripLightTimeSqSI (L : ℝ) : ℝ :=
+  (2 * L / 299792458) ^ 2
+
+/-- **Derived Bekenstein–Hawking nat entropy scaling and CODATA 2022 Planck-length SNR.**
+    Proves that `digital_s999_bekensteinEntropyNats` is additive in horizon area and evaluates to
+    `k² π` nats for a sphere of area `k² (4π ℓ_P²)` whenever `ℓ_P² ≠ 0`, and evaluates the
+    CODATA 2022 Planck-length inverse relative uncertainty `1616255 / 18 ∈ [89791, 89792]`
+    alongside `PlanckLengthTest` consistency. -/
+theorem digital_s999_bekenstein_nat_entropy_from_area_and_codata_snr_matches_derived :
+    (∀ A₁ A₂ : ℝ,
+      digital_s999_bekensteinEntropyNats (A₁ + A₂) =
+        digital_s999_bekensteinEntropyNats A₁ + digital_s999_bekensteinEntropyNats A₂) ∧
+    (∀ k : ℝ, digital_val_planckLengthSqSI ≠ 0 →
+      digital_s999_bekensteinEntropyNats (k ^ 2 * digital_s991_planckSphereAreaSI) =
+        k ^ 2 * Real.pi) ∧
+    planck_length_codata.value / planck_length_codata.uncertainty = 1616255 / 18 ∧
+    (1616255 / 18 : ℚ) ∈ Set.Icc (89791 : ℚ) 89792 ∧
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [planck_length_codata],
+          by rw [Set.mem_Icc]; norm_num,
+          planckLengthTest_consistent⟩
+  · intro A₁ A₂
+    unfold digital_s999_bekensteinEntropyNats
+    ring
+  · intro k hlp
+    unfold digital_s999_bekensteinEntropyNats digital_s991_planckSphereAreaSI
+      digital_s995_bekensteinNatAreaSI
+    field_simp [hlp]
+
+/-- **Derived Holometer round-trip light-time relation, Bekenstein area identity, and Hogan squared gap.**
+    Proves that `4 * digital_s987_holographicShearVarianceSq L = L² * digital_s995_bekensteinNatAreaSI`
+    and `4 * digital_s987_holographicShearVarianceSq L = digital_s999_roundTripLightTimeSqSI L * c⁴ * t_P²`,
+    and shows that across `holometer_null_result.interval` the squared Hogan residual `(4.6 - x)²`
+    lies in `[324 / 25, 784 / 25]` (`[12.96, 31.36]`, strictly exceeding `3² = 9`). -/
+theorem digital_s999_holometer_round_trip_light_time_and_hogan_ratio_matches_derived :
+    (∀ L : ℝ,
+      4 * digital_s987_holographicShearVarianceSq L =
+        L ^ 2 * digital_s995_bekensteinNatAreaSI) ∧
+    (∀ L : ℝ,
+      4 * digital_s987_holographicShearVarianceSq L =
+        digital_s999_roundTripLightTimeSqSI L * (299792458 : ℝ) ^ 4 *
+          digital_s987_planckTimeSqSI) ∧
+    (∀ x ∈ holometer_null_result.interval,
+      ((hogan_holographic_noise_prediction.value : ℝ) - x) ^ 2 ∈
+        Set.Icc (324 / 25 : ℝ) (784 / 25)) ∧
+    TestablePrediction.isConsistent (alpha := HolographicNoiseTest) ∧
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) := by
+  refine ⟨?_, ?_, ?_, holometer_consistency, planckLengthTest_consistent⟩
+  · intro L
+    unfold digital_s987_holographicShearVarianceSq digital_s995_bekensteinNatAreaSI
+    ring
+  · intro L
+    unfold digital_s987_holographicShearVarianceSq digital_s999_roundTripLightTimeSqSI
+      digital_s987_planckTimeSqSI
+    have hc : (299792458 : ℝ) ≠ 0 := by norm_num
+    field_simp [hc]
+    ring
+  · intro x hx
+    rw [Measurement.interval, Set.mem_Icc] at hx
+    simp only [holometer_null_result] at hx
+    norm_num at hx
+    rw [Set.mem_Icc]
+    simp only [hogan_holographic_noise_prediction]
+    norm_num
+    constructor <;> nlinarith [hx.1, hx.2]
+
 #check digital_val_planckLengthSqSI
 #check digital_s987_planckTimeSqSI
 #check digital_s987_holographicShearVarianceSq
 #check digital_s991_planckSphereAreaSI
 #check digital_s995_bekensteinNatAreaSI
+#check digital_s999_bekensteinEntropyNats
+#check digital_s999_roundTripLightTimeSqSI
 #check digital_val_planck_scale_rescaled_matches_derived
 #check digital_val_holometer_hogan_exclusion_matches_derived
 #check digital_s987_planck_time_squared_matches_derived
@@ -627,6 +701,8 @@ theorem digital_s995_holometer_arm_difference_and_hogan_chi_sq_matches_derived :
 #check digital_s991_holometer_arm_scaling_and_snr_margin_matches_derived
 #check digital_s995_bekenstein_nat_area_and_codata_precision_matches_derived
 #check digital_s995_holometer_arm_difference_and_hogan_chi_sq_matches_derived
+#check digital_s999_bekenstein_nat_entropy_from_area_and_codata_snr_matches_derived
+#check digital_s999_holometer_round_trip_light_time_and_hogan_ratio_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -648,6 +724,8 @@ assert_pure_kernel digital_s991_planck_sphere_area_pi_cancellation_matches_deriv
 assert_pure_kernel digital_s991_holometer_arm_scaling_and_snr_margin_matches_derived
 assert_pure_kernel digital_s995_bekenstein_nat_area_and_codata_precision_matches_derived
 assert_pure_kernel digital_s995_holometer_arm_difference_and_hogan_chi_sq_matches_derived
+assert_pure_kernel digital_s999_bekenstein_nat_entropy_from_area_and_codata_snr_matches_derived
+assert_pure_kernel digital_s999_holometer_round_trip_light_time_and_hogan_ratio_matches_derived
 
 end PhysProof
 

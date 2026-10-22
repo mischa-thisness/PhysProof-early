@@ -1015,6 +1015,118 @@ theorem fqhe_val_s995_asymmetric_transmission_invariance_and_excess_noise_matche
   · rw [hnoise14_q4, hcur14_q4, dolev_2008_fqhe_quasiparticle_charge_quarter_value]
     norm_num [inferredCharge, independentPair]
 
+/-- **Derived Laughlin–Moore–Read harmonic product identity & `ν = 2/5, 1/7` exclusion bridge
+    (`fqhe_val_s999_jain_hierarchy_flux_pumping_and_exclusion_matches_derived`):**
+    For all nonzero `e, h`:
+    1. The Laughlin (`1/3`) and Moore–Read (`1/4`) pumped charge ratios satisfy the exact
+       unit-fraction product identity `(e/3)/e - (e/4)/e = ((e/3)/e) · ((e/4)/e) = 1/12`;
+    2. The step from `ν = 1/3` to the Jain filling `ν = 2/5` is `1/15`, and the first three
+       odd-denominator Laughlin fractions `1/3 + 1/5 + 1/7` sum to `71/105`;
+    3. Both `pumpedCharge (2/5) e h / e` (`2/5`) and `pumpedCharge (1/7) e h / e` (`1/7`) are
+       excluded from the Laughlin 1983, de Picciotto 1997, and Dolev 2008 1σ intervals,
+       with `Laughlin1983FQHETest` and `DePicciotto1997FQHETest` consistent. -/
+theorem fqhe_val_s999_jain_hierarchy_flux_pumping_and_exclusion_matches_derived
+    (e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0) :
+    (pumpedCharge (1 / 3) e h / e) - (pumpedChargeHalfFlux (1 / 2) e h / e) =
+      (pumpedCharge (1 / 3) e h / e) * (pumpedChargeHalfFlux (1 / 2) e h / e) ∧
+    (pumpedCharge (2 / 5) e h / e) - (pumpedCharge (1 / 3) e h / e) = 1 / 15 ∧
+    (pumpedCharge (1 / 3) e h / e) + (pumpedCharge (1 / 5) e h / e) +
+      (pumpedCharge (1 / 7) e h / e) = 71 / 105 ∧
+    pumpedCharge (2 / 5) e h / e ∉
+      laughlin_1983_fqhe_fractional_charge_third.interval ∧
+    pumpedCharge (2 / 5) e h / e ∉
+      depicciotto_1997_fqhe_quasiparticle_charge_third.interval ∧
+    pumpedCharge (1 / 7) e h / e ∉
+      dolev_2008_fqhe_quasiparticle_charge_quarter.interval ∧
+    TestablePrediction.isConsistent (alpha := Laughlin1983FQHETest) ∧
+    TestablePrediction.isConsistent (alpha := DePicciotto1997FQHETest) := by
+  have hp25 : pumpedCharge (2 / 5) e h / e = 2 / 5 := by
+    rw [laughlin_pumped_charge (2 / 5) e h he hh]
+    field_simp
+  have hp15 : pumpedCharge (1 / 5) e h / e = 1 / 5 := by
+    rw [laughlin_pumped_charge (1 / 5) e h he hh]
+    field_simp
+  have hp17 : pumpedCharge (1 / 7) e h / e = 1 / 7 := by
+    rw [laughlin_pumped_charge (1 / 7) e h he hh]
+    field_simp
+  rw [laughlin_third_quasiparticle_charge e h he hh,
+      mooreRead_quarter_charge e h he hh, hp25, hp15, hp17]
+  refine ⟨by norm_num, by norm_num, by norm_num, ?_, ?_, ?_,
+    laughlin1983FQHETest_consistent, dePicciotto1997FQHETest_consistent⟩
+  · norm_num [Measurement.interval, laughlin_1983_fqhe_fractional_charge_third]
+  · norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third]
+  · norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+
+/-- **Derived `p = 1/3` vs. `p = 2/3` transmission conjugate noise invariance & charge recovery bridge
+    (`fqhe_val_s999_window_duration_invariance_and_third_transmission_matches_derived`):**
+    Comparing the complementary two-trial Bernoulli ensembles `M13 = independentPair (1/3)`
+    and `M23 = independentPair (2/3)`:
+    1. For `q = 1/3`, the transmitted currents are `2/9` and `4/9` (ratio `1 : 2`), yet the
+       finite-window partition noise is identically `8/81` in both regimes by `p(1 - p) = 2/9`
+       symmetry;
+    2. `inferredCharge` recovers `1/3` (inside `laughlin_1983_fqhe_fractional_charge_third.interval`)
+       on both `M13` and `M23`, and recovers `1/4` (inside
+       `dolev_2008_fqhe_quasiparticle_charge_quarter.interval`) for `q = 1/4` on `M13`, with
+       `Dolev2008FQHETest` consistent. -/
+theorem fqhe_val_s999_window_duration_invariance_and_third_transmission_matches_derived :
+    let M13 := independentPair (1 / 3) (by norm_num) (by norm_num)
+    let M23 := independentPair (2 / 3) (by norm_num) (by norm_num)
+    M13.current (1 / 3) 1 = 2 / 9 ∧
+    M23.current (1 / 3) 1 = 4 / 9 ∧
+    M23.current (1 / 3) 1 = 2 * M13.current (1 / 3) 1 ∧
+    M13.windowNoise (1 / 3) 1 = 8 / 81 ∧
+    M23.windowNoise (1 / 3) 1 = M13.windowNoise (1 / 3) 1 ∧
+    inferredCharge (M13.windowNoise (1 / 3) 1) (M13.current (1 / 3) 1) M13.p = 1 / 3 ∧
+    inferredCharge (M23.windowNoise (1 / 3) 1) (M23.current (1 / 3) 1) M23.p = 1 / 3 ∧
+    inferredCharge (M13.windowNoise (1 / 3) 1) (M13.current (1 / 3) 1) M13.p ∈
+      laughlin_1983_fqhe_fractional_charge_third.interval ∧
+    inferredCharge (M13.windowNoise (1 / 4) 1) (M13.current (1 / 4) 1) M13.p ∈
+      dolev_2008_fqhe_quasiparticle_charge_quarter.interval ∧
+    TestablePrediction.isConsistent (alpha := Dolev2008FQHETest) := by
+  dsimp
+  have hcur13 : (independentPair (1 / 3) (by norm_num) (by norm_num)).current (1 / 3) 1 = 2 / 9 := by
+    rw [Trials.current, Trials.mean_charge]
+    norm_num [independentPair]
+  have hcur23 : (independentPair (2 / 3) (by norm_num) (by norm_num)).current (1 / 3) 1 = 4 / 9 := by
+    rw [Trials.current, Trials.mean_charge]
+    norm_num [independentPair]
+  have hnoise13 : (independentPair (1 / 3) (by norm_num) (by norm_num)).windowNoise (1 / 3) 1 = 8 / 81 := by
+    rw [Trials.partition_noise, hcur13]
+    norm_num [independentPair]
+  have hnoise23 : (independentPair (2 / 3) (by norm_num) (by norm_num)).windowNoise (1 / 3) 1 = 8 / 81 := by
+    rw [Trials.partition_noise, hcur23]
+    norm_num [independentPair]
+  have hcur13_q4 : (independentPair (1 / 3) (by norm_num) (by norm_num)).current (1 / 4) 1 = 1 / 6 := by
+    rw [Trials.current, Trials.mean_charge]
+    norm_num [independentPair]
+  have hnoise13_q4 : (independentPair (1 / 3) (by norm_num) (by norm_num)).windowNoise (1 / 4) 1 = 1 / 18 := by
+    rw [Trials.partition_noise, hcur13_q4]
+    norm_num [independentPair]
+  have hest13 : inferredCharge
+      ((independentPair (1 / 3) (by norm_num) (by norm_num)).windowNoise (1 / 3) 1)
+      ((independentPair (1 / 3) (by norm_num) (by norm_num)).current (1 / 3) 1)
+      (independentPair (1 / 3) (by norm_num) (by norm_num)).p = 1 / 3 := by
+    rw [hnoise13, hcur13]
+    norm_num [inferredCharge, independentPair]
+  have hest23 : inferredCharge
+      ((independentPair (2 / 3) (by norm_num) (by norm_num)).windowNoise (1 / 3) 1)
+      ((independentPair (2 / 3) (by norm_num) (by norm_num)).current (1 / 3) 1)
+      (independentPair (2 / 3) (by norm_num) (by norm_num)).p = 1 / 3 := by
+    rw [hnoise23, hcur23]
+    norm_num [inferredCharge, independentPair]
+  have hest13_q4 : inferredCharge
+      ((independentPair (1 / 3) (by norm_num) (by norm_num)).windowNoise (1 / 4) 1)
+      ((independentPair (1 / 3) (by norm_num) (by norm_num)).current (1 / 4) 1)
+      (independentPair (1 / 3) (by norm_num) (by norm_num)).p = 1 / 4 := by
+    rw [hnoise13_q4, hcur13_q4]
+    norm_num [inferredCharge, independentPair]
+  refine ⟨hcur13, hcur23, by rw [hcur23, hcur13]; norm_num, hnoise13,
+    by rw [hnoise23, hnoise13], hest13, hest23, ?_, ?_, dolev2008FQHETest_consistent⟩
+  · rw [hest13]
+    norm_num [Measurement.interval, laughlin_1983_fqhe_fractional_charge_third]
+  · rw [hest13_q4]
+    norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+
 #check fqhe_val_flux_pumping_bands_matches_derived
 #check fqhe_val_partition_noise_inference_matches_derived
 #check fqhe_val_w1_flux_pumping_charge_difference_matches_derived
@@ -1023,6 +1135,8 @@ theorem fqhe_val_s995_asymmetric_transmission_invariance_and_excess_noise_matche
 #check fqhe_val_s991_partition_noise_quadratic_charge_scaling_matches_derived
 #check fqhe_val_s995_laughlin_odd_denominator_hierarchy_and_sum_rule_matches_derived
 #check fqhe_val_s995_asymmetric_transmission_invariance_and_excess_noise_matches_derived
+#check fqhe_val_s999_jain_hierarchy_flux_pumping_and_exclusion_matches_derived
+#check fqhe_val_s999_window_duration_invariance_and_third_transmission_matches_derived
 
 assert_pure_kernel laughlin_fraction_matches_derived
 assert_pure_kernel dolev_fraction_matches_derived
@@ -1034,6 +1148,8 @@ assert_pure_kernel fqhe_val_s991_naive_filling_and_full_flux_exclusion_matches_d
 assert_pure_kernel fqhe_val_s991_partition_noise_quadratic_charge_scaling_matches_derived
 assert_pure_kernel fqhe_val_s995_laughlin_odd_denominator_hierarchy_and_sum_rule_matches_derived
 assert_pure_kernel fqhe_val_s995_asymmetric_transmission_invariance_and_excess_noise_matches_derived
+assert_pure_kernel fqhe_val_s999_jain_hierarchy_flux_pumping_and_exclusion_matches_derived
+assert_pure_kernel fqhe_val_s999_window_duration_invariance_and_third_transmission_matches_derived
 end FQHEPartitionNoiseBridge
 
 end PhysProof

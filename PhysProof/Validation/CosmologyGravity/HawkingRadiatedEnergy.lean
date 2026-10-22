@@ -410,10 +410,96 @@ theorem hawk_rad_s995_horizon_area_scaling_and_irreducible_ratio_matches_derived
     rw [Set.mem_Icc]
     constructor <;> nlinarith [hmf.1, hmf.2]
 
+/-- **Wave 21 (s999): Fraction of the Hawking maximum radiated energy bound
+    emitted in a merger.** -/
+noncomputable def hawk_rad_s999_efficiencyUtilization (E_rad m₁ m₂ : ℝ) : ℝ :=
+  E_rad / radiatedEnergyBound m₁ m₂
+
+/-- **Derived degree-1 homogeneity of Hawking mass bounds and GW150914 efficiency utilization.**
+    Proves that `hawk_rad_s987_minRemnantMass` and `radiatedEnergyBound` are positively homogeneous
+    of degree `1` under mass rescaling `c ≥ 0`, and bounds the GW150914 efficiency utilization
+    `E_rad / E_max = 3.0 / (65 - √2137)` inside `[15 / 94, 5 / 31] ⊂ [0.159, 0.162]` (`≈ 16.0%`
+    of the Hawking area-theorem limit), alongside `HawkingRadiatedEnergyTest` consistency. -/
+theorem hawk_rad_s999_homogeneous_scaling_and_efficiency_utilization_matches_derived :
+    (∀ c m₁ m₂ : ℝ, 0 ≤ c →
+      hawk_rad_s987_minRemnantMass (c * m₁) (c * m₂) =
+        c * hawk_rad_s987_minRemnantMass m₁ m₂ ∧
+      radiatedEnergyBound (c * m₁) (c * m₂) =
+        c * radiatedEnergyBound m₁ m₂) ∧
+    hawk_rad_s999_efficiencyUtilization
+      (gw150914_energy_radiated.value : ℝ)
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) ∈
+      Set.Icc (15 / 94 : ℝ) (5 / 31) ∧
+    (15 / 94 : ℝ) > 159 / 1000 ∧
+    (5 / 31 : ℝ) < 162 / 1000 ∧
+    TestablePrediction.isConsistent (alpha := HawkingRadiatedEnergyTest) := by
+  have hbr := hawk_rad_w6_gw150914_central_bracket_matches_derived.1
+  rw [Set.mem_Icc] at hbr
+  simp only [gw150914_primary_initial_mass, gw150914_secondary_initial_mass] at hbr
+  norm_num at hbr
+  refine ⟨?_, ?_, by norm_num, by norm_num, hawkingRadiatedEnergyTest_consistent⟩
+  · intro c m₁ m₂ hc
+    unfold hawk_rad_s987_minRemnantMass radiatedEnergyBound
+    have hfac : (c * m₁) ^ 2 + (c * m₂) ^ 2 = c ^ 2 * (m₁ ^ 2 + m₂ ^ 2) := by ring
+    rw [hfac, Real.sqrt_mul (by positivity), Real.sqrt_sq hc]
+    constructor <;> ring
+  · rw [Set.mem_Icc]
+    unfold hawk_rad_s999_efficiencyUtilization
+    simp only [gw150914_energy_radiated, gw150914_primary_initial_mass,
+               gw150914_secondary_initial_mass]
+    norm_num
+    have hpos : 0 < radiatedEnergyBound 36 29 := by linarith [hbr.1]
+    exact ⟨(le_div_iff₀ hpos).mpr (by linarith [hbr.2]),
+           (div_le_iff₀ hpos).mpr (by linarith [hbr.1])⟩
+
+/-- **Derived Pythagorean Schwarzschild horizon-radius law and GW150914 radius contraction.**
+    Proves that `(schwarzschildRadius (√(m₁² + m₂²)))² = r_s(m₁)² + r_s(m₂)²` while the linear
+    sum of horizon radii contracts by `2 (m₁ + m₂ - mf)`, evaluates the GW150914 dimensionless
+    Schwarzschild radii (`72`, `58`, `124.4`), and shows linear radius contraction `28 / 5`
+    alongside quadratic radius-squared growth `173184 / 25 > 0`. -/
+theorem hawk_rad_s999_horizon_radius_additivity_excess_and_gw150914_radii_matches_derived :
+    (∀ m₁ m₂ mf : ℝ,
+      schwarzschildRadius m₁ + schwarzschildRadius m₂ - schwarzschildRadius mf =
+        2 * (m₁ + m₂ - mf)) ∧
+    (∀ m₁ m₂ : ℝ,
+      (schwarzschildRadius (hawk_rad_s987_minRemnantMass m₁ m₂)) ^ 2 =
+        (schwarzschildRadius m₁) ^ 2 + (schwarzschildRadius m₂) ^ 2) ∧
+    (schwarzschildRadius (gw150914_primary_initial_mass.value : ℝ) = 72 ∧
+     schwarzschildRadius (gw150914_secondary_initial_mass.value : ℝ) = 58 ∧
+     schwarzschildRadius (gw150914_final_mass.value : ℝ) = 622 / 5) ∧
+    (schwarzschildRadius (gw150914_primary_initial_mass.value : ℝ) +
+       schwarzschildRadius (gw150914_secondary_initial_mass.value : ℝ) -
+       schwarzschildRadius (gw150914_final_mass.value : ℝ) = 28 / 5 ∧
+     (schwarzschildRadius (gw150914_final_mass.value : ℝ)) ^ 2 -
+       ((schwarzschildRadius (gw150914_primary_initial_mass.value : ℝ)) ^ 2 +
+        (schwarzschildRadius (gw150914_secondary_initial_mass.value : ℝ)) ^ 2) =
+       173184 / 25) ∧
+    TestablePrediction.isConsistent (alpha := HawkingRadiatedEnergyTest) := by
+  refine ⟨?_, ?_,
+          ⟨by norm_num [schwarzschildRadius, gw150914_primary_initial_mass],
+           by norm_num [schwarzschildRadius, gw150914_secondary_initial_mass],
+           by norm_num [schwarzschildRadius, gw150914_final_mass]⟩,
+          ⟨by norm_num [schwarzschildRadius, gw150914_primary_initial_mass,
+                        gw150914_secondary_initial_mass, gw150914_final_mass],
+           by norm_num [schwarzschildRadius, gw150914_primary_initial_mass,
+                        gw150914_secondary_initial_mass, gw150914_final_mass]⟩,
+          hawkingRadiatedEnergyTest_consistent⟩
+  · intro m₁ m₂ mf
+    unfold schwarzschildRadius
+    ring
+  · intro m₁ m₂
+    unfold schwarzschildRadius hawk_rad_s987_minRemnantMass
+    have hsq : (2 * Real.sqrt (m₁ ^ 2 + m₂ ^ 2)) ^ 2 =
+        4 * (Real.sqrt (m₁ ^ 2 + m₂ ^ 2)) ^ 2 := by ring
+    rw [hsq, Real.sq_sqrt (by positivity)]
+    ring
+
 #check radiatedEnergy_le_of_mass_area
 #check hawkingRadiatedEnergyTest_consistent
 #check radiatedEnergyBound_equal_mass
 #check hawk_rad_s987_minRemnantMass
+#check hawk_rad_s999_efficiencyUtilization
 #check hawking_equal_mass_efficiency_matches_derived
 #check hawking_gw150914_energy_bound_matches_derived
 #check hawk_rad_w6_gw150914_interval_robustness_matches_derived
@@ -424,6 +510,8 @@ theorem hawk_rad_s995_horizon_area_scaling_and_irreducible_ratio_matches_derived
 #check hawk_rad_s991_area_surplus_and_slack_margin_matches_derived
 #check hawk_rad_s995_mass_conservation_and_remnant_fraction_matches_derived
 #check hawk_rad_s995_horizon_area_scaling_and_irreducible_ratio_matches_derived
+#check hawk_rad_s999_homogeneous_scaling_and_efficiency_utilization_matches_derived
+#check hawk_rad_s999_horizon_radius_additivity_excess_and_gw150914_radii_matches_derived
 example : (3 : ℝ) ≤ radiatedEnergyBound 36 29 := by
   have h := gw150914_energy_endpoint_le_bound (m₁ := 36) (m₂ := 29)
     (by norm_num) (by norm_num)
@@ -443,4 +531,6 @@ assert_pure_kernel hawk_rad_s991_symmetry_and_chirp_product_matches_derived
 assert_pure_kernel hawk_rad_s991_area_surplus_and_slack_margin_matches_derived
 assert_pure_kernel hawk_rad_s995_mass_conservation_and_remnant_fraction_matches_derived
 assert_pure_kernel hawk_rad_s995_horizon_area_scaling_and_irreducible_ratio_matches_derived
+assert_pure_kernel hawk_rad_s999_homogeneous_scaling_and_efficiency_utilization_matches_derived
+assert_pure_kernel hawk_rad_s999_horizon_radius_additivity_excess_and_gw150914_radii_matches_derived
 end PhysProof.Holography

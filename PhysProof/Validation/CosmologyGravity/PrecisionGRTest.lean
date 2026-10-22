@@ -763,6 +763,62 @@ theorem pgr_s995_hulse_taylor_deficit_and_gw_lag_window_matches_derived :
     rw [Set.mem_Icc]
     constructor <;> linarith [hr.1, hr.2]
 
+/-- **Derived PPN `γ`-elimination identity, deflection–perihelion `β` reconstruction, and Cassini/LLR sub-`1σ` pulls.**
+    Proves that eliminating `γ` between the 1PN perihelion factor and Nordtvedt parameter yields
+    `3 * pgr_w5_perihelionFactor γ β + 2 * pgr_w5_nordtvedtParameter γ β = 7β - 4`, that
+    `4 * pgr_s995_ppnDeflectionFactor γ - 3 * pgr_w5_perihelionFactor γ β = β`, evaluates the
+    `7β - 4` invariant at the Cassini/LLR central values to `3000287 / 1000000 ∈ [3, 3.0003]`,
+    and shows both GR pulls `(γ - 1)/σ_γ = 21 / 23 < 1` and `(β - 1)/σ_β = 41 / 78 < 1`. -/
+theorem pgr_s999_gamma_elimination_and_cassini_llr_pull_matches_derived :
+    (∀ γ β : ℝ,
+      3 * pgr_w5_perihelionFactor γ β + 2 * pgr_w5_nordtvedtParameter γ β = 7 * β - 4 ∧
+      4 * pgr_s995_ppnDeflectionFactor γ - 3 * pgr_w5_perihelionFactor γ β = β) ∧
+    3 * pgr_w5_perihelionFactor (ppn_gamma.value : ℝ) (ppn_beta.value : ℝ) +
+      2 * pgr_w5_nordtvedtParameter (ppn_gamma.value : ℝ) (ppn_beta.value : ℝ) =
+        3000287 / 1000000 ∧
+    (3000287 / 1000000 : ℝ) ∈ Set.Icc (3 : ℝ) (30003 / 10000) ∧
+    (((ppn_gamma.value : ℝ) - 1) / ppn_gamma.uncertainty = 21 / 23 ∧
+     ((ppn_beta.value : ℝ) - 1) / ppn_beta.uncertainty = 41 / 78) ∧
+    TestablePrediction.isConsistent (alpha := PPNGammaTest) ∧
+    TestablePrediction.isConsistent (alpha := PPNBetaTest) := by
+  refine ⟨?_,
+          by norm_num [pgr_w5_perihelionFactor, pgr_w5_nordtvedtParameter, ppn_gamma, ppn_beta],
+          by rw [Set.mem_Icc]; norm_num,
+          ⟨by norm_num [ppn_gamma], by norm_num [ppn_beta]⟩,
+          ppnGammaTest_consistent,
+          ppnBetaTest_consistent⟩
+  intro γ β
+  unfold pgr_w5_perihelionFactor pgr_w5_nordtvedtParameter pgr_s995_ppnDeflectionFactor
+  constructor <;> ring
+
+/-- **Derived GW170817 inverse-distance scaling (`26` Mpc vs `40` Mpc) and Hulse–Taylor pull.**
+    Proves that `pgr_s987_gwFractionalSpeedBound Δt (c * D) = pgr_s987_gwFractionalSpeedBound Δt D / c`
+    for `c ≠ 0, D ≠ 0`, evaluates the ratio of the `40` Mpc central NGC 4993 bound to the `26` Mpc
+    conservative bound as `13 / 20` with the `40` Mpc prompt-lag bound in `[4.2 × 10⁻¹⁶, 4.3 × 10⁻¹⁶]`,
+    and evaluates the Hulse–Taylor central GR pull `(1 - 0.9983) / 0.0016 = 17 / 16 ∈ [1, 9 / 8]`. -/
+theorem pgr_s999_gw_distance_scaling_and_hulse_taylor_pull_matches_derived :
+    (∀ c Δt D : ℚ, c ≠ 0 → D ≠ 0 →
+      pgr_s987_gwFractionalSpeedBound Δt (c * D) =
+        pgr_s987_gwFractionalSpeedBound Δt D / c) ∧
+    pgr_s987_gwFractionalSpeedBound (174 / 100) (40 * 30857 * 10 ^ 18) /
+      pgr_s987_gwFractionalSpeedBound (174 / 100) (26 * 30857 * 10 ^ 18) = 13 / 20 ∧
+    pgr_s987_gwFractionalSpeedBound (174 / 100) (40 * 30857 * 10 ^ 18) ∈
+      Set.Icc (42 / 10 ^ 17 : ℚ) (43 / 10 ^ 17) ∧
+    (1 - (hulse_taylor_ratio.value : ℝ)) / hulse_taylor_ratio.uncertainty = 17 / 16 ∧
+    (17 / 16 : ℝ) ∈ Set.Icc (1 : ℝ) (9 / 8) ∧
+    TestablePrediction.isConsistent (alpha := HulseTaylorTest) ∧
+    TestablePrediction.isConsistent (alpha := GWSpeedTest) := by
+  refine ⟨?_,
+          by norm_num [pgr_s987_gwFractionalSpeedBound],
+          by rw [Set.mem_Icc]; norm_num [pgr_s987_gwFractionalSpeedBound],
+          by norm_num [hulse_taylor_ratio],
+          by rw [Set.mem_Icc]; norm_num,
+          hulseTaylorTest_consistent,
+          gwSpeedTest_consistent⟩
+  intro c Δt D hc hD
+  unfold pgr_s987_gwFractionalSpeedBound
+  field_simp [hc, hD]
+
 example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
   pgr_w5_nordtvedt_ppn_matches_derived.1
 
@@ -782,6 +838,8 @@ example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
 #check pgr_s991_gw_upper_lag_and_quadrupole_band_matches_derived
 #check pgr_s995_deflection_perihelion_nordtvedt_elimination_matches_derived
 #check pgr_s995_hulse_taylor_deficit_and_gw_lag_window_matches_derived
+#check pgr_s999_gamma_elimination_and_cassini_llr_pull_matches_derived
+#check pgr_s999_gw_distance_scaling_and_hulse_taylor_pull_matches_derived
 
 assert_pure_kernel cassini_ppn_null_matches_derived
 assert_pure_kernel cassini_shapiro_factor_matches_derived
@@ -793,5 +851,7 @@ assert_pure_kernel pgr_s991_shapiro_perihelion_inversion_and_overlap_matches_der
 assert_pure_kernel pgr_s991_gw_upper_lag_and_quadrupole_band_matches_derived
 assert_pure_kernel pgr_s995_deflection_perihelion_nordtvedt_elimination_matches_derived
 assert_pure_kernel pgr_s995_hulse_taylor_deficit_and_gw_lag_window_matches_derived
+assert_pure_kernel pgr_s999_gamma_elimination_and_cassini_llr_pull_matches_derived
+assert_pure_kernel pgr_s999_gw_distance_scaling_and_hulse_taylor_pull_matches_derived
 
 end PhysProof
