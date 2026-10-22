@@ -240,6 +240,49 @@ theorem cas_eng_s991_turning_point_torque_and_barrier_ratio_matches_derived (x :
   rw [synthetic_potential x, synthetic_torque x]
   ring
 
+/-- Reversing the initial displacement sign `(q, v) ↦ (-q, v)` splits the mechanical energy
+into its odd cubic difference `2 q³ / 3` and its even harmonic average `v² / 2 + 3 q² / 2`;
+at `(-1/10, 1/10)`, the mechanical energy is `59/3000 ∈ [19/1000, 20/1000]`. -/
+theorem cas_eng_s995_opposite_initial_state_energy_split_matches_derived :
+    (∀ q v : ℝ,
+      energy 1 4 1 1 syntheticForce q v - energy 1 4 1 1 syntheticForce (-q) v =
+        2 * q ^ 3 / 3 ∧
+      (energy 1 4 1 1 syntheticForce q v + energy 1 4 1 1 syntheticForce (-q) v) / 2 =
+        v ^ 2 / 2 + 3 * q ^ 2 / 2) ∧
+    energy 1 4 1 1 syntheticForce (-1 / 10) (1 / 10) = 59 / 3000 ∧
+    energy 1 4 1 1 syntheticForce (1 / 10) (1 / 10) -
+      energy 1 4 1 1 syntheticForce (-1 / 10) (1 / 10) = 1 / 1500 ∧
+    energy 1 4 1 1 syntheticForce (-1 / 10) (1 / 10) ∈
+      Set.Icc (19 / 1000 : ℝ) (20 / 1000) := by
+  refine ⟨?_, by norm_num [energy, synthetic_potential],
+    by norm_num [energy, synthetic_potential],
+    by norm_num [energy, synthetic_potential, Set.mem_Icc]⟩
+  intro q v
+  rw [energy, energy, synthetic_potential q, synthetic_potential (-q)]
+  exact ⟨by ring, by ring⟩
+
+/-- Eliminating both quadratic and cubic powers between `6 · potential` and `(2 x + 3) · torque`
+yields the exact linear identity `6 V(x) + (2 x + 3) τ(x) = -9 x`, while the mean barrier
+height `(V(-1/5) + V(1/5)) / 2 = 3/50` exceeds the initial trajectory energy `61/3000` with
+energy-to-mean-barrier ratio `61/180 ∈ [1/3, 7/20]`. -/
+theorem cas_eng_s995_barrier_torque_work_identity_matches_derived (x : ℝ) :
+    6 * potential 4 1 1 syntheticForce x +
+      (2 * x + 3) * torque 4 1 1 syntheticForce x = -9 * x ∧
+    (potential 4 1 1 syntheticForce (-1 / 5) +
+      potential 4 1 1 syntheticForce (1 / 5)) / 2 = 3 / 50 ∧
+    energy 1 4 1 1 syntheticForce (1 / 10) (1 / 10) /
+      ((potential 4 1 1 syntheticForce (-1 / 5) +
+        potential 4 1 1 syntheticForce (1 / 5)) / 2) = 61 / 180 ∧
+    energy 1 4 1 1 syntheticForce (1 / 10) (1 / 10) /
+      ((potential 4 1 1 syntheticForce (-1 / 5) +
+        potential 4 1 1 syntheticForce (1 / 5)) / 2) ∈
+      Set.Icc (1 / 3 : ℝ) (7 / 20) := by
+  refine ⟨?_, by norm_num [synthetic_potential],
+    by norm_num [energy, synthetic_potential],
+    by norm_num [energy, synthetic_potential, Set.mem_Icc]⟩
+  rw [synthetic_potential x, synthetic_torque x]
+  ring
+
 #check nonlinear_confined_solution
 #check casimir_energy_conservation_matches_derived
 #check casimir_harmonic_confinement_matches_derived
@@ -249,6 +292,8 @@ theorem cas_eng_s991_turning_point_torque_and_barrier_ratio_matches_derived (x :
 #check cas_eng_w1_kinematic_power_defect_matches_derived
 #check cas_eng_s991_energy_decomposition_and_velocity_bound_matches_derived
 #check cas_eng_s991_turning_point_torque_and_barrier_ratio_matches_derived
+#check cas_eng_s995_opposite_initial_state_energy_split_matches_derived
+#check cas_eng_s995_barrier_torque_work_identity_matches_derived
 example : (0 : ℝ) < 1-1*(1/10) := by norm_num
 assert_pure_kernel synthetic_potential
 assert_pure_kernel populated_barriers
@@ -263,5 +308,7 @@ assert_pure_kernel cas_eng_w1_torque_potential_antiderivative_matches_derived
 assert_pure_kernel cas_eng_w1_kinematic_power_defect_matches_derived
 assert_pure_kernel cas_eng_s991_energy_decomposition_and_velocity_bound_matches_derived
 assert_pure_kernel cas_eng_s991_turning_point_torque_and_barrier_ratio_matches_derived
+assert_pure_kernel cas_eng_s995_opposite_initial_state_energy_split_matches_derived
+assert_pure_kernel cas_eng_s995_barrier_torque_work_identity_matches_derived
 
 end PhysProof.CasimirEnergyBridge

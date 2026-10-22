@@ -758,6 +758,54 @@ theorem cas_qhe_s991_qhe_parallel_conductance_and_alpha_interval_matches_derived
     · rw [div_le_div_iff₀ ha_pos (by norm_num)]
       linarith [ha.1]
 
+/-- Session 995 Wave 17: Doubling the plate separation `d ↦ 2d` requires areal mechanical work
+    `cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c (2 * d) - cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d =
+    (7 / 24) * d * casimirPressureQFT ℏ c d` and reduces the QFT Casimir pressure by `(15 / 16)`,
+    while the Lamoreaux-to-Decca experimental force ratio `101 / 100` lies in `[99/100, 101/100]`. -/
+theorem cas_qhe_s995_casimir_areal_work_and_lamoreaux_decca_ratio_matches_derived :
+    (∀ ℏ c d : ℝ, d ≠ 0 →
+      cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c (2 * d) -
+        cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d =
+          (7 / 24 : ℝ) * d * casimirPressureQFT ℏ c d ∧
+      casimirPressureQFT ℏ c d - casimirPressureQFT ℏ c (2 * d) =
+        (15 / 16 : ℝ) * casimirPressureQFT ℏ c d) ∧
+    casimir_force_lamoreaux.value / casimir_force_decca.value = 101 / 100 ∧
+    (casimir_force_lamoreaux.value / casimir_force_decca.value : ℝ) ∈
+      Set.Icc (99 / 100 : ℝ) (101 / 100) ∧
+    casimir_force_decca.consistentWith (Set.Icc (99 / 100 : ℝ) (101 / 100)) := by
+  refine ⟨?_, by norm_num [casimir_force_lamoreaux, casimir_force_decca],
+    by norm_num [casimir_force_lamoreaux, casimir_force_decca, Set.mem_Icc],
+    casimir_matches_qft⟩
+  intro ℏ c d hd
+  have hd3 : d ^ 3 ≠ 0 := pow_ne_zero 3 hd
+  have hd4 : d ^ 4 ≠ 0 := pow_ne_zero 4 hd
+  refine ⟨?_, ?_⟩
+  · unfold cas_qhe_w5_casimirEnergyPerAreaQFT casimirPressureQFT
+    field_simp [hd, hd3, hd4]
+    ring
+  · unfold casimirPressureQFT
+    ring
+
+/-- Session 995 Wave 17: Consecutive integer quantum Hall plateau resistance steps satisfy
+    `R_H(1) - R_H(2) = R_H(2)` and `R_H(2) - R_H(3) = R_H(6)` for all nonzero `h, e`, while
+    the normalized Morel-minus-CODATA2018 α⁻¹ tension in units of `qhe_alpha_inverse.uncertainty`
+    equals `122 / 21 ∈ [58/10, 59/10]`, alongside `QHETest` consistency. -/
+theorem cas_qhe_s995_qhe_series_difference_and_morel_tension_ratio_matches_derived :
+    (∀ h e : ℝ, h ≠ 0 → e ≠ 0 →
+      qheHallResistance h e 1 - qheHallResistance h e 2 = qheHallResistance h e 2 ∧
+      qheHallResistance h e 2 - qheHallResistance h e 3 = qheHallResistance h e 6) ∧
+    ((137035999206 / 1000000000 : ℚ) - qhe_alpha_inverse.value) /
+      qhe_alpha_inverse.uncertainty = 122 / 21 ∧
+    (((137035999206 / 1000000000 : ℚ) - qhe_alpha_inverse.value) /
+      qhe_alpha_inverse.uncertainty : ℝ) ∈ Set.Icc (58 / 10 : ℝ) (59 / 10) ∧
+    TestablePrediction.isConsistent (alpha := QHETest) := by
+  refine ⟨?_, by norm_num [qhe_alpha_inverse],
+    by norm_num [qhe_alpha_inverse, Set.mem_Icc], qheTest_consistent⟩
+  intro h e hh he
+  unfold qheHallResistance
+  push_cast
+  constructor <;> ring
+
 #check cas_qhe_w5_alphaInverseFromQHE
 #check cas_qhe_w5_rydbergEnergyFromQHEAlpha_eV
 #check cas_qhe_w5_casimirEnergyPerAreaQFT
@@ -767,6 +815,8 @@ theorem cas_qhe_s991_qhe_parallel_conductance_and_alpha_interval_matches_derived
 #check cas_qhe_w1_casimir_decca_lamoreaux_refinement_matches_derived
 #check cas_qhe_s991_casimir_force_gradient_virial_and_decca_enclosure_matches_derived
 #check cas_qhe_s991_qhe_parallel_conductance_and_alpha_interval_matches_derived
+#check cas_qhe_s995_casimir_areal_work_and_lamoreaux_decca_ratio_matches_derived
+#check cas_qhe_s995_qhe_series_difference_and_morel_tension_ratio_matches_derived
 example : qhe_alpha_inverse.value = alpha_inverse_codata2018.value :=
   cas_qhe_w5_alpha_inverse_qhe_metrology_matches_derived.2.1
 
@@ -778,5 +828,7 @@ assert_pure_kernel cas_qhe_w1_hall_conductance_plateau_hierarchy_matches_derived
 assert_pure_kernel cas_qhe_w1_casimir_decca_lamoreaux_refinement_matches_derived
 assert_pure_kernel cas_qhe_s991_casimir_force_gradient_virial_and_decca_enclosure_matches_derived
 assert_pure_kernel cas_qhe_s991_qhe_parallel_conductance_and_alpha_interval_matches_derived
+assert_pure_kernel cas_qhe_s995_casimir_areal_work_and_lamoreaux_decca_ratio_matches_derived
+assert_pure_kernel cas_qhe_s995_qhe_series_difference_and_morel_tension_ratio_matches_derived
 
 end PhysProof

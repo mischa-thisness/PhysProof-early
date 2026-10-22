@@ -255,6 +255,60 @@ theorem cas_res_s991_small_perturbation_tight_enclosure_matches_derived :
     exact ⟨by norm_num [Measurement.interval, casimir_force_decca],
            by norm_num [Measurement.interval, casimir_force_decca]⟩
 
+/-- **Session 995 derived witness (inferred-gradient stiffness reconstruction and ratio):**
+    For any nonzero lever arm `b ≠ 0`, evaluating the effective torsional stiffness
+    `stiffness k b g = k - b^2 * g` at the frequency-inferred gradient
+    `inferredGradient I k b wm = (k - I * wm^2) / b^2` exactly reconstructs the rotational
+    inertia-frequency product `I * wm^2`, while the stiffness softening relative to the bare
+    spring `k` equals `b^2 * inferredGradient I k b wm`. At the canonical torsional balance
+    `(I, k, b, wm) = (1, 4, 1, 11/10)`, the reconstructed stiffness is `121/100` (ratio
+    `121/100 ∈ [6/5, 5/4]` against the true-gradient stiffness `stiffness 4 1 3 = 1`),
+    certified alongside Decca's 1% Casimir force agreement (`casimir_matches_qft`). -/
+theorem cas_res_s995_inferred_gradient_stiffness_reconstruction_matches_derived :
+    (∀ I k b wm : ℝ, b ≠ 0 →
+      stiffness k b (inferredGradient I k b wm) = I * wm ^ 2 ∧
+      k - stiffness k b (inferredGradient I k b wm) =
+        b ^ 2 * inferredGradient I k b wm) ∧
+    stiffness 4 1 (inferredGradient 1 4 1 (11 / 10)) = 121 / 100 ∧
+    stiffness 4 1 (inferredGradient 1 4 1 (11 / 10)) / stiffness 4 1 3 ∈
+      Set.Icc (6 / 5 : ℝ) (5 / 4) ∧
+    casimir_force_decca.consistentWith (Set.Icc (99 / 100 : ℝ) (101 / 100)) := by
+  refine ⟨?_, by norm_num [stiffness, inferredGradient],
+    by norm_num [stiffness, inferredGradient, Set.mem_Icc], casimir_matches_qft⟩
+  intro I k b wm hb
+  unfold stiffness inferredGradient
+  have hb2 : b ^ 2 ≠ 0 := pow_ne_zero 2 hb
+  constructor <;> field_simp [hb2] <;> ring
+
+/-- **Session 995 derived witness (two-point frequency secant of inferred gradient):**
+    For any two distinct measured resonance frequencies `w₁ ≠ w₂`, the secant slope of the
+    inferred Casimir force gradient with respect to frequency is exact and independent of the
+    bare spring constant `k`:
+    `(inferredGradient I k b w₁ - inferredGradient I k b w₂) / (w₁ - w₂) = -(I / b^2) * (w₁ + w₂)`.
+    At `(I, k, b) = (1, 4, 1)` between `w₁ = 11/10` and `w₂ = 1`, the frequency secant slope
+    equals `-21/10 ∈ [-11/5, -2]` and the normalized nominal gradient `inferredGradient 1 4 1 1 / 3 = 1`
+    lies inside Decca's experimental Casimir force interval. -/
+theorem cas_res_s995_two_point_gradient_secant_in_frequency_matches_derived :
+    (∀ I k b w₁ w₂ : ℝ, w₁ ≠ w₂ →
+      (inferredGradient I k b w₁ - inferredGradient I k b w₂) / (w₁ - w₂) =
+        -(I / b ^ 2) * (w₁ + w₂) ∧
+      inferredGradient I k b w₁ - inferredGradient I k b w₂ =
+        -(I / b ^ 2) * (w₁ ^ 2 - w₂ ^ 2)) ∧
+    (inferredGradient 1 4 1 (11 / 10) - inferredGradient 1 4 1 1) / (11 / 10 - 1) =
+      -21 / 10 ∧
+    (inferredGradient 1 4 1 (11 / 10) - inferredGradient 1 4 1 1) / (11 / 10 - 1) ∈
+      Set.Icc (-11 / 5 : ℝ) (-2) ∧
+    inferredGradient 1 4 1 1 / 3 ∈ casimir_force_decca.interval := by
+  refine ⟨?_, by norm_num [inferredGradient],
+    by norm_num [inferredGradient, Set.mem_Icc],
+    by norm_num [inferredGradient, Measurement.interval, casimir_force_decca, Set.mem_Icc]⟩
+  intro I k b w₁ w₂ hw
+  have hsub : w₁ - w₂ ≠ 0 := sub_ne_zero.mpr hw
+  unfold inferredGradient
+  refine ⟨?_, by ring⟩
+  field_simp [hsub]
+  ring
+
 #check casimir_matches_qft
 #check frequency_error_to_gradient
 #check first_order_readout_error
@@ -266,6 +320,8 @@ theorem cas_res_s991_small_perturbation_tight_enclosure_matches_derived :
 #check cas_res_w1_affine_offset_invariance_matches_derived
 #check cas_res_s991_opposite_frequency_error_asymmetry_matches_derived
 #check cas_res_s991_small_perturbation_tight_enclosure_matches_derived
+#check cas_res_s995_inferred_gradient_stiffness_reconstruction_matches_derived
+#check cas_res_s995_two_point_gradient_secant_in_frequency_matches_derived
 assert_pure_kernel frequency_error_to_gradient
 assert_pure_kernel first_order_readout_error
 assert_pure_kernel force_interval_unidentifiable
@@ -278,5 +334,7 @@ assert_pure_kernel cas_res_w1_exact_remainder_and_large_shift_matches_derived
 assert_pure_kernel cas_res_w1_affine_offset_invariance_matches_derived
 assert_pure_kernel cas_res_s991_opposite_frequency_error_asymmetry_matches_derived
 assert_pure_kernel cas_res_s991_small_perturbation_tight_enclosure_matches_derived
+assert_pure_kernel cas_res_s995_inferred_gradient_stiffness_reconstruction_matches_derived
+assert_pure_kernel cas_res_s995_two_point_gradient_secant_in_frequency_matches_derived
 
 end PhysProof.CasimirResonanceBridge
