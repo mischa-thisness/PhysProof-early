@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T03:43:26.278052",
+  "generated": "2026-10-22T04:34:25.848160",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45838,6 +45838,26 @@
       "type": "pattern",
       "context": "Papers/materials-technology/build.py",
       "description": "Updating single-quoted revision entries in Papers/materials-technology/build.py source_reviews whenever QuantumSpeedLimitTest.lean or CHSHPrediction.lean gains new *_matches_derived theorems keeps the materials-technology claim-audit bundle green || Like updating the blueprint revision number on a m"
+    },
+    {
+      "type": "strategy",
+      "context": "session_995",
+      "description": "session 995: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "PhysProof/Validation",
+      "description": "Session 995 Wave 17: Dispatch 4 import-disjoint parallel subagent worktrees across 32 derived=8 validation modules (+64 theorems), crossing 1,200+ pure-kernel *_matches_derived theorems (1,147 -> 1,211 across 138/142 files; 83/138 = 60.1% of modules at 9+ and 32/138 = 23.2% at 10+) || Like upgrading"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean",
+      "description": "Keeping all 7 Casimir validation modules (CasimirQHETest -> CasimirEnergyBridge/ResonanceBridge -> CasimirPotentialBridge/CalibrationBridge/FiniteMotionBridge/LocalGapBridge) inside Worker 1 and grouping CMBTest -> CyclicUniverseTest inside Worker 2 eliminates all cross-worker .olean dependencies ||"
+    },
+    {
+      "type": "pattern",
+      "context": "PhysProof/Validation/MetrologyConfidenceBridge.lean",
+      "description": "Topological compilation of the 5-module quantum metrology bridge chain (Sensitivity -> OptimalPhase -> Detection -> Estimator -> Confidence) in Worker 4 avoids redundant rebuilds while raising all 5 bridges to 10 pure-kernel *_matches_derived theorems || Like inspecting a five-stage optical interfer"
     }
   ],
   "effectiveness": [
@@ -51452,7 +51472,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 76,
+    "activity_events": 80,
     "effectiveness_scored": 365
   },
   "by_module": {
