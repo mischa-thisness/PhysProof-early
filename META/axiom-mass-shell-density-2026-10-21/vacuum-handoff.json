@@ -1,0 +1,49 @@
+{
+  "task": "axiom-mass-shell-density-2026-10-21",
+  "continuation": "vacuum uniqueness retirement",
+  "source_commit": "2e921dbb414876b2c67748cbb5b41d71e4fcfe2a",
+  "predecessor": "20abf76337bca805e7407e46373c8bab4753df62",
+  "source_sha256": "637fcc2374ac53376403e06e30ffbbf68e6773ea13dc6f66d78ded8e90d6d32c",
+  "branch": "codex/axiom-mass-shell-density-2026-10-21",
+  "authored_paths": [
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+    "META/axiom-mass-shell-density-2026-10-21"
+  ],
+  "exact_retirement": "freeScalarField_vacuum_unique_axiom",
+  "preserved_type": true,
+  "full_predecessor_source_recovered_by_explicit_reversal": true,
+  "axiom_count_before": 7,
+  "axiom_count_after": 6,
+  "axioms_added": 0,
+  "dependency_tips": [
+    "a07bbbaf14d8318c4d9dfb9841e20041c2efdc16",
+    "00ffa31e8cff0927ff6f2bb0b625f9b57547a5a1"
+  ],
+  "validation": {
+    "receipt": "build33-result.json",
+    "log": "build33.log",
+    "jobs": 8325,
+    "unchanged_inputs": 885,
+    "exit_code": 0,
+    "scope": "standalone target wrapper build; combined full build and integration remain separate"
+  },
+  "evidence": [
+    "vacuum-report.md",
+    "vacuum-preservation.json",
+    "vacuum-independent-review.json",
+    "vacuum-census.json",
+    "vacuum-axiom-closures.json",
+    "vacuum-scans.json",
+    "vacuum-source-commit.log"
+  ],
+  "source_commit_hook_log_sha256": "d46ddc1b555bcfa76ee881f58031fe9f0421deeee627900f5b69a962087a97a9",
+  "remaining_model_axioms": [
+    "representation data",
+    "vacuum invariance",
+    "covariance",
+    "locality",
+    "joint spectral measure",
+    "spectral condition"
+  ],
+  "remaining_work": "Parent/designated integrator combined build, catalogue, dashboard, integration and publication; no further worker Scalar source changes planned for this batch."
+}
