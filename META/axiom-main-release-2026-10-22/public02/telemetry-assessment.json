@@ -1,0 +1,43 @@
+{
+  "scope": "Targeted read-only public network trace: dashboard, Atlas, Scalar covariance source viewer. No interception, production changes, or duplicate full browser suite.",
+  "trace_sha256": "404f6cbc01bddd9d07fe3f074112f6ab9ee6a6ca7bda98c3bb70b217bed3cf99",
+  "trace_started_utc": "2026-10-22T16:22:44.453Z",
+  "trace_finished_utc": "2026-10-22T16:22:54.902Z",
+  "observed_404_count": 3,
+  "observed_404_urls": [
+    "https://physproof.thisness.us/cdn-cgi/rum?"
+  ],
+  "response_count": 48,
+  "status_counts": {
+    "200": 42,
+    "302": 1,
+    "204": 1,
+    "304": 1,
+    "404": 3
+  },
+  "failed_request_count": 0,
+  "page_error_count": 0,
+  "functional_checks": [
+    {
+      "name": "dashboard",
+      "title": "PhysProof \u2014 Dependency Graph",
+      "url": "https://physproof.thisness.us/"
+    },
+    {
+      "name": "atlas",
+      "hash": "a856799f137d",
+      "gl": "webgl2",
+      "errors": [],
+      "nodes": 25977
+    },
+    {
+      "name": "source-viewer",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1656,
+      "rendered_line": "1656\nprivate theorem freeScalarField_covariance_axiom (m : \u211d) (hm : 0 < m) :"
+    }
+  ],
+  "assessment": "All three reproduced 404s are POSTs to the Cloudflare RUM telemetry endpoint, initiated by the Cloudflare Insights beacon. Telemetry collection fails for those requests. The observed dashboard, WebGL2 Atlas and Scalar source viewer remain functional; no requested application source or Atlas data asset returned an error in this trace.",
+  "limitation": "The earlier 138-check run recorded 33 console 404 messages without URLs. This short trace reproduces the symptom but cannot independently attribute every earlier message.",
+  "followup": "Optional separate hosting/Cloudflare telemetry configuration review; no application or proof-source change indicated by this trace."
+}
