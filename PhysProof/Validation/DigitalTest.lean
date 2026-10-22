@@ -485,13 +485,72 @@ theorem digital_s987_holometer_arm_variance_and_quadrature_matches_derived :
     norm_num at hx ⊢
     linarith [hx.2]
 
+/-- Surface area `A_P = 4π ℓ_P²` (in m²) of a sphere of radius one Planck length `ℓ_P`. -/
+noncomputable def digital_s991_planckSphereAreaSI : ℝ :=
+  4 * Real.pi * digital_val_planckLengthSqSI
+
+/-- **Planck-sphere area `4π ℓ_P² = 2 h G / c³` exact `π`-cancellation and SI enclosure match derived Planck scale.**
+    Proves that in the surface area `digital_s991_planckSphereAreaSI = 4π ℓ_P²` of a
+    Planck-radius sphere, the geometric `4π` factor cancels the `2π` in `ℏ = h / (2π)` to
+    yield the exact rational SI expression `2 h G / c³` (`∈ [3.2826 × 10⁻⁶⁹, 3.2827 × 10⁻⁶⁹]` m²),
+    alongside `PlanckLengthTest` consistency. -/
+theorem digital_s991_planck_sphere_area_pi_cancellation_matches_derived :
+    digital_s991_planckSphereAreaSI =
+      2 * ((662607015 / 10 ^ 42 : ℝ) * (66743 / 10 ^ 15)) / (299792458 : ℝ) ^ 3 ∧
+    digital_s991_planckSphereAreaSI ∈
+      Set.Icc (32826 / 10 ^ 73 : ℝ) (32827 / 10 ^ 73) ∧
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) := by
+  have hcancel :
+      digital_s991_planckSphereAreaSI =
+        2 * ((662607015 / 10 ^ 42 : ℝ) * (66743 / 10 ^ 15)) / (299792458 : ℝ) ^ 3 := by
+    have hpi : (Real.pi : ℝ) ≠ 0 := Real.pi_ne_zero
+    unfold digital_s991_planckSphereAreaSI digital_val_planckLengthSqSI
+    field_simp [hpi]
+    ring
+  refine ⟨hcancel, ?_, planckLengthTest_consistent⟩
+  rw [hcancel, Set.mem_Icc]
+  norm_num
+
+/-- **Holometer quadratic arm-length scaling, light-crossing variance identity, and `[3σ, 5σ]` Hogan bracket match derived holographic noise model.**
+    Proves that `digital_s987_holographicShearVarianceSq (k * L) = k² * digital_s987_holographicShearVarianceSq L`,
+    links spatial shear variance to Planck time squared via `digital_s987_holographicShearVarianceSq L = L² c² t_P²`,
+    brackets the `4.6σ` Hogan holographic-noise prediction strictly between `3σ` and `5σ` above the
+    Holometer null reading, and confirms `HolographicNoiseTest` and `PlanckLengthTest` consistency. -/
+theorem digital_s991_holometer_arm_scaling_and_snr_margin_matches_derived :
+    (∀ k L : ℝ,
+      digital_s987_holographicShearVarianceSq (k * L) =
+        k ^ 2 * digital_s987_holographicShearVarianceSq L) ∧
+    (∀ L : ℝ,
+      digital_s987_holographicShearVarianceSq L =
+        L ^ 2 * (299792458 : ℝ) ^ 2 * digital_s987_planckTimeSqSI) ∧
+    ((holometer_null_result.value : ℝ) + 3 * holometer_null_result.uncertainty <
+       (hogan_holographic_noise_prediction.value : ℝ) ∧
+     (hogan_holographic_noise_prediction.value : ℝ) <
+       (holometer_null_result.value : ℝ) + 5 * holometer_null_result.uncertainty) ∧
+    TestablePrediction.isConsistent (alpha := HolographicNoiseTest) ∧
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) := by
+  refine ⟨?_, ?_,
+          ⟨hogan_exclusion_exceeds_3sigma,
+           by norm_num [holometer_null_result, hogan_holographic_noise_prediction]⟩,
+          holometer_consistency,
+          planckLengthTest_consistent⟩
+  · intro k L
+    unfold digital_s987_holographicShearVarianceSq
+    ring
+  · intro L
+    unfold digital_s987_holographicShearVarianceSq digital_s987_planckTimeSqSI
+    ring
+
 #check digital_val_planckLengthSqSI
 #check digital_s987_planckTimeSqSI
 #check digital_s987_holographicShearVarianceSq
+#check digital_s991_planckSphereAreaSI
 #check digital_val_planck_scale_rescaled_matches_derived
 #check digital_val_holometer_hogan_exclusion_matches_derived
 #check digital_s987_planck_time_squared_matches_derived
 #check digital_s987_holometer_arm_variance_and_quadrature_matches_derived
+#check digital_s991_planck_sphere_area_pi_cancellation_matches_derived
+#check digital_s991_holometer_arm_scaling_and_snr_margin_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -509,6 +568,8 @@ assert_pure_kernel digital_val_planck_scale_rescaled_matches_derived
 assert_pure_kernel digital_val_holometer_hogan_exclusion_matches_derived
 assert_pure_kernel digital_s987_planck_time_squared_matches_derived
 assert_pure_kernel digital_s987_holometer_arm_variance_and_quadrature_matches_derived
+assert_pure_kernel digital_s991_planck_sphere_area_pi_cancellation_matches_derived
+assert_pure_kernel digital_s991_holometer_arm_scaling_and_snr_margin_matches_derived
 
 end PhysProof
 
