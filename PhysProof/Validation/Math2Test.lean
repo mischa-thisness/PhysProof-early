@@ -615,6 +615,58 @@ theorem math2_s991_order5_edge_expansion_ratio_and_igp24_matches_derived :
           by rw [Set.mem_Icc]; norm_num [etp_implication_edges],
           igp24_count_matches_slide⟩
 
+/-- **Complete-digraph vertex-partition identity `E(a+b) = E(a) + E(b) + 2ab` and order-`≤ 4` / order-`5` cross-order edge share (`67924527/489461650 ∈ [13.8%, 13.9%]`) match derived ETP graph counts.**
+    Proves that partitioning a complete implication digraph into vertex sets of size `a` and `b`
+    decomposes `math2_w5_directed_edges (a + b)` into `math2_w5_directed_edges a + math2_w5_directed_edges b + 2 * a * b`,
+    and that the `543,396,216` bidirectional cross-order edges between order-`≤ 4` (`4,694`) and
+    order-`5` (`57,882`) laws represent `67924527 / 489461650 ∈ [13.8%, 13.9%]` of the
+    `3,915,693,200` cumulative order-`≤ 5` directed edges, alongside `etp_edges_are_ordered_pairs`. -/
+theorem math2_s995_digraph_sum_split_and_cross_order_share_matches_derived :
+    (∀ a b : ℚ,
+      math2_w5_directed_edges (a + b) =
+        math2_w5_directed_edges a + math2_w5_directed_edges b + 2 * a * b) ∧
+    2 * etp_equational_laws.value * (etp_enumerated_laws_by_order[5] : ℚ) = 543396216 ∧
+    (543396216 : ℚ) / math2_w5_directed_edges (etp_enumerated_laws_by_order.sum : ℚ) =
+      67924527 / 489461650 ∧
+    (67924527 / 489461650 : ℚ) ∈ Set.Icc (138 / 1000 : ℚ) (139 / 1000) ∧
+    math2_w5_directed_edges etp_equational_laws.value = etp_implication_edges.value := by
+  refine ⟨?_,
+          by norm_num [etp_equational_laws, etp_enumerated_laws_by_order],
+          by norm_num [math2_w5_directed_edges, etp_enumerated_laws_by_order],
+          by rw [Set.mem_Icc]; norm_num,
+          etp_edges_are_ordered_pairs⟩
+  intro a b
+  unfold math2_w5_directed_edges
+  ring
+
+/-- **Even-order reflection-symmetry excess (`+2` at order 2, `+21` at order 4) over `math2_w5_odd_order_closed_form` and ETP-to-IGP24 scale ratio (`11014471/12500 ∈ [881, 882]`) match derived enumerations.**
+    Proves that at even operation orders `n = 2` and `n = 4` (where equal-order subtrees `m + m = 2m`
+    create reflection-fixed points), `math2_w5_odd_order_closed_form` evaluates to `37` and `4263`,
+    differing from the true enumerated counts `etp_enumerated_laws_by_order[2] = 39` and
+    `etp_enumerated_laws_by_order[4] = 4284` by `+2` and `+21`, while `etp_implication_edges.value / igp24_transitive_groups_degree24.value = 11014471 / 12500 ∈ [881, 882]`. -/
+theorem math2_s995_even_order_fixed_point_excess_and_igp24_ratio_matches_derived :
+    math2_w5_odd_order_closed_form 2 = 37 ∧
+    etp_enumerated_laws_by_order[2] - math2_w5_odd_order_closed_form 2 = 2 ∧
+    math2_w5_odd_order_closed_form 4 = 4263 ∧
+    etp_enumerated_laws_by_order[4] - math2_w5_odd_order_closed_form 4 = 21 ∧
+    etp_implication_edges.value / igp24_transitive_groups_degree24.value = 11014471 / 12500 ∧
+    (11014471 / 12500 : ℚ) ∈ Set.Icc (881 : ℚ) 882 := by
+  have hc3 : catalan 3 = 5 := by rw [catalan_eq_centralBinom_div]; decide
+  have hb4 : Nat.bell 4 = 15 := by simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
+  have hc5 : catalan 5 = 42 := by rw [catalan_eq_centralBinom_div]; decide
+  have hb6 : Nat.bell 6 = 203 := by simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
+  have h2 : math2_w5_odd_order_closed_form 2 = 37 := by
+    unfold math2_w5_odd_order_closed_form
+    rw [hc3, hb4]
+  have h4 : math2_w5_odd_order_closed_form 4 = 4263 := by
+    unfold math2_w5_odd_order_closed_form
+    rw [hc5, hb6]
+  refine ⟨h2, ?_, h4, ?_,
+          by norm_num [etp_implication_edges, igp24_transitive_groups_degree24],
+          by rw [Set.mem_Icc]; norm_num⟩
+  · rw [h2]; rfl
+  · rw [h4]; rfl
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (etp_edges_are_ordered_pairs)
@@ -631,6 +683,8 @@ theorem math2_s991_order5_edge_expansion_ratio_and_igp24_matches_derived :
 #check (math2_w6_edge_decomposition_and_pair_duality_matches_derived)
 #check (math2_s991_digraph_step_identity_and_order_growth_matches_derived)
 #check (math2_s991_order5_edge_expansion_ratio_and_igp24_matches_derived)
+#check (math2_s995_digraph_sum_split_and_cross_order_share_matches_derived)
+#check (math2_s995_even_order_fixed_point_excess_and_igp24_ratio_matches_derived)
 
 /-- Regression: all three records are exact counts. -/
 example : etp_equational_laws.uncertainty = 0 ∧ etp_implication_edges.uncertainty = 0 ∧
@@ -655,6 +709,8 @@ assert_pure_kernel math2_w6_catalan_tree_convolution_and_odd_orders_matches_deri
 assert_pure_kernel math2_w6_edge_decomposition_and_pair_duality_matches_derived
 assert_pure_kernel math2_s991_digraph_step_identity_and_order_growth_matches_derived
 assert_pure_kernel math2_s991_order5_edge_expansion_ratio_and_igp24_matches_derived
+assert_pure_kernel math2_s995_digraph_sum_split_and_cross_order_share_matches_derived
+assert_pure_kernel math2_s995_even_order_fixed_point_excess_and_igp24_ratio_matches_derived
 
 end PhysProof
 
@@ -676,6 +732,8 @@ assert_no_sorry math2_w6_catalan_tree_convolution_and_odd_orders_matches_derived
 assert_no_sorry math2_w6_edge_decomposition_and_pair_duality_matches_derived
 assert_no_sorry math2_s991_digraph_step_identity_and_order_growth_matches_derived
 assert_no_sorry math2_s991_order5_edge_expansion_ratio_and_igp24_matches_derived
+assert_no_sorry math2_s995_digraph_sum_split_and_cross_order_share_matches_derived
+assert_no_sorry math2_s995_even_order_fixed_point_excess_and_igp24_ratio_matches_derived
 assert_pure_kernel etp_edges_are_ordered_pairs
 assert_pure_kernel etp_over_22_million
 assert_pure_kernel igp24_count_matches_slide
@@ -691,6 +749,8 @@ assert_pure_kernel math2_w6_catalan_tree_convolution_and_odd_orders_matches_deri
 assert_pure_kernel math2_w6_edge_decomposition_and_pair_duality_matches_derived
 assert_pure_kernel math2_s991_digraph_step_identity_and_order_growth_matches_derived
 assert_pure_kernel math2_s991_order5_edge_expansion_ratio_and_igp24_matches_derived
+assert_pure_kernel math2_s995_digraph_sum_split_and_cross_order_share_matches_derived
+assert_pure_kernel math2_s995_even_order_fixed_point_excess_and_igp24_ratio_matches_derived
 end PhysProof
 -- ============================================================
 

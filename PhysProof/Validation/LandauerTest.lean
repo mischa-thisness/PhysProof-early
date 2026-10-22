@@ -788,11 +788,62 @@ theorem landauer_s991_rational_ln2_conversion_and_mutant_disjoint_matches_derive
   · exact Measurement.disjointFrom_of_upper_lt_lower _ _
       (by simp [sub_landauer_mutant, landauer_erasure_berut]; norm_num)
 
+/-- **Temperature linearity of `landauer_w5_jouleFloor` and liquid-nitrogen (`77 K`) Landauer erasure floor (`[736, 738] × 10⁻²⁴ J`) match derived bounds.**
+    Proves that the physical Joule Landauer floor `k_B T ln 2` is strictly additive in
+    temperature `T₁ + T₂`, that at the standard liquid-nitrogen boiling point `T = 77 K`
+    under exact SI Boltzmann constant `k_B = 1.380649 × 10⁻²³ J/K` it lies inside
+    `[736 × 10⁻²⁴, 738 × 10⁻²⁴]` J (`≈ 0.737 zJ`), and that `LandauerBerutTest` is consistent. -/
+theorem landauer_s995_temperature_linearity_and_liquid_nitrogen_floor_matches_derived :
+    (∀ kB T₁ T₂ : ℝ,
+      landauer_w5_jouleFloor kB (T₁ + T₂) =
+        landauer_w5_jouleFloor kB T₁ + landauer_w5_jouleFloor kB T₂) ∧
+    landauer_w5_jouleFloor (1380649 / 10 ^ 29) 77 ∈
+      Set.Icc (736 / 10 ^ 24 : ℝ) (738 / 10 ^ 24) ∧
+    landauerCompatible landauer_erasure_berut.value ∧
+    TestablePrediction.isConsistent (alpha := LandauerBerutTest) := by
+  have hlog_lo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hlog_hi : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
+  refine ⟨?_,
+          ?_,
+          by unfold landauerCompatible; norm_num [landauer_erasure_berut],
+          landauerBerutTest_consistent⟩
+  · intro kB T₁ T₂
+    unfold landauer_w5_jouleFloor
+    ring
+  · rw [Set.mem_Icc]
+    unfold landauer_w5_jouleFloor
+    constructor <;> linarith
+
+/-- **Heat-additivity of `landauer_w5_normalizedHeat`, Jun et al. Table I uncertainty conversion (`0.03 kT ∈ [0.043, 0.044] kT ln 2`), and two-experiment mean (`201/200`) match derived Landauer bounds.**
+    Proves that `landauer_w5_normalizedHeat` is linear in raw heat `q₁ + q₂`, that Jun et al.'s
+    Table I raw uncertainty `0.03 kT` converts at `ln 2 ≈ 0.693147` into `[0.043, 0.044] kT ln 2`
+    (rounding to `0.04`), and that the unweighted midpoint of Bérut (`1.02`) and Jun (`0.99`)
+    equals `201 / 200 = 1.005 kT ln 2`, satisfying `landauerCompatible` and `LandauerTest`. -/
+theorem landauer_s995_jun_table1_conversion_and_weighted_mean_matches_derived :
+    (∀ q₁ q₂ ln2 : ℚ,
+      landauer_w5_normalizedHeat (q₁ + q₂) ln2 =
+        landauer_w5_normalizedHeat q₁ ln2 + landauer_w5_normalizedHeat q₂ ln2) ∧
+    landauer_w5_normalizedHeat (3 / 100) (693147 / 1000000) ∈
+      Set.Icc (43 / 1000 : ℚ) (44 / 1000) ∧
+    (landauer_erasure_berut.value + landauer_erasure_jun.value) / 2 = 201 / 200 ∧
+    landauerCompatible ((landauer_erasure_berut.value + landauer_erasure_jun.value) / 2) ∧
+    TestablePrediction.isConsistent (alpha := LandauerTest) := by
+  refine ⟨?_,
+          by rw [Set.mem_Icc]; norm_num [landauer_w5_normalizedHeat],
+          by norm_num [landauer_erasure_berut, landauer_erasure_jun],
+          by unfold landauerCompatible; norm_num [landauer_erasure_berut, landauer_erasure_jun],
+          landauerTest_consistent⟩
+  intro q₁ q₂ ln2
+  unfold landauer_w5_normalizedHeat
+  ring
+
 #check landauer_w6_generalizedFloorKT
 #check landauer_w6_incomplete_erasure_entropy_and_bound_rule_matches_derived
 #check landauer_w6_nbit_scaling_and_overlap_matches_derived
 #check landauer_s991_incomplete_erasure_symmetry_and_cryogenic_matches_derived
 #check landauer_s991_rational_ln2_conversion_and_mutant_disjoint_matches_derived
+#check landauer_s995_temperature_linearity_and_liquid_nitrogen_floor_matches_derived
+#check landauer_s995_jun_table1_conversion_and_weighted_mean_matches_derived
 
 assert_pure_kernel berut_encoding_matches_derived
 assert_pure_kernel landauer_band_lower_edge_matches_derived
@@ -802,6 +853,8 @@ assert_pure_kernel landauer_w6_incomplete_erasure_entropy_and_bound_rule_matches
 assert_pure_kernel landauer_w6_nbit_scaling_and_overlap_matches_derived
 assert_pure_kernel landauer_s991_incomplete_erasure_symmetry_and_cryogenic_matches_derived
 assert_pure_kernel landauer_s991_rational_ln2_conversion_and_mutant_disjoint_matches_derived
+assert_pure_kernel landauer_s995_temperature_linearity_and_liquid_nitrogen_floor_matches_derived
+assert_pure_kernel landauer_s995_jun_table1_conversion_and_weighted_mean_matches_derived
 
 end PhysProof
 

@@ -159,6 +159,56 @@ theorem met_det_s991_herald_outcomes_and_variance_gap_matches_derived :
     by norm_num [clickProbability, responseGain],
     nagataVisibilityTest_consistent⟩
 
+/-- Derived accepted-herald conditional bit-weight recovery (`3/8` click, `5/8` no-click), three-outcome normalization (`= 1`), and `1/8`-registration discarded-resource control (`1/2`). -/
+theorem met_det_s995_herald_conditional_and_discarded_resource_matches_derived :
+    heraldWeight (3/8) (1/2) (some true) /
+      (∑ c : Bool, heraldWeight (3/8) (1/2) (some c)) = 3 / 8 ∧
+    heraldWeight (3/8) (1/2) (some false) /
+      (∑ c : Bool, heraldWeight (3/8) (1/2) (some c)) = 5 / 8 ∧
+    (∑ o : Option Bool, heraldWeight (3/8) (1/2) o) = 1 ∧
+    heraldInformationPerPhoton 4 1 1 (1/8) 0 = 1 / 2 ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  have hcond_t := herald_conditional (3/8) (1/2) (by norm_num) true
+  have hcond_f := herald_conditional (3/8) (1/2) (by norm_num) false
+  refine ⟨?_, ?_, herald_weight_sum (3/8) (1/2),
+          discarded_trial_resource_control.2.2.2.2, nagataSensitivityTest_consistent⟩
+  · rw [hcond_t]; norm_num [bitWeight]
+  · rw [hcond_f]; norm_num [bitWeight]
+
+/-- Derived optimal-phase 50%-registration herald Fisher information bounds (`[169/200, 17161/20000]`) and universal click-vs-herald information inequality across all phases and dark rates. -/
+theorem met_det_s995_optimal_phase_herald_enclosure_and_click_deficit_matches_derived :
+    (169 / 200 : ℝ) ≤
+      heraldInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2)
+        (optimalPhase 4 (3/4) (nagata_four_photon_visibility.value : ℝ)) ∧
+    heraldInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2)
+        (optimalPhase 4 (3/4) (nagata_four_photon_visibility.value : ℝ)) ≤
+      17161 / 20000 ∧
+    (∀ dark phi : ℝ, 0 ≤ dark → dark ≤ 1 →
+      observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) dark phi ≤
+        heraldInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) phi) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  have hv : (nagata_four_photon_visibility.value : ℝ) = 41 / 50 := by
+    norm_num [nagata_four_photon_visibility]
+  have hopt_eq :
+      informationPerPhoton 4 (3/4) (41/50) (optimalPhase 4 (3/4) (41/50)) =
+        maximumInformation 4 (3/4) (41/50) :=
+    information_at_optimal_phase 4 (3/4) (41/50)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have hbds := optimized_central_information_bounds
+  refine ⟨?_, ?_, ?_, nagataVisibilityTest_consistent⟩
+  · rw [hv, herald_information_per_incident_photon, hopt_eq]
+    linarith [hbds.1]
+  · rw [hv, herald_information_per_incident_photon, hopt_eq]
+    linarith [hbds.2]
+  · intro dark phi hd0 hd1
+    obtain ⟨hp, hp1⟩ := event_probability_regular 4 (3/4)
+      (nagata_four_photon_visibility.value : ℝ) phi
+      (by norm_num) (by norm_num)
+      (by norm_num [nagata_four_photon_visibility]) (by norm_num [nagata_four_photon_visibility])
+    rw [herald_information_per_incident_photon]
+    exact observed_information_le_registration 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+      (1/2) dark phi hp hp1 (by norm_num) (by norm_num) hd0 hd1
+
 #check recorded_visibility_half_registration_below_benchmark
 #check metrology_half_registration_ceiling_matches_derived
 #check metrology_registration_loss_matches_derived
@@ -168,6 +218,8 @@ theorem met_det_s991_herald_outcomes_and_variance_gap_matches_derived :
 #check met_det_s987_herald_quadrature_and_coincidence_weight_matches_derived
 #check met_det_s991_perfect_vs_dark_and_noisy_channel_matches_derived
 #check met_det_s991_herald_outcomes_and_variance_gap_matches_derived
+#check met_det_s995_herald_conditional_and_discarded_resource_matches_derived
+#check met_det_s995_optimal_phase_herald_enclosure_and_click_deficit_matches_derived
 example : observedInformationPerPhoton 4 (3/4) (41/50) (1/2) 0 0 < 1 :=
   ideal_advantage_and_loss_counterexample.2 0
 assert_pure_kernel half_registration_information_bound
@@ -181,4 +233,6 @@ assert_pure_kernel met_det_s987_quadrature_loss_channel_exact_matches_derived
 assert_pure_kernel met_det_s987_herald_quadrature_and_coincidence_weight_matches_derived
 assert_pure_kernel met_det_s991_perfect_vs_dark_and_noisy_channel_matches_derived
 assert_pure_kernel met_det_s991_herald_outcomes_and_variance_gap_matches_derived
+assert_pure_kernel met_det_s995_herald_conditional_and_discarded_resource_matches_derived
+assert_pure_kernel met_det_s995_optimal_phase_herald_enclosure_and_click_deficit_matches_derived
 end PhysProof.MetrologyDetectionBridge

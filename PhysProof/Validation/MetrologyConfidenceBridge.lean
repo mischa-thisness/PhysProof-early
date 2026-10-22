@@ -214,6 +214,50 @@ theorem met_conf_s991_central_coverage_500_and_tail_bound_matches_derived :
   · rw [frequency_mse (detectorProbability 0) 16 (by norm_num), central_calibration.1]
     norm_num
 
+/-- Derived 16-trial all-no-click sample probability (`(13/16)^16`), empirical frequency (`0`), event-mass complement identity at 500 trials, and wrong-calibration exclusion control. -/
+theorem met_conf_s995_all_false_sample16_weight_and_complement_matches_derived :
+    weight (detectorProbability 0) 16 (constantSample 16 false) = (13 / 16 : ℝ) ^ 16 ∧
+    frequency 16 (constantSample 16 false) = 0 ∧
+    (∀ E : Sample 500 → Prop,
+      eventMass (detectorProbability 0) 500 E +
+        eventMass (detectorProbability 0) 500 (fun s => ¬ E s) = 1) ∧
+    (0 : ℝ) ∉ confidenceSet (fun _ => 0) Set.univ 10 (1 / 10) 0
+      (constantSample 10 true) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  refine ⟨?_, ?_,
+          fun E => eventMass_complement (detectorProbability 0) 500 E,
+          wrong_calibration_control.1,
+          nagataVisibilityTest_consistent⟩
+  · rw [central_calibration.1]
+    norm_num [weight, constantSample, bitWeight]
+  · simp [frequency, count_constant]
+
+/-- Derived 1000-trial 97.5% (`39/40`) finite-sample Chebyshev confidence coverage across `phaseBranch` and exact phase-branch inversion at `φ = π/24` (`detectorProbability (π/24) = 423/1600`). -/
+theorem met_conf_s995_thousand_trial_coverage_and_midpoint_fringe_matches_derived :
+    (∀ truth ∈ phaseBranch,
+      (39 / 40 : ℝ) ≤ eventMass (detectorProbability truth) 1000
+        (fun s => truth ∈ confidenceSet detectorProbability phaseBranch 1000 (1 / 10) (1 / 100) s)) ∧
+    (Real.pi / 24) ∈ phaseBranch ∧
+    detectorProbability (Real.pi / 24) = 423 / 1600 ∧
+    inversePhase (423 / 1600) = Real.pi / 24 ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  have hpi24 : (Real.pi / 24) ∈ phaseBranch := by
+    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
+  have hp_pi24 : detectorProbability (Real.pi / 24) = 423 / 1600 := by
+    rw [nominal_fringe (Real.pi / 24),
+        show 4 * (Real.pi / 24) = Real.pi / 6 by ring,
+        Real.sin_pi_div_six]
+    norm_num
+  refine ⟨?_, hpi24, hp_pi24, ?_, nagataSensitivityTest_consistent⟩
+  · intro truth htruth
+    have hcov := calibrated_coverage (detectorProbability truth) truth
+      (1 / 10) (1 / 100) detectorProbability phaseBranch 1000 (by norm_num)
+      (probability_regular truth).1.le (probability_regular truth).2.le
+      (by norm_num) htruth (by norm_num)
+    linarith
+  · rw [← hp_pi24]
+    exact branch_inverse (Real.pi / 24) hpi24
+
 example : (19/20 : ℝ) ≤ eventMass (3/16) 500
     (fun s => (0 : ℝ) ∈ confidenceSet detectorProbability phaseBranch 500 (1/10) (1/100) s) := by
   have h0 : (0 : ℝ) ∈ phaseBranch := by
@@ -232,6 +276,8 @@ example : 0 < weight (detectorProbability 0) 16 sample16 := sample16_positive
 #check met_conf_s987_calibrated_500_tolerance_and_sample16_matches_derived
 #check met_conf_s991_branch_endpoint_inversion_and_fringe_span_matches_derived
 #check met_conf_s991_central_coverage_500_and_tail_bound_matches_derived
+#check met_conf_s995_all_false_sample16_weight_and_complement_matches_derived
+#check met_conf_s995_thousand_trial_coverage_and_midpoint_fringe_matches_derived
 assert_pure_kernel nominal_fringe
 assert_pure_kernel branch_angle
 assert_pure_kernel branch_inverse
@@ -251,4 +297,6 @@ assert_pure_kernel met_conf_s987_branch_injectivity_and_fringe_endpoints_matches
 assert_pure_kernel met_conf_s987_calibrated_500_tolerance_and_sample16_matches_derived
 assert_pure_kernel met_conf_s991_branch_endpoint_inversion_and_fringe_span_matches_derived
 assert_pure_kernel met_conf_s991_central_coverage_500_and_tail_bound_matches_derived
+assert_pure_kernel met_conf_s995_all_false_sample16_weight_and_complement_matches_derived
+assert_pure_kernel met_conf_s995_thousand_trial_coverage_and_midpoint_fringe_matches_derived
 end PhysProof.MetrologyConfidenceBridge
