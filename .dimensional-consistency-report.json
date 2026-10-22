@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T04:12:44.046018+00:00",
+  "generated": "2026-10-22T05:35:56.982133+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -558,6 +558,59 @@
       "statement_preview": "(landauer_erasure_berut.value : \u211d) < (mandelstam_tamm_saturation_coefficient.value : \u211d)"
     },
     {
+      "decl": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 957,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: brain_power_W [power], cognitive_cycle_s [time_]",
+      "tags": [
+        "power",
+        "time_"
+      ],
+      "statement_preview": "(cog_arch_w12_energy_per_cycle_J brain_power_W.value cognitive_cycle_s.value = 1 \u2227 cog_arch_w12_energy_per_cycle_J (brain_power_W.value - brain_power_W.uncertainty) cognitive_cycle_s.value = 9 / 10 \u2227 "
+    },
+    {
+      "decl": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 957,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: brain_neuron_count [dimensionless], brain_power_W [power] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "power"
+      ],
+      "statement_preview": "(cog_arch_w12_power_per_neuron_W brain_power_W.value brain_neuron_count.value = 2 / 8610000000 \u2227 cog_arch_w12_power_per_neuron_W brain_power_W.value brain_neuron_count.value \u2208 Set.Icc (232 / 10 ^ 12 :"
+    },
+    {
+      "decl": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 957,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: brain_power_W [power], cognitive_cycle_s [time_], landauer_energy_310K_J [energy]",
+      "tags": [
+        "energy",
+        "power",
+        "time_"
+      ],
+      "statement_preview": "cog_arch_w12_energy_per_cycle_J brain_power_W.value cognitive_cycle_s.value / landauer_energy_310K_J.value \u2208 Set.Icc (3370 / 10 * 10 ^ 18 : \u211a) (3371 / 10 * 10 ^ 18)"
+    },
+    {
+      "decl": "bh_w12_m87_mass_inversion_and_interval_enclosure_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+      "line": 725,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: m87_bh_mass [energy], m87_shadow_diameter [dimensionless]",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "bh_w12_m87InferredMassFromShadow_1e9Msun (m87_shadow_diameter.value : \u211d) \u2208 m87_bh_mass.interval"
+    },
+    {
       "decl": "gw250114_initial_area_within_band_on_mass_box",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
       "line": 325,
@@ -608,6 +661,32 @@
         "mass_"
       ],
       "statement_preview": "(\u2200 m\u2081 : \u211d, 52 \u2264 m\u2081 \u2192 \u2200 m\u2082 \u2208 gw250114_secondary_mass.interval, (gw250114_final_area.value : \u211d) < schwarzschildHorizonArea (m\u2081 * gw250114_gmSunOverC2_km) + schwarzschildHorizonArea (m\u2082 * gw250114_gmSunO"
+    },
+    {
+      "decl": "gwmass_w12_equal_mass_area_decomposition_and_excess_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+      "line": 763,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_initial_total_area [area], gw250114_primary_mass [mass_], gw250114_secondary_mass [mass_]",
+      "tags": [
+        "area",
+        "mass_"
+      ],
+      "statement_preview": "gwmass_w12_equalMassLimitArea_km2 ((gw250114_primary_mass.value : \u211d) + (gw250114_secondary_mass.value : \u211d)) \u2208 gw250114_initial_total_area.interval"
+    },
+    {
+      "decl": "gwmass_w12_zero_loss_merger_area_and_cross_term_gain_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+      "line": 838,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_final_area [area], gw250114_primary_mass [mass_], gw250114_secondary_mass [mass_]",
+      "tags": [
+        "area",
+        "mass_"
+      ],
+      "statement_preview": "(gw250114_final_area.value : \u211d) < gwmass_w12_mergedNoLossArea_km2 (gw250114_primary_mass.value : \u211d) (gw250114_secondary_mass.value : \u211d)"
     },
     {
       "decl": "gw250114_qnm_220_damping_cycles_matches_derived",
@@ -675,6 +754,32 @@
       "statement_preview": "ringdown_w5_qnmCycles (gw250114_f_220.value : \u211d) (gw250114_tau_220.value : \u211d) * ringdown_w4_wavePeriod (gw250114_f_220.value : \u211d) = (gw250114_tau_220.value : \u211d)"
     },
     {
+      "decl": "gw250114_qnm_220_quality_factor_and_fractional_precision_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 650,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_f_220 [frequency], gw250114_tau_220 [time_]",
+      "tags": [
+        "frequency",
+        "time_"
+      ],
+      "statement_preview": "ringdown_w12_qualityFactor (gw250114_f_220.value : \u211d) (gw250114_tau_220.value : \u211d) \u2208 Set.Icc (3234 / 1000 : \u211d) (3235 / 1000)"
+    },
+    {
+      "decl": "gw250114_qnm_220_quality_factor_and_fractional_precision_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 650,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_f_220 [frequency], gw250114_tau_220 [time_]",
+      "tags": [
+        "frequency",
+        "time_"
+      ],
+      "statement_preview": "(ringdown_w12_relativeUncertainty gw250114_f_220.value gw250114_f_220.uncertainty = 51 / 2517 \u2227 ringdown_w12_relativeUncertainty gw250114_f_220.value gw250114_f_220.uncertainty \u2208 Set.Icc (20 / 1000 : "
+    },
+    {
       "decl": "proton_mass_chain_exact_gap",
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
       "line": 612,
@@ -738,6 +843,32 @@
         "energy"
       ],
       "statement_preview": "|proton_electron_mass_ratio.value * electron_mass_mev.value - proton_mass_mev.value| < proton_mass_mev.uncertainty"
+    },
+    {
+      "decl": "fc_s990_alpha_shift_gap_and_rydberg_invariance_matches_derived",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 879,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: alpha_inverse_codata2022 [dimensionless], electron_mass_mev [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "rydbergEnergy_derived_eV * alpha_inverse_codata2022.value ^ 2 = (electron_mass_mev.value * 1000000) / 2"
+    },
+    {
+      "decl": "mutation_w12_pull_hierarchy_and_band_margin_reversal_matches_derived",
+      "file": "PhysProof/Validation/MutationTest.lean",
+      "line": 502,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: alpha_inverse_codata2022 [dimensionless], alpha_inverse_mutant [dimensionless], alpha_s_5sigma_high [dimensionless], alpha_s_mz [dimensionless], z_boson_mass [energy], z_mass_mutant [energy]",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "(mutation_w4_sigma_offset alpha_s_5sigma_high.value alpha_s_mz.value alpha_s_mz.uncertainty < mutation_w4_sigma_offset alpha_inverse_mutant.value alpha_inverse_codata2022.value alpha_inverse_codata202"
     },
     {
       "decl": "lamb_1s_residual_brackets",
@@ -1768,15 +1899,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 19157,
+    "statements_scanned": 19235,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 158,
+    "findings_total": 168,
     "by_severity": {
-      "medium": 50,
-      "high": 33,
+      "medium": 52,
+      "high": 41,
       "informational": 75
     },
-    "gating_findings": 33
+    "gating_findings": 41
   }
 }
