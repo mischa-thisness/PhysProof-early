@@ -336,6 +336,80 @@ theorem hawk_rad_s991_area_surplus_and_slack_margin_matches_derived :
     rw [Set.mem_Icc]
     constructor <;> linarith [hbr.1, hbr.2, hE.1, hE.2]
 
+/-- **Hawking mass-energy partition and GW150914 remnant and radiated mass fractions.**
+    Proves that `radiatedEnergyBound m₁ m₂ + hawk_rad_s987_minRemnantMass m₁ m₂ = m₁ + m₂`
+    and `(m₁ + m₂ - radiatedEnergyBound m₁ m₂)² = m₁² + m₂²` for all `m₁, m₂ : ℝ`, evaluates
+    the GW150914 observed remnant mass fraction `62.2 / (36 + 29) = 311 / 325 ∈ [0.956, 0.957]`
+    and radiated energy fraction `3.0 / (36 + 29) = 3 / 65 ∈ [0.046, 0.047]`, and confirms
+    `HawkingRadiatedEnergyTest` consistency. -/
+theorem hawk_rad_s995_mass_conservation_and_remnant_fraction_matches_derived :
+    (∀ m₁ m₂ : ℝ,
+      radiatedEnergyBound m₁ m₂ + hawk_rad_s987_minRemnantMass m₁ m₂ = m₁ + m₂ ∧
+      (m₁ + m₂ - radiatedEnergyBound m₁ m₂) ^ 2 = m₁ ^ 2 + m₂ ^ 2) ∧
+    (gw150914_final_mass.value : ℝ) /
+      ((gw150914_primary_initial_mass.value : ℝ) + gw150914_secondary_initial_mass.value) =
+        311 / 325 ∧
+    (311 / 325 : ℝ) ∈ Set.Icc (956 / 1000 : ℝ) (957 / 1000) ∧
+    (gw150914_energy_radiated.value : ℝ) /
+      ((gw150914_primary_initial_mass.value : ℝ) + gw150914_secondary_initial_mass.value) =
+        3 / 65 ∧
+    (3 / 65 : ℝ) ∈ Set.Icc (46 / 1000 : ℝ) (47 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := HawkingRadiatedEnergyTest) := by
+  refine ⟨?_,
+          by norm_num [gw150914_final_mass, gw150914_primary_initial_mass,
+                       gw150914_secondary_initial_mass],
+          by rw [Set.mem_Icc]; norm_num,
+          by norm_num [gw150914_energy_radiated, gw150914_primary_initial_mass,
+                       gw150914_secondary_initial_mass],
+          by rw [Set.mem_Icc]; norm_num,
+          hawkingRadiatedEnergyTest_consistent⟩
+  intro m₁ m₂
+  unfold radiatedEnergyBound hawk_rad_s987_minRemnantMass
+  refine ⟨by ring, ?_⟩
+  have hsub : m₁ + m₂ - (m₁ + m₂ - Real.sqrt (m₁ ^ 2 + m₂ ^ 2)) =
+      Real.sqrt (m₁ ^ 2 + m₂ ^ 2) := by ring
+  rw [hsub, Real.sq_sqrt (by positivity)]
+
+/-- **Schwarzschild horizon area quadratic scaling and GW150914 area growth factor.**
+    Proves that `schwarzschildHorizonArea (k * m) = k² * schwarzschildHorizonArea m` and that
+    the minimum-remnant mass `√(m₁² + m₂²)` saturates horizon-area additivity
+    `A(√(m₁² + m₂²)) = A(m₁) + A(m₂)`, evaluates the GW150914 central horizon-area growth ratio
+    `62.2² / (36² + 29²) = 96721 / 53425 ∈ [1.81, 1.82]`, brackets `mf² ∈ [3422.25, 4342.81]`
+    across `gw150914_final_mass.interval`, and certifies `HawkingRadiatedEnergyTest` consistency. -/
+theorem hawk_rad_s995_horizon_area_scaling_and_irreducible_ratio_matches_derived :
+    (∀ k m : ℝ, schwarzschildHorizonArea (k * m) = k ^ 2 * schwarzschildHorizonArea m) ∧
+    (∀ m₁ m₂ : ℝ,
+      schwarzschildHorizonArea (hawk_rad_s987_minRemnantMass m₁ m₂) =
+        schwarzschildHorizonArea m₁ + schwarzschildHorizonArea m₂) ∧
+    (gw150914_final_mass.value : ℝ) ^ 2 /
+      ((gw150914_primary_initial_mass.value : ℝ) ^ 2 +
+       (gw150914_secondary_initial_mass.value : ℝ) ^ 2) = 96721 / 53425 ∧
+    (96721 / 53425 : ℝ) ∈ Set.Icc (181 / 100 : ℝ) (182 / 100) ∧
+    (∀ mf ∈ gw150914_final_mass.interval,
+      mf ^ 2 ∈ Set.Icc (342225 / 100 : ℝ) (434281 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := HawkingRadiatedEnergyTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [gw150914_final_mass, gw150914_primary_initial_mass,
+                       gw150914_secondary_initial_mass],
+          by rw [Set.mem_Icc]; norm_num,
+          ?_,
+          hawkingRadiatedEnergyTest_consistent⟩
+  · intro k m
+    unfold schwarzschildHorizonArea schwarzschildRadius
+    ring
+  · intro m₁ m₂
+    unfold schwarzschildHorizonArea schwarzschildRadius hawk_rad_s987_minRemnantMass
+    have hsq : (2 * Real.sqrt (m₁ ^ 2 + m₂ ^ 2)) ^ 2 =
+        4 * (Real.sqrt (m₁ ^ 2 + m₂ ^ 2)) ^ 2 := by ring
+    rw [hsq, Real.sq_sqrt (by positivity)]
+    ring
+  · intro mf hmf
+    rw [Measurement.interval, Set.mem_Icc] at hmf
+    simp only [gw150914_final_mass] at hmf
+    norm_num at hmf
+    rw [Set.mem_Icc]
+    constructor <;> nlinarith [hmf.1, hmf.2]
+
 #check radiatedEnergy_le_of_mass_area
 #check hawkingRadiatedEnergyTest_consistent
 #check radiatedEnergyBound_equal_mass
@@ -348,6 +422,8 @@ theorem hawk_rad_s991_area_surplus_and_slack_margin_matches_derived :
 #check hawk_rad_s987_min_remnant_mass_and_horizon_area_matches_derived
 #check hawk_rad_s991_symmetry_and_chirp_product_matches_derived
 #check hawk_rad_s991_area_surplus_and_slack_margin_matches_derived
+#check hawk_rad_s995_mass_conservation_and_remnant_fraction_matches_derived
+#check hawk_rad_s995_horizon_area_scaling_and_irreducible_ratio_matches_derived
 example : (3 : ℝ) ≤ radiatedEnergyBound 36 29 := by
   have h := gw150914_energy_endpoint_le_bound (m₁ := 36) (m₂ := 29)
     (by norm_num) (by norm_num)
@@ -365,4 +441,6 @@ assert_pure_kernel hawk_rad_s987_conjugate_identity_and_efficiency_matches_deriv
 assert_pure_kernel hawk_rad_s987_min_remnant_mass_and_horizon_area_matches_derived
 assert_pure_kernel hawk_rad_s991_symmetry_and_chirp_product_matches_derived
 assert_pure_kernel hawk_rad_s991_area_surplus_and_slack_margin_matches_derived
+assert_pure_kernel hawk_rad_s995_mass_conservation_and_remnant_fraction_matches_derived
+assert_pure_kernel hawk_rad_s995_horizon_area_scaling_and_irreducible_ratio_matches_derived
 end PhysProof.Holography

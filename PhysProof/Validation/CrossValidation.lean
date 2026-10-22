@@ -680,13 +680,77 @@ theorem xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived :
   · rw [Measurement.interval, Set.mem_Icc]
     simp [glueball_0mp]; norm_num
 
+/-- **Standard Model Higgs quartic self-coupling `λ = m_H² / (2 v²)` and electroweak boson mass sum.**
+    Proves the exact factorization `mH² / (2 v²) = (1 / 2) * (mH / v)²`, brackets the PDG
+    Higgs-to-VEV mass ratio `m_H / v = 12525 / 24622 ∈ [0.508, 0.509]` and tree-level Higgs
+    quartic self-coupling `λ ∈ [0.129, 0.130]`, evaluates the total electroweak boson mass sum
+    `m_W + m_Z + m_H = 296.7978 ∈ [296.79, 296.80]` GeV, and confirms `HiggsMassTest`,
+    `WBosonMassTest`, and `ZBosonMassTest` consistency. -/
+theorem xval_s995_higgs_quartic_vev_ratio_and_electroweak_sum_matches_derived :
+    (∀ mH v : ℝ, v ≠ 0 →
+      mH ^ 2 / (2 * v ^ 2) = (1 / 2) * (mH / v) ^ 2) ∧
+    (higgs_mass_combined.value : ℝ) / higgs_vev.value = 12525 / 24622 ∧
+    (12525 / 24622 : ℝ) ∈ Set.Icc (508 / 1000 : ℝ) (509 / 1000) ∧
+    (higgs_mass_combined.value : ℝ) ^ 2 / (2 * (higgs_vev.value : ℝ) ^ 2) ∈
+      Set.Icc (129 / 1000 : ℝ) (130 / 1000) ∧
+    ((w_boson_mass_cms.value : ℝ) + z_boson_mass_pdg.value + higgs_mass_combined.value) ∈
+      Set.Icc (29679 / 100 : ℝ) (29680 / 100) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) := by
+  refine ⟨?_,
+          by norm_num [higgs_mass_combined, higgs_vev],
+          by rw [Set.mem_Icc]; norm_num,
+          by rw [Set.mem_Icc]; norm_num [higgs_mass_combined, higgs_vev],
+          by rw [Set.mem_Icc]; norm_num [w_boson_mass_cms, z_boson_mass_pdg, higgs_mass_combined],
+          higgsMassTest_consistent,
+          wBosonMassTest_consistent,
+          zBosonMassTest_consistent⟩
+  intro mH v hv
+  field_simp [hv]
+
+/-- **Standard Model `M_Z` inverse gauge-coupling gaps and lattice glueball level-splitting ratio.**
+    Proves the additive gap identity `(a₁ - a₂) + (a₂ - a₃) = a₁ - a₃`, brackets the empirical
+    `M_Z`-scale inverse gauge-coupling splittings `α₁⁻¹ - α₂⁻¹ = 29.43 ∈ [29.4, 29.5]`,
+    `α₂⁻¹ - α₃⁻¹ = 21.095 ∈ [21.0, 21.1]`, and `α₁⁻¹ - α₃⁻¹ = 50.525 ∈ [50.5, 50.6]`,
+    and shows that the lattice QCD `0++ → 2++` glueball excitation gap (`0.68` GeV) is exactly
+    `4` times the `2++ → 0-+` splitting (`0.17` GeV) alongside `AsymptoticFreedomTest` and
+    `GlueballMassGapTest` consistency. -/
+theorem xval_s995_sm_inverse_coupling_gaps_and_glueball_splitting_matches_derived :
+    (∀ a1 a2 a3 : ℝ, (a1 - a2) + (a2 - a3) = a1 - a3) ∧
+    ((alpha1_inv_mz.value : ℝ) - alpha2_inv_mz.value) ∈
+      Set.Icc (294 / 10 : ℝ) (295 / 10) ∧
+    ((alpha2_inv_mz.value : ℝ) - alpha3_inv_mz.value) ∈
+      Set.Icc (210 / 10 : ℝ) (211 / 10) ∧
+    ((alpha1_inv_mz.value : ℝ) - alpha3_inv_mz.value) ∈
+      Set.Icc (505 / 10 : ℝ) (506 / 10) ∧
+    ((glueball_2pp.value : ℝ) - glueball_0pp.value = 68 / 100 ∧
+     (glueball_0mp.value : ℝ) - glueball_2pp.value = 17 / 100 ∧
+     ((glueball_2pp.value : ℝ) - glueball_0pp.value) /
+       ((glueball_0mp.value : ℝ) - glueball_2pp.value) = 4) ∧
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) ∧
+    TestablePrediction.isConsistent (alpha := GlueballMassGapTest) := by
+  refine ⟨fun a1 a2 a3 => by ring,
+          by rw [Set.mem_Icc]; norm_num [alpha1_inv_mz, alpha2_inv_mz],
+          by rw [Set.mem_Icc]; norm_num [alpha2_inv_mz, alpha3_inv_mz],
+          by rw [Set.mem_Icc]; norm_num [alpha1_inv_mz, alpha3_inv_mz],
+          ⟨by norm_num [glueball_2pp, glueball_0pp],
+           by norm_num [glueball_0mp, glueball_2pp],
+           by norm_num [glueball_2pp, glueball_0pp, glueball_0mp]⟩,
+          asymptoticFreedomTest_consistent,
+          glueballMassGapTest_consistent⟩
+
 #check xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived
 #check xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived
 #check xval_s991_electroweak_mass_ratios_and_gaps_matches_derived
 #check xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived
+#check xval_s995_higgs_quartic_vev_ratio_and_electroweak_sum_matches_derived
+#check xval_s995_sm_inverse_coupling_gaps_and_glueball_splitting_matches_derived
 assert_pure_kernel xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived
 assert_pure_kernel xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived
 assert_pure_kernel xval_s991_electroweak_mass_ratios_and_gaps_matches_derived
 assert_pure_kernel xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived
+assert_pure_kernel xval_s995_higgs_quartic_vev_ratio_and_electroweak_sum_matches_derived
+assert_pure_kernel xval_s995_sm_inverse_coupling_gaps_and_glueball_splitting_matches_derived
 
 end PhysProof

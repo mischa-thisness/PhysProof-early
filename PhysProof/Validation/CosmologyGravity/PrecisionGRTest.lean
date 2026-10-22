@@ -701,6 +701,68 @@ theorem pgr_s991_gw_upper_lag_and_quadrupole_band_matches_derived :
     rw [Set.mem_Icc]
     constructor <;> linarith [hx.1, hx.2]
 
+/-- PPN light-deflection factor `(1 + γ) / 2` governing solar gravitational lensing. -/
+noncomputable def pgr_s995_ppnDeflectionFactor (γ : ℝ) : ℝ :=
+  (1 + γ) / 2
+
+/-- **PPN light-deflection equivalence and β-elimination between perihelion and Nordtvedt factors.**
+    Proves that `pgr_s995_ppnDeflectionFactor γ = ppnShapiroFactor (γ - 1)` and that eliminating
+    `β` between the 1PN perihelion factor `(2 + 2γ - β) / 3` and the Nordtvedt parameter
+    `4β - γ - 3` yields `12 * pgr_w5_perihelionFactor γ β + pgr_w5_nordtvedtParameter γ β = 7γ + 5`,
+    evaluates this invariant at the Cassini and LLR central values inside `[12, 12.0002]`, and
+    certifies `PPNGammaTest` and `PPNBetaTest` consistency. -/
+theorem pgr_s995_deflection_perihelion_nordtvedt_elimination_matches_derived :
+    (∀ γ : ℝ, pgr_s995_ppnDeflectionFactor γ = ppnShapiroFactor (γ - 1)) ∧
+    (∀ γ β : ℝ,
+      12 * pgr_w5_perihelionFactor γ β + pgr_w5_nordtvedtParameter γ β = 7 * γ + 5) ∧
+    12 * pgr_w5_perihelionFactor (ppn_gamma.value : ℝ) (ppn_beta.value : ℝ) +
+      pgr_w5_nordtvedtParameter (ppn_gamma.value : ℝ) (ppn_beta.value : ℝ) = 12000147 / 1000000 ∧
+    (12000147 / 1000000 : ℝ) ∈ Set.Icc (12 : ℝ) (120002 / 10000) ∧
+    TestablePrediction.isConsistent (alpha := PPNGammaTest) ∧
+    TestablePrediction.isConsistent (alpha := PPNBetaTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [pgr_w5_perihelionFactor, pgr_w5_nordtvedtParameter, ppn_gamma, ppn_beta],
+          by rw [Set.mem_Icc]; norm_num,
+          ppnGammaTest_consistent,
+          ppnBetaTest_consistent⟩
+  · intro γ
+    unfold pgr_s995_ppnDeflectionFactor ppnShapiroFactor
+    ring
+  · intro γ β
+    unfold pgr_w5_perihelionFactor pgr_w5_nordtvedtParameter
+    ring
+
+/-- **GW170817 10-second emission-delay fractional speed span and Hulse–Taylor quadrupole deficit.**
+    Proves that `pgr_s987_gwFractionalSpeedBound (Δt₁ - Δt₂) D` is linear in the arrival-time
+    difference, brackets the full 10-second GW170817 emission-window fractional speed span at
+    `D = 26` Mpc inside `[3.7 × 10⁻¹⁵, 3.8 × 10⁻¹⁵]`, and bounds the Hulse–Taylor `1σ`
+    fractional deficit `1 - r ∈ [0.0001, 0.0033]` alongside `HulseTaylorTest` and `GWSpeedTest`
+    consistency. -/
+theorem pgr_s995_hulse_taylor_deficit_and_gw_lag_window_matches_derived :
+    (∀ Δt₁ Δt₂ D : ℚ,
+      pgr_s987_gwFractionalSpeedBound (Δt₁ - Δt₂) D =
+        pgr_s987_gwFractionalSpeedBound Δt₁ D - pgr_s987_gwFractionalSpeedBound Δt₂ D) ∧
+    pgr_s987_gwFractionalSpeedBound 10 (26 * 30857 * 10 ^ 18) ∈
+      Set.Icc (37 / 10 ^ 16 : ℚ) (38 / 10 ^ 16) ∧
+    (∀ r ∈ hulse_taylor_ratio.interval,
+      1 - r ∈ Set.Icc (1 / 10000 : ℝ) (33 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := HulseTaylorTest) ∧
+    TestablePrediction.isConsistent (alpha := GWSpeedTest) := by
+  refine ⟨?_,
+          by rw [Set.mem_Icc]; norm_num [pgr_s987_gwFractionalSpeedBound],
+          ?_,
+          hulseTaylorTest_consistent,
+          gwSpeedTest_consistent⟩
+  · intro Δt₁ Δt₂ D
+    unfold pgr_s987_gwFractionalSpeedBound
+    ring
+  · intro r hr
+    rw [Measurement.interval, Set.mem_Icc] at hr
+    simp only [hulse_taylor_ratio] at hr
+    norm_num at hr
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hr.1, hr.2]
+
 example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
   pgr_w5_nordtvedt_ppn_matches_derived.1
 
@@ -709,6 +771,7 @@ example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
 #check pgr_w5_perihelionFactor
 #check pgr_s987_betaFromGammaNordtvedt
 #check pgr_s987_gwFractionalSpeedBound
+#check pgr_s995_ppnDeflectionFactor
 #check cassini_ppn_null_matches_derived
 #check cassini_shapiro_factor_matches_derived
 #check pgr_w5_nordtvedt_ppn_matches_derived
@@ -717,6 +780,8 @@ example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
 #check pgr_s987_hulse_taylor_and_gw_lighttravel_matches_derived
 #check pgr_s991_shapiro_perihelion_inversion_and_overlap_matches_derived
 #check pgr_s991_gw_upper_lag_and_quadrupole_band_matches_derived
+#check pgr_s995_deflection_perihelion_nordtvedt_elimination_matches_derived
+#check pgr_s995_hulse_taylor_deficit_and_gw_lag_window_matches_derived
 
 assert_pure_kernel cassini_ppn_null_matches_derived
 assert_pure_kernel cassini_shapiro_factor_matches_derived
@@ -726,5 +791,7 @@ assert_pure_kernel pgr_s987_ppn_syzygy_and_sep_beta_matches_derived
 assert_pure_kernel pgr_s987_hulse_taylor_and_gw_lighttravel_matches_derived
 assert_pure_kernel pgr_s991_shapiro_perihelion_inversion_and_overlap_matches_derived
 assert_pure_kernel pgr_s991_gw_upper_lag_and_quadrupole_band_matches_derived
+assert_pure_kernel pgr_s995_deflection_perihelion_nordtvedt_elimination_matches_derived
+assert_pure_kernel pgr_s995_hulse_taylor_deficit_and_gw_lag_window_matches_derived
 
 end PhysProof
