@@ -1,0 +1,1938 @@
+Merge made by the 'ort' strategy.
+ META/axiom-fock-cyclicity-2026-10-21/build.py      |    15 +
+ .../build01-inputs.json                            |   878 +
+ .../build01-result.json                            |    15 +
+ META/axiom-fock-cyclicity-2026-10-21/build01.log   |  1075 +
+ .../build01.log.exit                               |     1 +
+ .../build01.log.target                             |     1 +
+ .../build02-inputs.json                            |   878 +
+ .../build02-result.json                            |    15 +
+ META/axiom-fock-cyclicity-2026-10-21/build02.log   |  1079 +
+ .../build02.log.exit                               |     1 +
+ .../build02.log.target                             |     1 +
+ .../build03-inputs.json                            |   878 +
+ .../build03-result.json                            |    15 +
+ META/axiom-fock-cyclicity-2026-10-21/build03.log   |  1066 +
+ .../build03.log.exit                               |     1 +
+ .../build03.log.target                             |     1 +
+ .../build04-inputs.json                            |   878 +
+ .../build04-result.json                            |    15 +
+ META/axiom-fock-cyclicity-2026-10-21/build04.log   |  1090 +
+ .../build04.log.exit                               |     1 +
+ .../build04.log.target                             |     1 +
+ .../build05-inputs.json                            |   878 +
+ .../build05-result.json                            |    15 +
+ META/axiom-fock-cyclicity-2026-10-21/build05.log   |  1116 +
+ .../build05.log.exit                               |     1 +
+ .../build05.log.target                             |     1 +
+ .../build06-inputs.json                            |   878 +
+ .../build06-result.json                            |    15 +
+ META/axiom-fock-cyclicity-2026-10-21/build06.log   |  1067 +
+ .../build06.log.exit                               |     1 +
+ .../build06.log.target                             |     1 +
+ .../build07-inputs.json                            |   878 +
+ .../build07-result.json                            |    15 +
+ META/axiom-fock-cyclicity-2026-10-21/build07.log   |  1115 +
+ .../build07.log.exit                               |     1 +
+ .../build07.log.target                             |     1 +
+ .../build08-inputs.json                            |   878 +
+ .../build08-result.json                            |    15 +
+ META/axiom-fock-cyclicity-2026-10-21/build08.log   |  1075 +
+ .../build08.log.exit                               |     1 +
+ .../build08.log.target                             |     1 +
+ .../build09-inputs.json                            |   878 +
+ .../build09-result.json                            |    15 +
+ META/axiom-fock-cyclicity-2026-10-21/build09.log   |  1075 +
+ .../build09.log.exit                               |     1 +
+ .../build09.log.target                             |     1 +
+ .../build10-inputs.json                            |   878 +
+ .../build10-result.json                            |    15 +
+ META/axiom-fock-cyclicity-2026-10-21/build10.log   |  1075 +
+ .../build10.log.exit                               |     1 +
+ .../build10.log.target                             |     1 +
+ .../claim-check.json                               |     5 +
+ .../detect-axiom-discharge.json                    |     6 +
+ .../detect-axiom-discharge.stderr.txt              |     0
+ .../detect-conditional-form.json                   |    16 +
+ .../detect-conditional-form.stderr.txt             |     0
+ .../detect-exfalso-vacuous.json                    |     6 +
+ .../detect-exfalso-vacuous.stderr.txt              |     0
+ .../detect-vacuous.json                            |     6 +
+ .../detect-vacuous.stderr.txt                      |     0
+ .../independent-review.json                        |    18 +
+ .../preservation.json                              |     9 +
+ META/axiom-fock-cyclicity-2026-10-21/report.md     |    90 +
+ .../scoped-scans.json                              |    26 +
+ .../scratch/scans/FockCyclicity.lean               |   528 +
+ .../scratch/scans/FockSpaceAdded.lean              |    59 +
+ META/axiom-fock-cyclicity-2026-10-21/setup.json    |    10 +
+ .../axiom-mass-shell-density-2026-10-21/.gitignore |     1 +
+ META/axiom-mass-shell-density-2026-10-21/build.py  |    15 +
+ .../build01-inputs.json                            |   878 +
+ .../build01-result.json                            |    15 +
+ .../build01.log                                    |    11 +
+ .../build01.log.exit                               |     1 +
+ .../build01.log.target                             |     1 +
+ .../build02-inputs.json                            |   878 +
+ .../build02-result.json                            |    15 +
+ .../build02.log                                    |  5221 ++
+ .../build02.log.exit                               |     1 +
+ .../build02.log.target                             |     1 +
+ .../build03-inputs.json                            |   878 +
+ .../build03-result.json                            |    15 +
+ .../build03.log                                    |  5248 ++
+ .../build03.log.exit                               |     1 +
+ .../build03.log.target                             |     1 +
+ .../build04-inputs.json                            |   878 +
+ .../build04-result.json                            |    15 +
+ .../build04.log                                    |  5249 ++
+ .../build04.log.exit                               |     1 +
+ .../build04.log.target                             |     1 +
+ .../build05-inputs.json                            |   878 +
+ .../build05-result.json                            |    15 +
+ .../build05.log                                    |  5235 ++
+ .../build05.log.exit                               |     1 +
+ .../build05.log.target                             |     1 +
+ .../build06-inputs.json                            |   878 +
+ .../build06-result.json                            |    15 +
+ .../build06.log                                    |  5220 ++
+ .../build06.log.exit                               |     1 +
+ .../build06.log.target                             |     1 +
+ .../build07-inputs.json                            |   881 +
+ .../build07-result.json                            |    15 +
+ .../build07.log                                    |  5317 ++
+ .../build07.log.exit                               |     1 +
+ .../build07.log.target                             |     1 +
+ .../build08-inputs.json                            |   881 +
+ .../build08-result.json                            |    15 +
+ .../build08.log                                    |  5295 ++
+ .../build08.log.exit                               |     1 +
+ .../build08.log.target                             |     1 +
+ .../build09-inputs.json                            |   881 +
+ .../build09-result.json                            |    15 +
+ .../build09.log                                    |  5289 ++
+ .../build09.log.exit                               |     1 +
+ .../build09.log.target                             |     1 +
+ .../build10-inputs.json                            |   881 +
+ .../build10-result.json                            |    15 +
+ .../build10.log                                    |  5285 ++
+ .../build10.log.exit                               |     1 +
+ .../build10.log.target                             |     1 +
+ .../build11-inputs.json                            |   881 +
+ .../build11-result.json                            |    15 +
+ .../build11.log                                    |  5279 ++
+ .../build11.log.exit                               |     1 +
+ .../build11.log.target                             |     1 +
+ .../build12-inputs.json                            |   883 +
+ .../build12-result.json                            |    15 +
+ .../build12.log                                    |  5329 ++
+ .../build12.log.exit                               |     1 +
+ .../build12.log.target                             |     1 +
+ .../build13-inputs.json                            |   883 +
+ .../build13-result.json                            |    15 +
+ .../build13.log                                    |  5329 ++
+ .../build13.log.exit                               |     1 +
+ .../build13.log.target                             |     1 +
+ .../build14-inputs.json                            |   883 +
+ .../build14-result.json                            |    15 +
+ .../build14.log                                    |  5359 ++
+ .../build14.log.exit                               |     1 +
+ .../build14.log.target                             |     1 +
+ .../build15-inputs.json                            |   883 +
+ .../build15-result.json                            |    15 +
+ .../build15.log                                    |  5329 ++
+ .../build15.log.exit                               |     1 +
+ .../build15.log.target                             |     1 +
+ .../build16-inputs.json                            |   883 +
+ .../build16-result.json                            |    15 +
+ .../build16.log                                    |  5338 ++
+ .../build16.log.exit                               |     1 +
+ .../build16.log.target                             |     1 +
+ .../build17-inputs.json                            |   883 +
+ .../build17-result.json                            |    15 +
+ .../build17.log                                    |  5338 ++
+ .../build17.log.exit                               |     1 +
+ .../build17.log.target                             |     1 +
+ .../build18-inputs.json                            |   883 +
+ .../build18-result.json                            |    15 +
+ .../build18.log                                    |  5338 ++
+ .../build18.log.exit                               |     1 +
+ .../build18.log.target                             |     1 +
+ .../build19-inputs.json                            |   883 +
+ .../build19-result.json                            |    15 +
+ .../build19.log                                    |  5462 ++
+ .../build19.log.exit                               |     1 +
+ .../build19.log.target                             |     1 +
+ .../build20-inputs.json                            |   883 +
+ .../build20-result.json                            |    15 +
+ .../build20.log                                    |  5338 ++
+ .../build20.log.exit                               |     1 +
+ .../build20.log.target                             |     1 +
+ .../build21-inputs.json                            |   885 +
+ .../build21-result.json                            |    15 +
+ .../build21.log                                    |  5432 ++
+ .../build21.log.exit                               |     1 +
+ .../build21.log.target                             |     1 +
+ .../build22-inputs.json                            |   885 +
+ .../build22-result.json                            |    15 +
+ .../build22.log                                    |  5442 ++
+ .../build22.log.exit                               |     1 +
+ .../build22.log.target                             |     1 +
+ .../build23-inputs.json                            |   885 +
+ .../build23-result.json                            |    15 +
+ .../build23.log                                    |  5463 ++
+ .../build23.log.exit                               |     1 +
+ .../build23.log.target                             |     1 +
+ .../build24-inputs.json                            |   885 +
+ .../build24-result.json                            |    15 +
+ .../build24.log                                    |  5426 ++
+ .../build24.log.exit                               |     1 +
+ .../build24.log.target                             |     1 +
+ .../build25-inputs.json                            |   885 +
+ .../build25-result.json                            |    15 +
+ .../build25.log                                    |  5412 ++
+ .../build25.log.exit                               |     1 +
+ .../build25.log.target                             |     1 +
+ .../build26-inputs.json                            |   885 +
+ .../build26-result.json                            |    15 +
+ .../build26.log                                    |  5417 ++
+ .../build26.log.exit                               |     1 +
+ .../build26.log.target                             |     1 +
+ .../build27-inputs.json                            |   885 +
+ .../build27-result.json                            |    15 +
+ .../build27.log                                    |  5412 ++
+ .../build27.log.exit                               |     1 +
+ .../build27.log.target                             |     1 +
+ .../build28-inputs.json                            |   887 +
+ .../build28-result.json                            |    15 +
+ .../build28.log                                    |  5471 ++
+ .../build28.log.exit                               |     1 +
+ .../build28.log.target                             |     1 +
+ .../build29-inputs.json                            |   887 +
+ .../build29-result.json                            |    15 +
+ .../build29.log                                    |  5484 ++
+ .../build29.log.exit                               |     1 +
+ .../build29.log.target                             |     1 +
+ .../build30-inputs.json                            |   887 +
+ .../build30-result.json                            |    15 +
+ .../build30.log                                    |  5444 ++
+ .../build30.log.exit                               |     1 +
+ .../build30.log.target                             |     1 +
+ .../build31-inputs.json                            |   887 +
+ .../build31-result.json                            |    15 +
+ .../build31.log                                    |  5449 ++
+ .../build31.log.exit                               |     1 +
+ .../build31.log.target                             |     1 +
+ .../build32-inputs.json                            |   887 +
+ .../build32-result.json                            |    15 +
+ .../build32.log                                    |  5446 ++
+ .../build32.log.exit                               |     1 +
+ .../build32.log.target                             |     1 +
+ .../build33-inputs.json                            |   887 +
+ .../build33-result.json                            |    15 +
+ .../build33.log                                    |  5459 ++
+ .../build33.log.exit                               |     1 +
+ .../build33.log.target                             |     1 +
+ .../claim-check.json                               |     5 +
+ .../continuation-axiom-closures.json               |    47 +
+ .../continuation-census.json                       |    11 +
+ .../continuation-claim-check.json                  |     5 +
+ .../continuation-dependencies.json                 |    15 +
+ .../continuation-detect-axiom-discharge.json       |     6 +
+ .../continuation-detect-axiom-discharge.stderr.txt |     0
+ .../continuation-detect-conditional-form.json      |    16 +
+ ...continuation-detect-conditional-form.stderr.txt |     0
+ .../continuation-detect-exfalso-vacuous.json       |     6 +
+ .../continuation-detect-exfalso-vacuous.stderr.txt |     0
+ .../continuation-detect-vacuous.json               |     6 +
+ .../continuation-detect-vacuous.stderr.txt         |     0
+ .../continuation-independent-review.json           |     9 +
+ .../continuation-preservation-final.json           |    13 +
+ .../continuation-preservation07.json               |    13 +
+ .../continuation-report.md                         |   107 +
+ .../continuation-scans.json                        |    26 +
+ .../continuation-scans/ScalarAdoption.lean.txt     |   124 +
+ .../detect-axiom-discharge.json                    |     6 +
+ .../detect-axiom-discharge.stderr.txt              |     0
+ .../detect-conditional-form.json                   |    16 +
+ .../detect-conditional-form.stderr.txt             |     0
+ .../detect-exfalso-vacuous.json                    |     6 +
+ .../detect-exfalso-vacuous.stderr.txt              |     0
+ .../detect-vacuous.json                            |     6 +
+ .../detect-vacuous.stderr.txt                      |     0
+ .../independent-review.json                        |    19 +
+ .../preservation.json                              |    10 +
+ META/axiom-mass-shell-density-2026-10-21/report.md |    96 +
+ .../scoped-scans.json                              |    26 +
+ .../axiom-mass-shell-density-2026-10-21/setup.json |    15 +
+ .../translations-axiom-closures.json               |    51 +
+ .../translations-census.json                       |    21 +
+ .../translations-detect-axiom-discharge.json       |     6 +
+ .../translations-detect-axiom-discharge.stderr     |     0
+ .../translations-detect-conditional-form.json      |    16 +
+ .../translations-detect-conditional-form.stderr    |     0
+ .../translations-detect-exfalso-vacuous.json       |     6 +
+ .../translations-detect-exfalso-vacuous.stderr     |     0
+ .../translations-detect-vacuous.json               |     6 +
+ .../translations-detect-vacuous.stderr             |     0
+ .../translations-frontier.json                     |     7 +
+ .../translations-group-checkpoint.json             |    10 +
+ .../translations-handoff.json                      |    15 +
+ .../translations-independent-review.json           |     9 +
+ .../translations-preservation.json                 |    11 +
+ .../translations-report.md                         |    42 +
+ .../translations-scan-source.lean.txt              |   377 +
+ .../translations-scans.json                        |    30 +
+ .../translations-source-commit.log                 |   122 +
+ .../unitarity-axiom-closures.json                  |    53 +
+ .../unitarity-census.json                          |    11 +
+ .../unitarity-commit.log                           |    74 +
+ .../unitarity-dependencies.json                    |    11 +
+ .../unitarity-detect-axiom-discharge.json          |     6 +
+ .../unitarity-detect-axiom-discharge.stderr.txt    |     0
+ .../unitarity-detect-conditional-form.json         |    16 +
+ .../unitarity-detect-conditional-form.stderr.txt   |     0
+ .../unitarity-detect-exfalso-vacuous.json          |     6 +
+ .../unitarity-detect-exfalso-vacuous.stderr.txt    |     0
+ .../unitarity-detect-vacuous.json                  |     6 +
+ .../unitarity-detect-vacuous.stderr.txt            |     0
+ .../unitarity-final-dependency.json                |     6 +
+ .../unitarity-independent-review.json              |    11 +
+ .../unitarity-merge-914b5b02.log                   |    52 +
+ .../unitarity-merge-c772b8d7.log                   |    78 +
+ .../unitarity-merge-final-lift.log                 |     8 +
+ .../unitarity-preservation.json                    |     8 +
+ .../unitarity-push-source.log                      |     6 +
+ .../unitarity-report.md                            |    37 +
+ .../unitarity-scan-source.lean.txt                 |    57 +
+ .../unitarity-scans.json                           |    26 +
+ .../unitary-borel-review.json                      |    17 +
+ .../vacuum-adapter-checkpoint.json                 |    10 +
+ .../vacuum-axiom-closures.json                     |    26 +
+ .../vacuum-census.json                             |    19 +
+ .../vacuum-detect-axiom-discharge.json             |     6 +
+ .../vacuum-detect-axiom-discharge.stderr           |     0
+ .../vacuum-detect-conditional-form.json            |    16 +
+ .../vacuum-detect-conditional-form.stderr          |     0
+ .../vacuum-detect-exfalso-vacuous.json             |     6 +
+ .../vacuum-detect-exfalso-vacuous.stderr           |     0
+ .../vacuum-detect-vacuous.json                     |     6 +
+ .../vacuum-detect-vacuous.stderr                   |     0
+ .../vacuum-handoff.json                            |    49 +
+ .../vacuum-independent-review.json                 |    12 +
+ .../vacuum-preservation.json                       |     9 +
+ .../vacuum-report.md                               |    41 +
+ .../vacuum-scan-source.lean.txt                    |   191 +
+ .../vacuum-scans.json                              |    30 +
+ .../vacuum-source-commit.log                       |   101 +
+ .../verify-continuation-preservation.py            |    35 +
+ .../verify-translations-preservation.py            |    42 +
+ .../verify-unitarity-preservation.py               |    29 +
+ .../verify-vacuum-preservation.py                  |    27 +
+ .../.gitignore                                     |     2 +
+ .../atlas-manifest.json                            |     1 +
+ .../atlas-report.json                              |  1323 +
+ .../atlas-roundtrip01.log                          |   130 +
+ .../atlas01.log                                    |    43 +
+ .../axiom-census-remaining.json                    |   710 +
+ .../axiom-census.json                              |    50 +
+ .../axiom-stratification.json                      |  5457 ++
+ .../browser-check.cjs                              |    90 +
+ .../browser01.log                                  |     8 +
+ .../browser01/six-browser-check.json               |    30 +
+ .../browser02.log                                  |    53 +
+ .../browser02/six-atlas-G\342\202\202.png"         |   Bin 0 -> 600747 bytes
+ .../browser02/six-atlas-Spin10.instGroup.png       |   Bin 0 -> 623999 bytes
+ .../six-atlas-Spin10.instTopologicalSpace.png      |   Bin 0 -> 633030 bytes
+ .../browser02/six-atlas-Spin10.png                 |   Bin 0 -> 636963 bytes
+ .../six-atlas-instGroupG\342\202\202.png"          |   Bin 0 -> 598840 bytes
+ ...ix-atlas-instTopologicalSpaceG\342\202\202.png" |   Bin 0 -> 612928 bytes
+ .../browser02/six-browser-check.json               |   386 +
+ .../browser02/six-build-receipt-dialog.png         |   Bin 0 -> 330918 bytes
+ .../browser02/six-real-atlas.png                   |   Bin 0 -> 683110 bytes
+ .../browser02/six-real-axiom-ledger.png            |   Bin 0 -> 226340 bytes
+ .../browser02/six-real-dashboard.png               |   Bin 0 -> 592857 bytes
+ .../browser02/six-source-G\342\202\202.png"        |   Bin 0 -> 356265 bytes
+ .../browser02/six-source-Spin10.instGroup.png      |   Bin 0 -> 356878 bytes
+ .../six-source-Spin10.instTopologicalSpace.png     |   Bin 0 -> 364792 bytes
+ .../browser02/six-source-Spin10.png                |   Bin 0 -> 359848 bytes
+ .../six-source-instGroupG\342\202\202.png"         |   Bin 0 -> 354434 bytes
+ ...x-source-instTopologicalSpaceG\342\202\202.png" |   Bin 0 -> 359593 bytes
+ .../build-lineage.json                             | 35291 +++++++++++
+ .../dashboard-build01.log                          |    26 +
+ .../dashboard-validation.json                      |   153 +
+ .../eight/atlas-manifest.json                      |     1 +
+ .../eight/atlas-report.json                        |  1323 +
+ .../eight/atlas-roundtrip01.log                    |   130 +
+ .../eight/atlas01.log                              |    43 +
+ .../eight/axiom-census-remaining.json              |   698 +
+ .../eight/axiom-census.json                        |    62 +
+ .../eight/axiom-stratification.json                |  5417 ++
+ .../eight/browser-check.cjs                        |    93 +
+ .../eight/browser01.log                            |    67 +
+ .../eight/browser01/eight-atlas-G\342\202\202.png" |   Bin 0 -> 601873 bytes
+ .../browser01/eight-atlas-Spin10.instGroup.png     |   Bin 0 -> 625005 bytes
+ .../eight-atlas-Spin10.instTopologicalSpace.png    |   Bin 0 -> 633573 bytes
+ .../eight/browser01/eight-atlas-Spin10.png         |   Bin 0 -> 637521 bytes
+ ...as-freeScalarField_poincareRep_domain_axiom.png |   Bin 0 -> 667327 bytes
+ ...atlas-freeScalarField_poincareRep_mul_axiom.png |   Bin 0 -> 662567 bytes
+ .../eight-atlas-instGroupG\342\202\202.png"        |   Bin 0 -> 599704 bytes
+ ...ht-atlas-instTopologicalSpaceG\342\202\202.png" |   Bin 0 -> 613411 bytes
+ .../eight/browser01/eight-browser-check.json       |   490 +
+ .../eight/browser01/eight-build-receipt-dialog.png |   Bin 0 -> 331874 bytes
+ .../eight/browser01/eight-real-atlas.png           |   Bin 0 -> 684313 bytes
+ .../eight/browser01/eight-real-axiom-ledger.png    |   Bin 0 -> 226580 bytes
+ .../eight/browser01/eight-real-dashboard.png       |   Bin 0 -> 592820 bytes
+ .../browser01/eight-source-G\342\202\202.png"      |   Bin 0 -> 356315 bytes
+ .../browser01/eight-source-Spin10.instGroup.png    |   Bin 0 -> 357071 bytes
+ .../eight-source-Spin10.instTopologicalSpace.png   |   Bin 0 -> 364972 bytes
+ .../eight/browser01/eight-source-Spin10.png        |   Bin 0 -> 360052 bytes
+ ...ce-freeScalarField_poincareRep_domain_axiom.png |   Bin 0 -> 426581 bytes
+ ...ource-freeScalarField_poincareRep_mul_axiom.png |   Bin 0 -> 424368 bytes
+ .../eight-source-instGroupG\342\202\202.png"       |   Bin 0 -> 354655 bytes
+ ...t-source-instTopologicalSpaceG\342\202\202.png" |   Bin 0 -> 359818 bytes
+ .../eight/build-lineage.json                       | 35241 +++++++++++
+ .../eight/census.log                               |     3 +
+ .../eight/dashboard-build01.log                    |    26 +
+ .../eight/dashboard-validation.json                |   195 +
+ .../eight/final-evidence.log                       |    16 +
+ .../eight/final-evidence.py                        |    13 +
+ .../eight/finish-build.log                         |    16 +
+ .../eight/finish-build.py                          |    69 +
+ .../eight/full-build-start.json                    |     7 +
+ .../eight/full-build01-result.json                 |   895 +
+ .../eight/full-build01.log                         | 58464 ++++++++++++++++++
+ .../eight/full-build01.log.exit                    |     1 +
+ .../eight/full-build01.log.target                  |     0
+ .../eight/independent-build-review.json            |    27 +
+ .../eight/js01.log                                 |     6 +
+ .../eight/outcome-capsule.json                     |    29 +
+ .../eight/payload01-result.json                    |    10 +
+ .../eight/payload01.log                            |   299 +
+ .../eight/prepare-snapshot.py                      |    88 +
+ .../eight/preview-process.json                     |     7 +
+ .../eight/report.md                                |    89 +
+ .../eight/scan-census.py                           |    48 +
+ .../eight/seed-lineage.json                        |  3532 ++
+ .../eight/server01.log                             |     1 +
+ .../eight/smoke01.log                              |    29 +
+ .../eight/snapshot-before.json                     |  4024 ++
+ .../eight/standalone-unitary-build01.log           |  6929 +++
+ .../eight/write-report.py                          |   104 +
+ .../eleven/atlas-manifest.json                     |     1 +
+ .../eleven/atlas-report.json                       |  1323 +
+ .../eleven/atlas-roundtrip01.log                   |   130 +
+ .../eleven/atlas01.log                             |    43 +
+ .../eleven/axiom-census-remaining.json             |   680 +
+ .../eleven/axiom-census.json                       |    80 +
+ .../eleven/axiom-stratification.json               |  5357 ++
+ .../eleven/browser-check.cjs                       |    97 +
+ .../eleven/browser01.log                           |    88 +
+ .../browser01/eleven-atlas-G\342\202\202.png"      |   Bin 0 -> 601487 bytes
+ .../browser01/eleven-atlas-Spin10.instGroup.png    |   Bin 0 -> 624717 bytes
+ .../eleven-atlas-Spin10.instTopologicalSpace.png   |   Bin 0 -> 633563 bytes
+ .../eleven/browser01/eleven-atlas-Spin10.png       |   Bin 0 -> 637343 bytes
+ ...tlas-freeScalarField_energyMomentumOp_axiom.png |   Bin 0 -> 657325 bytes
+ ...as-freeScalarField_poincareRep_domain_axiom.png |   Bin 0 -> 668039 bytes
+ ...atlas-freeScalarField_poincareRep_mul_axiom.png |   Bin 0 -> 663003 bytes
+ ...s-freeScalarField_poincareRep_unitary_axiom.png |   Bin 0 -> 669390 bytes
+ ...reeScalarField_translations_generated_axiom.png |   Bin 0 -> 680593 bytes
+ .../eleven-atlas-instGroupG\342\202\202.png"       |   Bin 0 -> 599342 bytes
+ ...en-atlas-instTopologicalSpaceG\342\202\202.png" |   Bin 0 -> 613184 bytes
+ .../eleven/browser01/eleven-browser-check.json     |   648 +
+ .../browser01/eleven-build-receipt-dialog.png      |   Bin 0 -> 331920 bytes
+ .../eleven/browser01/eleven-real-atlas.png         |   Bin 0 -> 685911 bytes
+ .../eleven/browser01/eleven-real-axiom-ledger.png  |   Bin 0 -> 225951 bytes
+ .../eleven/browser01/eleven-real-dashboard.png     |   Bin 0 -> 592912 bytes
+ .../browser01/eleven-source-G\342\202\202.png"     |   Bin 0 -> 356267 bytes
+ .../browser01/eleven-source-Spin10.instGroup.png   |   Bin 0 -> 356892 bytes
+ .../eleven-source-Spin10.instTopologicalSpace.png  |   Bin 0 -> 364842 bytes
+ .../eleven/browser01/eleven-source-Spin10.png      |   Bin 0 -> 359844 bytes
+ ...urce-freeScalarField_energyMomentumOp_axiom.png |   Bin 0 -> 380235 bytes
+ ...ce-freeScalarField_poincareRep_domain_axiom.png |   Bin 0 -> 426448 bytes
+ ...ource-freeScalarField_poincareRep_mul_axiom.png |   Bin 0 -> 418724 bytes
+ ...e-freeScalarField_poincareRep_unitary_axiom.png |   Bin 0 -> 435764 bytes
+ ...reeScalarField_translations_generated_axiom.png |   Bin 0 -> 395256 bytes
+ .../eleven-source-instGroupG\342\202\202.png"      |   Bin 0 -> 354441 bytes
+ ...n-source-instTopologicalSpaceG\342\202\202.png" |   Bin 0 -> 359595 bytes
+ .../eleven/build-lineage.json                      | 35398 +++++++++++
+ .../eleven/component-submissions.json              |     8 +
+ .../eleven/dashboard-build01.log                   |    26 +
+ .../eleven/dashboard-validation.json               |   260 +
+ .../eleven/final-evidence.py                       |    13 +
+ .../eleven/finish-build.py                         |    69 +
+ .../eleven/finish-build01.log                      |    16 +
+ .../eleven/full-build-start.json                   |     7 +
+ .../eleven/full-build01-result.json                |   899 +
+ .../eleven/full-build01.log                        | 58547 ++++++++++++++++++
+ .../eleven/full-build01.log.exit                   |     1 +
+ .../eleven/full-build01.log.target                 |     0
+ .../eleven/independent-build-review.json           |    31 +
+ .../eleven/integrator-catalogue-annotations.json   |     9 +
+ .../eleven/integrator-catalogue-annotations.patch  |    82 +
+ .../eleven/js01.log                                |     6 +
+ .../eleven/outcome-capsule.json                    |    22 +
+ .../eleven/payload01-result.json                   |    10 +
+ .../eleven/payload01.log                           |   296 +
+ .../eleven/prepare-snapshot.py                     |    88 +
+ .../eleven/preview-process.json                    |    14 +
+ .../eleven/receipt-path-repair.json                |    27 +
+ .../eleven/report.md                               |   106 +
+ .../eleven/scan-census.py                          |    48 +
+ .../eleven/seed-lineage.json                       |  3552 ++
+ .../eleven/server01.log                            |     1 +
+ .../eleven/setup.json                              |    25 +
+ .../eleven/smoke01.log                             |    29 +
+ .../eleven/snapshot-before.json                    |  4002 ++
+ .../eleven/standalone-unitary-build01.log          |  6929 +++
+ .../eleven/write-report.py                         |   142 +
+ .../final-evidence.log                             |   120 +
+ .../final-evidence.py                              |    13 +
+ .../finish-build.py                                |    68 +
+ .../full-build-start.json                          |     7 +
+ .../full-build01-result.json                       |   892 +
+ .../full-build01.log                               | 58404 ++++++++++++++++++
+ .../full-build01.log.exit                          |     1 +
+ .../full-build01.log.target                        |     0
+ .../independent-build-review.json                  |    25 +
+ .../js01.log                                       |     6 +
+ .../js02.log                                       |     6 +
+ .../nine/atlas-manifest.json                       |     1 +
+ .../nine/atlas-report.json                         |  1323 +
+ .../nine/atlas-roundtrip01.log                     |   130 +
+ .../nine/atlas01.log                               |    43 +
+ .../nine/axiom-census-remaining.json               |   692 +
+ .../nine/axiom-census.json                         |    68 +
+ .../nine/axiom-stratification.json                 |  5397 ++
+ .../nine/browser-check.cjs                         |    94 +
+ .../nine/browser01.log                             |    74 +
+ .../nine/browser01/nine-atlas-G\342\202\202.png"   |   Bin 0 -> 601978 bytes
+ .../nine/browser01/nine-atlas-Spin10.instGroup.png |   Bin 0 -> 624985 bytes
+ .../nine-atlas-Spin10.instTopologicalSpace.png     |   Bin 0 -> 633692 bytes
+ .../nine/browser01/nine-atlas-Spin10.png           |   Bin 0 -> 637482 bytes
+ ...as-freeScalarField_poincareRep_domain_axiom.png |   Bin 0 -> 667764 bytes
+ ...atlas-freeScalarField_poincareRep_mul_axiom.png |   Bin 0 -> 662719 bytes
+ ...s-freeScalarField_poincareRep_unitary_axiom.png |   Bin 0 -> 669260 bytes
+ .../nine-atlas-instGroupG\342\202\202.png"         |   Bin 0 -> 599511 bytes
+ ...ne-atlas-instTopologicalSpaceG\342\202\202.png" |   Bin 0 -> 613380 bytes
+ .../nine/browser01/nine-browser-check.json         |   539 +
+ .../nine/browser01/nine-build-receipt-dialog.png   |   Bin 0 -> 331687 bytes
+ .../nine/browser01/nine-real-atlas.png             |   Bin 0 -> 685475 bytes
+ .../nine/browser01/nine-real-axiom-ledger.png      |   Bin 0 -> 225918 bytes
+ .../nine/browser01/nine-real-dashboard.png         |   Bin 0 -> 592984 bytes
+ .../nine/browser01/nine-source-G\342\202\202.png"  |   Bin 0 -> 356311 bytes
+ .../browser01/nine-source-Spin10.instGroup.png     |   Bin 0 -> 356994 bytes
+ .../nine-source-Spin10.instTopologicalSpace.png    |   Bin 0 -> 364912 bytes
+ .../nine/browser01/nine-source-Spin10.png          |   Bin 0 -> 360014 bytes
+ ...ce-freeScalarField_poincareRep_domain_axiom.png |   Bin 0 -> 424899 bytes
+ ...ource-freeScalarField_poincareRep_mul_axiom.png |   Bin 0 -> 416835 bytes
+ ...e-freeScalarField_poincareRep_unitary_axiom.png |   Bin 0 -> 438085 bytes
+ .../nine-source-instGroupG\342\202\202.png"        |   Bin 0 -> 354554 bytes
+ ...e-source-instTopologicalSpaceG\342\202\202.png" |   Bin 0 -> 359764 bytes
+ .../nine/build-lineage.json                        | 35318 +++++++++++
+ .../nine/dashboard-build01.log                     |    26 +
+ .../nine/dashboard-validation.json                 |   213 +
+ .../nine/final-evidence.log                        |    16 +
+ .../nine/final-evidence.py                         |    13 +
+ .../nine/finish-build.py                           |    69 +
+ .../nine/finish-build01.log                        |    16 +
+ .../nine/full-build-start.json                     |     7 +
+ .../nine/full-build01-result.json                  |   897 +
+ .../nine/full-build01.log                          | 58515 ++++++++++++++++++
+ .../nine/full-build01.log.exit                     |     1 +
+ .../nine/full-build01.log.target                   |     0
+ .../nine/independent-build-review.json             |    31 +
+ .../nine/integrator-catalogue-annotations.json     |     9 +
+ .../nine/integrator-catalogue-annotations.patch    |    50 +
+ .../nine/js01.log                                  |     6 +
+ .../nine/outcome-capsule.json                      |    25 +
+ .../nine/payload01-result.json                     |    10 +
+ .../nine/payload01.log                             |   298 +
+ .../nine/prepare-snapshot.py                       |    88 +
+ .../nine/preview-process.json                      |    14 +
+ .../nine/report.md                                 |   119 +
+ .../nine/scan-census.py                            |    48 +
+ .../nine/seed-lineage.json                         |  3544 ++
+ .../nine/server01.log                              |     1 +
+ .../nine/smoke01.log                               |    29 +
+ .../nine/snapshot-before.json                      |  3904 ++
+ .../nine/standalone-unitary-build01.log            |  6929 +++
+ .../nine/write-report.py                           |   156 +
+ .../outcome-capsule.json                           |    35 +
+ .../payload01-result.json                          |    10 +
+ .../payload01.exit                                 |     1 +
+ .../payload01.log                                  |   301 +
+ .../prepare-snapshot.py                            |    88 +
+ .../preview-process.json                           |     7 +
+ .../preview-server.cjs                             |    54 +
+ .../public-readback.json                           |     6 +
+ .../report.md                                      |   103 +
+ .../scan-census.py                                 |    48 +
+ .../seed-lineage.json                              |  3516 ++
+ .../server01.log                                   |     1 +
+ .../smoke01.log                                    |    29 +
+ .../snapshot-before.json                           |  5834 ++
+ .../standalone-unitary-build01.log                 |  6929 +++
+ .../twelve/atlas-manifest.json                     |     1 +
+ .../twelve/atlas-report.json                       |  1323 +
+ .../twelve/atlas-roundtrip01.log                   |   130 +
+ .../twelve/atlas01.log                             |    43 +
+ .../twelve/axiom-census-remaining.json             |   674 +
+ .../twelve/axiom-census.json                       |    86 +
+ .../twelve/axiom-stratification.json               |  5337 ++
+ .../twelve/browser-check.cjs                       |    98 +
+ .../twelve/browser01.log                           |    95 +
+ .../browser01/twelve-atlas-G\342\202\202.png"      |   Bin 0 -> 601986 bytes
+ .../browser01/twelve-atlas-Spin10.instGroup.png    |   Bin 0 -> 625155 bytes
+ .../twelve-atlas-Spin10.instTopologicalSpace.png   |   Bin 0 -> 633610 bytes
+ .../twelve/browser01/twelve-atlas-Spin10.png       |   Bin 0 -> 637283 bytes
+ ...tlas-freeScalarField_energyMomentumOp_axiom.png |   Bin 0 -> 657828 bytes
+ ...as-freeScalarField_poincareRep_domain_axiom.png |   Bin 0 -> 667726 bytes
+ ...atlas-freeScalarField_poincareRep_mul_axiom.png |   Bin 0 -> 662305 bytes
+ ...s-freeScalarField_poincareRep_unitary_axiom.png |   Bin 0 -> 669127 bytes
+ ...reeScalarField_translations_generated_axiom.png |   Bin 0 -> 680602 bytes
+ ...e-atlas-freeScalarField_vacuum_unique_axiom.png |   Bin 0 -> 668381 bytes
+ .../twelve-atlas-instGroupG\342\202\202.png"       |   Bin 0 -> 599154 bytes
+ ...ve-atlas-instTopologicalSpaceG\342\202\202.png" |   Bin 0 -> 612963 bytes
+ .../twelve/browser01/twelve-browser-check.json     |   698 +
+ .../browser01/twelve-build-receipt-dialog.png      |   Bin 0 -> 333630 bytes
+ .../twelve/browser01/twelve-real-atlas.png         |   Bin 0 -> 685383 bytes
+ .../twelve/browser01/twelve-real-axiom-ledger.png  |   Bin 0 -> 225797 bytes
+ .../twelve/browser01/twelve-real-dashboard.png     |   Bin 0 -> 592515 bytes
+ .../browser01/twelve-source-G\342\202\202.png"     |   Bin 0 -> 356296 bytes
+ .../browser01/twelve-source-Spin10.instGroup.png   |   Bin 0 -> 356980 bytes
+ .../twelve-source-Spin10.instTopologicalSpace.png  |   Bin 0 -> 364908 bytes
+ .../twelve/browser01/twelve-source-Spin10.png      |   Bin 0 -> 359943 bytes
+ ...urce-freeScalarField_energyMomentumOp_axiom.png |   Bin 0 -> 380364 bytes
+ ...ce-freeScalarField_poincareRep_domain_axiom.png |   Bin 0 -> 425517 bytes
+ ...ource-freeScalarField_poincareRep_mul_axiom.png |   Bin 0 -> 418548 bytes
+ ...e-freeScalarField_poincareRep_unitary_axiom.png |   Bin 0 -> 438451 bytes
+ ...reeScalarField_translations_generated_axiom.png |   Bin 0 -> 396939 bytes
+ ...-source-freeScalarField_vacuum_unique_axiom.png |   Bin 0 -> 413835 bytes
+ .../twelve-source-instGroupG\342\202\202.png"      |   Bin 0 -> 354556 bytes
+ ...e-source-instTopologicalSpaceG\342\202\202.png" |   Bin 0 -> 359742 bytes
+ .../twelve/build-lineage.json                      | 35478 +++++++++++
+ .../twelve/combined-submissions.json               |    27 +
+ .../twelve/component-submissions.json              |     8 +
+ .../twelve/concurrency-readback.json               |    23 +
+ .../twelve/dashboard-build01.log                   |    26 +
+ .../twelve/dashboard-validation.json               |   279 +
+ .../twelve/final-evidence.py                       |    13 +
+ .../twelve/finish-build.py                         |    69 +
+ .../twelve/finish-build01.log                      |    16 +
+ .../twelve/full-build-start.json                   |     7 +
+ .../twelve/full-build01-result.json                |   901 +
+ .../twelve/full-build01.log                        | 58595 +++++++++++++++++++
+ .../twelve/full-build01.log.exit                   |     1 +
+ .../twelve/full-build01.log.target                 |     0
+ .../twelve/independent-build-review.json           |    75 +
+ .../twelve/integration-review.json                 |    41 +
+ .../twelve/integrator-catalogue-annotations.json   |     9 +
+ .../twelve/integrator-catalogue-annotations.patch  |    93 +
+ .../twelve/js01.log                                |     6 +
+ .../twelve/outcome-capsule.json                    |    22 +
+ .../twelve/payload01-result.json                   |    10 +
+ .../twelve/payload01.log                           |   295 +
+ .../twelve/prepare-snapshot.py                     |    88 +
+ .../twelve/preview-process.json                    |     9 +
+ .../twelve/report.md                               |   113 +
+ .../twelve/scan-census.py                          |    48 +
+ .../twelve/seed-lineage.json                       |  3560 ++
+ .../twelve/server01.log                            |     1 +
+ .../twelve/setup.json                              |    21 +
+ .../twelve/smoke01.log                             |    29 +
+ .../twelve/snapshot-before.json                    |  3980 ++
+ .../twelve/standalone-unitary-build01.log          |  6929 +++
+ .../twelve/write-report.py                         |   144 +
+ META/cyclic-covariance-2026-10-21/build01.exit     |     1 +
+ META/cyclic-covariance-2026-10-21/build01.log.gz   |   Bin 0 -> 42487 bytes
+ META/cyclic-covariance-2026-10-21/build02.exit     |     1 +
+ META/cyclic-covariance-2026-10-21/build02.log.gz   |   Bin 0 -> 42819 bytes
+ META/cyclic-covariance-2026-10-21/build03.exit     |     1 +
+ META/cyclic-covariance-2026-10-21/build03.log.gz   |   Bin 0 -> 42638 bytes
+ META/cyclic-covariance-2026-10-21/build04.exit     |     1 +
+ META/cyclic-covariance-2026-10-21/build04.log.gz   |   Bin 0 -> 43101 bytes
+ META/cyclic-covariance-2026-10-21/build05.exit     |     1 +
+ META/cyclic-covariance-2026-10-21/build05.log.gz   |   Bin 0 -> 42502 bytes
+ META/cyclic-covariance-2026-10-21/design.md        |    32 +
+ .../detect-axiom-discharge.json                    |     6 +
+ .../detect-axiom-discharge.stderr                  |     0
+ .../detect-conditional-form.json                   |    16 +
+ .../detect-conditional-form.stderr                 |     0
+ .../detect-degenerate-witness.json                 |    22 +
+ .../detect-degenerate-witness.stderr               |     0
+ .../detect-exfalso-vacuous.json                    |     6 +
+ .../detect-exfalso-vacuous.stderr                  |     0
+ .../detect-unused-hypothesis.json                  |    11 +
+ .../detect-unused-hypothesis.stderr                |     0
+ META/cyclic-covariance-2026-10-21/handoff.md       |    21 +
+ .../independent-review.md                          |     7 +
+ META/cyclic-covariance-2026-10-21/logs.json        |    37 +
+ .../scan-source/CyclicCovariance.lean              |   251 +
+ META/cyclic-covariance-2026-10-21/scans.json       |    57 +
+ .../cyclic-covariance-2026-10-21/source-commit.log |    46 +
+ META/cyclic-covariance-2026-10-21/source-push.log  |     7 +
+ META/cyclic-covariance-2026-10-21/validation.json  |    76 +
+ .../.gitignore                                     |     6 +
+ META/fock-implementer-rigidity-2026-10-21/build.py |    15 +
+ .../build01-inputs.json                            |   879 +
+ .../build01-result.json                            |    15 +
+ .../build02-inputs.json                            |   879 +
+ .../build02-result.json                            |    15 +
+ .../build03-inputs.json                            |   879 +
+ .../build03-result.json                            |    15 +
+ .../build04-inputs.json                            |   879 +
+ .../build04-result.json                            |    15 +
+ .../build05-inputs.json                            |   879 +
+ .../build05-result.json                            |    15 +
+ .../build06-inputs.json                            |   879 +
+ .../build06-result.json                            |    15 +
+ .../build07-inputs.json                            |   879 +
+ .../build07-result.json                            |    15 +
+ .../detect-axiom-discharge.json                    |     6 +
+ .../detect-axiom-discharge.stderr.txt              |     0
+ .../detect-conditional-form.json                   |    16 +
+ .../detect-conditional-form.stderr.txt             |     0
+ .../detect-exfalso-vacuous.json                    |     6 +
+ .../detect-exfalso-vacuous.stderr.txt              |     0
+ .../detect-vacuous.json                            |     6 +
+ .../detect-vacuous.stderr.txt                      |     0
+ .../final-source-check.json                        |    11 +
+ .../independent-physics-review.json                |    10 +
+ .../independent-review.json                        |     9 +
+ .../logs/build01.log.gz                            |   Bin 0 -> 6904 bytes
+ .../logs/build02.log.gz                            |   Bin 0 -> 6894 bytes
+ .../logs/build03.log.gz                            |   Bin 0 -> 6731 bytes
+ .../logs/build04.log.gz                            |   Bin 0 -> 6836 bytes
+ .../logs/build05.log.gz                            |   Bin 0 -> 6917 bytes
+ .../logs/build06.log.gz                            |   Bin 0 -> 6274 bytes
+ .../logs/build07.log.gz                            |   Bin 0 -> 6536 bytes
+ .../fock-implementer-rigidity-2026-10-21/report.md |   101 +
+ .../scoped-scans.json                              |    26 +
+ META/fock-implementer-rigidity-2026-10-21/setup.md |     9 +
+ .../build01.json                                   |    14 +
+ .../build01.log.gz                                 |   Bin 0 -> 114641 bytes
+ .../build02.json                                   |    14 +
+ .../build02.log.gz                                 |   Bin 0 -> 114391 bytes
+ .../build03.json                                   |    14 +
+ .../build03.log.gz                                 |   Bin 0 -> 115091 bytes
+ .../build04.json                                   |    14 +
+ .../build04.log.gz                                 |   Bin 0 -> 114265 bytes
+ .../design.md                                      |     9 +
+ .../detect-axiom-discharge.json                    |     6 +
+ .../detect-axiom-discharge.stderr                  |     0
+ .../detect-conditional-form.json                   |    16 +
+ .../detect-conditional-form.stderr                 |     0
+ .../detect-degenerate-witness.json                 |    22 +
+ .../detect-degenerate-witness.stderr               |     0
+ .../detect-exfalso-vacuous.json                    |     6 +
+ .../detect-exfalso-vacuous.stderr                  |     0
+ .../detect-unused-hypothesis.json                  |    11 +
+ .../detect-unused-hypothesis.stderr                |     0
+ .../handoff.md                                     |    11 +
+ .../independent-review.json                        |     9 +
+ .../logs.json                                      |    22 +
+ .../run-build.py                                   |    18 +
+ .../scan-scope/FockIsometricIntertwiner.lean.txt   |   296 +
+ .../source-commit.log                              |    69 +
+ .../validation.json                                |    28 +
+ .../build01-inputs.json                            |   880 +
+ .../fock-strong-continuity-2026-10-21/build01.json |    14 +
+ .../build01.log.gz                                 |   Bin 0 -> 115429 bytes
+ .../build02-inputs.json                            |   880 +
+ .../fock-strong-continuity-2026-10-21/build02.json |    14 +
+ .../build02.log.gz                                 |   Bin 0 -> 114572 bytes
+ .../build03-inputs.json                            |   880 +
+ .../fock-strong-continuity-2026-10-21/build03.json |    14 +
+ .../build03.log.gz                                 |   Bin 0 -> 114474 bytes
+ .../build04-inputs.json                            |   880 +
+ .../fock-strong-continuity-2026-10-21/build04.json |    14 +
+ .../build04.log.gz                                 |   Bin 0 -> 114597 bytes
+ .../detect-axiom-discharge.json                    |     6 +
+ .../detect-axiom-discharge.stderr                  |     0
+ .../detect-conditional-form.json                   |    16 +
+ .../detect-conditional-form.stderr                 |     0
+ .../detect-degenerate-witness.json                 |    22 +
+ .../detect-degenerate-witness.stderr               |     0
+ .../detect-exfalso-vacuous.json                    |     6 +
+ .../detect-exfalso-vacuous.stderr                  |     0
+ .../detect-unused-hypothesis.json                  |    11 +
+ .../detect-unused-hypothesis.stderr                |     0
+ .../independent-review.json                        |    27 +
+ META/fock-strong-continuity-2026-10-21/report.md   |   126 +
+ .../fock-strong-continuity-2026-10-21/run-build.py |    19 +
+ .../scan-scope/FockStrongContinuity.lean.txt       |   187 +
+ META/fock-strong-continuity-2026-10-21/scans.json  |    87 +
+ META/fock-strong-continuity-2026-10-21/setup.md    |     9 +
+ .../build01-inputs.json                            |   880 +
+ META/fock-weak-mixing-2026-10-21/build01.json      |    14 +
+ META/fock-weak-mixing-2026-10-21/build01.log.gz    |   Bin 0 -> 115864 bytes
+ .../build02-inputs.json                            |   880 +
+ META/fock-weak-mixing-2026-10-21/build02.json      |    14 +
+ META/fock-weak-mixing-2026-10-21/build02.log.gz    |   Bin 0 -> 115351 bytes
+ .../build03-inputs.json                            |   880 +
+ META/fock-weak-mixing-2026-10-21/build03.json      |    14 +
+ META/fock-weak-mixing-2026-10-21/build03.log.gz    |   Bin 0 -> 114496 bytes
+ .../build04-inputs.json                            |   880 +
+ META/fock-weak-mixing-2026-10-21/build04.json      |    14 +
+ META/fock-weak-mixing-2026-10-21/build04.log.gz    |   Bin 0 -> 114442 bytes
+ .../detect-axiom-discharge.json                    |     6 +
+ .../detect-axiom-discharge.stderr                  |     0
+ .../detect-conditional-form.json                   |    16 +
+ .../detect-conditional-form.stderr                 |     0
+ .../detect-degenerate-witness.json                 |    22 +
+ .../detect-degenerate-witness.stderr               |     0
+ .../detect-exfalso-vacuous.json                    |     6 +
+ .../detect-exfalso-vacuous.stderr                  |     0
+ .../detect-unused-hypothesis.json                  |    36 +
+ .../detect-unused-hypothesis.stderr                |     0
+ .../independent-review.json                        |     8 +
+ META/fock-weak-mixing-2026-10-21/report.md         |   120 +
+ META/fock-weak-mixing-2026-10-21/run-build.py      |    19 +
+ .../scan-scope/FockWeakMixing.lean.txt             |   269 +
+ META/fock-weak-mixing-2026-10-21/scans.json        |   106 +
+ META/fock-weak-mixing-2026-10-21/setup.md          |     9 +
+ META/g2-octonion-construction-2026-10-21/README.md |    69 +
+ .../axiom-discharge.json                           |     6 +
+ .../axiom-discharge.stderr                         |     0
+ .../build-02.log.gz                                |   Bin 0 -> 1265 bytes
+ .../build-03.log.gz                                |   Bin 0 -> 1410 bytes
+ .../build-04.log.gz                                |   Bin 0 -> 24303 bytes
+ .../build-05.log.gz                                |   Bin 0 -> 24045 bytes
+ .../build-initial.log.gz                           |   Bin 0 -> 1421 bytes
+ .../conditional-form.json                          |    16 +
+ .../conditional-form.stderr                        |     0
+ .../exfalso-vacuous.json                           |     6 +
+ .../exfalso-vacuous.stderr                         |     0
+ .../independent-review.json                        |    24 +
+ .../scan-source/OctonionAutomorphism.lean          |   210 +
+ .../scan-source/SOConnectivity.lean                |  3719 ++
+ .../source-census.json                             |   853 +
+ .../unused-hypothesis.json                         |    11 +
+ .../unused-hypothesis.stderr                       |     0
+ .../validation.json                                |    62 +
+ .../build01.json                                   |    14 +
+ .../build01.log.gz                                 |   Bin 0 -> 52863 bytes
+ .../build02.json                                   |    14 +
+ .../build02.log.gz                                 |   Bin 0 -> 52873 bytes
+ .../build03.json                                   |    14 +
+ .../build03.log.gz                                 |   Bin 0 -> 52477 bytes
+ .../build04.json                                   |    14 +
+ .../build04.log.gz                                 |   Bin 0 -> 53200 bytes
+ .../build05.json                                   |    14 +
+ .../build05.log.gz                                 |   Bin 0 -> 53089 bytes
+ .../build06.json                                   |    14 +
+ .../build06.log.gz                                 |   Bin 0 -> 52968 bytes
+ META/phase-multiplication-l2-2026-10-21/design.md  |    37 +
+ .../detect-axiom-discharge.json                    |     6 +
+ .../detect-axiom-discharge.stderr                  |     0
+ .../detect-conditional-form.json                   |    16 +
+ .../detect-conditional-form.stderr                 |     0
+ .../detect-degenerate-witness.json                 |    22 +
+ .../detect-degenerate-witness.stderr               |     0
+ .../detect-exfalso-vacuous.json                    |     6 +
+ .../detect-exfalso-vacuous.stderr                  |     0
+ .../detect-unused-hypothesis.json                  |    24 +
+ .../detect-unused-hypothesis.stderr                |     0
+ META/phase-multiplication-l2-2026-10-21/handoff.md |    13 +
+ .../independent-review.json                        |    16 +
+ META/phase-multiplication-l2-2026-10-21/logs.json  |    32 +
+ .../run-build.py                                   |    18 +
+ .../scan-scope/PhaseMultiplicationOnL2.lean        |   263 +
+ .../source-commit.log                              |    45 +
+ .../validation.json                                |    56 +
+ .../.gitignore                                     |     7 +
+ .../build-receipt.json                             |    34 +
+ .../build01.log.gz                                 |   Bin 0 -> 132908 bytes
+ .../cyclic-covariance-review.md                    |    21 +
+ .../detect-axiom-discharge.json                    |     6 +
+ .../detect-axiom-discharge.stderr                  |     0
+ .../detect-conditional-form.json                   |    16 +
+ .../detect-conditional-form.stderr                 |     0
+ .../detect-degenerate-witness.json                 |    22 +
+ .../detect-degenerate-witness.stderr               |     0
+ .../detect-exfalso-vacuous.json                    |     6 +
+ .../detect-exfalso-vacuous.stderr                  |     0
+ .../independent-review.md                          |    17 +
+ .../input-hashes.json                              |   878 +
+ .../make-receipt.py                                |    83 +
+ .../report.md                                      |    70 +
+ .../scan-receipt.json                              |    30 +
+ META/spin10-construction-2026-10-21/.gitignore     |     7 +
+ .../baseline-detect-axiom-discharge.json           |    15 +
+ .../baseline-detect-axiom-discharge.stderr         |     0
+ .../baseline-detect-conditional-form.json          |    16 +
+ .../baseline-detect-conditional-form.stderr        |     0
+ .../baseline-detect-degenerate-witness.json        |    22 +
+ .../baseline-detect-degenerate-witness.stderr      |     0
+ .../baseline-detect-exfalso-vacuous.json           |     6 +
+ .../baseline-detect-exfalso-vacuous.stderr         |     0
+ .../build-logs/build01.log.gz                      |   Bin 0 -> 45786 bytes
+ .../build-logs/build02.log.gz                      |   Bin 0 -> 45562 bytes
+ .../build-logs/build03.log.gz                      |   Bin 0 -> 184591 bytes
+ .../build-logs/build04.log.gz                      |   Bin 0 -> 184852 bytes
+ .../build-logs/build05.log.gz                      |   Bin 0 -> 184639 bytes
+ .../build-logs/build06.log.gz                      |   Bin 0 -> 184519 bytes
+ .../build-logs/build07.log.gz                      |   Bin 0 -> 184464 bytes
+ .../build-receipt.json                             |   108 +
+ .../candidate-detect-axiom-discharge.json          |    15 +
+ .../candidate-detect-axiom-discharge.stderr        |     0
+ .../candidate-detect-conditional-form.json         |    16 +
+ .../candidate-detect-conditional-form.stderr       |     0
+ .../candidate-detect-degenerate-witness.json       |    22 +
+ .../candidate-detect-degenerate-witness.stderr     |     0
+ .../candidate-detect-exfalso-vacuous.json          |     6 +
+ .../candidate-detect-exfalso-vacuous.stderr        |     0
+ META/spin10-construction-2026-10-21/design.md      |    56 +
+ .../evidence-commit.log.gz                         |   Bin 0 -> 1246 bytes
+ .../g2-independent-review.md                       |    25 +
+ .../git-command-receipt.json                       |    23 +
+ .../independent-review.md                          |    24 +
+ .../input-hashes.json                              |   878 +
+ .../spin10-construction-2026-10-21/make-receipt.py |    61 +
+ META/spin10-construction-2026-10-21/report.md      |    76 +
+ .../scan-receipt.json                              |    61 +
+ .../PhysProof/Physics/GUT/Spin10Model.lean         |   362 +
+ .../PhysProof/Algebra/LieGroup/EuclideanSpin.lean  |   214 +
+ .../PhysProof/Physics/GUT/Spin10Model.lean         |   404 +
+ META/spin10-construction-2026-10-21/setup.json     |    13 +
+ .../signature-audit.json                           |    22 +
+ .../source-commit.log.gz                           |   Bin 0 -> 966 bytes
+ .../source-push.log.gz                             |   Bin 0 -> 215 bytes
+ .../unitary-borel-conjugation-2026-10-21/README.md |    90 +
+ .../axiom-discharge.json                           |     6 +
+ .../axiom-discharge.stderr                         |     0
+ .../build01.exit                                   |     1 +
+ .../build01.log.gz                                 |   Bin 0 -> 78378 bytes
+ .../build02.exit                                   |     1 +
+ .../build02.log.gz                                 |   Bin 0 -> 77525 bytes
+ .../build03.exit                                   |     1 +
+ .../build03.log.gz                                 |   Bin 0 -> 78100 bytes
+ .../build04.exit                                   |     1 +
+ .../build04.log.gz                                 |   Bin 0 -> 77952 bytes
+ .../build05.exit                                   |     1 +
+ .../build05.log.gz                                 |   Bin 0 -> 77664 bytes
+ .../degenerate-witness.json                        |    22 +
+ .../degenerate-witness.stderr                      |     0
+ .../exfalso-vacuous.json                           |     6 +
+ .../exfalso-vacuous.stderr                         |     0
+ .../independent-review.md                          |    20 +
+ .../scan-source/UnitaryBorelConjugation.lean       |   406 +
+ .../setup.json                                     |    11 +
+ .../unused-hypothesis.json                         |    11 +
+ .../unused-hypothesis.stderr                       |     0
+ .../validation.json                                |    71 +
+ .../build01.json                                   |    14 +
+ .../build01.log.gz                                 |   Bin 0 -> 54763 bytes
+ .../build02.json                                   |    14 +
+ .../build02.log.gz                                 |   Bin 0 -> 54862 bytes
+ .../build03.json                                   |    14 +
+ .../build03.log.gz                                 |   Bin 0 -> 54447 bytes
+ .../build04.json                                   |    14 +
+ .../build04.log.gz                                 |   Bin 0 -> 54559 bytes
+ .../build05.json                                   |    14 +
+ .../build05.log.gz                                 |   Bin 0 -> 54114 bytes
+ .../build06.json                                   |    14 +
+ .../build06.log.gz                                 |   Bin 0 -> 54125 bytes
+ .../design.md                                      |    22 +
+ .../detect-axiom-discharge.json                    |     6 +
+ .../detect-axiom-discharge.stderr                  |     0
+ .../detect-conditional-form.json                   |    16 +
+ .../detect-conditional-form.stderr                 |     0
+ .../detect-degenerate-witness.json                 |    22 +
+ .../detect-degenerate-witness.stderr               |     0
+ .../detect-exfalso-vacuous.json                    |     6 +
+ .../detect-exfalso-vacuous.stderr                  |     0
+ .../detect-unused-hypothesis.json                  |    11 +
+ .../detect-unused-hypothesis.stderr                |     0
+ .../handoff.md                                     |    56 +
+ .../independent-review.json                        |    29 +
+ .../logs.json                                      |    38 +
+ .../run-build.py                                   |    18 +
+ .../scan-scope/WeightedPhaseWeakMixing.lean        |   159 +
+ .../source-commit.log                              |    45 +
+ .../validation.json                                |    58 +
+ PhysProof/Algebra/LieGroup/EuclideanSpin.lean      |   214 +
+ .../Algebra/LieGroup/OctonionAutomorphism.lean     |   210 +
+ PhysProof/Algebra/LieGroup/SOConnectivity.lean     |    48 +-
+ .../Distribution/GraphRestrictionDensity.lean      |    71 +
+ .../UnboundedOperator/CyclicCovariance.lean        |   251 +
+ .../UnboundedOperator/PhaseMultiplicationOnL2.lean |   263 +
+ .../UnboundedOperator/UnitaryBorelConjugation.lean |   406 +
+ .../UnboundedOperator/WeightedPhaseWeakMixing.lean |   159 +
+ PhysProof/Physics/GUT/Spin10Model.lean             |    96 +-
+ PhysProof/Physics/QFT/FreeField/FockCyclicity.lean |   528 +
+ .../QFT/FreeField/FockImplementerRigidity.lean     |   533 +
+ .../QFT/FreeField/FockIsometricIntertwiner.lean    |   296 +
+ PhysProof/Physics/QFT/FreeField/FockSpace.lean     |    59 +
+ .../QFT/FreeField/FockStrongContinuity.lean        |   187 +
+ .../Physics/QFT/FreeField/FockWeakMixing.lean      |   269 +
+ .../Physics/QFT/FreeField/PoincareActionLaw.lean   |   106 +
+ PhysProof/Physics/QFT/FreeField/ScalarField.lean   |  1154 +-
+ 970 files changed, 851322 insertions(+), 257 deletions(-)
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build.py
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build01-inputs.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build01-result.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build01.log
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build01.log.exit
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build01.log.target
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build02-inputs.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build02-result.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build02.log
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build02.log.exit
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build02.log.target
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build03-inputs.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build03-result.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build03.log
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build03.log.exit
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build03.log.target
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build04-inputs.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build04-result.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build04.log
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build04.log.exit
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build04.log.target
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build05-inputs.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build05-result.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build05.log
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build05.log.exit
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build05.log.target
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build06-inputs.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build06-result.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build06.log
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build06.log.exit
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build06.log.target
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build07-inputs.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build07-result.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build07.log
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build07.log.exit
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build07.log.target
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build08-inputs.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build08-result.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build08.log
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build08.log.exit
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build08.log.target
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build09-inputs.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build09-result.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build09.log
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build09.log.exit
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build09.log.target
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build10-inputs.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build10-result.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build10.log
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build10.log.exit
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/build10.log.target
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/claim-check.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/detect-axiom-discharge.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/detect-axiom-discharge.stderr.txt
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/detect-conditional-form.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/detect-conditional-form.stderr.txt
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/detect-exfalso-vacuous.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/detect-exfalso-vacuous.stderr.txt
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/detect-vacuous.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/detect-vacuous.stderr.txt
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/independent-review.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/preservation.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/report.md
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/scoped-scans.json
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/scratch/scans/FockCyclicity.lean
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/scratch/scans/FockSpaceAdded.lean
+ create mode 100644 META/axiom-fock-cyclicity-2026-10-21/setup.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/.gitignore
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build.py
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build01-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build01-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build01.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build01.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build01.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build02-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build02-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build02.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build02.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build02.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build03-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build03-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build03.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build03.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build03.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build04-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build04-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build04.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build04.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build04.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build05-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build05-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build05.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build05.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build05.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build06-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build06-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build06.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build06.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build06.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build07-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build07-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build07.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build07.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build07.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build08-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build08-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build08.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build08.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build08.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build09-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build09-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build09.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build09.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build09.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build10-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build10-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build10.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build10.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build10.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build11-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build11-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build11.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build11.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build11.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build12-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build12-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build12.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build12.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build12.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build13-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build13-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build13.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build13.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build13.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build14-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build14-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build14.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build14.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build14.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build15-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build15-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build15.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build15.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build15.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build16-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build16-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build16.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build16.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build16.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build17-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build17-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build17.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build17.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build17.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build18-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build18-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build18.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build18.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build18.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build19-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build19-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build19.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build19.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build19.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build20-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build20-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build20.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build20.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build20.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build21-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build21-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build21.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build21.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build21.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build22-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build22-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build22.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build22.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build22.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build23-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build23-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build23.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build23.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build23.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build24-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build24-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build24.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build24.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build24.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build25-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build25-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build25.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build25.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build25.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build26-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build26-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build26.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build26.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build26.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build27-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build27-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build27.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build27.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build27.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build28-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build28-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build28.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build28.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build28.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build29-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build29-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build29.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build29.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build29.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build30-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build30-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build30.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build30.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build30.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build31-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build31-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build31.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build31.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build31.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build32-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build32-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build32.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build32.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build32.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build33-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build33-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build33.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build33.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build33.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/claim-check.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-axiom-closures.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-census.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-claim-check.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-dependencies.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-detect-axiom-discharge.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-detect-axiom-discharge.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-detect-conditional-form.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-detect-conditional-form.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-detect-exfalso-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-detect-exfalso-vacuous.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-detect-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-detect-vacuous.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-independent-review.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-preservation-final.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-preservation07.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-report.md
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-scans.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/continuation-scans/ScalarAdoption.lean.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/detect-axiom-discharge.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/detect-axiom-discharge.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/detect-conditional-form.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/detect-conditional-form.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/detect-exfalso-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/detect-exfalso-vacuous.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/detect-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/detect-vacuous.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/independent-review.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/preservation.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/report.md
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/scoped-scans.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/setup.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-axiom-closures.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-census.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-axiom-discharge.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-axiom-discharge.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-conditional-form.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-conditional-form.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-exfalso-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-exfalso-vacuous.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-vacuous.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-frontier.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-group-checkpoint.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-handoff.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-independent-review.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-preservation.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-report.md
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-scan-source.lean.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-scans.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-source-commit.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-axiom-closures.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-census.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-commit.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-dependencies.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-axiom-discharge.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-axiom-discharge.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-conditional-form.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-conditional-form.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-exfalso-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-exfalso-vacuous.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-vacuous.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-final-dependency.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-independent-review.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-merge-914b5b02.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-merge-c772b8d7.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-merge-final-lift.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-preservation.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-push-source.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-report.md
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-scan-source.lean.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-scans.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitary-borel-review.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-adapter-checkpoint.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-axiom-closures.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-census.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-axiom-discharge.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-axiom-discharge.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-conditional-form.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-conditional-form.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-exfalso-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-exfalso-vacuous.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-detect-vacuous.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-handoff.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-independent-review.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-preservation.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-report.md
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-scan-source.lean.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-scans.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/vacuum-source-commit.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/verify-continuation-preservation.py
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/verify-translations-preservation.py
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/verify-unitarity-preservation.py
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/verify-vacuum-preservation.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/.gitignore
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/atlas-manifest.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/atlas-report.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/atlas-roundtrip01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/atlas01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/axiom-census-remaining.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/axiom-census.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/axiom-stratification.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/browser-check.cjs
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/browser01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/browser01/six-browser-check.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/browser02.log
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/browser02/six-atlas-G\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/browser02/six-atlas-Spin10.instGroup.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/browser02/six-atlas-Spin10.instTopologicalSpace.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/browser02/six-atlas-Spin10.png
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/browser02/six-atlas-instGroupG\342\202\202.png"
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/browser02/six-atlas-instTopologicalSpaceG\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/browser02/six-browser-check.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/browser02/six-build-receipt-dialog.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/browser02/six-real-atlas.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/browser02/six-real-axiom-ledger.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/browser02/six-real-dashboard.png
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/browser02/six-source-G\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/browser02/six-source-Spin10.instGroup.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/browser02/six-source-Spin10.instTopologicalSpace.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/browser02/six-source-Spin10.png
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/browser02/six-source-instGroupG\342\202\202.png"
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/browser02/six-source-instTopologicalSpaceG\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/build-lineage.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/dashboard-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/dashboard-validation.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/atlas-manifest.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/atlas-report.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/atlas-roundtrip01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/atlas01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/axiom-census-remaining.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/axiom-census.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/axiom-stratification.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser-check.cjs
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01.log
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-atlas-G\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-atlas-Spin10.instGroup.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-atlas-Spin10.instTopologicalSpace.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-atlas-Spin10.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-atlas-freeScalarField_poincareRep_domain_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-atlas-freeScalarField_poincareRep_mul_axiom.png
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-atlas-instGroupG\342\202\202.png"
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-atlas-instTopologicalSpaceG\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-browser-check.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-build-receipt-dialog.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-real-atlas.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-real-axiom-ledger.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-real-dashboard.png
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-source-G\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-source-Spin10.instGroup.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-source-Spin10.instTopologicalSpace.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-source-Spin10.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-source-freeScalarField_poincareRep_domain_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-source-freeScalarField_poincareRep_mul_axiom.png
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-source-instGroupG\342\202\202.png"
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/eight/browser01/eight-source-instTopologicalSpaceG\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/build-lineage.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/census.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/dashboard-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/dashboard-validation.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/final-evidence.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/final-evidence.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/finish-build.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/finish-build.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/full-build-start.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/full-build01-result.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/full-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/full-build01.log.exit
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/full-build01.log.target
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/independent-build-review.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/js01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/outcome-capsule.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/payload01-result.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/payload01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/prepare-snapshot.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/preview-process.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/report.md
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/scan-census.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/seed-lineage.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/server01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/smoke01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/snapshot-before.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/standalone-unitary-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eight/write-report.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/atlas-manifest.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/atlas-report.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/atlas-roundtrip01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/atlas01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/axiom-census-remaining.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/axiom-census.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/axiom-stratification.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser-check.cjs
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01.log
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-atlas-G\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-atlas-Spin10.instGroup.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-atlas-Spin10.instTopologicalSpace.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-atlas-Spin10.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-atlas-freeScalarField_energyMomentumOp_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-atlas-freeScalarField_poincareRep_domain_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-atlas-freeScalarField_poincareRep_mul_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-atlas-freeScalarField_poincareRep_unitary_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-atlas-freeScalarField_translations_generated_axiom.png
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-atlas-instGroupG\342\202\202.png"
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-atlas-instTopologicalSpaceG\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-browser-check.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-build-receipt-dialog.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-real-atlas.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-real-axiom-ledger.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-real-dashboard.png
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-source-G\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-source-Spin10.instGroup.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-source-Spin10.instTopologicalSpace.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-source-Spin10.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-source-freeScalarField_energyMomentumOp_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-source-freeScalarField_poincareRep_domain_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-source-freeScalarField_poincareRep_mul_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-source-freeScalarField_poincareRep_unitary_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-source-freeScalarField_translations_generated_axiom.png
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-source-instGroupG\342\202\202.png"
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/eleven/browser01/eleven-source-instTopologicalSpaceG\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/build-lineage.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/component-submissions.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/dashboard-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/dashboard-validation.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/final-evidence.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/finish-build.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/finish-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/full-build-start.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/full-build01-result.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/full-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/full-build01.log.exit
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/full-build01.log.target
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/independent-build-review.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/integrator-catalogue-annotations.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/integrator-catalogue-annotations.patch
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/js01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/outcome-capsule.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/payload01-result.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/payload01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/prepare-snapshot.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/preview-process.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/receipt-path-repair.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/report.md
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/scan-census.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/seed-lineage.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/server01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/setup.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/smoke01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/snapshot-before.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/standalone-unitary-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/eleven/write-report.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/final-evidence.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/final-evidence.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/finish-build.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/full-build-start.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/full-build01-result.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/full-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/full-build01.log.exit
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/full-build01.log.target
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/independent-build-review.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/js01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/js02.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/atlas-manifest.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/atlas-report.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/atlas-roundtrip01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/atlas01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/axiom-census-remaining.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/axiom-census.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/axiom-stratification.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser-check.cjs
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01.log
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-atlas-G\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-atlas-Spin10.instGroup.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-atlas-Spin10.instTopologicalSpace.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-atlas-Spin10.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-atlas-freeScalarField_poincareRep_domain_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-atlas-freeScalarField_poincareRep_mul_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-atlas-freeScalarField_poincareRep_unitary_axiom.png
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-atlas-instGroupG\342\202\202.png"
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-atlas-instTopologicalSpaceG\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-browser-check.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-build-receipt-dialog.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-real-atlas.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-real-axiom-ledger.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-real-dashboard.png
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-source-G\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-source-Spin10.instGroup.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-source-Spin10.instTopologicalSpace.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-source-Spin10.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-source-freeScalarField_poincareRep_domain_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-source-freeScalarField_poincareRep_mul_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-source-freeScalarField_poincareRep_unitary_axiom.png
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-source-instGroupG\342\202\202.png"
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/nine/browser01/nine-source-instTopologicalSpaceG\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/build-lineage.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/dashboard-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/dashboard-validation.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/final-evidence.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/final-evidence.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/finish-build.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/finish-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/full-build-start.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/full-build01-result.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/full-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/full-build01.log.exit
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/full-build01.log.target
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/independent-build-review.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/integrator-catalogue-annotations.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/integrator-catalogue-annotations.patch
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/js01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/outcome-capsule.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/payload01-result.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/payload01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/prepare-snapshot.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/preview-process.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/report.md
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/scan-census.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/seed-lineage.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/server01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/smoke01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/snapshot-before.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/standalone-unitary-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/nine/write-report.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/outcome-capsule.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/payload01-result.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/payload01.exit
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/payload01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/prepare-snapshot.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/preview-process.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/preview-server.cjs
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/public-readback.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/report.md
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/scan-census.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/seed-lineage.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/server01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/smoke01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/snapshot-before.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/standalone-unitary-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/atlas-manifest.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/atlas-report.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/atlas-roundtrip01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/atlas01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/axiom-census-remaining.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/axiom-census.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/axiom-stratification.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser-check.cjs
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01.log
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-atlas-G\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-atlas-Spin10.instGroup.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-atlas-Spin10.instTopologicalSpace.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-atlas-Spin10.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-atlas-freeScalarField_energyMomentumOp_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-atlas-freeScalarField_poincareRep_domain_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-atlas-freeScalarField_poincareRep_mul_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-atlas-freeScalarField_poincareRep_unitary_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-atlas-freeScalarField_translations_generated_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-atlas-freeScalarField_vacuum_unique_axiom.png
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-atlas-instGroupG\342\202\202.png"
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-atlas-instTopologicalSpaceG\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-browser-check.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-build-receipt-dialog.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-real-atlas.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-real-axiom-ledger.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-real-dashboard.png
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-source-G\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-source-Spin10.instGroup.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-source-Spin10.instTopologicalSpace.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-source-Spin10.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-source-freeScalarField_energyMomentumOp_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-source-freeScalarField_poincareRep_domain_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-source-freeScalarField_poincareRep_mul_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-source-freeScalarField_poincareRep_unitary_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-source-freeScalarField_translations_generated_axiom.png
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-source-freeScalarField_vacuum_unique_axiom.png
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-source-instGroupG\342\202\202.png"
+ create mode 100644 "META/axiom-six-constructions-validation-2026-10-21/twelve/browser01/twelve-source-instTopologicalSpaceG\342\202\202.png"
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/build-lineage.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/combined-submissions.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/component-submissions.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/concurrency-readback.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/dashboard-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/dashboard-validation.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/final-evidence.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/finish-build.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/finish-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/full-build-start.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/full-build01-result.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/full-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/full-build01.log.exit
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/full-build01.log.target
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/independent-build-review.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/integration-review.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/integrator-catalogue-annotations.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/integrator-catalogue-annotations.patch
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/js01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/outcome-capsule.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/payload01-result.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/payload01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/prepare-snapshot.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/preview-process.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/report.md
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/scan-census.py
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/seed-lineage.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/server01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/setup.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/smoke01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/snapshot-before.json
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/standalone-unitary-build01.log
+ create mode 100644 META/axiom-six-constructions-validation-2026-10-21/twelve/write-report.py
+ create mode 100644 META/cyclic-covariance-2026-10-21/build01.exit
+ create mode 100644 META/cyclic-covariance-2026-10-21/build01.log.gz
+ create mode 100644 META/cyclic-covariance-2026-10-21/build02.exit
+ create mode 100644 META/cyclic-covariance-2026-10-21/build02.log.gz
+ create mode 100644 META/cyclic-covariance-2026-10-21/build03.exit
+ create mode 100644 META/cyclic-covariance-2026-10-21/build03.log.gz
+ create mode 100644 META/cyclic-covariance-2026-10-21/build04.exit
+ create mode 100644 META/cyclic-covariance-2026-10-21/build04.log.gz
+ create mode 100644 META/cyclic-covariance-2026-10-21/build05.exit
+ create mode 100644 META/cyclic-covariance-2026-10-21/build05.log.gz
+ create mode 100644 META/cyclic-covariance-2026-10-21/design.md
+ create mode 100644 META/cyclic-covariance-2026-10-21/detect-axiom-discharge.json
+ create mode 100644 META/cyclic-covariance-2026-10-21/detect-axiom-discharge.stderr
+ create mode 100644 META/cyclic-covariance-2026-10-21/detect-conditional-form.json
+ create mode 100644 META/cyclic-covariance-2026-10-21/detect-conditional-form.stderr
+ create mode 100644 META/cyclic-covariance-2026-10-21/detect-degenerate-witness.json
+ create mode 100644 META/cyclic-covariance-2026-10-21/detect-degenerate-witness.stderr
+ create mode 100644 META/cyclic-covariance-2026-10-21/detect-exfalso-vacuous.json
+ create mode 100644 META/cyclic-covariance-2026-10-21/detect-exfalso-vacuous.stderr
+ create mode 100644 META/cyclic-covariance-2026-10-21/detect-unused-hypothesis.json
+ create mode 100644 META/cyclic-covariance-2026-10-21/detect-unused-hypothesis.stderr
+ create mode 100644 META/cyclic-covariance-2026-10-21/handoff.md
+ create mode 100644 META/cyclic-covariance-2026-10-21/independent-review.md
+ create mode 100644 META/cyclic-covariance-2026-10-21/logs.json
+ create mode 100644 META/cyclic-covariance-2026-10-21/scan-source/CyclicCovariance.lean
+ create mode 100644 META/cyclic-covariance-2026-10-21/scans.json
+ create mode 100644 META/cyclic-covariance-2026-10-21/source-commit.log
+ create mode 100644 META/cyclic-covariance-2026-10-21/source-push.log
+ create mode 100644 META/cyclic-covariance-2026-10-21/validation.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/.gitignore
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build.py
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build01-inputs.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build01-result.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build02-inputs.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build02-result.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build03-inputs.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build03-result.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build04-inputs.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build04-result.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build05-inputs.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build05-result.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build06-inputs.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build06-result.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build07-inputs.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build07-result.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-axiom-discharge.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-axiom-discharge.stderr.txt
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-conditional-form.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-conditional-form.stderr.txt
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-exfalso-vacuous.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-exfalso-vacuous.stderr.txt
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-vacuous.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-vacuous.stderr.txt
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/final-source-check.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/independent-physics-review.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/independent-review.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/logs/build01.log.gz
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/logs/build02.log.gz
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/logs/build03.log.gz
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/logs/build04.log.gz
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/logs/build05.log.gz
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/logs/build06.log.gz
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/logs/build07.log.gz
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/report.md
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/scoped-scans.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/setup.md
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build01.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build01.log.gz
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build02.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build02.log.gz
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build03.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build03.log.gz
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build04.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build04.log.gz
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/design.md
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-axiom-discharge.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-axiom-discharge.stderr
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-conditional-form.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-conditional-form.stderr
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-degenerate-witness.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-degenerate-witness.stderr
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-exfalso-vacuous.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-exfalso-vacuous.stderr
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-unused-hypothesis.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-unused-hypothesis.stderr
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/handoff.md
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/independent-review.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/logs.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/run-build.py
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/scan-scope/FockIsometricIntertwiner.lean.txt
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/source-commit.log
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/validation.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/build01-inputs.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/build01.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/build01.log.gz
+ create mode 100644 META/fock-strong-continuity-2026-10-21/build02-inputs.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/build02.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/build02.log.gz
+ create mode 100644 META/fock-strong-continuity-2026-10-21/build03-inputs.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/build03.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/build03.log.gz
+ create mode 100644 META/fock-strong-continuity-2026-10-21/build04-inputs.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/build04.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/build04.log.gz
+ create mode 100644 META/fock-strong-continuity-2026-10-21/detect-axiom-discharge.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/detect-axiom-discharge.stderr
+ create mode 100644 META/fock-strong-continuity-2026-10-21/detect-conditional-form.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/detect-conditional-form.stderr
+ create mode 100644 META/fock-strong-continuity-2026-10-21/detect-degenerate-witness.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/detect-degenerate-witness.stderr
+ create mode 100644 META/fock-strong-continuity-2026-10-21/detect-exfalso-vacuous.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/detect-exfalso-vacuous.stderr
+ create mode 100644 META/fock-strong-continuity-2026-10-21/detect-unused-hypothesis.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/detect-unused-hypothesis.stderr
+ create mode 100644 META/fock-strong-continuity-2026-10-21/independent-review.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/report.md
+ create mode 100644 META/fock-strong-continuity-2026-10-21/run-build.py
+ create mode 100644 META/fock-strong-continuity-2026-10-21/scan-scope/FockStrongContinuity.lean.txt
+ create mode 100644 META/fock-strong-continuity-2026-10-21/scans.json
+ create mode 100644 META/fock-strong-continuity-2026-10-21/setup.md
+ create mode 100644 META/fock-weak-mixing-2026-10-21/build01-inputs.json
+ create mode 100644 META/fock-weak-mixing-2026-10-21/build01.json
+ create mode 100644 META/fock-weak-mixing-2026-10-21/build01.log.gz
+ create mode 100644 META/fock-weak-mixing-2026-10-21/build02-inputs.json
+ create mode 100644 META/fock-weak-mixing-2026-10-21/build02.json
+ create mode 100644 META/fock-weak-mixing-2026-10-21/build02.log.gz
+ create mode 100644 META/fock-weak-mixing-2026-10-21/build03-inputs.json
+ create mode 100644 META/fock-weak-mixing-2026-10-21/build03.json
+ create mode 100644 META/fock-weak-mixing-2026-10-21/build03.log.gz
+ create mode 100644 META/fock-weak-mixing-2026-10-21/build04-inputs.json
+ create mode 100644 META/fock-weak-mixing-2026-10-21/build04.json
+ create mode 100644 META/fock-weak-mixing-2026-10-21/build04.log.gz
+ create mode 100644 META/fock-weak-mixing-2026-10-21/detect-axiom-discharge.json
+ create mode 100644 META/fock-weak-mixing-2026-10-21/detect-axiom-discharge.stderr
+ create mode 100644 META/fock-weak-mixing-2026-10-21/detect-conditional-form.json
+ create mode 100644 META/fock-weak-mixing-2026-10-21/detect-conditional-form.stderr
+ create mode 100644 META/fock-weak-mixing-2026-10-21/detect-degenerate-witness.json
+ create mode 100644 META/fock-weak-mixing-2026-10-21/detect-degenerate-witness.stderr
+ create mode 100644 META/fock-weak-mixing-2026-10-21/detect-exfalso-vacuous.json
+ create mode 100644 META/fock-weak-mixing-2026-10-21/detect-exfalso-vacuous.stderr
+ create mode 100644 META/fock-weak-mixing-2026-10-21/detect-unused-hypothesis.json
+ create mode 100644 META/fock-weak-mixing-2026-10-21/detect-unused-hypothesis.stderr
+ create mode 100644 META/fock-weak-mixing-2026-10-21/independent-review.json
+ create mode 100644 META/fock-weak-mixing-2026-10-21/report.md
+ create mode 100644 META/fock-weak-mixing-2026-10-21/run-build.py
+ create mode 100644 META/fock-weak-mixing-2026-10-21/scan-scope/FockWeakMixing.lean.txt
+ create mode 100644 META/fock-weak-mixing-2026-10-21/scans.json
+ create mode 100644 META/fock-weak-mixing-2026-10-21/setup.md
+ create mode 100644 META/g2-octonion-construction-2026-10-21/README.md
+ create mode 100644 META/g2-octonion-construction-2026-10-21/axiom-discharge.json
+ create mode 100644 META/g2-octonion-construction-2026-10-21/axiom-discharge.stderr
+ create mode 100644 META/g2-octonion-construction-2026-10-21/build-02.log.gz
+ create mode 100644 META/g2-octonion-construction-2026-10-21/build-03.log.gz
+ create mode 100644 META/g2-octonion-construction-2026-10-21/build-04.log.gz
+ create mode 100644 META/g2-octonion-construction-2026-10-21/build-05.log.gz
+ create mode 100644 META/g2-octonion-construction-2026-10-21/build-initial.log.gz
+ create mode 100644 META/g2-octonion-construction-2026-10-21/conditional-form.json
+ create mode 100644 META/g2-octonion-construction-2026-10-21/conditional-form.stderr
+ create mode 100644 META/g2-octonion-construction-2026-10-21/exfalso-vacuous.json
+ create mode 100644 META/g2-octonion-construction-2026-10-21/exfalso-vacuous.stderr
+ create mode 100644 META/g2-octonion-construction-2026-10-21/independent-review.json
+ create mode 100644 META/g2-octonion-construction-2026-10-21/scan-source/OctonionAutomorphism.lean
+ create mode 100644 META/g2-octonion-construction-2026-10-21/scan-source/SOConnectivity.lean
+ create mode 100644 META/g2-octonion-construction-2026-10-21/source-census.json
+ create mode 100644 META/g2-octonion-construction-2026-10-21/unused-hypothesis.json
+ create mode 100644 META/g2-octonion-construction-2026-10-21/unused-hypothesis.stderr
+ create mode 100644 META/g2-octonion-construction-2026-10-21/validation.json
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/build01.json
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/build01.log.gz
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/build02.json
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/build02.log.gz
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/build03.json
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/build03.log.gz
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/build04.json
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/build04.log.gz
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/build05.json
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/build05.log.gz
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/build06.json
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/build06.log.gz
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/design.md
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/detect-axiom-discharge.json
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/detect-axiom-discharge.stderr
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/detect-conditional-form.json
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/detect-conditional-form.stderr
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/detect-degenerate-witness.json
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/detect-degenerate-witness.stderr
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/detect-exfalso-vacuous.json
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/detect-exfalso-vacuous.stderr
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/detect-unused-hypothesis.json
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/detect-unused-hypothesis.stderr
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/handoff.md
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/independent-review.json
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/logs.json
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/run-build.py
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/scan-scope/PhaseMultiplicationOnL2.lean
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/source-commit.log
+ create mode 100644 META/phase-multiplication-l2-2026-10-21/validation.json
+ create mode 100644 META/poincare-test-function-action-2026-10-21/.gitignore
+ create mode 100644 META/poincare-test-function-action-2026-10-21/build-receipt.json
+ create mode 100644 META/poincare-test-function-action-2026-10-21/build01.log.gz
+ create mode 100644 META/poincare-test-function-action-2026-10-21/cyclic-covariance-review.md
+ create mode 100644 META/poincare-test-function-action-2026-10-21/detect-axiom-discharge.json
+ create mode 100644 META/poincare-test-function-action-2026-10-21/detect-axiom-discharge.stderr
+ create mode 100644 META/poincare-test-function-action-2026-10-21/detect-conditional-form.json
+ create mode 100644 META/poincare-test-function-action-2026-10-21/detect-conditional-form.stderr
+ create mode 100644 META/poincare-test-function-action-2026-10-21/detect-degenerate-witness.json
+ create mode 100644 META/poincare-test-function-action-2026-10-21/detect-degenerate-witness.stderr
+ create mode 100644 META/poincare-test-function-action-2026-10-21/detect-exfalso-vacuous.json
+ create mode 100644 META/poincare-test-function-action-2026-10-21/detect-exfalso-vacuous.stderr
+ create mode 100644 META/poincare-test-function-action-2026-10-21/independent-review.md
+ create mode 100644 META/poincare-test-function-action-2026-10-21/input-hashes.json
+ create mode 100644 META/poincare-test-function-action-2026-10-21/make-receipt.py
+ create mode 100644 META/poincare-test-function-action-2026-10-21/report.md
+ create mode 100644 META/poincare-test-function-action-2026-10-21/scan-receipt.json
+ create mode 100644 META/spin10-construction-2026-10-21/.gitignore
+ create mode 100644 META/spin10-construction-2026-10-21/baseline-detect-axiom-discharge.json
+ create mode 100644 META/spin10-construction-2026-10-21/baseline-detect-axiom-discharge.stderr
+ create mode 100644 META/spin10-construction-2026-10-21/baseline-detect-conditional-form.json
+ create mode 100644 META/spin10-construction-2026-10-21/baseline-detect-conditional-form.stderr
+ create mode 100644 META/spin10-construction-2026-10-21/baseline-detect-degenerate-witness.json
+ create mode 100644 META/spin10-construction-2026-10-21/baseline-detect-degenerate-witness.stderr
+ create mode 100644 META/spin10-construction-2026-10-21/baseline-detect-exfalso-vacuous.json
+ create mode 100644 META/spin10-construction-2026-10-21/baseline-detect-exfalso-vacuous.stderr
+ create mode 100644 META/spin10-construction-2026-10-21/build-logs/build01.log.gz
+ create mode 100644 META/spin10-construction-2026-10-21/build-logs/build02.log.gz
+ create mode 100644 META/spin10-construction-2026-10-21/build-logs/build03.log.gz
+ create mode 100644 META/spin10-construction-2026-10-21/build-logs/build04.log.gz
+ create mode 100644 META/spin10-construction-2026-10-21/build-logs/build05.log.gz
+ create mode 100644 META/spin10-construction-2026-10-21/build-logs/build06.log.gz
+ create mode 100644 META/spin10-construction-2026-10-21/build-logs/build07.log.gz
+ create mode 100644 META/spin10-construction-2026-10-21/build-receipt.json
+ create mode 100644 META/spin10-construction-2026-10-21/candidate-detect-axiom-discharge.json
+ create mode 100644 META/spin10-construction-2026-10-21/candidate-detect-axiom-discharge.stderr
+ create mode 100644 META/spin10-construction-2026-10-21/candidate-detect-conditional-form.json
+ create mode 100644 META/spin10-construction-2026-10-21/candidate-detect-conditional-form.stderr
+ create mode 100644 META/spin10-construction-2026-10-21/candidate-detect-degenerate-witness.json
+ create mode 100644 META/spin10-construction-2026-10-21/candidate-detect-degenerate-witness.stderr
+ create mode 100644 META/spin10-construction-2026-10-21/candidate-detect-exfalso-vacuous.json
+ create mode 100644 META/spin10-construction-2026-10-21/candidate-detect-exfalso-vacuous.stderr
+ create mode 100644 META/spin10-construction-2026-10-21/design.md
+ create mode 100644 META/spin10-construction-2026-10-21/evidence-commit.log.gz
+ create mode 100644 META/spin10-construction-2026-10-21/g2-independent-review.md
+ create mode 100644 META/spin10-construction-2026-10-21/git-command-receipt.json
+ create mode 100644 META/spin10-construction-2026-10-21/independent-review.md
+ create mode 100644 META/spin10-construction-2026-10-21/input-hashes.json
+ create mode 100644 META/spin10-construction-2026-10-21/make-receipt.py
+ create mode 100644 META/spin10-construction-2026-10-21/report.md
+ create mode 100644 META/spin10-construction-2026-10-21/scan-receipt.json
+ create mode 100644 META/spin10-construction-2026-10-21/scan-source/baseline/PhysProof/Physics/GUT/Spin10Model.lean
+ create mode 100644 META/spin10-construction-2026-10-21/scan-source/candidate/PhysProof/Algebra/LieGroup/EuclideanSpin.lean
+ create mode 100644 META/spin10-construction-2026-10-21/scan-source/candidate/PhysProof/Physics/GUT/Spin10Model.lean
+ create mode 100644 META/spin10-construction-2026-10-21/setup.json
+ create mode 100644 META/spin10-construction-2026-10-21/signature-audit.json
+ create mode 100644 META/spin10-construction-2026-10-21/source-commit.log.gz
+ create mode 100644 META/spin10-construction-2026-10-21/source-push.log.gz
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/README.md
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/axiom-discharge.json
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/axiom-discharge.stderr
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/build01.exit
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/build01.log.gz
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/build02.exit
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/build02.log.gz
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/build03.exit
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/build03.log.gz
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/build04.exit
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/build04.log.gz
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/build05.exit
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/build05.log.gz
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/degenerate-witness.json
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/degenerate-witness.stderr
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/exfalso-vacuous.json
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/exfalso-vacuous.stderr
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/independent-review.md
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/scan-source/UnitaryBorelConjugation.lean
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/setup.json
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/unused-hypothesis.json
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/unused-hypothesis.stderr
+ create mode 100644 META/unitary-borel-conjugation-2026-10-21/validation.json
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/build01.json
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/build01.log.gz
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/build02.json
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/build02.log.gz
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/build03.json
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/build03.log.gz
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/build04.json
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/build04.log.gz
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/build05.json
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/build05.log.gz
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/build06.json
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/build06.log.gz
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/design.md
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/detect-axiom-discharge.json
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/detect-axiom-discharge.stderr
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/detect-conditional-form.json
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/detect-conditional-form.stderr
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/detect-degenerate-witness.json
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/detect-degenerate-witness.stderr
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/detect-exfalso-vacuous.json
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/detect-exfalso-vacuous.stderr
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/detect-unused-hypothesis.json
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/detect-unused-hypothesis.stderr
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/handoff.md
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/independent-review.json
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/logs.json
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/run-build.py
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/scan-scope/WeightedPhaseWeakMixing.lean
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/source-commit.log
+ create mode 100644 META/weighted-phase-weak-mixing-2026-10-21/validation.json
+ create mode 100644 PhysProof/Algebra/LieGroup/EuclideanSpin.lean
+ create mode 100644 PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean
+ create mode 100644 PhysProof/Analysis/Distribution/GraphRestrictionDensity.lean
+ create mode 100644 PhysProof/Analysis/UnboundedOperator/CyclicCovariance.lean
+ create mode 100644 PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean
+ create mode 100644 PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean
+ create mode 100644 PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean
+ create mode 100644 PhysProof/Physics/QFT/FreeField/FockCyclicity.lean
+ create mode 100644 PhysProof/Physics/QFT/FreeField/FockImplementerRigidity.lean
+ create mode 100644 PhysProof/Physics/QFT/FreeField/FockIsometricIntertwiner.lean
+ create mode 100644 PhysProof/Physics/QFT/FreeField/FockStrongContinuity.lean
+ create mode 100644 PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean
+ create mode 100644 PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean

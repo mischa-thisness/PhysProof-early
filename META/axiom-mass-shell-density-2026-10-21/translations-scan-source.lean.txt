@@ -1,0 +1,377 @@
+/-- Coordinate translations use the same positive inverse-Fourier phase in
+    all four Minkowski coordinates. This is a pointwise analytic identity,
+    independent of every free-field representation or generator assumption. -/
+theorem massShellRestrictionFn_coordinateTranslation (m : ℝ) (hm : 0 < m)
+    (μ : Fin 4) (t : ℝ) (f : SchwartzSpace4) (p : EuclideanSpace ℝ (Fin 3)) :
+    massShellRestrictionFn m hm
+        (poincareActTestFn ((Pi.single μ t : MinkowskiSpace), (1 : SL2C)) f) p =
+      Complex.exp (Complex.I * ((t * (2 * Real.pi * massShellEmbed m hm p μ) : ℝ) : ℂ)) *
+        massShellRestrictionFn m hm f p := by
+  set a' : EuclideanSpace ℝ (Fin 4) := -((WithLp.equiv 2 (Fin 4 → ℝ)).symm (Pi.single μ t))
+  have hfun : (⇑(toComplexSchwartz
+      (poincareActTestFn ((Pi.single μ t : MinkowskiSpace), (1 : SL2C)) f)) :
+      EuclideanSpace ℝ (Fin 4) → ℂ) = (⇑(toComplexSchwartz f)) ∘ fun v => v + a' := by
+    funext x
+    change (Complex.ofRealCLM ∘
+        ⇑(poincareActTestFn ((Pi.single μ t : MinkowskiSpace), (1 : SL2C)) f)) x =
+      (Complex.ofRealCLM ∘ ⇑f) (x + a')
+    simp only [Function.comp_apply, poincareActTestFn_translation_apply]
+    congr 1
+  have hinner : inner ℝ a' (massShellEmbed m hm p) =
+      -(t * massShellEmbed m hm p μ) := by
+    rw [show a' = -((WithLp.equiv 2 (Fin 4 → ℝ)).symm (Pi.single μ t)) from rfl,
+      inner_neg_left]
+    simp only [WithLp.equiv_symm_apply, PiLp.toLp_single]
+    exact congrArg Neg.neg (by
+      simpa only [conj_trivial] using
+        EuclideanSpace.inner_single_left μ t (massShellEmbed m hm p))
+  unfold massShellRestrictionFn
+  rw [SchwartzMap.fourierInv_coe, SchwartzMap.fourierInv_coe, hfun]
+  have hshift := VectorFourier.fourierIntegral_comp_add_right Real.fourierChar
+    (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin 4)))
+    (-innerₗ (EuclideanSpace ℝ (Fin 4))) (⇑(toComplexSchwartz f)) a'
+  change VectorFourier.fourierIntegral _ _ _ _ _ = _
+  rw [hshift]
+  simp only [LinearMap.neg_apply, innerₗ_apply_apply]
+  rw [hinner, Circle.smul_def, Real.fourierChar_apply, smul_eq_mul]
+  congr 2
+  push_cast
+  ring
+
+assert_pure_kernel massShellRestrictionFn_coordinateTranslation
+
+/-- Coordinate translations act continuously on every actual one-particle test
+    vector. The phase has modulus one even though its frequency is unbounded;
+    the L² dominated-convergence argument uses the fixed test vector as bound. -/
+theorem massShellRestriction_coordinateTranslation_continuous (m : ℝ) (hm : 0 < m)
+    (μ : Fin 4) (f : SchwartzSpace4) :
+    Continuous (fun t : ℝ => massShellRestriction m hm
+      (poincareActTestFn ((Pi.single μ t : MinkowskiSpace), (1 : SL2C)) f)) := by
+  let ω (p : EuclideanSpace ℝ (Fin 3)) := 2 * Real.pi * massShellEmbed m hm p μ
+  have hω : Measurable ω :=
+    (continuous_const.mul ((EuclideanSpace.proj μ).continuous.comp
+      (massShellEmbed_continuous m hm))).measurable
+  let u : MeasureTheory.Lp ℂ 2 (massShellMeasure m hm) := massShellRestriction m hm f
+  let v (t : ℝ) : MeasureTheory.Lp ℂ 2 (massShellMeasure m hm) := massShellRestriction m hm
+    (poincareActTestFn ((Pi.single μ t : MinkowskiSpace), (1 : SL2C)) f)
+  change Continuous v
+  apply UnboundedOperator.continuous_of_phase_relation ω hω u v
+  intro t
+  filter_upwards [(massShellRestrictionFn_memLp m hm
+    (poincareActTestFn ((Pi.single μ t : MinkowskiSpace), (1 : SL2C)) f)).coeFn_toLp,
+    (massShellRestrictionFn_memLp m hm f).coeFn_toLp] with p htrans hf
+  change v t p = massShellRestrictionFn m hm
+    (poincareActTestFn ((Pi.single μ t : MinkowskiSpace), (1 : SL2C)) f) p at htrans
+  change u p = massShellRestrictionFn m hm f p at hf
+  rw [htrans, hf]
+  exact massShellRestrictionFn_coordinateTranslation m hm μ t f p
+
+assert_pure_kernel massShellRestriction_coordinateTranslation_continuous
+
+/-- The proved Poincaré laws turn the actual bounded map into a unitary
+    operator, including surjectivity. The preimage is the action of the inverse
+    transformation; no energy-momentum or translation-generator assumption enters. -/
+private noncomputable def freeScalarField_poincareUnitaryOp (m : ℝ) (hm : 0 < m)
+    (g : PoincareCover) : UnitaryOp (ScalarFockSpace m hm) where
+  toClm := freeScalarField_poincareRep_axiom m hm g
+  inner_preserving := freeScalarField_poincareRep_unitary_axiom m hm g
+  surjective := by
+    intro x
+    refine ⟨freeScalarField_poincareRep_axiom m hm g⁻¹ x, ?_⟩
+    have h := congrArg (fun T : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm => T x)
+      (freeScalarField_poincareRep_mul_axiom m hm g g⁻¹)
+    simpa only [mul_inv_cancel, freeScalarField_poincareRep_one_axiom,
+      ContinuousLinearMap.one_apply, ContinuousLinearMap.mul_apply] using h.symm
+
+private def scalarCoordinateTranslation (μ : Fin 4) (t : ℝ) : PoincareCover :=
+  ((Pi.single μ t : MinkowskiSpace), (1 : SL2C))
+
+private theorem scalarCoordinateTranslation_zero (μ : Fin 4) :
+    scalarCoordinateTranslation μ 0 = (1 : PoincareCover) := by
+  change (_, _) = ((0 : MinkowskiSpace), (1 : SL2C))
+  simp
+
+private theorem scalarCoordinateTranslation_add (μ : Fin 4) (s t : ℝ) :
+    scalarCoordinateTranslation μ (s + t) =
+      scalarCoordinateTranslation μ s * scalarCoordinateTranslation μ t := by
+  change (⟨Pi.single μ (s + t), (1 : SL2C)⟩ : PoincareCover) =
+    ⟨Pi.single μ s + lorentzAction (sl2c_to_lorentz (1 : SL2C)) (Pi.single μ t),
+      (1 : SL2C) * 1⟩
+  suffices h : Pi.single μ t = t • Matrix.col (1 : Matrix (Fin 4) (Fin 4) ℝ) μ by
+    simpa [lorentzAction, Pi.single_add] using h
+  ext i
+  by_cases hi : i = μ
+  · subst i
+    simp [Matrix.col]
+  · simp [Matrix.col, hi, Ne.symm hi]
+
+/-- The actual opaque representation has continuous coordinate-translation
+    orbits: covariance identifies its one-particle action with the Fourier
+    phase, and the dense Fock pure tensors extend continuity to every state.
+    Neither the energy-momentum data nor its former Stone tie is used. -/
+private theorem freeScalarField_coordinateTranslation_continuous (m : ℝ) (hm : 0 < m)
+    (μ : Fin 4) (x : ScalarFockSpace m hm) :
+    Continuous (fun t : ℝ => freeScalarField_poincareRep_axiom m hm
+      (scalarCoordinateTranslation μ t) x) := by
+  let R := massShellRestriction m hm
+  let U := freeScalarField_poincareRep_axiom m hm
+  have hR : Dense ((Submodule.span ℂ (Set.range R)) : Set (OneParticleSpace m hm)) :=
+    Submodule.dense_iff_topologicalClosure_eq_top.mpr (massShellRestriction_dense_span m hm)
+  have hcov (a : PoincareCover) (f : SchwartzSpace4)
+      (z : BoseFockSpace (OneParticleSpace m hm))
+      (hz : z ∈ BoseFockSpace.finiteParticle (OneParticleSpace m hm)) :
+      U a (BoseFockSpace.segalField (R f) z) =
+        BoseFockSpace.segalField (R (poincareActTestFn a f)) (U a z) := by
+    simpa using freeScalarField_covariance_axiom m hm a () f z hz
+  let T (g : PoincareCover) := BoseFockSpace.oneParticleIsometryOfCovariance
+    (OneParticleSpace m hm) R hR (U g) (U g⁻¹)
+    (poincareActTestFn g) (poincareActTestFn g⁻¹) (poincareActTestFn_inv_act g)
+    (freeScalarField_vacuum_invariant_axiom m hm g)
+    (freeScalarField_vacuum_invariant_axiom m hm g⁻¹) (hcov g) (hcov g⁻¹)
+  have hT (g : PoincareCover) (f : SchwartzSpace4) : T g (R f) = R (poincareActTestFn g f) :=
+    BoseFockSpace.oneParticleIsometryOfCovariance_label (OneParticleSpace m hm)
+      R hR (U g) (U g⁻¹) (poincareActTestFn g) (poincareActTestFn g⁻¹)
+      (poincareActTestFn_inv_act g)
+      (freeScalarField_vacuum_invariant_axiom m hm g)
+      (freeScalarField_vacuum_invariant_axiom m hm g⁻¹) (hcov g) (hcov g⁻¹) f
+  apply FockStrongContinuity.continuous_orbit_of_indexed_covariance
+    (OneParticleSpace m hm) R hR (fun t => T (scalarCoordinateTranslation μ t))
+    (fun t => U (scalarCoordinateTranslation μ t))
+    (fun t => freeScalarField_vacuum_invariant_axiom m hm (scalarCoordinateTranslation μ t))
+  · intro t f z hz
+    rw [hT]
+    exact hcov (scalarCoordinateTranslation μ t) f z hz
+  · intro f
+    have heq : (fun t => T (scalarCoordinateTranslation μ t) (R f)) =
+        (fun t => R (poincareActTestFn (scalarCoordinateTranslation μ t) f)) :=
+      funext (fun t => hT (scalarCoordinateTranslation μ t) f)
+    rw [heq]
+    exact massShellRestriction_coordinateTranslation_continuous m hm μ f
+
+/-- The coordinate translations of the actual free-field representation,
+    bundled with their proved group laws and strong continuity. -/
+private noncomputable def freeScalarField_translationGroup (m : ℝ) (hm : 0 < m)
+    (μ : Fin 4) : StronglyContUnitaryGroup (ScalarFockSpace m hm) where
+  U t := freeScalarField_poincareUnitaryOp m hm (scalarCoordinateTranslation μ t)
+  map_zero := by
+    apply UnitaryOp.ext'
+    change freeScalarField_poincareRep_axiom m hm (scalarCoordinateTranslation μ 0) = _
+    rw [scalarCoordinateTranslation_zero, freeScalarField_poincareRep_one_axiom]
+    rfl
+  map_add s t := by
+    change freeScalarField_poincareRep_axiom m hm (scalarCoordinateTranslation μ (s + t)) = _
+    rw [scalarCoordinateTranslation_add, freeScalarField_poincareRep_mul_axiom]
+    rfl
+  strong_continuity := freeScalarField_coordinateTranslation_continuous m hm μ
+
+assert_no_sorry freeScalarField_coordinateTranslation_continuous
+assert_no_sorry freeScalarField_translationGroup
+#print axioms freeScalarField_translationGroup
+
+assert_no_sorry freeScalarField_poincareUnitaryOp
+assert_pure_kernel scalarCoordinateTranslation_zero
+assert_pure_kernel scalarCoordinateTranslation_add
+
+/-- **Data axiom retired (2026-10-21):** the energy-momentum operators
+    are the actual generators of the proved coordinate-translation groups.
+    The carrier and historical declaration type are unchanged. No separate
+    choice of operators or graph-tie assumption is introduced. -/
+private noncomputable def freeScalarField_energyMomentumOp_axiom (m : ℝ) (hm : 0 < m) :
+    Fin 4 → UnboundedOperator (ScalarFockSpace m hm) :=
+  fun μ => (freeScalarField_translationGroup m hm μ).generator
+
+/-- **Stone-tie axiom retired (2026-10-21):** the actual representation's
+    coordinate translations form the group constructed above. Its generator
+    defines `P_μ`, so both graph inclusions hold on the full generator domain.
+    Strong continuity was proved first from Fourier phases and Fock density,
+    independently of either historical axiom. The exact old existential and
+    both graph-inclusion conclusions are retained. -/
+private theorem freeScalarField_translations_generated_axiom (m : ℝ) (hm : 0 < m) :
+    ∀ (μ : Fin 4),
+      ∃ (G : StronglyContUnitaryGroup (ScalarFockSpace m hm)),
+        (∀ t : ℝ, (G.U t).toClm =
+          freeScalarField_poincareRep_axiom m hm
+            ((Pi.single μ t : MinkowskiSpace), 1)) ∧
+        G.generator.IsExtensionOf
+          (freeScalarField_energyMomentumOp_axiom m hm μ) ∧
+        (freeScalarField_energyMomentumOp_axiom m hm μ).IsExtensionOf
+          G.generator := by
+  intro μ
+  refine ⟨freeScalarField_translationGroup m hm μ, ?_, ?_, ?_⟩
+  · intro t
+    rfl
+  · exact Set.Subset.rfl
+  · exact Set.Subset.rfl
+
+/-- **Redundant axiom retired (2026-10-18):** each `P_μ` is self-adjoint.
+    The existing Stone tie identifies its graph with the generator of a
+    strongly continuous unitary group. The in-house `stones_theorem_reverse`
+    proves that generator self-adjoint, including its full domain.
+
+    The energy-momentum operators and translation-generator tie were also
+    constructed in 2026-10-21 above. This original self-adjointness proof body,
+    exact statement and historical name are preserved. -/
+private theorem freeScalarField_momentum_selfAdjoint_axiom (m : ℝ) (hm : 0 < m) :
+    ∀ (μ : Fin 4), (freeScalarField_energyMomentumOp_axiom m hm μ).IsSelfAdjoint := by
+  intro μ
+  obtain ⟨G, _, hGP, hPG⟩ := freeScalarField_translations_generated_axiom m hm μ
+  have hEq : freeScalarField_energyMomentumOp_axiom m hm μ = G.generator :=
+    UnboundedOperator.ext (Set.Subset.antisymm hGP hPG)
+  rw [hEq]
+  exact stones_theorem_reverse G
+
+#check @freeScalarField_momentum_selfAdjoint_axiom
+example : (freeScalarField_energyMomentumOp_axiom 1 (by norm_num) 0).IsSelfAdjoint :=
+  freeScalarField_momentum_selfAdjoint_axiom 1 (by norm_num) 0
+#print axioms freeScalarField_momentum_selfAdjoint_axiom
+assert_no_sorry freeScalarField_momentum_selfAdjoint_axiom
+assert_not_axiom freeScalarField_momentum_selfAdjoint_axiom
+  uses freeScalarField_momentum_selfAdjoint_axiom
+
+/-- The scalar Fock space is nontrivial: the vacuum has norm 1, so it is
+    a nonzero vector. Feeds `spectral_theoremB`'s `[Nontrivial H]`
+    requirement in the definition below. -/
+private theorem scalarFockSpace_nontrivial (m : ℝ) (hm : 0 < m) :
+    Nontrivial (ScalarFockSpace m hm) := by
+  -- Work in `BoseFockSpace` so the norm and the `0` share one instance
+  -- chain (the `ScalarFockSpace` instances are defeq but not syntactic,
+  -- which is exactly where `rw [norm_zero]` fails).
+  have h1 : Nontrivial (BoseFockSpace (OneParticleSpace m hm)) := by
+    refine ⟨⟨BoseFockSpace.vacuum (OneParticleSpace m hm), 0, fun h => ?_⟩⟩
+    have hn := BoseFockSpace.vacuum_norm (OneParticleSpace m hm)
+    rw [h, norm_zero] at hn
+    exact zero_ne_one hn
+  exact h1
+
+/-- **AXIOM RETIRED s797** (2026-08-06 audit P0 repair). Until s797 this was
+    `private axiom freeScalarField_spectralMeasureH_axiom`, asserting an
+    all-sets spectral measure of the free Hamiltonian — an object that is
+    CH-unsatisfiable at continuous spectrum (s733, Banach–Kuratowski), so
+    the axiom asserted something unprovable-in-ZFC and CH-false. At the
+    Borel grade the spectral measure EXISTS and is UNIQUE by the in-house
+    `spectral_theoremB` (s781), so the axiom became a construction: the
+    canonical RMK-lift spectral measure of P₀. (The spectrum-shape claim
+    {0} ∪ [m, ∞) of Reed–Simon Prop X.45 was never carried by the type;
+    it remains future work, unchanged.) -/
+private noncomputable def freeScalarField_spectralMeasureH_def (m : ℝ) (hm : 0 < m) :
+    SpectralMeasureB (freeScalarField_energyMomentumOp_axiom m hm 0)
+      (freeScalarField_momentum_selfAdjoint_axiom m hm 0) :=
+  letI := scalarFockSpace_nontrivial m hm
+  canonicalSpectralMeasureB _ _
+
+/-- **Mathlib debt axiom:** joint spectral measure of the 4-momentum operators
+    (commuting self-adjoint ops, Reed-Simon Vol I Thm VIII.6).
+
+    **s797 (2026-08-06 audit P0): retyped to `JointSpectralMeasureB`** —
+    the all-sets grade it demanded until s797 is CH-unsatisfiable at
+    continuous spectrum (s733), so the axiom asserted an object that
+    cannot exist; at the Borel grade each per-component `RepresentsBW`
+    marginal tie is individually a theorem (`spectral_theoremB`), and only
+    the JOINT existence (commuting-family spectral theorem) remains
+    genuine debt. The debt shrank to exactly its classical content. -/
+private axiom freeScalarField_jointSpectralMeasure_axiom (m : ℝ) (hm : 0 < m) :
+    JointSpectralMeasureB (freeScalarField_energyMomentumOp_axiom m hm)
+      (freeScalarField_momentum_selfAdjoint_axiom m hm)
+
+/-- **Mathlib debt axiom:** spectral condition — joint support of the 4-momentum
+    lies in the forward light cone V+ (Streater-Wightman Axiom W3).
+    s797: quantified over measurable sets, matching the Borel-grade field. -/
+private axiom freeScalarField_spectralCondition_axiom (m : ℝ) (hm : 0 < m) :
+    ∀ (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S), S ⊆ forwardLightConeᶜ →
+      (freeScalarField_jointSpectralMeasure_axiom m hm).pvm.proj S hS = OrthogonalProjection.zero
+
+assert_not_axiom freeScalarField_translationGroup uses freeScalarField_energyMomentumOp_axiom
+assert_not_axiom freeScalarField_translationGroup uses freeScalarField_translations_generated_axiom
+assert_not_axiom freeScalarField_poincareUnitaryOp uses freeScalarField_energyMomentumOp_axiom
+assert_not_axiom freeScalarField_poincareUnitaryOp uses freeScalarField_translations_generated_axiom
+
+/-! The new construction uses exactly the surviving representation, covariance
+and vacuum-invariance assumptions. It does not remove those model assumptions. -/
+assert_no_sorry freeScalarField_energyMomentumOp_axiom
+assert_no_sorry freeScalarField_translations_generated_axiom
+assert_not_axiom freeScalarField_energyMomentumOp_axiom
+  uses freeScalarField_energyMomentumOp_axiom
+assert_not_axiom freeScalarField_energyMomentumOp_axiom
+  uses freeScalarField_translations_generated_axiom
+assert_not_axiom freeScalarField_translations_generated_axiom
+  uses freeScalarField_energyMomentumOp_axiom
+assert_not_axiom freeScalarField_translations_generated_axiom
+  uses freeScalarField_translations_generated_axiom
+#print axioms freeScalarField_energyMomentumOp_axiom
+#print axioms freeScalarField_translations_generated_axiom
+
+/-- The actual normalized vacuum belongs to every constructed generator domain:
+    its translation orbit is constant, so its difference quotient is zero. -/
+private theorem scalarVacuum_mem_energyMomentum_domain (m : ℝ) (hm : 0 < m) (μ : Fin 4) :
+    BoseFockSpace.vacuum (OneParticleSpace m hm) ∈
+      (freeScalarField_energyMomentumOp_axiom m hm μ).domain := by
+  let Ω : ScalarFockSpace m hm := BoseFockSpace.vacuum (OneParticleSpace m hm)
+  have hΩ (t : ℝ) : freeScalarField_poincareRep_axiom m hm
+      (scalarCoordinateTranslation μ t) Ω = Ω :=
+    freeScalarField_vacuum_invariant_axiom m hm (scalarCoordinateTranslation μ t)
+  refine ⟨0, ?_⟩
+  change Filter.Tendsto (fun t : ℝ => ((t : ℂ) * Complex.I)⁻¹ •
+    (freeScalarField_poincareRep_axiom m hm (scalarCoordinateTranslation μ t)
+      Ω - Ω)) _ _
+  simp only [hΩ, sub_self, smul_zero]
+  exact tendsto_const_nhds
+
+/-- The constructed energy-momentum operators kill the actual nonzero vacuum. -/
+private theorem scalarVacuum_energyMomentum_eq_zero (m : ℝ) (hm : 0 < m) (μ : Fin 4) :
+    (freeScalarField_energyMomentumOp_axiom m hm μ).toFun
+      ⟨BoseFockSpace.vacuum (OneParticleSpace m hm),
+        scalarVacuum_mem_energyMomentum_domain m hm μ⟩ = 0 := by
+  let Ω : ScalarFockSpace m hm := BoseFockSpace.vacuum (OneParticleSpace m hm)
+  have hΩ (t : ℝ) : freeScalarField_poincareRep_axiom m hm
+      (scalarCoordinateTranslation μ t) Ω = Ω :=
+    freeScalarField_vacuum_invariant_axiom m hm (scalarCoordinateTranslation μ t)
+  apply tendsto_nhds_unique (scalarVacuum_mem_energyMomentum_domain m hm μ).choose_spec
+  change Filter.Tendsto (fun t : ℝ => ((t : ℂ) * Complex.I)⁻¹ •
+    (freeScalarField_poincareRep_axiom m hm (scalarCoordinateTranslation μ t)
+      Ω - Ω)) _ _
+  simp only [hΩ, sub_self, smul_zero]
+  exact tendsto_const_nhds
+
+assert_no_sorry scalarVacuum_mem_energyMomentum_domain
+assert_no_sorry scalarVacuum_energyMomentum_eq_zero
+
+example : (freeScalarField_energyMomentumOp_axiom 1 zero_lt_one 3).IsSelfAdjoint :=
+  freeScalarField_momentum_selfAdjoint_axiom 1 zero_lt_one 3
+
+
+private axiom freeScalarField_poincareRep_axiom (m : ℝ) (hm : 0 < m) :
+    PoincareCover → (ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm)
+
+private axiom freeScalarField_vacuum_invariant_axiom (m : ℝ) (hm : 0 < m) :
+    ∀ (g : PoincareCover),
+      freeScalarField_poincareRep_axiom m hm g
+        (BoseFockSpace.vacuum (OneParticleSpace m hm)) =
+      BoseFockSpace.vacuum (OneParticleSpace m hm)
+
+private axiom freeScalarField_vacuum_unique_axiom (m : ℝ) (hm : 0 < m) :
+    ∀ (ψ : ScalarFockSpace m hm),
+      (∀ g : PoincareCover, freeScalarField_poincareRep_axiom m hm g ψ = ψ) →
+      ∃ c : ℂ, ψ = c • (BoseFockSpace.vacuum (OneParticleSpace m hm) : ScalarFockSpace m hm)
+
+private axiom freeScalarField_covariance_axiom (m : ℝ) (hm : 0 < m) :
+    ∀ (g : PoincareCover) (_α : Unit) (f : SchwartzSpace4)
+      (x : ScalarFockSpace m hm), x ∈ scalarFPDomain m hm →
+      freeScalarField_poincareRep_axiom m hm g (segalFieldFn m hm f x) =
+      ∑ _β : Unit, (1 : ℂ) •
+        segalFieldFn m hm (poincareActTestFn g f)
+          (freeScalarField_poincareRep_axiom m hm g x)
+    -- s904: binder narrowed from `⊤` to the finite-particle domain together with
+    -- `commonDomain`; the statement is on the underlying Fock vectors and the
+    -- structure field wraps it (`covariance := fun g α f x => … x.val x.2`).
+
+private axiom freeScalarField_locality_axiom (m : ℝ) (hm : 0 < m) :
+    ∀ (_α _β : Unit) (f g : SchwartzSpace4),
+      (∀ (x y : EuclideanSpace ℝ (Fin 4)),
+        f.toFun x ≠ 0 → g.toFun y ≠ 0 →
+        lorentzInner (WithLp.equiv 2 (Fin 4 → ℝ) x - WithLp.equiv 2 (Fin 4 → ℝ) y)
+                     (WithLp.equiv 2 (Fin 4 → ℝ) x - WithLp.equiv 2 (Fin 4 → ℝ) y) > 0) →
+      ∀ (x : ScalarFockSpace m hm), x ∈ scalarFPDomain m hm →
+        segalFieldFn m hm f (segalFieldFn m hm g x) =
+        segalFieldFn m hm g (segalFieldFn m hm f x)
+    -- s904: binder narrowed from `⊤` to the finite-particle domain together with
+    -- `commonDomain`; stated on the underlying Fock vectors, wrapped by the field.

@@ -1,0 +1,17 @@
+{
+  "reviewer": "Codex mass-shell density worker",
+  "reviewed_at": "2026-10-22T02:44:48.227027+00:00",
+  "source_path": "/home/mischa/.codex/worktrees/unitary-borel-conjugation/PhysProof/PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean",
+  "sha256": "38f8d4237aa751bd7f0e3bab33ee43dd57789175d2d4eb3f624357ca651c0ef6",
+  "status": "mathematical read-only review passed",
+  "build_observed": "build05 log ended Build completed successfully (2977 jobs).",
+  "findings": [
+    "Commutes preserves both directions of domain membership and the full operator value; inverse transport is derived without involutivity.",
+    "Conjugation preserves scalar second moments and complex polarization first-moment tie.",
+    "Bounded intertwiner passes through the Stone difference quotient and proves actual domain membership and value.",
+    "Projection reflection 2P-I is unitary, preserves the commutation condition, and cancellation uses the genuinely nonzero scalar 2.",
+    "No joint PVM premise is used. Controls include a non-involutive unitary, nonzero represented generator, moved projection, and distinct groups."
+  ],
+  "changes_requested": [],
+  "limits": "Read-only independent source review and inspection of existing local build output, not a separate compiler run or integration claim."
+}

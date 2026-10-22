@@ -1,9 +1,11 @@
 {
-  "generated": "2026-10-22T15:53:03.577496+00:00",
+  "generated": "2026-10-22T16:09:43.910984+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
+    "PhysProof.Algebra.LieGroup.EuclideanSpin",
     "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+    "PhysProof.Algebra.LieGroup.OctonionAutomorphism",
     "PhysProof.Algebra.LieGroup.Representations",
     "PhysProof.Algebra.LieGroup.SOConnectivity",
     "PhysProof.Algebra.LieGroup.SU2Irreps",
@@ -48,6 +50,7 @@
     "PhysProof.Analysis.CoulombForm.Variational.FatouIntegrable",
     "PhysProof.Analysis.CoulombForm.Variational.HardySquare",
     "PhysProof.Analysis.CoulombForm.Variational.WeightedVariance",
+    "PhysProof.Analysis.Distribution.GraphRestrictionDensity",
     "PhysProof.Analysis.Distribution.OVDAdjointCounterexample",
     "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
     "PhysProof.Analysis.Distribution.SchwartzSpace",
@@ -125,6 +128,7 @@
     "PhysProof.Analysis.UnboundedOperator.Closure",
     "PhysProof.Analysis.UnboundedOperator.ConjugateBoundedRange",
     "PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2",
+    "PhysProof.Analysis.UnboundedOperator.CyclicCovariance",
     "PhysProof.Analysis.UnboundedOperator.DiagonalAdjointOnHilbertBasis",
     "PhysProof.Analysis.UnboundedOperator.DiagonalCPTInstance",
     "PhysProof.Analysis.UnboundedOperator.DiagonalEigenstatesOnHilbertBasis",
@@ -148,6 +152,7 @@
     "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
     "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
     "PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration",
+    "PhysProof.Analysis.UnboundedOperator.PhaseMultiplicationOnL2",
     "PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum",
     "PhysProof.Analysis.UnboundedOperator.RealResolventCriterion",
     "PhysProof.Analysis.UnboundedOperator.Semigroup",
@@ -159,7 +164,9 @@
     "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationOnL2",
     "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSelfAdjoint",
     "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum",
+    "PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation",
     "PhysProof.Analysis.UnboundedOperator.UnitaryConjugation",
+    "PhysProof.Analysis.UnboundedOperator.WeightedPhaseWeakMixing",
     "PhysProof.Axioms.DegenerateStatements",
     "PhysProof.Axioms.MathLibDebt",
     "PhysProof.Bridge.QuantumInfoBridge",
@@ -599,8 +606,14 @@
     "PhysProof.Physics.QFT.Constructive.WilsonTransferL2",
     "PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
     "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
+    "PhysProof.Physics.QFT.FreeField.FockCyclicity",
+    "PhysProof.Physics.QFT.FreeField.FockImplementerRigidity",
+    "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner",
     "PhysProof.Physics.QFT.FreeField.FockSpace",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
+    "PhysProof.Physics.QFT.FreeField.FockStrongContinuity",
+    "PhysProof.Physics.QFT.FreeField.FockWeakMixing",
+    "PhysProof.Physics.QFT.FreeField.PoincareActionLaw",
     "PhysProof.Physics.QFT.FreeField.ScalarField",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
@@ -901,8 +914,16 @@
       "to": "PhysProof.Util.AssertNotAxiom"
     },
     {
+      "from": "PhysProof.Algebra.LieGroup.EuclideanSpin",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Algebra.LieGroup.MatrixLieGroup",
       "to": "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.OctonionAutomorphism",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Algebra.LieGroup.Representations",
@@ -939,6 +960,10 @@
     {
       "from": "PhysProof.Algebra.LieGroup.SOConnectivity",
       "to": "PhysProof.Algebra.LieGroup.SU2Sphere"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SOConnectivity",
+      "to": "PhysProof.Algebra.LieGroup.OctonionAutomorphism"
     },
     {
       "from": "PhysProof.Algebra.LieGroup.SU2Irreps",
@@ -1223,6 +1248,10 @@
     {
       "from": "PhysProof.Analysis.CoulombForm.Variational.WeightedVariance",
       "to": "PhysProof.Analysis.CoulombForm.RadialBounds.SquareCompletion"
+    },
+    {
+      "from": "PhysProof.Analysis.Distribution.GraphRestrictionDensity",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Analysis.Distribution.OVDAdjointCounterexample",
@@ -1685,6 +1714,10 @@
       "to": "PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis"
     },
     {
+      "from": "PhysProof.Analysis.UnboundedOperator.CyclicCovariance",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Analysis.UnboundedOperator.DiagonalAdjointOnHilbertBasis",
       "to": "PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis"
     },
@@ -1897,6 +1930,14 @@
       "to": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
     },
     {
+      "from": "PhysProof.Analysis.UnboundedOperator.PhaseMultiplicationOnL2",
+      "to": "PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.PhaseMultiplicationOnL2",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum",
       "to": "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum"
     },
@@ -2025,6 +2066,14 @@
       "to": "PhysProof.Analysis.UnboundedOperator.Spectrum"
     },
     {
+      "from": "PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation",
+      "to": "PhysProof.Analysis.UnboundedOperator.AntiunitaryBorelConjugation"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Analysis.UnboundedOperator.UnitaryConjugation",
       "to": "PhysProof.Analysis.UnboundedOperator.Basic"
     },
@@ -2035,6 +2084,10 @@
     {
       "from": "PhysProof.Analysis.UnboundedOperator.UnitaryConjugation",
       "to": "PhysProof.Analysis.UnboundedOperator.Spectrum"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.WeightedPhaseWeakMixing",
+      "to": "PhysProof.Analysis.UnboundedOperator.PhaseMultiplicationOnL2"
     },
     {
       "from": "PhysProof.Axioms.MathLibDebt",
@@ -4714,6 +4767,10 @@
     },
     {
       "from": "PhysProof.Physics.GUT.Spin10Model",
+      "to": "PhysProof.Algebra.LieGroup.EuclideanSpin"
+    },
+    {
+      "from": "PhysProof.Physics.GUT.Spin10Model",
       "to": "PhysProof.Targets.YangMillsMassGap"
     },
     {
@@ -5657,6 +5714,26 @@
       "to": "PhysProof.Util.AssertNotAxiom"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.FockCyclicity",
+      "to": "PhysProof.Physics.QFT.FreeField.FockSpace"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FockCyclicity",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FockImplementerRigidity",
+      "to": "PhysProof.Physics.QFT.FreeField.FockCyclicity"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner",
+      "to": "PhysProof.Physics.QFT.FreeField.FockCyclicity"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.FockSpace",
       "to": "PhysProof.Mathlib.PermanentPosSemidef"
     },
@@ -5693,8 +5770,60 @@
       "to": "PhysProof.Physics.QFT.FreeField.FockSpace"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.FockStrongContinuity",
+      "to": "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FockWeakMixing",
+      "to": "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PoincareActionLaw",
+      "to": "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PoincareActionLaw",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
       "to": "PhysProof.Physics.QFT.FreeField.FockSpace"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "to": "PhysProof.Physics.QFT.FreeField.FockCyclicity"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "to": "PhysProof.Physics.QFT.FreeField.FockImplementerRigidity"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "to": "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "to": "PhysProof.Physics.QFT.FreeField.FockStrongContinuity"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "to": "PhysProof.Physics.QFT.FreeField.FockWeakMixing"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "to": "PhysProof.Analysis.UnboundedOperator.WeightedPhaseWeakMixing"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "to": "PhysProof.Analysis.UnboundedOperator.PhaseMultiplicationOnL2"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "to": "PhysProof.Physics.QFT.FreeField.PoincareActionLaw"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "to": "PhysProof.Analysis.UnboundedOperator.CyclicCovariance"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
@@ -5723,6 +5852,10 @@
     {
       "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
       "to": "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "to": "PhysProof.Analysis.Distribution.GraphRestrictionDensity"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
@@ -8646,18 +8779,18 @@
     }
   ],
   "stats": {
-    "node_count": 872,
-    "edge_count": 1942,
-    "external_count": 484,
-    "total_bytes": 27716446,
-    "avg_bytes_per_module": 31784.9,
-    "root_count": 151,
+    "node_count": 885,
+    "edge_count": 1972,
+    "external_count": 491,
+    "total_bytes": 27928417,
+    "avg_bytes_per_module": 31557.5,
+    "root_count": 152,
     "leaf_count": 58,
-    "max_fan_in": 323,
+    "max_fan_in": 332,
     "max_fan_out": 88,
     "subareas": {
-      "Algebra": 21,
-      "Analysis": 137,
+      "Algebra": 23,
+      "Analysis": 142,
       "Axioms": 2,
       "Bridge": 1,
       "CategoryTheory": 1,
@@ -8668,7 +8801,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 229,
+      "Physics": 235,
       "Targets": 19,
       "Topology": 3,
       "Util": 5,
@@ -8678,7 +8811,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        331
+        332
       ],
       [
         "Mathlib.Tactic",
@@ -8702,7 +8835,7 @@
       ],
       [
         "Mathlib.Analysis.InnerProductSpace.PiL2",
-        15
+        16
       ],
       [
         "Mathlib.Data.Real.StarOrdered",
@@ -8717,12 +8850,12 @@
         15
       ],
       [
-        "Mathlib.Analysis.InnerProductSpace.StarOrder",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
         12
       ],
       [
-        "Mathlib.Analysis.InnerProductSpace.Adjoint",
-        11
+        "Mathlib.Analysis.InnerProductSpace.StarOrder",
+        12
       ],
       [
         "Mathlib.MeasureTheory.Integral.Bochner.Basic",
@@ -8745,11 +8878,11 @@
         10
       ],
       [
-        "Mathlib.Analysis.Convolution",
-        9
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        10
       ],
       [
-        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "Mathlib.Analysis.Convolution",
         9
       ],
       [
@@ -8805,11 +8938,19 @@
         6
       ],
       [
+        "Mathlib.Analysis.Complex.Basic",
+        6
+      ],
+      [
         "Mathlib.Analysis.SpecialFunctions.Pow.Real",
         6
       ],
       [
         "Mathlib.Analysis.Calculus.LineDeriv.Basic",
+        6
+      ],
+      [
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
         6
       ],
       [
@@ -8827,20 +8968,12 @@
       [
         "Mathlib.Computability.Halting",
         6
-      ],
-      [
-        "Mathlib.Logic.Function.Basic",
-        6
-      ],
-      [
-        "Lean.Elab.Command",
-        6
       ]
     ],
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        323
+        332
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -8883,15 +9016,15 @@
         10
       ],
       [
+        "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+        10
+      ],
+      [
         "PhysProof.Algebra.LieGroup.CompactSimple",
         9
       ],
       [
         "PhysProof.Analysis.UnboundedOperator.Spectrum",
-        9
-      ],
-      [
-        "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
         9
       ],
       [
@@ -8923,6 +9056,10 @@
       [
         "PhysProof.Validation.Omnibus",
         88
+      ],
+      [
+        "PhysProof.Physics.QFT.FreeField.ScalarField",
+        18
       ],
       [
         "PhysProof.Targets.PregeometryTarget",
@@ -8966,10 +9103,6 @@
       ],
       [
         "PhysProof.Foundations.Metatheory.TaoMath2",
-        8
-      ],
-      [
-        "PhysProof.Physics.QFT.FreeField.ScalarField",
         8
       ],
       [
@@ -9021,6 +9154,7 @@
     "PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum",
     "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
     "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
+    "PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation",
     "PhysProof.Axioms.DegenerateStatements",
     "PhysProof.Bridge.QuantumInfoBridge",
     "PhysProof.Combinatorics.PlaneColoring.Bounds",

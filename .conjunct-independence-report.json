@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T15:43:57.598249+00:00",
+  "generated": "2026-10-22T16:06:28.900953+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -818,9 +818,15 @@
         {
           "conjunct": 1,
           "head": "Dense",
-          "grade": "none",
-          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
-          "witness": null
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 1,
+          "witness": {
+            "name": "cyclicity_is_needed",
+            "file": "PhysProof/Analysis/UnboundedOperator/CyclicCovariance.lean",
+            "line": 213,
+            "instance": null
+          }
         },
         {
           "conjunct": 2,
@@ -832,10 +838,10 @@
       ],
       "witness_score": {
         "all_but_one": 0,
-        "any_negation": 0,
+        "any_negation": 1,
         "searchable_conjuncts": 2,
         "not_applicable": 1,
-        "verdict": "independence NOT established \u2014 0/2 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+        "verdict": "independence NOT established \u2014 1/2 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak",
@@ -879,9 +885,15 @@
         {
           "conjunct": 1,
           "head": "Dense",
-          "grade": "none",
-          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
-          "witness": null
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 3,
+          "witness": {
+            "name": "cyclicity_is_needed",
+            "file": "PhysProof/Analysis/UnboundedOperator/CyclicCovariance.lean",
+            "line": 213,
+            "instance": null
+          }
         },
         {
           "conjunct": 2,
@@ -913,10 +925,10 @@
       ],
       "witness_score": {
         "all_but_one": 0,
-        "any_negation": 1,
+        "any_negation": 2,
         "searchable_conjuncts": 4,
         "not_applicable": 1,
-        "verdict": "independence NOT established \u2014 1/4 conjuncts have a bare negation witness, none with the siblings established alongside"
+        "verdict": "independence NOT established \u2014 2/4 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak",
@@ -4490,7 +4502,7 @@
           "witness": {
             "name": "psu2_non_abelian",
             "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-            "line": 2951,
+            "line": 2952,
             "instance": null
           }
         }
@@ -5255,7 +5267,7 @@
           "witness": {
             "name": "psu2_non_abelian",
             "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-            "line": 2951,
+            "line": 2952,
             "instance": null
           }
         }
@@ -5434,7 +5446,7 @@
           "witness": {
             "name": "psu2_non_abelian",
             "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-            "line": 2951,
+            "line": 2952,
             "instance": null
           }
         },
@@ -5447,7 +5459,7 @@
           "witness": {
             "name": "psu2_non_abelian",
             "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-            "line": 2951,
+            "line": 2952,
             "instance": null
           }
         },
@@ -5460,7 +5472,7 @@
           "witness": {
             "name": "psu2_non_abelian",
             "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-            "line": 2951,
+            "line": 2952,
             "instance": null
           }
         },
@@ -5473,7 +5485,7 @@
           "witness": {
             "name": "psu2_non_abelian",
             "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-            "line": 2951,
+            "line": 2952,
             "instance": null
           }
         }
@@ -10296,7 +10308,7 @@
           "witness": {
             "name": "psu2_non_abelian",
             "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-            "line": 2951,
+            "line": 2952,
             "instance": null
           }
         },
@@ -11608,6 +11620,37 @@
         }
       ],
       "evidence_strength": "moderate"
+    },
+    {
+      "name": "freeScalarField_translations_generated_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1945,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "conjunct_heads": [
+        null,
+        "G.generator.IsExtensionOf",
+        null
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "G.generator.IsExtensionOf (freeScalarField_energyMomentumOp_axiom m hm \u03bc)",
+          "text_j": "(freeScalarField_energyMomentumOp_axiom m hm \u03bc).IsExtensionOf G.generator",
+          "evidence": [
+            {
+              "kind": "head-occurs-in-sibling",
+              "detail": "head predicate `IsExtensionOf` of conjunct 2 occurs as a token inside conjunct 3"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
     },
     {
       "name": "intermediate_control",
@@ -18780,6 +18823,23 @@
   ],
   "instance_duplicates": [
     {
+      "name": "vectorUnit",
+      "file": "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+      "line": 91,
+      "assigned_fields": 4,
+      "distinct_values": 2,
+      "duplicates": [
+        {
+          "value": "\u03b9 (quadraticForm n) v",
+          "fields": [
+            "val",
+            "inv"
+          ]
+        }
+      ],
+      "reading": "advertised as 4 components but only 2 distinct values are supplied"
+    },
+    {
       "name": "J",
       "file": "PhysProof/Analysis/ModularTheory/CanonicalPolar.lean",
       "line": 223,
@@ -19890,16 +19950,16 @@
     }
   ],
   "stats": {
-    "files_scanned": 872,
-    "declarations_scanned": 24931,
+    "files_scanned": 885,
+    "declarations_scanned": 25237,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 1913,
-    "theorem_conjunctions_flagged": 140,
-    "instance_duplicate_components": 57,
-    "total_findings": 208
+    "theorem_conjunctions_seen": 1918,
+    "theorem_conjunctions_flagged": 141,
+    "instance_duplicate_components": 58,
+    "total_findings": 210
   }
 }

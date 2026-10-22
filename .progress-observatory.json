@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-22T15:45:33.802103+00:00",
-  "source_revision": "a455f6ae47a1ab860b583c417733a1135e40894d",
+  "generated_at": "2026-10-22T16:11:16.059216+00:00",
+  "source_revision": "9e35e7ccfc45d63dc2cf2e7979787aa724f4b22b",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s999-session-capsule",
-        "session_id": "999",
-        "title": "Experimental Validation Derivations Wave 21: +64 pure-kernel *_matches_derived theorems across 32 modules (reaching 1,485 total across 138/142 files; 100% of modules at 10+, 74/138 = 53.6% at 11+, 32/138 = 23.2% at 12+) and 365/365 reviewed benchmark rows across 91 trails",
-        "outcome": "Dispatched and merged 4 import-disjoint parallel subagent worktrees onto main adding 64 new sorry-free pure-kernel *_matches_derived theorems (+2,444 lines across 32 validation modules), raising 32 derived=10 validation modules in PhysProof/Validation to derived=12 (lifting total derived theorems from 1,421 to 1,485 across 138/142 files, so 138/138 = 100.0% of all validation test and bridge modules carry 10+ pure-kernel *_matches_derived theorems, 74/138 = 53.6% carry 11+, and 32/138 = 23.2% carry 12+): (1) Worker 1 (s999-val-casimir-w21, 92b72a92a) added 16 *_matches_derived theorems across CognitiveArchitectureTest, CasimirQHETest, CasimirEnergyBridge, CasimirPotentialBridge, CasimirResonanceBridge, CasimirCalibrationBridge, CasimirFiniteMotionBridge, and CasimirLocalGapBridge (all raised 10 -> 12); (2) Worker 2 (s999-val-cm-cosmo-w21, e37c584e1) added 16 *_matches_derived theorems across CollectiveComputationTest, CondensedMatterClassicsTest, FQHEFractionalChargeTest, ThermalPartitionBridge, JosephsonDynamicsBridge, BBNDeuteriumTest, CMBTest, and CyclicUniverseTest (all raised 10 -> 12); (3) Worker 3 (s999-val-gr-digital-w21, 273403832) added 16 *_matches_derived theorems across ClassicalAndPTATest, GW250114RingdownTest, HawkingRadiatedEnergy, NeutronInterferometryTest, PrecisionGRTest, CrossValidation, DigitalTest, and ExpositionChannelTest (all raised 10 -> 12); and (4) Worker 4 (s999-val-metrology-w21, 74ada24f2) added 16 *_matches_derived theorems across LandauerTest, LanguageOfThoughtTest, Math2Test, MetrologySensitivityBridge, MetrologyOptimalPhaseBridge, MetrologyDetectionBridge, MetrologyEstimatorBridge, and MetrologyConfidenceBridge (all raised 10 -> 12). Refreshed all SHA-256 receipts across data/validation-trails.json and data/validation-evidence-reviews.json, maintaining 365/365 (100.0%) reviewed benchmark rows across 91 trails with 0 stale.",
+        "id": "s1000-session-capsule",
+        "session_id": "1000",
+        "title": "Experimental Validation Derivations Wave 22: +64 pure-kernel *_matches_derived theorems across 32 modules (crossing 1,500+ to reach 1,549 total across 138/142 files; 100% of modules at 10+, 106/138 = 76.8% at 11+, 64/138 = 46.4% at 12+), full untruncated derived popup modal, and 365/365 reviewed benchmark rows across 91 trails",
+        "outcome": "Dispatched and merged 4 import-disjoint parallel subagent worktrees onto main adding 64 new sorry-free pure-kernel *_matches_derived theorems (+2,054 lines across 32 validation modules), raising 32 derived=10 validation modules in PhysProof/Validation to derived=12 (crossing the 1,500+ milestone and lifting total derived theorems from 1,485 to 1,549 across 138/142 files, so 138/138 = 100.0% of all validation test and bridge modules carry 10+ pure-kernel *_matches_derived theorems, 106/138 = 76.8% carry 11+, and 64/138 = 46.4% carry 12+): (1) Worker 1 (s1000-val-pw-pp-w22, 08abd7e4a) added 16 *_matches_derived theorems across PageWoottersConditioningBridge, PageWoottersClockPOVMBridge, PageWoottersFiniteWindowBridge, BellTest, CHSHLoopholeFreeTest, CPViolationTest, NeutrinoTest, and ChargeAndUnitarityTest (all raised 10 -> 12); (2) Worker 2 (s1000-val-pp-h-w22, 5bee6453e) added 16 *_matches_derived theorems across ElectronGMinus2Test, MuonGMinus2Test, GlueballTest, HydrogenDiracEnclosure, HydrogenRecoilEnclosure, HydrogenRecoilTest, HydrogenSpectrumTest, and LambShiftTest (all raised 10 -> 12); (3) Worker 3 (s1000-val-qg-ab-w22, 641a2b782) added 16 *_matches_derived theorems across MyrheimMeyerTest, MyrheimMeyerHighDimTest, SpinNetworkTest, AharonovBohmTest, AharonovBohmInterferenceBridge, AharonovBohmVisibilityBridge, AharonovBohmPhaseChannelBridge, and AharonovBohmLocalDetectionBridge (all raised 10 -> 12); and (4) Worker 4 (s1000-val-qd-w22, 84b309fc0) added 16 *_matches_derived theorems across QuantumDarwinismTest, GHZBipartitionBridge, QDBranchingBBridge, QDBiseparableBridge, QDDensityWitnessBridge, QDRepeatedWitnessBridge, QDReadoutBridge, and QDAttemptedTrialsBridge (all raised 10 -> 12). Removed the legacy [:200] item cap on derived_bounds.items in scripts/push-dashboard.sh and updated the waffle depth scale (1-9, 10, 11, 12+) in dashboard/src/html/client-app.js so the derived popup modal renders all 1,549 theorems and all 138 validation files. Refreshed all SHA-256 receipts across data/validation-trails.json, data/validation-evidence-reviews.json, and Papers/materials-technology/build.py, maintaining 365/365 (100.0%) reviewed benchmark rows across 91 trails with 0 stale.",
         "author": "Gemini 4 Argon (Antigravity lead integrator)",
-        "recorded_at": "2026-10-22T14:35:00.000000Z",
-        "record_path": "JOURNAL/continuity/s999-session-capsule.json",
-        "investigation_id": "s999-validation-derivations-wave21",
+        "recorded_at": "2026-10-22T15:48:00.000000Z",
+        "record_path": "JOURNAL/continuity/s1000-session-capsule.json",
+        "investigation_id": "s1000-validation-derivations-wave22",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "999",
+    "latest_session": "1000",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -654,7 +654,7 @@
         "declaration": {
           "name": "PhysProof.freeScalarField_isWightman",
           "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-          "line": 1655,
+          "line": 2316,
           "kind": "theorem"
         },
         "summary": "The constructed free-field package satisfies the formal Wightman interface under its explicit project axioms.",
@@ -682,7 +682,7 @@
         "annotation_status": "stale",
         "status": "assumptions_remaining",
         "kernel_pure": false,
-        "assumption_count": 12,
+        "assumption_count": 6,
         "assumptions": [
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom",
@@ -690,17 +690,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_covariance_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1426,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_energyMomentumOp_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1075,
+              "line": 1536,
               "kind": "axiom"
             }
           },
@@ -710,7 +700,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1185,
+              "line": 2028,
               "kind": "axiom"
             }
           },
@@ -720,7 +710,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_locality_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1441,
+              "line": 2101,
               "kind": "axiom"
             }
           },
@@ -730,37 +720,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1002,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_poincareRep_domain_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1257,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_poincareRep_mul_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1006,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_poincareRep_unitary_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1013,
+              "line": 1317,
               "kind": "axiom"
             }
           },
@@ -770,17 +730,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_spectralCondition_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1192,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_translations_generated_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1108,
+              "line": 2035,
               "kind": "axiom"
             }
           },
@@ -790,17 +740,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_vacuum_invariant_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1060,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_vacuum_unique_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1068,
+              "line": 1321,
               "kind": "axiom"
             }
           }
@@ -1499,7 +1439,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "a455f6ae47a1ab860b583c417733a1135e40894d",
+      "to_revision": "9e35e7ccfc45d63dc2cf2e7979787aa724f4b22b",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1511,7 +1451,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "a455f6ae47a1ab860b583c417733a1135e40894d",
+          "to_revision": "9e35e7ccfc45d63dc2cf2e7979787aa724f4b22b",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1669,19 +1609,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "a455f6ae47a1ab860b583c417733a1135e40894d",
+      "revision": "9e35e7ccfc45d63dc2cf2e7979787aa724f4b22b",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": false,
-      "fingerprint": "2b74419f414ddfb78eb8bd0d1708787fcee9d3a893129ffb2f9b4a1f5ef6845d"
+      "fingerprint": "3c50a874b87292c7633e81733ef4285a6afa58e7478d80e1a65f43a2b4b51750"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-17T12:53:59Z",
-      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current 752efa0af362).",
+      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current 17638ddaf1ae).",
       "fingerprint": "e257be9881859f264100ed175c418ac21f88c0fe1dc02217361304da8f05a5b3",
-      "current_fingerprint": "752efa0af362573fa032c6f5e582f750d1bdf6ca52ad6f4e9fe9fd6340807b23"
+      "current_fingerprint": "17638ddaf1aeffd792109182849ee6302cfb41c014cbca86acb4c8f668c43131"
     },
     "publication": {
       "status": "stale",
@@ -1697,7 +1637,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-22T15:39:14.055766+00:00",
+      "recorded_at": "2026-10-22T16:06:57.772031+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1707,20 +1647,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 873,
+      "modules_measured": 886,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 12766
+      "excluded_unresolved_consumers": 12903
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 583,
+    "review_lag_commits": 584,
     "fingerprints": {
-      "lean_sources": "2b74419f414ddfb78eb8bd0d1708787fcee9d3a893129ffb2f9b4a1f5ef6845d",
-      "census": "13bcfa789677347236f7c46158980511f3fe47d9dcc8d668e404d4d3018cf0f3",
+      "lean_sources": "3c50a874b87292c7633e81733ef4285a6afa58e7478d80e1a65f43a2b4b51750",
+      "census": "ee0ae93157cef09dfaece86a2cfe3898c1b377afa966394ac01fdc2e491ce952",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

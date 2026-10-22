@@ -1,0 +1,105 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+9:06AM INF 0 commits scanned.
+9:06AM INF scanned ~22148400 bytes (22.15 MB) in 24.3s
+9:06AM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+🔍 Dashboard source staged — validating + building the bundle...
+  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  esbuild config: minify is true
+  Build output: V8 syntax OK (2,741,623 chars of client JS)
+  Build output: no known bad patterns
+  ✅ All pre-deploy validation checks passed
+  ✅ dashboard bundle builds clean
+  ✅ dashboard prose carries no stale project statistic
+✅ Pre-commit checks passed - proceeding with commit
+[codex/axiom-main-release-2026-10-22 a7ba140f7] Verify twelve axiom retirements with Gemini session 999 and refreshed dashboard
+ 115 files changed, 219970 insertions(+), 1754 deletions(-)
+ create mode 100644 META/axiom-main-release-2026-10-22/atlas-roundtrip02.log
+ create mode 100644 META/axiom-main-release-2026-10-22/atlas01.log
+ create mode 100644 META/axiom-main-release-2026-10-22/atlas02.log
+ create mode 100644 META/axiom-main-release-2026-10-22/axiom-census-remaining.json
+ create mode 100644 META/axiom-main-release-2026-10-22/axiom-census.json
+ create mode 100644 META/axiom-main-release-2026-10-22/browser-check.cjs
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02.log
+ create mode 100644 "META/axiom-main-release-2026-10-22/browser02/twelve-atlas-G\342\202\202.png"
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-atlas-Spin10.instGroup.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-atlas-Spin10.instTopologicalSpace.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-atlas-Spin10.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-atlas-freeScalarField_energyMomentumOp_axiom.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-atlas-freeScalarField_poincareRep_domain_axiom.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-atlas-freeScalarField_poincareRep_mul_axiom.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-atlas-freeScalarField_poincareRep_unitary_axiom.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-atlas-freeScalarField_translations_generated_axiom.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-atlas-freeScalarField_vacuum_unique_axiom.png
+ create mode 100644 "META/axiom-main-release-2026-10-22/browser02/twelve-atlas-instGroupG\342\202\202.png"
+ create mode 100644 "META/axiom-main-release-2026-10-22/browser02/twelve-atlas-instTopologicalSpaceG\342\202\202.png"
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-browser-check.json
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-build-receipt-dialog.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-real-atlas.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-real-axiom-ledger.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-real-dashboard.png
+ create mode 100644 "META/axiom-main-release-2026-10-22/browser02/twelve-source-G\342\202\202.png"
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-source-Spin10.instGroup.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-source-Spin10.instTopologicalSpace.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-source-Spin10.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-source-freeScalarField_energyMomentumOp_axiom.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-source-freeScalarField_poincareRep_domain_axiom.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-source-freeScalarField_poincareRep_mul_axiom.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-source-freeScalarField_poincareRep_unitary_axiom.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-source-freeScalarField_translations_generated_axiom.png
+ create mode 100644 META/axiom-main-release-2026-10-22/browser02/twelve-source-freeScalarField_vacuum_unique_axiom.png
+ create mode 100644 "META/axiom-main-release-2026-10-22/browser02/twelve-source-instGroupG\342\202\202.png"
+ create mode 100644 "META/axiom-main-release-2026-10-22/browser02/twelve-source-instTopologicalSpaceG\342\202\202.png"
+ create mode 100644 META/axiom-main-release-2026-10-22/build-evidence.py
+ create mode 100644 META/axiom-main-release-2026-10-22/build-lineage.json
+ create mode 100644 META/axiom-main-release-2026-10-22/build-lineage02.json
+ create mode 100644 META/axiom-main-release-2026-10-22/claude-context02.log
+ create mode 100644 META/axiom-main-release-2026-10-22/compression-tests.log
+ create mode 100644 META/axiom-main-release-2026-10-22/concurrency-preflight.json
+ create mode 100644 META/axiom-main-release-2026-10-22/dashboard-validation02.json
+ create mode 100644 META/axiom-main-release-2026-10-22/deploy-reviewed.py
+ create mode 100644 META/axiom-main-release-2026-10-22/doc-state01.log
+ create mode 100644 META/axiom-main-release-2026-10-22/doc-state02.log
+ create mode 100644 META/axiom-main-release-2026-10-22/frontend01.log
+ create mode 100644 META/axiom-main-release-2026-10-22/frontend02.log
+ create mode 100644 META/axiom-main-release-2026-10-22/full-build01-result.json
+ create mode 100644 META/axiom-main-release-2026-10-22/full-build01.log
+ create mode 100644 META/axiom-main-release-2026-10-22/full-build01.log.exit
+ create mode 100644 META/axiom-main-release-2026-10-22/full-build01.log.target
+ create mode 100644 META/axiom-main-release-2026-10-22/full-build02-result.json
+ create mode 100644 META/axiom-main-release-2026-10-22/full-build02.log
+ create mode 100644 META/axiom-main-release-2026-10-22/full-build02.log.exit
+ create mode 100644 META/axiom-main-release-2026-10-22/full-build02.log.target
+ create mode 100644 META/axiom-main-release-2026-10-22/independent-build-review.json
+ create mode 100644 META/axiom-main-release-2026-10-22/independent-build-review02.json
+ create mode 100644 META/axiom-main-release-2026-10-22/integration-review.json
+ create mode 100644 META/axiom-main-release-2026-10-22/integration-review02.json
+ create mode 100644 META/axiom-main-release-2026-10-22/merge-atlas-fix.log
+ create mode 100644 META/axiom-main-release-2026-10-22/merge-session999.log
+ create mode 100644 META/axiom-main-release-2026-10-22/narrative01.log
+ create mode 100644 META/axiom-main-release-2026-10-22/payload01.log
+ create mode 100644 META/axiom-main-release-2026-10-22/payload02.log
+ create mode 100644 META/axiom-main-release-2026-10-22/preflight01-generated.json
+ create mode 100644 META/axiom-main-release-2026-10-22/preview02-process.json
+ create mode 100644 META/axiom-main-release-2026-10-22/preview02.log
+ create mode 100644 META/axiom-main-release-2026-10-22/report.md
+ create mode 100644 META/axiom-main-release-2026-10-22/smoke02.log
+ create mode 100644 META/axiom-main-release-2026-10-22/snapshot-before.json
+ create mode 100644 META/axiom-main-release-2026-10-22/snapshot-before02.json
+ create mode 100644 META/axiom-main-release-2026-10-22/staged-paths.json
+ create mode 100644 META/axiom-main-release-2026-10-22/syntax01.log
+ create mode 100644 META/axiom-main-release-2026-10-22/syntax02.log

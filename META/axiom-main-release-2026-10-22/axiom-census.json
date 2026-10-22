@@ -1,0 +1,84 @@
+{
+  "recorded_utc": "2026-10-22T14:30:50.859041+00:00",
+  "base_commit": "9b38a1e28566e038d7394585c08c3ae291a97945",
+  "candidate_commit": "931956883e6690fcf5f09c96f440f769d3400a30",
+  "baseline_count": 124,
+  "candidate_count": 112,
+  "removed": [
+    {
+      "name": "G\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3558,
+      "decl_text": "axiom G\u2082 : Type\n-- gemini-suggest: Consider constructing G2 as `Mathlib.Algebra.Lie.SerreConstruction`\n-- for the G2 Cartan matrix, or use `Mathlib.Algebra.Octonion.AutomorphismGroup`.\n-- STATUS: ACCEPTED \u2014 Mathlib.Algebra.Lie.SerreConstruction confirmed. SerreConstruction from the G2 Cartan matrix provides the Lie algebra; the compact group follows from exponentiation.\n"
+    },
+    {
+      "name": "instGroupG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3571,
+      "decl_text": "axiom instGroupG\u2082 : Group G\u2082\n"
+    },
+    {
+      "name": "instTopologicalSpaceG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3565,
+      "decl_text": "axiom instTopologicalSpaceG\u2082 : TopologicalSpace G\u2082\n"
+    },
+    {
+      "name": "Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 136,
+      "decl_text": "axiom Spin10 : Type\n"
+    },
+    {
+      "name": "Spin10.instGroup",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 138,
+      "decl_text": "axiom Spin10.instGroup : Group Spin10\naxiom Spin10.instTopologicalSpace : TopologicalSpace Spin10"
+    },
+    {
+      "name": "Spin10.instTopologicalSpace",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 139,
+      "decl_text": "axiom Spin10.instTopologicalSpace : TopologicalSpace Spin10\n"
+    },
+    {
+      "name": "freeScalarField_energyMomentumOp_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1075,
+      "decl_text": "private axiom freeScalarField_energyMomentumOp_axiom (m : \u211d) (hm : 0 < m) :\n    Fin 4 \u2192 UnboundedOperator (ScalarFockSpace m hm)\n"
+    },
+    {
+      "name": "freeScalarField_poincareRep_domain_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1257,
+      "decl_text": "private axiom freeScalarField_poincareRep_domain_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (g : PoincareCover) (x : ScalarFockSpace m hm),\n      x \u2208 scalarFPDomain m hm \u2192\n        freeScalarField_poincareRep_axiom m hm g x \u2208 scalarFPDomain m hm\n"
+    },
+    {
+      "name": "freeScalarField_poincareRep_mul_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1006,
+      "decl_text": "private axiom freeScalarField_poincareRep_mul_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (g\u2081 g\u2082 : PoincareCover),\n      freeScalarField_poincareRep_axiom m hm (g\u2081 * g\u2082) =\n      freeScalarField_poincareRep_axiom m hm g\u2081 *\n      freeScalarField_poincareRep_axiom m hm g\u2082\n"
+    },
+    {
+      "name": "freeScalarField_poincareRep_unitary_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1013,
+      "decl_text": "private axiom freeScalarField_poincareRep_unitary_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (g : PoincareCover) (x y : ScalarFockSpace m hm),\n      @inner \u2102 (ScalarFockSpace m hm) _\n        (freeScalarField_poincareRep_axiom m hm g x)\n        (freeScalarField_poincareRep_axiom m hm g y) =\n      @inner \u2102 (ScalarFockSpace m hm) _ x y\n"
+    },
+    {
+      "name": "freeScalarField_translations_generated_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1108,
+      "decl_text": "private axiom freeScalarField_translations_generated_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (\u03bc : Fin 4),\n      \u2203 (G : StronglyContUnitaryGroup (ScalarFockSpace m hm)),\n        (\u2200 t : \u211d, (G.U t).toClm =\n          freeScalarField_poincareRep_axiom m hm\n            ((Pi.single \u03bc t : MinkowskiSpace), 1)) \u2227\n        G.generator.IsExtensionOf\n          (freeScalarField_energyMomentumOp_axiom m hm \u03bc) \u2227\n        (freeScalarField_energyMomentumOp_axiom m hm \u03bc).IsExtensionOf\n          G.generator\n"
+    },
+    {
+      "name": "freeScalarField_vacuum_unique_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1068,
+      "decl_text": "private axiom freeScalarField_vacuum_unique_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (\u03c8 : ScalarFockSpace m hm),\n      (\u2200 g : PoincareCover, freeScalarField_poincareRep_axiom m hm g \u03c8 = \u03c8) \u2192\n      \u2203 c : \u2102, \u03c8 = c \u2022 (BoseFockSpace.vacuum (OneParticleSpace m hm) : ScalarFockSpace m hm)\n"
+    }
+  ],
+  "added": [],
+  "grade": "comment and string aware source declaration census; not semantic independence or transitive kernel closure",
+  "scanner_sha256": "e6e94084919c981e097d3cf7cd7985d5b07b58de93c0ec95d3d3000880f0841e"
+}

@@ -1,0 +1,74 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+9:42PM INF 0 commits scanned.
+9:42PM INF scanned ~1077551 bytes (1.08 MB) in 212ms
+9:42PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  sorry-db-guard: WARN                                  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Staged 1 .lean file(s), but `.sorry-db` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  a3c06e23 → e45acea6).
+  Your working-tree .sorry-db was NOT modified by this check.
+
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
+      git add .sorry-db && git commit --amend --no-edit
+
+  Or, if the drift is intended noise, proceed as-is — `make end` runs
+  the full scan+classify pipeline at close-out.
+
+  Bypass switches:
+      SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check
+      git commit --no-verify                  # skip all hooks
+      STRICT=1                                # escalates this WARN
+                                              # to a BLOCK in shell env
+
+✅ Pre-commit checks passed - proceeding with commit
+[codex/axiom-mass-shell-density-2026-10-21 441b83fc4] Prove scalar Poincare unitarity from reversible covariance
+ 31 files changed, 12931 insertions(+), 11 deletions(-)
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build12-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build12-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build12.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build12.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build12.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build13-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build13-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build13.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build13.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build13.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-axiom-closures.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-census.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-dependencies.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-axiom-discharge.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-axiom-discharge.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-conditional-form.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-conditional-form.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-exfalso-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-exfalso-vacuous.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-detect-vacuous.stderr.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-final-dependency.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-merge-914b5b02.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-merge-c772b8d7.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-merge-final-lift.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-preservation.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-report.md
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-scan-source.lean.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/unitarity-scans.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/verify-unitarity-preservation.py

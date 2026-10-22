@@ -881,6 +881,15 @@ def mathlibDebtItems : List String :=
       --     space via a countable dense set of finite-particle vectors.
     "freeScalarField_poincareRep_axiom",
     "freeScalarField_poincareRep_mul_axiom",
+      -- Completion followup, 2026-10-21: RETIRED by theorem with the exact original statement.
+      -- Covariance, vacuum invariance, the actual action law and dense vacuum-word
+      -- span prove multiplication of the bounded representation maps.
+      -- Remaining construction assumptions: representation data, covariance, and
+      -- vacuum invariance. Neither the former momentum data nor its Stone tie
+      -- is used to establish continuity of the actual translation groups.
+      -- Checked source: 2e921dbb414876b2c67748cbb5b41d71e4fcfe2a.
+      -- Evidence: META/axiom-mass-shell-density-2026-10-21/vacuum-report.md.
+      -- The historical entry and original plan below are preserved.
     "freeScalarField_poincareRep_one_axiom",
       -- Completion followup, 2026-10-18: RETIRED by proof with the same name
       -- and exact statement in ScalarField.lean. Multiplicativity makes U(1)
@@ -890,8 +899,26 @@ def mathlibDebtItems : List String :=
       -- Checked source: 80a98a2b673b6d7a2f604c71af74a999d9a01e3b.
       -- Receipt: META/axiom-scalarfield-2026-10-18/validation.json.
     "freeScalarField_poincareRep_unitary_axiom",
+      -- Completion followup, 2026-10-21: RETIRED by theorem with the exact original statement.
+      -- Reversible covariance and factorial Fock growth give the one-particle
+      -- isometry; completed Fock intertwining proves inner-product preservation.
+      -- Remaining construction assumptions: representation data, covariance, and
+      -- vacuum invariance. Neither the former momentum data nor its Stone tie
+      -- is used to establish continuity of the actual translation groups.
+      -- Checked source: 2e921dbb414876b2c67748cbb5b41d71e4fcfe2a.
+      -- Evidence: META/axiom-mass-shell-density-2026-10-21/vacuum-report.md.
+      -- The historical entry and original plan below are preserved.
     "freeScalarField_vacuum_invariant_axiom",
     "freeScalarField_vacuum_unique_axiom",
+      -- Completion followup, 2026-10-21: RETIRED with the exact original statement.
+      -- Actual spatial translations have weakly mixing one-particle matrix coefficients.
+      -- Dense Fock covariance extends this decay to the completed nonvacuum sectors;
+      -- every invariant vector is a complex multiple of the actual vacuum.
+      -- Uses representation data, covariance and vacuum invariance only; no spectral
+      -- condition, joint spectral measure, generator data or prior uniqueness assumption.
+      -- Checked source: 2e921dbb414876b2c67748cbb5b41d71e4fcfe2a.
+      -- Evidence: META/axiom-mass-shell-density-2026-10-21/vacuum-report.md.
+      -- The historical entry and original plan below are preserved.
       -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
       -- The unitary Poincare representation on the free-scalar Fock
       -- space via second quantization Γ(U) of the one-particle Wigner
@@ -915,6 +942,15 @@ def mathlibDebtItems : List String :=
       --     Wigner rep on L²(H_m, dΩ_m) (boost-invariant measure) and
       --     its irreducibility — the input to vacuum uniqueness.
     "freeScalarField_energyMomentumOp_axiom",
+      -- Completion followup, 2026-10-21: RETIRED by definition with the exact original type.
+      -- Coordinate Fourier phases, L2 and completed Fock continuity, and the
+      -- proved group laws construct actual translation groups and their generators.
+      -- Remaining construction assumptions: representation data, covariance, and
+      -- vacuum invariance. Neither the former momentum data nor its Stone tie
+      -- is used to establish continuity of the actual translation groups.
+      -- Checked source: 2e921dbb414876b2c67748cbb5b41d71e4fcfe2a.
+      -- Evidence: META/axiom-mass-shell-density-2026-10-21/vacuum-report.md.
+      -- The historical entry and original plan below are preserved.
     "freeScalarField_momentum_selfAdjoint_axiom",
       -- Completion followup, 2026-10-18: RETIRED by proof with the same name
       -- and exact statement in ScalarField.lean. The existing translation tie
@@ -987,6 +1023,15 @@ def mathlibDebtItems : List String :=
       -- additivity is the theorem `segalFieldFn_map_add`. What that
       -- narrowing COSTS is the one new (true) axiom below.
     "freeScalarField_poincareRep_domain_axiom",
+      -- Completion followup, 2026-10-21: RETIRED by theorem with the exact original statement.
+      -- Covariance preserves vacuum-word length, whose completed length-N span
+      -- is the closed particle cutoff N; hence the finite-particle domain persists.
+      -- Remaining construction assumptions: representation data, covariance, and
+      -- vacuum invariance. Neither the former momentum data nor its Stone tie
+      -- is used to establish continuity of the actual translation groups.
+      -- Checked source: 2e921dbb414876b2c67748cbb5b41d71e4fcfe2a.
+      -- Evidence: META/axiom-mass-shell-density-2026-10-21/vacuum-report.md.
+      -- The historical entry and original plan below are preserved.
       -- Session 904 (prop-2026-09-09-002, option (a)). The axiomatized Fock
       -- Poincaré representation `freeScalarField_poincareRep_axiom`
       -- preserves the finite-particle submodule. TRUE for the genuine second
@@ -1030,6 +1075,15 @@ def mathlibDebtItems : List String :=
       --     (WignerRep.lean above supplies the one-particle action
       --     (u(a,A)h)(p) = e^{+2πi⟨a,ι(p)⟩} h(φ_Λ(p)), ι(φ_Λ p) = Λᵀι(p); s919).
     "freeScalarField_translations_generated_axiom",
+      -- Completion followup, 2026-10-21: RETIRED by theorem with the exact original statement.
+      -- The constructed coordinate groups give the original representation action;
+      -- both full generator-graph inclusions hold by the momentum definition.
+      -- Remaining construction assumptions: representation data, covariance, and
+      -- vacuum invariance. Neither the former momentum data nor its Stone tie
+      -- is used to establish continuity of the actual translation groups.
+      -- Checked source: 2e921dbb414876b2c67748cbb5b41d71e4fcfe2a.
+      -- Evidence: META/axiom-mass-shell-density-2026-10-21/vacuum-report.md.
+      -- The historical entry and original plan below are preserved.
       -- s799 (2026-08-06 audit P0 §3). Stone tie for the free scalar
       -- field: the translation subgroup t ↦ U(t·e_μ, 1) of the Fock
       -- Poincare rep is a strongly continuous unitary group generated
