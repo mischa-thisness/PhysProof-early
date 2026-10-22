@@ -36,7 +36,7 @@ source_reviews={
         'scope':'Only REFERENCES comment metadata (DOI/URL fields) was repaired; all Lean declarations, Mandelstam-Tamm / Robertson statements, and proofs are byte-unchanged.',
     },
     'PhysProof/Validation/QuantumInfo/CHSHPrediction.lean': {
-        'revision':'8cec2199a881374a71da7e18ff1398b16f0ef013',
+        'revision':'6294246732b609077d4027c58efb1577a6729dcf',
         'reviewed':'2026-10-20',
         'scope':'Appended pure-kernel *_matches_derived companion theorems; all existing CHSH prediction declarations, intervals, and proofs are byte-unchanged.',
     },

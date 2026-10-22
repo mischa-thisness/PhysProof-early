@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-21T21:49:47.661601+00:00",
+  "generated": "2026-10-22T04:12:35.912570+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -433,6 +433,39 @@
       "experimentName": "HOM dip visibility (modern on-chip silicon photonics)",
       "value": "99/100",
       "uncertainty": "1/100"
+    },
+    {
+      "decl": "sat3_sat_count_n60_a426",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 381,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 4.26: satisfiable count of 200",
+      "value": "94",
+      "uncertainty": "0"
+    },
+    {
+      "decl": "sat3_sat_count_n60_a55",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 394,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 5.5: satisfiable count of 200",
+      "value": "0",
+      "uncertainty": "0"
+    },
+    {
+      "decl": "sat3_sat_count_n60_a60",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 405,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 6.0: satisfiable count of 200",
+      "value": "0",
+      "uncertainty": "0"
     },
     {
       "decl": "sat3_sat_count_n60_a70",
@@ -1181,12 +1214,12 @@
       "under-quoted": 1,
       "skipped: value written as `exact-rational` \u2014 no decimal resolution is defined for it": 14
     },
-    "findings_total": 80,
+    "findings_total": 83,
     "findings_by_check": {
       "fake-exact-experimental": 3,
       "uncertainty-exceeds-value": 7,
       "sigfig-over-quoted": 1,
-      "empty-doi-on-cited-record": 38,
+      "empty-doi-on-cited-record": 41,
       "year-source-mismatch": 7,
       "stale-codata-edition": 5,
       "cross-source-tension": 4,
@@ -1196,7 +1229,7 @@
     "findings_by_severity": {
       "critical": 3,
       "high": 8,
-      "low": 45,
+      "low": 48,
       "informational": 24
     },
     "duplicate_cluster_count": 0

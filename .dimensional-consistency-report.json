@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-21T21:49:54.881349+00:00",
+  "generated": "2026-10-22T04:12:44.046018+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -959,6 +959,32 @@
         "power"
       ],
       "statement_preview": "((biosphere_neuronal_rate_measurement.value * Awareness.kB_J_per_K * InformationThermodynamics.solarTeff_K * Awareness.ln2_ub : \u211a) : \u211d) \u2208 energy_to_surpass_biosphere_measurement.interval"
+    },
+    {
+      "decl": "solar_s989_real_log2_landauer_and_interval_margin_matches_derived",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 658,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: solar_luminosity_measurement [power], sun_landauer_rate_measurement [frequency]",
+      "tags": [
+        "frequency",
+        "power"
+      ],
+      "statement_preview": "((99 / 100 : \u211d) * (solar_luminosity_measurement.value : \u211d) < (sun_landauer_rate_measurement.value : \u211d) * (Awareness.kB_J_per_K : \u211d) * (InformationThermodynamics.solarTeff_K : \u211d) * Real.log 2 \u2227 (sun_la"
+    },
+    {
+      "decl": "solar_s989_real_log2_landauer_and_interval_margin_matches_derived",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 658,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: biosphere_neuronal_rate_measurement [frequency], energy_to_surpass_biosphere_measurement [power]",
+      "tags": [
+        "frequency",
+        "power"
+      ],
+      "statement_preview": "(biosphere_neuronal_rate_measurement.value : \u211d) * (Awareness.kB_J_per_K : \u211d) * (InformationThermodynamics.solarTeff_K : \u211d) * Real.log 2 \u2208 energy_to_surpass_biosphere_measurement.interval"
     }
   ],
   "bound_findings": [
@@ -1742,15 +1768,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 19093,
+    "statements_scanned": 19157,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 156,
+    "findings_total": 158,
     "by_severity": {
       "medium": 50,
-      "high": 31,
+      "high": 33,
       "informational": 75
     },
-    "gating_findings": 31
+    "gating_findings": 33
   }
 }
