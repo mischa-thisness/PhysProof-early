@@ -1,0 +1,19 @@
+[atlas] self-test: building 2-module subset into /home/mischa/.codex/worktrees/atlas-section-compression/PhysProof/META/atlas-section-compression-2026-10-22/scratch/self-test/self-test
+Proof Atlas cd40770ec140 — numpy
+  nodes 649 = decls 445 + stars 192 + plates 12 · modules 17 · clusters 87 · regions 13
+  edges 1744 · starEdges 2845 · moduleEdges 47 · maxDepth 16 · SCC nontrivial 4
+  joinRate 0.9820 (line 0.9820) · orphanTargetRate 0.00000 · catchAllFiles 0 · nodes/declIndex 0.0177
+  bin 67052 B · gz 20443 B (budget 786432) · manifest 48907 B · detail 237212 B in 13 shards
+  blueprint text: 9 pathways (74 steps resolved, 0 dropped) · 1 callouts · 10 revision rows · 17 module descs · 17 module refs
+  status: COMPILER_TRUSTED=61 KERNEL_PURE=233 DEF=137 STRUCTURE=10 INSTANCE=3 OTHER=1
+  trust: KERNEL_PURE=384 COMPILER_TRUSTED=61
+  kind: structure=6 def=135 theorem=294 abbrev=2 inductive=4 instance=3 other=1
+  genuine x kernel-pure: {'genuine x impure': 9, 'genuine x pure': 32}
+  coverage: doc 0.872 · sig 1.000 · module PLAIN 1.000 · births direct 2 / interpolated 15 / unknown 0
+  regions: operators 10 (43°, 100% pure) · spectral 0 (0°, 0% pure) · qft 0 (0°, 0% pure) · summits 0 (0°, 0% pure) · geometry 0 (0°, 0% pure) · symmetry 0 (0°, 0% pure) · quantum 0 (0°, 0% pure) · validation 0 (0°, 0% pure) · spacetime 0 (0°, 0% pure) · computation 435 (284°, 79% pure) · information 0 (0°, 0% pure) · mind 0 (0°, 0% pure) · scaffolding 0 (0°, 0% pure)
+  empirical: roles  · klass  · median margin None dec · verdict {'inside': 0, 'outside': 0, 'ownMiss': 0, 'mutant': 0, 'unscored': 0} · derived 0/0 · axioms closure 0 matrix 0 · join exp 0.0 claims 0.0 alsoAt 0.0 derived None · slack 2026-10-22T14:58:26.926641+00:00
+  stale ileans: [] missing: []
+  uncensused theorem-like: 0 within PhysProof namespace + 0 outside it (unmatched census names)
+  layout: 19 cells (largest 79), residual pairs < 6 wu: 0 (hard < 4 wu: 0), star r range [32.43, 85.0]
+  elapsed: 1-freshness=0.1s 2-ilean=0.0s 3-join=0.0s 4-edges=0.0s 5-bedrock=0.0s 6-semantics=0.0s 7-text=0.0s 7b-empirical=0.0s 8-time=0.1s 9-layout=0.1s 10-write=0.1s total=0.4s
+SELF-TEST PASS (17 modules, 445 decls, 1744 edges, hash cd40770ec140, out /home/mischa/.codex/worktrees/atlas-section-compression/PhysProof/META/atlas-section-compression-2026-10-22/scratch/self-test/self-test)

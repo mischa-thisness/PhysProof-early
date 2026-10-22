@@ -1,0 +1,32 @@
+{
+  "command": [
+    "bwrap",
+    "--ro-bind",
+    "/",
+    "/",
+    "--bind",
+    "/home/mischa/.codex/worktrees/atlas-section-compression/PhysProof/META/atlas-section-compression-2026-10-22",
+    "/home/mischa/.codex/worktrees/atlas-section-compression/PhysProof/META/atlas-section-compression-2026-10-22",
+    "--dev",
+    "/dev",
+    "--proc",
+    "/proc",
+    "python3",
+    "/home/mischa/.codex/worktrees/atlas-section-compression/PhysProof/scripts/build-proof-atlas.py",
+    "--force",
+    "--out",
+    "/home/mischa/.codex/worktrees/atlas-section-compression/PhysProof/META/atlas-section-compression-2026-10-22/scratch/self-test",
+    "--self-test"
+  ],
+  "release_input_root": "/home/mischa/.codex/worktrees/axiom-main-release/PhysProof",
+  "read_only_input_mount": true,
+  "output": "/home/mischa/.codex/worktrees/atlas-section-compression/PhysProof/META/atlas-section-compression-2026-10-22/scratch/self-test",
+  "exit_code": 0,
+  "elapsed_seconds": 1.0701408386230469,
+  "source_hashes": {
+    "scripts/build-proof-atlas.py": "0193b46b092b6a382256810ab068b2f98b7c9f8b5b57c060ddd55f5049ed42d8",
+    "scripts/tests/test_atlas_compression.py": "21d224c28746a11bed53eb4549c1f00fd8db253e8e70559f715a709ddcd85a10"
+  },
+  "changed_sources": [],
+  "log_sha256": "a4bef3ef385d10c218e861a167c47abba30d691b5e23cfb8aad56f207afc7599"
+}
