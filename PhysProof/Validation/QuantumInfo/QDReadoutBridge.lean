@@ -426,6 +426,88 @@ theorem qd_ro_w15_lossy_outcome_decomposition_and_retention_bracket_matches_deri
     rw [Set.mem_Icc]
     constructor <;> nlinarith [Real.sqrt_nonneg 5]
 
+/-- Connects the symmetric 1%-confused endpoint readout sum (`= 1`) and span (`= 98/100`) across
+`density targetB targetB_norm` and `density flippedTarget flippedTarget_norm` to the exact
+confused-readout separation `(49 + 49 * √5) / 800` between `boundaryDensity` and
+`heterogeneousEnsemble.toDensity`, paired with `qdPhotonicBranchingFidelityB` 1σ consistency
+`[699/1000, 707/1000]` and `QDPhotonicObjectivityTestB`. -/
+theorem qd_ro_w18_confused_endpoint_sum_and_boundary_heterogeneous_gap_matches_derived :
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      (density targetB targetB_norm) +
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      (density flippedTarget flippedTarget_norm) = 1 ∧
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      (density targetB targetB_norm) -
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      (density flippedTarget flippedTarget_norm) = 98 / 100 ∧
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent) boundaryDensity -
+      yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+        heterogeneousEnsemble.toDensity = (49 + 49 * Real.sqrt 5) / 800 ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  refine ⟨?_, ?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [endpoints_attained.1, endpoints_attained.2]
+    norm_num
+  · rw [endpoints_attained.1, endpoints_attained.2]
+    norm_num
+  · rw [qd_ro_w4_boundary_attains_sharp_confused_null_matches_derived.1,
+        qd_ro_w4_heterogeneous_confused_readout_and_retention_matches_derived.1]
+    ring
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
+/-- Derives the affine biased-retention law `1 / 100 + (89 / 100) * f` and bilateral rational band
+`63211 / 100000 ≤ retention ... ≤ 63923 / 100000` across `(intervalEnsemble f hf).toDensity` for
+every `f ∈ qdPhotonicBranchingFidelityB.interval`, together with its exact central evaluation
+`63567 / 100000` at `qdPhotonicBranchingFidelityB.value` and `qdPhotonicPointerCoherenceB` 1σ
+consistency `[14/1000, 26/1000]`. -/
+theorem qd_ro_w18_interval_biased_retention_band_and_center_matches_derived :
+    (∀ f ∈ qdPhotonicBranchingFidelityB.interval,
+      ∀ hf : f ∈ qdPhotonicBranchingFidelityB.interval,
+        retention (targetPOVM targetB targetB_norm)
+          (intervalEnsemble f hf).toDensity biasedRetention =
+          1 / 100 + (89 / 100) * f ∧
+        (63211 / 100000 : ℝ) ≤
+          retention (targetPOVM targetB targetB_norm)
+            (intervalEnsemble f hf).toDensity biasedRetention ∧
+        retention (targetPOVM targetB targetB_norm)
+          (intervalEnsemble f hf).toDensity biasedRetention ≤
+          63923 / 100000) ∧
+    retention (targetPOVM targetB targetB_norm)
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+        qd_den_w7_centerMem).toDensity biasedRetention =
+      63567 / 100000 ∧
+    qdPhotonicPointerCoherenceB.consistentWith (Set.Icc (14 / 1000 : ℝ) (26 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hret_f : ∀ f (hf : f ∈ qdPhotonicBranchingFidelityB.interval),
+      retention (targetPOVM targetB targetB_norm)
+        (intervalEnsemble f hf).toDensity biasedRetention =
+        1 / 100 + (89 / 100) * f := by
+    intro f hf
+    rw [retention_eq]
+    change biasedRetention.yes *
+        acceptance targetB targetB_norm (intervalEnsemble f hf).toDensity +
+      biasedRetention.no *
+        (1 - acceptance targetB targetB_norm (intervalEnsemble f hf).toDensity) = _
+    rw [(interval_density_control f hf).2.1]
+    norm_num [biasedRetention]
+    ring
+  refine ⟨?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · intro f _ hf
+    have hf_mem := hf
+    rw [Measurement.interval, Set.mem_Icc] at hf_mem
+    simp only [qdPhotonicBranchingFidelityB] at hf_mem
+    push_cast at hf_mem
+    refine ⟨hret_f f hf, ?_, ?_⟩
+    · rw [hret_f f hf]
+      linarith [hf_mem.1]
+    · rw [hret_f f hf]
+      linarith [hf_mem.2]
+  · rw [hret_f _ qd_den_w7_centerMem]
+    norm_num [qdPhotonicBranchingFidelityB]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicPointerCoherenceB]
+
 #check one_percent_false_positive
 #check selection_false_positive_control
 #check qd_noisy_readout_separation_matches_derived
@@ -436,6 +518,8 @@ theorem qd_ro_w15_lossy_outcome_decomposition_and_retention_bracket_matches_deri
 #check qd_ro_w4_heterogeneous_confused_readout_and_retention_matches_derived
 #check qd_ro_w15_confused_interval_shift_and_band_matches_derived
 #check qd_ro_w15_lossy_outcome_decomposition_and_retention_bracket_matches_derived
+#check qd_ro_w18_confused_endpoint_sum_and_boundary_heterogeneous_gap_matches_derived
+#check qd_ro_w18_interval_biased_retention_band_and_center_matches_derived
 example : cutCeiling < (99 / 100 : ℝ) :=
   qd_ro_w7_retained_bias_and_loss_outcomes_matches_derived.2.1
 assert_pure_kernel one_percent_uniform
@@ -456,4 +540,6 @@ assert_pure_kernel qd_ro_w4_boundary_attains_sharp_confused_null_matches_derived
 assert_pure_kernel qd_ro_w4_heterogeneous_confused_readout_and_retention_matches_derived
 assert_pure_kernel qd_ro_w15_confused_interval_shift_and_band_matches_derived
 assert_pure_kernel qd_ro_w15_lossy_outcome_decomposition_and_retention_bracket_matches_derived
+assert_pure_kernel qd_ro_w18_confused_endpoint_sum_and_boundary_heterogeneous_gap_matches_derived
+assert_pure_kernel qd_ro_w18_interval_biased_retention_band_and_center_matches_derived
 end PhysProof.Validation.QDReadoutBridge

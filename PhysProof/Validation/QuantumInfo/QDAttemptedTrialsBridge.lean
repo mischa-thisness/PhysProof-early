@@ -449,6 +449,91 @@ theorem qd_att_w15_half_clean_masses_and_selective_gain_matches_derived :
   · rw [Measurement.consistentWith_Icc_iff]
     norm_num [qdPhotonicBranchingFidelityB]
 
+/-- Establishes the full 6-outcome partition of unity (`k = 0..5` summing to `1`) for the
+5-attempt retained-count distribution under `fairHalf` on any state `ρ`, evaluates the exact
+fair-retention gap `461 / 1024` between `density targetB targetB_norm` and `halfDensity`, and
+proves that `halfDensity`'s biased-retention acceptance remains strictly below the ideal fair
+power `1 / 2`. -/
+theorem qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived
+    (ρ : MState (Fin 6 → Bool)) :
+    countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 0 +
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 1 +
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 2 +
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 3 +
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 4 +
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 5 = 1 ∧
+    acceptFive
+      ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+        (density targetB targetB_norm)) -
+      acceptFive
+        ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) =
+      461 / 1024 ∧
+    acceptFive
+      ((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity) <
+      acceptFive
+        ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+          (density targetB targetB_norm)) ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hlow := (qd_att_w15_fair_low_count_masses_and_subthreshold_sum_matches_derived ρ).2.2.1
+  have hhi := qd_att_w4_fair_count_distribution_and_ideal_clean_matches_derived ρ
+  refine ⟨?_, ?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · linarith [hlow, hhi.2.1, hhi.2.2.1, hhi.2.2.2.1]
+  · rw [ideal_fair_power, fair_half_control.1]
+    norm_num
+  · rw [unfair_half_control.1, ideal_fair_power]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
+/-- Evaluates the exact 5-attempt fair-retention acceptance of the central setting-B ensemble
+`(intervalEnsemble qdPhotonicBranchingFidelityB.value qd_den_w7_centerMem).toDensity` and the
+exact three-outcome raw detector probabilities (`1/4`, `1/4`, `1/2`, summing to `1`) of
+`halfDensity` under `fairHalf`, paired with `TestablePrediction.isConsistent` on
+`QDPhotonicObjectivityTestB`. -/
+theorem qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_derived :
+    acceptFive
+      ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+        (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+          qd_den_w7_centerMem).toDensity) =
+      (10 * (703 / 1000 : ℝ) ^ 3 +
+        5 * (703 / 1000 : ℝ) ^ 4 +
+        (703 / 1000 : ℝ) ^ 5) / 32 ∧
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity
+      (some true) : ℝ)) = 1 / 4 ∧
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity
+      (some false) : ℝ)) = 1 / 4 ∧
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity
+      none : ℝ)) = 1 / 2 ∧
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity
+      (some true) : ℝ)) +
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity
+      (some false) : ℝ)) +
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity
+      none : ℝ)) = 1 ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hp : yesProbability (targetPOVM targetB targetB_norm) halfDensity = 1 / 2 := half_acceptance
+  have hst :
+      (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity
+        (some true) : ℝ)) = 1 / 4 := by
+    rw [loss_yes, hp]
+    norm_num [fairHalf]
+  have hsf :
+      (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity
+        (some false) : ℝ)) = 1 / 4 := by
+    rw [loss_no, hp]
+    norm_num [fairHalf]
+  have hnone :
+      (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity
+        none : ℝ)) = 1 / 2 := by
+    rw [loss_discard, hp]
+    norm_num [fairHalf]
+  refine ⟨?_, hst, hsf, hnone, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [(qd_att_w7_interval_fair_retention_and_boundary_matches_derived _ qd_den_w7_centerMem).1]
+    norm_num [qdPhotonicBranchingFidelityB]
+  · rw [hst, hsf, hnone]
+    norm_num
+
 #check conditional_count_law
 #check unfair_half_control
 #check qd_fair_loss_ordering_matches_derived
@@ -459,6 +544,8 @@ theorem qd_att_w15_half_clean_masses_and_selective_gain_matches_derived :
 #check qd_att_w4_heterogeneous_fair_attempt_and_zero_retention_matches_derived
 #check qd_att_w15_fair_low_count_masses_and_subthreshold_sum_matches_derived
 #check qd_att_w15_half_clean_masses_and_selective_gain_matches_derived
+#check qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived
+#check qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_derived
 example :
     retention (targetPOVM targetB targetB_norm) halfDensity fairHalf = 1 / 2 :=
   qd_att_w7_fair_vs_biased_retention_factorization_matches_derived.1
@@ -485,4 +572,6 @@ assert_pure_kernel qd_att_w4_fair_count_distribution_and_ideal_clean_matches_der
 assert_pure_kernel qd_att_w4_heterogeneous_fair_attempt_and_zero_retention_matches_derived
 assert_pure_kernel qd_att_w15_fair_low_count_masses_and_subthreshold_sum_matches_derived
 assert_pure_kernel qd_att_w15_half_clean_masses_and_selective_gain_matches_derived
+assert_pure_kernel qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived
+assert_pure_kernel qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_derived
 end PhysProof.Validation.QDAttemptedTrialsBridge
