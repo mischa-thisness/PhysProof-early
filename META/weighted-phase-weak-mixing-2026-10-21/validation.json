@@ -1,0 +1,58 @@
+{
+  "task": "weighted-phase-weak-mixing-2026-10-21",
+  "author": "Codex analysis proof worker",
+  "assigned_session": null,
+  "branch": "codex/weighted-phase-weak-mixing-2026-10-21",
+  "base": "c89168a632911e08070069631e71ebd00031a5a4",
+  "source_commit": "b8864094c8bfeaa20549fbfacb5d9c2c2ad7c65e",
+  "source_path": "PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean",
+  "source_sha256": "f8079162680a53f56ecf16806cb887f573e70ffb67bbed085d84eab22bad51e1",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "validation": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Analysis.UnboundedOperator.WeightedPhaseWeakMixing"
+    ],
+    "exit_code": 0,
+    "start_utc": "2026-10-22T04:11:59.754907+00:00",
+    "seconds": 4.879430614004377,
+    "source_sha256": "f8079162680a53f56ecf16806cb887f573e70ffb67bbed085d84eab22bad51e1",
+    "input_count": 877,
+    "changed_inputs": [],
+    "log_sha256": "76f85ece334a8412077ca839b95a7049a8229acd60bcc7d8280044ca3ce602a9"
+  },
+  "completed_jobs": 2743,
+  "strict_pure_kernel_guards": 8,
+  "headline_axiom_closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "owned_warnings": 0,
+  "new_axiom_declarations": 0,
+  "new_sorry_tokens": 0,
+  "axioms_retired_by_this_support": 0,
+  "scoped_audits": {
+    "axiom_discharge": 0,
+    "conditional_form": 0,
+    "exfalso_vacuous": 0,
+    "degenerate_witness": 0,
+    "unused_hypothesis": 0
+  },
+  "independent_reviews": "independent-review.json",
+  "cache_lineage": {
+    "mode": "private copy-on-write",
+    "source_worktree": "/home/mischa/.codex/worktrees/phase-multiplication-l2/PhysProof",
+    "source_commit": "c89168a632911e08070069631e71ebd00031a5a4",
+    "source_build": "META/phase-multiplication-l2-2026-10-21/build06.json",
+    "no_shared_writable_cache": true
+  },
+  "retained_failures": {
+    "build02": "control API defaults and omit/doc syntax",
+    "build03": "dependent L2 measure rewrite in unweighted packet instantiation",
+    "build04": "same dependent measure rewrite; resolved by declaring actual withDensity1 packet"
+  },
+  "remaining_work": "Consumer adoption and any actual vacuum-uniqueness retirement belong to Scalar owner; integrator owns full build and publication."
+}
