@@ -7,7 +7,7 @@ blocks: grand_unification
 blockedBy: sm_gauge_group, gut_georgi_glashow, gut_pati_salam, compact_simple
 desc: The Spin(10) (SO(10)) GUT — one spinor = one generation, the Baez-Huerta commutative diagram
 relevance: Spin(10) is the most elegant GUT model because one generation of fermions (including the right-handed neutrino) fits into a SINGLE irreducible 16-dimensional spinor representation. It contains both SU(5) and Pati-Salam as subgroups, and the Baez-Huerta commutative diagram shows all three GUT embeddings form a coherent algebraic structure. As a compact simple Lie group, it satisfies CompactSimpleLieGroup and the Yang-Mills mass gap theorem applies.
-diffRationale: Very hard. Requires Clifford algebras for the spinor representation (Mathlib has some but not the full Spin group construction), the embedding chain SM → SU(5) → Spin(10) and SM → PS → Spin(10), and the commutative diagram proof.
+diffRationale: Very hard: covering, spinor representations, embeddings, and commutative diagram.
 ref: Georgi (1974), Fritzsch & Minkowski (1975)
 url: https://en.wikipedia.org/wiki/SO(10)_(physics)
 links:
@@ -59,7 +59,7 @@ square holds for the trivial pair (restatement item RQ-2).
 
 ## Main definitions
 
-* `Spin10` — Spin(10) as a compact simple Lie group (axiomatized)
+* `Spin10` — the concrete Euclidean Clifford spin group, with compact-simple properties assumed
 * `spinorRep16` — the 16-dimensional chiral spinor representation
 * `inclSU5_Spin10` — SU(5) → Spin(10) (a bare hom; degenerate statement, s919)
 * `inclPS_Spin10` — PS → Spin(10) (a bare hom; degenerate statement, s919)
@@ -79,16 +79,27 @@ Spin(10) is the most elegant grand unified theory because one generation of ferm
 under SU(5), with the singlet being the right-handed neutrino that Spin(10) requires
 to exist. Both SU(5) and Pati-Salam embed as subgroups, and the Baez-Huerta
 commutative diagram shows that all embedding paths (SM -> SU(5) -> Spin(10) and
-SM -> PS -> Spin(10)) yield the same result. In this library the 7 axioms include
-both inclusion homomorphisms, which are, since s919, registered degenerate: they are bare homomorphisms that
-the trivial hom inhabits, so the embeddings are not yet stated. As a compact simple Lie group, Spin(10)
-satisfies CompactSimpleLieGroup and the Yang-Mills mass gap theorem applies directly.
-This file axiomatizes Spin(10), defines the spinor representation, and states the
-commutative diagram theorem.
+SM -> PS -> Spin(10)) yield the same result. This library constructs the carrier,
+group law, and topology from the Euclidean
+Clifford spin group. Four assumptions remain: the compact-simple properties, both
+inclusion homomorphisms, and their commutativity. Since s919 the inclusions are
+registered degenerate: trivial homomorphisms satisfy their bare types, so the
+intended embeddings are not yet stated. The spinor space and branching counts are
+numerical bookkeeping, not a constructed Clifford representation. The general
+Yang-Mills theorem applies under its own assumptions and the retained compact-simple
+property assumption.
 -/
 
 /- PLAIN
-Picture a set of nesting gift boxes: the Standard Model box fits inside the SU(5) box, which fits inside the big **Spin(10)** box, and there are two routes inward that the file declares always end up in the exact same place. One special drawer inside holds a four-by-four grid of exactly sixteen slots (2⁴ = 16) for one family of particles — and the highlighted sixteenth slot, the one that demands a right-handed neutrino, is what makes the set fit snugly. What this file genuinely checks, though, is mostly the slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of machinery); the boxes themselves and the promise that both routes agree are taken on trust.
+Picture a set of nesting gift boxes: the Standard Model box fits inside the SU(5) box, which
+fits inside the big **Spin(10)** box, and there are two routes inward that the file declares
+always end up in the exact same place. One special drawer inside holds a four-by-four grid of
+exactly sixteen slots (2⁴ = 16) for one family of particles — and the highlighted sixteenth
+slot, the one that demands a right-handed neutrino, is what makes the set fit snugly. The large
+Spin(10) box now has a concrete Clifford-algebra construction, including its group operations
+and usual topology. The file also checks slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of
+machinery). Its compact-simple properties, the two routes, and their agreement remain
+assumptions; the sixteen slots alone do not construct a spinor representation.
 confidence: 80
 breaks: Nesting boxes suggest set containment, but the real relations are group embeddings (homomorphisms); the 4×4 grid shows the proved count 2⁴=16, not the 10+5bar+1 branching substructure.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="12" width="52" height="52" rx="3" stroke="var(--text2)"/><rect x="22" y="20" width="36" height="36" rx="2" stroke="var(--text2)"/><rect x="30" y="28" width="20" height="20" stroke="var(--green)" stroke-width="2"/><line x1="35" y1="28" x2="35" y2="48" stroke="var(--green)"/><line x1="40" y1="28" x2="40" y2="48" stroke="var(--green)"/><line x1="45" y1="28" x2="45" y2="48" stroke="var(--green)"/><line x1="30" y1="33" x2="50" y2="33" stroke="var(--green)"/><line x1="30" y1="38" x2="50" y2="38" stroke="var(--green)"/><line x1="30" y1="43" x2="50" y2="43" stroke="var(--green)"/><rect x="45" y="43" width="5" height="5" fill="var(--amber)" stroke="var(--amber)"/><polyline points="50,33 60,22 66,38" stroke="var(--amber)"/><polyline points="50,43 60,54 66,38" stroke="var(--amber)"/><circle cx="66" cy="38" r="2.6" fill="var(--amber)" stroke="var(--amber)"/></svg>
@@ -105,6 +116,7 @@ import Mathlib
 import PhysProof.Physics.GUT.GeorgiGlashow
 import PhysProof.Physics.GUT.PatiSalam
 import PhysProof.Algebra.LieGroup.CompactSimple
+import PhysProof.Algebra.LieGroup.EuclideanSpin
 import PhysProof.Targets.YangMillsMassGap
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
@@ -116,30 +128,56 @@ namespace PhysProof
 /-!
 ### Spin(10) as a gauge group
 
-We axiomatize Spin(10) as a compact simple Lie group. The full
-construction via Clifford algebras requires infrastructure not yet
-in PhysProof (though Mathlib has `CliffordAlgebra` in
-`Mathlib.LinearAlgebra.CliffordAlgebra.Basic`).
+The carrier, group law, and topology are constructed from the positive real
+Clifford algebra in `EuclideanSpin`. Compactness, connectedness, simplicity,
+and the no-small-subgroups property remain in the explicit
+`Spin10.instCompactSimpleLieGroup` assumption below. The Clifford double-cover
+theorem and the GUT representation/embedding theorems are separate obligations.
 -/
 
-/-- Spin(10): the double cover of SO(10).
+/-- Spin(10), concretely the even Clifford spin group of the positive Euclidean
+quadratic form on `Fin 10 → ℝ`.
 
-    Axiomatized as an opaque type satisfying `CompactSimpleLieGroup`.
-    The full construction goes through:
-    1. Clifford algebra Cl(10, 0) = Cl(ℝ¹⁰)
-    2. Pin(10) = group generated by unit vectors in Cl(10, 0)
-    3. Spin(10) = Pin(10) ∩ Cl⁰(10, 0) (even subalgebra)
+The Clifford algebra is equipped with its canonical finite-dimensional real
+vector-space topology. Mathlib's Clifford conjugation negates vectors, so
+positive unit vectors enter this spin group in pairs; `EuclideanSpin.pair`
+verifies membership directly. This definition does not itself prove the
+covering map to SO(10) or the compact-simple properties assumed below.
 
-    dim(Spin(10)) = dim(SO(10)) = 10·9/2 = 45.
+Reference: Lawson & Michelsohn, *Spin Geometry*, Ch. I. -/
+def Spin10 : Type := EuclideanSpin.Spin 10
 
-    Reference: Lawson & Michelsohn, Spin Geometry, Ch. I -/
-axiom Spin10 : Type
+/-- The inherited Clifford spin-group law. -/
+@[reducible] def Spin10.instGroup : Group Spin10 := inferInstanceAs (Group (EuclideanSpin.Spin 10))
 
-axiom Spin10.instGroup : Group Spin10
-axiom Spin10.instTopologicalSpace : TopologicalSpace Spin10
+/-- The topology induced by the canonical finite-dimensional Clifford topology. -/
+@[reducible] def Spin10.instTopologicalSpace : TopologicalSpace Spin10 :=
+  inferInstanceAs (TopologicalSpace (EuclideanSpin.Spin 10))
 
 instance : Group Spin10 := Spin10.instGroup
 instance : TopologicalSpace Spin10 := Spin10.instTopologicalSpace
+
+/-- The constructed topology is compatible with the Clifford spin-group law. -/
+theorem Spin10.isTopologicalGroup : IsTopologicalGroup Spin10 :=
+  EuclideanSpin.spinTopologicalGroup 10
+
+/-- The constructed topology is Hausdorff. -/
+theorem Spin10.t2Space : T2Space Spin10 := EuclideanSpin.spinT2Space 10
+
+/-- Nontriviality follows from the actual Clifford scalar `-1`. -/
+theorem Spin10.exists_ne_one : ∃ x : Spin10, x ≠ 1 :=
+  ⟨EuclideanSpin.minusOne (0 : Fin 10), EuclideanSpin.minusOne_ne_one _⟩
+
+assert_pure_kernel Spin10
+assert_pure_kernel Spin10.instGroup
+assert_pure_kernel Spin10.instTopologicalSpace
+assert_pure_kernel Spin10.isTopologicalGroup
+assert_pure_kernel Spin10.t2Space
+assert_pure_kernel Spin10.exists_ne_one
+#print axioms Spin10.instGroup
+#print axioms Spin10.isTopologicalGroup
+#print axioms Spin10.exists_ne_one
+
 
 axiom Spin10.instCompactSimpleLieGroup : CompactSimpleLieGroup Spin10
 instance : CompactSimpleLieGroup Spin10 := Spin10.instCompactSimpleLieGroup
@@ -209,7 +247,7 @@ theorem spinor_ps_decomposition : 4 * 2 + 4 * 2 = 16 := by norm_num
 
 /-- **DEGENERATE STATEMENT (s919).** The type is the bare `SU5 →* Spin10`: no
     injectivity or kernel condition is stated anywhere, so the trivial homomorphism `1`
-    inhabits it (from the `Spin10` carrier and group axioms alone) and the embedding
+    inhabits it (using only the `Spin10` carrier and group structure) and the embedding
     described below is not asserted. Kernel-checked witness: `inclSU5_trivial` in
     `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean`; the non-injective inhabitant
     is exhibited in
@@ -269,7 +307,9 @@ to Spin(10) — you get the same embedding. Mathematically:
 `inclSU5_Spin10` and `inclPS_Spin10` are bare homomorphisms (see their DEGENERATE
 STATEMENT banners), and the trivial pair `1, 1` satisfies the equation, which is how the
 joint model `so3_model` in `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean` fills
-it. It becomes the Baez-Huerta theorem once the two inclusions are restated as embeddings.
+it in the historical abstract specification. The current Clifford carrier does not
+remove this bare-homomorphism degeneracy. It becomes the Baez-Huerta theorem once the
+two inclusions are restated as embeddings.
 -/
 
 /-- **Mathlib debt axiom (session 239):** Baez-Huerta commutative
@@ -278,7 +318,9 @@ it. It becomes the Baez-Huerta theorem once the two inclusions are restated as e
     **Scope note (s919).** Because the two inclusions are bare homomorphisms (their
     DEGENERATE STATEMENT banners above), this equation holds for the trivial pair
     `1, 1` and carries none of the Baez-Huerta content described next; the joint model
-    `so3_model` in `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean` satisfies it.
+    `so3_model` in `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean` satisfied
+    the historical abstract specification. The current Clifford construction leaves
+    the bare-homomorphism degeneracy unchanged.
     It acquires that content when the inclusions are restated as embeddings.
 
     **Mathematical content.** Following the two paths
