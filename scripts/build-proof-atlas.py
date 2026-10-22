@@ -41,7 +41,7 @@ and the script prints which one ran.
 """
 from __future__ import annotations
 
-__version__ = "1.1.2"
+__version__ = "1.1.3"
 
 import argparse
 import bisect
@@ -106,6 +106,25 @@ MIN_JS_RULES = 87
 KERNEL_THREE = {"propext", "Classical.choice", "Quot.sound"}
 COMPILER_TRUSTED_NAMES = {"Lean.ofReduceBool", "Lean.trustCompiler"}
 GZ_BUDGET = 768 * 1024
+
+
+def compress_atlas_gzip(blob: bytes) -> bytes:
+    """Losslessly pack the full PATL payload without changing its byte budget.
+
+    Smaller zlib memory levels also use smaller entropy-coding blocks, which
+    can compress this mixed columnar/string payload better than the default.
+    Keep the former gzip output as a candidate, so this cannot increase size.
+    The fixed candidate order and zero timestamp are deterministic for a given
+    zlib runtime; normalize the gzip OS marker to avoid platform-only drift.
+    """
+    best = gzip.compress(blob, compresslevel=9, mtime=0)
+    for memory_level in (5, 6, 7, 9):  # the baseline already uses memLevel 8
+        compressor = zlib.compressobj(level=9, wbits=31, memLevel=memory_level)
+        candidate = compressor.compress(blob) + compressor.flush()
+        if len(candidate) < len(best):
+            best = candidate
+    return best[:9] + b"\xff" + best[10:]
+
 S_MIN = 4.0          # minimum node spacing (world units)
 RING_FLOOR = 6.0     # minimum ring width (world units)
 GUTTER_REGION = math.radians(2.5)
@@ -2876,7 +2895,7 @@ def stage10_write(A, regions_json):
         w.add("EMPR", "u8", 1, EMPR); w.add("EMPQ", "u8", 1, EMPQv); w.add("EMPP", "u8", 1, EMPP); w.add("EMPX", "u8", 1, EMPXv)
     w.add_bytes("STRB", strb); w.add("STRO", "u32", 1, stro)
     blob = w.finish()
-    gz = gzip.compress(blob, compresslevel=9, mtime=0)
+    gz = compress_atlas_gzip(blob)
     st["binBytes"] = len(blob)
     st["binGzBytes"] = len(gz)
     st["strings"] = len(stt)
@@ -3303,7 +3322,13 @@ def check_invariants(A):
         ok(False, "decl names unique (%d/%d): duplicates %s" % (len(names), nD, ", ".join(_dups[:5])))
     else:
         ok(True, "decl names unique (%d/%d)" % (len(names), nD))
-    ok(len(gzip.compress(open(os.path.join(out, "atlas-%s.bin" % man["hash"]), "rb").read())) <= GZ_BUDGET, "gz budget")
+    bin_path = os.path.join(out, "atlas-%s.bin" % man["hash"])
+    with open(bin_path, "rb") as f:
+        raw_bin = f.read()
+    with open(bin_path + ".gz", "rb") as f:
+        emitted_gzip = f.read()
+    ok(len(emitted_gzip) <= GZ_BUDGET, "emitted gz budget")
+    ok(gzip.decompress(emitted_gzip) == raw_bin, "emitted gzip preserves all binary bytes")
     # blueprint manifest text (s856) — every field optional for the client, but when the
     # pipeline writes one it must be well-formed
     nmod = man["counts"]["modules"]
