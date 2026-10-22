@@ -418,6 +418,56 @@ theorem alpha_antihydrogen_3sigma_band_and_shift_matches_derived :
    by simp [hydrogen_1s_2s, alpha_antihydrogen_1s2s_2018]; norm_num,
    alphaTest_consistent⟩
 
+/-- **Antiparticle charge-to-mass reconstruction and BASE/CPLEAR null z-scores match derived ratios.**
+    Proves the exact reconstruction identity
+    `qm_pbar = -qm_p * (1 + cptQMRatioDeviation qm_p qm_pbar)` for `qm_p ≠ 0`, and pins
+    the exact fractional sigma offsets (`3/16` for BASE 2022, `3/4` for CPLEAR 1999)
+    and theoretical-window-to-sigma ratios (`25/8` for BASE, `5` for CPLEAR). -/
+theorem cpt_qm_reconstruction_and_null_zscores_matches_derived :
+    (∀ (qm_p qm_pbar : ℝ), qm_p ≠ 0 →
+      qm_pbar = -qm_p * (1 + cptQMRatioDeviation qm_p qm_pbar)) ∧
+    base_qm_ratio_deviation_2022.value / base_qm_ratio_deviation_2022.uncertainty = 3 / 16 ∧
+    (5 / 10 ^ 11 : ℚ) / base_qm_ratio_deviation_2022.uncertainty = 25 / 8 ∧
+    |kaon_cpt_mass_deviation_1999.value| / kaon_cpt_mass_deviation_1999.uncertainty = 3 / 4 ∧
+    (2 / 10 ^ 17 : ℚ) / kaon_cpt_mass_deviation_1999.uncertainty = 5 := by
+  refine ⟨?_,
+          by simp [base_qm_ratio_deviation_2022]; norm_num,
+          by simp [base_qm_ratio_deviation_2022]; norm_num,
+          by simp [kaon_cpt_mass_deviation_1999]; norm_num,
+          by simp [kaon_cpt_mass_deviation_1999]; norm_num⟩
+  intro qm_p qm_pbar hne
+  unfold cptQMRatioDeviation
+  field_simp [hne]
+  ring
+
+/-- **CPT mass-difference clearing identity, ALPHA/centroid interval disjointness, and fractional precision match derived bounds.**
+    Proves `(m + m_bar) * cptFractionalMassDiff m m_bar = 2 * (m - m_bar)` whenever `m + m_bar ≠ 0`,
+    shows that the trapped `alpha_antihydrogen_1s2s_2018` interval is disjoint from the
+    field-free `hydrogen_1s_2s` centroid interval, and brackets ALPHA's fractional `1σ`
+    uncertainty in `(2.1 × 10⁻¹², 2.2 × 10⁻¹²)` and fractional CPT offset in `(3 × 10⁻¹³, 4 × 10⁻¹³)`. -/
+theorem cpt_mass_ratio_identity_and_alpha_fractional_offset_matches_derived :
+    (∀ (m m_bar : ℝ), m + m_bar ≠ 0 →
+      (m + m_bar) * cptFractionalMassDiff m m_bar = 2 * (m - m_bar)) ∧
+    alpha_antihydrogen_1s2s_2018.disjointFrom hydrogen_1s_2s ∧
+    (21 / 10 ^ 13 : ℚ) <
+      alpha_antihydrogen_1s2s_2018.uncertainty / alpha_antihydrogen_1s2s_2018.value ∧
+    alpha_antihydrogen_1s2s_2018.uncertainty / alpha_antihydrogen_1s2s_2018.value <
+      22 / 10 ^ 13 ∧
+    (3 / 10 ^ 13 : ℚ) <
+      ((2466061103080300 : ℚ) - alpha_antihydrogen_1s2s_2018.value) / 2466061103080300 ∧
+    ((2466061103080300 : ℚ) - alpha_antihydrogen_1s2s_2018.value) / 2466061103080300 <
+      4 / 10 ^ 13 := by
+  refine ⟨?_,
+          Measurement.disjointFrom_of_upper_lt_lower _ _
+            (by simp [alpha_antihydrogen_1s2s_2018, hydrogen_1s_2s]; norm_num),
+          by simp [alpha_antihydrogen_1s2s_2018]; norm_num,
+          by simp [alpha_antihydrogen_1s2s_2018]; norm_num,
+          by simp [alpha_antihydrogen_1s2s_2018]; norm_num,
+          by simp [alpha_antihydrogen_1s2s_2018]; norm_num⟩
+  intro m m_bar hsum
+  unfold cptFractionalMassDiff
+  field_simp [hsum]
+
 #check base_qm_ratio_deviation_2022
 #check alpha_antihydrogen_1s2s_2018
 #check kaon_cpt_mass_deviation_1999
@@ -435,11 +485,15 @@ theorem alpha_antihydrogen_3sigma_band_and_shift_matches_derived :
 #check alpha_rydberg_cpt_matches_derived
 #check cpt_observable_symmetries_and_intervals_matches_derived
 #check alpha_antihydrogen_3sigma_band_and_shift_matches_derived
+#check cpt_qm_reconstruction_and_null_zscores_matches_derived
+#check cpt_mass_ratio_identity_and_alpha_fractional_offset_matches_derived
 
 assert_pure_kernel base_cpt_null_matches_derived
 assert_pure_kernel kaon_cpt_null_matches_derived
 assert_pure_kernel alpha_rydberg_cpt_matches_derived
 assert_pure_kernel cpt_observable_symmetries_and_intervals_matches_derived
 assert_pure_kernel alpha_antihydrogen_3sigma_band_and_shift_matches_derived
+assert_pure_kernel cpt_qm_reconstruction_and_null_zscores_matches_derived
+assert_pure_kernel cpt_mass_ratio_identity_and_alpha_fractional_offset_matches_derived
 
 end PhysProof

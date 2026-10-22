@@ -347,11 +347,80 @@ theorem consistency_window_width_and_symm_disjoint_matches_derived
   exact ⟨by ring, by linarith [hcons.1, hcons.2], hdisj,
          Measurement.no_common_value_of_disjoint m₁ m₂ hdisj⟩
 
+/-- **Sign-reflection propagation and reflected-interval disjointness match derived endpoints.**
+    For any measurement `m` consistent with `[lo, hi]`, the sign-reflected measurement
+    `Measurement.scaleValue (-1) m` is consistent with `[-hi, -lo]`; concretely,
+    `Measurement.scaleValue (-1) precisionMeasurement` has derived endpoints `-131/50`
+    and `-111/50`, is consistent with `[-131/50, -111/50]`, and `Measurement.scaleValue (-1) testMeasurement`
+    is disjoint from `precisionMeasurement`. -/
+theorem consistency_reflection_and_neg_disjoint_matches_derived :
+    (∀ (m : Measurement) (lo hi : ℝ),
+      m.consistentWith (Set.Icc lo hi) →
+      (Measurement.scaleValue (-1) m).consistentWith (Set.Icc (-hi) (-lo))) ∧
+    (Measurement.scaleValue (-1) precisionMeasurement).value -
+      (Measurement.scaleValue (-1) precisionMeasurement).uncertainty = -131 / 50 ∧
+    (Measurement.scaleValue (-1) precisionMeasurement).value +
+      (Measurement.scaleValue (-1) precisionMeasurement).uncertainty = -111 / 50 ∧
+    (Measurement.scaleValue (-1) precisionMeasurement).consistentWith
+      (Set.Icc (-131 / 50 : ℝ) (-111 / 50)) ∧
+    (Measurement.scaleValue (-1) testMeasurement).disjointFrom precisionMeasurement := by
+  refine ⟨?_,
+          by simp [Measurement.scaleValue, precisionMeasurement]; norm_num,
+          by simp [Measurement.scaleValue, precisionMeasurement]; norm_num,
+          ?_, ?_⟩
+  · intro m lo hi h
+    rw [Measurement.consistentWith_Icc_iff] at h ⊢
+    simp only [Measurement.scaleValue]
+    have habs : |(-1 : ℚ)| = 1 := by norm_num
+    rw [habs]
+    push_cast
+    exact ⟨by linarith [h.2], by linarith [h.1]⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [Measurement.scaleValue, precisionMeasurement]; norm_num)
+      (by simp [Measurement.scaleValue, precisionMeasurement]; norm_num)
+  · exact Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by simp [Measurement.scaleValue, testMeasurement, precisionMeasurement]; norm_num)
+
+/-- **Convex midpoint average propagation matches derived mean interval endpoints.**
+    For any measurements `m₁, m₂` consistent with `[lo₁, hi₁]` and `[lo₂, hi₂]`,
+    their arithmetic mean `Measurement.scaleValue (1/2) (m₁.addValues m₂)` is consistent
+    with `[(lo₁ + lo₂) / 2, (hi₁ + hi₂) / 2]`; concretely, the mean of `testMeasurement`
+    and `precisionMeasurement` (`221/100 ± 3/5`) has derived endpoints `161/100` and
+    `281/100` and is consistent with `[161/100, 281/100]`. -/
+theorem consistency_convex_average_enclosure_matches_derived :
+    (∀ (m₁ m₂ : Measurement) (lo₁ hi₁ lo₂ hi₂ : ℝ),
+      m₁.consistentWith (Set.Icc lo₁ hi₁) →
+      m₂.consistentWith (Set.Icc lo₂ hi₂) →
+      (Measurement.scaleValue (1 / 2) (m₁.addValues m₂)).consistentWith
+        (Set.Icc ((lo₁ + lo₂) / 2) ((hi₁ + hi₂) / 2))) ∧
+    (Measurement.scaleValue (1 / 2) (testMeasurement.addValues precisionMeasurement)).value =
+      221 / 100 ∧
+    (Measurement.scaleValue (1 / 2) (testMeasurement.addValues precisionMeasurement)).uncertainty =
+      3 / 5 ∧
+    (Measurement.scaleValue (1 / 2) (testMeasurement.addValues precisionMeasurement)).consistentWith
+      (Set.Icc (161 / 100 : ℝ) (281 / 100)) := by
+  refine ⟨?_,
+          by simp [Measurement.scaleValue, Measurement.addValues, testMeasurement, precisionMeasurement]; norm_num,
+          by simp [Measurement.scaleValue, Measurement.addValues, testMeasurement, precisionMeasurement]; norm_num,
+          ?_⟩
+  · intro m₁ m₂ lo₁ hi₁ lo₂ hi₂ h₁ h₂
+    rw [Measurement.consistentWith_Icc_iff] at h₁ h₂ ⊢
+    simp only [Measurement.scaleValue, Measurement.addValues]
+    have habs : |(1 / 2 : ℚ)| = 1 / 2 := by norm_num
+    rw [habs]
+    push_cast
+    exact ⟨by linarith [h₁.1, h₂.1], by linarith [h₁.2, h₂.2]⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [Measurement.scaleValue, Measurement.addValues, testMeasurement, precisionMeasurement]; norm_num)
+      (by simp [Measurement.scaleValue, Measurement.addValues, testMeasurement, precisionMeasurement]; norm_num)
+
 #check @consistency_additive_propagation_matches_derived
 #check @consistency_disjoint_gap_matches_derived
 #check @consistency_precision_enclosure_matches_derived
 #check @consistency_scale_and_sub_propagation_matches_derived
 #check @consistency_window_width_and_symm_disjoint_matches_derived
+#check @consistency_reflection_and_neg_disjoint_matches_derived
+#check @consistency_convex_average_enclosure_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -368,5 +437,7 @@ assert_pure_kernel consistency_disjoint_gap_matches_derived
 assert_pure_kernel consistency_precision_enclosure_matches_derived
 assert_pure_kernel consistency_scale_and_sub_propagation_matches_derived
 assert_pure_kernel consistency_window_width_and_symm_disjoint_matches_derived
+assert_pure_kernel consistency_reflection_and_neg_disjoint_matches_derived
+assert_pure_kernel consistency_convex_average_enclosure_matches_derived
 
 end PhysProof
