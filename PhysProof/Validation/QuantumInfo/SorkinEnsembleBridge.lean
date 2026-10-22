@@ -219,9 +219,81 @@ theorem sorkin_ens_s989_opposite_phase_normalization_and_dual_envelope_matches_d
   · rw [normalization_order_counterexample.2.2]
     exact sorkin_measurements_both_contain_derived_zero.2
 
+/-- Evaluates the four individual two-draw batch ratios (`1/6` on `(false, false)`, `-1/12` on
+`(true, true)`, and `0` on the heterogeneous draws `(false, true)` and `(true, false)`), proves
+that the resulting two-draw expectation `1/48` lies inside
+`TestablePrediction.theoreticalBound (alpha := SorkinSinhaTest)` (`[-1/40, 1/40]`) while being
+excluded from `sorkin_kappa_sinha2010.interval` (`[-1/1000, 8/1000]`),
+`sorkin_kappa_kauten2017.interval`, and `TestablePrediction.theoreticalBound (alpha := SorkinKautenTest)`. -/
+theorem sorkin_ens_w15_two_draw_batch_table_and_regime_split_matches_derived :
+    (twoDrawBatch (false, false)).ratioOfMeans = 1 / 6 ∧
+    (twoDrawBatch (true, true)).ratioOfMeans = -(1 / 12) ∧
+    (twoDrawBatch (false, true)).ratioOfMeans = 0 ∧
+    (twoDrawBatch (true, false)).ratioOfMeans = 0 ∧
+    (∑ sample : Bool × Bool, (1 / 4 : ℝ) * (twoDrawBatch sample).ratioOfMeans) ∉
+      sorkin_kappa_sinha2010.interval ∧
+    (∑ sample : Bool × Bool, (1 / 4 : ℝ) * (twoDrawBatch sample).ratioOfMeans) ∈
+      TestablePrediction.theoreticalBound (alpha := SorkinSinhaTest) ∧
+    (∑ sample : Bool × Bool, (1 / 4 : ℝ) * (twoDrawBatch sample).ratioOfMeans) ∉
+      sorkin_kappa_kauten2017.interval ∧
+    (∑ sample : Bool × Bool, (1 / 4 : ℝ) * (twoDrawBatch sample).ratioOfMeans) ∉
+      TestablePrediction.theoreticalBound (alpha := SorkinKautenTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, sorkin_two_draw_control_outside_kauten_interval, ?_⟩
+  · norm_num [twoDrawBatch, Ensemble.ratioOfMeans, Ensemble.residualMean,
+      Ensemble.scaleMean, Ensemble.average, contrastCycle, ideal, Readings.affine,
+      Readings.map, Readings.residual, Readings.pairScale, Readings.pairAB,
+      Readings.pairAC, Readings.pairBC]
+  · norm_num [twoDrawBatch, Ensemble.ratioOfMeans, Ensemble.residualMean,
+      Ensemble.scaleMean, Ensemble.average, contrastCycle, ideal, Readings.affine,
+      Readings.map, Readings.residual, Readings.pairScale, Readings.pairAB,
+      Readings.pairAC, Readings.pairBC]
+  · norm_num [twoDrawBatch, Ensemble.ratioOfMeans, Ensemble.residualMean,
+      Ensemble.scaleMean, Ensemble.average, contrastCycle, ideal, Readings.affine,
+      Readings.map, Readings.residual, Readings.pairScale, Readings.pairAB,
+      Readings.pairAC, Readings.pairBC]
+  · norm_num [twoDrawBatch, Ensemble.ratioOfMeans, Ensemble.residualMean,
+      Ensemble.scaleMean, Ensemble.average, contrastCycle, ideal, Readings.affine,
+      Readings.map, Readings.residual, Readings.pairScale, Readings.pairAB,
+      Readings.pairAC, Readings.pairBC]
+  · rw [finite_sample_ratio_bias.2]
+    norm_num [Measurement.interval, sorkin_kappa_sinha2010]
+  · change (∑ sample : Bool × Bool, (1 / 4 : ℝ) * (twoDrawBatch sample).ratioOfMeans) ∈
+      Set.Icc (-(1 : ℝ) / 40) (1 / 40)
+    rw [finite_sample_ratio_bias.2, Set.mem_Icc]
+    norm_num
+  · change (∑ sample : Bool × Bool, (1 / 4 : ℝ) * (twoDrawBatch sample).ratioOfMeans) ∉
+      Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4)
+    rw [finite_sample_ratio_bias.2, Set.mem_Icc]
+    norm_num
+
+/-- Under the Kauten `31 / 10^6` aggregate calibration budget, `|e.ratioOfMeans| ≤ 31 / 10^6`,
+providing an explicit strict clearance margin `≥ 69 / 10^6` inside the `10^-4` `SorkinKautenTest`
+theoretical bound and `≥ 24969 / 10^6` inside the `2.5 × 10^-2` `SorkinSinhaTest` theoretical bound,
+paired with `TestablePrediction.isConsistent` on both experiments. -/
+theorem sorkin_ens_w15_calibrated_margin_inside_kauten_and_sinha_matches_derived
+    {ι : Type*} [Fintype ι]
+    (e : Ensemble ι) (a b c : ι → ℂ) (g background eta : ι → ℝ)
+    (herror : ∀ i, ErrorBounds ((ideal (a i) (b i) (c i)).affine (g i) (background i))
+      (e.cycle i) (eta i)) (hscale : 0 < e.scaleMean)
+    (hbudget : 8 * e.average eta / e.scaleMean ≤ 31 / 10 ^ 6) :
+    |e.ratioOfMeans| ≤ 31 / 10 ^ 6 ∧
+    69 / 10 ^ 6 ≤ 1 / 10 ^ 4 - |e.ratioOfMeans| ∧
+    24969 / 10 ^ 6 ≤ 1 / 40 - |e.ratioOfMeans| ∧
+    e.ratioOfMeans ∈ sorkin_kappa_kauten2017.interval ∧
+    TestablePrediction.isConsistent (alpha := SorkinKautenTest) ∧
+    TestablePrediction.isConsistent (alpha := SorkinSinhaTest) := by
+  have hb := le_trans (e.calibrated_ratio_bound a b c g background eta herror hscale) hbudget
+  refine ⟨hb, by linarith [hb], by linarith [hb],
+    sorkin_ensemble_calibrated_in_kauten_interval e a b c g background eta herror hscale hbudget,
+    sorkinKautenTest_consistent, sorkinSinhaTest_consistent⟩
+
 #check sorkin_ens_s989_constant_scale_and_covariance_cancellation_matches_derived
 #check sorkin_ens_s989_opposite_phase_normalization_and_dual_envelope_matches_derived
+#check sorkin_ens_w15_two_draw_batch_table_and_regime_split_matches_derived
+#check sorkin_ens_w15_calibrated_margin_inside_kauten_and_sinha_matches_derived
 assert_pure_kernel sorkin_ens_s989_constant_scale_and_covariance_cancellation_matches_derived
 assert_pure_kernel sorkin_ens_s989_opposite_phase_normalization_and_dual_envelope_matches_derived
+assert_pure_kernel sorkin_ens_w15_two_draw_batch_table_and_regime_split_matches_derived
+assert_pure_kernel sorkin_ens_w15_calibrated_margin_inside_kauten_and_sinha_matches_derived
 
 end PhysProof

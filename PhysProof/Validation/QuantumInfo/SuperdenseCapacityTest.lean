@@ -218,6 +218,62 @@ theorem sdc_cap_s989_arbitrary_code_bound_and_bell_orthogonality_matches_derived
   exact ⟨williams2017_excludes_three_state_rates _ hlog,
     fun w hw ↦ lt_of_le_of_lt hlog (williams2017CapacityTest_consistent hw).1⟩
 
+/-- Quantifies the Williams 2017 central-value fraction `333/400` of the 2-bit quantum maximum
+`sdc_quantum_theoretical_maximum.value`, the normalized interval band `[1647/2000, 1683/2000]` for
+`w / log₂ 4` across `w ∈ williams2017_sdc_capacity.interval`, and the tight convergent excess
+bracket `2527/41000 < w - log₂ 3 < 109/1000` over the 3-state linear-optics limit `log₂ 3`, paired
+with `TestablePrediction.isConsistent (alpha := Williams2017CapacityTest)`. -/
+theorem sdc_cap_w15_williams_fraction_of_quantum_max_and_convergent_gap_matches_derived :
+    (williams2017_sdc_capacity.value : ℝ) / (sdc_quantum_theoretical_maximum.value : ℝ) =
+      333 / 400 ∧
+    (∀ w ∈ williams2017_sdc_capacity.interval,
+      w / Real.logb 2 4 ∈ Set.Icc (1647 / 2000 : ℝ) (1683 / 2000) ∧
+      2527 / 41000 < w - Real.logb 2 3 ∧
+      w - Real.logb 2 3 < 109 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := Williams2017CapacityTest) := by
+  have hconv := sdc_w15_convergent_log3_sandwich_and_barreiro_ratio_matches_derived
+  refine ⟨by norm_num [williams2017_sdc_capacity, sdc_quantum_theoretical_maximum],
+    ?_, williams2017CapacityTest_consistent⟩
+  intro w hw
+  rw [Measurement.interval, Set.mem_Icc] at hw
+  simp only [williams2017_sdc_capacity] at hw
+  push_cast at hw
+  rw [log2_four_eq_two, Set.mem_Icc]
+  refine ⟨⟨by linarith [hw.1], by linarith [hw.2]⟩,
+    by linarith [hw.1, hconv.2.1],
+    by linarith [hw.2, hconv.1]⟩
+
+/-- Proves that the Williams 2017 1σ interval width (`2 * 0.018 = 9/250`) is `3` times the Barreiro
+2008 1σ interval width (`2 * 0.006 = 3/250`), so the central-value midpoint `659/400 = 1.6475` lies
+inside `williams2017_sdc_capacity.interval` (`[1.647, 1.683]`) and strictly above
+`barreiro_2008_sdc_capacity.interval`, while the inter-interval gap midpoint `3283/2000 = 1.6415`
+strictly separates every `b ∈ barreiro_2008_sdc_capacity.interval` from every
+`w ∈ williams2017_sdc_capacity.interval`, paired with `SuperdenseCapacityCertificate`. -/
+theorem sdc_cap_w15_midpoint_and_width_ratio_between_experiments_matches_derived :
+    (2 * (williams2017_sdc_capacity.uncertainty : ℝ)) =
+      3 * (2 * (barreiro_2008_sdc_capacity.uncertainty : ℝ)) ∧
+    ((barreiro_2008_sdc_capacity.value : ℝ) + (williams2017_sdc_capacity.value : ℝ)) / 2 =
+      659 / 400 ∧
+    (659 / 400 : ℝ) ∈ williams2017_sdc_capacity.interval ∧
+    (∀ b ∈ barreiro_2008_sdc_capacity.interval,
+      ∀ w ∈ williams2017_sdc_capacity.interval,
+        b < 3283 / 2000 ∧ (3283 / 2000 : ℝ) < w) ∧
+    (3283 / 2000 : ℝ) ∈ TestablePrediction.theoreticalBound (alpha := Williams2017CapacityTest) ∧
+    SuperdenseCapacityCertificate := by
+  refine ⟨by norm_num [williams2017_sdc_capacity, barreiro_2008_sdc_capacity],
+    by norm_num [williams2017_sdc_capacity, barreiro_2008_sdc_capacity],
+    by norm_num [Measurement.interval, williams2017_sdc_capacity],
+    ?_, ?_, superdense_capacity_certificate⟩
+  · intro b hb w hw
+    rw [Measurement.interval, Set.mem_Icc] at hb hw
+    simp only [barreiro_2008_sdc_capacity] at hb
+    simp only [williams2017_sdc_capacity] at hw
+    push_cast at hb hw
+    exact ⟨by linarith [hb.2], by linarith [hw.1]⟩
+  · change (3283 / 2000 : ℝ) ∈ Set.Ioc (Real.logb 2 3) (Real.logb 2 4)
+    rw [Set.mem_Ioc, log2_four_eq_two]
+    exact ⟨by linarith [sdc_log2_three_bracket.2], by norm_num⟩
+
 #check williams2017_sdc_capacity
 #check williams2017CapacityTest_consistent
 #check superdense_capacity_certificate
@@ -227,6 +283,8 @@ theorem sdc_cap_s989_arbitrary_code_bound_and_bell_orthogonality_matches_derived
 #check sdc_w6_operational_bell_ceiling_above_williams_matches_derived
 #check sdc_cap_s989_williams_barreiro_gain_and_log3_margins_matches_derived
 #check sdc_cap_s989_arbitrary_code_bound_and_bell_orthogonality_matches_derived
+#check sdc_cap_w15_williams_fraction_of_quantum_max_and_convergent_gap_matches_derived
+#check sdc_cap_w15_midpoint_and_width_ratio_between_experiments_matches_derived
 
 example : Real.logb 2 3 ∉ williams2017_sdc_capacity.interval :=
   williams2017_excludes_three_state_rates _ le_rfl
@@ -240,6 +298,8 @@ assert_pure_kernel sdc_w6_dual_experiment_capacity_hierarchy_matches_derived
 assert_pure_kernel sdc_w6_operational_bell_ceiling_above_williams_matches_derived
 assert_pure_kernel sdc_cap_s989_williams_barreiro_gain_and_log3_margins_matches_derived
 assert_pure_kernel sdc_cap_s989_arbitrary_code_bound_and_bell_orthogonality_matches_derived
+assert_pure_kernel sdc_cap_w15_williams_fraction_of_quantum_max_and_convergent_gap_matches_derived
+assert_pure_kernel sdc_cap_w15_midpoint_and_width_ratio_between_experiments_matches_derived
 
 end PhysProof
 
