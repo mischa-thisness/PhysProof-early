@@ -967,4 +967,74 @@ theorem fc_s994_codata_alpha_harmonic_mean_and_rydberg_epoch_difference_matches_
 #check @fc_s994_codata_alpha_harmonic_mean_and_rydberg_epoch_difference_matches_derived
 assert_pure_kernel fc_s994_codata_alpha_harmonic_mean_and_rydberg_epoch_difference_matches_derived
 
+/-- **Hartree atomic energy identity (`E_h = 2 R_∞ = m_e c² α²`), `(27.211386, 27.211387) eV` bracket, and `(36, 38) neV` CODATA 2018→2022 shift match atomic units.**
+    Proves that `2 * rydbergEnergy_derived_eV = (electron_mass_mev.value * 10⁶) / α⁻¹₂₀₂₂²`,
+    brackets both `2 * rydbergEnergy_derived_eV` and `2 * fc_w7_rydbergEnergy_2018_eV` in
+    `(27211386 / 10⁶, 27211387 / 10⁶) eV`, and brackets the Hartree epoch shift
+    `2 * fc_w7_rydbergEnergy_2018_eV - 2 * rydbergEnergy_derived_eV` in `(36 × 10⁻⁹, 38 × 10⁻⁹) eV`
+    alongside `rydberg_consistent`, `alpha_inverse_2022_consistent`, and `electron_mass_consistent`. -/
+theorem fc_s998_hartree_atomic_energy_and_bohr_velocity_ratio_matches_derived :
+    2 * rydbergEnergy_derived_eV =
+      (electron_mass_mev.value * 1000000) / alpha_inverse_codata2022.value ^ 2 ∧
+    (27211386 / 10 ^ 6 : ℚ) < 2 * rydbergEnergy_derived_eV ∧
+    2 * rydbergEnergy_derived_eV < 27211387 / 10 ^ 6 ∧
+    (27211386 / 10 ^ 6 : ℚ) < 2 * fc_w7_rydbergEnergy_2018_eV ∧
+    2 * fc_w7_rydbergEnergy_2018_eV < 27211387 / 10 ^ 6 ∧
+    (36 / 10 ^ 9 : ℚ) < 2 * fc_w7_rydbergEnergy_2018_eV - 2 * rydbergEnergy_derived_eV ∧
+    2 * fc_w7_rydbergEnergy_2018_eV - 2 * rydbergEnergy_derived_eV < 38 / 10 ^ 9 ∧
+    rydberg_constant.consistentWith (Set.Icc 10973731 10973732) ∧
+    alpha_inverse_codata2022.consistentWith (Set.Icc (13703 / 100) (13704 / 100)) ∧
+    electron_mass_mev.consistentWith (Set.Icc (1 / 10) 1) := by
+  refine ⟨by unfold rydbergEnergy_derived_eV; ring,
+          by unfold rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2022, electron_mass_mev],
+          by unfold rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2022, electron_mass_mev],
+          by unfold fc_w7_rydbergEnergy_2018_eV;
+             norm_num [alpha_inverse_codata2018, electron_mass_mev],
+          by unfold fc_w7_rydbergEnergy_2018_eV;
+             norm_num [alpha_inverse_codata2018, electron_mass_mev],
+          by unfold fc_w7_rydbergEnergy_2018_eV rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2018, alpha_inverse_codata2022, electron_mass_mev],
+          by unfold fc_w7_rydbergEnergy_2018_eV rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2018, alpha_inverse_codata2022, electron_mass_mev],
+          rydberg_consistent,
+          alpha_inverse_2022_consistent,
+          electron_mass_consistent⟩
+
+#check @fc_s998_hartree_atomic_energy_and_bohr_velocity_ratio_matches_derived
+assert_pure_kernel fc_s998_hartree_atomic_energy_and_bohr_velocity_ratio_matches_derived
+
+/-- **Electroweak decomposition `α⁻¹ = α₂⁻¹ + α_Y⁻¹` (`31.695 + 105.341`) and interval disjointness of `r_p` and `G` match CODATA 2022 hierarchy.**
+    Proves the tree-level electroweak inverse-coupling partition
+    `α⁻¹ * sin²θ_W + α⁻¹ * (1 - sin²θ_W) = α⁻¹`, brackets `α₂⁻¹ = α⁻¹ * sin²θ_W` in
+    `(3169 / 100, 3170 / 100)` and `α_Y⁻¹ = α⁻¹ * (1 - sin²θ_W)` in `(10534 / 100, 10535 / 100)`,
+    and establishes `proton_charge_radius.disjointFrom gravitational_constant_scaled` alongside
+    `sin2_theta_w_consistent`, `gravitational_constant_consistent`, and `proton_radius_consistent`. -/
+theorem fc_s998_weak_to_em_coupling_ratio_and_codata_disjoint_hierarchy_matches_derived :
+    alpha_inverse_codata2022.value * sin2_theta_w.value +
+      alpha_inverse_codata2022.value * (1 - sin2_theta_w.value) =
+      alpha_inverse_codata2022.value ∧
+    (3169 / 100 : ℚ) < alpha_inverse_codata2022.value * sin2_theta_w.value ∧
+    alpha_inverse_codata2022.value * sin2_theta_w.value < 3170 / 100 ∧
+    (10534 / 100 : ℚ) < alpha_inverse_codata2022.value * (1 - sin2_theta_w.value) ∧
+    alpha_inverse_codata2022.value * (1 - sin2_theta_w.value) < 10535 / 100 ∧
+    proton_charge_radius.disjointFrom gravitational_constant_scaled ∧
+    sin2_theta_w.consistentWith (Set.Icc (22 / 100) (24 / 100)) ∧
+    gravitational_constant_scaled.consistentWith (Set.Icc (667 / 100) (668 / 100)) ∧
+    proton_charge_radius.consistentWith (Set.Icc (82 / 100) (88 / 100)) := by
+  refine ⟨by ring,
+          by norm_num [alpha_inverse_codata2022, sin2_theta_w],
+          by norm_num [alpha_inverse_codata2022, sin2_theta_w],
+          by norm_num [alpha_inverse_codata2022, sin2_theta_w],
+          by norm_num [alpha_inverse_codata2022, sin2_theta_w],
+          Measurement.disjointFrom_of_upper_lt_lower _ _
+            (by simp [proton_charge_radius, gravitational_constant_scaled]; norm_num),
+          sin2_theta_w_consistent,
+          gravitational_constant_consistent,
+          proton_charge_radius_consistent⟩
+
+#check @fc_s998_weak_to_em_coupling_ratio_and_codata_disjoint_hierarchy_matches_derived
+assert_pure_kernel fc_s998_weak_to_em_coupling_ratio_and_codata_disjoint_hierarchy_matches_derived
+
 end PhysProof

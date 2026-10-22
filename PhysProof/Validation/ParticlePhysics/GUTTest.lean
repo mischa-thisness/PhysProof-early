@@ -796,6 +796,68 @@ theorem gut_s994_inverse_quadratic_alpha_gut_scaling_and_superk_decade_gap_match
 #check gut_s994_inverse_quadratic_alpha_gut_scaling_and_superk_decade_gap_matches_derived
 assert_pure_kernel gut_s994_inverse_quadratic_alpha_gut_scaling_and_superk_decade_gap_matches_derived
 
+/-- **Inverse fifth-power proton-mass scaling (`m_p⁻⁵`), joint `(c M_X, c m_p)` inverse-linear scaling, and Super-K channel sum/difference match GUT nucleon decay bounds.**
+    Proves that `protonLifetime_from_gut M_X α_GUT (c * m_p) = c⁻¹ ^ 5 * protonLifetime_from_gut M_X α_GUT m_p`
+    and `protonLifetime_from_gut (c * M_X) α_GUT (c * m_p) = c⁻¹ * protonLifetime_from_gut M_X α_GUT m_p`
+    for `c ≠ 0`, and pins the exact sum (`299 × 10³² yr`) and difference (`181 × 10³² yr`) of the
+    Super-Kamiokande `p → e⁺π⁰` and `p → ν̄K⁺` lifetime bounds alongside `ProtonStabilityTest` consistency. -/
+theorem gut_s998_proton_mass_fifth_power_scaling_and_superk_channel_sum_matches_derived :
+    (∀ c M_X α_GUT m_p : ℝ, c ≠ 0 →
+      protonLifetime_from_gut M_X α_GUT (c * m_p) =
+        c⁻¹ ^ 5 * protonLifetime_from_gut M_X α_GUT m_p) ∧
+    (∀ c M_X α_GUT m_p : ℝ, c ≠ 0 →
+      protonLifetime_from_gut (c * M_X) α_GUT (c * m_p) =
+        c⁻¹ * protonLifetime_from_gut M_X α_GUT m_p) ∧
+    proton_lifetime_limit.value + proton_lifetime_nuK_limit.value = 299 * 10 ^ 32 ∧
+    proton_lifetime_limit.value - proton_lifetime_nuK_limit.value = 181 * 10 ^ 32 ∧
+    TestablePrediction.isConsistent (alpha := ProtonStabilityTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [proton_lifetime_limit, proton_lifetime_nuK_limit],
+          by norm_num [proton_lifetime_limit, proton_lifetime_nuK_limit],
+          protonStabilityTest_consistent⟩
+  · intro c M_X α_GUT m_p hc
+    unfold protonLifetime_from_gut
+    field_simp [hc]
+  · intro c M_X α_GUT m_p hc
+    unfold protonLifetime_from_gut
+    field_simp [hc]
+
+#check gut_s998_proton_mass_fifth_power_scaling_and_superk_channel_sum_matches_derived
+assert_pure_kernel gut_s998_proton_mass_fifth_power_scaling_and_superk_channel_sum_matches_derived
+
+/-- **Complement Weinberg-angle formula (`cos²θ_W = 5 α₁⁻¹ / (5 α₁⁻¹ + 3 α₂⁻¹)`), `5/8` GUT complement, and `M_Z` complement shift (`14379 / 100000`) match electroweak running.**
+    Proves that `1 - weinbergAngle_running α1_inv α2_inv = 5 * α1_inv / (5 * α1_inv + 3 * α2_inv)`
+    whenever `5 * α1_inv + 3 * α2_inv ≠ 0`, evaluates `1 - weinbergAngle_GUT = 5 / 8` and
+    `1 - weinbergAngle_running α_inv α_inv = 5 / 8` at the unification point (`α_inv ≠ 0`),
+    and pins `1 - weak_mixing_angle_pdg.value = 76879 / 100000` with RG shift `14379 / 100000` above `5 / 8`. -/
+theorem gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_derived :
+    (∀ α1_inv α2_inv : ℝ, 5 * α1_inv + 3 * α2_inv ≠ 0 →
+      1 - weinbergAngle_running α1_inv α2_inv =
+        5 * α1_inv / (5 * α1_inv + 3 * α2_inv)) ∧
+    (∀ α_inv : ℝ, α_inv ≠ 0 →
+      1 - weinbergAngle_running α_inv α_inv = 5 / 8) ∧
+    1 - weinbergAngle_GUT = 5 / 8 ∧
+    1 - weak_mixing_angle_pdg.value = 76879 / 100000 ∧
+    (1 - weak_mixing_angle_pdg.value) - (1 - weinbergAngle_GUT) = 14379 / 100000 ∧
+    TestablePrediction.isConsistent (alpha := WeakMixingAngleTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [weinbergAngle_GUT],
+          by norm_num [weak_mixing_angle_pdg],
+          by norm_num [weak_mixing_angle_pdg, weinbergAngle_GUT],
+          weakMixingAngleTest_consistent⟩
+  · intro α1_inv α2_inv hsum
+    unfold weinbergAngle_running
+    field_simp [hsum]
+    ring
+  · intro α_inv hα
+    unfold weinbergAngle_running
+    have h8 : 5 * α_inv + 3 * α_inv = 8 * α_inv := by ring
+    rw [h8, mul_div_mul_right 3 8 hα]
+    norm_num
+
+#check gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_derived
+assert_pure_kernel gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_derived
+
 end PhysProof
 
 -- ============================================================

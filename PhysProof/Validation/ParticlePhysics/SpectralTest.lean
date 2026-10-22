@@ -880,4 +880,67 @@ theorem spec_s994_recoil_shift_decomposition_and_sub_10hz_precision_matches_deri
 #check spec_s994_recoil_shift_decomposition_and_sub_10hz_precision_matches_derived
 assert_pure_kernel spec_s994_recoil_shift_decomposition_and_sub_10hz_precision_matches_derived
 
+/-- **Four-step Ritz-Rydberg cascade (`1→2→3→4→5`) and `1S–5S` / `4S–5S` transition ratios (`32 / 25` and `3 / 100`) match Bohr spectroscopy.**
+    Proves that for any Rydberg scale `R`, the Lyman-alpha (`1→2`), Balmer-alpha (`2→3`),
+    Paschen-alpha (`3→4`), and Brackett-alpha (`4→5`) transitions sum to the Lyman-delta
+    (`1→5`) transition (`3/4 + 5/36 + 7/144 + 9/400 = 24/25`), and that
+    `rydbergTransition R 1 5 = (32 / 25) * rydbergTransition R 1 2` while
+    `rydbergTransition R 4 5 = (3 / 100) * rydbergTransition R 1 2`, conjoined with
+    `TestablePrediction.isConsistent (alpha := Hydrogen1S2STest)`. -/
+theorem spec_s998_brackett_series_cascade_and_1s_5s_ratios_matches_derived :
+    (∀ R : ℚ,
+      rydbergTransition R 1 2 (by norm_num) (by norm_num) +
+        rydbergTransition R 2 3 (by norm_num) (by norm_num) +
+        rydbergTransition R 3 4 (by norm_num) (by norm_num) +
+        rydbergTransition R 4 5 (by norm_num) (by norm_num) =
+      rydbergTransition R 1 5 (by norm_num) (by norm_num)) ∧
+    (∀ R : ℚ,
+      rydbergTransition R 1 5 (by norm_num) (by norm_num) =
+        (32 / 25 : ℚ) * rydbergTransition R 1 2 (by norm_num) (by norm_num)) ∧
+    (∀ R : ℚ,
+      rydbergTransition R 4 5 (by norm_num) (by norm_num) =
+        (3 / 100 : ℚ) * rydbergTransition R 1 2 (by norm_num) (by norm_num)) ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S2STest) := by
+  refine ⟨?_, ?_, ?_, hydrogen1S2STest_consistent⟩
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+
+#check spec_s998_brackett_series_cascade_and_1s_5s_ratios_matches_derived
+assert_pure_kernel spec_s998_brackett_series_cascade_and_1s_5s_ratios_matches_derived
+
+/-- **Exact reduced-mass shift identity (`Δν_recoil = ν_Bohr / (1 + m_p / m_e)`) and `Hydrogen1S2STest` 1σ window margins match 1S–2S data.**
+    Proves that `rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s = rydbergPrediction_1s_2s / (1 + proton_electron_mass_ratio.value)`
+    and `(1 + proton_electron_mass_ratio.value) * reducedMassPrediction_1s_2s = proton_electron_mass_ratio.value * rydbergPrediction_1s_2s`,
+    and pins the exact lower (`61413187007 Hz`) and upper (`1438586812971 Hz`) 1σ interior margins
+    of `hydrogen_1s_2s` inside `[2.466 × 10¹⁵, 2.4675 × 10¹⁵] Hz` alongside `hydrogen1S2STest_consistent`. -/
+theorem spec_s998_recoil_to_naive_ratio_identity_and_band_margin_asymmetry_matches_derived :
+    rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s =
+      rydbergPrediction_1s_2s / (1 + proton_electron_mass_ratio.value) ∧
+    (1 + proton_electron_mass_ratio.value) * reducedMassPrediction_1s_2s =
+      proton_electron_mass_ratio.value * rydbergPrediction_1s_2s ∧
+    (hydrogen_1s_2s.value - hydrogen_1s_2s.uncertainty) - 2466000000000000 = 61413187007 ∧
+    2467500000000000 - (hydrogen_1s_2s.value + hydrogen_1s_2s.uncertainty) = 1438586812971 ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S2STest) := by
+  refine ⟨?_, ?_,
+          by norm_num [hydrogen_1s_2s],
+          by norm_num [hydrogen_1s_2s],
+          hydrogen1S2STest_consistent⟩
+  · unfold reducedMassPrediction_1s_2s rydbergPrediction_1s_2s
+    norm_num [rydbergFrequency, proton_electron_mass_ratio]
+  · unfold reducedMassPrediction_1s_2s rydbergPrediction_1s_2s
+    norm_num [rydbergFrequency, proton_electron_mass_ratio]
+
+#check spec_s998_recoil_to_naive_ratio_identity_and_band_margin_asymmetry_matches_derived
+assert_pure_kernel spec_s998_recoil_to_naive_ratio_identity_and_band_margin_asymmetry_matches_derived
+
 end PhysProof

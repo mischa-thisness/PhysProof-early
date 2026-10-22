@@ -617,6 +617,73 @@ theorem mutation_w15_relative_uncertainty_and_additive_pull_matches_derived :
           by rw [Measurement.consistentWith_Icc_iff]
              refine ⟨?_, ?_⟩ <;> simp [alpha_inverse_codata2022] <;> norm_num⟩
 
+/-- **Uncertainty-free margin-difference symmetry (`upper - lower = (lo + hi) - 2 v`), midpoint margin equality, and canonical `M_Z` / `α_s(M_Z)` 1σ slacks match derived bounds.**
+    Proves that `mutation_w12_band_upper_margin hi v σ - mutation_w12_band_lower_margin lo v σ = (lo + hi) - 2 * v`
+    for all `lo, hi, v, σ : ℚ`, that the upper and lower 1σ margins coincide at the band midpoint
+    `(lo + hi) / 2`, and pins the exact positive 1σ margins of `z_boson_mass` inside `[88, 95]`
+    (`1593 / 500` and `381 / 100`) and of `alpha_s_mz` inside `[115 / 1000, 121 / 1000]`
+    (`21 / 10000` on both sides) alongside positive canonical consistency. -/
+theorem mutation_s998_margin_difference_symmetry_and_canonical_z_alpha_s_slacks_matches_derived :
+    (∀ lo hi v σ : ℚ,
+      mutation_w12_band_upper_margin hi v σ - mutation_w12_band_lower_margin lo v σ =
+        (lo + hi) - 2 * v) ∧
+    (∀ lo hi σ : ℚ,
+      mutation_w12_band_upper_margin hi ((lo + hi) / 2) σ =
+        mutation_w12_band_lower_margin lo ((lo + hi) / 2) σ) ∧
+    mutation_w12_band_lower_margin 88 z_boson_mass.value z_boson_mass.uncertainty = 1593 / 500 ∧
+    mutation_w12_band_upper_margin 95 z_boson_mass.value z_boson_mass.uncertainty = 381 / 100 ∧
+    mutation_w12_band_lower_margin (115 / 1000) alpha_s_mz.value alpha_s_mz.uncertainty = 21 / 10000 ∧
+    mutation_w12_band_upper_margin (121 / 1000) alpha_s_mz.value alpha_s_mz.uncertainty = 21 / 10000 ∧
+    z_boson_mass.consistentWith (Set.Icc 88 95) ∧
+    alpha_s_mz.consistentWith (Set.Icc (115 / 1000) (121 / 1000)) := by
+  refine ⟨fun lo hi v σ => by unfold mutation_w12_band_upper_margin mutation_w12_band_lower_margin; ring,
+          fun lo hi σ => by unfold mutation_w12_band_upper_margin mutation_w12_band_lower_margin; ring,
+          by unfold mutation_w12_band_lower_margin; norm_num [z_boson_mass],
+          by unfold mutation_w12_band_upper_margin; norm_num [z_boson_mass],
+          by unfold mutation_w12_band_lower_margin; norm_num [alpha_s_mz],
+          by unfold mutation_w12_band_upper_margin; norm_num [alpha_s_mz],
+          z_boson_mass_consistent,
+          alpha_s_tighter_band_repair_certificate.1⟩
+
+/-- **Midpoint pull linearity, symmetric `±kσ` pull calibration, and canonical baryon/lepton margin sum match derived bounds.**
+    Proves that `mutation_w4_sigma_offset ((m1 + m2) / 2) v σ = (mutation_w4_sigma_offset m1 v σ + mutation_w4_sigma_offset m2 v σ) / 2`,
+    that `mutation_w4_sigma_offset (v + k * σ) v σ = k` and `mutation_w4_sigma_offset (v - k * σ) v σ = -k`
+    for `σ ≠ 0`, and pins the sum of 1σ margins of `proton_mass_mev` inside `[900, 980]` and of
+    `electron_mass_mev` inside `[1 / 10, 1]` alongside positive canonical consistency of
+    `proton_mass_mev`, `electron_mass_mev`, and `alpha_inverse_codata2022`. -/
+theorem mutation_s998_pull_midpoint_interpolation_and_baryon_lepton_margins_matches_derived :
+    (∀ m1 m2 v σ : ℚ,
+      mutation_w4_sigma_offset ((m1 + m2) / 2) v σ =
+        (mutation_w4_sigma_offset m1 v σ + mutation_w4_sigma_offset m2 v σ) / 2) ∧
+    (∀ v k σ : ℚ, σ ≠ 0 →
+      mutation_w4_sigma_offset (v + k * σ) v σ = k ∧
+      mutation_w4_sigma_offset (v - k * σ) v σ = -k) ∧
+    mutation_w12_band_lower_margin 900 proton_mass_mev.value proton_mass_mev.uncertainty +
+      mutation_w12_band_upper_margin 980 proton_mass_mev.value proton_mass_mev.uncertainty =
+      80 - 2 * proton_mass_mev.uncertainty ∧
+    mutation_w12_band_lower_margin (1 / 10) electron_mass_mev.value electron_mass_mev.uncertainty +
+      mutation_w12_band_upper_margin 1 electron_mass_mev.value electron_mass_mev.uncertainty =
+      9 / 10 - 2 * electron_mass_mev.uncertainty ∧
+    proton_mass_mev.consistentWith (Set.Icc 900 980) ∧
+    electron_mass_mev.consistentWith (Set.Icc (1 / 10) 1) ∧
+    alpha_inverse_codata2022.consistentWith (Set.Icc ((13703 : ℝ) / 100) (13704 / 100)) := by
+  refine ⟨fun m1 m2 v σ => by unfold mutation_w4_sigma_offset; ring,
+          ?_,
+          by unfold mutation_w12_band_lower_margin mutation_w12_band_upper_margin; ring,
+          by unfold mutation_w12_band_lower_margin mutation_w12_band_upper_margin; ring,
+          proton_mass_consistent,
+          electron_mass_consistent,
+          by rw [Measurement.consistentWith_Icc_iff]
+             refine ⟨?_, ?_⟩ <;> simp [alpha_inverse_codata2022] <;> norm_num⟩
+  intro v k σ hσ
+  constructor
+  · unfold mutation_w4_sigma_offset
+    field_simp [hσ]
+    ring
+  · unfold mutation_w4_sigma_offset
+    field_simp [hσ]
+    ring
+
 #check mutation_w4_sigma_offset
 #check mutation_w12_band_upper_margin
 #check mutation_w12_band_lower_margin
@@ -629,6 +696,8 @@ theorem mutation_w15_relative_uncertainty_and_additive_pull_matches_derived :
 #check mutation_w12_unit_scale_and_sign_reflection_invariants_matches_derived
 #check mutation_w15_band_width_decomposition_and_pull_skew_matches_derived
 #check mutation_w15_relative_uncertainty_and_additive_pull_matches_derived
+#check mutation_s998_margin_difference_symmetry_and_canonical_z_alpha_s_slacks_matches_derived
+#check mutation_s998_pull_midpoint_interpolation_and_baryon_lepton_margins_matches_derived
 
 assert_pure_kernel mutation_z_and_alpha_rejection_matches_derived
 assert_pure_kernel mutation_unit_and_sign_rejection_matches_derived
@@ -639,6 +708,8 @@ assert_pure_kernel mutation_w12_pull_hierarchy_and_band_margin_reversal_matches_
 assert_pure_kernel mutation_w12_unit_scale_and_sign_reflection_invariants_matches_derived
 assert_pure_kernel mutation_w15_band_width_decomposition_and_pull_skew_matches_derived
 assert_pure_kernel mutation_w15_relative_uncertainty_and_additive_pull_matches_derived
+assert_pure_kernel mutation_s998_margin_difference_symmetry_and_canonical_z_alpha_s_slacks_matches_derived
+assert_pure_kernel mutation_s998_pull_midpoint_interpolation_and_baryon_lepton_margins_matches_derived
 
 end PhysProof
 
