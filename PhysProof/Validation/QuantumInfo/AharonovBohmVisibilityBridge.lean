@@ -235,12 +235,74 @@ theorem ab_vis_w3_complex_record_phase_shift_and_fluxon_orientation_matches_deri
       aharonov_bohm_phase_ratio_value]
     norm_num
 
+/-- Derived half-fluxon (`± (1/2) · Φ₀(2e)`) biased quadrature readouts (`3/4` vs `1/4`)
+for any nonzero `e, ℏ` under intermediate record overlap `tiltedRecord (π/3)`, together with
+unit norm (`aharonov_bohm_phase_ratio.value = 1`) of the joint `pathState` and `outputState`
+and `AharonovBohmTest` consistency. -/
+theorem ab_vis_s992_half_fluxon_biased_extremum_and_splitter_norm_matches_derived
+    (e ℏ α β : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) e ℏ
+      ((1 / 2) * fluxQuantumNatural (2 * e) ℏ) (Real.pi / 2) = 3 / 4 ∧
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) e ℏ
+      (-(1 / 2) * fluxQuantumNatural (2 * e) ℏ) (Real.pi / 2) = 1 / 4 ∧
+    ‖pathState referenceRecord (tiltedRecord (Real.pi / 3)) α β‖ =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    ‖outputState referenceRecord (tiltedRecord (Real.pi / 3)) α β‖ =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hpos : (e / ℏ) * ((1 / 2) * fluxQuantumNatural (2 * e) ℏ) = Real.pi / 2 := by
+    unfold fluxQuantumNatural
+    field_simp
+  have hneg : (e / ℏ) * (-(1 / 2) * fluxQuantumNatural (2 * e) ℏ) = -Real.pi / 2 := by
+    unfold fluxQuantumNatural
+    field_simp
+  refine ⟨?_, ?_, ?_, ?_, aharonovBohmTest_consistent⟩
+  · unfold fluxBorn
+    rw [hpos]
+    simpa [fluxBorn] using biased_reference_control.1
+  · unfold fluxBorn
+    rw [hneg]
+    simpa [fluxBorn] using biased_reference_control.2.1
+  · rw [pathState_normalized referenceRecord (tiltedRecord (Real.pi / 3))
+      referenceRecord_norm (tiltedRecord_norm _) α β, aharonov_bohm_phase_ratio_value]
+  · rw [outputState_normalized referenceRecord (tiltedRecord (Real.pi / 3))
+      referenceRecord_norm (tiltedRecord_norm _) α β, aharonov_bohm_phase_ratio_value]
+
+/-- Derived complementary output-port probability `(1 - r cos((e/ℏ)Φ - θ)) / 2`, Cauchy–Schwarz
+visibility bound `|r| ≤ aharonov_bohm_phase_ratio.value = 1`, and universal flux-fringe
+bracket between the one-fluxon dark extremum and zero-flux bright extremum. -/
+theorem ab_vis_s992_other_port_complement_and_visibility_bounds_matches_derived
+    (a b : E) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (r : ℝ) (hr : 0 ≤ r) (hab : inner ℂ a b = (r : ℂ))
+    (e ℏ Φ θ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    ‖otherPort a b ((e / ℏ) * Φ) θ‖ ^ 2 =
+      (1 - r * Real.cos ((e / ℏ) * Φ - θ)) / 2 ∧
+    |r| ≤ (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    fluxBorn a b e ℏ (fluxQuantumNatural (2 * e) ℏ) 0 ≤ fluxBorn a b e ℏ Φ θ ∧
+    fluxBorn a b e ℏ Φ θ ≤ fluxBorn a b e ℏ 0 0 := by
+  have hext := attained_extrema a b ha hb r hr hab
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have hsum := ports_normalized a b ha hb ((e / ℏ) * Φ) θ
+    have hborn := flux_readout a b ha hb r hab e ℏ Φ θ
+    unfold fluxBorn at hborn
+    linarith
+  · rw [aharonov_bohm_phase_ratio_value]
+    exact real_overlap_bound a b ha hb r hab
+  · unfold fluxBorn
+    rw [ab_phase_one_fluxon e ℏ he hℏ]
+    exact (hext.2.2 ((e / ℏ) * Φ) θ).1
+  · unfold fluxBorn
+    rw [mul_zero]
+    exact (hext.2.2 ((e / ℏ) * Φ) θ).2
+
 #check ab_visibility_ideal_limit_matches_derived
 #check ab_quadrature_separation_matches_derived
 #check ab_vis_w6_one_fluxon_contrast_inversion_matches_derived
 #check ab_vis_w6_quadrature_norm_and_orthogonal_erasure_matches_derived
 #check ab_vis_w3_intermediate_record_extrema_and_port_conservation_matches_derived
 #check ab_vis_w3_complex_record_phase_shift_and_fluxon_orientation_matches_derived
+#check ab_vis_s992_half_fluxon_biased_extremum_and_splitter_norm_matches_derived
+#check ab_vis_s992_other_port_complement_and_visibility_bounds_matches_derived
 
 assert_pure_kernel flux_readout
 assert_pure_kernel path_record_to_flux
@@ -258,5 +320,7 @@ assert_pure_kernel ab_vis_w6_one_fluxon_contrast_inversion_matches_derived
 assert_pure_kernel ab_vis_w6_quadrature_norm_and_orthogonal_erasure_matches_derived
 assert_pure_kernel ab_vis_w3_intermediate_record_extrema_and_port_conservation_matches_derived
 assert_pure_kernel ab_vis_w3_complex_record_phase_shift_and_fluxon_orientation_matches_derived
+assert_pure_kernel ab_vis_s992_half_fluxon_biased_extremum_and_splitter_norm_matches_derived
+assert_pure_kernel ab_vis_s992_other_port_complement_and_visibility_bounds_matches_derived
 
 end PhysProof.AharonovBohmVisibilityBridge

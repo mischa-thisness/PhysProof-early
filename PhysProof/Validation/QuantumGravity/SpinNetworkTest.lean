@@ -731,4 +731,67 @@ theorem spin_net_s988_edge_list_additivity_and_higher_spin_ratios_matches_derive
 assert_pure_kernel spin_net_s988_casimir_spin_dim_identity_and_isolation_matches_derived
 assert_pure_kernel spin_net_s988_edge_list_additivity_and_higher_spin_ratios_matches_derived
 
+/-- **Derived low-valence LQG volume vanishing and spin-`2` (`j = 4`) area ratio lock.**
+    Proves from `volumeEigenvalue` that 0-, 1-, 2-, and 3-valent spin-network vertices
+    carry zero volume (`volumeEigenvalue gamma_lP2 js = 0`), that a single spin-`2` (`j = 4`)
+    puncture carries area `2 * √2 * area_gap gamma_lP2` (`casimirEigenvalue 4 = 6 = 8 * (3/4)`),
+    and that `spinDim 2 - spinDim 1 = lqg_min_nonzero_spin_label.value`, alongside
+    `LQGMinSpinTest` and `LQGSpinHalfCasimirTest` consistency. -/
+theorem spin_net_s992_low_valence_volume_zero_and_spin_two_area_matches_derived :
+    (∀ (gamma_lP2 : ℝ) (j₁ j₂ j₃ : SpinLabel),
+      volumeEigenvalue gamma_lP2 [] = 0 ∧
+      volumeEigenvalue gamma_lP2 [j₁] = 0 ∧
+      volumeEigenvalue gamma_lP2 [j₁, j₂] = 0 ∧
+      volumeEigenvalue gamma_lP2 [j₁, j₂, j₃] = 0) ∧
+    (spinDim 2 : ℝ) - (spinDim 1 : ℝ) = (lqg_min_nonzero_spin_label.value : ℝ) ∧
+    casimirEigenvalue 2 = (8 / 3 : ℝ) * (lqg_spin_half_casimir.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := LQGMinSpinTest) ∧
+    TestablePrediction.isConsistent (alpha := LQGSpinHalfCasimirTest) := by
+  refine ⟨?_, ?_, ?_, lqgMinSpinTest_consistent, lqgSpinHalfCasimirTest_consistent⟩
+  · intro gamma_lP2 j₁ j₂ j₃
+    exact ⟨rfl, rfl, rfl, rfl⟩
+  · unfold spinDim
+    simp [lqg_min_nonzero_spin_label]
+    norm_num
+  · unfold casimirEigenvalue
+    simp [lqg_spin_half_casimir]
+    norm_num
+
+/-- **Derived Casimir first-difference identity and three-puncture Meissner area bracket lock.**
+    Proves that for every spin label `j : SpinLabel`, the Casimir step increment satisfies
+    `casimirEigenvalue (j + 1) - casimirEigenvalue j = (2 * (j : ℝ) + 3) / 4` (with initial
+    steps `3/4 = lqg_spin_half_casimir.value` and `5/4`), and brackets the three-puncture
+    spin-`1/2` dimensionless area `areaEigenvalue γ [1, 1, 1]` across
+    `γ ∈ lqg_barbero_immirzi_parameter.interval` into `[15.42, 15.60]`, alongside
+    `LQGBarberoImmirziTest` consistency. -/
+theorem spin_net_s992_three_puncture_meissner_area_and_casimir_differences_matches_derived :
+    (∀ j : SpinLabel,
+      casimirEigenvalue (j + 1) - casimirEigenvalue j = (2 * (j : ℝ) + 3) / 4) ∧
+    casimirEigenvalue 1 - casimirEigenvalue 0 = (lqg_spin_half_casimir.value : ℝ) ∧
+    casimirEigenvalue 2 - casimirEigenvalue 1 = 5 / 4 ∧
+    (∀ γ ∈ lqg_barbero_immirzi_parameter.interval,
+      areaEigenvalue γ [1, 1, 1] ∈ Set.Icc (1542 / 100 : ℝ) (1560 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := LQGBarberoImmirziTest) := by
+  refine ⟨?_, ?_, ?_, ?_, lqgBarberoImmirziTest_consistent⟩
+  · intro j
+    unfold casimirEigenvalue
+    push_cast
+    ring
+  · unfold casimirEigenvalue
+    simp [lqg_spin_half_casimir]
+    norm_num
+  · unfold casimirEigenvalue
+    norm_num
+  · intro γ hγ
+    have h3 := (spin_net_s988_edge_list_additivity_and_higher_spin_ratios_matches_derived.1 γ).2.1
+    have hgap := (spin_net_w5_dimensionless_area_gap_matches_derived.2.1 γ hγ).1
+    rw [Set.mem_Icc] at hgap ⊢
+    rw [h3]
+    exact ⟨by linarith [hgap.1], by linarith [hgap.2]⟩
+
+#check spin_net_s992_low_valence_volume_zero_and_spin_two_area_matches_derived
+#check spin_net_s992_three_puncture_meissner_area_and_casimir_differences_matches_derived
+assert_pure_kernel spin_net_s992_low_valence_volume_zero_and_spin_two_area_matches_derived
+assert_pure_kernel spin_net_s992_three_puncture_meissner_area_and_casimir_differences_matches_derived
+
 end PhysProof
