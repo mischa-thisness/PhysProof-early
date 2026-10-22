@@ -950,6 +950,106 @@ theorem sc_w16_london_stiffness_scaling_and_bcs_residual_matches_derived :
     rw [abs_le]
     constructor <;> linarith [hbcs.1, hbcs.2]
 
+/-! ## Session 998: Single-quasiparticle gap inversion, Nb 1σ condensation-scale sweep, and London Meissner screening / Euler–Mascheroni product derived bridges -/
+
+/-- **BCS critical temperature inferred from a single-quasiparticle gap**
+    `T_c(Δ₀/k_B) = (Δ₀/k_B) / (bcsGapRatio / 2)` (in `K`). -/
+noncomputable def sc_w20_bcsInferredTcFromSingleGap_K (singleGap_K : ℝ) : ℝ :=
+  singleGap_K / sc_w7_bcsSingleGapRatio
+
+/-- **Normalized Meissner penetration depth coordinate**
+    `u(x, λ_L) = x / λ_L` entering the London field-screening profile `B(x) = B_0 e^{-x/λ_L}`. -/
+noncomputable def sc_w20_londonSurfaceScreeningRatio (x_nm lam_nm : ℝ) : ℝ :=
+  x_nm / lam_nm
+
+/-- **Single-quasiparticle BCS gap inversion, Nb 1σ condensation-scale sweep (`[262, 272] K²`), and `77 K` nitrogen-margin sign contrast derived bridge
+    (`sc_w20_bcs_single_gap_inversion_and_nb_condensation_sweeps_matches_derived`):**
+    1. For every `Tc : ℝ`, `sc_w20_bcsInferredTcFromSingleGap_K (sc_w7_bcsSingleGap_K Tc) = Tc`
+       and `sc_w20_bcsInferredTcFromSingleGap_K Tc = 2 * sc_w12_bcsInferredTc_K Tc`;
+    2. Across the entire 1σ niobium interval `Tc ∈ nb_critical_temp.interval` (`[9.20, 9.30] K`),
+       the BCS condensation-energy scale `sc_w16_bcsCondensationScale_K2 Tc` lies in `[262, 272] K²`;
+    3. The YBCO–Nb critical-temperature separation is `92 - 9.25 = 331 / 4 K` (`82.75 K`), with
+       `sc_w12_nitrogenMargin_K (nb_critical_temp.value : ℝ) = -271 / 4 < 0` vs.
+       `sc_w12_nitrogenMargin_K (ybco_critical_temp.value : ℝ) = 15 > 0`;
+    4. `BCSGapRatioTest`, `NbCriticalTempTest`, and `YBCOCriticalTempTest` all satisfy `TestablePrediction.isConsistent`. -/
+theorem sc_w20_bcs_single_gap_inversion_and_nb_condensation_sweeps_matches_derived :
+    (∀ Tc : ℝ,
+      sc_w20_bcsInferredTcFromSingleGap_K (sc_w7_bcsSingleGap_K Tc) = Tc ∧
+      sc_w20_bcsInferredTcFromSingleGap_K Tc = 2 * sc_w12_bcsInferredTc_K Tc) ∧
+    (∀ Tc ∈ nb_critical_temp.interval,
+      sc_w16_bcsCondensationScale_K2 Tc ∈ Set.Icc (262 : ℝ) 272) ∧
+    (ybco_critical_temp.value : ℝ) - (nb_critical_temp.value : ℝ) = 331 / 4 ∧
+    sc_w12_nitrogenMargin_K (nb_critical_temp.value : ℝ) = -271 / 4 ∧
+    sc_w12_nitrogenMargin_K (ybco_critical_temp.value : ℝ) = 15 ∧
+    TestablePrediction.isConsistent (alpha := BCSGapRatioTest) ∧
+    TestablePrediction.isConsistent (alpha := NbCriticalTempTest) ∧
+    TestablePrediction.isConsistent (alpha := YBCOCriticalTempTest) := by
+  have hbcs := bcsGapRatio_mem_precise_band
+  rw [Set.mem_Icc] at hbcs
+  have hbcs_ne : bcsGapRatio ≠ 0 := by linarith [hbcs.1]
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    bcsGapRatioTest_consistent, nbCriticalTempTest_consistent, ybcoCriticalTempTest_consistent⟩
+  · intro Tc
+    unfold sc_w20_bcsInferredTcFromSingleGap_K sc_w7_bcsSingleGap_K
+      sc_w7_bcsSingleGapRatio sc_w12_bcsInferredTc_K
+    constructor
+    · field_simp [hbcs_ne]
+    · field_simp [hbcs_ne]
+  · intro Tc hTc
+    simp only [Measurement.interval, nb_critical_temp, sc_w16_bcsCondensationScale_K2,
+      sc_w7_bcsSingleGap_K, sc_w7_bcsSingleGapRatio, Set.mem_Icc] at hTc ⊢
+    push_cast at hTc
+    have hlo1 : (2024 / 125 : ℝ) ≤ bcsGapRatio / 2 * Tc := by nlinarith [hbcs.1, hTc.1]
+    have hhi1 : bcsGapRatio / 2 * Tc ≤ 16461 / 1000 := by nlinarith [hbcs.2, hTc.2]
+    constructor <;> nlinarith [hlo1, hhi1]
+  · simp [ybco_critical_temp, nb_critical_temp]; norm_num
+  · unfold sc_w12_nitrogenMargin_K; simp [nb_critical_temp]; norm_num
+  · unfold sc_w12_nitrogenMargin_K; simp [ybco_critical_temp]; norm_num
+
+/-- **London Meissner screening ratio (`x / λ_L`) & universal Euler–Mascheroni gap product (`2Δ₀ e^{γ_E} = 2π k_B T_c`) derived bridge
+    (`sc_w20_london_screening_attenuation_and_bcs_exp_gamma_product_matches_derived`):**
+    1. For every depth `x_nm` and penetration depth `lam_nm`,
+       `(sc_w20_londonSurfaceScreeningRatio x_nm lam_nm) ^ 2 = x_nm ^ 2 * sc_w7_londonInverseSq_nm2 lam_nm`;
+    2. At the central aluminum penetration depth `x_nm = 50 nm`, across `lam ∈ london_penetration_al.interval`
+       (`[45, 55] nm`), `sc_w20_londonSurfaceScreeningRatio 50 lam ∈ Set.Icc (10 / 11 : ℝ) (10 / 9)`
+       and `(sc_w20_londonSurfaceScreeningRatio 50 lam) ^ 2 = sc_w16_londonStiffnessRatio lam 50`;
+    3. For every `Tc : ℝ`, `sc_val_bcsDoubleGap_K Tc * Real.exp Real.eulerMascheroniConstant = 2 * Real.pi * Tc`
+       and `sc_w7_bcsSingleGap_K Tc * Real.exp Real.eulerMascheroniConstant = Real.pi * Tc`;
+    4. Both `LondonPenetrationAlTest` and `BCSGapRatioTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem sc_w20_london_screening_attenuation_and_bcs_exp_gamma_product_matches_derived :
+    (∀ x_nm lam_nm : ℝ,
+      (sc_w20_londonSurfaceScreeningRatio x_nm lam_nm) ^ 2 =
+        x_nm ^ 2 * sc_w7_londonInverseSq_nm2 lam_nm) ∧
+    (∀ lam ∈ london_penetration_al.interval,
+      sc_w20_londonSurfaceScreeningRatio (london_penetration_al.value : ℝ) lam ∈
+        Set.Icc (10 / 11 : ℝ) (10 / 9) ∧
+      (sc_w20_londonSurfaceScreeningRatio (london_penetration_al.value : ℝ) lam) ^ 2 =
+        sc_w16_londonStiffnessRatio lam (london_penetration_al.value : ℝ)) ∧
+    (∀ Tc : ℝ,
+      sc_val_bcsDoubleGap_K Tc * Real.exp Real.eulerMascheroniConstant = 2 * Real.pi * Tc ∧
+      sc_w7_bcsSingleGap_K Tc * Real.exp Real.eulerMascheroniConstant = Real.pi * Tc) ∧
+    TestablePrediction.isConsistent (alpha := LondonPenetrationAlTest) ∧
+    TestablePrediction.isConsistent (alpha := BCSGapRatioTest) := by
+  have hmul := bcsGapRatio_mul_exp_eulerMascheroni
+  refine ⟨?_, ?_, ?_, londonPenetrationAlTest_consistent, bcsGapRatioTest_consistent⟩
+  · intro x_nm lam_nm
+    unfold sc_w20_londonSurfaceScreeningRatio sc_w7_londonInverseSq_nm2
+    ring
+  · intro lam hlam
+    simp only [Measurement.interval, london_penetration_al,
+      sc_w20_londonSurfaceScreeningRatio, sc_w16_londonStiffnessRatio,
+      sc_w7_londonInverseSq_nm2, Set.mem_Icc] at hlam ⊢
+    push_cast at hlam ⊢
+    have hlam_pos : (0 : ℝ) < lam := by linarith [hlam.1]
+    have hlam_ne : lam ≠ 0 := ne_of_gt hlam_pos
+    refine ⟨⟨?_, ?_⟩, ?_⟩
+    · rw [le_div_iff₀ hlam_pos]; linarith [hlam.2]
+    · rw [div_le_iff₀ hlam_pos]; linarith [hlam.1]
+    · field_simp [hlam_ne]
+  · intro Tc
+    unfold sc_val_bcsDoubleGap_K sc_w7_bcsSingleGap_K sc_w7_bcsSingleGapRatio
+    exact ⟨by linear_combination Tc * hmul, by linear_combination (Tc / 2) * hmul⟩
+
 example : 4 * sc_w16_bcsCondensationScale_K2 9.25 = (sc_val_bcsDoubleGap_K 9.25) ^ 2 :=
   (sc_w16_bcs_condensation_scale_and_nb_ybco_ratio_matches_derived.1 9.25).1
 
@@ -958,10 +1058,17 @@ example : sc_w16_londonStiffnessRatio
     ((london_penetration_al.value : ℝ) + london_penetration_al.uncertainty) = 121 / 81 :=
   sc_w16_london_stiffness_scaling_and_bcs_residual_matches_derived.2.1
 
+example : sc_w20_bcsInferredTcFromSingleGap_K (sc_w7_bcsSingleGap_K 9.25) = 9.25 :=
+  (sc_w20_bcs_single_gap_inversion_and_nb_condensation_sweeps_matches_derived.1 9.25).1
+
 #check sc_w16_bcsCondensationScale_K2
 #check sc_w16_londonStiffnessRatio
+#check sc_w20_bcsInferredTcFromSingleGap_K
+#check sc_w20_londonSurfaceScreeningRatio
 #check sc_w16_bcs_condensation_scale_and_nb_ybco_ratio_matches_derived
 #check sc_w16_london_stiffness_scaling_and_bcs_residual_matches_derived
+#check sc_w20_bcs_single_gap_inversion_and_nb_condensation_sweeps_matches_derived
+#check sc_w20_london_screening_attenuation_and_bcs_exp_gamma_product_matches_derived
 
 assert_pure_kernel bcs_gap_ratio_matches_derived
 assert_pure_kernel sc_val_bcs_precise_enclosure_matches_derived
@@ -972,7 +1079,10 @@ assert_pure_kernel sc_w12_bcs_gap_inversion_and_tc_ratio_matches_derived
 assert_pure_kernel sc_w12_ybco_nitrogen_margin_and_london_stiffness_ratio_matches_derived
 assert_pure_kernel sc_w16_bcs_condensation_scale_and_nb_ybco_ratio_matches_derived
 assert_pure_kernel sc_w16_london_stiffness_scaling_and_bcs_residual_matches_derived
+assert_pure_kernel sc_w20_bcs_single_gap_inversion_and_nb_condensation_sweeps_matches_derived
+assert_pure_kernel sc_w20_london_screening_attenuation_and_bcs_exp_gamma_product_matches_derived
 
 end PhysProof
+
 
 

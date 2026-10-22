@@ -942,16 +942,135 @@ theorem bh_w16_shadow_solid_angle_scaling_and_mass_ratio_matches_derived :
     push_cast at hm
     constructor <;> nlinarith [hs3_lo, hs3_hi, hm.1, hm.2]
 
+/-! ## Session 998: Schwarzschild ISCO angular hierarchy (`r_ISCO = 6 θ_g`) and lensing solid-angle excess (`23 θ_g²`) / M87* `θ_g` residual derived bridges -/
+
+/-- **Schwarzschild innermost stable circular orbit (ISCO) angular radius**
+    `r_ISCO(θ_g) = 6 GM / (c² D) = 6 θ_g` (in `μas`). -/
+noncomputable def bh_w20_schwarzschildIscoRadius (theta_g : ℝ) : ℝ :=
+  6 * theta_g
+
+/-- **Lensed-minus-unlensed horizon solid-angle excess coefficient**
+    `(A_sh - A_H) / π = r_sh(θ_g)² - r_H(θ_g)² = (27 - 4) θ_g² = 23 θ_g²` (in `μas²`). -/
+noncomputable def bh_w20_lensingSolidAngleExcessCoeff (theta_g : ℝ) : ℝ :=
+  bh_w16_shadowSolidAngleCoeff theta_g - (bh_w16_schwarzschildHorizonRadius theta_g) ^ 2
+
+/-- **Schwarzschild ISCO angular radius (`r_ISCO = 3 r_H = 2 r_ph`) & `d_sh = √3 r_ISCO` hierarchy derived bridge
+    (`bh_w20_isco_angular_radius_and_m87_sgra_hierarchy_matches_derived`):**
+    1. For every `theta_g : ℝ`, `bh_w20_schwarzschildIscoRadius theta_g = 3 * bh_w16_schwarzschildHorizonRadius theta_g`,
+       `bh_w20_schwarzschildIscoRadius theta_g = 2 * bh_w7_photonSphereRadius theta_g`, and
+       `bh_val_kerrShadowDiameter theta_g = Real.sqrt 3 * bh_w20_schwarzschildIscoRadius theta_g`;
+    2. At M87\* (`θ_g = 3.8 μas`) and Sgr A\* (`θ_g = 5.125 μas`), the ISCO angular radii are
+       `bh_w20_schwarzschildIscoRadius 3.8 = 114 / 5` (`22.8 μas`) and
+       `bh_w20_schwarzschildIscoRadius 5.125 = 123 / 4` (`30.75 μas`), both strictly smaller than
+       the lensed shadow diameters `bh_val_kerrShadowDiameter`;
+    3. Both `M87ShadowTest` and `SgrAShadowTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem bh_w20_isco_angular_radius_and_m87_sgra_hierarchy_matches_derived :
+    (∀ theta_g : ℝ,
+      bh_w20_schwarzschildIscoRadius theta_g =
+        3 * bh_w16_schwarzschildHorizonRadius theta_g ∧
+      bh_w20_schwarzschildIscoRadius theta_g =
+        2 * bh_w7_photonSphereRadius theta_g ∧
+      bh_val_kerrShadowDiameter theta_g =
+        Real.sqrt 3 * bh_w20_schwarzschildIscoRadius theta_g) ∧
+    bh_w20_schwarzschildIscoRadius (bh_val_m87_theta_g : ℝ) = 114 / 5 ∧
+    bh_w20_schwarzschildIscoRadius (sgra_theta_g : ℝ) = 123 / 4 ∧
+    bh_w20_schwarzschildIscoRadius (bh_val_m87_theta_g : ℝ) <
+      bh_val_kerrShadowDiameter (bh_val_m87_theta_g : ℝ) ∧
+    bh_w20_schwarzschildIscoRadius (sgra_theta_g : ℝ) <
+      bh_val_kerrShadowDiameter (sgra_theta_g : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := M87ShadowTest) ∧
+    TestablePrediction.isConsistent (alpha := SgrAShadowTest) := by
+  have hsqrt27 : Real.sqrt 27 = 3 * Real.sqrt 3 := by
+    have h27 : (27 : ℝ) = 3 ^ 2 * 3 := by norm_num
+    rw [h27, Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]
+  have h1 : (519 / 100 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  refine ⟨?_, ?_, ?_, ?_, ?_, m87ShadowTest_consistent, sgrAShadowTest_consistent⟩
+  · intro theta_g
+    unfold bh_w20_schwarzschildIscoRadius bh_w16_schwarzschildHorizonRadius
+      bh_w7_photonSphereRadius bh_val_kerrShadowDiameter
+    refine ⟨by ring, by ring, ?_⟩
+    rw [hsqrt27]
+    ring
+  · unfold bh_w20_schwarzschildIscoRadius; simp [bh_val_m87_theta_g]; norm_num
+  · unfold bh_w20_schwarzschildIscoRadius; simp [sgra_theta_g]; norm_num
+  · unfold bh_w20_schwarzschildIscoRadius bh_val_kerrShadowDiameter
+    simp only [bh_val_m87_theta_g]; push_cast; linarith [h1]
+  · unfold bh_w20_schwarzschildIscoRadius bh_val_kerrShadowDiameter
+    simp only [sgra_theta_g]; push_cast; linarith [h1]
+
+/-- **Gravitational-lensing solid-angle excess (`23 θ_g²`) & M87\* central `θ_g` inversion residual derived bridge
+    (`bh_w20_shadow_solid_angle_difference_and_m87_central_thetag_residual_matches_derived`):**
+    1. For every `theta_g : ℝ`, `bh_w20_lensingSolidAngleExcessCoeff theta_g = 23 * theta_g ^ 2`
+       and `bh_w16_shadowSolidAngleCoeff theta_g = (27 / 4) * (bh_w16_schwarzschildHorizonRadius theta_g) ^ 2`;
+    2. At M87\* (`θ_g = 3.8 μas`) and Sgr A\* (`θ_g = 5.125 μas`), the lensing solid-angle excess
+       coefficients are `8303 / 25` (`332.12 μas²`) and `38663 / 64` (`604.109375 μas²`);
+    3. At the central M87\* shadow diameter `42 μas`, the inferred gravitational radius
+       `bh_w7_inferredThetaG (m87_shadow_diameter.value : ℝ)` lies in `[4.04, 4.05] μas`, within
+       `0.25 μas` of `bh_val_m87_theta_g = 3.8 μas`;
+    4. All three `TestablePrediction` instances (`M87ShadowTest`, `SgrAShadowTest`, `M87MassTest`)
+       satisfy `TestablePrediction.isConsistent`. -/
+theorem bh_w20_shadow_solid_angle_difference_and_m87_central_thetag_residual_matches_derived :
+    (∀ theta_g : ℝ,
+      bh_w20_lensingSolidAngleExcessCoeff theta_g = 23 * theta_g ^ 2 ∧
+      bh_w16_shadowSolidAngleCoeff theta_g =
+        (27 / 4 : ℝ) * (bh_w16_schwarzschildHorizonRadius theta_g) ^ 2) ∧
+    bh_w20_lensingSolidAngleExcessCoeff (bh_val_m87_theta_g : ℝ) = 8303 / 25 ∧
+    bh_w20_lensingSolidAngleExcessCoeff (sgra_theta_g : ℝ) = 38663 / 64 ∧
+    bh_w7_inferredThetaG (m87_shadow_diameter.value : ℝ) ∈
+      Set.Icc (404 / 100 : ℝ) (405 / 100) ∧
+    |bh_w7_inferredThetaG (m87_shadow_diameter.value : ℝ) - (bh_val_m87_theta_g : ℝ)| ≤ 25 / 100 ∧
+    TestablePrediction.isConsistent (alpha := M87ShadowTest) ∧
+    TestablePrediction.isConsistent (alpha := SgrAShadowTest) ∧
+    TestablePrediction.isConsistent (alpha := M87MassTest) := by
+  have h1 : (5196 / 1000 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2 : Real.sqrt 27 < 5197 / 1000 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hpos : (0 : ℝ) < 2 * Real.sqrt 27 := by linarith [h1]
+  have hm87_inv : bh_w7_inferredThetaG (m87_shadow_diameter.value : ℝ) ∈
+      Set.Icc (404 / 100 : ℝ) (405 / 100) := by
+    unfold bh_w7_inferredThetaG
+    simp only [m87_shadow_diameter, Set.mem_Icc]
+    push_cast
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [h2]
+    · rw [div_le_iff₀ hpos]; linarith [h1]
+  refine ⟨?_, ?_, ?_, hm87_inv, ?_,
+    m87ShadowTest_consistent, sgrAShadowTest_consistent,
+    m87MassTest_consistent_with_estimate_bracket⟩
+  · intro theta_g
+    unfold bh_w20_lensingSolidAngleExcessCoeff bh_w16_shadowSolidAngleCoeff
+      bh_w16_schwarzschildHorizonRadius
+    exact ⟨by ring, by ring⟩
+  · unfold bh_w20_lensingSolidAngleExcessCoeff bh_w16_shadowSolidAngleCoeff
+      bh_w16_schwarzschildHorizonRadius
+    simp [bh_val_m87_theta_g]; norm_num
+  · unfold bh_w20_lensingSolidAngleExcessCoeff bh_w16_shadowSolidAngleCoeff
+      bh_w16_schwarzschildHorizonRadius
+    simp [sgra_theta_g]; norm_num
+  · rw [Set.mem_Icc] at hm87_inv
+    simp only [bh_val_m87_theta_g]
+    push_cast
+    rw [abs_le]
+    constructor <;> linarith [hm87_inv.1, hm87_inv.2]
+
 example : bh_w7_inferredThetaG (bh_val_kerrShadowDiameter 5.125) = 5.125 :=
   bh_w16_horizon_photon_sphere_hierarchy_and_sgra_inversion_matches_derived.2.1 5.125
 
 example : bh_w16_shadowSolidAngleCoeff (bh_val_m87_theta_g : ℝ) = 9747 / 25 :=
   bh_w16_shadow_solid_angle_scaling_and_mass_ratio_matches_derived.2.1
 
+example : bh_w20_schwarzschildIscoRadius (bh_val_m87_theta_g : ℝ) = 114 / 5 :=
+  bh_w20_isco_angular_radius_and_m87_sgra_hierarchy_matches_derived.2.1
+
 #check bh_w16_schwarzschildHorizonRadius
 #check bh_w16_shadowSolidAngleCoeff
+#check bh_w20_schwarzschildIscoRadius
+#check bh_w20_lensingSolidAngleExcessCoeff
 #check bh_w16_horizon_photon_sphere_hierarchy_and_sgra_inversion_matches_derived
 #check bh_w16_shadow_solid_angle_scaling_and_mass_ratio_matches_derived
+#check bh_w20_isco_angular_radius_and_m87_sgra_hierarchy_matches_derived
+#check bh_w20_shadow_solid_angle_difference_and_m87_central_thetag_residual_matches_derived
 
 assert_pure_kernel sgra_kerr_diameter_matches_derived
 assert_pure_kernel bh_val_m87_kerr_diameter_matches_derived
@@ -962,7 +1081,10 @@ assert_pure_kernel bh_w12_m87_mass_inversion_and_interval_enclosure_matches_deri
 assert_pure_kernel bh_w12_photon_sphere_lensing_factor_and_sgra_m87_separation_matches_derived
 assert_pure_kernel bh_w16_horizon_photon_sphere_hierarchy_and_sgra_inversion_matches_derived
 assert_pure_kernel bh_w16_shadow_solid_angle_scaling_and_mass_ratio_matches_derived
+assert_pure_kernel bh_w20_isco_angular_radius_and_m87_sgra_hierarchy_matches_derived
+assert_pure_kernel bh_w20_shadow_solid_angle_difference_and_m87_central_thetag_residual_matches_derived
 
 end PhysProof
+
 
 
