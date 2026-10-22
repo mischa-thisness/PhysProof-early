@@ -757,6 +757,84 @@ theorem landauer_ladder_s990_room_to_cryo_kBT_ratio_and_ml_headroom_matches_deri
 
 #check landauer_ladder_s990_room_to_cryo_kBT_ratio_and_ml_headroom_matches_derived
 
+/-- **Multi-bit `k_B T ln 2` scaling, 1 K / 300 K SI floor brackets, and Hong–Gaudenzi–Jun central gaps match derived Landauer bounds.**
+    1. For all `n m T : ℝ` with `0 < T`, the normalized `(n + m)`-bit Landauer floor ratio equals `n + m`;
+    2. Using `Real.log_two_gt_d9` and `Real.log_two_lt_d9`, the 1 K cryogenic Landauer floor
+       `(Awareness.kB_J_per_K : ℝ) * (10 : ℝ) ^ 23 * Real.log 2` lies in `[956 / 1000, 958 / 1000]`
+       (`0.957 × 10⁻²³ J`) and the 300 K room-temperature floor
+       `(Awareness.kB_J_per_K : ℝ) * 300 * (10 : ℝ) ^ 21 * Real.log 2` lies in `[2870 / 1000, 2872 / 1000]`
+       (`2.871 × 10⁻²¹ J`);
+    3. The central dissipation step from Gaudenzi (2018) to Hong (2016) is `17 / 20` and from Jun (2014)
+       to Hong (2016) is `1066 / 1000`, with all three ladder predictions consistent. -/
+theorem landauer_ladder_w20_n_bit_kBT_floor_and_hong_jun_gap_matches_derived :
+    (∀ n m T : ℝ, 0 < T →
+      ((n + m) * (Awareness.kB_J_per_K : ℝ) * T * Real.log 2) /
+        ((Awareness.kB_J_per_K : ℝ) * T * Real.log 2) = n + m) ∧
+    (Awareness.kB_J_per_K : ℝ) * (10 : ℝ) ^ (23 : ℕ) * Real.log 2 ∈
+      Set.Icc (956 / 1000 : ℝ) (958 / 1000) ∧
+    (Awareness.kB_J_per_K : ℝ) * 300 * (10 : ℝ) ^ (21 : ℕ) * Real.log 2 ∈
+      Set.Icc (2870 / 1000 : ℝ) (2872 / 1000) ∧
+    (landauer_hong2016_nanomagnet.value : ℝ) - (landauer_gaudenzi2018_fe8.value : ℝ) = 17 / 20 ∧
+    (landauer_hong2016_nanomagnet.value : ℝ) - (landauer_jun2014_asymptotic.value : ℝ) = 1066 / 1000 ∧
+    TestablePrediction.isConsistent (alpha := LandauerHong2016Test) ∧
+    TestablePrediction.isConsistent (alpha := LandauerJun2014AsymptoticTest) ∧
+    TestablePrediction.isConsistent (alpha := LandauerGaudenzi2018Test) := by
+  have hl := Real.log_two_gt_d9
+  have hu := Real.log_two_lt_d9
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    landauerHong2016Test_consistent,
+    landauerJun2014AsymptoticTest_consistent,
+    landauerGaudenzi2018Test_consistent⟩
+  · intro n m T hT
+    have hkB : (Awareness.kB_J_per_K : ℝ) ≠ 0 := by norm_num [Awareness.kB_J_per_K]
+    have hlog : Real.log 2 ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
+    have hTne : T ≠ 0 := ne_of_gt hT
+    field_simp
+  · simp only [Awareness.kB_J_per_K, Set.mem_Icc]
+    push_cast
+    constructor <;> linarith [hl, hu]
+  · simp only [Awareness.kB_J_per_K, Set.mem_Icc]
+    push_cast
+    constructor <;> linarith [hl, hu]
+  · norm_num [landauer_hong2016_nanomagnet, landauer_gaudenzi2018_fe8]
+  · norm_num [landauer_hong2016_nanomagnet, landauer_jun2014_asymptotic]
+
+#check landauer_ladder_w20_n_bit_kBT_floor_and_hong_jun_gap_matches_derived
+
+/-- **Normalized 1σ floor-excess Z-scores (`24/43`, `24/35`, `109/50`) and pairwise 1σ overlap witnesses match derived Landauer ladder.**
+    1. For any central ratio `q` and uncertainty `σ ≠ 0`, `((q + σ - 1) - (q - σ - 1)) / (2 * σ) = 1`;
+    2. The floor-excess-to-σ ratios `(value - 1) / uncertainty` equal `24 / 43` (Jun 2014),
+       `24 / 35` (Gaudenzi 2018), and `109 / 50 > 2` (Hong 2016), in strict ascending order;
+    3. The unit floor `1` belongs to `landauer_jun2014_asymptotic.interval ∩ landauer_gaudenzi2018_fe8.interval`
+       while `159 / 100` belongs to `landauer_gaudenzi2018_fe8.interval ∩ landauer_hong2016_nanomagnet.interval`,
+       with all three ladder predictions consistent. -/
+theorem landauer_ladder_w20_signal_to_noise_excess_and_overlap_window_matches_derived :
+    (∀ q σ : ℝ, σ ≠ 0 → ((q + σ - 1) - (q - σ - 1)) / (2 * σ) = 1) ∧
+    (landauer_jun2014_asymptotic.value - 1) / landauer_jun2014_asymptotic.uncertainty = 24 / 43 ∧
+    (landauer_gaudenzi2018_fe8.value - 1) / landauer_gaudenzi2018_fe8.uncertainty = 24 / 35 ∧
+    (landauer_hong2016_nanomagnet.value - 1) / landauer_hong2016_nanomagnet.uncertainty = 109 / 50 ∧
+    (1 : ℝ) ∈ landauer_jun2014_asymptotic.interval ∩ landauer_gaudenzi2018_fe8.interval ∧
+    (159 / 100 : ℝ) ∈ landauer_gaudenzi2018_fe8.interval ∩ landauer_hong2016_nanomagnet.interval ∧
+    TestablePrediction.isConsistent (alpha := LandauerHong2016Test) ∧
+    TestablePrediction.isConsistent (alpha := LandauerJun2014AsymptoticTest) ∧
+    TestablePrediction.isConsistent (alpha := LandauerGaudenzi2018Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    landauerHong2016Test_consistent,
+    landauerJun2014AsymptoticTest_consistent,
+    landauerGaudenzi2018Test_consistent⟩
+  · intro q σ hσ
+    field_simp
+    ring
+  · norm_num [landauer_jun2014_asymptotic]
+  · norm_num [landauer_gaudenzi2018_fe8]
+  · norm_num [landauer_hong2016_nanomagnet]
+  · simp [Measurement.interval, landauer_jun2014_asymptotic, landauer_gaudenzi2018_fe8,
+      Set.mem_Icc]; norm_num
+  · simp [Measurement.interval, landauer_gaudenzi2018_fe8, landauer_hong2016_nanomagnet,
+      Set.mem_Icc]; norm_num
+
+#check landauer_ladder_w20_signal_to_noise_excess_and_overlap_window_matches_derived
+
 /-! ## Guards
 
 Every theorem is sorry-free and rests on nothing but `propext`, `Classical.choice` and
@@ -789,6 +867,8 @@ assert_no_sorry gaudenzi2018_action_product_clears_ml_floor
 assert_no_sorry landauer_ladder_dimensions
 assert_no_sorry landauer_ladder_s990_overhead_excess_and_width_hierarchy_matches_derived
 assert_no_sorry landauer_ladder_s990_room_to_cryo_kBT_ratio_and_ml_headroom_matches_derived
+assert_no_sorry landauer_ladder_w20_n_bit_kBT_floor_and_hong_jun_gap_matches_derived
+assert_no_sorry landauer_ladder_w20_signal_to_noise_excess_and_overlap_window_matches_derived
 
 assert_pure_kernel landauer_ladder_floor_matches_derived
 assert_pure_kernel landauerAccounted_ratio_clears_floor
@@ -813,5 +893,7 @@ assert_pure_kernel gaudenzi2018_action_product_clears_ml_floor
 assert_pure_kernel landauer_ladder_dimensions
 assert_pure_kernel landauer_ladder_s990_overhead_excess_and_width_hierarchy_matches_derived
 assert_pure_kernel landauer_ladder_s990_room_to_cryo_kBT_ratio_and_ml_headroom_matches_derived
+assert_pure_kernel landauer_ladder_w20_n_bit_kBT_floor_and_hong_jun_gap_matches_derived
+assert_pure_kernel landauer_ladder_w20_signal_to_noise_excess_and_overlap_window_matches_derived
 
 end PhysProof
