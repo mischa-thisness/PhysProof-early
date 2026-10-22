@@ -199,6 +199,54 @@ theorem cas_fin_w1_negative_excursion_enclosure_matches_derived :
   rw [zero_amplitude_control.2.2, opposite_excursion_control.1, opposite_excursion_control.2.1]
   norm_num [Set.mem_Icc]
 
+/-- For any quadratic force `quadraticForce F0 g q z`, nonzero lever `b ≠ 0`,
+and nonzero angular excursion `x ≠ 0`, the normalized difference between the
+opposite one-sided secant gradients `(secant(-x) - secant(x)) / (b x)` recovers
+the exact second derivative `deriv (deriv (quadraticForce F0 g q z)) z = q`,
+evaluating to `2` on the populated control with `secantGradient = 9/10 ∈ [4/5, 1]`. -/
+theorem cas_fin_s991_secant_difference_recovers_curvature_matches_derived
+    (F0 g q z k b x : ℝ) (hb : b ≠ 0) (hx : x ≠ 0) :
+    (secantGradient (quadraticForce F0 g q z) k b z (-x) -
+      secantGradient (quadraticForce F0 g q z) k b z x) / (b * x) =
+      deriv (deriv (quadraticForce F0 g q z)) z ∧
+    deriv (deriv (quadraticForce 0 1 2 0)) 0 = 2 ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 10) ∈
+      Set.Icc (4 / 5 : ℝ) 1 := by
+  have hs1 := quadratic_secant F0 g q z k b x hb hx
+  have hs2 := quadratic_secant F0 g q z k b (-x) hb (neg_ne_zero.mpr hx)
+  have hcurv := quadratic_curvature F0 g q z z
+  have hbx : b * x ≠ 0 := mul_ne_zero hb hx
+  refine ⟨?_, quadratic_curvature 0 1 2 0 0, ?_⟩
+  · rw [hs1, hs2, hcurv]
+    field_simp [hbx]
+    ring
+  · rw [finite_motion_populated.2.2.2.2.1]
+    norm_num [Set.mem_Icc]
+
+/-- For any quadratic force `quadraticForce F0 g q z`, the sum of balanced torques
+at opposite excursions `±x` isolates the cubic-lever curvature bias `-q b³ x²`
+while their antisymmetric half-difference recovers the exact tangent restoring
+torque `stiffness k b g * x`, taking values `-1/50` and `3/10` at `x = 1/10`
+with `torque 4 1 0 (quadraticForce 0 1 2 0) (1/10) = -31/100 ∈ [-1/3, -3/10]`. -/
+theorem cas_fin_s991_lever_scaling_and_symmetric_torque_cancellation_matches_derived
+    (F0 g q z k b x : ℝ) :
+    torque k b z (quadraticForce F0 g q z) x +
+      torque k b z (quadraticForce F0 g q z) (-x) = -q * b ^ 3 * x ^ 2 ∧
+    (torque k b z (quadraticForce F0 g q z) (-x) -
+      torque k b z (quadraticForce F0 g q z) x) / 2 =
+      stiffness k b g * x ∧
+    torque 4 1 0 (quadraticForce 0 1 2 0) (1 / 10) +
+      torque 4 1 0 (quadraticForce 0 1 2 0) (-1 / 10) = -1 / 50 ∧
+    torque 4 1 0 (quadraticForce 0 1 2 0) (1 / 10) ∈
+      Set.Icc (-1 / 3 : ℝ) (-3 / 10) := by
+  refine ⟨?_, ?_,
+    by norm_num [torque, quadraticForce],
+    by norm_num [torque, quadraticForce, Set.mem_Icc]⟩
+  · unfold torque quadraticForce
+    ring
+  · unfold torque stiffness quadraticForce
+    ring
+
 #check tangent_gradient_interval
 #check casimir_secant_enclosure_matches_derived
 #check casimir_symmetric_gradient_matches_derived
@@ -206,6 +254,8 @@ theorem cas_fin_w1_negative_excursion_enclosure_matches_derived :
 #check cas_fin_w6_populated_margin_enclosure_matches_derived
 #check cas_fin_w1_torque_and_force_remainder_sharpness_matches_derived
 #check cas_fin_w1_negative_excursion_enclosure_matches_derived
+#check cas_fin_s991_secant_difference_recovers_curvature_matches_derived
+#check cas_fin_s991_lever_scaling_and_symmetric_torque_cancellation_matches_derived
 example : (0 : ℝ) < 1/10 := by norm_num
 assert_pure_kernel amplitude_gradient_bound
 assert_pure_kernel tangent_gradient_interval
@@ -220,5 +270,7 @@ assert_pure_kernel cas_fin_w6_quadratic_secant_midpoint_matches_derived
 assert_pure_kernel cas_fin_w6_populated_margin_enclosure_matches_derived
 assert_pure_kernel cas_fin_w1_torque_and_force_remainder_sharpness_matches_derived
 assert_pure_kernel cas_fin_w1_negative_excursion_enclosure_matches_derived
+assert_pure_kernel cas_fin_s991_secant_difference_recovers_curvature_matches_derived
+assert_pure_kernel cas_fin_s991_lever_scaling_and_symmetric_torque_cancellation_matches_derived
 
 end PhysProof.CasimirFiniteMotionBridge

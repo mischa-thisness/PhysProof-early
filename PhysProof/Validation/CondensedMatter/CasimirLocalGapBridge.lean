@@ -173,6 +173,61 @@ theorem cas_loc_w1_barrier_endpoint_enclosure_matches_derived :
   unfold energy
   linarith
 
+/-- Session 991 Wave 13: The Casimir inverse-cube force `F(d) = γ / d³` satisfies
+    exact Euler homogeneity identities `d · F'(d) = -3 · F(d)` and
+    `d² · F''(d) = 12 · F(d)` for every positive separation `d > 0`, while the
+    slab curvature majorant `inverseCubeCurvature 1 (9/5) = 2500 / 3969` exceeds
+    the equilibrium curvature `|F''(2)| = 3/8` by the exact fifth-power amplification
+    ratio `(10 / 9)^5 = 100000 / 59049` and lies in `[3/5, 2/3]`. -/
+theorem cas_loc_s991_inverse_cube_euler_homogeneity_and_slab_ratio_matches_derived :
+    (∀ γ d : ℝ, 0 < d →
+      d * deriv (inverseCube γ) d = -3 * inverseCube γ d ∧
+      d ^ 2 * deriv (deriv (inverseCube γ)) d = 12 * inverseCube γ d) ∧
+    inverseCubeCurvature 1 (9 / 5) / |deriv (deriv (inverseCube 1)) 2| = (10 / 9 : ℝ) ^ 5 ∧
+    inverseCubeCurvature 1 (9 / 5) ∈ Set.Icc (3 / 5 : ℝ) (2 / 3) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro γ d hd
+    have hne : d ≠ 0 := ne_of_gt hd
+    have hd1 : deriv (inverseCube γ) d = 3 * γ / d ^ 4 := (inverseCube_derivative γ d hne).deriv
+    have hd2 : deriv (deriv (inverseCube γ)) d = -12 * γ / d ^ 5 := inverseCube_second γ d hd
+    rw [hd1, hd2, inverseCube]
+    constructor
+    · field_simp [hne]
+    · field_simp [hne]
+  · have hc2 : deriv (deriv (inverseCube 1)) 2 = (-3 / 8 : ℝ) := by
+      have h2 := inverseCube_second 1 2 (by norm_num)
+      linarith
+    rw [hc2, inverseCubeCurvature]
+    norm_num
+  · rw [inverseCubeCurvature]
+    constructor <;> norm_num
+
+/-- Session 991 Wave 13: Tightening the local slab radius to `δ = 1/5` around `g = 2`
+    yields slab curvature `inverseCubeCurvature 1 (2 - 1/5) = 12500 / 19683`, so at
+    displacement `x = 1/10` the cubic Taylor remainder of the nonlinear Casimir
+    potential is bounded by `budget (inverseCubeCurvature 1 (2 - 1/5)) 1 (1/10) = 25 / 236196`,
+    enclosing `potential (51/16) 1 2 (inverseCube 1) (1/10)` within
+    `[3/200 - 25/236196, 3/200 + 25/236196]` strictly tighter than `budget 1 1 (1/10) = 1/6000`. -/
+theorem cas_loc_s991_sharp_slab_budget_and_potential_enclosure_matches_derived :
+    budget (inverseCubeCurvature 1 (2 - 1 / 5)) 1 (1 / 10) = (25 / 236196 : ℝ) ∧
+    |potential (51 / 16) 1 2 (inverseCube 1) (1 / 10) - 3 / 200| ≤ 25 / 236196 ∧
+    potential (51 / 16) 1 2 (inverseCube 1) (1 / 10) ∈
+      Set.Icc (3 / 200 - 25 / 236196 : ℝ) (3 / 200 + 25 / 236196) ∧
+    (25 / 236196 : ℝ) < budget 1 1 (1 / 10) := by
+  have hbud : budget (inverseCubeCurvature 1 (2 - 1 / 5)) 1 (1 / 10) = (25 / 236196 : ℝ) := by
+    norm_num [budget, inverseCubeCurvature]
+  have herr := inverseCube_potential_error 1 (51 / 16) 1 2 (1 / 5) (1 / 10)
+    (by norm_num) (by norm_num)
+  have hlin : stiffness (51 / 16) 1 (3 * 1 / 2 ^ 4) * (1 / 10) ^ 2 / 2 = (3 / 200 : ℝ) := by
+    norm_num [stiffness]
+  have hrhs : 2 * |(1 : ℝ)| * |(1 : ℝ)| ^ 3 * |1 / 10| ^ 3 / (2 - |1| * (1 / 5)) ^ 5 =
+      (25 / 236196 : ℝ) := by
+    norm_num
+  rw [hlin, hrhs] at herr
+  have hbounds := abs_le.mp herr
+  refine ⟨hbud, herr, ⟨by linarith [hbounds.1], by linarith [hbounds.2]⟩, ?_⟩
+  norm_num [budget]
+
 #check certified_inverse_cube_solution
 #check center_curvature_fails
 #check casimir_inverse_cube_barrier_matches_derived
@@ -181,6 +236,8 @@ theorem cas_loc_w1_barrier_endpoint_enclosure_matches_derived :
 #check cas_loc_w7_potential_error_and_center_curvature_matches_derived
 #check cas_loc_w1_inverse_cube_derivatives_and_curvature_matches_derived
 #check cas_loc_w1_barrier_endpoint_enclosure_matches_derived
+#check cas_loc_s991_inverse_cube_euler_homogeneity_and_slab_ratio_matches_derived
+#check cas_loc_s991_sharp_slab_budget_and_potential_enclosure_matches_derived
 assert_pure_kernel populated_local_criterion
 assert_pure_kernel certified_inverse_cube_solution
 assert_pure_kernel center_curvature_fails
@@ -191,5 +248,7 @@ assert_pure_kernel cas_loc_w7_energy_below_potential_barriers_matches_derived
 assert_pure_kernel cas_loc_w7_potential_error_and_center_curvature_matches_derived
 assert_pure_kernel cas_loc_w1_inverse_cube_derivatives_and_curvature_matches_derived
 assert_pure_kernel cas_loc_w1_barrier_endpoint_enclosure_matches_derived
+assert_pure_kernel cas_loc_s991_inverse_cube_euler_homogeneity_and_slab_ratio_matches_derived
+assert_pure_kernel cas_loc_s991_sharp_slab_budget_and_potential_enclosure_matches_derived
 
 end PhysProof.CasimirLocalGapBridge
