@@ -1,0 +1,213 @@
+{
+  "source_commit": "eff4942efa8a36ba62c3898bb9ce037f12cc6ca3",
+  "recorded_utc": "2026-10-22T03:59:29.913487+00:00",
+  "source_inputs": 885,
+  "source_hash_or_mtime_changes_after_producers": [],
+  "axiom_count": 115,
+  "atlas_hash": "3ff00b6bac55",
+  "atlas_nodes": 24916,
+  "artifacts": {
+    "scratch/payload.json": {
+      "sha256": "edbe7ad2725515552211e54bc90e35dcbacda01dca1eb3756b0e3af149a76798",
+      "bytes": 17283218
+    },
+    "scratch/source/dashboard/dist/index.js": {
+      "sha256": "c9e37fd72e8975b70621cbb61ce6be6237ad4e6e0d14170fad314f2100f77a9d",
+      "bytes": 17851810
+    },
+    "scratch/source/.proof-atlas/manifest.json": {
+      "sha256": "d5836ee56005042f7617fb13d42c3aac5c932402111a5bd43df01b74bd53361d",
+      "bytes": 173281
+    },
+    "scratch/source/.proof-atlas/atlas-3ff00b6bac55.bin.gz": {
+      "sha256": "6cdd940931d30d306a198f75883eaea452e67d71b1635e9f7a8a4f46625cee6b",
+      "bytes": 756030
+    },
+    "scratch/source/.axiom-closure-census.json": {
+      "sha256": "166e2422cba6f59d48510d14242498b25cb8087b56123f06d12cc8a6a9435851",
+      "bytes": 310665
+    },
+    "scratch/source/.axiom-closure-pure.json": {
+      "sha256": "24ce7c3c581123b2352061981dbb8d6ce9908c2559e68c5a8ea193f097fda251",
+      "bytes": 2199004
+    }
+  },
+  "browser_pass": true,
+  "browser_assertions": 74,
+  "local_url": "http://127.0.0.1:8802/",
+  "live_http_status": 200,
+  "local_only": true,
+  "published": false,
+  "independent_kernel_replay": false,
+  "retired_declarations": [
+    {
+      "name": "G\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3559,
+      "kind": "def",
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.G\u2082",
+        "index": 11565,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 3559,
+        "inspector_text": "G\u2082\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSOConnectivity.lean\n\u203a\nG\u2082\nSOURCE STATEMENT EXCERPT\ndef G\u2082 : Type\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe exceptional group G\u2082, constructed as all real linear automorphisms of the Cayley\u2013Dickson octonion algebra. The carrier no longer needs an axiom; the compact-simple Lie group property remains a separate obligation below.\nIN PLAIN LANGUAGE\nThink of a number like 12 that breaks into smaller factors versus a prime like 7 that does not. This file shows that the groups describing rotations in space and certain quantum symmetries are the **primes of symmetry**: they form one indivisible block that cannot be cleanly broken into smaller symmetry pieces. It also flags the one famous oddball \u2014 four-dimensional rotations \u2014 that *does* split into two, much like noting an exception to an otherwise clean rule.\nconfidence 76 \u00b7 fair analogy\nWhere this breaks: Prime/factoring captures 'no proper normal subgroups' but drops the continuous Lie-group and Lie-algebra machinery and blurs the algebraic PSU(n) case into the geometric SO(n) case.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n4 steps above bedrock \u00b7 height 1\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Algebra/LieGroup/SOConnectivity.lean:3559\nleans on it\n6 \u00b7 rests on 1 \u00b7 cites 0 bedrock constants\nextent\n4 source lines\nRESTS ON (1)\nAut\n11\nRESTED ON BY (6)\ninst Topological Space G\u2082\n0\ninst Group G\u2082\n0\ninst Compact Simple Lie Group G\u2082\n0\ninst T2 Space G\u2082\n0\ninst Is Topological Group G\u2082\n0\nG\u2082 nontrivial\n0\nPROVENANCE\nfile origin estimate\nsession 141\nfile last commit\n2026-10-22 02:52:58 UTC \u00b7 Construct octonion automorphisms and replace G2 data axioms\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "3559\ndef G\u2082 : Type := Octonion.Aut"
+    },
+    {
+      "name": "instGroupG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3569,
+      "kind": "def",
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.instGroupG\u2082",
+        "index": 11567,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 3569,
+        "inspector_text": "inst Group G\u2082\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSOConnectivity.lean\n\u203a\ninstGroupG\u2082\nSOURCE STATEMENT EXCERPT\n@[implicit_reducible] def instGroupG\u2082 : Group G\u2082\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nGroup operations are composition and inversion of octonion automorphisms.\nIN PLAIN LANGUAGE\nThink of a number like 12 that breaks into smaller factors versus a prime like 7 that does not. This file shows that the groups describing rotations in space and certain quantum symmetries are the **primes of symmetry**: they form one indivisible block that cannot be cleanly broken into smaller symmetry pieces. It also flags the one famous oddball \u2014 four-dimensional rotations \u2014 that *does* split into two, much like noting an exception to an otherwise clean rule.\nconfidence 76 \u00b7 fair analogy\nWhere this breaks: Prime/factoring captures 'no proper normal subgroups' but drops the continuous Lie-group and Lie-algebra machinery and blurs the algebraic PSU(n) case into the geometric SO(n) case.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n5 steps above bedrock \u00b7 height 0\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Algebra/LieGroup/SOConnectivity.lean:3569\nleans on it\n0 \u00b7 rests on 2 \u00b7 cites 2 bedrock constants\nextent\n2 source lines\nRESTS ON (2)\nAut\n11\nG\u2082\n6\nbedrock: Mathlib.Algebra, Group\nRESTED ON BY (0)\nnothing rests on it yet (a frontier statement)\nPROVENANCE\nfile origin estimate\nsession 141\nfile last commit\n2026-10-22 02:52:58 UTC \u00b7 Construct octonion automorphisms and replace G2 data axioms\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "3569\n@[implicit_reducible] def instGroupG\u2082 : Group G\u2082 := inferInstanceAs (Group Octonion.Aut)"
+    },
+    {
+      "name": "instTopologicalSpaceG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3563,
+      "kind": "def",
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.instTopologicalSpaceG\u2082",
+        "index": 11566,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 3563,
+        "inspector_text": "inst Topological Space G\u2082\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSOConnectivity.lean\n\u203a\ninstTopologicalSpaceG\u2082\nSOURCE STATEMENT EXCERPT\n@[implicit_reducible] def instTopologicalSpaceG\u2082 : TopologicalSpace G\u2082\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe canonical subspace topology from invertible continuous endomorphisms of the eight-dimensional real octonion space.\nIN PLAIN LANGUAGE\nThink of a number like 12 that breaks into smaller factors versus a prime like 7 that does not. This file shows that the groups describing rotations in space and certain quantum symmetries are the **primes of symmetry**: they form one indivisible block that cannot be cleanly broken into smaller symmetry pieces. It also flags the one famous oddball \u2014 four-dimensional rotations \u2014 that *does* split into two, much like noting an exception to an otherwise clean rule.\nconfidence 76 \u00b7 fair analogy\nWhere this breaks: Prime/factoring captures 'no proper normal subgroups' but drops the continuous Lie-group and Lie-algebra machinery and blurs the algebraic PSU(n) case into the geometric SO(n) case.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n5 steps above bedrock \u00b7 height 0\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Algebra/LieGroup/SOConnectivity.lean:3563\nleans on it\n0 \u00b7 rests on 2 \u00b7 cites 2 bedrock constants\nextent\n4 source lines\nRESTS ON (2)\nAut\n11\nG\u2082\n6\nbedrock: Mathlib.Topology, TopologicalSpace\nRESTED ON BY (0)\nnothing rests on it yet (a frontier statement)\nPROVENANCE\nfile origin estimate\nsession 141\nfile last commit\n2026-10-22 02:52:58 UTC \u00b7 Construct octonion automorphisms and replace G2 data axioms\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "3563\n@[implicit_reducible] def instTopologicalSpaceG\u2082 : TopologicalSpace G\u2082 :="
+    },
+    {
+      "name": "Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 148,
+      "kind": "def",
+      "source_sha256": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.Spin10",
+        "index": 11919,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 148,
+        "inspector_text": "Spin10\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSpin10Model.lean\n\u203a\nSpin10\nSOURCE STATEMENT EXCERPT\ndef Spin10 : Type\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nSpin(10), concretely the even Clifford spin group of the positive Euclidean quadratic form on `Fin 10 \u2192 \u211d`. The Clifford algebra is equipped with its canonical finite-dimensional real vector-space topology. Mathlib's Clifford conjugation negates vectors, so positive unit vectors enter this spin group in pairs; `EuclideanSpin.pair` verifies membership directly. This definition does not itself prove the covering map to SO(10) or the compact-simple properties assumed below. Reference: Lawson & Michelsohn, *Spin Geometry*, Ch. I.\nIN PLAIN LANGUAGE\nPicture a set of nesting gift boxes: the Standard Model box fits inside the SU(5) box, which fits inside the big **Spin(10)** box, and there are two routes inward that the file declares always end up in the exact same place. One special drawer inside holds a four-by-four grid of exactly sixteen slots (2\u2074 = 16) for one family of particles \u2014 and the highlighted sixteenth slot, the one that demands a right-handed neutrino, is what makes the set fit snugly. The large Spin(10) box now has a concrete Clifford-algebra construction, including its group operations and usual topology. The file also checks slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of machinery). Its compact-simple properties, the two routes, and their agreement remain assumptions; the sixteen slots alone do not construct a spinor representation.\nconfidence 80 \u00b7 strong analogy\nWhere this breaks: Nesting boxes suggest set containment, but the real relations are group embeddings (homomorphisms); the 4\u00d74 grid shows the proved count 2\u2074=16, not the 10+5bar+1 branching substructure.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n2 steps above bedrock \u00b7 height 4\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Physics/GUT/Spin10Model.lean:148\nleans on it\n15 \u00b7 rests on 1 \u00b7 cites 0 bedrock constants\nextent\n11 source lines\nRESTS ON (1)\nSpin\n9\nRESTED ON BY (15)\nincl SU5 Spin10\n4\nincl PS Spin10\n4\ninst Group\n1\ninst Topological Space\n1\ninst Compact Simple Lie Group\n1\ngrand unified proof spin10\n0\nmass gap universality\n0\ngrand unified proof spin10 unconditional\n0\nmass gap universality unconditional\n0\ninst Group Spin10\n0\ninst Topological Space Spin10\n0\nis Topological Group\n0\nshow all 15\nPROVENANCE\nfile origin estimate\nsession 87\nfile last commit\n2026-10-22 02:52:28 UTC \u00b7 Construct Spin10 from the Euclidean Clifford spin group\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "148\ndef Spin10 : Type := EuclideanSpin.Spin 10"
+    },
+    {
+      "name": "Spin10.instGroup",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 151,
+      "kind": "def",
+      "source_sha256": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.Spin10.instGroup",
+        "index": 11920,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 151,
+        "inspector_text": "inst Group\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSpin10Model.lean\n\u203a\ninstGroup\nSOURCE STATEMENT EXCERPT\n@[reducible] def Spin10.instGroup : Group Spin10\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe inherited Clifford spin-group law.\nIN PLAIN LANGUAGE\nPicture a set of nesting gift boxes: the Standard Model box fits inside the SU(5) box, which fits inside the big **Spin(10)** box, and there are two routes inward that the file declares always end up in the exact same place. One special drawer inside holds a four-by-four grid of exactly sixteen slots (2\u2074 = 16) for one family of particles \u2014 and the highlighted sixteenth slot, the one that demands a right-handed neutrino, is what makes the set fit snugly. The large Spin(10) box now has a concrete Clifford-algebra construction, including its group operations and usual topology. The file also checks slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of machinery). Its compact-simple properties, the two routes, and their agreement remain assumptions; the sixteen slots alone do not construct a spinor representation.\nconfidence 80 \u00b7 strong analogy\nWhere this breaks: Nesting boxes suggest set containment, but the real relations are group embeddings (homomorphisms); the 4\u00d74 grid shows the proved count 2\u2074=16, not the 10+5bar+1 branching substructure.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n3 steps above bedrock \u00b7 height 1\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Physics/GUT/Spin10Model.lean:151\nleans on it\n1 \u00b7 rests on 2 \u00b7 cites 2 bedrock constants\nextent\n2 source lines\nRESTS ON (2)\nSpin10\n15\nSpin\n9\nbedrock: Mathlib.Algebra, Group\nRESTED ON BY (1)\ninst Group Spin10\n0\nPROVENANCE\nfile origin estimate\nsession 87\nfile last commit\n2026-10-22 02:52:28 UTC \u00b7 Construct Spin10 from the Euclidean Clifford spin group\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "151\n@[reducible] def Spin10.instGroup : Group Spin10 := inferInstanceAs (Group (EuclideanSpin.Spin 10))"
+    },
+    {
+      "name": "Spin10.instTopologicalSpace",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 154,
+      "kind": "def",
+      "source_sha256": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.Spin10.instTopologicalSpace",
+        "index": 11921,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 154,
+        "inspector_text": "inst Topological Space\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSpin10Model.lean\n\u203a\ninstTopologicalSpace\nSOURCE STATEMENT EXCERPT\n@[reducible] def Spin10.instTopologicalSpace : TopologicalSpace Spin10\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe topology induced by the canonical finite-dimensional Clifford topology.\nIN PLAIN LANGUAGE\nPicture a set of nesting gift boxes: the Standard Model box fits inside the SU(5) box, which fits inside the big **Spin(10)** box, and there are two routes inward that the file declares always end up in the exact same place. One special drawer inside holds a four-by-four grid of exactly sixteen slots (2\u2074 = 16) for one family of particles \u2014 and the highlighted sixteenth slot, the one that demands a right-handed neutrino, is what makes the set fit snugly. The large Spin(10) box now has a concrete Clifford-algebra construction, including its group operations and usual topology. The file also checks slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of machinery). Its compact-simple properties, the two routes, and their agreement remain assumptions; the sixteen slots alone do not construct a spinor representation.\nconfidence 80 \u00b7 strong analogy\nWhere this breaks: Nesting boxes suggest set containment, but the real relations are group embeddings (homomorphisms); the 4\u00d74 grid shows the proved count 2\u2074=16, not the 10+5bar+1 branching substructure.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n3 steps above bedrock \u00b7 height 1\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Physics/GUT/Spin10Model.lean:154\nleans on it\n1 \u00b7 rests on 2 \u00b7 cites 2 bedrock constants\nextent\n3 source lines\nRESTS ON (2)\nSpin10\n15\nSpin\n9\nbedrock: Mathlib.Topology, TopologicalSpace\nRESTED ON BY (1)\ninst Topological Space Spin10\n0\nPROVENANCE\nfile origin estimate\nsession 87\nfile last commit\n2026-10-22 02:52:28 UTC \u00b7 Construct Spin10 from the Euclidean Clifford spin group\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "154\n@[reducible] def Spin10.instTopologicalSpace : TopologicalSpace Spin10 :="
+    },
+    {
+      "name": "freeScalarField_poincareRep_mul_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1605,
+      "kind": "theorem",
+      "source_sha256": "b1c99046a34e542ab7c85f1795b55e1a3daccdb110bdeab7636c3c817bec04a1",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_poincareRep_mul_axiom",
+        "index": 5334,
+        "kind": 0,
+        "status": 7,
+        "trust": 1,
+        "line": 1605,
+        "inspector_text": "free Scalar Field poincare Rep mul axiom\nstatement\nproved, resting on project assumptions\ntheorem\n\u00d7\nAtlas\n\u203a\nQuantum Field Theory\n\u203a\nScalarField.lean\n\u203a\nfreeScalarField_poincareRep_mul_axiom\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem\u2019s hypotheses still apply.\nloading\u2026\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nloading\u2026\nIN PLAIN LANGUAGE\nloading\u2026\nHONESTY\nstatus\nproved, resting on project assumptions (carries axiom)\ntrust\nL2 Mathlib debt\nPOSITION\ndepth\n37 steps above bedrock \u00b7 height 4\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarField.lean:1605\nleans on it\n2 \u00b7 rests on 14 \u00b7 cites 5 bedrock constants\nextent\n18 source lines\nRESTS ON (14)\nvacuum\n67\nOne Particle Space\n51\nsegal Field Fn\n35\nPoincare Cover\n30\npoincare Act Test Fn\n22\nscalar FPDomain\n21\nvacuum mem finite Particle\n9\nfree Scalar Field poincare Rep axiom\n9\nfree Scalar Field vacuum invariant axiom\n4\nfree Scalar Field covariance axiom\n4\npoincare Act Test Fn mul\n3\nsegal Field Fn mem fp\n3\nshow all 14\nbedrock: Mathlib.Data, Init, Real, Set, Unit.unit\nRESTED ON BY (2)\nfree Scalar Field\n6\nfree Scalar Field poincare Rep one axiom\n1\nPROVENANCE\nfile origin estimate\nsession 1\nfile last commit\ncommit provenance not recorded\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "1605\nprivate theorem freeScalarField_poincareRep_mul_axiom (m : \u211d) (hm : 0 < m) :"
+    },
+    {
+      "name": "freeScalarField_poincareRep_domain_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1628,
+      "kind": "theorem",
+      "source_sha256": "b1c99046a34e542ab7c85f1795b55e1a3daccdb110bdeab7636c3c817bec04a1",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_poincareRep_domain_axiom",
+        "index": 5335,
+        "kind": 0,
+        "status": 7,
+        "trust": 1,
+        "line": 1628,
+        "inspector_text": "free Scalar Field poincare Rep domain axiom\nstatement\nproved, resting on project assumptions\ntheorem\n\u00d7\nAtlas\n\u203a\nQuantum Field Theory\n\u203a\nScalarField.lean\n\u203a\nfreeScalarField_poincareRep_domain_axiom\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem\u2019s hypotheses still apply.\nprivate theorem freeScalarField_poincareRep_domain_axiom (m : \u211d) (hm : 0 < m) : \u2200 (g : PoincareCover) (x : ScalarFockSpace m hm), x \u2208 scalarFPDomain m hm \u2192 freeScalarField_poincareRep_axiom m hm g x \u2208 scalarFPDomain m hm\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\n**Redundant axiom retired (2026-10-21):** covariance maps a finite field word to a word of the same length. The closure of the bounded-length span is exactly the completed finite-sector cutoff. Boundedness of the opaque representation therefore extends this invariance to every finite-particle vector. Only covariance and vacuum invariance remain as model assumptions; neither multiplication nor domain invariance is assumed in the proof. This is the exact s904 domain statement, preserving the genuine finite-particle domain introduced there.\nIN PLAIN LANGUAGE\nThis file is the rulebook for the simplest imaginable quantum instrument \u2014 one that plays a single kind of note and only ever adds or removes whole copies of it. It proves the clean parts: above an empty vacuum, every allowed energy sits on a ladder that starts no lower than a fixed minimum heft m, leaving a forbidden **mass gap** below it that energy can never dip into, and a basic two-note reading equals a tidy overlap count of the input signals. The trickier rules \u2014 how the instrument behaves when you move or spin the whole laboratory \u2014 are still written down as assumptions to be earned later, so the headline 'gap equals m' result is stated as a recipe that waits on those pieces.\nconfidence 68 \u00b7 fair analogy\nWhere this breaks: The discrete level-ticks read as a quantized ladder, but the real spectrum above m is a continuum [m,\u221e), and the picture cannot show the continuum of momentum states or the line between the proved energy-floor backbone and the still-conditional 'gap equals m' headline.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\nproved, resting on project assumptions (carries axiom)\ntrust\nL2 Mathlib debt\naxiom closure\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom\nPOSITION\ndepth\n37 steps above bedrock \u00b7 height 3\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarField.lean:1628\nleans on it\n1 \u00b7 rests on 18 \u00b7 cites 14 bedrock constants\nextent\n33 source lines\nRESTS ON (18)\nvacuum\n67\nOne Particle Space\n51\nScalar Fock Space\n47\nmass Shell Restriction\n42\nsegal Field Fn\n35\nPoincare Cover\n30\npoincare Act Test Fn\n22\nscalar FPDomain\n21\nsegal Word Span LE\n11\nvacuum mem finite Particle\n9\nfree Scalar Field poincare Rep axiom\n9\nmass Shell Restriction dense span\n4\nshow all 18\nbedrock: Mathlib.Data, Init, Real, Mathlib.Topology, rfl, Mathlib.LinearAlgebra, Iff.mpr, Set \u2026\nRESTED ON BY (1)\nfree Scalar Field\n6\nPROVENANCE\nfile origin estimate\nsession 1\nfile last commit\n2026-10-22 03:42:01 UTC \u00b7 Prove scalar Poincare unitarity from reversible covariance\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "1628\nprivate theorem freeScalarField_poincareRep_domain_axiom (m : \u211d) (hm : 0 < m) :"
+    },
+    {
+      "name": "freeScalarField_poincareRep_unitary_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1550,
+      "kind": "theorem",
+      "source_sha256": "b1c99046a34e542ab7c85f1795b55e1a3daccdb110bdeab7636c3c817bec04a1",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_poincareRep_unitary_axiom",
+        "index": 5333,
+        "kind": 0,
+        "status": 7,
+        "trust": 1,
+        "line": 1550,
+        "inspector_text": "free Scalar Field poincare Rep unitary axiom\nstatement\nproved, resting on project assumptions\ntheorem\n\u00d7\nAtlas\n\u203a\nQuantum Field Theory\n\u203a\nScalarField.lean\n\u203a\nfreeScalarField_poincareRep_unitary_axiom\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem\u2019s hypotheses still apply.\nprivate theorem freeScalarField_poincareRep_unitary_axiom (m : \u211d) (hm : 0 < m) : \u2200 (g : PoincareCover) (x y : ScalarFockSpace m hm), @inner \u2102 (ScalarFockSpace m hm) _ (freeScalarField_poincareRep_axiom m hm g x) (freeScalarField_poincareRep_axiom m hm g y) = @inner \u2102 (ScalarFockSpace m hm) _ x y\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\n**Redundant axiom retired (2026-10-21):** bounded covariance and vacuum invariance for a Poincar\u00e9 transformation and its inverse force an isometric one-particle action. The actual Fock pure-tensor contractions and their dense complex span then give inner-product preservation on the whole Fock space. This preserves the exact historical statement and uses neither the former unitarity axiom nor the multiplication or domain-invariance theorems. The opaque maps, covariance and vacuum-invariance assumptions remain.\nIN PLAIN LANGUAGE\nThis file is the rulebook for the simplest imaginable quantum instrument \u2014 one that plays a single kind of note and only ever adds or removes whole copies of it. It proves the clean parts: above an empty vacuum, every allowed energy sits on a ladder that starts no lower than a fixed minimum heft m, leaving a forbidden **mass gap** below it that energy can never dip into, and a basic two-note reading equals a tidy overlap count of the input signals. The trickier rules \u2014 how the instrument behaves when you move or spin the whole laboratory \u2014 are still written down as assumptions to be earned later, so the headline 'gap equals m' result is stated as a recipe that waits on those pieces.\nconfidence 68 \u00b7 fair analogy\nWhere this breaks: The discrete level-ticks read as a quantized ladder, but the real spectrum above m is a continuum [m,\u221e), and the picture cannot show the continuum of momentum states or the line between the proved energy-floor backbone and the still-conditional 'gap equals m' headline.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\nproved, resting on project assumptions (carries axiom)\ntrust\nL2 Mathlib debt\naxiom closure\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom\nPOSITION\ndepth\n42 steps above bedrock \u00b7 height 4\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarField.lean:1550\nleans on it\n2 \u00b7 rests on 17 \u00b7 cites 12 bedrock constants\nextent\n40 source lines\nRESTS ON (17)\nBose Fock Space\n146\nSchwartz Space4\n103\nOne Particle Space\n51\nScalar Fock Space\n47\nsegal Field\n43\nmass Shell Restriction\n42\nfinite Particle\n31\nPoincare Cover\n30\npoincare Act Test Fn\n22\nfree Scalar Field poincare Rep axiom\n9\nmass Shell Restriction dense span\n4\nfree Scalar Field vacuum invariant axiom\n4\nshow all 17\nbedrock: Mathlib.Data, Init, Real, Mathlib.Analysis, Complex, Mathlib.Topology, Mathlib.LinearAlgebra, Iff.mpr \u2026\nRESTED ON BY (2)\nfree Scalar Field\n6\nfree Scalar Field poincare Rep one axiom\n1\nPROVENANCE\nfile origin estimate\nsession 1\nfile last commit\n2026-10-22 03:42:01 UTC \u00b7 Prove scalar Poincare unitarity from reversible covariance\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "1550\nprivate theorem freeScalarField_poincareRep_unitary_axiom (m : \u211d) (hm : 0 < m) :"
+    }
+  ],
+  "selected_surface_receipt": {
+    "verified": true,
+    "checked_at": "2026-10-22T03:50:58.257014+00:00",
+    "revision": "eff4942efa8a36ba62c3898bb9ce037f12cc6ca3",
+    "scope": "Local full wrapper build of nine axiom retirements, six data constructions and three covariance consequences; changed closure regenerated from genuinely retained prior project and Mathlib artifacts; not independent clean kernel replay",
+    "receipt": "https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/META/axiom-six-constructions-validation-2026-10-21/nine/full-build01-result.json"
+  }
+}
