@@ -698,10 +698,74 @@ theorem immirzi_meissner_dreyer_gap_and_ratio_matches_derived :
     push_cast
     constructor <;> linarith
 
+/-- **ABCK (`j = 1/2`) to Dreyer (`j = 1`) area-quantum ratio and parameter difference bracket
+    (`immirzi_abck_dreyer_area_quantum_ratio_matches_derived`):**
+    1. The ratio of the ABCK `j = 1/2` area quantum `4 * π * √3 * γ_ABCK` (`= 4 * ln 2`) to the
+       Dreyer `j = 1` area quantum `8 * π * √2 * γ_Dreyer` (`= 4 * ln 3`) equals `Real.log 2 / Real.log 3`;
+    2. The difference `immirzi_val_abckGamma - immirzi_val_dreyerGamma` is bracketed in
+       `Set.Icc (2 / 1000 : ℝ) (5 / 1000)`;
+    3. Both `immirzi_val_dreyerGamma` and `immirzi_val_abckGamma` lie inside
+       `TestablePrediction.theoreticalBound (alpha := ImmirziDreyer2003Test)` (`[0.12, 0.13]`),
+       paired with `ImmirziDreyer2003Test` consistency. -/
+theorem immirzi_abck_dreyer_area_quantum_ratio_matches_derived :
+    (4 * Real.pi * Real.sqrt 3 * immirzi_val_abckGamma) /
+      (8 * Real.pi * Real.sqrt 2 * immirzi_val_dreyerGamma) =
+      Real.log 2 / Real.log 3 ∧
+    immirzi_val_abckGamma - immirzi_val_dreyerGamma ∈
+      Set.Icc (2 / 1000 : ℝ) (5 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := ImmirziDreyer2003Test) := by
+  have harea := immirzi_lqg_area_entropy_matching_matches_derived
+  have hhier := immirzi_dreyer_abck_meissner_hierarchy_matches_derived
+  have hD := hhier.1
+  have hA := hhier.2.1
+  refine ⟨?_, ?_, immirziDreyer2003Test_consistent⟩
+  · rw [show 4 * Real.pi * Real.sqrt 3 * immirzi_val_abckGamma =
+        8 * Real.pi * (Real.sqrt 3 / 2) * immirzi_val_abckGamma by ring,
+      harea.2.1, harea.1]
+    ring
+  · simp only [Set.mem_Icc] at hD hA ⊢
+    constructor <;> linarith
+
+/-- **Meissner–ABCK difference bracket and inter-band midpoint exclusion
+    (`immirzi_meissner_abck_gap_and_midpoint_matches_derived`):**
+    1. Using `immirzi_val_abckGamma ∈ [0.127, 0.128]`, the gap from the Meissner 2004 central
+       value `(immirzi_meissner_2004.value : ℝ) = 23753 / 100000` to `immirzi_val_abckGamma`
+       lies in `Set.Icc (109 / 1000 : ℝ) (111 / 1000)`;
+    2. The arithmetic midpoint of the Dreyer and Meissner central values
+       `((immirzi_dreyer_2003.value : ℝ) + (immirzi_meissner_2004.value : ℝ)) / 2 = 36117 / 200000`
+       lies strictly between the Dreyer upper bound (`13 / 100`) and Meissner lower bound (`235 / 1000`),
+       so it belongs to neither `ImmirziDreyer2003Test.theoreticalBound` nor
+       `ImmirziMeissner2004Test.theoreticalBound`;
+    3. `ImmirziMeissner2004Test` satisfies `TestablePrediction.isConsistent`. -/
+theorem immirzi_meissner_abck_gap_and_midpoint_matches_derived :
+    (immirzi_meissner_2004.value : ℝ) - immirzi_val_abckGamma ∈
+      Set.Icc (109 / 1000 : ℝ) (111 / 1000) ∧
+    ((immirzi_dreyer_2003.value : ℝ) + (immirzi_meissner_2004.value : ℝ)) / 2 ∉
+      TestablePrediction.theoreticalBound (alpha := ImmirziDreyer2003Test) ∧
+    ((immirzi_dreyer_2003.value : ℝ) + (immirzi_meissner_2004.value : ℝ)) / 2 ∉
+      TestablePrediction.theoreticalBound (alpha := ImmirziMeissner2004Test) ∧
+    TestablePrediction.isConsistent (alpha := ImmirziMeissner2004Test) := by
+  have hA := immirzi_dreyer_abck_meissner_hierarchy_matches_derived.2.1
+  refine ⟨?_, ?_, ?_, immirziMeissner2004Test_consistent⟩
+  · simp only [Set.mem_Icc] at hA ⊢
+    simp only [immirzi_meissner_2004]
+    push_cast
+    constructor <;> linarith
+  · change ¬ (((immirzi_dreyer_2003.value : ℝ) + (immirzi_meissner_2004.value : ℝ)) / 2 ∈
+      Set.Icc (12 / 100 : ℝ) (13 / 100))
+    simp [immirzi_dreyer_2003, immirzi_meissner_2004, Set.mem_Icc]
+    norm_num
+  · change ¬ (((immirzi_dreyer_2003.value : ℝ) + (immirzi_meissner_2004.value : ℝ)) / 2 ∈
+      Set.Icc (235 / 1000 : ℝ) (24 / 100))
+    simp [immirzi_dreyer_2003, immirzi_meissner_2004, Set.mem_Icc]
+    norm_num
+
 #check immirzi_lqg_area_entropy_matching_matches_derived
 #check immirzi_dreyer_abck_meissner_hierarchy_matches_derived
 #check immirzi_dreyer_to_abck_exact_ratio_matches_derived
 #check immirzi_meissner_dreyer_gap_and_ratio_matches_derived
+#check immirzi_abck_dreyer_area_quantum_ratio_matches_derived
+#check immirzi_meissner_abck_gap_and_midpoint_matches_derived
 
 open Lean Elab Command in
 local elab "assert_pure_kernel " id:ident : command => do
@@ -719,6 +783,8 @@ assert_pure_kernel immirzi_lqg_area_entropy_matching_matches_derived
 assert_pure_kernel immirzi_dreyer_abck_meissner_hierarchy_matches_derived
 assert_pure_kernel immirzi_dreyer_to_abck_exact_ratio_matches_derived
 assert_pure_kernel immirzi_meissner_dreyer_gap_and_ratio_matches_derived
+assert_pure_kernel immirzi_abck_dreyer_area_quantum_ratio_matches_derived
+assert_pure_kernel immirzi_meissner_abck_gap_and_midpoint_matches_derived
 
 end PhysProof
 

@@ -1023,6 +1023,163 @@ example : bhshad_w12_squaredShadowDiameter_uas2 (sgra_theta_g : ℝ) = 45387 / 1
 #check bhshad_w12_fractional_deviation_and_unlensed_horizon_exclusion_matches_derived
 #check bhshad_w12_squared_shadow_diameter_exact_rational_matches_derived
 
+/-! ## Session 994: Empirically inferred Bardeen critical impact parameter and gravitational-lensing diameter/area excess derived bridges -/
+
+/-- **Empirically inferred dimensionless shadow-radius coefficient**
+    `b_inferred / (GM/c²) = d_obs / (2 θ_g)` from an observed ring diameter `d_obs`
+    and gravitational radius `θ_g` (both in `μas`). -/
+noncomputable def bhshad_w16_inferredBardeenCoeff (d_uas theta_g : ℝ) : ℝ :=
+  d_uas / (2 * theta_g)
+
+/-- **Gravitational-lensing angular diameter excess over the unlensed event horizon**
+    `Δd_lens(θ_g) = d_sh(θ_g) - 4 θ_g = (2√27 - 4) θ_g` (in `μas`). -/
+noncomputable def bhshad_w16_shadowExcessOverHorizon (theta_g : ℝ) : ℝ :=
+  bhshad_w7_kerrRingPrediction theta_g - bhshad_w12_unlensedHorizonDiameter theta_g
+
+/-- **Empirically inferred Bardeen shadow-radius coefficient (`d_obs / (2 θ_g)`) & EHT 1σ enclosure derived bridge
+    (`bhshad_w16_inferred_bardeen_coeff_and_eht_intervals_matches_derived`):**
+    1. For every `theta_g ≠ 0` and `d_obs : ℝ`,
+       `bhshad_w16_inferredBardeenCoeff (bhshad_w7_kerrRingPrediction theta_g) theta_g = bhshad_w7_bardeenCriticalImpact`
+       and `bhshad_w16_inferredBardeenCoeff d_obs theta_g = bhshad_w7_bardeenCriticalImpact * (1 + bhshad_w12_fractionalShadowDeviation d_obs theta_g)`;
+    2. At the central EHT ring measurements (`42 μas` at `θ_g = 3.8 μas` and `51.8 μas` at `θ_g = 5.125 μas`),
+       the inferred dimensionless shadow-radius coefficients are `105 / 19 ∈ [5.52, 5.53]` and `1036 / 205`,
+       while the 1σ Sgr A\* ring witness `d = 53.25 μas ∈ eht_sgr_a_2022_ring_diameter_uas.interval`
+       yields `213 / 41 ∈ kerr_shadow_radius_coefficient.interval` (`[5.191, 5.201]`);
+    3. Across the entire 1σ Sgr A\* ring interval `d ∈ eht_sgr_a_2022_ring_diameter_uas.interval` (`[49.5, 54.1] μas`),
+       `bhshad_w16_inferredBardeenCoeff d (sgra_theta_g : ℝ)` lies in `[198 / 41, 2164 / 410]`;
+    4. All three `TestablePrediction` instances (`KerrShadowCoefficientTest`, `EHTM872019Test`, `EHTSgrA2022Test`)
+       satisfy `TestablePrediction.isConsistent`. -/
+theorem bhshad_w16_inferred_bardeen_coeff_and_eht_intervals_matches_derived :
+    (∀ theta_g : ℝ, theta_g ≠ 0 →
+      bhshad_w16_inferredBardeenCoeff (bhshad_w7_kerrRingPrediction theta_g) theta_g =
+        bhshad_w7_bardeenCriticalImpact) ∧
+    (∀ d_obs theta_g : ℝ, theta_g ≠ 0 →
+      bhshad_w16_inferredBardeenCoeff d_obs theta_g =
+        bhshad_w7_bardeenCriticalImpact *
+          (1 + bhshad_w12_fractionalShadowDeviation d_obs theta_g)) ∧
+    bhshad_w16_inferredBardeenCoeff
+      (eht_m87_2019_ring_diameter_uas.value : ℝ) (m87_theta_g : ℝ) = 105 / 19 ∧
+    bhshad_w16_inferredBardeenCoeff
+      (eht_m87_2019_ring_diameter_uas.value : ℝ) (m87_theta_g : ℝ) ∈
+      Set.Icc (552 / 100 : ℝ) (553 / 100) ∧
+    bhshad_w16_inferredBardeenCoeff
+      (eht_sgr_a_2022_ring_diameter_uas.value : ℝ) (sgra_theta_g : ℝ) = 1036 / 205 ∧
+    ((5325 / 100 : ℝ) ∈ eht_sgr_a_2022_ring_diameter_uas.interval ∧
+      bhshad_w16_inferredBardeenCoeff (5325 / 100 : ℝ) (sgra_theta_g : ℝ) ∈
+        kerr_shadow_radius_coefficient.interval) ∧
+    (∀ d ∈ eht_sgr_a_2022_ring_diameter_uas.interval,
+      bhshad_w16_inferredBardeenCoeff d (sgra_theta_g : ℝ) ∈
+        Set.Icc (198 / 41 : ℝ) (2164 / 410)) ∧
+    TestablePrediction.isConsistent (alpha := KerrShadowCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := EHTM872019Test) ∧
+    TestablePrediction.isConsistent (alpha := EHTSgrA2022Test) := by
+  have hsqrt27_ne : Real.sqrt 27 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    kerrShadowCoefficientTest_consistent, ehtM872019Test_consistent, ehtSgrA2022Test_consistent⟩
+  · intro theta_g hne
+    unfold bhshad_w16_inferredBardeenCoeff bhshad_w7_kerrRingPrediction
+      bhshad_w7_shadowDiameterCoeff
+    field_simp [hne]
+  · intro d_obs theta_g hne
+    unfold bhshad_w16_inferredBardeenCoeff bhshad_w12_fractionalShadowDeviation
+      bhshad_w7_kerrRingPrediction bhshad_w7_shadowDiameterCoeff bhshad_w7_bardeenCriticalImpact
+    field_simp [hne, hsqrt27_ne]
+    ring
+  · unfold bhshad_w16_inferredBardeenCoeff
+    simp [eht_m87_2019_ring_diameter_uas, m87_theta_g]; norm_num
+  · unfold bhshad_w16_inferredBardeenCoeff
+    simp only [eht_m87_2019_ring_diameter_uas, m87_theta_g, Set.mem_Icc]
+    push_cast; constructor <;> norm_num
+  · unfold bhshad_w16_inferredBardeenCoeff
+    simp [eht_sgr_a_2022_ring_diameter_uas, sgra_theta_g]; norm_num
+  · unfold bhshad_w16_inferredBardeenCoeff
+    simp only [Measurement.interval, eht_sgr_a_2022_ring_diameter_uas,
+      kerr_shadow_radius_coefficient, sgra_theta_g, Set.mem_Icc]
+    push_cast; norm_num
+  · intro d hd
+    simp only [Measurement.interval, eht_sgr_a_2022_ring_diameter_uas,
+      sgra_theta_g, bhshad_w16_inferredBardeenCoeff, Set.mem_Icc] at hd ⊢
+    norm_num at hd ⊢
+    exact ⟨by linarith [hd.1], by linarith [hd.2]⟩
+
+/-- **Gravitational-lensing diameter excess (`(2√27 - 4) θ_g`) & `27/4` solid-angle area gain derived bridge
+    (`bhshad_w16_lensing_excess_over_horizon_and_area_gain_matches_derived`):**
+    1. For every `theta_g : ℝ`,
+       `bhshad_w12_unlensedHorizonDiameter theta_g + bhshad_w16_shadowExcessOverHorizon theta_g = bhshad_w7_kerrRingPrediction theta_g`,
+       and the squared shadow diameter satisfies the exact rational solid-angle magnification law
+       `bhshad_w12_squaredShadowDiameter_uas2 theta_g = (27 / 4) * (bhshad_w12_unlensedHorizonDiameter theta_g) ^ 2`;
+    2. For M87\* (`θ_g = 3.8 μas`), the lensing diameter excess `bhshad_w16_shadowExcessOverHorizon (m87_theta_g : ℝ)`
+       lies in `[24.28, 24.30] μas`, and for Sgr A\* (`θ_g = 5.125 μas`) it lies in `[32.75, 32.77] μas`;
+    3. In both sources, the gravitational-lensing excess exceeds the unlensed event-horizon diameter itself;
+    4. Both `EHTM872019Test` and `EHTSgrA2022Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem bhshad_w16_lensing_excess_over_horizon_and_area_gain_matches_derived :
+    (∀ theta_g : ℝ,
+      bhshad_w12_unlensedHorizonDiameter theta_g +
+        bhshad_w16_shadowExcessOverHorizon theta_g =
+        bhshad_w7_kerrRingPrediction theta_g ∧
+      bhshad_w12_squaredShadowDiameter_uas2 theta_g =
+        (27 / 4 : ℝ) * (bhshad_w12_unlensedHorizonDiameter theta_g) ^ 2) ∧
+    bhshad_w16_shadowExcessOverHorizon (m87_theta_g : ℝ) ∈
+      Set.Icc (2428 / 100 : ℝ) (2430 / 100) ∧
+    bhshad_w16_shadowExcessOverHorizon (sgra_theta_g : ℝ) ∈
+      Set.Icc (3275 / 100 : ℝ) (3277 / 100) ∧
+    bhshad_w12_unlensedHorizonDiameter (m87_theta_g : ℝ) <
+      bhshad_w16_shadowExcessOverHorizon (m87_theta_g : ℝ) ∧
+    bhshad_w12_unlensedHorizonDiameter (sgra_theta_g : ℝ) <
+      bhshad_w16_shadowExcessOverHorizon (sgra_theta_g : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := EHTM872019Test) ∧
+    TestablePrediction.isConsistent (alpha := EHTSgrA2022Test) := by
+  have h1 : (5196 / 1000 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2 : Real.sqrt 27 < 5197 / 1000 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have h108 := bhshad_w12_squared_shadow_diameter_exact_rational_matches_derived.1
+  have hm87_ex : bhshad_w16_shadowExcessOverHorizon (m87_theta_g : ℝ) ∈
+      Set.Icc (2428 / 100 : ℝ) (2430 / 100) := by
+    unfold bhshad_w16_shadowExcessOverHorizon bhshad_w7_kerrRingPrediction
+      bhshad_w7_shadowDiameterCoeff bhshad_w7_bardeenCriticalImpact
+      bhshad_w12_unlensedHorizonDiameter
+    simp only [m87_theta_g, Set.mem_Icc]
+    push_cast
+    constructor <;> linarith [h1, h2]
+  have hsgra_ex : bhshad_w16_shadowExcessOverHorizon (sgra_theta_g : ℝ) ∈
+      Set.Icc (3275 / 100 : ℝ) (3277 / 100) := by
+    unfold bhshad_w16_shadowExcessOverHorizon bhshad_w7_kerrRingPrediction
+      bhshad_w7_shadowDiameterCoeff bhshad_w7_bardeenCriticalImpact
+      bhshad_w12_unlensedHorizonDiameter
+    simp only [sgra_theta_g, Set.mem_Icc]
+    push_cast
+    constructor <;> linarith [h1, h2]
+  refine ⟨?_, hm87_ex, hsgra_ex, ?_, ?_, ehtM872019Test_consistent, ehtSgrA2022Test_consistent⟩
+  · intro theta_g
+    refine ⟨by unfold bhshad_w16_shadowExcessOverHorizon; ring, ?_⟩
+    rw [h108 theta_g]
+    unfold bhshad_w12_unlensedHorizonDiameter
+    ring
+  · rw [Set.mem_Icc] at hm87_ex
+    unfold bhshad_w12_unlensedHorizonDiameter
+    simp only [m87_theta_g] at hm87_ex ⊢
+    push_cast at hm87_ex ⊢
+    linarith [hm87_ex.1]
+  · rw [Set.mem_Icc] at hsgra_ex
+    unfold bhshad_w12_unlensedHorizonDiameter
+    simp only [sgra_theta_g] at hsgra_ex ⊢
+    push_cast at hsgra_ex ⊢
+    linarith [hsgra_ex.1]
+
+example : bhshad_w16_inferredBardeenCoeff
+    (eht_m87_2019_ring_diameter_uas.value : ℝ) (m87_theta_g : ℝ) = 105 / 19 :=
+  bhshad_w16_inferred_bardeen_coeff_and_eht_intervals_matches_derived.2.2.1
+
+example : bhshad_w12_squaredShadowDiameter_uas2 3.8 =
+    (27 / 4 : ℝ) * (bhshad_w12_unlensedHorizonDiameter 3.8) ^ 2 :=
+  (bhshad_w16_lensing_excess_over_horizon_and_area_gain_matches_derived.1 3.8).2
+
+#check bhshad_w16_inferredBardeenCoeff
+#check bhshad_w16_shadowExcessOverHorizon
+#check bhshad_w16_inferred_bardeen_coeff_and_eht_intervals_matches_derived
+#check bhshad_w16_lensing_excess_over_horizon_and_area_gain_matches_derived
+
 assert_pure_kernel kerr_shadow_coefficient_matches_derived
 assert_pure_kernel bh_shadow_m87_thetag_band_matches_derived
 assert_pure_kernel bh_shadow_sgra_thetag_co_lock_matches_derived
@@ -1030,6 +1187,9 @@ assert_pure_kernel bhshad_w7_bardeen_impact_and_m87_scale_matches_derived
 assert_pure_kernel bhshad_w7_sgra_thetag_sweep_and_nesting_matches_derived
 assert_pure_kernel bhshad_w12_fractional_deviation_and_unlensed_horizon_exclusion_matches_derived
 assert_pure_kernel bhshad_w12_squared_shadow_diameter_exact_rational_matches_derived
+assert_pure_kernel bhshad_w16_inferred_bardeen_coeff_and_eht_intervals_matches_derived
+assert_pure_kernel bhshad_w16_lensing_excess_over_horizon_and_area_gain_matches_derived
 
 end PhysProof
+
 

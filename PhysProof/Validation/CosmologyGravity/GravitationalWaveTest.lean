@@ -1070,6 +1070,138 @@ example : gw_w12_gw250114AreaRatio 240000 400000 = 5 / 3 :=
 #check gw_w12_gw150914_radiated_efficiency_and_hawking_margin_matches_derived
 #check gw_w12_gw250114_area_ratio_and_catalog_propagation_matches_derived
 
+/-! ## Session 994: GW150914 symmetric mass ratio / dimensionless area excess and GW250114 irreducible-mass ratio derived bridges -/
+
+/-- **Dimensionless binary symmetric mass ratio**
+    `ν(m₁, m₂) = m₁ m₂ / (m₁ + m₂)² ≤ 1 / 4`. -/
+noncomputable def gw_w16_symmetricMassRatio (m1 m2 : ℝ) : ℝ :=
+  (m1 * m2) / (m1 + m2) ^ 2
+
+/-- **Effective post-to-pre-merger irreducible-mass growth ratio**
+    `M_irr,f / M_irr,i = √(A_final / A_init)`. -/
+noncomputable def gw_w16_effectiveRemnantMassRatio (A_init A_final : ℝ) : ℝ :=
+  Real.sqrt (A_final / A_init)
+
+/-- **GW150914 symmetric mass ratio (`ν = m₁ m₂ / M²`) & normalized Bekenstein–Hawking area excess derived bridge
+    (`gw_w16_gw150914_symmetric_mass_ratio_and_squared_area_excess_matches_derived`):**
+    1. For every binary with `m₁ + m₂ ≠ 0`, the normalized initial squared-mass sum satisfies
+       `(m₁² + m₂²) / (m₁ + m₂)² = 1 - 2 * gw_w16_symmetricMassRatio m1 m2` and
+       `gw_w16_symmetricMassRatio m1 m2 ≤ 1 / 4`;
+    2. At the central GW150914 initial masses (`36 M_⊙, 29 M_⊙`),
+       `gw_w16_symmetricMassRatio 36 29 = 1044 / 4225 ∈ [0.247, 0.248]`, so
+       `(36² + 29²) / (36 + 29)² = 2137 / 4225`;
+    3. The normalized remnant squared mass `(gw_w12_retainedMassFraction 36 29 62.2)² = 96721 / 105625`
+       exceeds `2137 / 4225` by `43296 / 105625 ∈ [0.409, 0.410]`;
+    4. `GW150914PrimaryMassTest`, `GW150914SecondaryMassTest`, and `GW150914FinalMassTest`
+       satisfy `TestablePrediction.isConsistent`. -/
+theorem gw_w16_gw150914_symmetric_mass_ratio_and_squared_area_excess_matches_derived :
+    (∀ m1 m2 : ℝ, m1 + m2 ≠ 0 →
+      (m1 ^ 2 + m2 ^ 2) / (m1 + m2) ^ 2 = 1 - 2 * gw_w16_symmetricMassRatio m1 m2 ∧
+      gw_w16_symmetricMassRatio m1 m2 ≤ 1 / 4) ∧
+    gw_w16_symmetricMassRatio
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) = 1044 / 4225 ∧
+    gw_w16_symmetricMassRatio
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) ∈ Set.Icc (247 / 1000 : ℝ) (248 / 1000) ∧
+    (gw_w12_retainedMassFraction
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ)
+      (gw150914_final_mass.value : ℝ)) ^ 2 -
+      (1 - 2 * gw_w16_symmetricMassRatio
+        (gw150914_primary_initial_mass.value : ℝ)
+        (gw150914_secondary_initial_mass.value : ℝ)) = 43296 / 105625 ∧
+    (43296 / 105625 : ℝ) ∈ Set.Icc (409 / 1000 : ℝ) (410 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := GW150914PrimaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914SecondaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914FinalMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    gw150914PrimaryMassTest_consistent, gw150914SecondaryMassTest_consistent,
+    gw150914FinalMassTest_consistent⟩
+  · intro m1 m2 hne
+    unfold gw_w16_symmetricMassRatio
+    constructor
+    · field_simp [hne]; ring
+    · have hsq : 0 ≤ (m1 - m2) ^ 2 := sq_nonneg (m1 - m2)
+      have hden : 0 < (m1 + m2) ^ 2 := sq_pos_of_ne_zero hne
+      rw [div_le_iff₀ hden]
+      nlinarith [hsq]
+  · unfold gw_w16_symmetricMassRatio
+    simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass]
+    norm_num
+  · unfold gw_w16_symmetricMassRatio
+    simp only [gw150914_primary_initial_mass, gw150914_secondary_initial_mass, Set.mem_Icc]
+    push_cast; constructor <;> norm_num
+  · unfold gw_w12_retainedMassFraction gw_w16_symmetricMassRatio
+    simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass, gw150914_final_mass]
+    norm_num
+  · rw [Set.mem_Icc]; constructor <;> norm_num
+
+/-- **GW250114 effective irreducible-mass growth ratio (`√(A_final / A_init)`) & absolute area-gain derived bridge
+    (`gw_w16_gw250114_irreducible_mass_ratio_and_area_gain_matches_derived`):**
+    1. For every `A_init > 0` and `A_final ≥ 0`,
+       `(gw_w16_effectiveRemnantMassRatio A_init A_final) ^ 2 = gw_w12_gw250114AreaRatio A_init A_final`
+       and `(gw_w16_effectiveRemnantMassRatio A_init A_final) ^ 2 - 1 = gw_w7_relativeAreaGrowth A_init A_final`;
+    2. At the central GW250114 areas (`240000 km², 400000 km²`),
+       `gw_w16_effectiveRemnantMassRatio 240000 400000 = Real.sqrt (5 / 3) ∈ [1.29, 1.30]`;
+    3. Across the 1σ area box `Ai ∈ gw250114_initial_total_area.interval` and `Af ∈ gw250114_final_area.interval`,
+       the absolute horizon-area increase `Af - Ai` lies in `[96000, 224000] km²` and
+       `gw_w16_effectiveRemnantMassRatio Ai Af` lies in `[1.16, 1.43]`;
+    4. Both `GW250114InitialAreaTest` and `GW250114FinalAreaTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem gw_w16_gw250114_irreducible_mass_ratio_and_area_gain_matches_derived :
+    (∀ A_init A_final : ℝ, 0 < A_init → 0 ≤ A_final →
+      (gw_w16_effectiveRemnantMassRatio A_init A_final) ^ 2 =
+        gw_w12_gw250114AreaRatio A_init A_final ∧
+      (gw_w16_effectiveRemnantMassRatio A_init A_final) ^ 2 - 1 =
+        gw_w7_relativeAreaGrowth A_init A_final) ∧
+    gw_w16_effectiveRemnantMassRatio
+      (gw250114_initial_total_area.value : ℝ) (gw250114_final_area.value : ℝ) ∈
+      Set.Icc (129 / 100 : ℝ) (130 / 100) ∧
+    (∀ Ai ∈ gw250114_initial_total_area.interval, ∀ Af ∈ gw250114_final_area.interval,
+      Af - Ai ∈ Set.Icc (96000 : ℝ) 224000 ∧
+      gw_w16_effectiveRemnantMassRatio Ai Af ∈ Set.Icc (116 / 100 : ℝ) (143 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := GW250114InitialAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114FinalAreaTest) := by
+  refine ⟨?_, ?_, ?_, gw250114InitialAreaTest_consistent, gw250114FinalAreaTest_consistent⟩
+  · intro A_init A_final hAi hAf
+    unfold gw_w16_effectiveRemnantMassRatio gw_w12_gw250114AreaRatio gw_w7_relativeAreaGrowth
+    have hq : 0 ≤ A_final / A_init := div_nonneg hAf (le_of_lt hAi)
+    rw [Real.sq_sqrt hq]
+    refine ⟨rfl, ?_⟩
+    have hne : A_init ≠ 0 := ne_of_gt hAi
+    field_simp [hne]
+  · unfold gw_w16_effectiveRemnantMassRatio
+    simp only [gw250114_initial_total_area, gw250114_final_area, Set.mem_Icc]
+    push_cast
+    constructor
+    · exact Real.le_sqrt_of_sq_le (by norm_num)
+    · rw [Real.sqrt_le_iff]; norm_num
+  · intro Ai hAi Af hAf
+    have hrat := gw_w12_gw250114_area_ratio_and_catalog_propagation_matches_derived.2.2.1 Ai hAi Af hAf
+    rw [gw_w12_gw250114AreaRatio, Set.mem_Icc] at hrat
+    simp only [Measurement.interval, gw250114_initial_total_area, gw250114_final_area,
+      gw_w16_effectiveRemnantMassRatio, Set.mem_Icc] at hAi hAf ⊢
+    push_cast at hAi hAf
+    refine ⟨⟨by linarith [hAi.2, hAf.1], by linarith [hAi.1, hAf.2]⟩, ?_, ?_⟩
+    · exact Real.le_sqrt_of_sq_le (by linarith [hrat.1])
+    · rw [Real.sqrt_le_iff]
+      exact ⟨by norm_num, by linarith [hrat.2]⟩
+
+example : gw_w16_symmetricMassRatio
+    (gw150914_primary_initial_mass.value : ℝ)
+    (gw150914_secondary_initial_mass.value : ℝ) = 1044 / 4225 :=
+  gw_w16_gw150914_symmetric_mass_ratio_and_squared_area_excess_matches_derived.2.1
+
+example : gw_w16_effectiveRemnantMassRatio
+    (gw250114_initial_total_area.value : ℝ) (gw250114_final_area.value : ℝ) ∈
+    Set.Icc (129 / 100 : ℝ) (130 / 100) :=
+  gw_w16_gw250114_irreducible_mass_ratio_and_area_gain_matches_derived.2.1
+
+#check gw_w16_symmetricMassRatio
+#check gw_w16_effectiveRemnantMassRatio
+#check gw_w16_gw150914_symmetric_mass_ratio_and_squared_area_excess_matches_derived
+#check gw_w16_gw250114_irreducible_mass_ratio_and_area_gain_matches_derived
+
 assert_pure_kernel gw250114_area_growth_matches_derived
 assert_pure_kernel gw170817_lightlike_speed_matches_derived
 assert_pure_kernel gw150914_mass_conservation_matches_derived
@@ -1077,6 +1209,9 @@ assert_pure_kernel gw_w7_gw150914_energy_budget_and_hawking_bound_matches_derive
 assert_pure_kernel gw_w7_gw250114_entropy_growth_and_dispersion_matches_derived
 assert_pure_kernel gw_w12_gw150914_radiated_efficiency_and_hawking_margin_matches_derived
 assert_pure_kernel gw_w12_gw250114_area_ratio_and_catalog_propagation_matches_derived
+assert_pure_kernel gw_w16_gw150914_symmetric_mass_ratio_and_squared_area_excess_matches_derived
+assert_pure_kernel gw_w16_gw250114_irreducible_mass_ratio_and_area_gain_matches_derived
 
 end PhysProof
+
 
