@@ -838,6 +838,65 @@ theorem chsh_corpus_diqkd_nodes_matches_derived :
 
 #check chsh_corpus_diqkd_nodes_matches_derived
 
+open scoped Kronecker Matrix Matrix.Norms.L2Operator in
+/-- **Derived subsystem su(2) commutators and event-ready matter-qubit margins.**
+    Connects the subsystem Pauli commutator factorizations
+    `A0 * A1 - A1 * A0 = (2 * Complex.I) • (σY ⊗ₖ 1)` (`A0A1_commutator`),
+    `B0 * B1 - B1 * B0 = (2 * Complex.I) • (1 ⊗ₖ σY)` (`B0B1_commutator`), and the
+    explicit squared CHSH identity `chshOp * chshOp = 4 + (4 : ℂ) • (σY ⊗ₖ σY)`
+    (`pauli_chsh_sq_explicit`) to the two event-ready loophole-free matter-qubit benchmarks
+    (`rosenfeld2017_chsh` and `hensen2016_chsh`), certifying exact 1σ excesses of
+    `47 / 250` and `17 / 100` above the classical LHV ceiling `2` inside `Set.Ioc 2 ‖chshOp‖`. -/
+theorem chsh_corpus_su2_commutators_and_matter_nodes_matches_derived :
+    PhysProof.Quantum.PauliCHSH.A0 * PhysProof.Quantum.PauliCHSH.A1 -
+      PhysProof.Quantum.PauliCHSH.A1 * PhysProof.Quantum.PauliCHSH.A0 =
+      (2 * Complex.I) • (PhysProof.Quantum.Pauli.σY ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) ∧
+    PhysProof.Quantum.PauliCHSH.B0 * PhysProof.Quantum.PauliCHSH.B1 -
+      PhysProof.Quantum.PauliCHSH.B1 * PhysProof.Quantum.PauliCHSH.B0 =
+      (2 * Complex.I) • ((1 : Matrix (Fin 2) (Fin 2) ℂ) ⊗ₖ PhysProof.Quantum.Pauli.σY) ∧
+    PhysProof.Quantum.PauliCHSH.chshOp * PhysProof.Quantum.PauliCHSH.chshOp =
+      4 + (4 : ℂ) • (PhysProof.Quantum.Pauli.σY ⊗ₖ PhysProof.Quantum.Pauli.σY) ∧
+    (rosenfeld2017_chsh.value : ℝ) - rosenfeld2017_chsh.uncertainty - 2 = 47 / 250 ∧
+    (hensen2016_chsh.value : ℝ) - hensen2016_chsh.uncertainty - 2 = 17 / 100 ∧
+    rosenfeld2017_chsh.consistentWith (Set.Ioc 2 ‖PhysProof.Quantum.PauliCHSH.chshOp‖) ∧
+    hensen2016_chsh.consistentWith (Set.Ioc 2 ‖PhysProof.Quantum.PauliCHSH.chshOp‖) := by
+  refine ⟨PhysProof.Quantum.PauliCHSH.A0A1_commutator,
+    PhysProof.Quantum.PauliCHSH.B0B1_commutator,
+    PhysProof.Quantum.PauliCHSH.pauli_chsh_sq_explicit,
+    by norm_num [rosenfeld2017_chsh],
+    by norm_num [hensen2016_chsh],
+    chshCorpus_window_matches_derived.2.2 rosenfeld2017_chsh (by simp [chshCorpus]),
+    chshCorpus_window_matches_derived.2.2 hensen2016_chsh (by simp [chshCorpus])⟩
+
+#check chsh_corpus_su2_commutators_and_matter_nodes_matches_derived
+
+open scoped Matrix.Norms.L2Operator in
+/-- **Derived dichotomic Pauli involutions and superconducting/trapped-ion margins.**
+    Connects the four dichotomic involution identities (`A0_sq`, `A1_sq`, `B0_sq`, `B1_sq`)
+    that discharge the hypotheses of `pauli_chsh_sq` to the BIG Bell Test superconducting-qubit
+    benchmark (`bbt2018_eth_chsh`) and the remote-Yb-ion benchmark (`matsukevich2008_chsh`),
+    certifying exact 1σ excesses of `1527 / 5000` and `3 / 20` above `2` and containment in
+    `Set.Ioc 2 ‖chshOp‖`. -/
+theorem chsh_corpus_involution_squares_and_solid_state_ion_matches_derived :
+    PhysProof.Quantum.PauliCHSH.A0 * PhysProof.Quantum.PauliCHSH.A0 = 1 ∧
+    PhysProof.Quantum.PauliCHSH.A1 * PhysProof.Quantum.PauliCHSH.A1 = 1 ∧
+    PhysProof.Quantum.PauliCHSH.B0 * PhysProof.Quantum.PauliCHSH.B0 = 1 ∧
+    PhysProof.Quantum.PauliCHSH.B1 * PhysProof.Quantum.PauliCHSH.B1 = 1 ∧
+    (bbt2018_eth_chsh.value : ℝ) - bbt2018_eth_chsh.uncertainty - 2 = 1527 / 5000 ∧
+    (matsukevich2008_chsh.value : ℝ) - matsukevich2008_chsh.uncertainty - 2 = 3 / 20 ∧
+    bbt2018_eth_chsh.consistentWith (Set.Ioc 2 ‖PhysProof.Quantum.PauliCHSH.chshOp‖) ∧
+    matsukevich2008_chsh.consistentWith (Set.Ioc 2 ‖PhysProof.Quantum.PauliCHSH.chshOp‖) := by
+  refine ⟨PhysProof.Quantum.PauliCHSH.A0_sq,
+    PhysProof.Quantum.PauliCHSH.A1_sq,
+    PhysProof.Quantum.PauliCHSH.B0_sq,
+    PhysProof.Quantum.PauliCHSH.B1_sq,
+    by norm_num [bbt2018_eth_chsh],
+    by norm_num [matsukevich2008_chsh],
+    chshCorpus_window_matches_derived.2.2 bbt2018_eth_chsh (by simp [chshCorpus]),
+    chshCorpus_window_matches_derived.2.2 matsukevich2008_chsh (by simp [chshCorpus])⟩
+
+#check chsh_corpus_involution_squares_and_solid_state_ion_matches_derived
+
 /-! ## Falsifier (Popper, modus tollens over the corpus)
 
 Any theory predicting that the corpus lies in the LHV band `[0, 2]` is refuted by
@@ -881,6 +940,8 @@ assert_no_sorry chsh_corpus_pauli_sq_window_matches_derived
 assert_no_sorry chsh_corpus_lhv_gap_matches_derived
 assert_no_sorry chsh_corpus_commutator_obstruction_matches_derived
 assert_no_sorry chsh_corpus_diqkd_nodes_matches_derived
+assert_no_sorry chsh_corpus_su2_commutators_and_matter_nodes_matches_derived
+assert_no_sorry chsh_corpus_involution_squares_and_solid_state_ion_matches_derived
 assert_no_sorry lhv_falsified_by_chsh_corpus
 
 assert_pure_kernel chshCorpus_in_window
@@ -909,6 +970,8 @@ assert_pure_kernel chsh_corpus_pauli_sq_window_matches_derived
 assert_pure_kernel chsh_corpus_lhv_gap_matches_derived
 assert_pure_kernel chsh_corpus_commutator_obstruction_matches_derived
 assert_pure_kernel chsh_corpus_diqkd_nodes_matches_derived
+assert_pure_kernel chsh_corpus_su2_commutators_and_matter_nodes_matches_derived
+assert_pure_kernel chsh_corpus_involution_squares_and_solid_state_ion_matches_derived
 assert_pure_kernel lhv_falsified_by_chsh_corpus
 
 end PhysProof

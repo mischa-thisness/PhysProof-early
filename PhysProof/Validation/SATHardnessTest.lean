@@ -961,11 +961,64 @@ theorem sat_hardness_unsat_descent_and_crossover_matches_derived :
    sat3_crossover_drifts_down,
    sat3_crossover_flattens⟩
 
+/-- **α = 6.0 first-moment bound, expected count ceiling, and empirical count ratios match derived values.**
+    Links the foundations first-moment inequality `satProb 60 360 ≤ 2^60 · (7/8)^360 < 2/1000`
+    at `(n, m) = (60, 360)` (`α = 6.0`, `first_moment_n60_alpha6`) to the 200-instance
+    expected count ceiling `200 * satProb 60 360 < 2/5`, the empirical fraction identity
+    `sat3_sat_count_n60_a426.value / 200 = sat3_sat_fraction_n60_a426.value` (`94/200 = 47/100`),
+    the `α = 5.5` count consistency with `[0, 16.81]`, and the observed zero count at `α = 6.0`. -/
+theorem sat_hardness_alpha60_first_moment_and_counts_matches_derived :
+    satProb 60 360 ≤ (2 : ℚ) ^ 60 * (7 / 8 : ℚ) ^ 360 ∧
+    satProb 60 360 < 2 / 1000 ∧
+    200 * satProb 60 360 < 2 / 5 ∧
+    sat3_sat_count_n60_a426.value / 200 = sat3_sat_fraction_n60_a426.value ∧
+    sat3_sat_count_n60_a55.consistentWith (Set.Icc (0 : ℝ) (1681 / 100)) ∧
+    sat3_sat_count_n60_a60.value = 0 := by
+  have hle : satProb 60 360 ≤ (2 : ℚ) ^ 60 * (7 / 8 : ℚ) ^ 360 :=
+    satProb_le 60 360 (by norm_num)
+  have hlt : satProb 60 360 < 2 / 1000 := lt_of_le_of_lt hle first_moment_n60_alpha6
+  refine ⟨hle, hlt, by linarith,
+          by unfold sat3_sat_count_n60_a426 sat3_sat_fraction_n60_a426; norm_num,
+          Measurement.consistentWith_Icc _ _ _
+            (by norm_num [sat3_sat_count_n60_a55])
+            (by norm_num [sat3_sat_count_n60_a55]),
+          rfl⟩
+
+/-- **Analytic first-moment threshold bracket, literature constant ordering, and P4 propagation refutation match derived bounds.**
+    Conjoins the rigorous Taylor/d9 bracket `5.19 < log 2 / log(8/7) < 5.20`
+    (`first_moment_constant_bracket`), the literature threshold ordering
+    `kkl_lower < mmz_cavity < dkmp_upper < first_moment_alpha` (`bracket_consistent`),
+    the P4 unit-propagation refutation `sat3_p4_refuted_on_propagations`, and the
+    `consistentWith` certificates of the three `n = 60` decision cells (`α = 3.0, 4.26, 6.0`). -/
+theorem sat_hardness_threshold_bracket_and_propagations_matches_derived :
+    ((519 / 100 : ℝ) < Real.log 2 / Real.log (8 / 7) ∧
+      Real.log 2 / Real.log (8 / 7) < 52 / 10) ∧
+    (kkl_lower < mmz_cavity ∧ mmz_cavity < dkmp_upper ∧ dkmp_upper < first_moment_alpha) ∧
+    sat3_median_propagations_n60_a426.value + sat3_median_propagations_n60_a426.uncertainty <
+      100 * (sat3_verifyCost 256 : ℚ) ∧
+    sat3_median_decisions_n60_a30.consistentWith (Set.Icc (0 : ℝ) 44) ∧
+    sat3_median_decisions_n60_a426.consistentWith (Set.Icc (34 : ℝ) 2000000) ∧
+    sat3_median_decisions_n60_a60.consistentWith (Set.Icc (13 : ℝ) 44) :=
+  ⟨first_moment_constant_bracket,
+   bracket_consistent,
+   sat3_p4_refuted_on_propagations,
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_median_decisions_n60_a30])
+     (by norm_num [sat3_median_decisions_n60_a30]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_median_decisions_n60_a426])
+     (by norm_num [sat3_median_decisions_n60_a426]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_median_decisions_n60_a60])
+     (by norm_num [sat3_median_decisions_n60_a60])⟩
+
 #check sat_hardness_first_moment_bound_matches_derived
 #check sat_hardness_verify_cost_asymmetry_matches_derived
 #check sat_hardness_phase_transition_profile_matches_derived
 #check sat_hardness_popper_cell_markov_matches_derived
 #check sat_hardness_unsat_descent_and_crossover_matches_derived
+#check sat_hardness_alpha60_first_moment_and_counts_matches_derived
+#check sat_hardness_threshold_bracket_and_propagations_matches_derived
 
 end PhysProof
 
@@ -998,6 +1051,8 @@ assert_no_sorry sat_hardness_verify_cost_asymmetry_matches_derived
 assert_no_sorry sat_hardness_phase_transition_profile_matches_derived
 assert_no_sorry sat_hardness_popper_cell_markov_matches_derived
 assert_no_sorry sat_hardness_unsat_descent_and_crossover_matches_derived
+assert_no_sorry sat_hardness_alpha60_first_moment_and_counts_matches_derived
+assert_no_sorry sat_hardness_threshold_bracket_and_propagations_matches_derived
 assert_pure_kernel sat3FirstMomentN60Test_consistent
 assert_pure_kernel sat3_bound_edge_is_theorem_backed
 assert_pure_kernel sat3_expected_count_n60_a55_lt
@@ -1024,5 +1079,7 @@ assert_pure_kernel sat_hardness_verify_cost_asymmetry_matches_derived
 assert_pure_kernel sat_hardness_phase_transition_profile_matches_derived
 assert_pure_kernel sat_hardness_popper_cell_markov_matches_derived
 assert_pure_kernel sat_hardness_unsat_descent_and_crossover_matches_derived
+assert_pure_kernel sat_hardness_alpha60_first_moment_and_counts_matches_derived
+assert_pure_kernel sat_hardness_threshold_bracket_and_propagations_matches_derived
 end PhysProof
 -- ============================================================

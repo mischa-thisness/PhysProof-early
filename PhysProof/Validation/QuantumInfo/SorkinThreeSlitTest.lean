@@ -413,6 +413,79 @@ theorem sorkin_three_quadratic_nonlinearity_exclusion_matches_derived :
 #check sorkin_three_calibrated_error_budget_matches_derived
 #check sorkin_three_quadratic_nonlinearity_exclusion_matches_derived
 
+/-- **Derived background-subtraction and shutter-context false-positive controls.**
+    Connects `Quantum.SorkinDetectorResponse.omitted_background_counterexample` and
+    `Quantum.SorkinDetectorResponse.shutter_context_counterexample` to both experimental
+    intervals:
+    (1) for `r = (ideal 1 1 1).affine 1 2`, the background-subtracted residual vanishes
+    (`r.residual = 0`) while the unsubtracted seven-term contrast is `2`, which is strictly
+    excluded from both `sorkin_kappa_kauten2017.interval` and `sorkin_kappa_sinha2010.interval`;
+    (2) for the shutter-context perturbation `r_ctx = { ideal 1 1 1 with abc := Complex.normSq ((2 : ℂ) + 1 + 1) }`,
+    `r_ctx.residual = 7` and `r_ctx.kappa = 7 / 6`, which is strictly excluded from both
+    `sorkin_kappa_kauten2017.interval` and `sorkin_kappa_sinha2010.interval`. -/
+theorem sorkin_three_background_and_shutter_controls_matches_derived :
+    ((Quantum.SorkinDetectorResponse.ideal 1 1 1).affine 1 2).residual = 0 ∧
+    (let r := (Quantum.SorkinDetectorResponse.ideal 1 1 1).affine 1 2
+     r.abc - r.ab - r.ac - r.bc + r.a + r.b + r.c = 2 ∧
+     (r.abc - r.ab - r.ac - r.bc + r.a + r.b + r.c) ∉ sorkin_kappa_kauten2017.interval ∧
+     (r.abc - r.ab - r.ac - r.bc + r.a + r.b + r.c) ∉ sorkin_kappa_sinha2010.interval) ∧
+    (let r_ctx := { Quantum.SorkinDetectorResponse.ideal 1 1 1 with
+        abc := Complex.normSq ((2 : ℂ) + 1 + 1) }
+     r_ctx.residual = 7 ∧
+     r_ctx.kappa = 7 / 6 ∧
+     r_ctx.kappa ∉ sorkin_kappa_kauten2017.interval ∧
+     r_ctx.kappa ∉ sorkin_kappa_sinha2010.interval) := by
+  have hbg := Quantum.SorkinDetectorResponse.omitted_background_counterexample
+  have hctx := Quantum.SorkinDetectorResponse.shutter_context_counterexample
+  refine ⟨hbg.1, ?_, ?_⟩
+  · dsimp only
+    refine ⟨hbg.2, ?_, ?_⟩
+    · rw [hbg.2]; norm_num [Measurement.interval, sorkin_kappa_kauten2017]
+    · rw [hbg.2]; norm_num [Measurement.interval, sorkin_kappa_sinha2010]
+  · dsimp only
+    refine ⟨hctx.1, hctx.2, ?_, ?_⟩
+    · rw [hctx.2]; norm_num [Measurement.interval, sorkin_kappa_kauten2017]
+    · rw [hctx.2]; norm_num [Measurement.interval, sorkin_kappa_sinha2010]
+
+/-- **Derived Sinha calibration error budget, sharp eight-error envelope, and interval nesting.**
+    (1) for every `a b c : ℂ`, `g d η : ℝ`, and `m : Readings` satisfying
+    `ErrorBounds ((ideal a b c).affine g d) m η` with `0 < m.pairScale` and
+    `8 * η / m.pairScale ≤ 55 / 10 ^ 4`, `m.kappa ∈ sorkin_kappa_sinha2010.interval` and
+    `m.kappa ∈ Set.Icc (-(1 : ℝ) / 40) (1 / 40)`;
+    (2) the eight-error envelope is attained on `r = (ideal 1 1 1).affine 1 2` at `η = 1 / 10`
+    (`error_bound_attained`), with `m.residual = 8 * (1 / 10)` and `m.pairScale = 24 / 5`;
+    (3) `sorkin_kappa_kauten2017.interval ⊆ sorkin_kappa_sinha2010.interval`. -/
+theorem sorkin_three_calibrated_sinha_and_sharp_envelope_matches_derived :
+    (∀ (a b c : ℂ) (g d η : ℝ) (m : Quantum.SorkinDetectorResponse.Readings),
+      Quantum.SorkinDetectorResponse.ErrorBounds
+        ((Quantum.SorkinDetectorResponse.ideal a b c).affine g d) m η →
+      0 < m.pairScale →
+      8 * η / m.pairScale ≤ 55 / 10 ^ 4 →
+      m.kappa ∈ sorkin_kappa_sinha2010.interval ∧
+      m.kappa ∈ Set.Icc (-(1 : ℝ) / 40) (1 / 40)) ∧
+    (let r := (Quantum.SorkinDetectorResponse.ideal 1 1 1).affine 1 2
+     let m : Quantum.SorkinDetectorResponse.Readings :=
+       ⟨19 / 10, 31 / 10, 31 / 10, 31 / 10, 59 / 10, 59 / 10, 59 / 10, 111 / 10⟩
+     Quantum.SorkinDetectorResponse.ErrorBounds r m (1 / 10) ∧
+     m.residual = 8 * (1 / 10) ∧
+     m.pairScale = 24 / 5) ∧
+    sorkin_kappa_kauten2017.interval ⊆ sorkin_kappa_sinha2010.interval := by
+  refine ⟨?_, Quantum.SorkinDetectorResponse.error_bound_attained, ?_⟩
+  · intro a b c g d η m h hδ hbudget
+    have hb := Quantum.SorkinDetectorResponse.calibrated_kappa_bound a b c g d η m h hδ
+    have hi := abs_le.mp (le_trans hb hbudget)
+    have hmem : m.kappa ∈ sorkin_kappa_sinha2010.interval := by
+      simp only [Measurement.interval, Set.mem_Icc]
+      norm_num [sorkin_kappa_sinha2010]
+      exact ⟨by linarith [hi.1], by linarith [hi.2]⟩
+    exact ⟨hmem, sorkinSinhaTest_consistent hmem⟩
+  · intro v hv
+    norm_num [Measurement.interval, sorkin_kappa_kauten2017, sorkin_kappa_sinha2010] at hv ⊢
+    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+
+#check sorkin_three_background_and_shutter_controls_matches_derived
+#check sorkin_three_calibrated_sinha_and_sharp_envelope_matches_derived
+
 end PhysProof
 
 assert_pure_kernel PhysProof.sorkin_affine_detector_in_recorded_intervals
@@ -421,3 +494,5 @@ assert_pure_kernel PhysProof.sorkin_three_sinha_matches_derived
 assert_pure_kernel PhysProof.sorkin_three_affine_detector_matches_derived
 assert_pure_kernel PhysProof.sorkin_three_calibrated_error_budget_matches_derived
 assert_pure_kernel PhysProof.sorkin_three_quadratic_nonlinearity_exclusion_matches_derived
+assert_pure_kernel PhysProof.sorkin_three_background_and_shutter_controls_matches_derived
+assert_pure_kernel PhysProof.sorkin_three_calibrated_sinha_and_sharp_envelope_matches_derived

@@ -325,11 +325,71 @@ theorem empirical_discharge_demo_critical_sigma_matches_derived :
           by unfold Measurement.withinBandQ demoMeasurement; norm_num,
           by unfold demoCertificate demoMeasurement; norm_num⟩
 
+/-- **Certificate slack-factor lower bound and demo 2-sigma enclosure match derived endpoints.**
+    Proves that every `c : EmpiricalDischarge claim` satisfies `0 < c.hi - c.lo` and
+    `1 ≤ c.slackFactor` (since its resolved 1σ interval sits inside `[c.lo, c.hi]`),
+    and that `demoMeasurement` has 2σ endpoints `101/50` (`2.02`) and `141/50` (`2.82`)
+    with `demoMeasurement.withinBandQ 2 2 3`. -/
+theorem empirical_discharge_slack_lower_bound_and_2sigma_demo_matches_derived :
+    (∀ {claim : ℚ → Prop} (c : EmpiricalDischarge claim),
+      0 < c.hi - c.lo ∧ 1 ≤ c.slackFactor) ∧
+    demoMeasurement.value - 2 * demoMeasurement.uncertainty = 101 / 50 ∧
+    demoMeasurement.value + 2 * demoMeasurement.uncertainty = 141 / 50 ∧
+    demoMeasurement.withinBandQ 2 2 3 := by
+  refine ⟨?_,
+          by unfold demoMeasurement; norm_num,
+          by unfold demoMeasurement; norm_num,
+          by unfold Measurement.withinBandQ demoMeasurement; norm_num⟩
+  intro claim c
+  have hband := c.evidence
+  unfold Measurement.withinBandQ at hband
+  have hpos : 0 < 2 * c.datum.uncertainty := by linarith [c.resolved]
+  have hle : 1 * (2 * c.datum.uncertainty) ≤ c.slackFactor * (2 * c.datum.uncertainty) := by
+    linarith [hband.1, hband.2, c.discriminating]
+  exact ⟨by linarith [hband.1, hband.2, c.resolved], le_of_mul_le_mul_right hle hpos⟩
+
+/-- **Convex 1-sigma claim interpolation, upper critical sigma, and anti-degeneracy witnesses match derived bounds.**
+    For every `c : EmpiricalDischarge claim` and `t ∈ [0, 1]`, the convex combination
+    `(1 - t) * (c.datum.value - c.datum.uncertainty) + t * (c.datum.value + c.datum.uncertainty)`
+    satisfies `claim`; for `demoCertificate`, the upper critical multiplier `k = 29/10`
+    hits the upper edge `3` (`value + (29/10) * uncertainty = 3`) while escaping the
+    lower edge (`¬ demoMeasurement.withinBandQ (29/10) 2 3`), alongside
+    `demoCertificate.not_vacuous` and `demoCertificate.notTheWindow`. -/
+theorem empirical_discharge_convex_claim_and_antidegeneracy_matches_derived :
+    (∀ {claim : ℚ → Prop} (c : EmpiricalDischarge claim) (t : ℚ),
+      0 ≤ t → t ≤ 1 →
+      claim ((1 - t) * (c.datum.value - c.datum.uncertainty) +
+             t * (c.datum.value + c.datum.uncertainty))) ∧
+    demoMeasurement.value + (29 / 10) * demoMeasurement.uncertainty = 3 ∧
+    ¬ demoMeasurement.withinBandQ (29 / 10) 2 3 ∧
+    (∃ q : ℚ, ¬ (2 ≤ q)) ∧
+    (∃ q : ℚ, (q < demoCertificate.lo ∨ demoCertificate.hi < q) ∧ 2 ≤ q) := by
+  refine ⟨?_,
+          by unfold demoMeasurement; norm_num,
+          by unfold Measurement.withinBandQ demoMeasurement; norm_num,
+          demoCertificate.not_vacuous,
+          demoCertificate.notTheWindow⟩
+  intro claim c t ht0 ht1
+  have hband := c.evidence
+  unfold Measurement.withinBandQ at hband
+  have hu : (0 : ℚ) ≤ c.datum.uncertainty := c.datum.uncertainty_nonneg
+  have hlo_t : 0 ≤ t * (2 * c.datum.uncertainty) := mul_nonneg ht0 (by linarith)
+  have hhi_t : 0 ≤ (1 - t) * (2 * c.datum.uncertainty) := mul_nonneg (by linarith) (by linarith)
+  have hid1 : (1 - t) * (c.datum.value - c.datum.uncertainty) +
+      t * (c.datum.value + c.datum.uncertainty) =
+      (c.datum.value - c.datum.uncertainty) + t * (2 * c.datum.uncertainty) := by ring
+  have hid2 : (1 - t) * (c.datum.value - c.datum.uncertainty) +
+      t * (c.datum.value + c.datum.uncertainty) =
+      (c.datum.value + c.datum.uncertainty) - (1 - t) * (2 * c.datum.uncertainty) := by ring
+  exact c.derivation _ (by linarith [hband.1, hlo_t, hid1]) (by linarith [hband.2, hhi_t, hid2])
+
 #check @empirical_discharge_window_consistency_matches_derived
 #check @empirical_discharge_k_sigma_monotonicity_matches_derived
 #check @empirical_discharge_demo_certificate_matches_derived
 #check @empirical_discharge_enclosure_monotonicity_matches_derived
 #check @empirical_discharge_demo_critical_sigma_matches_derived
+#check @empirical_discharge_slack_lower_bound_and_2sigma_demo_matches_derived
+#check @empirical_discharge_convex_claim_and_antidegeneracy_matches_derived
 
 end PhysProof
 
@@ -346,6 +406,8 @@ assert_no_sorry empirical_discharge_k_sigma_monotonicity_matches_derived
 assert_no_sorry empirical_discharge_demo_certificate_matches_derived
 assert_no_sorry empirical_discharge_enclosure_monotonicity_matches_derived
 assert_no_sorry empirical_discharge_demo_critical_sigma_matches_derived
+assert_no_sorry empirical_discharge_slack_lower_bound_and_2sigma_demo_matches_derived
+assert_no_sorry empirical_discharge_convex_claim_and_antidegeneracy_matches_derived
 assert_pure_kernel Measurement.withinBandQ_one_iff
 assert_pure_kernel Measurement.consistentWith_of_withinBandQ_enclosure
 assert_pure_kernel EmpiricalDischarge.discharge
@@ -355,5 +417,7 @@ assert_pure_kernel empirical_discharge_k_sigma_monotonicity_matches_derived
 assert_pure_kernel empirical_discharge_demo_certificate_matches_derived
 assert_pure_kernel empirical_discharge_enclosure_monotonicity_matches_derived
 assert_pure_kernel empirical_discharge_demo_critical_sigma_matches_derived
+assert_pure_kernel empirical_discharge_slack_lower_bound_and_2sigma_demo_matches_derived
+assert_pure_kernel empirical_discharge_convex_claim_and_antidegeneracy_matches_derived
 end PhysProof
 -- ============================================================
