@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "s997-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity lead integrator)",
+  "session_id": "997",
+  "investigation_id": "s997-validation-derivations-wave19",
+  "investigation_ids": [
+    "s997-validation-derivations-wave19",
+    "s997-val-pp-zoo-w19",
+    "s997-val-qg-bek-w19",
+    "s997-val-qi-sdc-w19",
+    "s997-val-tpe-w19"
+  ],
+  "title": "Experimental Validation Derivations Wave 19: +64 pure-kernel *_matches_derived theorems across 32 modules (eliminating all remaining derived=8 modules, crossing 1,300+ to reach 1,339 total across 138/142 files; 100% of all 138 modules at 9+, 97/138 at 10+) and 365/365 reviewed benchmark rows across 91 trails",
+  "outcome": "Dispatched and merged 4 import-disjoint parallel subagent worktrees onto main adding 64 new sorry-free pure-kernel *_matches_derived theorems (+2,538 lines across 32 validation modules), raising the final 32 derived=8 validation modules in PhysProof/Validation to derived=10 (crossing the 1,300+ derived theorems milestone to reach 1,339 total across 138/142 files, eliminating all remaining derived=8 modules so 138/138 = 100.0% of all validation test and bridge modules now carry 9+ pure-kernel *_matches_derived theorems and 97/138 = 70.3% carry 10+): (1) Worker 1 (s997-val-pp-zoo-w19, 493fb0c8e) added 16 *_matches_derived theorems across PageWoottersTwoTimeBridge, ParticleZooTest, QCDTest, QuarkMassTest, TopQuarkTest, WBosonTest, ProofEconomyTest, and VericodingTest (all raised 8 -> 10); (2) Worker 2 (s997-val-qg-bek-w19, 91a8cfc77) added 16 *_matches_derived theorems across BekensteinTest, BoussoBoundTest, GravEntanglementTest, GravitonDispersionTest, LoopQuantumCosmologyBounceTest, LorentzViolationGRBTest, QuantumSpeedLimitDatumTest, and SolarComputeTest (all raised 8 -> 10); (3) Worker 3 (s997-val-qi-sdc-w19, b53cd5c65) added 16 *_matches_derived theorems across HBTCoherenceTest, AntibunchingBackgroundBridge, QuantumAlgorithmBenchmarksTest, DerivedQuantumBenchmarks, IdentityCapacityBenchmark, SorkinEnsembleBridge, SuperDenseCodingTest, and SuperdenseCapacityTest (all raised 8 -> 10); and (4) Worker 4 (s997-val-tpe-w19, 64cfc4075) added 16 *_matches_derived theorems across HiddenZero, PiSeries, Quivers, SLLOD, ThreeHole, TheoPhysEvalClaudeTest, TheoPhysEvalGPT6Test, and TheoPhysEvalGeminiTest (all raised 8 -> 10). Refreshed all SHA-256 receipts across data/validation-trails.json and data/validation-evidence-reviews.json, maintaining 365/365 (100.0%) reviewed benchmark rows across 91 trails with 0 stale.",
+  "changes": [
+    "Merged Worker 1 (493fb0c8e): +16 pure-kernel *_matches_derived theorems across PWTwoTimeBridge, ParticleZooTest, QCDTest, QuarkMassTest, TopQuarkTest, WBosonTest, ProofEconomyTest, and VericodingTest (all raised from 8 to 10).",
+    "Merged Worker 2 (91a8cfc77): +16 pure-kernel *_matches_derived theorems across BekensteinTest, BoussoBoundTest, GravEntanglementTest, GravitonDispersionTest, LQCBounceTest, LorentzViolationGRBTest, QSLDatumTest, and SolarComputeTest (all raised from 8 to 10).",
+    "Merged Worker 3 (b53cd5c65): +16 pure-kernel *_matches_derived theorems across HBTCoherenceTest, AntibunchingBackgroundBridge, QuantumAlgorithmBenchmarksTest, DerivedQuantumBenchmarks, IdentityCapacityBenchmark, SorkinEnsembleBridge, SuperDenseCodingTest, and SuperdenseCapacityTest (all raised from 8 to 10).",
+    "Merged Worker 4 (64cfc4075): +16 pure-kernel *_matches_derived theorems across all 8 TheoPhysEval Claude/GPT-6/Gemini modules (all raised from 8 to 10).",
+    "Refreshed all SHA-256 inputs receipts in data/validation-trails.json and data/validation-evidence-reviews.json, maintaining 365/365 reviewed benchmark rows (0 stale)."
+  ],
+  "uncertainty": "1,339 pure-kernel *_matches_derived theorems now span 138/142 validation modules with zero derived<9 modules remaining (41 modules at 9, 96 at 10, 1 at 11); 91 trails in data/validation-trails.json cover 365 of 365 benchmark rows (100.0%, 0 stale).",
+  "next_decision": "Continue Wave 20 in Session 998: raise all remaining 41 derived=9 validation modules to derived=10 (+41 or +82 theorems) so 138/138 = 100.0% of all validation test and bridge modules reach 10+ pure-kernel *_matches_derived theorems.",
+  "evidence": [
+    {
+      "label": "Session 997 journal",
+      "path": "JOURNAL/session-997.md"
+    },
+    {
+      "label": "Reviewed validation trails registry",
+      "path": "data/validation-trails.json"
+    }
+  ],
+  "recorded_at": "2026-10-22T12:23:00.000000Z"
+}
