@@ -724,15 +724,98 @@ theorem mermin_ghz_two_sided_lhv_and_pan_headroom_matches_derived :
   · rw [Quantum.MerminGHZ.norm_merminOp_eq_four]
     norm_num [mermin_ghz_pan_2000]
 
+/-- **Derived Hermiticity/self-adjointness of the four Mermin observables and Pan GHZ visibility ratio.**
+    (1) all four three-qubit Mermin observables are Hermitian and self-adjoint
+    (`XYY_isHermitian`, `YXY_isHermitian`, `YYX_isHermitian`, `XXX_isHermitian`,
+    `XYY_isSelfAdjoint`, `YXY_isSelfAdjoint`, `YYX_isSelfAdjoint`, `XXX_isSelfAdjoint`);
+    (2) the Pan et al. 2000 GHZ visibility ratio `(mermin_ghz_pan_2000.value : ℝ) / ‖merminOp‖ = 283 / 400`
+    exceeds the classical visibility threshold `(mermin_ghz_lhv_ceiling.value : ℝ) / ‖merminOp‖ = 1 / 2`
+    by `83 / 400`;
+    (3) `mermin_ghz_pan_2000` satisfies a tight bilateral `.consistentWith` check on `[274/100, 292/100]`
+    and is disjoint from `mermin_ghz_qm_ideal`. -/
+theorem mermin_ghz_hermitian_observables_and_visibility_matches_derived :
+    (Quantum.MerminGHZ.XYY.IsHermitian ∧
+     Quantum.MerminGHZ.YXY.IsHermitian ∧
+     Quantum.MerminGHZ.YYX.IsHermitian ∧
+     Quantum.MerminGHZ.XXX.IsHermitian ∧
+     IsSelfAdjoint Quantum.MerminGHZ.XYY ∧
+     IsSelfAdjoint Quantum.MerminGHZ.YXY ∧
+     IsSelfAdjoint Quantum.MerminGHZ.YYX ∧
+     IsSelfAdjoint Quantum.MerminGHZ.XXX) ∧
+    (mermin_ghz_lhv_ceiling.value : ℝ) / ‖Quantum.MerminGHZ.merminOp‖ = 1 / 2 ∧
+    (mermin_ghz_pan_2000.value : ℝ) / ‖Quantum.MerminGHZ.merminOp‖ = 283 / 400 ∧
+    (mermin_ghz_pan_2000.value : ℝ) / ‖Quantum.MerminGHZ.merminOp‖ -
+      (mermin_ghz_lhv_ceiling.value : ℝ) / ‖Quantum.MerminGHZ.merminOp‖ = 83 / 400 ∧
+    mermin_ghz_pan_2000.consistentWith (Set.Icc (274 / 100 : ℝ) (292 / 100)) ∧
+    mermin_ghz_pan_2000.disjointFrom mermin_ghz_qm_ideal := by
+  refine ⟨⟨Quantum.MerminGHZ.XYY_isHermitian,
+    Quantum.MerminGHZ.YXY_isHermitian,
+    Quantum.MerminGHZ.YYX_isHermitian,
+    Quantum.MerminGHZ.XXX_isHermitian,
+    Quantum.MerminGHZ.XYY_isSelfAdjoint,
+    Quantum.MerminGHZ.YXY_isSelfAdjoint,
+    Quantum.MerminGHZ.YYX_isSelfAdjoint,
+    Quantum.MerminGHZ.XXX_isSelfAdjoint⟩, ?_, ?_, ?_, ?_,
+    Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by norm_num [mermin_ghz_pan_2000, mermin_ghz_qm_ideal])⟩
+  · rw [Quantum.MerminGHZ.norm_merminOp_eq_four]; norm_num [mermin_ghz_lhv_ceiling]
+  · rw [Quantum.MerminGHZ.norm_merminOp_eq_four]; norm_num [mermin_ghz_pan_2000]
+  · rw [Quantum.MerminGHZ.norm_merminOp_eq_four]
+    norm_num [mermin_ghz_pan_2000, mermin_ghz_lhv_ceiling]
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [mermin_ghz_pan_2000]) (by norm_num [mermin_ghz_pan_2000])
+
+open scoped Kronecker in
+/-- **Derived all-versus-nothing operator identity, Bell-singlet eigenvalue, and quantum-classical ratio.**
+    (1) the Mermin all-versus-nothing operator identity `XYY * YXY * YYX = -XXX`
+    (`mermin_all_versus_nothing`) and four-observable product `XYY * YXY * YYX * XXX = -1`
+    (`mermin_product_eq_neg_one`) hold;
+    (2) the two-qubit singlet satisfies `(pauliZ ⊗ₖ pauliZ).mulVec singlet = (-1 : ℂ) • singlet`
+    (`ZZ_mulVec_singlet`) and the four Bell basis vectors are pairwise orthogonal
+    (`bell_basis_pairwise_orthogonal`);
+    (3) the derived quantum-to-classical ceiling ratio is
+    `‖merminOp‖ / (mermin_ghz_lhv_ceiling.value : ℝ) = 2`, and `mermin_ghz_pan_2000` is consistent with
+    `Set.Icc (mermin_ghz_lhv_ceiling.value : ℝ) (mermin_ghz_qm_ideal.value : ℝ)`. -/
+theorem mermin_ghz_all_vs_nothing_and_bell_singlet_matches_derived :
+    Quantum.MerminGHZ.XYY * Quantum.MerminGHZ.YXY * Quantum.MerminGHZ.YYX =
+      -Quantum.MerminGHZ.XXX ∧
+    Quantum.MerminGHZ.XYY * Quantum.MerminGHZ.YXY *
+      Quantum.MerminGHZ.YYX * Quantum.MerminGHZ.XXX = -1 ∧
+    (Quantum.Pauli.σZ ⊗ₖ Quantum.Pauli.σZ) *ᵥ
+      Quantum.MerminGHZ.singletState = (-1 : ℂ) • Quantum.MerminGHZ.singletState ∧
+    ((star Quantum.MerminGHZ.bellPhiPlus) ⬝ᵥ Quantum.MerminGHZ.bellPsiPlus = 0 ∧
+     (star Quantum.MerminGHZ.bellPhiPlus) ⬝ᵥ Quantum.MerminGHZ.bellPhiMinus = 0 ∧
+     (star Quantum.MerminGHZ.bellPhiPlus) ⬝ᵥ Quantum.MerminGHZ.singletState = 0 ∧
+     (star Quantum.MerminGHZ.bellPsiPlus) ⬝ᵥ Quantum.MerminGHZ.bellPhiMinus = 0 ∧
+     (star Quantum.MerminGHZ.bellPsiPlus) ⬝ᵥ Quantum.MerminGHZ.singletState = 0 ∧
+     (star Quantum.MerminGHZ.bellPhiMinus) ⬝ᵥ Quantum.MerminGHZ.singletState = 0) ∧
+    ‖Quantum.MerminGHZ.merminOp‖ / (mermin_ghz_lhv_ceiling.value : ℝ) = 2 ∧
+    mermin_ghz_pan_2000.consistentWith
+      (Set.Icc (mermin_ghz_lhv_ceiling.value : ℝ) (mermin_ghz_qm_ideal.value : ℝ)) := by
+  refine ⟨Quantum.MerminGHZ.mermin_all_versus_nothing,
+    Quantum.MerminGHZ.mermin_product_eq_neg_one,
+    Quantum.MerminGHZ.ZZ_mulVec_singlet,
+    Quantum.MerminGHZ.bell_basis_pairwise_orthogonal, ?_, ?_⟩
+  · rw [Quantum.MerminGHZ.norm_merminOp_eq_four]; norm_num [mermin_ghz_lhv_ceiling]
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [mermin_ghz_pan_2000, mermin_ghz_lhv_ceiling])
+      (by norm_num [mermin_ghz_pan_2000, mermin_ghz_qm_ideal])
+
 #check mermin_ghz_commuting_involutions_and_bounds_matches_derived
 #check mermin_ghz_two_sided_lhv_and_pan_headroom_matches_derived
+#check mermin_ghz_hermitian_observables_and_visibility_matches_derived
+#check mermin_ghz_all_vs_nothing_and_bell_singlet_matches_derived
 assert_no_sorry mermin_ghz_stabilizer_decomp_matches_derived
 assert_no_sorry mermin_ghz_pan_gap_and_ratio_matches_derived
 assert_no_sorry mermin_ghz_commuting_involutions_and_bounds_matches_derived
 assert_no_sorry mermin_ghz_two_sided_lhv_and_pan_headroom_matches_derived
+assert_no_sorry mermin_ghz_hermitian_observables_and_visibility_matches_derived
+assert_no_sorry mermin_ghz_all_vs_nothing_and_bell_singlet_matches_derived
 assert_pure_kernel mermin_ghz_stabilizer_decomp_matches_derived
 assert_pure_kernel mermin_ghz_pan_gap_and_ratio_matches_derived
 assert_pure_kernel mermin_ghz_commuting_involutions_and_bounds_matches_derived
 assert_pure_kernel mermin_ghz_two_sided_lhv_and_pan_headroom_matches_derived
+assert_pure_kernel mermin_ghz_hermitian_observables_and_visibility_matches_derived
+assert_pure_kernel mermin_ghz_all_vs_nothing_and_bell_singlet_matches_derived
 
 end PhysProof

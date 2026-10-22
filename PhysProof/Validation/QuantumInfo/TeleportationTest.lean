@@ -512,13 +512,93 @@ theorem tele_val_pointwise_vs_six_state_control_matches_derived :
     norm_num [Measurement.interval, teleportation_fidelity] at hx
     exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
+/-- **Derived six-Pauli second moment, POVM completeness, and Micius excess over classical ceiling.**
+    (1) for every `A B : QMatrix`, the six-Pauli second-moment identity
+    `∑ s : Fin 6, (A * pauliInput s).trace * (B * pauliInput s).trace = A.trace * B.trace + (A * B).trace`
+    (`pauli_second_moment`) and POVM completeness `∑ s : Fin 6, (1 / 3 : ℂ) • pauliInput s = 1`
+    (`pauli_effect_sum`) hold;
+    (2) the Micius 2017 central teleportation fidelity exceeds the classical six-state optimum
+    `sixStateFidelity pauliChannel = 2 / 3` by `2 / 15` (`40 / 3` standard deviations), and its
+    1σ lower edge exceeds `sixStateFidelity pauliChannel` by `37 / 300`;
+    (3) both `teleportation_fidelity` and `sycamore_xeb` satisfy tight bilateral `.consistentWith`
+    checks on their 1σ intervals. -/
+theorem tele_val_pauli_second_moment_and_effect_resolution_matches_derived :
+    (∀ A B : Quantum.UniversalCloning.QMatrix,
+      ∑ s : Fin 6,
+        (A * Quantum.UniversalCloning.pauliInput s).trace *
+          (B * Quantum.UniversalCloning.pauliInput s).trace =
+        A.trace * B.trace + (A * B).trace) ∧
+    (∑ s : Fin 6, (1 / 3 : ℂ) • Quantum.UniversalCloning.pauliInput s =
+      (1 : Quantum.UniversalCloning.QMatrix)) ∧
+    (teleportation_fidelity.value : ℝ) -
+      Quantum.ClassicalTeleportation.sixStateFidelity
+        Quantum.ClassicalTeleportation.pauliChannel = 2 / 15 ∧
+    ((teleportation_fidelity.value : ℝ) -
+      Quantum.ClassicalTeleportation.sixStateFidelity
+        Quantum.ClassicalTeleportation.pauliChannel) /
+      teleportation_fidelity.uncertainty = 40 / 3 ∧
+    (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty -
+      Quantum.ClassicalTeleportation.sixStateFidelity
+        Quantum.ClassicalTeleportation.pauliChannel = 37 / 300 ∧
+    teleportation_fidelity.consistentWith (Set.Icc (79 / 100 : ℝ) (81 / 100)) ∧
+    sycamore_xeb.consistentWith (Set.Icc (19 / 10000 : ℝ) (21 / 10000)) := by
+  have hpauli := Quantum.ClassicalTeleportation.pauliChannel_sixStateFidelity
+  refine ⟨Quantum.ClassicalTeleportation.pauli_second_moment,
+    Quantum.ClassicalTeleportation.pauli_effect_sum,
+    by rw [hpauli]; norm_num [teleportation_fidelity],
+    by rw [hpauli]; norm_num [teleportation_fidelity],
+    by rw [hpauli]; norm_num [teleportation_fidelity],
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [teleportation_fidelity]) (by norm_num [teleportation_fidelity]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [sycamore_xeb]) (by norm_num [sycamore_xeb])⟩
+
+open scoped ComplexOrder in
+/-- **Derived measure-and-prepare state preservation, Born trace nonnegativity, and quantum headroom.**
+    (1) for every finite measure-and-prepare channel `C : Channel ι`, valid states map to valid
+    states (`C.map_state P hP`), and for every positive semidefinite `A, B : QMatrix`,
+    `(0 : ℂ) ≤ (A * B).trace` (`trace_product_nonneg`);
+    (2) the Micius 1σ upper edge has remaining fidelity headroom `19 / 100` below the unit ceiling
+    `fidelity fixedOutputChannel (pauliInput 0) = 1`, while the Yin et al. 2017 entanglement
+    distribution distance satisfies `(entanglement_distance.value : ℝ) = 1203`;
+    (3) both `TeleportationTest` and `SycamoreXebTest` are consistent, and `entanglement_distance`
+    is consistent with `Set.Icc (1200 : ℝ) 1205`. -/
+theorem tele_val_state_preservation_and_quantum_headroom_matches_derived
+    {ι : Type*} [Fintype ι] (C : Quantum.ClassicalTeleportation.Channel ι) :
+    (∀ P : Quantum.UniversalCloning.QMatrix,
+      Quantum.IdentityChannel.IsState P →
+      Quantum.IdentityChannel.IsState (C.map P)) ∧
+    (∀ A B : Quantum.UniversalCloning.QMatrix,
+      A.PosSemidef → B.PosSemidef → (0 : ℂ) ≤ (A * B).trace) ∧
+    Quantum.ClassicalTeleportation.fidelity
+      Quantum.ClassicalTeleportation.fixedOutputChannel
+      (Quantum.UniversalCloning.pauliInput 0) -
+      ((teleportation_fidelity.value : ℝ) + teleportation_fidelity.uncertainty) = 19 / 100 ∧
+    (entanglement_distance.value : ℝ) = 1203 ∧
+    entanglement_distance.consistentWith (Set.Icc (1200 : ℝ) 1205) ∧
+    TestablePrediction.isConsistent (alpha := TeleportationTest) ∧
+    TestablePrediction.isConsistent (alpha := SycamoreXebTest) := by
+  have hfix := Quantum.ClassicalTeleportation.fixedOutputChannel_known_input
+  refine ⟨C.map_state,
+    fun A B hA hB => Quantum.ClassicalTeleportation.trace_product_nonneg hA hB,
+    by rw [hfix]; norm_num [teleportation_fidelity],
+    by norm_num [entanglement_distance],
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [entanglement_distance]) (by norm_num [entanglement_distance]),
+    teleportationTest_consistent,
+    sycamoreXebTest_consistent⟩
+
 #check tele_val_choi_cptp_and_overlap_formula_matches_derived
 #check tele_val_pointwise_vs_six_state_control_matches_derived
+#check tele_val_pauli_second_moment_and_effect_resolution_matches_derived
+#check tele_val_state_preservation_and_quantum_headroom_matches_derived
 assert_pure_kernel tele_val_bound_floor_matches_derived
 assert_pure_kernel tele_val_universal_exclusion_matches_derived
 assert_pure_kernel tele_val_depolarizing_pauli_channel_matches_derived
 assert_pure_kernel tele_val_micius_central_exclusion_matches_derived
 assert_pure_kernel tele_val_choi_cptp_and_overlap_formula_matches_derived
 assert_pure_kernel tele_val_pointwise_vs_six_state_control_matches_derived
+assert_pure_kernel tele_val_pauli_second_moment_and_effect_resolution_matches_derived
+assert_pure_kernel tele_val_state_preservation_and_quantum_headroom_matches_derived
 
 end PhysProof
