@@ -815,11 +815,94 @@ theorem wboson_s992_linear_mass_gap_and_pdg2024_pull_matches_derived :
   · simp only [w_boson_mass_cdf, w_boson_mass_cms]; push_cast; norm_num
   · simp only [w_boson_mass_cdf, w_boson_mass_cms]; push_cast; norm_num
 
+/-- On-shell weak double-angle cosine `cos(2θ_W) = cos²θ_W − sin²θ_W = (2 m_W² − m_Z²) / m_Z²`
+    governing vector-vs-axial electroweak neutral-current couplings. -/
+noncomputable def wboson_w19_cosTwoThetaW (m_W m_Z : ℝ) : ℝ :=
+  (2 * m_W ^ 2 - m_Z ^ 2) / m_Z ^ 2
+
+/-- **Derived Veltman custodial `Δρ = ρ - 1` radiative scheme-gap formula and CDF II
+    oblique `ρ`-parameter shift.**
+    Proves the exact algebraic identity `ρ(m_W, m_Z, s_W²) - 1 = (s_W² - sin²θ_W^{on-shell}(m_W, m_Z)) / (1 - s_W²)`,
+    brackets the CMS 2024 MS-bar custodial shift `ρ_CMS - 1` in `[0.0101, 0.0102]`, brackets the
+    anomalous CDF II 2022 value `ρ_CDF` in `[1.0120, 1.0121]` with upward shift
+    `ρ_CDF - ρ_CMS ∈ [0.0018, 0.0019]`, and conjoins `WBosonMassTest`, `ZBosonMassTest`,
+    and `WeakMixingAngleTest` consistency. -/
+theorem wboson_w19_veltman_delta_rho_from_scheme_gap_and_cdf_rho_shift_matches_derived :
+    (∀ m_W m_Z s2 : ℝ, m_Z ≠ 0 → 1 - s2 ≠ 0 →
+      wboson_w5_custodialRho m_W m_Z s2 - 1 =
+        (s2 - wboson_s988_sinSqThetaW m_W m_Z) / (1 - s2)) ∧
+    wboson_w5_custodialRho w_boson_mass_cms.value z_boson_mass_pdg.value
+      weak_mixing_angle_pdg.value - 1 ∈ Set.Icc (101 / 10000 : ℝ) (102 / 10000) ∧
+    wboson_w5_custodialRho w_boson_mass_cdf.value z_boson_mass_pdg.value
+      weak_mixing_angle_pdg.value ∈ Set.Icc (10120 / 10000 : ℝ) (10121 / 10000) ∧
+    wboson_w5_custodialRho w_boson_mass_cdf.value z_boson_mass_pdg.value
+      weak_mixing_angle_pdg.value -
+      wboson_w5_custodialRho w_boson_mass_cms.value z_boson_mass_pdg.value
+        weak_mixing_angle_pdg.value ∈ Set.Icc (18 / 10000 : ℝ) (19 / 10000) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := WeakMixingAngleTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    wBosonMassTest_consistent, zBosonMassTest_consistent, weakMixingAngleTest_consistent⟩
+  · intro m_W m_Z s2 hmZ hs2
+    unfold wboson_w5_custodialRho wboson_s988_sinSqThetaW
+    field_simp
+    ring
+  · unfold wboson_w5_custodialRho
+    simp only [w_boson_mass_cms, z_boson_mass_pdg, weak_mixing_angle_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold wboson_w5_custodialRho
+    simp only [w_boson_mass_cdf, z_boson_mass_pdg, weak_mixing_angle_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold wboson_w5_custodialRho
+    simp only [w_boson_mass_cdf, w_boson_mass_cms, z_boson_mass_pdg,
+      weak_mixing_angle_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived `g'² / g₂² = tan²θ_W` gauge-coupling ratio, on-shell `cos(2θ_W) ∈ [0.5532, 0.5533]`,
+    and CMS-vs-CDF combined-variance pull (`Δm_W² > 28 (σ_CMS² + σ_CDF²)`).**
+    Proves that the hypercharge-to-weak coupling ratio `g'² / g₂²` equals `(m_Z² - m_W²) / m_W² = tan²θ_W`,
+    proves `cos(2θ_W) = 1 - 2 sin²θ_W ∈ [0.5532, 0.5533]` at the CMS/PDG masses, evaluates the
+    combined variance `σ_CMS² + σ_CDF² = 18637 / 10⁸` GeV² and proves `(m_CDF - m_CMS)² > 28 (σ_CMS² + σ_CDF²)`
+    (`> 5.29 σ` combined two-experiment pull), alongside `WBosonMassTest` and `ZBosonMassTest` consistency. -/
+theorem wboson_w19_neutral_charged_coupling_ratio_and_double_angle_cosine_matches_derived :
+    (∀ m_W m_Z v : ℝ, m_W ≠ 0 → v ≠ 0 →
+      wboson_s988_u1HyperchargeCouplingSq m_W m_Z v / wboson_w5_su2GaugeCouplingSq m_W v =
+        (m_Z ^ 2 - m_W ^ 2) / m_W ^ 2) ∧
+    (∀ m_W m_Z : ℝ, m_Z ≠ 0 →
+      wboson_w19_cosTwoThetaW m_W m_Z = 1 - 2 * wboson_s988_sinSqThetaW m_W m_Z) ∧
+    wboson_w19_cosTwoThetaW w_boson_mass_cms.value z_boson_mass_pdg.value ∈
+      Set.Icc (5532 / 10000 : ℝ) (5533 / 10000) ∧
+    (w_boson_mass_cms.uncertainty : ℝ) ^ 2 + (w_boson_mass_cdf.uncertainty : ℝ) ^ 2 =
+      18637 / 100000000 ∧
+    28 * ((w_boson_mass_cms.uncertainty : ℝ) ^ 2 + (w_boson_mass_cdf.uncertainty : ℝ) ^ 2) <
+      ((w_boson_mass_cdf.value : ℝ) - w_boson_mass_cms.value) ^ 2 ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, wBosonMassTest_consistent, zBosonMassTest_consistent⟩
+  · intro m_W m_Z v hmW hv
+    unfold wboson_s988_u1HyperchargeCouplingSq wboson_w5_su2GaugeCouplingSq
+    field_simp
+  · intro m_W m_Z hmZ
+    unfold wboson_w19_cosTwoThetaW wboson_s988_sinSqThetaW
+    field_simp
+    ring
+  · unfold wboson_w19_cosTwoThetaW
+    simp only [w_boson_mass_cms, z_boson_mass_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · simp only [w_boson_mass_cms, w_boson_mass_cdf]; push_cast; norm_num
+  · simp only [w_boson_mass_cms, w_boson_mass_cdf]; push_cast; norm_num
+
 #check wboson_s992_electricChargeSq
 #check wboson_s992_electric_charge_harmonic_relation_matches_derived
 #check wboson_s992_linear_mass_gap_and_pdg2024_pull_matches_derived
+#check wboson_w19_cosTwoThetaW
+#check wboson_w19_veltman_delta_rho_from_scheme_gap_and_cdf_rho_shift_matches_derived
+#check wboson_w19_neutral_charged_coupling_ratio_and_double_angle_cosine_matches_derived
 assert_pure_kernel wboson_s992_electric_charge_harmonic_relation_matches_derived
 assert_pure_kernel wboson_s992_linear_mass_gap_and_pdg2024_pull_matches_derived
+assert_pure_kernel wboson_w19_veltman_delta_rho_from_scheme_gap_and_cdf_rho_shift_matches_derived
+assert_pure_kernel wboson_w19_neutral_charged_coupling_ratio_and_double_angle_cosine_matches_derived
 
 end PhysProof
 

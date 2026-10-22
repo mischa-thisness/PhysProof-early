@@ -167,6 +167,68 @@ theorem pw_two_w14_fringe_visibility_and_jensen_gap_matches_derived (δ : ℝ) :
   · rw [Set.mem_Icc, averaging_order_control.2.2.1, averaging_order_control.2.2.2]
     constructor <;> norm_num
 
+/-- **Derived complementary detector-0 outcome laws and HV/VV cross-branch exchange duality.**
+    Proves from `(conditional_distribution δ b).2` and `conditional δ 0 1 + conditional δ 1 1 = 1`
+    that the `j = 0` conditional probabilities satisfy the exact cross-branch exchange symmetry
+    `conditional δ 0 0 = conditional δ 1 1 = (1 + 2 sin² δ) / 4` and
+    `conditional δ 1 0 = conditional δ 0 1 = (1 + 2 cos² δ) / 4`, with both enclosed in
+    `[1/4, 3/4]` for every delay `δ`. -/
+theorem pw_two_w19_complementary_outcomes_and_cross_branch_duality_matches_derived (δ : ℝ) :
+    conditional δ 0 0 + conditional δ 0 1 = 1 ∧
+    conditional δ 1 0 + conditional δ 1 1 = 1 ∧
+    conditional δ 0 0 = conditional δ 1 1 ∧
+    conditional δ 1 0 = conditional δ 0 1 ∧
+    conditional δ 0 0 ∈ Set.Icc (1 / 4 : ℝ) (3 / 4) ∧
+    conditional δ 1 0 ∈ Set.Icc (1 / 4 : ℝ) (3 / 4) := by
+  have hsum0 : conditional δ 0 0 + conditional δ 0 1 = 1 := by
+    simpa [Fin.sum_univ_two] using (conditional_distribution δ 0).2
+  have hsum1 : conditional δ 1 0 + conditional δ 1 1 = 1 := by
+    simpa [Fin.sum_univ_two] using (conditional_distribution δ 1).2
+  have hcomp := (pw_two_s987_vv_branch_envelope_and_complementarity_matches_derived δ).2.2.2
+  have h01 := conditional_HV_bounds δ
+  have h11 := (pw_two_s987_vv_branch_envelope_and_complementarity_matches_derived δ).1
+  refine ⟨hsum0, hsum1, by linarith, by linarith, ?_, ?_⟩
+  · rw [Set.mem_Icc]; constructor <;> linarith [h11.1, h11.2]
+  · rw [Set.mem_Icc]; constructor <;> linarith [h01.1, h01.2]
+
+/-- **Derived Bayesian subpopulation weights (`4/5` and `1/5`), conditioning-order ratio `34/25`,
+    and two-branch quadratic collision purity envelope `[1/2, 5/8]`.**
+    Proves that the two-phase clock masses `clockMassAt 0 0 0 = 1/2` and
+    `clockMassAt (π/3) 0 0 = 1/8` sum to `5/8` with Bayesian relative weights `4/5` and `1/5`,
+    yielding `twoPhaseConditional / averageConditionals = 34/25 ∈ [1.35, 1.37]`, and proves
+    that the two-branch conditional collision purity `conditional δ 0 1 ^ 2 + conditional δ 1 1 ^ 2`
+    equals `1/2 + 2 (conditional δ 0 1 - 1/2)²` and lies in `[1/2, 5/8]`. -/
+theorem pw_two_w19_subpopulation_bayes_weights_and_collision_purity_matches_derived (δ : ℝ) :
+    clockMassAt 0 0 0 + clockMassAt (Real.pi / 3) 0 0 = 5 / 8 ∧
+    clockMassAt 0 0 0 / (clockMassAt 0 0 0 + clockMassAt (Real.pi / 3) 0 0) = 4 / 5 ∧
+    clockMassAt (Real.pi / 3) 0 0 / (clockMassAt 0 0 0 + clockMassAt (Real.pi / 3) 0 0) = 1 / 5 ∧
+    twoPhaseConditional / averageConditionals = 34 / 25 ∧
+    twoPhaseConditional / averageConditionals ∈ Set.Icc (135 / 100 : ℝ) (137 / 100) ∧
+    conditional δ 0 1 ^ 2 + conditional δ 1 1 ^ 2 =
+      1 / 2 + 2 * (conditional δ 0 1 - 1 / 2) ^ 2 ∧
+    conditional δ 0 1 ^ 2 + conditional δ 1 1 ^ 2 ∈ Set.Icc (1 / 2 : ℝ) (5 / 8) := by
+  have hcomp := (pw_two_s987_vv_branch_envelope_and_complementarity_matches_derived δ).2.2.2
+  have h01 := conditional_HV_bounds δ
+  have hid :
+      conditional δ 0 1 ^ 2 + conditional δ 1 1 ^ 2 =
+        1 / 2 + 2 * (conditional δ 0 1 - 1 / 2) ^ 2 := by
+    have h11 : conditional δ 1 1 = 1 - conditional δ 0 1 := by linarith [hcomp]
+    rw [h11]
+    ring
+  refine ⟨?_, ?_, ?_, ?_, ?_, hid, ?_⟩
+  · rw [averaging_order_control.1, averaging_order_control.2.1]; norm_num
+  · rw [averaging_order_control.1, averaging_order_control.2.1]; norm_num
+  · rw [averaging_order_control.1, averaging_order_control.2.1]; norm_num
+  · rw [averaging_order_control.2.2.1, averaging_order_control.2.2.2]; norm_num
+  · rw [Set.mem_Icc, averaging_order_control.2.2.1, averaging_order_control.2.2.2]
+    constructor <;> norm_num
+  · rw [Set.mem_Icc, hid]
+    constructor
+    · nlinarith [sq_nonneg (conditional δ 0 1 - 1 / 2)]
+    · have hprod : 0 ≤ (conditional δ 0 1 - 1 / 4) * (3 / 4 - conditional δ 0 1) :=
+        mul_nonneg (by linarith [h01.1]) (by linarith [h01.2])
+      nlinarith [hprod]
+
 #check pw_two_time_envelope_matches_derived
 #check pw_two_time_extrema_matches_derived
 #check pw_two_w6_positive_selection_and_distribution_matches_derived
@@ -175,6 +237,8 @@ theorem pw_two_w14_fringe_visibility_and_jensen_gap_matches_derived (δ : ℝ) :
 #check pw_two_s987_protocol_distinction_and_moreva_eq11_matches_derived
 #check pw_two_w14_joint_bayes_factorization_and_envelope_matches_derived
 #check pw_two_w14_fringe_visibility_and_jensen_gap_matches_derived
+#check pw_two_w19_complementary_outcomes_and_cross_branch_duality_matches_derived
+#check pw_two_w19_subpopulation_bayes_weights_and_collision_purity_matches_derived
 
 assert_pure_kernel conditional_HV_bounds
 assert_pure_kernel attained_extrema
@@ -187,6 +251,8 @@ assert_pure_kernel pw_two_s987_vv_branch_envelope_and_complementarity_matches_de
 assert_pure_kernel pw_two_s987_protocol_distinction_and_moreva_eq11_matches_derived
 assert_pure_kernel pw_two_w14_joint_bayes_factorization_and_envelope_matches_derived
 assert_pure_kernel pw_two_w14_fringe_visibility_and_jensen_gap_matches_derived
+assert_pure_kernel pw_two_w19_complementary_outcomes_and_cross_branch_duality_matches_derived
+assert_pure_kernel pw_two_w19_subpopulation_bayes_weights_and_collision_purity_matches_derived
 
 end
 end PhysProof.Validation.PageWoottersTwoTimeBridge
