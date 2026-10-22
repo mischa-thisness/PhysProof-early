@@ -756,4 +756,62 @@ example :
       rydbergPrediction_1s_2s / (proton_electron_mass_ratio.value + 1) :=
   spec_w7_reduced_mass_and_rydberg_energy_matches_derived.1
 
+/-- **Ritz-Rydberg `1S–2S` + `2S–3S = 1S–3S` transition additivity and `5 / 27` Balmer-alpha ratio match Bohr spectroscopy.**
+    Proves that for any Rydberg scale `R`, the derived Bohr transition frequencies satisfy
+    `rydbergTransition R 1 2 + rydbergTransition R 2 3 = rydbergTransition R 1 3` (`3/4 + 5/36 = 8/9`)
+    and `rydbergTransition R 2 3 = (5 / 27) * rydbergTransition R 1 2`, conjoined with
+    `TestablePrediction.isConsistent (alpha := Hydrogen1S2STest)`. -/
+theorem spec_s990_balmer_series_additivity_and_1s_3s_matches_derived :
+    (∀ R : ℚ,
+      rydbergTransition R 1 2 (by norm_num) (by norm_num) +
+        rydbergTransition R 2 3 (by norm_num) (by norm_num) =
+      rydbergTransition R 1 3 (by norm_num) (by norm_num)) ∧
+    (∀ R : ℚ,
+      rydbergTransition R 2 3 (by norm_num) (by norm_num) =
+      (5 / 27 : ℚ) * rydbergTransition R 1 2 (by norm_num) (by norm_num)) ∧
+    rydbergTransition rydbergFrequency.value 1 3 (by norm_num) (by norm_num) =
+      (32 / 27 : ℚ) * rydbergPrediction_1s_2s ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S2STest) := by
+  refine ⟨?_, ?_, ?_, hydrogen1S2STest_consistent⟩
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+  · unfold rydbergTransition rydbergPrediction_1s_2s
+    norm_num
+    ring
+
+#check spec_s990_balmer_series_additivity_and_1s_3s_matches_derived
+assert_pure_kernel spec_s990_balmer_series_additivity_and_1s_3s_matches_derived
+
+/-- **57-fold compression of the `1S–2S` residual by reduced-mass recoil correction matches QED hierarchy.**
+    Proves that the naive infinite-nuclear-mass overshoot
+    `rydbergPrediction_1s_2s - hydrogen_1s_2s.value = 1320057001082 Hz` (`≈ 1.320 THz`)
+    exceeds the post-recoil residual `hydrogen_1s_2s.value - reducedMassPrediction_1s_2s`
+    (`≈ 23.09 GHz`) by a factor strictly between `57` and `58`, conjoined with
+    `qed_residual_not_nuclear_mass` and `TestablePrediction.isConsistent (alpha := Hydrogen1S2STest)`. -/
+theorem spec_s990_naive_vs_reduced_mass_residual_ratio_matches_derived :
+    rydbergPrediction_1s_2s - hydrogen_1s_2s.value = 1320057001082 ∧
+    57 * (hydrogen_1s_2s.value - reducedMassPrediction_1s_2s) <
+      rydbergPrediction_1s_2s - hydrogen_1s_2s.value ∧
+    rydbergPrediction_1s_2s - hydrogen_1s_2s.value <
+      58 * (hydrogen_1s_2s.value - reducedMassPrediction_1s_2s) ∧
+    (22 * 10 ^ 9 < hydrogen_1s_2s.value - reducedMassPrediction_1s_2s ∧
+     hydrogen_1s_2s.value - reducedMassPrediction_1s_2s < 24 * 10 ^ 9) ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S2STest) := by
+  refine ⟨?_, ?_, ?_, qed_residual_not_nuclear_mass, hydrogen1S2STest_consistent⟩
+  · unfold rydbergPrediction_1s_2s
+    norm_num [rydbergFrequency, hydrogen_1s_2s]
+  · unfold reducedMassPrediction_1s_2s rydbergPrediction_1s_2s
+    norm_num [rydbergFrequency, hydrogen_1s_2s, proton_electron_mass_ratio]
+  · unfold reducedMassPrediction_1s_2s rydbergPrediction_1s_2s
+    norm_num [rydbergFrequency, hydrogen_1s_2s, proton_electron_mass_ratio]
+
+#check spec_s990_naive_vs_reduced_mass_residual_ratio_matches_derived
+assert_pure_kernel spec_s990_naive_vs_reduced_mass_residual_ratio_matches_derived
+
 end PhysProof
