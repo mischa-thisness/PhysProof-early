@@ -488,10 +488,83 @@ theorem antibunch_src_three_photon_fock_step_and_qd3_ratio_matches_derived :
     push_cast at hv
     constructor <;> linarith
 
+/-- **Derived Fock-state coherent-complement law (`1 - g2Fock n = 1/n`), four-photon threshold (`3/4`), and QD3 margin
+    (`antibunch_src_w20_four_photon_fock_step_and_fock_complement_matches_derived`):**
+    (1) for every `n ≥ 1`, `1 - g2Fock n = 1 / (n : ℝ)`;
+    (2) `g2Fock 4 = 3 / 4` and the step from `|3⟩` to `|4⟩` is `g2Fock 4 - g2Fock 3 = 1 / 12`;
+    (3) across `v ∈ somaschi2016_g2.interval`, `g2Fock 4 - v ∈ Set.Icc (7460 / 10000 : ℝ) (7484 / 10000)`,
+        and `somaschi2016_g2.consistentWith (Set.Ico (g2Fock 1) (g2Fock 4))`. -/
+theorem antibunch_src_w20_four_photon_fock_step_and_fock_complement_matches_derived :
+    (∀ n : ℕ, 1 ≤ n → 1 - g2Fock n = 1 / (n : ℝ)) ∧
+    g2Fock 4 = 3 / 4 ∧
+    g2Fock 4 - g2Fock 3 = 1 / 12 ∧
+    (∀ v ∈ somaschi2016_g2.interval,
+      g2Fock 4 - v ∈ Set.Icc (7460 / 10000 : ℝ) (7484 / 10000)) ∧
+    somaschi2016_g2.consistentWith (Set.Ico (g2Fock 1) (g2Fock 4)) := by
+  have hf1 : g2Fock 1 = 0 := antibunch_src_fock_hierarchy_matches_derived.1
+  have h3 : g2Fock 3 = 2 / 3 := by
+    rw [g2_fock_n_eq 3 (by omega)]; norm_num
+  have h4 : g2Fock 4 = 3 / 4 := by
+    rw [g2_fock_n_eq 4 (by omega)]; norm_num
+  refine ⟨?_, h4, ?_, ?_, ?_⟩
+  · intro n hn
+    rw [g2_fock_n_eq n hn]
+    have hne : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    field_simp
+    ring
+  · rw [h4, h3]; norm_num
+  · intro v hv
+    rw [h4]
+    simp only [Measurement.interval, somaschi2016_g2, Set.mem_Icc] at hv ⊢
+    push_cast at hv
+    constructor <;> linarith [hv.1, hv.2]
+  · intro v hv
+    rw [hf1, h4, Set.mem_Ico]
+    simp only [Measurement.interval, somaschi2016_g2, Set.mem_Icc] at hv
+    push_cast at hv
+    constructor <;> linarith [hv.1, hv.2]
+
+/-- **Derived HBT thermal bunching excess (`[19/20, 21/20]`) and 25× NV-to-QD3 `g^{(2)}(0)` suppression ratio
+    (`antibunch_src_w20_thermal_bunching_excess_and_nv_qd_ratio_matches_derived`):**
+    (1) the Hanbury Brown–Twiss thermal bunching central value `(hbt_thermal_g2_zero.value : ℝ) = 2`
+        equals `2 * steadyIntensity.g2` and `4 * g2Fock 2`, and across `t ∈ hbt_thermal_g2_zero.interval`,
+        `t - steadyIntensity.g2 ∈ Set.Icc (19 / 20 : ℝ) (21 / 20)`;
+    (2) the Beveratos 2002 NV-center central value `(beveratos_2002_nv_g2_zero.value : ℝ) = 7 / 100`
+        equals `25 * (somaschi2016_g2.value : ℝ)`, and across `b ∈ beveratos_2002_nv_g2_zero.interval`,
+        `g2Fock 2 - b ∈ Set.Icc (41 / 100 : ℝ) (45 / 100)`;
+    (3) `Somaschi2016AntibunchingTest` satisfies `TestablePrediction.isConsistent`. -/
+theorem antibunch_src_w20_thermal_bunching_excess_and_nv_qd_ratio_matches_derived :
+    (hbt_thermal_g2_zero.value : ℝ) = 2 * steadyIntensity.g2 ∧
+    (hbt_thermal_g2_zero.value : ℝ) = 4 * g2Fock 2 ∧
+    (∀ t ∈ hbt_thermal_g2_zero.interval,
+      t - steadyIntensity.g2 ∈ Set.Icc (19 / 20 : ℝ) (21 / 20)) ∧
+    (beveratos_2002_nv_g2_zero.value : ℝ) = 25 * (somaschi2016_g2.value : ℝ) ∧
+    (∀ b ∈ beveratos_2002_nv_g2_zero.interval,
+      g2Fock 2 - b ∈ Set.Icc (41 / 100 : ℝ) (45 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := Somaschi2016AntibunchingTest) := by
+  have hsteady : steadyIntensity.g2 = 1 := by
+    norm_num [FiniteIntensityModel.g2, steadyIntensity]
+  refine ⟨?_, ?_, ?_, ?_, ?_, somaschi2016AntibunchingTest_consistent⟩
+  · rw [hsteady]; norm_num [hbt_thermal_g2_zero]
+  · rw [g2_fock_two_eq_half]; norm_num [hbt_thermal_g2_zero]
+  · intro t ht
+    rw [hsteady]
+    simp only [Measurement.interval, hbt_thermal_g2_zero, Set.mem_Icc] at ht ⊢
+    push_cast at ht
+    constructor <;> linarith [ht.1, ht.2]
+  · norm_num [beveratos_2002_nv_g2_zero, somaschi2016_g2]
+  · intro b hb
+    rw [g2_fock_two_eq_half]
+    simp only [Measurement.interval, beveratos_2002_nv_g2_zero, Set.mem_Icc] at hb ⊢
+    push_cast at hb
+    constructor <;> linarith [hb.1, hb.2]
+
 #check antibunch_src_flickering_superpoisson_and_qd_purity_matches_derived
 #check antibunch_src_scale_moments_and_nv_comparison_matches_derived
 #check antibunch_src_mandel_subpoisson_and_coherent_boundary_matches_derived
 #check antibunch_src_three_photon_fock_step_and_qd3_ratio_matches_derived
+#check antibunch_src_w20_four_photon_fock_step_and_fock_complement_matches_derived
+#check antibunch_src_w20_thermal_bunching_excess_and_nv_qd_ratio_matches_derived
 assert_no_sorry antibunch_src_poisson_counts_matches_derived
 assert_no_sorry antibunch_src_fock_hierarchy_matches_derived
 assert_no_sorry antibunch_src_shot_noise_variance_matches_derived
@@ -500,6 +573,8 @@ assert_no_sorry antibunch_src_flickering_superpoisson_and_qd_purity_matches_deri
 assert_no_sorry antibunch_src_scale_moments_and_nv_comparison_matches_derived
 assert_no_sorry antibunch_src_mandel_subpoisson_and_coherent_boundary_matches_derived
 assert_no_sorry antibunch_src_three_photon_fock_step_and_qd3_ratio_matches_derived
+assert_no_sorry antibunch_src_w20_four_photon_fock_step_and_fock_complement_matches_derived
+assert_no_sorry antibunch_src_w20_thermal_bunching_excess_and_nv_qd_ratio_matches_derived
 assert_pure_kernel antibunch_src_poisson_counts_matches_derived
 assert_pure_kernel antibunch_src_fock_hierarchy_matches_derived
 assert_pure_kernel antibunch_src_shot_noise_variance_matches_derived
@@ -508,5 +583,7 @@ assert_pure_kernel antibunch_src_flickering_superpoisson_and_qd_purity_matches_d
 assert_pure_kernel antibunch_src_scale_moments_and_nv_comparison_matches_derived
 assert_pure_kernel antibunch_src_mandel_subpoisson_and_coherent_boundary_matches_derived
 assert_pure_kernel antibunch_src_three_photon_fock_step_and_qd3_ratio_matches_derived
+assert_pure_kernel antibunch_src_w20_four_photon_fock_step_and_fock_complement_matches_derived
+assert_pure_kernel antibunch_src_w20_thermal_bunching_excess_and_nv_qd_ratio_matches_derived
 
 end PhysProof
