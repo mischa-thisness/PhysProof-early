@@ -1,0 +1,84 @@
+{
+  "task": "atlas-section-compression-2026-10-22",
+  "base": "cd9f673ae089ff001c0457acfecdafbd165461af",
+  "source_and_test": {
+    "scripts/build-proof-atlas.py": "0193b46b092b6a382256810ab068b2f98b7c9f8b5b57c060ddd55f5049ed42d8",
+    "scripts/tests/test_atlas_compression.py": "21d224c28746a11bed53eb4549c1f00fd8db253e8e70559f715a709ddcd85a10"
+  },
+  "evidence_files": {
+    ".gitignore": {
+      "sha256": "48a5d69ced95acba3b51635040c664e84e79d6ec7f91d7c02927065fc3dc9e2a",
+      "bytes": 9
+    },
+    "unit-tests.log": {
+      "sha256": "b1fa9f1c01e433f0881669c468e5985cd90d5b29263d517c8e0259b6f83a847a",
+      "bytes": 106
+    },
+    "validate.py": {
+      "sha256": "d45b647aa7586338e480b8e1803a27a1610a4f556d15ddfd2e7a7e2d9b877426",
+      "bytes": 2502
+    },
+    "strict-producer.log": {
+      "sha256": "69620faab91535e3284f00cb0372063b134079daa4005f29072ad67f3f981055",
+      "bytes": 7729
+    },
+    "strict-producer.json": {
+      "sha256": "09d5c5c703480bbfe671b5fc2b4fc951eaa28f9780af61481c0e9f16f1e4dcdd",
+      "bytes": 1345
+    },
+    "compare-payload.py": {
+      "sha256": "54a98db063f8f34428276328fe41668828c29fa15b94c208937cae0a5db54760",
+      "bytes": 2848
+    },
+    "payload-equivalence.json": {
+      "sha256": "d7414c600f79685f728ec14c4f3e0eed1146e2ba2f9d6c53d4c0cdcd72bd6243",
+      "bytes": 9431
+    },
+    "format-roundtrip.log": {
+      "sha256": "a359ebb4aef29ce677c72bbc6237dfe6acee52dc0df2330d6d8ffa1f766ed06c",
+      "bytes": 11019
+    },
+    "self-test.log": {
+      "sha256": "a4bef3ef385d10c218e861a167c47abba30d691b5e23cfb8aad56f207afc7599",
+      "bytes": 2405
+    },
+    "self-test.json": {
+      "sha256": "26e0726fef946ef2afb5f9f443d67542127b22540f744b51410e27595bac60d9",
+      "bytes": 1335
+    },
+    "emitted-equivalence.json": {
+      "sha256": "4d4129ce4583869b781683876308c7cf227e35fc37e71d842d28391edf19aa14",
+      "bytes": 853
+    },
+    "strict-manifest.json": {
+      "sha256": "a2d073433880d550e6cc13ec51c35cbb780937e9ce6e8b3a4887b28672687cfc",
+      "bytes": 173331
+    },
+    "strict-report.json": {
+      "sha256": "c373a55c4f99117aed15833c7c024ef45658388bef1206e3e80dc946420bb619",
+      "bytes": 32987
+    },
+    "report.md": {
+      "sha256": "ceb94053a00e76a0d7c5345204d2564f6f10661508a0f0e6a26753e825de1e9f",
+      "bytes": 5674
+    },
+    "independent-review.md": {
+      "sha256": "7c4719a3839aa66bf30cf66fdd0f99aaf2c4a6c54a75fc74ba4dffb12d89a9e7",
+      "bytes": 1078
+    }
+  },
+  "recorded_utc": "2026-10-22T15:37:02.060092+00:00",
+  "unit_tests": {
+    "exit_code": 0,
+    "count": 8,
+    "includes_full_release_blob": true
+  },
+  "strict_producer_exit": 0,
+  "self_test_exit": 0,
+  "js_decoder_exit": 0,
+  "py_compile_exit": 0,
+  "git_diff_check_exit": 0,
+  "scope": "Only claimed Python producer/test and own META; no Lean/source/format/decoder/budget change.",
+  "independent_review": "independent-review.md",
+  "publication_status": "Not integrated or published; parent integrator decides on actual next graph."
+}

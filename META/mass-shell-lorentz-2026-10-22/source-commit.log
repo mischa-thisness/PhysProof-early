@@ -1,0 +1,85 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+8:47AM INF 0 commits scanned.
+8:47AM INF scanned ~55141 bytes (55.14 KB) in 39.8ms
+8:47AM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  sorry-db-guard: WARN                                  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Staged 2 .lean file(s), but `.sorry-db` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  a3c06e23 → 3fe17596).
+  Your working-tree .sorry-db was NOT modified by this check.
+
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
+      git add .sorry-db && git commit --amend --no-edit
+
+  Or, if the drift is intended noise, proceed as-is — `make end` runs
+  the full scan+classify pipeline at close-out.
+
+  Bypass switches:
+      SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check
+      git commit --no-verify                  # skip all hooks
+      STRICT=1                                # escalates this WARN
+                                              # to a BLOCK in shell env
+
+✅ Pre-commit checks passed - proceeding with commit
+[codex/mass-shell-lorentz-2026-10-22 a28efc220] Prove Lorentz invariance of the positive mass-shell measure
+ 41 files changed, 1228 insertions(+)
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build01.log.exit
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build01.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build01.log.target
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build02.log.exit
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build02.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build02.log.target
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build03.log.exit
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build03.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build03.log.target
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build04.log.exit
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build04.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build04.log.target
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build05.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build05.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build06.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build06.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build07.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build07.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build08.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build08.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build09.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build09.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build10.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build10.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/design.md
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-axiom-discharge.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-axiom-discharge.stderr
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-conditional-form.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-conditional-form.stderr
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-degenerate-witness.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-degenerate-witness.stderr
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-exfalso-vacuous.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-exfalso-vacuous.stderr
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-unused-hypothesis.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-unused-hypothesis.stderr
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/handoff.md
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/logs.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/run-build.py
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/scan-scope/MassShellLorentz.lean
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/validation.json
+ create mode 100644 PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean

@@ -1,0 +1,373 @@
+Merge made by the 'ort' strategy.
+ META/fock-second-quantization-2026-10-22/build.py  |   15 +
+ .../build01-inputs.json                            |  891 ++++
+ .../build01-result.json                            |   15 +
+ .../build01.log                                    | 1114 ++++
+ .../build01.log.exit                               |    1 +
+ .../build01.log.gz                                 |  Bin 0 -> 6990 bytes
+ .../build01.log.target                             |    1 +
+ .../build02-inputs.json                            |  891 ++++
+ .../build02-result.json                            |   15 +
+ .../build02.log                                    | 1167 ++++
+ .../build02.log.exit                               |    1 +
+ .../build02.log.gz                                 |  Bin 0 -> 7455 bytes
+ .../build02.log.target                             |    1 +
+ .../build03-inputs.json                            |  891 ++++
+ .../build03-result.json                            |   15 +
+ .../build03.log                                    | 1102 ++++
+ .../build03.log.exit                               |    1 +
+ .../build03.log.gz                                 |  Bin 0 -> 6508 bytes
+ .../build03.log.target                             |    1 +
+ .../build04-inputs.json                            |  891 ++++
+ .../build04-result.json                            |   15 +
+ .../build04.log                                    | 1129 ++++
+ .../build04.log.exit                               |    1 +
+ .../build04.log.gz                                 |  Bin 0 -> 7230 bytes
+ .../build04.log.target                             |    1 +
+ .../build05-inputs.json                            |  891 ++++
+ .../build05-result.json                            |   15 +
+ .../build05.log                                    | 1125 ++++
+ .../build05.log.exit                               |    1 +
+ .../build05.log.gz                                 |  Bin 0 -> 7148 bytes
+ .../build05.log.target                             |    1 +
+ .../build06-inputs.json                            |  891 ++++
+ .../build06-result.json                            |   15 +
+ .../build06.log                                    | 1109 ++++
+ .../build06.log.exit                               |    1 +
+ .../build06.log.gz                                 |  Bin 0 -> 6597 bytes
+ .../build06.log.target                             |    1 +
+ .../detect-axiom-discharge.json                    |    6 +
+ .../detect-axiom-discharge.stderr                  |    0
+ .../detect-conditional-form.json                   |   16 +
+ .../detect-conditional-form.stderr                 |    0
+ .../detect-degenerate-witness.json                 |   22 +
+ .../detect-degenerate-witness.stderr               |    0
+ .../detect-exfalso-vacuous.json                    |    6 +
+ .../detect-exfalso-vacuous.stderr                  |    0
+ .../detect-unused-hypothesis.json                  |   11 +
+ .../detect-unused-hypothesis.stderr                |    0
+ .../independent-review.json                        |    9 +
+ META/fock-second-quantization-2026-10-22/report.md |   97 +
+ .../scan-scope/FockSecondQuantization.lean.txt     |  374 ++
+ .../fock-second-quantization-2026-10-22/scans.json |  117 +
+ .../fock-second-quantization-2026-10-22/setup.json |   12 +
+ .../source-preservation.json                       |   13 +
+ .../mass-shell-lorentz-2026-10-22/build01.log.exit |    1 +
+ META/mass-shell-lorentz-2026-10-22/build01.log.gz  |  Bin 0 -> 110185 bytes
+ .../build01.log.target                             |    1 +
+ .../mass-shell-lorentz-2026-10-22/build02.log.exit |    1 +
+ META/mass-shell-lorentz-2026-10-22/build02.log.gz  |  Bin 0 -> 111451 bytes
+ .../build02.log.target                             |    1 +
+ .../mass-shell-lorentz-2026-10-22/build03.log.exit |    1 +
+ META/mass-shell-lorentz-2026-10-22/build03.log.gz  |  Bin 0 -> 112272 bytes
+ .../build03.log.target                             |    1 +
+ .../mass-shell-lorentz-2026-10-22/build04.log.exit |    1 +
+ META/mass-shell-lorentz-2026-10-22/build04.log.gz  |  Bin 0 -> 112410 bytes
+ .../build04.log.target                             |    1 +
+ META/mass-shell-lorentz-2026-10-22/build05.json    |   14 +
+ META/mass-shell-lorentz-2026-10-22/build05.log.gz  |  Bin 0 -> 111670 bytes
+ META/mass-shell-lorentz-2026-10-22/build06.json    |   14 +
+ META/mass-shell-lorentz-2026-10-22/build06.log.gz  |  Bin 0 -> 112717 bytes
+ META/mass-shell-lorentz-2026-10-22/build07.json    |   14 +
+ META/mass-shell-lorentz-2026-10-22/build07.log.gz  |  Bin 0 -> 111617 bytes
+ META/mass-shell-lorentz-2026-10-22/build08.json    |   14 +
+ META/mass-shell-lorentz-2026-10-22/build08.log.gz  |  Bin 0 -> 110425 bytes
+ META/mass-shell-lorentz-2026-10-22/build09.json    |   14 +
+ META/mass-shell-lorentz-2026-10-22/build09.log.gz  |  Bin 0 -> 110492 bytes
+ META/mass-shell-lorentz-2026-10-22/build10.json    |   14 +
+ META/mass-shell-lorentz-2026-10-22/build10.log.gz  |  Bin 0 -> 110129 bytes
+ META/mass-shell-lorentz-2026-10-22/design.md       |   63 +
+ .../detect-axiom-discharge.json                    |    6 +
+ .../detect-axiom-discharge.stderr                  |    0
+ .../detect-conditional-form.json                   |   16 +
+ .../detect-conditional-form.stderr                 |    0
+ .../detect-degenerate-witness.json                 |   22 +
+ .../detect-degenerate-witness.stderr               |    0
+ .../detect-exfalso-vacuous.json                    |    6 +
+ .../detect-exfalso-vacuous.stderr                  |    0
+ .../detect-unused-hypothesis.json                  |   36 +
+ .../detect-unused-hypothesis.stderr                |    0
+ META/mass-shell-lorentz-2026-10-22/handoff.md      |   27 +
+ .../independent-review.json                        |   10 +
+ META/mass-shell-lorentz-2026-10-22/logs.json       |   52 +
+ META/mass-shell-lorentz-2026-10-22/run-build.py    |   18 +
+ .../scan-scope/MassShellLorentz.lean               |  420 ++
+ .../source-commit.log                              |   85 +
+ META/mass-shell-lorentz-2026-10-22/validation.json |   54 +
+ .../build01-inputs.json                            |  891 ++++
+ .../build01.json                                   |   14 +
+ .../build01.log.gz                                 |  Bin 0 -> 133923 bytes
+ .../build02-inputs.json                            |  891 ++++
+ .../build02.json                                   |   14 +
+ .../build02.log.gz                                 |  Bin 0 -> 133850 bytes
+ .../build03-inputs.json                            |  891 ++++
+ .../build03.json                                   |   14 +
+ .../build03.log.gz                                 |  Bin 0 -> 133922 bytes
+ .../build04-inputs.json                            |  891 ++++
+ .../build04.json                                   |   14 +
+ .../build04.log.gz                                 |  Bin 0 -> 133645 bytes
+ .../build05-inputs.json                            |  891 ++++
+ .../build05.json                                   |   14 +
+ .../build05.log.gz                                 |  Bin 0 -> 133638 bytes
+ .../build06-inputs.json                            |  891 ++++
+ .../build06.json                                   |   14 +
+ .../build06.log.gz                                 |  Bin 0 -> 133904 bytes
+ .../build07-inputs.json                            |  891 ++++
+ .../build07.json                                   |   14 +
+ .../build07.log.gz                                 |  Bin 0 -> 133073 bytes
+ .../build08-inputs.json                            |  891 ++++
+ .../build08.json                                   |   14 +
+ .../build08.log.gz                                 |  Bin 0 -> 132877 bytes
+ .../detect-axiom-discharge.json                    |    6 +
+ .../detect-axiom-discharge.stderr                  |    0
+ .../detect-conditional-form.json                   |   16 +
+ .../detect-conditional-form.stderr                 |    0
+ .../detect-degenerate-witness.json                 |   22 +
+ .../detect-degenerate-witness.stderr               |    0
+ .../detect-exfalso-vacuous.json                    |    6 +
+ .../detect-exfalso-vacuous.stderr                  |    0
+ .../detect-unused-hypothesis.json                  |   11 +
+ .../detect-unused-hypothesis.stderr                |    0
+ .../independent-review.json                        |    6 +
+ .../log-archive.json                               |   34 +
+ META/poincare-fourier-action-2026-10-22/plan.md    |    5 +
+ .../release-independent-review.json                |   82 +
+ META/poincare-fourier-action-2026-10-22/report.md  |  124 +
+ .../review-release.py                              |  103 +
+ .../run-build.py                                   |   19 +
+ .../run-scans.py                                   |   14 +
+ .../scan-scope/PoincareFourierAction.lean.txt      |  217 +
+ META/poincare-fourier-action-2026-10-22/scans.json |   92 +
+ .../build.py                                       |   15 +
+ .../build01-inputs.json                            |  893 ++++
+ .../build01-result.json                            |   15 +
+ .../build01.log                                    | 5578 ++++++++++++++++++++
+ .../build01.log.exit                               |    1 +
+ .../build01.log.target                             |    1 +
+ .../build02-inputs.json                            |  893 ++++
+ .../build02-result.json                            |   15 +
+ .../build02.log                                    | 5470 +++++++++++++++++++
+ .../build02.log.exit                               |    1 +
+ .../build02.log.target                             |    1 +
+ .../build03-inputs.json                            |  893 ++++
+ .../build03-result.json                            |   15 +
+ .../build03.log                                    | 5470 +++++++++++++++++++
+ .../build03.log.exit                               |    1 +
+ .../build03.log.target                             |    1 +
+ .../build04-inputs.json                            |  894 ++++
+ .../build04-result.json                            |   15 +
+ .../build04.log                                    | 5470 +++++++++++++++++++
+ .../build04.log.exit                               |    1 +
+ .../build04.log.target                             |    1 +
+ .../commit-binding.json                            |   12 +
+ .../detect-axiom-discharge.json                    |    6 +
+ .../detect-axiom-discharge.stderr                  |    0
+ .../detect-conditional-form.json                   |   16 +
+ .../detect-conditional-form.stderr                 |    0
+ .../detect-degenerate-witness.json                 |   22 +
+ .../detect-degenerate-witness.stderr               |    0
+ .../detect-exfalso-vacuous.json                    |    6 +
+ .../detect-exfalso-vacuous.stderr                  |    0
+ .../detect-unused-hypothesis.json                  |   11 +
+ .../detect-unused-hypothesis.stderr                |    0
+ .../draft-record.json                              |  126 +
+ .../finalization-edits.json                        |   57 +
+ .../finalize-source.py                             |   55 +
+ .../independent-review.json                        |   19 +
+ .../preservation.py                                |   37 +
+ .../report.md                                      |  111 +
+ .../run-scans.py                                   |   14 +
+ .../scan-scope/ScalarField.lean.txt                | 3394 ++++++++++++
+ .../scans.json                                     |   92 +
+ .../source-preservation.json                       |   44 +
+ .../validation.json                                |  141 +
+ .../QFT/FreeField/FockSecondQuantization.lean      |  374 ++
+ .../Physics/QFT/FreeField/MassShellLorentz.lean    |  420 ++
+ .../QFT/FreeField/PoincareFourierAction.lean       |  217 +
+ PhysProof/Physics/QFT/FreeField/ScalarField.lean   |  323 +-
+ 186 files changed, 52868 insertions(+), 69 deletions(-)
+ create mode 100644 META/fock-second-quantization-2026-10-22/build.py
+ create mode 100644 META/fock-second-quantization-2026-10-22/build01-inputs.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/build01-result.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/build01.log
+ create mode 100644 META/fock-second-quantization-2026-10-22/build01.log.exit
+ create mode 100644 META/fock-second-quantization-2026-10-22/build01.log.gz
+ create mode 100644 META/fock-second-quantization-2026-10-22/build01.log.target
+ create mode 100644 META/fock-second-quantization-2026-10-22/build02-inputs.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/build02-result.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/build02.log
+ create mode 100644 META/fock-second-quantization-2026-10-22/build02.log.exit
+ create mode 100644 META/fock-second-quantization-2026-10-22/build02.log.gz
+ create mode 100644 META/fock-second-quantization-2026-10-22/build02.log.target
+ create mode 100644 META/fock-second-quantization-2026-10-22/build03-inputs.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/build03-result.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/build03.log
+ create mode 100644 META/fock-second-quantization-2026-10-22/build03.log.exit
+ create mode 100644 META/fock-second-quantization-2026-10-22/build03.log.gz
+ create mode 100644 META/fock-second-quantization-2026-10-22/build03.log.target
+ create mode 100644 META/fock-second-quantization-2026-10-22/build04-inputs.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/build04-result.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/build04.log
+ create mode 100644 META/fock-second-quantization-2026-10-22/build04.log.exit
+ create mode 100644 META/fock-second-quantization-2026-10-22/build04.log.gz
+ create mode 100644 META/fock-second-quantization-2026-10-22/build04.log.target
+ create mode 100644 META/fock-second-quantization-2026-10-22/build05-inputs.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/build05-result.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/build05.log
+ create mode 100644 META/fock-second-quantization-2026-10-22/build05.log.exit
+ create mode 100644 META/fock-second-quantization-2026-10-22/build05.log.gz
+ create mode 100644 META/fock-second-quantization-2026-10-22/build05.log.target
+ create mode 100644 META/fock-second-quantization-2026-10-22/build06-inputs.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/build06-result.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/build06.log
+ create mode 100644 META/fock-second-quantization-2026-10-22/build06.log.exit
+ create mode 100644 META/fock-second-quantization-2026-10-22/build06.log.gz
+ create mode 100644 META/fock-second-quantization-2026-10-22/build06.log.target
+ create mode 100644 META/fock-second-quantization-2026-10-22/detect-axiom-discharge.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/detect-axiom-discharge.stderr
+ create mode 100644 META/fock-second-quantization-2026-10-22/detect-conditional-form.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/detect-conditional-form.stderr
+ create mode 100644 META/fock-second-quantization-2026-10-22/detect-degenerate-witness.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/detect-degenerate-witness.stderr
+ create mode 100644 META/fock-second-quantization-2026-10-22/detect-exfalso-vacuous.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/detect-exfalso-vacuous.stderr
+ create mode 100644 META/fock-second-quantization-2026-10-22/detect-unused-hypothesis.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/detect-unused-hypothesis.stderr
+ create mode 100644 META/fock-second-quantization-2026-10-22/independent-review.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/report.md
+ create mode 100644 META/fock-second-quantization-2026-10-22/scan-scope/FockSecondQuantization.lean.txt
+ create mode 100644 META/fock-second-quantization-2026-10-22/scans.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/setup.json
+ create mode 100644 META/fock-second-quantization-2026-10-22/source-preservation.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build01.log.exit
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build01.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build01.log.target
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build02.log.exit
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build02.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build02.log.target
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build03.log.exit
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build03.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build03.log.target
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build04.log.exit
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build04.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build04.log.target
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build05.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build05.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build06.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build06.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build07.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build07.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build08.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build08.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build09.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build09.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build10.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/build10.log.gz
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/design.md
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-axiom-discharge.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-axiom-discharge.stderr
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-conditional-form.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-conditional-form.stderr
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-degenerate-witness.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-degenerate-witness.stderr
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-exfalso-vacuous.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-exfalso-vacuous.stderr
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-unused-hypothesis.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/detect-unused-hypothesis.stderr
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/handoff.md
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/independent-review.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/logs.json
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/run-build.py
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/scan-scope/MassShellLorentz.lean
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/source-commit.log
+ create mode 100644 META/mass-shell-lorentz-2026-10-22/validation.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build01-inputs.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build01.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build01.log.gz
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build02-inputs.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build02.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build02.log.gz
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build03-inputs.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build03.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build03.log.gz
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build04-inputs.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build04.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build04.log.gz
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build05-inputs.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build05.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build05.log.gz
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build06-inputs.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build06.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build06.log.gz
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build07-inputs.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build07.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build07.log.gz
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build08-inputs.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build08.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/build08.log.gz
+ create mode 100644 META/poincare-fourier-action-2026-10-22/detect-axiom-discharge.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/detect-axiom-discharge.stderr
+ create mode 100644 META/poincare-fourier-action-2026-10-22/detect-conditional-form.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/detect-conditional-form.stderr
+ create mode 100644 META/poincare-fourier-action-2026-10-22/detect-degenerate-witness.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/detect-degenerate-witness.stderr
+ create mode 100644 META/poincare-fourier-action-2026-10-22/detect-exfalso-vacuous.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/detect-exfalso-vacuous.stderr
+ create mode 100644 META/poincare-fourier-action-2026-10-22/detect-unused-hypothesis.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/detect-unused-hypothesis.stderr
+ create mode 100644 META/poincare-fourier-action-2026-10-22/independent-review.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/log-archive.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/plan.md
+ create mode 100644 META/poincare-fourier-action-2026-10-22/release-independent-review.json
+ create mode 100644 META/poincare-fourier-action-2026-10-22/report.md
+ create mode 100644 META/poincare-fourier-action-2026-10-22/review-release.py
+ create mode 100644 META/poincare-fourier-action-2026-10-22/run-build.py
+ create mode 100644 META/poincare-fourier-action-2026-10-22/run-scans.py
+ create mode 100644 META/poincare-fourier-action-2026-10-22/scan-scope/PoincareFourierAction.lean.txt
+ create mode 100644 META/poincare-fourier-action-2026-10-22/scans.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build.py
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build01-inputs.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build01-result.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build01.log
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build01.log.exit
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build01.log.target
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build02-inputs.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build02-result.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build02.log
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build02.log.exit
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build02.log.target
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build03-inputs.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build03-result.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build03.log
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build03.log.exit
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build03.log.target
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build04-inputs.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build04-result.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build04.log
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build04.log.exit
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/build04.log.target
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/commit-binding.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/detect-axiom-discharge.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/detect-axiom-discharge.stderr
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/detect-conditional-form.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/detect-conditional-form.stderr
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/detect-degenerate-witness.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/detect-degenerate-witness.stderr
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/detect-exfalso-vacuous.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/detect-exfalso-vacuous.stderr
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/detect-unused-hypothesis.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/detect-unused-hypothesis.stderr
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/draft-record.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/finalization-edits.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/finalize-source.py
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/independent-review.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/preservation.py
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/report.md
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/run-scans.py
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/scan-scope/ScalarField.lean.txt
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/scans.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/source-preservation.json
+ create mode 100644 META/scalar-poincare-construction-2026-10-22/validation.json
+ create mode 100644 PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean
+ create mode 100644 PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean
+ create mode 100644 PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean

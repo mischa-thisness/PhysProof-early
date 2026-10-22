@@ -1,0 +1,24 @@
+{
+  "reviewer": "independent physics subagent",
+  "checked_utc": "2026-10-22T16:00:55.613942+00:00",
+  "pass": true,
+  "scope": "Read-only review of exact script bytes; actual browser and publication results recorded separately",
+  "files": {
+    "fifteen-browser-check.cjs": "6ff6c6e61a5f090cf46153c248a68c67457ddec176c1a5e4692e20f554e95e36",
+    "deploy-reviewed.py": "f890dcfd2b62a3856522f56669729f24b7eaaea9b459df112fef2b7929704ecf",
+    "worker-readback.py": "0d117b258275e9f31751de6b84630ceb551608e7880e01a9c4b8c909a785858c"
+  },
+  "checks": [
+    "Selected source snapshot and all five receipt fields",
+    "Exact locally validated Atlas hash, WebGL2 rendering and no Atlas errors",
+    "Exact numeric109 and exactly three surviving Scalar axioms",
+    "All15 declaration kinds, source lines, status and standard3 dependency class",
+    "Pinned compiled Worker SHA256 and byte count, plus equality with local dist",
+    "Fresh main identity and selected source receipt verification before normal deploy"
+  ],
+  "limits": [
+    "Invoke deploy explicit --run03 (or later verified run)",
+    "For later runs select both snapshot and receipt in browser environment",
+    "Cloudflare code and deployment metadata reads are not atomic; point-in-time verification only"
+  ]
+}

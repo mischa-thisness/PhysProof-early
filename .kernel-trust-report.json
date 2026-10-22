@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T16:06:38.932071+00:00",
+  "generated": "2026-10-22T16:32:58.748359+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2159,11 +2159,14 @@
     "PhysProof.Physics.QFT.FreeField.FockCyclicity": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockImplementerRigidity": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FockSecondQuantization": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockSpace": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockStrongContinuity": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockWeakMixing": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.MassShellLorentz": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoincareActionLaw": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.PoincareFourierAction": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.ScalarField": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect": "kernel-pure",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser": "kernel-pure",
@@ -2439,9 +2442,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 885,
-    "modules": 885,
-    "import_edges": 1972,
+    "files_scanned": 888,
+    "modules": 888,
+    "import_edges": 1979,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2460,12 +2463,12 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 802,
+      "kernel-pure": 805,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
     "module_tier_pct": {
-      "kernel-pure": 90.6,
+      "kernel-pure": 90.7,
       "compiler-trusted-direct": 0.7,
       "compiler-trusted-transitive": 8.7
     },

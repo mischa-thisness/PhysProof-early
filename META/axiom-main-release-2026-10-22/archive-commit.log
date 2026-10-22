@@ -1,0 +1,22 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+9:08AM INF 0 commits scanned.
+9:08AM INF scanned ~7816 bytes (7.82 KB) in 42.4ms
+9:08AM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+✅ Pre-commit checks passed - proceeding with commit
+[codex/axiom-main-release-2026-10-22 cd9f673ae] Retain complete preflight store archive and release hook evidence
+ 2 files changed, 105 insertions(+)
+ create mode 100644 META/axiom-main-release-2026-10-22/preflight01-generated.tar.gz
+ create mode 100644 META/axiom-main-release-2026-10-22/release-commit.log

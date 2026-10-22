@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T16:06:37.008242+00:00",
+  "generated": "2026-10-22T16:32:56.862517+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5459,13 +5459,13 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 315,
-    "total_occurrences": 13076,
+    "distinct_symbols": 316,
+    "total_occurrences": 13102,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        1097
+        1100
       ],
       [
         "List",
@@ -5493,23 +5493,23 @@
       ],
       [
         "NormedAddCommGroup",
-        362
+        364
       ],
       [
         "Matrix",
-        354
+        355
+      ],
+      [
+        "EuclideanSpace",
+        351
+      ],
+      [
+        "h",
+        350
       ],
       [
         "Nat",
         346
-      ],
-      [
-        "EuclideanSpace",
-        343
-      ],
-      [
-        "h",
-        342
       ],
       [
         "InnerProductSpace",
@@ -5586,8 +5586,8 @@
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 174,
-    "total_occurrences": 5008,
+    "distinct_symbols": 175,
+    "total_occurrences": 5071,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5596,7 +5596,7 @@
       ],
       [
         "L",
-        340
+        342
       ],
       [
         "State",
@@ -5623,16 +5623,16 @@
         94
       ],
       [
+        "BoseFockSpace",
+        91
+      ],
+      [
         "Stmt",
         90
       ],
       [
         "TorusPlaq",
         90
-      ],
-      [
-        "BoseFockSpace",
-        85
       ],
       [
         "GaugeGroup",
@@ -5648,7 +5648,7 @@
       ],
       [
         "SchwartzSpace4",
-        70
+        75
       ],
       [
         "SpecialUnitaryGroup",
@@ -5770,15 +5770,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 885,
-    "declarations_parsed": 27447,
+    "files_scanned": 888,
+    "declarations_parsed": 27555,
     "prop_valued_defs": 130,
     "prop_def_unfoldings": 149,
-    "definition_sites": 6022,
-    "producer_symbols": 1787,
-    "theorems_with_premises": 10636,
+    "definition_sites": 6045,
+    "producer_symbols": 1790,
+    "theorems_with_premises": 10690,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 5008,
+    "data_alias_premises_skipped": 5071,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 124,
