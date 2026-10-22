@@ -887,12 +887,73 @@ theorem bell_w14_singlet_collinear_orthogonality_and_tsirelson_fraction_matches_
   · rw [div_pow, hnorm_sq, Set.mem_Icc]
     simp [shalm2015]; norm_num
 
+/-- **Derived singlet correlation at `π/3` (`-1/2`) and `2π/3` (`+1/2`), quadrature Pythagorean identity, and squared LHV excess `S² - 4`.**
+    Proves that `quantumCorrelation_singlet 0 (π/3) = -1/2`, `quantumCorrelation_singlet 0 (2π/3) = 1/2`,
+    and `(quantumCorrelation_singlet (π/2) b)² + (quantumCorrelation_singlet 0 b)² = 1` for all `b`,
+    and brackets the squared LHV violation excess `S² - 4` in bilateral rational intervals of width `1/100`
+    for all four Bell benchmark experiments. -/
+theorem bell_w18_singlet_special_angle_correlations_and_squared_excess_matches_derived :
+    quantumCorrelation_singlet 0 (Real.pi / 3) = -(1 / 2) ∧
+    quantumCorrelation_singlet 0 (2 * Real.pi / 3) = 1 / 2 ∧
+    (∀ b : ℝ, (quantumCorrelation_singlet (Real.pi / 2) b) ^ 2 +
+      (quantumCorrelation_singlet 0 b) ^ 2 = 1) ∧
+    ((hensen2015.value : ℝ) ^ 2 - 4) ∈ Set.Icc (185 / 100 : ℝ) (186 / 100) ∧
+    ((aspect1982.value : ℝ) ^ 2 - 4) ∈ Set.Icc (329 / 100 : ℝ) (330 / 100) ∧
+    ((giustina2015.value : ℝ) ^ 2 - 4) ∈ Set.Icc (156 / 100 : ℝ) (157 / 100) ∧
+    ((shalm2015.value : ℝ) ^ 2 - 4) ∈ Set.Icc (161 / 100 : ℝ) (162 / 100) := by
+  refine ⟨?_, ?_, ?_,
+    by rw [Set.mem_Icc]; simp [hensen2015]; norm_num,
+    by rw [Set.mem_Icc]; simp [aspect1982]; norm_num,
+    by rw [Set.mem_Icc]; simp [giustina2015]; norm_num,
+    by rw [Set.mem_Icc]; simp [shalm2015]; norm_num⟩
+  · unfold quantumCorrelation_singlet
+    rw [show (0 : ℝ) - Real.pi / 3 = -(Real.pi / 3) by ring, Real.cos_neg, Real.cos_pi_div_three]
+  · unfold quantumCorrelation_singlet
+    rw [show (0 : ℝ) - 2 * Real.pi / 3 = -(Real.pi - Real.pi / 3) by ring,
+      Real.cos_neg, Real.cos_pi_sub, Real.cos_pi_div_three]
+    ring
+  · intro b
+    unfold quantumCorrelation_singlet
+    rw [show (0 : ℝ) - b = -b by ring, Real.cos_neg, Real.cos_pi_div_two_sub]
+    nlinarith [Real.sin_sq_add_cos_sq b]
+
+open scoped Matrix.Norms.L2Operator in
+/-- **Derived squared Tsirelson headroom `‖chshOp‖² - S²`, quantum-LHV range partition `(S² - 4) + (‖chshOp‖² - S²) = 4`, and 1σ disjointness of Aspect 1982 from the 2015 loophole-free triad.**
+    Proves that the sum of squared LHV excess and squared Tsirelson headroom equals `4` for every `s`,
+    brackets `‖chshOp‖² - S²` in bilateral rational intervals of width `1/100` for all four experiments,
+    and certifies that `hensen2015`, `giustina2015`, and `shalm2015` are 1σ-disjoint from `aspect1982`. -/
+theorem bell_w18_squared_tsirelson_headroom_and_disjoint_aspect_loophole_free_matches_derived :
+    (∀ s : ℝ, (s ^ 2 - 4) + (‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 - s ^ 2) = 4) ∧
+    (‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 - (hensen2015.value : ℝ) ^ 2) ∈
+      Set.Icc (214 / 100 : ℝ) (215 / 100) ∧
+    (‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 - (aspect1982.value : ℝ) ^ 2) ∈
+      Set.Icc (70 / 100 : ℝ) (71 / 100) ∧
+    (‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 - (giustina2015.value : ℝ) ^ 2) ∈
+      Set.Icc (243 / 100 : ℝ) (244 / 100) ∧
+    (‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 - (shalm2015.value : ℝ) ^ 2) ∈
+      Set.Icc (238 / 100 : ℝ) (239 / 100) ∧
+    hensen2015.disjointFrom aspect1982 ∧
+    giustina2015.disjointFrom aspect1982 ∧
+    shalm2015.disjointFrom aspect1982 := by
+  have hnorm_sq : ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 = 8 :=
+    bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived.2.2.1
+  refine ⟨fun s => by rw [hnorm_sq]; ring,
+    by rw [hnorm_sq, Set.mem_Icc]; simp [hensen2015]; norm_num,
+    by rw [hnorm_sq, Set.mem_Icc]; simp [aspect1982]; norm_num,
+    by rw [hnorm_sq, Set.mem_Icc]; simp [giustina2015]; norm_num,
+    by rw [hnorm_sq, Set.mem_Icc]; simp [shalm2015]; norm_num,
+    by unfold Measurement.disjointFrom Measurement.interval; rw [Set.disjoint_left]; intro x hx1 hx2; rw [Set.mem_Icc] at hx1 hx2; simp only [hensen2015, aspect1982] at hx1 hx2; norm_num at hx1 hx2; linarith,
+    by unfold Measurement.disjointFrom Measurement.interval; rw [Set.disjoint_left]; intro x hx1 hx2; rw [Set.mem_Icc] at hx1 hx2; simp only [giustina2015, aspect1982] at hx1 hx2; norm_num at hx1 hx2; linarith,
+    by unfold Measurement.disjointFrom Measurement.interval; rw [Set.disjoint_left]; intro x hx1 hx2; rw [Set.mem_Icc] at hx1 hx2; simp only [shalm2015, aspect1982] at hx1 hx2; norm_num at hx1 hx2; linarith⟩
+
 #check bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived
 #check bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived
 #check bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived
 #check bell_w6_singlet_exact_tsirelson_and_bells_nogo_matches_derived
 #check bell_w14_violation_significance_and_consistency_matches_derived
 #check bell_w14_singlet_collinear_orthogonality_and_tsirelson_fraction_matches_derived
+#check bell_w18_singlet_special_angle_correlations_and_squared_excess_matches_derived
+#check bell_w18_squared_tsirelson_headroom_and_disjoint_aspect_loophole_free_matches_derived
 assert_pure_kernel singlet_correlation_matches_derived
 assert_pure_kernel chsh_tsirelson_matches_derived
 assert_pure_kernel bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived
@@ -901,6 +962,8 @@ assert_pure_kernel bell_w6_landau_commutator_obstruction_and_squared_window_matc
 assert_pure_kernel bell_w6_singlet_exact_tsirelson_and_bells_nogo_matches_derived
 assert_pure_kernel bell_w14_violation_significance_and_consistency_matches_derived
 assert_pure_kernel bell_w14_singlet_collinear_orthogonality_and_tsirelson_fraction_matches_derived
+assert_pure_kernel bell_w18_singlet_special_angle_correlations_and_squared_excess_matches_derived
+assert_pure_kernel bell_w18_squared_tsirelson_headroom_and_disjoint_aspect_loophole_free_matches_derived
 
 end PhysProof
 

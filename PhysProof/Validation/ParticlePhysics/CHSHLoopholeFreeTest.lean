@@ -838,12 +838,57 @@ theorem chsh_lf_w14_lhv_pull_hierarchy_and_pr_box_gap_matches_derived :
     by intro h; have hv := h (Measurement.value_mem_interval _); rw [Set.mem_Icc] at hv; norm_num [hensen_chsh] at hv,
     storz_falsifies_lhv⟩
 
+/-- **Derived squared visibility excess `V²(S) - 1/2 = (S² - 4)/8`, quantum-classical visibility partition, and four-platform excess brackets.**
+    Proves the algebraic excess identity `chsh_lf_w5_visibilitySq s - 1/2 = (s² - 4)/8` and the
+    complement partition `(V²(s) - 1/2) + (1 - V²(s)) = 1/2`, and brackets the squared visibility
+    excess above the classical floor `1/2` in bilateral rational intervals of width `1/100`
+    across all four loophole-free experiments (`[23/100, 24/100]`, `[20/100, 21/100]`, `[19/100, 20/100]`, `[3/100, 4/100]`). -/
+theorem chsh_lf_w18_visibility_excess_over_lhv_floor_and_partition_matches_derived :
+    (∀ s : ℝ, chsh_lf_w5_visibilitySq s - 1 / 2 = (s ^ 2 - 4) / 8) ∧
+    (∀ s : ℝ, (chsh_lf_w5_visibilitySq s - 1 / 2) + (1 - chsh_lf_w5_visibilitySq s) = 1 / 2) ∧
+    (chsh_lf_w5_visibilitySq hensen_chsh.value - 1 / 2) ∈ Set.Icc (23 / 100 : ℝ) (24 / 100) ∧
+    (chsh_lf_w5_visibilitySq shalm_chsh.value - 1 / 2) ∈ Set.Icc (20 / 100 : ℝ) (21 / 100) ∧
+    (chsh_lf_w5_visibilitySq giustina_chsh.value - 1 / 2) ∈ Set.Icc (19 / 100 : ℝ) (20 / 100) ∧
+    (chsh_lf_w5_visibilitySq storz_chsh.value - 1 / 2) ∈ Set.Icc (3 / 100 : ℝ) (4 / 100) := by
+  refine ⟨fun s => by unfold chsh_lf_w5_visibilitySq; ring,
+    fun s => by ring,
+    by unfold chsh_lf_w5_visibilitySq; rw [Set.mem_Icc]; simp [hensen_chsh]; norm_num,
+    by unfold chsh_lf_w5_visibilitySq; rw [Set.mem_Icc]; simp [shalm_chsh]; norm_num,
+    by unfold chsh_lf_w5_visibilitySq; rw [Set.mem_Icc]; simp [giustina_chsh]; norm_num,
+    by unfold chsh_lf_w5_visibilitySq; rw [Set.mem_Icc]; simp [storz_chsh]; norm_num⟩
+
+/-- **Derived 22σ lower-edge LHV clearance for Storz 2023, exact rational 1σ intervals, and 1σ disjointness from the 2015 loophole-free triad.**
+    Proves that the 22σ lower edge of `storz_chsh` equals `20021 / 10000 > 2`, locks the exact
+    rational 1σ intervals of all four loophole-free CHSH records, and certifies that the
+    superconducting-circuit interval `storz_chsh` is 1σ-disjoint from `hensen_chsh`, `shalm_chsh`, and `giustina_chsh`. -/
+theorem chsh_lf_w18_storz_disjoint_from_2015_triad_and_22sigma_lhv_gap_matches_derived :
+    (storz_chsh.value : ℝ) - 22 * storz_chsh.uncertainty = 20021 / 10000 ∧
+    (2 : ℝ) < (storz_chsh.value : ℝ) - 22 * storz_chsh.uncertainty ∧
+    hensen_chsh.interval = Set.Icc (111 / 50 : ℝ) (131 / 50) ∧
+    shalm_chsh.interval = Set.Icc (57 / 25 : ℝ) (123 / 50) ∧
+    giustina_chsh.interval = Set.Icc (113 / 50 : ℝ) (123 / 50) ∧
+    storz_chsh.interval = Set.Icc (10357 / 5000 : ℝ) (1039 / 500) ∧
+    storz_chsh.disjointFrom hensen_chsh ∧
+    storz_chsh.disjointFrom shalm_chsh ∧
+    storz_chsh.disjointFrom giustina_chsh := by
+  refine ⟨by simp [storz_chsh]; norm_num,
+    by simp [storz_chsh]; norm_num,
+    by unfold Measurement.interval; simp [hensen_chsh]; norm_num,
+    by unfold Measurement.interval; simp [shalm_chsh]; norm_num,
+    by unfold Measurement.interval; simp [giustina_chsh]; norm_num,
+    by unfold Measurement.interval; simp [storz_chsh]; norm_num,
+    by unfold Measurement.disjointFrom Measurement.interval; rw [Set.disjoint_left]; intro x hx1 hx2; rw [Set.mem_Icc] at hx1 hx2; simp only [storz_chsh, hensen_chsh] at hx1 hx2; norm_num at hx1 hx2; linarith,
+    by unfold Measurement.disjointFrom Measurement.interval; rw [Set.disjoint_left]; intro x hx1 hx2; rw [Set.mem_Icc] at hx1 hx2; simp only [storz_chsh, shalm_chsh] at hx1 hx2; norm_num at hx1 hx2; linarith,
+    by unfold Measurement.disjointFrom Measurement.interval; rw [Set.disjoint_left]; intro x hx1 hx2; rw [Set.mem_Icc] at hx1 hx2; simp only [storz_chsh, giustina_chsh] at hx1 hx2; norm_num at hx1 hx2; linarith⟩
+
 #check chsh_lf_w5_pauli_eigenstate_and_consistency_matches_derived
 #check chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived
 #check chsh_lf_w6_excess_over_lhv_and_pauli_dichotomy_matches_derived
 #check chsh_lf_w6_platform_hierarchy_and_tsirelson_headroom_matches_derived
 #check chsh_lf_w14_visibility_headroom_and_central_window_matches_derived
 #check chsh_lf_w14_lhv_pull_hierarchy_and_pr_box_gap_matches_derived
+#check chsh_lf_w18_visibility_excess_over_lhv_floor_and_partition_matches_derived
+#check chsh_lf_w18_storz_disjoint_from_2015_triad_and_22sigma_lhv_gap_matches_derived
 example : chsh_lf_w5_visibilitySq 2 = 1 / 2 :=
   chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived.1
 assert_pure_kernel chsh_lf_w5_pauli_eigenstate_and_consistency_matches_derived
@@ -852,6 +897,8 @@ assert_pure_kernel chsh_lf_w6_excess_over_lhv_and_pauli_dichotomy_matches_derive
 assert_pure_kernel chsh_lf_w6_platform_hierarchy_and_tsirelson_headroom_matches_derived
 assert_pure_kernel chsh_lf_w14_visibility_headroom_and_central_window_matches_derived
 assert_pure_kernel chsh_lf_w14_lhv_pull_hierarchy_and_pr_box_gap_matches_derived
+assert_pure_kernel chsh_lf_w18_visibility_excess_over_lhv_floor_and_partition_matches_derived
+assert_pure_kernel chsh_lf_w18_storz_disjoint_from_2015_triad_and_22sigma_lhv_gap_matches_derived
 
 end PhysProof
 
