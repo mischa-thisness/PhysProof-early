@@ -763,6 +763,62 @@ theorem hspec_w14_bohr_level_ratios_and_dirac_shift_matches_derived :
     simp only [rydbergFrequency, alpha_inverse_codata2022, proton_mass_mev, electron_mass_mev]
     norm_num
 
+/-- **Three-step Ritz `1 → 2 → 3 → 4` cascade identity, Lyman-γ / Lyman-α `5/4` ratio,
+    Lyman-β / Lyman-α `32/27` ratio, and Lyman-γ energy bracket.**
+    Proves `hydrogenEnergy 1 / hydrogenEnergy 4 = 16`, the three-transition Ritz sum
+    `hydrogenTransition 2 1 + hydrogenTransition 3 2 + hydrogenTransition 4 3 = hydrogenTransition 4 1`,
+    the exact transition ratios `hydrogenTransition 4 1 / hydrogenTransition 2 1 = 5 / 4` and
+    `hydrogenTransition 3 1 / hydrogenTransition 2 1 = 32 / 27`, brackets `hydrogenTransition 4 1`
+    in `(127 / 10, 128 / 10)` eV, and conjoins `LymanAlphaReducedMassTest` consistency. -/
+theorem hspec_w18_paschen_cascade_and_lyman_gamma_ratios_matches_derived :
+    hydrogenEnergy 1 / hydrogenEnergy 4 = 16 ∧
+    hydrogenTransition 2 1 + hydrogenTransition 3 2 + hydrogenTransition 4 3 =
+      hydrogenTransition 4 1 ∧
+    hydrogenTransition 4 1 / hydrogenTransition 2 1 = 5 / 4 ∧
+    hydrogenTransition 3 1 / hydrogenTransition 2 1 = 32 / 27 ∧
+    (127 / 10 : ℚ) < hydrogenTransition 4 1 ∧
+    hydrogenTransition 4 1 < 128 / 10 ∧
+    TestablePrediction.isConsistent (alpha := LymanAlphaReducedMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, lymanAlphaReducedMassTest_consistent⟩
+  · norm_num [hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+
+/-- **Derived nuclear-recoil ionization shift `R_∞ (1 - μ/m_e) ∈ (7.4, 7.5)` meV and
+    `(6, 7)` μeV literal-versus-CODATA reduced-mass ionization rounding offset.**
+    Proves the algebraic recoil identity
+    `rydbergEnergy_eV - ionization_reducedMass_eV = rydbergEnergy_eV * (1 - reducedMassFactor)`,
+    brackets the nuclear-recoil ionization shift `rydbergEnergy_eV - ionization_reducedMass_eV`
+    in `(74 / 10000, 75 / 10000)` eV, brackets `ionization_reducedMass_eV - ionization_reducedMass_codata_eV`
+    in `(6 / 10 ^ 6, 7 / 10 ^ 6)` eV, and conjoins `HydrogenIonizationReducedMassTest` consistency. -/
+theorem hspec_w18_ionization_recoil_shift_and_codata_agreement_matches_derived :
+    rydbergEnergy_eV - ionization_reducedMass_eV =
+      rydbergEnergy_eV * (1 - reducedMassFactor) ∧
+    (74 / 10000 : ℚ) < rydbergEnergy_eV - ionization_reducedMass_eV ∧
+    rydbergEnergy_eV - ionization_reducedMass_eV < 75 / 10000 ∧
+    (6 / 10 ^ 6 : ℚ) < ionization_reducedMass_eV - ionization_reducedMass_codata_eV ∧
+    ionization_reducedMass_eV - ionization_reducedMass_codata_eV < 7 / 10 ^ 6 ∧
+    TestablePrediction.isConsistent (alpha := HydrogenIonizationReducedMassTest) := by
+  refine ⟨by unfold ionization_reducedMass_eV; ring, ?_, ?_, ?_, ?_,
+    hydrogenIonizationReducedMassTest_consistent⟩
+  · unfold ionization_reducedMass_eV rydbergEnergy_eV reducedMassFactor
+    simp only [proton_mass_mev, electron_mass_mev]
+    norm_num
+  · unfold ionization_reducedMass_eV rydbergEnergy_eV reducedMassFactor
+    simp only [proton_mass_mev, electron_mass_mev]
+    norm_num
+  · unfold ionization_reducedMass_codata_eV ionization_reducedMass_eV
+      rydbergEnergy_codata_eV rydbergEnergy_eV reducedMassFactor eOverH_HzPerEV
+    simp only [rydbergFrequency, proton_mass_mev, electron_mass_mev]
+    norm_num
+  · unfold ionization_reducedMass_codata_eV ionization_reducedMass_eV
+      rydbergEnergy_codata_eV rydbergEnergy_eV reducedMassFactor eOverH_HzPerEV
+    simp only [rydbergFrequency, proton_mass_mev, electron_mass_mev]
+    norm_num
+
 /-! ## Type checks and guards -/
 
 #check hcOverE_eVnm
@@ -786,6 +842,8 @@ theorem hspec_w14_bohr_level_ratios_and_dirac_shift_matches_derived :
 #check hspec_w9_ionization_dirac_ladder_and_reduced_mass_matches_derived
 #check hspec_w14_reduced_mass_wavelength_shifts_matches_derived
 #check hspec_w14_bohr_level_ratios_and_dirac_shift_matches_derived
+#check hspec_w18_paschen_cascade_and_lyman_gamma_ratios_matches_derived
+#check hspec_w18_ionization_recoil_shift_and_codata_agreement_matches_derived
 
 assert_no_sorry rydbergEnergy_eV_matches_derived
 assert_no_sorry hydrogen_lyman_alpha_matches_derived
@@ -810,5 +868,7 @@ assert_pure_kernel hspec_w9_reduced_mass_wavelength_ratio_and_ritz_matches_deriv
 assert_pure_kernel hspec_w9_ionization_dirac_ladder_and_reduced_mass_matches_derived
 assert_pure_kernel hspec_w14_reduced_mass_wavelength_shifts_matches_derived
 assert_pure_kernel hspec_w14_bohr_level_ratios_and_dirac_shift_matches_derived
+assert_pure_kernel hspec_w18_paschen_cascade_and_lyman_gamma_ratios_matches_derived
+assert_pure_kernel hspec_w18_ionization_recoil_shift_and_codata_agreement_matches_derived
 
 end PhysProof
