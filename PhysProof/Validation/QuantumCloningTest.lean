@@ -1146,8 +1146,77 @@ theorem cloning_choi_dual_certificate_and_no_cloning_matches_derived :
   apply supra_derived_universal_cloner_impossible C
   norm_num [cummins_nmr_cloning_fidelity]
 
+open scoped ComplexOrder in
+/-- **Derived Bužek-Hillery isometry inner-product law, homogeneous quartic fidelity, and Choi CPTP witness.**
+    (1) for all `α β α' β' : ℂ`, `bhOutput` preserves inner products up to the factor `6`
+    (`bhOutput_inner_map`), has squared norm `6` on every unit input (`bhOutput_norm`), and
+    satisfies the unnormalized quartic polynomial identity `fidelityA_polynomial α β`;
+    (2) the explicit CPTP Choi matrix `bhChoi` is positive semidefinite (`bhChoi_pos`) and has left
+    partial trace `bhChoi.traceLeft = 1` (`bhChoi_traceLeft`);
+    (3) both `lamas_linares_photon_cloning_fidelity` and `cummins_nmr_cloning_fidelity` satisfy
+    tight bilateral `.consistentWith` witnesses on their 1σ intervals. -/
+theorem cloning_isometry_norm_and_homogeneous_fidelity_matches_derived :
+    (∀ α β α' β' : ℂ,
+      (∑ a : Fin 2, ∑ b : Fin 2, ∑ m : Fin 2,
+        (starRingEnd ℂ) (Quantum.BuzekHillery.bhOutput α β a b m) *
+          Quantum.BuzekHillery.bhOutput α' β' a b m) =
+      6 * ((starRingEnd ℂ) α * α' + (starRingEnd ℂ) β * β')) ∧
+    (∀ α β : ℂ, Complex.normSq α + Complex.normSq β = 1 →
+      (∑ a : Fin 2, ∑ b : Fin 2, ∑ m : Fin 2,
+        (starRingEnd ℂ) (Quantum.BuzekHillery.bhOutput α β a b m) *
+          Quantum.BuzekHillery.bhOutput α β a b m) = 6) ∧
+    (∀ α β : ℂ,
+      (∑ i : Fin 2, ∑ j : Fin 2,
+        (starRingEnd ℂ) (![α, β] i) * Quantum.BuzekHillery.cloneA α β i j * ![α, β] j) =
+      (5 / 6 : ℂ) * (α * (starRingEnd ℂ) α + β * (starRingEnd ℂ) β) ^ 2) ∧
+    Quantum.UniversalCloning.bhChoi.PosSemidef ∧
+    Quantum.UniversalCloning.bhChoi.traceLeft = 1 ∧
+    lamas_linares_photon_cloning_fidelity.consistentWith (Set.Icc (80 / 100 : ℝ) (82 / 100)) ∧
+    cummins_nmr_cloning_fidelity.consistentWith (Set.Icc (8233 / 10000 : ℝ) (8433 / 10000)) :=
+  ⟨Quantum.BuzekHillery.bhOutput_inner_map,
+    fun _ _ h => Quantum.BuzekHillery.bhOutput_norm h,
+    Quantum.BuzekHillery.fidelityA_polynomial,
+    Quantum.UniversalCloning.bhChoi_pos,
+    Quantum.UniversalCloning.bhChoi_traceLeft,
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [lamas_linares_photon_cloning_fidelity])
+      (by norm_num [lamas_linares_photon_cloning_fidelity]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [cummins_nmr_cloning_fidelity])
+      (by norm_num [cummins_nmr_cloning_fidelity])⟩
+
+open scoped Kronecker in
+/-- **Derived Werner 1→2 to 1→3 fidelity degradation, phase-covariant 1/18 gap, and Choi pairing.**
+    (1) the universal Werner cloning law drops by `1 / 18` from `N = 2` (`5 / 6`) to `N = 3` (`7 / 9`),
+    matching the exact `1 / 18` phase-covariant advantage `phaseCovariantFidelityOdd 3 - wernerUniversalFidelity 3 = 1 / 18`;
+    (2) for every CPTP channel `C : Channel`, input `P : QMatrix`, and two-qubit observable `O`,
+    `((C.map P) * O).trace = (C.choi * (O ⊗ₖ P.transpose)).trace` (`choi_pairing`);
+    (3) `sciarrino_1to3_phase_covariant_cloning` satisfies a tight bilateral `.consistentWith` check
+    on `[813/1000, 853/1000]` and `SciarrinoPhaseCovariantTest` is consistent. -/
+theorem cloning_werner_degradation_and_phase_covariant_gap_matches_derived :
+    wernerUniversalFidelity 2 - wernerUniversalFidelity 3 = 1 / 18 ∧
+    phaseCovariantFidelityOdd 3 - wernerUniversalFidelity 3 = 1 / 18 ∧
+    wernerUniversalFidelity 3 < wernerUniversalFidelity 2 ∧
+    (∀ (C : Quantum.UniversalCloning.Channel)
+       (P : Quantum.UniversalCloning.QMatrix)
+       (O : Matrix Quantum.UniversalCloning.Pair Quantum.UniversalCloning.Pair ℂ),
+      ((C.map P) * O).trace = (C.choi * (O ⊗ₖ P.transpose)).trace) ∧
+    sciarrino_1to3_phase_covariant_cloning.consistentWith
+      (Set.Icc (813 / 1000 : ℝ) (853 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := SciarrinoPhaseCovariantTest) := by
+  refine ⟨by rw [wernerUniversalFidelity_two, wernerUniversalFidelity_three]; norm_num,
+    by rw [phaseCovariantFidelityOdd_three, wernerUniversalFidelity_three]; norm_num,
+    by rw [wernerUniversalFidelity_two, wernerUniversalFidelity_three]; norm_num,
+    Quantum.UniversalCloning.choi_pairing,
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [sciarrino_1to3_phase_covariant_cloning])
+      (by norm_num [sciarrino_1to3_phase_covariant_cloning]),
+    sciarrinoPhaseCovariantTest_consistent⟩
+
 #check cloning_shrinking_marginal_and_isometry_matches_derived
 #check cloning_choi_dual_certificate_and_no_cloning_matches_derived
+#check cloning_isometry_norm_and_homogeneous_fidelity_matches_derived
+#check cloning_werner_degradation_and_phase_covariant_gap_matches_derived
 assert_pure_kernel universal_cloning_ceiling_from_channels
 assert_pure_kernel buzek_hillery_optimality_matches_derived
 assert_pure_kernel lamas_linares_below_derived_cloning_ceiling
@@ -1156,5 +1225,7 @@ assert_pure_kernel phase_covariant_sciarrino_matches_derived
 assert_pure_kernel cloning_cptp_six_state_and_experiments_matches_derived
 assert_pure_kernel cloning_shrinking_marginal_and_isometry_matches_derived
 assert_pure_kernel cloning_choi_dual_certificate_and_no_cloning_matches_derived
+assert_pure_kernel cloning_isometry_norm_and_homogeneous_fidelity_matches_derived
+assert_pure_kernel cloning_werner_degradation_and_phase_covariant_gap_matches_derived
 
 end PhysProof

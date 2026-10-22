@@ -436,19 +436,77 @@ theorem antibunch_src_scale_moments_and_nv_comparison_matches_derived :
     norm_num [Measurement.interval, somaschi2016_g2] at hmem
     linarith [hmem.2]
 
+/-- **Derived Mandel `g⁽²⁾(0) - 1` sign separation: sub-Poissonian QD3 vs coherent/flickering boundary
+    (`antibunch_src_mandel_subpoisson_and_coherent_boundary_matches_derived`):**
+    (1) for the coherent reference `steadyIntensity`, `steadyIntensity.g2 - 1 = 0`, and for every
+    classical intensity model `m : FiniteIntensityModel n`, `0 ≤ m.g2 - 1`;
+    (2) for the single-photon Fock state `|1⟩`, `g2Fock 1 - 1 = -1`;
+    (3) for every `v ∈ somaschi2016_g2.interval`, the normalized Mandel factor `v - 1` lies in
+    `Set.Icc (-9984 / 10000 : ℝ) (-9960 / 10000)` (strictly negative), while `somaschi2016_g2`
+    is consistent with `Set.Ico (g2Fock 1) steadyIntensity.g2`. -/
+theorem antibunch_src_mandel_subpoisson_and_coherent_boundary_matches_derived :
+    steadyIntensity.g2 - 1 = 0 ∧
+    (∀ n (m : FiniteIntensityModel n), 0 ≤ m.g2 - 1) ∧
+    g2Fock 1 - 1 = -1 ∧
+    (∀ v ∈ somaschi2016_g2.interval,
+      v - 1 ∈ Set.Icc (-9984 / 10000 : ℝ) (-9960 / 10000)) ∧
+    somaschi2016_g2.consistentWith (Set.Ico (g2Fock 1) steadyIntensity.g2) := by
+  have hsteady : steadyIntensity.g2 = 1 := by
+    norm_num [FiniteIntensityModel.g2, steadyIntensity]
+  have hf1 : g2Fock 1 = 0 := antibunch_src_fock_hierarchy_matches_derived.1
+  refine ⟨by rw [hsteady]; ring, ?_, by rw [hf1]; ring, ?_, ?_⟩
+  · intro n m
+    linarith [m.one_le_g2]
+  · intro v hv
+    simp only [Measurement.interval, somaschi2016_g2, Set.mem_Icc] at hv ⊢
+    push_cast at hv
+    constructor <;> linarith
+  · rw [hf1, hsteady]
+    exact somaschi2016AntibunchingTest_consistent
+
+/-- **Derived three-photon Fock step (`g2Fock 3 = 2/3`) and Somaschi 2016 1σ ratio bound
+    (`antibunch_src_three_photon_fock_step_and_qd3_ratio_matches_derived`):**
+    (1) `g2Fock 3 = 2 / 3` and the adjacent Fock step satisfies `g2Fock 3 - g2Fock 2 = 1 / 6`;
+    (2) the Somaschi 2016 QD3 1σ upper edge `(somaschi2016_g2.value : ℝ) + somaschi2016_g2.uncertainty = 1 / 250`
+    equals `(1 / 125) * g2Fock 2` (a 125× suppression below the two-photon threshold);
+    (3) `somaschi2016_g2.consistentWith (Set.Ico (g2Fock 1) (g2Fock 3))`. -/
+theorem antibunch_src_three_photon_fock_step_and_qd3_ratio_matches_derived :
+    g2Fock 3 = 2 / 3 ∧
+    g2Fock 3 - g2Fock 2 = 1 / 6 ∧
+    (somaschi2016_g2.value : ℝ) + somaschi2016_g2.uncertainty = (1 / 125 : ℝ) * g2Fock 2 ∧
+    somaschi2016_g2.consistentWith (Set.Ico (g2Fock 1) (g2Fock 3)) := by
+  have hf1 : g2Fock 1 = 0 := antibunch_src_fock_hierarchy_matches_derived.1
+  have h3 : g2Fock 3 = 2 / 3 := by
+    rw [g2_fock_n_eq 3 (by omega)]
+    norm_num
+  refine ⟨h3, ?_, ?_, ?_⟩
+  · rw [h3, g2_fock_two_eq_half]; norm_num
+  · rw [g2_fock_two_eq_half]; norm_num [somaschi2016_g2]
+  · intro v hv
+    rw [hf1, h3, Set.mem_Ico]
+    simp only [Measurement.interval, somaschi2016_g2, Set.mem_Icc] at hv
+    push_cast at hv
+    constructor <;> linarith
+
 #check antibunch_src_flickering_superpoisson_and_qd_purity_matches_derived
 #check antibunch_src_scale_moments_and_nv_comparison_matches_derived
+#check antibunch_src_mandel_subpoisson_and_coherent_boundary_matches_derived
+#check antibunch_src_three_photon_fock_step_and_qd3_ratio_matches_derived
 assert_no_sorry antibunch_src_poisson_counts_matches_derived
 assert_no_sorry antibunch_src_fock_hierarchy_matches_derived
 assert_no_sorry antibunch_src_shot_noise_variance_matches_derived
 assert_no_sorry antibunch_src_threshold_control_matches_derived
 assert_no_sorry antibunch_src_flickering_superpoisson_and_qd_purity_matches_derived
 assert_no_sorry antibunch_src_scale_moments_and_nv_comparison_matches_derived
+assert_no_sorry antibunch_src_mandel_subpoisson_and_coherent_boundary_matches_derived
+assert_no_sorry antibunch_src_three_photon_fock_step_and_qd3_ratio_matches_derived
 assert_pure_kernel antibunch_src_poisson_counts_matches_derived
 assert_pure_kernel antibunch_src_fock_hierarchy_matches_derived
 assert_pure_kernel antibunch_src_shot_noise_variance_matches_derived
 assert_pure_kernel antibunch_src_threshold_control_matches_derived
 assert_pure_kernel antibunch_src_flickering_superpoisson_and_qd_purity_matches_derived
 assert_pure_kernel antibunch_src_scale_moments_and_nv_comparison_matches_derived
+assert_pure_kernel antibunch_src_mandel_subpoisson_and_coherent_boundary_matches_derived
+assert_pure_kernel antibunch_src_three_photon_fock_step_and_qd3_ratio_matches_derived
 
 end PhysProof

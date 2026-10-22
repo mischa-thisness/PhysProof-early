@@ -820,6 +820,139 @@ example : m87_shadow_diameter.disjointFrom sgra_shadow_diameter :=
 #check bh_w12_m87_mass_inversion_and_interval_enclosure_matches_derived
 #check bh_w12_photon_sphere_lensing_factor_and_sgra_m87_separation_matches_derived
 
+/-! ## Session 994: Event-horizon vs. photon-sphere angular hierarchy, Sgr A* θ_g inversion, and shadow solid-angle scaling derived bridges -/
+
+/-- **Unlensed Schwarzschild event-horizon angular radius**
+    `r_H(θ_g) = 2 GM / (c² D) = 2 θ_g` (in `μas`). -/
+noncomputable def bh_w16_schwarzschildHorizonRadius (theta_g : ℝ) : ℝ :=
+  2 * theta_g
+
+/-- **Normalized Kerr/Schwarzschild shadow solid-angle area factor**
+    `A_sh(θ_g) / π = r_sh(θ_g)² = 27 θ_g²` (in `μas²`). -/
+noncomputable def bh_w16_shadowSolidAngleCoeff (theta_g : ℝ) : ℝ :=
+  27 * theta_g ^ 2
+
+/-- **Schwarzschild event-horizon / photon-sphere angular hierarchy & Sgr A\* `θ_g` inversion derived bridge
+    (`bh_w16_horizon_photon_sphere_hierarchy_and_sgra_inversion_matches_derived`):**
+    1. For every `theta_g : ℝ`, the unlensed photon-sphere radius is `3/2` times the event-horizon
+       radius (`bh_w7_photonSphereRadius theta_g = (3 / 2) * bh_w16_schwarzschildHorizonRadius theta_g`),
+       and `bh_w7_inferredThetaG (bh_val_kerrShadowDiameter theta_g) = theta_g`;
+    2. At the central Sgr A\* EHT shadow diameter `51.8 μas`, the inferred gravitational radius
+       `bh_w7_inferredThetaG (sgra_shadow_diameter.value : ℝ)` lies in `[4.98, 5.00] μas`, within
+       `0.15 μas` of the stellar-orbit prior `sgra_theta_g = 5.125 μas`;
+    3. Across the 1σ Sgr A\* shadow interval `d ∈ sgra_shadow_diameter.interval` (`[49.5, 54.1] μas`),
+       `bh_w7_inferredThetaG d` lies in `[4.76, 5.21] μas`;
+    4. Both `M87ShadowTest` and `SgrAShadowTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem bh_w16_horizon_photon_sphere_hierarchy_and_sgra_inversion_matches_derived :
+    (∀ theta_g : ℝ,
+      bh_w7_photonSphereRadius theta_g =
+        (3 / 2 : ℝ) * bh_w16_schwarzschildHorizonRadius theta_g) ∧
+    (∀ theta_g : ℝ, bh_w7_inferredThetaG (bh_val_kerrShadowDiameter theta_g) = theta_g) ∧
+    bh_w7_inferredThetaG (sgra_shadow_diameter.value : ℝ) ∈
+      Set.Icc (498 / 100 : ℝ) (500 / 100) ∧
+    |bh_w7_inferredThetaG (sgra_shadow_diameter.value : ℝ) - (sgra_theta_g : ℝ)| ≤ 15 / 100 ∧
+    (∀ d ∈ sgra_shadow_diameter.interval,
+      bh_w7_inferredThetaG d ∈ Set.Icc (476 / 100 : ℝ) (521 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := M87ShadowTest) ∧
+    TestablePrediction.isConsistent (alpha := SgrAShadowTest) := by
+  have h1 : (5196 / 1000 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2 : Real.sqrt 27 < 5197 / 1000 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hpos : (0 : ℝ) < 2 * Real.sqrt 27 := by linarith [h1]
+  have hsgra_inv : bh_w7_inferredThetaG (sgra_shadow_diameter.value : ℝ) ∈
+      Set.Icc (498 / 100 : ℝ) (500 / 100) := by
+    unfold bh_w7_inferredThetaG
+    simp only [sgra_shadow_diameter, Set.mem_Icc]
+    push_cast
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [h2]
+    · rw [div_le_iff₀ hpos]; linarith [h1]
+  refine ⟨?_, ?_, hsgra_inv, ?_, ?_, m87ShadowTest_consistent, sgrAShadowTest_consistent⟩
+  · intro theta_g
+    unfold bh_w7_photonSphereRadius bh_w16_schwarzschildHorizonRadius
+    ring
+  · intro theta_g
+    unfold bh_w7_inferredThetaG bh_val_kerrShadowDiameter
+    exact mul_div_cancel_left₀ theta_g (ne_of_gt hpos)
+  · rw [Set.mem_Icc] at hsgra_inv
+    simp only [sgra_theta_g]
+    push_cast
+    rw [abs_le]
+    constructor <;> linarith [hsgra_inv.1, hsgra_inv.2]
+  · intro d hd
+    simp only [Measurement.interval, sgra_shadow_diameter, bh_w7_inferredThetaG,
+      Set.mem_Icc] at hd ⊢
+    push_cast at hd
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [hd.1, h2]
+    · rw [div_le_iff₀ hpos]; linarith [hd.2, h1]
+
+/-- **Kerr shadow solid-angle area scaling (`27 θ_g²`) & M87\* mass-to-radius enclosure derived bridge
+    (`bh_w16_shadow_solid_angle_scaling_and_mass_ratio_matches_derived`):**
+    1. For every `theta_g : ℝ`, `(bh_w7_shadowRadius theta_g) ^ 2 = bh_w16_shadowSolidAngleCoeff theta_g`
+       and `(bh_val_kerrShadowDiameter theta_g) ^ 2 = 4 * bh_w16_shadowSolidAngleCoeff theta_g`;
+    2. At M87\* (`θ_g = 3.8 μas`) and Sgr A\* (`θ_g = 5.125 μas`),
+       `bh_w16_shadowSolidAngleCoeff (bh_val_m87_theta_g : ℝ) = 9747 / 25` and
+       `bh_w16_shadowSolidAngleCoeff (sgra_theta_g : ℝ) = 45387 / 64`, with solid-angle ratio
+       `bh_w16_shadowSolidAngleCoeff (sgra_theta_g : ℝ) / bh_w16_shadowSolidAngleCoeff (bh_val_m87_theta_g : ℝ) = (205 / 152) ^ 2 ∈ [1.81, 1.83]`;
+    3. Across the 1σ M87\* mass interval `m ∈ m87_bh_mass.interval` (`[5.8, 7.2] × 10⁹ M_⊙`),
+       the shadow radius `bh_w7_shadowRadius (bh_w7_m87ThetaGFromMass m)` lies in `[17, 22] μas`;
+    4. Both `M87MassTest` and `M87ShadowTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem bh_w16_shadow_solid_angle_scaling_and_mass_ratio_matches_derived :
+    (∀ theta_g : ℝ,
+      (bh_w7_shadowRadius theta_g) ^ 2 = bh_w16_shadowSolidAngleCoeff theta_g ∧
+      (bh_val_kerrShadowDiameter theta_g) ^ 2 = 4 * bh_w16_shadowSolidAngleCoeff theta_g) ∧
+    bh_w16_shadowSolidAngleCoeff (bh_val_m87_theta_g : ℝ) = 9747 / 25 ∧
+    bh_w16_shadowSolidAngleCoeff (sgra_theta_g : ℝ) = 45387 / 64 ∧
+    bh_w16_shadowSolidAngleCoeff (sgra_theta_g : ℝ) /
+      bh_w16_shadowSolidAngleCoeff (bh_val_m87_theta_g : ℝ) ∈
+      Set.Icc (181 / 100 : ℝ) (183 / 100) ∧
+    (∀ m ∈ m87_bh_mass.interval,
+      bh_w7_shadowRadius (bh_w7_m87ThetaGFromMass m) ∈ Set.Icc (17 : ℝ) 22) ∧
+    TestablePrediction.isConsistent (alpha := M87MassTest) ∧
+    TestablePrediction.isConsistent (alpha := M87ShadowTest) := by
+  have hsq3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hsq27 : Real.sqrt 27 ^ 2 = 27 := Real.sq_sqrt (by norm_num)
+  have hs3_lo : (1732 / 1000 : ℝ) ≤ Real.sqrt 3 := Real.le_sqrt_of_sq_le (by norm_num)
+  have hs3_hi : Real.sqrt 3 < 1733 / 1000 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_, m87MassTest_consistent_with_estimate_bracket, m87ShadowTest_consistent⟩
+  · intro theta_g
+    unfold bh_w7_shadowRadius bh_w7_photonSphereRadius bh_val_kerrShadowDiameter bh_w16_shadowSolidAngleCoeff
+    constructor
+    · calc
+        (Real.sqrt 3 * (3 * theta_g)) ^ 2 = 9 * Real.sqrt 3 ^ 2 * theta_g ^ 2 := by ring
+        _ = 27 * theta_g ^ 2 := by rw [hsq3]; ring
+    · calc
+        (2 * Real.sqrt 27 * theta_g) ^ 2 = 4 * Real.sqrt 27 ^ 2 * theta_g ^ 2 := by ring
+        _ = 4 * (27 * theta_g ^ 2) := by rw [hsq27]; ring
+  · unfold bh_w16_shadowSolidAngleCoeff
+    simp [bh_val_m87_theta_g]; norm_num
+  · unfold bh_w16_shadowSolidAngleCoeff
+    simp [sgra_theta_g]; norm_num
+  · unfold bh_w16_shadowSolidAngleCoeff
+    simp only [sgra_theta_g, bh_val_m87_theta_g, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · intro m hm
+    simp only [Measurement.interval, m87_bh_mass, bh_w7_shadowRadius,
+      bh_w7_photonSphereRadius, bh_w7_m87ThetaGFromMass, Set.mem_Icc] at hm ⊢
+    push_cast at hm
+    constructor <;> nlinarith [hs3_lo, hs3_hi, hm.1, hm.2]
+
+example : bh_w7_inferredThetaG (bh_val_kerrShadowDiameter 5.125) = 5.125 :=
+  bh_w16_horizon_photon_sphere_hierarchy_and_sgra_inversion_matches_derived.2.1 5.125
+
+example : bh_w16_shadowSolidAngleCoeff (bh_val_m87_theta_g : ℝ) = 9747 / 25 :=
+  bh_w16_shadow_solid_angle_scaling_and_mass_ratio_matches_derived.2.1
+
+#check bh_w16_schwarzschildHorizonRadius
+#check bh_w16_shadowSolidAngleCoeff
+#check bh_w16_horizon_photon_sphere_hierarchy_and_sgra_inversion_matches_derived
+#check bh_w16_shadow_solid_angle_scaling_and_mass_ratio_matches_derived
+
 assert_pure_kernel sgra_kerr_diameter_matches_derived
 assert_pure_kernel bh_val_m87_kerr_diameter_matches_derived
 assert_pure_kernel bh_val_combined_kerr_scaling_matches_derived
@@ -827,6 +960,9 @@ assert_pure_kernel bh_w7_photon_sphere_inferred_thetag_matches_derived
 assert_pure_kernel bh_w7_mass_to_thetag_and_cross_scale_ratio_matches_derived
 assert_pure_kernel bh_w12_m87_mass_inversion_and_interval_enclosure_matches_derived
 assert_pure_kernel bh_w12_photon_sphere_lensing_factor_and_sgra_m87_separation_matches_derived
+assert_pure_kernel bh_w16_horizon_photon_sphere_hierarchy_and_sgra_inversion_matches_derived
+assert_pure_kernel bh_w16_shadow_solid_angle_scaling_and_mass_ratio_matches_derived
 
 end PhysProof
+
 

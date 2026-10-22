@@ -781,6 +781,86 @@ theorem qsl_ratio_and_sum_identities_matches_derived :
   · rw [Measurement.consistentWith_Icc_iff]
     refine ⟨?_, ?_⟩ <;> simp [margolus_levitin_saturation_coefficient] <;> norm_num
 
+/-- **Derived unitary norm preservation, trigonometric ML kernel, and sub-threshold non-orthogonality.**
+    (1) for every finite spectrum `E : ι → ℝ`, `hbar t : ℝ`, and `ψ : EuclideanSpace ℂ ι`, diagonal
+    Schrödinger evolution preserves the L² norm (`norm_evolve`) and satisfies
+    `inner ℂ ψ (evolve E hbar t ψ) = overlap (populations ψ) E hbar t` (`inner_evolve`);
+    (2) for every `x ≥ 0`, `1 - lloydCeilingCoefficient * (x + Real.sin x) ≤ Real.cos x`
+    (`cosine_lower_bound`), and any sub-threshold action `meanEnergy p E * t < mtSaturationCoefficient * hbar`
+    cannot orthogonalize (`overlap_ne_zero_of_action_lt`);
+    (3) both `mandelstam_tamm_saturation_coefficient` and `margolus_levitin_saturation_coefficient`
+    are consistent with `Set.Icc (15707 / 10000 : ℝ) (15709 / 10000)`. -/
+theorem qsl_unitary_evolution_and_subthreshold_nonorthogonality_matches_derived
+    {ι : Type*} [Fintype ι] :
+    (∀ (E : ι → ℝ) (hbar t : ℝ) (ψ : EuclideanSpace ℂ ι),
+      ‖Quantum.MargolusLevitinFinite.evolve E hbar t ψ‖ = ‖ψ‖ ∧
+      inner ℂ ψ (Quantum.MargolusLevitinFinite.evolve E hbar t ψ) =
+        Quantum.MargolusLevitinFinite.overlap
+          (Quantum.MargolusLevitinFinite.populations ψ) E hbar t) ∧
+    (∀ x : ℝ, 0 ≤ x →
+      1 - lloydCeilingCoefficient * (x + Real.sin x) ≤ Real.cos x) ∧
+    (∀ (p E : ι → ℝ),
+      (∀ i, 0 ≤ p i) → (∀ i, 0 ≤ E i) → (∑ i, p i = 1) →
+      ∀ {hbar t : ℝ}, 0 < hbar → 0 ≤ t →
+        Quantum.MargolusLevitinFinite.meanEnergy p E * t < mtSaturationCoefficient * hbar →
+        Quantum.MargolusLevitinFinite.overlap p E hbar t ≠ 0) ∧
+    mandelstam_tamm_saturation_coefficient.consistentWith
+      (Set.Icc (15707 / 10000 : ℝ) (15709 / 10000)) ∧
+    margolus_levitin_saturation_coefficient.consistentWith
+      (Set.Icc (15707 / 10000 : ℝ) (15709 / 10000)) := by
+  refine ⟨fun E hbar t ψ =>
+      ⟨Quantum.MargolusLevitinFinite.norm_evolve E hbar t ψ,
+       Quantum.MargolusLevitinFinite.inner_evolve E hbar t ψ⟩,
+    fun x hx => Quantum.MargolusLevitinFinite.cosine_lower_bound hx,
+    fun p E hp hE hn {hbar t} hhbar ht hsmall =>
+      Quantum.MargolusLevitinFinite.overlap_ne_zero_of_action_lt p E hp hE hn hhbar ht
+        (by unfold mtSaturationCoefficient at hsmall; linarith),
+    ?_, ?_⟩
+  · rw [Measurement.consistentWith_Icc_iff]
+    refine ⟨?_, ?_⟩ <;> simp [mandelstam_tamm_saturation_coefficient] <;> norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    refine ⟨?_, ?_⟩ <;> simp [margolus_levitin_saturation_coefficient] <;> norm_num
+
+/-- **Derived MT–Lloyd sum/difference invariants, polarization identity, and two-level saturation.**
+    (1) the uniform two-level distribution `(fun _ : Fin 2 => 1 / 2)` orthogonalizes at `t = π`
+    (`ℏ = 1`) with action `mtSaturationCoefficient` (`two_level_saturation`);
+    (2) the polarization identity `(mtSaturationCoefficient + lloydCeilingCoefficient) ^ 2 - (mtSaturationCoefficient - lloydCeilingCoefficient) ^ 2 = 4`
+    holds, with `mtSaturationCoefficient + lloydCeilingCoefficient ∈ [2.2073, 2.2076]` and
+    `mtSaturationCoefficient - lloydCeilingCoefficient ∈ [0.9340, 0.9343]`;
+    (3) the rational measurement sum and difference evaluate to `11037 / 5000` and `4671 / 5000`,
+    and `lloyd_computation_ceiling_coefficient` is consistent with `[6365/10000, 6367/10000]`. -/
+theorem qsl_sum_difference_invariants_and_two_level_action_matches_derived :
+    (Quantum.MargolusLevitinFinite.overlap
+      (fun _ : Fin 2 => (1 / 2 : ℝ)) (fun i => (i.val : ℝ)) 1 Real.pi = 0 ∧
+     Quantum.MargolusLevitinFinite.meanEnergy
+      (fun _ : Fin 2 => (1 / 2 : ℝ)) (fun i => (i.val : ℝ)) * Real.pi =
+      mtSaturationCoefficient) ∧
+    (mtSaturationCoefficient + lloydCeilingCoefficient) ^ 2 -
+      (mtSaturationCoefficient - lloydCeilingCoefficient) ^ 2 = 4 ∧
+    (mtSaturationCoefficient + lloydCeilingCoefficient) ∈
+      Set.Icc (22073 / 10000 : ℝ) (22076 / 10000) ∧
+    (mtSaturationCoefficient - lloydCeilingCoefficient) ∈
+      Set.Icc (9340 / 10000 : ℝ) (9343 / 10000) ∧
+    mandelstam_tamm_saturation_coefficient.value +
+      lloyd_computation_ceiling_coefficient.value = 11037 / 5000 ∧
+    mandelstam_tamm_saturation_coefficient.value -
+      lloyd_computation_ceiling_coefficient.value = 4671 / 5000 ∧
+    lloyd_computation_ceiling_coefficient.consistentWith
+      (Set.Icc (6365 / 10000 : ℝ) (6367 / 10000)) := by
+  have hmt := mtSaturationCoefficient_mem_band
+  have hll := lloydCeilingCoefficient_mem_band
+  rw [Set.mem_Icc] at hmt hll
+  have hprod := mt_lloyd_product_eq_one
+  refine ⟨Quantum.MargolusLevitinFinite.two_level_saturation,
+    by linear_combination 4 * hprod,
+    by rw [Set.mem_Icc]; constructor <;> linarith [hmt.1, hmt.2, hll.1, hll.2],
+    by rw [Set.mem_Icc]; constructor <;> linarith [hmt.1, hmt.2, hll.1, hll.2],
+    by norm_num [mandelstam_tamm_saturation_coefficient, lloyd_computation_ceiling_coefficient],
+    by norm_num [mandelstam_tamm_saturation_coefficient, lloyd_computation_ceiling_coefficient],
+    ?_⟩
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [lloyd_computation_ceiling_coefficient] <;> norm_num
+
 #check margolus_levitin_finite_inequality_derived
 #check margolus_levitin_attained_coefficient_mem_interval
 #check qsl_balanced_qubit_saturation_matches_derived
@@ -789,6 +869,8 @@ theorem qsl_ratio_and_sum_identities_matches_derived :
 #check qsl_w12_mt_to_lloyd_ratio
 #check qsl_product_1sigma_box_and_rounding_residual_matches_derived
 #check qsl_ratio_and_sum_identities_matches_derived
+#check qsl_unitary_evolution_and_subthreshold_nonorthogonality_matches_derived
+#check qsl_sum_difference_invariants_and_two_level_action_matches_derived
 
 assert_pure_kernel mandelstam_tamm_matches_derived
 assert_pure_kernel margolus_levitin_matches_derived
@@ -800,5 +882,7 @@ assert_pure_kernel qsl_balanced_qubit_saturation_matches_derived
 assert_pure_kernel qsl_lloyd_reciprocal_rate_matches_derived
 assert_pure_kernel qsl_product_1sigma_box_and_rounding_residual_matches_derived
 assert_pure_kernel qsl_ratio_and_sum_identities_matches_derived
+assert_pure_kernel qsl_unitary_evolution_and_subthreshold_nonorthogonality_matches_derived
+assert_pure_kernel qsl_sum_difference_invariants_and_two_level_action_matches_derived
 
 end PhysProof

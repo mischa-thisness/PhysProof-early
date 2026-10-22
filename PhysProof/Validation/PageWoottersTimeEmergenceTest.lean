@@ -757,6 +757,77 @@ theorem pw_time_visibility_fidelity_deficit_and_sum_matches_derived :
   · simp [Measurement.interval, moreva_2014_external_visibility,
           moreva_2014_internal_stationarity_fidelity, Set.mem_Icc]; norm_num
 
+/-- **Derived `π/3` Page–Wootters clock reading and Moreva 2014 1σ lower-edge lock
+    (`pw_time_pi_third_evolution_and_lower_edge_matches_derived`):**
+    1. At clock displacement `θ_R = θ_C + π/3`, `pw_time_malusProb (θ_C + π/3) θ_C = 3 / 4`,
+       matching the exact 1σ lower edge `(moreva_2014_external_visibility.value : ℝ) - moreva_2014_external_visibility.uncertainty`;
+    2. At the orthogonal setting `θ_R = θ_C + π/3 + π`, `pw_time_malusProb (θ_C + π/3 + π) θ_C = 1 / 4`,
+       so their contrast equals `1 / 2` (the lower endpoint of `Moreva2014ExternalVisibilityTest.theoreticalBound`);
+    3. `pw_time_malusProb (θ_C + π/3) θ_C ∈ moreva_2014_external_visibility.interval`, paired with
+       `Moreva2014ExternalVisibilityTest` consistency. -/
+theorem pw_time_pi_third_evolution_and_lower_edge_matches_derived :
+    (∀ θ_C : ℝ,
+      pw_time_malusProb (θ_C + Real.pi / 3) θ_C =
+        (moreva_2014_external_visibility.value : ℝ) -
+          (moreva_2014_external_visibility.uncertainty : ℝ)) ∧
+    (∀ θ_C : ℝ,
+      pw_time_malusProb (θ_C + Real.pi / 3 + Real.pi) θ_C = 1 / 4) ∧
+    (∀ θ_C : ℝ,
+      pw_time_malusProb (θ_C + Real.pi / 3) θ_C ∈
+        moreva_2014_external_visibility.interval) ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) := by
+  have hpi3 : ∀ θ_C : ℝ, pw_time_malusProb (θ_C + Real.pi / 3) θ_C = 3 / 4 := by
+    intro θ_C
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [add_sub_cancel_left, Real.cos_pi_div_three]
+    ring
+  refine ⟨?_, ?_, ?_, moreva2014ExternalVisibilityTest_consistent⟩
+  · intro θ_C
+    rw [hpi3 θ_C]
+    simp [moreva_2014_external_visibility]
+    norm_num
+  · intro θ_C
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [show θ_C + Real.pi / 3 + Real.pi - θ_C = Real.pi / 3 + Real.pi by ring,
+        Real.cos_add_pi, Real.cos_pi_div_three]
+    ring
+  · intro θ_C
+    rw [hpi3 θ_C]
+    simp [Measurement.interval, moreva_2014_external_visibility, Set.mem_Icc]
+    norm_num
+
+/-- **Moreva 2014 1σ uncertainty ratio, overlap width, and quadrature-to-aligned midpoint lock
+    (`pw_time_uncertainty_ratio_and_overlap_width_matches_derived`):**
+    1. For every clock angle `θ_C : ℝ`, averaging the aligned (`θ_R = θ_C`) and quadrature
+       (`θ_R = θ_C + π/2`) Malus probabilities yields `3 / 4`, which lies in
+       `moreva_2014_external_visibility.interval`;
+    2. The external visibility 1σ uncertainty (`10 / 100`) is twice the internal stationarity
+       1σ uncertainty (`5 / 100`), and the 1σ interval overlap `[0.90, 0.95]` has width `5 / 100`;
+    3. Both `Moreva2014InternalStationarityTest` and `PageWoottersQMCeilingTest` satisfy
+       `TestablePrediction.isConsistent`. -/
+theorem pw_time_uncertainty_ratio_and_overlap_width_matches_derived :
+    (∀ θ_C : ℝ,
+      (pw_time_malusProb θ_C θ_C + pw_time_malusProb (θ_C + Real.pi / 2) θ_C) / 2 = 3 / 4) ∧
+    (moreva_2014_external_visibility.uncertainty : ℝ) =
+      2 * (moreva_2014_internal_stationarity_fidelity.uncertainty : ℝ) ∧
+    ((moreva_2014_external_visibility.value : ℝ) +
+        (moreva_2014_external_visibility.uncertainty : ℝ)) -
+      ((moreva_2014_internal_stationarity_fidelity.value : ℝ) -
+        (moreva_2014_internal_stationarity_fidelity.uncertainty : ℝ)) = 5 / 100 ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014InternalStationarityTest) ∧
+    TestablePrediction.isConsistent (alpha := PageWoottersQMCeilingTest) := by
+  refine ⟨?_, ?_, ?_,
+    moreva2014InternalStationarityTest_consistent,
+    pageWoottersQMCeilingTest_consistent⟩
+  · intro θ_C
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [sub_self, add_sub_cancel_left, Real.cos_zero, Real.cos_pi_div_two]
+    ring
+  · simp [moreva_2014_external_visibility, moreva_2014_internal_stationarity_fidelity]
+    norm_num
+  · simp [moreva_2014_external_visibility, moreva_2014_internal_stationarity_fidelity]
+    norm_num
+
 #check pw_time_malusProb
 #check pw_time_malus_visibility_matches_derived
 #check pw_time_internal_stationarity_matches_derived
@@ -764,6 +835,8 @@ theorem pw_time_visibility_fidelity_deficit_and_sum_matches_derived :
 #check pw_time_decohered_visibility_envelope_matches_derived
 #check pw_time_shift_invariance_and_exchange_symmetry_matches_derived
 #check pw_time_visibility_fidelity_deficit_and_sum_matches_derived
+#check pw_time_pi_third_evolution_and_lower_edge_matches_derived
+#check pw_time_uncertainty_ratio_and_overlap_width_matches_derived
 assert_pure_kernel page_wootters_ceiling_matches_derived
 assert_pure_kernel pw_time_malus_visibility_matches_derived
 assert_pure_kernel pw_time_internal_stationarity_matches_derived
@@ -771,6 +844,8 @@ assert_pure_kernel pw_time_quadrature_and_conservation_matches_derived
 assert_pure_kernel pw_time_decohered_visibility_envelope_matches_derived
 assert_pure_kernel pw_time_shift_invariance_and_exchange_symmetry_matches_derived
 assert_pure_kernel pw_time_visibility_fidelity_deficit_and_sum_matches_derived
+assert_pure_kernel pw_time_pi_third_evolution_and_lower_edge_matches_derived
+assert_pure_kernel pw_time_uncertainty_ratio_and_overlap_width_matches_derived
 
 end PhysProof
 
