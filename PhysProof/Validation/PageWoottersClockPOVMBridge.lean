@@ -216,6 +216,70 @@ theorem pw_povm_s991_product_eigen_flat_and_noisy_joint_matches_derived :
       singlet_joint_H sixthTurn (Real.pi / 2), hpi2]
     norm_num
 
+/-- Derived sixth-turn conditional probabilities at π/6 (3/8) and π/3 (5/8), and exact H/V joint probabilities at π/6 (3/16, 5/16) and π/2 (3/8, 1/8). -/
+theorem pw_povm_w18_sixth_turn_and_third_turn_conditional_and_joint_matches_derived :
+    conditional sixthTurn (Real.pi / 6) false 0
+      (stateDensity singlet singlet_normalized) = 3 / 8 ∧
+    conditional sixthTurn (Real.pi / 3) false 0
+      (stateDensity singlet singlet_normalized) = 5 / 8 ∧
+    ((jointPOVM sixthTurn (Real.pi / 6)).measure
+      (stateDensity singlet singlet_normalized) (false, 0) : ℝ) = 3 / 16 ∧
+    ((jointPOVM sixthTurn (Real.pi / 6)).measure
+      (stateDensity singlet singlet_normalized) (false, 1) : ℝ) = 5 / 16 ∧
+    ((jointPOVM sixthTurn (Real.pi / 2)).measure
+      (stateDensity singlet singlet_normalized) (false, 0) : ℝ) = 3 / 8 ∧
+    ((jointPOVM sixthTurn (Real.pi / 2)).measure
+      (stateDensity singlet singlet_normalized) (false, 1) : ℝ) = 1 / 8 := by
+  have h6 : conditional sixthTurn (Real.pi / 6) false 0
+      (stateDensity singlet singlet_normalized) = 3 / 8 := by
+    rw [sixthTurn_conditional_H, Real.sin_pi_div_six]
+    norm_num
+  have hpi2 : conditional sixthTurn (Real.pi / 2) false 0
+      (stateDensity singlet singlet_normalized) = 3 / 4 :=
+    (pw_povm_s987_sixth_turn_extrema_and_lower_bound_matches_derived 0 false).2.1
+  refine ⟨h6, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [sixthTurn_conditional_H, Real.sin_pi_div_three, div_pow, Real.sq_sqrt (by norm_num)]
+    norm_num
+  · rw [singlet_joint_H sixthTurn (Real.pi / 6), h6]
+    norm_num
+  · rw [singlet_joint_V sixthTurn (Real.pi / 6), singlet_joint_H sixthTurn (Real.pi / 6), h6]
+    norm_num
+  · rw [singlet_joint_H sixthTurn (Real.pi / 2), hpi2]
+    norm_num
+  · rw [singlet_joint_V sixthTurn (Real.pi / 2), singlet_joint_H sixthTurn (Real.pi / 2), hpi2]
+    norm_num
+
+/-- Derived symmetric-jitter readout contrast at δ = π/6 (1/2) and δ = π/4 (0), sharp noisyState joint probabilities at 0 and π/4, and Moreva band membership. -/
+theorem pw_povm_w18_symmetric_jitter_special_angles_and_noisy_complement_matches_derived :
+    readoutContrast (fun θ => conditional (symmetric (Real.pi / 6)) θ false 0
+      (stateDensity singlet singlet_normalized)) = 1 / 2 ∧
+    readoutContrast (fun θ => conditional (symmetric (Real.pi / 4)) θ false 0
+      (stateDensity singlet singlet_normalized)) = 0 ∧
+    ((jointPOVM sharp 0).measure noisyState (false, 1) : ℝ) = 3 / 8 ∧
+    ((jointPOVM sharp (Real.pi / 4)).measure noisyState (false, 0) : ℝ) = 1 / 4 ∧
+    readoutContrast (fun θ => conditional (symmetric (Real.pi / 6)) θ false 0
+      (stateDensity singlet singlet_normalized)) ∈
+      TestablePrediction.theoreticalBound (alpha := Moreva2014ExternalVisibilityTest) := by
+  have hsym6 : readoutContrast (fun θ => conditional (symmetric (Real.pi / 6)) θ false 0
+      (stateDensity singlet singlet_normalized)) = 1 / 2 := by
+    have hcos6 : 0 ≤ Real.cos (2 * (Real.pi / 6)) := by
+      rw [show 2 * (Real.pi / 6) = Real.pi / 3 by ring, Real.cos_pi_div_three]
+      norm_num
+    rw [(pw_povm_s987_sharp_ceiling_and_symmetric_jitter_matches_derived (Real.pi / 6) hcos6).2.1,
+      show 2 * (Real.pi / 6) = Real.pi / 3 by ring, Real.cos_pi_div_three]
+  refine ⟨hsym6, ?_, ?_, ?_, ?_⟩
+  · have hcos4 : 0 ≤ Real.cos (2 * (Real.pi / 4)) := by
+      rw [show 2 * (Real.pi / 4) = Real.pi / 2 by ring, Real.cos_pi_div_two]
+    rw [(pw_povm_s987_sharp_ceiling_and_symmetric_jitter_matches_derived (Real.pi / 4) hcos4).2.1,
+      show 2 * (Real.pi / 4) = Real.pi / 2 by ring, Real.cos_pi_div_two]
+  · rw [← clock_state_noise_identical 0 (false, 1)]
+    exact pw_povm_s991_joint_affine_and_quadrature_probabilities_matches_derived.2.2.2.2
+  · rw [← clock_state_noise_identical (Real.pi / 4) (false, 0)]
+    exact pw_povm_s991_joint_affine_and_quadrature_probabilities_matches_derived.2.1
+  · rw [hsym6]
+    change (1 / 2 : ℝ) ∈ Set.Icc (5 / 10 : ℝ) 1
+    norm_num
+
 #check sixthTurn_contrast
 #check readout_does_not_identify_clock_noise
 #check pw_povm_moment_contrast_matches_derived
@@ -226,6 +290,8 @@ theorem pw_povm_s991_product_eigen_flat_and_noisy_joint_matches_derived :
 #check pw_povm_s987_sharp_ceiling_and_symmetric_jitter_matches_derived
 #check pw_povm_s991_joint_affine_and_quadrature_probabilities_matches_derived
 #check pw_povm_s991_product_eigen_flat_and_noisy_joint_matches_derived
+#check pw_povm_w18_sixth_turn_and_third_turn_conditional_and_joint_matches_derived
+#check pw_povm_w18_symmetric_jitter_special_angles_and_noisy_complement_matches_derived
 
 assert_pure_kernel attained_extrema
 assert_pure_kernel contrast_eq_moment
@@ -241,6 +307,8 @@ assert_pure_kernel pw_povm_s987_sixth_turn_extrema_and_lower_bound_matches_deriv
 assert_pure_kernel pw_povm_s987_sharp_ceiling_and_symmetric_jitter_matches_derived
 assert_pure_kernel pw_povm_s991_joint_affine_and_quadrature_probabilities_matches_derived
 assert_pure_kernel pw_povm_s991_product_eigen_flat_and_noisy_joint_matches_derived
+assert_pure_kernel pw_povm_w18_sixth_turn_and_third_turn_conditional_and_joint_matches_derived
+assert_pure_kernel pw_povm_w18_symmetric_jitter_special_angles_and_noisy_complement_matches_derived
 
 end
 

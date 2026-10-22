@@ -772,6 +772,41 @@ theorem cp_viol_w14_reduced_jarlskog_sin_delta_and_cp_floor_matches_derived :
     simp [jarlskog_invariant, ckm_vud, ckm_vus, ckm_vcb]; norm_num
   · simp [jarlskog_invariant]; norm_num
 
+/-- **Derived exact first-row unitarity deficit `6831 / 400000000`, Wolfenstein `|V_ud| λ⁵ A²` Jarlskog factorization, and `λ⁶` scale bracket.**
+    Proves the exact rational first-row unitarity deficit `1 - ckm_row1_sum_sq.value = 6831 / 400000000 ∈ [17 × 10⁻⁶, 18 × 10⁻⁶]`,
+    brackets the pure Cabibbo sixth power `|V_us|⁶` in `[129 × 10⁻⁶, 130 × 10⁻⁶]`, proves the exact
+    Wolfenstein identity `cp_viol_w6_wolfensteinJMax = |V_ud| · |V_us|⁵ · A²`, and bundles `CKMUnitarityTest` consistency. -/
+theorem cp_viol_w18_exact_row1_unitarity_deficit_and_wolfenstein_lambda6_scale_matches_derived :
+    1 - (ckm_row1_sum_sq.value : ℝ) = 6831 / 400000000 ∧
+    1 - (ckm_row1_sum_sq.value : ℝ) ∈ Set.Icc (17 / 10 ^ 6 : ℝ) (18 / 10 ^ 6) ∧
+    (ckm_vus.value : ℝ) ^ 6 ∈ Set.Icc (129 / 10 ^ 6 : ℝ) (130 / 10 ^ 6) ∧
+    cp_viol_w6_wolfensteinJMax =
+      (ckm_vud.value : ℝ) * (ckm_vus.value : ℝ) ^ 5 * cp_viol_w14_wolfensteinA ^ 2 ∧
+    TestablePrediction.isConsistent (alpha := CKMUnitarityTest) := by
+  refine ⟨by simp [ckm_row1_sum_sq]; norm_num,
+    by rw [Set.mem_Icc]; simp [ckm_row1_sum_sq]; norm_num,
+    by rw [Set.mem_Icc]; simp [ckm_vus]; norm_num,
+    by unfold cp_viol_w6_wolfensteinJMax cp_viol_w14_wolfensteinA; simp [ckm_vud, ckm_vus, ckm_vcb]; norm_num,
+    ckmUnitarityTest_consistent⟩
+
+/-- **Derived `308 / 15 > 20σ` Jarlskog CP-violation significance pull, 5σ positive clearance, and exact 1σ interval lock.**
+    Proves that the CP-violation significance `(J - 0) / σ_J` equals `308 / 15 > 20`, that the 5σ lower
+    edge of `jarlskog_invariant` is `233 / 10000000 > 0`, and locks `jarlskog_invariant.interval = [293 / 10000000, 323 / 10000000]`
+    alongside `JarlskogCPTest` consistency. -/
+theorem cp_viol_w18_jarlskog_zero_pull_and_5sigma_cp_violation_clearance_matches_derived :
+    (jarlskog_invariant.value : ℝ) / jarlskog_invariant.uncertainty = 308 / 15 ∧
+    (20 : ℝ) < (jarlskog_invariant.value : ℝ) / jarlskog_invariant.uncertainty ∧
+    (jarlskog_invariant.value : ℝ) - 5 * jarlskog_invariant.uncertainty = 233 / 10000000 ∧
+    (0 : ℝ) < (jarlskog_invariant.value : ℝ) - 5 * jarlskog_invariant.uncertainty ∧
+    jarlskog_invariant.interval = Set.Icc (293 / 10000000 : ℝ) (323 / 10000000) ∧
+    TestablePrediction.isConsistent (alpha := JarlskogCPTest) := by
+  refine ⟨by simp [jarlskog_invariant]; norm_num,
+    by simp [jarlskog_invariant]; norm_num,
+    by simp [jarlskog_invariant]; norm_num,
+    by simp [jarlskog_invariant]; norm_num,
+    by unfold Measurement.interval; simp [jarlskog_invariant]; norm_num,
+    jarlskogCPTest_consistent⟩
+
 #check cp_viol_vub_sq_unitarity_deficit_matches_derived
 #check cp_viol_cabibbo_power_scaling_matches_derived
 #check cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_derived
@@ -781,6 +816,8 @@ theorem cp_viol_w14_reduced_jarlskog_sin_delta_and_cp_floor_matches_derived :
 #check cp_viol_w14_reducedJarlskog
 #check cp_viol_w14_wolfenstein_a_parameter_and_disjointness_matches_derived
 #check cp_viol_w14_reduced_jarlskog_sin_delta_and_cp_floor_matches_derived
+#check cp_viol_w18_exact_row1_unitarity_deficit_and_wolfenstein_lambda6_scale_matches_derived
+#check cp_viol_w18_jarlskog_zero_pull_and_5sigma_cp_violation_clearance_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -800,6 +837,8 @@ assert_pure_kernel cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_deriv
 assert_pure_kernel cp_viol_w6_wolfenstein_jarlskog_scale_and_hierarchy_matches_derived
 assert_pure_kernel cp_viol_w14_wolfenstein_a_parameter_and_disjointness_matches_derived
 assert_pure_kernel cp_viol_w14_reduced_jarlskog_sin_delta_and_cp_floor_matches_derived
+assert_pure_kernel cp_viol_w18_exact_row1_unitarity_deficit_and_wolfenstein_lambda6_scale_matches_derived
+assert_pure_kernel cp_viol_w18_jarlskog_zero_pull_and_5sigma_cp_violation_clearance_matches_derived
 
 end PhysProof
 
