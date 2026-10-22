@@ -715,11 +715,117 @@ example : cmb_w5_matterToDarkEnergyRatio (2 / 3) = 1 / 2 :=
 #check cmb_s987_acceleration_transition_matches_derived
 #check cmb_s987_physical_dark_energy_and_equality_temp_matches_derived
 
+/-- Physical matter density parameter `Ω_m h² = (1 - Ω_Λ) · (H₀ / 100)²` in flat ΛCDM. -/
+noncomputable def cmb_s991_physicalMatterDensity (omega_lambda H0 : ℝ) : ℝ :=
+  flatLCDMMatterDensity omega_lambda * (cmb_w5_reducedHubble H0) ^ 2
+
+/-- Critical energy-density ratio `ρ_crit(H_late) / ρ_crit(H_early) = (H_late / H_early)²`
+    between two Hubble-constant determinations. -/
+noncomputable def cmb_s991_hubbleCriticalDensityRatio (H_late H_early : ℝ) : ℝ :=
+  (H_late / H_early) ^ 2
+
+/-- **Derived flat-ΛCDM physical matter density `Ω_m h²`, flatness sum rule, and acceleration-ratio reciprocity lock.**
+    Proves that for all `Ω_Λ, H₀`, `Ω_m h² + Ω_Λ h² = h²`, that `(1 + z_acc)³ · (Ω_m / Ω_Λ) = 2`
+    for all `Ω_Λ ∉ {0, 1}`, and that across the Planck 2018 1σ intervals `dark_energy_density.interval`
+    and `hubble_planck.interval`, `cmb_s991_physicalMatterDensity ω H_p` (`Ω_m h²`) lies in
+    `[0.137, 0.149]`, with `DarkEnergyTest` and `HubblePlanckTest` consistent. -/
+theorem cmb_s991_physical_matter_density_and_flatness_sum_matches_derived :
+    (∀ omega_lambda H0 : ℝ,
+      cmb_s991_physicalMatterDensity omega_lambda H0 +
+        cmb_s987_physicalDarkEnergy omega_lambda H0 =
+        (cmb_w5_reducedHubble H0) ^ 2) ∧
+    (∀ omega_lambda : ℝ, omega_lambda ≠ 0 → 1 - omega_lambda ≠ 0 →
+      cmb_s987_accelTransitionCubed omega_lambda *
+        cmb_w5_matterToDarkEnergyRatio omega_lambda = 2) ∧
+    (∀ ω ∈ dark_energy_density.interval, ∀ H_p ∈ hubble_planck.interval,
+      cmb_s991_physicalMatterDensity ω H_p ∈ Set.Icc (137 / 1000 : ℝ) (149 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := DarkEnergyTest) ∧
+    TestablePrediction.isConsistent (alpha := HubblePlanckTest) := by
+  refine ⟨?_, ?_, ?_, darkEnergyTest_consistent, hubblePlanckTest_consistent⟩
+  · intro omega_lambda H0
+    unfold cmb_s991_physicalMatterDensity cmb_s987_physicalDarkEnergy flatLCDMMatterDensity
+    ring
+  · intro omega_lambda h0 h1
+    unfold cmb_s987_accelTransitionCubed cmb_w5_matterToDarkEnergyRatio
+    field_simp [h0, h1]
+  · intro ω hω H_p hp
+    rw [Measurement.interval, Set.mem_Icc] at hω hp
+    simp only [dark_energy_density] at hω
+    simp only [hubble_planck] at hp
+    unfold cmb_s991_physicalMatterDensity flatLCDMMatterDensity cmb_w5_reducedHubble
+    have hsq_lo : (6682 / 10000 : ℝ) ^ 2 ≤ (H_p / 100) ^ 2 :=
+      pow_le_pow_left₀ (by norm_num) (by linarith [hp.1]) 2
+    have hsq_hi : (H_p / 100) ^ 2 ≤ (6790 / 10000 : ℝ) ^ 2 :=
+      pow_le_pow_left₀ (by linarith [hp.1]) (by linarith [hp.2]) 2
+    have hm_lo : (3080 / 10000 : ℝ) ≤ 1 - ω := by linarith [hω.2]
+    have hm_hi : 1 - ω ≤ (3226 / 10000 : ℝ) := by linarith [hω.1]
+    have hmul_lo : (3080 / 10000 : ℝ) * (6682 / 10000) ^ 2 ≤ (1 - ω) * (H_p / 100) ^ 2 :=
+      mul_le_mul hm_lo hsq_lo (by positivity) (by linarith [hm_lo])
+    have hmul_hi : (1 - ω) * (H_p / 100) ^ 2 ≤ (3226 / 10000 : ℝ) * (6790 / 10000) ^ 2 :=
+      mul_le_mul hm_hi hsq_hi (by positivity) (by norm_num)
+    rw [Set.mem_Icc]
+    constructor <;> linarith
+
+/-- **Derived SH0ES-to-Planck critical-density ratio and reionization CMB temperature lock.**
+    Proves that `cmb_s991_hubbleCriticalDensityRatio` is invariant under passing to reduced
+    Hubble parameters `h = H₀ / 100`, that across `hubble_planck.interval` and `hubble_shoes.interval`
+    the critical-density ratio `(H_SH0ES / H_Planck)²` lies in `[1.12, 1.23]`, and that across
+    `cmb_temperature.interval` the reionization (`z = 7.7`) CMB temperature lies in
+    `[23.70663, 23.71707]` K, with `CMBTemperatureTest` and `HubbleShoesTest` consistent. -/
+theorem cmb_s991_hubble_critical_density_ratio_and_reionization_temp_matches_derived :
+    (∀ H_s H_p : ℝ,
+      cmb_s991_hubbleCriticalDensityRatio
+        (cmb_w5_reducedHubble H_s) (cmb_w5_reducedHubble H_p) =
+        cmb_s991_hubbleCriticalDensityRatio H_s H_p) ∧
+    (∀ H_p ∈ hubble_planck.interval, ∀ H_s ∈ hubble_shoes.interval,
+      cmb_s991_hubbleCriticalDensityRatio H_s H_p ∈
+        Set.Icc (112 / 100 : ℝ) (123 / 100)) ∧
+    (∀ T0 ∈ cmb_temperature.interval,
+      cmbRedshiftTemperature T0 (77 / 10) ∈
+        Set.Icc (2370663 / 100000 : ℝ) (2371707 / 100000)) ∧
+    TestablePrediction.isConsistent (alpha := CMBTemperatureTest) ∧
+    TestablePrediction.isConsistent (alpha := HubbleShoesTest) := by
+  refine ⟨?_, ?_, ?_, cmbTemperatureTest_consistent, hubbleShoesTest_consistent⟩
+  · intro H_s H_p
+    unfold cmb_s991_hubbleCriticalDensityRatio cmb_w5_reducedHubble
+    have hdiv : (H_s / 100) / (H_p / 100) = H_s / H_p := by ring
+    rw [hdiv]
+  · intro H_p hp H_s hs
+    rw [Measurement.interval, Set.mem_Icc] at hp hs
+    simp only [hubble_planck] at hp
+    simp only [hubble_shoes] at hs
+    unfold cmb_s991_hubbleCriticalDensityRatio
+    have hp_pos : (0 : ℝ) < H_p := by linarith [hp.1]
+    have hrat_lo : (7200 / 6790 : ℝ) ≤ H_s / H_p := by
+      rw [le_div_iff₀ hp_pos]; linarith [hs.1, hp.2]
+    have hrat_hi : H_s / H_p ≤ (7408 / 6682 : ℝ) := by
+      rw [div_le_iff₀ hp_pos]; linarith [hs.2, hp.1]
+    have hsq_lo : (7200 / 6790 : ℝ) ^ 2 ≤ (H_s / H_p) ^ 2 :=
+      pow_le_pow_left₀ (by norm_num) hrat_lo 2
+    have hsq_hi : (H_s / H_p) ^ 2 ≤ (7408 / 6682 : ℝ) ^ 2 :=
+      pow_le_pow_left₀ (by linarith [hrat_lo]) hrat_hi 2
+    rw [Set.mem_Icc]
+    constructor <;> linarith
+  · intro T0 hT0
+    rw [Measurement.interval, Set.mem_Icc] at hT0
+    simp only [cmb_temperature] at hT0
+    unfold cmbRedshiftTemperature
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hT0.1, hT0.2]
+
+#check cmb_s991_physicalMatterDensity
+#check cmb_s991_hubbleCriticalDensityRatio
+#check cmb_s991_physical_matter_density_and_flatness_sum_matches_derived
+#check cmb_s991_hubble_critical_density_ratio_and_reionization_temp_matches_derived
+
 assert_pure_kernel cmb_flat_lcdm_deceleration_matches_derived
 assert_pure_kernel cmb_recombination_and_hubble_tension_matches_derived
 assert_pure_kernel cmb_w5_matter_dark_energy_ratio_matches_derived
 assert_pure_kernel cmb_w5_reduced_hubble_intervals_matches_derived
 assert_pure_kernel cmb_s987_acceleration_transition_matches_derived
 assert_pure_kernel cmb_s987_physical_dark_energy_and_equality_temp_matches_derived
+assert_pure_kernel cmb_s991_physical_matter_density_and_flatness_sum_matches_derived
+assert_pure_kernel cmb_s991_hubble_critical_density_ratio_and_reionization_temp_matches_derived
 
 end PhysProof
+

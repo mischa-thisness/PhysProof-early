@@ -817,10 +817,106 @@ theorem fqhe_val_w1_independent_pair_fano_ratio_matches_derived :
 example : pumpedCharge (1 / 3) 1 1 / 1 ∈ laughlin_1983_fqhe_fractional_charge_third.interval :=
   (fqhe_val_flux_pumping_bands_matches_derived 1 1 one_ne_zero one_ne_zero).1
 
+/-- **Derived Moore–Read `ν = 5/2` naive-filling vs. top-Landau-level half-flux flip-test exclusion bridge
+    (`fqhe_val_s991_naive_filling_and_full_flux_exclusion_matches_derived`):**
+    For all nonzero `e, h`:
+    1. Replacing the half-flux vortex `Φ₀/2` with a full flux quantum `Φ₀` at top-Landau-level
+       filling `ν = 1/2` doubles the pumped ratio from `1/4` to `1/2`, which is excluded from
+       both `dolev_2008_fqhe_quasiparticle_charge_quarter.interval` and
+       `depicciotto_1997_fqhe_quasiparticle_charge_third.interval`;
+    2. Replacing the top-Landau-level filling `1/2` by the total filling `5/2` yields `5/4`
+       under half-flux pumping and `5/2` under full-flux pumping, both excluded from the
+       Dolev 2008 `e/4` 1σ interval;
+    3. The physical top-Landau-level half-flux pumped ratio `pumpedChargeHalfFlux (1/2) e h / e`
+       equals `dolev_2008_fqhe_quasiparticle_charge_quarter.value` (`1/4`) and certifies
+       `Dolev2008FQHETest` consistency. -/
+theorem fqhe_val_s991_naive_filling_and_full_flux_exclusion_matches_derived
+    (e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0) :
+    pumpedCharge (1 / 2) e h / e = 2 * (pumpedChargeHalfFlux (1 / 2) e h / e) ∧
+    pumpedCharge (1 / 2) e h / e = 1 / 2 ∧
+    pumpedChargeHalfFlux (5 / 2) e h / e = 5 / 4 ∧
+    pumpedCharge (5 / 2) e h / e = 5 / 2 ∧
+    pumpedCharge (1 / 2) e h / e ∉
+      dolev_2008_fqhe_quasiparticle_charge_quarter.interval ∧
+    pumpedCharge (1 / 2) e h / e ∉
+      depicciotto_1997_fqhe_quasiparticle_charge_third.interval ∧
+    pumpedChargeHalfFlux (5 / 2) e h / e ∉
+      dolev_2008_fqhe_quasiparticle_charge_quarter.interval ∧
+    pumpedCharge (5 / 2) e h / e ∉
+      dolev_2008_fqhe_quasiparticle_charge_quarter.interval ∧
+    pumpedChargeHalfFlux (1 / 2) e h / e =
+      (dolev_2008_fqhe_quasiparticle_charge_quarter.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := Dolev2008FQHETest) := by
+  have hp12 : pumpedCharge (1 / 2) e h / e = 1 / 2 := by
+    rw [laughlin_pumped_charge (1 / 2) e h he hh]
+    field_simp
+  have hph52 : pumpedChargeHalfFlux (5 / 2) e h / e = 5 / 4 := by
+    rw [mooreRead_half_flux_pumped_charge (5 / 2) e h he hh]
+    field_simp
+    ring
+  have hp52 : pumpedCharge (5 / 2) e h / e = 5 / 2 := by
+    rw [laughlin_pumped_charge (5 / 2) e h he hh]
+    field_simp
+  rw [hp12, hph52, hp52, mooreRead_quarter_charge e h he hh]
+  refine ⟨by norm_num, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, dolev2008FQHETest_consistent⟩
+  · norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+  · norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third]
+  · norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+  · norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+  · norm_num [dolev_2008_fqhe_quasiparticle_charge_quarter]
+
+/-- **Derived `independentPair (1/2)` quadratic shot-noise charge scaling & de Picciotto residual bridge
+    (`fqhe_val_s991_partition_noise_quadratic_charge_scaling_matches_derived`):**
+    On the canonical two-trial independent Bernoulli ensemble `independentPair (1/2)` at unit
+    window `T = 1`, the mean current scales linearly (`I(1/3)/I(1/4) = 4/3`) while the
+    finite-window partition noise scales quadratically (`S(1/3)/S(1/4) = 16/9`, with
+    `S(1/3) = S(1)/9` and `S(1/4) = S(1)/16` relative to the unfractionalized carrier `q = 1`),
+    and the reconstructed `e/3` charge agrees with `depicciotto_1997_fqhe_quasiparticle_charge_third.value`
+    (`0.33`) to within `1/300` (`< 0.02` uncertainty). -/
+theorem fqhe_val_s991_partition_noise_quadratic_charge_scaling_matches_derived :
+    let M := independentPair (1 / 2) (by norm_num) (by norm_num)
+    M.current (1 / 4) 1 = 1 / 4 ∧
+    M.windowNoise (1 / 4) 1 = 1 / 16 ∧
+    M.windowNoise 1 1 = 1 ∧
+    M.current (1 / 3) 1 / M.current (1 / 4) 1 = 4 / 3 ∧
+    M.windowNoise (1 / 3) 1 / M.windowNoise (1 / 4) 1 = 16 / 9 ∧
+    M.windowNoise (1 / 3) 1 = M.windowNoise 1 1 / 9 ∧
+    M.windowNoise (1 / 4) 1 = M.windowNoise 1 1 / 16 ∧
+    |(depicciotto_1997_fqhe_quasiparticle_charge_third.value : ℝ) -
+      inferredCharge (M.windowNoise (1 / 3) 1) (M.current (1 / 3) 1) M.p| = 1 / 300 ∧
+    TestablePrediction.isConsistent (alpha := DePicciotto1997FQHETest) := by
+  dsimp
+  have hcur3 : (independentPair (1 / 2) (by norm_num) (by norm_num)).current (1 / 3) 1 = 1 / 3 :=
+    fqhe_val_w1_independent_pair_fano_ratio_matches_derived.1
+  have hnoise3 : (independentPair (1 / 2) (by norm_num) (by norm_num)).windowNoise (1 / 3) 1 = 1 / 9 :=
+    fqhe_val_w1_independent_pair_fano_ratio_matches_derived.2.1
+  have hcur4 : (independentPair (1 / 2) (by norm_num) (by norm_num)).current (1 / 4) 1 = 1 / 4 := by
+    rw [Trials.current, Trials.mean_charge]
+    norm_num [independentPair]
+  have hnoise4 : (independentPair (1 / 2) (by norm_num) (by norm_num)).windowNoise (1 / 4) 1 = 1 / 16 := by
+    rw [Trials.partition_noise, hcur4]
+    norm_num [independentPair]
+  have hcur1 : (independentPair (1 / 2) (by norm_num) (by norm_num)).current 1 1 = 1 := by
+    rw [Trials.current, Trials.mean_charge]
+    norm_num [independentPair]
+  have hnoise1 : (independentPair (1 / 2) (by norm_num) (by norm_num)).windowNoise 1 1 = 1 := by
+    rw [Trials.partition_noise, hcur1]
+    norm_num [independentPair]
+  refine ⟨hcur4, hnoise4, hnoise1, ?_, ?_, ?_, ?_, ?_, dePicciotto1997FQHETest_consistent⟩
+  · rw [hcur3, hcur4]; norm_num
+  · rw [hnoise3, hnoise4]; norm_num
+  · rw [hnoise3, hnoise1]
+  · rw [hnoise4, hnoise1]
+  · rw [independent_fractional_controls.1]
+    simp only [depicciotto_1997_fqhe_quasiparticle_charge_third]
+    norm_num
+
 #check fqhe_val_flux_pumping_bands_matches_derived
 #check fqhe_val_partition_noise_inference_matches_derived
 #check fqhe_val_w1_flux_pumping_charge_difference_matches_derived
 #check fqhe_val_w1_independent_pair_fano_ratio_matches_derived
+#check fqhe_val_s991_naive_filling_and_full_flux_exclusion_matches_derived
+#check fqhe_val_s991_partition_noise_quadratic_charge_scaling_matches_derived
 
 assert_pure_kernel laughlin_fraction_matches_derived
 assert_pure_kernel dolev_fraction_matches_derived
@@ -828,6 +924,8 @@ assert_pure_kernel fqhe_val_flux_pumping_bands_matches_derived
 assert_pure_kernel fqhe_val_partition_noise_inference_matches_derived
 assert_pure_kernel fqhe_val_w1_flux_pumping_charge_difference_matches_derived
 assert_pure_kernel fqhe_val_w1_independent_pair_fano_ratio_matches_derived
+assert_pure_kernel fqhe_val_s991_naive_filling_and_full_flux_exclusion_matches_derived
+assert_pure_kernel fqhe_val_s991_partition_noise_quadratic_charge_scaling_matches_derived
 end FQHEPartitionNoiseBridge
 
 end PhysProof

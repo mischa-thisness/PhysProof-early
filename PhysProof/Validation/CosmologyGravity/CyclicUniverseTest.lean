@@ -764,11 +764,90 @@ example : cyclic_w5_entropyGapDex 122 104 = 18 := by
 #check cyclic_s987_patch_entropy_and_area_matches_derived
 #check cyclic_s987_entropy_temperature_product_matches_derived
 
+/-- Logarithmic dynamic range `log₁₀ S_dS - log₁₀(T_dS / eV)` between the de Sitter
+    horizon entropy and the Gibbons-Hawking horizon temperature in eV. -/
+noncomputable def cyclic_s991_temperatureEntropyLogSpan (s_dS_log10 t_dS_log10 : ℝ) : ℝ :=
+  s_dS_log10 - t_dS_log10
+
+/-- **Derived de Sitter horizon radius bracket and Gibbons-Hawking Hubble reciprocity lock.**
+    On `measuredDeSitterPatch`, proves `horizonRadius * H = 1`, `2 (entropy * temperature) = horizonRadius`,
+    brackets `horizonRadius = 1 / √(Λ / 3)` in `[10⁶³ / 99, 10⁶³ / 98]` Planck lengths, and
+    certifies `DeSitterEntropyTest` consistency. -/
+theorem cyclic_s991_horizon_radius_and_hubble_reciprocity_matches_derived :
+    measuredDeSitterPatch.horizonRadius * measuredDeSitterPatch.H = 1 ∧
+    2 * (measuredDeSitterPatch.entropy * measuredDeSitterPatch.temperature) =
+      measuredDeSitterPatch.horizonRadius ∧
+    measuredDeSitterPatch.horizonRadius ∈
+      Set.Icc ((10 : ℝ) ^ 63 / 99) ((10 : ℝ) ^ 63 / 98) ∧
+    TestablePrediction.isConsistent (alpha := DeSitterEntropyTest) := by
+  have hH_ne : measuredDeSitterPatch.H ≠ 0 := ne_of_gt measuredDeSitterPatch.H_pos
+  have hrecip : measuredDeSitterPatch.horizonRadius * measuredDeSitterPatch.H = 1 := by
+    unfold DeSitterPatch.horizonRadius
+    exact one_div_mul_cancel hH_ne
+  have h2prod : 2 * (measuredDeSitterPatch.entropy * measuredDeSitterPatch.temperature) =
+      measuredDeSitterPatch.horizonRadius := by
+    rw [cyclic_s987_entropy_temperature_product_matches_derived.1]
+    ring
+  obtain ⟨hlo, hhi⟩ := measuredH_bracket
+  have hpos : (0 : ℝ) < Real.sqrt (measuredLambdaPlanck / 3) := by linarith [hlo]
+  refine ⟨hrecip, h2prod, ?_, deSitterEntropyTest_consistent⟩
+  unfold DeSitterPatch.horizonRadius measuredDeSitterPatch
+  dsimp
+  rw [Set.mem_Icc]
+  constructor
+  · rw [le_div_iff₀ hpos]; linarith [hhi]
+  · rw [div_le_iff₀ hpos]; linarith [hlo]
+
+/-- **Derived Gibbons-Hawking `dS_entropy` inverse-Λ scaling and 155-dex entropy-temperature hierarchy lock.**
+    Proves that `dS_entropy G (c Λ) = dS_entropy G Λ / c` and `dS_entropy G Λ · (G Λ) = 3π` for
+    nonzero `G, Λ, c`, that `cyclic_s991_temperatureEntropyLogSpan` equals `155` dex at the
+    central measurement literals (`122 - (-33)`) and lies in `[153, 159]` dex for the derived
+    Gibbons-Hawking quantities, while `Real.logb 10 (dS_entropy 1 measuredLambdaPlanck)` exceeds
+    the entire observable-universe band `[100, 108]`, with `DeSitterTemperatureTest` and
+    `UniverseEntropyTest` consistent. -/
+theorem cyclic_s991_dS_entropy_scaling_and_temperature_hierarchy_matches_derived :
+    (∀ G L c : ℝ, c ≠ 0 → dS_entropy G (c * L) = dS_entropy G L / c) ∧
+    (∀ G L : ℝ, G ≠ 0 → L ≠ 0 → dS_entropy G L * (G * L) = 3 * Real.pi) ∧
+    cyclic_s991_temperatureEntropyLogSpan
+      (de_sitter_entropy_log10.value : ℝ)
+      (de_sitter_temperature_log10_eV.value : ℝ) = 155 ∧
+    cyclic_s991_temperatureEntropyLogSpan
+      (Real.logb 10 (dS_entropy 1 measuredLambdaPlanck))
+      (Real.logb 10 derived_dS_temperature_eV) ∈ Set.Icc (153 : ℝ) 159 ∧
+    Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) ∉ Set.Icc (100 : ℝ) 108 ∧
+    TestablePrediction.isConsistent (alpha := DeSitterTemperatureTest) ∧
+    TestablePrediction.isConsistent (alpha := UniverseEntropyTest) := by
+  have hdS := dS_entropy_log10_band_derived
+  have hT := dS_temperature_log10_band_derived
+  rw [Set.mem_Icc] at hdS hT
+  refine ⟨?_, ?_, ?_, ?_, derived_dS_entropy_exceeds_universe_band.2,
+    deSitterTemperatureTest_consistent, universeEntropyTest_consistent⟩
+  · intro G L c hc
+    unfold dS_entropy
+    ring
+  · intro G L hG hL
+    unfold dS_entropy
+    have hGL : G * L ≠ 0 := mul_ne_zero hG hL
+    exact div_mul_cancel₀ (3 * Real.pi) hGL
+  · unfold cyclic_s991_temperatureEntropyLogSpan
+    simp [de_sitter_entropy_log10, de_sitter_temperature_log10_eV]
+    norm_num
+  · unfold cyclic_s991_temperatureEntropyLogSpan
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hdS.1, hdS.2, hT.1, hT.2]
+
+#check cyclic_s991_temperatureEntropyLogSpan
+#check cyclic_s991_horizon_radius_and_hubble_reciprocity_matches_derived
+#check cyclic_s991_dS_entropy_scaling_and_temperature_hierarchy_matches_derived
+
 assert_pure_kernel de_sitter_entropy_log10_matches_derived
 assert_pure_kernel de_sitter_temperature_log10_matches_derived
 assert_pure_kernel cyclic_w5_entropy_hierarchy_gap_matches_derived
 assert_pure_kernel cyclic_w5_lambda_planck_closure_matches_derived
 assert_pure_kernel cyclic_s987_patch_entropy_and_area_matches_derived
 assert_pure_kernel cyclic_s987_entropy_temperature_product_matches_derived
+assert_pure_kernel cyclic_s991_horizon_radius_and_hubble_reciprocity_matches_derived
+assert_pure_kernel cyclic_s991_dS_entropy_scaling_and_temperature_hierarchy_matches_derived
 
 end PhysProof
+
