@@ -234,9 +234,19 @@ def main():
     for r in triage_db.get('results', []):
         triage_verdicts[r['name']] = r['verdict']
 
-    # Score all open sorrys
-    open_sorrys = [s for s in sorry_db.get('sorrys', [])
-                   if s.get('status') in ('open', 'ready', 'stuck', 'blocked')]
+    # Score all attackable open sorrys (exclude permanent admissions, orphans,
+    # statement-level findings, and tracked statement repairs)
+    from _sorry_classify import is_permanent, is_orphaned, is_statement_finding
+    from _statement_repairs import active_repairs, repair_for
+    repairs = active_repairs()
+    open_sorrys = [
+        s for s in sorry_db.get('sorrys', [])
+        if s.get('status') in ('open', 'ready', 'stuck', 'blocked')
+        and not is_permanent(s)
+        and not is_orphaned(s)
+        and not is_statement_finding(s)
+        and repair_for(s, repairs) is None
+    ]
 
     cur_session = _ps.current_session(sorry_db)
     scored = []

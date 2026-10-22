@@ -198,9 +198,9 @@ def find_uses(sorry_defs, lean_dir):
     """For each sorry'd def, find declarations that reference it."""
     # Build set of sorry'd names
     sorry_names = {d['name'] for d in sorry_defs}
-
-    # For each lean file, find references to sorry'd names
     uses = defaultdict(list)  # sorry_name -> [{user_name, user_file, user_line, user_kind, context}]
+    if not sorry_names:
+        return uses
 
     decl_re = re.compile(
         r'^\s*(noncomputable\s+)?(theorem|lemma|def|instance|structure|class|abbrev)\s+'
@@ -216,8 +216,13 @@ def find_uses(sorry_defs, lean_dir):
         except OSError:
             continue
 
-        # Find all declarations and their bodies
-        matches = list(decl_re.finditer(content))
+        content_blanked = re.sub(
+            r'/-.*?-/', lambda m: ' ' * len(m.group(0)), content, flags=re.DOTALL)
+        content_blanked = re.sub(
+            r'--[^\n]*', lambda m: ' ' * len(m.group(0)), content_blanked)
+
+        # Find all declarations and their bodies on comment-blanked source
+        matches = list(decl_re.finditer(content_blanked))
         for i, m in enumerate(matches):
             user_name = m.group(3)
             user_kind = m.group(2)
@@ -226,13 +231,9 @@ def find_uses(sorry_defs, lean_dir):
 
             # Body extends to next declaration
             if i + 1 < len(matches):
-                body = content[start_pos:matches[i + 1].start()]
+                body_clean = content_blanked[start_pos:matches[i + 1].start()]
             else:
-                body = content[start_pos:]
-
-            # Strip comments from body
-            body_clean = re.sub(r'/-.*?-/', '', body, flags=re.DOTALL)
-            body_clean = re.sub(r'--.*$', '', body_clean, flags=re.MULTILINE)
+                body_clean = content_blanked[start_pos:]
 
             # Check which sorry'd names appear in this body
             for sname in sorry_names:

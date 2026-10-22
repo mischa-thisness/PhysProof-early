@@ -658,7 +658,7 @@ def decl_body(clean_lines, start):
     stop = re.compile(
         r"^[ \t]*" + DECL_PREFIX
         + r"(?:theorem|lemma|def|abbrev|axiom|instance|class|structure"
-        r"|inductive|opaque|namespace|end\b|open\\s(?![^\\n]*\\bin\\b)|section\b|example\b"
+        r"|inductive|opaque|namespace|end\b|open\s(?![^\n]*\bin\b)|section\b|example\b"
         r"|attribute\b|#check|#eval|#print|@\[)")
     out = [clean_lines[start]]
     j = start + 1

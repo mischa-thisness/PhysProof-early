@@ -734,15 +734,11 @@ def main():
         db["stats"]["done"] = summary["headline_done"]
         db["stats"]["done_source"] = "classify-proof-kind.py (s837, prop-2026-08-12-011)"
 
-    with open(SUMMARY_PATH, "w") as fh:
-        json.dump(summary, fh, indent=2)
+    from _atomic_json import write_json
+    write_json(SUMMARY_PATH, summary, indent=2)
 
     if not args.no_write:
-        # Atomic write
-        with tempfile.NamedTemporaryFile("w", dir=PROJECT_DIR, suffix=".sorry-db.tmp", delete=False) as tmp:
-            json.dump(db, tmp, indent=2)
-            tmp_path = tmp.name
-        os.replace(tmp_path, SORRY_DB)
+        write_json(SORRY_DB, db, indent=2)
 
     total = summary["total_declarations"]
     gen = counts["genuine"]

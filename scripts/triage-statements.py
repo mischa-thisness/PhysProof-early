@@ -73,19 +73,40 @@ def load_contagion_db():
         return json.load(f)
 
 
+_FILE_LINES_CACHE = {}
+_DECL_PREFIX_RE = re.compile(
+    r'^(?:noncomputable\s+)?(?:theorem|lemma|def|instance|abbrev|structure|class|axiom|opaque)\s+'
+)
+
+
+def _bare_decl_name(raw_name):
+    """Strip declaration keyword prefix (e.g. 'theorem foo' -> 'foo')."""
+    if not raw_name:
+        return ""
+    return _DECL_PREFIX_RE.sub("", str(raw_name).strip())
+
+
 def read_declaration_context(filepath, line_num, context_lines=30):
     """Read the declaration and surrounding context from a Lean file."""
-    full_path = os.path.join(PROJECT_DIR, filepath)
-    if not os.path.exists(full_path):
+    if not filepath:
         return ""
-    try:
-        with open(full_path, encoding='utf-8', errors='replace') as f:
-            lines = f.readlines()
-        start = max(0, line_num - 3)
-        end = min(len(lines), line_num + context_lines)
-        return ''.join(lines[start:end])
-    except OSError:
+    lines = _FILE_LINES_CACHE.get(filepath)
+    if lines is None:
+        full_path = os.path.join(PROJECT_DIR, filepath)
+        if not os.path.exists(full_path):
+            _FILE_LINES_CACHE[filepath] = []
+            return ""
+        try:
+            with open(full_path, encoding='utf-8', errors='replace') as f:
+                lines = f.readlines()
+        except OSError:
+            lines = []
+        _FILE_LINES_CACHE[filepath] = lines
+    if not lines:
         return ""
+    start = max(0, line_num - 3)
+    end = min(len(lines), line_num + context_lines)
+    return ''.join(lines[start:end])
 
 
 def check_vacuity(sorry_entry, context):
@@ -110,31 +131,35 @@ def check_vacuity(sorry_entry, context):
 def check_circularity(sorry_entry, all_sorrys):
     """Check if the sorry's blocked_by chain is circular."""
     name = sorry_entry.get('decl_name', sorry_entry.get('name', ''))
-    blocked_by = sorry_entry.get('blocked_by', [])
-    blocks = sorry_entry.get('blocks', [])
+    bare = _bare_decl_name(name)
+    blocked_by = sorry_entry.get('blocked_by') or []
+    blocked_bares = {_bare_decl_name(b) for b in blocked_by if b}
 
     # Direct self-reference
-    if name in blocked_by:
+    if name in blocked_by or (bare and bare in blocked_bares):
         return ("LIKELY_FALSE", f"Self-referential: {name} blocks itself")
 
     # Check for A blocks B, B blocks A
-    name_set = {name}
-    for b in blocked_by:
+    for b in blocked_bares:
         for s in all_sorrys:
-            if s.get('decl_name') == b and name in s.get('blocked_by', []):
-                return ("SUSPICIOUS", f"Circular dependency: {name} <-> {b}")
+            s_bare = _bare_decl_name(s.get('decl_name', s.get('name', '')))
+            if s_bare == b:
+                s_blocked = {_bare_decl_name(x) for x in (s.get('blocked_by') or []) if x}
+                if bare in s_blocked or name in (s.get('blocked_by') or []):
+                    return ("SUSPICIOUS", f"Circular dependency: {name} <-> {b}")
 
     return None
 
 
 def check_contagion(sorry_entry, contagion_chains):
     """Check if this sorry is poisoned by upstream sorry'd definitions."""
-    file = sorry_entry.get('file', '')
     name = sorry_entry.get('decl_name', sorry_entry.get('name', ''))
+    bare = _bare_decl_name(name)
 
     for chain in contagion_chains:
-        user_names = chain.get('direct_user_names', [])
-        if name in user_names:
+        user_names = chain.get('direct_user_names') or []
+        user_bares = {_bare_decl_name(u) for u in user_names if u}
+        if name in user_names or (bare and bare in user_bares):
             source = chain.get('name', 'unknown')
             severity = chain.get('severity', 'unknown')
             return ("POISONED",
