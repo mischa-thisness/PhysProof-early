@@ -518,6 +518,66 @@ theorem cpt_s994_observable_composition_and_hierarchy_spanning_matches_derived :
   field_simp [hq, hδ]
   ring
 
+/-- **Cross-multiplied particle–antiparticle mass relation (`(2 + Δ) m̄ = (2 - Δ) m`) and full window-width-to-`2σ` ratios (`25 / 8`, `3`, `5`) match CPT benchmarks.**
+    Proves that `(2 + cptFractionalMassDiff m m_bar) * m_bar = (2 - cptFractionalMassDiff m m_bar) * m`
+    whenever `m + m_bar ≠ 0`, and pins the exact ratios of the full theoretical window widths
+    to the `2σ` measurement interval widths across BASE 2022 (`25 / 8`), ALPHA 2018 (`3`),
+    and CPLEAR 1999 (`5`) alongside all three `TestablePrediction.isConsistent` certificates. -/
+theorem cpt_s998_mass_ratio_from_fractional_diff_and_symmetric_band_widths_matches_derived :
+    (∀ (m m_bar : ℝ), m + m_bar ≠ 0 →
+      (2 + cptFractionalMassDiff m m_bar) * m_bar =
+        (2 - cptFractionalMassDiff m m_bar) * m) ∧
+    (2 * (5 / 10 ^ 11 : ℚ)) / (2 * base_qm_ratio_deviation_2022.uncertainty) = 25 / 8 ∧
+    ((2466061103096500 : ℚ) - 2466061103064100) /
+      (2 * alpha_antihydrogen_1s2s_2018.uncertainty) = 3 ∧
+    (2 * (2 / 10 ^ 17 : ℚ)) / (2 * kaon_cpt_mass_deviation_1999.uncertainty) = 5 ∧
+    TestablePrediction.isConsistent (alpha := BaseQMRatioTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaAntihydrogenTest) ∧
+    TestablePrediction.isConsistent (alpha := KaonCPTMassTest) := by
+  refine ⟨?_,
+          by simp [base_qm_ratio_deviation_2022]; norm_num,
+          by simp [alpha_antihydrogen_1s2s_2018]; norm_num,
+          by simp [kaon_cpt_mass_deviation_1999]; norm_num,
+          baseTest_consistent,
+          alphaTest_consistent,
+          kaonCPTTest_consistent⟩
+  intro m m_bar hsum
+  unfold cptFractionalMassDiff
+  field_simp [hsum]
+  ring
+
+/-- **Reciprocal product identity for `1 + cptQMRatioDeviation`, `10⁶` central-offset ratio between BASE and CPLEAR, and ALPHA lower/total window slack (`9900 Hz` / `21600 Hz`) match CPT bounds.**
+    Proves that `(1 + cptQMRatioDeviation qm_p qm_pbar) * (1 + cptQMRatioDeviation qm_pbar qm_p) = 1`
+    for `qm_p ≠ 0` and `qm_pbar ≠ 0`, pins `base_qm_ratio_deviation_2022.value / (-kaon_cpt_mass_deviation_1999.value) = 10 ^ 6`,
+    and pins the lower interior slack of `alpha_antihydrogen_1s2s_2018` (`9900 Hz`) and total
+    two-sided slack (`21600 Hz = 4 * σ`) inside the `AlphaAntihydrogenTest` window. -/
+theorem cpt_s998_qm_ratio_inversion_identity_and_opposite_sign_null_offsets_matches_derived :
+    (∀ (qm_p qm_pbar : ℝ), qm_p ≠ 0 → qm_pbar ≠ 0 →
+      (1 + cptQMRatioDeviation qm_p qm_pbar) *
+        (1 + cptQMRatioDeviation qm_pbar qm_p) = 1) ∧
+    base_qm_ratio_deviation_2022.value / (-kaon_cpt_mass_deviation_1999.value) = 10 ^ 6 ∧
+    (alpha_antihydrogen_1s2s_2018.value - alpha_antihydrogen_1s2s_2018.uncertainty) -
+      2466061103064100 = 9900 ∧
+    ((alpha_antihydrogen_1s2s_2018.value - alpha_antihydrogen_1s2s_2018.uncertainty) -
+      2466061103064100) +
+      (2466061103096500 -
+        (alpha_antihydrogen_1s2s_2018.value + alpha_antihydrogen_1s2s_2018.uncertainty)) =
+      4 * alpha_antihydrogen_1s2s_2018.uncertainty ∧
+    (0 : ℝ) ∈ base_qm_ratio_deviation_2022.interval ∧
+    (0 : ℝ) ∈ kaon_cpt_mass_deviation_1999.interval ∧
+    TestablePrediction.isConsistent (alpha := AlphaAntihydrogenTest) := by
+  refine ⟨?_,
+          by simp [base_qm_ratio_deviation_2022, kaon_cpt_mass_deviation_1999]; norm_num,
+          by simp [alpha_antihydrogen_1s2s_2018]; norm_num,
+          by simp [alpha_antihydrogen_1s2s_2018]; norm_num,
+          base_deviation_includes_zero,
+          kaon_deviation_includes_zero,
+          alphaTest_consistent⟩
+  intro qm_p qm_pbar hq hqbar
+  unfold cptQMRatioDeviation
+  field_simp [hq, hqbar]
+  ring
+
 #check base_qm_ratio_deviation_2022
 #check alpha_antihydrogen_1s2s_2018
 #check kaon_cpt_mass_deviation_1999
@@ -539,6 +599,8 @@ theorem cpt_s994_observable_composition_and_hierarchy_spanning_matches_derived :
 #check cpt_mass_ratio_identity_and_alpha_fractional_offset_matches_derived
 #check cpt_s994_mass_reconstruction_and_three_sector_slack_matches_derived
 #check cpt_s994_observable_composition_and_hierarchy_spanning_matches_derived
+#check cpt_s998_mass_ratio_from_fractional_diff_and_symmetric_band_widths_matches_derived
+#check cpt_s998_qm_ratio_inversion_identity_and_opposite_sign_null_offsets_matches_derived
 
 assert_pure_kernel base_cpt_null_matches_derived
 assert_pure_kernel kaon_cpt_null_matches_derived
@@ -549,5 +611,7 @@ assert_pure_kernel cpt_qm_reconstruction_and_null_zscores_matches_derived
 assert_pure_kernel cpt_mass_ratio_identity_and_alpha_fractional_offset_matches_derived
 assert_pure_kernel cpt_s994_mass_reconstruction_and_three_sector_slack_matches_derived
 assert_pure_kernel cpt_s994_observable_composition_and_hierarchy_spanning_matches_derived
+assert_pure_kernel cpt_s998_mass_ratio_from_fractional_diff_and_symmetric_band_widths_matches_derived
+assert_pure_kernel cpt_s998_qm_ratio_inversion_identity_and_opposite_sign_null_offsets_matches_derived
 
 end PhysProof

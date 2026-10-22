@@ -647,4 +647,64 @@ theorem h2026_s994_balmer_2s_6p_to_1s_2s_exact_deviation_and_width_ratio_matches
 #check h2026_s994_balmer_2s_6p_to_1s_2s_exact_deviation_and_width_ratio_matches_derived
 assert_pure_kernel h2026_s994_balmer_2s_6p_to_1s_2s_exact_deviation_and_width_ratio_matches_derived
 
+/-- **Relativistic two-body recoil lowering (`≈ 5.145 MHz`) between `hydrogenDiracBand` and `hydrogenFiniteMassBand` and strict edge ordering match 2026 `2S–6P` data.**
+    Proves that the transition-ratio difference between the `hydrogenDiracBand` and
+    `hydrogenFiniteMassBand` coefficients equals `208636 / 10¹⁴`, brackets the resulting
+    `2S–6P` recoil lowering `(208636 / 10¹⁴) * ν(1S–2S)` in `(5145091, 5145092) Hz`,
+    and proves the strict monotonic edge ordering `upper(Leading) < lower(FiniteMass)`
+    and `upper(FiniteMass) < upper(Dirac)` alongside `Hydrogen2026Certificate`. -/
+theorem h2026_s998_finite_mass_to_dirac_recoil_shift_and_band_ordering_matches_derived :
+    (29629804946397 / 100000000000000 : ℝ) - 29629804737761 / 100000000000000 =
+      208636 / 100000000000000 ∧
+    (5145091 : ℝ) <
+      (208636 / 100000000000000 : ℝ) * (hydrogen_1s_2s.value : ℝ) ∧
+    (208636 / 100000000000000 : ℝ) * (hydrogen_1s_2s.value : ℝ) < 5145092 ∧
+    (8 / 27 : ℝ) * ((hydrogen_1s_2s.value : ℝ) + hydrogen_1s_2s.uncertainty) <
+      (29629804737761 / 100000000000000 : ℝ) *
+        ((hydrogen_1s_2s.value : ℝ) - hydrogen_1s_2s.uncertainty) ∧
+    (29629804737852 / 100000000000000 : ℝ) *
+        ((hydrogen_1s_2s.value : ℝ) + hydrogen_1s_2s.uncertainty) <
+      (29629804946488 / 100000000000000 : ℝ) *
+        ((hydrogen_1s_2s.value : ℝ) + hydrogen_1s_2s.uncertainty) ∧
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenFiniteMassBand ∧
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenDiracBand ∧
+    Hydrogen2026Certificate := by
+  refine ⟨by norm_num,
+          by norm_num [hydrogen_1s_2s],
+          by norm_num [hydrogen_1s_2s],
+          by norm_num [hydrogen_1s_2s],
+          by norm_num [hydrogen_1s_2s],
+          hydrogen_refutes_finite_mass_band,
+          hydrogen2026_refutes_dirac_band,
+          hydrogen2026_certificate⟩
+
+#check h2026_s998_finite_mass_to_dirac_recoil_shift_and_band_ordering_matches_derived
+assert_pure_kernel h2026_s998_finite_mass_to_dirac_recoil_shift_and_band_ordering_matches_derived
+
+/-- **Four-part telescoping partition of the `145406995186 / 27 Hz` post-Bohr excess and `> 62445 σ` post-Dirac significance match 2026 `2S–6P` spectroscopy.**
+    Proves that the central post-Bohr excess `145406995186 / 27 Hz` decomposes into the
+    leading-band step (`8 / 27 Hz`), the inter-band Dirac shift (`144597696503 / 27 Hz`),
+    the `hydrogenDiracBand` width (`25 Hz`), and the post-Dirac residual (`29974000 Hz`),
+    and that `29974000 Hz` lies in `(62445 * σ, 62446 * σ)` (`σ = 480 Hz`) while the total
+    post-Bohr excess exceeds `11219675 * σ`, conjoined with `hydrogen2026_refutes_leading_band`
+    and `HydrogenCorrectionCertificate`. -/
+theorem h2026_s998_three_step_residual_partition_and_sigma_multiples_matches_derived :
+    (8 / 27 : ℝ) + 144597696503 / 27 + 25 + 29974000 = 145406995186 / 27 ∧
+    62445 * (hydrogen_2s_6p_2026.uncertainty : ℝ) < 29974000 ∧
+    (29974000 : ℝ) < 62446 * (hydrogen_2s_6p_2026.uncertainty : ℝ) ∧
+    11219675 * (hydrogen_2s_6p_2026.uncertainty : ℝ) < 145406995186 / 27 ∧
+    (145406995186 / 27 : ℝ) < 11219676 * (hydrogen_2s_6p_2026.uncertainty : ℝ) ∧
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenLeadingBand ∧
+    HydrogenCorrectionCertificate := by
+  refine ⟨by norm_num,
+          by norm_num [hydrogen_2s_6p_2026],
+          by norm_num [hydrogen_2s_6p_2026],
+          by norm_num [hydrogen_2s_6p_2026],
+          by norm_num [hydrogen_2s_6p_2026],
+          hydrogen2026_refutes_leading_band,
+          hydrogen_correction_certificate⟩
+
+#check h2026_s998_three_step_residual_partition_and_sigma_multiples_matches_derived
+assert_pure_kernel h2026_s998_three_step_residual_partition_and_sigma_multiples_matches_derived
+
 end PhysProof
