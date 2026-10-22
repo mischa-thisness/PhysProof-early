@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-22T14:41:21.319972Z",
-  "source_revision": "9b38a1e28566e038d7394585c08c3ae291a97945",
+  "generated_at": "2026-10-22T14:59:51.358005Z",
+  "source_revision": "0d0d90c396735cfceb803ca0476eeda15c69cb77",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -17004,6 +17004,63 @@
   ],
   "events": [
     {
+      "type": "briefing",
+      "target": "session_929",
+      "message": "compose start",
+      "timestamp": "2026-10-09T18:37:41.963716+00:00",
+      "git_hash": "8ff58d04a",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "beca332a-2adf-4768-a0d3-1e037698765b",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "briefing",
+      "message": "session 929: briefing written (169KB)",
+      "timestamp": "2026-10-09T18:39:53.871918+00:00",
+      "git_hash": "8ff58d04a",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "8a13af3b-edbe-46b7-abb2-d7aaae21ab3f",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "build",
+      "target": "929",
+      "message": "session start: build clean (45757 lines, 0 sorry)",
+      "timestamp": "2026-10-09T18:41:58.610740+00:00",
+      "git_hash": "8ff58d04a",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "76ecb3a1-648a-4b54-a9bb-eaaa8e535f66",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "horizontal-lift-global-reversal",
+      "message": "Session 929 follows the standing horizontal-lift repair priority: integrate the checked global reversal construction in ChartedPathTransport, GluedHorizontalLift and PlanarAtlasExamples, then verify the integrated build and publish its evidence. The prototype now retraces every fibre value across independent chart cuts. The legacy pair stays open; the manifold bridge and its migration require separate review.",
+      "timestamp": "2026-10-09T18:43:45.606633+00:00",
+      "git_hash": "8ff58d04a",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "c1a80246-de25-4664-bc9b-b96444a2a91e",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-global-reversal",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
       "type": "strategy",
       "target": "session_929",
       "message": "session 929: briefing ingested; specific strategy events to follow as work begins",
@@ -17043,21 +17100,6 @@
       "channel": "activity",
       "depth": 2,
       "event_id": "2f368472-741e-4846-905e-dd1b818eda18",
-      "session_id": "929",
-      "investigation_id": "horizontal-lift-global-reversal",
-      "agent": "Codex",
-      "attribution": "explicit"
-    },
-    {
-      "type": "figure",
-      "target": "session_929_briefing",
-      "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 122\" font-family=\"ui-monospace,Menlo,monospace\" role=\"img\" aria-label=\"NEXT GAP: uniform_area_law_unconditional. a region's information is capped by its boundary area, not its volume\"><defs><linearGradient id=\"pnfda047\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#16203f\"/><stop offset=\"1\" stop-color=\"#0a0f1f\"/></linearGradient><linearGradient id=\"brfda047\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#fda047\"/><stop offset=\"1\" stop-color=\"#47fded\"/></linearGradient><radialGradient id=\"glfda047\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#47fded\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#47fded\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"900\" height=\"122\" rx=\"4\" fill=\"url(#pnfda047)\"/><ellipse cx=\"745\" cy=\"58\" rx=\"154\" ry=\"54\" fill=\"url(#glfda047)\"/><rect width=\"900\" height=\"4\" rx=\"2\" fill=\"url(#brfda047)\"/><g opacity=\"0.95\"><circle cx=\"743\" cy=\"61\" r=\"34\" fill=\"#fda047\" opacity=\"0.1\"/><circle cx=\"743\" cy=\"61\" r=\"34\" fill=\"none\" stroke=\"#fda047\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"777\" y1=\"61\" x2=\"782\" y2=\"61\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"773\" y1=\"78\" x2=\"777\" y2=\"81\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"760\" y1=\"91\" x2=\"763\" y2=\"95\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"743\" y1=\"95\" x2=\"743\" y2=\"100\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"726\" y1=\"91\" x2=\"723\" y2=\"95\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"713\" y1=\"78\" x2=\"709\" y2=\"81\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"709\" y1=\"61\" x2=\"704\" y2=\"61\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"713\" y1=\"44\" x2=\"709\" y2=\"41\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"726\" y1=\"31\" x2=\"723\" y2=\"27\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"743\" y1=\"27\" x2=\"743\" y2=\"22\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"760\" y1=\"31\" x2=\"763\" y2=\"27\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"773\" y1=\"44\" x2=\"777\" y2=\"41\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"777\" y1=\"61\" x2=\"783\" y2=\"61\" stroke=\"#47fded\" stroke-width=\"2.2\" opacity=\"0.95\"><animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0 743 61\" to=\"360 743 61\" dur=\"9.2s\" repeatCount=\"indefinite\"/></line><line x1=\"771\" y1=\"80\" x2=\"743\" y2=\"61\" stroke=\"#fda047\" stroke-width=\"0.6\" opacity=\"0.3\"/><line x1=\"718\" y1=\"84\" x2=\"743\" y2=\"61\" stroke=\"#fda047\" stroke-width=\"0.6\" opacity=\"0.3\"/><line x1=\"726\" y1=\"31\" x2=\"743\" y2=\"61\" stroke=\"#fda047\" stroke-width=\"0.6\" opacity=\"0.3\"/><text x=\"730\" y=\"64\" fill=\"#fda047\" font-size=\"8\" opacity=\"0.6\">bulk</text><text x=\"780\" y=\"29\" fill=\"#47fded\" font-size=\"8\" opacity=\"0.9\">S~A</text></g><g><rect x=\"14\" y=\"9\" width=\"58\" height=\"17\" rx=\"8\" fill=\"#7f93c8\" opacity=\"0.16\"/><text x=\"21\" y=\"19\" fill=\"#7f93c8\" font-size=\"9\" font-weight=\"700\" letter-spacing=\"0.04em\">NEXT GAP</text></g><text x=\"80\" y=\"19\" fill=\"#5b6aa0\" font-size=\"8.5\">session 929 · build CLEAN · 98% proved</text><text x=\"14\" y=\"40\" fill=\"#e8edff\" font-size=\"14\" font-weight=\"600\">uniform_area_law_unconditional</text><text x=\"14\" y=\"60\" fill=\"#8b9bd4\" font-size=\"10.5\">Open target requested by the integration audit; not a failed proof attempt. NOTE: the source's ch…</text><text x=\"14\" y=\"79\" fill=\"#ffdfbf\" font-size=\"10\" font-style=\"italic\" opacity=\"0.95\">a region's information is capped by its boundary area, not its volume</text><text x=\"14\" y=\"101\" font-size=\"9\" data-lean-file=\"PhysProof/Targets/GridAreaLaw.lean\" data-lean-line=\"60\" style=\"cursor:pointer\" text-decoration=\"underline\" fill=\"#8fb4ff\">GridAreaLaw.lean:60 ↗</text></svg>",
-      "timestamp": "2026-10-09T18:43:50.491515+00:00",
-      "git_hash": "8ff58d04a",
-      "branch": "main",
-      "channel": "figure",
-      "depth": 2,
-      "event_id": "797d7311-9a09-4625-a555-c4243ff07b27",
       "session_id": "929",
       "investigation_id": "horizontal-lift-global-reversal",
       "agent": "Codex",
@@ -63337,9 +63379,80 @@
       "event_id": "5d2240ae-f39b-41c3-8fe5-42feade880d1",
       "session_id": "999",
       "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "PhysProof.Validation",
+      "message": "Session 999 (Wave 21): Added +64 pure-kernel *_matches_derived theorems across 32 derived=10 validation modules, lifting total derived theorems from 1,421 to 1,485 across 138/142 files (74/138 = 53.6% at 11+, 32/138 = 23.2% at 12+).",
+      "timestamp": "2026-10-22T14:41:35.138591+00:00",
+      "git_hash": "9b38a1e28",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Adding sixty-four more algebraic derivation links across thirty-two validation modules brings total pure-kernel derived theorems to 1,485, with over half of all validation modules now carrying at least eleven independent symbolic-to-empirical witnesses.",
+      "analogy_conf": 96,
+      "event_id": "fa74ec93-c782-432e-8468-a32406918044",
+      "session_id": "999",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pattern",
+      "target": "PhysProof.Validation",
+      "message": "Four-worktree wave pattern with rsync of worker .lake/build/lib/lean/PhysProof/Validation artifacts avoids redundant compilation on main while preserving full lake-build verification.",
+      "timestamp": "2026-10-22T14:41:36.005232+00:00",
+      "git_hash": "9b38a1e28",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Syncing compiled validation artifacts from isolated worker checkouts before running the top-level build keeps multi-agent integration fast and reproducible.",
+      "analogy_conf": 96,
+      "event_id": "211fbecf-93f8-4023-994d-c18eb1e1089d",
+      "session_id": "999",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "PhysProof.Validation",
+      "message": "Session 999 Wave 21 complete: 1,485 pure-kernel *_matches_derived theorems across 138/142 validation modules (100% at 10+, 53.6% at 11+, 23.2% at 12+) and 365/365 reviewed benchmark rows across 91 trails.",
+      "timestamp": "2026-10-22T14:41:36.897252+00:00",
+      "git_hash": "9b38a1e28",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Wave 21 reaches 1,485 pure-kernel derived theorems across 138 validation modules with 100% reviewed trail coverage.",
+      "analogy_conf": 96,
+      "event_id": "035e6753-00a3-4240-8277-7502f2cdf845",
+      "session_id": "999",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 565g / 21s / 66a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-22T14:44:31.563269+00:00",
+      "git_hash": "9b38a1e28",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "27a9be0f-2fc2-4924-b60b-131ed1bab19c",
+      "session_id": "999",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 9 open, 652 done honest (+0), 666 raw, 8 ready",
+      "timestamp": "2026-10-22T14:44:37.433220+00:00",
+      "git_hash": "9b38a1e28",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "f70db967-5522-4ded-a2d2-a7c7e54059e5",
+      "session_id": "999",
+      "attribution": "explicit"
     }
   ],
-  "events_omitted": 656,
+  "events_omitted": 653,
   "event_window_limit": {
     "records": 4000,
     "bytes": 2097152
@@ -63347,7 +63460,7 @@
   "warnings": [
     {
       "code": "events_omitted",
-      "message": "656 older archived events are outside this published window.",
+      "message": "653 older archived events are outside this published window.",
       "record_ids": []
     },
     {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T14:44:03.629737+00:00",
+  "generated": "2026-10-22T14:59:38.722501+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -26,33 +26,9 @@
       "experiments_depending": []
     },
     {
-      "name": "PhysProof.G\u2082",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3558,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.instTopologicalSpaceG\u2082",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3565,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.instGroupG\u2082",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3571,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
       "name": "PhysProof.instCompactSimpleLieGroupG\u2082",
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3579,
+      "line": 3577,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -60,7 +36,7 @@
     {
       "name": "PhysProof.E\u2088",
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3592,
+      "line": 3598,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -68,7 +44,7 @@
     {
       "name": "PhysProof.instTopologicalSpaceE\u2088",
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3599,
+      "line": 3605,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -76,7 +52,7 @@
     {
       "name": "PhysProof.instGroupE\u2088",
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3604,
+      "line": 3610,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -84,7 +60,7 @@
     {
       "name": "PhysProof.instCompactSimpleLieGroupE\u2088",
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3612,
+      "line": 3618,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -116,7 +92,7 @@
     {
       "name": "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1906,
+      "line": 1960,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -124,7 +100,7 @@
     {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 2027,
+      "line": 2081,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -522,33 +498,9 @@
       "experiments_depending": []
     },
     {
-      "name": "PhysProof.Spin10",
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 136,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.Spin10.instGroup",
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 138,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.Spin10.instTopologicalSpace",
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 139,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
       "name": "PhysProof.Spin10.instCompactSimpleLieGroup",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 144,
+      "line": 182,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -556,7 +508,7 @@
     {
       "name": "PhysProof.inclSU5_Spin10",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 230,
+      "line": 268,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -564,7 +516,7 @@
     {
       "name": "PhysProof.inclPS_Spin10",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 253,
+      "line": 291,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -572,7 +524,7 @@
     {
       "name": "PhysProof.baez_huerta_commutative_axiom",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 307,
+      "line": 349,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -724,23 +676,7 @@
     {
       "name": "PhysProof.freeScalarField_poincareRep_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1002,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.freeScalarField_poincareRep_mul_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1006,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.freeScalarField_poincareRep_unitary_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1013,
+      "line": 1317,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -748,55 +684,7 @@
     {
       "name": "PhysProof.freeScalarField_vacuum_invariant_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1060,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.freeScalarField_vacuum_unique_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1068,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.freeScalarField_energyMomentumOp_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1075,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.freeScalarField_translations_generated_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1108,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1185,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.freeScalarField_spectralCondition_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1192,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.freeScalarField_poincareRep_domain_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1257,
+      "line": 1321,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -804,7 +692,23 @@
     {
       "name": "PhysProof.freeScalarField_covariance_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1426,
+      "line": 1536,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 2028,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.freeScalarField_spectralCondition_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 2035,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -812,7 +716,7 @@
     {
       "name": "PhysProof.freeScalarField_locality_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1441,
+      "line": 2101,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -5304,9 +5208,6 @@
     "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder": [],
     "PhysProof.compact_simple_classification": [],
     "PhysProof.LieGroupRepIsSmooth.placeholder": [],
-    "PhysProof.G\u2082": [],
-    "PhysProof.instTopologicalSpaceG\u2082": [],
-    "PhysProof.instGroupG\u2082": [],
     "PhysProof.instCompactSimpleLieGroupG\u2082": [],
     "PhysProof.E\u2088": [],
     "PhysProof.instTopologicalSpaceE\u2088": [],
@@ -5366,9 +5267,6 @@
     "PhysProof.gribov_no_global_gauge_axiom": [],
     "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder": [],
     "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder": [],
-    "PhysProof.Spin10": [],
-    "PhysProof.Spin10.instGroup": [],
-    "PhysProof.Spin10.instTopologicalSpace": [],
     "PhysProof.Spin10.instCompactSimpleLieGroup": [],
     "PhysProof.inclSU5_Spin10": [],
     "PhysProof.inclPS_Spin10": [],
@@ -5392,16 +5290,10 @@
     "PhysProof.Constructive.transferMatrix_spectral_square_root_exists": [],
     "PhysProof.WickTwoPointCompatible.placeholder": [],
     "PhysProof.freeScalarField_poincareRep_axiom": [],
-    "PhysProof.freeScalarField_poincareRep_mul_axiom": [],
-    "PhysProof.freeScalarField_poincareRep_unitary_axiom": [],
     "PhysProof.freeScalarField_vacuum_invariant_axiom": [],
-    "PhysProof.freeScalarField_vacuum_unique_axiom": [],
-    "PhysProof.freeScalarField_energyMomentumOp_axiom": [],
-    "PhysProof.freeScalarField_translations_generated_axiom": [],
+    "PhysProof.freeScalarField_covariance_axiom": [],
     "PhysProof.freeScalarField_jointSpectralMeasure_axiom": [],
     "PhysProof.freeScalarField_spectralCondition_axiom": [],
-    "PhysProof.freeScalarField_poincareRep_domain_axiom": [],
-    "PhysProof.freeScalarField_covariance_axiom": [],
     "PhysProof.freeScalarField_locality_axiom": [],
     "PhysProof.Jacobson.VerlindeEntropicGravityHolds.placeholder": [],
     "PhysProof.WheelerDeWitt.WdwVsStoneHolds.placeholder": [],
@@ -5427,14 +5319,14 @@
     "PhysProof.constructive_yang_mills_existence_axiom": []
   },
   "stats": {
-    "total_axioms": 124,
+    "total_axioms": 112,
     "total_experiments": 365,
     "axioms_with_experiment_coverage": 0,
     "coverage_pct": 0.0,
-    "axioms_with_any_usage": 64,
-    "reachable_coverage_pct": 51.6,
+    "axioms_with_any_usage": 52,
+    "reachable_coverage_pct": 46.4,
     "dead_axioms": 60,
-    "reserved_axioms": 64,
+    "reserved_axioms": 52,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -5445,7 +5337,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 122,
+        "count": 110,
         "covered": 0
       },
       "placeholder": {
@@ -5860,8 +5752,8 @@
     "PhysProof.zooZBosonMassTest_consistent": []
   },
   "measured_build": [
-    1792679564.906086,
-    1792679738.7699914
+    1792680757.5424874,
+    1792680887.8388205
   ],
-  "inputs_fingerprint": "cc29ce4091b13e1ef0e75c542d7811e84db556c0c3eb47be48332028dd96fa63"
+  "inputs_fingerprint": "bf8f356cc7ff7b92d43e3692cb86be143d4daa76ee4e3260f73411864cfe7a72"
 }
