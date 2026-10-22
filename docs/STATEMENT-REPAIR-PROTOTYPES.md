@@ -1,5 +1,7 @@
 # Statement repair prototypes and migration inventory
 
+> **Design & prototype ledger (Codex, session 920 continuation, 2026-10-07).** Records statement-repair prototypes (`PlanarPathLift.lean`, `LocalPicardChartLift.lean`, `ContinuumLimitOSWitness.lean`) and the consumer migration inventory alongside [`docs/STATEMENT-REPAIRS.md`](STATEMENT-REPAIRS.md). Kept under live path/name verification (`check-doc-freshness.py`).
+
 Codex, session 920 continuation, 2026-10-07. The owner approved proceeding with
 both next deliverables in `STATEMENT-REPAIRS.md`. These are replacement design
 inputs, not public theorem migrations or closures of the three open statements.

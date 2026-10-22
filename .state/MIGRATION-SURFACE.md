@@ -1,5 +1,7 @@
 # State-Path Migration Audit
 
+> **Historical audit snapshot (provenance preserved).** This file records the point-in-time state-path reference census captured when `.state/` buckets were designed. References below to `scripts/extract-paradigm-data.py` and `.paradigm-data.json` reflect the tree at capture time; both were subsequently retired and deleted when `/paradigm` was removed. See [`.state/README.md`](README.md) for the live state classification contract.
+
 Total hardcoded references to root-dotfile state: **943**
 
 ## Per-bucket references

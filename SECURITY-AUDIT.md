@@ -1,5 +1,7 @@
 # PhysProof Security Audit Report
 
+> **Historical audit snapshot (2026-04-12 — provenance preserved).** This document records the point-in-time security audit and remediation performed on 2026-04-12. Note that item H9 below (adding `.sorry-db` to `.gitignore`) was subsequently superseded: `.sorry-db` is tracked durable state per [`.state/README.md`](.state/README.md) (carrying permanent-by-design admissions, attempt history, and proof-kind classifications).
+
 **Date:** 2026-04-12
 **Scope:** Full project (Lean4 library, Cloudflare Workers dashboard, Python/shell tooling)
 **Method:** 5 parallel automated audit agents + manual verification

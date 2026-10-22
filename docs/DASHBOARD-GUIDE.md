@@ -735,6 +735,11 @@ Key endpoints in `dashboard/src/api/routes.js`:
 | `/api/progress` | GET | Progress observatory report (KV `progress-observatory`); 503 when none in a supported format |
 | `/api/roadmap` | GET | `ROADMAP.md` as synced (`source: "sync"`, KV `roadmap`) or, before any sync, as bundled at build time (`source: "bundled"`); 503 when neither exists |
 | `/api/paper` | GET | Generated mathematical paper HTML |
+| `/api/intelligence` | GET | Honesty, rigor, proof-kind, axiom stratification, file confidence, and experiment benchmark payload |
+| `/api/session-continuity` | GET | Session continuity capsules, investigations, and decision status records |
+| `/api/openai-math` | GET | OpenAI math sidequest 372-family audit and verification receipts |
+| `/api/heartbeats` | GET / POST | Heartbeat reflection entries (`heartbeats.json` via `sync-heartbeats.sh`) |
+| `/api/claude-nature` | GET / POST | `Claude.Nature.md` pointer-stub (`sync-nature.sh`) |
 | `/api/analytics` | POST | Session analytics data |
 | `/feed.xml` | GET | RSS feed of recent events |
 
@@ -748,43 +753,7 @@ All write endpoints require `X-Sync-Key` auth header and enforce 120 req/min rat
 - **Puppeteer:** All launches MUST include `--use-gl=swiftshader` (Chrome 131+ Vulkan/EGL crash).
 - **CSS precision:** When user specifies exact CSS properties, apply precisely and show computed CSS.
 - Run `node tests/dashboard-smoke.js` before and after every edit.
-
-### Glossary coverage contract (s936)
-
-Edit `dashboard/src/data/glossary-entries.json`, then run
-`python3 scripts/build-glossary.py`; `--check` verifies generated freshness.
-Each entry has a nonempty definition, stable ID, precise `match_terms` for
-reader popups, and separate broad search aliases. Reviewed entries cite sources
-and a source revision. Editorial review has separate dated scope metadata;
-entries without a source-verification record remain visibly pending.
-
-`dashboard/src/data/glossary-coverage.json` maps every current paper/essay,
-Lean source directory and top-level manual to required concept IDs and an
-explicit scope. Add the appropriate entry and mapping together when introducing
-reader-facing jargon. The module inventory is a baseline for discovering new
-source files, not a claim that every declaration has been semantically audited.
-
-- `make glossary-coverage` validates the source schema, duplicate IDs, definition
-  markup, internal links, source-path existence, automatic matching collisions,
-  generated IDs, and required mapped concepts. New papers and source domains
-  fail the gate until their concept mappings are supplied. New modules within
-  known domains and new manuals enter an advisory review queue. Entries pending
-  source verification remain a separate, visible advisory inventory; dated
-  editorial review and source-reference locators do not clear that status.
-- `make glossary-semantic` compares full visible link labels with glossary IDs,
-  titles and precise match terms. It catches known terms linked to the wrong
-  entry without interpreting fragments of hyphenated labels as complete terms.
-  Unrecognized descriptive labels still require editorial review.
-- `python3 scripts/check-glossary-coverage.py --corpus --output REPORT.json`
-  adds a repeatable lexical inventory across papers, essays, manuals, journals,
-  heartbeats and Nature prose, with source hashes and term occurrences. It reads
-  historical records without modifying them. This measures lexical mentions;
-  it cannot prove that every scientifically relevant idea has been covered.
-
-The guard remains in `INTEGRITY_CHECKS`; its stable JSON/summary keys feed the
-session-end report and `regime-detect.py`. Regression fixtures run with
-`python3 scripts/check-glossary-coverage.py --self-test` and
-`python3 scripts/check-glossary-semantic.py --self-test`.
+- For glossary editing, coverage gates (`make glossary-coverage`, `make glossary-semantic`), and inline tooltip contracts, see **Shared glossary, coverage contract, and surface receipts** below.
 
 ## Known Failure Modes & Incident History
 
@@ -934,15 +903,49 @@ The startup script's ready banner precedes daemon startup. A complete
 - **[ARCHITECTURE.md](ARCHITECTURE.md)** — Knowledge architecture, reference enrichment pipeline
 - **[PARALLEL-SESSIONS.md](PARALLEL-SESSIONS.md)** — Multi-agent sessions, worktree setup, scaling limits
 
-## Shared glossary and surface receipts (2026-10-08)
+## Shared glossary, coverage contract, and surface receipts (s936 / 2026-10-10)
 
-Edit glossary entries in `dashboard/src/data/glossary-entries.json`; run
-`python3 scripts/build-glossary.py`. This generates the browser glossary,
-command-palette index, and `docs/generated/dashboard-glossary.md` from the same
-entry source. Layout lives in `glossary-template.html`,
-`glossary-runtime.js`, and `styles/glossary-refresh.css`. Legacy scientific
-entries retain an explicit review label; changing presentation does not certify
-their claims. Reviewed entries record the source revision and analogy limits.
+Edit glossary entries in `dashboard/src/data/glossary-entries.json`, then run
+`python3 scripts/build-glossary.py` (`--check` verifies generated freshness).
+This generates the browser glossary, command-palette index, and
+`docs/generated/dashboard-glossary.md` from the same entry source. Layout lives
+in `glossary-template.html`, `glossary-runtime.js`, and
+`styles/glossary-refresh.css`. Each entry has a nonempty definition, stable ID,
+precise `match_terms` for reader popups, and separate broad search aliases.
+Reviewed entries cite sources, a source revision, and analogy limits; editorial
+review has separate dated scope metadata, and legacy scientific entries without
+a source-verification record retain an explicit review label and remain visibly
+pending (changing presentation does not certify their claims).
+
+### Glossary coverage contract (s936)
+
+`dashboard/src/data/glossary-coverage.json` maps every current paper/essay,
+Lean source directory and top-level manual to required concept IDs and an
+explicit scope. Add the appropriate entry and mapping together when introducing
+reader-facing jargon. The module inventory is a baseline for discovering new
+source files, not a claim that every declaration has been semantically audited.
+
+- `make glossary-coverage` validates the source schema, duplicate IDs, definition
+  markup, internal links, source-path existence, automatic matching collisions,
+  generated IDs, and required mapped concepts. New papers and source domains
+  fail the gate until their concept mappings are supplied. New modules within
+  known domains and new manuals enter an advisory review queue. Entries pending
+  source verification remain a separate, visible advisory inventory; dated
+  editorial review and source-reference locators do not clear that status.
+- `make glossary-semantic` compares full visible link labels with glossary IDs,
+  titles and precise match terms. It catches known terms linked to the wrong
+  entry without interpreting fragments of hyphenated labels as complete terms.
+  Unrecognized descriptive labels still require editorial review.
+- `python3 scripts/check-glossary-coverage.py --corpus --output REPORT.json`
+  adds a repeatable lexical inventory across papers, essays, manuals, journals,
+  heartbeats and Nature prose, with source hashes and term occurrences. It reads
+  historical records without modifying them. This measures lexical mentions;
+  it cannot prove that every scientifically relevant idea has been covered.
+
+The guard remains in `INTEGRITY_CHECKS`; its stable JSON/summary keys feed the
+session-end report and `regime-detect.py`. Regression fixtures run with
+`python3 scripts/check-glossary-coverage.py --self-test` and
+`python3 scripts/check-glossary-semantic.py --self-test`.
 
 ### Definitions beside the text (2026-10-10)
 
