@@ -76,5 +76,23 @@ class FreshnessSelfTests(unittest.TestCase):
                 self.assertEqual(module.main(['check-doc-freshness.py', str(doc)]), 0)
             self.assertNotIn('UNVERIFIED', output.getvalue())
 
+    def test_update_doc_state_check_mode_is_readonly_and_catches_drift(self):
+        update_src = Path(__file__).resolve().parents[1] / 'scripts/update-doc-state.py'
+        spec = importlib.util.spec_from_file_location('update_doc_state', update_src)
+        uds = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(uds)
+        self.assertEqual(uds.render_proof_kinds(), '7')
+        self.assertEqual(uds.render_briefing_sections(), '64')
+        self.assertEqual(uds.render_papers(), '23')
+        with tempfile.TemporaryDirectory() as tmp:
+            doc = Path(tmp) / 'sample.md'
+            original = '<!-- AUTO-STATE:proof-kinds -->6<!-- /AUTO-STATE:proof-kinds -->\n'
+            doc.write_text(original)
+            res = subprocess.run([sys.executable, str(update_src), '--check', str(doc)],
+                                 capture_output=True, text=True)
+            self.assertEqual(res.returncode, 1)
+            self.assertIn('stale AUTO-STATE marker', res.stdout)
+            self.assertEqual(doc.read_text(), original)
+
 if __name__ == '__main__':
     unittest.main()

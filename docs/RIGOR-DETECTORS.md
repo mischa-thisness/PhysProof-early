@@ -3,17 +3,18 @@
 > Session 739. Nine detectors, each with a planted-fraud fixture and a
 > passing self-test, wired to `make rigor` / `make rigor-selftest`.
 > Companion to **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** (the existing
-> 22-dimension integrity system) and **[WITNESS-DEPTH.md](WITNESS-DEPTH.md)**
-> (the fifth honest-count dimension). This file documents the sixth through
-> fourteenth.
+> integrity system: 22 reported dimensions / <!-- AUTO-STATE:integrity-checks -->49<!-- /AUTO-STATE:integrity-checks --> standalone checks) and **[WITNESS-DEPTH.md](WITNESS-DEPTH.md)**
+> (the witness-depth honest-count dimension). This file documents the nine
+> session-739 rigor detectors and subsequent additions.
 
 ---
 
 ## The gap these close
 
 The existing honesty machinery answers one question extremely well: **is
-this "done" declaration really a proof?** Four detectors partition `done`
-into genuine / specified / axiom-discharged / vacuous, `detect-witness-depth`
+this "done" declaration really a proof?** The proof-kind classifier partitions `done`
+into genuine / specified / axiom-discharged / vacuous (expanded in s888/s920+ with
+`warrant-empty`, `inhabitation-only`, and `sorry-transitive`), `detect-witness-depth`
 adds the declared-vs-rich axis, and `detect-degenerate-witness` catches
 trivial inhabitants.
 
@@ -298,17 +299,16 @@ exact failure this suite exists to catch.
   the boundary between an incident and a class, so this is recorded as two
   instances and a cheap way to check the other nine, **not** as a class.
 
-### Triage state
+### Triage state (s739 introduction snapshot; updated s849+)
 
-| Detector | Gate | Why |
+| Detector | Gate (at s739 introduction) | Current status |
 |---|---|---|
 | `dimension-lint` | available, **not wired** | 16 high findings (15 mis-tagged measurements + 1 inhomogeneous comparison; 5 comparison findings overall) need author triage: retag, or acknowledge with `dimensionless-by-design` |
 | `measurement-hygiene` | available, not wired | 2 criticals are real data defects; fix before gating |
-| `falsifier-lint`, `kernel-trust`, `phantom-enforcement` | available, not wired | red today by design |
-| `empirical-slack`, `construction-tautology`, `conjunct-independence`, `orphan-premise` | advisory only | ranked reading lists; gating them would punish honest scaffolding |
+| `falsifier-lint`, `kernel-trust`, `phantom-enforcement` | available, not wired at s739 | `kernel-trust-gate` (ratchet at 94 direct escape sites) is now wired into `INTEGRITY_CHECKS` |
+| `empirical-slack`, `construction-tautology`, `conjunct-independence`, `orphan-premise` | advisory only at s739 | `construction-tautology-gate` (ratchet at 24 HIGH) and `rigor-gate-advisory` are now wired into `INTEGRITY_CHECKS` |
 
-None are folded into `INTEGRITY_CHECKS` — that list's size is asserted
-elsewhere (see memory `project_doc_count_traps`).
+*(Historical s739 note: at introduction none were folded into `INTEGRITY_CHECKS`; subsequent sessions wired `construction-tautology-gate`, `kernel-trust-gate`, and `rigor-gate-advisory` into `Makefile` `INTEGRITY_CHECKS`, which now totals <!-- AUTO-STATE:integrity-checks -->49<!-- /AUTO-STATE:integrity-checks --> standalone checks alongside the frozen 22 reported dimensions in `integrity-summary.py`.)*
 
 ### Suppression idioms
 
@@ -483,12 +483,12 @@ and showed up as 64 unresolved names), cached on Lean mtime, ~3 s. From it:
    five `Connection.lean` defs (`holonomy`, `holonomyGroup`,
    `parallelTransport`, …) inheriting from the s840 honest-open
    `horizontalLift_exists`, and two `WickRotation.lean` theorems inheriting
-   from `Wightman_massGap_implies_OS_massGap`. Those seven are `done` +
+   from `Wightman_massGap_implies_OS_massGap`. At s849 those seven were `done` +
    `genuine` in `.sorry-db` and sorry-poisoned in the kernel; the headline
-   `genuine` count includes them. That is a proof-FORM verdict being read as an
-   axiom-FREE one, which is the gap this report exists to size — whether the
-   taxonomy should grow a bucket for it is `prop-2026-08-05-002`'s question,
-   not this detector's.
+   `genuine` count included them. That was a proof-FORM verdict being read as an
+   axiom-FREE one, which is the gap this report existed to size (`prop-2026-08-05-002`;
+   subsequently resolved by adding `sorry-transitive` as the seventh proof-kind bucket
+   in `classify-proof-kind.py`, holding those 7 declarations out of the headline count).
 
 **Calibration.** `--self-test` is two-sided against the live tree: every name in
 `.kernel-sorry-db` `poisoned_full` must be a `sorryAx` carrier here (43 = 43),

@@ -104,12 +104,16 @@ Paper: *The In-Verse Elephant, Compiled* (`Papers/in-verse-elephant/`). Four new
 
 ---
 
-## Compiled-paper line (sessions 306 → 763)
+## Compiled-paper line (sessions 306 → 763 cohort; <!-- AUTO-STATE:papers -->23<!-- /AUTO-STATE:papers --> companion papers total)
 
 The In-Verse Elephant established a repeatable move: take a serious outside
 argument, compile it into a machine-checkable register-sort of claims, and let
 the verdict distribution be the result. Each paper contributes its own
-permanent-by-design admissions under the same DO-NOT-DISCHARGE policy.
+permanent-by-design admissions under the same DO-NOT-DISCHARGE policy. The table
+below covers the sessions 306 → 763 cohort; see [`Papers/README.md`](Papers/README.md)
+for the complete <!-- AUTO-STATE:papers -->23<!-- /AUTO-STATE:papers -->-paper status ledger (including the later compiled papers
+through *Math 2.0*, the October 2026 research/applications papers, and the
+TheoPhysEval benchmark suites).
 
 | Paper | Session | Lean anchor |
 |---|---|---|
@@ -138,7 +142,9 @@ repository will construct, not a ticket waiting on someone else.
 2. **The L5 placeholder.** One axiom sits at L5: `KillingFormNegativeDefinite.placeholder` (`PhysProof/Algebra/LieGroup/CompactSimple.lean`). It exists *because* s648 removed a degenerate-witness fake proof and replaced it with an honest named debt axiom — the level went 0 → 1 as the tree got more honest. It matches the `opaque P : Prop; axiom P.placeholder : P` shape that `axiom-stratification.py`'s ledgers exempt, but was never registered in `frontierResearchItems` or `mathlibDebtItems`. Whether it is L2 (Knapp Cor. IV.4.29, textbook) or L4 (blocked on our own placeholder `LieAlgebraOf` type) is an open classification call.
 3. **Trust average below target.** <!-- AUTO-STATE:axioms:trust-avg -->1.7<!-- /AUTO-STATE:axioms:trust-avg --> against the ≥ 2.20 goal.
 
-## Open items from session 917
+## Open items from session 917 (milestone checklist)
+
+> **Dated milestone checklist (captured at session 917, 2026-10-06; current project state is session <!-- AUTO-STATE:session -->1000<!-- /AUTO-STATE:session -->).** The 22 items below record the action list from the session-917 close-out and the 2026-10-05 two-seat merge, with their `JOURNAL/continuity/` decision IDs preserved so `/roadmap` can join each entry against its live resolution status. For live continuity records across all sessions up to <!-- AUTO-STATE:session -->1000<!-- /AUTO-STATE:session -->, consult `JOURNAL/continuity/decisions.jsonl` (`python3 scripts/session-record.py status`) and `.session-continuity.json`.
 
 Each item has a decision record in `JOURNAL/continuity/`, and the session
 briefing lists it under "Recorded decisions". When an item is done, add a

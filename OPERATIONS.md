@@ -223,9 +223,14 @@ These tools connect encoded benchmark inputs, registered comparison theorems and
 
 The four primary commands (`make session` / `end` / `loop-start` / `loop-end`)
 auto-invoke every truth, depth, and governance tool that used to require
-manual invocation. Blocks wired by session 311 (see
-`docs/AUTONOMOUS-GOVERNANCE.md` and `docs/SESSION-PROTOCOL.md` for full
-detail):
+manual invocation. Core lifecycle, build, and deployment entry points:
+`make build` (full build + error analysis), `make check F=...` (single module),
+`make session` / `make end` / `make superend` (9-phase closeout with full integrity, calibration, regeneration, and deploy),
+`make quick MSG="..."` (30s minimal cycle), `make parallel AGENTS=N` (canonical startup + advisory assignments),
+`make audit-session` (read-only syntax/reference inventory of `scripts/`),
+`make test-session` (isolated lifecycle/briefing/governance regressions), and
+`make deploy` (integrator-only Cloudflare Worker deploy + live readback; full command reference in `docs/SESSION-PROTOCOL.md`).
+Blocks wired by session 311 (see `docs/AUTONOMOUS-GOVERNANCE.md` and `docs/SESSION-PROTOCOL.md` for full detail):
 
 - **`start-session.sh` Step 0c — Governance opening** (parallel, <5s):
   `temporal-check.sh`, `proposal-queue.py list`,
@@ -276,19 +281,20 @@ boundary:
   Bypass: `SKIP_DOC_FRESHNESS=1`. Note: `.git/hooks/` is untracked — on
   a fresh clone, re-add the guard stanza to `pre-commit` (the tracked
   guard script documents the wiring in its header).
-- **Detection**: `check-doc-freshness.py` (in `INTEGRITY_CHECKS`, so
-  `make integrity` runs it) compares numeric literals AND the
+- **Detection**: `check-doc-freshness.py` and `update-doc-state.py --check`
+  (wired into `make doc-freshness` in `INTEGRITY_CHECKS`, so `make integrity`
+  runs both) compare numeric literals, `AUTO-STATE` regions, AND the
   "Sessions Completed" / "Development sessions" values against
   `.session-number` (lag ≤ 2 allowed — the completed count naturally
   trails the running session by 1).
 
 Self-healing surface: status prose across README, ROADMAP, OPERATIONS,
 CONTRIBUTING, STRATEGY, PITCHES and `docs/*.md` is wrapped in
-`<!-- AUTO-STATE:KEY -->` regions (25 renderer keys as of s789 — counts,
+`<!-- AUTO-STATE:KEY -->` regions (27 renderer keys — counts,
 session, axioms + levels + trust-avg + coverage-pct, experiments, pass/fail,
 domains, headline breakdown, open/stuck, integrity-checks, dashboard-nodes,
 heartbeats, lean-files, lean-loc, narrative/reference files, nolint-entries,
-sorry tokens/permanent). Bare `python3 scripts/update-doc-state.py` now covers
+sorry tokens/permanent, papers, proof-kinds, briefing-sections). Bare `python3 scripts/update-doc-state.py` covers
 `DEFAULT_TARGETS` (the root manuals) as well as `docs/*.md`; before s789 the
 root manuals could not host a marker at all, which is where the drift
 concentrated. Prefer extending `update-doc-state.py` RENDERERS over

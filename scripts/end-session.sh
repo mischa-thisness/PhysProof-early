@@ -24,7 +24,7 @@
 #    10. Sorry documentation coverage report
 #
 #   Phase C: Cleanup
-#    11. Worktree cleanup
+#    11. Worktrees and branches retained (owner-reviewed cleanup)
 #
 #   Phase D: Commit + push
 #    12. Git commit + push to Forgejo

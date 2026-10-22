@@ -1,0 +1,89 @@
+{
+  "task": "doc-audit-consensus-2026-10-22",
+  "base_commit": "be2d9cfa24a196e2d026b1d6c5255254e6e49b05",
+  "verified_at_utc": "2026-10-22T19:35:53.802049+00:00",
+  "directives_diff_empty": true,
+  "checks": [
+    {
+      "command": "python3 scripts/update-doc-state.py --check",
+      "returncode": 0,
+      "stdout_head": [
+        "No AUTO-STATE markers needed updating."
+      ]
+    },
+    {
+      "command": "python3 scripts/check-doc-freshness.py",
+      "returncode": 0,
+      "stdout_head": [
+        "AGENTS.md: fresh",
+        "CLAUDE.md: fresh",
+        "docs/PROJECT-CONTEXT.md: fresh",
+        "README.md: fresh",
+        "ROADMAP.md: fresh",
+        "AUTONOMY.md: fresh"
+      ]
+    },
+    {
+      "command": "python3 scripts/check-doc-staleness.py",
+      "returncode": 0,
+      "stdout_head": [
+        "Current state: session=1000, genuine=565, stuck=0, done=652",
+        "",
+        "No doc staleness detected \u2014 all cited values within tolerance."
+      ]
+    },
+    {
+      "command": "python3 scripts/sync-briefing-doc.py --check",
+      "returncode": 0,
+      "stdout_head": [
+        "\u2713 briefing sections in sync (64 sections)"
+      ]
+    },
+    {
+      "command": "python3 tests/test-doc-freshness-selftest.py",
+      "returncode": 0,
+      "stdout_head": [
+        ".......",
+        "----------------------------------------------------------------------",
+        "Ran 7 tests in 1.099s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "command": "python3 tests/test-repository-maintenance.py",
+      "returncode": 0,
+      "stdout_head": [
+        "negative-control: exit 7 (/tmp/tmp7751_4vq/negative-control.log)"
+      ]
+    },
+    {
+      "command": "python3 scripts/check-glossary-coverage.py --self-test",
+      "returncode": 0,
+      "stdout_head": [
+        ".............................................",
+        "----------------------------------------------------------------------",
+        "Ran 45 tests in 0.877s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "command": "python3 scripts/check-glossary-semantic.py --self-test",
+      "returncode": 0,
+      "stdout_head": [
+        "SELF-TEST: 8 fixtures PASS"
+      ]
+    },
+    {
+      "command": "bash -n scripts/end-session.sh",
+      "returncode": 0,
+      "stdout_head": []
+    },
+    {
+      "command": "cmp -s .agents/skills/papers-index/SKILL.md .claude/skills/papers-index/SKILL.md",
+      "returncode": 0,
+      "stdout_head": []
+    }
+  ]
+}

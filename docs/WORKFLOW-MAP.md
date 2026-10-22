@@ -133,13 +133,13 @@ Phase A  Scan + integrity (11 parallel, may be warm-skipped)
 
 Phase B  Documentation + artifacts
          Sorry regression guards · CLAUDE.md + README.md update
-         Journal completeness validation · sorry docs coverage
+         Journal completeness validation (assigned SESSION_NUM journal) · sorry docs coverage
          Journal quality scoring · compliance recording
-         Paradigm data extraction
 
 Phase C  Cleanup
          Activity log rotation (>5000 lines)
-         Worktree cleanup · journal stub generation (age >2h)
+         Worktrees and branches retained for owner-reviewed cleanup (no automatic pruning)
+         Journal stub generation (age >2h)
 
 Phase D  Commit + push
          git add tracked · git commit · git push
@@ -156,9 +156,9 @@ Phase E  Sync + emit (if commit OK)
 Gates:
 - **Effort audit** (lines 472–502). Blocks commit if touched-but-unlogged
   targets detected. Override with `EFFORT_AUDIT_SKIP=1`.
-- **Integrity warnings** (lines 398–470). Reports but doesn't block on
-  vacuous regression, sig-drift, contagion, false-done, nolint
-  suppressions.
+- **Integrity gate** (`PHASE_FAILURES`). Core integrity regressions and
+  editorial/evidence gates increment `PHASE_FAILURES` and cause `end-session.sh`
+  to exit `1` after completing diagnostics; non-blocking checks report warnings.
 - **Phantom-stub guard** (lines 797–822). Skips commit+push if journal
   is auto-stub + no proofs since start.
 
@@ -167,7 +167,7 @@ Gates:
 ## `make superend` — what it actually runs
 
 Driver: `scripts/superend-session.sh`. Like `make end` but with 9
-phases and hard gates. Wall-clock 3–8 minutes.
+phases and hard gates (validating the highest-numbered `JOURNAL/session-*.md` on disk). Wall-clock 3–8 minutes.
 
 ```
 Phase 0  Build gate (hard gate, retries 2×)
@@ -177,7 +177,7 @@ Phase B  Calibration + learning (with honesty audit
            audit-scripts · audit-state-paths
            check-orphans · export-module-import-graph)
 Phase C  Documentation + artifacts
-Phase D  Cleanup (worktrees)
+Phase D  Cleanup (worktrees and branches retained for owner-reviewed cleanup)
 Phase E  Commit + push (with sr.ht mirror)
 Phase F  Full regeneration (narratives · diagrams · search-index)
 Phase G  Deploy + verify (health-check curl, retries 2×)
@@ -254,7 +254,7 @@ event emitted. Answers "why did the loop stop?" without log diving.
 | Reset countdown | session-loop.sh budget | Reports 5h until allowance refresh (informational; never stops loop) |
 | Regime | session-loop.sh check_regime | LAND = informational redirect to build queue (s397); stops only on regime_error (fail-closed) |
 | SVG smoke | session-loop.sh resume → smoke-session-svg.py --strict | Blocks the cycle on a broken/overlapping session SVG |
-| Integrity check | INTEGRITY_CHECKS (22 dims) | Warns (not blocks) at session start/end |
+| Integrity check | 22 reported dimensions (`integrity-summary.py`) / <!-- AUTO-STATE:integrity-checks -->49<!-- /AUTO-STATE:integrity-checks --> standalone `INTEGRITY_CHECKS` | Core regressions fail closeout (`PHASE_FAILURES`); advisory waves report warnings |
 
 ---
 
@@ -263,7 +263,6 @@ event emitted. Answers "why did the loop stop?" without log diving.
 - **Cold entry** = `make session` = full briefing, full integrity, ~90 s.
 - **Warm entry** = `session-loop.sh resume` = just what changed, ~30 s.
 - **Ceremony** = `make superend` = full regen + deploy + verify, minutes.
-- **Stop signals** = budget, regime=LAND, regime error — all write to
-  `.session-loop-stops.log` before returning non-zero.
+- **Stop signals** = `regime_error`, SVG smoke-gate failure, failed lifecycle step, rate-limit (429/529), or `make loop-end` — all write to `.session-loop-stops.log` before returning non-zero (`regime_land_informational` and the 5h reset countdown log informationally without stopping).
 - **Never edit CLAUDE.md auto-section by hand.** `update-claude-context.sh`
   owns the "Current Project State" block at the bottom.

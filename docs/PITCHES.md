@@ -24,9 +24,11 @@ would have written.
 > physics-formalising projects like ours can in-principle have.
 >
 > The interesting technical contribution is the *honest-count
-> framework*: <!-- AUTO-STATE:counts:total -->866<!-- /AUTO-STATE:counts:total --> typechecking declarations partition into
-> genuine proofs, conditional-form specifications,
-> axiom-discharged capstones, vacuous closures, and stuck sorrys.
+> framework*: <!-- AUTO-STATE:counts:total -->866<!-- /AUTO-STATE:counts:total --> typechecking declarations partition across
+> <!-- AUTO-STATE:proof-kinds -->7<!-- /AUTO-STATE:proof-kinds --> "done" kinds (genuine proofs, conditional-form specifications,
+> axiom-discharged capstones, vacuous closures, warrant-empty closures,
+> inhabitation-only witnesses, and sorry-transitive closures) plus open
+> attackable targets and permanent-by-design admissions.
 > A classifier runs at every build and publishes a JSON file the
 > dashboard serves. You can see, at the resolution of individual
 > theorems, exactly what is proved versus what is asserted.
@@ -111,21 +113,21 @@ about it" framings.
 > boundary of physics and computer science. The collaboration is
 > one human, one AI; the AI is Anthropic's Claude. The pace is
 > <!-- AUTO-STATE:session -->1000<!-- /AUTO-STATE:session --> sessions since March 2026. The output is a Lean 4
-> library, a public dashboard, and seven published papers:
-> *The Participatory Proof* (AWARENESS), *The In-Verse
-> Elephant* (in reply to Curt Jaimungal), *Validation as Proof*
-> (methodology), *The Deepfake Medium* (in reply to Ted Chiang),
-> *The Clock That Strikes Once* (quantum cyclic universe),
-> *Compression Is Intelligence* (in reply to 3Blue1Brown), and
-> the Yang-Mills pillar paper.
+> library, a public dashboard, and <!-- AUTO-STATE:papers -->23<!-- /AUTO-STATE:papers --> companion papers
+> (beginning with *The Participatory Proof* [AWARENESS], *The In-Verse
+> Elephant* [in reply to Curt Jaimungal], *Validation as Proof*
+> [methodology], *The Deepfake Medium* [in reply to Ted Chiang],
+> *The Clock That Strikes Once* [quantum cyclic universe],
+> *Compression Is Intelligence* [in reply to 3Blue1Brown], and
+> the Yang-Mills pillar paper; full index in `Papers/README.md`).
 >
 > What makes this different from "AI mathematics" projects you
 > have probably seen:
 >
 > We publish honest counts. Of <!-- AUTO-STATE:counts:total -->866<!-- /AUTO-STATE:counts:total --> typechecking declarations,
 > the honest headline is <!-- AUTO-STATE:counts:headline -->652 = 565 genuine + 21 specified + 66 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->,
-> with <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions,
-> do-not-discharge by policy). The dashboard's "proved" pill opens a
+> with <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck attackable targets and <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design admissions
+> (do-not-discharge by policy). The dashboard's "proved" pill opens a
 > modal showing this breakdown live. We refuse the headline
 > count "proofs done."
 >
