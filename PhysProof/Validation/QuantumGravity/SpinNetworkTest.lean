@@ -794,4 +794,81 @@ theorem spin_net_s992_three_puncture_meissner_area_and_casimir_differences_match
 assert_pure_kernel spin_net_s992_low_valence_volume_zero_and_spin_two_area_matches_derived
 assert_pure_kernel spin_net_s992_three_puncture_meissner_area_and_casimir_differences_matches_derived
 
+/-- **Derived `SU(2)` Casimir constant second-difference and four-puncture Meissner area bracket lock.**
+    Proves that for every spin label `j : SpinLabel`, the second difference of `casimirEigenvalue`
+    is identically `1 / 2` (`casimirEigenvalue (j + 2) - 2 * casimirEigenvalue (j + 1) + casimirEigenvalue j = 1 / 2`)
+    and `(spinDim (j + 1) : ℝ) ^ 2 - (spinDim j : ℝ) ^ 2 = 4 * (casimirEigenvalue (j + 1) - casimirEigenvalue j)`,
+    and brackets the four-puncture spin-`1/2` dimensionless area `areaEigenvalue γ [1, 1, 1, 1]`
+    across `γ ∈ lqg_barbero_immirzi_parameter.interval` into `[20.56, 20.80]`, alongside
+    `LQGMinSpinTest`, `LQGSpinHalfCasimirTest`, and `LQGBarberoImmirziTest` consistency. -/
+theorem spin_net_s996_casimir_second_difference_and_four_puncture_area_matches_derived :
+    (∀ j : SpinLabel,
+      casimirEigenvalue (j + 2) - 2 * casimirEigenvalue (j + 1) + casimirEigenvalue j =
+        1 / 2 ∧
+      (spinDim (j + 1) : ℝ) ^ 2 - (spinDim j : ℝ) ^ 2 =
+        4 * (casimirEigenvalue (j + 1) - casimirEigenvalue j)) ∧
+    casimirEigenvalue 4 / casimirEigenvalue 1 = 8 ∧
+    (∀ γ ∈ lqg_barbero_immirzi_parameter.interval,
+      areaEigenvalue γ [1, 1, 1, 1] ∈ Set.Icc (2056 / 100 : ℝ) (2080 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := LQGMinSpinTest) ∧
+    TestablePrediction.isConsistent (alpha := LQGSpinHalfCasimirTest) ∧
+    TestablePrediction.isConsistent (alpha := LQGBarberoImmirziTest) := by
+  refine ⟨?_, ?_, ?_, lqgMinSpinTest_consistent, lqgSpinHalfCasimirTest_consistent,
+    lqgBarberoImmirziTest_consistent⟩
+  · intro j
+    refine ⟨?_, ?_⟩
+    · unfold casimirEigenvalue
+      push_cast
+      ring
+    · unfold spinDim casimirEigenvalue
+      push_cast
+      ring
+  · unfold casimirEigenvalue
+    norm_num
+  · intro γ hγ
+    have h4 := (spin_net_s988_edge_list_additivity_and_higher_spin_ratios_matches_derived.1 γ).2.2
+    have hgap := (spin_net_w5_dimensionless_area_gap_matches_derived.2.1 γ hγ).1
+    rw [Set.mem_Icc] at hgap ⊢
+    rw [h4]
+    exact ⟨by linarith [hgap.1], by linarith [hgap.2]⟩
+
+/-- **Derived arbitrary-spin puncture additivity, zero-spin neutrality, and Meissner precision lock.**
+    Proves that for every `gamma_lP2 : ℝ` and spin label `j : SpinLabel`,
+    `areaEigenvalue gamma_lP2 [j, j] = 2 * areaEigenvalue gamma_lP2 [j]` and appending a trivial
+    `j = 0` edge leaves the area invariant (`areaEigenvalue gamma_lP2 [j, 0] = areaEigenvalue gamma_lP2 [j]`),
+    evaluates the Meissner relative uncertainty `σ_γ / γ = 2 / 475` and ratio
+    `γ / C_{1/2} = 19 / 60`, and encloses `lqg_barbero_immirzi_parameter.interval` in
+    `[0.2365, 0.2385]`, alongside `LQGBarberoImmirziTest` consistency. -/
+theorem spin_net_s996_equal_spin_puncture_scaling_and_meissner_relative_precision_matches_derived :
+    (∀ (gamma_lP2 : ℝ) (j : SpinLabel),
+      areaEigenvalue gamma_lP2 [j, j] = 2 * areaEigenvalue gamma_lP2 [j] ∧
+      areaEigenvalue gamma_lP2 [j, 0] = areaEigenvalue gamma_lP2 [j]) ∧
+    lqg_barbero_immirzi_parameter.uncertainty / lqg_barbero_immirzi_parameter.value = 2 / 475 ∧
+    lqg_barbero_immirzi_parameter.value / lqg_spin_half_casimir.value = 19 / 60 ∧
+    (∀ γ ∈ lqg_barbero_immirzi_parameter.interval,
+      γ ∈ Set.Icc (2365 / 10000 : ℝ) (2385 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := LQGBarberoImmirziTest) := by
+  refine ⟨?_,
+          by norm_num [lqg_barbero_immirzi_parameter],
+          by norm_num [lqg_barbero_immirzi_parameter, lqg_spin_half_casimir],
+          ?_, lqgBarberoImmirziTest_consistent⟩
+  · intro gamma_lP2 j
+    refine ⟨?_, ?_⟩
+    · unfold areaEigenvalue
+      simp
+      ring
+    · unfold areaEigenvalue
+      simp
+  · intro γ hγ
+    rw [Measurement.interval, Set.mem_Icc] at hγ
+    rw [Set.mem_Icc]
+    simp only [lqg_barbero_immirzi_parameter] at hγ
+    push_cast at hγ
+    exact ⟨by linarith [hγ.1], by linarith [hγ.2]⟩
+
+#check spin_net_s996_casimir_second_difference_and_four_puncture_area_matches_derived
+#check spin_net_s996_equal_spin_puncture_scaling_and_meissner_relative_precision_matches_derived
+assert_pure_kernel spin_net_s996_casimir_second_difference_and_four_puncture_area_matches_derived
+assert_pure_kernel spin_net_s996_equal_spin_puncture_scaling_and_meissner_relative_precision_matches_derived
+
 end PhysProof

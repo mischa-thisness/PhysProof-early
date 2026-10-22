@@ -237,6 +237,83 @@ theorem ab_int_s992_odd_even_fluxon_port_values_and_bounds_matches_derived
         aharonov_bohm_phase_ratio_value]
     norm_num
 
+/-- Derived arbitrary-flux `Φ₀(2e)` shift complementary conservation (`P(Φ + Φ₀(2e), θ) + P(Φ, θ) = 1`),
+two-fluxon translation invariance (`P(Φ + 2 Φ₀(2e), θ) = P(Φ, θ)`), zero-bias fringe difference
+(`P(Φ, 0) - P(Φ + Φ₀(2e), 0) = cos((e/ℏ)Φ)`), and `TestablePrediction.isConsistent` witness. -/
+theorem ab_int_s996_flux_shift_inversion_and_two_fluxon_translation_matches_derived
+    (e ℏ Φ θ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxProbability e ℏ (Φ + fluxQuantumNatural (2 * e) ℏ) θ +
+      fluxProbability e ℏ Φ θ = (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    fluxProbability e ℏ (Φ + 2 * fluxQuantumNatural (2 * e) ℏ) θ =
+      fluxProbability e ℏ Φ θ ∧
+    fluxProbability e ℏ Φ 0 -
+      fluxProbability e ℏ (Φ + fluxQuantumNatural (2 * e) ℏ) 0 =
+      Real.cos ((e / ℏ) * Φ) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hshift1 :
+      (e / ℏ) * (Φ + fluxQuantumNatural (2 * e) ℏ) - θ =
+        ((e / ℏ) * Φ - θ) + Real.pi := by
+    unfold fluxQuantumNatural
+    field_simp
+    ring
+  have hshift2 :
+      (e / ℏ) * (Φ + 2 * fluxQuantumNatural (2 * e) ℏ) - θ =
+        ((e / ℏ) * Φ - θ) + 2 * Real.pi := by
+    unfold fluxQuantumNatural
+    field_simp
+    ring
+  have hshift0 :
+      (e / ℏ) * (Φ + fluxQuantumNatural (2 * e) ℏ) =
+        (e / ℏ) * Φ + Real.pi := by
+    unfold fluxQuantumNatural
+    field_simp
+  refine ⟨?_, ?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [flux_prediction, flux_prediction, hshift1, Real.cos_add_pi,
+        aharonov_bohm_phase_ratio_value]
+    ring
+  · rw [flux_prediction, flux_prediction, hshift2, Real.cos_add_two_pi]
+  · rw [flux_prediction, flux_prediction, sub_zero, sub_zero, hshift0, Real.cos_add_pi]
+    ring
+
+/-- Derived one-third and two-thirds superconducting fluxon port probabilities
+(`P(Φ₀(2e)/3, 0) = 3/4` and `P(2 Φ₀(2e)/3, 0) = 1/4`), their half-contrast separation `1/2`,
+their unit sum `aharonov_bohm_phase_ratio.value = 1`, and interval membership. -/
+theorem ab_int_s996_third_and_two_thirds_fluxon_fringes_matches_derived
+    (e ℏ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxProbability e ℏ ((1 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 = 3 / 4 ∧
+    fluxProbability e ℏ ((2 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 = 1 / 4 ∧
+    fluxProbability e ℏ ((1 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 -
+      fluxProbability e ℏ ((2 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 = 1 / 2 ∧
+    fluxProbability e ℏ ((1 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 +
+      fluxProbability e ℏ ((2 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (fluxProbability e ℏ ((1 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 +
+      fluxProbability e ℏ ((2 / 3) * fluxQuantumNatural (2 * e) ℏ) 0) ∈
+      aharonov_bohm_phase_ratio.interval := by
+  have h13 : (e / ℏ) * ((1 / 3) * fluxQuantumNatural (2 * e) ℏ) = Real.pi / 3 := by
+    unfold fluxQuantumNatural
+    field_simp
+  have h23 : (e / ℏ) * ((2 / 3) * fluxQuantumNatural (2 * e) ℏ) = Real.pi - Real.pi / 3 := by
+    unfold fluxQuantumNatural
+    field_simp
+    ring
+  have hp1 : fluxProbability e ℏ ((1 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 = 3 / 4 := by
+    rw [flux_prediction, sub_zero, h13, Real.cos_pi_div_three]
+    norm_num
+  have hp2 : fluxProbability e ℏ ((2 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 = 1 / 4 := by
+    rw [flux_prediction, sub_zero, h23, Real.cos_pi_sub, Real.cos_pi_div_three]
+    norm_num
+  have hsum :
+      fluxProbability e ℏ ((1 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 +
+        fluxProbability e ℏ ((2 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 =
+        (aharonov_bohm_phase_ratio.value : ℝ) := by
+    rw [hp1, hp2, aharonov_bohm_phase_ratio_value]
+    norm_num
+  refine ⟨hp1, hp2, by linarith, hsum, ?_⟩
+  rw [hsum]
+  exact (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).1 ▸
+    (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).2.1
+
 #check transport_to_flux
 #check one_fluxon_half_fringe
 #check ab_one_fluxon_null_matches_derived
@@ -247,6 +324,8 @@ theorem ab_int_s992_odd_even_fluxon_port_values_and_bounds_matches_derived
 #check ab_int_w3_two_fluxon_periodicity_and_orientation_matches_derived
 #check ab_int_s992_half_fluxon_quadrature_and_common_bias_matches_derived
 #check ab_int_s992_odd_even_fluxon_port_values_and_bounds_matches_derived
+#check ab_int_s996_flux_shift_inversion_and_two_fluxon_translation_matches_derived
+#check ab_int_s996_third_and_two_thirds_fluxon_fringes_matches_derived
 example : fluxProbability 1 1 0 0 = 1 := populated_electron_control.2.2
 
 assert_pure_kernel flux_prediction
@@ -266,5 +345,8 @@ assert_pure_kernel ab_int_w3_diamond_loop_and_complementary_port_matches_derived
 assert_pure_kernel ab_int_w3_two_fluxon_periodicity_and_orientation_matches_derived
 assert_pure_kernel ab_int_s992_half_fluxon_quadrature_and_common_bias_matches_derived
 assert_pure_kernel ab_int_s992_odd_even_fluxon_port_values_and_bounds_matches_derived
+assert_pure_kernel ab_int_s996_flux_shift_inversion_and_two_fluxon_translation_matches_derived
+assert_pure_kernel ab_int_s996_third_and_two_thirds_fluxon_fringes_matches_derived
 
 end PhysProof.AharonovBohmInterferenceBridge
+

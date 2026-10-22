@@ -312,6 +312,56 @@ theorem ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_der
     rw [aharonov_bohm_phase_ratio_value]
     exact hnorm
 
+/-- Derived paired-parity collision probability (`(49/50)² + (1/50)² = 1201/1250` for `coherentControl`
+versus `(1/2)² + (1/2)² = 1/2` for `classicalControl`), collision excess `288/625`, single-copy
+agreement likelihood ratio `49/25` and disagreement suppression ratio `25`, and
+`TestablePrediction.isConsistent` witness. -/
+theorem ab_loc_s996_paired_collision_purity_and_single_copy_likelihood_matches_derived :
+    (pairedLaw coherentControl 0 : ℝ) ^ 2 + (pairedLaw coherentControl 1 : ℝ) ^ 2 = 1201 / 1250 ∧
+    (pairedLaw classicalControl 0 : ℝ) ^ 2 + (pairedLaw classicalControl 1 : ℝ) ^ 2 = 1 / 2 ∧
+    ((pairedLaw coherentControl 0 : ℝ) ^ 2 + (pairedLaw coherentControl 1 : ℝ) ^ 2) -
+      ((pairedLaw classicalControl 0 : ℝ) ^ 2 + (pairedLaw classicalControl 1 : ℝ) ^ 2) = 288 / 625 ∧
+    (pairedLaw coherentControl 0 : ℝ) / (pairedLaw classicalControl 0 : ℝ) = 49 / 25 ∧
+    (pairedLaw classicalControl 1 : ℝ) / (pairedLaw coherentControl 1 : ℝ) = 25 ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hw3 := ab_loc_w3_paired_disagreement_and_parity_expectation_matches_derived
+  refine ⟨?_, ?_, ?_, ?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [coherent_agreement, hw3.1]
+    norm_num
+  · rw [classical_agreement, hw3.2.1]
+    norm_num
+  · rw [coherent_agreement, hw3.1, classical_agreement, hw3.2.1]
+    norm_num
+  · rw [coherent_agreement, classical_agreement]
+    norm_num
+  · rw [hw3.1, hw3.2.1]
+    norm_num
+
+/-- Derived five-copy Youden J-statistic (`(49/50)⁵ - 1/32 ∈ [872/1000, 873/1000]`),
+four-outcome Z-basis record readout collision probability (`2(8/25)² + 2(9/50)² = 337/1250`,
+matching the classical control), and interval membership of `aharonov_bohm_phase_ratio.value`. -/
+theorem ab_loc_s996_five_copy_youden_index_enclosure_and_recordZ_collision_matches_derived :
+    (decisionLaw coherentControl (((0, 0), (0, 0)), 0) : ℝ) -
+      (decisionLaw classicalControl (((0, 0), (0, 0)), 0) : ℝ) =
+      (49 / 50 : ℝ) ^ 5 - 1 / 32 ∧
+    (decisionLaw coherentControl (((0, 0), (0, 0)), 0) : ℝ) -
+      (decisionLaw classicalControl (((0, 0), (0, 0)), 0) : ℝ) ∈
+      Set.Icc (872 / 1000 : ℝ) (873 / 1000) ∧
+    (recordZReadout.measure coherentControl (0, 0) : ℝ) ^ 2 +
+      (recordZReadout.measure coherentControl (0, 1) : ℝ) ^ 2 +
+      (recordZReadout.measure coherentControl (1, 0) : ℝ) ^ 2 +
+      (recordZReadout.measure coherentControl (1, 1) : ℝ) ^ 2 = 337 / 1250 ∧
+    (aharonov_bohm_phase_ratio.value : ℝ) ∈ aharonov_bohm_phase_ratio.interval := by
+  have hz := ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived.1
+  refine ⟨?_, ?_, ?_,
+    (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).1 ▸
+      (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).2.1⟩
+  · rw [coherent_power.1, classical_error.1]
+  · rw [coherent_power.1, classical_error.1, Set.mem_Icc]
+    constructor <;> norm_num
+  · rw [hz (0, 0), hz (0, 1), hz (1, 0), hz (1, 1)]
+    norm_num
+
 #check ab_local_paired_agreement_gap_matches_derived
 #check ab_sequential_commutation_and_basis_erasure_matches_derived
 #check ab_loc_w6_five_copy_decision_bounds_matches_derived
@@ -320,6 +370,8 @@ theorem ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_der
 #check ab_loc_w3_five_copy_likelihood_ratio_and_error_sum_matches_derived
 #check ab_loc_s992_local_outcome_distribution_and_false_negative_bounds_matches_derived
 #check ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_derived
+#check ab_loc_s996_paired_collision_purity_and_single_copy_likelihood_matches_derived
+#check ab_loc_s996_five_copy_youden_index_enclosure_and_recordZ_collision_matches_derived
 
 assert_pure_kernel effect_identification
 assert_pure_kernel operational_readout
@@ -342,5 +394,8 @@ assert_pure_kernel ab_loc_w3_paired_disagreement_and_parity_expectation_matches_
 assert_pure_kernel ab_loc_w3_five_copy_likelihood_ratio_and_error_sum_matches_derived
 assert_pure_kernel ab_loc_s992_local_outcome_distribution_and_false_negative_bounds_matches_derived
 assert_pure_kernel ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_derived
+assert_pure_kernel ab_loc_s996_paired_collision_purity_and_single_copy_likelihood_matches_derived
+assert_pure_kernel ab_loc_s996_five_copy_youden_index_enclosure_and_recordZ_collision_matches_derived
 end
 end PhysProof.AharonovBohmLocalDetectionBridge
+
