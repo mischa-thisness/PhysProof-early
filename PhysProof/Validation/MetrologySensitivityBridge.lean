@@ -141,6 +141,43 @@ theorem met_sens_s987_local_variance_and_1sigma_visibility_matches_derived :
   · rw [h1sigma]
     norm_num
 
+/-- Derived 1σ-upper-visibility quadrature Fisher information, strict gain over central value, algebraic SQL-beating criterion, and Nagata visibility consistency. -/
+theorem met_sens_s991_upper_1sigma_visibility_and_sql_criterion_matches_derived :
+    informationPerPhoton 4 (3 / 4)
+      ((nagata_four_photon_visibility.value : ℝ) + (nagata_four_photon_visibility.uncertainty : ℝ)) 0 =
+      5808 / 3125 ∧
+    informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0 <
+      informationPerPhoton 4 (3 / 4)
+        ((nagata_four_photon_visibility.value : ℝ) + (nagata_four_photon_visibility.uncertainty : ℝ)) 0 ∧
+    (2 - (3 / 4 : ℝ) < 4 * (3 / 4) * (nagata_four_photon_visibility.value : ℝ) ^ 2) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  have h1sigma_up :
+      informationPerPhoton 4 (3 / 4)
+        ((nagata_four_photon_visibility.value : ℝ) + (nagata_four_photon_visibility.uncertainty : ℝ)) 0 =
+        5808 / 3125 := by
+    rw [quadrature_information 4 (3 / 4) _ (by norm_num) (by norm_num) (by norm_num)]
+    norm_num [nagata_four_photon_visibility]
+  refine ⟨h1sigma_up, ?_, ?_, nagataVisibilityTest_consistent⟩
+  · rw [recorded_visibility_model_quadrature, h1sigma_up]
+    norm_num
+  · exact (quadrature_beats_sql_iff 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ)
+      (by norm_num) (by norm_num) (by norm_num)).mp
+      met_sens_w6_quadrature_beats_sql_matches_derived.1
+
+/-- Derived single-trial inverse local phase variance identity with quadrature gain, resource-omission controls at η = 1/8 and η = 1, and 4-trial central count variance. -/
+theorem met_sens_s991_local_sql_gain_and_resource_controls_matches_derived :
+    1 / (1 * 4 * localPhaseVariance 1
+      (eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0)
+      (eventSlope 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0)) = 5043 / 3125 ∧
+    informationPerPhoton 4 (1 / 8) 1 0 = 4 / 15 ∧
+    informationPerPhoton 4 1 1 0 = 4 ∧
+    countVariance (3 / 8) 4 = 15 / 16 := by
+  refine ⟨?_, resource_omission_control.1, resource_omission_control.2, ?_⟩
+  · rw [met_sens_s987_local_variance_and_1sigma_visibility_matches_derived.1]
+    norm_num
+  · rw [variance_count]
+    norm_num
+
 #check quadrature_gain_in_stored_interval
 #check stored_visibility_low_efficiency_control
 #check metrology_quadrature_info_matches_derived
@@ -149,6 +186,8 @@ theorem met_sens_s987_local_variance_and_1sigma_visibility_matches_derived :
 #check met_sens_w6_quadrature_beats_sql_matches_derived
 #check met_sens_s987_quadrature_event_prob_and_slope_matches_derived
 #check met_sens_s987_local_variance_and_1sigma_visibility_matches_derived
+#check met_sens_s991_upper_1sigma_visibility_and_sql_criterion_matches_derived
+#check met_sens_s991_local_sql_gain_and_resource_controls_matches_derived
 assert_pure_kernel recorded_visibility_model_quadrature
 assert_pure_kernel quadrature_gain_in_stored_interval
 assert_pure_kernel stored_visibility_low_efficiency_control
@@ -158,5 +197,7 @@ assert_pure_kernel met_sens_w6_low_efficiency_ceiling_matches_derived
 assert_pure_kernel met_sens_w6_quadrature_beats_sql_matches_derived
 assert_pure_kernel met_sens_s987_quadrature_event_prob_and_slope_matches_derived
 assert_pure_kernel met_sens_s987_local_variance_and_1sigma_visibility_matches_derived
+assert_pure_kernel met_sens_s991_upper_1sigma_visibility_and_sql_criterion_matches_derived
+assert_pure_kernel met_sens_s991_local_sql_gain_and_resource_controls_matches_derived
 
 end PhysProof.MetrologySensitivityBridge

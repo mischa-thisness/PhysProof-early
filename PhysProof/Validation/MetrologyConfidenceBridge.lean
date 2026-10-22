@@ -175,6 +175,45 @@ theorem met_conf_s987_calibrated_500_tolerance_and_sample16_matches_derived
   ⟨coverage_500 p truth hp hp1 htruth hcal, sample16_frequency,
     sample16_frequency.trans central_calibration.1.symm⟩
 
+/-- Derived branch-endpoint membership, exact phase-branch inversion at fringe extrema, and total fringe probability span on [-π/8, π/8]. -/
+theorem met_conf_s991_branch_endpoint_inversion_and_fringe_span_matches_derived :
+    (-Real.pi / 8) ∈ phaseBranch ∧
+    (Real.pi / 8) ∈ phaseBranch ∧
+    inversePhase (27 / 800) = -Real.pi / 8 ∧
+    inversePhase (273 / 800) = Real.pi / 8 ∧
+    detectorProbability (Real.pi / 8) - detectorProbability (-Real.pi / 8) = 123 / 400 := by
+  have hneg : (-Real.pi / 8) ∈ phaseBranch := by
+    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
+  have hpos : (Real.pi / 8) ∈ phaseBranch := by
+    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
+  have hend := met_conf_s987_branch_injectivity_and_fringe_endpoints_matches_derived
+  refine ⟨hneg, hpos, ?_, ?_, ?_⟩
+  · rw [← hend.2.2.1]
+    exact branch_inverse (-Real.pi / 8) hneg
+  · rw [← hend.2.2.2]
+    exact branch_inverse (Real.pi / 8) hpos
+  · rw [hend.2.2.2, hend.2.2.1]
+    norm_num
+
+/-- Derived central branch membership, 500-trial exact central confidence coverage, empirical frequency tail bound, and 16-trial central frequency MSE. -/
+theorem met_conf_s991_central_coverage_500_and_tail_bound_matches_derived :
+    (0 : ℝ) ∈ phaseBranch ∧
+    (19 / 20 : ℝ) ≤ eventMass (3 / 16) 500
+      (fun s => (0 : ℝ) ∈ confidenceSet detectorProbability phaseBranch 500 (1 / 10) (1 / 100) s) ∧
+    eventMass (detectorProbability 0) 500
+      (fun s => (1 / 10 : ℝ) < |frequency 500 s - detectorProbability 0|) ≤ 1 / 20 ∧
+    meanSquareError (detectorProbability 0) 16 (frequency 16) (detectorProbability 0) = 39 / 4096 := by
+  have h0 : (0 : ℝ) ∈ phaseBranch := by
+    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
+  have hp0 : 0 ≤ detectorProbability 0 := by rw [central_calibration.1]; norm_num
+  have hp1 : detectorProbability 0 ≤ 1 := by rw [central_calibration.1]; norm_num
+  refine ⟨h0, ?_, ?_, ?_⟩
+  · simpa only [central_calibration.1] using exact_model_coverage_500 0 h0
+  · have htail := finite_tail_bound (detectorProbability 0) (1 / 10) 500 (by norm_num) hp0 hp1 (by norm_num)
+    linarith [htail]
+  · rw [frequency_mse (detectorProbability 0) 16 (by norm_num), central_calibration.1]
+    norm_num
+
 example : (19/20 : ℝ) ≤ eventMass (3/16) 500
     (fun s => (0 : ℝ) ∈ confidenceSet detectorProbability phaseBranch 500 (1/10) (1/100) s) := by
   have h0 : (0 : ℝ) ∈ phaseBranch := by
@@ -191,6 +230,8 @@ example : 0 < weight (detectorProbability 0) 16 sample16 := sample16_positive
 #check met_conf_w6_unrestricted_alias_equivalence_matches_derived
 #check met_conf_s987_branch_injectivity_and_fringe_endpoints_matches_derived
 #check met_conf_s987_calibrated_500_tolerance_and_sample16_matches_derived
+#check met_conf_s991_branch_endpoint_inversion_and_fringe_span_matches_derived
+#check met_conf_s991_central_coverage_500_and_tail_bound_matches_derived
 assert_pure_kernel nominal_fringe
 assert_pure_kernel branch_angle
 assert_pure_kernel branch_inverse
@@ -208,4 +249,6 @@ assert_pure_kernel met_conf_w6_populated_confidence_discrimination_matches_deriv
 assert_pure_kernel met_conf_w6_unrestricted_alias_equivalence_matches_derived
 assert_pure_kernel met_conf_s987_branch_injectivity_and_fringe_endpoints_matches_derived
 assert_pure_kernel met_conf_s987_calibrated_500_tolerance_and_sample16_matches_derived
+assert_pure_kernel met_conf_s991_branch_endpoint_inversion_and_fringe_span_matches_derived
+assert_pure_kernel met_conf_s991_central_coverage_500_and_tail_bound_matches_derived
 end PhysProof.MetrologyConfidenceBridge
