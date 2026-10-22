@@ -837,6 +837,60 @@ theorem landauer_s995_jun_table1_conversion_and_weighted_mean_matches_derived :
   unfold landauer_w5_normalizedHeat
   ring
 
+/-- **Temperature-scale homogeneity of `landauer_w5_jouleFloor`, physiological `310 K` Landauer floor (`[2966, 2967] × 10⁻²⁴ J`), and `310 K`/`300 K` ratio identity match derived thermodynamics.**
+    Proves that `landauer_w5_jouleFloor kB (c * T) = c * landauer_w5_jouleFloor kB T`, that
+    `300 * landauer_w5_jouleFloor kB 310 = 310 * landauer_w5_jouleFloor kB 300`, and that at
+    mammalian physiological temperature `T = 310 K` under exact SI `k_B = 1.380649 × 10⁻²³ J/K`
+    the single-bit erasure floor lies in `[2966 × 10⁻²⁴, 2967 × 10⁻²⁴]` J (`≈ 2.967 zJ`),
+    alongside `landauerCompatible` for Jun et al. and `LandauerTest` consistency. -/
+theorem landauer_s999_boltzmann_scaling_and_physiological_310K_floor_matches_derived :
+    (∀ c kB T : ℝ,
+      landauer_w5_jouleFloor kB (c * T) = c * landauer_w5_jouleFloor kB T) ∧
+    (∀ kB : ℝ,
+      300 * landauer_w5_jouleFloor kB 310 = 310 * landauer_w5_jouleFloor kB 300) ∧
+    landauer_w5_jouleFloor (1380649 / 10 ^ 29) 310 ∈
+      Set.Icc (2966 / 10 ^ 24 : ℝ) (2967 / 10 ^ 24) ∧
+    landauerCompatible landauer_erasure_jun.value ∧
+    TestablePrediction.isConsistent (alpha := LandauerTest) := by
+  have hlog_lo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hlog_hi : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
+  refine ⟨?_, ?_, ?_, jun_is_landauer_compatible, landauerTest_consistent⟩
+  · intro c kB T
+    unfold landauer_w5_jouleFloor
+    ring
+  · intro kB
+    unfold landauer_w5_jouleFloor
+    ring
+  · rw [Set.mem_Icc]
+    unfold landauer_w5_jouleFloor
+    constructor <;> linarith
+
+/-- **Inverse-variance weighted mean (`6483/6500 ∈ [0.997, 0.998] kT ln 2`) of Bérut 2012 and Jun 2014 and mutual 1σ interval inclusion match derived Landauer bounds.**
+    Proves that weighting `landauer_erasure_berut` (`1.02 ± 0.07`, inverse variance `10000/49`)
+    and `landauer_erasure_jun` (`0.99 ± 0.04`, inverse variance `625`) by `1 / σ²` yields the
+    exact rational pooled estimate `6483 / 6500 ∈ [997/1000, 998/1000]`, which lies inside both
+    experimental 1σ intervals and satisfies `landauerCompatible` and `LandauerBerutTest`. -/
+theorem landauer_s999_inverse_variance_weighted_mean_and_interval_intersection_matches_derived :
+    ((1 / landauer_erasure_berut.uncertainty ^ 2) * landauer_erasure_berut.value +
+     (1 / landauer_erasure_jun.uncertainty ^ 2) * landauer_erasure_jun.value) /
+    (1 / landauer_erasure_berut.uncertainty ^ 2 +
+     1 / landauer_erasure_jun.uncertainty ^ 2) = 6483 / 6500 ∧
+    (6483 / 6500 : ℚ) ∈ Set.Icc (997 / 1000 : ℚ) (998 / 1000) ∧
+    (6483 / 6500 : ℝ) ∈ landauer_erasure_berut.interval ∧
+    (6483 / 6500 : ℝ) ∈ landauer_erasure_jun.interval ∧
+    landauerCompatible (6483 / 6500) ∧
+    TestablePrediction.isConsistent (alpha := LandauerBerutTest) := by
+  refine ⟨by norm_num [landauer_erasure_berut, landauer_erasure_jun],
+          by rw [Set.mem_Icc]; norm_num,
+          ?_,
+          ?_,
+          by unfold landauerCompatible; norm_num,
+          landauerBerutTest_consistent⟩
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [landauer_erasure_berut]; norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [landauer_erasure_jun]; norm_num
+
 #check landauer_w6_generalizedFloorKT
 #check landauer_w6_incomplete_erasure_entropy_and_bound_rule_matches_derived
 #check landauer_w6_nbit_scaling_and_overlap_matches_derived
@@ -844,6 +898,8 @@ theorem landauer_s995_jun_table1_conversion_and_weighted_mean_matches_derived :
 #check landauer_s991_rational_ln2_conversion_and_mutant_disjoint_matches_derived
 #check landauer_s995_temperature_linearity_and_liquid_nitrogen_floor_matches_derived
 #check landauer_s995_jun_table1_conversion_and_weighted_mean_matches_derived
+#check landauer_s999_boltzmann_scaling_and_physiological_310K_floor_matches_derived
+#check landauer_s999_inverse_variance_weighted_mean_and_interval_intersection_matches_derived
 
 assert_pure_kernel berut_encoding_matches_derived
 assert_pure_kernel landauer_band_lower_edge_matches_derived
@@ -855,6 +911,7 @@ assert_pure_kernel landauer_s991_incomplete_erasure_symmetry_and_cryogenic_match
 assert_pure_kernel landauer_s991_rational_ln2_conversion_and_mutant_disjoint_matches_derived
 assert_pure_kernel landauer_s995_temperature_linearity_and_liquid_nitrogen_floor_matches_derived
 assert_pure_kernel landauer_s995_jun_table1_conversion_and_weighted_mean_matches_derived
+assert_pure_kernel landauer_s999_boltzmann_scaling_and_physiological_310K_floor_matches_derived
+assert_pure_kernel landauer_s999_inverse_variance_weighted_mean_and_interval_intersection_matches_derived
 
 end PhysProof
-

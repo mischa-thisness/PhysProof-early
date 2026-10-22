@@ -782,6 +782,54 @@ theorem lot_s995_item_complement_and_study_sample_totals_matches_derived :
   unfold lot_w4_itemAccuracy
   ring
 
+/-- **Shared-intercept BOLD difference identity, sentence-over-induction contrast excess (`12917/10000`), and deduction contrast span (`1977/10000`, `1977/15518 ∈ [12.7%, 12.8%]` of sentence effect) match derived Study 1 dissociation.**
+    Proves that `lot_w4_conditionAbsoluteBOLD intercept β₁ - lot_w4_conditionAbsoluteBOLD intercept β₂ = β₁ - β₂`,
+    evaluates the sentence-minus-induction contrast gap (`1.5518 - 0.2601 = 1.2917%` BOLD change)
+    and the matrix-minus-syllogistic deduction span (`0.1533 - (-0.0444) = 0.1977%`), and bounds
+    their ratio to the sentence localizer effect in `[127/1000, 128/1000]`, alongside `AphasicInductionExperiment` consistency. -/
+theorem lot_s999_bold_contrast_difference_and_deduction_span_matches_derived :
+    (∀ intercept β₁ β₂ : ℚ,
+      lot_w4_conditionAbsoluteBOLD intercept β₁ -
+        lot_w4_conditionAbsoluteBOLD intercept β₂ = β₁ - β₂) ∧
+    langNetSentencesEffect - langNetInductionEffect = 12917 / 10000 ∧
+    langNetMatrixEffect - langNetSyllogisticEffect = 1977 / 10000 ∧
+    (langNetMatrixEffect - langNetSyllogisticEffect) / langNetSentencesEffect = 1977 / 15518 ∧
+    (1977 / 15518 : ℚ) ∈ Set.Icc (127 / 1000 : ℚ) (128 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) := by
+  refine ⟨?_,
+          by norm_num [langNetSentencesEffect, langNetInductionEffect],
+          by norm_num [langNetMatrixEffect, langNetSyllogisticEffect],
+          by norm_num [langNetMatrixEffect, langNetSyllogisticEffect, langNetSentencesEffect],
+          by rw [Set.mem_Icc]; norm_num,
+          aphasic_induction_consistent⟩
+  intro intercept β₁ β₂
+  unfold lot_w4_conditionAbsoluteBOLD
+  ring
+
+/-- **Patient-level cross-battery composite accuracies (`4/5 = 80%` SA, `13/14 ∈ [92%, 93%]` GS) and Study 2 control-to-patient ratio (`20`) match derived Study 2 sparing records.**
+    Proves that across all administered rule-induction and matrix-reasoning items combined,
+    patient SA solved `19 + 25 = 44` of `25 + 30 = 55` items (`4 / 5 = 80%`) and patient GS
+    solved `39 + 26 = 65` of `40 + 30 = 70` items (`13 / 14 ∈ [92%, 93%]`), while the Study 2
+    healthy control cohort outnumbers the aphasic case cohort by `40 / 2 = 20`,
+    alongside `AphasicInductionExperiment` consistency. -/
+theorem lot_s999_patient_composite_accuracy_and_control_cohort_ratio_matches_derived :
+    lot_w4_itemAccuracy
+      (lot_aphasia_SA_induction_problems.value + lot_aphasia_SA_matrix_problems.value)
+      (25 + 30) = 4 / 5 ∧
+    lot_w4_itemAccuracy
+      (lot_aphasia_GS_induction_problems.value + lot_aphasia_GS_matrix_problems.value)
+      (40 + 30) = 13 / 14 ∧
+    (13 / 14 : ℚ) ∈ Set.Icc (92 / 100 : ℚ) (93 / 100) ∧
+    lot_aphasia_controls.value / lot_aphasia_participants.value = 20 ∧
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) := by
+  refine ⟨by norm_num [lot_w4_itemAccuracy, lot_aphasia_SA_induction_problems,
+                       lot_aphasia_SA_matrix_problems],
+          by norm_num [lot_w4_itemAccuracy, lot_aphasia_GS_induction_problems,
+                       lot_aphasia_GS_matrix_problems],
+          by rw [Set.mem_Icc]; norm_num,
+          by norm_num [lot_aphasia_controls, lot_aphasia_participants],
+          aphasic_induction_consistent⟩
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (langNetSentencesEffect)
@@ -799,6 +847,8 @@ theorem lot_s995_item_complement_and_study_sample_totals_matches_derived :
 #check (lot_s991_aphasia_pooled_accuracy_and_zscore_mean_matches_derived)
 #check (lot_s995_tscore_reconstruction_and_syllogistic_contrast_matches_derived)
 #check (lot_s995_item_complement_and_study_sample_totals_matches_derived)
+#check (lot_s999_bold_contrast_difference_and_deduction_span_matches_derived)
+#check (lot_s999_patient_composite_accuracy_and_control_cohort_ratio_matches_derived)
 
 /-- Regression: the sharp bracket really is sharp — 6× fails as a lower bound,
     which is why the paper's "over four times" understates the result. -/
@@ -828,6 +878,8 @@ assert_pure_kernel lot_s991_contrast_recovery_and_ratio_enclosure_matches_derive
 assert_pure_kernel lot_s991_aphasia_pooled_accuracy_and_zscore_mean_matches_derived
 assert_pure_kernel lot_s995_tscore_reconstruction_and_syllogistic_contrast_matches_derived
 assert_pure_kernel lot_s995_item_complement_and_study_sample_totals_matches_derived
+assert_pure_kernel lot_s999_bold_contrast_difference_and_deduction_span_matches_derived
+assert_pure_kernel lot_s999_patient_composite_accuracy_and_control_cohort_ratio_matches_derived
 
 end PhysProof
 
@@ -854,6 +906,8 @@ assert_no_sorry lot_s991_contrast_recovery_and_ratio_enclosure_matches_derived
 assert_no_sorry lot_s991_aphasia_pooled_accuracy_and_zscore_mean_matches_derived
 assert_no_sorry lot_s995_tscore_reconstruction_and_syllogistic_contrast_matches_derived
 assert_no_sorry lot_s995_item_complement_and_study_sample_totals_matches_derived
+assert_no_sorry lot_s999_bold_contrast_difference_and_deduction_span_matches_derived
+assert_no_sorry lot_s999_patient_composite_accuracy_and_control_cohort_ratio_matches_derived
 assert_pure_kernel language_effect_brackets_induction
 assert_pure_kernel induction_condition_below_nonword_control
 assert_pure_kernel deduction_effects_within_tenth_of_language
@@ -871,7 +925,7 @@ assert_pure_kernel lot_s991_contrast_recovery_and_ratio_enclosure_matches_derive
 assert_pure_kernel lot_s991_aphasia_pooled_accuracy_and_zscore_mean_matches_derived
 assert_pure_kernel lot_s995_tscore_reconstruction_and_syllogistic_contrast_matches_derived
 assert_pure_kernel lot_s995_item_complement_and_study_sample_totals_matches_derived
+assert_pure_kernel lot_s999_bold_contrast_difference_and_deduction_span_matches_derived
+assert_pure_kernel lot_s999_patient_composite_accuracy_and_control_cohort_ratio_matches_derived
 end PhysProof
 -- ============================================================
-
-

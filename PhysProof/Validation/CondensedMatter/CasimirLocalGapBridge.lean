@@ -276,6 +276,54 @@ theorem cas_loc_s995_sharp_slab_barrier_criterion_and_margin_matches_derived :
       Set.Icc (39 / 1000 : ℝ) (40 / 1000) := by
   norm_num [BarrierCriterion, budget, inverseCubeCurvature, Set.mem_Icc]
 
+/-- **Session 999 derived witness (opposite slab endpoint force remainders and asymmetry ratio):**
+    At the far-wall slab endpoint `d = 2 + 1/5 = 11/5` (`h = 1/5`), the first-order Taylor force
+    remainder of `inverseCube 1` around `z = 2` has magnitude `683 / 106480 ∈ [6/1000, 7/1000]`,
+    strictly below the equilibrium quadratic estimate `(3/8) * (1/5)^2 / 2 = 3/400`, whereas the
+    near-wall remainder `523 / 58320` exceeds `3/400`, with near-to-far remainder ratio
+    `696113 / 497907 ∈ [6/5, 7/5]`. -/
+theorem cas_loc_s999_opposite_slab_endpoint_force_remainders_and_ratio_matches_derived :
+    |forceRemainder (inverseCube 1) 2 (1 / 5)| = 683 / 106480 ∧
+    |forceRemainder (inverseCube 1) 2 (1 / 5)| <
+      |deriv (deriv (inverseCube 1)) 2| * (1 / 5) ^ 2 / 2 ∧
+    |deriv (deriv (inverseCube 1)) 2| * (-1 / 5) ^ 2 / 2 <
+      |forceRemainder (inverseCube 1) 2 (-1 / 5)| ∧
+    |forceRemainder (inverseCube 1) 2 (-1 / 5)| / |forceRemainder (inverseCube 1) 2 (1 / 5)| =
+      696113 / 497907 ∧
+    |forceRemainder (inverseCube 1) 2 (1 / 5)| ∈ Set.Icc (6 / 1000 : ℝ) (7 / 1000) := by
+  have hd2 := (inverseCube_derivative 1 2 (by norm_num)).deriv
+  have hdd2 := inverseCube_second 1 2 (by norm_num)
+  norm_num [forceRemainder, hd2, hdd2, inverseCube, Set.mem_Icc]
+
+/-- **Session 999 derived witness (triadic gap dilation laws and far-wall slab curvature):**
+    Under triadic gap dilation `d ↦ 3 * d` (`0 < d`), `inverseCube γ`, `deriv (inverseCube γ)`,
+    `deriv (deriv (inverseCube γ))`, and `inverseCubeCurvature γ` scale by exact factors of
+    `1/27`, `1/81`, `1/243`, and `1/243` respectively, while at the far-wall endpoint `11/5`
+    `inverseCubeCurvature 1 (11/5) = 37500 / 161051 ∈ [23/100, 24/100]` with near-to-far
+    curvature ratio `(11/9)^5 = 161051 / 59049`. -/
+theorem cas_loc_s999_triadic_gap_dilation_and_far_wall_curvature_matches_derived :
+    (∀ γ d : ℝ, 0 < d →
+      inverseCube γ (3 * d) = inverseCube γ d / 27 ∧
+      deriv (inverseCube γ) (3 * d) = deriv (inverseCube γ) d / 81 ∧
+      deriv (deriv (inverseCube γ)) (3 * d) = deriv (deriv (inverseCube γ)) d / 243 ∧
+      inverseCubeCurvature γ (3 * d) = inverseCubeCurvature γ d / 243) ∧
+    inverseCubeCurvature 1 (11 / 5) = 37500 / 161051 ∧
+    inverseCubeCurvature 1 (9 / 5) / inverseCubeCurvature 1 (11 / 5) = (11 / 9 : ℝ) ^ 5 ∧
+    inverseCubeCurvature 1 (11 / 5) ∈ Set.Icc (23 / 100 : ℝ) (24 / 100) := by
+  refine ⟨?_, by norm_num [inverseCubeCurvature],
+    by norm_num [inverseCubeCurvature],
+    by norm_num [inverseCubeCurvature, Set.mem_Icc]⟩
+  intro γ d hd
+  have hne : d ≠ 0 := ne_of_gt hd
+  have h3pos : 0 < 3 * d := by positivity
+  have h3ne : 3 * d ≠ 0 := ne_of_gt h3pos
+  rw [(inverseCube_derivative γ d hne).deriv,
+      (inverseCube_derivative γ (3 * d) h3ne).deriv,
+      inverseCube_second γ d hd,
+      inverseCube_second γ (3 * d) h3pos]
+  unfold inverseCube inverseCubeCurvature
+  exact ⟨by ring, by ring, by ring, by ring⟩
+
 #check certified_inverse_cube_solution
 #check center_curvature_fails
 #check casimir_inverse_cube_barrier_matches_derived
@@ -288,6 +336,8 @@ theorem cas_loc_s995_sharp_slab_barrier_criterion_and_margin_matches_derived :
 #check cas_loc_s991_sharp_slab_budget_and_potential_enclosure_matches_derived
 #check cas_loc_s995_inverse_cube_scale_laws_and_force_remainder_matches_derived
 #check cas_loc_s995_sharp_slab_barrier_criterion_and_margin_matches_derived
+#check cas_loc_s999_opposite_slab_endpoint_force_remainders_and_ratio_matches_derived
+#check cas_loc_s999_triadic_gap_dilation_and_far_wall_curvature_matches_derived
 assert_pure_kernel populated_local_criterion
 assert_pure_kernel certified_inverse_cube_solution
 assert_pure_kernel center_curvature_fails
@@ -302,5 +352,7 @@ assert_pure_kernel cas_loc_s991_inverse_cube_euler_homogeneity_and_slab_ratio_ma
 assert_pure_kernel cas_loc_s991_sharp_slab_budget_and_potential_enclosure_matches_derived
 assert_pure_kernel cas_loc_s995_inverse_cube_scale_laws_and_force_remainder_matches_derived
 assert_pure_kernel cas_loc_s995_sharp_slab_barrier_criterion_and_margin_matches_derived
+assert_pure_kernel cas_loc_s999_opposite_slab_endpoint_force_remainders_and_ratio_matches_derived
+assert_pure_kernel cas_loc_s999_triadic_gap_dilation_and_far_wall_curvature_matches_derived
 
 end PhysProof.CasimirLocalGapBridge

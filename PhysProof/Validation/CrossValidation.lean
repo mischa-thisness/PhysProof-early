@@ -740,17 +740,98 @@ theorem xval_s995_sm_inverse_coupling_gaps_and_glueball_splitting_matches_derive
           asymptoticFreedomTest_consistent,
           glueballMassGapTest_consistent⟩
 
+/-- **Wave 21 (s999): Tree-level electroweak squared electromagnetic coupling `e² = (4 m_W² / v²)(1 - m_W² / m_Z²)`.** -/
+noncomputable def xval_s999_treeElectricChargeSq (mW mZ v : ℝ) : ℝ :=
+  (4 * mW ^ 2 / v ^ 2) * (1 - (mW / mZ) ^ 2)
+
+/-- **Derived tree-level electromagnetic coupling `e² = g² sin²θ_W` and CMS–CDF II W-mass tension.**
+    Proves the algebraic identity `xval_s999_treeElectricChargeSq mW mZ v = 4 mW² (mZ² - mW²) / (v² mZ²)`
+    for `v ≠ 0, mZ ≠ 0`, brackets the empirical tree-level `e² ∈ [0.0951, 0.0953]` and its reciprocal
+    `1 / e² ∈ [10.50, 10.51]`, and evaluates the CMS–CDF II W-mass discrepancy
+    `m_W(CDF) - m_W(CMS) = 0.0733` GeV (`> 7 σ_CMS`) alongside `WBosonMassTest`, `ZBosonMassTest`,
+    and `HiggsMassTest` consistency. -/
+theorem xval_s999_electroweak_electric_charge_and_weinberg_product_matches_derived :
+    (∀ mW mZ v : ℝ, v ≠ 0 → mZ ≠ 0 →
+      xval_s999_treeElectricChargeSq mW mZ v =
+        4 * mW ^ 2 * (mZ ^ 2 - mW ^ 2) / (v ^ 2 * mZ ^ 2)) ∧
+    xval_s999_treeElectricChargeSq
+      (w_boson_mass_cms.value : ℝ) (z_boson_mass_pdg.value : ℝ) (higgs_vev.value : ℝ) ∈
+      Set.Icc (951 / 10000 : ℝ) (953 / 10000) ∧
+    (xval_s999_treeElectricChargeSq
+      (w_boson_mass_cms.value : ℝ) (z_boson_mass_pdg.value : ℝ) (higgs_vev.value : ℝ))⁻¹ ∈
+      Set.Icc (1050 / 100 : ℝ) (1051 / 100) ∧
+    ((w_boson_mass_cdf.value : ℝ) - w_boson_mass_cms.value = 733 / 10000 ∧
+     7 * (w_boson_mass_cms.uncertainty : ℝ) <
+       (w_boson_mass_cdf.value : ℝ) - w_boson_mass_cms.value) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) := by
+  refine ⟨?_,
+          by rw [Set.mem_Icc]; norm_num [xval_s999_treeElectricChargeSq,
+               w_boson_mass_cms, z_boson_mass_pdg, higgs_vev],
+          by rw [Set.mem_Icc]; norm_num [xval_s999_treeElectricChargeSq,
+               w_boson_mass_cms, z_boson_mass_pdg, higgs_vev],
+          ⟨by norm_num [w_boson_mass_cdf, w_boson_mass_cms],
+           by norm_num [w_boson_mass_cdf, w_boson_mass_cms]⟩,
+          wBosonMassTest_consistent,
+          zBosonMassTest_consistent,
+          higgsMassTest_consistent⟩
+  intro mW mZ v hv hmZ
+  unfold xval_s999_treeElectricChargeSq
+  field_simp [hv, hmZ]
+
+/-- **Derived 3-scale QCD inverse-coupling additivity (`m_τ → M_Z → 1 TeV`) and Bell Tsirelson headroom.**
+    Proves that `(α_s(1 TeV)⁻¹ - α_s(m_τ)⁻¹) = (α_s(1 TeV)⁻¹ - α_s(M_Z)⁻¹) + (α_s(M_Z)⁻¹ - α_s(m_τ)⁻¹)`,
+    evaluates the `m_τ → M_Z` inverse-coupling step `49000 / 9263 ∈ [5.28, 5.29]` and full
+    `m_τ → 1 TeV` span `283000 / 34383 ∈ [8.23, 8.24]`, and bounds both the classical violation
+    excess `S - 2 ∈ [0.28, 0.46]` and squared Tsirelson headroom `8 - S² ∈ [1.94, 2.81]` across
+    the 2015 Bell triple intersection `[2.28, 2.46]`. -/
+theorem xval_s999_qcd_three_scale_running_ratios_and_bell_margin_matches_derived :
+    (∀ a_tau a_mz a_tev : ℝ,
+      a_tev⁻¹ - a_tau⁻¹ = (a_tev⁻¹ - a_mz⁻¹) + (a_mz⁻¹ - a_tau⁻¹)) ∧
+    ((alpha_s_mz.value : ℝ)⁻¹ - (alpha_s_tau.value : ℝ)⁻¹ = 49000 / 9263 ∧
+     (49000 / 9263 : ℝ) ∈ Set.Icc (528 / 100 : ℝ) (529 / 100)) ∧
+    ((alpha_s_1tev.value : ℝ)⁻¹ - (alpha_s_tau.value : ℝ)⁻¹ = 283000 / 34383 ∧
+     (283000 / 34383 : ℝ) ∈ Set.Icc (823 / 100 : ℝ) (824 / 100)) ∧
+    (∀ S ∈ Set.Icc (228 / 100 : ℝ) (246 / 100),
+      S - 2 ∈ Set.Icc (28 / 100 : ℝ) (46 / 100) ∧
+      8 - S ^ 2 ∈ Set.Icc (194 / 100 : ℝ) (281 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) ∧
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) := by
+  refine ⟨fun a_tau a_mz a_tev => by ring,
+          ⟨by norm_num [alpha_s_mz, alpha_s_tau],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ⟨by norm_num [alpha_s_1tev, alpha_s_tau],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ?_,
+          alphaSTauTest_consistent,
+          asymptoticFreedomTest_consistent,
+          alphaS1TeVTest_consistent⟩
+  intro S hS
+  rw [Set.mem_Icc] at hS
+  refine ⟨?_, ?_⟩
+  · rw [Set.mem_Icc]
+    constructor <;> linarith [hS.1, hS.2]
+  · rw [Set.mem_Icc]
+    constructor <;> nlinarith [hS.1, hS.2]
+
+#check xval_s999_treeElectricChargeSq
 #check xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived
 #check xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived
 #check xval_s991_electroweak_mass_ratios_and_gaps_matches_derived
 #check xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived
 #check xval_s995_higgs_quartic_vev_ratio_and_electroweak_sum_matches_derived
 #check xval_s995_sm_inverse_coupling_gaps_and_glueball_splitting_matches_derived
+#check xval_s999_electroweak_electric_charge_and_weinberg_product_matches_derived
+#check xval_s999_qcd_three_scale_running_ratios_and_bell_margin_matches_derived
 assert_pure_kernel xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived
 assert_pure_kernel xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived
 assert_pure_kernel xval_s991_electroweak_mass_ratios_and_gaps_matches_derived
 assert_pure_kernel xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived
 assert_pure_kernel xval_s995_higgs_quartic_vev_ratio_and_electroweak_sum_matches_derived
 assert_pure_kernel xval_s995_sm_inverse_coupling_gaps_and_glueball_splitting_matches_derived
+assert_pure_kernel xval_s999_electroweak_electric_charge_and_weinberg_product_matches_derived
+assert_pure_kernel xval_s999_qcd_three_scale_running_ratios_and_bell_margin_matches_derived
 
 end PhysProof

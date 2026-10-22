@@ -314,6 +314,51 @@ theorem cas_pot_s995_displaced_critical_curvature_threshold_matches_derived :
     norm_num
     linarith
 
+/-- Session 999 Wave 21: In the strong-curvature regime `strongForce`, the pull-in saddle occurs
+    at `x = -1/10` with barrier height `1/200 ∈ [4/1000, 6/1000]` and local expansion
+    `V_strong(-1/10) - V_strong(-1/10 + u) = 3 u² / 2 - 10 u³`, while `budget C b q` is linear
+    in `C`. -/
+theorem cas_pot_s999_strong_saddle_escape_and_budget_linearity_matches_derived :
+    potential 4 1 1 strongForce (-1 / 10) = 1 / 200 ∧
+    (∀ u : ℝ,
+      potential 4 1 1 strongForce (-1 / 10) - potential 4 1 1 strongForce (-1 / 10 + u) =
+        3 * u ^ 2 / 2 - 10 * u ^ 3) ∧
+    (∀ C₁ C₂ b q : ℝ, budget (C₁ + C₂) b q = budget C₁ b q + budget C₂ b q) ∧
+    potential 4 1 1 syntheticForce (-3) / potential 4 1 1 strongForce (-1 / 10) = 900 ∧
+    potential 4 1 1 strongForce (-1 / 10) ∈ Set.Icc (4 / 1000 : ℝ) (6 / 1000) := by
+  refine ⟨by norm_num [strong_potential], ?_, ?_,
+    by norm_num [synthetic_potential, strong_potential],
+    by norm_num [strong_potential, Set.mem_Icc]⟩
+  · intro u
+    rw [strong_potential (-1 / 10), strong_potential (-1 / 10 + u)]
+    ring
+  · intro C₁ C₂ b q
+    unfold budget
+    ring
+
+/-- Session 999 Wave 21: At `(I, K, C, b, B, q₀) = (1, 3, 2, 1, 1/5, 1/10)`, the certified
+    confinement condition `BarrierCriterion 1 3 2 1 (1/5) (1/10) v₀` holds iff `v₀² < 21 / 250`,
+    and at `v₀ = 1/10` the initial kinetic energy `(1/10)² / 2 = 1/200` consumes a fraction
+    `5 / 42 ∈ [11/100, 12/100]` of the certified kinetic-energy headroom `21 / 500`. -/
+theorem cas_pot_s999_initial_velocity_threshold_and_budget_ratio_matches_derived :
+    (∀ v0 : ℝ, BarrierCriterion 1 3 2 1 (1 / 5) (1 / 10) v0 ↔ v0 ^ 2 < 21 / 250) ∧
+    ((3 * (1 / 5 : ℝ) ^ 2 / 2 - budget 2 1 (1 / 5)) -
+      (3 * (1 / 10 : ℝ) ^ 2 / 2 + budget 2 1 (1 / 10))) = 21 / 500 ∧
+    ((1 : ℝ) * (1 / 10) ^ 2 / 2) / (21 / 500) = 5 / 42 ∧
+    (((1 : ℝ) * (1 / 10) ^ 2 / 2) / (21 / 500)) ∈ Set.Icc (11 / 100 : ℝ) (12 / 100) := by
+  refine ⟨?_, by norm_num [budget], by norm_num, by norm_num [Set.mem_Icc]⟩
+  intro v0
+  simp only [BarrierCriterion, budget]
+  constructor
+  · intro h
+    have h2 := h.2
+    norm_num at h2
+    linarith
+  · intro hv
+    refine ⟨by norm_num, ?_⟩
+    norm_num
+    linarith
+
 #check certified_moving_solution
 #check tangent_only_certificate_fails
 #check casimir_cubic_budget_matches_derived
@@ -326,6 +371,8 @@ theorem cas_pot_s995_displaced_critical_curvature_threshold_matches_derived :
 #check cas_pot_s991_critical_curvature_threshold_and_strong_energy_matches_derived
 #check cas_pot_s995_strong_vs_synthetic_potential_interpolation_matches_derived
 #check cas_pot_s995_displaced_critical_curvature_threshold_matches_derived
+#check cas_pot_s999_strong_saddle_escape_and_budget_linearity_matches_derived
+#check cas_pot_s999_initial_velocity_threshold_and_budget_ratio_matches_derived
 example : budget 2 1 (-1/5) = (1/375 : ℝ) := by norm_num [budget]
 assert_pure_kernel cubic_sharpness
 assert_pure_kernel populated_criterion
@@ -343,5 +390,7 @@ assert_pure_kernel cas_pot_s991_barrier_asymmetry_and_harmonic_recovery_matches_
 assert_pure_kernel cas_pot_s991_critical_curvature_threshold_and_strong_energy_matches_derived
 assert_pure_kernel cas_pot_s995_strong_vs_synthetic_potential_interpolation_matches_derived
 assert_pure_kernel cas_pot_s995_displaced_critical_curvature_threshold_matches_derived
+assert_pure_kernel cas_pot_s999_strong_saddle_escape_and_budget_linearity_matches_derived
+assert_pure_kernel cas_pot_s999_initial_velocity_threshold_and_budget_ratio_matches_derived
 
 end PhysProof.CasimirPotentialBridge

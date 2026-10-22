@@ -1112,6 +1112,75 @@ theorem cog_arch_s995_hcp_session_task_trials_and_hdm_latency_difference_matches
       (by simp [prior_study_participants_per_task]; norm_num)
       (by simp [prior_study_participants_per_task]; norm_num)
 
+/-- **Derived per-neuron cognitive-cycle metabolic energy and thermal-voltage scaling ratio.**
+    Proves that `thermalVoltage` is homogeneous (`thermalVoltage (c * T) = c * thermalVoltage T`)
+    with body-to-room ratio `thermalVoltage 310 / thermalVoltage 290 = 31 / 29 ∈ [1.06, 1.07]`,
+    and that the per-neuron metabolic energy expended during one 50 ms cognitive cycle
+    (`(20 / 86.1×10⁹) × 0.05 = 1 / 86100000000` J) exceeds the 310 K Landauer bit-erasure floor
+    by a factor in `[3.9145 × 10⁹, 3.9146 × 10⁹]`, alongside interval consistency of
+    `cognitive_cycle_s` and `brain_neuron_count`. -/
+theorem cog_arch_s999_neuron_cycle_energy_and_thermal_voltage_scale_matches_derived :
+    (∀ c T : ℚ, thermalVoltage (c * T) = c * thermalVoltage T) ∧
+    thermalVoltage 310 / thermalVoltage 290 = 31 / 29 ∧
+    thermalVoltage 310 / thermalVoltage 290 ∈ Set.Icc (106 / 100 : ℚ) (107 / 100) ∧
+    cog_arch_w12_energy_per_cycle_J
+      (cog_arch_w12_power_per_neuron_W brain_power_W.value brain_neuron_count.value)
+      cognitive_cycle_s.value = 1 / 86100000000 ∧
+    cog_arch_w12_energy_per_cycle_J
+      (cog_arch_w12_power_per_neuron_W brain_power_W.value brain_neuron_count.value)
+      cognitive_cycle_s.value / landauer_energy_310K_J.value ∈
+        Set.Icc (3914500000 : ℚ) 3914600000 ∧
+    cognitive_cycle_s.consistentWith (Set.Icc (5 / 100 : ℝ) (5 / 100)) ∧
+    brain_neuron_count.consistentWith (Set.Icc (78000000000 : ℝ) (94200000000 : ℝ)) := by
+  refine ⟨?_, by norm_num [thermalVoltage],
+          by simp only [thermalVoltage, Set.mem_Icc]; constructor <;> norm_num,
+          by norm_num [cog_arch_w12_energy_per_cycle_J, cog_arch_w12_power_per_neuron_W,
+               brain_power_W, brain_neuron_count, cognitive_cycle_s],
+          by simp only [cog_arch_w12_energy_per_cycle_J, cog_arch_w12_power_per_neuron_W,
+               brain_power_W, brain_neuron_count, cognitive_cycle_s,
+               landauer_energy_310K_J, Set.mem_Icc]; constructor <;> norm_num,
+          ?_, ?_⟩
+  · intro c T
+    unfold thermalVoltage
+    ring
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [cognitive_cycle_s])
+      (by simp [cognitive_cycle_s])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [brain_neuron_count]; norm_num)
+      (by simp [brain_neuron_count]; norm_num)
+
+/-- **Derived BMS posterior odds ratios and cognitive cycles per HCP fMRI repetition interval.**
+    Proves that one HCP fMRI repetition interval (`TR = 0.72` s) spans `72 / 5 = 14.4 ∈ [14, 15]`
+    cognitive cycles of `50` ms and `72 / 5 = 14.4` J of resting brain metabolic energy, while
+    the Bayesian model-selection expected posterior odds of Mixed CMC over its runner-up are
+    `31 / 15 ∈ [2, 2.1]` against alternatives and `394 / 335 ∈ [1.17, 1.18]` within the CMC
+    family, alongside interval consistency of `hcp_repetitionTime_s` and `CMCPreferenceExperiment`. -/
+theorem cog_arch_s999_bms_posterior_odds_and_hcp_tr_cycles_matches_derived :
+    hcp_repetitionTime_s.value / cognitive_cycle_s.value = 72 / 5 ∧
+    hcp_repetitionTime_s.value / cognitive_cycle_s.value ∈ Set.Icc (14 : ℚ) 15 ∧
+    cog_arch_w12_energy_per_cycle_J brain_power_W.value hcp_repetitionTime_s.value = 72 / 5 ∧
+    mixedCMC_expected_vs_alternatives.value / (300 / 1000) = 31 / 15 ∧
+    mixedCMC_expected_vs_alternatives.value / (300 / 1000) ∈ Set.Icc (2 : ℚ) (21 / 10) ∧
+    mixedCMC_expected_family.value / (335 / 1000) = 394 / 335 ∧
+    mixedCMC_expected_family.value / (335 / 1000) ∈ Set.Icc (117 / 100 : ℚ) (118 / 100) ∧
+    hcp_repetitionTime_s.consistentWith (Set.Icc (72 / 100 : ℝ) (72 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := CMCPreferenceExperiment) := by
+  refine ⟨by norm_num [hcp_repetitionTime_s, cognitive_cycle_s],
+          by simp only [hcp_repetitionTime_s, cognitive_cycle_s, Set.mem_Icc]
+             constructor <;> norm_num,
+          by norm_num [cog_arch_w12_energy_per_cycle_J, brain_power_W, hcp_repetitionTime_s],
+          by norm_num [mixedCMC_expected_vs_alternatives],
+          by simp only [mixedCMC_expected_vs_alternatives, Set.mem_Icc]
+             constructor <;> norm_num,
+          by norm_num [mixedCMC_expected_family],
+          by simp only [mixedCMC_expected_family, Set.mem_Icc]
+             constructor <;> norm_num,
+          ?_, cmc_preference_consistent⟩
+  exact Measurement.consistentWith_Icc _ _ _
+    (by simp [hcp_repetitionTime_s])
+    (by simp [hcp_repetitionTime_s])
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (hcp_participants)
@@ -1127,6 +1196,8 @@ theorem cog_arch_s995_hcp_session_task_trials_and_hdm_latency_difference_matches
 #check (cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived)
 #check (cog_arch_s995_thermal_voltage_linearity_and_spike_energy_matches_derived)
 #check (cog_arch_s995_hcp_session_task_trials_and_hdm_latency_difference_matches_derived)
+#check (cog_arch_s999_neuron_cycle_energy_and_thermal_voltage_scale_matches_derived)
+#check (cog_arch_s999_bms_posterior_odds_and_hcp_tr_cycles_matches_derived)
 
 /-- Regression: the cognitive-cycle Measurement agrees with the value the
     `Cognition/CognitiveCycle.lean` theorems are stated at. -/
@@ -1158,6 +1229,8 @@ assert_pure_kernel cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_de
 assert_pure_kernel cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived
 assert_pure_kernel cog_arch_s995_thermal_voltage_linearity_and_spike_energy_matches_derived
 assert_pure_kernel cog_arch_s995_hcp_session_task_trials_and_hdm_latency_difference_matches_derived
+assert_pure_kernel cog_arch_s999_neuron_cycle_energy_and_thermal_voltage_scale_matches_derived
+assert_pure_kernel cog_arch_s999_bms_posterior_odds_and_hcp_tr_cycles_matches_derived
 
 end PhysProof
 
@@ -1182,6 +1255,8 @@ assert_no_sorry cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_deriv
 assert_no_sorry cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived
 assert_no_sorry cog_arch_s995_thermal_voltage_linearity_and_spike_energy_matches_derived
 assert_no_sorry cog_arch_s995_hcp_session_task_trials_and_hdm_latency_difference_matches_derived
+assert_no_sorry cog_arch_s999_neuron_cycle_energy_and_thermal_voltage_scale_matches_derived
+assert_no_sorry cog_arch_s999_bms_posterior_odds_and_hcp_tr_cycles_matches_derived
 assert_pure_kernel bms_posteriors_normalize
 assert_pure_kernel bms_normalization_refutes_text_value
 assert_pure_kernel brain_far_below_landauer_ceiling
@@ -1196,6 +1271,9 @@ assert_pure_kernel cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_de
 assert_pure_kernel cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived
 assert_pure_kernel cog_arch_s995_thermal_voltage_linearity_and_spike_energy_matches_derived
 assert_pure_kernel cog_arch_s995_hcp_session_task_trials_and_hdm_latency_difference_matches_derived
+assert_pure_kernel cog_arch_s999_neuron_cycle_energy_and_thermal_voltage_scale_matches_derived
+assert_pure_kernel cog_arch_s999_bms_posterior_odds_and_hcp_tr_cycles_matches_derived
 end PhysProof
 -- ============================================================
+
 

@@ -979,6 +979,103 @@ theorem bbn_s995_primordial_ion_fraction_and_lithium_excess_matches_derived :
 #check bbn_s995_mean_molecular_weight_per_electron_and_freezeout_duality_matches_derived
 #check bbn_s995_primordial_ion_fraction_and_lithium_excess_matches_derived
 
+/-- Primordial fully ionized plasma mean molecular weight
+    `μ = 1 / (n_e / n_b + n_ion / n_b) = 4 / (8 - 5 Y_p)` in nucleon mass units
+    prior to recombination. -/
+noncomputable def bbn_s999_meanMolecularWeightFullyIonized (Y_p : ℝ) : ℝ :=
+  4 / (8 - 5 * Y_p)
+
+/-- Primordial lithium-7 survival fraction `f_Li = (⁷Li/H)_obs / (⁷Li/H)_pred`,
+    reciprocal to `bbn_w5_lithiumDepletionRatio`. -/
+noncomputable def bbn_s999_lithiumSurvivalFraction (li_obs li_pred : ℝ) : ℝ :=
+  li_obs / li_pred
+
+/-- **Derived BBN fully ionized plasma mean molecular weight `μ = 4 / (8 - 5 Y_p)`, freeze-out parameterization, and Aver 2021 enclosure lock.**
+    Proves that for every `Y_p` with `8 - 5 Y_p ≠ 0`, `1 / (n_e / n_b + n_ion / n_b) = 4 / (8 - 5 Y_p)`,
+    evaluates the canonical `r = 1/7` (`Y_p = 1/4`) fully ionized molecular weight to `16 / 27`,
+    proves `μ(Y_p(r)) = 2(1 + r) / (4 - r)`, and brackets `μ ∈ [8000 / 13581, 8000 / 13513]` across
+    `bbn_helium4_observed.interval`, with `BBNHelium4Test` consistent. -/
+theorem bbn_s999_ionized_plasma_molecular_weight_and_freezeout_matches_derived :
+    bbn_s999_meanMolecularWeightFullyIonized (bbnHeliumMassFraction (1 / 7)) = 16 / 27 ∧
+    (∀ Y_p : ℝ, 8 - 5 * Y_p ≠ 0 →
+      1 / (bbn_s991_electronPerBaryon Y_p + bbn_s995_totalIonPerBaryon Y_p) =
+        bbn_s999_meanMolecularWeightFullyIonized Y_p) ∧
+    (∀ r : ℝ, 1 + r ≠ 0 → 4 - r ≠ 0 →
+      bbn_s999_meanMolecularWeightFullyIonized (bbnHeliumMassFraction r) =
+        2 * (1 + r) / (4 - r)) ∧
+    (∀ Y_p ∈ bbn_helium4_observed.interval,
+      bbn_s999_meanMolecularWeightFullyIonized Y_p ∈
+        Set.Icc (8000 / 13581 : ℝ) (8000 / 13513)) ∧
+    TestablePrediction.isConsistent (alpha := BBNHelium4Test) := by
+  refine ⟨by unfold bbn_s999_meanMolecularWeightFullyIonized bbnHeliumMassFraction; norm_num,
+    ?_, ?_, ?_, bbnHelium4Test_consistent⟩
+  · intro Y_p hY
+    have hsum : bbn_s991_electronPerBaryon Y_p + bbn_s995_totalIonPerBaryon Y_p =
+        (8 - 5 * Y_p) / 4 := by
+      unfold bbn_s991_electronPerBaryon bbn_s995_totalIonPerBaryon
+      ring
+    rw [hsum, one_div_div]
+    rfl
+  · intro r hr1 hr4
+    unfold bbn_s999_meanMolecularWeightFullyIonized bbnHeliumMassFraction
+    have hden : 8 - 5 * (2 * r / (1 + r)) = 2 * (4 - r) / (1 + r) := by
+      field_simp [hr1]
+      ring
+    rw [hden]
+    field_simp [hr1, hr4]
+    ring
+  · intro Y_p hY
+    rw [Measurement.interval, Set.mem_Icc] at hY
+    simp only [bbn_helium4_observed] at hY
+    unfold bbn_s999_meanMolecularWeightFullyIonized
+    have hpos : (0 : ℝ) < 8 - 5 * Y_p := by linarith [hY.2]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [hY.1]
+    · rw [div_le_iff₀ hpos]; linarith [hY.2]
+
+/-- **Derived BBN lithium-7 survival fraction reciprocity, fractional depletion deficit, and Spite-plateau enclosure lock.**
+    Proves that `f_Li · R_Li = 1` and `1 - f_Li = (li_pred - li_obs) / li_pred` for nonzero
+    abundances, evaluates the central survival fraction to `80 / 281`, and brackets
+    `bbn_s999_lithiumSurvivalFraction li_o li_p ∈ [130 / 587, 190 / 537]` across the Pitrou 2018
+    and Fields 2011 1σ intervals, with `BBNDeuteriumTest` and `BBNDeuteriumPredictedTest` consistent. -/
+theorem bbn_s999_lithium_survival_fraction_and_depletion_reciprocity_matches_derived :
+    (∀ li_o li_p : ℝ, li_o ≠ 0 → li_p ≠ 0 →
+      bbn_s999_lithiumSurvivalFraction li_o li_p *
+        bbn_w5_lithiumDepletionRatio li_p li_o = 1 ∧
+      1 - bbn_s999_lithiumSurvivalFraction li_o li_p =
+        (li_p - li_o) / li_p) ∧
+    bbn_s999_lithiumSurvivalFraction
+      (bbn_lithium7_observed.value : ℝ) (bbn_lithium7_predicted.value : ℝ) = 80 / 281 ∧
+    (∀ li_p ∈ bbn_lithium7_predicted.interval,
+      ∀ li_o ∈ bbn_lithium7_observed.interval,
+        bbn_s999_lithiumSurvivalFraction li_o li_p ∈
+          Set.Icc (130 / 587 : ℝ) (190 / 537)) ∧
+    TestablePrediction.isConsistent (alpha := BBNDeuteriumTest) ∧
+    TestablePrediction.isConsistent (alpha := BBNDeuteriumPredictedTest) := by
+  refine ⟨?_,
+    by unfold bbn_s999_lithiumSurvivalFraction
+       simp [bbn_lithium7_observed, bbn_lithium7_predicted]; norm_num,
+    ?_, bbnDeuteriumTest_consistent, bbnDeuteriumPredictedTest_consistent⟩
+  · intro li_o li_p ho hp
+    unfold bbn_s999_lithiumSurvivalFraction bbn_w5_lithiumDepletionRatio
+    constructor <;> field_simp [ho, hp]
+  · intro li_p hp li_o ho
+    rw [Measurement.interval, Set.mem_Icc] at hp ho
+    simp only [bbn_lithium7_predicted] at hp
+    simp only [bbn_lithium7_observed] at ho
+    unfold bbn_s999_lithiumSurvivalFraction
+    have hp_pos : (0 : ℝ) < li_p := by linarith [hp.1]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hp_pos]; linarith [ho.1, hp.2]
+    · rw [div_le_iff₀ hp_pos]; linarith [ho.2, hp.1]
+
+#check bbn_s999_meanMolecularWeightFullyIonized
+#check bbn_s999_lithiumSurvivalFraction
+#check bbn_s999_ionized_plasma_molecular_weight_and_freezeout_matches_derived
+#check bbn_s999_lithium_survival_fraction_and_depletion_reciprocity_matches_derived
+
 assert_pure_kernel bbn_helium4_freezeout_matches_derived
 assert_pure_kernel bbn_deuterium_concordance_matches_derived
 assert_pure_kernel bbn_w5_helium4_predicted_inversion_matches_derived
@@ -989,6 +1086,8 @@ assert_pure_kernel bbn_s991_electron_per_baryon_and_helium_number_identity_match
 assert_pure_kernel bbn_s991_deuterium_abundance_ratio_and_eta_roundtrip_matches_derived
 assert_pure_kernel bbn_s995_mean_molecular_weight_per_electron_and_freezeout_duality_matches_derived
 assert_pure_kernel bbn_s995_primordial_ion_fraction_and_lithium_excess_matches_derived
+assert_pure_kernel bbn_s999_ionized_plasma_molecular_weight_and_freezeout_matches_derived
+assert_pure_kernel bbn_s999_lithium_survival_fraction_and_depletion_reciprocity_matches_derived
 
 end PhysProof
 

@@ -261,6 +261,81 @@ theorem met_opt_s995_perfect_visibility_regular_and_dark_gap_matches_derived :
   · rw [hshalf]; norm_num
   · simpa using hdark
 
+/-- Derived algebraic invariants of the excess-noise optimizer at `(η=3/4, V=41/50)`: exact product `rootScale * optimalSine = -41/200`, excess-A decomposition `A = rootScale * (1 + optimalSine²)`, characteristic quadratic equation, and Nagata visibility consistency. -/
+theorem met_opt_s999_root_scale_characteristic_quadratic_and_product_matches_derived :
+    rootScale (excessA (3/4) (41/50)) (excessB (3/4) (41/50)) *
+      optimalSine (3/4) (41/50) = -41 / 200 ∧
+    excessA (3/4) (41/50) =
+      rootScale (excessA (3/4) (41/50)) (excessB (3/4) (41/50)) *
+        (1 + (optimalSine (3/4) (41/50)) ^ 2) ∧
+    (rootScale (excessA (3/4) (41/50)) (excessB (3/4) (41/50))) ^ 2 -
+      (7457 / 10000) * rootScale (excessA (3/4) (41/50)) (excessB (3/4) (41/50)) +
+      1681 / 40000 = 0 ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  have hcert0 :=
+    met_opt_s995_square_certificate_and_discriminant_identity_matches_derived.2.2.1 0
+  have ha : excessA (3/4) (41/50) = 7457 / 10000 := by norm_num [excessA]
+  have hb : excessB (3/4) (41/50) = 41 / 100 := by norm_num [excessB]
+  have hdisc : 0 ≤ (excessA (3/4) (41/50)) ^ 2 - (excessB (3/4) (41/50)) ^ 2 := by
+    norm_num [excessA, excessB]
+  have hrsq := Real.sq_sqrt hdisc
+  have hden_pos :
+      0 < excessA (3/4) (41/50) +
+        Real.sqrt ((excessA (3/4) (41/50)) ^ 2 - (excessB (3/4) (41/50)) ^ 2) := by
+    have hr_nonneg := Real.sqrt_nonneg ((excessA (3/4) (41/50)) ^ 2 - (excessB (3/4) (41/50)) ^ 2)
+    linarith
+  refine ⟨?_, by linarith [hcert0], ?_, nagataVisibilityTest_consistent⟩
+  · unfold rootScale optimalSine biasSine
+    have hden_ne :
+        excessA (3/4) (41/50) +
+          Real.sqrt ((excessA (3/4) (41/50)) ^ 2 - (excessB (3/4) (41/50)) ^ 2) ≠ 0 :=
+      ne_of_gt hden_pos
+    rw [hb]
+    field_simp
+    ring
+  · unfold rootScale
+    nlinarith [hrsq, ha, hb]
+
+/-- Derived N-photon linear scaling of `maximumInformation`, tight rational enclosure `[30885/109256, 31185/110056]` of the optimal-phase four-photon event probability, strict dark-shift probability reduction below quadrature (`< 3/8`), and Nagata sensitivity consistency. -/
+theorem met_opt_s999_optimal_phase_event_probability_enclosure_and_photon_scaling_matches_derived :
+    (∀ N : ℕ,
+      maximumInformation N (3/4) (41/50) =
+        ((N : ℝ) / 4) * maximumInformation 4 (3/4) (41/50)) ∧
+    (30885 / 109256 : ℝ) ≤
+      eventProbability 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+        (optimalPhase 4 (3/4) (nagata_four_photon_visibility.value : ℝ)) ∧
+    eventProbability 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+        (optimalPhase 4 (3/4) (nagata_four_photon_visibility.value : ℝ)) ≤
+      31185 / 110056 ∧
+    eventProbability 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+        (optimalPhase 4 (3/4) (nagata_four_photon_visibility.value : ℝ)) <
+      eventProbability 4 (3/4) (nagata_four_photon_visibility.value : ℝ) 0 ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  have hsine_eq :=
+    (met_opt_s987_excess_coefficients_and_negative_bias_matches_derived).2.2.2.2
+  have hsine_bds :=
+    met_opt_s991_optimal_sine_enclosure_and_visibility_consistency_matches_derived
+  have hprob_eq :
+      eventProbability 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+        (optimalPhase 4 (3/4) (nagata_four_photon_visibility.value : ℝ)) =
+      (3 / 8 : ℝ) * (1 + (41 / 50) *
+        optimalSine (3/4) (nagata_four_photon_visibility.value : ℝ)) := by
+    unfold eventProbability
+    push_cast
+    rw [hsine_eq]
+    norm_num [nagata_four_photon_visibility]
+  have hquad_prob := (met_sens_s987_quadrature_event_prob_and_slope_matches_derived 0).1
+  refine ⟨?_, ?_, ?_, ?_, nagataSensitivityTest_consistent⟩
+  · intro N
+    unfold maximumInformation
+    ring
+  · rw [hprob_eq]
+    linarith [hsine_bds.1]
+  · rw [hprob_eq]
+    linarith [hsine_bds.2.1]
+  · rw [hprob_eq, hquad_prob]
+    linarith [hsine_bds.2.1]
+
 #check optimized_gain_bounds
 #check metrology_optimal_gain_matches_derived
 #check metrology_optimal_stored_interval_matches_derived
@@ -272,6 +347,8 @@ theorem met_opt_s995_perfect_visibility_regular_and_dark_gap_matches_derived :
 #check met_opt_s991_optimal_sine_enclosure_and_visibility_consistency_matches_derived
 #check met_opt_s995_square_certificate_and_discriminant_identity_matches_derived
 #check met_opt_s995_perfect_visibility_regular_and_dark_gap_matches_derived
+#check met_opt_s999_root_scale_characteristic_quadratic_and_product_matches_derived
+#check met_opt_s999_optimal_phase_event_probability_enclosure_and_photon_scaling_matches_derived
 assert_pure_kernel optimized_central_information_bounds
 assert_pure_kernel optimized_gain_bounds
 assert_pure_kernel optimized_gain_in_stored_interval
@@ -286,4 +363,6 @@ assert_pure_kernel met_opt_s991_root_scale_enclosure_and_shifted_control_matches
 assert_pure_kernel met_opt_s991_optimal_sine_enclosure_and_visibility_consistency_matches_derived
 assert_pure_kernel met_opt_s995_square_certificate_and_discriminant_identity_matches_derived
 assert_pure_kernel met_opt_s995_perfect_visibility_regular_and_dark_gap_matches_derived
+assert_pure_kernel met_opt_s999_root_scale_characteristic_quadratic_and_product_matches_derived
+assert_pure_kernel met_opt_s999_optimal_phase_event_probability_enclosure_and_photon_scaling_matches_derived
 end PhysProof.MetrologyOptimalPhaseBridge

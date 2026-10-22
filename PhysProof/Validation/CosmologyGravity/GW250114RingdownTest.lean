@@ -806,6 +806,98 @@ theorem gw250114_s995_damping_to_frequency_ratio_and_reciprocity_matches_derived
     ringdown_w4_wavePeriod ringdown_w5_qnmCycles
   constructor <;> (field_simp [hf, htau]; try ring)
 
+/-- **Wave 21 (s999): Multiplicative QNM cycle perturbation factor `(1 + δf)(1 + δτ)`.** -/
+noncomputable def ringdown_s999_perturbedCyclesFactor (δf δτ : ℝ) : ℝ :=
+  (1 + δf) * (1 + δτ)
+
+/-- **Wave 21 (s999): Single-observable Gaussian pull-squared contribution `(val / unc)²`.** -/
+def ringdown_s999_chiSqContribution (val unc : ℚ) : ℚ :=
+  (val / unc) ^ 2
+
+/-- **Derived QNM cycle perturbation factorization and GW250114 Kerr baseline cycle count.**
+    Proves that `ringdown_w5_qnmCycles` of reconstructed observables factors into the Kerr
+    baseline cycle count times `ringdown_s999_perturbedCyclesFactor δf δτ` with fractional shift
+    `δf + δτ + δf * δτ`, evaluates the GW250114 `(2,2,0)` cycle shift factor `5049 / 5000`
+    (`+0.98%`) and Kerr baseline cycle count `343151 / 336600 ∈ [1.019, 1.020]`, and certifies
+    consistency of the `(2,2,0)` frequency and damping tests. -/
+theorem gw250114_s999_qnm_cycles_perturbation_and_kerr_product_matches_derived :
+    (∀ f_kerr tau_kerr δf δτ : ℝ,
+      ringdown_w5_qnmCycles
+        (ringdown_s995_reconstructedObservable f_kerr δf)
+        (ringdown_s995_reconstructedObservable tau_kerr δτ) =
+        ringdown_w5_qnmCycles f_kerr tau_kerr *
+          ringdown_s999_perturbedCyclesFactor δf δτ ∧
+      ringdown_s999_perturbedCyclesFactor δf δτ - 1 = δf + δτ + δf * δτ) ∧
+    (ringdown_s999_perturbedCyclesFactor
+       (gw250114_delta_f_220.value : ℝ) (gw250114_delta_tau_220.value : ℝ) = 5049 / 5000 ∧
+     ringdown_s999_perturbedCyclesFactor
+       (gw250114_delta_f_220.value : ℝ) (gw250114_delta_tau_220.value : ℝ) - 1 = 49 / 5000 ∧
+     (49 / 5000 : ℝ) ∈ Set.Icc (9 / 1000 : ℝ) (10 / 1000)) ∧
+    (ringdown_w5_qnmCycles (4195 / 17 : ℝ) (409 / 99000 : ℝ) = 343151 / 336600 ∧
+     (343151 / 336600 : ℝ) ∈ Set.Icc (1019 / 1000 : ℝ) (1020 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaTau220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114F220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114Tau220Test) := by
+  refine ⟨?_,
+          ⟨by norm_num [ringdown_s999_perturbedCyclesFactor, gw250114_delta_f_220,
+                        gw250114_delta_tau_220],
+           by norm_num [ringdown_s999_perturbedCyclesFactor, gw250114_delta_f_220,
+                        gw250114_delta_tau_220],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ⟨by norm_num [ringdown_w5_qnmCycles],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          gw250114DeltaF220Test_consistent,
+          gw250114DeltaTau220Test_consistent,
+          gw250114F220Test_consistent,
+          gw250114Tau220Test_consistent⟩
+  intro f_kerr tau_kerr δf δτ
+  unfold ringdown_w5_qnmCycles ringdown_s995_reconstructedObservable
+    ringdown_s999_perturbedCyclesFactor
+  constructor <;> ring
+
+/-- **Derived five-parameter Kerr null-test `χ²` sum and reduced `χ² / dof < 0.24` bound.**
+    Proves sign-inversion symmetry of `ringdown_s999_chiSqContribution`, evaluates the five
+    GW250114 Kerr null-test pull-squared contributions (`1`, `1/100`, `9/100`, `4/49`, `1/121`),
+    shows their total `χ² = 70549 / 59290 ∈ [1.189, 1.190]` and reduced `χ² / 5 ∈ [0.237, 0.238]`,
+    and certifies consistency of all five Kerr deviation tests. -/
+theorem gw250114_s999_five_parameter_chi_sq_and_dof_average_matches_derived :
+    (∀ val unc : ℚ,
+      ringdown_s999_chiSqContribution (-val) unc =
+        ringdown_s999_chiSqContribution val unc) ∧
+    (ringdown_s999_chiSqContribution
+       gw250114_delta_f_220.value gw250114_delta_f_220.uncertainty +
+     ringdown_s999_chiSqContribution
+       gw250114_delta_tau_220.value gw250114_delta_tau_220.uncertainty +
+     ringdown_s999_chiSqContribution
+       gw250114_delta_f_221.value gw250114_delta_f_221.uncertainty +
+     ringdown_s999_chiSqContribution
+       gw250114_imr_delta_mass.value gw250114_imr_delta_mass.uncertainty +
+     ringdown_s999_chiSqContribution
+       gw250114_imr_delta_spin.value gw250114_imr_delta_spin.uncertainty =
+       70549 / 59290) ∧
+    (70549 / 59290 : ℚ) ∈ Set.Icc (1189 / 1000 : ℚ) (1190 / 1000) ∧
+    ((70549 / 59290 : ℚ) / 5) ∈ Set.Icc (237 / 1000 : ℚ) (238 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaTau220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF221Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114IMRMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114IMRSpinTest) := by
+  refine ⟨?_,
+          by norm_num [ringdown_s999_chiSqContribution,
+                       gw250114_delta_f_220, gw250114_delta_tau_220, gw250114_delta_f_221,
+                       gw250114_imr_delta_mass, gw250114_imr_delta_spin],
+          by rw [Set.mem_Icc]; norm_num,
+          by rw [Set.mem_Icc]; norm_num,
+          gw250114DeltaF220Test_consistent,
+          gw250114DeltaTau220Test_consistent,
+          gw250114DeltaF221Test_consistent,
+          gw250114IMRMassTest_consistent,
+          gw250114IMRSpinTest_consistent⟩
+  intro val unc
+  unfold ringdown_s999_chiSqContribution
+  ring
+
 example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
   (gw250114_imr_mass_spin_consistency_matches_derived 62 0).1
 
@@ -820,6 +912,8 @@ example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
 #check ringdown_w12_nullPull
 #check ringdown_s995_reconstructedObservable
 #check ringdown_s995_dampingToFreqRatio
+#check ringdown_s999_perturbedCyclesFactor
+#check ringdown_s999_chiSqContribution
 #check gw250114_kerr_221_null_matches_derived
 #check gw250114_kerr_tau220_null_matches_derived
 #check gw250114_imr_mass_spin_consistency_matches_derived
@@ -830,6 +924,8 @@ example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
 #check gw250114_five_parameter_pull_and_imr_antisymmetry_matches_derived
 #check gw250114_s995_kerr_baseline_inversion_and_interval_enclosure_matches_derived
 #check gw250114_s995_damping_to_frequency_ratio_and_reciprocity_matches_derived
+#check gw250114_s999_qnm_cycles_perturbation_and_kerr_product_matches_derived
+#check gw250114_s999_five_parameter_chi_sq_and_dof_average_matches_derived
 
 assert_pure_kernel kerrFractionalDeviation_self
 assert_pure_kernel gw250114_kerr_221_null_matches_derived
@@ -842,6 +938,8 @@ assert_pure_kernel gw250114_qnm_220_quality_factor_and_fractional_precision_matc
 assert_pure_kernel gw250114_five_parameter_pull_and_imr_antisymmetry_matches_derived
 assert_pure_kernel gw250114_s995_kerr_baseline_inversion_and_interval_enclosure_matches_derived
 assert_pure_kernel gw250114_s995_damping_to_frequency_ratio_and_reciprocity_matches_derived
+assert_pure_kernel gw250114_s999_qnm_cycles_perturbation_and_kerr_product_matches_derived
+assert_pure_kernel gw250114_s999_five_parameter_chi_sq_and_dof_average_matches_derived
 
 end PhysProof
 
