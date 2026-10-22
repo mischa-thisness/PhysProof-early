@@ -513,8 +513,71 @@ theorem bd_2d_chain_per_pair_scaling_matches_derived :
     simp [bd_2d_chain_action]; norm_num
   · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
 
+/-- **2D Benincasa–Dowker quadratic layer moment and coefficient-ratio derived bridge
+    (`bd_2d_second_layer_moment_and_ratio_matches_derived`):**
+    1. The second-order layer moment `∑_{k=0}^2 k² C_k^{(2)} = 0²·2 + 1²·(-8) + 2²·8 = 24`
+       equals `4 * (bd_2d_chain_action.value : ℝ)`;
+    2. The layer ratios relative to `C₀^{(2)}` satisfy `C₁^{(2)} / C₀^{(2)} = -4` and
+       `C₂^{(2)} / C₀^{(2)} = 4`, with symmetric sum `(C₁^{(2)} + C₂^{(2)}) / C₀^{(2)} = 0`;
+    3. The positive-layer mean `(C₀^{(2)} + C₂^{(2)}) / 2 = 5` lies inside
+       `TestablePrediction.theoreticalBound (alpha := BD2DChainActionTest)` (`[0, 20]`);
+    4. Both `BD2DCoeffC1Test` and `BD2DCoeffC2Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem bd_2d_second_layer_moment_and_ratio_matches_derived :
+    (0 : ℝ) ^ 2 * bdCoefficient 2 0 + (1 : ℝ) ^ 2 * bdCoefficient 2 1 +
+      (2 : ℝ) ^ 2 * bdCoefficient 2 2 = 4 * (bd_2d_chain_action.value : ℝ) ∧
+    bdCoefficient 2 1 / bdCoefficient 2 0 = -4 ∧
+    bdCoefficient 2 2 / bdCoefficient 2 0 = 4 ∧
+    (bdCoefficient 2 0 + bdCoefficient 2 2) / 2 ∈
+      TestablePrediction.theoreticalBound (alpha := BD2DChainActionTest) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC1Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC2Test) := by
+  refine ⟨?_, ?_, ?_, ?_, bd2DCoeffC1Test_consistent, bd2DCoeffC2Test_consistent⟩
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+  · simp [bdCoefficient, bdCoefficient2d]; norm_num
+  · simp [bdCoefficient, bdCoefficient2d]; norm_num
+  · change (bdCoefficient 2 0 + bdCoefficient 2 2) / 2 ∈ Set.Icc (0 : ℝ) 20
+    simp [bdCoefficient, bdCoefficient2d]; norm_num
+
+/-- **2D Benincasa–Dowker empty-interval (`k = 0`) pair-count action helper.**
+    For a causal set with `nPairs` causally related pairs `(x, y)` all having empty
+    Alexandrov interior (`|[x, y]| - 2 = 0`, such as antichains or 2-element chains),
+    the 2D Benincasa–Dowker action sum evaluates to `nPairs * C₀^{(2)}`. -/
+noncomputable def bd2dEmptyIntervalAction (nPairs : ℝ) : ℝ :=
+  nPairs * bdCoefficient 2 0 + 0 * bdCoefficient 2 1 + 0 * bdCoefficient 2 2
+
+/-- **2D Benincasa–Dowker `n`-pair empty-interval scaling derived bridge
+    (`bd_2d_n_pair_empty_interval_scaling_matches_derived`):**
+    1. For every `nPairs : ℝ`, `bd2dEmptyIntervalAction nPairs = 2 * nPairs`;
+    2. At `nPairs = 1` (single-element causet with 1 reflexive pair), it equals
+       `(bd_2d_coeff_c0.value : ℝ) = 2`;
+    3. At `nPairs = 3` (2-element chain with 3 pairs), it equals
+       `(bd_2d_chain_action.value : ℝ) = 6`;
+    4. At `nPairs = 2` (2-element antichain with 2 reflexive pairs), it equals `4` and lies
+       inside `TestablePrediction.theoreticalBound (alpha := BD2DChainActionTest)` (`[0, 20]`),
+       paired with `BD2DCoeffC0Test` and `BD2DChainActionTest` consistency. -/
+theorem bd_2d_n_pair_empty_interval_scaling_matches_derived :
+    (∀ nPairs : ℝ, bd2dEmptyIntervalAction nPairs = 2 * nPairs) ∧
+    bd2dEmptyIntervalAction 1 = (bd_2d_coeff_c0.value : ℝ) ∧
+    bd2dEmptyIntervalAction 3 = (bd_2d_chain_action.value : ℝ) ∧
+    bd2dEmptyIntervalAction 2 ∈
+      TestablePrediction.theoreticalBound (alpha := BD2DChainActionTest) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC0Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DChainActionTest) := by
+  have hlin : ∀ nPairs : ℝ, bd2dEmptyIntervalAction nPairs = 2 * nPairs := by
+    intro nPairs
+    unfold bd2dEmptyIntervalAction
+    simp [bdCoefficient, bdCoefficient2d]
+    ring
+  refine ⟨hlin, ?_, ?_, ?_, bd2DCoeffC0Test_consistent, bd2DChainActionTest_consistent⟩
+  · rw [hlin 1]; simp [bd_2d_coeff_c0]
+  · rw [hlin 3]; simp [bd_2d_chain_action]; norm_num
+  · change bd2dEmptyIntervalAction 2 ∈ Set.Icc (0 : ℝ) 20
+    rw [hlin 2]; norm_num
+
 #check bd_2d_layer_moment_and_truncation_matches_derived
 #check bd_2d_chain_per_pair_scaling_matches_derived
+#check bd_2d_second_layer_moment_and_ratio_matches_derived
+#check bd_2d_n_pair_empty_interval_scaling_matches_derived
 
 open Lean Elab Command in
 local elab "assert_pure_kernel " id:ident : command => do
@@ -530,5 +593,8 @@ assert_pure_kernel bd_action_coefficients_table_matches_derived
 assert_pure_kernel bd_action_two_chain_pair_sum_matches_derived
 assert_pure_kernel bd_2d_layer_moment_and_truncation_matches_derived
 assert_pure_kernel bd_2d_chain_per_pair_scaling_matches_derived
+assert_pure_kernel bd_2d_second_layer_moment_and_ratio_matches_derived
+assert_pure_kernel bd_2d_n_pair_empty_interval_scaling_matches_derived
 
 end PhysProof
+

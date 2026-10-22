@@ -643,8 +643,65 @@ theorem immirzi_dreyer_abck_meissner_hierarchy_matches_derived :
   · linarith [hD.2, hA.1]
   · simp only [immirzi_meissner_2004]; linarith [hA.2]
 
+/-- **Exact `π`-free ratio of the Dreyer `SO(3)` and ABCK `SU(2)` Immirzi parameters and rational bracket
+    (`immirzi_dreyer_to_abck_exact_ratio_matches_derived`):**
+    1. Dividing `immirzi_val_dreyerGamma = ln 3 / (2π√2)` by `immirzi_val_abckGamma = ln 2 / (π√3)`
+       cancels `π` identically to yield `(√3 · ln 3) / (2√2 · ln 2)`;
+    2. Using the derived bounds `immirzi_val_dreyerGamma ∈ [0.123, 0.125]` and
+       `immirzi_val_abckGamma ∈ [0.127, 0.128]`, the ratio `γ_Dreyer / γ_ABCK` is bracketed in
+       `Set.Icc (96 / 100 : ℝ) (99 / 100)`;
+    3. `ImmirziDreyer2003Test` satisfies `TestablePrediction.isConsistent`. -/
+theorem immirzi_dreyer_to_abck_exact_ratio_matches_derived :
+    immirzi_val_dreyerGamma / immirzi_val_abckGamma =
+      (Real.sqrt 3 * Real.log 3) / (2 * Real.sqrt 2 * Real.log 2) ∧
+    immirzi_val_dreyerGamma / immirzi_val_abckGamma ∈
+      Set.Icc (96 / 100 : ℝ) (99 / 100) ∧
+    TestablePrediction.isConsistent (alpha := ImmirziDreyer2003Test) := by
+  have hhier := immirzi_dreyer_abck_meissner_hierarchy_matches_derived
+  have hD := hhier.1
+  have hA := hhier.2.1
+  refine ⟨?_, ?_, immirziDreyer2003Test_consistent⟩
+  · unfold immirzi_val_dreyerGamma immirzi_val_abckGamma
+    have hpi : (Real.pi : ℝ) ≠ 0 := Real.pi_ne_zero
+    have hs2 : (Real.sqrt 2 : ℝ) ≠ 0 := by positivity
+    have hs3 : (Real.sqrt 3 : ℝ) ≠ 0 := by positivity
+    have hln2 : (Real.log 2 : ℝ) ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
+    field_simp
+  · simp only [Set.mem_Icc] at hD hA ⊢
+    have hA_pos : (0 : ℝ) < immirzi_val_abckGamma := by linarith
+    constructor
+    · rw [le_div_iff₀ hA_pos]; linarith
+    · rw [div_le_iff₀ hA_pos]; linarith
+
+/-- **Meissner–Dreyer 1σ gap, central-value ratio, and derived difference bracket
+    (`immirzi_meissner_dreyer_gap_and_ratio_matches_derived`):**
+    1. The 1σ inter-method separation `(γ_M - σ_M) - (γ_D + σ_D)` equals `11369 / 100000` (`0.11369`);
+    2. The central-value ratio `immirzi_meissner_2004.value / immirzi_dreyer_2003.value = 23753 / 12364`
+       lies in `Set.Icc (192 / 100 : ℚ) (193 / 100)`;
+    3. The difference `(immirzi_meissner_2004.value : ℝ) - immirzi_val_dreyerGamma` lies in
+       `Set.Icc (112 / 1000 : ℝ) (115 / 1000)`, paired with `ImmirziMeissner2004Test` consistency. -/
+theorem immirzi_meissner_dreyer_gap_and_ratio_matches_derived :
+    (immirzi_meissner_2004.value - immirzi_meissner_2004.uncertainty) -
+      (immirzi_dreyer_2003.value + immirzi_dreyer_2003.uncertainty) =
+      (11369 / 100000 : ℚ) ∧
+    immirzi_meissner_2004.value / immirzi_dreyer_2003.value ∈
+      Set.Icc (192 / 100 : ℚ) (193 / 100) ∧
+    (immirzi_meissner_2004.value : ℝ) - immirzi_val_dreyerGamma ∈
+      Set.Icc (112 / 1000 : ℝ) (115 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := ImmirziMeissner2004Test) := by
+  have hD := immirzi_dreyer_abck_meissner_hierarchy_matches_derived.1
+  refine ⟨?_, ?_, ?_, immirziMeissner2004Test_consistent⟩
+  · simp [immirzi_meissner_2004, immirzi_dreyer_2003]; norm_num
+  · simp [immirzi_meissner_2004, immirzi_dreyer_2003, Set.mem_Icc]; norm_num
+  · simp only [Set.mem_Icc] at hD ⊢
+    simp only [immirzi_meissner_2004]
+    push_cast
+    constructor <;> linarith
+
 #check immirzi_lqg_area_entropy_matching_matches_derived
 #check immirzi_dreyer_abck_meissner_hierarchy_matches_derived
+#check immirzi_dreyer_to_abck_exact_ratio_matches_derived
+#check immirzi_meissner_dreyer_gap_and_ratio_matches_derived
 
 open Lean Elab Command in
 local elab "assert_pure_kernel " id:ident : command => do
@@ -660,5 +717,8 @@ assert_pure_kernel immirzi_val_abck_dreyer_band_matches_derived
 assert_pure_kernel immirzi_val_disjoint_qnm_vs_meissner_matches_derived
 assert_pure_kernel immirzi_lqg_area_entropy_matching_matches_derived
 assert_pure_kernel immirzi_dreyer_abck_meissner_hierarchy_matches_derived
+assert_pure_kernel immirzi_dreyer_to_abck_exact_ratio_matches_derived
+assert_pure_kernel immirzi_meissner_dreyer_gap_and_ratio_matches_derived
 
 end PhysProof
+

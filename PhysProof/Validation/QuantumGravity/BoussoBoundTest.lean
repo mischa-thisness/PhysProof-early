@@ -835,13 +835,84 @@ theorem bousso_universe_entropy_headroom_matches_derived :
           universe_entropy_egan_lineweaver_log10]
     norm_num
 
+/-- **Hawking black-hole merger entropy superadditivity and quadratic mass scaling derived bridge
+    (`bousso_hawking_merger_superadditivity_and_scaling_matches_derived`):**
+    1. Both `bekensteinHawkingEntropy (k * M)` and `schwarzschildHorizonArea (k * M)` scale
+       quadratically as `k²` for all `k M : ℝ`;
+    2. For any two black holes of masses `M₁, M₂ : ℝ`, the Hawking merger entropy excess
+       `S_BH(M₁ + M₂) - (S_BH(M₁) + S_BH(M₂))` equals `8 * Real.pi * M₁ * M₂`;
+    3. For an equal-mass merger (`M₁ = M₂ = 1`), the final-to-initial entropy ratio
+       `S_BH(1 + 1) / (S_BH(1) + S_BH(1))` equals `2 * (schwarzschild_bousso_saturation_ratio.value : ℝ)`,
+       and `SchwarzschildBoussoSaturationTest` is consistent. -/
+theorem bousso_hawking_merger_superadditivity_and_scaling_matches_derived :
+    (∀ k M : ℝ, bekensteinHawkingEntropy (k * M) = k ^ 2 * bekensteinHawkingEntropy M) ∧
+    (∀ k M : ℝ, schwarzschildHorizonArea (k * M) = k ^ 2 * schwarzschildHorizonArea M) ∧
+    (∀ M₁ M₂ : ℝ,
+      bekensteinHawkingEntropy (M₁ + M₂) -
+        (bekensteinHawkingEntropy M₁ + bekensteinHawkingEntropy M₂) =
+        8 * Real.pi * M₁ * M₂) ∧
+    bekensteinHawkingEntropy (1 + 1) /
+      (bekensteinHawkingEntropy 1 + bekensteinHawkingEntropy 1) =
+      2 * (schwarzschild_bousso_saturation_ratio.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := SchwarzschildBoussoSaturationTest) := by
+  refine ⟨?_, ?_, ?_, ?_, schwarzschildBoussoSaturationTest_consistent⟩
+  · intro k M; unfold bekensteinHawkingEntropy; ring
+  · intro k M; unfold schwarzschildHorizonArea schwarzschildRadius; ring
+  · intro M₁ M₂; unfold bekensteinHawkingEntropy; ring
+  · unfold bekensteinHawkingEntropy
+    rw [schwarzschild_bousso_saturation_ratio_value]
+    have hpi : (8 * Real.pi : ℝ) ≠ 0 := mul_ne_zero (by norm_num) Real.pi_ne_zero
+    calc 4 * Real.pi * (1 + 1 : ℝ) ^ 2 / (4 * Real.pi * 1 ^ 2 + 4 * Real.pi * 1 ^ 2)
+        = 2 * (8 * Real.pi) / (8 * Real.pi) := by ring
+      _ = 2 * 1 := by rw [mul_div_assoc, div_self hpi]
+
+/-- **Non-SMBH cosmic entropy complement (`0.7%`) and de Sitter log₁₀ headroom bracket derived bridge
+    (`bousso_smbh_non_bh_complement_and_dS_gap_matches_derived`):**
+    1. The central non-SMBH entropy fraction `1 - (smbh_entropy_dominance_fraction.value : ℝ)`
+       equals `7 / 1000`, and for every `x ∈ smbh_entropy_dominance_fraction.interval`,
+       `1 - x ∈ Set.Icc (2 / 1000 : ℝ) (12 / 1000)`;
+    2. The central SMBH-to-non-SMBH entropy ratio `f / (1 - f) = 993 / 7` lies in
+       `Set.Icc (141 : ℝ) 142`;
+    3. The derived Gibbons–Hawking de Sitter log₁₀ headroom over the Egan–Lineweaver central
+       entropy `Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) - (universe_entropy_egan_lineweaver_log10.value : ℝ)`
+       lies in `Set.Icc (1751 / 100 : ℝ) (1851 / 100)`, paired with
+       `SmbhEntropyDominanceTest` and `CosmicHorizonBoussoBoundTest` consistency. -/
+theorem bousso_smbh_non_bh_complement_and_dS_gap_matches_derived :
+    1 - (smbh_entropy_dominance_fraction.value : ℝ) = 7 / 1000 ∧
+    (∀ x ∈ smbh_entropy_dominance_fraction.interval,
+      1 - x ∈ Set.Icc (2 / 1000 : ℝ) (12 / 1000)) ∧
+    (smbh_entropy_dominance_fraction.value : ℝ) /
+      (1 - (smbh_entropy_dominance_fraction.value : ℝ)) ∈ Set.Icc (141 : ℝ) 142 ∧
+    Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) -
+      (universe_entropy_egan_lineweaver_log10.value : ℝ) ∈
+      Set.Icc (1751 / 100 : ℝ) (1851 / 100) ∧
+    TestablePrediction.isConsistent (alpha := SmbhEntropyDominanceTest) ∧
+    TestablePrediction.isConsistent (alpha := CosmicHorizonBoussoBoundTest) := by
+  have hdS := cosmic_horizon_dS_log10_in_unit_band
+  refine ⟨?_, ?_, ?_, ?_,
+    smbhEntropyDominanceTest_consistent,
+    cosmicHorizonBoussoBoundTest_consistent⟩
+  · simp [smbh_entropy_dominance_fraction]; norm_num
+  · intro x hx
+    simp only [Measurement.interval, smbh_entropy_dominance_fraction, Set.mem_Icc] at hx ⊢
+    constructor <;> linarith
+  · simp [smbh_entropy_dominance_fraction, Set.mem_Icc]; norm_num
+  · simp only [Set.mem_Icc] at hdS ⊢
+    simp only [universe_entropy_egan_lineweaver_log10]
+    constructor <;> linarith
+
 #check bousso_bekenstein_astro_smbh_saturation_matches_derived
 #check bousso_universe_entropy_headroom_matches_derived
+#check bousso_hawking_merger_superadditivity_and_scaling_matches_derived
+#check bousso_smbh_non_bh_complement_and_dS_gap_matches_derived
 
 assert_pure_kernel schwarzschild_bousso_saturation_ratio_matches_derived
 assert_pure_kernel cosmic_horizon_bousso_bound_log10_matches_derived
 assert_pure_kernel cosmic_horizon_bousso_bound_log10_matches_derived_tight
 assert_pure_kernel bousso_bekenstein_astro_smbh_saturation_matches_derived
 assert_pure_kernel bousso_universe_entropy_headroom_matches_derived
+assert_pure_kernel bousso_hawking_merger_superadditivity_and_scaling_matches_derived
+assert_pure_kernel bousso_smbh_non_bh_complement_and_dS_gap_matches_derived
 
 end PhysProof
+
