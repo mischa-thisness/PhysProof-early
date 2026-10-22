@@ -22,3 +22,6 @@ No canonical checkout edits, global lifecycle, source census manipulation,
 main integration or publication was performed by this worker. Existing
 ScalarField statements were not touched. Parent owns the subsequent adapter
 and any actual axiom-retirement claim.
+
+Source checkpoint: a28efc220152a551df2e6b37e8580d4965013f7b. Independent physics-agent review
+passed the exact source and final receipt; see independent-review.json.
