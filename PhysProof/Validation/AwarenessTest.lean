@@ -880,6 +880,75 @@ theorem aware_val_w15_A2_A4_worst_corner_and_budget_headroom_matches_derived :
     awarenessA2Test_consistent,
     awarenessA4Test_consistent⟩
 
+/-- **A3 binary Shannon capacity (`2^1 = 2`), unpopulated-to-populated taxonomy ratio (`3/2`), and A1–A4 taxonomy partition derived bridge
+    (`aware_val_w20_A3_shannon_capacity_and_taxonomy_ratio_matches_derived`):**
+    1. The populated classifier range cardinality `(Set.range Awareness.classifyProofKindClassifier.classify).ncard = 2 = 2 ^ 1`
+       carries exact 1-bit binary decision capacity, and the ratio of unpopulated (`3`) to populated (`2`)
+       `ProofKind` variants equals `3 / 2 ∈ [1.49, 1.51]`;
+    2. The sum of the measured A3 bucket count (`2`) and A4 error budget (`3`) equals the total
+       `ProofKind` taxonomy size `(Set.univ : Set Awareness.ProofKind).ncard = 5`, while the A1 witness
+       length `0` has `1000` margin below the `AwarenessA1Test` upper cap;
+    3. Both `AwarenessA1Test` and `AwarenessA3Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem aware_val_w20_A3_shannon_capacity_and_taxonomy_ratio_matches_derived :
+    (Set.range Awareness.classifyProofKindClassifier.classify).ncard = 2 ^ 1 ∧
+    (((Set.range Awareness.classifyProofKindClassifier.classify)ᶜ).ncard : ℝ) /
+      ((Set.range Awareness.classifyProofKindClassifier.classify).ncard : ℝ) = 3 / 2 ∧
+    (((Set.range Awareness.classifyProofKindClassifier.classify)ᶜ).ncard : ℝ) /
+      ((Set.range Awareness.classifyProofKindClassifier.classify).ncard : ℝ) ∈
+      Set.Icc (149 / 100 : ℝ) (151 / 100) ∧
+    (awareness_A3_classifier_buckets.value : ℝ) + (awareness_A4_error_budget.value : ℝ) =
+      ((Set.univ : Set Awareness.ProofKind).ncard : ℝ) ∧
+    1000 - (awareness_A1_witness_length.value + awareness_A1_witness_length.uncertainty) = 1000 ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA1Test) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA3Test) := by
+  have hpop := awareness_A3_matches_derived.1
+  have hunpop := aware_val_A3_populated_vs_unpopulated_taxonomy_matches_derived.2.1
+  have huniv := awareness_A3_band_matches_taxonomy.1
+  refine ⟨by rw [hpop]; norm_num, ?_, ?_, ?_, ?_, awarenessA1Test_consistent, awarenessA3Test_consistent⟩
+  · rw [hunpop, hpop]; norm_num
+  · rw [hunpop, hpop, Set.mem_Icc]; norm_num
+  · rw [huniv]; simp [awareness_A3_classifier_buckets, awareness_A4_error_budget]; norm_num
+  · simp [awareness_A1_witness_length]
+
+/-- **A2 paper open-bound `(0, 500] K` endpoint margins & A4 fractional headroom (`70%`) derived bridge
+    (`aware_val_w20_A2_paper_open_margin_and_A4_relative_headroom_matches_derived`):**
+    1. Across the entire 1σ thermal interval `T ∈ awareness_A2_temperature.interval` (`[290, 300] K`),
+       `T ∈ Set.Ioc (0 : ℝ) 500`, with lower Landauer margin `T ≥ 290 K` and upper cap margin
+       `500 - T ≥ 200 K`, and midpoint `(290 + 300) / 2 = Awareness.physproofSystem.P.temperature`;
+    2. The fractional A4 headroom `(10 - awareness_A4_error_budget.value) / 10 = 7 / 10` (`70%`)
+       and utilization `awareness_A4_error_budget.value / 10 = 3 / 10` (`30%`) sum to `1`,
+       while `¬ awareness_A4_error_budget.consistentWith (Set.Ici (10 : ℝ))` falsifies budgets `≥ 10%`;
+    3. Both `AwarenessA2Test` and `AwarenessA4Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem aware_val_w20_A2_paper_open_margin_and_A4_relative_headroom_matches_derived :
+    awareness_A2_temperature.consistentWith (Set.Ioc (0 : ℝ) 500) ∧
+    (∀ T ∈ awareness_A2_temperature.interval,
+      (290 : ℝ) ≤ T ∧ (200 : ℝ) ≤ 500 - T) ∧
+    (((awareness_A2_temperature.value : ℝ) - awareness_A2_temperature.uncertainty) +
+      ((awareness_A2_temperature.value : ℝ) + awareness_A2_temperature.uncertainty)) / 2 =
+      Awareness.physproofSystem.P.temperature ∧
+    (10 - (awareness_A4_error_budget.value : ℝ)) / 10 = 7 / 10 ∧
+    (awareness_A4_error_budget.value : ℝ) / 10 +
+      (10 - (awareness_A4_error_budget.value : ℝ)) / 10 = 1 ∧
+    ¬ awareness_A4_error_budget.consistentWith (Set.Ici (10 : ℝ)) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA2Test) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA4Test) := by
+  refine ⟨awarenessA2Test_consistent_paper_bound, ?_, ?_, ?_, ?_, ?_,
+    awarenessA2Test_consistent, awarenessA4Test_consistent⟩
+  · intro T hT
+    simp only [Measurement.interval, awareness_A2_temperature, Set.mem_Icc] at hT
+    push_cast at hT
+    exact ⟨by linarith [hT.1], by linarith [hT.2]⟩
+  · rw [aware_val_A2_A4_capstone_matches_derived.1]
+    simp [awareness_A2_temperature]
+  · simp [awareness_A4_error_budget]; norm_num
+  · simp [awareness_A4_error_budget]; norm_num
+  · intro hc
+    have hmem : (awareness_A4_error_budget.value : ℝ) ∈ awareness_A4_error_budget.interval := by
+      simp [Measurement.interval, awareness_A4_error_budget]
+    have hge := hc hmem
+    simp [Set.mem_Ici, awareness_A4_error_budget] at hge
+    linarith
+
 #check aware_val_A1_closure_witness_matches_derived
 #check aware_val_A2_A4_capstone_matches_derived
 #check aware_val_A3_classifier_taxonomy_matches_derived
@@ -888,6 +957,8 @@ theorem aware_val_w15_A2_A4_worst_corner_and_budget_headroom_matches_derived :
 #check aware_val_A2_A4_margin_and_monotonicity_matches_derived
 #check aware_val_w15_A1_A3_dichotomy_and_unpopulated_fraction_matches_derived
 #check aware_val_w15_A2_A4_worst_corner_and_budget_headroom_matches_derived
+#check aware_val_w20_A3_shannon_capacity_and_taxonomy_ratio_matches_derived
+#check aware_val_w20_A2_paper_open_margin_and_A4_relative_headroom_matches_derived
 assert_pure_kernel awareness_A3_matches_derived
 assert_pure_kernel aware_val_A1_closure_witness_matches_derived
 assert_pure_kernel aware_val_A2_A4_capstone_matches_derived
@@ -897,6 +968,9 @@ assert_pure_kernel aware_val_A3_populated_vs_unpopulated_taxonomy_matches_derive
 assert_pure_kernel aware_val_A2_A4_margin_and_monotonicity_matches_derived
 assert_pure_kernel aware_val_w15_A1_A3_dichotomy_and_unpopulated_fraction_matches_derived
 assert_pure_kernel aware_val_w15_A2_A4_worst_corner_and_budget_headroom_matches_derived
+assert_pure_kernel aware_val_w20_A3_shannon_capacity_and_taxonomy_ratio_matches_derived
+assert_pure_kernel aware_val_w20_A2_paper_open_margin_and_A4_relative_headroom_matches_derived
 
 end PhysProof
+
 

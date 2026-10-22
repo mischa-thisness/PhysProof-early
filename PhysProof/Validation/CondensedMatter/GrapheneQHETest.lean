@@ -1041,18 +1041,136 @@ theorem gqhe_w15_bilayer_harmonic_interleaving_and_sdh_duality_matches_derived :
     rintro ⟨_, hhi⟩
     linarith [hpi_lo]
 
+/-! ## Session 998: Single-valley zero-mode conductance, three-plateau resistance sum, and bilayer–monolayer conductance shift / Berry residual derived bridges -/
+
+/-- **Single spin-valley Dirac Hall conductance**
+    `σ_xy^{(1)}(N) = gqhe_w7_diracHallConductance N / 4 = (N + 1/2) / R_K` (in `Ω⁻¹`),
+    isolating the half-integer `1/2` zero-mode contribution per Dirac cone. -/
+noncomputable def gqhe_w20_singleValleySpinConductance (N : ℕ) : ℝ :=
+  gqhe_w7_diracHallConductance N / 4
+
+/-- **Bilayer graphene fourfold-degenerate Hall conductance**
+    `σ_xy^{BLG}(N) = 4(N + 1) / R_K` (in `Ω⁻¹`, Novoselov et al., Nature Phys. 2, 177, 2006). -/
+noncomputable def gqhe_w20_bilayerHallConductance (N : ℕ) : ℝ :=
+  (4 * ((N : ℝ) + 1)) / (graphene_qhe_rk_ohm : ℝ)
+
+/-- **Dirac resistance–conductance reciprocity, single-valley `N + 1/2` zero-mode shift, and three-plateau (`ν = 2, 6, 10`) sum rule derived bridge
+    (`gqhe_w20_dirac_resistance_conductance_reciprocity_and_three_plateau_sum_matches_derived`):**
+    1. For every Landau index `N : ℕ`, `graphene_qhe_diracHallResistance N * gqhe_w7_diracHallConductance N = 1`
+       and `gqhe_w20_singleValleySpinConductance N * (graphene_qhe_rk_ohm : ℝ) = (N : ℝ) + 1 / 2`;
+    2. The sum of the first three Dirac Hall conductances (`N = 0, 1, 2`, i.e. `ν = 2, 6, 10`)
+       equals `3 * gqhe_w7_diracHallConductance 1 = 18 / (graphene_qhe_rk_ohm : ℝ)`;
+    3. The sum of the first three Dirac Hall resistances equals `(23 / 30) * (graphene_qhe_rk_ohm : ℝ)`,
+       which matches the measured three-plateau sum
+       `(graphene_rxy_nu2.value : ℝ) + (graphene_rxy_nu6.value : ℝ) + (graphene_rxy_nu10.value : ℝ)`
+       within `5 / 1000 Ω`;
+    4. `GrapheneRxyNu2Test`, `GrapheneRxyNu6Test`, and `GrapheneRxyNu10Test` all satisfy
+       `TestablePrediction.isConsistent`. -/
+theorem gqhe_w20_dirac_resistance_conductance_reciprocity_and_three_plateau_sum_matches_derived :
+    (∀ N : ℕ,
+      graphene_qhe_diracHallResistance N * gqhe_w7_diracHallConductance N = 1 ∧
+      gqhe_w20_singleValleySpinConductance N * (graphene_qhe_rk_ohm : ℝ) = (N : ℝ) + 1 / 2) ∧
+    gqhe_w7_diracHallConductance 0 + gqhe_w7_diracHallConductance 1 +
+      gqhe_w7_diracHallConductance 2 = 3 * gqhe_w7_diracHallConductance 1 ∧
+    graphene_qhe_diracHallResistance 0 + graphene_qhe_diracHallResistance 1 +
+      graphene_qhe_diracHallResistance 2 = (23 / 30 : ℝ) * (graphene_qhe_rk_ohm : ℝ) ∧
+    |((graphene_rxy_nu2.value : ℝ) + (graphene_rxy_nu6.value : ℝ) + (graphene_rxy_nu10.value : ℝ)) -
+      (graphene_qhe_diracHallResistance 0 + graphene_qhe_diracHallResistance 1 +
+        graphene_qhe_diracHallResistance 2)| ≤ 5 / 1000 ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu2Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu6Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu10Test) := by
+  have hrk_ne : (graphene_qhe_rk_ohm : ℝ) ≠ 0 := by
+    unfold graphene_qhe_rk_ohm; norm_num
+  refine ⟨?_, ?_, ?_, ?_,
+    graphene_rxy_nu2_consistent, graphene_rxy_nu6_consistent, graphene_rxy_nu10_consistent⟩
+  · intro N
+    have hnu_ne : (4 * (N : ℝ) + 2) ≠ 0 := by positivity
+    unfold graphene_qhe_diracHallResistance gqhe_w20_singleValleySpinConductance
+      gqhe_w7_diracHallConductance gqhe_w7_diracFillingFactor
+    constructor
+    · field_simp [hrk_ne, hnu_ne]
+    · field_simp [hrk_ne]; ring
+  · unfold gqhe_w7_diracHallConductance gqhe_w7_diracFillingFactor
+    push_cast; ring
+  · unfold graphene_qhe_diracHallResistance
+    push_cast; ring
+  · unfold graphene_qhe_diracHallResistance graphene_qhe_rk_ohm
+    simp only [graphene_rxy_nu2, graphene_rxy_nu6, graphene_rxy_nu10]
+    push_cast
+    rw [abs_le]
+    constructor <;> norm_num
+
+/-- **Bilayer–monolayer `2 e²/h` zero-mode conductance offset & sub-milliradian Berry-phase residual derived bridge
+    (`gqhe_w20_bilayer_conductance_ladder_and_berry_phase_residual_matches_derived`):**
+    1. For every Landau index `N : ℕ`, `gqhe_w7_bilayerHallResistance N * gqhe_w20_bilayerHallConductance N = 1`,
+       the bilayer conductance step is `gqhe_w20_bilayerHallConductance (N + 1) - gqhe_w20_bilayerHallConductance N = 4 / (graphene_qhe_rk_ohm : ℝ)`,
+       and the bilayer-to-monolayer zero-mode offset is `gqhe_w20_bilayerHallConductance N - gqhe_w7_diracHallConductance N = 2 / (graphene_qhe_rk_ohm : ℝ) = gqhe_w7_diracHallConductance 0`;
+    2. The Dirac-point Berry-phase residual satisfies `|Real.pi - (graphene_berry_phase.value : ℝ)| ≤ 3 / 10 ^ 6`
+       (at most `3 × 10⁻³` of the `1 / 1000` measurement uncertainty) and
+       `|gqhe_w12_berryPhaseNormalized (graphene_berry_phase.value : ℝ) - 1| ≤ 1 / 10 ^ 6`;
+    3. All four `TestablePrediction` instances (`GrapheneRxyNu2Test`, `GrapheneRxyNu6Test`,
+       `GrapheneRxyNu10Test`, `GrapheneBerryPhaseTest`) satisfy `TestablePrediction.isConsistent`. -/
+theorem gqhe_w20_bilayer_conductance_ladder_and_berry_phase_residual_matches_derived :
+    (∀ N : ℕ,
+      gqhe_w7_bilayerHallResistance N * gqhe_w20_bilayerHallConductance N = 1 ∧
+      gqhe_w20_bilayerHallConductance (N + 1) - gqhe_w20_bilayerHallConductance N =
+        4 / (graphene_qhe_rk_ohm : ℝ) ∧
+      gqhe_w20_bilayerHallConductance N - gqhe_w7_diracHallConductance N =
+        gqhe_w7_diracHallConductance 0) ∧
+    |Real.pi - (graphene_berry_phase.value : ℝ)| ≤ 3 / 10 ^ 6 ∧
+    |gqhe_w12_berryPhaseNormalized (graphene_berry_phase.value : ℝ) - 1| ≤ 1 / 10 ^ 6 ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu2Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu6Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu10Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneBerryPhaseTest) := by
+  have hrk_ne : (graphene_qhe_rk_ohm : ℝ) ≠ 0 := by
+    unfold graphene_qhe_rk_ohm; norm_num
+  have hpi_lo := Real.pi_gt_d6
+  have hpi_hi := Real.pi_lt_d6
+  have hpi_pos : (0 : ℝ) < Real.pi := Real.pi_pos
+  refine ⟨?_, ?_, ?_,
+    graphene_rxy_nu2_consistent, graphene_rxy_nu6_consistent,
+    graphene_rxy_nu10_consistent, graphene_berry_phase_consistent⟩
+  · intro N
+    have hbl_ne : (4 * ((N : ℝ) + 1)) ≠ 0 := by positivity
+    unfold gqhe_w7_bilayerHallResistance gqhe_w20_bilayerHallConductance
+      gqhe_w7_diracHallConductance gqhe_w7_diracFillingFactor
+    push_cast
+    refine ⟨by field_simp [hrk_ne, hbl_ne], by ring, by ring⟩
+  · simp only [graphene_berry_phase]
+    push_cast
+    rw [abs_le]
+    constructor <;> linarith [hpi_lo, hpi_hi]
+  · unfold gqhe_w12_berryPhaseNormalized
+    simp only [graphene_berry_phase]
+    push_cast
+    rw [abs_le]
+    constructor
+    · rw [le_sub_iff_add_le, le_div_iff₀ hpi_pos]
+      linarith [hpi_hi]
+    · rw [sub_le_iff_le_add, div_le_iff₀ hpi_pos]
+      linarith [hpi_lo]
+
 example : gqhe_w12_plateauStepDrop 0 = 5 * gqhe_w12_plateauStepDrop 1 :=
   gqhe_w12_harmonic_sum_rule_and_berry_half_integer_matches_derived.2.1
 
 example : gqhe_w12_berryPhaseNormalized Real.pi = 1 :=
   gqhe_w12_harmonic_sum_rule_and_berry_half_integer_matches_derived.2.2.1
 
+example : (graphene_qhe_diracHallResistance 0 * gqhe_w7_diracHallConductance 0) = 1 :=
+  (gqhe_w20_dirac_resistance_conductance_reciprocity_and_three_plateau_sum_matches_derived.1 0).1
+
 #check gqhe_w12_plateauStepDrop
 #check gqhe_w12_berryPhaseNormalized
+#check gqhe_w20_singleValleySpinConductance
+#check gqhe_w20_bilayerHallConductance
 #check gqhe_w12_plateau_step_drops_and_harmonic_linearity_matches_derived
 #check gqhe_w12_harmonic_sum_rule_and_berry_half_integer_matches_derived
 #check gqhe_w15_two_step_telescoping_and_filling_invariants_matches_derived
 #check gqhe_w15_bilayer_harmonic_interleaving_and_sdh_duality_matches_derived
+#check gqhe_w20_dirac_resistance_conductance_reciprocity_and_three_plateau_sum_matches_derived
+#check gqhe_w20_bilayer_conductance_ladder_and_berry_phase_residual_matches_derived
 
 assert_pure_kernel graphene_berry_phase_matches_derived
 assert_pure_kernel graphene_qhe_dirac_plateaus_matches_derived
@@ -1063,6 +1181,9 @@ assert_pure_kernel gqhe_w12_plateau_step_drops_and_harmonic_linearity_matches_de
 assert_pure_kernel gqhe_w12_harmonic_sum_rule_and_berry_half_integer_matches_derived
 assert_pure_kernel gqhe_w15_two_step_telescoping_and_filling_invariants_matches_derived
 assert_pure_kernel gqhe_w15_bilayer_harmonic_interleaving_and_sdh_duality_matches_derived
+assert_pure_kernel gqhe_w20_dirac_resistance_conductance_reciprocity_and_three_plateau_sum_matches_derived
+assert_pure_kernel gqhe_w20_bilayer_conductance_ladder_and_berry_phase_residual_matches_derived
 
 end PhysProof
+
 
