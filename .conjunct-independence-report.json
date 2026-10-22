@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T10:31:55.004677+00:00",
+  "generated": "2026-10-22T11:27:48.451601+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -14765,6 +14765,54 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "hspec_w18_ionization_recoil_shift_and_codata_agreement_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "line": 797,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        "rydbergEnergy_eV",
+        null,
+        "rydbergEnergy_eV",
+        null,
+        "ionization_reducedMass_eV",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 6,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 4,
+          "text_i": "rydbergEnergy_eV - ionization_reducedMass_eV = rydbergEnergy_eV * (1 - reducedMassFactor)",
+          "text_j": "ionization_reducedMass_eV - ionization_reducedMass_codata_eV < 7 / 10 ^ 6",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`ionization_reducedMass_eV` (conjunct 5) is defined in this file and its body mentions `rydbergEnergy_eV` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 4,
+          "text_i": "rydbergEnergy_eV - ionization_reducedMass_eV < 75 / 10000",
+          "text_j": "ionization_reducedMass_eV - ionization_reducedMass_codata_eV < 7 / 10 ^ 6",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`ionization_reducedMass_eV` (conjunct 5) is defined in this file and its body mentions `rydbergEnergy_eV` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "lamb_shift_one_loop_window_matches_derived",
       "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
       "line": 501,
@@ -18194,15 +18242,15 @@
   ],
   "stats": {
     "files_scanned": 872,
-    "declarations_scanned": 24541,
+    "declarations_scanned": 24605,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 1583,
-    "theorem_conjunctions_flagged": 116,
+    "theorem_conjunctions_seen": 1645,
+    "theorem_conjunctions_flagged": 117,
     "instance_duplicate_components": 57,
-    "total_findings": 184
+    "total_findings": 185
   }
 }
