@@ -10,12 +10,14 @@ function mat4Identity() {
   return m;
 }
 
-function mat4Perspective(fovRad, aspect, near, far) {
+function mat4Perspective(fovRad, aspect, near, far, ndcShiftX = 0, ndcShiftY = 0) {
   const f = 1.0 / Math.tan(fovRad / 2);
   const nf = 1 / (near - far);
   const m = new Float32Array(16);
   m[0] = f / aspect;
   m[5] = f;
+  m[8] = -ndcShiftX;
+  m[9] = -ndcShiftY;
   m[10] = (far + near) * nf;
   m[11] = -1;
   m[14] = 2 * far * near * nf;
@@ -326,7 +328,7 @@ export function createArgonGL3D(canvas, physicsKernel) {
     antialias: true,
     alpha: false,
     powerPreference: 'high-performance',
-    preserveDrawingBuffer: false
+    preserveDrawingBuffer: true
   });
   if (!gl) {
     throw new Error('WebGL2 is required for PhysProof-Argon 3D Cosmos.');
@@ -339,8 +341,8 @@ export function createArgonGL3D(canvas, physicsKernel) {
   // Empty VAO for full-screen background pass
   const bgVao = gl.createVertexArray();
 
-  // Instanced sphere VAO
-  const sphereMesh = createSphereMesh(8, 12);
+  // Instanced sphere VAO (5x8 tessellation cuts vertex count by 2.4x while preserving smooth shading)
+  const sphereMesh = createSphereMesh(5, 8);
   const nodeVao = gl.createVertexArray();
   gl.bindVertexArray(nodeVao);
 
@@ -417,6 +419,10 @@ export function createArgonGL3D(canvas, physicsKernel) {
     goalTargetX: 0,
     goalTargetY: 0.04,
     goalTargetZ: 0,
+    ndcShiftX: 0,
+    ndcShiftY: 0,
+    goalNdcShiftX: 0,
+    goalNdcShiftY: 0,
     autoOrbit: true,
     autoOrbitSpeed: 0.055,
     fov: (48 * Math.PI) / 180,
@@ -506,15 +512,15 @@ export function createArgonGL3D(canvas, physicsKernel) {
 
     // 2. Milestone Dependency Graph & Module Backbone Edges
     if (backboneEdges && backboneEdges.length) {
-      const { posX, posY, posZ } = physicsKernel.views;
+      const { targetX, targetY, targetZ } = physicsKernel.views;
       for (let i = 0; i < backboneEdges.length; i++) {
         const e = backboneEdges[i];
         const u = e.u, w = e.v;
         if (u < 0 || w < 0 || u >= bodyCount || w >= bodyCount) continue;
         v = pushCurvedArc(
           v,
-          posX[u], posY[u], posZ[u],
-          posX[w], posY[w], posZ[w],
+          targetX[u], targetY[u], targetZ[u],
+          targetX[w], targetY[w], targetZ[w],
           e.lift || 0.06,
           e.r || 0.25, e.g || 0.58, e.b || 0.88, e.a || 0.24,
           4
@@ -600,6 +606,8 @@ export function createArgonGL3D(canvas, physicsKernel) {
     camera.targetX += (camera.goalTargetX - camera.targetX) * lerp;
     camera.targetY += (camera.goalTargetY - camera.targetY) * lerp;
     camera.targetZ += (camera.goalTargetZ - camera.targetZ) * lerp;
+    camera.ndcShiftX += (camera.goalNdcShiftX - camera.ndcShiftX) * lerp;
+    camera.ndcShiftY += (camera.goalNdcShiftY - camera.ndcShiftY) * lerp;
 
     const cp = Math.cos(camera.pitch);
     const sp = Math.sin(camera.pitch);
@@ -610,8 +618,8 @@ export function createArgonGL3D(canvas, physicsKernel) {
     camera.eye[1] = camera.targetY + camera.distance * sp;
     camera.eye[2] = camera.targetZ + camera.distance * cp * cy;
 
-    const aspect = Math.max(canvas.width, 1) / Math.max(canvas.height, 1);
-    camera.projMat = mat4Perspective(camera.fov, aspect, camera.near, camera.far);
+    const aspect = Math.max(window.innerWidth || canvas.width, 1) / Math.max(window.innerHeight || canvas.height, 1);
+    camera.projMat = mat4Perspective(camera.fov, aspect, camera.near, camera.far, camera.ndcShiftX, camera.ndcShiftY);
     camera.viewMat = mat4LookAt(camera.eye, [camera.targetX, camera.targetY, camera.targetZ], [0, 1, 0]);
     camera.viewProjMat = mat4Multiply(camera.projMat, camera.viewMat);
   }
@@ -625,9 +633,9 @@ export function createArgonGL3D(canvas, physicsKernel) {
     if (cw <= 0.05) return null;
     const ndcX = cx / cw;
     const ndcY = cy / cw;
-    const dpr = window.devicePixelRatio || 1;
-    const w = canvas.width / dpr;
-    const h = canvas.height / dpr;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth || (canvas.width / dpr);
+    const h = window.innerHeight || (canvas.height / dpr);
     return {
       x: (ndcX * 0.5 + 0.5) * w,
       y: (1.0 - (ndcY * 0.5 + 0.5)) * h,
@@ -638,8 +646,8 @@ export function createArgonGL3D(canvas, physicsKernel) {
 
   function screenToRay(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
-    const nx = ((clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
-    const ny = 1 - ((clientY - rect.top) / Math.max(rect.height, 1)) * 2;
+    const nx = (((clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1) - (camera.ndcShiftX || 0);
+    const ny = (1 - ((clientY - rect.top) / Math.max(rect.height, 1)) * 2) - (camera.ndcShiftY || 0);
 
     const aspect = Math.max(rect.width, 1) / Math.max(rect.height, 1);
     const tanHalfFov = Math.tan(camera.fov * 0.5);
@@ -665,6 +673,13 @@ export function createArgonGL3D(canvas, physicsKernel) {
   }
 
   function renderFrame(timeSec, dt) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetW = Math.max(1, Math.floor((window.innerWidth || 1280) * dpr));
+    const targetH = Math.max(1, Math.floor((window.innerHeight || 800) * dpr));
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
     updateCamera(dt);
 
     const { posX, posY, posZ, radius, energy, visible } = physicsKernel.views;
@@ -748,6 +763,15 @@ export function createArgonGL3D(canvas, physicsKernel) {
     },
     getBodyCount() {
       return bodyCount;
+    },
+    setViewportCenterOffset(shiftX = 0, shiftY = 0, snap = false) {
+      camera.goalNdcShiftX = Math.max(-0.55, Math.min(0.55, shiftX));
+      camera.goalNdcShiftY = Math.max(-0.45, Math.min(0.45, shiftY));
+      if (snap) {
+        camera.ndcShiftX = camera.goalNdcShiftX;
+        camera.ndcShiftY = camera.goalNdcShiftY;
+        updateCamera(0);
+      }
     },
     rebuildStaticLines,
     setDynamicFilaments,

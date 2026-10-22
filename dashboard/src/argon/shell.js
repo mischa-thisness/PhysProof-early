@@ -31,9 +31,12 @@ export function getArgonShellHtml() {
       --teal: #2dd4bf;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', ui-monospace, monospace;
+      --argon-top-h: 112px;
+      --argon-bottom-h: 48px;
     }
 
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html, body {
       margin: 0;
       padding: 0;
@@ -302,10 +305,10 @@ export function getArgonShellHtml() {
     /* Left Dock: Live Cognitive Activity & Emission Stream */
     #argon-left-dock {
       position: fixed;
-      top: 118px;
+      top: calc(var(--argon-top-h, 112px) + 8px);
       left: 12px;
-      bottom: 58px;
-      width: 340px;
+      bottom: calc(var(--argon-bottom-h, 48px) + 8px);
+      width: 310px;
       z-index: 8;
       background: var(--bg-panel);
       border: 1px solid var(--border-dim);
@@ -315,22 +318,28 @@ export function getArgonShellHtml() {
       flex-direction: column;
       overflow: hidden;
       box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    #argon-left-dock.dock-collapsed {
+      transform: translateX(calc(-100% - 24px));
+      opacity: 0;
+      pointer-events: none;
     }
 
     .argon-dock-header {
-      padding: 10px 12px;
+      padding: 8px 10px;
       border-bottom: 1px solid var(--border-dim);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       background: rgba(15, 23, 42, 0.65);
     }
     .argon-dock-title {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--cyan);
       display: flex;
       align-items: center;
@@ -456,10 +465,10 @@ export function getArgonShellHtml() {
     /* Right Dock: Multi-Tab Inspection, Live Lean 4 Source, Papers & Glossary Studio */
     #argon-right-dock {
       position: fixed;
-      top: 118px;
+      top: calc(var(--argon-top-h, 112px) + 8px);
       right: 12px;
-      bottom: 58px;
-      width: 470px;
+      bottom: calc(var(--argon-bottom-h, 48px) + 8px);
+      width: 420px;
       z-index: 8;
       background: var(--bg-panel);
       border: 1px solid var(--border-dim);
@@ -469,25 +478,38 @@ export function getArgonShellHtml() {
       flex-direction: column;
       overflow: hidden;
       box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    #argon-right-dock.dock-collapsed {
+      transform: translateX(calc(100% + 24px));
+      opacity: 0;
+      pointer-events: none;
     }
 
     .argon-studio-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      display: flex;
+      align-items: stretch;
       border-bottom: 1px solid var(--border-dim);
       background: rgba(15, 23, 42, 0.85);
     }
     .argon-tab-btn {
+      flex: 1;
       background: transparent;
       border: none;
       border-bottom: 2px solid transparent;
       color: var(--fg-dim);
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
-      padding: 9px 4px;
+      padding: 8px 3px;
       cursor: pointer;
       transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .argon-tab-btn.argon-tab-collapse {
+      flex: 0 0 32px;
+      color: var(--fg-mute);
+      border-left: 1px solid var(--border-dim);
     }
     .argon-tab-btn:hover { color: #fff; }
     .argon-tab-btn.active {
@@ -921,7 +943,7 @@ export function getArgonShellHtml() {
     /* Active Filter Chip & Timelapse Bar */
     #argon-active-filter-chip {
       position: fixed;
-      top: 124px;
+      top: calc(var(--argon-top-h, 112px) + 12px);
       left: 50%;
       transform: translateX(-50%);
       z-index: 9;
@@ -949,7 +971,7 @@ export function getArgonShellHtml() {
 
     #argon-timelapse-bar {
       position: fixed;
-      bottom: 62px;
+      bottom: calc(var(--argon-bottom-h, 48px) + 38px);
       left: 50%;
       transform: translateX(-50%);
       z-index: 9;
@@ -965,13 +987,91 @@ export function getArgonShellHtml() {
     }
     #argon-timelapse-slider { width: 220px; }
 
+    /* Floating Dock Restore Pills & 3D Viewport Navigation Hint */
+    .argon-dock-restore-btn {
+      position: fixed;
+      top: calc(var(--argon-top-h, 112px) + 12px);
+      z-index: 9;
+      background: rgba(10, 18, 38, 0.92);
+      border: 1px solid var(--border-bright);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
+      transition: all 0.15s ease;
+    }
+    .argon-dock-restore-btn:hover {
+      background: rgba(14, 116, 144, 0.45);
+      color: #fff;
+    }
+    .argon-dock-restore-btn.restore-left { left: 12px; }
+    .argon-dock-restore-btn.restore-right { right: 12px; }
+
+    #argon-3d-nav-hint {
+      position: fixed;
+      bottom: calc(var(--argon-bottom-h, 48px) + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      background: rgba(8, 13, 28, 0.76);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--fg-dim);
+      white-space: nowrap;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Mobile / Tablet Quick-Switch Bar */
+    #argon-mobile-dock-bar {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(var(--argon-bottom-h, 48px) + 8px);
+      z-index: 11;
+      background: rgba(8, 14, 30, 0.94);
+      border: 1px solid var(--border-bright);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+    .argon-mob-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--fg-dim);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .argon-mob-btn.active {
+      background: var(--cyan);
+      color: #040711;
+    }
+
     /* Split-Screen Paper Reader Modal */
     #argon-paper-reader-modal {
       position: fixed;
-      top: 118px;
-      left: 360px;
-      right: 490px;
-      bottom: 58px;
+      top: calc(var(--argon-top-h, 112px) + 8px);
+      left: 12px;
+      width: min(740px, calc(100vw - 456px));
+      bottom: calc(var(--argon-bottom-h, 48px) + 8px);
       z-index: 12;
       background: var(--bg-panel-solid);
       border: 1px solid var(--gold);
@@ -1024,9 +1124,14 @@ export function getArgonShellHtml() {
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     #argon-boot-overlay.argon-boot-hidden {
+      display: none !important;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+    }
+    body.argon-paused *, body.argon-paused *::before, body.argon-paused *::after {
+      animation-play-state: paused !important;
+      transition: none !important;
     }
     .argon-boot-spinner {
       width: 54px;
@@ -1039,14 +1144,50 @@ export function getArgonShellHtml() {
     }
     @keyframes argonSpin { to { transform: rotate(360deg); } }
 
-    @media (max-width: 1180px) {
-      #argon-left-dock { width: 280px; }
-      #argon-right-dock { width: 360px; }
-      #argon-paper-reader-modal { left: 20px; right: 20px; }
+    @media (max-width: 1440px) {
+      #argon-left-dock { width: 270px; }
+      #argon-right-dock { width: 370px; }
+      #argon-paper-reader-modal { width: min(640px, calc(100vw - 404px)); }
+      .argon-controls-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        max-width: 100%;
+        scrollbar-width: none;
+      }
+      .argon-ctrl-group, #argon-global-search { flex-shrink: 0; }
     }
-    @media (max-width: 860px) {
-      #argon-left-dock { display: none; }
-      #argon-right-dock { width: calc(100vw - 24px); top: auto; height: 48vh; }
+    @media (max-width: 1180px) {
+      #argon-left-dock { width: 250px; }
+      #argon-right-dock { width: 340px; }
+      #argon-paper-reader-modal { left: 12px; right: 12px; width: auto; }
+      #argon-3d-nav-hint { display: none; }
+    }
+    @media (max-width: 900px) {
+      #argon-top-bar { padding: 6px 10px; gap: 5px; }
+      .argon-brand-badge { display: none; }
+      .argon-stat-pill { padding: 4px 7px; }
+      .argon-stat-pill .asp-sub { display: none; }
+      #argon-mobile-dock-bar { display: flex; }
+      #argon-left-dock, #argon-right-dock {
+        left: 10px;
+        right: 10px;
+        width: auto;
+        top: auto;
+        bottom: calc(var(--argon-bottom-h, 48px) + 46px);
+        height: 46vh;
+      }
+      #argon-left-dock.dock-collapsed, #argon-right-dock.dock-collapsed {
+        transform: translateY(calc(100% + 60px));
+        opacity: 0;
+        pointer-events: none;
+      }
+      .argon-dock-restore-btn { display: none !important; }
+      #argon-paper-reader-modal {
+        left: 10px;
+        right: 10px;
+        width: auto;
+        bottom: calc(var(--argon-bottom-h, 48px) + 46px);
+      }
     }
   </style>
 </head>
@@ -1077,7 +1218,7 @@ export function getArgonShellHtml() {
           <button class="argon-ctrl-btn active" data-geom="cosmos" title="3D Spherical/Harmonic Proof Cosmos + Citadel Crown">Cosmos</button>
           <button class="argon-ctrl-btn" data-geom="strata" title="3D Stratigraphic Towers (Altitude = Axiom Trust L0-L5 & Phase)">Strata Towers</button>
           <button class="argon-ctrl-btn" data-geom="nebula" title="3D Module & Dependency Force Nebula">Nebula</button>
-          <button class="argon-ctrl-btn" data-geom="bridge" title="Dual-Layer Bridge: Lower Atlas (21.7k) ↔ Upper Dependency Graph (431)">Dual Bridge</button>
+          <button class="argon-ctrl-btn" data-geom="bridge" title="Dual-Layer Bridge: Lower Atlas (25.8k) ↔ Upper Dependency Graph (580)">Dual Bridge</button>
         </div>
 
         <div class="argon-ctrl-group" role="group" aria-label="3D Shader Lens">
@@ -1094,7 +1235,9 @@ export function getArgonShellHtml() {
 
         <div class="argon-ctrl-group">
           <button class="argon-ctrl-btn active" data-action="toggle-orbit" title="Toggle 3D Orbital Rotation">⟳ Orbit</button>
+          <button class="argon-ctrl-btn" id="argon-pause-btn" data-action="toggle-pause" title="Pause / Resume 60fps Physics & Orbit (Space)">⏸ Pause</button>
           <button class="argon-ctrl-btn" data-action="simulate-global-cascade" title="Simulate Proof Unlock Cascade Wavefront">🌊 Cascade</button>
+          <button class="argon-ctrl-btn" id="argon-zen-btn" data-action="toggle-zen" title="Focus 3D Cosmos — Toggle Side Docks (F)">⛶ Focus 3D</button>
           <button class="argon-ctrl-btn" data-action="reset-camera" title="Reset 3D Camera">🎯 Reset</button>
           <a class="argon-ctrl-btn" href="/classic" title="Open Classic 2D Dashboard">2D Classic ↗</a>
         </div>
@@ -1107,6 +1250,13 @@ export function getArgonShellHtml() {
 
   <!-- Active Spatial Filter Chip -->
   <div id="argon-active-filter-chip" hidden></div>
+
+  <!-- Floating Dock Restore Buttons (shown when a side dock is collapsed) -->
+  <button id="argon-restore-left" class="argon-dock-restore-btn restore-left" data-action="toggle-left-dock" hidden title="Expand Live Cognitive Activity Stream ([)">⚡ Live Activity ▶</button>
+  <button id="argon-restore-right" class="argon-dock-restore-btn restore-right" data-action="toggle-right-dock" hidden title="Expand Node Inspector, Lean 4 Code & Studios (])">◀ Studio &amp; Code</button>
+
+  <!-- 3D Viewport Navigation Hint -->
+  <div id="argon-3d-nav-hint">Drag: Orbit · Shift+Drag: Pan · Scroll: Zoom · Click Node: Inspect · [F] Focus 3D · [Space] Pause</div>
 
   <!-- Time-Lapse Scrubber Bar -->
   <div id="argon-timelapse-bar" hidden>
@@ -1122,7 +1272,10 @@ export function getArgonShellHtml() {
         <span class="argon-live-dot"></span>
         <span>LIVE COGNITIVE EMISSIONS</span>
       </div>
-      <button class="argon-mini-btn active" data-action="toggle-auto-emit" title="Automatically project live activity pulses onto 3D nodes">⚡ Auto-Emit</button>
+      <div style="display:flex;gap:4px;align-items:center">
+        <button class="argon-mini-btn active" data-action="toggle-auto-emit" title="Automatically project live activity pulses onto 3D nodes">⚡ Auto</button>
+        <button class="argon-mini-btn" data-action="toggle-left-dock" title="Collapse Live Activity Dock ([)">◀</button>
+      </div>
     </div>
     <div id="argon-events-list"></div>
   </aside>
@@ -1144,14 +1297,15 @@ export function getArgonShellHtml() {
       <button class="argon-tab-btn" data-right-tab="source">Lean 4 Code</button>
       <button class="argon-tab-btn" data-right-tab="papers">Papers (28)</button>
       <button class="argon-tab-btn" data-right-tab="glossary">Glossary (631)</button>
-      <button class="argon-tab-btn" data-right-tab="stats">Ledger &amp; Stats</button>
+      <button class="argon-tab-btn" data-right-tab="stats">Ledger</button>
+      <button class="argon-tab-btn argon-tab-collapse" data-action="toggle-right-dock" title="Collapse Studio Dock (])">▶</button>
     </nav>
 
     <div id="argon-pane-inspector" class="argon-studio-pane"></div>
 
     <div id="argon-pane-source" class="argon-studio-pane" hidden>
       <div class="argon-source-topbar">
-        <code id="argon-source-filepath">PhysProof/Physics/Gauge/YangMills.lean:1</code>
+        <code id="argon-source-filepath">PhysProof/Algebra/LieGroup/CompactSimple.lean:1</code>
         <span id="argon-source-live-badge" class="argon-badge badge-ok">LIVE</span>
       </div>
       <div id="argon-source-code"></div>
@@ -1162,13 +1316,24 @@ export function getArgonShellHtml() {
     <div id="argon-pane-stats" class="argon-studio-pane" hidden></div>
   </aside>
 
+  <!-- Mobile / Tablet Quick-Switch Bar (visible <= 900px) -->
+  <nav id="argon-mobile-dock-bar" aria-label="Mobile View Switcher">
+    <button class="argon-mob-btn active" data-mob-view="3d">🌌 3D Cosmos</button>
+    <button class="argon-mob-btn" data-mob-view="left">⚡ Live Feed</button>
+    <button class="argon-mob-btn" data-mob-view="inspector">🔍 Inspect</button>
+    <button class="argon-mob-btn" data-mob-view="source">⚙️ Lean 4</button>
+    <button class="argon-mob-btn" data-mob-view="papers">📜 Papers</button>
+    <button class="argon-mob-btn" data-mob-view="glossary">📖 Glossary</button>
+    <button class="argon-mob-btn" data-mob-view="stats">📊 Stats</button>
+  </nav>
+
   <!-- Bottom Live Telemetry & Emission Banner -->
   <footer id="argon-bottom-bar">
     <div id="argon-live-emission-banner">
       <span class="argon-ev-pill">ARGON 3D</span>
       <span class="argon-banner-msg">Click any 3D declaration sphere or Milestone Citadel to inspect its Lean 4 proof, Premises, Papers, and unlock cascade.</span>
     </div>
-    <div style="display:flex;gap:8px;align-items:center;font-family:var(--font-mono);font-size:10.5px;color:var(--fg-dim)">
+    <div style="display:flex;gap:8px;align-items:center;font-family:var(--font-mono);font-size:10.5px;color:var(--fg-dim);white-space:nowrap">
       <a href="/atlas" style="color:var(--cyan);text-decoration:none">2D Polar Atlas</a>
       <span>·</span>
       <a href="/papers" style="color:var(--gold);text-decoration:none">Papers Gallery</a>
