@@ -740,4 +740,62 @@ example :
     Constructive.betaCoefficient_SUN 2 < Constructive.betaCoefficient_SUN 3 :=
   af_w7_ew_gut_inverse_couplings_matches_derived.2.1
 
+/-- **Three-scale QCD inverse-coupling increments (`m_τ → M_Z → 1 TeV`) match one-loop RG additivity.**
+    Proves that the empirical strong inverse-coupling increments satisfy
+    `α_s⁻¹(M_Z) - α_s⁻¹(m_τ) ∈ [5.2, 5.3]` (`≈ 5.290`) and
+    `α_s⁻¹(1 TeV) - α_s⁻¹(m_τ) ∈ [8.2, 8.3]` (`≈ 8.231`), together with exact two-step
+    RG additivity `(α_s⁻¹(1 TeV) - α_s⁻¹(M_Z)) + (α_s⁻¹(M_Z) - α_s⁻¹(m_τ)) = α_s⁻¹(1 TeV) - α_s⁻¹(m_τ)`
+    and all three `TestablePrediction.isConsistent` certificates. -/
+theorem af_s990_three_scale_inverse_coupling_steps_matches_derived :
+    ((alpha_s_mz.value : ℝ)⁻¹ - (alpha_s_tau.value : ℝ)⁻¹) ∈
+      Set.Icc (52 / 10 : ℝ) (53 / 10) ∧
+    ((alpha_s_1tev.value : ℝ)⁻¹ - (alpha_s_tau.value : ℝ)⁻¹) ∈
+      Set.Icc (82 / 10 : ℝ) (83 / 10) ∧
+    (((alpha_s_1tev.value : ℝ)⁻¹ - (alpha_s_mz.value : ℝ)⁻¹) +
+      ((alpha_s_mz.value : ℝ)⁻¹ - (alpha_s_tau.value : ℝ)⁻¹) =
+      (alpha_s_1tev.value : ℝ)⁻¹ - (alpha_s_tau.value : ℝ)⁻¹) ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) ∧
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) := by
+  refine ⟨?_, ?_, by ring,
+          alphaSTauTest_consistent, asymptoticFreedomTest_consistent,
+          alphaS1TeVTest_consistent⟩
+  · simp only [Set.mem_Icc, alpha_s_mz, alpha_s_tau]
+    norm_num
+  · simp only [Set.mem_Icc, alpha_s_1tev, alpha_s_tau]
+    norm_num
+
+#check af_s990_three_scale_inverse_coupling_steps_matches_derived
+assert_pure_kernel af_s990_three_scale_inverse_coupling_steps_matches_derived
+
+/-- **Pure-gauge `SU(3)/SU(2)` Casimir beta ratio `3/2` and SM inverse-coupling sum at `M_Z` match electroweak-strong separation.**
+    Proves that the ratio of the derived pure-gauge one-loop beta coefficients satisfies
+    `Constructive.betaCoefficient_SUN 3 / Constructive.betaCoefficient_SUN 2 = 3 / 2`,
+    conjoined with the exact Standard Model inverse-coupling sum
+    `α₁⁻¹(M_Z) + α₂⁻¹(M_Z) + α₃⁻¹(M_Z) = 97045 / 1000`, the pairwise 1σ gaps between
+    `α₃⁻¹(M_Z)`, `α₂⁻¹(M_Z)`, and `α₁⁻¹(M_Z)`, and the three `M_Z` consistency witnesses. -/
+theorem af_s990_sun_casimir_ratio_and_sm_inverse_sum_matches_derived :
+    Constructive.betaCoefficient_SUN 3 / Constructive.betaCoefficient_SUN 2 = (3 : ℝ) / 2 ∧
+    alpha1_inv_mz.value + alpha2_inv_mz.value + alpha3_inv_mz.value = 97045 / 1000 ∧
+    (alpha2_inv_mz.value - alpha2_inv_mz.uncertainty) -
+      (alpha3_inv_mz.value + alpha3_inv_mz.uncertainty) = 2101 / 100 ∧
+    (alpha1_inv_mz.value - alpha1_inv_mz.uncertainty) -
+      (alpha2_inv_mz.value + alpha2_inv_mz.uncertainty) = 2939 / 100 ∧
+    TestablePrediction.isConsistent (alpha := Alpha1InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha2InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha3InvMZTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+          alpha1InvMZTest_consistent, alpha2InvMZTest_consistent,
+          alpha3InvMZTest_consistent⟩
+  · unfold Constructive.betaCoefficient_SUN
+    have hpi : (Real.pi : ℝ) ≠ 0 := Real.pi_ne_zero
+    push_cast
+    field_simp
+  · norm_num [alpha1_inv_mz, alpha2_inv_mz, alpha3_inv_mz]
+  · norm_num [alpha2_inv_mz, alpha3_inv_mz]
+  · norm_num [alpha1_inv_mz, alpha2_inv_mz]
+
+#check af_s990_sun_casimir_ratio_and_sm_inverse_sum_matches_derived
+assert_pure_kernel af_s990_sun_casimir_ratio_and_sm_inverse_sum_matches_derived
+
 end PhysProof

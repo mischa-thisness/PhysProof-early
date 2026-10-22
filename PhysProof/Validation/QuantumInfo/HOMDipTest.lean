@@ -684,6 +684,75 @@ example :
       (bosonInput balancedAmplitude)) = 1 :=
   hom_w7_unitary_splitter_and_35yr_progression_matches_derived.1
 
+/-- **Quantum coincidence reduction `P_dist - P_coinc = 2 t² r²` and `75 : 25` asymmetric visibility `3 / 5` match HOM bounds.**
+    Proves the exact polynomial identity `homDistinguishableProb t r - homCoincidenceProb t r = 2 * t ^ 2 * r ^ 2`
+    for arbitrary beam-splitter amplitudes `(t, r)`, shows that an asymmetric `3/4 : 1/4`
+    beam splitter (`t² = 3/4`, `r² = 1/4`) yields `homVisibility t r = 3 / 5` (still strictly
+    above the classical `1 / 2` ceiling), and conjoins `homDipTest_consistent` and
+    `homDipModernTest_consistent`. -/
+theorem hom_s990_coincidence_visibility_identity_and_unbalanced_matches_derived :
+    (∀ t r : ℝ,
+      homDistinguishableProb t r - homCoincidenceProb t r = 2 * t ^ 2 * r ^ 2) ∧
+    (∀ t r : ℝ, t ^ 2 = 3 / 4 → r ^ 2 = 1 / 4 →
+      homVisibility t r = 3 / 5 ∧ (hom_classical_ceiling.value : ℝ) < homVisibility t r) ∧
+    TestablePrediction.isConsistent (alpha := HOMDipTest) ∧
+    TestablePrediction.isConsistent (alpha := HOMDipModernTest) := by
+  refine ⟨?_, ?_, homDipTest_consistent, homDipModernTest_consistent⟩
+  · intro t r
+    unfold homDistinguishableProb homCoincidenceProb
+    ring
+  · intro t r ht hr
+    have hV : homVisibility t r = 3 / 5 := by
+      unfold homVisibility homDistinguishableProb homCoincidenceProb
+      have htr : r ^ 2 - t ^ 2 = -1 / 2 := by linarith
+      have hsq : (r ^ 2 - t ^ 2) ^ 2 = 1 / 4 := by
+        rw [htr]
+        norm_num
+      have hd : t ^ 4 + r ^ 4 = 5 / 8 := by
+        calc t ^ 4 + r ^ 4 = (t ^ 2) ^ 2 + (r ^ 2) ^ 2 := by ring
+          _ = (3 / 4) ^ 2 + (1 / 4) ^ 2 := by rw [ht, hr]
+          _ = 5 / 8 := by norm_num
+      rw [hsq, hd]
+      norm_num
+    refine ⟨hV, ?_⟩
+    rw [hV]
+    simp only [hom_classical_ceiling]
+    norm_num
+
+#check hom_s990_coincidence_visibility_identity_and_unbalanced_matches_derived
+assert_pure_kernel hom_s990_coincidence_visibility_identity_and_unbalanced_matches_derived
+
+/-- **Orthogonal-vs-parallel polarization visibility endpoints (`0` and `1`) and 1σ excesses above the Fearn-Loudon ceiling match HOM eras.**
+    Proves that the derived two-mode polarization visibility formula vanishes (`V = 0`) for
+    orthogonal polarizations `(a, b) = (0, 1)` and reaches unity (`V = 1`) for parallel
+    polarizations `(a, b) = (1, 0)`, conjoined with the exact 1σ excesses above the `1 / 2`
+    Fearn-Loudon ceiling (`28 / 100` for Hong-Ou-Mandel 1987 and `48 / 100` for modern on-chip
+    sources) and `homClassicalCeilingTest_consistent`. -/
+theorem hom_s990_polarization_endpoints_and_ceiling_margins_matches_derived :
+    1 - polarizedCoincidence
+        (evolvePolarized balancedAmplitude balancedAmplitude
+          (polarizedInput balancedAmplitude 0 1)) /
+      homDistinguishableProb balancedAmplitude balancedAmplitude = 0 ∧
+    1 - polarizedCoincidence
+        (evolvePolarized balancedAmplitude balancedAmplitude
+          (polarizedInput balancedAmplitude 1 0)) /
+      homDistinguishableProb balancedAmplitude balancedAmplitude = 1 ∧
+    (hom_dip_hom_1987.value - hom_dip_hom_1987.uncertainty) -
+      hom_classical_ceiling.value = 28 / 100 ∧
+    (hom_dip_on_chip_modern.value - hom_dip_on_chip_modern.uncertainty) -
+      hom_classical_ceiling.value = 48 / 100 ∧
+    TestablePrediction.isConsistent (alpha := HOMClassicalCeilingTest) := by
+  refine ⟨?_, ?_, ?_, ?_, homClassicalCeilingTest_consistent⟩
+  · rw [hom_polarization_visibility_matches_derived 0 1 (by simp)]
+    simp
+  · rw [hom_polarization_visibility_matches_derived 1 0 (by simp)]
+    simp
+  · norm_num [hom_dip_hom_1987, hom_classical_ceiling]
+  · norm_num [hom_dip_on_chip_modern, hom_classical_ceiling]
+
+#check hom_s990_polarization_endpoints_and_ceiling_margins_matches_derived
+assert_pure_kernel hom_s990_polarization_endpoints_and_ceiling_margins_matches_derived
+
 end PhysProof
 
 assert_pure_kernel PhysProof.homCoincidenceProb_matches_state_derived

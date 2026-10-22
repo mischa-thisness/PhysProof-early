@@ -694,6 +694,53 @@ example :
     ∀ M : ℝ, ¬ unification_condition betaCoeff_SM measuredCouplings M :=
   gut_w7_sm_mssm_unification_asymmetry_matches_derived.1
 
+/-- **Georgi-Glashow `M_X⁴` 16-fold scale-doubling law and Super-K channel ratio match proton stability bounds.**
+    Proves that doubling the GUT unification scale `M_X ↦ 2 M_X` scales the derived
+    dimension-6 lifetime `minimalSU5_lifetime_years` by an exact factor of `2⁴ = 16`,
+    conjoined with the exact ratio (`240 / 59`) and difference (`181 × 10³² yr`) between
+    the Super-Kamiokande `p → e⁺π⁰` (`2.4 × 10³⁴ yr`) and `p → ν̄K⁺` (`5.9 × 10³³ yr`)
+    90% CL lower bounds and `TestablePrediction.isConsistent (alpha := ProtonStabilityTest)`. -/
+theorem gut_s990_quartic_scale_doubling_and_kaon_margin_matches_derived :
+    (∀ M_X α_GUT : ℝ,
+      minimalSU5_lifetime_years (2 * M_X) α_GUT =
+        16 * minimalSU5_lifetime_years M_X α_GUT) ∧
+    proton_lifetime_limit.value / proton_lifetime_nuK_limit.value = 240 / 59 ∧
+    proton_lifetime_limit.value - proton_lifetime_nuK_limit.value = 181 * 10 ^ 32 ∧
+    TestablePrediction.isConsistent (alpha := ProtonStabilityTest) := by
+  refine ⟨?_, ?_, ?_, protonStabilityTest_consistent⟩
+  · intro M_X α_GUT
+    simp only [minimalSU5_lifetime_years, protonLifetime_from_gut]
+    ring
+  · norm_num [proton_lifetime_limit, proton_lifetime_nuK_limit]
+  · norm_num [proton_lifetime_limit, proton_lifetime_nuK_limit]
+
+#check gut_s990_quartic_scale_doubling_and_kaon_margin_matches_derived
+assert_pure_kernel gut_s990_quartic_scale_doubling_and_kaon_margin_matches_derived
+
+/-- **GUT-scale `cos²θ_W = 5/8` complement and PDG `M_Z` 1σ slack match electroweak running bounds.**
+    Proves that at any equal-coupling unification point `α₁⁻¹ = α₂⁻¹ > 0` the weak mixing
+    complement satisfies `1 - weinbergAngle_running α_inv α_inv = 5 / 8` (`cos²θ_W = 5/8`),
+    conjoined with the exact 1σ interior slack of `weak_mixing_angle_pdg` inside the
+    derived `[0.231, 0.2315]` `M_Z` band (`17/100000` above the lower edge and `25/100000`
+    below the upper edge) and `TestablePrediction.isConsistent (alpha := WeakMixingAngleTest)`. -/
+theorem gut_s990_weinberg_complement_and_pdg_margin_matches_derived :
+    (∀ α_inv : ℝ, α_inv > 0 → 1 - weinbergAngle_running α_inv α_inv = 5 / 8) ∧
+    (weak_mixing_angle_pdg.value - weak_mixing_angle_pdg.uncertainty) - 231 / 1000 =
+      17 / 100000 ∧
+    2315 / 10000 - (weak_mixing_angle_pdg.value + weak_mixing_angle_pdg.uncertainty) =
+      25 / 100000 ∧
+    weinbergAngle_running 59.0 29.57 ∈ Set.Icc ((231 : ℝ) / 1000) ((2315 : ℝ) / 10000) ∧
+    TestablePrediction.isConsistent (alpha := WeakMixingAngleTest) := by
+  refine ⟨?_, ?_, ?_, weinbergAngle_running_MZ_band, weakMixingAngleTest_consistent⟩
+  · intro α_inv hα
+    rw [weinbergAngle_at_GUT α_inv hα]
+    norm_num
+  · norm_num [weak_mixing_angle_pdg]
+  · norm_num [weak_mixing_angle_pdg]
+
+#check gut_s990_weinberg_complement_and_pdg_margin_matches_derived
+assert_pure_kernel gut_s990_weinberg_complement_and_pdg_margin_matches_derived
+
 end PhysProof
 
 -- ============================================================

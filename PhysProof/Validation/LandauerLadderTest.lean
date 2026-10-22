@@ -704,6 +704,59 @@ example : (65 / 100 : ℚ) = 1 - landauer_gaudenzi2018_fe8.uncertainty := by
 
 #check landauer_ladder_dimensions
 
+/-- **Dissipation-overhead excesses above the `1 k_B T ln 2` floor and 1σ width hierarchy match the three-rung Landauer ladder.**
+    Proves the exact fractional dissipation overheads above the derived Landauer floor
+    (`landauer_jun2014_asymptotic.value - 1 = 24 / 1000`,
+    `landauer_gaudenzi2018_fe8.value - 1 = 24 / 100 = 10 × (landauer_jun2014_asymptotic.value - 1)`,
+    and `landauer_hong2016_nanomagnet.value - 1 = 109 / 100`), the strict ordering of experimental
+    1σ uncertainties `σ_Jun < σ_Gaudenzi < σ_Hong`, and all three `TestablePrediction.isConsistent`
+    witnesses. -/
+theorem landauer_ladder_s990_overhead_excess_and_width_hierarchy_matches_derived :
+    landauer_jun2014_asymptotic.value - 1 = 24 / 1000 ∧
+    landauer_gaudenzi2018_fe8.value - 1 = 24 / 100 ∧
+    landauer_hong2016_nanomagnet.value - 1 = 109 / 100 ∧
+    landauer_gaudenzi2018_fe8.value - 1 =
+      10 * (landauer_jun2014_asymptotic.value - 1) ∧
+    (landauer_jun2014_asymptotic.uncertainty < landauer_gaudenzi2018_fe8.uncertainty ∧
+     landauer_gaudenzi2018_fe8.uncertainty < landauer_hong2016_nanomagnet.uncertainty) ∧
+    TestablePrediction.isConsistent (alpha := LandauerHong2016Test) ∧
+    TestablePrediction.isConsistent (alpha := LandauerJun2014AsymptoticTest) ∧
+    TestablePrediction.isConsistent (alpha := LandauerGaudenzi2018Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+          landauerHong2016Test_consistent,
+          landauerJun2014AsymptoticTest_consistent,
+          landauerGaudenzi2018Test_consistent⟩
+  · norm_num [landauer_jun2014_asymptotic]
+  · norm_num [landauer_gaudenzi2018_fe8]
+  · norm_num [landauer_hong2016_nanomagnet]
+  · norm_num [landauer_gaudenzi2018_fe8, landauer_jun2014_asymptotic]
+  · norm_num [landauer_jun2014_asymptotic, landauer_gaudenzi2018_fe8,
+              landauer_hong2016_nanomagnet]
+
+#check landauer_ladder_s990_overhead_excess_and_width_hierarchy_matches_derived
+
+/-- **300-fold room-to-cryogenic `k_B T ln 2` scaling and Margolus-Levitin action headroom match Landauer ladder bounds.**
+    Proves that for any positive bath temperature `T > 0`, the ratio of the derived
+    single-bit Landauer floor `(k_B : ℝ) * (300 * T) * ln 2` (room-temperature Hong/Jun scale)
+    to `(k_B : ℝ) * T * ln 2` (cryogenic `1 K` Gaudenzi scale) equals `300`, conjoined with
+    the `10⁴ × (h / 4)` Margolus-Levitin action-floor clearance (`gaudenzi2018_action_product_clears_ml_floor`)
+    and the strict exclusion of Hong (2016) from the sub-Landauer `(-∞, 1)` region. -/
+theorem landauer_ladder_s990_room_to_cryo_kBT_ratio_and_ml_headroom_matches_derived :
+    (∀ T : ℝ, 0 < T →
+      ((Awareness.kB_J_per_K : ℝ) * (300 * T) * Real.log 2) /
+        ((Awareness.kB_J_per_K : ℝ) * T * Real.log 2) = 300) ∧
+    (Axioms.piHbarHalfJouleSeconds ≤ (231 / 100 : ℝ) * (10 : ℝ) ^ (-30 : ℤ) ∧
+     (10 : ℝ) ^ 4 * Axioms.piHbarHalfJouleSeconds ≤ (231 / 100 : ℝ) * (10 : ℝ) ^ (-30 : ℤ)) ∧
+    ¬ landauer_hong2016_nanomagnet.consistentWith (Set.Iio 1) := by
+  refine ⟨?_, gaudenzi2018_action_product_clears_ml_floor, landauer_hong2016_not_sub_landauer⟩
+  intro T hT
+  have hkB : (Awareness.kB_J_per_K : ℝ) ≠ 0 := by norm_num [Awareness.kB_J_per_K]
+  have hlog : Real.log 2 ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
+  have hTne : T ≠ 0 := ne_of_gt hT
+  field_simp
+
+#check landauer_ladder_s990_room_to_cryo_kBT_ratio_and_ml_headroom_matches_derived
+
 /-! ## Guards
 
 Every theorem is sorry-free and rests on nothing but `propext`, `Classical.choice` and
@@ -734,6 +787,8 @@ assert_no_sorry sub_landauer_erasure_falsified
 assert_no_sorry landauer_floor_violating_theory_falsified
 assert_no_sorry gaudenzi2018_action_product_clears_ml_floor
 assert_no_sorry landauer_ladder_dimensions
+assert_no_sorry landauer_ladder_s990_overhead_excess_and_width_hierarchy_matches_derived
+assert_no_sorry landauer_ladder_s990_room_to_cryo_kBT_ratio_and_ml_headroom_matches_derived
 
 assert_pure_kernel landauer_ladder_floor_matches_derived
 assert_pure_kernel landauerAccounted_ratio_clears_floor
@@ -756,5 +811,7 @@ assert_pure_kernel sub_landauer_erasure_falsified
 assert_pure_kernel landauer_floor_violating_theory_falsified
 assert_pure_kernel gaudenzi2018_action_product_clears_ml_floor
 assert_pure_kernel landauer_ladder_dimensions
+assert_pure_kernel landauer_ladder_s990_overhead_excess_and_width_hierarchy_matches_derived
+assert_pure_kernel landauer_ladder_s990_room_to_cryo_kBT_ratio_and_ml_headroom_matches_derived
 
 end PhysProof
