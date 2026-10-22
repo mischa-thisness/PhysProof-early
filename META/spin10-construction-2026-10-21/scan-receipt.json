@@ -1,0 +1,61 @@
+{
+  "runs": [
+    {
+      "script": "detect-conditional-form.py",
+      "mode": "candidate",
+      "exit": 0,
+      "output": "candidate-detect-conditional-form.json",
+      "sha256": "d00344990b678b1a6a218cb18e8d982c115f3512c0aef410bf34663d3520e245"
+    },
+    {
+      "script": "detect-conditional-form.py",
+      "mode": "baseline",
+      "exit": 0,
+      "output": "baseline-detect-conditional-form.json",
+      "sha256": "eb61510cd0e12332dd5d84c80e50699ad98fa8d5f46ffeb4f0128b86522683ea"
+    },
+    {
+      "script": "detect-axiom-discharge.py",
+      "mode": "candidate",
+      "exit": 0,
+      "output": "candidate-detect-axiom-discharge.json",
+      "sha256": "cb309a48acb4f11713fd5d550a1cbef9c7d40cc5eb5268fad2da9158de0694b8"
+    },
+    {
+      "script": "detect-axiom-discharge.py",
+      "mode": "baseline",
+      "exit": 0,
+      "output": "baseline-detect-axiom-discharge.json",
+      "sha256": "4521766a78ffd33e686bd23bb6d91fa390072d4fc03f336c46bb967726c6eee2"
+    },
+    {
+      "script": "detect-exfalso-vacuous.py",
+      "mode": "candidate",
+      "exit": 0,
+      "output": "candidate-detect-exfalso-vacuous.json",
+      "sha256": "bc3a05cd7347f6fa1b0c32c4cee24ce5e38d5b39ce46cf6fa10ea35cbb5252f4"
+    },
+    {
+      "script": "detect-exfalso-vacuous.py",
+      "mode": "baseline",
+      "exit": 0,
+      "output": "baseline-detect-exfalso-vacuous.json",
+      "sha256": "6e8b36fec07ba98f56c88993f2c7b30c9afebe5fe3c7c990dde2f81fa0809bc1"
+    },
+    {
+      "script": "detect-degenerate-witness.py",
+      "mode": "candidate",
+      "exit": 0,
+      "output": "candidate-detect-degenerate-witness.json",
+      "sha256": "bcbac6fe93c7bea7bad9578028c8edcaf7c73a6b8109459cf3fb5a60bf92db4a"
+    },
+    {
+      "script": "detect-degenerate-witness.py",
+      "mode": "baseline",
+      "exit": 0,
+      "output": "baseline-detect-degenerate-witness.json",
+      "sha256": "195bdcaa88d55f5918b3716c9c44c0892569e61208c320f67b8dd486aa2d60f1"
+    }
+  ],
+  "note": "Standalone exact-source corpus scans; no canonical reports or project-wide registry coverage. Existing baez_huerta_commutative discharge remains in both baseline and candidate."
+}
