@@ -1,0 +1,122 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+10:08PM INF 0 commits scanned.
+10:08PM INF scanned ~6425835 bytes (6.43 MB) in 734ms
+10:08PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  sorry-db-guard: WARN                                  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Staged 1 .lean file(s), but `.sorry-db` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  a3c06e23 → e77f00f8).
+  Your working-tree .sorry-db was NOT modified by this check.
+
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
+      git add .sorry-db && git commit --amend --no-edit
+
+  Or, if the drift is intended noise, proceed as-is — `make end` runs
+  the full scan+classify pipeline at close-out.
+
+  Bypass switches:
+      SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check
+      git commit --no-verify                  # skip all hooks
+      STRICT=1                                # escalates this WARN
+                                              # to a BLOCK in shell env
+
+✅ Pre-commit checks passed - proceeding with commit
+[codex/axiom-mass-shell-density-2026-10-21 33d4da818] Construct free scalar translation generators and retire their Stone tie
+ 79 files changed, 76469 insertions(+), 127 deletions(-)
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build14-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build14-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build14.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build14.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build14.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build15-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build15-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build15.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build15.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build15.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build16-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build16-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build16.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build16.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build16.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build17-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build17-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build17.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build17.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build17.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build18-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build18-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build18.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build18.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build18.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build19-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build19-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build19.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build19.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build19.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build20-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build20-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build20.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build20.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build20.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build21-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build21-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build21.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build21.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build21.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build22-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build22-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build22.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build22.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build22.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build23-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build23-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build23.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build23.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build23.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build24-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build24-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build24.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build24.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build24.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build25-inputs.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build25-result.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build25.log
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build25.log.exit
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/build25.log.target
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-axiom-closures.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-census.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-axiom-discharge.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-axiom-discharge.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-conditional-form.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-conditional-form.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-exfalso-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-exfalso-vacuous.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-vacuous.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-detect-vacuous.stderr
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-frontier.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-group-checkpoint.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-independent-review.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-preservation.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-report.md
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-scan-source.lean.txt
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/translations-scans.json
+ create mode 100644 META/axiom-mass-shell-density-2026-10-21/verify-translations-preservation.py

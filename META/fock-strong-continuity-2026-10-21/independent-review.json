@@ -1,0 +1,27 @@
+{
+  "source_sha256": "16d7200aa2ae508570211910b9c8bfceaba82a212fed1478f0924c46bf38d012",
+  "reviewers": [
+    {
+      "agent": "/root",
+      "result": "PASS",
+      "scope": "Whole source and exact imported interfaces; final nonconstant two-particle control; rehashed all 878 build04 inputs and full log; no edits or duplicate build",
+      "log_sha256": "438c2c10999e86467d423a8fa5f7be39b652457b703ca1f2c4623a24549b8e47",
+      "findings": []
+    },
+    {
+      "agent": "/root/axiom_triage_physics",
+      "result": "PASS",
+      "scope": "Whole core and initial controls at precursor 1a67546cf34fbfb5b4c2bebec9ae644c4ab6b6de8f67919e1d93f4668f4f32de; mathematical core unchanged in final source; no edits or builds",
+      "findings": []
+    },
+    {
+      "agent": "/root/axiom_triage_physics",
+      "result": "PASS",
+      "source_sha256": "16d7200aa2ae508570211910b9c8bfceaba82a212fed1478f0924c46bf38d012",
+      "scope": "Final whole source, explicit two-particle nonconstancy control, independently rehashed build04 log and confirmed receipt exit0/878 unchanged inputs/8276 jobs; no edits or duplicate builds",
+      "log_sha256": "438c2c10999e86467d423a8fa5f7be39b652457b703ca1f2c4623a24549b8e47",
+      "findings": []
+    }
+  ],
+  "limits": "Independent source review and existing local build evidence; not independent clean kernel replay, integration or publication."
+}
