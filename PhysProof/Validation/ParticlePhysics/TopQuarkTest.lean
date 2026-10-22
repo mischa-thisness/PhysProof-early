@@ -745,12 +745,111 @@ theorem top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived :
   · simp only [top_mass_world, Set.mem_Icc]
     constructor <;> norm_num
 
+/-- Tree-level longitudinal W-boson helicity fraction `F_0(r) = 1 / (1 + 2 r)` in
+    `t → W⁺ b` decay (`m_b → 0` chiral limit, `r = m_W² / m_t²`). -/
+noncomputable def top_w19_longitudinalHelicityFraction (r : ℝ) : ℝ :=
+  1 / (1 + 2 * r)
+
+/-- Tree-level left-handed transverse W-boson helicity fraction `F_L(r) = 2 r / (1 + 2 r)` in
+    `t → W⁺ b` decay (`m_b → 0` chiral limit, `r = m_W² / m_t²`). -/
+noncomputable def top_w19_leftHandedHelicityFraction (r : ℝ) : ℝ :=
+  2 * r / (1 + 2 * r)
+
+/-- Top-minus-Higgs squared-mass splitting `m_t² - m_H²` governing the `(y_t, λ)` sector
+    of the one-loop Higgs quadratic divergence. -/
+noncomputable def top_w19_topHiggsMassSqDiff (m_t m_H : ℝ) : ℝ :=
+  m_t ^ 2 - m_H ^ 2
+
+/-- **Derived `t → W⁺ b` longitudinal (`F_0 ≈ 0.697`) and left-handed (`F_L ≈ 0.303`)
+    W-boson helicity fractions and Goldstone equivalence dominance.**
+    Proves the exact chiral V−A helicity unitarity identity `F_0(r) + F_L(r) = 1` and ratio
+    `F_0(r) / F_L(r) = 1 / (2 r)`, encloses `F_0(r_tw)` in `[0.696, 0.697]` and `F_L(r_tw)` in
+    `[0.303, 0.304]` at `r_tw = (80.5 / top_mass_world.value)²`, proves longitudinal dominance
+    `F_L(r_tw) < F_0(r_tw)`, and conjoins `TopQuarkMassTest` and `HiggsMassTest` consistency. -/
+theorem top_w19_w_boson_helicity_fractions_in_top_decay_matches_derived :
+    (∀ r : ℝ, 1 + 2 * r ≠ 0 →
+      top_w19_longitudinalHelicityFraction r + top_w19_leftHandedHelicityFraction r = 1) ∧
+    (∀ r : ℝ, r ≠ 0 → 1 + 2 * r ≠ 0 →
+      top_w19_longitudinalHelicityFraction r / top_w19_leftHandedHelicityFraction r =
+        1 / (2 * r)) ∧
+    let r_tw : ℝ := ((805 / 10 : ℝ) / (top_mass_world.value : ℝ)) ^ 2
+    top_w19_longitudinalHelicityFraction r_tw ∈ Set.Icc (696 / 1000 : ℝ) (697 / 1000) ∧
+    top_w19_leftHandedHelicityFraction r_tw ∈ Set.Icc (303 / 1000 : ℝ) (304 / 1000) ∧
+    top_w19_leftHandedHelicityFraction r_tw < top_w19_longitudinalHelicityFraction r_tw ∧
+    TestablePrediction.isConsistent (alpha := TopQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro r hr
+    unfold top_w19_longitudinalHelicityFraction top_w19_leftHandedHelicityFraction
+    field_simp
+  · intro r hr1 hr2
+    unfold top_w19_longitudinalHelicityFraction top_w19_leftHandedHelicityFraction
+    field_simp
+  · intro r_tw
+    refine ⟨?_, ?_, ?_, topQuarkMassTest_consistent, higgsMassTest_consistent⟩
+    · dsimp [r_tw]; unfold top_w19_longitudinalHelicityFraction
+      simp only [top_mass_world, Set.mem_Icc]; constructor <;> norm_num
+    · dsimp [r_tw]; unfold top_w19_leftHandedHelicityFraction
+      simp only [top_mass_world, Set.mem_Icc]; constructor <;> norm_num
+    · dsimp [r_tw]; unfold top_w19_leftHandedHelicityFraction top_w19_longitudinalHelicityFraction
+      simp only [top_mass_world]; norm_num
+
+/-- **Derived `(y_t, λ)` Veltman squared-mass splitting `m_t² - m_H²` and LHC Run-1
+    combination variance hierarchy.**
+    Proves the algebraic identity `(2 (m_t / v)² - 4 (m_H² / (2 v²))) v² = 2 (m_t² - m_H²)`,
+    evaluates `top_w19_topHiggsMassSqDiff top_mass_world.value higgs_mass_combined.value = 140928424 / 10000` GeV²
+    (`∈ [14092, 14093]` GeV²), establishes the strict variance reduction chain across the four
+    recorded determinations `σ_world² < σ_CMS² < σ_ATLAS² < σ_ATLAS_7_8²` with exact variance drops,
+    and conjoins `TopQuarkMassTest` and `HiggsMassTest` consistency. -/
+theorem top_w19_veltman_quadratic_divergence_balance_and_lhc_precision_gain_matches_derived :
+    (∀ m_t m_H v : ℝ, v ≠ 0 →
+      (2 * (m_t / v) ^ 2 - 4 * (m_H ^ 2 / (2 * v ^ 2))) * v ^ 2 =
+        2 * top_w19_topHiggsMassSqDiff m_t m_H) ∧
+    top_w19_topHiggsMassSqDiff top_mass_world.value higgs_mass_combined.value =
+      140928424 / 10000 ∧
+    top_w19_topHiggsMassSqDiff top_mass_world.value higgs_mass_combined.value ∈
+      Set.Icc (14092 : ℝ) 14093 ∧
+    (top_mass_atlas.uncertainty : ℝ) ^ 2 - (top_mass_cms.uncertainty : ℝ) ^ 2 = 27 / 400 ∧
+    (top_mass_atlas_7_8_tev.uncertainty : ℝ) ^ 2 - (top_mass_cms.uncertainty : ℝ) ^ 2 =
+      243 / 2000 ∧
+    ((top_mass_world.uncertainty : ℝ) ^ 2 < (top_mass_cms.uncertainty : ℝ) ^ 2 ∧
+     (top_mass_cms.uncertainty : ℝ) ^ 2 < (top_mass_atlas.uncertainty : ℝ) ^ 2 ∧
+     (top_mass_atlas.uncertainty : ℝ) ^ 2 < (top_mass_atlas_7_8_tev.uncertainty : ℝ) ^ 2) ∧
+    TestablePrediction.isConsistent (alpha := TopQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ⟨?_, ?_, ?_⟩,
+    topQuarkMassTest_consistent, higgsMassTest_consistent⟩
+  · intro m_t m_H v hv
+    unfold top_w19_topHiggsMassSqDiff
+    have hv2 : v ^ 2 ≠ 0 := pow_ne_zero 2 hv
+    rw [div_pow]
+    linear_combination (2 * m_t ^ 2 - 2 * m_H ^ 2) * (div_mul_cancel₀ 1 hv2)
+  · unfold top_w19_topHiggsMassSqDiff
+    simp only [top_mass_world, higgs_mass_combined]; push_cast; norm_num
+  · unfold top_w19_topHiggsMassSqDiff
+    simp only [top_mass_world, higgs_mass_combined, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · simp only [top_mass_atlas, top_mass_cms]; norm_num
+  · simp only [top_mass_atlas_7_8_tev, top_mass_cms]; norm_num
+  · simp only [top_mass_world, top_mass_cms]; norm_num
+  · simp only [top_mass_cms, top_mass_atlas]; norm_num
+  · simp only [top_mass_atlas, top_mass_atlas_7_8_tev]; norm_num
+
 #check @top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived
 #check @top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived
+#check @top_w19_longitudinalHelicityFraction
+#check @top_w19_leftHandedHelicityFraction
+#check @top_w19_topHiggsMassSqDiff
+#check @top_w19_w_boson_helicity_fractions_in_top_decay_matches_derived
+#check @top_w19_veltman_quadratic_divergence_balance_and_lhc_precision_gain_matches_derived
 assert_no_sorry top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived
 assert_no_sorry top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived
+assert_no_sorry top_w19_w_boson_helicity_fractions_in_top_decay_matches_derived
+assert_no_sorry top_w19_veltman_quadratic_divergence_balance_and_lhc_precision_gain_matches_derived
 assert_pure_kernel top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived
 assert_pure_kernel top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived
+assert_pure_kernel top_w19_w_boson_helicity_fractions_in_top_decay_matches_derived
+assert_pure_kernel top_w19_veltman_quadratic_divergence_balance_and_lhc_precision_gain_matches_derived
 
 end PhysProof
 

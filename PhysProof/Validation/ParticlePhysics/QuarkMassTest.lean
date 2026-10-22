@@ -856,6 +856,93 @@ theorem qmass_w14_heavy_quarkonium_binding_offsets_matches_derived :
     simp only [jpsi_mass, charm_quark_mass, Set.mem_Icc]
     constructor <;> norm_num
 
+/-- Light-quark isospin mean mass `m̂ = (m_u + m_d) / 2` appearing in the
+    leading-order Gell-Mann–Oakes–Renner relation `m_π² = 2 B₀ m̂`. -/
+noncomputable def qmass_w19_isospinMeanMass (m_u m_d : ℝ) : ℝ :=
+  (m_u + m_d) / 2
+
+/-- Gatto–Sartori–Tonin (1968) / Weinberg (1977) chiral Cabibbo-angle mass ratio
+    `m_d / m_s` (`≈ tan²θ_C`). -/
+noncomputable def qmass_w19_gattoSartoriToninRatio (m_d m_s : ℝ) : ℝ :=
+  m_d / m_s
+
+/-- **Derived Gatto–Sartori–Tonin chiral ratio `m_d / m_s = 47 / 935` and isospin mean mass
+    `m̂ = 3.43` MeV.**
+    Proves the exact GMOR product identity `2 B₀(m_π, m_u, m_d) · m̂(m_u, m_d) = m_π²`,
+    evaluates the light-quark isospin average `qmass_w19_isospinMeanMass m_u m_d = 343 / 100` MeV,
+    encloses the Gatto–Sartori–Tonin ratio `m_d / m_s = 47 / 935` in `[0.0502, 0.0503]` and
+    `m_u / m_s` in `[0.0231, 0.0232]`, and conjoins `UpQuarkMassTest`, `DownQuarkMassTest`,
+    and `StrangeQuarkMassTest` consistency. -/
+theorem qmass_w19_gatto_sartori_tonin_cabibbo_ratio_and_isospin_mean_matches_derived :
+    (∀ m_pi m_u m_d : ℝ, m_u + m_d ≠ 0 →
+      2 * qmass_w9_gmorCondensateB0 m_pi m_u m_d * qmass_w19_isospinMeanMass m_u m_d =
+        m_pi ^ 2) ∧
+    qmass_w19_isospinMeanMass up_quark_mass.value down_quark_mass.value = 343 / 100 ∧
+    qmass_w19_gattoSartoriToninRatio down_quark_mass.value strange_quark_mass.value = 47 / 935 ∧
+    qmass_w19_gattoSartoriToninRatio down_quark_mass.value strange_quark_mass.value ∈
+      Set.Icc (502 / 10000 : ℝ) (503 / 10000) ∧
+    (up_quark_mass.value : ℝ) / strange_quark_mass.value ∈
+      Set.Icc (231 / 10000 : ℝ) (232 / 10000) ∧
+    TestablePrediction.isConsistent (alpha := UpQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := DownQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := StrangeQuarkMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    upQuarkMassTest_consistent, downQuarkMassTest_consistent,
+    strangeQuarkMassTest_consistent⟩
+  · intro m_pi m_u m_d h
+    unfold qmass_w9_gmorCondensateB0 qmass_w19_isospinMeanMass
+    field_simp
+  · unfold qmass_w19_isospinMeanMass
+    simp only [up_quark_mass, down_quark_mass]; norm_num
+  · unfold qmass_w19_gattoSartoriToninRatio
+    simp only [down_quark_mass, strange_quark_mass]; norm_num
+  · unfold qmass_w19_gattoSartoriToninRatio
+    simp only [down_quark_mass, strange_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [up_quark_mass, strange_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- **Derived pseudoscalar meson QCD binding fractions (`π⁺` vs `K⁺`) and HQET quarkonium
+    static-limit convergence gap.**
+    Proves the exact reciprocity `1 - qmass_w5_qcdBindingFraction M (2000 m_Q) = 1 / qmass_w5_hqetQuarkoniumRatio M m_Q`,
+    encloses the charged-pion `(u d̄)` QCD mass fraction in `[0.950, 0.951]` and the charged-kaon
+    `(u s̄)` QCD mass fraction in `[0.806, 0.807]`, brackets the charmonium-minus-bottomonium
+    HQET ratio shift `M_{J/ψ}/(2 m_c) - M_Υ/(2 m_b)` in `[0.085, 0.086]`, and conjoins
+    `PionChargedMassTest`, `KaonMassTest`, `CharmQuarkMassTest`, and `BottomQuarkMassTest` consistency. -/
+theorem qmass_w19_charged_pion_kaon_valence_binding_and_hqet_difference_matches_derived :
+    (∀ M m_Q : ℝ, M ≠ 0 → m_Q ≠ 0 →
+      1 - qmass_w5_qcdBindingFraction M (2000 * m_Q) =
+        1 / qmass_w5_hqetQuarkoniumRatio M m_Q) ∧
+    qmass_w5_qcdBindingFraction pion_charged_mass.value
+      ((up_quark_mass.value : ℝ) + down_quark_mass.value) ∈
+      Set.Icc (950 / 1000 : ℝ) (951 / 1000) ∧
+    qmass_w5_qcdBindingFraction kaon_charged_mass.value
+      ((up_quark_mass.value : ℝ) + strange_quark_mass.value) ∈
+      Set.Icc (806 / 1000 : ℝ) (807 / 1000) ∧
+    qmass_w5_hqetQuarkoniumRatio jpsi_mass.value charm_quark_mass.value -
+      qmass_w5_hqetQuarkoniumRatio upsilon_mass.value bottom_quark_mass.value ∈
+      Set.Icc (85 / 1000 : ℝ) (86 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := PionChargedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := KaonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := CharmQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BottomQuarkMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    pionChargedMassTest_consistent, kaonMassTest_consistent,
+    charmQuarkMassTest_consistent, bottomQuarkMassTest_consistent⟩
+  · intro M m_Q hM hm
+    unfold qmass_w5_qcdBindingFraction qmass_w5_hqetQuarkoniumRatio
+    field_simp
+    ring
+  · unfold qmass_w5_qcdBindingFraction
+    simp only [pion_charged_mass, up_quark_mass, down_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold qmass_w5_qcdBindingFraction
+    simp only [kaon_charged_mass, up_quark_mass, strange_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold qmass_w5_hqetQuarkoniumRatio
+    simp only [jpsi_mass, charm_quark_mass, upsilon_mass, bottom_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+
 #check qmass_w5_protonValenceMass
 #check qmass_w5_neutronValenceMass
 #check qmass_w5_qcdBindingFraction
@@ -868,6 +955,10 @@ theorem qmass_w14_heavy_quarkonium_binding_offsets_matches_derived :
 #check qmass_w9_neutron_qcd_binding_and_isospin_asymmetry_matches_derived
 #check qmass_w14_isospin_asymmetry_and_chiral_ratio_identity_matches_derived
 #check qmass_w14_heavy_quarkonium_binding_offsets_matches_derived
+#check qmass_w19_isospinMeanMass
+#check qmass_w19_gattoSartoriToninRatio
+#check qmass_w19_gatto_sartori_tonin_cabibbo_ratio_and_isospin_mean_matches_derived
+#check qmass_w19_charged_pion_kaon_valence_binding_and_hqet_difference_matches_derived
 example :
     qmass_w5_protonValenceMass up_quark_mass.value down_quark_mass.value = 902 / 100 :=
   qmass_w5_proton_valence_qcd_binding_matches_derived.1
@@ -881,5 +972,7 @@ assert_pure_kernel qmass_w9_gell_mann_oakes_renner_condensate_scale_matches_deri
 assert_pure_kernel qmass_w9_neutron_qcd_binding_and_isospin_asymmetry_matches_derived
 assert_pure_kernel qmass_w14_isospin_asymmetry_and_chiral_ratio_identity_matches_derived
 assert_pure_kernel qmass_w14_heavy_quarkonium_binding_offsets_matches_derived
+assert_pure_kernel qmass_w19_gatto_sartori_tonin_cabibbo_ratio_and_isospin_mean_matches_derived
+assert_pure_kernel qmass_w19_charged_pion_kaon_valence_binding_and_hqet_difference_matches_derived
 
 end PhysProof

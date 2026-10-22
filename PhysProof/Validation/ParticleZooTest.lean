@@ -1521,6 +1521,98 @@ theorem zoo_w12_weak_lifetime_hierarchy_and_pion_electromagnetic_fraction_matche
   · simp only [zoo_w12_fractionalMassSplitting, neutron_mass_mev, proton_mass_mev, Set.mem_Icc]
     constructor <;> norm_num
 
+/-- Two-body pseudoscalar leptonic decay rest-frame neutrino energy (and charged-lepton
+    3-momentum magnitude) `E_ν(m_P, m_ℓ) = (m_P² - m_ℓ²) / (2 m_P)` in MeV (`P⁺ → ℓ⁺ ν_ℓ`). -/
+def zoo_w19_twoBodyNeutrinoEnergy (m_parent m_lepton : ℚ) : ℚ :=
+  (m_parent ^ 2 - m_lepton ^ 2) / (2 * m_parent)
+
+/-- Tree-level V−A chiral helicity-suppression branching ratio
+    `R_{e/μ}^tree(m_π, m_e, m_μ) = (m_e / m_μ)² · ((m_π² - m_e²) / (m_π² - m_μ²))²`
+    for `Γ(π⁺ → e⁺ ν_e) / Γ(π⁺ → μ⁺ ν_μ)`. -/
+def zoo_w19_vMinusAHelicityRatio (m_pi m_e m_mu : ℚ) : ℚ :=
+  (m_e / m_mu) ^ 2 * ((m_pi ^ 2 - m_e ^ 2) / (m_pi ^ 2 - m_mu ^ 2)) ^ 2
+
+/-- Relativistic Breit–Wigner inverse propagator denominator
+    `D_BW(s, M_Z, Γ_Z) = (s - M_Z²)² + M_Z² Γ_Z²` around the Z boson pole. -/
+noncomputable def zoo_w19_breitWignerInvDenom (s mZ gammaZ : ℝ) : ℝ :=
+  (s - mZ ^ 2) ^ 2 + mZ ^ 2 * gammaZ ^ 2
+
+/-- **Derived V−A chiral helicity suppression in `π⁺ → e⁺ ν_e / π⁺ → μ⁺ ν_μ` and two-body
+    rest-frame neutrino recoil energies.**
+    Proves the exact relativistic mass-shell identity
+    `(m_P - E_ν(m_P, m_ℓ))² - E_ν(m_P, m_ℓ)² = m_ℓ²` for two-body leptonic decay, encloses
+    the rest-frame neutrino energy `E_ν(π⁺ → μ⁺ ν_μ)` in `[29.79, 29.80]` MeV and
+    `E_ν(K⁺ → μ⁺ ν_μ)` in `[235.53, 235.54]` MeV, brackets the tree-level V−A helicity-suppressed
+    branching ratio `R_{e/μ}^tree` in `[1.283 × 10⁻⁴, 1.284 × 10⁻⁴]`, and conjoins
+    `PionChargedMassTest`, `KaonMassTest`, `MuonMassTest`, and `ElectronMassTest` consistency. -/
+theorem zoo_w19_v_minus_a_helicity_suppression_and_pion_leptonic_kinematics_matches_derived :
+    (∀ m_P m_l : ℚ, m_P ≠ 0 →
+      (m_P - zoo_w19_twoBodyNeutrinoEnergy m_P m_l) ^ 2 -
+        zoo_w19_twoBodyNeutrinoEnergy m_P m_l ^ 2 = m_l ^ 2) ∧
+    zoo_w19_twoBodyNeutrinoEnergy pion_charged_mass.value muon_mass_mev.value ∈
+      Set.Icc (2979 / 100 : ℚ) (2980 / 100) ∧
+    zoo_w19_twoBodyNeutrinoEnergy kaon_charged_mass.value muon_mass_mev.value ∈
+      Set.Icc (23553 / 100 : ℚ) (23554 / 100) ∧
+    zoo_w19_vMinusAHelicityRatio pion_charged_mass.value
+      electron_mass_mev.value muon_mass_mev.value ∈
+      Set.Icc (1283 / 10000000 : ℚ) (1284 / 10000000) ∧
+    TestablePrediction.isConsistent (alpha := PionChargedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := KaonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := MuonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ElectronMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    pionChargedMassTest_consistent, kaonMassTest_consistent,
+    muonMassTest_consistent, electronMassTest_consistent⟩
+  · intro m_P m_l hmP
+    unfold zoo_w19_twoBodyNeutrinoEnergy
+    field_simp
+    ring
+  · simp only [zoo_w19_twoBodyNeutrinoEnergy, pion_charged_mass, muon_mass_mev, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [zoo_w19_twoBodyNeutrinoEnergy, kaon_charged_mass, muon_mass_mev, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [zoo_w19_vMinusAHelicityRatio, pion_charged_mass, electron_mass_mev,
+      muon_mass_mev, Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- **Derived Z-pole Breit–Wigner half-maximum detuning and hadronic `τ → π / K → 2π` Q-value partition.**
+    Proves that the relativistic Breit–Wigner denominator `zoo_w19_breitWignerInvDenom` doubles at
+    the half-width detuning `s = M_Z² ± M_Z Γ_Z`, evaluates the on-shell Z-pole width scale
+    `M_Z Γ_Z = 227559654 / 1000000` GeV² (`∈ [227.55, 227.56]` GeV²) and squared narrow-width
+    suppression `(Γ_Z / M_Z)² ∈ [7.48 × 10⁻⁴, 7.49 × 10⁻⁴]`, proves the exact hadronic Q-value
+    telescoping identity `Q(τ⁻ → π⁻ ν_τ) - Q(τ⁻ → K⁻ ν_τ) = Q(K⁺ → π⁺ π⁰) + m_{π⁰}` (`= 354.10661` MeV),
+    and conjoins `ZooZBosonMassTest`, `ZBosonWidthTest`, `TauMassTest`, `KaonMassTest`,
+    `PionChargedMassTest`, and `PionNeutralMassTest` consistency. -/
+theorem zoo_w19_z_pole_lorentzian_half_width_and_tau_kaon_pion_partition_matches_derived :
+    (∀ mZ gammaZ : ℝ,
+      zoo_w19_breitWignerInvDenom (mZ ^ 2 + mZ * gammaZ) mZ gammaZ =
+        2 * zoo_w19_breitWignerInvDenom (mZ ^ 2) mZ gammaZ) ∧
+    z_boson_mass.value * z_boson_width.value = 227559654 / 1000000 ∧
+    (z_boson_width.value / z_boson_mass.value) ^ 2 ∈
+      Set.Icc (748 / 1000000 : ℚ) (749 / 1000000) ∧
+    (∀ m_tau m_K m_pic m_pi0 : ℚ,
+      zoo_w5_tauDecayQValue m_tau m_pic - zoo_w5_tauDecayQValue m_tau m_K =
+        zoo_w4_kaonTwoPionQValue m_K m_pic m_pi0 + m_pi0) ∧
+    zoo_w5_tauDecayQValue tau_lepton_mass.value pion_charged_mass.value -
+      zoo_w5_tauDecayQValue tau_lepton_mass.value kaon_charged_mass.value =
+      35410661 / 100000 ∧
+    TestablePrediction.isConsistent (alpha := ZooZBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonWidthTest) ∧
+    TestablePrediction.isConsistent (alpha := TauMassTest) ∧
+    TestablePrediction.isConsistent (alpha := KaonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := PionChargedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := PionNeutralMassTest) := by
+  refine ⟨fun mZ gammaZ => by unfold zoo_w19_breitWignerInvDenom; ring,
+    ?_, ?_,
+    fun m_tau m_K m_pic m_pi0 => by unfold zoo_w5_tauDecayQValue zoo_w4_kaonTwoPionQValue; ring,
+    ?_,
+    zooZBosonMassTest_consistent, zBosonWidthTest_consistent,
+    tauMassTest_consistent, kaonMassTest_consistent,
+    pionChargedMassTest_consistent, pionNeutralMassTest_consistent⟩
+  · simp only [z_boson_mass, z_boson_width]; norm_num
+  · simp only [z_boson_width, z_boson_mass, Set.mem_Icc]; constructor <;> norm_num
+  · unfold zoo_w5_tauDecayQValue tau_lepton_mass pion_charged_mass kaon_charged_mass; norm_num
+
 #check zoo_w5_koideRatio
 #check zoo_w5_tauDecayQValue
 #check zoo_w5_pionEmMassSqSplitting
@@ -1532,12 +1624,17 @@ theorem zoo_w12_weak_lifetime_hierarchy_and_pion_electromagnetic_fraction_matche
 #check zoo_w4_kaonThreePionQValue
 #check zoo_w12_dileptonQValue
 #check zoo_w12_fractionalMassSplitting
+#check zoo_w19_twoBodyNeutrinoEnergy
+#check zoo_w19_vMinusAHelicityRatio
+#check zoo_w19_breitWignerInvDenom
 #check zoo_w5_koide_and_tau_hadronic_kinematics_matches_derived
 #check zoo_w5_meson_gmor_and_z_narrow_width_matches_derived
 #check zoo_w4_chiral_gmor_and_kaon_decay_kinematics_matches_derived
 #check zoo_w4_nucleon_lepton_mass_ratios_and_isospin_matches_derived
 #check zoo_w12_quarkonium_lepton_thresholds_and_tau_muon_ratio_matches_derived
 #check zoo_w12_weak_lifetime_hierarchy_and_pion_electromagnetic_fraction_matches_derived
+#check zoo_w19_v_minus_a_helicity_suppression_and_pion_leptonic_kinematics_matches_derived
+#check zoo_w19_z_pole_lorentzian_half_width_and_tau_kaon_pion_partition_matches_derived
 example :
     zoo_w5_koideRatio electron_mass_mev.value muon_mass_mev.value tau_lepton_mass.value ∈
       Set.Icc (66666 / 100000 : ℝ) (66667 / 100000) :=
@@ -1552,6 +1649,8 @@ assert_pure_kernel zoo_w4_chiral_gmor_and_kaon_decay_kinematics_matches_derived
 assert_pure_kernel zoo_w4_nucleon_lepton_mass_ratios_and_isospin_matches_derived
 assert_pure_kernel zoo_w12_quarkonium_lepton_thresholds_and_tau_muon_ratio_matches_derived
 assert_pure_kernel zoo_w12_weak_lifetime_hierarchy_and_pion_electromagnetic_fraction_matches_derived
+assert_pure_kernel zoo_w19_v_minus_a_helicity_suppression_and_pion_leptonic_kinematics_matches_derived
+assert_pure_kernel zoo_w19_z_pole_lorentzian_half_width_and_tau_kaon_pion_partition_matches_derived
 
 end PhysProof
 
