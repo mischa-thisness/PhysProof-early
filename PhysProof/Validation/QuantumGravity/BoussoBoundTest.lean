@@ -987,5 +987,106 @@ assert_pure_kernel bousso_smbh_non_bh_complement_and_dS_gap_matches_derived
 assert_pure_kernel bousso_w15_horizon_area_entropy_ratio_and_bekenstein_matches_derived
 assert_pure_kernel bousso_w15_dS_horizon_area_and_worst_corner_margin_matches_derived
 
+/-! ## Wave 19 (s997): Gibbons–Hawking `G Λ S_dS = 3π` invariant & SMBH dominance odds lock -/
+
+/-- **Wave 19 Gibbons–Hawking `G Λ S_dS = 3π` invariant and log₁₀ decade-filling ratio
+    derived bridge (`bousso_s997_dS_entropy_lambda_product_and_decade_ratio_matches_derived`):**
+    1. For every `G Λ : ℝ` with `G ≠ 0` and `Λ ≠ 0`, `G * Λ * dS_entropy G Λ = 3 * Real.pi`,
+       and at `G = 1`, `measuredLambdaPlanck * dS_entropy 1 measuredLambdaPlanck = 3 * Real.pi`;
+    2. The dimensionless log₁₀ decade-filling ratio
+       `universe_entropy_egan_lineweaver_log10.value / cosmic_horizon_bousso_bound_log10.value`
+       equals `10449 / 12241 ∈ [0.853, 0.854]`, and the complementary fractional decade headroom
+       equals `1792 / 12241 ∈ [0.146, 0.147]`;
+    3. Both `UniverseEntropyEganLineweaverTest` and `CosmicHorizonBoussoBoundTest` are consistent. -/
+theorem bousso_s997_dS_entropy_lambda_product_and_decade_ratio_matches_derived :
+    (∀ G Λ : ℝ, G ≠ 0 → Λ ≠ 0 → G * Λ * dS_entropy G Λ = 3 * Real.pi) ∧
+    measuredLambdaPlanck * dS_entropy 1 measuredLambdaPlanck = 3 * Real.pi ∧
+    (universe_entropy_egan_lineweaver_log10.value : ℝ) /
+      (cosmic_horizon_bousso_bound_log10.value : ℝ) = 10449 / 12241 ∧
+    (universe_entropy_egan_lineweaver_log10.value : ℝ) /
+      (cosmic_horizon_bousso_bound_log10.value : ℝ) ∈
+      Set.Icc (853 / 1000 : ℝ) (854 / 1000) ∧
+    ((cosmic_horizon_bousso_bound_log10.value : ℝ) -
+      (universe_entropy_egan_lineweaver_log10.value : ℝ)) /
+      (cosmic_horizon_bousso_bound_log10.value : ℝ) ∈
+      Set.Icc (146 / 1000 : ℝ) (147 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := UniverseEntropyEganLineweaverTest) ∧
+    TestablePrediction.isConsistent (alpha := CosmicHorizonBoussoBoundTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    universeEntropyEganLineweaverTest_consistent, cosmicHorizonBoussoBoundTest_consistent⟩
+  · intro G Λ hG hΛ
+    unfold dS_entropy
+    have hGΛ : G * Λ ≠ 0 := mul_ne_zero hG hΛ
+    exact mul_div_cancel₀ (3 * Real.pi) hGΛ
+  · unfold dS_entropy
+    rw [one_mul]
+    have hΛ : measuredLambdaPlanck ≠ 0 := by
+      unfold measuredLambdaPlanck
+      positivity
+    exact mul_div_cancel₀ (3 * Real.pi) hΛ
+  · simp only [universe_entropy_egan_lineweaver_log10, cosmic_horizon_bousso_bound_log10]
+    push_cast
+    norm_num
+  · rw [Set.mem_Icc]
+    simp only [universe_entropy_egan_lineweaver_log10, cosmic_horizon_bousso_bound_log10]
+    constructor <;> push_cast <;> norm_num
+  · rw [Set.mem_Icc]
+    simp only [universe_entropy_egan_lineweaver_log10, cosmic_horizon_bousso_bound_log10]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Wave 19 SMBH-to-non-SMBH entropy dominance odds (`993 / 7 ∈ [141.8, 141.9]`) and 1σ interval
+    enclosure derived bridge (`bousso_s997_smbh_to_non_bh_dominance_odds_and_interval_enclosure_matches_derived`):**
+    1. Proves the exact algebraic partition identity `f + (1 − f) = 1` and odds identity
+       `1 + f / (1 − f) = 1 / (1 − f)` for every `f ≠ 1`;
+    2. Evaluates the central SMBH-to-non-BH entropy odds ratio
+       `smbh_entropy_dominance_fraction.value / (1 − smbh_entropy_dominance_fraction.value) = 993 / 7`
+       inside `[141.8, 141.9]`;
+    3. Proves that across the entire 1σ interval `f ∈ smbh_entropy_dominance_fraction.interval`,
+       the non-BH complement `1 − f` lies in `[0.002, 0.012]` and the horizon-saturated product
+       `f * schwarzschild_bousso_saturation_ratio.value` lies in `[0.988, 0.998]`, alongside
+       `SmbhEntropyDominanceTest` and `SchwarzschildBoussoSaturationTest` consistency. -/
+theorem bousso_s997_smbh_to_non_bh_dominance_odds_and_interval_enclosure_matches_derived :
+    (∀ f : ℝ, f ≠ 1 → 1 + f / (1 - f) = 1 / (1 - f)) ∧
+    (smbh_entropy_dominance_fraction.value : ℝ) /
+      (1 - (smbh_entropy_dominance_fraction.value : ℝ)) = 993 / 7 ∧
+    (smbh_entropy_dominance_fraction.value : ℝ) /
+      (1 - (smbh_entropy_dominance_fraction.value : ℝ)) ∈
+      Set.Icc (1418 / 10 : ℝ) (1419 / 10) ∧
+    (∀ f ∈ smbh_entropy_dominance_fraction.interval,
+      1 - f ∈ Set.Icc (2 / 1000 : ℝ) (12 / 1000) ∧
+      f * (schwarzschild_bousso_saturation_ratio.value : ℝ) ∈
+        Set.Icc (988 / 1000 : ℝ) (998 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := SmbhEntropyDominanceTest) ∧
+    TestablePrediction.isConsistent (alpha := SchwarzschildBoussoSaturationTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    smbhEntropyDominanceTest_consistent, schwarzschildBoussoSaturationTest_consistent⟩
+  · intro f hf
+    have h1f : 1 - f ≠ 0 := sub_ne_zero.mpr (Ne.symm hf)
+    calc 1 + f / (1 - f)
+      _ = (1 - f) / (1 - f) + f / (1 - f) := by rw [div_self h1f]
+      _ = ((1 - f) + f) / (1 - f) := by rw [← add_div]
+      _ = 1 / (1 - f) := by ring
+  · simp only [smbh_entropy_dominance_fraction]
+    push_cast
+    norm_num
+  · rw [Set.mem_Icc]
+    simp only [smbh_entropy_dominance_fraction]
+    constructor <;> push_cast <;> norm_num
+  · intro f hf
+    rw [Measurement.interval, Set.mem_Icc] at hf
+    simp only [smbh_entropy_dominance_fraction, schwarzschild_bousso_saturation_ratio] at hf ⊢
+    push_cast at hf ⊢
+    refine ⟨?_, ?_⟩
+    · rw [Set.mem_Icc]
+      constructor <;> linarith [hf.1, hf.2]
+    · rw [Set.mem_Icc]
+      constructor <;> linarith [hf.1, hf.2]
+
+#check bousso_s997_dS_entropy_lambda_product_and_decade_ratio_matches_derived
+#check bousso_s997_smbh_to_non_bh_dominance_odds_and_interval_enclosure_matches_derived
+assert_pure_kernel bousso_s997_dS_entropy_lambda_product_and_decade_ratio_matches_derived
+assert_pure_kernel bousso_s997_smbh_to_non_bh_dominance_odds_and_interval_enclosure_matches_derived
+
 end PhysProof
+
 

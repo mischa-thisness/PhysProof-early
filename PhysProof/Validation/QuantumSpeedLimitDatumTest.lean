@@ -463,6 +463,92 @@ theorem qsl_dat_s993_relative_rounding_excess_and_half_gap_datum_matches_derived
 assert_pure_kernel qsl_dat_s993_min_duration_scaling_and_unit_energy_enclosure_matches_derived
 assert_pure_kernel qsl_dat_s993_relative_rounding_excess_and_half_gap_datum_matches_derived
 
+/-! ## Wave 19 (s997): Lloyd rate additivity, duration–rate reciprocal lock & midpoint gap datum -/
+
+/-- **Derived additivity of `qsl_dat_s989_maxOpsPerSecond`, reciprocal duration–rate product, and `[1, 2]` J band.**
+    Proves that `qsl_dat_s989_maxOpsPerSecond` is additive (`maxOps(E₁ + E₂) = maxOps(E₁) + maxOps(E₂)`)
+    and homogeneous (`maxOps(α E) = α · maxOps(E)`), proves the exact reciprocal identity
+    `qsl_dat_s989_minDurationSeconds ΔE * qsl_dat_s989_maxOpsPerSecond ΔE = 1` for every `ΔE ≠ 0`,
+    and shows that across the `[1, 2]` J energy band `qsl_dat_s989_maxOpsPerSecond E` lies inside
+    `[6.036760 × 10³³, 1.2073522 × 10³⁴]` ops/s. -/
+theorem qsl_dat_s997_max_ops_additivity_and_duration_product_matches_derived :
+    (∀ E₁ E₂ : ℝ,
+      qsl_dat_s989_maxOpsPerSecond (E₁ + E₂) =
+        qsl_dat_s989_maxOpsPerSecond E₁ + qsl_dat_s989_maxOpsPerSecond E₂) ∧
+    (∀ α E : ℝ,
+      qsl_dat_s989_maxOpsPerSecond (α * E) = α * qsl_dat_s989_maxOpsPerSecond E) ∧
+    (∀ ΔE : ℝ, ΔE ≠ 0 →
+      qsl_dat_s989_minDurationSeconds ΔE * qsl_dat_s989_maxOpsPerSecond ΔE = 1) ∧
+    (∀ E ∈ Set.Icc (1 : ℝ) 2,
+      qsl_dat_s989_maxOpsPerSecond E ∈
+        Set.Icc (6036760 * 10 ^ 27 : ℝ) (12073522 * 10 ^ 27 : ℝ)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro E₁ E₂
+    unfold qsl_dat_s989_maxOpsPerSecond
+    ring
+  · intro α E
+    unfold qsl_dat_s989_maxOpsPerSecond
+    ring
+  · intro ΔE hE
+    exact (qsl_dat_s989_energy_time_reciprocity_and_unit_joule_rate_matches_derived.2.1 ΔE hE).2
+  · intro E hE
+    have hrate := qsl_dat_s989_energy_time_reciprocity_and_unit_joule_rate_matches_derived.1 E
+    have htight :
+        (6036760 * 10 ^ 27 : ℝ) ≤ qsl_dat_w7_lloydReciprocalFloorPerJouleSecond ∧
+          qsl_dat_w7_lloydReciprocalFloorPerJouleSecond ≤ (6036761 * 10 ^ 27 : ℝ) := by
+      unfold qsl_dat_w7_lloydReciprocalFloorPerJouleSecond qsl_dat_w7_planckConstantJouleSeconds
+      constructor <;> norm_num
+    rw [Set.mem_Icc] at hE ⊢
+    rw [hrate]
+    constructor <;> nlinarith [hE.1, hE.2, htight.1, htight.2]
+
+/-- **Derived legacy-to-exact floor ratio (`132528000 / 132521403`) and rounding-gap midpoint witness.**
+    Proves that `qsl_dat_s989_legacyRoundedFloorJouleSeconds / piHbarHalfJouleSeconds = 132528000 / 132521403`
+    and lies in `[1.000049, 1.000050]`, evaluates the exact arithmetic midpoint of the s919
+    rounding gap `(piHbarHalfJouleSeconds + qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 2`
+    to `265049403 / (16 * 10 ^ 41) ∈ [1.6565587 × 10⁻³⁴, 1.6565588 × 10⁻³⁴]` J·s, and proves
+    that this midpoint satisfies the exact `h / 4` floor (`∈ Set.Ici piHbarHalfJouleSeconds`)
+    while violating the pre-s919 rounded constant (`∉ Set.Ici qsl_dat_s989_legacyRoundedFloorJouleSeconds`). -/
+theorem qsl_dat_s997_legacy_floor_ratio_and_midpoint_datum_witness_matches_derived :
+    qsl_dat_s989_legacyRoundedFloorJouleSeconds / piHbarHalfJouleSeconds =
+      132528000 / 132521403 ∧
+    qsl_dat_s989_legacyRoundedFloorJouleSeconds / piHbarHalfJouleSeconds ∈
+      Set.Icc (1000049 / 10 ^ 6 : ℝ) (1000050 / 10 ^ 6 : ℝ) ∧
+    (piHbarHalfJouleSeconds + qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 2 =
+      265049403 / (16 * 10 ^ 41) ∧
+    (piHbarHalfJouleSeconds + qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 2 ∈
+      Set.Icc (16565587 / 10 ^ 41 : ℝ) (16565588 / 10 ^ 41 : ℝ) ∧
+    (piHbarHalfJouleSeconds + qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 2 ∈
+      Set.Ici piHbarHalfJouleSeconds ∧
+    (piHbarHalfJouleSeconds + qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 2 ∉
+      Set.Ici qsl_dat_s989_legacyRoundedFloorJouleSeconds := by
+  have heq : piHbarHalfJouleSeconds = qsl_dat_w7_planckConstantJouleSeconds / 4 :=
+    InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    norm_num
+  · rw [heq, Set.mem_Icc]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    constructor <;> norm_num
+  · rw [heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    norm_num
+  · rw [heq, Set.mem_Icc]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    constructor <;> norm_num
+  · rw [Set.mem_Ici, heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    norm_num
+  · rw [Set.mem_Ici, heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    norm_num
+
+#check qsl_dat_s997_max_ops_additivity_and_duration_product_matches_derived
+#check qsl_dat_s997_legacy_floor_ratio_and_midpoint_datum_witness_matches_derived
+assert_pure_kernel qsl_dat_s997_max_ops_additivity_and_duration_product_matches_derived
+assert_pure_kernel qsl_dat_s997_legacy_floor_ratio_and_midpoint_datum_witness_matches_derived
+
 end PhysProof
 
 -- Positive axiom pins: this chain MUST carry both project axioms, or it is not

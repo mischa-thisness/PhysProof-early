@@ -784,4 +784,99 @@ theorem solar_s993_landauer_power_per_op_and_surpass_luminosity_fraction_matches
 assert_pure_kernel solar_s993_theSun_substrate_fields_and_lloyd_cold_sink_margin_matches_derived
 assert_pure_kernel solar_s993_landauer_power_per_op_and_surpass_luminosity_fraction_matches_derived
 
+/-! ## Wave 19 (s997): Bekenstein-to-Landauer state-refresh timescale & rest-energy/mass density lock -/
+
+/-- **Derived Bekenstein-to-Landauer state-refresh timescales (`C_Bek / R_Landauer`) and 1σ biosphere rate headroom.**
+    Evaluates the photospheric Bekenstein state-refresh timescale
+    `sunBekensteinCapacity_bits / sunLandauerRate_ops_per_s = (12 / 23) × 10³⁷` s
+    inside `[5.217 × 10³⁶, 5.218 × 10³⁶]` s, the CMB cold-sink refresh timescale
+    `sunBekensteinCapacity_bits / sunLandauerRate_coldSink_ops_per_s = 24 × 10³²` s,
+    the solar-to-biosphere rate ratio `sunLandauerRate_ops_per_s / biosphere_neuronal_rate_measurement.value = 69 × 10¹⁸`,
+    and proves that across the full 1σ biosphere interval `r_bio ∈ biosphere_neuronal_rate_measurement.interval`
+    the net rate headroom `sunLandauerRate_ops_per_s − r_bio` lies in `[6.899 × 10⁴⁵, 6.900 × 10⁴⁵]` ops/s. -/
+theorem solar_s997_bekenstein_refresh_time_and_biosphere_headroom_matches_derived :
+    InformationThermodynamics.sunBekensteinCapacity_bits /
+      InformationThermodynamics.sunLandauerRate_ops_per_s =
+      (12 / 23) * 10 ^ 37 ∧
+    InformationThermodynamics.sunBekensteinCapacity_bits /
+      InformationThermodynamics.sunLandauerRate_ops_per_s ∈
+      Set.Icc (5217 * 10 ^ 33 : ℚ) (5218 * 10 ^ 33 : ℚ) ∧
+    InformationThermodynamics.sunBekensteinCapacity_bits /
+      InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s =
+      24 * 10 ^ 32 ∧
+    InformationThermodynamics.sunLandauerRate_ops_per_s /
+      biosphere_neuronal_rate_measurement.value = 69 * 10 ^ 18 ∧
+    (∀ r_bio ∈ biosphere_neuronal_rate_measurement.interval,
+      ((InformationThermodynamics.sunLandauerRate_ops_per_s : ℚ) : ℝ) - r_bio ∈
+        Set.Icc (6899 * 10 ^ 42 : ℝ) (6900 * 10 ^ 42 : ℝ)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · norm_num [InformationThermodynamics.sunBekensteinCapacity_bits,
+              InformationThermodynamics.sunLandauerRate_ops_per_s]
+  · rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.sunBekensteinCapacity_bits,
+               InformationThermodynamics.sunLandauerRate_ops_per_s]
+    constructor <;> norm_num
+  · norm_num [InformationThermodynamics.sunBekensteinCapacity_bits,
+              InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s]
+  · norm_num [InformationThermodynamics.sunLandauerRate_ops_per_s,
+              biosphere_neuronal_rate_measurement]
+  · intro r_bio hr
+    rw [Measurement.interval, Set.mem_Icc] at hr
+    simp only [biosphere_neuronal_rate_measurement] at hr
+    rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.sunLandauerRate_ops_per_s]
+    push_cast at hr ⊢
+    constructor <;> linarith [hr.1, hr.2]
+
+/-- **Derived exact stock-to-flow horizon (`(7152 / 1531) × 10²⁰` s) and 1σ solar mass-to-light power density.**
+    Proves that `solarLuminosity_W` equals `solar_luminosity_measurement.value = 38275 × 10²²` W,
+    evaluates the exact rest-energy-to-luminosity stock/flow horizon
+    `sunRestEnergy_J / solarLuminosity_W = (7152 / 1531) × 10²⁰` s inside
+    `[4.671 × 10²⁰, 4.672 × 10²⁰]` s, evaluates the nominal solar power-to-mass density
+    `solarLuminosity_W / solarMass_kg = 38275 / (1989 × 10⁵) ∈ [1.924 × 10⁻⁴, 1.925 × 10⁻⁴]` W/kg,
+    and proves that across the entire 1σ interval `L ∈ solar_luminosity_measurement.interval`
+    `L / solarMass_kg` lies in `[1.923 × 10⁻⁴, 1.925 × 10⁻⁴]` W/kg. -/
+theorem solar_s997_iau_to_sorce_luminosity_shift_and_mass_power_density_matches_derived :
+    InformationThermodynamics.solarLuminosity_W = solar_luminosity_measurement.value ∧
+    InformationThermodynamics.sunRestEnergy_J /
+      InformationThermodynamics.solarLuminosity_W =
+      (7152 / 1531) * 10 ^ 20 ∧
+    InformationThermodynamics.sunRestEnergy_J /
+      InformationThermodynamics.solarLuminosity_W ∈
+      Set.Icc (4671 * 10 ^ 17 : ℚ) (4672 * 10 ^ 17 : ℚ) ∧
+    InformationThermodynamics.solarLuminosity_W /
+      InformationThermodynamics.solarMass_kg = 38275 / (1989 * 10 ^ 5) ∧
+    InformationThermodynamics.solarLuminosity_W /
+      InformationThermodynamics.solarMass_kg ∈
+      Set.Icc (1924 / 10 ^ 7 : ℚ) (1925 / 10 ^ 7 : ℚ) ∧
+    (∀ L ∈ solar_luminosity_measurement.interval,
+      L / ((InformationThermodynamics.solarMass_kg : ℚ) : ℝ) ∈
+        Set.Icc (1923 / 10 ^ 7 : ℝ) (1925 / 10 ^ 7 : ℝ)) := by
+  refine ⟨rfl, ?_, ?_, ?_, ?_, ?_⟩
+  · norm_num [InformationThermodynamics.sunRestEnergy_J,
+              InformationThermodynamics.solarLuminosity_W]
+  · rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.sunRestEnergy_J,
+               InformationThermodynamics.solarLuminosity_W]
+    constructor <;> norm_num
+  · norm_num [InformationThermodynamics.solarLuminosity_W,
+              InformationThermodynamics.solarMass_kg]
+  · rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.solarLuminosity_W,
+               InformationThermodynamics.solarMass_kg]
+    constructor <;> norm_num
+  · intro L hL
+    rw [Measurement.interval, Set.mem_Icc] at hL
+    simp only [solar_luminosity_measurement] at hL
+    rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.solarMass_kg]
+    push_cast at hL ⊢
+    constructor <;> linarith [hL.1, hL.2]
+
+#check solar_s997_bekenstein_refresh_time_and_biosphere_headroom_matches_derived
+#check solar_s997_iau_to_sorce_luminosity_shift_and_mass_power_density_matches_derived
+assert_pure_kernel solar_s997_bekenstein_refresh_time_and_biosphere_headroom_matches_derived
+assert_pure_kernel solar_s997_iau_to_sorce_luminosity_shift_and_mass_power_density_matches_derived
+
 end PhysProof
+
