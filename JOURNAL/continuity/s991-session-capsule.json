@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "s991-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity lead integrator)",
+  "session_id": "991",
+  "investigation_id": "s991-validation-derivations-wave13",
+  "investigation_ids": [
+    "s991-validation-derivations-wave13",
+    "s991-val-casimir-cm-w13",
+    "s991-val-cm-cosmo-w13",
+    "s991-val-cosmo-digital-w13",
+    "s991-val-metrology-pw-w13"
+  ],
+  "title": "Experimental Validation Derivations Wave 13: +64 pure-kernel *_matches_derived theorems across 32 modules (raising 32 derived=6 modules to derived=8, reaching 951 total across 138/142 files; 100% of modules at 6+ derived theorems, 90/138 at 7+) and 365/365 reviewed benchmark rows across 91 trails",
+  "outcome": "Dispatched and merged 4 import-disjoint parallel subagent worktrees onto main adding 64 new sorry-free pure-kernel *_matches_derived theorems (+2,135 lines across 32 validation modules), raising 32 derived=6 validation modules in PhysProof/Validation to derived=8 (so 100% of all 138 validation test and bridge modules carry at least 6 pure-kernel *_matches_derived theorems, 90/138 = 65.2% carry 7+, and 48/138 = 34.8% carry 8+) and lifting total derived theorems from 887 to 951 across 138/142 files: (1) Worker 1 (s991-val-casimir-cm-w13, 73d15248d) added 16 *_matches_derived theorems across CollectiveComputationTest, CasimirCalibrationBridge, CasimirEnergyBridge, CasimirFiniteMotionBridge, CasimirLocalGapBridge, CasimirPotentialBridge, CasimirQHETest, and CasimirResonanceBridge (all raised 6 -> 8); (2) Worker 2 (s991-val-cm-cosmo-w13, 51d5d979e) added 16 *_matches_derived theorems across CondensedMatterClassicsTest, FQHEFractionalChargeTest, JosephsonDynamicsBridge, ThermalPartitionBridge, BBNDeuteriumTest, CMBTest, ClassicalAndPTATest, and CyclicUniverseTest (all raised 6 -> 8); (3) Worker 3 (s991-val-cosmo-digital-w13, 62c5f21f2) added 16 *_matches_derived theorems across HawkingRadiatedEnergy, NeutronInterferometryTest, PrecisionGRTest, CrossValidation, DigitalTest, LandauerTest, LanguageOfThoughtTest, and Math2Test (all raised 6 -> 8); and (4) Worker 4 (s991-val-metrology-pw-w13, 778ee0172) added 16 *_matches_derived theorems across MetrologyConfidenceBridge, MetrologyDetectionBridge, MetrologyEstimatorBridge, MetrologyOptimalPhaseBridge, MetrologySensitivityBridge, PageWoottersClockPOVMBridge, PageWoottersConditioningBridge, and PageWoottersFiniteWindowBridge (all raised 6 -> 8). Refreshed all SHA-256 receipts across data/validation-trails.json and data/validation-evidence-reviews.json, maintaining 365/365 (100.0%) reviewed benchmark rows across 91 trails with 0 stale.",
+  "changes": [
+    "Merged Worker 1 (73d15248d): +16 pure-kernel *_matches_derived theorems across 8 CollectiveComputation and Casimir CondensedMatter modules (all raised from 6 to 8).",
+    "Merged Worker 2 (51d5d979e): +16 pure-kernel *_matches_derived theorems across 8 CondensedMatter and CosmologyGravity modules (all raised from 6 to 8).",
+    "Merged Worker 3 (62c5f21f2): +16 pure-kernel *_matches_derived theorems across 8 CosmologyGravity, CrossValidation, Digital, Landauer, LoT, and Math2 modules (all raised from 6 to 8).",
+    "Merged Worker 4 (778ee0172): +16 pure-kernel *_matches_derived theorems across 8 Metrology and Page-Wootters bridge modules (all raised from 6 to 8).",
+    "Refreshed all SHA-256 inputs receipts in data/validation-trails.json and data/validation-evidence-reviews.json, maintaining 365/365 reviewed benchmark rows (0 stale)."
+  ],
+  "uncertainty": "951 pure-kernel *_matches_derived theorems now span 138/142 validation modules with zero derived<6 modules remaining (48 modules at 6, 42 at 7, 46 at 8, 1 at 9, 1 at 11); 91 trails in data/validation-trails.json cover 365 of 365 benchmark rows (100.0%, 0 stale).",
+  "next_decision": "Continue Wave 14 in Session 992: raise 32 more derived=6 validation modules to derived=8 (crossing 1,000+ pure-kernel *_matches_derived theorems across PhysProof/Validation) while maintaining 365/365 reviewed trail coverage.",
+  "evidence": [
+    {
+      "label": "Session 991 journal",
+      "path": "JOURNAL/session-991.md"
+    },
+    {
+      "label": "Reviewed validation trails registry",
+      "path": "data/validation-trails.json"
+    }
+  ],
+  "recorded_at": "2026-10-22T06:32:00.000000Z"
+}

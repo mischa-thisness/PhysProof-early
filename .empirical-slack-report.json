@@ -1,9 +1,9 @@
 {
-  "generated": "2026-10-22T05:36:01.914994+00:00",
+  "generated": "2026-10-22T06:36:21.800081+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
-      "DISCRIMINATING": 172,
+      "DISCRIMINATING": 173,
       "WEAK": 98,
       "NON_DISCRIMINATING": 21,
       "UNFALSIFIABLE_BY_WIDTH": 2,
@@ -12,8 +12,8 @@
       "NEGATED_CLAIM": 103,
       "HYPOTHESIS_POSITION": 39
     },
-    "median_approach_margin_decades": 0.6767,
-    "scored_claims": 293,
+    "median_approach_margin_decades": 0.6728,
+    "scored_claims": 294,
     "most_discriminating_top10": [
       {
         "name": "HolevoQubitTest",
@@ -6788,6 +6788,44 @@
       "approach_margin_raw": 0.6532,
       "binding_side": "hi",
       "approach_margin": 0.6532,
+      "klass": "DISCRIMINATING"
+    },
+    {
+      "name": "cas_cal_s991_error_bound_scaling_and_qft_consistency_matches_derived",
+      "file": "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean",
+      "line": 262,
+      "site_kind": "consistentWith",
+      "measurement": "casimir_force_decca",
+      "bound_raw": "Set.Icc (99 / 100 : \u211d) (101 / 100)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+      "measurement_value": "1",
+      "measurement_uncertainty": "1/200",
+      "measurement_interval": [
+        "199/200",
+        "201/200"
+      ],
+      "bound": [
+        "99/100",
+        "101/100"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/50",
+      "measurement_width": "1/100",
+      "dist_to_lo": "1/200",
+      "dist_to_hi": "1/200",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 0.301,
+      "approach_margin_raw": -0.301,
+      "binding_side": "lo",
+      "approach_margin": -0.301,
       "klass": "DISCRIMINATING"
     },
     {
@@ -30460,10 +30498,10 @@
   "stats": {
     "files_scanned": 872,
     "measurements_indexed": 404,
-    "claims_total": 637,
-    "claims_parsed": 537,
+    "claims_total": 638,
+    "claims_parsed": 538,
     "claims_unparsed": 100,
-    "coverage_pct": 84.3,
+    "coverage_pct": 84.33,
     "findings_count": 74,
     "suppressed_count": 6,
     "containment_violation_count": 0,
