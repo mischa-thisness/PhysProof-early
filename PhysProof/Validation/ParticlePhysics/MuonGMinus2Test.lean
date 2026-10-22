@@ -720,6 +720,99 @@ theorem mg2_w9_sm_discrepancy_and_schwinger_gap_matches_derived :
   · rw [hsm]; linarith [h1.2]
   · rw [hsm]; linarith [h1.1]
 
+/-- **Net two-loop muon QED shift `(4.1317 × 10⁻⁶, 4.1318 × 10⁻⁶)` and positive
+    post-two-loop FNAL and SM residuals `(3.7 × 10⁻⁷, 3.9 × 10⁻⁷)`.**
+    Proves the exact algebraic identity for `mg2_w6_muonTwoLoopSum - α/(2π)`,
+    brackets this net two-loop muon QED shift in `(41317 / 10 ^ 10, 41318 / 10 ^ 10)`,
+    brackets both `(muon_amu_fnal.value : ℝ) - mg2_w6_muonTwoLoopSum` and
+    `(muon_amu_sm.value : ℝ) - mg2_w6_muonTwoLoopSum` in `(37 / 10 ^ 8, 39 / 10 ^ 8)`,
+    and conjoins `TestablePrediction.isConsistent (alpha := MuonGMinus2Test)`. -/
+theorem mg2_w14_net_two_loop_shift_and_post_two_loop_residual_matches_derived :
+    mg2_w6_muonTwoLoopSum - alphaCODATA2022 / (2 * Real.pi) =
+      ((qedTwoLoopCoeff : ℝ) + (mg2_w6_muonMassDepTwoLoopCoeff : ℝ)) *
+        (alphaCODATA2022 / Real.pi) ^ 2 ∧
+    (41317 / 10 ^ 10 : ℝ) <
+      mg2_w6_muonTwoLoopSum - alphaCODATA2022 / (2 * Real.pi) ∧
+    mg2_w6_muonTwoLoopSum - alphaCODATA2022 / (2 * Real.pi) <
+      41318 / 10 ^ 10 ∧
+    (37 / 10 ^ 8 : ℝ) < (muon_amu_fnal.value : ℝ) - mg2_w6_muonTwoLoopSum ∧
+    (muon_amu_fnal.value : ℝ) - mg2_w6_muonTwoLoopSum < 39 / 10 ^ 8 ∧
+    (37 / 10 ^ 8 : ℝ) < (muon_amu_sm.value : ℝ) - mg2_w6_muonTwoLoopSum ∧
+    (muon_amu_sm.value : ℝ) - mg2_w6_muonTwoLoopSum < 39 / 10 ^ 8 ∧
+    TestablePrediction.isConsistent (alpha := MuonGMinus2Test) := by
+  have h2 := two_loop_sum_in_band
+  have hα : alphaCODATA2022 = 10 ^ 9 / 137035999177 := by
+    unfold alphaCODATA2022
+    simp only [alpha_inverse_codata2022]
+    push_cast
+    norm_num
+  have hπ2pos : (0 : ℝ) < Real.pi ^ 2 := by positivity
+  have hid : mg2_w6_muonTwoLoopSum - alphaCODATA2022 / (2 * Real.pi) =
+      ((qedTwoLoopCoeff : ℝ) + (mg2_w6_muonMassDepTwoLoopCoeff : ℝ)) *
+        (alphaCODATA2022 / Real.pi) ^ 2 := by
+    unfold mg2_w6_muonTwoLoopSum
+    ring
+  have hmass_lo : (59039 / 10 ^ 10 : ℝ) <
+      (mg2_w6_muonMassDepTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 := by
+    rw [div_pow, ← mul_div_assoc, lt_div_iff₀ hπ2pos, hα]
+    simp only [mg2_w6_muonMassDepTwoLoopCoeff]
+    push_cast
+    nlinarith [Real.pi_gt_d6, Real.pi_lt_d6]
+  have hmass_hi : (mg2_w6_muonMassDepTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 <
+      59042 / 10 ^ 10 := by
+    rw [div_pow, ← mul_div_assoc, div_lt_iff₀ hπ2pos, hα]
+    simp only [mg2_w6_muonMassDepTwoLoopCoeff]
+    push_cast
+    nlinarith [Real.pi_gt_d6, Real.pi_lt_d6]
+  have hsplit : mg2_w6_muonTwoLoopSum =
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) +
+      (mg2_w6_muonMassDepTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 := by
+    unfold mg2_w6_muonTwoLoopSum
+    ring
+  have hfnal : (muon_amu_fnal.value : ℝ) = 116592059 / 100000000000 := by
+    simp [muon_amu_fnal]
+  have hsm : (muon_amu_sm.value : ℝ) = 116591810 / 100000000000 := by
+    simp [muon_amu_sm]
+  refine ⟨hid, ?_, ?_, ?_, ?_, ?_, ?_, muonGMinus2Test_consistent⟩
+  · rw [hid, div_pow, ← mul_div_assoc, lt_div_iff₀ hπ2pos, hα]
+    simp only [qedTwoLoopCoeff, mg2_w6_muonMassDepTwoLoopCoeff]
+    push_cast
+    nlinarith [Real.pi_gt_d6, Real.pi_lt_d6]
+  · rw [hid, div_pow, ← mul_div_assoc, div_lt_iff₀ hπ2pos, hα]
+    simp only [qedTwoLoopCoeff, mg2_w6_muonMassDepTwoLoopCoeff]
+    push_cast
+    nlinarith [Real.pi_gt_d6, Real.pi_lt_d6]
+  · rw [hfnal, hsplit]; linarith [h2.2, hmass_hi]
+  · rw [hfnal, hsplit]; linarith [h2.1, hmass_lo]
+  · rw [hsm, hsplit]; linarith [h2.2, hmass_hi]
+  · rw [hsm, hsplit]; linarith [h2.1, hmass_lo]
+
+/-- **Sub-ppm relative uncertainties of `muon_amu_fnal` (`0.189` ppm) and
+    `muon_amu_sm` (`0.369` ppm), plus `5.1σ` tension lock.**
+    Brackets the FNAL relative uncertainty `σ_exp / a_μ^exp` in `(18 / 10 ^ 8, 19 / 10 ^ 8)`
+    and the 2020 SM relative uncertainty `σ_SM / a_μ^SM` in `(36 / 10 ^ 8, 37 / 10 ^ 8)`,
+    proves `σ_exp < σ_SM`, and conjoins `muon_gminus2_five_sigma_derived` and
+    `muon_amu_sm_consistent_with_qed_band`. -/
+theorem mg2_w14_fnal_sm_relative_precision_and_five_sigma_matches_derived :
+    (18 / 10 ^ 8 : ℝ) < (muon_amu_fnal.uncertainty : ℝ) / muon_amu_fnal.value ∧
+    (muon_amu_fnal.uncertainty : ℝ) / muon_amu_fnal.value < 19 / 10 ^ 8 ∧
+    (36 / 10 ^ 8 : ℝ) < (muon_amu_sm.uncertainty : ℝ) / muon_amu_sm.value ∧
+    (muon_amu_sm.uncertainty : ℝ) / muon_amu_sm.value < 37 / 10 ^ 8 ∧
+    (muon_amu_fnal.uncertainty : ℝ) < muon_amu_sm.uncertainty ∧
+    ((51 : ℝ) / 10) ^ 2 *
+        ((muon_amu_fnal.uncertainty : ℝ) ^ 2 + (muon_amu_sm.uncertainty : ℝ) ^ 2) ≤
+      ((muon_amu_fnal.value : ℝ) - (muon_amu_sm.value : ℝ)) ^ 2 ∧
+    muon_amu_sm.consistentWith
+      (TestablePrediction.theoreticalBound (alpha := MuonGMinus2Test)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    muon_gminus2_five_sigma_derived.1, muon_amu_sm_consistent_with_qed_band⟩
+  · simp only [muon_amu_fnal]; norm_num
+  · simp only [muon_amu_fnal]; norm_num
+  · simp only [muon_amu_sm]; norm_num
+  · simp only [muon_amu_sm]; norm_num
+  · simp only [muon_amu_fnal, muon_amu_sm]; norm_num
+
 #check muon_ae_schwinger_scale_matches_derived
 #check muon_electron_mass_shift_matches_derived
 #check mg2_w6_muonMassDepTwoLoopCoeff
@@ -728,6 +821,8 @@ theorem mg2_w9_sm_discrepancy_and_schwinger_gap_matches_derived :
 #check mg2_w6_anomaly_loop_hierarchy_matches_derived
 #check mg2_w9_net_two_loop_coeff_and_muon_electron_splitting_matches_derived
 #check mg2_w9_sm_discrepancy_and_schwinger_gap_matches_derived
+#check mg2_w14_net_two_loop_shift_and_post_two_loop_residual_matches_derived
+#check mg2_w14_fnal_sm_relative_precision_and_five_sigma_matches_derived
 
 assert_pure_kernel muon_ae_schwinger_scale_matches_derived
 assert_pure_kernel muon_electron_mass_shift_matches_derived
@@ -735,5 +830,7 @@ assert_pure_kernel mg2_w6_two_loop_muon_qed_matches_derived
 assert_pure_kernel mg2_w6_anomaly_loop_hierarchy_matches_derived
 assert_pure_kernel mg2_w9_net_two_loop_coeff_and_muon_electron_splitting_matches_derived
 assert_pure_kernel mg2_w9_sm_discrepancy_and_schwinger_gap_matches_derived
+assert_pure_kernel mg2_w14_net_two_loop_shift_and_post_two_loop_residual_matches_derived
+assert_pure_kernel mg2_w14_fnal_sm_relative_precision_and_five_sigma_matches_derived
 
 end PhysProof

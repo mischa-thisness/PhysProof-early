@@ -688,6 +688,81 @@ theorem hspec_w9_ionization_dirac_ladder_and_reduced_mass_matches_derived :
     simp only [rydbergFrequency]
     norm_num
 
+/-- **Reduced-mass wavelength shifts and their `27 / 5` Balmer-to-Lyman ratio.**
+    Proves the reduced-mass complement identity
+    `1 - reducedMassFactor = electron_mass_mev.value / (proton_mass_mev.value + electron_mass_mev.value)`,
+    brackets the Lyman-α reduced-mass shift `lymanAlpha_reducedMass_nm - lymanAlpha_bohr_nm` in
+    `(66 / 1000, 67 / 1000)` nm and the Balmer-α shift `balmerAlpha_reducedMass_nm - balmerAlpha_bohr_nm`
+    in `(357 / 1000, 358 / 1000)` nm, proves their exact ratio is `27 / 5`, and conjoins
+    `LymanAlphaReducedMassTest` and `BalmerAlphaReducedMassTest` consistency. -/
+theorem hspec_w14_reduced_mass_wavelength_shifts_matches_derived :
+    1 - reducedMassFactor =
+      electron_mass_mev.value / (proton_mass_mev.value + electron_mass_mev.value) ∧
+    (66 / 1000 : ℚ) < lymanAlpha_reducedMass_nm - lymanAlpha_bohr_nm ∧
+    lymanAlpha_reducedMass_nm - lymanAlpha_bohr_nm < 67 / 1000 ∧
+    (357 / 1000 : ℚ) < balmerAlpha_reducedMass_nm - balmerAlpha_bohr_nm ∧
+    balmerAlpha_reducedMass_nm - balmerAlpha_bohr_nm < 358 / 1000 ∧
+    (balmerAlpha_reducedMass_nm - balmerAlpha_bohr_nm) /
+      (lymanAlpha_reducedMass_nm - lymanAlpha_bohr_nm) = 27 / 5 ∧
+    TestablePrediction.isConsistent (alpha := LymanAlphaReducedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BalmerAlphaReducedMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    lymanAlphaReducedMassTest_consistent, balmerAlphaReducedMassTest_consistent⟩
+  · unfold reducedMassFactor
+    simp only [proton_mass_mev, electron_mass_mev]
+    norm_num
+  · unfold lymanAlpha_reducedMass_nm lymanAlpha_bohr_nm hcOverE_eVnm reducedMassFactor
+    simp only [proton_mass_mev, electron_mass_mev]
+    norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · unfold lymanAlpha_reducedMass_nm lymanAlpha_bohr_nm hcOverE_eVnm reducedMassFactor
+    simp only [proton_mass_mev, electron_mass_mev]
+    norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · unfold balmerAlpha_reducedMass_nm balmerAlpha_bohr_nm hcOverE_eVnm reducedMassFactor
+    simp only [proton_mass_mev, electron_mass_mev]
+    norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · unfold balmerAlpha_reducedMass_nm balmerAlpha_bohr_nm hcOverE_eVnm reducedMassFactor
+    simp only [proton_mass_mev, electron_mass_mev]
+    norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · unfold balmerAlpha_reducedMass_nm balmerAlpha_bohr_nm lymanAlpha_reducedMass_nm
+      lymanAlpha_bohr_nm hcOverE_eVnm reducedMassFactor
+    simp only [proton_mass_mev, electron_mass_mev]
+    norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+
+/-- **Bohr level ratios and the Dirac `α² / 4` ionization fine-structure shift.**
+    Proves the exact level ratios `hydrogenEnergy 1 / hydrogenEnergy 2 = 4`,
+    `hydrogenEnergy 1 / hydrogenEnergy 3 = 9`, and
+    `hydrogenTransition 2 1 / hydrogenTransition 3 2 = 27 / 5`, proves the relative
+    Dirac fine-structure identity
+    `(ionization_dirac_codata_eV - ionization_reducedMass_codata_eV) / ionization_reducedMass_codata_eV = 1 / (4 * alpha_inverse_codata2022.value ^ 2)`,
+    brackets `ionization_dirac_codata_eV - ionization_reducedMass_codata_eV` in
+    `(18 / 10 ^ 5, 19 / 10 ^ 5)` eV, and conjoins `HydrogenIonizationReducedMassTest` consistency. -/
+theorem hspec_w14_bohr_level_ratios_and_dirac_shift_matches_derived :
+    hydrogenEnergy 1 / hydrogenEnergy 2 = 4 ∧
+    hydrogenEnergy 1 / hydrogenEnergy 3 = 9 ∧
+    hydrogenTransition 2 1 / hydrogenTransition 3 2 = 27 / 5 ∧
+    (ionization_dirac_codata_eV - ionization_reducedMass_codata_eV) /
+      ionization_reducedMass_codata_eV =
+      1 / (4 * alpha_inverse_codata2022.value ^ 2) ∧
+    (18 : ℚ) / 10 ^ 5 < ionization_dirac_codata_eV - ionization_reducedMass_codata_eV ∧
+    ionization_dirac_codata_eV - ionization_reducedMass_codata_eV < 19 / 10 ^ 5 ∧
+    TestablePrediction.isConsistent (alpha := HydrogenIonizationReducedMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, hydrogenIonizationReducedMassTest_consistent⟩
+  · norm_num [hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · unfold ionization_dirac_codata_eV ionization_reducedMass_codata_eV rydbergEnergy_codata_eV
+      reducedMassFactor eOverH_HzPerEV
+    simp only [rydbergFrequency, alpha_inverse_codata2022, proton_mass_mev, electron_mass_mev]
+    norm_num
+  · unfold ionization_dirac_codata_eV ionization_reducedMass_codata_eV rydbergEnergy_codata_eV
+      reducedMassFactor eOverH_HzPerEV
+    simp only [rydbergFrequency, alpha_inverse_codata2022, proton_mass_mev, electron_mass_mev]
+    norm_num
+  · unfold ionization_dirac_codata_eV ionization_reducedMass_codata_eV rydbergEnergy_codata_eV
+      reducedMassFactor eOverH_HzPerEV
+    simp only [rydbergFrequency, alpha_inverse_codata2022, proton_mass_mev, electron_mass_mev]
+    norm_num
+
 /-! ## Type checks and guards -/
 
 #check hcOverE_eVnm
@@ -709,6 +784,8 @@ theorem hspec_w9_ionization_dirac_ladder_and_reduced_mass_matches_derived :
 #check hydrogen_ionization_dirac_sandwich
 #check hspec_w9_reduced_mass_wavelength_ratio_and_ritz_matches_derived
 #check hspec_w9_ionization_dirac_ladder_and_reduced_mass_matches_derived
+#check hspec_w14_reduced_mass_wavelength_shifts_matches_derived
+#check hspec_w14_bohr_level_ratios_and_dirac_shift_matches_derived
 
 assert_no_sorry rydbergEnergy_eV_matches_derived
 assert_no_sorry hydrogen_lyman_alpha_matches_derived
@@ -731,5 +808,7 @@ assert_pure_kernel ionization_infiniteMass_bohr_falsified
 assert_pure_kernel hydrogen_ionization_dirac_sandwich
 assert_pure_kernel hspec_w9_reduced_mass_wavelength_ratio_and_ritz_matches_derived
 assert_pure_kernel hspec_w9_ionization_dirac_ladder_and_reduced_mass_matches_derived
+assert_pure_kernel hspec_w14_reduced_mass_wavelength_shifts_matches_derived
+assert_pure_kernel hspec_w14_bohr_level_ratios_and_dirac_shift_matches_derived
 
 end PhysProof

@@ -572,17 +572,74 @@ theorem qcd_w9_proton_mass_gap_and_pion_chiral_hierarchy_matches_derived :
     simp only [strong_coupling_mz, Set.mem_Icc]
     constructor <;> norm_num
 
+/-- **Derived `SU(3)` Casimir difference `C_A(3) - C_F(3) = 5/3`, product `C_A(3) C_F(3) = 4`,
+    and adjoint color-weighted Z-pole coupling `C_A(3) α_s(M_Z) = 0.354`.**
+    Proves `qcd_w5_casimirAdj 3 - qcd_w5_casimirFund 3 = 5 / 3`,
+    `qcd_w5_casimirAdj 3 * qcd_w5_casimirFund 3 = 4`, locks the exact Z-pole adjoint
+    color coupling `C_A(3) · strong_coupling_mz.value = 354 / 1000`, brackets the
+    gluon-minus-quark color-weighted coupling difference in `[0.196, 0.197]`, and
+    conjoins `Su3DimensionTest` and `StrongCouplingMZTest` consistency. -/
+theorem qcd_w14_casimir_product_and_gluon_quark_difference_matches_derived :
+    qcd_w5_casimirAdj 3 - qcd_w5_casimirFund 3 = 5 / 3 ∧
+    qcd_w5_casimirAdj 3 * qcd_w5_casimirFund 3 = 4 ∧
+    qcd_w5_casimirAdj 3 * (strong_coupling_mz.value : ℝ) = 354 / 1000 ∧
+    (qcd_w5_casimirAdj 3 - qcd_w5_casimirFund 3) * (strong_coupling_mz.value : ℝ) ∈
+      Set.Icc (196 / 1000 : ℝ) (197 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := Su3DimensionTest) ∧
+    TestablePrediction.isConsistent (alpha := StrongCouplingMZTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    su3_dimension_matches_gauge_algebra, strongCouplingMZTest_consistent⟩
+  · unfold qcd_w5_casimirAdj qcd_w5_casimirFund; norm_num
+  · unfold qcd_w5_casimirAdj qcd_w5_casimirFund; norm_num
+  · unfold qcd_w5_casimirAdj; simp only [strong_coupling_mz]; norm_num
+  · unfold qcd_w5_casimirAdj qcd_w5_casimirFund
+    simp only [strong_coupling_mz, Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- **Derived three-scale inverse strong coupling telescoping (`m_τ → M_Z → 1 TeV`)
+    and 5-flavor-to-pure-glue one-loop beta ratio `23 / 33`.**
+    Proves `qcd_w9_beta0 3 5 / qcd_w9_beta0 3 0 = 23 / 33`, locks the additive
+    telescoping of `α_s⁻¹` from `m_τ` through `M_Z` to `1 TeV`, brackets the
+    `m_τ → M_Z` shift in `[5.28, 5.30]` and the total `m_τ → 1 TeV` shift in
+    `[8.23, 8.24]`, and conjoins `AlphaSTauTest`, `StrongCouplingMZTest`, and
+    `AlphaS1TeVTest` consistency. -/
+theorem qcd_w14_inverse_coupling_evolution_and_beta_ratio_matches_derived :
+    qcd_w9_beta0 3 5 / qcd_w9_beta0 3 0 = 23 / 33 ∧
+    (qcd_w5_invCoupling alpha_s_1tev.value - qcd_w5_invCoupling strong_coupling_mz.value) +
+      (qcd_w5_invCoupling strong_coupling_mz.value - qcd_w5_invCoupling alpha_s_tau.value) =
+      qcd_w5_invCoupling alpha_s_1tev.value - qcd_w5_invCoupling alpha_s_tau.value ∧
+    qcd_w5_invCoupling strong_coupling_mz.value - qcd_w5_invCoupling alpha_s_tau.value ∈
+      Set.Icc (528 / 100 : ℝ) (530 / 100) ∧
+    qcd_w5_invCoupling alpha_s_1tev.value - qcd_w5_invCoupling alpha_s_tau.value ∈
+      Set.Icc (823 / 100 : ℝ) (824 / 100) ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) ∧
+    TestablePrediction.isConsistent (alpha := StrongCouplingMZTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) := by
+  refine ⟨?_, by ring, ?_, ?_,
+    alphaSTauTest_consistent, strongCouplingMZTest_consistent, alphaS1TeVTest_consistent⟩
+  · unfold qcd_w9_beta0 qcd_w5_casimirAdj; norm_num
+  · unfold qcd_w5_invCoupling
+    simp only [strong_coupling_mz, alpha_s_tau, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold qcd_w5_invCoupling
+    simp only [alpha_s_1tev, alpha_s_tau, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
 #check qcd_w5_su3_casimir_invariants_matches_derived
 #check qcd_w5_three_scale_running_and_reciprocal_matches_derived
 #check qcd_w9_beta0
 #check qcd_w9_one_loop_beta_color_decomposition_matches_derived
 #check qcd_w9_proton_mass_gap_and_pion_chiral_hierarchy_matches_derived
+#check qcd_w14_casimir_product_and_gluon_quark_difference_matches_derived
+#check qcd_w14_inverse_coupling_evolution_and_beta_ratio_matches_derived
 example : qcd_w5_casimirFund 3 = 4 / 3 :=
   qcd_w5_su3_casimir_invariants_matches_derived.1
 assert_pure_kernel qcd_w5_su3_casimir_invariants_matches_derived
 assert_pure_kernel qcd_w5_three_scale_running_and_reciprocal_matches_derived
 assert_pure_kernel qcd_w9_one_loop_beta_color_decomposition_matches_derived
 assert_pure_kernel qcd_w9_proton_mass_gap_and_pion_chiral_hierarchy_matches_derived
+assert_pure_kernel qcd_w14_casimir_product_and_gluon_quark_difference_matches_derived
+assert_pure_kernel qcd_w14_inverse_coupling_evolution_and_beta_ratio_matches_derived
 
 end PhysProof
 

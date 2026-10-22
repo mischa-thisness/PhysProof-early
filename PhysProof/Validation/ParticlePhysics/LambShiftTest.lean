@@ -778,6 +778,56 @@ theorem lamb_w9_three_stage_radiative_ladder_matches_derived :
   · rw [Set.mem_Icc, hqed]
     constructor <;> linarith [h2S.1, h2S.2]
 
+/-- **Four-piece radiative decomposition of `lamb_w6_twoTerm2S2P_MHz` and net
+    non-self-energy offset.**
+    Proves the exact decomposition
+    `lamb_w6_twoTerm2S2P_MHz = lambShiftSelfEnergy2S_MHz + lambShiftUehling2S_MHz - lambShift2P12_MHz + lamb_w6_bbfShift2S_MHz`,
+    brackets the combined Uehling + `2P_{1/2}` + Baranger-Bethe-Feynman offset
+    `lamb_w6_twoTerm2S2P_MHz - lambShiftSelfEnergy2S_MHz` in `[-9, -6.5]` MHz,
+    and conjoins `LambShiftTest` and `LambShiftQedPredictionTest` consistency. -/
+theorem lamb_w14_four_piece_two_term_decomposition_matches_derived :
+    lamb_w6_twoTerm2S2P_MHz =
+      lambShiftSelfEnergy2S_MHz + lambShiftUehling2S_MHz -
+        lambShift2P12_MHz + lamb_w6_bbfShift2S_MHz ∧
+    lamb_w6_twoTerm2S2P_MHz - lambShiftSelfEnergy2S_MHz =
+      lambShiftUehling2S_MHz - lambShift2P12_MHz + lamb_w6_bbfShift2S_MHz ∧
+    lamb_w6_twoTerm2S2P_MHz - lambShiftSelfEnergy2S_MHz ∈
+      Set.Icc (-9 : ℝ) (-13 / 2) ∧
+    TestablePrediction.isConsistent (alpha := LambShiftTest) ∧
+    TestablePrediction.isConsistent (alpha := LambShiftQedPredictionTest) := by
+  have h1 := lamb_w6_self_energy_uehling_window_matches_derived.1
+  have hscr := lamb_w9_uehling_to_2p12_ratio_and_net_screening_matches_derived.2.2.1
+  have hbbf := lamb_w6_bbf_relativistic_shift_matches_derived.1
+  refine ⟨?_, ?_, ?_, lambShiftTest_consistent, lambShiftQedPredictionTest_consistent⟩
+  · unfold lamb_w6_twoTerm2S2P_MHz
+    linarith [h1]
+  · unfold lamb_w6_twoTerm2S2P_MHz
+    linarith [h1]
+  · unfold lamb_w6_twoTerm2S2P_MHz
+    rw [Set.mem_Icc]
+    constructor <;> linarith [h1, hscr.1, hscr.2, hbbf.1, hbbf.2]
+
+/-- **Exact `12` kHz central-value offset and `1` kHz 1σ overlap sliver between
+    Lundeen–Pipkin (`1057.845 ± 0.009` MHz) and QED theory (`1057.833 ± 0.004` MHz).**
+    Proves the central difference `12 / 1000` MHz, the overlap width `1 / 1000` MHz
+    between `[1057.836, 1057.854]` and `[1057.829, 1057.837]`, that the midpoint
+    `2115673 / 2000 = 1057.8365` MHz belongs to both intervals, and conjoins
+    `¬ lamb_shift_2s_2p.disjointFrom lamb_shift_qed_prediction`. -/
+theorem lamb_w14_experiment_theory_overlap_sliver_matches_derived :
+    (lamb_shift_2s_2p.value : ℝ) - lamb_shift_qed_prediction.value = 12 / 1000 ∧
+    ((lamb_shift_qed_prediction.value : ℝ) + lamb_shift_qed_prediction.uncertainty) -
+      ((lamb_shift_2s_2p.value : ℝ) - lamb_shift_2s_2p.uncertainty) = 1 / 1000 ∧
+    (2115673 / 2000 : ℝ) ∈ lamb_shift_2s_2p.interval ∧
+    (2115673 / 2000 : ℝ) ∈ lamb_shift_qed_prediction.interval ∧
+    ¬ lamb_shift_2s_2p.disjointFrom lamb_shift_qed_prediction := by
+  refine ⟨?_, ?_, ?_, ?_, lamb_shift_consistent_with_qed⟩
+  · simp only [lamb_shift_2s_2p, lamb_shift_qed_prediction]; norm_num
+  · simp only [lamb_shift_2s_2p, lamb_shift_qed_prediction]; norm_num
+  · simp only [Measurement.interval, lamb_shift_2s_2p, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [Measurement.interval, lamb_shift_qed_prediction, Set.mem_Icc]
+    constructor <;> norm_num
+
 #check lamb_shift_one_loop_window_matches_derived
 #check lamb_shift_uehling_decomposition_matches_derived
 #check lamb_w6_bbfShift2S_MHz
@@ -786,6 +836,8 @@ theorem lamb_w9_three_stage_radiative_ladder_matches_derived :
 #check lamb_w6_self_energy_uehling_window_matches_derived
 #check lamb_w9_uehling_to_2p12_ratio_and_net_screening_matches_derived
 #check lamb_w9_three_stage_radiative_ladder_matches_derived
+#check lamb_w14_four_piece_two_term_decomposition_matches_derived
+#check lamb_w14_experiment_theory_overlap_sliver_matches_derived
 
 assert_pure_kernel lamb_shift_one_loop_window_matches_derived
 assert_pure_kernel lamb_shift_uehling_decomposition_matches_derived
@@ -793,5 +845,7 @@ assert_pure_kernel lamb_w6_bbf_relativistic_shift_matches_derived
 assert_pure_kernel lamb_w6_self_energy_uehling_window_matches_derived
 assert_pure_kernel lamb_w9_uehling_to_2p12_ratio_and_net_screening_matches_derived
 assert_pure_kernel lamb_w9_three_stage_radiative_ladder_matches_derived
+assert_pure_kernel lamb_w14_four_piece_two_term_decomposition_matches_derived
+assert_pure_kernel lamb_w14_experiment_theory_overlap_sliver_matches_derived
 
 end PhysProof

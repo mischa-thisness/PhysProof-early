@@ -686,10 +686,58 @@ theorem neutrino_w9_z_invisible_width_fourth_generation_exclusion_matches_derive
     push_cast
     norm_num
 
+/-- **Type-I seesaw decade inverse-mass scaling (`M_R = 10¹⁴` vs `10¹⁵` GeV) and
+    KATRIN `[0, 2]` eV window lock.**
+    Proves the exact decade scaling `m_ν(10¹⁵ GeV) × 10 = m_ν(10¹⁴ GeV)`, brackets
+    `m_ν(10¹⁵ GeV) = 0.030276` eV in `[0.030, 0.031]` eV and inside
+    `NeutrinoKatrinSeesawTest.theoreticalBound` (`[0, 2]` eV), and conjoins
+    `NeutrinoKatrinSeesawTest` consistency. -/
+theorem neutrino_w14_seesaw_decade_scaling_and_katrin_window_matches_derived :
+    neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 15) * 10 =
+      neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 14) ∧
+    neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 15) ∈
+      Set.Icc (30 / 1000 : ℝ) (31 / 1000) ∧
+    neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 15) ∈
+      TestablePrediction.theoreticalBound (alpha := NeutrinoKatrinSeesawTest) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoKatrinSeesawTest) := by
+  refine ⟨?_, ?_, ?_, neutrinoKatrinSeesawTest_consistent⟩
+  · unfold neutrino_w5_seesawMass_eV; norm_num
+  · unfold neutrino_w5_seesawMass_eV
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · change neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 15) ∈ Set.Icc (0 : ℝ) 2
+    unfold neutrino_w5_seesawMass_eV
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- **Exact `80 / 41 ≈ 1.951σ` LEP species pull and two-generation exclusion lock.**
+    Proves that the LEP deficit pull `(3 - N_ν^LEP) / σ_LEP` equals `80 / 41 ∈ (1.9, 2)`,
+    proves that a two-generation light-neutrino band `[1.9, 2.1]` is falsified by
+    `neutrino_generations_lep`, and conjoins `lep_nnu_uniquely_three` and
+    `NeutrinoGenerationTest` consistency. -/
+theorem neutrino_w14_lep_pull_and_two_gen_exclusion_matches_derived :
+    (3 - neutrino_generations_lep.value) / neutrino_generations_lep.uncertainty = 80 / 41 ∧
+    (19 / 10 : ℚ) < (3 - neutrino_generations_lep.value) / neutrino_generations_lep.uncertainty ∧
+    (3 - neutrino_generations_lep.value) / neutrino_generations_lep.uncertainty < 2 ∧
+    ¬ neutrino_generations_lep.consistentWith (Set.Icc (19 / 10 : ℝ) (21 / 10)) ∧
+    uniquelyThreeLightSpecies neutrino_generations_lep.value ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoGenerationTest) := by
+  refine ⟨?_, ?_, ?_, ?_, lep_nnu_uniquely_three, neutrinoGenerationTest_consistent⟩
+  · simp only [neutrino_generations_lep]; norm_num
+  · simp only [neutrino_generations_lep]; norm_num
+  · simp only [neutrino_generations_lep]; norm_num
+  · intro hc
+    have h := (Measurement.consistentWith_Icc_iff
+      neutrino_generations_lep (19 / 10) (21 / 10)).mp hc
+    simp [neutrino_generations_lep] at h
+    linarith [h.2]
+
 #check neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived
 #check neutrino_w5_z_invisible_width_and_species_matches_derived
 #check neutrino_w9_seesaw_katrin_threshold_and_gut_solar_matches_derived
 #check neutrino_w9_z_invisible_width_fourth_generation_exclusion_matches_derived
+#check neutrino_w14_seesaw_decade_scaling_and_katrin_window_matches_derived
+#check neutrino_w14_lep_pull_and_two_gen_exclusion_matches_derived
 example : neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 14) <
     (neutrino_mass_katrin.value : ℝ) :=
   neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived.2.1
@@ -697,5 +745,7 @@ assert_pure_kernel neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derive
 assert_pure_kernel neutrino_w5_z_invisible_width_and_species_matches_derived
 assert_pure_kernel neutrino_w9_seesaw_katrin_threshold_and_gut_solar_matches_derived
 assert_pure_kernel neutrino_w9_z_invisible_width_fourth_generation_exclusion_matches_derived
+assert_pure_kernel neutrino_w14_seesaw_decade_scaling_and_katrin_window_matches_derived
+assert_pure_kernel neutrino_w14_lep_pull_and_two_gen_exclusion_matches_derived
 
 end PhysProof
