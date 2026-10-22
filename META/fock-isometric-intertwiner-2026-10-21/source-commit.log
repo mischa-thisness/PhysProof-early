@@ -1,0 +1,69 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+9:37PM INF 0 commits scanned.
+9:37PM INF scanned ~36244 bytes (36.24 KB) in 32.3ms
+9:37PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  sorry-db-guard: WARN                                  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Staged 1 .lean file(s), but `.sorry-db` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  a3c06e23 → 1a01dba9).
+  Your working-tree .sorry-db was NOT modified by this check.
+
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
+      git add .sorry-db && git commit --amend --no-edit
+
+  Or, if the drift is intended noise, proceed as-is — `make end` runs
+  the full scan+classify pipeline at close-out.
+
+  Bypass switches:
+      SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check
+      git commit --no-verify                  # skip all hooks
+      STRICT=1                                # escalates this WARN
+                                              # to a BLOCK in shell env
+
+✅ Pre-commit checks passed - proceeding with commit
+[codex/fock-isometric-intertwiner-2026-10-21 914b5b028] Prove isometric implementation of Segal-field covariance
+ 25 files changed, 793 insertions(+)
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build01.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build01.log.gz
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build02.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build02.log.gz
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build03.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build03.log.gz
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build04.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build04.log.gz
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/design.md
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-axiom-discharge.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-axiom-discharge.stderr
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-conditional-form.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-conditional-form.stderr
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-degenerate-witness.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-degenerate-witness.stderr
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-exfalso-vacuous.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-exfalso-vacuous.stderr
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-unused-hypothesis.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-unused-hypothesis.stderr
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/handoff.md
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/logs.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/run-build.py
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/scan-scope/FockIsometricIntertwiner.lean.txt
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/validation.json
+ create mode 100644 PhysProof/Physics/QFT/FreeField/FockIsometricIntertwiner.lean
