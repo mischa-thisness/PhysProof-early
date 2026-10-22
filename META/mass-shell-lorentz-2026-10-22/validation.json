@@ -1,0 +1,53 @@
+{
+  "task": "mass-shell-lorentz-2026-10-22",
+  "author": "Codex analysis proof worker",
+  "assigned_session": null,
+  "base": "931956883e6690fcf5f09c96f440f769d3400a30",
+  "branch": "codex/mass-shell-lorentz-2026-10-22",
+  "source_path": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+  "source_sha256": "25725280fdd19aae79bf663e75ae5eaba48cca06bd8bfb3648b397a1d3604802",
+  "validation": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.QFT.FreeField.MassShellLorentz"
+    ],
+    "exit_code": 0,
+    "start_utc": "2026-10-22T14:45:08.444224+00:00",
+    "seconds": 9.451756623981055,
+    "source_sha256": "25725280fdd19aae79bf663e75ae5eaba48cca06bd8bfb3648b397a1d3604802",
+    "input_count": 889,
+    "changed_inputs": [],
+    "log_sha256": "9a3ca4c0c4da613ef9c5d340d22391fb54978aa392fdf2f7bec76f965d4def3a"
+  },
+  "completed_jobs": 8267,
+  "strict_pure_kernel_guards": 13,
+  "headline_axiom_closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "owned_warnings": 0,
+  "axioms_retired_by_this_support": 0,
+  "new_axioms": 0,
+  "new_sorry_tokens": 0,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "cache_lineage": {
+    "source_worktree": "/home/mischa/.codex/worktrees/axiom-mass-shell-density/PhysProof",
+    "mode": "private cp -a --reflink=auto",
+    "shared_writable_cache": false
+  },
+  "scoped_audits": {
+    "axiom_discharge": 0,
+    "conditional_form": 0,
+    "exfalso_vacuous": 0,
+    "degenerate_witness": 0,
+    "unused_hypothesis": {
+      "low_confidence": 2,
+      "explanation": "energy_pos and energy_contDiff use hm through positivity; see design.md"
+    }
+  },
+  "independent_review": "pending final read-only review",
+  "remaining_work": "Scalar adapter belongs to root integrator; this is a support construction, not an axiom retirement or public deployment."
+}
