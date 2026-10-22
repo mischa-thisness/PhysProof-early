@@ -1,0 +1,78 @@
+Merge made by the 'ort' strategy.
+ .../.gitignore                                     |   6 +
+ META/fock-implementer-rigidity-2026-10-21/build.py |  15 +
+ .../build01-inputs.json                            | 879 +++++++++++++++++++++
+ .../build01-result.json                            |  15 +
+ .../build02-inputs.json                            | 879 +++++++++++++++++++++
+ .../build02-result.json                            |  15 +
+ .../build03-inputs.json                            | 879 +++++++++++++++++++++
+ .../build03-result.json                            |  15 +
+ .../build04-inputs.json                            | 879 +++++++++++++++++++++
+ .../build04-result.json                            |  15 +
+ .../build05-inputs.json                            | 879 +++++++++++++++++++++
+ .../build05-result.json                            |  15 +
+ .../build06-inputs.json                            | 879 +++++++++++++++++++++
+ .../build06-result.json                            |  15 +
+ .../build07-inputs.json                            | 879 +++++++++++++++++++++
+ .../build07-result.json                            |  15 +
+ .../detect-axiom-discharge.json                    |   6 +
+ .../detect-axiom-discharge.stderr.txt              |   0
+ .../detect-conditional-form.json                   |  16 +
+ .../detect-conditional-form.stderr.txt             |   0
+ .../detect-exfalso-vacuous.json                    |   6 +
+ .../detect-exfalso-vacuous.stderr.txt              |   0
+ .../detect-vacuous.json                            |   6 +
+ .../detect-vacuous.stderr.txt                      |   0
+ .../final-source-check.json                        |  11 +
+ .../independent-physics-review.json                |  10 +
+ .../independent-review.json                        |   9 +
+ .../logs/build01.log.gz                            | Bin 0 -> 6904 bytes
+ .../logs/build02.log.gz                            | Bin 0 -> 6894 bytes
+ .../logs/build03.log.gz                            | Bin 0 -> 6731 bytes
+ .../logs/build04.log.gz                            | Bin 0 -> 6836 bytes
+ .../logs/build05.log.gz                            | Bin 0 -> 6917 bytes
+ .../logs/build06.log.gz                            | Bin 0 -> 6274 bytes
+ .../logs/build07.log.gz                            | Bin 0 -> 6536 bytes
+ .../fock-implementer-rigidity-2026-10-21/report.md | 101 +++
+ .../scoped-scans.json                              |  26 +
+ META/fock-implementer-rigidity-2026-10-21/setup.md |   9 +
+ .../QFT/FreeField/FockImplementerRigidity.lean     | 533 +++++++++++++
+ 38 files changed, 7012 insertions(+)
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/.gitignore
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build.py
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build01-inputs.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build01-result.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build02-inputs.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build02-result.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build03-inputs.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build03-result.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build04-inputs.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build04-result.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build05-inputs.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build05-result.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build06-inputs.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build06-result.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build07-inputs.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/build07-result.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-axiom-discharge.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-axiom-discharge.stderr.txt
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-conditional-form.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-conditional-form.stderr.txt
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-exfalso-vacuous.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-exfalso-vacuous.stderr.txt
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-vacuous.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/detect-vacuous.stderr.txt
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/final-source-check.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/independent-physics-review.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/independent-review.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/logs/build01.log.gz
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/logs/build02.log.gz
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/logs/build03.log.gz
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/logs/build04.log.gz
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/logs/build05.log.gz
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/logs/build06.log.gz
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/logs/build07.log.gz
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/report.md
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/scoped-scans.json
+ create mode 100644 META/fock-implementer-rigidity-2026-10-21/setup.md
+ create mode 100644 PhysProof/Physics/QFT/FreeField/FockImplementerRigidity.lean
