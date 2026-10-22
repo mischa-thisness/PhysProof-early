@@ -881,8 +881,58 @@ theorem charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived :
    lep_nnu_deficit_resolved_by_luminosity_correction,
    neutrino_count_corrected_not_consistent_with_four⟩
 
+/-- **Derived single-generation chiral electric-charge cancellation (`3 Q(Q_L) + Q(L_L) = 0`), right-handed charge balance, and exact neutrality windows.**
+    Proves that the sum of electric charges across a complete three-colour left-handed
+    quark doublet plus lepton doublet vanishes identically (`3 (Q(u_L) + Q(d_L)) + (Q(ν_L) + Q(e_L)) = 0`),
+    as does the right-handed singlet sum (`3 (Q(u_R) + Q(d_R)) + Q(e_R) = 0`), and
+    certifies the exact rational 1σ intervals of `neutron_charge` (`[-1, 3/5]`) and
+    `matter_neutrality` (`[-6/5, 1]`) containing the derived SM zero charges. -/
+theorem charge_unitarity_w14_generation_anomaly_cancellation_and_neutrality_window_matches_derived :
+    3 * (electricCharge .quarkDoubletL (1 / 2) + electricCharge .quarkDoubletL (-(1 / 2))) +
+      (electricCharge .leptonDoubletL (1 / 2) + electricCharge .leptonDoubletL (-(1 / 2))) = 0 ∧
+    3 * (electricCharge .upQuarkR 0 + electricCharge .downQuarkR 0) +
+      electricCharge .electronR 0 = 0 ∧
+    neutron_charge.interval = Set.Icc (-1 : ℝ) (3 / 5) ∧
+    matter_neutrality.interval = Set.Icc (-6 / 5 : ℝ) 1 ∧
+    ((neutronChargeSM : ℚ) : ℝ) ∈ neutron_charge.interval ∧
+    ((hydrogenChargeSM : ℚ) : ℝ) ∈ matter_neutrality.interval :=
+  ⟨by norm_num [electricCharge, hypercharge],
+   by norm_num [electricCharge, hypercharge],
+   by unfold Measurement.interval; simp [neutron_charge]; norm_num,
+   by unfold Measurement.interval; simp [matter_neutrality]; norm_num,
+   neutron_charge_matches_derived.2.2,
+   matter_neutrality_matches_derived.2.2⟩
+
+/-- **Derived Bhabha luminosity shift `+123/10000`, fourfold `N_ν = 3` residual reduction, and direct CKM unitarity deficit `16/10000`.**
+    Proves that the Janot–Jadach Bhabha luminosity correction shifts `N_ν` upward by
+    `123/10000` (`+0.0123`) while shrinking its 1σ uncertainty by `8/10000`, reduces the
+    deficit `3 − N_ν` from `160/10000` to `37/10000` (by more than a factor of 4), and
+    locks the direct first-row CKM deficit `1 − |V_ud|² − |V_us|² = 16/10000` alongside
+    `CKMDirectRow1Test` and `NeutrinoCountCorrectedTest` consistency. -/
+theorem charge_unitarity_w14_lep_luminosity_shift_and_unitarity_deficit_matches_derived :
+    (neutrino_generations_lep_corrected.value : ℝ) - neutrino_generations_lep.value = 123 / 10000 ∧
+    (neutrino_generations_lep.uncertainty : ℝ) -
+      neutrino_generations_lep_corrected.uncertainty = 8 / 10000 ∧
+    3 - (neutrino_generations_lep_corrected.value : ℝ) = 37 / 10000 ∧
+    3 - (neutrino_generations_lep.value : ℝ) = 160 / 10000 ∧
+    4 * (3 - (neutrino_generations_lep_corrected.value : ℝ)) <
+      3 - (neutrino_generations_lep.value : ℝ) ∧
+    1 - (ckm_row1_direct_sum.value : ℝ) = 16 / 10000 ∧
+    TestablePrediction.isConsistent (alpha := CKMDirectRow1Test) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoCountCorrectedTest) :=
+  ⟨by simp [neutrino_generations_lep_corrected, neutrino_generations_lep]; norm_num,
+   by simp [neutrino_generations_lep_corrected, neutrino_generations_lep]; norm_num,
+   by simp [neutrino_generations_lep_corrected]; norm_num,
+   by simp [neutrino_generations_lep]; norm_num,
+   by simp [neutrino_generations_lep_corrected, neutrino_generations_lep]; norm_num,
+   by simp [ckm_row1_direct_sum]; norm_num,
+   ckmDirectRow1Test_consistent,
+   neutrinoCountCorrectedTest_consistent⟩
+
 #check charge_unitarity_w6_beta_decay_charge_conservation_matches_derived
 #check charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived
+#check charge_unitarity_w14_generation_anomaly_cancellation_and_neutrality_window_matches_derived
+#check charge_unitarity_w14_lep_luminosity_shift_and_unitarity_deficit_matches_derived
 
 /-- Concrete instance (Core Principle 6): the derived neutron charge, cast to `ℝ`, is
     the real number `0`, and it sits in the PDG interval. -/
@@ -936,6 +986,8 @@ assert_no_sorry exact_unitarity_at_direct_precision_falsified
 assert_no_sorry charge_and_unitarity_dimensions
 assert_no_sorry charge_unitarity_w6_beta_decay_charge_conservation_matches_derived
 assert_no_sorry charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived
+assert_no_sorry charge_unitarity_w14_generation_anomaly_cancellation_and_neutrality_window_matches_derived
+assert_no_sorry charge_unitarity_w14_lep_luminosity_shift_and_unitarity_deficit_matches_derived
 assert_pure_kernel electricCharge_chirality_blind
 assert_pure_kernel neutronChargeSM_eq_zero
 assert_pure_kernel hydrogenChargeSM_eq_zero
@@ -971,5 +1023,8 @@ assert_pure_kernel exact_unitarity_at_direct_precision_falsified
 assert_pure_kernel charge_and_unitarity_dimensions
 assert_pure_kernel charge_unitarity_w6_beta_decay_charge_conservation_matches_derived
 assert_pure_kernel charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived
+assert_pure_kernel charge_unitarity_w14_generation_anomaly_cancellation_and_neutrality_window_matches_derived
+assert_pure_kernel charge_unitarity_w14_lep_luminosity_shift_and_unitarity_deficit_matches_derived
 end PhysProof
 -- ============================================================
+

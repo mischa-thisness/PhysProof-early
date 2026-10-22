@@ -709,11 +709,78 @@ theorem cp_viol_w6_wolfenstein_jarlskog_scale_and_hierarchy_matches_derived :
   · simp [ckm_vud, ckm_vus, ckm_vcb]; norm_num
   · simp [jarlskog_invariant]; norm_num
 
+/-- Leading Wolfenstein hierarchy parameter `A := |V_cb| / |V_us|²` extracted from the
+    committed PDG CKM magnitudes. -/
+noncomputable def cp_viol_w14_wolfensteinA : ℝ :=
+  (ckm_vcb.value : ℝ) / (ckm_vus.value : ℝ) ^ 2
+
+/-- Reduced Jarlskog CP phase factor `J / (|V_ud| |V_us| |V_cb|²) ≈ η̄` relative to the
+    leading Wolfenstein product scale `cp_viol_w6_wolfensteinJMax`. -/
+noncomputable def cp_viol_w14_reducedJarlskog : ℝ :=
+  (jarlskog_invariant.value : ℝ) / cp_viol_w6_wolfensteinJMax
+
+/-- **Derived Wolfenstein `A = |V_cb| / |V_us|²` parameter bracket `[826/1000, 827/1000]`, exact reconstruction, and CKM shell disjointness.**
+    Proves that `cp_viol_w14_wolfensteinA * |V_us|² = |V_cb|`, brackets `cp_viol_w14_wolfensteinA`
+    in `[826/1000, 827/1000]`, and certifies mutual 1σ disjointness across the three
+    generation shells (`ckm_vcb`, `ckm_vus`, `ckm_vud`) alongside `CKMUnitarityTest` consistency. -/
+theorem cp_viol_w14_wolfenstein_a_parameter_and_disjointness_matches_derived :
+    cp_viol_w14_wolfensteinA * (ckm_vus.value : ℝ) ^ 2 = ckm_vcb.value ∧
+    cp_viol_w14_wolfensteinA ∈ Set.Icc (826 / 1000 : ℝ) (827 / 1000) ∧
+    ckm_vcb.disjointFrom ckm_vus ∧
+    ckm_vus.disjointFrom ckm_vud ∧
+    TestablePrediction.isConsistent (alpha := CKMUnitarityTest) := by
+  refine ⟨?_, ?_,
+    by
+      unfold Measurement.disjointFrom Measurement.interval
+      rw [Set.disjoint_left]
+      intro x hx1 hx2
+      rw [Set.mem_Icc] at hx1 hx2
+      simp only [ckm_vcb, ckm_vus] at hx1 hx2
+      norm_num at hx1 hx2
+      linarith,
+    by
+      unfold Measurement.disjointFrom Measurement.interval
+      rw [Set.disjoint_left]
+      intro x hx1 hx2
+      rw [Set.mem_Icc] at hx1 hx2
+      simp only [ckm_vus, ckm_vud] at hx1 hx2
+      norm_num at hx1 hx2
+      linarith,
+    ckmUnitarityTest_consistent⟩
+  · unfold cp_viol_w14_wolfensteinA
+    simp [ckm_vcb, ckm_vus]
+  · unfold cp_viol_w14_wolfensteinA
+    rw [Set.mem_Icc]
+    simp [ckm_vcb, ckm_vus]; norm_num
+
+/-- **Derived reduced Jarlskog factor `J / (|V_ud| |V_us| |V_cb|²) ∈ [80/1000, 81/1000]`, 1σ upper edge, and CP conservation refutation.**
+    Proves the exact factorization `cp_viol_w14_reducedJarlskog * cp_viol_w6_wolfensteinJMax = J`,
+    brackets `cp_viol_w14_reducedJarlskog` in `[80/1000, 81/1000]`, computes the exact 1σ upper edge
+    `323 / 10000000` of `jarlskog_invariant`, and bundles `JarlskogCPTest` consistency with the
+    refutation of CP-conserving bounds (`cp_conserving_falsified`). -/
+theorem cp_viol_w14_reduced_jarlskog_sin_delta_and_cp_floor_matches_derived :
+    cp_viol_w14_reducedJarlskog * cp_viol_w6_wolfensteinJMax = jarlskog_invariant.value ∧
+    cp_viol_w14_reducedJarlskog ∈ Set.Icc (80 / 1000 : ℝ) (81 / 1000) ∧
+    (jarlskog_invariant.value : ℝ) + jarlskog_invariant.uncertainty = 323 / 10000000 ∧
+    TestablePrediction.isConsistent (alpha := JarlskogCPTest) ∧
+    ¬ jarlskog_invariant.consistentWith (Set.Icc (0 : ℝ) (1 / 10000000)) := by
+  refine ⟨?_, ?_, ?_, jarlskogCPTest_consistent, cp_conserving_falsified⟩
+  · unfold cp_viol_w14_reducedJarlskog cp_viol_w6_wolfensteinJMax
+    simp [jarlskog_invariant, ckm_vud, ckm_vus, ckm_vcb]
+  · unfold cp_viol_w14_reducedJarlskog cp_viol_w6_wolfensteinJMax
+    rw [Set.mem_Icc]
+    simp [jarlskog_invariant, ckm_vud, ckm_vus, ckm_vcb]; norm_num
+  · simp [jarlskog_invariant]; norm_num
+
 #check cp_viol_vub_sq_unitarity_deficit_matches_derived
 #check cp_viol_cabibbo_power_scaling_matches_derived
 #check cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_derived
 #check cp_viol_w6_wolfensteinJMax
 #check cp_viol_w6_wolfenstein_jarlskog_scale_and_hierarchy_matches_derived
+#check cp_viol_w14_wolfensteinA
+#check cp_viol_w14_reducedJarlskog
+#check cp_viol_w14_wolfenstein_a_parameter_and_disjointness_matches_derived
+#check cp_viol_w14_reduced_jarlskog_sin_delta_and_cp_floor_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -731,6 +798,9 @@ assert_pure_kernel cp_viol_vub_sq_unitarity_deficit_matches_derived
 assert_pure_kernel cp_viol_cabibbo_power_scaling_matches_derived
 assert_pure_kernel cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_derived
 assert_pure_kernel cp_viol_w6_wolfenstein_jarlskog_scale_and_hierarchy_matches_derived
+assert_pure_kernel cp_viol_w14_wolfenstein_a_parameter_and_disjointness_matches_derived
+assert_pure_kernel cp_viol_w14_reduced_jarlskog_sin_delta_and_cp_floor_matches_derived
 
 end PhysProof
+
 

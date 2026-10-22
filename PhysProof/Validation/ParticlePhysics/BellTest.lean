@@ -814,15 +814,93 @@ theorem bell_w6_singlet_exact_tsirelson_and_bells_nogo_matches_derived :
     singletState_ne_zero, singlet_ZZ_eigenvalue_unique,
     localHiddenVariableModel_nonempty, hensen_violates_lhv, bells_theorem⟩
 
+/-- CHSH violation significance `(S - 2) / σ` in standard deviations above the classical LHV ceiling `2`. -/
+noncomputable def bell_w14_lhvSignificance (m : Measurement) : ℝ :=
+  ((m.value : ℝ) - 2) / m.uncertainty
+
+/-- **Derived CHSH violation significance `(S - 2) / σ` across all four Bell experiments, strict significance ordering, and consistency lock.**
+    Computes the exact rational LHV violation pulls (`21/10`, `18/5`, `37/9`, `140/3`)
+    for Hensen 2015, Giustina 2015, Shalm 2015, and Aspect 1982, proves their strict
+    ordering, and links them to the `Set.Icc 2 3` consistency certificates. -/
+theorem bell_w14_violation_significance_and_consistency_matches_derived :
+    bell_w14_lhvSignificance hensen2015 = 21 / 10 ∧
+    bell_w14_lhvSignificance giustina2015 = 18 / 5 ∧
+    bell_w14_lhvSignificance shalm2015 = 37 / 9 ∧
+    bell_w14_lhvSignificance aspect1982 = 140 / 3 ∧
+    bell_w14_lhvSignificance hensen2015 < bell_w14_lhvSignificance giustina2015 ∧
+    bell_w14_lhvSignificance giustina2015 < bell_w14_lhvSignificance shalm2015 ∧
+    bell_w14_lhvSignificance shalm2015 < bell_w14_lhvSignificance aspect1982 ∧
+    TestablePrediction.isConsistent (alpha := HensenBellTest) ∧
+    TestablePrediction.isConsistent (alpha := AspectBellTest) ∧
+    TestablePrediction.isConsistent (alpha := GiustinaBellTest) ∧
+    TestablePrediction.isConsistent (alpha := ShalmBellTest) := by
+  refine ⟨by unfold bell_w14_lhvSignificance; simp [hensen2015]; norm_num,
+    by unfold bell_w14_lhvSignificance; simp [giustina2015]; norm_num,
+    by unfold bell_w14_lhvSignificance; simp [shalm2015]; norm_num,
+    by unfold bell_w14_lhvSignificance; simp [aspect1982]; norm_num,
+    by unfold bell_w14_lhvSignificance; simp [hensen2015, giustina2015]; norm_num,
+    by unfold bell_w14_lhvSignificance; simp [giustina2015, shalm2015]; norm_num,
+    by unfold bell_w14_lhvSignificance; simp [shalm2015, aspect1982]; norm_num,
+    hensenBellTest_consistent,
+    aspectBellTest_consistent,
+    giustinaBellTest_consistent,
+    shalmBellTest_consistent⟩
+
+open scoped Matrix.Norms.L2Operator in
+/-- **Derived singlet collinear/orthogonal/antiparallel correlation laws and squared Tsirelson saturation fractions.**
+    Proves that `quantumCorrelation_singlet` yields `-1` for collinear settings `(a, a)`,
+    `0` for orthogonal settings `(a, a + π/2)`, and `+1` for antiparallel settings `(a, a + π)`,
+    and brackets the squared Tsirelson fraction `(S / ‖chshOp‖)² = S² / 8` for all four
+    Bell benchmark records in bilateral rational intervals of width `1/100`. -/
+theorem bell_w14_singlet_collinear_orthogonality_and_tsirelson_fraction_matches_derived :
+    (∀ a : ℝ, quantumCorrelation_singlet a a = -1) ∧
+    (∀ a : ℝ, quantumCorrelation_singlet a (a + Real.pi / 2) = 0) ∧
+    (∀ a : ℝ, quantumCorrelation_singlet a (a + Real.pi) = 1) ∧
+    ((hensen2015.value : ℝ) / ‖PhysProof.Quantum.PauliCHSH.chshOp‖) ^ 2 ∈
+      Set.Icc (73 / 100 : ℝ) (74 / 100) ∧
+    ((aspect1982.value : ℝ) / ‖PhysProof.Quantum.PauliCHSH.chshOp‖) ^ 2 ∈
+      Set.Icc (91 / 100 : ℝ) (92 / 100) ∧
+    ((giustina2015.value : ℝ) / ‖PhysProof.Quantum.PauliCHSH.chshOp‖) ^ 2 ∈
+      Set.Icc (69 / 100 : ℝ) (70 / 100) ∧
+    ((shalm2015.value : ℝ) / ‖PhysProof.Quantum.PauliCHSH.chshOp‖) ^ 2 ∈
+      Set.Icc (70 / 100 : ℝ) (71 / 100) := by
+  have hnorm_sq : ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 = 8 :=
+    bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived.2.2.1
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro a
+    unfold quantumCorrelation_singlet
+    simp
+  · intro a
+    unfold quantumCorrelation_singlet
+    have hsub : a - (a + Real.pi / 2) = -(Real.pi / 2) := by ring
+    rw [hsub, Real.cos_neg, Real.cos_pi_div_two, neg_zero]
+  · intro a
+    unfold quantumCorrelation_singlet
+    have hsub : a - (a + Real.pi) = -Real.pi := by ring
+    rw [hsub, Real.cos_neg, Real.cos_pi, neg_neg]
+  · rw [div_pow, hnorm_sq, Set.mem_Icc]
+    simp [hensen2015]; norm_num
+  · rw [div_pow, hnorm_sq, Set.mem_Icc]
+    simp [aspect1982]; norm_num
+  · rw [div_pow, hnorm_sq, Set.mem_Icc]
+    simp [giustina2015]; norm_num
+  · rw [div_pow, hnorm_sq, Set.mem_Icc]
+    simp [shalm2015]; norm_num
+
 #check bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived
 #check bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived
 #check bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived
 #check bell_w6_singlet_exact_tsirelson_and_bells_nogo_matches_derived
+#check bell_w14_violation_significance_and_consistency_matches_derived
+#check bell_w14_singlet_collinear_orthogonality_and_tsirelson_fraction_matches_derived
 assert_pure_kernel singlet_correlation_matches_derived
 assert_pure_kernel chsh_tsirelson_matches_derived
 assert_pure_kernel bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived
 assert_pure_kernel bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived
 assert_pure_kernel bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived
 assert_pure_kernel bell_w6_singlet_exact_tsirelson_and_bells_nogo_matches_derived
+assert_pure_kernel bell_w14_violation_significance_and_consistency_matches_derived
+assert_pure_kernel bell_w14_singlet_collinear_orthogonality_and_tsirelson_fraction_matches_derived
 
 end PhysProof
+
