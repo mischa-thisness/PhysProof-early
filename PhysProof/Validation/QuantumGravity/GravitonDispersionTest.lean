@@ -810,6 +810,87 @@ theorem gdisp_s997_analog_hawking_prediction_spread_and_uncertainty_window_match
 assert_pure_kernel gdisp_s997_scale_invariance_and_octave_defect_quadrupling_matches_derived
 assert_pure_kernel gdisp_s997_analog_hawking_prediction_spread_and_uncertainty_window_matches_derived
 
+/-! ## Wave 23 (s1001): Two-energy dispersion difference (`99/100` decade drop) & Bogoliubov midpoint ratio -/
+
+/-- **Derived two-energy graviton dispersion difference and `99/100` decade-drop lock.**
+    Proves that for any energies `E₁, E₂ : ℝ` and mass `m_g : ℝ`,
+    `gravitonDispersion E₂ m_g − gravitonDispersion E₁ m_g = gdisp_w6_velocityDefect E₁ m_g − gdisp_w6_velocityDefect E₂ m_g`,
+    proves that a tenfold energy increase reduces `gdisp_w6_velocityDefect` by `99 / 100` of its
+    initial value (`defect(E) − defect(10 E) = (99 / 100) · defect(E)`), evaluates
+    `gravitonDispersion 10 m_g − gravitonDispersion 1 m_g` at `graviton_mass_upper_limit.value = 65 / 100`
+    to `16731 / 80000 ∈ [0.209, 0.210]`, and bundles `GravitonMassTest` and `AnalogHawkingTest`
+    consistency. -/
+theorem gdisp_s1001_two_energy_dispersion_difference_and_decade_ratio_matches_derived :
+    (∀ E₁ E₂ m_g : ℝ,
+      gravitonDispersion E₂ m_g - gravitonDispersion E₁ m_g =
+        gdisp_w6_velocityDefect E₁ m_g - gdisp_w6_velocityDefect E₂ m_g) ∧
+    (∀ E m_g : ℝ,
+      gdisp_w6_velocityDefect E m_g - gdisp_w6_velocityDefect (10 * E) m_g =
+        (99 / 100) * gdisp_w6_velocityDefect E m_g) ∧
+    gravitonDispersion 10 (graviton_mass_upper_limit.value : ℝ) -
+      gravitonDispersion 1 (graviton_mass_upper_limit.value : ℝ) = 16731 / 80000 ∧
+    (gravitonDispersion 10 (graviton_mass_upper_limit.value : ℝ) -
+      gravitonDispersion 1 (graviton_mass_upper_limit.value : ℝ)) ∈
+      Set.Icc (209 / 1000 : ℝ) (210 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := GravitonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := AnalogHawkingTest) := by
+  refine ⟨?_, ?_, ?_, ?_, gravitonMassTest_consistent, analogHawkingTest_consistent⟩
+  · intro E₁ E₂ m_g
+    unfold gdisp_w6_velocityDefect
+    ring
+  · intro E m_g
+    unfold gdisp_w6_velocityDefect gravitonDispersion
+    ring
+  · unfold gravitonDispersion
+    simp only [graviton_mass_upper_limit]
+    push_cast
+    norm_num
+  · unfold gravitonDispersion
+    simp only [graviton_mass_upper_limit, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived `analogHawkingRatio` linearity in measured temperature and Steinhauer midpoint (`0.285` nK) lock.**
+    Proves that `analogHawkingRatio` is additive (`ratio(T₁ + T₂, T_pred) = ratio(T₁, T_pred) + ratio(T₂, T_pred)`)
+    and homogeneous (`ratio(c · T_meas, T_pred) = c · ratio(T_meas, T_pred)`) in the measured
+    Hawking temperature, evaluates `analogHawkingRatio (36 / 100) (57 / 200)` at the midpoint
+    `(0.25 + 0.32) / 2 = 0.285` nK of the Steinhauer (2019) Bogoliubov prediction interval to
+    `24 / 19 ∈ [1.26, 1.27]`, and proves it lies inside `bec_analog_hawking_agreement_ratio.interval`
+    (`[0.6, 1.4]`), alongside `AnalogHawkingTest` and `GravitonMassTest` consistency. -/
+theorem gdisp_s1001_analog_hawking_linearity_and_midpoint_prediction_matches_derived :
+    (∀ T₁ T₂ T_pred : ℝ,
+      analogHawkingRatio (T₁ + T₂) T_pred =
+        analogHawkingRatio T₁ T_pred + analogHawkingRatio T₂ T_pred) ∧
+    (∀ c T_meas T_pred : ℝ,
+      analogHawkingRatio (c * T_meas) T_pred =
+        c * analogHawkingRatio T_meas T_pred) ∧
+    analogHawkingRatio (36 / 100) (57 / 200) = 24 / 19 ∧
+    analogHawkingRatio (36 / 100) (57 / 200) ∈
+      Set.Icc (126 / 100 : ℝ) (127 / 100) ∧
+    analogHawkingRatio (36 / 100) (57 / 200) ∈
+      bec_analog_hawking_agreement_ratio.interval ∧
+    TestablePrediction.isConsistent (alpha := AnalogHawkingTest) ∧
+    TestablePrediction.isConsistent (alpha := GravitonMassTest) := by
+  refine ⟨?_, ?_, by unfold analogHawkingRatio; norm_num, ?_, ?_,
+    analogHawkingTest_consistent, gravitonMassTest_consistent⟩
+  · intro T₁ T₂ T_pred
+    unfold analogHawkingRatio
+    ring
+  · intro c T_meas T_pred
+    unfold analogHawkingRatio
+    ring
+  · unfold analogHawkingRatio
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold analogHawkingRatio
+    rw [Measurement.interval, Set.mem_Icc]
+    simp only [bec_analog_hawking_agreement_ratio]
+    constructor <;> push_cast <;> norm_num
+
+#check gdisp_s1001_two_energy_dispersion_difference_and_decade_ratio_matches_derived
+#check gdisp_s1001_analog_hawking_linearity_and_midpoint_prediction_matches_derived
+assert_pure_kernel gdisp_s1001_two_energy_dispersion_difference_and_decade_ratio_matches_derived
+assert_pure_kernel gdisp_s1001_analog_hawking_linearity_and_midpoint_prediction_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry gravitonDispersion_le_one

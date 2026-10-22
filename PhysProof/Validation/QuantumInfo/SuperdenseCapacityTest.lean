@@ -328,6 +328,91 @@ theorem sdc_cap_w19_dual_experiment_average_and_quantum_deficit_matches_derived 
   · rw [log2_four_eq_two, Set.mem_Icc]
     exact ⟨by linarith [hb.2, hw.2], by linarith [hb.1, hw.1]⟩
 
+/-- Wave 23 derived inter-experiment difference band `w - b ∈ [11/1000, 59/1000]`, 2-bit quantum
+headroom band `2 - w ∈ [317/1000, 353/1000]`, and linear-optics excess band
+`w - 1.585 ∈ [62/1000, 98/1000]` across all `b ∈ barreiro_2008_sdc_capacity.interval` and
+`w ∈ williams2017_sdc_capacity.interval`, paired with `Williams2017CapacityTest` consistency. -/
+theorem sdc_cap_w23_williams_barreiro_difference_band_and_quantum_headroom_matches_derived :
+    (∀ b ∈ barreiro_2008_sdc_capacity.interval,
+      ∀ w ∈ williams2017_sdc_capacity.interval,
+        w - b ∈ Set.Icc (11 / 1000 : ℝ) (59 / 1000) ∧
+        (sdc_quantum_theoretical_maximum.value : ℝ) - w ∈
+          Set.Icc (317 / 1000 : ℝ) (353 / 1000) ∧
+        w - (sdc_linear_optics_classical_bound.value : ℝ) ∈
+          Set.Icc (62 / 1000 : ℝ) (98 / 1000)) ∧
+    williams2017_sdc_capacity.consistentWith (Set.Icc (1647 / 1000 : ℝ) (1683 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := Williams2017CapacityTest) := by
+  refine ⟨?_, ?_, williams2017CapacityTest_consistent⟩
+  · intro b hb w hw
+    rw [Measurement.interval, Set.mem_Icc] at hb hw
+    simp only [barreiro_2008_sdc_capacity] at hb
+    simp only [williams2017_sdc_capacity] at hw
+    push_cast at hb hw
+    refine ⟨?_, ?_, ?_⟩
+    · rw [Set.mem_Icc]
+      exact ⟨by linarith [hb.2, hw.1], by linarith [hb.1, hw.2]⟩
+    · simp only [sdc_quantum_theoretical_maximum]
+      push_cast
+      rw [Set.mem_Icc]
+      exact ⟨by linarith [hw.2], by linarith [hw.1]⟩
+    · simp only [sdc_linear_optics_classical_bound]
+      push_cast
+      rw [Set.mem_Icc]
+      exact ⟨by linarith [hw.1], by linarith [hw.2]⟩
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [williams2017_sdc_capacity]
+
+/-- Wave 23 derived exclusion of all sub-optimal integer message counts `1 ≤ m ≤ 3` (`log₂ m < w`)
+across `williams2017_sdc_capacity.interval`, together with convex-hull inclusion proving that for
+every `t ∈ [0, 1]`, `b ∈ barreiro_2008_sdc_capacity.interval`, and
+`w ∈ williams2017_sdc_capacity.interval`, `(1 - t) * b + t * w` lies in `[1624/1000, 1683/1000]`
+and inside `TestablePrediction.theoreticalBound (alpha := Williams2017CapacityTest)`. -/
+theorem sdc_cap_w23_suboptimal_message_exclusion_and_convex_hull_in_bound_matches_derived :
+    (∀ m : ℕ, 0 < m → m ≤ 3 →
+      Real.logb 2 (m : ℝ) ∉ williams2017_sdc_capacity.interval ∧
+      ∀ w ∈ williams2017_sdc_capacity.interval, Real.logb 2 (m : ℝ) < w) ∧
+    (∀ t ∈ Set.Icc (0 : ℝ) 1,
+      ∀ b ∈ barreiro_2008_sdc_capacity.interval,
+        ∀ w ∈ williams2017_sdc_capacity.interval,
+          (1 - t) * b + t * w ∈ Set.Icc (1624 / 1000 : ℝ) (1683 / 1000) ∧
+          (1 - t) * b + t * w ∈
+            TestablePrediction.theoreticalBound (alpha := Williams2017CapacityTest)) ∧
+    SuperdenseCapacityCertificate := by
+  refine ⟨?_, ?_, superdense_capacity_certificate⟩
+  · intro m hpos hm3
+    have hlog : Real.logb 2 (m : ℝ) ≤ Real.logb 2 3 :=
+      Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
+        (by exact_mod_cast hpos : (0 : ℝ) < m) (by exact_mod_cast hm3 : (m : ℝ) ≤ 3)
+    have hlt : ∀ w ∈ williams2017_sdc_capacity.interval, Real.logb 2 (m : ℝ) < w := by
+      intro w hw
+      rw [Measurement.interval, Set.mem_Icc] at hw
+      simp only [williams2017_sdc_capacity] at hw
+      push_cast at hw
+      linarith [hlog, sdc_log2_three_bracket.2, hw.1]
+    exact ⟨fun hmem => lt_irrefl _ (hlt _ hmem), hlt⟩
+  · intro t ht b hb w hw
+    rw [Set.mem_Icc] at ht
+    rw [Measurement.interval, Set.mem_Icc] at hb hw
+    simp only [barreiro_2008_sdc_capacity] at hb
+    simp only [williams2017_sdc_capacity] at hw
+    push_cast at hb hw
+    have hb1 : (1624 / 1000 : ℝ) ≤ b := by linarith [hb.1]
+    have hb2 : b ≤ (1636 / 1000 : ℝ) := by linarith [hb.2]
+    have hw1 : (1647 / 1000 : ℝ) ≤ w := by linarith [hw.1]
+    have hw2 : w ≤ (1683 / 1000 : ℝ) := by linarith [hw.2]
+    have hlo1 : (1 - t) * (1624 / 1000 : ℝ) ≤ (1 - t) * b :=
+      mul_le_mul_of_nonneg_left hb1 (by linarith [ht.2])
+    have hlo2 : t * (1647 / 1000 : ℝ) ≤ t * w :=
+      mul_le_mul_of_nonneg_left hw1 ht.1
+    have hhi1 : (1 - t) * b ≤ (1 - t) * (1636 / 1000 : ℝ) :=
+      mul_le_mul_of_nonneg_left hb2 (by linarith [ht.2])
+    have hhi2 : t * w ≤ t * (1683 / 1000 : ℝ) :=
+      mul_le_mul_of_nonneg_left hw2 ht.1
+    refine ⟨⟨by linarith, by linarith⟩, ?_⟩
+    change (1 - t) * b + t * w ∈ Set.Ioc (Real.logb 2 3) (Real.logb 2 4)
+    rw [Set.mem_Ioc, log2_four_eq_two]
+    exact ⟨by linarith [sdc_log2_three_bracket.2], by linarith⟩
+
 #check williams2017_sdc_capacity
 #check williams2017CapacityTest_consistent
 #check superdense_capacity_certificate
@@ -341,6 +426,8 @@ theorem sdc_cap_w19_dual_experiment_average_and_quantum_deficit_matches_derived 
 #check sdc_cap_w15_midpoint_and_width_ratio_between_experiments_matches_derived
 #check sdc_cap_w19_williams_linear_optics_interpolation_and_headroom_matches_derived
 #check sdc_cap_w19_dual_experiment_average_and_quantum_deficit_matches_derived
+#check sdc_cap_w23_williams_barreiro_difference_band_and_quantum_headroom_matches_derived
+#check sdc_cap_w23_suboptimal_message_exclusion_and_convex_hull_in_bound_matches_derived
 
 example : Real.logb 2 3 ∉ williams2017_sdc_capacity.interval :=
   williams2017_excludes_three_state_rates _ le_rfl
@@ -358,6 +445,8 @@ assert_pure_kernel sdc_cap_w15_williams_fraction_of_quantum_max_and_convergent_g
 assert_pure_kernel sdc_cap_w15_midpoint_and_width_ratio_between_experiments_matches_derived
 assert_pure_kernel sdc_cap_w19_williams_linear_optics_interpolation_and_headroom_matches_derived
 assert_pure_kernel sdc_cap_w19_dual_experiment_average_and_quantum_deficit_matches_derived
+assert_pure_kernel sdc_cap_w23_williams_barreiro_difference_band_and_quantum_headroom_matches_derived
+assert_pure_kernel sdc_cap_w23_suboptimal_message_exclusion_and_convex_hull_in_bound_matches_derived
 
 end PhysProof
 

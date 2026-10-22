@@ -942,6 +942,101 @@ theorem grav_ent_s997_outer_branch_suppression_and_coherence_interval_matches_de
 assert_pure_kernel grav_ent_s997_newtonian_phase_mass_coherence_scaling_and_ratio_matches_derived
 assert_pure_kernel grav_ent_s997_outer_branch_suppression_and_coherence_interval_matches_derived
 
+/-! ## Wave 23 (s1001): Distance-weighted branch balance (`2 Δφ_RL + 7 Δφ_LR = 0`) & mass-interval scaling -/
+
+/-- **Derived distance-weighted BMV branch balance (`2 Δφ_RL + 7 Δφ_LR = 0`) and 1σ separation window.**
+    Proves that `grav_ent_s992_branchPhaseRL` and `grav_ent_s992_branchPhaseLR` are additive
+    in the prefactor `p₁ + p₂`, proves the exact distance-weighted branch-balance relation
+    `2 * grav_ent_w5_bmvBranchPhaseRL_derived + 7 * grav_ent_s988_bmvBranchPhaseLR_derived = 0`
+    (reflecting `(d − Δx) : (d + Δx) = 200 : 700 = 2 : 7`), evaluates the mean of the
+    Newtonian and four-branch differential phases inside `[0.410, 0.411]` rad, and proves
+    that across `dx ∈ bmv_superposition_separation.interval` (`[200, 300]` µm) the inner
+    separation `450 − dx` lies in `[150, 250]` µm, alongside `BMVDetectabilityTest` and
+    `BMVSeparationTest` consistency. -/
+theorem grav_ent_s1001_branch_distance_weighted_balance_and_separation_interval_matches_derived :
+    (∀ p₁ p₂ d_um dx_um : ℝ,
+      grav_ent_s992_branchPhaseRL (p₁ + p₂) d_um dx_um =
+        grav_ent_s992_branchPhaseRL p₁ d_um dx_um +
+          grav_ent_s992_branchPhaseRL p₂ d_um dx_um ∧
+      grav_ent_s992_branchPhaseLR (p₁ + p₂) d_um dx_um =
+        grav_ent_s992_branchPhaseLR p₁ d_um dx_um +
+          grav_ent_s992_branchPhaseLR p₂ d_um dx_um) ∧
+    2 * grav_ent_w5_bmvBranchPhaseRL_derived +
+      7 * grav_ent_s988_bmvBranchPhaseLR_derived = 0 ∧
+    (bmvNewtonianPhase_derived + bmvDifferentialPhase_derived) /
+      bmvNewtonianPhase_derived = 1633 / 1008 ∧
+    ((bmvNewtonianPhase_derived + bmvDifferentialPhase_derived) / 2 : ℚ) ∈
+      Set.Icc (410 / 1000 : ℚ) (411 / 1000) ∧
+    (∀ dx ∈ bmv_superposition_separation.interval,
+      450 - dx ∈ Set.Icc (150 : ℝ) 250 ∧
+      450 + dx ∈ Set.Icc (650 : ℝ) 750) ∧
+    TestablePrediction.isConsistent (alpha := BMVDetectabilityTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVSeparationTest) := by
+  have hRL := grav_ent_w5_bmv_branch_rl_phase_matches_derived.1
+  have hLR := grav_ent_s988_bmv_branch_lr_decomposition_matches_derived.1
+  refine ⟨?_, ?_, ?_, ?_, ?_, bmvDetectabilityTest_consistent, bmvSeparationTest_consistent⟩
+  · intro p₁ p₂ d_um dx_um
+    unfold grav_ent_s992_branchPhaseRL grav_ent_s992_branchPhaseLR
+    exact ⟨by ring, by ring⟩
+  · rw [hRL, hLR]
+    norm_num
+  · rw [bmvNewtonianPhase_derived_eq, bmvDifferentialPhase_derived_eq]
+    norm_num
+  · rw [bmvNewtonianPhase_derived_eq, bmvDifferentialPhase_derived_eq, Set.mem_Icc]
+    constructor <;> norm_num
+  · intro dx hdx
+    rw [Measurement.interval, Set.mem_Icc] at hdx
+    simp only [bmv_superposition_separation] at hdx
+    push_cast at hdx
+    refine ⟨?_, ?_⟩
+    · rw [Set.mem_Icc]
+      constructor <;> linarith [hdx.1, hdx.2]
+    · rw [Set.mem_Icc]
+      constructor <;> linarith [hdx.1, hdx.2]
+
+/-- **Derived Newtonian-to-differential finite-separation suppression (`383/1008`) and 1σ mass-interval phase band.**
+    Proves that the fractional phase reduction from the single closest-approach approximation
+    to the full four-branch differential phase
+    `(bmvNewtonianPhase_derived − bmvDifferentialPhase_derived) / bmvNewtonianPhase_derived`
+    equals `383 / 1008 ∈ [0.379, 0.380]`, proves that subtracting `bmvDifferentialPhase_derived`
+    from `grav_ent_w5_bmvBranchPhaseRL_derived` recovers `-grav_ent_s988_bmvBranchPhaseLR_derived`,
+    and shows that across `m ∈ bmv_test_mass.interval` (`[0.5, 1.5]` × 10⁻¹⁴ kg) the linearly
+    scaled phase `m · bmvDifferentialPhase_derived` lies in `[0.156, 0.471]` rad, alongside
+    `BMVTestMassTest` and `BMVCoherenceTimeTest` consistency. -/
+theorem grav_ent_s1001_newtonian_differential_deficit_and_mass_interval_matches_derived :
+    grav_ent_w5_bmvBranchPhaseRL_derived - bmvDifferentialPhase_derived =
+      -grav_ent_s988_bmvBranchPhaseLR_derived ∧
+    (bmvNewtonianPhase_derived - bmvDifferentialPhase_derived) /
+      bmvNewtonianPhase_derived = 383 / 1008 ∧
+    ((bmvNewtonianPhase_derived - bmvDifferentialPhase_derived) /
+      bmvNewtonianPhase_derived : ℚ) ∈
+      Set.Icc (379 / 1000 : ℚ) (380 / 1000) ∧
+    (∀ m ∈ bmv_test_mass.interval,
+      m * (bmvDifferentialPhase_derived : ℝ) ∈
+        Set.Icc (156 / 1000 : ℝ) (471 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := BMVTestMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVCoherenceTimeTest) := by
+  have hRL := grav_ent_w5_bmv_branch_rl_phase_matches_derived.1
+  have hLR := grav_ent_s988_bmv_branch_lr_decomposition_matches_derived.1
+  refine ⟨?_, ?_, ?_, ?_, bmvTestMassTest_consistent, bmvCoherenceTimeTest_consistent⟩
+  · rw [hRL, hLR, bmvDifferentialPhase_derived_eq]
+    norm_num
+  · rw [bmvNewtonianPhase_derived_eq, bmvDifferentialPhase_derived_eq]
+    norm_num
+  · rw [bmvNewtonianPhase_derived_eq, bmvDifferentialPhase_derived_eq, Set.mem_Icc]
+    constructor <;> norm_num
+  · intro m hm
+    rw [Measurement.interval, Set.mem_Icc] at hm
+    simp only [bmv_test_mass] at hm
+    rw [bmvDifferentialPhase_derived_eq, Set.mem_Icc]
+    push_cast at hm ⊢
+    constructor <;> linarith [hm.1, hm.2]
+
+#check grav_ent_s1001_branch_distance_weighted_balance_and_separation_interval_matches_derived
+#check grav_ent_s1001_newtonian_differential_deficit_and_mass_interval_matches_derived
+assert_pure_kernel grav_ent_s1001_branch_distance_weighted_balance_and_separation_interval_matches_derived
+assert_pure_kernel grav_ent_s1001_newtonian_differential_deficit_and_mass_interval_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry bmvNewtonianPhase_derived_eq

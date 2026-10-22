@@ -1613,6 +1613,92 @@ theorem zoo_w19_z_pole_lorentzian_half_width_and_tau_kaon_pion_partition_matches
   · simp only [z_boson_width, z_boson_mass, Set.mem_Icc]; constructor <;> norm_num
   · unfold zoo_w5_tauDecayQValue tau_lepton_mass pion_charged_mass kaon_charged_mass; norm_num
 
+/-- Two-body pseudoscalar leptonic decay rest-frame charged-lepton total energy
+    `E_ℓ(m_P, m_ℓ) = (m_P² + m_ℓ²) / (2 m_P)` in MeV (`P⁺ → ℓ⁺ ν_ℓ`). -/
+def zoo_w23_twoBodyDaughterEnergy (m_parent m_lepton : ℚ) : ℚ :=
+  (m_parent ^ 2 + m_lepton ^ 2) / (2 * m_parent)
+
+/-- Normalized relativistic Breit–Wigner resonance lineshape
+    `L(s, M_Z, Γ_Z) = M_Z² Γ_Z² / ((s - M_Z²)² + M_Z² Γ_Z²)`. -/
+noncomputable def zoo_w23_breitWignerPeakRatio (s mZ gammaZ : ℝ) : ℝ :=
+  mZ ^ 2 * gammaZ ^ 2 / zoo_w19_breitWignerInvDenom s mZ gammaZ
+
+/-- **Derived two-body leptonic decay charged-lepton energy, mass-shell dispersion relation,
+    and `π⁺ / K⁺ → μ⁺ ν_μ` muon recoil energies.**
+    Proves the exact rest-frame energy conservation `E_ℓ(m_P, m_ℓ) + E_ν(m_P, m_ℓ) = m_P` and
+    relativistic dispersion identity `E_ℓ(m_P, m_ℓ)² - E_ν(m_P, m_ℓ)² = m_ℓ²`, encloses the
+    muon total energy `E_μ(π⁺ → μ⁺ ν_μ)` in `[109.77, 109.78]` MeV (kinetic energy `T_μ ∈ [4.11, 4.12]` MeV)
+    and `E_μ(K⁺ → μ⁺ ν_μ)` in `[258.14, 258.15]` MeV, and conjoins `PionChargedMassTest`,
+    `KaonMassTest`, and `MuonMassTest` consistency. -/
+theorem zoo_w23_two_body_charged_lepton_energy_and_dispersion_matches_derived :
+    (∀ m_P m_l : ℚ, m_P ≠ 0 →
+      zoo_w23_twoBodyDaughterEnergy m_P m_l + zoo_w19_twoBodyNeutrinoEnergy m_P m_l = m_P) ∧
+    (∀ m_P m_l : ℚ, m_P ≠ 0 →
+      zoo_w23_twoBodyDaughterEnergy m_P m_l ^ 2 -
+        zoo_w19_twoBodyNeutrinoEnergy m_P m_l ^ 2 = m_l ^ 2) ∧
+    zoo_w23_twoBodyDaughterEnergy pion_charged_mass.value muon_mass_mev.value ∈
+      Set.Icc (10977 / 100 : ℚ) (10978 / 100) ∧
+    zoo_w23_twoBodyDaughterEnergy pion_charged_mass.value muon_mass_mev.value -
+      muon_mass_mev.value ∈ Set.Icc (411 / 100 : ℚ) (412 / 100) ∧
+    zoo_w23_twoBodyDaughterEnergy kaon_charged_mass.value muon_mass_mev.value ∈
+      Set.Icc (25814 / 100 : ℚ) (25815 / 100) ∧
+    TestablePrediction.isConsistent (alpha := PionChargedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := KaonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := MuonMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    pionChargedMassTest_consistent, kaonMassTest_consistent, muonMassTest_consistent⟩
+  · intro m_P m_l hmP
+    unfold zoo_w23_twoBodyDaughterEnergy zoo_w19_twoBodyNeutrinoEnergy
+    field_simp
+    ring
+  · intro m_P m_l hmP
+    unfold zoo_w23_twoBodyDaughterEnergy zoo_w19_twoBodyNeutrinoEnergy
+    field_simp
+    ring
+  · simp only [zoo_w23_twoBodyDaughterEnergy, pion_charged_mass, muon_mass_mev, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [zoo_w23_twoBodyDaughterEnergy, pion_charged_mass, muon_mass_mev, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [zoo_w23_twoBodyDaughterEnergy, kaon_charged_mass, muon_mass_mev, Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- **Derived normalized Breit–Wigner pole/half-width attenuation and `Υ / J/ψ / Z` scale ratios.**
+    Proves that the normalized Breit–Wigner lineshape `zoo_w23_breitWignerPeakRatio` equals `1` at
+    the Z-pole `s = M_Z²` and drops to `1/2` at the half-width detuning `s = M_Z² + M_Z Γ_Z`,
+    evaluates the bottomonium-to-charmonium mass ratio `m_Υ / m_{J/ψ} = 94604 / 30969 ∈ [3.054, 3.055]`
+    and Z-to-bottomonium mass ratio `(1000 m_Z) / m_Υ = 227970 / 23651 ∈ [9.63, 9.64]`, and conjoins
+    `ZooZBosonMassTest`, `ZBosonWidthTest`, `UpsilonMassTest`, and `JpsiMassTest` consistency. -/
+theorem zoo_w23_breit_wigner_lineshape_and_quarkonium_z_scale_ratios_matches_derived :
+    (∀ mZ gammaZ : ℝ, mZ ≠ 0 → gammaZ ≠ 0 →
+      zoo_w23_breitWignerPeakRatio (mZ ^ 2) mZ gammaZ = 1) ∧
+    (∀ mZ gammaZ : ℝ, mZ ≠ 0 → gammaZ ≠ 0 →
+      zoo_w23_breitWignerPeakRatio (mZ ^ 2 + mZ * gammaZ) mZ gammaZ = 1 / 2) ∧
+    upsilon_mass.value / jpsi_mass.value = 94604 / 30969 ∧
+    upsilon_mass.value / jpsi_mass.value ∈ Set.Icc (3054 / 1000 : ℚ) (3055 / 1000) ∧
+    (z_boson_mass.value * 1000) / upsilon_mass.value = 227970 / 23651 ∧
+    (z_boson_mass.value * 1000) / upsilon_mass.value ∈ Set.Icc (963 / 100 : ℚ) (964 / 100) ∧
+    TestablePrediction.isConsistent (alpha := ZooZBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonWidthTest) ∧
+    TestablePrediction.isConsistent (alpha := UpsilonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := JpsiMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    zooZBosonMassTest_consistent, zBosonWidthTest_consistent,
+    upsilonMassTest_consistent, jpsiMassTest_consistent⟩
+  · intro mZ gammaZ hmZ hgamma
+    unfold zoo_w23_breitWignerPeakRatio zoo_w19_breitWignerInvDenom
+    have hpos : mZ ^ 2 * gammaZ ^ 2 ≠ 0 := mul_ne_zero (pow_ne_zero 2 hmZ) (pow_ne_zero 2 hgamma)
+    field_simp
+    ring
+  · intro mZ gammaZ hmZ hgamma
+    unfold zoo_w23_breitWignerPeakRatio zoo_w19_breitWignerInvDenom
+    have hpos : mZ ^ 2 * gammaZ ^ 2 ≠ 0 := mul_ne_zero (pow_ne_zero 2 hmZ) (pow_ne_zero 2 hgamma)
+    field_simp
+    ring
+  · simp only [upsilon_mass, jpsi_mass]; norm_num
+  · simp only [upsilon_mass, jpsi_mass, Set.mem_Icc]; constructor <;> norm_num
+  · simp only [z_boson_mass, upsilon_mass]; norm_num
+  · simp only [z_boson_mass, upsilon_mass, Set.mem_Icc]; constructor <;> norm_num
+
 #check zoo_w5_koideRatio
 #check zoo_w5_tauDecayQValue
 #check zoo_w5_pionEmMassSqSplitting
@@ -1627,6 +1713,8 @@ theorem zoo_w19_z_pole_lorentzian_half_width_and_tau_kaon_pion_partition_matches
 #check zoo_w19_twoBodyNeutrinoEnergy
 #check zoo_w19_vMinusAHelicityRatio
 #check zoo_w19_breitWignerInvDenom
+#check zoo_w23_twoBodyDaughterEnergy
+#check zoo_w23_breitWignerPeakRatio
 #check zoo_w5_koide_and_tau_hadronic_kinematics_matches_derived
 #check zoo_w5_meson_gmor_and_z_narrow_width_matches_derived
 #check zoo_w4_chiral_gmor_and_kaon_decay_kinematics_matches_derived
@@ -1635,6 +1723,8 @@ theorem zoo_w19_z_pole_lorentzian_half_width_and_tau_kaon_pion_partition_matches
 #check zoo_w12_weak_lifetime_hierarchy_and_pion_electromagnetic_fraction_matches_derived
 #check zoo_w19_v_minus_a_helicity_suppression_and_pion_leptonic_kinematics_matches_derived
 #check zoo_w19_z_pole_lorentzian_half_width_and_tau_kaon_pion_partition_matches_derived
+#check zoo_w23_two_body_charged_lepton_energy_and_dispersion_matches_derived
+#check zoo_w23_breit_wigner_lineshape_and_quarkonium_z_scale_ratios_matches_derived
 example :
     zoo_w5_koideRatio electron_mass_mev.value muon_mass_mev.value tau_lepton_mass.value ∈
       Set.Icc (66666 / 100000 : ℝ) (66667 / 100000) :=
@@ -1651,6 +1741,9 @@ assert_pure_kernel zoo_w12_quarkonium_lepton_thresholds_and_tau_muon_ratio_match
 assert_pure_kernel zoo_w12_weak_lifetime_hierarchy_and_pion_electromagnetic_fraction_matches_derived
 assert_pure_kernel zoo_w19_v_minus_a_helicity_suppression_and_pion_leptonic_kinematics_matches_derived
 assert_pure_kernel zoo_w19_z_pole_lorentzian_half_width_and_tau_kaon_pion_partition_matches_derived
+assert_pure_kernel zoo_w23_two_body_charged_lepton_energy_and_dispersion_matches_derived
+assert_pure_kernel zoo_w23_breit_wigner_lineshape_and_quarkonium_z_scale_ratios_matches_derived
 
 end PhysProof
+
 

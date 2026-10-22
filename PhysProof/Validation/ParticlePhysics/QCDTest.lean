@@ -703,6 +703,98 @@ theorem qcd_w19_casimir_scaling_identity_and_mz_reciprocal_offset_matches_derive
   · simp only [proton_mass_pdg, pion_charged_mass, Set.mem_Icc]
     constructor <;> push_cast <;> norm_num
 
+/-- Universal two-loop `SU(N_c)` beta-function coefficient (Caswell 1974; Jones 1974):
+    `β₁(N_c, n_f) = (34/3) C_A(N_c)² - (10/3) C_A(N_c) n_f - 2 C_F(N_c) n_f`. -/
+noncomputable def qcd_w23_twoLoopBeta1 (N_c n_f : ℝ) : ℝ :=
+  (34 / 3) * qcd_w5_casimirAdj N_c ^ 2 -
+    (10 / 3) * qcd_w5_casimirAdj N_c * n_f -
+    2 * qcd_w5_casimirFund N_c * n_f
+
+/-- One-gluon-exchange color-singlet quark–antiquark Coulomb strength `C_F(N_c) α_s`. -/
+noncomputable def qcd_w23_colorSingletPotentialFactor (N_c alpha_s : ℝ) : ℝ :=
+  qcd_w5_casimirFund N_c * alpha_s
+
+/-- **Derived two-loop Caswell–Jones beta coefficient `β₁(3, n_f) = 102 - (38/3) n_f`
+    and Z-pole scheme-invariant `β₁ / β₀ = 116 / 23` ratio.**
+    Proves the `SU(3)` linear flavor reduction `qcd_w23_twoLoopBeta1 3 n_f = 102 - (38/3) n_f`,
+    evaluates `β₁(3, 0) = 102` (pure Yang–Mills), `β₁(3, 3) = 64` (`M_τ`), `β₁(3, 5) = 116/3` (`M_Z`),
+    and `β₁(3, 6) = 26` (`1` TeV), brackets the scheme-invariant `n_f = 5` two-to-one-loop ratio
+    `β₁(3, 5) / β₀(3, 5) = 116 / 23` in `[5.04, 5.05]`, and conjoins `Su3DimensionTest`,
+    `AlphaSTauTest`, `StrongCouplingMZTest`, and `AlphaS1TeVTest` consistency. -/
+theorem qcd_w23_two_loop_beta1_caswell_jones_and_mz_ratio_matches_derived :
+    (∀ n_f : ℝ, qcd_w23_twoLoopBeta1 3 n_f = 102 - (38 / 3) * n_f) ∧
+    qcd_w23_twoLoopBeta1 3 0 = 102 ∧
+    qcd_w23_twoLoopBeta1 3 3 = 64 ∧
+    qcd_w23_twoLoopBeta1 3 5 = 116 / 3 ∧
+    qcd_w23_twoLoopBeta1 3 6 = 26 ∧
+    qcd_w23_twoLoopBeta1 3 5 / qcd_w9_beta0 3 5 = 116 / 23 ∧
+    qcd_w23_twoLoopBeta1 3 5 / qcd_w9_beta0 3 5 ∈ Set.Icc (504 / 100 : ℝ) (505 / 100) ∧
+    TestablePrediction.isConsistent (alpha := Su3DimensionTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) ∧
+    TestablePrediction.isConsistent (alpha := StrongCouplingMZTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    su3_dimension_matches_gauge_algebra, alphaSTauTest_consistent,
+    strongCouplingMZTest_consistent, alphaS1TeVTest_consistent⟩
+  · intro n_f
+    unfold qcd_w23_twoLoopBeta1 qcd_w5_casimirAdj qcd_w5_casimirFund
+    ring
+  · unfold qcd_w23_twoLoopBeta1 qcd_w5_casimirAdj qcd_w5_casimirFund; norm_num
+  · unfold qcd_w23_twoLoopBeta1 qcd_w5_casimirAdj qcd_w5_casimirFund; norm_num
+  · unfold qcd_w23_twoLoopBeta1 qcd_w5_casimirAdj qcd_w5_casimirFund; norm_num
+  · unfold qcd_w23_twoLoopBeta1 qcd_w5_casimirAdj qcd_w5_casimirFund; norm_num
+  · unfold qcd_w23_twoLoopBeta1 qcd_w9_beta0 qcd_w5_casimirAdj qcd_w5_casimirFund; norm_num
+  · unfold qcd_w23_twoLoopBeta1 qcd_w9_beta0 qcd_w5_casimirAdj qcd_w5_casimirFund
+    rw [Set.mem_Icc]; constructor <;> norm_num
+
+/-- **Derived `SU(N_c)` color-singlet vs color-octet Coulomb Casimir ratio `N_c² - 1` and
+    three-scale running of `C_F α_s(μ)`.**
+    Proves that the color-octet quark–antiquark Casimir combination `C_F(N_c) - C_A(N_c)/2`
+    equals `-1 / (2 N_c)` so the singlet-to-octet strength ratio equals `N_c² - 1` (`= 8` for `SU(3)`),
+    evaluates the color-singlet Coulomb coupling `C_F α_s` across the three benchmark scales
+    (`157/375` at `M_τ`, `59/375 ∈ [0.157, 0.158]` at `M_Z`, and `73/625 ∈ [0.116, 0.117]` at `1` TeV),
+    and conjoins `Su3DimensionTest`, `MassGapScaleTest`, `StrongCouplingMZTest`, and `AlphaS1TeVTest` consistency. -/
+theorem qcd_w23_color_singlet_octet_coulomb_factors_and_running_matches_derived :
+    (∀ N_c : ℝ, N_c ≠ 0 →
+      qcd_w5_casimirFund N_c - qcd_w5_casimirAdj N_c / 2 = -1 / (2 * N_c)) ∧
+    (∀ N_c : ℝ, N_c ≠ 0 →
+      qcd_w5_casimirFund N_c / (qcd_w5_casimirAdj N_c / 2 - qcd_w5_casimirFund N_c) =
+        N_c ^ 2 - 1) ∧
+    qcd_w23_colorSingletPotentialFactor 3 alpha_s_tau.value = 157 / 375 ∧
+    qcd_w23_colorSingletPotentialFactor 3 strong_coupling_mz.value = 59 / 375 ∧
+    qcd_w23_colorSingletPotentialFactor 3 strong_coupling_mz.value ∈
+      Set.Icc (157 / 1000 : ℝ) (158 / 1000) ∧
+    qcd_w23_colorSingletPotentialFactor 3 alpha_s_1tev.value = 73 / 625 ∧
+    qcd_w23_colorSingletPotentialFactor 3 alpha_s_1tev.value ∈
+      Set.Icc (116 / 1000 : ℝ) (117 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := Su3DimensionTest) ∧
+    TestablePrediction.isConsistent (alpha := MassGapScaleTest) ∧
+    TestablePrediction.isConsistent (alpha := StrongCouplingMZTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    su3_dimension_matches_gauge_algebra, proton_mass_supports_gap,
+    strongCouplingMZTest_consistent, alphaS1TeVTest_consistent⟩
+  · intro N_c hN
+    unfold qcd_w5_casimirFund qcd_w5_casimirAdj
+    field_simp
+    ring
+  · intro N_c hN
+    unfold qcd_w5_casimirFund qcd_w5_casimirAdj
+    field_simp
+    ring
+  · unfold qcd_w23_colorSingletPotentialFactor qcd_w5_casimirFund
+    simp only [alpha_s_tau]; push_cast; norm_num
+  · unfold qcd_w23_colorSingletPotentialFactor qcd_w5_casimirFund
+    simp only [strong_coupling_mz]; push_cast; norm_num
+  · unfold qcd_w23_colorSingletPotentialFactor qcd_w5_casimirFund
+    simp only [strong_coupling_mz, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold qcd_w23_colorSingletPotentialFactor qcd_w5_casimirFund
+    simp only [alpha_s_1tev]; push_cast; norm_num
+  · unfold qcd_w23_colorSingletPotentialFactor qcd_w5_casimirFund
+    simp only [alpha_s_1tev, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
 #check qcd_w5_su3_casimir_invariants_matches_derived
 #check qcd_w5_three_scale_running_and_reciprocal_matches_derived
 #check qcd_w9_beta0
@@ -713,6 +805,10 @@ theorem qcd_w19_casimir_scaling_identity_and_mz_reciprocal_offset_matches_derive
 #check qcd_w19_tHooftCoupling
 #check qcd_w19_t_hooft_planar_coupling_and_nonplanar_casimir_correction_matches_derived
 #check qcd_w19_casimir_scaling_identity_and_mz_reciprocal_offset_matches_derived
+#check qcd_w23_twoLoopBeta1
+#check qcd_w23_colorSingletPotentialFactor
+#check qcd_w23_two_loop_beta1_caswell_jones_and_mz_ratio_matches_derived
+#check qcd_w23_color_singlet_octet_coulomb_factors_and_running_matches_derived
 example : qcd_w5_casimirFund 3 = 4 / 3 :=
   qcd_w5_su3_casimir_invariants_matches_derived.1
 assert_pure_kernel qcd_w5_su3_casimir_invariants_matches_derived
@@ -723,6 +819,8 @@ assert_pure_kernel qcd_w14_casimir_product_and_gluon_quark_difference_matches_de
 assert_pure_kernel qcd_w14_inverse_coupling_evolution_and_beta_ratio_matches_derived
 assert_pure_kernel qcd_w19_t_hooft_planar_coupling_and_nonplanar_casimir_correction_matches_derived
 assert_pure_kernel qcd_w19_casimir_scaling_identity_and_mz_reciprocal_offset_matches_derived
+assert_pure_kernel qcd_w23_two_loop_beta1_caswell_jones_and_mz_ratio_matches_derived
+assert_pure_kernel qcd_w23_color_singlet_octet_coulomb_factors_and_running_matches_derived
 
 end PhysProof
 

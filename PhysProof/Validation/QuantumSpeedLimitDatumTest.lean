@@ -549,6 +549,120 @@ theorem qsl_dat_s997_legacy_floor_ratio_and_midpoint_datum_witness_matches_deriv
 assert_pure_kernel qsl_dat_s997_max_ops_additivity_and_duration_product_matches_derived
 assert_pure_kernel qsl_dat_s997_legacy_floor_ratio_and_midpoint_datum_witness_matches_derived
 
+/-! ## Wave 23 (s1001): Two-energy minimum-duration difference (`1 → 2` J octave drop) & quartile gap witnesses -/
+
+/-- **Derived two-energy minimum-duration difference and `1 → 2` J octave duration drop.**
+    Proves that for any nonzero energy spreads `E₁, E₂ ≠ 0`,
+    `qsl_dat_s989_minDurationSeconds E₁ − qsl_dat_s989_minDurationSeconds E₂ = piHbarHalfJouleSeconds · (E₂ − E₁) / (E₁ E₂)`,
+    proves that doubling the energy spread halves the minimum orthogonalization duration
+    (`minDuration(E) − minDuration(2 E) = (1 / 2) · minDuration(E)`), evaluates the exact
+    `1 → 2` J duration drop `minDuration(1) − minDuration(2) = 132521403 / (16 × 10⁴¹)` s
+    inside `[8.282587 × 10⁻³⁵, 8.282588 × 10⁻³⁵]` s, and shows that `2 · minDuration(2)`
+    lies in `Set.Ici piHbarHalfJouleSeconds`. -/
+theorem qsl_dat_s1001_min_duration_difference_and_octave_energy_drop_matches_derived :
+    (∀ E₁ E₂ : ℝ, E₁ ≠ 0 → E₂ ≠ 0 →
+      qsl_dat_s989_minDurationSeconds E₁ - qsl_dat_s989_minDurationSeconds E₂ =
+        piHbarHalfJouleSeconds * (E₂ - E₁) / (E₁ * E₂)) ∧
+    (∀ E : ℝ,
+      qsl_dat_s989_minDurationSeconds E - qsl_dat_s989_minDurationSeconds (2 * E) =
+        (1 / 2) * qsl_dat_s989_minDurationSeconds E) ∧
+    qsl_dat_s989_minDurationSeconds 1 - qsl_dat_s989_minDurationSeconds 2 =
+      132521403 / (16 * 10 ^ 41) ∧
+    (qsl_dat_s989_minDurationSeconds 1 - qsl_dat_s989_minDurationSeconds 2) ∈
+      Set.Icc (8282587 / 10 ^ 41 : ℝ) (8282588 / 10 ^ 41 : ℝ) ∧
+    (2 * qsl_dat_s989_minDurationSeconds 2) ∈ Set.Ici piHbarHalfJouleSeconds := by
+  have heq : piHbarHalfJouleSeconds = qsl_dat_w7_planckConstantJouleSeconds / 4 :=
+    InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro E₁ E₂ hE₁ hE₂
+    unfold qsl_dat_s989_minDurationSeconds
+    rw [div_sub_div _ _ hE₁ hE₂]
+    ring
+  · intro E
+    unfold qsl_dat_s989_minDurationSeconds
+    ring
+  · unfold qsl_dat_s989_minDurationSeconds
+    rw [heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds
+    norm_num
+  · unfold qsl_dat_s989_minDurationSeconds
+    rw [heq, Set.mem_Icc]
+    unfold qsl_dat_w7_planckConstantJouleSeconds
+    constructor <;> norm_num
+  · unfold qsl_dat_s989_minDurationSeconds
+    rw [Set.mem_Ici, heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds
+    norm_num
+
+/-- **Derived convex-interpolation excess over `h / 4` and quartile/three-quartile rounding-gap witnesses.**
+    Proves that for any convex weight `w : ℝ`, the excess of
+    `(1 − w) · piHbarHalfJouleSeconds + w · qsl_dat_s989_legacyRoundedFloorJouleSeconds`
+    above `piHbarHalfJouleSeconds` equals `w · (qsl_dat_s989_legacyRoundedFloorJouleSeconds − piHbarHalfJouleSeconds)`,
+    evaluates the quarter-gap (`w = 1/4`) and three-quarter-gap (`w = 3/4`) action datums to
+    `530092209 / (32 × 10⁴¹)` and `530105403 / (32 × 10⁴¹)` J·s inside
+    `[1.6565381 × 10⁻³⁴, 1.6565794 × 10⁻³⁴]` J·s, and proves that any zero-uncertainty
+    measurement at the quarter-gap datum is `.consistentWith (Set.Ici piHbarHalfJouleSeconds)`
+    while failing `.consistentWith (Set.Ici qsl_dat_s989_legacyRoundedFloorJouleSeconds)`. -/
+theorem qsl_dat_s1001_quarter_and_three_quarter_gap_witnesses_matches_derived :
+    (∀ w : ℝ,
+      ((1 - w) * piHbarHalfJouleSeconds +
+        w * qsl_dat_s989_legacyRoundedFloorJouleSeconds) -
+        piHbarHalfJouleSeconds =
+      w * (qsl_dat_s989_legacyRoundedFloorJouleSeconds - piHbarHalfJouleSeconds)) ∧
+    (3 * piHbarHalfJouleSeconds + qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 4 =
+      530092209 / (32 * 10 ^ 41) ∧
+    (piHbarHalfJouleSeconds + 3 * qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 4 =
+      530105403 / (32 * 10 ^ 41) ∧
+    (3 * piHbarHalfJouleSeconds + qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 4 ∈
+      Set.Icc (16565381 / 10 ^ 41 : ℝ) (16565794 / 10 ^ 41 : ℝ) ∧
+    (piHbarHalfJouleSeconds + 3 * qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 4 ∈
+      Set.Icc (16565381 / 10 ^ 41 : ℝ) (16565794 / 10 ^ 41 : ℝ) ∧
+    (∀ m : Measurement,
+      (m.value : ℝ) =
+        (3 * piHbarHalfJouleSeconds + qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 4 →
+      m.uncertainty = 0 →
+      m.consistentWith (Set.Ici piHbarHalfJouleSeconds) ∧
+        ¬ m.consistentWith (Set.Ici qsl_dat_s989_legacyRoundedFloorJouleSeconds)) := by
+  have heq : piHbarHalfJouleSeconds = qsl_dat_w7_planckConstantJouleSeconds / 4 :=
+    InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+  refine ⟨fun w => by ring, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    norm_num
+  · rw [heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    norm_num
+  · rw [heq, Set.mem_Icc]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    constructor <;> norm_num
+  · rw [heq, Set.mem_Icc]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    constructor <;> norm_num
+  · intro m hval hunc
+    refine ⟨?_, ?_⟩
+    · intro x hx
+      rw [Measurement.interval, Set.mem_Icc] at hx
+      rw [hunc] at hx
+      push_cast at hx
+      have hx_eq : x = (m.value : ℝ) := by linarith [hx.1, hx.2]
+      rw [Set.mem_Ici, hx_eq, hval, heq]
+      unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+      norm_num
+    · intro hcons
+      have hmem : (m.value : ℝ) ∈ m.interval := by
+        rw [Measurement.interval, Set.mem_Icc, hunc]
+        push_cast
+        exact ⟨ by linarith, by linarith ⟩
+      have hge := hcons hmem
+      rw [Set.mem_Ici, hval, heq] at hge
+      unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds at hge
+      norm_num at hge
+
+#check qsl_dat_s1001_min_duration_difference_and_octave_energy_drop_matches_derived
+#check qsl_dat_s1001_quarter_and_three_quarter_gap_witnesses_matches_derived
+assert_pure_kernel qsl_dat_s1001_min_duration_difference_and_octave_energy_drop_matches_derived
+assert_pure_kernel qsl_dat_s1001_quarter_and_three_quarter_gap_witnesses_matches_derived
+
 end PhysProof
 
 -- Positive axiom pins: this chain MUST carry both project axioms, or it is not

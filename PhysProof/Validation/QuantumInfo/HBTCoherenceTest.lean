@@ -924,6 +924,61 @@ theorem hbt_w19_thermal_fock_midpoint_and_beveratos_envelope_matches_derived
     rw [g2_fock_two_eq_half, Set.mem_Icc]
     exact ⟨by linarith [hb.2], by linarith [hb.1]⟩
 
+/-- Wave 23 derived photon-doubling midpoint identity `(1 + g2Fock N) / 2 = g2Fock (2 * N)` for all
+`N ≥ 1`, together with the concrete `N = 6` six-photon Fock evaluation `g2Fock 6 = 5 / 6` matching
+`(1 + g2Fock 3) / 2` and Beveratos 2002 NV consistency. -/
+theorem hbt_w23_fock_harmonic_midpoint_and_six_photon_matches_derived
+    (N : ℕ) (hN : 1 ≤ N) :
+    (1 + g2Fock N) / 2 = g2Fock (2 * N) ∧
+    g2Fock 6 = 5 / 6 ∧
+    g2ofDist (fun n => if n = 6 then (1 : ℝ) else 0) = 5 / 6 ∧
+    (1 + g2Fock 3) / 2 = 5 / 6 ∧
+    beveratos_2002_nv_g2_zero.consistentWith (Set.Icc (5 / 100 : ℝ) (9 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := Beveratos2002NVTest) := by
+  have h2N : 1 ≤ 2 * N := by omega
+  have hNne : (N : ℝ) ≠ 0 := ne_of_gt (Nat.cast_pos.mpr (by omega))
+  have hf6 : g2Fock 6 = 5 / 6 := by
+    rw [g2_fock_n_eq 6 (by omega)]
+    norm_num
+  have hf3 : g2Fock 3 = 2 / 3 := by
+    rw [g2_fock_n_eq 3 (by omega)]
+    norm_num
+  refine ⟨?_, hf6, ?_, ?_, ?_, beveratos2002NVTest_consistent⟩
+  · rw [g2_fock_n_eq N hN, g2_fock_n_eq (2 * N) h2N]
+    push_cast
+    field_simp [hNne]
+    ring
+  · rw [g2ofDist_fock_eq_g2Fock 6, hf6]
+  · rw [hf3]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [beveratos_2002_nv_g2_zero]
+    norm_num
+
+/-- Wave 23 derived Fock scaling identity `(N : ℝ) * g2Fock N = (N : ℝ) - 1` for all `N ≥ 1`,
+together with the `[223/300, 47/60]` six-photon separation envelope across
+`beveratos_2002_nv_g2_zero.interval` and thermal/coherent benchmark consistency. -/
+theorem hbt_w23_fock_product_identity_and_beveratos_six_photon_margin_matches_derived
+    (N : ℕ) (hN : 1 ≤ N) :
+    (N : ℝ) * g2Fock N = (N : ℝ) - 1 ∧
+    (∀ b ∈ beveratos_2002_nv_g2_zero.interval,
+      g2Fock 6 - b ∈ Set.Icc (223 / 300 : ℝ) (47 / 60)) ∧
+    hbt_thermal_g2_zero.consistentWith (Set.Icc (2 : ℝ) 2) ∧
+    hbt_coherent_g2_zero.consistentWith (Set.Icc (1 : ℝ) 1) := by
+  have hNne : (N : ℝ) ≠ 0 := ne_of_gt (Nat.cast_pos.mpr (by omega))
+  have hf6 : g2Fock 6 = 5 / 6 := by
+    rw [g2_fock_n_eq 6 (by omega)]
+    norm_num
+  refine ⟨?_, ?_, hbtThermalTest_consistent, hbtCoherentTest_consistent⟩
+  · rw [g2_fock_n_eq N hN]
+    field_simp [hNne]
+  · intro b hb
+    rw [Measurement.interval, Set.mem_Icc] at hb
+    simp only [beveratos_2002_nv_g2_zero] at hb
+    push_cast at hb
+    rw [hf6, Set.mem_Icc]
+    exact ⟨by linarith [hb.2], by linarith [hb.1]⟩
+
 #check g2Fock
 #check g2ofDist_fock_eq_g2Fock
 #check g2_fock_n_eq
@@ -938,6 +993,8 @@ theorem hbt_w19_thermal_fock_midpoint_and_beveratos_envelope_matches_derived
 #check hbt_w15_thermal_coherent_ratio_and_beveratos_suppression_matches_derived
 #check hbt_w19_fock_deficit_sum_and_five_photon_matches_derived
 #check hbt_w19_thermal_fock_midpoint_and_beveratos_envelope_matches_derived
+#check hbt_w23_fock_harmonic_midpoint_and_six_photon_matches_derived
+#check hbt_w23_fock_product_identity_and_beveratos_six_photon_margin_matches_derived
 
 assert_pure_kernel g2ofDist_fock_eq_g2Fock
 assert_pure_kernel g2_fock_n_eq
@@ -952,5 +1009,7 @@ assert_pure_kernel hbt_w15_fock_consecutive_increment_and_four_photon_matches_de
 assert_pure_kernel hbt_w15_thermal_coherent_ratio_and_beveratos_suppression_matches_derived
 assert_pure_kernel hbt_w19_fock_deficit_sum_and_five_photon_matches_derived
 assert_pure_kernel hbt_w19_thermal_fock_midpoint_and_beveratos_envelope_matches_derived
+assert_pure_kernel hbt_w23_fock_harmonic_midpoint_and_six_photon_matches_derived
+assert_pure_kernel hbt_w23_fock_product_identity_and_beveratos_six_photon_margin_matches_derived
 
 end PhysProof

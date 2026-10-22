@@ -1087,6 +1087,99 @@ theorem bousso_s997_smbh_to_non_bh_dominance_odds_and_interval_enclosure_matches
 assert_pure_kernel bousso_s997_dS_entropy_lambda_product_and_decade_ratio_matches_derived
 assert_pure_kernel bousso_s997_smbh_to_non_bh_dominance_odds_and_interval_enclosure_matches_derived
 
+/-! ## Wave 23 (s1001): de Sitter Λ-rescaling / two-Λ difference & Bekenstein bilinear additivity -/
+
+/-- **Wave 23 Gibbons–Hawking de Sitter Λ-rescaling and cosmic log₁₀ midpoint enclosure
+    derived bridge (`bousso_s1001_dS_entropy_scaling_and_log10_midpoint_matches_derived`):**
+    1. Proves that rescaling the cosmological constant `Λ → k Λ` scales `dS_entropy G (k * Λ)`
+       by `1 / k` for every `G Λ k : ℝ`, and proves the two-Λ difference identity
+       `dS_entropy G Λ₁ − dS_entropy G Λ₂ = 3π (Λ₂ − Λ₁) / (G Λ₁ Λ₂)` for `G, Λ₁, Λ₂ ≠ 0`;
+    2. Evaluates the central log₁₀ midpoint between `universe_entropy_egan_lineweaver_log10`
+       (`104.49`) and `cosmic_horizon_bousso_bound_log10` (`122.41`) to `2269 / 20` (`113.45`);
+    3. Proves that across all `x ∈ universe_entropy_egan_lineweaver_log10.interval` and
+       `y ∈ cosmic_horizon_bousso_bound_log10.interval`, the log₁₀ midpoint `(x + y) / 2`
+       lies in `[113.25, 113.65]`, alongside `UniverseEntropyEganLineweaverTest` and
+       `CosmicHorizonBoussoBoundTest` consistency. -/
+theorem bousso_s1001_dS_entropy_scaling_and_log10_midpoint_matches_derived :
+    (∀ k G Λ : ℝ, dS_entropy G (k * Λ) = (1 / k) * dS_entropy G Λ) ∧
+    (∀ G Λ₁ Λ₂ : ℝ, G ≠ 0 → Λ₁ ≠ 0 → Λ₂ ≠ 0 →
+      dS_entropy G Λ₁ - dS_entropy G Λ₂ = 3 * Real.pi * (Λ₂ - Λ₁) / (G * Λ₁ * Λ₂)) ∧
+    ((cosmic_horizon_bousso_bound_log10.value : ℝ) +
+      (universe_entropy_egan_lineweaver_log10.value : ℝ)) / 2 = 2269 / 20 ∧
+    (∀ x ∈ universe_entropy_egan_lineweaver_log10.interval,
+      ∀ y ∈ cosmic_horizon_bousso_bound_log10.interval,
+        (x + y) / 2 ∈ Set.Icc (11325 / 100 : ℝ) (11365 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := UniverseEntropyEganLineweaverTest) ∧
+    TestablePrediction.isConsistent (alpha := CosmicHorizonBoussoBoundTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    universeEntropyEganLineweaverTest_consistent, cosmicHorizonBoussoBoundTest_consistent⟩
+  · intro k G Λ
+    unfold dS_entropy
+    ring
+  · intro G Λ₁ Λ₂ hG hΛ₁ hΛ₂
+    unfold dS_entropy
+    have hGΛ₁ : G * Λ₁ ≠ 0 := mul_ne_zero hG hΛ₁
+    have hGΛ₂ : G * Λ₂ ≠ 0 := mul_ne_zero hG hΛ₂
+    rw [div_sub_div _ _ hGΛ₁ hGΛ₂]
+    calc (3 * Real.pi * (G * Λ₂) - G * Λ₁ * (3 * Real.pi)) / (G * Λ₁ * (G * Λ₂))
+      _ = G * (3 * Real.pi * (Λ₂ - Λ₁)) / (G * (G * Λ₁ * Λ₂)) := by ring
+      _ = 3 * Real.pi * (Λ₂ - Λ₁) / (G * Λ₁ * Λ₂) :=
+        mul_div_mul_left (3 * Real.pi * (Λ₂ - Λ₁)) (G * Λ₁ * Λ₂) hG
+  · simp only [cosmic_horizon_bousso_bound_log10, universe_entropy_egan_lineweaver_log10]
+    push_cast
+    norm_num
+  · intro x hx y hy
+    rw [Measurement.interval, Set.mem_Icc] at hx hy
+    simp only [universe_entropy_egan_lineweaver_log10] at hx
+    simp only [cosmic_horizon_bousso_bound_log10] at hy
+    rw [Set.mem_Icc]
+    push_cast at hx hy
+    constructor <;> linarith [hx.1, hx.2, hy.1, hy.2]
+
+/-- **Wave 23 Bekenstein bound bilinear additivity and SMBH-over-non-BH net dominance excess
+    derived bridge (`bousso_s1001_bekenstein_linear_energy_additivity_and_smbh_excess_matches_derived`):**
+    1. Proves that `bekensteinBound R E = 2π R E` is additive in energy `E₁ + E₂` at fixed radius `R`
+       and additive in radius `R₁ + R₂` at fixed energy `E`;
+    2. Evaluates the central SMBH minus non-SMBH entropy fraction excess
+       `f − (1 − f) = 2 f − 1` at `smbh_entropy_dominance_fraction.value = 993 / 1000` to
+       `493 / 500` (`98.6%`);
+    3. Proves that across the entire 1σ interval `f ∈ smbh_entropy_dominance_fraction.interval`
+       (`[0.988, 0.998]`), the net excess `f − (1 − f)` lies in `[0.976, 0.996]`, paired with
+       `SmbhEntropyDominanceTest` and `SchwarzschildBoussoSaturationTest` consistency. -/
+theorem bousso_s1001_bekenstein_linear_energy_additivity_and_smbh_excess_matches_derived :
+    (∀ R E₁ E₂ : ℝ,
+      bekensteinBound R (E₁ + E₂) = bekensteinBound R E₁ + bekensteinBound R E₂) ∧
+    (∀ R₁ R₂ E : ℝ,
+      bekensteinBound (R₁ + R₂) E = bekensteinBound R₁ E + bekensteinBound R₂ E) ∧
+    (smbh_entropy_dominance_fraction.value : ℝ) -
+      (1 - (smbh_entropy_dominance_fraction.value : ℝ)) = 493 / 500 ∧
+    (∀ f ∈ smbh_entropy_dominance_fraction.interval,
+      f - (1 - f) ∈ Set.Icc (976 / 1000 : ℝ) (996 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := SmbhEntropyDominanceTest) ∧
+    TestablePrediction.isConsistent (alpha := SchwarzschildBoussoSaturationTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    smbhEntropyDominanceTest_consistent, schwarzschildBoussoSaturationTest_consistent⟩
+  · intro R E₁ E₂
+    unfold bekensteinBound
+    ring
+  · intro R₁ R₂ E
+    unfold bekensteinBound
+    ring
+  · simp only [smbh_entropy_dominance_fraction]
+    push_cast
+    norm_num
+  · intro f hf
+    rw [Measurement.interval, Set.mem_Icc] at hf
+    simp only [smbh_entropy_dominance_fraction] at hf
+    rw [Set.mem_Icc]
+    push_cast at hf
+    constructor <;> linarith [hf.1, hf.2]
+
+#check bousso_s1001_dS_entropy_scaling_and_log10_midpoint_matches_derived
+#check bousso_s1001_bekenstein_linear_energy_additivity_and_smbh_excess_matches_derived
+assert_pure_kernel bousso_s1001_dS_entropy_scaling_and_log10_midpoint_matches_derived
+assert_pure_kernel bousso_s1001_bekenstein_linear_energy_additivity_and_smbh_excess_matches_derived
+
 end PhysProof
 
 

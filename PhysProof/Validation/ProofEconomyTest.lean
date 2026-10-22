@@ -878,6 +878,129 @@ theorem proof_econ_w19_exact_one_step_backlog_and_firstproof_cost_per_pass_match
       (by norm_num [firstProof_max_cost_usd])
       (by norm_num [firstProof_max_cost_usd])
 
+/-- Amortized 10-problem batch compute cost per solved problem `(10 · c) / passing` (USD). -/
+def proof_econ_w23_tenProblemBatchCostPerPass (cost_per_problem passing : ℚ) : ℚ :=
+  (10 * cost_per_problem) / passing
+
+/-- **Derived 10-problem batch amortized compute cost per solved problem (`80/7`, `685`, `9510/7` USD).**
+    Proves that the amortized 10-problem batch cost per solved problem `proof_econ_w23_tenProblemBatchCostPerPass`
+    commutes with `proof_econ_w19_batchMidpointCost`, evaluates to `80 / 7 ∈ [11.42, 11.43]` USD at the
+    minimum cost (`8` USD), `9510 / 7 ∈ [1358.5, 1358.6]` USD at the maximum cost (`951` USD), and
+    an exact integer `685` USD at the midpoint (`959 / 2 = 7 · 137 / 2` USD), and conjoins
+    `firstProof_passing_problems`, `firstProof_min_cost_usd`, and `firstProof_max_cost_usd`
+    consistency alongside `TestablePrediction.isConsistent (alpha := Fin 1)`. -/
+theorem proof_econ_w23_ten_problem_amortized_cost_per_pass_matches_derived :
+    (∀ c_min c_max p : ℚ,
+      proof_econ_w23_tenProblemBatchCostPerPass
+        (proof_econ_w19_batchMidpointCost c_min c_max) p =
+        (proof_econ_w23_tenProblemBatchCostPerPass c_min p +
+          proof_econ_w23_tenProblemBatchCostPerPass c_max p) / 2) ∧
+    proof_econ_w23_tenProblemBatchCostPerPass
+      firstProof_min_cost_usd.value firstProof_passing_problems.value = 80 / 7 ∧
+    proof_econ_w23_tenProblemBatchCostPerPass
+      firstProof_min_cost_usd.value firstProof_passing_problems.value ∈
+      Set.Icc (1142 / 100 : ℚ) (1143 / 100) ∧
+    proof_econ_w23_tenProblemBatchCostPerPass
+      firstProof_max_cost_usd.value firstProof_passing_problems.value = 9510 / 7 ∧
+    proof_econ_w23_tenProblemBatchCostPerPass
+      firstProof_max_cost_usd.value firstProof_passing_problems.value ∈
+      Set.Icc (13585 / 10 : ℚ) (13586 / 10) ∧
+    proof_econ_w23_tenProblemBatchCostPerPass
+      (proof_econ_w19_batchMidpointCost
+        firstProof_min_cost_usd.value firstProof_max_cost_usd.value)
+      firstProof_passing_problems.value = 685 ∧
+    firstProof_passing_problems.consistentWith (Set.Icc (7 : ℝ) 7) ∧
+    firstProof_min_cost_usd.consistentWith (Set.Icc (8 : ℝ) 8) ∧
+    firstProof_max_cost_usd.consistentWith (Set.Icc (951 : ℝ) 951) ∧
+    TestablePrediction.isConsistent (alpha := Fin 1) := by
+  refine ⟨fun c_min c_max p => by
+            unfold proof_econ_w23_tenProblemBatchCostPerPass proof_econ_w19_batchMidpointCost
+            ring,
+          by norm_num [proof_econ_w23_tenProblemBatchCostPerPass,
+               firstProof_min_cost_usd, firstProof_passing_problems],
+          by simp only [proof_econ_w23_tenProblemBatchCostPerPass,
+               firstProof_min_cost_usd, firstProof_passing_problems, Set.mem_Icc]
+             constructor <;> norm_num,
+          by norm_num [proof_econ_w23_tenProblemBatchCostPerPass,
+               firstProof_max_cost_usd, firstProof_passing_problems],
+          by simp only [proof_econ_w23_tenProblemBatchCostPerPass,
+               firstProof_max_cost_usd, firstProof_passing_problems, Set.mem_Icc]
+             constructor <;> norm_num,
+          by norm_num [proof_econ_w23_tenProblemBatchCostPerPass,
+               proof_econ_w19_batchMidpointCost, firstProof_min_cost_usd,
+               firstProof_max_cost_usd, firstProof_passing_problems],
+          ?_, ?_, ?_, proof_econ_first_proof_batch_matches_derived.2.2⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [firstProof_passing_problems])
+      (by norm_num [firstProof_passing_problems])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [firstProof_min_cost_usd])
+      (by norm_num [firstProof_min_cost_usd])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [firstProof_max_cost_usd])
+      (by norm_num [firstProof_max_cost_usd])
+
+/-- **Derived `13 + dig` capacity above canonicalization saturation and single-step
+    backlog ratio `669 / 13 ∈ [51.46, 51.47]`.**
+    Proves that once canonicalization reaches `canon ≥ 13`, `(ProofEconomy.taoNet 682 682 682 13 canon dig).capacity`
+    equals `13 + dig` for all `dig ≤ 669` (saturating at `682` already at `dig = 669 = proof_econ_w12_unpublished_declarations`),
+    proves that the ratio of single-step verification-to-publication backlog (`669`) to
+    publication-to-refereeing backlog (`13`) is `669 / 13 ∈ [51.46, 51.47]`, and conjoins
+    interval consistency of `physproof_verified_declarations`, `physproof_published_papers`,
+    `physproof_external_referee_reports`, and `physproof_canonicalized_results`. -/
+theorem proof_econ_w23_saturated_publication_plus_digestion_and_backlog_ratio_matches_derived :
+    (∀ canon dig : ℝ, 13 ≤ canon → 13 + dig ≤ 682 →
+      (ProofEconomy.taoNet 682 682 682 13 canon dig).capacity = 13 + dig) ∧
+    (∀ canon : ℝ, 13 ≤ canon →
+      (ProofEconomy.taoNet 682 682 682 13 canon 669).capacity = 682) ∧
+    ProofEconomy.backlog
+      (physproof_verified_declarations.value : ℝ)
+      (physproof_published_papers.value : ℝ) 1 /
+      ProofEconomy.backlog
+        (physproof_published_papers.value : ℝ)
+        (physproof_external_referee_reports.value : ℝ) 1 = 669 / 13 ∧
+    ProofEconomy.backlog
+      (physproof_verified_declarations.value : ℝ)
+      (physproof_published_papers.value : ℝ) 1 /
+      ProofEconomy.backlog
+        (physproof_published_papers.value : ℝ)
+        (physproof_external_referee_reports.value : ℝ) 1 ∈
+      Set.Icc (5146 / 100 : ℝ) (5147 / 100) ∧
+    physproof_verified_declarations.consistentWith (Set.Icc (682 : ℝ) 682) ∧
+    physproof_published_papers.consistentWith (Set.Icc (13 : ℝ) 13) ∧
+    physproof_external_referee_reports.consistentWith (Set.Icc (0 : ℝ) 0) ∧
+    physproof_canonicalized_results.consistentWith (Set.Icc (0 : ℝ) 0) := by
+  have hcap : ∀ canon dig : ℝ, 13 ≤ canon → 13 + dig ≤ 682 →
+      (ProofEconomy.taoNet 682 682 682 13 canon dig).capacity = 13 + dig := by
+    intro canon dig hge13 hsum
+    simp only [ProofEconomy.taoNet_capacity]
+    have hmin682 : min (682 : ℝ) 682 = 682 := by norm_num
+    have h1 : min (13 : ℝ) canon = 13 := min_eq_left hge13
+    have h2 : min (682 : ℝ) 13 = 13 := by norm_num
+    have h3 : min (682 : ℝ) (13 + dig) = 13 + dig := min_eq_right hsum
+    rw [hmin682, h1, h2, h3]
+  refine ⟨hcap, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro canon hge13
+    have h := hcap canon 669 hge13 (by norm_num)
+    linarith
+  · simp [ProofEconomy.backlog, physproof_verified_declarations,
+      physproof_published_papers, physproof_external_referee_reports]; norm_num
+  · simp only [ProofEconomy.backlog, physproof_verified_declarations,
+      physproof_published_papers, physproof_external_referee_reports, Set.mem_Icc]
+    constructor <;> norm_num
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_verified_declarations])
+      (by norm_num [physproof_verified_declarations])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_published_papers])
+      (by norm_num [physproof_published_papers])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_external_referee_reports])
+      (by norm_num [physproof_external_referee_reports])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_canonicalized_results])
+      (by norm_num [physproof_canonicalized_results])
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (firstProof_majority_solved)
@@ -894,6 +1017,9 @@ theorem proof_econ_w19_exact_one_step_backlog_and_firstproof_cost_per_pass_match
 #check (proof_econ_w19_batchMidpointCost)
 #check (proof_econ_w19_amdahl_speedup_ceiling_and_canonicalization_cap_matches_derived)
 #check (proof_econ_w19_exact_one_step_backlog_and_firstproof_cost_per_pass_matches_derived)
+#check (proof_econ_w23_tenProblemBatchCostPerPass)
+#check (proof_econ_w23_ten_problem_amortized_cost_per_pass_matches_derived)
+#check (proof_econ_w23_saturated_publication_plus_digestion_and_backlog_ratio_matches_derived)
 
 /-- Regression: the cheapest submission really is under ten dollars and the
     dearest really is under a thousand — Tao's slide-14 bracket, checked. -/
@@ -916,6 +1042,8 @@ assert_pure_kernel proof_econ_w12_bypass_saturation_above_verification_and_first
 assert_pure_kernel proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived
 assert_pure_kernel proof_econ_w19_amdahl_speedup_ceiling_and_canonicalization_cap_matches_derived
 assert_pure_kernel proof_econ_w19_exact_one_step_backlog_and_firstproof_cost_per_pass_matches_derived
+assert_pure_kernel proof_econ_w23_ten_problem_amortized_cost_per_pass_matches_derived
+assert_pure_kernel proof_econ_w23_saturated_publication_plus_digestion_and_backlog_ratio_matches_derived
 
 end PhysProof
 
@@ -938,6 +1066,8 @@ assert_no_sorry proof_econ_w12_bypass_saturation_above_verification_and_firstpro
 assert_no_sorry proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived
 assert_no_sorry proof_econ_w19_amdahl_speedup_ceiling_and_canonicalization_cap_matches_derived
 assert_no_sorry proof_econ_w19_exact_one_step_backlog_and_firstproof_cost_per_pass_matches_derived
+assert_no_sorry proof_econ_w23_ten_problem_amortized_cost_per_pass_matches_derived
+assert_no_sorry proof_econ_w23_saturated_publication_plus_digestion_and_backlog_ratio_matches_derived
 assert_pure_kernel firstProof_majority_solved
 assert_pure_kernel physproof_stage_profile_monotone
 assert_pure_kernel physproof_definitive_rate_eq_zero
@@ -952,6 +1082,8 @@ assert_pure_kernel proof_econ_w12_bypass_saturation_above_verification_and_first
 assert_pure_kernel proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived
 assert_pure_kernel proof_econ_w19_amdahl_speedup_ceiling_and_canonicalization_cap_matches_derived
 assert_pure_kernel proof_econ_w19_exact_one_step_backlog_and_firstproof_cost_per_pass_matches_derived
+assert_pure_kernel proof_econ_w23_ten_problem_amortized_cost_per_pass_matches_derived
+assert_pure_kernel proof_econ_w23_saturated_publication_plus_digestion_and_backlog_ratio_matches_derived
 end PhysProof
 -- ============================================================
 

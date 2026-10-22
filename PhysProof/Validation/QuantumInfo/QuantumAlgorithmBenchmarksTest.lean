@@ -755,6 +755,58 @@ theorem qalgo_w19_bk_fixed_point_gap_and_fisher_midpoint_matches_derived :
     simp [magic_state_input_fidelity]
     norm_num
 
+/-- Wave 23 derived polynomial factorization of the Grover step-2 over step-1 Chebyshev probability
+gain `P₂(s) - P₁(s) = 16 s (1 - s) (1 - 2s) (1 - 8s + 8s²)` for all `s : ℝ`, together with the
+`s = 3/4` one-step destructive node `P₁(3/4) = 0` and two-step recovery `P₂(3/4) = 3/4`, paired
+with `GroverThreeQubitTest` consistency. -/
+theorem qalgo_w23_grover_chebyshev_difference_factorization_and_three_quarter_matches_derived :
+    (∀ s : ℝ,
+      qalgo_groverSuccessProb2 s - qalgo_groverSuccessProb1 s =
+        16 * s * (1 - s) * (1 - 2 * s) * (1 - 8 * s + 8 * s ^ 2)) ∧
+    qalgo_groverSuccessProb1 (3 / 4) = 0 ∧
+    qalgo_groverSuccessProb2 (3 / 4) = 3 / 4 ∧
+    grover_3qubit_iterations.consistentWith (Set.Icc (2 : ℝ) 2) ∧
+    TestablePrediction.isConsistent (alpha := GroverThreeQubitTest) := by
+  refine ⟨?_, ?_, ?_, groverThreeQubitTest_consistent, groverThreeQubitTest_consistent⟩
+  · intro s
+    unfold qalgo_groverSuccessProb2 qalgo_groverSuccessProb1
+    ring
+  · unfold qalgo_groverSuccessProb1; norm_num
+  · unfold qalgo_groverSuccessProb2; norm_num
+
+/-- Wave 23 derived homogeneous cubic scaling `qalgo_bk15to1OutputError (c * ε) = c³ * qalgo_bk15to1OutputError ε`
+for the 15-to-1 Bravyi-Kitaev distillation polynomial, octuple error suppression under input
+error halving (`ε = 1/40` vs `1/20`), and `[815/10000, 1015/10000]` threshold clearance across
+`magic_state_input_fidelity.interval`. -/
+theorem qalgo_w23_bk_cubic_scaling_and_threshold_clearance_band_matches_derived :
+    (∀ c ε : ℝ,
+      qalgo_bk15to1OutputError (c * ε) = c ^ 3 * qalgo_bk15to1OutputError ε) ∧
+    qalgo_bk15to1OutputError (1 / 40) = 7 / 12800 ∧
+    qalgo_bk15to1OutputError (1 / 40) = (1 / 8) * qalgo_bk15to1OutputError (1 / 20) ∧
+    (∀ f ∈ magic_state_input_fidelity.interval,
+      (magicStateErrorRateThreshold : ℝ) - (1 - f) ∈
+        Set.Icc (815 / 10000 : ℝ) (1015 / 10000)) ∧
+    heisenberg_phase_scaling.consistentWith (Set.Icc (81 / 100 : ℝ) (89 / 100)) ∧
+    magic_state_input_fidelity.consistentWith (Set.Icc (94 / 100 : ℝ) (96 / 100)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro c ε
+    unfold qalgo_bk15to1OutputError
+    ring
+  · unfold qalgo_bk15to1OutputError; norm_num
+  · unfold qalgo_bk15to1OutputError; norm_num
+  · intro f hf
+    rw [Measurement.interval, Set.mem_Icc] at hf
+    simp only [magic_state_input_fidelity, magicStateErrorRateThreshold] at hf ⊢
+    push_cast at hf ⊢
+    rw [Set.mem_Icc]
+    exact ⟨by linarith [hf.1], by linarith [hf.2]⟩
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [heisenberg_phase_scaling]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [magic_state_input_fidelity]
+    norm_num
+
 /-! ## Type checks -/
 
 #check grover_3qubit_iterations
@@ -784,6 +836,8 @@ theorem qalgo_w19_bk_fixed_point_gap_and_fisher_midpoint_matches_derived :
 #check qalgo_w15_bk_interval_error_suppression_and_heisenberg_margin_matches_derived
 #check qalgo_w19_grover_four_qubit_and_half_marked_refl_matches_derived
 #check qalgo_w19_bk_fixed_point_gap_and_fisher_midpoint_matches_derived
+#check qalgo_w23_grover_chebyshev_difference_factorization_and_three_quarter_matches_derived
+#check qalgo_w23_bk_cubic_scaling_and_threshold_clearance_band_matches_derived
 #print axioms qalgo_grover_bound_matches_derived
 #print axioms qalgo_heisenberg_scaling_matches_derived
 #print axioms qalgo_magic_state_distillation_matches_derived
@@ -808,5 +862,7 @@ assert_pure_kernel qalgo_w15_grover_quarter_exact_and_three_qubit_gain_matches_d
 assert_pure_kernel qalgo_w15_bk_interval_error_suppression_and_heisenberg_margin_matches_derived
 assert_pure_kernel qalgo_w19_grover_four_qubit_and_half_marked_refl_matches_derived
 assert_pure_kernel qalgo_w19_bk_fixed_point_gap_and_fisher_midpoint_matches_derived
+assert_pure_kernel qalgo_w23_grover_chebyshev_difference_factorization_and_three_quarter_matches_derived
+assert_pure_kernel qalgo_w23_bk_cubic_scaling_and_threshold_clearance_band_matches_derived
 
 end PhysProof

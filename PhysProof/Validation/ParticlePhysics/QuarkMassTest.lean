@@ -943,6 +943,100 @@ theorem qmass_w19_charged_pion_kaon_valence_binding_and_hqet_difference_matches_
     simp only [jpsi_mass, charm_quark_mass, upsilon_mass, bottom_quark_mass, Set.mem_Icc]
     constructor <;> norm_num
 
+/-- Gell-Mann–Okubo `SU(3)` flavor-octet (`η₈`) effective quark mass combination
+    `(m_u + m_d + 4 m_s) / 6 = (m̂ + 2 m_s) / 3`. -/
+noncomputable def qmass_w23_gellMannOkuboSingletMass (m_u m_d m_s : ℝ) : ℝ :=
+  (m_u + m_d + 4 * m_s) / 6
+
+/-- Two-body reduced mass `μ_{cb} = m_c m_b / (m_c + m_b)` of the charmed-bottom `(c b̄)` system (GeV). -/
+noncomputable def qmass_w23_heavyQuarkReducedMass (m_c m_b : ℝ) : ℝ :=
+  m_c * m_b / (m_c + m_b)
+
+/-- **Derived Gell-Mann–Okubo `η₈` octet quark mass `19043 / 300` MeV and chiral ratio `19043 / 1029`.**
+    Proves the quark-level Gell-Mann–Okubo linear combination identity
+    `3 · m_{η₈}(m_u, m_d, m_s) = m̂(m_u, m_d) + 2 m_s` and the nucleon valence sum identity
+    `m_val(n) + m_val(p) = 6 m̂(m_u, m_d)`, evaluates `qmass_w23_gellMannOkuboSingletMass = 19043 / 300 ∈ [63.4, 63.5]` MeV
+    with ratio to `m̂` equal to `19043 / 1029 ∈ [18.50, 18.51]`, and conjoins `UpQuarkMassTest`,
+    `DownQuarkMassTest`, and `StrangeQuarkMassTest` consistency. -/
+theorem qmass_w23_gell_mann_okubo_octet_quark_mass_and_chiral_ratio_matches_derived :
+    (∀ m_u m_d m_s : ℝ,
+      3 * qmass_w23_gellMannOkuboSingletMass m_u m_d m_s =
+        qmass_w19_isospinMeanMass m_u m_d + 2 * m_s) ∧
+    (∀ m_u m_d : ℝ,
+      qmass_w5_neutronValenceMass m_u m_d + qmass_w5_protonValenceMass m_u m_d =
+        6 * qmass_w19_isospinMeanMass m_u m_d) ∧
+    qmass_w23_gellMannOkuboSingletMass up_quark_mass.value down_quark_mass.value
+      strange_quark_mass.value = 19043 / 300 ∧
+    qmass_w23_gellMannOkuboSingletMass up_quark_mass.value down_quark_mass.value
+      strange_quark_mass.value ∈ Set.Icc (634 / 10 : ℝ) (635 / 10) ∧
+    qmass_w23_gellMannOkuboSingletMass up_quark_mass.value down_quark_mass.value
+      strange_quark_mass.value /
+      qmass_w19_isospinMeanMass up_quark_mass.value down_quark_mass.value = 19043 / 1029 ∧
+    qmass_w23_gellMannOkuboSingletMass up_quark_mass.value down_quark_mass.value
+      strange_quark_mass.value /
+      qmass_w19_isospinMeanMass up_quark_mass.value down_quark_mass.value ∈
+      Set.Icc (1850 / 100 : ℝ) (1851 / 100) ∧
+    TestablePrediction.isConsistent (alpha := UpQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := DownQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := StrangeQuarkMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    upQuarkMassTest_consistent, downQuarkMassTest_consistent,
+    strangeQuarkMassTest_consistent⟩
+  · intro m_u m_d m_s
+    unfold qmass_w23_gellMannOkuboSingletMass qmass_w19_isospinMeanMass
+    ring
+  · intro m_u m_d
+    unfold qmass_w5_neutronValenceMass qmass_w5_protonValenceMass qmass_w19_isospinMeanMass
+    ring
+  · unfold qmass_w23_gellMannOkuboSingletMass
+    simp only [up_quark_mass, down_quark_mass, strange_quark_mass]; norm_num
+  · unfold qmass_w23_gellMannOkuboSingletMass
+    simp only [up_quark_mass, down_quark_mass, strange_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold qmass_w23_gellMannOkuboSingletMass qmass_w19_isospinMeanMass
+    simp only [up_quark_mass, down_quark_mass, strange_quark_mass]; norm_num
+  · unfold qmass_w23_gellMannOkuboSingletMass qmass_w19_isospinMeanMass
+    simp only [up_quark_mass, down_quark_mass, strange_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- **Derived charmed-bottom (`c b̄`) reduced mass `μ_{cb} ∈ [0.975, 0.976]` GeV and
+    inter-generation `m_b / m_c` and `m_c / m_s` ratios.**
+    Proves the exact reciprocal reduced-mass identity `1 / μ_{cb}(m_c, m_b) = 1 / m_c + 1 / m_b`,
+    evaluates `qmass_w23_heavyQuarkReducedMass m_c m_b = 5324959 / 5456000 ∈ [0.975, 0.976]` GeV,
+    encloses the heavy-quark ratio `m_b / m_c = 4183 / 1273` in `[3.28, 3.29]` and the
+    charm-to-strange ratio `(1000 m_c) / m_s = 2546 / 187` in `[13.6, 13.7]`, and conjoins
+    `CharmQuarkMassTest`, `BottomQuarkMassTest`, and `StrangeQuarkMassTest` consistency. -/
+theorem qmass_w23_heavy_quark_reduced_mass_and_charm_bottom_ratios_matches_derived :
+    (∀ m_c m_b : ℝ, m_c ≠ 0 → m_b ≠ 0 → m_c + m_b ≠ 0 →
+      1 / qmass_w23_heavyQuarkReducedMass m_c m_b = 1 / m_c + 1 / m_b) ∧
+    qmass_w23_heavyQuarkReducedMass charm_quark_mass.value bottom_quark_mass.value =
+      5324959 / 5456000 ∧
+    qmass_w23_heavyQuarkReducedMass charm_quark_mass.value bottom_quark_mass.value ∈
+      Set.Icc (975 / 1000 : ℝ) (976 / 1000) ∧
+    (bottom_quark_mass.value : ℝ) / charm_quark_mass.value ∈
+      Set.Icc (328 / 100 : ℝ) (329 / 100) ∧
+    (1000 * (charm_quark_mass.value : ℝ)) / strange_quark_mass.value ∈
+      Set.Icc (136 / 10 : ℝ) (137 / 10) ∧
+    TestablePrediction.isConsistent (alpha := CharmQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BottomQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := StrangeQuarkMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    charmQuarkMassTest_consistent, bottomQuarkMassTest_consistent,
+    strangeQuarkMassTest_consistent⟩
+  · intro m_c m_b hc hb hcb
+    unfold qmass_w23_heavyQuarkReducedMass
+    field_simp
+    ring
+  · unfold qmass_w23_heavyQuarkReducedMass
+    simp only [charm_quark_mass, bottom_quark_mass]; norm_num
+  · unfold qmass_w23_heavyQuarkReducedMass
+    simp only [charm_quark_mass, bottom_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [bottom_quark_mass, charm_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [charm_quark_mass, strange_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+
 #check qmass_w5_protonValenceMass
 #check qmass_w5_neutronValenceMass
 #check qmass_w5_qcdBindingFraction
@@ -959,6 +1053,10 @@ theorem qmass_w19_charged_pion_kaon_valence_binding_and_hqet_difference_matches_
 #check qmass_w19_gattoSartoriToninRatio
 #check qmass_w19_gatto_sartori_tonin_cabibbo_ratio_and_isospin_mean_matches_derived
 #check qmass_w19_charged_pion_kaon_valence_binding_and_hqet_difference_matches_derived
+#check qmass_w23_gellMannOkuboSingletMass
+#check qmass_w23_heavyQuarkReducedMass
+#check qmass_w23_gell_mann_okubo_octet_quark_mass_and_chiral_ratio_matches_derived
+#check qmass_w23_heavy_quark_reduced_mass_and_charm_bottom_ratios_matches_derived
 example :
     qmass_w5_protonValenceMass up_quark_mass.value down_quark_mass.value = 902 / 100 :=
   qmass_w5_proton_valence_qcd_binding_matches_derived.1
@@ -974,5 +1072,7 @@ assert_pure_kernel qmass_w14_isospin_asymmetry_and_chiral_ratio_identity_matches
 assert_pure_kernel qmass_w14_heavy_quarkonium_binding_offsets_matches_derived
 assert_pure_kernel qmass_w19_gatto_sartori_tonin_cabibbo_ratio_and_isospin_mean_matches_derived
 assert_pure_kernel qmass_w19_charged_pion_kaon_valence_binding_and_hqet_difference_matches_derived
+assert_pure_kernel qmass_w23_gell_mann_okubo_octet_quark_mass_and_chiral_ratio_matches_derived
+assert_pure_kernel qmass_w23_heavy_quark_reduced_mass_and_charm_bottom_ratios_matches_derived
 
 end PhysProof

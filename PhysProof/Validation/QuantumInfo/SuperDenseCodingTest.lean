@@ -802,17 +802,73 @@ theorem sdc_w19_bell_density_purity_and_trace_sum_matches_derived :
   · rw [Measurement.consistentWith_Icc_iff]
     norm_num [sdc_linear_optics_classical_bound]
 
+/-- Wave 23 derived composite logarithm decompositions `log₂ 6 = 1 + log₂ 3` and
+`log₂ 12 = sdc_quantum_theoretical_maximum.value + log₂ 3`, together with the exact
+`[364/1000, 376/1000]` two-bit quantum headroom band across `barreiro_2008_sdc_capacity.interval`
+and `Barreiro2008SDCTest` consistency. -/
+theorem sdc_w23_log2_six_decomposition_and_barreiro_quantum_headroom_band_matches_derived :
+    Real.logb 2 6 = 1 + Real.logb 2 3 ∧
+    Real.logb 2 12 = (sdc_quantum_theoretical_maximum.value : ℝ) + Real.logb 2 3 ∧
+    (∀ x ∈ barreiro_2008_sdc_capacity.interval,
+      (sdc_quantum_theoretical_maximum.value : ℝ) - x ∈
+        Set.Icc (364 / 1000 : ℝ) (376 / 1000)) ∧
+    barreiro_2008_sdc_capacity.consistentWith (Set.Icc (1624 / 1000 : ℝ) (1636 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := Barreiro2008SDCTest) := by
+  refine ⟨?_, ?_, ?_, ?_, barreiro2008SDCTest_consistent⟩
+  · rw [show (6 : ℝ) = 2 * 3 by norm_num, Real.logb_mul (by norm_num) (by norm_num),
+      Real.logb_self_eq_one (by norm_num)]
+  · rw [show (12 : ℝ) = 4 * 3 by norm_num, Real.logb_mul (by norm_num) (by norm_num),
+      log2_four_eq_two, sdc_quantum_theoretical_maximum_value]
+  · intro x hx
+    rw [Measurement.interval, Set.mem_Icc] at hx
+    simp only [barreiro_2008_sdc_capacity, sdc_quantum_theoretical_maximum] at hx ⊢
+    push_cast at hx ⊢
+    rw [Set.mem_Icc]
+    exact ⟨by linarith [hx.2], by linarith [hx.1]⟩
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [barreiro_2008_sdc_capacity]
+
+/-- Wave 23 derived inclusion of the `[198/125, 65/41]` rational convergent sandwich for `log₂ 3`
+inside `sdc_linear_optics_classical_bound.interval` (`[1584/1000, 1586/1000]`), together with the
+unit row sums `∑ t, Tr(ρ_s ρ_t) = 1` of the 4×4 Bell decoding confusion matrix and 1σ consistency
+of `sdc_linear_optics_classical_bound` and `sdc_quantum_theoretical_maximum`. -/
+theorem sdc_w23_linear_optics_convergent_inclusion_and_bell_row_sums_matches_derived :
+    Real.logb 2 3 ∈ Set.Icc (198 / 125 : ℝ) (65 / 41) ∧
+    Set.Icc (198 / 125 : ℝ) (65 / 41) ⊆ sdc_linear_optics_classical_bound.interval ∧
+    (∀ s : Fin 4,
+      (∑ t : Fin 4,
+        (Quantum.SuperdenseCoding.bellDensity s *
+          Quantum.SuperdenseCoding.bellDensity t).trace.re) = 1) ∧
+    sdc_linear_optics_classical_bound.consistentWith (Set.Icc (1584 / 1000 : ℝ) (1586 / 1000)) ∧
+    sdc_quantum_theoretical_maximum.consistentWith (Set.Icc (2 : ℝ) 2) := by
+  have h15 := sdc_w15_convergent_log3_sandwich_and_barreiro_ratio_matches_derived
+  refine ⟨⟨le_of_lt h15.1, le_of_lt h15.2.1⟩, ?_, ?_, ?_, sdcQuantumMaxTest_consistent⟩
+  · intro x hx
+    rw [Set.mem_Icc] at hx
+    rw [Measurement.interval, Set.mem_Icc]
+    simp only [sdc_linear_optics_classical_bound]
+    push_cast
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  · intro s
+    simp [Quantum.SuperdenseCoding.bell_decoding_probability]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [sdc_linear_optics_classical_bound]
+
 #check sdc_s989_local_pauli_encoding_and_five_message_nogo_matches_derived
 #check sdc_s989_entanglement_doubling_and_barreiro_margins_matches_derived
 #check sdc_w15_convergent_log3_sandwich_and_barreiro_ratio_matches_derived
 #check sdc_w15_bell_code_saturation_and_suboptimal_message_gaps_matches_derived
 #check sdc_w19_linear_optics_to_quantum_max_interpolation_matches_derived
 #check sdc_w19_bell_density_purity_and_trace_sum_matches_derived
+#check sdc_w23_log2_six_decomposition_and_barreiro_quantum_headroom_band_matches_derived
+#check sdc_w23_linear_optics_convergent_inclusion_and_bell_row_sums_matches_derived
 assert_pure_kernel sdc_s989_local_pauli_encoding_and_five_message_nogo_matches_derived
 assert_pure_kernel sdc_s989_entanglement_doubling_and_barreiro_margins_matches_derived
 assert_pure_kernel sdc_w15_convergent_log3_sandwich_and_barreiro_ratio_matches_derived
 assert_pure_kernel sdc_w15_bell_code_saturation_and_suboptimal_message_gaps_matches_derived
 assert_pure_kernel sdc_w19_linear_optics_to_quantum_max_interpolation_matches_derived
 assert_pure_kernel sdc_w19_bell_density_purity_and_trace_sum_matches_derived
+assert_pure_kernel sdc_w23_log2_six_decomposition_and_barreiro_quantum_headroom_band_matches_derived
+assert_pure_kernel sdc_w23_linear_optics_convergent_inclusion_and_bell_row_sums_matches_derived
 
 end PhysProof

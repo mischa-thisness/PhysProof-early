@@ -835,6 +835,86 @@ theorem top_w19_veltman_quadratic_divergence_balance_and_lhc_precision_gain_matc
   · simp only [top_mass_cms, top_mass_atlas]; norm_num
   · simp only [top_mass_atlas, top_mass_atlas_7_8_tev]; norm_num
 
+/-- Longitudinal-minus-left-handed W-boson helicity asymmetry
+    `A_{0L}(r) = F_0(r) - F_L(r) = (1 - 2 r) / (1 + 2 r)` in `t → W⁺ b` decay. -/
+noncomputable def top_w23_helicityAsymmetry (r : ℝ) : ℝ :=
+  (1 - 2 * r) / (1 + 2 * r)
+
+/-- One-loop top-Yukawa self-coupling beta coefficient `(9/2) y_t² = (N_c + 3/2) y_t²` (`N_c = 3`). -/
+noncomputable def top_w23_oneLoopTopYukawaBetaCoeff (y_t_sq : ℝ) : ℝ :=
+  (9 / 2) * y_t_sq
+
+/-- **Derived `t → W⁺ b` W-boson helicity asymmetry `A_{0L} ∈ [0.393, 0.394]` and
+    rest-frame W recoil energy/momentum partition.**
+    Proves the exact chiral V−A identities `F_0(r) - F_L(r) = A_{0L}(r)` and
+    `F_0(r)² - F_L(r)² = A_{0L}(r)`, encloses `A_{0L}(r_tw)` in `[0.393, 0.394]` at
+    `r_tw = (80.5 / top_mass_world.value)²`, proves the rest-frame W energy-momentum partition
+    `m_t (1 + r) / 2 + m_t (1 - r) / 2 = m_t` with `p_W ∈ [67.5, 67.6]` GeV and
+    `E_W ∈ [105.0, 105.1]` GeV, and conjoins `TopQuarkMassTest` and `HiggsMassTest` consistency. -/
+theorem top_w23_helicity_asymmetry_and_w_recoil_kinematics_matches_derived :
+    (∀ r : ℝ, 1 + 2 * r ≠ 0 →
+      top_w19_longitudinalHelicityFraction r - top_w19_leftHandedHelicityFraction r =
+        top_w23_helicityAsymmetry r) ∧
+    (∀ r : ℝ, 1 + 2 * r ≠ 0 →
+      top_w19_longitudinalHelicityFraction r ^ 2 - top_w19_leftHandedHelicityFraction r ^ 2 =
+        top_w23_helicityAsymmetry r) ∧
+    (∀ m_t r : ℝ, m_t * (1 + r) / 2 + m_t * (1 - r) / 2 = m_t) ∧
+    let r_tw : ℝ := ((805 / 10 : ℝ) / (top_mass_world.value : ℝ)) ^ 2
+    top_w23_helicityAsymmetry r_tw ∈ Set.Icc (393 / 1000 : ℝ) (394 / 1000) ∧
+    (top_mass_world.value : ℝ) * (1 - r_tw) / 2 ∈ Set.Icc (675 / 10 : ℝ) (676 / 10) ∧
+    (top_mass_world.value : ℝ) * (1 + r_tw) / 2 ∈ Set.Icc (1050 / 10 : ℝ) (1051 / 10) ∧
+    TestablePrediction.isConsistent (alpha := TopQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) := by
+  refine ⟨?_, ?_, fun m_t r => by ring, ?_⟩
+  · intro r hr
+    unfold top_w19_longitudinalHelicityFraction top_w19_leftHandedHelicityFraction
+      top_w23_helicityAsymmetry
+    field_simp
+  · intro r hr
+    unfold top_w19_longitudinalHelicityFraction top_w19_leftHandedHelicityFraction
+      top_w23_helicityAsymmetry
+    field_simp
+    ring
+  · intro r_tw
+    refine ⟨?_, ?_, ?_, topQuarkMassTest_consistent, higgsMassTest_consistent⟩
+    · dsimp [r_tw]; unfold top_w23_helicityAsymmetry
+      simp only [top_mass_world, Set.mem_Icc]; constructor <;> norm_num
+    · dsimp [r_tw]; simp only [top_mass_world, Set.mem_Icc]; constructor <;> norm_num
+    · dsimp [r_tw]; simp only [top_mass_world, Set.mem_Icc]; constructor <;> norm_num
+
+/-- **Derived one-loop top-Yukawa anomalous dimension `(9/2) y_t² ∈ [4.42, 4.43]` and
+    linear top–Higgs mass gap/sum factorization.**
+    Proves `(9/2) · (2 (m_t / v)²) = 9 m_t² / v²` and `m_t² - m_H² = (m_t - m_H)(m_t + m_H)`,
+    encloses `(9/2) y_t²` at `top_mass_world` in `[4.42, 4.43]`, evaluates the linear mass gap
+    `m_t - m_H = 4732 / 100` GeV (`47.32` GeV), sum `m_t + m_H = 29782 / 100` GeV (`297.82` GeV),
+    and ratio `m_t / m_H = 17257 / 12525 ∈ [1.37, 1.38]`, and conjoins `TopQuarkMassTest`
+    and `HiggsMassTest` consistency. -/
+theorem top_w23_yukawa_anomalous_dimension_and_top_higgs_linear_splitting_matches_derived :
+    (∀ m_t v : ℝ, top_w23_oneLoopTopYukawaBetaCoeff (2 * (m_t / v) ^ 2) =
+      9 * m_t ^ 2 / v ^ 2) ∧
+    (∀ m_t m_H : ℝ, top_w19_topHiggsMassSqDiff m_t m_H = (m_t - m_H) * (m_t + m_H)) ∧
+    top_w23_oneLoopTopYukawaBetaCoeff
+      (2 * ((top_mass_world.value : ℝ) / (higgs_vev.value : ℝ)) ^ 2) ∈
+      Set.Icc (442 / 100 : ℝ) (443 / 100) ∧
+    (top_mass_world.value : ℝ) - higgs_mass_combined.value = 4732 / 100 ∧
+    (top_mass_world.value : ℝ) + higgs_mass_combined.value = 29782 / 100 ∧
+    (top_mass_world.value : ℝ) / higgs_mass_combined.value = 17257 / 12525 ∧
+    (top_mass_world.value : ℝ) / higgs_mass_combined.value ∈
+      Set.Icc (137 / 100 : ℝ) (138 / 100) ∧
+    TestablePrediction.isConsistent (alpha := TopQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) := by
+  refine ⟨fun m_t v => by unfold top_w23_oneLoopTopYukawaBetaCoeff; ring,
+    fun m_t m_H => by unfold top_w19_topHiggsMassSqDiff; ring,
+    ?_, ?_, ?_, ?_, ?_, topQuarkMassTest_consistent, higgsMassTest_consistent⟩
+  · unfold top_w23_oneLoopTopYukawaBetaCoeff
+    simp only [top_mass_world, higgs_vev, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [top_mass_world, higgs_mass_combined]; push_cast; norm_num
+  · simp only [top_mass_world, higgs_mass_combined]; push_cast; norm_num
+  · simp only [top_mass_world, higgs_mass_combined]; push_cast; norm_num
+  · simp only [top_mass_world, higgs_mass_combined, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
 #check @top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived
 #check @top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived
 #check @top_w19_longitudinalHelicityFraction
@@ -842,14 +922,22 @@ theorem top_w19_veltman_quadratic_divergence_balance_and_lhc_precision_gain_matc
 #check @top_w19_topHiggsMassSqDiff
 #check @top_w19_w_boson_helicity_fractions_in_top_decay_matches_derived
 #check @top_w19_veltman_quadratic_divergence_balance_and_lhc_precision_gain_matches_derived
+#check @top_w23_helicityAsymmetry
+#check @top_w23_oneLoopTopYukawaBetaCoeff
+#check @top_w23_helicity_asymmetry_and_w_recoil_kinematics_matches_derived
+#check @top_w23_yukawa_anomalous_dimension_and_top_higgs_linear_splitting_matches_derived
 assert_no_sorry top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived
 assert_no_sorry top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived
 assert_no_sorry top_w19_w_boson_helicity_fractions_in_top_decay_matches_derived
 assert_no_sorry top_w19_veltman_quadratic_divergence_balance_and_lhc_precision_gain_matches_derived
+assert_no_sorry top_w23_helicity_asymmetry_and_w_recoil_kinematics_matches_derived
+assert_no_sorry top_w23_yukawa_anomalous_dimension_and_top_higgs_linear_splitting_matches_derived
 assert_pure_kernel top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived
 assert_pure_kernel top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived
 assert_pure_kernel top_w19_w_boson_helicity_fractions_in_top_decay_matches_derived
 assert_pure_kernel top_w19_veltman_quadratic_divergence_balance_and_lhc_precision_gain_matches_derived
+assert_pure_kernel top_w23_helicity_asymmetry_and_w_recoil_kinematics_matches_derived
+assert_pure_kernel top_w23_yukawa_anomalous_dimension_and_top_higgs_linear_splitting_matches_derived
 
 end PhysProof
 

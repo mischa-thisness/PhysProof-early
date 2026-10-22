@@ -278,6 +278,76 @@ theorem idcap_w19_capacity_additivity_and_landauer_erasure_bridge_matches_derive
     simp [micius_qkd_rate_ratio]
     norm_num
 
+/-- **Wave 23 derived codebook doubling recurrence and five-qubit (`n = 5`) basis code lock.**
+    Proves the exponential doubling identity `(basisCode (n + 1)).messages = 2 * (basisCode n).messages`
+    for all `n : ℕ`, evaluates the five-qubit basis code size `32 * holevo_qubit_bound.value` with
+    zero average error, exact unit block rate at `n = 5`, and five-qubit converse slack `1 / 5`,
+    paired with `HolevoQubitTest` consistency. -/
+theorem idcap_w23_five_qubit_basis_code_and_exponential_doubling_matches_derived :
+    (∀ n : ℕ,
+      ((Quantum.IdentityChannel.basisCode (n + 1)).messages : ℝ) =
+        2 * ((Quantum.IdentityChannel.basisCode n).messages : ℝ)) ∧
+    ((Quantum.IdentityChannel.basisCode 5).messages : ℝ) =
+      32 * (holevo_qubit_bound.value : ℝ) ∧
+    Quantum.IdentityChannel.averageError (Quantum.IdentityChannel.basisCode 5) = 0 ∧
+    Real.log ((Quantum.IdentityChannel.basisCode 5).messages : ℝ) / Real.log 2 / (5 : ℝ) =
+      (holevo_qubit_bound.value : ℝ) ∧
+    ((holevo_qubit_bound.value : ℝ) + 1 / (5 : ℝ)) -
+      Quantum.IdentityChannel.capacity = 1 / 5 ∧
+    holevo_qubit_bound.consistentWith (Set.Icc (98 / 100 : ℝ) (102 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := HolevoQubitTest) := by
+  refine ⟨?_, ?_, Quantum.IdentityChannel.basisCode_error 5, ?_, ?_, ?_,
+    holevoQubitTest_consistent⟩
+  · intro n
+    simp [Quantum.IdentityChannel.basisCode, pow_succ']
+  · rw [holevo_qubit_bound_value]
+    simp [Quantum.IdentityChannel.basisCode]
+  · have hrate := Quantum.IdentityChannel.basisCode_rate (n := 5) (by decide)
+    push_cast at hrate
+    rw [hrate, holevo_qubit_bound_value]
+  · rw [holevo_qubit_bound_value, Quantum.IdentityChannel.capacity_eq_one]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [holevo_qubit_bound]
+    norm_num
+
+/-- **Wave 23 derived Micius QKD 1σ headroom band and superluminal interval unachievability lock.**
+    Proves that `capacity - r ∈ [85/100, 91/100]` across all `r ∈ micius_qkd_rate_ratio.interval`,
+    while every `s ∈ holevo_superluminal_claim.interval` exceeds `capacity` by `[7/5, 8/5]` and is
+    operationally unachievable (`¬ Achievable s`), paired with `HolevoQubitTest` and `MiciusQKDTest`
+    consistency. -/
+theorem idcap_w23_qkd_interval_headroom_and_superluminal_exclusion_band_matches_derived :
+    (∀ r ∈ micius_qkd_rate_ratio.interval,
+      Quantum.IdentityChannel.capacity - r ∈ Set.Icc (85 / 100 : ℝ) (91 / 100)) ∧
+    (∀ s ∈ holevo_superluminal_claim.interval,
+      s - Quantum.IdentityChannel.capacity ∈ Set.Icc (7 / 5 : ℝ) (8 / 5) ∧
+      ¬ Quantum.IdentityChannel.Achievable s) ∧
+    holevo_qubit_bound.consistentWith (Set.Icc (98 / 100 : ℝ) (102 / 100)) ∧
+    micius_qkd_rate_ratio.consistentWith (Set.Icc (9 / 100 : ℝ) (15 / 100)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro r hr
+    rw [Measurement.interval, Set.mem_Icc] at hr
+    simp only [micius_qkd_rate_ratio] at hr
+    push_cast at hr
+    rw [Quantum.IdentityChannel.capacity_eq_one, Set.mem_Icc]
+    exact ⟨by linarith [hr.2], by linarith [hr.1]⟩
+  · intro s hs
+    rw [Measurement.interval, Set.mem_Icc] at hs
+    simp only [holevo_superluminal_claim] at hs
+    push_cast at hs
+    refine ⟨?_, ?_⟩
+    · rw [Quantum.IdentityChannel.capacity_eq_one, Set.mem_Icc]
+      exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    · intro hach
+      have hle := Quantum.IdentityChannel.achievable_le_one hach
+      linarith [hs.1]
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [holevo_qubit_bound]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [micius_qkd_rate_ratio]
+    norm_num
+
 #check holevo_identity_capacity_matches_derived
 #check holevo_achievable_rate_matches_derived
 #check idcap_w7_basis_code_and_log2_dim_matches_derived
@@ -288,6 +358,8 @@ theorem idcap_w19_capacity_additivity_and_landauer_erasure_bridge_matches_derive
 #check idcap_w15_state_measurement_trace_and_qkd_headroom_matches_derived
 #check idcap_w19_four_qubit_basis_code_and_converse_decay_matches_derived
 #check idcap_w19_capacity_additivity_and_landauer_erasure_bridge_matches_derived
+#check idcap_w23_five_qubit_basis_code_and_exponential_doubling_matches_derived
+#check idcap_w23_qkd_interval_headroom_and_superluminal_exclusion_band_matches_derived
 example : ¬ Quantum.IdentityChannel.Achievable (holevo_superluminal_claim.value : ℝ) :=
   idcap_w7_finite_block_converse_and_falsifiers_matches_derived.2.2.1
 assert_pure_kernel holevo_identity_capacity_matches_derived
@@ -300,4 +372,6 @@ assert_pure_kernel idcap_w15_two_three_qubit_basis_codes_and_converse_slack_matc
 assert_pure_kernel idcap_w15_state_measurement_trace_and_qkd_headroom_matches_derived
 assert_pure_kernel idcap_w19_four_qubit_basis_code_and_converse_decay_matches_derived
 assert_pure_kernel idcap_w19_capacity_additivity_and_landauer_erasure_bridge_matches_derived
+assert_pure_kernel idcap_w23_five_qubit_basis_code_and_exponential_doubling_matches_derived
+assert_pure_kernel idcap_w23_qkd_interval_headroom_and_superluminal_exclusion_band_matches_derived
 end PhysProof

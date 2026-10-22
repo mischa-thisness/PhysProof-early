@@ -893,6 +893,108 @@ theorem lqc_s997_critical_density_area_gap_product_and_interval_ratio_matches_de
 assert_pure_kernel lqc_s997_effective_hubble_parabola_vertex_deficit_matches_derived
 assert_pure_kernel lqc_s997_critical_density_area_gap_product_and_interval_ratio_matches_derived
 
+/-! ## Wave 23 (s1001): Affine Friedmann convexity / quarter-bounce (`3/16`) & critical-density scaling -/
+
+/-- **Derived affine convexity of `lqc_w5_modifiedFriedmannFactor` and quarter/three-quarter bounce (`3/16`) lock.**
+    Proves that `lqc_w5_modifiedFriedmannFactor` preserves affine combinations
+    `w ρ₁ + (1 − w) ρ₂` for all `w, ρ₁, ρ₂, ρ_c : ℝ`, proves that at `ρ = ρ_c / 4` and
+    `ρ = 3 ρ_c / 4` the dimensionless effective Hubble factor `lqc_s988_effectiveHubbleFactor`
+    equals `3 / 16`, evaluates `(3 / 4) · lqc_critical_density_ratio.value = 123 / 400 ∈ [0.307, 0.308]`,
+    and shows that across `ρ_c ∈ lqc_critical_density_ratio.interval` (`[0.40, 0.42]`) the
+    three-quarter bounce density `(3 / 4) · ρ_c` lies in `[0.300, 0.315]`, alongside
+    `LQCCriticalDensityTest` and `LQCBounceIdentityTest` consistency. -/
+theorem lqc_s1001_friedmann_factor_convex_combination_and_quarter_bounce_matches_derived :
+    (∀ w rho₁ rho₂ rho_c : ℝ,
+      lqc_w5_modifiedFriedmannFactor (w * rho₁ + (1 - w) * rho₂) rho_c =
+        w * lqc_w5_modifiedFriedmannFactor rho₁ rho_c +
+          (1 - w) * lqc_w5_modifiedFriedmannFactor rho₂ rho_c) ∧
+    (∀ rho_c : ℝ, rho_c ≠ 0 →
+      lqc_s988_effectiveHubbleFactor (rho_c / 4) rho_c = 3 / 16 ∧
+      lqc_s988_effectiveHubbleFactor (3 * rho_c / 4) rho_c = 3 / 16) ∧
+    (3 / 4 : ℝ) * (lqc_critical_density_ratio.value : ℝ) = 123 / 400 ∧
+    (3 / 4 : ℝ) * (lqc_critical_density_ratio.value : ℝ) ∈
+      Set.Icc (307 / 1000 : ℝ) (308 / 1000) ∧
+    (∀ rho_c ∈ lqc_critical_density_ratio.interval,
+      (3 / 4 : ℝ) * rho_c ∈ Set.Icc (300 / 1000 : ℝ) (315 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := LQCCriticalDensityTest) ∧
+    TestablePrediction.isConsistent (alpha := LQCBounceIdentityTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, lqcCriticalDensityTest_consistent, lqcBounceIdentityTest_consistent⟩
+  · intro w rho₁ rho₂ rho_c
+    unfold lqc_w5_modifiedFriedmannFactor
+    ring
+  · intro rho_c hrc
+    unfold lqc_s988_effectiveHubbleFactor lqc_w5_modifiedFriedmannFactor
+    have hq1 : (rho_c / 4) / rho_c = 1 / 4 := by
+      rw [div_right_comm, div_self hrc]
+    have hq3 : (3 * rho_c / 4) / rho_c = 3 / 4 := by
+      calc (3 * rho_c / 4) / rho_c
+        _ = (rho_c * (3 / 4)) / rho_c := by ring
+        _ = 3 / 4 := mul_div_cancel_left₀ (3 / 4) hrc
+    refine ⟨?_, ?_⟩
+    · rw [hq1]; norm_num
+    · rw [hq3]; norm_num
+  · simp only [lqc_critical_density_ratio]
+    push_cast
+    norm_num
+  · simp only [lqc_critical_density_ratio, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · intro rho_c hr
+    rw [Measurement.interval, Set.mem_Icc] at hr
+    simp only [lqc_critical_density_ratio] at hr
+    rw [Set.mem_Icc]
+    push_cast at hr
+    constructor <;> linarith [hr.1, hr.2]
+
+/-- **Derived `lqc_w5_criticalDensityFromAreaGap` power-law rescaling and area-gap/critical-density ratio lock.**
+    Proves that rescaling the area gap `Δ → k Δ` scales `lqc_w5_criticalDensityFromAreaGap` by
+    `1 / k²` and rescaling the Immirzi parameter `γ → k γ` scales it by `1 / k`, evaluates the
+    dimensionless ratio `lqc_area_gap_over_planck_squared.value / lqc_critical_density_ratio.value`
+    to `517 / 41 ∈ [12.60, 12.61]`, and proves that across all
+    `d ∈ lqc_area_gap_over_planck_squared.interval` and `r ∈ lqc_critical_density_ratio.interval`
+    the difference `d − r` lies in `[4.73, 4.79]`, alongside `LQCAreaGapTest` and
+    `LQCCriticalDensityTest` consistency. -/
+theorem lqc_s1001_critical_density_scaling_and_area_gap_sum_matches_derived :
+    (∀ k delta_ratio gamma : ℝ,
+      lqc_w5_criticalDensityFromAreaGap (k * delta_ratio) gamma =
+        (1 / k ^ 2) * lqc_w5_criticalDensityFromAreaGap delta_ratio gamma) ∧
+    (∀ k delta_ratio gamma : ℝ,
+      lqc_w5_criticalDensityFromAreaGap delta_ratio (k * gamma) =
+        (1 / k) * lqc_w5_criticalDensityFromAreaGap delta_ratio gamma) ∧
+    (lqc_area_gap_over_planck_squared.value : ℝ) /
+      (lqc_critical_density_ratio.value : ℝ) = 517 / 41 ∧
+    (lqc_area_gap_over_planck_squared.value : ℝ) /
+      (lqc_critical_density_ratio.value : ℝ) ∈
+      Set.Icc (1260 / 100 : ℝ) (1261 / 100) ∧
+    (∀ d ∈ lqc_area_gap_over_planck_squared.interval,
+      ∀ r ∈ lqc_critical_density_ratio.interval,
+        d - r ∈ Set.Icc (473 / 100 : ℝ) (479 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := LQCAreaGapTest) ∧
+    TestablePrediction.isConsistent (alpha := LQCCriticalDensityTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, lqcAreaGapTest_consistent, lqcCriticalDensityTest_consistent⟩
+  · intro k delta_ratio gamma
+    unfold lqc_w5_criticalDensityFromAreaGap
+    ring
+  · intro k delta_ratio gamma
+    unfold lqc_w5_criticalDensityFromAreaGap
+    ring
+  · simp only [lqc_area_gap_over_planck_squared, lqc_critical_density_ratio]
+    push_cast
+    norm_num
+  · simp only [lqc_area_gap_over_planck_squared, lqc_critical_density_ratio, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · intro d hd r hr
+    rw [Measurement.interval, Set.mem_Icc] at hd hr
+    simp only [lqc_area_gap_over_planck_squared] at hd
+    simp only [lqc_critical_density_ratio] at hr
+    rw [Set.mem_Icc]
+    push_cast at hd hr
+    constructor <;> linarith [hd.1, hd.2, hr.1, hr.2]
+
+#check lqc_s1001_friedmann_factor_convex_combination_and_quarter_bounce_matches_derived
+#check lqc_s1001_critical_density_scaling_and_area_gap_sum_matches_derived
+assert_pure_kernel lqc_s1001_friedmann_factor_convex_combination_and_quarter_bounce_matches_derived
+assert_pure_kernel lqc_s1001_critical_density_scaling_and_area_gap_sum_matches_derived
+
 end PhysProof
 
 
