@@ -328,12 +328,65 @@ theorem ab_test_w3_fluxon_step_increment_and_condensate_winding_matches_derived
     norm_num [Measurement.interval, aharonov_bohm_phase_ratio] at hv
     linarith [hv.1]
 
+/-- **Derived Josephson–von Klitzing quantum metrology triangle and Shapiro ratio lock.**
+    Connects the exact SI 2019 quantum metrology triangle identity
+    `josephsonConstant_sq_mul_vonKlitzing` (`K_J² · R_K = 4 × 10²⁴ / 662607015`), the
+    von Klitzing constant enclosure `R_K ∈ [25812.807, 25812.808]` Ω, and the 10-GHz
+    Shapiro-step-to-fluxon ratio `shapiroStepMicroVolt / fluxQuantumFemtoWeber = 10` to
+    `aharonov_bohm_phase_ratio.value = 1`, alongside `AharonovBohmTest` consistency. -/
+theorem ab_test_s992_von_klitzing_metrology_triangle_matches_derived :
+    (josephsonConstantGHzPerVolt ^ 2 * vonKlitzingConstantOhm) /
+      ((4 : ℝ) * 10 ^ 24 / 662607015) =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    vonKlitzingConstantOhm =
+      (4 : ℝ) * 10 ^ 24 / 662607015 / josephsonConstantGHzPerVolt ^ 2 ∧
+    vonKlitzingConstantOhm ∈ Set.Icc ((25812807 : ℝ) / 1000) ((25812808 : ℝ) / 1000) ∧
+    shapiroStepMicroVolt / fluxQuantumFemtoWeber =
+      10 * (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  refine ⟨?_, vonKlitzing_determined_by_josephson, ?_,
+    ?_, aharonovBohmTest_consistent⟩
+  · rw [josephsonConstant_sq_mul_vonKlitzing, aharonov_bohm_phase_ratio_value]
+    norm_num
+  · unfold vonKlitzingConstantOhm
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold shapiroStepMicroVolt fluxQuantumFemtoWeber
+    rw [aharonov_bohm_phase_ratio_value]
+    norm_num
+
+/-- **Derived arbitrary charge-multiplicity fluxon scaling and `1σ` interval endpoint lock.**
+    Proves that for any nonzero charge multiplier `k`, charge `e`, and reduced Planck
+    constant `ℏ`, `fluxQuantumNatural (k * e) ℏ = fluxQuantumNatural e ℏ / k`, that a
+    particle of charge `k * e` encircling one `2 * k * e` fluxon acquires normalized phase
+    `aharonov_bohm_phase_ratio.value = 1`, and that the recorded `1σ` endpoints of
+    `aharonov_bohm_phase_ratio.interval` equal `[97/100, 103/100] ⊆ [9/10, 11/10]`. -/
+theorem ab_test_s992_charge_scaling_and_interval_symmetry_matches_derived
+    (k e ℏ : ℝ) (hk : k ≠ 0) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxQuantumNatural (k * e) ℏ = fluxQuantumNatural e ℏ / k ∧
+    (((k * e) / ℏ) * fluxQuantumNatural (2 * (k * e)) ℏ) / Real.pi =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (aharonov_bohm_phase_ratio.value : ℝ) - (aharonov_bohm_phase_ratio.uncertainty : ℝ) =
+      97 / 100 ∧
+    (aharonov_bohm_phase_ratio.value : ℝ) + (aharonov_bohm_phase_ratio.uncertainty : ℝ) =
+      103 / 100 ∧
+    aharonov_bohm_phase_ratio.interval ⊆ Set.Icc (9 / 10 : ℝ) (11 / 10) := by
+  have hke : k * e ≠ 0 := mul_ne_zero hk he
+  refine ⟨?_, (ab_one_fluxon_phase_ratio_matches_derived (k * e) ℏ hke hℏ).1,
+    by simp [aharonov_bohm_phase_ratio]; norm_num,
+    by simp [aharonov_bohm_phase_ratio]; norm_num,
+    aharonovBohmTest_consistent⟩
+  unfold fluxQuantumNatural
+  field_simp
+
 #check ab_one_fluxon_phase_ratio_matches_derived
 #check ab_fluxon_parity_dichotomy_matches_derived
 #check ab_test_w6_singlevalued_condensate_phase_matches_derived
 #check ab_test_w6_cooper_vs_single_charge_ratio_matches_derived
 #check ab_test_w3_josephson_metrology_and_ac_winding_matches_derived
 #check ab_test_w3_fluxon_step_increment_and_condensate_winding_matches_derived
+#check ab_test_s992_von_klitzing_metrology_triangle_matches_derived
+#check ab_test_s992_charge_scaling_and_interval_symmetry_matches_derived
 example : TestablePrediction.isConsistent (alpha := AharonovBohmTest) :=
   (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).2.2
 assert_pure_kernel ab_one_fluxon_phase_ratio_matches_derived
@@ -342,5 +395,7 @@ assert_pure_kernel ab_test_w6_singlevalued_condensate_phase_matches_derived
 assert_pure_kernel ab_test_w6_cooper_vs_single_charge_ratio_matches_derived
 assert_pure_kernel ab_test_w3_josephson_metrology_and_ac_winding_matches_derived
 assert_pure_kernel ab_test_w3_fluxon_step_increment_and_condensate_winding_matches_derived
+assert_pure_kernel ab_test_s992_von_klitzing_metrology_triangle_matches_derived
+assert_pure_kernel ab_test_s992_charge_scaling_and_interval_symmetry_matches_derived
 
 end PhysProof

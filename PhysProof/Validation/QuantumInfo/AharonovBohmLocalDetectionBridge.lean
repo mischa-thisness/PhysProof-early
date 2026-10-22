@@ -261,12 +261,65 @@ theorem ab_loc_w3_five_copy_likelihood_ratio_and_error_sum_matches_derived :
   · rw [aharonov_bohm_phase_ratio_value]
     linarith [coherent_power.2.1, classical_error.2.2]
 
+/-- Derived individual local readout outcome probabilities (`49/100` correlated and `1/100`
+anticorrelated for `coherentControl`, vs uniform `1/4` for `classicalControl`), together with
+the exact five-copy coherent false-negative rate `1 - (49/50)^5` bracketed in `[9/100, 1/10]`
+and `AharonovBohmTest` consistency. -/
+theorem ab_loc_s992_local_outcome_distribution_and_false_negative_bounds_matches_derived :
+    (localReadout.measure coherentControl (0, 0) : ℝ) = 49 / 100 ∧
+    (localReadout.measure coherentControl (0, 1) : ℝ) = 1 / 100 ∧
+    (localReadout.measure classicalControl (0, 0) : ℝ) = 1 / 4 ∧
+    (aharonov_bohm_phase_ratio.value : ℝ) -
+      (decisionLaw coherentControl (((0,0),(0,0)),0) : ℝ) =
+        1 - (49 / 50 : ℝ) ^ 5 ∧
+    (aharonov_bohm_phase_ratio.value : ℝ) -
+      (decisionLaw coherentControl (((0,0),(0,0)),0) : ℝ) ∈
+        Set.Icc (9 / 100 : ℝ) (1 / 10) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [operational_readout, coherent_joint_probability (0, 0)]
+    norm_num
+  · rw [operational_readout, coherent_joint_probability (0, 1)]
+    norm_num
+  · rw [operational_readout, classical_joint_probability (0, 0)]
+  · rw [aharonov_bohm_phase_ratio_value, coherent_power.1]
+  · rw [aharonov_bohm_phase_ratio_value, coherent_power.1, Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- Derived Z-basis record readout marginal sum (`8/25 + 9/50 = 1/2` on each path branch),
+complete four-outcome Z-basis normalization (`aharonov_bohm_phase_ratio.value = 1`), and
+classical paired agreement/disagreement normalization. -/
+theorem ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_derived :
+    (recordZReadout.measure coherentControl (0, 0) : ℝ) +
+      (recordZReadout.measure coherentControl (0, 1) : ℝ) = 1 / 2 ∧
+    (recordZReadout.measure coherentControl (1, 0) : ℝ) +
+      (recordZReadout.measure coherentControl (1, 1) : ℝ) = 1 / 2 ∧
+    ((recordZReadout.measure coherentControl (0, 0) : ℝ) +
+      (recordZReadout.measure coherentControl (1, 1) : ℝ)) =
+    ((recordZReadout.measure classicalControl (0, 0) : ℝ) +
+      (recordZReadout.measure classicalControl (1, 1) : ℝ)) ∧
+    (pairedLaw classicalControl 0 : ℝ) + (pairedLaw classicalControl 1 : ℝ) =
+      (aharonov_bohm_phase_ratio.value : ℝ) := by
+  have hz := ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived.1
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [hz (0, 0), hz (0, 1)]
+    norm_num
+  · rw [hz (1, 0), hz (1, 1)]
+    norm_num
+  · rw [wrong_basis_control]
+  · have hnorm := (pairedLaw classicalControl).normalized
+    simp only [Fin.sum_univ_two] at hnorm
+    rw [aharonov_bohm_phase_ratio_value]
+    exact hnorm
+
 #check ab_local_paired_agreement_gap_matches_derived
 #check ab_sequential_commutation_and_basis_erasure_matches_derived
 #check ab_loc_w6_five_copy_decision_bounds_matches_derived
 #check ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived
 #check ab_loc_w3_paired_disagreement_and_parity_expectation_matches_derived
 #check ab_loc_w3_five_copy_likelihood_ratio_and_error_sum_matches_derived
+#check ab_loc_s992_local_outcome_distribution_and_false_negative_bounds_matches_derived
+#check ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_derived
 
 assert_pure_kernel effect_identification
 assert_pure_kernel operational_readout
@@ -287,5 +340,7 @@ assert_pure_kernel ab_loc_w6_five_copy_decision_bounds_matches_derived
 assert_pure_kernel ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived
 assert_pure_kernel ab_loc_w3_paired_disagreement_and_parity_expectation_matches_derived
 assert_pure_kernel ab_loc_w3_five_copy_likelihood_ratio_and_error_sum_matches_derived
+assert_pure_kernel ab_loc_s992_local_outcome_distribution_and_false_negative_bounds_matches_derived
+assert_pure_kernel ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_derived
 end
 end PhysProof.AharonovBohmLocalDetectionBridge

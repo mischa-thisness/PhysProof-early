@@ -167,6 +167,67 @@ theorem antib_bg_w3_background_inversion_and_somaschi_margin_matches_derived
   norm_num [Measurement.interval, somaschi2016_g2] at hv
   linarith [hv.2, hfloor]
 
+/-- Derived two-photon Fock point law `point 2` moments (`mean = 2`, `second = 2`, `g²(0) = 1/2`)
+and balanced Poisson background dilution (`signalFraction (point 2) 2 = 1/2`,
+`observedG2 (point 2) (poisson 2) = 7/8`), lying inside the nonclassical `[0, 1)` bound of
+`Somaschi2016AntibunchingTest` while excluded from Somaschi 2016's recorded single-photon
+interval `[0.0016, 0.0040]`. -/
+theorem antib_bg_s992_two_photon_fock_background_dilution_matches_derived :
+    (point 2).mean = 2 ∧
+    (point 2).second = 2 ∧
+    (point 2).g2 = 1 / 2 ∧
+    signalFraction (point 2) 2 = 1 / 2 ∧
+    observedG2 (point 2) (poisson 2 (by norm_num)) = 7 / 8 ∧
+    observedG2 (point 2) (poisson 2 (by norm_num)) ∈
+      TestablePrediction.theoreticalBound (alpha := Somaschi2016AntibunchingTest) ∧
+    observedG2 (point 2) (poisson 2 (by norm_num)) ∉ somaschi2016_g2.interval := by
+  have hm : (point 2).mean = 2 := by
+    simp [point, CountLaw.mean]
+  have hs : (point 2).second = 2 := by
+    norm_num [point, CountLaw.second, factorialCount]
+  have hg : (point 2).g2 = 1 / 2 := by
+    norm_num [CountLaw.g2, hm, hs]
+  have hsf : signalFraction (point 2) 2 = 1 / 2 := by
+    norm_num [signalFraction, hm]
+  have hob : observedG2 (point 2) (poisson 2 (by norm_num)) = 7 / 8 := by
+    rw [poisson_background_dilution (point 2) 2 (by linarith) (by norm_num), hsf, hg]
+    norm_num
+  refine ⟨hm, hs, hg, hsf, hob, ?_, ?_⟩
+  · change observedG2 (point 2) (poisson 2 (by norm_num)) ∈ Set.Ico 0 1
+    rw [hob, Set.mem_Ico]
+    norm_num
+  · rw [hob]
+    norm_num [Measurement.interval, somaschi2016_g2]
+
+/-- Derived closed-form single-photon background dilution law
+`observedG2 (point 1) (poisson rate hr) = 1 - 1 / (1 + rate)^2` for every background rate
+`rate ≥ 0`, evaluated at `rate = 1/9` (`signalFraction = 9/10`, `observedG2 = 19/100`),
+alongside `Somaschi2016AntibunchingTest` consistency. -/
+theorem antib_bg_s992_one_photon_arbitrary_background_rate_matches_derived :
+    (∀ (rate : ℝ) (hr : 0 ≤ rate),
+      signalFraction (point 1) rate = 1 / (1 + rate) ∧
+      observedG2 (point 1) (poisson rate hr) = 1 - 1 / (1 + rate) ^ 2) ∧
+    signalFraction (point 1) (1 / 9) = 9 / 10 ∧
+    observedG2 (point 1) (poisson (1 / 9) (by norm_num)) = 19 / 100 ∧
+    TestablePrediction.isConsistent (alpha := Somaschi2016AntibunchingTest) := by
+  have hgen : ∀ (rate : ℝ) (hr : 0 ≤ rate),
+      signalFraction (point 1) rate = 1 / (1 + rate) ∧
+      observedG2 (point 1) (poisson rate hr) = 1 - 1 / (1 + rate) ^ 2 := by
+    intro rate hr
+    have hsf : signalFraction (point 1) rate = 1 / (1 + rate) := by
+      unfold signalFraction
+      rw [one_photon_with_background.1]
+    refine ⟨hsf, ?_⟩
+    rw [poisson_background_dilution (point 1) rate
+          (by linarith [one_photon_with_background.1]) hr,
+        hsf, one_photon_with_background.2.2.1, div_pow, one_pow]
+    ring
+  refine ⟨hgen, ?_, ?_, somaschi2016AntibunchingTest_consistent⟩
+  · rw [(hgen (1 / 9) (by norm_num)).1]
+    norm_num
+  · rw [(hgen (1 / 9) (by norm_num)).2]
+    norm_num
+
 #check classical_counts_with_background_floor
 #check somaschi2016_excludes_independent_poisson_background
 #check subunit_observation_requires_subunit_signal
@@ -176,10 +237,14 @@ theorem antib_bg_w3_background_inversion_and_somaschi_margin_matches_derived
 #check antib_bg_w6_ideal_single_photon_and_correlated_control_matches_derived
 #check antib_bg_w3_zero_signal_and_correlated_moment_exclusion_matches_derived
 #check antib_bg_w3_background_inversion_and_somaschi_margin_matches_derived
+#check antib_bg_s992_two_photon_fock_background_dilution_matches_derived
+#check antib_bg_s992_one_photon_arbitrary_background_rate_matches_derived
 assert_pure_kernel antib_bg_w6_signal_fraction_floor_and_subunit_inversion_matches_derived
 assert_pure_kernel antib_bg_w6_ideal_single_photon_and_correlated_control_matches_derived
 assert_pure_kernel antib_bg_w3_zero_signal_and_correlated_moment_exclusion_matches_derived
 assert_pure_kernel antib_bg_w3_background_inversion_and_somaschi_margin_matches_derived
+assert_pure_kernel antib_bg_s992_two_photon_fock_background_dilution_matches_derived
+assert_pure_kernel antib_bg_s992_one_photon_arbitrary_background_rate_matches_derived
 
 end PhysProof
 
@@ -192,6 +257,8 @@ assert_pure_kernel PhysProof.antib_bg_w6_signal_fraction_floor_and_subunit_inver
 assert_pure_kernel PhysProof.antib_bg_w6_ideal_single_photon_and_correlated_control_matches_derived
 assert_pure_kernel PhysProof.antib_bg_w3_zero_signal_and_correlated_moment_exclusion_matches_derived
 assert_pure_kernel PhysProof.antib_bg_w3_background_inversion_and_somaschi_margin_matches_derived
+assert_pure_kernel PhysProof.antib_bg_s992_two_photon_fock_background_dilution_matches_derived
+assert_pure_kernel PhysProof.antib_bg_s992_one_photon_arbitrary_background_rate_matches_derived
 #print axioms PhysProof.somaschi2016_excludes_independent_poisson_background
 
 -- ============================================================

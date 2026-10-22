@@ -899,4 +899,64 @@ theorem mm_s988_complete_all_dim_isolation_of_dim2_and_dim4_matches_derived :
 assert_pure_kernel mm_s988_step_factor_universal_bounds_matches_derived
 assert_pure_kernel mm_s988_complete_all_dim_isolation_of_dim2_and_dim4_matches_derived
 
+/-- **Derived `d = 6` Meyer closed-form ratio and four-step recurrence chain lock.**
+    Proves from `mmRatio` and `mm_w5_stepFactor` that `mmRatio 6 = 1 / 840`,
+    `mm_w5_stepFactor 5 = 4 / 15`, `mmRatio 6 = mmRatio 5 * mm_w5_stepFactor 5`,
+    the four-step recurrence product from `d = 2` to `d = 6` equals `1 / 840`,
+    and `15 * mm_ratio_dim4.value = mm_ratio_dim2.value`, alongside `MMRatioDim2Test`
+    and `MMRatioDim4Test` consistency. -/
+theorem mm_s992_dim6_ratio_and_four_step_recurrence_matches_derived :
+    mmRatio 6 = 1 / 840 ∧
+    mm_w5_stepFactor 5 = 4 / 15 ∧
+    mmRatio 6 = mmRatio 5 * mm_w5_stepFactor 5 ∧
+    mmRatio 2 * mm_w5_stepFactor 2 * mm_w5_stepFactor 3 *
+      mm_w5_stepFactor 4 * mm_w5_stepFactor 5 = 1 / 840 ∧
+    15 * mm_ratio_dim4.value = mm_ratio_dim2.value ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim2Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim4Test) := by
+  refine ⟨by norm_num [mmRatio, Nat.factorial],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mmRatio, Nat.factorial, mm_w5_stepFactor],
+          by norm_num [mmRatio_two, mm_w5_stepFactor],
+          by norm_num [mm_ratio_dim4, mm_ratio_dim2],
+          mmRatioDim2Test_consistent, mmRatioDim4Test_consistent⟩
+
+/-- **Derived multi-dimension causal 2-chain scaling ratios and `d = 4` window enclosure lock.**
+    Connects `mm_w5_expectedTwoChains` across `d = 2, 3, 4, 5` via the universal scaling
+    identities `4 * ⟨C₂⟩₃(N) = ⟨C₂⟩₂(N)` and `15 * ⟨C₂⟩₄(N) = 4 * ⟨C₂⟩₃(N)`, evaluates
+    the benchmark chain counts `⟨C₂⟩₃(40) = 100` and `⟨C₂⟩₅(224) = 224`, and proves that
+    the entire `mm_ratio_dim4.interval` lies strictly inside the `[1/70, 1/50]` dimension-4
+    isolation window, alongside `MMDimInferredTest` consistency. -/
+theorem mm_s992_expected_two_chains_ratios_and_window_margins_matches_derived :
+    (∀ n : ℚ,
+      4 * mm_w5_expectedTwoChains 3 n = mm_w5_expectedTwoChains 2 n ∧
+      15 * mm_w5_expectedTwoChains 4 n = 4 * mm_w5_expectedTwoChains 3 n) ∧
+    mm_w5_expectedTwoChains 3 40 = 100 ∧
+    mm_w5_expectedTwoChains 5 224 = 224 ∧
+    (∀ v ∈ mm_ratio_dim4.interval, v ∈ Set.Icc (1 / 70 : ℝ) (1 / 50)) ∧
+    TestablePrediction.isConsistent (alpha := MMDimInferredTest) := by
+  refine ⟨?_,
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_three],
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_five_eq],
+          ?_, mmDimInferredTest_consistent⟩
+  · intro n
+    refine ⟨?_, ?_⟩
+    · unfold mm_w5_expectedTwoChains
+      rw [mmRatio_three, mmRatio_two]
+      ring
+    · unfold mm_w5_expectedTwoChains
+      rw [mmRatio_four, mmRatio_three]
+      ring
+  · intro v hv
+    rw [Measurement.interval, Set.mem_Icc] at hv
+    rw [Set.mem_Icc]
+    simp only [mm_ratio_dim4] at hv
+    push_cast at hv
+    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+
+#check mm_s992_dim6_ratio_and_four_step_recurrence_matches_derived
+#check mm_s992_expected_two_chains_ratios_and_window_margins_matches_derived
+assert_pure_kernel mm_s992_dim6_ratio_and_four_step_recurrence_matches_derived
+assert_pure_kernel mm_s992_expected_two_chains_ratios_and_window_margins_matches_derived
+
 end PhysProof
