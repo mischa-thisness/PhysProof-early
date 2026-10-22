@@ -1,0 +1,24 @@
+{
+  "generated": "2026-10-22T03:54:46.576821+00:00",
+  "findings": [
+    {
+      "name": "measurable_phaseSymbol",
+      "file": "META/phase-multiplication-l2-2026-10-21/scan-scope/PhaseMultiplicationOnL2.lean",
+      "line": 85,
+      "unused": [
+        "h\u03c9"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold phaseSymbol   fun_prop"
+    }
+  ],
+  "stats": {
+    "total_findings": 1,
+    "findings_with_3plus": 0,
+    "high_confidence": 0,
+    "low_confidence": 1,
+    "high_confidence_3plus": 0
+  }
+}
