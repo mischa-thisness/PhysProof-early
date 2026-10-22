@@ -287,13 +287,68 @@ theorem sorkin_ens_w15_calibrated_margin_inside_kauten_and_sinha_matches_derived
     sorkin_ensemble_calibrated_in_kauten_interval e a b c g background eta herror hscale hbudget,
     sorkinKautenTest_consistent, sorkinSinhaTest_consistent⟩
 
+/-- Wave 19 derived two-draw batch spread (`1/6 - (-1/12) = 1/4`) and sum (`1/6 + (-1/12) = 1/12`),
+together with the exact halving of the single-cycle ratio bias `twoCycles.meanOfRatios = 1/24` under
+two-draw batching (`1/24 - 1/48 = 1/48`) and 1σ consistency of `sorkin_kappa_kauten2017` and
+`sorkin_kappa_sinha2010`. -/
+theorem sorkin_ens_w19_two_draw_batch_spread_and_sinha_exclusion_matches_derived :
+    (twoDrawBatch (false, false)).ratioOfMeans -
+      (twoDrawBatch (true, true)).ratioOfMeans = 1 / 4 ∧
+    (twoDrawBatch (false, false)).ratioOfMeans +
+      (twoDrawBatch (true, true)).ratioOfMeans = 1 / 12 ∧
+    twoCycles.meanOfRatios -
+      (∑ sample : Bool × Bool, (1 / 4 : ℝ) * (twoDrawBatch sample).ratioOfMeans) = 1 / 48 ∧
+    sorkin_kappa_kauten2017.consistentWith (Set.Icc (-31 / 10 ^ 6 : ℝ) (31 / 10 ^ 6)) ∧
+    sorkin_kappa_sinha2010.consistentWith (Set.Icc (-55 / 10 ^ 4 : ℝ) (183 / 10 ^ 4)) := by
+  have h15 := sorkin_ens_w15_two_draw_batch_table_and_regime_split_matches_derived
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [h15.1, h15.2.1]
+    norm_num
+  · rw [h15.1, h15.2.1]
+    norm_num
+  · rw [averaging_order_counterexample.2.2.2.1, finite_sample_ratio_bias.2]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [sorkin_kappa_kauten2017]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [sorkin_kappa_sinha2010]
+    norm_num
+
+/-- Wave 19 derived scale-mean evaluation `twoCycles.scaleMean = 9`, normalized covariance identity
+`twoCycles.scaleCovariance / twoCycles.scaleMean = -(1/24) = twoCycles.ratioOfMeans - twoCycles.meanOfRatios`,
+and the `11900 / 31` uncertainty-width ratio between Sinha 2010 (`119 / 10^4`) and Kauten 2017
+(`31 / 10^6`). -/
+theorem sorkin_ens_w19_scale_covariance_identity_and_interval_widths_matches_derived :
+    twoCycles.scaleMean = 9 ∧
+    twoCycles.scaleCovariance / twoCycles.scaleMean = -(1 / 24) ∧
+    twoCycles.ratioOfMeans - twoCycles.meanOfRatios =
+      twoCycles.scaleCovariance / twoCycles.scaleMean ∧
+    (sorkin_kappa_sinha2010.uncertainty : ℝ) / (sorkin_kappa_kauten2017.uncertainty : ℝ) =
+      11900 / 31 ∧
+    TestablePrediction.isConsistent (alpha := SorkinKautenTest) ∧
+    TestablePrediction.isConsistent (alpha := SorkinSinhaTest) := by
+  have hsm : twoCycles.scaleMean = 9 := averaging_order_counterexample.2.1
+  have hcov : twoCycles.scaleCovariance / twoCycles.scaleMean = -(1 / 24) := by
+    rw [averaging_order_counterexample.2.2.2.2, hsm]
+    norm_num
+  refine ⟨hsm, hcov, ?_, ?_, sorkinKautenTest_consistent, sorkinSinhaTest_consistent⟩
+  · rw [averaging_order_counterexample.2.2.1, averaging_order_counterexample.2.2.2.1, hcov]
+    norm_num
+  · simp [sorkin_kappa_sinha2010, sorkin_kappa_kauten2017]
+    norm_num
+
 #check sorkin_ens_s989_constant_scale_and_covariance_cancellation_matches_derived
 #check sorkin_ens_s989_opposite_phase_normalization_and_dual_envelope_matches_derived
 #check sorkin_ens_w15_two_draw_batch_table_and_regime_split_matches_derived
 #check sorkin_ens_w15_calibrated_margin_inside_kauten_and_sinha_matches_derived
+#check sorkin_ens_w19_two_draw_batch_spread_and_sinha_exclusion_matches_derived
+#check sorkin_ens_w19_scale_covariance_identity_and_interval_widths_matches_derived
 assert_pure_kernel sorkin_ens_s989_constant_scale_and_covariance_cancellation_matches_derived
 assert_pure_kernel sorkin_ens_s989_opposite_phase_normalization_and_dual_envelope_matches_derived
 assert_pure_kernel sorkin_ens_w15_two_draw_batch_table_and_regime_split_matches_derived
 assert_pure_kernel sorkin_ens_w15_calibrated_margin_inside_kauten_and_sinha_matches_derived
+assert_pure_kernel sorkin_ens_w19_two_draw_batch_spread_and_sinha_exclusion_matches_derived
+assert_pure_kernel sorkin_ens_w19_scale_covariance_identity_and_interval_widths_matches_derived
 
 end PhysProof

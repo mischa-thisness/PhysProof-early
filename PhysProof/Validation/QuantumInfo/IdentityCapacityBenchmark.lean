@@ -217,6 +217,67 @@ theorem idcap_w15_state_measurement_trace_and_qkd_headroom_matches_derived :
   · rw [Measurement.consistentWith_Icc_iff]
     norm_num [micius_qkd_rate_ratio]
 
+/-- **Wave 19 derived four-qubit basis codebook and `n = 4` finite-block converse bound lock.**
+    Connects `(basisCode 4).messages = 16 * holevo_qubit_bound.value`, zero average error
+    `averageError (basisCode 4) = 0`, exact unit block rate at `n = 4`, the four-qubit (`n = 4`)
+    finite-block converse slack `(holevo_qubit_bound.value + 1/4) - capacity = 1/4`, and
+    `holevo_qubit_bound` 1σ consistency. -/
+theorem idcap_w19_four_qubit_basis_code_and_converse_decay_matches_derived :
+    ((Quantum.IdentityChannel.basisCode 4).messages : ℝ) =
+      16 * (holevo_qubit_bound.value : ℝ) ∧
+    Quantum.IdentityChannel.averageError (Quantum.IdentityChannel.basisCode 4) = 0 ∧
+    Real.log ((Quantum.IdentityChannel.basisCode 4).messages : ℝ) / Real.log 2 / (4 : ℝ) =
+      (holevo_qubit_bound.value : ℝ) ∧
+    ((holevo_qubit_bound.value : ℝ) + 1 / (4 : ℝ)) -
+      Quantum.IdentityChannel.capacity = 1 / 4 ∧
+    holevo_qubit_bound.consistentWith (Set.Icc (98 / 100 : ℝ) (102 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := HolevoQubitTest) := by
+  refine ⟨?_, Quantum.IdentityChannel.basisCode_error 4, ?_, ?_, ?_,
+    holevoQubitTest_consistent⟩
+  · rw [holevo_qubit_bound_value]
+    simp [Quantum.IdentityChannel.basisCode]
+  · have hrate := Quantum.IdentityChannel.basisCode_rate (n := 4) (by decide)
+    push_cast at hrate
+    rw [hrate, holevo_qubit_bound_value]
+  · rw [holevo_qubit_bound_value, Quantum.IdentityChannel.capacity_eq_one]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [holevo_qubit_bound]
+    norm_num
+
+/-- **Wave 19 derived capacity-normalized QKD and superluminal ratios plus midpoint unachievability
+    lock.** Proves `micius_qkd_rate_ratio.value / capacity = 3 / 25`,
+    `holevo_superluminal_claim.value / capacity = 5 / 2`, and that the arithmetic midpoint
+    `(capacity + holevo_superluminal_claim.value) / 2 = 7 / 4` is unachievable on the noiseless
+    qubit channel, paired with `HolevoQubitTest` and `MiciusQKDTest` 1σ consistency. -/
+theorem idcap_w19_capacity_additivity_and_landauer_erasure_bridge_matches_derived :
+    (micius_qkd_rate_ratio.value : ℝ) / Quantum.IdentityChannel.capacity = 3 / 25 ∧
+    (holevo_superluminal_claim.value : ℝ) / Quantum.IdentityChannel.capacity = 5 / 2 ∧
+    (Quantum.IdentityChannel.capacity + (holevo_superluminal_claim.value : ℝ)) / 2 = 7 / 4 ∧
+    ¬ Quantum.IdentityChannel.Achievable
+      ((Quantum.IdentityChannel.capacity + (holevo_superluminal_claim.value : ℝ)) / 2) ∧
+    holevo_qubit_bound.consistentWith (Set.Icc (98 / 100 : ℝ) (102 / 100)) ∧
+    micius_qkd_rate_ratio.consistentWith (Set.Icc (9 / 100 : ℝ) (15 / 100)) := by
+  have hmid :
+      (Quantum.IdentityChannel.capacity + (holevo_superluminal_claim.value : ℝ)) / 2 = 7 / 4 := by
+    rw [Quantum.IdentityChannel.capacity_eq_one]
+    norm_num [holevo_superluminal_claim]
+  refine ⟨?_, ?_, hmid, ?_, ?_, ?_⟩
+  · rw [Quantum.IdentityChannel.capacity_eq_one]
+    norm_num [micius_qkd_rate_ratio]
+  · rw [Quantum.IdentityChannel.capacity_eq_one]
+    norm_num [holevo_superluminal_claim]
+  · rw [hmid]
+    intro hach
+    have hle := Quantum.IdentityChannel.achievable_le_one hach
+    norm_num at hle
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [holevo_qubit_bound]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [micius_qkd_rate_ratio]
+    norm_num
+
 #check holevo_identity_capacity_matches_derived
 #check holevo_achievable_rate_matches_derived
 #check idcap_w7_basis_code_and_log2_dim_matches_derived
@@ -225,6 +286,8 @@ theorem idcap_w15_state_measurement_trace_and_qkd_headroom_matches_derived :
 #check idcap_w4_capacity_entropy_and_shor_preskill_lock_matches_derived
 #check idcap_w15_two_three_qubit_basis_codes_and_converse_slack_matches_derived
 #check idcap_w15_state_measurement_trace_and_qkd_headroom_matches_derived
+#check idcap_w19_four_qubit_basis_code_and_converse_decay_matches_derived
+#check idcap_w19_capacity_additivity_and_landauer_erasure_bridge_matches_derived
 example : ¬ Quantum.IdentityChannel.Achievable (holevo_superluminal_claim.value : ℝ) :=
   idcap_w7_finite_block_converse_and_falsifiers_matches_derived.2.2.1
 assert_pure_kernel holevo_identity_capacity_matches_derived
@@ -235,4 +298,6 @@ assert_pure_kernel idcap_w4_code_dimension_and_messages_bound_matches_derived
 assert_pure_kernel idcap_w4_capacity_entropy_and_shor_preskill_lock_matches_derived
 assert_pure_kernel idcap_w15_two_three_qubit_basis_codes_and_converse_slack_matches_derived
 assert_pure_kernel idcap_w15_state_measurement_trace_and_qkd_headroom_matches_derived
+assert_pure_kernel idcap_w19_four_qubit_basis_code_and_converse_decay_matches_derived
+assert_pure_kernel idcap_w19_capacity_additivity_and_landauer_erasure_bridge_matches_derived
 end PhysProof

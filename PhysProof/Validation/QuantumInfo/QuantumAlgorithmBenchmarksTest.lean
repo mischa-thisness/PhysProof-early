@@ -704,6 +704,57 @@ theorem qalgo_w15_bk_interval_error_suppression_and_heisenberg_margin_matches_de
     push_cast at hη ⊢
     constructor <;> linarith [hη.1, hη.2]
 
+/-- Wave 19 derived 4-qubit (`N = 16`, `s = 1/16`) Grover Chebyshev trajectory
+(`P₁(1/16) = 121/256`, `P₂(1/16) = 3721/4096`, step-2 gain `1785/4096`), half-marked fixed point
+`P₁(1/2) = P₂(1/2) = 1/2`, and `GroverThreeQubitTest` consistency. -/
+theorem qalgo_w19_grover_four_qubit_and_half_marked_refl_matches_derived :
+    qalgo_groverSuccessProb1 (1 / 16) = 121 / 256 ∧
+    qalgo_groverSuccessProb2 (1 / 16) = 3721 / 4096 ∧
+    qalgo_groverSuccessProb2 (1 / 16) - qalgo_groverSuccessProb1 (1 / 16) = 1785 / 4096 ∧
+    qalgo_groverSuccessProb2 (1 / 16) ∈ Set.Icc (8585 / 10000 : ℝ) 1 ∧
+    qalgo_groverSuccessProb1 (1 / 2) = 1 / 2 ∧
+    qalgo_groverSuccessProb2 (1 / 2) = 1 / 2 ∧
+    grover_3qubit_iterations.consistentWith (Set.Icc (2 : ℝ) 2) ∧
+    TestablePrediction.isConsistent (alpha := GroverThreeQubitTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    groverThreeQubitTest_consistent, groverThreeQubitTest_consistent⟩
+  · unfold qalgo_groverSuccessProb1; norm_num
+  · unfold qalgo_groverSuccessProb2; norm_num
+  · unfold qalgo_groverSuccessProb2 qalgo_groverSuccessProb1; norm_num
+  · unfold qalgo_groverSuccessProb2; rw [Set.mem_Icc]; norm_num
+  · unfold qalgo_groverSuccessProb1; norm_num
+  · unfold qalgo_groverSuccessProb2; norm_num
+
+/-- Wave 19 derived Fisher scaling exponent midpoint `qalgo_fisherScalingExponent (3/2) = 3/4`
+between SQL (`p = 1`) and Heisenberg (`p = 2`), strict `3/50` lower clearance across
+`heisenberg_phase_scaling.interval`, and `915/10000` Bravyi-Kitaev threshold clearance at the
+central input infidelity `1 - magic_state_input_fidelity.value = 1/20`. -/
+theorem qalgo_w19_bk_fixed_point_gap_and_fisher_midpoint_matches_derived :
+    qalgo_fisherScalingExponent (3 / 2) = 3 / 4 ∧
+    (qalgo_fisherScalingExponent 1 + qalgo_fisherScalingExponent 2) / 2 =
+      qalgo_fisherScalingExponent (3 / 2) ∧
+    (∀ η ∈ heisenberg_phase_scaling.interval,
+      3 / 50 ≤ η - qalgo_fisherScalingExponent (3 / 2)) ∧
+    magicStateErrorRateThreshold - (1 - (magic_state_input_fidelity.value : ℝ)) = 915 / 10000 ∧
+    heisenberg_phase_scaling.consistentWith (Set.Icc (81 / 100 : ℝ) (89 / 100)) ∧
+    magic_state_input_fidelity.consistentWith (Set.Icc (94 / 100 : ℝ) (96 / 100)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold qalgo_fisherScalingExponent; norm_num
+  · unfold qalgo_fisherScalingExponent; norm_num
+  · intro η hη
+    rw [Measurement.interval, Set.mem_Icc] at hη
+    simp only [heisenberg_phase_scaling, qalgo_fisherScalingExponent] at hη ⊢
+    push_cast at hη ⊢
+    linarith [hη.1]
+  · simp [magicStateErrorRateThreshold, magic_state_input_fidelity]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [heisenberg_phase_scaling]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [magic_state_input_fidelity]
+    norm_num
+
 /-! ## Type checks -/
 
 #check grover_3qubit_iterations
@@ -731,6 +782,8 @@ theorem qalgo_w15_bk_interval_error_suppression_and_heisenberg_margin_matches_de
 #check qalgo_w4_fisher_exponent_and_bk_distillation_rounds_matches_derived
 #check qalgo_w15_grover_quarter_exact_and_three_qubit_gain_matches_derived
 #check qalgo_w15_bk_interval_error_suppression_and_heisenberg_margin_matches_derived
+#check qalgo_w19_grover_four_qubit_and_half_marked_refl_matches_derived
+#check qalgo_w19_bk_fixed_point_gap_and_fisher_midpoint_matches_derived
 #print axioms qalgo_grover_bound_matches_derived
 #print axioms qalgo_heisenberg_scaling_matches_derived
 #print axioms qalgo_magic_state_distillation_matches_derived
@@ -753,5 +806,7 @@ assert_pure_kernel qalgo_w4_grover_chebyshev_success_probabilities_matches_deriv
 assert_pure_kernel qalgo_w4_fisher_exponent_and_bk_distillation_rounds_matches_derived
 assert_pure_kernel qalgo_w15_grover_quarter_exact_and_three_qubit_gain_matches_derived
 assert_pure_kernel qalgo_w15_bk_interval_error_suppression_and_heisenberg_margin_matches_derived
+assert_pure_kernel qalgo_w19_grover_four_qubit_and_half_marked_refl_matches_derived
+assert_pure_kernel qalgo_w19_bk_fixed_point_gap_and_fisher_midpoint_matches_derived
 
 end PhysProof
