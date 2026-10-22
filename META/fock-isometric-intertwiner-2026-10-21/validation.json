@@ -1,0 +1,26 @@
+{
+  "status": "targeted build passed; independent final review requested",
+  "owned_source": "PhysProof/Physics/QFT/FreeField/FockIsometricIntertwiner.lean",
+  "source_sha256": "88ecb81fc416d804d461a0b345573a3f4b458b3729d4f9da907f2a42f065e58a",
+  "base": "550614612582d00b1581af2b438aff08ae0389d2",
+  "dependency_task": "axiom-fock-cyclicity-2026-10-21",
+  "build": "META/fock-isometric-intertwiner-2026-10-21/build04.json",
+  "jobs": 8275,
+  "strict_guards": 13,
+  "kernel_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_warnings": 0,
+  "scoped_scans": {
+    "axiom-discharge": 0,
+    "conditional-form": 0,
+    "exfalso-vacuous": 0,
+    "unused-hypothesis": 0,
+    "degenerate-witness": 0
+  },
+  "degenerate_scan_limitation": "source-only scan; no refused-escapes registry loaded",
+  "remaining_work": "Combine with independently proved one-particle rigidity and actual ScalarField adapter; this support file retires no axiom by itself.",
+  "integration_status": "not integrated or published"
+}
