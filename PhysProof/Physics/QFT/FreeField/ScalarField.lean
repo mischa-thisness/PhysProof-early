@@ -263,6 +263,8 @@ are already proved and ready to deploy once those upstream gaps close.
 import Mathlib
 import PhysProof.Physics.QFT.FreeField.FockSpace
 import PhysProof.Physics.QFT.FreeField.FockCyclicity
+import PhysProof.Physics.QFT.FreeField.FockImplementerRigidity
+import PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner
 import PhysProof.Physics.QFT.FreeField.PoincareActionLaw
 import PhysProof.Analysis.UnboundedOperator.CyclicCovariance
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
@@ -1149,14 +1151,6 @@ assert_pure_kernel freeScalarField_separable_axiom
 private axiom freeScalarField_poincareRep_axiom (m : ℝ) (hm : 0 < m) :
     PoincareCover → (ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm)
 
-/-- **Mathlib debt axiom:** unitarity of the Fock Poincare rep. -/
-private axiom freeScalarField_poincareRep_unitary_axiom (m : ℝ) (hm : 0 < m) :
-    ∀ (g : PoincareCover) (x y : ScalarFockSpace m hm),
-      @inner ℂ (ScalarFockSpace m hm) _
-        (freeScalarField_poincareRep_axiom m hm g x)
-        (freeScalarField_poincareRep_axiom m hm g y) =
-      @inner ℂ (ScalarFockSpace m hm) _ x y
-
 /-- **Mathlib debt axiom:** Poincare-invariance of the Fock vacuum (Ω is stabilized). -/
 private axiom freeScalarField_vacuum_invariant_axiom (m : ℝ) (hm : 0 < m) :
     ∀ (g : PoincareCover),
@@ -1546,6 +1540,63 @@ theorem scalarField_vacuum_cyclic (m : ℝ) (hm : 0 < m) :
   rw [hw] at hd
   exact hd
 
+/-- **Redundant axiom retired (2026-10-21):** bounded covariance and vacuum
+    invariance for a Poincaré transformation and its inverse force an isometric
+    one-particle action. The actual Fock pure-tensor contractions and their dense
+    complex span then give inner-product preservation on the whole Fock space.
+    This preserves the exact historical statement and uses neither the former
+    unitarity axiom nor the multiplication or domain-invariance theorems. The
+    opaque maps, covariance and vacuum-invariance assumptions remain. -/
+private theorem freeScalarField_poincareRep_unitary_axiom (m : ℝ) (hm : 0 < m) :
+    ∀ (g : PoincareCover) (x y : ScalarFockSpace m hm),
+      @inner ℂ (ScalarFockSpace m hm) _
+        (freeScalarField_poincareRep_axiom m hm g x)
+        (freeScalarField_poincareRep_axiom m hm g y) =
+      @inner ℂ (ScalarFockSpace m hm) _ x y := by
+  intro g x y
+  let R := massShellRestriction m hm
+  let U := freeScalarField_poincareRep_axiom m hm
+  have hR : Dense ((Submodule.span ℂ (Set.range R)) : Set (OneParticleSpace m hm)) :=
+    Submodule.dense_iff_topologicalClosure_eq_top.mpr (massShellRestriction_dense_span m hm)
+  have hcov (a : PoincareCover) (f : SchwartzSpace4)
+      (z : BoseFockSpace (OneParticleSpace m hm))
+      (hz : z ∈ BoseFockSpace.finiteParticle (OneParticleSpace m hm)) :
+      U a (BoseFockSpace.segalField (R f) z) =
+        BoseFockSpace.segalField (R (poincareActTestFn a f)) (U a z) := by
+    simpa using freeScalarField_covariance_axiom m hm a () f z hz
+  let T := BoseFockSpace.oneParticleIsometryOfCovariance (OneParticleSpace m hm)
+    R hR (U g) (U g⁻¹) (poincareActTestFn g) (poincareActTestFn g⁻¹)
+    (poincareActTestFn_inv_act g)
+    (freeScalarField_vacuum_invariant_axiom m hm g)
+    (freeScalarField_vacuum_invariant_axiom m hm g⁻¹) (hcov g) (hcov g⁻¹)
+  have hT (f : SchwartzSpace4) : T (R f) = R (poincareActTestFn g f) :=
+    BoseFockSpace.oneParticleIsometryOfCovariance_label (OneParticleSpace m hm)
+      R hR (U g) (U g⁻¹) (poincareActTestFn g) (poincareActTestFn g⁻¹)
+      (poincareActTestFn_inv_act g)
+      (freeScalarField_vacuum_invariant_axiom m hm g)
+      (freeScalarField_vacuum_invariant_axiom m hm g⁻¹) (hcov g) (hcov g⁻¹) f
+  apply FockIsometricIntertwiner.inner_map_map_of_covariance (OneParticleSpace m hm)
+    (Set.range R) hR T (U g) (freeScalarField_vacuum_invariant_axiom m hm g) _ x y
+  rintro f ⟨q, rfl⟩ z hz
+  rw [hT]
+  exact hcov g q z hz
+
+assert_no_sorry freeScalarField_poincareRep_unitary_axiom
+assert_not_axiom freeScalarField_poincareRep_unitary_axiom
+  uses freeScalarField_poincareRep_unitary_axiom
+assert_uses_axiom_matching freeScalarField_poincareRep_unitary_axiom
+  uses "PhysProof.freeScalarField_poincareRep_axiom"
+assert_uses_axiom_matching freeScalarField_poincareRep_unitary_axiom
+  uses "PhysProof.freeScalarField_covariance_axiom"
+assert_uses_axiom_matching freeScalarField_poincareRep_unitary_axiom
+  uses "PhysProof.freeScalarField_vacuum_invariant_axiom"
+#print axioms freeScalarField_poincareRep_unitary_axiom
+
+example (g : PoincareCover) (x y : ScalarFockSpace 1 zero_lt_one) :
+    inner ℂ (freeScalarField_poincareRep_axiom 1 zero_lt_one g x)
+      (freeScalarField_poincareRep_axiom 1 zero_lt_one g y) = inner ℂ x y :=
+  freeScalarField_poincareRep_unitary_axiom 1 zero_lt_one g x y
+
 /-- **Redundant axiom retired (2026-10-21):** covariance, vacuum invariance and
     the actual cyclic vacuum force the Poincaré multiplication law.
     The exact historical statement is preserved. The opaque representation,
@@ -1642,8 +1693,8 @@ example (g : PoincareCover) (x : ScalarFockSpace 1 zero_lt_one)
     Multiplicativity makes `U(1)` idempotent, while preservation of the inner
     product makes it injective. Cancelling `U(1)` gives the result.
 
-    The representation, covariance, vacuum-invariance and unitarity assumptions remain:
-    this removes an independent assumption, not the second-quantization debt.
+    The representation, covariance and vacuum-invariance assumptions remain:
+    unitarity is now derived above. This does not construct the opaque representation.
     The historical name and exact statement are preserved. -/
 private theorem freeScalarField_poincareRep_one_axiom (m : ℝ) (hm : 0 < m) :
     freeScalarField_poincareRep_axiom m hm 1 = 1 := by
@@ -1737,7 +1788,7 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
     -- Scalar field: trivial spin representation S(A) = 1 for all A in SL(2,C).
     -- FieldIndex = Unit, so the "matrix" is 1x1 with entry 1.
   poincareRep_domain := fun g x => freeScalarField_poincareRep_domain_axiom m hm g x.val x.2
-    -- s904: the one new (true) axiom of the option-(a) narrowing.
+    -- Introduced as an axiom in s904; derived from covariance and vacuum invariance above.
   covariance := fun g α f x => freeScalarField_covariance_axiom m hm g α f x.val x.2
   locality := fun α β f g hsep x =>
     Subtype.ext (freeScalarField_locality_axiom m hm α β f g hsep x.val x.2)
@@ -2719,6 +2770,7 @@ assert_no_sorry freeScalarField
 assert_not_axiom freeScalarField uses freeScalarField_poincareRep_one_axiom
 assert_not_axiom freeScalarField uses freeScalarField_momentum_selfAdjoint_axiom
 assert_not_axiom freeScalarField uses freeScalarField_poincareRep_mul_axiom
+assert_not_axiom freeScalarField uses freeScalarField_poincareRep_unitary_axiom
 assert_not_axiom freeScalarField uses freeScalarField_poincareRep_domain_axiom
 open scoped ContDiff
 
