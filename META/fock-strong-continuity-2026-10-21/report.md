@@ -114,3 +114,13 @@ The useful change in expectation is that strong continuity does not require
 passing an unbounded field through a limit. Exact pure tensors and the already
 proved bounded implementer isometry suffice. Actual Fourier-phase continuity
 and the canonical generator construction remain separate proof obligations.
+
+## Final review followup — 2026-10-22 UTC
+
+Signed, pushed source checkpoint: `a58200f49005723b6816725e6edea53b8bff7cd5`.
+Physics independently confirmed the final source hash and the added explicit
+nonconstant-curve proof, and rehashed the build04 log against its receipt. Both
+independent reviewers therefore pass the final source, with no requested changes.
+The normal commit hooks passed; the sorry-db guard emitted its expected
+nonblocking drift warning because canonical catalogue regeneration belongs to
+the integrator. This worker did not modify that catalogue.
