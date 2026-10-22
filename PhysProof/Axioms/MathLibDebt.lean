@@ -880,6 +880,18 @@ def mathlibDebtItems : List String :=
       --     the one-particle space, then of the ℓ²-direct-sum total
       --     space via a countable dense set of finite-particle vectors.
     "freeScalarField_poincareRep_axiom",
+      -- Construction followup, 2026-10-22: RETIRED by the actual completed Fock action.
+      -- Positive inverse-Fourier phase multiplication and the measure-preserving
+      -- Lorentz-transpose mass-shell pullback define the one-particle isometry;
+      -- its second quantization constructs the original continuous linear map.
+      -- Vacuum invariance and finite-particle covariance below are now proved too.
+      -- Consequently the earlier representation laws, Stone generators and vacuum
+      -- uniqueness have only the standard three logical axioms; historical status
+      -- notes below describe their earlier checkpoints, not current dependencies.
+      -- ScalarField retains exactly joint spectral measure, spectral support and
+      -- locality as model assumptions. No field-constructor or target type changed.
+      -- Checked source: 1d906fb7d1b83458dae4f41c9347ac977da941f9.
+      -- Evidence: META/scalar-poincare-construction-2026-10-22/report.md.
     "freeScalarField_poincareRep_mul_axiom",
       -- Completion followup, 2026-10-21: RETIRED by theorem with the exact original statement.
       -- Covariance, vacuum invariance, the actual action law and dense vacuum-word
@@ -909,6 +921,11 @@ def mathlibDebtItems : List String :=
       -- Evidence: META/axiom-mass-shell-density-2026-10-21/vacuum-report.md.
       -- The historical entry and original plan below are preserved.
     "freeScalarField_vacuum_invariant_axiom",
+      -- Construction followup, 2026-10-22: RETIRED by theorem with the original type.
+      -- The constructed second quantization fixes the actual zero-particle vacuum.
+      -- Kernel closure is the standard three logical axioms only.
+      -- Checked source: 1d906fb7d1b83458dae4f41c9347ac977da941f9.
+      -- Evidence: META/scalar-poincare-construction-2026-10-22/report.md.
     "freeScalarField_vacuum_unique_axiom",
       -- Completion followup, 2026-10-21: RETIRED with the exact original statement.
       -- Actual spatial translations have weakly mixing one-particle matrix coefficients.
@@ -1047,6 +1064,14 @@ def mathlibDebtItems : List String :=
       --     commit as `freeScalarField_poincareRep_axiom`; it cannot
       --     outlive it.
     "freeScalarField_covariance_axiom",
+      -- Construction followup, 2026-10-22: RETIRED by theorem with the original type.
+      -- The exact inverse-Fourier affine-action formula identifies the transformed
+      -- mass-shell restriction; completed finite-particle Segal covariance for the
+      -- actual second quantization proves U(g) phi(f)x = phi(g.f)(U(g)x).
+      -- Kernel closure is the standard three logical axioms only. The historical
+      -- sign-repair record and original construction plan below remain preserved.
+      -- Checked source: 1d906fb7d1b83458dae4f41c9347ac977da941f9.
+      -- Evidence: META/scalar-poincare-construction-2026-10-22/report.md.
       -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
       -- Full Poincare covariance of the free scalar field
       -- (Streater-Wightman Axiom W6, spin-0): U(g) φ(f) x = φ(g·f) (U(g) x)

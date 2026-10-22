@@ -1,0 +1,309 @@
+{
+  "source_commit": "336eed9e8b793d1e99f89fc970b62bd843cd87f2",
+  "checked_utc": "2026-10-22T15:29:08.527Z",
+  "origin": "https://physproof.thisness.us",
+  "api_interception": false,
+  "assertions": [
+    {
+      "name": "actual intelligence contains112 axioms",
+      "ok": true,
+      "detail": "{\"count\":112}"
+    },
+    {
+      "name": "instCompactSimpleLieGroupG₂ remains an axiom",
+      "ok": true
+    },
+    {
+      "name": "Spin10.instCompactSimpleLieGroup remains an axiom",
+      "ok": true
+    },
+    {
+      "name": "G₂ absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "instGroupG₂ absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "instTopologicalSpaceG₂ absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "Spin10 absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "Spin10.instGroup absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "Spin10.instTopologicalSpace absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_poincareRep_mul_axiom absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_poincareRep_domain_axiom absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_poincareRep_unitary_axiom absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_energyMomentumOp_axiom absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_translations_generated_axiom absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_vacuum_unique_axiom absent from axiom ledger",
+      "ok": true
+    },
+    {
+      "name": "state reports actual clean build",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "state reports exact candidate revision",
+      "ok": true,
+      "detail": "cd9f673ae"
+    },
+    {
+      "name": "G₂ has its expected declaration kind in source",
+      "ok": true
+    },
+    {
+      "name": "G₂ served source matches exact candidate",
+      "ok": true
+    },
+    {
+      "name": "instGroupG₂ has its expected declaration kind in source",
+      "ok": true
+    },
+    {
+      "name": "instGroupG₂ served source matches exact candidate",
+      "ok": true
+    },
+    {
+      "name": "instTopologicalSpaceG₂ has its expected declaration kind in source",
+      "ok": true
+    },
+    {
+      "name": "instTopologicalSpaceG₂ served source matches exact candidate",
+      "ok": true
+    },
+    {
+      "name": "Spin10 has its expected declaration kind in source",
+      "ok": true
+    },
+    {
+      "name": "Spin10 served source matches exact candidate",
+      "ok": true
+    },
+    {
+      "name": "Spin10.instGroup has its expected declaration kind in source",
+      "ok": true
+    },
+    {
+      "name": "Spin10.instGroup served source matches exact candidate",
+      "ok": true
+    },
+    {
+      "name": "Spin10.instTopologicalSpace has its expected declaration kind in source",
+      "ok": true
+    },
+    {
+      "name": "Spin10.instTopologicalSpace served source matches exact candidate",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_poincareRep_mul_axiom has its expected declaration kind in source",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_poincareRep_mul_axiom served source matches exact candidate",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_poincareRep_domain_axiom has its expected declaration kind in source",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_poincareRep_domain_axiom served source matches exact candidate",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_poincareRep_unitary_axiom has its expected declaration kind in source",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_poincareRep_unitary_axiom served source matches exact candidate",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_energyMomentumOp_axiom has its expected declaration kind in source",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_energyMomentumOp_axiom served source matches exact candidate",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_translations_generated_axiom has its expected declaration kind in source",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_translations_generated_axiom served source matches exact candidate",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_vacuum_unique_axiom has its expected declaration kind in source",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_vacuum_unique_axiom served source matches exact candidate",
+      "ok": true
+    },
+    {
+      "name": "visible axiom pill displays112",
+      "ok": true
+    },
+    {
+      "name": "browser bundle selects current verified receipt",
+      "ok": false,
+      "detail": "{\"verified\":false,\"checked_at\":\"2026-10-13T21:20:56.524138+00:00\",\"revision\":\"df10c05c9e9d108ba0a85f6a5854268f9fd886c2\",\"scope\":\"Verification unavailable: Receipt does not cover the complete current Lean source and build configuration\",\"receipt\":\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/META/validation-batch-publication-2026-10-13/full-build-final.json\"}"
+    }
+  ],
+  "targets": [
+    {
+      "name": "G₂",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3559,
+      "kind": "def",
+      "pure": true,
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51"
+    },
+    {
+      "name": "instGroupG₂",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3569,
+      "kind": "def",
+      "pure": true,
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51"
+    },
+    {
+      "name": "instTopologicalSpaceG₂",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3563,
+      "kind": "def",
+      "pure": true,
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51"
+    },
+    {
+      "name": "Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 148,
+      "kind": "def",
+      "pure": true,
+      "source_sha256": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4"
+    },
+    {
+      "name": "Spin10.instGroup",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 151,
+      "kind": "def",
+      "pure": true,
+      "source_sha256": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4"
+    },
+    {
+      "name": "Spin10.instTopologicalSpace",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 154,
+      "kind": "def",
+      "pure": true,
+      "source_sha256": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4"
+    },
+    {
+      "name": "freeScalarField_poincareRep_mul_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1641,
+      "kind": "theorem",
+      "pure": false,
+      "source_sha256": "637fcc2374ac53376403e06e30ffbbf68e6773ea13dc6f66d78ded8e90d6d32c"
+    },
+    {
+      "name": "freeScalarField_poincareRep_domain_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1664,
+      "kind": "theorem",
+      "pure": false,
+      "source_sha256": "637fcc2374ac53376403e06e30ffbbf68e6773ea13dc6f66d78ded8e90d6d32c"
+    },
+    {
+      "name": "freeScalarField_poincareRep_unitary_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1586,
+      "kind": "theorem",
+      "pure": false,
+      "source_sha256": "637fcc2374ac53376403e06e30ffbbf68e6773ea13dc6f66d78ded8e90d6d32c"
+    },
+    {
+      "name": "freeScalarField_energyMomentumOp_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1935,
+      "kind": "def",
+      "pure": false,
+      "source_sha256": "637fcc2374ac53376403e06e30ffbbf68e6773ea13dc6f66d78ded8e90d6d32c"
+    },
+    {
+      "name": "freeScalarField_translations_generated_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1945,
+      "kind": "theorem",
+      "pure": false,
+      "source_sha256": "637fcc2374ac53376403e06e30ffbbf68e6773ea13dc6f66d78ded8e90d6d32c"
+    },
+    {
+      "name": "freeScalarField_vacuum_unique_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1811,
+      "kind": "theorem",
+      "pure": false,
+      "source_sha256": "637fcc2374ac53376403e06e30ffbbf68e6773ea13dc6f66d78ded8e90d6d32c"
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "state_identity": {
+    "git_hash": "cd9f673ae",
+    "build_status": "clean",
+    "publish": {
+      "nonce": "ab2e5dd9e961457983d78f1fc594e6b8",
+      "git_hash_full": "cd9f673ae089ff001c0457acfecdafbd165461af",
+      "physproof_tree": "7e059e8c7d555a7c817adbe34332ead0fbd03bb1",
+      "physproof_root": "6cb63bba133887f26b5dd1df0ccc01bee0e5ea2b",
+      "tree_dirty": false,
+      "source_dirty": false,
+      "seat": "legion-cachy",
+      "refresh_started_at": "2026-10-22T15:26:19.778146+00:00",
+      "refresh_finished_at": "2026-10-22T15:27:46.996451+00:00"
+    }
+  },
+  "axiom_pill": "112\naxioms",
+  "surface_receipt": {
+    "verified": false,
+    "checked_at": "2026-10-13T21:20:56.524138+00:00",
+    "revision": "df10c05c9e9d108ba0a85f6a5854268f9fd886c2",
+    "scope": "Verification unavailable: Receipt does not cover the complete current Lean source and build configuration",
+    "receipt": "https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/META/validation-batch-publication-2026-10-13/full-build-final.json"
+  },
+  "pass": false,
+  "error": "AssertionError [ERR_ASSERTION]: {\"verified\":false,\"checked_at\":\"2026-10-13T21:20:56.524138+00:00\",\"revision\":\"df10c05c9e9d108ba0a85f6a5854268f9fd886c2\",\"scope\":\"Verification unavailable: Receipt does not cover the complete current Lean source and build configuration\",\"receipt\":\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/META/validation-batch-publication-2026-10-13/full-build-final.json\"}\n    at check (/home/mischa/.codex/worktrees/axiom-main-release/PhysProof/META/axiom-main-release-2026-10-22/browser-check.cjs:22:116)\n    at /home/mischa/.codex/worktrees/axiom-main-release/PhysProof/META/axiom-main-release-2026-10-22/browser-check.cjs:58:3"
+}

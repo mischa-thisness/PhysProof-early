@@ -2,17 +2,29 @@
 """Lossless Atlas gzip transport regressions; no build, network or source writes."""
 import gzip
 import importlib.util
+import os
 from pathlib import Path
 import random
 import struct
 import sys
 import unittest
+import zlib
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
 spec = importlib.util.spec_from_file_location("build_proof_atlas", SCRIPTS / "build-proof-atlas.py")
 atlas = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(atlas)
+
+
+def previous_transport(payload):
+    """The complete 1.1.3 candidate set, including the prior memory-level search."""
+    candidates = [gzip.compress(payload, compresslevel=9, mtime=0)]
+    for memory in (5, 6, 7, 9):
+        compressor = zlib.compressobj(level=9, wbits=31, memLevel=memory)
+        candidates.append(compressor.compress(payload) + compressor.flush())
+    best = min(candidates, key=len)
+    return best[:9] + b"\xff" + best[10:]
 
 
 class AtlasCompressionTests(unittest.TestCase):
@@ -28,6 +40,7 @@ class AtlasCompressionTests(unittest.TestCase):
             "mixed_columns": b"".join(struct.pack("<I", i % 137) for i in range(20000))
                 + b"".join(("PhysProof.Analysis.example_%d\0" % i).encode() for i in range(2000)),
         }
+        cls.fixture = fixture.read_bytes()
 
     def test_gzip_readers_recover_every_original_byte(self):
         for name, payload in self.payloads.items():
@@ -49,7 +62,76 @@ class AtlasCompressionTests(unittest.TestCase):
         for name, payload in self.payloads.items():
             with self.subTest(name=name):
                 self.assertLessEqual(len(atlas.compress_atlas_gzip(payload)),
-                                     len(gzip.compress(payload, compresslevel=9, mtime=0)))
+                                     len(previous_transport(payload)))
+
+    def test_recognizes_actual_container_section_boundaries(self):
+        _, header, count, _ = struct.unpack_from("<HHII", self.fixture, 4)
+        offsets = {struct.unpack_from("<I", self.fixture, header + i * 24 + 12)[0]
+                   for i in range(count)}
+        expected = tuple(sorted(p for p in offsets if 0 < p < len(self.fixture)))
+        self.assertTrue(expected)
+        self.assertEqual(atlas._patl_section_starts(self.fixture), expected)
+
+    def test_non_patls_keep_exact_previous_transport(self):
+        for name, payload in self.payloads.items():
+            if name == "real_patlv1_fixture":
+                continue
+            with self.subTest(name=name):
+                self.assertEqual(atlas._patl_section_starts(payload), ())
+                self.assertEqual(atlas.compress_atlas_gzip(payload), previous_transport(payload))
+
+    def test_malformed_directories_and_crc_fall_back_losslessly(self):
+        def change(offset, fmt, value):
+            result = bytearray(self.fixture)
+            struct.pack_into(fmt, result, offset, value)
+            return bytes(result)
+
+        header = atlas.AF.HEADER_LEN
+        first = struct.unpack_from("<4sBBHIIII", self.fixture, header)
+        missing_required = bytearray(self.fixture)
+        # Replace POLR with a correctly shaped optional byte column of equal length.
+        struct.pack_into("<4sBBHIIII", missing_required, header,
+                         b"EMPR", 0, 1, 0, first[6], first[5], first[6], first[7])
+        cases = {
+            "short_header": b"PATL",
+            "truncated_table": self.fixture[:header + 5],
+            "unsupported_version": change(4, "<H", 2),
+            "wrong_header_size": change(6, "<H", 8),
+            "excessive_count": change(8, "<I", 0xFFFFFFFF),
+            "empty_directory": change(8, "<I", 0),
+            "header_reserved": change(12, "<I", 1),
+            "unknown_tag": change(header, "<4s", b"NEXT"),
+            "non_ascii_tag": change(header, "<4s", b"\xffBAD"),
+            "duplicate_tag": change(header + 24, "<4s", first[0]),
+            "wrong_dtype": change(header + 4, "<B", 255),
+            "wrong_columns": change(header + 5, "<B", 0),
+            "row_reserved": change(header + 6, "<H", 1),
+            "inside_table": change(header + 12, "<I", 0),
+            "past_end": change(header + 12, "<I", len(self.fixture) + 8),
+            "unaligned": change(header + 12, "<I", first[5] + 1),
+            "wrong_length": change(header + 16, "<I", first[6] + 1),
+            "wrong_crc": change(header + 20, "<I", first[7] ^ 1),
+            "truncated_payload": self.fixture[:-1],
+            "trailing_bytes": self.fixture + b"extra",
+            "missing_required": bytes(missing_required),
+        }
+        for name, payload in cases.items():
+            with self.subTest(name=name):
+                self.assertEqual(atlas._patl_section_starts(payload), ())
+                packed = atlas.compress_atlas_gzip(payload)
+                self.assertEqual(packed, previous_transport(payload))
+                self.assertEqual(gzip.decompress(packed), payload)
+
+    @unittest.skipUnless(os.environ.get("PHYSPROOF_ATLAS_COMPRESSION_BLOB"),
+                         "optional full release blob supplied by the evidence run")
+    def test_full_release_blob_roundtrip_determinism_and_budget(self):
+        payload = Path(os.environ["PHYSPROOF_ATLAS_COMPRESSION_BLOB"]).read_bytes()
+        self.assertTrue(atlas._patl_section_starts(payload))
+        packed = atlas.compress_atlas_gzip(payload)
+        self.assertEqual(gzip.decompress(packed), payload)
+        self.assertEqual(packed, atlas.compress_atlas_gzip(payload))
+        self.assertLessEqual(len(packed), len(previous_transport(payload)))
+        self.assertLessEqual(len(packed), atlas.GZ_BUDGET)
 
     def test_existing_transport_budget_is_preserved(self):
         self.assertEqual(atlas.GZ_BUDGET, 768 * 1024)

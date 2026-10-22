@@ -1,0 +1,51 @@
+{
+  "reviewed_utc": "2026-10-22T15:15:38Z",
+  "recorded_utc": "2026-10-22T15:18:06.411488+00:00",
+  "reviewer": "/root/axiom_triage_foundations",
+  "landed_revision": "cd9f673ae089ff001c0457acfecdafbd165461af",
+  "build_revision": "336eed9e8b793d1e99f89fc970b62bd843cd87f2",
+  "receipt_sha256": "3c8880681a01b86e2c3d3cd43689a6614963ff28bfc7e37f1a4cdd35a873f2f9",
+  "log_sha256": "f097e12d0cdf1cd44b27f7bee12252439ae6cef46afc1f5aecf15a0f13aaf28f",
+  "source_inputs_rehashed": 889,
+  "source_input_mismatches": 0,
+  "build_artifacts_rehashed": 7088,
+  "artifact_mismatches": 0,
+  "unchanged_predecessor_artifacts": 6712,
+  "changed_artifacts": 376,
+  "new_artifacts": 0,
+  "fresh_ileans": 886,
+  "unchanged_predecessor_source_hashes_and_mtimes": 857,
+  "full_build_jobs": 9202,
+  "full_build_exit_code": 0,
+  "full_build_target": "",
+  "validation_path_sets_independently_enumerated": true,
+  "validation_files_preserved": 142,
+  "reviewed_batch_paths_preserved": 28,
+  "reviewed_production_lean_modules": 17,
+  "archived_lean_scan_copies": 11,
+  "independent_comment_aware_census": {
+    "baseline_9b38a1e28": 124,
+    "gemini_a455f6ae4": 124,
+    "landed_cd9f673ae": 112,
+    "removed": 12,
+    "added": 0
+  },
+  "scope": "Independent source and local artifact review, not independent clean kernel replay or publication readback",
+  "pass": true,
+  "surviving_axiom_type_comparison": {
+    "method": "Strip comments and normalize whitespace; compare surviving declaration type text in each retirement target file",
+    "mismatches": 0,
+    "SOConnectivity.lean": {
+      "before": 8,
+      "after": 5
+    },
+    "Spin10Model.lean": {
+      "before": 7,
+      "after": 4
+    },
+    "ScalarField.lean": {
+      "before": 12,
+      "after": 6
+    }
+  }
+}

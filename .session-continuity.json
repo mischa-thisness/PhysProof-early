@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-22T16:11:16.788499Z",
-  "source_revision": "9e35e7ccfc45d63dc2cf2e7979787aa724f4b22b",
+  "generated_at": "2026-10-22T16:34:22.099112Z",
+  "source_revision": "f2642a709419ce1c5e0ab1fda8e5d4d18d8ce566",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -17085,34 +17085,6 @@
     }
   ],
   "events": [
-    {
-      "type": "pipeline_step",
-      "target": "honesty",
-      "message": "counts: 559g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
-      "timestamp": "2026-10-09T19:25:43.315342+00:00",
-      "git_hash": "0b0ab5cf3",
-      "branch": "main",
-      "channel": "lifecycle",
-      "depth": 2,
-      "event_id": "29aee7b7-25a8-42f5-9736-900f7d23d801",
-      "session_id": "930",
-      "agent": "Codex",
-      "attribution": "explicit"
-    },
-    {
-      "type": "pipeline_step",
-      "target": "integrity",
-      "message": "session 930: all checks complete (0 failures)",
-      "timestamp": "2026-10-09T19:26:03.735104+00:00",
-      "git_hash": "edfa1546d",
-      "branch": "main",
-      "channel": "lifecycle",
-      "depth": 1,
-      "event_id": "e493908a-4f6b-4e9f-86a0-c9aea21c0aaf",
-      "session_id": "930",
-      "agent": "Codex",
-      "attribution": "explicit"
-    },
     {
       "type": "briefing",
       "target": "session_930",
@@ -63445,9 +63417,35 @@
       "event_id": "68bd7901-cede-4d7f-a2f9-56396f0dbe86",
       "session_id": "1000",
       "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Physics.QFT.FreeField.MassShellLorentz",
+      "message": "PASS 78s · 14608 lines · 937 warn · 0 sorry",
+      "timestamp": "2026-10-22T16:28:24.345510+00:00",
+      "git_hash": "f2642a709",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "e5c9a90e-5158-48be-b4ca-efc4402128bb",
+      "session_id": "1000",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 69s · 66190 lines · 5540 warn · 0 sorry",
+      "timestamp": "2026-10-22T16:29:34.590828+00:00",
+      "git_hash": "f2642a709",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "44bb7eea-b3f4-45fd-8383-ea8f33808c90",
+      "session_id": "1000",
+      "attribution": "explicit"
     }
   ],
-  "events_omitted": 693,
+  "events_omitted": 695,
   "event_window_limit": {
     "records": 4000,
     "bytes": 2097152
@@ -63455,7 +63453,7 @@
   "warnings": [
     {
       "code": "events_omitted",
-      "message": "693 older archived events are outside this published window.",
+      "message": "695 older archived events are outside this published window.",
       "record_ids": []
     },
     {

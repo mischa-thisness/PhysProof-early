@@ -31,6 +31,7 @@ def inputs(root):
 parser = argparse.ArgumentParser()
 parser.add_argument('operation', choices=['seed', 'capture', 'finish'])
 parser.add_argument('--run', default='01')
+parser.add_argument('--retirements', type=int, default=12)
 args = parser.parse_args()
 assert args.run.isdigit() and len(args.run) == 2
 snapshot_name = 'snapshot-before.json' if args.run == '01' else f'snapshot-before{args.run}.json'
@@ -68,12 +69,14 @@ elif args.operation == 'capture':
     assert args.run != '01' and not (META / snapshot_name).exists()
     actual = inputs(ROOT)
     revision = git('rev-parse', 'HEAD').decode().strip()
-    prior = json.loads((META / 'snapshot-before.json').read_text())
+    previous_run = f'{int(args.run) - 1:02d}'
+    previous_snapshot = 'snapshot-before.json' if previous_run == '01' else f'snapshot-before{previous_run}.json'
+    prior = json.loads((META / previous_snapshot).read_text())
     for rel, value in actual.items():
         assert value['sha256'] == hashlib.sha256(git('show', revision + ':' + rel)).hexdigest(), rel
     preserved = [rel for rel, value in actual.items() if value == prior['inputs_before'].get(rel)]
     record = dict(recorded_utc=now(), source_commit=revision, predecessor_source=prior['source_commit'],
-                  predecessor_receipt='full-build01-result.json', snapshot=str(ROOT), inputs_before=actual,
+                  predecessor_receipt=f'full-build{previous_run}-result.json', snapshot=str(ROOT), inputs_before=actual,
                   unchanged_inputs_preserved_count=len(preserved), timestamp_normalization=False,
                   artifact_cache=False, scope='Retain actual completed release build artifacts; rebuild newly integrated main source')
     (META / snapshot_name).write_text(json.dumps(record, indent=2) + '\n')
@@ -105,7 +108,7 @@ else:
                         'bytes': artifact.stat().st_size}
     passed = code == 0 and bool(matches) and not changes and not stale and not missing
     receipt = dict(schema_version=1, revision=before['source_commit'], checked_at=now(), exit_code=code,
-                   scope='Local full wrapper build of twelve axiom retirements integrated with latest fetched Gemini validation work; genuine incremental artifacts, not independent clean kernel replay',
+                   scope=f'Local full wrapper build of {args.retirements} axiom retirements integrated with latest fetched Gemini validation work; genuine incremental artifacts, not independent clean kernel replay',
                    inputs={rel: value['sha256'] for rel, value in before['inputs_before'].items()},
                    log='META/axiom-main-release-2026-10-22/' + build_name + '.log', log_sha256=sha(log),
                    jobs=int(matches[-1]) if matches else None)

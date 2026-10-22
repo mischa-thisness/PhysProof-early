@@ -1,0 +1,36 @@
+Merge made by the 'ort' strategy.
+ .../.gitignore                                     |    1 +
+ .../compare-payload.py                             |   66 +
+ .../emitted-equivalence.json                       |   27 +
+ .../format-roundtrip.log                           |  130 ++
+ .../independent-review.md                          |   22 +
+ .../payload-equivalence.json                       |  359 ++++++
+ .../atlas-section-compression-2026-10-22/report.md |   96 ++
+ .../self-test.json                                 |   32 +
+ .../self-test.log                                  |   19 +
+ .../strict-manifest.json                           |    1 +
+ .../strict-producer.json                           |   32 +
+ .../strict-producer.log                            |   43 +
+ .../strict-report.json                             | 1323 ++++++++++++++++++++
+ .../unit-tests.log                                 |    5 +
+ .../validate.py                                    |   59 +
+ .../validation.json                                |   84 ++
+ scripts/build-proof-atlas.py                       |   62 +-
+ scripts/tests/test_atlas_compression.py            |   84 +-
+ 18 files changed, 2443 insertions(+), 2 deletions(-)
+ create mode 100644 META/atlas-section-compression-2026-10-22/.gitignore
+ create mode 100644 META/atlas-section-compression-2026-10-22/compare-payload.py
+ create mode 100644 META/atlas-section-compression-2026-10-22/emitted-equivalence.json
+ create mode 100644 META/atlas-section-compression-2026-10-22/format-roundtrip.log
+ create mode 100644 META/atlas-section-compression-2026-10-22/independent-review.md
+ create mode 100644 META/atlas-section-compression-2026-10-22/payload-equivalence.json
+ create mode 100644 META/atlas-section-compression-2026-10-22/report.md
+ create mode 100644 META/atlas-section-compression-2026-10-22/self-test.json
+ create mode 100644 META/atlas-section-compression-2026-10-22/self-test.log
+ create mode 100644 META/atlas-section-compression-2026-10-22/strict-manifest.json
+ create mode 100644 META/atlas-section-compression-2026-10-22/strict-producer.json
+ create mode 100644 META/atlas-section-compression-2026-10-22/strict-producer.log
+ create mode 100644 META/atlas-section-compression-2026-10-22/strict-report.json
+ create mode 100644 META/atlas-section-compression-2026-10-22/unit-tests.log
+ create mode 100644 META/atlas-section-compression-2026-10-22/validate.py
+ create mode 100644 META/atlas-section-compression-2026-10-22/validation.json

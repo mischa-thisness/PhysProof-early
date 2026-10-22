@@ -1,0 +1,44 @@
+{
+  "captured_blob_path": "/home/mischa/.codex/worktrees/axiom-main-release/PhysProof/META/axiom-main-release-2026-10-22/scratch/atlas03-observed.bin",
+  "raw_bytes": 3168908,
+  "raw_sha256": "16157c3c7b9b042de7b0385b39bcd1d687062faf6d09f1b475035fe2e5fe8a9f",
+  "source_hashes": {
+    "/home/mischa/.codex/worktrees/axiom-main-release/PhysProof/scripts/build-proof-atlas.py": "c67a59da3370b341a1b7e1955cb29d63c69b5f11ea865463f1b83f411788ff88",
+    "/home/mischa/.codex/worktrees/atlas-section-compression/PhysProof/scripts/build-proof-atlas.py": "0193b46b092b6a382256810ab068b2f98b7c9f8b5b57c060ddd55f5049ed42d8"
+  },
+  "fixed_new_tip": "0d2be1f185181ddbd4bd4f6933ef3da165b6f25f",
+  "unchanged_budget": 786432,
+  "section_boundary_count": 53,
+  "results": {
+    "current": {
+      "gzip_bytes": 788504,
+      "gzip_sha256": "91381a9fbb56d435b5d8cb565b08e6d0843f31d50992509fb5f87046c2a94a7d",
+      "below_budget": false,
+      "roundtrip_all_runs": true,
+      "deterministic_all_runs": true,
+      "median_seconds": 0.7262604470015503,
+      "seconds": [
+        0.7475638759788126,
+        0.7262604470015503,
+        0.7132563999621198
+      ]
+    },
+    "section_candidate": {
+      "gzip_bytes": 783758,
+      "gzip_sha256": "78870ad466def67199ad036c9f832778839583f6062beed361a6fdc09a2fa376",
+      "below_budget": true,
+      "roundtrip_all_runs": true,
+      "deterministic_all_runs": true,
+      "median_seconds": 1.458856499986723,
+      "seconds": [
+        1.4446632859762758,
+        1.4722386370413005,
+        1.458856499986723
+      ]
+    }
+  },
+  "saved_bytes": 4746,
+  "new_headroom_bytes": 2674,
+  "sources_unchanged": true,
+  "graph_format_bytes_unchanged": true
+}

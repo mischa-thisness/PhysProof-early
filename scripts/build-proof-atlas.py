@@ -41,7 +41,7 @@ and the script prints which one ran.
 """
 from __future__ import annotations
 
-__version__ = "1.1.3"
+__version__ = "1.1.4"
 
 import argparse
 import bisect
@@ -53,6 +53,7 @@ import json
 import math
 import os
 import re
+import struct
 import subprocess
 import sys
 import time
@@ -118,7 +119,6 @@ _PATL_SECTION_BLOCK_STEPS = {
 
 def _patl_section_gzip(blob: bytes, memory_level: int = 9) -> bytes | None:
     """Emit a single-member gzip stream with Z_BLOCK boundaries aligned to PATL sections."""
-    import struct
     if len(blob) < 16 or blob[:4] != b"PATL":
         return None
     version, header_len, count, _pad = struct.unpack_from("<HHII", blob, 4)
@@ -158,6 +158,49 @@ def _patl_section_gzip(blob: bytes, memory_level: int = 9) -> bytes | None:
     return b"".join(out)
 
 
+def _patl_section_starts(blob: bytes) -> tuple[int, ...]:
+    """Recognize the current PATL container directory; otherwise skip the extra candidate.
+
+    This only selects compression boundaries, never changes or repairs input.
+    Unknown formats retain the existing whole-buffer compression path.
+    """
+    if len(blob) < AF.HEADER_LEN or blob[:4] != AF.MAGIC:
+        return ()
+    version, header_len, count, reserved = struct.unpack_from("<HHII", blob, 4)
+    if (version != AF.VERSION or header_len != AF.HEADER_LEN or reserved
+            or not 0 < count <= len(AF.SECTIONS)):
+        return ()
+    previous_end = header_len + count * AF.TABLE_ROW
+    if previous_end > len(blob):
+        return ()
+    seen, starts = set(), []
+    sizes = {"u8": 1, "u16": 2, "u32": 4, "f32": 4, "i16": 2}
+    for i in range(count):
+        tag, dtype, cols, pad, n, off, length, crc = struct.unpack_from(
+            "<4sBBHIIII", blob, header_len + i * AF.TABLE_ROW)
+        try:
+            name = tag.rstrip(b"\0").decode("ascii")
+        except UnicodeDecodeError:
+            return ()
+        spec = AF.SECTIONS.get(name)
+        if spec is None or name in seen or pad:
+            return ()
+        expected_dtype, expected_cols, _, _ = spec
+        if (dtype != AF.DTYPE[expected_dtype] or cols != expected_cols
+                or length != n * cols * sizes[expected_dtype]
+                or off < previous_end or off % 8 or off + length > len(blob)):
+            return ()
+        if zlib.crc32(blob[off:off + length]) & 0xFFFFFFFF != crc:
+            return ()
+        seen.add(name)
+        starts.append(off)
+        previous_end = off + length
+    if (previous_end != len(blob)
+            or any(spec[2] and tag not in seen for tag, spec in AF.SECTIONS.items())):
+        return ()
+    return tuple(sorted({off for off in starts if 0 < off < len(blob)}))
+
+
 def compress_atlas_gzip(blob: bytes) -> bytes:
     """Losslessly pack the full PATL payload without changing its byte budget.
 
@@ -174,10 +217,26 @@ def compress_atlas_gzip(blob: bytes) -> bytes:
         candidate = compressor.compress(blob) + compressor.flush()
         if len(candidate) < len(best):
             best = candidate
-    for memory_level in (8, 9):
-        candidate = _patl_section_gzip(blob, memory_level)
-        if candidate is not None and len(candidate) < len(best):
-            best = candidate
+    boundaries = _patl_section_starts(blob)
+    if boundaries:
+        # Each column gets an entropy block while the LZ dictionary is retained.
+        # Keep every existing candidate: section boundaries need not help all graphs.
+        for memory_level in range(5, 10):
+            compressor = zlib.compressobj(level=9, wbits=31, memLevel=memory_level)
+            chunks, previous = [], 0
+            for offset in boundaries:
+                chunks.append(compressor.compress(blob[previous:offset]))
+                chunks.append(compressor.flush(zlib.Z_BLOCK))
+                previous = offset
+            chunks.append(compressor.compress(blob[previous:]))
+            chunks.append(compressor.flush(zlib.Z_FINISH))
+            candidate = b"".join(chunks)
+            if len(candidate) < len(best):
+                best = candidate
+        for memory_level in (8, 9):
+            candidate = _patl_section_gzip(blob, memory_level)
+            if candidate is not None and len(candidate) < len(best):
+                best = candidate
     return best[:9] + b"\xff" + best[10:]
 
 S_MIN = 4.0          # minimum node spacing (world units)
