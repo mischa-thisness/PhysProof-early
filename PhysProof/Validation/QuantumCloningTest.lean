@@ -1213,10 +1213,83 @@ theorem cloning_werner_degradation_and_phase_covariant_gap_matches_derived :
       (by norm_num [sciarrino_1to3_phase_covariant_cloning]),
     sciarrinoPhaseCovariantTest_consistent⟩
 
+/-- **Derived asymptotic floor decompositions (`2/3 + 1/(3N)`, `3/4 + 1/(4M)`), closed-form `(M-1)/(12M)` phase-covariant gap, and `M = 5` witness.**
+    (1) for every `N ≠ 0`, `wernerUniversalFidelity N - 2 / 3 = 1 / (3 * (N : ℚ))`,
+        `phaseCovariantFidelityOdd N - 3 / 4 = 1 / (4 * (N : ℚ))`, and
+        `phaseCovariantFidelityOdd N - wernerUniversalFidelity N = ((N : ℚ) - 1) / (12 * (N : ℚ))`;
+    (2) at `M = 5`, `phaseCovariantFidelityOdd 5 = 4 / 5`, `wernerUniversalFidelity 5 = 11 / 15`,
+        their gap is `1 / 15`, and `((phaseCovariantFidelityOdd 5 : ℚ) : ℝ) ∈ lamas_linares_photon_cloning_fidelity.interval`;
+    (3) both `LamasLinaresCloningTest` and `SciarrinoPhaseCovariantTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem cloning_w20_werner_asymptotic_excess_and_phase_covariant_odd_excess_matches_derived :
+    (∀ N : ℕ, N ≠ 0 →
+      wernerUniversalFidelity N - 2 / 3 = 1 / (3 * (N : ℚ)) ∧
+      phaseCovariantFidelityOdd N - 3 / 4 = 1 / (4 * (N : ℚ)) ∧
+      phaseCovariantFidelityOdd N - wernerUniversalFidelity N =
+        ((N : ℚ) - 1) / (12 * (N : ℚ))) ∧
+    phaseCovariantFidelityOdd 5 = 4 / 5 ∧
+    wernerUniversalFidelity 5 = 11 / 15 ∧
+    phaseCovariantFidelityOdd 5 - wernerUniversalFidelity 5 = 1 / 15 ∧
+    ((phaseCovariantFidelityOdd 5 : ℚ) : ℝ) ∈ lamas_linares_photon_cloning_fidelity.interval ∧
+    TestablePrediction.isConsistent (alpha := LamasLinaresCloningTest) ∧
+    TestablePrediction.isConsistent (alpha := SciarrinoPhaseCovariantTest) := by
+  refine ⟨?_,
+    by unfold phaseCovariantFidelityOdd; norm_num,
+    by unfold wernerUniversalFidelity; norm_num,
+    by unfold phaseCovariantFidelityOdd wernerUniversalFidelity; norm_num,
+    ?_,
+    lamasLinaresCloningTest_consistent,
+    sciarrinoPhaseCovariantTest_consistent⟩
+  · intro N hN
+    have hNq : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hN
+    unfold wernerUniversalFidelity phaseCovariantFidelityOdd
+    refine ⟨by field_simp; ring, by field_simp; ring, by field_simp; ring⟩
+  · unfold phaseCovariantFidelityOdd
+    simp [Measurement.interval, lamas_linares_photon_cloning_fidelity, Set.mem_Icc]
+    norm_num
+
+/-- **Normalized experimental cloning-ceiling utilization fractions (`243/250`, `49998/50000`, `2499/2500`) and 1σ band envelopes.**
+    (1) the central fidelities divided by their exact `5 / 6` optimal ceilings equal
+        `243 / 250` (Lamas-Linares 2002), `49998 / 50000` (Cummins 2002), and `2499 / 2500` (Sciarrino 2005);
+    (2) across `v ∈ lamas_linares_photon_cloning_fidelity.interval`, `v / ((wernerUniversalFidelity 2 : ℚ) : ℝ) ∈ [24 / 25, 123 / 125]`,
+        and across `w ∈ sciarrino_1to3_phase_covariant_cloning.interval`,
+        `w - ((wernerUniversalFidelity 3 : ℚ) : ℝ) ∈ [317 / 9000, 677 / 9000]`;
+    (3) both `CumminsNMRCloningTest` and `BuzekHilleryCeilingTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem cloning_w20_experimental_fidelity_ratios_and_cummins_bh_lock_matches_derived :
+    (lamas_linares_photon_cloning_fidelity.value : ℝ) /
+      ((wernerUniversalFidelity 2 : ℚ) : ℝ) = 243 / 250 ∧
+    (cummins_nmr_cloning_fidelity.value : ℝ) /
+      ((wernerUniversalFidelity 2 : ℚ) : ℝ) = 49998 / 50000 ∧
+    (sciarrino_1to3_phase_covariant_cloning.value : ℝ) /
+      ((phaseCovariantFidelityOdd 3 : ℚ) : ℝ) = 2499 / 2500 ∧
+    (∀ v ∈ lamas_linares_photon_cloning_fidelity.interval,
+      v / ((wernerUniversalFidelity 2 : ℚ) : ℝ) ∈ Set.Icc (24 / 25 : ℝ) (123 / 125)) ∧
+    (∀ w ∈ sciarrino_1to3_phase_covariant_cloning.interval,
+      w - ((wernerUniversalFidelity 3 : ℚ) : ℝ) ∈ Set.Icc (317 / 9000 : ℝ) (677 / 9000)) ∧
+    TestablePrediction.isConsistent (alpha := CumminsNMRCloningTest) ∧
+    TestablePrediction.isConsistent (alpha := BuzekHilleryCeilingTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    cumminsNMRCloningTest_consistent,
+    buzekHilleryCeilingTest_consistent⟩
+  · rw [wernerUniversalFidelity_two]; norm_num [lamas_linares_photon_cloning_fidelity]
+  · rw [wernerUniversalFidelity_two]; norm_num [cummins_nmr_cloning_fidelity]
+  · rw [phaseCovariantFidelityOdd_three]; norm_num [sciarrino_1to3_phase_covariant_cloning]
+  · intro v hv
+    rw [wernerUniversalFidelity_two]
+    simp only [Measurement.interval, lamas_linares_photon_cloning_fidelity, Set.mem_Icc] at hv ⊢
+    push_cast at hv ⊢
+    constructor <;> linarith [hv.1, hv.2]
+  · intro w hw
+    rw [wernerUniversalFidelity_three]
+    simp only [Measurement.interval, sciarrino_1to3_phase_covariant_cloning, Set.mem_Icc] at hw ⊢
+    push_cast at hw ⊢
+    constructor <;> linarith [hw.1, hw.2]
+
 #check cloning_shrinking_marginal_and_isometry_matches_derived
 #check cloning_choi_dual_certificate_and_no_cloning_matches_derived
 #check cloning_isometry_norm_and_homogeneous_fidelity_matches_derived
 #check cloning_werner_degradation_and_phase_covariant_gap_matches_derived
+#check cloning_w20_werner_asymptotic_excess_and_phase_covariant_odd_excess_matches_derived
+#check cloning_w20_experimental_fidelity_ratios_and_cummins_bh_lock_matches_derived
 assert_pure_kernel universal_cloning_ceiling_from_channels
 assert_pure_kernel buzek_hillery_optimality_matches_derived
 assert_pure_kernel lamas_linares_below_derived_cloning_ceiling
@@ -1227,5 +1300,7 @@ assert_pure_kernel cloning_shrinking_marginal_and_isometry_matches_derived
 assert_pure_kernel cloning_choi_dual_certificate_and_no_cloning_matches_derived
 assert_pure_kernel cloning_isometry_norm_and_homogeneous_fidelity_matches_derived
 assert_pure_kernel cloning_werner_degradation_and_phase_covariant_gap_matches_derived
+assert_pure_kernel cloning_w20_werner_asymptotic_excess_and_phase_covariant_odd_excess_matches_derived
+assert_pure_kernel cloning_w20_experimental_fidelity_ratios_and_cummins_bh_lock_matches_derived
 
 end PhysProof
