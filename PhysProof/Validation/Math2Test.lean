@@ -575,6 +575,46 @@ theorem math2_w6_edge_decomposition_and_pair_duality_matches_derived :
   · rw [h2]; rfl
   · simp [etp_enumerated_laws_by_order, Nat.choose_two_right]
 
+/-- **Complete-digraph vertex-step identity `E(n+1) - E(n) = 2n`, order-4 law share (`2142/2347`), and order-5 growth factor (`9647/714`) match derived ETP enumeration.**
+    Proves that adding one equational law to an `n`-law complete implication digraph adds
+    exactly `2n` directed edges (`math2_w5_directed_edges (n + 1) - math2_w5_directed_edges n = 2 * n`),
+    that order-4 laws (`4,284`) account for `2142 / 2347 ∈ [91%, 92%]` of the `4,694` ETP laws,
+    and that the order-5-to-order-4 law growth factor is `57882 / 4284 = 9647 / 714 ∈ [13.5, 13.6]`,
+    alongside `etp_edges_are_ordered_pairs`. -/
+theorem math2_s991_digraph_step_identity_and_order_growth_matches_derived :
+    (∀ n : ℚ, math2_w5_directed_edges (n + 1) - math2_w5_directed_edges n = 2 * n) ∧
+    ((etp_enumerated_laws_by_order[4] : ℚ) / etp_equational_laws.value) = 2142 / 2347 ∧
+    (2142 / 2347 : ℚ) ∈ Set.Icc (91 / 100 : ℚ) (92 / 100) ∧
+    ((etp_enumerated_laws_by_order[5] : ℚ) / etp_enumerated_laws_by_order[4]) = 9647 / 714 ∧
+    (9647 / 714 : ℚ) ∈ Set.Icc (135 / 10 : ℚ) (136 / 10) ∧
+    math2_w5_directed_edges etp_equational_laws.value = etp_implication_edges.value := by
+  refine ⟨?_,
+          by norm_num [etp_enumerated_laws_by_order, etp_equational_laws],
+          by rw [Set.mem_Icc]; norm_num,
+          by norm_num [etp_enumerated_laws_by_order],
+          by rw [Set.mem_Icc]; norm_num,
+          etp_edges_are_ordered_pairs⟩
+  intro n
+  unfold math2_w5_directed_edges
+  ring
+
+/-- **Order-5 directed-edge expansion factors (`[152, 153]` pure, `[177, 178]` cumulative) and IGP24 census match derived complete-digraph counts.**
+    Proves that `math2_w5_directed_edges` evaluates to `3,350,268,042` on the `57,882` pure
+    order-5 laws (`∈ [152, 153] × etp_implication_edges.value`) and to `3,915,693,200` on all
+    `62,576` cumulative order-`≤ 5` laws (`∈ [177, 178] × etp_implication_edges.value`),
+    alongside `igp24_transitive_groups_degree24.value = 25000`. -/
+theorem math2_s991_order5_edge_expansion_ratio_and_igp24_matches_derived :
+    math2_w5_directed_edges (etp_enumerated_laws_by_order[5] : ℚ) = 3350268042 ∧
+    (3350268042 : ℚ) / etp_implication_edges.value ∈ Set.Icc (152 : ℚ) 153 ∧
+    math2_w5_directed_edges (etp_enumerated_laws_by_order.sum : ℚ) = 3915693200 ∧
+    (3915693200 : ℚ) / etp_implication_edges.value ∈ Set.Icc (177 : ℚ) 178 ∧
+    igp24_transitive_groups_degree24.value = 25000 := by
+  refine ⟨by norm_num [math2_w5_directed_edges, etp_enumerated_laws_by_order],
+          by rw [Set.mem_Icc]; norm_num [etp_implication_edges],
+          by norm_num [math2_w5_directed_edges, etp_enumerated_laws_by_order],
+          by rw [Set.mem_Icc]; norm_num [etp_implication_edges],
+          igp24_count_matches_slide⟩
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (etp_edges_are_ordered_pairs)
@@ -589,6 +629,8 @@ theorem math2_w6_edge_decomposition_and_pair_duality_matches_derived :
 #check (math2_w5_population_bounds_and_igp24_matches_derived)
 #check (math2_w6_catalan_tree_convolution_and_odd_orders_matches_derived)
 #check (math2_w6_edge_decomposition_and_pair_duality_matches_derived)
+#check (math2_s991_digraph_step_identity_and_order_growth_matches_derived)
+#check (math2_s991_order5_edge_expansion_ratio_and_igp24_matches_derived)
 
 /-- Regression: all three records are exact counts. -/
 example : etp_equational_laws.uncertainty = 0 ∧ etp_implication_edges.uncertainty = 0 ∧
@@ -611,6 +653,8 @@ assert_pure_kernel math2_w5_odd_order_catalan_bell_matches_derived
 assert_pure_kernel math2_w5_population_bounds_and_igp24_matches_derived
 assert_pure_kernel math2_w6_catalan_tree_convolution_and_odd_orders_matches_derived
 assert_pure_kernel math2_w6_edge_decomposition_and_pair_duality_matches_derived
+assert_pure_kernel math2_s991_digraph_step_identity_and_order_growth_matches_derived
+assert_pure_kernel math2_s991_order5_edge_expansion_ratio_and_igp24_matches_derived
 
 end PhysProof
 
@@ -630,6 +674,8 @@ assert_no_sorry math2_w5_odd_order_catalan_bell_matches_derived
 assert_no_sorry math2_w5_population_bounds_and_igp24_matches_derived
 assert_no_sorry math2_w6_catalan_tree_convolution_and_odd_orders_matches_derived
 assert_no_sorry math2_w6_edge_decomposition_and_pair_duality_matches_derived
+assert_no_sorry math2_s991_digraph_step_identity_and_order_growth_matches_derived
+assert_no_sorry math2_s991_order5_edge_expansion_ratio_and_igp24_matches_derived
 assert_pure_kernel etp_edges_are_ordered_pairs
 assert_pure_kernel etp_over_22_million
 assert_pure_kernel igp24_count_matches_slide
@@ -643,6 +689,8 @@ assert_pure_kernel math2_w5_odd_order_catalan_bell_matches_derived
 assert_pure_kernel math2_w5_population_bounds_and_igp24_matches_derived
 assert_pure_kernel math2_w6_catalan_tree_convolution_and_odd_orders_matches_derived
 assert_pure_kernel math2_w6_edge_decomposition_and_pair_duality_matches_derived
+assert_pure_kernel math2_s991_digraph_step_identity_and_order_growth_matches_derived
+assert_pure_kernel math2_s991_order5_edge_expansion_ratio_and_igp24_matches_derived
 end PhysProof
 -- ============================================================
 

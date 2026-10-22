@@ -468,6 +468,55 @@ theorem cow_s987_energy_fraction_and_benchmark_offset_matches_derived :
   · rw [Set.mem_Icc]
     norm_num [cow_neutron_phase_ratio, speedCorrection]
 
+/-- **COW area-scaling linearity and 9σ weak-EP statistical enclosure match derived phase model.**
+    Proves that the COW gravitational phase shift `wavelengthPhase mi mg g (k * area) wavelength h`
+    scales linearly with effective enclosed interferometer area `k * area`, while the
+    weak-EP value `1` lies outside the `1σ` statistical interval (`8σ` deficit
+    `(1 - 0.992) = 8 × 0.001`) yet is enclosed within the `9σ` statistical interval
+    `[0.983, 1.001]` and the `1%` systematic envelope of `CowNeutronPhaseTest`. -/
+theorem cow_s991_area_scaling_and_9sigma_enclosure_matches_derived :
+    (∀ mi mg g k area wavelength h : ℝ,
+      wavelengthPhase mi mg g (k * area) wavelength h =
+        k * wavelengthPhase mi mg g area wavelength h) ∧
+    (1 : ℝ) ∉ cow_neutron_phase_ratio.interval ∧
+    (1 : ℝ) - cow_neutron_phase_ratio.value = 8 * cow_neutron_phase_ratio.uncertainty ∧
+    (1 : ℝ) ∈ Set.Icc
+      ((cow_neutron_phase_ratio.value : ℝ) - 9 * cow_neutron_phase_ratio.uncertainty)
+      ((cow_neutron_phase_ratio.value : ℝ) + 9 * cow_neutron_phase_ratio.uncertainty) ∧
+    TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) := by
+  refine ⟨?_, ep_prediction_not_mem_cow_1sigma, cow_deficit_eq_eight_sigma, ?_,
+          cowNeutronPhaseTest_consistent⟩
+  · intro mi mg g k area wavelength h
+    unfold wavelengthPhase
+    ring
+  · rw [Set.mem_Icc]
+    norm_num [cow_neutron_phase_ratio]
+
+/-- **Kinematic speed-correction fractional excess and energy-fraction bracket match derived COW kinematics.**
+    Proves the exact identity `speedCorrection v u - 1 = (v - u) / (v + u)` for
+    `v + u ≠ 0`, evaluates the fractional speed-correction excess at the thermal-neutron
+    benchmark `(v, u) = (2001, 2000)` m/s to `1 / 4001 ∈ [2 × 10⁻⁴, 3 × 10⁻⁴]`, and
+    brackets the corresponding gravitational potential-to-kinetic energy fraction
+    `energyFraction 2001 2000 = 4001 / 4004001 ∈ [9 × 10⁻⁴, 10⁻³]` alongside
+    `CowNeutronPhaseTest` consistency. -/
+theorem cow_s991_speed_correction_algebra_and_ep_band_matches_derived :
+    (∀ v u : ℝ, v + u ≠ 0 → speedCorrection v u - 1 = (v - u) / (v + u)) ∧
+    speedCorrection 2001 2000 - 1 = 1 / 4001 ∧
+    (1 / 4001 : ℝ) ∈ Set.Icc (2 / 10000 : ℝ) (3 / 10000) ∧
+    energyFraction 2001 2000 = 4001 / 4004001 ∧
+    energyFraction 2001 2000 ∈ Set.Icc (9 / 10000 : ℝ) (1 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) := by
+  refine ⟨?_,
+          by norm_num [speedCorrection],
+          by rw [Set.mem_Icc]; norm_num,
+          by norm_num [energyFraction],
+          by rw [Set.mem_Icc]; norm_num [energyFraction],
+          cowNeutronPhaseTest_consistent⟩
+  intro v u hvu
+  unfold speedCorrection
+  rw [div_sub_one hvu]
+  ring
+
 #check cow_mass_ratio_mem_of_phase_model
 #check cow_mass_ratio_sensitivity_envelope
 #check cow_ep_requires_negative_offset
@@ -479,6 +528,8 @@ theorem cow_s987_energy_fraction_and_benchmark_offset_matches_derived :
 #check cow_w6_two_wavelength_difference_matches_derived
 #check cow_s987_tilt_reversal_offset_cancellation_matches_derived
 #check cow_s987_energy_fraction_and_benchmark_offset_matches_derived
+#check cow_s991_area_scaling_and_9sigma_enclosure_matches_derived
+#check cow_s991_speed_correction_algebra_and_ep_band_matches_derived
 
 example : (1 : ℝ) ∈ Set.Icc ((981 : ℝ) / 1001) (1003 / 1000) := by norm_num
 
@@ -495,5 +546,7 @@ assert_pure_kernel cow_w6_phase_model_offset_and_deficit_matches_derived
 assert_pure_kernel cow_w6_two_wavelength_difference_matches_derived
 assert_pure_kernel cow_s987_tilt_reversal_offset_cancellation_matches_derived
 assert_pure_kernel cow_s987_energy_fraction_and_benchmark_offset_matches_derived
+assert_pure_kernel cow_s991_area_scaling_and_9sigma_enclosure_matches_derived
+assert_pure_kernel cow_s991_speed_correction_algebra_and_ep_band_matches_derived
 
 end PhysProof

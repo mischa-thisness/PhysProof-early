@@ -646,6 +646,61 @@ theorem pgr_s987_hulse_taylor_and_gw_lighttravel_matches_derived :
   rw [abs_le]
   constructor <;> linarith [hv.1, hv.2]
 
+/-- **PPN Shapiro–perihelion parameter inversion and Cassini–LLR 1σ interval inclusion match derived PPN algebra.**
+    Proves the exact linear-inversion identities reconstructing `γ = 2 * ppnShapiroFactor (γ - 1) - 1`
+    and `β = 4 * ppnShapiroFactor (γ - 1) - 3 * pgr_w5_perihelionFactor γ β` from the Shapiro
+    time-delay and perihelion-precession factors, proves that the Cassini `ppn_gamma` 1σ interval
+    `[0.999998, 1.000044]` is strictly contained in the Lunar Laser Ranging `ppn_beta` 1σ interval
+    `[0.999963, 1.000119]`, and confirms `PPNGammaTest` and `PPNBetaTest` consistency. -/
+theorem pgr_s991_shapiro_perihelion_inversion_and_overlap_matches_derived :
+    (∀ γ : ℚ, 2 * ppnShapiroFactor (γ - 1) - 1 = γ) ∧
+    (∀ γ β : ℚ,
+      4 * ppnShapiroFactor (γ - 1) - 3 * pgr_w5_perihelionFactor γ β = β) ∧
+    ppn_gamma.interval ⊆ ppn_beta.interval ∧
+    TestablePrediction.isConsistent (alpha := PPNGammaTest) ∧
+    TestablePrediction.isConsistent (alpha := PPNBetaTest) := by
+  refine ⟨?_, ?_, ?_, ppnGammaTest_consistent, ppnBetaTest_consistent⟩
+  · intro γ
+    unfold ppnShapiroFactor
+    ring
+  · intro γ β
+    unfold ppnShapiroFactor pgr_w5_perihelionFactor
+    ring
+  · intro x hx
+    rw [Measurement.interval, Set.mem_Icc] at hx ⊢
+    simp only [ppn_gamma, ppn_beta] at hx ⊢
+    norm_num at hx ⊢
+    constructor <;> linarith [hx.1, hx.2]
+
+/-- **GW170817 prompt-lag upper fractional speed bound, lag-asymmetry ratio, and Hulse–Taylor 1σ band match derived GR propagation.**
+    Proves that the Abbott et al. (2017) zero-intrinsic-delay arrival lag `Δt = +1.74` s at
+    `D = 26` Mpc bounds the upper fractional speed deviation `pgr_s987_gwFractionalSpeedBound (174 / 100) (26 * 30857 * 10 ^ 18)`
+    within `[6 × 10⁻¹⁶, 7 × 10⁻¹⁶]` (`+6.50 × 10⁻¹⁶`, compared to the `7 × 10⁻¹⁶` paper ceiling),
+    proves the distance-independent lag-asymmetry ratio `(10 - 1.74) / 1.74 = 413 / 87`, and encloses
+    every Hulse–Taylor `1σ` reading in `[0.996, 1]` alongside `HulseTaylorTest` and `GWSpeedTest` consistency. -/
+theorem pgr_s991_gw_upper_lag_and_quadrupole_band_matches_derived :
+    pgr_s987_gwFractionalSpeedBound (174 / 100) (26 * 30857 * 10 ^ 18) ∈
+      Set.Icc (6 / 10 ^ 16 : ℚ) (7 / 10 ^ 16) ∧
+    (∀ D : ℚ, D ≠ 0 →
+      pgr_s987_gwFractionalSpeedBound (10 - 174 / 100) D /
+        pgr_s987_gwFractionalSpeedBound (174 / 100) D = 413 / 87) ∧
+    (∀ x ∈ hulse_taylor_ratio.interval, x ∈ Set.Icc (996 / 1000 : ℝ) 1) ∧
+    TestablePrediction.isConsistent (alpha := HulseTaylorTest) ∧
+    TestablePrediction.isConsistent (alpha := GWSpeedTest) := by
+  refine ⟨by rw [Set.mem_Icc]; norm_num [pgr_s987_gwFractionalSpeedBound],
+          ?_, ?_, hulseTaylorTest_consistent, gwSpeedTest_consistent⟩
+  · intro D hD
+    unfold pgr_s987_gwFractionalSpeedBound
+    have hc : (299792458 : ℚ) ≠ 0 := by norm_num
+    field_simp [hD, hc]
+    norm_num
+  · intro x hx
+    rw [Measurement.interval, Set.mem_Icc] at hx
+    simp only [hulse_taylor_ratio] at hx
+    norm_num at hx
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hx.1, hx.2]
+
 example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
   pgr_w5_nordtvedt_ppn_matches_derived.1
 
@@ -660,6 +715,8 @@ example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
 #check pgr_w5_perihelion_and_gw_speed_matches_derived
 #check pgr_s987_ppn_syzygy_and_sep_beta_matches_derived
 #check pgr_s987_hulse_taylor_and_gw_lighttravel_matches_derived
+#check pgr_s991_shapiro_perihelion_inversion_and_overlap_matches_derived
+#check pgr_s991_gw_upper_lag_and_quadrupole_band_matches_derived
 
 assert_pure_kernel cassini_ppn_null_matches_derived
 assert_pure_kernel cassini_shapiro_factor_matches_derived
@@ -667,5 +724,7 @@ assert_pure_kernel pgr_w5_nordtvedt_ppn_matches_derived
 assert_pure_kernel pgr_w5_perihelion_and_gw_speed_matches_derived
 assert_pure_kernel pgr_s987_ppn_syzygy_and_sep_beta_matches_derived
 assert_pure_kernel pgr_s987_hulse_taylor_and_gw_lighttravel_matches_derived
+assert_pure_kernel pgr_s991_shapiro_perihelion_inversion_and_overlap_matches_derived
+assert_pure_kernel pgr_s991_gw_upper_lag_and_quadrupole_band_matches_derived
 
 end PhysProof
