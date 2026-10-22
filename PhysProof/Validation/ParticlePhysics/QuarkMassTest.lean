@@ -791,6 +791,71 @@ theorem qmass_w9_neutron_qcd_binding_and_isospin_asymmetry_matches_derived :
   · simp only [charm_quark_mass, strange_quark_mass, Set.mem_Icc]
     constructor <;> norm_num
 
+/-- **Derived light-quark isospin asymmetry `(m_d - m_u) / (m_u + m_d) = 127 / 343`
+    and strange-to-down mass ratio `m_s / m_d ∈ [19.8, 19.9]`.**
+    Proves the rational identity relating `(quark_mass_isospinRatio m_u m_d - 1) / (quark_mass_isospinRatio m_u m_d + 1)`
+    to `(m_d - m_u) / (m_u + m_d) = 127 / 343`, brackets `m_s / m_d` in `[19.8, 19.9]`,
+    and conjoins `UpQuarkMassTest`, `DownQuarkMassTest`, and `StrangeQuarkMassTest` consistency. -/
+theorem qmass_w14_isospin_asymmetry_and_chiral_ratio_identity_matches_derived :
+    (quark_mass_isospinRatio up_quark_mass.value down_quark_mass.value - 1) /
+      (quark_mass_isospinRatio up_quark_mass.value down_quark_mass.value + 1) =
+      ((down_quark_mass.value : ℝ) - up_quark_mass.value) /
+        (up_quark_mass.value + down_quark_mass.value) ∧
+    ((down_quark_mass.value : ℝ) - up_quark_mass.value) /
+      (up_quark_mass.value + down_quark_mass.value) = 127 / 343 ∧
+    (strange_quark_mass.value : ℝ) / down_quark_mass.value ∈
+      Set.Icc (198 / 10 : ℝ) (199 / 10) ∧
+    TestablePrediction.isConsistent (alpha := UpQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := DownQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := StrangeQuarkMassTest) := by
+  refine ⟨?_, ?_, ?_,
+    upQuarkMassTest_consistent, downQuarkMassTest_consistent,
+    strangeQuarkMassTest_consistent⟩
+  · unfold quark_mass_isospinRatio
+    simp only [up_quark_mass, down_quark_mass]
+    norm_num
+  · simp only [up_quark_mass, down_quark_mass]
+    norm_num
+  · simp only [strange_quark_mass, down_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- **Derived HQET static-limit relative binding offsets `(M_{Q Q̄} - 2 m_Q) / (2 m_Q)`
+    for `J/ψ` (`[0.21, 0.22]`) and `Υ(1S)` (`[0.13, 0.14]`).**
+    Proves the exact identities `qmass_w5_hqetQuarkoniumRatio M m_Q - 1 = (M - 2000 m_Q) / (2000 m_Q)`
+    for charmonium and bottomonium, brackets the relative excess above `2 m_Q` in
+    `[0.13, 0.14]` for `Υ(1S)` and `[0.21, 0.22]` for `J/ψ`, and conjoins
+    `CharmQuarkMassTest`, `BottomQuarkMassTest`, `JpsiMassTest`, and `UpsilonMassTest` consistency. -/
+theorem qmass_w14_heavy_quarkonium_binding_offsets_matches_derived :
+    qmass_w5_hqetQuarkoniumRatio jpsi_mass.value charm_quark_mass.value - 1 =
+      ((jpsi_mass.value : ℝ) - 2000 * charm_quark_mass.value) /
+        (2000 * charm_quark_mass.value) ∧
+    qmass_w5_hqetQuarkoniumRatio upsilon_mass.value bottom_quark_mass.value - 1 =
+      ((upsilon_mass.value : ℝ) - 2000 * bottom_quark_mass.value) /
+        (2000 * bottom_quark_mass.value) ∧
+    qmass_w5_hqetQuarkoniumRatio upsilon_mass.value bottom_quark_mass.value - 1 ∈
+      Set.Icc (13 / 100 : ℝ) (14 / 100) ∧
+    qmass_w5_hqetQuarkoniumRatio jpsi_mass.value charm_quark_mass.value - 1 ∈
+      Set.Icc (21 / 100 : ℝ) (22 / 100) ∧
+    TestablePrediction.isConsistent (alpha := CharmQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BottomQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := JpsiMassTest) ∧
+    TestablePrediction.isConsistent (alpha := UpsilonMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    charmQuarkMassTest_consistent, bottomQuarkMassTest_consistent,
+    jpsiMassTest_consistent, upsilonMassTest_consistent⟩
+  · unfold qmass_w5_hqetQuarkoniumRatio
+    simp only [jpsi_mass, charm_quark_mass]
+    norm_num
+  · unfold qmass_w5_hqetQuarkoniumRatio
+    simp only [upsilon_mass, bottom_quark_mass]
+    norm_num
+  · unfold qmass_w5_hqetQuarkoniumRatio
+    simp only [upsilon_mass, bottom_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold qmass_w5_hqetQuarkoniumRatio
+    simp only [jpsi_mass, charm_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+
 #check qmass_w5_protonValenceMass
 #check qmass_w5_neutronValenceMass
 #check qmass_w5_qcdBindingFraction
@@ -801,6 +866,8 @@ theorem qmass_w9_neutron_qcd_binding_and_isospin_asymmetry_matches_derived :
 #check qmass_w9_gmorCondensateB0
 #check qmass_w9_gell_mann_oakes_renner_condensate_scale_matches_derived
 #check qmass_w9_neutron_qcd_binding_and_isospin_asymmetry_matches_derived
+#check qmass_w14_isospin_asymmetry_and_chiral_ratio_identity_matches_derived
+#check qmass_w14_heavy_quarkonium_binding_offsets_matches_derived
 example :
     qmass_w5_protonValenceMass up_quark_mass.value down_quark_mass.value = 902 / 100 :=
   qmass_w5_proton_valence_qcd_binding_matches_derived.1
@@ -812,5 +879,7 @@ assert_pure_kernel qmass_w5_proton_valence_qcd_binding_matches_derived
 assert_pure_kernel qmass_w5_hqet_quarkonium_and_leutwyler_ellipse_matches_derived
 assert_pure_kernel qmass_w9_gell_mann_oakes_renner_condensate_scale_matches_derived
 assert_pure_kernel qmass_w9_neutron_qcd_binding_and_isospin_asymmetry_matches_derived
+assert_pure_kernel qmass_w14_isospin_asymmetry_and_chiral_ratio_identity_matches_derived
+assert_pure_kernel qmass_w14_heavy_quarkonium_binding_offsets_matches_derived
 
 end PhysProof

@@ -387,6 +387,65 @@ theorem hrecoil_enc_w9_transition12_and_6p_splitting_matches_derived (x rho : �
   · linarith [h3.1, h4.2]
   · linarith [h3.2, h4.1]
 
+/-- On `couplingBox x` and `massRatioBox rho`, locks the reduced-mass partition of
+    unity `reducedMass rho + 1 / (1 + rho) = 1`, encloses `reducedMass rho` in
+    `[183615267 / 183715267, 183615268 / 183715268]`, and encloses the `6P`
+    centroid binding `(binding x rho 5 1 + 2 * binding x rho 4 2) / 3` in
+    `[20833433493376609 / (15 * 10 ^ 17), 41666866986758169 / (3 * 10 ^ 18)]`. -/
+theorem hrecoil_enc_w14_reduced_mass_and_6p_centroid_binding_matches_derived (x rho : ℝ)
+    (hx : CoulombDirac.couplingBox x) (hr : massRatioBox rho) :
+    reducedMass rho + 1 / (1 + rho) = 1 ∧
+    (183615267 / 183715267 : ℝ) ≤ reducedMass rho ∧
+    reducedMass rho ≤ (183615268 / 183715268 : ℝ) ∧
+    (20833433493376609 / 1500000000000000000 : ℝ) ≤
+      (binding x rho 5 1 + 2 * binding x rho 4 2) / 3 ∧
+    (binding x rho 5 1 + 2 * binding x rho 4 2) / 3 ≤
+      (41666866986758169 / 3000000000000000000 : ℝ) := by
+  have h3 := sixP1_binding_bounds hx hr
+  have h4 := sixP3_binding_bounds hx hr
+  have h1r_pos : 0 < 1 + rho := by linarith [hr.1]
+  have h1r_ne : 1 + rho ≠ 0 := ne_of_gt h1r_pos
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · unfold reducedMass
+    field_simp [h1r_ne]
+    ring
+  · unfold reducedMass
+    exact (le_div_iff₀ h1r_pos).2 (by linarith [hr.1])
+  · unfold reducedMass
+    exact (div_le_iff₀ h1r_pos).2 (by linarith [hr.2])
+  · linarith [h3.1, h4.1]
+  · linarith [h3.2, h4.2]
+
+/-- On `couplingBox x` and `massRatioBox rho`, locks the Ritz additive identity
+    relating the `1S–6P` centroid binding difference to `transition12 x rho + transition26 x rho`
+    and `(1 + transitionRatio x rho) * transition12 x rho`, and encloses the combined
+    `1S–6P` scaled transition in
+    `[729176556832871229 / (15 * 10 ^ 17), 729176556834055163 / (15 * 10 ^ 17)]`. -/
+theorem hrecoil_enc_w14_1s_6p_transition_and_ritz_sum_matches_derived (x rho : ℝ)
+    (hx : CoulombDirac.couplingBox x) (hr : massRatioBox rho) :
+    binding x rho 0 1 - (binding x rho 5 1 + 2 * binding x rho 4 2) / 3 =
+      transition12 x rho + transition26 x rho ∧
+    transition12 x rho + transition26 x rho =
+      (1 + transitionRatio x rho) * transition12 x rho ∧
+    (729176556832871229 / 1500000000000000000 : ℝ) ≤
+      transition12 x rho + transition26 x rho ∧
+    transition12 x rho + transition26 x rho ≤
+      (729176556834055163 / 1500000000000000000 : ℝ) := by
+  have h1 := oneS_binding_bounds hx hr
+  have h3 := sixP1_binding_bounds hx hr
+  have h4 := sixP3_binding_bounds hx hr
+  have hr_pos : 0 < rho := by linarith [hr.1]
+  have h12_ne : transition12 x rho ≠ 0 := ne_of_gt (transition12_pos hx hr_pos)
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold transition12 transition26
+    ring
+  · unfold transitionRatio
+    field_simp [h12_ne]
+  · dsimp [transition12, transition26]
+    linarith [h1.1, h3.2, h4.2]
+  · dsimp [transition12, transition26]
+    linarith [h1.2, h3.1, h4.1]
+
 #check transitionRatio_lt_dirac
 #check transitionRatio_bounds
 #check displayed_transition12_matches_derived
@@ -395,6 +454,8 @@ theorem hrecoil_enc_w9_transition12_and_6p_splitting_matches_derived (x rho : �
 #check hrecoil_enc_w6_constructed_levels_recoil_matches_derived
 #check hrecoil_enc_w9_displayed_transition26_bounds_matches_derived
 #check hrecoil_enc_w9_transition12_and_6p_splitting_matches_derived
+#check hrecoil_enc_w14_reduced_mass_and_6p_centroid_binding_matches_derived
+#check hrecoil_enc_w14_1s_6p_transition_and_ritz_sum_matches_derived
 example : massRatioBox (1836152673426 / 1000000000 : ℝ) := by norm_num [massRatioBox]
 assert_pure_kernel transitionRatio_lt_dirac
 assert_pure_kernel transitionRatio_bounds
@@ -405,4 +466,6 @@ assert_pure_kernel hrecoil_enc_w6_ratio_shift_bounds_matches_derived
 assert_pure_kernel hrecoil_enc_w6_constructed_levels_recoil_matches_derived
 assert_pure_kernel hrecoil_enc_w9_displayed_transition26_bounds_matches_derived
 assert_pure_kernel hrecoil_enc_w9_transition12_and_6p_splitting_matches_derived
+assert_pure_kernel hrecoil_enc_w14_reduced_mass_and_6p_centroid_binding_matches_derived
+assert_pure_kernel hrecoil_enc_w14_1s_6p_transition_and_ritz_sum_matches_derived
 end PhysProof.CoulombFiniteMass
