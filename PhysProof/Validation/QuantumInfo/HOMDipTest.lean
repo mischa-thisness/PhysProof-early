@@ -753,6 +753,74 @@ theorem hom_s990_polarization_endpoints_and_ceiling_margins_matches_derived :
 #check hom_s990_polarization_endpoints_and_ceiling_margins_matches_derived
 assert_pure_kernel hom_s990_polarization_endpoints_and_ceiling_margins_matches_derived
 
+/-- **Unitary beam-splitter probability identities and `2:1` (`t² = 2/3, r² = 1/3`) visibility inside HOM 1987
+    (`hom_s994_two_thirds_splitting_and_unitary_conservation_matches_derived`):**
+    1. For every lossless beam splitter (`t² + r² = 1`), `homDistinguishableProb t r = 1 - 2 * t² * r²`
+       and `homCoincidenceProb t r = 1 - 4 * t² * r²`;
+    2. At a `2:1` splitting ratio (`t² = 2 / 3`, `r² = 1 / 3`), `homDistinguishableProb t r = 5 / 9`,
+       `homCoincidenceProb t r = 1 / 9`, and `homVisibility t r = 4 / 5`, which lies inside
+       `hom_dip_hom_1987.interval` (`[0.78, 0.88]`), paired with `HOMDipTest` consistency. -/
+theorem hom_s994_two_thirds_splitting_and_unitary_conservation_matches_derived :
+    (∀ t r : ℝ, t ^ 2 + r ^ 2 = 1 →
+      homDistinguishableProb t r = 1 - 2 * t ^ 2 * r ^ 2 ∧
+      homCoincidenceProb t r = 1 - 4 * t ^ 2 * r ^ 2) ∧
+    (∀ t r : ℝ, t ^ 2 = 2 / 3 → r ^ 2 = 1 / 3 →
+      homVisibility t r = 4 / 5 ∧
+      homVisibility t r ∈ hom_dip_hom_1987.interval) ∧
+    TestablePrediction.isConsistent (alpha := HOMDipTest) := by
+  refine ⟨?_, ?_, homDipTest_consistent⟩
+  · intro t r htr
+    unfold homDistinguishableProb homCoincidenceProb
+    have h1 : (t ^ 2 + r ^ 2) ^ 2 = 1 := by rw [htr]; ring
+    constructor <;> linarith
+  · intro t r ht hr
+    have hV : homVisibility t r = 4 / 5 := by
+      unfold homVisibility homDistinguishableProb homCoincidenceProb
+      have hdiff : r ^ 2 - t ^ 2 = -1 / 3 := by linarith
+      have hsq : (r ^ 2 - t ^ 2) ^ 2 = 1 / 9 := by rw [hdiff]; norm_num
+      have hd : t ^ 4 + r ^ 4 = 5 / 9 := by
+        calc t ^ 4 + r ^ 4 = (t ^ 2) ^ 2 + (r ^ 2) ^ 2 := by ring
+          _ = (2 / 3) ^ 2 + (1 / 3) ^ 2 := by rw [ht, hr]
+          _ = 5 / 9 := by norm_num
+      rw [hsq, hd]
+      norm_num
+    refine ⟨hV, ?_⟩
+    rw [hV]
+    simp [Measurement.interval, hom_dip_hom_1987, Set.mem_Icc]
+    norm_num
+
+#check hom_s994_two_thirds_splitting_and_unitary_conservation_matches_derived
+assert_pure_kernel hom_s994_two_thirds_splitting_and_unitary_conservation_matches_derived
+
+/-- **45-degree polarization superposition (`|a|² = 1/2`) hits the Fearn–Loudon ceiling and inter-era 1σ gap
+    (`hom_s994_equal_superposition_polarization_and_era_gap_matches_derived`):**
+    1. Whenever `Complex.normSq a = 1 / 2` and `Complex.normSq b = 1 / 2` (`45°` polarization mismatch),
+       the derived two-mode polarization visibility equals `(hom_classical_ceiling.value : ℝ) = 1 / 2`;
+    2. The inter-era 1σ separation between modern on-chip sources (`hom_dip_on_chip_modern`, lower edge `0.98`)
+       and the 1987 Hong–Ou–Mandel bulk-crystal dip (`hom_dip_hom_1987`, upper edge `0.88`) equals `10 / 100`;
+    3. Both `HOMDipModernTest` and `HOMClassicalCeilingTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem hom_s994_equal_superposition_polarization_and_era_gap_matches_derived :
+    (∀ a b : ℂ, Complex.normSq a = 1 / 2 → Complex.normSq b = 1 / 2 →
+      1 - polarizedCoincidence
+          (evolvePolarized balancedAmplitude balancedAmplitude
+            (polarizedInput balancedAmplitude a b)) /
+        homDistinguishableProb balancedAmplitude balancedAmplitude =
+        (hom_classical_ceiling.value : ℝ)) ∧
+    ((hom_dip_on_chip_modern.value : ℝ) - hom_dip_on_chip_modern.uncertainty) -
+      ((hom_dip_hom_1987.value : ℝ) + hom_dip_hom_1987.uncertainty) = 10 / 100 ∧
+    TestablePrediction.isConsistent (alpha := HOMDipModernTest) ∧
+    TestablePrediction.isConsistent (alpha := HOMClassicalCeilingTest) := by
+  refine ⟨?_, ?_, homDipModernTest_consistent, homClassicalCeilingTest_consistent⟩
+  · intro a b ha hb
+    have hnorm : Complex.normSq a + Complex.normSq b = 1 := by linarith
+    rw [hom_polarization_visibility_matches_derived a b hnorm, ha]
+    simp [hom_classical_ceiling]
+  · simp [hom_dip_on_chip_modern, hom_dip_hom_1987]
+    norm_num
+
+#check hom_s994_equal_superposition_polarization_and_era_gap_matches_derived
+assert_pure_kernel hom_s994_equal_superposition_polarization_and_era_gap_matches_derived
+
 end PhysProof
 
 assert_pure_kernel PhysProof.homCoincidenceProb_matches_state_derived
