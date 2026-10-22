@@ -332,6 +332,100 @@ theorem qd_ro_w4_heterogeneous_confused_readout_and_retention_matches_derived :
     norm_num [biasedRetention]
     ring
 
+/-- Quantifies the exact readout shift `(1 - 2 * f) / 100` induced by `onePercent` classical
+confusion on `(intervalEnsemble f hf).toDensity` for every `f ∈ qdPhotonicBranchingFidelityB.interval`,
+proves the resulting bilateral readout band `34751 / 50000 ≤ yesProbability ... ≤ 35143 / 50000`
+and central value `34947 / 50000` at `qdPhotonicBranchingFidelityB.value`, and pairs with
+`TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB)`. -/
+theorem qd_ro_w15_confused_interval_shift_and_band_matches_derived :
+    (∀ f ∈ qdPhotonicBranchingFidelityB.interval,
+      ∀ hf : f ∈ qdPhotonicBranchingFidelityB.interval,
+        yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+          (intervalEnsemble f hf).toDensity - f = (1 - 2 * f) / 100 ∧
+        (34751 / 50000 : ℝ) ≤
+          yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+            (intervalEnsemble f hf).toDensity ∧
+        yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+          (intervalEnsemble f hf).toDensity ≤ 35143 / 50000) ∧
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ) qd_den_w7_centerMem).toDensity =
+      34947 / 50000 ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  refine ⟨?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · intro f _ hf
+    have haff := (qd_ro_w7_affine_confused_interval_readout_matches_derived f hf).1
+    have hf_mem := hf
+    rw [Measurement.interval, Set.mem_Icc] at hf_mem
+    simp only [qdPhotonicBranchingFidelityB] at hf_mem
+    push_cast at hf_mem
+    refine ⟨?_, ?_, ?_⟩
+    · rw [haff]
+      ring
+    · rw [haff]
+      linarith [hf_mem.1]
+    · rw [haff]
+      linarith [hf_mem.2]
+  · rw [(qd_ro_w7_affine_confused_interval_readout_matches_derived _ qd_den_w7_centerMem).1]
+    norm_num [qdPhotonicBranchingFidelityB]
+
+/-- Derives the exact three-outcome probabilities (`some true`, `some false`, `none`) and their
+conservation identity (`= 1`) for the lossy detector `lossy (targetPOVM targetB targetB_norm) biasedRetention`
+on `boundaryDensity`, together with strict rational bounds `4/5 < retention ... < 82/100` and
+membership in `TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB`. -/
+theorem qd_ro_w15_lossy_outcome_decomposition_and_retention_bracket_matches_derived :
+    (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure boundaryDensity
+      (some true) : ℝ)) = (45 + 9 * Real.sqrt 5) / 80 ∧
+    (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure boundaryDensity
+      (some false) : ℝ)) = (3 - Real.sqrt 5) / 800 ∧
+    (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure boundaryDensity
+      none : ℝ)) = (347 - 89 * Real.sqrt 5) / 800 ∧
+    (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure boundaryDensity
+      (some true) : ℝ)) +
+    (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure boundaryDensity
+      (some false) : ℝ)) +
+    (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure boundaryDensity
+      none : ℝ)) = 1 ∧
+    (4 / 5 : ℝ) < retention (targetPOVM targetB targetB_norm) boundaryDensity biasedRetention ∧
+    retention (targetPOVM targetB targetB_norm) boundaryDensity biasedRetention < 82 / 100 ∧
+    retention (targetPOVM targetB targetB_norm) boundaryDensity biasedRetention ∈
+      TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB := by
+  have hc : yesProbability (targetPOVM targetB targetB_norm) boundaryDensity = cutCeiling :=
+    boundary_acceptance
+  have hst :
+      (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure boundaryDensity
+        (some true) : ℝ)) = (45 + 9 * Real.sqrt 5) / 80 := by
+    rw [loss_yes, hc]
+    unfold cutCeiling
+    norm_num [biasedRetention]
+    ring
+  have hsf :
+      (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure boundaryDensity
+        (some false) : ℝ)) = (3 - Real.sqrt 5) / 800 := by
+    rw [loss_no, hc]
+    unfold cutCeiling
+    norm_num [biasedRetention]
+    ring
+  have hnone :
+      (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure boundaryDensity
+        none : ℝ)) = (347 - 89 * Real.sqrt 5) / 800 := by
+    rw [loss_discard, hc]
+    unfold cutCeiling
+    norm_num [biasedRetention]
+    ring
+  have hret := qd_ro_w4_heterogeneous_confused_readout_and_retention_matches_derived.2.2.2
+  have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+  refine ⟨hst, hsf, hnone, ?_, ?_, ?_, ?_⟩
+  · rw [hst, hsf, hnone]
+    ring
+  · rw [hret]
+    nlinarith [Real.sqrt_nonneg 5]
+  · rw [hret]
+    nlinarith [Real.sqrt_nonneg 5]
+  · rw [hret]
+    change (453 + 89 * Real.sqrt 5) / 800 ∈ Set.Icc (1 / 2 : ℝ) 1
+    rw [Set.mem_Icc]
+    constructor <;> nlinarith [Real.sqrt_nonneg 5]
+
 #check one_percent_false_positive
 #check selection_false_positive_control
 #check qd_noisy_readout_separation_matches_derived
@@ -340,6 +434,8 @@ theorem qd_ro_w4_heterogeneous_confused_readout_and_retention_matches_derived :
 #check qd_ro_w7_retained_bias_and_loss_outcomes_matches_derived
 #check qd_ro_w4_boundary_attains_sharp_confused_null_matches_derived
 #check qd_ro_w4_heterogeneous_confused_readout_and_retention_matches_derived
+#check qd_ro_w15_confused_interval_shift_and_band_matches_derived
+#check qd_ro_w15_lossy_outcome_decomposition_and_retention_bracket_matches_derived
 example : cutCeiling < (99 / 100 : ℝ) :=
   qd_ro_w7_retained_bias_and_loss_outcomes_matches_derived.2.1
 assert_pure_kernel one_percent_uniform
@@ -358,4 +454,6 @@ assert_pure_kernel qd_ro_w7_affine_confused_interval_readout_matches_derived
 assert_pure_kernel qd_ro_w7_retained_bias_and_loss_outcomes_matches_derived
 assert_pure_kernel qd_ro_w4_boundary_attains_sharp_confused_null_matches_derived
 assert_pure_kernel qd_ro_w4_heterogeneous_confused_readout_and_retention_matches_derived
+assert_pure_kernel qd_ro_w15_confused_interval_shift_and_band_matches_derived
+assert_pure_kernel qd_ro_w15_lossy_outcome_decomposition_and_retention_bracket_matches_derived
 end PhysProof.Validation.QDReadoutBridge

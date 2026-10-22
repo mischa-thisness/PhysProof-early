@@ -607,10 +607,74 @@ theorem qd_w4_unbalanced_and_nonorthogonal_schmidt_controls_matches_derived :
   simp [qdPhotonicBranchingFidelityB, qdPhotonicBranchingFidelityA]
   norm_num
 
+/-- Quantifies the two-sided biseparable-witness excess
+`357/1000 ≤ a - ‖halfAmplitude‖^2 ≤ 361/1000` for every
+`a ∈ qdPhotonicBranchingFidelityA.interval`, the inter-setting fidelity separation
+`3/20 ≤ a - b ≤ 41/250` between Settings A and B, and the pointer-coherence suppression gap
+`9/1000 ≤ cB - cA ≤ 29/1000` between `qdPhotonicPointerCoherenceB.interval` and
+`qdPhotonicPointerCoherenceA.interval`. -/
+theorem qd_w15_settingA_biseparable_excess_and_coherence_gap_matches_derived :
+    (∀ a ∈ qdPhotonicBranchingFidelityA.interval,
+      357 / 1000 ≤ a - ‖GHZFidelityWitness.halfAmplitude‖ ^ 2 ∧
+      a - ‖GHZFidelityWitness.halfAmplitude‖ ^ 2 ≤ 361 / 1000) ∧
+    (∀ a ∈ qdPhotonicBranchingFidelityA.interval,
+      ∀ b ∈ qdPhotonicBranchingFidelityB.interval,
+        3 / 20 ≤ a - b ∧ a - b ≤ 41 / 250) ∧
+    (∀ cA ∈ qdPhotonicPointerCoherenceA.interval,
+      ∀ cB ∈ qdPhotonicPointerCoherenceB.interval,
+        9 / 1000 ≤ cB - cA ∧ cB - cA ≤ 29 / 1000) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro a ha
+    rw [Measurement.interval, Set.mem_Icc] at ha
+    simp only [qdPhotonicBranchingFidelityA] at ha
+    push_cast at ha
+    rw [GHZFidelityWitness.halfAmplitude_norm_sq]
+    constructor <;> linarith [ha.1, ha.2]
+  · intro a ha b hb
+    rw [Measurement.interval, Set.mem_Icc] at ha hb
+    simp only [qdPhotonicBranchingFidelityA] at ha
+    simp only [qdPhotonicBranchingFidelityB] at hb
+    push_cast at ha hb
+    constructor <;> linarith [ha.1, ha.2, hb.1, hb.2]
+  · intro cA hcA cB hcB
+    rw [Measurement.interval, Set.mem_Icc] at hcA hcB
+    simp only [qdPhotonicPointerCoherenceA] at hcA
+    simp only [qdPhotonicPointerCoherenceB] at hcB
+    push_cast at hcA hcB
+    constructor <;> linarith [hcA.1, hcA.2, hcB.1, hcB.2]
+
+/-- Establishes that the normalized quantum discord step `(I(S:E) - I(S:F₁)) / H(S) = 1` between
+the full environment and the single-fragment classical plateau in `broadcastQubitSetup`, pairs it
+with the non-orthogonal branch control `GHZFidelityWitness.nonorthogonal_branch_control` showing
+that dropping local branch orthogonality yields a product state with fidelity `1`, and confirms
+`TestablePrediction.isConsistent` for both photonic settings. -/
+theorem qd_w15_ghz_full_minus_plateau_and_nonorthogonal_control_matches_derived :
+    (QuantumDarwinism.fragmentMutualInfo QuantumDarwinism.broadcastQubitSetup Finset.univ -
+      QuantumDarwinism.fragmentMutualInfo QuantumDarwinism.broadcastQubitSetup {0}) /
+      QuantumDarwinism.broadcastQubitSetup.system_entropy = 1 ∧
+    (let a := EuclideanSpace.basisFun (Fin 2) ℂ
+     let right := ∑ i : Fin 2, GHZFidelityWitness.halfAmplitude • a i
+     let target := GHZFidelityWitness.schmidtState
+       (fun _ : Fin 2 => GHZFidelityWitness.halfAmplitude) (fun _ => a 0) a
+     ‖a 0‖ = 1 ∧ ‖right‖ = 1 ∧ target = a 0 ⊗ₜ[ℂ] right ∧
+       GHZFidelityWitness.pureFidelity target (a 0 ⊗ₜ[ℂ] right) = 1) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  refine ⟨?_,
+    GHZFidelityWitness.nonorthogonal_branch_control _ _
+      (EuclideanSpace.basisFun (Fin 2) ℂ).orthonormal
+      (EuclideanSpace.basisFun (Fin 2) ℂ).orthonormal,
+    qdPhotonicObjectivityTestA_consistent,
+    qdPhotonicObjectivityTestB_consistent⟩
+  rw [sub_div, ghz_model_ceiling_ratio_two, ghz_model_plateau_ratio_one]
+  norm_num
+
 #check qd_w5_broadcast_redundancy_and_einselection_matches_derived
 #check qd_w5_branch_mixture_and_fidelity_separation_matches_derived
 #check qd_w4_objectivity_bound_and_strong_qd_witness_matches_derived
 #check qd_w4_unbalanced_and_nonorthogonal_schmidt_controls_matches_derived
+#check qd_w15_settingA_biseparable_excess_and_coherence_gap_matches_derived
+#check qd_w15_ghz_full_minus_plateau_and_nonorthogonal_control_matches_derived
 example :
     QuantumDarwinism.redundancy QuantumDarwinism.broadcastQubitSetup (1 / 2) = 2 :=
   qd_w5_broadcast_redundancy_and_einselection_matches_derived.1
@@ -621,6 +685,8 @@ assert_pure_kernel qd_w5_broadcast_redundancy_and_einselection_matches_derived
 assert_pure_kernel qd_w5_branch_mixture_and_fidelity_separation_matches_derived
 assert_pure_kernel qd_w4_objectivity_bound_and_strong_qd_witness_matches_derived
 assert_pure_kernel qd_w4_unbalanced_and_nonorthogonal_schmidt_controls_matches_derived
+assert_pure_kernel qd_w15_settingA_biseparable_excess_and_coherence_gap_matches_derived
+assert_pure_kernel qd_w15_ghz_full_minus_plateau_and_nonorthogonal_control_matches_derived
 
 end PhysProof
 

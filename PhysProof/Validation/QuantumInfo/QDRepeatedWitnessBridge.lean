@@ -330,6 +330,91 @@ theorem qd_rep_w4_high_power_witness_and_center_forty_trial_matches_derived :
   exact pow_lt_pow_left₀ (recorded_interval_below_product _ qd_den_w7_centerMem)
     (by norm_num [qdPhotonicBranchingFidelityB]) (by decide)
 
+/-- Evaluates the exact radical closed form `(-73 + 25 * √5) / 200` and strict rational bracket
+`-(9/100) < ⟪witness ..., highPowerDensity.M⟫ < -(8/100)` for the high-power non-biseparable state,
+together with the single-step boundary all-success decay `cutCeiling - cutCeiling^2 = (5 - √5) / 32`
+and `TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB)`. -/
+theorem qd_rep_w15_high_power_witness_bracket_and_single_step_decay_matches_derived :
+    ⟪witness targetB targetB_norm cutCeiling, highPowerDensity.M⟫ =
+      (-73 + 25 * Real.sqrt 5) / 200 ∧
+    -(9 / 100 : ℝ) <
+      ⟪witness targetB targetB_norm cutCeiling, highPowerDensity.M⟫ ∧
+    ⟪witness targetB targetB_norm cutCeiling, highPowerDensity.M⟫ <
+      -(8 / 100 : ℝ) ∧
+    allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 1 -
+      allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 2 =
+      (5 - Real.sqrt 5) / 32 ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+  have hw :
+      ⟪witness targetB targetB_norm cutCeiling, highPowerDensity.M⟫ =
+        (-73 + 25 * Real.sqrt 5) / 200 := by
+    rw [qd_rep_w4_high_power_witness_and_center_forty_trial_matches_derived.1]
+    unfold cutCeiling
+    ring
+  refine ⟨hw, ?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [hw]
+    nlinarith [Real.sqrt_nonneg 5]
+  · rw [hw]
+    nlinarith [Real.sqrt_nonneg 5]
+  · rw [(boundary_allSuccess 1).1, (boundary_allSuccess 2).1]
+    unfold cutCeiling
+    nlinarith [Real.sqrt_nonneg 5]
+
+/-- Quantifies the two-trial boundary all-success probability `(15 + 5 * √5) / 32 > 4/5` and its
+exact deficit `(5 - √5) / 32` below the single-draw copied-law probability `cutCeiling`, while
+showing that every recorded interval density `(intervalEnsemble f hf).toDensity` has two-trial
+all-success probability `f^2` strictly inside `(48/100, 1/2)`. -/
+theorem qd_rep_w15_two_trial_copied_gap_and_interval_half_threshold_matches_derived :
+    allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 2 =
+      (15 + 5 * Real.sqrt 5) / 32 ∧
+    (4 / 5 : ℝ) <
+      allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 2 ∧
+    eventMass (copiedLaw ((targetPOVM targetB targetB_norm).measure boundaryDensity) 1)
+      (fun s => s = constantSample 2 true) -
+      allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 2 =
+      (5 - Real.sqrt 5) / 32 ∧
+    (∀ f ∈ qdPhotonicBranchingFidelityB.interval,
+      ∀ hf : f ∈ qdPhotonicBranchingFidelityB.interval,
+        (48 / 100 : ℝ) <
+          allSuccess
+            ((targetPOVM targetB targetB_norm).measure (intervalEnsemble f hf).toDensity) 2 ∧
+        allSuccess
+          ((targetPOVM targetB targetB_norm).measure (intervalEnsemble f hf).toDensity) 2 <
+          1 / 2) := by
+  have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+  have hb2 :
+      allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 2 =
+        (15 + 5 * Real.sqrt 5) / 32 := by
+    rw [(boundary_allSuccess 2).1]
+    unfold cutCeiling
+    nlinarith [Real.sqrt_nonneg 5]
+  refine ⟨hb2, ?_, ?_, ?_⟩
+  · rw [hb2]
+    nlinarith [Real.sqrt_nonneg 5]
+  · have hcopy :
+        eventMass (copiedLaw ((targetPOVM targetB targetB_norm).measure boundaryDensity) 1)
+          (fun s => s = constantSample 2 true) = cutCeiling := by
+      rw [copied_allSuccess]
+      exact boundary_acceptance
+    rw [hcopy, hb2]
+    unfold cutCeiling
+    ring
+  · intro f _ hf
+    have hf_acc :
+        allSuccess
+          ((targetPOVM targetB targetB_norm).measure (intervalEnsemble f hf).toDensity) 2 =
+          f ^ 2 := by
+      rw [allSuccess_eq]
+      change (acceptance targetB targetB_norm (intervalEnsemble f hf).toDensity) ^ 2 = f ^ 2
+      rw [(interval_density_control f hf).2.1]
+    have hf_mem := hf
+    rw [Measurement.interval, Set.mem_Icc] at hf_mem
+    simp only [qdPhotonicBranchingFidelityB] at hf_mem
+    push_cast at hf_mem
+    rw [hf_acc]
+    constructor <;> nlinarith [hf_mem.1, hf_mem.2]
+
 #check represented_false_positive
 #check forty_trial_false_positive
 #check qd_forty_trial_interval_control_matches_derived
@@ -338,6 +423,8 @@ theorem qd_rep_w4_high_power_witness_and_center_forty_trial_matches_derived :
 #check qd_rep_w7_protocol_soundness_and_zero_power_matches_derived
 #check qd_rep_w4_two_block_and_copied_law_identities_matches_derived
 #check qd_rep_w4_high_power_witness_and_center_forty_trial_matches_derived
+#check qd_rep_w15_high_power_witness_bracket_and_single_step_decay_matches_derived
+#check qd_rep_w15_two_trial_copied_gap_and_interval_half_threshold_matches_derived
 example :
     allSuccess ((targetPOVM targetB targetB_norm).measure heterogeneousEnsemble.toDensity) 40 <
       allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40 :=
@@ -361,4 +448,6 @@ assert_pure_kernel qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_deri
 assert_pure_kernel qd_rep_w7_protocol_soundness_and_zero_power_matches_derived
 assert_pure_kernel qd_rep_w4_two_block_and_copied_law_identities_matches_derived
 assert_pure_kernel qd_rep_w4_high_power_witness_and_center_forty_trial_matches_derived
+assert_pure_kernel qd_rep_w15_high_power_witness_bracket_and_single_step_decay_matches_derived
+assert_pure_kernel qd_rep_w15_two_trial_copied_gap_and_interval_half_threshold_matches_derived
 end PhysProof.Validation.QDRepeatedWitnessBridge

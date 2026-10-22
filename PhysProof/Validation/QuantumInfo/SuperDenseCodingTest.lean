@@ -675,9 +675,80 @@ theorem sdc_s989_entanglement_doubling_and_barreiro_margins_matches_derived :
   rw [log2_four_eq_two]
   constructor <;> linarith [hx.1, hx.2, h3]
 
+/-- Establishes the high-precision rational convergent sandwich `198/125 < log₂ 3 < 65/41`
+(via `3^125 < 2^198` and `2^65 < 3^41`), derives the resulting narrow excess bracket
+`41/65600 < barreiro_2008_sdc_capacity.value - log₂ 3 < 46/1000` and normalized quantum-ceiling
+efficiency `barreiro_2008_sdc_capacity.value / sdc_quantum_theoretical_maximum.value = 163/200`,
+and pairs with `TestablePrediction.isConsistent (alpha := Barreiro2008SDCTest)`. -/
+theorem sdc_w15_convergent_log3_sandwich_and_barreiro_ratio_matches_derived :
+    (198 / 125 : ℝ) < Real.logb 2 3 ∧
+    Real.logb 2 3 < 65 / 41 ∧
+    (41 / 65600 : ℝ) < (barreiro_2008_sdc_capacity.value : ℝ) - Real.logb 2 3 ∧
+    (barreiro_2008_sdc_capacity.value : ℝ) - Real.logb 2 3 < 46 / 1000 ∧
+    (barreiro_2008_sdc_capacity.value : ℝ) / (sdc_quantum_theoretical_maximum.value : ℝ) =
+      163 / 200 ∧
+    TestablePrediction.isConsistent (alpha := Barreiro2008SDCTest) := by
+  have hlog2_pos : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
+  have hlo : (198 / 125 : ℝ) < Real.logb 2 3 := by
+    rw [Real.logb, lt_div_iff₀ hlog2_pos]
+    have hpow : (2 : ℝ) ^ (198 : ℕ) < (3 : ℝ) ^ (125 : ℕ) := by norm_num
+    have hlog := Real.log_lt_log (by positivity) hpow
+    rw [Real.log_pow, Real.log_pow] at hlog
+    push_cast at hlog
+    linarith
+  have hhi : Real.logb 2 3 < 65 / 41 := by
+    rw [Real.logb, div_lt_iff₀ hlog2_pos]
+    have hpow : (3 : ℝ) ^ (41 : ℕ) < (2 : ℝ) ^ (65 : ℕ) := by norm_num
+    have hlog := Real.log_lt_log (by positivity) hpow
+    rw [Real.log_pow, Real.log_pow] at hlog
+    push_cast at hlog
+    linarith
+  refine ⟨hlo, hhi, ?_, ?_, ?_, barreiro2008SDCTest_consistent⟩
+  · rw [barreiro_2008_sdc_capacity_value]
+    linarith
+  · rw [barreiro_2008_sdc_capacity_value]
+    linarith
+  · rw [barreiro_2008_sdc_capacity_value, sdc_quantum_theoretical_maximum_value]
+    norm_num
+
+/-- Proves that the canonical Bell superdense code `Quantum.SuperdenseCoding.bellCode` achieves
+`bellCode.messages = 4` and `log₂(bellCode.messages) = sdc_quantum_theoretical_maximum.value`,
+while every positive integer message count `m ≤ 3` has rate `log₂ m` strictly below every point of
+`barreiro_2008_sdc_capacity.interval` (and excluded from `barreiro_2008_sdc_capacity.interval`),
+paired with `TestablePrediction.isConsistent (alpha := SDCQuantumMaxTest)`. -/
+theorem sdc_w15_bell_code_saturation_and_suboptimal_message_gaps_matches_derived :
+    Quantum.SuperdenseCoding.bellCode.messages = 4 ∧
+    Real.logb 2 (Quantum.SuperdenseCoding.bellCode.messages : ℝ) =
+      (sdc_quantum_theoretical_maximum.value : ℝ) ∧
+    (∀ m : ℕ, 0 < m → m ≤ 3 →
+      Real.logb 2 (m : ℝ) ∉ barreiro_2008_sdc_capacity.interval ∧
+      ∀ x ∈ barreiro_2008_sdc_capacity.interval, Real.logb 2 (m : ℝ) < x) ∧
+    TestablePrediction.isConsistent (alpha := SDCQuantumMaxTest) := by
+  have hbell4 : Quantum.SuperdenseCoding.bellCode.messages = 4 := by
+    simp [Quantum.SuperdenseCoding.bellCode]
+  refine ⟨hbell4, ?_, ?_, sdcQuantumMaxTest_consistent⟩
+  · rw [hbell4]
+    push_cast
+    rw [log2_four_eq_two, sdc_quantum_theoretical_maximum_value]
+  · intro m hpos hm3
+    have hlog : Real.logb 2 (m : ℝ) ≤ Real.logb 2 3 :=
+      Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
+        (by exact_mod_cast hpos : (0 : ℝ) < m) (by exact_mod_cast hm3 : (m : ℝ) ≤ 3)
+    have hlt : ∀ x ∈ barreiro_2008_sdc_capacity.interval, Real.logb 2 (m : ℝ) < x := by
+      intro x hx
+      rw [Measurement.interval, Set.mem_Icc] at hx
+      simp only [barreiro_2008_sdc_capacity] at hx
+      push_cast at hx
+      linarith [hlog, sdc_log2_three_bracket.2, hx.1]
+    refine ⟨fun hmem => lt_irrefl _ (hlt _ hmem), hlt⟩
+
 #check sdc_s989_local_pauli_encoding_and_five_message_nogo_matches_derived
 #check sdc_s989_entanglement_doubling_and_barreiro_margins_matches_derived
+#check sdc_w15_convergent_log3_sandwich_and_barreiro_ratio_matches_derived
+#check sdc_w15_bell_code_saturation_and_suboptimal_message_gaps_matches_derived
 assert_pure_kernel sdc_s989_local_pauli_encoding_and_five_message_nogo_matches_derived
 assert_pure_kernel sdc_s989_entanglement_doubling_and_barreiro_margins_matches_derived
+assert_pure_kernel sdc_w15_convergent_log3_sandwich_and_barreiro_ratio_matches_derived
+assert_pure_kernel sdc_w15_bell_code_saturation_and_suboptimal_message_gaps_matches_derived
 
 end PhysProof
