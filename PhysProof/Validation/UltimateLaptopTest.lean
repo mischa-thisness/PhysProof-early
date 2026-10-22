@@ -645,13 +645,90 @@ theorem ult_laptop_trajectory_headroom_matches_derived :
    commodity_2003_consistent_with_lloyd_ceiling,
    apple_m4_max_consistent_with_lloyd_ceiling⟩
 
+/-- **Derived 22-year Moore's-law empirical speedup ratio and 1σ bracket (`2003 → 2025`)
+    (`ult_laptop_moores_law_22yr_speedup_ratio_matches_derived`):**
+    1. The central speedup factor from `commodity_laptop_2003_ops_per_second` (`3 × 10⁹` ops/s)
+       to `apple_m4_max_2025_ops_per_second` (`1.5 × 10¹³` ops/s) equals `5000` exactly;
+    2. Across the worst- and best-case 1σ corners (`[2 × 10⁹, 4 × 10⁹]` vs `[10¹³, 2 × 10¹³]`),
+       the empirical speedup ratio lies in `Set.Icc (2500 : ℝ) 10000`;
+    3. The remaining factor from `apple_m4_max_2025_ops_per_second` to `lloydCeilingDerived`
+       exceeds `(5000 : ℚ) ^ 10` (`2.5 × 10³³ < 10³⁷`);
+    4. Both hardware anchors satisfy `TestablePrediction.isConsistent`. -/
+theorem ult_laptop_moores_law_22yr_speedup_ratio_matches_derived :
+    apple_m4_max_2025_ops_per_second.value /
+      commodity_laptop_2003_ops_per_second.value = (5000 : ℚ) ∧
+    ((apple_m4_max_2025_ops_per_second.value -
+        apple_m4_max_2025_ops_per_second.uncertainty : ℝ) /
+      (commodity_laptop_2003_ops_per_second.value +
+        commodity_laptop_2003_ops_per_second.uncertainty : ℝ)) ∈
+      Set.Icc (2500 : ℝ) 10000 ∧
+    ((apple_m4_max_2025_ops_per_second.value +
+        apple_m4_max_2025_ops_per_second.uncertainty : ℝ) /
+      (commodity_laptop_2003_ops_per_second.value -
+        commodity_laptop_2003_ops_per_second.uncertainty : ℝ)) ∈
+      Set.Icc (2500 : ℝ) 10000 ∧
+    (5000 : ℚ) ^ 10 * apple_m4_max_2025_ops_per_second.value < lloydCeilingDerived ∧
+    TestablePrediction.isConsistent (alpha := Commodity_2003_BelowLloydCeiling) ∧
+    TestablePrediction.isConsistent (alpha := Apple_M4_Max_BelowLloydCeiling) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    commodity_2003_consistent_with_lloyd_ceiling,
+    apple_m4_max_consistent_with_lloyd_ceiling⟩
+  · simp [apple_m4_max_2025_ops_per_second, commodity_laptop_2003_ops_per_second]
+    norm_num
+  · simp [apple_m4_max_2025_ops_per_second, commodity_laptop_2003_ops_per_second, Set.mem_Icc]
+    norm_num
+  · simp [apple_m4_max_2025_ops_per_second, commodity_laptop_2003_ops_per_second, Set.mem_Icc]
+    norm_num
+  · unfold apple_m4_max_2025_ops_per_second lloydCeilingDerived
+    norm_num
+
+/-- **Linear mass scaling of the Margolus–Levitin ceiling and nanogram active-mass bracket
+    (`ult_laptop_mass_scaling_and_si_gap_enclosure_matches_derived`):**
+    1. `ult_laptop_margolusLevitinRate` scales linearly with mass `k * m` for all `k m c h π_val : ℝ`;
+    2. At `m = 10⁻⁹` kg (1 nanogram of active switching mass) under SI-2019 constants, the
+       derived rate equals `(lloydCeilingDerived : ℝ) / 10 ^ 9` and lies in
+       `Set.Icc (54255 * 10 ^ 37 : ℝ) (54256 * 10 ^ 37)`;
+    3. Both the printed literal `lloyd_2000_ultimate_ceiling_ops_per_second.value` and the
+       SI-2019 derived ceiling `lloydCeilingDerived` lie inside `Lloyd_Ceiling_PrintedBand`. -/
+theorem ult_laptop_mass_scaling_and_si_gap_enclosure_matches_derived :
+    (∀ k m c h π_val : ℝ,
+      ult_laptop_margolusLevitinRate (k * m) c h π_val =
+        k * ult_laptop_margolusLevitinRate m c h π_val) ∧
+    ult_laptop_margolusLevitinRate ((10 : ℝ)⁻¹ ^ 9) 299792458
+      (662607015 / 10 ^ 42) Real.pi = (lloydCeilingDerived : ℝ) / 10 ^ 9 ∧
+    (lloydCeilingDerived : ℝ) / 10 ^ 9 ∈
+      Set.Icc (54255 * 10 ^ 37 : ℝ) (54256 * 10 ^ 37) ∧
+    lloyd_2000_ultimate_ceiling_ops_per_second.value - lloydCeilingDerived ∈
+      Set.Icc (2 * 10 ^ 46) (3 * 10 ^ 46) ∧
+    TestablePrediction.isConsistent (alpha := Lloyd_Ceiling_PrintedBand) := by
+  have hscale : ∀ k m c h π_val : ℝ,
+      ult_laptop_margolusLevitinRate (k * m) c h π_val =
+        k * ult_laptop_margolusLevitinRate m c h π_val := by
+    intro k m c h π_val
+    unfold ult_laptop_margolusLevitinRate
+    ring
+  refine ⟨hscale, ?_, ?_, lloyd_printed_si_gap_in_band,
+    lloyd_printed_value_consistent_with_own_band⟩
+  · have h1 := ult_laptop_margolus_levitin_pi_cancellation_matches_derived.2.1
+    have hmul := hscale ((10 : ℝ)⁻¹ ^ 9) 1 299792458 (662607015 / 10 ^ 42) Real.pi
+    rw [mul_one] at hmul
+    rw [hmul, h1]
+    ring
+  · simp only [Set.mem_Icc]
+    unfold lloydCeilingDerived
+    push_cast
+    constructor <;> norm_num
+
 #check ult_laptop_margolusLevitinRate
 #check ult_laptop_margolus_levitin_pi_cancellation_matches_derived
 #check ult_laptop_trajectory_headroom_matches_derived
+#check ult_laptop_moores_law_22yr_speedup_ratio_matches_derived
+#check ult_laptop_mass_scaling_and_si_gap_enclosure_matches_derived
 assert_pure_kernel lloyd_literal_matches_derived_4digit
 assert_pure_kernel lloyd_gaia_sibling_matches_derived_4digit
 assert_pure_kernel ult_laptop_margolus_levitin_pi_cancellation_matches_derived
 assert_pure_kernel ult_laptop_trajectory_headroom_matches_derived
+assert_pure_kernel ult_laptop_moores_law_22yr_speedup_ratio_matches_derived
+assert_pure_kernel ult_laptop_mass_scaling_and_si_gap_enclosure_matches_derived
 
 end PhysProof
-

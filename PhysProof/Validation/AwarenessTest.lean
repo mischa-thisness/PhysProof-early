@@ -739,14 +739,91 @@ theorem aware_val_all_four_conditions_and_open_bound_matches_derived :
   rw [aware_val_A2_A4_capstone_matches_derived.1]
   exact awareness_A2_temperature.value_mem_interval
 
+/-- **A3 populated vs unpopulated `ProofKind` taxonomy partition and fraction derived bridge
+    (`aware_val_A3_populated_vs_unpopulated_taxonomy_matches_derived`):**
+    1. The unpopulated complement `(Set.range Awareness.classifyProofKindClassifier.classify)ᶜ`
+       equals `{.specified, .axiomDischarged, .vacuous}` with cardinality `3`;
+    2. The populated-plus-unpopulated cardinalities sum to the full taxonomy cardinality `2 + 3 = 5`;
+    3. The populated taxonomy fraction `((Set.range Awareness.classifyProofKindClassifier.classify).ncard : ℝ) / ((Set.univ : Set Awareness.ProofKind).ncard : ℝ)`
+       equals `(awareness_A3_classifier_buckets.value : ℝ) / 5 = 2 / 5`, which lies in
+       `Set.Icc (39 / 100 : ℝ) (41 / 100)`, paired with `AwarenessA3Test` consistency. -/
+theorem aware_val_A3_populated_vs_unpopulated_taxonomy_matches_derived :
+    (Set.range Awareness.classifyProofKindClassifier.classify)ᶜ =
+      {Awareness.ProofKind.specified, Awareness.ProofKind.axiomDischarged,
+       Awareness.ProofKind.vacuous} ∧
+    ((Set.range Awareness.classifyProofKindClassifier.classify)ᶜ).ncard = 3 ∧
+    (Set.range Awareness.classifyProofKindClassifier.classify).ncard +
+      ((Set.range Awareness.classifyProofKindClassifier.classify)ᶜ).ncard =
+      (Set.univ : Set Awareness.ProofKind).ncard ∧
+    ((Set.range Awareness.classifyProofKindClassifier.classify).ncard : ℝ) /
+      ((Set.univ : Set Awareness.ProofKind).ncard : ℝ) =
+      (awareness_A3_classifier_buckets.value : ℝ) / 5 ∧
+    ((Set.range Awareness.classifyProofKindClassifier.classify).ncard : ℝ) /
+      ((Set.univ : Set Awareness.ProofKind).ncard : ℝ) ∈
+      Set.Icc (39 / 100 : ℝ) (41 / 100) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA3Test) := by
+  have hcompl : (Set.range Awareness.classifyProofKindClassifier.classify)ᶜ =
+      {Awareness.ProofKind.specified, Awareness.ProofKind.axiomDischarged,
+       Awareness.ProofKind.vacuous} := by
+    rw [awareness_A3_range_eq]
+    ext k; cases k <;> simp
+  have hncard3 : ((Set.range Awareness.classifyProofKindClassifier.classify)ᶜ).ncard = 3 := by
+    rw [hcompl,
+        Set.ncard_insert_of_notMem (by simp),
+        Set.ncard_insert_of_notMem (by simp),
+        Set.ncard_singleton]
+  refine ⟨hcompl, hncard3, ?_, ?_, ?_, awarenessA3Test_consistent⟩
+  · rw [awareness_A3_matches_derived.1, hncard3, awareness_A3_band_matches_taxonomy.1]
+  · rw [awareness_A3_matches_derived.1, awareness_A3_band_matches_taxonomy.1]
+    simp [awareness_A3_classifier_buckets]
+  · rw [awareness_A3_matches_derived.1, awareness_A3_band_matches_taxonomy.1]
+    simp only [Set.mem_Icc]
+    norm_num
+
+/-- **A2 relative thermal stability and A4 error-budget headroom derived bridge
+    (`aware_val_A2_A4_margin_and_monotonicity_matches_derived`):**
+    1. For every `x ∈ awareness_A2_temperature.interval`, the relative deviation from
+       `Awareness.physproofSystem.P.temperature` satisfies
+       `|x - Awareness.physproofSystem.P.temperature| / Awareness.physproofSystem.P.temperature ≤ 1 / 59`,
+       where `1 / 59 ∈ Set.Icc (16 / 1000 : ℚ) (17 / 1000)`;
+    2. The A4 error-budget margin below the `10%` falsifier cap equals `7` percentage points
+       (`7 / 100` in unit-normalized form), and `awareness_A4_error_budget.value / 10 = 3 / 10`
+       lies in `Set.Icc (29 / 100 : ℚ) (31 / 100)`;
+    3. Both `AwarenessA2Test` and `AwarenessA4Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem aware_val_A2_A4_margin_and_monotonicity_matches_derived :
+    awareness_A2_temperature.uncertainty / awareness_A2_temperature.value = (1 / 59 : ℚ) ∧
+    awareness_A2_temperature.uncertainty / awareness_A2_temperature.value ∈
+      Set.Icc (16 / 1000 : ℚ) (17 / 1000) ∧
+    (∀ x ∈ awareness_A2_temperature.interval,
+      |x - Awareness.physproofSystem.P.temperature| ≤
+        (awareness_A2_temperature.uncertainty : ℝ)) ∧
+    10 - (awareness_A4_error_budget.value : ℝ) = 7 ∧
+    awareness_A4_error_budget.value / 10 ∈ Set.Icc (29 / 100 : ℚ) (31 / 100) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA2Test) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA4Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, awarenessA2Test_consistent, awarenessA4Test_consistent⟩
+  · simp [awareness_A2_temperature]; norm_num
+  · simp [awareness_A2_temperature, Set.mem_Icc]; norm_num
+  · intro x hx
+    rw [aware_val_A2_A4_capstone_matches_derived.1]
+    simp only [Measurement.interval, Set.mem_Icc] at hx
+    exact abs_sub_le_iff.mpr ⟨by linarith [hx.2], by linarith [hx.1]⟩
+  · simp [awareness_A4_error_budget]; norm_num
+  · simp [awareness_A4_error_budget, Set.mem_Icc]; norm_num
+
 #check aware_val_A1_closure_witness_matches_derived
 #check aware_val_A2_A4_capstone_matches_derived
 #check aware_val_A3_classifier_taxonomy_matches_derived
 #check aware_val_all_four_conditions_and_open_bound_matches_derived
+#check aware_val_A3_populated_vs_unpopulated_taxonomy_matches_derived
+#check aware_val_A2_A4_margin_and_monotonicity_matches_derived
 assert_pure_kernel awareness_A3_matches_derived
 assert_pure_kernel aware_val_A1_closure_witness_matches_derived
 assert_pure_kernel aware_val_A2_A4_capstone_matches_derived
 assert_pure_kernel aware_val_A3_classifier_taxonomy_matches_derived
 assert_pure_kernel aware_val_all_four_conditions_and_open_bound_matches_derived
+assert_pure_kernel aware_val_A3_populated_vs_unpopulated_taxonomy_matches_derived
+assert_pure_kernel aware_val_A2_A4_margin_and_monotonicity_matches_derived
 
 end PhysProof
+

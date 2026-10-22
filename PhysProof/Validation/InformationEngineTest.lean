@@ -665,10 +665,93 @@ theorem koski_and_szilard_ceiling_ratio_matches_derived :
   · simp only [toyabe_info_engine_work_ratio]; linarith
   · simp only [koski_set_demon_work_ratio]; linarith
 
+/-- **Unextracted Szilard work headroom (`ln 2 - w`) helper (in units of `k_B T`).**
+    Measures the thermodynamic dissipation margin between the reversible 1-bit Szilard
+    ceiling `Real.log 2` and an achieved extracted work ratio `w`. -/
+noncomputable def szilardHeadroom (w : ℝ) : ℝ :=
+  Real.log 2 - w
+
+/-- **Dissipated work headroom (`ln 2 - w`) for Toyabe and Koski information engines
+    (`info_engine_dissipated_work_headroom_matches_derived`):**
+    1. For every `w : ℝ`, `w + szilardHeadroom w = Real.log 2`;
+    2. At `toyabe_info_engine_work_ratio.value` (`0.28`), `szilardHeadroom` lies in
+       `Set.Icc (413 / 1000 : ℝ) (414 / 1000)` (`≈ 0.41315 k_B T`);
+    3. At `koski_set_demon_work_ratio.value` (`0.30`), `szilardHeadroom` lies in
+       `Set.Icc (393 / 1000 : ℝ) (394 / 1000)` (`≈ 0.39315 k_B T`);
+    4. All three `TestablePrediction.isConsistent` certificates hold. -/
+theorem info_engine_dissipated_work_headroom_matches_derived :
+    (∀ w : ℝ, w + szilardHeadroom w = Real.log 2) ∧
+    szilardHeadroom (toyabe_info_engine_work_ratio.value : ℝ) ∈
+      Set.Icc (413 / 1000 : ℝ) (414 / 1000) ∧
+    szilardHeadroom (koski_set_demon_work_ratio.value : ℝ) ∈
+      Set.Icc (393 / 1000 : ℝ) (394 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := ToyabeInfoEngineTest) ∧
+    TestablePrediction.isConsistent (alpha := KoskiSETDemonTest) ∧
+    TestablePrediction.isConsistent (alpha := SzilardCeilingTest) := by
+  have hl := Real.log_two_gt_d9
+  have hu := Real.log_two_lt_d9
+  refine ⟨?_, ?_, ?_,
+    toyabeInfoEngineTest_consistent,
+    koskiSETDemonTest_consistent,
+    szilardCeilingTest_consistent⟩
+  · intro w; unfold szilardHeadroom; ring
+  · unfold szilardHeadroom
+    rw [toyabe_info_engine_work_ratio_value, Set.mem_Icc]
+    constructor <;> linarith
+  · unfold szilardHeadroom
+    rw [koski_set_demon_work_ratio_value, Set.mem_Icc]
+    constructor <;> linarith
+
+/-- **Tight numerical bracket (`[0.273, 0.276]`) and experimental 1σ co-membership for the
+    canonical binary feedback engine (`canonical_binary_engine_numerical_bracket_matches_derived`):**
+    1. Using `ln(9/8) = 2 ln 3 - 3 ln 2 ∈ [1/9, 1/8]` and `Real.log_two_gt_d9` / `lt_d9`,
+       the concrete canonical feedback engine's extracted work
+       `-meanWork (joint 1 binaryEnergy revealChannel) binaryEnergy (fun _ => binaryEnergy) binaryFeedback = Real.log 3 / 4`
+       lies in `Set.Icc (273 / 1000 : ℝ) (276 / 1000)` (`≈ 0.27465`);
+    2. Consequently, the canonical binary engine's exact extracted work lies inside both
+       `toyabe_info_engine_work_ratio.interval` (`[0.24, 0.32]`) and
+       `koski_set_demon_work_ratio.interval` (`[0.15, 0.45]`). -/
+theorem canonical_binary_engine_numerical_bracket_matches_derived :
+    -meanWork (joint 1 binaryEnergy revealChannel) binaryEnergy
+      (fun _ => binaryEnergy) binaryFeedback ∈
+      Set.Icc (273 / 1000 : ℝ) (276 / 1000) ∧
+    -meanWork (joint 1 binaryEnergy revealChannel) binaryEnergy
+      (fun _ => binaryEnergy) binaryFeedback ∈
+      toyabe_info_engine_work_ratio.interval ∧
+    -meanWork (joint 1 binaryEnergy revealChannel) binaryEnergy
+      (fun _ => binaryEnergy) binaryFeedback ∈
+      koski_set_demon_work_ratio.interval := by
+  have hw := canonical_binary_engine_witness_matches_derived.1
+  have h98 : Real.log (9 / 8) = 2 * Real.log 3 - 3 * Real.log 2 := by
+    rw [show (9 : ℝ) / 8 = 3 ^ 2 / 2 ^ 3 by norm_num,
+        Real.log_div (by positivity) (by positivity), Real.log_pow, Real.log_pow]
+    push_cast; ring
+  have h98_hi : Real.log (9 / 8) ≤ 1 / 8 := by
+    have h := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 9 / 8 by norm_num)
+    linarith
+  have h98_lo : (1 / 9 : ℝ) ≤ Real.log (9 / 8) := by
+    have h := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 8 / 9 by norm_num)
+    have hinv : Real.log (8 / 9) = -Real.log (9 / 8) := by
+      rw [show (8 : ℝ) / 9 = ((9 : ℝ) / 8)⁻¹ by norm_num, Real.log_inv]
+    linarith
+  have h2_lo := Real.log_two_gt_d9
+  have h2_hi := Real.log_two_lt_d9
+  have hbracket : Real.log 3 / 4 ∈ Set.Icc (273 / 1000 : ℝ) (276 / 1000) := by
+    simp only [Set.mem_Icc]
+    constructor <;> linarith
+  rw [hw]
+  refine ⟨hbracket, ?_, ?_⟩
+  · simp only [Measurement.interval, toyabe_info_engine_work_ratio, Set.mem_Icc] at hbracket ⊢
+    constructor <;> linarith
+  · simp only [Measurement.interval, koski_set_demon_work_ratio, Set.mem_Icc] at hbracket ⊢
+    constructor <;> linarith
+
 #check canonical_binary_work_below_recorded_szilard_upper
 #check canonical_binary_extraction_in_information_engine_band
 #check canonical_binary_engine_witness_matches_derived
 #check koski_and_szilard_ceiling_ratio_matches_derived
+#check info_engine_dissipated_work_headroom_matches_derived
+#check canonical_binary_engine_numerical_bracket_matches_derived
 
 assert_pure_kernel toyabe_fraction_of_ceiling_matches_derived
 assert_pure_kernel szilard_ceiling_matches_derived
@@ -677,5 +760,8 @@ assert_pure_kernel canonical_binary_work_below_recorded_szilard_upper
 assert_pure_kernel canonical_binary_extraction_in_information_engine_band
 assert_pure_kernel canonical_binary_engine_witness_matches_derived
 assert_pure_kernel koski_and_szilard_ceiling_ratio_matches_derived
+assert_pure_kernel info_engine_dissipated_work_headroom_matches_derived
+assert_pure_kernel canonical_binary_engine_numerical_bracket_matches_derived
 
 end PhysProof
+
