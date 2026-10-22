@@ -761,10 +761,60 @@ theorem tpe_gpt6_w7_a11a_root_selection_and_a2d_bounds_matches_derived :
   · unfold a11aRadiusSq; linarith
   · unfold a11aRadiusSq; linarith
 
+/-- For the A3a Gaussian thermostat at `(C₀, C₁) = (3/4, 1/4)`, the polynomial denominator
+evaluates to `(1, 31/8, 19/2)` at `t = 0, 1, 2`, the squared flow scale at `t = 2` is `2/19`,
+and the product `analyticBeta · thermostatDenominator` is conserved at `initialBeta = 11/8`
+for all real times. -/
+theorem tpe_gpt6_s989_a3a_denominator_and_invariant_product_matches_derived :
+    initialBeta (3 / 4) (1 / 4) = 11 / 8 ∧
+    thermostatDenominator (3 / 4) (1 / 4) 0 = 1 ∧
+    thermostatDenominator (3 / 4) (1 / 4) 1 = 31 / 8 ∧
+    thermostatDenominator (3 / 4) (1 / 4) 2 = 19 / 2 ∧
+    a3aFlowScale 2 ^ 2 = 2 / 19 ∧
+    analyticBeta (3 / 4) (1 / 4) 1 = 11 / 31 ∧
+    (∀ t : ℝ,
+      analyticBeta (3 / 4) (1 / 4) t * thermostatDenominator (3 / 4) (1 / 4) t = 11 / 8) := by
+  refine ⟨by norm_num [initialBeta],
+    by norm_num [thermostatDenominator, initialBeta],
+    by norm_num [thermostatDenominator, initialBeta],
+    by norm_num [thermostatDenominator, initialBeta],
+    by rw [a3aFlowScale_sq 2]; norm_num [thermostatDenominator, initialBeta],
+    by norm_num [analyticBeta, thermostatDenominator, initialBeta],
+    fun t => ?_⟩
+  have hD : thermostatDenominator (3 / 4) (1 / 4) t ≠ 0 := ne_of_gt (a3a_denominator_pos t)
+  unfold analyticBeta
+  rw [div_mul_cancel₀ _ hD]
+  norm_num [initialBeta]
+
+/-- In A11a, the squared curvature radius `a11aEllSq = 4 + 16√13 / 13` lies strictly in
+`(108/13, 332/39)`, while in A2d the minimizing strategy `a2dQStar` reduces expected payoff to
+`(2/3)(p₀ + p₁)` for every row vector `p`, and in A3a the frozen-thermostat shortcut is
+rejected. -/
+theorem tpe_gpt6_s989_a11a_ell_bounds_and_a2d_column_payoff_matches_derived :
+    (108 / 13 : ℝ) < a11aEllSq ∧ a11aEllSq < 332 / 39 ∧
+    (∀ p : Fin 3 → ℝ, a2dExpectedPayoff p a2dQStar = (2 / 3) * (p 0 + p 1)) ∧
+    ¬ HasDerivAt (fun _ : ℝ => (3 / 4 : ℝ)) (1 / 4) 0 ∧
+    analyticAlpha (3 / 4) (1 / 4) 2 ≠ 3 / 4 := by
+  have hlo : (7 / 2 : ℝ) < Real.sqrt 13 := by
+    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 7 / 2)]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hhi : Real.sqrt 13 < 11 / 3 := by
+    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 11 / 3)]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hell := a11a_and_a2d_certificates_matches_derived.1
+  refine ⟨by linarith, by linarith, fun p => ?_,
+    a3a_frozen_thermostat_rejected, a3a_initial_value_as_answer_rejected⟩
+  rw [a2d_payoff_expansion]
+  change p 0 * ((1 : ℝ) / 3 + (2 / 3) / 2 + 0) +
+    p 1 * (2 / 3) + p 2 * 0 = (2 / 3) * (p 0 + p 1)
+  ring
+
 #check @a3a_global_flow_bracket_matches_derived
 #check @a11a_and_a2d_certificates_matches_derived
 #check @tpe_gpt6_w7_a3a_moments_and_trajectory_matches_derived
 #check @tpe_gpt6_w7_a11a_root_selection_and_a2d_bounds_matches_derived
+#check @tpe_gpt6_s989_a3a_denominator_and_invariant_product_matches_derived
+#check @tpe_gpt6_s989_a11a_ell_bounds_and_a2d_column_payoff_matches_derived
 
 /-! Every theorem is checked transitively for admitted gaps and nonstandard axioms. -/
 
@@ -864,6 +914,10 @@ assert_no_sorry tpe_gpt6_w7_a3a_moments_and_trajectory_matches_derived
 assert_pure_kernel tpe_gpt6_w7_a3a_moments_and_trajectory_matches_derived
 assert_no_sorry tpe_gpt6_w7_a11a_root_selection_and_a2d_bounds_matches_derived
 assert_pure_kernel tpe_gpt6_w7_a11a_root_selection_and_a2d_bounds_matches_derived
+assert_no_sorry tpe_gpt6_s989_a3a_denominator_and_invariant_product_matches_derived
+assert_pure_kernel tpe_gpt6_s989_a3a_denominator_and_invariant_product_matches_derived
+assert_no_sorry tpe_gpt6_s989_a11a_ell_bounds_and_a2d_column_payoff_matches_derived
+assert_pure_kernel tpe_gpt6_s989_a11a_ell_bounds_and_a2d_column_payoff_matches_derived
 
 #print axioms a2d_saddle_certificate
 
