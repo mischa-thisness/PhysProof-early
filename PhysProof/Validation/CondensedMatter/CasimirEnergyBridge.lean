@@ -198,6 +198,48 @@ theorem cas_eng_w1_kinematic_power_defect_matches_derived :
     fun q v t hg hd => energy_derivative 1 4 1 1 syntheticForce q v t
       (by norm_num) (by norm_num) synthetic_regular.continuousOn hg hd⟩
 
+/-- The mechanical energy `energy 1 4 1 1 syntheticForce q v` decomposes into the
+tangent harmonic energy `v² / 2 + 3 q² / 2` plus the cubic anharmonicity `q³ / 3`;
+at any equilibrium crossing `(q = 0)` on the `E = 61/3000` energy surface, `v² = 61/1500`
+lies in `[4/100, 41/1000]`, while the initial potential `23/1500` lies in `[15/1000, 16/1000]`. -/
+theorem cas_eng_s991_energy_decomposition_and_velocity_bound_matches_derived :
+    (∀ q v : ℝ,
+      energy 1 4 1 1 syntheticForce q v - (v ^ 2 / 2 + 3 * q ^ 2 / 2) = q ^ 3 / 3) ∧
+    (∀ v : ℝ,
+      energy 1 4 1 1 syntheticForce 0 v = 61 / 3000 →
+      v ^ 2 = 61 / 1500 ∧ v ^ 2 ∈ Set.Icc (4 / 100 : ℝ) (41 / 1000)) ∧
+    potential 4 1 1 syntheticForce (1 / 10) = 23 / 1500 ∧
+    potential 4 1 1 syntheticForce (1 / 10) ∈ Set.Icc (15 / 1000 : ℝ) (16 / 1000) := by
+  refine ⟨?_, ?_, by norm_num [synthetic_potential],
+    by norm_num [synthetic_potential, Set.mem_Icc]⟩
+  · intro q v
+    rw [energy, synthetic_potential]
+    ring
+  · intro v hv
+    rw [energy, synthetic_potential] at hv
+    have hv2 : v ^ 2 = 61 / 1500 := by linarith
+    refine ⟨hv2, ?_⟩
+    rw [hv2]
+    norm_num [Set.mem_Icc]
+
+/-- Eliminating the cubic anharmonic term between `3 · potential` and `x · torque`
+recovers the exact harmonic energy identity `3 V(x) + x τ(x) = 3 x² / 2`, while at
+the barrier endpoints `x = ±1/5` the restoring torques are `-16/25` and `14/25` and
+the right-to-left barrier ratio `47/43` lies in `[1, 11/10]`. -/
+theorem cas_eng_s991_turning_point_torque_and_barrier_ratio_matches_derived (x : ℝ) :
+    3 * potential 4 1 1 syntheticForce x +
+      x * torque 4 1 1 syntheticForce x = 3 * x ^ 2 / 2 ∧
+    torque 4 1 1 syntheticForce (1 / 5) = -16 / 25 ∧
+    torque 4 1 1 syntheticForce (-1 / 5) = 14 / 25 ∧
+    potential 4 1 1 syntheticForce (1 / 5) /
+      potential 4 1 1 syntheticForce (-1 / 5) = 47 / 43 ∧
+    potential 4 1 1 syntheticForce (1 / 5) /
+      potential 4 1 1 syntheticForce (-1 / 5) ∈ Set.Icc (1 : ℝ) (11 / 10) := by
+  refine ⟨?_, by norm_num [synthetic_torque], by norm_num [synthetic_torque],
+    by norm_num [synthetic_potential], by norm_num [synthetic_potential, Set.mem_Icc]⟩
+  rw [synthetic_potential x, synthetic_torque x]
+  ring
+
 #check nonlinear_confined_solution
 #check casimir_energy_conservation_matches_derived
 #check casimir_harmonic_confinement_matches_derived
@@ -205,6 +247,8 @@ theorem cas_eng_w1_kinematic_power_defect_matches_derived :
 #check cas_eng_w6_initial_acceleration_defect_matches_derived
 #check cas_eng_w1_torque_potential_antiderivative_matches_derived
 #check cas_eng_w1_kinematic_power_defect_matches_derived
+#check cas_eng_s991_energy_decomposition_and_velocity_bound_matches_derived
+#check cas_eng_s991_turning_point_torque_and_barrier_ratio_matches_derived
 example : (0 : ℝ) < 1-1*(1/10) := by norm_num
 assert_pure_kernel synthetic_potential
 assert_pure_kernel populated_barriers
@@ -217,5 +261,7 @@ assert_pure_kernel cas_eng_w6_barrier_asymmetry_matches_derived
 assert_pure_kernel cas_eng_w6_initial_acceleration_defect_matches_derived
 assert_pure_kernel cas_eng_w1_torque_potential_antiderivative_matches_derived
 assert_pure_kernel cas_eng_w1_kinematic_power_defect_matches_derived
+assert_pure_kernel cas_eng_s991_energy_decomposition_and_velocity_bound_matches_derived
+assert_pure_kernel cas_eng_s991_turning_point_torque_and_barrier_ratio_matches_derived
 
 end PhysProof.CasimirEnergyBridge
