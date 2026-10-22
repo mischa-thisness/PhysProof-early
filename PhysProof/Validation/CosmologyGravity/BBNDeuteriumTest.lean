@@ -777,11 +777,106 @@ example : bbn_w5_neutronProtonFromYp (1 / 4) = 1 / 7 := by
 #check bbn_s987_hydrogen_helium_mass_conservation_matches_derived
 #check bbn_s987_helium_number_ratio_and_eta_inversion_matches_derived
 
+/-- Primordial free-electron-to-baryon number ratio `n_e / n_b = 1 - Y_p / 2`
+    in a charge-neutral `¹H + ⁴He` primordial plasma prior to recombination. -/
+noncomputable def bbn_s991_electronPerBaryon (Y_p : ℝ) : ℝ :=
+  1 - Y_p / 2
+
+/-- Ratio `d_obs / d_pred` comparing observed and SBBN-predicted primordial
+    deuterium abundances `(D/H)_p`. -/
+noncomputable def bbn_s991_deuteriumRatio (d_obs d_pred : ℝ) : ℝ :=
+  d_obs / d_pred
+
+/-- **Derived BBN electron-per-baryon charge neutrality and helium-to-hydrogen number identity lock.**
+    Proves that for every freeze-out neutron-to-proton ratio `r` with `1 + r ≠ 0`,
+    `bbn_s991_electronPerBaryon (bbnHeliumMassFraction r)` equals the freeze-out
+    proton nucleon fraction `1 / (1 + r)` (`= 7/8` at `r = 1/7`), and when `1 - r ≠ 0`,
+    `bbn_s987_heliumToHydrogenNumberRatio (bbnHeliumMassFraction r) = r / (2 (1 - r))`,
+    while across `bbn_helium4_observed.interval` (`[0.2419, 0.2487]`) the electron-per-baryon
+    ratio is enclosed in `[0.87565, 0.87905]`, with `BBNHelium4Test` consistent. -/
+theorem bbn_s991_electron_per_baryon_and_helium_number_identity_matches_derived :
+    bbn_s991_electronPerBaryon (bbnHeliumMassFraction (1 / 7)) = 7 / 8 ∧
+    (∀ r : ℝ, 1 + r ≠ 0 →
+      bbn_s991_electronPerBaryon (bbnHeliumMassFraction r) = 1 / (1 + r)) ∧
+    (∀ r : ℝ, 1 + r ≠ 0 → 1 - r ≠ 0 →
+      bbn_s987_heliumToHydrogenNumberRatio (bbnHeliumMassFraction r) =
+        r / (2 * (1 - r))) ∧
+    (∀ Y_p ∈ bbn_helium4_observed.interval,
+      bbn_s991_electronPerBaryon Y_p ∈
+        Set.Icc (87565 / 100000 : ℝ) (87905 / 100000)) ∧
+    TestablePrediction.isConsistent (alpha := BBNHelium4Test) := by
+  refine ⟨by unfold bbn_s991_electronPerBaryon bbnHeliumMassFraction; norm_num,
+    ?_, ?_, ?_, bbnHelium4Test_consistent⟩
+  · intro r hr
+    unfold bbn_s991_electronPerBaryon bbnHeliumMassFraction
+    field_simp [hr]
+    ring
+  · intro r hr1 hr2
+    unfold bbn_s987_heliumToHydrogenNumberRatio bbnHeliumMassFraction
+    have hsub : 1 - 2 * r / (1 + r) = (1 - r) / (1 + r) := by
+      field_simp [hr1]
+      ring
+    rw [hsub]
+    field_simp [hr1, hr2]
+    ring
+  · intro Y_p hY
+    rw [Measurement.interval, Set.mem_Icc] at hY
+    simp only [bbn_helium4_observed] at hY
+    unfold bbn_s991_electronPerBaryon
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hY.1, hY.2]
+
+/-- **Derived Cooke–Pitrou deuterium abundance ratio enclosure and `η₁₀ ↔ Ω_b h²` roundtrip lock.**
+    Connects the Cooke 2018 observed `(D/H)_p` (`2.527 ± 0.030 × 10⁻⁵`) and Pitrou 2018 SBBN
+    predicted `(D/H)_p` (`2.459 ± 0.036 × 10⁻⁵`), proving their central difference is `17 / 250`,
+    their ratio `bbn_s991_deuteriumRatio` across the 1σ intervals is enclosed in
+    `[2497 / 2495, 2557 / 2423]`, and `bbn_s987_omegaBFromEta10` inverts `bbnEta10` across all of
+    `bbn_baryon_density.interval`, with both `BBNDeuteriumTest` and `BBNDeuteriumPredictedTest`
+    consistent. -/
+theorem bbn_s991_deuterium_abundance_ratio_and_eta_roundtrip_matches_derived :
+    (bbn_deuterium_observed.value : ℝ) - (bbn_deuterium_predicted.value : ℝ) = 17 / 250 ∧
+    (∀ d_o ∈ bbn_deuterium_observed.interval,
+      ∀ d_p ∈ bbn_deuterium_predicted.interval,
+        bbn_s991_deuteriumRatio d_o d_p ∈
+          Set.Icc (2497 / 2495 : ℝ) (2557 / 2423)) ∧
+    (∀ om ∈ bbn_baryon_density.interval,
+      bbn_s987_omegaBFromEta10 (bbnEta10 om) = om ∧
+      bbnEta10 om ∈ Set.Icc (6086058 / 1000000 : ℝ) (6168228 / 1000000)) ∧
+    TestablePrediction.isConsistent (alpha := BBNDeuteriumTest) ∧
+    TestablePrediction.isConsistent (alpha := BBNDeuteriumPredictedTest) := by
+  refine ⟨by simp [bbn_deuterium_observed, bbn_deuterium_predicted]; norm_num,
+    ?_, ?_, bbnDeuteriumTest_consistent, bbnDeuteriumPredictedTest_consistent⟩
+  · intro d_o ho d_p hp
+    rw [Measurement.interval, Set.mem_Icc] at ho hp
+    simp only [bbn_deuterium_observed] at ho
+    simp only [bbn_deuterium_predicted] at hp
+    unfold bbn_s991_deuteriumRatio
+    have hp_pos : (0 : ℝ) < d_p := by linarith [hp.1]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hp_pos]; linarith [ho.1, hp.2]
+    · rw [div_le_iff₀ hp_pos]; linarith [ho.2, hp.1]
+  · intro om hom
+    refine ⟨by unfold bbn_s987_omegaBFromEta10 bbnEta10; ring, ?_⟩
+    rw [Measurement.interval, Set.mem_Icc] at hom
+    simp only [bbn_baryon_density] at hom
+    unfold bbnEta10
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hom.1, hom.2]
+
+#check bbn_s991_electronPerBaryon
+#check bbn_s991_deuteriumRatio
+#check bbn_s991_electron_per_baryon_and_helium_number_identity_matches_derived
+#check bbn_s991_deuterium_abundance_ratio_and_eta_roundtrip_matches_derived
+
 assert_pure_kernel bbn_helium4_freezeout_matches_derived
 assert_pure_kernel bbn_deuterium_concordance_matches_derived
 assert_pure_kernel bbn_w5_helium4_predicted_inversion_matches_derived
 assert_pure_kernel bbn_w5_lithium7_depletion_factor_matches_derived
 assert_pure_kernel bbn_s987_hydrogen_helium_mass_conservation_matches_derived
 assert_pure_kernel bbn_s987_helium_number_ratio_and_eta_inversion_matches_derived
+assert_pure_kernel bbn_s991_electron_per_baryon_and_helium_number_identity_matches_derived
+assert_pure_kernel bbn_s991_deuterium_abundance_ratio_and_eta_roundtrip_matches_derived
 
 end PhysProof
+

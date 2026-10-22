@@ -1043,4 +1043,123 @@ theorem cm_classics_s989_type_i_gl_kappa_and_free_electron_exclusion_matches_der
 assert_pure_kernel cm_classics_s989_qhe_conductance_and_plateau_scaling_matches_derived
 assert_pure_kernel cm_classics_s989_type_i_gl_kappa_and_free_electron_exclusion_matches_derived
 
+/-- Quantized integer quantum Hall conductance `G_xy(ν) = ν · G_0` for filling factor `ν`. -/
+noncomputable def cm_classics_s991_hallConductance (ν : ℕ) : ℝ :=
+  (ν : ℝ) * cm_classics_s989_conductanceQuantumSI
+
+/-- BCS Pippard clean-limit coherence length `ξ_0 = ħ v_F / (π Δ_0)`. -/
+noncomputable def cm_classics_s991_bcsCoherence (hbar vF gap : ℝ) : ℝ :=
+  hbar * vF / (Real.pi * gap)
+
+/-- **Derived QHE `ν = 3, 4` discovery plateau bounds, harmonic ladder differences, and conductance reciprocity lock.**
+    Proves that for every nonzero filling factor `ν`, the quantized Hall resistance
+    `R_xy(ν) = R_K / ν` and Hall conductance `G_xy(ν) = ν G_0` satisfy exact reciprocity
+    `R_xy(ν) · G_xy(ν) = 1`, establishes the harmonic plateau difference identities across
+    `ν = 1, 2, 3, 4`, brackets the `ν = 3` (`[8604.26, 8604.27] Ω`) and `ν = 4`
+    (`[6453.20, 6453.21] Ω`) plateaus used in von Klitzing's 1980 MOSFET measurement,
+    and certifies `VonKlitzing1980Test` consistency. -/
+theorem cm_classics_s991_qhe_higher_plateaus_and_conductance_ladder_matches_derived :
+    (∀ ν : ℕ, ν ≠ 0 →
+      cm_classics_s989_hallPlateau ν * cm_classics_s991_hallConductance ν = 1) ∧
+    cm_classics_s989_hallPlateau 1 - cm_classics_s989_hallPlateau 2 =
+      cm_classics_s989_hallPlateau 2 ∧
+    cm_classics_s989_hallPlateau 2 - cm_classics_s989_hallPlateau 4 =
+      cm_classics_s989_hallPlateau 4 ∧
+    cm_classics_s989_hallPlateau 1 = 3 * cm_classics_s989_hallPlateau 3 ∧
+    cm_classics_s989_hallPlateau 3 ∈
+      Set.Icc (860426 / 100 : ℝ) (860427 / 100) ∧
+    cm_classics_s989_hallPlateau 4 ∈
+      Set.Icc (645320 / 100 : ℝ) (645321 / 100) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzing1980Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, von_klitzing_1980_consistent⟩
+  · intro ν hν
+    have hνR : (ν : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hν
+    unfold cm_classics_s989_hallPlateau cm_classics_s991_hallConductance
+      cm_classics_s989_vonKlitzingSI cm_classics_s989_conductanceQuantumSI
+    field_simp [hνR]
+  · unfold cm_classics_s989_hallPlateau
+    push_cast
+    ring
+  · unfold cm_classics_s989_hallPlateau
+    push_cast
+    ring
+  · unfold cm_classics_s989_hallPlateau
+    push_cast
+    ring
+  · unfold cm_classics_s989_hallPlateau cm_classics_s989_vonKlitzingSI
+    rw [Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · unfold cm_classics_s989_hallPlateau cm_classics_s989_vonKlitzingSI
+    rw [Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+
+/-- **Derived BCS Pippard free-electron coherence nanometer bracket, band exclusion, and 3D-to-2D ⁴He superfluid ratio lock.**
+    Brackets the free-electron BCS Pippard coherence length `10⁹ · ξ_0`
+    (`v_F = 2.03 × 10⁶ m/s`, `Δ_0 = 0.18 meV`) inside `[2362, 2363] nm` — proving it
+    exceeds `AluminumCoherenceTest.theoreticalBound` (`[1400, 1800] nm`) — and brackets
+    the 3D-to-2D superfluid transition temperature ratio `T_λ / T_BKT ∈ [1.76, 1.93]`
+    across `helium4_lambda_temperature.interval` and `bkt_universal_jump_temperature.interval`,
+    bundled with `AluminumCoherenceTest` and `Helium4LambdaTest` consistency. -/
+theorem cm_classics_s991_bcs_pippard_coherence_and_helium_ratio_matches_derived :
+    (∀ hbar vF gap : ℝ,
+      cm_classics_s991_bcsCoherence hbar (2 * vF) gap =
+        2 * cm_classics_s991_bcsCoherence hbar vF gap) ∧
+    10 ^ 9 * cm_classics_s991_bcsCoherence
+        (1054571817 / 10 ^ 43) (203 * 10 ^ 4) (28839179412 / 10 ^ 33) ∈
+      Set.Icc (2362 : ℝ) 2363 ∧
+    10 ^ 9 * cm_classics_s991_bcsCoherence
+        (1054571817 / 10 ^ 43) (203 * 10 ^ 4) (28839179412 / 10 ^ 33) ∉
+      TestablePrediction.theoreticalBound (alpha := AluminumCoherenceTest) ∧
+    (∀ T_2d ∈ bkt_universal_jump_temperature.interval,
+      ∀ T_3d ∈ helium4_lambda_temperature.interval,
+        T_3d / T_2d ∈ Set.Icc (176 / 100 : ℝ) (193 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := AluminumCoherenceTest) ∧
+    TestablePrediction.isConsistent (alpha := Helium4LambdaTest) := by
+  have hbcs : 10 ^ 9 * cm_classics_s991_bcsCoherence
+      (1054571817 / 10 ^ 43) (203 * 10 ^ 4) (28839179412 / 10 ^ 33) ∈
+      Set.Icc (2362 : ℝ) 2363 := by
+    unfold cm_classics_s991_bcsCoherence
+    have hden_pos : (0 : ℝ) < Real.pi * (28839179412 / 10 ^ 33) := by positivity
+    rw [Set.mem_Icc]
+    constructor
+    · rw [ ← mul_div_assoc, le_div_iff₀ hden_pos]
+      have hpi := Real.pi_lt_d6
+      linarith
+    · rw [ ← mul_div_assoc, div_le_iff₀ hden_pos]
+      have hpi := Real.pi_gt_d6
+      linarith
+  refine ⟨?_, hbcs, ?_, ?_, aluminum_coherence_consistent, helium4_lambda_consistent⟩
+  · intro hbar vF gap
+    unfold cm_classics_s991_bcsCoherence
+    ring
+  · change 10 ^ 9 * cm_classics_s991_bcsCoherence
+        (1054571817 / 10 ^ 43) (203 * 10 ^ 4) (28839179412 / 10 ^ 33) ∉
+      Set.Icc (1400 : ℝ) 1800
+    rw [Set.mem_Icc] at hbcs ⊢
+    rintro ⟨_, hhi⟩
+    linarith [hbcs.1]
+  · intro T_2d h2d T_3d h3d
+    rw [Measurement.interval, Set.mem_Icc] at h2d h3d
+    simp only [bkt_universal_jump_temperature] at h2d
+    simp only [helium4_lambda_temperature] at h3d
+    push_cast at h2d h3d
+    have h2d_pos : (0 : ℝ) < T_2d := by linarith [h2d.1]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ h2d_pos]
+      linarith [h2d.2, h3d.1]
+    · rw [div_le_iff₀ h2d_pos]
+      linarith [h2d.1, h3d.2]
+
+#check cm_classics_s991_hallConductance
+#check cm_classics_s991_bcsCoherence
+#check cm_classics_s991_qhe_higher_plateaus_and_conductance_ladder_matches_derived
+#check cm_classics_s991_bcs_pippard_coherence_and_helium_ratio_matches_derived
+assert_pure_kernel cm_classics_s991_qhe_higher_plateaus_and_conductance_ladder_matches_derived
+assert_pure_kernel cm_classics_s991_bcs_pippard_coherence_and_helium_ratio_matches_derived
+
 end PhysProof
+
+

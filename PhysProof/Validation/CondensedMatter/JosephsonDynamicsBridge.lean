@@ -227,6 +227,87 @@ theorem jos_dyn_s989_mode_swap_antisymmetry_and_conserved_norm_matches_derived :
 #check jos_dyn_s989_polar_quadrature_max_current_zero_correction_matches_derived
 #check jos_dyn_s989_mode_swap_antisymmetry_and_conserved_norm_matches_derived
 
+/-- Phase-independent Pythagorean invariant linking `transferCurrent` and
+`voltageCorrection` across arbitrary polar states `(polar r θ, polar s φ)`, together
+with antiphase (`φ = θ + π`) current vanishing and voltage-correction sign reversal. -/
+theorem jos_dyn_s991_polar_pythagorean_invariant_and_antiphase_matches_derived
+    (h q K r s θ φ : ℝ) (hh : h ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0) (hs : s ≠ 0) :
+    ((r ^ 2 - s ^ 2) * h * transferCurrent h K (polar r θ) (polar s φ)) ^ 2 +
+      (2 * q * r ^ 2 * s ^ 2 *
+        voltageCorrection q K (polar r θ) (polar s φ)) ^ 2 =
+      (2 * K * r * s * (r ^ 2 - s ^ 2)) ^ 2 ∧
+    transferCurrent h K (polar r θ) (polar s (θ + Real.pi)) = 0 ∧
+    voltageCorrection q K (polar r θ) (polar s (θ + Real.pi)) =
+      -voltageCorrection q K (polar r θ) (polar s θ) := by
+  have hsub : θ + Real.pi - θ = Real.pi := by ring
+  refine ⟨?_, ?_, ?_⟩
+  · rw [sinusoidal_current]
+    unfold voltageCorrection
+    rw [polar_phase_correction q K r s θ φ hr hs]
+    have h1 : (r ^ 2 - s ^ 2) * h * (2 * (K / h) * r * s * Real.sin (φ - θ)) =
+        2 * K * r * s * (r ^ 2 - s ^ 2) * Real.sin (φ - θ) := by
+      field_simp [hh]
+    have h2 : 2 * q * r ^ 2 * s ^ 2 *
+        (K / q * (r ^ 2 - s ^ 2) / (r * s) * Real.cos (φ - θ)) =
+        2 * K * r * s * (r ^ 2 - s ^ 2) * Real.cos (φ - θ) := by
+      field_simp [hq, hr, hs]
+    rw [h1, h2]
+    calc
+      (2 * K * r * s * (r ^ 2 - s ^ 2) * Real.sin (φ - θ)) ^ 2 +
+          (2 * K * r * s * (r ^ 2 - s ^ 2) * Real.cos (φ - θ)) ^ 2
+        = (2 * K * r * s * (r ^ 2 - s ^ 2)) ^ 2 *
+            (Real.sin (φ - θ) ^ 2 + Real.cos (φ - θ) ^ 2) := by ring
+      _ = (2 * K * r * s * (r ^ 2 - s ^ 2)) ^ 2 := by
+        rw [Real.sin_sq_add_cos_sq, mul_one]
+  · rw [sinusoidal_current, hsub, Real.sin_pi, mul_zero]
+  · unfold voltageCorrection
+    rw [polar_phase_correction q K r s θ (θ + Real.pi) hr hs,
+        polar_phase_correction q K r s θ θ hr hs,
+        hsub, sub_self, Real.cos_pi, Real.cos_zero]
+    ring
+
+/-- Quarter-period (`t = π/2`) population inversion and voltage-correction sign
+reversal along the imbalanced resonant trajectory `(resonant 1 2, resonant 2 1)`,
+together with Cooper-pair carrier-charge halving (`q ↦ 2q`) of `bareVoltage` and
+`voltageCorrection`. -/
+theorem jos_dyn_s991_resonant_quarter_period_swap_and_carrier_scaling_matches_derived :
+    population (resonant 1 2 (Real.pi / 2)) = 4 ∧
+    population (resonant 2 1 (Real.pi / 2)) = 1 ∧
+    voltageCorrection 1 1
+      (resonant 1 2 (Real.pi / 2)) (resonant 2 1 (Real.pi / 2)) = 3 / 2 ∧
+    voltageCorrection 1 1 (resonant 1 2 0) (resonant 2 1 0) +
+      voltageCorrection 1 1
+        (resonant 1 2 (Real.pi / 2)) (resonant 2 1 (Real.pi / 2)) = 0 ∧
+    (∀ h q K : ℝ, ∀ a b : ℝ → ℂ, ∀ t : ℝ,
+      bareVoltage h (2 * q) a b t = bareVoltage h q a b t / 2 ∧
+      voltageCorrection (2 * q) K (a t) (b t) =
+        voltageCorrection q K (a t) (b t) / 2) := by
+  have hr12 : resonant 1 2 (Real.pi / 2) = 2 * I := by
+    simp [resonant, Real.cos_pi_div_two, Real.sin_pi_div_two]
+    ring
+  have hr21 : resonant 2 1 (Real.pi / 2) = I := by
+    simp [resonant, Real.cos_pi_div_two, Real.sin_pi_div_two]
+  have hvc_pi2 : voltageCorrection 1 1
+      (resonant 1 2 (Real.pi / 2)) (resonant 2 1 (Real.pi / 2)) = 3 / 2 := by
+    rw [hr12, hr21]
+    norm_num [voltageCorrection, coherence, population, normSq_apply]
+  refine ⟨?_, ?_, hvc_pi2, ?_, ?_⟩
+  · rw [hr12]
+    norm_num [population, normSq_apply]
+  · rw [hr21]
+    norm_num [population, normSq_apply]
+  · rw [populated_bare_voltage_counterexample.2.2.2, hvc_pi2]
+    norm_num
+  · intro h q K a b t
+    constructor
+    · unfold bareVoltage
+      ring
+    · unfold voltageCorrection
+      ring
+
+#check jos_dyn_s991_polar_pythagorean_invariant_and_antiphase_matches_derived
+#check jos_dyn_s991_resonant_quarter_period_swap_and_carrier_scaling_matches_derived
+
 end PhysProof.Validation.JosephsonDynamicsBridge
 
 assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.calibrated_voltage
@@ -245,3 +326,8 @@ open PhysProof.Validation.JosephsonDynamicsBridge in
 assert_pure_kernel jos_dyn_s989_polar_quadrature_max_current_zero_correction_matches_derived
 open PhysProof.Validation.JosephsonDynamicsBridge in
 assert_pure_kernel jos_dyn_s989_mode_swap_antisymmetry_and_conserved_norm_matches_derived
+open PhysProof.Validation.JosephsonDynamicsBridge in
+assert_pure_kernel jos_dyn_s991_polar_pythagorean_invariant_and_antiphase_matches_derived
+open PhysProof.Validation.JosephsonDynamicsBridge in
+assert_pure_kernel jos_dyn_s991_resonant_quarter_period_swap_and_carrier_scaling_matches_derived
+
