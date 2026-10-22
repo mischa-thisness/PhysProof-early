@@ -1433,6 +1433,94 @@ theorem zoo_w4_nucleon_lepton_mass_ratios_and_isospin_matches_derived :
   · unfold proton_mass_mev jpsi_mass upsilon_mass z_boson_mass
     refine ⟨by norm_num, by norm_num, by norm_num⟩
 
+/-- Two-body pair-decay Q-value `Q(P → X + X̄) = m_P - 2 m_X` (MeV). -/
+def zoo_w12_dileptonQValue (m_parent m_lepton : ℚ) : ℚ :=
+  m_parent - 2 * m_lepton
+
+/-- Fractional mass splitting `(m_heavy - m_light) / m_light` within an isospin multiplet. -/
+def zoo_w12_fractionalMassSplitting (m_heavy m_light : ℚ) : ℚ :=
+  (m_heavy - m_light) / m_light
+
+/-- **Derived quarkonium dilepton/baryon pair thresholds and tau-to-muon/proton mass ratios.**
+    Proves that on the PDG 2024 particle masses:
+    1. `m_τ / m_μ ∈ [16.817, 16.818]` and `m_τ / m_p ∈ [1.893, 1.894]`;
+    2. `J/ψ(1S) → μ⁺ μ⁻` (`Q > 2885` MeV) and `J/ψ(1S) → p p̄` (`Q > 1220` MeV) are kinematically
+       open whereas `J/ψ(1S) → τ⁺ τ⁻` is closed (`Q = -45696 / 100 = -456.96` MeV `< 0`);
+    3. `Υ(1S) → τ⁺ τ⁻` is kinematically open with `Q = 590654 / 100 = 5906.54` MeV (`> 5900` MeV);
+    4. `JpsiMassTest`, `UpsilonMassTest`, `TauMassTest`, `MuonMassTest`, and `ProtonMassTest`
+       are all consistent. -/
+theorem zoo_w12_quarkonium_lepton_thresholds_and_tau_muon_ratio_matches_derived :
+    tau_lepton_mass.value / muon_mass_mev.value ∈
+      Set.Icc (16817 / 1000 : ℚ) (16818 / 1000) ∧
+    tau_lepton_mass.value / proton_mass_mev.value ∈
+      Set.Icc (1893 / 1000 : ℚ) (1894 / 1000) ∧
+    ((2885 : ℚ) < zoo_w12_dileptonQValue jpsi_mass.value muon_mass_mev.value ∧
+     (1220 : ℚ) < zoo_w12_dileptonQValue jpsi_mass.value proton_mass_mev.value ∧
+     zoo_w12_dileptonQValue jpsi_mass.value tau_lepton_mass.value = -45696 / 100 ∧
+     zoo_w12_dileptonQValue upsilon_mass.value tau_lepton_mass.value = 590654 / 100) ∧
+    TestablePrediction.isConsistent (alpha := JpsiMassTest) ∧
+    TestablePrediction.isConsistent (alpha := UpsilonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := TauMassTest) ∧
+    TestablePrediction.isConsistent (alpha := MuonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ProtonMassTest) := by
+  refine ⟨?_, ?_, ⟨?_, ?_, ?_, ?_⟩,
+    jpsiMassTest_consistent, upsilonMassTest_consistent,
+    tauMassTest_consistent, muonMassTest_consistent, protonMassTest_consistent⟩
+  · simp only [tau_lepton_mass, muon_mass_mev, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [tau_lepton_mass, proton_mass_mev, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold zoo_w12_dileptonQValue jpsi_mass muon_mass_mev; norm_num
+  · unfold zoo_w12_dileptonQValue jpsi_mass proton_mass_mev; norm_num
+  · unfold zoo_w12_dileptonQValue jpsi_mass tau_lepton_mass; norm_num
+  · unfold zoo_w12_dileptonQValue upsilon_mass tau_lepton_mass; norm_num
+
+/-- **Derived neutron-to-muon weak-lifetime ratio and fractional pion vs nucleon isospin splitting.**
+    Proves that on the PDG 2024 weak lifetimes and hadron masses:
+    1. the neutron-to-muon mean lifetime ratio `τ_n / (τ_μ / 10⁶)` lies in
+       `[3.9982 × 10⁸, 3.9983 × 10⁸]`;
+    2. the fractional pion electromagnetic splitting `(m_{π⁺} - m_{π⁰}) / m_{π⁰}` lies in
+       `[0.03403, 0.03404]` while the fractional nucleon isospin splitting `(m_n - m_p) / m_p`
+       lies in `[0.001378, 0.001379]` (over `24×` smaller);
+    3. `zoo_w5_pionEmMassSqSplitting m_pic m_pi0 = (m_pic - m_pi0) * (m_pic + m_pi0)` holds
+       identically alongside the 4-link 1σ hierarchy `pdg2024_mass_hierarchy_long_chain_1sigma`;
+    4. `NeutronLifetimeTest`, `MuonLifetimeTest`, `PionChargedMassTest`, `PionNeutralMassTest`,
+       `NeutronMassTest`, and `ProtonMassTest` are consistent. -/
+theorem zoo_w12_weak_lifetime_hierarchy_and_pion_electromagnetic_fraction_matches_derived :
+    neutron_lifetime.value / (muon_lifetime_us.value / 10 ^ 6) ∈
+      Set.Icc (39982 / 100 * 10 ^ 6 : ℚ) (39983 / 100 * 10 ^ 6) ∧
+    zoo_w12_fractionalMassSplitting pion_charged_mass.value pion_neutral_mass.value ∈
+      Set.Icc (3403 / 100000 : ℚ) (3404 / 100000) ∧
+    zoo_w12_fractionalMassSplitting neutron_mass_mev.value proton_mass_mev.value ∈
+      Set.Icc (1378 / 1000000 : ℚ) (1379 / 1000000) ∧
+    (∀ m_pic m_pi0 : ℚ,
+       zoo_w5_pionEmMassSqSplitting m_pic m_pi0 = (m_pic - m_pi0) * (m_pic + m_pi0)) ∧
+    ((proton_mass_mev.value : ℝ) + proton_mass_mev.uncertainty <
+       (neutron_mass_mev.value : ℝ) - neutron_mass_mev.uncertainty ∧
+     (pion_neutral_mass.value : ℝ) + pion_neutral_mass.uncertainty <
+       (pion_charged_mass.value : ℝ) - pion_charged_mass.uncertainty ∧
+     (electron_mass_mev.value : ℝ) + electron_mass_mev.uncertainty <
+       (muon_mass_mev.value : ℝ) - muon_mass_mev.uncertainty ∧
+     (muon_mass_mev.value : ℝ) + muon_mass_mev.uncertainty <
+       (tau_lepton_mass.value : ℝ) - tau_lepton_mass.uncertainty) ∧
+    TestablePrediction.isConsistent (alpha := NeutronLifetimeTest) ∧
+    TestablePrediction.isConsistent (alpha := MuonLifetimeTest) ∧
+    TestablePrediction.isConsistent (alpha := PionChargedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := PionNeutralMassTest) ∧
+    TestablePrediction.isConsistent (alpha := NeutronMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ProtonMassTest) := by
+  refine ⟨?_, ?_, ?_, fun m_pic m_pi0 => by unfold zoo_w5_pionEmMassSqSplitting; ring,
+    pdg2024_mass_hierarchy_long_chain_1sigma,
+    neutronLifetimeTest_consistent, muonLifetimeTest_consistent,
+    pionChargedMassTest_consistent, pionNeutralMassTest_consistent,
+    neutronMassTest_consistent, protonMassTest_consistent⟩
+  · simp only [neutron_lifetime, muon_lifetime_us, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [zoo_w12_fractionalMassSplitting, pion_charged_mass, pion_neutral_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [zoo_w12_fractionalMassSplitting, neutron_mass_mev, proton_mass_mev, Set.mem_Icc]
+    constructor <;> norm_num
+
 #check zoo_w5_koideRatio
 #check zoo_w5_tauDecayQValue
 #check zoo_w5_pionEmMassSqSplitting
@@ -1442,10 +1530,14 @@ theorem zoo_w4_nucleon_lepton_mass_ratios_and_isospin_matches_derived :
 #check zoo_w4_gmorMassSqRatio
 #check zoo_w4_kaonTwoPionQValue
 #check zoo_w4_kaonThreePionQValue
+#check zoo_w12_dileptonQValue
+#check zoo_w12_fractionalMassSplitting
 #check zoo_w5_koide_and_tau_hadronic_kinematics_matches_derived
 #check zoo_w5_meson_gmor_and_z_narrow_width_matches_derived
 #check zoo_w4_chiral_gmor_and_kaon_decay_kinematics_matches_derived
 #check zoo_w4_nucleon_lepton_mass_ratios_and_isospin_matches_derived
+#check zoo_w12_quarkonium_lepton_thresholds_and_tau_muon_ratio_matches_derived
+#check zoo_w12_weak_lifetime_hierarchy_and_pion_electromagnetic_fraction_matches_derived
 example :
     zoo_w5_koideRatio electron_mass_mev.value muon_mass_mev.value tau_lepton_mass.value ∈
       Set.Icc (66666 / 100000 : ℝ) (66667 / 100000) :=
@@ -1458,6 +1550,8 @@ assert_pure_kernel zoo_w5_koide_and_tau_hadronic_kinematics_matches_derived
 assert_pure_kernel zoo_w5_meson_gmor_and_z_narrow_width_matches_derived
 assert_pure_kernel zoo_w4_chiral_gmor_and_kaon_decay_kinematics_matches_derived
 assert_pure_kernel zoo_w4_nucleon_lepton_mass_ratios_and_isospin_matches_derived
+assert_pure_kernel zoo_w12_quarkonium_lepton_thresholds_and_tau_muon_ratio_matches_derived
+assert_pure_kernel zoo_w12_weak_lifetime_hierarchy_and_pion_electromagnetic_fraction_matches_derived
 
 end PhysProof
 
