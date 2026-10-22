@@ -1,0 +1,120 @@
+{
+  "source_commit": "3d27fd5312f299677a8b311a9e8e3827f759872f",
+  "recorded_utc": "2026-10-22T03:19:49.484738+00:00",
+  "source_inputs": 880,
+  "source_hash_or_mtime_changes_after_producers": [],
+  "axiom_count": 118,
+  "atlas_hash": "33189db30b47",
+  "atlas_nodes": 24794,
+  "browser_pass": true,
+  "browser_assertions": 53,
+  "local_url": "http://127.0.0.1:8800/",
+  "live_http_status": 200,
+  "local_only": true,
+  "published": false,
+  "independent_kernel_replay": false,
+  "retired_definitions": [
+    {
+      "name": "G\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3559,
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.G\u2082",
+        "index": 11443,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 3559,
+        "inspector_text": "G\u2082\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSOConnectivity.lean\n\u203a\nG\u2082\nSOURCE STATEMENT EXCERPT\ndef G\u2082 : Type\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe exceptional group G\u2082, constructed as all real linear automorphisms of the Cayley\u2013Dickson octonion algebra. The carrier no longer needs an axiom; the compact-simple Lie group property remains a separate obligation below.\nIN PLAIN LANGUAGE\nThink of a number like 12 that breaks into smaller factors versus a prime like 7 that does not. This file shows that the groups describing rotations in space and certain quantum symmetries are the **primes of symmetry**: they form one indivisible block that cannot be cleanly broken into smaller symmetry pieces. It also flags the one famous oddball \u2014 four-dimensional rotations \u2014 that *does* split into two, much like noting an exception to an otherwise clean rule.\nconfidence 76 \u00b7 fair analogy\nWhere this breaks: Prime/factoring captures 'no proper normal subgroups' but drops the continuous Lie-group and Lie-algebra machinery and blurs the algebraic PSU(n) case into the geometric SO(n) case.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n4 steps above bedrock \u00b7 height 1\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Algebra/LieGroup/SOConnectivity.lean:3559\nleans on it\n6 \u00b7 rests on 1 \u00b7 cites 0 bedrock constants\nextent\n4 source lines\nRESTS ON (1)\nAut\n11\nRESTED ON BY (6)\ninst Topological Space G\u2082\n0\ninst Group G\u2082\n0\ninst Compact Simple Lie Group G\u2082\n0\ninst T2 Space G\u2082\n0\ninst Is Topological Group G\u2082\n0\nG\u2082 nontrivial\n0\nPROVENANCE\nfile origin estimate\nsession 141\nfile last commit\n2026-10-22 02:52:58 UTC \u00b7 Construct octonion automorphisms and replace G2 data axioms\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "3559\ndef G\u2082 : Type := Octonion.Aut"
+    },
+    {
+      "name": "instGroupG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3569,
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.instGroupG\u2082",
+        "index": 11445,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 3569,
+        "inspector_text": "inst Group G\u2082\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSOConnectivity.lean\n\u203a\ninstGroupG\u2082\nSOURCE STATEMENT EXCERPT\n@[implicit_reducible] def instGroupG\u2082 : Group G\u2082\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nGroup operations are composition and inversion of octonion automorphisms.\nIN PLAIN LANGUAGE\nThink of a number like 12 that breaks into smaller factors versus a prime like 7 that does not. This file shows that the groups describing rotations in space and certain quantum symmetries are the **primes of symmetry**: they form one indivisible block that cannot be cleanly broken into smaller symmetry pieces. It also flags the one famous oddball \u2014 four-dimensional rotations \u2014 that *does* split into two, much like noting an exception to an otherwise clean rule.\nconfidence 76 \u00b7 fair analogy\nWhere this breaks: Prime/factoring captures 'no proper normal subgroups' but drops the continuous Lie-group and Lie-algebra machinery and blurs the algebraic PSU(n) case into the geometric SO(n) case.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n5 steps above bedrock \u00b7 height 0\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Algebra/LieGroup/SOConnectivity.lean:3569\nleans on it\n0 \u00b7 rests on 2 \u00b7 cites 2 bedrock constants\nextent\n2 source lines\nRESTS ON (2)\nAut\n11\nG\u2082\n6\nbedrock: Mathlib.Algebra, Group\nRESTED ON BY (0)\nnothing rests on it yet (a frontier statement)\nPROVENANCE\nfile origin estimate\nsession 141\nfile last commit\n2026-10-22 02:52:58 UTC \u00b7 Construct octonion automorphisms and replace G2 data axioms\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "3569\n@[implicit_reducible] def instGroupG\u2082 : Group G\u2082 := inferInstanceAs (Group Octonion.Aut)"
+    },
+    {
+      "name": "instTopologicalSpaceG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3563,
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.instTopologicalSpaceG\u2082",
+        "index": 11444,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 3563,
+        "inspector_text": "inst Topological Space G\u2082\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSOConnectivity.lean\n\u203a\ninstTopologicalSpaceG\u2082\nSOURCE STATEMENT EXCERPT\n@[implicit_reducible] def instTopologicalSpaceG\u2082 : TopologicalSpace G\u2082\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe canonical subspace topology from invertible continuous endomorphisms of the eight-dimensional real octonion space.\nIN PLAIN LANGUAGE\nThink of a number like 12 that breaks into smaller factors versus a prime like 7 that does not. This file shows that the groups describing rotations in space and certain quantum symmetries are the **primes of symmetry**: they form one indivisible block that cannot be cleanly broken into smaller symmetry pieces. It also flags the one famous oddball \u2014 four-dimensional rotations \u2014 that *does* split into two, much like noting an exception to an otherwise clean rule.\nconfidence 76 \u00b7 fair analogy\nWhere this breaks: Prime/factoring captures 'no proper normal subgroups' but drops the continuous Lie-group and Lie-algebra machinery and blurs the algebraic PSU(n) case into the geometric SO(n) case.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n5 steps above bedrock \u00b7 height 0\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Algebra/LieGroup/SOConnectivity.lean:3563\nleans on it\n0 \u00b7 rests on 2 \u00b7 cites 2 bedrock constants\nextent\n4 source lines\nRESTS ON (2)\nAut\n11\nG\u2082\n6\nbedrock: Mathlib.Topology, TopologicalSpace\nRESTED ON BY (0)\nnothing rests on it yet (a frontier statement)\nPROVENANCE\nfile origin estimate\nsession 141\nfile last commit\n2026-10-22 02:52:58 UTC \u00b7 Construct octonion automorphisms and replace G2 data axioms\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "3563\n@[implicit_reducible] def instTopologicalSpaceG\u2082 : TopologicalSpace G\u2082 :="
+    },
+    {
+      "name": "Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 148,
+      "source_sha256": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.Spin10",
+        "index": 11797,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 148,
+        "inspector_text": "Spin10\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSpin10Model.lean\n\u203a\nSpin10\nSOURCE STATEMENT EXCERPT\ndef Spin10 : Type\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nSpin(10), concretely the even Clifford spin group of the positive Euclidean quadratic form on `Fin 10 \u2192 \u211d`. The Clifford algebra is equipped with its canonical finite-dimensional real vector-space topology. Mathlib's Clifford conjugation negates vectors, so positive unit vectors enter this spin group in pairs; `EuclideanSpin.pair` verifies membership directly. This definition does not itself prove the covering map to SO(10) or the compact-simple properties assumed below. Reference: Lawson & Michelsohn, *Spin Geometry*, Ch. I.\nIN PLAIN LANGUAGE\nPicture a set of nesting gift boxes: the Standard Model box fits inside the SU(5) box, which fits inside the big **Spin(10)** box, and there are two routes inward that the file declares always end up in the exact same place. One special drawer inside holds a four-by-four grid of exactly sixteen slots (2\u2074 = 16) for one family of particles \u2014 and the highlighted sixteenth slot, the one that demands a right-handed neutrino, is what makes the set fit snugly. The large Spin(10) box now has a concrete Clifford-algebra construction, including its group operations and usual topology. The file also checks slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of machinery). Its compact-simple properties, the two routes, and their agreement remain assumptions; the sixteen slots alone do not construct a spinor representation.\nconfidence 80 \u00b7 strong analogy\nWhere this breaks: Nesting boxes suggest set containment, but the real relations are group embeddings (homomorphisms); the 4\u00d74 grid shows the proved count 2\u2074=16, not the 10+5bar+1 branching substructure.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n2 steps above bedrock \u00b7 height 4\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Physics/GUT/Spin10Model.lean:148\nleans on it\n15 \u00b7 rests on 1 \u00b7 cites 0 bedrock constants\nextent\n11 source lines\nRESTS ON (1)\nSpin\n9\nRESTED ON BY (15)\nincl SU5 Spin10\n4\nincl PS Spin10\n4\ninst Group\n1\ninst Topological Space\n1\ninst Compact Simple Lie Group\n1\ngrand unified proof spin10\n0\nmass gap universality\n0\ngrand unified proof spin10 unconditional\n0\nmass gap universality unconditional\n0\ninst Group Spin10\n0\ninst Topological Space Spin10\n0\nis Topological Group\n0\nshow all 15\nPROVENANCE\nfile origin estimate\nsession 87\nfile last commit\n2026-10-22 02:52:28 UTC \u00b7 Construct Spin10 from the Euclidean Clifford spin group\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "148\ndef Spin10 : Type := EuclideanSpin.Spin 10"
+    },
+    {
+      "name": "Spin10.instGroup",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 151,
+      "source_sha256": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.Spin10.instGroup",
+        "index": 11798,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 151,
+        "inspector_text": "inst Group\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSpin10Model.lean\n\u203a\ninstGroup\nSOURCE STATEMENT EXCERPT\n@[reducible] def Spin10.instGroup : Group Spin10\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe inherited Clifford spin-group law.\nIN PLAIN LANGUAGE\nPicture a set of nesting gift boxes: the Standard Model box fits inside the SU(5) box, which fits inside the big **Spin(10)** box, and there are two routes inward that the file declares always end up in the exact same place. One special drawer inside holds a four-by-four grid of exactly sixteen slots (2\u2074 = 16) for one family of particles \u2014 and the highlighted sixteenth slot, the one that demands a right-handed neutrino, is what makes the set fit snugly. The large Spin(10) box now has a concrete Clifford-algebra construction, including its group operations and usual topology. The file also checks slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of machinery). Its compact-simple properties, the two routes, and their agreement remain assumptions; the sixteen slots alone do not construct a spinor representation.\nconfidence 80 \u00b7 strong analogy\nWhere this breaks: Nesting boxes suggest set containment, but the real relations are group embeddings (homomorphisms); the 4\u00d74 grid shows the proved count 2\u2074=16, not the 10+5bar+1 branching substructure.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n3 steps above bedrock \u00b7 height 1\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Physics/GUT/Spin10Model.lean:151\nleans on it\n1 \u00b7 rests on 2 \u00b7 cites 2 bedrock constants\nextent\n2 source lines\nRESTS ON (2)\nSpin10\n15\nSpin\n9\nbedrock: Mathlib.Algebra, Group\nRESTED ON BY (1)\ninst Group Spin10\n0\nPROVENANCE\nfile origin estimate\nsession 87\nfile last commit\n2026-10-22 02:52:28 UTC \u00b7 Construct Spin10 from the Euclidean Clifford spin group\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "151\n@[reducible] def Spin10.instGroup : Group Spin10 := inferInstanceAs (Group (EuclideanSpin.Spin 10))"
+    },
+    {
+      "name": "Spin10.instTopologicalSpace",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 154,
+      "source_sha256": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4",
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.Spin10.instTopologicalSpace",
+        "index": 11799,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 154,
+        "inspector_text": "inst Topological Space\ndefinition\na definition\ndef\n\u00d7\nAtlas\n\u203a\nSymmetry & Unification\n\u203a\nSpin10Model.lean\n\u203a\ninstTopologicalSpace\nSOURCE STATEMENT EXCERPT\n@[reducible] def Spin10.instTopologicalSpace : TopologicalSpace Spin10\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe topology induced by the canonical finite-dimensional Clifford topology.\nIN PLAIN LANGUAGE\nPicture a set of nesting gift boxes: the Standard Model box fits inside the SU(5) box, which fits inside the big **Spin(10)** box, and there are two routes inward that the file declares always end up in the exact same place. One special drawer inside holds a four-by-four grid of exactly sixteen slots (2\u2074 = 16) for one family of particles \u2014 and the highlighted sixteenth slot, the one that demands a right-handed neutrino, is what makes the set fit snugly. The large Spin(10) box now has a concrete Clifford-algebra construction, including its group operations and usual topology. The file also checks slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of machinery). Its compact-simple properties, the two routes, and their agreement remain assumptions; the sixteen slots alone do not construct a spinor representation.\nconfidence 80 \u00b7 strong analogy\nWhere this breaks: Nesting boxes suggest set containment, but the real relations are group embeddings (homomorphisms); the 4\u00d74 grid shows the proved count 2\u2074=16, not the 10+5bar+1 branching substructure.\n(the file\u2019s gloss \u2014 this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n3 steps above bedrock \u00b7 height 1\ncontinent\nSymmetry & Unification\nfile\nPhysProof/Physics/GUT/Spin10Model.lean:154\nleans on it\n1 \u00b7 rests on 2 \u00b7 cites 2 bedrock constants\nextent\n3 source lines\nRESTS ON (2)\nSpin10\n15\nSpin\n9\nbedrock: Mathlib.Topology, TopologicalSpace\nRESTED ON BY (1)\ninst Topological Space Spin10\n0\nPROVENANCE\nfile origin estimate\nsession 87\nfile last commit\n2026-10-22 02:52:28 UTC \u00b7 Construct Spin10 from the Euclidean Clifford spin group\nLight ancestry\nfull viewer \u2197\nGraph view \u2197\nCopy link"
+      },
+      "source_viewer_line": "154\n@[reducible] def Spin10.instTopologicalSpace : TopologicalSpace Spin10 :="
+    }
+  ]
+}
