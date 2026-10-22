@@ -876,6 +876,54 @@ theorem hbt_w15_thermal_coherent_ratio_and_beveratos_suppression_matches_derived
   · simp [hbt_thermal_g2_zero, beveratos_2002_nv_g2_zero]
     norm_num
 
+/-- Wave 19 derived Fock-state antibunching deficit sum `(1 - g2Fock M) + (1 - g2Fock N) =
+(M + N) / (M * N)` for `M, N ≥ 1`, five-photon Fock correlation `g2Fock 5 = 4 / 5`, and
+`Beveratos2002NVTest` 1σ consistency `[5/100, 9/100]`. -/
+theorem hbt_w19_fock_deficit_sum_and_five_photon_matches_derived
+    (M N : ℕ) (hM : 1 ≤ M) (hN : 1 ≤ N) :
+    (1 - g2Fock M) + (1 - g2Fock N) =
+      ((M : ℝ) + (N : ℝ)) / ((M : ℝ) * (N : ℝ)) ∧
+    g2Fock 5 = 4 / 5 ∧
+    g2ofDist (fun n => if n = 5 then (1 : ℝ) else 0) = 4 / 5 ∧
+    beveratos_2002_nv_g2_zero.consistentWith (Set.Icc (5 / 100 : ℝ) (9 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := Beveratos2002NVTest) := by
+  have hMne : (M : ℝ) ≠ 0 := ne_of_gt (Nat.cast_pos.mpr (by omega))
+  have hNne : (N : ℝ) ≠ 0 := ne_of_gt (Nat.cast_pos.mpr (by omega))
+  have hf5 : g2Fock 5 = 4 / 5 := by
+    rw [g2_fock_n_eq 5 (by omega)]
+    norm_num
+  refine ⟨?_, hf5, ?_, ?_, beveratos2002NVTest_consistent⟩
+  · rw [g2_fock_n_eq M hM, g2_fock_n_eq N hN]
+    field_simp [hMne, hNne]
+    ring
+  · rw [g2ofDist_fock_eq_g2Fock 5, hf5]
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [beveratos_2002_nv_g2_zero]
+    norm_num
+
+/-- Wave 19 derived midpoint identity showing that the coherent Poisson `g²(0) = 1` is the exact
+arithmetic mean of thermal Bose-Einstein bunching (`g²(0) = 2`) and the single-photon Fock floor
+(`g²(0) = 0`), together with the `[41/100, 45/100]` two-photon threshold clearance envelope across
+`beveratos_2002_nv_g2_zero.interval`. -/
+theorem hbt_w19_thermal_fock_midpoint_and_beveratos_envelope_matches_derived
+    {x lam : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hlam : 0 < lam) :
+    (g2ofDist (fun n => (1 - x) * x ^ n) +
+      g2ofDist (fun n => if n = 1 then (1 : ℝ) else 0)) / 2 =
+      g2ofDist (fun n => Real.exp (-lam) * lam ^ n / (n.factorial : ℝ)) ∧
+    (∀ b ∈ beveratos_2002_nv_g2_zero.interval,
+      g2Fock 2 - b ∈ Set.Icc (41 / 100 : ℝ) (45 / 100)) ∧
+    hbt_thermal_g2_zero.consistentWith (Set.Icc (2 : ℝ) 2) ∧
+    hbt_coherent_g2_zero.consistentWith (Set.Icc (1 : ℝ) 1) := by
+  refine ⟨?_, ?_, hbtThermalTest_consistent, hbtCoherentTest_consistent⟩
+  · rw [g2_geometric_eq_two hx0 hx1, g2_fock_one_eq_zero, g2_poisson_eq_one hlam]
+    norm_num
+  · intro b hb
+    rw [Measurement.interval, Set.mem_Icc] at hb
+    simp only [beveratos_2002_nv_g2_zero] at hb
+    push_cast at hb
+    rw [g2_fock_two_eq_half, Set.mem_Icc]
+    exact ⟨by linarith [hb.2], by linarith [hb.1]⟩
+
 #check g2Fock
 #check g2ofDist_fock_eq_g2Fock
 #check g2_fock_n_eq
@@ -888,6 +936,8 @@ theorem hbt_w15_thermal_coherent_ratio_and_beveratos_suppression_matches_derived
 #check hbt_w3_glauber_hierarchy_gaps_and_falsifier_matches_derived
 #check hbt_w15_fock_consecutive_increment_and_four_photon_matches_derived
 #check hbt_w15_thermal_coherent_ratio_and_beveratos_suppression_matches_derived
+#check hbt_w19_fock_deficit_sum_and_five_photon_matches_derived
+#check hbt_w19_thermal_fock_midpoint_and_beveratos_envelope_matches_derived
 
 assert_pure_kernel g2ofDist_fock_eq_g2Fock
 assert_pure_kernel g2_fock_n_eq
@@ -900,5 +950,7 @@ assert_pure_kernel hbt_w3_fock_ladder_subpoisson_and_beveratos_margin_matches_de
 assert_pure_kernel hbt_w3_glauber_hierarchy_gaps_and_falsifier_matches_derived
 assert_pure_kernel hbt_w15_fock_consecutive_increment_and_four_photon_matches_derived
 assert_pure_kernel hbt_w15_thermal_coherent_ratio_and_beveratos_suppression_matches_derived
+assert_pure_kernel hbt_w19_fock_deficit_sum_and_five_photon_matches_derived
+assert_pure_kernel hbt_w19_thermal_fock_midpoint_and_beveratos_envelope_matches_derived
 
 end PhysProof
