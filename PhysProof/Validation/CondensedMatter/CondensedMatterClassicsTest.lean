@@ -947,4 +947,100 @@ assert_pure_kernel bkt_nelson_kosterlitz_jump_matches_derived
 assert_pure_kernel cm_classics_w5_debye_copper_cutoff_matches_derived
 assert_pure_kernel cm_classics_w5_helium_lambda_and_de_broglie_matches_derived
 
+/-- SI-2019 exact von Klitzing resistance constant `R_K = h / e²` in ohms. -/
+noncomputable def cm_classics_s989_vonKlitzingSI : ℝ :=
+  (662607015 * 10 ^ 14 : ℝ) / 1602176634 ^ 2
+
+/-- SI-2019 exact conductance quantum `G_0 = e² / h = 1 / R_K` in siemens. -/
+noncomputable def cm_classics_s989_conductanceQuantumSI : ℝ :=
+  1602176634 ^ 2 / (662607015 * 10 ^ 14 : ℝ)
+
+/-- Quantized integer quantum Hall plateau resistance `R_xy(ν) = R_K / ν` for filling factor `ν`. -/
+noncomputable def cm_classics_s989_hallPlateau (ν : ℕ) : ℝ :=
+  cm_classics_s989_vonKlitzingSI / (ν : ℝ)
+
+/-- **Derived SI-2019 conductance quantum reciprocity, `ν = 2` plateau scaling, and 1980 metrological residual lock.**
+    Proves exact reciprocity `R_K · G_0 = 1` between the SI-2019 von Klitzing constant
+    and conductance quantum, brackets `G_0 = e² / h ∈ [3.87404 × 10⁻⁵, 3.87405 × 10⁻⁵] S`
+    and the `ν = 2` Hall plateau `R_K / 2 ∈ [12906.4, 12906.5] Ω` with `2 · R_xy(2) = R_K`,
+    and shows the 1980 von Klitzing discovery central value agrees with `R_K` to within
+    `< 0.01 Ω` (20× tighter than the 0.2 Ω 1σ uncertainty). -/
+theorem cm_classics_s989_qhe_conductance_and_plateau_scaling_matches_derived :
+    cm_classics_s989_vonKlitzingSI * cm_classics_s989_conductanceQuantumSI = 1 ∧
+    cm_classics_s989_conductanceQuantumSI ∈
+      Set.Icc (387404 / 10 ^ 10 : ℝ) (387405 / 10 ^ 10) ∧
+    2 * cm_classics_s989_hallPlateau 2 = cm_classics_s989_vonKlitzingSI ∧
+    cm_classics_s989_hallPlateau 2 ∈
+      Set.Icc (129064 / 10 : ℝ) (129065 / 10) ∧
+    |(von_klitzing_1980_original.value : ℝ) - cm_classics_s989_vonKlitzingSI| < 1 / 100 ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzing1980Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, von_klitzing_1980_consistent⟩
+  · unfold cm_classics_s989_vonKlitzingSI cm_classics_s989_conductanceQuantumSI
+    norm_num
+  · unfold cm_classics_s989_conductanceQuantumSI
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold cm_classics_s989_hallPlateau
+    push_cast
+    ring
+  · unfold cm_classics_s989_hallPlateau cm_classics_s989_vonKlitzingSI
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold cm_classics_s989_vonKlitzingSI
+    simp only [von_klitzing_1980_original]
+    rw [abs_lt]
+    push_cast
+    constructor <;> norm_num
+
+/-- **Derived Type-I aluminum Ginzburg-Landau parameter enclosure, Debye 1σ thermal energy band, and free-electron BCS exclusion lock.**
+    Proves that across the entire measured aluminum coherence-length 1σ interval
+    `ξ ∈ [1500, 1700] nm` (`aluminum_coherence_length.interval`), the Ginzburg-Landau
+    ratio `κ = λ_L / ξ` at London penetration depth `λ_L = 16 nm` lies in
+    `[16 / 1700, 16 / 1500]` and satisfies the Type-I superconductivity inequality
+    `κ² < 1 / 2` (`κ < 1 / √2`), while across `debye_temperature_copper.interval`
+    (`[338, 348] K`) the thermal phonon cutoff `k_B T` lies in `[4.66 × 10⁻²¹, 4.81 × 10⁻²¹] J`,
+    bundled with `aluminum_coherence_free_electron_derivation_excluded` and
+    `AluminumCoherenceTest` consistency. -/
+theorem cm_classics_s989_type_i_gl_kappa_and_free_electron_exclusion_matches_derived :
+    (∀ xi ∈ aluminum_coherence_length.interval,
+      (16 : ℝ) / xi ∈ Set.Icc (16 / 1700 : ℝ) (16 / 1500) ∧
+      ((16 : ℝ) / xi) ^ 2 < 1 / 2) ∧
+    (∀ T ∈ debye_temperature_copper.interval,
+      (1380649 / 10 ^ 29 : ℝ) * T ∈ Set.Icc (466 / 10 ^ 23 : ℝ) (481 / 10 ^ 23)) ∧
+    (1054571817 / 10 ^ 43 : ℝ) * (203 * 10 ^ 4) /
+        (Real.pi * (28839179412 / 10 ^ 33)) ∉
+      Set.Icc (14 / 10 ^ 7 : ℝ) (18 / 10 ^ 7) ∧
+    TestablePrediction.isConsistent (alpha := AluminumCoherenceTest) ∧
+    TestablePrediction.isConsistent (alpha := DebyeCopperTest) := by
+  refine ⟨?_, ?_, aluminum_coherence_free_electron_derivation_excluded,
+    aluminum_coherence_consistent, debye_copper_consistent⟩
+  · intro xi hxi
+    rw [Measurement.interval, Set.mem_Icc] at hxi
+    simp only [aluminum_coherence_length] at hxi
+    push_cast at hxi
+    have hxi_pos : (0 : ℝ) < xi := by linarith [hxi.1]
+    have hlo : (16 / 1700 : ℝ) ≤ 16 / xi := by
+      rw [div_le_div_iff₀ (by norm_num) hxi_pos]
+      linarith [hxi.2]
+    have hhi : (16 : ℝ) / xi ≤ 16 / 1500 := by
+      rw [div_le_div_iff₀ hxi_pos (by norm_num)]
+      linarith [hxi.1]
+    refine ⟨⟨hlo, hhi⟩, ?_⟩
+    have hnonneg : (0 : ℝ) ≤ 16 / xi := by positivity
+    nlinarith [hhi]
+  · intro T hT
+    rw [Measurement.interval, Set.mem_Icc] at hT
+    simp only [debye_temperature_copper] at hT
+    push_cast at hT
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hT.1, hT.2]
+
+#check cm_classics_s989_vonKlitzingSI
+#check cm_classics_s989_conductanceQuantumSI
+#check cm_classics_s989_hallPlateau
+#check cm_classics_s989_qhe_conductance_and_plateau_scaling_matches_derived
+#check cm_classics_s989_type_i_gl_kappa_and_free_electron_exclusion_matches_derived
+assert_pure_kernel cm_classics_s989_qhe_conductance_and_plateau_scaling_matches_derived
+assert_pure_kernel cm_classics_s989_type_i_gl_kappa_and_free_electron_exclusion_matches_derived
+
 end PhysProof

@@ -287,6 +287,104 @@ assert_pure_kernel qsl_dat_w7_lloydReciprocalFloorPerJouleSecond
 assert_pure_kernel qsl_dat_w7_si_planck_quarter_and_reciprocity_matches_derived
 assert_pure_kernel qsl_dat_w7_saturating_and_sub_threshold_datum_matches_derived
 
+/-- Pure-kernel Margolus-Levitin minimum orthogonalization duration `τ_min(E) = (π ℏ / 2) / E`
+    in seconds at mean energy `E` joules. -/
+noncomputable def qsl_dat_s989_minDurationSeconds (E : ℝ) : ℝ :=
+  piHbarHalfJouleSeconds / E
+
+/-- Pure-kernel Lloyd maximum orthogonalization rate `R_max(E) = E / (π ℏ / 2)`
+    in operations per second at mean energy `E` joules. -/
+noncomputable def qsl_dat_s989_maxOpsPerSecond (E : ℝ) : ℝ :=
+  E / piHbarHalfJouleSeconds
+
+/-- Pre-s919 rounded-up action constant `1.6566 × 10⁻³⁴` J·s that sat `8.24625 × 10⁻³⁹` J·s
+    above the exact SI `h / 4` floor. -/
+noncomputable def qsl_dat_s989_legacyRoundedFloorJouleSeconds : ℝ :=
+  (16566 / 10000) * (10 : ℝ) ^ (-34 : ℤ)
+
+/-- **Derived Margolus-Levitin energy-duration reciprocity and unit-joule Lloyd rate enclosure (pure kernel).**
+    Proves that `qsl_dat_s989_maxOpsPerSecond E = E * (4 / h)`, that for any `E ≠ 0`
+    `E * τ_min(E) = π ℏ / 2` and `τ_min(E) * R_max(E) = 1`, and that the unit-joule
+    Lloyd operation ceiling `4 / h` lies in `[6.03676 × 10³³, 6.03677 × 10³³]` `(J·s)⁻¹`. -/
+theorem qsl_dat_s989_energy_time_reciprocity_and_unit_joule_rate_matches_derived :
+    (∀ E : ℝ, qsl_dat_s989_maxOpsPerSecond E =
+      E * qsl_dat_w7_lloydReciprocalFloorPerJouleSecond) ∧
+    (∀ E : ℝ, E ≠ 0 →
+      E * qsl_dat_s989_minDurationSeconds E = piHbarHalfJouleSeconds ∧
+      qsl_dat_s989_minDurationSeconds E * qsl_dat_s989_maxOpsPerSecond E = 1) ∧
+    qsl_dat_s989_maxOpsPerSecond 1 = qsl_dat_w7_lloydReciprocalFloorPerJouleSecond ∧
+    qsl_dat_w7_lloydReciprocalFloorPerJouleSecond ∈
+      Set.Icc ((603676 / 100000) * (10 : ℝ) ^ (33 : ℤ))
+        ((603677 / 100000) * (10 : ℝ) ^ (33 : ℤ)) := by
+  have heq : piHbarHalfJouleSeconds = qsl_dat_w7_planckConstantJouleSeconds / 4 :=
+    InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+  have hpos : piHbarHalfJouleSeconds ≠ 0 :=
+    ne_of_gt InformationThermodynamics.piHbarHalfJouleSeconds_pos
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro E
+    unfold qsl_dat_s989_maxOpsPerSecond qsl_dat_w7_lloydReciprocalFloorPerJouleSecond
+    rw [heq]
+    ring
+  · intro E hE
+    unfold qsl_dat_s989_minDurationSeconds qsl_dat_s989_maxOpsPerSecond
+    refine ⟨mul_div_cancel₀ _ hE, ?_⟩
+    field_simp [hE, hpos]
+  · unfold qsl_dat_s989_maxOpsPerSecond qsl_dat_w7_lloydReciprocalFloorPerJouleSecond
+    rw [heq]
+    ring
+  · unfold qsl_dat_w7_lloydReciprocalFloorPerJouleSecond qsl_dat_w7_planckConstantJouleSeconds
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- **Derived pre-s919 rounding gap `8.24625 × 10⁻³⁹` J·s and false-rejection guard for saturating data (pure kernel).**
+    Computes the exact upward rounding excess
+    `1.6566 × 10⁻³⁴ − h / 4 = (824625 / 10¹⁰) × 10⁻³⁴` J·s of the pre-s919 constant and
+    proves that any measurement `m` whose lower 1σ edge saturates the true `h / 4` floor
+    is consistent with `Set.Ici piHbarHalfJouleSeconds` while failing consistency with
+    `Set.Ici qsl_dat_s989_legacyRoundedFloorJouleSeconds`. -/
+theorem qsl_dat_s989_legacy_rounding_gap_and_saturating_false_rejection_matches_derived
+    (m : Measurement) :
+    qsl_dat_s989_legacyRoundedFloorJouleSeconds - piHbarHalfJouleSeconds =
+      (824625 / 10 ^ 10) * (10 : ℝ) ^ (-34 : ℤ) ∧
+    piHbarHalfJouleSeconds < qsl_dat_s989_legacyRoundedFloorJouleSeconds ∧
+    ((m.value : ℝ) - m.uncertainty = piHbarHalfJouleSeconds →
+      m.consistentWith (Set.Ici piHbarHalfJouleSeconds) ∧
+      ¬ m.consistentWith (Set.Ici qsl_dat_s989_legacyRoundedFloorJouleSeconds)) := by
+  have heq : piHbarHalfJouleSeconds = qsl_dat_w7_planckConstantJouleSeconds / 4 :=
+    InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+  have hlt : piHbarHalfJouleSeconds < qsl_dat_s989_legacyRoundedFloorJouleSeconds := by
+    rw [heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    norm_num
+  refine ⟨?_, hlt, ?_⟩
+  · rw [heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    norm_num
+  · intro hsat
+    have hsat' : (m.value : ℝ) - m.uncertainty = qsl_dat_w7_planckConstantJouleSeconds / 4 := by
+      rw [← heq]
+      exact hsat
+    refine ⟨((qsl_dat_w7_saturating_and_sub_threshold_datum_matches_derived m).2.1 hsat').1, ?_⟩
+    intro hlegacy
+    have hmem : (m.value : ℝ) - m.uncertainty ∈ m.interval := by
+      rw [Measurement.interval, Set.mem_Icc]
+      have hu : (0 : ℝ) ≤ m.uncertainty := by exact_mod_cast m.uncertainty_nonneg
+      exact ⟨le_refl _, by linarith⟩
+    have hge := hlegacy hmem
+    rw [Set.mem_Ici, hsat] at hge
+    linarith
+
+#check qsl_dat_s989_minDurationSeconds
+#check qsl_dat_s989_maxOpsPerSecond
+#check qsl_dat_s989_legacyRoundedFloorJouleSeconds
+#check qsl_dat_s989_energy_time_reciprocity_and_unit_joule_rate_matches_derived
+#check qsl_dat_s989_legacy_rounding_gap_and_saturating_false_rejection_matches_derived
+assert_pure_kernel qsl_dat_s989_minDurationSeconds
+assert_pure_kernel qsl_dat_s989_maxOpsPerSecond
+assert_pure_kernel qsl_dat_s989_legacyRoundedFloorJouleSeconds
+assert_pure_kernel qsl_dat_s989_energy_time_reciprocity_and_unit_joule_rate_matches_derived
+assert_pure_kernel qsl_dat_s989_legacy_rounding_gap_and_saturating_false_rejection_matches_derived
+
 end PhysProof
 
 -- Positive axiom pins: this chain MUST carry both project axioms, or it is not

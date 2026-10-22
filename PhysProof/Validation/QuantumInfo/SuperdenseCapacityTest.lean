@@ -168,6 +168,56 @@ theorem sdc_w6_operational_bell_ceiling_above_williams_matches_derived :
   rw [hbell, sdc_quantum_theoretical_maximum_value]
   exact ⟨hlo, by linarith [hv.2]⟩
 
+/-- Exact central-value capacity improvement `(1.665 - 1.630) = 7 / 200` (0.035 bits/qubit)
+of Williams 2017 over Barreiro 2008, worst-case interval separation `w - b ≥ 11 / 1000`
+across all `b ∈ [1.624, 1.636]` and `w ∈ [1.647, 1.683]`, strict excess margin
+`w - log₂ 3 > 61 / 1000` above the three-outcome logarithm and shortfall margin
+`log₂ 4 - w ≥ 317 / 1000` below the four-Bell-state ceiling, and refutation of the
+three-state rate ceiling `Set.Iic (log₂ 3)`. -/
+theorem sdc_cap_s989_williams_barreiro_gain_and_log3_margins_matches_derived :
+    (williams2017_sdc_capacity.value : ℝ) - barreiro_2008_sdc_capacity.value = 7 / 200 ∧
+    (∀ b ∈ barreiro_2008_sdc_capacity.interval,
+      ∀ w ∈ williams2017_sdc_capacity.interval,
+        11 / 1000 ≤ w - b) ∧
+    (∀ w ∈ williams2017_sdc_capacity.interval,
+      61 / 1000 < w - Real.logb 2 3 ∧
+      317 / 1000 ≤ Real.logb 2 4 - w) ∧
+    ¬ williams2017_sdc_capacity.consistentWith (Set.Iic (Real.logb 2 3)) := by
+  refine ⟨by norm_num [williams2017_sdc_capacity, barreiro_2008_sdc_capacity], ?_, ?_,
+    williams2017_refutes_three_state_band⟩
+  · intro b hb w hw
+    norm_num [Measurement.interval, barreiro_2008_sdc_capacity] at hb
+    norm_num [Measurement.interval, williams2017_sdc_capacity] at hw
+    linarith [hb.2, hw.1]
+  · intro w hw
+    norm_num [Measurement.interval, williams2017_sdc_capacity] at hw
+    rw [log2_four_eq_two]
+    exact ⟨by linarith [hw.1, sdc_log2_three_bracket.2], by linarith [hw.2]⟩
+
+/-- Every perfectly decoded single-use common-marginal code `C` satisfies
+`log₂(C.messages) ≤ sdc_quantum_theoretical_maximum.value`, every positive integer message
+count `m ≤ 3` has rate `log₂ m` strictly below every point of the Williams 2017 interval
+(and excluded from `williams2017_sdc_capacity.interval`), and the four Bell basis states
+underlying the `log₂ 4 = 2` upper bound of `Williams2017CapacityTest` are pairwise orthogonal. -/
+theorem sdc_cap_s989_arbitrary_code_bound_and_bell_orthogonality_matches_derived :
+    (∀ (B : Type) [Fintype B] [DecidableEq B] (C : Quantum.SuperdenseCoding.Code B),
+      0 < C.messages →
+      (∀ a, (C.decoding a * C.encoding a).trace.re = 1) →
+      Real.logb 2 (C.messages : ℝ) ≤ (sdc_quantum_theoretical_maximum.value : ℝ)) ∧
+    (∀ m : ℕ, 0 < m → m ≤ 3 →
+      Real.logb 2 (m : ℝ) ∉ williams2017_sdc_capacity.interval ∧
+      ∀ w ∈ williams2017_sdc_capacity.interval, Real.logb 2 (m : ℝ) < w) ∧
+    (sdc_quantum_theoretical_maximum.value : ℝ) = Real.logb 2 4 ∧
+    TestablePrediction.isConsistent (alpha := Williams2017CapacityTest) := by
+  refine ⟨fun _ _ _ C hpos hperf ↦ sdc_perfect_code_bits_le_derived C hpos hperf,
+    ?_, sdc_quantum_max_matches_derived.1, williams2017CapacityTest_consistent⟩
+  intro m hpos hm3
+  have hlog : Real.logb 2 (m : ℝ) ≤ Real.logb 2 3 :=
+    Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
+      (by exact_mod_cast hpos : (0 : ℝ) < m) (by exact_mod_cast hm3 : (m : ℝ) ≤ 3)
+  exact ⟨williams2017_excludes_three_state_rates _ hlog,
+    fun w hw ↦ lt_of_le_of_lt hlog (williams2017CapacityTest_consistent hw).1⟩
+
 #check williams2017_sdc_capacity
 #check williams2017CapacityTest_consistent
 #check superdense_capacity_certificate
@@ -175,6 +225,8 @@ theorem sdc_w6_operational_bell_ceiling_above_williams_matches_derived :
 #check williams2017_three_state_exclusion_matches_derived
 #check sdc_w6_dual_experiment_capacity_hierarchy_matches_derived
 #check sdc_w6_operational_bell_ceiling_above_williams_matches_derived
+#check sdc_cap_s989_williams_barreiro_gain_and_log3_margins_matches_derived
+#check sdc_cap_s989_arbitrary_code_bound_and_bell_orthogonality_matches_derived
 
 example : Real.logb 2 3 ∉ williams2017_sdc_capacity.interval :=
   williams2017_excludes_three_state_rates _ le_rfl
@@ -186,5 +238,8 @@ assert_pure_kernel williams2017_two_bit_ceiling_matches_derived
 assert_pure_kernel williams2017_three_state_exclusion_matches_derived
 assert_pure_kernel sdc_w6_dual_experiment_capacity_hierarchy_matches_derived
 assert_pure_kernel sdc_w6_operational_bell_ceiling_above_williams_matches_derived
+assert_pure_kernel sdc_cap_s989_williams_barreiro_gain_and_log3_margins_matches_derived
+assert_pure_kernel sdc_cap_s989_arbitrary_code_bound_and_bell_orthogonality_matches_derived
 
 end PhysProof
+

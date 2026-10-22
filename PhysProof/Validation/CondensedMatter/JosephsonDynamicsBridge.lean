@@ -172,6 +172,61 @@ theorem jos_dyn_w7_polar_imbalance_bound_saturation_matches_derived :
 #check jos_dyn_w7_resonant_balanced_transfer_matches_derived
 #check jos_dyn_w7_polar_imbalance_bound_saturation_matches_derived
 
+/-- Phase quadrature between Josephson transfer current and finite-population voltage
+correction on polar states: at relative phase `φ = θ + π/2`, `transferCurrent` attains
+its maximum `2 (K / h) r s` while `voltageCorrection` vanishes identically even for
+unequal radii `r ≠ s`; at `φ = θ`, `transferCurrent` vanishes while `voltageCorrection`
+equals `(K / q) (r² - s²) / (r s)`. -/
+theorem jos_dyn_s989_polar_quadrature_max_current_zero_correction_matches_derived
+    (h q K r s θ : ℝ) (hr : r ≠ 0) (hs : s ≠ 0) :
+    transferCurrent h K (polar r θ) (polar s (θ + Real.pi / 2)) =
+      2 * (K / h) * r * s ∧
+    voltageCorrection q K (polar r θ) (polar s (θ + Real.pi / 2)) = 0 ∧
+    transferCurrent h K (polar r θ) (polar s θ) = 0 ∧
+    voltageCorrection q K (polar r θ) (polar s θ) =
+      (K / q) * (r ^ 2 - s ^ 2) / (r * s) := by
+  have hsub : θ + Real.pi / 2 - θ = Real.pi / 2 := by ring
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [sinusoidal_current, hsub, Real.sin_pi_div_two, mul_one]
+  · unfold voltageCorrection
+    rw [polar_phase_correction q K r s θ (θ + Real.pi / 2) hr hs,
+        hsub, Real.cos_pi_div_two, mul_zero]
+  · rw [sinusoidal_current, sub_self, Real.sin_zero, mul_zero]
+  · unfold voltageCorrection
+    rw [polar_phase_correction q K r s θ θ hr hs, sub_self, Real.cos_zero, mul_one]
+
+/-- Mode-swap antisymmetry of `voltageCorrection` and `transferCurrent` across arbitrary
+two-mode amplitudes, together with exact total-population conservation
+`population (resonant 1 2 t) + population (resonant 2 1 t) = 5` along the imbalanced
+resonant trajectory and reversed-orientation correction `+3/2` at `t = 0`. -/
+theorem jos_dyn_s989_mode_swap_antisymmetry_and_conserved_norm_matches_derived :
+    (∀ q K : ℝ, ∀ a b : ℂ,
+      voltageCorrection q K b a = -voltageCorrection q K a b) ∧
+    (∀ h K : ℝ, ∀ a b : ℂ,
+      transferCurrent h K b a = -transferCurrent h K a b) ∧
+    (∀ t : ℝ,
+      population (resonant 1 2 t) + population (resonant 2 1 t) = 5) ∧
+    voltageCorrection 1 1 (resonant 2 1 0) (resonant 1 2 0) = 3 / 2 ∧
+    transferCurrent 1 1 (resonant 1 2 0) (resonant 2 1 0) = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro q K a b
+    unfold voltageCorrection coherence
+    simp only [mul_re, star_def, conj_re, conj_im]
+    ring
+  · intro h K a b
+    unfold transferCurrent coherence
+    simp only [mul_im, star_def, conj_re, conj_im]
+    ring
+  · intro t
+    rw [total_population_conserved (resonant_solution 1 2) t 0,
+        imbalance_counterexample.2.1, imbalance_counterexample.2.2.1]
+    norm_num
+  · norm_num [voltageCorrection, coherence, population, normSq_apply]
+  · norm_num [transferCurrent, coherence]
+
+#check jos_dyn_s989_polar_quadrature_max_current_zero_correction_matches_derived
+#check jos_dyn_s989_mode_swap_antisymmetry_and_conserved_norm_matches_derived
+
 end PhysProof.Validation.JosephsonDynamicsBridge
 
 assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.calibrated_voltage
@@ -186,3 +241,7 @@ open PhysProof.Validation.JosephsonDynamicsBridge in
 assert_pure_kernel jos_dyn_w7_resonant_balanced_transfer_matches_derived
 open PhysProof.Validation.JosephsonDynamicsBridge in
 assert_pure_kernel jos_dyn_w7_polar_imbalance_bound_saturation_matches_derived
+open PhysProof.Validation.JosephsonDynamicsBridge in
+assert_pure_kernel jos_dyn_s989_polar_quadrature_max_current_zero_correction_matches_derived
+open PhysProof.Validation.JosephsonDynamicsBridge in
+assert_pure_kernel jos_dyn_s989_mode_swap_antisymmetry_and_conserved_norm_matches_derived
