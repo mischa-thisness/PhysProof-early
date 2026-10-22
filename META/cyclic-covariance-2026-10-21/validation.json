@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-22T03:07:38.427077+00:00",
+  "task": "cyclic-covariance-2026-10-21",
+  "owner": "codex:cyclic-covariance",
+  "session_id": null,
+  "base": "85c4d81a79765e098c7f06a4ebec0b32e4982553",
+  "source_commit": "bad57bd2947207d550b979f93945292f26d4bda3",
+  "source_path": "PhysProof/Analysis/UnboundedOperator/CyclicCovariance.lean",
+  "source_sha256": "3518e661111fd7a7e09db0a60debbdd24420bcfbdb44be03e9a57f8b5a982025",
+  "branch": "codex/cyclic-covariance-2026-10-21",
+  "worktree": "/home/mischa/.codex/worktrees/cyclic-covariance/PhysProof",
+  "scope": [
+    "PhysProof/Analysis/UnboundedOperator/CyclicCovariance.lean",
+    "META/cyclic-covariance-2026-10-21"
+  ],
+  "dependencies": [],
+  "validation": {
+    "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=codex:cyclic-covariance PHYSPROOF_INVESTIGATION_ID=cyclic-covariance-2026-10-21 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Analysis.UnboundedOperator.CyclicCovariance",
+    "final_log": "META/cyclic-covariance-2026-10-21/build05.log.gz",
+    "exit": 0,
+    "jobs": 1927,
+    "pure_kernel_guards": 13,
+    "headline_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_warnings": 0,
+    "logs_manifest": "META/cyclic-covariance-2026-10-21/logs.json",
+    "failed_attempts_preserved": [
+      2,
+      4
+    ]
+  },
+  "scans": {
+    "receipt": "META/cyclic-covariance-2026-10-21/scans.json",
+    "count": 5,
+    "owned_findings": 0,
+    "degenerate_witness_scope": "source-only; no registry or sorry catalogue loaded"
+  },
+  "statement_preservation": {
+    "existing_files_changed": [],
+    "new_axioms": 0,
+    "new_sorries": 0,
+    "retired_axioms": 0,
+    "status": "proved generic support, not an axiom retirement"
+  },
+  "controls": [
+    "coordinate-swap field has full two-dimensional cyclic word span",
+    "bounded intertwiners determined by first-coordinate vacuum and swap covariance",
+    "first-coordinate projection refutes uniqueness without intertwining",
+    "identity field and first-coordinate projection refute uniqueness without density"
+  ],
+  "review": {
+    "path": "META/cyclic-covariance-2026-10-21/independent-review.md",
+    "status": "PASS",
+    "source_sha256": "3518e661111fd7a7e09db0a60debbdd24420bcfbdb44be03e9a57f8b5a982025"
+  },
+  "cache": {
+    "private": true,
+    "copy_method": "cp -a --reflink=always",
+    "source": "/home/mischa/.codex/worktrees/unitary-borel-conjugation/PhysProof/.lake",
+    "destination": "/home/mischa/.codex/worktrees/cyclic-covariance/PhysProof/.lake",
+    "destination_is_symlink": false,
+    "source_inode": 178339560,
+    "destination_inode": 178995917
+  },
+  "limits": [
+    "No Fock cyclicity assertion is introduced; this remains a separate proved prerequisite for application.",
+    "No ScalarField edit, root import edit, lifecycle, global report generation, integration or publication.",
+    "Canonical catalogue drift warning in normal source-commit hooks was advisory and left to integrator.",
+    "Cached dependency replay trace text can contain historical paths; current new-module compiler command uses private worktree paths."
+  ],
+  "next_step": "Combine with independently proved Fock cyclicity and PoincareActionLaw in owner-approved ScalarField followup; covariance and vacuum axioms remain assumptions there."
+}
