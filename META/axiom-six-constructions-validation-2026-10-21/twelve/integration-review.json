@@ -1,0 +1,41 @@
+{
+  "reviewer": "/root/axiom_triage_analysis",
+  "passed": true,
+  "recorded_utc": "2026-10-22T04:32:35.653982+00:00",
+  "candidate": "5a89d47a8efe87bafab138ac9c0f788a2aba522a",
+  "main": "65b4b0084c8f51eab15a8f353580e3bd2fe83005",
+  "common_base": "85c4d81a79765e098c7f06a4ebec0b32e4982553",
+  "candidate_changed_paths": 899,
+  "candidate_production_lean_paths": 17,
+  "main_changed_paths": 157,
+  "changed_path_overlap": [],
+  "main_lean_delta": {
+    "validation_files": 32,
+    "added_lines": 2048,
+    "removed_lines": 0,
+    "imports_axioms_instances_syntax_options_changed": false
+  },
+  "unchanged_at_all_three_refs": [
+    "lean-toolchain",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "PhysProof.lean"
+  ],
+  "new_lexical_declaration_names": {
+    "candidate": 285,
+    "main": 70,
+    "intersection": []
+  },
+  "all_17_candidate_lean_blobs_match_reviewed_hashes": true,
+  "reviewed_signed_ancestor_tips": [
+    "00ffa31e8cff0927ff6f2bb0b625f9b57547a5a1",
+    "a07bbbaf14d8318c4d9dfb9841e20041c2efdc16",
+    "0812dd708c389a6b8f809bacdb54f3d99308cda8",
+    "93e2ea0a2b73d85174f12f3d8038e297c269c3f0",
+    "04ee68380760702d084dc54af3e495610920aa31"
+  ],
+  "findings": [],
+  "remaining": "New main CrossValidation/CPTTest additions transitively import changed SOConnectivity. Named integrator must validate the merged union with a full wrapper build and regenerate canonical reports/dashboard. The candidate 9202-job receipt does not cover that union.",
+  "scope": "Independent read-only overlap, import/config, lexical-name and reviewed-blob audit. No checkout edits, merge, build or canonical action.",
+  "provenance": "Parent recorded reviewer collaboration report; no independent review assertions invented."
+}
