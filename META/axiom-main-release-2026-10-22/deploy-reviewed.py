@@ -1,10 +1,19 @@
 """Run the normal deployment gates for this exact landed release, without copying credentials."""
 from pathlib import Path
+import argparse
+import json
 import os
 import shlex
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
+parser = argparse.ArgumentParser()
+parser.add_argument('--run', default='02')
+parser.add_argument('--port', default='8810')
+args = parser.parse_args()
+assert args.run.isdigit() and len(args.run) == 2
+receipt = f'META/axiom-main-release-2026-10-22/full-build{args.run}-result.json'
+assert (ROOT / receipt).is_file()
 env = os.environ.copy()
 env.pop('PHYSPROOF_SESSION_ID', None)
 # Read only the two dashboard connection settings; never execute the source
@@ -21,11 +30,15 @@ assert env['PHYSPROOF_DASH_URL'].rstrip('/') == 'https://physproof.thisness.us'
 env.update(PHYSPROOF_AGENT='Codex user-authorized axiom release integrator',
            PHYSPROOF_INVESTIGATION_ID='axiom-main-release-2026-10-22',
            PHYSPROOF_COORDINATION_ROLE='integrator', LAKE_NO_EMIT='1',
-           PHYSPROOF_SURFACE_RECEIPT='META/axiom-main-release-2026-10-22/full-build02-result.json',
-           PHYSPROOF_SMOKE_PORT='8810', REQUIRE_DASHBOARD_SYNC='1')
+           PHYSPROOF_SURFACE_RECEIPT=receipt,
+           PHYSPROOF_SMOKE_PORT=args.port, REQUIRE_DASHBOARD_SYNC='1')
 subprocess.run(['git', 'fetch', 'origin', 'main'], cwd=ROOT, check=True)
 revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT).strip()
 landed = subprocess.check_output(['git', 'rev-parse', 'origin/main'], cwd=ROOT).strip()
 assert revision == landed, 'Remote main advanced; reconcile and revalidate before deployment'
+surface = json.loads(subprocess.check_output([
+    'node', 'scripts/build-surface-receipt.mjs', '--check', '--receipt', receipt],
+    cwd=ROOT, env=env))
+assert surface['verified'] is True, 'Selected source-bound receipt must verify before deployment'
 print('Deploying landed revision', revision.decode(), flush=True)
 raise SystemExit(subprocess.call(['bash', 'scripts/deploy-dashboard.sh'], cwd=ROOT, env=env))
