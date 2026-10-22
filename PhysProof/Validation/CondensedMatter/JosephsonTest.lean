@@ -1028,19 +1028,132 @@ theorem jos_w15_fluxoid_spacing_and_si2019_precision_gain_matches_derived :
     push_cast at hx ⊢
     constructor <;> linarith [hx.1, hx.2]
 
+/-! ## Session 998: Series Josephson array voltage standard, Deaver–Fairbank residual, and `h/e` vs. `h/(2e)` flux-quantum exclusion derived bridges -/
+
+/-- **Total voltage of a series array of `N_junc` Josephson junctions** (in `mV`)
+    biased on the `n`-th Shapiro harmonic at drive frequency `f_GHz` (in `GHz`). -/
+noncomputable def jos_w20_seriesArrayShapiroVoltage_mV (N_junc n : ℕ) (f_GHz : ℝ) : ℝ :=
+  (N_junc : ℝ) * jos_w7_shapiroHarmonicMicroVolt n f_GHz / 1000
+
+/-- **Single-electron normal-metal Aharonov–Bohm flux period**
+    `Φ_{1e} = h / e = 2 Φ_0` (in `fWb`), twice the Cooper-pair superconducting flux quantum. -/
+noncomputable def jos_w20_singleElectronFluxQuantum_fWb : ℝ :=
+  2 * fluxQuantumFemtoWeber
+
+/-- **Series Josephson array voltage scaling (`V_array = N · n f / K_J`) & Deaver–Fairbank sub-1σ residual derived bridge
+    (`jos_w20_shapiro_array_voltage_standard_and_flux_residual_matches_derived`):**
+    1. For every array size `N_junc : ℕ`, harmonic `n : ℕ`, and drive `f_GHz : ℝ`,
+       `jos_w20_seriesArrayShapiroVoltage_mV N_junc n f_GHz * josephsonConstantGHzPerVolt = (N_junc : ℝ) * (n : ℝ) * f_GHz * 1000`,
+       and for `N_junc = 1000, n = 1, f_GHz = 10`, `jos_w20_seriesArrayShapiroVoltage_mV 1000 1 10 = shapiroStepMicroVolt`;
+    2. The derived `1000`-junction `10 GHz` voltage `jos_w20_seriesArrayShapiroVoltage_mV 1000 1 10`
+       lies inside `shapiro_step_10ghz.interval` (`20.7 ± 0.5`);
+    3. The Deaver–Fairbank flux-quantum residual satisfies
+       `|fluxQuantumFemtoWeber - (flux_quantum_deaver_fairbank.value : ℝ)| ≤ 3 / 1000`
+       (`≤ 1 / 10` of the `0.03 fWb` experimental 1σ uncertainty);
+    4. Both `ShapiroStep10GHzTest` and `FluxQuantumDeaverFairbankTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem jos_w20_shapiro_array_voltage_standard_and_flux_residual_matches_derived :
+    (∀ (N_junc n : ℕ) (f_GHz : ℝ),
+      jos_w20_seriesArrayShapiroVoltage_mV N_junc n f_GHz * josephsonConstantGHzPerVolt =
+        (N_junc : ℝ) * (n : ℝ) * f_GHz * 1000) ∧
+    jos_w20_seriesArrayShapiroVoltage_mV 1000 1 10 = shapiroStepMicroVolt ∧
+    jos_w20_seriesArrayShapiroVoltage_mV 1000 1 10 ∈ shapiro_step_10ghz.interval ∧
+    |fluxQuantumFemtoWeber - (flux_quantum_deaver_fairbank.value : ℝ)| ≤ 3 / 1000 ∧
+    |fluxQuantumFemtoWeber - (flux_quantum_deaver_fairbank.value : ℝ)| ≤
+      (flux_quantum_deaver_fairbank.uncertainty : ℝ) / 10 ∧
+    TestablePrediction.isConsistent (alpha := ShapiroStep10GHzTest) ∧
+    TestablePrediction.isConsistent (alpha := FluxQuantumDeaverFairbankTest) := by
+  have h1000 : jos_w20_seriesArrayShapiroVoltage_mV 1000 1 10 = shapiroStepMicroVolt := by
+    unfold jos_w20_seriesArrayShapiroVoltage_mV jos_w7_shapiroHarmonicMicroVolt
+      shapiroStepMicroVolt josephsonConstantGHzPerVolt fluxQuantumFemtoWeber
+    norm_num
+  refine ⟨?_, h1000, ?_, ?_, ?_,
+    shapiroStep10GHzTest_consistent, fluxQuantumDeaverFairbankTest_consistent⟩
+  · intro N_junc n f_GHz
+    unfold jos_w20_seriesArrayShapiroVoltage_mV jos_w7_shapiroHarmonicMicroVolt
+      josephsonConstantGHzPerVolt
+    ring
+  · rw [h1000]
+    exact shapiro_step_literal_encloses_derived
+  · unfold fluxQuantumFemtoWeber
+    simp only [flux_quantum_deaver_fairbank]
+    push_cast
+    rw [abs_le]
+    constructor <;> norm_num
+  · unfold fluxQuantumFemtoWeber
+    simp only [flux_quantum_deaver_fairbank]
+    push_cast
+    rw [abs_le]
+    constructor <;> norm_num
+
+/-- **Single-electron `h/e` flux-quantum exclusion vs. Cooper-pair `h/(2e)` & SI-2019 sub-kHz/V residual derived bridge
+    (`jos_w20_single_vs_pair_charge_ratio_and_si2019_sub_khz_residual_matches_derived`):**
+    1. The single-electron flux period `jos_w20_singleElectronFluxQuantum_fWb = 2 * fluxQuantumFemtoWeber`
+       satisfies `jos_w20_singleElectronFluxQuantum_fWb / fluxQuantumFemtoWeber = 2` and
+       `10 * jos_w20_singleElectronFluxQuantum_fWb = jos_w12_singleElectronShapiroStep_uV`;
+    2. `jos_w20_singleElectronFluxQuantum_fWb` lies in `[4.13, 4.14] fWb`, outside
+       `flux_quantum_deaver_fairbank.interval` (`[2.04, 2.10] fWb`);
+    3. The SI-2019 Josephson constant residual satisfies
+       `|josephsonConstantGHzPerVolt - (josephson_si_2019.value : ℝ)| ≤ 5 / 10000`
+       (at most half of `josephson_si_2019.uncertainty = 1 / 1000`);
+    4. All four `TestablePrediction` instances (`JosephsonCgpmTest`, `JosephsonSi2019Test`,
+       `FluxQuantumDeaverFairbankTest`, `ShapiroStep10GHzTest`) satisfy `TestablePrediction.isConsistent`. -/
+theorem jos_w20_single_vs_pair_charge_ratio_and_si2019_sub_khz_residual_matches_derived :
+    jos_w20_singleElectronFluxQuantum_fWb / fluxQuantumFemtoWeber = 2 ∧
+    10 * jos_w20_singleElectronFluxQuantum_fWb = jos_w12_singleElectronShapiroStep_uV ∧
+    jos_w20_singleElectronFluxQuantum_fWb ∈ Set.Icc (413 / 100 : ℝ) (414 / 100) ∧
+    jos_w20_singleElectronFluxQuantum_fWb ∉ flux_quantum_deaver_fairbank.interval ∧
+    |josephsonConstantGHzPerVolt - (josephson_si_2019.value : ℝ)| ≤ 5 / 10000 ∧
+    |josephsonConstantGHzPerVolt - (josephson_si_2019.value : ℝ)| ≤
+      (josephson_si_2019.uncertainty : ℝ) / 2 ∧
+    TestablePrediction.isConsistent (alpha := JosephsonCgpmTest) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonSi2019Test) ∧
+    TestablePrediction.isConsistent (alpha := FluxQuantumDeaverFairbankTest) ∧
+    TestablePrediction.isConsistent (alpha := ShapiroStep10GHzTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    josephsonCgpmTest_consistent, josephsonSi2019Test_consistent,
+    fluxQuantumDeaverFairbankTest_consistent, shapiroStep10GHzTest_consistent⟩
+  · unfold jos_w20_singleElectronFluxQuantum_fWb fluxQuantumFemtoWeber
+    norm_num
+  · unfold jos_w20_singleElectronFluxQuantum_fWb jos_w12_singleElectronShapiroStep_uV
+      shapiroStepMicroVolt fluxQuantumFemtoWeber
+    ring
+  · unfold jos_w20_singleElectronFluxQuantum_fWb fluxQuantumFemtoWeber
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold jos_w20_singleElectronFluxQuantum_fWb fluxQuantumFemtoWeber
+    simp only [Measurement.interval, flux_quantum_deaver_fairbank, Set.mem_Icc]
+    rintro ⟨_, hhi⟩; norm_num at hhi
+  · unfold josephsonConstantGHzPerVolt
+    simp only [josephson_si_2019]
+    push_cast
+    rw [abs_le]
+    constructor <;> norm_num
+  · unfold josephsonConstantGHzPerVolt
+    simp only [josephson_si_2019]
+    push_cast
+    rw [abs_le]
+    constructor <;> norm_num
+
 example : jos_w12_acFrequencyFromVoltage_GHz shapiroStepMicroVolt = 10 :=
   jos_w12_ac_frequency_inversion_and_1e_exclusion_matches_derived.2.1
 
 example : josephsonConstantGHzPerVolt ∈ josephson_cgpm_1988.interval :=
   jos_w12_cgpm90_offset_and_flux_quantum_product_matches_derived.2.1
 
+example : jos_w20_seriesArrayShapiroVoltage_mV 1000 1 10 = shapiroStepMicroVolt :=
+  jos_w20_shapiro_array_voltage_standard_and_flux_residual_matches_derived.2.1
+
 #check jos_w12_acFrequencyFromVoltage_GHz
 #check jos_w12_singleElectronShapiroStep_uV
 #check jos_w12_cgpmVsSi2019Offset_GHzPerV
+#check jos_w20_seriesArrayShapiroVoltage_mV
+#check jos_w20_singleElectronFluxQuantum_fWb
 #check jos_w12_ac_frequency_inversion_and_1e_exclusion_matches_derived
 #check jos_w12_cgpm90_offset_and_flux_quantum_product_matches_derived
 #check jos_w15_shapiro_step_bilinear_scaling_and_flux_bridge_matches_derived
 #check jos_w15_fluxoid_spacing_and_si2019_precision_gain_matches_derived
+#check jos_w20_shapiro_array_voltage_standard_and_flux_residual_matches_derived
+#check jos_w20_single_vs_pair_charge_ratio_and_si2019_sub_khz_residual_matches_derived
 
 assert_pure_kernel josephson_constant_matches_derived
 assert_pure_kernel flux_quantum_matches_derived
@@ -1051,6 +1164,9 @@ assert_pure_kernel jos_w12_ac_frequency_inversion_and_1e_exclusion_matches_deriv
 assert_pure_kernel jos_w12_cgpm90_offset_and_flux_quantum_product_matches_derived
 assert_pure_kernel jos_w15_shapiro_step_bilinear_scaling_and_flux_bridge_matches_derived
 assert_pure_kernel jos_w15_fluxoid_spacing_and_si2019_precision_gain_matches_derived
+assert_pure_kernel jos_w20_shapiro_array_voltage_standard_and_flux_residual_matches_derived
+assert_pure_kernel jos_w20_single_vs_pair_charge_ratio_and_si2019_sub_khz_residual_matches_derived
 
 end PhysProof
+
 

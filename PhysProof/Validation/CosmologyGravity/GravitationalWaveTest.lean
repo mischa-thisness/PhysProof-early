@@ -1187,6 +1187,143 @@ theorem gw_w16_gw250114_irreducible_mass_ratio_and_area_gain_matches_derived :
     · rw [Real.sqrt_le_iff]
       exact ⟨by norm_num, by linarith [hrat.2]⟩
 
+/-! ## Session 998: GW150914 reduced mass / chirp-mass fifth power (`M_c^5 = η^3 M^5`) and GW250114 irreversible entropy-production fraction / luminal margin derived bridges -/
+
+/-- **Binary Newtonian reduced mass**
+    `μ(m₁, m₂) = m₁ m₂ / (m₁ + m₂)` (in `M_⊙`). -/
+noncomputable def gw_w20_binaryReducedMass (m1 m2 : ℝ) : ℝ :=
+  (m1 * m2) / (m1 + m2)
+
+/-- **Fifth power of the binary chirp mass**
+    `M_c(m₁, m₂)⁵ = (m₁ m₂)³ / (m₁ + m₂) = η³ M_tot⁵` (in `M_⊙⁵`), governing leading-order
+    quadrupole gravitational-wave phase evolution and inspiral luminosity. -/
+noncomputable def gw_w20_chirpMassFifthPower (m1 m2 : ℝ) : ℝ :=
+  (m1 * m2) ^ 3 / (m1 + m2)
+
+/-- **Pre-to-post-merger horizon-area (and Bekenstein–Hawking entropy) fraction**
+    `A_init / A_final = S_{BH,init} / S_{BH,final}`. -/
+noncomputable def gw_w20_initialToFinalAreaFraction (A_init A_final : ℝ) : ℝ :=
+  A_init / A_final
+
+/-- **GW150914 reduced mass (`μ = η M`), chirp-mass fifth power (`M_c⁵ ∈ [28⁵, 29⁵] M_⊙⁵`), and radiated-to-reduced mass ratio derived bridge
+    (`gw_w20_gw150914_chirp_mass_cubed_and_reduced_mass_matches_derived`):**
+    1. For every binary with `m₁ + m₂ ≠ 0`, `gw_w20_binaryReducedMass m1 m2 = (m1 + m2) * gw_w16_symmetricMassRatio m1 m2`
+       and `gw_w20_chirpMassFifthPower m1 m2 = (m1 + m2) ^ 5 * (gw_w16_symmetricMassRatio m1 m2) ^ 3`;
+    2. At the central GW150914 initial masses (`36 M_⊙, 29 M_⊙`), `gw_w20_binaryReducedMass 36 29 = 1044 / 65 ∈ [16.06, 16.07] M_⊙`
+       and `gw_w20_chirpMassFifthPower 36 29 = 1137893184 / 65 ∈ [(28 : ℝ) ^ 5, (29 : ℝ) ^ 5]`
+       (bounding the GW150914 chirp mass inside `[28, 29] M_⊙`);
+    3. The ratio of radiated mass-energy `gw_w7_mergerRadiatedEnergy 36 29 62.2 = 14 / 5 M_⊙` to
+       `gw_w20_binaryReducedMass 36 29` equals `91 / 522 ∈ [0.174, 0.175]`;
+    4. All four GW150914 `TestablePrediction` instances (`GW150914PrimaryMassTest`,
+       `GW150914SecondaryMassTest`, `GW150914FinalMassTest`, `GW150914EnergyRadiatedTest`)
+       satisfy `TestablePrediction.isConsistent`. -/
+theorem gw_w20_gw150914_chirp_mass_cubed_and_reduced_mass_matches_derived :
+    (∀ m1 m2 : ℝ, m1 + m2 ≠ 0 →
+      gw_w20_binaryReducedMass m1 m2 = (m1 + m2) * gw_w16_symmetricMassRatio m1 m2 ∧
+      gw_w20_chirpMassFifthPower m1 m2 =
+        (m1 + m2) ^ 5 * (gw_w16_symmetricMassRatio m1 m2) ^ 3) ∧
+    gw_w20_binaryReducedMass
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) = 1044 / 65 ∧
+    gw_w20_binaryReducedMass
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) ∈ Set.Icc (1606 / 100 : ℝ) (1607 / 100) ∧
+    gw_w20_chirpMassFifthPower
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) = 1137893184 / 65 ∧
+    gw_w20_chirpMassFifthPower
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) ∈ Set.Icc ((28 : ℝ) ^ 5) ((29 : ℝ) ^ 5) ∧
+    gw_w7_mergerRadiatedEnergy
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ)
+      (gw150914_final_mass.value : ℝ) /
+      gw_w20_binaryReducedMass
+        (gw150914_primary_initial_mass.value : ℝ)
+        (gw150914_secondary_initial_mass.value : ℝ) = 91 / 522 ∧
+    (91 / 522 : ℝ) ∈ Set.Icc (174 / 1000 : ℝ) (175 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := GW150914PrimaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914SecondaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914FinalMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914EnergyRadiatedTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    gw150914PrimaryMassTest_consistent, gw150914SecondaryMassTest_consistent,
+    gw150914FinalMassTest_consistent, gw150914EnergyRadiatedTest_consistent⟩
+  · intro m1 m2 hne
+    unfold gw_w20_binaryReducedMass gw_w20_chirpMassFifthPower gw_w16_symmetricMassRatio
+    constructor <;> field_simp [hne]
+  · unfold gw_w20_binaryReducedMass
+    simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass]; norm_num
+  · unfold gw_w20_binaryReducedMass
+    simp only [gw150914_primary_initial_mass, gw150914_secondary_initial_mass, Set.mem_Icc]
+    push_cast; constructor <;> norm_num
+  · unfold gw_w20_chirpMassFifthPower
+    simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass]; norm_num
+  · unfold gw_w20_chirpMassFifthPower
+    simp only [gw150914_primary_initial_mass, gw150914_secondary_initial_mass, Set.mem_Icc]
+    push_cast; constructor <;> norm_num
+  · unfold gw_w7_mergerRadiatedEnergy gw_w20_binaryReducedMass
+    simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass, gw150914_final_mass]
+    norm_num
+  · rw [Set.mem_Icc]; constructor <;> norm_num
+
+/-- **GW250114 irreversible Bekenstein–Hawking entropy fraction (`1 - A_init / A_final = 2/5`) & GW170817 luminal margin derived bridge
+    (`gw_w20_gw250114_bekenstein_entropy_gain_and_luminal_margin_matches_derived`):**
+    1. For every `A_init ≠ 0` and `A_final ≠ 0`,
+       `gw_w20_initialToFinalAreaFraction A_init A_final * gw_w12_gw250114AreaRatio A_init A_final = 1`
+       and `1 - gw_w20_initialToFinalAreaFraction A_init A_final = gw_w7_relativeAreaGrowth A_init A_final / gw_w12_gw250114AreaRatio A_init A_final`;
+    2. At the central GW250114 areas (`240000 km², 400000 km²`),
+       `gw_w20_initialToFinalAreaFraction 240000 400000 = 3 / 5` and
+       `1 - gw_w20_initialToFinalAreaFraction 240000 400000 = 2 / 5` (`40%` irreversible entropy fraction),
+       while across `Ai ∈ gw250114_initial_total_area.interval` and `Af ∈ gw250114_final_area.interval`,
+       `gw_w20_initialToFinalAreaFraction Ai Af ∈ Set.Icc (27 / 55 : ℝ) (11 / 15)`;
+    3. The GW170817 speed-of-gravity uncertainty `speed_of_gravity.uncertainty = 3 / 10 ^ 15` leaves
+       `7 / 10 ^ 15` margin inside `[1 - 10⁻¹⁴, 1 + 10⁻¹⁴]`, and across `N ∈ ligo_bbh_count.interval`, `N ∈ Set.Icc (85 : ℝ) 95`;
+    4. `GW250114InitialAreaTest`, `GW250114FinalAreaTest`, `GravitySpeedTest`, and `LigoBBHCountTest`
+       all satisfy `TestablePrediction.isConsistent`. -/
+theorem gw_w20_gw250114_bekenstein_entropy_gain_and_luminal_margin_matches_derived :
+    (∀ A_init A_final : ℝ, A_init ≠ 0 → A_final ≠ 0 →
+      gw_w20_initialToFinalAreaFraction A_init A_final *
+        gw_w12_gw250114AreaRatio A_init A_final = 1 ∧
+      1 - gw_w20_initialToFinalAreaFraction A_init A_final =
+        gw_w7_relativeAreaGrowth A_init A_final /
+          gw_w12_gw250114AreaRatio A_init A_final) ∧
+    gw_w20_initialToFinalAreaFraction
+      (gw250114_initial_total_area.value : ℝ) (gw250114_final_area.value : ℝ) = 3 / 5 ∧
+    1 - gw_w20_initialToFinalAreaFraction
+      (gw250114_initial_total_area.value : ℝ) (gw250114_final_area.value : ℝ) = 2 / 5 ∧
+    (∀ Ai ∈ gw250114_initial_total_area.interval, ∀ Af ∈ gw250114_final_area.interval,
+      gw_w20_initialToFinalAreaFraction Ai Af ∈ Set.Icc (27 / 55 : ℝ) (11 / 15)) ∧
+    1 / 10 ^ 14 - (speed_of_gravity.uncertainty : ℝ) = 7 / 10 ^ 15 ∧
+    (∀ N ∈ ligo_bbh_count.interval, N ∈ Set.Icc (85 : ℝ) 95) ∧
+    TestablePrediction.isConsistent (alpha := GW250114InitialAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114FinalAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := GravitySpeedTest) ∧
+    TestablePrediction.isConsistent (alpha := LigoBBHCountTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    gw250114InitialAreaTest_consistent, gw250114FinalAreaTest_consistent,
+    gravitySpeedTest_consistent, ligoBBHCountTest_consistent⟩
+  · intro A_init A_final hAi hAf
+    unfold gw_w20_initialToFinalAreaFraction gw_w12_gw250114AreaRatio gw_w7_relativeAreaGrowth
+    constructor <;> field_simp [hAi, hAf]
+  · unfold gw_w20_initialToFinalAreaFraction
+    simp [gw250114_initial_total_area, gw250114_final_area]; norm_num
+  · unfold gw_w20_initialToFinalAreaFraction
+    simp [gw250114_initial_total_area, gw250114_final_area]; norm_num
+  · intro Ai hAi Af hAf
+    simp only [Measurement.interval, gw250114_initial_total_area, gw250114_final_area,
+      gw_w20_initialToFinalAreaFraction, Set.mem_Icc] at hAi hAf ⊢
+    push_cast at hAi hAf
+    have hAf_pos : (0 : ℝ) < Af := by linarith [hAf.1]
+    constructor
+    · rw [le_div_iff₀ hAf_pos]; linarith [hAi.1, hAf.2]
+    · rw [div_le_iff₀ hAf_pos]; linarith [hAi.2, hAf.1]
+  · simp [speed_of_gravity]; norm_num
+  · intro N hN
+    simp only [Measurement.interval, ligo_bbh_count, Set.mem_Icc] at hN ⊢
+    push_cast at hN
+    exact ⟨by linarith [hN.1], by linarith [hN.2]⟩
+
 example : gw_w16_symmetricMassRatio
     (gw150914_primary_initial_mass.value : ℝ)
     (gw150914_secondary_initial_mass.value : ℝ) = 1044 / 4225 :=
@@ -1197,10 +1334,20 @@ example : gw_w16_effectiveRemnantMassRatio
     Set.Icc (129 / 100 : ℝ) (130 / 100) :=
   gw_w16_gw250114_irreducible_mass_ratio_and_area_gain_matches_derived.2.1
 
+example : gw_w20_binaryReducedMass
+    (gw150914_primary_initial_mass.value : ℝ)
+    (gw150914_secondary_initial_mass.value : ℝ) = 1044 / 65 :=
+  gw_w20_gw150914_chirp_mass_cubed_and_reduced_mass_matches_derived.2.1
+
 #check gw_w16_symmetricMassRatio
 #check gw_w16_effectiveRemnantMassRatio
+#check gw_w20_binaryReducedMass
+#check gw_w20_chirpMassFifthPower
+#check gw_w20_initialToFinalAreaFraction
 #check gw_w16_gw150914_symmetric_mass_ratio_and_squared_area_excess_matches_derived
 #check gw_w16_gw250114_irreducible_mass_ratio_and_area_gain_matches_derived
+#check gw_w20_gw150914_chirp_mass_cubed_and_reduced_mass_matches_derived
+#check gw_w20_gw250114_bekenstein_entropy_gain_and_luminal_margin_matches_derived
 
 assert_pure_kernel gw250114_area_growth_matches_derived
 assert_pure_kernel gw170817_lightlike_speed_matches_derived
@@ -1211,7 +1358,10 @@ assert_pure_kernel gw_w12_gw150914_radiated_efficiency_and_hawking_margin_matche
 assert_pure_kernel gw_w12_gw250114_area_ratio_and_catalog_propagation_matches_derived
 assert_pure_kernel gw_w16_gw150914_symmetric_mass_ratio_and_squared_area_excess_matches_derived
 assert_pure_kernel gw_w16_gw250114_irreducible_mass_ratio_and_area_gain_matches_derived
+assert_pure_kernel gw_w20_gw150914_chirp_mass_cubed_and_reduced_mass_matches_derived
+assert_pure_kernel gw_w20_gw250114_bekenstein_entropy_gain_and_luminal_margin_matches_derived
 
 end PhysProof
+
 
 
