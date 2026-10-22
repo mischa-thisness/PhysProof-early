@@ -1,0 +1,92 @@
+{
+  "source_sha256": "233e55e76e39123748a9c910134b5aa727250f1efed538a2a38cf1298216ff86",
+  "scope": "Exact owned-source bytes; --root prevents canonical report writes. Scan source preserved as .lean.txt after execution.",
+  "results": {
+    "detect-conditional-form": {
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/scalar-poincare-construction/PhysProof/META/scalar-poincare-construction-2026-10-22/scan-scope",
+        "--json"
+      ],
+      "summary": {
+        "total_theorems": 115,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      },
+      "findings_count": 0
+    },
+    "detect-axiom-discharge": {
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/scalar-poincare-construction/PhysProof/META/scalar-poincare-construction-2026-10-22/scan-scope",
+        "--json"
+      ],
+      "summary": {},
+      "findings_count": 0
+    },
+    "detect-exfalso-vacuous": {
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/scalar-poincare-construction/PhysProof/META/scalar-poincare-construction-2026-10-22/scan-scope",
+        "--json"
+      ],
+      "summary": {},
+      "findings_count": 0
+    },
+    "detect-unused-hypothesis": {
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "scripts/detect-unused-hypothesis.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/scalar-poincare-construction/PhysProof/META/scalar-poincare-construction-2026-10-22/scan-scope",
+        "--json"
+      ],
+      "summary": {
+        "total_findings": 0,
+        "findings_with_3plus": 0,
+        "high_confidence": 0,
+        "low_confidence": 0,
+        "high_confidence_3plus": 0
+      },
+      "findings_count": 0
+    },
+    "detect-degenerate-witness": {
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "scripts/detect-degenerate-witness.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/scalar-poincare-construction/PhysProof/META/scalar-poincare-construction-2026-10-22/scan-scope",
+        "--json"
+      ],
+      "summary": {
+        "files_scanned": 1,
+        "done_theorems_scanned": 114,
+        "open_sorries_checked": 0,
+        "registry_entries": 0,
+        "registry_missing": true,
+        "sorry_db_loaded": false,
+        "stub_structures": [],
+        "stub_types_resolved": {},
+        "mode_a_count": 0,
+        "mode_b_count": 0,
+        "registry_violation_count": 0,
+        "mode_b_critical": 0
+      },
+      "findings_count": 0
+    }
+  }
+}
