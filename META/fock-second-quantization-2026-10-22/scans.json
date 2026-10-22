@@ -1,0 +1,117 @@
+{
+  "source_sha256": "4a545556fc5cde12b11f818a525d6065573ee8d6833347351805b2c0e5714cfe",
+  "scope": "Exact owned-source copy; no canonical report writes. Corpus scanner has no global registry.",
+  "results": {
+    "detect-conditional-form": {
+      "command": [
+        "python3",
+        "scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/fock-second-quantization/PhysProof/META/fock-second-quantization-2026-10-22/scan-scope",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": {
+        "generated": "2026-10-22T14:42:13.666970+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 25,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      }
+    },
+    "detect-axiom-discharge": {
+      "command": [
+        "python3",
+        "scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/fock-second-quantization/PhysProof/META/fock-second-quantization-2026-10-22/scan-scope",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": {
+        "generated": "2026-10-22T14:42:13.709580+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "findings": []
+      }
+    },
+    "detect-exfalso-vacuous": {
+      "command": [
+        "python3",
+        "scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/fock-second-quantization/PhysProof/META/fock-second-quantization-2026-10-22/scan-scope",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": {
+        "generated": "2026-10-22T14:42:13.746186+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      }
+    },
+    "detect-unused-hypothesis": {
+      "command": [
+        "python3",
+        "scripts/detect-unused-hypothesis.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/fock-second-quantization/PhysProof/META/fock-second-quantization-2026-10-22/scan-scope",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": {
+        "generated": "2026-10-22T14:42:13.780314+00:00",
+        "findings": [],
+        "stats": {
+          "total_findings": 0,
+          "findings_with_3plus": 0,
+          "high_confidence": 0,
+          "low_confidence": 0,
+          "high_confidence_3plus": 0
+        }
+      }
+    },
+    "detect-degenerate-witness": {
+      "command": [
+        "python3",
+        "scripts/detect-degenerate-witness.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/fock-second-quantization/PhysProof/META/fock-second-quantization-2026-10-22/scan-scope",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": {
+        "generated": "2026-10-22T14:42:13.820153+00:00",
+        "root": "META/fock-second-quantization-2026-10-22/scan-scope",
+        "registry": null,
+        "mode_a_findings": [],
+        "mode_b_findings": [],
+        "registry_violations": [],
+        "stats": {
+          "files_scanned": 1,
+          "done_theorems_scanned": 25,
+          "open_sorries_checked": 0,
+          "registry_entries": 0,
+          "registry_missing": true,
+          "sorry_db_loaded": false,
+          "stub_structures": [],
+          "stub_types_resolved": {},
+          "mode_a_count": 0,
+          "mode_b_count": 0,
+          "registry_violation_count": 0,
+          "mode_b_critical": 0
+        }
+      }
+    }
+  }
+}
