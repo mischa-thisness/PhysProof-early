@@ -1,0 +1,34 @@
+{
+  "source_commit": "491b44b428802080a61aa4027ab18a363c8c1bbf",
+  "base_commit": "85c4d81a79765e098c7f06a4ebec0b32e4982553",
+  "recorded_utc": "2026-10-22T03:07:41.609158+00:00",
+  "source_file": "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean",
+  "source_sha256": "26e63d8434d0feaf5a4cca5c62ac1f9c952e6f310f3e2c58bc316c1cf7bff4ce",
+  "source_signature": "G",
+  "input_count": 876,
+  "input_manifest_sha256": "4436c4c25de2ddd42954f8fab55b0dce2245364de79aa82e21a5f34784d360ca",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex Poincare action worker' PHYSPROOF_INVESTIGATION_ID=poincare-test-function-action-2026-10-21 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PoincareActionLaw",
+  "target": "PhysProof.Physics.QFT.FreeField.PoincareActionLaw",
+  "exit": 0,
+  "jobs": 8304,
+  "log_sha256": "99f7ea36fa6cb0625da15089ddd809a8b62262fc2e1c92978d83de76d5fac591",
+  "archive": "build01.log.gz",
+  "archive_sha256": "c5bc4bd93316eb6623b2ddaa2441799cf82ff3d5da895f29cd60a21b1fe1caca",
+  "pure_kernel_guards": [
+    "poincareInverseCoordinate_mul",
+    "poincareActTestFn_apply",
+    "poincareActTestFn_mul",
+    "poincareActTestFn_one",
+    "poincareActTestFn_inv_act",
+    "poincareActTestFn_act_inv",
+    "poincareActTestFn_translation_apply"
+  ],
+  "headline_closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "module_warnings": 0,
+  "scope": "Local targeted wrapper build using a private inherited dependency cache; not a full integration build or independent clean kernel replay."
+}

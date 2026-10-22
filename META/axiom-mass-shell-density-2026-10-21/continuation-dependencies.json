@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-22T03:21:03.313591+00:00",
+  "prior_submitted_tip": "e39bafa25b69441c5f3835f5a5b377bfb3d036f2",
+  "continuation_authorized_by_parent": true,
+  "claim_renewed_seconds": 28800,
+  "dependencies": [
+    "550614612582d00b1581af2b438aff08ae0389d2",
+    "9a20f9a200f440eb926530a84eb60ed46d7fd9d6",
+    "bd0939c63d628c055e59ac91c8a812f82d866640"
+  ],
+  "reason": "Actual Fock cyclicity and cutoffs, abstract cyclic-covariance uniqueness, and Poincare label action law for exact original multiplication/domain axiom retirement. Ordinary signed local merges; no main integration.",
+  "merged_head": "390627233ddb02764d0207102a2ea067bff5cf34",
+  "old_mul_declaration": "/-- **Mathlib debt axiom:** group-homomorphism property of the Fock Poincare rep. -/\nprivate axiom freeScalarField_poincareRep_mul_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (g\u2081 g\u2082 : PoincareCover),\n      freeScalarField_poincareRep_axiom m hm (g\u2081 * g\u2082) =\n      freeScalarField_poincareRep_axiom m hm g\u2081 *\n      freeScalarField_poincareRep_axiom m hm g\u2082\n\n",
+  "old_domain_declaration": "/-- **Mathlib debt axiom (s904):** the axiomatized Fock Poincar\u00e9 representation\n    preserves the finite-particle domain. For the true second quantization\n    `\u0393(U)` this is immediate \u2014 `\u0393(U)` acts sectorwise as `U^{\u2297n}`, hence maps\n    each n-particle sector to itself \u2014 but `freeScalarField_poincareRep_axiom`\n    supplies an OPAQUE continuous linear map with no sectorwise structure, so\n    the invariance is not derivable in-tree and must be asserted alongside it.\n    Introduced when `commonDomain` moved from `\u22a4` (where `poincareRep_domain`\n    was `Submodule.mem_top`) to the finite-particle domain, replacing the\n    REFUTED top-domain additivity axiom: net \u22121 false axiom, +1 true one.\n\n    Charter (in-house) retirement plan: the SAME\n    `PhysProof/Physics/QFT/FreeField/SecondQuantization.lean` build (charter\n    Layer 8) already named as `freeScalarField_poincareRep_axiom`'s plan \u2014\n    once `\u0393(U)` is a sectorwise construction rather than an axiom, this is\n    `rfl`-grade and discharges in the same commit; it cannot outlive\n    `poincareRep_axiom`. Reed-Simon Vol. II \u00a7X.7. -/\nprivate axiom freeScalarField_poincareRep_domain_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (g : PoincareCover) (x : ScalarFockSpace m hm),\n      x \u2208 scalarFPDomain m hm \u2192\n        freeScalarField_poincareRep_axiom m hm g x \u2208 scalarFPDomain m hm\n\n"
+}
