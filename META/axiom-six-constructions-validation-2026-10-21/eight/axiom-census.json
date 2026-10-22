@@ -1,0 +1,62 @@
+{
+  "recorded_at": "2026-10-22T03:29:55.323169+00:00",
+  "method": "Read-only axiom-stratification.find_all_axioms, using its code/comment/string stripping and declaration regex; main() not called, canonical reports not written",
+  "grade": "source declaration census, not transitive kernel closure or semantic independence",
+  "base_commit": "85c4d81a79765e098c7f06a4ebec0b32e4982553",
+  "candidate_commit": "2ef06f89d59ecd4f319d30b61b73628970e096c9",
+  "baseline_count": 124,
+  "candidate_count": 116,
+  "removed": [
+    {
+      "name": "G\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3558,
+      "decl_text": "axiom G\u2082 : Type\n-- gemini-suggest: Consider constructing G2 as `Mathlib.Algebra.Lie.SerreConstruction`\n-- for the G2 Cartan matrix, or use `Mathlib.Algebra.Octonion.AutomorphismGroup`.\n-- STATUS: ACCEPTED \u2014 Mathlib.Algebra.Lie.SerreConstruction confirmed. SerreConstruction from the G2 Cartan matrix provides the Lie algebra; the compact group follows from exponentiation.\n"
+    },
+    {
+      "name": "instGroupG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3571,
+      "decl_text": "axiom instGroupG\u2082 : Group G\u2082\n"
+    },
+    {
+      "name": "instTopologicalSpaceG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3565,
+      "decl_text": "axiom instTopologicalSpaceG\u2082 : TopologicalSpace G\u2082\n"
+    },
+    {
+      "name": "Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 136,
+      "decl_text": "axiom Spin10 : Type\n"
+    },
+    {
+      "name": "Spin10.instGroup",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 138,
+      "decl_text": "axiom Spin10.instGroup : Group Spin10\naxiom Spin10.instTopologicalSpace : TopologicalSpace Spin10"
+    },
+    {
+      "name": "Spin10.instTopologicalSpace",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 139,
+      "decl_text": "axiom Spin10.instTopologicalSpace : TopologicalSpace Spin10\n"
+    },
+    {
+      "name": "freeScalarField_poincareRep_domain_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1257,
+      "decl_text": "private axiom freeScalarField_poincareRep_domain_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (g : PoincareCover) (x : ScalarFockSpace m hm),\n      x \u2208 scalarFPDomain m hm \u2192\n        freeScalarField_poincareRep_axiom m hm g x \u2208 scalarFPDomain m hm\n"
+    },
+    {
+      "name": "freeScalarField_poincareRep_mul_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1006,
+      "decl_text": "private axiom freeScalarField_poincareRep_mul_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (g\u2081 g\u2082 : PoincareCover),\n      freeScalarField_poincareRep_axiom m hm (g\u2081 * g\u2082) =\n      freeScalarField_poincareRep_axiom m hm g\u2081 *\n      freeScalarField_poincareRep_axiom m hm g\u2082\n"
+    }
+  ],
+  "added": [],
+  "scanner_sha256": "e6e94084919c981e097d3cf7cd7985d5b07b58de93c0ec95d3d3000880f0841e",
+  "canonical_reports_unchanged": true
+}
