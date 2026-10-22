@@ -192,6 +192,50 @@ theorem pw_cond_s991_product_no_evolution_and_moreva_consistency_matches_derived
   rw [readoutContrast, forgotten_clock_flat (Real.pi / 2) 1, forgotten_clock_flat 0 1]
   norm_num
 
+/-- Derived exact conditional probabilities at π/6 (1/4, 3/4) and π/3 (3/4, 1/4) for the singlet clock-system state, with 3/4 sitting at the lower 1σ edge of moreva_2014_external_visibility. -/
+theorem pw_cond_w18_sixth_and_third_turn_conditional_probabilities_matches_derived :
+    conditionalProb singlet (clockKet (Real.pi / 6)) 0 = 1 / 4 ∧
+    conditionalProb singlet (clockKet (Real.pi / 6)) 1 = 3 / 4 ∧
+    conditionalProb singlet (clockKet (Real.pi / 3)) 0 = 3 / 4 ∧
+    conditionalProb singlet (clockKet (Real.pi / 3)) 1 = 1 / 4 ∧
+    conditionalProb singlet (clockKet (Real.pi / 3)) 0 ∈
+      moreva_2014_external_visibility.interval := by
+  have h30 : conditionalProb singlet (clockKet (Real.pi / 3)) 0 = 3 / 4 := by
+    rw [singlet_prob_H, Real.sin_pi_div_three, div_pow, Real.sq_sqrt (by norm_num)]
+    norm_num
+  refine ⟨?_, ?_, h30, ?_, ?_⟩
+  · rw [singlet_prob_H, Real.sin_pi_div_six]
+    norm_num
+  · rw [singlet_prob_V, Real.cos_pi_div_six, div_pow, Real.sq_sqrt (by norm_num)]
+    norm_num
+  · rw [singlet_prob_V, Real.cos_pi_div_three]
+    norm_num
+  · rw [h30]
+    unfold Measurement.interval
+    rw [Set.mem_Icc]
+    simp [moreva_2014_external_visibility]
+    norm_num
+
+/-- Derived complementary-angle H↔V duality (π/2 - θ), exact rational 1σ intervals for Moreva visibility and QM ceiling records, and unit stationarity fidelity membership. -/
+theorem pw_cond_w18_complementary_angle_duality_and_moreva_intervals_matches_derived :
+    (∀ θ : ℝ, conditionalProb singlet (clockKet (Real.pi / 2 - θ)) 0 =
+      conditionalProb singlet (clockKet θ) 1) ∧
+    (∀ θ : ℝ, conditionalProb singlet (clockKet (Real.pi / 2 - θ)) 1 =
+      conditionalProb singlet (clockKet θ) 0) ∧
+    moreva_2014_external_visibility.interval = Set.Icc (3 / 4 : ℝ) (19 / 20) ∧
+    page_wootters_qm_ceiling.interval = Set.Icc (1 : ℝ) 1 ∧
+    fidelity singlet (evolve (rotation 0) (rotation 0) singlet) ∈
+      page_wootters_qm_ceiling.interval := by
+  refine ⟨fun θ => by rw [singlet_prob_H, singlet_prob_V, Real.sin_pi_div_two_sub],
+    fun θ => by rw [singlet_prob_V, singlet_prob_H, Real.cos_pi_div_two_sub],
+    by unfold Measurement.interval; simp [moreva_2014_external_visibility]; norm_num,
+    by unfold Measurement.interval; simp [page_wootters_qm_ceiling],
+    ?_⟩
+  rw [external_global_stationarity 0]
+  unfold Measurement.interval
+  rw [Set.mem_Icc]
+  simp [page_wootters_qm_ceiling]
+
 example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
   norm_num [readoutContrast]
 
@@ -205,6 +249,8 @@ example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
 #check pw_cond_s987_separable_stationary_vs_unequal_generator_matches_derived
 #check pw_cond_s991_quadrature_equipartition_and_zero_clock_control_matches_derived
 #check pw_cond_s991_product_no_evolution_and_moreva_consistency_matches_derived
+#check pw_cond_w18_sixth_and_third_turn_conditional_probabilities_matches_derived
+#check pw_cond_w18_complementary_angle_duality_and_moreva_intervals_matches_derived
 
 assert_pure_kernel contrast_range
 assert_pure_kernel ideal_fringe_extrema
@@ -220,6 +266,8 @@ assert_pure_kernel pw_cond_s987_vertical_branch_contrast_and_complementarity_mat
 assert_pure_kernel pw_cond_s987_separable_stationary_vs_unequal_generator_matches_derived
 assert_pure_kernel pw_cond_s991_quadrature_equipartition_and_zero_clock_control_matches_derived
 assert_pure_kernel pw_cond_s991_product_no_evolution_and_moreva_consistency_matches_derived
+assert_pure_kernel pw_cond_w18_sixth_and_third_turn_conditional_probabilities_matches_derived
+assert_pure_kernel pw_cond_w18_complementary_angle_duality_and_moreva_intervals_matches_derived
 
 end
 
