@@ -563,6 +563,60 @@ theorem mutation_w12_unit_scale_and_sign_reflection_invariants_matches_derived :
           by rw [Measurement.consistentWith_Icc_iff]
              refine ⟨?_, ?_⟩ <;> simp [alpha_inverse_codata2022] <;> norm_num⟩
 
+/-- **Derived band-width margin decomposition, sigma-pull skew-symmetry, and canonical interior clearances.**
+    Proves that for any acceptance interval `[lo, hi]` and 1σ measurement `(v, σ)`, the sum of
+    `mutation_w12_band_lower_margin` and `mutation_w12_band_upper_margin` equals `(hi - lo) - 2σ`
+    (the acceptance width minus the 2σ measurement width), proves the skew-symmetry
+    `mutation_w4_sigma_offset a b σ + mutation_w4_sigma_offset b a σ = 0`, verifies the positive
+    lower 1σ margins of `z_boson_mass` (`> 3` GeV above `88` GeV) and `alpha_s_mz` (`> 0.002` above
+    `0.115`), and establishes canonical consistency of `z_boson_mass` and `alpha_s_mz`. -/
+theorem mutation_w15_band_width_decomposition_and_pull_skew_matches_derived :
+    (∀ lo hi v σ : ℚ,
+      mutation_w12_band_lower_margin lo v σ + mutation_w12_band_upper_margin hi v σ =
+        (hi - lo) - 2 * σ) ∧
+    (∀ a b σ : ℚ,
+      mutation_w4_sigma_offset a b σ + mutation_w4_sigma_offset b a σ = 0) ∧
+    ((3 : ℚ) < mutation_w12_band_lower_margin 88 z_boson_mass.value z_boson_mass.uncertainty ∧
+     (2 / 1000 : ℚ) <
+       mutation_w12_band_lower_margin (115 / 1000) alpha_s_mz.value alpha_s_mz.uncertainty) ∧
+    z_boson_mass.consistentWith (Set.Icc 88 95) ∧
+    alpha_s_mz.consistentWith (Set.Icc (115 / 1000) (121 / 1000)) := by
+  refine ⟨fun lo hi v σ => by
+            unfold mutation_w12_band_lower_margin mutation_w12_band_upper_margin; ring,
+          fun a b σ => by unfold mutation_w4_sigma_offset; ring,
+          ⟨by unfold mutation_w12_band_lower_margin z_boson_mass; norm_num,
+           by unfold mutation_w12_band_lower_margin alpha_s_mz; norm_num⟩,
+          z_boson_mass_consistent,
+          alpha_s_tighter_band_repair_certificate.1⟩
+
+/-- **Derived transitive sigma-pull additivity, unit-scale invariance, and canonical relative-uncertainty hierarchy.**
+    Proves that `mutation_w4_sigma_offset` is additive across consecutive shifts with common `σ`
+    (`offset(v₃, v₂, σ) + offset(v₂, v₁, σ) = offset(v₃, v₁, σ)`) and scale-invariant under
+    common unit rescaling `(c·m, c·v, c·σ)`, establishes the strict relative-uncertainty ordering
+    `σ(α⁻¹)/α⁻¹ < σ(M_Z)/M_Z < σ(α_s)/α_s`, and verifies canonical consistency of
+    `proton_mass_mev`, `electron_mass_mev`, and `alpha_inverse_codata2022`. -/
+theorem mutation_w15_relative_uncertainty_and_additive_pull_matches_derived :
+    (∀ v1 v2 v3 σ : ℚ,
+      mutation_w4_sigma_offset v3 v2 σ + mutation_w4_sigma_offset v2 v1 σ =
+        mutation_w4_sigma_offset v3 v1 σ) ∧
+    (∀ c m v σ : ℚ, c ≠ 0 → σ ≠ 0 →
+      mutation_w4_sigma_offset (c * m) (c * v) (c * σ) = mutation_w4_sigma_offset m v σ) ∧
+    (alpha_inverse_codata2022.uncertainty / alpha_inverse_codata2022.value <
+       z_boson_mass.uncertainty / z_boson_mass.value ∧
+     z_boson_mass.uncertainty / z_boson_mass.value <
+       alpha_s_mz.uncertainty / alpha_s_mz.value) ∧
+    proton_mass_mev.consistentWith (Set.Icc 900 980) ∧
+    electron_mass_mev.consistentWith (Set.Icc (1 / 10) 1) ∧
+    alpha_inverse_codata2022.consistentWith (Set.Icc ((13703 : ℝ) / 100) (13704 / 100)) := by
+  refine ⟨fun v1 v2 v3 σ => by unfold mutation_w4_sigma_offset; ring,
+          fun c m v σ hc hσ => by unfold mutation_w4_sigma_offset; field_simp [hc, hσ],
+          ⟨by norm_num [alpha_inverse_codata2022, z_boson_mass],
+           by norm_num [z_boson_mass, alpha_s_mz]⟩,
+          proton_mass_consistent,
+          electron_mass_consistent,
+          by rw [Measurement.consistentWith_Icc_iff]
+             refine ⟨?_, ?_⟩ <;> simp [alpha_inverse_codata2022] <;> norm_num⟩
+
 #check mutation_w4_sigma_offset
 #check mutation_w12_band_upper_margin
 #check mutation_w12_band_lower_margin
@@ -573,6 +627,8 @@ theorem mutation_w12_unit_scale_and_sign_reflection_invariants_matches_derived :
 #check mutation_w4_unit_and_sign_control_contrast_matches_derived
 #check mutation_w12_pull_hierarchy_and_band_margin_reversal_matches_derived
 #check mutation_w12_unit_scale_and_sign_reflection_invariants_matches_derived
+#check mutation_w15_band_width_decomposition_and_pull_skew_matches_derived
+#check mutation_w15_relative_uncertainty_and_additive_pull_matches_derived
 
 assert_pure_kernel mutation_z_and_alpha_rejection_matches_derived
 assert_pure_kernel mutation_unit_and_sign_rejection_matches_derived
@@ -581,6 +637,8 @@ assert_pure_kernel mutation_w4_z_and_alpha_sigma_perturbation_matches_derived
 assert_pure_kernel mutation_w4_unit_and_sign_control_contrast_matches_derived
 assert_pure_kernel mutation_w12_pull_hierarchy_and_band_margin_reversal_matches_derived
 assert_pure_kernel mutation_w12_unit_scale_and_sign_reflection_invariants_matches_derived
+assert_pure_kernel mutation_w15_band_width_decomposition_and_pull_skew_matches_derived
+assert_pure_kernel mutation_w15_relative_uncertainty_and_additive_pull_matches_derived
 
 end PhysProof
 
