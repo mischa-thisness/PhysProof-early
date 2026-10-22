@@ -404,6 +404,76 @@ theorem ab_chan_s992_phase_channel_extrema_and_visibility_ratio_matches_derived 
          control_port_probability 0, control_port_probability 1, partial_contrast]
     norm_num
 
+/-- Derived dephasing-law weight bias (`partialLaw.weight 0 - partialLaw.weight 1 = 16/25 - 9/25 = 7/25 = contrast`),
+weight normalization (`16/25 + 9/25 = aharonov_bohm_phase_ratio.value = 1`), reduced path-state
+Frobenius purity `Tr(ρ_path²) = (1/2)² + 2(7/50)² + (1/2)² = 337/625 = (1 + contrast²)/2`,
+and `TestablePrediction.isConsistent` witness. -/
+theorem ab_chan_s996_weight_bias_contrast_and_reduced_path_purity_matches_derived :
+    partialLaw.weight 0 - partialLaw.weight 1 =
+      contrast (recordA partialLaw) (recordB partialLaw) ∧
+    partialLaw.weight 0 + partialLaw.weight 1 =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    coherentControl.traceRight.M.mat 0 0 ^ 2 +
+      2 * (coherentControl.traceRight.M.mat 0 1 * coherentControl.traceRight.M.mat 1 0) +
+      coherentControl.traceRight.M.mat 1 1 ^ 2 = (337 / 625 : ℂ) ∧
+    (1 + contrast (recordA partialLaw) (recordB partialLaw) ^ 2) / 2 = 337 / 625 ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  refine ⟨?_, ?_, ?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [partial_contrast]
+    simp [partialLaw]
+    norm_num
+  · rw [aharonov_bohm_phase_ratio_value]
+    simp [partialLaw]
+    norm_num
+  · rw [control_path_matrix 0 0, control_path_matrix 0 1,
+        control_path_matrix 1 0, control_path_matrix 1 1]
+    norm_num
+  · rw [partial_contrast]
+    norm_num
+
+/-- Derived four-outcome joint readout collision purity (`∑ p_ij² = 1201/2500` for `coherentControl`
+versus `1/4` for `classicalControl`), exact excess `1201/2500 - 1/4 = 144/625 = (12/25)²`,
+and interval membership of `aharonov_bohm_phase_ratio.value`. -/
+theorem ab_chan_s996_joint_collision_purity_and_excess_square_matches_derived :
+    (jointReadout.measure coherentControl (0, 0) : ℝ) ^ 2 +
+      (jointReadout.measure coherentControl (0, 1) : ℝ) ^ 2 +
+      (jointReadout.measure coherentControl (1, 0) : ℝ) ^ 2 +
+      (jointReadout.measure coherentControl (1, 1) : ℝ) ^ 2 = 1201 / 2500 ∧
+    (jointReadout.measure classicalControl (0, 0) : ℝ) ^ 2 +
+      (jointReadout.measure classicalControl (0, 1) : ℝ) ^ 2 +
+      (jointReadout.measure classicalControl (1, 0) : ℝ) ^ 2 +
+      (jointReadout.measure classicalControl (1, 1) : ℝ) ^ 2 = 1 / 4 ∧
+    ((jointReadout.measure coherentControl (0, 0) : ℝ) ^ 2 +
+      (jointReadout.measure coherentControl (0, 1) : ℝ) ^ 2 +
+      (jointReadout.measure coherentControl (1, 0) : ℝ) ^ 2 +
+      (jointReadout.measure coherentControl (1, 1) : ℝ) ^ 2) -
+    ((jointReadout.measure classicalControl (0, 0) : ℝ) ^ 2 +
+      (jointReadout.measure classicalControl (0, 1) : ℝ) ^ 2 +
+      (jointReadout.measure classicalControl (1, 0) : ℝ) ^ 2 +
+      (jointReadout.measure classicalControl (1, 1) : ℝ) ^ 2) = (12 / 25 : ℝ) ^ 2 ∧
+    (aharonov_bohm_phase_ratio.value : ℝ) ∈ aharonov_bohm_phase_ratio.interval := by
+  have hcoh :
+      (jointReadout.measure coherentControl (0, 0) : ℝ) ^ 2 +
+        (jointReadout.measure coherentControl (0, 1) : ℝ) ^ 2 +
+        (jointReadout.measure coherentControl (1, 0) : ℝ) ^ 2 +
+        (jointReadout.measure coherentControl (1, 1) : ℝ) ^ 2 = 1201 / 2500 := by
+    rw [coherent_joint_probability (0, 0), coherent_joint_probability (0, 1),
+        coherent_joint_probability (1, 0), coherent_joint_probability (1, 1)]
+    norm_num
+  have hclass :
+      (jointReadout.measure classicalControl (0, 0) : ℝ) ^ 2 +
+        (jointReadout.measure classicalControl (0, 1) : ℝ) ^ 2 +
+        (jointReadout.measure classicalControl (1, 0) : ℝ) ^ 2 +
+        (jointReadout.measure classicalControl (1, 1) : ℝ) ^ 2 = 1 / 4 := by
+    rw [classical_joint_probability (0, 0), classical_joint_probability (0, 1),
+        classical_joint_probability (1, 0), classical_joint_probability (1, 1)]
+    norm_num
+  refine ⟨hcoh, hclass, ?_,
+    (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).1 ▸
+      (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).2.1⟩
+  rw [hcoh, hclass]
+  norm_num
+
 #check ab_port_imbalance_contrast_matches_derived
 #check ab_joint_correlation_excess_matches_derived
 #check ab_chan_w6_both_ports_dilation_agreement_matches_derived
@@ -412,6 +482,8 @@ theorem ab_chan_s992_phase_channel_extrema_and_visibility_ratio_matches_derived 
 #check ab_chan_w3_joint_odds_ratio_and_offdiagonal_erasure_matches_derived
 #check ab_chan_s992_record_marginal_diagonal_and_purity_matches_derived
 #check ab_chan_s992_phase_channel_extrema_and_visibility_ratio_matches_derived
+#check ab_chan_s996_weight_bias_contrast_and_reduced_path_purity_matches_derived
+#check ab_chan_s996_joint_collision_purity_and_excess_square_matches_derived
 
 assert_pure_kernel portReadout
 assert_pure_kernel control_path_matrix
@@ -436,6 +508,8 @@ assert_pure_kernel ab_chan_w3_reduced_path_coherence_and_fringe_complement_match
 assert_pure_kernel ab_chan_w3_joint_odds_ratio_and_offdiagonal_erasure_matches_derived
 assert_pure_kernel ab_chan_s992_record_marginal_diagonal_and_purity_matches_derived
 assert_pure_kernel ab_chan_s992_phase_channel_extrema_and_visibility_ratio_matches_derived
+assert_pure_kernel ab_chan_s996_weight_bias_contrast_and_reduced_path_purity_matches_derived
+assert_pure_kernel ab_chan_s996_joint_collision_purity_and_excess_square_matches_derived
 
 #check coherentControl
 #check classicalControl
@@ -449,3 +523,4 @@ assert_pure_kernel jointReadout
 assert_pure_kernel partialLaw_coherence
 end
 end PhysProof.AharonovBohmPhaseChannelBridge
+

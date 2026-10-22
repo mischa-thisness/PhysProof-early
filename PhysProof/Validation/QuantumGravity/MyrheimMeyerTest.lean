@@ -959,4 +959,95 @@ theorem mm_s992_expected_two_chains_ratios_and_window_margins_matches_derived :
 assert_pure_kernel mm_s992_dim6_ratio_and_four_step_recurrence_matches_derived
 assert_pure_kernel mm_s992_expected_two_chains_ratios_and_window_margins_matches_derived
 
+/-- **Derived Meyer step-factor deficit below `1/3` and reciprocal dimension ratio lock.**
+    Proves the universal algebraic identity
+    `3 * (2 * d) * (2 * d - 1) * (1 / 3 - mm_w5_stepFactor d) = (d - 1) ^ 2 + 2` for every
+    `d ≥ 1` (explaining why `mm_w5_stepFactor d < 1 / 3` and why its maximum `4 / 15` occurs at
+    `d = 3`), evaluates the exact deficits at `d = 2, 3, 4` (`1 / 12`, `1 / 15`, `11 / 168`) and
+    the reciprocal scaling `1 / mm_ratio_dim4.value = 15 * (1 / mm_ratio_dim2.value)`, and
+    encloses `mm_w5_stepFactor 4 = 15 / 56` in `[0.267, 0.268]`, alongside `MMRatioDim2Test`
+    and `MMRatioDim4Test` consistency. -/
+theorem mm_s996_step_factor_deficit_from_one_third_and_reciprocal_ratios_matches_derived :
+    (∀ d : ℕ, 1 ≤ d →
+      3 * (2 * (d : ℚ)) * (2 * (d : ℚ) - 1) * (1 / 3 - mm_w5_stepFactor d) =
+        ((d : ℚ) - 1) ^ 2 + 2) ∧
+    1 / 3 - mm_w5_stepFactor 2 = 1 / 12 ∧
+    1 / 3 - mm_w5_stepFactor 3 = 1 / 15 ∧
+    1 / 3 - mm_w5_stepFactor 4 = 11 / 168 ∧
+    1 / mm_ratio_dim4.value = 15 * (1 / mm_ratio_dim2.value) ∧
+    ((mm_w5_stepFactor 4 : ℚ) : ℝ) ∈ Set.Icc (267 / 1000 : ℝ) (268 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim2Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim4Test) := by
+  refine ⟨?_,
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_ratio_dim4, mm_ratio_dim2],
+          ?_, mmRatioDim2Test_consistent, mmRatioDim4Test_consistent⟩
+  · intro d hd
+    unfold mm_w5_stepFactor
+    have hd_ge : (1 : ℚ) ≤ (d : ℚ) := by exact_mod_cast hd
+    have hd_ne : (d : ℚ) ≠ 0 := by linarith
+    have h2d_ne : 2 * (d : ℚ) - 1 ≠ 0 := by linarith
+    have hden : 2 * (d : ℚ) * (2 * (d : ℚ) - 1) ≠ 0 :=
+      mul_ne_zero (mul_ne_zero (by norm_num) hd_ne) h2d_ne
+    calc 3 * (2 * (d : ℚ)) * (2 * (d : ℚ) - 1) *
+          (1 / 3 - ((d : ℚ) + 1) * ((d : ℚ) - 1) / (2 * (d : ℚ) * (2 * (d : ℚ) - 1)))
+      _ = 2 * (d : ℚ) * (2 * (d : ℚ) - 1) -
+          3 * ((2 * (d : ℚ) * (2 * (d : ℚ) - 1)) *
+            (((d : ℚ) + 1) * ((d : ℚ) - 1) / (2 * (d : ℚ) * (2 * (d : ℚ) - 1)))) := by ring
+      _ = 2 * (d : ℚ) * (2 * (d : ℚ) - 1) - 3 * (((d : ℚ) + 1) * ((d : ℚ) - 1)) := by
+          rw [mul_div_cancel₀ _ hden]
+      _ = ((d : ℚ) - 1) ^ 2 + 2 := by ring
+  · rw [Set.mem_Icc]
+    simp only [mm_w5_stepFactor]
+    push_cast
+    constructor <;> norm_num
+
+/-- **Derived inter-dimensional 2-chain abundance differences and `d = 4` relative precision lock.**
+    Proves that for every sprinkling cardinality `n : ℚ`, the expected 2-chain differences across
+    `d = 2, 3, 4` satisfy `⟨C₂⟩₂(n) - ⟨C₂⟩₃(n) = 3 ⟨C₂⟩₃(n)`,
+    `4 (⟨C₂⟩₃(n) - ⟨C₂⟩₄(n)) = 11 ⟨C₂⟩₄(n)`, and `⟨C₂⟩₂(n) - ⟨C₂⟩₄(n) = 14 ⟨C₂⟩₄(n)`,
+    evaluates the exact relative uncertainties `σ₄ / f(4) = 3 / 500` and
+    `σ_d / d_MM = 1 / 8`, and encloses `mm_ratio_dim4.interval` inside `[0.0165, 0.0168]`,
+    alongside `MMDimInferredTest` consistency. -/
+theorem mm_s996_expected_two_chains_difference_and_dim4_relative_uncertainty_matches_derived :
+    (∀ n : ℚ,
+      mm_w5_expectedTwoChains 2 n - mm_w5_expectedTwoChains 3 n =
+        3 * mm_w5_expectedTwoChains 3 n ∧
+      4 * (mm_w5_expectedTwoChains 3 n - mm_w5_expectedTwoChains 4 n) =
+        11 * mm_w5_expectedTwoChains 4 n ∧
+      mm_w5_expectedTwoChains 2 n - mm_w5_expectedTwoChains 4 n =
+        14 * mm_w5_expectedTwoChains 4 n) ∧
+    mm_ratio_dim4.uncertainty / mm_ratio_dim4.value = 3 / 500 ∧
+    mm_dim_inferred_from_ratio.uncertainty / mm_dim_inferred_from_ratio.value = 1 / 8 ∧
+    (∀ v ∈ mm_ratio_dim4.interval, v ∈ Set.Icc (165 / 10000 : ℝ) (168 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := MMDimInferredTest) := by
+  refine ⟨?_,
+          by norm_num [mm_ratio_dim4],
+          by norm_num [mm_dim_inferred_from_ratio],
+          ?_, mmDimInferredTest_consistent⟩
+  · intro n
+    refine ⟨?_, ?_, ?_⟩
+    · unfold mm_w5_expectedTwoChains
+      rw [mmRatio_two, mmRatio_three]
+      ring
+    · unfold mm_w5_expectedTwoChains
+      rw [mmRatio_three, mmRatio_four]
+      ring
+    · unfold mm_w5_expectedTwoChains
+      rw [mmRatio_two, mmRatio_four]
+      ring
+  · intro v hv
+    rw [Measurement.interval, Set.mem_Icc] at hv
+    rw [Set.mem_Icc]
+    simp only [mm_ratio_dim4] at hv
+    push_cast at hv
+    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+
+#check mm_s996_step_factor_deficit_from_one_third_and_reciprocal_ratios_matches_derived
+#check mm_s996_expected_two_chains_difference_and_dim4_relative_uncertainty_matches_derived
+assert_pure_kernel mm_s996_step_factor_deficit_from_one_third_and_reciprocal_ratios_matches_derived
+assert_pure_kernel mm_s996_expected_two_chains_difference_and_dim4_relative_uncertainty_matches_derived
+
 end PhysProof
