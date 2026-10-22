@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T00:38:26.624506",
+  "generated": "2026-10-22T01:35:33.196402",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45703,6 +45703,51 @@
       "type": "strategy",
       "context": "Validation.Trails",
       "description": "Refresh SHA-256 file hashes in data/validation-trails.json and data/validation-evidence-reviews.json after merging all 4 Wave 13 branches so 91/91 trails remain 0 stale."
+    },
+    {
+      "type": "strategy",
+      "context": "session_992",
+      "description": "session 992: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Validation.Wave14",
+      "description": "Partition 32 derived=6 validation modules across 4 isolated worker branches (+64 pure-kernel *_matches_derived theorems) to raise each from 6 to 8 derived theorems and cross the 1,000+ derived theorems milestone (reaching 1,015 total across 138/142 files)."
+    },
+    {
+      "type": "discovery",
+      "context": "Validation.Empirical",
+      "description": "After Wave 13 reached 951 pure-kernel *_matches_derived theorems across 138/142 files, Wave 14 raises the next 32 derived=6 modules across ParticlePhysics, QuantumGravity, QuantumInfo, and Page-Wootters to derived=8, lifting 122/138 (88.4%) of modules to 7+ and 80/138 (58.0%) to 8+."
+    },
+    {
+      "type": "pattern",
+      "context": "Validation.QuantumInfo.AharonovBohm",
+      "description": "Aharonov-Bohm interference, local detection, phase channel, visibility, and test bridges connect topological magnetic flux phase phi = e Phi / hbar to fringe visibility bounds."
+    },
+    {
+      "type": "discovery",
+      "context": "Validation.ParticlePhysics.ElectronGMinus2Test",
+      "description": "Schwinger one-loop anomalous magnetic moment a_e^(1) = alpha / (2*pi) and two-loop Petermann-Sommerfield coefficient c_2 approx -0.328478965 yield exact rational bracket comparisons against Fan et al. 2023."
+    },
+    {
+      "type": "discovery",
+      "context": "Validation.ParticlePhysics.HydrogenRecoilEnclosure",
+      "description": "Proton-electron mass ratio mu/m_e = 1/(1 + m_e/m_p) scales Rydberg transition frequencies and separates reduced-mass Dirac energies from infinite-nuclear-mass limits."
+    },
+    {
+      "type": "discovery",
+      "context": "Validation.QuantumGravity.MyrheimMeyerTest",
+      "description": "Causal set 2D ordering fraction R_2 = 1/2 and 4D ordering fraction R_4 = 1/5 yield exact rational differences and ratios across dimension ladder steps."
+    },
+    {
+      "type": "pattern",
+      "context": "Validation.Empirical",
+      "description": "Every new *_matches_derived theorem combines a symbolic derivation proved via ring/norm_num/linarith with a bilateral rational interval or consistentWith witness and assert_pure_kernel."
+    },
+    {
+      "type": "strategy",
+      "context": "Validation.Trails",
+      "description": "Refresh SHA-256 file hashes in data/validation-trails.json and data/validation-evidence-reviews.json after merging all 4 Wave 14 branches so 91/91 trails remain 0 stale."
     }
   ],
   "effectiveness": [
@@ -51317,7 +51362,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 49,
+    "activity_events": 58,
     "effectiveness_scored": 365
   },
   "by_module": {

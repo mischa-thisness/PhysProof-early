@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T06:36:13.394770+00:00",
+  "generated": "2026-10-22T07:33:12.630882+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -13678,6 +13678,80 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "hdirac_w14_centroid_fine_structure_decomposition_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "line": 359,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        "transition26",
+        "transition26",
+        "scaledBinding",
+        "scaledBinding"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "transition26 x = (scaledBinding x 1 1 - scaledBinding x 4 2) - hdirac_w6_fineStructure6P x / 3",
+          "text_j": "scaledBinding x 1 1 - scaledBinding x 5 1 \u2208 Set.Icc (111113083439 / 10 ^ 12 : \u211d) (111113083440 / 10 ^ 12)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`transition26` (conjunct 1) is defined in this file and its body mentions `scaledBinding` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "transition26 x = (scaledBinding x 1 1 - scaledBinding x 4 2) - hdirac_w6_fineStructure6P x / 3",
+          "text_j": "scaledBinding x 1 1 - scaledBinding x 4 2 \u2208 Set.Icc (111113145074 / 10 ^ 12 : \u211d) (111113145075 / 10 ^ 12)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`transition26` (conjunct 1) is defined in this file and its body mentions `scaledBinding` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "transition26 x = (scaledBinding x 1 1 - scaledBinding x 5 1) + 2 * hdirac_w6_fineStructure6P x / 3",
+          "text_j": "scaledBinding x 1 1 - scaledBinding x 5 1 \u2208 Set.Icc (111113083439 / 10 ^ 12 : \u211d) (111113083440 / 10 ^ 12)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`transition26` (conjunct 2) is defined in this file and its body mentions `scaledBinding` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "transition26 x = (scaledBinding x 1 1 - scaledBinding x 5 1) + 2 * hdirac_w6_fineStructure6P x / 3",
+          "text_j": "scaledBinding x 1 1 - scaledBinding x 4 2 \u2208 Set.Icc (111113145074 / 10 ^ 12 : \u211d) (111113145075 / 10 ^ 12)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`transition26` (conjunct 2) is defined in this file and its body mentions `scaledBinding` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "hydrogen_ionization_dirac_sandwich",
       "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
       "line": 612,
@@ -14106,6 +14180,82 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "lqc_s992_effective_friedmann_reflection_symmetry_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean",
+      "line": 724,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        "rho_c",
+        "rho_c",
+        "lqc_s988_effectiveHubbleFactor",
+        "lqc_s988_effectiveHubbleFactor",
+        null,
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 6,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "(\u2200 rho rho_c : \u211d, rho_c \u2260 0 \u2192 lqc_s988_effectiveHubbleFactor (rho_c - rho) rho_c = lqc_s988_effectiveHubbleFactor rho rh",
+          "text_j": "lqc_s988_effectiveHubbleFactor ((1 / 4 : \u211d) * (lqc_critical_density_ratio.value : \u211d)) (lqc_critical_density_ratio.value ",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lqc_s988_effectiveHubbleFactor` (conjunct 3) is defined in this file and its body mentions `rho_c` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "(\u2200 rho rho_c : \u211d, rho_c \u2260 0 \u2192 lqc_s988_effectiveHubbleFactor (rho_c - rho) rho_c = lqc_s988_effectiveHubbleFactor rho rh",
+          "text_j": "lqc_s988_effectiveHubbleFactor ((3 / 4 : \u211d) * (lqc_critical_density_ratio.value : \u211d)) (lqc_critical_density_ratio.value ",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lqc_s988_effectiveHubbleFactor` (conjunct 4) is defined in this file and its body mentions `rho_c` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "(\u2200 delta rho_c : \u211d, rho_c \u2260 0 \u2192 lqc_s988_effectiveHubbleFactor (rho_c / 2 + delta) rho_c = 1 / 4 - (delta / rho_c) ^ 2)",
+          "text_j": "lqc_s988_effectiveHubbleFactor ((1 / 4 : \u211d) * (lqc_critical_density_ratio.value : \u211d)) (lqc_critical_density_ratio.value ",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lqc_s988_effectiveHubbleFactor` (conjunct 3) is defined in this file and its body mentions `rho_c` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "(\u2200 delta rho_c : \u211d, rho_c \u2260 0 \u2192 lqc_s988_effectiveHubbleFactor (rho_c / 2 + delta) rho_c = 1 / 4 - (delta / rho_c) ^ 2)",
+          "text_j": "lqc_s988_effectiveHubbleFactor ((3 / 4 : \u211d) * (lqc_critical_density_ratio.value : \u211d)) (lqc_critical_density_ratio.value ",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lqc_s988_effectiveHubbleFactor` (conjunct 4) is defined in this file and its body mentions `rho_c` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "lv_grb_w5_high_energy_velocity_deficit_matches_derived",
       "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
       "line": 660,
@@ -14129,6 +14279,55 @@
             {
               "kind": "definitional-overlap",
               "detail": "`lv_grb_w5_highEnergyVelocityDeficit` (conjunct 1) is defined in this file and its body mentions `E_TeV` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "lv_grb_s992_eqg_lower_edge_worst_case_lag_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 865,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 7,
+      "top_level_arity": 7,
+      "conjunct_heads": [
+        "lv_grb_w5_highEnergyVelocityDeficit",
+        "lv_grb_w5_highEnergyVelocityDeficit",
+        "livTimeDelay",
+        "livTimeDelay",
+        "lv_grb_s988_differentialTimeDelay",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 7,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 4,
+          "text_i": "livTimeDelay ((grb221009a_photon_energy_high.value : \u211d) * 10 ^ 3) ((eqg_lower_bound_linear.value : \u211d) * 10 ^ 18) (24 * 1",
+          "text_j": "lv_grb_s988_differentialTimeDelay ((grb221009a_photon_energy_high.value : \u211d) * 10 ^ 3) ((grb221009a_photon_energy.value ",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lv_grb_s988_differentialTimeDelay` (conjunct 5) is defined in this file and its body mentions `livTimeDelay` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 4,
+          "text_i": "livTimeDelay ((grb221009a_photon_energy_high.value : \u211d) * 10 ^ 3) ((eqg_lower_bound_linear.value : \u211d) * 10 ^ 18) (24 * 1",
+          "text_j": "lv_grb_s988_differentialTimeDelay ((grb221009a_photon_energy_high.value : \u211d) * 10 ^ 3) ((grb221009a_photon_energy.value ",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lv_grb_s988_differentialTimeDelay` (conjunct 5) is defined in this file and its body mentions `livTimeDelay` (conjunct 4)"
             }
           ],
           "pair_strength": "weak",
@@ -16519,15 +16718,15 @@
   ],
   "stats": {
     "files_scanned": 872,
-    "declarations_scanned": 24233,
+    "declarations_scanned": 24307,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 1327,
-    "theorem_conjunctions_flagged": 89,
+    "theorem_conjunctions_seen": 1388,
+    "theorem_conjunctions_flagged": 92,
     "instance_duplicate_components": 57,
-    "total_findings": 157
+    "total_findings": 160
   }
 }

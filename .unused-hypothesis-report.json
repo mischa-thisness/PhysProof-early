@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T06:40:13.533768+00:00",
+  "generated": "2026-10-22T07:37:20.628165+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -539,6 +539,32 @@
       "proof_preview": "by   obtain \u27e8hp, hTeq\u27e9 := hguard   show s.eraseRate \u2264 landauerCeiling P T l   rw [hTeq, hp] at hlandauer   have hden : (0 : \u211d) < (1380649 : \u211d) / 10 ^ 29 * T * l"
     },
     {
+      "name": "ab_int_s992_half_fluxon_quadrature_and_common_bias_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean",
+      "line": 190,
+      "unused": [
+        "he",
+        "h\u210f"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "AharonovBohmTest) := by   have hhalf : (e / \u210f) * ((1 / 2) * fluxQuantumNatural (2 * e) \u210f) = Real.pi / 2 := by     unfold fluxQuantumNatural     field_simp   ref"
+    },
+    {
+      "name": "ab_int_s992_odd_even_fluxon_port_values_and_bounds_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean",
+      "line": 212,
+      "unused": [
+        "he",
+        "h\u210f"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hb := probability_bounds ((e / \u210f) * \u03a6) \u03b8   have h3 : (e / \u210f) * (3 * fluxQuantumNatural (2 * e) \u210f) = Real.pi + 2 * Real.pi := by     unfold fluxQuantum"
+    },
+    {
       "name": "ab_phase_n_fluxons",
       "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
       "line": 159,
@@ -563,6 +589,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [fluxQuantumNatural]   field_simp"
+    },
+    {
+      "name": "ab_vis_s992_half_fluxon_biased_extremum_and_splitter_norm_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean",
+      "line": 242,
+      "unused": [
+        "he",
+        "h\u210f"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "AharonovBohmTest) := by   have hpos : (e / \u210f) * ((1 / 2) * fluxQuantumNatural (2 * e) \u210f) = Real.pi / 2 := by     unfold fluxQuantumNatural     field_simp   have"
     },
     {
       "name": "activationProbability_le_uniform",
@@ -5365,10 +5404,10 @@
     }
   ],
   "stats": {
-    "total_findings": 435,
+    "total_findings": 438,
     "findings_with_3plus": 22,
     "high_confidence": 15,
-    "low_confidence": 420,
+    "low_confidence": 423,
     "high_confidence_3plus": 3
   }
 }
