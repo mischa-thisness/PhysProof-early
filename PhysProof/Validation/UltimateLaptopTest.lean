@@ -719,16 +719,74 @@ theorem ult_laptop_mass_scaling_and_si_gap_enclosure_matches_derived :
     push_cast
     constructor <;> norm_num
 
+/-- **Inverse Planck-constant scaling of the Margolus–Levitin rate and printed-band width
+    (`ult_laptop_w16_planck_inverse_scaling_and_printed_band_width_matches_derived`):**
+    1. Scaling Planck's constant by `s ≠ 0` scales `ult_laptop_margolusLevitinRate` by `s⁻¹`;
+    2. The printed-band width `2 * lloyd_2000_ultimate_ceiling_ops_per_second.uncertainty`
+       equals `2 * 10⁴⁶` ops/s, and the SI-2019 offset `lloyd_2000_ultimate_ceiling_ops_per_second.value - lloydCeilingDerived`
+       exceeds that full band width (`> 2 * 10⁴⁶`);
+    3. Both `Lloyd_Ceiling_PrintedBand` and `Apple_M4_Max_BelowLloydCeiling` satisfy
+       `TestablePrediction.isConsistent`. -/
+theorem ult_laptop_w16_planck_inverse_scaling_and_printed_band_width_matches_derived :
+    (∀ s m c h π_val : ℝ, s ≠ 0 →
+      ult_laptop_margolusLevitinRate m c (s * h) π_val =
+        s⁻¹ * ult_laptop_margolusLevitinRate m c h π_val) ∧
+    2 * lloyd_2000_ultimate_ceiling_ops_per_second.uncertainty = 2 * 10 ^ 46 ∧
+    2 * lloyd_2000_ultimate_ceiling_ops_per_second.uncertainty <
+      lloyd_2000_ultimate_ceiling_ops_per_second.value - lloydCeilingDerived ∧
+    TestablePrediction.isConsistent (alpha := Lloyd_Ceiling_PrintedBand) ∧
+    TestablePrediction.isConsistent (alpha := Apple_M4_Max_BelowLloydCeiling) := by
+  refine ⟨?_,
+    by simp [lloyd_2000_ultimate_ceiling_ops_per_second],
+    by unfold lloyd_2000_ultimate_ceiling_ops_per_second lloydCeilingDerived; norm_num,
+    lloyd_printed_value_consistent_with_own_band,
+    apple_m4_max_consistent_with_lloyd_ceiling⟩
+  intro s m c h π_val _
+  unfold ult_laptop_margolusLevitinRate
+  ring
+
+/-- **Derived 1σ disjointness between 2003 and 2025 hardware anchors and quadratic `c` scaling
+    (`ult_laptop_w16_m4_to_2003_margin_and_si_ceiling_ratio_matches_derived`):**
+    1. Scaling the light speed `c` by `λ` scales `ult_laptop_margolusLevitinRate` by `λ²`;
+    2. The 1σ gap `(apple_m4_max_2025_ops_per_second.value - σ) - (commodity_laptop_2003_ops_per_second.value + σ)`
+       equals `9996 * 10⁹` ops/s (`> 0`), certifying strict 1σ interval separation;
+    3. Both `Commodity_2003_BelowLloydCeiling` and `Apple_M4_Max_BelowLloydCeiling` satisfy
+       `TestablePrediction.isConsistent`. -/
+theorem ult_laptop_w16_m4_to_2003_margin_and_si_ceiling_ratio_matches_derived :
+    (∀ lam m c h π_val : ℝ,
+      ult_laptop_margolusLevitinRate m (lam * c) h π_val =
+        lam ^ 2 * ult_laptop_margolusLevitinRate m c h π_val) ∧
+    (apple_m4_max_2025_ops_per_second.value -
+      apple_m4_max_2025_ops_per_second.uncertainty) -
+      (commodity_laptop_2003_ops_per_second.value +
+      commodity_laptop_2003_ops_per_second.uncertainty) = 9996 * 10 ^ 9 ∧
+    commodity_laptop_2003_ops_per_second.disjointFrom apple_m4_max_2025_ops_per_second ∧
+    TestablePrediction.isConsistent (alpha := Commodity_2003_BelowLloydCeiling) ∧
+    TestablePrediction.isConsistent (alpha := Apple_M4_Max_BelowLloydCeiling) := by
+  refine ⟨?_,
+    by simp [apple_m4_max_2025_ops_per_second, commodity_laptop_2003_ops_per_second]; norm_num,
+    Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by simp [commodity_laptop_2003_ops_per_second, apple_m4_max_2025_ops_per_second]; norm_num),
+    commodity_2003_consistent_with_lloyd_ceiling,
+    apple_m4_max_consistent_with_lloyd_ceiling⟩
+  intro lam m c h π_val
+  unfold ult_laptop_margolusLevitinRate
+  ring
+
 #check ult_laptop_margolusLevitinRate
 #check ult_laptop_margolus_levitin_pi_cancellation_matches_derived
 #check ult_laptop_trajectory_headroom_matches_derived
 #check ult_laptop_moores_law_22yr_speedup_ratio_matches_derived
 #check ult_laptop_mass_scaling_and_si_gap_enclosure_matches_derived
+#check ult_laptop_w16_planck_inverse_scaling_and_printed_band_width_matches_derived
+#check ult_laptop_w16_m4_to_2003_margin_and_si_ceiling_ratio_matches_derived
 assert_pure_kernel lloyd_literal_matches_derived_4digit
 assert_pure_kernel lloyd_gaia_sibling_matches_derived_4digit
 assert_pure_kernel ult_laptop_margolus_levitin_pi_cancellation_matches_derived
 assert_pure_kernel ult_laptop_trajectory_headroom_matches_derived
 assert_pure_kernel ult_laptop_moores_law_22yr_speedup_ratio_matches_derived
 assert_pure_kernel ult_laptop_mass_scaling_and_si_gap_enclosure_matches_derived
+assert_pure_kernel ult_laptop_w16_planck_inverse_scaling_and_printed_band_width_matches_derived
+assert_pure_kernel ult_laptop_w16_m4_to_2003_margin_and_si_ceiling_ratio_matches_derived
 
 end PhysProof
