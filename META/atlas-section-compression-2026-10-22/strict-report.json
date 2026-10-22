@@ -1,0 +1,1323 @@
+{
+ "bytes": {
+  "bin": 3156512,
+  "binGz": 779715,
+  "detail": [
+   738300,
+   1269606,
+   1661564,
+   507366,
+   815717,
+   577973,
+   694310,
+   4593071,
+   249703,
+   1038173,
+   927469,
+   691942,
+   153926
+  ],
+  "manifest": 173331
+ },
+ "catchAllFiles": [],
+ "counts": {
+  "clusters": 87,
+  "decls": 25658,
+  "edges": 98631,
+  "maxDepth": 55,
+  "moduleEdges": 3131,
+  "modules": 885,
+  "nodes": 25874,
+  "plates": 24,
+  "regions": 13,
+  "starEdges": 147262,
+  "stars": 192
+ },
+ "elapsed": {
+  "1-freshness": 0.083,
+  "10-write": 1.777,
+  "2-ilean": 0.479,
+  "3-join": 0.124,
+  "4-edges": 0.689,
+  "5-bedrock": 0.059,
+  "6-semantics": 0.061,
+  "7-text": 0.332,
+  "7b-empirical": 0.543,
+  "8-time": 0.246,
+  "9-layout": 5.823,
+  "total": 10.216
+ },
+ "generated": "2026-10-22T15:33:06.008907+00:00",
+ "hash": "0e954647ff3f",
+ "invariantFailures": [],
+ "joinRate": 0.9811,
+ "numpy": true,
+ "orphanTargetRate": 0.0,
+ "regions": [
+  {
+   "angle": [
+    -1.5708,
+    -1.12934
+   ],
+   "chapter": "Quantum observables are rarely tame: energy has no largest value, so the operator that measures it cannot act on every state at once. This continent builds the careful bookkeeping that makes such operators safe to reason about — which states they apply to, what their adjoint is, and what their spectrum looks like. It is the floor the mass-gap argument stands on: a gap is a hole in a spectrum, and there is no spectrum without this.",
+   "count": 1782,
+   "gloss": "Self-adjoint operators on Hilbert space: domains, adjoints, spectra",
+   "id": 0,
+   "name": "Unbounded Operators",
+   "pctKernelPure": 99.9,
+   "slug": "operators",
+   "theoremLike": 1465
+  },
+  {
+   "angle": [
+    -1.08571,
+    -0.56756
+   ],
+   "chapter": "If a theory has a mass gap, the evidence is a stretch of empty spectrum just above the lowest state. The road here turns that picture into machinery — spectral measures, distributions, functional integrals — so that \"there is a gap\" becomes something a proof can take hold of. Much of it is approach rather than summit; the gap itself lives further out.",
+   "count": 2455,
+   "gloss": "Spectral theory built toward the mass gap: measures, gaps, distributions",
+   "id": 1,
+   "name": "The Spectral Road",
+   "pctKernelPure": 98.8,
+   "slug": "spectral",
+   "theoremLike": 2093
+  },
+  {
+   "angle": [
+    -0.52392,
+    0.11373
+   ],
+   "chapter": "A field theory is a promise about what fields on spacetime may do, and the Wightman axioms write that promise down. Here sit the axioms themselves, the free field that satisfies them, and the lattice constructions that try to reach an interacting theory by chopping spacetime into a grid and then taking the spacing away. The lattice side is where a Yang-Mills theory would actually be built, so it carries much of the open work.",
+   "count": 3718,
+   "gloss": "Fields on spacetime: Wightman axioms, free fields, lattice gauge theory",
+   "id": 2,
+   "name": "Quantum Field Theory",
+   "pctKernelPure": 97.7,
+   "slug": "qft",
+   "theoremLike": 2807
+  },
+  {
+   "angle": [
+    0.15737,
+    0.47969
+   ],
+   "chapter": "These are the statements the project exists to reach: the Yang-Mills mass gap, grand unification, the Riemann spectral bridge, the pregeometry and bootstrap targets. A summit file states its goal precisely long before it can be proved, so the shape of the claim is fixed and the missing work is visible instead of vague. Expect gaps here — an honest summit is mostly a specification with its remaining holes named.",
+   "count": 950,
+   "gloss": "The headline targets: Yang-Mills mass gap, unification, Riemann, bootstrap",
+   "id": 3,
+   "name": "The Summits",
+   "pctKernelPure": 93.5,
+   "slug": "summits",
+   "theoremLike": 707
+  },
+  {
+   "angle": [
+    0.52333,
+    0.94137
+   ],
+   "chapter": "Gauge fields are not simply functions on spacetime; they are connections on a bundle, and this continent builds that vocabulary — fibres, principal bundles, connections, curvature, parallel transport. The picture to hold is a copy of a symmetry group sitting over every point, plus a rule for carrying one copy along a path. Yang-Mills is a statement about that rule, so none of the physics can be said until this is in place.",
+   "count": 1598,
+   "gloss": "Fibre bundles, connections, curvature: the language of gauge fields",
+   "id": 4,
+   "name": "Geometry & Bundles",
+   "pctKernelPure": 96.6,
+   "slug": "geometry",
+   "theoremLike": 1104
+  },
+  {
+   "angle": [
+    0.985,
+    1.40811
+   ],
+   "chapter": "Every force in the Standard Model is a symmetry group wearing a coat, and Lie theory is how those groups are handled: their algebras, their representations, the way one can be embedded in a larger one. Grand unification is exactly such an embedding — the claim that the separate forces are shadows of a single larger symmetry. The work here is representation bookkeeping, and it is what makes the unification claims checkable rather than merely suggestive.",
+   "count": 1637,
+   "gloss": "Lie groups and algebras, and the grand-unified gauge structure",
+   "id": 5,
+   "name": "Symmetry & Unification",
+   "pctKernelPure": 98.7,
+   "slug": "symmetry",
+   "theoremLike": 1193
+  },
+  {
+   "angle": [
+    1.45175,
+    1.94912
+   ],
+   "chapter": "Before there is a field theory there is ordinary quantum mechanics: states, observables, measurement, entanglement, and the inequalities that separate quantum correlations from any classical story hiding behind them. This continent also holds the concrete systems the project tests itself against, from Bell experiments to solids with a band gap. It is where the abstract machinery meets a laboratory bench.",
+   "count": 2262,
+   "gloss": "States, measurement, entanglement, and the systems physics is tested on",
+   "id": 6,
+   "name": "Quantum Mechanics",
+   "pctKernelPure": 99.9,
+   "slug": "quantum",
+   "theoremLike": 1527
+  },
+  {
+   "angle": [
+    1.99275,
+    2.72814
+   ],
+   "chapter": "A formal library can be internally flawless and still be about nothing. Here each prediction is paired with a measured value, a stated tolerance, and a falsifier — a claim that would be false if the world disagreed. These are theorems, not tests: agreement with experiment is the thing being proved, and the source of every measurement is cited beside it.",
+   "count": 4945,
+   "gloss": "Predictions checked against measured data, field by field",
+   "id": 7,
+   "name": "Validation against Experiment",
+   "pctKernelPure": 99.9,
+   "slug": "validation",
+   "theoremLike": 3335
+  },
+  {
+   "angle": [
+    2.77177,
+    2.98429
+   ],
+   "chapter": "Suppose spacetime is not fundamental but assembled — out of causal order, out of a network of quantum geometry, out of information written on a boundary surface. This continent collects those constructions together with holographic bounds and cyclic cosmology, and asks what the assembled thing must look like to give gravity back. The proofs here are mostly about whether the recipes are consistent; none of them claims to have derived our universe.",
+   "count": 413,
+   "gloss": "Where geometry comes from: causal sets, spin networks, holography, cyclic cosmology",
+   "id": 8,
+   "name": "Spacetime, Gravity & Cosmology",
+   "pctKernelPure": 84.9,
+   "slug": "spacetime",
+   "theoremLike": 212
+  },
+  {
+   "angle": [
+    3.02793,
+    3.59428
+   ],
+   "chapter": "Wheeler's wager was that physical reality is, at bottom, the outcome of yes-or-no questions. This continent takes the wager literally: tiny programs, cellular automata, reversible circuits, computable real numbers, and the boundary where physical questions stop being decidable at all. The It from Bit capstone lives here, and so does the undecidability result marking the far side of that boundary.",
+   "count": 2933,
+   "gloss": "Bits, programs, automata, computable reals: physics from computation up",
+   "id": 9,
+   "name": "Computation & It from Bit",
+   "pctKernelPure": 96.6,
+   "slug": "computation",
+   "theoremLike": 1882
+  },
+  {
+   "angle": [
+    3.63791,
+    4.05921
+   ],
+   "chapter": "Erasing a bit costs energy, and a region of space can hold only so much information — two facts that tie thermodynamics to geometry. This continent runs from Kolmogorov complexity and the algorithmic prior through Landauer's bound, the Born rule read off algorithmic probability, and quantum Darwinism's account of why classical facts look objective to everyone. The through-line is that information is not a metaphor here; it is a physical quantity with a price.",
+   "count": 1623,
+   "gloss": "Entropy, Landauer, the Born rule, quantum Darwinism, constructor theory",
+   "id": 10,
+   "name": "Information & Thermodynamics",
+   "pctKernelPure": 98.9,
+   "slug": "information",
+   "theoremLike": 1177
+  },
+  {
+   "angle": [
+    4.10285,
+    4.43602
+   ],
+   "chapter": "Awareness is treated here as a structural property with stated conditions, not as an inner light: a system that can name its own alphabet, pay its thermodynamic bill, classify its own work honestly, and stay tethered to measurement. Nothing in these files claims that meeting those conditions feels like anything. Beside them sits the project reasoning about its own proofs — how gaps compose, what a correspondence between prose and kernel really establishes, and which admissions are meant to stay open forever.",
+   "count": 1015,
+   "gloss": "Formal models of awareness and cognition, and the project reasoning about its own proofs",
+   "id": 11,
+   "name": "Awareness & Metatheory",
+   "pctKernelPure": 95.1,
+   "slug": "mind",
+   "theoremLike": 657
+  },
+  {
+   "angle": [
+    4.47965,
+    4.66876
+   ],
+   "chapter": "Not every file is physics. This continent holds units and constants, the facts borrowed from Mathlib until the project builds them itself, and the guards that keep the honesty machinery pointed at reality. Debt is recorded here rather than hidden: an assumption named in the open is a task, while an assumption left implicit is a lie waiting to be found.",
+   "count": 327,
+   "gloss": "Units, constants, borrowed Mathlib facts, and the guards that keep proofs honest",
+   "id": 12,
+   "name": "Scaffolding & Debt",
+   "pctKernelPure": 94.2,
+   "slug": "scaffolding",
+   "theoremLike": 172
+  }
+ ],
+ "sccNontrivial": 4,
+ "schema": "proof-atlas-report-v1",
+ "scriptVersion": "1.1.4",
+ "stage1": {
+  "gitHead": "cd9f673ae089ff001c0457acfecdafbd165461af",
+  "ileanMaxMtime": 1792680887.867788,
+  "leanFiles": 885,
+  "leanMaxMtime": 1792680757.5424874,
+  "missingIleans": [],
+  "rootModuleChecked": true,
+  "staleIleans": []
+ },
+ "stage10": {
+  "binBytes": 3156512,
+  "binGzBytes": 779715,
+  "calloutCount": 9,
+  "detailBytes": [
+   738300,
+   1269606,
+   1661564,
+   507366,
+   815717,
+   577973,
+   694310,
+   4593071,
+   249703,
+   1038173,
+   927469,
+   691942,
+   153926
+  ],
+  "detailBytesTotal": 13919120,
+  "manifestBytes": 173331,
+  "pathwayCount": 9,
+  "pathwayStats": {
+   "pathways": 9,
+   "sourceRead": true,
+   "stepsDropped": 0,
+   "stepsResolved": 74
+  },
+  "privateNamesMangledForUniqueness": 21,
+  "revisionCount": 10,
+  "stringBytes": 1397590,
+  "strings": 27767
+ },
+ "stage2": {
+  "collapsedByContainment": 1982,
+  "duplicateNormNames": 0,
+  "ileanDecls": 25580,
+  "ileansParsed": 885,
+  "modules": 885,
+  "modulesFresh": 885,
+  "nonConstRefIdents": 0,
+  "privateDecls": 1325,
+  "sameModuleDefsNotDecls": 2577,
+  "uncontainedDefsAsNodes": 78,
+  "uncontainedExamplesDropped": 517,
+  "usages": 518341,
+  "usagesWithEnclosing": 496864
+ },
+ "stage3": {
+  "declIndexKindHistogram": {
+   "a": 279,
+   "c": 11,
+   "d": 5550,
+   "i": 173,
+   "l": 2226,
+   "n": 327,
+   "o": 73,
+   "s": 327,
+   "t": 16096,
+   "x": 112
+  },
+  "declIndexOnlyNodes": 0,
+  "declIndexRows": 25174,
+  "declIndexRowsInStaleFiles": 0,
+  "ileanNodes": 25658,
+  "inferredFromSource": 432,
+  "joinRate": 0.9811,
+  "joinRateLine": 0.9811,
+  "joinedByLine": 25174,
+  "joinedByName": 0,
+  "kindConfusion": {},
+  "kindHistogram": {
+   "abbrev": 279,
+   "axiom": 112,
+   "class": 11,
+   "def": 5559,
+   "inductive": 327,
+   "instance": 587,
+   "lemma": 2226,
+   "opaque": 73,
+   "other": 52,
+   "structure": 327,
+   "theorem": 16105
+  },
+  "kindUnknown": 52,
+  "nodeCountVsDeclIndex": 1.0192,
+  "nodes": 25658
+ },
+ "stage4": {
+  "checkEvalExampleDropped": 25069,
+  "depthHistogram": {
+   "0": 3094,
+   "1": 3532,
+   "10": 517,
+   "11": 388,
+   "12": 320,
+   "13": 275,
+   "14": 230,
+   "15": 166,
+   "16": 137,
+   "17": 104,
+   "18": 75,
+   "19": 83,
+   "2": 3694,
+   "20": 83,
+   "21": 101,
+   "22": 77,
+   "23": 82,
+   "24": 73,
+   "25": 88,
+   "26": 61,
+   "27": 61,
+   "28": 47,
+   "29": 48,
+   "3": 3376,
+   "30": 52,
+   "31": 40,
+   "32": 52,
+   "33": 42,
+   "34": 49,
+   "35": 46,
+   "36": 36,
+   "37": 28,
+   "38": 20,
+   "39": 15,
+   "4": 2264,
+   "40": 13,
+   "41": 13,
+   "42": 11,
+   "43": 6,
+   "44": 5,
+   "45": 3,
+   "46": 3,
+   "47": 7,
+   "48": 10,
+   "49": 10,
+   "5": 1971,
+   "50": 12,
+   "51": 10,
+   "52": 7,
+   "53": 5,
+   "54": 2,
+   "55": 1,
+   "6": 1728,
+   "7": 1049,
+   "8": 787,
+   "9": 649
+  },
+  "edges": 98631,
+  "externalUsages": 266191,
+  "internalUsages": 205604,
+  "maxDepth": 55,
+  "maxHeight": 55,
+  "orphanDistinct": 0,
+  "orphanExamples": {},
+  "orphanTargetRate": 0.0,
+  "sccCount": 25654,
+  "sccExamples": [
+   [
+    "PhysProof.BFInstruction.decEq",
+    "PhysProof.bfInstrListDecEq"
+   ],
+   [
+    "PhysProof.BFInstruction.toStr",
+    "PhysProof.bfInstrListToString"
+   ],
+   [
+    "PhysProof.BFInstruction.noInputBool",
+    "PhysProof.BFInstruction.noInputBool.go"
+   ],
+   [
+    "PhysProof.ItFromBit.ShortGapDetector.flatCount",
+    "PhysProof.ItFromBit.ShortGapDetector.instrCount"
+   ]
+  ],
+  "sccNontrivial": 4,
+  "sccNontrivialSizes": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "selfLoopsDropped": 484,
+  "sourceDropped": 0,
+  "sourceResolvedContainment": 17,
+  "sourceResolvedExact": 471778,
+  "targetAlias": 39078,
+  "targetExact": 166370,
+  "targetOrphan": 0,
+  "targetPrefix": 156,
+  "targetUnparsedModule": 0,
+  "topFanIn": [
+   [
+    "PhysProof.Measurement",
+    1984
+   ],
+   [
+    "PhysProof.TestablePrediction.isConsistent",
+    875
+   ],
+   [
+    "PhysProof.Measurement.consistentWith",
+    752
+   ],
+   [
+    "PhysProof.UnboundedOperator",
+    678
+   ],
+   [
+    "PhysProof.Measurement.interval",
+    573
+   ],
+   [
+    "PhysProof.WilsonConfiguration.ConfigSpace",
+    517
+   ],
+   [
+    "PhysProof.LatticeRectangle.Edge",
+    512
+   ],
+   [
+    "PhysProof.ProjectionValuedMeasure",
+    432
+   ],
+   [
+    "PhysProof.InformationTheory.FinDist",
+    415
+   ],
+   [
+    "PhysProof.BorelPVM",
+    414
+   ],
+   [
+    "PhysProof.TestablePrediction",
+    400
+   ],
+   [
+    "PhysProof.LatticeRectangle.Site",
+    357
+   ]
+  ],
+  "topReach": [
+   [
+    "PhysProof.Dimension",
+    3467
+   ],
+   [
+    "PhysProof.Measurement",
+    3339
+   ],
+   [
+    "PhysProof.Dimension.dimensionless",
+    2449
+   ],
+   [
+    "PhysProof.Measurement.interval",
+    1690
+   ],
+   [
+    "PhysProof.Measurement.consistentWith",
+    1423
+   ],
+   [
+    "PhysProof.LatticeRectangle.Site",
+    1366
+   ],
+   [
+    "PhysProof.TestablePrediction",
+    1314
+   ],
+   [
+    "PhysProof.WilsonConfiguration.GaugeGroup",
+    1313
+   ],
+   [
+    "PhysProof.OrthogonalProjection",
+    1236
+   ],
+   [
+    "PhysProof.WilsonConfiguration.ConfigSpace",
+    1235
+   ],
+   [
+    "PhysProof.LatticeRectangle.Edge",
+    1199
+   ],
+   [
+    "PhysProof.OrthogonalProjection.zero",
+    1193
+   ]
+  ],
+  "usageSources": 496864,
+  "zeroDeps": 3094,
+  "zeroFanIn": 7039
+ },
+ "stage5": {
+  "externalConstants": 8413,
+  "externalPairs": 145736,
+  "plateEdges": 61394,
+  "plateTable": [
+   [
+    "Init",
+    15951
+   ],
+   [
+    "Mathlib.Data",
+    16273
+   ],
+   [
+    "Mathlib.Algebra",
+    7425
+   ],
+   [
+    "Mathlib.Analysis",
+    6436
+   ],
+   [
+    "Mathlib.Topology",
+    2914
+   ],
+   [
+    "Mathlib.Order",
+    5116
+   ],
+   [
+    "Mathlib.LinearAlgebra",
+    1897
+   ],
+   [
+    "Mathlib.MeasureTheory",
+    1998
+   ],
+   [
+    "Mathlib.Logic",
+    1165
+   ],
+   [
+    "Mathlib.GroupTheory",
+    284
+   ],
+   [
+    "Mathlib.Combinatorics",
+    76
+   ],
+   [
+    "Mathlib.Computability",
+    766
+   ],
+   [
+    "Mathlib.NumberTheory",
+    68
+   ],
+   [
+    "Mathlib.Probability",
+    108
+   ],
+   [
+    "Mathlib.Geometry",
+    72
+   ],
+   [
+    "Mathlib.SetTheory",
+    12
+   ],
+   [
+    "Mathlib.RingTheory",
+    13
+   ],
+   [
+    "Mathlib.FieldTheory",
+    2
+   ],
+   [
+    "Mathlib.Dynamics",
+    35
+   ],
+   [
+    "Batteries",
+    188
+   ],
+   [
+    "Lean",
+    162
+   ],
+   [
+    "Std",
+    3
+   ],
+   [
+    "QuantumInfo",
+    341
+   ],
+   [
+    "Other libraries",
+    89
+   ]
+  ],
+  "plates": 24,
+  "starCoverageOfExternalUsage": 0.7015,
+  "starEdges": 85868,
+  "starK": 192,
+  "stars": 192,
+  "topStars": [
+   [
+    "Real",
+    39683
+   ],
+   [
+    "Complex",
+    16536
+   ],
+   [
+    "Fin",
+    10801
+   ],
+   [
+    "Nat",
+    9747
+   ],
+   [
+    "Subtype.val",
+    4468
+   ],
+   [
+    "Set.Icc",
+    3645
+   ],
+   [
+    "And.right",
+    3143
+   ],
+   [
+    "rfl",
+    2880
+   ],
+   [
+    "And.left",
+    2699
+   ],
+   [
+    "Inner.inner",
+    2622
+   ],
+   [
+    "Bool",
+    2486
+   ],
+   [
+    "Prod.fst",
+    2418
+   ],
+   [
+    "Int",
+    2246
+   ],
+   [
+    "Prod.snd",
+    2171
+   ],
+   [
+    "Real.pi",
+    2063
+   ]
+  ]
+ },
+ "stage6": {
+  "censusGenerated": "2026-10-22T14:57:38.176474+00:00",
+  "censusImpure": 526,
+  "censusPureNames": 39818,
+  "censusScanned": 40344,
+  "genuineByKernelPurity": {
+   "genuine x impure": 45,
+   "genuine x pure": 317,
+   "other:axiom_discharged x impure": 64,
+   "other:axiom_discharged x pure": 2,
+   "other:inhabitation_only x pure": 7,
+   "other:open x impure": 8,
+   "other:permanent x impure": 32,
+   "other:sorry_transitive x impure": 4,
+   "other:specified x impure": 5,
+   "other:specified x pure": 16,
+   "other:vacuous x pure": 3
+  },
+  "inCensus": 25575,
+  "notInCensus": 83,
+  "sorryRecordsJoined": 714,
+  "sorryRecordsTotal": 867,
+  "statusHistogram": {
+   "AXIOM": 112,
+   "AXIOM_DISCHARGED": 67,
+   "CARRIES_AXIOM": 108,
+   "COMPILER_TRUSTED": 64,
+   "CONDITIONAL_FORM": 24,
+   "DEF": 5835,
+   "INSTANCE": 587,
+   "KERNEL_PURE": 17983,
+   "OPAQUE": 73,
+   "OTHER": 52,
+   "SORRY_OPEN": 8,
+   "SORRY_PERMANENT": 32,
+   "SORRY_TAINTED": 10,
+   "STRUCTURE": 665,
+   "UNCENSUSED": 34,
+   "VACUOUS": 4
+  },
+  "trustHistogram": {
+   "COMPILER_TRUSTED": 64,
+   "KERNEL_PURE": 25106,
+   "MATHLIB_DEBT": 137,
+   "PHYSICS_EXTENDED": 169,
+   "PHYSICS_STANDARD": 47,
+   "PLACEHOLDER": 2,
+   "SORRY": 50,
+   "UNCENSUSED": 83
+  },
+  "uncensusedFiles": [
+   "PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean",
+   "PhysProof/Util/AssertNotVacuous.lean"
+  ],
+  "uncensusedOutsidePhysProofNamespace": 10,
+  "uncensusedTheoremExamples": [
+   "PhysProof.UnitaryBorelConjugation.Commutes.symm",
+   "PhysProof.UnitaryBorelConjugation.commute_projectionReflection_iff",
+   "PhysProof.UnitaryBorelConjugation.commutes_generator",
+   "PhysProof.UnitaryBorelConjugation.commuting_groups_spectral_projection",
+   "PhysProof.UnitaryBorelConjugation.commuting_groups_spectral_projections",
+   "PhysProof.UnitaryBorelConjugation.conjBorelPVM_proj",
+   "PhysProof.UnitaryBorelConjugation.conjProj_apply",
+   "PhysProof.UnitaryBorelConjugation.conjProj_id",
+   "PhysProof.UnitaryBorelConjugation.conjProj_zero",
+   "PhysProof.UnitaryBorelConjugation.conjugation_need_not_fix_projection",
+   "PhysProof.UnitaryBorelConjugation.distinct_groups_control",
+   "PhysProof.UnitaryBorelConjugation.generator_intertwines",
+   "PhysProof.UnitaryBorelConjugation.identity_generator_control",
+   "PhysProof.UnitaryBorelConjugation.noninvolutive_unitary_control",
+   "PhysProof.UnitaryBorelConjugation.offDiagIntegralB_conjBorelPVM"
+  ],
+  "uncensusedWithinPhysProofNamespace": 24,
+  "unstratifiedAxioms": []
+ },
+ "stage7": {
+  "docBytes": 5154773,
+  "docstringCoverage": 0.7437,
+  "docstrings": 19083,
+  "modulePlainCoverage": 0.5932,
+  "modulePlainFromNarratives": 201,
+  "modulePlainFromSource": 324,
+  "modulePlainMissing": 360,
+  "sigBytes": 4051203,
+  "signatureCoverage": 1.0,
+  "signatureEntries": 24534,
+  "signatureMissing": 0,
+  "signatureRegistryGenerated": "2026-10-22T09:27:21.438514",
+  "signaturesFromRegistry": 24609,
+  "signaturesFromSource": 1049,
+  "signaturesTruncated": 1309
+ },
+ "stage7b": {
+  "alsoAt": 526,
+  "alsoAtJoined": 523,
+  "axiomCoverage": {
+   "agree": 0,
+   "axioms": 112,
+   "closure": 2,
+   "closureOnly": [
+    "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
+    "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom"
+   ],
+   "matrix": 0,
+   "matrixOnly": [],
+   "matrixUnmatchedNames": 0
+  },
+  "claims": 727,
+  "claimsJoined": 717,
+  "derivedJoined": 1485,
+  "derivedRegex": 1485,
+  "join": {
+   "alsoAt": 0.9943,
+   "claims": 0.9862,
+   "derived": 1.0,
+   "experiments": 0.9836
+  },
+  "measurementDefs": 405,
+  "present": true,
+  "rows": 365,
+  "rowsJoined": 359,
+  "slackRefreshed": false,
+  "slackTrackedGenerated": "2026-10-22T14:58:26.926641+00:00",
+  "slackTrackedStale": false,
+  "unjoinedClaims": [
+   "PhysProof/Foundations/Awareness/RichBenchmark.lean:176 «anonymous-example-1»",
+   "PhysProof/Interactive/Explore.lean:358 «anonymous-example-1»",
+   "PhysProof/Validation/Consistency.lean:228 «anonymous-example-1»",
+   "PhysProof/Validation/Consistency.lean:234 «anonymous-example-2»",
+   "PhysProof/Validation/Consistency.lean:251 «anonymous-example-3»",
+   "PhysProof/Validation/Falsifiability.lean:172 «anonymous-example-1»",
+   "PhysProof/Validation/LandauerLadderTest.lean:648 «anonymous-example-4»",
+   "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean:144 «anonymous-example-1»",
+   "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean:202 «anonymous-example-3»",
+   "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean:320 «anonymous-example-5»",
+   "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean:361 «anonymous-example-3»",
+   "PhysProof/Validation/TestablePrediction.lean:198 «anonymous-example-2»",
+   "PhysProof/Validation/Unified.lean:72 «anonymous-example-1»"
+  ],
+  "unjoinedRows": [
+   {
+    "lean_def": "langNetSentencesEffect",
+    "name": "lot_language_network_sentences_effect",
+    "reason": "lean_def is not a Measurement literal: def langNetSentencesEffect : ℚ",
+    "source_path": "PhysProof/Validation/LanguageOfThoughtTest.lean"
+   },
+   {
+    "lean_def": "langNetSyllogisticEffect",
+    "name": "lot_language_network_syllogistic_effect",
+    "reason": "lean_def is not a Measurement literal: def langNetSyllogisticEffect : ℚ",
+    "source_path": "PhysProof/Validation/LanguageOfThoughtTest.lean"
+   },
+   {
+    "lean_def": "langNetMatrixEffect",
+    "name": "lot_language_network_matrix_effect",
+    "reason": "lean_def is not a Measurement literal: def langNetMatrixEffect : ℚ",
+    "source_path": "PhysProof/Validation/LanguageOfThoughtTest.lean"
+   },
+   {
+    "lean_def": "betaCoefficient_SUN",
+    "name": "beta_coefficient_su2",
+    "reason": "lean_def is not a Measurement literal (declared in PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean): def betaCoefficient_SUN (N : ℕ) : ℝ",
+    "source_path": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean"
+   },
+   {
+    "lean_def": "massGap_2D_SUN",
+    "name": "mass_gap_2d_su2_g1",
+    "reason": "lean_def is not a Measurement literal (declared in PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean): def massGap_2D_SUN (g : ℝ) (N : ℕ) : ℝ",
+    "source_path": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean"
+   },
+   {
+    "lean_def": "massGap_2D_SUN",
+    "name": "mass_gap_2d_su3_g1",
+    "reason": "lean_def is not a Measurement literal (declared in PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean): def massGap_2D_SUN (g : ℝ) (N : ℕ) : ℝ",
+    "source_path": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean"
+   }
+  ],
+  "yamlDrift": [],
+  "yamlDriftCount": 0
+ },
+ "stage8": {
+  "birthDirect": 291,
+  "birthInterpolated": 594,
+  "birthSessionRange": [
+   1,
+   975
+  ],
+  "birthUnknown": 0,
+  "commits": 515,
+  "commitsWithSession": 157,
+  "renamesInherited": 43,
+  "sessionMax": 999
+ },
+ "stage9": {
+  "cells": 1105,
+  "globalOverlapsLastIter": 16612,
+  "largestCell": 342,
+  "meanCellRelaxDisplacement": 8.567,
+  "meanGlobalDeoverlapDisplacement": 0.783,
+  "minRingWidth": 6.0,
+  "numpy": true,
+  "regionAngles": [
+   [
+    "operators",
+    25.29,
+    1782
+   ],
+   [
+    "spectral",
+    29.69,
+    2455
+   ],
+   [
+    "qft",
+    36.54,
+    3718
+   ],
+   [
+    "summits",
+    18.47,
+    950
+   ],
+   [
+    "geometry",
+    23.95,
+    1598
+   ],
+   [
+    "symmetry",
+    24.24,
+    1637
+   ],
+   [
+    "quantum",
+    28.5,
+    2262
+   ],
+   [
+    "validation",
+    42.13,
+    4945
+   ],
+   [
+    "spacetime",
+    12.18,
+    413
+   ],
+   [
+    "computation",
+    32.45,
+    2933
+   ],
+   [
+    "information",
+    24.14,
+    1623
+   ],
+   [
+    "mind",
+    19.09,
+    1015
+   ],
+   [
+    "scaffolding",
+    10.83,
+    327
+   ]
+  ],
+  "residualPairsUnderHardSpacing": 5066,
+  "residualPairsUnderSoftSpacing": 30512,
+  "rings": [
+   110.0,
+   288.43,
+   405.4,
+   499.23,
+   571.67,
+   615.49,
+   651.24,
+   681.04,
+   698.52,
+   711.34,
+   721.75,
+   729.93,
+   736.01,
+   742.01,
+   748.01,
+   754.01,
+   760.01,
+   766.01,
+   772.01,
+   778.01,
+   784.01,
+   790.01,
+   796.01,
+   802.01,
+   808.01,
+   814.01,
+   820.01,
+   826.01,
+   832.01,
+   838.01,
+   844.01,
+   850.01,
+   856.01,
+   862.01,
+   868.01,
+   874.01,
+   880.01,
+   886.01,
+   892.01,
+   898.0,
+   904.0,
+   910.0,
+   916.0,
+   922.0,
+   928.0,
+   934.0,
+   940.0,
+   946.0,
+   952.0,
+   958.0,
+   964.0,
+   970.0,
+   976.0,
+   982.0,
+   988.0,
+   994.0,
+   1000.0
+  ],
+  "starRadiusRange": [
+   20.63,
+   85.0
+  ]
+ },
+ "summary": {
+  "birthInterpolated": 594,
+  "birthUnknown": 0,
+  "calloutCount": 9,
+  "catchAllFiles": [],
+  "counts": {
+   "clusters": 87,
+   "decls": 25658,
+   "edges": 98631,
+   "maxDepth": 55,
+   "moduleEdges": 3131,
+   "modules": 885,
+   "nodes": 25874,
+   "plates": 24,
+   "regions": 13,
+   "starEdges": 147262,
+   "stars": 192
+  },
+  "docstringCoverage": 0.7437,
+  "elapsedTotal": 10.216,
+  "empiricalJoin": {
+   "alsoAt": 0.9943,
+   "claims": 0.9862,
+   "derived": 1.0,
+   "experiments": 0.9836
+  },
+  "empiricalRoles": {
+   "anchored": 773,
+   "covered_axiom": 2,
+   "datum_record": 46,
+   "derived": 1487,
+   "falsifier": 98,
+   "falsifier_chain": 33,
+   "framework": 33,
+   "measurement": 359,
+   "mutant_rejected": 5,
+   "negation": 51,
+   "prediction": 573,
+   "triangle": 20
+  },
+  "hash": "0e954647ff3f",
+  "joinRate": 0.9811,
+  "joinRateLine": 0.9811,
+  "kindHistogram": {
+   "abbrev": 279,
+   "axiom": 112,
+   "class": 11,
+   "def": 5559,
+   "inductive": 327,
+   "instance": 587,
+   "lemma": 2226,
+   "opaque": 73,
+   "other": 52,
+   "structure": 327,
+   "theorem": 16105
+  },
+  "missingIleans": [],
+  "modulePlainCoverage": 0.5932,
+  "numpy": true,
+  "orphanTargetRate": 0.0,
+  "pathwayCount": 9,
+  "revisionCount": 10,
+  "sccNontrivial": 4,
+  "signatureCoverage": 1.0,
+  "staleIleans": [],
+  "statusHistogram": {
+   "AXIOM": 112,
+   "AXIOM_DISCHARGED": 67,
+   "CARRIES_AXIOM": 108,
+   "COMPILER_TRUSTED": 64,
+   "CONDITIONAL_FORM": 24,
+   "DEF": 5835,
+   "INSTANCE": 587,
+   "KERNEL_PURE": 17983,
+   "OPAQUE": 73,
+   "OTHER": 52,
+   "SORRY_OPEN": 8,
+   "SORRY_PERMANENT": 32,
+   "SORRY_TAINTED": 10,
+   "STRUCTURE": 665,
+   "UNCENSUSED": 34,
+   "VACUOUS": 4
+  },
+  "trustHistogram": {
+   "COMPILER_TRUSTED": 64,
+   "KERNEL_PURE": 25106,
+   "MATHLIB_DEBT": 137,
+   "PHYSICS_EXTENDED": 169,
+   "PHYSICS_STANDARD": 47,
+   "PLACEHOLDER": 2,
+   "SORRY": 50,
+   "UNCENSUSED": 83
+  }
+ },
+ "taxonomy": {
+  "catchAllFiles": [],
+  "clusters": 87,
+  "extraRulesInserted": 0,
+  "jsRules": 96,
+  "regions": 13,
+  "rules": 96
+ },
+ "validation": {
+  "axiomCoverage": {
+   "agree": 0,
+   "axioms": 112,
+   "closure": 2,
+   "closureOnly": [
+    "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
+    "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom"
+   ],
+   "matrix": 0,
+   "matrixOnly": [],
+   "matrixUnmatchedNames": 0
+  },
+  "axioms": {
+   "closure": 2,
+   "matrix": 0,
+   "total": 112
+  },
+  "derived": {
+   "count": 1485,
+   "filesTotal": 142,
+   "filesWith": 138,
+   "joined": 1485,
+   "outsideScope": 2
+  },
+  "domains": {
+   "condensed_matter": {
+    "median": -0.1989,
+    "n": 28
+   },
+   "cosmology_gravity": {
+    "median": 0.1761,
+    "n": 42
+   },
+   "information_theory": {
+    "median": 0.0,
+    "n": 47
+   },
+   "other": {
+    "median": 3.0052,
+    "n": 77
+   },
+   "particle_physics": {
+    "median": 2.0389,
+    "n": 86
+   },
+   "quantum_gravity": {
+    "median": 0.842,
+    "n": 34
+   },
+   "quantum_info": {
+    "median": 0.4546,
+    "n": 45
+   }
+  },
+  "join": {
+   "alsoAt": 0.9943,
+   "claims": 0.9862,
+   "derived": 1.0,
+   "experiments": 0.9836
+  },
+  "klass": {
+   "DISCRIMINATING": 598,
+   "HYPOTHESIS_POSITION": 39,
+   "NEGATED_CLAIM": 128,
+   "NON_DISCRIMINATING": 70,
+   "SELF_BANDED_TAUTOLOGY": 184,
+   "UNDEFINED_ZERO_WIDTH": 133,
+   "UNFALSIFIABLE_BY_WIDTH": 12,
+   "WEAK": 354,
+   "unscored": 102
+  },
+  "margin": {
+   "byConstruction": 329,
+   "discriminating": 598,
+   "median": 0.6648,
+   "nonDiscriminating": 70,
+   "scored": 1005,
+   "weak": 354
+  },
+  "region": "validation",
+  "roles": {
+   "anchored": 773,
+   "covered_axiom": 2,
+   "datum_record": 46,
+   "derived": 1487,
+   "falsifier": 98,
+   "falsifier_chain": 33,
+   "framework": 33,
+   "measurement": 359,
+   "mutant_rejected": 5,
+   "negation": 51,
+   "prediction": 573,
+   "triangle": 20
+  },
+  "sources": {
+   "benchmark": "2026-10-22T15:27:12.888000+00:00",
+   "hygiene": "2026-10-22T14:58:13.549290+00:00",
+   "matrix": "2026-10-22T14:59:38.722501+00:00",
+   "slack": "2026-10-22T14:58:26.926641+00:00",
+   "slackRefreshed": false,
+   "slackTracked": "2026-10-22T14:58:26.926641+00:00",
+   "slackTrackedStale": false
+  },
+  "stale": [],
+  "unjoinedClaims": [
+   "PhysProof/Foundations/Awareness/RichBenchmark.lean:176 «anonymous-example-1»",
+   "PhysProof/Interactive/Explore.lean:358 «anonymous-example-1»",
+   "PhysProof/Validation/Consistency.lean:228 «anonymous-example-1»",
+   "PhysProof/Validation/Consistency.lean:234 «anonymous-example-2»",
+   "PhysProof/Validation/Consistency.lean:251 «anonymous-example-3»",
+   "PhysProof/Validation/Falsifiability.lean:172 «anonymous-example-1»",
+   "PhysProof/Validation/LandauerLadderTest.lean:648 «anonymous-example-4»",
+   "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean:144 «anonymous-example-1»",
+   "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean:202 «anonymous-example-3»",
+   "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean:320 «anonymous-example-5»",
+   "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean:361 «anonymous-example-3»",
+   "PhysProof/Validation/TestablePrediction.lean:198 «anonymous-example-2»",
+   "PhysProof/Validation/Unified.lean:72 «anonymous-example-1»"
+  ],
+  "unjoinedRows": [
+   {
+    "lean_def": "langNetSentencesEffect",
+    "name": "lot_language_network_sentences_effect",
+    "reason": "lean_def is not a Measurement literal: def langNetSentencesEffect : ℚ",
+    "source_path": "PhysProof/Validation/LanguageOfThoughtTest.lean"
+   },
+   {
+    "lean_def": "langNetSyllogisticEffect",
+    "name": "lot_language_network_syllogistic_effect",
+    "reason": "lean_def is not a Measurement literal: def langNetSyllogisticEffect : ℚ",
+    "source_path": "PhysProof/Validation/LanguageOfThoughtTest.lean"
+   },
+   {
+    "lean_def": "langNetMatrixEffect",
+    "name": "lot_language_network_matrix_effect",
+    "reason": "lean_def is not a Measurement literal: def langNetMatrixEffect : ℚ",
+    "source_path": "PhysProof/Validation/LanguageOfThoughtTest.lean"
+   },
+   {
+    "lean_def": "betaCoefficient_SUN",
+    "name": "beta_coefficient_su2",
+    "reason": "lean_def is not a Measurement literal (declared in PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean): def betaCoefficient_SUN (N : ℕ) : ℝ",
+    "source_path": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean"
+   },
+   {
+    "lean_def": "massGap_2D_SUN",
+    "name": "mass_gap_2d_su2_g1",
+    "reason": "lean_def is not a Measurement literal (declared in PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean): def massGap_2D_SUN (g : ℝ) (N : ℕ) : ℝ",
+    "source_path": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean"
+   },
+   {
+    "lean_def": "massGap_2D_SUN",
+    "name": "mass_gap_2d_su3_g1",
+    "reason": "lean_def is not a Measurement literal (declared in PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean): def massGap_2D_SUN (g : ℝ) (N : ℕ) : ℝ",
+    "source_path": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean"
+   }
+  ],
+  "verdict": {
+   "inside": 1350,
+   "mutant": 5,
+   "outside": 153,
+   "ownMiss": 22,
+   "unscored": 102
+  },
+  "yamlDrift": []
+ },
+ "warnings": [
+  "docstring coverage 0.744 < 0.8"
+ ]
+}
