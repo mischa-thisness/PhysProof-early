@@ -1,0 +1,31 @@
+{
+  "checked_utc": "2026-10-22T16:12:43.074900+00:00",
+  "reviewer": "independent physics subagent",
+  "base": "a455f6ae47a1ab860b583c417733a1135e40894d",
+  "reviewed_unpublished_commit": "9e35e7ccfc45d63dc2cf2e7979787aa724f4b22b",
+  "integrated_into_this_release": false,
+  "scope": "Read-only preflight for later Gemini integration; does not modify or certify unpublished work",
+  "findings": {
+    "validation_files_insertion_only": 32,
+    "new_theorems": 64,
+    "new_pure_guards": 64,
+    "old_statements_and_bounds_preserved": true,
+    "new_axioms_or_admissions": 0,
+    "scanner_items": 1549,
+    "scanner_files": 138,
+    "actual_tiers": {
+      "10+": 137,
+      "11+": 107,
+      "12+": 64
+    },
+    "historical_prose_discrepancy": "Commit/journal claims138at10+ and106at11+; exact scanner has137/107. UltimateLaptopTest has8 markers. Preserve journal, append correction.",
+    "dashboard_scope_hazards": [
+      "Hardcoded all365reviewscurrent and0stale can misdescribe stale/unavailable records",
+      "Marker name scanner does not itself establish pure-kernel proof classification; keep scope disclaimer"
+    ],
+    "review_input_bindings_verified": 612,
+    "source_conflicts_with_release": 0,
+    "overlapping_generated_or_record_paths": 39
+  },
+  "future_integration": "Regenerate reports; preserve authored history; union64new signatures; preserve both proof-history snapshots. Full wrapper build and dashboard tests/readback required."
+}
