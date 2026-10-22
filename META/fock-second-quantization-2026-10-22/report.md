@@ -86,3 +86,12 @@ use this Gamma map for the three existing representation/vacuum/covariance
 claims. Those claims are not counted as retired here. Existing Scalar ownership,
 Gemini Validation scopes, main integration, and publication stay with their
 respective owners. Normal hooks/signing and worker-branch submission are used.
+
+## Final review and submission followup
+
+Source checkpoint `2f290a62dfc7e1031d1d440cf67e756fe15611d9` is signed and
+pushed. The final independent analysis review is PASS, explicitly bound to the
+source hash above and including all concrete phase controls. See
+`independent-review.json`. No source bytes changed after build06. Both normal
+hooks and signing completed; the catalogue-drift hook warned without modifying
+`.sorry-db`, which remains integrator-owned. This followup is evidence only.
