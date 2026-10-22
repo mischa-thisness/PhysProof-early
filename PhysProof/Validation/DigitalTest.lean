@@ -541,16 +541,92 @@ theorem digital_s991_holometer_arm_scaling_and_snr_margin_matches_derived :
     unfold digital_s987_holographicShearVarianceSq digital_s987_planckTimeSqSI
     ring
 
+/-- Bekenstein–Hawking unit-nat horizon area `A_{1 nat} = 4 ℓ_P²` (`m²`) in SI units. -/
+noncomputable def digital_s995_bekensteinNatAreaSI : ℝ :=
+  4 * digital_val_planckLengthSqSI
+
+/-- **Bekenstein unit-nat area relation and CODATA 2022 Planck-length squared and fractional precision.**
+    Proves that `digital_s991_planckSphereAreaSI = Real.pi * digital_s995_bekensteinNatAreaSI`
+    and `digital_s995_bekensteinNatAreaSI = 4 * (299792458 : ℝ) ^ 2 * digital_s987_planckTimeSqSI`,
+    brackets the squared CODATA 2022 Planck length `(1.616255 × 10⁻³⁵ m)²` inside
+    `[2.61228 × 10⁻⁷⁰, 2.61229 × 10⁻⁷⁰]` m² and its relative `1σ` uncertainty
+    `18 / 1616255 ∈ [1.11 × 10⁻⁵, 1.12 × 10⁻⁵]`, and confirms `PlanckLengthTest`
+    consistency. -/
+theorem digital_s995_bekenstein_nat_area_and_codata_precision_matches_derived :
+    digital_s991_planckSphereAreaSI = Real.pi * digital_s995_bekensteinNatAreaSI ∧
+    digital_s995_bekensteinNatAreaSI =
+      4 * (299792458 : ℝ) ^ 2 * digital_s987_planckTimeSqSI ∧
+    ((planck_length_codata.value : ℝ) * 10 ^ (-41 : ℤ)) ^ 2 ∈
+      Set.Icc (261228 / 10 ^ 75 : ℝ) (261229 / 10 ^ 75) ∧
+    planck_length_codata.uncertainty / planck_length_codata.value = 18 / 1616255 ∧
+    (18 / 1616255 : ℚ) ∈ Set.Icc (111 / 10 ^ 7 : ℚ) (112 / 10 ^ 7) ∧
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) := by
+  refine ⟨?_, ?_,
+          by rw [Set.mem_Icc]; norm_num [planck_length_codata],
+          by norm_num [planck_length_codata],
+          by rw [Set.mem_Icc]; norm_num,
+          planckLengthTest_consistent⟩
+  · unfold digital_s991_planckSphereAreaSI digital_s995_bekensteinNatAreaSI
+    ring
+  · unfold digital_s995_bekensteinNatAreaSI digital_s987_planckTimeSqSI
+    have hc : (299792458 : ℝ) ≠ 0 := by norm_num
+    field_simp [hc]
+
+/-- **Holometer arm-length difference-of-squares variance and Hogan χ² exclusion pull.**
+    Proves that `digital_s987_holographicShearVarianceSq L₁ - digital_s987_holographicShearVarianceSq L₂`
+    factors as `(L₁ - L₂)(L₁ + L₂) * digital_val_planckLengthSqSI` (evaluating to
+    `1200 * digital_val_planckLengthSqSI` between `40` m and `20` m arms), evaluates the squared
+    Hogan exclusion pull `(4.6 - 0)² / 1² = 529 / 25 ∈ [21, 22]`, and bounds the residual gap
+    `4.6 - x ∈ [3.6, 5.6]` across `holometer_null_result.interval` alongside `HolographicNoiseTest`
+    and `PlanckLengthTest` consistency. -/
+theorem digital_s995_holometer_arm_difference_and_hogan_chi_sq_matches_derived :
+    (∀ L₁ L₂ : ℝ,
+      digital_s987_holographicShearVarianceSq L₁ -
+        digital_s987_holographicShearVarianceSq L₂ =
+      (L₁ - L₂) * (L₁ + L₂) * digital_val_planckLengthSqSI) ∧
+    digital_s987_holographicShearVarianceSq 40 -
+      digital_s987_holographicShearVarianceSq 20 =
+        1200 * digital_val_planckLengthSqSI ∧
+    ((hogan_holographic_noise_prediction.value : ℝ) - holometer_null_result.value) ^ 2 /
+      (holometer_null_result.uncertainty : ℝ) ^ 2 = 529 / 25 ∧
+    (529 / 25 : ℝ) ∈ Set.Icc (21 : ℝ) 22 ∧
+    (∀ x ∈ holometer_null_result.interval,
+      (hogan_holographic_noise_prediction.value : ℝ) - x ∈ Set.Icc (18 / 5 : ℝ) (28 / 5)) ∧
+    TestablePrediction.isConsistent (alpha := HolographicNoiseTest) ∧
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [hogan_holographic_noise_prediction, holometer_null_result],
+          by rw [Set.mem_Icc]; norm_num,
+          ?_,
+          holometer_consistency,
+          planckLengthTest_consistent⟩
+  · intro L₁ L₂
+    unfold digital_s987_holographicShearVarianceSq
+    ring
+  · unfold digital_s987_holographicShearVarianceSq
+    ring
+  · intro x hx
+    rw [Measurement.interval, Set.mem_Icc] at hx
+    simp only [holometer_null_result] at hx
+    norm_num at hx
+    rw [Set.mem_Icc]
+    simp only [hogan_holographic_noise_prediction]
+    norm_num
+    constructor <;> linarith [hx.1, hx.2]
+
 #check digital_val_planckLengthSqSI
 #check digital_s987_planckTimeSqSI
 #check digital_s987_holographicShearVarianceSq
 #check digital_s991_planckSphereAreaSI
+#check digital_s995_bekensteinNatAreaSI
 #check digital_val_planck_scale_rescaled_matches_derived
 #check digital_val_holometer_hogan_exclusion_matches_derived
 #check digital_s987_planck_time_squared_matches_derived
 #check digital_s987_holometer_arm_variance_and_quadrature_matches_derived
 #check digital_s991_planck_sphere_area_pi_cancellation_matches_derived
 #check digital_s991_holometer_arm_scaling_and_snr_margin_matches_derived
+#check digital_s995_bekenstein_nat_area_and_codata_precision_matches_derived
+#check digital_s995_holometer_arm_difference_and_hogan_chi_sq_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -570,6 +646,8 @@ assert_pure_kernel digital_s987_planck_time_squared_matches_derived
 assert_pure_kernel digital_s987_holometer_arm_variance_and_quadrature_matches_derived
 assert_pure_kernel digital_s991_planck_sphere_area_pi_cancellation_matches_derived
 assert_pure_kernel digital_s991_holometer_arm_scaling_and_snr_margin_matches_derived
+assert_pure_kernel digital_s995_bekenstein_nat_area_and_codata_precision_matches_derived
+assert_pure_kernel digital_s995_holometer_arm_difference_and_hogan_chi_sq_matches_derived
 
 end PhysProof
 
