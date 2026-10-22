@@ -549,10 +549,85 @@ theorem sorkin_three_quadratic_residual_and_headroom_matches_derived :
     sorkinKautenTest_consistent,
     sorkinSinhaTest_consistent⟩
 
+/-- **Derived `0.1%` quadratic detector nonlinearity (`κ = 6 / 1007`) inside Sinha 2010 but excluded by Kauten 2017
+    (`sorkin_three_quadratic_within_sinha_but_excluded_by_kauten_matches_derived`):**
+    (1) for the `0.1%` quadratic detector response `q = (ideal 1 1 1).quadratic 1 (1 / 1000)`,
+    `q.residual = 9 / 250`, `q.pairScale = 3021 / 500`, and `q.kappa = 6 / 1007`;
+    (2) this spurious nonlinear reading lies inside both `sorkin_kappa_sinha2010.interval`
+    (`[-0.0055, 0.0183]`) and `Set.Icc (-(1 : ℝ) / 40) (1 / 40)`, whereas Kauten et al. 2017's
+    `3.1 × 10⁻⁵` resolution strictly excludes `q.kappa` from `sorkin_kappa_kauten2017.interval`
+    and `Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4)`;
+    (3) both `sorkin_kappa_kauten2017` and `sorkin_kappa_sinha2010` satisfy tight bilateral
+    `.consistentWith` checks on their 1σ intervals. -/
+theorem sorkin_three_quadratic_within_sinha_but_excluded_by_kauten_matches_derived :
+    (let q := (Quantum.SorkinDetectorResponse.ideal 1 1 1).quadratic 1 (1 / 1000)
+     q.residual = 9 / 250 ∧
+     q.pairScale = 3021 / 500 ∧
+     q.kappa = 6 / 1007 ∧
+     q.kappa ∈ sorkin_kappa_sinha2010.interval ∧
+     q.kappa ∉ sorkin_kappa_kauten2017.interval) ∧
+    sorkin_kappa_kauten2017.consistentWith (Set.Icc (-(31 : ℝ) / 10 ^ 6) (31 / 10 ^ 6)) ∧
+    sorkin_kappa_sinha2010.consistentWith (Set.Icc (-(55 : ℝ) / 10 ^ 4) (183 / 10 ^ 4)) := by
+  have hq := Quantum.SorkinDetectorResponse.quadratic_counterexample
+  have hres := (Quantum.SorkinDetectorResponse.quadratic_false_positive 1 (1 / 1000)).2
+  refine ⟨?_,
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [sorkin_kappa_kauten2017]) (by norm_num [sorkin_kappa_kauten2017]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [sorkin_kappa_sinha2010]) (by norm_num [sorkin_kappa_sinha2010])⟩
+  dsimp only
+  refine ⟨by linarith [hres], hq.1, hq.2, ?_, ?_⟩
+  · rw [hq.2]
+    norm_num [Measurement.interval, Set.mem_Icc, sorkin_kappa_sinha2010]
+  · rw [hq.2]
+    norm_num [Measurement.interval, sorkin_kappa_kauten2017]
+
+/-- **Derived equal-amplitude pairwise interference decomposition (`pairAB = pairAC = pairBC = 2`) and bound-width ratio
+    (`sorkin_three_pairscale_decomposition_and_bound_ratio_matches_derived`):**
+    (1) for `r = Quantum.SorkinDetectorResponse.ideal 1 1 1`, the pairwise interference terms satisfy
+    `r.pairAB = 2`, `r.pairAC = 2`, `r.pairBC = 2`, `r.pairScale = 6`, `r.abc = 9`, and `r.residual = 0`,
+    and for every `g > 0` and `d : ℝ`, `((ideal 1 1 1).affine g d).kappa = 0`;
+    (2) the pre-registered `TestablePrediction` bound-width ratio `(1 / 40 : ℝ) / (1 / 10 ^ 4) = 250`,
+    and the Sinha central-to-uncertainty ratio is `(sorkin_kappa_sinha2010.value : ℝ) / sorkin_kappa_sinha2010.uncertainty = 64 / 119 ∈ Set.Icc (1 / 2 : ℝ) (3 / 5)`;
+    (3) `(0 : ℝ) ∈ sorkin_kappa_kauten2017.interval ∧ (0 : ℝ) ∈ sorkin_kappa_sinha2010.interval`
+    (`sorkin_measurements_both_contain_derived_zero`), and both `SorkinKautenTest` and `SorkinSinhaTest`
+    satisfy `TestablePrediction.isConsistent`. -/
+theorem sorkin_three_pairscale_decomposition_and_bound_ratio_matches_derived :
+    (let r := Quantum.SorkinDetectorResponse.ideal 1 1 1
+     r.pairAB = 2 ∧ r.pairAC = 2 ∧ r.pairBC = 2 ∧ r.pairScale = 6 ∧ r.abc = 9 ∧ r.residual = 0) ∧
+    (∀ g d : ℝ, 0 < g →
+      ((Quantum.SorkinDetectorResponse.ideal 1 1 1).affine g d).kappa = 0) ∧
+    (1 / 40 : ℝ) / (1 / 10 ^ 4) = 250 ∧
+    (sorkin_kappa_sinha2010.value : ℝ) / sorkin_kappa_sinha2010.uncertainty = 64 / 119 ∧
+    ((sorkin_kappa_sinha2010.value : ℝ) / sorkin_kappa_sinha2010.uncertainty) ∈
+      Set.Icc (1 / 2 : ℝ) (3 / 5) ∧
+    ((0 : ℝ) ∈ sorkin_kappa_kauten2017.interval ∧ (0 : ℝ) ∈ sorkin_kappa_sinha2010.interval) ∧
+    TestablePrediction.isConsistent (alpha := SorkinKautenTest) ∧
+    TestablePrediction.isConsistent (alpha := SorkinSinhaTest) := by
+  have hp6 : (Quantum.SorkinDetectorResponse.ideal 1 1 1).pairScale = 6 :=
+    sorkin_three_affine_pairscale_and_resolution_ratio_matches_derived.2.1
+  refine ⟨?_, ?_,
+    by norm_num,
+    by norm_num [sorkin_kappa_sinha2010],
+    by norm_num [Set.mem_Icc, sorkin_kappa_sinha2010],
+    sorkin_measurements_both_contain_derived_zero,
+    sorkinKautenTest_consistent,
+    sorkinSinhaTest_consistent⟩
+  · dsimp only
+    refine ⟨?_, ?_, ?_, hp6, ?_, Quantum.SorkinDetectorResponse.ideal_residual 1 1 1⟩ <;>
+      norm_num [Quantum.SorkinDetectorResponse.ideal,
+        Quantum.SorkinDetectorResponse.Readings.pairAB,
+        Quantum.SorkinDetectorResponse.Readings.pairAC,
+        Quantum.SorkinDetectorResponse.Readings.pairBC]
+  · intro g d hg
+    exact (Quantum.SorkinDetectorResponse.affine_ideal_zero 1 1 1 g d hg (by linarith [hp6])).2
+
 #check sorkin_three_background_and_shutter_controls_matches_derived
 #check sorkin_three_calibrated_sinha_and_sharp_envelope_matches_derived
 #check sorkin_three_affine_pairscale_and_resolution_ratio_matches_derived
 #check sorkin_three_quadratic_residual_and_headroom_matches_derived
+#check sorkin_three_quadratic_within_sinha_but_excluded_by_kauten_matches_derived
+#check sorkin_three_pairscale_decomposition_and_bound_ratio_matches_derived
 
 end PhysProof
 
@@ -566,3 +641,5 @@ assert_pure_kernel PhysProof.sorkin_three_background_and_shutter_controls_matche
 assert_pure_kernel PhysProof.sorkin_three_calibrated_sinha_and_sharp_envelope_matches_derived
 assert_pure_kernel PhysProof.sorkin_three_affine_pairscale_and_resolution_ratio_matches_derived
 assert_pure_kernel PhysProof.sorkin_three_quadratic_residual_and_headroom_matches_derived
+assert_pure_kernel PhysProof.sorkin_three_quadratic_within_sinha_but_excluded_by_kauten_matches_derived
+assert_pure_kernel PhysProof.sorkin_three_pairscale_decomposition_and_bound_ratio_matches_derived
