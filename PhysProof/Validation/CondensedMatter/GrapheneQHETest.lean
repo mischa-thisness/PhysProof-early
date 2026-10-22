@@ -837,11 +837,137 @@ local elab "assert_pure_kernel " id:ident : command => do
   if !nonStd.isEmpty then
     throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
 
+/-! ## Session 990: Dirac plateau resistance step drops and inverse-resistance harmonic progression derived bridges -/
+
+/-- **Resistance drop between consecutive monolayer graphene Dirac Hall plateaus**
+    `ΔR_xy(N) = R_xy(N) - R_xy(N + 1) = R_K / (4N + 2) - R_K / (4N + 6)` (in ohms). -/
+noncomputable def gqhe_w12_plateauStepDrop (N : ℕ) : ℝ :=
+  graphene_qhe_diracHallResistance N - graphene_qhe_diracHallResistance (N + 1)
+
+/-- **`π`-normalized Berry phase** `γ / π` (dimensionless, equal to `1` for massless Dirac fermions). -/
+noncomputable def gqhe_w12_berryPhaseNormalized (phi : ℝ) : ℝ :=
+  phi / Real.pi
+
+/-- **Dirac Hall plateau resistance step drops (`ν = 2 → 6 → 10`) & measured difference derived bridge
+    (`gqhe_w12_plateau_step_drops_and_harmonic_linearity_matches_derived`):**
+    1. For every Landau index `N : ℕ`, the step drop between consecutive Dirac plateaus satisfies
+       `gqhe_w12_plateauStepDrop N = 4 * graphene_qhe_rk_ohm / ((4 * (N : ℝ) + 2) * (4 * (N : ℝ) + 6))`;
+    2. For `N = 0` (`ν = 2 → 6`), `gqhe_w12_plateauStepDrop 0 = graphene_qhe_rk_ohm / 3 ∈ [8604.26, 8604.27] Ω`,
+       matching `(graphene_rxy_nu2.value : ℝ) - (graphene_rxy_nu6.value : ℝ)` within `5 / 1000 Ω`;
+    3. For `N = 1` (`ν = 6 → 10`), `gqhe_w12_plateauStepDrop 1 = graphene_qhe_rk_ohm / 15 ∈ [1720.85, 1720.86] Ω`,
+       matching `(graphene_rxy_nu6.value : ℝ) - (graphene_rxy_nu10.value : ℝ)` within `5 / 1000 Ω`;
+    4. All three plateau `TestablePrediction` instances (`GrapheneRxyNu2Test`, `GrapheneRxyNu6Test`,
+       `GrapheneRxyNu10Test`) satisfy `TestablePrediction.isConsistent`. -/
+theorem gqhe_w12_plateau_step_drops_and_harmonic_linearity_matches_derived :
+    (∀ N : ℕ,
+      gqhe_w12_plateauStepDrop N =
+        4 * graphene_qhe_rk_ohm / ((4 * (N : ℝ) + 2) * (4 * (N : ℝ) + 6))) ∧
+    gqhe_w12_plateauStepDrop 0 = graphene_qhe_rk_ohm / 3 ∧
+    gqhe_w12_plateauStepDrop 0 ∈ Set.Icc (860426 / 100 : ℝ) (860427 / 100) ∧
+    |((graphene_rxy_nu2.value : ℝ) - (graphene_rxy_nu6.value : ℝ)) -
+      gqhe_w12_plateauStepDrop 0| ≤ 5 / 1000 ∧
+    gqhe_w12_plateauStepDrop 1 = graphene_qhe_rk_ohm / 15 ∧
+    gqhe_w12_plateauStepDrop 1 ∈ Set.Icc (172085 / 100 : ℝ) (172086 / 100) ∧
+    |((graphene_rxy_nu6.value : ℝ) - (graphene_rxy_nu10.value : ℝ)) -
+      gqhe_w12_plateauStepDrop 1| ≤ 5 / 1000 ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu2Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu6Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu10Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    graphene_rxy_nu2_consistent, graphene_rxy_nu6_consistent, graphene_rxy_nu10_consistent⟩
+  · intro N
+    unfold gqhe_w12_plateauStepDrop graphene_qhe_diracHallResistance
+    push_cast
+    have h1 : (4 * (N : ℝ) + 2) ≠ 0 := by positivity
+    have h2 : (4 * ((N : ℝ) + 1) + 2) ≠ 0 := by positivity
+    have h2' : (4 * (N : ℝ) + 6) ≠ 0 := by positivity
+    rw [div_sub_div _ _ h1 h2]
+    congr 1 <;> ring
+  · unfold gqhe_w12_plateauStepDrop graphene_qhe_diracHallResistance
+    norm_num
+    ring
+  · unfold gqhe_w12_plateauStepDrop graphene_qhe_diracHallResistance graphene_qhe_rk_ohm
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold gqhe_w12_plateauStepDrop graphene_qhe_diracHallResistance graphene_qhe_rk_ohm
+    simp only [graphene_rxy_nu2, graphene_rxy_nu6]
+    push_cast
+    rw [abs_le]
+    constructor <;> norm_num
+  · unfold gqhe_w12_plateauStepDrop graphene_qhe_diracHallResistance
+    norm_num
+    ring
+  · unfold gqhe_w12_plateauStepDrop graphene_qhe_diracHallResistance graphene_qhe_rk_ohm
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold gqhe_w12_plateauStepDrop graphene_qhe_diracHallResistance graphene_qhe_rk_ohm
+    simp only [graphene_rxy_nu6, graphene_rxy_nu10]
+    push_cast
+    rw [abs_le]
+    constructor <;> norm_num
+
+/-- **Dirac inverse-resistance harmonic mean (`N = 0, 1, 2`) & normalized Berry phase derived bridge
+    (`gqhe_w12_harmonic_sum_rule_and_berry_half_integer_matches_derived`):**
+    1. Because the Dirac filling factors `ν = 2, 6, 10` form an arithmetic progression with common
+       difference `4`, the inverse plateau resistances satisfy the exact harmonic-mean sum rule
+       `1 / graphene_qhe_diracHallResistance 0 + 1 / graphene_qhe_diracHallResistance 2 =
+        2 * (1 / graphene_qhe_diracHallResistance 1)`;
+    2. The first two plateau step drops satisfy the exact `5 : 1` ratio
+       `gqhe_w12_plateauStepDrop 0 = 5 * gqhe_w12_plateauStepDrop 1`;
+    3. At `φ = π`, `gqhe_w12_berryPhaseNormalized Real.pi = 1 = 2 * gqhe_w7_sdhPhaseOffset Real.pi`,
+       and across `φ ∈ graphene_berry_phase.interval` (`[3.08, 3.20]`),
+       `gqhe_w12_berryPhaseNormalized φ ∈ [0.98, 1.02]`;
+    4. `GrapheneBerryPhaseTest` satisfies `TestablePrediction.isConsistent`. -/
+theorem gqhe_w12_harmonic_sum_rule_and_berry_half_integer_matches_derived :
+    1 / graphene_qhe_diracHallResistance 0 + 1 / graphene_qhe_diracHallResistance 2 =
+      2 * (1 / graphene_qhe_diracHallResistance 1) ∧
+    gqhe_w12_plateauStepDrop 0 = 5 * gqhe_w12_plateauStepDrop 1 ∧
+    gqhe_w12_berryPhaseNormalized Real.pi = 1 ∧
+    gqhe_w12_berryPhaseNormalized Real.pi = 2 * gqhe_w7_sdhPhaseOffset Real.pi ∧
+    (∀ phi ∈ graphene_berry_phase.interval,
+      gqhe_w12_berryPhaseNormalized phi ∈ Set.Icc (98 / 100 : ℝ) (102 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneBerryPhaseTest) := by
+  have hpi_lo := Real.pi_gt_d6
+  have hpi_hi := Real.pi_lt_d6
+  have hpi_pos : (0 : ℝ) < Real.pi := Real.pi_pos
+  refine ⟨?_, ?_, ?_, ?_, ?_, graphene_berry_phase_consistent⟩
+  · unfold graphene_qhe_diracHallResistance graphene_qhe_rk_ohm
+    norm_num
+  · unfold gqhe_w12_plateauStepDrop graphene_qhe_diracHallResistance graphene_qhe_rk_ohm
+    norm_num
+  · unfold gqhe_w12_berryPhaseNormalized
+    exact div_self (ne_of_gt hpi_pos)
+  · unfold gqhe_w12_berryPhaseNormalized gqhe_w7_sdhPhaseOffset
+    have hne : Real.pi ≠ 0 := ne_of_gt hpi_pos
+    field_simp [hne]
+  · intro phi hphi
+    simp only [Measurement.interval, graphene_berry_phase, gqhe_w12_berryPhaseNormalized,
+      Set.mem_Icc] at hphi ⊢
+    push_cast at hphi
+    constructor
+    · rw [le_div_iff₀ hpi_pos]
+      linarith [hphi.1, hpi_hi]
+    · rw [div_le_iff₀ hpi_pos]
+      linarith [hphi.2, hpi_lo]
+
+example : gqhe_w12_plateauStepDrop 0 = 5 * gqhe_w12_plateauStepDrop 1 :=
+  gqhe_w12_harmonic_sum_rule_and_berry_half_integer_matches_derived.2.1
+
+example : gqhe_w12_berryPhaseNormalized Real.pi = 1 :=
+  gqhe_w12_harmonic_sum_rule_and_berry_half_integer_matches_derived.2.2.1
+
+#check gqhe_w12_plateauStepDrop
+#check gqhe_w12_berryPhaseNormalized
+#check gqhe_w12_plateau_step_drops_and_harmonic_linearity_matches_derived
+#check gqhe_w12_harmonic_sum_rule_and_berry_half_integer_matches_derived
+
 assert_pure_kernel graphene_berry_phase_matches_derived
 assert_pure_kernel graphene_qhe_dirac_plateaus_matches_derived
 assert_pure_kernel graphene_qhe_no_nu1_and_berry_pi_matches_derived
 assert_pure_kernel gqhe_w7_hall_conductance_spacing_matches_derived
 assert_pure_kernel gqhe_w7_bilayer_exclusion_and_sdh_phase_matches_derived
+assert_pure_kernel gqhe_w12_plateau_step_drops_and_harmonic_linearity_matches_derived
+assert_pure_kernel gqhe_w12_harmonic_sum_rule_and_berry_half_integer_matches_derived
 
 end PhysProof
 

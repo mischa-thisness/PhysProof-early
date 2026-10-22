@@ -893,11 +893,143 @@ local elab "assert_pure_kernel " id:ident : command => do
   if !nonStd.isEmpty then
     throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
 
+/-! ## Session 990: Fractional shadow deviation, unlensed horizon exclusion, and exact rational squared-shadow identity derived bridges -/
+
+/-- **Unlensed Schwarzschild event-horizon angular diameter** `2 R_s = 4 θ_g` (in `μas`),
+    without photon-sphere gravitational lensing. -/
+noncomputable def bhshad_w12_unlensedHorizonDiameter (theta_g : ℝ) : ℝ :=
+  4 * theta_g
+
+/-- **Fractional ring-diameter deviation from the zero-spin Kerr shadow prediction**
+    `δ = (d_obs - 2√27 θ_g) / (2√27 θ_g)`. -/
+noncomputable def bhshad_w12_fractionalShadowDeviation (d_obs theta_g : ℝ) : ℝ :=
+  (d_obs - bhshad_w7_kerrRingPrediction theta_g) / bhshad_w7_kerrRingPrediction theta_g
+
+/-- **Squared Kerr shadow angular diameter** `d_sh²(θ_g) = (2√27 θ_g)² = 108 θ_g²` (in `μas²`). -/
+noncomputable def bhshad_w12_squaredShadowDiameter_uas2 (theta_g : ℝ) : ℝ :=
+  (bhshad_w7_kerrRingPrediction theta_g) ^ 2
+
+/-- **EHT fractional shadow deviation & unlensed event-horizon exclusion derived bridge
+    (`bhshad_w12_fractional_deviation_and_unlensed_horizon_exclusion_matches_derived`):**
+    1. The unlensed horizon diameters `bhshad_w12_unlensedHorizonDiameter (m87_theta_g : ℝ) = 15.2 μas`
+       and `bhshad_w12_unlensedHorizonDiameter (sgra_theta_g : ℝ) = 20.5 μas` are both excluded from
+       their respective 1σ EHT ring intervals (`[39, 45] μas` and `[49.5, 54.1] μas`);
+    2. For every `theta_g ≠ 0`, the lensing magnification factor over the unlensed horizon diameter is
+       `bhshad_w7_kerrRingPrediction theta_g / bhshad_w12_unlensedHorizonDiameter theta_g = Real.sqrt 27 / 2`;
+    3. At the central EHT ring measurements, the fractional deviations satisfy
+       `|bhshad_w12_fractionalShadowDeviation 42 3.8| ≤ 7 / 100` (`≤ 7%`) and
+       `|bhshad_w12_fractionalShadowDeviation 51.8 5.125| ≤ 3 / 100` (`≤ 3%`);
+    4. All three `TestablePrediction` instances (`EHTM872019Test`, `EHTSgrA2022Test`,
+       `KerrShadowCoeffTest`) satisfy `TestablePrediction.isConsistent`. -/
+theorem bhshad_w12_fractional_deviation_and_unlensed_horizon_exclusion_matches_derived :
+    bhshad_w12_unlensedHorizonDiameter (m87_theta_g : ℝ) = 152 / 10 ∧
+    bhshad_w12_unlensedHorizonDiameter (m87_theta_g : ℝ) ∉
+      eht_m87_2019_ring_diameter_uas.interval ∧
+    bhshad_w12_unlensedHorizonDiameter (sgra_theta_g : ℝ) = 41 / 2 ∧
+    bhshad_w12_unlensedHorizonDiameter (sgra_theta_g : ℝ) ∉
+      eht_sgr_a_2022_ring_diameter_uas.interval ∧
+    (∀ theta_g : ℝ, theta_g ≠ 0 →
+      bhshad_w7_kerrRingPrediction theta_g / bhshad_w12_unlensedHorizonDiameter theta_g =
+        Real.sqrt 27 / 2) ∧
+    |bhshad_w12_fractionalShadowDeviation
+      (eht_m87_2019_ring_diameter_uas.value : ℝ) (m87_theta_g : ℝ)| ≤ 7 / 100 ∧
+    |bhshad_w12_fractionalShadowDeviation
+      (eht_sgr_a_2022_ring_diameter_uas.value : ℝ) (sgra_theta_g : ℝ)| ≤ 3 / 100 ∧
+    TestablePrediction.isConsistent (alpha := EHTM872019Test) ∧
+    TestablePrediction.isConsistent (alpha := EHTSgrA2022Test) ∧
+    TestablePrediction.isConsistent (alpha := KerrShadowCoefficientTest) := by
+  have h1 : (519 / 100 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2 : Real.sqrt 27 < 520 / 100 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    ehtM872019Test_consistent, ehtSgrA2022Test_consistent, kerrShadowCoefficientTest_consistent⟩
+  · unfold bhshad_w12_unlensedHorizonDiameter
+    simp [m87_theta_g]; norm_num
+  · unfold bhshad_w12_unlensedHorizonDiameter
+    simp only [m87_theta_g, Measurement.interval, eht_m87_2019_ring_diameter_uas, Set.mem_Icc]
+    rintro ⟨hlo, _⟩; norm_num at hlo
+  · unfold bhshad_w12_unlensedHorizonDiameter
+    simp [sgra_theta_g]; norm_num
+  · unfold bhshad_w12_unlensedHorizonDiameter
+    simp only [sgra_theta_g, Measurement.interval, eht_sgr_a_2022_ring_diameter_uas, Set.mem_Icc]
+    rintro ⟨hlo, _⟩; norm_num at hlo
+  · intro theta_g hne
+    unfold bhshad_w7_kerrRingPrediction bhshad_w7_shadowDiameterCoeff
+      bhshad_w7_bardeenCriticalImpact bhshad_w12_unlensedHorizonDiameter
+    field_simp [hne]
+    ring
+  · unfold bhshad_w12_fractionalShadowDeviation bhshad_w7_kerrRingPrediction
+      bhshad_w7_shadowDiameterCoeff bhshad_w7_bardeenCriticalImpact
+    simp only [eht_m87_2019_ring_diameter_uas, m87_theta_g]
+    push_cast
+    have hden : (0 : ℝ) < 2 * Real.sqrt 27 * (38 / 10) := by linarith [h1]
+    rw [abs_le]
+    constructor
+    · rw [le_div_iff₀ hden]; linarith [h1, h2]
+    · rw [div_le_iff₀ hden]; linarith [h1, h2]
+  · unfold bhshad_w12_fractionalShadowDeviation bhshad_w7_kerrRingPrediction
+      bhshad_w7_shadowDiameterCoeff bhshad_w7_bardeenCriticalImpact
+    simp only [eht_sgr_a_2022_ring_diameter_uas, sgra_theta_g]
+    push_cast
+    have hden : (0 : ℝ) < 2 * Real.sqrt 27 * (5125 / 1000) := by linarith [h1]
+    rw [abs_le]
+    constructor
+    · rw [le_div_iff₀ hden]; linarith [h1, h2]
+    · rw [div_le_iff₀ hden]; linarith [h1, h2]
+
+/-- **Exact rational squared shadow diameter (`d_sh² = 108 θ_g²`) & 1σ squared-ring enclosure derived bridge
+    (`bhshad_w12_squared_shadow_diameter_exact_rational_matches_derived`):**
+    1. Because `(2√27)² = 108`, for every `theta_g : ℝ`,
+       `bhshad_w12_squaredShadowDiameter_uas2 theta_g = 108 * theta_g ^ 2` (eliminating `√27` exactly);
+    2. For M87\* (`θ_g = 3.8 μas`), `bhshad_w12_squaredShadowDiameter_uas2 (m87_theta_g : ℝ) = 38988 / 25`
+       (`1559.52 μas²`), which lies strictly inside `[39 ^ 2, 45 ^ 2] = [1521, 2025] μas²`;
+    3. For Sgr A\* (`θ_g = 5.125 μas`), `bhshad_w12_squaredShadowDiameter_uas2 (sgra_theta_g : ℝ) = 45387 / 16`
+       (`2836.6875 μas²`), which lies strictly inside `[49.5 ^ 2, 54.1 ^ 2] = [2450.25, 2926.81] μas²`;
+    4. Both `EHTM872019Test` and `EHTSgrA2022Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem bhshad_w12_squared_shadow_diameter_exact_rational_matches_derived :
+    (∀ theta_g : ℝ, bhshad_w12_squaredShadowDiameter_uas2 theta_g = 108 * theta_g ^ 2) ∧
+    bhshad_w12_squaredShadowDiameter_uas2 (m87_theta_g : ℝ) = 38988 / 25 ∧
+    bhshad_w12_squaredShadowDiameter_uas2 (m87_theta_g : ℝ) ∈
+      Set.Icc ((39 : ℝ) ^ 2) ((45 : ℝ) ^ 2) ∧
+    bhshad_w12_squaredShadowDiameter_uas2 (sgra_theta_g : ℝ) = 45387 / 16 ∧
+    bhshad_w12_squaredShadowDiameter_uas2 (sgra_theta_g : ℝ) ∈
+      Set.Icc ((495 / 10 : ℝ) ^ 2) ((541 / 10 : ℝ) ^ 2) ∧
+    TestablePrediction.isConsistent (alpha := EHTM872019Test) ∧
+    TestablePrediction.isConsistent (alpha := EHTSgrA2022Test) := by
+  have h108 : ∀ theta_g : ℝ, bhshad_w12_squaredShadowDiameter_uas2 theta_g = 108 * theta_g ^ 2 := by
+    intro theta_g
+    unfold bhshad_w12_squaredShadowDiameter_uas2 bhshad_w7_kerrRingPrediction
+      bhshad_w7_shadowDiameterCoeff bhshad_w7_bardeenCriticalImpact
+    have hsq : Real.sqrt 27 ^ 2 = 27 := Real.sq_sqrt (by norm_num)
+    calc
+      (2 * Real.sqrt 27 * theta_g) ^ 2 = 4 * Real.sqrt 27 ^ 2 * theta_g ^ 2 := by ring
+      _ = 108 * theta_g ^ 2 := by rw [hsq]; ring
+  refine ⟨h108, ?_, ?_, ?_, ?_, ehtM872019Test_consistent, ehtSgrA2022Test_consistent⟩
+  · rw [h108]; simp [m87_theta_g]; norm_num
+  · rw [h108]; simp only [m87_theta_g, Set.mem_Icc]; push_cast; constructor <;> norm_num
+  · rw [h108]; simp [sgra_theta_g]; norm_num
+  · rw [h108]; simp only [sgra_theta_g, Set.mem_Icc]; push_cast; constructor <;> norm_num
+
+example : bhshad_w12_squaredShadowDiameter_uas2 (m87_theta_g : ℝ) = 38988 / 25 :=
+  bhshad_w12_squared_shadow_diameter_exact_rational_matches_derived.2.1
+
+example : bhshad_w12_squaredShadowDiameter_uas2 (sgra_theta_g : ℝ) = 45387 / 16 :=
+  bhshad_w12_squared_shadow_diameter_exact_rational_matches_derived.2.2.2.1
+
+#check bhshad_w12_unlensedHorizonDiameter
+#check bhshad_w12_fractionalShadowDeviation
+#check bhshad_w12_squaredShadowDiameter_uas2
+#check bhshad_w12_fractional_deviation_and_unlensed_horizon_exclusion_matches_derived
+#check bhshad_w12_squared_shadow_diameter_exact_rational_matches_derived
+
 assert_pure_kernel kerr_shadow_coefficient_matches_derived
 assert_pure_kernel bh_shadow_m87_thetag_band_matches_derived
 assert_pure_kernel bh_shadow_sgra_thetag_co_lock_matches_derived
 assert_pure_kernel bhshad_w7_bardeen_impact_and_m87_scale_matches_derived
 assert_pure_kernel bhshad_w7_sgra_thetag_sweep_and_nesting_matches_derived
+assert_pure_kernel bhshad_w12_fractional_deviation_and_unlensed_horizon_exclusion_matches_derived
+assert_pure_kernel bhshad_w12_squared_shadow_diameter_exact_rational_matches_derived
 
 end PhysProof
 

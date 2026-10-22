@@ -705,11 +705,128 @@ local elab "assert_pure_kernel " id:ident : command => do
   if !nonStd.isEmpty then
     throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
 
+/-! ## Session 990: M87* shadow-to-mass inversion and photon-sphere √3 lensing / Sgr A*–M87* separation derived bridges -/
+
+/-- **Kerr-inferred M87\* black-hole mass** (in `10⁹ M_⊙`) from a shadow diameter `d_sh` (in `μas`)
+    at the EHT distance calibration (`6.5 × 10⁹ M_⊙` at `θ_g = 3.8 μas`). -/
+noncomputable def bh_w12_m87InferredMassFromShadow_1e9Msun (d_sh : ℝ) : ℝ :=
+  (65 / 38 : ℝ) * bh_w7_inferredThetaG d_sh
+
+/-- **M87\* shadow-to-mass inversion & 1σ mass-interval agreement derived bridge
+    (`bh_w12_m87_mass_inversion_and_interval_enclosure_matches_derived`):**
+    1. For every `M_9 : ℝ`, `bh_w12_m87InferredMassFromShadow_1e9Msun` is the exact left inverse of
+       the composed map `bh_val_kerrShadowDiameter ∘ bh_w7_m87ThetaGFromMass`;
+    2. Across the 1σ M87\* shadow interval `d ∈ m87_shadow_diameter.interval` (`[39, 45] μas`),
+       `bh_w12_m87InferredMassFromShadow_1e9Msun d` lies in `[6.4, 7.5] × 10⁹ M_⊙`, inside
+       `TestablePrediction.theoreticalBound (alpha := M87MassTest)` (`[4, 10]`);
+    3. At the central EHT shadow diameter `m87_shadow_diameter.value = 42 μas`, the inferred mass
+       lies inside `m87_bh_mass.interval` (`6.5 ± 0.7 = [5.8, 7.2] × 10⁹ M_⊙`);
+    4. Both `M87ShadowTest` and `M87MassTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem bh_w12_m87_mass_inversion_and_interval_enclosure_matches_derived :
+    (∀ M_9 : ℝ,
+      bh_w12_m87InferredMassFromShadow_1e9Msun
+        (bh_val_kerrShadowDiameter (bh_w7_m87ThetaGFromMass M_9)) = M_9) ∧
+    (∀ d ∈ m87_shadow_diameter.interval,
+      bh_w12_m87InferredMassFromShadow_1e9Msun d ∈ Set.Icc (64 / 10 : ℝ) (75 / 10)) ∧
+    Set.Icc (64 / 10 : ℝ) (75 / 10) ⊆
+      TestablePrediction.theoreticalBound (alpha := M87MassTest) ∧
+    bh_w12_m87InferredMassFromShadow_1e9Msun (m87_shadow_diameter.value : ℝ) ∈
+      m87_bh_mass.interval ∧
+    TestablePrediction.isConsistent (alpha := M87ShadowTest) ∧
+    TestablePrediction.isConsistent (alpha := M87MassTest) := by
+  have h1 : (519 / 100 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2 : Real.sqrt 27 < 520 / 100 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hpos : (0 : ℝ) < 2 * Real.sqrt 27 := by linarith [h1]
+  refine ⟨?_, ?_, ?_, ?_, m87ShadowTest_consistent,
+    m87MassTest_consistent_with_estimate_bracket⟩
+  · intro M_9
+    unfold bh_w12_m87InferredMassFromShadow_1e9Msun bh_w7_inferredThetaG
+      bh_val_kerrShadowDiameter bh_w7_m87ThetaGFromMass
+    rw [mul_div_cancel_left₀ ((38 / 65 : ℝ) * M_9) (ne_of_gt hpos)]
+    ring
+  · intro d hd
+    simp only [Measurement.interval, m87_shadow_diameter,
+      bh_w12_m87InferredMassFromShadow_1e9Msun, bh_w7_inferredThetaG, Set.mem_Icc] at hd ⊢
+    push_cast at hd
+    rw [mul_div_assoc']
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [hd.1, h2]
+    · rw [div_le_iff₀ hpos]; linarith [hd.2, h1]
+  · intro x hx
+    change x ∈ Set.Icc (4 : ℝ) 10
+    rw [Set.mem_Icc] at hx ⊢
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  · simp only [Measurement.interval, m87_bh_mass, m87_shadow_diameter,
+      bh_w12_m87InferredMassFromShadow_1e9Msun, bh_w7_inferredThetaG, Set.mem_Icc]
+    push_cast
+    rw [mul_div_assoc']
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [h2]
+    · rw [div_le_iff₀ hpos]; linarith [h1]
+
+/-- **Photon-sphere `√3` gravitational lensing factor & Sgr A\*–M87\* 1σ disjointness derived bridge
+    (`bh_w12_photon_sphere_lensing_factor_and_sgra_m87_separation_matches_derived`):**
+    1. For every `theta_g ≠ 0`, the ratio of lensed shadow radius to unlensed photon-sphere radius
+       satisfies `bh_w7_shadowRadius theta_g / bh_w7_photonSphereRadius theta_g = Real.sqrt 3`,
+       with square equal to `3`;
+    2. Without the `√3` gravitational-lensing amplification, the unlensed photon-sphere diameters
+       `2 * bh_w7_photonSphereRadius (bh_val_m87_theta_g : ℝ) = 22.8 μas` and
+       `2 * bh_w7_photonSphereRadius (sgra_theta_g : ℝ) = 30.75 μas` both fall outside
+       `m87_shadow_diameter.interval` and `sgra_shadow_diameter.interval`;
+    3. `m87_shadow_diameter` and `sgra_shadow_diameter` are 1σ-disjoint (`Measurement.disjointFrom`),
+       with `d_sgra - d_m87 ∈ [4.5, 15.1] μas` across their 1σ intervals;
+    4. Both `M87ShadowTest` and `SgrAShadowTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem bh_w12_photon_sphere_lensing_factor_and_sgra_m87_separation_matches_derived :
+    (∀ theta_g : ℝ, theta_g ≠ 0 →
+      bh_w7_shadowRadius theta_g / bh_w7_photonSphereRadius theta_g = Real.sqrt 3) ∧
+    Real.sqrt 3 ^ 2 = 3 ∧
+    2 * bh_w7_photonSphereRadius (bh_val_m87_theta_g : ℝ) ∉ m87_shadow_diameter.interval ∧
+    2 * bh_w7_photonSphereRadius (sgra_theta_g : ℝ) ∉ sgra_shadow_diameter.interval ∧
+    m87_shadow_diameter.disjointFrom sgra_shadow_diameter ∧
+    (∀ d_m87 ∈ m87_shadow_diameter.interval, ∀ d_sgra ∈ sgra_shadow_diameter.interval,
+      d_sgra - d_m87 ∈ Set.Icc (45 / 10 : ℝ) (151 / 10)) ∧
+    TestablePrediction.isConsistent (alpha := M87ShadowTest) ∧
+    TestablePrediction.isConsistent (alpha := SgrAShadowTest) := by
+  refine ⟨?_, Real.sq_sqrt (by norm_num), ?_, ?_, ?_, ?_,
+    m87ShadowTest_consistent, sgrAShadowTest_consistent⟩
+  · intro theta_g hne
+    unfold bh_w7_shadowRadius bh_w7_photonSphereRadius
+    have h3 : (3 * theta_g) ≠ 0 := mul_ne_zero (by norm_num) hne
+    exact mul_div_cancel_right₀ (Real.sqrt 3) h3
+  · unfold bh_w7_photonSphereRadius
+    simp only [bh_val_m87_theta_g, Measurement.interval, m87_shadow_diameter, Set.mem_Icc]
+    rintro ⟨hlo, _⟩; norm_num at hlo
+  · unfold bh_w7_photonSphereRadius
+    simp only [sgra_theta_g, Measurement.interval, sgra_shadow_diameter, Set.mem_Icc]
+    rintro ⟨hlo, _⟩; norm_num at hlo
+  · exact Measurement.disjointFrom_of_upper_lt_lower m87_shadow_diameter sgra_shadow_diameter
+      (by simp [m87_shadow_diameter, sgra_shadow_diameter]; norm_num)
+  · intro d_m87 hm d_sgra hs
+    simp only [Measurement.interval, m87_shadow_diameter, sgra_shadow_diameter,
+      Set.mem_Icc] at hm hs ⊢
+    push_cast at hm hs
+    constructor <;> linarith [hm.1, hm.2, hs.1, hs.2]
+
+example : bh_w12_m87InferredMassFromShadow_1e9Msun
+    (bh_val_kerrShadowDiameter (bh_w7_m87ThetaGFromMass 6.5)) = 6.5 :=
+  bh_w12_m87_mass_inversion_and_interval_enclosure_matches_derived.1 6.5
+
+example : m87_shadow_diameter.disjointFrom sgra_shadow_diameter :=
+  bh_w12_photon_sphere_lensing_factor_and_sgra_m87_separation_matches_derived.2.2.2.2.1
+
+#check bh_w12_m87InferredMassFromShadow_1e9Msun
+#check bh_w12_m87_mass_inversion_and_interval_enclosure_matches_derived
+#check bh_w12_photon_sphere_lensing_factor_and_sgra_m87_separation_matches_derived
+
 assert_pure_kernel sgra_kerr_diameter_matches_derived
 assert_pure_kernel bh_val_m87_kerr_diameter_matches_derived
 assert_pure_kernel bh_val_combined_kerr_scaling_matches_derived
 assert_pure_kernel bh_w7_photon_sphere_inferred_thetag_matches_derived
 assert_pure_kernel bh_w7_mass_to_thetag_and_cross_scale_ratio_matches_derived
+assert_pure_kernel bh_w12_m87_mass_inversion_and_interval_enclosure_matches_derived
+assert_pure_kernel bh_w12_photon_sphere_lensing_factor_and_sgra_m87_separation_matches_derived
 
 end PhysProof
 

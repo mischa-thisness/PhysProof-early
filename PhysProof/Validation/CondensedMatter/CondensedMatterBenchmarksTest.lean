@@ -722,11 +722,120 @@ local elab "assert_pure_kernel " id:ident : command => do
   if !nonStd.isEmpty then
     throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
 
+/-! ## Session 990: Landauer conductance quantum duality and BCS quasiparticle / Sn–Al mean derived bridges -/
+
+/-- **Spin-degenerate Landauer conductance quantum** `G_0 = 2e²/h = 2 / R_K` (in siemens). -/
+noncomputable def cmbench_w12_elementaryConductanceQuantum_S : ℝ :=
+  2 / vonKlitzingConstantOhm
+
+/-- **Single-quasiparticle BCS weak-coupling ratio** `Δ(0) / (k_B T_c) = bcsGapRatio / 2 = π e^{-γ_E}`. -/
+noncomputable def cmbench_w12_bcsSingleQuasiparticleRatio : ℝ :=
+  bcsGapRatio / 2
+
+/-- **Unweighted sample mean of the tin and aluminum tunneling gap ratios**
+    `(3.46 + 3.40) / 2 = 3.43`. -/
+noncomputable def cmbench_w12_bcsMeanTinAlRatio : ℝ :=
+  ((bcs_ratio_tin.value : ℝ) + (bcs_ratio_aluminum.value : ℝ)) / 2
+
+/-- **Landauer conductance quantum (`G_0 = 2/R_K`) & SI Josephson–von Klitzing duality derived bridge
+    (`cmbench_w12_conductance_quantum_and_si_duality_matches_derived`):**
+    1. The Landauer conductance quantum `cmbench_w12_elementaryConductanceQuantum_S = 2 / vonKlitzingConstantOhm`
+       satisfies the reciprocity identity `cmbench_w12_elementaryConductanceQuantum_S * vonKlitzingConstantOhm = 2`;
+    2. It equals the exact SI rational `(2 * 1602176634 ^ 2 : ℝ) / (662607015 * 10 ^ 14)` and lies in the
+       10-digit bracket `[7.74809 × 10⁻⁵, 7.74810 × 10⁻⁵] S`;
+    3. The ratio `josephsonConstantGHzPerVolt / vonKlitzingConstantOhm` equals
+       `(2 * 1602176634 ^ 3 : ℝ) / (662607015 ^ 2 * 10 ^ 9)` and lies in `[18.7348, 18.7349]`;
+    4. Both `JosephsonKJTest` and `VonKlitzingRKTest` satisfy `TestablePrediction.isConsistent`,
+       and the pre-2019 CODATA value `483597.8525 GHz/V` is excluded from `JosephsonKJTest`. -/
+theorem cmbench_w12_conductance_quantum_and_si_duality_matches_derived :
+    cmbench_w12_elementaryConductanceQuantum_S * vonKlitzingConstantOhm = 2 ∧
+    cmbench_w12_elementaryConductanceQuantum_S =
+      (2 * 1602176634 ^ 2 : ℝ) / (662607015 * 10 ^ 14) ∧
+    cmbench_w12_elementaryConductanceQuantum_S ∈
+      Set.Icc (774809 / 10 ^ 10 : ℝ) (774810 / 10 ^ 10) ∧
+    josephsonConstantGHzPerVolt / vonKlitzingConstantOhm ∈
+      Set.Icc (187348 / 10000 : ℝ) (187349 / 10000) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonKJTest) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzingRKTest) ∧
+    (4835978525 / 10000 : ℝ) ∉
+      TestablePrediction.theoreticalBound (alpha := JosephsonKJTest) := by
+  refine ⟨?_, ?_, ?_, ?_, josephsonKJTest_consistent, vonKlitzingRKTest_consistent,
+    pre2019_KJ_excluded⟩
+  · unfold cmbench_w12_elementaryConductanceQuantum_S vonKlitzingConstantOhm
+    norm_num
+  · unfold cmbench_w12_elementaryConductanceQuantum_S vonKlitzingConstantOhm
+    norm_num
+  · unfold cmbench_w12_elementaryConductanceQuantum_S vonKlitzingConstantOhm
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold josephsonConstantGHzPerVolt vonKlitzingConstantOhm
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- **Single-quasiparticle BCS ratio (`Δ(0)/(k_B T_c) = π e^{-γ_E}`) & Sn–Al mean consistency derived bridge
+    (`cmbench_w12_bcs_quasiparticle_and_tin_al_mean_matches_derived`):**
+    1. `2 * cmbench_w12_bcsSingleQuasiparticleRatio = bcsGapRatio` and
+       `cmbench_w12_bcsSingleQuasiparticleRatio * Real.exp Real.eulerMascheroniConstant = Real.pi`;
+    2. `cmbench_w12_bcsSingleQuasiparticleRatio` lies in `[1.76, 1.77]`;
+    3. The Sn–Al sample mean `cmbench_w12_bcsMeanTinAlRatio = 343 / 100` lies in the weak-coupling
+       band `Set.Icc (3 : ℝ) 4` and within `11 / 100` of the exact `bcsGapRatio`;
+    4. The Sn and Al 1σ intervals share `346 / 100 ∈ bcs_ratio_tin.interval ∩ bcs_ratio_aluminum.interval`,
+       and both `BCSRatioTinTest` and `BCSRatioAluminumTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem cmbench_w12_bcs_quasiparticle_and_tin_al_mean_matches_derived :
+    2 * cmbench_w12_bcsSingleQuasiparticleRatio = bcsGapRatio ∧
+    cmbench_w12_bcsSingleQuasiparticleRatio * Real.exp Real.eulerMascheroniConstant = Real.pi ∧
+    cmbench_w12_bcsSingleQuasiparticleRatio ∈ Set.Icc (176 / 100 : ℝ) (177 / 100) ∧
+    cmbench_w12_bcsMeanTinAlRatio = 343 / 100 ∧
+    |bcsGapRatio - cmbench_w12_bcsMeanTinAlRatio| ≤ 11 / 100 ∧
+    (346 / 100 : ℝ) ∈ bcs_ratio_tin.interval ∧
+    (346 / 100 : ℝ) ∈ bcs_ratio_aluminum.interval ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioTinTest) ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioAluminumTest) := by
+  have hmul := bcsGapRatio_mul_exp_eulerMascheroni
+  have hbcs := bcsGapRatio_mem_precise_band
+  rw [Set.mem_Icc] at hbcs
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, bcsRatioTinTest_consistent, bcsRatioAluminumTest_consistent⟩
+  · unfold cmbench_w12_bcsSingleQuasiparticleRatio
+    ring
+  · unfold cmbench_w12_bcsSingleQuasiparticleRatio
+    linarith [hmul]
+  · unfold cmbench_w12_bcsSingleQuasiparticleRatio
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hbcs.1, hbcs.2]
+  · unfold cmbench_w12_bcsMeanTinAlRatio
+    simp only [bcs_ratio_tin, bcs_ratio_aluminum]
+    norm_num
+  · unfold cmbench_w12_bcsMeanTinAlRatio
+    simp only [bcs_ratio_tin, bcs_ratio_aluminum]
+    push_cast
+    rw [abs_le]
+    constructor <;> linarith [hbcs.1, hbcs.2]
+  · simp only [Measurement.interval, bcs_ratio_tin, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · simp only [Measurement.interval, bcs_ratio_aluminum, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+
+example : cmbench_w12_elementaryConductanceQuantum_S * vonKlitzingConstantOhm = 2 :=
+  cmbench_w12_conductance_quantum_and_si_duality_matches_derived.1
+
+example : 2 * cmbench_w12_bcsSingleQuasiparticleRatio = bcsGapRatio :=
+  cmbench_w12_bcs_quasiparticle_and_tin_al_mean_matches_derived.1
+
+#check cmbench_w12_elementaryConductanceQuantum_S
+#check cmbench_w12_bcsSingleQuasiparticleRatio
+#check cmbench_w12_bcsMeanTinAlRatio
+#check cmbench_w12_conductance_quantum_and_si_duality_matches_derived
+#check cmbench_w12_bcs_quasiparticle_and_tin_al_mean_matches_derived
+
 assert_pure_kernel bcs_weak_coupling_band_matches_derived
 assert_pure_kernel josephson_KJ_band_matches_derived
 assert_pure_kernel von_klitzing_RK_band_matches_derived
 assert_pure_kernel cmbench_w7_quantum_metrology_triangle_matches_derived
 assert_pure_kernel cmbench_w7_bcs_tin_al_precise_enclosure_matches_derived
+assert_pure_kernel cmbench_w12_conductance_quantum_and_si_duality_matches_derived
+assert_pure_kernel cmbench_w12_bcs_quasiparticle_and_tin_al_mean_matches_derived
 
 end PhysProof
 

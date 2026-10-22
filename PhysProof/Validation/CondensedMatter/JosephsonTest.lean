@@ -858,11 +858,119 @@ local elab "assert_pure_kernel " id:ident : command => do
   if !nonStd.isEmpty then
     throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
 
+/-! ## Session 990: AC Josephson frequency inversion, 1e step exclusion, and CGPM-1988 / SI-2019 offset derived bridges -/
+
+/-- **AC Josephson oscillation frequency** `f(V) = K_J · V / 10⁶` (in GHz) driven by a DC voltage
+    `V` (in microvolts). -/
+noncomputable def jos_w12_acFrequencyFromVoltage_GHz (V_uV : ℝ) : ℝ :=
+  V_uV * josephsonConstantGHzPerVolt / 10 ^ 6
+
+/-- **Hypothetical single-electron (`1e`, unpaired) 10 GHz step voltage**
+    `V_{1e} = h f / e = 2 · shapiroStepMicroVolt` (in microvolts). -/
+noncomputable def jos_w12_singleElectronShapiroStep_uV : ℝ :=
+  2 * shapiroStepMicroVolt
+
+/-- **Exact shift from the 1988 CGPM conventional constant `K_{J-90} = 483597.9 GHz/V` to the
+    2019 SI derived constant `K_J = 2e/h`.** -/
+noncomputable def jos_w12_cgpmVsSi2019Offset_GHzPerV : ℝ :=
+  josephsonConstantGHzPerVolt - (josephson_cgpm_1988.value : ℝ)
+
+/-- **AC Josephson voltage-to-frequency inversion & unpaired `1e` step exclusion derived bridge
+    (`jos_w12_ac_frequency_inversion_and_1e_exclusion_matches_derived`):**
+    1. For every drive frequency `f_GHz : ℝ`, `jos_w12_acFrequencyFromVoltage_GHz` is the exact
+       left inverse of the fundamental Shapiro step map `jos_w7_shapiroHarmonicMicroVolt 1`:
+       `jos_w12_acFrequencyFromVoltage_GHz (jos_w7_shapiroHarmonicMicroVolt 1 f_GHz) = f_GHz`,
+       and `jos_w12_acFrequencyFromVoltage_GHz shapiroStepMicroVolt = 10`;
+    2. Across the 1σ measured 10 GHz Shapiro step interval `V ∈ shapiro_step_10ghz.interval`
+       (`20.7 ± 0.5 μV`), the inferred Josephson frequency `jos_w12_acFrequencyFromVoltage_GHz V`
+       lies in `[9.7, 10.3] GHz`;
+    3. The hypothetical unpaired `1e` step `jos_w12_singleElectronShapiroStep_uV = 2 * shapiroStepMicroVolt`
+       lies in `[41.35, 41.36] μV` and is excluded from `shapiro_step_10ghz.interval`;
+    4. Both `ShapiroStep10GHzTest` and `JosephsonSi2019Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem jos_w12_ac_frequency_inversion_and_1e_exclusion_matches_derived :
+    (∀ f_GHz : ℝ,
+      jos_w12_acFrequencyFromVoltage_GHz (jos_w7_shapiroHarmonicMicroVolt 1 f_GHz) = f_GHz) ∧
+    jos_w12_acFrequencyFromVoltage_GHz shapiroStepMicroVolt = 10 ∧
+    (∀ V ∈ shapiro_step_10ghz.interval,
+      jos_w12_acFrequencyFromVoltage_GHz V ∈ Set.Icc (97 / 10 : ℝ) (103 / 10)) ∧
+    jos_w12_singleElectronShapiroStep_uV ∈ Set.Icc (4135 / 100 : ℝ) (4136 / 100) ∧
+    jos_w12_singleElectronShapiroStep_uV ∉ shapiro_step_10ghz.interval ∧
+    TestablePrediction.isConsistent (alpha := ShapiroStep10GHzTest) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonSi2019Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, shapiroStep10GHzTest_consistent, josephsonSi2019Test_consistent⟩
+  · intro f_GHz
+    unfold jos_w12_acFrequencyFromVoltage_GHz jos_w7_shapiroHarmonicMicroVolt
+      josephsonConstantGHzPerVolt
+    ring
+  · unfold jos_w12_acFrequencyFromVoltage_GHz shapiroStepMicroVolt
+      josephsonConstantGHzPerVolt fluxQuantumFemtoWeber
+    norm_num
+  · intro V hV
+    simp only [Measurement.interval, shapiro_step_10ghz, jos_w12_acFrequencyFromVoltage_GHz,
+      josephsonConstantGHzPerVolt, Set.mem_Icc] at hV ⊢
+    push_cast at hV
+    constructor <;> linarith [hV.1, hV.2]
+  · unfold jos_w12_singleElectronShapiroStep_uV shapiroStepMicroVolt fluxQuantumFemtoWeber
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold jos_w12_singleElectronShapiroStep_uV shapiroStepMicroVolt fluxQuantumFemtoWeber
+    simp only [Measurement.interval, shapiro_step_10ghz, Set.mem_Icc]
+    rintro ⟨_, hhi⟩
+    norm_num at hhi
+
+/-- **CGPM-1988 vs. SI-2019 Josephson shift & quantized flux–frequency product derived bridge
+    (`jos_w12_cgpm90_offset_and_flux_quantum_product_matches_derived`):**
+    1. The shift `jos_w12_cgpmVsSi2019Offset_GHzPerV` between the derived 2019 SI constant
+       `josephsonConstantGHzPerVolt` and the 1988 CGPM value `483597.9 GHz/V` lies in
+       `[-0.0516, -0.0515] GHz/V`, placing `josephsonConstantGHzPerVolt` inside
+       `josephson_cgpm_1988.interval` (`483597.9 ± 0.2 GHz/V`);
+    2. For every integer condensate winding `n : ℤ`, the product of the `n`-quantum fluxoid and
+       `josephsonConstantGHzPerVolt` satisfies
+       `jos_w7_quantizedFluxFemtoWeber n * josephsonConstantGHzPerVolt = (n : ℝ) * 10 ^ 6`;
+    3. Both `JosephsonCgpmTest` and `FluxQuantumDeaverFairbankTest` satisfy
+       `TestablePrediction.isConsistent`. -/
+theorem jos_w12_cgpm90_offset_and_flux_quantum_product_matches_derived :
+    jos_w12_cgpmVsSi2019Offset_GHzPerV ∈ Set.Icc (-516 / 10000 : ℝ) (-515 / 10000) ∧
+    josephsonConstantGHzPerVolt ∈ josephson_cgpm_1988.interval ∧
+    (∀ n : ℤ,
+      jos_w7_quantizedFluxFemtoWeber n * josephsonConstantGHzPerVolt = (n : ℝ) * 10 ^ 6) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonCgpmTest) ∧
+    TestablePrediction.isConsistent (alpha := FluxQuantumDeaverFairbankTest) := by
+  refine ⟨?_, ?_, ?_, josephsonCgpmTest_consistent, fluxQuantumDeaverFairbankTest_consistent⟩
+  · unfold jos_w12_cgpmVsSi2019Offset_GHzPerV josephsonConstantGHzPerVolt
+    simp only [josephson_cgpm_1988, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · unfold josephsonConstantGHzPerVolt
+    simp only [Measurement.interval, josephson_cgpm_1988, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · intro n
+    unfold jos_w7_quantizedFluxFemtoWeber
+    calc
+      (n : ℝ) * fluxQuantumFemtoWeber * josephsonConstantGHzPerVolt
+        = (n : ℝ) * (josephsonConstantGHzPerVolt * fluxQuantumFemtoWeber) := by ring
+      _ = (n : ℝ) * 10 ^ 6 := by rw [josephsonConstant_mul_fluxQuantum]
+
+example : jos_w12_acFrequencyFromVoltage_GHz shapiroStepMicroVolt = 10 :=
+  jos_w12_ac_frequency_inversion_and_1e_exclusion_matches_derived.2.1
+
+example : josephsonConstantGHzPerVolt ∈ josephson_cgpm_1988.interval :=
+  jos_w12_cgpm90_offset_and_flux_quantum_product_matches_derived.2.1
+
+#check jos_w12_acFrequencyFromVoltage_GHz
+#check jos_w12_singleElectronShapiroStep_uV
+#check jos_w12_cgpmVsSi2019Offset_GHzPerV
+#check jos_w12_ac_frequency_inversion_and_1e_exclusion_matches_derived
+#check jos_w12_cgpm90_offset_and_flux_quantum_product_matches_derived
+
 assert_pure_kernel josephson_constant_matches_derived
 assert_pure_kernel flux_quantum_matches_derived
 assert_pure_kernel shapiro_step_matches_derived
 assert_pure_kernel jos_w7_condensate_winding_and_reciprocal_matches_derived
 assert_pure_kernel jos_w7_ac_phase_and_shapiro_ladder_matches_derived
+assert_pure_kernel jos_w12_ac_frequency_inversion_and_1e_exclusion_matches_derived
+assert_pure_kernel jos_w12_cgpm90_offset_and_flux_quantum_product_matches_derived
 
 end PhysProof
 
