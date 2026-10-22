@@ -1,0 +1,44 @@
+{
+  "base": "cd9f673ae089ff001c0457acfecdafbd165461af",
+  "source": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+  "baseline_sha256": "637fcc2374ac53376403e06e30ffbbf68e6773ea13dc6f66d78ded8e90d6d32c",
+  "source_sha256": "233e55e76e39123748a9c910134b5aa727250f1efed538a2a38cf1298216ff86",
+  "whole_file_reversal_exact": true,
+  "draft_reconstructed_exact": true,
+  "constructor_bytes_unchanged": true,
+  "original_signatures_exact": {
+    "freeScalarField_poincareRep_axiom": {
+      "old": "(m : \u211d) (hm : 0 < m) :\n    PoincareCover \u2192 (ScalarFockSpace m hm \u2192L[\u2102] ScalarFockSpace m hm)",
+      "new": "(m : \u211d) (hm : 0 < m) :\n    PoincareCover \u2192 (ScalarFockSpace m hm \u2192L[\u2102] ScalarFockSpace m hm)"
+    },
+    "freeScalarField_vacuum_invariant_axiom": {
+      "old": "(m : \u211d) (hm : 0 < m) :\n    \u2200 (g : PoincareCover),\n      freeScalarField_poincareRep_axiom m hm g\n        (BoseFockSpace.vacuum (OneParticleSpace m hm)) =\n      BoseFockSpace.vacuum (OneParticleSpace m hm)",
+      "new": "(m : \u211d) (hm : 0 < m) :\n    \u2200 (g : PoincareCover),\n      freeScalarField_poincareRep_axiom m hm g\n        (BoseFockSpace.vacuum (OneParticleSpace m hm)) =\n      BoseFockSpace.vacuum (OneParticleSpace m hm)"
+    },
+    "freeScalarField_covariance_axiom": {
+      "old": "(m : \u211d) (hm : 0 < m) :\n    \u2200 (g : PoincareCover) (_\u03b1 : Unit) (f : SchwartzSpace4)\n      (x : ScalarFockSpace m hm), x \u2208 scalarFPDomain m hm \u2192\n      freeScalarField_poincareRep_axiom m hm g (segalFieldFn m hm f x) =\n      \u2211 _\u03b2 : Unit, (1 : \u2102) \u2022\n        segalFieldFn m hm (poincareActTestFn g f)\n          (freeScalarField_poincareRep_axiom m hm g x)",
+      "new": "(m : \u211d) (hm : 0 < m) :\n    \u2200 (g : PoincareCover) (_\u03b1 : Unit) (f : SchwartzSpace4)\n      (x : ScalarFockSpace m hm), x \u2208 scalarFPDomain m hm \u2192\n      freeScalarField_poincareRep_axiom m hm g (segalFieldFn m hm f x) =\n      \u2211 _\u03b2 : Unit, (1 : \u2102) \u2022\n        segalFieldFn m hm (poincareActTestFn g f)\n          (freeScalarField_poincareRep_axiom m hm g x)"
+    }
+  },
+  "before_axioms": [
+    "freeScalarField_poincareRep_axiom",
+    "freeScalarField_vacuum_invariant_axiom",
+    "freeScalarField_covariance_axiom",
+    "freeScalarField_jointSpectralMeasure_axiom",
+    "freeScalarField_spectralCondition_axiom",
+    "freeScalarField_locality_axiom"
+  ],
+  "after_axioms": [
+    "freeScalarField_jointSpectralMeasure_axiom",
+    "freeScalarField_spectralCondition_axiom",
+    "freeScalarField_locality_axiom"
+  ],
+  "removed_axioms": [
+    "freeScalarField_covariance_axiom",
+    "freeScalarField_poincareRep_axiom",
+    "freeScalarField_vacuum_invariant_axiom"
+  ],
+  "added_axioms": [],
+  "current_count": 3,
+  "note": "Exact reversal restores every other original source byte; the only authored proof replacements are the three named declarations. New helper/control/guard additions and current-status prose are explicitly enumerated in draft-record.json and finalization-edits.json."
+}
