@@ -163,12 +163,68 @@ theorem idcap_w4_capacity_entropy_and_shor_preskill_lock_matches_derived :
   · rw [Quantum.IdentityChannel.capacity_eq_one]
     rfl
 
+/-- **Wave 15 derived two- and three-qubit basis codebooks and finite-block converse slack lock.**
+    Connects `(basisCode 2).messages = 4 * holevo_qubit_bound.value`,
+    `(basisCode 3).messages = 8 * holevo_qubit_bound.value`, zero average error at `n = 2, 3`,
+    the two-qubit (`n = 2`) finite-block converse slack `(holevo_qubit_bound.value + 1/2) - capacity = 1/2`,
+    and `holevo_qubit_bound` 1σ consistency `[98/100, 102/100]`. -/
+theorem idcap_w15_two_three_qubit_basis_codes_and_converse_slack_matches_derived :
+    ((Quantum.IdentityChannel.basisCode 2).messages : ℝ) =
+      4 * (holevo_qubit_bound.value : ℝ) ∧
+    ((Quantum.IdentityChannel.basisCode 3).messages : ℝ) =
+      8 * (holevo_qubit_bound.value : ℝ) ∧
+    Quantum.IdentityChannel.averageError (Quantum.IdentityChannel.basisCode 2) = 0 ∧
+    Quantum.IdentityChannel.averageError (Quantum.IdentityChannel.basisCode 3) = 0 ∧
+    ((holevo_qubit_bound.value : ℝ) + 1 / (2 : ℝ)) -
+      Quantum.IdentityChannel.capacity = 1 / 2 ∧
+    holevo_qubit_bound.consistentWith (Set.Icc (98 / 100 : ℝ) (102 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := HolevoQubitTest) := by
+  refine ⟨?_, ?_, Quantum.IdentityChannel.basisCode_error 2,
+    Quantum.IdentityChannel.basisCode_error 3, ?_, ?_, holevoQubitTest_consistent⟩
+  · rw [holevo_qubit_bound_value]
+    simp [Quantum.IdentityChannel.basisCode]
+  · rw [holevo_qubit_bound_value]
+    simp [Quantum.IdentityChannel.basisCode]
+  · rw [holevo_qubit_bound_value, Quantum.IdentityChannel.capacity_eq_one]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [holevo_qubit_bound]
+    norm_num
+
+/-- **Wave 15 derived quantum state-measurement trace bound, basis-projection statehood, and
+    Micius QKD / superluminal rate offsets lock.** Connects
+    `Quantum.IdentityChannel.state_measurement_prob_le_trace` on codewords and POVM elements,
+    `Quantum.IdentityChannel.basisProjection_state`, the Micius QKD rate headroom below
+    `capacity` (`88 / 100`), the superluminal claim excess above `capacity` (`3 / 2`), and
+    `micius_qkd_rate_ratio` 1σ consistency `[9/100, 15/100]`. -/
+theorem idcap_w15_state_measurement_trace_and_qkd_headroom_matches_derived :
+    (∀ {n : ℕ} (C : Quantum.IdentityChannel.Code n) (a : Fin C.messages),
+      (C.decoding a * C.encoding a).trace.re ≤ (C.decoding a).trace.re) ∧
+    (∀ {n : ℕ} (a : Fin (2 ^ n)),
+      Quantum.IdentityChannel.IsState (Quantum.IdentityChannel.basisProjection a)) ∧
+    Quantum.IdentityChannel.capacity - (micius_qkd_rate_ratio.value : ℝ) = 88 / 100 ∧
+    (holevo_superluminal_claim.value : ℝ) - Quantum.IdentityChannel.capacity = 3 / 2 ∧
+    micius_qkd_rate_ratio.consistentWith (Set.Icc (9 / 100 : ℝ) (15 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := MiciusQKDTest) := by
+  refine ⟨fun C a => Quantum.IdentityChannel.state_measurement_prob_le_trace
+      (C.encoding_state a) (C.decoding_pos a),
+    fun a => Quantum.IdentityChannel.basisProjection_state a, ?_, ?_, ?_,
+    miciusQKDTest_consistent⟩
+  · rw [Quantum.IdentityChannel.capacity_eq_one]
+    norm_num [micius_qkd_rate_ratio]
+  · rw [Quantum.IdentityChannel.capacity_eq_one]
+    norm_num [holevo_superluminal_claim]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [micius_qkd_rate_ratio]
+
 #check holevo_identity_capacity_matches_derived
 #check holevo_achievable_rate_matches_derived
 #check idcap_w7_basis_code_and_log2_dim_matches_derived
 #check idcap_w7_finite_block_converse_and_falsifiers_matches_derived
 #check idcap_w4_code_dimension_and_messages_bound_matches_derived
 #check idcap_w4_capacity_entropy_and_shor_preskill_lock_matches_derived
+#check idcap_w15_two_three_qubit_basis_codes_and_converse_slack_matches_derived
+#check idcap_w15_state_measurement_trace_and_qkd_headroom_matches_derived
 example : ¬ Quantum.IdentityChannel.Achievable (holevo_superluminal_claim.value : ℝ) :=
   idcap_w7_finite_block_converse_and_falsifiers_matches_derived.2.2.1
 assert_pure_kernel holevo_identity_capacity_matches_derived
@@ -177,4 +233,6 @@ assert_pure_kernel idcap_w7_basis_code_and_log2_dim_matches_derived
 assert_pure_kernel idcap_w7_finite_block_converse_and_falsifiers_matches_derived
 assert_pure_kernel idcap_w4_code_dimension_and_messages_bound_matches_derived
 assert_pure_kernel idcap_w4_capacity_entropy_and_shor_preskill_lock_matches_derived
+assert_pure_kernel idcap_w15_two_three_qubit_basis_codes_and_converse_slack_matches_derived
+assert_pure_kernel idcap_w15_state_measurement_trace_and_qkd_headroom_matches_derived
 end PhysProof
