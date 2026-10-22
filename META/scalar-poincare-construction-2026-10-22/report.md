@@ -100,3 +100,12 @@ See `independent-review.json` and `validation.json`.
 
 This is a targeted worker build and submission. The parent integrator owns the
 combined full build, canonical catalogue/report refresh, main push and deploy.
+
+## Signed source binding
+
+Source checkpoint `1d906fb7d1b83458dae4f41c9347ac977da941f9` is signed and
+pushed. Its exact Git archive matches all 892 build04 inputs, as recorded in
+`commit-binding.json`. Normal hooks ran; the catalogue-drift hook warned and
+left `.sorry-db` unchanged for the integrator's canonical regeneration. This
+followup changes evidence only. Both independent reviews remain bound to the
+same frozen source and compiler log.
