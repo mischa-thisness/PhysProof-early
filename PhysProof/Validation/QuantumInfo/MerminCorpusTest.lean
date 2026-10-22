@@ -389,13 +389,82 @@ theorem mermin_corpus_mixture_gap_matches_derived :
 
 #check mermin_corpus_four_observable_product_matches_derived
 #check mermin_corpus_mixture_gap_matches_derived
+
+/-- **Derived four-observable joint measurability, involution squares, and classical refutations.**
+    Connects the pairwise commutativity (`XYY_YXY_commute`, ..., `YYX_XXX_commute`) and
+    dichotomic involution squares (`XYY_sq`, `YXY_sq`, `YYX_sq`, `XXX_sq`) of the four
+    three-qubit Mermin observables to the operator-norm sandwich `‖merminOp‖ ≤ 4 ∧ 4 ≤ ‖merminOp‖`
+    and the experimental refutations of the classical half-line `Set.Iic 2`. -/
+theorem mermin_corpus_joint_measurability_and_involution_matches_derived :
+    Commute Quantum.MerminGHZ.XYY Quantum.MerminGHZ.YXY ∧
+    Commute Quantum.MerminGHZ.XYY Quantum.MerminGHZ.YYX ∧
+    Commute Quantum.MerminGHZ.YXY Quantum.MerminGHZ.YYX ∧
+    Commute Quantum.MerminGHZ.XYY Quantum.MerminGHZ.XXX ∧
+    Commute Quantum.MerminGHZ.YXY Quantum.MerminGHZ.XXX ∧
+    Commute Quantum.MerminGHZ.YYX Quantum.MerminGHZ.XXX ∧
+    Quantum.MerminGHZ.XYY * Quantum.MerminGHZ.XYY = 1 ∧
+    Quantum.MerminGHZ.YXY * Quantum.MerminGHZ.YXY = 1 ∧
+    Quantum.MerminGHZ.YYX * Quantum.MerminGHZ.YYX = 1 ∧
+    Quantum.MerminGHZ.XXX * Quantum.MerminGHZ.XXX = 1 ∧
+    ‖Quantum.MerminGHZ.merminOp‖ ≤ 4 ∧
+    (4 : ℝ) ≤ ‖Quantum.MerminGHZ.merminOp‖ ∧
+    ¬ erven2014_mermin.consistentWith (Set.Iic 2) ∧
+    ¬ hamel2014_mermin.consistentWith (Set.Iic 2) :=
+  ⟨Quantum.MerminGHZ.XYY_YXY_commute,
+    Quantum.MerminGHZ.XYY_YYX_commute,
+    Quantum.MerminGHZ.YXY_YYX_commute,
+    Quantum.MerminGHZ.XYY_XXX_commute,
+    Quantum.MerminGHZ.YXY_XXX_commute,
+    Quantum.MerminGHZ.YYX_XXX_commute,
+    Quantum.MerminGHZ.XYY_sq,
+    Quantum.MerminGHZ.YXY_sq,
+    Quantum.MerminGHZ.YYX_sq,
+    Quantum.MerminGHZ.XXX_sq,
+    Quantum.MerminGHZ.norm_merminOp_le_four,
+    Quantum.MerminGHZ.four_le_norm_merminOp,
+    erven2014_mermin_refutes_classical,
+    hamel2014_mermin_refutes_classical⟩
+
+/-- **Derived signed finite-mixture bracket, factor-two quantum ceiling, and interval ordering.**
+    (1) for every finite probabilistic local model `m : FiniteMerminModel n`,
+    `-merminAllPlus.correlation ≤ m.correlation ∧ m.correlation ≤ merminAllPlus.correlation`;
+    (2) the derived quantum operator norm doubles the classical ceiling:
+    `‖merminOp‖ = 2 * merminAllPlus.correlation`;
+    (3) the 1σ upper edge of `erven2014_mermin` (`285/100`) lies strictly below the 1σ lower
+    edge of `hamel2014_mermin` (`294/100`), with both intervals contained in
+    `Set.Ioc merminAllPlus.correlation ‖merminOp‖`. -/
+theorem mermin_corpus_signed_mixture_bounds_and_ordering_matches_derived :
+    (∀ n (m : FiniteMerminModel n),
+      -merminAllPlus.correlation ≤ m.correlation ∧
+      m.correlation ≤ merminAllPlus.correlation) ∧
+    ‖Quantum.MerminGHZ.merminOp‖ = 2 * merminAllPlus.correlation ∧
+    (erven2014_mermin.value : ℝ) + erven2014_mermin.uncertainty <
+      (hamel2014_mermin.value : ℝ) - hamel2014_mermin.uncertainty ∧
+    ∀ d ∈ merminExpansionCorpus,
+      d.consistentWith (Set.Ioc merminAllPlus.correlation ‖Quantum.MerminGHZ.merminOp‖) := by
+  have hplus : merminAllPlus.correlation = 2 := by
+    norm_num [FiniteMerminModel.correlation, merminAllPlus]
+  refine ⟨?_, ?_, by norm_num [erven2014_mermin, hamel2014_mermin],
+    mermin_corpus_classical_ceiling_matches_derived.2.2.1⟩
+  · intro n m
+    rw [hplus]
+    exact ⟨m.neg_two_le_correlation, m.correlation_le_two⟩
+  · rw [Quantum.MerminGHZ.norm_merminOp_eq_four, hplus]
+    norm_num
+
+#check mermin_corpus_joint_measurability_and_involution_matches_derived
+#check mermin_corpus_signed_mixture_bounds_and_ordering_matches_derived
 assert_no_sorry mermin_corpus_ghz_eigenvalue_matches_derived
 assert_no_sorry mermin_corpus_classical_ceiling_matches_derived
 assert_no_sorry mermin_corpus_four_observable_product_matches_derived
 assert_no_sorry mermin_corpus_mixture_gap_matches_derived
+assert_no_sorry mermin_corpus_joint_measurability_and_involution_matches_derived
+assert_no_sorry mermin_corpus_signed_mixture_bounds_and_ordering_matches_derived
 assert_pure_kernel mermin_corpus_ghz_eigenvalue_matches_derived
 assert_pure_kernel mermin_corpus_classical_ceiling_matches_derived
 assert_pure_kernel mermin_corpus_four_observable_product_matches_derived
 assert_pure_kernel mermin_corpus_mixture_gap_matches_derived
+assert_pure_kernel mermin_corpus_joint_measurability_and_involution_matches_derived
+assert_pure_kernel mermin_corpus_signed_mixture_bounds_and_ordering_matches_derived
 
 end PhysProof

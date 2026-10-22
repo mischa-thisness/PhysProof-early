@@ -251,13 +251,81 @@ theorem chsh_pred_critical_radius_exclusion_matches_derived :
 #check chsh_pred_loophole_free_endpoints_matches_derived
 #check chsh_pred_critical_radius_exclusion_matches_derived
 
+/-- **Derived critical-radius LHV floor and Landau-square ceiling across the 10-experiment corpus.**
+    At the critical uncertainty multiplier `k = 35 / 18`:
+    (1) `‖chshOp‖ ^ 2 = 8`;
+    (2) for every `model : LocalHiddenVariableModel` and every `m ∈ chshPredictionCorpus`,
+    `model.correlation 0 0 + model.correlation 0 1 + model.correlation 1 0 - model.correlation 1 1 ≤ (m.value : ℝ) - (35 / 18 : ℝ) * m.uncertainty`;
+    (3) for every `m ∈ chshPredictionCorpus`, the critical-radius interval lies in the closed
+    window `chshScaledInterval m (35 / 18) ⊆ Set.Icc 2 ‖chshOp‖`. -/
+theorem chsh_pred_critical_radius_lhv_and_sq_ceiling_matches_derived :
+    ‖Quantum.PauliCHSH.chshOp‖ ^ 2 = 8 ∧
+    (∀ (model : LocalHiddenVariableModel), ∀ m ∈ chshPredictionCorpus,
+      model.correlation 0 0 + model.correlation 0 1 +
+        model.correlation 1 0 - model.correlation 1 1 ≤
+        (m.value : ℝ) - (35 / 18 : ℝ) * m.uncertainty) ∧
+    ∀ m ∈ chshPredictionCorpus,
+      chshScaledInterval m (35 / 18) ⊆ Set.Icc 2 ‖Quantum.PauliCHSH.chshOp‖ := by
+  have hnorm_sq : ‖Quantum.PauliCHSH.chshOp‖ ^ 2 = 8 := by
+    rw [Quantum.PauliCHSH.chsh_pauli_norm]
+    have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+    nlinarith [h2]
+  refine ⟨hnorm_sq, ?_, ?_⟩
+  · intro model m hm
+    have hlhv := (abs_le.mp (chsh_inequality model)).2
+    have hlo := (chshPredictionCorpus_endpoint_bounds m hm).2.1
+    linarith
+  · intro m hm x hx
+    rw [Quantum.PauliCHSH.chsh_pauli_norm]
+    obtain ⟨_, hlo, hhi⟩ := chshPredictionCorpus_endpoint_bounds m hm
+    change (m.value : ℝ) - (35 / 18 : ℝ) * m.uncertainty ≤ x ∧
+      x ≤ (m.value : ℝ) + (35 / 18 : ℝ) * m.uncertainty at hx
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
+/-- **Derived Cauchy-Schwarz state-score chain and unit-scale interval lock.**
+    (1) for every finite-dimensional CHSH observable system `q : Observables (Fin (n + 1))`
+    and normalized state `ψ`, `|q.score ψ| ≤ ‖q.operator‖ ∧ ‖q.operator‖ ≤ ‖pauliObservables.operator‖`;
+    (2) the computational basis state `EuclideanSpace.single (0, 0) (1 : ℂ)` satisfies
+    `pauliObservables.score (EuclideanSpace.single (0, 0) (1 : ℂ)) ∈ Set.Icc (-‖chshOp‖) ‖chshOp‖`;
+    (3) for every `m ∈ chshPredictionCorpus`, `chshScaledInterval m 1 = m.interval` and
+    `chshScaledInterval m 1 ⊆ Set.Ioc 2 ‖pauliObservables.operator‖`. -/
+theorem chsh_pred_cauchy_schwarz_and_unit_scale_matches_derived :
+    (∀ (n : ℕ) (q : Quantum.CHSH.Observables (Fin (n + 1)))
+      (ψ : EuclideanSpace ℂ (Fin (n + 1))), ‖ψ‖ = 1 →
+      |q.score ψ| ≤ ‖q.operator‖ ∧
+      ‖q.operator‖ ≤ ‖Quantum.CHSH.pauliObservables.operator‖) ∧
+    Quantum.CHSH.pauliObservables.score (EuclideanSpace.single (0, 0) (1 : ℂ)) ∈
+      Set.Icc (-‖Quantum.PauliCHSH.chshOp‖) ‖Quantum.PauliCHSH.chshOp‖ ∧
+    ∀ m ∈ chshPredictionCorpus,
+      chshScaledInterval m 1 = m.interval ∧
+      chshScaledInterval m 1 ⊆ Set.Ioc 2 ‖Quantum.CHSH.pauliObservables.operator‖ := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro n q ψ hψ
+    refine ⟨q.abs_score_le_norm ψ hψ, ?_⟩
+    rw [Quantum.CHSH.pauliObservables_operator, Quantum.PauliCHSH.chsh_pauli_norm]
+    exact q.operator_norm_le
+  · rw [Quantum.PauliCHSH.chsh_pauli_norm]
+    apply Quantum.CHSH.Observables.score_mem_quantum
+    simp
+  · intro m hm
+    refine ⟨chshScaledInterval_one m, ?_⟩
+    rw [chshScaledInterval_one, Quantum.CHSH.pauliObservables_operator]
+    exact chshPredictionCorpus_matches_derived m hm
+
+#check chsh_pred_critical_radius_lhv_and_sq_ceiling_matches_derived
+#check chsh_pred_cauchy_schwarz_and_unit_scale_matches_derived
+
 assert_no_sorry chsh_pred_pauli_observables_matches_derived
 assert_no_sorry chsh_pred_sharp_radius_window_matches_derived
 assert_no_sorry chsh_pred_loophole_free_endpoints_matches_derived
 assert_no_sorry chsh_pred_critical_radius_exclusion_matches_derived
+assert_no_sorry chsh_pred_critical_radius_lhv_and_sq_ceiling_matches_derived
+assert_no_sorry chsh_pred_cauchy_schwarz_and_unit_scale_matches_derived
 assert_pure_kernel chsh_pred_pauli_observables_matches_derived
 assert_pure_kernel chsh_pred_sharp_radius_window_matches_derived
 assert_pure_kernel chsh_pred_loophole_free_endpoints_matches_derived
 assert_pure_kernel chsh_pred_critical_radius_exclusion_matches_derived
+assert_pure_kernel chsh_pred_critical_radius_lhv_and_sq_ceiling_matches_derived
+assert_pure_kernel chsh_pred_cauchy_schwarz_and_unit_scale_matches_derived
 
 end PhysProof
