@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T11:27:48.451601+00:00",
+  "generated": "2026-10-22T12:27:55.885844+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -15114,6 +15114,40 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "gdisp_s997_scale_invariance_and_octave_defect_quadrupling_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 732,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        "lam",
+        "gdisp_w6_velocityDefect",
+        "gravitonDispersion",
+        null,
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 6,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "(\u2200 E m_g : \u211d, gdisp_w6_velocityDefect (E / 2) m_g = 4 * gdisp_w6_velocityDefect E m_g)",
+          "text_j": "gravitonDispersion 100 ((graviton_mass_upper_limit.value : \u211d) + graviton_mass_upper_limit.uncertainty) - gravitonDispers",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`gdisp_w6_velocityDefect` (conjunct 2) is defined in this file and its body mentions `gravitonDispersion` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "lqc_s992_effective_friedmann_reflection_symmetry_matches_derived",
       "file": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean",
       "line": 724,
@@ -15181,6 +15215,54 @@
             {
               "kind": "definitional-overlap",
               "detail": "`lqc_s988_effectiveHubbleFactor` (conjunct 4) is defined in this file and its body mentions `rho_c` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "lqc_s997_effective_hubble_parabola_vertex_deficit_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean",
+      "line": 816,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        "rho_c",
+        "rho_c",
+        "lqc_s988_effectiveHubbleFactor",
+        null,
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 6,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "(\u2200 rho rho_c : \u211d, rho_c \u2260 0 \u2192 lqc_s988_effectiveHubbleFactor (rho_c / 2) rho_c - lqc_s988_effectiveHubbleFactor rho rho_",
+          "text_j": "lqc_s988_effectiveHubbleFactor ((lqc_critical_density_ratio.value : \u211d) / 8) (lqc_critical_density_ratio.value : \u211d) = 7 /",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lqc_s988_effectiveHubbleFactor` (conjunct 3) is defined in this file and its body mentions `rho_c` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "(\u2200 rho_c : \u211d, rho_c \u2260 0 \u2192 lqc_s988_effectiveHubbleFactor (rho_c / 8) rho_c = 7 / 64 \u2227 lqc_s988_effectiveHubbleFactor (7 ",
+          "text_j": "lqc_s988_effectiveHubbleFactor ((lqc_critical_density_ratio.value : \u211d) / 8) (lqc_critical_density_ratio.value : \u211d) = 7 /",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lqc_s988_effectiveHubbleFactor` (conjunct 3) is defined in this file and its body mentions `rho_c` (conjunct 2)"
             }
           ],
           "pair_strength": "weak",
@@ -15262,6 +15344,83 @@
             {
               "kind": "definitional-overlap",
               "detail": "`lv_grb_s988_differentialTimeDelay` (conjunct 5) is defined in this file and its body mentions `livTimeDelay` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "lv_grb_s997_baseline_linearity_and_eqg_lower_corner_lag_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 928,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 7,
+      "top_level_arity": 7,
+      "conjunct_heads": [
+        "livTimeDelay",
+        "lv_grb_s988_differentialTimeDelay",
+        "livTimeDelay",
+        "livTimeDelay",
+        "livTimeDelay",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 7,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "(\u2200 E E_QG L\u2081 L\u2082 : \u211d, livTimeDelay E E_QG (L\u2081 + L\u2082) = livTimeDelay E E_QG L\u2081 + livTimeDelay E E_QG L\u2082)",
+          "text_j": "(\u2200 E\u2082 E\u2081 E_QG L\u2081 L\u2082 : \u211d, lv_grb_s988_differentialTimeDelay E\u2082 E\u2081 E_QG (L\u2081 + L\u2082) = lv_grb_s988_differentialTimeDelay E\u2082 E",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lv_grb_s988_differentialTimeDelay` (conjunct 2) is defined in this file and its body mentions `livTimeDelay` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "(\u2200 E\u2082 E\u2081 E_QG L\u2081 L\u2082 : \u211d, lv_grb_s988_differentialTimeDelay E\u2082 E\u2081 E_QG (L\u2081 + L\u2082) = lv_grb_s988_differentialTimeDelay E\u2082 E",
+          "text_j": "livTimeDelay (((grb221009a_photon_energy_high.value : \u211d) + grb221009a_photon_energy_high.uncertainty) * 10 ^ 3) ((eqg_lo",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lv_grb_s988_differentialTimeDelay` (conjunct 2) is defined in this file and its body mentions `livTimeDelay` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "(\u2200 E\u2082 E\u2081 E_QG L\u2081 L\u2082 : \u211d, lv_grb_s988_differentialTimeDelay E\u2082 E\u2081 E_QG (L\u2081 + L\u2082) = lv_grb_s988_differentialTimeDelay E\u2082 E",
+          "text_j": "livTimeDelay (((grb221009a_photon_energy_high.value : \u211d) + grb221009a_photon_energy_high.uncertainty) * 10 ^ 3) ((eqg_lo",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lv_grb_s988_differentialTimeDelay` (conjunct 2) is defined in this file and its body mentions `livTimeDelay` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 4,
+          "text_i": "(\u2200 E\u2082 E\u2081 E_QG L\u2081 L\u2082 : \u211d, lv_grb_s988_differentialTimeDelay E\u2082 E\u2081 E_QG (L\u2081 + L\u2082) = lv_grb_s988_differentialTimeDelay E\u2082 E",
+          "text_j": "livTimeDelay (((grb221009a_photon_energy_high.value : \u211d) + grb221009a_photon_energy_high.uncertainty) * 10 ^ 3) ((eqg_lo",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lv_grb_s988_differentialTimeDelay` (conjunct 2) is defined in this file and its body mentions `livTimeDelay` (conjunct 5)"
             }
           ],
           "pair_strength": "weak",
@@ -15844,6 +16003,42 @@
         }
       ],
       "evidence_strength": "weak"
+    },
+    {
+      "name": "qalgo_w19_grover_four_qubit_and_half_marked_refl_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+      "line": 710,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 8,
+      "top_level_arity": 8,
+      "conjunct_heads": [
+        "qalgo_groverSuccessProb1",
+        "qalgo_groverSuccessProb2",
+        "qalgo_groverSuccessProb2",
+        "qalgo_groverSuccessProb2",
+        "qalgo_groverSuccessProb1",
+        "qalgo_groverSuccessProb2",
+        "grover_3qubit_iterations.consistentWith",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 8,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 6,
+          "conjunct_j": 7,
+          "text_i": "grover_3qubit_iterations.consistentWith (Set.Icc (2 : \u211d) 2)",
+          "text_j": "TestablePrediction.isConsistent (alpha := GroverThreeQubitTest)",
+          "evidence": [
+            {
+              "kind": "shared-proof-component",
+              "detail": "proof components 7 and 8 are identical: `groverThreeQubitTest_consistent`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "moderate"
     },
     {
       "name": "sat3_unsat_side_decreases",
@@ -16452,6 +16647,254 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "hz_s997_d5_gegenbauer_chebyshev_and_k3_relation_matches_derived",
+      "file": "PhysProof/Validation/TheoPhysEvalClaude/HiddenZero.lean",
+      "line": 471,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 10,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        "gegenbauer",
+        "gegenbauer",
+        "gegenbauer",
+        "gegenbauer",
+        "gegenbauer",
+        "gegenbauer",
+        "gegenbauer",
+        "gegenbauer",
+        "residue",
+        "residue"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 8,
+          "text_i": "gegenbauer 1 0 1 = 1",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue 1 3 c (-1) = 0 \u2194 c 0 - 2 * c 1 + 3 * c 2 - 4 * c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 9) is defined in this file and its body mentions `gegenbauer` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 9,
+          "text_i": "gegenbauer 1 0 1 = 1",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue (1 / 2) 3 c (-1) = 0 \u2194 c 0 - c 1 + c 2 - c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 10) is defined in this file and its body mentions `gegenbauer` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 8,
+          "text_i": "gegenbauer 1 1 1 = 2",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue 1 3 c (-1) = 0 \u2194 c 0 - 2 * c 1 + 3 * c 2 - 4 * c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 9) is defined in this file and its body mentions `gegenbauer` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 9,
+          "text_i": "gegenbauer 1 1 1 = 2",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue (1 / 2) 3 c (-1) = 0 \u2194 c 0 - c 1 + c 2 - c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 10) is defined in this file and its body mentions `gegenbauer` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 8,
+          "text_i": "gegenbauer 1 2 1 = 3",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue 1 3 c (-1) = 0 \u2194 c 0 - 2 * c 1 + 3 * c 2 - 4 * c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 9) is defined in this file and its body mentions `gegenbauer` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 9,
+          "text_i": "gegenbauer 1 2 1 = 3",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue (1 / 2) 3 c (-1) = 0 \u2194 c 0 - c 1 + c 2 - c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 10) is defined in this file and its body mentions `gegenbauer` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 8,
+          "text_i": "gegenbauer 1 3 1 = 4",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue 1 3 c (-1) = 0 \u2194 c 0 - 2 * c 1 + 3 * c 2 - 4 * c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 9) is defined in this file and its body mentions `gegenbauer` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 9,
+          "text_i": "gegenbauer 1 3 1 = 4",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue (1 / 2) 3 c (-1) = 0 \u2194 c 0 - c 1 + c 2 - c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 10) is defined in this file and its body mentions `gegenbauer` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 4,
+          "conjunct_j": 8,
+          "text_i": "gegenbauer 1 0 (-1) = 1",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue 1 3 c (-1) = 0 \u2194 c 0 - 2 * c 1 + 3 * c 2 - 4 * c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 9) is defined in this file and its body mentions `gegenbauer` (conjunct 5)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 4,
+          "conjunct_j": 9,
+          "text_i": "gegenbauer 1 0 (-1) = 1",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue (1 / 2) 3 c (-1) = 0 \u2194 c 0 - c 1 + c 2 - c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 10) is defined in this file and its body mentions `gegenbauer` (conjunct 5)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 5,
+          "conjunct_j": 8,
+          "text_i": "gegenbauer 1 1 (-1) = -2",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue 1 3 c (-1) = 0 \u2194 c 0 - 2 * c 1 + 3 * c 2 - 4 * c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 9) is defined in this file and its body mentions `gegenbauer` (conjunct 6)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 5,
+          "conjunct_j": 9,
+          "text_i": "gegenbauer 1 1 (-1) = -2",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue (1 / 2) 3 c (-1) = 0 \u2194 c 0 - c 1 + c 2 - c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 10) is defined in this file and its body mentions `gegenbauer` (conjunct 6)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 6,
+          "conjunct_j": 8,
+          "text_i": "gegenbauer 1 2 (-1) = 3",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue 1 3 c (-1) = 0 \u2194 c 0 - 2 * c 1 + 3 * c 2 - 4 * c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 9) is defined in this file and its body mentions `gegenbauer` (conjunct 7)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 6,
+          "conjunct_j": 9,
+          "text_i": "gegenbauer 1 2 (-1) = 3",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue (1 / 2) 3 c (-1) = 0 \u2194 c 0 - c 1 + c 2 - c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 10) is defined in this file and its body mentions `gegenbauer` (conjunct 7)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 7,
+          "conjunct_j": 8,
+          "text_i": "gegenbauer 1 3 (-1) = -4",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue 1 3 c (-1) = 0 \u2194 c 0 - 2 * c 1 + 3 * c 2 - 4 * c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 9) is defined in this file and its body mentions `gegenbauer` (conjunct 8)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 7,
+          "conjunct_j": 9,
+          "text_i": "gegenbauer 1 3 (-1) = -4",
+          "text_j": "(\u2200 c : \u2115 \u2192 \u211a, residue (1 / 2) 3 c (-1) = 0 \u2194 c 0 - c 1 + c 2 - c 3 = 0)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`residue` (conjunct 10) is defined in this file and its body mentions `gegenbauer` (conjunct 8)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "pi_series_first_term_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean",
       "line": 97,
@@ -16625,6 +17068,39 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "piser_s997_fifth_term_and_partial_sum_matches_derived",
+      "file": "PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean",
+      "line": 209,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        "origTerm",
+        null,
+        "origPartial",
+        "Real.pi",
+        null
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "origTerm (21 / 2) 5 = -15913989 / 20154922304",
+          "text_j": "origPartial (21 / 2) 5 = 10647747063719270116009561 / 3388063581215784084398400",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`origPartial` (conjunct 3) is defined in this file and its body mentions `origTerm` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "quivers_mutated_ranks_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/Quivers.lean",
       "line": 279,
@@ -16779,6 +17255,39 @@
             {
               "kind": "definitional-overlap",
               "detail": "`wAux` (conjunct 5) is defined in this file and its body mentions `ykin` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "sllod_s997_witness_step3_moments_and_z_ratio_matches_derived",
+      "file": "PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean",
+      "line": 571,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        "gW",
+        "ykin",
+        "wAux",
+        "shear",
+        null
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "ykin mW pyW 3 = 11 / 26",
+          "text_j": "wAux 2 mW pxW pyW pzW 3 = 1 / 13",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`wAux` (conjunct 3) is defined in this file and its body mentions `ykin` (conjunct 2)"
             }
           ],
           "pair_strength": "weak",
@@ -17120,6 +17629,394 @@
             {
               "kind": "definitional-overlap",
               "detail": "`a3aFlowScale` (conjunct 7) is defined in this file and its body mentions `thermostatDenominator` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "tpe_gpt6_s997_a3a_four_and_five_step_and_scale_decay_matches_derived",
+      "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+      "line": 875,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 11,
+      "top_level_arity": 11,
+      "conjunct_heads": [
+        "thermostatDenominator",
+        "analyticAlpha",
+        "analyticBeta",
+        "thermostatDenominator",
+        "analyticAlpha",
+        "a3aFlowScale",
+        "a3aFlowScale",
+        "analyticAlpha",
+        "analyticAlpha",
+        null,
+        "analyticAlpha"
+      ],
+      "proof_components": 11,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "thermostatDenominator (3 / 4) (1 / 4) 4 = 29",
+          "text_j": "analyticAlpha (3 / 4) (1 / 4) 4 = 25 / 116",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`analyticAlpha` (conjunct 2) is defined in this file and its body mentions `thermostatDenominator` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "thermostatDenominator (3 / 4) (1 / 4) 4 = 29",
+          "text_j": "analyticBeta (3 / 4) (1 / 4) 4 = 11 / 232",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`analyticBeta` (conjunct 3) is defined in this file and its body mentions `thermostatDenominator` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 4,
+          "text_i": "thermostatDenominator (3 / 4) (1 / 4) 4 = 29",
+          "text_j": "analyticAlpha (3 / 4) (1 / 4) 5 = 61 / 343",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`analyticAlpha` (conjunct 5) is defined in this file and its body mentions `thermostatDenominator` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 5,
+          "text_i": "thermostatDenominator (3 / 4) (1 / 4) 4 = 29",
+          "text_j": "a3aFlowScale 4 ^ 2 = 1 / 29",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`a3aFlowScale` (conjunct 6) is defined in this file and its body mentions `thermostatDenominator` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 6,
+          "text_i": "thermostatDenominator (3 / 4) (1 / 4) 4 = 29",
+          "text_j": "a3aFlowScale 5 ^ 2 = 8 / 343",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`a3aFlowScale` (conjunct 7) is defined in this file and its body mentions `thermostatDenominator` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 7,
+          "text_i": "thermostatDenominator (3 / 4) (1 / 4) 4 = 29",
+          "text_j": "analyticAlpha (3 / 4) (1 / 4) 5 < analyticAlpha (3 / 4) (1 / 4) 4",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`analyticAlpha` (conjunct 8) is defined in this file and its body mentions `thermostatDenominator` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 8,
+          "text_i": "thermostatDenominator (3 / 4) (1 / 4) 4 = 29",
+          "text_j": "analyticAlpha (3 / 4) (1 / 4) 4 < analyticAlpha (3 / 4) (1 / 4) 3",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`analyticAlpha` (conjunct 9) is defined in this file and its body mentions `thermostatDenominator` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 10,
+          "text_i": "thermostatDenominator (3 / 4) (1 / 4) 4 = 29",
+          "text_j": "analyticAlpha (3 / 4) (1 / 4) 4 < 0.215518",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`analyticAlpha` (conjunct 11) is defined in this file and its body mentions `thermostatDenominator` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "analyticAlpha (3 / 4) (1 / 4) 4 = 25 / 116",
+          "text_j": "thermostatDenominator (3 / 4) (1 / 4) 5 = 343 / 8",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`analyticAlpha` (conjunct 2) is defined in this file and its body mentions `thermostatDenominator` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 3,
+          "text_i": "analyticBeta (3 / 4) (1 / 4) 4 = 11 / 232",
+          "text_j": "thermostatDenominator (3 / 4) (1 / 4) 5 = 343 / 8",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`analyticBeta` (conjunct 3) is defined in this file and its body mentions `thermostatDenominator` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 4,
+          "text_i": "thermostatDenominator (3 / 4) (1 / 4) 5 = 343 / 8",
+          "text_j": "analyticAlpha (3 / 4) (1 / 4) 5 = 61 / 343",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`analyticAlpha` (conjunct 5) is defined in this file and its body mentions `thermostatDenominator` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 5,
+          "text_i": "thermostatDenominator (3 / 4) (1 / 4) 5 = 343 / 8",
+          "text_j": "a3aFlowScale 4 ^ 2 = 1 / 29",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`a3aFlowScale` (conjunct 6) is defined in this file and its body mentions `thermostatDenominator` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 6,
+          "text_i": "thermostatDenominator (3 / 4) (1 / 4) 5 = 343 / 8",
+          "text_j": "a3aFlowScale 5 ^ 2 = 8 / 343",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`a3aFlowScale` (conjunct 7) is defined in this file and its body mentions `thermostatDenominator` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 7,
+          "text_i": "thermostatDenominator (3 / 4) (1 / 4) 5 = 343 / 8",
+          "text_j": "analyticAlpha (3 / 4) (1 / 4) 5 < analyticAlpha (3 / 4) (1 / 4) 4",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`analyticAlpha` (conjunct 8) is defined in this file and its body mentions `thermostatDenominator` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 8,
+          "text_i": "thermostatDenominator (3 / 4) (1 / 4) 5 = 343 / 8",
+          "text_j": "analyticAlpha (3 / 4) (1 / 4) 4 < analyticAlpha (3 / 4) (1 / 4) 3",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`analyticAlpha` (conjunct 9) is defined in this file and its body mentions `thermostatDenominator` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 10,
+          "text_i": "thermostatDenominator (3 / 4) (1 / 4) 5 = 343 / 8",
+          "text_j": "analyticAlpha (3 / 4) (1 / 4) 4 < 0.215518",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`analyticAlpha` (conjunct 11) is defined in this file and its body mentions `thermostatDenominator` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "tpe_gpt6_s997_a11a_vieta_relations_and_a2d_pure_columns_matches_derived",
+      "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+      "line": 903,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 7,
+      "top_level_arity": 7,
+      "conjunct_heads": [
+        "a11aRadiusSq",
+        "a11aRadiusSq",
+        "a11aEllSq",
+        "a11aEllSq",
+        "a2dExpectedPayoff",
+        "a2dExpectedPayoff",
+        "a2dExpectedPayoff"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "a11aRadiusSq + (8 - 2 * Real.sqrt 13) / 3 = 16 / 3",
+          "text_j": "a11aEllSq + (4 - 16 * Real.sqrt 13 / 13) = 8",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`a11aEllSq` (conjunct 3) is defined in this file and its body mentions `a11aRadiusSq` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "a11aRadiusSq + (8 - 2 * Real.sqrt 13) / 3 = 16 / 3",
+          "text_j": "a11aEllSq * (4 - 16 * Real.sqrt 13 / 13) = -48 / 13",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`a11aEllSq` (conjunct 4) is defined in this file and its body mentions `a11aRadiusSq` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "a11aRadiusSq * ((8 - 2 * Real.sqrt 13) / 3) = 4 / 3",
+          "text_j": "a11aEllSq + (4 - 16 * Real.sqrt 13 / 13) = 8",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`a11aEllSq` (conjunct 3) is defined in this file and its body mentions `a11aRadiusSq` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "a11aRadiusSq * ((8 - 2 * Real.sqrt 13) / 3) = 4 / 3",
+          "text_j": "a11aEllSq * (4 - 16 * Real.sqrt 13 / 13) = -48 / 13",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`a11aEllSq` (conjunct 4) is defined in this file and its body mentions `a11aRadiusSq` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "gemini_eval_s997_radion_difference_and_cost_homogeneity_matches_derived",
+      "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+      "line": 705,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        "d",
+        "apiTrackCost",
+        "apiTrackCost",
+        "theophyseval_gemini_flash_repo_score.consistentWith",
+        "theophyseval_deepseek_repo_score.consistentWith",
+        "theophyseval_glm_repo_score.consistentWith"
+      ],
+      "proof_components": 6,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 4,
+          "text_i": "theophyseval_gemini_flash_repo_score.consistentWith (Set.Icc (34 : \u211d) 34)",
+          "text_j": "theophyseval_deepseek_repo_score.consistentWith (Set.Icc (27 : \u211d) 27)",
+          "evidence": [
+            {
+              "kind": "same-lemma-discharge",
+              "detail": "the same lemma `Measurement.consistentWith_Icc` heads the proof components discharging conjuncts 4 and 5 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 5,
+          "text_i": "theophyseval_gemini_flash_repo_score.consistentWith (Set.Icc (34 : \u211d) 34)",
+          "text_j": "theophyseval_glm_repo_score.consistentWith (Set.Icc (21 : \u211d) 21)",
+          "evidence": [
+            {
+              "kind": "same-lemma-discharge",
+              "detail": "the same lemma `Measurement.consistentWith_Icc` heads the proof components discharging conjuncts 4 and 6 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 4,
+          "conjunct_j": 5,
+          "text_i": "theophyseval_deepseek_repo_score.consistentWith (Set.Icc (27 : \u211d) 27)",
+          "text_j": "theophyseval_glm_repo_score.consistentWith (Set.Icc (21 : \u211d) 21)",
+          "evidence": [
+            {
+              "kind": "same-lemma-discharge",
+              "detail": "the same lemma `Measurement.consistentWith_Icc` heads the proof components discharging conjuncts 5 and 6 (weak: different arguments are ordinary mathematics)"
             }
           ],
           "pair_strength": "weak",
@@ -18242,15 +19139,15 @@
   ],
   "stats": {
     "files_scanned": 872,
-    "declarations_scanned": 24605,
+    "declarations_scanned": 24678,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 1645,
-    "theorem_conjunctions_flagged": 117,
+    "theorem_conjunctions_seen": 1706,
+    "theorem_conjunctions_flagged": 127,
     "instance_duplicate_components": 57,
-    "total_findings": 185
+    "total_findings": 195
   }
 }

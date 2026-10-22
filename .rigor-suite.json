@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T11:31:52.020599+00:00",
+  "generated": "2026-10-22T12:32:04.352742+00:00",
   "detectors": [
     {
       "key": "dimensional-homogeneity",
@@ -9,16 +9,16 @@
       "family": "physics",
       "asks": "Are units homogeneous, and do Measurement tags match reality?",
       "present": true,
-      "generated": "2026-10-22T11:27:51.786349+00:00",
+      "generated": "2026-10-22T12:27:59.381286+00:00",
       "counts": {
         "critical": 0,
-        "high": 48,
-        "medium": 58,
+        "high": 49,
+        "medium": 61,
         "low": 0,
         "informational": 75
       },
-      "total": 181,
-      "actionable": 48,
+      "total": 185,
+      "actionable": 49,
       "scope": {
         "metric": "files_scanned",
         "value": 872
@@ -34,7 +34,7 @@
       "family": "physics",
       "asks": "Is the experimental data metrologically coherent?",
       "present": true,
-      "generated": "2026-10-22T11:27:44.459389+00:00",
+      "generated": "2026-10-22T12:27:51.710800+00:00",
       "counts": {
         "critical": 3,
         "high": 8,
@@ -56,7 +56,7 @@
       "family": "physics",
       "asks": "How many decades of room did this test have before it failed?",
       "present": true,
-      "generated": "2026-10-22T11:27:56.781572+00:00",
+      "generated": "2026-10-22T12:28:04.681484+00:00",
       "counts": {
         "critical": 0,
         "high": 0,
@@ -64,7 +64,7 @@
         "low": 0,
         "informational": 0
       },
-      "total": 115,
+      "total": 125,
       "actionable": 0,
       "scope": {
         "metric": "files_scanned",
@@ -72,13 +72,13 @@
       },
       "scale": "native",
       "native": {
-        "count": 115,
+        "count": 125,
         "terms": {
           "DISCRIMINATING": 175,
           "WEAK": 98,
           "NON_DISCRIMINATING": 22,
           "UNFALSIFIABLE_BY_WIDTH": 2,
-          "SELF_BANDED_TAUTOLOGY": 93,
+          "SELF_BANDED_TAUTOLOGY": 103,
           "UNDEFINED_ZERO_WIDTH": 50,
           "NEGATED_CLAIM": 105,
           "HYPOTHESIS_POSITION": 39
@@ -96,7 +96,7 @@
       "family": "physics",
       "asks": "Could any experimental outcome trigger this falsifier?",
       "present": true,
-      "generated": "2026-10-22T11:27:52.681637+00:00",
+      "generated": "2026-10-22T12:28:00.275727+00:00",
       "counts": {
         "critical": 0,
         "high": 2,
@@ -121,15 +121,15 @@
       "family": "honesty",
       "asks": "Was the correspondence proved, or stipulated and read back?",
       "present": true,
-      "generated": "2026-10-22T11:27:53.210555+00:00",
+      "generated": "2026-10-22T12:28:00.783181+00:00",
       "counts": {
         "critical": 0,
         "high": 14,
         "medium": 40,
-        "low": 145,
+        "low": 146,
         "informational": 341
       },
-      "total": 540,
+      "total": 541,
       "actionable": 14,
       "scope": {
         "metric": "files_scanned",
@@ -146,7 +146,7 @@
       "family": "honesty",
       "asks": "Machine-checked, or kernel-checked?",
       "present": true,
-      "generated": "2026-10-22T11:27:57.798993+00:00",
+      "generated": "2026-10-22T12:28:05.679327+00:00",
       "counts": {
         "critical": 0,
         "high": 1,
@@ -171,7 +171,7 @@
       "family": "honesty",
       "asks": "Has an n-condition predicate earned its advertised arity?",
       "present": true,
-      "generated": "2026-10-22T11:27:48.451601+00:00",
+      "generated": "2026-10-22T12:27:55.885844+00:00",
       "counts": {
         "critical": 0,
         "high": 0,
@@ -179,7 +179,7 @@
         "low": 0,
         "informational": 0
       },
-      "total": 185,
+      "total": 195,
       "actionable": 0,
       "scope": {
         "metric": "files_scanned",
@@ -187,14 +187,14 @@
       },
       "scale": "native",
       "native": {
-        "count": 185,
+        "count": 195,
         "terms": {
           "predicates_audited": 151,
           "arity_earned": 2,
           "arity_partially_earned": 0,
           "arity_unaudited": 135,
           "predicates_with_suspicious_pairs": 11,
-          "theorem_conjunctions_flagged": 117,
+          "theorem_conjunctions_flagged": 127,
           "instance_duplicates": 57
         },
         "note": "evidence_strength is weak/moderate by design; this detector never asserts dependence, so it has no critical/high tier"
@@ -208,7 +208,7 @@
       "family": "honesty",
       "asks": "Can anything in the corpus supply this hypothesis?",
       "present": true,
-      "generated": "2026-10-22T11:27:55.818251+00:00",
+      "generated": "2026-10-22T12:28:03.638414+00:00",
       "counts": {
         "critical": 0,
         "high": 35,
@@ -233,7 +233,7 @@
       "family": "honesty",
       "asks": "Does \"the type system enforces this\" have a mechanism behind it?",
       "present": true,
-      "generated": "2026-10-22T11:27:51.525669+00:00",
+      "generated": "2026-10-22T12:27:59.074174+00:00",
       "counts": {
         "critical": 0,
         "high": 1,
@@ -255,15 +255,15 @@
   "reports_present": 9,
   "by_severity": {
     "critical": 3,
-    "high": 109,
-    "medium": 236,
-    "low": 221,
+    "high": 110,
+    "medium": 239,
+    "low": 222,
     "informational": 488
   },
-  "total_findings": 1057,
-  "actionable": 112,
+  "total_findings": 1062,
+  "actionable": 113,
   "families": {
-    "physics": 61,
+    "physics": 62,
     "honesty": 51
   },
   "selftests": {},
@@ -274,12 +274,12 @@
     "conjunct-independence"
   ],
   "inputs": {
-    "oldest_generated": "2026-10-22T11:27:44.459389+00:00",
-    "newest_generated": "2026-10-22T11:27:57.798993+00:00",
+    "oldest_generated": "2026-10-22T12:27:51.710800+00:00",
+    "newest_generated": "2026-10-22T12:28:05.679327+00:00",
     "files_scanned_min": 872,
     "files_scanned_max": 872,
     "live_lean_files": 872,
-    "newest_lean_mtime": "2026-10-22T11:20:24.645714+00:00",
+    "newest_lean_mtime": "2026-10-22T12:23:13.493389+00:00",
     "stale_detectors": [],
     "stale_reasons": {},
     "note": "`generated` on this file is when the nine reports were ADDED UP, not when they were produced. Read `oldest_generated` and `stale_detectors` before quoting the headline. The dashboard refresh helper runs `rigor-summary.py --refresh-stale`, which re-runs every detector whose inputs changed before adding up; a plain run re-reads the reports as they are."
@@ -288,40 +288,40 @@
   "refresh": {
     "detectors": {
       "dimensional-homogeneity": {
-        "inputs_fingerprint": "64bbd56d3fb395e65af88e6356c9d126da144417d42cb879078c871f75645890",
-        "report_sha256": "610baf7d62e03f728b489487dc7c8c6bcce714d590f486314d3c15e8b91f746c"
+        "inputs_fingerprint": "f01cc8043712f98930920d2c0c38ae8e31329390187fffafbf0a5801a0f60187",
+        "report_sha256": "bae69dc3af28e12801eabab99ea64ab9508d7d8dc155234243ea6179deca7991"
       },
       "measurement-hygiene": {
-        "inputs_fingerprint": "56b9e9d418beddad2d8360f5c7efb91d13b34d319a56b10ecdeaeb88e8fffc62",
-        "report_sha256": "6e32d6bfab579d05d76aeaa47dda6409c71be0ea260d40dcd0924387696c7a21"
+        "inputs_fingerprint": "32654ae92ff69ea71435209d22bc276a66b3850629fbd0570e3ac882ec6b0d0b",
+        "report_sha256": "7cdd81c3c388f9b7923575dbc2cde73e2edad74611b10414d96561b3ac8277de"
       },
       "empirical-slack": {
-        "inputs_fingerprint": "3f7aff660458e9dcb60c237305fc19d9da872cd4b7348db0776050b2cb81d839",
-        "report_sha256": "fd05654c455a7a52e3ee16d220fba35d458f255f009fd17fb5a6adfca9408d20"
+        "inputs_fingerprint": "831dc62a05e62b3f437273e98ab42c20cfddd2fb2ebec075b2eb5261ab57cc9f",
+        "report_sha256": "57fc27715918df8017970d1df35f1ca5937a6e91a233a0809da61dbb4f554d94"
       },
       "unfalsifiable-prediction": {
-        "inputs_fingerprint": "4b148d6e2d1a51d8d623b4867eea349ed83b9d2d90d9779cf91a4b13f21a92e6",
-        "report_sha256": "ab4ef4ca280e5664b8dd108375925cd4ac8997f0fe5cce94dc4b4e6978a6cb31"
+        "inputs_fingerprint": "2548d43804ea584b779fa8217d9e7519091ea45832abb2679fd97f45f24fb5e7",
+        "report_sha256": "6dc60a57d199735780344e3bb27a0f022eed80e927a9bb125e8afc968a457e0f"
       },
       "construction-tautology": {
-        "inputs_fingerprint": "fddc299999a8a1175d81ea7294e6cae234c222dcacbc120e59db3ebc1ffe23f8",
-        "report_sha256": "be419b3e6eaa6b2048a582b7de1c55ef999e4d3642ef1ae568a1983b2fb01404"
+        "inputs_fingerprint": "b32ad266288246161fee196c0a3a0d4974df2c142d8f599f25b30e31192e9559",
+        "report_sha256": "f9adf2d6989a6252ac9f9c28ffc810a0a13f63f6d36306855b7008edc89a470c"
       },
       "kernel-trust": {
-        "inputs_fingerprint": "0263c3cbcb09ce2d5cbfa3b8f61f7beee694bfdd5a6e569deade14dc5b075734",
-        "report_sha256": "86fa7a1260ad1f509f5f5ce6d2eb067ba5e92eace68eb4edab63cccaf4d0af85"
+        "inputs_fingerprint": "f0ebefbe744202000921494ae304f698328f70075df746476d5b15c6ba8bb20c",
+        "report_sha256": "1bf2136b0cb6388fefd8f61f4a37ca854eb367529e0345c2c9b39ca395b74419"
       },
       "conjunct-independence": {
-        "inputs_fingerprint": "0352e61d922681420e41918821b7d9fc6d52eb1ee8253b47e63e6829e547b0a8",
-        "report_sha256": "61493d277c99d0687c594a1d9a1f750b2570699212ddb78aaa6806b62bf24bf2"
+        "inputs_fingerprint": "d99b14569524b305d0456b68160cd1358afccebd45b1824faf4e3559320c418d",
+        "report_sha256": "face868b7eafbfbad30a9b719e12dd5943594adf7f825869ba83c50d7aefce1a"
       },
       "orphan-premise": {
-        "inputs_fingerprint": "ce381bbaf227fb731a8062a2f8f2e3dcbff41c95ec95e58556b06245fe43847c",
-        "report_sha256": "408085368fc8d96a2af9c8c489819942fa027e326299d977af396d9c3fe1c3d7"
+        "inputs_fingerprint": "ae5329808f0df035255e83c1f64423ddf8ee3fe8f286e1f536b8aeab584aaf23",
+        "report_sha256": "00b3eb674d0ebb58f9edec09cdabe8fb78b9abe08d7fdec566ecd5763df38b17"
       },
       "phantom-enforcement": {
-        "inputs_fingerprint": "fa14c646099555b6ff942d599891ef9031b680338f99b0e975f5ed1d88a74592",
-        "report_sha256": "41a764eca473ecee13e0837d406dfb84d28db33e6d592f21948c8d94aecd6aaf"
+        "inputs_fingerprint": "cb2fbe1a2c2a92d3be48db5d83e47c1a39c4492a478a2420efb71e79287e1736",
+        "report_sha256": "09afec49da660b02b26e3d1798d35a8726d558c32c5695cf1e0fc6065fe1fbe0"
       }
     }
   }

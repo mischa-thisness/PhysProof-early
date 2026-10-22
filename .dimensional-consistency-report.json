@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T11:27:51.786349+00:00",
+  "generated": "2026-10-22T12:27:59.381286+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -1119,6 +1119,45 @@
       "statement_preview": "wboson_w5_custodialRho w_boson_mass_cms.value z_boson_mass_pdg.value weak_mixing_angle_pdg.value \u2208 Set.Icc (1010 / 1000 : \u211d) (1011 / 1000)"
     },
     {
+      "decl": "wboson_w19_veltman_delta_rho_from_scheme_gap_and_cdf_rho_shift_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
+      "line": 830,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: w_boson_mass_cms [energy], weak_mixing_angle_pdg [dimensionless], z_boson_mass_pdg [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "wboson_w5_custodialRho w_boson_mass_cms.value z_boson_mass_pdg.value weak_mixing_angle_pdg.value - 1 \u2208 Set.Icc (101 / 10000 : \u211d) (102 / 10000)"
+    },
+    {
+      "decl": "wboson_w19_veltman_delta_rho_from_scheme_gap_and_cdf_rho_shift_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
+      "line": 830,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: w_boson_mass_cdf [energy], weak_mixing_angle_pdg [dimensionless], z_boson_mass_pdg [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "wboson_w5_custodialRho w_boson_mass_cdf.value z_boson_mass_pdg.value weak_mixing_angle_pdg.value \u2208 Set.Icc (10120 / 10000 : \u211d) (10121 / 10000)"
+    },
+    {
+      "decl": "wboson_w19_veltman_delta_rho_from_scheme_gap_and_cdf_rho_shift_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
+      "line": 830,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: w_boson_mass_cdf [energy], w_boson_mass_cms [energy], weak_mixing_angle_pdg [dimensionless], z_boson_mass_pdg [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "wboson_w5_custodialRho w_boson_mass_cdf.value z_boson_mass_pdg.value weak_mixing_angle_pdg.value - wboson_w5_custodialRho w_boson_mass_cms.value z_boson_mass_pdg.value weak_mixing_angle_pdg.value \u2208 Se"
+    },
+    {
       "decl": "bousso_bekenstein_astro_smbh_saturation_matches_derived",
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
       "line": 786,
@@ -1221,6 +1260,19 @@
         "time_"
       ],
       "statement_preview": "livTimeDelay ((grb221009a_photon_energy_high.value : \u211d) * 10 ^ 3) ((eqg_lower_bound_linear.value : \u211d) * 10 ^ 18) (24 * 10 ^ 12) \u2208 grb221009a_time_lag_bound.interval"
+    },
+    {
+      "decl": "lv_grb_s997_baseline_linearity_and_eqg_lower_corner_lag_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 928,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: eqg_lower_bound_linear [energy], grb221009a_photon_energy_high [energy], grb221009a_time_lag_bound [time_]",
+      "tags": [
+        "energy",
+        "time_"
+      ],
+      "statement_preview": "livTimeDelay (((grb221009a_photon_energy_high.value : \u211d) + grb221009a_photon_energy_high.uncertainty) * 10 ^ 3) ((eqg_lower_bound_linear.value : \u211d) * 10 ^ 18) (24 * 10 ^ 12) \u2208 grb221009a_time_lag_boun"
     },
     {
       "decl": "solar_w5_surpass_power_and_cold_sink_matches_derived",
@@ -2069,15 +2121,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 19634,
+    "statements_scanned": 19696,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 181,
+    "findings_total": 185,
     "by_severity": {
-      "medium": 58,
-      "high": 48,
+      "medium": 61,
+      "high": 49,
       "informational": 75
     },
-    "gating_findings": 48
+    "gating_findings": 49
   }
 }
