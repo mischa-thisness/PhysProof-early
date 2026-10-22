@@ -468,6 +468,56 @@ theorem cpt_mass_ratio_identity_and_alpha_fractional_offset_matches_derived :
   unfold cptFractionalMassDiff
   field_simp [hsum]
 
+/-- **Neutral-meson mass difference identity and 1σ interior window slacks across all three CPT sectors match derived bounds.**
+    Proves `m - m_bar = ((m + m_bar) / 2) * cptFractionalMassDiff m m_bar` whenever `m + m_bar ≠ 0`,
+    and pins the exact interior slacks between the 1σ uncertainty bands and the theoretical
+    consistency windows for BASE 2022 (`31 × 10⁻¹²`), ALPHA 2018 (`11700 Hz`), and CPLEAR 1999
+    (`13 × 10⁻¹⁸`) alongside all three `TestablePrediction.isConsistent` certificates. -/
+theorem cpt_s994_mass_reconstruction_and_three_sector_slack_matches_derived :
+    (∀ (m m_bar : ℝ), m + m_bar ≠ 0 →
+      m - m_bar = ((m + m_bar) / 2) * cptFractionalMassDiff m m_bar) ∧
+    (5 / 10 ^ 11 : ℚ) -
+      (base_qm_ratio_deviation_2022.value + base_qm_ratio_deviation_2022.uncertainty) =
+      31 / 10 ^ 12 ∧
+    (2466061103096500 : ℚ) -
+      (alpha_antihydrogen_1s2s_2018.value + alpha_antihydrogen_1s2s_2018.uncertainty) = 11700 ∧
+    (kaon_cpt_mass_deviation_1999.value - kaon_cpt_mass_deviation_1999.uncertainty) -
+      (-(2 / 10 ^ 17 : ℚ)) = 13 / 10 ^ 18 ∧
+    TestablePrediction.isConsistent (alpha := BaseQMRatioTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaAntihydrogenTest) ∧
+    TestablePrediction.isConsistent (alpha := KaonCPTMassTest) := by
+  refine ⟨?_,
+          by simp [base_qm_ratio_deviation_2022]; norm_num,
+          by simp [alpha_antihydrogen_1s2s_2018]; norm_num,
+          by simp [kaon_cpt_mass_deviation_1999]; norm_num,
+          baseTest_consistent,
+          alphaTest_consistent,
+          kaonCPTTest_consistent⟩
+  intro m m_bar hsum
+  unfold cptFractionalMassDiff
+  field_simp [hsum]
+
+/-- **Perturbed antiparticle mass-shift formula for `cptQMRatioDeviation` and 4,000,000-fold kaon-to-baryon sensitivity ratio match CPT benchmarks.**
+    Proves that for opposite charges with fractional antiparticle mass shift `δ` (`qm_pbar = -qm_p / (1 + δ)`),
+    `cptQMRatioDeviation qm_p (-qm_p / (1 + δ)) = -δ / (1 + δ)`, pins the exact uncertainty ratio
+    `kaon_cpt_mass_deviation_1999.uncertainty / base_qm_ratio_deviation_2022.uncertainty = 1 / 4000000`,
+    and conjoins the zero-inclusion witnesses for both BASE and CPLEAR. -/
+theorem cpt_s994_observable_composition_and_hierarchy_spanning_matches_derived :
+    (∀ (qm_p δ : ℝ), qm_p ≠ 0 → 1 + δ ≠ 0 →
+      cptQMRatioDeviation qm_p (-qm_p / (1 + δ)) = -δ / (1 + δ)) ∧
+    kaon_cpt_mass_deviation_1999.uncertainty / base_qm_ratio_deviation_2022.uncertainty =
+      1 / 4000000 ∧
+    (0 : ℝ) ∈ base_qm_ratio_deviation_2022.interval ∧
+    (0 : ℝ) ∈ kaon_cpt_mass_deviation_1999.interval := by
+  refine ⟨?_,
+          by simp [kaon_cpt_mass_deviation_1999, base_qm_ratio_deviation_2022]; norm_num,
+          base_deviation_includes_zero,
+          kaon_deviation_includes_zero⟩
+  intro qm_p δ hq hδ
+  unfold cptQMRatioDeviation
+  field_simp [hq, hδ]
+  ring
+
 #check base_qm_ratio_deviation_2022
 #check alpha_antihydrogen_1s2s_2018
 #check kaon_cpt_mass_deviation_1999
@@ -487,6 +537,8 @@ theorem cpt_mass_ratio_identity_and_alpha_fractional_offset_matches_derived :
 #check alpha_antihydrogen_3sigma_band_and_shift_matches_derived
 #check cpt_qm_reconstruction_and_null_zscores_matches_derived
 #check cpt_mass_ratio_identity_and_alpha_fractional_offset_matches_derived
+#check cpt_s994_mass_reconstruction_and_three_sector_slack_matches_derived
+#check cpt_s994_observable_composition_and_hierarchy_spanning_matches_derived
 
 assert_pure_kernel base_cpt_null_matches_derived
 assert_pure_kernel kaon_cpt_null_matches_derived
@@ -495,5 +547,7 @@ assert_pure_kernel cpt_observable_symmetries_and_intervals_matches_derived
 assert_pure_kernel alpha_antihydrogen_3sigma_band_and_shift_matches_derived
 assert_pure_kernel cpt_qm_reconstruction_and_null_zscores_matches_derived
 assert_pure_kernel cpt_mass_ratio_identity_and_alpha_fractional_offset_matches_derived
+assert_pure_kernel cpt_s994_mass_reconstruction_and_three_sector_slack_matches_derived
+assert_pure_kernel cpt_s994_observable_composition_and_hierarchy_spanning_matches_derived
 
 end PhysProof

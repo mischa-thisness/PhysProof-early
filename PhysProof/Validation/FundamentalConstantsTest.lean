@@ -900,4 +900,71 @@ theorem fc_s990_alpha_shift_gap_and_rydberg_invariance_matches_derived :
 #check @fc_s990_alpha_shift_gap_and_rydberg_invariance_matches_derived
 assert_pure_kernel fc_s990_alpha_shift_gap_and_rydberg_invariance_matches_derived
 
+/-- **Reduced-mass hydrogen Rydberg energy (`≈ 13.5983 eV`) and electron/proton mass interval disjointness match CODATA bounds.**
+    Proves that the reduced-mass factor `μ / (μ + 1)` at `proton_electron_mass_ratio` lies
+    strictly in `(1836 / 1837, 1837 / 1838)`, that the reduced-mass hydrogen ionization energy
+    `rydbergEnergy_derived_eV * (μ / (μ + 1))` lies strictly in `(13.5982, 13.5984) eV` below
+    `rydbergEnergy_derived_eV`, and that `electron_mass_mev` and `proton_mass_mev` are 1σ-disjoint
+    alongside all three CODATA mass consistency certificates. -/
+theorem fc_s994_reduced_electron_rydberg_and_mass_ratio_disjointness_matches_derived :
+    (1836 / 1837 : ℚ) <
+      proton_electron_mass_ratio.value / (proton_electron_mass_ratio.value + 1) ∧
+    proton_electron_mass_ratio.value / (proton_electron_mass_ratio.value + 1) <
+      1837 / 1838 ∧
+    (135982 / 10000 : ℚ) <
+      rydbergEnergy_derived_eV *
+        (proton_electron_mass_ratio.value / (proton_electron_mass_ratio.value + 1)) ∧
+    rydbergEnergy_derived_eV *
+        (proton_electron_mass_ratio.value / (proton_electron_mass_ratio.value + 1)) <
+      135984 / 10000 ∧
+    electron_mass_mev.disjointFrom proton_mass_mev ∧
+    proton_electron_mass_ratio.consistentWith (Set.Icc 1836 1837) ∧
+    electron_mass_mev.consistentWith (Set.Icc (1 / 10) 1) ∧
+    rydberg_constant.consistentWith (Set.Icc 10973731 10973732) := by
+  refine ⟨by norm_num [proton_electron_mass_ratio],
+          by norm_num [proton_electron_mass_ratio],
+          by unfold rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2022, electron_mass_mev, proton_electron_mass_ratio],
+          by unfold rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2022, electron_mass_mev, proton_electron_mass_ratio],
+          Measurement.disjointFrom_of_upper_lt_lower _ _
+            (by simp [electron_mass_mev, proton_mass_mev]; norm_num),
+          mass_ratio_consistent,
+          electron_mass_consistent,
+          rydberg_consistent⟩
+
+#check @fc_s994_reduced_electron_rydberg_and_mass_ratio_disjointness_matches_derived
+assert_pure_kernel fc_s994_reduced_electron_rydberg_and_mass_ratio_disjointness_matches_derived
+
+/-- **CODATA 2018→2022 Rydberg epoch shift identity, `(18, 19) neV` bracket, and inter-band midpoint match fine-structure shift.**
+    Proves the exact inverse-square decomposition
+    `fc_w7_rydbergEnergy_2018_eV - rydbergEnergy_derived_eV = ((electron_mass_mev.value * 10⁶) / 2) * (α₂₀₁₈² - α₂₀₂₂²)`,
+    brackets the Rydberg shift in `(18 × 10⁻⁹, 19 × 10⁻⁹) eV`, and proves that the epoch midpoint
+    `(alpha_inverse_codata2018.value + alpha_inverse_codata2022.value) / 2` lies strictly inside
+    the 1σ inter-band gap `(α⁻¹₂₀₁₈ + σ₂₀₁₈, α⁻¹₂₀₂₂ - σ₂₀₂₂)`. -/
+theorem fc_s994_codata_alpha_harmonic_mean_and_rydberg_epoch_difference_matches_derived :
+    fc_w7_rydbergEnergy_2018_eV - rydbergEnergy_derived_eV =
+      ((electron_mass_mev.value * 1000000) / 2) *
+        (1 / alpha_inverse_codata2018.value ^ 2 - 1 / alpha_inverse_codata2022.value ^ 2) ∧
+    (18 / 10 ^ 9 : ℚ) < fc_w7_rydbergEnergy_2018_eV - rydbergEnergy_derived_eV ∧
+    fc_w7_rydbergEnergy_2018_eV - rydbergEnergy_derived_eV < 19 / 10 ^ 9 ∧
+    alpha_inverse_codata2018.value + alpha_inverse_codata2018.uncertainty <
+      (alpha_inverse_codata2018.value + alpha_inverse_codata2022.value) / 2 ∧
+    (alpha_inverse_codata2018.value + alpha_inverse_codata2022.value) / 2 <
+      alpha_inverse_codata2022.value - alpha_inverse_codata2022.uncertainty ∧
+    alpha_inverse_codata2018.consistentWith (Set.Icc (13703 / 100) (13704 / 100)) ∧
+    alpha_inverse_codata2022.consistentWith (Set.Icc (13703 / 100) (13704 / 100)) := by
+  refine ⟨by unfold fc_w7_rydbergEnergy_2018_eV rydbergEnergy_derived_eV; ring,
+          by unfold fc_w7_rydbergEnergy_2018_eV rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2018, alpha_inverse_codata2022, electron_mass_mev],
+          by unfold fc_w7_rydbergEnergy_2018_eV rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2018, alpha_inverse_codata2022, electron_mass_mev],
+          by norm_num [alpha_inverse_codata2018, alpha_inverse_codata2022],
+          by norm_num [alpha_inverse_codata2018, alpha_inverse_codata2022],
+          alpha_inverse_2018_consistent,
+          alpha_inverse_2022_consistent⟩
+
+#check @fc_s994_codata_alpha_harmonic_mean_and_rydberg_epoch_difference_matches_derived
+assert_pure_kernel fc_s994_codata_alpha_harmonic_mean_and_rydberg_epoch_difference_matches_derived
+
 end PhysProof

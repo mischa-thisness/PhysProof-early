@@ -592,4 +592,62 @@ theorem higgs_s990_quartic_1sigma_envelope_and_vev_margin_matches_derived :
 assert_no_sorry higgs_s990_quartic_1sigma_envelope_and_vev_margin_matches_derived
 assert_pure_kernel higgs_s990_quartic_1sigma_envelope_and_vev_margin_matches_derived
 
+/-- **Mexican-hat vacuum potential depth `m_H² v² / 8 = λ v⁴ / 4` and mass-to-VEV 1σ disjointness match LHC/PDG bounds.**
+    Proves the tree-level Mexican-hat potential depth identity
+    `m_H ^ 2 * v ^ 2 / 8 = (1 / 4) * (m_H ^ 2 / (2 * v ^ 2)) * v ^ 4`, brackets the empirical
+    depth `(higgs_mass_combined.value : ℝ) ^ 2 * (higgs_vev.value : ℝ) ^ 2 / 8` inside
+    `[118880914, 118880915] GeV⁴`, and proves `higgs_mass_combined.disjointFrom higgs_vev`
+    with exact 1σ gap `12079 / 100 GeV` alongside both consistency certificates. -/
+theorem higgs_s994_vacuum_energy_density_and_vev_disjointness_matches_derived :
+    (∀ m_H v : ℝ, v ≠ 0 →
+      m_H ^ 2 * v ^ 2 / 8 = (1 / 4) * (m_H ^ 2 / (2 * v ^ 2)) * v ^ 4) ∧
+    ((higgs_mass_combined.value : ℝ) ^ 2 * (higgs_vev.value : ℝ) ^ 2 / 8) ∈
+      Set.Icc (118880914 : ℝ) 118880915 ∧
+    higgs_mass_combined.disjointFrom higgs_vev ∧
+    (higgs_vev.value - higgs_vev.uncertainty) -
+      (higgs_mass_combined.value + higgs_mass_combined.uncertainty) = 12079 / 100 ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsVEVTest) := by
+  refine ⟨?_, ?_,
+          Measurement.disjointFrom_of_upper_lt_lower _ _
+            (by simp [higgs_mass_combined, higgs_vev]; norm_num),
+          by norm_num [higgs_mass_combined, higgs_vev],
+          higgsMassTest_consistent,
+          higgsVEVTest_consistent⟩
+  · intro m_H v hv
+    field_simp [hv]
+    ring
+  · simp only [Set.mem_Icc, higgs_mass_combined, higgs_vev]
+    norm_num
+
+#check @higgs_s994_vacuum_energy_density_and_vev_disjointness_matches_derived
+assert_no_sorry higgs_s994_vacuum_energy_density_and_vev_disjointness_matches_derived
+assert_pure_kernel higgs_s994_vacuum_energy_density_and_vev_disjointness_matches_derived
+
+/-- **Standard Model trilinear Higgs self-coupling `λ₃ = m_H² / (2 v) = λ v` and Fermi-VEV square ratio match electroweak bounds.**
+    Proves the tree-level trilinear self-coupling relation `m_H ^ 2 / (2 * v) = (m_H ^ 2 / (2 * v ^ 2)) * v`,
+    brackets the empirical trilinear coupling `(higgs_mass_combined.value : ℝ) ^ 2 / (2 * higgs_vev.value)`
+    in `[31.856, 31.857] GeV`, and proves that `(higgs_vev.value : ℝ) ^ 2 / higgsVev_derived ^ 2 =
+    (higgs_vev.value : ℝ) ^ 2 * (Real.sqrt 2 * fermiConstant_GeVm2)` alongside `higgs_vev_matches_derived`. -/
+theorem higgs_s994_trilinear_self_coupling_and_fermi_ratio_matches_derived :
+    (∀ m_H v : ℝ, v ≠ 0 →
+      m_H ^ 2 / (2 * v) = (m_H ^ 2 / (2 * v ^ 2)) * v) ∧
+    ((higgs_mass_combined.value : ℝ) ^ 2 / (2 * (higgs_vev.value : ℝ))) ∈
+      Set.Icc (31856 / 1000 : ℝ) (31857 / 1000) ∧
+    (higgs_vev.value : ℝ) ^ 2 / higgsVev_derived ^ 2 =
+      (higgs_vev.value : ℝ) ^ 2 * (Real.sqrt 2 * fermiConstant_GeVm2) ∧
+    ((higgs_vev.value : ℝ) ∈ Set.Icc 246 247 ∧
+      higgsVev_derived ∈ Set.Icc 246 247) := by
+  refine ⟨?_, ?_, ?_, higgs_vev_matches_derived⟩
+  · intro m_H v hv
+    field_simp [hv]
+  · simp only [Set.mem_Icc, higgs_mass_combined, higgs_vev]
+    norm_num
+  · rw [higgs_w7_vev_interval_and_fermi_square_matches_derived.1]
+    simp [div_eq_mul_inv, mul_assoc]
+
+#check @higgs_s994_trilinear_self_coupling_and_fermi_ratio_matches_derived
+assert_no_sorry higgs_s994_trilinear_self_coupling_and_fermi_ratio_matches_derived
+assert_pure_kernel higgs_s994_trilinear_self_coupling_and_fermi_ratio_matches_derived
+
 end PhysProof

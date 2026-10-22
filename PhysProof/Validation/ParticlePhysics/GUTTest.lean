@@ -741,6 +741,61 @@ theorem gut_s990_weinberg_complement_and_pdg_margin_matches_derived :
 #check gut_s990_weinberg_complement_and_pdg_margin_matches_derived
 assert_pure_kernel gut_s990_weinberg_complement_and_pdg_margin_matches_derived
 
+/-- **SM vs MSSM one-loop beta-slope ratios (`218/115` vs `7/5`) and GUT-to-`M_Z` Weinberg shift match unification asymmetry.**
+    Proves that the ratio of one-loop beta-coefficient differences `(b₁ - b₂) / (b₂ - b₃)`
+    equals `218 / 115` in the Standard Model (`betaCoeff_SM`) and `7 / 5` in the MSSM
+    (`betaCoeff_MSSM`), with discrepancy `218 / 115 - 7 / 5 = 57 / 115`, and pins the exact
+    RG shift from the GUT value `weinbergAngle_GUT = 3 / 8` to `weak_mixing_angle_pdg.value`
+    at `14379 / 100000` (`0.14379`), conjoined with `TestablePrediction.isConsistent (alpha := WeakMixingAngleTest)`. -/
+theorem gut_s994_sm_vs_mssm_beta_slope_ratios_and_weinberg_gap_matches_derived :
+    (betaCoeff_SM.b1 - betaCoeff_SM.b2) / (betaCoeff_SM.b2 - betaCoeff_SM.b3) = 218 / 115 ∧
+    (betaCoeff_MSSM.b1 - betaCoeff_MSSM.b2) / (betaCoeff_MSSM.b2 - betaCoeff_MSSM.b3) = 7 / 5 ∧
+    ((betaCoeff_SM.b1 - betaCoeff_SM.b2) / (betaCoeff_SM.b2 - betaCoeff_SM.b3)) -
+      ((betaCoeff_MSSM.b1 - betaCoeff_MSSM.b2) / (betaCoeff_MSSM.b2 - betaCoeff_MSSM.b3)) =
+      57 / 115 ∧
+    weinbergAngle_GUT - weak_mixing_angle_pdg.value = 14379 / 100000 ∧
+    TestablePrediction.isConsistent (alpha := WeakMixingAngleTest) := by
+  refine ⟨by norm_num [betaCoeff_SM],
+          by norm_num [betaCoeff_MSSM],
+          by norm_num [betaCoeff_SM, betaCoeff_MSSM],
+          by norm_num [weinbergAngle_GUT, weak_mixing_angle_pdg],
+          weakMixingAngleTest_consistent⟩
+
+#check gut_s994_sm_vs_mssm_beta_slope_ratios_and_weinberg_gap_matches_derived
+assert_pure_kernel gut_s994_sm_vs_mssm_beta_slope_ratios_and_weinberg_gap_matches_derived
+
+/-- **Inverse-quadratic `α_GUT⁻²` lifetime scaling (`4×` per halving, `64×` under `(2 M_X, α_GUT / 2)`) and Super-K exclusion factors match proton stability bounds.**
+    Proves that halving `α_GUT ↦ α_GUT / 2` quadruples `minimalSU5_lifetime_years` (`hα ≠ 0`),
+    that combining `M_X ↦ 2 M_X` with `α_GUT ↦ α_GUT / 2` scales `minimalSU5_lifetime_years`
+    by `2⁴ × 2² = 64`, and pins the exact ratios of `proton_lifetime_limit` (`2400 × 10³¹ yr`)
+    and `proton_lifetime_nuK_limit` (`590 × 10³¹ yr`) to the `10³¹ yr` minimal-GUT benchmark
+    alongside `TestablePrediction.isConsistent (alpha := ProtonStabilityTest)`. -/
+theorem gut_s994_inverse_quadratic_alpha_gut_scaling_and_superk_decade_gap_matches_derived :
+    (∀ M_X α_GUT : ℝ, α_GUT ≠ 0 →
+      minimalSU5_lifetime_years M_X (α_GUT / 2) =
+        4 * minimalSU5_lifetime_years M_X α_GUT) ∧
+    (∀ M_X α_GUT : ℝ, α_GUT ≠ 0 →
+      minimalSU5_lifetime_years (2 * M_X) (α_GUT / 2) =
+        64 * minimalSU5_lifetime_years M_X α_GUT) ∧
+    proton_lifetime_limit.value / (10 ^ 31 : ℚ) = 2400 ∧
+    proton_lifetime_nuK_limit.value / (10 ^ 31 : ℚ) = 590 ∧
+    TestablePrediction.isConsistent (alpha := ProtonStabilityTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [proton_lifetime_limit],
+          by norm_num [proton_lifetime_nuK_limit],
+          protonStabilityTest_consistent⟩
+  · intro M_X α_GUT hα
+    simp only [minimalSU5_lifetime_years, protonLifetime_from_gut]
+    field_simp [hα]
+    ring
+  · intro M_X α_GUT hα
+    simp only [minimalSU5_lifetime_years, protonLifetime_from_gut]
+    field_simp [hα]
+    ring
+
+#check gut_s994_inverse_quadratic_alpha_gut_scaling_and_superk_decade_gap_matches_derived
+assert_pure_kernel gut_s994_inverse_quadratic_alpha_gut_scaling_and_superk_decade_gap_matches_derived
+
 end PhysProof
 
 -- ============================================================

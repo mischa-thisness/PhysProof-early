@@ -989,10 +989,61 @@ theorem nagata_discharge_corners_and_slack_matches_derived :
   push_cast at hlo
   exact hlo
 
+/-- **GLM four-fold photon-number halving law and N=3/N=4 benchmark ratio and gap match derived scaling.**
+    Proves that quadrupling the photon number halves the Heisenberg-to-SQL ratio
+    (`glmHeisenbergSqlRatio (4 * N) = (1 / 2) * glmHeisenbergSqlRatio N`), instantiates
+    `N = 1` and `N = 2`, and pins the exact ratio (`2887 / 2500`) and 1σ inter-band gap
+    (`193 / 2500`) between `heisenberg_to_sql_ratio_n3` and `heisenberg_to_sql_ratio_n4`. -/
+theorem glm_quadruple_photon_halving_and_n4_n3_ratio_matches_derived :
+    (∀ N : ℕ, glmHeisenbergSqlRatio (4 * N) = (1 / 2) * glmHeisenbergSqlRatio N) ∧
+    glmHeisenbergSqlRatio 4 = (1 / 2) * glmHeisenbergSqlRatio 1 ∧
+    glmHeisenbergSqlRatio 8 = (1 / 2) * glmHeisenbergSqlRatio 2 ∧
+    heisenberg_to_sql_ratio_n3.value / heisenberg_to_sql_ratio_n4.value = 2887 / 2500 ∧
+    (heisenberg_to_sql_ratio_n3.value - heisenberg_to_sql_ratio_n3.uncertainty) -
+      (heisenberg_to_sql_ratio_n4.value + heisenberg_to_sql_ratio_n4.uncertainty) = 193 / 2500 := by
+  have hquad : ∀ N : ℕ, glmHeisenbergSqlRatio (4 * N) = (1 / 2) * glmHeisenbergSqlRatio N := by
+    intro N
+    unfold glmHeisenbergSqlRatio
+    rw [Nat.cast_mul, Nat.cast_ofNat, Real.sqrt_mul (by norm_num)]
+    have h4 : Real.sqrt 4 = 2 := by
+      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    rw [h4, ← one_div_mul_one_div]
+  refine ⟨hquad, hquad 1, hquad 2,
+          by simp [heisenberg_to_sql_ratio_n3, heisenberg_to_sql_ratio_n4]; norm_num,
+          by simp [heisenberg_to_sql_ratio_n3, heisenberg_to_sql_ratio_n4]; norm_num⟩
+
+/-- **Nagata four-photon visibility and phase-sensitivity separation, ceiling slack, and GLM fraction match derived bounds.**
+    Proves that `nagata_four_photon_visibility` (`0.82 ± 0.06`) and `nagata_phase_sensitivity_multiple`
+    (`1.3 ± 0.1`) have disjoint 1σ intervals with exact gap `8/25` (`0.32`), that the visibility
+    1σ upper edge has exact interferometric ceiling slack `3/25 = 2 * σ_V`, and that the observed
+    phase-sensitivity enhancement `1.3` equals `13/20` of the ideal `N = 4` Heisenberg ceiling
+    `(glmHeisenbergSqlRatio 4)⁻¹ = 2`. -/
+theorem nagata_visibility_and_sensitivity_combined_margins_matches_derived :
+    nagata_four_photon_visibility.disjointFrom nagata_phase_sensitivity_multiple ∧
+    (nagata_phase_sensitivity_multiple.value - nagata_phase_sensitivity_multiple.uncertainty) -
+      (nagata_four_photon_visibility.value + nagata_four_photon_visibility.uncertainty) = 8 / 25 ∧
+    1 - (nagata_four_photon_visibility.value + nagata_four_photon_visibility.uncertainty) =
+      2 * nagata_four_photon_visibility.uncertainty ∧
+    (nagata_phase_sensitivity_multiple.value : ℝ) / (glmHeisenbergSqlRatio 4)⁻¹ = 13 / 20 ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨Measurement.disjointFrom_of_upper_lt_lower _ _
+            (by simp [nagata_four_photon_visibility, nagata_phase_sensitivity_multiple]; norm_num),
+          by simp [nagata_four_photon_visibility, nagata_phase_sensitivity_multiple]; norm_num,
+          by simp [nagata_four_photon_visibility]; norm_num,
+          ?_,
+          nagataVisibilityTest_consistent,
+          nagataSensitivityTest_consistent⟩
+  rw [nagata_sensitivity_glm_ceiling_matches_derived.2.1]
+  simp [nagata_phase_sensitivity_multiple]
+  norm_num
+
 #check nagata_sensitivity_glm_ceiling_matches_derived
 #check glm_scaling_chain_and_disjoint_ratios_matches_derived
 #check glm_variance_ratio_law_matches_derived
 #check nagata_discharge_corners_and_slack_matches_derived
+#check glm_quadruple_photon_halving_and_n4_n3_ratio_matches_derived
+#check nagata_visibility_and_sensitivity_combined_margins_matches_derived
 
 assert_pure_kernel heisenberg_to_sql_ratio_n4_matches_derived
 assert_pure_kernel heisenberg_to_sql_ratio_n3_matches_derived
@@ -1001,5 +1052,7 @@ assert_pure_kernel nagata_sensitivity_glm_ceiling_matches_derived
 assert_pure_kernel glm_scaling_chain_and_disjoint_ratios_matches_derived
 assert_pure_kernel glm_variance_ratio_law_matches_derived
 assert_pure_kernel nagata_discharge_corners_and_slack_matches_derived
+assert_pure_kernel glm_quadruple_photon_halving_and_n4_n3_ratio_matches_derived
+assert_pure_kernel nagata_visibility_and_sensitivity_combined_margins_matches_derived
 
 end PhysProof

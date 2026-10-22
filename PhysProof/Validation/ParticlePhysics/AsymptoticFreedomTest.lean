@@ -798,4 +798,65 @@ theorem af_s990_sun_casimir_ratio_and_sm_inverse_sum_matches_derived :
 #check af_s990_sun_casimir_ratio_and_sm_inverse_sum_matches_derived
 assert_pure_kernel af_s990_sun_casimir_ratio_and_sm_inverse_sum_matches_derived
 
+/-- **Pure-gauge `SU(N)` Casimir beta additivity (`b₀(SU(5)) = b₀(SU(2)) + b₀(SU(3))`) and strong-coupling ratios match QCD running.**
+    Proves that `Constructive.betaCoefficient_SUN (M + N) = Constructive.betaCoefficient_SUN M + Constructive.betaCoefficient_SUN N`,
+    that the `SU(5)` pure-gauge beta coefficient equals the sum of the `SU(2)` and `SU(3)` coefficients
+    with `Constructive.betaCoefficient_SUN 5 / Constructive.betaCoefficient_SUN 3 = 5 / 3`, and pins
+    the empirical strong-coupling ratios `α_s(m_τ) / α_s(M_Z) = 157 / 59` and
+    `α_s(m_τ) / α_s(1 TeV) = 785 / 219` alongside `TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest)`. -/
+theorem af_s994_sun_beta_linearity_and_su5_casimir_matches_derived :
+    (∀ M N : ℕ,
+      Constructive.betaCoefficient_SUN (M + N) =
+        Constructive.betaCoefficient_SUN M + Constructive.betaCoefficient_SUN N) ∧
+    Constructive.betaCoefficient_SUN 5 =
+      Constructive.betaCoefficient_SUN 2 + Constructive.betaCoefficient_SUN 3 ∧
+    Constructive.betaCoefficient_SUN 5 / Constructive.betaCoefficient_SUN 3 = (5 : ℝ) / 3 ∧
+    alpha_s_tau.value / alpha_s_mz.value = 157 / 59 ∧
+    alpha_s_tau.value / alpha_s_1tev.value = 785 / 219 ∧
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) := by
+  have hlin : ∀ M N : ℕ,
+      Constructive.betaCoefficient_SUN (M + N) =
+        Constructive.betaCoefficient_SUN M + Constructive.betaCoefficient_SUN N := by
+    intro M N
+    unfold Constructive.betaCoefficient_SUN
+    push_cast
+    ring
+  refine ⟨hlin, hlin 2 3, ?_,
+          by norm_num [alpha_s_tau, alpha_s_mz],
+          by norm_num [alpha_s_tau, alpha_s_1tev],
+          asymptoticFreedomTest_consistent⟩
+  unfold Constructive.betaCoefficient_SUN
+  have hpi : (Real.pi : ℝ) ≠ 0 := Real.pi_ne_zero
+  push_cast
+  field_simp
+
+#check af_s994_sun_beta_linearity_and_su5_casimir_matches_derived
+assert_pure_kernel af_s994_sun_beta_linearity_and_su5_casimir_matches_derived
+
+/-- **Reciprocal consistency of `α_s(M_Z)` with `α₃⁻¹(M_Z)` and electroweak-to-strong inverse-coupling ratios at `M_Z` match SM hierarchy.**
+    Proves that the product `alpha_s_mz.value * alpha3_inv_mz.value` (`0.1180 × 8.475 = 1.00005`)
+    agrees with unity within `1 / 20000` (`5 × 10⁻⁵`, well inside the combined 1σ
+    uncertainty), pins the exact inverse-coupling ratios `α₂⁻¹(M_Z) / α₃⁻¹(M_Z) = 5914 / 1695`
+    and `α₁⁻¹(M_Z) / α₂⁻¹(M_Z) = 5900 / 2957`, and conjoins the three `M_Z` consistency witnesses. -/
+theorem af_s994_electroweak_to_strong_inverse_ratios_and_reciprocals_matches_derived :
+    alpha_s_mz.value * alpha3_inv_mz.value - 1 = 1 / 20000 ∧
+    alpha2_inv_mz.value / alpha3_inv_mz.value = 5914 / 1695 ∧
+    alpha1_inv_mz.value / alpha2_inv_mz.value = 5900 / 2957 ∧
+    (348 / 100 : ℚ) < alpha2_inv_mz.value / alpha3_inv_mz.value ∧
+    alpha2_inv_mz.value / alpha3_inv_mz.value < 349 / 100 ∧
+    TestablePrediction.isConsistent (alpha := Alpha1InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha2InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha3InvMZTest) := by
+  refine ⟨by norm_num [alpha_s_mz, alpha3_inv_mz],
+          by norm_num [alpha2_inv_mz, alpha3_inv_mz],
+          by norm_num [alpha1_inv_mz, alpha2_inv_mz],
+          by norm_num [alpha2_inv_mz, alpha3_inv_mz],
+          by norm_num [alpha2_inv_mz, alpha3_inv_mz],
+          alpha1InvMZTest_consistent,
+          alpha2InvMZTest_consistent,
+          alpha3InvMZTest_consistent⟩
+
+#check af_s994_electroweak_to_strong_inverse_ratios_and_reciprocals_matches_derived
+assert_pure_kernel af_s994_electroweak_to_strong_inverse_ratios_and_reciprocals_matches_derived
+
 end PhysProof
