@@ -1,0 +1,57 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/detect-axiom-discharge.py",
+      "--root",
+      "META/cyclic-covariance-2026-10-21/scan-source",
+      "--json"
+    ],
+    "exit": 0,
+    "output": "META/cyclic-covariance-2026-10-21/detect-axiom-discharge.json"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/detect-conditional-form.py",
+      "--root",
+      "META/cyclic-covariance-2026-10-21/scan-source",
+      "--json"
+    ],
+    "exit": 0,
+    "output": "META/cyclic-covariance-2026-10-21/detect-conditional-form.json"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/detect-exfalso-vacuous.py",
+      "--root",
+      "META/cyclic-covariance-2026-10-21/scan-source",
+      "--json"
+    ],
+    "exit": 0,
+    "output": "META/cyclic-covariance-2026-10-21/detect-exfalso-vacuous.json"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/detect-unused-hypothesis.py",
+      "--root",
+      "META/cyclic-covariance-2026-10-21/scan-source",
+      "--json"
+    ],
+    "exit": 0,
+    "output": "META/cyclic-covariance-2026-10-21/detect-unused-hypothesis.json"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/detect-degenerate-witness.py",
+      "--root",
+      "META/cyclic-covariance-2026-10-21/scan-source",
+      "--json"
+    ],
+    "exit": 0,
+    "output": "META/cyclic-covariance-2026-10-21/detect-degenerate-witness.json"
+  }
+]
