@@ -1,0 +1,30 @@
+{
+  "source_sha256": "26e63d8434d0feaf5a4cca5c62ac1f9c952e6f310f3e2c58bc316c1cf7bff4ce",
+  "runs": [
+    {
+      "script": "detect-conditional-form.py",
+      "exit": 0,
+      "output": "detect-conditional-form.json",
+      "sha256": "f7cf20bbfe4bb38160c155c98965427f6602777c7f71649dc16990fa1fb4cb45"
+    },
+    {
+      "script": "detect-axiom-discharge.py",
+      "exit": 0,
+      "output": "detect-axiom-discharge.json",
+      "sha256": "9110f5b2577fec9e06ee2b942266250217ca9e066447505a2568ff6ff8342f99"
+    },
+    {
+      "script": "detect-exfalso-vacuous.py",
+      "exit": 0,
+      "output": "detect-exfalso-vacuous.json",
+      "sha256": "0d5a205bde1485dc4a7c7f08fd08ca7ffd9590efff762e8a4e2d5e17183231fd"
+    },
+    {
+      "script": "detect-degenerate-witness.py",
+      "exit": 0,
+      "output": "detect-degenerate-witness.json",
+      "sha256": "6c43c58a1fbac91399a7019ac0f35821b99e7ecc494bec08f8a00c2838c1e852"
+    }
+  ],
+  "scope": "Standalone exact-source corpus scans, not global project coverage; no canonical reports were regenerated."
+}
