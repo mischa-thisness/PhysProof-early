@@ -731,11 +731,122 @@ example : sc_w7_londonInverseSq_nm2 (london_penetration_al.value : ℝ) ∈
 #check sc_w7_bcs_single_gap_and_euler_identity_matches_derived
 #check sc_w7_london_stiffness_and_ybco_scale_matches_derived
 
+/-! ## Session 990: BCS gap-to-T_c inversion and YBCO liquid-nitrogen margin / London stiffness reciprocity derived bridges -/
+
+/-- **Inferred weak-coupling BCS critical temperature** `T_c = (2Δ(0)/k_B) / bcsGapRatio` (in kelvin)
+    from a zero-temperature double-gap scale `2Δ(0)/k_B`. -/
+noncomputable def sc_w12_bcsInferredTc_K (doubleGap_K : ℝ) : ℝ :=
+  doubleGap_K / bcsGapRatio
+
+/-- **Ratio of central YBCO and Nb critical temperatures** `T_c(YBCO) / T_c(Nb) = 92 / 9.25 = 368 / 37`. -/
+noncomputable def sc_w12_ybcoOverNbTcRatio : ℝ :=
+  (ybco_critical_temp.value : ℝ) / (nb_critical_temp.value : ℝ)
+
+/-- **Thermal margin above the 77 K atmospheric liquid-nitrogen boiling point** (in kelvin). -/
+noncomputable def sc_w12_nitrogenMargin_K (Tc : ℝ) : ℝ :=
+  Tc - 77
+
+/-- **Weak-coupling BCS gap-to-`T_c` inversion & YBCO/Nb gap-scale ratio invariance derived bridge
+    (`sc_w12_bcs_gap_inversion_and_tc_ratio_matches_derived`):**
+    1. Because `bcsGapRatio > 0`, `sc_w12_bcsInferredTc_K` and `sc_val_bcsDoubleGap_K` are exact
+       two-sided inverses (`sc_w12_bcsInferredTc_K (sc_val_bcsDoubleGap_K Tc) = Tc`);
+    2. At the niobium double-gap temperature `32.65 K`, the inferred critical temperature
+       `sc_w12_bcsInferredTc_K (3265 / 100)` lies in `[9.22, 9.28] K ⊆ [9, 10] K`;
+    3. The ratio of weak-coupling double-gap scales at the central YBCO and Nb temperatures equals
+       `sc_w12_ybcoOverNbTcRatio = 368 / 37 ∈ [9.94, 9.95]` (canceling `bcsGapRatio`);
+    4. Both `BCSGapRatioTest` and `NbCriticalTempTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem sc_w12_bcs_gap_inversion_and_tc_ratio_matches_derived :
+    (∀ Tc : ℝ, sc_w12_bcsInferredTc_K (sc_val_bcsDoubleGap_K Tc) = Tc) ∧
+    sc_w12_bcsInferredTc_K (3265 / 100) ∈ Set.Icc (922 / 100 : ℝ) (928 / 100) ∧
+    sc_w12_bcsInferredTc_K (3265 / 100) ∈
+      TestablePrediction.theoreticalBound (alpha := NbCriticalTempTest) ∧
+    sc_val_bcsDoubleGap_K (ybco_critical_temp.value : ℝ) /
+      sc_val_bcsDoubleGap_K (nb_critical_temp.value : ℝ) = sc_w12_ybcoOverNbTcRatio ∧
+    sc_w12_ybcoOverNbTcRatio ∈ Set.Icc (994 / 100 : ℝ) (995 / 100) ∧
+    TestablePrediction.isConsistent (alpha := BCSGapRatioTest) ∧
+    TestablePrediction.isConsistent (alpha := NbCriticalTempTest) := by
+  have hbcs := bcsGapRatio_mem_precise_band
+  rw [Set.mem_Icc] at hbcs
+  have hbcs_pos : (0 : ℝ) < bcsGapRatio := by linarith [hbcs.1]
+  have hinferred : sc_w12_bcsInferredTc_K (3265 / 100) ∈ Set.Icc (922 / 100 : ℝ) (928 / 100) := by
+    unfold sc_w12_bcsInferredTc_K
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hbcs_pos]; linarith [hbcs.2]
+    · rw [div_le_iff₀ hbcs_pos]; linarith [hbcs.1]
+  refine ⟨?_, hinferred, ?_, ?_, ?_, bcsGapRatioTest_consistent, nbCriticalTempTest_consistent⟩
+  · intro Tc
+    unfold sc_w12_bcsInferredTc_K sc_val_bcsDoubleGap_K
+    exact mul_div_cancel_left₀ Tc (ne_of_gt hbcs_pos)
+  · change sc_w12_bcsInferredTc_K (3265 / 100) ∈ Set.Icc (9 : ℝ) 10
+    rw [Set.mem_Icc] at hinferred ⊢
+    constructor <;> linarith [hinferred.1, hinferred.2]
+  · unfold sc_val_bcsDoubleGap_K sc_w12_ybcoOverNbTcRatio
+    exact mul_div_mul_left (ybco_critical_temp.value : ℝ) (nb_critical_temp.value : ℝ)
+      (ne_of_gt hbcs_pos)
+  · unfold sc_w12_ybcoOverNbTcRatio
+    simp only [ybco_critical_temp, nb_critical_temp, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+
+/-- **YBCO liquid-nitrogen boiling margin & London stiffness reciprocity derived bridge
+    (`sc_w12_ybco_nitrogen_margin_and_london_stiffness_ratio_matches_derived`):**
+    1. Across the 1σ YBCO critical-temperature interval `Tc ∈ ybco_critical_temp.interval`
+       (`[91, 93] K`), the single-quasiparticle weak-coupling scale `sc_w7_bcsSingleGap_K Tc` lies in
+       `[160, 165] K` and the liquid-nitrogen margin `sc_w12_nitrogenMargin_K Tc` lies in `[14, 16] K`;
+    2. Across the aluminum London penetration depth interval `λ ∈ london_penetration_al.interval`
+       (`[45, 55] nm`), `λ ^ 2 * sc_w7_londonInverseSq_nm2 λ = 1`, and at the central `50 nm` value
+       `sc_w7_londonInverseSq_nm2 (london_penetration_al.value : ℝ) = 1 / 2500 ∈ [1 / 3025, 1 / 2025]`;
+    3. Both `LondonPenetrationAlTest` and `YBCOCriticalTempTest` satisfy `TestablePrediction.isConsistent`,
+       and `ybco_critical_temp` refutes the `[0, 40] K` cap. -/
+theorem sc_w12_ybco_nitrogen_margin_and_london_stiffness_ratio_matches_derived :
+    (∀ Tc ∈ ybco_critical_temp.interval,
+      sc_w7_bcsSingleGap_K Tc ∈ Set.Icc (160 : ℝ) 165 ∧
+      sc_w12_nitrogenMargin_K Tc ∈ Set.Icc (14 : ℝ) 16) ∧
+    (∀ lam ∈ london_penetration_al.interval,
+      lam ^ 2 * sc_w7_londonInverseSq_nm2 lam = 1) ∧
+    sc_w7_londonInverseSq_nm2 (london_penetration_al.value : ℝ) = 1 / 2500 ∧
+    TestablePrediction.isConsistent (alpha := LondonPenetrationAlTest) ∧
+    TestablePrediction.isConsistent (alpha := YBCOCriticalTempTest) ∧
+    ¬ ybco_critical_temp.consistentWith (Set.Icc (0 : ℝ) 40) := by
+  have hbcs := bcsGapRatio_mem_precise_band
+  rw [Set.mem_Icc] at hbcs
+  refine ⟨?_, ?_, ?_, londonPenetrationAlTest_consistent, ybcoCriticalTempTest_consistent,
+    ybco_exceeds_bcs_limit_violates⟩
+  · intro Tc hTc
+    simp only [Measurement.interval, ybco_critical_temp, sc_w7_bcsSingleGap_K,
+      sc_w7_bcsSingleGapRatio, sc_w12_nitrogenMargin_K, Set.mem_Icc] at hTc ⊢
+    push_cast at hTc
+    refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> nlinarith [hbcs.1, hbcs.2, hTc.1, hTc.2]
+  · intro lam hlam
+    simp only [Measurement.interval, london_penetration_al, sc_w7_londonInverseSq_nm2,
+      Set.mem_Icc] at hlam ⊢
+    push_cast at hlam
+    have hpos : (0 : ℝ) < lam ^ 2 := by nlinarith [hlam.1]
+    exact mul_one_div_cancel (ne_of_gt hpos)
+  · unfold sc_w7_londonInverseSq_nm2
+    simp only [london_penetration_al]
+    norm_num
+
+example : sc_w12_bcsInferredTc_K (sc_val_bcsDoubleGap_K 9.25) = 9.25 :=
+  sc_w12_bcs_gap_inversion_and_tc_ratio_matches_derived.1 9.25
+
+example : sc_w7_londonInverseSq_nm2 (london_penetration_al.value : ℝ) = 1 / 2500 :=
+  sc_w12_ybco_nitrogen_margin_and_london_stiffness_ratio_matches_derived.2.2.1
+
+#check sc_w12_bcsInferredTc_K
+#check sc_w12_ybcoOverNbTcRatio
+#check sc_w12_nitrogenMargin_K
+#check sc_w12_bcs_gap_inversion_and_tc_ratio_matches_derived
+#check sc_w12_ybco_nitrogen_margin_and_london_stiffness_ratio_matches_derived
+
 assert_pure_kernel bcs_gap_ratio_matches_derived
 assert_pure_kernel sc_val_bcs_precise_enclosure_matches_derived
 assert_pure_kernel sc_val_nb_ybco_gap_scale_matches_derived
 assert_pure_kernel sc_w7_bcs_single_gap_and_euler_identity_matches_derived
 assert_pure_kernel sc_w7_london_stiffness_and_ybco_scale_matches_derived
+assert_pure_kernel sc_w12_bcs_gap_inversion_and_tc_ratio_matches_derived
+assert_pure_kernel sc_w12_ybco_nitrogen_margin_and_london_stiffness_ratio_matches_derived
 
 end PhysProof
 
