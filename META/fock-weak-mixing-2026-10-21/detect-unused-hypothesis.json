@@ -1,0 +1,36 @@
+{
+  "generated": "2026-10-22T04:10:49.034394+00:00",
+  "findings": [
+    {
+      "name": "tendsto_inner_of_dense_bounded",
+      "file": "META/fock-weak-mixing-2026-10-21/scan-scope/FockWeakMixing.lean",
+      "line": 22,
+      "unused": [
+        "hC"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [Metric.tendsto_nhds]   intro \u03b5 h\u03b5   obtain \u27e8y, hy, hxy\u27e9 := Metric.mem_closure_iff.mp (hD x)     (\u03b5 / (2 * (C + 1))) (by positivity)   have hsmall : \u2016x "
+    },
+    {
+      "name": "tendsto_inner_pureFock",
+      "file": "META/fock-weak-mixing-2026-10-21/scan-scope/FockWeakMixing.lean",
+      "line": 62,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   induction n generalizing m with   | zero =>     cases m with     | zero => omega     | succ m =>       simpa only [pureFock_zero, vacuum_inner_pureFock_suc"
+    }
+  ],
+  "stats": {
+    "total_findings": 2,
+    "findings_with_3plus": 0,
+    "high_confidence": 0,
+    "low_confidence": 2,
+    "high_confidence_3plus": 0
+  }
+}
