@@ -574,10 +574,67 @@ theorem bd_2d_n_pair_empty_interval_scaling_matches_derived :
   · change bd2dEmptyIntervalAction 2 ∈ Set.Icc (0 : ℝ) 20
     rw [hlin 2]; norm_num
 
+/-- **2D Benincasa–Dowker 3-element chain (`5` empty intervals, `1` one-element interval) action bridge
+    (`bd_2d_three_element_chain_action_matches_derived`):**
+    1. A 3-element causal chain `x ≺ y ≺ z` has `5` pairs at layer `k = 0` (`3` reflexive pairs plus
+       `2` links `(x,y), (y,z)`), `1` pair `(x,z)` at layer `k = 1` (with interior `{y}`), and `0` pairs
+       at layer `k = 2`; its 2D Benincasa–Dowker action evaluates to
+       `5 * bdCoefficient 2 0 + 1 * bdCoefficient 2 1 + 0 * bdCoefficient 2 2 = 2 = (bd_2d_coeff_c0.value : ℝ)`;
+    2. The difference between the 2-element chain action (`6`) and the 3-element chain action (`2`)
+       equals `4 = -bdCoefficient 2 1 / 2`;
+    3. Both values lie inside `TestablePrediction.theoreticalBound (alpha := BD2DChainActionTest)` (`[0, 20]`),
+       paired with `BD2DCoeffC0Test` and `BD2DCoeffC1Test` consistency. -/
+theorem bd_2d_three_element_chain_action_matches_derived :
+    5 * bdCoefficient 2 0 + 1 * bdCoefficient 2 1 + 0 * bdCoefficient 2 2 =
+      (bd_2d_coeff_c0.value : ℝ) ∧
+    (bd_2d_chain_action.value : ℝ) -
+      (5 * bdCoefficient 2 0 + 1 * bdCoefficient 2 1 + 0 * bdCoefficient 2 2) =
+      -bdCoefficient 2 1 / 2 ∧
+    5 * bdCoefficient 2 0 + 1 * bdCoefficient 2 1 + 0 * bdCoefficient 2 2 ∈
+      TestablePrediction.theoreticalBound (alpha := BD2DChainActionTest) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC0Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC1Test) := by
+  refine ⟨?_, ?_, ?_, bd2DCoeffC0Test_consistent, bd2DCoeffC1Test_consistent⟩
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_coeff_c0]; norm_num
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+  · change 5 * bdCoefficient 2 0 + 1 * bdCoefficient 2 1 + 0 * bdCoefficient 2 2 ∈
+      Set.Icc (0 : ℝ) 20
+    simp [bdCoefficient, bdCoefficient2d]; norm_num
+
+/-- **2D Benincasa–Dowker polynomial generating identity `∑ C_k^{(2)} x^k = 2(1 - 2x)²`
+    (`bd_2d_polynomial_generating_identity_matches_derived`):**
+    1. For every `x : ℝ`, the 2D Benincasa–Dowker layer generating polynomial factors into a
+       perfect square: `bdCoefficient 2 0 + bdCoefficient 2 1 * x + bdCoefficient 2 2 * x ^ 2 = 2 * (1 - 2 * x) ^ 2`;
+    2. At the root `x = 1 / 2`, the weighted layer sum vanishes identically (`= 0`);
+    3. At `x = -1 / 2`, the weighted layer sum evaluates to `8 = (bd_2d_coeff_c2.value : ℝ)` and lies in
+       `bd_2d_coeff_c2.interval`, paired with `BD2DCoeffC2Test` consistency. -/
+theorem bd_2d_polynomial_generating_identity_matches_derived :
+    (∀ x : ℝ,
+      bdCoefficient 2 0 + bdCoefficient 2 1 * x + bdCoefficient 2 2 * x ^ 2 =
+        2 * (1 - 2 * x) ^ 2) ∧
+    bdCoefficient 2 0 + bdCoefficient 2 1 * (1 / 2 : ℝ) +
+      bdCoefficient 2 2 * (1 / 2 : ℝ) ^ 2 = 0 ∧
+    bdCoefficient 2 0 + bdCoefficient 2 1 * (-1 / 2 : ℝ) +
+      bdCoefficient 2 2 * (-1 / 2 : ℝ) ^ 2 ∈ bd_2d_coeff_c2.interval ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC2Test) := by
+  have hpoly : ∀ x : ℝ,
+      bdCoefficient 2 0 + bdCoefficient 2 1 * x + bdCoefficient 2 2 * x ^ 2 =
+        2 * (1 - 2 * x) ^ 2 := by
+    intro x
+    simp [bdCoefficient, bdCoefficient2d]
+    ring
+  refine ⟨hpoly, ?_, ?_, bd2DCoeffC2Test_consistent⟩
+  · rw [hpoly (1 / 2)]; norm_num
+  · rw [hpoly (-1 / 2)]
+    simp [Measurement.interval, bd_2d_coeff_c2]
+    norm_num
+
 #check bd_2d_layer_moment_and_truncation_matches_derived
 #check bd_2d_chain_per_pair_scaling_matches_derived
 #check bd_2d_second_layer_moment_and_ratio_matches_derived
 #check bd_2d_n_pair_empty_interval_scaling_matches_derived
+#check bd_2d_three_element_chain_action_matches_derived
+#check bd_2d_polynomial_generating_identity_matches_derived
 
 open Lean Elab Command in
 local elab "assert_pure_kernel " id:ident : command => do
@@ -595,6 +652,8 @@ assert_pure_kernel bd_2d_layer_moment_and_truncation_matches_derived
 assert_pure_kernel bd_2d_chain_per_pair_scaling_matches_derived
 assert_pure_kernel bd_2d_second_layer_moment_and_ratio_matches_derived
 assert_pure_kernel bd_2d_n_pair_empty_interval_scaling_matches_derived
+assert_pure_kernel bd_2d_three_element_chain_action_matches_derived
+assert_pure_kernel bd_2d_polynomial_generating_identity_matches_derived
 
 end PhysProof
 

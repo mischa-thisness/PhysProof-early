@@ -312,8 +312,60 @@ theorem chsh_pred_cauchy_schwarz_and_unit_scale_matches_derived :
     rw [chshScaledInterval_one, Quantum.CHSH.pauliObservables_operator]
     exact chshPredictionCorpus_matches_derived m hm
 
+/-- **Derived `3/2`-sigma scaled interval containment and nested-scale monotonicity
+    (`chsh_pred_three_halves_radius_and_nesting_matches_derived`):**
+    (1) for every `m : Measurement` and `k₁ ≤ k₂`, `chshScaledInterval m k₁ ⊆ chshScaledInterval m k₂`;
+    (2) at `k = 3 / 2 < 35 / 18`, every `m ∈ chshPredictionCorpus` satisfies
+    `chshScaledInterval m (3 / 2) ⊆ Set.Ioc 2 ‖Quantum.PauliCHSH.chshOp‖`;
+    (3) the limiting benchmark `hensen2016_chsh` at `k = 3 / 2` has lower edge `208 / 100`, strictly
+    exceeding the LHV bound `2` by `2 / 25`. -/
+theorem chsh_pred_three_halves_radius_and_nesting_matches_derived :
+    (∀ (m : Measurement) (k₁ k₂ : ℝ), k₁ ≤ k₂ →
+      chshScaledInterval m k₁ ⊆ chshScaledInterval m k₂) ∧
+    (∀ m ∈ chshPredictionCorpus,
+      chshScaledInterval m (3 / 2) ⊆ Set.Ioc 2 ‖Quantum.PauliCHSH.chshOp‖) ∧
+    (hensen2016_chsh.value : ℝ) - (3 / 2 : ℝ) * hensen2016_chsh.uncertainty = 208 / 100 := by
+  refine ⟨?_, ?_, by norm_num [hensen2016_chsh]⟩
+  · intro m k₁ k₂ hk x hx
+    change (m.value : ℝ) - k₁ * m.uncertainty ≤ x ∧ x ≤ (m.value : ℝ) + k₁ * m.uncertainty at hx
+    change (m.value : ℝ) - k₂ * m.uncertainty ≤ x ∧ x ≤ (m.value : ℝ) + k₂ * m.uncertainty
+    have hu : (0 : ℝ) ≤ m.uncertainty := by exact_mod_cast m.uncertainty_nonneg
+    have hmul : k₁ * m.uncertainty ≤ k₂ * m.uncertainty := mul_le_mul_of_nonneg_right hk hu
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  · rw [Quantum.PauliCHSH.chsh_pauli_norm,
+        chshPredictionCorpus_sharp_radius (3 / 2) (by norm_num)]
+    norm_num
+
+/-- **Derived `hensen2015` vs `storz_chsh` 1σ LHV margins, disjointness, and Pauli operator norm
+    (`chsh_pred_storz_hensen2015_margin_and_pauli_norm_matches_derived`):**
+    (1) `‖Quantum.CHSH.pauliObservables.operator‖ = 2 * Real.sqrt 2`;
+    (2) the two additional loophole-free benchmarks `hensen2015` (NV centers, `2.42 ± 0.20`) and
+    `storz_chsh` (superconducting circuits, `2.0747 ± 0.0033`) have exact 1σ excesses above `2` of
+    `22 / 100` and `714 / 10000`, and their 1σ intervals are disjoint (`storz_chsh.disjointFrom hensen2015`);
+    (3) every `m ∈ chshPredictionCorpus` is consistent with `Set.Ioc 2 ‖Quantum.CHSH.pauliObservables.operator‖`. -/
+theorem chsh_pred_storz_hensen2015_margin_and_pauli_norm_matches_derived :
+    ‖Quantum.CHSH.pauliObservables.operator‖ = 2 * Real.sqrt 2 ∧
+    (hensen2015.value : ℝ) - hensen2015.uncertainty - 2 = 22 / 100 ∧
+    (storz_chsh.value : ℝ) - storz_chsh.uncertainty - 2 = 714 / 10000 ∧
+    storz_chsh.disjointFrom hensen2015 ∧
+    ∀ m ∈ chshPredictionCorpus,
+      m.consistentWith (Set.Ioc 2 ‖Quantum.CHSH.pauliObservables.operator‖) := by
+  refine ⟨?_,
+    by norm_num [hensen2015],
+    by norm_num [storz_chsh],
+    ?_,
+    chsh_pred_pauli_observables_matches_derived.2.2⟩
+  · rw [Quantum.CHSH.pauliObservables_operator, Quantum.PauliCHSH.chsh_pauli_norm]
+  · unfold Measurement.disjointFrom Measurement.interval
+    rw [Set.disjoint_left]
+    rintro x ⟨_, hhi⟩ ⟨hlo, _⟩
+    norm_num [storz_chsh, hensen2015] at hhi hlo
+    linarith
+
 #check chsh_pred_critical_radius_lhv_and_sq_ceiling_matches_derived
 #check chsh_pred_cauchy_schwarz_and_unit_scale_matches_derived
+#check chsh_pred_three_halves_radius_and_nesting_matches_derived
+#check chsh_pred_storz_hensen2015_margin_and_pauli_norm_matches_derived
 
 assert_no_sorry chsh_pred_pauli_observables_matches_derived
 assert_no_sorry chsh_pred_sharp_radius_window_matches_derived
@@ -321,11 +373,15 @@ assert_no_sorry chsh_pred_loophole_free_endpoints_matches_derived
 assert_no_sorry chsh_pred_critical_radius_exclusion_matches_derived
 assert_no_sorry chsh_pred_critical_radius_lhv_and_sq_ceiling_matches_derived
 assert_no_sorry chsh_pred_cauchy_schwarz_and_unit_scale_matches_derived
+assert_no_sorry chsh_pred_three_halves_radius_and_nesting_matches_derived
+assert_no_sorry chsh_pred_storz_hensen2015_margin_and_pauli_norm_matches_derived
 assert_pure_kernel chsh_pred_pauli_observables_matches_derived
 assert_pure_kernel chsh_pred_sharp_radius_window_matches_derived
 assert_pure_kernel chsh_pred_loophole_free_endpoints_matches_derived
 assert_pure_kernel chsh_pred_critical_radius_exclusion_matches_derived
 assert_pure_kernel chsh_pred_critical_radius_lhv_and_sq_ceiling_matches_derived
 assert_pure_kernel chsh_pred_cauchy_schwarz_and_unit_scale_matches_derived
+assert_pure_kernel chsh_pred_three_halves_radius_and_nesting_matches_derived
+assert_pure_kernel chsh_pred_storz_hensen2015_margin_and_pauli_norm_matches_derived
 
 end PhysProof

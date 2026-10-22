@@ -897,6 +897,91 @@ theorem chsh_corpus_involution_squares_and_solid_state_ion_matches_derived :
 
 #check chsh_corpus_involution_squares_and_solid_state_ion_matches_derived
 
+open scoped Matrix.Norms.L2Operator in
+/-- **Derived corpus extremal span (`Weihs 1998` vs `Ansmann 2009`), 1σ disjointness, and operator-norm window
+    (`chsh_corpus_extremal_span_and_disjointness_matches_derived`):**
+    (1) `‖chshOp‖ = 2 * Real.sqrt 2` and `‖chshOp‖ ^ 2 = 8`;
+    (2) the central-value span across the 8-experiment corpus between the highest-violation optical
+    benchmark (`weihs1998_chsh`, `2.73`) and the Josephson phase-qubit benchmark (`ansmann2009_chsh`, `2.0732`)
+    equals `821 / 1250` (`0.6568`), and their 1σ intervals are disjoint (`ansmann2009_chsh.disjointFrom weihs1998_chsh`);
+    (3) every `m ∈ chshCorpus` satisfies `(ansmann2009_chsh.value : ℝ) ≤ (m.value : ℝ) ∧ (m.value : ℝ) ≤ (weihs1998_chsh.value : ℝ)`
+    and `m.consistentWith (Set.Ioc 2 ‖chshOp‖)`. -/
+theorem chsh_corpus_extremal_span_and_disjointness_matches_derived :
+    ‖PhysProof.Quantum.PauliCHSH.chshOp‖ = 2 * Real.sqrt 2 ∧
+    (weihs1998_chsh.value : ℝ) - (ansmann2009_chsh.value : ℝ) = 821 / 1250 ∧
+    ansmann2009_chsh.disjointFrom weihs1998_chsh ∧
+    (∀ m ∈ chshCorpus,
+      (ansmann2009_chsh.value : ℝ) ≤ (m.value : ℝ) ∧
+      (m.value : ℝ) ≤ (weihs1998_chsh.value : ℝ) ∧
+      m.consistentWith (Set.Ioc 2 ‖PhysProof.Quantum.PauliCHSH.chshOp‖)) := by
+  refine ⟨PhysProof.Quantum.PauliCHSH.chsh_pauli_norm,
+    by norm_num [weihs1998_chsh, ansmann2009_chsh], ?_, ?_⟩
+  · unfold Measurement.disjointFrom Measurement.interval
+    rw [Set.disjoint_left]
+    rintro x ⟨_, hhi⟩ ⟨hlo, _⟩
+    norm_num [ansmann2009_chsh, weihs1998_chsh] at hhi hlo
+    linarith
+  · intro m hm
+    refine ⟨?_, ?_, chshCorpus_window_matches_derived.2.2 m hm⟩
+    · simp only [chshCorpus, List.mem_cons, List.not_mem_nil, or_false] at hm
+      rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+        norm_num [rosenfeld2017_chsh, weihs1998_chsh, nadlinger2022_chsh, hensen2016_chsh,
+          zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh, ansmann2009_chsh]
+    · simp only [chshCorpus, List.mem_cons, List.not_mem_nil, or_false] at hm
+      rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+        norm_num [rosenfeld2017_chsh, weihs1998_chsh, nadlinger2022_chsh, hensen2016_chsh,
+          zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh, ansmann2009_chsh]
+
+#check chsh_corpus_extremal_span_and_disjointness_matches_derived
+
+open scoped Matrix.Norms.L2Operator in
+/-- **Derived normalized CHSH square window `(S/2)² ∈ (1, 2]` and 2022 DIQKD inter-platform separation
+    (`chsh_corpus_normalized_sq_and_diqkd_separation_matches_derived`):**
+    (1) `(‖chshOp‖ / 2) ^ 2 = 2`;
+    (2) for every `m ∈ chshCorpus`, the normalized 1σ lower and upper squares satisfy
+    `1 < (((m.value : ℝ) - m.uncertainty) / 2) ^ 2` and
+    `(((m.value : ℝ) + m.uncertainty) / 2) ^ 2 ≤ (‖chshOp‖ / 2) ^ 2`;
+    (3) the two 2022 DIQKD benchmarks (`zhang2022_chsh` Rb atoms vs `nadlinger2022_chsh` Sr⁺ ions)
+    have disjoint 1σ intervals (`zhang2022_chsh.disjointFrom nadlinger2022_chsh`) with central-value
+    difference `99 / 1000`. -/
+theorem chsh_corpus_normalized_sq_and_diqkd_separation_matches_derived :
+    (‖PhysProof.Quantum.PauliCHSH.chshOp‖ / 2) ^ 2 = 2 ∧
+    (∀ m ∈ chshCorpus,
+      1 < (((m.value : ℝ) - m.uncertainty) / 2) ^ 2 ∧
+      (((m.value : ℝ) + m.uncertainty) / 2) ^ 2 ≤
+        (‖PhysProof.Quantum.PauliCHSH.chshOp‖ / 2) ^ 2) ∧
+    (nadlinger2022_chsh.value : ℝ) - (zhang2022_chsh.value : ℝ) = 99 / 1000 ∧
+    zhang2022_chsh.disjointFrom nadlinger2022_chsh := by
+  have hsq8 := chsh_corpus_pauli_sq_window_matches_derived.2.1
+  have hnorm2 : (‖PhysProof.Quantum.PauliCHSH.chshOp‖ / 2) ^ 2 = 2 := by
+    calc (‖PhysProof.Quantum.PauliCHSH.chshOp‖ / 2) ^ 2
+        = ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 / 4 := by ring
+      _ = 2 := by rw [hsq8]; norm_num
+  refine ⟨hnorm2, ?_,
+    by norm_num [nadlinger2022_chsh, zhang2022_chsh], ?_⟩
+  · intro m hm
+    have hwin := chsh_corpus_pauli_sq_window_matches_derived.2.2 m hm
+    have hhi : ((m.value : ℝ) + m.uncertainty) ^ 2 ≤ 8 := by
+      linarith [hwin.1, hsq8]
+    have hlo : 4 < ((m.value : ℝ) - m.uncertainty) ^ 2 := by
+      simp only [chshCorpus, List.mem_cons, List.not_mem_nil, or_false] at hm
+      rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+        norm_num [rosenfeld2017_chsh, weihs1998_chsh, nadlinger2022_chsh, hensen2016_chsh,
+          zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh, ansmann2009_chsh]
+    rw [hnorm2,
+        show (((m.value : ℝ) - m.uncertainty) / 2) ^ 2 =
+          ((m.value : ℝ) - m.uncertainty) ^ 2 / 4 by ring,
+        show (((m.value : ℝ) + m.uncertainty) / 2) ^ 2 =
+          ((m.value : ℝ) + m.uncertainty) ^ 2 / 4 by ring]
+    constructor <;> linarith
+  · unfold Measurement.disjointFrom Measurement.interval
+    rw [Set.disjoint_left]
+    rintro x ⟨_, hhi⟩ ⟨hlo, _⟩
+    norm_num [zhang2022_chsh, nadlinger2022_chsh] at hhi hlo
+    linarith
+
+#check chsh_corpus_normalized_sq_and_diqkd_separation_matches_derived
+
 /-! ## Falsifier (Popper, modus tollens over the corpus)
 
 Any theory predicting that the corpus lies in the LHV band `[0, 2]` is refuted by
@@ -942,6 +1027,8 @@ assert_no_sorry chsh_corpus_commutator_obstruction_matches_derived
 assert_no_sorry chsh_corpus_diqkd_nodes_matches_derived
 assert_no_sorry chsh_corpus_su2_commutators_and_matter_nodes_matches_derived
 assert_no_sorry chsh_corpus_involution_squares_and_solid_state_ion_matches_derived
+assert_no_sorry chsh_corpus_extremal_span_and_disjointness_matches_derived
+assert_no_sorry chsh_corpus_normalized_sq_and_diqkd_separation_matches_derived
 assert_no_sorry lhv_falsified_by_chsh_corpus
 
 assert_pure_kernel chshCorpus_in_window
@@ -972,6 +1059,8 @@ assert_pure_kernel chsh_corpus_commutator_obstruction_matches_derived
 assert_pure_kernel chsh_corpus_diqkd_nodes_matches_derived
 assert_pure_kernel chsh_corpus_su2_commutators_and_matter_nodes_matches_derived
 assert_pure_kernel chsh_corpus_involution_squares_and_solid_state_ion_matches_derived
+assert_pure_kernel chsh_corpus_extremal_span_and_disjointness_matches_derived
+assert_pure_kernel chsh_corpus_normalized_sq_and_diqkd_separation_matches_derived
 assert_pure_kernel lhv_falsified_by_chsh_corpus
 
 end PhysProof
