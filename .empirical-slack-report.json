@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T13:39:02.069318+00:00",
+  "generated": "2026-10-22T14:39:33.346960+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
@@ -387,7 +387,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "1/20",
       "measurement_uncertainty": "0",
@@ -421,6 +421,11 @@
         {
           "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
           "line": 972,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "cog_arch_s999_neuron_cycle_energy_and_thermal_voltage_scale_matches_derived",
+          "line": 1133,
           "site_kind": "consistentWith"
         }
       ]
@@ -584,7 +589,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "18/25",
       "measurement_uncertainty": "0",
@@ -613,7 +618,14 @@
       "approach_margin_raw": null,
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_s999_bms_posterior_odds_and_hcp_tr_cycles_matches_derived",
+          "line": 1167,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived",
@@ -774,7 +786,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "86100000000",
       "measurement_uncertainty": "8100000000",
@@ -808,6 +820,11 @@
         {
           "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
           "line": 971,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "cog_arch_s999_neuron_cycle_energy_and_thermal_voltage_scale_matches_derived",
+          "line": 1134,
           "site_kind": "consistentWith"
         }
       ]
@@ -9530,7 +9547,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "1/20",
       "measurement_uncertainty": "0",
@@ -9564,6 +9581,11 @@
         {
           "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
           "line": 972,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "cog_arch_s999_neuron_cycle_energy_and_thermal_voltage_scale_matches_derived",
+          "line": 1133,
           "site_kind": "consistentWith"
         }
       ]
@@ -9727,7 +9749,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "18/25",
       "measurement_uncertainty": "0",
@@ -9756,7 +9778,14 @@
       "approach_margin_raw": null,
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_s999_bms_posterior_odds_and_hcp_tr_cycles_matches_derived",
+          "line": 1167,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived",
@@ -9917,7 +9946,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "86100000000",
       "measurement_uncertainty": "8100000000",
@@ -9951,6 +9980,11 @@
         {
           "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
           "line": 971,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "cog_arch_s999_neuron_cycle_energy_and_thermal_voltage_scale_matches_derived",
+          "line": 1134,
           "site_kind": "consistentWith"
         }
       ]
@@ -10320,7 +10354,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
       "measurement_value": "1",
       "measurement_uncertainty": "1/200",
@@ -10346,7 +10380,14 @@
       "approach_margin_raw": -0.301,
       "binding_side": "lo",
       "approach_margin": -0.301,
-      "klass": "DISCRIMINATING"
+      "klass": "DISCRIMINATING",
+      "also_at": [
+        {
+          "name": "cas_cal_s999_inertial_frequency_scale_invariance_matches_derived",
+          "line": 338,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "CasimirEffectTest",
@@ -10688,7 +10729,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
       "measurement_value": "1",
       "measurement_uncertainty": "1/200",
@@ -10714,7 +10755,19 @@
       "approach_margin_raw": -0.301,
       "binding_side": "lo",
       "approach_margin": -0.301,
-      "klass": "DISCRIMINATING"
+      "klass": "DISCRIMINATING",
+      "also_at": [
+        {
+          "name": "cas_res_s999_perturbation_stiffness_partition_and_pull_in_matches_derived",
+          "line": 324,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "cas_res_s999_symmetric_frequency_bracket_average_and_defect_matches_derived",
+          "line": 351,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "JosephsonKJTest",
@@ -15908,7 +15961,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "621/1250",
       "measurement_uncertainty": "1/10000",
@@ -15950,6 +16003,16 @@
           "name": "expo_s995_misallocation_to_signal_odds_and_logistic_inversion_matches_derived",
           "line": 730,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s999_residual_null_decomposition_and_flat_excess_ratio_matches_derived",
+          "line": 811,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s999_span_asymmetry_and_midpoint_excess_matches_derived",
+          "line": 856,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -15963,7 +16026,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 7,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "6993/10000",
       "measurement_uncertainty": "1/10000",
@@ -16010,6 +16073,16 @@
           "name": "expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived",
           "line": 766,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s999_residual_null_decomposition_and_flat_excess_ratio_matches_derived",
+          "line": 812,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s999_span_asymmetry_and_midpoint_excess_matches_derived",
+          "line": 857,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -16023,7 +16096,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "1431/5000",
       "measurement_uncertainty": "1/10000",
@@ -16067,6 +16140,16 @@
           "name": "expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived",
           "line": 765,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s999_residual_null_decomposition_and_flat_excess_ratio_matches_derived",
+          "line": 813,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s999_span_asymmetry_and_midpoint_excess_matches_derived",
+          "line": 858,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -16080,7 +16163,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "477/625",
       "measurement_uncertainty": "1/10000",
@@ -16122,6 +16205,16 @@
           "name": "expo_s995_misallocation_to_signal_odds_and_logistic_inversion_matches_derived",
           "line": 733,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s999_residual_null_decomposition_and_flat_excess_ratio_matches_derived",
+          "line": 814,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s999_span_asymmetry_and_midpoint_excess_matches_derived",
+          "line": 859,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -16135,7 +16228,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 7,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "5463/5000",
       "measurement_uncertainty": "1/10000",
@@ -16182,6 +16275,16 @@
           "name": "expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived",
           "line": 768,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s999_residual_null_decomposition_and_flat_excess_ratio_matches_derived",
+          "line": 815,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s999_span_asymmetry_and_midpoint_excess_matches_derived",
+          "line": 860,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -16195,7 +16298,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "1863/5000",
       "measurement_uncertainty": "1/10000",
@@ -16238,6 +16341,16 @@
         {
           "name": "expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived",
           "line": 767,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s999_residual_null_decomposition_and_flat_excess_ratio_matches_derived",
+          "line": 816,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s999_span_asymmetry_and_midpoint_excess_matches_derived",
+          "line": 861,
           "site_kind": "consistentWith"
         }
       ]

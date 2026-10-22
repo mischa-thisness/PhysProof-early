@@ -258,6 +258,46 @@ theorem met_conf_s995_thousand_trial_coverage_and_midpoint_fringe_matches_derive
   · rw [← hp_pi24]
     exact branch_inverse (Real.pi / 24) hpi24
 
+/-- Derived negative half-peak (`φ = -π/24`) branch inversion (`detectorProbability (-π/24) = 177/1600`, `inversePhase (177/1600) = -π/24`), `sample16` confidence inclusion of `-π/24`, and `sample16` confidence exclusion of the dark trough `-π/8`. -/
+theorem met_conf_s999_negative_midpoint_branch_inversion_and_sample16_exclusion_matches_derived :
+    (-Real.pi / 24) ∈ phaseBranch ∧
+    detectorProbability (-Real.pi / 24) = 177 / 1600 ∧
+    inversePhase (177 / 1600) = -Real.pi / 24 ∧
+    (-Real.pi / 24) ∈ confidenceSet detectorProbability phaseBranch 16 (1 / 10) (1 / 100) sample16 ∧
+    (-Real.pi / 8) ∉ confidenceSet detectorProbability phaseBranch 16 (1 / 10) (1 / 100) sample16 ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  have hneg24 : (-Real.pi / 24) ∈ phaseBranch := by
+    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
+  have hp_neg24 : detectorProbability (-Real.pi / 24) = 177 / 1600 := by
+    rw [nominal_fringe (-Real.pi / 24),
+        show 4 * (-Real.pi / 24) = -(Real.pi / 6) by ring,
+        Real.sin_neg, Real.sin_pi_div_six]
+    norm_num
+  refine ⟨hneg24, hp_neg24, ?_, ?_, ?_, nagataVisibilityTest_consistent⟩
+  · rw [← hp_neg24]
+    exact branch_inverse (-Real.pi / 24) hneg24
+  · refine ⟨hneg24, ?_⟩
+    rw [hp_neg24, sample16_frequency]
+    norm_num
+  · intro h
+    have hh := h.2
+    rw [met_conf_s987_branch_injectivity_and_fringe_endpoints_matches_derived.2.2.1,
+        sample16_frequency] at hh
+    norm_num at hh
+
+/-- Derived exact 16-trial binomial weight `(3/16)^3 * (13/16)^13` of `sample16` at central calibration, 500-trial central empirical-frequency MSE (`39/128000`), non-independent copied-bit zero-coverage control, and Nagata sensitivity consistency. -/
+theorem met_conf_s999_sample16_exact_weight_and_copied_bit_control_matches_derived :
+    weight (detectorProbability 0) 16 sample16 = (3 / 16 : ℝ) ^ 3 * (13 / 16 : ℝ) ^ 13 ∧
+    meanSquareError (detectorProbability 0) 500 (frequency 500) (detectorProbability 0) = 39 / 128000 ∧
+    (∑ b : Bool, bitWeight (1 / 2) b *
+      (if |frequency 500 (constantSample 500 b) - (1 / 2 : ℝ)| ≤ 1 / 10 then (1 : ℝ) else 0)) = 0 ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨?_, ?_, copied_bit_confidence_failure, nagataSensitivityTest_consistent⟩
+  · rw [central_calibration.1]
+    norm_num [sample16, weight, constantSample, bitWeight]
+  · rw [frequency_mse (detectorProbability 0) 500 (by norm_num), central_calibration.1]
+    norm_num
+
 example : (19/20 : ℝ) ≤ eventMass (3/16) 500
     (fun s => (0 : ℝ) ∈ confidenceSet detectorProbability phaseBranch 500 (1/10) (1/100) s) := by
   have h0 : (0 : ℝ) ∈ phaseBranch := by
@@ -278,6 +318,8 @@ example : 0 < weight (detectorProbability 0) 16 sample16 := sample16_positive
 #check met_conf_s991_central_coverage_500_and_tail_bound_matches_derived
 #check met_conf_s995_all_false_sample16_weight_and_complement_matches_derived
 #check met_conf_s995_thousand_trial_coverage_and_midpoint_fringe_matches_derived
+#check met_conf_s999_negative_midpoint_branch_inversion_and_sample16_exclusion_matches_derived
+#check met_conf_s999_sample16_exact_weight_and_copied_bit_control_matches_derived
 assert_pure_kernel nominal_fringe
 assert_pure_kernel branch_angle
 assert_pure_kernel branch_inverse
@@ -299,4 +341,6 @@ assert_pure_kernel met_conf_s991_branch_endpoint_inversion_and_fringe_span_match
 assert_pure_kernel met_conf_s991_central_coverage_500_and_tail_bound_matches_derived
 assert_pure_kernel met_conf_s995_all_false_sample16_weight_and_complement_matches_derived
 assert_pure_kernel met_conf_s995_thousand_trial_coverage_and_midpoint_fringe_matches_derived
+assert_pure_kernel met_conf_s999_negative_midpoint_branch_inversion_and_sample16_exclusion_matches_derived
+assert_pure_kernel met_conf_s999_sample16_exact_weight_and_copied_bit_control_matches_derived
 end PhysProof.MetrologyConfidenceBridge

@@ -577,11 +577,89 @@ theorem cow_s995_mass_exchange_symmetry_and_systematic_margin_matches_derived :
     norm_num at hr
     refine ⟨?_, ?_⟩ <;> (rw [Set.mem_Icc]; constructor <;> linarith [hr.1, hr.2])
 
+/-- **Wave 21 (s999): Ratio `u / v` of upper-arm to lower-arm horizontal neutron speeds.** -/
+noncomputable def cow_s999_upperToLowerSpeedRatio (v u : ℝ) : ℝ :=
+  u / v
+
+/-- **Derived inversion of `energyFraction` in terms of `speedCorrection` and upper-band margin.**
+    Proves that for all `v ≠ 0` and `v + u ≠ 0`, `2 / speedCorrection v u = 1 + u / v`,
+    `1 - (u / v)² = energyFraction v u`, and
+    `energyFraction v u = (2 / speedCorrection v u) * (2 - 2 / speedCorrection v u)`, evaluates
+    `2 / speedCorrection 2001 2000 = 4001 / 2001`, and bounds the upper systematic-band clearance
+    `1.01 - r ∈ [0.017, 0.019]` across `cow_neutron_phase_ratio.interval`. -/
+theorem cow_s999_speed_correction_energy_fraction_inversion_and_benchmark_matches_derived :
+    (∀ v u : ℝ, v ≠ 0 → v + u ≠ 0 →
+      2 / speedCorrection v u = 1 + cow_s999_upperToLowerSpeedRatio v u ∧
+      1 - (cow_s999_upperToLowerSpeedRatio v u) ^ 2 = energyFraction v u ∧
+      energyFraction v u =
+        (2 / speedCorrection v u) * (2 - 2 / speedCorrection v u)) ∧
+    2 / speedCorrection 2001 2000 = 4001 / 2001 ∧
+    cow_s999_upperToLowerSpeedRatio 2001 2000 = 2000 / 2001 ∧
+    (∀ r ∈ cow_neutron_phase_ratio.interval,
+      101 / 100 - r ∈ Set.Icc (17 / 1000 : ℝ) (19 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) := by
+  refine ⟨?_,
+          by norm_num [speedCorrection],
+          by norm_num [cow_s999_upperToLowerSpeedRatio],
+          ?_,
+          cowNeutronPhaseTest_consistent⟩
+  · intro v u hv hvu
+    have hsc : 2 * v ≠ 0 := mul_ne_zero two_ne_zero hv
+    unfold speedCorrection cow_s999_upperToLowerSpeedRatio energyFraction
+    refine ⟨by field_simp [hv, hvu]; try ring,
+            by field_simp [hv]; try ring,
+            by field_simp [hv, hvu, hsc]; try ring⟩
+  · intro r hr
+    rw [Measurement.interval, Set.mem_Icc] at hr
+    simp only [cow_neutron_phase_ratio] at hr
+    norm_num at hr
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hr.1, hr.2]
+
+/-- **Derived de Broglie wavelength reciprocity, quadratic EP mass scaling, and COW pull-squared.**
+    Proves that `deBroglieSpeed mi λ h * λ = h / mi` for `mi ≠ 0, λ ≠ 0`, that under the weak
+    equivalence principle (`mg = mi = m`) the COW phase `wavelengthPhase (c*m) (c*m) g A λ h`
+    scales quadratically as `c²`, and evaluates the statistical pull-squared `(1 - 0.992)² / 0.001² = 64`
+    and systematic-floor pull-squared `(0.992 - 0.99)² / 0.001² = 4` with `1σ` pull bracket `[7, 9]`. -/
+theorem cow_s999_debroglie_wavelength_reciprocity_and_pull_squared_matches_derived :
+    (∀ mi wavelength h : ℝ, mi ≠ 0 → wavelength ≠ 0 →
+      deBroglieSpeed mi wavelength h * wavelength = h / mi) ∧
+    (∀ c m g area wavelength h : ℝ,
+      wavelengthPhase (c * m) (c * m) g area wavelength h =
+        c ^ 2 * wavelengthPhase m m g area wavelength h) ∧
+    ((1 : ℝ) - cow_neutron_phase_ratio.value) ^ 2 /
+      (cow_neutron_phase_ratio.uncertainty : ℝ) ^ 2 = 64 ∧
+    ((cow_neutron_phase_ratio.value : ℝ) - 99 / 100) ^ 2 /
+      (cow_neutron_phase_ratio.uncertainty : ℝ) ^ 2 = 4 ∧
+    (∀ r ∈ cow_neutron_phase_ratio.interval,
+      ((1 : ℝ) - r) / cow_neutron_phase_ratio.uncertainty ∈ Set.Icc (7 : ℝ) 9) ∧
+    TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [cow_neutron_phase_ratio],
+          by norm_num [cow_neutron_phase_ratio],
+          ?_,
+          cowNeutronPhaseTest_consistent⟩
+  · intro mi wavelength h hmi hlam
+    unfold deBroglieSpeed
+    field_simp [hmi, hlam]
+  · intro c m g area wavelength h
+    unfold wavelengthPhase
+    ring
+  · intro r hr
+    rw [Measurement.interval, Set.mem_Icc] at hr
+    simp only [cow_neutron_phase_ratio] at hr
+    norm_num at hr
+    rw [Set.mem_Icc]
+    simp only [cow_neutron_phase_ratio]
+    norm_num
+    constructor <;> linarith [hr.1, hr.2]
+
 #check cow_mass_ratio_mem_of_phase_model
 #check cow_mass_ratio_sensitivity_envelope
 #check cow_ep_requires_negative_offset
 #check cow_five_percent_mass_deficit_excluded
 #check speedCorrection_self
+#check cow_s999_upperToLowerSpeedRatio
 #check cow_weak_ep_equal_speed_matches_derived
 #check cow_mass_ratio_envelope_matches_derived
 #check cow_w6_phase_model_offset_and_deficit_matches_derived
@@ -592,6 +670,8 @@ theorem cow_s995_mass_exchange_symmetry_and_systematic_margin_matches_derived :
 #check cow_s991_speed_correction_algebra_and_ep_band_matches_derived
 #check cow_s995_energy_fraction_from_speed_correction_and_band_matches_derived
 #check cow_s995_mass_exchange_symmetry_and_systematic_margin_matches_derived
+#check cow_s999_speed_correction_energy_fraction_inversion_and_benchmark_matches_derived
+#check cow_s999_debroglie_wavelength_reciprocity_and_pull_squared_matches_derived
 
 example : (1 : ℝ) ∈ Set.Icc ((981 : ℝ) / 1001) (1003 / 1000) := by norm_num
 
@@ -612,5 +692,7 @@ assert_pure_kernel cow_s991_area_scaling_and_9sigma_enclosure_matches_derived
 assert_pure_kernel cow_s991_speed_correction_algebra_and_ep_band_matches_derived
 assert_pure_kernel cow_s995_energy_fraction_from_speed_correction_and_band_matches_derived
 assert_pure_kernel cow_s995_mass_exchange_symmetry_and_systematic_margin_matches_derived
+assert_pure_kernel cow_s999_speed_correction_energy_fraction_inversion_and_benchmark_matches_derived
+assert_pure_kernel cow_s999_debroglie_wavelength_reciprocity_and_pull_squared_matches_derived
 
 end PhysProof

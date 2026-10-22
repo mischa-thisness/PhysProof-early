@@ -667,6 +667,54 @@ theorem math2_s995_even_order_fixed_point_excess_and_igp24_ratio_matches_derived
   · rw [h2]; rfl
   · rw [h4]; rfl
 
+/-- **Order-3 Catalan–Bell decomposition (`C₄ = 14`, `B₅ = 52`, `364` laws) and cumulative order-`≤ 3` law share (`410/4694 = 205/2347 ∈ [8.7%, 8.8%]`) match derived ETP enumerations.**
+    Proves that `catalan 4 = 14` and `Nat.bell 5 = 52` reproduce `math2_w5_odd_order_closed_form 3 = 364 = etp_enumerated_laws_by_order[3]`,
+    that the cumulative order-`≤ 3` law count `(etp_enumerated_laws_by_order.take 4).sum = 410`
+    sums with the `4,284` order-4 laws to `etp_equational_laws.value = 4694` and represents
+    `205 / 2347 ∈ [8.7%, 8.8%]` of all ETP laws, alongside `etp_edges_are_ordered_pairs`. -/
+theorem math2_s999_order_three_tree_bell_product_and_sub_order4_share_matches_derived :
+    catalan 4 = 14 ∧
+    Nat.bell 5 = 52 ∧
+    math2_w5_odd_order_closed_form 3 = etp_enumerated_laws_by_order[3] ∧
+    (etp_enumerated_laws_by_order.take 4).sum = 410 ∧
+    ((etp_enumerated_laws_by_order.take 4).sum : ℚ) / etp_equational_laws.value = 205 / 2347 ∧
+    (205 / 2347 : ℚ) ∈ Set.Icc (87 / 1000 : ℚ) (88 / 1000) ∧
+    math2_w5_directed_edges etp_equational_laws.value = etp_implication_edges.value := by
+  have hc4 : catalan 4 = 14 := by rw [catalan_eq_centralBinom_div]; decide
+  have hb5 : Nat.bell 5 = 52 := by simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
+  have h3 : math2_w5_odd_order_closed_form 3 = etp_enumerated_laws_by_order[3] := by
+    change catalan 4 * Nat.bell 5 / 2 = 364
+    rw [hc4, hb5]
+  refine ⟨hc4, hb5, h3, by decide,
+          by norm_num [etp_enumerated_laws_by_order, etp_equational_laws],
+          by rw [Set.mem_Icc]; norm_num,
+          etp_edges_are_ordered_pairs⟩
+
+/-- **Order-4 internal directed edges (`18,348,372`), three-way order-`≤ 3`/order-`4` ETP edge partition, intra-order-4 edge share (`9174186/11014471 ∈ [83.2%, 83.3%]`), and order-`≤ 5` law-to-IGP24 ratio (`7822/3125 ∈ [2.5, 2.6]`) match derived counts.**
+    Proves that the `4,284` order-4 magma laws span `18,348,372` internal directed edges
+    (`83.29%` of the `22,028,942` ETP edges), that partitioning the `4,694` ETP laws into
+    order-`≤ 3` (`410`) and order-`4` (`4,284`) decomposes `etp_implication_edges.value` into
+    `167,690 + 18,348,372 + 3,512,880`, and that the `62,576` cumulative order-`≤ 5` laws
+    equal `7822 / 3125 ∈ [2.5, 2.6]` times `igp24_transitive_groups_degree24.value`. -/
+theorem math2_s999_intra_order4_edge_density_and_igp24_law_ratio_matches_derived :
+    math2_w5_directed_edges (etp_enumerated_laws_by_order[4] : ℚ) = 18348372 ∧
+    math2_w5_directed_edges ((etp_enumerated_laws_by_order.take 4).sum : ℚ) +
+      math2_w5_directed_edges (etp_enumerated_laws_by_order[4] : ℚ) +
+      2 * ((etp_enumerated_laws_by_order.take 4).sum : ℚ) *
+        (etp_enumerated_laws_by_order[4] : ℚ) = etp_implication_edges.value ∧
+    math2_w5_directed_edges (etp_enumerated_laws_by_order[4] : ℚ) /
+      etp_implication_edges.value = 9174186 / 11014471 ∧
+    (9174186 / 11014471 : ℚ) ∈ Set.Icc (832 / 1000 : ℚ) (833 / 1000) ∧
+    (etp_enumerated_laws_by_order.sum : ℚ) /
+      igp24_transitive_groups_degree24.value = 7822 / 3125 ∧
+    (7822 / 3125 : ℚ) ∈ Set.Icc (25 / 10 : ℚ) (26 / 10) := by
+  refine ⟨by norm_num [math2_w5_directed_edges, etp_enumerated_laws_by_order],
+          by norm_num [math2_w5_directed_edges, etp_enumerated_laws_by_order, etp_implication_edges],
+          by norm_num [math2_w5_directed_edges, etp_enumerated_laws_by_order, etp_implication_edges],
+          by rw [Set.mem_Icc]; norm_num,
+          by norm_num [etp_enumerated_laws_by_order, igp24_transitive_groups_degree24],
+          by rw [Set.mem_Icc]; norm_num⟩
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (etp_edges_are_ordered_pairs)
@@ -685,6 +733,8 @@ theorem math2_s995_even_order_fixed_point_excess_and_igp24_ratio_matches_derived
 #check (math2_s991_order5_edge_expansion_ratio_and_igp24_matches_derived)
 #check (math2_s995_digraph_sum_split_and_cross_order_share_matches_derived)
 #check (math2_s995_even_order_fixed_point_excess_and_igp24_ratio_matches_derived)
+#check (math2_s999_order_three_tree_bell_product_and_sub_order4_share_matches_derived)
+#check (math2_s999_intra_order4_edge_density_and_igp24_law_ratio_matches_derived)
 
 /-- Regression: all three records are exact counts. -/
 example : etp_equational_laws.uncertainty = 0 ∧ etp_implication_edges.uncertainty = 0 ∧
@@ -711,6 +761,8 @@ assert_pure_kernel math2_s991_digraph_step_identity_and_order_growth_matches_der
 assert_pure_kernel math2_s991_order5_edge_expansion_ratio_and_igp24_matches_derived
 assert_pure_kernel math2_s995_digraph_sum_split_and_cross_order_share_matches_derived
 assert_pure_kernel math2_s995_even_order_fixed_point_excess_and_igp24_ratio_matches_derived
+assert_pure_kernel math2_s999_order_three_tree_bell_product_and_sub_order4_share_matches_derived
+assert_pure_kernel math2_s999_intra_order4_edge_density_and_igp24_law_ratio_matches_derived
 
 end PhysProof
 
@@ -734,6 +786,8 @@ assert_no_sorry math2_s991_digraph_step_identity_and_order_growth_matches_derive
 assert_no_sorry math2_s991_order5_edge_expansion_ratio_and_igp24_matches_derived
 assert_no_sorry math2_s995_digraph_sum_split_and_cross_order_share_matches_derived
 assert_no_sorry math2_s995_even_order_fixed_point_excess_and_igp24_ratio_matches_derived
+assert_no_sorry math2_s999_order_three_tree_bell_product_and_sub_order4_share_matches_derived
+assert_no_sorry math2_s999_intra_order4_edge_density_and_igp24_law_ratio_matches_derived
 assert_pure_kernel etp_edges_are_ordered_pairs
 assert_pure_kernel etp_over_22_million
 assert_pure_kernel igp24_count_matches_slide
@@ -751,8 +805,7 @@ assert_pure_kernel math2_s991_digraph_step_identity_and_order_growth_matches_der
 assert_pure_kernel math2_s991_order5_edge_expansion_ratio_and_igp24_matches_derived
 assert_pure_kernel math2_s995_digraph_sum_split_and_cross_order_share_matches_derived
 assert_pure_kernel math2_s995_even_order_fixed_point_excess_and_igp24_ratio_matches_derived
+assert_pure_kernel math2_s999_order_three_tree_bell_product_and_sub_order4_share_matches_derived
+assert_pure_kernel math2_s999_intra_order4_edge_density_and_igp24_law_ratio_matches_derived
 end PhysProof
 -- ============================================================
-
-
-

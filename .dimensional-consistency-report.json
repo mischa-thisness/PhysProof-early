@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T13:38:57.028601+00:00",
+  "generated": "2026-10-22T14:39:27.662191+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -636,6 +636,48 @@
         "power"
       ],
       "statement_preview": "(cog_arch_w12_power_per_neuron_W brain_power_W.value brain_neuron_count.value / 10) / landauer_energy_310K_J.value \u2208 Set.Icc (7829000000 : \u211a) 7830000000"
+    },
+    {
+      "decl": "cog_arch_s999_neuron_cycle_energy_and_thermal_voltage_scale_matches_derived",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 1122,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: brain_neuron_count [dimensionless], brain_power_W [power], cognitive_cycle_s [time_]",
+      "tags": [
+        "dimensionless",
+        "power",
+        "time_"
+      ],
+      "statement_preview": "cog_arch_w12_energy_per_cycle_J (cog_arch_w12_power_per_neuron_W brain_power_W.value brain_neuron_count.value) cognitive_cycle_s.value = 1 / 86100000000"
+    },
+    {
+      "decl": "cog_arch_s999_neuron_cycle_energy_and_thermal_voltage_scale_matches_derived",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 1122,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: brain_neuron_count [dimensionless], brain_power_W [power], cognitive_cycle_s [time_], landauer_energy_310K_J [energy]",
+      "tags": [
+        "dimensionless",
+        "energy",
+        "power",
+        "time_"
+      ],
+      "statement_preview": "cog_arch_w12_energy_per_cycle_J (cog_arch_w12_power_per_neuron_W brain_power_W.value brain_neuron_count.value) cognitive_cycle_s.value / landauer_energy_310K_J.value \u2208 Set.Icc (3914500000 : \u211a) 3914600"
+    },
+    {
+      "decl": "cog_arch_s999_bms_posterior_odds_and_hcp_tr_cycles_matches_derived",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 1159,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: brain_power_W [power], hcp_repetitionTime_s [time_]",
+      "tags": [
+        "power",
+        "time_"
+      ],
+      "statement_preview": "cog_arch_w12_energy_per_cycle_J brain_power_W.value hcp_repetitionTime_s.value = 72 / 5"
     },
     {
       "decl": "bh_w12_m87_mass_inversion_and_interval_enclosure_matches_derived",
@@ -2134,15 +2176,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 19786,
+    "statements_scanned": 19850,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 186,
+    "findings_total": 189,
     "by_severity": {
       "medium": 62,
-      "high": 49,
+      "high": 52,
       "informational": 75
     },
-    "gating_findings": 49
+    "gating_findings": 52
   }
 }

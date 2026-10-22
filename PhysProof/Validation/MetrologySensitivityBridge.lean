@@ -222,6 +222,73 @@ theorem met_sens_s995_bright_dark_fringe_probabilities_and_boundary_controls_mat
     norm_num [nagata_four_photon_visibility]
   · simp [informationPerPhoton, information, score, hslope]
 
+/-- Derived positive half-peak (`φ = π/24`) four-photon event probability (`423/800`), super-SQL Fisher information per photon (`20172/17719 > 1`), and exact quadrature binary log-likelihood scores (`82/25` click, `-246/125` no-click). -/
+theorem met_sens_s999_positive_half_peak_fringe_and_quadrature_score_matches_derived :
+    eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (Real.pi / 24) = 423 / 800 ∧
+    informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (Real.pi / 24) = 20172 / 17719 ∧
+    1 < informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (Real.pi / 24) ∧
+    score (eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0)
+      (eventSlope 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0) true = 82 / 25 ∧
+    score (eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0)
+      (eventSlope 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0) false = -246 / 125 := by
+  have hp_reg := event_probability_regular 4 (3 / 4)
+    (nagata_four_photon_visibility.value : ℝ) (Real.pi / 24)
+    (by norm_num) (by norm_num)
+    (by norm_num [nagata_four_photon_visibility]) (by norm_num [nagata_four_photon_visibility])
+  have hinfo :
+      informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (Real.pi / 24) =
+        20172 / 17719 := by
+    rw [information_fringe 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (Real.pi / 24)
+          (by norm_num) (by norm_num) hp_reg.1 hp_reg.2,
+        Real.cos_sq']
+    push_cast
+    rw [show (4 : ℝ) * (Real.pi / 24) = Real.pi / 6 by ring,
+        Real.sin_pi_div_six]
+    norm_num [nagata_four_photon_visibility]
+  refine ⟨?_, hinfo, by rw [hinfo]; norm_num, ?_, ?_⟩
+  · dsimp [eventProbability]
+    rw [show (4 : ℝ) * (Real.pi / 24) = Real.pi / 6 by ring, Real.sin_pi_div_six]
+    norm_num [nagata_four_photon_visibility]
+  · rw [(met_sens_s987_quadrature_event_prob_and_slope_matches_derived 0).1,
+        (met_sens_s987_quadrature_event_prob_and_slope_matches_derived 0).2.1]
+    norm_num [score]
+  · rw [(met_sens_s987_quadrature_event_prob_and_slope_matches_derived 0).1,
+        (met_sens_s987_quadrature_event_prob_and_slope_matches_derived 0).2.1]
+    norm_num [score]
+
+/-- Derived negative half-peak (`φ = -π/24`) event probability (`177/800`), Fisher information per photon (`60516/36757`), strict dark-shift hierarchy `I(π/24) < I(0) < I(-π/24)` at sub-unit efficiency `η = 3/4`, and Nagata sensitivity consistency. -/
+theorem met_sens_s999_negative_half_peak_fringe_and_dark_shift_gain_matches_derived :
+    eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (-Real.pi / 24) = 177 / 800 ∧
+    informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (-Real.pi / 24) = 60516 / 36757 ∧
+    informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (Real.pi / 24) <
+      informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0 ∧
+    informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0 <
+      informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (-Real.pi / 24) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  have hp_reg := event_probability_regular 4 (3 / 4)
+    (nagata_four_photon_visibility.value : ℝ) (-Real.pi / 24)
+    (by norm_num) (by norm_num)
+    (by norm_num [nagata_four_photon_visibility]) (by norm_num [nagata_four_photon_visibility])
+  have hinfo_neg :
+      informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (-Real.pi / 24) =
+        60516 / 36757 := by
+    rw [information_fringe 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (-Real.pi / 24)
+          (by norm_num) (by norm_num) hp_reg.1 hp_reg.2,
+        Real.cos_sq']
+    push_cast
+    rw [show (4 : ℝ) * (-Real.pi / 24) = -(Real.pi / 6) by ring,
+        Real.sin_neg, Real.sin_pi_div_six]
+    norm_num [nagata_four_photon_visibility]
+  refine ⟨?_, hinfo_neg, ?_, ?_, nagataSensitivityTest_consistent⟩
+  · dsimp [eventProbability]
+    rw [show (4 : ℝ) * (-Real.pi / 24) = -(Real.pi / 6) by ring, Real.sin_neg, Real.sin_pi_div_six]
+    norm_num [nagata_four_photon_visibility]
+  · rw [met_sens_s999_positive_half_peak_fringe_and_quadrature_score_matches_derived.2.1,
+        recorded_visibility_model_quadrature]
+    norm_num
+  · rw [recorded_visibility_model_quadrature, hinfo_neg]
+    norm_num
+
 #check quadrature_gain_in_stored_interval
 #check stored_visibility_low_efficiency_control
 #check metrology_quadrature_info_matches_derived
@@ -234,6 +301,8 @@ theorem met_sens_s995_bright_dark_fringe_probabilities_and_boundary_controls_mat
 #check met_sens_s991_local_sql_gain_and_resource_controls_matches_derived
 #check met_sens_s995_k_trial_local_sql_gain_and_two_trial_control_matches_derived
 #check met_sens_s995_bright_dark_fringe_probabilities_and_boundary_controls_matches_derived
+#check met_sens_s999_positive_half_peak_fringe_and_quadrature_score_matches_derived
+#check met_sens_s999_negative_half_peak_fringe_and_dark_shift_gain_matches_derived
 assert_pure_kernel recorded_visibility_model_quadrature
 assert_pure_kernel quadrature_gain_in_stored_interval
 assert_pure_kernel stored_visibility_low_efficiency_control
@@ -247,5 +316,7 @@ assert_pure_kernel met_sens_s991_upper_1sigma_visibility_and_sql_criterion_match
 assert_pure_kernel met_sens_s991_local_sql_gain_and_resource_controls_matches_derived
 assert_pure_kernel met_sens_s995_k_trial_local_sql_gain_and_two_trial_control_matches_derived
 assert_pure_kernel met_sens_s995_bright_dark_fringe_probabilities_and_boundary_controls_matches_derived
+assert_pure_kernel met_sens_s999_positive_half_peak_fringe_and_quadrature_score_matches_derived
+assert_pure_kernel met_sens_s999_negative_half_peak_fringe_and_dark_shift_gain_matches_derived
 
 end PhysProof.MetrologySensitivityBridge
