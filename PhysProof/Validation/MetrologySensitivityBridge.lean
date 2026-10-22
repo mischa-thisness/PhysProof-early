@@ -178,6 +178,50 @@ theorem met_sens_s991_local_sql_gain_and_resource_controls_matches_derived :
   · rw [variance_count]
     norm_num
 
+/-- Derived k-trial local SQL gain invariance (`5043/3125` for all `k > 0`), 4-trial local phase variance (`3125/80688`), fair two-trial control (`1/2`), and Nagata sensitivity consistency. -/
+theorem met_sens_s995_k_trial_local_sql_gain_and_two_trial_control_matches_derived :
+    (∀ k : ℕ, 0 < k →
+      1 / ((k : ℝ) * 4 * localPhaseVariance k
+        (eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0)
+        (eventSlope 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0)) = 5043 / 3125) ∧
+    localPhaseVariance 4
+      (eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0)
+      (eventSlope 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0) = 3125 / 80688 ∧
+    countVariance (1 / 2) 2 = 1 / 2 ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨?_, ?_, fair_two_trial_control.2.2, nagataSensitivityTest_consistent⟩
+  · intro k hk
+    have hk_ne : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (ne_of_gt hk)
+    rw [localPhaseVariance, variance_count,
+        (met_sens_s987_quadrature_event_prob_and_slope_matches_derived 0).1,
+        (met_sens_s987_quadrature_event_prob_and_slope_matches_derived 0).2.1]
+    field_simp
+    ring
+  · rw [localPhaseVariance, variance_count,
+        (met_sens_s987_quadrature_event_prob_and_slope_matches_derived 0).1,
+        (met_sens_s987_quadrature_event_prob_and_slope_matches_derived 0).2.1]
+    norm_num
+
+/-- Derived four-photon bright/dark fringe extremum probabilities (`273/400` at `π/8`, `27/400` at `-π/8`), vanishing fringe-peak slope and Fisher information, and Nagata visibility consistency. -/
+theorem met_sens_s995_bright_dark_fringe_probabilities_and_boundary_controls_matches_derived :
+    eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (Real.pi / 8) = 273 / 400 ∧
+    eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (-Real.pi / 8) = 27 / 400 ∧
+    eventSlope 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (Real.pi / 8) = 0 ∧
+    informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (Real.pi / 8) = 0 ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  have hslope : eventSlope 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (Real.pi / 8) = 0 := by
+    dsimp [eventSlope]
+    rw [show (4 : ℝ) * (Real.pi / 8) = Real.pi / 2 by ring, Real.cos_pi_div_two]
+    ring
+  refine ⟨?_, ?_, hslope, ?_, nagataVisibilityTest_consistent⟩
+  · dsimp [eventProbability]
+    rw [show (4 : ℝ) * (Real.pi / 8) = Real.pi / 2 by ring, Real.sin_pi_div_two]
+    norm_num [nagata_four_photon_visibility]
+  · dsimp [eventProbability]
+    rw [show (4 : ℝ) * (-Real.pi / 8) = -(Real.pi / 2) by ring, Real.sin_neg, Real.sin_pi_div_two]
+    norm_num [nagata_four_photon_visibility]
+  · simp [informationPerPhoton, information, score, hslope]
+
 #check quadrature_gain_in_stored_interval
 #check stored_visibility_low_efficiency_control
 #check metrology_quadrature_info_matches_derived
@@ -188,6 +232,8 @@ theorem met_sens_s991_local_sql_gain_and_resource_controls_matches_derived :
 #check met_sens_s987_local_variance_and_1sigma_visibility_matches_derived
 #check met_sens_s991_upper_1sigma_visibility_and_sql_criterion_matches_derived
 #check met_sens_s991_local_sql_gain_and_resource_controls_matches_derived
+#check met_sens_s995_k_trial_local_sql_gain_and_two_trial_control_matches_derived
+#check met_sens_s995_bright_dark_fringe_probabilities_and_boundary_controls_matches_derived
 assert_pure_kernel recorded_visibility_model_quadrature
 assert_pure_kernel quadrature_gain_in_stored_interval
 assert_pure_kernel stored_visibility_low_efficiency_control
@@ -199,5 +245,7 @@ assert_pure_kernel met_sens_s987_quadrature_event_prob_and_slope_matches_derived
 assert_pure_kernel met_sens_s987_local_variance_and_1sigma_visibility_matches_derived
 assert_pure_kernel met_sens_s991_upper_1sigma_visibility_and_sql_criterion_matches_derived
 assert_pure_kernel met_sens_s991_local_sql_gain_and_resource_controls_matches_derived
+assert_pure_kernel met_sens_s995_k_trial_local_sql_gain_and_two_trial_control_matches_derived
+assert_pure_kernel met_sens_s995_bright_dark_fringe_probabilities_and_boundary_controls_matches_derived
 
 end PhysProof.MetrologySensitivityBridge

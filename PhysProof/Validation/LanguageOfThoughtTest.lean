@@ -739,6 +739,49 @@ theorem lot_s991_aphasia_pooled_accuracy_and_zscore_mean_matches_derived :
                        matrixTScoreNorm, matrixTScoreSD],
           aphasic_induction_consistent⟩
 
+/-- **Affine T-score reconstruction identity, SA–GS T-score difference (`1/2 SD`), and syllogistic-to-sentence magnitude ratio (`222/7759 ∈ [2.8%, 2.9%]`) match derived dissociation bounds.**
+    Proves that `matrixTScoreNorm + lot_w5_tScore_z t * matrixTScoreSD = t` for every T-score `t`,
+    that SA (`T = 73`) exceeds GS (`T = 68`) by `1 / 2` population SD, and that the magnitude of
+    the syllogistic deduction contrast (`|-0.0444|`) is `222 / 7759 ∈ [2.8%, 2.9%]` of the
+    sentence localizer effect (`1.5518`), alongside `AphasicInductionExperiment` consistency. -/
+theorem lot_s995_tscore_reconstruction_and_syllogistic_contrast_matches_derived :
+    (∀ t : ℚ, matrixTScoreNorm + lot_w5_tScore_z t * matrixTScoreSD = t) ∧
+    lot_w5_tScore_z matrixTScoreSA - lot_w5_tScore_z matrixTScoreGS = 1 / 2 ∧
+    (-langNetSyllogisticEffect) / langNetSentencesEffect = 222 / 7759 ∧
+    (222 / 7759 : ℚ) ∈ Set.Icc (28 / 1000 : ℚ) (29 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) := by
+  refine ⟨?_,
+          by norm_num [lot_w5_tScore_z, matrixTScoreSA, matrixTScoreGS,
+                       matrixTScoreNorm, matrixTScoreSD],
+          by norm_num [langNetSyllogisticEffect, langNetSentencesEffect],
+          by rw [Set.mem_Icc]; norm_num,
+          aphasic_induction_consistent⟩
+  intro t
+  unfold lot_w5_tScore_z matrixTScoreNorm matrixTScoreSD
+  ring
+
+/-- **Item-error complement identity, aphasic induction error rates (`6/25` SA, `1/40` GS), and two-study total human sample (`71`) match derived Study 1–2 records.**
+    Proves the algebraic accuracy-plus-error complement `lot_w4_itemAccuracy solved 25 + lot_w4_itemAccuracy (25 - solved) 25 = 1`,
+    evaluates the unsolved-item fractions on rule induction for SA (`6 / 25 = 24%`) and GS (`1 / 40 = 2.5%`),
+    and verifies the combined Study 1 + Study 2 human sample size (`29 + 2 + 40 = 71`),
+    alongside `AphasicInductionExperiment` consistency. -/
+theorem lot_s995_item_complement_and_study_sample_totals_matches_derived :
+    (∀ solved : ℚ,
+      lot_w4_itemAccuracy solved 25 + lot_w4_itemAccuracy (25 - solved) 25 = 1) ∧
+    lot_w4_itemAccuracy (25 - lot_aphasia_SA_induction_problems.value) 25 = 6 / 25 ∧
+    lot_w4_itemAccuracy (40 - lot_aphasia_GS_induction_problems.value) 40 = 1 / 40 ∧
+    lot_fmri_participants.value + lot_aphasia_participants.value +
+      lot_aphasia_controls.value = 71 ∧
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) := by
+  refine ⟨?_,
+          by norm_num [lot_w4_itemAccuracy, lot_aphasia_SA_induction_problems],
+          by norm_num [lot_w4_itemAccuracy, lot_aphasia_GS_induction_problems],
+          by norm_num [lot_fmri_participants, lot_aphasia_participants, lot_aphasia_controls],
+          aphasic_induction_consistent⟩
+  intro solved
+  unfold lot_w4_itemAccuracy
+  ring
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (langNetSentencesEffect)
@@ -754,6 +797,8 @@ theorem lot_s991_aphasia_pooled_accuracy_and_zscore_mean_matches_derived :
 #check (lot_w4_aphasia_exact_accuracies_and_tscore_ordering_matches_derived)
 #check (lot_s991_contrast_recovery_and_ratio_enclosure_matches_derived)
 #check (lot_s991_aphasia_pooled_accuracy_and_zscore_mean_matches_derived)
+#check (lot_s995_tscore_reconstruction_and_syllogistic_contrast_matches_derived)
+#check (lot_s995_item_complement_and_study_sample_totals_matches_derived)
 
 /-- Regression: the sharp bracket really is sharp — 6× fails as a lower bound,
     which is why the paper's "over four times" understates the result. -/
@@ -781,6 +826,8 @@ assert_pure_kernel lot_w4_bold_condition_levels_and_deduction_bounds_matches_der
 assert_pure_kernel lot_w4_aphasia_exact_accuracies_and_tscore_ordering_matches_derived
 assert_pure_kernel lot_s991_contrast_recovery_and_ratio_enclosure_matches_derived
 assert_pure_kernel lot_s991_aphasia_pooled_accuracy_and_zscore_mean_matches_derived
+assert_pure_kernel lot_s995_tscore_reconstruction_and_syllogistic_contrast_matches_derived
+assert_pure_kernel lot_s995_item_complement_and_study_sample_totals_matches_derived
 
 end PhysProof
 
@@ -805,6 +852,8 @@ assert_no_sorry lot_w4_bold_condition_levels_and_deduction_bounds_matches_derive
 assert_no_sorry lot_w4_aphasia_exact_accuracies_and_tscore_ordering_matches_derived
 assert_no_sorry lot_s991_contrast_recovery_and_ratio_enclosure_matches_derived
 assert_no_sorry lot_s991_aphasia_pooled_accuracy_and_zscore_mean_matches_derived
+assert_no_sorry lot_s995_tscore_reconstruction_and_syllogistic_contrast_matches_derived
+assert_no_sorry lot_s995_item_complement_and_study_sample_totals_matches_derived
 assert_pure_kernel language_effect_brackets_induction
 assert_pure_kernel induction_condition_below_nonword_control
 assert_pure_kernel deduction_effects_within_tenth_of_language
@@ -820,6 +869,8 @@ assert_pure_kernel lot_w4_bold_condition_levels_and_deduction_bounds_matches_der
 assert_pure_kernel lot_w4_aphasia_exact_accuracies_and_tscore_ordering_matches_derived
 assert_pure_kernel lot_s991_contrast_recovery_and_ratio_enclosure_matches_derived
 assert_pure_kernel lot_s991_aphasia_pooled_accuracy_and_zscore_mean_matches_derived
+assert_pure_kernel lot_s995_tscore_reconstruction_and_syllogistic_contrast_matches_derived
+assert_pure_kernel lot_s995_item_complement_and_study_sample_totals_matches_derived
 end PhysProof
 -- ============================================================
 
