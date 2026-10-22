@@ -742,13 +742,77 @@ theorem sdc_w15_bell_code_saturation_and_suboptimal_message_gaps_matches_derived
       linarith [hlog, sdc_log2_three_bracket.2, hx.1]
     refine ⟨fun hmem => lt_irrefl _ (hlt _ hmem), hlt⟩
 
+/-- Wave 19 derived interpolation of `barreiro_2008_sdc_capacity` (`1.630`) across the interval from
+`sdc_linear_optics_classical_bound` (`1.585`) to `sdc_quantum_theoretical_maximum` (`2.000`):
+fractional gain `9/83`, remaining headroom fraction `74/83`, excess envelope `[39/1000, 51/1000]`
+over `sdc_linear_optics_classical_bound.value`, and `Barreiro2008SDCTest` 1σ consistency. -/
+theorem sdc_w19_linear_optics_to_quantum_max_interpolation_matches_derived :
+    ((barreiro_2008_sdc_capacity.value : ℝ) - (sdc_linear_optics_classical_bound.value : ℝ)) /
+      ((sdc_quantum_theoretical_maximum.value : ℝ) -
+        (sdc_linear_optics_classical_bound.value : ℝ)) = 9 / 83 ∧
+    ((sdc_quantum_theoretical_maximum.value : ℝ) - (barreiro_2008_sdc_capacity.value : ℝ)) /
+      ((sdc_quantum_theoretical_maximum.value : ℝ) -
+        (sdc_linear_optics_classical_bound.value : ℝ)) = 74 / 83 ∧
+    (∀ x ∈ barreiro_2008_sdc_capacity.interval,
+      x - (sdc_linear_optics_classical_bound.value : ℝ) ∈
+        Set.Icc (39 / 1000 : ℝ) (51 / 1000)) ∧
+    barreiro_2008_sdc_capacity.consistentWith (Set.Icc (1624 / 1000 : ℝ) (1636 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := Barreiro2008SDCTest) := by
+  refine ⟨by norm_num [barreiro_2008_sdc_capacity, sdc_linear_optics_classical_bound,
+      sdc_quantum_theoretical_maximum],
+    by norm_num [barreiro_2008_sdc_capacity, sdc_linear_optics_classical_bound,
+      sdc_quantum_theoretical_maximum],
+    ?_, ?_, barreiro2008SDCTest_consistent⟩
+  · intro x hx
+    rw [Measurement.interval, Set.mem_Icc] at hx
+    simp only [barreiro_2008_sdc_capacity, sdc_linear_optics_classical_bound] at hx ⊢
+    push_cast at hx ⊢
+    rw [Set.mem_Icc]
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [barreiro_2008_sdc_capacity]
+
+/-- Wave 19 derived Bell density-matrix purity `Tr(ρ_s²) = 1` for all `s : Fin 4`, four-message
+decoding trace sum `∑ a, Tr(D_a E_a) = 4`, logarithmic recovery of
+`sdc_quantum_theoretical_maximum.value = 2`, and 1σ consistency of
+`sdc_linear_optics_classical_bound` and `sdc_quantum_theoretical_maximum`. -/
+theorem sdc_w19_bell_density_purity_and_trace_sum_matches_derived :
+    (∀ s : Fin 4,
+      (Quantum.SuperdenseCoding.bellDensity s *
+        Quantum.SuperdenseCoding.bellDensity s).trace.re = 1) ∧
+    (∑ a : Fin Quantum.SuperdenseCoding.bellCode.messages,
+      (Quantum.SuperdenseCoding.bellCode.decoding a *
+        Quantum.SuperdenseCoding.bellCode.encoding a).trace.re) = 4 ∧
+    Real.logb 2 (∑ a : Fin Quantum.SuperdenseCoding.bellCode.messages,
+      (Quantum.SuperdenseCoding.bellCode.decoding a *
+        Quantum.SuperdenseCoding.bellCode.encoding a).trace.re) =
+      (sdc_quantum_theoretical_maximum.value : ℝ) ∧
+    sdc_linear_optics_classical_bound.consistentWith (Set.Icc (1584 / 1000 : ℝ) (1586 / 1000)) ∧
+    sdc_quantum_theoretical_maximum.consistentWith (Set.Icc (2 : ℝ) 2) := by
+  have hsum :
+      (∑ a : Fin Quantum.SuperdenseCoding.bellCode.messages,
+        (Quantum.SuperdenseCoding.bellCode.decoding a *
+          Quantum.SuperdenseCoding.bellCode.encoding a).trace.re) = 4 := by
+    simp only [Quantum.SuperdenseCoding.bellCode_perfect, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin]
+    simp [Quantum.SuperdenseCoding.bellCode]
+  refine ⟨fun s => by simpa using Quantum.SuperdenseCoding.bell_decoding_probability s s,
+    hsum, ?_, ?_, sdcQuantumMaxTest_consistent⟩
+  · rw [hsum, log2_four_eq_two, sdc_quantum_theoretical_maximum_value]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [sdc_linear_optics_classical_bound]
+
 #check sdc_s989_local_pauli_encoding_and_five_message_nogo_matches_derived
 #check sdc_s989_entanglement_doubling_and_barreiro_margins_matches_derived
 #check sdc_w15_convergent_log3_sandwich_and_barreiro_ratio_matches_derived
 #check sdc_w15_bell_code_saturation_and_suboptimal_message_gaps_matches_derived
+#check sdc_w19_linear_optics_to_quantum_max_interpolation_matches_derived
+#check sdc_w19_bell_density_purity_and_trace_sum_matches_derived
 assert_pure_kernel sdc_s989_local_pauli_encoding_and_five_message_nogo_matches_derived
 assert_pure_kernel sdc_s989_entanglement_doubling_and_barreiro_margins_matches_derived
 assert_pure_kernel sdc_w15_convergent_log3_sandwich_and_barreiro_ratio_matches_derived
 assert_pure_kernel sdc_w15_bell_code_saturation_and_suboptimal_message_gaps_matches_derived
+assert_pure_kernel sdc_w19_linear_optics_to_quantum_max_interpolation_matches_derived
+assert_pure_kernel sdc_w19_bell_density_purity_and_trace_sum_matches_derived
 
 end PhysProof

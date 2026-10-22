@@ -224,6 +224,68 @@ theorem dqb_w15_singlet_hexagonal_axes_and_chsh_excess_matches_derived (a : ℝ)
     grover_3qubit_iterations_value]
   norm_num
 
+/-- **Wave 19 derived 3-qubit Grover one-step unmarked amplitude and probability normalization
+    partition.** Proves `GroverThreeQubit.step GroverThreeQubit.initial 1 = 1 / (2 * √8)`,
+    single unmarked probability `1 / 32`, total one-step norm `(step initial 0)² + 7 * (step initial 1)² = 1`,
+    and marked-to-unmarked probability ratio `25`, paired with `GroverThreeQubitTest` consistency. -/
+theorem dqb_w19_grover_one_step_unmarked_and_norm_split_matches_derived :
+    GroverThreeQubit.step GroverThreeQubit.initial 1 = 1 / (2 * Real.sqrt 8) ∧
+    (GroverThreeQubit.step GroverThreeQubit.initial 1) ^ 2 = 1 / 32 ∧
+    (GroverThreeQubit.step GroverThreeQubit.initial 0) ^ 2 +
+      7 * (GroverThreeQubit.step GroverThreeQubit.initial 1) ^ 2 = 1 ∧
+    (GroverThreeQubit.step GroverThreeQubit.initial 0) ^ 2 /
+      (GroverThreeQubit.step GroverThreeQubit.initial 1) ^ 2 = 25 ∧
+    grover_3qubit_iterations.consistentWith (Set.Icc (2 : ℝ) 2) ∧
+    TestablePrediction.isConsistent (alpha := GroverThreeQubitTest) := by
+  have hstep1 : GroverThreeQubit.step GroverThreeQubit.initial 1 = 1 / (2 * Real.sqrt 8) := by
+    norm_num [GroverThreeQubit.step, GroverThreeQubit.diffusion, GroverThreeQubit.oracle,
+      GroverThreeQubit.initial, Fin.sum_univ_succ]
+    ring
+  have hsq1 : (GroverThreeQubit.step GroverThreeQubit.initial 1) ^ 2 = 1 / 32 := by
+    rw [hstep1]
+    norm_num [div_pow, mul_pow, Real.sq_sqrt]
+  have hsq0 : (GroverThreeQubit.step GroverThreeQubit.initial 0) ^ 2 = 25 / 32 :=
+    dqb_w15_grover_one_step_and_two_step_gain_matches_derived.2.1
+  refine ⟨hstep1, hsq1, ?_, ?_,
+    groverThreeQubitTest_consistent, groverThreeQubitTest_consistent⟩
+  · rw [hsq0, hsq1]
+    norm_num
+  · rw [hsq0, hsq1]
+    norm_num
+
+/-- **Wave 19 derived singlet Born `π/4` and `3π/4` CHSH summand correlations and squared gap.**
+    Proves `SingletBorn.expectation a (a + π/4) = -√2/2`,
+    `SingletBorn.expectation a (a + 3π/4) = √2/2`, their exact cancellation, and that their
+    squared difference equals `grover_3qubit_iterations.value = 2`, paired with
+    `GroverThreeQubitTest` consistency. -/
+theorem dqb_w19_singlet_quarter_pi_and_chsh_summand_decomposition_matches_derived (a : ℝ) :
+    SingletBorn.expectation a (a + Real.pi / 4) = -Real.sqrt 2 / 2 ∧
+    SingletBorn.expectation a (a + 3 * Real.pi / 4) = Real.sqrt 2 / 2 ∧
+    SingletBorn.expectation a (a + Real.pi / 4) +
+      SingletBorn.expectation a (a + 3 * Real.pi / 4) = 0 ∧
+    (SingletBorn.expectation a (a + 3 * Real.pi / 4) -
+      SingletBorn.expectation a (a + Real.pi / 4)) ^ 2 =
+        (grover_3qubit_iterations.value : ℝ) ∧
+    grover_3qubit_iterations.consistentWith (Set.Icc (2 : ℝ) 2) ∧
+    TestablePrediction.isConsistent (alpha := GroverThreeQubitTest) := by
+  have hexp1 : SingletBorn.expectation a (a + Real.pi / 4) = -Real.sqrt 2 / 2 := by
+    rw [SingletBorn.expectation_eq_neg_cos,
+      show a - (a + Real.pi / 4) = -(Real.pi / 4) by ring,
+      Real.cos_neg, Real.cos_pi_div_four]
+    ring
+  have hexp2 : SingletBorn.expectation a (a + 3 * Real.pi / 4) = Real.sqrt 2 / 2 := by
+    rw [SingletBorn.expectation_eq_neg_cos,
+      show a - (a + 3 * Real.pi / 4) = -(Real.pi - Real.pi / 4) by ring,
+      Real.cos_neg, Real.cos_pi_sub, Real.cos_pi_div_four]
+    ring
+  refine ⟨hexp1, hexp2, by linarith, ?_,
+    groverThreeQubitTest_consistent, groverThreeQubitTest_consistent⟩
+  rw [hexp1, hexp2, grover_3qubit_iterations_value]
+  calc (Real.sqrt 2 / 2 - -Real.sqrt 2 / 2) ^ 2
+      = (Real.sqrt 2) ^ 2 := by ring
+    _ = 2 := Real.sq_sqrt (by norm_num)
+    _ = ((2 : ℚ) : ℝ) := by norm_num
+
 #check grover_three_qubit_benchmark_matches_derived
 #check singlet_born_correlation_matches_derived
 #check dqb_w7_singletBornCHSH
@@ -233,6 +295,8 @@ theorem dqb_w15_singlet_hexagonal_axes_and_chsh_excess_matches_derived (a : ℝ)
 #check dqb_w3_singlet_quadrature_and_tsirelson_square_matches_derived
 #check dqb_w15_grover_one_step_and_two_step_gain_matches_derived
 #check dqb_w15_singlet_hexagonal_axes_and_chsh_excess_matches_derived
+#check dqb_w19_grover_one_step_unmarked_and_norm_split_matches_derived
+#check dqb_w19_singlet_quarter_pi_and_chsh_summand_decomposition_matches_derived
 example :
     GroverThreeQubit.successProbability / (GroverThreeQubit.initial 0 ^ 2) = 121 / 16 :=
   dqb_w7_grover_unitarity_and_amplification_matches_derived.2.2.2.1
@@ -245,4 +309,6 @@ assert_pure_kernel dqb_w3_grover_unmarked_suppression_and_failure_mass_matches_d
 assert_pure_kernel dqb_w3_singlet_quadrature_and_tsirelson_square_matches_derived
 assert_pure_kernel dqb_w15_grover_one_step_and_two_step_gain_matches_derived
 assert_pure_kernel dqb_w15_singlet_hexagonal_axes_and_chsh_excess_matches_derived
+assert_pure_kernel dqb_w19_grover_one_step_unmarked_and_norm_split_matches_derived
+assert_pure_kernel dqb_w19_singlet_quarter_pi_and_chsh_summand_decomposition_matches_derived
 end PhysProof
