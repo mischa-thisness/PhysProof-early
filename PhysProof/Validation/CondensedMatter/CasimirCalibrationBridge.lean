@@ -212,6 +212,66 @@ theorem cas_cal_w1_explicit_calibrated_endpoints_matches_derived :
     TorsionalCalibration.gradient, inferredGradient, errorBound, numeratorError,
     numerator, Set.mem_Icc]
 
+/-- Worst-case opposition readout within `exampleTolerance` of `exampleNominal`,
+    where spring stiffness is perturbed downward and inertia/frequency upward,
+    attaining `numeratorError` with equality at the lever floor `9/10`. -/
+def cas_cal_s991_oppositionReadout : Readout := ⟨11 / 10, 39 / 10, 9 / 10, 11 / 10⟩
+
+/-- Zero-tolerance reference calibration `Tolerance`. -/
+def cas_cal_s991_zeroTolerance : Tolerance :=
+  ⟨0, 0, 0, 0, le_rfl, le_rfl, le_rfl, le_rfl⟩
+
+/-- The opposition readout `cas_cal_s991_oppositionReadout` lies within
+`exampleTolerance` of `exampleNominal`, attains the worst-case numerator error bound
+`|numerator a - numerator c| = numeratorError exampleNominal exampleTolerance = 431/1000`
+with exact equality, and has gradient `2569/810` enclosed in the certified interval
+`[98919/65610, 294741/65610]`. -/
+theorem cas_cal_s991_opposition_readout_attains_numerator_error_matches_derived :
+    Within exampleNominal cas_cal_s991_oppositionReadout exampleTolerance ∧
+    |numerator cas_cal_s991_oppositionReadout - numerator exampleNominal| =
+      numeratorError exampleNominal exampleTolerance ∧
+    gradient cas_cal_s991_oppositionReadout = 2569 / 810 ∧
+    |gradient cas_cal_s991_oppositionReadout - gradient exampleNominal| ≤
+      errorBound exampleNominal exampleTolerance
+        (exampleNominal.lever - exampleTolerance.lever) ∧
+    gradient cas_cal_s991_oppositionReadout ∈
+      Set.Icc (98919 / 65610 : ℝ) (294741 / 65610) := by
+  have hwithin : Within exampleNominal cas_cal_s991_oppositionReadout exampleTolerance := by
+    norm_num [Within, exampleNominal, cas_cal_s991_oppositionReadout, exampleTolerance]
+  have hcert := calibration_error_certified exampleNominal cas_cal_s991_oppositionReadout
+    exampleTolerance hwithin four_error_example.2.1
+  refine ⟨hwithin, ?_, ?_, hcert, ?_⟩
+  · norm_num [numerator, numeratorError, exampleNominal,
+      cas_cal_s991_oppositionReadout, exampleTolerance]
+  · norm_num [TorsionalCalibration.gradient, inferredGradient,
+      cas_cal_s991_oppositionReadout]
+  · norm_num [TorsionalCalibration.gradient, inferredGradient,
+      cas_cal_s991_oppositionReadout, Set.mem_Icc]
+
+/-- For every readout `c` with `c.lever ≠ 0`, `numerator c = c.lever ^ 2 * gradient c`
+and zero apparatus tolerance produces zero `numeratorError` and `errorBound`, while
+the normalized nominal gradient `gradient exampleNominal / 3 = 1` lies inside both
+`casimir_force_decca.interval` and `casimir_force_lamoreaux.interval`. -/
+theorem cas_cal_s991_error_bound_scaling_and_qft_consistency_matches_derived :
+    (∀ c : Readout, c.lever ≠ 0 → numerator c = c.lever ^ 2 * gradient c) ∧
+    (∀ (c : Readout) (m : ℝ),
+      numeratorError c cas_cal_s991_zeroTolerance = 0 ∧
+      errorBound c cas_cal_s991_zeroTolerance m = 0) ∧
+    gradient exampleNominal / 3 ∈ casimir_force_decca.interval ∧
+    gradient exampleNominal / 3 ∈ casimir_force_lamoreaux.interval ∧
+    casimir_force_decca.consistentWith (Set.Icc (99 / 100 : ℝ) (101 / 100)) := by
+  refine ⟨?_, ?_, ?_, ?_, casimir_matches_qft⟩
+  · intro c hlev
+    unfold numerator TorsionalCalibration.gradient inferredGradient
+    field_simp [hlev]
+  · intro c m
+    unfold errorBound numeratorError cas_cal_s991_zeroTolerance
+    constructor <;> ring
+  · norm_num [exampleNominal, TorsionalCalibration.gradient, inferredGradient,
+      Measurement.interval, casimir_force_decca, Set.mem_Icc]
+  · norm_num [exampleNominal, TorsionalCalibration.gradient, inferredGradient,
+      Measurement.interval, casimir_force_lamoreaux, Set.mem_Icc]
+
 example : mode 1 (11/10) 0 = 1 := by simp [mode]
 #check casimir_matches_qft
 #check calibrated_gradient_interval
@@ -221,6 +281,8 @@ example : mode 1 (11/10) 0 = 1 := by simp [mode]
 #check cas_cal_w6_numerator_lever_decomposition_matches_derived
 #check cas_cal_w1_lever_amplification_and_nonidentifiability_matches_derived
 #check cas_cal_w1_explicit_calibrated_endpoints_matches_derived
+#check cas_cal_s991_opposition_readout_attains_numerator_error_matches_derived
+#check cas_cal_s991_error_bound_scaling_and_qft_consistency_matches_derived
 assert_pure_kernel gradient_from_dynamics
 assert_pure_kernel calibrated_gradient_interval
 assert_pure_kernel positive_gradient_of_margin
@@ -234,4 +296,6 @@ assert_pure_kernel cas_cal_w6_synthetic_calibration_enclosure_matches_derived
 assert_pure_kernel cas_cal_w6_numerator_lever_decomposition_matches_derived
 assert_pure_kernel cas_cal_w1_lever_amplification_and_nonidentifiability_matches_derived
 assert_pure_kernel cas_cal_w1_explicit_calibrated_endpoints_matches_derived
+assert_pure_kernel cas_cal_s991_opposition_readout_attains_numerator_error_matches_derived
+assert_pure_kernel cas_cal_s991_error_bound_scaling_and_qft_consistency_matches_derived
 end PhysProof.CasimirCalibrationBridge

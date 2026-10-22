@@ -213,6 +213,57 @@ theorem cas_pot_w1_budget_scaling_and_margin_matches_derived (C b q : ℝ) :
     norm_num
     ring
 
+/-- Session 991 Wave 13: Symmetrizing the nonlinear potential `potential 4 1 1 strongForce x`
+    across `±x` eliminates the cubic curvature perturbation to recover the exact
+    tangent-stiffness quadratic `(3/2) x²`, whereas the antisymmetric barrier difference
+    equals `20 x³` — exactly `30×` the antisymmetric barrier difference `(2/3) x³` of
+    `syntheticForce` — enclosing the strong-curvature asymmetry at `x = 1/10` within
+    `[1/100, 3/100]`. -/
+theorem cas_pot_s991_barrier_asymmetry_and_harmonic_recovery_matches_derived :
+    (∀ x : ℝ,
+      (potential 4 1 1 strongForce x + potential 4 1 1 strongForce (-x)) / 2 =
+        (3 / 2 : ℝ) * x ^ 2 ∧
+      potential 4 1 1 strongForce x - potential 4 1 1 strongForce (-x) = 20 * x ^ 3 ∧
+      potential 4 1 1 strongForce x - potential 4 1 1 strongForce (-x) =
+        30 * (potential 4 1 1 syntheticForce x - potential 4 1 1 syntheticForce (-x))) ∧
+    potential 4 1 1 strongForce (1 / 10) - potential 4 1 1 strongForce (-1 / 10) = (1 / 50 : ℝ) ∧
+    potential 4 1 1 strongForce (1 / 10) - potential 4 1 1 strongForce (-1 / 10) ∈
+      Set.Icc (1 / 100 : ℝ) (3 / 100) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro x
+    rw [strong_potential x, strong_potential (-x), synthetic_potential x, synthetic_potential (-x)]
+    refine ⟨by ring, by ring, by ring⟩
+  · rw [strong_potential (1 / 10), strong_potential (-1 / 10)]
+    norm_num
+  · rw [strong_potential (1 / 10), strong_potential (-1 / 10)]
+    constructor <;> norm_num
+
+/-- Session 991 Wave 13: At effective tangent stiffness `k_eff = 3`, lever arm `b = 1`,
+    confinement margin `δ = 1/5`, and initial state `(x₀, v₀) = (0, 1/10)`, the nonlinear
+    barrier criterion `BarrierCriterion 1 3 C 1 (1/5) 0 (1/10)` holds if and only if the
+    slab curvature majorant satisfies `C < 165 / 4`, certifying `C = 2 ∈ [0, 165/4]` while
+    excluding the uncertified curvature `C = 60 ∉ [0, 165/4]`. -/
+theorem cas_pot_s991_critical_curvature_threshold_and_strong_energy_matches_derived :
+    (∀ C : ℝ, BarrierCriterion 1 3 C 1 (1 / 5) 0 (1 / 10) ↔ C < 165 / 4) ∧
+    (2 : ℝ) ∈ Set.Icc (0 : ℝ) (165 / 4) ∧
+    BarrierCriterion 1 3 2 1 (1 / 5) 0 (1 / 10) ∧
+    (60 : ℝ) ∉ Set.Icc (0 : ℝ) (165 / 4) := by
+  refine ⟨?_, ?_, by norm_num [BarrierCriterion, budget], ?_⟩
+  · intro C
+    simp only [BarrierCriterion, budget]
+    constructor
+    · intro h
+      have h2 := h.2
+      norm_num at h2
+      linarith
+    · intro hC
+      refine ⟨by norm_num, ?_⟩
+      norm_num
+      linarith
+  · constructor <;> norm_num
+  · intro h
+    linarith [h.2]
+
 #check certified_moving_solution
 #check tangent_only_certificate_fails
 #check casimir_cubic_budget_matches_derived
@@ -221,6 +272,8 @@ theorem cas_pot_w1_budget_scaling_and_margin_matches_derived (C b q : ℝ) :
 #check cas_pot_w6_strong_curvature_breakdown_matches_derived
 #check cas_pot_w1_strong_force_cubic_sharpness_matches_derived
 #check cas_pot_w1_budget_scaling_and_margin_matches_derived
+#check cas_pot_s991_barrier_asymmetry_and_harmonic_recovery_matches_derived
+#check cas_pot_s991_critical_curvature_threshold_and_strong_energy_matches_derived
 example : budget 2 1 (-1/5) = (1/375 : ℝ) := by norm_num [budget]
 assert_pure_kernel cubic_sharpness
 assert_pure_kernel populated_criterion
@@ -234,5 +287,7 @@ assert_pure_kernel cas_pot_w6_certified_barrier_enclosure_matches_derived
 assert_pure_kernel cas_pot_w6_strong_curvature_breakdown_matches_derived
 assert_pure_kernel cas_pot_w1_strong_force_cubic_sharpness_matches_derived
 assert_pure_kernel cas_pot_w1_budget_scaling_and_margin_matches_derived
+assert_pure_kernel cas_pot_s991_barrier_asymmetry_and_harmonic_recovery_matches_derived
+assert_pure_kernel cas_pot_s991_critical_curvature_threshold_and_strong_energy_matches_derived
 
 end PhysProof.CasimirPotentialBridge
