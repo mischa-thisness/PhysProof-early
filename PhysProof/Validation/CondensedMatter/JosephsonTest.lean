@@ -952,6 +952,82 @@ theorem jos_w12_cgpm90_offset_and_flux_quantum_product_matches_derived :
         = (n : ℝ) * (josephsonConstantGHzPerVolt * fluxQuantumFemtoWeber) := by ring
       _ = (n : ℝ) * 10 ^ 6 := by rw [josephsonConstant_mul_fluxQuantum]
 
+/-- **Shapiro harmonic step–fluxoid factorization (`V_n(f) = Φ_n · f`) & harmonic additivity derived bridge
+    (`jos_w15_shapiro_step_bilinear_scaling_and_flux_bridge_matches_derived`):**
+    1. For every harmonic `n : ℕ` and drive frequency `f_GHz : ℝ`, the Shapiro step voltage
+       `jos_w7_shapiroHarmonicMicroVolt n f_GHz` equals the `n`-quantum fluxoid times `f_GHz`:
+       `jos_w7_shapiroHarmonicMicroVolt n f_GHz = jos_w7_quantizedFluxFemtoWeber (n : ℤ) * f_GHz`;
+    2. At `f_GHz = 10`, `jos_w7_shapiroHarmonicMicroVolt n 10 = (n : ℝ) * shapiroStepMicroVolt`,
+       and `jos_w7_shapiroHarmonicMicroVolt 2 10 = jos_w12_singleElectronShapiroStep_uV`;
+    3. Harmonic indices add linearly:
+       `jos_w7_shapiroHarmonicMicroVolt (n + m) f_GHz = jos_w7_shapiroHarmonicMicroVolt n f_GHz + jos_w7_shapiroHarmonicMicroVolt m f_GHz`,
+       paired with `ShapiroStep10GHzTest` and `FluxQuantumDeaverFairbankTest` consistency. -/
+theorem jos_w15_shapiro_step_bilinear_scaling_and_flux_bridge_matches_derived :
+    (∀ (n : ℕ) (f_GHz : ℝ),
+      jos_w7_shapiroHarmonicMicroVolt n f_GHz =
+        jos_w7_quantizedFluxFemtoWeber (n : ℤ) * f_GHz) ∧
+    (∀ n : ℕ,
+      jos_w7_shapiroHarmonicMicroVolt n 10 = (n : ℝ) * shapiroStepMicroVolt) ∧
+    jos_w7_shapiroHarmonicMicroVolt 2 10 = jos_w12_singleElectronShapiroStep_uV ∧
+    (∀ (n m : ℕ) (f_GHz : ℝ),
+      jos_w7_shapiroHarmonicMicroVolt (n + m) f_GHz =
+        jos_w7_shapiroHarmonicMicroVolt n f_GHz + jos_w7_shapiroHarmonicMicroVolt m f_GHz) ∧
+    TestablePrediction.isConsistent (alpha := ShapiroStep10GHzTest) ∧
+    TestablePrediction.isConsistent (alpha := FluxQuantumDeaverFairbankTest) := by
+  refine ⟨?_, ?_, ?_, ?_, shapiroStep10GHzTest_consistent, fluxQuantumDeaverFairbankTest_consistent⟩
+  · intro n f_GHz
+    unfold jos_w7_shapiroHarmonicMicroVolt jos_w7_quantizedFluxFemtoWeber
+      josephsonConstantGHzPerVolt fluxQuantumFemtoWeber
+    push_cast
+    ring
+  · intro n
+    unfold jos_w7_shapiroHarmonicMicroVolt shapiroStepMicroVolt
+      josephsonConstantGHzPerVolt fluxQuantumFemtoWeber
+    ring
+  · unfold jos_w7_shapiroHarmonicMicroVolt jos_w12_singleElectronShapiroStep_uV
+      shapiroStepMicroVolt josephsonConstantGHzPerVolt fluxQuantumFemtoWeber
+    norm_num
+  · intro n m f_GHz
+    unfold jos_w7_shapiroHarmonicMicroVolt
+    push_cast
+    ring
+
+/-- **Quantized fluxoid constant spacing (`Φ_{n+1} - Φ_n = Φ_0`), general-`n` AC frequency inversion, and 200× SI-2019 precision gain derived bridge
+    (`jos_w15_fluxoid_spacing_and_si2019_precision_gain_matches_derived`):**
+    1. Consecutive condensate winding sectors are separated by `fluxQuantumFemtoWeber`:
+       `jos_w7_quantizedFluxFemtoWeber (n + 1) - jos_w7_quantizedFluxFemtoWeber n = fluxQuantumFemtoWeber`;
+    2. For every harmonic `n : ℕ` and drive `f_GHz : ℝ`,
+       `jos_w12_acFrequencyFromVoltage_GHz (jos_w7_shapiroHarmonicMicroVolt n f_GHz) = (n : ℝ) * f_GHz`;
+    3. The CGPM-1988 to SI-2019 nominal uncertainty ratio equals `200`, with nested intervals
+       `josephson_si_2019.interval ⊆ josephson_cgpm_1988.interval`, paired with
+       `JosephsonCgpmTest` and `JosephsonSi2019Test` consistency. -/
+theorem jos_w15_fluxoid_spacing_and_si2019_precision_gain_matches_derived :
+    (∀ n : ℤ,
+      jos_w7_quantizedFluxFemtoWeber (n + 1) - jos_w7_quantizedFluxFemtoWeber n =
+        fluxQuantumFemtoWeber) ∧
+    (∀ (n : ℕ) (f_GHz : ℝ),
+      jos_w12_acFrequencyFromVoltage_GHz (jos_w7_shapiroHarmonicMicroVolt n f_GHz) =
+        (n : ℝ) * f_GHz) ∧
+    josephson_cgpm_1988.uncertainty / josephson_si_2019.uncertainty = 200 ∧
+    josephson_si_2019.interval ⊆ josephson_cgpm_1988.interval ∧
+    TestablePrediction.isConsistent (alpha := JosephsonCgpmTest) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonSi2019Test) := by
+  refine ⟨?_, ?_, ?_, ?_, josephsonCgpmTest_consistent, josephsonSi2019Test_consistent⟩
+  · intro n
+    unfold jos_w7_quantizedFluxFemtoWeber
+    push_cast
+    ring
+  · intro n f_GHz
+    unfold jos_w12_acFrequencyFromVoltage_GHz jos_w7_shapiroHarmonicMicroVolt
+      josephsonConstantGHzPerVolt
+    ring
+  · simp [josephson_cgpm_1988, josephson_si_2019]
+    norm_num
+  · intro x hx
+    simp only [Measurement.interval, josephson_si_2019, josephson_cgpm_1988, Set.mem_Icc] at hx ⊢
+    push_cast at hx ⊢
+    constructor <;> linarith [hx.1, hx.2]
+
 example : jos_w12_acFrequencyFromVoltage_GHz shapiroStepMicroVolt = 10 :=
   jos_w12_ac_frequency_inversion_and_1e_exclusion_matches_derived.2.1
 
@@ -963,6 +1039,8 @@ example : josephsonConstantGHzPerVolt ∈ josephson_cgpm_1988.interval :=
 #check jos_w12_cgpmVsSi2019Offset_GHzPerV
 #check jos_w12_ac_frequency_inversion_and_1e_exclusion_matches_derived
 #check jos_w12_cgpm90_offset_and_flux_quantum_product_matches_derived
+#check jos_w15_shapiro_step_bilinear_scaling_and_flux_bridge_matches_derived
+#check jos_w15_fluxoid_spacing_and_si2019_precision_gain_matches_derived
 
 assert_pure_kernel josephson_constant_matches_derived
 assert_pure_kernel flux_quantum_matches_derived
@@ -971,6 +1049,8 @@ assert_pure_kernel jos_w7_condensate_winding_and_reciprocal_matches_derived
 assert_pure_kernel jos_w7_ac_phase_and_shapiro_ladder_matches_derived
 assert_pure_kernel jos_w12_ac_frequency_inversion_and_1e_exclusion_matches_derived
 assert_pure_kernel jos_w12_cgpm90_offset_and_flux_quantum_product_matches_derived
+assert_pure_kernel jos_w15_shapiro_step_bilinear_scaling_and_flux_bridge_matches_derived
+assert_pure_kernel jos_w15_fluxoid_spacing_and_si2019_precision_gain_matches_derived
 
 end PhysProof
 
