@@ -295,6 +295,103 @@ theorem ab_vis_s992_other_port_complement_and_visibility_bounds_matches_derived
     rw [mul_zero]
     exact (hext.2.2 ((e / ℏ) * Φ) θ).2
 
+/-- Derived partial-visibility flux-shift complementary sum (`fluxBorn(Φ + Φ₀(2e), θ) + fluxBorn(Φ, θ) = 1`),
+two-fluxon periodicity (`fluxBorn(Φ + 2 Φ₀(2e), θ) = fluxBorn(Φ, θ)`), zero-bias fringe difference
+`r cos((e/ℏ)Φ)`, and `TestablePrediction.isConsistent` witness. -/
+theorem ab_vis_s996_general_flux_translation_inversion_and_periodicity_matches_derived
+    (a b : E) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (r : ℝ) (hab : inner ℂ a b = (r : ℂ))
+    (e ℏ Φ θ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxBorn a b e ℏ (Φ + fluxQuantumNatural (2 * e) ℏ) θ +
+      fluxBorn a b e ℏ Φ θ = (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    fluxBorn a b e ℏ (Φ + 2 * fluxQuantumNatural (2 * e) ℏ) θ =
+      fluxBorn a b e ℏ Φ θ ∧
+    fluxBorn a b e ℏ Φ 0 -
+      fluxBorn a b e ℏ (Φ + fluxQuantumNatural (2 * e) ℏ) 0 =
+      r * Real.cos ((e / ℏ) * Φ) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hshift1 :
+      (e / ℏ) * (Φ + fluxQuantumNatural (2 * e) ℏ) - θ =
+        ((e / ℏ) * Φ - θ) + Real.pi := by
+    unfold fluxQuantumNatural
+    field_simp
+    ring
+  have hshift2 :
+      (e / ℏ) * (Φ + 2 * fluxQuantumNatural (2 * e) ℏ) - θ =
+        ((e / ℏ) * Φ - θ) + 2 * Real.pi := by
+    unfold fluxQuantumNatural
+    field_simp
+    ring
+  have hshift0 :
+      (e / ℏ) * (Φ + fluxQuantumNatural (2 * e) ℏ) =
+        (e / ℏ) * Φ + Real.pi := by
+    unfold fluxQuantumNatural
+    field_simp
+  refine ⟨?_, ?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [flux_readout a b ha hb r hab e ℏ (Φ + fluxQuantumNatural (2 * e) ℏ) θ,
+        flux_readout a b ha hb r hab e ℏ Φ θ,
+        hshift1, Real.cos_add_pi, aharonov_bohm_phase_ratio_value]
+    ring
+  · rw [flux_readout a b ha hb r hab e ℏ (Φ + 2 * fluxQuantumNatural (2 * e) ℏ) θ,
+        flux_readout a b ha hb r hab e ℏ Φ θ,
+        hshift2, Real.cos_add_two_pi]
+  · rw [flux_readout a b ha hb r hab e ℏ Φ 0,
+        flux_readout a b ha hb r hab e ℏ (Φ + fluxQuantumNatural (2 * e) ℏ) 0,
+        sub_zero, sub_zero, hshift0, Real.cos_add_pi]
+    ring
+
+/-- Derived concrete `π/3`-tilted detector-record Born probabilities at `Φ₀(2e)/3` (`5/8`)
+and `2 Φ₀(2e)/3` (`3/8`), their separation `1/4`, their unit sum `aharonov_bohm_phase_ratio.value = 1`,
+and interval membership. -/
+theorem ab_vis_s996_third_and_two_thirds_fluxon_partial_visibility_matches_derived
+    (e ℏ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 3))
+      e ℏ ((1 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 = 5 / 8 ∧
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 3))
+      e ℏ ((2 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 = 3 / 8 ∧
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 3))
+      e ℏ ((1 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 -
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 3))
+      e ℏ ((2 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 = 1 / 4 ∧
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 3))
+      e ℏ ((1 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 +
+    fluxBorn referenceRecord (tiltedRecord (Real.pi / 3))
+      e ℏ ((2 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (aharonov_bohm_phase_ratio.value : ℝ) ∈ aharonov_bohm_phase_ratio.interval := by
+  have hoverlap :
+      inner ℂ referenceRecord (tiltedRecord (Real.pi / 3)) =
+        ((Real.cos (Real.pi / 3) : ℝ) : ℂ) :=
+    records_overlap (Real.pi / 3)
+  have h13 : (e / ℏ) * ((1 / 3) * fluxQuantumNatural (2 * e) ℏ) = Real.pi / 3 := by
+    unfold fluxQuantumNatural
+    field_simp
+  have h23 : (e / ℏ) * ((2 / 3) * fluxQuantumNatural (2 * e) ℏ) = Real.pi - Real.pi / 3 := by
+    unfold fluxQuantumNatural
+    field_simp
+    ring
+  have hp1 :
+      fluxBorn referenceRecord (tiltedRecord (Real.pi / 3))
+        e ℏ ((1 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 = 5 / 8 := by
+    rw [flux_readout referenceRecord (tiltedRecord (Real.pi / 3))
+          referenceRecord_norm (tiltedRecord_norm _)
+          (Real.cos (Real.pi / 3)) hoverlap e ℏ ((1 / 3) * fluxQuantumNatural (2 * e) ℏ) 0,
+        sub_zero, h13, Real.cos_pi_div_three]
+    norm_num
+  have hp2 :
+      fluxBorn referenceRecord (tiltedRecord (Real.pi / 3))
+        e ℏ ((2 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 = 3 / 8 := by
+    rw [flux_readout referenceRecord (tiltedRecord (Real.pi / 3))
+          referenceRecord_norm (tiltedRecord_norm _)
+          (Real.cos (Real.pi / 3)) hoverlap e ℏ ((2 / 3) * fluxQuantumNatural (2 * e) ℏ) 0,
+        sub_zero, h23, Real.cos_pi_sub, Real.cos_pi_div_three]
+    norm_num
+  refine ⟨hp1, hp2, by linarith, ?_,
+    (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).1 ▸
+      (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).2.1⟩
+  rw [hp1, hp2, aharonov_bohm_phase_ratio_value]
+  norm_num
+
 #check ab_visibility_ideal_limit_matches_derived
 #check ab_quadrature_separation_matches_derived
 #check ab_vis_w6_one_fluxon_contrast_inversion_matches_derived
@@ -303,6 +400,8 @@ theorem ab_vis_s992_other_port_complement_and_visibility_bounds_matches_derived
 #check ab_vis_w3_complex_record_phase_shift_and_fluxon_orientation_matches_derived
 #check ab_vis_s992_half_fluxon_biased_extremum_and_splitter_norm_matches_derived
 #check ab_vis_s992_other_port_complement_and_visibility_bounds_matches_derived
+#check ab_vis_s996_general_flux_translation_inversion_and_periodicity_matches_derived
+#check ab_vis_s996_third_and_two_thirds_fluxon_partial_visibility_matches_derived
 
 assert_pure_kernel flux_readout
 assert_pure_kernel path_record_to_flux
@@ -322,5 +421,8 @@ assert_pure_kernel ab_vis_w3_intermediate_record_extrema_and_port_conservation_m
 assert_pure_kernel ab_vis_w3_complex_record_phase_shift_and_fluxon_orientation_matches_derived
 assert_pure_kernel ab_vis_s992_half_fluxon_biased_extremum_and_splitter_norm_matches_derived
 assert_pure_kernel ab_vis_s992_other_port_complement_and_visibility_bounds_matches_derived
+assert_pure_kernel ab_vis_s996_general_flux_translation_inversion_and_periodicity_matches_derived
+assert_pure_kernel ab_vis_s996_third_and_two_thirds_fluxon_partial_visibility_matches_derived
 
 end PhysProof.AharonovBohmVisibilityBridge
+

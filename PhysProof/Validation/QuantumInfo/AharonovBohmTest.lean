@@ -398,4 +398,63 @@ assert_pure_kernel ab_test_w3_fluxon_step_increment_and_condensate_winding_match
 assert_pure_kernel ab_test_s992_von_klitzing_metrology_triangle_matches_derived
 assert_pure_kernel ab_test_s992_charge_scaling_and_interval_symmetry_matches_derived
 
+/-- **Derived multi-fluxon phase-difference linearity and single-fluxon sign-inversion lock.**
+    Proves that for any integers `m, n : ℤ` and nonzero `e, ℏ : ℝ`, the normalized electron
+    Aharonov–Bohm phase difference between `m` and `n` Cooper-pair fluxons equals
+    `(m - n) * aharonov_bohm_phase_ratio.value`, that one Cooper-pair fluxon `Φ₀(2e)` inverts
+    the single-electron phase factor (`exp(i (e/ℏ) Φ₀(2e)) = -1`), and that every
+    `v ∈ aharonov_bohm_phase_ratio.interval` has `v ^ 2 ∈ [0.9409, 1.0609]`, alongside
+    `AharonovBohmTest` consistency. -/
+theorem ab_test_s996_fluxon_difference_linearity_and_sign_inversion_matches_derived
+    (m n : ℤ) (e ℏ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    (((e / ℏ) * ((m : ℝ) * fluxQuantumNatural (2 * e) ℏ) -
+      (e / ℏ) * ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi) =
+      ((m - n : ℤ) : ℝ) * (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    Complex.exp (Complex.I * (((e / ℏ) * fluxQuantumNatural (2 * e) ℏ : ℝ) : ℂ)) = -1 ∧
+    (∀ v ∈ aharonov_bohm_phase_ratio.interval,
+      v ^ 2 ∈ Set.Icc (9409 / 10000 : ℝ) (10609 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+  refine ⟨?_, ?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [ab_phase_n_fluxons m e ℏ he hℏ, ab_phase_n_fluxons n e ℏ he hℏ,
+      aharonov_bohm_phase_ratio_value]
+    push_cast
+    field_simp
+  · rw [ab_phase_one_fluxon e ℏ he hℏ, mul_comm Complex.I, Complex.exp_pi_mul_I]
+  · intro v hv
+    rw [Measurement.interval, Set.mem_Icc] at hv
+    rw [Set.mem_Icc]
+    simp only [aharonov_bohm_phase_ratio] at hv
+    push_cast at hv
+    exact ⟨by nlinarith [hv.1, hv.2], by nlinarith [hv.1, hv.2]⟩
+
+/-- **Derived Shapiro–Josephson product identity and Tonomura relative-precision lock.**
+    Proves that the product of the 10-GHz Shapiro step `shapiroStepMicroVolt` and the
+    Josephson constant `josephsonConstantGHzPerVolt` equals `10 ^ 7 * aharonov_bohm_phase_ratio.value`,
+    evaluates the relative uncertainty `σ / μ = 3 / 100` and the band-to-uncertainty ratio
+    `(1.1 - 0.9) / (2 σ) = 10 / 3`, and encloses `shapiroStepMicroVolt / 20` inside
+    `[1.03, 1.04]`, alongside `AharonovBohmTest` consistency. -/
+theorem ab_test_s996_shapiro_josephson_product_and_relative_precision_matches_derived :
+    (shapiroStepMicroVolt * josephsonConstantGHzPerVolt) / (10 : ℝ) ^ 7 =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    aharonov_bohm_phase_ratio.uncertainty / aharonov_bohm_phase_ratio.value = 3 / 100 ∧
+    ((11 / 10 : ℝ) - 9 / 10) / (2 * (aharonov_bohm_phase_ratio.uncertainty : ℝ)) = 10 / 3 ∧
+    shapiroStepMicroVolt / 20 ∈ Set.Icc (103 / 100 : ℝ) (104 / 100) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  refine ⟨?_,
+          by norm_num [aharonov_bohm_phase_ratio],
+          by simp [aharonov_bohm_phase_ratio]; norm_num,
+          ?_, aharonovBohmTest_consistent⟩
+  · unfold shapiroStepMicroVolt fluxQuantumFemtoWeber josephsonConstantGHzPerVolt
+    rw [aharonov_bohm_phase_ratio_value]
+    norm_num
+  · have hshap := shapiroStepMicroVolt_mem_band
+    rw [Set.mem_Icc] at hshap ⊢
+    exact ⟨by linarith [hshap.1], by linarith [hshap.2]⟩
+
+#check ab_test_s996_fluxon_difference_linearity_and_sign_inversion_matches_derived
+#check ab_test_s996_shapiro_josephson_product_and_relative_precision_matches_derived
+assert_pure_kernel ab_test_s996_fluxon_difference_linearity_and_sign_inversion_matches_derived
+assert_pure_kernel ab_test_s996_shapiro_josephson_product_and_relative_precision_matches_derived
+
 end PhysProof

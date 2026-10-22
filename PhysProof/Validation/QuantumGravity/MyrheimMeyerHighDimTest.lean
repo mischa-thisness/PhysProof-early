@@ -1134,5 +1134,98 @@ theorem mm_hi_s992_asymptotic_fourfold_suppression_and_inverse_growth_matches_de
 assert_pure_kernel mm_hi_s992_two_step_telescoping_and_relative_uncertainty_matches_derived
 assert_pure_kernel mm_hi_s992_asymptotic_fourfold_suppression_and_inverse_growth_matches_derived
 
+/-- **Derived high-dimensional step-factor descent increments and `d = 8` recurrence lock.**
+    Proves the shifted asymptotic step-factor identity
+    `4 (d + 1)(2d + 1)(mm_w5_stepFactor (d + 1) - 1/4) = d - 1`, connects consecutive high-d
+    step-factor differences directly to closed-form Myrheim–Meyer ratios
+    (`mm_w5_stepFactor 4 - mm_w5_stepFactor 5 = 1/840 = mmRatio 6`,
+    `mm_w5_stepFactor 5 - mm_w5_stepFactor 6 = 1/660`,
+    `mm_w5_stepFactor 6 - mm_w5_stepFactor 7 = 17/12012 = 17 * mmRatio 8`), and encloses
+    `mm_w5_stepFactor 6 = 35 / 132` in `[0.265, 0.266]`, alongside `MMRatioDim5Test`,
+    `MMRatioDim6Test`, and `MMRatioDim7Test` consistency. -/
+theorem mm_hi_s996_step_factor_strict_descent_and_dim8_recurrence_matches_derived :
+    (∀ d : ℕ,
+      4 * ((d : ℚ) + 1) * (2 * (d : ℚ) + 1) * (mm_w5_stepFactor (d + 1) - 1 / 4) =
+        (d : ℚ) - 1) ∧
+    mm_w5_stepFactor 4 - mm_w5_stepFactor 5 = mmRatio 6 ∧
+    mm_w5_stepFactor 5 - mm_w5_stepFactor 6 = 1 / 660 ∧
+    mm_w5_stepFactor 6 - mm_w5_stepFactor 7 = 17 * mmRatio 8 ∧
+    ((mm_w5_stepFactor 6 : ℚ) : ℝ) ∈ Set.Icc (265 / 1000 : ℝ) (266 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim5Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim6Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim7Test) := by
+  refine ⟨?_,
+          by norm_num [mm_w5_stepFactor, mmRatio_six],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor, mmRatio_eight],
+          ?_, mmRatioDim5Test_consistent, mmRatioDim6Test_consistent,
+          mmRatioDim7Test_consistent⟩
+  · intro d
+    have h := (mm_hi_s992_asymptotic_fourfold_suppression_and_inverse_growth_matches_derived.1
+      (d + 1) (by omega))
+    push_cast at h
+    linarith
+  · rw [Set.mem_Icc]
+    simp only [mm_w5_stepFactor]
+    push_cast
+    constructor <;> norm_num
+
+/-- **Derived high-dimensional expected 2-chain differences and tight 1σ interval enclosures lock.**
+    Proves that for every sprinkling cardinality `n : ℚ`, the expected 2-chain differences across
+    `d = 5, 6, 7, 8` satisfy `4 (⟨C₂⟩₅(n) - ⟨C₂⟩₆(n)) = 11 ⟨C₂⟩₆(n)`,
+    `35 (⟨C₂⟩₆(n) - ⟨C₂⟩₇(n)) = 97 ⟨C₂⟩₇(n)`, and
+    `24 (⟨C₂⟩₇(n) - ⟨C₂⟩₈(n)) = 67 ⟨C₂⟩₈(n)`, evaluates the unit-normalized counts
+    `⟨C₂⟩₆(840) = 840` and `⟨C₂⟩₇(3168) = 3168`, and encloses `mm_ratio_dim5.interval` in
+    `[0.00436, 0.00457]` and `mm_ratio_dim6.interval` in `[0.00114, 0.00125]`, alongside
+    `MMRatioDim5Test`, `MMRatioDim6Test`, and `MMRatioDim7Test` consistency. -/
+theorem mm_hi_s996_expected_two_chains_high_dim_differences_and_band_margins_matches_derived :
+    (∀ n : ℚ,
+      4 * (mm_w5_expectedTwoChains 5 n - mm_w5_expectedTwoChains 6 n) =
+        11 * mm_w5_expectedTwoChains 6 n ∧
+      35 * (mm_w5_expectedTwoChains 6 n - mm_w5_expectedTwoChains 7 n) =
+        97 * mm_w5_expectedTwoChains 7 n ∧
+      24 * (mm_w5_expectedTwoChains 7 n - mm_w5_expectedTwoChains 8 n) =
+        67 * mm_w5_expectedTwoChains 8 n) ∧
+    mm_w5_expectedTwoChains 6 840 = 840 ∧
+    mm_w5_expectedTwoChains 7 3168 = 3168 ∧
+    (∀ v ∈ mm_ratio_dim5.interval, v ∈ Set.Icc (436 / 100000 : ℝ) (457 / 100000)) ∧
+    (∀ v ∈ mm_ratio_dim6.interval, v ∈ Set.Icc (114 / 100000 : ℝ) (125 / 100000)) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim5Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim6Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim7Test) := by
+  refine ⟨?_,
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_six],
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_seven],
+          ?_, ?_, mmRatioDim5Test_consistent, mmRatioDim6Test_consistent,
+          mmRatioDim7Test_consistent⟩
+  · intro n
+    refine ⟨?_, ?_, ?_⟩
+    · unfold mm_w5_expectedTwoChains
+      rw [mmRatio_five, mmRatio_six]
+      ring
+    · unfold mm_w5_expectedTwoChains
+      rw [mmRatio_six, mmRatio_seven]
+      ring
+    · unfold mm_w5_expectedTwoChains
+      rw [mmRatio_seven, mmRatio_eight]
+      ring
+  · intro v hv
+    rw [Measurement.interval, Set.mem_Icc] at hv
+    rw [Set.mem_Icc]
+    simp only [mm_ratio_dim5] at hv
+    push_cast at hv
+    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+  · intro v hv
+    rw [Measurement.interval, Set.mem_Icc] at hv
+    rw [Set.mem_Icc]
+    simp only [mm_ratio_dim6] at hv
+    push_cast at hv
+    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+
+#check mm_hi_s996_step_factor_strict_descent_and_dim8_recurrence_matches_derived
+#check mm_hi_s996_expected_two_chains_high_dim_differences_and_band_margins_matches_derived
+assert_pure_kernel mm_hi_s996_step_factor_strict_descent_and_dim8_recurrence_matches_derived
+assert_pure_kernel mm_hi_s996_expected_two_chains_high_dim_differences_and_band_margins_matches_derived
+
 end PhysProof
 
