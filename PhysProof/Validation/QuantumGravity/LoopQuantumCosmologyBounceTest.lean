@@ -805,5 +805,94 @@ theorem lqc_s992_immirzi_area_gap_linear_ratio_and_headroom_matches_derived :
 assert_pure_kernel lqc_s992_effective_friedmann_reflection_symmetry_matches_derived
 assert_pure_kernel lqc_s992_immirzi_area_gap_linear_ratio_and_headroom_matches_derived
 
+/-! ## Wave 19 (s997): Effective Hubble parabola vertex deficit & holonomy-flux invariant lock -/
+
+/-- **Derived LQC effective Hubble parabola completion-of-the-square vertex deficit and eighth-bounce lock.**
+    Proves that for every `ρ, ρ_c : ℝ` with `ρ_c ≠ 0`, the deficit of the dimensionless
+    LQC effective Hubble factor below its half-bounce maximum equals `(ρ / ρ_c − 1 / 2)²`,
+    proves that at `ρ = ρ_c / 8` and `ρ = 7 ρ_c / 8` the effective Hubble factor equals
+    `7 / 64`, and evaluates `(1 / 8) · lqc_critical_density_ratio.value = 41 / 800 ∈ [0.051, 0.052]`,
+    alongside `LQCCriticalDensityTest` and `LQCBounceIdentityTest` consistency. -/
+theorem lqc_s997_effective_hubble_parabola_vertex_deficit_matches_derived :
+    (∀ rho rho_c : ℝ, rho_c ≠ 0 →
+      lqc_s988_effectiveHubbleFactor (rho_c / 2) rho_c -
+        lqc_s988_effectiveHubbleFactor rho rho_c =
+        (rho / rho_c - 1 / 2) ^ 2) ∧
+    (∀ rho_c : ℝ, rho_c ≠ 0 →
+      lqc_s988_effectiveHubbleFactor (rho_c / 8) rho_c = 7 / 64 ∧
+      lqc_s988_effectiveHubbleFactor (7 * rho_c / 8) rho_c = 7 / 64) ∧
+    lqc_s988_effectiveHubbleFactor
+        ((lqc_critical_density_ratio.value : ℝ) / 8)
+        (lqc_critical_density_ratio.value : ℝ) = 7 / 64 ∧
+    (lqc_critical_density_ratio.value : ℝ) / 8 ∈
+      Set.Icc (51 / 1000 : ℝ) (52 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := LQCCriticalDensityTest) ∧
+    TestablePrediction.isConsistent (alpha := LQCBounceIdentityTest) := by
+  refine ⟨?_, ?_, ?_, ?_, lqcCriticalDensityTest_consistent, lqcBounceIdentityTest_consistent⟩
+  · intro rho rho_c hrc
+    unfold lqc_s988_effectiveHubbleFactor lqc_w5_modifiedFriedmannFactor
+    have h1 : (rho_c / 2) / rho_c = 1 / 2 := by
+      rw [div_right_comm, div_self hrc]
+    rw [h1]
+    ring
+  · intro rho_c hrc
+    unfold lqc_s988_effectiveHubbleFactor lqc_w5_modifiedFriedmannFactor
+    have hq1 : (rho_c / 8) / rho_c = 1 / 8 := by
+      rw [div_right_comm, div_self hrc]
+    have hq7 : (7 * rho_c / 8) / rho_c = 7 / 8 := by
+      calc (7 * rho_c / 8) / rho_c
+        _ = (rho_c * (7 / 8)) / rho_c := by ring
+        _ = 7 / 8 := mul_div_cancel_left₀ (7 / 8) hrc
+    refine ⟨?_, ?_⟩
+    · rw [hq1]; norm_num
+    · rw [hq7]; norm_num
+  · unfold lqc_s988_effectiveHubbleFactor lqc_w5_modifiedFriedmannFactor
+    simp only [lqc_critical_density_ratio]
+    push_cast
+    norm_num
+  · simp only [lqc_critical_density_ratio, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived LQC holonomy-flux invariant `2 (Δ/ℓ_P²)² γ ρ_c = 3√3` and `2 Δ² γ` bracket lock.**
+    Proves that `(2 * delta_ratio ^ 2 * gamma) * lqc_w5_criticalDensityFromAreaGap delta_ratio gamma = 3 * Real.sqrt 3`
+    for every `delta_ratio, gamma ≠ 0`, evaluates the empirical holonomy-flux denominator product
+    `2 · lqc_area_gap_over_planck_squared.value² · immirzi_meissner_2004.value` inside
+    `[12.69, 12.71]`, and proves that across the full 1σ interval
+    `Δ ∈ lqc_area_gap_over_planck_squared.interval` (`[5.15, 5.19]`) the quarter-gap
+    `Δ / 4` lies in `[1.28, 1.30]`, alongside `LQCAreaGapTest` and `LQCCriticalDensityTest`
+    consistency. -/
+theorem lqc_s997_critical_density_area_gap_product_and_interval_ratio_matches_derived :
+    (∀ delta_ratio gamma : ℝ, delta_ratio ≠ 0 → gamma ≠ 0 →
+      (2 * delta_ratio ^ 2 * gamma) *
+        lqc_w5_criticalDensityFromAreaGap delta_ratio gamma = 3 * Real.sqrt 3) ∧
+    2 * (lqc_area_gap_over_planck_squared.value : ℝ) ^ 2 *
+      (immirzi_meissner_2004.value : ℝ) ∈
+      Set.Icc (1269 / 100 : ℝ) (1271 / 100) ∧
+    (∀ Delta ∈ lqc_area_gap_over_planck_squared.interval,
+      Delta / 4 ∈ Set.Icc (128 / 100 : ℝ) (130 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := LQCAreaGapTest) ∧
+    TestablePrediction.isConsistent (alpha := LQCCriticalDensityTest) := by
+  refine ⟨?_, ?_, ?_, lqcAreaGapTest_consistent, lqcCriticalDensityTest_consistent⟩
+  · intro delta_ratio gamma hdelta hgamma
+    unfold lqc_w5_criticalDensityFromAreaGap
+    have hdenom : 2 * delta_ratio ^ 2 * gamma ≠ 0 :=
+      mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 2 hdelta)) hgamma
+    exact mul_div_cancel₀ (3 * Real.sqrt 3) hdenom
+  · rw [immirzi_meissner_2004_value, Set.mem_Icc]
+    simp only [lqc_area_gap_over_planck_squared]
+    constructor <;> push_cast <;> norm_num
+  · intro Delta hD
+    rw [Measurement.interval, Set.mem_Icc] at hD
+    simp only [lqc_area_gap_over_planck_squared] at hD
+    rw [Set.mem_Icc]
+    push_cast at hD
+    constructor <;> linarith [hD.1, hD.2]
+
+#check lqc_s997_effective_hubble_parabola_vertex_deficit_matches_derived
+#check lqc_s997_critical_density_area_gap_product_and_interval_ratio_matches_derived
+assert_pure_kernel lqc_s997_effective_hubble_parabola_vertex_deficit_matches_derived
+assert_pure_kernel lqc_s997_critical_density_area_gap_product_and_interval_ratio_matches_derived
+
 end PhysProof
+
 

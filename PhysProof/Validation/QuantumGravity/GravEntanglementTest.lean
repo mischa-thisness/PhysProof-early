@@ -867,6 +867,81 @@ theorem grav_ent_s992_branch_magnitude_ratio_and_visibility_contrast_matches_der
 assert_pure_kernel grav_ent_s992_three_branch_second_difference_identity_matches_derived
 assert_pure_kernel grav_ent_s992_branch_magnitude_ratio_and_visibility_contrast_matches_derived
 
+/-! ## Wave 19 (s997): Quadratic mass–coherence scaling & inner/outer branch reference ratios -/
+
+/-- **Derived prefactor homogeneity and branch-difference cancellation of `grav_ent_s992_branchPhaseRL/LR`.**
+    Proves that subtracting the outer (`LR`) branch phase from the inner (`RL`) branch phase
+    cancels the central `−1/d` reference term (`Δφ_RL − Δφ_LR = prefactor · (1/(d − Δx) − 1/(d + Δx))`),
+    that scaling `prefactor` by `c` scales the four-branch second difference `Δφ_RL + Δφ_LR` by `c`,
+    and evaluates `bmvDifferentialPhase_derived / bmvNewtonianPhase_derived = 625 / 1008 ∈ [0.620, 0.621]`,
+    alongside `BMVDetectabilityTest` and `BMVTestMassTest` consistency. -/
+theorem grav_ent_s997_newtonian_phase_mass_coherence_scaling_and_ratio_matches_derived :
+    (∀ prefactor d_um dx_um : ℝ,
+      grav_ent_s992_branchPhaseRL prefactor d_um dx_um -
+        grav_ent_s992_branchPhaseLR prefactor d_um dx_um =
+        prefactor * (1 / (d_um - dx_um) - 1 / (d_um + dx_um))) ∧
+    (∀ c prefactor d_um dx_um : ℝ,
+      grav_ent_s992_branchPhaseRL (c * prefactor) d_um dx_um +
+        grav_ent_s992_branchPhaseLR (c * prefactor) d_um dx_um =
+      c *
+        (grav_ent_s992_branchPhaseRL prefactor d_um dx_um +
+          grav_ent_s992_branchPhaseLR prefactor d_um dx_um)) ∧
+    bmvDifferentialPhase_derived / bmvNewtonianPhase_derived = 625 / 1008 ∧
+    ((bmvDifferentialPhase_derived / bmvNewtonianPhase_derived : ℚ) : ℝ) ∈
+      Set.Icc (620 / 1000 : ℝ) (621 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := BMVDetectabilityTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVTestMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, bmvDetectabilityTest_consistent, bmvTestMassTest_consistent⟩
+  · intro prefactor d_um dx_um
+    unfold grav_ent_s992_branchPhaseRL grav_ent_s992_branchPhaseLR
+    ring
+  · intro c prefactor d_um dx_um
+    unfold grav_ent_s992_branchPhaseRL grav_ent_s992_branchPhaseLR
+    ring
+  · rw [bmvDifferentialPhase_derived_eq, bmvNewtonianPhase_derived_eq]
+    norm_num
+  · rw [bmvDifferentialPhase_derived_eq, bmvNewtonianPhase_derived_eq, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+
+/-- **Derived inner/outer branch reference ratios (`125/144` and `125/504`) and 1σ coherence-time window.**
+    Proves that relative to `bmvNewtonianPhase_derived`, the inner (`200` µm) branch shift
+    equals `125 / 144`, the outer (`700` µm) branch shift magnitude equals `125 / 504 ∈ [0.248, 0.249]`,
+    their difference recovers `125 / 144 − 125 / 504 = 625 / 1008`, and across the entire
+    1σ coherence-time interval `τ ∈ bmv_required_coherence_time.interval` (`[1.5, 2.5]` s)
+    the linearly scaled differential phase `(τ / 2) · bmvDifferentialPhase_derived` lies in
+    `[0.235, 0.393]` rad, alongside `BMVSeparationTest` and `BMVCoherenceTimeTest` consistency. -/
+theorem grav_ent_s997_outer_branch_suppression_and_coherence_interval_matches_derived :
+    grav_ent_w5_bmvBranchPhaseRL_derived / bmvNewtonianPhase_derived = 125 / 144 ∧
+    (-grav_ent_s988_bmvBranchPhaseLR_derived) / bmvNewtonianPhase_derived = 125 / 504 ∧
+    ((-grav_ent_s988_bmvBranchPhaseLR_derived) / bmvNewtonianPhase_derived : ℚ) ∈
+      Set.Icc (248 / 1000 : ℚ) (249 / 1000) ∧
+    (∀ τ ∈ bmv_required_coherence_time.interval,
+      (τ / 2) * (bmvDifferentialPhase_derived : ℝ) ∈
+        Set.Icc (235 / 1000 : ℝ) (393 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := BMVSeparationTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVCoherenceTimeTest) := by
+  have hRL := grav_ent_w5_bmv_branch_rl_phase_matches_derived.1
+  have hLR := grav_ent_s988_bmv_branch_lr_decomposition_matches_derived.1
+  refine ⟨?_, ?_, ?_, ?_, bmvSeparationTest_consistent, bmvCoherenceTimeTest_consistent⟩
+  · rw [hRL, bmvNewtonianPhase_derived_eq]
+    norm_num
+  · rw [hLR, bmvNewtonianPhase_derived_eq]
+    norm_num
+  · rw [hLR, bmvNewtonianPhase_derived_eq, Set.mem_Icc]
+    constructor <;> norm_num
+  · intro τ hτ
+    rw [Measurement.interval, Set.mem_Icc] at hτ
+    simp only [bmv_required_coherence_time] at hτ
+    rw [bmvDifferentialPhase_derived_eq, Set.mem_Icc]
+    push_cast at hτ ⊢
+    constructor <;> linarith [hτ.1, hτ.2]
+
+#check grav_ent_s997_newtonian_phase_mass_coherence_scaling_and_ratio_matches_derived
+#check grav_ent_s997_outer_branch_suppression_and_coherence_interval_matches_derived
+assert_pure_kernel grav_ent_s997_newtonian_phase_mass_coherence_scaling_and_ratio_matches_derived
+assert_pure_kernel grav_ent_s997_outer_branch_suppression_and_coherence_interval_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry bmvNewtonianPhase_derived_eq
