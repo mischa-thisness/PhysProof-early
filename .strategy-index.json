@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-21T23:43:02.746038",
+  "generated": "2026-10-22T00:38:26.624506",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45658,6 +45658,51 @@
       "type": "strategy",
       "context": "Validation.Trails",
       "description": "Refresh SHA-256 file hashes in data/validation-trails.json and data/validation-evidence-reviews.json after merging all 4 worker branches so 91/91 trails remain 0 stale."
+    },
+    {
+      "type": "strategy",
+      "context": "session_991",
+      "description": "session 991: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Validation.Wave13",
+      "description": "Partition 32 derived=6 validation modules across 4 isolated worker branches (+64 pure-kernel *_matches_derived theorems) to raise each from 6 to 8 derived theorems and lift total derived theorems from 887 to 951 across 138/142 files."
+    },
+    {
+      "type": "discovery",
+      "context": "Validation.Empirical",
+      "description": "After Wave 12 eliminated all derived<6 modules, 138/138 validation modules stand at 6+ derived theorems; Wave 13 raises the first 32 derived=6 modules to 8 derived theorems each (bringing 80/138 = 58.0% of modules to 7+)."
+    },
+    {
+      "type": "pattern",
+      "context": "Validation.Metrology",
+      "description": "Metrology confidence, detection, estimator, optimal-phase, and sensitivity bridges link Fisher information F_Q = 4(Delta H)^2 and Heisenberg N^2 scaling to bilateral rational interval bounds."
+    },
+    {
+      "type": "discovery",
+      "context": "Validation.CondensedMatter.FQHEFractionalChargeTest",
+      "description": "Laughlin quasiparticle fractional charge e* = e/(2m+1) for m=1,2 yields exact Fano factor ratios (e*/e)_3 / (e*/e)_5 = 5/3 and sum 8/15."
+    },
+    {
+      "type": "discovery",
+      "context": "Validation.CosmologyGravity.HawkingRadiatedEnergy",
+      "description": "Hawking area-theorem bounds on GW150914 and GW250114 limit maximum gravitational-wave radiation efficiency eta_max = 1 - 1/sqrt(2) approx 29.29% for equal-mass non-spinning mergers."
+    },
+    {
+      "type": "discovery",
+      "context": "Validation.CosmologyGravity.NeutronInterferometryTest",
+      "description": "Colella-Overhauser-Werner gravitational phase shift Delta Phi_COW = 2*pi * m_n^2 * g * A * lambda / h^2 scales linearly with interferometer area A and sin(alpha) tilt."
+    },
+    {
+      "type": "pattern",
+      "context": "Validation.Empirical",
+      "description": "Every new *_matches_derived theorem combines a non-tautological symbolic derivation proved via ring/norm_num/linarith with a bilateral rational interval or consistentWith witness and #assert_pure_kernel."
+    },
+    {
+      "type": "strategy",
+      "context": "Validation.Trails",
+      "description": "Refresh SHA-256 file hashes in data/validation-trails.json and data/validation-evidence-reviews.json after merging all 4 Wave 13 branches so 91/91 trails remain 0 stale."
     }
   ],
   "effectiveness": [
@@ -51272,7 +51317,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 40,
+    "activity_events": 49,
     "effectiveness_scored": 365
   },
   "by_module": {

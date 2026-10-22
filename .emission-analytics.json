@@ -1,12 +1,11 @@
 {
-  "updated": "2026-10-21T23:45:11.143329",
+  "updated": "2026-10-22T00:40:36.179413",
   "trends": {
-    "sessions_analyzed": 921,
-    "max_session": 990,
+    "sessions_analyzed": 922,
+    "max_session": 991,
     "total_proved": 1673,
-    "avg_proved_per_session": 1.82,
+    "avg_proved_per_session": 1.81,
     "proved_trend": [
-      2.7,
       3.7,
       3.6,
       4.1,
@@ -25,10 +24,10 @@
       0.0,
       0.0,
       0.0,
+      0.0,
       0.0
     ],
     "signal_trend": [
-      0.05,
       0.054,
       0.059,
       0.057,
@@ -47,10 +46,10 @@
       0.057,
       0.057,
       0.051,
-      0.051
+      0.05,
+      0.053
     ],
     "cognitive_trend": [
-      0.739,
       0.705,
       0.703,
       0.687,
@@ -69,11 +68,11 @@
       0.85,
       0.833,
       0.816,
-      0.795
+      0.796,
+      0.775
     ],
     "stuck_to_proved_rate": 0.011,
     "anomalies": [
-      "S981: 0 proofs despite 19 manual events",
       "S982: 0 proofs despite 24 manual events",
       "S983: 0 proofs despite 19 manual events",
       "S984: 0 proofs despite 18 manual events",
@@ -82,7 +81,8 @@
       "S987: 0 proofs despite 19 manual events",
       "S988: 0 proofs despite 27 manual events",
       "S989: 0 proofs despite 17 manual events",
-      "S990: 0 proofs despite 17 manual events"
+      "S990: 0 proofs despite 18 manual events",
+      "S991: 0 proofs despite 17 manual events"
     ],
     "top_modules": {
       "PhysProof.SpecialUnitaryGroup": 6,
@@ -97,42 +97,26 @@
       "Proved 11 pure-kernel declarations in PlanarPathLift.lean: right-action equivariance HorizontalAlong": 2
     },
     "latest_proved_avg": 0.0,
-    "latest_signal_avg": 0.051,
-    "latest_cognitive_avg": 0.795,
+    "latest_signal_avg": 0.053,
+    "latest_cognitive_avg": 0.775,
     "orphan_events": 391
   },
   "compliance": {
     "sessions_recorded": 50,
-    "min_session": 940,
-    "max_session": 989,
+    "min_session": 941,
+    "max_session": 990,
     "avg_score_last20": 100.0,
     "avg_activity_last20": 16.5,
-    "avg_svgs_last20": 3.0,
+    "avg_svgs_last20": 2.6,
     "trend": "stable",
     "gap_sessions": []
   },
   "retrospective": {
     "sessions_recorded": 100,
-    "min_session": 871,
-    "max_session": 989
+    "min_session": 872,
+    "max_session": 990
   },
   "session_stats": [
-    {
-      "session_id": 941,
-      "total_events": 171,
-      "cognitive_events": 8,
-      "manual_events": 6,
-      "retro_events": 0,
-      "auto_events": 146,
-      "lifecycle_events": 17,
-      "proved": 1,
-      "stuck": 1,
-      "errors": 0,
-      "signal_ratio": 0.035,
-      "cognitive_ratio": 0.75,
-      "stuck_to_proved": 0,
-      "stuck_total": 1
-    },
     {
       "session_id": 942,
       "total_events": 118,
@@ -903,16 +887,32 @@
     },
     {
       "session_id": 990,
-      "total_events": 243,
+      "total_events": 303,
+      "cognitive_events": 24,
+      "manual_events": 18,
+      "retro_events": 0,
+      "auto_events": 265,
+      "lifecycle_events": 14,
+      "proved": 0,
+      "stuck": 0,
+      "errors": 0,
+      "signal_ratio": 0.059,
+      "cognitive_ratio": 0.75,
+      "stuck_to_proved": 0,
+      "stuck_total": 0
+    },
+    {
+      "session_id": 991,
+      "total_events": 153,
       "cognitive_events": 23,
       "manual_events": 17,
       "retro_events": 0,
-      "auto_events": 207,
+      "auto_events": 117,
       "lifecycle_events": 13,
       "proved": 0,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.07,
+      "signal_ratio": 0.111,
       "cognitive_ratio": 0.739,
       "stuck_to_proved": 0,
       "stuck_total": 0

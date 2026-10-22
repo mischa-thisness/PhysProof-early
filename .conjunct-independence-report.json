@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T05:35:53.598329+00:00",
+  "generated": "2026-10-22T06:36:13.394770+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -12493,6 +12493,81 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "jos_dyn_s991_resonant_quarter_period_swap_and_carrier_scaling_matches_derived",
+      "file": "PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean",
+      "line": 273,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        "population",
+        "population",
+        "voltageCorrection",
+        "voltageCorrection",
+        "bareVoltage"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "population (resonant 1 2 (Real.pi / 2)) = 4",
+          "text_j": "voltageCorrection 1 1 (resonant 1 2 (Real.pi / 2)) (resonant 2 1 (Real.pi / 2)) = 3 / 2",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 3) is defined in this file and its body mentions `population` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "population (resonant 1 2 (Real.pi / 2)) = 4",
+          "text_j": "voltageCorrection 1 1 (resonant 1 2 0) (resonant 2 1 0) + voltageCorrection 1 1 (resonant 1 2 (Real.pi / 2)) (resonant 2",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 4) is defined in this file and its body mentions `population` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "population (resonant 2 1 (Real.pi / 2)) = 1",
+          "text_j": "voltageCorrection 1 1 (resonant 1 2 (Real.pi / 2)) (resonant 2 1 (Real.pi / 2)) = 3 / 2",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 3) is defined in this file and its body mentions `population` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "population (resonant 2 1 (Real.pi / 2)) = 1",
+          "text_j": "voltageCorrection 1 1 (resonant 1 2 0) (resonant 2 1 0) + voltageCorrection 1 1 (resonant 1 2 (Real.pi / 2)) (resonant 2",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 4) is defined in this file and its body mentions `population` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "jos_w12_cgpm90_offset_and_flux_quantum_product_matches_derived",
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
       "line": 932,
@@ -12882,6 +12957,53 @@
             {
               "kind": "definitional-overlap",
               "detail": "`bh_val_kerrShadowDiameter` (conjunct 3) is defined in this file and its body mentions `theta_g` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "cmb_s991_physical_matter_density_and_flatness_sum_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+      "line": 732,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        "cmb_s991_physicalMatterDensity",
+        "omega_lambda",
+        "cmb_s991_physicalMatterDensity",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 5,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "(\u2200 omega_lambda H0 : \u211d, cmb_s991_physicalMatterDensity omega_lambda H0 + cmb_s987_physicalDarkEnergy omega_lambda H0 = (",
+          "text_j": "(\u2200 omega_lambda : \u211d, omega_lambda \u2260 0 \u2192 1 - omega_lambda \u2260 0 \u2192 cmb_s987_accelTransitionCubed omega_lambda * cmb_w5_matte",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`cmb_s991_physicalMatterDensity` (conjunct 1) is defined in this file and its body mentions `omega_lambda` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "(\u2200 omega_lambda : \u211d, omega_lambda \u2260 0 \u2192 1 - omega_lambda \u2260 0 \u2192 cmb_s987_accelTransitionCubed omega_lambda * cmb_w5_matte",
+          "text_j": "(\u2200 \u03c9 \u2208 dark_energy_density.interval, \u2200 H_p \u2208 hubble_planck.interval, cmb_s991_physicalMatterDensity \u03c9 H_p \u2208 Set.Icc (137",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`cmb_s991_physicalMatterDensity` (conjunct 3) is defined in this file and its body mentions `omega_lambda` (conjunct 2)"
             }
           ],
           "pair_strength": "weak",
@@ -16397,15 +16519,15 @@
   ],
   "stats": {
     "files_scanned": 872,
-    "declarations_scanned": 24155,
+    "declarations_scanned": 24233,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 1265,
-    "theorem_conjunctions_flagged": 87,
+    "theorem_conjunctions_seen": 1327,
+    "theorem_conjunctions_flagged": 89,
     "instance_duplicate_components": 57,
-    "total_findings": 155
+    "total_findings": 157
   }
 }
