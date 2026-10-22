@@ -710,4 +710,100 @@ theorem lqc_s988_pi_free_area_density_invariant_matches_derived :
 assert_pure_kernel lqc_s988_effective_friedmann_parabola_matches_derived
 assert_pure_kernel lqc_s988_pi_free_area_density_invariant_matches_derived
 
+/-! ## Wave 14 (s992): Effective Friedmann reflection symmetry & area-gap/Immirzi ratio -/
+
+/-- **Derived LQC effective Friedmann reflection symmetry `f(ρ_c − ρ) = f(ρ)` lock.**
+    Proves that for every non-zero critical density `ρ_c ≠ 0` the LQC effective
+    Friedmann parabola `lqc_s988_effectiveHubbleFactor` is reflection-symmetric
+    about the half-bounce inflection density `ρ_c / 2` (`f(ρ_c − ρ, ρ_c) = f(ρ, ρ_c)`
+    and `f(ρ_c/2 + δ, ρ_c) = 1/4 − (δ/ρ_c)²`), evaluates the symmetric quarter- and
+    three-quarter-bounce values `f(ρ_c/4) = f(3ρ_c/4) = 3/16` at
+    `lqc_critical_density_ratio.value`, and encloses the peak effective density scale
+    `(1/4) · lqc_critical_density_ratio.value = 41 / 400` in `[0.10, 0.11]` `ρ_Pl`,
+    alongside `LQCCriticalDensityTest` consistency. -/
+theorem lqc_s992_effective_friedmann_reflection_symmetry_matches_derived :
+    (∀ rho rho_c : ℝ, rho_c ≠ 0 →
+      lqc_s988_effectiveHubbleFactor (rho_c - rho) rho_c =
+        lqc_s988_effectiveHubbleFactor rho rho_c) ∧
+    (∀ delta rho_c : ℝ, rho_c ≠ 0 →
+      lqc_s988_effectiveHubbleFactor (rho_c / 2 + delta) rho_c =
+        1 / 4 - (delta / rho_c) ^ 2) ∧
+    lqc_s988_effectiveHubbleFactor
+      ((1 / 4 : ℝ) * (lqc_critical_density_ratio.value : ℝ))
+      (lqc_critical_density_ratio.value : ℝ) = 3 / 16 ∧
+    lqc_s988_effectiveHubbleFactor
+      ((3 / 4 : ℝ) * (lqc_critical_density_ratio.value : ℝ))
+      (lqc_critical_density_ratio.value : ℝ) = 3 / 16 ∧
+    (1 / 4 : ℝ) * (lqc_critical_density_ratio.value : ℝ) ∈
+      Set.Icc (10 / 100 : ℝ) (11 / 100) ∧
+    TestablePrediction.isConsistent (alpha := LQCCriticalDensityTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, lqcCriticalDensityTest_consistent⟩
+  · intro rho rho_c hrc
+    unfold lqc_s988_effectiveHubbleFactor lqc_w5_modifiedFriedmannFactor
+    have hsub : (rho_c - rho) / rho_c = 1 - rho / rho_c := by
+      rw [sub_div, div_self hrc]
+    rw [hsub]
+    ring
+  · intro delta rho_c hrc
+    unfold lqc_s988_effectiveHubbleFactor lqc_w5_modifiedFriedmannFactor
+    have hadd : (rho_c / 2 + delta) / rho_c = 1 / 2 + delta / rho_c := by
+      rw [add_div, div_right_comm, div_self hrc]
+    rw [hadd]
+    ring
+  · unfold lqc_s988_effectiveHubbleFactor lqc_w5_modifiedFriedmannFactor
+    simp only [lqc_critical_density_ratio]
+    push_cast
+    norm_num
+  · unfold lqc_s988_effectiveHubbleFactor lqc_w5_modifiedFriedmannFactor
+    simp only [lqc_critical_density_ratio]
+    push_cast
+    norm_num
+  · rw [Set.mem_Icc]
+    simp only [lqc_critical_density_ratio]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived area-gap to Barbero–Immirzi linear ratio `Δ / γ = 4√3 π` and Planckian headroom lock.**
+    Proves that the theoretical LQC area gap `Δ(γ) = 4√3 π γ` satisfies
+    `Δ(γ) / γ = 4√3 π` for every `γ ≠ 0`, evaluates the empirical ratio
+    `lqc_area_gap_over_planck_squared.value / immirzi_meissner_2004.value = 517000 / 23753`
+    inside `[21.76, 21.77]`, and proves that across the entire 1σ interval
+    `ρ_c ∈ lqc_critical_density_ratio.interval` (`[0.40, 0.42]`), the sub-Planckian
+    bounce headroom `1 − ρ_c` lies in `[0.58, 0.60]` `ρ_Pl`, alongside
+    `LQCAreaGapTest` and `LQCBounceIdentityTest` consistency. -/
+theorem lqc_s992_immirzi_area_gap_linear_ratio_and_headroom_matches_derived :
+    (∀ γ : ℝ, γ ≠ 0 → (4 * Real.sqrt 3 * Real.pi * γ) / γ = 4 * Real.sqrt 3 * Real.pi) ∧
+    (lqc_area_gap_over_planck_squared.value : ℝ) / (immirzi_meissner_2004.value : ℝ) =
+      517000 / 23753 ∧
+    (lqc_area_gap_over_planck_squared.value : ℝ) / (immirzi_meissner_2004.value : ℝ) ∈
+      Set.Icc (2176 / 100 : ℝ) (2177 / 100) ∧
+    1 - (lqc_critical_density_ratio.value : ℝ) = 59 / 100 ∧
+    (∀ rho_c ∈ lqc_critical_density_ratio.interval,
+      1 - rho_c ∈ Set.Icc (58 / 100 : ℝ) (60 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := LQCAreaGapTest) ∧
+    TestablePrediction.isConsistent (alpha := LQCBounceIdentityTest) := by
+  refine ⟨fun γ hγ => mul_div_cancel_right₀ (4 * Real.sqrt 3 * Real.pi) hγ,
+    ?_, ?_, ?_, ?_, lqcAreaGapTest_consistent, lqcBounceIdentityTest_consistent⟩
+  · rw [immirzi_meissner_2004_value]
+    simp only [lqc_area_gap_over_planck_squared]
+    push_cast
+    norm_num
+  · rw [immirzi_meissner_2004_value, Set.mem_Icc]
+    simp only [lqc_area_gap_over_planck_squared]
+    constructor <;> push_cast <;> norm_num
+  · simp only [lqc_critical_density_ratio]
+    push_cast
+    norm_num
+  · intro rho_c hr
+    rw [Measurement.interval, Set.mem_Icc] at hr
+    simp only [lqc_critical_density_ratio] at hr
+    rw [Set.mem_Icc]
+    push_cast at hr
+    constructor <;> linarith [hr.1, hr.2]
+
+#check lqc_s992_effective_friedmann_reflection_symmetry_matches_derived
+#check lqc_s992_immirzi_area_gap_linear_ratio_and_headroom_matches_derived
+assert_pure_kernel lqc_s992_effective_friedmann_reflection_symmetry_matches_derived
+assert_pure_kernel lqc_s992_immirzi_area_gap_linear_ratio_and_headroom_matches_derived
+
 end PhysProof
+

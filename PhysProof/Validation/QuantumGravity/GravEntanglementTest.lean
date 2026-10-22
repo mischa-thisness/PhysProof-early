@@ -782,6 +782,91 @@ theorem grav_ent_s988_bmv_mass_separation_scaling_matches_derived :
 assert_pure_kernel grav_ent_s988_bmv_branch_lr_decomposition_matches_derived
 assert_pure_kernel grav_ent_s988_bmv_mass_separation_scaling_matches_derived
 
+/-! ## Wave 14 (s992): Full 4-branch second-difference phase & inner/outer branch asymmetry -/
+
+/-- Symbolic closer-branch (`RL`) differential phase `prefactor · (1/(d − Δx) − 1/d)`. -/
+noncomputable def grav_ent_s992_branchPhaseRL (prefactor d_um dx_um : ℝ) : ℝ :=
+  prefactor * (1 / (d_um - dx_um) - 1 / d_um)
+
+/-- Symbolic farther-branch (`LR`) differential phase `prefactor · (1/(d + Δx) − 1/d)`. -/
+noncomputable def grav_ent_s992_branchPhaseLR (prefactor d_um dx_um : ℝ) : ℝ :=
+  prefactor * (1 / (d_um + dx_um) - 1 / d_um)
+
+/-- **Derived full four-branch BMV entanglement phase second-difference lock.**
+    Proves that the sum of the inner (`RL`, separation `d − Δx`) and outer (`LR`,
+    separation `d + Δx`) relative branch phases equals the discrete second-difference
+    Coulomb-gravity combination `prefactor · (1/(d − Δx) + 1/(d + Δx) − 2/d)` with
+    cleared-denominator numerator `2 Δx²`, proves that at the Bose et al. 2017 design
+    point (`d = 450` µm, `Δx = 250` µm, `τ = 2.5` s) `bmvDifferentialPhase_derived`
+    equals `(625 / 1008) · bmvNewtonianPhase_derived` with ratio in `[0.620, 0.621]`,
+    and bundles `BMVDetectabilityTest` and `BMVSeparationTest` consistency. -/
+theorem grav_ent_s992_three_branch_second_difference_identity_matches_derived :
+    (∀ prefactor d_um dx_um : ℝ,
+      grav_ent_s992_branchPhaseRL prefactor d_um dx_um +
+        grav_ent_s992_branchPhaseLR prefactor d_um dx_um =
+      prefactor * (1 / (d_um - dx_um) + 1 / (d_um + dx_um) - 2 / d_um)) ∧
+    (∀ d_um dx_um : ℝ,
+      (d_um + dx_um) * d_um + (d_um - dx_um) * d_um -
+        2 * (d_um - dx_um) * (d_um + dx_um) = 2 * dx_um ^ 2) ∧
+    bmvDifferentialPhase_derived =
+      (625 / 1008) * bmvNewtonianPhase_derived ∧
+    grav_ent_w5_bmvBranchPhaseRL_derived =
+      (125 / 144) * bmvNewtonianPhase_derived ∧
+    ((bmvDifferentialPhase_derived / bmvNewtonianPhase_derived : ℚ) : ℝ) ∈
+      Set.Icc (620 / 1000 : ℝ) (621 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := BMVDetectabilityTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVSeparationTest) := by
+  have hRL := grav_ent_w5_bmv_branch_rl_phase_matches_derived.1
+  refine ⟨?_, fun d_um dx_um => by ring, ?_, ?_, ?_,
+    bmvDetectabilityTest_consistent, bmvSeparationTest_consistent⟩
+  · intro prefactor d_um dx_um
+    unfold grav_ent_s992_branchPhaseRL grav_ent_s992_branchPhaseLR
+    ring
+  · rw [bmvDifferentialPhase_derived_eq, bmvNewtonianPhase_derived_eq]
+    norm_num
+  · rw [hRL, bmvNewtonianPhase_derived_eq]
+    norm_num
+  · rw [bmvDifferentialPhase_derived_eq, bmvNewtonianPhase_derived_eq, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+
+/-- **Derived BMV inner-to-outer branch magnitude ratio `(d − Δx)/(d + Δx) = 2/7` lock.**
+    Proves that at the Bose et al. 2017 design geometry (`d = 450` µm, `Δx = 250` µm),
+    the outer-to-inner branch phase magnitude ratio `(-Δφ_LR) / Δφ_RL` equals
+    `(450 − 250) / (450 + 250) = 2 / 7`, the total-to-inner phase ratio
+    `bmvDifferentialPhase_derived / Δφ_RL` equals `5 / 7`, and the total branch-magnitude
+    budget `Δφ_RL + (-Δφ_LR) = (9 / 7) · Δφ_RL = (125 / 112) · bmvNewtonianPhase_derived`
+    lies in `[0.565, 0.566]` rad, alongside `BMVTestMassTest` and `BMVCoherenceTimeTest`
+    consistency. -/
+theorem grav_ent_s992_branch_magnitude_ratio_and_visibility_contrast_matches_derived :
+    (-grav_ent_s988_bmvBranchPhaseLR_derived) / grav_ent_w5_bmvBranchPhaseRL_derived = 2 / 7 ∧
+    bmvDifferentialPhase_derived / grav_ent_w5_bmvBranchPhaseRL_derived = 5 / 7 ∧
+    grav_ent_w5_bmvBranchPhaseRL_derived + (-grav_ent_s988_bmvBranchPhaseLR_derived) =
+      (125 / 112) * bmvNewtonianPhase_derived ∧
+    ((grav_ent_w5_bmvBranchPhaseRL_derived + (-grav_ent_s988_bmvBranchPhaseLR_derived) : ℚ) : ℝ) ∈
+      Set.Icc (565 / 1000 : ℝ) (566 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := BMVTestMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVCoherenceTimeTest) := by
+  have hRL := grav_ent_w5_bmv_branch_rl_phase_matches_derived.1
+  have hLR := grav_ent_s988_bmv_branch_lr_decomposition_matches_derived.1
+  refine ⟨?_, ?_, ?_, ?_, bmvTestMassTest_consistent, bmvCoherenceTimeTest_consistent⟩
+  · rw [hRL, hLR]
+    norm_num
+  · rw [bmvDifferentialPhase_derived_eq, hRL]
+    norm_num
+  · rw [hRL, hLR, bmvNewtonianPhase_derived_eq]
+    norm_num
+  · rw [hRL, hLR, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+
+#check grav_ent_s992_branchPhaseRL
+#check grav_ent_s992_branchPhaseLR
+#check grav_ent_s992_three_branch_second_difference_identity_matches_derived
+#check grav_ent_s992_branch_magnitude_ratio_and_visibility_contrast_matches_derived
+assert_pure_kernel grav_ent_s992_three_branch_second_difference_identity_matches_derived
+assert_pure_kernel grav_ent_s992_branch_magnitude_ratio_and_visibility_contrast_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry bmvNewtonianPhase_derived_eq

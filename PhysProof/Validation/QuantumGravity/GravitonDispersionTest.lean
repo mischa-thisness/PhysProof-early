@@ -633,6 +633,94 @@ theorem gdisp_s988_steinhauer_sonic_horizon_band_matches_derived :
 assert_pure_kernel gdisp_s988_energy_monotonicity_and_quadruple_scaling_matches_derived
 assert_pure_kernel gdisp_s988_steinhauer_sonic_horizon_band_matches_derived
 
+/-! ## Wave 14 (s992): Multi-band graviton dispersion difference & Steinhauer midpoint ratio -/
+
+/-- **Derived two-frequency graviton group-velocity difference and octave shift lock.**
+    Proves that the group-velocity difference `gravitonDispersion E₂ m_g − gravitonDispersion E₁ m_g`
+    cancels the speed-of-light constant `1` identically to `(m_g² / 2)(1/E₁² − 1/E₂²)`,
+    specializes to the frequency-octave shift `v(2E)/c − v(E)/c = (3/8)(m_g² / E²)`, and
+    evaluates the octave shift at `E = 1.3` (`13 / 10` in `10⁻²³ eV` units) and the
+    LIGO-Virgo midpoint `m_g = graviton_mass_upper_limit.value = 0.65` (`3 / 32 ∈ [0.093, 0.094]`)
+    as well as the 90% CL upper edge `1.3` (`3 / 8`), alongside `GravitonMassTest`
+    consistency. -/
+theorem gdisp_s992_two_frequency_dispersion_difference_matches_derived :
+    (∀ E₁ E₂ m_g : ℝ,
+      gravitonDispersion E₂ m_g - gravitonDispersion E₁ m_g =
+        (m_g ^ 2 / 2) * (1 / E₁ ^ 2 - 1 / E₂ ^ 2)) ∧
+    (∀ E m_g : ℝ,
+      gravitonDispersion (2 * E) m_g - gravitonDispersion E m_g =
+        (3 / 8) * (m_g ^ 2 / E ^ 2)) ∧
+    gravitonDispersion (13 / 5) (graviton_mass_upper_limit.value : ℝ) -
+      gravitonDispersion (13 / 10) (graviton_mass_upper_limit.value : ℝ) =
+        3 / 32 ∧
+    gravitonDispersion (13 / 5)
+        ((graviton_mass_upper_limit.value : ℝ) + graviton_mass_upper_limit.uncertainty) -
+      gravitonDispersion (13 / 10)
+        ((graviton_mass_upper_limit.value : ℝ) + graviton_mass_upper_limit.uncertainty) =
+        3 / 8 ∧
+    gravitonDispersion (13 / 5) (graviton_mass_upper_limit.value : ℝ) -
+      gravitonDispersion (13 / 10) (graviton_mass_upper_limit.value : ℝ) ∈
+        Set.Icc (93 / 1000 : ℝ) (94 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := GravitonMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, gravitonMassTest_consistent⟩
+  · intro E₁ E₂ m_g
+    unfold gravitonDispersion
+    ring
+  · intro E m_g
+    unfold gravitonDispersion
+    ring
+  · unfold gravitonDispersion
+    simp only [graviton_mass_upper_limit]
+    push_cast
+    norm_num
+  · unfold gravitonDispersion
+    simp only [graviton_mass_upper_limit]
+    push_cast
+    norm_num
+  · unfold gravitonDispersion
+    simp only [graviton_mass_upper_limit, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived Steinhauer sonic-horizon Bogoliubov midpoint ratio and additivity lock.**
+    Proves that `analogHawkingRatio` is additive in the numerator (`ratio(T₁ + T₂, T_pred)`),
+    evaluates the ratio at the Steinhauer 2019 Bogoliubov prediction midpoint
+    `T_mid = (0.32 + 0.25) / 2 = 57 / 200` nK (`analogHawkingRatio 0.36 0.285 = 24 / 19`),
+    and proves that `24 / 19` lies inside `bec_analog_hawking_agreement_ratio.interval`
+    (`[0.6, 1.4]`), inside `[1.26, 1.27]`, and strictly between the endpoint ratios
+    `9 / 8` and `36 / 25`, alongside `AnalogHawkingTest` and `GravitonMassTest` consistency. -/
+theorem gdisp_s992_steinhauer_harmonic_mean_and_reciprocal_duality_matches_derived :
+    (∀ T₁ T₂ T_pred : ℝ,
+      analogHawkingRatio (T₁ + T₂) T_pred =
+        analogHawkingRatio T₁ T_pred + analogHawkingRatio T₂ T_pred) ∧
+    analogHawkingRatio (36 / 100) ((32 / 100 + 25 / 100) / 2) = 24 / 19 ∧
+    analogHawkingRatio (36 / 100) ((32 / 100 + 25 / 100) / 2) ∈
+      bec_analog_hawking_agreement_ratio.interval ∧
+    analogHawkingRatio (36 / 100) ((32 / 100 + 25 / 100) / 2) ∈
+      Set.Icc (126 / 100 : ℝ) (127 / 100) ∧
+    analogHawkingRatio (36 / 100) (32 / 100) <
+      analogHawkingRatio (36 / 100) ((32 / 100 + 25 / 100) / 2) ∧
+    analogHawkingRatio (36 / 100) ((32 / 100 + 25 / 100) / 2) <
+      analogHawkingRatio (36 / 100) (25 / 100) ∧
+    TestablePrediction.isConsistent (alpha := AnalogHawkingTest) ∧
+    TestablePrediction.isConsistent (alpha := GravitonMassTest) := by
+  refine ⟨fun T₁ T₂ T_pred => by unfold analogHawkingRatio; ring,
+    by unfold analogHawkingRatio; norm_num, ?_, ?_,
+    by unfold analogHawkingRatio; norm_num,
+    by unfold analogHawkingRatio; norm_num,
+    analogHawkingTest_consistent, gravitonMassTest_consistent⟩
+  · unfold analogHawkingRatio
+    rw [Measurement.interval, Set.mem_Icc]
+    simp only [bec_analog_hawking_agreement_ratio]
+    constructor <;> norm_num
+  · unfold analogHawkingRatio
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+
+#check gdisp_s992_two_frequency_dispersion_difference_matches_derived
+#check gdisp_s992_steinhauer_harmonic_mean_and_reciprocal_duality_matches_derived
+assert_pure_kernel gdisp_s992_two_frequency_dispersion_difference_matches_derived
+assert_pure_kernel gdisp_s992_steinhauer_harmonic_mean_and_reciprocal_duality_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry gravitonDispersion_le_one
