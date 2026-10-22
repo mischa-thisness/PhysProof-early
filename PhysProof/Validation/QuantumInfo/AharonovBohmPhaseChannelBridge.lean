@@ -474,6 +474,55 @@ theorem ab_chan_s996_joint_collision_purity_and_excess_square_matches_derived :
   rw [hcoh, hclass]
   norm_num
 
+/-- Derived two-port Born collision purity (`(16/25)² + (9/25)² = 337/625`), linear entropy
+deficit (`1 - 337/625 = 288/625 = 2 (12/25)²`), port odds ratio (`16/9`), and
+`TestablePrediction.isConsistent` witness. -/
+theorem ab_chan_s1000_port_collision_purity_and_linear_entropy_deficit_matches_derived :
+    (portReadout.measure coherentControl.traceRight 0 : ℝ) ^ 2 +
+      (portReadout.measure coherentControl.traceRight 1 : ℝ) ^ 2 = 337 / 625 ∧
+    (aharonov_bohm_phase_ratio.value : ℝ) -
+      ((portReadout.measure coherentControl.traceRight 0 : ℝ) ^ 2 +
+        (portReadout.measure coherentControl.traceRight 1 : ℝ) ^ 2) =
+      2 * (12 / 25 : ℝ) ^ 2 ∧
+    (portReadout.measure coherentControl.traceRight 0 : ℝ) /
+      (portReadout.measure coherentControl.traceRight 1 : ℝ) = 16 / 9 ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  refine ⟨?_, ?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [control_port_probability 0, control_port_probability 1]
+    norm_num
+  · rw [control_port_probability 0, control_port_probability 1, aharonov_bohm_phase_ratio_value]
+    norm_num
+  · rw [control_port_probability 0, control_port_probability 1]
+    norm_num
+
+/-- Derived four-outcome joint readout total variation distance (`12/25`) between
+`coherentControl` and `classicalControl`, Pythagorean identity `(7/25)² + (24/25)² = 1`
+linking `contrast` (`7/25`) to twice the total variation distance (`24/25`), and interval
+membership of `aharonov_bohm_phase_ratio.value`. -/
+theorem ab_chan_s1000_joint_total_variation_and_marginal_invariance_matches_derived :
+    (1 / 2 : ℝ) *
+      (|(jointReadout.measure coherentControl (0, 0) : ℝ) -
+          (jointReadout.measure classicalControl (0, 0) : ℝ)| +
+        |(jointReadout.measure coherentControl (0, 1) : ℝ) -
+          (jointReadout.measure classicalControl (0, 1) : ℝ)| +
+        |(jointReadout.measure coherentControl (1, 0) : ℝ) -
+          (jointReadout.measure classicalControl (1, 0) : ℝ)| +
+        |(jointReadout.measure coherentControl (1, 1) : ℝ) -
+          (jointReadout.measure classicalControl (1, 1) : ℝ)|) = 12 / 25 ∧
+    contrast (recordA partialLaw) (recordB partialLaw) ^ 2 +
+      (2 * (12 / 25 : ℝ)) ^ 2 = (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (aharonov_bohm_phase_ratio.value : ℝ) ∈ aharonov_bohm_phase_ratio.interval := by
+  refine ⟨?_, ?_,
+    (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).1 ▸
+      (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).2.1⟩
+  · rw [coherent_joint_probability (0, 0), coherent_joint_probability (0, 1),
+        coherent_joint_probability (1, 0), coherent_joint_probability (1, 1),
+        classical_joint_probability (0, 0), classical_joint_probability (0, 1),
+        classical_joint_probability (1, 0), classical_joint_probability (1, 1)]
+    norm_num
+  · rw [partial_contrast, aharonov_bohm_phase_ratio_value]
+    norm_num
+
 #check ab_port_imbalance_contrast_matches_derived
 #check ab_joint_correlation_excess_matches_derived
 #check ab_chan_w6_both_ports_dilation_agreement_matches_derived
@@ -484,6 +533,8 @@ theorem ab_chan_s996_joint_collision_purity_and_excess_square_matches_derived :
 #check ab_chan_s992_phase_channel_extrema_and_visibility_ratio_matches_derived
 #check ab_chan_s996_weight_bias_contrast_and_reduced_path_purity_matches_derived
 #check ab_chan_s996_joint_collision_purity_and_excess_square_matches_derived
+#check ab_chan_s1000_port_collision_purity_and_linear_entropy_deficit_matches_derived
+#check ab_chan_s1000_joint_total_variation_and_marginal_invariance_matches_derived
 
 assert_pure_kernel portReadout
 assert_pure_kernel control_path_matrix
@@ -510,6 +561,8 @@ assert_pure_kernel ab_chan_s992_record_marginal_diagonal_and_purity_matches_deri
 assert_pure_kernel ab_chan_s992_phase_channel_extrema_and_visibility_ratio_matches_derived
 assert_pure_kernel ab_chan_s996_weight_bias_contrast_and_reduced_path_purity_matches_derived
 assert_pure_kernel ab_chan_s996_joint_collision_purity_and_excess_square_matches_derived
+assert_pure_kernel ab_chan_s1000_port_collision_purity_and_linear_entropy_deficit_matches_derived
+assert_pure_kernel ab_chan_s1000_joint_total_variation_and_marginal_invariance_matches_derived
 
 #check coherentControl
 #check classicalControl
@@ -523,4 +576,5 @@ assert_pure_kernel jointReadout
 assert_pure_kernel partialLaw_coherence
 end
 end PhysProof.AharonovBohmPhaseChannelBridge
+
 

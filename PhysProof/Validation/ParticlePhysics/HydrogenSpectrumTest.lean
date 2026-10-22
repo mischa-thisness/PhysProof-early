@@ -819,6 +819,68 @@ theorem hspec_w18_ionization_recoil_shift_and_codata_agreement_matches_derived :
     simp only [rydbergFrequency, proton_mass_mev, electron_mass_mev]
     norm_num
 
+/-- **Derived `2 → 3 → 4` Balmer–Paschen Ritz cascade, exact `27/20` and `20/7`
+    transition ratios, and Balmer-β / Paschen-α energy brackets.**
+    Proves `hydrogenTransition 3 2 + hydrogenTransition 4 3 = hydrogenTransition 4 2`,
+    `hydrogenTransition 4 2 / hydrogenTransition 3 2 = 27 / 20`,
+    `hydrogenTransition 3 2 / hydrogenTransition 4 3 = 20 / 7`,
+    brackets `hydrogenTransition 4 2` in `(255 / 100, 256 / 100)` eV and
+    `hydrogenTransition 4 3` in `(66 / 100, 67 / 100)` eV, and conjoins
+    `BalmerAlphaReducedMassTest` consistency. -/
+theorem hspec_w22_balmer_beta_and_paschen_alpha_cascade_ratios_matches_derived :
+    hydrogenTransition 3 2 + hydrogenTransition 4 3 = hydrogenTransition 4 2 ∧
+    hydrogenTransition 4 2 / hydrogenTransition 3 2 = 27 / 20 ∧
+    hydrogenTransition 3 2 / hydrogenTransition 4 3 = 20 / 7 ∧
+    (255 / 100 : ℚ) < hydrogenTransition 4 2 ∧
+    hydrogenTransition 4 2 < 256 / 100 ∧
+    (66 / 100 : ℚ) < hydrogenTransition 4 3 ∧
+    hydrogenTransition 4 3 < 67 / 100 ∧
+    TestablePrediction.isConsistent (alpha := BalmerAlphaReducedMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, balmerAlphaReducedMassTest_consistent⟩
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+
+/-- **Exact `27/5` ratio of Balmer-α to Lyman-α reduced-mass recoil wavelength shifts
+    and sub-picometer / sub-10-picometer residuals against NIST vacuum wavelengths.**
+    Proves `(balmerAlpha_reducedMass_nm - balmerAlpha_bohr_nm) / (lymanAlpha_reducedMass_nm - lymanAlpha_bohr_nm) = 27 / 5`,
+    brackets `lymanAlpha_reducedMass_nm - hydrogen_lyman_alpha_nist.value` in
+    `(13 / 10000, 14 / 10000)` nm and `balmerAlpha_reducedMass_nm - hydrogen_balmer_alpha_nist.value`
+    in `(9 / 1000, 10 / 1000)` nm, and conjoins `LymanAlphaReducedMassTest` and
+    `BalmerAlphaReducedMassTest` consistency. -/
+theorem hspec_w22_nist_lyman_balmer_residuals_and_recoil_ratio_matches_derived :
+    (balmerAlpha_reducedMass_nm - balmerAlpha_bohr_nm) /
+      (lymanAlpha_reducedMass_nm - lymanAlpha_bohr_nm) = 27 / 5 ∧
+    (13 / 10000 : ℚ) < lymanAlpha_reducedMass_nm - hydrogen_lyman_alpha_nist.value ∧
+    lymanAlpha_reducedMass_nm - hydrogen_lyman_alpha_nist.value < 14 / 10000 ∧
+    (9 / 1000 : ℚ) < balmerAlpha_reducedMass_nm - hydrogen_balmer_alpha_nist.value ∧
+    balmerAlpha_reducedMass_nm - hydrogen_balmer_alpha_nist.value < 10 / 1000 ∧
+    TestablePrediction.isConsistent (alpha := LymanAlphaReducedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BalmerAlphaReducedMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    lymanAlphaReducedMassTest_consistent,
+    balmerAlphaReducedMassTest_consistent⟩
+  · unfold balmerAlpha_reducedMass_nm balmerAlpha_bohr_nm
+      lymanAlpha_reducedMass_nm lymanAlpha_bohr_nm hcOverE_eVnm reducedMassFactor
+    simp only [proton_mass_mev, electron_mass_mev]
+    norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · unfold lymanAlpha_reducedMass_nm hcOverE_eVnm reducedMassFactor
+    simp only [hydrogen_lyman_alpha_nist, proton_mass_mev, electron_mass_mev]
+    norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · unfold lymanAlpha_reducedMass_nm hcOverE_eVnm reducedMassFactor
+    simp only [hydrogen_lyman_alpha_nist, proton_mass_mev, electron_mass_mev]
+    norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · unfold balmerAlpha_reducedMass_nm hcOverE_eVnm reducedMassFactor
+    simp only [hydrogen_balmer_alpha_nist, proton_mass_mev, electron_mass_mev]
+    norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · unfold balmerAlpha_reducedMass_nm hcOverE_eVnm reducedMassFactor
+    simp only [hydrogen_balmer_alpha_nist, proton_mass_mev, electron_mass_mev]
+    norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+
 /-! ## Type checks and guards -/
 
 #check hcOverE_eVnm
@@ -844,6 +906,8 @@ theorem hspec_w18_ionization_recoil_shift_and_codata_agreement_matches_derived :
 #check hspec_w14_bohr_level_ratios_and_dirac_shift_matches_derived
 #check hspec_w18_paschen_cascade_and_lyman_gamma_ratios_matches_derived
 #check hspec_w18_ionization_recoil_shift_and_codata_agreement_matches_derived
+#check hspec_w22_balmer_beta_and_paschen_alpha_cascade_ratios_matches_derived
+#check hspec_w22_nist_lyman_balmer_residuals_and_recoil_ratio_matches_derived
 
 assert_no_sorry rydbergEnergy_eV_matches_derived
 assert_no_sorry hydrogen_lyman_alpha_matches_derived
@@ -870,5 +934,8 @@ assert_pure_kernel hspec_w14_reduced_mass_wavelength_shifts_matches_derived
 assert_pure_kernel hspec_w14_bohr_level_ratios_and_dirac_shift_matches_derived
 assert_pure_kernel hspec_w18_paschen_cascade_and_lyman_gamma_ratios_matches_derived
 assert_pure_kernel hspec_w18_ionization_recoil_shift_and_codata_agreement_matches_derived
+assert_pure_kernel hspec_w22_balmer_beta_and_paschen_alpha_cascade_ratios_matches_derived
+assert_pure_kernel hspec_w22_nist_lyman_balmer_residuals_and_recoil_ratio_matches_derived
 
 end PhysProof
+

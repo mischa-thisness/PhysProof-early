@@ -534,6 +534,81 @@ theorem qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_d
   · rw [hst, hsf, hnone]
     norm_num
 
+/-- Evaluates the exact five-trial acceptance deficits from the ideal target under `fairHalf` (`1 / 2`)
+to `halfDensity` under `fairHalf` (`461 / 1024`) and to `halfDensity` under `biasedRetention`
+(`793129 / 8000000`), proves the strict three-way ordering among them, and pairs with
+`qdPhotonicBranchingFidelityB` 1σ consistency `[699/1000, 707/1000]` and
+`QDPhotonicObjectivityTestB`. -/
+theorem qd_att_w22_ideal_vs_unfair_half_and_fair_half_accept_five_gaps_matches_derived :
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+      (density targetB targetB_norm)) -
+      acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) =
+      461 / 1024 ∧
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+      (density targetB targetB_norm)) -
+      acceptFive ((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity) =
+      793129 / 8000000 ∧
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) <
+      acceptFive ((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity) ∧
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity) <
+      acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+        (density targetB targetB_norm)) ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [ideal_fair_power, fair_half_control.1]
+    norm_num
+  · rw [ideal_fair_power, unfair_half_control.1]
+    norm_num
+  · rw [fair_half_control.1, unfair_half_control.1]
+    norm_num
+  · rw [unfair_half_control.1, ideal_fair_power]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
+/-- Compares the state-independent `fairHalf` retention (`1 / 2`) for any six-qubit density `ρ`
+against `halfDensity` under `biasedRetention` (`91 / 200`, gap `9 / 200`) and the setting-B center
+ensemble density under `biasedRetention` (`63567 / 100000`, gap `13567 / 100000`), evaluates the
+total biased-retention gain `18067 / 100000` from `halfDensity` to the setting-B center, and pairs
+with `qdPhotonicBranchingFidelityA` 1σ consistency `[857/1000, 861/1000]` and
+`QDPhotonicObjectivityTestA`. -/
+theorem qd_att_w22_fair_retention_invariance_and_half_biased_retention_gap_matches_derived
+    (ρ : MState (Fin 6 → Bool)) :
+    retention (targetPOVM targetB targetB_norm) ρ fairHalf -
+      retention (targetPOVM targetB targetB_norm) halfDensity biasedRetention =
+      9 / 200 ∧
+    retention (targetPOVM targetB targetB_norm)
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+        qd_den_w7_centerMem).toDensity biasedRetention -
+      retention (targetPOVM targetB targetB_norm) ρ fairHalf =
+      13567 / 100000 ∧
+    retention (targetPOVM targetB targetB_norm)
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+        qd_den_w7_centerMem).toDensity biasedRetention -
+      retention (targetPOVM targetB targetB_norm) halfDensity biasedRetention =
+      18067 / 100000 ∧
+    qdPhotonicBranchingFidelityA.consistentWith (Set.Icc (857 / 1000 : ℝ) (861 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) := by
+  have hfair := qd_att_w7_fairHalf_retention_eq ρ
+  have hp : yesProbability (targetPOVM targetB targetB_norm) halfDensity = 1 / 2 :=
+    half_acceptance
+  have hhalf :
+      retention (targetPOVM targetB targetB_norm) halfDensity biasedRetention =
+        91 / 200 := by
+    rw [retention_eq, hp]
+    norm_num [biasedRetention]
+  have hctr := qd_ro_w18_interval_biased_retention_band_and_center_matches_derived.2.1
+  refine ⟨?_, ?_, ?_, ?_, qdPhotonicObjectivityTestA_consistent⟩
+  · rw [hfair, hhalf]
+    norm_num
+  · rw [hctr, hfair]
+    norm_num
+  · rw [hctr, hhalf]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityA]
+
 #check conditional_count_law
 #check unfair_half_control
 #check qd_fair_loss_ordering_matches_derived
@@ -546,6 +621,8 @@ theorem qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_d
 #check qd_att_w15_half_clean_masses_and_selective_gain_matches_derived
 #check qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived
 #check qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_derived
+#check qd_att_w22_ideal_vs_unfair_half_and_fair_half_accept_five_gaps_matches_derived
+#check qd_att_w22_fair_retention_invariance_and_half_biased_retention_gap_matches_derived
 example :
     retention (targetPOVM targetB targetB_norm) halfDensity fairHalf = 1 / 2 :=
   qd_att_w7_fair_vs_biased_retention_factorization_matches_derived.1
@@ -574,4 +651,6 @@ assert_pure_kernel qd_att_w15_fair_low_count_masses_and_subthreshold_sum_matches
 assert_pure_kernel qd_att_w15_half_clean_masses_and_selective_gain_matches_derived
 assert_pure_kernel qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived
 assert_pure_kernel qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_derived
+assert_pure_kernel qd_att_w22_ideal_vs_unfair_half_and_fair_half_accept_five_gaps_matches_derived
+assert_pure_kernel qd_att_w22_fair_retention_invariance_and_half_biased_retention_gap_matches_derived
 end PhysProof.Validation.QDAttemptedTrialsBridge

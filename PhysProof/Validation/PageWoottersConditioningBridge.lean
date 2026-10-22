@@ -236,6 +236,53 @@ theorem pw_cond_w18_complementary_angle_duality_and_moreva_intervals_matches_der
   rw [Set.mem_Icc]
   simp [page_wootters_qm_ceiling]
 
+/-- Derived π-periodicity and reflection parity of singlet conditional probabilities,
+    exact 1σ interval of moreva_2014_internal_stationarity_fidelity, and unit fidelity membership. -/
+theorem pw_cond_w22_pi_periodicity_parity_and_stationarity_interval_matches_derived :
+    (∀ θ : ℝ, conditionalProb singlet (clockKet (θ + Real.pi)) 0 =
+      conditionalProb singlet (clockKet θ) 0) ∧
+    (∀ θ : ℝ, conditionalProb singlet (clockKet (θ + Real.pi)) 1 =
+      conditionalProb singlet (clockKet θ) 1) ∧
+    (∀ θ : ℝ, conditionalProb singlet (clockKet (-θ)) 0 =
+      conditionalProb singlet (clockKet θ) 0) ∧
+    moreva_2014_internal_stationarity_fidelity.interval = Set.Icc (9 / 10 : ℝ) 1 ∧
+    fidelity singlet (evolve (rotation 0) (rotation 0) singlet) ∈
+      moreva_2014_internal_stationarity_fidelity.interval := by
+  refine ⟨fun θ => by rw [singlet_prob_H, singlet_prob_H, Real.sin_add_pi]; ring,
+    fun θ => by rw [singlet_prob_V, singlet_prob_V, Real.cos_add_pi]; ring,
+    fun θ => by rw [singlet_prob_H, singlet_prob_H, Real.sin_neg]; ring,
+    by unfold Measurement.interval; simp [moreva_2014_internal_stationarity_fidelity]; norm_num,
+    ?_⟩
+  rw [external_global_stationarity 0]
+  unfold Measurement.interval
+  rw [Set.mem_Icc]
+  simp [moreva_2014_internal_stationarity_fidelity]
+  norm_num
+
+/-- Derived V-minus-H branch bias identity 1 - 2 P(H|θ), exact ±1/2 branch bias at π/6 and π/3,
+    V-branch π/6 Moreva interval membership, and internal stationarity consistency. -/
+theorem pw_cond_w22_branch_bias_identity_and_sixth_third_turn_bias_matches_derived :
+    (∀ θ : ℝ, conditionalProb singlet (clockKet θ) 1 -
+      conditionalProb singlet (clockKet θ) 0 =
+      1 - 2 * conditionalProb singlet (clockKet θ) 0) ∧
+    conditionalProb singlet (clockKet (Real.pi / 6)) 1 -
+      conditionalProb singlet (clockKet (Real.pi / 6)) 0 = 1 / 2 ∧
+    conditionalProb singlet (clockKet (Real.pi / 3)) 0 -
+      conditionalProb singlet (clockKet (Real.pi / 3)) 1 = 1 / 2 ∧
+    conditionalProb singlet (clockKet (Real.pi / 6)) 1 ∈
+      moreva_2014_external_visibility.interval ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014InternalStationarityTest) := by
+  have h18 := pw_cond_w18_sixth_and_third_turn_conditional_probabilities_matches_derived
+  refine ⟨fun θ => by
+      rw [singlet_prob_V, singlet_prob_H]
+      linarith [Real.sin_sq_add_cos_sq θ],
+    by linarith [h18.1, h18.2.1],
+    by linarith [h18.2.2.1, h18.2.2.2.1],
+    ?_,
+    moreva2014InternalStationarityTest_consistent⟩
+  rw [h18.2.1, ← h18.2.2.1]
+  exact h18.2.2.2.2
+
 example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
   norm_num [readoutContrast]
 
@@ -251,6 +298,8 @@ example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
 #check pw_cond_s991_product_no_evolution_and_moreva_consistency_matches_derived
 #check pw_cond_w18_sixth_and_third_turn_conditional_probabilities_matches_derived
 #check pw_cond_w18_complementary_angle_duality_and_moreva_intervals_matches_derived
+#check pw_cond_w22_pi_periodicity_parity_and_stationarity_interval_matches_derived
+#check pw_cond_w22_branch_bias_identity_and_sixth_third_turn_bias_matches_derived
 
 assert_pure_kernel contrast_range
 assert_pure_kernel ideal_fringe_extrema
@@ -268,6 +317,8 @@ assert_pure_kernel pw_cond_s991_quadrature_equipartition_and_zero_clock_control_
 assert_pure_kernel pw_cond_s991_product_no_evolution_and_moreva_consistency_matches_derived
 assert_pure_kernel pw_cond_w18_sixth_and_third_turn_conditional_probabilities_matches_derived
 assert_pure_kernel pw_cond_w18_complementary_angle_duality_and_moreva_intervals_matches_derived
+assert_pure_kernel pw_cond_w22_pi_periodicity_parity_and_stationarity_interval_matches_derived
+assert_pure_kernel pw_cond_w22_branch_bias_identity_and_sixth_third_turn_bias_matches_derived
 
 end
 

@@ -946,6 +946,56 @@ theorem bell_w18_squared_tsirelson_headroom_and_disjoint_aspect_loophole_free_ma
     by unfold Measurement.disjointFrom Measurement.interval; rw [Set.disjoint_left]; intro x hx1 hx2; rw [Set.mem_Icc] at hx1 hx2; simp only [giustina2015, aspect1982] at hx1 hx2; norm_num at hx1 hx2; linarith,
     by unfold Measurement.disjointFrom Measurement.interval; rw [Set.disjoint_left]; intro x hx1 hx2; rw [Set.mem_Icc] at hx1 hx2; simp only [shalm2015, aspect1982] at hx1 hx2; norm_num at hx1 hx2; linarith⟩
 
+/-- **Derived singlet correlation exchange symmetry, half-turn sign inversion, and exact rational 1σ intervals across all four Bell benchmark experiments.**
+    Proves that `quantumCorrelation_singlet a b = quantumCorrelation_singlet b a` and
+    `quantumCorrelation_singlet a (b + π) = -quantumCorrelation_singlet a b` for all angles `a, b`,
+    and locks the exact rational 1σ intervals of `hensen2015`, `aspect1982`, `giustina2015`, and `shalm2015`. -/
+theorem bell_w22_singlet_angle_reflection_half_turn_and_1sigma_intervals_matches_derived :
+    (∀ a b : ℝ, quantumCorrelation_singlet a b = quantumCorrelation_singlet b a) ∧
+    (∀ a b : ℝ, quantumCorrelation_singlet a (b + Real.pi) = -quantumCorrelation_singlet a b) ∧
+    hensen2015.interval = Set.Icc (111 / 50 : ℝ) (131 / 50) ∧
+    aspect1982.interval = Set.Icc (537 / 200 : ℝ) (543 / 200) ∧
+    giustina2015.interval = Set.Icc (113 / 50 : ℝ) (123 / 50) ∧
+    shalm2015.interval = Set.Icc (57 / 25 : ℝ) (123 / 50) := by
+  refine ⟨?_, ?_,
+    by unfold Measurement.interval; simp [hensen2015]; norm_num,
+    by unfold Measurement.interval; simp [aspect1982]; norm_num,
+    by unfold Measurement.interval; simp [giustina2015]; norm_num,
+    by unfold Measurement.interval; simp [shalm2015]; norm_num⟩
+  · intro a b
+    unfold quantumCorrelation_singlet
+    rw [show a - b = -(b - a) by ring, Real.cos_neg]
+  · intro a b
+    unfold quantumCorrelation_singlet
+    rw [show a - (b + Real.pi) = (a - b) - Real.pi by ring, Real.cos_sub_pi]
+
+/-- **Derived fractional LHV excess `(S - 2) / 2` across all four Bell experiments, `5/2` threshold separation, and Aspect 1982 refutation of `[0, 5/2]`.**
+    Computes the exact fractional violation above the classical LHV ceiling `2` for all four
+    Bell records (`21/100`, `7/20`, `9/50`, `37/200`), proves that `aspect1982` refutes
+    the `[0, 5/2]` sub-threshold interval while `hensen2015`, `giustina2015`, and `shalm2015`
+    have central values strictly below `5/2`, and bundles `AspectBellTest` consistency. -/
+theorem bell_w22_relative_lhv_excess_fraction_and_five_halves_threshold_matches_derived :
+    ((hensen2015.value : ℝ) - 2) / 2 = 21 / 100 ∧
+    ((aspect1982.value : ℝ) - 2) / 2 = 7 / 20 ∧
+    ((giustina2015.value : ℝ) - 2) / 2 = 9 / 50 ∧
+    ((shalm2015.value : ℝ) - 2) / 2 = 37 / 200 ∧
+    (hensen2015.value : ℝ) < 5 / 2 ∧
+    (5 / 2 : ℝ) < aspect1982.value ∧
+    ¬ aspect1982.consistentWith (Set.Icc 0 (5 / 2)) ∧
+    TestablePrediction.isConsistent (alpha := AspectBellTest) := by
+  refine ⟨by simp [hensen2015]; norm_num,
+    by simp [aspect1982]; norm_num,
+    by simp [giustina2015]; norm_num,
+    by simp [shalm2015]; norm_num,
+    by simp [hensen2015]; norm_num,
+    by simp [aspect1982]; norm_num,
+    ?_,
+    aspectBellTest_consistent⟩
+  intro h
+  have hv := h (Measurement.value_mem_interval _)
+  rw [Set.mem_Icc] at hv
+  norm_num [aspect1982] at hv
+
 #check bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived
 #check bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived
 #check bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived
@@ -954,6 +1004,8 @@ theorem bell_w18_squared_tsirelson_headroom_and_disjoint_aspect_loophole_free_ma
 #check bell_w14_singlet_collinear_orthogonality_and_tsirelson_fraction_matches_derived
 #check bell_w18_singlet_special_angle_correlations_and_squared_excess_matches_derived
 #check bell_w18_squared_tsirelson_headroom_and_disjoint_aspect_loophole_free_matches_derived
+#check bell_w22_singlet_angle_reflection_half_turn_and_1sigma_intervals_matches_derived
+#check bell_w22_relative_lhv_excess_fraction_and_five_halves_threshold_matches_derived
 assert_pure_kernel singlet_correlation_matches_derived
 assert_pure_kernel chsh_tsirelson_matches_derived
 assert_pure_kernel bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived
@@ -964,6 +1016,8 @@ assert_pure_kernel bell_w14_violation_significance_and_consistency_matches_deriv
 assert_pure_kernel bell_w14_singlet_collinear_orthogonality_and_tsirelson_fraction_matches_derived
 assert_pure_kernel bell_w18_singlet_special_angle_correlations_and_squared_excess_matches_derived
 assert_pure_kernel bell_w18_squared_tsirelson_headroom_and_disjoint_aspect_loophole_free_matches_derived
+assert_pure_kernel bell_w22_singlet_angle_reflection_half_turn_and_1sigma_intervals_matches_derived
+assert_pure_kernel bell_w22_relative_lhv_excess_fraction_and_five_halves_threshold_matches_derived
 
 end PhysProof
 

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T08:42:00.533055",
+  "generated": "2026-10-22T09:50:57.611039",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -235269,6 +235269,28 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Validation/PageWoottersClockPOVMBridge.lean::pw_povm_w22_sixth_turn_sharp_interpolation_and_noisy_sixth_turn_matches_derived": {
+      "file": "PhysProof/Validation/PageWoottersClockPOVMBridge.lean",
+      "line": 285,
+      "name": "pw_povm_w22_sixth_turn_sharp_interpolation_and_noisy_sixth_turn_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem pw_povm_w22_sixth_turn_sharp_interpolation_and_noisy_sixth_turn_matches_derived : (\u2200 \u03b8 : \u211d, conditional sixthTurn \u03b8 false 0 (stateDensity singlet singlet_normalized) = (1 + 2 * conditional sharp \u03b8 false 0 (stateDensity singlet singlet_normalized)) / 4) \u2227 (\u2200 \u03b8 : \u211d, ((jointPOVM sixthTurn \u03b8).measure (stateDensity singlet singlet_normalized) (false, 0) : \u211d) = (1 + 4 * ((jointPOVM sharp \u03b8).measure (stateDensity singlet singlet_normalized) (false, 0) : \u211d)) / 8) \u2227 ((jointPOVM sharp (Real.pi / 6",
+      "hash": "cf83d9eb46fa4a0d",
+      "length": 703,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/PageWoottersClockPOVMBridge.lean::pw_povm_w22_symmetric_twelfth_turn_contrast_and_moreva_visibility_matches_derived": {
+      "file": "PhysProof/Validation/PageWoottersClockPOVMBridge.lean",
+      "line": 309,
+      "name": "pw_povm_w22_symmetric_twelfth_turn_contrast_and_moreva_visibility_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem pw_povm_w22_symmetric_twelfth_turn_contrast_and_moreva_visibility_matches_derived : readoutContrast (fun \u03b8 => conditional (symmetric (Real.pi / 12)) \u03b8 false 0 (stateDensity singlet singlet_normalized)) = Real.sqrt 3 / 2 \u2227 (readoutContrast (fun \u03b8 => conditional (symmetric (Real.pi / 12)) \u03b8 false 0 (stateDensity singlet singlet_normalized))) ^ 2 = 3 / 4 \u2227 (readoutContrast (fun \u03b8 => conditional (symmetric (Real.pi / 12)) \u03b8 false 0 (stateDensity singlet singlet_normalized))) ^ 2 \u2208 moreva_201",
+      "hash": "150418d4d0c2a1c0",
+      "length": 608,
+      "truncated": true,
+      "reached_body": true
+    },
     "PhysProof/Validation/PageWoottersConditioningBridge.lean::readoutContrast": {
       "file": "PhysProof/Validation/PageWoottersConditioningBridge.lean",
       "line": 60,
@@ -235456,6 +235478,28 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Validation/PageWoottersConditioningBridge.lean::pw_cond_w22_pi_periodicity_parity_and_stationarity_interval_matches_derived": {
+      "file": "PhysProof/Validation/PageWoottersConditioningBridge.lean",
+      "line": 241,
+      "name": "pw_cond_w22_pi_periodicity_parity_and_stationarity_interval_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem pw_cond_w22_pi_periodicity_parity_and_stationarity_interval_matches_derived : (\u2200 \u03b8 : \u211d, conditionalProb singlet (clockKet (\u03b8 + Real.pi)) 0 = conditionalProb singlet (clockKet \u03b8) 0) \u2227 (\u2200 \u03b8 : \u211d, conditionalProb singlet (clockKet (\u03b8 + Real.pi)) 1 = conditionalProb singlet (clockKet \u03b8) 1) \u2227 (\u2200 \u03b8 : \u211d, conditionalProb singlet (clockKet (-\u03b8)) 0 = conditionalProb singlet (clockKet \u03b8) 0) \u2227 moreva_2014_internal_stationarity_fidelity.interval = Set.Icc (9 / 10 : \u211d) 1 \u2227 fidelity singlet (evolve (rot",
+      "hash": "85171a9c6935bd6b",
+      "length": 584,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/PageWoottersConditioningBridge.lean::pw_cond_w22_branch_bias_identity_and_sixth_third_turn_bias_matches_derived": {
+      "file": "PhysProof/Validation/PageWoottersConditioningBridge.lean",
+      "line": 264,
+      "name": "pw_cond_w22_branch_bias_identity_and_sixth_third_turn_bias_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem pw_cond_w22_branch_bias_identity_and_sixth_third_turn_bias_matches_derived : (\u2200 \u03b8 : \u211d, conditionalProb singlet (clockKet \u03b8) 1 - conditionalProb singlet (clockKet \u03b8) 0 = 1 - 2 * conditionalProb singlet (clockKet \u03b8) 0) \u2227 conditionalProb singlet (clockKet (Real.pi / 6)) 1 - conditionalProb singlet (clockKet (Real.pi / 6)) 0 = 1 / 2 \u2227 conditionalProb singlet (clockKet (Real.pi / 3)) 0 - conditionalProb singlet (clockKet (Real.pi / 3)) 1 = 1 / 2 \u2227 conditionalProb singlet (clockKet (Real.pi / ",
+      "hash": "00358008ba6f9cde",
+      "length": 628,
+      "truncated": true,
+      "reached_body": true
+    },
     "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean::length32_certificate": {
       "file": "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean",
       "line": 40,
@@ -235630,6 +235674,28 @@
       "hash": "5292f999e734501b",
       "length": 499,
       "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean::pw_win_w22_length256_tightened_bounds_and_five_periods_matches_derived": {
+      "file": "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean",
+      "line": 274,
+      "name": "pw_win_w22_length256_tightened_bounds_and_five_periods_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem pw_win_w22_length256_tightened_bounds_and_five_periods_matches_derived (a \u03b4 : \u211d) (b j : Fin 2) : 255 / 1024 \u2264 windowClock a 256 \u03b4 b \u2227",
+      "hash": "1b1c120fc64c2415",
+      "length": 141,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean::pw_win_w22_short_window_conditional_bias_and_cross_branch_sums_matches_derived": {
+      "file": "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean",
+      "line": 299,
+      "name": "pw_win_w22_short_window_conditional_bias_and_cross_branch_sums_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem pw_win_w22_short_window_conditional_bias_and_cross_branch_sums_matches_derived : windowConditional 0 (Real.pi / 4) 0 0 1 - windowConditional 0 (Real.pi / 4) 0 0 0 = (2 * Real.pi + 8) / (4 * Real.pi + 8) \u2227 windowConditional 0 (Real.pi / 4) 0 1 0 - windowConditional 0 (Real.pi / 4) 0 1 1 = (2 * Real.pi - 8) / (4 * Real.pi - 8) \u2227 windowJoint 0 (Real.pi / 4) 0 (0, 1) + windowJoint 0 (Real.pi / 4) 0 (1, 0) = 3 / 8 \u2227 windowJoint 0 (Real.pi / 4) 0 (0, 0) + windowJoint 0 (Real.pi / 4) 0 (1, 1) =",
+      "hash": "bdc1e32d8653523c",
+      "length": 588,
+      "truncated": true,
       "reached_body": true
     },
     "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean::moreva_2014_external_visibility": {
@@ -236853,6 +236919,28 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Validation/ParticlePhysics/BellTest.lean::bell_w22_singlet_angle_reflection_half_turn_and_1sigma_intervals_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+      "line": 953,
+      "name": "bell_w22_singlet_angle_reflection_half_turn_and_1sigma_intervals_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem bell_w22_singlet_angle_reflection_half_turn_and_1sigma_intervals_matches_derived : (\u2200 a b : \u211d, quantumCorrelation_singlet a b = quantumCorrelation_singlet b a) \u2227 (\u2200 a b : \u211d, quantumCorrelation_singlet a (b + Real.pi) = -quantumCorrelation_singlet a b) \u2227 hensen2015.interval = Set.Icc (111 / 50 : \u211d) (131 / 50) \u2227 aspect1982.interval = Set.Icc (537 / 200 : \u211d) (543 / 200) \u2227 giustina2015.interval = Set.Icc (113 / 50 : \u211d) (123 / 50) \u2227 shalm2015.interval = Set.Icc (57 / 25 : \u211d) (123 / 50)",
+      "hash": "43d41d5969d99a2c",
+      "length": 493,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/BellTest.lean::bell_w22_relative_lhv_excess_fraction_and_five_halves_threshold_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+      "line": 977,
+      "name": "bell_w22_relative_lhv_excess_fraction_and_five_halves_threshold_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem bell_w22_relative_lhv_excess_fraction_and_five_halves_threshold_matches_derived : ((hensen2015.value : \u211d) - 2) / 2 = 21 / 100 \u2227 ((aspect1982.value : \u211d) - 2) / 2 = 7 / 20 \u2227 ((giustina2015.value : \u211d) - 2) / 2 = 9 / 50 \u2227 ((shalm2015.value : \u211d) - 2) / 2 = 37 / 200 \u2227 (hensen2015.value : \u211d) < 5 / 2 \u2227 (5 / 2 : \u211d) < aspect1982.value \u2227 \u00ac aspect1982.consistentWith (Set.Icc 0 (5 / 2)) \u2227 TestablePrediction.isConsistent (alpha := AspectBellTest)",
+      "hash": "70365cc1d07cb494",
+      "length": 444,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::hensen_chsh": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
       "line": 167,
@@ -237257,6 +237345,28 @@
       "signature": "theorem chsh_lf_w18_storz_disjoint_from_2015_triad_and_22sigma_lhv_gap_matches_derived : (storz_chsh.value : \u211d) - 22 * storz_chsh.uncertainty = 20021 / 10000 \u2227 (2 : \u211d) < (storz_chsh.value : \u211d) - 22 * storz_chsh.uncertainty \u2227 hensen_chsh.interval = Set.Icc (111 / 50 : \u211d) (131 / 50) \u2227 shalm_chsh.interval = Set.Icc (57 / 25 : \u211d) (123 / 50) \u2227 giustina_chsh.interval = Set.Icc (113 / 50 : \u211d) (123 / 50) \u2227 storz_chsh.interval = Set.Icc (10357 / 5000 : \u211d) (1039 / 500) \u2227 storz_chsh.disjointFrom hensen_chs",
       "hash": "db6e318fdadd1e6e",
       "length": 578,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::chsh_lf_w22_visibility_quadratic_scaling_and_pairwise_platform_shifts_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+      "line": 889,
+      "name": "chsh_lf_w22_visibility_quadratic_scaling_and_pairwise_platform_shifts_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem chsh_lf_w22_visibility_quadratic_scaling_and_pairwise_platform_shifts_matches_derived : (\u2200 c s : \u211d, chsh_lf_w5_visibilitySq (c * s) = c ^ 2 * chsh_lf_w5_visibilitySq s) \u2227 (hensen_chsh.value : \u211d) - shalm_chsh.value = 1 / 20 \u2227 (shalm_chsh.value : \u211d) - giustina_chsh.value = 1 / 100 \u2227 (giustina_chsh.value : \u211d) - storz_chsh.value = 2853 / 10000 \u2227 (hensen_chsh.value : \u211d) - storz_chsh.value = 3453 / 10000 \u2227 TestablePrediction.isConsistent (alpha := HensenCHSHTest) \u2227 TestablePrediction.isConsist",
+      "hash": "86cf1b249936b81d",
+      "length": 528,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::chsh_lf_w22_three_sigma_lhv_clearance_and_pr_box_headroom_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+      "line": 910,
+      "name": "chsh_lf_w22_three_sigma_lhv_clearance_and_pr_box_headroom_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem chsh_lf_w22_three_sigma_lhv_clearance_and_pr_box_headroom_matches_derived : (giustina_chsh.value : \u211d) - 3 * giustina_chsh.uncertainty = 103 / 50 \u2227 (shalm_chsh.value : \u211d) - 3 * shalm_chsh.uncertainty = 21 / 10 \u2227 (storz_chsh.value : \u211d) - 3 * storz_chsh.uncertainty = 2581 / 1250 \u2227 (2 : \u211d) < (giustina_chsh.value : \u211d) - 3 * giustina_chsh.uncertainty \u2227 4 - (hensen_chsh.value : \u211d) = 79 / 50 \u2227 4 - (shalm_chsh.value : \u211d) = 163 / 100 \u2227 4 - (giustina_chsh.value : \u211d) = 41 / 25 \u2227 4 - (storz_chsh.valu",
+      "hash": "7adc64545b78ef6b",
+      "length": 613,
       "truncated": true,
       "reached_body": true
     },
@@ -237876,6 +237986,28 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::cp_viol_w22_ckm_1sigma_intervals_and_wolfenstein_apex_sq_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+      "line": 814,
+      "name": "cp_viol_w22_ckm_1sigma_intervals_and_wolfenstein_apex_sq_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem cp_viol_w22_ckm_1sigma_intervals_and_wolfenstein_apex_sq_matches_derived : ckm_vud.interval = Set.Icc (97419 / 100000 : \u211d) (97451 / 100000) \u2227 ckm_vus.interval = Set.Icc (22433 / 100000 : \u211d) (22567 / 100000) \u2227 ckm_vcb.interval = Set.Icc (4097 / 100000 : \u211d) (4267 / 100000) \u2227 ckm_row1_sum_sq.interval = Set.Icc (399833169 / 400000000 : \u211d) (400153169 / 400000000) \u2227 (1 - (ckm_row1_sum_sq.value : \u211d)) / (ckm_vus.value : \u211d) ^ 6 \u2208 Set.Icc (13 / 100 : \u211d) (14 / 100) \u2227 TestablePrediction.isConsistent",
+      "hash": "e61784c4b36c2d3b",
+      "length": 528,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::cp_viol_w22_reduced_jarlskog_complement_and_jmax_headroom_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+      "line": 834,
+      "name": "cp_viol_w22_reduced_jarlskog_complement_and_jmax_headroom_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem cp_viol_w22_reduced_jarlskog_complement_and_jmax_headroom_matches_derived : 1 - cp_viol_w14_reducedJarlskog = (cp_viol_w6_wolfensteinJMax - jarlskog_invariant.value) / cp_viol_w6_wolfensteinJMax \u2227 1 - cp_viol_w14_reducedJarlskog \u2208 Set.Icc (919 / 1000 : \u211d) (920 / 1000) \u2227 cp_viol_w6_wolfensteinJMax - (jarlskog_invariant.value : \u211d) \u2208 Set.Icc (35 / 10 ^ 5 : \u211d) (36 / 10 ^ 5) \u2227 (1 - (ckm_row1_sum_sq.value : \u211d)) / ckm_row1_sum_sq.uncertainty = 6831 / 160000 \u2227 TestablePrediction.isConsistent (al",
+      "hash": "0ac9d55645693046",
+      "length": 522,
+      "truncated": true,
+      "reached_body": true
+    },
     "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean::neutron_charge": {
       "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
       "line": 258,
@@ -238368,6 +238500,28 @@
       "signature": "theorem charge_unitarity_w18_lep_corrected_half_sigma_pull_and_direct_ckm_intervals_matches_derived : (3 - (neutrino_generations_lep_corrected.value : \u211d)) / neutrino_generations_lep_corrected.uncertainty = 1 / 2 \u2227 neutrino_generations_lep_corrected.interval = Set.Icc (29889 / 10000 : \u211d) (30037 / 10000) \u2227 ckm_row1_direct_sum.interval = Set.Icc (9977 / 10000 : \u211d) (9991 / 10000) \u2227 (ckm_row1_sum_sq.value : \u211d) - ckm_row1_direct_sum.value = 633169 / 400000000 \u2227 TestablePrediction.isConsistent (alpha :",
       "hash": "f7ac7d608ca4139c",
       "length": 592,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean::charge_unitarity_w22_hypercharge_cancellation_and_neutrality_bounds_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+      "line": 979,
+      "name": "charge_unitarity_w22_hypercharge_cancellation_and_neutrality_bounds_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem charge_unitarity_w22_hypercharge_cancellation_and_neutrality_bounds_matches_derived : hypercharge .quarkDoubletL = 1 / 6 \u2227 hypercharge .upQuarkR = 2 / 3 \u2227 hypercharge .downQuarkR = -(1 / 3) \u2227 hypercharge .leptonDoubletL = -(1 / 2) \u2227 hypercharge .electronR = -1 \u2227 3 * hypercharge .quarkDoubletL + hypercharge .leptonDoubletL = 0 \u2227 3 * (hypercharge .upQuarkR + hypercharge .downQuarkR) + hypercharge .electronR = 0 \u2227 (neutron_charge.value : \u211d) \u2208 Set.Icc (-1 : \u211d) (3 / 5) \u2227 (matter_neutrality.va",
+      "hash": "3d3e8131924b8dac",
+      "length": 596,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean::charge_unitarity_w22_lep_corrected_two_and_four_species_pulls_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+      "line": 1006,
+      "name": "charge_unitarity_w22_lep_corrected_two_and_four_species_pulls_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem charge_unitarity_w22_lep_corrected_two_and_four_species_pulls_matches_derived : (4 - (neutrino_generations_lep_corrected.value : \u211d)) / neutrino_generations_lep_corrected.uncertainty = 10037 / 74 \u2227 (135 : \u211d) < (4 - (neutrino_generations_lep_corrected.value : \u211d)) / neutrino_generations_lep_corrected.uncertainty \u2227 ((neutrino_generations_lep_corrected.value : \u211d) - 2) / neutrino_generations_lep_corrected.uncertainty = 9963 / 74 \u2227 (134 : \u211d) < ((neutrino_generations_lep_corrected.value : \u211d) - 2",
+      "hash": "e13aa5477adbde6e",
+      "length": 710,
       "truncated": true,
       "reached_body": true
     },
@@ -238984,6 +239138,28 @@
       "signature": "theorem eg2_w18_gyromagnetic_three_loop_and_sub_ppt_precision_matches_derived : eg2_electronGFactor eg2_w6_threeLoopSum - 2 = 2 * eg2_w6_threeLoopSum \u2227 eg2_electronGFactor eg2_w6_threeLoopSum \u2208 Set.Icc (20023193038 / 10 ^ 10 : \u211d) (20023193052 / 10 ^ 10) \u2227 (electron_ae_measured.uncertainty : \u211d) / electron_ae_measured.value \u2208 Set.Icc (112 / 10 ^ 12 : \u211d) (113 / 10 ^ 12) \u2227 (electron_ae_qed.uncertainty : \u211d) / electron_ae_qed.value \u2208 Set.Icc (198 / 10 ^ 12 : \u211d) (199 / 10 ^ 12) \u2227 electron_ae_qed.consis",
       "hash": "f9b2ceef173e9a92",
       "length": 552,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean::eg2_w22_measured_three_loop_residual_and_gyromagnetic_gap_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+      "line": 879,
+      "name": "eg2_w22_measured_three_loop_residual_and_gyromagnetic_gap_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem eg2_w22_measured_three_loop_residual_and_gyromagnetic_gap_matches_derived : (electron_ae_measured.value : \u211d) - eg2_w6_threeLoopSum = ((electron_ae_measured.value : \u211d) - electron_ae_qed.value) + ((electron_ae_qed.value : \u211d) - eg2_w6_threeLoopSum) \u2227 eg2_electronGFactor electron_ae_measured.value - eg2_electronGFactor eg2_w6_threeLoopSum = 2 * ((electron_ae_measured.value : \u211d) - eg2_w6_threeLoopSum) \u2227 (electron_ae_measured.value : \u211d) - eg2_w6_threeLoopSum \u2208 Set.Icc (-41941 / 10 ^ 14 : \u211d) (2",
+      "hash": "a80e9921b07624c1",
+      "length": 722,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean::eg2_w22_two_sigma_gap_three_sigma_overlap_and_laporta_excess_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+      "line": 909,
+      "name": "eg2_w22_two_sigma_gap_three_sigma_overlap_and_laporta_excess_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem eg2_w22_two_sigma_gap_three_sigma_overlap_and_laporta_excess_matches_derived : ((electron_ae_qed.value : \u211d) - 2 * electron_ae_qed.uncertainty) - ((electron_ae_measured.value : \u211d) + 2 * electron_ae_measured.uncertainty) = 30 / 10 ^ 14 \u2227 ((electron_ae_measured.value : \u211d) + 3 * electron_ae_measured.uncertainty) - ((electron_ae_qed.value : \u211d) - 3 * electron_ae_qed.uncertainty) = 6 / 10 ^ 14 \u2227 (eg2_w6_qedThreeLoopCoeff : \u211d) * (alphaCODATA2022 / Real.pi) ^ 3 - ((electron_ae_qed.value : \u211d) - el",
+      "hash": "82684f8594a743e8",
+      "length": 661,
       "truncated": true,
       "reached_body": true
     },
@@ -239677,6 +239853,28 @@
       "signature": "theorem glueball_w18_mass_ratio_difference_and_one_sigma_gap_matches_derived : (\u2200 m\u2081 m\u2082 s : \u211d, glueball_w5_massRatio m\u2082 s - glueball_w5_massRatio m\u2081 s = (m\u2082 - m\u2081) / s) \u2227 glueball_w5_massRatio glueball_2pp.value string_tension.value - glueball_w5_massRatio glueball_0pp.value string_tension.value \u2208 Set.Icc (154 / 100 : \u211d) (155 / 100) \u2227 glueball_w5_massRatio glueball_0mp.value string_tension.value - glueball_w5_massRatio glueball_0pp.value string_tension.value \u2208 Set.Icc (193 / 100 : \u211d) (194 / 100) ",
       "hash": "7cfc354a421de9c9",
       "length": 687,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/GlueballTest.lean::glueball_w22_mass_sq_splitting_and_string_tension_units_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+      "line": 807,
+      "name": "glueball_w22_mass_sq_splitting_and_string_tension_units_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem glueball_w22_mass_sq_splitting_and_string_tension_units_matches_derived : (\u2200 m\u2081 m\u2082 : \u211d, m\u2082 ^ 2 - m\u2081 ^ 2 = (m\u2082 - m\u2081) * (m\u2082 + m\u2081)) \u2227 (glueball_2pp.value : \u211d) ^ 2 - (glueball_0pp.value : \u211d) ^ 2 = 2788 / 1000 \u2227 (glueball_0mp.value : \u211d) ^ 2 - (glueball_0pp.value : \u211d) ^ 2 = 36295 / 10000 \u2227 ((glueball_2pp.value : \u211d) ^ 2 - (glueball_0pp.value : \u211d) ^ 2) / glueball_w14_stringTensionSq string_tension.value \u2208 Set.Icc (1440 / 100 : \u211d) (1441 / 100) \u2227 ((glueball_0mp.value : \u211d) ^ 2 - (glueball_0pp.value",
+      "hash": "b12677f917f5d623",
+      "length": 730,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/GlueballTest.lean::glueball_w22_pseudoscalar_tensor_gap_and_sommer_string_product_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+      "line": 834,
+      "name": "glueball_w22_pseudoscalar_tensor_gap_and_sommer_string_product_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem glueball_w22_pseudoscalar_tensor_gap_and_sommer_string_product_matches_derived : glueball_w5_massRatio glueball_0mp.value string_tension.value - glueball_w5_massRatio glueball_2pp.value string_tension.value = ((glueball_0mp.value : \u211d) - glueball_2pp.value) / string_tension.value \u2227 glueball_w5_massRatio glueball_0mp.value string_tension.value - glueball_w5_massRatio glueball_2pp.value string_tension.value \u2208 Set.Icc (38 / 100 : \u211d) (39 / 100) \u2227 (glueball_w6_sommerScaleGeV : \u211d) * glueball_0m",
+      "hash": "8a4ef839bc70921c",
+      "length": 801,
       "truncated": true,
       "reached_body": true
     },
@@ -240725,6 +240923,28 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean::hdirac_w22_one_s_six_p_doublet_transitions_and_splitting_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "line": 465,
+      "name": "hdirac_w22_one_s_six_p_doublet_transitions_and_splitting_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem hdirac_w22_one_s_six_p_doublet_transitions_and_splitting_matches_derived {x : \u211d} (hx : couplingBox x) : (scaledBinding x 0 1 - scaledBinding x 4 2) - (scaledBinding x 0 1 - scaledBinding x 5 1) = hdirac_w6_fineStructure6P x \u2227 ((scaledBinding x 0 1 - scaledBinding x 5 1) + 2 * (scaledBinding x 0 1 - scaledBinding x 4 2)) / 3 = transition12 x + transition26 x \u2227 scaledBinding x 0 1 - scaledBinding x 5 1 \u2208 Set.Icc (486117659846 / 10 ^ 12 : \u211d) (486117659848 / 10 ^ 12) \u2227 scaledBinding x 0 1 - ",
+      "hash": "e5496cb55c467f60",
+      "length": 583,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean::hdirac_w22_cascade_sum_ratio_and_one_s_two_s_excess_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "line": 493,
+      "name": "hdirac_w22_cascade_sum_ratio_and_one_s_two_s_excess_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem hdirac_w22_cascade_sum_ratio_and_one_s_two_s_excess_matches_derived {x : \u211d} (hx : couplingBox x) : (transition12 x + transition26 x) / transition12 x = 1 + transitionRatio x \u2227 (transition12 x + transition26 x) / transition12 x \u2208 Set.Icc (129629804946397 / 10 ^ 14 : \u211d) (129629804946488 / 10 ^ 14) \u2227 transition12 x - 3 / 8 = (scaledBinding x 0 1 - 1 / 2) - (scaledBinding x 1 1 - 1 / 8) \u2227 transition12 x - 3 / 8 \u2208 Set.Icc (4576406 / 10 ^ 12 : \u211d) (4576408 / 10 ^ 12)",
+      "hash": "30b02a6465d9132c",
+      "length": 472,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean::hydrogen_1s_3s_grinin2020": {
       "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
       "line": 257,
@@ -241539,6 +241759,28 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean::hrecoil_enc_w22_individual_2s_6p_doublet_transitions_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+      "line": 499,
+      "name": "hrecoil_enc_w22_individual_2s_6p_doublet_transitions_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem hrecoil_enc_w22_individual_2s_6p_doublet_transitions_matches_derived (x rho : \u211d) (hx : CoulombDirac.couplingBox x) (hr : massRatioBox rho) : binding x rho 1 1 - binding x rho 5 1 = transition26 x rho - 2 * (binding x rho 5 1 - binding x rho 4 2) / 3 \u2227 binding x rho 1 1 - binding x rho 4 2 = transition26 x rho + (binding x rho 5 1 - binding x rho 4 2) / 3 \u2227 (111113083662948988 / 1000000000000000000 : \u211d) \u2264 binding x rho 1 1 - binding x rho 5 1 \u2227 binding x rho 1 1 - binding x rho 5 1 \u2264 (111",
+      "hash": "232cf4d761fd2e51",
+      "length": 720,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean::hrecoil_enc_w22_cascade_ratio_and_1s_6p_doublet_bounds_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+      "line": 524,
+      "name": "hrecoil_enc_w22_cascade_ratio_and_1s_6p_doublet_bounds_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem hrecoil_enc_w22_cascade_ratio_and_1s_6p_doublet_bounds_matches_derived (x rho : \u211d) (hx : CoulombDirac.couplingBox x) (hr : massRatioBox rho) : (transition12 x rho + transition26 x rho) / transition12 x rho = 1 + transitionRatio x rho \u2227 (binding x rho 0 1 - binding x rho 4 2) - (binding x rho 0 1 - binding x rho 5 1) = binding x rho 5 1 - binding x rho 4 2 \u2227 (129629804737761 / 100000000000000 : \u211d) \u2264 (transition12 x rho + transition26 x rho) / transition12 x rho \u2227 (transition12 x rho + tra",
+      "hash": "e8e945f2532f2837",
+      "length": 757,
+      "truncated": true,
+      "reached_body": true
+    },
     "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean::hydrogen_mass_input": {
       "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
       "line": 25,
@@ -241756,6 +241998,28 @@
       "signature": "theorem hrecoil_w18_cascade_omitted_budget_equivalence_matches_derived {aInverse rho scale delta12 delta26 : \u211d} (ha : aInverse \u2208 alpha_inverse_codata2022.interval) (hr : rho \u2208 proton_electron_mass_ratio.interval) (h12_fit : scale * CoulombFiniteMass.transition12 ((1 / aInverse) ^ 2) rho + delta12 \u2208 hydrogen_1s_2s.interval) (h26_fit : scale * CoulombFiniteMass.transition26 ((1 / aInverse) ^ 2) rho + delta26 \u2208 hydrogen_2s_6p_2026.interval) : let x : \u211d",
       "hash": "81cea1e299096c6a",
       "length": 453,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean::hrecoil_w22_cascade_frequency_sum_and_difference_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "line": 469,
+      "name": "hrecoil_w22_cascade_frequency_sum_and_difference_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem hrecoil_w22_cascade_frequency_sum_and_difference_matches_derived {aInverse rho nu12 : \u211d} (ha : aInverse \u2208 alpha_inverse_codata2022.interval) (hr : rho \u2208 proton_electron_mass_ratio.interval) (h12 : nu12 \u2208 hydrogen_1s_2s.interval) : let x : \u211d",
+      "hash": "e1a0d75521f08608",
+      "length": 248,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean::hrecoil_w22_experimental_gap_decomposition_and_bohr_miss_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "line": 499,
+      "name": "hrecoil_w22_experimental_gap_decomposition_and_bohr_miss_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem hrecoil_w22_experimental_gap_decomposition_and_bohr_miss_matches_derived {aInverse rho nu12 nu26 : \u211d} (ha : aInverse \u2208 alpha_inverse_codata2022.interval) (hr : rho \u2208 proton_electron_mass_ratio.interval) (h12 : nu12 \u2208 hydrogen_1s_2s.interval) (h26 : nu26 \u2208 hydrogen_2s_6p_2026.interval) : let x : \u211d",
+      "hash": "48fc559a2e704724",
+      "length": 305,
       "truncated": false,
       "reached_body": true
     },
@@ -242309,6 +242573,28 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean::hspec_w22_balmer_beta_and_paschen_alpha_cascade_ratios_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "line": 830,
+      "name": "hspec_w22_balmer_beta_and_paschen_alpha_cascade_ratios_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem hspec_w22_balmer_beta_and_paschen_alpha_cascade_ratios_matches_derived : hydrogenTransition 3 2 + hydrogenTransition 4 3 = hydrogenTransition 4 2 \u2227 hydrogenTransition 4 2 / hydrogenTransition 3 2 = 27 / 20 \u2227 hydrogenTransition 3 2 / hydrogenTransition 4 3 = 20 / 7 \u2227 (255 / 100 : \u211a) < hydrogenTransition 4 2 \u2227 hydrogenTransition 4 2 < 256 / 100 \u2227 (66 / 100 : \u211a) < hydrogenTransition 4 3 \u2227 hydrogenTransition 4 3 < 67 / 100 \u2227 TestablePrediction.isConsistent (alpha := BalmerAlphaReducedMassTes",
+      "hash": "963675f1ade6af4d",
+      "length": 502,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean::hspec_w22_nist_lyman_balmer_residuals_and_recoil_ratio_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "line": 855,
+      "name": "hspec_w22_nist_lyman_balmer_residuals_and_recoil_ratio_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem hspec_w22_nist_lyman_balmer_residuals_and_recoil_ratio_matches_derived : (balmerAlpha_reducedMass_nm - balmerAlpha_bohr_nm) / (lymanAlpha_reducedMass_nm - lymanAlpha_bohr_nm) = 27 / 5 \u2227 (13 / 10000 : \u211a) < lymanAlpha_reducedMass_nm - hydrogen_lyman_alpha_nist.value \u2227 lymanAlpha_reducedMass_nm - hydrogen_lyman_alpha_nist.value < 14 / 10000 \u2227 (9 / 1000 : \u211a) < balmerAlpha_reducedMass_nm - hydrogen_balmer_alpha_nist.value \u2227 balmerAlpha_reducedMass_nm - hydrogen_balmer_alpha_nist.value < 10 / ",
+      "hash": "2afe077b10710b76",
+      "length": 647,
+      "truncated": true,
+      "reached_body": true
+    },
     "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean::lamb_shift_2s_2p": {
       "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
       "line": 179,
@@ -242661,6 +242947,28 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean::lamb_w22_pure_2s_two_term_and_2p12_isolation_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+      "line": 884,
+      "name": "lamb_w22_pure_2s_two_term_and_2p12_isolation_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem lamb_w22_pure_2s_two_term_and_2p12_isolation_matches_derived : lamb_w6_twoTerm2S2P_MHz - (lambShiftLeadingOrder_MHz + lamb_w6_bbfShift2S_MHz) = -lambShift2P12_MHz \u2227 lambShiftLeadingOrder_MHz + lamb_w6_bbfShift2S_MHz = lambShiftSelfEnergy2S_MHz + lambShiftUehling2S_MHz + lamb_w6_bbfShift2S_MHz \u2227 lambShiftLeadingOrder_MHz + lamb_w6_bbfShift2S_MHz \u2208 Set.Icc (1042 : \u211d) (2097 / 2) \u2227 -lambShift2P12_MHz \u2208 Set.Icc (12 : \u211d) 13 \u2227 TestablePrediction.isConsistent (alpha := LambShiftTest)",
+      "hash": "111d3a12f7045184",
+      "length": 488,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean::lamb_w22_two_term_residuals_and_experiment_theory_difference_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+      "line": 913,
+      "name": "lamb_w22_two_term_residuals_and_experiment_theory_difference_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem lamb_w22_two_term_residuals_and_experiment_theory_difference_matches_derived : ((lamb_shift_2s_2p.value : \u211d) - lamb_w6_twoTerm2S2P_MHz) - ((lamb_shift_qed_prediction.value : \u211d) - lamb_w6_twoTerm2S2P_MHz) = 12 / 1000 \u2227 (lamb_shift_2s_2p.value : \u211d) - lamb_w6_twoTerm2S2P_MHz \u2208 Set.Icc (-3655 / 1000 : \u211d) (3845 / 1000) \u2227 (lamb_shift_qed_prediction.value : \u211d) - lamb_w6_twoTerm2S2P_MHz \u2208 Set.Icc (-3667 / 1000 : \u211d) (3833 / 1000) \u2227 \u00ac lamb_shift_2s_2p.disjointFrom lamb_shift_qed_prediction \u2227 Testa",
+      "hash": "d8769518b5795569",
+      "length": 564,
+      "truncated": true,
+      "reached_body": true
+    },
     "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean::muon_amu_fnal": {
       "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
       "line": 202,
@@ -242933,6 +243241,28 @@
       "signature": "theorem mg2_w18_fnal_sm_discrepancy_identity_and_post_schwinger_fnal_matches_derived : ((muon_amu_fnal.value : \u211d) - mg2_w6_muonTwoLoopSum) - ((muon_amu_sm.value : \u211d) - mg2_w6_muonTwoLoopSum) = (muon_amu_fnal.value : \u211d) - muon_amu_sm.value \u2227 (muon_amu_fnal.value : \u211d) - alphaCODATA2022 / (2 * Real.pi) \u2208 Set.Icc (442059 / 10 ^ 11 : \u211d) (452059 / 10 ^ 11) \u2227 ((muon_amu_fnal.value : \u211d) - 3 * muon_amu_fnal.uncertainty) - ((muon_amu_sm.value : \u211d) + 3 * muon_amu_sm.uncertainty) = 54 / 10 ^ 11 \u2227 muon_amu_s",
       "hash": "7e09460596c19175",
       "length": 622,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean::mg2_w22_fnal_post_two_loop_residual_and_two_loop_gyromagnetic_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+      "line": 883,
+      "name": "mg2_w22_fnal_post_two_loop_residual_and_two_loop_gyromagnetic_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem mg2_w22_fnal_post_two_loop_residual_and_two_loop_gyromagnetic_matches_derived : (muon_amu_fnal.value : \u211d) - mg2_w6_muonTwoLoopSum = ((muon_amu_fnal.value : \u211d) - muon_amu_sm.value) + ((muon_amu_sm.value : \u211d) - mg2_w6_muonTwoLoopSum) \u2227 (muon_amu_fnal.value : \u211d) - mg2_w6_muonTwoLoopSum \u2208 Set.Icc (37249 / 10 ^ 11 : \u211d) (39249 / 10 ^ 11) \u2227 eg2_electronGFactor mg2_w6_muonTwoLoopSum - 2 = 2 * mg2_w6_muonTwoLoopSum \u2227 eg2_electronGFactor mg2_w6_muonTwoLoopSum \u2208 Set.Icc (20023310562 / 10 ^ 10 : \u211d) ",
+      "hash": "111cb234015bf835",
+      "length": 584,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean::mg2_w22_muon_electron_two_loop_splitting_and_multi_sigma_margins_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+      "line": 910,
+      "name": "mg2_w22_muon_electron_two_loop_splitting_and_multi_sigma_margins_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem mg2_w22_muon_electron_two_loop_splitting_and_multi_sigma_margins_matches_derived : mg2_w6_muonTwoLoopSum - (alphaCODATA2022 / (2 * Real.pi) + (qedTwoLoopCoeff : \u211d) * (alphaCODATA2022 / Real.pi) ^ 2) = (mg2_w6_muonMassDepTwoLoopCoeff : \u211d) * (alphaCODATA2022 / Real.pi) ^ 2 \u2227 mg2_w6_muonTwoLoopSum - (alphaCODATA2022 / (2 * Real.pi) + (qedTwoLoopCoeff : \u211d) * (alphaCODATA2022 / Real.pi) ^ 2) \u2208 Set.Icc (589040 / 10 ^ 11 : \u211d) (591090 / 10 ^ 11) \u2227 ((muon_amu_fnal.value : \u211d) - 2 * muon_amu_fnal.u",
+      "hash": "e51a90fd91f32b4e",
+      "length": 761,
       "truncated": true,
       "reached_body": true
     },
@@ -243285,6 +243615,28 @@
       "signature": "theorem neutrino_w18_z_invisible_width_deficit_and_solar_1sigma_interval_matches_derived : neutrino_w5_zInvisibleWidthGeV 3 (1671 / 10000) - neutrino_w5_zInvisibleWidthGeV neutrino_generations_lep.value (1671 / 10000) = 6684 / 2500000 \u2227 neutrino_generations_lep.interval = Set.Icc (14879 / 5000 : \u211d) (14961 / 5000) \u2227 delta_m21_squared.interval = Set.Icc (735 / 100 : \u211d) (771 / 100) \u2227 (neutrino_generations_lep.value : \u211d) + 2 * neutrino_generations_lep.uncertainty = 30004 / 10000 \u2227 TestablePrediction",
       "hash": "6338d63170f3c1fb",
       "length": 547,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean::neutrino_w22_seesaw_yukawa_quadratic_scaling_and_katrin_interval_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+      "line": 778,
+      "name": "neutrino_w22_seesaw_yukawa_quadratic_scaling_and_katrin_interval_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem neutrino_w22_seesaw_yukawa_quadratic_scaling_and_katrin_interval_matches_derived : (\u2200 y v mR : \u211d, neutrino_w5_seesawMass_eV (y * v) mR = y ^ 2 * neutrino_w5_seesawMass_eV v mR) \u2227 neutrino_w5_seesawMass_eV (174 / 2) ((10 : \u211d) ^ 14) = 7569 / 100000 \u2227 neutrino_w5_seesawMass_eV (174 / 2) ((10 : \u211d) ^ 14) \u2208 Set.Icc (75 / 1000 : \u211d) (76 / 1000) \u2227 neutrino_mass_katrin.interval = Set.Icc (9 / 20 : \u211d) (9 / 20) \u2227 TestablePrediction.isConsistent (alpha := NeutrinoKatrinSeesawTest)",
+      "hash": "871830d97e5ac126",
+      "length": 480,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean::neutrino_w22_z_width_species_additivity_and_solar_41sigma_pull_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+      "line": 797,
+      "name": "neutrino_w22_z_width_species_additivity_and_solar_41sigma_pull_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem neutrino_w22_z_width_species_additivity_and_solar_41sigma_pull_matches_derived : (\u2200 n1 n2 g : \u211d, neutrino_w5_zInvisibleWidthGeV (n1 + n2) g = neutrino_w5_zInvisibleWidthGeV n1 g + neutrino_w5_zInvisibleWidthGeV n2 g) \u2227 neutrino_w5_zInvisibleWidthGeV 4 (1671 / 10000) - neutrino_w5_zInvisibleWidthGeV 3 (1671 / 10000) = 1671 / 10000 \u2227 (delta_m21_squared.value : \u211d) / delta_m21_squared.uncertainty = 251 / 6 \u2227 (41 : \u211d) < (delta_m21_squared.value : \u211d) / delta_m21_squared.uncertainty \u2227 (delta_m2",
+      "hash": "5500adfc716f3a1c",
+      "length": 639,
       "truncated": true,
       "reached_body": true
     },
@@ -250196,6 +250548,28 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_hi_s1000_high_dim_step_factor_telescoping_and_reciprocal_ratios_matches_derived": {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+      "line": 1236,
+      "name": "mm_hi_s1000_high_dim_step_factor_telescoping_and_reciprocal_ratios_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem mm_hi_s1000_high_dim_step_factor_telescoping_and_reciprocal_ratios_matches_derived : mm_w5_stepFactor 5 * mm_w5_stepFactor 6 = mmRatio 7 / mmRatio 5 \u2227 mm_w5_stepFactor 5 * mm_w5_stepFactor 6 * mm_w5_stepFactor 7 = mmRatio 8 / mmRatio 5 \u2227 1 / mmRatio 6 - 1 / mmRatio 5 = 616 \u2227 1 / mmRatio 7 - 1 / mmRatio 6 = 2328 \u2227 1 / mmRatio 8 - 1 / mmRatio 7 = 8844 \u2227 TestablePrediction.isConsistent (alpha := MMRatioDim5Test) \u2227 TestablePrediction.isConsistent (alpha := MMRatioDim6Test)",
+      "hash": "bcf85ae4c1a113e7",
+      "length": 481,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_hi_s1000_relative_uncertainties_and_dim7_interval_enclosure_matches_derived": {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+      "line": 1256,
+      "name": "mm_hi_s1000_relative_uncertainties_and_dim7_interval_enclosure_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem mm_hi_s1000_relative_uncertainties_and_dim7_interval_enclosure_matches_derived : mm_ratio_dim5.uncertainty / mm_ratio_dim5.value = 14 / 625 \u2227 mm_ratio_dim6.uncertainty / mm_ratio_dim6.value = 21 / 500 \u2227 mm_ratio_dim7.uncertainty / mm_ratio_dim7.value = 99 / 6250 \u2227 mm_w5_expectedTwoChains 5 224 = 224 \u2227 mm_w5_expectedTwoChains 8 12012 = 12012 \u2227 (\u2200 v \u2208 mm_ratio_dim7.interval, v \u2208 Set.Icc (31 / 100000 : \u211d) (33 / 100000)) \u2227 TestablePrediction.isConsistent (alpha := MMRatioDim7Test)",
+      "hash": "3cb43242dc3d46f1",
+      "length": 489,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_ratio_dim2": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
       "line": 205,
@@ -250647,6 +251021,28 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_s1000_expected_two_chains_scale_doubling_and_step_factor_telescoping_matches_derived": {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+      "line": 1059,
+      "name": "mm_s1000_expected_two_chains_scale_doubling_and_step_factor_telescoping_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem mm_s1000_expected_two_chains_scale_doubling_and_step_factor_telescoping_matches_derived : (\u2200 (d : \u2115) (n : \u211a), mm_w5_expectedTwoChains d (2 * n) = 4 * mm_w5_expectedTwoChains d n \u2227 mm_w5_expectedTwoChains d (3 * n) = 9 * mm_w5_expectedTwoChains d n) \u2227 mm_w5_stepFactor 2 * mm_w5_stepFactor 3 = mmRatio 4 / mmRatio 2 \u2227 mm_w5_stepFactor 2 * mm_w5_stepFactor 3 * mm_w5_stepFactor 4 = mmRatio 5 / mmRatio 2 \u2227 4 * mm_ratio_dim2.value = 1 \u2227 TestablePrediction.isConsistent (alpha := MMRatioDim2Test)",
+      "hash": "53e9acd425c9be87",
+      "length": 500,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_s1000_harmonic_reciprocal_sum_and_dim4_inferred_margin_matches_derived": {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+      "line": 1085,
+      "name": "mm_s1000_harmonic_reciprocal_sum_and_dim4_inferred_margin_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem mm_s1000_harmonic_reciprocal_sum_and_dim4_inferred_margin_matches_derived : 1 / mmRatio 2 + 1 / mmRatio 3 + 1 / mmRatio 4 = 80 \u2227 1 / mmRatio 2 + 1 / mmRatio 3 + 1 / mmRatio 4 + 1 / mmRatio 5 = 304 \u2227 (1 / mmRatio 4) * mm_ratio_dim4.value = 1 \u2227 (\u2200 d_val \u2208 mm_dim_inferred_from_ratio.interval, d_val ^ 2 \u2208 Set.Icc (49 / 4 : \u211d) (81 / 4)) \u2227 TestablePrediction.isConsistent (alpha := MMRatioDim4Test) \u2227 TestablePrediction.isConsistent (alpha := MMDimInferredTest)",
+      "hash": "1bf371923207e436",
+      "length": 465,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean::lqg_min_nonzero_spin_label": {
       "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
       "line": 215,
@@ -250944,6 +251340,28 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean::spin_net_s1000_casimir_spin_dim_identity_and_six_puncture_area_matches_derived": {
+      "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+      "line": 880,
+      "name": "spin_net_s1000_casimir_spin_dim_identity_and_six_puncture_area_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem spin_net_s1000_casimir_spin_dim_identity_and_six_puncture_area_matches_derived : (\u2200 j : SpinLabel, ((spinDim j : \u211d) ^ 2 - 1) / 4 = casimirEigenvalue j) \u2227 (\u2200 gamma_lP2 : \u211d, areaEigenvalue gamma_lP2 [1, 1, 1, 1, 1, 1] = 6 * area_gap gamma_lP2) \u2227 (\u2200 \u03b3 \u2208 lqg_barbero_immirzi_parameter.interval, areaEigenvalue \u03b3 [1, 1, 1, 1, 1, 1] \u2208 Set.Icc (3084 / 100 : \u211d) (3120 / 100)) \u2227 TestablePrediction.isConsistent (alpha := LQGMinSpinTest) \u2227 TestablePrediction.isConsistent (alpha := LQGSpinHalfCasimirTe",
+      "hash": "aa6ebbc25110150e",
+      "length": 503,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean::spin_net_s1000_three_puncture_commutativity_and_casimir_sum_matches_derived": {
+      "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+      "line": 912,
+      "name": "spin_net_s1000_three_puncture_commutativity_and_casimir_sum_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem spin_net_s1000_three_puncture_commutativity_and_casimir_sum_matches_derived : (\u2200 (gamma_lP2 : \u211d) (j\u2081 j\u2082 j\u2083 : SpinLabel), areaEigenvalue gamma_lP2 [j\u2081, j\u2082, j\u2083] = areaEigenvalue gamma_lP2 [j\u2081] + areaEigenvalue gamma_lP2 [j\u2082] + areaEigenvalue gamma_lP2 [j\u2083] \u2227 areaEigenvalue gamma_lP2 [j\u2081, j\u2082, j\u2083] = areaEigenvalue gamma_lP2 [j\u2083, j\u2082, j\u2081]) \u2227 casimirEigenvalue 1 + casimirEigenvalue 2 + casimirEigenvalue 3 + casimirEigenvalue 4 = 25 / 2 \u2227 spinDim 1 + spinDim 2 + spinDim 3 + spinDim 4 = 14 \u2227 Test",
+      "hash": "b284e93eb327773a",
+      "length": 560,
+      "truncated": true,
+      "reached_body": true
+    },
     "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean::fluxProbability": {
       "file": "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean",
       "line": 32,
@@ -251161,6 +251579,28 @@
       "signature": "theorem ab_int_s996_third_and_two_thirds_fluxon_fringes_matches_derived (e \u210f : \u211d) (he : e \u2260 0) (h\u210f : \u210f \u2260 0) : fluxProbability e \u210f ((1 / 3) * fluxQuantumNatural (2 * e) \u210f) 0 = 3 / 4 \u2227 fluxProbability e \u210f ((2 / 3) * fluxQuantumNatural (2 * e) \u210f) 0 = 1 / 4 \u2227 fluxProbability e \u210f ((1 / 3) * fluxQuantumNatural (2 * e) \u210f) 0 - fluxProbability e \u210f ((2 / 3) * fluxQuantumNatural (2 * e) \u210f) 0 = 1 / 2 \u2227 fluxProbability e \u210f ((1 / 3) * fluxQuantumNatural (2 * e) \u210f) 0 + fluxProbability e \u210f ((2 / 3) * fluxQuantu",
       "hash": "4f12a85f179ea9ab",
       "length": 730,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean::ab_int_s1000_simultaneous_flux_and_bias_inversion_and_quadrature_sum_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean",
+      "line": 321,
+      "name": "ab_int_s1000_simultaneous_flux_and_bias_inversion_and_quadrature_sum_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem ab_int_s1000_simultaneous_flux_and_bias_inversion_and_quadrature_sum_matches_derived (e \u210f \u03a6 \u03b8 : \u211d) (he : e \u2260 0) (h\u210f : \u210f \u2260 0) : fluxProbability e \u210f (-\u03a6) (-\u03b8) = fluxProbability e \u210f \u03a6 \u03b8 \u2227 (fluxProbability e \u210f \u03a6 \u03b8 - 1 / 2) ^ 2 + (fluxProbability e \u210f (\u03a6 + (1 / 2) * fluxQuantumNatural (2 * e) \u210f) \u03b8 - 1 / 2) ^ 2 = 1 / 4 \u2227 4 * ((fluxProbability e \u210f \u03a6 \u03b8 - 1 / 2) ^ 2 + (fluxProbability e \u210f (\u03a6 + (1 / 2) * fluxQuantumNatural (2 * e) \u210f) \u03b8 - 1 / 2) ^ 2) = (aharonov_bohm_phase_ratio.value : \u211d) \u2227 Testabl",
+      "hash": "d6a576473d9ff185",
+      "length": 552,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean::ab_int_s1000_four_point_fluxon_quadrature_average_and_recorded_invariant_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean",
+      "line": 353,
+      "name": "ab_int_s1000_four_point_fluxon_quadrature_average_and_recorded_invariant_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem ab_int_s1000_four_point_fluxon_quadrature_average_and_recorded_invariant_matches_derived (e \u210f \u03a6 \u03b8 : \u211d) (he : e \u2260 0) (h\u210f : \u210f \u2260 0) : fluxProbability e \u210f \u03a6 \u03b8 + fluxProbability e \u210f (\u03a6 + (1 / 2) * fluxQuantumNatural (2 * e) \u210f) \u03b8 + fluxProbability e \u210f (\u03a6 + fluxQuantumNatural (2 * e) \u210f) \u03b8 + fluxProbability e \u210f (\u03a6 + (3 / 2) * fluxQuantumNatural (2 * e) \u210f) \u03b8 = 2 * (aharonov_bohm_phase_ratio.value : \u211d) \u2227 recordedProbability ((e / \u210f) * \u03a6) \u03b8 + recordedProbability ((e / \u210f) * (\u03a6 + (1 / 2) * fluxQuantu",
+      "hash": "47d89526a657471d",
+      "length": 780,
       "truncated": true,
       "reached_body": true
     },
@@ -251425,6 +251865,28 @@
       "signature": "theorem ab_loc_s996_five_copy_youden_index_enclosure_and_recordZ_collision_matches_derived : (decisionLaw coherentControl (((0, 0), (0, 0)), 0) : \u211d) - (decisionLaw classicalControl (((0, 0), (0, 0)), 0) : \u211d) = (49 / 50 : \u211d) ^ 5 - 1 / 32 \u2227 (decisionLaw coherentControl (((0, 0), (0, 0)), 0) : \u211d) - (decisionLaw classicalControl (((0, 0), (0, 0)), 0) : \u211d) \u2208 Set.Icc (872 / 1000 : \u211d) (873 / 1000) \u2227 (recordZReadout.measure coherentControl (0, 0) : \u211d) ^ 2 + (recordZReadout.measure coherentControl (0, 1)",
       "hash": "fdbe609c79699bfb",
       "length": 715,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/AharonovBohmLocalDetectionBridge.lean::ab_loc_s1000_paired_total_variation_and_single_copy_odds_ratio_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmLocalDetectionBridge.lean",
+      "line": 368,
+      "name": "ab_loc_s1000_paired_total_variation_and_single_copy_odds_ratio_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem ab_loc_s1000_paired_total_variation_and_single_copy_odds_ratio_matches_derived : (1 / 2 : \u211d) * (|(pairedLaw coherentControl 0 : \u211d) - (pairedLaw classicalControl 0 : \u211d)| + |(pairedLaw coherentControl 1 : \u211d) - (pairedLaw classicalControl 1 : \u211d)|) = 12 / 25 \u2227 (pairedLaw coherentControl 0 : \u211d) / (pairedLaw coherentControl 1 : \u211d) = 49 \u2227 (pairedLaw classicalControl 0 : \u211d) / (pairedLaw classicalControl 1 : \u211d) = (aharonov_bohm_phase_ratio.value : \u211d) \u2227 TestablePrediction.isConsistent (alpha := Ah",
+      "hash": "c655bdf6d96b4ea1",
+      "length": 515,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/AharonovBohmLocalDetectionBridge.lean::ab_loc_s1000_recordZ_asymmetry_and_five_copy_specificity_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmLocalDetectionBridge.lean",
+      "line": 389,
+      "name": "ab_loc_s1000_recordZ_asymmetry_and_five_copy_specificity_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem ab_loc_s1000_recordZ_asymmetry_and_five_copy_specificity_matches_derived : (recordZReadout.measure coherentControl (0, 0) : \u211d) - (recordZReadout.measure coherentControl (0, 1) : \u211d) = 7 / 50 \u2227 (recordZReadout.measure coherentControl (1, 0) : \u211d) - (recordZReadout.measure coherentControl (1, 1) : \u211d) = 7 / 50 \u2227 (aharonov_bohm_phase_ratio.value : \u211d) - (decisionLaw classicalControl (((0, 0), (0, 0)), 0) : \u211d) = 31 / 32 \u2227 ((decisionLaw coherentControl (((0, 0), (0, 0)), 0) : \u211d) + ((aharonov_bohm",
+      "hash": "6193edfe75da484e",
+      "length": 705,
       "truncated": true,
       "reached_body": true
     },
@@ -251824,6 +252286,28 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean::ab_chan_s1000_port_collision_purity_and_linear_entropy_deficit_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean",
+      "line": 480,
+      "name": "ab_chan_s1000_port_collision_purity_and_linear_entropy_deficit_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem ab_chan_s1000_port_collision_purity_and_linear_entropy_deficit_matches_derived : (portReadout.measure coherentControl.traceRight 0 : \u211d) ^ 2 + (portReadout.measure coherentControl.traceRight 1 : \u211d) ^ 2 = 337 / 625 \u2227 (aharonov_bohm_phase_ratio.value : \u211d) - ((portReadout.measure coherentControl.traceRight 0 : \u211d) ^ 2 + (portReadout.measure coherentControl.traceRight 1 : \u211d) ^ 2) = 2 * (12 / 25 : \u211d) ^ 2 \u2227 (portReadout.measure coherentControl.traceRight 0 : \u211d) / (portReadout.measure coherentCon",
+      "hash": "81d1966200fb3551",
+      "length": 593,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean::ab_chan_s1000_joint_total_variation_and_marginal_invariance_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean",
+      "line": 502,
+      "name": "ab_chan_s1000_joint_total_variation_and_marginal_invariance_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem ab_chan_s1000_joint_total_variation_and_marginal_invariance_matches_derived : (1 / 2 : \u211d) * (|(jointReadout.measure coherentControl (0, 0) : \u211d) - (jointReadout.measure classicalControl (0, 0) : \u211d)| + |(jointReadout.measure coherentControl (0, 1) : \u211d) - (jointReadout.measure classicalControl (0, 1) : \u211d)| + |(jointReadout.measure coherentControl (1, 0) : \u211d) - (jointReadout.measure classicalControl (1, 0) : \u211d)| + |(jointReadout.measure coherentControl (1, 1) : \u211d) - (jointReadout.measure cla",
+      "hash": "f37243b062a573e2",
+      "length": 737,
+      "truncated": true,
+      "reached_body": true
+    },
     "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean::aharonov_bohm_phase_ratio": {
       "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
       "line": 96,
@@ -252019,6 +252503,28 @@
       "signature": "theorem ab_test_s996_shapiro_josephson_product_and_relative_precision_matches_derived : (shapiroStepMicroVolt * josephsonConstantGHzPerVolt) / (10 : \u211d) ^ 7 = (aharonov_bohm_phase_ratio.value : \u211d) \u2227 aharonov_bohm_phase_ratio.uncertainty / aharonov_bohm_phase_ratio.value = 3 / 100 \u2227 ((11 / 10 : \u211d) - 9 / 10) / (2 * (aharonov_bohm_phase_ratio.uncertainty : \u211d)) = 10 / 3 \u2227 shapiroStepMicroVolt / 20 \u2208 Set.Icc (103 / 100 : \u211d) (104 / 100) \u2227 TestablePrediction.isConsistent (alpha := AharonovBohmTest)",
       "hash": "1204133515769988",
       "length": 495,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean::ab_test_s1000_fluxon_scaling_additivity_and_negation_symmetry_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+      "line": 465,
+      "name": "ab_test_s1000_fluxon_scaling_additivity_and_negation_symmetry_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem ab_test_s1000_fluxon_scaling_additivity_and_negation_symmetry_matches_derived (m n : \u2124) (e \u210f : \u211d) (he : e \u2260 0) (h\u210f : \u210f \u2260 0) : ((e / \u210f) * (((m + n : \u2124) : \u211d) * fluxQuantumNatural (2 * e) \u210f)) / Real.pi = (((e / \u210f) * ((m : \u211d) * fluxQuantumNatural (2 * e) \u210f)) / Real.pi + ((e / \u210f) * ((n : \u211d) * fluxQuantumNatural (2 * e) \u210f)) / Real.pi) * (aharonov_bohm_phase_ratio.value : \u211d) \u2227 ((e / \u210f) * (((-n : \u2124) : \u211d) * fluxQuantumNatural (2 * e) \u210f)) / Real.pi = -(((e / \u210f) * ((n : \u211d) * fluxQuantumNatural (2 *",
+      "hash": "f6b9cdcb0161845f",
+      "length": 695,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean::ab_test_s1000_von_klitzing_flux_quantum_product_and_interval_margins_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+      "line": 492,
+      "name": "ab_test_s1000_von_klitzing_flux_quantum_product_and_interval_margins_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem ab_test_s1000_von_klitzing_flux_quantum_product_and_interval_margins_matches_derived : shapiroStepMicroVolt - 10 * fluxQuantumFemtoWeber = 0 \u2227 ((aharonov_bohm_phase_ratio.value : \u211d) - aharonov_bohm_phase_ratio.uncertainty) - 9 / 10 = 7 / 100 \u2227 11 / 10 - ((aharonov_bohm_phase_ratio.value : \u211d) + aharonov_bohm_phase_ratio.uncertainty) = 7 / 100 \u2227 (\u2200 v \u2208 aharonov_bohm_phase_ratio.interval, |v - 1| \u2264 3 / 100) \u2227 TestablePrediction.isConsistent (alpha := AharonovBohmTest)",
+      "hash": "ef872848449f0702",
+      "length": 477,
       "truncated": false,
       "reached_body": true
     },
@@ -252250,6 +252756,28 @@
       "signature": "theorem ab_vis_s996_third_and_two_thirds_fluxon_partial_visibility_matches_derived (e \u210f : \u211d) (he : e \u2260 0) (h\u210f : \u210f \u2260 0) : fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) e \u210f ((1 / 3) * fluxQuantumNatural (2 * e) \u210f) 0 = 5 / 8 \u2227 fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) e \u210f ((2 / 3) * fluxQuantumNatural (2 * e) \u210f) 0 = 3 / 8 \u2227 fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) e \u210f ((1 / 3) * fluxQuantumNatural (2 * e) \u210f) 0 - fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) ",
       "hash": "cb6f4be5a49d5dd0",
       "length": 877,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean::ab_vis_s1000_partial_visibility_quadrature_sum_and_sign_inversion_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean",
+      "line": 399,
+      "name": "ab_vis_s1000_partial_visibility_quadrature_sum_and_sign_inversion_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem ab_vis_s1000_partial_visibility_quadrature_sum_and_sign_inversion_matches_derived (a b : E) (ha : \u2016a\u2016 = 1) (hb : \u2016b\u2016 = 1) (r : \u211d) (hab : inner \u2102 a b = (r : \u2102)) (e \u210f \u03a6 \u03b8 : \u211d) (he : e \u2260 0) (h\u210f : \u210f \u2260 0) : fluxBorn a b e \u210f (-\u03a6) (-\u03b8) = fluxBorn a b e \u210f \u03a6 \u03b8 \u2227 (fluxBorn a b e \u210f \u03a6 \u03b8 - 1 / 2) ^ 2 + (fluxBorn a b e \u210f (\u03a6 + (1 / 2) * fluxQuantumNatural (2 * e) \u210f) \u03b8 - 1 / 2) ^ 2 = (r ^ 2 / 4) * (aharonov_bohm_phase_ratio.value : \u211d) \u2227 TestablePrediction.isConsistent (alpha := AharonovBohmTest)",
+      "hash": "e06a0a239b2a2d73",
+      "length": 492,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean::ab_vis_s1000_four_point_partial_visibility_cycle_and_tilted_quadrature_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean",
+      "line": 428,
+      "name": "ab_vis_s1000_four_point_partial_visibility_cycle_and_tilted_quadrature_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem ab_vis_s1000_four_point_partial_visibility_cycle_and_tilted_quadrature_matches_derived (a b : E) (ha : \u2016a\u2016 = 1) (hb : \u2016b\u2016 = 1) (r : \u211d) (hab : inner \u2102 a b = (r : \u2102)) (e \u210f \u03a6 \u03b8 : \u211d) (he : e \u2260 0) (h\u210f : \u210f \u2260 0) : fluxBorn a b e \u210f \u03a6 \u03b8 + fluxBorn a b e \u210f (\u03a6 + (1 / 2) * fluxQuantumNatural (2 * e) \u210f) \u03b8 + fluxBorn a b e \u210f (\u03a6 + fluxQuantumNatural (2 * e) \u210f) \u03b8 + fluxBorn a b e \u210f (\u03a6 + (3 / 2) * fluxQuantumNatural (2 * e) \u210f) \u03b8 = 2 * (aharonov_bohm_phase_ratio.value : \u211d) \u2227 (fluxBorn referenceRecord (til",
+      "hash": "7ea319f444e9764d",
+      "length": 983,
       "truncated": true,
       "reached_body": true
     },
@@ -253647,6 +254175,28 @@
       "signature": "theorem ghz_bip_w18_cut_ensemble_headroom_and_setting_b_margin_matches_derived {J : Type*} [Fintype J] (cuts : J \u2192 GHZBipartitionMap.NontrivialCut 6) (weight : J \u2192 \u211d) (x : \u2200 j, GHZBipartitionMap.LeftSpace (cuts j).val) (y : \u2200 j, GHZBipartitionMap.RightSpace (cuts j).val) (hweight : \u2200 j, 0 \u2264 weight j) (hsum : \u2211 j, weight j = 1) (hx : \u2200 j, \u2016x j\u2016 = 1) (hy : \u2200 j, \u2016y j\u2016 = 1) : (359 / 1000 : \u211d) \u2264 (qdPhotonicBranchingFidelityA.value : \u211d) - GHZFidelityWitness.ensembleFidelity (GHZBipartitionMap.ghz 6) w",
       "hash": "2c8876bcb3d656b7",
       "length": 1080,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean::ghz_bip_w22_three_vs_six_qubit_self_and_branch_fidelities_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean",
+      "line": 337,
+      "name": "ghz_bip_w22_three_vs_six_qubit_self_and_branch_fidelities_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem ghz_bip_w22_three_vs_six_qubit_self_and_branch_fidelities_matches_derived (S : GHZBipartitionMap.NontrivialCut 6) : GHZFidelityWitness.pureFidelity (GHZBipartitionMap.ghz 3) (GHZBipartitionMap.ghz 3) = GHZFidelityWitness.pureFidelity (GHZBipartitionMap.ghz 6) (GHZBipartitionMap.ghz 6) \u2227 GHZFidelityWitness.pureFidelity (GHZBipartitionMap.ghz 6) (GHZBipartitionMap.cutProduct S.val (GHZBipartitionMap.branches {k // k \u2208 S.val} 0) (GHZBipartitionMap.branches {k // k \u2209 S.val} 0)) - GHZFidelity",
+      "hash": "003e296c2436766f",
+      "length": 1131,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean::ghz_bip_w22_cut_product_ceiling_and_setting_ab_mean_excess_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean",
+      "line": 376,
+      "name": "ghz_bip_w22_cut_product_ceiling_and_setting_ab_mean_excess_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem ghz_bip_w22_cut_product_ceiling_and_setting_ab_mean_excess_matches_derived (S : GHZBipartitionMap.NontrivialCut 6) (x : GHZBipartitionMap.LeftSpace S.val) (y : GHZBipartitionMap.RightSpace S.val) (hx : \u2016x\u2016 = 1) (hy : \u2016y\u2016 = 1) : GHZFidelityWitness.pureFidelity (GHZBipartitionMap.ghz 6) (GHZBipartitionMap.cutProduct S.val x y) \u2264 1 / 2 \u2227 (281 / 1000 : \u211d) \u2264 ((qdPhotonicBranchingFidelityA.value : \u211d) + (qdPhotonicBranchingFidelityB.value : \u211d)) / 2 - GHZFidelityWitness.pureFidelity (GHZBipartit",
+      "hash": "8a1d7a2a64c82d15",
+      "length": 805,
       "truncated": true,
       "reached_body": true
     },
@@ -255509,6 +256059,28 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean::qd_att_w22_ideal_vs_unfair_half_and_fair_half_accept_five_gaps_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean",
+      "line": 542,
+      "name": "qd_att_w22_ideal_vs_unfair_half_and_fair_half_accept_five_gaps_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem qd_att_w22_ideal_vs_unfair_half_and_fair_half_accept_five_gaps_matches_derived : acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure (density targetB targetB_norm)) - acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) = 461 / 1024 \u2227 acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure (density targetB targetB_norm)) - acceptFive ((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity) = 793129 / ",
+      "hash": "3bbcbd369d70e42b",
+      "length": 1042,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean::qd_att_w22_fair_retention_invariance_and_half_biased_retention_gap_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean",
+      "line": 576,
+      "name": "qd_att_w22_fair_retention_invariance_and_half_biased_retention_gap_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem qd_att_w22_fair_retention_invariance_and_half_biased_retention_gap_matches_derived (\u03c1 : MState (Fin 6 \u2192 Bool)) : retention (targetPOVM targetB targetB_norm) \u03c1 fairHalf - retention (targetPOVM targetB targetB_norm) halfDensity biasedRetention = 9 / 200 \u2227 retention (targetPOVM targetB targetB_norm) (intervalEnsemble (qdPhotonicBranchingFidelityB.value : \u211d) qd_den_w7_centerMem).toDensity biasedRetention - retention (targetPOVM targetB targetB_norm) \u03c1 fairHalf = 13567 / 100000 \u2227 retention (t",
+      "hash": "f30675f4353a6b47",
+      "length": 886,
+      "truncated": true,
+      "reached_body": true
+    },
     "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean::halfAngles": {
       "file": "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
       "line": 43,
@@ -255847,6 +256419,28 @@
       "signature": "theorem qd_bis_w18_biseparable_ceiling_margin_and_setting_a_headroom_matches_derived {J : Type*} [Fintype J] (cuts : J \u2192 NontrivialCut 6) (weight : J \u2192 \u211d) (x : \u2200 j, LeftSpace (cuts j).val) (y : \u2200 j, RightSpace (cuts j).val) (hweight : \u2200 j, 0 \u2264 weight j) (hsum : \u2211 j, weight j = 1) (hx : \u2200 j, \u2016x j\u2016 = 1) (hy : \u2200 j, \u2016y j\u2016 = 1) : GHZFidelityWitness.ensembleFidelity targetB weight (fun j => cutProduct (cuts j).val (x j) (y j)) \u2264 cutCeiling \u2227 (3 - Real.sqrt 5) / 8 \u2264 1 - GHZFidelityWitness.ensembleFidel",
       "hash": "1c152687f6342fb3",
       "length": 814,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean::qd_bis_w22_mixed_state_fidelity_span_and_midpoint_identity_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
+      "line": 504,
+      "name": "qd_bis_w22_mixed_state_fidelity_span_and_midpoint_identity_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem qd_bis_w22_mixed_state_fidelity_span_and_midpoint_identity_matches_derived : GHZFidelityWitness.pureFidelity targetB (mixedState 0) - GHZFidelityWitness.pureFidelity targetB (mixedState 1) = (1 + Real.sqrt 5) / 8 \u2227 GHZFidelityWitness.ensembleFidelity targetB (fun _ : Fin 2 => (1 / 2 : \u211d)) mixedState - GHZFidelityWitness.pureFidelity targetB (mixedState 1) = (1 + Real.sqrt 5) / 16 \u2227 cutCeiling - GHZFidelityWitness.ensembleFidelity targetB (fun _ : Fin 2 => (1 / 2 : \u211d)) mixedState = (1 + R",
+      "hash": "d29a59261a21ebcc",
+      "length": 674,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean::qd_bis_w22_all_cut_product_gap_and_zero_product_excess_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
+      "line": 536,
+      "name": "qd_bis_w22_all_cut_product_gap_and_zero_product_excess_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem qd_bis_w22_all_cut_product_gap_and_zero_product_excess_matches_derived (S : NontrivialCut 6) (x : LeftSpace S.val) (y : RightSpace S.val) (hx : \u2016x\u2016 = 1) (hy : \u2016y\u2016 = 1) : GHZFidelityWitness.pureFidelity targetB (cutProduct S.val x y) - GHZFidelityWitness.pureFidelity targetB (zeroVector (Fin 6)) \u2264 (1 + Real.sqrt 5) / 8 \u2227 (qdPhotonicBranchingFidelityB.value : \u211d) - GHZFidelityWitness.pureFidelity targetB (zeroVector (Fin 6)) = 203 / 1000 \u2227 (qdPhotonicBranchingFidelityA.value : \u211d) - GHZFidel",
+      "hash": "2c0bd9c84a998717",
+      "length": 720,
       "truncated": true,
       "reached_body": true
     },
@@ -256389,6 +256983,28 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean::qd_br_w22_cut_ceiling_quadratic_and_product_fidelity_difference_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean",
+      "line": 562,
+      "name": "qd_br_w22_cut_ceiling_quadratic_and_product_fidelity_difference_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem qd_br_w22_cut_ceiling_quadratic_and_product_fidelity_difference_matches_derived : 8 * cutCeiling ^ 2 - 10 * cutCeiling + 5 / 2 = 0 \u2227 GHZFidelityWitness.pureFidelity targetB (productState 0) - GHZFidelityWitness.pureFidelity targetB (productState 1) = cutCeiling \u2227 GHZFidelityWitness.pureFidelity targetB targetB - GHZFidelityWitness.pureFidelity targetB (productState 0) = (3 - Real.sqrt 5) / 8 \u2227 qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : \u211d) (707 / 1000)) \u2227 TestableP",
+      "hash": "a2b58d6f20dabaf4",
+      "length": 560,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean::qd_br_w22_interval_midpoint_mixture_weights_and_crossed_span_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean",
+      "line": 589,
+      "name": "qd_br_w22_interval_midpoint_mixture_weights_and_crossed_span_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem qd_br_w22_interval_midpoint_mixture_weights_and_crossed_span_matches_derived : mixtureWeight ((qdPhotonicBranchingFidelityB.value : \u211d) - qdPhotonicBranchingFidelityB.uncertainty) 0 + mixtureWeight ((qdPhotonicBranchingFidelityB.value : \u211d) + qdPhotonicBranchingFidelityB.uncertainty) 0 = 2 * mixtureWeight (qdPhotonicBranchingFidelityB.value : \u211d) 0 \u2227 mixtureWeight ((qdPhotonicBranchingFidelityB.value : \u211d) - qdPhotonicBranchingFidelityB.uncertainty) 1 + mixtureWeight ((qdPhotonicBranchingFid",
+      "hash": "cd3c572b02afe94a",
+      "length": 1014,
+      "truncated": true,
+      "reached_body": true
+    },
     "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean::cutEnsemble_acceptance_bound": {
       "file": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
       "line": 46,
@@ -256719,6 +257335,28 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean::qd_den_w22_ideal_vs_heterogeneous_witness_span_and_midpoint_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+      "line": 522,
+      "name": "qd_den_w22_ideal_vs_heterogeneous_witness_span_and_midpoint_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem qd_den_w22_ideal_vs_heterogeneous_witness_span_and_midpoint_matches_derived : \u27eawitness targetB targetB_norm cutCeiling, heterogeneousEnsemble.toDensity.M\u27eb - \u27eawitness targetB targetB_norm cutCeiling, (density targetB targetB_norm).M\u27eb = (7 - Real.sqrt 5) / 16 \u2227 \u27eawitness targetB targetB_norm cutCeiling, (density (productState 1) (productState_norm 1)).M\u27eb - \u27eawitness targetB targetB_norm cutCeiling, heterogeneousEnsemble.toDensity.M\u27eb = (9 + Real.sqrt 5) / 16 \u2227 \u27eawitness targetB targetB_norm cu",
+      "hash": "d138e637c100a415",
+      "length": 801,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean::qd_den_w22_center_vs_ideal_witness_offset_and_crossed_gap_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+      "line": 554,
+      "name": "qd_den_w22_center_vs_ideal_witness_offset_and_crossed_gap_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem qd_den_w22_center_vs_ideal_witness_offset_and_crossed_gap_matches_derived : \u27eawitness targetB targetB_norm cutCeiling, (intervalEnsemble (qdPhotonicBranchingFidelityB.value : \u211d) qd_den_w7_centerMem).toDensity.M\u27eb - \u27eawitness targetB targetB_norm cutCeiling, (density targetB targetB_norm).M\u27eb = 297 / 1000 \u2227 \u27eawitness targetB targetB_norm cutCeiling, (density (productState 1) (productState_norm 1)).M\u27eb - \u27eawitness targetB targetB_norm cutCeiling, (intervalEnsemble (qdPhotonicBranchingFidelityB.va",
+      "hash": "6866ff0d9de394e2",
+      "length": 1169,
+      "truncated": true,
+      "reached_body": true
+    },
     "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean::onePercent": {
       "file": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
       "line": 43,
@@ -256969,6 +257607,28 @@
       "signature": "theorem qd_ro_w18_interval_biased_retention_band_and_center_matches_derived : (\u2200 f \u2208 qdPhotonicBranchingFidelityB.interval, \u2200 hf : f \u2208 qdPhotonicBranchingFidelityB.interval, retention (targetPOVM targetB targetB_norm) (intervalEnsemble f hf).toDensity biasedRetention = 1 / 100 + (89 / 100) * f \u2227 (63211 / 100000 : \u211d) \u2264 retention (targetPOVM targetB targetB_norm) (intervalEnsemble f hf).toDensity biasedRetention \u2227 retention (targetPOVM targetB targetB_norm) (intervalEnsemble f hf).toDensity biased",
       "hash": "477ccd8d2737c5a0",
       "length": 851,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean::qd_ro_w22_center_confused_readout_vs_endpoints_and_sum_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
+      "line": 515,
+      "name": "qd_ro_w22_center_confused_readout_vs_endpoints_and_sum_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem qd_ro_w22_center_confused_readout_vs_endpoints_and_sum_matches_derived : yesProbability (confused (targetPOVM targetB targetB_norm) onePercent) (density targetB targetB_norm) - yesProbability (confused (targetPOVM targetB targetB_norm) onePercent) (intervalEnsemble (qdPhotonicBranchingFidelityB.value : \u211d) qd_den_w7_centerMem).toDensity = 14553 / 50000 \u2227 yesProbability (confused (targetPOVM targetB targetB_norm) onePercent) (intervalEnsemble (qdPhotonicBranchingFidelityB.value : \u211d) qd_den",
+      "hash": "7bb30684c12f9bb4",
+      "length": 1374,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean::qd_ro_w22_boundary_vs_heterogeneous_biased_retention_gap_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
+      "line": 572,
+      "name": "qd_ro_w22_boundary_vs_heterogeneous_biased_retention_gap_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem qd_ro_w22_boundary_vs_heterogeneous_biased_retention_gap_matches_derived : retention (targetPOVM targetB targetB_norm) boundaryDensity biasedRetention - retention (targetPOVM targetB targetB_norm) heterogeneousEnsemble.toDensity biasedRetention = (89 + 89 * Real.sqrt 5) / 1600 \u2227 retention (targetPOVM targetB targetB_norm) boundaryDensity biasedRetention - retention (targetPOVM targetB targetB_norm) (intervalEnsemble (qdPhotonicBranchingFidelityB.value : \u211d) qd_den_w7_centerMem).toDensity ",
+      "hash": "0cbd35d9b9d89651",
+      "length": 885,
       "truncated": true,
       "reached_body": true
     },
@@ -257255,6 +257915,28 @@
       "signature": "theorem qd_rep_w18_flipped_target_all_trials_zero_and_center_single_step_matches_derived : (\u2200 m : \u2115, allSuccess ((targetPOVM targetB targetB_norm).measure (density flippedTarget flippedTarget_norm)) (m + 1) = 0) \u2227 allSuccess ((targetPOVM targetB targetB_norm).measure (intervalEnsemble (qdPhotonicBranchingFidelityB.value : \u211d) qd_den_w7_centerMem).toDensity) 1 = 703 / 1000 \u2227 allSuccess ((targetPOVM targetB targetB_norm).measure (intervalEnsemble (qdPhotonicBranchingFidelityB.value : \u211d) qd_den_w7_c",
       "hash": "fec0a683ee14019a",
       "length": 930,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean::qd_rep_w22_boundary_one_and_two_trial_closed_form_and_decay_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean",
+      "line": 507,
+      "name": "qd_rep_w22_boundary_one_and_two_trial_closed_form_and_decay_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem qd_rep_w22_boundary_one_and_two_trial_closed_form_and_decay_matches_derived : allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 1 = (5 + Real.sqrt 5) / 8 \u2227 allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 2 = (15 + 5 * Real.sqrt 5) / 32 \u2227 allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 1 - allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 2 = (5 - Real.sqrt 5) / 32 \u2227 qdPhotonicBranchingFidelityB.consis",
+      "hash": "1927fe743e62aec5",
+      "length": 620,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean::qd_rep_w22_ideal_vs_high_power_three_trial_and_cumulative_drop_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean",
+      "line": 533,
+      "name": "qd_rep_w22_ideal_vs_high_power_three_trial_and_cumulative_drop_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem qd_rep_w22_ideal_vs_high_power_three_trial_and_cumulative_drop_matches_derived : allSuccess ((targetPOVM targetB targetB_norm).measure highPowerDensity) 3 = 970299 / 1000000 \u2227 allSuccess ((targetPOVM targetB targetB_norm).measure (density targetB targetB_norm)) 3 - allSuccess ((targetPOVM targetB targetB_norm).measure highPowerDensity) 3 = 29701 / 1000000 \u2227 allSuccess ((targetPOVM targetB targetB_norm).measure highPowerDensity) 2 - allSuccess ((targetPOVM targetB targetB_norm).measure hi",
+      "hash": "15673beb799f8cfd",
+      "length": 692,
       "truncated": true,
       "reached_body": true
     },
@@ -257794,6 +258476,28 @@
       "signature": "theorem qd_w18_settingA_headroom_and_pointer_coherence_tight_enclosures_matches_derived : (\u2200 a \u2208 qdPhotonicBranchingFidelityA.interval, 139 / 1000 \u2264 1 - a \u2227 1 - a \u2264 143 / 1000 \u2227 (1 - a) + (a - \u2016GHZFidelityWitness.halfAmplitude\u2016 ^ 2) = \u2016GHZFidelityWitness.halfAmplitude\u2016 ^ 2) \u2227 ((qdPhotonicBranchingFidelityA.value : \u211d) + (qdPhotonicBranchingFidelityB.value : \u211d)) / 2 = 781 / 1000 \u2227 qdPhotonicPointerCoherenceA.consistentWith (Set.Icc (-3 / 1000 : \u211d) (5 / 1000)) \u2227 qdPhotonicPointerCoherenceB.consiste",
       "hash": "2993807eb4beea47",
       "length": 544,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean::qd_w22_broadcast_plateau_double_and_settingB_headroom_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "line": 740,
+      "name": "qd_w22_broadcast_plateau_double_and_settingB_headroom_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem qd_w22_broadcast_plateau_double_and_settingB_headroom_matches_derived : 2 * QuantumDarwinism.fragmentMutualInfo QuantumDarwinism.broadcastQubitSetup {0} = QuantumDarwinism.fragmentMutualInfo QuantumDarwinism.broadcastQubitSetup Finset.univ \u2227 (QuantumDarwinism.redundancy QuantumDarwinism.broadcastQubitSetup (1 / 2) : \u211d) * QuantumDarwinism.minSufficientFraction QuantumDarwinism.broadcastQubitSetup (1 / 2) = 1 \u2227 (\u2200 b \u2208 qdPhotonicBranchingFidelityB.interval, 293 / 1000 \u2264 1 - b \u2227 1 - b \u2264 301 ",
+      "hash": "97972404478bc9c0",
+      "length": 763,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean::qd_w22_fidelity_coherence_tradeoff_and_interval_sums_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "line": 771,
+      "name": "qd_w22_fidelity_coherence_tradeoff_and_interval_sums_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem qd_w22_fidelity_coherence_tradeoff_and_interval_sums_matches_derived : (\u2200 a \u2208 qdPhotonicBranchingFidelityA.interval, \u2200 b \u2208 qdPhotonicBranchingFidelityB.interval, 1556 / 1000 \u2264 a + b \u2227 a + b \u2264 1568 / 1000 \u2227 (a - \u2016GHZFidelityWitness.halfAmplitude\u2016 ^ 2) - (b - \u2016GHZFidelityWitness.halfAmplitude\u2016 ^ 2) = a - b) \u2227 (\u2200 cA \u2208 qdPhotonicPointerCoherenceA.interval, \u2200 cB \u2208 qdPhotonicPointerCoherenceB.interval, 11 / 1000 \u2264 cA + cB \u2227 cA + cB \u2264 31 / 1000) \u2227 qdPhotonicPointerCoherenceA.consistentWith (Set",
+      "hash": "44191a62318875c2",
+      "length": 615,
       "truncated": true,
       "reached_body": true
     },

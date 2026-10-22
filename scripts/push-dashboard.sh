@@ -417,12 +417,12 @@ try:
         except Exception:
             pass
     # files_with/files_total power the derived pill's micro-meter and the
-    # modal's campaign waffle map; cap raised 40 -> 200 so the modal's
-    # per-file grouping sees every theorem (59 x ~90 B is ~5 KB, well
-    # within the sync budget).
+    # modal's campaign waffle map; ship the full _ditems list (no [:200] cap)
+    # so the modal's waffle map, per-domain reach bars, and per-file ledger
+    # see every *_matches_derived theorem across all 138 validation files.
     _dfiles_with = len(set(_it['file'] for _it in _ditems))
     sorry_db['derived_bounds'] = {
-        'count': len(_ditems), 'items': _ditems[:200],
+        'count': len(_ditems), 'items': _ditems,
         'files_with': _dfiles_with, 'files_total': _dfiles_total,
     }
 except Exception:

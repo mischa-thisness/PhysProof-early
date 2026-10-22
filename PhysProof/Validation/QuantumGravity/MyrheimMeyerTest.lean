@@ -1050,4 +1050,61 @@ theorem mm_s996_expected_two_chains_difference_and_dim4_relative_uncertainty_mat
 assert_pure_kernel mm_s996_step_factor_deficit_from_one_third_and_reciprocal_ratios_matches_derived
 assert_pure_kernel mm_s996_expected_two_chains_difference_and_dim4_relative_uncertainty_matches_derived
 
+/-- **Derived expected two-chain quadratic scale-rescaling and step-factor telescoping identity.**
+    Proves that for every dimension `d : ℕ` and sprinkling cardinality `n : ℚ`, doubling or
+    tripling `n` scales the expected 2-chain count by `4` and `9` respectively
+    (`⟨C₂⟩_d(2n) = 4 ⟨C₂⟩_d(n)` and `⟨C₂⟩_d(3n) = 9 ⟨C₂⟩_d(n)`), verifies the exact telescoping
+    products `g(2) g(3) = f(4) / f(2) = 1 / 15` and `g(2) g(3) g(4) = f(5) / f(2) = 1 / 56`,
+    and confirms `4 * mm_ratio_dim2.value = 1` alongside `MMRatioDim2Test` consistency. -/
+theorem mm_s1000_expected_two_chains_scale_doubling_and_step_factor_telescoping_matches_derived :
+    (∀ (d : ℕ) (n : ℚ),
+      mm_w5_expectedTwoChains d (2 * n) = 4 * mm_w5_expectedTwoChains d n ∧
+      mm_w5_expectedTwoChains d (3 * n) = 9 * mm_w5_expectedTwoChains d n) ∧
+    mm_w5_stepFactor 2 * mm_w5_stepFactor 3 = mmRatio 4 / mmRatio 2 ∧
+    mm_w5_stepFactor 2 * mm_w5_stepFactor 3 * mm_w5_stepFactor 4 = mmRatio 5 / mmRatio 2 ∧
+    4 * mm_ratio_dim2.value = 1 ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim2Test) := by
+  refine ⟨?_,
+          by norm_num [mm_w5_stepFactor, mmRatio_two, mmRatio_four],
+          by norm_num [mm_w5_stepFactor, mmRatio_two, mmRatio_five_eq],
+          by norm_num [mm_ratio_dim2],
+          mmRatioDim2Test_consistent⟩
+  intro d n
+  refine ⟨?_, ?_⟩
+  · unfold mm_w5_expectedTwoChains
+    ring
+  · unfold mm_w5_expectedTwoChains
+    ring
+
+/-- **Derived reciprocal ordering-fraction cumulative sum and squared dimension-interval lock.**
+    Proves that the cumulative sums of reciprocal Myrheim–Meyer ordering fractions across
+    `d = 2..4` and `d = 2..5` evaluate to `4 + 16 + 60 = 80` and `80 + 224 = 304`, confirms
+    `(1 / mmRatio 4) * mm_ratio_dim4.value = 1`, and encloses the squared inferred dimension
+    `d_val ^ 2` inside `[49/4, 81/4]` for every `d_val ∈ mm_dim_inferred_from_ratio.interval`,
+    alongside `MMRatioDim4Test` and `MMDimInferredTest` consistency. -/
+theorem mm_s1000_harmonic_reciprocal_sum_and_dim4_inferred_margin_matches_derived :
+    1 / mmRatio 2 + 1 / mmRatio 3 + 1 / mmRatio 4 = 80 ∧
+    1 / mmRatio 2 + 1 / mmRatio 3 + 1 / mmRatio 4 + 1 / mmRatio 5 = 304 ∧
+    (1 / mmRatio 4) * mm_ratio_dim4.value = 1 ∧
+    (∀ d_val ∈ mm_dim_inferred_from_ratio.interval,
+      d_val ^ 2 ∈ Set.Icc (49 / 4 : ℝ) (81 / 4)) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim4Test) ∧
+    TestablePrediction.isConsistent (alpha := MMDimInferredTest) := by
+  refine ⟨by norm_num [mmRatio_two, mmRatio_three, mmRatio_four],
+          by norm_num [mmRatio_two, mmRatio_three, mmRatio_four, mmRatio_five_eq],
+          by norm_num [mmRatio_four, mm_ratio_dim4],
+          ?_, mmRatioDim4Test_consistent, mmDimInferredTest_consistent⟩
+  intro d_val hd
+  rw [Measurement.interval, Set.mem_Icc] at hd
+  rw [Set.mem_Icc]
+  simp only [mm_dim_inferred_from_ratio] at hd
+  push_cast at hd
+  exact ⟨by nlinarith [hd.1, hd.2], by nlinarith [hd.1, hd.2]⟩
+
+#check mm_s1000_expected_two_chains_scale_doubling_and_step_factor_telescoping_matches_derived
+#check mm_s1000_harmonic_reciprocal_sum_and_dim4_inferred_margin_matches_derived
+assert_pure_kernel mm_s1000_expected_two_chains_scale_doubling_and_step_factor_telescoping_matches_derived
+assert_pure_kernel mm_s1000_harmonic_reciprocal_sum_and_dim4_inferred_margin_matches_derived
+
 end PhysProof
+

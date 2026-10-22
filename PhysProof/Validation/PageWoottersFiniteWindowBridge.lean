@@ -269,6 +269,56 @@ theorem pw_win_w18_short_window_second_clock_branch_conditional_and_total_sum_ma
     ring
   · linarith [h00, short_window_masses.1, h10, h11]
 
+/-- Derived length-256 tightened conditional (1/120), joint (9/8192), and clock (1/1024) error
+    bounds, clock marginal lower bound 255/1024, and 5-period exact average recovery. -/
+theorem pw_win_w22_length256_tightened_bounds_and_five_periods_matches_derived
+    (a δ : ℝ) (b j : Fin 2) :
+    255 / 1024 ≤ windowClock a 256 δ b ∧
+    |windowConditional a 256 δ b j - conditional δ b j| ≤ 1 / 120 ∧
+    |windowJoint a 256 δ (b, j) - averagedJoint δ (b, j)| ≤ 9 / 8192 ∧
+    |windowClock a 256 δ b - 1 / 4| ≤ 1 / 1024 ∧
+    windowJoint a (10 * Real.pi) δ (b, j) = averagedJoint δ (b, j) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · have h := (windowClock_lower a 256 δ b (by norm_num)).2
+    norm_num at h
+    exact h
+  · have h := windowConditional_error a 256 δ b j (by norm_num)
+    norm_num at h
+    exact h
+  · have h := windowJoint_error a 256 δ b j (by norm_num)
+    norm_num at h
+    exact h
+  · have h := windowClock_error a 256 δ b (by norm_num)
+    norm_num at h
+    exact h
+  · simpa only [Nat.cast_ofNat, show (5 : ℝ) * (2 * Real.pi) = 10 * Real.pi by ring] using
+      full_periods_exact a δ 5 (by norm_num) b j
+
+/-- Derived short-window [0, π/4] conditional branch biases on both clock branches,
+    cross-branch joint probability sums (3/8 and 1/8), and clock-branch asymmetry 1/π. -/
+theorem pw_win_w22_short_window_conditional_bias_and_cross_branch_sums_matches_derived :
+    windowConditional 0 (Real.pi / 4) 0 0 1 -
+      windowConditional 0 (Real.pi / 4) 0 0 0 = (2 * Real.pi + 8) / (4 * Real.pi + 8) ∧
+    windowConditional 0 (Real.pi / 4) 0 1 0 -
+      windowConditional 0 (Real.pi / 4) 0 1 1 = (2 * Real.pi - 8) / (4 * Real.pi - 8) ∧
+    windowJoint 0 (Real.pi / 4) 0 (0, 1) +
+      windowJoint 0 (Real.pi / 4) 0 (1, 0) = 3 / 8 ∧
+    windowJoint 0 (Real.pi / 4) 0 (0, 0) +
+      windowJoint 0 (Real.pi / 4) 0 (1, 1) = 1 / 8 ∧
+    windowClock 0 (Real.pi / 4) 0 0 - windowClock 0 (Real.pi / 4) 0 1 = 1 / Real.pi := by
+  have h991 := pw_win_s991_short_window_complement_conditional_and_second_branch_matches_derived
+  have hw18 := pw_win_w18_short_window_second_clock_branch_conditional_and_total_sum_matches_derived
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [short_window_control.2.2.1, h991.1]
+    ring
+  · rw [hw18.1, hw18.2.1]
+    ring
+  · linarith [short_window_masses.1, h991.2.2.1]
+  · linarith [(pw_win_s987_single_period_exact_and_short_complement_matches_derived 0 0 0 0).2.1,
+      h991.2.2.2]
+  · rw [short_window_masses.2.1, short_window_masses.2.2]
+    ring
+
 #check length32_certificate
 #check short_window_control
 #check pw_finite_window_length32_matches_derived
@@ -281,6 +331,8 @@ theorem pw_win_w18_short_window_second_clock_branch_conditional_and_total_sum_ma
 #check pw_win_s991_length64_tightened_bounds_and_three_periods_matches_derived
 #check pw_win_w18_length128_tightened_bounds_and_four_periods_matches_derived
 #check pw_win_w18_short_window_second_clock_branch_conditional_and_total_sum_matches_derived
+#check pw_win_w22_length256_tightened_bounds_and_five_periods_matches_derived
+#check pw_win_w22_short_window_conditional_bias_and_cross_branch_sums_matches_derived
 assert_pure_kernel length32_certificate
 assert_pure_kernel two_periods_exact
 assert_pure_kernel short_window_masses
@@ -295,5 +347,7 @@ assert_pure_kernel pw_win_s991_short_window_complement_conditional_and_second_br
 assert_pure_kernel pw_win_s991_length64_tightened_bounds_and_three_periods_matches_derived
 assert_pure_kernel pw_win_w18_length128_tightened_bounds_and_four_periods_matches_derived
 assert_pure_kernel pw_win_w18_short_window_second_clock_branch_conditional_and_total_sum_matches_derived
+assert_pure_kernel pw_win_w22_length256_tightened_bounds_and_five_periods_matches_derived
+assert_pure_kernel pw_win_w22_short_window_conditional_bias_and_cross_branch_sums_matches_derived
 
 end PhysProof.Validation.PageWoottersFiniteWindowBridge

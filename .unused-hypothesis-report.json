@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T14:44:12.247795+00:00",
+  "generated": "2026-10-22T15:53:09.490479+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -539,6 +539,19 @@
       "proof_preview": "by   obtain \u27e8hp, hTeq\u27e9 := hguard   show s.eraseRate \u2264 landauerCeiling P T l   rw [hTeq, hp] at hlandauer   have hden : (0 : \u211d) < (1380649 : \u211d) / 10 ^ 29 * T * l"
     },
     {
+      "name": "ab_int_s1000_simultaneous_flux_and_bias_inversion_and_quadrature_sum_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean",
+      "line": 321,
+      "unused": [
+        "he",
+        "h\u210f"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "AharonovBohmTest) := by   have hneg : (e / \u210f) * (-\u03a6) - (-\u03b8) = -((e / \u210f) * \u03a6 - \u03b8) := by ring   have hhalf :       (e / \u210f) * (\u03a6 + (1 / 2) * fluxQuantumNatural (2 "
+    },
+    {
       "name": "ab_int_s992_half_fluxon_quadrature_and_common_bias_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean",
       "line": 190,
@@ -615,6 +628,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [fluxQuantumNatural]   field_simp"
+    },
+    {
+      "name": "ab_vis_s1000_partial_visibility_quadrature_sum_and_sign_inversion_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean",
+      "line": 399,
+      "unused": [
+        "he",
+        "h\u210f"
+      ],
+      "total_hypotheses": 10,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "AharonovBohmTest) := by   have hneg : (e / \u210f) * (-\u03a6) - (-\u03b8) = -((e / \u210f) * \u03a6 - \u03b8) := by ring   have hhalf :       (e / \u210f) * (\u03a6 + (1 / 2) * fluxQuantumNatural (2 "
     },
     {
       "name": "ab_vis_s992_half_fluxon_biased_extremum_and_splitter_norm_matches_derived",
@@ -5456,10 +5482,10 @@
     }
   ],
   "stats": {
-    "total_findings": 442,
+    "total_findings": 444,
     "findings_with_3plus": 22,
     "high_confidence": 15,
-    "low_confidence": 427,
+    "low_confidence": 429,
     "high_confidence_3plus": 3
   }
 }

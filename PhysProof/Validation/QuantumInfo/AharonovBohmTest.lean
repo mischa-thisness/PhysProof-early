@@ -457,4 +457,61 @@ theorem ab_test_s996_shapiro_josephson_product_and_relative_precision_matches_de
 assert_pure_kernel ab_test_s996_fluxon_difference_linearity_and_sign_inversion_matches_derived
 assert_pure_kernel ab_test_s996_shapiro_josephson_product_and_relative_precision_matches_derived
 
+/-- **Derived multi-fluxon phase additivity, flux-negation oddness, and zero-flux calibration.**
+    Proves that for any integer fluxon counts `m n : ℤ` and non-zero `e ℏ : ℝ`, the normalized
+    electron Aharonov–Bohm phase is additive under `m + n`, odd under flux reversal `n ↦ -n`,
+    and vanishes at `n = 0`, scaled by `aharonov_bohm_phase_ratio.value = 1`, alongside
+    `AharonovBohmTest` consistency. -/
+theorem ab_test_s1000_fluxon_scaling_additivity_and_negation_symmetry_matches_derived
+    (m n : ℤ) (e ℏ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    ((e / ℏ) * (((m + n : ℤ) : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi =
+      (((e / ℏ) * ((m : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi +
+        ((e / ℏ) * ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi) *
+        (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    ((e / ℏ) * (((-n : ℤ) : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi =
+      -(((e / ℏ) * ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi) *
+        (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    ((e / ℏ) * (((0 : ℤ) : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi = 0 ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+  refine ⟨?_, ?_, by simp, aharonovBohmTest_consistent⟩
+  · rw [ab_phase_n_fluxons (m + n) e ℏ he hℏ, ab_phase_n_fluxons m e ℏ he hℏ,
+      ab_phase_n_fluxons n e ℏ he hℏ, aharonov_bohm_phase_ratio_value]
+    push_cast
+    field_simp
+  · rw [ab_phase_n_fluxons (-n) e ℏ he hℏ, ab_phase_n_fluxons n e ℏ he hℏ,
+      aharonov_bohm_phase_ratio_value]
+    push_cast
+    field_simp
+
+/-- **Derived Shapiro-to-fluxon linear cancellation and symmetric theoretical-bound safety margins.**
+    Proves that `shapiroStepMicroVolt - 10 * fluxQuantumFemtoWeber = 0`, evaluates the exact lower
+    and upper safety margins `(μ - σ) - 0.9 = 7/100` and `1.1 - (μ + σ) = 7/100` of Tonomura's 1σ
+    interval inside `[0.9, 1.1]`, and confirms `|v - 1| ≤ 3/100` for every
+    `v ∈ aharonov_bohm_phase_ratio.interval`, alongside `AharonovBohmTest` consistency. -/
+theorem ab_test_s1000_von_klitzing_flux_quantum_product_and_interval_margins_matches_derived :
+    shapiroStepMicroVolt - 10 * fluxQuantumFemtoWeber = 0 ∧
+    ((aharonov_bohm_phase_ratio.value : ℝ) - aharonov_bohm_phase_ratio.uncertainty) - 9 / 10 =
+      7 / 100 ∧
+    11 / 10 - ((aharonov_bohm_phase_ratio.value : ℝ) + aharonov_bohm_phase_ratio.uncertainty) =
+      7 / 100 ∧
+    (∀ v ∈ aharonov_bohm_phase_ratio.interval, |v - 1| ≤ 3 / 100) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  refine ⟨by unfold shapiroStepMicroVolt; ring,
+          by simp [aharonov_bohm_phase_ratio]; norm_num,
+          by simp [aharonov_bohm_phase_ratio]; norm_num,
+          ?_, aharonovBohmTest_consistent⟩
+  intro v hv
+  rw [Measurement.interval, Set.mem_Icc] at hv
+  simp only [aharonov_bohm_phase_ratio] at hv
+  push_cast at hv
+  rw [abs_le]
+  exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+
+#check ab_test_s1000_fluxon_scaling_additivity_and_negation_symmetry_matches_derived
+#check ab_test_s1000_von_klitzing_flux_quantum_product_and_interval_margins_matches_derived
+assert_pure_kernel ab_test_s1000_fluxon_scaling_additivity_and_negation_symmetry_matches_derived
+assert_pure_kernel ab_test_s1000_von_klitzing_flux_quantum_product_and_interval_margins_matches_derived
+
 end PhysProof
+
