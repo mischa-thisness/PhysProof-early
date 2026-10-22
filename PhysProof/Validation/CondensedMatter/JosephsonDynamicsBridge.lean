@@ -308,6 +308,78 @@ theorem jos_dyn_s991_resonant_quarter_period_swap_and_carrier_scaling_matches_de
 #check jos_dyn_s991_polar_pythagorean_invariant_and_antiphase_matches_derived
 #check jos_dyn_s991_resonant_quarter_period_swap_and_carrier_scaling_matches_derived
 
+/-- Under uniform condensate amplitude rescaling `(r, s) ↦ (c r, c s)` (`c, r, s ≠ 0`),
+`transferCurrent` scales quadratically (`c²`) while `voltageCorrection` is strictly
+scale-invariant; under phase swap `(θ, φ) ↦ (φ, θ)`, `transferCurrent` is odd and
+`voltageCorrection` is even. -/
+theorem jos_dyn_s995_polar_amplitude_scale_invariance_and_phase_parity_matches_derived
+    (h q K c r s θ φ : ℝ) (hc : c ≠ 0) (hr : r ≠ 0) (hs : s ≠ 0) :
+    transferCurrent h K (polar (c * r) θ) (polar (c * s) φ) =
+      c ^ 2 * transferCurrent h K (polar r θ) (polar s φ) ∧
+    voltageCorrection q K (polar (c * r) θ) (polar (c * s) φ) =
+      voltageCorrection q K (polar r θ) (polar s φ) ∧
+    transferCurrent h K (polar r φ) (polar s θ) =
+      -transferCurrent h K (polar r θ) (polar s φ) ∧
+    voltageCorrection q K (polar r φ) (polar s θ) =
+      voltageCorrection q K (polar r θ) (polar s φ) := by
+  have hcr : c * r ≠ 0 := mul_ne_zero hc hr
+  have hcs : c * s ≠ 0 := mul_ne_zero hc hs
+  have hneg : θ - φ = -(φ - θ) := by ring
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [sinusoidal_current, sinusoidal_current]
+    ring
+  · unfold voltageCorrection
+    rw [polar_phase_correction q K (c * r) (c * s) θ φ hcr hcs,
+        polar_phase_correction q K r s θ φ hr hs]
+    field_simp [hc, hr, hs]
+  · rw [sinusoidal_current, sinusoidal_current, hneg, Real.sin_neg]
+    ring
+  · unfold voltageCorrection
+    rw [polar_phase_correction q K r s φ θ hr hs,
+        polar_phase_correction q K r s θ φ hr hs,
+        hneg, Real.cos_neg]
+
+/-- Half-period (`t = π`) revival of the imbalanced resonant trajectory
+`(resonant 1 2, resonant 2 1)` back to populations `(1, 4)`, zero transfer current,
+and voltage correction `-3 / 2` (despite sign inversion of the complex amplitudes),
+together with linear scaling of `transferCurrent` and `voltageCorrection` in the
+tunneling coupling `K`. -/
+theorem jos_dyn_s995_resonant_half_period_revival_and_coupling_linearity_matches_derived :
+    population (resonant 1 2 Real.pi) = 1 ∧
+    population (resonant 2 1 Real.pi) = 4 ∧
+    transferCurrent 1 1 (resonant 1 2 Real.pi) (resonant 2 1 Real.pi) = 0 ∧
+    voltageCorrection 1 1 (resonant 1 2 Real.pi) (resonant 2 1 Real.pi) = -3 / 2 ∧
+    voltageCorrection 1 1 (resonant 1 2 Real.pi) (resonant 2 1 Real.pi) =
+      voltageCorrection 1 1 (resonant 1 2 0) (resonant 2 1 0) ∧
+    (∀ h q K : ℝ, ∀ a b : ℂ,
+      transferCurrent h (2 * K) a b = 2 * transferCurrent h K a b ∧
+      voltageCorrection q (2 * K) a b = 2 * voltageCorrection q K a b) := by
+  have hr12 : resonant 1 2 Real.pi = -1 := by
+    simp [resonant, Real.cos_pi, Real.sin_pi]
+  have hr21 : resonant 2 1 Real.pi = -2 := by
+    simp [resonant, Real.cos_pi, Real.sin_pi]
+  have hvc_pi : voltageCorrection 1 1
+      (resonant 1 2 Real.pi) (resonant 2 1 Real.pi) = -3 / 2 := by
+    rw [hr12, hr21]
+    norm_num [voltageCorrection, coherence, population, normSq_apply]
+  refine ⟨?_, ?_, ?_, hvc_pi, ?_, ?_⟩
+  · rw [hr12]
+    norm_num [population, normSq_apply]
+  · rw [hr21]
+    norm_num [population, normSq_apply]
+  · rw [hr12, hr21]
+    norm_num [transferCurrent, coherence]
+  · rw [hvc_pi, populated_bare_voltage_counterexample.2.2.2]
+  · intro h q K a b
+    constructor
+    · unfold transferCurrent
+      ring
+    · unfold voltageCorrection
+      ring
+
+#check jos_dyn_s995_polar_amplitude_scale_invariance_and_phase_parity_matches_derived
+#check jos_dyn_s995_resonant_half_period_revival_and_coupling_linearity_matches_derived
+
 end PhysProof.Validation.JosephsonDynamicsBridge
 
 assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.calibrated_voltage
@@ -330,4 +402,8 @@ open PhysProof.Validation.JosephsonDynamicsBridge in
 assert_pure_kernel jos_dyn_s991_polar_pythagorean_invariant_and_antiphase_matches_derived
 open PhysProof.Validation.JosephsonDynamicsBridge in
 assert_pure_kernel jos_dyn_s991_resonant_quarter_period_swap_and_carrier_scaling_matches_derived
+open PhysProof.Validation.JosephsonDynamicsBridge in
+assert_pure_kernel jos_dyn_s995_polar_amplitude_scale_invariance_and_phase_parity_matches_derived
+open PhysProof.Validation.JosephsonDynamicsBridge in
+assert_pure_kernel jos_dyn_s995_resonant_half_period_revival_and_coupling_linearity_matches_derived
 

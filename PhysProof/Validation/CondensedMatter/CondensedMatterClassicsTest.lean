@@ -1160,6 +1160,146 @@ theorem cm_classics_s991_bcs_pippard_coherence_and_helium_ratio_matches_derived 
 assert_pure_kernel cm_classics_s991_qhe_higher_plateaus_and_conductance_ladder_matches_derived
 assert_pure_kernel cm_classics_s991_bcs_pippard_coherence_and_helium_ratio_matches_derived
 
+/-- Parallel combination `R_1 R_2 / (R_1 + R_2)` of two Hall resistances. -/
+noncomputable def cm_classics_s995_parallelHallResistance (R1 R2 : ℝ) : ℝ :=
+  (R1 * R2) / (R1 + R2)
+
+/-- Total quantized Hall conductance `G_xy(μ) + G_xy(ν)` of two parallel quantum Hall channels. -/
+noncomputable def cm_classics_s995_hallConductanceSum (μ ν : ℕ) : ℝ :=
+  cm_classics_s991_hallConductance μ + cm_classics_s991_hallConductance ν
+
+/-- Pippard–Tinkham dirty-limit effective superconducting coherence length
+    `ξ_eff = 1 / (1 / ξ_0 + 1 / ℓ)` for clean BCS coherence length `ξ_0` and mean free path `ℓ`. -/
+noncomputable def cm_classics_s995_bcsDirtyEffectiveCoherence (xi0 ell : ℝ) : ℝ :=
+  1 / (1 / xi0 + 1 / ell)
+
+/-- **Derived QHE parallel-channel resistance combination, Egyptian-fraction plateau sum rule, and `ν = 6` bracket lock.**
+    Proves that for all filling factors `μ, ν`, parallel Hall conductances add
+    (`G_xy(μ) + G_xy(ν) = G_xy(μ + ν)`) and for `μ, ν ≠ 0` the parallel combination of
+    `R_xy(μ)` and `R_xy(ν)` equals `R_xy(μ + ν)`; establishes the harmonic Egyptian-fraction
+    identity `R_xy(2) + R_xy(3) + R_xy(6) = R_xy(1)`, brackets `R_xy(6) ∈ [4302.13, 4302.14] Ω`
+    and `G_xy(2) ∈ [7.74809 × 10⁻⁵, 7.74810 × 10⁻⁵] S`, and certifies `VonKlitzing1980Test`
+    consistency. -/
+theorem cm_classics_s995_qhe_parallel_resistance_and_harmonic_sum_matches_derived :
+    (∀ μ ν : ℕ,
+      cm_classics_s995_hallConductanceSum μ ν =
+        cm_classics_s991_hallConductance (μ + ν)) ∧
+    (∀ μ ν : ℕ, μ ≠ 0 → ν ≠ 0 →
+      cm_classics_s995_parallelHallResistance
+        (cm_classics_s989_hallPlateau μ) (cm_classics_s989_hallPlateau ν) =
+        cm_classics_s989_hallPlateau (μ + ν)) ∧
+    cm_classics_s989_hallPlateau 2 + cm_classics_s989_hallPlateau 3 +
+      cm_classics_s989_hallPlateau 6 = cm_classics_s989_hallPlateau 1 ∧
+    cm_classics_s989_hallPlateau 6 ∈
+      Set.Icc (430213 / 100 : ℝ) (430214 / 100) ∧
+    cm_classics_s991_hallConductance 2 ∈
+      Set.Icc (774809 / 10 ^ 10 : ℝ) (774810 / 10 ^ 10) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzing1980Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, von_klitzing_1980_consistent⟩
+  · intro μ ν
+    unfold cm_classics_s995_hallConductanceSum cm_classics_s991_hallConductance
+    push_cast
+    ring
+  · intro μ ν hμ hν
+    have hμR : (μ : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hμ
+    have hνR : (ν : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hν
+    have hsumR : (μ : ℝ) + (ν : ℝ) ≠ 0 := by
+      have hposμ : (0 : ℝ) < (μ : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hμ)
+      have hposν : (0 : ℝ) < (ν : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hν)
+      linarith
+    have hRK_ne : cm_classics_s989_vonKlitzingSI ≠ 0 := by
+      unfold cm_classics_s989_vonKlitzingSI
+      norm_num
+    unfold cm_classics_s995_parallelHallResistance cm_classics_s989_hallPlateau
+    push_cast
+    field_simp [hμR, hνR, hsumR, hRK_ne]
+    ring
+  · unfold cm_classics_s989_hallPlateau
+    push_cast
+    ring
+  · unfold cm_classics_s989_hallPlateau cm_classics_s989_vonKlitzingSI
+    rw [Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · unfold cm_classics_s991_hallConductance cm_classics_s989_conductanceQuantumSI
+    rw [Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+
+/-- **Derived Pippard dirty-limit aluminum coherence reconciliation, Debye `T³` tripling law, and 3D-2D ⁴He transition gap lock.**
+    Proves the Pippard harmonic relation `1 / (1 / ξ_0 + 1 / ℓ) = ξ_0 ℓ / (ξ_0 + ℓ)` and shows
+    that across the derived clean free-electron BCS coherence bracket `ξ_0 ∈ [2362, 2363] nm`,
+    an elastic mean free path `ℓ = 5000 nm` pulls `cm_classics_s995_bcsDirtyEffectiveCoherence ξ_0 5000`
+    into `[1604, 1605] nm` (inside `aluminum_coherence_length.interval` `[1500, 1700] nm`),
+    establishes `27×` scaling of `cm_classics_w5_debyeT3Factor` under `T ↦ 3 T`, and brackets
+    the 3D-to-2D ⁴He transition gap `T_3d - T_2d ∈ [0.9467, 1.0469] K`, with
+    `AluminumCoherenceTest` and `DebyeCopperTest` consistent. -/
+theorem cm_classics_s995_pippard_dirty_limit_and_debye_helium_gap_matches_derived :
+    (∀ xi0 ell : ℝ, xi0 ≠ 0 → ell ≠ 0 → xi0 + ell ≠ 0 →
+      cm_classics_s995_bcsDirtyEffectiveCoherence xi0 ell =
+        (xi0 * ell) / (xi0 + ell)) ∧
+    (∀ T thetaD : ℚ,
+      cm_classics_w5_debyeT3Factor (3 * T) thetaD =
+        27 * cm_classics_w5_debyeT3Factor T thetaD) ∧
+    (∀ xi0 ∈ Set.Icc (2362 : ℝ) 2363,
+      cm_classics_s995_bcsDirtyEffectiveCoherence xi0 5000 ∈
+        Set.Icc (1604 : ℝ) 1605 ∧
+      cm_classics_s995_bcsDirtyEffectiveCoherence xi0 5000 ∈
+        aluminum_coherence_length.interval) ∧
+    (∀ T_2d ∈ bkt_universal_jump_temperature.interval,
+      ∀ T_3d ∈ helium4_lambda_temperature.interval,
+        T_3d - T_2d ∈ Set.Icc (9467 / 10000 : ℝ) (10469 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := AluminumCoherenceTest) ∧
+    TestablePrediction.isConsistent (alpha := DebyeCopperTest) := by
+  have hpippard : ∀ xi0 ell : ℝ, xi0 ≠ 0 → ell ≠ 0 → xi0 + ell ≠ 0 →
+      cm_classics_s995_bcsDirtyEffectiveCoherence xi0 ell =
+        (xi0 * ell) / (xi0 + ell) := by
+    intro xi0 ell hxi hell _hsum
+    unfold cm_classics_s995_bcsDirtyEffectiveCoherence
+    have hadd : 1 / xi0 + 1 / ell = (xi0 + ell) / (xi0 * ell) := by
+      field_simp [hxi, hell]
+      ring
+    rw [hadd, one_div_div]
+  refine ⟨hpippard, ?_, ?_, ?_, aluminum_coherence_consistent, debye_copper_consistent⟩
+  · intro T thetaD
+    unfold cm_classics_w5_debyeT3Factor
+    ring
+  · intro xi0 hxi0
+    rw [Set.mem_Icc] at hxi0
+    have hxi_ne : xi0 ≠ 0 := by linarith [hxi0.1]
+    have hsum_pos : (0 : ℝ) < xi0 + 5000 := by linarith [hxi0.1]
+    have hsum_ne : xi0 + 5000 ≠ 0 := ne_of_gt hsum_pos
+    have hid : cm_classics_s995_bcsDirtyEffectiveCoherence xi0 5000 =
+        (xi0 * 5000) / (xi0 + 5000) :=
+      hpippard xi0 5000 hxi_ne (by norm_num) hsum_ne
+    have hlo : (1604 : ℝ) ≤ (xi0 * 5000) / (xi0 + 5000) := by
+      rw [le_div_iff₀ hsum_pos]
+      linarith [hxi0.1]
+    have hhi : (xi0 * 5000) / (xi0 + 5000) ≤ (1605 : ℝ) := by
+      rw [div_le_iff₀ hsum_pos]
+      linarith [hxi0.2]
+    rw [hid]
+    refine ⟨⟨hlo, hhi⟩, ?_⟩
+    rw [Measurement.interval, Set.mem_Icc]
+    simp only [aluminum_coherence_length]
+    push_cast
+    constructor <;> linarith
+  · intro T_2d h2d T_3d h3d
+    rw [Measurement.interval, Set.mem_Icc] at h2d h3d
+    simp only [bkt_universal_jump_temperature] at h2d
+    simp only [helium4_lambda_temperature] at h3d
+    push_cast at h2d h3d
+    rw [Set.mem_Icc]
+    constructor <;> linarith [h2d.1, h2d.2, h3d.1, h3d.2]
+
+#check cm_classics_s995_parallelHallResistance
+#check cm_classics_s995_hallConductanceSum
+#check cm_classics_s995_bcsDirtyEffectiveCoherence
+#check cm_classics_s995_qhe_parallel_resistance_and_harmonic_sum_matches_derived
+#check cm_classics_s995_pippard_dirty_limit_and_debye_helium_gap_matches_derived
+assert_pure_kernel cm_classics_s995_qhe_parallel_resistance_and_harmonic_sum_matches_derived
+assert_pure_kernel cm_classics_s995_pippard_dirty_limit_and_debye_helium_gap_matches_derived
+
 end PhysProof
 
 

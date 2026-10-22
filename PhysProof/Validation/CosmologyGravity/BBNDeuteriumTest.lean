@@ -869,6 +869,116 @@ theorem bbn_s991_deuterium_abundance_ratio_and_eta_roundtrip_matches_derived :
 #check bbn_s991_electron_per_baryon_and_helium_number_identity_matches_derived
 #check bbn_s991_deuterium_abundance_ratio_and_eta_roundtrip_matches_derived
 
+/-- Primordial mean molecular weight per free electron `μ_e = 1 / (n_e / n_b) = 2 / (2 - Y_p)`
+    in nucleon mass units prior to recombination. -/
+noncomputable def bbn_s995_meanMolecularWeightPerElectron (Y_p : ℝ) : ℝ :=
+  1 / bbn_s991_electronPerBaryon Y_p
+
+/-- Primordial nuclear ion number per baryon `(n_H + n_He) / n_b = 1 - 3 Y_p / 4`
+    in a two-species (`¹H + ⁴He`) primordial plasma. -/
+noncomputable def bbn_s995_totalIonPerBaryon (Y_p : ℝ) : ℝ :=
+  1 - 3 * Y_p / 4
+
+/-- **Derived BBN mean molecular weight per electron, freeze-out neutron-to-proton excess duality, and Aver 2021 enclosure lock.**
+    Proves that for every `Y_p` with `2 - Y_p ≠ 0`, `μ_e = 2 / (2 - Y_p)` and the excess
+    molecular weight per electron `μ_e - 1` equals the freeze-out neutron-to-proton ratio
+    `bbn_w5_neutronProtonFromYp Y_p = Y_p / (2 - Y_p)`, so `μ_e(Y_p(r)) = 1 + r` (`= 8/7` at `r = 1/7`),
+    and brackets `μ_e ∈ [20000 / 17581, 20000 / 17513]` across `bbn_helium4_observed.interval`,
+    with `BBNHelium4Test` consistent. -/
+theorem bbn_s995_mean_molecular_weight_per_electron_and_freezeout_duality_matches_derived :
+    bbn_s995_meanMolecularWeightPerElectron (bbnHeliumMassFraction (1 / 7)) = 8 / 7 ∧
+    (∀ Y_p : ℝ, 2 - Y_p ≠ 0 →
+      bbn_s995_meanMolecularWeightPerElectron Y_p = 2 / (2 - Y_p) ∧
+      bbn_s995_meanMolecularWeightPerElectron Y_p - 1 =
+        bbn_w5_neutronProtonFromYp Y_p) ∧
+    (∀ r : ℝ, 1 + r ≠ 0 →
+      bbn_s995_meanMolecularWeightPerElectron (bbnHeliumMassFraction r) = 1 + r) ∧
+    (∀ Y_p ∈ bbn_helium4_observed.interval,
+      bbn_s995_meanMolecularWeightPerElectron Y_p ∈
+        Set.Icc (20000 / 17581 : ℝ) (20000 / 17513)) ∧
+    TestablePrediction.isConsistent (alpha := BBNHelium4Test) := by
+  refine ⟨by unfold bbn_s995_meanMolecularWeightPerElectron bbn_s991_electronPerBaryon
+              bbnHeliumMassFraction; norm_num,
+    ?_, ?_, ?_, bbnHelium4Test_consistent⟩
+  · intro Y_p hY
+    have hden : 1 - Y_p / 2 ≠ 0 := by
+      intro h0
+      apply hY
+      linarith
+    unfold bbn_s995_meanMolecularWeightPerElectron bbn_s991_electronPerBaryon
+      bbn_w5_neutronProtonFromYp
+    constructor
+    · field_simp [hY, hden]
+    · field_simp [hY, hden]
+      ring
+  · intro r hr
+    unfold bbn_s995_meanMolecularWeightPerElectron bbn_s991_electronPerBaryon
+      bbnHeliumMassFraction
+    have hsub : 1 - 2 * r / (1 + r) / 2 = 1 / (1 + r) := by
+      field_simp [hr]
+      ring
+    rw [hsub, one_div_one_div]
+  · intro Y_p hY
+    rw [Measurement.interval, Set.mem_Icc] at hY
+    simp only [bbn_helium4_observed] at hY
+    have hpos : (0 : ℝ) < 2 - Y_p := by linarith [hY.2]
+    have hne : 2 - Y_p ≠ 0 := ne_of_gt hpos
+    have hden : 1 - Y_p / 2 ≠ 0 := by linarith [hY.2]
+    have hid : bbn_s995_meanMolecularWeightPerElectron Y_p = 2 / (2 - Y_p) := by
+      unfold bbn_s995_meanMolecularWeightPerElectron bbn_s991_electronPerBaryon
+      field_simp [hne, hden]
+    rw [hid, Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [hY.1]
+    · rw [div_le_iff₀ hpos]; linarith [hY.2]
+
+/-- **Derived BBN primordial nuclear ion fraction, plasma particle-per-baryon budget, and lithium-7 absolute excess lock.**
+    Proves that for every `Y_p` with `1 - Y_p ≠ 0`, `(1 - Y_p)(1 + y_He) = 1 - 3 Y_p / 4`,
+    evaluates the `r = 1/7` (`Y_p = 1/4`) ion fraction to `13 / 16` and total free-particle
+    (electron + ion) number per baryon to `27 / 16`, brackets `bbn_s995_totalIonPerBaryon` across
+    `bbn_helium4_predicted.interval` (`[162911 / 200000, 81481 / 100000]`) and the absolute
+    primordial lithium-7 excess `li_p - li_o` across `bbn_lithium7_predicted.interval` and
+    `bbn_lithium7_observed.interval` in `[347 / 100, 457 / 100]`, with `BBNDeuteriumPredictedTest`
+    consistent. -/
+theorem bbn_s995_primordial_ion_fraction_and_lithium_excess_matches_derived :
+    (∀ Y_p : ℝ, 1 - Y_p ≠ 0 →
+      (1 - Y_p) * (1 + bbn_s987_heliumToHydrogenNumberRatio Y_p) =
+        bbn_s995_totalIonPerBaryon Y_p) ∧
+    bbn_s995_totalIonPerBaryon (bbnHeliumMassFraction (1 / 7)) = 13 / 16 ∧
+    bbn_s991_electronPerBaryon (1 / 4) + bbn_s995_totalIonPerBaryon (1 / 4) = 27 / 16 ∧
+    (∀ Y_p ∈ bbn_helium4_predicted.interval,
+      bbn_s995_totalIonPerBaryon Y_p ∈
+        Set.Icc (162911 / 200000 : ℝ) (81481 / 100000)) ∧
+    (∀ li_p ∈ bbn_lithium7_predicted.interval,
+      ∀ li_o ∈ bbn_lithium7_observed.interval,
+        li_p - li_o ∈ Set.Icc (347 / 100 : ℝ) (457 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := BBNDeuteriumPredictedTest) := by
+  refine ⟨?_,
+    by unfold bbn_s995_totalIonPerBaryon bbnHeliumMassFraction; norm_num,
+    by unfold bbn_s991_electronPerBaryon bbn_s995_totalIonPerBaryon; norm_num,
+    ?_, ?_, bbnDeuteriumPredictedTest_consistent⟩
+  · intro Y_p hY
+    unfold bbn_s987_heliumToHydrogenNumberRatio bbn_s995_totalIonPerBaryon
+    field_simp [hY]
+    ring
+  · intro Y_p hY
+    rw [Measurement.interval, Set.mem_Icc] at hY
+    simp only [bbn_helium4_predicted] at hY
+    unfold bbn_s995_totalIonPerBaryon
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hY.1, hY.2]
+  · intro li_p hp li_o ho
+    rw [Measurement.interval, Set.mem_Icc] at hp ho
+    simp only [bbn_lithium7_predicted] at hp
+    simp only [bbn_lithium7_observed] at ho
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hp.1, hp.2, ho.1, ho.2]
+
+#check bbn_s995_meanMolecularWeightPerElectron
+#check bbn_s995_totalIonPerBaryon
+#check bbn_s995_mean_molecular_weight_per_electron_and_freezeout_duality_matches_derived
+#check bbn_s995_primordial_ion_fraction_and_lithium_excess_matches_derived
+
 assert_pure_kernel bbn_helium4_freezeout_matches_derived
 assert_pure_kernel bbn_deuterium_concordance_matches_derived
 assert_pure_kernel bbn_w5_helium4_predicted_inversion_matches_derived
@@ -877,6 +987,8 @@ assert_pure_kernel bbn_s987_hydrogen_helium_mass_conservation_matches_derived
 assert_pure_kernel bbn_s987_helium_number_ratio_and_eta_inversion_matches_derived
 assert_pure_kernel bbn_s991_electron_per_baryon_and_helium_number_identity_matches_derived
 assert_pure_kernel bbn_s991_deuterium_abundance_ratio_and_eta_roundtrip_matches_derived
+assert_pure_kernel bbn_s995_mean_molecular_weight_per_electron_and_freezeout_duality_matches_derived
+assert_pure_kernel bbn_s995_primordial_ion_fraction_and_lithium_excess_matches_derived
 
 end PhysProof
 
