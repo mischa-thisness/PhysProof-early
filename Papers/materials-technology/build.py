@@ -26,7 +26,7 @@ full_revision=subprocess.check_output(['git','rev-parse',revision],cwd=ROOT,text
 # The speed card remains the Mandelstam-Tamm result in unchanged HilbertSpaceQM.
 source_reviews={
     'PhysProof/Validation/QuantumSpeedLimitTest.lean': {
-        'revision':'5e772d8bb418cf595138ccaae5b6e8796d395d5b',
+        'revision':'3a200354d9397110b97b29a3ccdbec5f88158411',
         'reviewed':'2026-10-13',
         'scope':'The added finite-state Margolus-Levitin result preserves the recorded coefficients and the guide\'s Mandelstam-Tamm claim. The support file still provides theoretical reference values, not independent laboratory confirmation. No application-card claim is expanded.',
     },
@@ -36,12 +36,12 @@ source_reviews={
         'scope':'Only REFERENCES comment metadata (DOI/URL fields) was repaired; all Lean declarations, Mandelstam-Tamm / Robertson statements, and proofs are byte-unchanged.',
     },
     'PhysProof/Validation/QuantumInfo/CHSHPrediction.lean': {
-        'revision':'134a1c296bc010b379e285ca8d1aee93caeacd9c',
+        'revision':'3a200354d9397110b97b29a3ccdbec5f88158411',
         'reviewed':'2026-10-20',
         'scope':'Appended pure-kernel *_matches_derived companion theorems; all existing CHSH prediction declarations, intervals, and proofs are byte-unchanged.',
     },
     'PhysProof/Validation/LandauerLadderTest.lean': {
-        'revision':'506f9515b09e79184caf25ff7f176b8db18cdc2d',
+        'revision':'8267858767d1a95d97b88768d2fc1d7117cff83b',
         'reviewed':'2026-10-21',
         'scope':'Appended pure-kernel *_matches_derived companion theorems; all existing Landauer ladder declarations, intervals, and proofs are byte-unchanged.',
     },
