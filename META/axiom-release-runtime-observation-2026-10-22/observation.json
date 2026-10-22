@@ -1,0 +1,374 @@
+{
+  "recorded_utc": "2026-10-22T15:43:06.708548+00:00",
+  "base": "cd9f673ae089ff001c0457acfecdafbd165461af",
+  "task": "axiom-release-runtime-observation-2026-10-22",
+  "assigned_session": null,
+  "canonical_counter": {
+    "path": "/home/mischa/projects/PhysProof/.session-number",
+    "observed_utc": "2026-10-22T15:43:04.197588+00:00",
+    "sha256": "83c02ac2d48c863dab2ccf6870455aadfc2cec073b8db269b517c879d76aa6d9",
+    "bytes": 5,
+    "mtime_ns": 1792681438204618716,
+    "text": "1000\n",
+    "stable_read": true
+  },
+  "canonical_counter_after": {
+    "path": "/home/mischa/projects/PhysProof/.session-number",
+    "observed_utc": "2026-10-22T15:43:06.708328+00:00",
+    "sha256": "83c02ac2d48c863dab2ccf6870455aadfc2cec073b8db269b517c879d76aa6d9",
+    "bytes": 5,
+    "mtime_ns": 1792681438204618716,
+    "text": "1000\n",
+    "stable_read": true
+  },
+  "mirrored_counter": {
+    "text": "1000\n",
+    "sha256": "83c02ac2d48c863dab2ccf6870455aadfc2cec073b8db269b517c879d76aa6d9",
+    "previous_worker_text": "999\n"
+  },
+  "latest_existing_journal": {
+    "path": "/home/mischa/projects/PhysProof/JOURNAL/session-999.md",
+    "observed_utc": "2026-10-22T15:43:04.317156+00:00",
+    "sha256": "974d9b20cfd0dba6cb42e0619277bb3de3036c47c89aebff519c5d732d9741a6",
+    "bytes": 10416,
+    "mtime_ns": 1792679757219086307,
+    "stable_read": true,
+    "number": 999
+  },
+  "active_and_completed_are_distinct": true,
+  "registry_observed_utc": "2026-10-22T15:43:06.708562+00:00",
+  "registry_sha256": "078a8435ca90df5bce6748edf60bb1276c5c407ebba780e6be257b45a210f1e6",
+  "matching_session_claims": [
+    {
+      "base": "a455f6ae47a1ab860b583c417733a1135e40894d",
+      "branch": "main",
+      "created_at": "2026-10-22T15:13:51.002767+00:00",
+      "dependencies": [],
+      "evidence": [],
+      "expires_at": 1792683831.0027845,
+      "heartbeat_at": "2026-10-22T15:13:51.002780+00:00",
+      "history": [],
+      "owner": "Gemini 4 Argon",
+      "scopes": [
+        "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean,PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean,PhysProof/Validation/ParticlePhysics/GlueballTest.lean,PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean,PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean,PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean,PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean,PhysProof/Validation/ParticlePhysics/LambShiftTest.lean"
+      ],
+      "session_id": "1000",
+      "state": "active",
+      "task": "s1000-val-pp-h-w22",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "stale": false
+    },
+    {
+      "base": "a455f6ae47a1ab860b583c417733a1135e40894d",
+      "branch": "main",
+      "created_at": "2026-10-22T15:13:50.875614+00:00",
+      "dependencies": [],
+      "evidence": [],
+      "expires_at": 1792683830.8756268,
+      "heartbeat_at": "2026-10-22T15:13:50.875624+00:00",
+      "history": [],
+      "owner": "Gemini 4 Argon",
+      "scopes": [
+        "PhysProof/Validation/PageWoottersConditioningBridge.lean,PhysProof/Validation/PageWoottersClockPOVMBridge.lean,PhysProof/Validation/PageWoottersFiniteWindowBridge.lean,PhysProof/Validation/ParticlePhysics/BellTest.lean,PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean,PhysProof/Validation/ParticlePhysics/CPViolationTest.lean,PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean,PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean"
+      ],
+      "session_id": "1000",
+      "state": "active",
+      "task": "s1000-val-pw-pp-w22",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "stale": false
+    },
+    {
+      "base": "a455f6ae47a1ab860b583c417733a1135e40894d",
+      "branch": "main",
+      "created_at": "2026-10-22T15:13:51.265282+00:00",
+      "dependencies": [],
+      "evidence": [],
+      "expires_at": 1792683831.2652936,
+      "heartbeat_at": "2026-10-22T15:13:51.265291+00:00",
+      "history": [],
+      "owner": "Gemini 4 Argon",
+      "scopes": [
+        "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean,PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean,PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean,PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean,PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean,PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean,PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean,PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean"
+      ],
+      "session_id": "1000",
+      "state": "active",
+      "task": "s1000-val-qd-w22",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "stale": false
+    },
+    {
+      "base": "a455f6ae47a1ab860b583c417733a1135e40894d",
+      "branch": "main",
+      "created_at": "2026-10-22T15:13:51.134974+00:00",
+      "dependencies": [],
+      "evidence": [],
+      "expires_at": 1792683831.1349876,
+      "heartbeat_at": "2026-10-22T15:13:51.134985+00:00",
+      "history": [],
+      "owner": "Gemini 4 Argon",
+      "scopes": [
+        "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean,PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean,PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean,PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean,PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean,PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean,PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean,PhysProof/Validation/QuantumInfo/AharonovBohmLocalDetectionBridge.lean"
+      ],
+      "session_id": "1000",
+      "state": "active",
+      "task": "s1000-val-qg-ab-w22",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "stale": false
+    }
+  ],
+  "public_project_state": {
+    "url": "https://physproof.thisness.us/api/state?include=sessions,events",
+    "http_status": 200,
+    "headers": {
+      "Date": "Thu, 22 Oct 2026 15:43:04 GMT",
+      "ETag": "\"s65-10620e7c\"",
+      "Content-Type": "application/json"
+    },
+    "body_sha256": "1055954c485f38f00b33b52e9c522a7b2328ff44533f4133d4312ee0ce73d9a3",
+    "body_bytes": 4937461,
+    "observation": {
+      "top_level_keys": [
+        "state",
+        "sessions",
+        "sessionCount",
+        "sessionsSig",
+        "history",
+        "events",
+        "lastSync",
+        "lastActivity",
+        "contextUsage",
+        "usageLimits",
+        "sysmetrics",
+        "universeMetrics",
+        "sessionVitals",
+        "mathlibImports",
+        "inverter",
+        "leanFileIndex"
+      ],
+      "state_keys": [
+        "sorry_db",
+        "audit",
+        "build_status",
+        "git_hash",
+        "lessons",
+        "synced_at"
+      ],
+      "state_sorry_db_session": 999,
+      "state_git_hash": "cd9f673ae",
+      "state_synced_at": "2026-10-22T15:27:58.373Z",
+      "existing_session_ids": [
+        "970",
+        "971",
+        "972",
+        "973",
+        "974",
+        "975",
+        "976",
+        "977",
+        "978",
+        "979",
+        "980",
+        "981",
+        "982",
+        "983",
+        "984",
+        "985",
+        "986",
+        "987",
+        "988",
+        "989",
+        "990",
+        "991",
+        "992",
+        "993",
+        "994",
+        "995",
+        "996",
+        "997",
+        "998",
+        "999"
+      ],
+      "session_start_events": [
+        {
+          "type": "session_start",
+          "session_id": "989",
+          "timestamp": "2026-10-21T22:38:43.801829+00:00",
+          "event_id": "d354a873-a13c-4d48-ab1b-3a164fa6dd0a",
+          "git_hash": "85c4d81a7",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "990",
+          "timestamp": "2026-10-22T04:34:55.796209+00:00",
+          "event_id": "b5bb23ff-fb01-4e23-91ff-b5e6658877db",
+          "git_hash": "65b4b0084",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "990",
+          "timestamp": "2026-10-22T05:06:19.927483+00:00",
+          "event_id": "70218d32-383d-4f82-a4a5-1a443965bae6",
+          "git_hash": "65b4b0084",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "991",
+          "timestamp": "2026-10-22T06:02:43.484563+00:00",
+          "event_id": "62376d85-6d0e-41e2-a408-fcbf498ad619",
+          "git_hash": "6e284a133",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "991",
+          "timestamp": "2026-10-22T06:12:57.077787+00:00",
+          "event_id": "5a9dcfe6-eea3-4ca1-867a-b8317bd0259e",
+          "git_hash": "6e284a133",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "992",
+          "timestamp": "2026-10-22T06:57:30.533620+00:00",
+          "event_id": "b9ec11ba-3c5a-4d3a-ad62-b57970518db8",
+          "git_hash": "1f861f8c1",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "992",
+          "timestamp": "2026-10-22T07:04:11.056085+00:00",
+          "event_id": "84febdb5-550f-46a1-a0da-11a128e2cb51",
+          "git_hash": "1f861f8c1",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "993",
+          "timestamp": "2026-10-22T07:54:27.829460+00:00",
+          "event_id": "d05809cd-0ee1-494e-81c8-75f5f7559a98",
+          "git_hash": "5716352e5",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "993",
+          "timestamp": "2026-10-22T08:01:19.684336+00:00",
+          "event_id": "cbe4ebb3-c7a9-4c27-92c4-9f26f2b60150",
+          "git_hash": "5716352e5",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "994",
+          "timestamp": "2026-10-22T08:53:14.673977+00:00",
+          "event_id": "1f869d8b-62cf-4679-b777-d5598ad6fb83",
+          "git_hash": "75504c506",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "994",
+          "timestamp": "2026-10-22T08:58:49.599152+00:00",
+          "event_id": "59f8f6c3-31c8-44bd-9577-cc35296907f8",
+          "git_hash": "75504c506",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "995",
+          "timestamp": "2026-10-22T10:02:48.570074+00:00",
+          "event_id": "727cf776-60d1-4e83-ade4-b6cf59817ed0",
+          "git_hash": "819f84d75",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "995",
+          "timestamp": "2026-10-22T10:08:37.849353+00:00",
+          "event_id": "85c3a05a-1d17-417e-94df-8338bd3cff15",
+          "git_hash": "819f84d75",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "996",
+          "timestamp": "2026-10-22T10:53:49.181501+00:00",
+          "event_id": "f1c7ff1c-4a73-4688-9bcb-c582c3f1fd06",
+          "git_hash": "7064de605",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "996",
+          "timestamp": "2026-10-22T10:59:46.001368+00:00",
+          "event_id": "9e5c79c6-2772-4710-8ec8-9140ceff3b6f",
+          "git_hash": "7064de605",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "997",
+          "timestamp": "2026-10-22T11:50:10.008277+00:00",
+          "event_id": "88286114-5226-4a9a-9ee4-e4de55247571",
+          "git_hash": "3f1eb45ed",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "997",
+          "timestamp": "2026-10-22T11:55:34.368569+00:00",
+          "event_id": "bd801afc-2bbf-4d9b-8b2c-173a4280fcb0",
+          "git_hash": "3f1eb45ed",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "998",
+          "timestamp": "2026-10-22T12:50:19.012012+00:00",
+          "event_id": "da320e0e-59ee-4b21-8ea0-c8a0848cc601",
+          "git_hash": "ed2bcb6f6",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "998",
+          "timestamp": "2026-10-22T12:56:03.876325+00:00",
+          "event_id": "bfeea2ae-a783-4eba-8726-9b3c38987a68",
+          "git_hash": "ed2bcb6f6",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "999",
+          "timestamp": "2026-10-22T14:01:44.499282+00:00",
+          "event_id": "12a3374e-f3cb-4248-980b-3b4a79df855b",
+          "git_hash": "9b38a1e28",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "999",
+          "timestamp": "2026-10-22T14:07:40.922059+00:00",
+          "event_id": "3c7a4d0b-b9fe-4633-85dd-6422582fdd81",
+          "git_hash": "9b38a1e28",
+          "attribution": "explicit"
+        },
+        {
+          "type": "session_start",
+          "session_id": "1000",
+          "timestamp": "2026-10-22T15:03:58.239433+00:00",
+          "event_id": "7af6b01b-1832-41ee-b9a3-32614a3577b4",
+          "git_hash": "a455f6ae4",
+          "attribution": "explicit"
+        }
+      ]
+    }
+  },
+  "canonical_writes": false,
+  "session_reserved_or_incremented": false,
+  "note": "Counter is an observation of another seat's existing reservation, not worker attribution or completed-session evidence."
+}
