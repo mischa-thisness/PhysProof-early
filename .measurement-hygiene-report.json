@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T08:31:46.846312+00:00",
+  "generated": "2026-10-22T09:37:20.852104+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -433,6 +433,17 @@
       "experimentName": "HOM dip visibility (modern on-chip silicon photonics)",
       "value": "99/100",
       "uncertainty": "1/100"
+    },
+    {
+      "decl": "sat3_sat_count_n60_a30",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 369,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 3.0: satisfiable count of 200",
+      "value": "200",
+      "uncertainty": "0"
     },
     {
       "decl": "sat3_sat_count_n60_a426",
@@ -1214,12 +1225,12 @@
       "under-quoted": 1,
       "skipped: value written as `exact-rational` \u2014 no decimal resolution is defined for it": 14
     },
-    "findings_total": 83,
+    "findings_total": 84,
     "findings_by_check": {
       "fake-exact-experimental": 3,
       "uncertainty-exceeds-value": 7,
       "sigfig-over-quoted": 1,
-      "empty-doi-on-cited-record": 41,
+      "empty-doi-on-cited-record": 42,
       "year-source-mismatch": 7,
       "stale-codata-edition": 5,
       "cross-source-tension": 4,
@@ -1229,7 +1240,7 @@
     "findings_by_severity": {
       "critical": 3,
       "high": 8,
-      "low": 48,
+      "low": 49,
       "informational": 24
     },
     "duplicate_cluster_count": 0

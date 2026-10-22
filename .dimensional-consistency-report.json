@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T08:31:54.230480+00:00",
+  "generated": "2026-10-22T09:37:28.207980+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -702,6 +702,19 @@
       "statement_preview": "(gw250114_final_area.value : \u211d) < gwmass_w12_mergedNoLossArea_km2 (gw250114_primary_mass.value : \u211d) (gw250114_secondary_mass.value : \u211d)"
     },
     {
+      "decl": "gwmass_w16_radiative_area_deficit_and_entropy_gain_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+      "line": 982,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_final_area [area], gw250114_primary_mass [mass_], gw250114_secondary_mass [mass_]",
+      "tags": [
+        "area",
+        "mass_"
+      ],
+      "statement_preview": "gwmass_w16_radiativeAreaDeficit_km2 (gw250114_primary_mass.value : \u211d) (gw250114_secondary_mass.value : \u211d) (gw250114_final_area.value : \u211d) \u2208 Set.Icc (74528 : \u211d) 74531"
+    },
+    {
       "decl": "gw250114_qnm_220_damping_cycles_matches_derived",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
       "line": 522,
@@ -869,6 +882,19 @@
         "energy"
       ],
       "statement_preview": "rydbergEnergy_derived_eV * alpha_inverse_codata2022.value ^ 2 = (electron_mass_mev.value * 1000000) / 2"
+    },
+    {
+      "decl": "fc_s994_codata_alpha_harmonic_mean_and_rydberg_epoch_difference_matches_derived",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 945,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: alpha_inverse_codata2018 [dimensionless], alpha_inverse_codata2022 [dimensionless], electron_mass_mev [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "fc_w7_rydbergEnergy_2018_eV - rydbergEnergy_derived_eV = ((electron_mass_mev.value * 1000000) / 2) * (1 / alpha_inverse_codata2018.value ^ 2 - 1 / alpha_inverse_codata2022.value ^ 2)"
     },
     {
       "decl": "mutation_w12_pull_hierarchy_and_band_margin_reversal_matches_derived",
@@ -1964,15 +1990,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 19427,
+    "statements_scanned": 19506,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 173,
+    "findings_total": 175,
     "by_severity": {
-      "medium": 54,
-      "high": 44,
+      "medium": 55,
+      "high": 45,
       "informational": 75
     },
-    "gating_findings": 44
+    "gating_findings": 45
   }
 }
