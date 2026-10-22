@@ -818,6 +818,92 @@ theorem cmb_s991_hubble_critical_density_ratio_and_reionization_temp_matches_der
 #check cmb_s991_physical_matter_density_and_flatness_sum_matches_derived
 #check cmb_s991_hubble_critical_density_ratio_and_reionization_temp_matches_derived
 
+/-- Inverse flat-ΛCDM deceleration map `Ω_Λ(q₀) = (1 - 2 q₀) / 3`, recovering the dark-energy
+    density fraction from the present deceleration parameter `q₀ = (1 - 3 Ω_Λ) / 2`. -/
+noncomputable def cmb_s995_omegaLambdaFromDeceleration (q0 : ℝ) : ℝ :=
+  (1 - 2 * q0) / 3
+
+/-- Present deceleration parameter `q₀ = (r_mL - 2) / (2 (1 + r_mL))` parameterized by the
+    matter-to-dark-energy ratio `r_mL = Ω_m / Ω_Λ` in spatially flat ΛCDM. -/
+noncomputable def cmb_s995_decelerationFromRatio (r_mL : ℝ) : ℝ :=
+  (r_mL - 2) / (2 * (1 + r_mL))
+
+/-- FLRW scale factor `a(z) = 1 / (1 + z)` at cosmological redshift `z`, normalized to `a(0) = 1`. -/
+noncomputable def cmb_s995_scaleFactorFromRedshift (z : ℝ) : ℝ :=
+  1 / (1 + z)
+
+/-- **Derived flat-ΛCDM deceleration-to-`Ω_Λ` inversion, matter-ratio parametrization, and Planck 1σ recovery lock.**
+    Proves that `cmb_s995_omegaLambdaFromDeceleration` and `flatLCDMDeceleration` are mutual
+    two-sided inverses on `ℝ`, that `cmb_s995_decelerationFromRatio (cmb_w5_matterToDarkEnergyRatio ω)`
+    recovers `flatLCDMDeceleration ω` for all `ω ≠ 0`, and that `cmb_s995_omegaLambdaFromDeceleration`
+    maps the derived Planck 2018 deceleration band `[-0.5380, -0.5161]` back into
+    `dark_energy_density.interval` (`[0.6774, 0.6920]`), with `DarkEnergyTest` consistent. -/
+theorem cmb_s995_deceleration_inversion_and_ratio_parametrization_matches_derived :
+    (∀ ω : ℝ, cmb_s995_omegaLambdaFromDeceleration (flatLCDMDeceleration ω) = ω) ∧
+    (∀ q0 : ℝ, flatLCDMDeceleration (cmb_s995_omegaLambdaFromDeceleration q0) = q0) ∧
+    (∀ ω : ℝ, ω ≠ 0 →
+      cmb_s995_decelerationFromRatio (cmb_w5_matterToDarkEnergyRatio ω) =
+        flatLCDMDeceleration ω) ∧
+    (∀ q0 ∈ Set.Icc (-5380 / 10000 : ℝ) (-5161 / 10000),
+      cmb_s995_omegaLambdaFromDeceleration q0 ∈ dark_energy_density.interval) ∧
+    TestablePrediction.isConsistent (alpha := DarkEnergyTest) := by
+  refine ⟨?_, ?_, ?_, ?_, darkEnergyTest_consistent⟩
+  · intro ω
+    unfold cmb_s995_omegaLambdaFromDeceleration flatLCDMDeceleration
+    ring
+  · intro q0
+    unfold flatLCDMDeceleration cmb_s995_omegaLambdaFromDeceleration
+    ring
+  · intro ω hω
+    unfold cmb_s995_decelerationFromRatio cmb_w5_matterToDarkEnergyRatio flatLCDMDeceleration
+    have hsum : 1 + (1 - ω) / ω = 1 / ω := by
+      field_simp [hω]
+      ring
+    rw [hsum]
+    field_simp [hω]
+    ring
+  · intro q0 hq0
+    rw [Set.mem_Icc] at hq0
+    rw [Measurement.interval, Set.mem_Icc]
+    simp only [dark_energy_density]
+    unfold cmb_s995_omegaLambdaFromDeceleration
+    constructor <;> linarith [hq0.1, hq0.2]
+
+/-- **Derived FLRW adiabatic `T(z) a(z) = T₀` invariance, recombination scale factor, and fractional Hubble shift lock.**
+    Proves that `cmbRedshiftTemperature T0 z * cmb_s995_scaleFactorFromRedshift z = T0` for all
+    `1 + z ≠ 0`, evaluates the recombination (`z = 1089`) scale factor to `1 / 1090`, and brackets
+    the fractional SH0ES-to-Planck Hubble shift `(H_s - H_p) / H_p` across `hubble_planck.interval`
+    and `hubble_shoes.interval` in `[410 / 6790, 726 / 6682]` (`> 6%`), with `CMBTemperatureTest`
+    and `HubblePlanckTest` consistent. -/
+theorem cmb_s995_scale_factor_temperature_invariance_and_hubble_fractional_shift_matches_derived :
+    (∀ T0 z : ℝ, 1 + z ≠ 0 →
+      cmbRedshiftTemperature T0 z * cmb_s995_scaleFactorFromRedshift z = T0) ∧
+    cmb_s995_scaleFactorFromRedshift 1089 = 1 / 1090 ∧
+    (∀ H_p ∈ hubble_planck.interval, ∀ H_s ∈ hubble_shoes.interval,
+      (H_s - H_p) / H_p ∈ Set.Icc (410 / 6790 : ℝ) (726 / 6682)) ∧
+    TestablePrediction.isConsistent (alpha := CMBTemperatureTest) ∧
+    TestablePrediction.isConsistent (alpha := HubblePlanckTest) := by
+  refine ⟨?_, by unfold cmb_s995_scaleFactorFromRedshift; norm_num,
+    ?_, cmbTemperatureTest_consistent, hubblePlanckTest_consistent⟩
+  · intro T0 z hz
+    unfold cmbRedshiftTemperature cmb_s995_scaleFactorFromRedshift
+    field_simp [hz]
+  · intro H_p hp H_s hs
+    rw [Measurement.interval, Set.mem_Icc] at hp hs
+    simp only [hubble_planck] at hp
+    simp only [hubble_shoes] at hs
+    have hp_pos : (0 : ℝ) < H_p := by linarith [hp.1]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hp_pos]; linarith [hs.1, hp.2]
+    · rw [div_le_iff₀ hp_pos]; linarith [hs.2, hp.1]
+
+#check cmb_s995_omegaLambdaFromDeceleration
+#check cmb_s995_decelerationFromRatio
+#check cmb_s995_scaleFactorFromRedshift
+#check cmb_s995_deceleration_inversion_and_ratio_parametrization_matches_derived
+#check cmb_s995_scale_factor_temperature_invariance_and_hubble_fractional_shift_matches_derived
+
 assert_pure_kernel cmb_flat_lcdm_deceleration_matches_derived
 assert_pure_kernel cmb_recombination_and_hubble_tension_matches_derived
 assert_pure_kernel cmb_w5_matter_dark_energy_ratio_matches_derived
@@ -826,6 +912,8 @@ assert_pure_kernel cmb_s987_acceleration_transition_matches_derived
 assert_pure_kernel cmb_s987_physical_dark_energy_and_equality_temp_matches_derived
 assert_pure_kernel cmb_s991_physical_matter_density_and_flatness_sum_matches_derived
 assert_pure_kernel cmb_s991_hubble_critical_density_ratio_and_reionization_temp_matches_derived
+assert_pure_kernel cmb_s995_deceleration_inversion_and_ratio_parametrization_matches_derived
+assert_pure_kernel cmb_s995_scale_factor_temperature_invariance_and_hubble_fractional_shift_matches_derived
 
 end PhysProof
 

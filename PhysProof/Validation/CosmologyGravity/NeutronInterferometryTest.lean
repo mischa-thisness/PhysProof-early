@@ -517,6 +517,66 @@ theorem cow_s991_speed_correction_algebra_and_ep_band_matches_derived :
   rw [div_sub_one hvu]
   ring
 
+/-- **Product of COW energy fraction and speed correction matches first-order velocity deficit.**
+    Proves the exact identity `energyFraction v u * speedCorrection v u = 2 * (v - u) / v` for
+    `v ≠ 0` and `v + u ≠ 0`, evaluates this product at the thermal-neutron benchmark
+    `(v, u) = (2001, 2000)` m/s to `2 / 2001 ∈ [9.99 × 10⁻⁴, 10⁻³]`, and brackets the squared
+    phase ratio `r² ∈ [0.982081, 0.986049]` across `cow_neutron_phase_ratio.interval` alongside
+    `CowNeutronPhaseTest` consistency. -/
+theorem cow_s995_energy_fraction_from_speed_correction_and_band_matches_derived :
+    (∀ v u : ℝ, v ≠ 0 → v + u ≠ 0 →
+      energyFraction v u * speedCorrection v u = 2 * (v - u) / v) ∧
+    energyFraction 2001 2000 * speedCorrection 2001 2000 = 2 / 2001 ∧
+    (2 / 2001 : ℝ) ∈ Set.Icc (999 / 1000000 : ℝ) (1 / 1000) ∧
+    (∀ r ∈ cow_neutron_phase_ratio.interval,
+      r ^ 2 ∈ Set.Icc (982081 / 1000000 : ℝ) (986049 / 1000000)) ∧
+    TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) := by
+  refine ⟨?_,
+          by norm_num [energyFraction, speedCorrection],
+          by rw [Set.mem_Icc]; norm_num,
+          ?_,
+          cowNeutronPhaseTest_consistent⟩
+  · intro v u hv hvu
+    unfold energyFraction speedCorrection
+    field_simp [hv, hvu]
+    ring
+  · intro r hr
+    rw [Measurement.interval, Set.mem_Icc] at hr
+    simp only [cow_neutron_phase_ratio] at hr
+    norm_num at hr
+    rw [Set.mem_Icc]
+    constructor <;> nlinarith [hr.1, hr.2]
+
+/-- **Inertial-gravitational mass exchange symmetry and COW systematic-envelope margin.**
+    Proves that `wavelengthPhase mi mg g area wavelength h` is symmetric under exchanging
+    inertial and gravitational masses `(mi ↔ mg)` and scales linearly with local gravitational
+    acceleration `c * g`, and that for every `r ∈ cow_neutron_phase_ratio.interval` the
+    weak-EP deviation `1 - r` lies in `[0.007, 0.009]` while the clearance above the `0.99`
+    crystal-bending systematic floor `r - 99 / 100` lies in `[0.001, 0.003]`. -/
+theorem cow_s995_mass_exchange_symmetry_and_systematic_margin_matches_derived :
+    (∀ mi mg g area wavelength h : ℝ,
+      wavelengthPhase mi mg g area wavelength h =
+        wavelengthPhase mg mi g area wavelength h) ∧
+    (∀ c mi mg g area wavelength h : ℝ,
+      wavelengthPhase mi mg (c * g) area wavelength h =
+        c * wavelengthPhase mi mg g area wavelength h) ∧
+    (∀ r ∈ cow_neutron_phase_ratio.interval,
+      1 - r ∈ Set.Icc (7 / 1000 : ℝ) (9 / 1000) ∧
+      r - 99 / 100 ∈ Set.Icc (1 / 1000 : ℝ) (3 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) := by
+  refine ⟨?_, ?_, ?_, cowNeutronPhaseTest_consistent⟩
+  · intro mi mg g area wavelength h
+    unfold wavelengthPhase
+    ring
+  · intro c mi mg g area wavelength h
+    unfold wavelengthPhase
+    ring
+  · intro r hr
+    rw [Measurement.interval, Set.mem_Icc] at hr
+    simp only [cow_neutron_phase_ratio] at hr
+    norm_num at hr
+    refine ⟨?_, ?_⟩ <;> (rw [Set.mem_Icc]; constructor <;> linarith [hr.1, hr.2])
+
 #check cow_mass_ratio_mem_of_phase_model
 #check cow_mass_ratio_sensitivity_envelope
 #check cow_ep_requires_negative_offset
@@ -530,6 +590,8 @@ theorem cow_s991_speed_correction_algebra_and_ep_band_matches_derived :
 #check cow_s987_energy_fraction_and_benchmark_offset_matches_derived
 #check cow_s991_area_scaling_and_9sigma_enclosure_matches_derived
 #check cow_s991_speed_correction_algebra_and_ep_band_matches_derived
+#check cow_s995_energy_fraction_from_speed_correction_and_band_matches_derived
+#check cow_s995_mass_exchange_symmetry_and_systematic_margin_matches_derived
 
 example : (1 : ℝ) ∈ Set.Icc ((981 : ℝ) / 1001) (1003 / 1000) := by norm_num
 
@@ -548,5 +610,7 @@ assert_pure_kernel cow_s987_tilt_reversal_offset_cancellation_matches_derived
 assert_pure_kernel cow_s987_energy_fraction_and_benchmark_offset_matches_derived
 assert_pure_kernel cow_s991_area_scaling_and_9sigma_enclosure_matches_derived
 assert_pure_kernel cow_s991_speed_correction_algebra_and_ep_band_matches_derived
+assert_pure_kernel cow_s995_energy_fraction_from_speed_correction_and_band_matches_derived
+assert_pure_kernel cow_s995_mass_exchange_symmetry_and_systematic_margin_matches_derived
 
 end PhysProof

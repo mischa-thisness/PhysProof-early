@@ -225,6 +225,42 @@ theorem met_opt_s991_optimal_sine_enclosure_and_visibility_consistency_matches_d
     rw [hb, neg_div, neg_le_neg_iff, le_div_iff₀ hden_pos]
     linarith
 
+/-- Derived excess-noise discriminant (`38796849/100000000`), strict excess ordering `0 ≤ B < A`, global square certificate identity at stored parameters `(η=3/4, V=41/50)`, and Nagata sensitivity interval inclusion. -/
+theorem met_opt_s995_square_certificate_and_discriminant_identity_matches_derived :
+    (0 ≤ excessB (3/4) (41/50) ∧ excessB (3/4) (41/50) < excessA (3/4) (41/50)) ∧
+    (excessA (3/4) (41/50)) ^ 2 - (excessB (3/4) (41/50)) ^ 2 = 38796849 / 100000000 ∧
+    (∀ s : ℝ,
+      excessA (3/4) (41/50) + excessB (3/4) (41/50) * s -
+        rootScale (excessA (3/4) (41/50)) (excessB (3/4) (41/50)) * (1 - s ^ 2) =
+      rootScale (excessA (3/4) (41/50)) (excessB (3/4) (41/50)) *
+        (s - optimalSine (3/4) (41/50)) ^ 2) ∧
+    Real.sqrt (informationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+      (optimalPhase 4 (3/4) (nagata_four_photon_visibility.value : ℝ))) ∈
+      nagata_phase_sensitivity_multiple.interval := by
+  have hex := excess_domain (3/4) (41/50) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  refine ⟨hex, by norm_num [excessA, excessB], ?_, optimized_gain_in_stored_interval⟩
+  intro s
+  exact (square_certificate (excessA (3/4) (41/50)) (excessB (3/4) (41/50)) hex.1 hex.2).2.2.2 s
+
+/-- Derived unit-visibility regular Fisher information (`12/5` at `s=0`, `36/13` at `s=-1/2`), dark-fringe regular-to-actual gap at `η=3/4`, and zero-visibility null control. -/
+theorem met_opt_s995_perfect_visibility_regular_and_dark_gap_matches_derived :
+    informationPerPhoton 4 (3/4) 1 (phaseOfSine 4 0) = 12 / 5 ∧
+    informationPerPhoton 4 (3/4) 1 (phaseOfSine 4 (-1/2)) = 36 / 13 ∧
+    informationPerPhoton 4 (3/4) 1 ((-Real.pi / 2) / (4 : ℝ)) < 4 * (3/4) ∧
+    informationPerPhoton 4 (3/4) 0 0 = 0 ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  have hs0 := perfect_visibility_regular 4 (3/4) 0 (by norm_num) (by norm_num) (by norm_num)
+    ⟨by norm_num, by norm_num⟩
+  have hshalf := perfect_visibility_regular 4 (3/4) (-1/2) (by norm_num) (by norm_num) (by norm_num)
+    ⟨by norm_num, by norm_num⟩
+  have hdark := dark_limit_differs_from_value 4 (3/4) (by norm_num) (by norm_num)
+  refine ⟨?_, ?_, ?_,
+          zero_visibility_control 4 (3/4) 0,
+          nagataSensitivityTest_consistent⟩
+  · rw [hs0]; norm_num
+  · rw [hshalf]; norm_num
+  · simpa using hdark
+
 #check optimized_gain_bounds
 #check metrology_optimal_gain_matches_derived
 #check metrology_optimal_stored_interval_matches_derived
@@ -234,6 +270,8 @@ theorem met_opt_s991_optimal_sine_enclosure_and_visibility_consistency_matches_d
 #check met_opt_s987_global_phase_dominance_and_unit_efficiency_matches_derived
 #check met_opt_s991_root_scale_enclosure_and_shifted_control_matches_derived
 #check met_opt_s991_optimal_sine_enclosure_and_visibility_consistency_matches_derived
+#check met_opt_s995_square_certificate_and_discriminant_identity_matches_derived
+#check met_opt_s995_perfect_visibility_regular_and_dark_gap_matches_derived
 assert_pure_kernel optimized_central_information_bounds
 assert_pure_kernel optimized_gain_bounds
 assert_pure_kernel optimized_gain_in_stored_interval
@@ -246,4 +284,6 @@ assert_pure_kernel met_opt_s987_excess_coefficients_and_negative_bias_matches_de
 assert_pure_kernel met_opt_s987_global_phase_dominance_and_unit_efficiency_matches_derived
 assert_pure_kernel met_opt_s991_root_scale_enclosure_and_shifted_control_matches_derived
 assert_pure_kernel met_opt_s991_optimal_sine_enclosure_and_visibility_consistency_matches_derived
+assert_pure_kernel met_opt_s995_square_certificate_and_discriminant_identity_matches_derived
+assert_pure_kernel met_opt_s995_perfect_visibility_regular_and_dark_gap_matches_derived
 end PhysProof.MetrologyOptimalPhaseBridge

@@ -1003,11 +1003,85 @@ theorem pta_s991_chirp_mass_reduced_mass_decomposition_and_nanograv_strain_match
     exact ⟨pow_le_pow_left₀ (by norm_num) hA_lo 2,
       pow_le_pow_left₀ (by linarith [hA_lo]) hA_hi 2⟩
 
+/-- Mercury's perihelion distance `r_min = a (1 - e)` in meters. -/
+noncomputable def pta_s995_mercuryPerihelion_m : ℚ :=
+  mercurySemiMajorAxis_m * (1 - mercuryEccentricity)
+
+/-- Mercury's aphelion distance `r_max = a (1 + e)` in meters. -/
+noncomputable def pta_s995_mercuryAphelion_m : ℚ :=
+  mercurySemiMajorAxis_m * (1 + mercuryEccentricity)
+
+/-- Dimensionless post-Newtonian mass asymmetry `δ = (m₁ - m₂) / (m₁ + m₂)` of a binary. -/
+noncomputable def pta_s995_massAsymmetry (m1 m2 : ℝ) : ℝ :=
+  (m1 - m2) / (m1 + m2)
+
+/-- **Derived Mercury apsidal geometry (`r_min`, `r_max`) and semi-latus rectum factorization.**
+    Proves that `r_min * r_max = a * p` and `(r_min + r_max) / 2 = a` where
+    `r_min = a (1 - e) ∈ [4.6001 × 10¹⁰, 4.6002 × 10¹⁰]` m and
+    `r_max = a (1 + e) ∈ [6.9816 × 10¹⁰, 6.9817 × 10¹⁰]` m, and certifies
+    `MercuryPerihelionTest` consistency. -/
+theorem pta_s995_mercury_apsidal_geometry_and_semi_latus_matches_derived :
+    pta_s995_mercuryPerihelion_m * pta_s995_mercuryAphelion_m =
+      mercurySemiMajorAxis_m * pta_s991_mercurySemiLatusRectum_m ∧
+    (pta_s995_mercuryPerihelion_m + pta_s995_mercuryAphelion_m) / 2 =
+      mercurySemiMajorAxis_m ∧
+    pta_s995_mercuryPerihelion_m ∈ Set.Icc (46001 * 10 ^ 6 : ℚ) (46002 * 10 ^ 6) ∧
+    pta_s995_mercuryAphelion_m ∈ Set.Icc (69816 * 10 ^ 6 : ℚ) (69817 * 10 ^ 6) ∧
+    TestablePrediction.isConsistent (alpha := MercuryPerihelionTest) := by
+  refine ⟨?_, ?_, ?_, ?_, mercuryPerihelionTest_consistent⟩
+  · unfold pta_s995_mercuryPerihelion_m pta_s995_mercuryAphelion_m
+      pta_s991_mercurySemiLatusRectum_m
+    ring
+  · unfold pta_s995_mercuryPerihelion_m pta_s995_mercuryAphelion_m
+    ring
+  · rw [Set.mem_Icc]
+    unfold pta_s995_mercuryPerihelion_m mercurySemiMajorAxis_m mercuryEccentricity
+    norm_num
+  · rw [Set.mem_Icc]
+    unfold pta_s995_mercuryAphelion_m mercurySemiMajorAxis_m mercuryEccentricity
+    norm_num
+
+/-- **Derived post-Newtonian mass-asymmetry identity `1 - 4η = δ²` and PTA/BNS relative precision.**
+    Proves that for all binary masses with `m₁ + m₂ ≠ 0`, the symmetric mass ratio `η` and
+    dimensionless mass difference `δ = (m₁ - m₂) / (m₁ + m₂)` satisfy `1 - 4η = δ²` with `δ = 0`
+    at equal masses, brackets the NANOGrav 15-year GWB relative uncertainty `7 / 24 ∈ [0.29, 0.30]`
+    and GW170817 chirp-mass relative uncertainty `1 / 297 ∈ [0.0033, 0.0034]`, and confirms
+    `GW170817ChirpMassTest` and `NANOGravGWBTest` consistency. -/
+theorem pta_s995_pn_mass_asymmetry_identity_and_pta_snr_matches_derived :
+    (∀ m1 m2 : ℝ, m1 + m2 ≠ 0 →
+      1 - 4 * pta_s987_symmetricMassRatio m1 m2 = (pta_s995_massAsymmetry m1 m2) ^ 2) ∧
+    (∀ m : ℝ, pta_s995_massAsymmetry m m = 0) ∧
+    nanograv_15yr_amplitude.uncertainty / nanograv_15yr_amplitude.value = 7 / 24 ∧
+    (7 / 24 : ℚ) ∈ Set.Icc (29 / 100 : ℚ) (30 / 100) ∧
+    gw170817_chirp_mass.uncertainty / gw170817_chirp_mass.value = 1 / 297 ∧
+    (1 / 297 : ℚ) ∈ Set.Icc (33 / 10000 : ℚ) (34 / 10000) ∧
+    TestablePrediction.isConsistent (alpha := GW170817ChirpMassTest) ∧
+    TestablePrediction.isConsistent (alpha := NANOGravGWBTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [nanograv_15yr_amplitude],
+          by rw [Set.mem_Icc]; norm_num,
+          by norm_num [gw170817_chirp_mass],
+          by rw [Set.mem_Icc]; norm_num,
+          gw170817ChirpMassTest_consistent,
+          nanoGravGWBTest_consistent⟩
+  · intro m1 m2 hsum
+    unfold pta_s987_symmetricMassRatio pta_s995_massAsymmetry
+    field_simp [hsum]
+    ring
+  · intro m
+    unfold pta_s995_massAsymmetry
+    ring
+
 #check pta_s991_mercurySemiLatusRectum_m
 #check pta_s991_solarGravitationalRadius_m
 #check pta_s991_reducedMass
 #check pta_s991_mercury_semi_latus_rectum_and_schwarzschild_ratio_matches_derived
 #check pta_s991_chirp_mass_reduced_mass_decomposition_and_nanograv_strain_matches_derived
+#check pta_s995_mercuryPerihelion_m
+#check pta_s995_mercuryAphelion_m
+#check pta_s995_massAsymmetry
+#check pta_s995_mercury_apsidal_geometry_and_semi_latus_matches_derived
+#check pta_s995_pn_mass_asymmetry_identity_and_pta_snr_matches_derived
 
 assert_pure_kernel mercury_gr_precession_matches_derived
 assert_pure_kernel gw170817_chirp_and_total_mass_matches_derived
@@ -1017,6 +1091,8 @@ assert_pure_kernel pta_s987_mercury_per_orbit_decomposition_matches_derived
 assert_pure_kernel pta_s987_symmetric_mass_ratio_chirp_matches_derived
 assert_pure_kernel pta_s991_mercury_semi_latus_rectum_and_schwarzschild_ratio_matches_derived
 assert_pure_kernel pta_s991_chirp_mass_reduced_mass_decomposition_and_nanograv_strain_matches_derived
+assert_pure_kernel pta_s995_mercury_apsidal_geometry_and_semi_latus_matches_derived
+assert_pure_kernel pta_s995_pn_mass_asymmetry_identity_and_pta_snr_matches_derived
 
 end PhysProof
 
