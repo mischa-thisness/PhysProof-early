@@ -261,5 +261,119 @@ theorem therm_part_s991_mixed_channels_and_equilibrium_noise_matches_derived
 assert_pure_kernel therm_part_s991_directed_vs_thermal_excess_variance_matches_derived
 assert_pure_kernel therm_part_s991_mixed_channels_and_equilibrium_noise_matches_derived
 
+/-- Single-channel zero-temperature directed ensemble at transmission `1/4`, matching
+    the net transmitted current `q / 4` of `biasedThermalChannels`. -/
+noncomputable def therm_part_s995_directedQuarterChannels : Unit → Channel :=
+  fun _ => directed (1 / 4) (by norm_num) (by norm_num)
+
+/-- Compares `therm_part_s995_directedQuarterChannels` (`p = 1/4, f_L = 1, f_R = 0`) against
+`biasedThermalChannels` (`p = 1/2, f_L = 3/4, f_R = 1/4`): both ensembles carry the exact same
+net current `q / 4`, but `therm_part_s995_directedQuarterChannels` has finite-window shot noise
+`3 q² / 8` whereas bidirectional thermal occupation raises `biasedThermalChannels` noise to
+`q² / 2` (an excess thermal noise of `q² / 8`), while the `p = 1/4` estimator recovers `q`
+(`1/3` and `1/4` inside the stored experimental intervals) on the directed channel. -/
+theorem therm_part_s995_equal_current_thermal_excess_noise_matches_derived
+    (q : ℝ) (hq : 0 < q) :
+    current therm_part_s995_directedQuarterChannels q 1 = q / 4 ∧
+    current biasedThermalChannels q 1 =
+      current therm_part_s995_directedQuarterChannels q 1 ∧
+    windowNoise therm_part_s995_directedQuarterChannels q 1 = 3 * q ^ 2 / 8 ∧
+    windowNoise biasedThermalChannels q 1 -
+      windowNoise therm_part_s995_directedQuarterChannels q 1 = q ^ 2 / 8 ∧
+    inferredCharge (windowNoise therm_part_s995_directedQuarterChannels q 1)
+      (current therm_part_s995_directedQuarterChannels q 1) (1 / 4) = q ∧
+    inferredCharge (windowNoise therm_part_s995_directedQuarterChannels (1 / 3) 1)
+      (current therm_part_s995_directedQuarterChannels (1 / 3) 1) (1 / 4) ∈
+        depicciotto_1997_fqhe_quasiparticle_charge_third.interval ∧
+    inferredCharge (windowNoise therm_part_s995_directedQuarterChannels (1 / 4) 1)
+      (current therm_part_s995_directedQuarterChannels (1 / 4) 1) (1 / 4) ∈
+        dolev_2008_fqhe_quasiparticle_charge_quarter.interval := by
+  have hd_cur : ∀ r : ℝ, current therm_part_s995_directedQuarterChannels r 1 = r / 4 := by
+    intro r
+    rw [current_eq]
+    norm_num [therm_part_s995_directedQuarterChannels, directed]
+    ring
+  have hd_noise : ∀ r : ℝ,
+      windowNoise therm_part_s995_directedQuarterChannels r 1 = 3 * r ^ 2 / 8 := by
+    intro r
+    rw [windowNoise_eq]
+    norm_num [therm_part_s995_directedQuarterChannels, directed]
+    ring
+  have hd_est : ∀ r : ℝ, 0 < r →
+      inferredCharge (windowNoise therm_part_s995_directedQuarterChannels r 1)
+        (current therm_part_s995_directedQuarterChannels r 1) (1 / 4) = r := by
+    intro r hr
+    rw [hd_cur r, hd_noise r]
+    unfold inferredCharge
+    have hr_ne : r ≠ 0 := ne_of_gt hr
+    field_simp [hr_ne]
+    ring
+  have hbt := biased_thermal_charge q
+  refine ⟨hd_cur q, ?_, hd_noise q, ?_, hd_est q hq, ?_, ?_⟩
+  · rw [hbt.1, hd_cur q]
+  · rw [hbt.2, hd_noise q]; ring
+  · rw [hd_est (1 / 3) (by norm_num)]
+    norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third]
+  · rw [hd_est (1 / 4) (by norm_num)]
+    norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+
+/-- Proves the additive Johnson–Nyquist decomposition between `mixedChannels` and
+`therm_part_s991_directedHalfChannels` (identical net current `q / 2`, excess equilibrium
+noise `q²`, and `3×` noise ratio), the `1 : 2 : 3` arithmetic progression of zero-temperature
+`p = 1/2` inferred charges across `directedHalfChannels`, `biasedThermalChannels`, and
+`mixedChannels`, and the exclusion of the uncalibrated `mixedChannels` `q = 1/3` estimate (`= 1`)
+from both `e/3` intervals. -/
+theorem therm_part_s995_channel_fano_hierarchy_and_mixed_decomposition_matches_derived
+    (q : ℝ) (hq : 0 < q) :
+    current mixedChannels q 1 =
+      current therm_part_s991_directedHalfChannels q 1 ∧
+    windowNoise mixedChannels q 1 -
+      windowNoise therm_part_s991_directedHalfChannels q 1 = q ^ 2 ∧
+    windowNoise mixedChannels q 1 =
+      3 * windowNoise therm_part_s991_directedHalfChannels q 1 ∧
+    inferredCharge (windowNoise therm_part_s991_directedHalfChannels q 1)
+      (current therm_part_s991_directedHalfChannels q 1) (1 / 2) +
+      inferredCharge (windowNoise mixedChannels q 1)
+        (current mixedChannels q 1) (1 / 2) =
+      2 * inferredCharge (windowNoise biasedThermalChannels q 1)
+        (current biasedThermalChannels q 1) (1 / 2) ∧
+    inferredCharge (windowNoise mixedChannels (1 / 3) 1)
+      (current mixedChannels (1 / 3) 1) (1 / 2) = 1 ∧
+    inferredCharge (windowNoise mixedChannels (1 / 3) 1)
+      (current mixedChannels (1 / 3) 1) (1 / 2) ∉
+        laughlin_1983_fqhe_fractional_charge_third.interval ∧
+    inferredCharge (windowNoise mixedChannels (1 / 3) 1)
+      (current mixedChannels (1 / 3) 1) (1 / 2) ∉
+        depicciotto_1997_fqhe_quasiparticle_charge_third.interval := by
+  have hd := therm_part_s991_directed_vs_thermal_excess_variance_matches_derived q hq
+  have hm := therm_part_s991_mixed_channels_and_equilibrium_noise_matches_derived q hq
+  have hbt_est : inferredCharge (windowNoise biasedThermalChannels q 1)
+      (current biasedThermalChannels q 1) (1 / 2) = 2 * q := by
+    rw [(biased_thermal_charge q).1, (biased_thermal_charge q).2]
+    unfold inferredCharge
+    have hq_ne : q ≠ 0 := ne_of_gt hq
+    field_simp [hq_ne]
+    ring
+  have hm_third := (therm_part_s991_mixed_channels_and_equilibrium_noise_matches_derived
+    (1 / 3) (by norm_num)).2.2.1
+  have hm_one : inferredCharge (windowNoise mixedChannels (1 / 3) 1)
+      (current mixedChannels (1 / 3) 1) (1 / 2) = 1 := by
+    linarith [hm_third]
+  refine ⟨?_, ?_, ?_, ?_, hm_one, ?_, ?_⟩
+  · rw [hm.1, hd.1]
+  · rw [hm.2.1, hd.2.1]; ring
+  · rw [hm.2.1, hd.2.1]; ring
+  · rw [hd.2.2.2.2.1, hm.2.2.1, hbt_est]; ring
+  · rw [hm_one]
+    norm_num [Measurement.interval, laughlin_1983_fqhe_fractional_charge_third]
+  · rw [hm_one]
+    norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third]
+
+#check therm_part_s995_directedQuarterChannels
+#check therm_part_s995_equal_current_thermal_excess_noise_matches_derived
+#check therm_part_s995_channel_fano_hierarchy_and_mixed_decomposition_matches_derived
+assert_pure_kernel therm_part_s995_equal_current_thermal_excess_noise_matches_derived
+assert_pure_kernel therm_part_s995_channel_fano_hierarchy_and_mixed_decomposition_matches_derived
+
 end PhysProof
 
