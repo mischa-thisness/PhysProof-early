@@ -160,6 +160,70 @@ theorem dqb_w3_singlet_quadrature_and_tsirelson_square_matches_derived (a : ℝ)
   · rw [hchsh_eq, grover_3qubit_iterations_value, mul_pow, Real.sq_sqrt (by norm_num)]
     norm_num
 
+/-- **Wave 15 derived 3-qubit Grover one-step success probability, two-step amplification gain,
+    and marked-to-unmarked amplitude ratio lock.** Connects the one-step marked amplitude
+    `GroverThreeQubit.step GroverThreeQubit.initial 0 = 5 / (2 * √8)`, the one-step Born
+    success probability `25 / 32`, the second-iteration probability gain
+    `successProbability - 25 / 32 = 21 / 128`, the two-step amplitude ratio
+    `afterTwo 0 / afterTwo 1 = -11`, and `GroverThreeQubitTest` consistency. -/
+theorem dqb_w15_grover_one_step_and_two_step_gain_matches_derived :
+    GroverThreeQubit.step GroverThreeQubit.initial 0 = 5 / (2 * Real.sqrt 8) ∧
+    (GroverThreeQubit.step GroverThreeQubit.initial 0) ^ 2 = 25 / 32 ∧
+    GroverThreeQubit.successProbability -
+      (GroverThreeQubit.step GroverThreeQubit.initial 0) ^ 2 = 21 / 128 ∧
+    GroverThreeQubit.afterTwo 0 / GroverThreeQubit.afterTwo 1 = -11 ∧
+    grover_3qubit_iterations.consistentWith (Set.Icc (2 : ℝ) 2) ∧
+    TestablePrediction.isConsistent (alpha := GroverThreeQubitTest) := by
+  have hstep : GroverThreeQubit.step GroverThreeQubit.initial 0 = 5 / (2 * Real.sqrt 8) := by
+    norm_num [GroverThreeQubit.step, GroverThreeQubit.diffusion, GroverThreeQubit.oracle,
+      GroverThreeQubit.initial, Fin.sum_univ_succ]
+    ring
+  have h1 : (GroverThreeQubit.step GroverThreeQubit.initial 0) ^ 2 = 25 / 32 := by
+    rw [hstep]
+    norm_num [div_pow, mul_pow, Real.sq_sqrt]
+  have ha0 : GroverThreeQubit.afterTwo 0 = 11 / (4 * Real.sqrt 8) := by
+    rw [GroverThreeQubit.afterTwo_amplitude]
+    simp
+  have ha1 : GroverThreeQubit.afterTwo 1 = -1 / (4 * Real.sqrt 8) := by
+    rw [GroverThreeQubit.afterTwo_amplitude]
+    simp
+  refine ⟨hstep, h1, ?_, ?_,
+    groverThreeQubitTest_consistent, groverThreeQubitTest_consistent⟩
+  · rw [GroverThreeQubit.successProbability_eq, h1]
+    norm_num
+  · rw [ha0, ha1]
+    have hsqrt8 : Real.sqrt 8 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
+    field_simp [hsqrt8]
+
+/-- **Wave 15 derived singlet Born hexagonal-angle correlations (`π/3`, `2π/3`) and squared
+    Tsirelson excess lock.** Proves `SingletBorn.expectation a (a + π/3) = -1/2`,
+    `SingletBorn.expectation a (a + 2π/3) = 1/2`, their exact cancellation, and that the
+    squared Tsirelson CHSH correlator exceeds `(grover_3qubit_iterations.value)² = 4`
+    by `4`, paired with `GroverThreeQubitTest` consistency. -/
+theorem dqb_w15_singlet_hexagonal_axes_and_chsh_excess_matches_derived (a : ℝ) :
+    SingletBorn.expectation a (a + Real.pi / 3) = -1 / 2 ∧
+    SingletBorn.expectation a (a + 2 * Real.pi / 3) = 1 / 2 ∧
+    SingletBorn.expectation a (a + Real.pi / 3) +
+      SingletBorn.expectation a (a + 2 * Real.pi / 3) = 0 ∧
+    dqb_w7_singletBornCHSH ^ 2 - (grover_3qubit_iterations.value : ℝ) ^ 2 = 4 ∧
+    grover_3qubit_iterations.consistentWith (Set.Icc (2 : ℝ) 2) ∧
+    TestablePrediction.isConsistent (alpha := GroverThreeQubitTest) := by
+  have hexp1 : SingletBorn.expectation a (a + Real.pi / 3) = -1 / 2 := by
+    rw [SingletBorn.expectation_eq_neg_cos,
+      show a - (a + Real.pi / 3) = -(Real.pi / 3) by ring,
+      Real.cos_neg, Real.cos_pi_div_three]
+    norm_num
+  have hexp2 : SingletBorn.expectation a (a + 2 * Real.pi / 3) = 1 / 2 := by
+    rw [SingletBorn.expectation_eq_neg_cos,
+      show a - (a + 2 * Real.pi / 3) = -(Real.pi - Real.pi / 3) by ring,
+      Real.cos_neg, Real.cos_pi_sub, Real.cos_pi_div_three]
+    norm_num
+  refine ⟨hexp1, hexp2, by linarith, ?_,
+    groverThreeQubitTest_consistent, groverThreeQubitTest_consistent⟩
+  rw [(dqb_w3_singlet_quadrature_and_tsirelson_square_matches_derived a).2.2.2,
+    grover_3qubit_iterations_value]
+  norm_num
+
 #check grover_three_qubit_benchmark_matches_derived
 #check singlet_born_correlation_matches_derived
 #check dqb_w7_singletBornCHSH
@@ -167,6 +231,8 @@ theorem dqb_w3_singlet_quadrature_and_tsirelson_square_matches_derived (a : ℝ)
 #check dqb_w7_singlet_born_chsh_tsirelson_matches_derived
 #check dqb_w3_grover_unmarked_suppression_and_failure_mass_matches_derived
 #check dqb_w3_singlet_quadrature_and_tsirelson_square_matches_derived
+#check dqb_w15_grover_one_step_and_two_step_gain_matches_derived
+#check dqb_w15_singlet_hexagonal_axes_and_chsh_excess_matches_derived
 example :
     GroverThreeQubit.successProbability / (GroverThreeQubit.initial 0 ^ 2) = 121 / 16 :=
   dqb_w7_grover_unitarity_and_amplification_matches_derived.2.2.2.1
@@ -177,4 +243,6 @@ assert_pure_kernel dqb_w7_grover_unitarity_and_amplification_matches_derived
 assert_pure_kernel dqb_w7_singlet_born_chsh_tsirelson_matches_derived
 assert_pure_kernel dqb_w3_grover_unmarked_suppression_and_failure_mass_matches_derived
 assert_pure_kernel dqb_w3_singlet_quadrature_and_tsirelson_square_matches_derived
+assert_pure_kernel dqb_w15_grover_one_step_and_two_step_gain_matches_derived
+assert_pure_kernel dqb_w15_singlet_hexagonal_axes_and_chsh_excess_matches_derived
 end PhysProof

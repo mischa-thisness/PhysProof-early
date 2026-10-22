@@ -377,6 +377,59 @@ theorem qd_bis_w4_mixed_cut_component_fidelities_and_midpoint_matches_derived :
     norm_num [qdPhotonicBranchingFidelityA]
     linarith
 
+/-- Connects unit normalization and orthogonality of the two global branch vectors
+`zeroVector (Fin 6)` and `rotatedProduct halfAngles` to the equal half-steps `(1 + √5) / 16`
+separating `1 / 2`, the heterogeneous two-cut fidelity `(9 + √5) / 16`, and `cutCeiling`,
+together with the tight rational enclosure `cutCeiling ∈ [904/1000, 905/1000]` and
+`qdPhotonicBranchingFidelityB` 1σ consistency `[699/1000, 707/1000]`. -/
+theorem qd_bis_w15_rotated_branch_norm_and_ceiling_midpoint_gap_matches_derived :
+    ‖zeroVector (Fin 6)‖ = 1 ∧
+    ‖rotatedProduct halfAngles‖ = 1 ∧
+    inner ℂ (zeroVector (Fin 6)) (rotatedProduct halfAngles) = 0 ∧
+    cutCeiling - (9 + Real.sqrt 5) / 16 = (1 + Real.sqrt 5) / 16 ∧
+    (9 + Real.sqrt 5) / 16 - 1 / 2 = (1 + Real.sqrt 5) / 16 ∧
+    cutCeiling ∈ Set.Icc (904 / 1000 : ℝ) (905 / 1000) ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) := by
+  refine ⟨zeroVector_norm, rotatedProduct_norm halfAngles, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [zero_rotated_inner]
+    change (overlap halfAngles : ℂ) = 0
+    rw [overlap_eq_zero halfAngles 0 system_overlap_zero]
+    norm_num
+  · unfold cutCeiling
+    ring
+  · ring
+  · rw [Set.mem_Icc]
+    unfold cutCeiling
+    have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+    constructor <;> nlinarith [Real.sqrt_nonneg 5]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
+/-- Connects unit normalization of both heterogeneous cut-product components `mixedState 0` and
+`mixedState 1`, their exact fidelity span `(1 + √5) / 8`, and the complement `1 - cutCeiling = (3 - √5) / 8`
+to `qdPhotonicPointerCoherenceB` 1σ consistency `[14/1000, 26/1000]` and `QDPhotonicObjectivityTestB`. -/
+theorem qd_bis_w15_mixed_states_unit_and_pointer_coherence_matches_derived :
+    ‖mixedState 0‖ = 1 ∧
+    ‖mixedState 1‖ = 1 ∧
+    GHZFidelityWitness.pureFidelity targetB (mixedState 0) -
+      GHZFidelityWitness.pureFidelity targetB (mixedState 1) =
+        (1 + Real.sqrt 5) / 8 ∧
+    1 - cutCeiling = (3 - Real.sqrt 5) / 8 ∧
+    qdPhotonicPointerCoherenceB.consistentWith (Set.Icc (14 / 1000 : ℝ) (26 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [mixedState_zero]
+    exact productState_norm 0
+  · rw [mixedState_one]
+    exact zeroVector_norm
+  · rw [mixedState_zero, attaining_product_fidelity, mixedState_one, zero_product_fidelity]
+    unfold cutCeiling
+    ring
+  · unfold cutCeiling
+    ring
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicPointerCoherenceB]
+
 #check branchingVector_eq_targetB
 #check targetB_biseparable_bound
 #check qd_all_cut_ceiling_and_interval_matches_derived
@@ -385,6 +438,8 @@ theorem qd_bis_w4_mixed_cut_component_fidelities_and_midpoint_matches_derived :
 #check qd_bis_w7_nontrivial_vs_empty_cut_separation_matches_derived
 #check qd_bis_w4_global_branch_orthonormality_and_strong_angles_matches_derived
 #check qd_bis_w4_mixed_cut_component_fidelities_and_midpoint_matches_derived
+#check qd_bis_w15_rotated_branch_norm_and_ceiling_midpoint_gap_matches_derived
+#check qd_bis_w15_mixed_states_unit_and_pointer_coherence_matches_derived
 example :
     GHZFidelityWitness.pureFidelity targetB (zeroVector (Fin 6)) ∈
       TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB :=
@@ -409,5 +464,7 @@ assert_pure_kernel qd_bis_w7_branching_vector_and_zero_product_matches_derived
 assert_pure_kernel qd_bis_w7_nontrivial_vs_empty_cut_separation_matches_derived
 assert_pure_kernel qd_bis_w4_global_branch_orthonormality_and_strong_angles_matches_derived
 assert_pure_kernel qd_bis_w4_mixed_cut_component_fidelities_and_midpoint_matches_derived
+assert_pure_kernel qd_bis_w15_rotated_branch_norm_and_ceiling_midpoint_gap_matches_derived
+assert_pure_kernel qd_bis_w15_mixed_states_unit_and_pointer_coherence_matches_derived
 
 end PhysProof.Validation.QDBiseparableBridge
