@@ -771,6 +771,46 @@ theorem neutrino_w18_z_invisible_width_deficit_and_solar_1sigma_interval_matches
     by simp [neutrino_generations_lep]; norm_num,
     neutrinoGenerationTest_consistent⟩
 
+/-- **Derived Type-I seesaw quadratic Dirac/Yukawa scaling (`m_ν(y·v, M_R) = y² m_ν(v, M_R)`), half-VEV mass bracket, and KATRIN 1σ interval lock.**
+    Proves that `neutrino_w5_seesawMass_eV (y * v) mR = y ^ 2 * neutrino_w5_seesawMass_eV v mR` for all `y, v, mR : ℝ`,
+    evaluates `neutrino_w5_seesawMass_eV (174 / 2) (10¹⁴) = 7569 / 100000 ∈ [0.075, 0.076]` eV,
+    and locks `neutrino_mass_katrin.interval = [9/20, 9/20]` alongside `NeutrinoKatrinSeesawTest` consistency. -/
+theorem neutrino_w22_seesaw_yukawa_quadratic_scaling_and_katrin_interval_matches_derived :
+    (∀ y v mR : ℝ,
+      neutrino_w5_seesawMass_eV (y * v) mR = y ^ 2 * neutrino_w5_seesawMass_eV v mR) ∧
+    neutrino_w5_seesawMass_eV (174 / 2) ((10 : ℝ) ^ 14) = 7569 / 100000 ∧
+    neutrino_w5_seesawMass_eV (174 / 2) ((10 : ℝ) ^ 14) ∈
+      Set.Icc (75 / 1000 : ℝ) (76 / 1000) ∧
+    neutrino_mass_katrin.interval = Set.Icc (9 / 20 : ℝ) (9 / 20) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoKatrinSeesawTest) := by
+  refine ⟨fun y v mR => by unfold neutrino_w5_seesawMass_eV; ring,
+    by unfold neutrino_w5_seesawMass_eV; norm_num,
+    by unfold neutrino_w5_seesawMass_eV; rw [Set.mem_Icc]; constructor <;> norm_num,
+    by unfold Measurement.interval; simp [neutrino_mass_katrin]; norm_num,
+    neutrinoKatrinSeesawTest_consistent⟩
+
+/-- **Derived Z-boson invisible width species additivity, single-species step `1671 / 10000` GeV, and `251 / 6 > 41σ` solar mass-splitting significance.**
+    Proves that `neutrino_w5_zInvisibleWidthGeV (n₁ + n₂) g = neutrino_w5_zInvisibleWidthGeV n₁ g + neutrino_w5_zInvisibleWidthGeV n₂ g`,
+    that adding a fourth neutrino species increments `Γ_inv` by `1671 / 10000` GeV, and that the
+    solar mass-squared splitting significance `Δm²₂₁ / σ = 251 / 6 > 41` with 5σ lower edge
+    `663 / 100` (`6.63 × 10⁻⁵` eV²) alongside `NeutrinoDeltaM21SolarTest` consistency. -/
+theorem neutrino_w22_z_width_species_additivity_and_solar_41sigma_pull_matches_derived :
+    (∀ n1 n2 g : ℝ,
+      neutrino_w5_zInvisibleWidthGeV (n1 + n2) g =
+        neutrino_w5_zInvisibleWidthGeV n1 g + neutrino_w5_zInvisibleWidthGeV n2 g) ∧
+    neutrino_w5_zInvisibleWidthGeV 4 (1671 / 10000) -
+      neutrino_w5_zInvisibleWidthGeV 3 (1671 / 10000) = 1671 / 10000 ∧
+    (delta_m21_squared.value : ℝ) / delta_m21_squared.uncertainty = 251 / 6 ∧
+    (41 : ℝ) < (delta_m21_squared.value : ℝ) / delta_m21_squared.uncertainty ∧
+    (delta_m21_squared.value : ℝ) - 5 * delta_m21_squared.uncertainty = 663 / 100 ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoDeltaM21SolarTest) := by
+  refine ⟨fun n1 n2 g => by unfold neutrino_w5_zInvisibleWidthGeV; ring,
+    by unfold neutrino_w5_zInvisibleWidthGeV; norm_num,
+    by simp [delta_m21_squared]; norm_num,
+    by simp [delta_m21_squared]; norm_num,
+    by simp [delta_m21_squared]; norm_num,
+    neutrinoDeltaM21SolarTest_consistent⟩
+
 #check neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived
 #check neutrino_w5_z_invisible_width_and_species_matches_derived
 #check neutrino_w9_seesaw_katrin_threshold_and_gut_solar_matches_derived
@@ -779,6 +819,8 @@ theorem neutrino_w18_z_invisible_width_deficit_and_solar_1sigma_interval_matches
 #check neutrino_w14_lep_pull_and_two_gen_exclusion_matches_derived
 #check neutrino_w18_seesaw_atmospheric_and_solar_hierarchy_ratio_matches_derived
 #check neutrino_w18_z_invisible_width_deficit_and_solar_1sigma_interval_matches_derived
+#check neutrino_w22_seesaw_yukawa_quadratic_scaling_and_katrin_interval_matches_derived
+#check neutrino_w22_z_width_species_additivity_and_solar_41sigma_pull_matches_derived
 example : neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 14) <
     (neutrino_mass_katrin.value : ℝ) :=
   neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived.2.1
@@ -790,5 +832,7 @@ assert_pure_kernel neutrino_w14_seesaw_decade_scaling_and_katrin_window_matches_
 assert_pure_kernel neutrino_w14_lep_pull_and_two_gen_exclusion_matches_derived
 assert_pure_kernel neutrino_w18_seesaw_atmospheric_and_solar_hierarchy_ratio_matches_derived
 assert_pure_kernel neutrino_w18_z_invisible_width_deficit_and_solar_1sigma_interval_matches_derived
+assert_pure_kernel neutrino_w22_seesaw_yukawa_quadratic_scaling_and_katrin_interval_matches_derived
+assert_pure_kernel neutrino_w22_z_width_species_additivity_and_solar_41sigma_pull_matches_derived
 
 end PhysProof

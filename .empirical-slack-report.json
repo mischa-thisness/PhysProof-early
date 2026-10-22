@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T14:39:33.346960+00:00",
+  "generated": "2026-10-22T15:44:06.851913+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
@@ -7,9 +7,9 @@
       "WEAK": 99,
       "NON_DISCRIMINATING": 22,
       "UNFALSIFIABLE_BY_WIDTH": 2,
-      "SELF_BANDED_TAUTOLOGY": 118,
+      "SELF_BANDED_TAUTOLOGY": 125,
       "UNDEFINED_ZERO_WIDTH": 50,
-      "NEGATED_CLAIM": 106,
+      "NEGATED_CLAIM": 110,
       "HYPOTHESIS_POSITION": 39
     },
     "median_approach_margin_decades": 0.6728,
@@ -1727,7 +1727,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
       "measurement_value": "115965218059/100000000000000",
       "measurement_uncertainty": "13/100000000000000",
@@ -1758,6 +1758,11 @@
         {
           "name": "electron_ae_consistent_with_qed_bound",
           "line": 242,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "eg2_w22_two_sigma_gap_three_sigma_overlap_and_laporta_excess_matches_derived",
+          "line": 919,
           "site_kind": "consistentWith"
         }
       ]
@@ -3370,7 +3375,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -3404,6 +3409,11 @@
         {
           "name": "ghz_bip_w18_branch_sum_unity_and_setting_a_interval_span_matches_derived",
           "line": 284,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "ghz_bip_w22_three_vs_six_qubit_self_and_branch_fidelities_matches_derived",
+          "line": 354,
           "site_kind": "consistentWith"
         }
       ]
@@ -3455,6 +3465,47 @@
           "site_kind": "consistentWith"
         }
       ]
+    },
+    {
+      "name": "ghz_bip_w22_cut_product_ceiling_and_setting_ab_mean_excess_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean",
+      "line": 390,
+      "site_kind": "consistentWith",
+      "measurement": "qdPhotonicPointerCoherenceB",
+      "bound_raw": "Set.Icc (14 / 1000 : \u211d) (26 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "measurement_value": "1/50",
+      "measurement_uncertainty": "3/500",
+      "measurement_interval": [
+        "7/500",
+        "13/500"
+      ],
+      "bound": [
+        "7/500",
+        "13/500"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "3/250",
+      "measurement_width": "3/250",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
     },
     {
       "name": "HBTThermalTest",
@@ -4149,7 +4200,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -4189,8 +4240,54 @@
           "name": "qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived",
           "line": 476,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_att_w22_ideal_vs_unfair_half_and_fair_half_accept_five_gaps_matches_derived",
+          "line": 556,
+          "site_kind": "consistentWith"
         }
       ]
+    },
+    {
+      "name": "qd_att_w22_fair_retention_invariance_and_half_biased_retention_gap_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean",
+      "line": 591,
+      "site_kind": "consistentWith",
+      "measurement": "qdPhotonicBranchingFidelityA",
+      "bound_raw": "Set.Icc (857 / 1000 : \u211d) (861 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "measurement_value": "859/1000",
+      "measurement_uncertainty": "1/500",
+      "measurement_interval": [
+        "857/1000",
+        "861/1000"
+      ],
+      "bound": [
+        "857/1000",
+        "861/1000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/250",
+      "measurement_width": "1/250",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
     },
     {
       "name": "qd_bis_w15_rotated_branch_norm_and_ceiling_midpoint_gap_matches_derived",
@@ -4202,7 +4299,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -4237,6 +4334,11 @@
           "name": "qd_bis_w18_heterogeneous_ensemble_bounds_and_center_offset_matches_derived",
           "line": 448,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_bis_w22_mixed_state_fidelity_span_and_midpoint_identity_matches_derived",
+          "line": 514,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -4250,7 +4352,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "1/50",
       "measurement_uncertainty": "3/500",
@@ -4279,7 +4381,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "qd_bis_w22_all_cut_product_gap_and_zero_product_excess_matches_derived",
+          "line": 548,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "qd_bis_w18_biseparable_ceiling_margin_and_setting_a_headroom_matches_derived",
@@ -4332,7 +4441,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -4366,6 +4475,11 @@
         {
           "name": "qd_br_w18_minor_schmidt_ceiling_sum_and_angle5_bounds_matches_derived",
           "line": 506,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_br_w22_cut_ceiling_quadratic_and_product_fidelity_difference_matches_derived",
+          "line": 569,
           "site_kind": "consistentWith"
         }
       ]
@@ -4419,6 +4533,47 @@
       ]
     },
     {
+      "name": "qd_br_w22_interval_midpoint_mixture_weights_and_crossed_span_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean",
+      "line": 605,
+      "site_kind": "consistentWith",
+      "measurement": "qdPhotonicPointerCoherenceA",
+      "bound_raw": "Set.Icc (-3 / 1000 : \u211d) (5 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "measurement_value": "1/1000",
+      "measurement_uncertainty": "1/250",
+      "measurement_interval": [
+        "-3/1000",
+        "1/200"
+      ],
+      "bound": [
+        "-3/1000",
+        "1/200"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/125",
+      "measurement_width": "1/125",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
       "name": "qd_den_w18_attaining_vs_crossed_witness_span_and_unit_gap_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
       "line": 466,
@@ -4428,7 +4583,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -4457,7 +4612,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "qd_den_w22_ideal_vs_heterogeneous_witness_span_and_midpoint_matches_derived",
+          "line": 533,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "qd_den_w18_heterogeneous_vs_center_witness_and_ordering_matches_derived",
@@ -4501,6 +4663,47 @@
       "klass": "SELF_BANDED_TAUTOLOGY"
     },
     {
+      "name": "qd_den_w22_center_vs_ideal_witness_offset_and_crossed_gap_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+      "line": 575,
+      "site_kind": "consistentWith",
+      "measurement": "qdPhotonicBranchingFidelityA",
+      "bound_raw": "Set.Icc (857 / 1000 : \u211d) (861 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "measurement_value": "859/1000",
+      "measurement_uncertainty": "1/500",
+      "measurement_interval": [
+        "857/1000",
+        "861/1000"
+      ],
+      "bound": [
+        "857/1000",
+        "861/1000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/250",
+      "measurement_width": "1/250",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
       "name": "qd_ro_w18_confused_endpoint_sum_and_boundary_heterogeneous_gap_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
       "line": 446,
@@ -4510,7 +4713,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -4539,7 +4742,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "qd_ro_w22_center_confused_readout_vs_endpoints_and_sum_matches_derived",
+          "line": 539,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "qd_ro_w18_interval_biased_retention_band_and_center_matches_derived",
@@ -4583,6 +4793,47 @@
       "klass": "SELF_BANDED_TAUTOLOGY"
     },
     {
+      "name": "qd_ro_w22_boundary_vs_heterogeneous_biased_retention_gap_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
+      "line": 585,
+      "site_kind": "consistentWith",
+      "measurement": "qdPhotonicBranchingFidelityA",
+      "bound_raw": "Set.Icc (857 / 1000 : \u211d) (861 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "measurement_value": "859/1000",
+      "measurement_uncertainty": "1/500",
+      "measurement_interval": [
+        "857/1000",
+        "861/1000"
+      ],
+      "bound": [
+        "857/1000",
+        "861/1000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/250",
+      "measurement_width": "1/250",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
       "name": "qd_rep_w18_high_power_one_and_two_trial_dominance_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean",
       "line": 428,
@@ -4592,7 +4843,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -4609,6 +4860,54 @@
       "bound_unbounded_above": false,
       "bound_width": "1/125",
       "measurement_width": "1/125",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "qd_rep_w22_boundary_one_and_two_trial_closed_form_and_decay_matches_derived",
+          "line": 515,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "qd_rep_w22_ideal_vs_high_power_three_trial_and_cumulative_drop_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean",
+      "line": 542,
+      "site_kind": "consistentWith",
+      "measurement": "qdPhotonicBranchingFidelityA",
+      "bound_raw": "Set.Icc (857 / 1000 : \u211d) (861 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "measurement_value": "859/1000",
+      "measurement_uncertainty": "1/500",
+      "measurement_interval": [
+        "857/1000",
+        "861/1000"
+      ],
+      "bound": [
+        "857/1000",
+        "861/1000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/250",
+      "measurement_width": "1/250",
       "dist_to_lo": "0",
       "dist_to_hi": "0",
       "contained": true,
@@ -4845,7 +5144,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "1/1000",
       "measurement_uncertainty": "1/250",
@@ -4874,7 +5173,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "qd_w22_fidelity_coherence_tradeoff_and_interval_sums_matches_derived",
+          "line": 781,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "qd_w18_settingA_headroom_and_pointer_coherence_tight_enclosures_matches_derived",
@@ -4886,7 +5192,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "1/50",
       "measurement_uncertainty": "3/500",
@@ -4903,6 +5209,54 @@
       "bound_unbounded_above": false,
       "bound_width": "3/250",
       "measurement_width": "3/250",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "qd_w22_fidelity_coherence_tradeoff_and_interval_sums_matches_derived",
+          "line": 782,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "qd_w22_broadcast_plateau_double_and_settingB_headroom_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "line": 750,
+      "site_kind": "consistentWith",
+      "measurement": "qdPhotonicBranchingFidelityA",
+      "bound_raw": "Set.Icc (857 / 1000 : \u211d) (861 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "measurement_value": "859/1000",
+      "measurement_uncertainty": "1/500",
+      "measurement_interval": [
+        "857/1000",
+        "861/1000"
+      ],
+      "bound": [
+        "857/1000",
+        "861/1000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/250",
+      "measurement_width": "1/250",
       "dist_to_lo": "0",
       "dist_to_hi": "0",
       "contained": true,
@@ -7917,7 +8271,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
@@ -7935,6 +8289,11 @@
         {
           "name": "hrecoil_w18_three_stage_frequency_reconstruction_matches_derived",
           "line": 430,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "hrecoil_w22_cascade_frequency_sum_and_difference_matches_derived",
+          "line": 483,
           "site_kind": "consistentWith"
         }
       ]
@@ -20764,6 +21123,47 @@
       "klass": "HYPOTHESIS_POSITION"
     },
     {
+      "name": "bell_w22_relative_lhv_excess_fraction_and_five_halves_threshold_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+      "line": 984,
+      "site_kind": "consistentWith",
+      "measurement": "aspect1982",
+      "bound_raw": "Set.Icc 0 (5 / 2)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+      "measurement_value": "27/10",
+      "measurement_uncertainty": "3/200",
+      "measurement_interval": [
+        "537/200",
+        "543/200"
+      ],
+      "bound": [
+        "0",
+        "5/2"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "5/2",
+      "measurement_width": "3/100",
+      "dist_to_lo": "537/200",
+      "dist_to_hi": "-43/200",
+      "contained": false,
+      "positivity_floor_excluded": [
+        "lo"
+      ],
+      "data_set_edges": [],
+      "slack_decades": 1.9208,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
+    },
+    {
       "name": "HensenCHSHTest",
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
       "line": 230,
@@ -21169,6 +21569,84 @@
       "measurement_width": "2/5",
       "dist_to_lo": "-89/50",
       "dist_to_hi": "69/50",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": "-inf",
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
+    },
+    {
+      "name": "chsh_lf_w22_three_sigma_lhv_clearance_and_pr_box_headroom_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+      "line": 919,
+      "site_kind": "consistentWith",
+      "measurement": "shalm_chsh",
+      "bound_raw": "Set.Icc 4 4",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+      "measurement_value": "237/100",
+      "measurement_uncertainty": "9/100",
+      "measurement_interval": [
+        "57/25",
+        "123/50"
+      ],
+      "bound": [
+        "4",
+        "4"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "0",
+      "measurement_width": "9/50",
+      "dist_to_lo": "-43/25",
+      "dist_to_hi": "77/50",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": "-inf",
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
+    },
+    {
+      "name": "chsh_lf_w22_three_sigma_lhv_clearance_and_pr_box_headroom_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+      "line": 920,
+      "site_kind": "consistentWith",
+      "measurement": "giustina_chsh",
+      "bound_raw": "Set.Icc 4 4",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+      "measurement_value": "59/25",
+      "measurement_uncertainty": "1/10",
+      "measurement_interval": [
+        "113/50",
+        "123/50"
+      ],
+      "bound": [
+        "4",
+        "4"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "0",
+      "measurement_width": "1/5",
+      "dist_to_lo": "-87/50",
+      "dist_to_hi": "77/50",
       "contained": false,
       "positivity_floor_excluded": [],
       "data_set_edges": [],
@@ -22275,6 +22753,45 @@
       "klass": "HYPOTHESIS_POSITION"
     },
     {
+      "name": "charge_unitarity_w22_lep_corrected_two_and_four_species_pulls_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+      "line": 1015,
+      "site_kind": "consistentWith",
+      "measurement": "neutrino_generations_lep_corrected",
+      "bound_raw": "Set.Icc (19 / 10 : \u211d) (21 / 10)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+      "measurement_value": "29963/10000",
+      "measurement_uncertainty": "37/5000",
+      "measurement_interval": [
+        "29889/10000",
+        "30037/10000"
+      ],
+      "bound": [
+        "19/10",
+        "21/10"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/5",
+      "measurement_width": "37/2500",
+      "dist_to_lo": "10889/10000",
+      "dist_to_hi": "-9037/10000",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 1.1308,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
+    },
+    {
       "name": "ElectronGMinus2Test",
       "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
       "line": 282,
@@ -22284,7 +22801,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
       "measurement_value": "115965218059/100000000000000",
       "measurement_uncertainty": "13/100000000000000",
@@ -22315,6 +22832,11 @@
         {
           "name": "electron_ae_consistent_with_qed_bound",
           "line": 242,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "eg2_w22_two_sigma_gap_three_sigma_overlap_and_laporta_excess_matches_derived",
+          "line": 919,
           "site_kind": "consistentWith"
         }
       ]
@@ -23986,7 +24508,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
@@ -24004,6 +24526,11 @@
         {
           "name": "hrecoil_w18_three_stage_frequency_reconstruction_matches_derived",
           "line": 430,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "hrecoil_w22_cascade_frequency_sum_and_difference_matches_derived",
+          "line": 483,
           "site_kind": "consistentWith"
         }
       ]
@@ -31595,7 +32122,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -31629,6 +32156,11 @@
         {
           "name": "ghz_bip_w18_branch_sum_unity_and_setting_a_interval_span_matches_derived",
           "line": 284,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "ghz_bip_w22_three_vs_six_qubit_self_and_branch_fidelities_matches_derived",
+          "line": 354,
           "site_kind": "consistentWith"
         }
       ]
@@ -31680,6 +32212,47 @@
           "site_kind": "consistentWith"
         }
       ]
+    },
+    {
+      "name": "ghz_bip_w22_cut_product_ceiling_and_setting_ab_mean_excess_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean",
+      "line": 390,
+      "site_kind": "consistentWith",
+      "measurement": "qdPhotonicPointerCoherenceB",
+      "bound_raw": "Set.Icc (14 / 1000 : \u211d) (26 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "measurement_value": "1/50",
+      "measurement_uncertainty": "3/500",
+      "measurement_interval": [
+        "7/500",
+        "13/500"
+      ],
+      "bound": [
+        "7/500",
+        "13/500"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "3/250",
+      "measurement_width": "3/250",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
     },
     {
       "name": "HBTThermalTest",
@@ -33362,7 +33935,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -33402,8 +33975,54 @@
           "name": "qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived",
           "line": 476,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_att_w22_ideal_vs_unfair_half_and_fair_half_accept_five_gaps_matches_derived",
+          "line": 556,
+          "site_kind": "consistentWith"
         }
       ]
+    },
+    {
+      "name": "qd_att_w22_fair_retention_invariance_and_half_biased_retention_gap_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean",
+      "line": 591,
+      "site_kind": "consistentWith",
+      "measurement": "qdPhotonicBranchingFidelityA",
+      "bound_raw": "Set.Icc (857 / 1000 : \u211d) (861 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "measurement_value": "859/1000",
+      "measurement_uncertainty": "1/500",
+      "measurement_interval": [
+        "857/1000",
+        "861/1000"
+      ],
+      "bound": [
+        "857/1000",
+        "861/1000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/250",
+      "measurement_width": "1/250",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
     },
     {
       "name": "qd_bis_w15_rotated_branch_norm_and_ceiling_midpoint_gap_matches_derived",
@@ -33415,7 +34034,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -33450,6 +34069,11 @@
           "name": "qd_bis_w18_heterogeneous_ensemble_bounds_and_center_offset_matches_derived",
           "line": 448,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_bis_w22_mixed_state_fidelity_span_and_midpoint_identity_matches_derived",
+          "line": 514,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -33463,7 +34087,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "1/50",
       "measurement_uncertainty": "3/500",
@@ -33492,7 +34116,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "qd_bis_w22_all_cut_product_gap_and_zero_product_excess_matches_derived",
+          "line": 548,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "qd_bis_w18_biseparable_ceiling_margin_and_setting_a_headroom_matches_derived",
@@ -33545,7 +34176,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -33579,6 +34210,11 @@
         {
           "name": "qd_br_w18_minor_schmidt_ceiling_sum_and_angle5_bounds_matches_derived",
           "line": 506,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_br_w22_cut_ceiling_quadratic_and_product_fidelity_difference_matches_derived",
+          "line": 569,
           "site_kind": "consistentWith"
         }
       ]
@@ -33632,6 +34268,47 @@
       ]
     },
     {
+      "name": "qd_br_w22_interval_midpoint_mixture_weights_and_crossed_span_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean",
+      "line": 605,
+      "site_kind": "consistentWith",
+      "measurement": "qdPhotonicPointerCoherenceA",
+      "bound_raw": "Set.Icc (-3 / 1000 : \u211d) (5 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "measurement_value": "1/1000",
+      "measurement_uncertainty": "1/250",
+      "measurement_interval": [
+        "-3/1000",
+        "1/200"
+      ],
+      "bound": [
+        "-3/1000",
+        "1/200"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/125",
+      "measurement_width": "1/125",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
       "name": "qd_den_w18_attaining_vs_crossed_witness_span_and_unit_gap_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
       "line": 466,
@@ -33641,7 +34318,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -33670,7 +34347,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "qd_den_w22_ideal_vs_heterogeneous_witness_span_and_midpoint_matches_derived",
+          "line": 533,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "qd_den_w18_heterogeneous_vs_center_witness_and_ordering_matches_derived",
@@ -33714,6 +34398,47 @@
       "klass": "SELF_BANDED_TAUTOLOGY"
     },
     {
+      "name": "qd_den_w22_center_vs_ideal_witness_offset_and_crossed_gap_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+      "line": 575,
+      "site_kind": "consistentWith",
+      "measurement": "qdPhotonicBranchingFidelityA",
+      "bound_raw": "Set.Icc (857 / 1000 : \u211d) (861 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "measurement_value": "859/1000",
+      "measurement_uncertainty": "1/500",
+      "measurement_interval": [
+        "857/1000",
+        "861/1000"
+      ],
+      "bound": [
+        "857/1000",
+        "861/1000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/250",
+      "measurement_width": "1/250",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
       "name": "qd_ro_w18_confused_endpoint_sum_and_boundary_heterogeneous_gap_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
       "line": 446,
@@ -33723,7 +34448,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -33752,7 +34477,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "qd_ro_w22_center_confused_readout_vs_endpoints_and_sum_matches_derived",
+          "line": 539,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "qd_ro_w18_interval_biased_retention_band_and_center_matches_derived",
@@ -33796,6 +34528,47 @@
       "klass": "SELF_BANDED_TAUTOLOGY"
     },
     {
+      "name": "qd_ro_w22_boundary_vs_heterogeneous_biased_retention_gap_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
+      "line": 585,
+      "site_kind": "consistentWith",
+      "measurement": "qdPhotonicBranchingFidelityA",
+      "bound_raw": "Set.Icc (857 / 1000 : \u211d) (861 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "measurement_value": "859/1000",
+      "measurement_uncertainty": "1/500",
+      "measurement_interval": [
+        "857/1000",
+        "861/1000"
+      ],
+      "bound": [
+        "857/1000",
+        "861/1000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/250",
+      "measurement_width": "1/250",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
       "name": "qd_rep_w18_high_power_one_and_two_trial_dominance_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean",
       "line": 428,
@@ -33805,7 +34578,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -33822,6 +34595,54 @@
       "bound_unbounded_above": false,
       "bound_width": "1/125",
       "measurement_width": "1/125",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "qd_rep_w22_boundary_one_and_two_trial_closed_form_and_decay_matches_derived",
+          "line": 515,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "qd_rep_w22_ideal_vs_high_power_three_trial_and_cumulative_drop_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean",
+      "line": 542,
+      "site_kind": "consistentWith",
+      "measurement": "qdPhotonicBranchingFidelityA",
+      "bound_raw": "Set.Icc (857 / 1000 : \u211d) (861 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "measurement_value": "859/1000",
+      "measurement_uncertainty": "1/500",
+      "measurement_interval": [
+        "857/1000",
+        "861/1000"
+      ],
+      "bound": [
+        "857/1000",
+        "861/1000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/250",
+      "measurement_width": "1/250",
       "dist_to_lo": "0",
       "dist_to_hi": "0",
       "contained": true,
@@ -34506,7 +35327,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "1/1000",
       "measurement_uncertainty": "1/250",
@@ -34535,7 +35356,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "qd_w22_fidelity_coherence_tradeoff_and_interval_sums_matches_derived",
+          "line": 781,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "qd_w18_settingA_headroom_and_pointer_coherence_tight_enclosures_matches_derived",
@@ -34547,7 +35375,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "1/50",
       "measurement_uncertainty": "3/500",
@@ -34564,6 +35392,54 @@
       "bound_unbounded_above": false,
       "bound_width": "3/250",
       "measurement_width": "3/250",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "qd_w22_fidelity_coherence_tradeoff_and_interval_sums_matches_derived",
+          "line": 782,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "qd_w22_broadcast_plateau_double_and_settingB_headroom_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "line": 750,
+      "site_kind": "consistentWith",
+      "measurement": "qdPhotonicBranchingFidelityA",
+      "bound_raw": "Set.Icc (857 / 1000 : \u211d) (861 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "measurement_value": "859/1000",
+      "measurement_uncertainty": "1/500",
+      "measurement_interval": [
+        "857/1000",
+        "861/1000"
+      ],
+      "bound": [
+        "857/1000",
+        "861/1000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/250",
+      "measurement_width": "1/250",
       "dist_to_lo": "0",
       "dist_to_hi": "0",
       "contained": true,
@@ -37876,11 +38752,11 @@
   "stats": {
     "files_scanned": 872,
     "measurements_indexed": 404,
-    "claims_total": 727,
-    "claims_parsed": 611,
+    "claims_total": 738,
+    "claims_parsed": 622,
     "claims_unparsed": 116,
-    "coverage_pct": 84.04,
-    "findings_count": 140,
+    "coverage_pct": 84.28,
+    "findings_count": 147,
     "suppressed_count": 6,
     "containment_violation_count": 0,
     "falsifier_contained_count": 0,

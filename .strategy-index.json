@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T08:42:14.841696",
+  "generated": "2026-10-22T09:51:12.042525",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45818,6 +45818,26 @@
       "type": "pattern",
       "context": "PhysProof.Validation",
       "description": "Four-worktree wave pattern with rsync of worker .lake/build/lib/lean/PhysProof/Validation artifacts avoids redundant compilation on main while preserving full lake-build verification. || Syncing compiled validation artifacts from isolated worker checkouts before running the top-level build keeps mul"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1000",
+      "description": "session 1000: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "PhysProof.Validation",
+      "description": "Session 1000 (Wave 22): Updated dashboard derived popup modal and push-dashboard.sh to ship and render all 1,485+ theorems across 138 files and all 91 reviewed trails across 365 rows; launching 4 parallel worktree subagents across 32 derived=10 modules to raise each from 10 to 12 (+64 theorems, cros"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+      "description": "Session 1000 Wave 22 added +64 pure-kernel *_matches_derived theorems across 32 validation modules, crossing 1,500+ to reach 1,549 derived theorems across 138/142 files || Session 1000 (Wave 22) crossed the 1,500-theorem milestone by proving 64 new pure-kernel derivation bridge theorems across 32 va"
+    },
+    {
+      "type": "pattern",
+      "context": "scripts/push-dashboard.sh",
+      "description": "Removed the legacy [:200] item cap on derived_bounds.items in push-dashboard.sh and updated renderDerivedModal waffle tiers so all 1,549 theorems and 138 files render in the derived popup modal || Removing the legacy 200-item slice on derived_bounds.items in push-dashboard.sh and updating the waffle"
     }
   ],
   "effectiveness": [
@@ -51432,7 +51452,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 72,
+    "activity_events": 76,
     "effectiveness_scored": 365
   },
   "by_module": {

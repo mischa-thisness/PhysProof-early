@@ -971,12 +971,69 @@ theorem charge_unitarity_w18_lep_corrected_half_sigma_pull_and_direct_ckm_interv
    ckmDirectRow1Test_consistent,
    neutrinoCountCorrectedTest_consistent⟩
 
+/-- **Derived `U(1)_Y` hypercharge assignments (`1/6`, `2/3`, `−1/3`, `−1/2`, `−1`), chiral hypercharge cancellation, and neutrality central-value membership.**
+    Proves the exact rational weak hypercharges across all five SM representation types,
+    establishes left-handed (`3 Y(Q_L) + Y(L_L) = 0`) and right-handed (`3 (Y(u_R) + Y(d_R)) + Y(e_R) = 0`)
+    per-generation hypercharge cancellation, and verifies that the measured central values of
+    `neutron_charge` and `matter_neutrality` lie inside `[-1, 3/5]` and `[-6/5, 1]` respectively. -/
+theorem charge_unitarity_w22_hypercharge_cancellation_and_neutrality_bounds_matches_derived :
+    hypercharge .quarkDoubletL = 1 / 6 ∧
+    hypercharge .upQuarkR = 2 / 3 ∧
+    hypercharge .downQuarkR = -(1 / 3) ∧
+    hypercharge .leptonDoubletL = -(1 / 2) ∧
+    hypercharge .electronR = -1 ∧
+    3 * hypercharge .quarkDoubletL + hypercharge .leptonDoubletL = 0 ∧
+    3 * (hypercharge .upQuarkR + hypercharge .downQuarkR) + hypercharge .electronR = 0 ∧
+    (neutron_charge.value : ℝ) ∈ Set.Icc (-1 : ℝ) (3 / 5) ∧
+    (matter_neutrality.value : ℝ) ∈ Set.Icc (-6 / 5 : ℝ) 1 ∧
+    TestablePrediction.isConsistent (alpha := NeutronChargeTest) :=
+  ⟨by norm_num [hypercharge],
+   by norm_num [hypercharge],
+   by norm_num [hypercharge],
+   by norm_num [hypercharge],
+   by norm_num [hypercharge],
+   by norm_num [hypercharge],
+   by norm_num [hypercharge],
+   by rw [Set.mem_Icc]; simp [neutron_charge]; norm_num,
+   by rw [Set.mem_Icc]; simp [matter_neutrality]; norm_num,
+   neutronChargeTest_consistent⟩
+
+/-- **Derived `10037 / 74 > 135σ` four-species and `9963 / 74 > 134σ` two-species exclusion pulls for corrected LEP `N_ν`, and refutation of `[1.9, 2.1]`.**
+    Proves that the luminosity-corrected LEP neutrino count `N_ν = 2.9963 ± 0.0074` excludes
+    `N_ν = 4` by `10037 / 74 > 135` standard deviations and `N_ν = 2` by `9963 / 74 > 134`
+    standard deviations, refutes the two-generation band `[19/10, 21/10]`, and conjoins
+    `NeutrinoCountCorrectedTest` consistency. -/
+theorem charge_unitarity_w22_lep_corrected_two_and_four_species_pulls_matches_derived :
+    (4 - (neutrino_generations_lep_corrected.value : ℝ)) /
+      neutrino_generations_lep_corrected.uncertainty = 10037 / 74 ∧
+    (135 : ℝ) < (4 - (neutrino_generations_lep_corrected.value : ℝ)) /
+      neutrino_generations_lep_corrected.uncertainty ∧
+    ((neutrino_generations_lep_corrected.value : ℝ) - 2) /
+      neutrino_generations_lep_corrected.uncertainty = 9963 / 74 ∧
+    (134 : ℝ) < ((neutrino_generations_lep_corrected.value : ℝ) - 2) /
+      neutrino_generations_lep_corrected.uncertainty ∧
+    ¬ neutrino_generations_lep_corrected.consistentWith (Set.Icc (19 / 10 : ℝ) (21 / 10)) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoCountCorrectedTest) :=
+  ⟨by simp [neutrino_generations_lep_corrected]; norm_num,
+   by simp [neutrino_generations_lep_corrected]; norm_num,
+   by simp [neutrino_generations_lep_corrected]; norm_num,
+   by simp [neutrino_generations_lep_corrected]; norm_num,
+   by
+     intro h
+     have hv := (Measurement.consistentWith_Icc_iff
+       neutrino_generations_lep_corrected (19 / 10) (21 / 10)).mp h
+     simp [neutrino_generations_lep_corrected] at hv
+     linarith [hv.2],
+   neutrinoCountCorrectedTest_consistent⟩
+
 #check charge_unitarity_w6_beta_decay_charge_conservation_matches_derived
 #check charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived
 #check charge_unitarity_w14_generation_anomaly_cancellation_and_neutrality_window_matches_derived
 #check charge_unitarity_w14_lep_luminosity_shift_and_unitarity_deficit_matches_derived
 #check charge_unitarity_w18_fractional_quark_charges_and_sub_quarter_sigma_neutrality_pulls_matches_derived
 #check charge_unitarity_w18_lep_corrected_half_sigma_pull_and_direct_ckm_intervals_matches_derived
+#check charge_unitarity_w22_hypercharge_cancellation_and_neutrality_bounds_matches_derived
+#check charge_unitarity_w22_lep_corrected_two_and_four_species_pulls_matches_derived
 
 /-- Concrete instance (Core Principle 6): the derived neutron charge, cast to `ℝ`, is
     the real number `0`, and it sits in the PDG interval. -/
@@ -1034,6 +1091,8 @@ assert_no_sorry charge_unitarity_w14_generation_anomaly_cancellation_and_neutral
 assert_no_sorry charge_unitarity_w14_lep_luminosity_shift_and_unitarity_deficit_matches_derived
 assert_no_sorry charge_unitarity_w18_fractional_quark_charges_and_sub_quarter_sigma_neutrality_pulls_matches_derived
 assert_no_sorry charge_unitarity_w18_lep_corrected_half_sigma_pull_and_direct_ckm_intervals_matches_derived
+assert_no_sorry charge_unitarity_w22_hypercharge_cancellation_and_neutrality_bounds_matches_derived
+assert_no_sorry charge_unitarity_w22_lep_corrected_two_and_four_species_pulls_matches_derived
 assert_pure_kernel electricCharge_chirality_blind
 assert_pure_kernel neutronChargeSM_eq_zero
 assert_pure_kernel hydrogenChargeSM_eq_zero
@@ -1073,6 +1132,8 @@ assert_pure_kernel charge_unitarity_w14_generation_anomaly_cancellation_and_neut
 assert_pure_kernel charge_unitarity_w14_lep_luminosity_shift_and_unitarity_deficit_matches_derived
 assert_pure_kernel charge_unitarity_w18_fractional_quark_charges_and_sub_quarter_sigma_neutrality_pulls_matches_derived
 assert_pure_kernel charge_unitarity_w18_lep_corrected_half_sigma_pull_and_direct_ckm_intervals_matches_derived
+assert_pure_kernel charge_unitarity_w22_hypercharge_cancellation_and_neutrality_bounds_matches_derived
+assert_pure_kernel charge_unitarity_w22_lep_corrected_two_and_four_species_pulls_matches_derived
 end PhysProof
 -- ============================================================
 

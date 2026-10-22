@@ -871,4 +871,76 @@ theorem spin_net_s996_equal_spin_puncture_scaling_and_meissner_relative_precisio
 assert_pure_kernel spin_net_s996_casimir_second_difference_and_four_puncture_area_matches_derived
 assert_pure_kernel spin_net_s996_equal_spin_puncture_scaling_and_meissner_relative_precision_matches_derived
 
+/-- **Derived SU(2) dimension-to-Casimir quadratic identity and octahedral 6-puncture area.**
+    Proves that for every spin label `j : SpinLabel`, the representation dimension `d_j = j + 1`
+    determines the Casimir eigenvalue via `(d_j² - 1) / 4 = C_j`, shows that a 6-puncture minimal
+    surface (`[1, 1, 1, 1, 1, 1]`) has area `6 * area_gap gamma_lP2`, and encloses the resulting
+    dimensionless 6-puncture area inside `[30.84, 31.20]` across `lqg_barbero_immirzi_parameter.interval`,
+    alongside `LQGMinSpinTest` and `LQGSpinHalfCasimirTest` consistency. -/
+theorem spin_net_s1000_casimir_spin_dim_identity_and_six_puncture_area_matches_derived :
+    (∀ j : SpinLabel, ((spinDim j : ℝ) ^ 2 - 1) / 4 = casimirEigenvalue j) ∧
+    (∀ gamma_lP2 : ℝ,
+      areaEigenvalue gamma_lP2 [1, 1, 1, 1, 1, 1] = 6 * area_gap gamma_lP2) ∧
+    (∀ γ ∈ lqg_barbero_immirzi_parameter.interval,
+      areaEigenvalue γ [1, 1, 1, 1, 1, 1] ∈ Set.Icc (3084 / 100 : ℝ) (3120 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := LQGMinSpinTest) ∧
+    TestablePrediction.isConsistent (alpha := LQGSpinHalfCasimirTest) := by
+  have h6 : ∀ gamma_lP2 : ℝ,
+      areaEigenvalue gamma_lP2 [1, 1, 1, 1, 1, 1] = 6 * area_gap gamma_lP2 := by
+    intro gamma_lP2
+    unfold areaEigenvalue area_gap
+    simp
+    norm_num
+    ring
+  refine ⟨?_, h6, ?_, lqgMinSpinTest_consistent, lqgSpinHalfCasimirTest_consistent⟩
+  · intro j
+    unfold spinDim casimirEigenvalue
+    push_cast
+    ring
+  · intro γ hγ
+    have hgap := (spin_net_w5_dimensionless_area_gap_matches_derived.2.1 γ hγ).1
+    rw [Set.mem_Icc] at hgap ⊢
+    rw [h6]
+    exact ⟨by linarith [hgap.1], by linarith [hgap.2]⟩
+
+/-- **Derived 3-puncture area additivity, reversal symmetry, and cumulative Casimir sum.**
+    Proves that for any `gamma_lP2 : ℝ` and spin labels `j₁ j₂ j₃ : SpinLabel`, the 3-puncture
+    area decomposes additively into single-puncture areas and is invariant under puncture-list
+    reversal (`[j₁, j₂, j₃]` vs `[j₃, j₂, j₁]`), and evaluates the cumulative sums
+    `C_{1/2} + C_1 + C_{3/2} + C_2 = 25 / 2` and `d_{1/2} + d_1 + d_{3/2} + d_2 = 14`,
+    alongside `LQGBarberoImmirziTest` consistency. -/
+theorem spin_net_s1000_three_puncture_commutativity_and_casimir_sum_matches_derived :
+    (∀ (gamma_lP2 : ℝ) (j₁ j₂ j₃ : SpinLabel),
+      areaEigenvalue gamma_lP2 [j₁, j₂, j₃] =
+        areaEigenvalue gamma_lP2 [j₁] + areaEigenvalue gamma_lP2 [j₂] +
+          areaEigenvalue gamma_lP2 [j₃] ∧
+      areaEigenvalue gamma_lP2 [j₁, j₂, j₃] =
+        areaEigenvalue gamma_lP2 [j₃, j₂, j₁]) ∧
+    casimirEigenvalue 1 + casimirEigenvalue 2 +
+      casimirEigenvalue 3 + casimirEigenvalue 4 = 25 / 2 ∧
+    spinDim 1 + spinDim 2 + spinDim 3 + spinDim 4 = 14 ∧
+    TestablePrediction.isConsistent (alpha := LQGBarberoImmirziTest) := by
+  have hadd : ∀ (gamma_lP2 : ℝ) (j₁ j₂ j₃ : SpinLabel),
+      areaEigenvalue gamma_lP2 [j₁, j₂, j₃] =
+        areaEigenvalue gamma_lP2 [j₁] + areaEigenvalue gamma_lP2 [j₂] +
+          areaEigenvalue gamma_lP2 [j₃] := by
+    intro gamma_lP2 j₁ j₂ j₃
+    unfold areaEigenvalue
+    simp
+    ring
+  refine ⟨?_,
+          by unfold casimirEigenvalue; norm_num,
+          by unfold spinDim; rfl,
+          lqgBarberoImmirziTest_consistent⟩
+  intro gamma_lP2 j₁ j₂ j₃
+  refine ⟨hadd gamma_lP2 j₁ j₂ j₃, ?_⟩
+  rw [hadd gamma_lP2 j₁ j₂ j₃, hadd gamma_lP2 j₃ j₂ j₁]
+  ring
+
+#check spin_net_s1000_casimir_spin_dim_identity_and_six_puncture_area_matches_derived
+#check spin_net_s1000_three_puncture_commutativity_and_casimir_sum_matches_derived
+assert_pure_kernel spin_net_s1000_casimir_spin_dim_identity_and_six_puncture_area_matches_derived
+assert_pure_kernel spin_net_s1000_three_puncture_commutativity_and_casimir_sum_matches_derived
+
 end PhysProof
+

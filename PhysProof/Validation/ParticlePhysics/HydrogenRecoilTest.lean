@@ -462,6 +462,65 @@ theorem hrecoil_w18_cascade_omitted_budget_equivalence_matches_derived
   have hbud := hydrogen_omitted_terms_must_meet_budget x rho scale delta12 delta26 hx hm h12_fit h26_fit
   exact ⟨by ring, ⟨by linarith [hbud.1], by linarith [hbud.2]⟩, hydrogen_finite_mass_certificate⟩
 
+/-- Across the CODATA 2022 `α⁻¹`, `m_p/m_e`, and `1S–2S` intervals, proves the
+    factorized `1S–6P` cascade sum and transition-difference identities for the
+    finite-mass frequency prediction `CoulombFiniteMass.transitionRatio x rho * nu12`,
+    and encloses their values in explicit Hz intervals. -/
+theorem hrecoil_w22_cascade_frequency_sum_and_difference_matches_derived
+    {aInverse rho nu12 : ℝ}
+    (ha : aInverse ∈ alpha_inverse_codata2022.interval)
+    (hr : rho ∈ proton_electron_mass_ratio.interval)
+    (h12 : nu12 ∈ hydrogen_1s_2s.interval) :
+    let x : ℝ := (1 / aInverse) ^ 2
+    nu12 + CoulombFiniteMass.transitionRatio x rho * nu12 =
+      (1 + CoulombFiniteMass.transitionRatio x rho) * nu12 ∧
+    nu12 - CoulombFiniteMass.transitionRatio x rho * nu12 =
+      (1 - CoulombFiniteMass.transitionRatio x rho) * nu12 ∧
+    nu12 + CoulombFiniteMass.transitionRatio x rho * nu12 ∈
+      Set.Icc (3196750594627586 : ℝ) 3196750594629860 ∧
+    nu12 - CoulombFiniteMass.transitionRatio x rho * nu12 ∈
+      Set.Icc (1735372231744176 : ℝ) 1735372231746450 ∧
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenFiniteMassBand := by
+  intro x
+  have hx : CoulombDirac.couplingBox x := hydrogen_codata_coupling_input ha
+  have hm : CoulombFiniteMass.massRatioBox rho := hydrogen_mass_input hr
+  rcases hydrogen_finite_mass_prediction_in_band hx hm h12 with ⟨ml, mu⟩
+  rcases h12 with ⟨hl, hu⟩
+  norm_num [hydrogenFiniteMassBand, Measurement.interval, hydrogen_1s_2s] at ml mu hl hu
+  refine ⟨by ring, by ring,
+    ⟨by linarith, by linarith⟩,
+    ⟨by linarith, by linarith⟩,
+    hydrogen_refutes_finite_mass_band⟩
+
+/-- Across the CODATA 2022 `α⁻¹`, `m_p/m_e`, `1S–2S`, and 2026 `2S–6P` intervals,
+    decomposes the total offset `nu26 - (8 / 27) * nu12` above the Bohr baseline into
+    the omitted radiative remainder `nu26 - CoulombFiniteMass.transitionRatio x rho * nu12`
+    plus the finite-mass Dirac+recoil shift, and encloses both in explicit Hz intervals. -/
+theorem hrecoil_w22_experimental_gap_decomposition_and_bohr_miss_matches_derived
+    {aInverse rho nu12 nu26 : ℝ}
+    (ha : aInverse ∈ alpha_inverse_codata2022.interval)
+    (hr : rho ∈ proton_electron_mass_ratio.interval)
+    (h12 : nu12 ∈ hydrogen_1s_2s.interval)
+    (h26 : nu26 ∈ hydrogen_2s_6p_2026.interval) :
+    let x : ℝ := (1 / aInverse) ^ 2
+    nu26 - (8 / 27) * nu12 =
+      (nu26 - CoulombFiniteMass.transitionRatio x rho * nu12) +
+        (CoulombFiniteMass.transitionRatio x rho - 8 / 27) * nu12 ∧
+    nu26 - CoulombFiniteMass.transitionRatio x rho * nu12 ∈
+      Set.Icc (1067167000 : ℝ) 1067171000 ∧
+    nu26 - (8 / 27) * nu12 ∈
+      Set.Icc (5385438000 : ℝ) 5385451000 ∧
+    HydrogenFiniteMassCertificate := by
+  intro x
+  have hx : CoulombDirac.couplingBox x := hydrogen_codata_coupling_input ha
+  have hm : CoulombFiniteMass.massRatioBox rho := hydrogen_mass_input hr
+  have hrem := hydrogen_finite_mass_remainder_required hx hm h12 h26
+  have h14 := hrecoil_w14_net_dirac_recoil_shift_over_bohr_matches_derived ha hr h12
+  refine ⟨by ring,
+    ⟨hrem.1, hrem.2⟩,
+    ⟨by linarith [hrem.1, h14.2.1], by linarith [hrem.2, h14.2.2.1]⟩,
+    hydrogen_finite_mass_certificate⟩
+
 #check hydrogen_finite_mass_certificate
 #check hydrogen_codata_finite_mass_band_matches_derived
 #check hydrogen_codata_recoil_shift_matches_derived
@@ -473,6 +532,8 @@ theorem hrecoil_w18_cascade_omitted_budget_equivalence_matches_derived
 #check hrecoil_w14_zero_1s2s_remainder_special_case_matches_derived
 #check hrecoil_w18_three_stage_frequency_reconstruction_matches_derived
 #check hrecoil_w18_cascade_omitted_budget_equivalence_matches_derived
+#check hrecoil_w22_cascade_frequency_sum_and_difference_matches_derived
+#check hrecoil_w22_experimental_gap_decomposition_and_bohr_miss_matches_derived
 example : CoulombFiniteMass.massRatioBox (proton_electron_mass_ratio.value : ℝ) :=
   hydrogen_mass_input proton_electron_mass_ratio.value_mem_interval
 assert_no_sorry hydrogen_finite_mass_certificate
@@ -487,4 +548,7 @@ assert_pure_kernel hrecoil_w14_net_dirac_recoil_shift_over_bohr_matches_derived
 assert_pure_kernel hrecoil_w14_zero_1s2s_remainder_special_case_matches_derived
 assert_pure_kernel hrecoil_w18_three_stage_frequency_reconstruction_matches_derived
 assert_pure_kernel hrecoil_w18_cascade_omitted_budget_equivalence_matches_derived
+assert_pure_kernel hrecoil_w22_cascade_frequency_sum_and_difference_matches_derived
+assert_pure_kernel hrecoil_w22_experimental_gap_decomposition_and_bohr_miss_matches_derived
 end PhysProof
+

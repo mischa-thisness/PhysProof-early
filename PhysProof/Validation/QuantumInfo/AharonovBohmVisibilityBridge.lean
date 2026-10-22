@@ -392,6 +392,77 @@ theorem ab_vis_s996_third_and_two_thirds_fluxon_partial_visibility_matches_deriv
   rw [hp1, hp2, aharonov_bohm_phase_ratio_value]
   norm_num
 
+/-- Derived partial-visibility simultaneous flux-and-bias reversal invariance
+(`fluxBorn(-Φ, -θ) = fluxBorn(Φ, θ)`), half-fluxon quadrature sum of squares
+(`(fluxBorn(Φ, θ) - 1/2)² + (fluxBorn(Φ + Φ₀(2e)/2, θ) - 1/2)² = (r² / 4) * aharonov_bohm_phase_ratio.value`),
+and `TestablePrediction.isConsistent` witness. -/
+theorem ab_vis_s1000_partial_visibility_quadrature_sum_and_sign_inversion_matches_derived
+    (a b : E) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (r : ℝ) (hab : inner ℂ a b = (r : ℂ))
+    (e ℏ Φ θ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxBorn a b e ℏ (-Φ) (-θ) = fluxBorn a b e ℏ Φ θ ∧
+    (fluxBorn a b e ℏ Φ θ - 1 / 2) ^ 2 +
+      (fluxBorn a b e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ - 1 / 2) ^ 2 =
+      (r ^ 2 / 4) * (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hneg : (e / ℏ) * (-Φ) - (-θ) = -((e / ℏ) * Φ - θ) := by ring
+  have hhalf :
+      (e / ℏ) * (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) - θ =
+        ((e / ℏ) * Φ - θ) + Real.pi / 2 := by
+    unfold fluxQuantumNatural
+    field_simp
+    ring
+  refine ⟨?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [flux_readout a b ha hb r hab e ℏ (-Φ) (-θ),
+        flux_readout a b ha hb r hab e ℏ Φ θ,
+        hneg, Real.cos_neg]
+  · rw [flux_readout a b ha hb r hab e ℏ Φ θ,
+        flux_readout a b ha hb r hab e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ,
+        hhalf, Real.cos_add_pi_div_two, aharonov_bohm_phase_ratio_value]
+    have hcs := Real.cos_sq_add_sin_sq ((e / ℏ) * Φ - θ)
+    linear_combination (r ^ 2 / 4) * hcs
+
+/-- Derived four-point half-fluxon quadrature cycle sum (`= 2 * aharonov_bohm_phase_ratio.value`)
+and `π/3`-tilted detector-record quadrature sum of squares (`= 1/16`), alongside
+`TestablePrediction.isConsistent`. -/
+theorem ab_vis_s1000_four_point_partial_visibility_cycle_and_tilted_quadrature_matches_derived
+    (a b : E) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (r : ℝ) (hab : inner ℂ a b = (r : ℂ))
+    (e ℏ Φ θ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxBorn a b e ℏ Φ θ +
+      fluxBorn a b e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ +
+      fluxBorn a b e ℏ (Φ + fluxQuantumNatural (2 * e) ℏ) θ +
+      fluxBorn a b e ℏ (Φ + (3 / 2) * fluxQuantumNatural (2 * e) ℏ) θ =
+      2 * (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) e ℏ Φ θ - 1 / 2) ^ 2 +
+      (fluxBorn referenceRecord (tiltedRecord (Real.pi / 3))
+        e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ - 1 / 2) ^ 2 = 1 / 16 ∧
+    16 * ((fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) e ℏ Φ θ - 1 / 2) ^ 2 +
+      (fluxBorn referenceRecord (tiltedRecord (Real.pi / 3))
+        e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ - 1 / 2) ^ 2) =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hp1 := (ab_vis_s996_general_flux_translation_inversion_and_periodicity_matches_derived
+    a b ha hb r hab e ℏ Φ θ he hℏ).1
+  have hp2 := (ab_vis_s996_general_flux_translation_inversion_and_periodicity_matches_derived
+    a b ha hb r hab e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ he hℏ).1
+  have h32 :
+      Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ + fluxQuantumNatural (2 * e) ℏ =
+        Φ + (3 / 2) * fluxQuantumNatural (2 * e) ℏ := by ring
+  rw [h32] at hp2
+  have htilted := (ab_vis_s1000_partial_visibility_quadrature_sum_and_sign_inversion_matches_derived
+    referenceRecord (tiltedRecord (Real.pi / 3)) referenceRecord_norm (tiltedRecord_norm _)
+    (Real.cos (Real.pi / 3)) (records_overlap (Real.pi / 3)) e ℏ Φ θ he hℏ).2.1
+  rw [Real.cos_pi_div_three, aharonov_bohm_phase_ratio_value] at htilted
+  have h16 :
+      (fluxBorn referenceRecord (tiltedRecord (Real.pi / 3)) e ℏ Φ θ - 1 / 2) ^ 2 +
+        (fluxBorn referenceRecord (tiltedRecord (Real.pi / 3))
+          e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ - 1 / 2) ^ 2 = 1 / 16 := by
+    linarith [htilted]
+  refine ⟨by linarith [hp1, hp2], h16, ?_, aharonovBohmTest_consistent⟩
+  rw [h16, aharonov_bohm_phase_ratio_value]
+  norm_num
+
 #check ab_visibility_ideal_limit_matches_derived
 #check ab_quadrature_separation_matches_derived
 #check ab_vis_w6_one_fluxon_contrast_inversion_matches_derived
@@ -402,6 +473,8 @@ theorem ab_vis_s996_third_and_two_thirds_fluxon_partial_visibility_matches_deriv
 #check ab_vis_s992_other_port_complement_and_visibility_bounds_matches_derived
 #check ab_vis_s996_general_flux_translation_inversion_and_periodicity_matches_derived
 #check ab_vis_s996_third_and_two_thirds_fluxon_partial_visibility_matches_derived
+#check ab_vis_s1000_partial_visibility_quadrature_sum_and_sign_inversion_matches_derived
+#check ab_vis_s1000_four_point_partial_visibility_cycle_and_tilted_quadrature_matches_derived
 
 assert_pure_kernel flux_readout
 assert_pure_kernel path_record_to_flux
@@ -423,6 +496,9 @@ assert_pure_kernel ab_vis_s992_half_fluxon_biased_extremum_and_splitter_norm_mat
 assert_pure_kernel ab_vis_s992_other_port_complement_and_visibility_bounds_matches_derived
 assert_pure_kernel ab_vis_s996_general_flux_translation_inversion_and_periodicity_matches_derived
 assert_pure_kernel ab_vis_s996_third_and_two_thirds_fluxon_partial_visibility_matches_derived
+assert_pure_kernel ab_vis_s1000_partial_visibility_quadrature_sum_and_sign_inversion_matches_derived
+assert_pure_kernel ab_vis_s1000_four_point_partial_visibility_cycle_and_tilted_quadrature_matches_derived
 
 end PhysProof.AharonovBohmVisibilityBridge
+
 

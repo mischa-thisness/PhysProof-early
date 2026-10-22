@@ -807,6 +807,53 @@ theorem cp_viol_w18_jarlskog_zero_pull_and_5sigma_cp_violation_clearance_matches
     by unfold Measurement.interval; simp [jarlskog_invariant]; norm_num,
     jarlskogCPTest_consistent⟩
 
+/-- **Derived exact rational 1σ intervals for CKM magnitudes and first-row sum, and Wolfenstein apex-squared ratio `(1 - |V_ud|² - |V_us|²) / |V_us|⁶ ∈ [13/100, 14/100]`.**
+    Locks the exact rational 1σ intervals of `ckm_vud`, `ckm_vus`, `ckm_vcb`, and `ckm_row1_sum_sq`,
+    brackets the unitarity-implied third-generation Cabibbo-scaled ratio `(1 - ckm_row1_sum_sq.value) / ckm_vus.value ^ 6`
+    in `[13/100, 14/100]`, and conjoins `CKMUnitarityTest` consistency. -/
+theorem cp_viol_w22_ckm_1sigma_intervals_and_wolfenstein_apex_sq_matches_derived :
+    ckm_vud.interval = Set.Icc (97419 / 100000 : ℝ) (97451 / 100000) ∧
+    ckm_vus.interval = Set.Icc (22433 / 100000 : ℝ) (22567 / 100000) ∧
+    ckm_vcb.interval = Set.Icc (4097 / 100000 : ℝ) (4267 / 100000) ∧
+    ckm_row1_sum_sq.interval = Set.Icc (399833169 / 400000000 : ℝ) (400153169 / 400000000) ∧
+    (1 - (ckm_row1_sum_sq.value : ℝ)) / (ckm_vus.value : ℝ) ^ 6 ∈
+      Set.Icc (13 / 100 : ℝ) (14 / 100) ∧
+    TestablePrediction.isConsistent (alpha := CKMUnitarityTest) := by
+  refine ⟨by unfold Measurement.interval; simp [ckm_vud]; norm_num,
+    by unfold Measurement.interval; simp [ckm_vus]; norm_num,
+    by unfold Measurement.interval; simp [ckm_vcb]; norm_num,
+    by unfold Measurement.interval; simp [ckm_row1_sum_sq]; norm_num,
+    by rw [Set.mem_Icc]; simp [ckm_row1_sum_sq, ckm_vus]; norm_num,
+    ckmUnitarityTest_consistent⟩
+
+/-- **Derived reduced-Jarlskog complement `1 - J / J_max ∈ [919/1000, 920/1000]`, Wolfenstein `J_max - J` headroom bracket, and global-fit unitarity pull.**
+    Proves the exact complement identity `1 - cp_viol_w14_reducedJarlskog = (cp_viol_w6_wolfensteinJMax - J) / cp_viol_w6_wolfensteinJMax`,
+    brackets `1 - cp_viol_w14_reducedJarlskog` in `[919/1000, 920/1000]` and `cp_viol_w6_wolfensteinJMax - J`
+    in `[35 × 10⁻⁵, 36 × 10⁻⁵]`, computes the exact global-fit unitarity pull `(1 - ckm_row1_sum_sq.value) / σ = 6831 / 160000`,
+    and bundles `JarlskogCPTest` consistency. -/
+theorem cp_viol_w22_reduced_jarlskog_complement_and_jmax_headroom_matches_derived :
+    1 - cp_viol_w14_reducedJarlskog =
+      (cp_viol_w6_wolfensteinJMax - jarlskog_invariant.value) / cp_viol_w6_wolfensteinJMax ∧
+    1 - cp_viol_w14_reducedJarlskog ∈ Set.Icc (919 / 1000 : ℝ) (920 / 1000) ∧
+    cp_viol_w6_wolfensteinJMax - (jarlskog_invariant.value : ℝ) ∈
+      Set.Icc (35 / 10 ^ 5 : ℝ) (36 / 10 ^ 5) ∧
+    (1 - (ckm_row1_sum_sq.value : ℝ)) / ckm_row1_sum_sq.uncertainty = 6831 / 160000 ∧
+    TestablePrediction.isConsistent (alpha := JarlskogCPTest) := by
+  refine ⟨?_, ?_, ?_,
+    by simp [ckm_row1_sum_sq]; norm_num,
+    jarlskogCPTest_consistent⟩
+  · unfold cp_viol_w14_reducedJarlskog cp_viol_w6_wolfensteinJMax
+    simp [jarlskog_invariant, ckm_vud, ckm_vus, ckm_vcb]
+    norm_num
+  · unfold cp_viol_w14_reducedJarlskog cp_viol_w6_wolfensteinJMax
+    rw [Set.mem_Icc]
+    simp [jarlskog_invariant, ckm_vud, ckm_vus, ckm_vcb]
+    norm_num
+  · unfold cp_viol_w6_wolfensteinJMax
+    rw [Set.mem_Icc]
+    simp [jarlskog_invariant, ckm_vud, ckm_vus, ckm_vcb]
+    norm_num
+
 #check cp_viol_vub_sq_unitarity_deficit_matches_derived
 #check cp_viol_cabibbo_power_scaling_matches_derived
 #check cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_derived
@@ -818,6 +865,8 @@ theorem cp_viol_w18_jarlskog_zero_pull_and_5sigma_cp_violation_clearance_matches
 #check cp_viol_w14_reduced_jarlskog_sin_delta_and_cp_floor_matches_derived
 #check cp_viol_w18_exact_row1_unitarity_deficit_and_wolfenstein_lambda6_scale_matches_derived
 #check cp_viol_w18_jarlskog_zero_pull_and_5sigma_cp_violation_clearance_matches_derived
+#check cp_viol_w22_ckm_1sigma_intervals_and_wolfenstein_apex_sq_matches_derived
+#check cp_viol_w22_reduced_jarlskog_complement_and_jmax_headroom_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -839,6 +888,8 @@ assert_pure_kernel cp_viol_w14_wolfenstein_a_parameter_and_disjointness_matches_
 assert_pure_kernel cp_viol_w14_reduced_jarlskog_sin_delta_and_cp_floor_matches_derived
 assert_pure_kernel cp_viol_w18_exact_row1_unitarity_deficit_and_wolfenstein_lambda6_scale_matches_derived
 assert_pure_kernel cp_viol_w18_jarlskog_zero_pull_and_5sigma_cp_violation_clearance_matches_derived
+assert_pure_kernel cp_viol_w22_ckm_1sigma_intervals_and_wolfenstein_apex_sq_matches_derived
+assert_pure_kernel cp_viol_w22_reduced_jarlskog_complement_and_jmax_headroom_matches_derived
 
 end PhysProof
 

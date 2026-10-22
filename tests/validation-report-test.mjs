@@ -191,7 +191,7 @@ ctx.evEvidence={status:'ready',rows:catalogue.rows};
 assert.match(ctx.evShell(ctx.bundle),/id="ev-unification-title"/);
 console.log('PASS shared-model goal, six scoped connections, source links, dynamic evidence counts and unavailable/stale-data boundaries');
 const advances=ctx.evReviewedAdvances();
-assert.match(advances, /22 reviewed bound rows/);
+assert.match(advances, new RegExp(reviewedCount + ' reviewed bound rows'));
 assert.equal((advances.match(/Reviewed derivation trail/g)||[]).length,6);
 assert.match(advances, /six-Pauli-input average/);
 assert.match(advances, /postselection justification/);
@@ -210,11 +210,12 @@ ctx.evEvidence={status:'ready',rows:catalogue.rows.map(r=>r.name==='hom_dip_hom_
 assert.equal(ctx.evValidCatalogue({...catalogue,rows:ctx.evEvidence.rows}),true);
 assert.match(ctx.evReviewedAdvances(), /Separate HOM model law/);
 console.log('PASS null HOM source lead hides safely; null before matching lead preserves model note');
-ctx.evEvidence={status:'ready',rows:catalogue.rows};
+ctx.evEvidence={status:'ready',rows:catalogue.rows.map(r=>['hom_dip_hom_1987','hom_dip_on_chip_modern','hom_classical_ceiling'].includes(r.name)?{...r,review_status:'unreviewed',review:null}:r)};
 for (const name of ['hom_dip_hom_1987','hom_dip_on_chip_modern','hom_classical_ceiling']) {
   assert.match(ctx.evInspector(ctx.evRows.find(r=>r.name===name),0), /Derivation trail unreviewed/);
   assert.doesNotMatch(ctx.evInspector(ctx.evRows.find(r=>r.name===name),0), /Reviewed derivation trail/);
 }
+ctx.evEvidence={status:'ready',rows:catalogue.rows};
 assert.doesNotMatch(ctx.evInspector({...ctx.evRows.find(r=>r.name==='bcs_gap_ratio'),source_path:'Other.lean'},0), /Reviewed derivation trail/);
 const reviewed=catalogue.rows.find(r=>r.name==='bcs_gap_ratio');
 const stale={...reviewed,review_status:'stale_review'};

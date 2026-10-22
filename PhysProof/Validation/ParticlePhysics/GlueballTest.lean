@@ -797,6 +797,60 @@ theorem glueball_w18_mass_ratio_difference_and_one_sigma_gap_matches_derived :
     by simp [glueball_2pp, glueball_0pp]; norm_num,
     stringTensionTest_consistent⟩
 
+/-- **Derived mass-squared excitation splittings `m₂² - m₁² = (m₂ - m₁)(m₂ + m₁)` and
+    dimensionless `(m² - m₀²) / σ` Regge-scale brackets.**
+    Proves `m₂ ^ 2 - m₁ ^ 2 = (m₂ - m₁) * (m₂ + m₁)`, evaluates
+    `m(2++)² - m(0++)² = 2788 / 1000` GeV² and `m(0-+)² - m(0++)² = 36295 / 10000` GeV²,
+    brackets `(m(2++)² - m(0++)²) / σ` in `[1440 / 100, 1441 / 100]` and
+    `(m(0-+)² - m(0++)²) / σ` in `[1874 / 100, 1875 / 100]`, and conjoins
+    `GlueballMassGapTest` and `StringTensionTest` consistency. -/
+theorem glueball_w22_mass_sq_splitting_and_string_tension_units_matches_derived :
+    (∀ m₁ m₂ : ℝ, m₂ ^ 2 - m₁ ^ 2 = (m₂ - m₁) * (m₂ + m₁)) ∧
+    (glueball_2pp.value : ℝ) ^ 2 - (glueball_0pp.value : ℝ) ^ 2 = 2788 / 1000 ∧
+    (glueball_0mp.value : ℝ) ^ 2 - (glueball_0pp.value : ℝ) ^ 2 = 36295 / 10000 ∧
+    ((glueball_2pp.value : ℝ) ^ 2 - (glueball_0pp.value : ℝ) ^ 2) /
+      glueball_w14_stringTensionSq string_tension.value ∈
+      Set.Icc (1440 / 100 : ℝ) (1441 / 100) ∧
+    ((glueball_0mp.value : ℝ) ^ 2 - (glueball_0pp.value : ℝ) ^ 2) /
+      glueball_w14_stringTensionSq string_tension.value ∈
+      Set.Icc (1874 / 100 : ℝ) (1875 / 100) ∧
+    TestablePrediction.isConsistent (alpha := GlueballMassGapTest) ∧
+    TestablePrediction.isConsistent (alpha := StringTensionTest) := by
+  refine ⟨fun m₁ m₂ => by ring,
+    by simp [glueball_2pp, glueball_0pp]; norm_num,
+    by simp [glueball_0mp, glueball_0pp]; norm_num,
+    by unfold glueball_w14_stringTensionSq; rw [Set.mem_Icc]; simp [glueball_2pp, glueball_0pp, string_tension]; norm_num,
+    by unfold glueball_w14_stringTensionSq; rw [Set.mem_Icc]; simp [glueball_0mp, glueball_0pp, string_tension]; norm_num,
+    glueballMassGapTest_consistent,
+    stringTensionTest_consistent⟩
+
+/-- **Derived `0-+` minus `2++` dimensionless string-tension and Sommer-scale splittings,
+    plus `631` MeV 1σ separation between `0++` and `0-+`.**
+    Proves `glueball_w5_massRatio m(0-+) √σ - glueball_w5_massRatio m(2++) √σ = (m(0-+) - m(2++)) / √σ`,
+    brackets this ratio gap in `[38 / 100, 39 / 100]`, evaluates
+    `r₀ m(0-+) - r₀ m(2++) = 697 / 10000`, computes the exact 1σ separation
+    `(m(0-+) - σ(0-+)) - (m(0++) + σ(0++)) = 631 / 1000` GeV, and conjoins
+    `glueball_0pp.disjointFrom glueball_0mp` and `PionMassTest` consistency. -/
+theorem glueball_w22_pseudoscalar_tensor_gap_and_sommer_string_product_matches_derived :
+    glueball_w5_massRatio glueball_0mp.value string_tension.value -
+      glueball_w5_massRatio glueball_2pp.value string_tension.value =
+      ((glueball_0mp.value : ℝ) - glueball_2pp.value) / string_tension.value ∧
+    glueball_w5_massRatio glueball_0mp.value string_tension.value -
+      glueball_w5_massRatio glueball_2pp.value string_tension.value ∈
+      Set.Icc (38 / 100 : ℝ) (39 / 100) ∧
+    (glueball_w6_sommerScaleGeV : ℝ) * glueball_0mp.value -
+      (glueball_w6_sommerScaleGeV : ℝ) * glueball_2pp.value = 697 / 10000 ∧
+    ((glueball_0mp.value : ℝ) - glueball_0mp.uncertainty) -
+      ((glueball_0pp.value : ℝ) + glueball_0pp.uncertainty) = 631 / 1000 ∧
+    glueball_0pp.disjointFrom glueball_0mp ∧
+    TestablePrediction.isConsistent (alpha := PionMassTest) := by
+  refine ⟨by unfold glueball_w5_massRatio; ring,
+    by unfold glueball_w5_massRatio; rw [Set.mem_Icc]; simp [glueball_0mp, glueball_2pp, string_tension]; norm_num,
+    by unfold glueball_w6_sommerScaleGeV; simp [glueball_0mp, glueball_2pp]; norm_num,
+    by simp [glueball_0mp, glueball_0pp]; norm_num,
+    glueball_w5_excited_spectrum_ratios_matches_derived.2.2.2.2.1,
+    pionMassTest_consistent⟩
+
 #check glueball_w5_excited_spectrum_ratios_matches_derived
 #check glueball_w5_regge_slope_and_goldstone_ratio_matches_derived
 #check glueball_w6_sommerScaleGeV
@@ -807,6 +861,8 @@ theorem glueball_w18_mass_ratio_difference_and_one_sigma_gap_matches_derived :
 #check glueball_w14_splitting_additivity_and_relative_uncertainties_matches_derived
 #check glueball_w18_sommer_splitting_linearity_and_pion_product_matches_derived
 #check glueball_w18_mass_ratio_difference_and_one_sigma_gap_matches_derived
+#check glueball_w22_mass_sq_splitting_and_string_tension_units_matches_derived
+#check glueball_w22_pseudoscalar_tensor_gap_and_sommer_string_product_matches_derived
 example : glueball_0pp.disjointFrom glueball_0mp :=
   glueball_w5_excited_spectrum_ratios_matches_derived.2.2.2.2.1
 assert_pure_kernel glueball_w5_excited_spectrum_ratios_matches_derived
@@ -817,6 +873,9 @@ assert_pure_kernel glueball_w14_string_tension_sq_and_mass_sq_ratios_matches_der
 assert_pure_kernel glueball_w14_splitting_additivity_and_relative_uncertainties_matches_derived
 assert_pure_kernel glueball_w18_sommer_splitting_linearity_and_pion_product_matches_derived
 assert_pure_kernel glueball_w18_mass_ratio_difference_and_one_sigma_gap_matches_derived
+assert_pure_kernel glueball_w22_mass_sq_splitting_and_string_tension_units_matches_derived
+assert_pure_kernel glueball_w22_pseudoscalar_tensor_gap_and_sommer_string_product_matches_derived
 
 end PhysProof
+
 

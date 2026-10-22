@@ -280,6 +280,62 @@ theorem pw_povm_w18_symmetric_jitter_special_angles_and_noisy_complement_matches
     change (1 / 2 : ℝ) ∈ Set.Icc (5 / 10 : ℝ) 1
     norm_num
 
+/-- Derived affine interpolation relating sixthTurn and sharp conditional/joint probabilities,
+    noisyState joint probabilities at π/6 (3/16, 5/16), and Moreva external visibility consistency. -/
+theorem pw_povm_w22_sixth_turn_sharp_interpolation_and_noisy_sixth_turn_matches_derived :
+    (∀ θ : ℝ, conditional sixthTurn θ false 0
+      (stateDensity singlet singlet_normalized) =
+      (1 + 2 * conditional sharp θ false 0
+        (stateDensity singlet singlet_normalized)) / 4) ∧
+    (∀ θ : ℝ, ((jointPOVM sixthTurn θ).measure
+      (stateDensity singlet singlet_normalized) (false, 0) : ℝ) =
+      (1 + 4 * ((jointPOVM sharp θ).measure
+        (stateDensity singlet singlet_normalized) (false, 0) : ℝ)) / 8) ∧
+    ((jointPOVM sharp (Real.pi / 6)).measure noisyState (false, 0) : ℝ) = 3 / 16 ∧
+    ((jointPOVM sharp (Real.pi / 6)).measure noisyState (false, 1) : ℝ) = 5 / 16 ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) := by
+  have h18 := pw_povm_w18_sixth_turn_and_third_turn_conditional_and_joint_matches_derived
+  refine ⟨fun θ => by rw [sixthTurn_conditional_H, sharp_conditional_H]; ring,
+    fun θ => by
+      rw [singlet_joint_H sixthTurn θ, singlet_joint_H sharp θ,
+        sixthTurn_conditional_H, sharp_conditional_H]
+      ring,
+    by rw [← clock_state_noise_identical (Real.pi / 6) (false, 0)]; exact h18.2.2.1,
+    by rw [← clock_state_noise_identical (Real.pi / 6) (false, 1)]; exact h18.2.2.2.1,
+    moreva2014ExternalVisibilityTest_consistent⟩
+
+/-- Derived symmetric-jitter readout contrast at δ = π/12 (√3 / 2), squared contrast 3/4 inside
+    moreva_2014_external_visibility.interval, and noisyState sharp V-branch joint probability at π/2. -/
+theorem pw_povm_w22_symmetric_twelfth_turn_contrast_and_moreva_visibility_matches_derived :
+    readoutContrast (fun θ => conditional (symmetric (Real.pi / 12)) θ false 0
+      (stateDensity singlet singlet_normalized)) = Real.sqrt 3 / 2 ∧
+    (readoutContrast (fun θ => conditional (symmetric (Real.pi / 12)) θ false 0
+      (stateDensity singlet singlet_normalized))) ^ 2 = 3 / 4 ∧
+    (readoutContrast (fun θ => conditional (symmetric (Real.pi / 12)) θ false 0
+      (stateDensity singlet singlet_normalized))) ^ 2 ∈
+      moreva_2014_external_visibility.interval ∧
+    ((jointPOVM sharp (Real.pi / 2)).measure noisyState (false, 1) : ℝ) = 1 / 8 := by
+  have hsym12 : readoutContrast (fun θ => conditional (symmetric (Real.pi / 12)) θ false 0
+      (stateDensity singlet singlet_normalized)) = Real.sqrt 3 / 2 := by
+    have hcos12 : 0 ≤ Real.cos (2 * (Real.pi / 12)) := by
+      rw [show 2 * (Real.pi / 12) = Real.pi / 6 by ring, Real.cos_pi_div_six]
+      positivity
+    rw [(pw_povm_s987_sharp_ceiling_and_symmetric_jitter_matches_derived
+      (Real.pi / 12) hcos12).2.1,
+      show 2 * (Real.pi / 12) = Real.pi / 6 by ring, Real.cos_pi_div_six]
+  have hsq : (readoutContrast (fun θ => conditional (symmetric (Real.pi / 12)) θ false 0
+      (stateDensity singlet singlet_normalized))) ^ 2 = 3 / 4 := by
+    rw [hsym12, div_pow, Real.sq_sqrt (by norm_num)]
+    norm_num
+  refine ⟨hsym12, hsq, ?_, ?_⟩
+  · rw [hsq]
+    unfold Measurement.interval
+    rw [Set.mem_Icc]
+    simp [moreva_2014_external_visibility]
+    norm_num
+  · rw [← clock_state_noise_identical (Real.pi / 2) (false, 1)]
+    exact pw_povm_w18_sixth_turn_and_third_turn_conditional_and_joint_matches_derived.2.2.2.2.2
+
 #check sixthTurn_contrast
 #check readout_does_not_identify_clock_noise
 #check pw_povm_moment_contrast_matches_derived
@@ -292,6 +348,8 @@ theorem pw_povm_w18_symmetric_jitter_special_angles_and_noisy_complement_matches
 #check pw_povm_s991_product_eigen_flat_and_noisy_joint_matches_derived
 #check pw_povm_w18_sixth_turn_and_third_turn_conditional_and_joint_matches_derived
 #check pw_povm_w18_symmetric_jitter_special_angles_and_noisy_complement_matches_derived
+#check pw_povm_w22_sixth_turn_sharp_interpolation_and_noisy_sixth_turn_matches_derived
+#check pw_povm_w22_symmetric_twelfth_turn_contrast_and_moreva_visibility_matches_derived
 
 assert_pure_kernel attained_extrema
 assert_pure_kernel contrast_eq_moment
@@ -309,6 +367,8 @@ assert_pure_kernel pw_povm_s991_joint_affine_and_quadrature_probabilities_matche
 assert_pure_kernel pw_povm_s991_product_eigen_flat_and_noisy_joint_matches_derived
 assert_pure_kernel pw_povm_w18_sixth_turn_and_third_turn_conditional_and_joint_matches_derived
 assert_pure_kernel pw_povm_w18_symmetric_jitter_special_angles_and_noisy_complement_matches_derived
+assert_pure_kernel pw_povm_w22_sixth_turn_sharp_interpolation_and_noisy_sixth_turn_matches_derived
+assert_pure_kernel pw_povm_w22_symmetric_twelfth_turn_contrast_and_moreva_visibility_matches_derived
 
 end
 

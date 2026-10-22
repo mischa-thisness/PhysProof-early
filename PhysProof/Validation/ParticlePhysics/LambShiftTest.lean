@@ -875,6 +875,65 @@ theorem lamb_w18_quadrature_tension_and_ppm_precision_matches_derived :
   · rw [Set.mem_Icc]; simp only [lamb_shift_2s_2p]; norm_num
   · rw [Set.mem_Icc]; simp only [lamb_shift_qed_prediction]; norm_num
 
+/-- **Derived pure-`2S` two-term (`α(Zα)⁴ + α(Zα)⁵`) window `[1042, 1048.5]` MHz
+    and isolation of the `-lambShift2P12_MHz ∈ [12, 13]` MHz `2P_{1/2}` contribution.**
+    Proves `lamb_w6_twoTerm2S2P_MHz - (lambShiftLeadingOrder_MHz + lamb_w6_bbfShift2S_MHz) = -lambShift2P12_MHz`
+    and `lambShiftLeadingOrder_MHz + lamb_w6_bbfShift2S_MHz = lambShiftSelfEnergy2S_MHz + lambShiftUehling2S_MHz + lamb_w6_bbfShift2S_MHz`,
+    encloses `lambShiftLeadingOrder_MHz + lamb_w6_bbfShift2S_MHz` in `[1042, 2097 / 2]` MHz
+    and `-lambShift2P12_MHz` in `[12, 13]` MHz, and conjoins `LambShiftTest` consistency. -/
+theorem lamb_w22_pure_2s_two_term_and_2p12_isolation_matches_derived :
+    lamb_w6_twoTerm2S2P_MHz -
+      (lambShiftLeadingOrder_MHz + lamb_w6_bbfShift2S_MHz) =
+      -lambShift2P12_MHz ∧
+    lambShiftLeadingOrder_MHz + lamb_w6_bbfShift2S_MHz =
+      lambShiftSelfEnergy2S_MHz + lambShiftUehling2S_MHz + lamb_w6_bbfShift2S_MHz ∧
+    lambShiftLeadingOrder_MHz + lamb_w6_bbfShift2S_MHz ∈
+      Set.Icc (1042 : ℝ) (2097 / 2) ∧
+    -lambShift2P12_MHz ∈ Set.Icc (12 : ℝ) 13 ∧
+    TestablePrediction.isConsistent (alpha := LambShiftTest) := by
+  have h2S := lambShiftLeadingOrder_band
+  have hbbf := lamb_w6_bbf_relativistic_shift_matches_derived.1
+  have h2P := lamb_shift_one_loop_window_matches_derived.1
+  have hdecomp := lamb_shift_uehling_decomposition_matches_derived.1
+  refine ⟨by unfold lamb_w6_twoTerm2S2P_MHz lambShiftOneLoop2S2P_MHz; ring,
+    by linarith [hdecomp], ?_, ?_, lambShiftTest_consistent⟩
+  · rw [Set.mem_Icc]
+    constructor <;> linarith [h2S.1, h2S.2, hbbf.1, hbbf.2]
+  · rw [Set.mem_Icc]
+    constructor <;> linarith [h2P.1, h2P.2]
+
+/-- **Derived two-term reference cancellation in `L_exp - L_QED = 12` kHz and explicit
+    `[-3.655, 3.845]` MHz / `[-3.667, 3.833]` MHz post-two-term residual enclosures.**
+    Proves that subtracting `lamb_w6_twoTerm2S2P_MHz` from both `lamb_shift_2s_2p.value`
+    and `lamb_shift_qed_prediction.value` yields `12 / 1000` MHz, encloses
+    `lamb_shift_2s_2p.value - lamb_w6_twoTerm2S2P_MHz` in `[-3655 / 1000, 3845 / 1000]` MHz
+    and `lamb_shift_qed_prediction.value - lamb_w6_twoTerm2S2P_MHz` in
+    `[-3667 / 1000, 3833 / 1000]` MHz, and conjoins `lamb_shift_consistent_with_qed`
+    and `LambShiftQedPredictionTest` consistency. -/
+theorem lamb_w22_two_term_residuals_and_experiment_theory_difference_matches_derived :
+    ((lamb_shift_2s_2p.value : ℝ) - lamb_w6_twoTerm2S2P_MHz) -
+      ((lamb_shift_qed_prediction.value : ℝ) - lamb_w6_twoTerm2S2P_MHz) =
+      12 / 1000 ∧
+    (lamb_shift_2s_2p.value : ℝ) - lamb_w6_twoTerm2S2P_MHz ∈
+      Set.Icc (-3655 / 1000 : ℝ) (3845 / 1000) ∧
+    (lamb_shift_qed_prediction.value : ℝ) - lamb_w6_twoTerm2S2P_MHz ∈
+      Set.Icc (-3667 / 1000 : ℝ) (3833 / 1000) ∧
+    ¬ lamb_shift_2s_2p.disjointFrom lamb_shift_qed_prediction ∧
+    TestablePrediction.isConsistent (alpha := LambShiftQedPredictionTest) := by
+  have h18 := Set.mem_Icc.mp
+    lamb_w18_self_energy_screening_excess_and_two_term_window_matches_derived.2.2.1
+  have hmeas : (lamb_shift_2s_2p.value : ℝ) = 1057845 / 1000 := by
+    simp [lamb_shift_2s_2p]
+  have hqed : (lamb_shift_qed_prediction.value : ℝ) = 1057833 / 1000 := by
+    simp [lamb_shift_qed_prediction]
+  refine ⟨by rw [hmeas, hqed]; ring, ?_, ?_,
+    lamb_shift_consistent_with_qed,
+    lambShiftQedPredictionTest_consistent⟩
+  · rw [Set.mem_Icc, hmeas]
+    constructor <;> linarith [h18.1, h18.2]
+  · rw [Set.mem_Icc, hqed]
+    constructor <;> linarith [h18.1, h18.2]
+
 #check lamb_shift_one_loop_window_matches_derived
 #check lamb_shift_uehling_decomposition_matches_derived
 #check lamb_w6_bbfShift2S_MHz
@@ -887,6 +946,8 @@ theorem lamb_w18_quadrature_tension_and_ppm_precision_matches_derived :
 #check lamb_w14_experiment_theory_overlap_sliver_matches_derived
 #check lamb_w18_self_energy_screening_excess_and_two_term_window_matches_derived
 #check lamb_w18_quadrature_tension_and_ppm_precision_matches_derived
+#check lamb_w22_pure_2s_two_term_and_2p12_isolation_matches_derived
+#check lamb_w22_two_term_residuals_and_experiment_theory_difference_matches_derived
 
 assert_pure_kernel lamb_shift_one_loop_window_matches_derived
 assert_pure_kernel lamb_shift_uehling_decomposition_matches_derived
@@ -898,5 +959,8 @@ assert_pure_kernel lamb_w14_four_piece_two_term_decomposition_matches_derived
 assert_pure_kernel lamb_w14_experiment_theory_overlap_sliver_matches_derived
 assert_pure_kernel lamb_w18_self_energy_screening_excess_and_two_term_window_matches_derived
 assert_pure_kernel lamb_w18_quadrature_tension_and_ppm_precision_matches_derived
+assert_pure_kernel lamb_w22_pure_2s_two_term_and_2p12_isolation_matches_derived
+assert_pure_kernel lamb_w22_two_term_residuals_and_experiment_theory_difference_matches_derived
 
 end PhysProof
+

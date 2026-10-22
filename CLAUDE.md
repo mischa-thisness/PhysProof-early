@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-22T08:44:41-06:00 -->
+<!-- Last updated: 2026-10-22T09:53:37-06:00 -->
 
 ## Current Project State
 
@@ -50,10 +50,10 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       999 sessions
+       1000 sessions
 
 ### Next Priority
-`JOURNAL/session-999.md`, the newest journal, has no next-step section (recognised titles: `NEXT_STEP_HEADINGS` in `scripts/journal_utils.py`).
+`JOURNAL/session-1000.md`, the newest journal, has no next-step section (recognised titles: `NEXT_STEP_HEADINGS` in `scripts/journal_utils.py`).
 
-No open decision is recorded for session 999 in `JOURNAL/continuity/`.
+No open decision is recorded for session 1000 in `JOURNAL/continuity/`.
 50 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

@@ -1227,5 +1227,58 @@ theorem mm_hi_s996_expected_two_chains_high_dim_differences_and_band_margins_mat
 assert_pure_kernel mm_hi_s996_step_factor_strict_descent_and_dim8_recurrence_matches_derived
 assert_pure_kernel mm_hi_s996_expected_two_chains_high_dim_differences_and_band_margins_matches_derived
 
+/-- **Derived high-dimensional step-factor telescoping and reciprocal ordering-fraction increments.**
+    Proves that the high-dimensional Myrheim–Meyer step factors telescope across `d = 5..8` via
+    `g(5) g(6) = f(7) / f(5) = 7 / 99` and `g(5) g(6) g(7) = f(8) / f(5) = 4 / 2145`, and evaluates
+    the exact reciprocal ordering-fraction increments `1/f(6) - 1/f(5) = 616`,
+    `1/f(7) - 1/f(6) = 2328`, and `1/f(8) - 1/f(7) = 8844`, alongside `MMRatioDim5Test` and
+    `MMRatioDim6Test` consistency. -/
+theorem mm_hi_s1000_high_dim_step_factor_telescoping_and_reciprocal_ratios_matches_derived :
+    mm_w5_stepFactor 5 * mm_w5_stepFactor 6 = mmRatio 7 / mmRatio 5 ∧
+    mm_w5_stepFactor 5 * mm_w5_stepFactor 6 * mm_w5_stepFactor 7 = mmRatio 8 / mmRatio 5 ∧
+    1 / mmRatio 6 - 1 / mmRatio 5 = 616 ∧
+    1 / mmRatio 7 - 1 / mmRatio 6 = 2328 ∧
+    1 / mmRatio 8 - 1 / mmRatio 7 = 8844 ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim5Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim6Test) := by
+  refine ⟨by norm_num [mm_w5_stepFactor, mmRatio_five, mmRatio_seven],
+          by norm_num [mm_w5_stepFactor, mmRatio_five, mmRatio_eight],
+          by norm_num [mmRatio_five, mmRatio_six],
+          by norm_num [mmRatio_six, mmRatio_seven],
+          by norm_num [mmRatio_seven, mmRatio_eight],
+          mmRatioDim5Test_consistent, mmRatioDim6Test_consistent⟩
+
+/-- **Derived high-dimensional relative uncertainties and `d = 7` interval enclosure.**
+    Evaluates the exact relative uncertainties `σ₅ / f(5) = 14 / 625`, `σ₆ / f(6) = 21 / 500`,
+    and `σ₇ / f(7) = 99 / 6250`, confirms the normalization points `⟨C₂⟩₅(224) = 224` and
+    `⟨C₂⟩₈(12012) = 12012`, and encloses `mm_ratio_dim7.interval` inside
+    `[31 / 100000, 33 / 100000]`, alongside `MMRatioDim7Test` consistency. -/
+theorem mm_hi_s1000_relative_uncertainties_and_dim7_interval_enclosure_matches_derived :
+    mm_ratio_dim5.uncertainty / mm_ratio_dim5.value = 14 / 625 ∧
+    mm_ratio_dim6.uncertainty / mm_ratio_dim6.value = 21 / 500 ∧
+    mm_ratio_dim7.uncertainty / mm_ratio_dim7.value = 99 / 6250 ∧
+    mm_w5_expectedTwoChains 5 224 = 224 ∧
+    mm_w5_expectedTwoChains 8 12012 = 12012 ∧
+    (∀ v ∈ mm_ratio_dim7.interval, v ∈ Set.Icc (31 / 100000 : ℝ) (33 / 100000)) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim7Test) := by
+  refine ⟨by norm_num [mm_ratio_dim5],
+          by norm_num [mm_ratio_dim6],
+          by norm_num [mm_ratio_dim7],
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_five],
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_eight],
+          ?_, mmRatioDim7Test_consistent⟩
+  intro v hv
+  rw [Measurement.interval, Set.mem_Icc] at hv
+  rw [Set.mem_Icc]
+  simp only [mm_ratio_dim7] at hv
+  push_cast at hv
+  exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+
+#check mm_hi_s1000_high_dim_step_factor_telescoping_and_reciprocal_ratios_matches_derived
+#check mm_hi_s1000_relative_uncertainties_and_dim7_interval_enclosure_matches_derived
+assert_pure_kernel mm_hi_s1000_high_dim_step_factor_telescoping_and_reciprocal_ratios_matches_derived
+assert_pure_kernel mm_hi_s1000_relative_uncertainties_and_dim7_interval_enclosure_matches_derived
+
 end PhysProof
+
 

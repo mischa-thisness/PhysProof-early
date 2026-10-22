@@ -492,6 +492,63 @@ theorem hrecoil_enc_w18_transition_difference_and_ratio_complement_matches_deriv
     by linarith [ht12.1, ht26.2.2.2],
     by linarith [ht12.2.1, ht26.2.2.1]⟩
 
+/-- On `couplingBox x` and `massRatioBox rho`, decomposes the individual finite-mass
+    `2S–6P_{1/2}` and `2S–6P_{3/2}` transitions around the centroid `transition26 x rho`
+    by `-2/3` and `+1/3` of the `6P` fine-structure splitting, and encloses both
+    doublet components in explicit rational intervals. -/
+theorem hrecoil_enc_w22_individual_2s_6p_doublet_transitions_matches_derived (x rho : ℝ)
+    (hx : CoulombDirac.couplingBox x) (hr : massRatioBox rho) :
+    binding x rho 1 1 - binding x rho 5 1 =
+      transition26 x rho - 2 * (binding x rho 5 1 - binding x rho 4 2) / 3 ∧
+    binding x rho 1 1 - binding x rho 4 2 =
+      transition26 x rho + (binding x rho 5 1 - binding x rho 4 2) / 3 ∧
+    (111113083662948988 / 1000000000000000000 : ℝ) ≤
+      binding x rho 1 1 - binding x rho 5 1 ∧
+    binding x rho 1 1 - binding x rho 5 1 ≤
+      (111113083663028689 / 1000000000000000000 : ℝ) ∧
+    (111113145298376230 / 1000000000000000000 : ℝ) ≤
+      binding x rho 1 1 - binding x rho 4 2 ∧
+    binding x rho 1 1 - binding x rho 4 2 ≤
+      (111113145298454889 / 1000000000000000000 : ℝ) := by
+  have h2 := twoS_binding_bounds hx hr
+  have h3 := sixP1_binding_bounds hx hr
+  have h4 := sixP3_binding_bounds hx hr
+  refine ⟨by unfold transition26; ring, by unfold transition26; ring,
+    by linarith [h2.1, h3.2], by linarith [h2.2, h3.1],
+    by linarith [h2.1, h4.2], by linarith [h2.2, h4.1]⟩
+
+/-- On `couplingBox x` and `massRatioBox rho`, locks the cascade-sum ratio identity
+    `(transition12 x rho + transition26 x rho) / transition12 x rho = 1 + transitionRatio x rho`
+    and the `1S–6P` doublet difference identity, and encloses both the cascade ratio
+    and the `1S–6P_{1/2}` transition in explicit rational intervals. -/
+theorem hrecoil_enc_w22_cascade_ratio_and_1s_6p_doublet_bounds_matches_derived (x rho : ℝ)
+    (hx : CoulombDirac.couplingBox x) (hr : massRatioBox rho) :
+    (transition12 x rho + transition26 x rho) / transition12 x rho =
+      1 + transitionRatio x rho ∧
+    (binding x rho 0 1 - binding x rho 4 2) -
+      (binding x rho 0 1 - binding x rho 5 1) =
+      binding x rho 5 1 - binding x rho 4 2 ∧
+    (129629804737761 / 100000000000000 : ℝ) ≤
+      (transition12 x rho + transition26 x rho) / transition12 x rho ∧
+    (transition12 x rho + transition26 x rho) / transition12 x rho ≤
+      (129629804737852 / 100000000000000 : ℝ) ∧
+    (486117663464962658 / 1000000000000000000 : ℝ) ≤
+      binding x rho 0 1 - binding x rho 5 1 ∧
+    binding x rho 0 1 - binding x rho 5 1 ≤
+      (486117663465752642 / 1000000000000000000 : ℝ) := by
+  have hr_pos : 0 < rho := by linarith [hr.1]
+  have h12_ne : transition12 x rho ≠ 0 := ne_of_gt (transition12_pos hx hr_pos)
+  have hrat := transitionRatio_bounds hx hr
+  have h1 := oneS_binding_bounds hx hr
+  have h3 := sixP1_binding_bounds hx hr
+  have hratio_id :
+      (transition12 x rho + transition26 x rho) / transition12 x rho =
+        1 + transitionRatio x rho := by
+    unfold transitionRatio; field_simp [h12_ne]
+  refine ⟨hratio_id, by ring,
+    by linarith [hratio_id, hrat.1], by linarith [hratio_id, hrat.2],
+    by linarith [h1.1, h3.2], by linarith [h1.2, h3.1]⟩
+
 #check transitionRatio_lt_dirac
 #check transitionRatio_bounds
 #check displayed_transition12_matches_derived
@@ -504,6 +561,8 @@ theorem hrecoil_enc_w18_transition_difference_and_ratio_complement_matches_deriv
 #check hrecoil_enc_w14_1s_6p_transition_and_ritz_sum_matches_derived
 #check hrecoil_enc_w18_centroid_2s6p_and_doublet_average_matches_derived
 #check hrecoil_enc_w18_transition_difference_and_ratio_complement_matches_derived
+#check hrecoil_enc_w22_individual_2s_6p_doublet_transitions_matches_derived
+#check hrecoil_enc_w22_cascade_ratio_and_1s_6p_doublet_bounds_matches_derived
 example : massRatioBox (1836152673426 / 1000000000 : ℝ) := by norm_num [massRatioBox]
 assert_pure_kernel transitionRatio_lt_dirac
 assert_pure_kernel transitionRatio_bounds
@@ -518,4 +577,7 @@ assert_pure_kernel hrecoil_enc_w14_reduced_mass_and_6p_centroid_binding_matches_
 assert_pure_kernel hrecoil_enc_w14_1s_6p_transition_and_ritz_sum_matches_derived
 assert_pure_kernel hrecoil_enc_w18_centroid_2s6p_and_doublet_average_matches_derived
 assert_pure_kernel hrecoil_enc_w18_transition_difference_and_ratio_complement_matches_derived
+assert_pure_kernel hrecoil_enc_w22_individual_2s_6p_doublet_transitions_matches_derived
+assert_pure_kernel hrecoil_enc_w22_cascade_ratio_and_1s_6p_doublet_bounds_matches_derived
 end PhysProof.CoulombFiniteMass
+

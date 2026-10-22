@@ -869,6 +869,64 @@ theorem eg2_w18_gyromagnetic_three_loop_and_sub_ppt_precision_matches_derived :
     simp only [electron_ae_qed]
     norm_num
 
+/-- **Derived Fan 2023 residual above the 3-loop QED sum and gyromagnetic factor gap.**
+    Proves the additive residual split
+    `a_e^meas - a_e^{(3)} = (a_e^meas - a_e^QED) + (a_e^QED - a_e^{(3)})` and the
+    gyromagnetic difference identity `g(a_e^meas) - g(a_e^{(3)}) = 2 (a_e^meas - a_e^{(3)})`,
+    encloses `a_e^meas - a_e^{(3)}` in `[-41941 / 10 ^ 14, 28059 / 10 ^ 14]` and
+    `g(a_e^meas) - g(a_e^{(3)})` in `[-83882 / 10 ^ 14, 56118 / 10 ^ 14]`, and conjoins
+    `ElectronGMinus2Test` consistency. -/
+theorem eg2_w22_measured_three_loop_residual_and_gyromagnetic_gap_matches_derived :
+    (electron_ae_measured.value : ℝ) - eg2_w6_threeLoopSum =
+      ((electron_ae_measured.value : ℝ) - electron_ae_qed.value) +
+        ((electron_ae_qed.value : ℝ) - eg2_w6_threeLoopSum) ∧
+    eg2_electronGFactor electron_ae_measured.value -
+      eg2_electronGFactor eg2_w6_threeLoopSum =
+      2 * ((electron_ae_measured.value : ℝ) - eg2_w6_threeLoopSum) ∧
+    (electron_ae_measured.value : ℝ) - eg2_w6_threeLoopSum ∈
+      Set.Icc (-41941 / 10 ^ 14 : ℝ) (28059 / 10 ^ 14) ∧
+    eg2_electronGFactor electron_ae_measured.value -
+      eg2_electronGFactor eg2_w6_threeLoopSum ∈
+      Set.Icc (-83882 / 10 ^ 14 : ℝ) (56118 / 10 ^ 14) ∧
+    TestablePrediction.isConsistent (alpha := ElectronGMinus2Test) := by
+  have h3 := (Set.mem_Icc.mp
+    eg2_w18_three_loop_window_and_post_schwinger_shift_matches_derived.2.1)
+  have hm : (electron_ae_measured.value : ℝ) = 115965218059 / 10 ^ 14 := by
+    simp [electron_ae_measured]; norm_num
+  refine ⟨by ring, by unfold eg2_electronGFactor; ring, ?_, ?_, electronGMinus2Test_consistent⟩
+  · rw [Set.mem_Icc, hm]
+    constructor <;> linarith [h3.1, h3.2]
+  · unfold eg2_electronGFactor
+    rw [Set.mem_Icc, hm]
+    constructor <;> linarith [h3.1, h3.2]
+
+/-- **Derived `30 × 10⁻¹⁴` 2σ separation, `6 × 10⁻¹⁴` 3σ overlap between Fan 2023 and
+    5-loop QED, and 3-loop Laporta–Remiddi excess over the QED–experiment discrepancy.**
+    Proves that the 2σ intervals of `electron_ae_qed` and `electron_ae_measured` remain
+    separated by `30 / 10 ^ 14` while their 3σ intervals overlap by `6 / 10 ^ 14`,
+    encloses the excess of the 3-loop Laporta–Remiddi term over `a_e^QED - a_e^meas`
+    in `[1469898 / 10 ^ 14, 1489898 / 10 ^ 14]`, and conjoins `electron_ae_consistent_with_qed_bound`. -/
+theorem eg2_w22_two_sigma_gap_three_sigma_overlap_and_laporta_excess_matches_derived :
+    ((electron_ae_qed.value : ℝ) - 2 * electron_ae_qed.uncertainty) -
+      ((electron_ae_measured.value : ℝ) + 2 * electron_ae_measured.uncertainty) =
+      30 / 10 ^ 14 ∧
+    ((electron_ae_measured.value : ℝ) + 3 * electron_ae_measured.uncertainty) -
+      ((electron_ae_qed.value : ℝ) - 3 * electron_ae_qed.uncertainty) =
+      6 / 10 ^ 14 ∧
+    (eg2_w6_qedThreeLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 3 -
+      ((electron_ae_qed.value : ℝ) - electron_ae_measured.value) ∈
+      Set.Icc (1469898 / 10 ^ 14 : ℝ) (1489898 / 10 ^ 14) ∧
+    electron_ae_measured.consistentWith (Set.Icc (1159 / 1000000) (1160 / 1000000)) := by
+  have h14 := eg2_w14_three_loop_increment_and_fine_structure_ratio_matches_derived
+  have h3 := Set.mem_Icc.mp h14.2.1
+  have hdiff : (electron_ae_qed.value : ℝ) - electron_ae_measured.value = 102 / 10 ^ 14 := by
+    simp [electron_ae_qed, electron_ae_measured]; norm_num
+  refine ⟨by simp [electron_ae_qed, electron_ae_measured]; norm_num,
+    by simp [electron_ae_qed, electron_ae_measured]; norm_num,
+    ?_, electron_ae_consistent_with_qed_bound⟩
+  rw [Set.mem_Icc, ← h14.1, hdiff]
+  constructor <;> linarith [h3.1, h3.2]
+
 #check alphaCODATA2022
 #check schwinger_term_in_band
 #check schwinger_term_matches_measured
@@ -890,6 +948,8 @@ theorem eg2_w18_gyromagnetic_three_loop_and_sub_ppt_precision_matches_derived :
 #check eg2_w14_three_loop_increment_and_fine_structure_ratio_matches_derived
 #check eg2_w18_three_loop_window_and_post_schwinger_shift_matches_derived
 #check eg2_w18_gyromagnetic_three_loop_and_sub_ppt_precision_matches_derived
+#check eg2_w22_measured_three_loop_residual_and_gyromagnetic_gap_matches_derived
+#check eg2_w22_two_sigma_gap_three_sigma_overlap_and_laporta_excess_matches_derived
 
 assert_pure_kernel electron_ae_two_loop_band_matches_derived
 assert_pure_kernel electron_ae_schwinger_shift_matches_derived
@@ -901,6 +961,9 @@ assert_pure_kernel eg2_w14_gyromagnetic_factor_window_and_shift_matches_derived
 assert_pure_kernel eg2_w14_three_loop_increment_and_fine_structure_ratio_matches_derived
 assert_pure_kernel eg2_w18_three_loop_window_and_post_schwinger_shift_matches_derived
 assert_pure_kernel eg2_w18_gyromagnetic_three_loop_and_sub_ppt_precision_matches_derived
+assert_pure_kernel eg2_w22_measured_three_loop_residual_and_gyromagnetic_gap_matches_derived
+assert_pure_kernel eg2_w22_two_sigma_gap_three_sigma_overlap_and_laporta_excess_matches_derived
 
 end PhysProof
+
 

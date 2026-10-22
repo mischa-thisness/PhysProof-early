@@ -881,6 +881,54 @@ theorem chsh_lf_w18_storz_disjoint_from_2015_triad_and_22sigma_lhv_gap_matches_d
     by unfold Measurement.disjointFrom Measurement.interval; rw [Set.disjoint_left]; intro x hx1 hx2; rw [Set.mem_Icc] at hx1 hx2; simp only [storz_chsh, shalm_chsh] at hx1 hx2; norm_num at hx1 hx2; linarith,
     by unfold Measurement.disjointFrom Measurement.interval; rw [Set.disjoint_left]; intro x hx1 hx2; rw [Set.mem_Icc] at hx1 hx2; simp only [storz_chsh, giustina_chsh] at hx1 hx2; norm_num at hx1 hx2; linarith⟩
 
+/-- **Derived quadratic scaling of `chsh_lf_w5_visibilitySq`, exact pairwise platform CHSH shifts, and telescope sum across all four loophole-free experiments.**
+    Proves that `chsh_lf_w5_visibilitySq (c * s) = c ^ 2 * chsh_lf_w5_visibilitySq s` for all `c, s : ℝ`,
+    computes the exact rational CHSH step differences `1/20` (Hensen − Shalm), `1/100` (Shalm − Giustina),
+    `2853/10000` (Giustina − Storz), and total span `3453/10000` (Hensen − Storz), and bundles
+    `HensenCHSHTest` and `StorzCHSHTest` consistency. -/
+theorem chsh_lf_w22_visibility_quadratic_scaling_and_pairwise_platform_shifts_matches_derived :
+    (∀ c s : ℝ, chsh_lf_w5_visibilitySq (c * s) = c ^ 2 * chsh_lf_w5_visibilitySq s) ∧
+    (hensen_chsh.value : ℝ) - shalm_chsh.value = 1 / 20 ∧
+    (shalm_chsh.value : ℝ) - giustina_chsh.value = 1 / 100 ∧
+    (giustina_chsh.value : ℝ) - storz_chsh.value = 2853 / 10000 ∧
+    (hensen_chsh.value : ℝ) - storz_chsh.value = 3453 / 10000 ∧
+    TestablePrediction.isConsistent (alpha := HensenCHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := StorzCHSHTest) := by
+  refine ⟨fun c s => by unfold chsh_lf_w5_visibilitySq; ring,
+    by simp [hensen_chsh, shalm_chsh]; norm_num,
+    by simp [shalm_chsh, giustina_chsh]; norm_num,
+    by simp [giustina_chsh, storz_chsh]; norm_num,
+    by simp [hensen_chsh, storz_chsh]; norm_num,
+    hensenCHSHTest_consistent,
+    storzCHSHTest_consistent⟩
+
+/-- **Derived 3σ lower-edge LHV clearance for Giustina, Shalm, and Storz, exact Popescu–Rohrlich (`S = 4`) headroom across all four platforms, and PR-box refutations.**
+    Proves that the 3σ lower edges of `giustina_chsh` (`103/50`), `shalm_chsh` (`21/10`), and
+    `storz_chsh` (`2581/1250`) all strictly exceed the classical LHV ceiling `2`, computes the exact
+    Popescu–Rohrlich headroom `4 - S` (`79/50`, `163/100`, `41/25`, `19253/10000`), and certifies
+    that `shalm_chsh` and `giustina_chsh` refute the `Set.Icc 4 4` PR-box limit. -/
+theorem chsh_lf_w22_three_sigma_lhv_clearance_and_pr_box_headroom_matches_derived :
+    (giustina_chsh.value : ℝ) - 3 * giustina_chsh.uncertainty = 103 / 50 ∧
+    (shalm_chsh.value : ℝ) - 3 * shalm_chsh.uncertainty = 21 / 10 ∧
+    (storz_chsh.value : ℝ) - 3 * storz_chsh.uncertainty = 2581 / 1250 ∧
+    (2 : ℝ) < (giustina_chsh.value : ℝ) - 3 * giustina_chsh.uncertainty ∧
+    4 - (hensen_chsh.value : ℝ) = 79 / 50 ∧
+    4 - (shalm_chsh.value : ℝ) = 163 / 100 ∧
+    4 - (giustina_chsh.value : ℝ) = 41 / 25 ∧
+    4 - (storz_chsh.value : ℝ) = 19253 / 10000 ∧
+    ¬ shalm_chsh.consistentWith (Set.Icc 4 4) ∧
+    ¬ giustina_chsh.consistentWith (Set.Icc 4 4) := by
+  refine ⟨by simp [giustina_chsh]; norm_num,
+    by simp [shalm_chsh]; norm_num,
+    by simp [storz_chsh]; norm_num,
+    by simp [giustina_chsh]; norm_num,
+    by simp [hensen_chsh]; norm_num,
+    by simp [shalm_chsh]; norm_num,
+    by simp [giustina_chsh]; norm_num,
+    by simp [storz_chsh]; norm_num,
+    by intro h; have hv := h (Measurement.value_mem_interval _); rw [Set.mem_Icc] at hv; norm_num [shalm_chsh] at hv,
+    by intro h; have hv := h (Measurement.value_mem_interval _); rw [Set.mem_Icc] at hv; norm_num [giustina_chsh] at hv⟩
+
 #check chsh_lf_w5_pauli_eigenstate_and_consistency_matches_derived
 #check chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived
 #check chsh_lf_w6_excess_over_lhv_and_pauli_dichotomy_matches_derived
@@ -889,6 +937,8 @@ theorem chsh_lf_w18_storz_disjoint_from_2015_triad_and_22sigma_lhv_gap_matches_d
 #check chsh_lf_w14_lhv_pull_hierarchy_and_pr_box_gap_matches_derived
 #check chsh_lf_w18_visibility_excess_over_lhv_floor_and_partition_matches_derived
 #check chsh_lf_w18_storz_disjoint_from_2015_triad_and_22sigma_lhv_gap_matches_derived
+#check chsh_lf_w22_visibility_quadratic_scaling_and_pairwise_platform_shifts_matches_derived
+#check chsh_lf_w22_three_sigma_lhv_clearance_and_pr_box_headroom_matches_derived
 example : chsh_lf_w5_visibilitySq 2 = 1 / 2 :=
   chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived.1
 assert_pure_kernel chsh_lf_w5_pauli_eigenstate_and_consistency_matches_derived
@@ -899,6 +949,8 @@ assert_pure_kernel chsh_lf_w14_visibility_headroom_and_central_window_matches_de
 assert_pure_kernel chsh_lf_w14_lhv_pull_hierarchy_and_pr_box_gap_matches_derived
 assert_pure_kernel chsh_lf_w18_visibility_excess_over_lhv_floor_and_partition_matches_derived
 assert_pure_kernel chsh_lf_w18_storz_disjoint_from_2015_triad_and_22sigma_lhv_gap_matches_derived
+assert_pure_kernel chsh_lf_w22_visibility_quadratic_scaling_and_pairwise_platform_shifts_matches_derived
+assert_pure_kernel chsh_lf_w22_three_sigma_lhv_clearance_and_pr_box_headroom_matches_derived
 
 end PhysProof
 
