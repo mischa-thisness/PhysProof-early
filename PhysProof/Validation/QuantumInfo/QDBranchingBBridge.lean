@@ -494,6 +494,66 @@ theorem qd_br_w15_center_mixture_decomposition_and_headroom_matches_derived :
   · rw [Measurement.consistentWith_Icc_iff]
     norm_num [qdPhotonicBranchingFidelityA]
 
+/-- Connects the unit sum `cutCeiling + ‖coefficients (cos angle5) 1‖² = 1`, the radical difference
+`cutCeiling - ‖coefficients (cos angle5) 1‖² = (1 + √5) / 4`, and the strict rational bracket
+`9/100 < ‖coefficients (cos angle5) 1‖² < 1/10` on the minor photon-5 Schmidt weight to
+`qdPhotonicBranchingFidelityB` 1σ consistency `[699/1000, 707/1000]` and `QDPhotonicObjectivityTestB`. -/
+theorem qd_br_w18_minor_schmidt_ceiling_sum_and_angle5_bounds_matches_derived :
+    cutCeiling + ‖coefficients (Real.cos angle5) 1‖ ^ 2 = 1 ∧
+    cutCeiling - ‖coefficients (Real.cos angle5) 1‖ ^ 2 = (1 + Real.sqrt 5) / 4 ∧
+    (9 / 100 : ℝ) < ‖coefficients (Real.cos angle5) 1‖ ^ 2 ∧
+    ‖coefficients (Real.cos angle5) 1‖ ^ 2 < 1 / 10 ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hsq := qd_br_w4_schmidt_coefficient_squares_and_golden_cosine_matches_derived
+  have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+  refine ⟨?_, ?_, ?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [hsq.2.2.1]
+    unfold cutCeiling
+    ring
+  · rw [hsq.2.2.1]
+    unfold cutCeiling
+    ring
+  · rw [hsq.2.2.1]
+    nlinarith [Real.sqrt_nonneg 5]
+  · rw [hsq.2.2.1]
+    nlinarith [Real.sqrt_nonneg 5]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
+/-- Connects the normalization of `mixtureWeight` at both 1σ endpoints of
+`qdPhotonicBranchingFidelityB.interval`, the scaled major-weight span
+`(w₀(F_B + σ_B) - w₀(F_B - σ_B)) * cutCeiling = 2 * σ_B = 8 / 1000`, and the pure-fidelity sum
+`pureFidelity targetB (productState 0) + pureFidelity targetB (productState 1) = cutCeiling` to
+`qdPhotonicBranchingFidelityA` 1σ consistency `[857/1000, 861/1000]` and `QDPhotonicObjectivityTestA`. -/
+theorem qd_br_w18_interval_endpoint_weight_conservation_and_span_matches_derived :
+    mixtureWeight
+      ((qdPhotonicBranchingFidelityB.value : ℝ) - qdPhotonicBranchingFidelityB.uncertainty) 0 +
+    mixtureWeight
+      ((qdPhotonicBranchingFidelityB.value : ℝ) - qdPhotonicBranchingFidelityB.uncertainty) 1 = 1 ∧
+    mixtureWeight
+      ((qdPhotonicBranchingFidelityB.value : ℝ) + qdPhotonicBranchingFidelityB.uncertainty) 0 +
+    mixtureWeight
+      ((qdPhotonicBranchingFidelityB.value : ℝ) + qdPhotonicBranchingFidelityB.uncertainty) 1 = 1 ∧
+    (mixtureWeight
+      ((qdPhotonicBranchingFidelityB.value : ℝ) + qdPhotonicBranchingFidelityB.uncertainty) 0 -
+     mixtureWeight
+      ((qdPhotonicBranchingFidelityB.value : ℝ) - qdPhotonicBranchingFidelityB.uncertainty) 0) *
+      cutCeiling = 8 / 1000 ∧
+    GHZFidelityWitness.pureFidelity targetB (productState 0) +
+      GHZFidelityWitness.pureFidelity targetB (productState 1) = cutCeiling ∧
+    qdPhotonicBranchingFidelityA.consistentWith (Set.Icc (857 / 1000 : ℝ) (861 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) := by
+  have hcne : cutCeiling ≠ 0 := ne_of_gt cutCeiling_pos
+  refine ⟨by simp [mixtureWeight], by simp [mixtureWeight], ?_, ?_, ?_,
+    qdPhotonicObjectivityTestA_consistent⟩
+  · simp only [mixtureWeight, Matrix.cons_val_zero]
+    rw [sub_mul, div_mul_cancel₀ _ hcne, div_mul_cancel₀ _ hcne]
+    norm_num [qdPhotonicBranchingFidelityB]
+  · rw [attaining_product_fidelity, crossed_product_fidelity, add_zero]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityA]
+
 #check targetB_cut
 #check targetB_cut_product_bound
 #check attaining_product_fidelity
@@ -506,6 +566,8 @@ theorem qd_br_w15_center_mixture_decomposition_and_headroom_matches_derived :
 #check qd_br_w4_interval_endpoints_and_strict_weights_matches_derived
 #check qd_br_w15_schmidt_difference_product_and_orthogonality_matches_derived
 #check qd_br_w15_center_mixture_decomposition_and_headroom_matches_derived
+#check qd_br_w18_minor_schmidt_ceiling_sum_and_angle5_bounds_matches_derived
+#check qd_br_w18_interval_endpoint_weight_conservation_and_span_matches_derived
 example :
     (qdPhotonicBranchingFidelityA.value : ℝ) + qdPhotonicBranchingFidelityA.uncertainty <
       cutCeiling :=
@@ -534,5 +596,7 @@ assert_pure_kernel qd_br_w4_schmidt_coefficient_squares_and_golden_cosine_matche
 assert_pure_kernel qd_br_w4_interval_endpoints_and_strict_weights_matches_derived
 assert_pure_kernel qd_br_w15_schmidt_difference_product_and_orthogonality_matches_derived
 assert_pure_kernel qd_br_w15_center_mixture_decomposition_and_headroom_matches_derived
+assert_pure_kernel qd_br_w18_minor_schmidt_ceiling_sum_and_angle5_bounds_matches_derived
+assert_pure_kernel qd_br_w18_interval_endpoint_weight_conservation_and_span_matches_derived
 
 end PhysProof.Validation.QDBranchingBBridge
