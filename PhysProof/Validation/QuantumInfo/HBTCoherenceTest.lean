@@ -821,6 +821,61 @@ theorem hbt_w3_glauber_hierarchy_gaps_and_falsifier_matches_derived
     simp [beveratos_2002_nv_g2_zero]
     norm_num
 
+/-- Wave 15 derived Fock-ladder consecutive increment `g2Fock (N + 1) - g2Fock N = 1 / (N * (N + 1))`,
+strict monotonicity `g2Fock N < g2Fock (N + 1)` for `1 ≤ N`, the four-photon Fock evaluation
+`g2Fock 4 = 3 / 4`, and the Beveratos 2002 1σ interval lock `[5/100, 9/100]`. -/
+theorem hbt_w15_fock_consecutive_increment_and_four_photon_matches_derived
+    (N : ℕ) (hN : 1 ≤ N) :
+    g2Fock (N + 1) - g2Fock N = 1 / ((N : ℝ) * ((N : ℝ) + 1)) ∧
+    g2Fock N < g2Fock (N + 1) ∧
+    g2Fock 4 = 3 / 4 ∧
+    g2ofDist (fun n => if n = 4 then (1 : ℝ) else 0) = 3 / 4 ∧
+    beveratos_2002_nv_g2_zero.consistentWith (Set.Icc (5 / 100 : ℝ) (9 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := Beveratos2002NVTest) := by
+  have hNpos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr (by omega)
+  have hN1pos : (0 : ℝ) < (N : ℝ) + 1 := by linarith
+  have hNne : (N : ℝ) ≠ 0 := ne_of_gt hNpos
+  have hN1ne : (N : ℝ) + 1 ≠ 0 := ne_of_gt hN1pos
+  have hdiff : g2Fock (N + 1) - g2Fock N = 1 / ((N : ℝ) * ((N : ℝ) + 1)) := by
+    rw [g2_fock_n_eq (N + 1) (by omega), g2_fock_n_eq N hN]
+    push_cast
+    field_simp [hNne, hN1ne]
+    ring
+  have hf4 : g2Fock 4 = 3 / 4 := by
+    rw [g2_fock_n_eq 4 (by omega)]
+    norm_num
+  refine ⟨hdiff, ?_, hf4, ?_, ?_, beveratos2002NVTest_consistent⟩
+  · have hpos : (0 : ℝ) < 1 / ((N : ℝ) * ((N : ℝ) + 1)) :=
+      div_pos one_pos (mul_pos hNpos hN1pos)
+    linarith [hdiff]
+  · rw [g2ofDist_fock_eq_g2Fock 4, hf4]
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [beveratos_2002_nv_g2_zero]
+    norm_num
+
+/-- Wave 15 derived thermal-to-coherent `g²(0)` ratio `= 2`, exact suppression margins of the
+Beveratos 2002 NV single-photon emitter below coherent (`93 / 100`) and thermal (`193 / 100`)
+light, and consistency across `HBTThermalTest`, `HBTCoherentTest`, and `Beveratos2002NVTest`. -/
+theorem hbt_w15_thermal_coherent_ratio_and_beveratos_suppression_matches_derived
+    {x lam : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hlam : 0 < lam) :
+    g2ofDist (fun n => (1 - x) * x ^ n) /
+      g2ofDist (fun n => Real.exp (-lam) * lam ^ n / (n.factorial : ℝ)) =
+        (hbt_thermal_g2_zero.value : ℝ) ∧
+    (hbt_coherent_g2_zero.value : ℝ) - (beveratos_2002_nv_g2_zero.value : ℝ) = 93 / 100 ∧
+    (hbt_thermal_g2_zero.value : ℝ) - (beveratos_2002_nv_g2_zero.value : ℝ) = 193 / 100 ∧
+    hbt_thermal_g2_zero.consistentWith (Set.Icc (2 : ℝ) 2) ∧
+    hbt_coherent_g2_zero.consistentWith (Set.Icc (1 : ℝ) 1) ∧
+    TestablePrediction.isConsistent (alpha := HBTThermalTest) ∧
+    TestablePrediction.isConsistent (alpha := HBTCoherentTest) := by
+  refine ⟨?_, ?_, ?_, hbtThermalTest_consistent, hbtCoherentTest_consistent,
+    hbtThermalTest_consistent, hbtCoherentTest_consistent⟩
+  · rw [g2_geometric_eq_two hx0 hx1, g2_poisson_eq_one hlam, hbt_thermal_g2_zero_value]
+    norm_num
+  · simp [hbt_coherent_g2_zero, beveratos_2002_nv_g2_zero]
+    norm_num
+  · simp [hbt_thermal_g2_zero, beveratos_2002_nv_g2_zero]
+    norm_num
+
 #check g2Fock
 #check g2ofDist_fock_eq_g2Fock
 #check g2_fock_n_eq
@@ -831,6 +886,8 @@ theorem hbt_w3_glauber_hierarchy_gaps_and_falsifier_matches_derived
 #check hbt_fock_two_threshold_matches_derived
 #check hbt_w3_fock_ladder_subpoisson_and_beveratos_margin_matches_derived
 #check hbt_w3_glauber_hierarchy_gaps_and_falsifier_matches_derived
+#check hbt_w15_fock_consecutive_increment_and_four_photon_matches_derived
+#check hbt_w15_thermal_coherent_ratio_and_beveratos_suppression_matches_derived
 
 assert_pure_kernel g2ofDist_fock_eq_g2Fock
 assert_pure_kernel g2_fock_n_eq
@@ -841,5 +898,7 @@ assert_pure_kernel hbt_fock_one_floor_matches_derived
 assert_pure_kernel hbt_fock_two_threshold_matches_derived
 assert_pure_kernel hbt_w3_fock_ladder_subpoisson_and_beveratos_margin_matches_derived
 assert_pure_kernel hbt_w3_glauber_hierarchy_gaps_and_falsifier_matches_derived
+assert_pure_kernel hbt_w15_fock_consecutive_increment_and_four_photon_matches_derived
+assert_pure_kernel hbt_w15_thermal_coherent_ratio_and_beveratos_suppression_matches_derived
 
 end PhysProof

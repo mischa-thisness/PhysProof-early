@@ -390,6 +390,65 @@ theorem qd_att_w4_heterogeneous_fair_attempt_and_zero_retention_matches_derived 
   · rw [hform, ← hint.1]
     exact hint.2.2.1
 
+/-- Under fair retention (`fairHalf`), every state `ρ` has state-independent sub-threshold
+5-attempt retained-count probabilities `countMass ... 5 1 = 5 / 32` and `countMass ... 5 2 = 5 / 16`
+whose total sub-threshold mass `{0, 1, 2}` equals `1 / 2`, matching the threshold `{3, 4, 5}` sum
+and paired with `qdPhotonicBranchingFidelityB` 1σ consistency `[699/1000, 707/1000]`. -/
+theorem qd_att_w15_fair_low_count_masses_and_subthreshold_sum_matches_derived
+    (ρ : MState (Fin 6 → Bool)) :
+    countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 1 = 5 / 32 ∧
+    countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 2 = 5 / 16 ∧
+    countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 0 +
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 1 +
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 2 = 1 / 2 ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hc0 :
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 0 = 1 / 32 :=
+    (qd_att_w4_fair_count_distribution_and_ideal_clean_matches_derived ρ).1
+  have hc1 :
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 1 = 5 / 32 := by
+    rw [lossy_count, qd_att_w7_fairHalf_retention_eq ρ]
+    norm_num [Nat.choose]
+  have hc2 :
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 2 = 5 / 16 := by
+    rw [lossy_count, qd_att_w7_fairHalf_retention_eq ρ]
+    norm_num [Nat.choose]
+  refine ⟨hc1, hc2, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [hc0, hc1, hc2]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
+/-- Evaluates the exact threshold clean masses `cleanMass ... 5 k` (`k ∈ {3, 4, 5}`) of the
+biseparable `halfDensity` control under `fairHalf` (`5/128`, `5/512`, `1/1024`), verifies that
+their sum equals `acceptFive ... = 51 / 1024`, and computes the exact selective-loss bias excess
+`5616867 / 16000000` between `biasedRetention` and `fairHalf`. -/
+theorem qd_att_w15_half_clean_masses_and_selective_gain_matches_derived :
+    cleanMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) 5 3 =
+      5 / 128 ∧
+    cleanMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) 5 4 =
+      5 / 512 ∧
+    cleanMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) 5 5 =
+      1 / 1024 ∧
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity) -
+      acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) =
+        5616867 / 16000000 ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hp : yesProbability (targetPOVM targetB targetB_norm) halfDensity = 1 / 2 := half_acceptance
+  refine ⟨?_, ?_, ?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [cleanMass_eq, countWeight_binomial, loss_yes, loss_discard, hp]
+    norm_num [fairHalf, Nat.choose]
+  · rw [cleanMass_eq, countWeight_binomial, loss_yes, loss_discard, hp]
+    norm_num [fairHalf, Nat.choose]
+  · rw [cleanMass_eq, countWeight_binomial, loss_yes, loss_discard, hp]
+    norm_num [fairHalf, Nat.choose]
+  · rw [unfair_half_control.1, fair_half_control.1]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
 #check conditional_count_law
 #check unfair_half_control
 #check qd_fair_loss_ordering_matches_derived
@@ -398,6 +457,8 @@ theorem qd_att_w4_heterogeneous_fair_attempt_and_zero_retention_matches_derived 
 #check qd_att_w7_interval_fair_retention_and_boundary_matches_derived
 #check qd_att_w4_fair_count_distribution_and_ideal_clean_matches_derived
 #check qd_att_w4_heterogeneous_fair_attempt_and_zero_retention_matches_derived
+#check qd_att_w15_fair_low_count_masses_and_subthreshold_sum_matches_derived
+#check qd_att_w15_half_clean_masses_and_selective_gain_matches_derived
 example :
     retention (targetPOVM targetB targetB_norm) halfDensity fairHalf = 1 / 2 :=
   qd_att_w7_fair_vs_biased_retention_factorization_matches_derived.1
@@ -422,4 +483,6 @@ assert_pure_kernel qd_att_w7_fair_vs_biased_retention_factorization_matches_deri
 assert_pure_kernel qd_att_w7_interval_fair_retention_and_boundary_matches_derived
 assert_pure_kernel qd_att_w4_fair_count_distribution_and_ideal_clean_matches_derived
 assert_pure_kernel qd_att_w4_heterogeneous_fair_attempt_and_zero_retention_matches_derived
+assert_pure_kernel qd_att_w15_fair_low_count_masses_and_subthreshold_sum_matches_derived
+assert_pure_kernel qd_att_w15_half_clean_masses_and_selective_gain_matches_derived
 end PhysProof.Validation.QDAttemptedTrialsBridge
