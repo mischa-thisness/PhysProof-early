@@ -682,10 +682,113 @@ theorem qsl_lloyd_reciprocal_rate_matches_derived :
   unfold lloydCeilingCoefficient
   exact inv_div Real.pi 2
 
+/-- Four-decimal rational product rounding residual `1 - c_MT · c_Lloyd` relative to the
+    exact closed-form identity `(π/2) · (2/π) = 1`. -/
+def qsl_w12_product_rounding_residual (mt_val lloyd_val : ℚ) : ℚ :=
+  1 - mt_val * lloyd_val
+
+/-- Ratio `mtSaturationCoefficient / lloydCeilingCoefficient = (π/2) / (2/π) = (π/2)²`
+    comparing the Mandelstam–Tamm action threshold to the Lloyd transition-rate ceiling. -/
+noncomputable def qsl_w12_mt_to_lloyd_ratio : ℝ :=
+  mtSaturationCoefficient / lloydCeilingCoefficient
+
+/-- **Derived MT × Lloyd 1σ product box, exact product identity, and 4-decimal rounding residual.**
+    Connects the exact closed-form identity `mtSaturationCoefficient * lloydCeilingCoefficient = 1`,
+    the 4-decimal rational rounding residual `1 - 1.5708 × 0.6366 = 2872 / 10⁸` (`> 0`) for both
+    Mandelstam–Tamm and Margolus–Levitin records, the full 1σ corner-of-the-box product bound
+    `qsl_long_chain_product_under_1sigma_box` (`[0.998, 1.002]`), the tight 1σ interval
+    consistency of `mandelstam_tamm_saturation_coefficient` and
+    `lloyd_computation_ceiling_coefficient`, and all three `TestablePrediction.isConsistent`
+    witnesses. -/
+theorem qsl_product_1sigma_box_and_rounding_residual_matches_derived :
+    mtSaturationCoefficient * lloydCeilingCoefficient = 1 ∧
+    qsl_w12_product_rounding_residual
+      mandelstam_tamm_saturation_coefficient.value
+      lloyd_computation_ceiling_coefficient.value = 2872 / 100000000 ∧
+    qsl_w12_product_rounding_residual
+      margolus_levitin_saturation_coefficient.value
+      lloyd_computation_ceiling_coefficient.value = 2872 / 100000000 ∧
+    ((998 / 1000 : ℝ) ≤
+      ((mandelstam_tamm_saturation_coefficient.value : ℝ) -
+         (mandelstam_tamm_saturation_coefficient.uncertainty : ℝ)) *
+      ((lloyd_computation_ceiling_coefficient.value : ℝ) -
+         (lloyd_computation_ceiling_coefficient.uncertainty : ℝ)) ∧
+     ((mandelstam_tamm_saturation_coefficient.value : ℝ) +
+         (mandelstam_tamm_saturation_coefficient.uncertainty : ℝ)) *
+      ((lloyd_computation_ceiling_coefficient.value : ℝ) +
+         (lloyd_computation_ceiling_coefficient.uncertainty : ℝ)) ≤
+      (1002 / 1000 : ℝ)) ∧
+    mandelstam_tamm_saturation_coefficient.consistentWith
+      (Set.Icc (15707 / 10000 : ℝ) (15709 / 10000)) ∧
+    lloyd_computation_ceiling_coefficient.consistentWith
+      (Set.Icc (6365 / 10000 : ℝ) (6367 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := MandelstamTammCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := MargolusLevitinCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := LloydComputationCoefficientTest) := by
+  refine ⟨mt_lloyd_product_eq_one,
+    by norm_num [qsl_w12_product_rounding_residual,
+         mandelstam_tamm_saturation_coefficient, lloyd_computation_ceiling_coefficient],
+    by norm_num [qsl_w12_product_rounding_residual,
+         margolus_levitin_saturation_coefficient, lloyd_computation_ceiling_coefficient],
+    qsl_long_chain_product_under_1sigma_box,
+    ?_, ?_,
+    mandelstamTammCoefficientTest_consistent,
+    margolusLevitinCoefficientTest_consistent,
+    lloydComputationCoefficientTest_consistent⟩
+  · rw [Measurement.consistentWith_Icc_iff]
+    refine ⟨?_, ?_⟩ <;> simp [mandelstam_tamm_saturation_coefficient] <;> norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    refine ⟨?_, ?_⟩ <;> simp [lloyd_computation_ceiling_coefficient] <;> norm_num
+
+/-- **Derived MT-to-Lloyd squared-prefactor ratio `(π/2)² = π²/4` and unit-separation hierarchy.**
+    Proves that `qsl_w12_mt_to_lloyd_ratio = mtSaturationCoefficient ^ 2`, encloses both the
+    closed-form ratio `(π/2) / (2/π)` and the rational measurement ratios `1.5708 / 0.6366`
+    inside `[2.4670, 2.4678]`, establishes strict 1σ separation across unity
+    (`0.6367 < 1 < 1.5707`), and locks `margolus_levitin_saturation_coefficient` to its
+    5-digit `[1.5707, 1.5709]` band. -/
+theorem qsl_ratio_and_sum_identities_matches_derived :
+    qsl_w12_mt_to_lloyd_ratio = mtSaturationCoefficient ^ 2 ∧
+    qsl_w12_mt_to_lloyd_ratio ∈ Set.Icc (24670 / 10000 : ℝ) (24678 / 10000) ∧
+    mandelstam_tamm_saturation_coefficient.value /
+      lloyd_computation_ceiling_coefficient.value ∈
+        Set.Icc (24670 / 10000 : ℚ) (24678 / 10000) ∧
+    margolus_levitin_saturation_coefficient.value /
+      lloyd_computation_ceiling_coefficient.value ∈
+        Set.Icc (24670 / 10000 : ℚ) (24678 / 10000) ∧
+    (lloyd_computation_ceiling_coefficient.value +
+       lloyd_computation_ceiling_coefficient.uncertainty < 1 ∧
+     1 < mandelstam_tamm_saturation_coefficient.value -
+       mandelstam_tamm_saturation_coefficient.uncertainty) ∧
+    margolus_levitin_saturation_coefficient.consistentWith
+      (Set.Icc (15707 / 10000 : ℝ) (15709 / 10000)) := by
+  have h_eq : qsl_w12_mt_to_lloyd_ratio = mtSaturationCoefficient ^ 2 := by
+    unfold qsl_w12_mt_to_lloyd_ratio mtSaturationCoefficient lloydCeilingCoefficient
+    have hpi : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
+    field_simp [hpi]
+  have hband := mtSaturationCoefficient_mem_band
+  rw [Set.mem_Icc] at hband
+  refine ⟨h_eq, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [h_eq, Set.mem_Icc]
+    constructor <;> nlinarith [hband.1, hband.2]
+  · simp only [mandelstam_tamm_saturation_coefficient,
+      lloyd_computation_ceiling_coefficient, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [margolus_levitin_saturation_coefficient,
+      lloyd_computation_ceiling_coefficient, Set.mem_Icc]
+    constructor <;> norm_num
+  · constructor <;>
+      norm_num [lloyd_computation_ceiling_coefficient, mandelstam_tamm_saturation_coefficient]
+  · rw [Measurement.consistentWith_Icc_iff]
+    refine ⟨?_, ?_⟩ <;> simp [margolus_levitin_saturation_coefficient] <;> norm_num
+
 #check margolus_levitin_finite_inequality_derived
 #check margolus_levitin_attained_coefficient_mem_interval
 #check qsl_balanced_qubit_saturation_matches_derived
 #check qsl_lloyd_reciprocal_rate_matches_derived
+#check qsl_w12_product_rounding_residual
+#check qsl_w12_mt_to_lloyd_ratio
+#check qsl_product_1sigma_box_and_rounding_residual_matches_derived
+#check qsl_ratio_and_sum_identities_matches_derived
 
 assert_pure_kernel mandelstam_tamm_matches_derived
 assert_pure_kernel margolus_levitin_matches_derived
@@ -695,5 +798,7 @@ assert_pure_kernel margolus_levitin_derived_coefficient_mem_interval
 assert_pure_kernel margolus_levitin_attained_coefficient_mem_interval
 assert_pure_kernel qsl_balanced_qubit_saturation_matches_derived
 assert_pure_kernel qsl_lloyd_reciprocal_rate_matches_derived
+assert_pure_kernel qsl_product_1sigma_box_and_rounding_residual_matches_derived
+assert_pure_kernel qsl_ratio_and_sum_identities_matches_derived
 
 end PhysProof

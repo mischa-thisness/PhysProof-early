@@ -651,6 +651,107 @@ theorem proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived :
       (by norm_num [physproof_external_referee_reports])
       (by norm_num [physproof_external_referee_reports])
 
+/-- Absolute per-submission cost range `max_usd - min_usd` on the First Proof
+    second-batch benchmark. -/
+def proof_econ_w12_cost_spread_usd (min_usd max_usd : ℚ) : ℚ :=
+  max_usd - min_usd
+
+/-- Count of verified declarations not yet represented as a standalone companion paper
+    (`682 - 13 = 669`). -/
+def proof_econ_w12_unpublished_declarations : ℚ :=
+  physproof_verified_declarations.value - physproof_published_papers.value
+
+/-- **Derived digestion-bypass upper saturation at verification capacity and First Proof batch metrics.**
+    Proves that:
+    1. once the digestion bypass `dig` reaches or exceeds the upstream verification capacity `682`,
+       `(proof_econ_w5_measured_taoNet dig).capacity` saturates identically at `682` (completing the
+       piecewise `min 682 dig` characterization alongside `proof_econ_w5_digestion_bypass_and_min_cut_matches_derived`);
+    2. on the 10-problem First Proof second batch, the solve rate is `7 / 10`, the unsolved fraction
+       is `3 / 10`, the cost range is `951 - 8 = 943` USD, and the exact cost ratio is `951 / 8`;
+    3. `firstProof_passing_problems`, `firstProof_min_cost_usd`, and `firstProof_max_cost_usd`
+       satisfy exact-point interval consistency, alongside `TestablePrediction.isConsistent (alpha := Fin 1)`. -/
+theorem proof_econ_w12_bypass_saturation_above_verification_and_firstproof_rates_matches_derived :
+    (∀ dig : ℝ, 682 ≤ dig → (proof_econ_w5_measured_taoNet dig).capacity = 682) ∧
+    (firstProof_passing_problems.value / 10 = 7 / 10 ∧
+     1 - firstProof_passing_problems.value / 10 = 3 / 10 ∧
+     proof_econ_w12_cost_spread_usd firstProof_min_cost_usd.value firstProof_max_cost_usd.value =
+       943 ∧
+     firstProof_max_cost_usd.value / firstProof_min_cost_usd.value = 951 / 8) ∧
+    firstProof_passing_problems.consistentWith (Set.Icc (7 : ℝ) 7) ∧
+    firstProof_min_cost_usd.consistentWith (Set.Icc (8 : ℝ) 8) ∧
+    firstProof_max_cost_usd.consistentWith (Set.Icc (951 : ℝ) 951) ∧
+    TestablePrediction.isConsistent (alpha := Fin 1) := by
+  refine ⟨?_,
+          ⟨by norm_num [firstProof_passing_problems],
+           by norm_num [firstProof_passing_problems],
+           by norm_num [proof_econ_w12_cost_spread_usd,
+                 firstProof_min_cost_usd, firstProof_max_cost_usd],
+           by norm_num [firstProof_max_cost_usd, firstProof_min_cost_usd]⟩,
+          ?_, ?_, ?_, proof_econ_first_proof_batch_matches_derived.2.2⟩
+  · intro dig hge
+    simp only [proof_econ_w5_measured_taoNet, ProofEconomy.taoNet_capacity,
+      physproof_verified_declarations, physproof_published_papers,
+      physproof_canonicalized_results]
+    norm_num
+    linarith
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [firstProof_passing_problems])
+      (by norm_num [firstProof_passing_problems])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [firstProof_min_cost_usd])
+      (by norm_num [firstProof_min_cost_usd])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [firstProof_max_cost_usd])
+      (by norm_num [firstProof_max_cost_usd])
+
+/-- **Derived stage-attrition conversion fraction, Euclidean division, and canonicalization bottleneck law.**
+    Proves that:
+    1. `proof_econ_w12_unpublished_declarations = 669`, the publication-to-verification ratio
+       `13 / 682` lies in `[0.019, 0.020]` with complement `669 / 682` summing to `1`, and
+       `682 = 52 * 13 + 6`;
+    2. for any canonicalization capacity `canon ∈ [0, 13]`, `(ProofEconomy.taoChain 682 682 682 13 canon).capacity = canon`;
+    3. `physproof_verified_declarations`, `physproof_published_papers`,
+       `physproof_external_referee_reports`, and `physproof_canonicalized_results` satisfy
+       exact-point interval consistency. -/
+theorem proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived :
+    (proof_econ_w12_unpublished_declarations = 669 ∧
+     physproof_published_papers.value / physproof_verified_declarations.value ∈
+       Set.Icc (19 / 1000 : ℚ) (20 / 1000) ∧
+     physproof_published_papers.value / physproof_verified_declarations.value +
+       proof_econ_w12_unpublished_declarations / physproof_verified_declarations.value = 1 ∧
+     physproof_verified_declarations.value = 52 * physproof_published_papers.value + 6) ∧
+    (∀ canon : ℝ, 0 ≤ canon → canon ≤ 13 →
+       (ProofEconomy.taoChain 682 682 682 13 canon).capacity = canon) ∧
+    physproof_verified_declarations.consistentWith (Set.Icc (682 : ℝ) 682) ∧
+    physproof_published_papers.consistentWith (Set.Icc (13 : ℝ) 13) ∧
+    physproof_external_referee_reports.consistentWith (Set.Icc (0 : ℝ) 0) ∧
+    physproof_canonicalized_results.consistentWith (Set.Icc (0 : ℝ) 0) := by
+  refine ⟨⟨by norm_num [proof_econ_w12_unpublished_declarations,
+                 physproof_verified_declarations, physproof_published_papers],
+           by simp only [physproof_published_papers, physproof_verified_declarations, Set.mem_Icc]
+              constructor <;> norm_num,
+           by norm_num [proof_econ_w12_unpublished_declarations,
+                 physproof_verified_declarations, physproof_published_papers],
+           by norm_num [physproof_verified_declarations, physproof_published_papers]⟩,
+          ?_, ?_, ?_, ?_, ?_⟩
+  · intro canon _h0 hle
+    simp only [ProofEconomy.taoChain_capacity]
+    have h1 : min (13 : ℝ) canon = canon := min_eq_right hle
+    have h2 : min (682 : ℝ) canon = canon := min_eq_right (by linarith)
+    rw [h1, h2, h2, h2]
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_verified_declarations])
+      (by norm_num [physproof_verified_declarations])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_published_papers])
+      (by norm_num [physproof_published_papers])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_external_referee_reports])
+      (by norm_num [physproof_external_referee_reports])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_canonicalized_results])
+      (by norm_num [physproof_canonicalized_results])
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (firstProof_majority_solved)
@@ -662,6 +763,8 @@ theorem proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived :
 #check (proof_econ_w5_backlog_indigestion_and_cost_matches_derived)
 #check (proof_econ_w4_bottleneck_migration_and_amdahl_matches_derived)
 #check (proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived)
+#check (proof_econ_w12_bypass_saturation_above_verification_and_firstproof_rates_matches_derived)
+#check (proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived)
 
 /-- Regression: the cheapest submission really is under ten dollars and the
     dearest really is under a thousand — Tao's slide-14 bracket, checked. -/
@@ -680,6 +783,8 @@ assert_pure_kernel proof_econ_w5_digestion_bypass_and_min_cut_matches_derived
 assert_pure_kernel proof_econ_w5_backlog_indigestion_and_cost_matches_derived
 assert_pure_kernel proof_econ_w4_bottleneck_migration_and_amdahl_matches_derived
 assert_pure_kernel proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived
+assert_pure_kernel proof_econ_w12_bypass_saturation_above_verification_and_firstproof_rates_matches_derived
+assert_pure_kernel proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived
 
 end PhysProof
 
@@ -698,6 +803,8 @@ assert_no_sorry proof_econ_w5_digestion_bypass_and_min_cut_matches_derived
 assert_no_sorry proof_econ_w5_backlog_indigestion_and_cost_matches_derived
 assert_no_sorry proof_econ_w4_bottleneck_migration_and_amdahl_matches_derived
 assert_no_sorry proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived
+assert_no_sorry proof_econ_w12_bypass_saturation_above_verification_and_firstproof_rates_matches_derived
+assert_no_sorry proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived
 assert_pure_kernel firstProof_majority_solved
 assert_pure_kernel physproof_stage_profile_monotone
 assert_pure_kernel physproof_definitive_rate_eq_zero
@@ -708,6 +815,8 @@ assert_pure_kernel proof_econ_w5_digestion_bypass_and_min_cut_matches_derived
 assert_pure_kernel proof_econ_w5_backlog_indigestion_and_cost_matches_derived
 assert_pure_kernel proof_econ_w4_bottleneck_migration_and_amdahl_matches_derived
 assert_pure_kernel proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived
+assert_pure_kernel proof_econ_w12_bypass_saturation_above_verification_and_firstproof_rates_matches_derived
+assert_pure_kernel proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived
 end PhysProof
 -- ============================================================
 

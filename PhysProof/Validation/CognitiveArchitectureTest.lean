@@ -930,6 +930,118 @@ theorem cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived :
       (by simp [brain_neuron_count]; norm_num)
       (by simp [brain_neuron_count]; norm_num)
 
+/-- Macroscopic metabolic energy `P · T_cycle` (joules) expended by the human brain
+    during one cognitive cycle of period `cycle_s` seconds at power `power_W` watts. -/
+def cog_arch_w12_energy_per_cycle_J (power_W cycle_s : ℚ) : ℚ :=
+  power_W * cycle_s
+
+/-- Mean resting metabolic power `P / N` (watts per neuron) across `neurons` neurons. -/
+def cog_arch_w12_power_per_neuron_W (power_W neurons : ℚ) : ℚ :=
+  power_W / neurons
+
+/-- Effective associative fan `1 / c²` reconstructed from a cue cosine `c ≈ 1 / √f`. -/
+def cog_arch_w12_inverse_fan_from_cosine (c : ℚ) : ℚ :=
+  1 / c ^ 2
+
+/-- **Derived metabolic energy per 50 ms cognitive cycle, power per neuron, and Landauer cycle ratio.**
+    Proves that at resting brain power `brain_power_W.value = 20` W and cognitive cycle period
+    `cognitive_cycle_s.value = 0.05` s:
+    1. the macroscopic energy per cognitive cycle is `cog_arch_w12_energy_per_cycle_J = 1` J
+       (and spans `[0.9, 1.1]` J across the `[18, 22]` W 1σ power interval);
+    2. the mean metabolic power per neuron `20 / 86.1×10⁹` equals `2 / 8610000000` W and lies in
+       `[232 pW, 233 pW]` (`[232/10¹², 233/10¹²]` W);
+    3. the ratio of macroscopic energy per cycle (`1` J) to the 310 K Landauer bit-erasure energy
+       (`landauer_energy_310K_J.value = 2.967×10⁻²¹` J) lies in `[3.370×10²⁰, 3.371×10²⁰]` bits/cycle;
+    4. `brain_power_W`, `brain_neuron_count`, `cognitive_cycle_s`, and `landauer_energy_310K_J`
+       are consistent with their intervals, alongside `CMCPreferenceExperiment`. -/
+theorem cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived :
+    (cog_arch_w12_energy_per_cycle_J brain_power_W.value cognitive_cycle_s.value = 1 ∧
+     cog_arch_w12_energy_per_cycle_J
+       (brain_power_W.value - brain_power_W.uncertainty) cognitive_cycle_s.value = 9 / 10 ∧
+     cog_arch_w12_energy_per_cycle_J
+       (brain_power_W.value + brain_power_W.uncertainty) cognitive_cycle_s.value = 11 / 10) ∧
+    (cog_arch_w12_power_per_neuron_W brain_power_W.value brain_neuron_count.value =
+       2 / 8610000000 ∧
+     cog_arch_w12_power_per_neuron_W brain_power_W.value brain_neuron_count.value ∈
+       Set.Icc (232 / 10 ^ 12 : ℚ) (233 / 10 ^ 12)) ∧
+    cog_arch_w12_energy_per_cycle_J brain_power_W.value cognitive_cycle_s.value /
+      landauer_energy_310K_J.value ∈
+        Set.Icc (3370 / 10 * 10 ^ 18 : ℚ) (3371 / 10 * 10 ^ 18) ∧
+    brain_power_W.consistentWith (Set.Icc (18 : ℝ) 22) ∧
+    brain_neuron_count.consistentWith (Set.Icc (78000000000 : ℝ) (94200000000 : ℝ)) ∧
+    cognitive_cycle_s.consistentWith (Set.Icc (5 / 100 : ℝ) (5 / 100)) ∧
+    landauer_energy_310K_J.consistentWith
+      (Set.Icc (2966 / 1000 / 1000000000000000000000 : ℝ)
+               (2968 / 1000 / 1000000000000000000000 : ℝ)) ∧
+    TestablePrediction.isConsistent (alpha := CMCPreferenceExperiment) := by
+  refine ⟨⟨by norm_num [cog_arch_w12_energy_per_cycle_J, brain_power_W, cognitive_cycle_s],
+           by norm_num [cog_arch_w12_energy_per_cycle_J, brain_power_W, cognitive_cycle_s],
+           by norm_num [cog_arch_w12_energy_per_cycle_J, brain_power_W, cognitive_cycle_s]⟩,
+          ⟨by norm_num [cog_arch_w12_power_per_neuron_W, brain_power_W, brain_neuron_count],
+           by simp only [cog_arch_w12_power_per_neuron_W, brain_power_W, brain_neuron_count,
+                Set.mem_Icc]; constructor <;> norm_num⟩,
+          by simp only [cog_arch_w12_energy_per_cycle_J, brain_power_W, cognitive_cycle_s,
+               landauer_energy_310K_J, Set.mem_Icc]; constructor <;> norm_num,
+          ?_, ?_, ?_, ?_, cmc_preference_consistent⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [brain_power_W]; norm_num)
+      (by simp [brain_power_W]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [brain_neuron_count]; norm_num)
+      (by simp [brain_neuron_count]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [cognitive_cycle_s])
+      (by simp [cognitive_cycle_s])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [landauer_energy_310K_J]; norm_num)
+      (by simp [landauer_energy_310K_J]; norm_num)
+
+/-- **Derived BMS posterior/exceedance margins and HDM inverse-squared-cosine fan reconstruction.**
+    Proves the exact Bayesian model-selection posterior margins of Mixed CMC over its runners-up
+    both against alternatives (`0.620 - 0.300 = 8/25`, `0.620 - 0.080 = 27/50`, exceedance `= 1`)
+    and within the CMC family (`0.394 - 0.335 = 59/1000`, exceedance margin `0.771 - 0.196 = 23/40`),
+    together with the squared-cosine residuals (`0.71² - 1/2 = 41/10000`, `0.58² - 1/3 = 92/30000`)
+    and reconstructed fans (`1 / 0.71² ∈ [1.98, 1.99]`, `1 / 0.58² ∈ [2.97, 2.98]`), and interval
+    consistency of `mixedCMC_exceedance_family`, `mixedCMC_exceedance_vs_alternatives`,
+    `fanCosine_at_2`, and `fanCosine_at_3`. -/
+theorem cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived :
+    (mixedCMC_expected_vs_alternatives.value - 300 / 1000 = 8 / 25 ∧
+     mixedCMC_expected_vs_alternatives.value - 80 / 1000 = 27 / 50 ∧
+     mixedCMC_exceedance_vs_alternatives.value = 1 ∧
+     mixedCMC_expected_family.value - 335 / 1000 = 59 / 1000 ∧
+     mixedCMC_exceedance_family.value - 196 / 1000 = 23 / 40) ∧
+    (fanCosine_at_2.value ^ 2 - 1 / 2 = 41 / 10000 ∧
+     fanCosine_at_3.value ^ 2 - 1 / 3 = 92 / 30000 ∧
+     cog_arch_w12_inverse_fan_from_cosine fanCosine_at_2.value ∈
+       Set.Icc (198 / 100 : ℚ) (199 / 100) ∧
+     cog_arch_w12_inverse_fan_from_cosine fanCosine_at_3.value ∈
+       Set.Icc (297 / 100 : ℚ) (298 / 100)) ∧
+    mixedCMC_exceedance_family.consistentWith (Set.Icc (1 / 2 : ℝ) 1) ∧
+    mixedCMC_exceedance_vs_alternatives.consistentWith (Set.Icc (99 / 100 : ℝ) (101 / 100)) ∧
+    fanCosine_at_2.consistentWith (Set.Icc (705 / 1000 : ℝ) (715 / 1000)) ∧
+    fanCosine_at_3.consistentWith (Set.Icc (575 / 1000 : ℝ) (585 / 1000)) := by
+  refine ⟨⟨by norm_num [mixedCMC_expected_vs_alternatives],
+           by norm_num [mixedCMC_expected_vs_alternatives],
+           by norm_num [mixedCMC_exceedance_vs_alternatives],
+           by norm_num [mixedCMC_expected_family],
+           by norm_num [mixedCMC_exceedance_family]⟩,
+          ⟨by norm_num [fanCosine_at_2],
+           by norm_num [fanCosine_at_3],
+           by simp only [cog_arch_w12_inverse_fan_from_cosine, fanCosine_at_2, Set.mem_Icc]
+              constructor <;> norm_num,
+           by simp only [cog_arch_w12_inverse_fan_from_cosine, fanCosine_at_3, Set.mem_Icc]
+              constructor <;> norm_num⟩,
+          cmc_preference_consistent, ?_, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [mixedCMC_exceedance_vs_alternatives]; norm_num)
+      (by simp [mixedCMC_exceedance_vs_alternatives]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [fanCosine_at_2]; norm_num)
+      (by simp [fanCosine_at_2]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [fanCosine_at_3]; norm_num)
+      (by simp [fanCosine_at_3]; norm_num)
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (hcp_participants)
@@ -941,6 +1053,8 @@ theorem cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived :
 #check (cog_arch_w5_cycle_latency_and_thermal_matches_derived)
 #check (cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived)
 #check (cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived)
+#check (cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived)
+#check (cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived)
 
 /-- Regression: the cognitive-cycle Measurement agrees with the value the
     `Cognition/CognitiveCycle.lean` theorems are stated at. -/
@@ -968,6 +1082,8 @@ assert_pure_kernel cog_arch_w5_bms_simplex_and_hcp_matches_derived
 assert_pure_kernel cog_arch_w5_cycle_latency_and_thermal_matches_derived
 assert_pure_kernel cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived
 assert_pure_kernel cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived
+assert_pure_kernel cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived
+assert_pure_kernel cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived
 
 end PhysProof
 
@@ -988,6 +1104,8 @@ assert_no_sorry cog_arch_w5_bms_simplex_and_hcp_matches_derived
 assert_no_sorry cog_arch_w5_cycle_latency_and_thermal_matches_derived
 assert_no_sorry cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived
 assert_no_sorry cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived
+assert_no_sorry cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived
+assert_no_sorry cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived
 assert_pure_kernel bms_posteriors_normalize
 assert_pure_kernel bms_normalization_refutes_text_value
 assert_pure_kernel brain_far_below_landauer_ceiling
@@ -998,6 +1116,8 @@ assert_pure_kernel cog_arch_w5_bms_simplex_and_hcp_matches_derived
 assert_pure_kernel cog_arch_w5_cycle_latency_and_thermal_matches_derived
 assert_pure_kernel cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived
 assert_pure_kernel cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived
+assert_pure_kernel cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived
+assert_pure_kernel cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived
 end PhysProof
 -- ============================================================
 

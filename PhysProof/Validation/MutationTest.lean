@@ -481,18 +481,106 @@ theorem mutation_w4_unit_and_sign_control_contrast_matches_derived :
    by unfold mutation_w4_sigma_offset alpha_s_5sigma_high alpha_s_mz; norm_num,
    ⟨alpha_s_tighter_band_repair_certificate.1, by unfold alpha_s_5sigma_high; norm_num⟩⟩
 
+/-- Upper-bound safety margin `upper_bound - (val + sigma)` measuring how far a
+    measurement's upper 1σ endpoint sits below the theoretical upper bound. -/
+def mutation_w12_band_upper_margin (upper_bound val sigma : ℚ) : ℚ :=
+  upper_bound - (val + sigma)
+
+/-- Lower-bound safety margin `(val - sigma) - lower_bound` measuring how far a
+    measurement's lower 1σ endpoint sits above a reference threshold. -/
+def mutation_w12_band_lower_margin (lower_bound val sigma : ℚ) : ℚ :=
+  (val - sigma) - lower_bound
+
+/-- **Derived mutant sigma-pull hierarchy, linear perturbation identity, and band-margin reversal.**
+    Proves the strict ordering of positive sigma-offsets across the strong-coupling (`+5 σ`),
+    fine-structure (`+180/7 ≈ +25.71 σ`), and Z-mass (`+4406 σ`) perturbations, the exact
+    symbolic linearity `mutation_w4_sigma_offset (v + k * σ) v σ = k` for any non-zero `σ`,
+    the positive upper-bound safety margins of the canonical `z_boson_mass` (`381/100` GeV below `95` GeV)
+    and `alpha_s_mz` (`21/10000` below `0.121`) versus the positive escape clearances of
+    `z_mass_mutant` (`4998/1000` GeV above `95` GeV) and `alpha_s_5sigma_high` (`6/10000` above `0.121`),
+    and the canonical consistency of `z_boson_mass` and `alpha_s_mz`. -/
+theorem mutation_w12_pull_hierarchy_and_band_margin_reversal_matches_derived :
+    (mutation_w4_sigma_offset alpha_s_5sigma_high.value alpha_s_mz.value alpha_s_mz.uncertainty <
+       mutation_w4_sigma_offset alpha_inverse_mutant.value alpha_inverse_codata2022.value
+         alpha_inverse_codata2022.uncertainty ∧
+     mutation_w4_sigma_offset alpha_inverse_mutant.value alpha_inverse_codata2022.value
+         alpha_inverse_codata2022.uncertainty <
+       mutation_w4_sigma_offset z_mass_mutant.value z_boson_mass.value z_boson_mass.uncertainty) ∧
+    (∀ v σ k : ℚ, σ ≠ 0 → mutation_w4_sigma_offset (v + k * σ) v σ = k) ∧
+    (mutation_w12_band_upper_margin 95 z_boson_mass.value z_boson_mass.uncertainty = 381 / 100 ∧
+     mutation_w12_band_lower_margin 95 z_mass_mutant.value z_mass_mutant.uncertainty = 4998 / 1000) ∧
+    (mutation_w12_band_upper_margin (121 / 1000) alpha_s_mz.value alpha_s_mz.uncertainty = 21 / 10000 ∧
+     mutation_w12_band_lower_margin (121 / 1000) alpha_s_5sigma_high.value
+       alpha_s_5sigma_high.uncertainty = 6 / 10000) ∧
+    z_boson_mass.consistentWith (Set.Icc 88 95) ∧
+    alpha_s_mz.consistentWith (Set.Icc (115 / 1000) (121 / 1000)) := by
+  refine ⟨⟨by unfold mutation_w4_sigma_offset alpha_s_5sigma_high alpha_s_mz
+                alpha_inverse_mutant alpha_inverse_codata2022; norm_num,
+           by unfold mutation_w4_sigma_offset alpha_inverse_mutant alpha_inverse_codata2022
+                z_mass_mutant z_boson_mass; norm_num⟩,
+          fun v σ k hσ => by unfold mutation_w4_sigma_offset; field_simp [hσ]; ring,
+          ⟨by unfold mutation_w12_band_upper_margin z_boson_mass; norm_num,
+           by unfold mutation_w12_band_lower_margin z_mass_mutant; norm_num⟩,
+          ⟨by unfold mutation_w12_band_upper_margin alpha_s_mz; norm_num,
+           by unfold mutation_w12_band_lower_margin alpha_s_5sigma_high; norm_num⟩,
+          z_boson_mass_consistent,
+          alpha_s_tighter_band_repair_certificate.1⟩
+
+/-- **Derived canonical unit-scale factor, sign-reflection pull formula, and interior band margins.**
+    Proves that the canonical proton mass `proton_mass_mev` satisfies the exact `1000×` MeV-to-GeV
+    ratio `proton_mass_mev.value / (proton_mass_mev.value / 1000) = 1000` with both `[900, 980]` MeV
+    1σ safety margins exceeding `38` MeV; that symbolic sign reflection `-v` yields
+    `mutation_w4_sigma_offset (-v) v σ = -2 * v / σ` while `electron_mass_mev` has lower margin
+    `> 0.41` MeV above `0.1` MeV; that `alpha_inverse_codata2022` has both `[137.03, 137.04]`
+    1σ margins exceeding `0.004`; and that the canonical non-mutant measurements `proton_mass_mev`,
+    `electron_mass_mev`, and `alpha_inverse_codata2022` are consistent with their theoretical bands. -/
+theorem mutation_w12_unit_scale_and_sign_reflection_invariants_matches_derived :
+    (proton_mass_mev.value / (proton_mass_mev.value / 1000) = 1000 ∧
+     (38 : ℚ) < mutation_w12_band_lower_margin 900 proton_mass_mev.value proton_mass_mev.uncertainty ∧
+     (41 : ℚ) < mutation_w12_band_upper_margin 980 proton_mass_mev.value proton_mass_mev.uncertainty) ∧
+    ((∀ v σ : ℚ, mutation_w4_sigma_offset (-v) v σ = -2 * v / σ) ∧
+     (41 / 100 : ℚ) <
+       mutation_w12_band_lower_margin (1 / 10) electron_mass_mev.value
+         electron_mass_mev.uncertainty) ∧
+    ((5 / 1000 : ℚ) <
+       mutation_w12_band_lower_margin (13703 / 100) alpha_inverse_codata2022.value
+         alpha_inverse_codata2022.uncertainty ∧
+     (4 / 1000 : ℚ) <
+       mutation_w12_band_upper_margin (13704 / 100) alpha_inverse_codata2022.value
+         alpha_inverse_codata2022.uncertainty) ∧
+    proton_mass_mev.consistentWith (Set.Icc 900 980) ∧
+    electron_mass_mev.consistentWith (Set.Icc (1 / 10) 1) ∧
+    alpha_inverse_codata2022.consistentWith (Set.Icc ((13703 : ℝ) / 100) (13704 / 100)) := by
+  refine ⟨⟨by unfold proton_mass_mev; norm_num,
+           by unfold mutation_w12_band_lower_margin proton_mass_mev; norm_num,
+           by unfold mutation_w12_band_upper_margin proton_mass_mev; norm_num⟩,
+          ⟨fun v σ => by unfold mutation_w4_sigma_offset; ring,
+           by unfold mutation_w12_band_lower_margin electron_mass_mev; norm_num⟩,
+          ⟨by unfold mutation_w12_band_lower_margin alpha_inverse_codata2022; norm_num,
+           by unfold mutation_w12_band_upper_margin alpha_inverse_codata2022; norm_num⟩,
+          proton_mass_consistent,
+          electron_mass_consistent,
+          by rw [Measurement.consistentWith_Icc_iff]
+             refine ⟨?_, ?_⟩ <;> simp [alpha_inverse_codata2022] <;> norm_num⟩
+
 #check mutation_w4_sigma_offset
+#check mutation_w12_band_upper_margin
+#check mutation_w12_band_lower_margin
 #check mutation_z_and_alpha_rejection_matches_derived
 #check mutation_unit_and_sign_rejection_matches_derived
 #check mutation_alpha_s_5sigma_shift_matches_derived
 #check mutation_w4_z_and_alpha_sigma_perturbation_matches_derived
 #check mutation_w4_unit_and_sign_control_contrast_matches_derived
+#check mutation_w12_pull_hierarchy_and_band_margin_reversal_matches_derived
+#check mutation_w12_unit_scale_and_sign_reflection_invariants_matches_derived
 
 assert_pure_kernel mutation_z_and_alpha_rejection_matches_derived
 assert_pure_kernel mutation_unit_and_sign_rejection_matches_derived
 assert_pure_kernel mutation_alpha_s_5sigma_shift_matches_derived
 assert_pure_kernel mutation_w4_z_and_alpha_sigma_perturbation_matches_derived
 assert_pure_kernel mutation_w4_unit_and_sign_control_contrast_matches_derived
+assert_pure_kernel mutation_w12_pull_hierarchy_and_band_margin_reversal_matches_derived
+assert_pure_kernel mutation_w12_unit_scale_and_sign_reflection_invariants_matches_derived
 
 end PhysProof
 
