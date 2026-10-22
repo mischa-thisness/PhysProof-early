@@ -811,12 +811,83 @@ theorem aware_val_A2_A4_margin_and_monotonicity_matches_derived :
   · simp [awareness_A4_error_budget]; norm_num
   · simp [awareness_A4_error_budget, Set.mem_Icc]; norm_num
 
+/-- **A1–A3 fibre dichotomy, unpopulated taxonomy fraction `3/5`, and `[1, 5]` band margins derived bridge
+    (`aware_val_w15_A1_A3_dichotomy_and_unpopulated_fraction_matches_derived`):**
+    1. Every declaration string `d : List Char` is classified into `{.genuine, .admitted}` by
+       `Awareness.classifyProofKindClassifier.classify`;
+    2. The unpopulated taxonomy fraction
+       `(((Set.range Awareness.classifyProofKindClassifier.classify)ᶜ).ncard : ℝ) / ((Set.univ : Set Awareness.ProofKind).ncard : ℝ)`
+       equals `1 - (awareness_A3_classifier_buckets.value : ℝ) / 5 = 3 / 5 ∈ [0.59, 0.61]`;
+    3. The A3 measurement `2 ± 0` sits `1` bucket above the lower `[1, 5]` bound and `3` buckets
+       below the upper bound, and both `AwarenessA1Test` and `AwarenessA3Test` are consistent. -/
+theorem aware_val_w15_A1_A3_dichotomy_and_unpopulated_fraction_matches_derived :
+    (∀ d : List Char,
+      Awareness.classifyProofKindClassifier.classify d ∈
+        ({Awareness.ProofKind.genuine, Awareness.ProofKind.unclassified} : Set Awareness.ProofKind)) ∧
+    (((Set.range Awareness.classifyProofKindClassifier.classify)ᶜ).ncard : ℝ) /
+      ((Set.univ : Set Awareness.ProofKind).ncard : ℝ) =
+      1 - (awareness_A3_classifier_buckets.value : ℝ) / 5 ∧
+    (((Set.range Awareness.classifyProofKindClassifier.classify)ᶜ).ncard : ℝ) /
+      ((Set.univ : Set Awareness.ProofKind).ncard : ℝ) ∈
+      Set.Icc (59 / 100 : ℝ) (61 / 100) ∧
+    (awareness_A3_classifier_buckets.value - awareness_A3_classifier_buckets.uncertainty) - 1 = 1 ∧
+    5 - (awareness_A3_classifier_buckets.value + awareness_A3_classifier_buckets.uncertainty) = 3 ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA1Test) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA3Test) := by
+  have htax := aware_val_A3_populated_vs_unpopulated_taxonomy_matches_derived
+  refine ⟨fun d => ?_, ?_, ?_, ?_, ?_, awarenessA1Test_consistent, awarenessA3Test_consistent⟩
+  · rw [← awareness_A3_range_eq]
+    exact Set.mem_range_self d
+  · rw [htax.2.1, awareness_A3_band_matches_taxonomy.1]
+    simp [awareness_A3_classifier_buckets]
+    norm_num
+  · rw [htax.2.1, awareness_A3_band_matches_taxonomy.1]
+    simp only [Set.mem_Icc]
+    norm_num
+  · simp [awareness_A3_classifier_buckets]; norm_num
+  · simp [awareness_A3_classifier_buckets]; norm_num
+
+/-- **A2–A4 1σ worst-corner robustness, `[290, 300] K` thermal window, and unit-normalized `7/100` headroom derived bridge
+    (`aware_val_w15_A2_A4_worst_corner_and_budget_headroom_matches_derived`):**
+    1. All four A1–A4 conditions hold simultaneously at their least-favorable 1σ endpoints
+       (`awareness_long_chain_all_conditions_at_1sigma`);
+    2. The A2 1σ interval `[290, 300] K` has exact width `2 * σ = 10 K` and lower margin `290 K`
+       above the Landauer `0 K` threshold;
+    3. The unit-normalized A4 error budget `(awareness_A4_error_budget.value : ℝ) / 100 = 3 / 100`
+       leaves `7 / 100` headroom below the `1 / 10` cap, while `Awareness.physproofSystem.IsAware`
+       and `AwarenessA2Test` / `AwarenessA4Test` consistency hold. -/
+theorem aware_val_w15_A2_A4_worst_corner_and_budget_headroom_matches_derived :
+    ((0 : ℝ) ≤ (awareness_A1_witness_length.value : ℝ) +
+       (awareness_A1_witness_length.uncertainty : ℝ) ∧
+     (0 : ℝ) < (awareness_A2_temperature.value : ℝ) -
+       (awareness_A2_temperature.uncertainty : ℝ) ∧
+     (1 : ℝ) ≤ (awareness_A3_classifier_buckets.value : ℝ) -
+       (awareness_A3_classifier_buckets.uncertainty : ℝ) ∧
+     (awareness_A4_error_budget.value : ℝ) +
+       (awareness_A4_error_budget.uncertainty : ℝ) ≤ 10) ∧
+    (awareness_A2_temperature.value - awareness_A2_temperature.uncertainty = 290 ∧
+     awareness_A2_temperature.value + awareness_A2_temperature.uncertainty = 300 ∧
+     2 * awareness_A2_temperature.uncertainty = 10) ∧
+    ((awareness_A4_error_budget.value : ℝ) / 100 = 3 / 100 ∧
+     1 / 10 - (awareness_A4_error_budget.value : ℝ) / 100 = 7 / 100) ∧
+    Awareness.physproofSystem.IsAware ((awareness_A4_error_budget.value : ℝ) / 100) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA2Test) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA4Test) := by
+  refine ⟨awareness_long_chain_all_conditions_at_1sigma,
+    by simp [awareness_A2_temperature]; norm_num,
+    by simp [awareness_A4_error_budget]; norm_num,
+    awareness_isAware_at_measured_budget,
+    awarenessA2Test_consistent,
+    awarenessA4Test_consistent⟩
+
 #check aware_val_A1_closure_witness_matches_derived
 #check aware_val_A2_A4_capstone_matches_derived
 #check aware_val_A3_classifier_taxonomy_matches_derived
 #check aware_val_all_four_conditions_and_open_bound_matches_derived
 #check aware_val_A3_populated_vs_unpopulated_taxonomy_matches_derived
 #check aware_val_A2_A4_margin_and_monotonicity_matches_derived
+#check aware_val_w15_A1_A3_dichotomy_and_unpopulated_fraction_matches_derived
+#check aware_val_w15_A2_A4_worst_corner_and_budget_headroom_matches_derived
 assert_pure_kernel awareness_A3_matches_derived
 assert_pure_kernel aware_val_A1_closure_witness_matches_derived
 assert_pure_kernel aware_val_A2_A4_capstone_matches_derived
@@ -824,6 +895,8 @@ assert_pure_kernel aware_val_A3_classifier_taxonomy_matches_derived
 assert_pure_kernel aware_val_all_four_conditions_and_open_bound_matches_derived
 assert_pure_kernel aware_val_A3_populated_vs_unpopulated_taxonomy_matches_derived
 assert_pure_kernel aware_val_A2_A4_margin_and_monotonicity_matches_derived
+assert_pure_kernel aware_val_w15_A1_A3_dichotomy_and_unpopulated_fraction_matches_derived
+assert_pure_kernel aware_val_w15_A2_A4_worst_corner_and_budget_headroom_matches_derived
 
 end PhysProof
 

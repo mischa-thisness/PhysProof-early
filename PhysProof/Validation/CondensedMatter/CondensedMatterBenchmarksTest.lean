@@ -817,6 +817,76 @@ theorem cmbench_w12_bcs_quasiparticle_and_tin_al_mean_matches_derived :
     push_cast
     constructor <;> norm_num
 
+/-- **SI 2019 elementary-charge reconstruction (`G_0 / K_J = e`, `G_0 · Φ_0 = 10⁶ e`) & graphene plateau ratio derived bridge
+    (`cmbench_w15_si_charge_reconstruction_and_graphene_ratios_matches_derived`):**
+    1. The product `josephsonConstantGHzPerVolt * vonKlitzingConstantOhm` equals `2 * 10 ^ 19 / 1602176634`
+       (`2 / e` in GHz·Ω), while the ratio `cmbench_w12_elementaryConductanceQuantum_S / josephsonConstantGHzPerVolt`
+       recovers the exact 2019 SI elementary charge `1602176634 / 10 ^ 19` C;
+    2. The conductance–flux product `cmbench_w12_elementaryConductanceQuantum_S * fluxQuantumFemtoWeber`
+       equals `1602176634 / 10 ^ 13`;
+    3. The graphene Hall plateau literals satisfy `graphene_rxy_nu2.value / graphene_rxy_nu10.value = 5`
+       and `|6 * graphene_rxy_nu6.value - von_klitzing_constant_RK_2019.value| < 3 / 100`, paired with
+       `JosephsonKJTest` and `VonKlitzingRKTest` consistency. -/
+theorem cmbench_w15_si_charge_reconstruction_and_graphene_ratios_matches_derived :
+    josephsonConstantGHzPerVolt * vonKlitzingConstantOhm = 2 * 10 ^ 19 / 1602176634 ∧
+    cmbench_w12_elementaryConductanceQuantum_S / josephsonConstantGHzPerVolt =
+      1602176634 / 10 ^ 19 ∧
+    cmbench_w12_elementaryConductanceQuantum_S * fluxQuantumFemtoWeber =
+      1602176634 / 10 ^ 13 ∧
+    graphene_rxy_nu2.value / graphene_rxy_nu10.value = 5 ∧
+    |6 * graphene_rxy_nu6.value - von_klitzing_constant_RK_2019.value| < 3 / 100 ∧
+    TestablePrediction.isConsistent (alpha := JosephsonKJTest) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzingRKTest) := by
+  refine ⟨?_, ?_, ?_, ?_, graphene_plateaus_pin_RK.2.2,
+    josephsonKJTest_consistent, vonKlitzingRKTest_consistent⟩
+  · unfold josephsonConstantGHzPerVolt vonKlitzingConstantOhm
+    norm_num
+  · unfold cmbench_w12_elementaryConductanceQuantum_S vonKlitzingConstantOhm
+      josephsonConstantGHzPerVolt
+    norm_num
+  · unfold cmbench_w12_elementaryConductanceQuantum_S vonKlitzingConstantOhm
+      fluxQuantumFemtoWeber
+    norm_num
+  · simp only [graphene_rxy_nu2, graphene_rxy_nu10]
+    norm_num
+
+/-- **Sn–Al BCS tunneling deviation difference (`0.06`) & mean-residual bracket (`[0.09, 0.11]`) derived bridge
+    (`cmbench_w15_bcs_tin_al_spread_and_quasiparticle_bounds_matches_derived`):**
+    1. Because both `bcs_ratio_aluminum.value = 3.40` and `bcs_ratio_tin.value = 3.46` lie below
+       `3.52 ≤ bcsGapRatio`, the difference of their deviations from `bcsGapRatio` is exactly
+       `cmbench_w7_bcsGapRatioDeviation bcs_ratio_aluminum - cmbench_w7_bcsGapRatioDeviation bcs_ratio_tin = 6 / 100`;
+    2. Each metal sits at distance `3 / 100` from the sample mean `cmbench_w12_bcsMeanTinAlRatio = 343 / 100`,
+       and the mean residual `bcsGapRatio - cmbench_w12_bcsMeanTinAlRatio` lies in `[9 / 100, 11 / 100]`;
+    3. Both `BCSRatioTinTest` and `BCSRatioAluminumTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem cmbench_w15_bcs_tin_al_spread_and_quasiparticle_bounds_matches_derived :
+    cmbench_w7_bcsGapRatioDeviation bcs_ratio_aluminum -
+      cmbench_w7_bcsGapRatioDeviation bcs_ratio_tin = 6 / 100 ∧
+    (bcs_ratio_tin.value : ℝ) - cmbench_w12_bcsMeanTinAlRatio = 3 / 100 ∧
+    cmbench_w12_bcsMeanTinAlRatio - (bcs_ratio_aluminum.value : ℝ) = 3 / 100 ∧
+    bcsGapRatio - cmbench_w12_bcsMeanTinAlRatio ∈ Set.Icc (9 / 100 : ℝ) (11 / 100) ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioTinTest) ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioAluminumTest) := by
+  have hbcs := bcsGapRatio_mem_precise_band
+  rw [Set.mem_Icc] at hbcs
+  refine ⟨?_, ?_, ?_, ?_, bcsRatioTinTest_consistent, bcsRatioAluminumTest_consistent⟩
+  · unfold cmbench_w7_bcsGapRatioDeviation
+    simp only [bcs_ratio_aluminum, bcs_ratio_tin]
+    push_cast
+    have h1 : 0 ≤ bcsGapRatio - 34 / 10 := by linarith [hbcs.1]
+    have h2 : 0 ≤ bcsGapRatio - 346 / 100 := by linarith [hbcs.1]
+    rw [abs_of_nonneg h1, abs_of_nonneg h2]
+    ring
+  · unfold cmbench_w12_bcsMeanTinAlRatio
+    simp only [bcs_ratio_tin, bcs_ratio_aluminum]
+    norm_num
+  · unfold cmbench_w12_bcsMeanTinAlRatio
+    simp only [bcs_ratio_tin, bcs_ratio_aluminum]
+    norm_num
+  · unfold cmbench_w12_bcsMeanTinAlRatio
+    simp only [bcs_ratio_tin, bcs_ratio_aluminum, Set.mem_Icc]
+    push_cast
+    constructor <;> linarith [hbcs.1, hbcs.2]
+
 example : cmbench_w12_elementaryConductanceQuantum_S * vonKlitzingConstantOhm = 2 :=
   cmbench_w12_conductance_quantum_and_si_duality_matches_derived.1
 
@@ -828,6 +898,8 @@ example : 2 * cmbench_w12_bcsSingleQuasiparticleRatio = bcsGapRatio :=
 #check cmbench_w12_bcsMeanTinAlRatio
 #check cmbench_w12_conductance_quantum_and_si_duality_matches_derived
 #check cmbench_w12_bcs_quasiparticle_and_tin_al_mean_matches_derived
+#check cmbench_w15_si_charge_reconstruction_and_graphene_ratios_matches_derived
+#check cmbench_w15_bcs_tin_al_spread_and_quasiparticle_bounds_matches_derived
 
 assert_pure_kernel bcs_weak_coupling_band_matches_derived
 assert_pure_kernel josephson_KJ_band_matches_derived
@@ -836,6 +908,8 @@ assert_pure_kernel cmbench_w7_quantum_metrology_triangle_matches_derived
 assert_pure_kernel cmbench_w7_bcs_tin_al_precise_enclosure_matches_derived
 assert_pure_kernel cmbench_w12_conductance_quantum_and_si_duality_matches_derived
 assert_pure_kernel cmbench_w12_bcs_quasiparticle_and_tin_al_mean_matches_derived
+assert_pure_kernel cmbench_w15_si_charge_reconstruction_and_graphene_ratios_matches_derived
+assert_pure_kernel cmbench_w15_bcs_tin_al_spread_and_quasiparticle_bounds_matches_derived
 
 end PhysProof
 

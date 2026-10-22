@@ -809,12 +809,72 @@ theorem tpe_gpt6_s989_a11a_ell_bounds_and_a2d_column_payoff_matches_derived :
     p 1 * (2 / 3) + p 2 * 0 = (2 / 3) * (p 0 + p 1)
   ring
 
+/-- Along any B1 Gaussian thermostat trajectory, `analyticAlpha C0 C1 t - t · analyticBeta C0 C1 t`
+equals `C0 / thermostatDenominator C0 C1 t`; for `(C₀, C₁) = (3/4, 1/4)`, the concrete particle
+flow obeys `a3aFlowX t = (-3 - (11/2) t) a3aFlowY t` and `a3aFlowZ t ^ 2 = 12 · a3aFlowY t ^ 2`,
+while at `t = 3` the rational solution simplifies to `(α(3), β(3)) = (3/11, 1/13)`. -/
+theorem tpe_gpt6_w15_a3a_linear_invariant_and_particle_ratios_matches_derived :
+    (∀ C0 C1 t : ℝ,
+      analyticAlpha C0 C1 t - t * analyticBeta C0 C1 t =
+        C0 / thermostatDenominator C0 C1 t) ∧
+    (∀ t : ℝ,
+      11 * (analyticAlpha (3 / 4) (1 / 4) t - t * analyticBeta (3 / 4) (1 / 4) t) =
+        6 * analyticBeta (3 / 4) (1 / 4) t) ∧
+    (∀ t : ℝ,
+      a3aFlowX t = (-3 - (11 / 2) * t) * a3aFlowY t ∧
+      a3aFlowZ t ^ 2 = 12 * a3aFlowY t ^ 2) ∧
+    thermostatDenominator (3 / 4) (1 / 4) 3 = 143 / 8 ∧
+    analyticAlpha (3 / 4) (1 / 4) 3 = 3 / 11 ∧
+    analyticBeta (3 / 4) (1 / 4) 3 = 1 / 13 ∧
+    a3aFlowScale 1 ^ 2 = 8 / 31 := by
+  refine ⟨fun C0 C1 t => by unfold analyticAlpha analyticBeta; ring,
+    fun t => by unfold analyticAlpha analyticBeta initialBeta; ring,
+    fun t => ⟨rfl, by
+      unfold a3aFlowZ a3aFlowY
+      rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 12)]⟩,
+    by norm_num [thermostatDenominator, initialBeta],
+    by norm_num [analyticAlpha, thermostatDenominator, initialBeta],
+    by norm_num [analyticBeta, thermostatDenominator, initialBeta],
+    by rw [a3aFlowScale_sq 1]; norm_num [thermostatDenominator, initialBeta]⟩
+
+/-- In A11a, `a11aRadiusSq` and `a11aEllSq` satisfy the minimal polynomials
+`3 R² - 16 R + 4 = 0` and `13 L² - 104 L - 48 = 0` linked by `13 L = 24 R - 12`,
+while in A2d the simplex payoff slack `2/3 - a2dExpectedPayoff p a2dQStar` equals `(2/3) p₂`
+and `a2dExpectedPayoff a2dPStar q = (2/3)(q₀ + q₁ + q₂)` for arbitrary vectors. -/
+theorem tpe_gpt6_w15_a11a_minimal_polynomials_and_a2d_simplex_slack_matches_derived :
+    3 * a11aRadiusSq ^ 2 - 16 * a11aRadiusSq + 4 = 0 ∧
+    13 * a11aEllSq = 24 * a11aRadiusSq - 12 ∧
+    13 * a11aEllSq ^ 2 - 104 * a11aEllSq - 48 = 0 ∧
+    (∀ p : Fin 3 → ℝ, a2dSimplex p →
+      2 / 3 - a2dExpectedPayoff p a2dQStar = (2 / 3) * p 2) ∧
+    (∀ q : Fin 3 → ℝ,
+      a2dExpectedPayoff a2dPStar q = (2 / 3) * (q 0 + q 1 + q 2)) := by
+  have hs : Real.sqrt 13 ^ 2 = 13 := Real.sq_sqrt (by norm_num)
+  have hell : a11aEllSq = 4 + 16 * Real.sqrt 13 / 13 :=
+    a11a_and_a2d_certificates_matches_derived.1
+  have hcol := tpe_gpt6_s989_a11a_ell_bounds_and_a2d_column_payoff_matches_derived.2.2.1
+  refine ⟨by unfold a11aRadiusSq; nlinarith [hs],
+    by rw [hell]; unfold a11aRadiusSq; ring,
+    by rw [hell]; nlinarith [hs],
+    fun p hp => ?_,
+    fun q => ?_⟩
+  · have hsum : p 0 + p 1 + p 2 = 1 := by
+      simpa [Fin.sum_univ_succ, add_assoc] using hp.2
+    rw [hcol p]
+    linarith
+  · rw [a2d_payoff_expansion]
+    simp only [a2dPStar, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val, zero_mul, add_zero]
+    ring
+
 #check @a3a_global_flow_bracket_matches_derived
 #check @a11a_and_a2d_certificates_matches_derived
 #check @tpe_gpt6_w7_a3a_moments_and_trajectory_matches_derived
 #check @tpe_gpt6_w7_a11a_root_selection_and_a2d_bounds_matches_derived
 #check @tpe_gpt6_s989_a3a_denominator_and_invariant_product_matches_derived
 #check @tpe_gpt6_s989_a11a_ell_bounds_and_a2d_column_payoff_matches_derived
+#check @tpe_gpt6_w15_a3a_linear_invariant_and_particle_ratios_matches_derived
+#check @tpe_gpt6_w15_a11a_minimal_polynomials_and_a2d_simplex_slack_matches_derived
 
 /-! Every theorem is checked transitively for admitted gaps and nonstandard axioms. -/
 
@@ -918,6 +978,10 @@ assert_no_sorry tpe_gpt6_s989_a3a_denominator_and_invariant_product_matches_deri
 assert_pure_kernel tpe_gpt6_s989_a3a_denominator_and_invariant_product_matches_derived
 assert_no_sorry tpe_gpt6_s989_a11a_ell_bounds_and_a2d_column_payoff_matches_derived
 assert_pure_kernel tpe_gpt6_s989_a11a_ell_bounds_and_a2d_column_payoff_matches_derived
+assert_no_sorry tpe_gpt6_w15_a3a_linear_invariant_and_particle_ratios_matches_derived
+assert_pure_kernel tpe_gpt6_w15_a3a_linear_invariant_and_particle_ratios_matches_derived
+assert_no_sorry tpe_gpt6_w15_a11a_minimal_polynomials_and_a2d_simplex_slack_matches_derived
+assert_pure_kernel tpe_gpt6_w15_a11a_minimal_polynomials_and_a2d_simplex_slack_matches_derived
 
 #print axioms a2d_saddle_certificate
 
