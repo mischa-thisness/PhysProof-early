@@ -1,0 +1,56 @@
+{
+  "task": "phase-multiplication-l2-2026-10-21",
+  "author": "Codex phase multiplication L2 worker",
+  "session": null,
+  "base": "85c4d81a79765e098c7f06a4ebec0b32e4982553",
+  "branch": "codex/phase-multiplication-l2-2026-10-21",
+  "source_commit": "82af25df9599a42ffab3483ce46178792d44cca3",
+  "source_sha256": "420a67923fd324b7d9d84cd10d9f7c4b91b5bf7e386a2b97b835e70b2332065c",
+  "source_path": "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean",
+  "owned_scopes": [
+    "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean",
+    "META/phase-multiplication-l2-2026-10-21"
+  ],
+  "build": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Analysis.UnboundedOperator.PhaseMultiplicationOnL2"
+    ],
+    "exit_code": 0,
+    "start_utc": "2026-10-22T03:54:36.166091+00:00",
+    "seconds": 4.86851816700073,
+    "source_sha256": "420a67923fd324b7d9d84cd10d9f7c4b91b5bf7e386a2b97b835e70b2332065c",
+    "input_count": 876,
+    "changed_inputs": [],
+    "log_sha256": "991c0a5482aa7c6419de3af1317e1e6a721ff93fc8eb51cc46d09a643a9d7d87"
+  },
+  "build_jobs": 2672,
+  "strict_pure_kernel_guards": 19,
+  "owned_source_warnings": 0,
+  "headline_axiom_closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "new_axioms": 0,
+  "sorry_tokens": 0,
+  "retirements_claimed": 0,
+  "independent_review": "META/phase-multiplication-l2-2026-10-21/independent-review.json",
+  "scans": {
+    "axiom_discharge": 0,
+    "conditional_form": 0,
+    "exfalso_vacuous": 0,
+    "degenerate_witness": 0,
+    "unused_hypothesis": {
+      "low_confidence": 1,
+      "classification": "measurable_phaseSymbol h\u03c9 is consumed by fun_prop; genuine necessary measurability premise"
+    }
+  },
+  "limits": [
+    "Targeted worker build, not full integration or fresh external kernel replay.",
+    "No ScalarField source changes. Physics owns actual mass-shell adapter.",
+    "No integration, publication, session lifecycle, or canonical generated reports modified."
+  ],
+  "preservation": "New independent module only; every pre-existing source file unchanged."
+}
