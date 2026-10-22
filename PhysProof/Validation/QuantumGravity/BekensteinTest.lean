@@ -691,4 +691,106 @@ theorem bek_s988_hawking_temperature_smarr_identity_matches_derived :
 assert_pure_kernel bek_s988_quadratic_mass_scaling_and_eht_ratio_matches_derived
 assert_pure_kernel bek_s988_hawking_temperature_smarr_identity_matches_derived
 
+/-! ## Wave 14 (s992): Schwarzschild surface gravity, compaction & sub-Schwarzschild entropy deficit -/
+
+/-- Dimensionless Schwarzschild surface gravity `κ(M) = 1 / (4M)` in Planck units
+    (`G = c = ħ = k_B = 1`), related to Hawking temperature by `T_H = κ / (2π)`. -/
+noncomputable def bek_s992_surfaceGravity (M : ℝ) : ℝ :=
+  1 / (4 * M)
+
+/-- **Derived Schwarzschild surface gravity `κ = 2π T_H`, area Smarr law, and EHT ratio lock.**
+    Proves that for every mass `M`, `2π · T_H(M) = κ(M) = 1/(4M)`, that for every
+    `M ≠ 0` the gravitational compaction ratio `M / R_s(M) = 1 / 2` and the surface-gravity
+    area product `κ(M) A(M) / (8π) = M / 2` hold identically, and that the Sgr A* to M87*
+    dimensionless surface-gravity ratio `κ(sgrA_mass.value) / κ(m87_mass.value) = 130 / 83`
+    lies in `[1.56, 1.57]`, alongside `SgrABekensteinTest` and `M87BekensteinTest`
+    consistency. -/
+theorem bek_s992_schwarzschild_surface_gravity_and_compaction_matches_derived :
+    (∀ M : ℝ, 2 * Real.pi * bek_s988_hawkingTemperature M = bek_s992_surfaceGravity M) ∧
+    (∀ M : ℝ, M ≠ 0 →
+      M / schwarzschildRadius M = 1 / 2 ∧
+      bek_s992_surfaceGravity M * schwarzschildHorizonArea M / (8 * Real.pi) = M / 2) ∧
+    bek_s992_surfaceGravity (sgrA_mass.value : ℝ) /
+      bek_s992_surfaceGravity (m87_mass.value : ℝ) =
+        (m87_mass.value : ℝ) / (sgrA_mass.value : ℝ) ∧
+    bek_s992_surfaceGravity (sgrA_mass.value : ℝ) /
+      bek_s992_surfaceGravity (m87_mass.value : ℝ) ∈ Set.Icc (156 / 100 : ℝ) (157 / 100) ∧
+    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) ∧
+    TestablePrediction.isConsistent (alpha := M87BekensteinTest) := by
+  refine ⟨?_, ?_, ?_, ?_, sgrABekensteinTest_consistent, m87BekensteinTest_consistent⟩
+  · intro M
+    unfold bek_s988_hawkingTemperature bek_s992_surfaceGravity
+    have h2pi : 2 * Real.pi ≠ 0 := mul_ne_zero (by norm_num) Real.pi_ne_zero
+    calc 2 * Real.pi * (1 / (8 * Real.pi * M))
+      _ = ((2 * Real.pi) * 1) / ((2 * Real.pi) * (4 * M)) := by ring
+      _ = 1 / (4 * M) := mul_div_mul_left 1 (4 * M) h2pi
+  · intro M hM
+    refine ⟨?_, ?_⟩
+    · unfold schwarzschildRadius
+      calc M / (2 * M)
+        _ = (M * 1) / (M * 2) := by ring
+        _ = 1 / 2 := mul_div_mul_left 1 2 hM
+    · unfold bek_s992_surfaceGravity schwarzschildHorizonArea schwarzschildRadius
+      have hfac : 32 * Real.pi * M ≠ 0 :=
+        mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero) hM
+      calc 1 / (4 * M) * (4 * Real.pi * (2 * M) ^ 2) / (8 * Real.pi)
+        _ = ((32 * Real.pi * M) * M) / ((32 * Real.pi * M) * 2) := by ring
+        _ = M / 2 := mul_div_mul_left M 2 hfac
+  · unfold bek_s992_surfaceGravity
+    simp only [sgrA_mass, m87_mass]
+    push_cast
+    norm_num
+  · unfold bek_s992_surfaceGravity
+    simp only [sgrA_mass, m87_mass, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived Bekenstein-Hawking entropy difference factorization and sub-Schwarzschild deficit lock.**
+    Proves the algebraic entropy difference identity
+    `S_BH(M₁) − S_BH(M₂) = 4π (M₁ − M₂)(M₁ + M₂)` and the sub-Schwarzschild
+    compaction deficit identity `S_BH(M) − S_Bek(η R_s(M), M) = (1 − η) S_BH(M)`,
+    and shows that the relative entropy excess `(S_BH(m87_mass.value) − S_BH(sgrA_mass.value)) / S_BH(sgrA_mass.value)`
+    equals `(m87_mass.value² − sgrA_mass.value²) / sgrA_mass.value² = 10011 / 6889`
+    and lies in `[1.45, 1.46]`, alongside `SgrABekensteinTest` and `M87BekensteinTest`
+    consistency. -/
+theorem bek_s992_hawking_entropy_difference_and_sub_schwarzschild_deficit_matches_derived :
+    (∀ M₁ M₂ : ℝ,
+      bekensteinHawkingEntropy M₁ - bekensteinHawkingEntropy M₂ =
+        4 * Real.pi * (M₁ - M₂) * (M₁ + M₂)) ∧
+    (∀ M η : ℝ,
+      bekensteinHawkingEntropy M - bekensteinBound (η * schwarzschildRadius M) M =
+        (1 - η) * bekensteinHawkingEntropy M) ∧
+    (bekensteinHawkingEntropy (m87_mass.value : ℝ) -
+      bekensteinHawkingEntropy (sgrA_mass.value : ℝ)) /
+      bekensteinHawkingEntropy (sgrA_mass.value : ℝ) =
+        ((m87_mass.value : ℝ) ^ 2 - (sgrA_mass.value : ℝ) ^ 2) /
+          (sgrA_mass.value : ℝ) ^ 2 ∧
+    ((m87_mass.value : ℝ) ^ 2 - (sgrA_mass.value : ℝ) ^ 2) /
+      (sgrA_mass.value : ℝ) ^ 2 ∈ Set.Icc (145 / 100 : ℝ) (146 / 100) ∧
+    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) ∧
+    TestablePrediction.isConsistent (alpha := M87BekensteinTest) := by
+  refine ⟨?_, ?_, ?_, ?_, sgrABekensteinTest_consistent, m87BekensteinTest_consistent⟩
+  · intro M₁ M₂
+    unfold bekensteinHawkingEntropy
+    ring
+  · intro M η
+    unfold bekensteinHawkingEntropy bekensteinBound schwarzschildRadius
+    ring
+  · unfold bekensteinHawkingEntropy
+    have h4pi : 4 * Real.pi ≠ 0 := mul_ne_zero (by norm_num) Real.pi_ne_zero
+    calc (4 * Real.pi * (m87_mass.value : ℝ) ^ 2 - 4 * Real.pi * (sgrA_mass.value : ℝ) ^ 2) /
+          (4 * Real.pi * (sgrA_mass.value : ℝ) ^ 2)
+      _ = ((4 * Real.pi) * ((m87_mass.value : ℝ) ^ 2 - (sgrA_mass.value : ℝ) ^ 2)) /
+          ((4 * Real.pi) * (sgrA_mass.value : ℝ) ^ 2) := by ring
+      _ = ((m87_mass.value : ℝ) ^ 2 - (sgrA_mass.value : ℝ) ^ 2) /
+          (sgrA_mass.value : ℝ) ^ 2 := mul_div_mul_left _ _ h4pi
+  · simp only [m87_mass, sgrA_mass, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+#check bek_s992_surfaceGravity
+#check bek_s992_schwarzschild_surface_gravity_and_compaction_matches_derived
+#check bek_s992_hawking_entropy_difference_and_sub_schwarzschild_deficit_matches_derived
+assert_pure_kernel bek_s992_schwarzschild_surface_gravity_and_compaction_matches_derived
+assert_pure_kernel bek_s992_hawking_entropy_difference_and_sub_schwarzschild_deficit_matches_derived
+
 end PhysProof
+
