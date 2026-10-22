@@ -625,6 +625,84 @@ theorem qcd_w14_inverse_coupling_evolution_and_beta_ratio_matches_derived :
     simp only [alpha_s_1tev, alpha_s_tau, Set.mem_Icc]
     constructor <;> push_cast <;> norm_num
 
+/-- 't Hooft planar coupling `λ(N_c, α_s) = N_c α_s` governing the large-`N_c` topological
+    expansion of `SU(N_c)` Yang–Mills theory. -/
+noncomputable def qcd_w19_tHooftCoupling (N_c alpha_s : ℝ) : ℝ := N_c * alpha_s
+
+/-- **Derived 't Hooft planar coupling `λ = N_c α_s` across three scales and `1 / N_c²`
+    non-planar Casimir correction.**
+    Proves the exact large-`N_c` identity `C_F(N_c) α_s = λ(N_c, α_s) (1 - 1 / N_c²) / 2`,
+    evaluates the `SU(3)` 't Hooft coupling across `m_τ` (`0.942`), `M_Z` (`0.354`), and `1 TeV`
+    (`0.2628`), encloses the Z-pole `1 / N_c²` non-planar gap `λ(3, α_s(M_Z)) / 2 - C_F(3) α_s(M_Z) = 59 / 3000`
+    in `[0.019, 0.020]`, and conjoins `Su3DimensionTest`, `AlphaSTauTest`, `StrongCouplingMZTest`,
+    and `AlphaS1TeVTest` consistency. -/
+theorem qcd_w19_t_hooft_planar_coupling_and_nonplanar_casimir_correction_matches_derived :
+    (∀ N_c alpha_s : ℝ, N_c ≠ 0 →
+      qcd_w5_casimirFund N_c * alpha_s =
+        qcd_w19_tHooftCoupling N_c alpha_s * (1 - 1 / N_c ^ 2) / 2) ∧
+    qcd_w19_tHooftCoupling 3 alpha_s_tau.value = 942 / 1000 ∧
+    qcd_w19_tHooftCoupling 3 strong_coupling_mz.value = 354 / 1000 ∧
+    qcd_w19_tHooftCoupling 3 alpha_s_1tev.value = 2628 / 10000 ∧
+    qcd_w19_tHooftCoupling 3 strong_coupling_mz.value / 2 -
+      qcd_w5_casimirFund 3 * strong_coupling_mz.value = 59 / 3000 ∧
+    qcd_w19_tHooftCoupling 3 strong_coupling_mz.value / 2 -
+      qcd_w5_casimirFund 3 * strong_coupling_mz.value ∈
+      Set.Icc (19 / 1000 : ℝ) (20 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := Su3DimensionTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) ∧
+    TestablePrediction.isConsistent (alpha := StrongCouplingMZTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    su3_dimension_matches_gauge_algebra, alphaSTauTest_consistent,
+    strongCouplingMZTest_consistent, alphaS1TeVTest_consistent⟩
+  · intro N_c alpha_s hN
+    unfold qcd_w5_casimirFund qcd_w19_tHooftCoupling
+    field_simp
+  · unfold qcd_w19_tHooftCoupling; simp only [alpha_s_tau]; push_cast; norm_num
+  · unfold qcd_w19_tHooftCoupling; simp only [strong_coupling_mz]; push_cast; norm_num
+  · unfold qcd_w19_tHooftCoupling; simp only [alpha_s_1tev]; push_cast; norm_num
+  · unfold qcd_w19_tHooftCoupling qcd_w5_casimirFund; simp only [strong_coupling_mz]; push_cast; norm_num
+  · unfold qcd_w19_tHooftCoupling qcd_w5_casimirFund
+    simp only [strong_coupling_mz, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived `SU(N_c)` Casimir scaling law, Z-pole reciprocal coupling offset `1 / 2360`,
+    and proton-to-charged-pion mass ratio.**
+    Proves the general `SU(N_c)` Casimir scaling ratio `C_A(N_c) / C_F(N_c) = 2 N_c² / (N_c² - 1)`
+    and the Banks–Zaks critical root `qcd_w9_beta0 3 (33 / 2) = 0`, evaluates the exact Z-pole
+    reciprocal rounding offset `alpha3_inv_mz.value - qcd_w5_invCoupling strong_coupling_mz.value = 1 / 2360 ∈ [0.0004, 0.0005]`,
+    brackets the proton-to-charged-pion mass ratio `proton_mass_pdg.value / pion_charged_mass.value`
+    in `[6.72, 6.73]`, and conjoins `MassGapScaleTest`, `StrongCouplingMZTest`, `Alpha3InvMZTest`,
+    and `PionChargedMassTest` consistency. -/
+theorem qcd_w19_casimir_scaling_identity_and_mz_reciprocal_offset_matches_derived :
+    (∀ N_c : ℝ, N_c ≠ 0 → N_c ^ 2 - 1 ≠ 0 →
+      qcd_w5_casimirAdj N_c / qcd_w5_casimirFund N_c = 2 * N_c ^ 2 / (N_c ^ 2 - 1)) ∧
+    qcd_w9_beta0 3 (33 / 2) = 0 ∧
+    (alpha3_inv_mz.value : ℝ) - qcd_w5_invCoupling strong_coupling_mz.value = 1 / 2360 ∧
+    (alpha3_inv_mz.value : ℝ) - qcd_w5_invCoupling strong_coupling_mz.value ∈
+      Set.Icc (4 / 10000 : ℝ) (5 / 10000) ∧
+    (proton_mass_pdg.value : ℝ) / (pion_charged_mass.value : ℝ) ∈
+      Set.Icc (672 / 100 : ℝ) (673 / 100) ∧
+    TestablePrediction.isConsistent (alpha := MassGapScaleTest) ∧
+    TestablePrediction.isConsistent (alpha := StrongCouplingMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha3InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := PionChargedMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    proton_mass_supports_gap, strongCouplingMZTest_consistent,
+    alpha3InvMZTest_consistent, pionChargedMassTest_consistent⟩
+  · intro N_c h1 h2
+    unfold qcd_w5_casimirAdj qcd_w5_casimirFund
+    field_simp
+  · unfold qcd_w9_beta0 qcd_w5_casimirAdj; norm_num
+  · unfold qcd_w5_invCoupling
+    simp only [strong_coupling_mz, alpha3_inv_mz]
+    push_cast; norm_num
+  · unfold qcd_w5_invCoupling
+    simp only [strong_coupling_mz, alpha3_inv_mz, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · simp only [proton_mass_pdg, pion_charged_mass, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
 #check qcd_w5_su3_casimir_invariants_matches_derived
 #check qcd_w5_three_scale_running_and_reciprocal_matches_derived
 #check qcd_w9_beta0
@@ -632,6 +710,9 @@ theorem qcd_w14_inverse_coupling_evolution_and_beta_ratio_matches_derived :
 #check qcd_w9_proton_mass_gap_and_pion_chiral_hierarchy_matches_derived
 #check qcd_w14_casimir_product_and_gluon_quark_difference_matches_derived
 #check qcd_w14_inverse_coupling_evolution_and_beta_ratio_matches_derived
+#check qcd_w19_tHooftCoupling
+#check qcd_w19_t_hooft_planar_coupling_and_nonplanar_casimir_correction_matches_derived
+#check qcd_w19_casimir_scaling_identity_and_mz_reciprocal_offset_matches_derived
 example : qcd_w5_casimirFund 3 = 4 / 3 :=
   qcd_w5_su3_casimir_invariants_matches_derived.1
 assert_pure_kernel qcd_w5_su3_casimir_invariants_matches_derived
@@ -640,6 +721,8 @@ assert_pure_kernel qcd_w9_one_loop_beta_color_decomposition_matches_derived
 assert_pure_kernel qcd_w9_proton_mass_gap_and_pion_chiral_hierarchy_matches_derived
 assert_pure_kernel qcd_w14_casimir_product_and_gluon_quark_difference_matches_derived
 assert_pure_kernel qcd_w14_inverse_coupling_evolution_and_beta_ratio_matches_derived
+assert_pure_kernel qcd_w19_t_hooft_planar_coupling_and_nonplanar_casimir_correction_matches_derived
+assert_pure_kernel qcd_w19_casimir_scaling_identity_and_mz_reciprocal_offset_matches_derived
 
 end PhysProof
 

@@ -2179,6 +2179,179 @@ theorem vericoding_w12_engels_task_drop_and_faults_uncertified_matches_derived :
   · exact Measurement.consistentWith_Icc _ _ _
       (by simp [physproof_open_sorrys]) (by simp [physproof_open_sorrys])
 
+/-- Corpus-size-weighted model-union solve rate across all `12,504` vericoding specifications
+    (`(3029 · 0.822 + 2334 · 0.443 + 7141 · 0.268) / 12504 = 1359397 / 3126000 ≈ 43.49%`). -/
+def vericoding_w19_weighted_union_rate : ℚ :=
+  (vericoding_spec_count_dafny.value * vericoding_union_rate_dafny +
+   vericoding_spec_count_verus.value * vericoding_union_rate_verus +
+   vericoding_spec_count_lean.value * vericoding_union_rate_lean) /
+    vericoding_spec_count_total.value
+
+/-- Combined main-plus-bonus equation count in the Feynman Symbolic Regression Database
+    (`100 + 20 = 120`). -/
+def vericoding_w19_feynman_total_equations : ℚ :=
+  feynman_equation_count.value + bonus_count.value
+
+/-- **Derived vericoding 3-language relative share partition, corpus-weighted model-union rate
+    (`43.49%`), and Yao 3-slice relative share partition.**
+    Proves that the Dafny (`3029/12504 ∈ [24%, 25%]`), Verus (`2334/12504 ∈ [18%, 19%]`), and
+    Lean (`7141/12504 ∈ [57%, 58%]`) corpus shares sum to `1`, that the corpus-weighted union
+    solve rate `vericoding_w19_weighted_union_rate` equals `1359397 / 3126000 ∈ [43%, 44%]`
+    (pulled below `50%` by Lean's majority corpus weight), that the Yao subset slice shares
+    `62/423 + 172/423 + 189/423 = 1` with `verina` share `21/47 ∈ [44%, 45%]`, and conjoins
+    interval consistency of `vericoding_spec_count_total`, `vericoding_spec_count_dafny`,
+    `vericoding_spec_count_verus`, `vericoding_spec_count_lean`, and `yao_lean_subset_count`. -/
+theorem vericoding_w19_language_share_partition_and_weighted_union_rate_matches_derived :
+    (vericoding_spec_count_dafny.value / vericoding_spec_count_total.value +
+       vericoding_spec_count_verus.value / vericoding_spec_count_total.value +
+       vericoding_spec_count_lean.value / vericoding_spec_count_total.value = 1 ∧
+     vericoding_spec_count_lean.value / vericoding_spec_count_total.value ∈
+       Set.Icc (57 / 100 : ℚ) (58 / 100) ∧
+     vericoding_spec_count_dafny.value / vericoding_spec_count_total.value ∈
+       Set.Icc (24 / 100 : ℚ) (25 / 100) ∧
+     vericoding_spec_count_verus.value / vericoding_spec_count_total.value ∈
+       Set.Icc (18 / 100 : ℚ) (19 / 100)) ∧
+    (vericoding_w19_weighted_union_rate = 1359397 / 3126000 ∧
+     vericoding_w19_weighted_union_rate ∈ Set.Icc (43 / 100 : ℚ) (44 / 100)) ∧
+    (yao_subset_bignum.value / yao_lean_subset_count.value +
+       yao_subset_verified_cogen.value / yao_lean_subset_count.value +
+       yao_subset_verina.value / yao_lean_subset_count.value = 1 ∧
+     yao_subset_verina.value / yao_lean_subset_count.value = 21 / 47 ∧
+     yao_subset_verina.value / yao_lean_subset_count.value ∈
+       Set.Icc (44 / 100 : ℚ) (45 / 100)) ∧
+    vericoding_spec_count_total.consistentWith (Set.Icc (12504 : ℝ) 12504) ∧
+    vericoding_spec_count_dafny.consistentWith (Set.Icc (3029 : ℝ) 3029) ∧
+    vericoding_spec_count_verus.consistentWith (Set.Icc (2334 : ℝ) 2334) ∧
+    vericoding_spec_count_lean.consistentWith (Set.Icc (7141 : ℝ) 7141) ∧
+    yao_lean_subset_count.consistentWith (Set.Icc (423 : ℝ) 423) := by
+  refine ⟨⟨by norm_num [vericoding_spec_count_dafny, vericoding_spec_count_verus,
+                 vericoding_spec_count_lean, vericoding_spec_count_total],
+           by simp only [vericoding_spec_count_lean, vericoding_spec_count_total, Set.mem_Icc]
+              constructor <;> norm_num,
+           by simp only [vericoding_spec_count_dafny, vericoding_spec_count_total, Set.mem_Icc]
+              constructor <;> norm_num,
+           by simp only [vericoding_spec_count_verus, vericoding_spec_count_total, Set.mem_Icc]
+              constructor <;> norm_num⟩,
+          ⟨by norm_num [vericoding_w19_weighted_union_rate,
+                 vericoding_spec_count_dafny, vericoding_spec_count_verus,
+                 vericoding_spec_count_lean, vericoding_spec_count_total,
+                 vericoding_union_rate_dafny, vericoding_union_rate_verus,
+                 vericoding_union_rate_lean],
+           by simp only [vericoding_w19_weighted_union_rate,
+                 vericoding_spec_count_dafny, vericoding_spec_count_verus,
+                 vericoding_spec_count_lean, vericoding_spec_count_total,
+                 vericoding_union_rate_dafny, vericoding_union_rate_verus,
+                 vericoding_union_rate_lean, Set.mem_Icc]
+              constructor <;> norm_num⟩,
+          ⟨by norm_num [yao_subset_bignum, yao_subset_verified_cogen,
+                 yao_subset_verina, yao_lean_subset_count],
+           by norm_num [yao_subset_verina, yao_lean_subset_count],
+           by simp only [yao_subset_verina, yao_lean_subset_count, Set.mem_Icc]
+              constructor <;> norm_num⟩,
+          ?_, ?_, ?_, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [vericoding_spec_count_total]) (by simp [vericoding_spec_count_total])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [vericoding_spec_count_dafny]) (by simp [vericoding_spec_count_dafny])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [vericoding_spec_count_verus]) (by simp [vericoding_spec_count_verus])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [vericoding_spec_count_lean]) (by simp [vericoding_spec_count_lean])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [yao_lean_subset_count]) (by simp [yao_lean_subset_count])
+
+/-- **Derived combined 120-equation Feynman symbolic-regression recovery rates (`59/60` vs `37/60`)
+    and PhysProof 5-bucket spec-failure mode shares.**
+    Proves that across the combined `120`-equation Feynman benchmark (`100` main + `20` bonus),
+    AI Feynman recovers `118 / 120 = 59 / 60 ∈ [98%, 99%]` while Eureqa recovers
+    `74 / 120 = 37 / 60 ∈ [61%, 62%]` (advantage `11 / 30`), proves that the five PhysProof
+    spec-failure bucket shares sum to `1` with axiom-discharge share `79 / 123 ∈ [64%, 65%]`,
+    specified share `21 / 123 = 7 / 41 ∈ [17%, 18%]`, and excluded minor-bucket share
+    `23 / 123 ∈ [18%, 19%]`, and conjoins `TestablePrediction.isConsistent (alpha := SpecFailureExperiment)`
+    with interval consistency of `feynman_equation_count`, `aifeynman_solved`, `eureqa_solved`,
+    `bonus_count`, `aifeynman_bonus_solved`, `eureqa_bonus_solved`, and `physproof_spec_failures_count`. -/
+theorem vericoding_w19_feynman_combined_recovery_and_failure_mode_shares_matches_derived :
+    (vericoding_w19_feynman_total_equations = 120 ∧
+     (aifeynman_solved.value + aifeynman_bonus_solved.value) /
+       vericoding_w19_feynman_total_equations = 59 / 60 ∧
+     (aifeynman_solved.value + aifeynman_bonus_solved.value) /
+       vericoding_w19_feynman_total_equations ∈ Set.Icc (98 / 100 : ℚ) (99 / 100) ∧
+     (eureqa_solved.value + eureqa_bonus_solved.value) /
+       vericoding_w19_feynman_total_equations = 37 / 60 ∧
+     (eureqa_solved.value + eureqa_bonus_solved.value) /
+       vericoding_w19_feynman_total_equations ∈ Set.Icc (61 / 100 : ℚ) (62 / 100) ∧
+     (aifeynman_solved.value + aifeynman_bonus_solved.value) /
+       vericoding_w19_feynman_total_equations -
+       (eureqa_solved.value + eureqa_bonus_solved.value) /
+         vericoding_w19_feynman_total_equations = 11 / 30) ∧
+    (physproof_specified.value / physproofSpecFailures +
+       physproof_axiom_discharged.value / physproofSpecFailures +
+       physproof_vacuous.value / physproofSpecFailures +
+       physproof_warrant_empty.value / physproofSpecFailures +
+       physproof_inhabitation_only.value / physproofSpecFailures = 1 ∧
+     physproof_axiom_discharged.value / physproofSpecFailures ∈
+       Set.Icc (64 / 100 : ℚ) (65 / 100) ∧
+     physproof_specified.value / physproofSpecFailures = 7 / 41 ∧
+     physproof_specified.value / physproofSpecFailures ∈
+       Set.Icc (17 / 100 : ℚ) (18 / 100) ∧
+     (physproof_vacuous.value + physproof_warrant_empty.value +
+       physproof_inhabitation_only.value) / physproofSpecFailures ∈
+       Set.Icc (18 / 100 : ℚ) (19 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := SpecFailureExperiment) ∧
+    feynman_equation_count.consistentWith (Set.Icc (100 : ℝ) 100) ∧
+    aifeynman_solved.consistentWith (Set.Icc (100 : ℝ) 100) ∧
+    eureqa_solved.consistentWith (Set.Icc (71 : ℝ) 71) ∧
+    bonus_count.consistentWith (Set.Icc (20 : ℝ) 20) ∧
+    aifeynman_bonus_solved.consistentWith (Set.Icc (18 : ℝ) 18) ∧
+    eureqa_bonus_solved.consistentWith (Set.Icc (3 : ℝ) 3) ∧
+    physproof_spec_failures_count.consistentWith (Set.Icc (123 : ℝ) 123) := by
+  refine ⟨⟨by norm_num [vericoding_w19_feynman_total_equations,
+                 feynman_equation_count, bonus_count],
+           by norm_num [vericoding_w19_feynman_total_equations,
+                 aifeynman_solved, aifeynman_bonus_solved,
+                 feynman_equation_count, bonus_count],
+           by simp only [vericoding_w19_feynman_total_equations,
+                 aifeynman_solved, aifeynman_bonus_solved,
+                 feynman_equation_count, bonus_count, Set.mem_Icc]
+              constructor <;> norm_num,
+           by norm_num [vericoding_w19_feynman_total_equations,
+                 eureqa_solved, eureqa_bonus_solved,
+                 feynman_equation_count, bonus_count],
+           by simp only [vericoding_w19_feynman_total_equations,
+                 eureqa_solved, eureqa_bonus_solved,
+                 feynman_equation_count, bonus_count, Set.mem_Icc]
+              constructor <;> norm_num,
+           by norm_num [vericoding_w19_feynman_total_equations,
+                 aifeynman_solved, aifeynman_bonus_solved,
+                 eureqa_solved, eureqa_bonus_solved,
+                 feynman_equation_count, bonus_count]⟩,
+          ⟨by norm_num [physproof_specified, physproof_axiom_discharged,
+                 physproof_vacuous, physproof_warrant_empty,
+                 physproof_inhabitation_only, physproofSpecFailures],
+           by simp only [physproof_axiom_discharged, physproofSpecFailures, Set.mem_Icc]
+              constructor <;> norm_num,
+           by norm_num [physproof_specified, physproofSpecFailures],
+           by simp only [physproof_specified, physproofSpecFailures, Set.mem_Icc]
+              constructor <;> norm_num,
+           by simp only [physproof_vacuous, physproof_warrant_empty,
+                 physproof_inhabitation_only, physproofSpecFailures, Set.mem_Icc]
+              constructor <;> norm_num⟩,
+          spec_failure_consistent, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [feynman_equation_count]) (by simp [feynman_equation_count])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [aifeynman_solved]) (by simp [aifeynman_solved])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [eureqa_solved]) (by simp [eureqa_solved])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [bonus_count]) (by simp [bonus_count])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [aifeynman_bonus_solved]) (by simp [aifeynman_bonus_solved])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [eureqa_bonus_solved]) (by simp [eureqa_bonus_solved])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_spec_failures_count]) (by simp [physproof_spec_failures_count])
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (dafnybench_program_count)
@@ -2196,6 +2369,10 @@ theorem vericoding_w12_engels_task_drop_and_faults_uncertified_matches_derived :
 #check (vericoding_w4_language_obligation_inversion_and_search_gain_matches_derived)
 #check (vericoding_w12_mips_overlap_and_feynman_bonus_rates_matches_derived)
 #check (vericoding_w12_engels_task_drop_and_faults_uncertified_matches_derived)
+#check (vericoding_w19_weighted_union_rate)
+#check (vericoding_w19_feynman_total_equations)
+#check (vericoding_w19_language_share_partition_and_weighted_union_rate_matches_derived)
+#check (vericoding_w19_feynman_combined_recovery_and_failure_mode_shares_matches_derived)
 
 /-- Regression: the raw literals behind the four sum theorems, checked by
     kernel evaluation over ℕ (the `.value` forms are ℚ and go through
@@ -2238,6 +2415,8 @@ assert_pure_kernel vericoding_w4_cross_corpus_defect_and_sorry_taxonomy_matches_
 assert_pure_kernel vericoding_w4_language_obligation_inversion_and_search_gain_matches_derived
 assert_pure_kernel vericoding_w12_mips_overlap_and_feynman_bonus_rates_matches_derived
 assert_pure_kernel vericoding_w12_engels_task_drop_and_faults_uncertified_matches_derived
+assert_pure_kernel vericoding_w19_language_share_partition_and_weighted_union_rate_matches_derived
+assert_pure_kernel vericoding_w19_feynman_combined_recovery_and_failure_mode_shares_matches_derived
 
 end PhysProof
 
@@ -2297,6 +2476,8 @@ assert_no_sorry vericoding_w4_cross_corpus_defect_and_sorry_taxonomy_matches_der
 assert_no_sorry vericoding_w4_language_obligation_inversion_and_search_gain_matches_derived
 assert_no_sorry vericoding_w12_mips_overlap_and_feynman_bonus_rates_matches_derived
 assert_no_sorry vericoding_w12_engels_task_drop_and_faults_uncertified_matches_derived
+assert_no_sorry vericoding_w19_language_share_partition_and_weighted_union_rate_matches_derived
+assert_no_sorry vericoding_w19_feynman_combined_recovery_and_failure_mode_shares_matches_derived
 assert_pure_kernel vericoding_counts_add
 assert_pure_kernel vericoding_lean_majority
 assert_pure_kernel vericoding_language_order
@@ -2350,6 +2531,8 @@ assert_pure_kernel vericoding_w4_cross_corpus_defect_and_sorry_taxonomy_matches_
 assert_pure_kernel vericoding_w4_language_obligation_inversion_and_search_gain_matches_derived
 assert_pure_kernel vericoding_w12_mips_overlap_and_feynman_bonus_rates_matches_derived
 assert_pure_kernel vericoding_w12_engels_task_drop_and_faults_uncertified_matches_derived
+assert_pure_kernel vericoding_w19_language_share_partition_and_weighted_union_rate_matches_derived
+assert_pure_kernel vericoding_w19_feynman_combined_recovery_and_failure_mode_shares_matches_derived
 end PhysProof
 -- ============================================================
 
