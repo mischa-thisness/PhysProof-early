@@ -1,0 +1,11 @@
+⚠ [2726/2726] Built PhysProof.Analysis.Distribution.GraphRestrictionDensity (8.2s)
+warning: PhysProof/Analysis/Distribution/GraphRestrictionDensity.lean:25:0: automatically included section variable(s) unused in theorem `PhysProof.GraphRestrictionDensity.exists_schwartz_extension`:
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PhysProof/Analysis/Distribution/GraphRestrictionDensity.lean:50:0: @exists_schwartz_extension : ∀ {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] (a : E → ℝ),
+  Continuous a → ∀ (g : E → ℂ), HasCompactSupport g → ContDiff ℝ ∞ g → ∃ F, ∀ (x : E), F (a x, x) = g x
+Build completed successfully (2726 jobs).
