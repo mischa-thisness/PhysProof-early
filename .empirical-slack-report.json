@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T06:36:21.800081+00:00",
+  "generated": "2026-10-22T07:33:21.044979+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
@@ -9,7 +9,7 @@
       "UNFALSIFIABLE_BY_WIDTH": 2,
       "SELF_BANDED_TAUTOLOGY": 53,
       "UNDEFINED_ZERO_WIDTH": 49,
-      "NEGATED_CLAIM": 103,
+      "NEGATED_CLAIM": 105,
       "HYPOTHESIS_POSITION": 39
     },
     "median_approach_margin_decades": 0.6728,
@@ -4637,7 +4637,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
@@ -4645,6 +4645,11 @@
         {
           "name": "hydrogen_codata_finite_mass_band_matches_derived",
           "line": 187,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "hrecoil_w14_net_dirac_recoil_shift_over_bohr_matches_derived",
+          "line": 378,
           "site_kind": "consistentWith"
         }
       ]
@@ -16999,7 +17004,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
       "measurement_value": "20747/10000",
       "measurement_uncertainty": "33/10000",
@@ -17034,8 +17039,52 @@
           "name": "chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived",
           "line": 710,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "chsh_lf_w14_lhv_pull_hierarchy_and_pr_box_gap_matches_derived",
+          "line": 830,
+          "site_kind": "consistentWith"
         }
       ]
+    },
+    {
+      "name": "chsh_lf_w14_lhv_pull_hierarchy_and_pr_box_gap_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+      "line": 829,
+      "site_kind": "consistentWith",
+      "measurement": "hensen_chsh",
+      "bound_raw": "Set.Icc 4 4",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+      "measurement_value": "121/50",
+      "measurement_uncertainty": "1/5",
+      "measurement_interval": [
+        "111/50",
+        "131/50"
+      ],
+      "bound": [
+        "4",
+        "4"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "0",
+      "measurement_width": "2/5",
+      "dist_to_lo": "-89/50",
+      "dist_to_hi": "69/50",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": "-inf",
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
     },
     {
       "name": "BaseQMRatioTest",
@@ -17312,7 +17361,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
       "measurement_value": "77/2500000",
       "measurement_uncertainty": "3/2000000",
@@ -17346,6 +17395,11 @@
         {
           "name": "cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_derived",
           "line": 667,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "cp_viol_w14_reduced_jarlskog_sin_delta_and_cp_floor_matches_derived",
+          "line": 766,
           "site_kind": "consistentWith"
         }
       ]
@@ -18182,7 +18236,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
       "measurement_value": "115965218161/100000000000000",
       "measurement_uncertainty": "23/100000000000000",
@@ -18213,6 +18267,11 @@
         {
           "name": "eg2_quadrature_tension_window_and_falsification_matches_derived",
           "line": 727,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "eg2_w14_three_loop_increment_and_fine_structure_ratio_matches_derived",
+          "line": 775,
           "site_kind": "consistentWith"
         }
       ]
@@ -19809,7 +19868,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
@@ -19817,6 +19876,11 @@
         {
           "name": "hydrogen_codata_finite_mass_band_matches_derived",
           "line": 187,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "hrecoil_w14_net_dirac_recoil_shift_over_bohr_matches_derived",
+          "line": 378,
           "site_kind": "consistentWith"
         }
       ]
@@ -20677,7 +20741,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
       "measurement_value": "11659181/10000000000",
       "measurement_uncertainty": "43/100000000000",
@@ -20708,6 +20772,11 @@
         {
           "name": "mg2_w9_sm_discrepancy_and_schwinger_gap_matches_derived",
           "line": 710,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "mg2_w14_fnal_sm_relative_precision_and_five_sigma_matches_derived",
+          "line": 806,
           "site_kind": "consistentWith"
         }
       ]
@@ -21048,6 +21117,45 @@
           "site_kind": "consistentWith"
         }
       ]
+    },
+    {
+      "name": "neutrino_w14_lep_pull_and_two_gen_exclusion_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+      "line": 722,
+      "site_kind": "consistentWith",
+      "measurement": "neutrino_generations_lep",
+      "bound_raw": "Set.Icc (19 / 10 : \u211d) (21 / 10)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+      "measurement_value": "373/125",
+      "measurement_uncertainty": "41/5000",
+      "measurement_interval": [
+        "14879/5000",
+        "14961/5000"
+      ],
+      "bound": [
+        "19/10",
+        "21/10"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/5",
+      "measurement_width": "41/2500",
+      "dist_to_lo": "5379/5000",
+      "dist_to_hi": "-4461/5000",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 1.0862,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
     },
     {
       "name": "MassGapScaleTest",
@@ -30498,10 +30606,10 @@
   "stats": {
     "files_scanned": 872,
     "measurements_indexed": 404,
-    "claims_total": 638,
-    "claims_parsed": 538,
+    "claims_total": 640,
+    "claims_parsed": 540,
     "claims_unparsed": 100,
-    "coverage_pct": 84.33,
+    "coverage_pct": 84.38,
     "findings_count": 74,
     "suppressed_count": 6,
     "containment_violation_count": 0,

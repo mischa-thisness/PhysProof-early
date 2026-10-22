@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "s992-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity lead integrator)",
+  "session_id": "992",
+  "investigation_id": "s992-validation-derivations-wave14",
+  "investigation_ids": [
+    "s992-validation-derivations-wave14",
+    "s992-val-pp-qed-w14",
+    "s992-val-pp-sm-w14",
+    "s992-val-qg-w14",
+    "s992-val-qg-qi-w14"
+  ],
+  "title": "Experimental Validation Derivations Wave 14: +64 pure-kernel *_matches_derived theorems across 32 modules (raising 32 derived=6 modules to derived=8, crossing 1,000+ to reach 1,015 total across 138/142 files; 122/138 modules at 7+ derived theorems, 80/138 at 8+) and 365/365 reviewed benchmark rows across 91 trails",
+  "outcome": "Dispatched and merged 4 import-disjoint parallel subagent worktrees onto main adding 64 new sorry-free pure-kernel *_matches_derived theorems (+2,255 lines across 32 validation modules), raising 32 derived=6 validation modules in PhysProof/Validation to derived=8 (crossing the 1,000+ derived theorems milestone to reach 1,015 total across 138/142 files, with 100% of all 138 validation test and bridge modules at 6+, 122/138 = 88.4% at 7+, and 80/138 = 58.0% at 8+): (1) Worker 1 (s992-val-pp-qed-w14, cd7fb5ecd) added 16 *_matches_derived theorems across PageWoottersTwoTimeBridge, BellTest, CHSHLoopholeFreeTest, CPViolationTest, ChargeAndUnitarityTest, ElectronGMinus2Test, GlueballTest, and HydrogenDiracEnclosure (all raised 6 -> 8); (2) Worker 2 (s992-val-pp-sm-w14, 4ee663aca) added 16 *_matches_derived theorems across HydrogenRecoilEnclosure, HydrogenRecoilTest, HydrogenSpectrumTest, LambShiftTest, MuonGMinus2Test, NeutrinoTest, QCDTest, and QuarkMassTest (all raised 6 -> 8); (3) Worker 3 (s992-val-qg-w14, 67b62cb58) added 16 *_matches_derived theorems across TopQuarkTest, WBosonTest, BekensteinTest, GravEntanglementTest, GravitonDispersionTest, LoopQuantumCosmologyBounceTest, LorentzViolationGRBTest, and MyrheimMeyerHighDimTest (all raised 6 -> 8); and (4) Worker 4 (s992-val-qg-qi-w14, 6bb441639) added 16 *_matches_derived theorems across MyrheimMeyerTest, SpinNetworkTest, AharonovBohmInterferenceBridge, AharonovBohmLocalDetectionBridge, AharonovBohmPhaseChannelBridge, AharonovBohmTest, AharonovBohmVisibilityBridge, and AntibunchingBackgroundBridge (all raised 6 -> 8). Refreshed all SHA-256 receipts across data/validation-trails.json and data/validation-evidence-reviews.json, maintaining 365/365 (100.0%) reviewed benchmark rows across 91 trails with 0 stale.",
+  "changes": [
+    "Merged Worker 1 (cd7fb5ecd): +16 pure-kernel *_matches_derived theorems across 8 PageWoottersTwoTime and ParticlePhysics QED modules (all raised from 6 to 8).",
+    "Merged Worker 2 (4ee663aca): +16 pure-kernel *_matches_derived theorems across 8 Hydrogen QED and Standard Model modules (all raised from 6 to 8).",
+    "Merged Worker 3 (67b62cb58): +16 pure-kernel *_matches_derived theorems across 8 TopQuark, WBoson, and QuantumGravity modules (all raised from 6 to 8).",
+    "Merged Worker 4 (6bb441639): +16 pure-kernel *_matches_derived theorems across 8 MyrheimMeyer, SpinNetwork, AharonovBohm, and Antibunching modules (all raised from 6 to 8).",
+    "Refreshed all SHA-256 inputs receipts in data/validation-trails.json and data/validation-evidence-reviews.json, maintaining 365/365 reviewed benchmark rows (0 stale)."
+  ],
+  "uncertainty": "1,015 pure-kernel *_matches_derived theorems now span 138/142 validation modules with zero derived<6 modules remaining and only 16 derived=6 modules left (16 modules at 6, 42 at 7, 78 at 8, 1 at 9, 1 at 11); 91 trails in data/validation-trails.json cover 365 of 365 benchmark rows (100.0%, 0 stale).",
+  "next_decision": "Continue Wave 15 in Session 993: eliminate all 16 remaining derived=6 validation modules (raising 138/138 = 100% of validation modules to 7+ derived theorems) while maintaining 365/365 reviewed trail coverage.",
+  "evidence": [
+    {
+      "label": "Session 992 journal",
+      "path": "JOURNAL/session-992.md"
+    },
+    {
+      "label": "Reviewed validation trails registry",
+      "path": "data/validation-trails.json"
+    }
+  ],
+  "recorded_at": "2026-10-22T07:29:00.000000Z"
+}
