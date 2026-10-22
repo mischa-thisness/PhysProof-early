@@ -649,6 +649,61 @@ theorem qalgo_w4_fisher_exponent_and_bk_distillation_rounds_matches_derived :
     rw [Set.mem_Icc]
     norm_num [qalgo_bk15to1OutputError, magic_state_input_fidelity]
 
+/-- Establishes exact single-iteration Grover saturation `qalgo_groverSuccessProb1 (1/4) = 1` at the
+quarter-marked fraction, the exact two-step over one-step success gain `21/128` and error-reduction
+ratio `4` for the 3-qubit (`M/N = 1/8`) search benchmark, and confirms that the 2-iteration
+3-qubit success probability `121/128` exceeds the Bravyi-Kitaev magic-state threshold inside
+`TestablePrediction.theoreticalBound (alpha := MagicStateFidelityTest)` alongside
+`TestablePrediction.isConsistent (alpha := GroverThreeQubitTest)`. -/
+theorem qalgo_w15_grover_quarter_exact_and_three_qubit_gain_matches_derived :
+    qalgo_groverSuccessProb1 (1 / 4) = 1 ∧
+    qalgo_groverSuccessProb2 (1 / 8) - qalgo_groverSuccessProb1 (1 / 8) = 21 / 128 ∧
+    1 - qalgo_groverSuccessProb1 (1 / 8) = 4 * (1 - qalgo_groverSuccessProb2 (1 / 8)) ∧
+    qalgo_groverSuccessProb2 (1 / 8) ∈
+      TestablePrediction.theoreticalBound (alpha := MagicStateFidelityTest) ∧
+    TestablePrediction.isConsistent (alpha := GroverThreeQubitTest) := by
+  refine ⟨by norm_num [qalgo_groverSuccessProb1],
+    by norm_num [qalgo_groverSuccessProb1, qalgo_groverSuccessProb2],
+    by norm_num [qalgo_groverSuccessProb1, qalgo_groverSuccessProb2],
+    ?_, groverThreeQubitTest_consistent⟩
+  change qalgo_groverSuccessProb2 (1 / 8) ∈ Set.Icc (8585 / 10000 : ℝ) 1
+  rw [Set.mem_Icc]
+  norm_num [qalgo_groverSuccessProb2]
+
+/-- Quantifies the Bravyi-Kitaev 15-to-1 output error band `[7/3125, 189/25000]` and output
+fidelity floor `≥ 24811/25000` across the entire experimental `magic_state_input_fidelity.interval`
+(`[0.936, 0.960]`), together with the strict clearance margins `≥ 31/100` above the SQL Fisher
+exponent (`1`) and `≤ 19/100` below the Heisenberg ceiling (`2`) across
+`heisenberg_phase_scaling.interval`. -/
+theorem qalgo_w15_bk_interval_error_suppression_and_heisenberg_margin_matches_derived :
+    (∀ f ∈ magic_state_input_fidelity.interval,
+      7 / 3125 ≤ qalgo_bk15to1OutputError (1 - f) ∧
+      qalgo_bk15to1OutputError (1 - f) ≤ 189 / 25000 ∧
+      24811 / 25000 ≤ 1 - qalgo_bk15to1OutputError (1 - f)) ∧
+    (∀ η ∈ heisenberg_phase_scaling.interval,
+      31 / 100 ≤ η - qalgo_fisherScalingExponent 1 ∧
+      qalgo_fisherScalingExponent 2 - η ≤ 19 / 100) ∧
+    TestablePrediction.isConsistent (alpha := MagicStateFidelityTest) ∧
+    TestablePrediction.isConsistent (alpha := HeisenbergScalingTest) := by
+  refine ⟨?_, ?_, magicStateFidelityTest_consistent, heisenbergScalingTest_consistent⟩
+  · intro f hf
+    rw [Measurement.interval, Set.mem_Icc] at hf
+    simp only [magic_state_input_fidelity] at hf
+    push_cast at hf
+    have h1 : (2 / 50 : ℝ) ≤ 1 - f := by linarith [hf.2]
+    have h2 : 1 - f ≤ (3 / 50 : ℝ) := by linarith [hf.1]
+    have hp1 : (2 / 50 : ℝ) ^ 3 ≤ (1 - f) ^ 3 :=
+      pow_le_pow_left₀ (by norm_num) h1 3
+    have hp2 : (1 - f) ^ 3 ≤ (3 / 50 : ℝ) ^ 3 :=
+      pow_le_pow_left₀ (by linarith [hf.2]) h2 3
+    unfold qalgo_bk15to1OutputError
+    refine ⟨by linarith, by linarith, by linarith⟩
+  · intro η hη
+    rw [Measurement.interval, Set.mem_Icc] at hη
+    simp only [heisenberg_phase_scaling, qalgo_fisherScalingExponent] at hη ⊢
+    push_cast at hη ⊢
+    constructor <;> linarith [hη.1, hη.2]
+
 /-! ## Type checks -/
 
 #check grover_3qubit_iterations
@@ -674,6 +729,8 @@ theorem qalgo_w4_fisher_exponent_and_bk_distillation_rounds_matches_derived :
 #check qalgo_magic_state_distillation_matches_derived
 #check qalgo_w4_grover_chebyshev_success_probabilities_matches_derived
 #check qalgo_w4_fisher_exponent_and_bk_distillation_rounds_matches_derived
+#check qalgo_w15_grover_quarter_exact_and_three_qubit_gain_matches_derived
+#check qalgo_w15_bk_interval_error_suppression_and_heisenberg_margin_matches_derived
 #print axioms qalgo_grover_bound_matches_derived
 #print axioms qalgo_heisenberg_scaling_matches_derived
 #print axioms qalgo_magic_state_distillation_matches_derived
@@ -694,5 +751,7 @@ assert_pure_kernel qalgo_heisenberg_scaling_matches_derived
 assert_pure_kernel qalgo_magic_state_distillation_matches_derived
 assert_pure_kernel qalgo_w4_grover_chebyshev_success_probabilities_matches_derived
 assert_pure_kernel qalgo_w4_fisher_exponent_and_bk_distillation_rounds_matches_derived
+assert_pure_kernel qalgo_w15_grover_quarter_exact_and_three_qubit_gain_matches_derived
+assert_pure_kernel qalgo_w15_bk_interval_error_suppression_and_heisenberg_margin_matches_derived
 
 end PhysProof
