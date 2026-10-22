@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-22T14:59:50.733894+00:00",
-  "source_revision": "0d0d90c396735cfceb803ca0476eeda15c69cb77",
+  "generated_at": "2026-10-22T15:55:17.770451+00:00",
+  "source_revision": "d5cc598d3a6732cecf2557069734f6ad2bfb8254",
   "session_activity": {
     "status": "available",
     "items": [
@@ -654,7 +654,7 @@
         "declaration": {
           "name": "PhysProof.freeScalarField_isWightman",
           "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-          "line": 2316,
+          "line": 2452,
           "kind": "theorem"
         },
         "summary": "The constructed free-field package satisfies the formal Wightman interface under its explicit project axioms.",
@@ -682,25 +682,15 @@
         "annotation_status": "stale",
         "status": "assumptions_remaining",
         "kernel_pure": false,
-        "assumption_count": 6,
+        "assumption_count": 3,
         "assumptions": [
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_covariance_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1536,
-              "kind": "axiom"
-            }
-          },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
             "category": "unclassified",
             "reference": {
               "name": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 2028,
+              "line": 2148,
               "kind": "axiom"
             }
           },
@@ -710,17 +700,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_locality_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 2101,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_poincareRep_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1317,
+              "line": 2221,
               "kind": "axiom"
             }
           },
@@ -730,17 +710,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_spectralCondition_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 2035,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_vacuum_invariant_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1321,
+              "line": 2155,
               "kind": "axiom"
             }
           }
@@ -1439,7 +1409,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "0d0d90c396735cfceb803ca0476eeda15c69cb77",
+      "to_revision": "d5cc598d3a6732cecf2557069734f6ad2bfb8254",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1451,7 +1421,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "0d0d90c396735cfceb803ca0476eeda15c69cb77",
+          "to_revision": "d5cc598d3a6732cecf2557069734f6ad2bfb8254",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1609,11 +1579,11 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "0d0d90c396735cfceb803ca0476eeda15c69cb77",
+      "revision": "d5cc598d3a6732cecf2557069734f6ad2bfb8254",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "2a4e98e8a035cf9f11482e03f006c7432859442f200b2310045c0198d1b3622f"
+      "fingerprint": "1bb81112486adfed90fa9fdc0a17e703d02a0b4b51dd9d59c8397cd8140b0b13"
     },
     "replay": {
       "status": "unavailable",
@@ -1635,7 +1605,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-22T14:54:48.334523+00:00",
+      "recorded_at": "2026-10-22T15:43:49.931740+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1645,20 +1615,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 886,
+      "modules_measured": 889,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 12920
+      "excluded_unresolved_consumers": 12944
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 645,
+    "review_lag_commits": 661,
     "fingerprints": {
-      "lean_sources": "2a4e98e8a035cf9f11482e03f006c7432859442f200b2310045c0198d1b3622f",
-      "census": "ba3fc7fe182eab41206b6297e4ceda2d6a1e47ef99b928485c694ea9c47f7f43",
+      "lean_sources": "1bb81112486adfed90fa9fdc0a17e703d02a0b4b51dd9d59c8397cd8140b0b13",
+      "census": "d95cb78946bb92461b167e425f2b546329c219bf15a0a287381529ee0705b3c3",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

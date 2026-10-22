@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T14:59:38.722501+00:00",
+  "generated": "2026-10-22T15:55:05.531200+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -92,7 +92,7 @@
     {
       "name": "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1960,
+      "line": 1985,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -100,7 +100,7 @@
     {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 2081,
+      "line": 2106,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -674,33 +674,9 @@
       "experiments_depending": []
     },
     {
-      "name": "PhysProof.freeScalarField_poincareRep_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1317,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.freeScalarField_vacuum_invariant_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1321,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.freeScalarField_covariance_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1536,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
       "name": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2028,
+      "line": 2148,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -708,7 +684,7 @@
     {
       "name": "PhysProof.freeScalarField_spectralCondition_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2035,
+      "line": 2155,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -716,7 +692,7 @@
     {
       "name": "PhysProof.freeScalarField_locality_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2101,
+      "line": 2221,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -5289,9 +5265,6 @@
     "PhysProof.Constructive.mathlib_debt_limit_temperedness": [],
     "PhysProof.Constructive.transferMatrix_spectral_square_root_exists": [],
     "PhysProof.WickTwoPointCompatible.placeholder": [],
-    "PhysProof.freeScalarField_poincareRep_axiom": [],
-    "PhysProof.freeScalarField_vacuum_invariant_axiom": [],
-    "PhysProof.freeScalarField_covariance_axiom": [],
     "PhysProof.freeScalarField_jointSpectralMeasure_axiom": [],
     "PhysProof.freeScalarField_spectralCondition_axiom": [],
     "PhysProof.freeScalarField_locality_axiom": [],
@@ -5319,14 +5292,14 @@
     "PhysProof.constructive_yang_mills_existence_axiom": []
   },
   "stats": {
-    "total_axioms": 112,
+    "total_axioms": 109,
     "total_experiments": 365,
     "axioms_with_experiment_coverage": 0,
     "coverage_pct": 0.0,
-    "axioms_with_any_usage": 52,
-    "reachable_coverage_pct": 46.4,
+    "axioms_with_any_usage": 49,
+    "reachable_coverage_pct": 45.0,
     "dead_axioms": 60,
-    "reserved_axioms": 52,
+    "reserved_axioms": 49,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -5337,7 +5310,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 110,
+        "count": 107,
         "covered": 0
       },
       "placeholder": {
@@ -5752,8 +5725,8 @@
     "PhysProof.zooZBosonMassTest_consistent": []
   },
   "measured_build": [
-    1792680757.5424874,
-    1792680887.8388205
+    1792683532.1922886,
+    1792683829.3907247
   ],
-  "inputs_fingerprint": "bf8f356cc7ff7b92d43e3692cb86be143d4daa76ee4e3260f73411864cfe7a72"
+  "inputs_fingerprint": "cffe073c99228fd01721bfaa3cdbb58b807f6aa465eea0b345d9426efdb317e8"
 }

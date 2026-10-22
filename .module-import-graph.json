@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T14:58:03.255102+00:00",
+  "generated": "2026-10-22T15:53:30.114775+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -609,11 +609,14 @@
     "PhysProof.Physics.QFT.FreeField.FockCyclicity",
     "PhysProof.Physics.QFT.FreeField.FockImplementerRigidity",
     "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner",
+    "PhysProof.Physics.QFT.FreeField.FockSecondQuantization",
     "PhysProof.Physics.QFT.FreeField.FockSpace",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.FockStrongContinuity",
     "PhysProof.Physics.QFT.FreeField.FockWeakMixing",
+    "PhysProof.Physics.QFT.FreeField.MassShellLorentz",
     "PhysProof.Physics.QFT.FreeField.PoincareActionLaw",
+    "PhysProof.Physics.QFT.FreeField.PoincareFourierAction",
     "PhysProof.Physics.QFT.FreeField.ScalarField",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
@@ -5734,6 +5737,10 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.FockSecondQuantization",
+      "to": "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.FockSpace",
       "to": "PhysProof.Mathlib.PermanentPosSemidef"
     },
@@ -5778,12 +5785,24 @@
       "to": "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.MassShellLorentz",
+      "to": "PhysProof.Physics.QFT.Axioms.PoincareGroup"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.MassShellLorentz",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.PoincareActionLaw",
       "to": "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.PoincareActionLaw",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PoincareFourierAction",
+      "to": "PhysProof.Physics.QFT.FreeField.PoincareActionLaw"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
@@ -5808,6 +5827,18 @@
     {
       "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
       "to": "PhysProof.Physics.QFT.FreeField.FockWeakMixing"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "to": "PhysProof.Physics.QFT.FreeField.FockSecondQuantization"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "to": "PhysProof.Physics.QFT.FreeField.MassShellLorentz"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "to": "PhysProof.Physics.QFT.FreeField.PoincareFourierAction"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
@@ -8779,14 +8810,14 @@
     }
   ],
   "stats": {
-    "node_count": 885,
-    "edge_count": 1972,
-    "external_count": 491,
-    "total_bytes": 27803840,
-    "avg_bytes_per_module": 31416.8,
+    "node_count": 888,
+    "edge_count": 1979,
+    "external_count": 494,
+    "total_bytes": 27863391,
+    "avg_bytes_per_module": 31377.7,
     "root_count": 152,
     "leaf_count": 58,
-    "max_fan_in": 332,
+    "max_fan_in": 333,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 23,
@@ -8801,7 +8832,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 235,
+      "Physics": 238,
       "Targets": 19,
       "Topology": 3,
       "Util": 5,
@@ -8851,7 +8882,7 @@
       ],
       [
         "Mathlib.Analysis.InnerProductSpace.Adjoint",
-        12
+        13
       ],
       [
         "Mathlib.Analysis.InnerProductSpace.StarOrder",
@@ -8973,7 +9004,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        332
+        333
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -9059,7 +9090,7 @@
       ],
       [
         "PhysProof.Physics.QFT.FreeField.ScalarField",
-        18
+        21
       ],
       [
         "PhysProof.Targets.PregeometryTarget",

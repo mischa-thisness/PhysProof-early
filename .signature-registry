@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T08:58:11.683788",
+  "generated": "2026-10-22T09:53:38.412546",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -64661,7 +64661,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::mathlibDebtCount": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1343,
+      "line": 1368,
       "name": "mathlibDebtCount",
       "kind": "def",
       "signature": "def mathlibDebtCount : \u2115",
@@ -64672,7 +64672,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::frontierResearchItems": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1378,
+      "line": 1403,
       "name": "frontierResearchItems",
       "kind": "def",
       "signature": "def frontierResearchItems : List String",
@@ -64683,7 +64683,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::frontierResearchCount": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1636,
+      "line": 1661,
       "name": "frontierResearchCount",
       "kind": "def",
       "signature": "def frontierResearchCount : \u2115",
@@ -64694,7 +64694,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::symMap_descent_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1665,
+      "line": 1690,
       "name": "symMap_descent_injective",
       "kind": "theorem",
       "signature": "theorem symMap_descent_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) (a : \u2a02[\u2102] (_ : Fin n), h) : PhysProof.symMap \u2102 h n a = 0 \u2192 ((addConGen (SymmetricPower.Rel \u2102 (Fin n) h)).mk' a : Sym[\u2102] (Fin n) h) = 0",
@@ -64705,7 +64705,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::elemMap_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1725,
+      "line": 1750,
       "name": "elemMap_injective",
       "kind": "theorem",
       "signature": "theorem elemMap_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (a : \u2a02[\u2102] (_ : Fin n), h) : PhysProof.elemMap \u2102 h n a = 0 \u2192 a = 0",
@@ -64716,7 +64716,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::antiExtLift_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1754,
+      "line": 1779,
       "name": "antiExtLift_injective",
       "kind": "theorem",
       "signature": "theorem antiExtLift_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (x : \u22c0[\u2102]^n h) : PhysProof.antiExtLift \u2102 h n x = 0 \u2192 x = 0",
@@ -64727,7 +64727,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::exterior_gramDet_quadForm_definite": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1789,
+      "line": 1814,
       "name": "exterior_gramDet_quadForm_definite",
       "kind": "theorem",
       "signature": "theorem exterior_gramDet_quadForm_definite (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} {\u03b1 : Type*} [Fintype \u03b1] (f : \u03b1 \u2192 Fin n \u2192 h) (c : \u03b1 \u2192 \u2102) (hQ : (\u2211 i : \u03b1, \u2211 j : \u03b1, starRingEnd \u2102 (c i) * c j * Matrix.det (Matrix.of (fun p q : Fin n => @inner \u2102 h _ (f i p) (f j q)))) = 0) : \u2211 i : \u03b1, c i \u2022 exteriorPower.\u03b9Multi \u2102 n (f i) = 0",
@@ -64738,7 +64738,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::stepFun_tendsto_continuous_of_finite_borel_measure": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1879,
+      "line": 1904,
       "name": "stepFun_tendsto_continuous_of_finite_borel_measure",
       "kind": "theorem",
       "signature": "theorem stepFun_tendsto_continuous_of_finite_borel_measure (\u03bc : MeasureTheory.Measure \u211d) [MeasureTheory.IsFiniteMeasure \u03bc] (f : \u211d \u2192 \u2102) (hf_cont : Continuous f) (_hf_bdd : \u2203 C : \u211d, \u2200 t, \u2016f t\u2016 \u2264 C) : \u2200\u1d50 t \u2202\u03bc, Filter.Tendsto (fun n : \u2115 => f ((\u230at * (2 : \u211d)^n\u230b : \u211d) / (2 : \u211d)^n)) Filter.atTop (nhds (f t))",
@@ -64749,7 +64749,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::OrthogonalizingEvolution": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 2008,
+      "line": 2033,
       "name": "OrthogonalizingEvolution",
       "kind": "structure",
       "signature": "structure OrthogonalizingEvolution where meanEnergyJoules : \u211d durationSeconds : \u211d meanEnergyJoules_pos : 0 < meanEnergyJoules durationSeconds_pos : 0 < durationSeconds arises : ArisesFromOrthogonalizingEvolution meanEnergyJoules durationSeconds",
@@ -64760,7 +64760,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::piHbarHalfJouleSeconds": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 2049,
+      "line": 2074,
       "name": "piHbarHalfJouleSeconds",
       "kind": "def",
       "signature": "noncomputable def piHbarHalfJouleSeconds : \u211d",
@@ -64771,7 +64771,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::margolus_levitin_bare_positivity_yields_false": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 2111,
+      "line": 2136,
       "name": "margolus_levitin_bare_positivity_yields_false",
       "kind": "theorem",
       "signature": "theorem margolus_levitin_bare_positivity_yields_false (h : \u2200 E \u03c4 : \u211d, 0 < E \u2192 0 < \u03c4 \u2192 E * \u03c4 \u2265 piHbarHalfJouleSeconds) : False",
@@ -185417,6 +185417,347 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::TensorIndex": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 23,
+      "name": "TensorIndex",
+      "kind": "abbrev",
+      "signature": "private abbrev TensorIndex",
+      "hash": "55d065774d97e0dc",
+      "length": 26,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::tensorSource": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 25,
+      "name": "tensorSource",
+      "kind": "def",
+      "signature": "private def tensorSource : (TensorIndex h \u2192\u2080 \u2102) \u2192\u2097[\u2102] BoseFockSpace h",
+      "hash": "c859fc65b3bd3342",
+      "length": 69,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::tensorTarget": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 28,
+      "name": "tensorTarget",
+      "kind": "def",
+      "signature": "private def tensorTarget (T : h \u2192\u2097\u1d62[\u2102] h) : (TensorIndex h \u2192\u2080 \u2102) \u2192\u2097[\u2102] BoseFockSpace h",
+      "hash": "75d34f4e8ae0a560",
+      "length": 86,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::inner_tensorTarget": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 32,
+      "name": "inner_tensorTarget",
+      "kind": "theorem",
+      "signature": "private theorem inner_tensorTarget (T : h \u2192\u2097\u1d62[\u2102] h) (a b : TensorIndex h \u2192\u2080 \u2102) : inner \u2102 (tensorTarget h T a) (tensorTarget h T b) = inner \u2102 (tensorSource h a) (tensorSource h b)",
+      "hash": "966056274af617fc",
+      "length": 178,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::norm_tensorTarget": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 41,
+      "name": "norm_tensorTarget",
+      "kind": "theorem",
+      "signature": "private theorem norm_tensorTarget (T : h \u2192\u2097\u1d62[\u2102] h) (a : TensorIndex h \u2192\u2080 \u2102) : \u2016tensorTarget h T a\u2016 = \u2016tensorSource h a\u2016",
+      "hash": "bb22146707b79986",
+      "length": 119,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::denseRange_tensorSource": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 45,
+      "name": "denseRange_tensorSource",
+      "kind": "theorem",
+      "signature": "private theorem denseRange_tensorSource : DenseRange (tensorSource h)",
+      "hash": "86c1a26f6964f049",
+      "length": 69,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantization": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 63,
+      "name": "secondQuantization",
+      "kind": "def",
+      "signature": "def secondQuantization (T : h \u2192\u2097\u1d62[\u2102] h) : BoseFockSpace h \u2192L[\u2102] BoseFockSpace h",
+      "hash": "398659a227967db2",
+      "length": 79,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantization_tensorSource": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 66,
+      "name": "secondQuantization_tensorSource",
+      "kind": "theorem",
+      "signature": "private theorem secondQuantization_tensorSource (T : h \u2192\u2097\u1d62[\u2102] h) (a : TensorIndex h \u2192\u2080 \u2102) : secondQuantization h T (tensorSource h a) = tensorTarget h T a",
+      "hash": "969b24d9470a6242",
+      "length": 154,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantization_pureFock": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 73,
+      "name": "secondQuantization_pureFock",
+      "kind": "theorem",
+      "signature": "theorem secondQuantization_pureFock (T : h \u2192\u2097\u1d62[\u2102] h) (n : \u2115) (v : Fin n \u2192 h) : secondQuantization h T (pureFock h n v) = pureFock h n (fun i => T (v i))",
+      "hash": "60f13bda46b04913",
+      "length": 152,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantization_inner": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 80,
+      "name": "secondQuantization_inner",
+      "kind": "theorem",
+      "signature": "theorem secondQuantization_inner (T : h \u2192\u2097\u1d62[\u2102] h) (x y : BoseFockSpace h) : inner \u2102 (secondQuantization h T x) (secondQuantization h T y) = inner \u2102 x y",
+      "hash": "cc9d4271fe00dbc7",
+      "length": 151,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantization_isometry": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 88,
+      "name": "secondQuantization_isometry",
+      "kind": "theorem",
+      "signature": "theorem secondQuantization_isometry (T : h \u2192\u2097\u1d62[\u2102] h) : Isometry (secondQuantization h T)",
+      "hash": "e195471cc9bebbdd",
+      "length": 88,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantization_vacuum": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 94,
+      "name": "secondQuantization_vacuum",
+      "kind": "theorem",
+      "signature": "@[simp] theorem secondQuantization_vacuum (T : h \u2192\u2097\u1d62[\u2102] h) : secondQuantization h T (vacuum h) = vacuum h",
+      "hash": "2b15f0299f590b72",
+      "length": 105,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::continuousLinearMap_ext_pureFock": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 99,
+      "name": "continuousLinearMap_ext_pureFock",
+      "kind": "theorem",
+      "signature": "theorem continuousLinearMap_ext_pureFock {F : Type*} [NormedAddCommGroup F] [NormedSpace \u2102 F] (A B : BoseFockSpace h \u2192L[\u2102] F) (hab : \u2200 n v, A (pureFock h n v) = B (pureFock h n v)) : A = B",
+      "hash": "857dc8a0c0e40749",
+      "length": 188,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantization_comp": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 111,
+      "name": "secondQuantization_comp",
+      "kind": "theorem",
+      "signature": "theorem secondQuantization_comp (S T : h \u2192\u2097\u1d62[\u2102] h) : secondQuantization h (S.comp T) = (secondQuantization h S).comp (secondQuantization h T)",
+      "hash": "bf314560c720742a",
+      "length": 141,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantization_id": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 119,
+      "name": "secondQuantization_id",
+      "kind": "theorem",
+      "signature": "@[simp] theorem secondQuantization_id : secondQuantization h (LinearIsometry.id : h \u2192\u2097\u1d62[\u2102] h) = ContinuousLinearMap.id \u2102 (BoseFockSpace h)",
+      "hash": "8ada5d39251c30bc",
+      "length": 138,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::continuousLinearMap_ext_pureTensor": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 129,
+      "name": "continuousLinearMap_ext_pureTensor",
+      "kind": "theorem",
+      "signature": "theorem continuousLinearMap_ext_pureTensor (n : \u2115) {F : Type*} [NormedAddCommGroup F] [NormedSpace \u2102 F] (A B : BosonNParticleSpace h n \u2192L[\u2102] F) (hab : \u2200 v, A (pureTensor h n v) = B (pureTensor h n v)) : A = B",
+      "hash": "2502f301c9b16b35",
+      "length": 208,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantizationSector": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 150,
+      "name": "secondQuantizationSector",
+      "kind": "def",
+      "signature": "def secondQuantizationSector (T : h \u2192\u2097\u1d62[\u2102] h) (n : \u2115) : BosonNParticleSpace h n \u2192L[\u2102] BosonNParticleSpace h n",
+      "hash": "a1602bfd873e6ae6",
+      "length": 109,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantizationSector_pureTensor": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 156,
+      "name": "secondQuantizationSector_pureTensor",
+      "kind": "theorem",
+      "signature": "theorem secondQuantizationSector_pureTensor (T : h \u2192\u2097\u1d62[\u2102] h) (n : \u2115) (v : Fin n \u2192 h) : secondQuantizationSector h T n (pureTensor h n v) = pureTensor h n (fun i => T (v i))",
+      "hash": "b324b08802348c01",
+      "length": 172,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantization_single": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 165,
+      "name": "secondQuantization_single",
+      "kind": "theorem",
+      "signature": "theorem secondQuantization_single (T : h \u2192\u2097\u1d62[\u2102] h) (n : \u2115) (y : BosonNParticleSpace h n) : secondQuantization h T (lp.single 2 n y) = lp.single 2 n (secondQuantizationSector h T n y)",
+      "hash": "bd28f5c95febacc0",
+      "length": 182,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantization_apply": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 179,
+      "name": "secondQuantization_apply",
+      "kind": "theorem",
+      "signature": "theorem secondQuantization_apply (T : h \u2192\u2097\u1d62[\u2102] h) (x : BoseFockSpace h) (n : \u2115) : (secondQuantization h T x).1 n = secondQuantizationSector h T n (x.1 n)",
+      "hash": "ced1f245a8eb263a",
+      "length": 153,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantization_mem_finiteParticle": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 195,
+      "name": "secondQuantization_mem_finiteParticle",
+      "kind": "theorem",
+      "signature": "theorem secondQuantization_mem_finiteParticle (T : h \u2192\u2097\u1d62[\u2102] h) {x : BoseFockSpace h} (hx : x \u2208 finiteParticle h) : secondQuantization h T x \u2208 finiteParticle h",
+      "hash": "8de06bf805fe14b8",
+      "length": 158,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantizationSector_creationH": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 203,
+      "name": "secondQuantizationSector_creationH",
+      "kind": "theorem",
+      "signature": "theorem secondQuantizationSector_creationH (T : h \u2192\u2097\u1d62[\u2102] h) (f : h) (n : \u2115) (y : BosonNParticleSpace h n) : secondQuantizationSector h T (n + 1) (creationH h f n y) = creationH h (T f) n (secondQuantizationSector h T n y)",
+      "hash": "dad96c8b77e31407",
+      "length": 221,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantizationSector_annihilationH": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 219,
+      "name": "secondQuantizationSector_annihilationH",
+      "kind": "theorem",
+      "signature": "theorem secondQuantizationSector_annihilationH (T : h \u2192\u2097\u1d62[\u2102] h) (f : h) (n : \u2115) (y : BosonNParticleSpace h (n + 1)) : secondQuantizationSector h T n (annihilationH h f n y) = annihilationH h (T f) n (secondQuantizationSector h T (n + 1) y)",
+      "hash": "3a546764c3757128",
+      "length": 239,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantization_creation": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 232,
+      "name": "secondQuantization_creation",
+      "kind": "theorem",
+      "signature": "theorem secondQuantization_creation (T : h \u2192\u2097\u1d62[\u2102] h) (f : h) {x : BoseFockSpace h} (hx : x \u2208 finiteParticle h) : secondQuantization h T (creation h f x) = creation h (T f) (secondQuantization h T x)",
+      "hash": "e110931c058a37d9",
+      "length": 198,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantization_annihilation": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 246,
+      "name": "secondQuantization_annihilation",
+      "kind": "theorem",
+      "signature": "theorem secondQuantization_annihilation (T : h \u2192\u2097\u1d62[\u2102] h) (f : h) {x : BoseFockSpace h} (hx : x \u2208 finiteParticle h) : secondQuantization h T (annihilation h f x) = annihilation h (T f) (secondQuantization h T x)",
+      "hash": "a5a9c9269c63c96a",
+      "length": 210,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantization_segalField": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 258,
+      "name": "secondQuantization_segalField",
+      "kind": "theorem",
+      "signature": "theorem secondQuantization_segalField (T : h \u2192\u2097\u1d62[\u2102] h) (f : h) {x : BoseFockSpace h} (hx : x \u2208 finiteParticle h) : secondQuantization h T (segalField f x) = segalField (T f) (secondQuantization h T x)",
+      "hash": "65c84828df2b999b",
+      "length": 200,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::scalarPhaseIsometry": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 269,
+      "name": "scalarPhaseIsometry",
+      "kind": "def",
+      "signature": "def scalarPhaseIsometry (c : \u2102) (hc : \u2016c\u2016 = 1) : h \u2192\u2097\u1d62[\u2102] h",
+      "hash": "5d12a906c81c713f",
+      "length": 59,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::secondQuantization_scalarPhase_pureFock": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 274,
+      "name": "secondQuantization_scalarPhase_pureFock",
+      "kind": "theorem",
+      "signature": "theorem secondQuantization_scalarPhase_pureFock (c : \u2102) (hc : \u2016c\u2016 = 1) (n : \u2115) (v : Fin n \u2192 h) : secondQuantization h (scalarPhaseIsometry h c hc) (pureFock h n v) = c ^ n \u2022 pureFock h n v",
+      "hash": "84c13ee6263a2268",
+      "length": 188,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::quarterTurn_oneParticle_control": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 286,
+      "name": "quarterTurn_oneParticle_control",
+      "kind": "theorem",
+      "signature": "theorem quarterTurn_oneParticle_control : let x",
+      "hash": "6952d2f895ebe6c1",
+      "length": 47,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::quarterTurn_twoParticle_control": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 313,
+      "name": "quarterTurn_twoParticle_control",
+      "kind": "theorem",
+      "signature": "theorem quarterTurn_twoParticle_control : let x",
+      "hash": "7f578d47c71bc320",
+      "length": 47,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean::quarterTurn_segal_control": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "line": 336,
+      "name": "quarterTurn_segal_control",
+      "kind": "theorem",
+      "signature": "theorem quarterTurn_segal_control : secondQuantization \u2102 (scalarPhaseIsometry \u2102 Complex.I Complex.norm_I) (segalField (1 : \u2102) (pureFock \u2102 1 (fun _ => (1 : \u2102)))) = segalField Complex.I (Complex.I \u2022 pureFock \u2102 1 (fun _ => (1 : \u2102)))",
+      "hash": "cf1405c2d7c9b2ab",
+      "length": 229,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::HilbertBundle": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 260,
@@ -189223,6 +189564,534 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::Momentum": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 22,
+      "name": "Momentum",
+      "kind": "abbrev",
+      "signature": "abbrev Momentum",
+      "hash": "86412f3dac7c129b",
+      "length": 15,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::FourMomentum": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 23,
+      "name": "FourMomentum",
+      "kind": "abbrev",
+      "signature": "abbrev FourMomentum",
+      "hash": "9929e2aa6321770f",
+      "length": 19,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::cons_two": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 25,
+      "name": "cons_two",
+      "kind": "theorem",
+      "signature": "@[simp] private theorem cons_two (a : \u211d) (v : Fin 3 \u2192 \u211d) : (Fin.cons a v : Fin 4 \u2192 \u211d) 2 = v 1",
+      "hash": "b320db5fa47b3469",
+      "length": 93,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::cons_three": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 27,
+      "name": "cons_three",
+      "kind": "theorem",
+      "signature": "@[simp] private theorem cons_three (a : \u211d) (v : Fin 3 \u2192 \u211d) : (Fin.cons a v : Fin 4 \u2192 \u211d) 3 = v 2",
+      "hash": "06a4a53c7b9563d0",
+      "length": 95,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::energy": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 31,
+      "name": "energy",
+      "kind": "def",
+      "signature": "def energy (m : \u211d) (p : Momentum) : \u211d",
+      "hash": "402405d05960c989",
+      "length": 37,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::energy_pos": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 33,
+      "name": "energy_pos",
+      "kind": "theorem",
+      "signature": "theorem energy_pos {m : \u211d} (hm : 0 < m) (p : Momentum) : 0 < energy m p",
+      "hash": "8d971e951908ab30",
+      "length": 71,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::energy_sq": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 37,
+      "name": "energy_sq",
+      "kind": "theorem",
+      "signature": "theorem energy_sq {m : \u211d} (_hm : 0 < m) (p : Momentum) : energy m p ^ 2 = \u2016p\u2016 ^ 2 + m ^ 2",
+      "hash": "a243c2d52df82399",
+      "length": 89,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::energy_zero": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 40,
+      "name": "energy_zero",
+      "kind": "theorem",
+      "signature": "@[simp] theorem energy_zero {m : \u211d} (hm : 0 < m) : energy m 0 = m",
+      "hash": "e228f9f335b5f5ed",
+      "length": 65,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::energy_contDiff": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 43,
+      "name": "energy_contDiff",
+      "kind": "theorem",
+      "signature": "theorem energy_contDiff {m : \u211d} (hm : 0 < m) : ContDiff \u211d 1 (energy m)",
+      "hash": "ef853a5a3cfa73ba",
+      "length": 70,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shell": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 47,
+      "name": "shell",
+      "kind": "def",
+      "signature": "def shell (m : \u211d) (p : Momentum) : FourMomentum",
+      "hash": "84f6f6bc555955c2",
+      "length": 47,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shell_zero": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 50,
+      "name": "shell_zero",
+      "kind": "theorem",
+      "signature": "@[simp] theorem shell_zero (m : \u211d) (p : Momentum) : shell m p 0 = energy m p",
+      "hash": "7e38938885e11b45",
+      "length": 76,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shell_succ": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 51,
+      "name": "shell_succ",
+      "kind": "theorem",
+      "signature": "@[simp] theorem shell_succ (m : \u211d) (p : Momentum) (i : Fin 3) : shell m p i.succ = p i",
+      "hash": "f1773b94a8c39b59",
+      "length": 86,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::spatial": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 55,
+      "name": "spatial",
+      "kind": "def",
+      "signature": "def spatial (x : FourMomentum) : Momentum",
+      "hash": "9f413224b9b47c64",
+      "length": 41,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::spatial_shell": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 57,
+      "name": "spatial_shell",
+      "kind": "theorem",
+      "signature": "@[simp] theorem spatial_shell (m : \u211d) (p : Momentum) : spatial (shell m p) = p",
+      "hash": "4b7887f5749df18f",
+      "length": 78,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shell_injective": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 59,
+      "name": "shell_injective",
+      "kind": "theorem",
+      "signature": "theorem shell_injective (m : \u211d) : Function.Injective (shell m)",
+      "hash": "98c33ef2a1630281",
+      "length": 62,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::lorentz_transpose_metric": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 63,
+      "name": "lorentz_transpose_metric",
+      "kind": "theorem",
+      "signature": "theorem lorentz_transpose_metric (\u039b : RestrictedLorentzGroup) : \u039b.val * minkowskiMetric * \u039b.val.transpose = minkowskiMetric",
+      "hash": "6bde395aca4ed961",
+      "length": 123,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::transposeLorentz": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 75,
+      "name": "transposeLorentz",
+      "kind": "def",
+      "signature": "def transposeLorentz (\u039b : RestrictedLorentzGroup) : RestrictedLorentzGroup",
+      "hash": "fac58fd4c733f53b",
+      "length": 74,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::transposeLorentz_val": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 80,
+      "name": "transposeLorentz_val",
+      "kind": "theorem",
+      "signature": "@[simp] theorem transposeLorentz_val (\u039b : RestrictedLorentzGroup) : (transposeLorentz \u039b).val = \u039b.val.transpose",
+      "hash": "3a20634a006e5e8d",
+      "length": 110,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shellMap": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 84,
+      "name": "shellMap",
+      "kind": "def",
+      "signature": "def shellMap (m : \u211d) (\u039b : RestrictedLorentzGroup) (p : Momentum) : Momentum",
+      "hash": "aae0c100ad486f71",
+      "length": 75,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shellMap_apply": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 87,
+      "name": "shellMap_apply",
+      "kind": "theorem",
+      "signature": "@[simp] theorem shellMap_apply (m : \u211d) (\u039b : RestrictedLorentzGroup) (p : Momentum) (i : Fin 3) : shellMap m \u039b p i = (\u039b.val *\u1d65 WithLp.ofLp (shell m p)) i.succ",
+      "hash": "972522d666249191",
+      "length": 157,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::norm_sq_coordinates": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 91,
+      "name": "norm_sq_coordinates",
+      "kind": "theorem",
+      "signature": "private theorem norm_sq_coordinates (p : Momentum) : \u2016p\u2016 ^ 2 = p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2",
+      "hash": "f4e5d0f007eeabd4",
+      "length": 90,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::metric_pair": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 96,
+      "name": "metric_pair",
+      "kind": "theorem",
+      "signature": "private theorem metric_pair (x y : Fin 4 \u2192 \u211d) : dotProduct x (minkowskiMetric *\u1d65 y) = -x 0 * y 0 + x 1 * y 1 + x 2 * y 2 + x 3 * y 3",
+      "hash": "0e8cd00fd99be219",
+      "length": 132,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::preserves_metric_pair": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 102,
+      "name": "preserves_metric_pair",
+      "kind": "theorem",
+      "signature": "theorem preserves_metric_pair (\u039b : RestrictedLorentzGroup) (x y : Fin 4 \u2192 \u211d) : dotProduct (\u039b.val *\u1d65 x) (minkowskiMetric *\u1d65 (\u039b.val *\u1d65 y)) = dotProduct x (minkowskiMetric *\u1d65 y)",
+      "hash": "be7e88d704bff0cc",
+      "length": 174,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::time_sq": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 112,
+      "name": "time_sq",
+      "kind": "theorem",
+      "signature": "private theorem time_sq (m : \u211d) (hm : 0 < m) (\u039b : RestrictedLorentzGroup) (p : Momentum) : (\u039b.val *\u1d65 WithLp.ofLp (shell m p)) 0 ^ 2 = energy m (shellMap m \u039b p) ^ 2",
+      "hash": "6e6a35bca85023d8",
+      "length": 163,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::transformed_time_pos": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 137,
+      "name": "transformed_time_pos",
+      "kind": "theorem",
+      "signature": "theorem transformed_time_pos (m : \u211d) (hm : 0 < m) (\u039b : RestrictedLorentzGroup) (p : Momentum) : 0 < (\u039b.val *\u1d65 WithLp.ofLp (shell m p)) 0",
+      "hash": "da5047ee41a522cf",
+      "length": 136,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shell_shellMap": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 166,
+      "name": "shell_shellMap",
+      "kind": "theorem",
+      "signature": "theorem shell_shellMap (m : \u211d) (hm : 0 < m) (\u039b : RestrictedLorentzGroup) (p : Momentum) : shell m (shellMap m \u039b p) = Matrix.toEuclideanLin \u039b.val (shell m p)",
+      "hash": "d06a8282554ec408",
+      "length": 156,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shellMap_mul": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 176,
+      "name": "shellMap_mul",
+      "kind": "theorem",
+      "signature": "theorem shellMap_mul (m : \u211d) (hm : 0 < m) (\u039b \u0393 : RestrictedLorentzGroup) (p : Momentum) : shellMap m (\u039b * \u0393) p = shellMap m \u039b (shellMap m \u0393 p)",
+      "hash": "6058aa083e5b3499",
+      "length": 142,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shellMap_one": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 183,
+      "name": "shellMap_one",
+      "kind": "theorem",
+      "signature": "@[simp] theorem shellMap_one (m : \u211d) (p : Momentum) : shellMap m 1 p = p",
+      "hash": "9accb2840e90a83c",
+      "length": 72,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shellMap_inv": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 188,
+      "name": "shellMap_inv",
+      "kind": "theorem",
+      "signature": "@[simp] theorem shellMap_inv (m : \u211d) (hm : 0 < m) (\u039b : RestrictedLorentzGroup) (p : Momentum) : shellMap m \u039b\u207b\u00b9 (shellMap m \u039b p) = p",
+      "hash": "d8d026cdbf68154e",
+      "length": 131,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::lorentz_inv": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 193,
+      "name": "lorentz_inv",
+      "kind": "theorem",
+      "signature": "theorem lorentz_inv (\u039b : RestrictedLorentzGroup) : \u039b.val\u207b\u00b9 = minkowskiMetric * \u039b.val.transpose * minkowskiMetric",
+      "hash": "7fddcf7d3c85a2e7",
+      "length": 112,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shear": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 201,
+      "name": "shear",
+      "kind": "def",
+      "signature": "private def shear (v : Fin 3 \u2192 \u211d) : Matrix (Fin 4) (Fin 4) \u211d",
+      "hash": "96e6efb1b599e569",
+      "length": 60,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shear_det": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 204,
+      "name": "shear_det",
+      "kind": "theorem",
+      "signature": "private theorem shear_det (v : Fin 3 \u2192 \u211d) : (shear v).det = 1",
+      "hash": "b0667d5c6841cf83",
+      "length": 61,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shear_inverse": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 213,
+      "name": "shear_inverse",
+      "kind": "theorem",
+      "signature": "private theorem shear_inverse (v : Fin 3 \u2192 \u211d) : (shear v)\u207b\u00b9 = shear (-v)",
+      "hash": "382bf0f5f5493aea",
+      "length": 72,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::jacobianMatrix": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 221,
+      "name": "jacobianMatrix",
+      "kind": "def",
+      "signature": "def jacobianMatrix (m : \u211d) (\u039b : RestrictedLorentzGroup) (p : Momentum) : Matrix (Fin 3) (Fin 3) \u211d",
+      "hash": "5f291ed28eb2749c",
+      "length": 97,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::jacobianMatrix_eq_minor": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 225,
+      "name": "jacobianMatrix_eq_minor",
+      "kind": "theorem",
+      "signature": "private theorem jacobianMatrix_eq_minor (m : \u211d) (\u039b : RestrictedLorentzGroup) (p : Momentum) : jacobianMatrix m \u039b p = (\u039b.val * shear (fun j => p j / energy m p)).submatrix Fin.succ Fin.succ",
+      "hash": "0b582fcc46387a63",
+      "length": 188,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::det_minor_eq_inv_entry": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 232,
+      "name": "det_minor_eq_inv_entry",
+      "kind": "theorem",
+      "signature": "private theorem det_minor_eq_inv_entry (A : Matrix (Fin 4) (Fin 4) \u211d) (hA : A.det = 1) : (A.submatrix Fin.succ Fin.succ).det = A\u207b\u00b9 0 0",
+      "hash": "e227fa0df4b562e6",
+      "length": 134,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::jacobianMatrix_det": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 238,
+      "name": "jacobianMatrix_det",
+      "kind": "theorem",
+      "signature": "theorem jacobianMatrix_det (m : \u211d) (hm : 0 < m) (\u039b : RestrictedLorentzGroup) (p : Momentum) : (jacobianMatrix m \u039b p).det = energy m (shellMap m \u039b p) / energy m p",
+      "hash": "80185f4dbc98d093",
+      "length": 161,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::jacobian": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 257,
+      "name": "jacobian",
+      "kind": "def",
+      "signature": "def jacobian (m : \u211d) (\u039b : RestrictedLorentzGroup) (p : Momentum) : Momentum \u2192L[\u211d] Momentum",
+      "hash": "97712c600b70efca",
+      "length": 90,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::energy_hasFDerivAt": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 260,
+      "name": "energy_hasFDerivAt",
+      "kind": "theorem",
+      "signature": "private theorem energy_hasFDerivAt (m : \u211d) (hm : 0 < m) (p : Momentum) : HasFDerivAt (energy m) ((energy m p)\u207b\u00b9 \u2022 innerSL \u211d p) p",
+      "hash": "340f8d965d446243",
+      "length": 128,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shellMap_expansion": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 270,
+      "name": "shellMap_expansion",
+      "kind": "theorem",
+      "signature": "private theorem shellMap_expansion (m : \u211d) (\u039b : RestrictedLorentzGroup) (p : Momentum) : shellMap m \u039b p = Matrix.toEuclideanLin (\u039b.val.submatrix Fin.succ Fin.succ) p + energy m p \u2022 WithLp.toLp 2 (fun i : Fin 3 => \u039b.val i.succ 0)",
+      "hash": "3362d28b8a7215ce",
+      "length": 228,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shellMap_hasFDerivAt": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 281,
+      "name": "shellMap_hasFDerivAt",
+      "kind": "theorem",
+      "signature": "theorem shellMap_hasFDerivAt (m : \u211d) (hm : 0 < m) (\u039b : RestrictedLorentzGroup) (p : Momentum) : HasFDerivAt (shellMap m \u039b) (jacobian m \u039b p) p",
+      "hash": "dd7f94bb2c0016c8",
+      "length": 141,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::jacobian_det": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 306,
+      "name": "jacobian_det",
+      "kind": "theorem",
+      "signature": "theorem jacobian_det (m : \u211d) (hm : 0 < m) (\u039b : RestrictedLorentzGroup) (p : Momentum) : (jacobian m \u039b p).det = energy m (shellMap m \u039b p) / energy m p",
+      "hash": "4eb209f829831295",
+      "length": 149,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::shellHomeomorph": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 313,
+      "name": "shellHomeomorph",
+      "kind": "def",
+      "signature": "def shellHomeomorph (m : \u211d) (hm : 0 < m) (\u039b : RestrictedLorentzGroup) : Momentum \u2243\u209c Momentum",
+      "hash": "4dbdd6c3ff345ad4",
+      "length": 92,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::measure": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 325,
+      "name": "measure",
+      "kind": "def",
+      "signature": "def measure (m : \u211d) : Measure Momentum",
+      "hash": "aa46794513280814",
+      "length": 38,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::measurePreserving_shellMap": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 329,
+      "name": "measurePreserving_shellMap",
+      "kind": "theorem",
+      "signature": "theorem measurePreserving_shellMap (m : \u211d) (hm : 0 < m) (\u039b : RestrictedLorentzGroup) : MeasurePreserving (shellMap m \u039b) (measure m) (measure m)",
+      "hash": "378151a1f92f2321",
+      "length": 143,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::rationalBoost": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 358,
+      "name": "rationalBoost",
+      "kind": "def",
+      "signature": "private def rationalBoost : RestrictedLorentzGroup",
+      "hash": "d1cec47d5e22f084",
+      "length": 50,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::rationalBoost_rest": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 373,
+      "name": "rationalBoost_rest",
+      "kind": "theorem",
+      "signature": "private theorem rationalBoost_rest : shellMap 3 rationalBoost 0 = WithLp.toLp 2 ![4, 0, 0]",
+      "hash": "e6c785ff2ec34b24",
+      "length": 90,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean::rationalBoost_jacobian": {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "line": 383,
+      "name": "rationalBoost_jacobian",
+      "kind": "theorem",
+      "signature": "private theorem rationalBoost_jacobian : (jacobian 3 rationalBoost 0).det = 5 / 3",
+      "hash": "b9ca7689c19b3964",
+      "length": 81,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean::poincareInverseCoordinate": {
       "file": "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean",
       "line": 19,
@@ -189333,9 +190202,152 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean::fourierInv_comp_inverse_affine": {
+      "file": "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "line": 32,
+      "name": "fourierInv_comp_inverse_affine",
+      "kind": "theorem",
+      "signature": "theorem fourierInv_comp_inverse_affine (A : V \u2243L[\u211d] V) (hA : MeasurePreserving A volume volume) (a p : V) (f : V \u2192 \u2102) : \ud835\udcd5\u207b (fun x => f (A.symm (x - a))) p = Complex.exp ((2 * \u03c0 * \u27eaa, p\u27eb : \u211d) * Complex.I) * \ud835\udcd5\u207b f (A.toContinuousLinearMap.adjoint p)",
+      "hash": "f8b9ffaff12b9780",
+      "length": 246,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean::lorentzLinearEquiv": {
+      "file": "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "line": 71,
+      "name": "lorentzLinearEquiv",
+      "kind": "def",
+      "signature": "def lorentzLinearEquiv (\u039b : RestrictedLorentzGroup) : MinkowskiSpace \u2243\u2097[\u211d] MinkowskiSpace",
+      "hash": "08c74a7a6f07cf62",
+      "length": 89,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean::lorentzEuclidean": {
+      "file": "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "line": 85,
+      "name": "lorentzEuclidean",
+      "kind": "def",
+      "signature": "def lorentzEuclidean (\u039b : RestrictedLorentzGroup) : EuclideanSpace \u211d (Fin 4) \u2243L[\u211d] EuclideanSpace \u211d (Fin 4)",
+      "hash": "79d9942fcb7acf2b",
+      "length": 107,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean::lorentzEuclidean_apply": {
+      "file": "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "line": 91,
+      "name": "lorentzEuclidean_apply",
+      "kind": "theorem",
+      "signature": "@[simp] theorem lorentzEuclidean_apply (\u039b : RestrictedLorentzGroup) (x : EuclideanSpace \u211d (Fin 4)) : lorentzEuclidean \u039b x = WithLp.toLp 2 (\u039b.val *\u1d65 WithLp.ofLp x)",
+      "hash": "2a5a4c8224e0a7d4",
+      "length": 162,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean::lorentzEuclidean_symm_apply": {
+      "file": "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "line": 95,
+      "name": "lorentzEuclidean_symm_apply",
+      "kind": "theorem",
+      "signature": "@[simp] theorem lorentzEuclidean_symm_apply (\u039b : RestrictedLorentzGroup) (x : EuclideanSpace \u211d (Fin 4)) : (lorentzEuclidean \u039b).symm x = WithLp.toLp 2 ((\u039b\u207b\u00b9).val *\u1d65 WithLp.ofLp x)",
+      "hash": "0adf19bc7915ee08",
+      "length": 178,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean::lorentzEuclidean_measurePreserving": {
+      "file": "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "line": 101,
+      "name": "lorentzEuclidean_measurePreserving",
+      "kind": "theorem",
+      "signature": "theorem lorentzEuclidean_measurePreserving (\u039b : RestrictedLorentzGroup) : MeasurePreserving (lorentzEuclidean \u039b) volume volume",
+      "hash": "a6dff22110ed75b3",
+      "length": 126,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean::lorentzEuclidean_adjoint_apply": {
+      "file": "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "line": 112,
+      "name": "lorentzEuclidean_adjoint_apply",
+      "kind": "theorem",
+      "signature": "theorem lorentzEuclidean_adjoint_apply (\u039b : RestrictedLorentzGroup) (p : EuclideanSpace \u211d (Fin 4)) : (lorentzEuclidean \u039b).toContinuousLinearMap.adjoint p = WithLp.toLp 2 (\u039b.val.transpose *\u1d65 WithLp.ofLp p)",
+      "hash": "0e0459ef97d44fde",
+      "length": 204,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean::fourierInv_poincareActTestFn": {
+      "file": "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "line": 135,
+      "name": "fourierInv_poincareActTestFn",
+      "kind": "theorem",
+      "signature": "theorem fourierInv_poincareActTestFn (g : PoincareCover) (f : SchwartzSpace4) (p : EuclideanSpace \u211d (Fin 4)) : \ud835\udcd5\u207b (fun x => (poincareActTestFn g f x : \u2102)) p = Complex.exp ((2 * \u03c0 * \u27eaWithLp.toLp 2 g.1, p\u27eb : \u211d) * Complex.I) * \ud835\udcd5\u207b (fun x => (f x : \u2102)) (WithLp.toLp 2 ((sl2c_to_lorentz g.2).val.transpose *\u1d65 WithLp.ofLp p))",
+      "hash": "7235f46f540ea11c",
+      "length": 318,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean::fourierInv_translation": {
+      "file": "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "line": 153,
+      "name": "fourierInv_translation",
+      "kind": "theorem",
+      "signature": "theorem fourierInv_translation (a : MinkowskiSpace) (f : SchwartzSpace4) (p : EuclideanSpace \u211d (Fin 4)) : \ud835\udcd5\u207b (fun x => (poincareActTestFn (a, (1 : SL2C)) f x : \u2102)) p = Complex.exp ((2 * \u03c0 * \u27eaWithLp.toLp 2 a, p\u27eb : \u211d) * Complex.I) * \ud835\udcd5\u207b (fun x => (f x : \u2102)) p",
+      "hash": "f9795596275f0ee5",
+      "length": 256,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean::quarter_period_phase": {
+      "file": "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "line": 168,
+      "name": "quarter_period_phase",
+      "kind": "theorem",
+      "signature": "theorem quarter_period_phase : Complex.exp ((2 * \u03c0 * (1 / 4 : \u211d) : \u211d) * Complex.I) = Complex.I",
+      "hash": "99f3bf1341db77d0",
+      "length": 94,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean::rationalBoost": {
+      "file": "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "line": 178,
+      "name": "rationalBoost",
+      "kind": "def",
+      "signature": "def rationalBoost : RestrictedLorentzGroup",
+      "hash": "e36b52aae14f10a9",
+      "length": 42,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean::rationalBoost_matrix": {
+      "file": "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "line": 183,
+      "name": "rationalBoost_matrix",
+      "kind": "theorem",
+      "signature": "theorem rationalBoost_matrix : rationalBoost.val = !![(17 / 8 : \u211d), 0, 0, 15 / 8; 0, 1, 0, 0; 0, 0, 1, 0; 15 / 8, 0, 0, 17 / 8]",
+      "hash": "3ba46d258d657284",
+      "length": 127,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean::rationalBoost_transpose_ne_inverse": {
+      "file": "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "line": 196,
+      "name": "rationalBoost_transpose_ne_inverse",
+      "kind": "theorem",
+      "signature": "theorem rationalBoost_transpose_ne_inverse : rationalBoost.val.transpose \u2260 (rationalBoost\u207b\u00b9).val",
+      "hash": "d651c7fad03a8317",
+      "length": 96,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShell": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 292,
+      "line": 302,
       "name": "massShell",
       "kind": "def",
       "signature": "noncomputable def massShell (_m : \u211d) (_hm : 0 < _m) : Set (EuclideanSpace \u211d (Fin 3))",
@@ -189346,7 +190358,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::onShellEnergy": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 296,
+      "line": 306,
       "name": "onShellEnergy",
       "kind": "def",
       "signature": "noncomputable def onShellEnergy (m : \u211d) (_hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : \u211d",
@@ -189357,7 +190369,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::onShellEnergy_pos": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 300,
+      "line": 310,
       "name": "onShellEnergy_pos",
       "kind": "theorem",
       "signature": "theorem onShellEnergy_pos (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : 0 < onShellEnergy m hm p",
@@ -189368,7 +190380,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::onShellEnergy_contDiff": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 309,
+      "line": 319,
       "name": "onShellEnergy_contDiff",
       "kind": "theorem",
       "signature": "theorem onShellEnergy_contDiff (m : \u211d) (hm : 0 < m) : ContDiff \u211d \u22a4 (onShellEnergy m hm)",
@@ -189379,7 +190391,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::onShellEnergy_sq": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 316,
+      "line": 326,
       "name": "onShellEnergy_sq",
       "kind": "theorem",
       "signature": "theorem onShellEnergy_sq (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : onShellEnergy m hm p ^ 2 = \u2016p\u2016 ^ 2 + m ^ 2",
@@ -189390,7 +190402,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::onShellEnergy_ge_mass": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 325,
+      "line": 335,
       "name": "onShellEnergy_ge_mass",
       "kind": "theorem",
       "signature": "theorem onShellEnergy_ge_mass (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : m \u2264 onShellEnergy m hm p",
@@ -189401,7 +190413,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::onShellEnergy_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 333,
+      "line": 343,
       "name": "onShellEnergy_zero",
       "kind": "theorem",
       "signature": "theorem onShellEnergy_zero (m : \u211d) (hm : 0 < m) : onShellEnergy m hm 0 = m",
@@ -189412,7 +190424,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::onShellEnergy_eq_mass_iff": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 342,
+      "line": 352,
       "name": "onShellEnergy_eq_mass_iff",
       "kind": "theorem",
       "signature": "theorem onShellEnergy_eq_mass_iff (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : onShellEnergy m hm p = m \u2194 p = 0",
@@ -189423,7 +190435,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::multiParticle_energy_bound": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 366,
+      "line": 376,
       "name": "multiParticle_energy_bound",
       "kind": "theorem",
       "signature": "theorem multiParticle_energy_bound (m : \u211d) (hm : 0 < m) (n : \u2115) (momenta : Fin n \u2192 EuclideanSpace \u211d (Fin 3)) : (n : \u211d) * m \u2264 \u2211 i, onShellEnergy m hm (momenta i)",
@@ -189434,7 +190446,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellDensity_pos": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 376,
+      "line": 386,
       "name": "massShellDensity_pos",
       "kind": "theorem",
       "signature": "theorem massShellDensity_pos (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : 0 < 1 / (2 * onShellEnergy m hm p)",
@@ -189445,7 +190457,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellMeasure": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 384,
+      "line": 394,
       "name": "massShellMeasure",
       "kind": "def",
       "signature": "noncomputable def massShellMeasure (m : \u211d) (hm : 0 < m) : MeasureTheory.Measure (EuclideanSpace \u211d (Fin 3))",
@@ -189456,7 +190468,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellDensity_le": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 390,
+      "line": 400,
       "name": "massShellDensity_le",
       "kind": "theorem",
       "signature": "theorem massShellDensity_le (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : (1 / (2 * onShellEnergy m hm p)) \u2264 1 / (2 * m)",
@@ -189467,7 +190479,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellMeasure_sigmaFinite": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 401,
+      "line": 411,
       "name": "massShellMeasure_sigmaFinite",
       "kind": "instance",
       "signature": "noncomputable instance massShellMeasure_sigmaFinite (m : \u211d) (hm : 0 < m) : MeasureTheory.SigmaFinite (massShellMeasure m hm)",
@@ -189478,7 +190490,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellMeasure_le_smul_volume": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 408,
+      "line": 418,
       "name": "massShellMeasure_le_smul_volume",
       "kind": "theorem",
       "signature": "theorem massShellMeasure_le_smul_volume (m : \u211d) (hm : 0 < m) : massShellMeasure m hm \u2264 ENNReal.ofReal (1 / (2 * m)) \u2022 MeasureTheory.volume",
@@ -189489,7 +190501,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellMeasure_hasTemperateGrowth": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 419,
+      "line": 429,
       "name": "massShellMeasure_hasTemperateGrowth",
       "kind": "instance",
       "signature": "noncomputable instance massShellMeasure_hasTemperateGrowth (m : \u211d) (hm : 0 < m) : (massShellMeasure m hm).HasTemperateGrowth",
@@ -189500,7 +190512,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellMeasure_isOpenPosMeasure": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 430,
+      "line": 440,
       "name": "massShellMeasure_isOpenPosMeasure",
       "kind": "instance",
       "signature": "noncomputable instance massShellMeasure_isOpenPosMeasure (m : \u211d) (hm : 0 < m) : (massShellMeasure m hm).IsOpenPosMeasure",
@@ -189511,7 +190523,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellEmbed": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 451,
+      "line": 461,
       "name": "massShellEmbed",
       "kind": "def",
       "signature": "noncomputable def massShellEmbed (m : \u211d) (hm : 0 < m) : EuclideanSpace \u211d (Fin 3) \u2192 EuclideanSpace \u211d (Fin 4)",
@@ -189522,7 +190534,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellEmbed_continuous": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 460,
+      "line": 470,
       "name": "massShellEmbed_continuous",
       "kind": "theorem",
       "signature": "theorem massShellEmbed_continuous (m : \u211d) (hm : 0 < m) : Continuous (massShellEmbed m hm)",
@@ -189533,7 +190545,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellEmbed_contDiff": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 475,
+      "line": 485,
       "name": "massShellEmbed_contDiff",
       "kind": "theorem",
       "signature": "theorem massShellEmbed_contDiff (m : \u211d) (hm : 0 < m) : ContDiff \u211d \u22a4 (massShellEmbed m hm)",
@@ -189544,7 +190556,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::toComplexSchwartz": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 491,
+      "line": 501,
       "name": "toComplexSchwartz",
       "kind": "def",
       "signature": "noncomputable def toComplexSchwartz (f : SchwartzSpace4) : SchwartzMap (EuclideanSpace \u211d (Fin 4)) \u2102",
@@ -189555,7 +190567,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestrictionFn": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 526,
+      "line": 536,
       "name": "massShellRestrictionFn",
       "kind": "def",
       "signature": "noncomputable def massShellRestrictionFn (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : EuclideanSpace \u211d (Fin 3) \u2192 \u2102",
@@ -189566,7 +190578,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestrictionFn_continuous": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 532,
+      "line": 542,
       "name": "massShellRestrictionFn_continuous",
       "kind": "theorem",
       "signature": "theorem massShellRestrictionFn_continuous (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : Continuous (massShellRestrictionFn m hm f)",
@@ -189577,7 +190589,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellEmbed_norm_le": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 539,
+      "line": 549,
       "name": "massShellEmbed_norm_le",
       "kind": "theorem",
       "signature": "theorem massShellEmbed_norm_le (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : \u2016massShellEmbed m hm p\u2016 \u2264 m + 2 * \u2016p\u2016",
@@ -189588,7 +190600,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellEmbed_norm_ge": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 562,
+      "line": 572,
       "name": "massShellEmbed_norm_ge",
       "kind": "theorem",
       "signature": "theorem massShellEmbed_norm_ge (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : \u2016p\u2016 \u2264 \u2016massShellEmbed m hm p\u2016",
@@ -189599,7 +190611,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::onShellEnergy_hasTemperateGrowth": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 579,
+      "line": 589,
       "name": "onShellEnergy_hasTemperateGrowth",
       "kind": "theorem",
       "signature": "theorem onShellEnergy_hasTemperateGrowth (m : \u211d) (hm : 0 < m) : Function.HasTemperateGrowth (onShellEnergy m hm)",
@@ -189610,7 +190622,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellEmbed_hasTemperateGrowth": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 616,
+      "line": 626,
       "name": "massShellEmbed_hasTemperateGrowth",
       "kind": "theorem",
       "signature": "theorem massShellEmbed_hasTemperateGrowth (m : \u211d) (hm : 0 < m) : Function.HasTemperateGrowth (massShellEmbed m hm)",
@@ -189621,7 +190633,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellEmbed_polynomialBound": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 655,
+      "line": 665,
       "name": "massShellEmbed_polynomialBound",
       "kind": "theorem",
       "signature": "theorem massShellEmbed_polynomialBound (m : \u211d) (hm : 0 < m) : \u2203 (k : \u2115) (C : \u211d), \u2200 p, \u2016p\u2016 \u2264 C * (1 + \u2016massShellEmbed m hm p\u2016) ^ k",
@@ -189632,7 +190644,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestrictionSchwartz": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 670,
+      "line": 680,
       "name": "massShellRestrictionSchwartz",
       "kind": "def",
       "signature": "noncomputable def massShellRestrictionSchwartz (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : SchwartzMap (EuclideanSpace \u211d (Fin 3)) \u2102",
@@ -189643,7 +190655,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestrictionSchwartz_eq": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 678,
+      "line": 688,
       "name": "massShellRestrictionSchwartz_eq",
       "kind": "theorem",
       "signature": "theorem massShellRestrictionSchwartz_eq (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) (p : EuclideanSpace \u211d (Fin 3)) : massShellRestrictionSchwartz m hm f p = massShellRestrictionFn m hm f p",
@@ -189654,7 +190666,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::poincareActTestFn_timeTranslation_apply": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 687,
+      "line": 697,
       "name": "poincareActTestFn_timeTranslation_apply",
       "kind": "theorem",
       "signature": "theorem poincareActTestFn_timeTranslation_apply (t : \u211d) (f : SchwartzSpace4) (x : EuclideanSpace \u211d (Fin 4)) : poincareActTestFn ((Pi.single 0 t : MinkowskiSpace), (1 : SL2C)) f x = f (x + -((WithLp.equiv 2 (Fin 4 \u2192 \u211d)).symm (Pi.single 0 t)))",
@@ -189665,7 +190677,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::inner_timeTranslation_massShellEmbed": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 699,
+      "line": 709,
       "name": "inner_timeTranslation_massShellEmbed",
       "kind": "theorem",
       "signature": "theorem inner_timeTranslation_massShellEmbed (m : \u211d) (hm : 0 < m) (t : \u211d) (p : EuclideanSpace \u211d (Fin 3)) : @inner \u211d _ _ (-((WithLp.equiv 2 (Fin 4 \u2192 \u211d)).symm (Pi.single 0 t))) (massShellEmbed m hm p) = -(t * onShellEnergy m hm p)",
@@ -189676,7 +190688,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestrictionFn_timeTranslation": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 722,
+      "line": 732,
       "name": "massShellRestrictionFn_timeTranslation",
       "kind": "theorem",
       "signature": "theorem massShellRestrictionFn_timeTranslation (m : \u211d) (hm : 0 < m) (t : \u211d) (f : SchwartzSpace4) (p : EuclideanSpace \u211d (Fin 3)) : massShellRestrictionFn m hm (poincareActTestFn ((Pi.single 0 t : MinkowskiSpace), (1 : SL2C)) f) p = Complex.exp (Complex.I * ((2 * Real.pi * t * onShellEnergy m hm p : \u211d) : \u2102)) * massShellRestrictionFn m hm f p",
@@ -189687,7 +190699,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestrictionFn_coordinateTranslation": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 755,
+      "line": 765,
       "name": "massShellRestrictionFn_coordinateTranslation",
       "kind": "theorem",
       "signature": "theorem massShellRestrictionFn_coordinateTranslation (m : \u211d) (hm : 0 < m) (\u03bc : Fin 4) (t : \u211d) (f : SchwartzSpace4) (p : EuclideanSpace \u211d (Fin 3)) : massShellRestrictionFn m hm (poincareActTestFn ((Pi.single \u03bc t : MinkowskiSpace), (1 : SL2C)) f) p = Complex.exp (Complex.I * ((t * (2 * Real.pi * massShellEmbed m hm p \u03bc) : \u211d) : \u2102)) * massShellRestrictionFn m hm f p",
@@ -189698,7 +190710,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::OneParticleSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 800,
+      "line": 810,
       "name": "OneParticleSpace",
       "kind": "def",
       "signature": "noncomputable def OneParticleSpace (_m : \u211d) (_hm : 0 < _m) : Type",
@@ -189709,7 +190721,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::OneParticleSpace.secondCountableTopology": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 844,
+      "line": 854,
       "name": "OneParticleSpace.secondCountableTopology",
       "kind": "theorem",
       "signature": "theorem OneParticleSpace.secondCountableTopology (m : \u211d) (hm : 0 < m) : SecondCountableTopology (OneParticleSpace m hm)",
@@ -189720,7 +190732,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::OneParticleSpace.separableSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 862,
+      "line": 872,
       "name": "OneParticleSpace.separableSpace",
       "kind": "theorem",
       "signature": "theorem OneParticleSpace.separableSpace (m : \u211d) (hm : 0 < m) : TopologicalSpace.SeparableSpace (OneParticleSpace m hm)",
@@ -189731,7 +190743,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::ScalarFockSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 901,
+      "line": 911,
       "name": "ScalarFockSpace",
       "kind": "def",
       "signature": "noncomputable def ScalarFockSpace (m : \u211d) (hm : 0 < m) : Type",
@@ -189742,7 +190754,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestrictionFn_memLp": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 928,
+      "line": 938,
       "name": "massShellRestrictionFn_memLp",
       "kind": "theorem",
       "signature": "theorem massShellRestrictionFn_memLp (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : MeasureTheory.MemLp (massShellRestrictionFn m hm f) 2 (massShellMeasure m hm)",
@@ -189753,7 +190765,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 948,
+      "line": 958,
       "name": "massShellRestriction",
       "kind": "def",
       "signature": "noncomputable def massShellRestriction (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : OneParticleSpace m hm",
@@ -189764,7 +190776,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellCoordinateFrequency": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 954,
+      "line": 964,
       "name": "massShellCoordinateFrequency",
       "kind": "def",
       "signature": "noncomputable def massShellCoordinateFrequency (m : \u211d) (hm : 0 < m) (\u03bc : Fin 4) (p : EuclideanSpace \u211d (Fin 3)) : \u211d",
@@ -189775,7 +190787,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellCoordinateFrequency_measurable": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 959,
+      "line": 969,
       "name": "massShellCoordinateFrequency_measurable",
       "kind": "theorem",
       "signature": "theorem massShellCoordinateFrequency_measurable (m : \u211d) (hm : 0 < m) (\u03bc : Fin 4) : Measurable (massShellCoordinateFrequency m hm \u03bc)",
@@ -189786,7 +190798,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellCoordinateFrequency_spatial": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 966,
+      "line": 976,
       "name": "massShellCoordinateFrequency_spatial",
       "kind": "theorem",
       "signature": "theorem massShellCoordinateFrequency_spatial (m : \u211d) (hm : 0 < m) (i : Fin 3) : massShellCoordinateFrequency m hm i.succ = (fun p => 2 * Real.pi * inner \u211d p (EuclideanSpace.single i 1))",
@@ -189797,7 +190809,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction_coordinateTranslation_eq_phaseL2": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 978,
+      "line": 988,
       "name": "massShellRestriction_coordinateTranslation_eq_phaseL2",
       "kind": "theorem",
       "signature": "theorem massShellRestriction_coordinateTranslation_eq_phaseL2 (m : \u211d) (hm : 0 < m) (\u03bc : Fin 4) (t : \u211d) (f : SchwartzSpace4) : (massShellRestriction m hm (poincareActTestFn ((Pi.single \u03bc t : MinkowskiSpace), (1 : SL2C)) f) : MeasureTheory.Lp \u2102 2 (massShellMeasure m hm)) = UnboundedOperator.phaseL2 (massShellCoordinateFrequency m hm \u03bc) (massShellCoordinateFrequency_measurable m hm \u03bc) t (massShellRestriction m hm f)",
@@ -189808,7 +190820,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction_spatialTranslation_weakMixing": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1005,
+      "line": 1015,
       "name": "massShellRestriction_spatialTranslation_weakMixing",
       "kind": "theorem",
       "signature": "theorem massShellRestriction_spatialTranslation_weakMixing (m : \u211d) (hm : 0 < m) (i : Fin 3) (f g : SchwartzSpace4) : Filter.Tendsto (fun t : \u211d => inner \u2102 (massShellRestriction m hm f) (massShellRestriction m hm (poincareActTestFn ((Pi.single i.succ t : MinkowskiSpace), (1 : SL2C)) g))) Filter.atTop (nhds 0)",
@@ -189819,7 +190831,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction_coordinateTranslation_continuous": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1047,
+      "line": 1057,
       "name": "massShellRestriction_coordinateTranslation_continuous",
       "kind": "theorem",
       "signature": "theorem massShellRestriction_coordinateTranslation_continuous (m : \u211d) (hm : 0 < m) (\u03bc : Fin 4) (f : SchwartzSpace4) : Continuous (fun t : \u211d => massShellRestriction m hm (poincareActTestFn ((Pi.single \u03bc t : MinkowskiSpace), (1 : SL2C)) f))",
@@ -189830,7 +190842,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellCoordinates": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1084,
+      "line": 1094,
       "name": "massShellCoordinates",
       "kind": "def",
       "signature": "noncomputable def massShellCoordinates : EuclideanSpace \u211d (Fin 4) \u2243L[\u211d] \u211d \u00d7 EuclideanSpace \u211d (Fin 3)",
@@ -189841,7 +190853,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellCoordinates_embed": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1097,
+      "line": 1107,
       "name": "massShellCoordinates_embed",
       "kind": "theorem",
       "signature": "@[simp] theorem massShellCoordinates_embed (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : massShellCoordinates (massShellEmbed m hm p) = (onShellEnergy m hm p, p)",
@@ -189852,7 +190864,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::exists_schwartz_massShell_extension": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1104,
+      "line": 1114,
       "name": "exists_schwartz_massShell_extension",
       "kind": "theorem",
       "signature": "theorem exists_schwartz_massShell_extension (m : \u211d) (hm : 0 < m) (g : EuclideanSpace \u211d (Fin 3) \u2192 \u2102) (hg : HasCompactSupport g) (hgs : ContDiff \u211d \u221e g) : \u2203 F : SchwartzMap (EuclideanSpace \u211d (Fin 4)) \u2102, \u2200 p, F (massShellEmbed m hm p) = g p",
@@ -189863,7 +190875,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::exists_real_massShellRestrictionFn_decomposition": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1119,
+      "line": 1129,
       "name": "exists_real_massShellRestrictionFn_decomposition",
       "kind": "theorem",
       "signature": "theorem exists_real_massShellRestrictionFn_decomposition (m : \u211d) (hm : 0 < m) (g : EuclideanSpace \u211d (Fin 3) \u2192 \u2102) (hg : HasCompactSupport g) (hgs : ContDiff \u211d \u221e g) : \u2203 f\u2081 f\u2082 : SchwartzSpace4, \u2200 p, massShellRestrictionFn m hm f\u2081 p + Complex.I * massShellRestrictionFn m hm f\u2082 p = g p",
@@ -189874,7 +190886,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellMeasure_isFiniteMeasureOnCompacts": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1147,
+      "line": 1157,
       "name": "massShellMeasure_isFiniteMeasureOnCompacts",
       "kind": "instance",
       "signature": "noncomputable instance massShellMeasure_isFiniteMeasureOnCompacts (m : \u211d) (hm : 0 < m) : MeasureTheory.IsFiniteMeasureOnCompacts (massShellMeasure m hm)",
@@ -189885,7 +190897,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::mem_span_massShellRestriction_of_compact_smooth": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1158,
+      "line": 1168,
       "name": "mem_span_massShellRestriction_of_compact_smooth",
       "kind": "theorem",
       "signature": "theorem mem_span_massShellRestriction_of_compact_smooth (m : \u211d) (hm : 0 < m) (\u03c8 : MeasureTheory.Lp \u2102 2 (massShellMeasure m hm)) (g : EuclideanSpace \u211d (Fin 3) \u2192 \u2102) (h\u03c8 : \u21d1\u03c8 =\u1d50[massShellMeasure m hm] g) (hg : HasCompactSupport g) (hgs : ContDiff \u211d \u221e g) : \u03c8 \u2208 Submodule.span \u2102 (Set.range (massShellRestriction m hm))",
@@ -189896,7 +190908,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction_dense_span": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1193,
+      "line": 1203,
       "name": "massShellRestriction_dense_span",
       "kind": "theorem",
       "signature": "theorem massShellRestriction_dense_span (m : \u211d) (hm : 0 < m) : (Submodule.span \u2102 (Set.range (massShellRestriction m hm))).topologicalClosure = \u22a4",
@@ -189907,7 +190919,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction_ext": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1205,
+      "line": 1215,
       "name": "massShellRestriction_ext",
       "kind": "theorem",
       "signature": "theorem massShellRestriction_ext (m : \u211d) (hm : 0 < m) {E : Type*} [NormedAddCommGroup E] [NormedSpace \u2102 E] {T S : OneParticleSpace m hm \u2192L[\u2102] E} (h : \u2200 f : SchwartzSpace4, T (massShellRestriction m hm f) = S (massShellRestriction m hm f)) : T = S",
@@ -189918,7 +190930,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1248,
+      "line": 1258,
       "name": "segalFieldFn",
       "kind": "def",
       "signature": "noncomputable def segalFieldFn (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : ScalarFockSpace m hm \u2192 ScalarFockSpace m hm",
@@ -189929,7 +190941,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_separable_axiom": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1297,
+      "line": 1302,
       "name": "freeScalarField_separable_axiom",
       "kind": "theorem",
       "signature": "private theorem freeScalarField_separable_axiom (m : \u211d) (hm : 0 < m) : TopologicalSpace.SeparableSpace (ScalarFockSpace m hm)",
@@ -189938,9 +190950,86 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellEmbed_eq_independentShell": {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1323,
+      "name": "massShellEmbed_eq_independentShell",
+      "kind": "theorem",
+      "signature": "private theorem massShellEmbed_eq_independentShell (m : \u211d) (hm : 0 < m) : massShellEmbed m hm = MassShellLorentz.shell m",
+      "hash": "446186d98604b005",
+      "length": 120,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean::scalarPoincareShellMap_measurePreserving": {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1334,
+      "name": "scalarPoincareShellMap_measurePreserving",
+      "kind": "theorem",
+      "signature": "private theorem scalarPoincareShellMap_measurePreserving (m : \u211d) (hm : 0 < m) (g : PoincareCover) : MeasureTheory.MeasurePreserving (scalarPoincareShellMap m g) (massShellMeasure m hm) (massShellMeasure m hm)",
+      "hash": "ce39eb69e6a331b4",
+      "length": 208,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellEmbed_scalarPoincareShellMap": {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1341,
+      "name": "massShellEmbed_scalarPoincareShellMap",
+      "kind": "theorem",
+      "signature": "private theorem massShellEmbed_scalarPoincareShellMap (m : \u211d) (hm : 0 < m) (g : PoincareCover) (p : EuclideanSpace \u211d (Fin 3)) : massShellEmbed m hm (scalarPoincareShellMap m g p) = WithLp.toLp 2 ((sl2c_to_lorentz g.2).val.transpose.mulVec (WithLp.ofLp (massShellEmbed m hm p)))",
+      "hash": "9d8181f4b89c04c8",
+      "length": 277,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean::scalarPoincareFrequency_measurable": {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1355,
+      "name": "scalarPoincareFrequency_measurable",
+      "kind": "theorem",
+      "signature": "private theorem scalarPoincareFrequency_measurable (m : \u211d) (hm : 0 < m) (g : PoincareCover) : Measurable (scalarPoincareFrequency m hm g)",
+      "hash": "26a1d0a900f90066",
+      "length": 137,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestrictionFn_poincare": {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1380,
+      "name": "massShellRestrictionFn_poincare",
+      "kind": "theorem",
+      "signature": "private theorem massShellRestrictionFn_poincare (m : \u211d) (hm : 0 < m) (g : PoincareCover) (f : SchwartzSpace4) (p : EuclideanSpace \u211d (Fin 3)) : massShellRestrictionFn m hm (poincareActTestFn g f) p = UnboundedOperator.phaseSymbol (scalarPoincareFrequency m hm g) 1 p * massShellRestrictionFn m hm f (scalarPoincareShellMap m g p)",
+      "hash": "843516466b218dd6",
+      "length": 328,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean::scalarOneParticlePoincare_restriction": {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1397,
+      "name": "scalarOneParticlePoincare_restriction",
+      "kind": "theorem",
+      "signature": "private theorem scalarOneParticlePoincare_restriction (m : \u211d) (hm : 0 < m) (g : PoincareCover) (f : SchwartzSpace4) : scalarOneParticlePoincare m hm g (massShellRestriction m hm f) = massShellRestriction m hm (poincareActTestFn g f)",
+      "hash": "c380ae3fc1923e72",
+      "length": 232,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_vacuum_invariant_axiom": {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1435,
+      "name": "freeScalarField_vacuum_invariant_axiom",
+      "kind": "theorem",
+      "signature": "private theorem freeScalarField_vacuum_invariant_axiom (m : \u211d) (hm : 0 < m) : \u2200 (g : PoincareCover), freeScalarField_poincareRep_axiom m hm g (BoseFockSpace.vacuum (OneParticleSpace m hm)) = BoseFockSpace.vacuum (OneParticleSpace m hm)",
+      "hash": "03e0a8ae635f1ea7",
+      "length": 235,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::scalarFPDomain": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1344,
+      "line": 1464,
       "name": "scalarFPDomain",
       "kind": "def",
       "signature": "noncomputable def scalarFPDomain (m : \u211d) (hm : 0 < m) : Submodule \u2102 (ScalarFockSpace m hm)",
@@ -189951,7 +191040,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_mem_fp": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1348,
+      "line": 1468,
       "name": "segalFieldFn_mem_fp",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_mem_fp (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) {\u03a8 : ScalarFockSpace m hm} (h\u03a8 : \u03a8 \u2208 scalarFPDomain m hm) : segalFieldFn m hm f \u03a8 \u2208 scalarFPDomain m hm",
@@ -189962,7 +191051,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_map_add": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1359,
+      "line": 1479,
       "name": "segalFieldFn_map_add",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_map_add (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) {x y : ScalarFockSpace m hm} (hx : x \u2208 scalarFPDomain m hm) (hy : y \u2208 scalarFPDomain m hm) : segalFieldFn m hm f (x + y) = segalFieldFn m hm f x + segalFieldFn m hm f y",
@@ -189973,7 +191062,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::mem\u2113p_two_smul_iff": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1379,
+      "line": 1499,
       "name": "mem\u2113p_two_smul_iff",
       "kind": "lemma",
       "signature": "private lemma mem\u2113p_two_smul_iff {E : \u2115 \u2192 Type*} [\u2200 i, NormedAddCommGroup (E i)] [\u2200 i, NormedSpace \u2102 (E i)] {g : \u2200 i, E i} {c : \u2102} (hc : c \u2260 0) : Mem\u2113p (c \u2022 g) 2 \u2194 Mem\u2113p g 2",
@@ -189984,7 +191073,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::creation_smul_full": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1391,
+      "line": 1511,
       "name": "creation_smul_full",
       "kind": "lemma",
       "signature": "private lemma creation_smul_full {h : Type*} [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] (g : h) (c : \u2102) (\u03a8 : BoseFockSpace h) : BoseFockSpace.creation h g (c \u2022 \u03a8) = c \u2022 BoseFockSpace.creation h g \u03a8",
@@ -189995,7 +191084,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::annihilation_smul_full": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1432,
+      "line": 1552,
       "name": "annihilation_smul_full",
       "kind": "lemma",
       "signature": "private lemma annihilation_smul_full {h : Type*} [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] (g : h) (c : \u2102) (\u03a8 : BoseFockSpace h) : BoseFockSpace.annihilation h g (c \u2022 \u03a8) = c \u2022 BoseFockSpace.annihilation h g \u03a8",
@@ -190006,7 +191095,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_smul": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1461,
+      "line": 1581,
       "name": "segalFieldFn_smul",
       "kind": "lemma",
       "signature": "private lemma segalFieldFn_smul (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) (c : \u2102) (\u03a8 : ScalarFockSpace m hm) : segalFieldFn m hm f (c \u2022 \u03a8) = c \u2022 segalFieldFn m hm f \u03a8",
@@ -190017,7 +191106,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_fieldMap_map_smul_axiom": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1500,
+      "line": 1620,
       "name": "freeScalarField_fieldMap_map_smul_axiom",
       "kind": "theorem",
       "signature": "private theorem freeScalarField_fieldMap_map_smul_axiom (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : \u2200 (c : \u2102) (x : (\u22a4 : Submodule \u2102 (ScalarFockSpace m hm))), (\u27e8segalFieldFn m hm f ((c \u2022 x).val), Submodule.mem_top\u27e9 : (\u22a4 : Submodule \u2102 (ScalarFockSpace m hm))) = (RingHom.id \u2102) c \u2022 \u27e8segalFieldFn m hm f x.val, Submodule.mem_top\u27e9",
@@ -190026,9 +191115,20 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_covariance_axiom": {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1656,
+      "name": "freeScalarField_covariance_axiom",
+      "kind": "theorem",
+      "signature": "private theorem freeScalarField_covariance_axiom (m : \u211d) (hm : 0 < m) : \u2200 (g : PoincareCover) (_\u03b1 : Unit) (f : SchwartzSpace4) (x : ScalarFockSpace m hm), x \u2208 scalarFPDomain m hm \u2192 freeScalarField_poincareRep_axiom m hm g (segalFieldFn m hm f x) = \u2211 _\u03b2 : Unit, (1 : \u2102) \u2022 segalFieldFn m hm (poincareActTestFn g f) (freeScalarField_poincareRep_axiom m hm g x)",
+      "hash": "dba2e0effa9f7ad2",
+      "length": 357,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::scalarWord_eq_segalWord": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1550,
+      "line": 1684,
       "name": "scalarWord_eq_segalWord",
       "kind": "theorem",
       "signature": "private theorem scalarWord_eq_segalWord (m : \u211d) (hm : 0 < m) (fs : List SchwartzSpace4) : CyclicCovariance.word (segalFieldFn m hm) (BoseFockSpace.vacuum (OneParticleSpace m hm)) fs = BoseFockSpace.segalWord (OneParticleSpace m hm) (fs.map (massShellRestriction m hm))",
@@ -190039,7 +191139,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::scalarField_vacuum_cyclic": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1566,
+      "line": 1700,
       "name": "scalarField_vacuum_cyclic",
       "kind": "theorem",
       "signature": "theorem scalarField_vacuum_cyclic (m : \u211d) (hm : 0 < m) : Dense ((Submodule.span \u2102 (Set.range (CyclicCovariance.word (segalFieldFn m hm) (BoseFockSpace.vacuum (OneParticleSpace m hm))))) : Set (ScalarFockSpace m hm))",
@@ -190050,7 +191150,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_poincareRep_unitary_axiom": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1586,
+      "line": 1721,
       "name": "freeScalarField_poincareRep_unitary_axiom",
       "kind": "theorem",
       "signature": "private theorem freeScalarField_poincareRep_unitary_axiom (m : \u211d) (hm : 0 < m) : \u2200 (g : PoincareCover) (x y : ScalarFockSpace m hm), @inner \u2102 (ScalarFockSpace m hm) _ (freeScalarField_poincareRep_axiom m hm g x) (freeScalarField_poincareRep_axiom m hm g y) = @inner \u2102 (ScalarFockSpace m hm) _ x y",
@@ -190061,7 +191161,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_poincareRep_mul_axiom": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1641,
+      "line": 1771,
       "name": "freeScalarField_poincareRep_mul_axiom",
       "kind": "theorem",
       "signature": "private theorem freeScalarField_poincareRep_mul_axiom (m : \u211d) (hm : 0 < m) : \u2200 (g\u2081 g\u2082 : PoincareCover), freeScalarField_poincareRep_axiom m hm (g\u2081 * g\u2082) = freeScalarField_poincareRep_axiom m hm g\u2081 * freeScalarField_poincareRep_axiom m hm g\u2082",
@@ -190072,7 +191172,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_poincareRep_domain_axiom": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1664,
+      "line": 1794,
       "name": "freeScalarField_poincareRep_domain_axiom",
       "kind": "theorem",
       "signature": "private theorem freeScalarField_poincareRep_domain_axiom (m : \u211d) (hm : 0 < m) : \u2200 (g : PoincareCover) (x : ScalarFockSpace m hm), x \u2208 scalarFPDomain m hm \u2192 freeScalarField_poincareRep_axiom m hm g x \u2208 scalarFPDomain m hm",
@@ -190083,7 +191183,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_poincareRep_one_axiom": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1735,
+      "line": 1855,
       "name": "freeScalarField_poincareRep_one_axiom",
       "kind": "theorem",
       "signature": "private theorem freeScalarField_poincareRep_one_axiom (m : \u211d) (hm : 0 < m) : freeScalarField_poincareRep_axiom m hm 1 = 1",
@@ -190094,7 +191194,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::scalarCoordinateTranslation": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1782,
+      "line": 1902,
       "name": "scalarCoordinateTranslation",
       "kind": "def",
       "signature": "private def scalarCoordinateTranslation (\u03bc : Fin 4) (t : \u211d) : PoincareCover",
@@ -190105,7 +191205,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::scalarCoordinateTranslation_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1785,
+      "line": 1905,
       "name": "scalarCoordinateTranslation_zero",
       "kind": "theorem",
       "signature": "private theorem scalarCoordinateTranslation_zero (\u03bc : Fin 4) : scalarCoordinateTranslation \u03bc 0 = (1 : PoincareCover)",
@@ -190116,7 +191216,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::scalarCoordinateTranslation_add": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1790,
+      "line": 1910,
       "name": "scalarCoordinateTranslation_add",
       "kind": "theorem",
       "signature": "private theorem scalarCoordinateTranslation_add (\u03bc : Fin 4) (s t : \u211d) : scalarCoordinateTranslation \u03bc (s + t) = scalarCoordinateTranslation \u03bc s * scalarCoordinateTranslation \u03bc t",
@@ -190127,7 +191227,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_vacuum_unique_axiom": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1811,
+      "line": 1931,
       "name": "freeScalarField_vacuum_unique_axiom",
       "kind": "theorem",
       "signature": "private theorem freeScalarField_vacuum_unique_axiom (m : \u211d) (hm : 0 < m) : \u2200 (\u03c8 : ScalarFockSpace m hm), (\u2200 g : PoincareCover, freeScalarField_poincareRep_axiom m hm g \u03c8 = \u03c8) \u2192 \u2203 c : \u2102, \u03c8 = c \u2022 (BoseFockSpace.vacuum (OneParticleSpace m hm) : ScalarFockSpace m hm)",
@@ -190138,7 +191238,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_coordinateTranslation_continuous": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1868,
+      "line": 1988,
       "name": "freeScalarField_coordinateTranslation_continuous",
       "kind": "theorem",
       "signature": "private theorem freeScalarField_coordinateTranslation_continuous (m : \u211d) (hm : 0 < m) (\u03bc : Fin 4) (x : ScalarFockSpace m hm) : Continuous (fun t : \u211d => freeScalarField_poincareRep_axiom m hm (scalarCoordinateTranslation \u03bc t) x)",
@@ -190149,7 +191249,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_translations_generated_axiom": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1945,
+      "line": 2065,
       "name": "freeScalarField_translations_generated_axiom",
       "kind": "theorem",
       "signature": "private theorem freeScalarField_translations_generated_axiom (m : \u211d) (hm : 0 < m) : \u2200 (\u03bc : Fin 4), \u2203 (G : StronglyContUnitaryGroup (ScalarFockSpace m hm)), (\u2200 t : \u211d, (G.U t).toClm = freeScalarField_poincareRep_axiom m hm ((Pi.single \u03bc t : MinkowskiSpace), 1)) \u2227 G.generator.IsExtensionOf (freeScalarField_energyMomentumOp_axiom m hm \u03bc) \u2227 (freeScalarField_energyMomentumOp_axiom m hm \u03bc).IsExtensionOf G.generator",
@@ -190160,7 +191260,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_momentum_selfAdjoint_axiom": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1970,
+      "line": 2090,
       "name": "freeScalarField_momentum_selfAdjoint_axiom",
       "kind": "theorem",
       "signature": "private theorem freeScalarField_momentum_selfAdjoint_axiom (m : \u211d) (hm : 0 < m) : \u2200 (\u03bc : Fin 4), (freeScalarField_energyMomentumOp_axiom m hm \u03bc).IsSelfAdjoint",
@@ -190171,7 +191271,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::scalarFockSpace_nontrivial": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1990,
+      "line": 2110,
       "name": "scalarFockSpace_nontrivial",
       "kind": "theorem",
       "signature": "private theorem scalarFockSpace_nontrivial (m : \u211d) (hm : 0 < m) : Nontrivial (ScalarFockSpace m hm)",
@@ -190182,7 +191282,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::scalarVacuum_mem_energyMomentum_domain": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2061,
+      "line": 2181,
       "name": "scalarVacuum_mem_energyMomentum_domain",
       "kind": "theorem",
       "signature": "private theorem scalarVacuum_mem_energyMomentum_domain (m : \u211d) (hm : 0 < m) (\u03bc : Fin 4) : BoseFockSpace.vacuum (OneParticleSpace m hm) \u2208 (freeScalarField_energyMomentumOp_axiom m hm \u03bc).domain",
@@ -190193,7 +191293,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::scalarVacuum_energyMomentum_eq_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2076,
+      "line": 2196,
       "name": "scalarVacuum_energyMomentum_eq_zero",
       "kind": "theorem",
       "signature": "private theorem scalarVacuum_energyMomentum_eq_zero (m : \u211d) (hm : 0 < m) (\u03bc : Fin 4) : (freeScalarField_energyMomentumOp_axiom m hm \u03bc).toFun \u27e8BoseFockSpace.vacuum (OneParticleSpace m hm), scalarVacuum_mem_energyMomentum_domain m hm \u03bc\u27e9 = 0",
@@ -190204,7 +191304,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2129,
+      "line": 2249,
       "name": "freeScalarField",
       "kind": "def",
       "signature": "noncomputable def freeScalarField (m : \u211d) (hm : 0 < m) : WightmanTheory Unit (ScalarFockSpace m hm)",
@@ -190215,7 +191315,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::exists_schwartz_ne_zero_at": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2168,
+      "line": 2304,
       "name": "exists_schwartz_ne_zero_at",
       "kind": "lemma",
       "signature": "private lemma exists_schwartz_ne_zero_at (x\u2080 : EuclideanSpace \u211d (Fin 4)) : \u2203 h : SchwartzMap (EuclideanSpace \u211d (Fin 4)) \u2102, h x\u2080 \u2260 0",
@@ -190226,7 +191326,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction_ne_zero_of_fn_ne_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2180,
+      "line": 2316,
       "name": "massShellRestriction_ne_zero_of_fn_ne_zero",
       "kind": "lemma",
       "signature": "private lemma massShellRestriction_ne_zero_of_fn_ne_zero (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) (p\u2080 : EuclideanSpace \u211d (Fin 3)) (hp\u2080 : massShellRestrictionFn m hm f p\u2080 \u2260 0) : massShellRestriction m hm f \u2260 0",
@@ -190237,7 +191337,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction_nonzero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2207,
+      "line": 2343,
       "name": "massShellRestriction_nonzero",
       "kind": "theorem",
       "signature": "theorem massShellRestriction_nonzero (m : \u211d) (hm : 0 < m) : \u2203 f : SchwartzSpace4, massShellRestriction m hm f \u2260 0",
@@ -190248,7 +191348,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_fieldMap_map_add_yields_false": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2272,
+      "line": 2408,
       "name": "freeScalarField_fieldMap_map_add_yields_false",
       "kind": "theorem",
       "signature": "theorem freeScalarField_fieldMap_map_add_yields_false (m : \u211d) (hm : 0 < m) (hax : \u2200 (f : SchwartzSpace4) (x y : (\u22a4 : Submodule \u2102 (ScalarFockSpace m hm))), (\u27e8segalFieldFn m hm f ((x + y).val), Submodule.mem_top\u27e9 : (\u22a4 : Submodule \u2102 (ScalarFockSpace m hm))) = \u27e8segalFieldFn m hm f x.val, Submodule.mem_top\u27e9 + \u27e8segalFieldFn m hm f y.val, Submodule.mem_top\u27e9) : False",
@@ -190259,7 +191359,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_vacuum": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2291,
+      "line": 2427,
       "name": "segalFieldFn_vacuum",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_vacuum (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : segalFieldFn m hm f (BoseFockSpace.vacuum (OneParticleSpace m hm)) = BoseFockSpace.creation (OneParticleSpace m hm) (massShellRestriction m hm f) (BoseFockSpace.vacuum (OneParticleSpace m hm))",
@@ -190270,7 +191370,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_isWightman": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2316,
+      "line": 2452,
       "name": "freeScalarField_isWightman",
       "kind": "theorem",
       "signature": "theorem freeScalarField_isWightman (m : \u211d) (hm : 0 < m) : (freeScalarField m hm).isNontrivial",
@@ -190281,7 +191381,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_massGap": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2392,
+      "line": 2528,
       "name": "freeScalarField_massGap",
       "kind": "theorem",
       "signature": "theorem freeScalarField_massGap (m : \u211d) (hm : 0 < m) (h_vanish_below_gap : \u2200 (S : Set \u211d) (hS : MeasurableSet S), S \u2286 Set.Ioo 0 m \u2192 (freeScalarField m hm).spectralMeasureH.pvm.proj S hS = OrthogonalProjection.zero) (h_nonzero_above_gap : (freeScalarField m hm).spectralMeasureH.pvm.proj (Set.Ici m) measurableSet_Ici \u2260 OrthogonalProjection.zero) : (freeScalarField m hm).hasMassGap m",
@@ -190292,7 +191392,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_twoPoint": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2447,
+      "line": 2583,
       "name": "freeScalarField_twoPoint",
       "kind": "theorem",
       "signature": "theorem freeScalarField_twoPoint (m : \u211d) (hm : 0 < m) (f g : SchwartzSpace4) : smearedWightmanFunction (freeScalarField m hm) [((), f), ((), g)] = @inner \u2102 (OneParticleSpace m hm) _ (massShellRestriction m hm f) (massShellRestriction m hm g)",
@@ -190303,7 +191403,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::toComplexSchwartz_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2576,
+      "line": 2712,
       "name": "toComplexSchwartz_zero",
       "kind": "theorem",
       "signature": "theorem toComplexSchwartz_zero : toComplexSchwartz (0 : SchwartzSpace4) = 0",
@@ -190314,7 +191414,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::toComplexSchwartz_add": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2583,
+      "line": 2719,
       "name": "toComplexSchwartz_add",
       "kind": "theorem",
       "signature": "theorem toComplexSchwartz_add (f g : SchwartzSpace4) : toComplexSchwartz (f + g) = toComplexSchwartz f + toComplexSchwartz g",
@@ -190325,7 +191425,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::toComplexSchwartz_neg": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2591,
+      "line": 2727,
       "name": "toComplexSchwartz_neg",
       "kind": "theorem",
       "signature": "theorem toComplexSchwartz_neg (f : SchwartzSpace4) : toComplexSchwartz (-f) = -toComplexSchwartz f",
@@ -190336,7 +191436,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::toComplexSchwartz_sub": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2598,
+      "line": 2734,
       "name": "toComplexSchwartz_sub",
       "kind": "theorem",
       "signature": "theorem toComplexSchwartz_sub (f g : SchwartzSpace4) : toComplexSchwartz (f - g) = toComplexSchwartz f - toComplexSchwartz g",
@@ -190347,7 +191447,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::toComplexSchwartz_smul": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2607,
+      "line": 2743,
       "name": "toComplexSchwartz_smul",
       "kind": "theorem",
       "signature": "theorem toComplexSchwartz_smul (r : \u211d) (f : SchwartzSpace4) : toComplexSchwartz (r \u2022 f) = (r : \u2102) \u2022 toComplexSchwartz f",
@@ -190358,7 +191458,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestrictionFn_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2614,
+      "line": 2750,
       "name": "massShellRestrictionFn_zero",
       "kind": "theorem",
       "signature": "theorem massShellRestrictionFn_zero (m : \u211d) (hm : 0 < m) : massShellRestrictionFn m hm (0 : SchwartzSpace4) = 0",
@@ -190369,7 +191469,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestrictionFn_add": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2620,
+      "line": 2756,
       "name": "massShellRestrictionFn_add",
       "kind": "theorem",
       "signature": "theorem massShellRestrictionFn_add (m : \u211d) (hm : 0 < m) (f g : SchwartzSpace4) : massShellRestrictionFn m hm (f + g) = massShellRestrictionFn m hm f + massShellRestrictionFn m hm g",
@@ -190380,7 +191480,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestrictionFn_neg": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2627,
+      "line": 2763,
       "name": "massShellRestrictionFn_neg",
       "kind": "theorem",
       "signature": "theorem massShellRestrictionFn_neg (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : massShellRestrictionFn m hm (-f) = -massShellRestrictionFn m hm f",
@@ -190391,7 +191491,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestrictionFn_sub": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2635,
+      "line": 2771,
       "name": "massShellRestrictionFn_sub",
       "kind": "theorem",
       "signature": "theorem massShellRestrictionFn_sub (m : \u211d) (hm : 0 < m) (f g : SchwartzSpace4) : massShellRestrictionFn m hm (f - g) = massShellRestrictionFn m hm f - massShellRestrictionFn m hm g",
@@ -190402,7 +191502,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestrictionFn_smul": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2641,
+      "line": 2777,
       "name": "massShellRestrictionFn_smul",
       "kind": "theorem",
       "signature": "theorem massShellRestrictionFn_smul (m : \u211d) (hm : 0 < m) (r : \u211d) (f : SchwartzSpace4) : massShellRestrictionFn m hm (r \u2022 f) = (r : \u2102) \u2022 massShellRestrictionFn m hm f",
@@ -190413,7 +191513,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction_add": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2649,
+      "line": 2785,
       "name": "massShellRestriction_add",
       "kind": "theorem",
       "signature": "theorem massShellRestriction_add (m : \u211d) (hm : 0 < m) (f g : SchwartzSpace4) : massShellRestriction m hm (f + g) = massShellRestriction m hm f + massShellRestriction m hm g",
@@ -190424,7 +191524,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2663,
+      "line": 2799,
       "name": "massShellRestriction_zero",
       "kind": "theorem",
       "signature": "theorem massShellRestriction_zero (m : \u211d) (hm : 0 < m) : massShellRestriction m hm (0 : SchwartzSpace4) = 0",
@@ -190435,7 +191535,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction_neg": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2670,
+      "line": 2806,
       "name": "massShellRestriction_neg",
       "kind": "theorem",
       "signature": "theorem massShellRestriction_neg (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : massShellRestriction m hm (-f) = -massShellRestriction m hm f",
@@ -190446,7 +191546,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction_sub": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2677,
+      "line": 2813,
       "name": "massShellRestriction_sub",
       "kind": "theorem",
       "signature": "theorem massShellRestriction_sub (m : \u211d) (hm : 0 < m) (f g : SchwartzSpace4) : massShellRestriction m hm (f - g) = massShellRestriction m hm f - massShellRestriction m hm g",
@@ -190457,7 +191557,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction_smul": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2683,
+      "line": 2819,
       "name": "massShellRestriction_smul",
       "kind": "theorem",
       "signature": "theorem massShellRestriction_smul (m : \u211d) (hm : 0 < m) (r : \u211d) (f : SchwartzSpace4) : massShellRestriction m hm (r \u2022 f) = (r : \u2102) \u2022 massShellRestriction m hm f",
@@ -190468,7 +191568,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_eq_segalField": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2695,
+      "line": 2831,
       "name": "segalFieldFn_eq_segalField",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_eq_segalField (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) (x : ScalarFockSpace m hm) : segalFieldFn m hm f x = BoseFockSpace.segalField (massShellRestriction m hm f) x",
@@ -190479,7 +191579,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_zero_state": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2702,
+      "line": 2838,
       "name": "segalFieldFn_zero_state",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_zero_state (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : segalFieldFn m hm f (0 : ScalarFockSpace m hm) = 0",
@@ -190490,7 +191590,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_map_neg": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2707,
+      "line": 2843,
       "name": "segalFieldFn_map_neg",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_map_neg (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) {x : ScalarFockSpace m hm} (hx : x \u2208 scalarFPDomain m hm) : segalFieldFn m hm f (-x) = -segalFieldFn m hm f x",
@@ -190501,7 +191601,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_map_sub": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2713,
+      "line": 2849,
       "name": "segalFieldFn_map_sub",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_map_sub (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) {x y : ScalarFockSpace m hm} (hx : x \u2208 scalarFPDomain m hm) (hy : y \u2208 scalarFPDomain m hm) : segalFieldFn m hm f (x - y) = segalFieldFn m hm f x - segalFieldFn m hm f y",
@@ -190512,7 +191612,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_zero_test": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2721,
+      "line": 2857,
       "name": "segalFieldFn_zero_test",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_zero_test (m : \u211d) (hm : 0 < m) (x : ScalarFockSpace m hm) : segalFieldFn m hm (0 : SchwartzSpace4) x = 0",
@@ -190523,7 +191623,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_add_test": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2729,
+      "line": 2865,
       "name": "segalFieldFn_add_test",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_add_test (m : \u211d) (hm : 0 < m) (f g : SchwartzSpace4) {x : ScalarFockSpace m hm} (hx : x \u2208 scalarFPDomain m hm) : segalFieldFn m hm (f + g) x = segalFieldFn m hm f x + segalFieldFn m hm g x",
@@ -190534,7 +191634,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_neg_test": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2741,
+      "line": 2877,
       "name": "segalFieldFn_neg_test",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_neg_test (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) {x : ScalarFockSpace m hm} (hx : x \u2208 scalarFPDomain m hm) : segalFieldFn m hm (-f) x = -segalFieldFn m hm f x",
@@ -190545,7 +191645,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_sub_test": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2751,
+      "line": 2887,
       "name": "segalFieldFn_sub_test",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_sub_test (m : \u211d) (hm : 0 < m) (f g : SchwartzSpace4) {x : ScalarFockSpace m hm} (hx : x \u2208 scalarFPDomain m hm) : segalFieldFn m hm (f - g) x = segalFieldFn m hm f x - segalFieldFn m hm g x",
@@ -190556,7 +191656,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_smul_test": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2761,
+      "line": 2897,
       "name": "segalFieldFn_smul_test",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_smul_test (m : \u211d) (hm : 0 < m) (r : \u211d) (f : SchwartzSpace4) {x : ScalarFockSpace m hm} (hx : x \u2208 scalarFPDomain m hm) : segalFieldFn m hm (r \u2022 f) x = (r : \u2102) \u2022 segalFieldFn m hm f x",
@@ -190567,7 +191667,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_symmetric": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2771,
+      "line": 2907,
       "name": "segalFieldFn_symmetric",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_symmetric (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) {x y : ScalarFockSpace m hm} (hx : x \u2208 scalarFPDomain m hm) (hy : y \u2208 scalarFPDomain m hm) : @inner \u2102 (ScalarFockSpace m hm) _ (segalFieldFn m hm f x) y = @inner \u2102 (ScalarFockSpace m hm) _ x (segalFieldFn m hm f y)",
@@ -190578,7 +191678,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_vacuum_vev_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2780,
+      "line": 2916,
       "name": "segalFieldFn_vacuum_vev_zero",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_vacuum_vev_zero (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : @inner \u2102 (ScalarFockSpace m hm) _ (BoseFockSpace.vacuum (OneParticleSpace m hm)) (segalFieldFn m hm f (BoseFockSpace.vacuum (OneParticleSpace m hm))) = 0",
@@ -190589,7 +191689,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_vacuum_inner_eq": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2789,
+      "line": 2925,
       "name": "segalFieldFn_vacuum_inner_eq",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_vacuum_inner_eq (m : \u211d) (hm : 0 < m) (f g : SchwartzSpace4) : @inner \u2102 (ScalarFockSpace m hm) _ (segalFieldFn m hm f (BoseFockSpace.vacuum (OneParticleSpace m hm))) (segalFieldFn m hm g (BoseFockSpace.vacuum (OneParticleSpace m hm))) = @inner \u2102 (OneParticleSpace m hm) _ (massShellRestriction m hm f) (massShellRestriction m hm g)",
@@ -190600,7 +191700,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_vacuum_norm": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2800,
+      "line": 2936,
       "name": "segalFieldFn_vacuum_norm",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_vacuum_norm (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : \u2016segalFieldFn m hm f (BoseFockSpace.vacuum (OneParticleSpace m hm))\u2016 = \u2016massShellRestriction m hm f\u2016",
@@ -190611,7 +191711,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_commutator": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2808,
+      "line": 2944,
       "name": "segalFieldFn_commutator",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_commutator (m : \u211d) (hm : 0 < m) (f g : SchwartzSpace4) {x : ScalarFockSpace m hm} (hx : x \u2208 scalarFPDomain m hm) : segalFieldFn m hm f (segalFieldFn m hm g x) - segalFieldFn m hm g (segalFieldFn m hm f x) = (@inner \u2102 (OneParticleSpace m hm) _ (massShellRestriction m hm f) (massShellRestriction m hm g) - @inner \u2102 (OneParticleSpace m hm) _ (massShellRestriction m hm g) (massShellRestriction m hm f)) \u2022 x",
@@ -190622,7 +191722,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::oneParticle_inner_sub_swap_eq_two_I_mul_im": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2821,
+      "line": 2957,
       "name": "oneParticle_inner_sub_swap_eq_two_I_mul_im",
       "kind": "theorem",
       "signature": "theorem oneParticle_inner_sub_swap_eq_two_I_mul_im (m : \u211d) (hm : 0 < m) (u v : OneParticleSpace m hm) : @inner \u2102 (OneParticleSpace m hm) _ u v - @inner \u2102 (OneParticleSpace m hm) _ v u = (2 : \u2102) * Complex.I * \u2191(@inner \u2102 (OneParticleSpace m hm) _ u v).im",
@@ -190633,7 +191733,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::oneParticle_inner_eq_swap_iff_im_eq_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2836,
+      "line": 2972,
       "name": "oneParticle_inner_eq_swap_iff_im_eq_zero",
       "kind": "theorem",
       "signature": "theorem oneParticle_inner_eq_swap_iff_im_eq_zero (m : \u211d) (hm : 0 < m) (u v : OneParticleSpace m hm) : @inner \u2102 (OneParticleSpace m hm) _ u v = @inner \u2102 (OneParticleSpace m hm) _ v u \u2194 (@inner \u2102 (OneParticleSpace m hm) _ u v).im = 0",
@@ -190644,7 +191744,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_commutator_eq_two_I_im_smul": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2845,
+      "line": 2981,
       "name": "segalFieldFn_commutator_eq_two_I_im_smul",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_commutator_eq_two_I_im_smul (m : \u211d) (hm : 0 < m) (f g : SchwartzSpace4) {x : ScalarFockSpace m hm} (hx : x \u2208 scalarFPDomain m hm) : segalFieldFn m hm f (segalFieldFn m hm g x) - segalFieldFn m hm g (segalFieldFn m hm f x) = ((2 : \u2102) * Complex.I * \u2191(@inner \u2102 (OneParticleSpace m hm) _ (massShellRestriction m hm f) (massShellRestriction m hm g)).im) \u2022 x",
@@ -190655,7 +191755,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_commutator_vacuum_vev": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2857,
+      "line": 2993,
       "name": "segalFieldFn_commutator_vacuum_vev",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_commutator_vacuum_vev (m : \u211d) (hm : 0 < m) (f g : SchwartzSpace4) : @inner \u2102 (ScalarFockSpace m hm) _ (BoseFockSpace.vacuum (OneParticleSpace m hm)) (segalFieldFn m hm f (segalFieldFn m hm g (BoseFockSpace.vacuum (OneParticleSpace m hm))) - segalFieldFn m hm g (segalFieldFn m hm f (BoseFockSpace.vacuum (OneParticleSpace m hm)))) = (2 : \u2102) * Complex.I * \u2191(@inner \u2102 (OneParticleSpace m hm) _ (massShellRestriction m hm f) (massShellRestriction m hm g)).im",
@@ -190666,7 +191766,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_commute_iff_im_inner_eq_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2886,
+      "line": 3022,
       "name": "segalFieldFn_commute_iff_im_inner_eq_zero",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_commute_iff_im_inner_eq_zero (m : \u211d) (hm : 0 < m) (f g : SchwartzSpace4) : (\u2200 x \u2208 scalarFPDomain m hm, segalFieldFn m hm f (segalFieldFn m hm g x) = segalFieldFn m hm g (segalFieldFn m hm f x)) \u2194 (@inner \u2102 (OneParticleSpace m hm) _ (massShellRestriction m hm f) (massShellRestriction m hm g)).im = 0",
@@ -190677,7 +191777,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_locality_iff_im_massShell_inner_eq_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2912,
+      "line": 3048,
       "name": "freeScalarField_locality_iff_im_massShell_inner_eq_zero",
       "kind": "theorem",
       "signature": "theorem freeScalarField_locality_iff_im_massShell_inner_eq_zero (m : \u211d) (hm : 0 < m) : (\u2200 (_\u03b1 _\u03b2 : Unit) (f g : SchwartzSpace4), (\u2200 (x y : EuclideanSpace \u211d (Fin 4)), f.toFun x \u2260 0 \u2192 g.toFun y \u2260 0 \u2192 lorentzInner (WithLp.equiv 2 (Fin 4 \u2192 \u211d) x - WithLp.equiv 2 (Fin 4 \u2192 \u211d) y) (WithLp.equiv 2 (Fin 4 \u2192 \u211d) x - WithLp.equiv 2 (Fin 4 \u2192 \u211d) y) > 0) \u2192 \u2200 (x : ScalarFockSpace m hm), x \u2208 scalarFPDomain m hm \u2192 segalFieldFn m hm f (segalFieldFn m hm g x) = segalFieldFn m hm g (segalFieldFn m hm f x)) \u2194 (\u2200 (f g :",
@@ -190688,7 +191788,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellControlBump": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 3154,
+      "line": 3290,
       "name": "massShellControlBump",
       "kind": "def",
       "signature": "private def massShellControlBump : ContDiffBump (0 : EuclideanSpace \u211d (Fin 3))",
@@ -190699,12 +191799,34 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction_imaginary_packet_control": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 3159,
+      "line": 3295,
       "name": "massShellRestriction_imaginary_packet_control",
       "kind": "theorem",
       "signature": "theorem massShellRestriction_imaginary_packet_control : \u2203 f\u2081 f\u2082 : SchwartzSpace4, (\u2200 p, massShellRestrictionFn 1 (by norm_num) f\u2081 p + Complex.I * massShellRestrictionFn 1 (by norm_num) f\u2082 p = Complex.I * (massShellControlBump p : \u2102)) \u2227 (massShellRestrictionFn 1 (by norm_num) f\u2081 0 + Complex.I * massShellRestrictionFn 1 (by norm_num) f\u2082 0 = Complex.I) \u2227 (\u2200 p, 2 \u2264 \u2016p\u2016 \u2192 massShellRestrictionFn 1 (by norm_num) f\u2081 p + Complex.I * massShellRestrictionFn 1 (by norm_num) f\u2082 p = 0)",
       "hash": "2ca75e8dfa1a16f9",
       "length": 476,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean::scalarOneParticle_coordinateTranslation_phase": {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 3345,
+      "name": "scalarOneParticle_coordinateTranslation_phase",
+      "kind": "theorem",
+      "signature": "private theorem scalarOneParticle_coordinateTranslation_phase (m : \u211d) (hm : 0 < m) (\u03bc : Fin 4) (t : \u211d) : (scalarOneParticlePoincare m hm (scalarCoordinateTranslation \u03bc t)).toContinuousLinearMap = UnboundedOperator.phaseL2 (massShellCoordinateFrequency m hm \u03bc) (massShellCoordinateFrequency_measurable m hm \u03bc) t",
+      "hash": "06ab05dbdf039a5c",
+      "length": 310,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean::scalarOneParticle_spatial_nonidentity": {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 3357,
+      "name": "scalarOneParticle_spatial_nonidentity",
+      "kind": "theorem",
+      "signature": "private theorem scalarOneParticle_spatial_nonidentity (m : \u211d) (hm : 0 < m) : \u2203 t : \u211d, scalarOneParticlePoincare m hm (scalarCoordinateTranslation 1 t) \u2260 (LinearIsometry.id : OneParticleSpace m hm \u2192\u2097\u1d62[\u2102] OneParticleSpace m hm)",
+      "hash": "ad6a939e85383eaf",
+      "length": 225,
       "truncated": false,
       "reached_body": true
     },
