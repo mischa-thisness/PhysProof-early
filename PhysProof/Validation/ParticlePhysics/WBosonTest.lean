@@ -733,4 +733,93 @@ theorem wboson_s988_mass_squared_splitting_and_cdf_shift_matches_derived :
 assert_pure_kernel wboson_s988_u1_hypercharge_and_tan_theta_matches_derived
 assert_pure_kernel wboson_s988_mass_squared_splitting_and_cdf_shift_matches_derived
 
+/-! ## Wave 14 (s992): Electroweak charge harmonic relation & linear W–Z mass gap -/
+
+/-- Tree-level squared electromagnetic coupling `e² = 4 m_W² (m_Z² − m_W²) / (v² m_Z²)`
+    in the Sirlin on-shell scheme (`e² = g₂² sin²θ_W = g₂² g'² / (g₂² + g'²)`). -/
+noncomputable def wboson_s992_electricChargeSq (mW mZ v : ℝ) : ℝ :=
+  4 * mW ^ 2 * (mZ ^ 2 - mW ^ 2) / (v ^ 2 * mZ ^ 2)
+
+/-- **Derived tree-level electric charge harmonic coupling relation `e² = g₂² g'² / (g₂² + g'²)` lock.**
+    Proves the polynomial identity `e²(m_W, m_Z, v) · m_Z² = g₂²(m_W, v) · (m_Z² − m_W²)`
+    and shows that at the CMS 2024 / PDG 2024 on-shell parameters `w_boson_mass_cms`,
+    `z_boson_mass_pdg`, and `higgs_vev`, the squared electric charge
+    `wboson_s992_electricChargeSq` equals both `g₂² · sin_sq_thetaW_onshell` and the
+    harmonic combination `g₂² g'² / (g₂² + g'²)` and lies in `[0.09517, 0.09519]`,
+    alongside `WBosonMassTest` and `ZBosonMassTest` consistency. -/
+theorem wboson_s992_electric_charge_harmonic_relation_matches_derived :
+    (∀ mW mZ v : ℝ, mZ ≠ 0 → v ≠ 0 →
+      wboson_s992_electricChargeSq mW mZ v * mZ ^ 2 =
+        wboson_w5_su2GaugeCouplingSq mW v * (mZ ^ 2 - mW ^ 2)) ∧
+    wboson_w5_su2GaugeCouplingSq w_boson_mass_cms.value higgs_vev.value *
+      sin_sq_thetaW_onshell =
+      wboson_s992_electricChargeSq
+        w_boson_mass_cms.value z_boson_mass_pdg.value higgs_vev.value ∧
+    (wboson_w5_su2GaugeCouplingSq w_boson_mass_cms.value higgs_vev.value *
+      wboson_s988_u1HyperchargeCouplingSq
+        w_boson_mass_cms.value z_boson_mass_pdg.value higgs_vev.value) /
+      (wboson_w5_su2GaugeCouplingSq w_boson_mass_cms.value higgs_vev.value +
+      wboson_s988_u1HyperchargeCouplingSq
+        w_boson_mass_cms.value z_boson_mass_pdg.value higgs_vev.value) =
+      wboson_s992_electricChargeSq
+        w_boson_mass_cms.value z_boson_mass_pdg.value higgs_vev.value ∧
+    wboson_s992_electricChargeSq
+        w_boson_mass_cms.value z_boson_mass_pdg.value higgs_vev.value ∈
+      Set.Icc (9517 / 100000 : ℝ) (9519 / 100000) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, wBosonMassTest_consistent, zBosonMassTest_consistent⟩
+  · intro mW mZ v hmZ hv
+    unfold wboson_s992_electricChargeSq wboson_w5_su2GaugeCouplingSq
+    field_simp
+  · unfold wboson_w5_su2GaugeCouplingSq sin_sq_thetaW_onshell wboson_s992_electricChargeSq
+    simp only [w_boson_mass_cms, z_boson_mass_pdg, higgs_vev]
+    push_cast
+    norm_num
+  · unfold wboson_w5_su2GaugeCouplingSq wboson_s988_u1HyperchargeCouplingSq wboson_s992_electricChargeSq
+    simp only [w_boson_mass_cms, z_boson_mass_pdg, higgs_vev]
+    push_cast
+    norm_num
+  · unfold wboson_s992_electricChargeSq
+    simp only [w_boson_mass_cms, z_boson_mass_pdg, higgs_vev, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived Z–W linear mass gap factorization, `cos²θ_W` enclosure, and CDF II 7σ offset lock.**
+    Proves the difference-of-squares factorization `m_Z² − m_W² = (m_Z − m_W)(m_Z + m_W)`,
+    evaluates the exact linear Z–W mass gap `m_Z − m_W = 54139 / 5000` (`10.8278` GeV)
+    and sum `m_Z + m_W = 857741 / 5000` (`171.5482` GeV), encloses the on-shell
+    squared mass ratio `cos²θ_W = m_W² / m_Z² = 1 − sin_sq_thetaW_onshell` in
+    `[0.77661, 0.77663]`, verifies that the CDF II 2022 vs CMS 2024 linear mass shift
+    `80.4335 − 80.3602 = 0.0733` GeV exceeds `7 × w_boson_mass_cms.uncertainty`,
+    and bundles `WBosonMassTest` and `ZBosonMassTest` consistency. -/
+theorem wboson_s992_linear_mass_gap_and_pdg2024_pull_matches_derived :
+    (∀ mZ mW : ℝ, mZ ^ 2 - mW ^ 2 = (mZ - mW) * (mZ + mW)) ∧
+    (z_boson_mass_pdg.value : ℝ) - (w_boson_mass_cms.value : ℝ) = 54139 / 5000 ∧
+    (z_boson_mass_pdg.value : ℝ) + (w_boson_mass_cms.value : ℝ) = 857741 / 5000 ∧
+    ((w_boson_mass_cms.value : ℝ) / (z_boson_mass_pdg.value : ℝ)) ^ 2 =
+      1 - sin_sq_thetaW_onshell ∧
+    1 - sin_sq_thetaW_onshell ∈ Set.Icc (77661 / 100000 : ℝ) (77663 / 100000) ∧
+    (w_boson_mass_cdf.value : ℝ) - (w_boson_mass_cms.value : ℝ) = 733 / 10000 ∧
+    7 * (w_boson_mass_cms.uncertainty : ℝ) <
+      (w_boson_mass_cdf.value : ℝ) - (w_boson_mass_cms.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) := by
+  refine ⟨fun mZ mW => by ring, ?_, ?_, ?_, ?_, ?_, ?_,
+    wBosonMassTest_consistent, zBosonMassTest_consistent⟩
+  · simp only [z_boson_mass_pdg, w_boson_mass_cms]; push_cast; norm_num
+  · simp only [z_boson_mass_pdg, w_boson_mass_cms]; push_cast; norm_num
+  · unfold sin_sq_thetaW_onshell; ring
+  · unfold sin_sq_thetaW_onshell
+    simp only [w_boson_mass_cms, z_boson_mass_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · simp only [w_boson_mass_cdf, w_boson_mass_cms]; push_cast; norm_num
+  · simp only [w_boson_mass_cdf, w_boson_mass_cms]; push_cast; norm_num
+
+#check wboson_s992_electricChargeSq
+#check wboson_s992_electric_charge_harmonic_relation_matches_derived
+#check wboson_s992_linear_mass_gap_and_pdg2024_pull_matches_derived
+assert_pure_kernel wboson_s992_electric_charge_harmonic_relation_matches_derived
+assert_pure_kernel wboson_s992_linear_mass_gap_and_pdg2024_pull_matches_derived
+
 end PhysProof
+
