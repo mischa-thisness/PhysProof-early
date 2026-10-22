@@ -1,0 +1,64 @@
+{
+  "recorded_utc": "2026-10-22T02:45:22.531519+00:00",
+  "task": "unitary-borel-conjugation-2026-10-21",
+  "base_commit": "85c4d81a79765e098c7f06a4ebec0b32e4982553",
+  "owned_paths": [
+    "PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean",
+    "META/unitary-borel-conjugation-2026-10-21"
+  ],
+  "source_sha256": "38f8d4237aa751bd7f0e3bab33ee43dd57789175d2d4eb3f624357ca651c0ef6",
+  "classification": "new mathematical support; no axiom retired",
+  "preservation": "only a new Lean module; all existing declarations unchanged",
+  "validation": {
+    "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=codex:unitary-borel-conjugation PHYSPROOF_INVESTIGATION_ID=unitary-borel-conjugation-2026-10-21 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation",
+    "result": "pass",
+    "jobs": 2977,
+    "strict_guards": 13,
+    "owned_warnings": 0,
+    "full_build": "not run by worker; integrator responsibility",
+    "build_log_sha256": "fa7d7af46b80e25aebcb74b2d89b966cbcb34b289c9db8eb7fb10a1f4ad1f3c4",
+    "build_log": "build05.log.gz (gzip preserves original log bytes)"
+  },
+  "scans": {
+    "axiom-discharge": "zero findings",
+    "exfalso-vacuous": "zero findings",
+    "unused-hypothesis": "zero findings",
+    "degenerate-witness": "zero source findings; no external registry loaded"
+  },
+  "independent_review": {
+    "reviewer": "Codex physics worker /root/axiom_triage_physics",
+    "result": "pass",
+    "source_sha256": "38f8d4237aa751bd7f0e3bab33ee43dd57789175d2d4eb3f624357ca651c0ef6"
+  },
+  "artifacts_sha256": {
+    "README.md": "438f2bc6ebfd203bfd282374a6217f28dc95fe938e4d9708590b20e9c1a5650a",
+    "axiom-discharge.json": "f1892c530520e99944a0a08c96c1d6347d91efd3ba19f7a2bf6c68f9a55057e0",
+    "axiom-discharge.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build01.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "build01.log.gz": "a540ff87eee7ef51e6afe44d5e6dbef028299d674776077c32b07a2c5b4dbc85",
+    "build02.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "build02.log.gz": "df373f3da999d6712b74f0ce27739fc15c9837a0bc451354431fcbb2f92b9656",
+    "build03.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "build03.log.gz": "deeceff8787a7f9153fd9314fb7a175d8ebe06a985b1fc295c2b5ca81c7a4e77",
+    "build04.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "build04.log.gz": "abfbccf6d4bc1e83ab820456f59d538f4d0dd38b942f7b445fc0d42098740517",
+    "build05.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "build05.log.gz": "52c436482d82dd9b90f7d4c2c68f77b26b3fff7d9a60f789bcdb2cb6a00d3362",
+    "degenerate-witness.json": "a74b2f1fdaa7a290b25144523400afebfaa256b5658b999e9da5a2218406785b",
+    "degenerate-witness.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exfalso-vacuous.json": "db38c1d96cd4721484c1adee1daf7eb23f61e1ba1b5afe768f85d111d4e4d217",
+    "exfalso-vacuous.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.md": "e5403fa5fd9741f2ba5466001f7276555005da705b56a0305fe14e1382f5be86",
+    "scan-source/UnitaryBorelConjugation.lean": "38f8d4237aa751bd7f0e3bab33ee43dd57789175d2d4eb3f624357ca651c0ef6",
+    "setup.json": "7ec0c4d8fdfa5b5ce919e92f363f535f79b246139fe3079b87edbcf71212bf91",
+    "unused-hypothesis.json": "aacbda5c98edab7bd8eedd06bb61967906765e09042673bd4730719003eb0baa",
+    "unused-hypothesis.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "uncompressed_log_sha256": {
+    "build01.log": "f98600ada9e5d765010ef0e1ab472f47599e2e69772802d470c230902d775e8b",
+    "build02.log": "8cae8cd93940189b90b6e813894f7bd7cbfb6a94ce44ed8fe2327cb3344060d8",
+    "build03.log": "74ac83264fac387e04f716e54f4cf1f417c49e72264f8b8b36332ffc68c03c86",
+    "build04.log": "3ceb75d7f600337ab58f8aa23e73603d97d1756ae1af5924b9973a917d1547ad",
+    "build05.log": "fa7d7af46b80e25aebcb74b2d89b966cbcb34b289c9db8eb7fb10a1f4ad1f3c4"
+  }
+}
