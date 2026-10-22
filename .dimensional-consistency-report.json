@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T07:33:16.007279+00:00",
+  "generated": "2026-10-22T08:31:54.230480+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -558,6 +558,19 @@
       "statement_preview": "(landauer_erasure_berut.value : \u211d) < (mandelstam_tamm_saturation_coefficient.value : \u211d)"
     },
     {
+      "decl": "aware_val_w15_A2_A4_worst_corner_and_budget_headroom_matches_derived",
+      "file": "PhysProof/Validation/AwarenessTest.lean",
+      "line": 859,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: awareness_A1_witness_length [dimensionless], awareness_A2_temperature [temperature_], awareness_A3_classifier_buckets [dimensionless], awareness_A4_error_budget [dimensionless]",
+      "tags": [
+        "dimensionless",
+        "temperature_"
+      ],
+      "statement_preview": "((0 : \u211d) \u2264 (awareness_A1_witness_length.value : \u211d) + (awareness_A1_witness_length.uncertainty : \u211d) \u2227 (0 : \u211d) < (awareness_A2_temperature.value : \u211d) - (awareness_A2_temperature.uncertainty : \u211d) \u2227 (1 : "
+    },
+    {
       "decl": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
       "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "line": 957,
@@ -871,6 +884,32 @@
       "statement_preview": "(mutation_w4_sigma_offset alpha_s_5sigma_high.value alpha_s_mz.value alpha_s_mz.uncertainty < mutation_w4_sigma_offset alpha_inverse_mutant.value alpha_inverse_codata2022.value alpha_inverse_codata202"
     },
     {
+      "decl": "mutation_w15_band_width_decomposition_and_pull_skew_matches_derived",
+      "file": "PhysProof/Validation/MutationTest.lean",
+      "line": 573,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: alpha_s_mz [dimensionless], z_boson_mass [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "((3 : \u211a) < mutation_w12_band_lower_margin 88 z_boson_mass.value z_boson_mass.uncertainty \u2227 (2 / 1000 : \u211a) < mutation_w12_band_lower_margin (115 / 1000) alpha_s_mz.value alpha_s_mz.uncertainty)"
+    },
+    {
+      "decl": "mutation_w15_relative_uncertainty_and_additive_pull_matches_derived",
+      "file": "PhysProof/Validation/MutationTest.lean",
+      "line": 598,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: alpha_inverse_codata2022 [dimensionless], alpha_s_mz [dimensionless], z_boson_mass [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "(alpha_inverse_codata2022.uncertainty / alpha_inverse_codata2022.value < z_boson_mass.uncertainty / z_boson_mass.value \u2227 z_boson_mass.uncertainty / z_boson_mass.value < alpha_s_mz.uncertainty / alpha_"
+    },
+    {
       "decl": "lamb_1s_residual_brackets",
       "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
       "line": 611,
@@ -1129,6 +1168,19 @@
         "power"
       ],
       "statement_preview": "(biosphere_neuronal_rate_measurement.value : \u211d) * (Awareness.kB_J_per_K : \u211d) * (InformationThermodynamics.solarTeff_K : \u211d) * Real.log 2 \u2208 energy_to_surpass_biosphere_measurement.interval"
+    },
+    {
+      "decl": "solar_s993_landauer_power_per_op_and_surpass_luminosity_fraction_matches_derived",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 745,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: biosphere_neuronal_rate_measurement [frequency], energy_to_surpass_biosphere_measurement [power]",
+      "tags": [
+        "frequency",
+        "power"
+      ],
+      "statement_preview": "(((biosphere_neuronal_rate_measurement.value * (Awareness.kB_J_per_K * InformationThermodynamics.solarTeff_K * Awareness.ln2_lb) : \u211a) : \u211d) \u2208 energy_to_surpass_biosphere_measurement.interval \u2227 ((biosph"
     }
   ],
   "bound_findings": [
@@ -1912,15 +1964,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 19363,
+    "statements_scanned": 19427,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 169,
+    "findings_total": 173,
     "by_severity": {
-      "medium": 52,
-      "high": 42,
+      "medium": 54,
+      "high": 44,
       "informational": 75
     },
-    "gating_findings": 42
+    "gating_findings": 44
   }
 }
